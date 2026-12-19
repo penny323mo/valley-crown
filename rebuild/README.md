@@ -62,7 +62,7 @@ The 3D entry separates cottage population, barracks infantry and stable
 cavalry. A paid, timed production building unlocks its unit queue; recruits
 spawn from its exit. Stoneward's stable needs Age II, Ash Riders can build
 one at Age I. Barracks completion is required for the human player's Age II;
-the simplified sandbox AI still uses its existing military scheduler.
+the 3D AI must likewise fund and finish military buildings before training. The separate 2D debugging simulator keeps its original scenario rules.
 
 The field has stock-linked food, timber and iron props, custom timber-and-stone
 buildings and instanced meshes for the pine variants. `bash rebuild/tools/stage_units.sh .`

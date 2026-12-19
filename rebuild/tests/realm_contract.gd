@@ -10,6 +10,7 @@ func run():
 	check(s.camera.current and s.start_menu.visible and not s.deployed,"3D briefing first")
 	s.begin("riders")
 	check(s.deployed and not s.start_menu.visible and s.m.troops.size()==2 and s.m.sides[0].faction=="riders","click-through faction selection starts 3D match")
+	s.m.ai_enabled=false
 	var xy=Vector3(-5,0,4)
 	check(s.clear_plot(xy),"open away-from-base plot allowed")
 	check(not s.clear_plot(Vector3(0.25,0,1)),"water blocks building")
@@ -66,5 +67,14 @@ func run():
 	check(not s.deployed,"briefing pauses match")
 	s.begin("wardens")
 	check(s.building_jobs.is_empty() and s.cottages.is_empty() and s.extra_workers==0,"new match resets building progression")
+	check(not s.m.enqueue(1,"bow"),"enemy also cannot train without a finished barracks")
+	var enemy_before=s.m.bank(1)[1]
+	s.m.now=2.0;s.enemy_economy()
+	check(s.building_jobs.size()==1 and s.building_jobs[0].team==1 and s.m.bank(1)[1]==enemy_before-70.0,"enemy pays the same barracks price")
+	s.economy_tick(19.1)
+	check(s.enemy_facilities.has("barracks") and not s.m.enqueue(1,"bow"),"enemy construction cash is not reusable as training money")
+	for i in 600:s.labor.tick(0.05)
+	check(s.m.enqueue(1,"bow"),"enemy paid trained unit requires finished barracks and newly delivered timber")
+
 	print(JSON.stringify({"passed":passed,"failed":failed}))
 	quit(1 if failed else 0)

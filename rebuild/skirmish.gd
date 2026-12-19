@@ -27,6 +27,7 @@ var ai_enabled=true
 var enemy_home_defense=false
 var route_grid
 var external_labor=false
+var production_gate:Callable
 func _init(player_faction:String="wardens"):
 	if not FACTIONS.has(player_faction): player_faction="wardens"
 	var rival="riders" if player_faction=="wardens" else "wardens"
@@ -60,10 +61,14 @@ func frontier_count(team:int)->int:
 	return n
 func enqueue(team:int,kind:String)->bool:
 	if winner!=-1 or kind not in TYPES or (kind=="horse" and sides[team].age<faction(team).horse_age) or sides[team].queue.size()>=4:return false
+	var origin=Vector2.INF
+	if production_gate.is_valid():
+		origin=production_gate.call(team,kind)
+		if not origin.is_finite():return false
 	var cap=6 if sides[team].age==1 else 9
 	if troops.filter(func(u):return u.team==team and u.hp>0).size()+sides[team].queue.size()>=cap:return false
 	if not pay(team,unit_cost(team,kind)):return false
-	sides[team].queue.append({"kind":kind,"left":float(faction(team).horse_seconds if kind=="horse" else TYPES[kind].seconds)})
+	sides[team].queue.append({"kind":kind,"origin":origin,"left":float(faction(team).horse_seconds if kind=="horse" else TYPES[kind].seconds)})
 	return true
 func expand(team:int,index:int)->bool:
 	if winner!=-1 or index<1 or index>3 or site_state[index].owner!=-1:return false

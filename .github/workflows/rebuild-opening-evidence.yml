@@ -49,6 +49,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rebuild-settlement-production
+          name: rebuild-settlement-playtest
           path: ${{ runner.temp }}/rebuild-output/
           retention-days: 30

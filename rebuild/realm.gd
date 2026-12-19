@@ -41,6 +41,8 @@ var unit_views:Dictionary={}
 var selected:Array=[]
 var cottages=[]
 var facilities:Dictionary={}
+var enemy_facilities:Dictionary={}
+var next_enemy_foundation=0.2
 var placement_kind="cottage"
 var mobile:Control
 var obstacles:Array[Vector3]=[]
@@ -129,8 +131,8 @@ func cottage(p:Vector3,parent:Node3D,tiled:bool=false,register:bool=true):
 	if register:obstacles.append(p)
 	art_work.structure(self,parent,p,"cottage",1 if tiled else 0)
 
-func production_building(kind:String,p:Vector3,parent:Node3D):
-	art_work.structure(self,parent,p,kind,0)
+func production_building(kind:String,p:Vector3,parent:Node3D,team:int):
+	art_work.structure(self,parent,p,kind,team)
 
 func keep(at:Vector3,team:int):
 	var n=Node3D.new();n.position=at;buildings.add_child(n)
@@ -299,13 +301,13 @@ func make_hud():
 func show_briefing():
 	deployed=false;mobile.reset_gesture();start_menu.show()
 func begin(key:String):
-	m=Match.new(key);m.route_grid=route_grid;m.external_labor=true;labor=Labor.new(m,route_grid)
+	m=Match.new(key);m.route_grid=route_grid;m.external_labor=true;m.production_gate=production_origin;labor=Labor.new(m,route_grid)
 	for worker in labor_views:worker.queue_free()
 	labor_views.clear()
 	route_line.mesh=null
 	m.spawn(0,"spear");m.spawn(0,"bow")
 	for n in building_tags:n.queue_free()
-	building_tags.clear();building_jobs.clear();facilities.clear();cottages.clear();selected.clear();extra_workers=0;selected_site=-1;placement=false
+	building_tags.clear();building_jobs.clear();facilities.clear();enemy_facilities.clear();next_enemy_foundation=0.2;cottages.clear();selected.clear();extra_workers=0;selected_site=-1;placement=false
 	for n in unit_views.values():n.queue_free()
 	unit_views.clear()
 	start_menu.hide();deployed=true;mobile.reset_gesture()
@@ -318,9 +320,13 @@ func train(kind:String):
 		return
 	if not m.enqueue(0,kind):
 		hint="Unavailable: check treasury, age and queue.";return
-	var at:Vector3=facilities[type][-1]
-	m.sides[0].queue[-1].origin=board(at+Vector3(0,0,1.14))
 	hint="%s training %s." % [BUILD[type].name,kind]
+func production_origin(team:int,kind:String)->Vector2:
+	var type="stable" if kind=="horse" else "barracks"
+	var completed=facilities if team==0 else enemy_facilities
+	if not completed.has(type) or completed[type].is_empty():return Vector2.INF
+	var at:Vector3=completed[type][-1]
+	return board(at+Vector3(0,0,1.14))
 func advance():
 	if not deployed:return
 	if not facilities.has("barracks"):hint="Complete a barracks before entering Age II.";return
@@ -341,9 +347,9 @@ func arm_building(kind:String):
 		hint="Stoneward unlocks its stable in Age II.";return
 	placement=true;placement_kind=kind
 	hint="%s: place on clear ground. %d timber." % [BUILD[kind].name,BUILD[kind].cost]
-func clear_plot(v:Vector3)->bool:
+func clear_plot(v:Vector3,kind_override:String="")->bool:
 	if not Match.FIELD.grow(-24).has_point(board(v)):return false
-	var radius:float=BUILD[placement_kind].radius
+	var radius:float=BUILD[placement_kind if kind_override.is_empty() else kind_override].radius
 	if Match.SITES.any(func(p):return v.distance_to(field(p))<radius):return false
 	if obstacles.any(func(p):return v.distance_to(p)<radius-0.42):return false
 	if cottages.any(func(p):return v.distance_to(p)<radius+0.32):return false
@@ -354,13 +360,27 @@ func place(v:Vector3):
 	if not clear_plot(v):hint="Plot blocked by terrain, trees or existing structures.";return
 	var recipe:Dictionary=BUILD[kind]
 	if not m.pay(0,[0,recipe.cost,0]):hint="Not enough timber.";return
+	add_foundation(v,kind,0)
+	placement=false;placement_kind="cottage"
+	hint="%s foundation laid. Construction: %d seconds." % [recipe.name,recipe.seconds]
+func add_foundation(v:Vector3,kind:String,team:int):
+	var recipe:Dictionary=BUILD[kind]
 	var holder=Node3D.new();buildings.add_child(holder);building_tags.append(holder)
 	block(holder,v+Vector3(0,0.15,0),Vector3(recipe.radius,0.24,1.03),"#746857")
 	cottages.append(v)
-	building_jobs.append({"holder":holder,"position":v,"kind":kind,"remaining":recipe.seconds})
-	placement=false;placement_kind="cottage"
-	hint="%s foundation laid. Construction: %d seconds." % [recipe.name,recipe.seconds]
+	building_jobs.append({"holder":holder,"position":v,"kind":kind,"team":team,"remaining":recipe.seconds})
+func enemy_economy():
+	if not m.ai_enabled or m.now<next_enemy_foundation or m.winner>=0:return
+	next_enemy_foundation=m.now+3.0
+	var kind="stable" if enemy_facilities.has("barracks") else "barracks"
+	if kind=="stable" and m.sides[1].faction!="riders" and m.sides[1].age<2:return
+	if enemy_facilities.has(kind) or building_jobs.any(func(j):return j.team==1 and j.kind==kind):return
+	for plot in [Vector3(7.9,0,2.5),Vector3(5.5,0,2.5),Vector3(7.5,0,0.5),Vector3(6.5,0,-1.8),Vector3(9.0,0,-2.5)]:
+		if clear_plot(plot,kind):
+			if m.pay(1,[0,BUILD[kind].cost,0]):add_foundation(plot,kind,1)
+			return
 func economy_tick(dt:float):
+	enemy_economy()
 	for job in building_jobs:
 		job.remaining-=dt
 		if job.remaining<=0.0:
@@ -370,10 +390,11 @@ func economy_tick(dt:float):
 				m.sides[0].workers[1]+=1
 				hint="Cottage complete. New laborer assigned to timber."
 			else:
-				production_building(kind,job.position,job.holder)
-				if not facilities.has(kind):facilities[kind]=[]
-				facilities[kind].append(job.position)
-				hint="%s complete. Training is now available here." % BUILD[kind].name
+				production_building(kind,job.position,job.holder,job.team)
+				var completed=facilities if job.team==0 else enemy_facilities
+				if not completed.has(kind):completed[kind]=[]
+				completed[kind].append(job.position)
+				if job.team==0:hint="%s complete. Training is now available here." % BUILD[kind].name
 	building_jobs=building_jobs.filter(func(b):return b.remaining>0.0)
 func refresh_hud():
 	var s=m.sides[0]

@@ -12,15 +12,26 @@ func capture():
 	if not await save("02-realm-briefing.png"):quit(1);return
 	scene.begin("wardens")
 	scene.m.ai_enabled=false
-	scene.place(Vector3(-5,0,4))
-	scene.economy_tick(14.0)
+	scene.pan=Vector2(-6.7,0.5);scene.zoom=11.3;scene.camera.size=scene.zoom;scene.frame_camera()
 	if scene.has_method("arm_building"):
-		scene.m.sides[0].bank[1]=105.0
+		scene.to_workers([1,4,0])
 		scene.arm_building("barracks")
 		for v in [Vector3(-8,0,2.4),Vector3(-6,0,1.6),Vector3(-4,0,1.5),Vector3(-9,0,-1.3)]:
 			if scene.clear_plot(v):scene.place(v);break
-		scene.economy_tick(19.0)
+		for i in range(900):
+			scene.labor.tick(0.05);scene.m.step(0.05);scene.economy_tick(0.05)
 		scene.train("spear")
+		scene.arm_cottage()
+		for plot in [Vector3(-6.5,0,3.5),Vector3(-5,0,4),Vector3(-5,0,2.6)]:
+			if scene.clear_plot(plot):
+				scene.place(plot)
+				break
+		for i in range(300):
+			scene.labor.tick(0.05);scene.m.step(0.05);scene.economy_tick(0.05)
+	else:
+		scene.place(Vector3(-5,0,4));scene.economy_tick(14.0)
+		for i in range(1200):
+			scene.labor.tick(0.05);scene.m.step(0.05)
 	var cross=Vector2(690,200)
 	scene.selected=[scene.m.troops[0].id]
 	if scene.has_method("update_route"):scene.update_route(cross)
