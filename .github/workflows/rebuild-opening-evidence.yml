@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 34583d3b48480d3df722830faae55d563792491f
+          ref: cb88374e0fad093124bfff6be9072b295a93688e
           path: baseline
           sparse-checkout: rebuild
           persist-credentials: false
@@ -51,6 +51,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rebuild-scouting-and-settlement
+          name: rebuild-complete-realm-loop
           path: ${{ runner.temp }}/rebuild-output/
           retention-days: 30

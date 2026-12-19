@@ -6,6 +6,8 @@ const Mobile=preload("res://frontier_mobile.gd")
 const Scout=preload("res://frontier_scout.gd")
 const Grid=preload("res://frontier_grid.gd")
 const Labor=preload("res://frontier_labor.gd")
+const MATCH_LIMIT=720.0
+const DRAW=2
 const BUILD={
 	"cottage":{"name":"Cottage","cost":45,"seconds":14.0,"radius":1.65},
 	"barracks":{"name":"Barracks","cost":70,"seconds":19.0,"radius":1.94},
@@ -41,6 +43,12 @@ var objective:Label
 var focus:Label
 var feedback:Label
 var start_menu:PanelContainer
+var results_menu:PanelContainer
+var results_title:Label
+var results_reason:Label
+var results_stats:Label
+var results_labor:Label
+var realm_faction="wardens"
 var world_units:Node3D
 var buildings:Node3D
 var tags:Array[Label]=[]
@@ -306,10 +314,23 @@ func make_hud():
 	label(body,"Early cavalry. Costlier footholds.",Vector2(275,145),14)
 	button(body,"March with Stoneward",Vector2(10,191),Vector2(229,43),func():begin("wardens"))
 	button(body,"Ride with Ash Riders",Vector2(275,191),Vector2(229,43),func():begin("riders"))
+	results_menu=PanelContainer.new()
+	results_menu.position=Vector2(219,145);results_menu.size=Vector2(522,259)
+	results_menu.add_theme_stylebox_override("panel",panel_style(Color("#17201ffa"),GOLD))
+	canvas.add_child(results_menu)
+	var result_body=Control.new();result_body.custom_minimum_size=Vector2(496,238);results_menu.add_child(result_body)
+	results_title=label(result_body,"",Vector2(8,3),28,GOLD)
+	results_reason=label(result_body,"",Vector2(8,50),16)
+	results_stats=label(result_body,"",Vector2(8,92),15)
+	results_labor=label(result_body,"",Vector2(8,120),15,MUTED)
+	button(result_body,"Play again",Vector2(8,168),Vector2(220,48),func():begin(realm_faction))
+	button(result_body,"Change faction",Vector2(253,168),Vector2(226,48),show_briefing)
+	results_menu.hide()
 
 func show_briefing():
-	deployed=false;mobile.reset_gesture();fog_layer.hide();start_menu.show();apply_fog()
+	results_menu.hide();deployed=false;mobile.reset_gesture();fog_layer.hide();start_menu.show();apply_fog()
 func begin(key:String):
+	realm_faction=key;results_menu.hide()
 	m=Match.new(key);m.route_grid=route_grid;m.external_labor=true;m.production_gate=production_origin;labor=Labor.new(m,route_grid)
 	for worker in labor_views:worker.queue_free()
 	labor_views.clear()
@@ -417,13 +438,14 @@ func refresh_hud():
 	var enemy_hp="UNSEEN"
 	if not deployed or scout.state(Match.SITES[4])==Scout.VISIBLE:
 		enemy_hp="%d HP" % maxf(m.sides[1].hp,0)
-	objective.text="HOLD THE FORD   %d / 120s         RIVAL KEEP   %s" % [m.territory_hold[0],enemy_hp]
+	var remaining=maxi(0,ceili(MATCH_LIMIT-m.now))
+	objective.text="HOLD THE FORD   %d / 120s        RIVAL KEEP   %s        %02d:%02d" % [m.territory_hold[0],enemy_hp,remaining/60,remaining%60]
 	var q=s.queue
 	for i in resource_views.size():
 		for kind in 3:
 			resource_views[i][kind].visible=not deployed or (known_stock[i][kind]>0.1 and scout.state(Match.SITES[i])!=Scout.UNKNOWN)
 	feedback.text=(hint if q.is_empty() else "%s  •  %s in %.0fs" % [hint,q[0].kind,q[0].left]).left(103)
-	if m.winner>=0:feedback.text="VICTORY" if m.winner==0 else "DEFEAT"
+	if m.winner>=0:feedback.text="DRAW" if m.winner==DRAW else ("VICTORY" if m.winner==0 else "DEFEAT")
 	for i in tags.size():
 		var position=camera.unproject_position(field(Match.SITES[i])+Vector3(0,0.52,0.9))
 		tags[i].position=position-Vector2(tags[i].size.x/2.0,-4)
@@ -520,11 +542,30 @@ func apply_fog():
 	for f in active_foundations:
 		if scout.state(f.point)==Scout.VISIBLE:f.seen=true
 		f.holder.visible=not deployed or f.seen
+func check_session_result():
+	if m.winner<0 and m.now>=MATCH_LIMIT-0.001:
+		var friendly=m.frontier_count(0);var hostile=m.frontier_count(1)
+		if friendly==hostile:
+			m.winner=DRAW;m.victory_reason="time_draw"
+		else:
+			m.winner=0 if friendly>hostile else 1;m.victory_reason="time_camps"
+	if m.winner<0 or results_menu.visible:return
+	mobile.reset_gesture()
+	results_title.text="A STANDOFF AT THE FORD" if m.winner==DRAW else ("VICTORY AT THE FORD" if m.winner==0 else "DEFEAT AT THE FORD")
+	match m.victory_reason:
+		"territory":results_reason.text="Two frontier camps secured for two uninterrupted minutes."
+		"keep":results_reason.text="The stronghold fell."
+		"time_camps":results_reason.text="At dusk, the side holding more camps wins."
+		_:results_reason.text="Neither faction held an advantage when dusk fell."
+	results_stats.text="CAMPS     You %d  /  Rival %d      |      GAME TIME  %02d:%02d" % [m.frontier_count(0),m.frontier_count(1),int(m.now)/60,int(m.now)%60]
+	results_labor.text="Resources delivered   %d     •     Completed military buildings   %d" % [labor.delivered[0] if labor!=null else 0,facilities.size()]
+	results_menu.show()
 func _process(dt:float):
-	if deployed:
+	if deployed and m.winner<0:
 		acc=minf(acc+dt,0.25)
 		while acc>=0.05:
-			m.step(0.05);labor.tick(0.05);economy_tick(0.05);acc-=0.05
+			m.step(0.05);labor.tick(0.05);economy_tick(0.05);check_session_result();acc-=0.05
+			if m.winner>=0:acc=0.0;break
 		scan_front(dt)
 		draw_units();draw_labor()
 	refresh_hud()
@@ -563,11 +604,11 @@ func world_tap(pixel:Vector2):
 	m.order(0,point,selected)
 	hint="Moving to the selected ground." if selected_site<0 else "Frontier marker selected."
 func _input(e:InputEvent):
-	if not deployed or mobile.fingers.is_empty():return
+	if not deployed or m.winner>=0 or mobile.fingers.is_empty():return
 	if (e is InputEventScreenTouch or e is InputEventScreenDrag) and mobile.feed_touch(e):
 		get_viewport().set_input_as_handled()
 func _unhandled_input(e:InputEvent):
-	if not deployed:return
+	if not deployed or m.winner>=0:return
 	if mobile.feed_touch(e):get_viewport().set_input_as_handled();return
 	if e.device==InputEvent.DEVICE_ID_EMULATION:return
 	if e is InputEventMouseMotion and pointer_start.is_finite():

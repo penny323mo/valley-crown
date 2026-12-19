@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/rebuild-frontier-web.yml, rebuild/web_qa/**]
+    paths: [.github/workflows/rebuild-frontier-web.yml, rebuild/**]
 permissions:
   contents: read
 jobs:

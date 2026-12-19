@@ -75,6 +75,16 @@ func run():
 	check(s.enemy_facilities.has("barracks") and not s.m.enqueue(1,"bow"),"enemy construction cash is not reusable as training money")
 	for i in 600:s.labor.tick(0.05)
 	check(s.m.enqueue(1,"bow"),"enemy paid trained unit requires finished barracks and newly delivered timber")
+	s.m.now=s.MATCH_LIMIT
+	s.check_session_result()
+	check(s.m.winner==s.DRAW and s.results_menu.visible,"no objective advantage at dusk is an explicit draw")
+	s.begin("wardens")
+	s.m.site_state[1].owner=0;s.m.now=s.MATCH_LIMIT
+	s.check_session_result()
+	check(s.m.winner==0 and s.m.victory_reason=="time_camps","one more frontier camp wins a deadline tiebreak")
+	s.begin("riders")
+	check(not s.results_menu.visible and s.m.now==0.0 and s.m.winner==-1,"rematch clears the complete battle")
+
 
 	print(JSON.stringify({"passed":passed,"failed":failed}))
 	quit(1 if failed else 0)
