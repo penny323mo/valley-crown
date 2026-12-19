@@ -25,5 +25,10 @@ func _initialize():
 	l.roster[0].reverse()
 	c.bind_jobs(jobs,board)
 	assert(q.worker_id>=0 and x.worker_id==8)
+	var former=l.roster[0].filter(func(w):return w.id==q.worker_id)[0]
+	former.relocating=true
+	var old_id:int=q.worker_id
+	c.bind_jobs(jobs,board)
+	assert(q.worker_id!=old_id and not c.worker_tick(former,0.1) and x.worker_id==8)
 	print("Construction contract passed")
 	quit()

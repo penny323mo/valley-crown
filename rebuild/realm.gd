@@ -44,7 +44,7 @@ var credits_menu:PanelContainer
 var resource_views:Array=[]
 var labor:RefCounted
 var construction:RefCounted
-var labor_views:Array[Node3D]=[]
+var labor_views:Dictionary={}
 var fort_pieces:Dictionary={}
 var route_line:MeshInstance3D
 var battle_fx:Node3D
@@ -470,7 +470,7 @@ func begin(key:String):
 	battle_fx.clear();m.strike_landed.connect(show_strike)
 	labor=Labor.new(m,route_grid)
 	construction=Construction.new(labor,route_grid);labor.construction=construction.worker_tick
-	for worker in labor_views:worker.queue_free()
+	for worker in labor_views.values():worker.queue_free()
 	labor_views.clear()
 	route_line.mesh=null
 	m.spawn(0,"spear");m.spawn(0,"bow")
@@ -677,14 +677,13 @@ func labor_model()->Node3D:
 	sack.name="Cargo";return n
 func draw_labor():
 	if labor==null:return
-	while labor_views.size()<labor.units.size():
-		var team:int=labor.units[labor_views.size()].team
-		var worker=Rigs.build("labor",team,world_units,m.sides[team].faction)
-		labor_views.append(worker if worker!=null else labor_model())
-	for i in labor_views.size():
-		var n=labor_views[i];n.visible=i<labor.units.size()
-		if not n.visible:continue
-		var p:Dictionary=labor.units[i]
+	var live={}
+	for p in labor.units:
+		live[p.id]=true
+		if not labor_views.has(p.id):
+			var visual=Rigs.build("labor",p.team,world_units,m.sides[p.team].faction)
+			labor_views[p.id]=visual if visual!=null else labor_model()
+		var n:Node3D=labor_views[p.id]
 		n.visible=scout.can_show_mobile(p.team,p.pos)
 		n.position=field(p.pos)
 		Rigs.update_labor(n,p,n.position)
@@ -693,6 +692,11 @@ func draw_labor():
 		if not p.route.is_empty():
 			var v:Vector2=p.route[0]-p.pos
 			if v.length()>1.5:n.rotation.y=atan2(-v.x,-v.y)
+	for id in labor_views.keys():
+		if not live.has(id):
+			labor_views[id].queue_free()
+			labor_views.erase(id)
+	selected_workers=selected_workers.filter(func(id):return live.has(id))
 func update_route(point:Vector2):
 	var starts=m.troops.filter(func(u):return u.team==0 and (selected.is_empty() or u.id in selected))
 	if starts.is_empty():return
@@ -810,11 +814,11 @@ func world_tap(pixel:Vector2):
 	var workers=labor.units.filter(func(u):return u.team==0 and u.pos.distance_to(point)<15.0)
 	if not workers.is_empty():
 		selected_workers=[workers[0].id];selected.clear()
-		hint="點選附近己方據點的糧食、木材或鐵礦。"
+		hint="點空地移動村民，或點資源採集。"
 		return
 	if not selected_workers.is_empty() and selected.is_empty():
-		selected_workers.clear()
-		hint="先選取部隊，再下達命令。"
+		var moved=labor.relocate(selected_workers,point)
+		hint="已派 %d 名村民前往此處待命。" % moved if moved>0 else "村民不能前往此處。"
 		return
 	selected_site=-1
 	for i in range(1,4):

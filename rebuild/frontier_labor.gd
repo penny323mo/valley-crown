@@ -12,6 +12,7 @@ var grid
 var construction:Callable
 var delivered=[0.0,0.0]
 var manual={}
+var relocation={}
 var next_id=0
 func _init(m,g):
 	match_state=m;grid=g
@@ -36,15 +37,46 @@ func tick(dt:float):
 				if person.kind!=task_kind:
 					person.kind=task_kind
 					if person.carry<=0.0:person.phase="out";person.target=Vector2.INF
-				if not construction.is_valid() or not construction.call(person,dt):act(person,dt)
+				if relocation.has(person.id):
+					var goal:Vector2=relocation[person.id]
+					if person.pos.distance_squared_to(goal)>0.001:walk(person,goal,dt)
+				elif not construction.is_valid() or not construction.call(person,dt):act(person,dt)
 				row+=1
 		team_roster.resize(row)
+func relocate(ids:Array,point:Vector2)->int:
+	if not point.is_finite() or not match_state.FIELD.has_point(point) or grid.is_water(point):return 0
+	var moved=0
+	for person in roster[0]:
+		if person.id not in ids:continue
+		var offset=Vector2((moved%3-1)*12.0,float(moved/3)*12.0) if ids.size()>1 else Vector2.ZERO
+		var goal=point+offset
+		if not match_state.FIELD.has_point(goal) or grid.is_water(goal):goal=point
+		relocation[person.id]=goal
+		manual.erase(person.id)
+		person.relocating=true
+		person.building=false
+		person.building_at_site=false
+		person.target=Vector2.INF
+		person.route=PackedVector2Array()
+		person.load=0.0
+		moved+=1
+	return moved
+
+func resume_job(person:Dictionary):
+	relocation.erase(person.id)
+	person.relocating=false
+	person.target=Vector2.INF
+	person.route=PackedVector2Array()
+	# Preserve carried stock even when the worker's previous job changes.
+	person.phase="home" if person.carry>0.0 else "out"
+
 func assign(ids:Array,resource:int,site:int=-1)->int:
 	if resource<0 or resource>2 or site<-1 or site>=SITES.size():return 0
 	if site>=0 and (match_state.site_state[site].owner!=0 or match_state.site_state[site].stock[resource]<=0.001):return 0
 	var ordered=0
 	for person in roster[0]:
 		if person.id not in ids:continue
+		if relocation.has(person.id):resume_job(person)
 		manual[person.id]={"resource":resource,"site":site}
 		person.load=0.0
 		if person.carry<=0.0:person.target=Vector2.INF
@@ -53,6 +85,7 @@ func assign(ids:Array,resource:int,site:int=-1)->int:
 func reset_player_orders():
 	for person in roster[0]:
 		manual.erase(person.id)
+		if relocation.has(person.id):resume_job(person)
 func gathering_point(_team:int,site:int,kind:int)->Vector2:
 	var dir=-1.0 if site in [3,4] else 1.0
 	var offset:Vector2=OFFSETS[kind]*Vector2(dir,1)

@@ -89,6 +89,34 @@ func run():
 	check(s.labor.manual.has(laborer.id) and s.labor.manual[laborer.id].resource==2,"selected villager receives a direct map ore order")
 	check(s.m.bank(0)==bank_before and not s.labor.manual.has(s.labor.roster[0][1].id),"order is worker-specific and never makes resources instantly")
 
+	# A picked worker can leave a task with their real load, then resume it.
+	s.draw_labor()
+	var original_rival:Dictionary=s.labor.roster[1][0]
+	var original_rival_view:Node3D=s.labor_views[original_rival.id]
+	s.m.sides[0].workers[0]+=1
+	s.labor.tick(0.05);s.draw_labor()
+	check(s.labor_views[original_rival.id]==original_rival_view and original_rival_view.get_meta("visual_faction")==s.m.sides[1].faction,"new player worker does not shift the other faction's existing model identity")
+	s.m.sides[0].workers[0]-=1
+	s.labor.tick(0.05)
+	s.selected_workers=[laborer.id];s.selected.clear()
+	laborer.carry=3.0;laborer.carry_kind=1;laborer.phase="home"
+	var destination=Vector2(248,321)
+	var original_bank:float=s.m.bank(0)[1]
+	var other_ids:Array=s.labor.roster[0].filter(func(w):return w.id!=laborer.id).map(func(w):return w.id)
+	s.world_tap(s.camera.unproject_position(s.field(destination)))
+	check(s.labor.relocation.has(laborer.id) and s.selected_workers==[laborer.id] and not other_ids.any(func(id):return s.labor.relocation.has(id)),"selected worker alone receives a ground move and stays selected")
+	elapsed(s,12.0)
+	check(laborer.pos.distance_to(destination)<0.1 and laborer.carry==3.0 and s.m.bank(0)[1]>=original_bank,"relocated worker holds ground and retains carried stock")
+	var moved=Vector2(laborer.pos)
+	var before_delivered=s.labor.delivered[0]
+	elapsed(s,3.0)
+	check(laborer.pos.distance_to(moved)<0.01 and laborer.carry==3.0,"held worker does not slip back to auto-gather")
+	s.world_tap(s.camera.unproject_position(s.field(ore)))
+	check(not s.labor.relocation.has(laborer.id) and laborer.phase=="home" and laborer.carry==3.0,"a resource tap resumes the job and delivers the old bundle first")
+	elapsed(s,10.0)
+	check(laborer.carry!=3.0 and s.labor.delivered[0]>=before_delivered+3.0,"resumed worker fully deposits the carried material without losing it")
+	s.selected_workers.clear()
+
 	var lanes=[[Vector2(300,310),Vector2(690,300),false],[Vector2(300,161),Vector2(690,156),true]]
 	for lane in lanes:
 		var route=s.route_grid.route(lane[0],lane[1])
