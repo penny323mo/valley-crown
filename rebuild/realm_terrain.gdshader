@@ -1,6 +1,8 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_disabled;
 
+uniform sampler2D forest_floor: source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool has_forest_floor=false;
 varying vec3 world_at;
 void vertex() {
 	world_at=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
@@ -26,5 +28,12 @@ void fragment(){
 	float damp=smoothstep(0.0,4.0,abs(p.x-0.6*sin(p.y*0.4)));
 	float wear=smoothstep(0.46,0.75,broad+0.07*grit-0.15*(1.0-damp));
 	ALBEDO=mix(green,soil,wear)*(0.82+0.34*grit);
+	if(has_forest_floor){
+		vec3 photograph=texture(forest_floor,p/3.4).rgb;
+		float leaf_density=smoothstep(0.38,0.72,n(p*0.51)+0.18*n(p*1.27));
+		float brightness=clamp(0.75+dot(photograph,vec3(0.2126,0.7152,0.0722))*1.7,0.78,1.28);
+		vec3 litter=ALBEDO*brightness*vec3(1.13,1.0,0.93);
+		ALBEDO=mix(ALBEDO,litter,0.34+0.62*leaf_density);
+	}
 	ROUGHNESS=0.98;
 }

@@ -1,0 +1,5 @@
+# Woodland and riverbank materials
+
+The photo-derived needle and bark materials come from [Pine Tree 01](https://polyhaven.com/a/pine_tree_01). The stock **949 MB tree mesh is not used**. The crowns are original two-surface meshes with alpha-cutout branch cards and four distinct silhouettes, sharing one 512px atlas. Other authentic source assets: [Forest Ground 04](https://polyhaven.com/a/forest_ground_04) and [Rock Moss Set 01](https://polyhaven.com/a/rock_moss_set_01). All three are [Poly Haven CC0](https://polyhaven.com/license); no reference-game assets used. Resized textures to 512px; RGB and alpha combined into the fixed pine atlas. Original map URL, size and integrity values are in the manifest.
+
+Build prerequisites: Python 3 + Pillow. Run `python3 stage_landscape.py rebuild/art/landscape` with `landscape_sources.json` beside the script before Godot import. The stage is noninteractive and stops on mismatched bytes. Keep the generated directory out of commits if equivalent CI staging is enabled. Terrain source is optional visually, but require all generated files for a curated release.

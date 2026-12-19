@@ -180,11 +180,14 @@ func ribbon(r:Node3D,points:Array,width:float,y:float,kind:int)->MeshInstance3D:
 			float mud=0.5+sin(UV.y*6.3+UV.x*10.0)*0.28+sin(UV.y*15.3)*0.1;
 			ALBEDO=mix(vec3(0.21,0.155,0.10),vec3(0.32,0.24,0.162),mud);
 		}else{
-			float current=sin(UV.y*8.0+UV.x*26.0+sin(UV.y*2.3)-TIME*1.0);
+			float drift=UV.y-TIME*0.32;
+			float current=sin(drift*10.0+UV.x*33.0+sin(drift*2.1)*2.0);
+			float surface=sin(drift*25.0+UV.x*51.0+sin(drift*5.0)*2.7);
+			float shimmer=pow(max(0.0,0.54*current+0.46*surface),3.3)*(1.0-center*0.87);
 			float shoal=smoothstep(0.22,0.70,center+waves);
-			ALBEDO=mix(vec3(0.052,0.115,0.126),vec3(0.116,0.202,0.182),shoal)+0.005*current;
+			ALBEDO=mix(vec3(0.052,0.115,0.126),vec3(0.116,0.202,0.182),shoal)+0.009*current+vec3(0.050,0.072,0.069)*shimmer;
 		}
-		ROUGHNESS=0.94; ALPHA=mask;
+		ROUGHNESS=kind==0?0.94:0.49; ALPHA=mask;
 	}"""
 	var sm=ShaderMaterial.new();sm.shader=sh;sm.set_shader_parameter("kind",kind);n.material_override=sm
 	n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;r.add_child(n);return n

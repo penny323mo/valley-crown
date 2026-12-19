@@ -46,4 +46,13 @@ func capture():
 	scene.draw_units()
 	scene.refresh_hud()
 	if not await save("03-realm-play.png"):quit(1);return
+	if "route_grid" in scene and ("shallow" in scene.route_grid) and scene.route_grid.shallow:
+		scene.pan=Vector2(-1.2,-1.8);scene.zoom=14.2;scene.camera.size=scene.zoom;scene.frame_camera()
+		var north=Vector2(451,144)
+		scene.update_route(north)
+		scene.m.order(0,north,scene.selected)
+		for i in range(235):
+			scene.m.step(0.05);scene.economy_tick(0.05)
+		scene.scan_front(0.0,true);scene.draw_units();scene.draw_labor();scene.refresh_hud()
+		if not await save("04-northern-ford.png"):quit(1);return
 	quit(0)

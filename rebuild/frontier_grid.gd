@@ -1,9 +1,13 @@
 extends RefCounted
 # Simulation coordinates, with an actual river corridor crossing on the bridge.
 const GAP_Y=Vector2(354,383)
+const FORD_Y=Vector2(129,159)
+const FORD=Vector2(451,144)
 const BENDS=[Vector2(447,-108),Vector2(483,24),Vector2(447,156),Vector2(488.25,288),Vector2(513,380.4),Vector2(496.5,486),Vector2(575.7,618)]
 var grid=AStarGrid2D.new()
-func _init():
+var shallow=false
+func _init(enable_ford:bool=false):
+	shallow=enable_ford
 	grid.region=Rect2i(2,8,92,35)
 	grid.cell_size=Vector2(10,10)
 	grid.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
@@ -12,8 +16,16 @@ func _init():
 		for x in range(2,94):
 			var p=Vector2(x,y)*10
 			if is_water(p):grid.set_point_solid(Vector2i(x,y))
+			elif ford_ground(p):grid.set_point_weight_scale(Vector2i(x,y),1.30)
+func ford_ground(p:Vector2)->bool:
+	return shallow and p.y>=FORD_Y.x and p.y<=FORD_Y.y and p.distance_to(FORD)<42.0 and channel(p)
+func movement_at(p:Vector2,mounted:bool)->float:
+	if not ford_ground(p):return 1.0
+	return 0.84 if mounted else 0.62
 func is_water(p:Vector2)->bool:
-	if p.y>=GAP_Y.x and p.y<=GAP_Y.y:return false
+	if (p.y>=GAP_Y.x and p.y<=GAP_Y.y) or ford_ground(p):return false
+	return channel(p)
+func channel(p:Vector2)->bool:
 	for i in range(BENDS.size()-1):
 		if Geometry2D.get_closest_point_to_segment(p,BENDS[i],BENDS[i+1]).distance_to(p)<30.0:return true
 	return false

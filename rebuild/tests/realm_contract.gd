@@ -65,13 +65,31 @@ func run():
 	check(s.labor.manual.has(laborer.id) and s.labor.manual[laborer.id].resource==2,"selected villager receives a direct map ore order")
 	check(s.m.bank(0)==bank_before and not s.labor.manual.has(s.labor.roster[0][1].id),"order is worker-specific and never makes resources instantly")
 
-	var river=s.route_grid.route(Vector2(300,180),Vector2(690,175))
-	check(river.size()>4 and Array(river).any(func(q):return q.y>=354.0 and q.y<=383.0 and q.x>480.0 and q.x<540.0),"route crosses the actual bridge rather than cutting through river")
-	var clear=true
-	for i in range(1,river.size()):
-		for j in range(1,8):
-			clear=clear and not s.route_grid.is_water(river[i-1].lerp(river[i],float(j)/8.0))
-	check(clear,"routed segments stay out of water")
+	var lanes=[[Vector2(300,310),Vector2(690,300),false],[Vector2(300,161),Vector2(690,156),true]]
+	for lane in lanes:
+		var route=s.route_grid.route(lane[0],lane[1])
+		var from:Vector2=lane[0]
+		var clear=true;var crossed=false
+		for at in route:
+			for j in range(1,31):
+				var q=from.lerp(at,float(j)/30.0)
+				clear=clear and not s.route_grid.is_water(q)
+				if s.route_grid.channel(q):
+					crossed=crossed or (s.route_grid.ford_ground(q) if lane[2] else q.y>=354.0 and q.y<=383.0)
+			from=at
+		check(clear and crossed,"crosses the appropriate bridge or ford without stepping in deep water")
+	check(s.route_grid.movement_at(Vector2(451,144),false)<s.route_grid.movement_at(Vector2(451,144),true),"horses and foot troops ford differently")
+	var probe=preload("res://skirmish.gd").new()
+	probe.ai_enabled=false
+	probe.spawn(0,"bow");probe.spawn(1,"spear");probe.spawn(1,"bow")
+	var chosen=probe.troops[0];var rear=probe.troops[1];var mark=probe.troops[2]
+	chosen.pos=Vector2(320,220);rear.pos=Vector2(354,220);mark.pos=Vector2(396,220)
+	probe.player_can_see=func(_p):return false
+	check(not probe.focus_enemy(0,[chosen.id],mark.id),"unseen hostile cannot be commanded as a tracked target")
+	probe.player_can_see=func(_p):return true
+	check(probe.focus_enemy(0,[chosen.id],mark.id),"visible enemy takes explicit command priority")
+	probe.step(0.05)
+	check(mark.hp<66 and rear.hp==95,"focused archer hits commanded enemy instead of closer distractor")
 	if OS.get_environment("VC_REQUIRE_FORT")=="1":
 		check(s.fort_pieces.size()==5,"five imported verified fort pieces used")
 	if OS.get_environment("VC_REQUIRE_SETTLEMENT_MODELS")=="1":

@@ -28,6 +28,7 @@ var enemy_home_defense=false
 var route_grid
 var external_labor=false
 var production_gate:Callable
+var player_can_see:Callable
 func _init(player_faction:String="wardens"):
 	if not FACTIONS.has(player_faction): player_faction="wardens"
 	var rival="riders" if player_faction=="wardens" else "wardens"
@@ -85,13 +86,25 @@ func order(team:int,point:Vector2,ids:Array=[],disengage:bool=false):
 	for i in group.size():
 		var offset=Vector2((i%3-1)*17,(i/3)*16)
 		group[i].disengage=disengage
+		group[i].focus=-1
 		group[i].goal=(point+offset).clamp(FIELD.position,FIELD.end-Vector2.ONE)
+func focus_enemy(team:int,ids:Array,target_id:int)->bool:
+	if ids.is_empty() or winner!=-1:return false
+	var candidates=troops.filter(func(v):return v.id==target_id and v.team!=team and v.hp>0)
+	if candidates.is_empty():return false
+	var foe:Dictionary=candidates[0]
+	if team==0 and player_can_see.is_valid() and not player_can_see.call(foe.pos):return false
+	var did=false
+	for unit in troops:
+		if unit.team==team and unit.hp>0 and unit.id in ids:
+			unit.disengage=false;unit.focus=foe.id;unit.goal=foe.pos;did=true
+	return did
 func damage(attacker:String,defender:String)->float:
 	return TYPES[attacker].hit*(1.9 if COUNTER[attacker]==defender else 1.0)
 func spawn(team:int,kind:String,origin:Vector2=Vector2.INF):
 	serial+=1
 	var home=SITES[team*4]+Vector2((1 if team==0 else -1)*24,(serial%5-2)*11) if not origin.is_finite() else origin
-	troops.append({"id":serial,"team":team,"kind":kind,"pos":home,"goal":sides[team].rally,"hp":float(TYPES[kind].hp),"wait":0.0,"disengage":false,"route_goal":Vector2.INF,"route":PackedVector2Array()})
+	troops.append({"id":serial,"team":team,"kind":kind,"pos":home,"goal":sides[team].rally,"hp":float(TYPES[kind].hp),"wait":0.0,"disengage":false,"focus":-1,"route_goal":Vector2.INF,"route":PackedVector2Array()})
 func gather(team:int,dt:float):
 	for resource in 3:
 		var remaining=sides[team].workers[resource]*dt
@@ -152,6 +165,17 @@ func step(dt:float):
 			walk_combatant(u,spec.speed*dt)
 			if u.pos.distance_to(u.goal)<0.01:u.disengage=false
 			continue
+		if u.focus>=0:
+			var locked=troops.filter(func(v):return v.id==u.focus and v.hp>0)
+			if not locked.is_empty() and (u.team!=0 or not player_can_see.is_valid() or player_can_see.call(locked[0].pos)):
+				var foe:Dictionary=locked[0]
+				if u.pos.distance_to(foe.pos)<=spec.range:
+					if u.wait==0.0:foe.hp-=damage(u.kind,foe.kind);u.wait=1.0
+				else:
+					if foe.pos.distance_to(u.goal)>12.0:u.goal=foe.pos
+					walk_combatant(u,spec.speed*dt)
+				continue
+			u.focus=-1
 		var closest={}
 		var best=INF
 		for v in troops:
@@ -201,5 +225,5 @@ func walk_combatant(unit:Dictionary,distance:float):
 		unit.route_goal=unit.goal
 		unit.route=route_grid.route(unit.pos,unit.goal)
 	if unit.route.is_empty():return
-	unit.pos=unit.pos.move_toward(unit.route[0],distance)
+	unit.pos=unit.pos.move_toward(unit.route[0],distance*route_grid.movement_at(unit.pos,unit.kind=="horse"))
 	if unit.pos.distance_to(unit.route[0])<0.011:unit.route.remove_at(0)

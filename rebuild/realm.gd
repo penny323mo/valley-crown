@@ -1,4 +1,6 @@
 extends Node3D
+const FrontierFlora=preload("res://frontier_flora.gd")
+var flora=FrontierFlora.new()
 const FrontierLocale=preload("res://frontier_locale.gd")
 var locale=FrontierLocale.new()
 const Match=preload("res://skirmish.gd")
@@ -24,7 +26,7 @@ const IVORY=Color("#ded3b6")
 const MUTED=Color("#a49f8a")
 const GOLD=Color("#c8a66d")
 var m=Match.new()
-var route_grid=Grid.new()
+var route_grid=Grid.new(true)
 var scout=Scout.new()
 var fog_layer:MeshInstance3D
 var map_props:Array=[]
@@ -59,6 +61,7 @@ var realm_faction="wardens"
 var world_units:Node3D
 var buildings:Node3D
 var tags:Array[Label]=[]
+var ford_tag:Label
 var unit_views:Dictionary={}
 var selected:Array=[]
 var selected_workers:Array=[]
@@ -199,7 +202,8 @@ func keep(at:Vector3,team:int):
 
 func tree(p:Vector3):
 	obstacles.append(p)
-	var visual=art_work.woodland(self,p)
+	var visual=flora.tree(self,p)
+	if visual==null:visual=art_work.woodland(self,p)
 	map_props.append({"visual":visual,"point":board(p)})
 
 func resource_layout():
@@ -219,6 +223,10 @@ func landscape():
 	world_units=Node3D.new();add_child(world_units)
 	route_line=MeshInstance3D.new();route_line.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(route_line)
 	var soil=ShaderMaterial.new();soil.shader=TERRAIN
+	var detail=flora.ground()
+	if detail:
+		soil.set_shader_parameter("forest_floor",detail)
+		soil.set_shader_parameter("has_forest_floor",true)
 	var ground=block(self,Vector3(0,-0.25,0),Vector3(33,0.50,22),"#676a4c")
 	ground.material_override=soil
 	var bends=[Vector3(-1.0,0,-11),Vector3(0.1,0,-7),Vector3(-1.0,0,-3),Vector3(0.25,0,1),Vector3(1.0,0,3.8),Vector3(0.5,0,7),Vector3(2.9,0,11)]
@@ -232,6 +240,12 @@ func landscape():
 		block(bridge,Vector3(-1.38+i*0.196,0.10,3.45),Vector3(0.183,0.14,0.88),"#554c3a" if i%4 else "#655744")
 	for signum in [-1,1]:block(bridge,Vector3(0.11,0.29,3.45+signum*0.42),Vector3(3.11,0.12,0.09),"#483c2b")
 	map_props.append({"visual":bridge,"point":Match.SITES[2]})
+	var shallow=Node3D.new();shallow.position=field(Grid.FORD);add_child(shallow)
+	for i in 17:
+		var at=Vector3(-1.01+float(i%6)*0.41,0.08,-0.38+0.22*(i/6))
+		var step_stone=pillar(shallow,at,rng.randf_range(0.15,0.24),rng.randf_range(0.09,0.16),"#777460",0.87,7)
+		step_stone.rotation.y=rng.randf_range(0,TAU)
+	map_props.append({"visual":shallow,"point":Grid.FORD})
 	for i in 126:
 		var x=rng.randf_range(-15.7,15.7);var z=rng.randf_range(-10,10)
 		if (absf(x)>12.1 or absf(z)>5.1 or (absf(x)>4.1 and z<-2.2)) and Match.SITES.all(func(v):return field(v).distance_to(Vector3(x,0,z))>1.7):
@@ -239,8 +253,13 @@ func landscape():
 	for i in 39:
 		var x=rng.randf_range(-15,15);var z=rng.randf_range(-9,9)
 		if absf(x)>13 or absf(z)>6:
-			var rock=pillar(self,Vector3(x,0.11,z),rng.randf_range(0.28,0.68),rng.randf_range(0.37,0.85),"#77796d",0.52,6)
-			rock.rotation.y=rng.randf_range(0,TAU)
+			var radius=rng.randf_range(0.28,0.68)
+			var height=rng.randf_range(0.37,0.85)
+			var yaw=rng.randf_range(0,TAU)
+			var rock=flora.boulder(self,Vector3(x,0,z),2.0*radius,i)
+			if rock==null:
+				rock=pillar(self,Vector3(x,0.11,z),radius,height,"#77796d",0.52,6)
+				rock.rotation.y=yaw
 			map_props.append({"visual":rock,"point":board(rock.position)})
 	for i in Match.SITES.size():
 		var p=field(Match.SITES[i]);var pre=buildings.get_child_count()
@@ -324,13 +343,15 @@ func make_hud():
 		var node=label(canvas,FrontierLocale.LOCATIONS[i],Vector2.ZERO,12)
 		node.add_theme_color_override("font_outline_color",Color("#20261d"));node.add_theme_constant_override("outline_size",6)
 		tags.append(node)
+	ford_tag=label(canvas,"北面淺灘",Vector2.ZERO,12)
+	ford_tag.add_theme_constant_override("outline_size",5)
 	box=ReferenceRect.new();box.mouse_filter=Control.MOUSE_FILTER_IGNORE;box.editor_only=false;box.border_color=GOLD;canvas.add_child(box);box.hide()
 	start_menu=PanelContainer.new();start_menu.position=Vector2(190,116);start_menu.size=Vector2(580,293)
 	start_menu.add_theme_stylebox_override("panel",panel_style(Color("#17201ff7"),GOLD));canvas.add_child(start_menu)
 	var body=Control.new();body.custom_minimum_size=Vector2(554,269);start_menu.add_child(body)
 	label(body,"戰役　01　／　渡河爭鋒",Vector2(8,4),12,MUTED)
 	label(body,"雙旗渡口",Vector2(8,21),32,GOLD)
-	label(body,"一條渡橋，兩座堡壘。先探索，再決定向哪邊擴張。",Vector2(8,66),16)
+	label(body,"橋樑或北面淺灘。先探索，再決定從哪邊渡河。",Vector2(8,66),16)
 	label(body,"連續守住兩個據點 120 秒，或攻陷敵堡，即可取勝。",Vector2(8,93),15,MUTED)
 	var left_column=plate(body,Vector2(8,131),Vector2(260,133));left_column.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	var right_column=plate(body,Vector2(284,131),Vector2(260,133));right_column.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -370,7 +391,8 @@ func show_briefing():
 	results_menu.hide();deployed=false;mobile.reset_gesture();fog_layer.hide();start_menu.show();apply_fog()
 func begin(key:String):
 	realm_faction=key;results_menu.hide()
-	m=Match.new(key);m.route_grid=route_grid;m.external_labor=true;m.production_gate=production_origin;labor=Labor.new(m,route_grid)
+	m=Match.new(key);m.route_grid=route_grid;m.external_labor=true;m.production_gate=production_origin;m.player_can_see=func(point):return scout.state(point)==Scout.VISIBLE
+	labor=Labor.new(m,route_grid)
 	construction=Construction.new(labor,route_grid);labor.construction=construction.worker_tick
 	for worker in labor_views:worker.queue_free()
 	labor_views.clear()
@@ -487,6 +509,8 @@ func refresh_hud():
 		enemy_hp="%d 生命" % maxf(m.sides[1].hp,0)
 	var remaining=maxi(0,ceili(MATCH_LIMIT-m.now))
 	objective.text="據點計時 %d／120 秒　　敵堡 %s　　剩餘 %02d:%02d" % [m.territory_hold[0],enemy_hp,remaining/60,remaining%60]
+	ford_tag.position=camera.unproject_position(field(Grid.FORD)+Vector3(0,0.1,0.62))-Vector2(ford_tag.size.x/2,0)
+	ford_tag.visible=not deployed or scout.state(Grid.FORD)!=Scout.UNKNOWN
 	var q=s.queue
 	for i in resource_views.size():
 		for kind in 3:
@@ -644,6 +668,13 @@ func world_tap(pixel:Vector2):
 		else:place(world)
 		return
 	var point=board(world)
+	if not selected.is_empty():
+		var foe=m.troops.filter(func(u):return u.team!=0 and u.pos.distance_to(point)<20.0 and scout.state(u.pos)==Scout.VISIBLE)
+		if not foe.is_empty() and m.focus_enemy(0,selected,foe[0].id):
+			hint="已下令攻擊目標敵軍。";return
+		if point.distance_to(Grid.FORD)<48 and scout.state(Grid.FORD)>Scout.UNKNOWN:
+			update_route(point);m.order(0,point,selected)
+			hint="由北面淺灘渡河，步兵涉水較慢。";return
 	var own=m.troops.filter(func(u):return u.team==0 and u.pos.distance_to(point)<17)
 	if not own.is_empty():
 		selected=[own[0].id];selected_workers.clear();return

@@ -9,12 +9,16 @@ const assert=require('node:assert/strict');
   await page.goto('http://127.0.0.1:8080',{waitUntil:'domcontentloaded',timeout:60000});
   await page.waitForFunction(()=>window.__frontierQA?.buttons,null,{timeout:90000});
   const state=()=>page.evaluate(()=>window.__frontierQA);
-  async function click(pt){
+  async function browserPoint(pt){
    assert(pt,'expected target');
    const canvas=page.locator('canvas'); const bb=await canvas.boundingBox();
    const pixels=await canvas.evaluate(c=>[c.width,c.height]);
    const [x,y]=pt.map((q,i)=>q/pixels[i]*(i?bb.height:bb.width)+(i?bb.y:bb.x));
    assert(x>=0&&y>=0&&x<width&&y<height, 'target outside viewport '+[x,y]);
+   return {x,y,bb,pixels};
+  }
+  async function click(pt){
+   const {x,y,bb,pixels}=await browserPoint(pt);
    console.log(JSON.stringify({phase:"tap",width,height,mobile,pointer:[x,y],requested:pt,canvasRect:bb,pixels}));
    if(mobile) await page.touchscreen.tap(x,y); else await page.mouse.click(x,y);
   }
@@ -34,16 +38,100 @@ const assert=require('node:assert/strict');
   pre=await state();
   const chosen=pre.units.find(u=>pre.selected.includes(u.id));
   assert(chosen,'selected unit was not a current friendly');
+  let group=[];
+  const cdp=mobile?await page.context().newCDPSession(page):null;
+  if(cdp){
+   // Select both already settled opening troops with one continuous contact.
+   // This changes the one-unit selection established by the previous tap.
+   assert.equal(pre.selected.length,1);
+   group=pre.units.slice(0,2);
+   const pts=await Promise.all(group.map(u=>browserPoint(u.screen)));
+   const low={x:Math.floor(Math.min(...pts.map(p=>p.x))-12),y:Math.floor(Math.min(...pts.map(p=>p.y))-13)};
+   const high={x:Math.ceil(Math.max(...pts.map(p=>p.x))+12),y:Math.ceil(Math.max(...pts.map(p=>p.y))+13)};
+   assert(low.x>=0&&low.y>=0&&high.x<width&&high.y<height,'drag box outside the canvas');
+   const send=(type,p)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:p?[{...p,id:19}]:[]});
+   await send('touchStart',low);
+   try {
+    await send('touchMove',{x:Math.round((low.x+high.x)/2),y:Math.round((low.y+high.y)/2)});
+    await send('touchMove',high);
+    await page.screenshot({path:'frontier-drag-active-'+width+'x'+height+'.png'});
+   } finally {await send('touchEnd',null);}
+   try{
+    await page.waitForFunction(ids=>ids.every(id=>window.__frontierQA.selected.includes(id)),group.map(u=>u.id),{timeout:12000});
+   }catch(err){
+    console.error(JSON.stringify({phase:'drag-box-failure',width,low,high,expected:group.map(u=>u.id),observed:await state()}));throw err;
+   }
+   pre=await state();
+   console.log(JSON.stringify({phase:'one-finger-drag-box',width,height,low,high,selected:pre.selected}));
+  }
   assert(pre.plots.length>=2);
   await click(pre.plots[0]);
   await page.waitForFunction(({id,pos})=>{let u=window.__frontierQA.units.find(i=>i.id===id);return u&&Math.hypot(...u.pos.map((x,i)=>x-pos[i]))>8;},chosen);
+  if(cdp){
+   const changed=({before,after})=>Math.hypot(before[0]-after[0],before[1]-after[1]);
+   await page.waitForFunction(group=>group.every(old=>{
+    const current=window.__frontierQA.units.find(u=>u.id===old.id);
+    return current && Math.hypot(current.goal[0]-old.goal[0],current.goal[1]-old.goal[1])>12 && Math.hypot(current.pos[0]-old.pos[0],current.pos[1]-old.pos[1])>8;
+   }),group,{timeout:20000});
+   const post=await state();
+   assert(group.every(old=>post.selected.includes(old.id)));
+   console.log(JSON.stringify({phase:'move-after-box',width,height,group:group.map(old=>{const u=post.units.find(x=>x.id===old.id);return {id:u.id,goalDelta:changed({before:old.goal,after:u.goal}),displacement:changed({before:old.pos,after:u.pos})};})}));
+   await page.screenshot({path:'frontier-box-move-'+width+'x'+height+'.png'});
+  }
   const actions=(await state()).buttons;
   const build=actions.cottage || actions[Object.keys(actions).find(k=>/(cottage|house)/i.test(k))];
   await click(build);await click((await state()).plots.at(-1));
   await page.waitForFunction(()=>window.__frontierQA.jobs+window.__frontierQA.cottages>=1);
   await page.screenshot({path:'frontier-'+width+'x'+height+'.png'});
+  if(process.env.FRONTIER_FULL_MATCH==='1' && !mobile){
+   // Keep playing by real input: finish the cottage, save timber, add a barracks, then train.
+   try {
+    await page.waitForFunction(()=>window.__frontierQA.results_visible ||
+      (window.__frontierQA.bank[1]>=70&&window.__frontierQA.plots.length>0),null,{timeout:160000});
+    let battle=await state();
+    if(!battle.results_visible){
+     await click(battle.buttons.barracks);await click(battle.plots[0]);
+     await page.waitForFunction(()=>window.__frontierQA.results_visible ||
+       window.__frontierQA.construction.some(([kind,team])=>kind==='barracks'&&team===0) ||
+       window.__frontierQA.production.includes('barracks'),null,{timeout:15000});
+     console.log(JSON.stringify({phase:'paid-barracks',construction:(await state()).construction}));
+     await page.waitForFunction(()=>window.__frontierQA.results_visible ||
+       (window.__frontierQA.production.includes('barracks')&&window.__frontierQA.bank[0]>=30&&window.__frontierQA.bank[1]>=20),null,{timeout:140000});
+     battle=await state();
+     if(!battle.results_visible){
+      await click(battle.buttons.spear);
+      console.log(JSON.stringify({phase:'recruit-from-barracks',production:battle.production,bank:battle.bank}));
+      await page.screenshot({path:'frontier-full-barracks.png'});
+     }
+    }
+   } catch (err) {
+    console.error(JSON.stringify({phase:'active-match-actions-failure',state:await state()}));
+    throw err;
+   }
+   // No time changes or internal model mutations. Play the normal real-time match.
+   // A legitimate AI defeat is sufficient; if the AI is passive, await dusk.
+   const early=await state();
+   const start=Date.now();
+   let ended=early;
+   const budget=Number(process.env.FRONTIER_MATCH_WALL_MS || 20*60*1000);
+   while(Date.now()-start<budget){
+    ended=await state();
+    if(ended.results_visible)break;
+    await page.waitForTimeout(2500);
+   }
+   assert(ended.results_visible,'Full match did not finish; latest state '+JSON.stringify(ended));
+   assert([0,1,2].includes(ended.outcome) && ['territory','keep','time_camps','time_draw'].includes(ended.outcome_reason));
+   assert(ended.session_time>0&&ended.session_time<=721,'normal simulation bounds');
+   console.log(JSON.stringify({phase:'full-match',seconds:ended.session_time,wallMs:Date.now()-start,outcome:ended.outcome,reason:ended.outcome_reason,title:ended.result_title}));
+   await page.screenshot({path:'frontier-full-result.png'});
+   await click(ended.buttons['再戰一場']);
+   await page.waitForFunction(f=>{const n=window.__frontierQA;return n&&n.deployed&&!n.results_visible&&n.faction===f&&n.session_time<30&&n.jobs===0&&n.cottages===0&&n.units.length>=2},ended.faction,{timeout:15000});
+   const fresh=await state();
+   assert.equal(fresh.outcome,-1);
+   await page.screenshot({path:'frontier-full-rematch.png'});
+   console.log(JSON.stringify({phase:'full-rematch',after:fresh.session_time,faction:fresh.faction,outcome:fresh.outcome}));
+  }
   if(mobile){
-   const cdp=await page.context().newCDPSession(page);
    const old=await state(), px=Math.floor(width*0.5), py=Math.floor(height*0.43);
    const pair=(dist,shift=0)=>[{x:px-dist+shift,y:py,id:1},{x:px+dist+shift,y:py,id:2}];
    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:pair(30)});

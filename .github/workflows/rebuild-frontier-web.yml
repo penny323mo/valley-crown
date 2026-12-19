@@ -10,7 +10,7 @@ jobs:
   qa:
     if: github.repository == 'penny323mo/valley-crown'
     runs-on: ubuntu-24.04
-    timeout-minutes: 24
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -18,6 +18,8 @@ jobs:
       - name: Prepare asset dependencies
         run: sudo apt-get update -qq && sudo apt-get install -y python3-pil fonts-noto-cjk python3-fonttools
       - name: Export and replay in Chromium
+        env:
+          FRONTIER_FULL_MATCH: ${{ (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[full-web]')) && '1' || '0' }}
         run: bash rebuild/web_qa/export-and-replay.sh "$GITHUB_WORKSPACE/rebuild" "$RUNNER_TEMP/frontier-web-output"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

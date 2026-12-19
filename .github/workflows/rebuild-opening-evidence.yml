@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: c43096b88323f40c33cbb6889ae60d7b08b31d62
+          ref: 1688b34d2c94c92fac21056e0441adb130d14c41
           path: baseline
           sparse-checkout: rebuild
           persist-credentials: false
@@ -35,10 +35,12 @@ jobs:
           "$engine" --headless --path rebuild --script tests/skirmish_matrix.gd | tee "$out/matches.log"
           /usr/bin/python3 rebuild/tools/pull_fort.py
           /usr/bin/python3 rebuild/tools/pull_settlement.py "$GITHUB_WORKSPACE/rebuild/art/settlement"
+          /usr/bin/python3 rebuild/tools/stage_landscape.py "$GITHUB_WORKSPACE/rebuild/art/landscape"
           /usr/bin/python3 rebuild/tools/subset_frontier_fonts.py
           bash rebuild/tools/stage_units.sh "$GITHUB_WORKSPACE"
           mkdir -p baseline/rebuild/art
           cp -R rebuild/art/fort baseline/rebuild/art/fort
+          cp -R rebuild/art/settlement baseline/rebuild/art/settlement
           cp -R rebuild/art/frontier_units baseline/rebuild/art/frontier_units
           cp -R rebuild/ui/fonts baseline/rebuild/ui/
           /usr/bin/python3 baseline/rebuild/tools/subset_frontier_fonts.py
@@ -48,6 +50,7 @@ jobs:
           "$engine" --headless --path rebuild --script tests/frontier_mobile_contract.gd | tee "$out/mobile-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_rig_contract.gd | tee "$out/rig-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_scout_contract.gd | tee "$out/scout-checks.log"
+          "$engine" --headless --path rebuild --script tests/frontier_flora_contract.gd | tee "$out/flora-checks.log"
           "$engine" --headless --path rebuild --script tests/locale_contract.gd | tee "$out/locale-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_construction_contract.gd | tee "$out/construction-checks.log"
           mkdir -p "$out/before" "$out/after"
@@ -57,6 +60,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rebuild-authored-settlement
+          name: rebuild-crossings-and-contextual-orders
           path: ${{ runner.temp }}/rebuild-output/
           retention-days: 30

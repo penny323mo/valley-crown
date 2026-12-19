@@ -85,6 +85,6 @@ func act(p:Dictionary,dt:float):
 func walk(p:Dictionary,target:Vector2,dt:float)->bool:
 	if p.target!=target:p.target=target;p.route=grid.route(p.pos,target)
 	if p.route.is_empty():return p.pos.distance_to(target)<15.0
-	p.pos=p.pos.move_toward(p.route[0],SPEED*dt)
+	p.pos=p.pos.move_toward(p.route[0],SPEED*dt*grid.movement_at(p.pos,false))
 	if p.pos.distance_to(p.route[0])<=0.01:p.route.remove_at(0)
 	return p.route.is_empty()

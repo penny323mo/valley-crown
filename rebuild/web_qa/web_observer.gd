@@ -13,6 +13,15 @@ func snapshot():
 	for n in realm.find_children("*","Button",true,false):
 		if n.is_visible_in_tree() and not n.disabled:s.buttons[n.get_meta("qa_action",n.text)]=xy(screen*n.get_global_rect().get_center())
 	if realm.deployed:
+		s.bank=realm.m.bank(0)
+		s.production=realm.facilities.keys()
+		s.construction=realm.building_jobs.map(func(j):return [j.kind,j.team])
+		s.session_time=realm.m.now
+		s.outcome=realm.m.winner
+		s.outcome_reason=realm.m.victory_reason
+		s.results_visible=realm.results_menu.visible
+		s.result_title=realm.results_title.text
+		s.faction=realm.realm_faction
 		for u in realm.m.troops:
 			if u.team!=0:continue
 			s.units.append({"id":u.id,"pos":xy(u.pos),"goal":xy(u.goal),"screen":xy(screen*realm.camera.unproject_position(realm.field(u.pos)))})
