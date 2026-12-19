@@ -162,6 +162,29 @@ func enemy():
 		elif frontier_count(0)>=2:
 			target=2 if site_state[2].owner==0 else (1 if site_state[1].owner==0 else 3)
 		order(1,SITES[target])
+# A completed facility owns its own FIFO. Keep the shared population/queue
+# cap, and keep the old single FIFO when no scene production gate is present.
+func active_production(team:int)->Array:
+	var active:Array=[]
+	var origins:Array[Vector2]=[]
+	for job in sides[team].queue:
+		var origin:Vector2=job.origin
+		if origin in origins:continue
+		origins.append(origin)
+		active.append(job)
+	return active
+
+func update_production(team:int,dt:float):
+	var done:Array=[]
+	for job in active_production(team):
+		job.left-=dt
+		if job.left<=0.000001:
+			done.append(job)
+			spawn(team,job.kind,job.origin)
+	if not done.is_empty():
+		var q:Array=sides[team].queue
+		for job in done:q.erase(job)
+
 func step(dt:float):
 	if dt<=0.0 or winner!=-1:return
 	now+=dt
@@ -170,12 +193,7 @@ func step(dt:float):
 		enemy()
 	for team in 2:
 		if not external_labor:gather(team,dt)
-		var q=sides[team].queue
-		if not q.is_empty():
-			q[0].left-=dt
-			if q[0].left<=0:
-				var job=q.pop_front()
-				spawn(team,job.kind,job.get("origin",Vector2.INF))
+		update_production(team,dt)
 	for u in troops:
 		if u.hp<=0:continue
 		var spec=TYPES[u.kind]

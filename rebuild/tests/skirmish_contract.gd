@@ -91,6 +91,18 @@ func run():
 	check(rear.goal==Vector2(352,104) and split.sides[0].rally==original_rally,"detachment order leaves rear group and reinforcement rally alone")
 	elapsed(split,3)
 	check(not detachment.disengage and detachment.pos.x<350.0,"withdrawal ends at destination")
+	var lanes=Match.new("riders");lanes.ai_enabled=false;lanes.external_labor=true
+	var barracks=Vector2(140,194);var stable=Vector2(121,336)
+	lanes.production_gate=func(_team,kind):return stable if kind=="horse" else barracks
+	lanes.sides[0].bank=[150.0,140.0,30.0]
+	check(lanes.enqueue(0,"spear") and lanes.enqueue(0,"bow") and lanes.enqueue(0,"horse"),"training deducts resources and records physical origin")
+	check(lanes.bank(0)==[57.0,70.0,15.0] and lanes.active_production(0).map(func(j):return j.kind)==["spear","horse"],"barracks and stable active at once; bow queues behind spear")
+	elapsed(lanes,6)
+	check(lanes.troops.size()==1 and lanes.troops[0].kind=="spear" and lanes.sides[0].queue[0].left==7.0,"waiting unit does not get earlier elapsed time")
+	elapsed(lanes,1)
+	check(lanes.troops.size()==2 and lanes.troops[1].kind=="horse" and lanes.sides[0].queue[0].left<6.1,"cavalry completes independently while barracks trains the archer")
+	elapsed(lanes,6)
+	check(lanes.troops.size()==3 and lanes.troops[2].kind=="bow" and lanes.sides[0].queue.is_empty(),"barracks FIFO and stable completion both preserved")
 	var p=load("res://prototype.tscn").instantiate();root.add_child(p)
 	await process_frame
 	check(p.scores!=null and p.match_state.sides.size()==2,"playable scene loads")

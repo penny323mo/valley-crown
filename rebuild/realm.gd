@@ -614,11 +614,11 @@ func refresh_hud():
 	objective.text="據點計時 %d／120 秒　　敵堡 %s　　剩餘 %02d:%02d" % [m.territory_hold[0],enemy_hp,remaining/60,remaining%60]
 	ford_tag.position=camera.unproject_position(field(Grid.FORD)+Vector3(0,0.1,0.62))-Vector2(ford_tag.size.x/2,0)
 	ford_tag.visible=not deployed or scout.state(Grid.FORD)!=Scout.UNKNOWN
-	var q=s.queue
+	var queue_status:Array=m.active_production(0).slice(0,2).map(func(job):return "%s %d秒" % [FrontierLocale.TROOP[job.kind],ceili(job.left)])
 	for i in resource_views.size():
 		for kind in 3:
 			resource_views[i][kind].visible=not deployed or (known_stock[i][kind]>0.1 and scout.state(Match.SITES[i])!=Scout.UNKNOWN)
-	feedback.text=(hint if q.is_empty() else "%s　｜　%s %.0f 秒後就緒" % [hint,FrontierLocale.TROOP[q[0].kind],q[0].left]).left(103)
+	feedback.text=(hint if queue_status.is_empty() else "%s　｜　%s" % [hint,"　".join(queue_status)]).left(103)
 	if m.winner>=0:feedback.text="和局" if m.winner==DRAW else ("勝利" if m.winner==0 else "戰敗")
 	for i in tags.size():
 		var position=camera.unproject_position(field(Match.SITES[i])+Vector3(0,0.52,0.9))
