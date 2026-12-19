@@ -13,6 +13,29 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
   const browser = await chromium.launch({ executablePath:process.env.VC_PRODUCTION_CHROMIUM || undefined,args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
   try {
     const page = await browser.newPage({ viewport:{width:844,height:390}, isMobile:true, hasTouch:true, deviceScaleFactor:1 });
+    const marker = '/userfs/qa-legacy-only-canary';
+    const seed = new URL('qa-legacy-canary',host).href;
+    await page.route(seed, route => route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Seeded save isolation QA</title>'}));
+    await page.goto(seed);
+    const canary = ({marker,write}) => new Promise((resolve,reject)=>{
+      // Use the real default IDBFS database name and store, but only create synthetic QA data.
+      const request=indexedDB.open('/userfs',21);
+      request.onupgradeneeded=()=>request.result.createObjectStore('FILE_DATA');
+      request.onerror=()=>reject(request.error);
+      request.onsuccess=()=>{
+        const db=request.result;
+        const tx=db.transaction('FILE_DATA',write?'readwrite':'readonly');
+        const op=write?tx.objectStore('FILE_DATA').put({contents:new Uint8Array([2,7,31])},marker):tx.objectStore('FILE_DATA').get(marker);
+        tx.oncomplete=()=>{db.close();resolve(write?true:Array.from(op.result.contents));};
+        tx.onerror=()=>{db.close();reject(tx.error);};
+      };
+    });
+    assert(await page.evaluate(canary,{marker,write:true}));
+    await page.addInitScript(() => {
+      window.__qaStorageOpens=[];
+      const old=IDBFactory.prototype.open;
+      IDBFactory.prototype.open=function(name,...args){window.__qaStorageOpens.push(String(name));return old.call(this,name,...args);};
+    });
     const errors = [], received = new Map();
     page.on('pageerror', error => errors.push(String(error)));
     page.on('response', response => {
@@ -29,7 +52,12 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
       const response = received.get(name);
       assert(response?.ok(), 'boot did not receive '+name);
       const digest = fileDigests[name] = sha(readFileSync(join(path,name)));
-      assert.equal(sha(await response.body()),digest,'served production bytes differ: '+name);
+      // Chromium may evict a whole Wasm body from DevTools cache. Confirm the
+      // actual browser load above and reread its exact URL via the isolated HTTP server.
+      const verified=await page.request.get(response.url());
+      assert(verified.ok(),'re-read failed: '+name);
+      assert.equal(sha(await verified.body()),digest,'served production bytes differ: '+name);
+      await verified.dispose();
     }
     const canvas = await page.locator('#canvas').boundingBox();
     assert.deepEqual(canvas,{x:0,y:0,width:844,height:390});
@@ -57,7 +85,13 @@ print(json.dumps([delta((285,100,550,250)),delta((530,322,830,376))]))`;
     }
     assert(changes[0]>0.18 && changes[1]>0.15,'production tap did not visibly dismiss briefing and open the command dock: '+changes);
     assert.deepEqual(errors,[]);
-    const result={phase:'unmodified-production-boot-and-touch',viewport:[844,390],observer:false,servedSha256:fileDigests,regionsChanged:changes};
+    assert.deepEqual(await page.evaluate(()=>window.__qaStorageOpens),[],'preview opened IndexedDB');
+    await page.reload({waitUntil:'domcontentloaded',timeout:60000});
+    await page.waitForFunction(() => !document.getElementById('status'),null,{timeout:90000});
+    assert.deepEqual(await page.evaluate(()=>window.__qaStorageOpens),[],'preview reload opened IndexedDB');
+    await page.goto(seed);
+    assert.deepEqual(await page.evaluate(canary,{marker,write:false}),[2,7,31]);
+    const result={phase:'production-preview-boot-and-touch',viewport:[844,390],observer:false,legacySaveCanary:'unchanged; no database opened',servedSha256:fileDigests,regionsChanged:changes};
     writeFileSync(join(path,'..','production-smoke-receipt.json'),JSON.stringify(result,null,2)+'\n');
     console.log(JSON.stringify(result));
   } finally { await browser.close(); }

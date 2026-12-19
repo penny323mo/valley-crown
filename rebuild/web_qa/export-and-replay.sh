@@ -38,6 +38,13 @@ mkdir "$out/production" "$temp/qa"
 "$engine" --headless --path "$work" --editor --import --quit 2>&1|tee "$out/import.log"
 "$engine" --headless --path "$work" --export-release Web "$out/production/index.html" 2>&1 | tee "$out/export.log"
 test -s "$out/production/index.pck"
+# The rebuilt preview shares a Pages origin with the live game. Do not mount
+# Godot's default /userfs, even for an application that doesn't explicitly save.
+python3 "$tool_dir/isolate-preview.py" "$out/production/index.html"
+mkdir -p "$out/production/notices"
+cp "$src/art/ASSET-CREDITS.md" "$src/art/LANDSCAPE-CREDITS.md" "$src/art/fort-source.json" "$src/ui/fonts/NOTO-LICENSE.txt" "$out/production/notices/"
+cp "$src/../game/GODOT-LICENSES.txt" "$out/production/notices/"
+cp "$src/../game/art/action_characters/licenses/"*.txt "$out/production/notices/"
 # Keep the observer strictly separate from published export bytes.
 cp "$tool_dir/web_observer.gd" "$work/"
 if grep -q '^\[autoload\]' "$work/project.godot"; then
