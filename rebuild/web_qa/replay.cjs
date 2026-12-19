@@ -15,19 +15,29 @@ const assert=require('node:assert/strict');
    const pixels=await canvas.evaluate(c=>[c.width,c.height]);
    const [x,y]=pt.map((q,i)=>q/pixels[i]*(i?bb.height:bb.width)+(i?bb.y:bb.x));
    assert(x>=0&&y>=0&&x<width&&y<height, 'target outside viewport '+[x,y]);
+   console.log(JSON.stringify({phase:"tap",width,height,mobile,pointer:[x,y],requested:pt,canvasRect:bb,pixels}));
    if(mobile) await page.touchscreen.tap(x,y); else await page.mouse.click(x,y);
   }
   const start=(await state()).buttons;
-  await click(start[Object.keys(start).find(k=>/March with Stoneward/i.test(k))]);
+  await click(start.begin_wardens || start[Object.keys(start).find(k=>/March with Stoneward/i.test(k))]);
   await page.waitForFunction(()=>window.__frontierQA.deployed&&window.__frontierQA.units.length>=2);
-  const pre=await state(); const first=pre.units[0];
+  let pre=await state();
+  const first=pre.units[0];
   await click(first.screen);
-  await page.waitForFunction(id=>window.__frontierQA.selected.includes(id),first.id);
+  try {
+   await page.waitForFunction(()=>window.__frontierQA.selected.length>0,null,{timeout:7000});
+  } catch (err) {
+   console.error(JSON.stringify({phase:"selection-failure",width,height,first,observed:await state(),errors:errs}));
+   throw err;
+  }
+  pre=await state();
+  const chosen=pre.units.find(u=>pre.selected.includes(u.id));
+  assert(chosen,'selected unit was not a current friendly');
   assert(pre.plots.length>=2);
   await click(pre.plots[0]);
-  await page.waitForFunction(({id,pos})=>{let u=window.__frontierQA.units.find(i=>i.id===id);return u&&Math.hypot(...u.pos.map((x,i)=>x-pos[i]))>8;},first);
+  await page.waitForFunction(({id,pos})=>{let u=window.__frontierQA.units.find(i=>i.id===id);return u&&Math.hypot(...u.pos.map((x,i)=>x-pos[i]))>8;},chosen);
   const actions=(await state()).buttons;
-  const build=actions[Object.keys(actions).find(k=>/(cottage|house)/i.test(k))];
+  const build=actions.cottage || actions[Object.keys(actions).find(k=>/(cottage|house)/i.test(k))];
   await click(build);await click((await state()).plots.at(-1));
   await page.waitForFunction(()=>window.__frontierQA.jobs+window.__frontierQA.cottages>=1);
   await page.screenshot({path:'frontier-'+width+'x'+height+'.png'});

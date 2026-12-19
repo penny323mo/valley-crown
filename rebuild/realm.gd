@@ -1,17 +1,20 @@
 extends Node3D
+const FrontierLocale=preload("res://frontier_locale.gd")
+var locale=FrontierLocale.new()
 const Match=preload("res://skirmish.gd")
 const FrontierArt=preload("res://frontier_art.gd")
 const Rigs=preload("res://frontier_units.gd")
 const Mobile=preload("res://frontier_mobile.gd")
 const Scout=preload("res://frontier_scout.gd")
 const Grid=preload("res://frontier_grid.gd")
+const Construction=preload("res://front_construction.gd")
 const Labor=preload("res://frontier_labor.gd")
 const MATCH_LIMIT=720.0
 const DRAW=2
 const BUILD={
-	"cottage":{"name":"Cottage","cost":45,"seconds":14.0,"radius":1.65},
-	"barracks":{"name":"Barracks","cost":70,"seconds":19.0,"radius":1.94},
-	"stable":{"name":"Stable","cost":84,"seconds":23.0,"radius":2.0}
+	"cottage":{"name":"民居","cost":45,"seconds":14.0,"radius":1.65},
+	"barracks":{"name":"兵營","cost":70,"seconds":19.0,"radius":1.94},
+	"stable":{"name":"馬廄","cost":84,"seconds":23.0,"radius":2.0}
 }
 const FORT_FILE="res://art/fort/fort.gltf"
 const TERRAIN=preload("res://realm_terrain.gdshader")
@@ -31,6 +34,7 @@ var active_foundations:Array=[]
 var art_work=FrontierArt.new()
 var resource_views:Array=[]
 var labor:RefCounted
+var construction:RefCounted
 var labor_views:Array[Node3D]=[]
 var fort_pieces:Dictionary={}
 var route_line:MeshInstance3D
@@ -75,7 +79,7 @@ var zoom=15.4
 var pan=Vector2.ZERO
 var pointer_start=Vector2.INF
 var box:ReferenceRect
-var hint="Choose a house banner to begin."
+var hint="選擇陣營，部署部隊。"
 var extra_workers=0
 
 func _ready():
@@ -259,11 +263,11 @@ func plate(parent:Node,p:Vector2,sz:Vector2)->Panel:
 	parent.add_child(n);return n
 
 func label(parent:Node,value:String,p:Vector2,px:int,color:Color=IVORY)->Label:
-	var n=Label.new();n.text=value;n.position=p;n.add_theme_font_size_override("font_size",px);n.modulate=color;n.mouse_filter=Control.MOUSE_FILTER_IGNORE;parent.add_child(n)
+	var n=Label.new();n.text=value;locale.label(n,"title" if px>=24 else "body");n.position=p;n.add_theme_font_size_override("font_size",px);n.modulate=color;n.mouse_filter=Control.MOUSE_FILTER_IGNORE;parent.add_child(n)
 	return n
 
 func button(parent:Node,value:String,p:Vector2,sz:Vector2,action:Callable)->Button:
-	var b=Button.new();b.position=p;b.custom_minimum_size=sz;b.text=value;b.add_theme_font_size_override("font_size",14)
+	var b=Button.new();b.position=p;b.custom_minimum_size=sz;b.text=value;locale.button(b);b.add_theme_font_size_override("font_size",14)
 	for k in ["normal","hover","pressed","focus"]:
 		var fill=Color("#33352b") if k=="normal" else Color("#524637")
 		b.add_theme_stylebox_override(k,panel_style(fill))
@@ -272,9 +276,11 @@ func button(parent:Node,value:String,p:Vector2,sz:Vector2,action:Callable)->Butt
 func make_hud():
 	canvas=CanvasLayer.new();add_child(canvas)
 	var top=plate(canvas,Vector2(18,14),Vector2(924,55))
-	title=label(top,"VALLEY CROWN   /   THE FORD",Vector2(14,7),15,GOLD)
-	treasury=label(top,"",Vector2(320,17),16)
-	objective=label(canvas,"",Vector2(30,80),14)
+	title=label(top,"霧谷王旗　／　雙旗渡口",Vector2(14,7),15,GOLD)
+	treasury=label(top,"",Vector2(260,15),16)
+	var mission=plate(canvas,Vector2(18,77),Vector2(582,36))
+	mission.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	objective=label(mission,"",Vector2(12,6),14)
 	objective.add_theme_color_override("font_outline_color",Color("#1c251f"))
 	objective.add_theme_constant_override("outline_size",7)
 	var lower=plate(canvas,Vector2(17,432),Vector2(926,95))
@@ -286,35 +292,41 @@ func make_hud():
 	mobile.camera_gesture.connect(camera_gesture)
 	mobile.action_requested.connect(dock_action)
 	var entries=[]
-	for item in [["spear","Spear","spearman"],["bow","Bow","archer"],["horse","Horse","cavalry"],["cottage","House","house"],["barracks","Barracks","barracks"],["stable","Stable","stable"],["camp","Camp",""],["age","Age II",""]]:
+	for item in [["spear","長矛兵","spearman"],["bow","弓兵","archer"],["horse","騎兵","cavalry"],["cottage","民居","house"],["barracks","兵營","barracks"],["stable","馬廄","stable"],["camp","佔據點",""],["age","升時代",""]]:
 		entries.append({"id":item[0],"label":item[1],"icon":null if item[2]=="" else load("res://ui/"+item[2]+".svg"),"hint":item[1]})
 	mobile.install_actions(entries)
-	for b in mobile.actions.values():
+	for action in mobile.actions:
+		var b:Button=mobile.actions[action]
+		b.set_meta("qa_action",action)
+		locale.button(b)
 		b.add_theme_font_size_override("font_size",12)
 		b.add_theme_stylebox_override("normal",panel_style(Color("#2b3029"),Color("#635943")))
 		b.add_theme_stylebox_override("pressed",panel_style(Color("#524332"),GOLD))
-	button(lower,"Food",Vector2(15,58),Vector2(63,31),func():to_workers([4,1,0]))
-	button(lower,"Wood",Vector2(82,58),Vector2(66,31),func():to_workers([1,4,0]))
-	button(lower,"Iron",Vector2(152,58),Vector2(60,31),func():to_workers([2,0,3]))
-	var reset=button(top,"Briefing",Vector2(790,7),Vector2(111,40),show_briefing)
-	reset.tooltip_text="Return to faction briefing"
+	button(lower,"採糧",Vector2(15,58),Vector2(63,31),func():to_workers([4,1,0]))
+	button(lower,"伐木",Vector2(82,58),Vector2(66,31),func():to_workers([1,4,0]))
+	button(lower,"採鐵",Vector2(152,58),Vector2(60,31),func():to_workers([2,0,3]))
+	var reset=button(top,"戰役簡報",Vector2(790,7),Vector2(111,40),show_briefing)
+	reset.tooltip_text="返回陣營選擇"
 	for i in Match.SITES.size():
-		var node=label(canvas,["STONE GATE","NORTH WOOD","OLD FORD","RED RIDGE","EAST KEEP"][i],Vector2.ZERO,12)
+		var node=label(canvas,FrontierLocale.LOCATIONS[i],Vector2.ZERO,12)
 		node.add_theme_color_override("font_outline_color",Color("#20261d"));node.add_theme_constant_override("outline_size",6)
 		tags.append(node)
 	box=ReferenceRect.new();box.mouse_filter=Control.MOUSE_FILTER_IGNORE;box.editor_only=false;box.border_color=GOLD;canvas.add_child(box);box.hide()
-	start_menu=PanelContainer.new();start_menu.position=Vector2(207,138);start_menu.size=Vector2(546,275)
+	start_menu=PanelContainer.new();start_menu.position=Vector2(190,116);start_menu.size=Vector2(580,293)
 	start_menu.add_theme_stylebox_override("panel",panel_style(Color("#17201ff7"),GOLD));canvas.add_child(start_menu)
-	var body=Control.new();body.custom_minimum_size=Vector2(520,251);start_menu.add_child(body)
-	label(body,"THE FORD OF TWO BANNERS",Vector2(8,2),27,GOLD)
-	label(body,"A contested crossing. A grove, a ridge and a rival keep.",Vector2(8,44),16)
-	label(body,"Seize two camps for 120 seconds, or take the rival keep.",Vector2(8,70),15,MUTED)
-	label(body,"STONEWARD",Vector2(10,113),17,GOLD)
-	label(body,"ASH RIDERS",Vector2(275,113),17,GOLD)
-	label(body,"Cheaper camps. Stronger holds.",Vector2(10,145),14)
-	label(body,"Early cavalry. Costlier footholds.",Vector2(275,145),14)
-	button(body,"March with Stoneward",Vector2(10,191),Vector2(229,43),func():begin("wardens"))
-	button(body,"Ride with Ash Riders",Vector2(275,191),Vector2(229,43),func():begin("riders"))
+	var body=Control.new();body.custom_minimum_size=Vector2(554,269);start_menu.add_child(body)
+	label(body,"戰役　01　／　渡河爭鋒",Vector2(8,4),12,MUTED)
+	label(body,"雙旗渡口",Vector2(8,21),32,GOLD)
+	label(body,"一條渡橋，兩座堡壘。先探索，再決定向哪邊擴張。",Vector2(8,66),16)
+	label(body,"連續守住兩個據點 120 秒，或攻陷敵堡，即可取勝。",Vector2(8,93),15,MUTED)
+	var left_column=plate(body,Vector2(8,131),Vector2(260,133));left_column.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var right_column=plate(body,Vector2(284,131),Vector2(260,133));right_column.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	label(body,"石衛領",Vector2(22,142),19,GOLD)
+	label(body,"灰原騎盟",Vector2(298,142),19,GOLD)
+	label(body,"據點較便宜，防禦較強。",Vector2(22,178),14)
+	label(body,"初期可建馬廄，據點較昂貴。",Vector2(298,178),14)
+	button(body,"帶領石衛領",Vector2(22,215),Vector2(235,43),func():begin("wardens")).set_meta("qa_action","begin_wardens")
+	button(body,"帶領灰原騎盟",Vector2(298,215),Vector2(235,43),func():begin("riders")).set_meta("qa_action","begin_riders")
 	results_menu=PanelContainer.new()
 	results_menu.position=Vector2(219,145);results_menu.size=Vector2(522,259)
 	results_menu.add_theme_stylebox_override("panel",panel_style(Color("#17201ffa"),GOLD))
@@ -324,8 +336,8 @@ func make_hud():
 	results_reason=label(result_body,"",Vector2(8,50),16)
 	results_stats=label(result_body,"",Vector2(8,92),15)
 	results_labor=label(result_body,"",Vector2(8,120),15,MUTED)
-	button(result_body,"Play again",Vector2(8,168),Vector2(220,48),func():begin(realm_faction))
-	button(result_body,"Change faction",Vector2(253,168),Vector2(226,48),show_briefing)
+	button(result_body,"再戰一場",Vector2(8,168),Vector2(220,48),func():begin(realm_faction))
+	button(result_body,"更換陣營",Vector2(253,168),Vector2(226,48),show_briefing)
 	results_menu.hide()
 
 func show_briefing():
@@ -333,6 +345,7 @@ func show_briefing():
 func begin(key:String):
 	realm_faction=key;results_menu.hide()
 	m=Match.new(key);m.route_grid=route_grid;m.external_labor=true;m.production_gate=production_origin;labor=Labor.new(m,route_grid)
+	construction=Construction.new(labor,route_grid);labor.construction=construction.worker_tick
 	for worker in labor_views:worker.queue_free()
 	labor_views.clear()
 	route_line.mesh=null
@@ -343,16 +356,16 @@ func begin(key:String):
 	unit_views.clear()
 	start_menu.hide();deployed=true;mobile.reset_gesture()
 	scout.reset();fog_layer.show();scan_front(0.0,true)
-	hint="Select your troops, explore a camp or lay a cottage.";refresh_hud()
+	hint="選取部隊探索據點，或建民居擴充勞力。";refresh_hud()
 func train(kind:String):
 	if not deployed or m.winner>=0:return
 	var type="stable" if kind=="horse" else "barracks"
 	if not facilities.has(type) or facilities[type].is_empty():
-		hint="Build a %s before training %s." % [BUILD[type].name,kind]
+		hint="先建%s，方可訓練%s。" % [BUILD[type].name,FrontierLocale.TROOP[kind]]
 		return
 	if not m.enqueue(0,kind):
-		hint="Unavailable: check treasury, age and queue.";return
-	hint="%s training %s." % [BUILD[type].name,kind]
+		hint="暫不能訓練：查看資源、時代與列隊。";return
+	hint="%s正在訓練%s。" % [BUILD[type].name,FrontierLocale.TROOP[kind]]
 func production_origin(team:int,kind:String)->Vector2:
 	var type="stable" if kind=="horse" else "barracks"
 	var completed=facilities if team==0 else enemy_facilities
@@ -361,25 +374,25 @@ func production_origin(team:int,kind:String)->Vector2:
 	return board(at+Vector3(0,0,1.14))
 func advance():
 	if not deployed:return
-	if not facilities.has("barracks"):hint="Complete a barracks before entering Age II.";return
-	hint="Age II reached." if m.age_up(0) else "Age II needs 65 food, 40 wood and 20 iron."
+	if not facilities.has("barracks"):hint="先建成兵營，才能進入第二時代。";return
+	hint="已進入第二時代。" if m.age_up(0) else "升級需要糧食 65、木材 40、鐵礦 20。"
 func capture_camp():
-	if deployed:hint="Camp secured." if m.expand(0,selected_site) else "Tap a neutral camp; it needs a nearby uncontested unit."
+	if deployed:hint="已佔領據點。" if m.expand(0,selected_site) else "點選中立據點；必須有己方部隊在附近且沒有敵軍。"
 func to_workers(base:Array):
 	if not deployed:return
 	var jobs=base.duplicate()
 	jobs[jobs.find(jobs.max())]+=extra_workers
 	m.sides[0].workers=jobs
 	if labor!=null:labor.reset_player_orders()
-	hint="Labor reassigned."
+	hint="已調整村民工作。"
 func arm_cottage():
 	arm_building("cottage")
 func arm_building(kind:String):
 	if not deployed or m.winner>=0 or not BUILD.has(kind):return
 	if kind=="stable" and m.sides[0].faction!="riders" and m.sides[0].age<2:
-		hint="Stoneward unlocks its stable in Age II.";return
+		hint="石衛領至第二時代才可建馬廄。";return
 	placement=true;placement_kind=kind
-	hint="%s: place on clear ground. %d timber." % [BUILD[kind].name,BUILD[kind].cost]
+	hint="在空地興建%s，需要木材 %d。" % [BUILD[kind].name,BUILD[kind].cost]
 func clear_plot(v:Vector3,kind_override:String="")->bool:
 	if not Match.FIELD.grow(-24).has_point(board(v)):return false
 	var radius:float=BUILD[placement_kind if kind_override.is_empty() else kind_override].radius
@@ -389,13 +402,13 @@ func clear_plot(v:Vector3,kind_override:String="")->bool:
 	return not waterways.any(func(seg):return Geometry3D.get_closest_point_to_segment(v,seg[0],seg[1]).distance_to(v)<radius)
 func place(v:Vector3):
 	var kind=placement_kind
-	if kind=="stable" and m.sides[0].faction!="riders" and m.sides[0].age<2:hint="Stable is locked until Age II.";return
-	if not clear_plot(v):hint="Plot blocked by terrain, trees or existing structures.";return
+	if kind=="stable" and m.sides[0].faction!="riders" and m.sides[0].age<2:hint="第二時代才可建馬廄。";return
+	if not clear_plot(v):hint="此處有地形、樹木或建築阻擋。";return
 	var recipe:Dictionary=BUILD[kind]
-	if not m.pay(0,[0,recipe.cost,0]):hint="Not enough timber.";return
+	if not m.pay(0,[0,recipe.cost,0]):hint="木材不足。";return
 	add_foundation(v,kind,0)
 	placement=false;placement_kind="cottage"
-	hint="%s foundation laid. Construction: %d seconds." % [recipe.name,recipe.seconds]
+	hint="%s已放下地基，村民到場後需施工 %d 秒。" % [recipe.name,recipe.seconds]
 func add_foundation(v:Vector3,kind:String,team:int):
 	var recipe:Dictionary=BUILD[kind]
 	var holder=Node3D.new();buildings.add_child(holder);building_tags.append(holder)
@@ -416,38 +429,40 @@ func enemy_economy():
 			return
 func economy_tick(dt:float):
 	enemy_economy()
+	if construction!=null:
+		construction.bind_jobs(building_jobs,board)
+		labor.tick(dt)
 	for job in building_jobs:
-		job.remaining-=dt
 		if job.remaining<=0.0:
 			var kind:String=job.kind
 			if kind=="cottage":
 				cottage(job.position,job.holder,false,false);extra_workers+=1
 				m.sides[0].workers[1]+=1
-				hint="Cottage complete. New laborer assigned to timber."
+				hint="民居落成，新村民已加入伐木。"
 			else:
 				production_building(kind,job.position,job.holder,job.team)
 				var completed=facilities if job.team==0 else enemy_facilities
 				if not completed.has(kind):completed[kind]=[]
 				completed[kind].append(job.position)
-				if job.team==0:hint="%s complete. Training is now available here." % BUILD[kind].name
+				if job.team==0:hint="%s落成，可在此訓練部隊。" % BUILD[kind].name
 	building_jobs=building_jobs.filter(func(b):return b.remaining>0.0)
 func refresh_hud():
 	var s=m.sides[0]
-	treasury.text="FOOD %d     TIMBER %d     IRON %d      /     AGE %d" % [s.bank[0],s.bank[1],s.bank[2],s.age]
-	var faction=m.faction(0).name
+	treasury.text="糧食 %d　 木材 %d　 鐵礦 %d　 ／　 時代 %d" % [s.bank[0],s.bank[1],s.bank[2],s.age]
+	var faction=FrontierLocale.HOUSE[m.sides[0].faction]
 	var total=0.0 if labor==null else labor.delivered[0]
-	focus.text="%s: %d troops, %d workers selected   |   %d laborers   •   %d delivered" % [faction,selected.size(),selected_workers.size(),5+extra_workers,total]
-	var enemy_hp="UNSEEN"
+	focus.text="%s　／　部隊 %d　村民 %d　／　勞力 %d　／　已交付 %d" % [faction,selected.size(),selected_workers.size(),5+extra_workers,total]
+	var enemy_hp="未偵察"
 	if not deployed or scout.state(Match.SITES[4])==Scout.VISIBLE:
-		enemy_hp="%d HP" % maxf(m.sides[1].hp,0)
+		enemy_hp="%d 生命" % maxf(m.sides[1].hp,0)
 	var remaining=maxi(0,ceili(MATCH_LIMIT-m.now))
-	objective.text="HOLD THE FORD   %d / 120s        RIVAL KEEP   %s        %02d:%02d" % [m.territory_hold[0],enemy_hp,remaining/60,remaining%60]
+	objective.text="據點計時 %d／120 秒　　敵堡 %s　　剩餘 %02d:%02d" % [m.territory_hold[0],enemy_hp,remaining/60,remaining%60]
 	var q=s.queue
 	for i in resource_views.size():
 		for kind in 3:
 			resource_views[i][kind].visible=not deployed or (known_stock[i][kind]>0.1 and scout.state(Match.SITES[i])!=Scout.UNKNOWN)
-	feedback.text=(hint if q.is_empty() else "%s  •  %s in %.0fs" % [hint,q[0].kind,q[0].left]).left(103)
-	if m.winner>=0:feedback.text="DRAW" if m.winner==DRAW else ("VICTORY" if m.winner==0 else "DEFEAT")
+	feedback.text=(hint if q.is_empty() else "%s　｜　%s %.0f 秒後就緒" % [hint,FrontierLocale.TROOP[q[0].kind],q[0].left]).left(103)
+	if m.winner>=0:feedback.text="和局" if m.winner==DRAW else ("勝利" if m.winner==0 else "戰敗")
 	for i in tags.size():
 		var position=camera.unproject_position(field(Match.SITES[i])+Vector3(0,0.52,0.9))
 		tags[i].position=position-Vector2(tags[i].size.x/2.0,-4)
@@ -554,20 +569,20 @@ func check_session_result():
 			m.winner=0 if friendly>hostile else 1;m.victory_reason="time_camps"
 	if m.winner<0 or results_menu.visible:return
 	mobile.reset_gesture()
-	results_title.text="A STANDOFF AT THE FORD" if m.winner==DRAW else ("VICTORY AT THE FORD" if m.winner==0 else "DEFEAT AT THE FORD")
+	results_title.text="渡口僵持" if m.winner==DRAW else ("奪下渡口" if m.winner==0 else "渡口失利")
 	match m.victory_reason:
-		"territory":results_reason.text="Two frontier camps secured for two uninterrupted minutes."
-		"keep":results_reason.text="The stronghold fell."
-		"time_camps":results_reason.text="At dusk, the side holding more camps wins."
-		_:results_reason.text="Neither faction held an advantage when dusk fell."
-	results_stats.text="CAMPS     You %d  /  Rival %d      |      GAME TIME  %02d:%02d" % [m.frontier_count(0),m.frontier_count(1),int(m.now)/60,int(m.now)%60]
-	results_labor.text="Resources delivered   %d     •     Completed military buildings   %d" % [labor.delivered[0] if labor!=null else 0,facilities.size()]
+		"territory":results_reason.text="一方連續守住兩個前線據點達兩分鐘。"
+		"keep":results_reason.text="一方的主堡已被攻陷。"
+		"time_camps":results_reason.text="時間結束，控制較多據點的一方取勝。"
+		_:results_reason.text="時間結束，雙方控制的據點數相同。"
+	results_stats.text="據點　我方 %d ／ 敵方 %d　　對戰時間　%02d:%02d" % [m.frontier_count(0),m.frontier_count(1),int(m.now)/60,int(m.now)%60]
+	results_labor.text="已交付資源 %d　　已完成軍事建築 %d" % [labor.delivered[0] if labor!=null else 0,facilities.size()]
 	results_menu.show()
 func _process(dt:float):
 	if deployed and m.winner<0:
 		acc=minf(acc+dt,0.25)
 		while acc>=0.05:
-			m.step(0.05);labor.tick(0.05);economy_tick(0.05);check_session_result();acc-=0.05
+			m.step(0.05);economy_tick(0.05);check_session_result();acc-=0.05
 			if m.winner>=0:acc=0.0;break
 		scan_front(dt)
 		draw_units();draw_labor()
@@ -595,7 +610,7 @@ func world_tap(pixel:Vector2):
 	var world=position_from_pixel(pixel)
 	if world==null:return
 	if placement:
-		if scout.state(board(world))==Scout.UNKNOWN:hint="Scout the plot before building."
+		if scout.state(board(world))==Scout.UNKNOWN:hint="先派兵探索，再在此興建。"
 		else:place(world)
 		return
 	var point=board(world)
@@ -608,24 +623,24 @@ func world_tap(pixel:Vector2):
 			for kind in 3:
 				if labor.gathering_point(0,site,kind).distance_to(point)>19.0:continue
 				var n:int=labor.assign(selected_workers,kind,site)
-				if n>0:hint="%d %s collecting %s from this site." % [n,"worker is" if n==1 else "workers are",["food","timber","iron"][kind]]
-				else:hint="No stock left at that resource site."
+				if n>0:hint="已派 %d 名村民到此採集%s。" % [n,["糧食","木材","鐵礦"][kind]]
+				else:hint="此處資源已耗盡。"
 				return
 	var workers=labor.units.filter(func(u):return u.team==0 and u.pos.distance_to(point)<15.0)
 	if not workers.is_empty():
 		selected_workers=[workers[0].id];selected.clear()
-		hint="Tap food, timber or ore in a nearby owned site."
+		hint="點選附近己方據點的糧食、木材或鐵礦。"
 		return
 	if not selected_workers.is_empty() and selected.is_empty():
 		selected_workers.clear()
-		hint="Select troops to issue field orders."
+		hint="先選取部隊，再下達命令。"
 		return
 	selected_site=-1
 	for i in range(1,4):
 		if Match.SITES[i].distance_to(point)<48:selected_site=i
 	update_route(point)
 	m.order(0,point,selected)
-	hint="Moving to the selected ground." if selected_site<0 else "Frontier marker selected."
+	hint="部隊正前往指定位置。" if selected_site<0 else "已選取前線據點。"
 func _input(e:InputEvent):
 	if not deployed or m.winner>=0 or mobile.fingers.is_empty():return
 	if (e is InputEventScreenTouch or e is InputEventScreenDrag) and mobile.feed_touch(e):

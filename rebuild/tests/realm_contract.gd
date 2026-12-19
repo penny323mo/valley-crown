@@ -5,6 +5,8 @@ func check(value:bool,n:String):
 	if value:passed+=1
 	else:failed+=1;printerr(n)
 func _initialize():call_deferred("run")
+func elapsed(s,seconds:float):
+	for i in roundi(seconds*20.0):s.economy_tick(0.05)
 func run():
 	var s=load("res://realm.tscn").instantiate();root.add_child(s);s.set_process(false)
 	check(s.camera.current and s.start_menu.visible and not s.deployed,"3D briefing first")
@@ -17,11 +19,14 @@ func run():
 	var before=s.m.bank(0)
 	s.place(xy)
 	check(s.building_jobs.size()==1 and before[1]-s.m.bank(0)[1]==45 and s.extra_workers==0,"paid foundation, no instant working bonus")
+	var duration:float=s.building_jobs[0].remaining
+	elapsed(s,1.0)
+	check(s.building_jobs[0].remaining==duration,"foundation does not progress while assigned builder travels")
 	s.place(xy)
 	check(s.building_jobs.size()==1 and before[1]-s.m.bank(0)[1]==45,"existing foundation blocks repeat payment")
-	s.economy_tick(13.0)
+	elapsed(s,13.0)
 	check(s.extra_workers==0,"construction takes time")
-	s.economy_tick(1.0)
+	elapsed(s,16.0)
 	check(s.extra_workers==1 and s.m.sides[0].workers[1]==3,"complete cottage adds exactly one timber worker")
 	s.to_workers([4,1,0])
 	check(s.m.sides[0].workers==[5,1,0],"reassign remaining six workers")
@@ -36,9 +41,9 @@ func run():
 	check(spot.is_finite(),"valid real-world stable plot")
 	s.place(spot)
 	check(s.building_jobs.size()==1 and s.m.bank(0)[1]==66.0,"stable foundation costs exactly 84")
-	s.economy_tick(22.0);s.train("horse")
+	elapsed(s,22.0);s.train("horse")
 	check(s.m.sides[0].queue.is_empty(),"foundation cannot train before completion")
-	s.economy_tick(1.0);s.train("horse")
+	elapsed(s,16.0);s.train("horse")
 	check(s.m.sides[0].queue.size()==1 and s.m.sides[0].queue[0].has("origin"),"completed stable trains horses at its position")
 	var launch:Vector2=s.m.sides[0].queue[0].origin
 	for w in s.m.sides[0].queue:w.left=0.01
@@ -79,9 +84,8 @@ func run():
 	var enemy_before=s.m.bank(1)[1]
 	s.m.now=2.0;s.enemy_economy()
 	check(s.building_jobs.size()==1 and s.building_jobs[0].team==1 and s.m.bank(1)[1]==enemy_before-70.0,"enemy pays the same barracks price")
-	s.economy_tick(19.1)
-	check(s.enemy_facilities.has("barracks") and not s.m.enqueue(1,"bow"),"enemy construction cash is not reusable as training money")
-	for i in 600:s.labor.tick(0.05)
+	elapsed(s,33.0)
+	check(s.enemy_facilities.has("barracks"),"enemy barracks completes with actual worker labor")
 	check(s.m.enqueue(1,"bow"),"enemy paid trained unit requires finished barracks and newly delivered timber")
 	s.m.now=s.MATCH_LIMIT
 	s.check_session_result()

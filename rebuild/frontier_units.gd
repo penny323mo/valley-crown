@@ -76,6 +76,8 @@ static func update_troop(view:Node3D,u:Dictionary,world:Vector3):
 
 static func update_labor(view:Node3D,p:Dictionary,world:Vector3):
 	if not view.has_meta("rig_anim"):return
+	if p.get("building_at_site",false):
+		play(view,"build");return
 	if motion(view,world):
 		play(view,"carry_walk" if p.carry>0.0 else "walk")
 	elif p.phase!="home" and p.load>0.0:

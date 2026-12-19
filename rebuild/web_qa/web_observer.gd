@@ -11,11 +11,11 @@ func snapshot():
 	var screen=realm.get_viewport().get_screen_transform()
 	var s={"size":xy(v),"deployed":realm.deployed,"buttons":{},"selected":realm.selected.duplicate(),"units":[],"plots":[],"cottages":realm.cottages.size(),"jobs":realm.building_jobs.size()}
 	for n in realm.find_children("*","Button",true,false):
-		if n.is_visible_in_tree() and not n.disabled:s.buttons[n.text]=xy(screen*n.get_global_rect().get_center())
+		if n.is_visible_in_tree() and not n.disabled:s.buttons[n.get_meta("qa_action",n.text)]=xy(screen*n.get_global_rect().get_center())
 	if realm.deployed:
 		for u in realm.m.troops:
 			if u.team!=0:continue
-			s.units.append({"id":u.id,"pos":xy(u.pos),"goal":xy(u.goal),"screen":xy(screen*realm.camera.unproject_position(realm.field(u.pos)+Vector3.UP*0.33))})
+			s.units.append({"id":u.id,"pos":xy(u.pos),"goal":xy(u.goal),"screen":xy(screen*realm.camera.unproject_position(realm.field(u.pos)))})
 		for x in range(-8,-2):
 			for z in range(-3,4):
 				var p=Vector3(x,0,z)

@@ -9,6 +9,7 @@ var units:Array=[]
 var roster=[[],[]]
 var match_state
 var grid
+var construction:Callable
 var delivered=[0.0,0.0]
 var manual={}
 var next_id=0
@@ -35,7 +36,7 @@ func tick(dt:float):
 				if person.kind!=task_kind:
 					person.kind=task_kind
 					if person.carry<=0.0:person.phase="out";person.target=Vector2.INF
-				act(person,dt)
+				if not construction.is_valid() or not construction.call(person,dt):act(person,dt)
 				row+=1
 		team_roster.resize(row)
 func assign(ids:Array,resource:int,site:int=-1)->int:

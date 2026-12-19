@@ -16,7 +16,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Prepare asset dependencies
-        run: sudo apt-get update -qq && sudo apt-get install -y python3-pil
+        run: sudo apt-get update -qq && sudo apt-get install -y python3-pil fonts-noto-cjk python3-fonttools
       - name: Export and replay in Chromium
         run: bash rebuild/web_qa/export-and-replay.sh "$GITHUB_WORKSPACE/rebuild" "$RUNNER_TEMP/frontier-web-output"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

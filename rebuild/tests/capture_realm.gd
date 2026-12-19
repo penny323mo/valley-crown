@@ -19,7 +19,8 @@ func capture():
 		for v in [Vector3(-8,0,2.4),Vector3(-6,0,1.6),Vector3(-4,0,1.5),Vector3(-9,0,-1.3)]:
 			if scene.clear_plot(v):scene.place(v);break
 		for i in range(900):
-			scene.labor.tick(0.05);scene.m.step(0.05);scene.economy_tick(0.05)
+			if not ("construction" in scene):scene.labor.tick(0.05)
+			scene.m.step(0.05);scene.economy_tick(0.05)
 		scene.train("spear")
 		scene.arm_cottage()
 		for plot in [Vector3(-6.5,0,3.5),Vector3(-5,0,4),Vector3(-5,0,2.6)]:
@@ -27,7 +28,8 @@ func capture():
 				scene.place(plot)
 				break
 		for i in range(300):
-			scene.labor.tick(0.05);scene.m.step(0.05);scene.economy_tick(0.05)
+			if not ("construction" in scene):scene.labor.tick(0.05)
+			scene.m.step(0.05);scene.economy_tick(0.05)
 	else:
 		scene.place(Vector3(-5,0,4));scene.economy_tick(14.0)
 		for i in range(1200):
