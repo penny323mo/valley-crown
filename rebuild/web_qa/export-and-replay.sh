@@ -55,5 +55,5 @@ npx playwright install --with-deps chromium
 python3 -m http.server 8080 --bind 127.0.0.1 --directory "$temp/qa" >"$out/http.log" 2>&1 &
 server_pid=$!
 for _ in {1..30}; do curl -fsS http://127.0.0.1:8080/ >/dev/null&&break; sleep .2; done
-node replay.cjs |tee "$out/replay.log"
+node replay.cjs 2>&1 | tee "$out/replay.log" || { cp frontier-*.png "$out/" 2>/dev/null || true; exit 1; }
 cp frontier-*.png "$out/"

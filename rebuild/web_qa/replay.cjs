@@ -113,19 +113,31 @@ const assert=require('node:assert/strict');
    const early=await state();
    const start=Date.now();
    let ended=early;
-   const budget=Number(process.env.FRONTIER_MATCH_WALL_MS || 20*60*1000);
+   let lastProgressAt=start, lastReportAt=start, lastSession=early.session_time;
+   const budget=Number(process.env.FRONTIER_MATCH_WALL_MS ?? 30*60*1000);
+   assert(Number.isFinite(budget)&&budget>0,'invalid full match wall budget');
    while(Date.now()-start<budget){
     ended=await state();
     if(ended.results_visible)break;
+    const sampled=Date.now();
+    if(ended.session_time>=lastSession+0.05){
+     lastProgressAt=sampled;
+     lastSession=ended.session_time;
+    }
+    if(sampled-lastReportAt>=30000){
+     console.log(JSON.stringify({phase:'full-match-progress',seconds:ended.session_time,wallMs:sampled-start}));
+     lastReportAt=sampled;
+    }
+    assert(sampled-lastProgressAt<90000,'Match simulation stopped for 90 seconds; latest state '+JSON.stringify(ended));
     await page.waitForTimeout(2500);
    }
-   assert(ended.results_visible,'Full match did not finish; latest state '+JSON.stringify(ended));
+   assert(ended.results_visible,'Match wall budget exhausted before result; latest state '+JSON.stringify(ended));
    assert([0,1,2].includes(ended.outcome) && ['territory','keep','time_camps','time_draw'].includes(ended.outcome_reason));
    assert(ended.session_time>0&&ended.session_time<=721,'normal simulation bounds');
    console.log(JSON.stringify({phase:'full-match',seconds:ended.session_time,wallMs:Date.now()-start,outcome:ended.outcome,reason:ended.outcome_reason,title:ended.result_title}));
    await page.screenshot({path:'frontier-full-result.png'});
    await click(ended.buttons['再戰一場']);
-   await page.waitForFunction(f=>{const n=window.__frontierQA;return n&&n.deployed&&!n.results_visible&&n.faction===f&&n.session_time<30&&n.jobs===0&&n.cottages===0&&n.units.length>=2},ended.faction,{timeout:15000});
+   await page.waitForFunction(f=>{const n=window.__frontierQA;return n&&n.deployed&&!n.results_visible&&n.faction===f&&n.session_time<30&&n.construction.every(([,team])=>team!==0)&&n.production.length===0&&n.units.length===2&&n.selected.length===0},ended.faction,{timeout:15000});
    const fresh=await state();
    assert.equal(fresh.outcome,-1);
    await page.screenshot({path:'frontier-full-rematch.png'});

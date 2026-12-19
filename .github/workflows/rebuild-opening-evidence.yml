@@ -9,18 +9,20 @@ jobs:
   evidence:
     if: github.repository == 'penny323mo/valley-crown'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: e4da6923114b87fc81e6a800ebfdc436d5381556
+          ref: be8c999317b0558cc6e574bdd884123ddd9c8449
           path: baseline
           sparse-checkout: rebuild
           persist-credentials: false
       - name: Check rules and capture both real opening viewports
+        env:
+          VC_COMPARE_WATCH_ART: ${{ contains(github.event.head_commit.message, '[watch-art]') }}
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/rebuild-output"; mkdir -p "$out"
@@ -60,10 +62,29 @@ jobs:
           VC_REALM_OUT="$out/after" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_realm.gd
           VC_WARDROBE_PNG="$out/before/05-spear-and-villagers.png" timeout 75s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_wardrobe.gd"
           VC_WARDROBE_PNG="$out/after/05-spear-and-villagers.png" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_wardrobe.gd
+          if [[ "${VC_COMPARE_WATCH_ART:-false}" == "true" ]]; then
+            sudo apt-get install -y blender
+            study="$RUNNER_TEMP/watch-study"
+            mkdir -p "$study" "$out/stock-watch" "$out/hero-watch"
+            cp -a rebuild/. "$study/"
+            timeout 110s blender -b -t 3 -P rebuild/tools/author_watch.py -- game/art/action_characters/interchange/spearman.glb "$RUNNER_TEMP/watch-asset" >"$out/watch-tool.log" 2>&1
+            install -m 644 "$RUNNER_TEMP/watch-asset/spearman_watch.glb" "$study/art/frontier_units/spearman.glb"
+            python3 - "$study" <<'PYFIXTURE'
+          import pathlib,sys
+          root=pathlib.Path(sys.argv[1]);path=root/'frontier_units.gd'
+          s=path.read_text(); match='Wardrobe.attach(rig,kind,TEAM[team])'
+          if s.count(match)!=1:raise SystemExit('exact overlay patch target missing')
+          path.write_text(s.replace(match,'(0 if kind=="spear" else Wardrobe.attach(rig,kind,TEAM[team]))'))
+          PYFIXTURE
+            sha256sum "$study/art/frontier_units/spearman.glb" >"$out/watch-model.sha256"
+            timeout 180s "$engine" --headless --path "$study" --editor --import --quit >"$out/watch-import.log" 2>&1
+            VC_WATCH_OUT="$out/stock-watch" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_watch_poses.gd
+            VC_WATCH_OUT="$out/hero-watch" timeout 75s xvfb-run -a "$engine" --path "$study" --resolution 960x540 --audio-driver Dummy --script tests/capture_watch_poses.gd
+          fi
           sha256sum "$out/"*/*.png >"$out/SHA256SUMS"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rebuild-grounded-village-review
+          name: rebuild-live-viewport-art-review
           path: ${{ runner.temp }}/rebuild-output/
           retention-days: 30

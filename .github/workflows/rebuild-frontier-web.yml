@@ -10,7 +10,7 @@ jobs:
   qa:
     if: github.repository == 'penny323mo/valley-crown'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
