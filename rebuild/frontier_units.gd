@@ -8,7 +8,7 @@ const TEAM=[Color("#71a8bb"),Color("#ca7266")]
 static var packs:Dictionary={}
 static var materials:Dictionary={}
 
-static func build(kind:String, team:int, parent:Node3D)->Node3D:
+static func build(kind:String, team:int, parent:Node3D, faction:String="wardens")->Node3D:
 	if kind=="horse":
 		var cavalry=Node3D.new();parent.add_child(cavalry)
 		Mount.build(cavalry,TEAM[team])
@@ -30,7 +30,8 @@ static func build(kind:String, team:int, parent:Node3D)->Node3D:
 	if anim==null:
 		result.queue_free()
 		return null
-	result.set_meta("wardrobe_parts",Wardrobe.attach(rig,kind,TEAM[team]))
+	result.set_meta("wardrobe_parts",Wardrobe.attach(rig,kind,TEAM[team],faction))
+	result.set_meta("visual_faction",faction)
 	result.set_meta("rig_anim",anim)
 	result.set_meta("rig_mesh",rig)
 	add_markers(result,team,1.10 if kind=="labor" else 1.22)

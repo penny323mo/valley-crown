@@ -625,7 +625,7 @@ func refresh_hud():
 		tags[i].modulate=Color("#fbebcb") if owner<0 else PALETTE[owner].lightened(0.43)
 
 func unit_model(u:Dictionary)->Node3D:
-	var visual=Rigs.build(u.kind,u.team,world_units)
+	var visual=Rigs.build(u.kind,u.team,world_units,m.sides[u.team].faction)
 	if visual!=null:return visual
 	var n=Node3D.new();world_units.add_child(n)
 	var color=PALETTE[u.team].to_html(false)
@@ -666,6 +666,7 @@ func draw_units():
 		if v.length()>2.0 and u.wait<=0.72:n.rotation.y=atan2(-v.x,-v.y)
 	for id in unit_views.keys():
 		if id not in live:unit_views[id].queue_free();unit_views.erase(id)
+	selected=selected.filter(func(id):return id in live)
 
 func labor_model()->Node3D:
 	var n=Node3D.new();world_units.add_child(n)
@@ -677,7 +678,8 @@ func labor_model()->Node3D:
 func draw_labor():
 	if labor==null:return
 	while labor_views.size()<labor.units.size():
-		var worker=Rigs.build("labor",labor.units[labor_views.size()].team,world_units)
+		var team:int=labor.units[labor_views.size()].team
+		var worker=Rigs.build("labor",team,world_units,m.sides[team].faction)
 		labor_views.append(worker if worker!=null else labor_model())
 	for i in labor_views.size():
 		var n=labor_views[i];n.visible=i<labor.units.size()
@@ -816,7 +818,10 @@ func world_tap(pixel:Vector2):
 		return
 	selected_site=-1
 	for i in range(1,4):
-		if Match.SITES[i].distance_to(point)<48:selected_site=i
+		if Match.SITES[i].distance_to(point)<48 and scout.state(Match.SITES[i])!=Scout.UNKNOWN:selected_site=i
+	if selected.is_empty():
+		hint="已選取前線據點。" if selected_site>=0 else "先選取部隊，再下達命令。"
+		return
 	update_route(point)
 	m.order(0,point,selected)
 	hint="部隊正前往指定位置。" if selected_site<0 else "已選取前線據點。"

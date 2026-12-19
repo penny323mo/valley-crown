@@ -30,6 +30,8 @@ func snapshot():
 		s.production=realm.facilities.keys()
 		s.construction=realm.building_jobs.map(func(j):return [j.kind,j.team])
 		s.session_time=realm.m.now
+		s.hint=realm.hint
+		s.rally=xy(realm.m.sides[0].rally)
 		s.outcome=realm.m.winner
 		s.outcome_reason=realm.m.victory_reason
 		s.results_visible=realm.results_menu.visible

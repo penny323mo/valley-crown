@@ -7,16 +7,19 @@ const DARK_IRON=Color("#414748")
 const OCHRE=Color("#ad8050")
 const RATTAN=Color("#bd945e")
 
-static func attach(rig:Node3D,kind:String,tint:Color)->int:
+static func attach(rig:Node3D,kind:String,tint:Color,faction:String="wardens")->int:
 	var skeletons=rig.find_children("*","Skeleton3D",true,false)
 	if skeletons.is_empty():return 0
 	var skeleton=skeletons[0] as Skeleton3D
 	var fitted=0
+	var rider=faction=="riders"
 	if kind=="spear":
-		fitted+=fit(skeleton,"Head",pack("helm",tint))
-		fitted+=fit(skeleton,"spine_03",pack("mantle",tint))
+		fitted+=fit(skeleton,"Head",pack("rider_cap" if rider else "helm",tint))
+		fitted+=fit(skeleton,"spine_03",pack("rider_armor" if rider else "mantle",tint))
+	elif kind=="bow":
+		fitted+=fit(skeleton,"spine_03",pack("rider_bow" if rider else "watch_bow",tint))
 	elif kind=="labor":
-		fitted+=fit(skeleton,"Head",pack("hood",tint))
+		fitted+=fit(skeleton,"Head",pack("rider_coif" if rider else "hood",tint))
 		fitted+=fit(skeleton,"spine_03",pack("basket",tint))
 	return fitted
 
@@ -112,6 +115,70 @@ static func coat(s:SurfaceTool,team:Color):
 	panel(s,[Vector3(-0.027,-0.084,0.167),Vector3(0.026,-0.084,0.167),
 		Vector3(0.026,-0.119,0.167),Vector3(-0.027,-0.119,0.167)],OCHRE)
 
+# A lower, flat-crowned riding cap and a muted cloth neck wrap distinguish the
+# Riders from the high tapered steel guard helmet at the same team color.
+static func riding_head(s:SurfaceTool,team:Color,civilian:bool):
+	var wool = Color("#78513e") if civilian else Color("#655149")
+	var trim = (Color("#a18366") if civilian else Color("#a39277")).lerp(team,0.18)
+	profiles(s,[[Vector3(0,0.106,-0.012),0.106,0.121],
+		[Vector3(0,0.125,-0.014),0.111,0.123],
+		[Vector3(0,0.165,-0.017),0.105,0.118],
+		[Vector3(0,0.187,-0.023),0.096,0.112],
+		[Vector3(0,0.221,-0.031),0.084,0.099],
+		[Vector3(0,0.227,-0.035),0.053,0.070],
+		[Vector3(0,0.228,-0.035),0.001,0.001]],18,wool,trim)
+	# Open front: cloth tail drapes only from the two rear quadrants.
+	var layers=[[-0.014,0.125,0.082], [0.032,0.120,0.10], [0.090,0.116,0.112], [0.14,0.105,0.112]]
+	for i in range(layers.size()-1):
+		for j in range(9,18):
+			var a=TAU*j/18.0
+			var b=TAU*(j+1)/18.0
+			var low=layers[i]
+			var high=layers[i+1]
+			panel(s,[Vector3(cos(a)*low[1],low[0]+0.017*cos(a),sin(a)*low[2]-0.017),
+				Vector3(cos(b)*low[1],low[0]+0.017*cos(b),sin(b)*low[2]-0.017),
+				Vector3(cos(b)*high[1],high[0],sin(b)*high[2]-0.017),
+				Vector3(cos(a)*high[1],high[0],sin(a)*high[2]-0.017)],
+				wool.lightened(0.13) if i==0 else wool.darkened(0.09))
+	# Wrapped top seam runs diagonally, not another peaked cap.
+	panel(s,[Vector3(-0.089,0.205,0.014),Vector3(-0.064,0.228,-0.018),
+		Vector3(0.054,0.229,-0.081),Vector3(0.081,0.208,-0.09)],trim.darkened(0.16))
+
+static func riding_kit(s:SurfaceTool,team:Color,bow:bool):
+	var saddle = Color("#51423a")
+	var bridle = Color("#9a7a54")
+	var dyed = Color("#75513e").lerp(team,0.25)
+	if not bow:
+		# Three clear rows of individually shaped leather lames, not a smooth circular cape.
+		for row in 3:
+			var y=0.104-0.082*row
+			for j in 10:
+				var a=TAU*j/10.0
+				var b=TAU*(j+0.90)/10.0
+				panel(s,[Vector3(cos(a)*0.200,y,sin(a)*0.157),Vector3(cos(b)*0.200,y,sin(b)*0.157),
+					Vector3(cos(b)*0.185,y-0.074,sin(b)*0.171),Vector3(cos(a)*0.185,y-0.080,sin(a)*0.171)],
+					saddle.lerp(dyed,0.22+float((j+row)%3)*0.17))
+	# One sloping shoulder weather panel for melee, tapering scarf wrap for bows.
+	var reach=0.222 if not bow else 0.194
+	panel(s,[Vector3(-0.077,0.199,-0.052),Vector3(-reach,0.066,-0.037),
+		Vector3(-0.173,-0.006,0.111),Vector3(-0.066,0.163,0.092)],dyed)
+	panel(s,[Vector3(-0.077,0.199,-0.052),Vector3(-0.066,0.080,-0.174),
+		Vector3(-0.169,-0.024,-0.137),Vector3(-reach,0.066,-0.037)],dyed.darkened(0.15))
+	panel(s,[Vector3(-0.100,0.166,0.128),Vector3(-0.067,0.175,0.139),
+		Vector3(0.151,-0.176,0.125),Vector3(0.106,-0.180,0.146)],bridle)
+	panel(s,[Vector3(-0.092,0.161,-0.150),Vector3(-0.059,0.177,-0.163),
+		Vector3(0.132,-0.179,-0.144),Vector3(0.091,-0.172,-0.164)],bridle.darkened(0.22))
+
+static func bow_harness(s:SurfaceTool,team:Color):
+	# Narrow vertical quiver-harness ribbons down the back and chest, no new
+	# weapon meshes or fake prop sockets over the existing bow.
+	var cloth=Color("#746d58").lerp(team,0.30)
+	for side in [-1.0,1.0]:
+		panel(s,[Vector3(-0.105,0.181,side*0.13),Vector3(-0.054,0.169,side*0.17),
+			Vector3(0.128,-0.178,side*0.151),Vector3(0.074,-0.173,side*0.172)],cloth)
+		panel(s,[Vector3(-0.136,-0.102,side*0.14),Vector3(0.140,-0.102,side*0.14),
+			Vector3(0.142,-0.134,side*0.14),Vector3(-0.14,-0.134,side*0.14)],Color("#544436"))
+
 static func pack(kind:String,team:Color)->Mesh:
 	var tag=kind+team.to_html()
 	if meshes.has(tag):return meshes[tag]
@@ -119,6 +186,10 @@ static func pack(kind:String,team:Color)->Mesh:
 	if kind=="helm":helm(s)
 	elif kind=="hood":hood(s)
 	elif kind=="mantle":coat(s,team)
+	elif kind=="rider_cap":riding_head(s,team,false)
+	elif kind=="rider_coif":riding_head(s,team,true)
+	elif kind=="rider_armor" or kind=="rider_bow":riding_kit(s,team,kind=="rider_bow")
+	elif kind=="watch_bow":bow_harness(s,team)
 	else:
 		var rows=[]
 		for i in 12:

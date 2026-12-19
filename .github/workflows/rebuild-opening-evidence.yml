@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: aa060203c3cd99ca9b08f25fdf1e867eeaf389e3
+          ref: 991231cfe947e7958f0c654033702ed1c17ab7d3
           path: baseline
           sparse-checkout: |
             rebuild
@@ -101,6 +101,8 @@ jobs:
           VC_REALM_OUT="$out/after" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_realm.gd
           VC_WARDROBE_PNG="$out/before/05-spear-and-villagers.png" timeout 75s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_wardrobe.gd"
           VC_WARDROBE_PNG="$out/after/05-spear-and-villagers.png" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_wardrobe.gd
+          VC_FACTION_PNG="$out/before/09-ash-riders-same-view.png" timeout 75s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_faction_wardrobe.gd"
+          VC_FACTION_REQUIRE=1 VC_FACTION_PNG="$out/after/09-ash-riders-same-view.png" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_faction_wardrobe.gd
           VC_SCENE_OUT="$out/before" timeout 90s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path baseline/rebuild --resolution 844x390 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_settlement_review.gd"
           VC_SCENE_OUT="$out/after" timeout 90s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/capture_settlement_review.gd
           if ! diff -u "$out/before/state.json" "$out/after/state.json" >"$out/scene-state.diff"; then
@@ -120,9 +122,9 @@ jobs:
             python3 - "$study" <<'PYFIXTURE'
           import pathlib,sys
           root=pathlib.Path(sys.argv[1]);path=root/'frontier_units.gd'
-          s=path.read_text(); match='Wardrobe.attach(rig,kind,TEAM[team])'
+          s=path.read_text(); match='Wardrobe.attach(rig,kind,TEAM[team],faction)'
           if s.count(match)!=1:raise SystemExit('exact overlay patch target missing')
-          path.write_text(s.replace(match,'(0 if kind=="spear" else Wardrobe.attach(rig,kind,TEAM[team]))'))
+          path.write_text(s.replace(match,'(0 if kind=="spear" else Wardrobe.attach(rig,kind,TEAM[team],faction))'))
           PYFIXTURE
             sha256sum "$study/art/frontier_units/spearman.glb" >"$out/watch-model.sha256"
             timeout 180s "$engine" --headless --path "$study" --editor --import --quit >"$out/watch-import.log" 2>&1

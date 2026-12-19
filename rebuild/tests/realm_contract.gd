@@ -26,6 +26,17 @@ func run():
 	s.arm_cottage();s.world_tap(outside)
 	check(s.placement and s.building_jobs.is_empty(),"A border tap keeps placement active without creating a foundation")
 	s.cancel_construction_preview();s.selected.clear()
+	var old_goals:Array=s.m.troops.map(func(u):return u.goal)
+	var old_rally:Vector2=s.m.sides[0].rally
+	var open_point=s.camera.unproject_position(s.field(Vector2(260,315)))
+	s.world_tap(open_point)
+	check(s.selected.is_empty() and s.m.troops.map(func(u):return u.goal)==old_goals and s.m.sides[0].rally==old_rally and s.route_line.mesh==null,"unselected ground tap neither relocates the whole army nor changes rally")
+	s.world_tap(s.camera.unproject_position(s.field(Vector2(460,371))))
+	check(s.selected_site<0 and s.m.troops.map(func(u):return u.goal)==old_goals,"an unknown camp cannot be selected or command the army")
+	s.selected=[first.id]
+	s.world_tap(open_point)
+	check(first.goal!=old_goals[0] and s.m.troops[1].goal==old_goals[1] and s.m.sides[0].rally==old_rally,"selected unit keeps direct move without changing other orders or reinforcements")
+	s.selected.clear()
 	var xy=Vector3(-5,0,4)
 	check(s.clear_plot(xy),"open away-from-base plot allowed")
 	check(not s.clear_plot(Vector3(0.25,0,1)),"water blocks building")

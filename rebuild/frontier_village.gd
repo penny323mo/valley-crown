@@ -47,36 +47,58 @@ func stage_village(r:Node3D,anchor:Vector3)->Array[Node3D]:
 		setpieces.append(granary)
 		r.obstacles.append(granary.position)
 	meeting_ground(r,anchor)
-	var path=[anchor+Vector3(0.34,0,0.83),anchor+Vector3(1.28,0,1.55),anchor+Vector3(2.30,0,1.53),anchor+Vector3(3.18,0,1.05)]
-	var lane=r.art_work.ribbon(r.buildings,path,0.61,0.019,0)
-	lane.name="WestCommerceLane"
-	(lane.material_override as ShaderMaterial).render_priority=1
 	return setpieces
 
 func meeting_ground(r:Node3D,a:Vector3):
-	var plaza=Node3D.new();plaza.name="WestYard";plaza.position=a;r.buildings.add_child(plaza)
-	var c=Vector3(-0.37,0.014,1.56)
-	var rim=PackedVector2Array([Vector2(-2.76,1.43),Vector2(-2.01,0.83),Vector2(-0.99,0.70),Vector2(-0.24,0.91),Vector2(0.54,0.54),Vector2(1.81,0.82),Vector2(2.76,1.38),Vector2(1.64,2.06),Vector2(0.82,2.49),Vector2(-0.33,2.62),Vector2(-1.30,2.51),Vector2(-2.32,2.17)])
+	# Foot-worn meeting yard with level tracks to existing doors and the
+	# main road heading east. This replaces the old fan and separate lane;
+	# one cosmetic draw, no navigation, placement or obstruction changes.
 	var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in rim.size():
-		var a0=rim[i];var b0=rim[(i+1)%rim.size()]
-		for point in [Vector3(a0.x,0.016,a0.y),c,Vector3(b0.x,0.016,b0.y)]:
-			st.set_normal(Vector3.UP)
-			var edge=point!=c
-			st.set_uv(Vector2(1.0 if edge else 0.0,point.z))
-			st.add_vertex(point)
-	var m=MeshInstance3D.new();m.mesh=st.commit();plaza.add_child(m)
-	m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var material=ShaderMaterial.new();var shader=Shader.new()
-	shader.code="""shader_type spatial; render_mode cull_disabled, specular_disabled;
-	varying vec3 local_p;
-	void vertex(){local_p=VERTEX;}
+	var corners=[Vector3(-2.7,0.019,-1.2),Vector3(4.5,0.019,-1.2),Vector3(4.5,0.019,2.95),Vector3(-2.7,0.019,2.95)]
+	for i in [0,1,2,0,2,3]:
+		st.set_normal(Vector3.UP)
+		st.add_vertex(corners[i])
+	var mesh=MeshInstance3D.new();mesh.mesh=st.commit()
+	mesh.name="WestCommons";mesh.position=a
+	mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	r.buildings.add_child(mesh)
+	var m=ShaderMaterial.new();var s=Shader.new()
+	s.code="""shader_type spatial; render_mode cull_disabled, specular_disabled;
+	varying vec2 plot;
+	void vertex(){plot=VERTEX.xz;}
+	float track(vec2 p,vec2 a,vec2 b,float radius){
+		vec2 d=b-a;
+		float t=clamp(dot(p-a,d)/dot(d,d),0.0,1.0);
+		return length(p-a-t*d)/radius;
+	}
 	void fragment(){
-		vec2 p=local_p.xz;
-		float q=sin(p.x*25.0+p.y*13.0)+sin(p.x*11.0-p.y*19.0);
-		float edge=smoothstep(0.60+q*0.065,1.0,UV.x);
-		float wear=0.50+sin(p.x*6.14+p.y*8.90)*0.26+q*0.06;
-		ALBEDO=mix(vec3(0.15,0.119,0.089),vec3(0.22,0.182,0.136),wear);
-		ROUGHNESS=0.98; ALPHA=(1.0-edge)*0.72;
+		vec2 p=plot;
+		vec2 center=vec2(0.42,1.08);
+		vec2 oval=(p-center)/vec2(1.39,0.70);
+		float yard=length(oval);
+		float radial=max(0.0,1.0-yard);
+		float door=min(track(p,center,vec2(-1.53,1.95),0.34),
+			track(p,center,vec2(1.35,-0.65),0.31));
+		door=min(door,track(p,center,vec2(-0.04,2.44),0.35));
+		float road=track(p,center,vec2(3.92,0.50),0.51);
+		float mask_dist=min(yard,min(door,road));
+		float rough=sin(p.x*19.2+p.y*13.4)*0.04+sin(p.x*6.1-p.y*8.5)*0.07;
+		float cover=1.0-smoothstep(0.54+rough,1.0,mask_dist);
+		if(cover<0.015)discard;
+		// Flattened gravel at the heavily used center, with staggered, eroded
+		// laid stones underneath. No curbs, walls or misleading plot outline.
+		float grain=0.50+0.13*sin(p.x*43.2+p.y*29.3)+0.11*sin(p.x*13.7-p.y*71.4);
+		vec3 dust=mix(vec3(0.188,0.146,0.101),vec3(0.264,0.213,0.145),grain);
+		vec2 setts=p*vec2(5.6,6.9);
+		setts.x+=mod(floor(setts.y),2.0)*0.5;
+		vec2 cell=fract(setts);
+		float bond=min(min(cell.x,1.0-cell.x),min(cell.y,1.0-cell.y));
+		float aa=max(0.04,fwidth(bond));
+		float stone=smoothstep(0.10-aa,0.10+aa,bond);
+		float laid=smoothstep(0.08,0.47,radial)*(0.7+grain*0.3);
+		vec3 gravel=mix(vec3(0.166,0.147,0.115),vec3(0.257,0.236,0.192),stone);
+		ALBEDO=mix(dust,gravel,0.82*laid);
+		ROUGHNESS=0.98;
+		ALPHA=0.87*cover;
 	}"""
-	material.shader=shader;m.material_override=material
+	m.shader=s;mesh.material_override=m
