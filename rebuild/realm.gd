@@ -13,6 +13,7 @@ const Mobile=preload("res://frontier_mobile.gd")
 const BridgeArt=preload("res://frontier_bridge.gd")
 const FordWatch=preload("res://frontier_ford_watch.gd")
 const FordArt=preload("res://frontier_ford.gd")
+const Overview=preload("res://frontier_overview.gd")
 const Scout=preload("res://frontier_scout.gd")
 const Grid=preload("res://frontier_grid.gd")
 const Construction=preload("res://front_construction.gd")
@@ -87,7 +88,7 @@ var building_tags=[]
 var selected_site=-1
 var acc=0.0
 var mat={}
-var overview:Control
+var overview:Overview
 var zoom=15.4
 var pan=Vector2.ZERO
 var pointer_start=Vector2.INF
@@ -139,6 +140,22 @@ func light_world():
 func frame_camera():
 	var center=Vector3(pan.x,0,pan.y)
 	camera.position=center+Vector3(0,16.2,18.0);camera.look_at(center)
+	refresh_map_camera()
+
+func refresh_map_camera():
+	if not is_instance_valid(overview):return
+	var vr=get_viewport().get_visible_rect()
+	var a=position_from_pixel(vr.position)
+	var b=position_from_pixel(vr.end)
+	if a!=null and b!=null:
+		var lo=board(a);var hi=board(b)
+		overview.mark_camera(Rect2(lo,hi-lo).abs())
+
+func map_recenter(point:Vector2):
+	if not overview.visible or not point.is_finite():return
+	var center=field(point)
+	pan=Vector2(center.x,center.z).clamp(Vector2(-10,-6),Vector2(10,6))
+	frame_camera()
 
 func field(v:Vector2)->Vector3:return Vector3((v.x-480.0)/33.0,0,(v.y-255.0)/33.0)
 func board(v:Vector3)->Vector2:return Vector2(v.x*33+480,v.z*33+255)
@@ -353,6 +370,8 @@ func layout_hud():
 	placement_plate.position.y=frame.y-93.0
 	hud_reset.position.x=hud_top.size.x-23.0-hud_reset.size.x
 	hud_credits.position.x=hud_reset.position.x-11.0-hud_credits.size.x
+	overview.anchor(frame)
+	refresh_map_camera()
 	for panel in [start_menu,results_menu,credits_menu]:
 		panel.position.x=roundf((frame.x-panel.size.x)*0.5)
 
@@ -420,6 +439,9 @@ func make_hud():
 	ford_tag=label(canvas,"北面淺灘",Vector2.ZERO,12)
 	ford_tag.add_theme_constant_override("outline_size",5)
 	box=ReferenceRect.new();box.mouse_filter=Control.MOUSE_FILTER_IGNORE;box.editor_only=false;box.border_color=GOLD;canvas.add_child(box);box.hide()
+	overview=Overview.new();overview.name="TacticalOverview";canvas.add_child(overview)
+	overview.setup(scout.picture,route_grid,locale,Match.FIELD,"戰術地圖")
+	overview.recenter.connect(map_recenter)
 	start_menu=PanelContainer.new();start_menu.position=Vector2(190,116);start_menu.size=Vector2(580,293)
 	start_menu.add_theme_stylebox_override("panel",panel_style(Color("#17201ff7"),GOLD));canvas.add_child(start_menu)
 	var body=Control.new();body.custom_minimum_size=Vector2(554,269);start_menu.add_child(body)
@@ -464,9 +486,11 @@ func make_hud():
 	layout_hud.call_deferred()
 
 func show_briefing():
+	overview.set_active(false)
 	results_menu.hide();deployed=false;mobile.reset_gesture();battle_fx.clear();fog_layer.hide();start_menu.show();apply_fog()
 	pan=Vector2.ZERO;zoom=15.4;camera.size=zoom;frame_camera()
 func begin(key:String):
+	overview.reset_input()
 	realm_faction=key;results_menu.hide()
 	selection_context="";set_command_view("build")
 	m=Match.new(key);m.route_grid=route_grid;m.external_labor=true;m.production_gate=production_origin;m.player_can_see=func(point):return scout.state(point)==Scout.VISIBLE
@@ -602,6 +626,7 @@ func refresh_hud():
 	mobile.dock.visible=not placing
 	placement_plate.visible=placing
 	stop_placement.visible=placing
+	overview.set_active(deployed and not placing and m.winner<0 and not credits_menu.visible)
 	if placing:
 		var recipe:Dictionary=BUILD[placement_kind]
 		placement_title.text="興建%s　／　木材 %d" % [recipe.name,recipe.cost]
@@ -730,6 +755,7 @@ func apply_fog():
 		if deployed and scout.state(Match.SITES[i])==Scout.VISIBLE:
 			known_owners[i]=m.site_state[i].owner
 			known_stock[i]=m.site_state[i].stock.duplicate()
+	if deployed:overview.inspect(self)
 	for f in active_foundations:
 		if scout.state(f.point)==Scout.VISIBLE:f.seen=true
 		f.holder.visible=not deployed or f.seen
@@ -857,8 +883,11 @@ func world_tap(pixel:Vector2):
 	m.order(0,point,selected)
 	hint="部隊正前往指定位置。" if selected_site<0 else "已選取前線據點。"
 func _input(e:InputEvent):
-	if not deployed or m.winner>=0 or mobile.fingers.is_empty():return
-	if (e is InputEventScreenTouch or e is InputEventScreenDrag) and mobile.feed_touch(e):
+	if not deployed or m.winner>=0:return
+	if not mobile.fingers.is_empty() and (e is InputEventScreenTouch or e is InputEventScreenDrag):
+		if mobile.feed_touch(e):get_viewport().set_input_as_handled()
+		return
+	if not pointer_start.is_finite() and overview.feed_input(e):
 		get_viewport().set_input_as_handled()
 func _unhandled_input(e:InputEvent):
 	if not deployed or m.winner>=0 or credits_menu.visible:return

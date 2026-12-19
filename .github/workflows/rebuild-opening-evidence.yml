@@ -159,6 +159,14 @@ jobs:
           done
           diff -u "$out/before/central-crossing.json" "$out/after/central-crossing.json" >"$out/central-crossing.diff"
           echo '12 is the actual presented Godot viewport, fixed game-scale bridge camera, same movement and revealed terrain; not iPhone.' >>"$out/PROVENANCE.txt"
+          "$engine" --headless --path rebuild --script tests/frontier_overview_contract.gd | tee "$out/tactical-overview-checks.log"
+          for scene in before after; do
+            project=rebuild
+            [[ "$scene" != before ]] || project=baseline/rebuild
+            VC_SCENE_OUT="$out/$scene" timeout 90s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path "$project" --resolution 844x390 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_tactical_overview.gd"
+          done
+          diff -u "$out/before/tactical-overview.json" "$out/after/tactical-overview.json" >"$out/tactical-overview.diff"
+          echo '13 is the actual presented Godot viewport with a scouting movement and unchanged camera/match state, not iPhone.' >>"$out/PROVENANCE.txt"
           sha256sum "$out/"*/*.png >"$out/SHA256SUMS"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

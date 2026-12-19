@@ -206,6 +206,25 @@ const assert=require('node:assert/strict');
    assert.deepEqual(after.units.find(u=>u.id===chosen.id).goal,old.units.find(u=>u.id===chosen.id).goal,'camera gestures never issue a move order');
    console.log(JSON.stringify({phase:'two-finger-zoom',width,oldZoom:old.zoom,newZoom:after.zoom,selected:after.selected}));
   }
+  const chartBefore=await state();
+  assert(chartBefore.overview && chartBefore.overview.friendly_units===chartBefore.units.length);
+  const [mx,my,mw,mh]=chartBefore.overview.rect;
+  assert(mw>=72 && mh>=38 && mx+mw<=surface[0] && my+mh<=surface[1],
+    'tactical overview not inside the playable canvas: '+JSON.stringify(chartBefore.overview));
+  const side=chartBefore.pan[0]>0 ? 0.22 : 0.81;
+  await click([mx+mw*side,my+mh*0.47]);
+  await page.waitForFunction(({pan,frame})=>{
+    const next=window.__frontierQA;
+    return next.overview && Math.abs(next.pan[0]-pan[0])>1 &&
+      next.overview.frame.some((v,i)=>Math.abs(v-frame[i])>0.03);
+  },{pan:chartBefore.pan,frame:chartBefore.overview.frame},{timeout:9000});
+  const chartAfter=await state();
+  assert.deepEqual(chartAfter.selected,chartBefore.selected,'overview tap changed combat selection');
+  assert.deepEqual(chartAfter.rally,chartBefore.rally,'overview tap changed rally');
+  const beforeGoals=new Map(chartBefore.units.map(u=>[u.id,u.goal]));
+  for (const u of chartAfter.units) if(beforeGoals.has(u.id))assert.deepEqual(u.goal,beforeGoals.get(u.id),'overview tap ordered troops');
+  console.log(JSON.stringify({phase:'overview-camera-only',width,height,rect:chartBefore.overview.rect,from:chartBefore.pan,to:chartAfter.pan}));
+  await page.screenshot({path:'frontier-overview-'+width+'x'+height+'.png'});
   assert.deepEqual(errs,[]);
   console.log(JSON.stringify({width,height,syntheticTouch:mobile,faction:true,move:true,construction:true}));
   await page.close();

@@ -24,6 +24,13 @@ func snapshot():
 			s.buttons[key]=xy(screen*n.get_global_rect().get_center())
 			var hit:Rect2=screen*n.get_global_rect()
 			s.hitboxes[key]=[hit.position.x,hit.position.y,hit.size.x,hit.size.y]
+	if is_instance_valid(realm.overview) and realm.overview.visible:
+		var map=realm.overview
+		var chart:Rect2=screen*Rect2(map.global_position+map.Chart.position,map.Chart.size)
+		s.overview={"rect":[chart.position.x,chart.position.y,chart.size.x,chart.size.y],
+			"frame":[map.camera_rect.position.x,map.camera_rect.position.y,map.camera_rect.size.x,map.camera_rect.size.y],
+			"friendly_units":map.markers.filter(func(mark):return mark.team==0 and mark.kind=="unit").size(),
+			"visible_enemy_units":map.markers.filter(func(mark):return mark.team==1 and mark.kind=="unit").size()}
 	s.placement=realm.placement
 	if realm.deployed:
 		s.bank=realm.m.bank(0)
