@@ -1,0 +1,60 @@
+name: Render fixed-scene Valley Crown lighting comparison
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/audit-valley-lighting-study.yml]
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a5428639d1d6d4f80d2954db45bc403e93d5e1f8
+          path: exact-lighting-product
+          persist-credentials: false
+      - name: Capture original, warm side light and soft side light at fixed views
+        run: |
+          set -euo pipefail
+          test "$(git -C exact-lighting-product rev-parse HEAD:game)" = 710eb94c6d0fb91f30bc665be9c46b9eeba2b87b
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+          work="$RUNNER_TEMP/vc-lighting"; mkdir -p "$work/output" "$work/profile"
+          curl -fLsS --max-time 180 https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip -o "$work/engine.zip"
+          unzip -q "$work/engine.zip" -d "$work"
+          engine="$work/Godot_v4.6.3-stable_linux.x86_64"
+          echo "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3  $engine" | sha256sum --strict --check
+          export XDG_DATA_HOME="$work/profile/data" XDG_CONFIG_HOME="$work/profile/config" XDG_CACHE_HOME="$work/profile/cache"
+          export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=4 GALLIUM_DRIVER=llvmpipe MESA_GL_VERSION_OVERRIDE=3.3
+          export VC_LIGHT_OUT="$work/output"
+          project="$GITHUB_WORKSPACE/exact-lighting-product/game"
+          timeout --kill-after=10s 180s "$engine" --headless --path "$project" --editor --import --quit >"$work/output/import.log" 2>&1
+          timeout --kill-after=10s 100s xvfb-run -a -s '-screen 0 1280x1024x24 -nolisten tcp' "$engine" --path "$project" --resolution 568x320 --audio-driver Dummy --rendering-method gl_compatibility --fixed-fps 30 --script "$GITHUB_WORKSPACE/ci/lighting-study/probe.gd" >"$work/output/render.log" 2>&1
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,struct
+          p=pathlib.Path(os.environ['VC_LIGHT_OUT']); r=json.loads((p/'study.json').read_text())
+          assert r['build']=='vc-24463f16a20a' and len(r['samples'])==6
+          hashes={}
+          for view in ('home','home-close'):
+              rows=[s for s in r['samples'] if s['view']==view]
+              assert len({s['state'] for s in rows})==1
+              for s in rows:
+                  name=f"{view}-{s['role']}.png"; data=(p/name).read_bytes()
+                  assert data[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',data[16:24])==(568,320)
+                  hashes[name]=hashlib.sha256(data).hexdigest()
+              assert len({hashes[n] for n in hashes if n.startswith(view+'-') and (view!='home' or not n.startswith('home-close-'))})==3
+          (p/'capture-hashes.json').write_text(json.dumps(hashes,indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vc-fixed-scene-lighting-study
+          path: ${{ runner.temp }}/vc-lighting/output/
+          retention-days: 30
+          if-no-files-found: warn
