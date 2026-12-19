@@ -10,6 +10,7 @@ const Settlement=preload("res://frontier_settlement.gd")
 const FrontierArt=preload("res://frontier_art.gd")
 const Rigs=preload("res://frontier_units.gd")
 const Mobile=preload("res://frontier_mobile.gd")
+const FordArt=preload("res://frontier_ford.gd")
 const Scout=preload("res://frontier_scout.gd")
 const Grid=preload("res://frontier_grid.gd")
 const Construction=preload("res://front_construction.gd")
@@ -251,11 +252,9 @@ func landscape():
 		block(bridge,Vector3(-1.38+i*0.196,0.10,3.45),Vector3(0.183,0.14,0.88),"#554c3a" if i%4 else "#655744")
 	for signum in [-1,1]:block(bridge,Vector3(0.11,0.29,3.45+signum*0.42),Vector3(3.11,0.12,0.09),"#483c2b")
 	map_props.append({"visual":bridge,"point":Match.SITES[2]})
-	var shallow=Node3D.new();shallow.position=field(Grid.FORD);add_child(shallow)
-	for i in 17:
-		var at=Vector3(-1.01+float(i%6)*0.41,0.08,-0.38+0.22*(i/6))
-		var step_stone=pillar(shallow,at,rng.randf_range(0.15,0.24),rng.randf_range(0.09,0.16),"#777460",0.87,7)
-		step_stone.rotation.y=rng.randf_range(0,TAU)
+	var shallow=FordArt.new().make(field(Grid.FORD));add_child(shallow)
+	# Preserve later forest and boulder positions from the old ford fixture.
+	for i in 51:rng.randf()
 	map_props.append({"visual":shallow,"point":Grid.FORD})
 	for i in 126:
 		var x=rng.randf_range(-15.7,15.7);var z=rng.randf_range(-10,10)

@@ -1,0 +1,26 @@
+extends SceneTree
+const FordArt=preload("res://frontier_ford.gd")
+const Grid=preload("res://frontier_grid.gd")
+func _initialize():call_deferred("run")
+func run():
+	var baseline_rng=RandomNumberGenerator.new()
+	var staged_rng=RandomNumberGenerator.new()
+	baseline_rng.seed=883;staged_rng.seed=883
+	for i in 17:
+		baseline_rng.randf_range(0.15,0.24);baseline_rng.randf_range(0.09,0.16);baseline_rng.randf_range(0,TAU)
+	for i in 51:staged_rng.randf()
+	assert(baseline_rng.state==staged_rng.state,"Restyling ford must not move trees or boulders")
+	var ford=FordArt.new().make(Vector3(-0.88,0,-3.36))
+	root.add_child(ford)
+	assert(ford.mesh.get_surface_count()==1)
+	var arrays=ford.mesh.surface_get_arrays(0)
+	assert(arrays[Mesh.ARRAY_INDEX].size()==2430)
+	var bounds=ford.mesh.get_aabb()
+	assert(bounds.size.x>2.75 and bounds.size.x<3.78)
+	assert(bounds.size.z>0.5 and bounds.size.z<1.12)
+	assert(bounds.position.y>=0 and bounds.end.y<0.15)
+	var grid=Grid.new(true)
+	assert(grid.ford_ground(Grid.FORD))
+	assert(grid.movement_at(Grid.FORD,false)<grid.movement_at(Grid.FORD,true))
+	print("Original ford: one surface, 810 triangles, legacy forest seed and wading contract retained")
+	quit()
