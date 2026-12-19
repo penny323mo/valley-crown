@@ -78,8 +78,8 @@ jobs:
           VC_REALM_OUT="$out/after" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_realm.gd
           VC_WARDROBE_PNG="$out/before/05-spear-and-villagers.png" timeout 75s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_wardrobe.gd"
           VC_WARDROBE_PNG="$out/after/05-spear-and-villagers.png" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_wardrobe.gd
-          VC_SCENE_OUT="$out/before" timeout 90s xvfb-run -a "$engine" --path baseline/rebuild --resolution 844x390 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_settlement_review.gd"
-          VC_SCENE_OUT="$out/after" timeout 90s xvfb-run -a "$engine" --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/capture_settlement_review.gd
+          VC_SCENE_OUT="$out/before" timeout 90s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path baseline/rebuild --resolution 844x390 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_settlement_review.gd"
+          VC_SCENE_OUT="$out/after" timeout 90s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/capture_settlement_review.gd
           if ! diff -u "$out/before/state.json" "$out/after/state.json" >"$out/scene-state.diff"; then
             mv "$out/before/06-workshop-844x390.png" "$out/before/06-UNMATCHED.png"
             mv "$out/after/06-workshop-844x390.png" "$out/after/06-UNMATCHED.png"

@@ -61,7 +61,14 @@ func capture():
 	if DisplayServer.get_name()=="headless":quit(0);return
 	await process_frame
 	await RenderingServer.frame_post_draw
-	var frame=root.get_texture().get_image()
-	if frame==null or frame.get_size()!=PHONE:stop("Unexpected real viewport: "+str(root.size));return
-	if frame.save_png(out.path_join("06-workshop-844x390.png"))!=OK:stop("Cannot save actual game frame");return
+	# canvas_items may render into an internally sized backing texture. Sample
+	# the actual fullscreen X11 frame at presentation size, without resizing.
+	await process_frame
+	await RenderingServer.frame_post_draw
+	if root.size!=PHONE:stop("Wrong presented window size: "+str(root.size));return
+	var target=out.path_join("06-workshop-844x390.png")
+	var grab="from PIL import ImageGrab; import os,sys; im=ImageGrab.grab(xdisplay=os.environ['DISPLAY']); assert im.size==(844,390), im.size; im.save(sys.argv[1])"
+	var output:Array=[]
+	if OS.execute("/usr/bin/python3",["-c",grab,target],output,true)!=0:
+		stop("Presented-frame capture failed: "+str(output));return
 	quit(0)
