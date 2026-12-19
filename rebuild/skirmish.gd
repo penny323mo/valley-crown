@@ -83,9 +83,9 @@ func order(team:int,point:Vector2,ids:Array=[],disengage:bool=false):
 		group[i].goal=(point+offset).clamp(FIELD.position,FIELD.end-Vector2.ONE)
 func damage(attacker:String,defender:String)->float:
 	return TYPES[attacker].hit*(1.9 if COUNTER[attacker]==defender else 1.0)
-func spawn(team:int,kind:String):
+func spawn(team:int,kind:String,origin:Vector2=Vector2.INF):
 	serial+=1
-	var home=SITES[team*4]+Vector2((1 if team==0 else -1)*24,(serial%5-2)*11)
+	var home=SITES[team*4]+Vector2((1 if team==0 else -1)*24,(serial%5-2)*11) if not origin.is_finite() else origin
 	troops.append({"id":serial,"team":team,"kind":kind,"pos":home,"goal":sides[team].rally,"hp":float(TYPES[kind].hp),"wait":0.0,"disengage":false,"route_goal":Vector2.INF,"route":PackedVector2Array()})
 func gather(team:int,dt:float):
 	for resource in 3:
@@ -138,7 +138,7 @@ func step(dt:float):
 			q[0].left-=dt
 			if q[0].left<=0:
 				var job=q.pop_front()
-				spawn(team,job.kind)
+				spawn(team,job.kind,job.get("origin",Vector2.INF))
 	for u in troops:
 		if u.hp<=0:continue
 		var spec=TYPES[u.kind]

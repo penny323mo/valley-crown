@@ -25,7 +25,24 @@ func run():
 	s.to_workers([4,1,0])
 	check(s.m.sides[0].workers==[5,1,0],"reassign remaining six workers")
 	s.train("horse")
-	check(s.m.sides[0].queue.size()==1,"HUD training executes a real paid order")
+	check(s.m.sides[0].queue.is_empty(),"no cavalry training without a stable")
+	s.m.sides[0].bank[1]=150.0
+	s.arm_building("stable")
+	var plots=[Vector3(-8,0,2.4),Vector3(-6,0,1.6),Vector3(-4,0,1.5),Vector3(-9,0,-1.3),Vector3(-8,0,3.3)]
+	var spot=Vector3.INF
+	for candidate in plots:
+		if s.clear_plot(candidate):spot=candidate;break
+	check(spot.is_finite(),"valid real-world stable plot")
+	s.place(spot)
+	check(s.building_jobs.size()==1 and s.m.bank(0)[1]==66.0,"stable foundation costs exactly 84")
+	s.economy_tick(22.0);s.train("horse")
+	check(s.m.sides[0].queue.is_empty(),"foundation cannot train before completion")
+	s.economy_tick(1.0);s.train("horse")
+	check(s.m.sides[0].queue.size()==1 and s.m.sides[0].queue[0].has("origin"),"completed stable trains horses at its position")
+	var launch:Vector2=s.m.sides[0].queue[0].origin
+	for w in s.m.sides[0].queue:w.left=0.01
+	s.m.step(0.05)
+	check(s.m.troops.any(func(u):return u.kind=="horse" and u.pos.distance_to(launch)<10.0),"trained horse appears at stable exit")
 	var bank=s.m.bank(0)
 	s.labor.tick(0.05)
 	check(s.labor.units.size()==11 and s.m.bank(0)==bank,"villagers appear for both sides without giving instant resources")
@@ -44,7 +61,7 @@ func run():
 	if OS.get_environment("VC_REQUIRE_FORT")=="1":
 		check(s.fort_pieces.size()==5,"five imported verified fort pieces used")
 	s.draw_units()
-	check(s.unit_views.size()==2,"visible 3D army agrees with simulation")
+	check(s.unit_views.size()==3,"visible 3D army agrees with simulation")
 	s.show_briefing()
 	check(not s.deployed,"briefing pauses match")
 	s.begin("wardens")

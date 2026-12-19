@@ -32,8 +32,8 @@ func tick(dt:float):
 				act(person,dt)
 				row+=1
 		team_roster.resize(row)
-func gathering_point(team:int,site:int,kind:int)->Vector2:
-	var dir=1.0 if team==0 else -1.0
+func gathering_point(_team:int,site:int,kind:int)->Vector2:
+	var dir=-1.0 if site in [3,4] else 1.0
 	var offset:Vector2=OFFSETS[kind]*Vector2(dir,1)
 	return SITES[site]+offset*(1.0 if site in [0,4] else 0.35)
 func act(p:Dictionary,dt:float):

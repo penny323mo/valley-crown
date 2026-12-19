@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 310a2def7402cb4d303c91539ad221655b0bb0ca
+          ref: d1205314e96ea7161510317ce537b29394280b95
           path: baseline
           sparse-checkout: rebuild
           persist-credentials: false
@@ -34,8 +34,14 @@ jobs:
           export LIBGL_ALWAYS_SOFTWARE=1
           "$engine" --headless --path rebuild --script tests/skirmish_matrix.gd | tee "$out/matches.log"
           /usr/bin/python3 rebuild/tools/pull_fort.py
+          bash rebuild/tools/stage_units.sh "$GITHUB_WORKSPACE"
+          mkdir -p baseline/rebuild/art
+          cp -R rebuild/art/fort baseline/rebuild/art/fort
+          timeout 120s "$engine" --headless --path baseline/rebuild --editor --import --quit >"$out/baseline-import.log" 2>&1
           timeout 180s "$engine" --headless --path rebuild --editor --import --quit >"$out/import.log" 2>&1
           VC_REQUIRE_FORT=1 "$engine" --headless --path rebuild --script tests/realm_contract.gd | tee "$out/realm-checks.log"
+          "$engine" --headless --path rebuild --script tests/frontier_mobile_contract.gd | tee "$out/mobile-checks.log"
+          "$engine" --headless --path rebuild --script tests/frontier_rig_contract.gd | tee "$out/rig-checks.log"
           mkdir -p "$out/before" "$out/after"
           VC_REALM_OUT="$out/before" timeout 75s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_realm.gd"
           VC_REALM_OUT="$out/after" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_realm.gd
@@ -43,6 +49,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rebuild-frontier-logistics
+          name: rebuild-settlement-production
           path: ${{ runner.temp }}/rebuild-output/
           retention-days: 30

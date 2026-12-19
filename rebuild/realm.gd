@@ -1,7 +1,15 @@
 extends Node3D
 const Match=preload("res://skirmish.gd")
+const FrontierArt=preload("res://frontier_art.gd")
+const Rigs=preload("res://frontier_units.gd")
+const Mobile=preload("res://frontier_mobile.gd")
 const Grid=preload("res://frontier_grid.gd")
 const Labor=preload("res://frontier_labor.gd")
+const BUILD={
+	"cottage":{"name":"Cottage","cost":45,"seconds":14.0,"radius":1.65},
+	"barracks":{"name":"Barracks","cost":70,"seconds":19.0,"radius":1.94},
+	"stable":{"name":"Stable","cost":84,"seconds":23.0,"radius":2.0}
+}
 const FORT_FILE="res://art/fort/fort.gltf"
 const TERRAIN=preload("res://realm_terrain.gdshader")
 const PALETTE=[Color("#507c84"),Color("#963f33")]
@@ -10,6 +18,8 @@ const MUTED=Color("#a49f8a")
 const GOLD=Color("#c8a66d")
 var m=Match.new()
 var route_grid=Grid.new()
+var art_work=FrontierArt.new()
+var resource_views:Array=[]
 var labor:RefCounted
 var labor_views:Array[Node3D]=[]
 var fort_pieces:Dictionary={}
@@ -30,6 +40,9 @@ var tags:Array[Label]=[]
 var unit_views:Dictionary={}
 var selected:Array=[]
 var cottages=[]
+var facilities:Dictionary={}
+var placement_kind="cottage"
+var mobile:Control
 var obstacles:Array[Vector3]=[]
 var waterways:Array=[]
 var building_jobs:Array=[]
@@ -114,14 +127,10 @@ func roof(parent:Node3D,p:Vector3,w:float,d:float,h:float,color:String):
 
 func cottage(p:Vector3,parent:Node3D,tiled:bool=false,register:bool=true):
 	if register:obstacles.append(p)
-	var n=Node3D.new();n.position=p;n.rotation.y=rng.randf_range(-0.28,0.28);parent.add_child(n)
-	block(n,Vector3(0,0.14,0),Vector3(1.29,0.28,1.0),"#746857")
-	block(n,Vector3(0,0.63,0),Vector3(1.17,0.72,0.90),"#b29a75")
-	for x in [-0.53,0.0,0.53]: block(n,Vector3(x,0.62,0.461),Vector3(0.09,0.76,0.06),"#554535")
-	block(n,Vector3(0,0.29,0.485),Vector3(0.25,0.56,0.08),"#332c22")
-	block(n,Vector3(-0.32,0.69,0.48),Vector3(0.19,0.19,0.07),"#4a4031")
-	roof(n,Vector3(0,0.99,0),1.42,1.12,0.54,"#754a39" if tiled else "#473f35")
-	block(n,Vector3(0.27,1.38,-0.16),Vector3(0.18,0.59,0.19),"#776a5b")
+	art_work.structure(self,parent,p,"cottage",1 if tiled else 0)
+
+func production_building(kind:String,p:Vector3,parent:Node3D):
+	art_work.structure(self,parent,p,kind,0)
 
 func keep(at:Vector3,team:int):
 	var n=Node3D.new();n.position=at;buildings.add_child(n)
@@ -155,14 +164,20 @@ func keep(at:Vector3,team:int):
 
 func tree(p:Vector3):
 	obstacles.append(p)
-	var n=Node3D.new();n.position=p;add_child(n)
-	var scale_value=rng.randf_range(0.68,1.36);n.scale=Vector3.ONE*scale_value
-	pillar(n,Vector3(0,0.45,0),0.096,0.90,"#564737",0.73)
-	var colors=["#263e33","#354b3a","#485941","#344d3d"]
-	for i in range(3):
-		var s=SphereMesh.new();s.radius=0.46-i*0.072;s.height=0.63+i*0.07;s.radial_segments=10;s.rings=6
-		mesh(n,s,Vector3((i-1)*0.15,0.91+i*0.23,-0.07*i),colors[rng.randi_range(0,3)])
+	art_work.woodland(self,p)
 
+func resource_layout():
+	var guide=Labor.new(m,route_grid)
+	for site in Match.SITES.size():
+		var pockets=[]
+		for kind in 3:
+			var team=1 if site in [3,4] else 0
+			var pt=field(guide.gathering_point(team,site,kind))
+			# A captured outpost uses the same spot for either owner.
+			var obj=art_work.resource(self,buildings,pt,kind,Match.STOCK[site][kind])
+			pockets.append(obj)
+			obstacles.append(pt)
+		resource_views.append(pockets)
 func landscape():
 	buildings=Node3D.new();add_child(buildings)
 	world_units=Node3D.new();add_child(world_units)
@@ -206,6 +221,8 @@ func landscape():
 			pillar(buildings,p+Vector3(-0.43,0.51,-0.39),0.039,1.05,"#594935")
 			block(buildings,p+Vector3(-0.19,0.86,-0.39),Vector3(0.48,0.20,0.035),"#a28860")
 
+	resource_layout()
+
 func span(a:Vector3,b:Vector3,w:float,y:float,color:String):
 	var seg=block(self,(a+b)*0.5+Vector3(0,y,0),Vector3(w,0.021,a.distance_to(b)+0.35),color)
 	seg.rotation.y=atan2(b.x-a.x,b.z-a.z)
@@ -243,13 +260,19 @@ func make_hud():
 	var lower=plate(canvas,Vector2(17,432),Vector2(926,95))
 	focus=label(lower,"",Vector2(15,8),16,GOLD)
 	feedback=label(lower,"",Vector2(15,32),14)
-	var cmds=plate(lower,Vector2(390,42),Vector2(519,44))
-	button(cmds,"Spear",Vector2(4,2),Vector2(72,37),func():train("spear"))
-	button(cmds,"Bow",Vector2(80,2),Vector2(70,37),func():train("bow"))
-	button(cmds,"Horse",Vector2(154,2),Vector2(73,37),func():train("horse"))
-	button(cmds,"Cottage",Vector2(231,2),Vector2(89,37),arm_cottage)
-	button(cmds,"Camp",Vector2(324,2),Vector2(70,37),capture_camp)
-	button(cmds,"Age II",Vector2(398,2),Vector2(78,37),advance)
+	mobile=Mobile.new();canvas.add_child(mobile)
+	mobile.world_tap.connect(world_tap)
+	mobile.world_box.connect(world_box)
+	mobile.camera_gesture.connect(camera_gesture)
+	mobile.action_requested.connect(dock_action)
+	var entries=[]
+	for item in [["spear","Spear","spearman"],["bow","Bow","archer"],["horse","Horse","cavalry"],["cottage","House","house"],["barracks","Barracks","barracks"],["stable","Stable","stable"],["camp","Camp",""],["age","Age II",""]]:
+		entries.append({"id":item[0],"label":item[1],"icon":null if item[2]=="" else load("res://ui/"+item[2]+".svg"),"hint":item[1]})
+	mobile.install_actions(entries)
+	for b in mobile.actions.values():
+		b.add_theme_font_size_override("font_size",12)
+		b.add_theme_stylebox_override("normal",panel_style(Color("#2b3029"),Color("#635943")))
+		b.add_theme_stylebox_override("pressed",panel_style(Color("#524332"),GOLD))
 	button(lower,"Food",Vector2(15,58),Vector2(63,31),func():to_workers([4,1,0]))
 	button(lower,"Wood",Vector2(82,58),Vector2(66,31),func():to_workers([1,4,0]))
 	button(lower,"Iron",Vector2(152,58),Vector2(60,31),func():to_workers([2,0,3]))
@@ -274,7 +297,7 @@ func make_hud():
 	button(body,"Ride with Ash Riders",Vector2(275,191),Vector2(229,43),func():begin("riders"))
 
 func show_briefing():
-	deployed=false;start_menu.show()
+	deployed=false;mobile.reset_gesture();start_menu.show()
 func begin(key:String):
 	m=Match.new(key);m.route_grid=route_grid;m.external_labor=true;labor=Labor.new(m,route_grid)
 	for worker in labor_views:worker.queue_free()
@@ -282,16 +305,26 @@ func begin(key:String):
 	route_line.mesh=null
 	m.spawn(0,"spear");m.spawn(0,"bow")
 	for n in building_tags:n.queue_free()
-	building_tags.clear();building_jobs.clear();cottages.clear();selected.clear();extra_workers=0;selected_site=-1;placement=false
+	building_tags.clear();building_jobs.clear();facilities.clear();cottages.clear();selected.clear();extra_workers=0;selected_site=-1;placement=false
 	for n in unit_views.values():n.queue_free()
 	unit_views.clear()
-	start_menu.hide();deployed=true
+	start_menu.hide();deployed=true;mobile.reset_gesture()
 	hint="Select your troops, explore a camp or lay a cottage.";refresh_hud()
 func train(kind:String):
-	if not deployed:return
-	hint=("Training %s." % kind) if m.enqueue(0,kind) else "Unavailable: see treasury, age and queue."
+	if not deployed or m.winner>=0:return
+	var type="stable" if kind=="horse" else "barracks"
+	if not facilities.has(type) or facilities[type].is_empty():
+		hint="Build a %s before training %s." % [BUILD[type].name,kind]
+		return
+	if not m.enqueue(0,kind):
+		hint="Unavailable: check treasury, age and queue.";return
+	var at:Vector3=facilities[type][-1]
+	m.sides[0].queue[-1].origin=board(at+Vector3(0,0,1.14))
+	hint="%s training %s." % [BUILD[type].name,kind]
 func advance():
-	if deployed:hint="Age II reached." if m.age_up(0) else "Age II needs 65 food, 40 wood and 20 iron."
+	if not deployed:return
+	if not facilities.has("barracks"):hint="Complete a barracks before entering Age II.";return
+	hint="Age II reached." if m.age_up(0) else "Age II needs 65 food, 40 wood and 20 iron."
 func capture_camp():
 	if deployed:hint="Camp secured." if m.expand(0,selected_site) else "Tap a neutral camp; it needs a nearby uncontested unit."
 func to_workers(base:Array):
@@ -301,29 +334,46 @@ func to_workers(base:Array):
 	m.sides[0].workers=jobs
 	hint="Labor reassigned."
 func arm_cottage():
-	if deployed:placement=true;hint="Choose a clear plot. A cottage costs 45 timber and takes 14 seconds."
+	arm_building("cottage")
+func arm_building(kind:String):
+	if not deployed or m.winner>=0 or not BUILD.has(kind):return
+	if kind=="stable" and m.sides[0].faction!="riders" and m.sides[0].age<2:
+		hint="Stoneward unlocks its stable in Age II.";return
+	placement=true;placement_kind=kind
+	hint="%s: place on clear ground. %d timber." % [BUILD[kind].name,BUILD[kind].cost]
 func clear_plot(v:Vector3)->bool:
-	if not Match.FIELD.grow(-19).has_point(board(v)):return false
-	if Match.SITES.any(func(p):return v.distance_to(field(p))<1.60):return false
-	if obstacles.any(func(p):return v.distance_to(p)<1.14):return false
-	if cottages.any(func(p):return v.distance_to(p)<1.65):return false
-	return not waterways.any(func(seg):return Geometry3D.get_closest_point_to_segment(v,seg[0],seg[1]).distance_to(v)<1.23)
+	if not Match.FIELD.grow(-24).has_point(board(v)):return false
+	var radius:float=BUILD[placement_kind].radius
+	if Match.SITES.any(func(p):return v.distance_to(field(p))<radius):return false
+	if obstacles.any(func(p):return v.distance_to(p)<radius-0.42):return false
+	if cottages.any(func(p):return v.distance_to(p)<radius+0.32):return false
+	return not waterways.any(func(seg):return Geometry3D.get_closest_point_to_segment(v,seg[0],seg[1]).distance_to(v)<radius)
 func place(v:Vector3):
+	var kind=placement_kind
+	if kind=="stable" and m.sides[0].faction!="riders" and m.sides[0].age<2:hint="Stable is locked until Age II.";return
 	if not clear_plot(v):hint="Plot blocked by terrain, trees or existing structures.";return
-	if not m.pay(0,[0,45,0]):hint="Not enough timber.";return
+	var recipe:Dictionary=BUILD[kind]
+	if not m.pay(0,[0,recipe.cost,0]):hint="Not enough timber.";return
 	var holder=Node3D.new();buildings.add_child(holder);building_tags.append(holder)
-	block(holder,v+Vector3(0,0.15,0),Vector3(1.35,0.28,1.03),"#746857")
+	block(holder,v+Vector3(0,0.15,0),Vector3(recipe.radius,0.24,1.03),"#746857")
 	cottages.append(v)
-	building_jobs.append({"holder":holder,"position":v,"remaining":14.0})
-	placement=false
-	hint="Cottage foundation laid. Construction: 14 seconds."
+	building_jobs.append({"holder":holder,"position":v,"kind":kind,"remaining":recipe.seconds})
+	placement=false;placement_kind="cottage"
+	hint="%s foundation laid. Construction: %d seconds." % [recipe.name,recipe.seconds]
 func economy_tick(dt:float):
 	for job in building_jobs:
 		job.remaining-=dt
 		if job.remaining<=0.0:
-			cottage(job.position,job.holder,false,false);extra_workers+=1
-			m.sides[0].workers[1]+=1
-			hint="Cottage complete. New laborer assigned to timber."
+			var kind:String=job.kind
+			if kind=="cottage":
+				cottage(job.position,job.holder,false,false);extra_workers+=1
+				m.sides[0].workers[1]+=1
+				hint="Cottage complete. New laborer assigned to timber."
+			else:
+				production_building(kind,job.position,job.holder)
+				if not facilities.has(kind):facilities[kind]=[]
+				facilities[kind].append(job.position)
+				hint="%s complete. Training is now available here." % BUILD[kind].name
 	building_jobs=building_jobs.filter(func(b):return b.remaining>0.0)
 func refresh_hud():
 	var s=m.sides[0]
@@ -333,6 +383,9 @@ func refresh_hud():
 	focus.text="%s  /  %d selected  /  %d laborers  /  %d delivered" % [faction,selected.size(),5+extra_workers,total]
 	objective.text="HOLD THE FORD   %d / 120s          RIVAL KEEP   %d HP" % [m.territory_hold[0],maxf(m.sides[1].hp,0)]
 	var q=s.queue
+	for i in resource_views.size():
+		for kind in 3:
+			resource_views[i][kind].visible=m.site_state[i].stock[kind]>0.1
 	feedback.text=(hint if q.is_empty() else "%s  •  %s in %.0fs" % [hint,q[0].kind,q[0].left]).left(103)
 	if m.winner>=0:feedback.text="VICTORY" if m.winner==0 else "DEFEAT"
 	for i in tags.size():
@@ -342,6 +395,8 @@ func refresh_hud():
 		tags[i].modulate=Color("#fbebcb") if owner<0 else PALETTE[owner].lightened(0.43)
 
 func unit_model(u:Dictionary)->Node3D:
+	var visual=Rigs.build(u.kind,u.team,world_units)
+	if visual!=null:return visual
 	var n=Node3D.new();world_units.add_child(n)
 	var color=PALETTE[u.team].to_html(false)
 	pillar(n,Vector3(0,0.53,0),0.107,0.44,color,0.75)
@@ -364,6 +419,7 @@ func draw_units():
 		var id=u.id;live.append(id)
 		if not unit_views.has(id):unit_views[id]=unit_model(u)
 		var n:Node3D=unit_views[id];n.position=field(u.pos)
+		Rigs.update_troop(n,u,n.position)
 		n.get_node("Selection").visible=id in selected
 		var v:Vector2=u.goal-u.pos
 		if v.length()>2.0:n.rotation.y=atan2(-v.x,-v.y)
@@ -379,12 +435,16 @@ func labor_model()->Node3D:
 	sack.name="Cargo";return n
 func draw_labor():
 	if labor==null:return
-	while labor_views.size()<labor.units.size():labor_views.append(labor_model())
+	while labor_views.size()<labor.units.size():
+		var worker=Rigs.build("labor",labor.units[labor_views.size()].team,world_units)
+		labor_views.append(worker if worker!=null else labor_model())
 	for i in labor_views.size():
 		var n=labor_views[i];n.visible=i<labor.units.size()
 		if not n.visible:continue
 		var p:Dictionary=labor.units[i]
-		n.position=field(p.pos);n.get_node("Cargo").visible=p.carry>0.0
+		n.position=field(p.pos)
+		Rigs.update_labor(n,p,n.position)
+		if n.has_node("Cargo"):n.get_node("Cargo").visible=p.carry>0.0
 		if not p.route.is_empty():
 			var v:Vector2=p.route[0]-p.pos
 			if v.length()>1.5:n.rotation.y=atan2(-v.x,-v.y)
@@ -406,22 +466,24 @@ func _process(dt:float):
 	refresh_hud()
 func position_from_pixel(p:Vector2)->Variant:
 	return Plane(Vector3.UP,0).intersects_ray(camera.project_ray_origin(p),camera.project_ray_normal(p))
-func _unhandled_input(e:InputEvent):
-	if not deployed:return
-	if e is InputEventMouseMotion and pointer_start.is_finite():
-		var region=Rect2(pointer_start,e.position-pointer_start).abs()
-		box.position=region.position;box.size=region.size;box.visible=region.size.length()>14.0
-	if not e is InputEventMouseButton:return
-	if e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
-		zoom=clampf(zoom+(-0.8 if e.button_index==MOUSE_BUTTON_WHEEL_UP else 0.8),8.7,20.0);camera.size=zoom;return
-	if e.button_index!=MOUSE_BUTTON_LEFT:return
-	if e.pressed:pointer_start=e.position;return
-	if not pointer_start.is_finite():return
-	var bounds=Rect2(pointer_start,e.position-pointer_start).abs();pointer_start=Vector2.INF;box.hide()
-	if bounds.size.length()>14.0:
-		selected=m.troops.filter(func(u):return u.team==0 and bounds.has_point(camera.unproject_position(field(u.pos)))).map(func(u):return u.id)
-		return
-	var world=position_from_pixel(e.position)
+func dock_action(id:String):
+	match id:
+		"spear","bow","horse":train(id)
+		"cottage","barracks","stable":arm_building(id)
+		"age":advance()
+		"camp":capture_camp()
+func camera_gesture(delta:Vector2,ratio:float,center:Vector2):
+	var anchored=position_from_pixel(center-delta)
+	zoom=clampf(zoom/ratio,8.5,21.0);camera.size=zoom
+	var under=position_from_pixel(center)
+	if anchored!=null and under!=null:
+		pan+=Vector2(anchored.x-under.x,anchored.z-under.z)
+		pan=pan.clamp(Vector2(-10,-6),Vector2(10,6))
+		frame_camera()
+func world_box(bounds:Rect2):
+	selected=m.troops.filter(func(u):return u.team==0 and bounds.has_point(camera.unproject_position(field(u.pos)))).map(func(u):return u.id)
+func world_tap(pixel:Vector2):
+	var world=position_from_pixel(pixel)
 	if world==null:return
 	if placement:place(world);return
 	var point=board(world)
@@ -433,3 +495,23 @@ func _unhandled_input(e:InputEvent):
 	update_route(point)
 	m.order(0,point,selected)
 	hint="Moving to the selected ground." if selected_site<0 else "Frontier marker selected."
+func _input(e:InputEvent):
+	if not deployed or mobile.fingers.is_empty():return
+	if (e is InputEventScreenTouch or e is InputEventScreenDrag) and mobile.feed_touch(e):
+		get_viewport().set_input_as_handled()
+func _unhandled_input(e:InputEvent):
+	if not deployed:return
+	if mobile.feed_touch(e):get_viewport().set_input_as_handled();return
+	if e.device==InputEvent.DEVICE_ID_EMULATION:return
+	if e is InputEventMouseMotion and pointer_start.is_finite():
+		var region=Rect2(pointer_start,e.position-pointer_start).abs()
+		box.position=region.position;box.size=region.size;box.visible=region.size.length()>14.0
+	if not e is InputEventMouseButton:return
+	if e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+		camera_gesture(Vector2.ZERO,1.07 if e.button_index==MOUSE_BUTTON_WHEEL_UP else 0.935,e.position);return
+	if e.button_index!=MOUSE_BUTTON_LEFT:return
+	if e.pressed:pointer_start=e.position;return
+	if not pointer_start.is_finite():return
+	var bounds=Rect2(pointer_start,e.position-pointer_start).abs();pointer_start=Vector2.INF;box.hide()
+	if bounds.size.length()>14.0:world_box(bounds)
+	else:world_tap(e.position)

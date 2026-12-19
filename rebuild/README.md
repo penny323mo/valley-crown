@@ -55,3 +55,18 @@ pathfinding; the 3D slice is not ready for mobile or release.
 
 `godot --headless --path . --script tests/realm_contract.gd` checks the 3D
 entry and gameplay hooks. It is not a phone playtest.
+
+### Settlement and field controls
+
+The 3D entry separates cottage population, barracks infantry and stable
+cavalry. A paid, timed production building unlocks its unit queue; recruits
+spawn from its exit. Stoneward's stable needs Age II, Ash Riders can build
+one at Age I. Barracks completion is required for the human player's Age II;
+the simplified sandbox AI still uses its existing military scheduler.
+
+The field has stock-linked food, timber and iron props, custom timber-and-stone
+buildings and instanced meshes for the pine variants. `bash rebuild/tools/stage_units.sh .`
+from checkout root reuses this project's existing CC0 actor derivatives and
+copies their preserved notices; import before playing. Cavalry still uses the
+mounted fallback. Drag one finger to select, tap context, two fingers to pan
+and pinch; physical iPhone verification is still required.

@@ -14,6 +14,13 @@ func capture():
 	scene.m.ai_enabled=false
 	scene.place(Vector3(-5,0,4))
 	scene.economy_tick(14.0)
+	if scene.has_method("arm_building"):
+		scene.m.sides[0].bank[1]=105.0
+		scene.arm_building("barracks")
+		for v in [Vector3(-8,0,2.4),Vector3(-6,0,1.6),Vector3(-4,0,1.5),Vector3(-9,0,-1.3)]:
+			if scene.clear_plot(v):scene.place(v);break
+		scene.economy_tick(19.0)
+		scene.train("spear")
 	var cross=Vector2(690,200)
 	scene.selected=[scene.m.troops[0].id]
 	if scene.has_method("update_route"):scene.update_route(cross)
