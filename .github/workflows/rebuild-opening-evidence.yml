@@ -1,4 +1,4 @@
-name: Verify and capture rebuilt skirmish tactical withdrawal
+name: Verify and capture Valley Crown 3D first session
 on:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: fa7644864794892ff813804e04223be5bb70c2b8
+          ref: 20986370bf154f52bfe80668645f2923930eaafc
           path: baseline
           sparse-checkout: rebuild
           persist-credentials: false
@@ -33,16 +33,13 @@ jobs:
           "$engine" --headless --path rebuild --script tests/skirmish_contract.gd | tee "$out/checks.log"
           export LIBGL_ALWAYS_SOFTWARE=1
           "$engine" --headless --path rebuild --script tests/skirmish_matrix.gd | tee "$out/matches.log"
-          for variant in before after; do
-            project=rebuild
-            if [[ "$variant" == before ]]; then project=baseline/rebuild; fi
-            VC_SCENARIO=withdraw VC_CAPTURE="$out/$variant.png" timeout 45s xvfb-run -a "$engine" --path "$project" --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_opening.gd"
-          done
-          if cmp -s "$out/before.png" "$out/after.png"; then exit 1; fi
+          "$engine" --headless --path rebuild --script tests/realm_contract.gd | tee "$out/realm-checks.log"
+          VC_CAPTURE="$out/01-debug-board.png" timeout 45s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_opening.gd"
+          VC_REALM_OUT="$out" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_realm.gd
           sha256sum "$out/"*.png >"$out/SHA256SUMS"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rebuild-skirmish-matched-withdrawal
+          name: rebuild-first-3d-session
           path: ${{ runner.temp }}/rebuild-output/
           retention-days: 30

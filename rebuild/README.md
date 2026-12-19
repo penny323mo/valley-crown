@@ -42,3 +42,16 @@ Run from this directory:
 godot --path .
 godot --headless --path . --script tests/skirmish_contract.gd
 ```
+
+## 3D first session
+
+`realm.tscn` is now the rebuild entry point. The older 2D board remains
+available as `prototype.tscn` for debugging. The original 3D scene provides
+a faction briefing, settlement and river crossing, contextual ground orders,
+a live objective/HUD, resource allocation, paid production and clear-land
+placement with timed cottage construction. No legacy files or public Pages
+build are replaced. The landscape currently constrains placement, not unit
+pathfinding; the 3D slice is not ready for mobile or release.
+
+`godot --headless --path . --script tests/realm_contract.gd` checks the 3D
+entry and gameplay hooks. It is not a phone playtest.
