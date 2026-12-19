@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: d737291af3d0c985f1f5b0dfaad33d624f9a41d6
+          ref: e4ec857732cd32b1cee2f42d902d2169fd2deb25
           path: baseline
           sparse-checkout: |
             rebuild
@@ -74,6 +74,7 @@ jobs:
           "$engine" --headless --path rebuild --script tests/frontier_construction_contract.gd | tee "$out/construction-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_grounding_contract.gd | tee "$out/grounding-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_command_contract.gd | tee "$out/command-checks.log"
+          "$engine" --headless --path rebuild --script tests/watch_guard_hall_contract.gd | tee "$out/wardens-hall-checks.log"
           mkdir -p "$out/before" "$out/after"
           VC_REALM_OUT="$out/before" timeout 75s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_realm.gd"
           VC_REALM_OUT="$out/after" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_realm.gd

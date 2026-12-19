@@ -8,11 +8,24 @@ func _initialize():call_deferred("run")
 func elapsed(s,seconds:float):
 	for i in roundi(seconds*20.0):s.economy_tick(0.05)
 func run():
+	root.size=Vector2i(960,540)
+	await process_frame
 	var s=load("res://realm.tscn").instantiate();root.add_child(s);s.set_process(false)
 	check(s.camera.current and s.start_menu.visible and not s.deployed,"3D briefing first")
 	s.begin("riders")
 	check(s.deployed and not s.start_menu.visible and s.m.troops.size()==2 and s.m.sides[0].faction=="riders","click-through faction selection starts 3D match")
 	s.m.ai_enabled=false
+	var keep_pixel:Vector2=s.camera.unproject_position(s.field(Vector2(112,280)))
+	check(keep_pixel.x/maxf(root.get_visible_rect().size.x,1.0)>0.12 and keep_pixel.x/maxf(root.get_visible_rect().size.x,1.0)<0.50,"New match frames home settlement inside the left playable half")
+	var first=s.m.troops[0]
+	var original_goal:Vector2=first.goal
+	var outside:Vector2=s.camera.unproject_position(s.field(Vector2(-18,280)))
+	s.selected=[first.id]
+	s.world_tap(outside)
+	check(first.goal==original_goal and s.hint=="已到達地圖邊界。","Taps on the border do not queue clamped movement")
+	s.arm_cottage();s.world_tap(outside)
+	check(s.placement and s.building_jobs.is_empty(),"A border tap keeps placement active without creating a foundation")
+	s.cancel_construction_preview();s.selected.clear()
 	var xy=Vector3(-5,0,4)
 	check(s.clear_plot(xy),"open away-from-base plot allowed")
 	check(not s.clear_plot(Vector3(0.25,0,1)),"water blocks building")

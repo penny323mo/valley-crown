@@ -12,6 +12,8 @@ func capture():
 	if not await save("02-realm-briefing.png"):quit(1);return
 	scene.begin("wardens")
 	scene.m.ai_enabled=false
+	scene.scan_front(0.0,true);scene.draw_units();scene.draw_labor();scene.refresh_hud()
+	if not await save("07-default-opening.png"):quit(1);return
 	scene.pan=Vector2(-6.7,0.5);scene.zoom=11.3;scene.camera.size=scene.zoom;scene.frame_camera()
 	if scene.has_method("arm_building"):
 		scene.to_workers([1,4,0])

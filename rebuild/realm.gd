@@ -120,7 +120,8 @@ func fort_piece(parent:Node3D,key:String,p:Vector3,angle:float,scale_vec:Vector3
 
 func light_world():
 	var env=Environment.new()
-	env.background_mode=Environment.BG_COLOR;env.background_color=Color("#87999a")
+	env.background_mode=Environment.BG_COLOR;env.background_color=Color("#090b0d")
+	env.fog_sky_affect=0.0
 	env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.ambient_light_color=Color("#c1cbc9");env.ambient_light_energy=0.44
 	env.fog_enabled=true;env.fog_light_color=Color("#99a99f");env.fog_density=0.003
 	var we=WorldEnvironment.new();we.environment=env;add_child(we)
@@ -165,7 +166,11 @@ func cottage(p:Vector3,parent:Node3D,tiled:bool=false,register:bool=true):
 	if settlement.build(parent,p,"cottage",1 if tiled else 0)==null:
 		art_work.structure(self,parent,p,"cottage",1 if tiled else 0)
 
+const WatchGuardHall=preload("res://frontier_barracks.gd")
 func production_building(kind:String,p:Vector3,parent:Node3D,team:int):
+	if kind=="barracks" and m.sides[team].faction=="wardens":
+		WatchGuardHall.new().place(parent,p,PALETTE[team])
+		return
 	var n=settlement.build(parent,p,kind,team)
 	if n==null:art_work.structure(self,parent,p,kind,team);return
 	var banner=PALETTE[team].to_html(false)
@@ -455,6 +460,7 @@ func make_hud():
 
 func show_briefing():
 	results_menu.hide();deployed=false;mobile.reset_gesture();fog_layer.hide();start_menu.show();apply_fog()
+	pan=Vector2.ZERO;zoom=15.4;camera.size=zoom;frame_camera()
 func begin(key:String):
 	realm_faction=key;results_menu.hide()
 	selection_context="";set_command_view("build")
@@ -474,6 +480,8 @@ func begin(key:String):
 	for n in unit_views.values():n.queue_free()
 	unit_views.clear()
 	start_menu.hide();deployed=true;mobile.reset_gesture()
+	# Start with the home economy and troops in view, not a survey of still-hidden territory.
+	pan=Vector2(-5.5,2.4);zoom=12.8;camera.size=zoom;frame_camera()
 	scout.reset();fog_layer.show();scan_front(0.0,true)
 	hint="選取部隊探索據點，或建民居擴充勞力。";refresh_hud()
 func train(kind:String):
@@ -755,11 +763,14 @@ func world_box(bounds:Rect2):
 func world_tap(pixel:Vector2):
 	var world=position_from_pixel(pixel)
 	if world==null:return
+	var point=board(world)
+	if not Match.FIELD.has_point(point):
+		hint="已到達地圖邊界。"
+		return
 	if placement:
-		if scout.state(board(world))==Scout.UNKNOWN:hint="先派兵探索，再在此興建。"
+		if scout.state(point)==Scout.UNKNOWN:hint="先派兵探索，再在此興建。"
 		else:place(world)
 		return
-	var point=board(world)
 	if not selected.is_empty():
 		var foe=m.troops.filter(func(u):return u.team!=0 and u.pos.distance_to(point)<20.0 and scout.state(u.pos)==Scout.VISIBLE)
 		if not foe.is_empty() and m.focus_enemy(0,selected,foe[0].id):
