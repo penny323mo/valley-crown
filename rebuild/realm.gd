@@ -318,6 +318,9 @@ var command_view:String="build"
 var selection_context:String=""
 var command_tabs:Dictionary={}
 var stop_placement:Button
+var placement_plate:Panel
+var placement_title:Label
+var placement_status:Label
 
 func set_command_view(view:String):
 	command_view=view
@@ -337,6 +340,7 @@ func layout_hud():
 	hud_top.size.x=frame.x-36.0
 	hud_lower.position.y=frame.y-133.0
 	hud_lower.size.x=frame.x-34.0
+	placement_plate.position.y=frame.y-93.0
 	hud_reset.position.x=hud_top.size.x-23.0-hud_reset.size.x
 	hud_credits.position.x=hud_reset.position.x-11.0-hud_credits.size.x
 	for panel in [start_menu,results_menu,credits_menu]:
@@ -382,9 +386,15 @@ func make_hud():
 		tab.toggle_mode=true
 		tab.set_meta("qa_action","tab_"+mode)
 		command_tabs[mode]=tab
-	stop_placement=button(lower,"取消選址",Vector2(274,49),Vector2(112,75),cancel_construction_preview)
+	placement_plate=plate(canvas,Vector2(17,447),Vector2(474,83))
+	placement_plate.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	stop_placement=button(placement_plate,"取消選址",Vector2(4,4),Vector2(112,75),cancel_construction_preview)
 	stop_placement.set_meta("qa_action","cancel_build")
-	stop_placement.hide()
+	placement_title=label(placement_plate,"",Vector2(130,14),18,GOLD)
+	placement_status=label(placement_plate,"",Vector2(130,44),15,IVORY)
+	placement_status.size.x=328
+	placement_status.clip_text=true
+	placement_plate.hide()
 	for kind in BUILD:
 		var afford:Button=mobile.actions[kind]
 		afford.text="%s  %d" % [BUILD[kind].name,BUILD[kind].cost]
@@ -564,9 +574,7 @@ func refresh_hud():
 	if context!=selection_context:
 		selection_context=context
 		if not context.is_empty() and not placement:set_command_view(context)
-	if placement:
-		focus.text="興建%s　／　木材 %d" % [BUILD[placement_kind].name,BUILD[placement_kind].cost]
-	elif not selected_workers.is_empty():
+	if not selected_workers.is_empty():
 		var carried:float=0.0
 		for worker in labor.units:
 			if worker.id in selected_workers:carried+=worker.carry
@@ -575,8 +583,16 @@ func refresh_hud():
 		focus.text="部隊 %d　／　點地面行軍、點敵人攻擊" % selected.size()
 	else:
 		focus.text="%s　／　村民 %d　／　已交付 %d" % [faction,5+extra_workers,total]
-	stop_placement.visible=placement and deployed and m.winner<0
-	for tab in command_tabs.values():tab.disabled=placement or not deployed or m.winner>=0
+	var placing:bool=placement and deployed and m.winner<0
+	hud_lower.visible=not placing
+	mobile.dock.visible=not placing
+	placement_plate.visible=placing
+	stop_placement.visible=placing
+	if placing:
+		var recipe:Dictionary=BUILD[placement_kind]
+		placement_title.text="興建%s　／　木材 %d" % [recipe.name,recipe.cost]
+		placement_status.text="點選可建造的空地。" if hint.begins_with("在空地興建") else hint
+	for tab in command_tabs.values():tab.disabled=placing or not deployed or m.winner>=0
 	var enemy_hp="未偵察"
 	if not deployed or scout.state(Match.SITES[4])==Scout.VISIBLE:
 		enemy_hp="%d 生命" % maxf(m.sides[1].hp,0)

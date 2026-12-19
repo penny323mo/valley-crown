@@ -27,9 +27,16 @@ func test():
 	var jobs:int=scene.building_jobs.size()
 	scene.arm_building("cottage")
 	scene.refresh_hud()
-	if not expect(scene.placement and scene.stop_placement.visible and scene.command_tabs.army.disabled,"Missing visible preview cancellation"):return
+	if not expect(scene.placement and scene.stop_placement.is_visible_in_tree() and not scene.command_tabs.army.is_visible_in_tree() and not scene.mobile.dock.is_visible_in_tree(),"Placement obscures world with unrelated commands"):return
+	var panel:Rect2=scene.placement_plate.get_global_rect()
+	var usable:Rect2=root.get_visible_rect()
+	var hit:Rect2=scene.stop_placement.get_global_rect()
+	if not expect(usable.encloses(panel) and panel.size.y<=85 and panel.size.x<usable.size.x*0.55 and panel.encloses(hit) and hit.size.y>=75,"Compact placement should expose the center and fit its cancel target"):return
+	scene.hint="此處有地形、樹木或建築阻擋。"
+	scene.refresh_hud()
+	if not expect(scene.placement_status.text==scene.hint,"Rejected site feedback was hidden"):return
 	scene.cancel_construction_preview()
-	if not expect(not scene.stop_placement.visible and not scene.placement and scene.m.sides[0].bank[1]==wood and scene.building_jobs.size()==jobs,"Cancel changed game state"):return
+	if not expect(not scene.stop_placement.is_visible_in_tree() and scene.mobile.dock.is_visible_in_tree() and scene.hud_lower.is_visible_in_tree() and not scene.placement and scene.m.sides[0].bank[1]==wood and scene.building_jobs.size()==jobs,"Cancel changed game state"):return
 	scene.selected.assign([scene.m.troops[0].id])
 	scene.refresh_hud()
 	if not expect(scene.command_view=="army" and scene.mobile.actions.spear.visible and not scene.mobile.actions.cottage.visible,"Army selection did not choose army view"):return
