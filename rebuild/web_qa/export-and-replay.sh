@@ -43,7 +43,13 @@ test -s "$out/production/index.pck"
 python3 "$tool_dir/isolate-preview.py" "$out/production/index.html"
 mkdir -p "$out/production/notices"
 cp "$src/art/ASSET-CREDITS.md" "$src/art/LANDSCAPE-CREDITS.md" "$src/art/fort-source.json" "$src/ui/fonts/NOTO-LICENSE.txt" "$out/production/notices/"
-cp "$src/../game/GODOT-LICENSES.txt" "$out/production/notices/"
+(
+  cd "$tool_dir/notices/godot-4.6.3"
+  echo "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80  LICENSE.txt
+b3330849267d56ddd3d62a513817506606c2195034411fe05859f0140bff9d8a  COPYRIGHT.txt" | sha256sum --strict --check
+  cp LICENSE.txt "$out/production/notices/GODOT-LICENSE.txt"
+  cp COPYRIGHT.txt "$out/production/notices/GODOT-COPYRIGHT.txt"
+)
 cp "$src/../game/art/action_characters/licenses/"*.txt "$out/production/notices/"
 # Keep the observer strictly separate from published export bytes.
 cp "$tool_dir/web_observer.gd" "$work/"
