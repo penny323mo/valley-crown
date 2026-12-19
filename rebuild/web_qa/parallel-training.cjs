@@ -86,12 +86,12 @@ const log=(phase,data={})=>console.log(JSON.stringify({phase,...data}));
    const barracks=await build('barracks',70,null);
    const stable=await build('stable',84,barracks.site);
    assert(dist(barracks.exit,stable.exit)>65,'separate exits not established');
-   await wait(()=>window.__frontierQA.bank[1]>=68&&window.__frontierQA.owners[1]===0,null,210000);
+   await wait(()=>window.__frontierQA.bank[1]>=70&&window.__frontierQA.owners[1]===0,null,210000);
    if((await state()).bank[0]<93){await button('tab_labor');await button('labor_food');}
-   await wait(()=>{const s=window.__frontierQA;return s.bank[0]>=93&&s.bank[1]>=68&&s.bank[2]>=15},null,150000);
+   await wait(()=>{const s=window.__frontierQA;return s.bank[0]>=93&&s.bank[1]>=70&&s.bank[2]>=15},null,150000);
    await button('tab_army');
    const old=await state();
-   for(const [kind,cost] of [['spear',[30,20,0]],['bow',[20,38,0]],['horse',[43,10,15]]]){
+   for(const [kind,cost] of [['spear',[30,20,0]],['bow',[20,38,0]],['horse',[43,12,15]]]){
      const before=await state();
      await button(kind);
      await wait(kind=>window.__frontierQA.queue.some(j=>j.kind===kind),kind);
