@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: d1205314e96ea7161510317ce537b29394280b95
+          ref: 34583d3b48480d3df722830faae55d563792491f
           path: baseline
           sparse-checkout: rebuild
           persist-credentials: false
@@ -37,6 +37,7 @@ jobs:
           bash rebuild/tools/stage_units.sh "$GITHUB_WORKSPACE"
           mkdir -p baseline/rebuild/art
           cp -R rebuild/art/fort baseline/rebuild/art/fort
+          cp -R rebuild/art/frontier_units baseline/rebuild/art/frontier_units
           timeout 120s "$engine" --headless --path baseline/rebuild --editor --import --quit >"$out/baseline-import.log" 2>&1
           timeout 180s "$engine" --headless --path rebuild --editor --import --quit >"$out/import.log" 2>&1
           VC_REQUIRE_FORT=1 "$engine" --headless --path rebuild --script tests/realm_contract.gd | tee "$out/realm-checks.log"
@@ -49,6 +50,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rebuild-settlement-playtest
+          name: rebuild-settlement-materials
           path: ${{ runner.temp }}/rebuild-output/
           retention-days: 30

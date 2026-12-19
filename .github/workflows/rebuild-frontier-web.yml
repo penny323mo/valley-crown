@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   qa:
-    if: github.repository == "penny323mo/valley-crown"
+    if: github.repository == 'penny323mo/valley-crown'
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     steps:

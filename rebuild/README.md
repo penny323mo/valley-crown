@@ -67,6 +67,6 @@ the 3D AI must likewise fund and finish military buildings before training. The 
 The field has stock-linked food, timber and iron props, custom timber-and-stone
 buildings and instanced meshes for the pine variants. `bash rebuild/tools/stage_units.sh .`
 from checkout root reuses this project's existing CC0 actor derivatives and
-copies their preserved notices; import before playing. Cavalry still uses the
-mounted fallback. Drag one finger to select, tap context, two fingers to pan
+copies their preserved notices; import before playing. Selected cavalry uses an original mounted
+model with articulated gait. Drag one finger to select, tap context, two fingers to pan
 and pinch; physical iPhone verification is still required.

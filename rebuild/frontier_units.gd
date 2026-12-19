@@ -1,5 +1,6 @@
 extends RefCounted
-## RTS rig adapter. Horse deliberately returns null; use a mounted-only fallback.
+## RTS rig adapter and original animated cavalry.
+const Mount=preload("res://frontier_mount.gd")
 const SRC="res://art/frontier_units/"
 const TYPES={"spear":"spearman","bow":"archer","labor":"villager"}
 const TEAM=[Color("#71a8bb"),Color("#ca7266")]
@@ -7,6 +8,11 @@ static var packs:Dictionary={}
 static var materials:Dictionary={}
 
 static func build(kind:String, team:int, parent:Node3D)->Node3D:
+	if kind=="horse":
+		var cavalry=Node3D.new();parent.add_child(cavalry)
+		Mount.build(cavalry,TEAM[team])
+		add_markers(cavalry,team,1.3)
+		return cavalry
 	if not TYPES.has(kind):return null
 	if not packs.has(kind):
 		var path=SRC+TYPES[kind]+".glb"
@@ -18,25 +24,28 @@ static func build(kind:String, team:int, parent:Node3D)->Node3D:
 	var result=Node3D.new()
 	parent.add_child(result)
 	result.add_child(rig)
-	rig.scale=Vector3.ONE*(0.42 if kind=="labor" else 0.52)
+	rig.scale=Vector3.ONE*(0.51 if kind=="labor" else 0.68)
 	var anim=rig.find_child("AnimationPlayer",true,false) as AnimationPlayer
 	if anim==null:
 		result.queue_free()
 		return null
 	result.set_meta("rig_anim",anim)
 	result.set_meta("rig_mesh",rig)
+	add_markers(result,team,1.10 if kind=="labor" else 1.22)
+	play(result,"idle")
+	return result
+
+static func add_markers(result:Node3D,team:int,scale_factor:float):
 	var ring=TorusMesh.new()
-	ring.inner_radius=0.197;ring.outer_radius=0.231;ring.rings=16;ring.ring_segments=5
+	ring.inner_radius=0.182*scale_factor;ring.outer_radius=0.241*scale_factor;ring.rings=16;ring.ring_segments=5
 	var allegiance=MeshInstance3D.new();allegiance.mesh=ring;allegiance.position.y=0.018
 	allegiance.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	allegiance.material_override=mat(TEAM[team]);result.add_child(allegiance)
 	var halo=TorusMesh.new()
-	halo.inner_radius=0.263;halo.outer_radius=0.302;halo.rings=18;halo.ring_segments=5
+	halo.inner_radius=0.263*scale_factor;halo.outer_radius=0.322*scale_factor;halo.rings=18;halo.ring_segments=5
 	var mark=MeshInstance3D.new();mark.mesh=halo;mark.position.y=0.023;mark.visible=false;mark.name="Selection"
 	mark.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mark.material_override=mat(Color("#e8d994"));result.add_child(mark)
-	play(result,"idle")
-	return result
 
 static func mat(tint:Color)->StandardMaterial3D:
 	if not materials.has(tint):
@@ -53,6 +62,9 @@ static func play(view:Node3D, clip:String):
 	player.play(clip,0.13)
 
 static func update_troop(view:Node3D,u:Dictionary,world:Vector3):
+	if view.has_meta("mount_body"):
+		Mount.animate(view,motion(view,world))
+		return
 	if not view.has_meta("rig_anim"):return
 	var speed_hint=motion(view,world)
 	var cooldown:float=u.get("wait",0.0)

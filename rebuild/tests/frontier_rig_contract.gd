@@ -16,6 +16,7 @@ func run():
 		else:
 			assert(a.has_animation("attack"))
 			U.update_troop(unit,{"wait":0.94},Vector3.ZERO);assert(a.current_animation=="attack")
-	assert(U.build("horse",1,p)==null)
+	var mounted=U.build("horse",1,p)
+	assert(mounted!=null and mounted.has_node("Selection"))
 	print("Rig runtime checks passed")
 	quit()

@@ -89,7 +89,7 @@ func pine_mesh(seed_value:int)->ArrayMesh:
 	var brown=StandardMaterial3D.new();brown.albedo_color=Color("#534638");brown.roughness=0.99
 	var mesh_out=ArrayMesh.new()
 	st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES);st.set_material(brown);st.append_from(mesh_trunk,0,Transform3D(Basis.IDENTITY,Vector3(0,1.21,0)));st.commit(mesh_out)
-	for tint in ["#304633","#405443","#4e604a"]:
+	for tint in ["#233428","#283d31","#304738"]:
 		var leaves=StandardMaterial3D.new();leaves.albedo_color=Color(tint);leaves.cull_mode=BaseMaterial3D.CULL_DISABLED;leaves.roughness=0.99
 		st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES);st.set_material(leaves)
 		for level in 8:
@@ -124,3 +124,78 @@ func resource(r:Node3D,holder:Node3D,p:Vector3,material_index:int,stock_count:in
 				var fruit=SphereMesh.new();fruit.radius=0.029;fruit.height=0.047;fruit.radial_segments=5;fruit.rings=3
 				r.mesh(n,fruit,Vector3(x+sin(k*2.0)*0.105,0.21,z+cos(k*2.0)*0.091),"#9c5142")
 	return n
+
+# Keep the scanned mesh and UVs. Explicitly damp high-frequency albedo,
+# normals and roughness at the 30-100 px building footprint.
+var scan_materials:Dictionary={}
+func calm_scan(source:Material,mode:String="settled")->Material:
+	if not source is StandardMaterial3D:return source
+	var key=str(source.get_instance_id())+mode
+	if scan_materials.has(key):return scan_materials[key]
+	var m=source.duplicate() as StandardMaterial3D
+	m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	if mode=="unlit":
+		m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	else:
+		m.normal_scale=0.14
+		m.roughness_texture=null
+		m.roughness=0.92
+		m.metallic_specular=0.06
+		if m.albedo_texture and mode!="normals":
+			var img=m.albedo_texture.get_image()
+			if img:
+				if img.is_compressed():img.decompress()
+				img.clear_mipmaps()
+				img.resize(96,96,Image.INTERPOLATE_LANCZOS)
+				img.generate_mipmaps()
+				m.albedo_texture=ImageTexture.create_from_image(img)
+	scan_materials[key]=m
+	return m
+
+func ribbon(r:Node3D,points:Array,width:float,y:float,kind:int)->MeshInstance3D:
+	var s=SurfaceTool.new()
+	s.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var edges=[]
+	var along=0.0
+	for i in points.size():
+		var p:Vector3=points[i]
+		if i>0:along+=p.distance_to(points[i-1])
+		var a:Vector3=(p-points[i-1]).normalized() if i>0 else (points[1]-p).normalized()
+		var b:Vector3=(points[i+1]-p).normalized() if i<points.size()-1 else a
+		var miter=(a+b).normalized().cross(Vector3.UP)
+		var spread=width*0.5/maxf(0.65,miter.dot(a.cross(Vector3.UP)))
+		edges.append([p+miter*spread+Vector3.UP*y,p-miter*spread+Vector3.UP*y,along])
+	for i in range(edges.size()-1):
+		var a:Array=edges[i];var b:Array=edges[i+1]
+		for v in [[a[0],0,a[2]],[a[1],1,a[2]],[b[0],0,b[2]],[a[1],1,a[2]],[b[1],1,b[2]],[b[0],0,b[2]]]:
+			s.set_uv(Vector2(v[1],v[2]));s.set_normal(Vector3.UP);s.add_vertex(v[0])
+	var n=MeshInstance3D.new();n.mesh=s.commit()
+	var sh=Shader.new();sh.code="""shader_type spatial; render_mode cull_disabled, specular_disabled;
+	uniform int kind;
+	void fragment(){
+		float center=abs(UV.x-0.5)*2.0;
+		float waves=sin(UV.y*8.0+UV.x*14.0)*0.05+sin(UV.y*17.5-UV.x*23.0)*0.025;
+		float mask=1.-smoothstep(0.64+waves,1.0,center);
+		if(kind==0){
+			float mud=0.5+sin(UV.y*6.3+UV.x*10.0)*0.28+sin(UV.y*15.3)*0.1;
+			ALBEDO=mix(vec3(0.21,0.155,0.10),vec3(0.32,0.24,0.162),mud);
+		}else{
+			float current=sin(UV.y*8.0+UV.x*26.0+sin(UV.y*2.3)-TIME*1.0);
+			float shoal=smoothstep(0.22,0.70,center+waves);
+			ALBEDO=mix(vec3(0.052,0.115,0.126),vec3(0.116,0.202,0.182),shoal)+0.005*current;
+		}
+		ROUGHNESS=0.94; ALPHA=mask;
+	}"""
+	var sm=ShaderMaterial.new();sm.shader=sh;sm.set_shader_parameter("kind",kind);n.material_override=sm
+	n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;r.add_child(n);return n
+
+func yard(r:Node3D,p:Vector3,i:int):
+	var phase=float(i)*0.67
+	var rng=RandomNumberGenerator.new();rng.seed=721+i*59
+	# Sparse verge stones mark an already-used clearing, not a gameplay disc.
+	for j in range(9):
+		var a=phase+float(j)*TAU/9.0
+		if cos(a)>0.72 or sin(a)>0.55:continue
+		var pos=p+Vector3(cos(a),0.045,sin(a))*rng.randf_range(0.97,1.50)
+		var n:MeshInstance3D=r.pillar(r.buildings,pos,rng.randf_range(0.07,0.14),rng.randf_range(0.10,0.20),"#655d4b",0.61,5)
+		n.rotation.y=a

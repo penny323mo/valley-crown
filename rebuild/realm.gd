@@ -35,7 +35,6 @@ var feedback:Label
 var start_menu:PanelContainer
 var world_units:Node3D
 var buildings:Node3D
-var domain:Array[MeshInstance3D]=[]
 var tags:Array[Label]=[]
 var unit_views:Dictionary={}
 var selected:Array=[]
@@ -82,6 +81,10 @@ func load_fort_parts():
 func fort_piece(parent:Node3D,key:String,p:Vector3,angle:float,scale_vec:Vector3):
 	var n=MeshInstance3D.new()
 	n.mesh=fort_pieces[key].mesh
+	var mode=OS.get_environment("VC_FORT_PROBE")
+	if mode!="raw":
+		for j in n.mesh.get_surface_count():
+			n.set_surface_override_material(j,art_work.calm_scan(n.mesh.surface_get_material(j),mode))
 	n.transform=Transform3D(Basis(Vector3.UP,angle)*Basis.from_scale(scale_vec)*fort_pieces[key].basis,p)
 	parent.add_child(n)
 
@@ -190,13 +193,9 @@ func landscape():
 	var bends=[Vector3(-1.0,0,-11),Vector3(0.1,0,-7),Vector3(-1.0,0,-3),Vector3(0.25,0,1),Vector3(1.0,0,3.8),Vector3(0.5,0,7),Vector3(2.9,0,11)]
 	for i in range(bends.size()-1):
 		waterways.append([bends[i],bends[i+1]])
-		span(bends[i],bends[i+1],2.25,0.015,"#5d5645")
-		span(bends[i],bends[i+1],1.56,0.029,"#305256")
-		span(bends[i]+Vector3(0.34,0,0),bends[i+1]+Vector3(0.34,0,0),0.045,0.037,"#47615e")
+	art_work.ribbon(self,bends,2.10,0.033,1)
 	var road=[field(Match.SITES[0]),Vector3(-7,0,1),Vector3(-4,0,2.4),Vector3(-1.5,0,3.44),Vector3(2.2,0,3.45),Vector3(6,0,1.6),field(Match.SITES[4])]
-	for i in range(road.size()-1):
-		span(road[i],road[i+1],0.83,0.039,"#685741")
-		span(road[i]+Vector3(0,0,0.18),road[i+1]+Vector3(0,0,0.18),0.12,0.043,"#78654d")
+	art_work.ribbon(self,road,1.03,0.028,0)
 	for i in 16:
 		block(self,Vector3(-1.38+i*0.196,0.10,3.45),Vector3(0.183,0.14,0.88),"#554c3a" if i%4 else "#655744")
 	for signum in [-1,1]:block(self,Vector3(0.11,0.29,3.45+signum*0.42),Vector3(3.11,0.12,0.09),"#483c2b")
@@ -210,8 +209,7 @@ func landscape():
 			var rock=pillar(self,Vector3(x,0.11,z),rng.randf_range(0.28,0.68),rng.randf_range(0.37,0.85),"#77796d",0.52,6)
 			rock.rotation.y=rng.randf_range(0,TAU)
 	for i in Match.SITES.size():
-		var p=field(Match.SITES[i]);var d=pillar(buildings,p+Vector3(0,0.057,0),1.25,0.066,"#8b7958",1.0,20)
-		domain.append(d)
+		var p=field(Match.SITES[i]);art_work.yard(self,p,i)
 		if i in [0,4]:
 			keep(p,i/4)
 			cottage(p+Vector3(-1.8,0,1.35),buildings,i==4)
