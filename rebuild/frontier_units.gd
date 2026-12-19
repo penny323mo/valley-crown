@@ -66,7 +66,7 @@ static func play(view:Node3D, clip:String):
 
 static func update_troop(view:Node3D,u:Dictionary,world:Vector3):
 	if view.has_meta("mount_body"):
-		Mount.animate(view,motion(view,world))
+		Mount.animate(view,motion(view,world),float(u.get("wait",0.0)))
 		return
 	if not view.has_meta("rig_anim"):return
 	var speed_hint=motion(view,world)

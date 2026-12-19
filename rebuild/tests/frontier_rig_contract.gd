@@ -1,5 +1,6 @@
 extends SceneTree
 const U=preload("res://frontier_units.gd")
+const Mount=preload("res://frontier_mount.gd")
 const W=preload("res://frontier_equipment.gd")
 func fit_check()->bool:
 	var hue=Color("#71a8bb")
@@ -54,6 +55,46 @@ func verify_riders(p:Node3D)->bool:
 				return false
 	return true
 
+func mount_pose_check(mounted:Node3D)->bool:
+	var grip=mounted.get_meta("mount_grip") as Node3D
+	var lance=mounted.get_meta("mount_lance") as Node3D
+	var shaft=lance.get_node("ContinuousShaft") as MeshInstance3D
+	var tip=lance.get_node("LanceHead") as MeshInstance3D
+	var hoof_data:Array=mounted.get_meta("mount_legs")
+	# The real gameplay entry routes cooldown to the model, not just the pose fixture.
+	U.update_troop(mounted,{"wait":0.0},mounted.global_position)
+	var carried=mounted.to_local(tip.global_position)
+	U.update_troop(mounted,{"wait":1.0},mounted.global_position)
+	var struck=mounted.to_local(tip.global_position)
+	if carried.y-struck.y<0.6 or carried.z-struck.z<0.34:
+		printerr("Cooldown does not produce a readable deployed lance: ",[carried,struck])
+		return false
+	var height_span=0.0
+	for i in range(28):
+		var stride=TAU*float(i)/28.0
+		var cooldown=1.0-float(i)/28.0
+		Mount.pose(mounted,true,stride,cooldown)
+		var center_in_shaft=shaft.to_local(grip.global_position)
+		if absf(center_in_shaft.x)>0.0001 or absf(center_in_shaft.y)>0.0001 or absf(center_in_shaft.z)>0.96:
+			printerr("Glove centre no longer pierces the visible shaft: ",center_in_shaft)
+			return false
+		var support=0
+		for leg in hoof_data:
+			var sole=mounted.to_local(leg.hoof.to_global(Vector3(0,-1.0,0)))
+			if sole.y< -0.007 or sole.y>0.156 or not sole.is_finite():
+				printerr("Invalid hoof-ground contact: ",sole)
+				return false
+			if sole.y<0.012:support+=1
+			height_span=maxf(height_span,sole.y)
+		if support<1:
+			printerr("All four hooves leave the ground in the walking cycle")
+			return false
+	if height_span<0.12:
+		printerr("No visible hoof lift")
+		return false
+	print("Mounted state: visible lance response, 28 grip and hoof samples, four grounded stride chains")
+	return true
+
 func run():
 	if not fit_check():quit(1);return
 	var p=Node3D.new();root.add_child(p)
@@ -74,5 +115,6 @@ func run():
 			U.update_troop(unit,{"wait":0.94},Vector3.ZERO);assert(a.current_animation=="attack")
 	var mounted=U.build("horse",1,p)
 	assert(mounted!=null and mounted.has_node("Selection"))
+	if not mount_pose_check(mounted):quit(1);return
 	print("Rig runtime and measured wardrobe silhouette checks passed")
 	quit()

@@ -108,6 +108,10 @@ jobs:
           diff -u "$out/before/faction-close.json" "$out/after/faction-close.json" >"$out/faction-close.diff"
           diff -u "$out/before/faction-opening.json" "$out/after/faction-opening.json" >"$out/faction-opening.diff"
           echo '09 is a staged close-up below the gameplay zoom limit; 10 is a staged comparison at the real opening scale. Both are native, not iPhone.' >>"$out/PROVENANCE.txt" 
+          VC_MOUNT_VIEW=phone VC_MOUNT_STATE="$out/before/cavalry-opening.json" VC_MOUNT_PNG="$out/before/11-cavalry-opening-scale.png" timeout 75s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path baseline/rebuild --resolution 844x390 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_cavalry_pose.gd"
+          VC_MOUNT_VIEW=phone VC_MOUNT_STATE="$out/after/cavalry-opening.json" VC_MOUNT_PNG="$out/after/11-cavalry-opening-scale.png" timeout 75s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/capture_cavalry_pose.gd
+          diff -u "$out/before/cavalry-opening.json" "$out/after/cavalry-opening.json" >"$out/cavalry-opening.diff"
+          echo '11 is a staged carry/impact pose comparison at opening scale, not real-time footage.' >>"$out/PROVENANCE.txt"
           VC_SCENE_OUT="$out/before" timeout 90s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path baseline/rebuild --resolution 844x390 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_settlement_review.gd"
           VC_SCENE_OUT="$out/after" timeout 90s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/capture_settlement_review.gd
           if ! diff -u "$out/before/state.json" "$out/after/state.json" >"$out/scene-state.diff"; then

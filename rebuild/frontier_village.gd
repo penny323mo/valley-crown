@@ -47,6 +47,7 @@ func stage_village(r:Node3D,anchor:Vector3)->Array[Node3D]:
 		setpieces.append(granary)
 		r.obstacles.append(granary.position)
 	meeting_ground(r,anchor)
+	grass_verges(r,anchor)
 	return setpieces
 
 func meeting_ground(r:Node3D,a:Vector3):
@@ -102,3 +103,59 @@ func meeting_ground(r:Node3D,a:Vector3):
 		ALPHA=0.87*cover;
 	}"""
 	m.shader=s;mesh.material_override=m
+
+func grass_verges(r:Node3D,anchor:Vector3) -> void:
+	# Rooted clumps only on the outer margins of worn ground, away from each
+	# door track and the through-road. Local seeded art; no gameplay RNG.
+	var colonies := [
+		Vector2(-2.45,2.00),Vector2(-2.22,2.41),Vector2(-1.88,2.62),
+		Vector2(-1.32,2.79),Vector2(-0.79,2.84),Vector2(0.59,2.69),
+		Vector2(0.98,2.38),Vector2(1.27,2.23),Vector2(1.75,1.91),
+		Vector2(2.35,1.74),Vector2(2.66,1.52),Vector2(3.30,1.49),
+		Vector2(3.81,1.29),Vector2(0.59,-0.17),Vector2(0.43,-0.46),
+		Vector2(2.05,0.22),Vector2(2.61,-0.21),Vector2(3.17,-0.27)]
+	var rng := RandomNumberGenerator.new()
+	rng.seed=30518
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var shades := [Color("#6f7744"),Color("#788050"),Color("#687549"),Color("#868658")]
+	for base in colonies:
+		for j in rng.randi_range(5,10):
+			var x := rng.randf_range(-0.205,0.205)
+			var z := rng.randf_range(-0.158,0.158)
+			var at := Vector2(base)+Vector2(x,z)
+			# Every blade remains below the sight matte at y=0.145.
+			var blade_height := rng.randf_range(0.064,0.126)
+			var width := rng.randf_range(0.011,0.028)
+			var yaw := rng.randf_range(0,TAU)
+			var tangent := Vector3(cos(yaw),0,sin(yaw))
+			var lean := tangent.cross(Vector3.UP)*rng.randf_range(0.02,0.088)
+			var foot := Vector3(at.x,0.003,at.y)
+			var joint := foot+lean*0.24+Vector3.UP*blade_height*0.56
+			var tip := foot+lean+Vector3.UP*blade_height
+			var color:Color=shades[rng.randi_range(0,shades.size()-1)]
+			grass_blade(st,[foot-tangent*width,foot+tangent*width,joint+tangent*width*0.52,
+				foot-tangent*width,joint+tangent*width*0.52,joint-tangent*width*0.52,
+				joint-tangent*width*0.52,joint+tangent*width*0.52,tip],color)
+	var m:=StandardMaterial3D.new()
+	m.cull_mode=BaseMaterial3D.CULL_DISABLED
+	m.vertex_color_use_as_albedo=true
+	m.vertex_color_is_srgb=true
+	m.metallic_specular=0.0
+	m.roughness=1.0
+	st.set_material(m);st.index()
+	var verge:=MeshInstance3D.new()
+	verge.name="WestCartVerge"
+	verge.position=anchor
+	verge.mesh=st.commit()
+	verge.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	r.buildings.add_child(verge)
+
+func grass_blade(st:SurfaceTool,points:Array,color:Color) -> void:
+	# Keep blade normals biased upward; evenly lit without shiny flip-flopping
+	# shading across the two thin sides at RTS camera distance.
+	for vertex in points:
+		st.set_normal(Vector3.UP)
+		var tip_mix:=clampf(float(vertex.y)/0.129,0.0,1.0)
+		st.set_color(color.lerp(color.lightened(0.09),tip_mix).darkened((1.0-tip_mix)*0.24))
+		st.add_vertex(vertex)

@@ -29,6 +29,8 @@ func snapshot():
 		s.bank=realm.m.bank(0)
 		s.production=realm.facilities.keys()
 		s.construction=realm.building_jobs.map(func(j):return [j.kind,j.team])
+		s.player_cottages=realm.extra_workers+realm.building_jobs.filter(func(j):return j.team==0 and j.kind=="cottage").size()
+		s.player_foundations=realm.active_foundations.filter(func(j):return j.team==0).size()
 		s.session_time=realm.m.now
 		s.hint=realm.hint
 		s.rally=xy(realm.m.sides[0].rally)

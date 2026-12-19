@@ -112,12 +112,17 @@ const assert=require('node:assert/strict');
    await click(placing.buttons.cancel_build);
    await page.waitForFunction(()=>!window.__frontierQA.placement);
    const cancelled=await state();
-   assert.equal(cancelled.jobs,initial.jobs,'cancel did not create a construction job');
+   assert.equal(cancelled.player_foundations,initial.player_foundations,'cancel did not create a player construction job');
+   assert.equal(cancelled.player_cottages,initial.player_cottages,'cancel did not advance player cottage construction');
    assert(cancelled.bank[1]>=initial.bank[1],'cancel did not spend wood');
    console.log(JSON.stringify({phase:'build-cancel-safe',width,height,targets:cancelled.hitboxes}));
   }
-  await click(build);await click((await state()).plots.at(-1));
-  await page.waitForFunction(()=>window.__frontierQA.jobs+window.__frontierQA.cottages>=1);
+  const beforeCottage=(await state()).player_cottages;
+  await click(build);
+  await page.waitForFunction(()=>window.__frontierQA.placement);
+  await click((await state()).plots.at(-1));
+  await page.waitForFunction(n=>window.__frontierQA.player_cottages===n+1,beforeCottage);
+  console.log(JSON.stringify({phase:'paid-player-cottage',width,height,playerCottages:(await state()).player_cottages}));
   await page.screenshot({path:'frontier-'+width+'x'+height+'.png'});
   if(process.env.FRONTIER_FULL_MATCH==='1' && !mobile){
    // Keep playing by real input: finish the cottage, save timber, add a barracks, then train.
