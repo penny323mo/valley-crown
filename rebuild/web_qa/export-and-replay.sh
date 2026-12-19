@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Run on an isolated Linux GitHub-hosted runner. No deploy, no secrets.
+set -euo pipefail
+tool_dir="$(cd "$(dirname "$0")" && pwd)"
+src="$(realpath "$1")"
+out="$(realpath -m "$2")"
+temp="$(mktemp -d)"
+trap 'rm -rf "$temp"; if [[ -n "${server_pid:-}" ]]; then kill "$server_pid" 2>/dev/null || true; fi' EXIT
+mkdir -p "$out" "$temp/project" "$temp/data/godot/export_templates/4.6.3.stable"
+export XDG_CACHE_HOME="$temp/cache" XDG_DATA_HOME="$temp/data" XDG_CONFIG_HOME="$temp/config"
+rsync -a --exclude=.godot --exclude=dist "$src/" "$temp/project/"
+work="$temp/project"
+engine_name="Godot_v4.6.3-stable_linux.x86_64"
+base="https://github.com/godotengine/godot/releases/download/4.6.3-stable"
+curl --fail --location --retry 2 --max-time 180 "$base/$engine_name.zip" -o "$temp/engine.zip"
+unzip -q "$temp/engine.zip" -d "$temp"
+engine="$temp/$engine_name"
+echo "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3  $engine"|sha256sum --strict --check
+archive="${VC_VERIFIED_TEMPLATE_ARCHIVE:-$temp/templates.tpz}"
+if [[ ! -f "$archive" ]]; then
+  curl --fail --location --retry 2 --max-time 360 "$base/Godot_v4.6.3-stable_export_templates.tpz" -o "$archive"
+fi
+test "$(wc -c <"$archive")" -eq 1255918323
+echo "3fbe2c0e2dec9d537ab9ec97bcf8da91dcf23357fc51f67092dd068d839290a8  $archive"|sha256sum --strict --check
+tpl="$temp/data/godot/export_templates/4.6.3.stable/web_nothreads_release.zip"
+unzip -p "$archive" templates/web_nothreads_release.zip >"$tpl"
+echo "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9  $tpl"|sha256sum --strict --check
+cp "$tool_dir/export_presets.cfg" "$work/"
+if [[ -e "$work/tools/pull_fort.py" ]]; then /usr/bin/python3 "$work/tools/pull_fort.py"; fi
+if [[ -f "$tool_dir/stage-latest.sh" ]]; then bash "$tool_dir/stage-latest.sh" "$work" "$src"; fi
+mkdir "$out/production" "$temp/qa"
+"$engine" --headless --path "$work" --editor --import --quit 2>&1|tee "$out/import.log"
+"$engine" --headless --path "$work" --export-release Web "$out/production/index.html" 2>&1 | tee "$out/export.log"
+test -s "$out/production/index.pck"
+# Keep the observer strictly separate from published export bytes.
+cp "$tool_dir/web_observer.gd" "$work/"
+if grep -q '^\[autoload\]' "$work/project.godot"; then
+ sed -i '/^\[autoload\]/a FrontierQA="*res://web_observer.gd"' "$work/project.godot"
+else
+ printf '\n[autoload]\nFrontierQA="*res://web_observer.gd"\n' >>"$work/project.godot"
+fi
+"$engine" --headless --path "$work" --editor --import --quit 2>&1|tee "$out/import-qa.log"
+"$engine" --headless --path "$work" --export-release Web "$temp/qa/index.html" 2>&1|tee "$out/export-qa.log"
+test -s "$temp/qa/index.pck"
+cd "$temp"
+cp "$tool_dir/replay.cjs" .
+npm install --no-audit --no-fund playwright@1.56.1
+npx playwright install --with-deps chromium
+python3 -m http.server 8080 --bind 127.0.0.1 --directory "$temp/qa" >"$out/http.log" 2>&1 &
+server_pid=$!
+for _ in {1..30}; do curl -fsS http://127.0.0.1:8080/ >/dev/null&&break; sleep .2; done
+node replay.cjs |tee "$out/replay.log"
+cp frontier-*.png "$out/"

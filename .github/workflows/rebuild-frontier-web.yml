@@ -1,0 +1,28 @@
+name: Export and replay Frontier Web
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/rebuild-frontier-web.yml, rebuild/web_qa/**]
+permissions:
+  contents: read
+jobs:
+  qa:
+    if: github.repository == "penny323mo/valley-crown"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare asset dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y python3-pil
+      - name: Export and replay in Chromium
+        run: bash rebuild/web_qa/export-and-replay.sh "$GITHUB_WORKSPACE/rebuild" "$RUNNER_TEMP/frontier-web-output"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: frontier-web-replay
+          path: ${{ runner.temp }}/frontier-web-output
+          if-no-files-found: warn
+          retention-days: 21
