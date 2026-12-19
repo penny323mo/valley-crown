@@ -2,6 +2,7 @@ extends SceneTree
 const U=preload("res://frontier_units.gd")
 const Mount=preload("res://frontier_mount.gd")
 const W=preload("res://frontier_equipment.gd")
+const A=preload("res://frontier_ash_archer.gd")
 func fit_check()->bool:
 	var hue=Color("#71a8bb")
 	var helmet=W.pack("helm",hue)
@@ -137,10 +138,83 @@ func full_recruit_check(p:Node3D)->bool:
 	print("Wardens full shield board replacement removed ",removed," stock triangles; grip max ",max_pair," model units across 27 samples")
 	return true
 
+func ash_archer_check(p:Node3D)->bool:
+	var baseline=U.build("bow",0,p,"wardens")
+	var trial=U.build("bow",0,p,"riders")
+	var declared:int=trial.get_meta("ash_archer_hood_vertices",0)
+	if declared<100:
+		printerr("Licensed archer outer lining was not remodelled: ",declared)
+		return false
+	var bones=trial.find_children("*","Skeleton3D",true,false)[0] as Skeleton3D
+	var before:MeshInstance3D
+	var after:MeshInstance3D
+	for v in baseline.find_children("*","MeshInstance3D",true,false):
+		if v.skin!=null:before=v;break
+	for v in trial.find_children("*","MeshInstance3D",true,false):
+		if v.skin!=null:after=v;break
+	if after==null or before==null or after.skin!=before.skin or after.mesh.get_surface_count()!=before.mesh.get_surface_count():
+		printerr("Trial cannot change archer's skin or mesh surface count")
+		return false
+	var names=["hand_l","hand_r","prop_bow","lowerarm_l","lowerarm_r"]
+	var protected_binds:Array[int]=[]
+	for i in after.skin.get_bind_count():
+		if after.skin.get_bind_name(i) in names:protected_binds.append(i)
+	var touched=0
+	var unchanged_protected=0
+	for j in before.mesh.get_surface_count():
+		var a=before.mesh.surface_get_arrays(j)
+		var b=after.mesh.surface_get_arrays(j)
+		for property in [Mesh.ARRAY_BONES,Mesh.ARRAY_WEIGHTS,Mesh.ARRAY_TEX_UV,Mesh.ARRAY_INDEX]:
+			if a[property]!=b[property]:
+				printerr("Hood form must not change skin weights, UV or draw topology")
+				return false
+		var vertices:PackedVector3Array=a[Mesh.ARRAY_VERTEX]
+		var new_vertices:PackedVector3Array=b[Mesh.ARRAY_VERTEX]
+		var ids:PackedInt32Array=a[Mesh.ARRAY_BONES]
+		var weights:PackedFloat32Array=a[Mesh.ARRAY_WEIGHTS]
+		for i in vertices.size():
+			var protected=false
+			for q in 4:
+				var index=i*4+q
+				if weights[index]>0.005 and ids[index] in protected_binds:protected=true
+			if protected and vertices[i]!=new_vertices[i]:
+				printerr("Protected bow, hand or forearm geometry changed")
+				return false
+			if protected:unchanged_protected+=1
+			if vertices[i]!=new_vertices[i]:touched+=1
+	if touched<declared or unchanged_protected<100:
+		printerr("Hood geometry did not change or insufficient bind coverage")
+		return false
+	var pack=trial.find_child("Wardrobe_spine_03",true,false).get_child(0) as MeshInstance3D
+	var gear=pack.mesh.get_aabb()
+	if pack.mesh.get_surface_count()!=1 or gear.end.y<0.46 or gear.position.y> -0.25 or gear.position.z> -0.30:
+		printerr("Archer quiver/fletching failed the recognizable volume envelope: ",gear)
+		return false
+	var anim=trial.get_meta("rig_anim") as AnimationPlayer
+	var minimum_distance=INF
+	var allowed=0.07
+	for clip in ["idle","walk","attack"]:
+		anim.play(clip)
+		for i in 8:
+			anim.seek(anim.get_animation(clip).length*float(i)/8.0,true)
+			anim.pause()
+			for frame in 2:await process_frame
+			bones.force_update_all_bone_transforms()
+			for h in ["hand_l","hand_r","prop_bow"]:
+				var point=bones.to_global(bones.get_bone_global_pose(bones.find_bone(h)).origin)
+				var local=pack.to_local(point)
+				var nearest=Geometry3D.get_closest_point_to_segment(local,A.QUIVER_BASE,A.QUIVER_MOUTH)
+				minimum_distance=minf(local.distance_to(nearest),minimum_distance)
+	if minimum_distance<allowed:
+		printerr("Archer hand, wrist or bow socket pushes through quiver axis: ",minimum_distance)
+		return false
+	print("Ash light archer: ",touched," tailored hood vertices, ",unchanged_protected," untouched bow/hand/forearm vertices and min quiver/rig socket distance ",minimum_distance," over 24 poses")
+	return true
+
 func run():
 	if not fit_check():quit(1);return
 	var p=Node3D.new();root.add_child(p)
-	if not verify_riders(p) or not await full_recruit_check(p):quit(1);return
+	if not verify_riders(p) or not await full_recruit_check(p) or not await ash_archer_check(p):quit(1);return
 	for kind in ["spear","bow","labor"]:
 		var unit=U.build(kind,0,p)
 		assert(unit!=null)

@@ -1,5 +1,6 @@
 extends RefCounted
 ## Original vertex-colored wardrobe. One merged draw surface per attachment.
+const AshArcher=preload("res://frontier_ash_archer.gd")
 static var materials:Dictionary={}
 static var meshes:Dictionary={}
 const BRUSHED=Color("#626769")
@@ -17,7 +18,7 @@ static func attach(rig:Node3D,kind:String,tint:Color,faction:String="wardens")->
 		fitted+=fit(skeleton,"Head",pack("rider_cap" if rider else "helm",tint))
 		fitted+=fit(skeleton,"spine_03",pack("rider_armor" if rider else "mantle",tint))
 	elif kind=="bow":
-		fitted+=fit(skeleton,"spine_03",pack("rider_bow" if rider else "watch_bow",tint))
+		fitted+=fit(skeleton,"spine_03",AshArcher.gear(tint) if rider else pack("watch_bow",tint))
 	elif kind=="labor":
 		fitted+=fit(skeleton,"Head",pack("rider_coif" if rider else "hood",tint))
 		fitted+=fit(skeleton,"spine_03",pack("basket",tint))

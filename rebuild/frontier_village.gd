@@ -1,5 +1,6 @@
 extends RefCounted
 const Grounding=preload("res://frontier_grounding.gd")
+const Market=preload("res://frontier_market.gd")
 const Workshop=preload("res://frontier_workshop.gd")
 
 # Cosmetic staging only. Navigation, node ownership and placement exclusion
@@ -35,11 +36,9 @@ func stage_village(r:Node3D,anchor:Vector3)->Array[Node3D]:
 		civic.rotation.y=0.42
 		setpieces.append(civic)
 	else:r.cottage(left,r.buildings,false,false)
-	var hearth=r.settlement.build(r.buildings,rear,"cottage",1)
-	if hearth!=null:
-		hearth.rotation.y=-0.54
-		setpieces.append(hearth)
-	else:r.cottage(rear,r.buildings,true,false)
+	var market=Market.new().build(r.buildings,rear)
+	market.rotation.y=-0.54
+	setpieces.append(market)
 	var granary=Workshop.new().build(r.buildings,store)
 	if granary!=null:
 		granary.rotation.y=0.61
