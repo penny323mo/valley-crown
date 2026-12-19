@@ -1,5 +1,6 @@
 extends Node3D
 const Match=preload("res://skirmish.gd")
+const TERRAIN=preload("res://realm_terrain.gdshader")
 const PALETTE=[Color("#507c84"),Color("#963f33")]
 const IVORY=Color("#ded3b6")
 const MUTED=Color("#a49f8a")
@@ -31,7 +32,7 @@ var selected_site=-1
 var acc=0.0
 var mat={}
 var overview:Control
-var zoom=14.7
+var zoom=15.4
 var pan=Vector2.ZERO
 var pointer_start=Vector2.INF
 var box:ReferenceRect
@@ -48,17 +49,17 @@ func _ready():
 func light_world():
 	var env=Environment.new()
 	env.background_mode=Environment.BG_COLOR;env.background_color=Color("#87999a")
-	env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.ambient_light_color=Color("#c1cbc9");env.ambient_light_energy=0.60
-	env.fog_enabled=true;env.fog_light_color=Color("#99a99f");env.fog_density=0.014
+	env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.ambient_light_color=Color("#c1cbc9");env.ambient_light_energy=0.44
+	env.fog_enabled=true;env.fog_light_color=Color("#99a99f");env.fog_density=0.003
 	var we=WorldEnvironment.new();we.environment=env;add_child(we)
-	var sun=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-53,-32,0);sun.light_color=Color("#ffe1b4");sun.light_energy=1.35;sun.shadow_enabled=true
+	var sun=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-53,-32,0);sun.light_color=Color("#ffe7c7");sun.light_energy=1.02;sun.shadow_enabled=true
 	sun.directional_shadow_max_distance=43.0;add_child(sun)
 	camera=Camera3D.new();camera.projection=Camera3D.PROJECTION_ORTHOGONAL;camera.size=zoom
 	camera.current=true;add_child(camera);frame_camera()
 
 func frame_camera():
 	var center=Vector3(pan.x,0,pan.y)
-	camera.position=center+Vector3(0,18.8,16.2);camera.look_at(center)
+	camera.position=center+Vector3(0,16.2,18.0);camera.look_at(center)
 
 func field(v:Vector2)->Vector3:return Vector3((v.x-480.0)/33.0,0,(v.y-255.0)/33.0)
 func board(v:Vector3)->Vector2:return Vector2(v.x*33+480,v.z*33+255)
@@ -122,29 +123,27 @@ func tree(p:Vector3):
 	var n=Node3D.new();n.position=p;add_child(n)
 	var scale_value=rng.randf_range(0.68,1.36);n.scale=Vector3.ONE*scale_value
 	pillar(n,Vector3(0,0.45,0),0.096,0.90,"#564737",0.73)
-	var colors=["#34483c","#455746","#52634a","#405643"]
+	var colors=["#263e33","#354b3a","#485941","#344d3d"]
 	for i in range(3):
-		var s=SphereMesh.new();s.radius=0.45-i*0.055;s.height=0.62+i*0.03;s.radial_segments=8;s.rings=5
-		mesh(n,s,Vector3((i-1)*0.19,0.91+i*0.21,-0.05*i),colors[rng.randi_range(0,3)])
+		var s=SphereMesh.new();s.radius=0.46-i*0.072;s.height=0.63+i*0.07;s.radial_segments=10;s.rings=6
+		mesh(n,s,Vector3((i-1)*0.15,0.91+i*0.23,-0.07*i),colors[rng.randi_range(0,3)])
 
 func landscape():
 	buildings=Node3D.new();add_child(buildings)
 	world_units=Node3D.new();add_child(world_units)
-	block(self,Vector3(0,-0.28,0),Vector3(33,0.50,22),"#676a4c")
-	for i in 115:
-		var pos=Vector3(rng.randf_range(-16,16),-0.015+rng.randf_range(0,0.005),rng.randf_range(-10.4,10.4))
-		var patch=pillar(self,pos,rng.randf_range(0.48,2.0),0.024,["#6d704e","#73734f","#686d4f","#777556","#65694d"][rng.randi_range(0,4)],1.0,11)
-		patch.scale.z=rng.randf_range(0.38,0.79);patch.rotation.y=rng.randf_range(0,TAU)
+	var soil=ShaderMaterial.new();soil.shader=TERRAIN
+	var ground=block(self,Vector3(0,-0.25,0),Vector3(33,0.50,22),"#676a4c")
+	ground.material_override=soil
 	var bends=[Vector3(-1.0,0,-11),Vector3(0.1,0,-7),Vector3(-1.0,0,-3),Vector3(0.25,0,1),Vector3(1.0,0,3.8),Vector3(0.5,0,7),Vector3(2.9,0,11)]
 	for i in range(bends.size()-1):
 		waterways.append([bends[i],bends[i+1]])
-		span(bends[i],bends[i+1],2.25,0.015,"#8c8267")
-		span(bends[i],bends[i+1],1.56,0.029,"#436c6b")
-		span(bends[i]+Vector3(0.34,0,0),bends[i+1]+Vector3(0.34,0,0),0.045,0.037,"#628575")
+		span(bends[i],bends[i+1],2.25,0.015,"#5d5645")
+		span(bends[i],bends[i+1],1.56,0.029,"#305256")
+		span(bends[i]+Vector3(0.34,0,0),bends[i+1]+Vector3(0.34,0,0),0.045,0.037,"#47615e")
 	var road=[field(Match.SITES[0]),Vector3(-7,0,1),Vector3(-4,0,2.4),Vector3(-1.5,0,3.44),Vector3(2.2,0,3.45),Vector3(6,0,1.6),field(Match.SITES[4])]
 	for i in range(road.size()-1):
-		span(road[i],road[i+1],0.83,0.039,"#917e5d")
-		span(road[i]+Vector3(0,0,0.18),road[i+1]+Vector3(0,0,0.18),0.12,0.043,"#a08c6a")
+		span(road[i],road[i+1],0.83,0.039,"#685741")
+		span(road[i]+Vector3(0,0,0.18),road[i+1]+Vector3(0,0,0.18),0.12,0.043,"#78654d")
 	for i in 16:
 		block(self,Vector3(-1.38+i*0.196,0.10,3.45),Vector3(0.183,0.14,0.88),"#554c3a" if i%4 else "#655744")
 	for signum in [-1,1]:block(self,Vector3(0.11,0.29,3.45+signum*0.42),Vector3(3.11,0.12,0.09),"#483c2b")
