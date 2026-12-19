@@ -27,7 +27,9 @@ func reset():
 
 func overlay(parent:Node3D)->MeshInstance3D:
 	var layer=MeshInstance3D.new()
-	var plane=PlaneMesh.new();plane.size=Vector2(33,22)
+	# Extend the same matte over the projected front edge of the half-metre terrain box.
+	# Board UVs and simulation bounds do not grow with this render-only margin.
+	var plane=PlaneMesh.new();plane.size=Vector2(33,24)
 	layer.mesh=plane
 	layer.position=Vector3(0,0.145,(270.0-255.0)/33.0)
 	layer.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

@@ -63,8 +63,27 @@ jobs:
             fi
             echo 'Layout comparison only: this legacy fixture does not assert matched camera, plots and selected HUD state.'
           } >"$out/PROVENANCE.txt"
-          timeout 120s "$engine" --headless --path baseline/rebuild --editor --import --quit >"$out/baseline-import.log" 2>&1
-          timeout 180s "$engine" --headless --path rebuild --editor --import --quit >"$out/import.log" 2>&1
+          import_project() {
+            local root="$1" log="$2" status
+            if timeout 180s "$engine" --headless --path "$root" --editor --import --quit >"$log" 2>&1; then
+              return
+            else
+              status=$?
+            fi
+            # Godot 4.6.3 occasionally aborts in the parallel font importer.
+            # Retain the first log/cache; retry that precise engine failure once.
+            if [[ "$status" != 134 && "$status" != 139 ]] || ! grep -q 'propagate_notification()' "$log"; then
+              cat "$log" >&2
+              return "$status"
+            fi
+            mv "$log" "${log%.log}-first-attempt.log"
+            if [[ -d "$root/.godot" ]]; then
+              mv "$root/.godot" "$(mktemp -d "$RUNNER_TEMP/import-first.XXXXXX")/cache"
+            fi
+            timeout 180s "$engine" --headless --path "$root" --editor --import --quit >"$log" 2>&1
+          }
+          import_project baseline/rebuild "$out/baseline-import.log"
+          import_project rebuild "$out/import.log"
           VC_REQUIRE_FORT=1 VC_REQUIRE_SETTLEMENT_MODELS=1 "$engine" --headless --path rebuild --script tests/realm_contract.gd | tee "$out/realm-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_mobile_contract.gd | tee "$out/mobile-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_rig_contract.gd | tee "$out/rig-checks.log"
