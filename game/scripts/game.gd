@@ -4534,6 +4534,8 @@ func _create_ui():
 	var menu_box=VBoxContainer.new(); menu_box.size_flags_horizontal=Control.SIZE_EXPAND_FILL; menu_box.add_theme_constant_override("separation",6); shortcut_scroll.add_child(menu_box)
 	var menu_title=HBoxContainer.new(); shortcut_header.add_child(menu_title)
 	var menu_heading=_label("霧谷王旗 · 快捷選單",17,GOLD); menu_heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL; menu_title.add_child(menu_heading)
+	menu_heading.clip_text=true;menu_heading.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	var main_menu_action=_button("主選單", _request_main_menu, 74);main_menu_action.name="ShortcutMainMenuButton";menu_title.add_child(main_menu_action)
 	menu_title.add_child(_button("關閉",func(): _toggle_compact_menu(),60))
 	idle_worker_button=_button("閒置",func():_focus_idle_worker(),60)
 	idle_worker_button.name="IdleWorkerCycle"
@@ -4669,8 +4671,7 @@ func _create_ui():
 	nav3.add_child(_button("移動／攻擊",func(): _compact_menu_action(_start_unit_command),110))
 	nav3.add_child(_button("投降",func(): _compact_menu_action(_confirm_surrender),78))
 	help_label=_label("",13,Color("c6cbbd")); help_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; menu_box.add_child(help_label)
-	var main_menu_action=_button("主選單", _request_main_menu, 110);menu_box.add_child(main_menu_action)
-	shortcut_sections.settings=[battle_speed_button,audio_button,nav3,help_label,main_menu_action]
+	shortcut_sections.settings=[main_menu_action,battle_speed_button,audio_button,nav3,help_label]
 	_apply_shortcut_category()
 	compact_menu.hide()
 	toast_label=_label("",15,GOLD); ui.add_child(toast_label); toast_label.mouse_filter=Control.MOUSE_FILTER_IGNORE

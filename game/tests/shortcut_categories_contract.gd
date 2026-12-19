@@ -23,13 +23,18 @@ func run():
 	g._set_shortcut_category("army")
 	check("switch retires held control instead of dispatching",g.gui_touch_press.is_empty() and g.commands==before)
 	g._set_shortcut_category("invalid");check("unknown category rejected",g.shortcut_category=="army")
-	for size in [Vector2i(320,568),Vector2i(390,844),Vector2i(844,390)]:
+	for size in [Vector2i(320,568),Vector2i(390,844),Vector2i(844,390),Vector2i(568,320),Vector2i(480,270)]:
 		root.size=size;g._layout_ui();await process_frame;await process_frame
 		for page in ["all","economy","army","production","settings"]:
 			g._set_shortcut_category(page);await process_frame;await process_frame
 			var fits=true;var menu=g.compact_menu.get_global_rect()
 			for tab in g.shortcut_category_buttons.values():fits=fits and tab.get_global_rect().position.x>=menu.position.x and tab.get_global_rect().end.x<=menu.end.x+0.1 and tab.size.y>=44
 			check("category tabs fit "+str(size)+" "+page,fits)
+			if page=="settings":
+				var exit_button=g.shortcut_sections.settings[0]
+				var rect=exit_button.get_global_rect()
+				var clip=g.shortcut_header.get_global_rect()
+				check("main menu requires no settings scroll "+str(size),exit_button.name=="ShortcutMainMenuButton" and exit_button.is_visible_in_tree() and rect.size.y>=44 and rect.position.y>=clip.position.y-0.1 and rect.end.y<=clip.end.y+0.1 and rect.position.x>=clip.position.x-0.1 and rect.end.x<=minf(clip.end.x,size.x)+0.1 and rect.end.y<=size.y+0.1)
 	g._set_shortcut_category("production");var center=g._first(0,"town_center");g._focus_production("town_center")
 	check("real production selection still works from category",g.selected==[center.id] and g.commands==before)
 	g.compact_menu.show();g._set_shortcut_category("economy");g._refresh_idle_dispatch_buttons()
