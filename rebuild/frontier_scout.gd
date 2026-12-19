@@ -32,7 +32,7 @@ func overlay(parent:Node3D)->MeshInstance3D:
 	layer.position=Vector3(0,0.145,(270.0-255.0)/33.0)
 	layer.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var shader=ShaderMaterial.new()
-	shader.shader=FOG;shader.set_shader_parameter("vision",picture)
+	shader.shader=FOG;shader.render_priority=64;shader.set_shader_parameter("vision",picture)
 	layer.material_override=shader
 	parent.add_child(layer)
 	return layer

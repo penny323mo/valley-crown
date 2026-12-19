@@ -54,6 +54,7 @@ var buildings:Node3D
 var tags:Array[Label]=[]
 var unit_views:Dictionary={}
 var selected:Array=[]
+var selected_workers:Array=[]
 var cottages=[]
 var facilities:Dictionary={}
 var enemy_facilities:Dictionary={}
@@ -337,7 +338,7 @@ func begin(key:String):
 	route_line.mesh=null
 	m.spawn(0,"spear");m.spawn(0,"bow")
 	for n in building_tags:n.queue_free()
-	building_tags.clear();building_jobs.clear();active_foundations.clear();known_owners=[-1,-1,-1,-1,-1];known_stock=Match.STOCK.duplicate(true);facilities.clear();enemy_facilities.clear();next_enemy_foundation=0.2;cottages.clear();selected.clear();extra_workers=0;selected_site=-1;placement=false
+	building_tags.clear();building_jobs.clear();active_foundations.clear();known_owners=[-1,-1,-1,-1,-1];known_stock=Match.STOCK.duplicate(true);facilities.clear();enemy_facilities.clear();next_enemy_foundation=0.2;cottages.clear();selected.clear();selected_workers.clear();extra_workers=0;selected_site=-1;placement=false
 	for n in unit_views.values():n.queue_free()
 	unit_views.clear()
 	start_menu.hide();deployed=true;mobile.reset_gesture()
@@ -369,6 +370,7 @@ func to_workers(base:Array):
 	var jobs=base.duplicate()
 	jobs[jobs.find(jobs.max())]+=extra_workers
 	m.sides[0].workers=jobs
+	if labor!=null:labor.reset_player_orders()
 	hint="Labor reassigned."
 func arm_cottage():
 	arm_building("cottage")
@@ -434,7 +436,7 @@ func refresh_hud():
 	treasury.text="FOOD %d     TIMBER %d     IRON %d      /     AGE %d" % [s.bank[0],s.bank[1],s.bank[2],s.age]
 	var faction=m.faction(0).name
 	var total=0.0 if labor==null else labor.delivered[0]
-	focus.text="%s  /  %d selected  /  %d laborers  /  %d delivered" % [faction,selected.size(),5+extra_workers,total]
+	focus.text="%s: %d troops, %d workers selected   |   %d laborers   •   %d delivered" % [faction,selected.size(),selected_workers.size(),5+extra_workers,total]
 	var enemy_hp="UNSEEN"
 	if not deployed or scout.state(Match.SITES[4])==Scout.VISIBLE:
 		enemy_hp="%d HP" % maxf(m.sides[1].hp,0)
@@ -506,6 +508,7 @@ func draw_labor():
 		n.position=field(p.pos)
 		Rigs.update_labor(n,p,n.position)
 		if n.has_node("Cargo"):n.get_node("Cargo").visible=p.carry>0.0
+		if n.has_node("Selection"):n.get_node("Selection").visible=p.id in selected_workers
 		if not p.route.is_empty():
 			var v:Vector2=p.route[0]-p.pos
 			if v.length()>1.5:n.rotation.y=atan2(-v.x,-v.y)
@@ -587,6 +590,7 @@ func camera_gesture(delta:Vector2,ratio:float,center:Vector2):
 		frame_camera()
 func world_box(bounds:Rect2):
 	selected=m.troops.filter(func(u):return u.team==0 and bounds.has_point(camera.unproject_position(field(u.pos)))).map(func(u):return u.id)
+	selected_workers=labor.units.filter(func(u):return u.team==0 and bounds.has_point(camera.unproject_position(field(u.pos)))).map(func(u):return u.id)
 func world_tap(pixel:Vector2):
 	var world=position_from_pixel(pixel)
 	if world==null:return
@@ -596,7 +600,26 @@ func world_tap(pixel:Vector2):
 		return
 	var point=board(world)
 	var own=m.troops.filter(func(u):return u.team==0 and u.pos.distance_to(point)<17)
-	if not own.is_empty():selected=[own[0].id];return
+	if not own.is_empty():
+		selected=[own[0].id];selected_workers.clear();return
+	if not selected_workers.is_empty():
+		for site in Match.SITES.size():
+			if m.site_state[site].owner!=0 or scout.state(Match.SITES[site])!=Scout.VISIBLE:continue
+			for kind in 3:
+				if labor.gathering_point(0,site,kind).distance_to(point)>19.0:continue
+				var n:int=labor.assign(selected_workers,kind,site)
+				if n>0:hint="%d %s collecting %s from this site." % [n,"worker is" if n==1 else "workers are",["food","timber","iron"][kind]]
+				else:hint="No stock left at that resource site."
+				return
+	var workers=labor.units.filter(func(u):return u.team==0 and u.pos.distance_to(point)<15.0)
+	if not workers.is_empty():
+		selected_workers=[workers[0].id];selected.clear()
+		hint="Tap food, timber or ore in a nearby owned site."
+		return
+	if not selected_workers.is_empty() and selected.is_empty():
+		selected_workers.clear()
+		hint="Select troops to issue field orders."
+		return
 	selected_site=-1
 	for i in range(1,4):
 		if Match.SITES[i].distance_to(point)<48:selected_site=i

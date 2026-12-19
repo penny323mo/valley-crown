@@ -52,6 +52,14 @@ func run():
 		s.labor.tick(0.05)
 		carried=carried or s.labor.units.any(func(w):return w.carry>0)
 	check(carried and s.labor.delivered[0]>0,"villagers carry bundles and deposit at the settlement instead of passive credit")
+	var laborer=s.labor.roster[0][0]
+	s.selected_workers=[laborer.id];s.selected.clear()
+	var ore=s.labor.gathering_point(0,0,2)
+	var bank_before=s.m.bank(0)
+	s.world_tap(s.camera.unproject_position(s.field(ore)))
+	check(s.labor.manual.has(laborer.id) and s.labor.manual[laborer.id].resource==2,"selected villager receives a direct map ore order")
+	check(s.m.bank(0)==bank_before and not s.labor.manual.has(s.labor.roster[0][1].id),"order is worker-specific and never makes resources instantly")
+
 	var river=s.route_grid.route(Vector2(300,180),Vector2(690,175))
 	check(river.size()>4 and Array(river).any(func(q):return q.y>=354.0 and q.y<=383.0 and q.x>480.0 and q.x<540.0),"route crosses the actual bridge rather than cutting through river")
 	var clear=true

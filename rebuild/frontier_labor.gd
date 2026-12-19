@@ -10,6 +10,8 @@ var roster=[[],[]]
 var match_state
 var grid
 var delivered=[0.0,0.0]
+var manual={}
+var next_id=0
 func _init(m,g):
 	match_state=m;grid=g
 func tick(dt:float):
@@ -20,18 +22,36 @@ func tick(dt:float):
 		for material in 3:
 			for slot in range(match_state.sides[side].workers[material]):
 				if row>=team_roster.size():
-					team_roster.append({"team":side,"kind":material,"phase":"out","pos":SITES[side*4],"target":Vector2.INF,"route":PackedVector2Array(),"carry":0.0,"carry_kind":material,"load":0.0,"node":-1,"home":SITES[side*4]+Vector2(15 if side==0 else -15,15)})
+					next_id+=1
+					team_roster.append({"id":next_id,"team":side,"kind":material,"phase":"out","pos":SITES[side*4],"target":Vector2.INF,"route":PackedVector2Array(),"carry":0.0,"carry_kind":material,"load":0.0,"node":-1,"home":SITES[side*4]+Vector2(15 if side==0 else -15,15)})
 				var person:Dictionary=team_roster[row]
 				units.append(person)
 				if person.team!=side:
 					person.team=side;person.carry=0.0;person.phase="out";person.pos=SITES[side*4]
 					person.home=SITES[side*4]+Vector2(15 if side==0 else -15,15)
-				if person.kind!=material:
-					person.kind=material
+				var order=manual.get(person.id,{})
+				var task_kind:int=order.get("resource",material)
+				person.requested_site=order.get("site",-1)
+				if person.kind!=task_kind:
+					person.kind=task_kind
 					if person.carry<=0.0:person.phase="out";person.target=Vector2.INF
 				act(person,dt)
 				row+=1
 		team_roster.resize(row)
+func assign(ids:Array,resource:int,site:int=-1)->int:
+	if resource<0 or resource>2 or site<-1 or site>=SITES.size():return 0
+	if site>=0 and (match_state.site_state[site].owner!=0 or match_state.site_state[site].stock[resource]<=0.001):return 0
+	var ordered=0
+	for person in roster[0]:
+		if person.id not in ids:continue
+		manual[person.id]={"resource":resource,"site":site}
+		person.load=0.0
+		if person.carry<=0.0:person.target=Vector2.INF
+		ordered+=1
+	return ordered
+func reset_player_orders():
+	for person in roster[0]:
+		manual.erase(person.id)
 func gathering_point(_team:int,site:int,kind:int)->Vector2:
 	var dir=-1.0 if site in [3,4] else 1.0
 	var offset:Vector2=OFFSETS[kind]*Vector2(dir,1)
@@ -49,6 +69,10 @@ func act(p:Dictionary,dt:float):
 		if stock.owner!=p.team or stock.stock[p.kind]<=0.001:continue
 		var d=p.home.distance_squared_to(gathering_point(p.team,i,p.kind))
 		if d<nearest:nearest=d;best=i
+	var requested:int=p.get("requested_site",-1)
+	if requested>=0:
+		var source=match_state.site_state[requested]
+		if source.owner==p.team and source.stock[p.kind]>0.001:best=requested
 	if best<0:return
 	if p.node!=best:p.node=best;p.load=0.0
 	if not walk(p,gathering_point(p.team,best,p.kind),dt):return
