@@ -53,6 +53,17 @@ func run():
 	reset.site_state[1].owner=0;reset.site_state[2].owner=0
 	elapsed(reset,35);reset.site_state[1].owner=-1
 	elapsed(reset,1);check(reset.territory_hold[0]==0.0,"losing a camp resets the continuous hold")
+	var defend=Match.new();defend.ai_enabled=false
+	for i in 3:defend.spawn(1,"bow")
+	defend.order(1,Match.SITES[2])
+	defend.spawn(0,"spear")
+	var raider=defend.troops[-1]
+	raider.pos=Match.SITES[4]-Vector2(132,0)
+	defend.order(0,Match.SITES[4])
+	defend.enemy()
+	check(defend.enemy_home_defense and defend.sides[1].rally.distance_to(Match.SITES[4])<50.0,"AI recalls defenders against an approaching keep raid")
+	raider.pos=Match.SITES[1];defend.order(0,Match.SITES[1]);defend.enemy()
+	check(not defend.enemy_home_defense,"AI ends recall after threat moves away")
 	var p=load("res://prototype.tscn").instantiate();root.add_child(p)
 	await process_frame
 	check(p.scores!=null and p.match_state.sides.size()==2,"playable scene loads")

@@ -62,7 +62,7 @@ func _process(delta:float):
 	scores.text="FOOD %d    WOOD %d    IRON %d     |     AGE %d     |     HOME %d / ENEMY %d" % [a.bank[0],a.bank[1],a.bank[2],a.age,a.hp,enemy.hp]
 	var q=a.queue
 	detail.text="%s   |   %d selected   |   Queue: %s   |   Hold 2 camps: %d/120s (%d/120s rival)" % [match_state.faction(0).name,chosen.size(),"%s (%.0fs)"%[q[0].kind,q[0].left] if not q.is_empty() else "none",match_state.territory_hold[0],match_state.territory_hold[1]]
-	status.text=caption if match_state.winner<0 else (("VICTORY" if match_state.winner==0 else "DEFEAT")+"  /  "+("Frontier controlled" if match_state.victory_reason=="territory" else "Keep fell"))
+	status.text=("Enemy troops are returning to defend the keep." if match_state.enemy_home_defense else caption) if match_state.winner<0 else (("VICTORY" if match_state.winner==0 else "DEFEAT")+"  /  "+("Frontier controlled" if match_state.victory_reason=="territory" else "Keep fell"))
 	queue_redraw()
 func _unhandled_input(e:InputEvent):
 	if e is InputEventMouseMotion:

@@ -5,9 +5,19 @@ func _initialize():
 
 func capture():
 	var board=load("res://prototype.tscn").instantiate()
-	board.match_state.ai_enabled=false
+	var raid=OS.get_environment("VC_SCENARIO")=="raid"
+	board.match_state.ai_enabled=raid
 	root.add_child(board)
 	board.set_process(false)
+	if raid:
+		for i in range(800):
+			if i%60==0:
+				var m=board.match_state
+				if m.sides[0].queue.size()<2 and not m.enqueue(0,"bow"):m.enqueue(0,"spear")
+				m.set_workers(0,[2,3,0])
+				var n=m.troops.filter(func(u):return u.team==0).size()
+				m.order(0,Vector2(804,270) if n>=3 else Vector2(289,118))
+			board.match_state.step(0.05)
 	board._process(0.0)
 	board.queue_redraw()
 	await process_frame

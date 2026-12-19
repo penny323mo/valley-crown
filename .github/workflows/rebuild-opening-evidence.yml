@@ -1,4 +1,4 @@
-name: Verify and capture rebuilt skirmish
+name: Verify and capture rebuilt skirmish base defense
 on:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 0bea93bb645a4b480b43324d766da90073f99b67
+          ref: f4aae37ad6127d80ed28e5118ad851c5fbbae73e
           path: baseline
           sparse-checkout: rebuild
           persist-credentials: false
@@ -32,16 +32,17 @@ jobs:
           echo "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3  $engine" | sha256sum --strict --check
           "$engine" --headless --path rebuild --script tests/skirmish_contract.gd | tee "$out/checks.log"
           export LIBGL_ALWAYS_SOFTWARE=1
+          "$engine" --headless --path rebuild --script tests/skirmish_matrix.gd | tee "$out/matches.log"
           for variant in before after; do
             project=rebuild
             if [[ "$variant" == before ]]; then project=baseline/rebuild; fi
-            VC_CAPTURE="$out/$variant.png" timeout 45s xvfb-run -a "$engine" --path "$project" --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_opening.gd"
+            VC_SCENARIO=raid VC_CAPTURE="$out/$variant.png" timeout 45s xvfb-run -a "$engine" --path "$project" --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_opening.gd"
           done
           if cmp -s "$out/before.png" "$out/after.png"; then exit 1; fi
           sha256sum "$out/"*.png >"$out/SHA256SUMS"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rebuild-skirmish-matched-openings
+          name: rebuild-skirmish-matched-raid
           path: ${{ runner.temp }}/rebuild-output/
           retention-days: 30

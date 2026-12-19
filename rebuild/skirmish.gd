@@ -24,6 +24,7 @@ var territory_hold=[0.0,0.0]
 var serial=0
 var next_enemy_action=2.0
 var ai_enabled=true
+var enemy_home_defense=false
 func _init(player_faction:String="wardens"):
 	if not FACTIONS.has(player_faction): player_faction="wardens"
 	var rival="riders" if player_faction=="wardens" else "wardens"
@@ -100,10 +101,17 @@ func enemy():
 		set_workers(1,[3,1,1])
 		age_up(1)
 	var has_bows=foes.filter(func(u):return u.kind=="bow").size()>foes.filter(func(u):return u.kind=="spear").size()
+	var home=SITES[4]
+	var intruders=foes.filter(func(u):return u.pos.distance_to(home)<150.0 or (u.goal.distance_to(home)<58.0 and u.pos.distance_to(home)<220.0))
+	enemy_home_defense=not intruders.is_empty()
 	var kind="bow"
 	if foes.any(func(u):return u.kind=="horse"):kind="spear"
 	elif sides[1].faction=="riders" and (has_bows or (own.is_empty() and foes.is_empty()) or sides[1].age==2):kind="horse"
 	if own.size()+sides[1].queue.size()<2 or (site_state[3].owner==1 and (own.size()<5 or sides[1].age==2)): if not enqueue(1,kind) and kind!="bow": enqueue(1,"bow")
+	if enemy_home_defense:
+		if sides[1].queue.size()<2 and not enqueue(1,kind) and kind!="bow":enqueue(1,"bow")
+		order(1,home+Vector2(-32,0))
+		return
 	if own.size()>=2:
 		for i in [3,2,1]:
 			if expand(1,i):break
