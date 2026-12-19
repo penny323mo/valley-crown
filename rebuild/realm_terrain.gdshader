@@ -21,19 +21,28 @@ float n(vec2 p) {
 }
 void fragment(){
 	vec2 p=world_at.xz;
-	float broad=n(p*0.37)*0.60+n(p*0.87)*0.27+n(p*3.8)*0.13;
-	float grit=n(p*13.0)*0.22+n(p*4.9)*0.78;
-	vec3 green=mix(vec3(0.092,0.122,0.071),vec3(0.193,0.206,0.096),broad);
-	vec3 soil=mix(vec3(0.16,0.122,0.076),vec3(0.29,0.223,0.133),grit);
-	float damp=smoothstep(0.0,4.0,abs(p.x-0.6*sin(p.y*0.4)));
-	float wear=smoothstep(0.46,0.75,broad+0.07*grit-0.15*(1.0-damp));
-	ALBEDO=mix(green,soil,wear)*(0.82+0.34*grit);
+	// Broad land-use families first. High-frequency grain should never decide
+	// whether an open plot looks like a road or puddle at normal play zoom.
+	float meadow=n(p*vec2(0.34,0.49));
+	float grain=n(p*5.4+vec2(2.2,9.1));
+	float woodland=max(smoothstep(5.1,7.4,abs(p.y)),
+		smoothstep(11.8,15.0,abs(p.x)));
+	// A diffuse lowland influence rather than a duplicate of the precise
+	// river geometry. The existing water and road ribbons define their edges.
+	float valley=1.0-smoothstep(1.0,3.9,abs(p.x-0.12*p.y));
+	woodland*=1.0-0.54*valley;
+	vec3 leaf=mix(vec3(0.101,0.133,0.084),vec3(0.191,0.220,0.128),meadow);
+	vec3 mulch=mix(vec3(0.093,0.091,0.060),vec3(0.159,0.153,0.092),meadow);
+	vec3 riparian=mix(vec3(0.100,0.144,0.100),vec3(0.143,0.187,0.128),meadow);
+	vec3 ground=mix(mix(leaf,mulch,woodland),riparian,0.62*valley);
+	// Real texture detail remains on the ground, but does not paint random
+	// brown patches across the meadow. Let it speak most near the tree line.
+	float detail=grain-0.5;
 	if(has_forest_floor){
-		vec3 photograph=texture(forest_floor,p/3.4).rgb;
-		float leaf_density=smoothstep(0.38,0.72,n(p*0.51)+0.18*n(p*1.27));
-		float brightness=clamp(0.75+dot(photograph,vec3(0.2126,0.7152,0.0722))*1.7,0.78,1.28);
-		vec3 litter=ALBEDO*brightness*vec3(1.13,1.0,0.93);
-		ALBEDO=mix(ALBEDO,litter,0.34+0.62*leaf_density);
+		vec3 photograph=texture(forest_floor,p*vec2(0.36,0.36)).rgb;
+		float litter=dot(photograph,vec3(0.2126,0.7152,0.0722));
+		detail=mix(detail,(litter-0.17)*2.0,0.37+0.49*woodland);
 	}
+	ALBEDO=ground*(1.0+clamp(detail,-0.48,0.5)*(0.21+0.16*woodland));
 	ROUGHNESS=0.98;
 }

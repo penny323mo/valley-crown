@@ -64,6 +64,20 @@ func run():
 	check(defend.enemy_home_defense and defend.sides[1].rally.distance_to(Match.SITES[4])<50.0,"AI recalls defenders against an approaching keep raid")
 	raider.pos=Match.SITES[1];defend.order(0,Match.SITES[1]);defend.enemy()
 	check(not defend.enemy_home_defense,"AI ends recall after threat moves away")
+	raider.pos=Match.SITES[4]-Vector2(190,0)
+	defend.order(0,Match.SITES[4])
+	defend.enemy()
+	check(not defend.enemy_home_defense,"AI cannot recall defenders based on the enemy's future move order")
+	var scouting=Match.new("riders");scouting.ai_enabled=false
+	scouting.spawn(0,"horse")
+	var hidden_horse=scouting.troops[0]
+	hidden_horse.pos=Vector2(310,189)
+	scouting.enemy()
+	check(scouting.sides[1].queue.size()==1 and scouting.sides[1].queue[0].kind=="bow","AI does not pre-counter a hidden cavalry unit")
+	scouting.sides[1].queue.clear()
+	scouting.spawn(1,"spear");scouting.troops[-1].pos=Vector2(380,189)
+	scouting.enemy()
+	check(scouting.sides[1].queue.size()==1 and scouting.sides[1].queue[0].kind=="spear","a scouting contact lets the AI react with a counter-unit")
 	var split=Match.new("riders");split.ai_enabled=false
 	split.spawn(0,"horse");split.spawn(0,"bow");split.spawn(1,"spear")
 	var detachment=split.troops[0];var rear=split.troops[1];var threat=split.troops[2]

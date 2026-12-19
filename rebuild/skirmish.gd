@@ -122,15 +122,27 @@ func gather(team:int,dt:float):
 			site.stock[resource]-=n
 			remaining-=n
 			if remaining<=0.0:break
+# Tactical scouting uses the same home, outpost and military radii as the
+# player. Enemy AI does not receive the player's move orders or hidden roster.
+func enemy_spots(point:Vector2, scouts:Array)->bool:
+	for i in SITES.size():
+		if site_state[i].owner!=1:continue
+		var radius=224.0 if i==4 else 119.0
+		if point.distance_squared_to(SITES[i])<=radius*radius:return true
+	for unit in scouts:
+		var radius=139.0 if unit.kind=="horse" else 112.0
+		if point.distance_squared_to(unit.pos)<=radius*radius:return true
+	return false
+
 func enemy():
 	var own=troops.filter(func(u):return u.team==1 and u.hp>0)
-	var foes=troops.filter(func(u):return u.team==0 and u.hp>0)
+	var foes=troops.filter(func(u):return u.team==0 and u.hp>0 and enemy_spots(u.pos,own))
 	if now>22 and sides[1].age==1 and site_state[3].owner==1:
 		set_workers(1,[3,1,1])
 		age_up(1)
 	var has_bows=foes.filter(func(u):return u.kind=="bow").size()>foes.filter(func(u):return u.kind=="spear").size()
 	var home=SITES[4]
-	var intruders=foes.filter(func(u):return u.pos.distance_to(home)<150.0 or (u.goal.distance_to(home)<58.0 and u.pos.distance_to(home)<220.0))
+	var intruders=foes.filter(func(u):return u.pos.distance_squared_to(home)<22500.0)
 	enemy_home_defense=not intruders.is_empty()
 	var kind="bow"
 	if foes.any(func(u):return u.kind=="horse"):kind="spear"

@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: cd4c1974bcc49c0f680acb6e6c099018bf08d1dc
+          ref: aa060203c3cd99ca9b08f25fdf1e867eeaf389e3
           path: baseline
           sparse-checkout: |
             rebuild
