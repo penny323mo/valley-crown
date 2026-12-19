@@ -35,18 +35,29 @@ func run():
 	var realm=load("res://realm.tscn").instantiate()
 	root.add_child(realm)
 	var compound=realm.buildings.get_node_or_null("WestWatchCompound")
-	var lane=realm.buildings.get_node_or_null("WestCommerceLane")
-	if compound==null or lane==null or compound.position!=realm.field(realm.Match.SITES[0]) or lane not in realm.site_props[0]:
-		printerr("The authored watch compound lost its position or owned lane")
+	var commons=realm.buildings.get_node_or_null("WestCommons") as MeshInstance3D
+	if compound==null or commons==null or compound.position!=realm.field(realm.Match.SITES[0]) or commons not in realm.site_props[0]:
+		printerr("The authored watch compound lost its position or owned commons")
 		quit(1)
 		return
 	var back_wall=compound.get_node_or_null("RearBoundaryWall") as MeshInstance3D
 	if back_wall==null or (back_wall.transform*back_wall.mesh.get_aabb()).end.z>0.05:
-		printerr("Watch compound masonry intrudes into the front village lane")
+		printerr("Watch compound masonry intrudes into the front village approach")
 		quit(1)
 		return
-	if lane in realm.site_props[4]:
-		printerr("The west lane must not be disclosed by visibility at the east site")
+	if commons in realm.site_props[4]:
+		printerr("The west commons must not be disclosed by visibility at the east site")
+		quit(1)
+		return
+	if commons.position!=compound.position or commons.mesh==null or commons.mesh.get_surface_count()!=1:
+		printerr("West commons must be anchored to the keep and use one ground surface")
+		quit(1)
+		return
+	var commons_bounds=commons.transform*commons.mesh.get_aabb()
+	var east_approach=Vector2(-7,1)
+	var footprint=Rect2(Vector2(commons_bounds.position.x,commons_bounds.position.z),Vector2(commons_bounds.size.x,commons_bounds.size.z))
+	if not is_equal_approx(commons_bounds.position.y,0.019) or commons_bounds.size.y>0.0001 or not footprint.has_point(east_approach):
+		printerr("Commons support mesh must reach the east road approach at grade")
 		quit(1)
 		return
 	var workshop=realm.buildings.get_node_or_null("WestLoadingWorkshop")
@@ -55,5 +66,5 @@ func run():
 		printerr("Workshop must remain grounded at the original west stockyard anchor, retain fog ownership and block its existing footprint")
 		quit(1)
 		return
-	print("Grounding role checks passed: 4, checked roof surfaces: ",roof_count,", compound and lane same fog group")
+	print("Grounding role checks passed: 4, checked roof surfaces: ",roof_count,", compound and commons same fog group; flat road approach")
 	quit(0)
