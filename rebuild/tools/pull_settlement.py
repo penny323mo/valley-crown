@@ -1,6 +1,7 @@
 """Download licensed building meshes, pinned by provider source SHA-256."""
-import hashlib,os,subprocess,sys
+import hashlib,os,subprocess,sys,time
 from pathlib import Path
+from urllib.error import HTTPError,URLError
 from urllib.request import Request,urlopen
 BASE=Path(__file__).resolve().parent
 DEST=Path(sys.argv[1]) if len(sys.argv)>1 else BASE/"assets"
@@ -13,14 +14,27 @@ SOURCE={
 "vinish-tithe-barn.glb":("https://vinish-models.pages.dev/medieval-village/tithe-barn.glb","9ca9d9bcae9351937a7b13a0ea2ed5a0255fdd22712eb1e0a24b1b396f624fcf"),
 }
 RUNTIME={"mint-house-512.glb":"cottage.glb","vinish-stable.glb":"stable.glb","vinish-tithe-barn.glb":"barracks.glb","vinish-granary.glb":"storehouse.glb","vinish-thatched-cottage.glb":"rider-cottage.glb"}
+def get_asset(url):
+ req=Request(url,headers={"User-Agent":"Valley-Crown-Asset-Prep/1.0"})
+ for attempt in range(3):
+  try:
+   with urlopen(req,timeout=25) as res:return res.read(MAX)
+  except HTTPError as err:
+   if err.code not in (502,503,504) or attempt==2:raise
+  except URLError as err:
+   if not isinstance(err.reason,(TimeoutError,ConnectionResetError)) or attempt==2:raise
+  except (TimeoutError,ConnectionResetError):
+   if attempt==2:raise
+  print(f"Transient asset download failure; retry {attempt+1}/2",file=sys.stderr,flush=True)
+  time.sleep(2*(attempt+1))
+
 DEST.mkdir(exist_ok=True,parents=True)
 cache=Path(os.environ["VC_BUILDING_CACHE"]) if "VC_BUILDING_CACHE" in os.environ else None
 for name,(url,digest) in SOURCE.items():
  if cache:
   raw=(cache/name).read_bytes()
  else:
-  req=Request(url,headers={"User-Agent":"Valley-Crown-Asset-Prep/1.0"})
-  with urlopen(req,timeout=25) as res:raw=res.read(MAX)
+  raw=get_asset(url)
  if hashlib.sha256(raw).hexdigest()!=digest:raise ValueError("Unexpected bytes for "+name)
  path=DEST/name
  path.write_bytes(raw)
