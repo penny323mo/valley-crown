@@ -3,9 +3,9 @@ import hashlib
 import json
 import re
 from pathlib import Path
-BUILD = 'vc-561fdd2865e3'
-GAME_TREE = '43d40cabba4e5e583c391d99e2b144c075761c97'
-INVENTORY_SHA = '10f0332da24a848bba87976f08a5505062cc2af036734145631dae5bd6910e07'
+BUILD = 'vc-24463f16a20a'
+GAME_TREE = '710eb94c6d0fb91f30bc665be9c46b9eeba2b87b'
+INVENTORY_SHA = '6d599bf71b46f912a095c8922ec914f6251efdcc95b6c9009be35d1da6e6f0e0'
 COUNTS = {'advanced_building_visuals':175, 'advanced_building_observation':52,
           'construction_visual':203, 'building_damage_component':106,
           'building_damage_projection':17, 'map80_sparse_memory':10}

@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: building-runtime-vc-9aa2d42ec585-717f7643
+  group: building-runtime-vc-24463f16a20a
   cancel-in-progress: false
 jobs:
   validate:
@@ -19,7 +19,7 @@ jobs:
       PYTHONDONTWRITEBYTECODE: '1'
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
-      BUILDING_RUNTIME_SOURCE_COMMIT: d9b1262988257d235571f546fecea3207840b871
+      BUILDING_RUNTIME_SOURCE_COMMIT: a5428639d1d6d4f80d2954db45bc403e93d5e1f8
       BUILDING_RUNTIME_EXECUTION_APPROVED: 'true'
     steps:
       - name: Reject pending or unapproved pins
@@ -41,7 +41,7 @@ jobs:
       - name: Shell-only support identity check before importing Python
         run: |
           set -euo pipefail
-          echo '86c08c3d0e72ce2ea384095fe7ed64a1fd045d2c3c91dc3229e9ae212e0d1323  ci/SUPPORT_SHA256SUMS' | sha256sum --strict --check
+          echo '5b0f17ec6b1ebb7aa74ce75af4d19266c1b80ca20f759ab804bc5eb85b40200f  ci/SUPPORT_SHA256SUMS' | sha256sum --strict --check
           sha256sum --strict --check ci/SUPPORT_SHA256SUMS
           test ! -e "$RTS_WORK"
           mkdir -m 700 "$RTS_WORK"

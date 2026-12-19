@@ -13,9 +13,9 @@ import time
 import owned_process as p
 
 ENGINE_SHA = 'f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3'
-SOURCE = 'd9b1262988257d235571f546fecea3207840b871'
-GAME_TREE = '43d40cabba4e5e583c391d99e2b144c075761c97'
-BUILD = 'vc-561fdd2865e3'
+SOURCE = 'a5428639d1d6d4f80d2954db45bc403e93d5e1f8'
+GAME_TREE = '710eb94c6d0fb91f30bc665be9c46b9eeba2b87b'
+BUILD = 'vc-24463f16a20a'
 TEMPLATE_SHA = '1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9'
 MONITOR_SHA = 'f0daa328970f63704c8419f332d42a5abefbc6d03fbd256127697a40c349a6bd'
 ALLOWED_OUTPUTS = {'index.html', 'index.js', 'index.wasm', 'index.pck', 'index.png',

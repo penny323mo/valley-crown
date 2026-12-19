@@ -378,7 +378,7 @@ class ConsolidatedTests(unittest.TestCase):
                 original_delta=b'            except (FileNotFoundError, KeyError, ProcessLookupError):\n                child.wait(timeout=0.05)\n'
                 self.assertEqual(data.count(reviewed_delta),1)
                 data=data.replace(reviewed_delta,original_delta)
-                for current,baseline in [('d9b1262988257d235571f546fecea3207840b871','677096aaaa5131089971c2ec85b598ad20bd91da'),('43d40cabba4e5e583c391d99e2b144c075761c97','dec0eabb654f36c837e68db547d4282bea0754fb'),('vc-561fdd2865e3','vc-cf764648c52f')]:
+                for current,baseline in [('a5428639d1d6d4f80d2954db45bc403e93d5e1f8','677096aaaa5131089971c2ec85b598ad20bd91da'),('710eb94c6d0fb91f30bc665be9c46b9eeba2b87b','dec0eabb654f36c837e68db547d4282bea0754fb'),('vc-24463f16a20a','vc-cf764648c52f')]:
                     self.assertEqual(data.count(current.encode()),1)
                     data=data.replace(current.encode(),baseline.encode())
             self.assertEqual(hashlib.sha256(data).hexdigest(),sha)
