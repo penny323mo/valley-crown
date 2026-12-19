@@ -174,7 +174,7 @@ func production_building(kind:String,p:Vector3,parent:Node3D,team:int):
 
 func keep(at:Vector3,team:int):
 	var n=Node3D.new();n.position=at;buildings.add_child(n)
-	if team==0:village.trim_fort(n)
+	if team==0 and village.watch_compound(self,n):return
 	if fort_pieces.has("wall_thin_gate_01") and fort_pieces.has("tower_round"):
 		fort_piece(n,"wall_thin_gate_01",Vector3(-1.12,0,0.84),PI/2,Vector3(0.26,0.19,0.30))
 		for x in [-1.28,1.28]:

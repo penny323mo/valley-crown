@@ -32,5 +32,17 @@ func run():
 		printerr("No material overrides on the authored roofs")
 		quit(1)
 		return
-	print("Grounding role checks passed: 4, checked roof surfaces: ",roof_count)
+	var realm=load("res://realm.tscn").instantiate()
+	root.add_child(realm)
+	var compound=realm.buildings.get_node_or_null("WestWatchCompound")
+	var lane=realm.buildings.get_node_or_null("WestCommerceLane")
+	if compound==null or lane==null or compound.position!=realm.field(realm.Match.SITES[0]) or lane not in realm.site_props[0]:
+		printerr("The authored watch compound lost its position or owned lane")
+		quit(1)
+		return
+	if lane in realm.site_props[4]:
+		printerr("The west lane must not be disclosed by visibility at the east site")
+		quit(1)
+		return
+	print("Grounding role checks passed: 4, checked roof surfaces: ",roof_count,", compound and lane same fog group")
 	quit(0)
