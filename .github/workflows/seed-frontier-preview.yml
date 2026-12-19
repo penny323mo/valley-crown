@@ -1,0 +1,63 @@
+name: Seed a reviewed Frontier preview archive
+
+# No pin is shipped with this workflow. A separate, pin-only main commit arms one seed.
+on:
+  push:
+    branches: [main]
+    paths: [rebuild/preview_seed/approved.json]
+
+permissions: {}
+concurrency:
+  group: frontier-preview-archive-seed
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      archive_sha256: ${{ steps.verify.outputs.archive_sha256 }}
+      pin_sha256: ${{ steps.verify.outputs.pin_sha256 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          sparse-checkout: rebuild/preview_seed
+          persist-credentials: false
+      - name: Verify source run, attest exact raw bundle, and curate
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 rebuild/preview_seed/seed.py prepare "${RUNNER_TEMP}/frontier-seed"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: reviewed-frontier-seed-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/frontier-seed/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+  seed:
+    needs: verify
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          sparse-checkout: rebuild/preview_seed
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: reviewed-frontier-seed-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/frontier-seed
+      - name: Seed or read back only the exact immutable public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_ARCHIVE_SHA256: ${{ needs.verify.outputs.archive_sha256 }}
+          VERIFIED_PIN_SHA256: ${{ needs.verify.outputs.pin_sha256 }}
+        run: python3 rebuild/preview_seed/seed.py publish "${RUNNER_TEMP}/frontier-seed"
