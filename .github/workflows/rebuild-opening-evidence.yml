@@ -145,6 +145,10 @@ jobs:
             VC_WATCH_OUT="$out/stock-watch" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_watch_poses.gd
             VC_WATCH_OUT="$out/hero-watch" timeout 75s xvfb-run -a "$engine" --path "$study" --resolution 960x540 --audio-driver Dummy --script tests/capture_watch_poses.gd
           fi
+          mkdir -p "$out/grip"
+          VC_GUARD_OUT="$out/grip" timeout 90s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --resolution 844x390 --audio-driver Dummy --path rebuild --script tests/capture_guard_contact.gd
+          python3 -c 'import glob,json,sys; p=sys.argv[1]; d=json.load(open(p+"/grip-sequence.json")); assert d["frames_written"] and len(d["samples"])==6 and len(glob.glob(p+"/normal-*.png"))==len(glob.glob(p+"/detail-rear-*.png"))==6' "$out/grip"
+          echo 'Grip frames show staged idle/walk/attack captures, with separate gameplay and off-limit rear detail cameras; not gameplay footage.' >>"$out/PROVENANCE.txt"
           sha256sum "$out/"*/*.png >"$out/SHA256SUMS"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

@@ -5,6 +5,8 @@ extends RefCounted
 static var stripped:Dictionary={}
 static var gear:Dictionary={}
 static var surface:StandardMaterial3D
+const GRIP_CENTER=Vector3(0.077,-0.039,0.017)
+const GRIP_SIZE=Vector3(0.151,0.029,0.035)
 
 static func coat_triangle(st:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,tint:Color):
 	for p in [a,b,c]:
@@ -60,9 +62,11 @@ static func heater_shape(tint:Color)->ArrayMesh:
 	# Narrow ash cross-braces on the reverse terminate at the physical handle.
 	part(st,Vector3(0,0.197,0.081),Vector3(0.392,0.042,0.044),grain.lightened(0.16))
 	part(st,Vector3(0,-0.155,0.082),Vector3(0.267,0.038,0.042),grain)
-	part(st,Vector3(0,0,0.0),Vector3(0.134,0.029,0.032),Color("#493324"))
-	for x in [-0.083,0.083]:
-		part(st,Vector3(x,0,0.049),Vector3(0.029,0.073,0.117),Color("#635445"))
+	# Align the handle with the flesh between wrist and fingers. The inherited
+	# prop bone begins at the wrist (x=0), not at the centre of the palm.
+	part(st,GRIP_CENTER,GRIP_SIZE,Color("#493324"))
+	for x in [-0.010,0.164]:
+		part(st,Vector3(x,GRIP_CENTER.y,0.071),Vector3(0.035,0.058,0.116),Color("#635445"))
 	# Broad pale bent iron strap reads as a structured shield face at phone scale.
 	var pattern=[[Vector3(-0.075,0.326,0.123),Vector3(0.075,0.326,0.123),Vector3(0.074,0.035,0.171),Vector3(-0.074,0.035,0.171)],
 		[Vector3(-0.074,0.035,0.171),Vector3(0.074,0.035,0.171),Vector3(0.044,-0.278,0.126),Vector3(-0.044,-0.278,0.126)]]
