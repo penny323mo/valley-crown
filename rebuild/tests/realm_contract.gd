@@ -26,6 +26,23 @@ func run():
 	check(s.m.sides[0].workers==[5,1,0],"reassign remaining six workers")
 	s.train("horse")
 	check(s.m.sides[0].queue.size()==1,"HUD training executes a real paid order")
+	var bank=s.m.bank(0)
+	s.labor.tick(0.05)
+	check(s.labor.units.size()==11 and s.m.bank(0)==bank,"villagers appear for both sides without giving instant resources")
+	var carried=false
+	for i in 280:
+		s.labor.tick(0.05)
+		carried=carried or s.labor.units.any(func(w):return w.carry>0)
+	check(carried and s.labor.delivered[0]>0,"villagers carry bundles and deposit at the settlement instead of passive credit")
+	var river=s.route_grid.route(Vector2(300,180),Vector2(690,175))
+	check(river.size()>4 and Array(river).any(func(q):return q.y>=354.0 and q.y<=383.0 and q.x>480.0 and q.x<540.0),"route crosses the actual bridge rather than cutting through river")
+	var clear=true
+	for i in range(1,river.size()):
+		for j in range(1,8):
+			clear=clear and not s.route_grid.is_water(river[i-1].lerp(river[i],float(j)/8.0))
+	check(clear,"routed segments stay out of water")
+	if OS.get_environment("VC_REQUIRE_FORT")=="1":
+		check(s.fort_pieces.size()==5,"five imported verified fort pieces used")
 	s.draw_units()
 	check(s.unit_views.size()==2,"visible 3D army agrees with simulation")
 	s.show_briefing()

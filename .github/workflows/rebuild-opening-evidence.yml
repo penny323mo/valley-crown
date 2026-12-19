@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 06846d6dcefac5574bb41ebc866ac7eb8b610cc5
+          ref: 310a2def7402cb4d303c91539ad221655b0bb0ca
           path: baseline
           sparse-checkout: rebuild
           persist-credentials: false
@@ -25,7 +25,7 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/rebuild-output"; mkdir -p "$out"
           sudo apt-get update -qq
-          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri python3-pil
           curl -fsSL --max-time 180 https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip -o "$RUNNER_TEMP/engine.zip"
           unzip -q "$RUNNER_TEMP/engine.zip" -d "$RUNNER_TEMP"
           engine="$RUNNER_TEMP/Godot_v4.6.3-stable_linux.x86_64"
@@ -33,14 +33,16 @@ jobs:
           "$engine" --headless --path rebuild --script tests/skirmish_contract.gd | tee "$out/checks.log"
           export LIBGL_ALWAYS_SOFTWARE=1
           "$engine" --headless --path rebuild --script tests/skirmish_matrix.gd | tee "$out/matches.log"
-          "$engine" --headless --path rebuild --script tests/realm_contract.gd | tee "$out/realm-checks.log"
+          /usr/bin/python3 rebuild/tools/pull_fort.py
+          timeout 180s "$engine" --headless --path rebuild --editor --import --quit >"$out/import.log" 2>&1
+          VC_REQUIRE_FORT=1 "$engine" --headless --path rebuild --script tests/realm_contract.gd | tee "$out/realm-checks.log"
           mkdir -p "$out/before" "$out/after"
-          VC_REALM_OUT="$out/before" timeout 75s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_realm.gd
+          VC_REALM_OUT="$out/before" timeout 75s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_realm.gd"
           VC_REALM_OUT="$out/after" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_realm.gd
           sha256sum "$out/"*/*.png >"$out/SHA256SUMS"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rebuild-3d-material-comparison
+          name: rebuild-frontier-logistics
           path: ${{ runner.temp }}/rebuild-output/
           retention-days: 30

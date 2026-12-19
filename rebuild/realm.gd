@@ -1,11 +1,19 @@
 extends Node3D
 const Match=preload("res://skirmish.gd")
+const Grid=preload("res://frontier_grid.gd")
+const Labor=preload("res://frontier_labor.gd")
+const FORT_FILE="res://art/fort/fort.gltf"
 const TERRAIN=preload("res://realm_terrain.gdshader")
 const PALETTE=[Color("#507c84"),Color("#963f33")]
 const IVORY=Color("#ded3b6")
 const MUTED=Color("#a49f8a")
 const GOLD=Color("#c8a66d")
 var m=Match.new()
+var route_grid=Grid.new()
+var labor:RefCounted
+var labor_views:Array[Node3D]=[]
+var fort_pieces:Dictionary={}
+var route_line:MeshInstance3D
 var rng=RandomNumberGenerator.new()
 var camera:Camera3D
 var canvas:CanvasLayer
@@ -41,10 +49,26 @@ var extra_workers=0
 
 func _ready():
 	rng.seed=883
+	load_fort_parts()
 	light_world()
 	landscape()
 	make_hud()
 	refresh_hud()
+
+func load_fort_parts():
+	if not ResourceLoader.exists(FORT_FILE):return
+	var packed=load(FORT_FILE) as PackedScene
+	if packed==null:return
+	var obj=packed.instantiate()
+	for node in obj.get_children():
+		if node is MeshInstance3D:
+			fort_pieces[String(node.name)]={"mesh":node.mesh,"basis":node.transform.basis}
+	obj.free()
+func fort_piece(parent:Node3D,key:String,p:Vector3,angle:float,scale_vec:Vector3):
+	var n=MeshInstance3D.new()
+	n.mesh=fort_pieces[key].mesh
+	n.transform=Transform3D(Basis(Vector3.UP,angle)*Basis.from_scale(scale_vec)*fort_pieces[key].basis,p)
+	parent.add_child(n)
 
 func light_world():
 	var env=Environment.new()
@@ -101,6 +125,17 @@ func cottage(p:Vector3,parent:Node3D,tiled:bool=false,register:bool=true):
 
 func keep(at:Vector3,team:int):
 	var n=Node3D.new();n.position=at;buildings.add_child(n)
+	if fort_pieces.has("wall_thin_gate_01") and fort_pieces.has("tower_round"):
+		fort_piece(n,"wall_thin_gate_01",Vector3(-1.12,0,0.84),PI/2,Vector3(0.26,0.19,0.30))
+		for x in [-1.28,1.28]:
+			fort_piece(n,"tower_round",Vector3(x,0,0.38),0.3*team,Vector3(0.095,0.17,0.095))
+		fort_piece(n,"wall_thin_straight_01",Vector3(-1.03,0,-1.1),PI/2,Vector3(0.21,0.13,0.14))
+		if team==0:fort_piece(n,"wall_stairs_straight_01",Vector3(-0.33,0,-1.17),0,Vector3(0.14,0.13,0.093))
+		else:fort_piece(n,"wall_thick_straight_01",Vector3(1.17,0,-0.96),0,Vector3(0.18,0.15,0.102))
+		var pole=PALETTE[team].to_html(false)
+		pillar(n,Vector3(0.82,2.28,0.45),0.031,1.00,"#56472d")
+		block(n,Vector3(1.07,2.60,0.45),Vector3(0.49,0.35,0.03),pole)
+		return
 	block(n,Vector3(0,0.12,0),Vector3(2.86,0.24,2.14),"#776b58")
 	block(n,Vector3(0,0.9,0),Vector3(2.31,1.67,1.65),"#aaa08a")
 	for y in [0.28,0.58,0.88,1.18,1.48]:
@@ -131,6 +166,7 @@ func tree(p:Vector3):
 func landscape():
 	buildings=Node3D.new();add_child(buildings)
 	world_units=Node3D.new();add_child(world_units)
+	route_line=MeshInstance3D.new();route_line.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(route_line)
 	var soil=ShaderMaterial.new();soil.shader=TERRAIN
 	var ground=block(self,Vector3(0,-0.25,0),Vector3(33,0.50,22),"#676a4c")
 	ground.material_override=soil
@@ -240,7 +276,11 @@ func make_hud():
 func show_briefing():
 	deployed=false;start_menu.show()
 func begin(key:String):
-	m=Match.new(key);m.spawn(0,"spear");m.spawn(0,"bow")
+	m=Match.new(key);m.route_grid=route_grid;m.external_labor=true;labor=Labor.new(m,route_grid)
+	for worker in labor_views:worker.queue_free()
+	labor_views.clear()
+	route_line.mesh=null
+	m.spawn(0,"spear");m.spawn(0,"bow")
 	for n in building_tags:n.queue_free()
 	building_tags.clear();building_jobs.clear();cottages.clear();selected.clear();extra_workers=0;selected_site=-1;placement=false
 	for n in unit_views.values():n.queue_free()
@@ -289,7 +329,8 @@ func refresh_hud():
 	var s=m.sides[0]
 	treasury.text="FOOD %d     TIMBER %d     IRON %d      /     AGE %d" % [s.bank[0],s.bank[1],s.bank[2],s.age]
 	var faction=m.faction(0).name
-	focus.text="%s  /  %d selected  /  %d laborers" % [faction,selected.size(),5+extra_workers]
+	var total=0.0 if labor==null else labor.delivered[0]
+	focus.text="%s  /  %d selected  /  %d laborers  /  %d delivered" % [faction,selected.size(),5+extra_workers,total]
 	objective.text="HOLD THE FORD   %d / 120s          RIVAL KEEP   %d HP" % [m.territory_hold[0],maxf(m.sides[1].hp,0)]
 	var q=s.queue
 	feedback.text=(hint if q.is_empty() else "%s  •  %s in %.0fs" % [hint,q[0].kind,q[0].left]).left(103)
@@ -329,12 +370,39 @@ func draw_units():
 	for id in unit_views.keys():
 		if id not in live:unit_views[id].queue_free();unit_views.erase(id)
 
+func labor_model()->Node3D:
+	var n=Node3D.new();world_units.add_child(n)
+	pillar(n,Vector3(0,0.43,0),0.112,0.42,"#9a8161",0.68)
+	pillar(n,Vector3(0,0.67,0),0.072,0.14,"#ba9165",0.87)
+	for x in [-0.055,0.055]:block(n,Vector3(x,0.17,0),Vector3(0.068,0.27,0.07),"#584839")
+	var sack=pillar(n,Vector3(0,0.47,0.125),0.12,0.24,"#d4ab62",0.76)
+	sack.name="Cargo";return n
+func draw_labor():
+	if labor==null:return
+	while labor_views.size()<labor.units.size():labor_views.append(labor_model())
+	for i in labor_views.size():
+		var n=labor_views[i];n.visible=i<labor.units.size()
+		if not n.visible:continue
+		var p:Dictionary=labor.units[i]
+		n.position=field(p.pos);n.get_node("Cargo").visible=p.carry>0.0
+		if not p.route.is_empty():
+			var v:Vector2=p.route[0]-p.pos
+			if v.length()>1.5:n.rotation.y=atan2(-v.x,-v.y)
+func update_route(point:Vector2):
+	var starts=m.troops.filter(func(u):return u.team==0 and (selected.is_empty() or u.id in selected))
+	if starts.is_empty():return
+	var here:Vector3=field(starts[0].pos)+Vector3.UP*0.12
+	var mesh_line=ImmediateMesh.new()
+	var tint=StandardMaterial3D.new();tint.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;tint.albedo_color=GOLD
+	mesh_line.surface_begin(Mesh.PRIMITIVE_LINE_STRIP,tint);mesh_line.surface_add_vertex(here)
+	for xy in route_grid.route(starts[0].pos,point):mesh_line.surface_add_vertex(field(xy)+Vector3.UP*0.12)
+	mesh_line.surface_end();route_line.mesh=mesh_line
 func _process(dt:float):
 	if deployed:
 		acc=minf(acc+dt,0.25)
 		while acc>=0.05:
-			m.step(0.05);economy_tick(0.05);acc-=0.05
-		draw_units()
+			m.step(0.05);labor.tick(0.05);economy_tick(0.05);acc-=0.05
+		draw_units();draw_labor()
 	refresh_hud()
 func position_from_pixel(p:Vector2)->Variant:
 	return Plane(Vector3.UP,0).intersects_ray(camera.project_ray_origin(p),camera.project_ray_normal(p))
@@ -362,5 +430,6 @@ func _unhandled_input(e:InputEvent):
 	selected_site=-1
 	for i in range(1,4):
 		if Match.SITES[i].distance_to(point)<48:selected_site=i
+	update_route(point)
 	m.order(0,point,selected)
 	hint="Moving to the selected ground." if selected_site<0 else "Frontier marker selected."

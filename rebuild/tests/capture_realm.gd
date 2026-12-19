@@ -14,9 +14,14 @@ func capture():
 	scene.m.ai_enabled=false
 	scene.place(Vector3(-5,0,4))
 	scene.economy_tick(14.0)
-	scene.m.order(0,Vector2(280,205))
-	for i in range(100):scene.m.step(0.05)
+	var cross=Vector2(690,200)
 	scene.selected=[scene.m.troops[0].id]
+	if scene.has_method("update_route"):scene.update_route(cross)
+	scene.m.order(0,cross,scene.selected)
+	for i in range(180):
+		scene.m.step(0.05)
+		if "labor" in scene:scene.labor.tick(0.05)
+	if scene.has_method("draw_labor"):scene.draw_labor()
 	scene.draw_units()
 	scene.refresh_hud()
 	if not await save("03-realm-play.png"):quit(1);return

@@ -25,6 +25,8 @@ var serial=0
 var next_enemy_action=2.0
 var ai_enabled=true
 var enemy_home_defense=false
+var route_grid
+var external_labor=false
 func _init(player_faction:String="wardens"):
 	if not FACTIONS.has(player_faction): player_faction="wardens"
 	var rival="riders" if player_faction=="wardens" else "wardens"
@@ -84,7 +86,7 @@ func damage(attacker:String,defender:String)->float:
 func spawn(team:int,kind:String):
 	serial+=1
 	var home=SITES[team*4]+Vector2((1 if team==0 else -1)*24,(serial%5-2)*11)
-	troops.append({"id":serial,"team":team,"kind":kind,"pos":home,"goal":sides[team].rally,"hp":float(TYPES[kind].hp),"wait":0.0,"disengage":false})
+	troops.append({"id":serial,"team":team,"kind":kind,"pos":home,"goal":sides[team].rally,"hp":float(TYPES[kind].hp),"wait":0.0,"disengage":false,"route_goal":Vector2.INF,"route":PackedVector2Array()})
 func gather(team:int,dt:float):
 	for resource in 3:
 		var remaining=sides[team].workers[resource]*dt
@@ -130,7 +132,7 @@ func step(dt:float):
 		next_enemy_action=now+3.0
 		enemy()
 	for team in 2:
-		gather(team,dt)
+		if not external_labor:gather(team,dt)
 		var q=sides[team].queue
 		if not q.is_empty():
 			q[0].left-=dt
@@ -142,7 +144,7 @@ func step(dt:float):
 		var spec=TYPES[u.kind]
 		u.wait=maxf(0,u.wait-dt)
 		if u.disengage:
-			u.pos=u.pos.move_toward(u.goal,spec.speed*dt)
+			walk_combatant(u,spec.speed*dt)
 			if u.pos.distance_to(u.goal)<0.01:u.disengage=false
 			continue
 		var closest={}
@@ -172,7 +174,7 @@ func step(dt:float):
 				u.wait=1.0
 				if site.hp<=0.0:site.owner=-1
 			break
-		u.pos=u.pos.move_toward(u.goal,spec.speed*dt)
+		walk_combatant(u,spec.speed*dt)
 	troops=troops.filter(func(u):return u.hp>0)
 	for team in 2:
 		if sides[team].hp<=0.0:
@@ -185,3 +187,14 @@ func step(dt:float):
 			winner=team
 			victory_reason="territory"
 			return
+
+func walk_combatant(unit:Dictionary,distance:float):
+	if route_grid==null:
+		unit.pos=unit.pos.move_toward(unit.goal,distance)
+		return
+	if unit.route_goal!=unit.goal:
+		unit.route_goal=unit.goal
+		unit.route=route_grid.route(unit.pos,unit.goal)
+	if unit.route.is_empty():return
+	unit.pos=unit.pos.move_toward(unit.route[0],distance)
+	if unit.pos.distance_to(unit.route[0])<0.011:unit.route.remove_at(0)
