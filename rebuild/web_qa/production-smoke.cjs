@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
-const { readFileSync, writeFileSync } = require('node:fs');
+const { readdirSync, readFileSync, writeFileSync } = require('node:fs');
 const { join } = require('node:path');
 const path = process.argv[2];
 const host = 'http://127.0.0.1:8080/production-exact/';
@@ -75,7 +75,7 @@ assert a.size == b.size == (844,390)
 def delta(box):
  return sum(max(abs(x-y) for x,y in zip(p,q))>14 for p,q in zip(a.crop(box).getdata(),b.crop(box).getdata()))/((box[2]-box[0])*(box[3]-box[1]))
 import json
-print(json.dumps([delta((285,100,550,250)),delta((530,322,830,376))]))`;
+print(json.dumps([delta((285,100,550,250)),delta((24,330,195,379))]))`;
     let changes;
     for (let i=0;i<24;i++) {
       await page.waitForTimeout(300);
@@ -91,7 +91,22 @@ print(json.dumps([delta((285,100,550,250)),delta((530,322,830,376))]))`;
     assert.deepEqual(await page.evaluate(()=>window.__qaStorageOpens),[],'preview reload opened IndexedDB');
     await page.goto(seed);
     assert.deepEqual(await page.evaluate(canary,{marker,write:false}),[2,7,31]);
-    const result={phase:'production-preview-boot-and-touch',viewport:[844,390],observer:false,legacySaveCanary:'unchanged; no database opened',servedSha256:fileDigests,regionsChanged:changes};
+    const sourceCommit=process.env.GITHUB_SHA;
+    assert(/^[0-9a-f]{40}$/.test(sourceCommit||''),'missing exact Git source commit');
+    const productionFiles={};
+    const inventory=(dir,rel='')=>{
+      for (const entry of readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){
+        const name=rel+entry.name;
+        if(entry.isDirectory()) inventory(join(dir,entry.name),name+'/');
+        else{
+          assert(entry.isFile(),'nonregular production export member '+name);
+          const file=readFileSync(join(dir,entry.name));
+          productionFiles[name]={bytes:file.length,sha256:sha(file)};
+        }
+      }
+    };
+    inventory(path);
+    const result={phase:'production-preview-boot-and-touch',sourceCommit,viewport:[844,390],observer:false,legacySaveCanary:'unchanged; no database opened',servedSha256:fileDigests,regionsChanged:changes,productionFiles};
     writeFileSync(join(path,'..','production-smoke-receipt.json'),JSON.stringify(result,null,2)+'\n');
     console.log(JSON.stringify(result));
   } finally { await browser.close(); }
