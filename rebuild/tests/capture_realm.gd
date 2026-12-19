@@ -39,6 +39,7 @@ func capture():
 	for i in range(180):
 		scene.m.step(0.05)
 		if "labor" in scene:scene.labor.tick(0.05)
+	if scene.has_method("scan_front"):scene.scan_front(0.0,true)
 	if scene.has_method("draw_labor"):scene.draw_labor()
 	scene.draw_units()
 	scene.refresh_hud()

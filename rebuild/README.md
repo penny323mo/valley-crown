@@ -70,3 +70,13 @@ from checkout root reuses this project's existing CC0 actor derivatives and
 copies their preserved notices; import before playing. Selected cavalry uses an original mounted
 model with articulated gait. Drag one finger to select, tap context, two fingers to pan
 and pinch; physical iPhone verification is still required.
+
+### Scouting and replay
+
+The 3D scenario limits enemy intel to the player’s current reconnaissance;
+terrain persists as remembered, but new hostile activity stays hidden.
+The scouting overlay uses one low-resolution mask, with allied troops, labor
+and owned sites supplying vision. The sandbox AI does not yet share the same
+fog intelligence restrictions. The Web workflow produces an ordinary game
+export and separately replays the instrumented QA variant. Neither is a Pages
+deployment.

@@ -25,6 +25,9 @@ echo "3fbe2c0e2dec9d537ab9ec97bcf8da91dcf23357fc51f67092dd068d839290a8  $archive
 tpl="$temp/data/godot/export_templates/4.6.3.stable/web_nothreads_release.zip"
 unzip -p "$archive" templates/web_nothreads_release.zip >"$tpl"
 echo "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9  $tpl"|sha256sum --strict --check
+debug_tpl="${tpl%release.zip}debug.zip"
+unzip -p "$archive" templates/web_nothreads_debug.zip >"$debug_tpl"
+test -s "$debug_tpl"
 cp "$tool_dir/export_presets.cfg" "$work/"
 if [[ -e "$work/tools/pull_fort.py" ]]; then /usr/bin/python3 "$work/tools/pull_fort.py"; fi
 if [[ -f "$tool_dir/stage-latest.sh" ]]; then bash "$tool_dir/stage-latest.sh" "$work" "$src"; fi

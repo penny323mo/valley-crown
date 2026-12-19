@@ -3,6 +3,7 @@ const Match=preload("res://skirmish.gd")
 const FrontierArt=preload("res://frontier_art.gd")
 const Rigs=preload("res://frontier_units.gd")
 const Mobile=preload("res://frontier_mobile.gd")
+const Scout=preload("res://frontier_scout.gd")
 const Grid=preload("res://frontier_grid.gd")
 const Labor=preload("res://frontier_labor.gd")
 const BUILD={
@@ -18,6 +19,13 @@ const MUTED=Color("#a49f8a")
 const GOLD=Color("#c8a66d")
 var m=Match.new()
 var route_grid=Grid.new()
+var scout=Scout.new()
+var fog_layer:MeshInstance3D
+var map_props:Array=[]
+var site_props:Array=[]
+var known_owners=[]
+var known_stock=[]
+var active_foundations:Array=[]
 var art_work=FrontierArt.new()
 var resource_views:Array=[]
 var labor:RefCounted
@@ -66,6 +74,7 @@ func _ready():
 	load_fort_parts()
 	light_world()
 	landscape()
+	fog_layer=scout.overlay(self);fog_layer.hide()
 	make_hud()
 	refresh_hud()
 
@@ -169,7 +178,8 @@ func keep(at:Vector3,team:int):
 
 func tree(p:Vector3):
 	obstacles.append(p)
-	art_work.woodland(self,p)
+	var visual=art_work.woodland(self,p)
+	map_props.append({"visual":visual,"point":board(p)})
 
 func resource_layout():
 	var guide=Labor.new(m,route_grid)
@@ -210,6 +220,7 @@ func landscape():
 			rock.rotation.y=rng.randf_range(0,TAU)
 	for i in Match.SITES.size():
 		var p=field(Match.SITES[i]);art_work.yard(self,p,i)
+		var pre=buildings.get_child_count()
 		if i in [0,4]:
 			keep(p,i/4)
 			cottage(p+Vector3(-1.8,0,1.35),buildings,i==4)
@@ -220,7 +231,7 @@ func landscape():
 				pillar(buildings,at,0.17,0.31,"#837d67",0.71,6)
 			pillar(buildings,p+Vector3(-0.43,0.51,-0.39),0.039,1.05,"#594935")
 			block(buildings,p+Vector3(-0.19,0.86,-0.39),Vector3(0.48,0.20,0.035),"#a28860")
-
+		site_props.append(buildings.get_children().slice(pre))
 	resource_layout()
 
 func span(a:Vector3,b:Vector3,w:float,y:float,color:String):
@@ -297,7 +308,7 @@ func make_hud():
 	button(body,"Ride with Ash Riders",Vector2(275,191),Vector2(229,43),func():begin("riders"))
 
 func show_briefing():
-	deployed=false;mobile.reset_gesture();start_menu.show()
+	deployed=false;mobile.reset_gesture();fog_layer.hide();start_menu.show();apply_fog()
 func begin(key:String):
 	m=Match.new(key);m.route_grid=route_grid;m.external_labor=true;m.production_gate=production_origin;labor=Labor.new(m,route_grid)
 	for worker in labor_views:worker.queue_free()
@@ -305,10 +316,11 @@ func begin(key:String):
 	route_line.mesh=null
 	m.spawn(0,"spear");m.spawn(0,"bow")
 	for n in building_tags:n.queue_free()
-	building_tags.clear();building_jobs.clear();facilities.clear();enemy_facilities.clear();next_enemy_foundation=0.2;cottages.clear();selected.clear();extra_workers=0;selected_site=-1;placement=false
+	building_tags.clear();building_jobs.clear();active_foundations.clear();known_owners=[-1,-1,-1,-1,-1];known_stock=Match.STOCK.duplicate(true);facilities.clear();enemy_facilities.clear();next_enemy_foundation=0.2;cottages.clear();selected.clear();extra_workers=0;selected_site=-1;placement=false
 	for n in unit_views.values():n.queue_free()
 	unit_views.clear()
 	start_menu.hide();deployed=true;mobile.reset_gesture()
+	scout.reset();fog_layer.show();scan_front(0.0,true)
 	hint="Select your troops, explore a camp or lay a cottage.";refresh_hud()
 func train(kind:String):
 	if not deployed or m.winner>=0:return
@@ -367,6 +379,8 @@ func add_foundation(v:Vector3,kind:String,team:int):
 	block(holder,v+Vector3(0,0.15,0),Vector3(recipe.radius,0.24,1.03),"#746857")
 	cottages.append(v)
 	building_jobs.append({"holder":holder,"position":v,"kind":kind,"team":team,"remaining":recipe.seconds})
+	active_foundations.append({"holder":holder,"point":board(v),"team":team,"seen":team==0})
+	apply_fog()
 func enemy_economy():
 	if not m.ai_enabled or m.now<next_enemy_foundation or m.winner>=0:return
 	next_enemy_foundation=m.now+3.0
@@ -400,17 +414,21 @@ func refresh_hud():
 	var faction=m.faction(0).name
 	var total=0.0 if labor==null else labor.delivered[0]
 	focus.text="%s  /  %d selected  /  %d laborers  /  %d delivered" % [faction,selected.size(),5+extra_workers,total]
-	objective.text="HOLD THE FORD   %d / 120s          RIVAL KEEP   %d HP" % [m.territory_hold[0],maxf(m.sides[1].hp,0)]
+	var enemy_hp="UNSEEN"
+	if not deployed or scout.state(Match.SITES[4])==Scout.VISIBLE:
+		enemy_hp="%d HP" % maxf(m.sides[1].hp,0)
+	objective.text="HOLD THE FORD   %d / 120s         RIVAL KEEP   %s" % [m.territory_hold[0],enemy_hp]
 	var q=s.queue
 	for i in resource_views.size():
 		for kind in 3:
-			resource_views[i][kind].visible=m.site_state[i].stock[kind]>0.1
+			resource_views[i][kind].visible=not deployed or (known_stock[i][kind]>0.1 and scout.state(Match.SITES[i])!=Scout.UNKNOWN)
 	feedback.text=(hint if q.is_empty() else "%s  •  %s in %.0fs" % [hint,q[0].kind,q[0].left]).left(103)
 	if m.winner>=0:feedback.text="VICTORY" if m.winner==0 else "DEFEAT"
 	for i in tags.size():
 		var position=camera.unproject_position(field(Match.SITES[i])+Vector3(0,0.52,0.9))
 		tags[i].position=position-Vector2(tags[i].size.x/2.0,-4)
-		var owner=m.site_state[i].owner
+		tags[i].visible=not deployed or scout.state(Match.SITES[i])!=Scout.UNKNOWN
+		var owner=m.site_state[i].owner if not deployed else known_owners[i]
 		tags[i].modulate=Color("#fbebcb") if owner<0 else PALETTE[owner].lightened(0.43)
 
 func unit_model(u:Dictionary)->Node3D:
@@ -439,6 +457,7 @@ func draw_units():
 		if not unit_views.has(id):unit_views[id]=unit_model(u)
 		var n:Node3D=unit_views[id];n.position=field(u.pos)
 		Rigs.update_troop(n,u,n.position)
+		n.visible=scout.can_show_mobile(u.team,u.pos)
 		n.get_node("Selection").visible=id in selected
 		var v:Vector2=u.goal-u.pos
 		if v.length()>2.0:n.rotation.y=atan2(-v.x,-v.y)
@@ -461,6 +480,7 @@ func draw_labor():
 		var n=labor_views[i];n.visible=i<labor.units.size()
 		if not n.visible:continue
 		var p:Dictionary=labor.units[i]
+		n.visible=scout.can_show_mobile(p.team,p.pos)
 		n.position=field(p.pos)
 		Rigs.update_labor(n,p,n.position)
 		if n.has_node("Cargo"):n.get_node("Cargo").visible=p.carry>0.0
@@ -476,11 +496,36 @@ func update_route(point:Vector2):
 	mesh_line.surface_begin(Mesh.PRIMITIVE_LINE_STRIP,tint);mesh_line.surface_add_vertex(here)
 	for xy in route_grid.route(starts[0].pos,point):mesh_line.surface_add_vertex(field(xy)+Vector3.UP*0.12)
 	mesh_line.surface_end();route_line.mesh=mesh_line
+func scan_front(dt:float,force:bool=false):
+	if not force and scout.elapsed+dt<Scout.TICK:
+		scout.elapsed+=dt;return
+	var sources=[]
+	for i in Match.SITES.size():
+		if m.site_state[i].owner==0:sources.append({"pos":Match.SITES[i],"radius":224.0 if i==0 else 119.0})
+	for u in m.troops:
+		if u.team==0:sources.append({"pos":u.pos,"radius":139.0 if u.kind=="horse" else 112.0})
+	if labor!=null:
+		for u in labor.units:
+			if u.team==0:sources.append({"pos":u.pos,"radius":59.0})
+	if scout.step(dt,sources,force):apply_fog()
+func apply_fog():
+	for prop in map_props:prop.visual.visible=not deployed or scout.state(prop.point)!=Scout.UNKNOWN
+	for i in site_props.size():
+		var disclose=not deployed or scout.state(Match.SITES[i])!=Scout.UNKNOWN
+		for n in site_props[i]:
+			n.visible=disclose
+		if deployed and scout.state(Match.SITES[i])==Scout.VISIBLE:
+			known_owners[i]=m.site_state[i].owner
+			known_stock[i]=m.site_state[i].stock.duplicate()
+	for f in active_foundations:
+		if scout.state(f.point)==Scout.VISIBLE:f.seen=true
+		f.holder.visible=not deployed or f.seen
 func _process(dt:float):
 	if deployed:
 		acc=minf(acc+dt,0.25)
 		while acc>=0.05:
 			m.step(0.05);labor.tick(0.05);economy_tick(0.05);acc-=0.05
+		scan_front(dt)
 		draw_units();draw_labor()
 	refresh_hud()
 func position_from_pixel(p:Vector2)->Variant:
@@ -504,7 +549,10 @@ func world_box(bounds:Rect2):
 func world_tap(pixel:Vector2):
 	var world=position_from_pixel(pixel)
 	if world==null:return
-	if placement:place(world);return
+	if placement:
+		if scout.state(board(world))==Scout.UNKNOWN:hint="Scout the plot before building."
+		else:place(world)
+		return
 	var point=board(world)
 	var own=m.troops.filter(func(u):return u.team==0 and u.pos.distance_to(point)<17)
 	if not own.is_empty():selected=[own[0].id];return

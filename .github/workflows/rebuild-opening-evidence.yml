@@ -43,6 +43,7 @@ jobs:
           VC_REQUIRE_FORT=1 "$engine" --headless --path rebuild --script tests/realm_contract.gd | tee "$out/realm-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_mobile_contract.gd | tee "$out/mobile-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_rig_contract.gd | tee "$out/rig-checks.log"
+          "$engine" --headless --path rebuild --script tests/frontier_scout_contract.gd | tee "$out/scout-checks.log"
           mkdir -p "$out/before" "$out/after"
           VC_REALM_OUT="$out/before" timeout 75s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_realm.gd"
           VC_REALM_OUT="$out/after" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_realm.gd
@@ -50,6 +51,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rebuild-settlement-materials
+          name: rebuild-scouting-and-settlement
           path: ${{ runner.temp }}/rebuild-output/
           retention-days: 30

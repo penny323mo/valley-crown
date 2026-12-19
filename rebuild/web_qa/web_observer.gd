@@ -20,5 +20,5 @@ func snapshot():
 			for z in range(-3,4):
 				var p=Vector3(x,0,z)
 				var pp:Vector2=realm.camera.unproject_position(p)
-				if realm.clear_plot(p) and pp.x>60 and pp.x<v.x-80 and pp.y>120 and pp.y<v.y-140:s.plots.append(xy(screen*pp))
+				if realm.clear_plot(p) and (not ("scout" in realm) or realm.scout.state(realm.board(p))>0) and pp.x>60 and pp.x<v.x-80 and pp.y>120 and pp.y<v.y-140:s.plots.append(xy(screen*pp))
 	JavaScriptBridge.eval("window.__frontierQA="+JSON.stringify(s),true)
