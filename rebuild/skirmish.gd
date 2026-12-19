@@ -1,4 +1,5 @@
 extends RefCounted
+signal strike_landed(attacker:Dictionary, target:Vector2, target_kind:String, damage_amount:float)
 # Original vertical slice. Seconds are simulated, not tied to render FPS.
 const TYPES = {
 	"spear": {"cost":[30,20,0],"seconds":6,"hp":95,"hit":12,"range":33.0,"speed":40.0},
@@ -101,6 +102,12 @@ func focus_enemy(team:int,ids:Array,target_id:int)->bool:
 	return did
 func damage(attacker:String,defender:String)->float:
 	return TYPES[attacker].hit*(1.9 if COUNTER[attacker]==defender else 1.0)
+func hit_unit(attacker:Dictionary, target:Dictionary):
+	var dealt:float=damage(attacker.kind,target.kind)
+	target.hp-=dealt
+	attacker.wait=1.0
+	strike_landed.emit(attacker,target.pos,"unit",dealt)
+
 func spawn(team:int,kind:String,origin:Vector2=Vector2.INF):
 	serial+=1
 	var home=SITES[team*4]+Vector2((1 if team==0 else -1)*24,(serial%5-2)*11) if not origin.is_finite() else origin
@@ -170,7 +177,7 @@ func step(dt:float):
 			if not locked.is_empty() and (u.team!=0 or not player_can_see.is_valid() or player_can_see.call(locked[0].pos)):
 				var foe:Dictionary=locked[0]
 				if u.pos.distance_to(foe.pos)<=spec.range:
-					if u.wait==0.0:foe.hp-=damage(u.kind,foe.kind);u.wait=1.0
+					if u.wait==0.0:hit_unit(u,foe)
 				else:
 					if foe.pos.distance_to(u.goal)>12.0:u.goal=foe.pos
 					walk_combatant(u,spec.speed*dt)
@@ -180,20 +187,21 @@ func step(dt:float):
 		var best=INF
 		for v in troops:
 			if u.team==v.team or v.hp<=0:continue
+			if u.team==0 and player_can_see.is_valid() and not player_can_see.call(v.pos):continue
 			var d:float=u.pos.distance_to(v.pos)
 			if d<best:
 				best=d
 				closest=v
 		if not closest.is_empty() and best<=spec.range:
 			if u.wait==0.0:
-				closest.hp-=damage(u.kind,closest.kind)
-				u.wait=1.0
+				hit_unit(u,closest)
 			continue
 		var enemy_home=SITES[(1-u.team)*4]
 		if u.pos.distance_to(enemy_home)<=spec.range+11 and u.goal.distance_to(enemy_home)<=44:
 			if u.wait==0.0:
 				sides[1-u.team].hp-=spec.hit
 				u.wait=1.0
+				strike_landed.emit(u,enemy_home,"keep",spec.hit)
 			continue
 		for idx in range(1,4):
 			var site=site_state[idx]
@@ -201,6 +209,7 @@ func step(dt:float):
 			if u.wait==0.0:
 				site.hp-=spec.hit
 				u.wait=1.0
+				strike_landed.emit(u,SITES[idx],"camp",spec.hit)
 				if site.hp<=0.0:site.owner=-1
 			break
 		walk_combatant(u,spec.speed*dt)

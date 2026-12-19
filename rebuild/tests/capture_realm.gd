@@ -57,4 +57,18 @@ func capture():
 			scene.m.step(0.05);scene.economy_tick(0.05)
 		scene.scan_front(0.0,true);scene.draw_units();scene.draw_labor();scene.refresh_hud()
 		if not await save("04-northern-ford.png"):quit(1);return
+	scene.begin("wardens");scene.m.ai_enabled=false
+	scene.pan=Vector2(-5.0,0.95);scene.zoom=8.5;scene.camera.size=scene.zoom;scene.frame_camera()
+	var archer:Dictionary=scene.m.troops[1]
+	archer.pos=Vector2(252,273);archer.goal=archer.pos
+	scene.m.troops.remove_at(0)
+	scene.m.spawn(1,"spear")
+	var target:Dictionary=scene.m.troops[-1]
+	target.pos=Vector2(336,273);target.goal=target.pos
+	scene.scan_front(0.0,true);scene.draw_units();scene.draw_labor()
+	scene.m.step(0.05)
+	scene.draw_units();scene.refresh_hud()
+	if "battle_fx" in scene:
+		scene.battle_fx.advance(0.075,func(at):return scene.scout.state(scene.board(at))==scene.scout.VISIBLE)
+	if not await save("08-living-skirmish.png"):quit(1);return
 	quit(0)

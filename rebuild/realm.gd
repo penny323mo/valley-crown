@@ -22,6 +22,7 @@ const BUILD={
 	"stable":{"name":"馬廄","cost":84,"seconds":23.0,"radius":2.0}
 }
 const FORT_FILE="res://art/fort/fort.gltf"
+const BattleFX=preload("res://frontier_battle_fx.gd")
 const TERRAIN=preload("res://realm_terrain.gdshader")
 const PALETTE=[Color("#507c84"),Color("#963f33")]
 const IVORY=Color("#ded3b6")
@@ -45,6 +46,7 @@ var construction:RefCounted
 var labor_views:Array[Node3D]=[]
 var fort_pieces:Dictionary={}
 var route_line:MeshInstance3D
+var battle_fx:Node3D
 var rng=RandomNumberGenerator.new()
 var camera:Camera3D
 var canvas:CanvasLayer
@@ -95,6 +97,7 @@ func _ready():
 	load_fort_parts()
 	light_world()
 	landscape()
+	battle_fx=BattleFX.new();add_child(battle_fx)
 	fog_layer=scout.overlay(self);fog_layer.hide()
 	make_hud()
 	refresh_hud()
@@ -459,12 +462,13 @@ func make_hud():
 	layout_hud.call_deferred()
 
 func show_briefing():
-	results_menu.hide();deployed=false;mobile.reset_gesture();fog_layer.hide();start_menu.show();apply_fog()
+	results_menu.hide();deployed=false;mobile.reset_gesture();battle_fx.clear();fog_layer.hide();start_menu.show();apply_fog()
 	pan=Vector2.ZERO;zoom=15.4;camera.size=zoom;frame_camera()
 func begin(key:String):
 	realm_faction=key;results_menu.hide()
 	selection_context="";set_command_view("build")
 	m=Match.new(key);m.route_grid=route_grid;m.external_labor=true;m.production_gate=production_origin;m.player_can_see=func(point):return scout.state(point)==Scout.VISIBLE
+	battle_fx.clear();m.strike_landed.connect(show_strike)
 	labor=Labor.new(m,route_grid)
 	construction=Construction.new(labor,route_grid);labor.construction=construction.worker_tick
 	for worker in labor_views:worker.queue_free()
@@ -640,6 +644,16 @@ func unit_model(u:Dictionary)->Node3D:
 		block(n,Vector3(0,0.51,-0.37),Vector3(0.22,0.31,0.23),"#5a4232")
 	var mark=pillar(n,Vector3(0,0.029,0),0.30,0.024,"#e8d994",1.0,15);mark.name="Selection";mark.hide()
 	return n
+func show_strike(attacker:Dictionary,target:Vector2,target_kind:String,_amount:float):
+	if not deployed:return
+	# Never expose an attacker, tracer or impact through the fog.
+	if scout.state(attacker.pos)!=Scout.VISIBLE or scout.state(target)!=Scout.VISIBLE:return
+	var striker:Node3D=unit_views.get(attacker.id)
+	var toward:Vector2=target-attacker.pos
+	if is_instance_valid(striker) and toward.length_squared()>1.0:
+		striker.rotation.y=atan2(-toward.x,-toward.y)
+	battle_fx.strike(field(attacker.pos),field(target),attacker.kind,target_kind,attacker.team)
+
 func draw_units():
 	var live=[]
 	for u in m.troops:
@@ -650,7 +664,7 @@ func draw_units():
 		n.visible=scout.can_show_mobile(u.team,u.pos)
 		n.get_node("Selection").visible=id in selected
 		var v:Vector2=u.goal-u.pos
-		if v.length()>2.0:n.rotation.y=atan2(-v.x,-v.y)
+		if v.length()>2.0 and u.wait<=0.72:n.rotation.y=atan2(-v.x,-v.y)
 	for id in unit_views.keys():
 		if id not in live:unit_views[id].queue_free();unit_views.erase(id)
 
@@ -728,6 +742,7 @@ func check_session_result():
 		_:results_reason.text="時間結束，雙方控制的據點數相同。"
 	results_stats.text="據點　我方 %d ／ 敵方 %d　　對戰時間　%02d:%02d" % [m.frontier_count(0),m.frontier_count(1),int(m.now)/60,int(m.now)%60]
 	results_labor.text="已交付資源 %d　　已完成軍事建築 %d" % [labor.delivered[0] if labor!=null else 0,facilities.size()]
+	battle_fx.clear()
 	results_menu.show()
 func _process(dt:float):
 	if deployed and m.winner<0 and not credits_menu.visible:
@@ -737,6 +752,7 @@ func _process(dt:float):
 			if m.winner>=0:acc=0.0;break
 		scan_front(dt)
 		draw_units();draw_labor()
+		battle_fx.advance(dt,func(at:Vector3):return scout.state(board(at))==Scout.VISIBLE)
 	refresh_hud()
 func position_from_pixel(p:Vector2)->Variant:
 	return Plane(Vector3.UP,0).intersects_ray(camera.project_ray_origin(p),camera.project_ray_normal(p))

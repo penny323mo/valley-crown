@@ -1,8 +1,10 @@
 extends RefCounted
 ## West guard hall: solid stone hall plus a roofed, open mustering porch.
 ## The asset is cosmetic. Its footprint fits inside the existing barracks radius.
+const Roof = preload("res://frontier_roof.gd")
 const Grounding = preload("res://frontier_grounding.gd")
 static var guard_mesh: ArrayMesh
+static var guard_roof: ArrayMesh
 static var banners: Dictionary = {}
 const STONE := [Color("#827567"), Color("#958574"), Color("#a6937a"), Color("#70645a")]
 const SLATE := [Color("#493e3b"), Color("#584b46"), Color("#594741"), Color("#64564d")]
@@ -78,14 +80,6 @@ func build_mesh() -> ArrayMesh:
 		var h := (row + 0.5) * 0.068
 		for x in [-1.151,1.151]:
 			part(Vector3(x,1.064+h,-0.12),Vector3(0.038,0.072,maxf(0.07,1.42-h*2.57)),BARK if row % 3 == 0 else OAK)
-	for side in [-1.0,1.0]:
-		for row in 7:
-			var d := row * 0.123 + 0.058
-			var x := -1.30
-			while x < 1.30 - 0.001:
-				var end := minf(x + rng.randf_range(0.20,0.33), 1.30)
-				part(Vector3((end+x)*0.5,1.656-0.78*d+rng.randf_range(0,0.009),-0.12+side*d),Vector3(maxf(0.003,end-x-0.005),0.048,0.177),SLATE[rng.randi_range(0,SLATE.size()-1)],side*0.662)
-				x = end
 	part(Vector3(0,1.65,-0.12),Vector3(2.62,0.071,0.102),SLATE[1])
 	# Distinct silhouette: lean-to entrance canopy on the left, higher roof mass on right.
 	for x in [-0.99,0.18]:
@@ -93,8 +87,6 @@ func build_mesh() -> ArrayMesh:
 		part(Vector3(x,0.12,1.03),Vector3(0.153,0.23,0.157),STONE[1])
 		part(Vector3(x,0.95,0.94),Vector3(0.067,0.057,0.35),OAK,0.78)
 	part(Vector3(-0.405,1.04,1.032),Vector3(1.29,0.082,0.105),OAK)
-	for i in 10:
-		part(Vector3(-1.035+i*0.141,1.168,0.872),Vector3(0.139,0.048,0.574),SLATE[i%3],0.27)
 	part(Vector3(-0.39,0.048,1.00),Vector3(1.16,0.095,0.40),STONE[0])
 	# Sill, narrow slit windows, and training equipment show function even at match scale.
 	for x in [0.44,0.95]:
@@ -139,5 +131,17 @@ func place(parent: Node3D, at: Vector3, color: Color) -> Node3D:
 	var banner := MeshInstance3D.new()
 	banner.mesh = cloth(color)
 	hall.add_child(banner)
+	if guard_roof == null:
+		var roof := Roof.new()
+		roof.tile_field(-1.30,1.30,Vector3(0,1.67,-0.12),-1.0,0.85,0.66,2.5)
+		roof.tile_field(-1.30,1.30,Vector3(0,1.67,-0.12),1.0,0.85,0.66,3.1)
+		roof.tile_field(-1.10,0.28,Vector3(0,1.26,0.59),1.0,0.60,0.164,1.6)
+		roof.attach(hall,false)
+		guard_roof=(hall.get_node("WeatheredRoof") as MeshInstance3D).mesh
+	else:
+		var roof_node := MeshInstance3D.new()
+		roof_node.name="WeatheredRoof"
+		roof_node.mesh=guard_roof
+		hall.add_child(roof_node)
 	Grounding.pad_at(hall,Vector2(2.46,1.56),"barracks")
 	return hall
