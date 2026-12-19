@@ -95,10 +95,52 @@ func mount_pose_check(mounted:Node3D)->bool:
 	print("Mounted state: visible lance response, 28 grip and hoof samples, four grounded stride chains")
 	return true
 
+func full_recruit_check(p:Node3D)->bool:
+	var warden=U.build("spear",0,p,"wardens")
+	var ash=U.build("spear",0,p,"riders")
+	var removed:int=warden.get_meta("wardens_replaced_board_triangles",0)
+	if removed<24 or removed>65 or ash.has_meta("wardens_replaced_board_triangles"):
+		printerr("Wardens board replacement unexpectedly unavailable or touched Riders: ",removed)
+		return false
+	var shield=warden.find_child("WardensHeaterShield",true,false) as BoneAttachment3D
+	var left=warden.find_child("WardensSurcoatLeft",true,false) as BoneAttachment3D
+	var right=warden.find_child("WardensSurcoatRight",true,false) as BoneAttachment3D
+	if shield==null or left==null or right==null or shield.bone_name!="prop_shield" or left.bone_name!="thigh_l" or right.bone_name!="thigh_r":
+		printerr("Unattached or incorrect recruit pieces")
+		return false
+	var body=shield.get_child(0).mesh
+	var shape=body.get_aabb()
+	if shape.size.x<0.52 or shape.size.y<0.71 or not shape.has_point(Vector3.ZERO):
+		printerr("Heater shield lost its physical grip and large body silhouette: ",shape)
+		return false
+	var skeleton=shield.get_parent() as Skeleton3D
+	var hand=skeleton.find_bone("hand_l")
+	var orig=skeleton.find_bone("prop_shield")
+	var anim=warden.get_meta("rig_anim") as AnimationPlayer
+	var max_pair=0.0
+	for clip in ["idle","walk","attack"]:
+		anim.play(clip)
+		for sample in 9:
+			anim.seek(anim.get_animation(clip).length*float(sample)/9.0,true)
+			anim.pause()
+			await process_frame
+			await process_frame
+			skeleton.force_update_all_bone_transforms()
+			var a=skeleton.get_bone_global_pose(hand).origin
+			var b=skeleton.get_bone_global_pose(orig).origin
+			max_pair=maxf(max_pair,a.distance_to(b))
+			# BoneAttachment owns the full plate body and handle, not just the
+			# painted front. This uses the same skeleton pose as the parent prop.
+			if shield.position.distance_to(b)>0.0025 or a.distance_to(b)>0.045:
+				printerr("Shield drifted from the source grip in "+clip+": ",[shield.position,b,a])
+				return false
+	print("Wardens full shield board replacement removed ",removed," stock triangles; grip max ",max_pair," model units across 27 samples")
+	return true
+
 func run():
 	if not fit_check():quit(1);return
 	var p=Node3D.new();root.add_child(p)
-	if not verify_riders(p):quit(1);return
+	if not verify_riders(p) or not await full_recruit_check(p):quit(1);return
 	for kind in ["spear","bow","labor"]:
 		var unit=U.build(kind,0,p)
 		assert(unit!=null)

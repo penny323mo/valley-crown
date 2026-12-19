@@ -1,6 +1,7 @@
 extends RefCounted
 ## RTS rig adapter and original animated cavalry.
 const Wardrobe=preload("res://frontier_equipment.gd")
+const FrontGuard=preload("res://frontier_guard.gd")
 const Mount=preload("res://frontier_mount.gd")
 const SRC="res://art/frontier_units/"
 const TYPES={"spear":"spearman","bow":"archer","labor":"villager"}
@@ -32,6 +33,8 @@ static func build(kind:String, team:int, parent:Node3D, faction:String="wardens"
 		return null
 	result.set_meta("wardrobe_parts",Wardrobe.attach(rig,kind,TEAM[team],faction))
 	result.set_meta("visual_faction",faction)
+	if kind=="spear" and faction=="wardens":
+		result.set_meta("wardens_replaced_board_triangles",FrontGuard.apply(rig,TEAM[team]))
 	result.set_meta("rig_anim",anim)
 	result.set_meta("rig_mesh",rig)
 	add_markers(result,team,1.10 if kind=="labor" else 1.22)
