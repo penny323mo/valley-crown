@@ -132,9 +132,15 @@ def browser(temp,out,row,role,driver,chrome,web):
             o=observe();m=o["menu"] or {}
             if o["viewport"]!=VIEW or not gl_ok(o["gl"]) or not m.get("visible") or m.get("page")!=page:return None
             rows=[b for b in m["buttons"] if b["id"]==identity and not b.get("disabled")]
-            return rows[0] if len(rows)==1 else None
+            if len(rows)!=1:return None
+            if (W,H)==(480,270) and identity in {route[1] for route in MENU}:
+                expected=next(route[3] for route in MENU if route[1]==identity)
+                if rows[0]["rect"]!=expected:return None
+            return rows[0]
         def menu_hit(page,identity):
             b=stock.until(lambda:page_button(page,identity),60)
+            stamps=call("POST",prefix+"/execute/async",{"script":"const d=arguments[arguments.length-1];requestAnimationFrame(a=>requestAnimationFrame(b=>d([a,b])));","args":[]})
+            R(len(stamps)==2 and stamps[1]>stamps[0] and page_button(page,identity)==b,"picker control not settled")
             hit(identity,b)
         proof["phase"]="01 start ordinary Standard match by touch"
         call("POST",prefix+"/url",{"url":f"{web}/{role}/index.html?qa=1"})
