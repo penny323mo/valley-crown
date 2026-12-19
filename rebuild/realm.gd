@@ -227,9 +227,11 @@ func landscape():
 	art_work.ribbon(self,bends,2.10,0.033,1)
 	var road=[field(Match.SITES[0]),Vector3(-7,0,1),Vector3(-4,0,2.4),Vector3(-1.5,0,3.44),Vector3(2.2,0,3.45),Vector3(6,0,1.6),field(Match.SITES[4])]
 	art_work.ribbon(self,road,1.03,0.028,0)
+	var bridge=Node3D.new();add_child(bridge)
 	for i in 16:
-		block(self,Vector3(-1.38+i*0.196,0.10,3.45),Vector3(0.183,0.14,0.88),"#554c3a" if i%4 else "#655744")
-	for signum in [-1,1]:block(self,Vector3(0.11,0.29,3.45+signum*0.42),Vector3(3.11,0.12,0.09),"#483c2b")
+		block(bridge,Vector3(-1.38+i*0.196,0.10,3.45),Vector3(0.183,0.14,0.88),"#554c3a" if i%4 else "#655744")
+	for signum in [-1,1]:block(bridge,Vector3(0.11,0.29,3.45+signum*0.42),Vector3(3.11,0.12,0.09),"#483c2b")
+	map_props.append({"visual":bridge,"point":Match.SITES[2]})
 	for i in 126:
 		var x=rng.randf_range(-15.7,15.7);var z=rng.randf_range(-10,10)
 		if (absf(x)>12.1 or absf(z)>5.1 or (absf(x)>4.1 and z<-2.2)) and Match.SITES.all(func(v):return field(v).distance_to(Vector3(x,0,z))>1.7):
@@ -239,9 +241,10 @@ func landscape():
 		if absf(x)>13 or absf(z)>6:
 			var rock=pillar(self,Vector3(x,0.11,z),rng.randf_range(0.28,0.68),rng.randf_range(0.37,0.85),"#77796d",0.52,6)
 			rock.rotation.y=rng.randf_range(0,TAU)
+			map_props.append({"visual":rock,"point":board(rock.position)})
 	for i in Match.SITES.size():
-		var p=field(Match.SITES[i]);art_work.yard(self,p,i)
-		var pre=buildings.get_child_count()
+		var p=field(Match.SITES[i]);var pre=buildings.get_child_count()
+		art_work.yard(self,p,i)
 		if i in [0,4]:
 			keep(p,i/4)
 			cottage(p+Vector3(-1.8,0,1.35),buildings,i==4)
@@ -373,6 +376,10 @@ func begin(key:String):
 	labor_views.clear()
 	route_line.mesh=null
 	m.spawn(0,"spear");m.spawn(0,"bow")
+	# Form up outside the gate; do not send freshly deployed troops back into the masonry.
+	for i in m.troops.size():
+		m.troops[i].pos=Match.SITES[0]+Vector2(92,14*(i*2-1))
+		m.troops[i].goal=m.troops[i].pos
 	for n in building_tags:n.queue_free()
 	building_tags.clear();building_jobs.clear();active_foundations.clear();known_owners=[-1,-1,-1,-1,-1];known_stock=Match.STOCK.duplicate(true);facilities.clear();enemy_facilities.clear();next_enemy_foundation=0.2;cottages.clear();selected.clear();selected_workers.clear();extra_workers=0;selected_site=-1;placement=false
 	for n in unit_views.values():n.queue_free()

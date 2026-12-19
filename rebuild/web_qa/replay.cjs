@@ -21,6 +21,7 @@ const assert=require('node:assert/strict');
   const start=(await state()).buttons;
   await click(start.begin_wardens || start[Object.keys(start).find(k=>/March with Stoneward/i.test(k))]);
   await page.waitForFunction(()=>window.__frontierQA.deployed&&window.__frontierQA.units.length>=2);
+  await page.waitForFunction(()=>window.__frontierQA.units.every(u=>Math.hypot(u.pos[0]-u.goal[0],u.pos[1]-u.goal[1])<1.5));
   let pre=await state();
   const first=pre.units[0];
   await click(first.screen);
@@ -41,6 +42,20 @@ const assert=require('node:assert/strict');
   await click(build);await click((await state()).plots.at(-1));
   await page.waitForFunction(()=>window.__frontierQA.jobs+window.__frontierQA.cottages>=1);
   await page.screenshot({path:'frontier-'+width+'x'+height+'.png'});
+  if(mobile){
+   const cdp=await page.context().newCDPSession(page);
+   const old=await state(), px=Math.floor(width*0.5), py=Math.floor(height*0.43);
+   const pair=(dist,shift=0)=>[{x:px-dist+shift,y:py,id:1},{x:px+dist+shift,y:py,id:2}];
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:pair(30)});
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:pair(48,16)});
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:pair(67,24)});
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   await page.waitForFunction(z=>Math.abs(window.__frontierQA.zoom-z)>0.1,old.zoom,{timeout:10000});
+   const after=await state();
+   assert.deepEqual(after.selected,old.selected,'two fingers do not replace unit selection');
+   assert.deepEqual(after.units.find(u=>u.id===chosen.id).goal,old.units.find(u=>u.id===chosen.id).goal,'camera gestures never issue a move order');
+   console.log(JSON.stringify({phase:'two-finger-zoom',width,oldZoom:old.zoom,newZoom:after.zoom,selected:after.selected}));
+  }
   assert.deepEqual(errs,[]);
   console.log(JSON.stringify({width,height,syntheticTouch:mobile,faction:true,move:true,construction:true}));
   await page.close();

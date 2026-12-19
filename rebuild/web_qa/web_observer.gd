@@ -9,7 +9,7 @@ func snapshot():
 	if realm==null or not ("deployed" in realm):return
 	var v=realm.get_viewport().get_visible_rect().size
 	var screen=realm.get_viewport().get_screen_transform()
-	var s={"size":xy(v),"deployed":realm.deployed,"buttons":{},"selected":realm.selected.duplicate(),"units":[],"plots":[],"cottages":realm.cottages.size(),"jobs":realm.building_jobs.size()}
+	var s={"size":xy(v),"zoom":realm.zoom,"pan":xy(realm.pan),"deployed":realm.deployed,"buttons":{},"selected":realm.selected.duplicate(),"units":[],"plots":[],"cottages":realm.cottages.size(),"jobs":realm.building_jobs.size()}
 	for n in realm.find_children("*","Button",true,false):
 		if n.is_visible_in_tree() and not n.disabled:s.buttons[n.get_meta("qa_action",n.text)]=xy(screen*n.get_global_rect().get_center())
 	if realm.deployed:

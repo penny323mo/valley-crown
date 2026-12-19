@@ -27,7 +27,7 @@ func reset():
 
 func overlay(parent:Node3D)->MeshInstance3D:
 	var layer=MeshInstance3D.new()
-	var plane=PlaneMesh.new();plane.size=FIELD/33.0
+	var plane=PlaneMesh.new();plane.size=Vector2(33,22)
 	layer.mesh=plane
 	layer.position=Vector3(0,0.145,(270.0-255.0)/33.0)
 	layer.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
