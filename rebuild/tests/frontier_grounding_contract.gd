@@ -49,5 +49,11 @@ func run():
 		printerr("The west lane must not be disclosed by visibility at the east site")
 		quit(1)
 		return
+	var workshop=realm.buildings.get_node_or_null("WestLoadingWorkshop")
+	var position=compound.position+Vector3(-0.50,0,1.77)
+	if workshop==null or workshop.position!=position or not workshop.has_node("FoundationContact") or workshop not in realm.site_props[0] or position not in realm.obstacles:
+		printerr("Workshop must remain grounded at the original west stockyard anchor, retain fog ownership and block its existing footprint")
+		quit(1)
+		return
 	print("Grounding role checks passed: 4, checked roof surfaces: ",roof_count,", compound and lane same fog group")
 	quit(0)

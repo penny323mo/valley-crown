@@ -1,5 +1,6 @@
 extends RefCounted
 const Grounding=preload("res://frontier_grounding.gd")
+const Workshop=preload("res://frontier_workshop.gd")
 
 # Cosmetic staging only. Navigation, node ownership and placement exclusion
 # anchors stay at the exact legacy world positions.
@@ -39,7 +40,7 @@ func stage_village(r:Node3D,anchor:Vector3)->Array[Node3D]:
 		hearth.rotation.y=-0.54
 		setpieces.append(hearth)
 	else:r.cottage(rear,r.buildings,true,false)
-	var granary=r.settlement.build(r.buildings,store,"storehouse",0)
+	var granary=Workshop.new().build(r.buildings,store)
 	if granary!=null:
 		granary.rotation.y=0.61
 		granary.scale*=0.94

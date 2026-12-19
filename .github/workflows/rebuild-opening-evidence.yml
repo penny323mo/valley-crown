@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: be8c999317b0558cc6e574bdd884123ddd9c8449
+          ref: 595f11c767e680303d3808708f42ff020b25b81a
           path: baseline
           sparse-checkout: |
             rebuild
@@ -78,6 +78,15 @@ jobs:
           VC_REALM_OUT="$out/after" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_realm.gd
           VC_WARDROBE_PNG="$out/before/05-spear-and-villagers.png" timeout 75s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_wardrobe.gd"
           VC_WARDROBE_PNG="$out/after/05-spear-and-villagers.png" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_wardrobe.gd
+          VC_SCENE_OUT="$out/before" timeout 90s xvfb-run -a "$engine" --path baseline/rebuild --resolution 844x390 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_settlement_review.gd"
+          VC_SCENE_OUT="$out/after" timeout 90s xvfb-run -a "$engine" --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/capture_settlement_review.gd
+          if ! diff -u "$out/before/state.json" "$out/after/state.json" >"$out/scene-state.diff"; then
+            mv "$out/before/06-workshop-844x390.png" "$out/before/06-UNMATCHED.png"
+            mv "$out/after/06-workshop-844x390.png" "$out/after/06-UNMATCHED.png"
+            echo 'Scene states differ: do not use as comparative evidence.' >>"$out/PROVENANCE.txt"
+            exit 1
+          fi
+          echo 'The separate 06 pair is a scripted native 844x390 art review with matching state.json, not phone gameplay.' >>"$out/PROVENANCE.txt"
           if [[ "${VC_COMPARE_WATCH_ART:-false}" == "true" ]]; then
             sudo apt-get install -y blender
             study="$RUNNER_TEMP/watch-study"
