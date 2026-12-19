@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 1688b34d2c94c92fac21056e0441adb130d14c41
+          ref: c264872b93d74d2271dbca16b85a513c95960b95
           path: baseline
           sparse-checkout: rebuild
           persist-credentials: false
@@ -41,6 +41,7 @@ jobs:
           mkdir -p baseline/rebuild/art
           cp -R rebuild/art/fort baseline/rebuild/art/fort
           cp -R rebuild/art/settlement baseline/rebuild/art/settlement
+          cp -R rebuild/art/landscape baseline/rebuild/art/landscape
           cp -R rebuild/art/frontier_units baseline/rebuild/art/frontier_units
           cp -R rebuild/ui/fonts baseline/rebuild/ui/
           /usr/bin/python3 baseline/rebuild/tools/subset_frontier_fonts.py
@@ -56,10 +57,12 @@ jobs:
           mkdir -p "$out/before" "$out/after"
           VC_REALM_OUT="$out/before" timeout 75s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_realm.gd"
           VC_REALM_OUT="$out/after" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_realm.gd
+          VC_WARDROBE_PNG="$out/before/05-spear-and-villagers.png" timeout 75s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_wardrobe.gd"
+          VC_WARDROBE_PNG="$out/after/05-spear-and-villagers.png" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_wardrobe.gd
           sha256sum "$out/"*/*.png >"$out/SHA256SUMS"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rebuild-crossings-and-contextual-orders
+          name: rebuild-village-and-wardrobe-review
           path: ${{ runner.temp }}/rebuild-output/
           retention-days: 30

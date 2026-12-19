@@ -6,6 +6,7 @@ func run():
 	for kind in ["spear","bow","labor"]:
 		var unit=U.build(kind,0,p)
 		assert(unit!=null)
+		assert(int(unit.get_meta("wardrobe_parts",0))==(0 if kind=="bow" else 2))
 		var a=unit.get_meta("rig_anim")
 		assert(a.has_animation("idle") and a.has_animation("walk"))
 		if kind=="labor":

@@ -1,4 +1,6 @@
 extends Node3D
+const Village=preload("res://frontier_village.gd")
+var village=Village.new()
 const FrontierFlora=preload("res://frontier_flora.gd")
 var flora=FrontierFlora.new()
 const FrontierLocale=preload("res://frontier_locale.gd")
@@ -172,6 +174,7 @@ func production_building(kind:String,p:Vector3,parent:Node3D,team:int):
 
 func keep(at:Vector3,team:int):
 	var n=Node3D.new();n.position=at;buildings.add_child(n)
+	if team==0:village.trim_fort(n)
 	if fort_pieces.has("wall_thin_gate_01") and fort_pieces.has("tower_round"):
 		fort_piece(n,"wall_thin_gate_01",Vector3(-1.12,0,0.84),PI/2,Vector3(0.26,0.19,0.30))
 		for x in [-1.28,1.28]:
@@ -266,10 +269,12 @@ func landscape():
 		art_work.yard(self,p,i)
 		if i in [0,4]:
 			keep(p,i/4)
-			cottage(p+Vector3(-1.8,0,1.35),buildings,i==4)
-			cottage(p+Vector3(1.7,0,-1.25),buildings,i==4)
-			var stores=settlement.build(buildings,p+Vector3(-0.50,0,1.77),"storehouse",i/4)
-			if stores!=null:obstacles.append(stores.position)
+			if i==0:village.stage_village(self,p)
+			else:
+				cottage(p+Vector3(-1.8,0,1.35),buildings,true)
+				cottage(p+Vector3(1.7,0,-1.25),buildings,true)
+				var stores=settlement.build(buildings,p+Vector3(-0.50,0,1.77),"storehouse",1)
+				if stores!=null:obstacles.append(stores.position)
 		else:
 			for j in 5:
 				var at=p+Vector3(-0.78+0.36*j,0.19,0.23+(j%2)*0.22)
