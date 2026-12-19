@@ -11,6 +11,7 @@ var status:Label
 var scores:Label
 var detail:Label
 var worker:OptionButton
+var withdrawal:CheckButton
 var horse_button:Button
 var camp_button:Button
 var faction_button:OptionButton
@@ -33,6 +34,8 @@ func _ready():
 	for name in ["Balanced","Food focus","Wood focus","Iron focus"]:worker.add_item(name)
 	worker.item_selected.connect(func(i):match_state.set_workers(0,[[2,2,1],[4,1,0],[1,4,0],[2,0,3]][i]))
 	var match_controls=HBoxContainer.new();match_controls.position=Vector2(671,28);add_child(match_controls)
+	withdrawal=CheckButton.new();withdrawal.text="Withdraw";bar.add_child(withdrawal)
+	withdrawal.tooltip_text="Selected troops move without stopping to attack."
 	faction_button=OptionButton.new();match_controls.add_child(faction_button)
 	faction_button.add_item("Stoneward")
 	faction_button.add_item("Ash Riders")
@@ -40,7 +43,7 @@ func _ready():
 	refresh_costs()
 func restart():
 	match_state=Match.new("wardens" if faction_button.selected==0 else "riders")
-	chosen.clear();active_site=-1;acc=0.0
+	chosen.clear();active_site=-1;acc=0.0;withdrawal.button_pressed=false
 	refresh_costs()
 	msg("Cheaper, tougher camps." if faction_button.selected==0 else "Train fast cavalry in Age I.")
 func refresh_costs():
@@ -57,6 +60,8 @@ func _process(delta:float):
 	while acc>=0.05:
 		match_state.step(0.05)
 		acc-=0.05
+	var living=match_state.troops.map(func(u):return u.id)
+	chosen=chosen.filter(func(id):return id in living)
 	var a=match_state.sides[0]
 	var enemy=match_state.sides[1]
 	scores.text="FOOD %d    WOOD %d    IRON %d     |     AGE %d     |     HOME %d / ENEMY %d" % [a.bank[0],a.bank[1],a.bank[2],a.age,a.hp,enemy.hp]
@@ -83,8 +88,13 @@ func _unhandled_input(e:InputEvent):
 					active_site=-1
 					for i in range(1,4):
 						if Match.SITES[i].distance_to(end)<31:active_site=i
-					match_state.order(0,end,chosen)
-					msg("Rally and move order." if active_site<0 else "Camp marked. Move units near it, then build Camp.")
+					var retreat=withdrawal.button_pressed
+					if retreat and chosen.is_empty():
+						msg("Select your troops to withdraw.")
+					else:
+						match_state.order(0,end,chosen,retreat)
+						withdrawal.button_pressed=false
+						msg("Selected troops withdrawing." if retreat else ("Move order." if active_site<0 else "Camp marked. Move units near it, then build Camp."))
 			press=Vector2.INF
 func _draw():
 	draw_rect(Rect2(0,0,960,540),Color("131c1b"))

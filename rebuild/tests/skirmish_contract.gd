@@ -64,6 +64,19 @@ func run():
 	check(defend.enemy_home_defense and defend.sides[1].rally.distance_to(Match.SITES[4])<50.0,"AI recalls defenders against an approaching keep raid")
 	raider.pos=Match.SITES[1];defend.order(0,Match.SITES[1]);defend.enemy()
 	check(not defend.enemy_home_defense,"AI ends recall after threat moves away")
+	var split=Match.new("riders");split.ai_enabled=false
+	split.spawn(0,"horse");split.spawn(0,"bow");split.spawn(1,"spear")
+	var detachment=split.troops[0];var rear=split.troops[1];var threat=split.troops[2]
+	detachment.pos=Vector2(450,248);rear.pos=Vector2(352,104);threat.pos=Vector2(464,248)
+	threat.goal=threat.pos;rear.goal=rear.pos
+	var original_rally:Vector2=split.sides[0].rally
+	split.order(0,Vector2(350,248),[detachment.id],true)
+	var outgoing_hp:float=threat.hp
+	split.step(0.05)
+	check(detachment.pos.x<450.0 and threat.hp==outgoing_hp and detachment.hp<116.0,"withdrawal moves out of melee, does not attack, remains vulnerable")
+	check(rear.goal==Vector2(352,104) and split.sides[0].rally==original_rally,"detachment order leaves rear group and reinforcement rally alone")
+	elapsed(split,3)
+	check(not detachment.disengage and detachment.pos.x<350.0,"withdrawal ends at destination")
 	var p=load("res://prototype.tscn").instantiate();root.add_child(p)
 	await process_frame
 	check(p.scores!=null and p.match_state.sides.size()==2,"playable scene loads")

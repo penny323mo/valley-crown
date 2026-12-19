@@ -71,19 +71,20 @@ func expand(team:int,index:int)->bool:
 	site_state[index].owner=team
 	site_state[index].hp=faction(team).camp_hp
 	return true
-func order(team:int,point:Vector2,ids:Array=[]):
+func order(team:int,point:Vector2,ids:Array=[],disengage:bool=false):
 	if winner!=-1 or not FIELD.has_point(point):return
-	sides[team].rally=point
+	if ids.is_empty():sides[team].rally=point
 	var group=troops.filter(func(u):return u.team==team and u.hp>0 and (ids.is_empty() or u.id in ids))
 	for i in group.size():
 		var offset=Vector2((i%3-1)*17,(i/3)*16)
+		group[i].disengage=disengage
 		group[i].goal=(point+offset).clamp(FIELD.position,FIELD.end-Vector2.ONE)
 func damage(attacker:String,defender:String)->float:
 	return TYPES[attacker].hit*(1.9 if COUNTER[attacker]==defender else 1.0)
 func spawn(team:int,kind:String):
 	serial+=1
 	var home=SITES[team*4]+Vector2((1 if team==0 else -1)*24,(serial%5-2)*11)
-	troops.append({"id":serial,"team":team,"kind":kind,"pos":home,"goal":sides[team].rally,"hp":float(TYPES[kind].hp),"wait":0.0})
+	troops.append({"id":serial,"team":team,"kind":kind,"pos":home,"goal":sides[team].rally,"hp":float(TYPES[kind].hp),"wait":0.0,"disengage":false})
 func gather(team:int,dt:float):
 	for resource in 3:
 		var remaining=sides[team].workers[resource]*dt
@@ -140,6 +141,10 @@ func step(dt:float):
 		if u.hp<=0:continue
 		var spec=TYPES[u.kind]
 		u.wait=maxf(0,u.wait-dt)
+		if u.disengage:
+			u.pos=u.pos.move_toward(u.goal,spec.speed*dt)
+			if u.pos.distance_to(u.goal)<0.01:u.disengage=false
+			continue
 		var closest={}
 		var best=INF
 		for v in troops:
