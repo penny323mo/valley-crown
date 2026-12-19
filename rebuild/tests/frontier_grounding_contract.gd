@@ -40,6 +40,11 @@ func run():
 		printerr("The authored watch compound lost its position or owned lane")
 		quit(1)
 		return
+	var back_wall=compound.get_node_or_null("RearBoundaryWall") as MeshInstance3D
+	if back_wall==null or (back_wall.transform*back_wall.mesh.get_aabb()).end.z>0.05:
+		printerr("Watch compound masonry intrudes into the front village lane")
+		quit(1)
+		return
 	if lane in realm.site_props[4]:
 		printerr("The west lane must not be disclosed by visibility at the east site")
 		quit(1)

@@ -11,8 +11,10 @@ func watch_compound(r:Node3D,keep:Node3D)->bool:
 	keep.name="WestWatchCompound"
 	r.fort_piece(keep,"tower_round",Vector3(-0.79,0,-0.42),0.23,Vector3(0.068,0.137,0.068))
 	r.fort_piece(keep,"wall_thin_gate_01",Vector3(-0.52,0,0.48),PI/2,Vector3(0.18,0.089,0.21))
-	r.fort_piece(keep,"wall_thin_straight_01",Vector3(-0.55,0,-0.78),PI/2,Vector3(0.15,0.066,0.118))
-	r.fort_piece(keep,"wall_thin_straight_01",Vector3(0.85,0,-0.64),0.0,Vector3(0.15,0.073,0.20))
+	# The long straight module pivots at its end; point it across the rear,
+	# not forward into the market route and villager approach.
+	r.fort_piece(keep,"wall_thin_straight_01",Vector3(-0.94,0,-0.79),PI/2,Vector3(0.15,0.061,0.134))
+	keep.get_child(-1).name="RearBoundaryWall"
 	Grounding.pad_at(keep,Vector2(2.5,2.28),"keep")
 	# Retain prompt visual identity without a second bulky tower.
 	var pole=r.PALETTE[0].to_html(false)
