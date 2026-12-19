@@ -9,6 +9,7 @@ const TICK=0.14
 const FOG=preload("res://frontier_scout.gdshader")
 var cells=PackedByteArray()
 var seen=PackedByteArray()
+var matte=PackedByteArray()
 var pixels:Image
 var picture:ImageTexture
 var elapsed=0.0
@@ -16,13 +17,27 @@ var elapsed=0.0
 func _init():
 	cells.resize(SIZE.x*SIZE.y)
 	seen.resize(SIZE.x*SIZE.y)
-	pixels=Image.create_empty(SIZE.x,SIZE.y,false,Image.FORMAT_R8)
+	# Neutral smoke pattern: independent of road, terrain and unit positions.
+	# Green is static art; only red stores actual game knowledge.
+	matte.resize(SIZE.x*SIZE.y*2)
+	var haze=FastNoiseLite.new()
+	haze.seed=15017;haze.frequency=0.061
+	haze.noise_type=FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	haze.fractal_octaves=3;haze.fractal_gain=0.43
+	for y in SIZE.y:
+		for x in SIZE.x:
+			var broad=haze.get_noise_2d(float(x)*0.56,float(y)*1.24)
+			var detail=haze.get_noise_2d(float(x)*1.48+91.0,float(y)*2.42+73.0)
+			var band=clampf(0.50+broad*0.72+detail*0.12,0.0,1.0)
+			matte[(y*SIZE.x+x)*2+1]=roundi(band*255.0)
+	pixels=Image.create_from_data(SIZE.x,SIZE.y,false,Image.FORMAT_RG8,matte)
 	picture=ImageTexture.create_from_image(pixels)
 
 func reset():
 	cells.fill(0)
 	seen.fill(0)
 	elapsed=0.0
+	for i in cells.size():matte[i*2]=0
 	_upload()
 
 func overlay(parent:Node3D)->MeshInstance3D:
@@ -50,11 +65,12 @@ func step(dt:float,revealers:Array,force:bool=false)->bool:
 		if cells[i]>0:
 			cells[i]=255;seen[i]=1
 		elif seen[i]>0:cells[i]=110
+		matte[i*2]=cells[i]
 	_upload()
 	return true
 
 func _upload():
-	pixels.set_data(SIZE.x,SIZE.y,false,Image.FORMAT_R8,cells)
+	pixels.set_data(SIZE.x,SIZE.y,false,Image.FORMAT_RG8,matte)
 	picture.update(pixels)
 
 func _reveal(p:Vector2,r:float):
