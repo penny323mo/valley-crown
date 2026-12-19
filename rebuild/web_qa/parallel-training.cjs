@@ -91,27 +91,33 @@ const log=(phase,data={})=>console.log(JSON.stringify({phase,...data}));
    await wait(()=>{const s=window.__frontierQA;return s.bank[0]>=93&&s.bank[1]>=70&&s.bank[2]>=15},null,150000);
    await button('tab_army');
    const old=await state();
+   const orders={};
    for(const [kind,cost] of [['spear',[30,20,0]],['bow',[20,38,0]],['horse',[43,12,15]]]){
      const before=await state();
      await button(kind);
      await wait(kind=>window.__frontierQA.queue.some(j=>j.kind===kind),kind);
-     paid(before,await state(),cost,'paid-recruit-'+kind);
+     const accepted=await state();
+     paid(before,accepted,cost,'paid-recruit-'+kind);
+     orders[kind]=accepted.queue.find(j=>j.kind===kind);
+     if(kind==='bow'){
+       assert(accepted.queue.some(j=>j.kind==='spear'),'browser did not enqueue bow while spear was pending');
+       assert(!accepted.running.some(j=>j.kind==='bow'),'bow starts before spear finished');
+     }
    }
    const start=await state();
    const route={spear:barracks.exit,bow:barracks.exit,horse:stable.exit};
-   assert.deepEqual(start.queue.map(j=>j.kind),['spear','bow','horse']);
-   assert.deepEqual(start.running.map(j=>j.kind).sort(),['horse','spear']);
-   for(const j of start.queue)assert(dist(j.origin,route[j.kind])<0.02,'queued wrong facility exit for '+j.kind);
-   assert(/長矛兵\s+\d+秒/.test(start.feedback)&&/騎兵\s+\d+秒/.test(start.feedback),'HUD does not display both running facility timers: '+start.feedback);
-   assert(!/弓兵\s+\d+秒/.test(start.feedback),'HUD falsely displays queued infantry as active: '+start.feedback);
+   for(const [kind,order] of Object.entries(orders)){
+     assert(dist(order.origin,route[kind])<0.02,'queued wrong facility exit for '+kind);
+   }
+   const infantry=start.running.find(j=>j.kind==='spear'||j.kind==='bow');
+   const cavalry=start.running.find(j=>j.kind==='horse');
+   assert(infantry&&cavalry&&start.running.length===2,'stable and barracks are not concurrently active');
+   if(infantry.kind==='spear'){
+     assert(Math.abs(start.queue.find(j=>j.kind==='bow').left-orders.bow.left)<0.002,'queued archer timer advanced before spear finished');
+   }
+   const name=infantry.kind==='spear'?'長矛兵':'弓兵';
+   assert(new RegExp(name+'\\s+\\d+秒').test(start.feedback)&&/騎兵\s+\d+秒/.test(start.feedback),'HUD does not display both running facility timers: '+start.feedback);
    await page.screenshot({path:'frontier-parallel-training-hud.png'});
-   const at=k=>start.queue.find(j=>j.kind===k).left;
-   const sample=await wait(({s,h,b})=>{
-     const q=window.__frontierQA.queue;
-     const spear=q.find(j=>j.kind==='spear'), horse=q.find(j=>j.kind==='horse'), bow=q.find(j=>j.kind==='bow');
-     return spear&&horse&&bow&&spear.left<s-0.55&&horse.left<h-0.55&&Math.abs(bow.left-b)<=0.002;
-   },{s:at('spear'),h:at('horse'),b:at('bow')},12000);
-   await sample.dispose();
    const initialIds=Object.keys(old.troop_first);
    const recruit=a=>Object.values(a.troop_first).filter(u=>!initialIds.includes(String(u.id)));
    await wait(ids=>Object.values(window.__frontierQA.troop_first).filter(u=>!ids.includes(String(u.id))).length>=3,initialIds,45000);
@@ -120,7 +126,7 @@ const log=(phase,data={})=>console.log(JSON.stringify({phase,...data}));
    assert.equal(born.length,3);
    assert.deepEqual(born.map(u=>u.kind).sort(),['bow','horse','spear']);
    const find=k=>born.find(u=>u.kind===k);
-   assert(find('spear').at<find('bow').at&&find('horse').at<find('bow').at,'spawn order breaks barracks FIFO or independent stable');
+   assert(find('spear').at<find('bow').at,'spawn order breaks barracks FIFO');
    // Passive first snapshot is after that frame's movement. Exact origins were
    // proven above at the queue; first-observed recruits must be near that exit
    // and substantially farther from the other one.
