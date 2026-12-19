@@ -2,7 +2,7 @@ name: Verify and capture Valley Crown 3D first session
 on:
   push:
     branches: [main]
-    paths: [rebuild/**]
+    paths: ["rebuild/**", "game/art/action_characters/**", ".github/workflows/rebuild-opening-evidence.yml"]
 permissions:
   contents: read
 jobs:
@@ -18,7 +18,10 @@ jobs:
         with:
           ref: be8c999317b0558cc6e574bdd884123ddd9c8449
           path: baseline
-          sparse-checkout: rebuild
+          sparse-checkout: |
+            rebuild
+            game/art/action_characters/interchange
+            game/art/action_characters/licenses
           persist-credentials: false
       - name: Check rules and capture both real opening viewports
         env:
@@ -35,18 +38,31 @@ jobs:
           "$engine" --headless --path rebuild --script tests/skirmish_contract.gd | tee "$out/checks.log"
           export LIBGL_ALWAYS_SOFTWARE=1
           "$engine" --headless --path rebuild --script tests/skirmish_matrix.gd | tee "$out/matches.log"
-          /usr/bin/python3 rebuild/tools/pull_fort.py
-          /usr/bin/python3 rebuild/tools/pull_settlement.py "$GITHUB_WORKSPACE/rebuild/art/settlement"
-          /usr/bin/python3 rebuild/tools/stage_landscape.py "$GITHUB_WORKSPACE/rebuild/art/landscape"
-          /usr/bin/python3 rebuild/tools/subset_frontier_fonts.py
-          bash rebuild/tools/stage_units.sh "$GITHUB_WORKSPACE"
-          mkdir -p baseline/rebuild/art
-          cp -R rebuild/art/fort baseline/rebuild/art/fort
-          cp -R rebuild/art/settlement baseline/rebuild/art/settlement
-          cp -R rebuild/art/landscape baseline/rebuild/art/landscape
-          cp -R rebuild/art/frontier_units baseline/rebuild/art/frontier_units
-          cp -R rebuild/ui/fonts baseline/rebuild/ui/
-          /usr/bin/python3 baseline/rebuild/tools/subset_frontier_fonts.py
+          stage_and_record() (
+            cd "$1"
+            git rev-parse HEAD >"$out/$2.source"
+            git ls-tree -r HEAD rebuild game/art/action_characters >"$out/$2.source-tree"
+            /usr/bin/python3 rebuild/tools/pull_fort.py
+            /usr/bin/python3 rebuild/tools/pull_settlement.py "$PWD/rebuild/art/settlement"
+            /usr/bin/python3 rebuild/tools/stage_landscape.py "$PWD/rebuild/art/landscape"
+            /usr/bin/python3 rebuild/tools/subset_frontier_fonts.py
+            bash rebuild/tools/stage_units.sh "$PWD"
+            cd rebuild
+            find art ui/fonts -type f ! -name '*.import' -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum >"$out/$2.assets.sha256"
+            test -s "$out/$2.assets.sha256"
+          )
+          stage_and_record "$GITHUB_WORKSPACE/baseline" before
+          stage_and_record "$GITHUB_WORKSPACE" after
+          {
+            echo 'Capture: scripted native gameplay fixture, 960x540; not phone hardware or a live release.'
+            echo 'Baseline and candidate assets staged from their own source recipes.'
+            if cmp -s "$out/before.assets.sha256" "$out/after.assets.sha256"; then
+              echo 'Staged files byte-identical; this is not evidence of an imported model replacement.'
+            else
+              echo 'Staged files differ. Inspect the two inventories and source trees to attribute the visible change.'
+            fi
+            echo 'Layout comparison only: this legacy fixture does not assert matched camera, plots and selected HUD state.'
+          } >"$out/PROVENANCE.txt"
           timeout 120s "$engine" --headless --path baseline/rebuild --editor --import --quit >"$out/baseline-import.log" 2>&1
           timeout 180s "$engine" --headless --path rebuild --editor --import --quit >"$out/import.log" 2>&1
           VC_REQUIRE_FORT=1 VC_REQUIRE_SETTLEMENT_MODELS=1 "$engine" --headless --path rebuild --script tests/realm_contract.gd | tee "$out/realm-checks.log"
