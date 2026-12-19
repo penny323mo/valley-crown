@@ -310,9 +310,25 @@ func button(parent:Node,value:String,p:Vector2,sz:Vector2,action:Callable)->Butt
 		b.add_theme_stylebox_override(k,panel_style(fill))
 	b.add_theme_color_override("font_color",IVORY);b.pressed.connect(action);parent.add_child(b);return b
 
+var hud_top:Panel
+var hud_lower:Panel
+var hud_reset:Button
+var hud_credits:Button
+
+func layout_hud():
+	var frame=get_viewport().get_visible_rect().size
+	hud_top.size.x=frame.x-36.0
+	hud_lower.position.y=frame.y-108.0
+	hud_lower.size.x=frame.x-34.0
+	hud_reset.position.x=hud_top.size.x-23.0-hud_reset.size.x
+	hud_credits.position.x=hud_reset.position.x-11.0-hud_credits.size.x
+	for panel in [start_menu,results_menu,credits_menu]:
+		panel.position.x=roundf((frame.x-panel.size.x)*0.5)
+
 func make_hud():
 	canvas=CanvasLayer.new();add_child(canvas)
 	var top=plate(canvas,Vector2(18,14),Vector2(924,55))
+	hud_top=top
 	title=label(top,"霧谷王旗　／　雙旗渡口",Vector2(14,7),15,GOLD)
 	treasury=label(top,"",Vector2(260,15),16)
 	var mission=plate(canvas,Vector2(18,77),Vector2(582,36))
@@ -321,6 +337,7 @@ func make_hud():
 	objective.add_theme_color_override("font_outline_color",Color("#1c251f"))
 	objective.add_theme_constant_override("outline_size",7)
 	var lower=plate(canvas,Vector2(17,432),Vector2(926,95))
+	hud_lower=lower
 	focus=label(lower,"",Vector2(15,8),16,GOLD)
 	feedback=label(lower,"",Vector2(15,32),14)
 	mobile=Mobile.new();canvas.add_child(mobile)
@@ -344,6 +361,7 @@ func make_hud():
 	button(lower,"採鐵",Vector2(152,58),Vector2(60,31),func():to_workers([2,0,3]))
 	var reset=button(top,"戰役簡報",Vector2(790,7),Vector2(111,40),show_briefing)
 	reset.tooltip_text="返回陣營選擇"
+	hud_reset=reset
 	for i in Match.SITES.size():
 		var node=label(canvas,FrontierLocale.LOCATIONS[i],Vector2.ZERO,12)
 		node.add_theme_color_override("font_outline_color",Color("#20261d"));node.add_theme_constant_override("outline_size",6)
@@ -378,7 +396,7 @@ func make_hud():
 	button(result_body,"再戰一場",Vector2(8,168),Vector2(220,48),func():begin(realm_faction))
 	button(result_body,"更換陣營",Vector2(253,168),Vector2(226,48),show_briefing)
 	results_menu.hide()
-	button(top,"製作名單",Vector2(675,7),Vector2(104,40),func():credits_menu.visible=not credits_menu.visible)
+	hud_credits=button(top,"製作名單",Vector2(675,7),Vector2(104,40),func():credits_menu.visible=not credits_menu.visible)
 	credits_menu=PanelContainer.new();credits_menu.position=Vector2(174,136)
 	credits_menu.add_theme_stylebox_override("panel",panel_style(Color("#17201ffa"),GOLD))
 	canvas.add_child(credits_menu)
@@ -391,6 +409,8 @@ func make_hud():
 	label(credits,"改動：比例、方向、材質與用途。完整授權見專案。",Vector2(9,174),14,MUTED)
 	button(credits,"返回",Vector2(9,209),Vector2(103,39),func():credits_menu.hide())
 	credits_menu.hide()
+	get_viewport().size_changed.connect(layout_hud)
+	layout_hud.call_deferred()
 
 func show_briefing():
 	results_menu.hide();deployed=false;mobile.reset_gesture();fog_layer.hide();start_menu.show();apply_fog()

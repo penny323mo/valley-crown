@@ -3,6 +3,10 @@ extends Node
 func _ready():
 	if not OS.has_feature("web"):return
 	var t=Timer.new();t.wait_time=0.15;add_child(t);t.timeout.connect(snapshot);t.start()
+var last_touch=Vector2.INF
+func _input(event:InputEvent):
+	if event is InputEventScreenTouch and event.pressed:
+		last_touch=event.position
 func xy(p:Vector2)->Array:return [p.x,p.y]
 func snapshot():
 	var realm=get_tree().current_scene
@@ -10,6 +14,9 @@ func snapshot():
 	var v=realm.get_viewport().get_visible_rect().size
 	var screen=realm.get_viewport().get_screen_transform()
 	var s={"size":xy(v),"zoom":realm.zoom,"pan":xy(realm.pan),"deployed":realm.deployed,"buttons":{},"selected":realm.selected.duplicate(),"units":[],"plots":[],"cottages":realm.cottages.size(),"jobs":realm.building_jobs.size()}
+	var active:Rect2=screen*realm.get_viewport().get_visible_rect()
+	s.active_rect=[active.position.x,active.position.y,active.size.x,active.size.y]
+	if last_touch.is_finite():s.last_touch=xy(screen*last_touch)
 	for n in realm.find_children("*","Button",true,false):
 		if n.is_visible_in_tree() and not n.disabled:s.buttons[n.get_meta("qa_action",n.text)]=xy(screen*n.get_global_rect().get_center())
 	if realm.deployed:

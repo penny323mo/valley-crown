@@ -22,7 +22,13 @@ const assert=require('node:assert/strict');
    console.log(JSON.stringify({phase:"tap",width,height,mobile,pointer:[x,y],requested:pt,canvasRect:bb,pixels}));
    if(mobile) await page.touchscreen.tap(x,y); else await page.mouse.click(x,y);
   }
-  const start=(await state()).buttons;
+  const opened=await state();
+  const surface=await page.locator('canvas').evaluate(c=>[c.width,c.height]);
+  const [ox,oy,aw,ah]=opened.active_rect;
+  assert(Math.abs(ox)<=2 && Math.abs(oy)<=2 && Math.abs(aw-surface[0])<=2 && Math.abs(ah-surface[1])<=2,
+    'Godot active area must fill canvas: '+JSON.stringify({surface,active:opened.active_rect}));
+  console.log(JSON.stringify({phase:'active-viewport',width,height,canvasPixels:surface,active:opened.active_rect}));
+  const start=opened.buttons;
   await click(start.begin_wardens || start[Object.keys(start).find(k=>/March with Stoneward/i.test(k))]);
   await page.waitForFunction(()=>window.__frontierQA.deployed&&window.__frontierQA.units.length>=2);
   await page.waitForFunction(()=>window.__frontierQA.units.every(u=>Math.hypot(u.pos[0]-u.goal[0],u.pos[1]-u.goal[1])<1.5));
@@ -144,6 +150,13 @@ const assert=require('node:assert/strict');
    console.log(JSON.stringify({phase:'full-rematch',after:fresh.session_time,faction:fresh.faction,outcome:fresh.outcome}));
   }
   if(mobile){
+   for(const x of [24,width-24]){
+    const y=Math.round(height*0.48);
+    const expected=[x*surface[0]/width,y*surface[1]/height];
+    await page.touchscreen.tap(x,y);
+    await page.waitForFunction(pt=>window.__frontierQA.last_touch?.every((n,i)=>Math.abs(n-pt[i])<=2),expected,{timeout:7000});
+    console.log(JSON.stringify({phase:'edge-touch',width,height,expected,seen:(await state()).last_touch}));
+   }
    const old=await state(), px=Math.floor(width*0.5), py=Math.floor(height*0.43);
    const pair=(dist,shift=0)=>[{x:px-dist+shift,y:py,id:1},{x:px+dist+shift,y:py,id:2}];
    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:pair(30)});
