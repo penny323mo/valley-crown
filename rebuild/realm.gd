@@ -314,11 +314,28 @@ var hud_top:Panel
 var hud_lower:Panel
 var hud_reset:Button
 var hud_credits:Button
+var command_view:String="build"
+var selection_context:String=""
+var command_tabs:Dictionary={}
+var stop_placement:Button
+
+func set_command_view(view:String):
+	command_view=view
+	mobile.set_command_view(view)
+	for key in command_tabs:
+		command_tabs[key].set_pressed_no_signal(key==view)
+
+func cancel_construction_preview():
+	if not placement:return
+	placement=false
+	placement_kind="cottage"
+	hint="已取消選址。"
+	refresh_hud()
 
 func layout_hud():
 	var frame=get_viewport().get_visible_rect().size
 	hud_top.size.x=frame.x-36.0
-	hud_lower.position.y=frame.y-108.0
+	hud_lower.position.y=frame.y-133.0
 	hud_lower.size.x=frame.x-34.0
 	hud_reset.position.x=hud_top.size.x-23.0-hud_reset.size.x
 	hud_credits.position.x=hud_reset.position.x-11.0-hud_credits.size.x
@@ -336,17 +353,19 @@ func make_hud():
 	objective=label(mission,"",Vector2(12,6),14)
 	objective.add_theme_color_override("font_outline_color",Color("#1c251f"))
 	objective.add_theme_constant_override("outline_size",7)
-	var lower=plate(canvas,Vector2(17,432),Vector2(926,95))
+	var lower=plate(canvas,Vector2(17,407),Vector2(926,120))
 	hud_lower=lower
 	focus=label(lower,"",Vector2(15,8),16,GOLD)
-	feedback=label(lower,"",Vector2(15,32),14)
+	feedback=label(lower,"",Vector2(15,32),15)
+	feedback.size.x=890
+	feedback.clip_text=true
 	mobile=Mobile.new();canvas.add_child(mobile)
 	mobile.world_tap.connect(world_tap)
 	mobile.world_box.connect(world_box)
 	mobile.camera_gesture.connect(camera_gesture)
 	mobile.action_requested.connect(dock_action)
 	var entries=[]
-	for item in [["spear","長矛兵","spearman"],["bow","弓兵","archer"],["horse","騎兵","cavalry"],["cottage","民居","house"],["barracks","兵營","barracks"],["stable","馬廄","stable"],["camp","佔據點",""],["age","升時代",""]]:
+	for item in [["spear","長矛兵","spearman"],["bow","弓兵","archer"],["horse","騎兵","cavalry"],["cottage","民居","house"],["barracks","兵營","barracks"],["stable","馬廄","stable"],["camp","佔據點",""],["age","升時代",""],["labor_food","採糧",""],["labor_wood","伐木",""],["labor_iron","採鐵",""]]:
 		entries.append({"id":item[0],"label":item[1],"icon":null if item[2]=="" else load("res://ui/"+item[2]+".svg"),"hint":item[1]})
 	mobile.install_actions(entries)
 	for action in mobile.actions:
@@ -356,9 +375,21 @@ func make_hud():
 		b.add_theme_font_size_override("font_size",12)
 		b.add_theme_stylebox_override("normal",panel_style(Color("#2b3029"),Color("#635943")))
 		b.add_theme_stylebox_override("pressed",panel_style(Color("#524332"),GOLD))
-	button(lower,"採糧",Vector2(15,58),Vector2(63,31),func():to_workers([4,1,0]))
-	button(lower,"伐木",Vector2(82,58),Vector2(66,31),func():to_workers([1,4,0]))
-	button(lower,"採鐵",Vector2(152,58),Vector2(60,31),func():to_workers([2,0,3]))
+	for i in 3:
+		var mode:String=["build","army","labor"][i]
+		var name_text:String=["建設","軍務","勞力"][i]
+		var tab=button(lower,name_text,Vector2(15+i*82,49),Vector2(76,75),func():set_command_view(mode))
+		tab.toggle_mode=true
+		tab.set_meta("qa_action","tab_"+mode)
+		command_tabs[mode]=tab
+	stop_placement=button(lower,"取消選址",Vector2(274,49),Vector2(112,75),cancel_construction_preview)
+	stop_placement.set_meta("qa_action","cancel_build")
+	stop_placement.hide()
+	for kind in BUILD:
+		var afford:Button=mobile.actions[kind]
+		afford.text="%s  %d" % [BUILD[kind].name,BUILD[kind].cost]
+		afford.tooltip_text="木材 %d，施工 %d 秒" % [BUILD[kind].cost,BUILD[kind].seconds]
+	set_command_view("build")
 	var reset=button(top,"戰役簡報",Vector2(790,7),Vector2(111,40),show_briefing)
 	reset.tooltip_text="返回陣營選擇"
 	hud_reset=reset
@@ -416,6 +447,7 @@ func show_briefing():
 	results_menu.hide();deployed=false;mobile.reset_gesture();fog_layer.hide();start_menu.show();apply_fog()
 func begin(key:String):
 	realm_faction=key;results_menu.hide()
+	selection_context="";set_command_view("build")
 	m=Match.new(key);m.route_grid=route_grid;m.external_labor=true;m.production_gate=production_origin;m.player_can_see=func(point):return scout.state(point)==Scout.VISIBLE
 	labor=Labor.new(m,route_grid)
 	construction=Construction.new(labor,route_grid);labor.construction=construction.worker_tick
@@ -528,7 +560,23 @@ func refresh_hud():
 	treasury.text="糧食 %d　 木材 %d　 鐵礦 %d　 ／　 時代 %d" % [s.bank[0],s.bank[1],s.bank[2],s.age]
 	var faction=FrontierLocale.HOUSE[m.sides[0].faction]
 	var total=0.0 if labor==null else labor.delivered[0]
-	focus.text="%s　／　部隊 %d　村民 %d　／　勞力 %d　／　已交付 %d" % [faction,selected.size(),selected_workers.size(),5+extra_workers,total]
+	var context="build" if not selected_workers.is_empty() else ("army" if not selected.is_empty() else "")
+	if context!=selection_context:
+		selection_context=context
+		if not context.is_empty() and not placement:set_command_view(context)
+	if placement:
+		focus.text="興建%s　／　木材 %d" % [BUILD[placement_kind].name,BUILD[placement_kind].cost]
+	elif not selected_workers.is_empty():
+		var carried:float=0.0
+		for worker in labor.units:
+			if worker.id in selected_workers:carried+=worker.carry
+		focus.text="村民 %d　／　攜帶 %.0f　／　已交付 %d" % [selected_workers.size(),carried,total]
+	elif not selected.is_empty():
+		focus.text="部隊 %d　／　點地面行軍、點敵人攻擊" % selected.size()
+	else:
+		focus.text="%s　／　村民 %d　／　已交付 %d" % [faction,5+extra_workers,total]
+	stop_placement.visible=placement and deployed and m.winner<0
+	for tab in command_tabs.values():tab.disabled=placement or not deployed or m.winner>=0
 	var enemy_hp="未偵察"
 	if not deployed or scout.state(Match.SITES[4])==Scout.VISIBLE:
 		enemy_hp="%d 生命" % maxf(m.sides[1].hp,0)
@@ -670,6 +718,9 @@ func position_from_pixel(p:Vector2)->Variant:
 	return Plane(Vector3.UP,0).intersects_ray(camera.project_ray_origin(p),camera.project_ray_normal(p))
 func dock_action(id:String):
 	match id:
+		"labor_food":to_workers([4,1,0])
+		"labor_wood":to_workers([1,4,0])
+		"labor_iron":to_workers([2,0,3])
 		"spear","bow","horse":train(id)
 		"cottage","barracks","stable":arm_building(id)
 		"age":advance()

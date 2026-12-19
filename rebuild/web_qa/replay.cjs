@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 (async()=>{
  const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  try {
- for(const [width,height,mobile] of [[960,540,false],[844,390,true],[568,320,true]]){
+ for(const [width,height,mobile] of [[844,390,true],[568,320,true],[960,540,false]]){
   const page=await browser.newPage({viewport:{width,height},hasTouch:mobile,isMobile:mobile,deviceScaleFactor:1});
   const errs=[]; page.on('pageerror',e=>errs.push(String(e)));
   await page.goto('http://127.0.0.1:8080',{waitUntil:'domcontentloaded',timeout:60000});
@@ -84,8 +84,25 @@ const assert=require('node:assert/strict');
    console.log(JSON.stringify({phase:'move-after-box',width,height,group:group.map(old=>{const u=post.units.find(x=>x.id===old.id);return {id:u.id,goalDelta:changed({before:old.goal,after:u.goal}),displacement:changed({before:old.pos,after:u.pos})};})}));
    await page.screenshot({path:'frontier-box-move-'+width+'x'+height+'.png'});
   }
+  if(!(await state()).buttons.cottage)await click((await state()).buttons.tab_build);
+  await page.waitForFunction(()=>window.__frontierQA.buttons.cottage);
   const actions=(await state()).buttons;
   const build=actions.cottage || actions[Object.keys(actions).find(k=>/(cottage|house)/i.test(k))];
+  if(mobile){
+   for(const key of ['cottage','barracks','stable','tab_build','tab_army','tab_labor']){
+    const box=(await state()).hitboxes[key];
+    assert(box&&box[2]*width/surface[0]>=44&&box[3]*height/surface[1]>=44,'touch target too small: '+JSON.stringify({width,key,box}));
+   }
+   const initial=await state();
+   await click(build);
+   await page.waitForFunction(()=>window.__frontierQA.placement&&window.__frontierQA.buttons.cancel_build);
+   await click((await state()).buttons.cancel_build);
+   await page.waitForFunction(()=>!window.__frontierQA.placement);
+   const cancelled=await state();
+   assert.equal(cancelled.jobs,initial.jobs,'cancel did not create a construction job');
+   assert(cancelled.bank[1]>=initial.bank[1],'cancel did not spend wood');
+   console.log(JSON.stringify({phase:'build-cancel-safe',width,height,targets:cancelled.hitboxes}));
+  }
   await click(build);await click((await state()).plots.at(-1));
   await page.waitForFunction(()=>window.__frontierQA.jobs+window.__frontierQA.cottages>=1);
   await page.screenshot({path:'frontier-'+width+'x'+height+'.png'});
@@ -105,7 +122,9 @@ const assert=require('node:assert/strict');
        (window.__frontierQA.production.includes('barracks')&&window.__frontierQA.bank[0]>=30&&window.__frontierQA.bank[1]>=20),null,{timeout:140000});
      battle=await state();
      if(!battle.results_visible){
-      await click(battle.buttons.spear);
+    if(!(await state()).buttons.spear)await click((await state()).buttons.tab_army);
+    await page.waitForFunction(()=>window.__frontierQA.buttons.spear);
+      await click((await state()).buttons.spear);
       console.log(JSON.stringify({phase:'recruit-from-barracks',production:battle.production,bank:battle.bank}));
       await page.screenshot({path:'frontier-full-barracks.png'});
      }

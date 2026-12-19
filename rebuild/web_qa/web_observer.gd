@@ -15,10 +15,16 @@ func snapshot():
 	var screen=realm.get_viewport().get_screen_transform()
 	var s={"size":xy(v),"zoom":realm.zoom,"pan":xy(realm.pan),"deployed":realm.deployed,"buttons":{},"selected":realm.selected.duplicate(),"units":[],"plots":[],"cottages":realm.cottages.size(),"jobs":realm.building_jobs.size()}
 	var active:Rect2=screen*realm.get_viewport().get_visible_rect()
+	s.hitboxes={}
 	s.active_rect=[active.position.x,active.position.y,active.size.x,active.size.y]
 	if last_touch.is_finite():s.last_touch=xy(screen*last_touch)
 	for n in realm.find_children("*","Button",true,false):
-		if n.is_visible_in_tree() and not n.disabled:s.buttons[n.get_meta("qa_action",n.text)]=xy(screen*n.get_global_rect().get_center())
+		if n.is_visible_in_tree() and not n.disabled:
+			var key:String=n.get_meta("qa_action",n.text)
+			s.buttons[key]=xy(screen*n.get_global_rect().get_center())
+			var hit:Rect2=screen*n.get_global_rect()
+			s.hitboxes[key]=[hit.position.x,hit.position.y,hit.size.x,hit.size.y]
+	s.placement=realm.placement
 	if realm.deployed:
 		s.bank=realm.m.bank(0)
 		s.production=realm.facilities.keys()

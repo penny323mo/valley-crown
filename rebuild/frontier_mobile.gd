@@ -12,6 +12,17 @@ var selecting=false
 var dock:HBoxContainer
 var actions={}
 var screen_safe=Rect2()
+var command_view:String=""
+const SECTIONS={"build":["cottage","barracks","stable"],"army":["spear","bow","horse","camp","age"],"labor":["labor_food","labor_wood","labor_iron"]}
+
+func set_command_view(view:String):
+	if command_view==view:return
+	command_view=view
+	for id in actions:
+		actions[id].visible=id in SECTIONS.get(view,[])
+	dock.queue_sort()
+	dock.reset_size()
+	layout.call_deferred()
 const SILHOUETTES={
 	"spear":'<path d="M8 39 34 13l7-5-3 9-5 1L10 41z"/>',
 	"bow":'<path d="M13 8c25 5 28 22 13 33l-2-4c12-8 10-19-10-25zM14 8l13 32 3-1L17 8z"/>',
@@ -55,7 +66,7 @@ func install_actions(entries:Array):
 		b.text=entry.get("label","")
 		b.icon=entry.get("icon",icon_for(entry.id))
 		b.tooltip_text=entry.get("hint",b.text)
-		b.custom_minimum_size=Vector2(54,50)
+		b.custom_minimum_size=Vector2(102,75)
 		b.add_theme_constant_override("icon_max_width",22)
 		var id:String=entry.id
 		b.pressed.connect(func():action_requested.emit(id))
