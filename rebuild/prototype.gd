@@ -32,10 +32,11 @@ func _ready():
 	worker=OptionButton.new();bar.add_child(worker)
 	for name in ["Balanced","Food focus","Wood focus","Iron focus"]:worker.add_item(name)
 	worker.item_selected.connect(func(i):match_state.set_workers(0,[[2,2,1],[4,1,0],[1,4,0],[2,0,3]][i]))
-	faction_button=OptionButton.new();bar.add_child(faction_button)
+	var match_controls=HBoxContainer.new();match_controls.position=Vector2(671,28);add_child(match_controls)
+	faction_button=OptionButton.new();match_controls.add_child(faction_button)
 	faction_button.add_item("Stoneward")
 	faction_button.add_item("Ash Riders")
-	add_button(bar,"New Match",restart)
+	add_button(match_controls,"New Match",restart)
 	refresh_costs()
 func restart():
 	match_state=Match.new("wardens" if faction_button.selected==0 else "riders")
