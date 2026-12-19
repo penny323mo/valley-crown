@@ -70,9 +70,14 @@ jobs:
             else
               status=$?
             fi
-            # Godot 4.6.3 occasionally aborts in the parallel font importer.
-            # Retain the first log/cache; retry that precise engine failure once.
-            if [[ "$status" != 134 && "$status" != 139 ]] || ! grep -q 'propagate_notification()' "$log"; then
+            # Godot 4.6.3 has either aborted in the importer notification
+            # handler or timed out repeating the same CJK font progress line.
+            # Retry these precise signatures once, preserving all diagnostics.
+            if [[ "$status" == 134 || "$status" == 139 ]] && grep -q 'propagate_notification()' "$log"; then
+              echo "Retrying importer notification abort for $root" >&2
+            elif [[ "$status" == 124 ]] && [[ "$(tail -n 12 "$log" | grep -c 'reimport.*field_display_hk\.otf' || true)" -ge 10 ]]; then
+              echo "Retrying stalled field_display_hk.otf importer for $root" >&2
+            else
               cat "$log" >&2
               return "$status"
             fi
