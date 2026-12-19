@@ -1,5 +1,6 @@
 extends RefCounted
 ## Original chestnut cavalry, oriented along -Z like the ground-order adapter.
+const Anatomy=preload("res://frontier_horse_sculpt.gd")
 static var mats:Dictionary={}
 static var sphere:SphereMesh
 const HIP_UPPER=0.337
@@ -25,18 +26,10 @@ static func limb(parent:Node3D,a:Vector3,b:Vector3,rx:float,tint:Color)->MeshIns
 static func build(view:Node3D,tint:Color):
 	var body=Node3D.new();view.add_child(body)
 	var coat=Color("#62422d");var lower=Color("#382c23");var dark=Color("#262322")
-	oval(body,Vector3(0,0.64,0.05),Vector3(0.23,0.24,0.49),coat)
-	oval(body,Vector3(0,0.66,0.34),Vector3(0.25,0.24,0.26),coat)
-	oval(body,Vector3(0,0.72,-0.26),Vector3(0.22,0.27,0.24),coat)
-	limb(body,Vector3(0,0.73,-0.23),Vector3(0,1.07,-0.48),0.159,coat)
-	limb(body,Vector3(0,1.10,-0.48),Vector3(0,0.96,-0.76),0.105,coat)
-	oval(body,Vector3(0,0.958,-0.72),Vector3(0.088,0.060,0.103),lower)
-	for x in [-0.065,0.065]:
-		limb(body,Vector3(x,1.12,-0.48),Vector3(x*1.19,1.27,-0.45),0.024,lower)
-		oval(body,Vector3(x*1.48,1.086,-0.546),Vector3(0.012,0.011,0.014),dark)
-		limb(body,Vector3(x*1.35,1.02,-0.68),Vector3(x*1.30,1.22,-0.27),0.011,lower)
-	limb(body,Vector3(0,0.85,-0.30),Vector3(0,1.16,-0.47),0.053,dark)
-	limb(body,Vector3(0,0.72,0.48),Vector3(0,0.26,0.76),0.058,dark)
+	var coat_model=MeshInstance3D.new()
+	coat_model.name="SculptedHorse"
+	coat_model.mesh=Anatomy.coat()
+	body.add_child(coat_model)
 	var legs:Array[Dictionary]=[]
 	for z in [-0.27,0.32]:
 		for x in [-0.14,0.14]:
@@ -45,7 +38,10 @@ static func build(view:Node3D,tint:Color):
 			var ankle=hip+Vector3(0,-0.57,0.021)
 			var lower_limb=limb(body,knee,ankle,0.036,lower)
 			var upper_limb=limb(body,hip,knee,0.069,coat)
+			upper_limb.mesh=Anatomy.limb("upper");upper_limb.material_override=null
+			lower_limb.mesh=Anatomy.limb("lower");lower_limb.material_override=null
 			var hoof=oval(body,ankle,Vector3(0.056,HOOF_SOLE,0.072),dark)
+			hoof.mesh=Anatomy.hoof();hoof.material_override=null
 			legs.append({"hip":hip,"upper":upper_limb,"lower":lower_limb,"hoof":hoof})
 
 	oval(body,Vector3(0,0.85,0.05),Vector3(0.253,0.064,0.245),tint.darkened(0.24))

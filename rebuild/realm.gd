@@ -10,6 +10,7 @@ const Settlement=preload("res://frontier_settlement.gd")
 const FrontierArt=preload("res://frontier_art.gd")
 const Rigs=preload("res://frontier_units.gd")
 const Mobile=preload("res://frontier_mobile.gd")
+const BridgeArt=preload("res://frontier_bridge.gd")
 const FordArt=preload("res://frontier_ford.gd")
 const Scout=preload("res://frontier_scout.gd")
 const Grid=preload("res://frontier_grid.gd")
@@ -247,10 +248,7 @@ func landscape():
 	art_work.ribbon(self,bends,2.10,0.033,1)
 	var road=[field(Match.SITES[0]),Vector3(-7,0,1),Vector3(-4,0,2.4),Vector3(-1.5,0,3.44),Vector3(2.2,0,3.45),Vector3(6,0,1.6),field(Match.SITES[4])]
 	art_work.ribbon(self,road,1.03,0.028,0)
-	var bridge=Node3D.new();add_child(bridge)
-	for i in 16:
-		block(bridge,Vector3(-1.38+i*0.196,0.10,3.45),Vector3(0.183,0.14,0.88),"#554c3a" if i%4 else "#655744")
-	for signum in [-1,1]:block(bridge,Vector3(0.11,0.29,3.45+signum*0.42),Vector3(3.11,0.12,0.09),"#483c2b")
+	var bridge=BridgeArt.new().make();add_child(bridge)
 	map_props.append({"visual":bridge,"point":Match.SITES[2]})
 	var shallow=FordArt.new().make(field(Grid.FORD));add_child(shallow)
 	# Preserve later forest and boulder positions from the old ford fixture.

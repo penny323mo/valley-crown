@@ -1,6 +1,7 @@
 extends SceneTree
 const U=preload("res://frontier_units.gd")
 const Mount=preload("res://frontier_mount.gd")
+const Horse=preload("res://frontier_horse_sculpt.gd")
 const W=preload("res://frontier_equipment.gd")
 const A=preload("res://frontier_ash_archer.gd")
 func fit_check()->bool:
@@ -57,6 +58,21 @@ func verify_riders(p:Node3D)->bool:
 	return true
 
 func mount_pose_check(mounted:Node3D)->bool:
+	var coat=mounted.find_child("SculptedHorse",true,false) as MeshInstance3D
+	if coat==null or coat.mesh!=Horse.coat() or coat.mesh.get_surface_count()!=1:
+		printerr("Expected single cached sculpted cavalry coat, not primitive stack")
+		return false
+	var shape=coat.mesh.get_aabb()
+	var mid=coat.mesh.surface_get_arrays(0)
+	var tri_count=float(mid[Mesh.ARRAY_INDEX].size())/3.0
+	if shape.position.z> -0.86 or shape.end.z<0.79 or shape.end.y<1.35 or shape.size.x<0.44 or tri_count>850 or tri_count<500:
+		printerr("Sculpt profile or geometry budget failed: ",[shape,tri_count])
+		return false
+	for leg in mounted.get_meta("mount_legs",[]):
+		if leg.upper.mesh!=Horse.limb("upper") or leg.lower.mesh!=Horse.limb("lower") or leg.hoof.mesh!=Horse.hoof() or not is_equal_approx(leg.hoof.mesh.get_aabb().position.y,-1.0):
+			printerr("Cavalry sculpt must retain the IK-solved hoof sole")
+			return false
+	print("Continuous cavalry anatomy: ",tri_count," triangles in one cached opaque surface; extends nose/ear/tail")
 	var grip=mounted.get_meta("mount_grip") as Node3D
 	var lance=mounted.get_meta("mount_lance") as Node3D
 	var shaft=lance.get_node("ContinuousShaft") as MeshInstance3D
