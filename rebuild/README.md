@@ -1,0 +1,41 @@
+# Valley Crown — rebuild, not a patch to the old game
+
+The existing GitHub Pages release and its saves are unchanged. This isolated
+Godot project is an original playable **mechanics prototype**, not the visual
+style target or a public release. Its 2D board makes the game logic observable
+before work on the 3D presentation.
+
+## First playable slice
+
+Two sides compete for three finite resource sites. Assign five workers to food,
+wood and iron; paying to claim an uncontested site requires a unit physically
+nearby. Train a timed army, choose between immediate troops, Age II cavalry and
+forward expansion, then attack the rival keep. Spear, bow and cavalry counter
+different targets. Enemy production and expansion spend the same resources as
+the player; the factions have differing gather strengths for now.
+
+### What would make the next slice worth playing
+
+- **Reconnaissance and expansion:** information costs time; no free reveal or
+  remote build. Losing an outpost should force rerouting, not end the match.
+- **Asymmetric factions:** distinct openings and production trees, a unit or
+  ability on each side that changes positioning, and at least two viable routes
+  to contest the central site. The prototype's yield bonuses alone are not
+  enough. Witness a real player-vs-AI loss and win before calling it balanced.
+- **Mobile input:** one-finger drag box; two-finger map and pinch; tap targets
+  with contextual intent and no command mode. Preserve readable objectives,
+  costs and placement feedback in narrow landscape.
+- **Art:** original Godot gameplay footage only. Use reference imagery to judge
+  shaped daylight, matte material breakup and foreground/background separation,
+  not to copy assets or introduce cinematic blur into play. First art target:
+  one believable stone-and-timber settlement readable at actual phone zoom.
+  Use matching camera, simulation state and resolution in before/after evidence.
+- **Release:** a newly designed public build is optional only after a real
+  complete match and mobile Web playtest. Never overwrite existing saves or
+  silently switch away from GitHub Pages.
+
+Run from this directory:
+```sh
+godot --path .
+godot --headless --path . --script tests/skirmish_contract.gd
+```

@@ -1,0 +1,42 @@
+extends SceneTree
+const Match=preload("res://skirmish.gd")
+var count=0
+var failed=0
+func check(value:bool,label:String):
+	count+=1
+	if not value:
+		printerr(label)
+		failed+=1
+func _initialize():call_deferred("run")
+func elapsed(m,seconds:int):
+	for i in seconds*20:m.step(0.05)
+func run():
+	var m=Match.new();m.ai_enabled=false
+	var bank=m.bank(0)
+	check(not m.enqueue(0,"horse") and m.bank(0)==bank,"locked horse cannot charge")
+	check(m.enqueue(0,"spear"),"funded training")
+	check(m.bank(0)==[45.0,55.0,18.0],"pay exactly once")
+	elapsed(m,5);check(m.troops.is_empty(),"training not instant")
+	elapsed(m,2);check(m.troops.size()==1,"training completes")
+	check(not m.set_workers(0,[5,2,0]),"reject duplicate assigned workers")
+	check(m.set_workers(0,[2,2,1]),"accept exactly five assigned workers")
+	check(not m.expand(0,1),"no remote claim")
+	m.order(0,Match.SITES[1]);elapsed(m,10)
+	check(m.expand(0,1),"units secure first expansion")
+	check(not m.expand(0,1),"cannot pay twice for owned camp")
+	m.site_state[0].stock[1]=0.0
+	var before=m.site_state[1].stock[1]
+	elapsed(m,1);check(m.site_state[1].stock[1]<before,"expansion feeds economy after home is exhausted")
+	check(m.damage("spear","horse")>m.damage("spear","bow") and m.damage("bow","spear")>m.damage("bow","horse") and m.damage("horse","bow")>m.damage("horse","spear"),"counter triangle")
+	var a=Match.new();elapsed(a,90)
+	check(a.serial>0 and a.troops.any(func(u):return u.team==1),"AI creates real units")
+	check(a.site_state[3].owner==1,"AI expands")
+	var v=Match.new();v.ai_enabled=false
+	for i in 6:v.spawn(0,"spear")
+	v.order(0,Match.SITES[4]);elapsed(v,75)
+	check(v.winner==0,"ordinary army can destroy opposing keep")
+	var p=load("res://prototype.tscn").instantiate();root.add_child(p)
+	await process_frame
+	check(p.scores!=null and p.match_state.sides.size()==2,"playable scene loads")
+	print(JSON.stringify({"checks":count,"failed":failed}))
+	quit(1 if failed else 0)

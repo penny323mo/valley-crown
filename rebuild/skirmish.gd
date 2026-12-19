@@ -1,0 +1,142 @@
+extends RefCounted
+# Original vertical slice. Seconds are simulated, not tied to render FPS.
+const TYPES = {
+	"spear": {"cost":[30,20,0],"seconds":6,"hp":95,"hit":12,"range":33.0,"speed":40.0},
+	"bow": {"cost":[20,38,0],"seconds":7,"hp":66,"hit":13,"range":104.0,"speed":36.0},
+	"horse": {"cost":[52,10,18],"seconds":9,"hp":116,"hit":18,"range":31.0,"speed":69.0}
+}
+const SITES = [Vector2(108,270),Vector2(289,118),Vector2(460,371),Vector2(650,116),Vector2(804,270)]
+const FIELD = Rect2(22,88,916,335)
+const COUNTER = {"spear":"horse","bow":"spear","horse":"bow"}
+const STOCK = [[90,95,42],[70,150,33],[130,65,95],[70,150,33],[90,95,42]]
+var sides=[]
+var site_state=[]
+var troops=[]
+var now=0.0
+var winner=-1
+var serial=0
+var next_enemy_action=2.0
+var ai_enabled=true
+func _init():
+	for team in 2:
+		sides.append({"bank":[75.0,75.0,18.0],"workers":[2,2,1],"queue":[],"age":1,"hp":820.0,"rally":SITES[team*4]})
+	for i in SITES.size():
+		site_state.append({"stock":STOCK[i].map(func(n):return float(n)),"owner":0 if i==0 else (1 if i==4 else -1),"hp":160.0})
+func bank(team:int)->Array: return sides[team].bank.duplicate()
+func pay(team:int,cost:Array)->bool:
+	var b=sides[team].bank
+	for i in 3:
+		if b[i]+0.0001<cost[i]:return false
+	for i in 3:b[i]-=cost[i]
+	return true
+func set_workers(team:int,allocation:Array)->bool:
+	if allocation.size()!=3 or allocation.any(func(n):return typeof(n)!=TYPE_INT or n<0) or allocation.reduce(func(a,b):return a+b,0)!=5:return false
+	sides[team].workers=allocation.duplicate()
+	return true
+func age_up(team:int)->bool:
+	if winner!=-1 or sides[team].age!=1 or not pay(team,[65,40,20]):return false
+	sides[team].age=2
+	return true
+func enqueue(team:int,kind:String)->bool:
+	if winner!=-1 or kind not in TYPES or (kind=="horse" and sides[team].age<2) or sides[team].queue.size()>=4:return false
+	var cap=6 if sides[team].age==1 else 9
+	if troops.filter(func(u):return u.team==team and u.hp>0).size()+sides[team].queue.size()>=cap:return false
+	if not pay(team,TYPES[kind].cost):return false
+	sides[team].queue.append({"kind":kind,"left":float(TYPES[kind].seconds)})
+	return true
+func expand(team:int,index:int)->bool:
+	if winner!=-1 or index<1 or index>3 or site_state[index].owner!=-1:return false
+	if not troops.any(func(u):return u.team==team and u.hp>0 and u.pos.distance_to(SITES[index])<=66):return false
+	if troops.any(func(u):return u.team!=team and u.hp>0 and u.pos.distance_to(SITES[index])<=66):return false
+	if not pay(team,[18,48,0]):return false
+	site_state[index].owner=team
+	site_state[index].hp=160.0
+	return true
+func order(team:int,point:Vector2,ids:Array=[]):
+	if winner!=-1 or not FIELD.has_point(point):return
+	sides[team].rally=point
+	var group=troops.filter(func(u):return u.team==team and u.hp>0 and (ids.is_empty() or u.id in ids))
+	for i in group.size():
+		var offset=Vector2((i%3-1)*17,(i/3)*16)
+		group[i].goal=(point+offset).clamp(FIELD.position,FIELD.end-Vector2.ONE)
+func damage(attacker:String,defender:String)->float:
+	return TYPES[attacker].hit*(1.9 if COUNTER[attacker]==defender else 1.0)
+func spawn(team:int,kind:String):
+	serial+=1
+	var home=SITES[team*4]+Vector2((1 if team==0 else -1)*24,(serial%5-2)*11)
+	troops.append({"id":serial,"team":team,"kind":kind,"pos":home,"goal":sides[team].rally,"hp":float(TYPES[kind].hp),"wait":0.0})
+func gather(team:int,dt:float):
+	for resource in 3:
+		var remaining=sides[team].workers[resource]*dt*(1.16 if (team==0 and resource==0) or (team==1 and resource==1) else 1.0)
+		for site in [site_state[team*4],site_state[2],site_state[1],site_state[3]]:
+			if site.owner!=team:continue
+			var n=minf(remaining,site.stock[resource])
+			sides[team].bank[resource]+=n
+			site.stock[resource]-=n
+			remaining-=n
+			if remaining<=0.0:break
+func enemy():
+	var own=troops.filter(func(u):return u.team==1 and u.hp>0)
+	var foes=troops.filter(func(u):return u.team==0 and u.hp>0)
+	if now>22 and sides[1].age==1 and site_state[3].owner==1:
+		set_workers(1,[3,1,1])
+		age_up(1)
+	var has_bows=foes.filter(func(u):return u.kind=="bow").size()>foes.filter(func(u):return u.kind=="spear").size()
+	var kind="horse" if has_bows and sides[1].age==2 else ("spear" if foes.any(func(u):return u.kind=="horse") else "bow")
+	if own.size()+sides[1].queue.size()<2 or (site_state[3].owner==1 and (own.size()<5 or sides[1].age==2)): enqueue(1,kind)
+	if own.size()>=2:
+		for i in [3,2,1]:
+			if expand(1,i):break
+		var target=0 if own.size()>=5 or (now>72 and own.size()>=3) else (2 if site_state[3].owner==1 else 3)
+		order(1,SITES[target])
+func step(dt:float):
+	if dt<=0.0 or winner!=-1:return
+	now+=dt
+	if ai_enabled and now>=next_enemy_action:
+		next_enemy_action=now+3.0
+		enemy()
+	for team in 2:
+		gather(team,dt)
+		var q=sides[team].queue
+		if not q.is_empty():
+			q[0].left-=dt
+			if q[0].left<=0:
+				var job=q.pop_front()
+				spawn(team,job.kind)
+	for u in troops:
+		if u.hp<=0:continue
+		var spec=TYPES[u.kind]
+		u.wait=maxf(0,u.wait-dt)
+		var closest={}
+		var best=INF
+		for v in troops:
+			if u.team==v.team or v.hp<=0:continue
+			var d:float=u.pos.distance_to(v.pos)
+			if d<best:
+				best=d
+				closest=v
+		if not closest.is_empty() and best<=spec.range:
+			if u.wait==0.0:
+				closest.hp-=damage(u.kind,closest.kind)
+				u.wait=1.0
+			continue
+		var enemy_home=SITES[(1-u.team)*4]
+		if u.pos.distance_to(enemy_home)<=spec.range+11 and u.goal.distance_to(enemy_home)<=44:
+			if u.wait==0.0:
+				sides[1-u.team].hp-=spec.hit
+				u.wait=1.0
+			continue
+		for idx in range(1,4):
+			var site=site_state[idx]
+			if site.owner!=1-u.team or u.pos.distance_to(SITES[idx])>spec.range+8 or u.goal.distance_to(SITES[idx])>48:continue
+			if u.wait==0.0:
+				site.hp-=spec.hit
+				u.wait=1.0
+				if site.hp<=0.0:site.owner=-1
+			break
+		u.pos=u.pos.move_toward(u.goal,spec.speed*dt)
+	troops=troops.filter(func(u):return u.hp>0)
+	for team in 2:
+		if sides[team].hp<=0.0:
+			winner=1-team
+			break
