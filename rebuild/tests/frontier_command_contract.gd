@@ -37,7 +37,23 @@ func test():
 	if not expect(scene.placement_status.text==scene.hint,"Rejected site feedback was hidden"):return
 	scene.cancel_construction_preview()
 	if not expect(not scene.stop_placement.is_visible_in_tree() and scene.mobile.dock.is_visible_in_tree() and scene.hud_lower.is_visible_in_tree() and not scene.placement and scene.m.sides[0].bank[1]==wood and scene.building_jobs.size()==jobs,"Cancel changed game state"):return
-	scene.selected.assign([scene.m.troops[0].id])
+	var candidate=scene.m.troops[0]
+	var head:Vector2=scene.camera.unproject_position(scene.field(candidate.pos)+Vector3.UP*1.18)
+	var body_ray=scene.position_from_pixel(head)
+	if not expect(body_ray!=null and scene.board(body_ray).distance_to(candidate.pos)>17.0,"fixture must lie outside old foot radius"):return
+	scene.selected.clear()
+	scene.world_tap(head)
+	if not expect(scene.selected==[candidate.id] and scene.hint.contains("直接攻擊"),"direct upper-body tap should select the soldier, clear stale hint"):return
+	scene.m.spawn(1,"spear",candidate.pos+Vector2(70,0))
+	var enemy=scene.m.troops[-1]
+	var enemy_head:Vector2=scene.camera.unproject_position(scene.field(enemy.pos)+Vector3.UP*1.18)
+	var enemy_ray=scene.position_from_pixel(enemy_head)
+	scene.scout.reset()
+	if not expect(enemy_ray!=null and scene.pick_combatant(enemy_head,scene.board(enemy_ray),1).is_empty(),"unseen enemy must never be targetable"):return
+	scene.scan_front(0.0,true)
+	scene.world_tap(enemy_head)
+	if not expect(candidate.focus==enemy.id,"visible enemy upper-body tap should issue direct attack"):return
+
 	scene.refresh_hud()
 	if not expect(scene.command_view=="army" and scene.mobile.actions.spear.visible and not scene.mobile.actions.cottage.visible,"Army selection did not choose army view"):return
 	scene.selected.clear()

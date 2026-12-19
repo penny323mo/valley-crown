@@ -102,6 +102,7 @@ jobs:
           "$engine" --headless --path rebuild --script tests/watch_guard_hall_contract.gd | tee "$out/wardens-hall-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_battle_fx_contract.gd | tee "$out/battle-fx-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_ford_contract.gd | tee "$out/ford-checks.log"
+          "$engine" --headless --path rebuild --script tests/frontier_ford_watch_contract.gd | tee "$out/ford-watch-checks.log"
           mkdir -p "$out/before" "$out/after"
           VC_REALM_OUT="$out/before" timeout 75s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_realm.gd"
           VC_REALM_OUT="$out/after" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_realm.gd

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Original vertex-colored wardrobe. One merged draw surface per attachment.
 const AshArcher=preload("res://frontier_ash_archer.gd")
+const WatchCoat=preload("res://frontier_watch_coat.gd")
 static var materials:Dictionary={}
 static var meshes:Dictionary={}
 const BRUSHED=Color("#626769")
@@ -98,24 +99,6 @@ static func hood(s:SurfaceTool):
 	for side in [-1.0,1.0]:
 		panel(s,[Vector3(side*0.105,0.101,0.063),Vector3(side*0.091,0.106,0.084),Vector3(side*0.101,-0.040,0.073),Vector3(side*0.119,-0.045,0.055)],Color("#a59173"))
 
-static func coat(s:SurfaceTool,team:Color):
-	# Cross the shoulders instead of the previous 64 cm-wide single-profile bib.
-	profiles(s,[[Vector3(0,-0.168,0.004),0.164,0.146],[Vector3(0,-0.089,0.002),0.193,0.155],
-		[Vector3(0,0.024,0.012),0.221,0.149],[Vector3(0,0.106,0.004),0.214,0.137],
-		[Vector3(0,0.171,-0.001),0.152,0.118],[Vector3(0,0.195,-0.008),0.093,0.081]],
-		20,Color("#716958"),Color("#49463b"))
-	var cloth=team.darkened(0.23).lerp(Color("#82725f"),0.37)
-	# Split centre-facing textile ends let the undercoat show and read as real clothes.
-	for side in [-1.0,1.0]:
-		panel(s,[Vector3(side*0.052,0.156,0.095),Vector3(side*0.121,0.134,0.123),
-			Vector3(side*0.122,0.028,0.139),Vector3(side*0.053,0.031,0.161)],cloth)
-		panel(s,[Vector3(side*0.053,0.031,0.161),Vector3(side*0.122,0.028,0.139),
-			Vector3(side*0.109,-0.166,0.117),Vector3(side*0.063,-0.193,0.149)],cloth.darkened(0.12))
-	panel(s,[Vector3(-0.13,-0.084,0.129),Vector3(0.134,-0.084,0.131),
-		Vector3(0.135,-0.12,0.130),Vector3(-0.131,-0.120,0.130)],Color("#4e3827"))
-	panel(s,[Vector3(-0.027,-0.084,0.167),Vector3(0.026,-0.084,0.167),
-		Vector3(0.026,-0.119,0.167),Vector3(-0.027,-0.119,0.167)],OCHRE)
-
 # A lower, flat-crowned riding cap and a muted cloth neck wrap distinguish the
 # Riders from the high tapered steel guard helmet at the same team color.
 static func riding_head(s:SurfaceTool,team:Color,civilian:bool):
@@ -181,12 +164,12 @@ static func bow_harness(s:SurfaceTool,team:Color):
 			Vector3(0.142,-0.134,side*0.14),Vector3(-0.14,-0.134,side*0.14)],Color("#544436"))
 
 static func pack(kind:String,team:Color)->Mesh:
+	if kind=="mantle":return WatchCoat.build(team)
 	var tag=kind+team.to_html()
 	if meshes.has(tag):return meshes[tag]
 	var s=SurfaceTool.new();s.begin(Mesh.PRIMITIVE_TRIANGLES)
 	if kind=="helm":helm(s)
 	elif kind=="hood":hood(s)
-	elif kind=="mantle":coat(s,team)
 	elif kind=="rider_cap":riding_head(s,team,false)
 	elif kind=="rider_coif":riding_head(s,team,true)
 	elif kind=="rider_armor" or kind=="rider_bow":riding_kit(s,team,kind=="rider_bow")

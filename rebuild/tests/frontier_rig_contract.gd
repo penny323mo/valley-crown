@@ -3,6 +3,7 @@ const U=preload("res://frontier_units.gd")
 const Mount=preload("res://frontier_mount.gd")
 const Horse=preload("res://frontier_horse_sculpt.gd")
 const W=preload("res://frontier_equipment.gd")
+const Coat=preload("res://frontier_watch_coat.gd")
 const A=preload("res://frontier_ash_archer.gd")
 func fit_check()->bool:
 	var hue=Color("#71a8bb")
@@ -22,6 +23,35 @@ func fit_check()->bool:
 		if v.y<0.11 and v.z>0.045 and absf(v.x)<0.068:
 			printerr("Villager hood geometry covers front cheek opening: ",v)
 			return false
+	# Real opaque material families span the front and rear. They are broad
+	# geometry panels, and the normal-frame audit need not see every weave mark.
+	var model=Coat.build(hue)
+	var data=model.surface_get_arrays(0)
+	var ps:PackedVector3Array=data[Mesh.ARRAY_VERTEX]
+	var cs:PackedColorArray=data[Mesh.ARRAY_COLOR]
+	var metal=0
+	var linen=0
+	var leather=0
+	var front_metal=0
+	var back_metal=0
+	var low_cloth=false
+	var high_plate=false
+	for i in ps.size():
+		var p=ps[i];var c=cs[i]
+		if c.a>=0.80:
+			metal+=1
+			if p.z>0.075:front_metal+=1
+			if p.z< -0.075:back_metal+=1
+			if p.y>0.16:high_plate=true
+		elif c.a>=0.45:leather+=1
+		else:
+			linen+=1
+			if p.y< -0.225:low_cloth=true
+	var material=model.surface_get_material(0) as ShaderMaterial
+	if torso!=model or model.get_surface_count()!=1 or material==null or material.shader!=Coat.Finish or metal<32 or linen<60 or leather<8 or front_metal<15 or back_metal<15 or not low_cloth or not high_plate:
+		printerr("Folded brigandine lost a real surface zone or budget: ",[metal,linen,leather,front_metal,back_metal])
+		return false
+	print("Wardens' one-surface armor zones [cloth, plate, leather]: ",[linen,metal,leather])
 	var steel=helmet.surface_get_material(0) as StandardMaterial3D
 	var wool=hood.surface_get_material(0) as StandardMaterial3D
 	if steel==null or wool==null or steel.metallic<=wool.metallic or wool.roughness<0.9:

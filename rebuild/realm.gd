@@ -11,6 +11,7 @@ const FrontierArt=preload("res://frontier_art.gd")
 const Rigs=preload("res://frontier_units.gd")
 const Mobile=preload("res://frontier_mobile.gd")
 const BridgeArt=preload("res://frontier_bridge.gd")
+const FordWatch=preload("res://frontier_ford_watch.gd")
 const FordArt=preload("res://frontier_ford.gd")
 const Scout=preload("res://frontier_scout.gd")
 const Grid=preload("res://frontier_grid.gd")
@@ -251,9 +252,13 @@ func landscape():
 	var bridge=BridgeArt.new().make();add_child(bridge)
 	map_props.append({"visual":bridge,"point":Match.SITES[2]})
 	var shallow=FordArt.new().make(field(Grid.FORD));add_child(shallow)
+	var ford_watch=FordWatch.new().make();shallow.add_child(ford_watch)
 	# Preserve later forest and boulder positions from the old ford fixture.
 	for i in 51:rng.randf()
 	map_props.append({"visual":shallow,"point":Grid.FORD})
+	# Child inherits the ford gate; its raised silhouette must also be
+	# withheld until its own ground position is explored.
+	map_props.append({"visual":ford_watch,"point":board(ford_watch.global_position)})
 	for i in 126:
 		var x=rng.randf_range(-15.7,15.7);var z=rng.randf_range(-10,10)
 		if (absf(x)>12.1 or absf(z)>5.1 or (absf(x)>4.1 and z<-2.2)) and Match.SITES.all(func(v):return field(v).distance_to(Vector3(x,0,z))>1.7):
@@ -779,6 +784,28 @@ func camera_gesture(delta:Vector2,ratio:float,center:Vector2):
 func world_box(bounds:Rect2):
 	selected=m.troops.filter(func(u):return u.team==0 and bounds.has_point(camera.unproject_position(field(u.pos)))).map(func(u):return u.id)
 	selected_workers=labor.units.filter(func(u):return u.team==0 and bounds.has_point(camera.unproject_position(field(u.pos)))).map(func(u):return u.id)
+func pick_combatant(pixel:Vector2,point:Vector2,team:int)->Dictionary:
+	# Test the projected character body as well as the old footprint. A high
+	# tilt puts the top of the model several tiles away from its ground ray.
+	var picked:Dictionary={}
+	var best=INF
+	for unit in m.troops:
+		if unit.team!=team or unit.hp<=0.0:continue
+		if team!=0 and scout.state(unit.pos)!=Scout.VISIBLE:continue
+		var ground=field(unit.pos)
+		var feet=camera.unproject_position(ground)
+		var height=1.66 if unit.kind=="horse" else 1.22
+		var crown=camera.unproject_position(ground+Vector3.UP*height)
+		var body=Geometry2D.get_closest_point_to_segment(pixel,feet,crown)
+		var reach=clampf(feet.distance_to(crown)*0.19,5.0,12.0)
+		var body_distance=pixel.distance_to(body)/reach
+		var foot_distance=unit.pos.distance_to(point)/(17.0 if team==0 else 20.0)
+		var score=minf(body_distance,foot_distance)
+		if score<=1.0 and score<best:
+			picked=unit
+			best=score
+	return picked
+
 func world_tap(pixel:Vector2):
 	var world=position_from_pixel(pixel)
 	if world==null:return
@@ -791,15 +818,17 @@ func world_tap(pixel:Vector2):
 		else:place(world)
 		return
 	if not selected.is_empty():
-		var foe=m.troops.filter(func(u):return u.team!=0 and u.pos.distance_to(point)<20.0 and scout.state(u.pos)==Scout.VISIBLE)
-		if not foe.is_empty() and m.focus_enemy(0,selected,foe[0].id):
+		var foe=pick_combatant(pixel,point,1)
+		if not foe.is_empty() and m.focus_enemy(0,selected,foe.id):
 			hint="已下令攻擊目標敵軍。";return
 		if point.distance_to(Grid.FORD)<48 and scout.state(Grid.FORD)>Scout.UNKNOWN:
 			update_route(point);m.order(0,point,selected)
 			hint="由北面淺灘渡河，步兵涉水較慢。";return
-	var own=m.troops.filter(func(u):return u.team==0 and u.pos.distance_to(point)<17)
+	var own=pick_combatant(pixel,point,0)
 	if not own.is_empty():
-		selected=[own[0].id];selected_workers.clear();return
+		selected=[own.id];selected_workers.clear()
+		hint="點地面行軍，或點敵軍直接攻擊。"
+		return
 	if not selected_workers.is_empty():
 		for site in Match.SITES.size():
 			if m.site_state[site].owner!=0 or scout.state(Match.SITES[site])!=Scout.VISIBLE:continue
