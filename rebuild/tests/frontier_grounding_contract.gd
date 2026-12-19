@@ -1,0 +1,36 @@
+extends SceneTree
+const Settlement=preload("res://frontier_settlement.gd")
+
+func _initialize():call_deferred("run")
+
+func run():
+	var creator=Settlement.new()
+	var holder=Node3D.new()
+	root.add_child(holder)
+	var roof_count=0
+	for role in ["cottage","barracks","stable","storehouse"]:
+		var position=Vector3(3,0,-2)
+		var building=creator.build(holder,position,role,1 if role=="cottage" else 0)
+		if not building or building.position!=position or not building.has_node("FoundationContact") or not building.has_node("WornDoorApron"):
+			printerr("Missing grounded role or shifted placement: ",role)
+			quit(1)
+			return
+		for mesh in building.find_children("*","MeshInstance3D",true,false):
+			if not mesh.mesh:continue
+			for i in mesh.mesh.get_surface_count():
+				var source=mesh.mesh.surface_get_material(i) as StandardMaterial3D
+				if source==null:continue
+				var name=source.resource_name.to_lower()
+				if not name.contains("thatch") and not name.contains("tile_red"):continue
+				var revised=mesh.get_surface_override_material(i) as StandardMaterial3D
+				if revised==null or not revised.albedo_color.v<source.albedo_color.v or revised.albedo_texture!=source.albedo_texture:
+					printerr("Roof contrast not applied with original texture: ",name)
+					quit(1)
+					return
+				roof_count+=1
+	if roof_count<3:
+		printerr("No material overrides on the authored roofs")
+		quit(1)
+		return
+	print("Grounding role checks passed: 4, checked roof surfaces: ",roof_count)
+	quit(0)

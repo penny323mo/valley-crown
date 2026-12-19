@@ -1,4 +1,5 @@
 extends RefCounted
+const Grounding=preload("res://frontier_grounding.gd")
 ## Reusable authored architecture. Fallback is for offline debug only.
 const ART="res://art/settlement/"
 const PIECES={
@@ -31,4 +32,5 @@ func build(parent:Node3D,position:Vector3,kind:String,team:int)->Node3D:
 	var config:Array=PIECES[key]
 	module.scale=Vector3.ONE*config[1];module.position.y=config[2]
 	module.rotation.y=config[3]
+	Grounding.apply(n,key)
 	return n

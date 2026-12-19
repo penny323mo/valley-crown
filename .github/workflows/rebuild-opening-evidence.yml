@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: c264872b93d74d2271dbca16b85a513c95960b95
+          ref: e4da6923114b87fc81e6a800ebfdc436d5381556
           path: baseline
           sparse-checkout: rebuild
           persist-credentials: false
@@ -54,6 +54,7 @@ jobs:
           "$engine" --headless --path rebuild --script tests/frontier_flora_contract.gd | tee "$out/flora-checks.log"
           "$engine" --headless --path rebuild --script tests/locale_contract.gd | tee "$out/locale-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_construction_contract.gd | tee "$out/construction-checks.log"
+          "$engine" --headless --path rebuild --script tests/frontier_grounding_contract.gd | tee "$out/grounding-checks.log"
           mkdir -p "$out/before" "$out/after"
           VC_REALM_OUT="$out/before" timeout 75s xvfb-run -a "$engine" --path baseline/rebuild --resolution 960x540 --audio-driver Dummy --script "$GITHUB_WORKSPACE/rebuild/tests/capture_realm.gd"
           VC_REALM_OUT="$out/after" timeout 75s xvfb-run -a "$engine" --path rebuild --resolution 960x540 --audio-driver Dummy --script tests/capture_realm.gd
@@ -63,6 +64,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rebuild-village-and-wardrobe-review
+          name: rebuild-grounded-village-review
           path: ${{ runner.temp }}/rebuild-output/
           retention-days: 30

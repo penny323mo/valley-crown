@@ -1,10 +1,12 @@
 extends RefCounted
+const Grounding=preload("res://frontier_grounding.gd")
 
 # Cosmetic staging only. Navigation, node ownership and placement exclusion
 # anchors stay at the exact legacy world positions.
 func trim_fort(keep:Node3D):
 	keep.rotation.y=-0.138
-	keep.scale=Vector3(0.96,0.83,0.94)
+	keep.scale=Vector3(0.93,0.78,0.93)
+	Grounding.pad_at(keep,Vector2(3.88,2.65),"keep")
 
 func stage_village(r:Node3D,anchor:Vector3)->Array[Node3D]:
 	var setpieces:Array[Node3D]=[]
@@ -55,7 +57,7 @@ func meeting_ground(r:Node3D,a:Vector3):
 		float q=sin(p.x*25.0+p.y*13.0)+sin(p.x*11.0-p.y*19.0);
 		float edge=smoothstep(0.60+q*0.065,1.0,UV.x);
 		float wear=0.50+sin(p.x*6.14+p.y*8.90)*0.26+q*0.06;
-		ALBEDO=mix(vec3(0.17,0.133,0.085),vec3(0.25,0.202,0.135),wear);
+		ALBEDO=mix(vec3(0.15,0.119,0.089),vec3(0.22,0.182,0.136),wear);
 		ROUGHNESS=0.98; ALPHA=(1.0-edge)*0.72;
 	}"""
 	material.shader=shader;m.material_override=material
