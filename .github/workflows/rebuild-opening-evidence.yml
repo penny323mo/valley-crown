@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: cb88374e0fad093124bfff6be9072b295a93688e
+          ref: c43096b88323f40c33cbb6889ae60d7b08b31d62
           path: baseline
           sparse-checkout: rebuild
           persist-credentials: false
@@ -34,14 +34,17 @@ jobs:
           export LIBGL_ALWAYS_SOFTWARE=1
           "$engine" --headless --path rebuild --script tests/skirmish_matrix.gd | tee "$out/matches.log"
           /usr/bin/python3 rebuild/tools/pull_fort.py
+          /usr/bin/python3 rebuild/tools/pull_settlement.py "$GITHUB_WORKSPACE/rebuild/art/settlement"
           /usr/bin/python3 rebuild/tools/subset_frontier_fonts.py
           bash rebuild/tools/stage_units.sh "$GITHUB_WORKSPACE"
           mkdir -p baseline/rebuild/art
           cp -R rebuild/art/fort baseline/rebuild/art/fort
           cp -R rebuild/art/frontier_units baseline/rebuild/art/frontier_units
+          cp -R rebuild/ui/fonts baseline/rebuild/ui/
+          /usr/bin/python3 baseline/rebuild/tools/subset_frontier_fonts.py
           timeout 120s "$engine" --headless --path baseline/rebuild --editor --import --quit >"$out/baseline-import.log" 2>&1
           timeout 180s "$engine" --headless --path rebuild --editor --import --quit >"$out/import.log" 2>&1
-          VC_REQUIRE_FORT=1 "$engine" --headless --path rebuild --script tests/realm_contract.gd | tee "$out/realm-checks.log"
+          VC_REQUIRE_FORT=1 VC_REQUIRE_SETTLEMENT_MODELS=1 "$engine" --headless --path rebuild --script tests/realm_contract.gd | tee "$out/realm-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_mobile_contract.gd | tee "$out/mobile-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_rig_contract.gd | tee "$out/rig-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_scout_contract.gd | tee "$out/scout-checks.log"
@@ -54,6 +57,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: rebuild-hk-realm-workflow
+          name: rebuild-authored-settlement
           path: ${{ runner.temp }}/rebuild-output/
           retention-days: 30

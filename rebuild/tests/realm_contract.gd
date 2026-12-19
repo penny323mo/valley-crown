@@ -74,6 +74,8 @@ func run():
 	check(clear,"routed segments stay out of water")
 	if OS.get_environment("VC_REQUIRE_FORT")=="1":
 		check(s.fort_pieces.size()==5,"five imported verified fort pieces used")
+	if OS.get_environment("VC_REQUIRE_SETTLEMENT_MODELS")=="1":
+		check(s.settlement.ready_count()==5,"all five authored settlement models imported; no debug geometry in asset-gated build")
 	s.draw_units()
 	check(s.unit_views.size()==3,"visible 3D army agrees with simulation")
 	s.show_briefing()

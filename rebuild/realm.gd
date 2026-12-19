@@ -2,6 +2,7 @@ extends Node3D
 const FrontierLocale=preload("res://frontier_locale.gd")
 var locale=FrontierLocale.new()
 const Match=preload("res://skirmish.gd")
+const Settlement=preload("res://frontier_settlement.gd")
 const FrontierArt=preload("res://frontier_art.gd")
 const Rigs=preload("res://frontier_units.gd")
 const Mobile=preload("res://frontier_mobile.gd")
@@ -32,6 +33,8 @@ var known_owners=[]
 var known_stock=[]
 var active_foundations:Array=[]
 var art_work=FrontierArt.new()
+var settlement=Settlement.new()
+var credits_menu:PanelContainer
 var resource_views:Array=[]
 var labor:RefCounted
 var construction:RefCounted
@@ -154,10 +157,15 @@ func roof(parent:Node3D,p:Vector3,w:float,d:float,h:float,color:String):
 
 func cottage(p:Vector3,parent:Node3D,tiled:bool=false,register:bool=true):
 	if register:obstacles.append(p)
-	art_work.structure(self,parent,p,"cottage",1 if tiled else 0)
+	if settlement.build(parent,p,"cottage",1 if tiled else 0)==null:
+		art_work.structure(self,parent,p,"cottage",1 if tiled else 0)
 
 func production_building(kind:String,p:Vector3,parent:Node3D,team:int):
-	art_work.structure(self,parent,p,kind,team)
+	var n=settlement.build(parent,p,kind,team)
+	if n==null:art_work.structure(self,parent,p,kind,team);return
+	var banner=PALETTE[team].to_html(false)
+	pillar(n,Vector3(0.82,0.95,0.79),0.024,1.84,"#493829")
+	block(n,Vector3(1.00,1.63,0.78),Vector3(0.37,0.28,0.021),banner)
 
 func keep(at:Vector3,team:int):
 	var n=Node3D.new();n.position=at;buildings.add_child(n)
@@ -238,6 +246,8 @@ func landscape():
 			keep(p,i/4)
 			cottage(p+Vector3(-1.8,0,1.35),buildings,i==4)
 			cottage(p+Vector3(1.7,0,-1.25),buildings,i==4)
+			var stores=settlement.build(buildings,p+Vector3(-0.50,0,1.77),"storehouse",i/4)
+			if stores!=null:obstacles.append(stores.position)
 		else:
 			for j in 5:
 				var at=p+Vector3(-0.78+0.36*j,0.19,0.23+(j%2)*0.22)
@@ -339,6 +349,19 @@ func make_hud():
 	button(result_body,"再戰一場",Vector2(8,168),Vector2(220,48),func():begin(realm_faction))
 	button(result_body,"更換陣營",Vector2(253,168),Vector2(226,48),show_briefing)
 	results_menu.hide()
+	button(top,"製作名單",Vector2(675,7),Vector2(104,40),func():credits_menu.visible=not credits_menu.visible)
+	credits_menu=PanelContainer.new();credits_menu.position=Vector2(174,136)
+	credits_menu.add_theme_stylebox_override("panel",panel_style(Color("#17201ffa"),GOLD))
+	canvas.add_child(credits_menu)
+	var credits=Control.new();credits.custom_minimum_size=Vector2(585,257);credits_menu.add_child(credits)
+	label(credits,"美術與素材",Vector2(9,6),26,GOLD)
+	label(credits,"民居：Mint，CC0。",Vector2(9,56),15)
+	label(credits,"茅屋、兵營、馬廄、糧倉：Vinish.Dev，CC BY 4.0。",Vector2(9,84),15)
+	label(credits,"原作資料：vinish.dev/free-3d-models/medieval-village",Vector2(9,114),14)
+	label(credits,"城防構件：Rico Cilliers / Poly Haven，CC0。",Vector2(9,144),14)
+	label(credits,"改動：比例、方向、材質與用途。完整授權見專案。",Vector2(9,174),14,MUTED)
+	button(credits,"返回",Vector2(9,209),Vector2(103,39),func():credits_menu.hide())
+	credits_menu.hide()
 
 func show_briefing():
 	results_menu.hide();deployed=false;mobile.reset_gesture();fog_layer.hide();start_menu.show();apply_fog()
@@ -358,7 +381,7 @@ func begin(key:String):
 	scout.reset();fog_layer.show();scan_front(0.0,true)
 	hint="選取部隊探索據點，或建民居擴充勞力。";refresh_hud()
 func train(kind:String):
-	if not deployed or m.winner>=0:return
+	if not deployed or m.winner>=0 or credits_menu.visible:return
 	var type="stable" if kind=="horse" else "barracks"
 	if not facilities.has(type) or facilities[type].is_empty():
 		hint="先建%s，方可訓練%s。" % [BUILD[type].name,FrontierLocale.TROOP[kind]]
@@ -579,7 +602,7 @@ func check_session_result():
 	results_labor.text="已交付資源 %d　　已完成軍事建築 %d" % [labor.delivered[0] if labor!=null else 0,facilities.size()]
 	results_menu.show()
 func _process(dt:float):
-	if deployed and m.winner<0:
+	if deployed and m.winner<0 and not credits_menu.visible:
 		acc=minf(acc+dt,0.25)
 		while acc>=0.05:
 			m.step(0.05);economy_tick(0.05);check_session_result();acc-=0.05
@@ -646,7 +669,7 @@ func _input(e:InputEvent):
 	if (e is InputEventScreenTouch or e is InputEventScreenDrag) and mobile.feed_touch(e):
 		get_viewport().set_input_as_handled()
 func _unhandled_input(e:InputEvent):
-	if not deployed or m.winner>=0:return
+	if not deployed or m.winner>=0 or credits_menu.visible:return
 	if mobile.feed_touch(e):get_viewport().set_input_as_handled();return
 	if e.device==InputEvent.DEVICE_ID_EMULATION:return
 	if e is InputEventMouseMotion and pointer_start.is_finite():

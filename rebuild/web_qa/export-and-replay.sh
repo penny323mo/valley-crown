@@ -30,6 +30,7 @@ unzip -p "$archive" templates/web_nothreads_debug.zip >"$debug_tpl"
 test -s "$debug_tpl"
 cp "$tool_dir/export_presets.cfg" "$work/"
 if [[ -e "$work/tools/pull_fort.py" ]]; then /usr/bin/python3 "$work/tools/pull_fort.py"; fi
+if [[ -e "$work/tools/pull_settlement.py" ]]; then /usr/bin/python3 "$work/tools/pull_settlement.py" "$work/art/settlement"; fi
 if [[ -e "$work/tools/subset_frontier_fonts.py" ]]; then /usr/bin/python3 "$work/tools/subset_frontier_fonts.py"; fi
 if [[ -f "$tool_dir/stage-latest.sh" ]]; then bash "$tool_dir/stage-latest.sh" "$work" "$src"; fi
 mkdir "$out/production" "$temp/qa"
