@@ -507,7 +507,7 @@ func advance():
 	if not facilities.has("barracks"):hint="先建成兵營，才能進入第二時代。";return
 	hint="已進入第二時代。" if m.age_up(0) else "升級需要糧食 65、木材 40、鐵礦 20。"
 func capture_camp():
-	if deployed:hint="已佔領據點。" if m.expand(0,selected_site) else "點選中立據點；必須有己方部隊在附近且沒有敵軍。"
+	if deployed:hint="已佔領據點；村民可就地交付喺度採集嘅資源。" if m.expand(0,selected_site) else "點選中立據點；必須有己方部隊在附近且沒有敵軍。"
 func to_workers(base:Array):
 	if not deployed:return
 	var jobs=base.duplicate()

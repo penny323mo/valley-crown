@@ -1,4 +1,7 @@
 extends SceneTree
+const Match=preload("res://skirmish.gd")
+const Labor=preload("res://frontier_labor.gd")
+const Grid=preload("res://frontier_grid.gd")
 var passed=0
 var failed=0
 func check(value:bool,n:String):
@@ -115,6 +118,20 @@ func run():
 	check(not s.labor.relocation.has(laborer.id) and laborer.phase=="home" and laborer.carry==3.0,"a resource tap resumes the job and delivers the old bundle first")
 	elapsed(s,10.0)
 	check(laborer.carry!=3.0 and s.labor.delivered[0]>=before_delivered+3.0,"resumed worker fully deposits the carried material without losing it")
+	var trade=Match.new()
+	var depot_labor=Labor.new(trade,Grid.new(true))
+	var index=1
+	var deposit=Match.SITES[index]+Vector2(10,8)
+	trade.site_state[index].owner=0
+	var supply={"node":index,"team":0,"home":Match.SITES[0],"pos":deposit,
+		"target":Vector2.INF,"route":PackedVector2Array(),"phase":"home","carry_kind":1,"carry":6.0}
+	var timber:float=trade.bank(0)[1]
+	depot_labor.act(supply,0.05)
+	check(trade.bank(0)[1]==timber+6.0 and depot_labor.delivered[0]==6.0,"owned frontier camp immediately accepts delivery when the carrier physically arrives")
+	supply.phase="home";supply.carry=6.0;trade.site_state[index].owner=1
+	depot_labor.act(supply,0.05)
+	check(trade.bank(0)[1]==timber+6.0 and supply.carry==6.0 and supply.target==supply.home,"captured camp cannot credit either team; carrier routes to friendly keep")
+
 	s.selected_workers.clear()
 
 	var lanes=[[Vector2(300,310),Vector2(690,300),false],[Vector2(300,161),Vector2(690,156),true]]

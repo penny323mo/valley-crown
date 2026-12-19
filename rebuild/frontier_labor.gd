@@ -90,9 +90,19 @@ func gathering_point(_team:int,site:int,kind:int)->Vector2:
 	var dir=-1.0 if site in [3,4] else 1.0
 	var offset:Vector2=OFFSETS[kind]*Vector2(dir,1)
 	return SITES[site]+offset*(1.0 if site in [0,4] else 0.35)
+# Only the camp supplying this bundle may accept it. If it falls, use the
+# original keep; a worker never hands stock to the new owner.
+func dropoff(p:Dictionary)->Vector2:
+	var index:int=p.node
+	if index<1 or index>3 or match_state.site_state[index].owner!=p.team:return p.home
+	var offset=Vector2(10.0 if p.team==0 else -10.0,8.0)
+	var depot=SITES[index]+offset
+	if grid.is_water(depot):depot=SITES[index]
+	return depot if not grid.is_water(depot) else p.home
+
 func act(p:Dictionary,dt:float):
 	if p.phase=="home":
-		if walk(p,p.home,dt):
+		if walk(p,dropoff(p),dt):
 			match_state.sides[p.team].bank[p.carry_kind]+=p.carry
 			delivered[p.team]+=p.carry
 			p.carry=0.0;p.phase="out";p.target=Vector2.INF
