@@ -1,0 +1,30 @@
+name: Verify Frontier training from the browser HUD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/frontier-training-hud.yml, rebuild/web_qa/parallel-training.cjs, rebuild/web_qa/parallel-observer.gd]
+permissions:
+  contents: read
+jobs:
+  touch:
+    if: github.repository == 'penny323mo/valley-crown'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare asset dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y python3-pil fonts-noto-cjk python3-fonttools
+      - name: Export and exercise paid training in Chromium
+        env:
+          FRONTIER_PARALLEL_HUD: '1'
+        run: bash rebuild/web_qa/export-and-replay.sh "$GITHUB_WORKSPACE/rebuild" "$RUNNER_TEMP/frontier-training-output"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: frontier-training-hud-evidence
+          path: ${{ runner.temp }}/frontier-training-output
+          if-no-files-found: warn
+          retention-days: 21

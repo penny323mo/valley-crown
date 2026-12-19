@@ -52,7 +52,9 @@ b3330849267d56ddd3d62a513817506606c2195034411fe05859f0140bff9d8a  COPYRIGHT.txt"
 )
 cp "$src/../game/art/action_characters/licenses/"*.txt "$out/production/notices/"
 # Keep the observer strictly separate from published export bytes.
-cp "$tool_dir/web_observer.gd" "$work/"
+observer=web_observer.gd
+if [[ "${FRONTIER_PARALLEL_HUD:-0}" == 1 ]]; then observer=parallel-observer.gd; fi
+cp "$tool_dir/$observer" "$work/web_observer.gd"
 if grep -q '^\[autoload\]' "$work/project.godot"; then
  sed -i '/^\[autoload\]/a FrontierQA="*res://web_observer.gd"' "$work/project.godot"
 else
@@ -62,7 +64,7 @@ fi
 "$engine" --headless --path "$work" --export-release Web "$temp/qa/index.html" 2>&1|tee "$out/export-qa.log"
 test -s "$temp/qa/index.pck"
 cd "$temp"
-cp "$tool_dir/replay.cjs" "$tool_dir/production-smoke.cjs" .
+cp "$tool_dir/replay.cjs" "$tool_dir/production-smoke.cjs" "$tool_dir/parallel-training.cjs" .
 npm install --no-audit --no-fund playwright@1.56.1
 npx playwright install --with-deps chromium
 ln -s "$out/production" "$temp/qa/production-exact"
@@ -70,5 +72,10 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory "$temp/qa" >"$out/http.
 server_pid=$!
 for _ in {1..30}; do curl -fsS http://127.0.0.1:8080/ >/dev/null&&break; sleep .2; done
 node production-smoke.cjs "$out/production" 2>&1 | tee "$out/production-smoke.log" || { cp frontier-production-*.png "$out/" 2>/dev/null || true; exit 1; }
-node replay.cjs 2>&1 | tee "$out/replay.log" || { cp frontier-*.png "$out/" 2>/dev/null || true; exit 1; }
+if [[ "${FRONTIER_PARALLEL_HUD:-0}" == 1 ]]; then
+  node parallel-training.cjs 2>&1 | tee "$out/parallel-training.log" || { cp frontier-*.png "$out/" 2>/dev/null || true; exit 1; }
+  cp frontier-parallel-training-proof.json "$out/"
+else
+  node replay.cjs 2>&1 | tee "$out/replay.log" || { cp frontier-*.png "$out/" 2>/dev/null || true; exit 1; }
+fi
 cp frontier-*.png "$out/"
