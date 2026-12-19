@@ -5,6 +5,11 @@ const TYPES = {
 	"bow": {"cost":[20,38,0],"seconds":7,"hp":66,"hit":13,"range":104.0,"speed":36.0},
 	"horse": {"cost":[52,10,18],"seconds":9,"hp":116,"hit":18,"range":31.0,"speed":69.0}
 }
+const FACTIONS = {
+	"wardens": {"name":"Stoneward", "camp":[18,36,0], "camp_hp":220.0, "horse_age":2, "horse_cost":[52,10,18], "horse_seconds":9},
+	"riders": {"name":"Ash Riders", "camp":[24,55,0], "camp_hp":140.0, "horse_age":1, "horse_cost":[43,12,15], "horse_seconds":7}
+}
+const HOLD_SECONDS=120.0
 const SITES = [Vector2(108,270),Vector2(289,118),Vector2(460,371),Vector2(650,116),Vector2(804,270)]
 const FIELD = Rect2(22,88,916,335)
 const COUNTER = {"spear":"horse","bow":"spear","horse":"bow"}
@@ -14,12 +19,17 @@ var site_state=[]
 var troops=[]
 var now=0.0
 var winner=-1
+var victory_reason=""
+var territory_hold=[0.0,0.0]
 var serial=0
 var next_enemy_action=2.0
 var ai_enabled=true
-func _init():
+func _init(player_faction:String="wardens"):
+	if not FACTIONS.has(player_faction): player_faction="wardens"
+	var rival="riders" if player_faction=="wardens" else "wardens"
+	var factions=[player_faction,rival]
 	for team in 2:
-		sides.append({"bank":[75.0,75.0,18.0],"workers":[2,2,1],"queue":[],"age":1,"hp":820.0,"rally":SITES[team*4]})
+		sides.append({"faction":factions[team],"bank":[75.0,75.0,18.0],"workers":[2,2,1],"queue":[],"age":1,"hp":820.0,"rally":SITES[team*4]})
 	for i in SITES.size():
 		site_state.append({"stock":STOCK[i].map(func(n):return float(n)),"owner":0 if i==0 else (1 if i==4 else -1),"hp":160.0})
 func bank(team:int)->Array: return sides[team].bank.duplicate()
@@ -37,20 +47,28 @@ func age_up(team:int)->bool:
 	if winner!=-1 or sides[team].age!=1 or not pay(team,[65,40,20]):return false
 	sides[team].age=2
 	return true
+func faction(team:int)->Dictionary: return FACTIONS[sides[team].faction]
+func unit_cost(team:int,kind:String)->Array:
+	return faction(team).horse_cost if kind=="horse" else TYPES[kind].cost
+func frontier_count(team:int)->int:
+	var n=0
+	for i in range(1,4):
+		if site_state[i].owner==team:n+=1
+	return n
 func enqueue(team:int,kind:String)->bool:
-	if winner!=-1 or kind not in TYPES or (kind=="horse" and sides[team].age<2) or sides[team].queue.size()>=4:return false
+	if winner!=-1 or kind not in TYPES or (kind=="horse" and sides[team].age<faction(team).horse_age) or sides[team].queue.size()>=4:return false
 	var cap=6 if sides[team].age==1 else 9
 	if troops.filter(func(u):return u.team==team and u.hp>0).size()+sides[team].queue.size()>=cap:return false
-	if not pay(team,TYPES[kind].cost):return false
-	sides[team].queue.append({"kind":kind,"left":float(TYPES[kind].seconds)})
+	if not pay(team,unit_cost(team,kind)):return false
+	sides[team].queue.append({"kind":kind,"left":float(faction(team).horse_seconds if kind=="horse" else TYPES[kind].seconds)})
 	return true
 func expand(team:int,index:int)->bool:
 	if winner!=-1 or index<1 or index>3 or site_state[index].owner!=-1:return false
 	if not troops.any(func(u):return u.team==team and u.hp>0 and u.pos.distance_to(SITES[index])<=66):return false
 	if troops.any(func(u):return u.team!=team and u.hp>0 and u.pos.distance_to(SITES[index])<=66):return false
-	if not pay(team,[18,48,0]):return false
+	if not pay(team,faction(team).camp):return false
 	site_state[index].owner=team
-	site_state[index].hp=160.0
+	site_state[index].hp=faction(team).camp_hp
 	return true
 func order(team:int,point:Vector2,ids:Array=[]):
 	if winner!=-1 or not FIELD.has_point(point):return
@@ -67,7 +85,7 @@ func spawn(team:int,kind:String):
 	troops.append({"id":serial,"team":team,"kind":kind,"pos":home,"goal":sides[team].rally,"hp":float(TYPES[kind].hp),"wait":0.0})
 func gather(team:int,dt:float):
 	for resource in 3:
-		var remaining=sides[team].workers[resource]*dt*(1.16 if (team==0 and resource==0) or (team==1 and resource==1) else 1.0)
+		var remaining=sides[team].workers[resource]*dt
 		for site in [site_state[team*4],site_state[2],site_state[1],site_state[3]]:
 			if site.owner!=team:continue
 			var n=minf(remaining,site.stock[resource])
@@ -82,12 +100,19 @@ func enemy():
 		set_workers(1,[3,1,1])
 		age_up(1)
 	var has_bows=foes.filter(func(u):return u.kind=="bow").size()>foes.filter(func(u):return u.kind=="spear").size()
-	var kind="horse" if has_bows and sides[1].age==2 else ("spear" if foes.any(func(u):return u.kind=="horse") else "bow")
-	if own.size()+sides[1].queue.size()<2 or (site_state[3].owner==1 and (own.size()<5 or sides[1].age==2)): enqueue(1,kind)
+	var kind="bow"
+	if foes.any(func(u):return u.kind=="horse"):kind="spear"
+	elif sides[1].faction=="riders" and (has_bows or (own.is_empty() and foes.is_empty()) or sides[1].age==2):kind="horse"
+	if own.size()+sides[1].queue.size()<2 or (site_state[3].owner==1 and (own.size()<5 or sides[1].age==2)): if not enqueue(1,kind) and kind!="bow": enqueue(1,"bow")
 	if own.size()>=2:
 		for i in [3,2,1]:
 			if expand(1,i):break
-		var target=0 if own.size()>=5 or (now>72 and own.size()>=3) else (2 if site_state[3].owner==1 else 3)
+		var target=3
+		if site_state[3].owner==1:target=2
+		if frontier_count(1)>=2:target=2
+		elif sides[1].faction=="riders" and (own.size()>=4 or (now>72 and own.size()>=3)) and frontier_count(0)<2:target=0
+		elif frontier_count(0)>=2:
+			target=2 if site_state[2].owner==0 else (1 if site_state[1].owner==0 else 3)
 		order(1,SITES[target])
 func step(dt:float):
 	if dt<=0.0 or winner!=-1:return
@@ -139,4 +164,11 @@ func step(dt:float):
 	for team in 2:
 		if sides[team].hp<=0.0:
 			winner=1-team
-			break
+			victory_reason="keep"
+			return
+	for team in 2:
+		territory_hold[team]=territory_hold[team]+dt if frontier_count(team)>=2 else 0.0
+		if territory_hold[team]>=HOLD_SECONDS-0.0001:
+			winner=team
+			victory_reason="territory"
+			return

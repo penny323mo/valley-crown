@@ -35,8 +35,29 @@ func run():
 	for i in 6:v.spawn(0,"spear")
 	v.order(0,Match.SITES[4]);elapsed(v,75)
 	check(v.winner==0,"ordinary army can destroy opposing keep")
+	var cavalry=Match.new("riders");cavalry.ai_enabled=false
+	check(cavalry.sides[0].age==1 and cavalry.enqueue(0,"horse"),"Ash Riders can open with mounted unit")
+	check(cavalry.bank(0)==[32.0,63.0,3.0],"early rider pays faction cost")
+	elapsed(cavalry,8)
+	check(cavalry.troops.size()==1 and cavalry.troops[0].kind=="horse","first mounted order completes in Age I")
+	check(cavalry.faction(0).camp[1]>m.faction(0).camp[1] and cavalry.faction(0).camp_hp<m.faction(0).camp_hp,"territory faction has stronger and cheaper camps")
+	var h=Match.new();h.ai_enabled=false
+	h.enqueue(0,"spear")
+	h.order(0,Match.SITES[1]);elapsed(h,15)
+	check(h.expand(0,1),"territory route secures first site through normal orders")
+	h.order(0,Match.SITES[2]);elapsed(h,17)
+	check(h.expand(0,2) and h.frontier_count(0)==2,"territory route secures second site through normal orders")
+	elapsed(h,119);check(h.winner==-1 and h.territory_hold[0]>=118.0,"no early victory")
+	elapsed(h,2);check(h.winner==0 and h.victory_reason=="territory" and h.sides[1].hp==820.0,"holding frontier wins without damaging the keep")
+	var reset=Match.new();reset.ai_enabled=false
+	reset.site_state[1].owner=0;reset.site_state[2].owner=0
+	elapsed(reset,35);reset.site_state[1].owner=-1
+	elapsed(reset,1);check(reset.territory_hold[0]==0.0,"losing a camp resets the continuous hold")
 	var p=load("res://prototype.tscn").instantiate();root.add_child(p)
 	await process_frame
 	check(p.scores!=null and p.match_state.sides.size()==2,"playable scene loads")
+	p.faction_button.select(1)
+	p.restart()
+	check(p.match_state.sides[0].faction=="riders" and p.horse_button.text=="Horse 43F 12W 15I","scene switches faction and displays its real costs")
 	print(JSON.stringify({"checks":count,"failed":failed}))
 	quit(1 if failed else 0)

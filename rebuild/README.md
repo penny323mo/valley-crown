@@ -10,9 +10,12 @@ before work on the 3D presentation.
 Two sides compete for three finite resource sites. Assign five workers to food,
 wood and iron; paying to claim an uncontested site requires a unit physically
 nearby. Train a timed army, choose between immediate troops, Age II cavalry and
-forward expansion, then attack the rival keep. Spear, bow and cavalry counter
+forward expansion, then attack the rival keep or hold two frontier sites continuously for 120 seconds. Spear, bow and cavalry counter
 different targets. Enemy production and expansion spend the same resources as
-the player; the factions have differing gather strengths for now.
+the player. Choose a faction and start a new match:
+- Stoneward starts with cheaper, tougher camps, but cavalry requires Age II.
+- Ash Riders can field faster-to-train cavalry in Age I, but their camps cost
+  more and fall faster. Both sides can win by either objective.
 
 ### What would make the next slice worth playing
 
@@ -20,8 +23,8 @@ the player; the factions have differing gather strengths for now.
   remote build. Losing an outpost should force rerouting, not end the match.
 - **Asymmetric factions:** distinct openings and production trees, a unit or
   ability on each side that changes positioning, and at least two viable routes
-  to contest the central site. The prototype's yield bonuses alone are not
-  enough. Witness a real player-vs-AI loss and win before calling it balanced.
+  to contest the central site. Current cost, tech and durability differences are only the first step.
+  Witness a real player-vs-AI loss and win before calling it balanced.
 - **Mobile input:** one-finger drag box; two-finger map and pinch; tap targets
   with contextual intent and no command mode. Preserve readable objectives,
   costs and placement feedback in narrow landscape.

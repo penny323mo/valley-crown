@@ -11,7 +11,10 @@ var status:Label
 var scores:Label
 var detail:Label
 var worker:OptionButton
-var caption="Drag-select units. Tap terrain to move; stand near a site to expand."
+var horse_button:Button
+var camp_button:Button
+var faction_button:OptionButton
+var caption="Train units, then take 2 camps for 120s or destroy the rival keep."
 func _ready():
 	var top=Label.new()
 	top.text="VALLEY CROWN  /  REBUILD PROTOTYPE"
@@ -22,15 +25,31 @@ func _ready():
 	var bar=HBoxContainer.new();bar.position=Vector2(24,494);bar.add_theme_constant_override("separation",6);add_child(bar)
 	for pair in [["Spear 30F 20W","spear"],["Bow 20F 38W","bow"],["Horse 52F 10W 18I","horse"]]:
 		var kind:String=pair[1]
-		add_button(bar,pair[0],func():msg("Training "+kind if match_state.enqueue(0,kind) else "Unavailable: check cost, age or capacity."))
+		var b=add_button(bar,pair[0],func():msg("Training "+kind if match_state.enqueue(0,kind) else "Unavailable: check cost, age or capacity."))
+		if kind=="horse":horse_button=b
 	add_button(bar,"Age II 65F 40W 20I",func():msg("Age II reached. Cavalry unlocked." if match_state.age_up(0) else "Age II unavailable."))
-	add_button(bar,"Camp 18F 48W",func():msg("Camp secured." if match_state.expand(0,active_site) else "Select a camp with a friendly unit nearby and no enemy."))
+	camp_button=add_button(bar,"Camp",func():msg("Camp secured." if match_state.expand(0,active_site) else "Select a camp with a friendly unit nearby and no enemy."))
 	worker=OptionButton.new();bar.add_child(worker)
 	for name in ["Balanced","Food focus","Wood focus","Iron focus"]:worker.add_item(name)
 	worker.item_selected.connect(func(i):match_state.set_workers(0,[[2,2,1],[4,1,0],[1,4,0],[2,0,3]][i]))
-	add_button(bar,"Restart",func():match_state=Match.new();chosen.clear();active_site=-1;msg("New skirmish."))
-func add_button(parent:Control,title:String,fn:Callable):
+	faction_button=OptionButton.new();bar.add_child(faction_button)
+	faction_button.add_item("Stoneward")
+	faction_button.add_item("Ash Riders")
+	add_button(bar,"New Match",restart)
+	refresh_costs()
+func restart():
+	match_state=Match.new("wardens" if faction_button.selected==0 else "riders")
+	chosen.clear();active_site=-1;acc=0.0
+	refresh_costs()
+	msg("Cheaper, tougher camps." if faction_button.selected==0 else "Train fast cavalry in Age I.")
+func refresh_costs():
+	var cost=match_state.unit_cost(0,"horse")
+	horse_button.text="Horse %dF %dW %dI" % cost
+	var camp=match_state.faction(0).camp
+	camp_button.text="Camp %dF %dW" % [camp[0],camp[1]]
+func add_button(parent:Control,title:String,fn:Callable)->Button:
 	var b=Button.new();b.text=title;b.custom_minimum_size.y=36;b.pressed.connect(fn);parent.add_child(b)
+	return b
 func msg(text:String):caption=text
 func _process(delta:float):
 	acc=minf(acc+delta,0.25)
@@ -41,8 +60,8 @@ func _process(delta:float):
 	var enemy=match_state.sides[1]
 	scores.text="FOOD %d    WOOD %d    IRON %d     |     AGE %d     |     HOME %d / ENEMY %d" % [a.bank[0],a.bank[1],a.bank[2],a.age,a.hp,enemy.hp]
 	var q=a.queue
-	detail.text="Orders: %d selected    |    Training: %s    |    Camps: %d" % [chosen.size(),"%s (%.0fs)"%[q[0].kind,q[0].left] if not q.is_empty() else "none",match_state.site_state.filter(func(s):return s.owner==0).size()-1]
-	status.text=caption if match_state.winner<0 else ("VICTORY  /  Enemy keep destroyed" if match_state.winner==0 else "DEFEAT  /  Your keep fell")
+	detail.text="%s   |   %d selected   |   Queue: %s   |   Hold 2 camps: %d/120s (%d/120s rival)" % [match_state.faction(0).name,chosen.size(),"%s (%.0fs)"%[q[0].kind,q[0].left] if not q.is_empty() else "none",match_state.territory_hold[0],match_state.territory_hold[1]]
+	status.text=caption if match_state.winner<0 else (("VICTORY" if match_state.winner==0 else "DEFEAT")+"  /  "+("Frontier controlled" if match_state.victory_reason=="territory" else "Keep fell"))
 	queue_redraw()
 func _unhandled_input(e:InputEvent):
 	if e is InputEventMouseMotion:
