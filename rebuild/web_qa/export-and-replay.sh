@@ -45,6 +45,10 @@ if [[ -n "${VC_MSAA_PROBE:-}" ]]; then
   bash "$probe/run-isolated.sh" "$VC_MSAA_PROBE" "$work" "$engine" "$out"
   exit 0
 fi
+if [[ "${VC_TEAM_WEB_QA:-0}" == 1 ]]; then
+  bash "$tool_dir/team-export-and-replay.sh" "$work" "$engine" "$out" "$temp"
+  exit 0
+fi
 mkdir "$out/production" "$temp/qa"
 "$engine" --headless --path "$work" --editor --import --quit 2>&1|tee "$out/import.log"
 "$engine" --headless --path "$work" --export-release Web "$out/production/index.html" 2>&1 | tee "$out/export.log"

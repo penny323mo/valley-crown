@@ -1,0 +1,40 @@
+extends Node
+## Read-only observer in separate QA-only Web export. Never enables options or issues orders.
+func _ready():
+	if not OS.has_feature("web"):return
+	var timer:=Timer.new()
+	timer.wait_time=0.35
+	add_child(timer)
+	timer.timeout.connect(snapshot)
+	timer.start()
+
+func xy(p:Vector2)->Array:return [p.x,p.y]
+
+func snapshot():
+	var view=get_tree().current_scene
+	if view==null or not ("yard_nodes" in view) or not is_instance_valid(view.camera):return
+	var viewport:Viewport=view.get_viewport()
+	var screen:Transform2D=viewport.get_screen_transform()
+	var active:Rect2=screen*viewport.get_visible_rect()
+	var buttons={}
+	var worker_candidates:Array=[]
+	var pads:Array=[]
+	var sites:Array=[]
+	for n in view.find_children("*","Button",true,false):
+		if n.is_visible_in_tree() and not n.disabled:
+			var hit:Rect2=screen*n.get_global_rect()
+			buttons[n.text]=[hit.position.x,hit.position.y,hit.size.x,hit.size.y]
+	for a in view.sim.people.values():
+		if a.seat!=0 or a.kind!="worker" or a.hp<=0:continue
+		var node:Node3D=view.units.get(a.id)
+		if is_instance_valid(node):
+			worker_candidates.append({"id":a.id,"at":xy(screen*view.camera.unproject_position(node.position+Vector3.UP*0.52))})
+	for pad in view.sim.map.seats[0].yards:
+		pads.append(xy(screen*view.camera.unproject_position(view.where(pad))))
+	for site in view.sim.sites:
+		if site.owner==0:sites.append({"kind":site.kind,"done":site.done})
+	var status_rect:Rect2=screen*view.status_label.get_global_rect()
+	var state={"status_origin":xy(status_rect.position),"players":view.sim.players.size(),"ticks":view.sim.ticks,"focus":[view.focus.x,view.focus.z],"zoom":view.camera.size,
+		"active":[active.position.x,active.position.y,active.size.x,active.size.y],"buttons":buttons,"workers":worker_candidates,
+		"pads":pads,"selected":view.selected,"pending":view.pending,"bank":view.sim.bank(0),"sites":sites}
+	JavaScriptBridge.eval("window.__teamWebQA="+JSON.stringify(state),true)
