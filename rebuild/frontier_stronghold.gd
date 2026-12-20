@@ -81,9 +81,9 @@ func pennant(center:Vector3,banner:Color):
 	block(center+Vector3(0,2.300,0),Vector3(0.033,0.294,0.033),OAK,WOOD)
 	var p:=center+Vector3(0.006,2.429,0.028)
 	var q:=p+Vector3(0.205,-0.017,0.020)
-	var r:=p+Vector3(0.442,-0.072,0.069)
-	var t:=p+Vector3(0.254,-0.136,0.055)
-	var low:=p+Vector3(0.0,-0.207,0.019)
+	var r:=p+Vector3(0.628,-0.088,0.069)
+	var t:=p+Vector3(0.379,-0.186,0.055)
+	var low:=p+Vector3(0.0,-0.269,0.019)
 	var strong:=banner.lightened(0.22)
 	triangle(p,q,low,strong,FABRIC)
 	triangle(q,t,low,strong.darkened(0.17),FABRIC)
@@ -118,6 +118,51 @@ func arch():
 		quad(ai,ao,ao+depth,ai+depth,color.darkened(0.13))
 		quad(bo,bi,bi+depth,bo+depth,color.darkened(0.13))
 
+func hall():
+	# The gable points into the gate approach. The longer, broader slate
+	# cheeks read at field zoom; window recesses and rafters are secondary.
+	const X0:float=-0.467
+	const X1:float=0.965
+	const RIDGE:float=0.313
+	const BACK:float=-1.043
+	const FRONT:float=-0.170
+	const EAVE:float=1.155
+	const PEAK:float=1.935
+	var stone:=Color("#887963")
+	block(Vector3(0.260,0.56,-0.608),Vector3(1.30,1.12,0.76),stone)
+	for z in [-1.00,-0.225]:
+		var left:=Vector3(-0.393,EAVE,z)
+		var right:=Vector3(0.919,EAVE,z)
+		var apex:=Vector3(RIDGE,PEAK-0.09,z)
+		if z>-0.50:
+			triangle(right,left,apex,stone)
+		else:
+			triangle(left,right,apex,stone.darkened(0.12))
+		block(Vector3(RIDGE,1.34,z),Vector3(0.225,0.28,0.035),OAK.darkened(0.43),WOOD)
+		block(Vector3(RIDGE,1.197,z),Vector3(0.34,0.043,0.055),STONE[3])
+	for side in 2:
+		var low:float=X0 if side==0 else X1
+		var slate:=Color("#536470") if side==0 else Color("#34464d")
+		for i in 6:
+			var a:=float(i)/6.0
+			var b:=float(i+1)/6.0
+			var x0:=lerpf(low,RIDGE,a)
+			var x1:=lerpf(low,RIDGE,b)
+			var y0:=lerpf(EAVE,PEAK,a)
+			var y1:=lerpf(EAVE,PEAK,b)
+			var v0:=Vector3(x0,y0,BACK)
+			var v1:=Vector3(x0,y0,FRONT)
+			var v2:=Vector3(x1,y1,FRONT)
+			var v3:=Vector3(x1,y1,BACK)
+			var tint:=slate.lightened(0.024*sin(float(i)*2.9))
+			if side==0:
+				quad(v1,v0,v3,v2,tint,SLATE_FACE)
+			else:
+				quad(v0,v1,v2,v3,tint,SLATE_FACE)
+			block(Vector3(x0,y0-0.014,(BACK+FRONT)*0.5),Vector3(0.037,0.027,FRONT-BACK),tint.darkened(0.23),SLATE_FACE)
+		block(Vector3(low,EAVE-0.045,(BACK+FRONT)*0.5),Vector3(0.062,0.101,FRONT-BACK),OAK,WOOD)
+	block(Vector3(RIDGE,PEAK-0.003,(BACK+FRONT)*0.5),Vector3(0.082,0.051,FRONT-BACK+0.022),Color("#655950"),SLATE_FACE)
+
 func finish(holder:Node3D,part_name:String):
 	var m:=ShaderMaterial.new()
 	m.shader=SurfaceFinish
@@ -134,6 +179,7 @@ func attach(holder:Node3D,banner:Color):
 		tower_course(p,a,a+0.102,r,r-0.005,row+1)
 	tower_course(p,1.588,1.657,0.440,0.470,15)
 	slate_roof(p)
+	hall()
 	pennant(p,banner)
 	block(Vector3(-0.80,1.276,-0.018),Vector3(0.076,0.28,0.027),OAK.darkened(0.32),WOOD)
 	block(Vector3(-0.80,1.125,0.0),Vector3(0.171,0.042,0.051),STONE[3])
