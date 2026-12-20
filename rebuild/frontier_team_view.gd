@@ -7,6 +7,7 @@ const Settlement=preload("res://frontier_settlement.gd")
 const Units=preload("res://frontier_units.gd")
 const Locale=preload("res://frontier_locale.gd")
 const Flora=preload("res://frontier_flora.gd")
+const GroundFog=preload("res://frontier_team_ground_fog.gdshader")
 const CELL=0.85
 const INK=Color("#181f1d")
 const TEAMS=[Color("#71a8bb"),Color("#ca7266")]
@@ -27,6 +28,18 @@ var units={}
 var facilities={}
 var flags={}
 var resource_views={}
+var keep_views={}
+var flag_pieces={}
+var seen_flags={}
+var seen_stocks={}
+var seen_sites={}
+var seen_keeps={}
+var staff_overview=false
+var sight_now:=PackedByteArray()
+var sight_then:=PackedByteArray()
+var sight_sources:Array=[]
+var sight_texture:ImageTexture
+var fog_material:ShaderMaterial
 var camera:Camera3D
 var yard_nodes:Array[MeshInstance3D]=[]
 var status_label:Label
@@ -55,6 +68,18 @@ func open_map(count:int)->bool:
 	facilities.clear()
 	flags.clear()
 	resource_views.clear()
+	keep_views.clear()
+	flag_pieces.clear()
+	seen_flags.clear()
+	seen_stocks.clear()
+	seen_sites.clear()
+	seen_keeps.clear()
+	staff_overview=false
+	sight_sources.clear()
+	sight_now.resize(sim.map.width*sim.map.width)
+	sight_now.fill(0)
+	sight_then=sight_now.duplicate()
+	sight_texture=ImageTexture.create_from_image(Image.create_from_data(sim.map.width,sim.map.width,false,Image.FORMAT_R8,sight_now))
 	touches.clear()
 	yard_nodes.clear()
 	pending=""
@@ -102,6 +127,7 @@ func open_map(count:int)->bool:
 		label.pixel_size=0.019
 		label.position.y=3.25
 		base.add_child(label)
+		keep_views[player.seat]=base
 	for pile in sim.stock:
 		if pile.source>=0:continue
 		var p=where(pile.pos)
@@ -122,9 +148,10 @@ func open_map(count:int)->bool:
 		resource_views[pile.id]=world.get_children().slice(first)
 	for i in sim.outposts.size():
 		var p=where(sim.outposts[i].pos)
-		box(p+Vector3.UP*0.11,Vector3(1.5,0.22,1.5),Color("#777362"))
-		box(p+Vector3.UP*0.92,Vector3(0.10,1.8,0.10),Color("#514335"))
+		var foot=box(p+Vector3.UP*0.11,Vector3(1.5,0.22,1.5),Color("#777362"))
+		var pole=box(p+Vector3.UP*0.92,Vector3(0.10,1.8,0.10),Color("#514335"))
 		flags[i]=box(p+Vector3(0.33,1.58,0),Vector3(0.68,0.39,0.055),Color("#d3bd87"))
+		flag_pieces[i]=[foot,pole,flags[i]]
 	for pad in sim.map.seats[seat].yards:
 		yard_nodes.append(box(where(pad)+Vector3.UP*0.028,Vector3(3.35,0.026,3.35),Color("#aa9768")))
 	make_ui()
@@ -200,16 +227,15 @@ func draw_ground():
 			for j in edge:
 				for v in [Vector3.ZERO,corners[j],corners[(j+1)%edge]]:
 					st.set_color(tint)
+					st.set_uv((Vector2(p)+Vector2.ONE*(float(sim.map.radius)+0.5))/float(sim.map.width))
 					st.set_normal(Vector3.UP)
 					st.add_vertex(pos+v)
 	var ground=MeshInstance3D.new()
 	ground.mesh=st.commit()
-	var mat=StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo=true
-	mat.vertex_color_is_srgb=true
-	mat.cull_mode=BaseMaterial3D.CULL_DISABLED
-	mat.roughness=1.0
-	ground.material_override=mat
+	fog_material=ShaderMaterial.new()
+	fog_material.shader=GroundFog
+	fog_material.set_shader_parameter("sight_cells",sight_texture)
+	ground.material_override=fog_material
 	world.add_child(ground)
 
 func make_ui():
@@ -351,12 +377,13 @@ func point(screen:Vector2):
 			return
 	if selected<0:return
 	for pile in sim.stock:
-		if pile.owner==seat and pile.left>0 and sim.map.distance(cell-pile.pos)<=2:
+		if pile.owner==seat and (pile.source<0 or visible_now(pile.pos)) and sim.map.distance(cell-pile.pos)<=2:
 			if sim.gather(seat,selected,pile.id):
 				status="村民已出發採集。"
 				return
 	for i in sim.outposts.size():
 		var outpost:Dictionary=sim.outposts[i]
+		if not visible_now(outpost.pos):continue
 		if sim.map.distance(cell-outpost.pos)>2 and screen.distance_to(camera.unproject_position(flags[i].position))>14.0:continue
 		if sim.claim(seat,i):
 			status="隊伍已佔領據點。"
@@ -365,7 +392,7 @@ func point(screen:Vector2):
 			status="部隊已出發攻打據點。"
 			return
 	for foe in sim.players:
-		if sim.map.distance(cell-foe.keep)<=2 and sim.attack(seat,selected,"keep",foe.seat):
+		if visible_now(foe.keep) and sim.map.distance(cell-foe.keep)<=2 and sim.attack(seat,selected,"keep",foe.seat):
 			status="部隊已出發攻打主城。"
 			return
 	if sim.order_move(seat,selected,cell):
@@ -374,7 +401,46 @@ func point(screen:Vector2):
 func unit_name(kind:String)->String:
 	return {"worker":"村民","spear":"長槍兵","bow":"弓兵","horse":"騎兵"}.get(kind,kind)
 
+## Privileged screenshot framing, never exposed through a game button or command.
+## Rendering override only: must not teach or mutate the player's knowledge.
+func set_staff_overview(enabled:bool):
+	staff_overview=enabled
+	fog_material.set_shader_parameter("staff_overview",enabled)
+	refresh(0.0)
+
+func visible_now(p:Vector2i)->bool:
+	return sim.map.distance(p)<sim.map.radius and sight_now[sim.map.index(p)]!=0
+
+func refresh_sight():
+	var sources:Array=[]
+	for ally in sim.players:
+		if ally.hp>0.0 and sim.allied(seat,ally.seat):sources.append([ally.entry,10])
+	for actor in sim.people.values():
+		if actor.hp>0.0 and sim.players[actor.seat].hp>0.0 and sim.allied(seat,actor.seat):
+			sources.append([actor.pos,8])
+	if sources==sight_sources:return
+	sight_sources=sources
+	sight_now.fill(0)
+	for src in sources:
+		for p in sim.map.area(src[0],src[1]):
+			if sim.map.distance(p)>=sim.map.radius:continue
+			var i:int=sim.map.index(p)
+			sight_now[i]=255
+	var pixels:=sight_now.duplicate()
+	for i in pixels.size():
+		if sight_now[i]>0:sight_then[i]=128
+		elif sight_then[i]>0:pixels[i]=128
+	sight_texture.update(Image.create_from_data(sim.map.width,sim.map.width,false,Image.FORMAT_R8,pixels))
+
+func presented_scores()->Array:
+	if staff_overview:return sim.team_flags()
+	var counts=[0,0]
+	for owner in seen_flags.values():
+		if owner>=0:counts[sim.players[owner].team]+=1
+	return counts
+
 func refresh(delta:float):
+	refresh_sight()
 	for a in sim.people.values():
 		var target=where(a.pos)
 		# Separate occupants visually; simulation remains on its existing cell.
@@ -388,7 +454,7 @@ func refresh(delta:float):
 			look.position=target
 			units[a.id]=look
 		var view:Node3D=units[a.id]
-		view.visible=a.hp>0.0 and (sim.allied(seat,a.seat) or sim._visible(seat,a.pos))
+		view.visible=a.hp>0.0 and (sim.allied(seat,a.seat) or visible_now(a.pos))
 		var shift=target-view.position
 		if shift.length_squared()>0.0001 and delta>0.0:
 			view.rotation.y=lerp_angle(view.rotation.y,atan2(shift.x,shift.z),minf(1.0,delta*13.0))
@@ -399,24 +465,45 @@ func refresh(delta:float):
 			Units.update_labor(view,{"building_at_site":a.mode=="build" and a.pos==a.goal,"carry":a.cargo,"phase":a.phase,"load":a.work,"kind":sim.stock[a.job].kind if a.mode=="gather" and a.job>=0 else 0},view.position)
 		else:
 			Units.update_troop(view,{"wait":a.cool},view.position)
+	for k in sim.players.size():
+		var hold:Dictionary=sim.players[k]
+		if sim.allied(seat,k) or visible_now(hold.keep):seen_keeps[k]=hold.hp>0.0
+		keep_views[k].visible=hold.hp>0.0 if staff_overview else seen_keeps.get(k,false)
 	for i in sim.sites.size():
 		var s:Dictionary=sim.sites[i]
+		if sim.allied(seat,s.owner) or visible_now(s.pos):seen_sites[i]=s.done
+		var known:bool=seen_sites.has(i)
+		if not known and not staff_overview:
+			if facilities.has(i):
+				var hidden:Dictionary=facilities[i]
+				hidden.foundation.visible=false
+				if hidden.model!=null:hidden.model.visible=false
+			continue
 		if not facilities.has(i):
 			facilities[i]={"foundation":box(where(s.pos)+Vector3.UP*0.095,Vector3(3.5,0.19,3.4),Color("#927955")),"model":null}
 		var v:Dictionary=facilities[i]
-		if s.done and v.model==null:
+		var done:bool=s.done if staff_overview else seen_sites[i]
+		if done and v.model==null:
 			v.model=settlement.build(world,where(s.pos),s.kind,sim.players[s.owner].team)
 			if v.model==null:v.model=v.foundation
-			else:v.foundation.visible=false
 			v.model.scale=Vector3.ONE*1.40
+		v.foundation.visible=not done or v.model==v.foundation
+		if v.model!=null and v.model!=v.foundation:v.model.visible=done
 	for pile_id in resource_views:
-		for piece in resource_views[pile_id]:piece.visible=sim.stock[pile_id].left>0
+		var pile:Dictionary=sim.stock[pile_id]
+		if pile.owner==seat or visible_now(pile.pos):seen_stocks[pile_id]=pile.left
+		var remaining:int=pile.left if staff_overview else seen_stocks.get(pile_id,0)
+		for piece in resource_views[pile_id]:piece.visible=remaining>0
 	for i in flags:
-		var owner:int=sim.outposts[i].owner
+		var flag:Dictionary=sim.outposts[i]
+		if visible_now(flag.pos):seen_flags[i]=flag.owner
+		var known:bool=seen_flags.has(i) or staff_overview
+		for piece in flag_pieces[i]:piece.visible=known
+		var owner:int=flag.owner if staff_overview else seen_flags.get(i,-1)
 		flags[i].material_override=color_mat(Color("#d3bd87") if owner==-1 else TEAMS[sim.players[owner].team])
 	for i in yard_nodes.size():
 		yard_nodes[i].visible=not pending.is_empty() and i not in sim.players[seat].pledges
 	var bank=sim.bank(seat)
-	var scores=sim.team_flags()
+	var scores=presented_scores()
 	var end="" if sim.winner<0 else "  ｜  %s勝出" % ("石衛" if sim.winner==0 else "灰原")
-	status_label.text="%d人  糧%d 木%d 鐵%d    據點 %d:%d%s\n%s" % [sim.players.size(),bank[0],bank[1],bank[2],scores[0],scores[1],end,status]
+	status_label.text="%d人  糧%d 木%d 鐵%d    已知據點 %d:%d%s\n%s" % [sim.players.size(),bank[0],bank[1],bank[2],scores[0],scores[1],end,status]

@@ -106,6 +106,7 @@ jobs:
           timeout 120s "$engine" --headless --path rebuild --script tests/frontier_team_ai_contract.gd | tee "$out/team-ai-checks.log"
           timeout 120s "$engine" --headless --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/frontier_team_view_contract.gd | tee "$out/team-view-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_team_selection_contract.gd | tee "$out/team-selection-checks.log"
+          timeout 90s "$engine" --headless --path rebuild --script tests/frontier_team_fog_contract.gd | tee "$out/team-fog-checks.log"
           mkdir -p "$out/team-maps"
           VC_TEAM_MAP_OUT="$out/team-maps" timeout 120s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/capture_frontier_team_maps.gd | tee "$out/team-map-captures.log"
           "$engine" --headless --path rebuild --script tests/frontier_grounding_contract.gd | tee "$out/grounding-checks.log"

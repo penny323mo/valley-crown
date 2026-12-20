@@ -33,6 +33,7 @@ func run():
 	for count in [4,6]:
 		if not view.open_map(count):
 			quit(1);return
+		view.set_staff_overview(true)
 		var origin=Vector3.ZERO
 		view.focus=origin
 		view.camera.size=113.0 if count==4 else 149.0
@@ -59,13 +60,14 @@ func run():
 				"viewport":[viewport_px.x,viewport_px.y],"frame":[frame_px.x,frame_px.y]})
 		var name:="team-%d-overview-844x390.png" % count
 		if not await capture(out.path_join(name)):quit(1);return
+		view.set_staff_overview(false)
 		view.command("home")
 		view.camera.size=31.0
 		view.refresh(0.0)
 		var base_name:="team-%d-home-844x390.png" % count
 		if not await capture(out.path_join(base_name)):quit(1);return
 		manifests.append({"count":count,"camera_scene":"frontier_team_view.tscn",
-			"frame":[844,390],"logical_view":[logical.position.x,logical.position.y,logical.size.x,logical.size.y],"sim_tick":view.sim.ticks,"keeps":keeps,"files":[name,base_name]})
+			"frame":[844,390],"logical_view":[logical.position.x,logical.position.y,logical.size.x,logical.size.y],"overview_is_staff_only":true,"home_uses_player_fog":true,"sim_tick":view.sim.ticks,"keeps":keeps,"files":[name,base_name]})
 	var file:=FileAccess.open(out.path_join("capture-states.json"),FileAccess.WRITE)
 	if file==null:quit(1);return
 	file.store_string(JSON.stringify({"scope":"scripted desktop render of playable prototype before first tick; not a phone or public browser release",
