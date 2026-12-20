@@ -1,0 +1,253 @@
+extends RefCounted
+## Presentation-only. Never changes topology, reservations or simulation coordinates.
+## Terrain grid, water and paired instanced rock/woodland batches.
+const Ground=preload("res://frontier_team_terrain.gdshader")
+const RINGS:=55
+const ANGLES:=132
+const SOIL:=Color("#6d6852")
+const GRASS:=Color("#5c653f")
+const FIELD:=Color("#838b52")
+const STONE:=Color("#625e4b")
+const SAND:=Color("#8e8060")
+const CANOPY:=Color("#4e5935")
+
+var layout
+var cell_size:float
+var lanes:Array[Vector2]=[]
+var extent:PackedFloat32Array=[]
+var facing:PackedVector2Array=[]
+var visibility:Texture2D
+var art_materials:Array[ShaderMaterial]=[]
+
+func build(map_layout,scale_unit:float,sight_cells:Texture2D=null)->Node3D:
+	layout=map_layout
+	cell_size=scale_unit
+	visibility=sight_cells
+	art_materials.clear()
+	lanes.clear(); extent.clear(); facing.clear()
+	for seat in layout.seats:
+		lanes.append(layout.world_position(seat.keep,cell_size))
+	for angle_id in ANGLES:
+		var t:=float(angle_id)*TAU/ANGLES
+		var v:=Vector2(cos(t),sin(t))
+		facing.append(v)
+		var ratio:=_radial(v)
+		extent.append((layout.radius-0.3)*cell_size/ratio)
+	var root:=Node3D.new()
+	root.name="FrontierLandscape"
+	_create_ground(root)
+	_create_water(root)
+	_create_scatter(root)
+	return root
+
+func _radial(world_in_cells:Vector2)->float:
+	if not layout.hex:return maxf(absf(world_in_cells.x),absf(world_in_cells.y))
+	var r:=world_in_cells.y/(sqrt(3.0)*0.5)
+	var q:=world_in_cells.x-0.5*r
+	return maxf(maxf(absf(q),absf(r)),absf(-q-r))
+
+func _cell(p:Vector2)->Vector2i:
+	var w:=p/cell_size
+	if not layout.hex:return Vector2i(roundi(w.x),roundi(w.y))
+	var r:=w.y/(sqrt(3.0)*0.5)
+	var q:=w.x-r*0.5
+	var s:=-q-r
+	var rounded:=Vector3(roundf(q),roundf(r),roundf(s))
+	var d:=(rounded-Vector3(q,r,s)).abs()
+	if d.x>d.y and d.x>d.z:rounded.x=-rounded.y-rounded.z
+	elif d.y>d.z:rounded.y=-rounded.x-rounded.z
+	return Vector2i(int(rounded.x),int(rounded.y))
+
+func _ridge(p:Vector2)->float:
+	var grid:=_cell(p)
+	if absi(layout.distance(grid)-layout.inner_ring)>2 or layout.can_walk(grid):return 0.0
+	for seat in layout.seats:
+		if layout.distance(grid-seat.keep)<=3:return 0.0
+		for node in seat.resources:
+			if layout.distance(grid-node.cell)<=3:return 0.0
+	var gate:=mini(absi(grid.x),absi(grid.y))
+	if layout.hex:gate=mini(gate,absi(grid.x+grid.y))
+	return smoothstep(0.0,1.8,2.8-absf(_radial(p/cell_size)-layout.inner_ring)) * smoothstep(4.2,6.6,float(gate))
+
+func _land_at(angle_id:int)->float:
+	var a:=float(angle_id)*TAU/ANGLES
+	return extent[angle_id]+7.5+2.6*sin(7.0*a+0.3)+1.9*sin(11.0*a+0.9)+1.3*sin(17.0*a)
+
+func _nearest_segment(p:Vector2,a:Vector2,b:Vector2)->float:
+	var line:=b-a
+	var t:=clampf((p-a).dot(line)/maxf(0.01,line.length_squared()),0.0,1.0)
+	return p.distance_to(a+line*t)
+
+func _dirt_signal(p:Vector2)->float:
+	# Small irregular edges never bend the actual central traffic lanes.
+	var edge:=0.27*sin(p.y*0.64)+0.24*sin(p.x*0.48+p.y*0.51)
+	var dist_main:=1000.0
+	var dist_trail:=1000.0
+	for i in lanes.size():
+		var a:=lanes[i]
+		dist_main=minf(dist_main,_nearest_segment(p,Vector2.ZERO,a))
+		if lanes.size()>2:
+			# Link adjacent starts along broad outer route. Never paints the high inner ridges.
+			var b:=lanes[(i+1)%lanes.size()]
+			var middle:=(a+b)*0.5
+			middle+=middle.normalized()*4.5
+			dist_trail=minf(dist_trail,_nearest_segment(p,a,middle))
+			dist_trail=minf(dist_trail,_nearest_segment(p,middle,b))
+	return maxf(1.0-smoothstep(0.60,2.05,dist_main+edge),0.74*(1.0-smoothstep(0.48,1.57,dist_trail+edge)))
+
+func _sample(p:Vector2,dy:float,exterior:float)->Color:
+	var broad:=0.5+0.21*sin(p.x*0.109+p.y*0.137)+0.15*cos(p.y*0.209-p.x*0.15)+0.10*sin(p.x*0.35)*cos(p.y*0.37)
+	var grass:=GRASS.lerp(FIELD,clampf(broad,0.0,1.0))
+	var lane:=_dirt_signal(p)*(1.0-dy)
+	var center:float=p.length()
+	# Center landmark reads as a weathered causeway court; outer flags stay meadow-facing.
+	if center<6.0:lane=maxf(lane,0.62*(1.0-smoothstep(2.1,5.9,center)))
+	grass=grass.lerp(SOIL.lerp(SAND,0.44+0.20*sin((p.x+p.y)*0.22)),lane)
+	grass=grass.lerp(STONE,dy*0.72)
+	grass=grass.lerp(CANOPY,smoothstep(0.0,3.4,exterior)*0.62)
+	return grass.lerp(SAND,smoothstep(3.0,9.0,exterior)*0.38)
+
+func _vertex(st:SurfaceTool,angle_id:int,row:int):
+	var base:=extent[angle_id]
+	var max_land:=_land_at(angle_id)
+	var frac:=float(row)/RINGS
+	var distance:=frac*max_land
+	var p:=facing[angle_id]*distance
+	var ridge:=_ridge(p)
+	var beyond:=maxf(0.0,distance-base)
+	var shore:=max_land-distance
+	var bank:=ridge*(0.44+0.24*(sin(p.x*0.51+p.y*0.41)+1.0))
+	var h:=bank + smoothstep(1.0,4.5,beyond)*0.50
+	if shore<2.0:h=lerpf(-0.67,h,smoothstep(0.0,2.0,shore))
+	st.set_color(_sample(p,ridge,beyond))
+	st.set_uv(p)
+	st.add_vertex(Vector3(p.x,h,p.y))
+
+func set_staff_overview(enabled:bool):
+	for surface in art_materials:surface.set_shader_parameter("staff_overview",enabled)
+
+func _material(is_water:bool=false,decor:bool=false)->ShaderMaterial:
+	var surface:=ShaderMaterial.new()
+	surface.shader=Ground
+	surface.set_shader_parameter("water",is_water)
+	surface.set_shader_parameter("decor",decor)
+	surface.set_shader_parameter("fog_enabled",visibility!=null)
+	surface.set_shader_parameter("sight_cells",visibility)
+	surface.set_shader_parameter("cell_size",cell_size)
+	surface.set_shader_parameter("atlas_radius",float(layout.radius))
+	surface.set_shader_parameter("hex_layout",layout.hex)
+	art_materials.append(surface)
+	return surface
+
+func _create_ground(root:Node3D):
+	var st:=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_vertex(st,0,0)
+	for row in range(1,RINGS+1):
+		for a in ANGLES:_vertex(st,a,row)
+	for a in ANGLES:
+		st.add_index(0);st.add_index(1+a);st.add_index(1+(a+1)%ANGLES)
+	for row in range(1,RINGS):
+		var start:=1+(row-1)*ANGLES
+		for a in ANGLES:
+			var j:=(a+1)%ANGLES
+			for vertex in [start+a,start+a+ANGLES,start+j,start+j,start+a+ANGLES,start+j+ANGLES]:
+				st.add_index(vertex)
+	st.generate_normals()
+	var terrain:=MeshInstance3D.new()
+	terrain.name="ContinuousLandscape"
+	terrain.mesh=st.commit()
+	terrain.material_override=_material()
+	terrain.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(terrain)
+
+func _create_water(root:Node3D):
+	var w:=PlaneMesh.new()
+	var dimension:float=layout.radius*cell_size*5.5
+	w.size=Vector2(dimension,dimension)
+	var lake:=MeshInstance3D.new()
+	lake.name="RiverBasin"
+	lake.position.y=-0.37
+	lake.mesh=w
+	lake.material_override=_material(true)
+	lake.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(lake)
+
+func _primitive_batch(root:Node3D,title:String,mesh:Mesh,transforms:Array[Transform3D],colors:Array[Color]):
+	if transforms.is_empty():return
+	var batch:=MultiMesh.new()
+	batch.transform_format=MultiMesh.TRANSFORM_3D
+	batch.use_colors=true
+	batch.mesh=mesh
+	batch.instance_count=transforms.size()
+	for i in transforms.size():
+		batch.set_instance_transform(i,transforms[i])
+		batch.set_instance_color(i,colors[i])
+	var view:=MultiMeshInstance3D.new()
+	view.name=title
+	view.multimesh=batch
+	view.material_override=_material(false,true)
+	view.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(view)
+
+func _create_scatter(root:Node3D):
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=5829+layout.player_count
+	var tree_t:Array[Transform3D]=[]
+	var tree_c:Array[Color]=[]
+	var rock_t:Array[Transform3D]=[]
+	var rock_c:Array[Color]=[]
+	var trunk_t:Array[Transform3D]=[]
+	var trunk_c:Array[Color]=[]
+	for a in range(0,ANGLES,2):
+		for _j in 3:
+			var outside:=rng.randf_range(1.7,5.0)
+			var radial:=extent[a]+outside
+			if _land_at(a)-radial<1.9:continue
+			var p:=facing[a]*radial+facing[a].orthogonal()*rng.randf_range(-0.75,0.75)
+			if _radial(p/cell_size)<layout.radius+0.5:continue
+			var freq:=sin(float(a)*0.23)+cos(float(a)*0.43)
+			if freq>0.10 and rng.randf()<=0.88:
+				var v:=rng.randf_range(0.74,1.24)
+				var pos:=Vector3(p.x,0.22,p.y)
+				var tint:=Color("#455737").lerp(Color("#787f4d"),rng.randf_range(0.0,0.77))
+				trunk_t.append(Transform3D(Basis.IDENTITY.scaled(Vector3(0.15,1.12,0.15)*v),pos+Vector3.UP*0.45*v))
+				trunk_c.append(Color("#665039"))
+				for layer in 3:
+					var width:=1.38-float(layer)*0.26
+					var basis:=Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(width,1.18,width)*v)
+					tree_t.append(Transform3D(basis,pos+Vector3.UP*(1.12+float(layer)*0.49)*v))
+					tree_c.append(tint.lightened(float(layer)*0.035))
+			elif rng.randf()<0.40:
+				_add_rock(p,0.28,rng,rock_t,rock_c)
+	# Tuck individual boulders only onto the existing blocked banks, never lanes, plots or thinning resource edges.
+	for y in range(-layout.inner_ring-3,layout.inner_ring+4,2):
+		for x in range(-layout.inner_ring-3,layout.inner_ring+4,2):
+			var c:=Vector2i(x,y)
+			if layout.can_walk(c) or absi(layout.distance(c)-layout.inner_ring)>1:continue
+			var p:Vector2=layout.world_position(c,cell_size)
+			var h:=_ridge(p)
+			if h<0.7 or rng.randf()>0.27:continue
+			_add_rock(p,0.45,rng,rock_t,rock_c)
+	var fir:=CylinderMesh.new()
+	fir.top_radius=0.02
+	fir.bottom_radius=0.52
+	fir.height=1.15
+	fir.radial_segments=7
+	var trunk:=CylinderMesh.new()
+	trunk.top_radius=0.32
+	trunk.bottom_radius=0.57
+	trunk.radial_segments=5
+	trunk.height=1.0
+	var rock:=SphereMesh.new()
+	rock.radial_segments=7
+	rock.rings=4
+	_primitive_batch(root,"ShoreFirs",fir,tree_t,tree_c)
+	_primitive_batch(root,"ShoreTrunks",trunk,trunk_t,trunk_c)
+	_primitive_batch(root,"BankRocks",rock,rock_t,rock_c)
+
+func _add_rock(p:Vector2,h:float,rng:RandomNumberGenerator,transforms:Array[Transform3D],colors:Array[Color]):
+	var scale:=Vector3(rng.randf_range(0.95,1.73),rng.randf_range(0.7,1.5),rng.randf_range(0.80,1.42))
+	var basis:=Basis(Vector3.UP,rng.randf()*TAU).scaled(scale)
+	transforms.append(Transform3D(basis,Vector3(p.x,h+scale.y*0.12,p.y)))
+	colors.append(Color("#686551").lerp(Color("#7e7969"),rng.randf()))

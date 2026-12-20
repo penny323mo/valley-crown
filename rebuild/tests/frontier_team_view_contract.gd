@@ -27,6 +27,8 @@ func screen_touch(view:Node3D,id:int,pos:Vector2,pressed:bool):
 	view._unhandled_input(touch)
 
 func run():
+	root.size=Vector2i(844,390)
+	await process_frame
 	var view=Entry.instantiate()
 	root.add_child(view)
 	view.set_process(false)
@@ -121,5 +123,27 @@ func run():
 		for order in view.bots.observed_orders:ordered[order[1]]=true
 		expect(ordered.size()==count-1 and not ordered.has(0),"actual scene tick drives all nonhuman seats only")
 		expect(view.sim.ticks==20,"bot update does not own match clock")
+	view.enable_bots=false
+	for count in [4,6]:
+		expect(view.open_map(count),"fresh team field for box selection")
+		await process_frame
+		var p:Vector2=view.camera.unproject_position(view.where(view.sim.players[0].entry))
+		var start:=p-Vector2(32,32)
+		var finish:=p+Vector2(32,32)
+		screen_touch(view,0,start,true)
+		var drag:=InputEventScreenDrag.new()
+		drag.index=0
+		drag.position=finish
+		view._unhandled_input(drag)
+		expect(view.selection_box.visible,"one-finger drag shows a selection rectangle")
+		screen_touch(view,0,finish,false)
+		expect(view.selected_group.size()==7 and not view.selection_box.visible,"lift selects all seven home units and hides rectangle")
+		var target:Vector2i=view.sim.players[0].entry+Vector2i(0,5)
+		click(view,view.where(target))
+		var goals:Dictionary={}
+		for id in view.selected_group:
+			var a:Dictionary=view.sim.people[id]
+			if a.mode=="move":goals[a.goal]=true
+		expect(goals.size()==7,"one ground tap issues seven independent non-overlapping paths")
 	print("TEAM_VIEW %d/%d" % [checks-fails,checks])
 	quit(0 if fails==0 else 1)

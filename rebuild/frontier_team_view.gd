@@ -7,7 +7,8 @@ const Settlement=preload("res://frontier_settlement.gd")
 const Units=preload("res://frontier_units.gd")
 const Locale=preload("res://frontier_locale.gd")
 const Flora=preload("res://frontier_flora.gd")
-const GroundFog=preload("res://frontier_team_ground_fog.gdshader")
+const SelectionGesture=preload("res://frontier_team_selection.gd")
+const Terrain=preload("res://frontier_team_terrain.gd")
 const CELL=0.85
 const INK=Color("#181f1d")
 const TEAMS=[Color("#71a8bb"),Color("#ca7266")]
@@ -16,9 +17,9 @@ var sim=MatchModel.new()
 var bots:RefCounted
 var enable_bots=true
 var focus=Vector3.ZERO
-var touches={}
-var touch_origin=Vector2.ZERO
-var touch_consumed=false
+var touch=SelectionGesture.new()
+var selected_group:Array[int]=[]
+var selection_box:Panel
 var selected=-1
 var seat=0
 var pending=""
@@ -39,7 +40,7 @@ var sight_now:=PackedByteArray()
 var sight_then:=PackedByteArray()
 var sight_sources:Array=[]
 var sight_texture:ImageTexture
-var fog_material:ShaderMaterial
+var terrain_art
 var camera:Camera3D
 var yard_nodes:Array[MeshInstance3D]=[]
 var status_label:Label
@@ -80,7 +81,8 @@ func open_map(count:int)->bool:
 	sight_now.fill(0)
 	sight_then=sight_now.duplicate()
 	sight_texture=ImageTexture.create_from_image(Image.create_from_data(sim.map.width,sim.map.width,false,Image.FORMAT_R8,sight_now))
-	touches.clear()
+	touch.reset()
+	selected_group.clear()
 	yard_nodes.clear()
 	pending=""
 	selected=-1
@@ -205,38 +207,8 @@ func sphere(p:Vector3,size:Vector3,tint:Color)->MeshInstance3D:
 	return thing
 
 func draw_ground():
-	var st=SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var edge=4 if not sim.map.hex else 6
-	var corners:Array[Vector3]=[]
-	for j in edge:
-		var angle=(float(j)+0.5)*TAU/float(edge)
-		corners.append(Vector3(cos(angle),0,sin(angle))*CELL/(sqrt(2.0) if edge==4 else sqrt(3.0)))
-	var soil=Color("#60694a")
-	for y in range(-sim.map.radius+1,sim.map.radius):
-		for x in range(-sim.map.radius+1,sim.map.radius):
-			var p=Vector2i(x,y)
-			var radial:int=sim.map.distance(p)
-			if radial>=sim.map.radius:continue
-			var pos=where(p)
-			var noise=sin(float(x)*0.12)*cos(float(y)*0.13)*0.08
-			var stone=absi(radial-sim.map.inner_ring)<=2 and not sim.map.can_walk(p)
-			var tint=Color("#776d58").darkened(0.05+noise) if stone else soil.lightened(0.08+noise)
-			if stone:
-				pos.y=0.19
-			for j in edge:
-				for v in [Vector3.ZERO,corners[j],corners[(j+1)%edge]]:
-					st.set_color(tint)
-					st.set_uv((Vector2(p)+Vector2.ONE*(float(sim.map.radius)+0.5))/float(sim.map.width))
-					st.set_normal(Vector3.UP)
-					st.add_vertex(pos+v)
-	var ground=MeshInstance3D.new()
-	ground.mesh=st.commit()
-	fog_material=ShaderMaterial.new()
-	fog_material.shader=GroundFog
-	fog_material.set_shader_parameter("sight_cells",sight_texture)
-	ground.material_override=fog_material
-	world.add_child(ground)
+	terrain_art=Terrain.new()
+	world.add_child(terrain_art.build(sim.map,CELL,sight_texture))
 
 func make_ui():
 	var ui=CanvasLayer.new()
@@ -263,6 +235,15 @@ func make_ui():
 	locale.label(status_label)
 	status_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(status_label)
+	selection_box=Panel.new()
+	selection_box.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var casing=StyleBoxFlat.new()
+	casing.bg_color=Color(0.45,0.76,0.82,0.17)
+	casing.border_color=Color(0.65,0.90,0.92,0.9)
+	casing.set_border_width_all(1)
+	selection_box.add_theme_stylebox_override("panel",casing)
+	root.add_child(selection_box)
+	selection_box.hide()
 
 func command(action:String):
 	match action:
@@ -314,28 +295,67 @@ func _unhandled_input(event:InputEvent):
 		pan(Vector3(shift.x,0,shift.y*1.2))
 	elif event is InputEventScreenTouch:
 		if event.pressed:
-			if touches.is_empty():
-				touch_origin=event.position
-				touch_consumed=false
-			else:touch_consumed=true
-			touches[event.index]=event.position
-		elif touches.has(event.index):
-			touches.erase(event.index)
-			if touches.is_empty() and not touch_consumed and touch_origin.distance_to(event.position)<=9.0:
-				point(event.position)
-	elif event is InputEventScreenDrag and touches.has(event.index):
-		var old:Vector2=touches[event.index]
-		touches[event.index]=event.position
-		if touches.size()==2:
-			var other:Vector2
-			for id in touches:
-				if id!=event.index:other=touches[id]
-			var old_span=maxf(1.0,old.distance_to(other))
-			var new_span=maxf(1.0,event.position.distance_to(other))
-			camera.size=clampf(camera.size*old_span/new_span,12.0,145.0)
-			var shift=-(event.position-old)*0.5*camera.size/maxf(1.0,get_viewport().get_visible_rect().size.y)
+			touch.begin(event.index,event.position)
+			if touch.positions.size()>1:selection_box.hide()
+		else:
+			var result:Dictionary=touch.finish(event.index,event.position,pixel_scale(),event.canceled)
+			selection_box.hide()
+			if result.kind=="tap":point(result.at)
+			elif result.kind=="box" and pending.is_empty():select_rectangle(result.rect)
+	elif event is InputEventScreenDrag:
+		var result:Dictionary=touch.drag(event.index,event.position,pixel_scale())
+		if result.kind=="camera":
+			selection_box.hide()
+			camera.size=clampf(camera.size*result.scale,12.0,145.0)
+			var shift:Vector2=-result.center_delta*camera.size/maxf(1.0,get_viewport().get_visible_rect().size.y)
 			pan(Vector3(shift.x,0,shift.y*1.2))
-		elif touch_origin.distance_to(event.position)>9.0:touch_consumed=true
+		elif result.kind=="box_preview" and pending.is_empty():
+			selection_box.position=result.rect.position
+			selection_box.size=result.rect.size
+			selection_box.show()
+
+func pixel_scale()->float:
+	var axes:Vector2=get_viewport().get_stretch_transform().get_scale()
+	return minf(absf(axes.x),absf(axes.y))
+
+func select_rectangle(rect:Rect2):
+	var projected:Array=[]
+	for a in sim.people.values():
+		if a.seat!=seat or not units.has(a.id):continue
+		var model:Node3D=units[a.id]
+		var pos:=model.position+Vector3.UP*0.52
+		projected.append({"id":a.id,"seat":a.seat,"alive":a.hp>0.0,
+			"visible":model.visible and not camera.is_position_behind(pos),"screen":camera.unproject_position(pos)})
+	selected_group=SelectionGesture.pick(rect,seat,projected)
+	selected=-1 if selected_group.is_empty() else selected_group[0]
+	status="未揀中單位。" if selected<0 else "已選 %d 個單位。" % selected_group.size()
+
+func picked_units()->Array:
+	return selected_group if not selected_group.is_empty() else ([selected] if selected>=0 else [])
+
+func group_attack(kind:String,target:int)->bool:
+	var acted:=false
+	for id in picked_units():
+		if sim.attack(seat,id,kind,target):acted=true
+	return acted
+
+func group_move(cell:Vector2i)->bool:
+	var ordered:=0
+	var candidates:Array=[cell] if selected_group.size()<2 else sim.map.area(cell,3)
+	if selected_group.size()>=2:
+		candidates.sort_custom(func(a:Vector2i,b:Vector2i):
+			var aa:=a.distance_squared_to(cell)
+			var bb:=b.distance_squared_to(cell)
+			return aa<bb or (aa==bb and (a.y<b.y or (a.y==b.y and a.x<b.x))))
+	var used={}
+	for id in picked_units():
+		for pos in candidates:
+			if used.has(pos) or not sim._free(pos):continue
+			if sim.order_move(seat,id,pos):
+				used[pos]=true
+				ordered+=1
+				break
+	return ordered>0
 
 func point(screen:Vector2):
 	var start=camera.project_ray_origin(screen)
@@ -347,7 +367,7 @@ func point(screen:Vector2):
 		var pads:Array=sim.map.seats[seat].yards
 		for i in pads.size():
 			if sim.map.distance(cell-pads[i])>sim.map.yard_radius:continue
-			if sim.build(seat,selected,pending,i):
+			if try_build_selected(pending,i):
 				pending=""
 				status="村民出發建造，木材已扣除。"
 			else:
@@ -370,15 +390,19 @@ func point(screen:Vector2):
 		var a:Dictionary=sim.people[closest]
 		if a.seat==seat:
 			selected=closest
+			selected_group.clear()
 			status="已選取 %s #%d" % [unit_name(a.kind),closest]
 			return
-		if not sim.allied(seat,a.seat) and sim.attack(seat,selected,"unit",closest):
+		if not sim.allied(seat,a.seat) and group_attack("unit",closest):
 			status="部隊已出發迎敵。"
 			return
 	if selected<0:return
 	for pile in sim.stock:
 		if pile.owner==seat and (pile.source<0 or visible_now(pile.pos)) and sim.map.distance(cell-pile.pos)<=2:
-			if sim.gather(seat,selected,pile.id):
+			var ordered:=false
+			for id in picked_units():
+				if sim.gather(seat,id,pile.id):ordered=true
+			if ordered:
 				status="村民已出發採集。"
 				return
 	for i in sim.outposts.size():
@@ -388,15 +412,20 @@ func point(screen:Vector2):
 		if sim.claim(seat,i):
 			status="隊伍已佔領據點。"
 			return
-		if sim.attack(seat,selected,"outpost",i):
+		if group_attack("outpost",i):
 			status="部隊已出發攻打據點。"
 			return
 	for foe in sim.players:
-		if visible_now(foe.keep) and sim.map.distance(cell-foe.keep)<=2 and sim.attack(seat,selected,"keep",foe.seat):
+		if visible_now(foe.keep) and sim.map.distance(cell-foe.keep)<=2 and group_attack("keep",foe.seat):
 			status="部隊已出發攻打主城。"
 			return
-	if sim.order_move(seat,selected,cell):
+	if group_move(cell):
 		status="已落移動指令。"
+
+func try_build_selected(kind:String,pad:int)->bool:
+	for id in picked_units():
+		if sim.build(seat,id,kind,pad):return true
+	return false
 
 func unit_name(kind:String)->String:
 	return {"worker":"村民","spear":"長槍兵","bow":"弓兵","horse":"騎兵"}.get(kind,kind)
@@ -405,7 +434,7 @@ func unit_name(kind:String)->String:
 ## Rendering override only: must not teach or mutate the player's knowledge.
 func set_staff_overview(enabled:bool):
 	staff_overview=enabled
-	fog_material.set_shader_parameter("staff_overview",enabled)
+	terrain_art.set_staff_overview(enabled)
 	refresh(0.0)
 
 func visible_now(p:Vector2i)->bool:
@@ -460,7 +489,7 @@ func refresh(delta:float):
 			view.rotation.y=lerp_angle(view.rotation.y,atan2(shift.x,shift.z),minf(1.0,delta*13.0))
 		view.position=view.position.lerp(target,1.0 if delta<=0.0 else minf(1.0,delta*14.0))
 		var marker=view.get_node_or_null("Selection") as Node3D
-		if marker!=null:marker.visible=a.id==selected
+		if marker!=null:marker.visible=a.id==selected or a.id in selected_group
 		if a.kind=="worker":
 			Units.update_labor(view,{"building_at_site":a.mode=="build" and a.pos==a.goal,"carry":a.cargo,"phase":a.phase,"load":a.work,"kind":sim.stock[a.job].kind if a.mode=="gather" and a.job>=0 else 0},view.position)
 		else:
