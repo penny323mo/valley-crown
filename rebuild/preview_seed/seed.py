@@ -248,7 +248,7 @@ def prepare(approved, directory):
     print("Verified exact CI artifact and raw browser receipt; curated privately:", sha(data))
 
 
-def publish(approved, directory):
+def publish(approved, directory, *, frozen_realm_validator=None):
     c = approved["source_commit"]
     tag,filename,name = labels(c)
     require(directory.is_dir() and not directory.is_symlink()
@@ -257,8 +257,12 @@ def publish(approved, directory):
     pin_bytes = load_bytes(directory/"preview-release.DRAFT.json", 12_000)
     require(sha(pin_bytes) == os.environ["VERIFIED_PIN_SHA256"], "Transmitted config checksum differs")
     p = json_unique(pin_bytes)
-    validate_pin(p)
-    require((p.get("kind") == "team") if IS_TEAM else "kind" not in p, "Unexpected preview kind")
+    if frozen_realm_validator is None:
+        validate_pin(p)
+        require((p.get("kind") == "team") if IS_TEAM else "kind" not in p, "Unexpected preview kind")
+    else:
+        require(p.get("kind") == "realm-frozen", "Unexpected standalone frozen Realm kind")
+        frozen_realm_validator(p)
     for key in ("source_commit","workflow_run_id","source_artifact_id","source_artifact_sha256"):
         require(p[key] == approved[key], "Curated config binding changed")
     data = load_bytes(directory/filename, LIMIT_ZIP)

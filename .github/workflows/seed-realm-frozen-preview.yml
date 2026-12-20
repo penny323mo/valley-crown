@@ -1,0 +1,65 @@
+name: Seed the reviewed frozen Realm preview
+
+# Inert until a separate, reviewed main commit adds the exact approval pin.
+on:
+  push:
+    branches: [main]
+    paths: [rebuild/preview_seed/approved-realm-e4ed.json]
+
+permissions: {}
+concurrency:
+  group: frontier-preview-archive-seed
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      archive_sha256: ${{ steps.curate.outputs.archive_sha256 }}
+      pin_sha256: ${{ steps.curate.outputs.pin_sha256 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: rebuild/preview_seed
+          persist-credentials: false
+      - name: Verify two exact upstreams and curate in memory
+        id: curate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 rebuild/preview_seed/seed_realm_frozen.py prepare "${RUNNER_TEMP}/realm-frozen-seed"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reviewed-realm-frozen-seed-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/realm-frozen-seed/frontier-preview-e4ed75e8ada48df3ea857d5143f76cb11951d5a4.zip
+            ${{ runner.temp }}/realm-frozen-seed/preview-release.DRAFT.json
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+  seed:
+    needs: verify
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: rebuild/preview_seed
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: reviewed-realm-frozen-seed-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/realm-frozen-seed
+      - name: Publish or read back the exact non-latest preview release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_ARCHIVE_SHA256: ${{ needs.verify.outputs.archive_sha256 }}
+          VERIFIED_PIN_SHA256: ${{ needs.verify.outputs.pin_sha256 }}
+        run: python3 rebuild/preview_seed/seed_realm_frozen.py publish "${RUNNER_TEMP}/realm-frozen-seed"
