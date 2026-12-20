@@ -9,6 +9,7 @@ on:
       - 'rebuild/frontier_map_layout.gd'
       - 'rebuild/web_qa/*team*'
       - 'rebuild/web_qa/export-and-replay.sh'
+      - 'rebuild/tools/subset_frontier_fonts.py'
 permissions:
   contents: read
 jobs:
@@ -33,3 +34,10 @@ jobs:
           path: ${{ runner.temp }}/frontier-team-web-evidence
           if-no-files-found: warn
           retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: frontier-team-clean-candidate-not-for-publishing
+          path: ${{ runner.temp }}/frontier-team-clean-candidate
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

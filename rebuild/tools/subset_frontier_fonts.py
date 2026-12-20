@@ -3,13 +3,17 @@ from argparse import ArgumentParser
 import hashlib
 from pathlib import Path
 from fontTools import subset
-from fontTools.ttLib import TTCollection
+from fontTools.ttLib import TTCollection, TTFont
 
 root = Path(__file__).resolve().parents[1]
 parser = ArgumentParser()
 parser.add_argument("--noto-dir", type=Path, default=Path("/usr/share/fonts/opentype/noto"))
 args = parser.parse_args()
-strings = "".join((root / p).read_text() for p in ("realm.gd", "frontier_locale.gd"))
+# Include the standalone team scene and its minimap: native system-font fallback
+# can hide a missing glyph which appears as a boxed codepoint in Web exports.
+text_sources = ("realm.gd", "frontier_locale.gd", "frontier_team_view.gd",
+                "frontier_team_minimap.gd")
+strings = "".join((root / p).read_text(encoding="utf-8") for p in text_sources)
 wanted = set(range(32, 127)) | {ord(c) for c in strings if ord(c) > 127}
 target = root / "ui/fonts"
 target.mkdir(exist_ok=True, parents=True)
@@ -39,4 +43,6 @@ for file, original, family, name in [
         top.FullName=family
     f.recalcTimestamp = False
     f.save(target / name)
+    with TTFont(target / name) as output:
+        assert wanted <= output.getBestCmap().keys(), f"Missing from emitted {name}"
     print(name, (target / name).stat().st_size, hashlib.sha256(source.read_bytes()).hexdigest())

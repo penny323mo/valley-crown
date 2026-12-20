@@ -2,7 +2,7 @@
 # Called only after the common Godot 4.6.3 downloads, pins and asset staging.
 # Neither QA-only Web export is copied into the evidence archive or Pages.
 set -euo pipefail
-work="$1"; engine="$2"; out="$3"; temp="$4"
+work="$1"; engine="$2"; out="$3"; temp="$4"; src="$5"
 tools="$(cd "$(dirname "$0")" && pwd)"
 site="$temp/team-site"
 mkdir -p "$site/clean" "$site/diagnostic" "$temp/team-playwright"
@@ -37,3 +37,46 @@ for _ in {1..30}; do
   sleep .2
 done
 node team-replay.cjs "$out" "$site" 2>&1 | tee "$out/team-replay.log"
+
+# This is a separate non-public candidate. Package only the observer-free
+# export and notices after the exact served-byte, isolation and input checks.
+candidate="$(dirname "$out")/frontier-team-clean-candidate"
+mkdir "$candidate"
+mkdir "$candidate/site" "$candidate/site/notices"
+cp "$src/art/ASSET-CREDITS.md" "$src/art/LANDSCAPE-CREDITS.md" "$src/art/fort-source.json" "$src/ui/fonts/NOTO-LICENSE.txt" "$candidate/site/notices/"
+(
+  cd "$tools/notices/godot-4.6.3"
+  echo "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80  LICENSE.txt
+b3330849267d56ddd3d62a513817506606c2195034411fe05859f0140bff9d8a  COPYRIGHT.txt" | sha256sum --strict --check
+  cp LICENSE.txt "$candidate/site/notices/GODOT-LICENSE.txt"
+  cp COPYRIGHT.txt "$candidate/site/notices/GODOT-COPYRIGHT.txt"
+)
+cp "$src/../game/art/action_characters/licenses/"*.txt "$candidate/site/notices/"
+python3 - "$site/clean" "$out/team-web-receipt.json" "$candidate" <<'PY_BUNDLE'
+from hashlib import sha256
+import json, os, re, shutil, sys
+from pathlib import Path
+
+clean, receipt_path, candidate = map(Path, sys.argv[1:])
+receipt = json.loads(receipt_path.read_text())
+assert receipt["sourceCommit"] == os.environ["GITHUB_SHA"]
+assert receipt["clean"]["observer"] is False and "no IndexedDB opened" in receipt["clean"]["canary"]
+assert sorted(d["players"] for d in receipt["diagnostic"] if d["charged"] == 70 and d["paidBarracksCompleted"]) == [4, 6]
+required = {"index.html", "index.js", "index.pck", "index.wasm"}
+assert set(receipt["clean"]["files"]) == required
+assert required <= {item.name for item in clean.iterdir()}
+for item in clean.iterdir():
+    assert item.is_file() and not item.is_symlink() and item.stat().st_size > 0
+    # The engine also emits a splash image, icon and optional audio worklets.
+    assert re.fullmatch(r"index(?:[.][a-z0-9_-]+)*[.](?:html|js|pck|wasm|png)", item.name), item.name
+    expect = receipt["clean"]["files"].get(item.name)
+    if expect:
+        assert sha256(item.read_bytes()).hexdigest() == expect, item.name
+    shutil.copyfile(item, candidate / "site" / item.name)
+files = {p.relative_to(candidate/"site").as_posix(): sha256(p.read_bytes()).hexdigest()
+         for p in sorted((candidate/"site").rglob("*")) if p.is_file()}
+(candidate/"candidate.json").write_text(json.dumps({"sourceCommit": receipt["sourceCommit"],
+    "status": "internal-only; opening verified; full match and publication not verified",
+    "files": files}, indent=2)+"\n")
+shutil.copyfile(receipt_path, candidate/"team-web-receipt.json")
+PY_BUNDLE

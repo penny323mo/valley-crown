@@ -46,7 +46,7 @@ if [[ -n "${VC_MSAA_PROBE:-}" ]]; then
   exit 0
 fi
 if [[ "${VC_TEAM_WEB_QA:-0}" == 1 ]]; then
-  bash "$tool_dir/team-export-and-replay.sh" "$work" "$engine" "$out" "$temp"
+  bash "$tool_dir/team-export-and-replay.sh" "$work" "$engine" "$out" "$temp" "$src"
   exit 0
 fi
 mkdir "$out/production" "$temp/qa"
