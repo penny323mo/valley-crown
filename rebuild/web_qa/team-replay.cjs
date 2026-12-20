@@ -151,19 +151,39 @@ async function freeGround(page,n) {
   await wait(page,()=>window.__teamWebQA.pending==='barracks');
   let armed,paid,target;
   let rejected=0;
-  // A live villager periodically crosses this legal plot on the way to iron.
-  // Do not pre-clear the world or inject a build. If a crossing races the
-  // real touch, retry only after a confirmed rejection with no debit/site.
+  const tried=new Set();
+  // Keep the exact same control plot whenever its live terrain/occupancy
+  // permits the action. If it is unsuitable, use a witnessed replacement.
+  const eligible=(p,s)=>p.terrain_clear && p.visible && p.occupied===0 &&
+    p.clearance>p.yard_radius && canvasWorkPoint(p.at,s);
   for(let i=0;i<4;i++){
-    await wait(page,()=>window.__teamWebQA.free_plot?.visible&&
-      window.__teamWebQA.free_plot.occupied===0,null,35000);
-    armed=await observe(page);
-    target=armed.free_plot;
-    assert(target && target.clearance>target.yard_radius,'test cell is not outside every suggested yard');
-    assert(canvasWorkPoint(target.at,armed),'open ground point is obscured: '+JSON.stringify(target));
-    assert.equal(armed.sites.length,0,'free placement must begin with an empty site list');
-    if(target.occupied!==0 || !target.visible)continue;
-    if(i===0)await page.screenshot({path:save('diagnostic-team-'+n+'-open-ground-before')});
+    const begin=await observe(page);
+    const deadline=Date.now()+35000;
+    let last=begin;
+    target=null;
+    do {
+      last=await observe(page);
+      assert.equal(last.players,n,'placement setup changed active map');
+      assert.equal(last.pending,'barracks','placement did not stay armed');
+      assert.equal(last.selected,picked.worker.id,'placement changed selection before touch');
+      assert.equal(last.sites.length,0,'free placement must begin with an empty site list');
+      const candidates=(last.free_plots||[]).filter(p=>eligible(p,last));
+      target=last.bank[1]>=70 ? candidates.find(p=>!tried.has(p.cell.join(','))) ||
+        candidates.find(p=>p.control) || candidates[0] : null;
+      if(target){armed=last;break;}
+      if(last.ticks-begin.ticks>160)break;
+      await new Promise(resolve=>setTimeout(resolve,250));
+    } while(Date.now()<deadline);
+    if(!target) {
+      console.error(JSON.stringify({phase:'open-ground-no-eligible-plot',n,seenTicks:last.ticks-begin.ticks,
+        control:last.free_plot,plots:last.free_plots,bank:last.bank,selected:last.selected,sites:last.sites}));
+      await page.screenshot({path:save('diagnostic-team-'+n+'-open-ground-no-eligible'),timeout:10000}).catch(()=>{});
+      throw Error('no visible, clear, affordable non-suggested plot before bounded setup deadline');
+    }
+    tried.add(target.cell.join(','));
+    console.log(JSON.stringify({phase:'open-ground-target',n,cell:target.cell,control:target.control,
+      tick:armed.ticks,setupTicks:armed.ticks-begin.ticks,controlPlot:armed.free_plot}));
+    await page.screenshot({path:save('diagnostic-team-'+n+'-open-ground-before'+(i===0?'':'-attempt-'+(i+1)))});
     await click(page,target.at);
     await wait(page,serial=>window.__teamWebQA.serial>=serial+2&&
       (window.__teamWebQA.sites.length>0||window.__teamWebQA.hint.startsWith('未能建造')),armed.serial,12000);
@@ -195,7 +215,7 @@ async function freeGround(page,n) {
   const charged=armed.bank[1]+deposited-paid.bank[1];
   assert.equal(charged,70);
   await page.screenshot({path:save('diagnostic-team-'+n+'-open-ground-foundation')});
-  return {cell:site.cell,padIndex:site.pad_index,clearance:target.clearance,yardRadius:target.yard_radius,charged,rejected,foundation:true};
+  return {cell:site.cell,padIndex:site.pad_index,clearance:target.clearance,yardRadius:target.yard_radius,charged,rejected,foundation:true,controlPlot:target.control,controlCell:armed.free_plot.cell};
 }
 async function diagnostic(page) {
   await boot(page,'/diagnostic/');

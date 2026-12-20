@@ -45,18 +45,30 @@ func snapshot():
 	# World cells exercised by the separate native open-ground contract.
 	# Read only: project points and record spacing; never place buildings.
 	var free_plot:Dictionary={}
+	var free_plots:Array=[]
 	var count:int=view.sim.players.size()
 	if count in [4,6]:
-		var cell:=Vector2i(40 if count==4 else 52,7)
-		var clearance:=999
-		for pad in view.sim.map.seats[0].yards:
-			clearance=mini(clearance,view.sim.map.distance(pad-cell))
-		var footprint:Array=view.sim.map.area(cell,view.sim.map.yard_radius)
-		var occupied:int=0
-		for actor in view.sim.people.values():
-			if actor.hp>0 and actor.pos in footprint:occupied+=1
-		free_plot={"cell":[cell.x,cell.y],"at":xy(screen*view.camera.unproject_position(view.where(cell))),
-			"clearance":clearance,"yard_radius":view.sim.map.yard_radius,"visible":view.visible_now(cell),"occupied":occupied}
+		var control:=Vector2i(40 if count==4 else 52,7)
+		var map:RefCounted=view.sim.map
+		# Fixed deterministic, geometry-derived alternatives near the same
+		# historical plot; every observation is read-only, never a build probe.
+		for offset in [Vector2i.ZERO,Vector2i(0,-2),Vector2i(-2,0),Vector2i(2,0),Vector2i(0,2),Vector2i(-4,-2),Vector2i(4,-2),Vector2i(-4,2),Vector2i(4,2),Vector2i(-5,0),Vector2i(5,0),Vector2i(0,-4),Vector2i(0,4)]:
+			var cell:Vector2i=control+offset
+			var clearance:=999
+			for pad in map.seats[0].yards:
+				clearance=mini(clearance,map.distance(pad-cell))
+			var footprint:Array=map.area(cell,map.yard_radius)
+			var terrain_clear:bool=footprint.all(func(p):return view.sim._free(p))
+			var protected:bool=view.sim.outposts.any(func(p):return map.distance(cell-p.pos)<=map.yard_radius+2)
+			protected=protected or view.sim.players.any(func(p):return map.distance(cell-p.entry)<=map.yard_radius+1)
+			var occupied:=0
+			for actor in view.sim.people.values():
+				if actor.hp>0 and actor.pos in footprint:occupied+=1
+			var plot={"cell":[cell.x,cell.y],"at":xy(screen*view.camera.unproject_position(view.where(cell))),
+				"clearance":clearance,"yard_radius":map.yard_radius,"visible":view.visible_now(cell),"occupied":occupied,
+				"terrain_clear":terrain_clear and not protected,"control":cell==control}
+			if cell==control:free_plot=plot
+			free_plots.append(plot)
 	for site in view.sim.sites:
 		if site.owner!=0:continue
 		var builder:Dictionary=view.sim.people.get(site.builder,{})
@@ -72,5 +84,5 @@ func snapshot():
 		tactical={"goal":xy(goal),"at":xy(screen*(panel.get_global_transform()*view.map_panel.screen_at(goal)))}
 	var state={"tactical":tactical,"serial":serial,"blocked_rects":blockers,"status_origin":xy(status_rect.position),"players":view.sim.players.size(),"ticks":view.sim.ticks,"focus":[view.focus.x,view.focus.z],"zoom":view.camera.size,
 		"hint":view.status,"active":[active.position.x,active.position.y,active.size.x,active.size.y],"buttons":buttons,"workers":worker_candidates,
-		"pads":pads,"free_plot":free_plot,"selected":view.selected,"pending":view.pending,"bank":view.sim.bank(0),"deposited_wood":view.sim.players[0].deposited[1],"sites":sites,"winner":view.sim.winner}
+		"pads":pads,"free_plot":free_plot,"free_plots":free_plots,"selected":view.selected,"pending":view.pending,"bank":view.sim.bank(0),"deposited_wood":view.sim.players[0].deposited[1],"sites":sites,"winner":view.sim.winner}
 	JavaScriptBridge.eval("window.__teamWebQA="+JSON.stringify(state),true)
