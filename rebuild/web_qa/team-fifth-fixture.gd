@@ -1,9 +1,34 @@
-extends RefCounted
+extends Node
 ## Only copied into the separate diagnostic export on opt-in CI runs.
 ## Sets up an uncontested six-seat economy through normal MatchModel orders.
 ## Web input, marker observation and paid fifth construction are tested
 ## separately by Chromium. This is not a replay against active opponents.
 const PREPARE := ["barracks", "stable", "barracks", "barracks"]
+var prepared:Dictionary={}
+var serial:=0
+
+func _ready():
+	if not OS.has_feature("web"):return
+	var timer:=Timer.new()
+	timer.wait_time=0.35
+	add_child(timer)
+	timer.timeout.connect(snapshot)
+	timer.start()
+
+func snapshot():
+	var view=get_tree().current_scene
+	if view==null or not ("yard_nodes" in view) or not is_instance_valid(view.camera):return
+	if prepared.is_empty():
+		prepared=prepare(view)
+		print("TEAM_FIFTH_FIXTURE_PREPARED ",JSON.stringify(prepared))
+	serial+=1
+	var sample:Dictionary={"setup":prepared,"serial":serial}
+	var marker=view.get("expansion_marker")
+	if is_instance_valid(marker):
+		var vp:Viewport=view.get_viewport()
+		var point:Vector2=vp.get_screen_transform()*view.camera.unproject_position(marker.position)
+		sample["marker"]={"visible":marker.visible,"at":[point.x,point.y]}
+	JavaScriptBridge.eval("window.__teamFifthQA="+JSON.stringify(sample),true)
 
 func until_time(g, goal:Callable, max_ticks:int)->bool:
 	for i in max_ticks:

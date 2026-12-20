@@ -26,14 +26,22 @@ PY
 "$engine" --headless --path "$work" --export-release Web "$site/clean/index.html" 2>&1 | tee "$out/team-clean-export.log"
 test -s "$site/clean/index.pck"
 cp "$tools/team-observer.gd" "$work/team_observer.gd"
-if [[ "$fifth" == 1 ]]; then
-  cp "$tools/team-fifth-fixture.gd" "$work/team_fifth_fixture.gd"
-fi
 printf '\n[autoload]\nTeamWebQA="*res://team_observer.gd"\n' >> "$work/project.godot"
 "$engine" --headless --path "$work" --editor --import --quit 2>&1 | tee "$out/team-diagnostic-import.log"
 "$engine" --headless --path "$work" --export-release Web "$site/diagnostic/index.html" 2>&1 | tee "$out/team-diagnostic-export.log"
 test -s "$site/diagnostic/index.pck"
 for target in clean diagnostic; do python3 "$tools/isolate-preview.py" "$site/$target/index.html"; done
+if [[ "$fifth" == 1 ]]; then
+  # A separate PCK preserves the proven standard observer and never
+  # lets optional fixture code reach either ordinary export.
+  mkdir "$site/fifth"
+  cp "$tools/team-fifth-fixture.gd" "$work/team_fifth_fixture.gd"
+  printf '\nTeamFifthFixtureQA="*res://team_fifth_fixture.gd"\n' >> "$work/project.godot"
+  "$engine" --headless --path "$work" --editor --import --quit 2>&1 | tee "$out/team-fifth-import.log"
+  "$engine" --headless --path "$work" --export-release Web "$site/fifth/index.html" 2>&1 | tee "$out/team-fifth-export.log"
+  test -s "$site/fifth/index.pck"
+  python3 "$tools/isolate-preview.py" "$site/fifth/index.html"
+fi
 cd "$temp/team-playwright"
 cp "$tools/team-replay.cjs" "$tools/team-terminal-local.cjs" .
 npm install --no-audit --no-fund playwright@1.56.1

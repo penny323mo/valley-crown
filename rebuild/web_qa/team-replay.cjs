@@ -22,7 +22,10 @@ async function boot(page, path) {
   assert.deepEqual(canvas,{x:0,y:0,width:844,height:390});
 }
 async function observe(page) {
-  return page.evaluate(()=>window.__teamWebQA);
+  return page.evaluate(()=>{
+    const state=window.__teamWebQA, optional=window.__teamFifthQA;
+    return state&&optional ? {...state,fifth:optional.marker,fifth_setup:optional.setup} : state;
+  });
 }
 async function click(page, point) {
   const {x,y}=xy(point);
@@ -225,6 +228,7 @@ async function freeGround(page,n) {
 async function diagnostic(page) {
   await boot(page,'/diagnostic/');
   await wait(page,()=>window.__teamWebQA?.players===4);
+  assert.equal(await page.evaluate(()=>typeof window.__teamFifthQA),'undefined','standard diagnostic must not run optional fixture');
   const controls={};
   for(const n of [6,4]){
     const {state,chosen}=await switchMap(page,n);
@@ -302,8 +306,9 @@ async function diagnostic(page) {
   return controls;
 }
 async function sixthSeatFifth(page){
-  await boot(page,'/diagnostic/?qa-team-fifth=6');
-  await wait(page,()=>window.__teamWebQA?.fifth_setup!==undefined,undefined,110000);
+  await boot(page,'/fifth/');
+  await wait(page,()=>window.__teamFifthQA?.setup?.error ||
+    window.__teamFifthQA?.setup && window.__teamWebQA?.players===6,undefined,110000);
   let s=await observe(page);
   const setup=s.fifth_setup;
   assert(!setup.error,JSON.stringify(setup));
@@ -325,12 +330,12 @@ async function sixthSeatFifth(page){
   // Legacy brackets appear for both orders. Compare against the stable
   // order, not an empty UI, so the different pixels evidence this marker.
   await click(page,center(s.buttons['馬廄']));
-  await wait(page,()=>window.__teamWebQA?.pending==='stable' && !window.__teamWebQA.fifth?.visible,undefined,12000);
+  await wait(page,()=>window.__teamWebQA?.pending==='stable' && !window.__teamFifthQA?.marker?.visible,undefined,12000);
   s=await observe(page);
   const u=save('fifth-team-six-stable-control');
   await page.screenshot({path:u,timeout:18000});
   await click(page,center(s.buttons['兵營']));
-  await wait(page,()=>window.__teamWebQA?.pending==='barracks' && window.__teamWebQA.fifth?.visible,undefined,12000);
+  await wait(page,()=>window.__teamWebQA?.pending==='barracks' && window.__teamFifthQA?.marker?.visible,undefined,12000);
   const armed=await observe(page);
   assert.deepEqual(armed.active.map(Math.round),[0,0,844,390],'fifth started outside the target canvas');
   const point=armed.fifth.at;
@@ -416,7 +421,8 @@ async function clean(page, controls) {
     if(res.url().startsWith(BASE+'/clean/') && (tail===''||CRITICAL.includes(tail)))received.set(tail||'index.html',res);
   });
   await boot(page,'/clean/');
-  assert.equal(await page.evaluate(()=>typeof window.__teamWebQA),'undefined','clean export contains observer');
+  assert.deepEqual(await page.evaluate(()=>[typeof window.__teamWebQA,typeof window.__teamFifthQA]),
+    ['undefined','undefined'],'clean export contains diagnostic instrumentation');
   const digests={};
   for(const name of CRITICAL){
     assert(received.get(name)?.ok(),'browser never loaded clean '+name);
@@ -456,16 +462,33 @@ async function clean(page, controls) {
   const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   try{
     const context=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,deviceScaleFactor:1});
-    const page=await context.newPage(), errors=[];
-    page.on('pageerror',e=>errors.push(String(e)));
+    const page=await context.newPage(), errors=[], startup=[];
+    let stage='standard-diagnostic';
+    page.on('pageerror',e=>{errors.push(String(e));console.error('[pageerror] '+String(e));});
     page.on('console',e=>{
-      if(e.type()==='error' && /SCRIPT ERROR|Parse Error|shader compilation/i.test(e.text()))errors.push(e.text());
+      const line=e.text();
+      if(e.type()==='error' && /SCRIPT ERROR|Parse Error|shader compilation/i.test(line))errors.push(line);
+      if(startup.length<40)startup.push([e.type(),line.slice(0,1400)]);
+      if(e.type()==='error'||/script error|parse error|team_fifth_fixture_prepared/i.test(line))console.error('[browser '+e.type()+'] '+line);
     });
-    const controls=await diagnostic(page);
-    await clean(page,controls);
-    if(process.env.VC_TEAM_FIFTH_HINT_QA==='1')proof.fifth=await sixthSeatFifth(page);
-    assert.deepEqual(errors,[]);
-    fs.writeFileSync(join(out,'team-web-receipt.json'),JSON.stringify(proof,null,2)+'\n');
-    console.log(JSON.stringify(proof));
+    try{
+      const controls=await diagnostic(page);
+      stage='clean';
+      await clean(page,controls);
+      if(process.env.VC_TEAM_FIFTH_HINT_QA==='1'){
+        stage='fifth-diagnostic';
+        proof.fifth=await sixthSeatFifth(page);
+      }
+      assert.deepEqual(errors,[]);
+      fs.writeFileSync(join(out,'team-web-receipt.json'),JSON.stringify(proof,null,2)+'\n');
+      console.log(JSON.stringify(proof));
+    }catch(e){
+      const state=await page.evaluate(()=>({status:document.querySelector('#status-notice')?.textContent,
+        canvas:!!document.querySelector('#canvas'),gameStatus:document.getElementById('valley-team-status')?.textContent,
+        observer:typeof window.__teamWebQA,fixture:typeof window.__teamFifthQA})).catch(()=>null);
+      console.error(JSON.stringify({phase:'team-qa-failed',stage,url:page.url(),state,errors,startup}));
+      await page.screenshot({path:save('team-'+stage+'-failure'),timeout:12000}).catch(()=>{});
+      throw e;
+    }
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exit(1);});
