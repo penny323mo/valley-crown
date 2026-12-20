@@ -26,6 +26,23 @@ func screen_touch(view:Node3D,id:int,pos:Vector2,pressed:bool):
 	touch.pressed=pressed
 	view._unhandled_input(touch)
 
+func verify_stable_art(view:Node3D):
+	var stage:=Node3D.new()
+	stage.visible=false
+	view.add_child(stage)
+	for team in [0,1]:
+		var authored:Node3D=view.settlement.build(stage,Vector3.ZERO,"stable",team,true)
+		var facade:=authored.get_node_or_null("DoubleBayStable") as MeshInstance3D
+		expect(facade!=null,"Team stable loads its authored open-bay facade")
+		if facade!=null:
+			var b:=facade.get_aabb()
+			expect(b.position.x*1.4>=-1.84 and b.end.x*1.4<=1.84 and b.position.z*1.4>=-1.21 and b.end.z*1.4<=1.21,
+				"Scaled stable facade fits typed world bounds")
+			expect(facade.mesh.get_surface_count()==1,"Stable facade is a single indexed material surface")
+		var realm:Node3D=view.settlement.build(stage,Vector3.ZERO,"stable",team)
+		expect(realm!=null and realm.get_node_or_null("DoubleBayStable")==null,"Realm retains the existing stable")
+	stage.queue_free()
+
 func run():
 	root.size=Vector2i(844,390)
 	await process_frame
@@ -33,6 +50,7 @@ func run():
 	root.add_child(view)
 	view.set_process(false)
 	view.enable_bots=false
+	verify_stable_art(view)
 	for count in [4,6]:
 		expect(view.open_map(count),"scene starts %d-seat layout" % count)
 		expect(view.sim.players.size()==count,"%d actual managed seats" % count)

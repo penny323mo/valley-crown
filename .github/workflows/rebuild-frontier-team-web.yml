@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/rebuild-frontier-team-web.yml'
       - 'rebuild/frontier_team*'
+      - 'rebuild/frontier_settlement.gd'
+      - 'rebuild/frontier_stable_facade.gd'
       - 'rebuild/frontier_map_layout.gd'
       - 'rebuild/web_qa/*team*'
       - 'rebuild/web_qa/export-and-replay.sh'

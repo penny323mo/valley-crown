@@ -48,11 +48,16 @@ const canvasWorkPoint = (point,state) => pointIn(point,state.active) &&
   !state.blocked_rects.some(rect=>pointIn(point,rect)) &&
   point[0]>14 && point[0]<830 && point[1]>14 && point[1]<376;
 
-async function pickWorker(page,state,near=null,timeout=26000) {
+// Taking over an already-paid site requires empty hands; paying for new
+// construction may first deliver the selected worker's current bundle.
+const eligibleWorker=(w,allowCargo)=>allowCargo ? w.mode!=='build' : w.can_resume;
+async function pickWorker(page,state,near=null,timeout=26000,allowCargo=false) {
   const deadline=Date.now()+timeout, misses=[], attempted=new Map();
   while(Date.now()<deadline){
     state=await observe(page);
-    const workers=state.workers.filter(w=>w.can_resume&&canvasWorkPoint(w.at,state));
+    const current=state.workers.find(w=>w.id===state.selected&&eligibleWorker(w,allowCargo));
+    if(current)return {worker:current,state};
+    const workers=state.workers.filter(w=>eligibleWorker(w,allowCargo)&&canvasWorkPoint(w.at,state));
     workers.sort((a,b)=>(attempted.get(a.id)||0)-(attempted.get(b.id)||0) ||
       (near ? Math.hypot(a.at[0]-near[0],a.at[1]-near[1])-Math.hypot(b.at[0]-near[0],b.at[1]-near[1]) : a.id-b.id));
     const tried=workers[0];
@@ -60,13 +65,12 @@ async function pickWorker(page,state,near=null,timeout=26000) {
       await wait(page,serial=>window.__teamWebQA.serial>serial,state.serial,4000).catch(()=>{});
       continue;
     }
-    if(state.selected===tried.id)return {worker:tried,state};
     attempted.set(tried.id,(attempted.get(tried.id)||0)+1);
     await click(page,tried.at);
     await wait(page,([serial,id])=>window.__teamWebQA.serial>serial&&window.__teamWebQA.selected===id,
       [state.serial,tried.id],2200).catch(()=>{});
     const live=await observe(page);
-    const worker=live.workers.find(w=>w.id===live.selected&&w.can_resume);
+    const worker=live.workers.find(w=>w.id===live.selected&&eligibleWorker(w,allowCargo));
     if(live.serial>state.serial && worker && live.selected!==state.selected)return {worker,state:live};
     misses.push({candidate:tried,serial:state.serial,afterSerial:live.serial,tick:live.ticks,selected:live.selected,visible:live.workers});
   }
@@ -145,7 +149,8 @@ async function freeGround(page,n) {
   await switchMap(page,n===6?4:6);
   await switchMap(page,n);
   const ready=await observe(page);
-  const picked=await pickWorker(page,ready,ready.free_plot?.at);
+  const picked=await pickWorker(page,ready,ready.free_plot?.at,26000,true);
+  if(!picked)await page.screenshot({path:save('diagnostic-team-'+n+'-open-ground-no-worker'),timeout:10000}).catch(()=>{});
   assert(picked,'could not select a worker for unrestricted building');
   await click(page,center(picked.state.buttons['兵營']));
   await wait(page,()=>window.__teamWebQA.pending==='barracks');

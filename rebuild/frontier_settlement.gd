@@ -3,6 +3,7 @@ const Grounding=preload("res://frontier_grounding.gd")
 ## Reusable authored architecture. Fallback is for offline debug only.
 const BarracksCote=preload("res://frontier_barracks_cote.gd")
 const TrainingHall=preload("res://frontier_training_hall.gd")
+const StableFacade=preload("res://frontier_stable_facade.gd")
 const ART="res://art/settlement/"
 const PIECES={
 	"cottage":["cottage.glb",0.84,0.796,0.15],
@@ -29,6 +30,11 @@ func build(parent:Node3D,position:Vector3,kind:String,team:int,team_hall:bool=fa
 		var holder:=Node3D.new();holder.position=position;parent.add_child(holder)
 		TrainingHall.new().mount(holder,Color("#4b899e") if team==0 else Color("#ac6848"))
 		Grounding.apply(holder,kind)
+		return holder
+	if team_hall and kind=="stable":
+		var holder:=Node3D.new();holder.position=position;parent.add_child(holder)
+		StableFacade.new().mount(holder,Color("#4b899e") if team==0 else Color("#ac6848"))
+		Grounding.pad_at(holder,Vector2(2.01,1.45),"stable")
 		return holder
 	var key="rider_cottage" if kind=="cottage" and team==1 else kind
 	if not PIECES.has(key):return null
