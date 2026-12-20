@@ -57,6 +57,33 @@ func economy_and_construction(n:int):
 	check(first.troop_ids.size()==count_before+1 and reinforcement.pos==game.sites[0].exit and reinforcement.kind=="spear",
 		"new local reinforcement uses the facility's completed access exit")
 
+func carrying_builder(n:int):
+	var game=Core.new()
+	check(game.setup(n),"fresh loaded worker match")
+	var owner:Dictionary=game.players[0]
+	var worker:Dictionary=game.people[owner.worker_ids[0]]
+	for tick in 90:
+		if worker.cargo>0:break
+		game.advance_ticks()
+	check(worker.cargo>0 and worker.pos!=owner.entry,"real villager already returning with gathered material")
+	var cargo:int=worker.cargo
+	var kind:int=worker.material
+	var start:Array=game.bank(0)
+	var prior:Array=owner.deposited.duplicate()
+	check(game.build(0,worker.id,"barracks",0),"one order reserves a paid foundation while worker is loaded")
+	if game.sites.is_empty():return
+	var site:Dictionary=game.sites[0]
+	check(worker.cargo==cargo and start[1]-70==game.bank(0)[1] and owner.deposited==prior,
+		"cargo still in transit when foundation paid once")
+	while worker.cargo>0 and game.ticks<150:
+		game.advance_ticks()
+	check(worker.cargo==0 and worker.pos==owner.entry and worker.mode=="build" and site.remaining==game.BUILD.barracks.seconds,
+		"worker delivered at home before travel/work, no instant progress")
+	check(owner.deposited[kind]>=prior[kind]+cargo,"original bundle credited to official deposit ledger")
+	game.advance_ticks(320)
+	check(site.done and site.builder==worker.id and game.sites.size()==1 and
+		start[1]+owner.deposited[1]-prior[1]-game.bank(0)[1]==70,"same loaded builder finished same site for exactly 70 wood")
+
 func contested_match(n:int):
 	var game=Core.new()
 	check(game.setup(n),"fresh team match")
@@ -118,6 +145,7 @@ func run():
 	check(not legacy.setup(2),"future team prototype cannot take over the live duel")
 	for n in [4,6]:
 		economy_and_construction(n)
+		carrying_builder(n)
 		contested_match(n)
 	print(JSON.stringify({"passed":passed,"failed":failed,"scope":"isolated team simulation; no graphical or networking claim"}))
 	quit(1 if failed else 0)

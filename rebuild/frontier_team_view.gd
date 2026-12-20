@@ -473,7 +473,7 @@ func point(screen:Vector2):
 			if sim.map.distance(cell-pads[i])>sim.map.yard_radius:continue
 			if try_build_selected(pending,i):
 				pending=""
-				status="村民出發建造，木材已扣除。"
+				status="村民交貨後會去建造，木材已扣除。" if sim.people[sim.sites[-1].builder].cargo>0 else "村民出發建造，木材已扣除。"
 			else:
 				status="未能建造：選村民，確認有木材同空地。"
 			return
@@ -638,7 +638,7 @@ func refresh(delta:float):
 		var marker=view.get_node_or_null("Selection") as Node3D
 		if marker!=null:marker.visible=a.id==selected or a.id in selected_group
 		if a.kind=="worker":
-			Units.update_labor(view,{"building_at_site":a.mode=="build" and a.pos==a.goal,"carry":a.cargo,"phase":a.phase,"load":a.work,"kind":sim.stock[a.job].kind if a.mode=="gather" and a.job>=0 else 0},view.position)
+			Units.update_labor(view,{"building_at_site":a.mode=="build" and a.cargo==0 and a.pos==a.goal,"carry":a.cargo,"phase":a.phase,"load":a.work,"kind":sim.stock[a.job].kind if a.mode=="gather" and a.job>=0 else 0},view.position)
 		else:
 			Units.update_troop(view,{"wait":a.cool},view.position)
 	for k in sim.players.size():

@@ -181,7 +181,17 @@ async function diagnostic(page) {
     const before=armed.sites.length;
     assert.equal(before,0,'fresh player already owns a construction site');
     await click(page,armed.pads[padIndex]);
-    await wait(page,()=>window.__teamWebQA.sites.length>0);
+    try {
+      await wait(page,start=>window.__teamWebQA.serial>start&&
+        (window.__teamWebQA.sites.length>0 || !window.__teamWebQA.pending ||
+          window.__teamWebQA.hint.startsWith('未能建造')),armed.serial,12000);
+      assert((await observe(page)).sites.length>0,'tap did not create a paid foundation');
+    } catch(error) {
+      console.error(JSON.stringify({phase:'team-placement-miss',players:n,padIndex,selected,
+        point:armed.pads[padIndex],before:armed,after:await observe(page)}));
+      await page.screenshot({path:save('diagnostic-team-'+n+'-placement-miss'),timeout:10000}).catch(()=>{});
+      throw error;
+    }
     const paid=await observe(page);
     assert.equal(paid.sites.length,before+1,'one touch must create exactly one owned site');
     const site=paid.sites[before];

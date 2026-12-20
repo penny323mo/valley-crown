@@ -216,10 +216,7 @@ func _work_gather(a:Dictionary):
 		var destination=_deposit_target(a)
 		if a.goal!=destination:_keep_path(a,_search(a.pos,[destination]))
 		if _walk(a,WORKER_SPEED) and a.pos==destination:
-			players[a.seat].bank[a.material]+=a.cargo
-			players[a.seat].deposited[a.material]+=a.cargo
-			a.cargo=0
-			a.material=-1
+			_deposit_cargo(a)
 			a.phase="seek"
 			a.work=0.0
 			var node:Dictionary=stock[a.job]
@@ -237,9 +234,15 @@ func _work_gather(a:Dictionary):
 	a.material=target.kind
 	_go_home(a)
 
+func _deposit_cargo(a:Dictionary):
+	players[a.seat].bank[a.material]+=a.cargo
+	players[a.seat].deposited[a.material]+=a.cargo
+	a.cargo=0
+	a.material=-1
+
 func build(seat:int,worker:int,kind:String,pad:int)->bool:
 	var a=_actor(seat,worker,true)
-	if a.is_empty() or a.mode=="build" or a.cargo>0 or not BUILD.has(kind):return false
+	if a.is_empty() or a.mode=="build" or not BUILD.has(kind):return false
 	var reserved:Array=map.seats[seat].yards
 	if pad<0 or pad>=reserved.size() or pad in players[seat].pledges:return false
 	var center:Vector2i=reserved[pad]
@@ -252,15 +255,20 @@ func build(seat:int,worker:int,kind:String,pad:int)->bool:
 	# back provisional blockers and never transfers any of the build cost.
 	for p in blocked:blockers[p]=true
 	var approaches=map.area(center,map.yard_radius+1)
-	var path=_search(a.pos,approaches)
-	if path.is_empty() or not _pay(seat,BUILD[kind].cost):
+	var deliver:Dictionary={}
+	var start:Vector2i=a.pos
+	if a.cargo>0:
+		start=_deposit_target(a)
+		deliver=_search(a.pos,[start])
+	var path=_search(start,approaches)
+	if path.is_empty() or (a.cargo>0 and deliver.is_empty()) or not _pay(seat,BUILD[kind].cost):
 		for p in blocked:blockers.erase(p)
 		return false
 	players[seat].pledges.append(pad)
 	var i=sites.size()
 	sites.append({"owner":seat,"kind":kind,"pos":center,"exit":path.goal,
 		"remaining":BUILD[kind].seconds,"builder":worker,"queue":[],"done":false})
-	_keep_path(a,path)
+	_keep_path(a,deliver if a.cargo>0 else path)
 	a.job=i
 	a.mode="build"
 	return true
@@ -285,7 +293,20 @@ func resume_construction(seat:int,worker:int,site_id:int)->bool:
 
 func _work_build(a:Dictionary):
 	var site:Dictionary=sites[a.job]
-	if site.done or not _walk(a,WORKER_SPEED):return
+	if site.done:return
+	if a.cargo>0:
+		# Finish the existing delivery before taking the paid site; depositing
+		# early or simply discarding a bundle changes the match economy.
+		if not _walk(a,WORKER_SPEED):return
+		var path=_search(a.pos,map.area(site.pos,map.yard_radius+1))
+		_deposit_cargo(a)
+		if path.is_empty():
+			a.mode="idle" # Leave the original paid foundation available to resume.
+			return
+		_keep_path(a,path)
+		site.exit=path.goal
+		return
+	if not _walk(a,WORKER_SPEED):return
 	site.remaining=maxf(0.0,site.remaining-DT)
 	if site.remaining<=0.00001:
 		site.done=true

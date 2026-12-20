@@ -19,6 +19,41 @@ func capture(path:String)->bool:
 		return false
 	return true
 
+func capture_center(view,count:int,out:String,logical:Rect2,scale:Vector2)->Dictionary:
+	# Same normal player camera and actual fog; no staff reveal, mutation of
+	# explored cells, teleportation, or synthetic screenshot overlays.
+	view.enable_bots=false
+	if not view.open_map(count):return {}
+	var flag_at:Vector2i=view.sim.outposts[0].pos
+	var flag_view:Node3D=view.flags[0]
+	if view.staff_overview or view.visible_now(flag_at) or flag_view.visible:return {}
+	var scout_id:int=view.sim.players[0].troop_ids[0]
+	var scout:Dictionary=view.sim.people[scout_id]
+	var initial:Vector2i=scout.pos
+	var target:=flag_at+Vector2i(2,1)
+	if not view.sim.order_move(0,scout_id,target):return {}
+	var routed_steps:int=scout.path.size()
+	for _i in 480:
+		view.advance_one()
+		view.refresh_sight()
+		if scout.pos==target:break
+	if scout.pos!=target or scout.pos==initial:return {}
+	view.focus=view.where(flag_at)
+	view.camera.size=31.0
+	view.pan(Vector3.ZERO)
+	view.refresh(0.0)
+	if view.staff_overview or not view.visible_now(flag_at) or not flag_view.visible:return {}
+	if view.sim.outposts[0].owner!=-1:return {}
+	var marker_pixel:Vector2=(view.camera.unproject_position(view.where(flag_at))-logical.position)*scale
+	if not Rect2(0,72,844,244).grow(-10.0).has_point(marker_pixel):return {}
+	var name:="team-%d-scouted-crown-court-844x390.png" % count
+	if not await capture(out.path_join(name)):return {}
+	return {"file":name,"camera_size":view.camera.size,"tick":view.sim.ticks,
+		"player_fog":true,"unseen_at_spawn":true,"bots_disabled_for_visual_control":true,
+		"scout_id":scout_id,"route_steps":routed_steps,"from":[initial.x,initial.y],
+		"scout_at":[target.x,target.y],"flag_at":[flag_at.x,flag_at.y],
+		"flag_frame":[marker_pixel.x,marker_pixel.y],"flag_owner":-1}
+
 func run():
 	var out:=OS.get_environment("VC_TEAM_MAP_OUT")
 	if DisplayServer.get_name()=="headless" or out.is_empty():
@@ -66,11 +101,17 @@ func run():
 		view.refresh(0.0)
 		var base_name:="team-%d-home-844x390.png" % count
 		if not await capture(out.path_join(base_name)):quit(1);return
+		var overview_home_tick:int=view.sim.ticks
+		var center:Dictionary=await capture_center(view,count,out,logical,scale)
+		if center.is_empty():
+			printerr("Normal-zoom Crown Court capture did not satisfy authentic scouting checks for ",count)
+			quit(1);return
 		manifests.append({"count":count,"camera_scene":"frontier_team_view.tscn",
-			"frame":[844,390],"logical_view":[logical.position.x,logical.position.y,logical.size.x,logical.size.y],"overview_is_staff_only":true,"home_uses_player_fog":true,"sim_tick":view.sim.ticks,"keeps":keeps,"files":[name,base_name]})
+			"frame":[844,390],"logical_view":[logical.position.x,logical.position.y,logical.size.x,logical.size.y],"overview_is_staff_only":true,"home_uses_player_fog":true,"sim_tick":overview_home_tick,"keeps":keeps,"scouted_center":center,"files":[name,base_name,center.file]})
 	var file:=FileAccess.open(out.path_join("capture-states.json"),FileAccess.WRITE)
 	if file==null:quit(1);return
-	file.store_string(JSON.stringify({"scope":"scripted desktop render of playable prototype before first tick; not a phone or public browser release",
+	file.store_string(JSON.stringify({"scope":"scripted desktop render of playable prototype at setup and after real simulated scouting orders; not a phone or public browser release",
 		"cases":manifests},"  "))
 	file.close()
 	quit()
+

@@ -38,7 +38,7 @@ func snapshot():
 		var node:Node3D=view.units.get(a.id)
 		if is_instance_valid(node) and node.visible and not view.camera.is_position_behind(node.position+Vector3.UP*0.52):
 			worker_candidates.append({"id":a.id,"at":xy(screen*view.camera.unproject_position(node.position+Vector3.UP*0.52)),
-				"can_resume":a.mode!="build" and a.cargo==0})
+				"mode":a.mode,"cargo":a.cargo,"can_resume":a.mode!="build" and a.cargo==0})
 	for pad in view.sim.map.seats[0].yards:
 		pads.append(xy(screen*view.camera.unproject_position(view.where(pad))))
 	for site in view.sim.sites:
@@ -50,6 +50,6 @@ func snapshot():
 			"builder_mode":builder.get("mode","missing"),"builder_health":builder.get("hp",0.0)})
 	var status_rect:Rect2=screen*view.status_label.get_global_rect()
 	var state={"serial":serial,"blocked_rects":blockers,"status_origin":xy(status_rect.position),"players":view.sim.players.size(),"ticks":view.sim.ticks,"focus":[view.focus.x,view.focus.z],"zoom":view.camera.size,
-		"active":[active.position.x,active.position.y,active.size.x,active.size.y],"buttons":buttons,"workers":worker_candidates,
+		"hint":view.status,"active":[active.position.x,active.position.y,active.size.x,active.size.y],"buttons":buttons,"workers":worker_candidates,
 		"pads":pads,"selected":view.selected,"pending":view.pending,"bank":view.sim.bank(0),"deposited_wood":view.sim.players[0].deposited[1],"sites":sites,"winner":view.sim.winner}
 	JavaScriptBridge.eval("window.__teamWebQA="+JSON.stringify(state),true)
