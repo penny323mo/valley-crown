@@ -384,8 +384,8 @@ func announce_round(message:String,phase:String):
 	var payload:=JSON.stringify([message,phase])
 	JavaScriptBridge.eval("""(function(d){ const id='valley-team-status'; let n=document.getElementById(id);
 	if(!n){n=document.createElement('div');n.id=id;n.setAttribute('role','status');n.setAttribute('aria-live','polite');
-	n.lang='zh-Hant';n.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';document.body.appendChild(n);}
-	n.dataset.phase=d[1];n.textContent=d[0]; })(%s);""" % payload,true)
+	n.lang='zh-Hant';n.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);pointer-events:none';document.body.appendChild(n);}
+	n.dataset.phase=d[1];n.textContent=d[0]; })("""+payload+");",true)
 
 func refresh_result():
 	if sim.winner<0 or end_announced:return
@@ -751,7 +751,7 @@ func refresh(delta:float):
 	for i in yard_nodes.size():
 		yard_nodes[i].visible=not pending.is_empty() and i not in sim.players[seat].pledges
 	var bank=sim.bank(seat)
-	var scores=presented_scores()
+	var scores=sim.team_flags() if sim.winner>=0 else presented_scores()
 	var end="" if sim.winner<0 else "  ｜  %s勝出" % ("石衛" if sim.winner==0 else "灰原")
 	status_label.text="%d人  糧%d  木%d  鐵%d   旗 %d:%d%s" % [sim.players.size(),bank[0],bank[1],bank[2],scores[0],scores[1],end]
 	hint_label.text=status

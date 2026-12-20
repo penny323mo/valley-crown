@@ -16,6 +16,12 @@ async function teamTerminal(page,{out}){
   const status=page.locator('#valley-team-status[role="status"]');
   const initial='4 人對局已開始';
   await page.bringToFront();
+  try {
+    await page.waitForFunction(()=>document.querySelector('#valley-team-status')?.dataset.phase==='running',null,{timeout:15000});
+  } catch(error) {
+    await page.screenshot({path:join(out,'clean-terminal-status-missing.png'),timeout:12000}).catch(()=>{});
+    throw error;
+  }
   assert.equal(await status.getAttribute('data-phase'),'running');
   assert.equal(await status.textContent(),initial);
   assert.equal(await page.evaluate(()=>typeof window.__teamWebQA),'undefined');
