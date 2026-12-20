@@ -282,13 +282,14 @@ async function clean(page, controls) {
     returnDiff=badgePixels(post,back,controls.statusOrigin);
   }
   assert(returnDiff>=3 && badgePixels(pre,back,controls.statusOrigin)<=2,'clean return did not restore the four-seat badge');
+  const terminal=await require('./team-terminal-local.cjs').teamTerminal(page,{out,four:controls[4]});
   assert.deepEqual(await page.evaluate(()=>window.__teamQaIdb),[],'clean team preview opened IndexedDB');
   await page.reload({waitUntil:'domcontentloaded',timeout:60000});
   await wait(page,()=>!document.querySelector('#status'));
   assert.deepEqual(await page.evaluate(()=>window.__teamQaIdb),[],'clean reload opened IndexedDB');
   await page.goto(seed);
   assert.deepEqual(await page.evaluate(canary,{...CANARY,write:false}),CANARY.content);
-  proof.clean={observer:false,files:digests,seatBadgeChangedPixels:[diff,returnDiff],canary:'unchanged; no IndexedDB opened by Godot on boot/switch/reload'};
+  proof.clean={observer:false,terminal,files:digests,seatBadgeChangedPixels:[diff,returnDiff],canary:'unchanged; no IndexedDB opened by Godot on boot/switch/reload'};
 }
 (async()=>{
   assert.match(proof.sourceCommit||'',/^[0-9a-f]{40}$/,'missing exact Git source commit');

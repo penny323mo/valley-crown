@@ -16,13 +16,13 @@ jobs:
   team-web:
     if: github.repository == 'penny323mo/valley-crown'
     runs-on: ubuntu-24.04
-    timeout-minutes: 32
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - name: Prepare asset dependencies
-        run: sudo apt-get update -qq && sudo apt-get install -y python3-pil fonts-noto-cjk python3-fonttools
+        run: sudo apt-get update -qq && sudo apt-get install -y python3-pil fonts-noto-cjk python3-fonttools tesseract-ocr tesseract-ocr-chi-tra
       - name: Export isolated team entrypoints and replay real browser input
         env:
           VC_TEAM_WEB_QA: '1'

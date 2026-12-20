@@ -27,7 +27,7 @@ printf '\n[autoload]\nTeamWebQA="*res://team_observer.gd"\n' >> "$work/project.g
 test -s "$site/diagnostic/index.pck"
 for target in clean diagnostic; do python3 "$tools/isolate-preview.py" "$site/$target/index.html"; done
 cd "$temp/team-playwright"
-cp "$tools/team-replay.cjs" .
+cp "$tools/team-replay.cjs" "$tools/team-terminal-local.cjs" .
 npm install --no-audit --no-fund playwright@1.56.1
 npx playwright install --with-deps chromium
 python3 -m http.server 8099 --bind 127.0.0.1 --directory "$site" >"$out/team-http.log" 2>&1 &
@@ -60,6 +60,7 @@ from pathlib import Path
 clean, receipt_path, candidate = map(Path, sys.argv[1:])
 receipt = json.loads(receipt_path.read_text())
 assert receipt["sourceCommit"] == os.environ["GITHUB_SHA"]
+assert receipt["clean"]["terminal"]["verdict"] == "full natural match and same-size restart"
 assert receipt["clean"]["observer"] is False and "no IndexedDB opened" in receipt["clean"]["canary"]
 assert sorted(d["players"] for d in receipt["diagnostic"] if d["charged"] == 70 and d["paidBarracksCompleted"]) == [4, 6]
 required = {"index.html", "index.js", "index.pck", "index.wasm"}
@@ -76,7 +77,7 @@ for item in clean.iterdir():
 files = {p.relative_to(candidate/"site").as_posix(): sha256(p.read_bytes()).hexdigest()
          for p in sorted((candidate/"site").rglob("*")) if p.is_file()}
 (candidate/"candidate.json").write_text(json.dumps({"sourceCommit": receipt["sourceCommit"],
-    "status": "internal-only; opening verified; full match and publication not verified",
+    "status": "internal-only; opening and four-seat terminal verified; publication not verified",
     "files": files}, indent=2)+"\n")
 shutil.copyfile(receipt_path, candidate/"team-web-receipt.json")
 PY_BUNDLE
