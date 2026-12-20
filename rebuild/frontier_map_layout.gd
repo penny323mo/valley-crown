@@ -76,6 +76,10 @@ func setup(count:int)->bool:
 			@warning_ignore("integer_division")
 			var midpoint=Vector2i(sum.x/2,sum.y/2)
 			neutral.append(midpoint)
+	var default_teams=contiguous_assignment()
+	for i in player_count:
+		seats[i]["team"]=default_teams[i]
+		seats[i]["role"]=role_for_seat(default_teams,i)
 	return true
 
 func rotate(p:Vector2i,turns:int)->Vector2i:
@@ -133,3 +137,99 @@ func world_position(p:Vector2i,cell_size:float)->Vector2:
 	# Equal physical neighbour spacings around six seats.
 	if hex:return Vector2(float(p.x)+0.5*float(p.y),sqrt(3.0)*0.5*float(p.y))*cell_size
 	return Vector2(p)*cell_size
+
+
+## A versus team occupies a contiguous half of the ring. For 4/6 seats, an
+## alternating layout has the same unlabelled distance histogram but exposes
+## every seat to a nearer rival than ally. Reject that layout explicitly.
+func contiguous_assignment()->Array[int]:
+	var assignment:Array[int]=[]
+	for i in player_count:
+		assignment.append(0 if 2*i<player_count else 1)
+	return assignment
+
+func validate_team_assignment(assignment:Array)->bool:
+	if player_count not in [2,4,6] or assignment.size()!=player_count:return false
+	if assignment.any(func(team): return typeof(team)!=TYPE_INT or team not in [0,1]):return false
+	@warning_ignore("integer_division")
+	var half=player_count/2
+	if assignment.count(0)!=half:return false
+	var transitions=0
+	for i in player_count:
+		if assignment[i]!=assignment[(i+1)%player_count]:transitions+=1
+		if assignment[i]==assignment[(i+half)%player_count]:return false
+	return transitions==2
+
+func role_for_seat(assignment:Array,seat:int)->String:
+	var team:int=assignment[seat]
+	var ccw=assignment[(seat+player_count-1)%player_count]!=team
+	var cw=assignment[(seat+1)%player_count]!=team
+	if ccw and cw:return "solo"
+	if ccw:return "flank_ccw"
+	if cw:return "flank_cw"
+	return "support"
+
+func describe_teams(assignment:Array=[])->Dictionary:
+	if assignment.is_empty():assignment=contiguous_assignment()
+	if not validate_team_assignment(assignment):
+		return {"valid":false,"reason":"two_contiguous_equal_halves_required"}
+	@warning_ignore("integer_division")
+	var half=player_count/2
+	# The opposed seat and opposed landmark rotate 180 degrees in either grid.
+	var half_turn=3 if hex else 2
+	var normal:Array[PackedInt32Array]=[]
+	var outside:Array[PackedInt32Array]=[]
+	for seat in seats:
+		normal.append(distances_from(seat.entry))
+		outside.append(distances_from(seat.entry,true))
+	var report_seats:Array=[]
+	for i in player_count:
+		var allies:Array=[]
+		var enemies:Array=[]
+		var allies_outer:Array=[]
+		var enemies_outer:Array=[]
+		for j in player_count:
+			if j==i:continue
+			var target=index(seats[j].entry)
+			if assignment[i]==assignment[j]:
+				allies.append(normal[i][target])
+				allies_outer.append(outside[i][target])
+			else:
+				enemies.append(normal[i][target])
+				enemies_outer.append(outside[i][target])
+		allies.sort()
+		enemies.sort()
+		allies_outer.sort()
+		enemies_outer.sort()
+		report_seats.append({"seat":i,"team":assignment[i],"role":role_for_seat(assignment,i),
+			"opposed_seat":(i+half)%player_count,"ally_steps":allies,"rival_steps":enemies,
+			"ally_outer_steps":allies_outer,"rival_outer_steps":enemies_outer})
+	var landmarks:Array=[]
+	var pool=[0,0]
+	var shared=0
+	for i in neutral.size():
+		var landmark=neutral[i]
+		var physical=index(landmark)
+		var steps_by_seat:Array=[]
+		var by_team=[[],[]]
+		for j in player_count:
+			var cost=normal[j][physical]
+			steps_by_seat.append(cost)
+			by_team[assignment[j]].append(cost)
+		by_team[0].sort()
+		by_team[1].sort()
+		var earliest=[by_team[0][0],by_team[1][0]]
+		var advantage:int=earliest[1]-earliest[0]
+		var category="center" if i==0 else "shared"
+		if advantage==0:
+			shared+=1
+		else:
+			var advantaged=0 if advantage>0 else 1
+			pool[advantaged]+=1
+			category="near_team_%d"%advantaged
+		landmarks.append({"landmark":i,"cell":landmark,"class":category,
+			"opposed_landmark":neutral.find(rotate(landmark,half_turn)),
+			"steps_by_seat":steps_by_seat,"ranked_access_by_team":by_team,
+			"earliest_by_team":earliest,"advantage_steps":advantage})
+	return {"valid":true,"assignment":assignment.duplicate(),"seats":report_seats,"landmarks":landmarks,
+		"near_landmark_counts":pool,"shared_landmarks":shared}
