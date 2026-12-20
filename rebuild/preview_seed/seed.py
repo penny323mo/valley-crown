@@ -175,7 +175,17 @@ def tag_commit(tag):
 def gh(*args):
     # Never use --clobber; avoid accidental write to cwd's remote or Interactive GH auth.
     completed = subprocess.run(["gh",*args], capture_output=True, check=False, timeout=180)
-    require(completed.returncode == 0, "GitHub CLI operation failed: "+args[0]+" "+args[1])
+    if completed.returncode != 0:
+        # Print an HTTP status and the short first failure only. Keep signed URL
+        # query parameters, command arguments and credentials out of logs.
+        import re
+        msg = completed.stderr.decode("utf-8", "replace")
+        msg = re.sub(r"https?://[^\s]+", "[URL]", msg)
+        token = os.environ.get("GH_TOKEN")
+        if token:
+            msg = msg.replace(token, "[REDACTED]")
+        summary = next((x for x in msg.splitlines() if x.strip()), "no diagnostics")
+        raise ValueError("GitHub CLI operation failed: "+args[0]+" "+args[1]+": "+summary[:360])
     return completed.stdout
 
 
