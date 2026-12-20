@@ -1,0 +1,20 @@
+{
+  "production": {
+    "run_id": 50654740113,
+    "workflow_id": 460269783,
+    "head": "e4ed75e8ada48df3ea857d5143f76cb11951d5a4",
+    "artifact_id": 17378141271,
+    "name": "frontier-web-replay-realm-footprint",
+    "sha256": "1af36879e543ab4411b55c6a65e6307308cd5955082864cee7bb6ff3862b1e74"
+  },
+  "terminal": {
+    "run_id": 50662635421,
+    "workflow_id": 461621034,
+    "head": "f329aa66ac346c5f3668292355eb923ede31326c",
+    "artifact_id": 17380893354,
+    "name": "realm-e4ed-clean-terminal-advisory",
+    "sha256": "d1759277c8c77e369d42f0a3b92c3a817dd4d87de584c392b91e7a3c57f6a0a8"
+  },
+  "expected_curated_archive_sha256": "100defa22cb2afcd4fdee9dd1e5a7fed6f424196efeed31115145b50f2a66acf",
+  "expected_curated_pin_sha256": "764a601098f17507cc9d56ecb559a98748ffba3d090e2803b7fba0753bbdc71f"
+}
