@@ -43,26 +43,50 @@ async function switchMap(page, count) {
 const MAX_BUILD_TICKS = 360; // 36 game seconds incl. travel, never wall seconds.
 const WALL_BUILD_WATCHDOG_MS = 360000;
 const ownBarracks = (state,padIndex) => state?.sites.find(s=>s.kind==='barracks'&&s.pad_index===padIndex);
-const canvasWorkPoint = ([x,y]) => x>30&&x<814&&y>85&&y<320;
-async function touchReplacement(page,padIndex,site,state) {
-  const eligible=state.workers.filter(w=>w.can_resume&&canvasWorkPoint(w.at)).sort((a,b)=>
-    Math.hypot(a.at[0]-site.at[0],a.at[1]-site.at[1])-Math.hypot(b.at[0]-site.at[0],b.at[1]-site.at[1]));
-  if(!canvasWorkPoint(site.at))throw Error('abandoned foundation moved outside the action area');
-  for(const worker of eligible){
-    const current=await observe(page);
-    if(current.selected!==worker.id){
-      await click(page,worker.at);
-      try { await wait(page,id=>window.__teamWebQA?.selected===id,worker.id,4200); }
-      catch { continue; }
+const pointIn = ([x,y],[left,top,w,h]) => x>=left && x<left+w && y>=top && y<top+h;
+const canvasWorkPoint = (point,state) => pointIn(point,state.active) &&
+  !state.blocked_rects.some(rect=>pointIn(point,rect)) &&
+  point[0]>14 && point[0]<830 && point[1]>14 && point[1]<376;
+
+async function pickWorker(page,state,near=null,timeout=26000) {
+  const deadline=Date.now()+timeout, misses=[], attempted=new Map();
+  while(Date.now()<deadline){
+    state=await observe(page);
+    const workers=state.workers.filter(w=>w.can_resume&&canvasWorkPoint(w.at,state));
+    workers.sort((a,b)=>(attempted.get(a.id)||0)-(attempted.get(b.id)||0) ||
+      (near ? Math.hypot(a.at[0]-near[0],a.at[1]-near[1])-Math.hypot(b.at[0]-near[0],b.at[1]-near[1]) : a.id-b.id));
+    const tried=workers[0];
+    if(!tried){
+      await wait(page,serial=>window.__teamWebQA.serial>serial,state.serial,4000).catch(()=>{});
+      continue;
     }
+    if(state.selected===tried.id)return {worker:tried,state};
+    attempted.set(tried.id,(attempted.get(tried.id)||0)+1);
+    await click(page,tried.at);
+    await wait(page,([serial,id])=>window.__teamWebQA.serial>serial&&window.__teamWebQA.selected===id,
+      [state.serial,tried.id],2200).catch(()=>{});
+    const live=await observe(page);
+    const worker=live.workers.find(w=>w.id===live.selected&&w.can_resume);
+    if(live.serial>state.serial && worker && live.selected!==state.selected)return {worker,state:live};
+    misses.push({candidate:tried,serial:state.serial,afterSerial:live.serial,tick:live.ticks,selected:live.selected,visible:live.workers});
+  }
+  console.error(JSON.stringify({phase:'team-worker-miss',players:state.players,misses,final:state}));
+  return null;
+}
+async function touchReplacement(page,padIndex,site,state) {
+  if(!canvasWorkPoint(site.at,state))throw Error('abandoned foundation outside action area');
+  const picked=await pickWorker(page,state,site.at,11000);
+  if(!picked)return null;
+  const worker=picked.worker;
+  {
     const before=await observe(page);
     const abandoned=ownBarracks(before,padIndex);
-    if(!abandoned || abandoned.builder!==site.builder || abandoned.builder_health>0) continue;
-    if(!before.workers.some(w=>w.id===worker.id&&w.can_resume))continue;
+    if(!abandoned || abandoned.builder!==site.builder || abandoned.builder_health>0) return null;
+    if(!before.workers.some(w=>w.id===worker.id&&w.can_resume))return null;
     await click(page,abandoned.at);
     try {
       await wait(page,([pad,id])=>window.__teamWebQA?.sites.some(s=>s.kind==='barracks'&&s.pad_index===pad&&s.builder===id),[padIndex,worker.id],5200);
-    } catch { continue; }
+    } catch { return null; }
     const after=await observe(page);
     const resumed=ownBarracks(after,padIndex);
     assert.equal(after.sites.length,before.sites.length,'touch recovery must not create a duplicate');
@@ -144,22 +168,15 @@ async function diagnostic(page) {
     await switchMap(page,n===6?4:6);
     await switchMap(page,n);
     let ready=await observe(page);
-    let selected=-1;
-    for(const w of ready.workers){
-      if(w.at[0]<30||w.at[0]>814||w.at[1]<85||w.at[1]>365)continue;
-      await click(page,w.at);
-      try {
-        await wait(page,()=>window.__teamWebQA.selected>=0,null,6000);
-        const current=await observe(page);
-        if(current.workers.some(x=>x.id===current.selected)){selected=current.selected;break;}
-      } catch {}
-    }
-    assert(selected>=0,'could not select a visible villager with browser touch');
-    ready=await observe(page);
+    const picked=await pickWorker(page,ready);
+    if(!picked)await page.screenshot({path:save('diagnostic-team-'+n+'-worker-miss')});
+    assert(picked,'could not select a visible, eligible villager with browser touch');
+    const selected=picked.worker.id;
+    ready=picked.state;
     await click(page,center(ready.buttons['兵營']));
     await wait(page,()=>window.__teamWebQA.pending==='barracks');
     const armed=await observe(page);
-    const padIndex=armed.pads.findIndex(canvasWorkPoint);
+    const padIndex=armed.pads.findIndex(p=>canvasWorkPoint(p,armed));
     assert(padIndex>=0,'no onscreen build plot');
     const before=armed.sites.length;
     assert.equal(before,0,'fresh player already owns a construction site');
