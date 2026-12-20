@@ -1,27 +1,15 @@
 extends RefCounted
 const Grounding=preload("res://frontier_grounding.gd")
 const Market=preload("res://frontier_market.gd")
+const Stronghold=preload("res://frontier_stronghold.gd")
 const Workshop=preload("res://frontier_workshop.gd")
 
 # Cosmetic staging only. Navigation, node ownership and placement exclusion
 # anchors stay at the exact legacy world positions.
 func watch_compound(r:Node3D,keep:Node3D)->bool:
-	var gates=["wall_thin_gate_01","tower_round","wall_thin_straight_01"]
-	for part in gates:
-		if not r.fort_pieces.has(part):return false
-	# A low gatehouse and a single watch tower. Retain the gameplay site center.
 	keep.name="WestWatchCompound"
-	r.fort_piece(keep,"tower_round",Vector3(-0.79,0,-0.42),0.23,Vector3(0.068,0.137,0.068))
-	r.fort_piece(keep,"wall_thin_gate_01",Vector3(-0.52,0,0.48),PI/2,Vector3(0.18,0.089,0.21))
-	# The long straight module pivots at its end; point it across the rear,
-	# not forward into the market route and villager approach.
-	r.fort_piece(keep,"wall_thin_straight_01",Vector3(-0.94,0,-0.79),PI/2,Vector3(0.15,0.061,0.134))
-	keep.get_child(-1).name="RearBoundaryWall"
+	Stronghold.new().attach(keep,r.PALETTE[0])
 	Grounding.pad_at(keep,Vector2(2.5,2.28),"keep")
-	# Retain prompt visual identity without a second bulky tower.
-	var pole=r.PALETTE[0].to_html(false)
-	r.pillar(keep,Vector3(-0.79,2.06,-0.42),0.021,0.67,"#554837")
-	r.block(keep,Vector3(-0.61,2.33,-0.42),Vector3(0.36,0.24,0.026),pole)
 	return true
 
 func stage_village(r:Node3D,anchor:Vector3)->Array[Node3D]:

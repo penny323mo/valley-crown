@@ -367,6 +367,7 @@ func layout_hud():
 	hud_top.size.x=frame.x-36.0
 	hud_lower.position.y=frame.y-133.0
 	hud_lower.size.x=frame.x-34.0
+	feedback.size.x=maxf(0.0,hud_lower.size.x-30.0)
 	placement_plate.position.y=frame.y-93.0
 	hud_reset.position.x=hud_top.size.x-23.0-hud_reset.size.x
 	hud_credits.position.x=hud_reset.position.x-11.0-hud_credits.size.x
@@ -388,8 +389,8 @@ func make_hud():
 	objective.add_theme_constant_override("outline_size",7)
 	var lower=plate(canvas,Vector2(17,407),Vector2(926,120))
 	hud_lower=lower
-	focus=label(lower,"",Vector2(15,8),16,GOLD)
-	feedback=label(lower,"",Vector2(15,32),15)
+	focus=label(lower,"",Vector2(15,2),14,GOLD)
+	feedback=label(lower,"",Vector2(15,24),15)
 	feedback.size.x=890
 	feedback.clip_text=true
 	mobile=Mobile.new();canvas.add_child(mobile)
@@ -411,7 +412,7 @@ func make_hud():
 	for i in 3:
 		var mode:String=["build","army","labor"][i]
 		var name_text:String=["建設","軍務","勞力"][i]
-		var tab=button(lower,name_text,Vector2(15+i*82,49),Vector2(76,75),func():set_command_view(mode))
+		var tab=button(lower,name_text,Vector2(15+i*82,53),Vector2(76,75),func():set_command_view(mode))
 		tab.toggle_mode=true
 		tab.set_meta("qa_action","tab_"+mode)
 		command_tabs[mode]=tab

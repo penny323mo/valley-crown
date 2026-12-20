@@ -90,6 +90,17 @@ func run():
 		assert(root.get_visible_rect().encloses(box))
 		assert(not box.intersects(r.hud_top.get_global_rect()))
 		assert(not box.intersects(r.hud_lower.get_global_rect()))
+		r.hint="馬廄正在訓練騎兵。　｜　弓兵 7秒　騎兵 6秒"
+		r.refresh_hud()
+		var status:Rect2=r.feedback.get_global_rect()
+		assert(status.size.x<=r.hud_lower.size.x-29.0)
+		assert(status.position.y>=r.focus.get_global_rect().end.y-1.0,"Status and selection text overlap")
+		for tab in r.command_tabs.values():
+			assert(not status.intersects(tab.get_global_rect()),"Queue status is covered by command tabs")
+		for button in r.mobile.actions.values():
+			if button.is_visible_in_tree():
+				assert(not status.intersects(button.get_global_rect()),"Queue status is covered by an action %s %s" % [status,button.get_global_rect()])
+
 		assert(not box.intersects(r.objective.get_parent().get_global_rect()))
 		var to_css:float=minf(float(surface.x)/root.get_visible_rect().size.x,float(surface.y)/root.get_visible_rect().size.y)
 		assert(map.Chart.size.y*to_css>=44.0 and map.Chart.size.x*to_css>=44.0)
