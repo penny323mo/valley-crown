@@ -47,29 +47,39 @@ class Serve(http.server.BaseHTTPRequestHandler):
   self.send_header("Cache-Control","no-store")
   self.end_headers();self.wfile.write(b)
 http.server.ThreadingHTTPServer(("127.0.0.1",8157),Serve).serve_forever()`;
+// Anchors taken from actual 844x390 CSS/native canvas result geometry, not OCR.
 const pixelCheck=`from PIL import Image
 import json,sys
 im=Image.open(sys.argv[1]).convert("RGB")
 assert im.size==(844,390)
-def isgold(rgb):
- return max(abs(a-b) for a,b in zip(rgb,(200,166,109)))<=24
-def band(a,b):
- return max(sum(isgold(im.getpixel((x,y))) for x in range(245,600)) for y in range(a,b))
-def dim(rgb):
- return max(abs(a-b) for a,b in zip(rgb,(23,32,31)))<=11
-quiet=sum(dim(im.getpixel((x,y))) for x in range(525,568) for y in range(153,195))/1806
-d={"upperGold":band(100,113),"lowerGold":band(276,305),"flatCard":quiet}
+def near(rgb, ref,tol):
+ return max(abs(a-b) for a,b in zip(rgb,ref))<=tol
+def ratio(box,ref,tol):
+ a=im.crop(box)
+ return sum(near(p,ref,tol) for p in a.getdata())/(a.width*a.height)
+def band(a,b,ref):
+ return max(sum(near(im.getpixel((x,y)),ref,17) for x in range(246,598)) for y in range(a,b))
+d={"top":band(103,108,(100,90,65)),"bottom":band(289,294,(197,164,108)),
+   "body":ratio((525,153,568,195),(23,32,31),11),
+   "leftButton":ratio((260,235,393,243),(52,52,42),10),
+   "rightButton":ratio((439,235,574,243),(52,52,42),10)}
 if len(sys.argv)==3:
  base=Image.open(sys.argv[2]).convert("RGB")
  assert base.size==im.size
- def diff(box):
+ def diff(box,threshold=18):
   a,b=im.crop(box),base.crop(box)
-  return sum(max(abs(x-y) for x,y in zip(p,q))>18 for p,q in zip(a.getdata(),b.getdata()))/(a.width*a.height)
+  return sum(max(abs(x-y) for x,y in zip(p,q))>threshold for p,q in zip(a.getdata(),b.getdata()))/(a.width*a.height)
  d["openingSceneDiff"]=diff((168,112,448,268))
  d["openingDockDiff"]=diff((24,336,200,379))
-print(json.dumps(d))`;
+ d["resetBankDiff"]=diff((195,18,457,41),8)
+ d["resetMapDiff"]=diff((681,56,829,155),12)
+print(json.dumps(d))
+`;
 const watermark=(file,opening)=>JSON.parse(execFileSync('python3',['-c',pixelCheck,file,...(opening?[opening]:[])],{encoding:'utf8',timeout:10000}));
-const showsCard=p=>p.upperGold>190 && p.lowerGold>190 && p.flatCard>0.8;
+const showsCard=p=>p.top>240 && p.bottom>240 && p.body>0.88 &&
+ p.leftButton>0.88 && p.rightButton>0.88;
+const returnsToOpening=p=>!showsCard(p)&&p.openingSceneDiff<0.24&&
+ p.openingDockDiff<0.26&&p.resetBankDiff<0.035&&p.resetMapDiff<0.25;
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
  assert(zip&&out,'usage: node realm-clean-terminal.cjs VERIFIED_SOURCE_ARTIFACT.zip OUTPUT-directory');
@@ -146,17 +156,21 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   }
   assert(found&&showsCard(found.visual),'No natural Realm terminal card within the bound; not a win/draw claim');
   const endedAfter=Date.now()-start;
-  // Source layout: centered 522 x 259 panel at logical y145; within
-  // first 220 x 48 button (x8,y168) + panel content margins and stretch.
-  const rematchAt=[329,249];
+  // Actual first result button spans CSS x248..407, y231..266.
+  const rematchAt=[328,249];
   await page.touchscreen.tap(...rematchAt);
   let rematch;
   for(let i=0;i<24;i++){
    await delay(500);
    rematch=await snap('rematch',opening.file);
-   if(!showsCard(rematch.visual)&&rematch.visual.openingSceneDiff<0.24&&rematch.visual.openingDockDiff<0.26)break;
+   if(returnsToOpening(rematch.visual)){
+    await delay(400);
+    const repeat=await snap('rematch-repeat',opening.file);
+    if(returnsToOpening(repeat.visual))break;
+   }
+   rematch=null;
   }
-  assert(!showsCard(rematch.visual)&&rematch.visual.openingSceneDiff<0.24&&rematch.visual.openingDockDiff<0.26,'result click did not return to same rendered match opening');
+  assert(rematch&&returnsToOpening(rematch.visual),'result click did not return to same rendered match opening');
   assert.equal(mainNavigations,1,'unwanted navigation or reload');
   assert.equal(page.url(),SITE);
   assert.deepEqual(await page.evaluate(()=>window.__terminalIdbOpens),[],'clean Realm opened IndexedDB');

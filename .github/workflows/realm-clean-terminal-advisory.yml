@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/realm-clean-terminal-advisory.yml'
+      - 'rebuild/web_qa/realm-clean-terminal.cjs'
 
 permissions:
   actions: read
@@ -49,16 +50,16 @@ jobs:
               with open(os.environ["GITHUB_EVENT_PATH"]) as event_file:
                   event = json.load(event_file)
               head = event.get("head_commit") or {}
-              path = ".github/workflows/realm-clean-terminal-advisory.yml"
+              paths = {".github/workflows/realm-clean-terminal-advisory.yml", "rebuild/web_qa/realm-clean-terminal.cjs"}
               actual = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
               assert event.get("after") == actual == head.get("id")
               own_changes = subprocess.check_output(
-                  ["git", "diff", "--name-only", "--diff-filter=AM", "HEAD^", "HEAD", "--", path],
+                  ["git", "diff", "--name-only", "--diff-filter=AM", "HEAD^", "HEAD", "--", *sorted(paths)],
                   text=True,
               ).splitlines()
               # Actions expression contains() is case-insensitive; recheck
               # exact case and the head diff, not the cumulative push range.
-              allowed = path in own_changes and "[realm-frozen-terminal]" in head.get("message", "")
+              allowed = bool(paths.intersection(own_changes)) and "[realm-frozen-terminal]" in head.get("message", "")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write("enabled=" + ("true" if allowed else "false") + "\n")
           PY
@@ -128,7 +129,7 @@ jobs:
             echo '### Advisory pinned 2-player Realm terminal observation'
             echo '- This run does not publish, change the game, or promote a release.'
             echo '- Browses only exact 2-player production bytes served by localhost; not Safari, physical iPhone, current main, or public Pages.'
-            echo '- The older canvas/result-button calibration is provisional; a miss or timeout is inconclusive, never a synthesized result.'
+            echo '- The canvas signature was calibrated from the same dataset opening and natural-loss card; a miss or timeout remains inconclusive.'
             printf -- '- Terminal probe step outcome: %s\n' "${OBSERVATION:-not-run}"
             echo '- On a pass, confirm the actual winner/reason in the genuine result screenshot; this harness does not OCR the title.'
           } >> "$GITHUB_STEP_SUMMARY"
