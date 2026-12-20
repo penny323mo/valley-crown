@@ -70,7 +70,14 @@ async function main(){
   page.on('dialog',d=>{errors.push(d.type());void d.dismiss().catch(()=>{});});
   page.on('framenavigated',f=>{if(f===page.mainFrame())nav++;});
   page.on('console',m=>{if(/SCRIPT ERROR|Parse Error|CONTEXT_LOST_WEBGL|shader compilation/i.test(m.text()))errors.push(m.text());});
-  page.on('response',r=>{const n=r.url()===SITE?'index.html':r.url().slice(SITE.length);if(r.url().startsWith(SITE)&&critical.includes(n))response.set(n,r);});
+  // Confirm Chromium loaded each critical resource. Verify bytes in a
+  // fresh GET from the same isolated static origin, as in the terminal replay;
+  // the inspector is not a reliable store for 36 MiB navigation responses.
+  page.on('response',r=>{
+   const n=r.url()===SITE?'index.html':r.url().slice(SITE.length);
+   if(r.url().startsWith(SITE)&&critical.includes(n)&&r.ok()&&!response.has(n))
+     response.set(n,r.url());
+  });
   await page.goto(SITE,{waitUntil:'domcontentloaded',timeout:60_000});
   await page.waitForFunction(()=>document.querySelector('canvas')?.getBoundingClientRect().width===844,undefined,{timeout:85_000});
   const snap=async name=>{
@@ -86,6 +93,23 @@ async function main(){
    throw Error(name+' did not match its visible acceptance (difference '+delta+')');
   };
   const observer=()=>page.evaluate(()=>[typeof window.__frontierQA,typeof window.__realmFootprintQA,typeof window.__teamWebQA]);
+  const deadline=Date.now()+60000;
+  const waitForCritical=async k=>{
+   while(!response.has(k)&&Date.now()<deadline)await delay(100);
+   assert(response.has(k),'missing navigation response '+k);
+  };
+  const servedSha256={};
+  for(const k of critical){
+   await waitForCritical(k);
+   const reread=await page.request.get(response.get(k),{timeout:25000});
+   assert(reread.ok(),k+' could not be reread after Chromium loaded it');
+   try{
+    const bytes=await reread.body();
+    assert.equal(bytes.length,smoke.productionFiles[k].bytes,k+' served response length');
+    servedSha256[k]=sha(bytes);
+   }finally{await reread.dispose();}
+  }
+  assert.deepEqual(servedSha256,smoke.servedSha256);
   assert.deepEqual(await observer(),['undefined','undefined','undefined']);
   // Clean production smoke briefing image is from the same fresh bytes.
   await waitVisual('briefing',''+join(out,'frontier-production-844x390-briefing.png'),[178,95,680,303],.20,90_000);
@@ -128,9 +152,6 @@ async function main(){
   assert.equal(nav,1);assert.deepEqual(await observer(),['undefined','undefined','undefined']);
   assert.deepEqual(await page.evaluate(()=>window.__currentRealmBrowserTrace),{idb:[],loss:0});
   assert.deepEqual(errors,[]);
-  const servedSha256={};
-  for(const k of critical){const r=response.get(k);assert(r&&r.ok());servedSha256[k]=sha(await r.body());}
-  assert.deepEqual(servedSha256,smoke.servedSha256);
   const frames={first:sha(readFileSync(built.file)),refusal:sha(readFileSync(denied.file)),wider:sha(readFileSync(wide.file))};
   const proof={sourceCommit:guide.sourceCommit,viewport:[844,390],servedSha256,idbOpens:0,frames,
      realObservedActions:['first built','2.30m refused','2.85m built'],
