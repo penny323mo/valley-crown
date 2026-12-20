@@ -34,6 +34,17 @@ if [[ -e "$work/tools/pull_settlement.py" ]]; then /usr/bin/python3 "$work/tools
 if [[ -e "$work/tools/stage_landscape.py" ]]; then /usr/bin/python3 "$work/tools/stage_landscape.py" "$work/art/landscape"; fi
 if [[ -e "$work/tools/subset_frontier_fonts.py" ]]; then /usr/bin/python3 "$work/tools/subset_frontier_fonts.py"; fi
 if [[ -f "$tool_dir/stage-latest.sh" ]]; then bash "$tool_dir/stage-latest.sh" "$work" "$src"; fi
+if [[ -n "${VC_MSAA_PROBE:-}" ]]; then
+  probe="$tool_dir/../../tools/frontier-msaa"
+  if [[ "$VC_MSAA_PROBE" == web ]]; then
+    mkdir "$temp/chromium"; cd "$temp/chromium"
+    npm install --no-audit --no-fund playwright@1.56.1
+    npx playwright install --with-deps chromium
+    export NODE_PATH="$temp/chromium/node_modules"
+  fi
+  bash "$probe/run-isolated.sh" "$VC_MSAA_PROBE" "$work" "$engine" "$out"
+  exit 0
+fi
 mkdir "$out/production" "$temp/qa"
 "$engine" --headless --path "$work" --editor --import --quit 2>&1|tee "$out/import.log"
 "$engine" --headless --path "$work" --export-release Web "$out/production/index.html" 2>&1 | tee "$out/export.log"

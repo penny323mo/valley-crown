@@ -1,0 +1,44 @@
+name: Compare Frontier compatibility anti-aliasing
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/bench-frontier-msaa.yml, tools/frontier-msaa/**]
+permissions:
+  contents: read
+jobs:
+  raster:
+    if: github.repository == 'penny323mo/valley-crown'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [native, web]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8b2e07a43baf3fdefbfb15bb63b06b5a0a109d93
+          path: fixture
+          sparse-checkout: |
+            rebuild
+            game/art/action_characters/interchange
+            game/art/action_characters/licenses
+          persist-credentials: false
+      - name: Prepare raster and import dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y python3-pil fonts-noto-cjk python3-fonttools xvfb
+      - name: Compare rendering on the pinned unchanged game
+        env:
+          VC_MSAA_PROBE: ${{ matrix.kind }}
+          VC_MSAA_SOURCE: 8b2e07a43baf3fdefbfb15bb63b06b5a0a109d93
+        run: bash rebuild/web_qa/export-and-replay.sh "$GITHUB_WORKSPACE/fixture/rebuild" "$RUNNER_TEMP/frontier-aa"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: frontier-aa-${{ matrix.kind }}-evidence
+          path: ${{ runner.temp }}/frontier-aa
+          if-no-files-found: warn
+          retention-days: 21
