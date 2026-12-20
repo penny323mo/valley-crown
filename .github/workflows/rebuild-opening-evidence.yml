@@ -97,6 +97,8 @@ jobs:
           "$engine" --headless --path rebuild --script tests/locale_contract.gd | tee "$out/locale-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_construction_contract.gd | tee "$out/construction-checks.log"
           timeout 60s "$engine" --headless --path rebuild --script tests/frontier_home_space_contract.gd | tee "$out/home-space-checks.log"
+          VC_NEW_GROUND_PNG="$out/after/14-new-southern-build-844x390.png" timeout 90s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/frontier_open_ground_touch_contract.gd | tee "$out/open-ground-touch-checks.log"
+          echo '14 shows real paid completed barracks outside the old playable build zone in a scripted native session, not an iPhone capture.' >>"$out/PROVENANCE.txt"
           timeout 60s "$engine" --headless --path rebuild --script tests/frontier_map_layout_contract.gd | tee "$out/layout-topology-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_grounding_contract.gd | tee "$out/grounding-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_stronghold_contract.gd | tee "$out/stronghold-checks.log"
