@@ -79,6 +79,79 @@ func _masonry(st:SurfaceTool,p:Vector3,w:float,d:float,h:float,c:Color,yaw:=0.0,
 		_quad(st,lower[i],lower[j],upper[j],upper[i],n,c.darkened(0.06))
 		_tri(st,p+Vector3.UP*h,upper[i],upper[j],Vector3.UP,c.lightened(0.09))
 
+
+func _arc_point(theta:float,r:float,z:float)->Vector3:
+	return Vector3(cos(theta)*r,0.83+sin(theta)*r,z)
+
+func _arch(s:SurfaceTool,stone:Color):
+	# Real open relief, nine individually bevel-spaced voussoirs and a
+	# light keystone. The slot underneath is not a painted doorway.
+	var z_front:=-0.57
+	var z_back:=-0.84
+	for i in 9:
+		var a:=PI*float(i)/9.0+0.013
+		var b:=PI*float(i+1)/9.0-0.013
+		var top:=0.796 if i==4 else 0.774
+		var shade:=stone.lightened(0.21 if i==4 else 0.035*float((i*7)%3))
+		var f0:=_arc_point(a,0.551,z_front)
+		var f1:=_arc_point(b,0.551,z_front)
+		var f2:=_arc_point(b,top,z_front)
+		var f3:=_arc_point(a,top,z_front)
+		var drop:=Vector3(0,0,z_back-z_front)
+		_quad(s,f0,f1,f2,f3,Vector3.BACK,shade)
+		_quad(s,f0+drop,f3+drop,f2+drop,f1+drop,Vector3.FORWARD,shade.darkened(0.16))
+		var mid:=(a+b)*0.5
+		var nave:=Vector3(cos(mid),sin(mid),0)
+		_quad(s,f2,f2+drop,f3+drop,f3,nave,shade.lightened(0.09))
+		_quad(s,f0,f0+drop,f1+drop,f1,-nave,shade.darkened(0.24))
+		_quad(s,f1,f1+drop,f2+drop,f2,Vector3(-sin(b),cos(b),0),shade.darkened(0.20))
+		_quad(s,f0,f3,f3+drop,f0+drop,Vector3(sin(a),-cos(a),0),shade.darkened(0.14))
+
+func _ellipse(theta:float,rx:float,rz:float,y:float)->Vector3:
+	return Vector3(cos(theta)*rx,y,sin(theta)*rz)
+
+func _crown_court(s:SurfaceTool,dark:Color,ash:Color,pale:Color,wood:Color):
+	var slate:=Color("#625c4d")
+	var trim:=Color("#9b8868")
+	# Broad, dark paved oval reads as a plaza distinct from the light dirt
+	# roads. Radial slab seams are kept a few wide vanes, not tiny bricks.
+	for i in 12:
+		var t0:=TAU*float(i)/12.0
+		var t1:=TAU*float(i+1)/12.0
+		var a:=t0+0.019
+		var b:=t1-0.019
+		var p:=_ellipse(t0,1.21,1.46,0.025)
+		var q:=_ellipse(t1,1.21,1.46,0.025)
+		var r:=_ellipse(t1,1.19,1.42,0.115)
+		var u:=_ellipse(t0,1.19,1.42,0.115)
+		var angle:=(t0+t1)*0.5
+		_quad(s,p,q,r,u,Vector3(cos(angle),0,sin(angle)),dark)
+		_tri(s,Vector3(0,0.113,0),u,r,Vector3.UP,dark.lightened(0.08))
+		var f0:=_ellipse(a,1.15,1.38,0.13)
+		var f1:=_ellipse(b,1.15,1.38,0.13)
+		var f2:=_ellipse(b,1.02,1.23,0.13)
+		var f3:=_ellipse(a,1.02,1.23,0.13)
+		_quad(s,f0,f1,f2,f3,Vector3.UP,trim.darkened(0.047*float(i%3)))
+		_quad(s,f3,f2,_ellipse(b,0.44,0.56,0.135),_ellipse(a,0.44,0.56,0.135),Vector3.UP,slate.lightened(0.05*float(i%3)))
+		_tri(s,Vector3(0,0.136,0),_ellipse(a,0.44,0.56,0.135),_ellipse(b,0.44,0.56,0.135),Vector3.UP,
+			ash.darkened(0.12 if i%2==0 else 0.19))
+	# Broken shoulders retain the two wide ground-level approach gaps.
+	for v in [Vector3(-0.49,0,1.45),Vector3(0.48,0,1.49),Vector3(-0.51,0,-1.42),Vector3(0.49,0,-1.48)]:
+		_masonry(s,v,0.63,0.37,0.17,ash,0.21*v.x)
+		_masonry(s,v+Vector3(0,0.171,-0.013),0.47,0.28,0.18,ash.darkened(0.08),0.43*v.x)
+	# Paired battered piers set behind the neutral stage; hold no new collision.
+	for side:float in [-1.0,1.0]:
+		var plinth:=Vector3(side*0.635,0.12,-0.705)
+		_masonry(s,plinth,0.43,0.41,0.17,dark)
+		for row in 3:
+			var shift:=0.027*float(row%2)*side
+			_masonry(s,plinth+Vector3(shift,0.172+float(row)*0.179,0),0.345,0.34,0.171,ash.darkened(0.075*float(row%2)),0.025*side)
+		_masonry(s,plinth+Vector3(0,0.699,0),0.45,0.40,0.082,pale)
+	_arch(s,ash)
+	_masonry(s,Vector3(0,0.13,0.035),0.32,0.28,0.23,dark)
+	_masonry(s,Vector3(0,0.36,0.035),0.098,0.11,2.79,wood,0.0,0.017)
+	_masonry(s,Vector3(0,2.97,0.035),1.40,0.076,0.081,wood,0.0,0.012)
+
 func _stone(central:bool)->ArrayMesh:
 	if stone_meshes.has(central):return stone_meshes[central]
 	var s:=_surface()
@@ -87,29 +160,7 @@ func _stone(central:bool)->ArrayMesh:
 	var pale:=Color("#988876")
 	var wood:=Color("#5d4930")
 	if central:
-		# Low paved court with broken knee walls and gate openings, plus twin
-		# surviving piers. No large building or new collision at the capture site.
-		for z in range(-2,3):
-			for x in range(-2,3):
-				if x*x+z*z>8:continue
-				var ripple:=sin(float(x*17+z*13))*0.04
-				_masonry(s,Vector3(x*0.49,0.02,z*0.46),0.47,0.44,0.12+ripple,ash.lightened(ripple))
-		for i in 12:
-			if i in [0,1,5,6,7,11]:continue
-			var a:=i*TAU/12.0
-			var v:=Vector3(cos(a),0,sin(a))*1.65
-			_masonry(s,v,0.55,0.34,0.55 if i in [3,9] else 0.32,dark,a)
-			if i in [3,9]:_masonry(s,v+Vector3.UP*0.55,0.46,0.28,0.14,pale,a)
-		for side:float in [-1.0,1.0]:
-			var v:=Vector3(side*0.63,0.15,-0.57)
-			_masonry(s,v,0.48,0.45,0.16,dark)
-			for course in 4:
-				_masonry(s,v+Vector3.UP*(0.17+course*0.26),0.37,0.34,0.245,ash.lightened(float(course%2)*0.06),float(course%2)*0.065)
-			_masonry(s,v+Vector3.UP*1.21,0.47,0.45,0.15,pale)
-		_masonry(s,Vector3(0,1.5,-0.57),1.69,0.22,0.12,wood)
-		_masonry(s,Vector3(0,0.13,0.04),0.42,0.42,0.24,dark)
-		_masonry(s,Vector3(0,0.37,0.04),0.13,0.13,2.78,wood,0.0,0.022)
-		_masonry(s,Vector3(0.39,2.97,0.04),0.91,0.075,0.08,wood,0.0,0.014)
+		_crown_court(s,dark,ash,pale,wood)
 	else:
 		# Outlying sites have small standing boundary stones and a wooden
 		# fingerpost; silhouette is intentionally subordinate to the court.
@@ -124,12 +175,43 @@ func _stone(central:bool)->ArrayMesh:
 	stone_meshes[central]=s.commit()
 	return stone_meshes[central]
 
+
+func _cloth_point(t:float,y:float)->Vector3:
+	var fold:=cos(t*TAU*2.0)*0.070
+	var width:=lerpf(1.28,1.15,y)
+	return Vector3((t-0.5)*width,2.964-y*0.942,0.105+y*0.345+fold)
+
+func _crown_banner(s:SurfaceTool):
+	var heavy:=Color("#988370")
+	var seam:=Color("#d9cdb3")
+	var high:=Color("#eadfc7")
+	# Broad raised four-panel canvas, angled to remain legible in a view
+	# from overhead and carrying a true split tail rather than a square.
+	for i in 6:
+		var a:=float(i)/6.0
+		var b:=float(i+1)/6.0
+		var color:=heavy.lightened(0.12*float((i+2)%3))
+		if i in [2,3]:color=high
+		for row in 3:
+			var t0:=float(row)/3.0
+			var t1:=float(row+1)/3.0
+			var face:=color.lightened(0.066*float((row+i)%2))
+			_quad(s,_cloth_point(a,t0),_cloth_point(b,t0),_cloth_point(b,t1),_cloth_point(a,t1),Vector3.BACK,face)
+		if i in [0,1,4,5]:
+			var tip:=_cloth_point((a+b)*0.5,1.0)+Vector3(-0.071 if i<2 else 0.071,-0.189,0.042)
+			_tri(s,_cloth_point(a,1.0),_cloth_point(b,1.0),tip,Vector3.BACK,seam.darkened(0.09*float(i%2)))
+
 func _banner(central:bool)->ArrayMesh:
 	if banner_meshes.has(central):return banner_meshes[central]
 	var s:=_surface()
-	var top:=2.96 if central else 2.29
-	var w:=0.77 if central else 0.60
-	var h:=0.97 if central else 0.62
+	if central:
+		_crown_banner(s)
+		s.index()
+		banner_meshes[true]=s.commit()
+		return banner_meshes[true]
+	var top:=2.29
+	var w:=0.60
+	var h:=0.62
 	var x:=0.045
 	var z:=0.105
 	var shadow:=Color("#a19b89")

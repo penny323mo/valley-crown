@@ -111,6 +111,8 @@ jobs:
           timeout 45s "$engine" --headless --path rebuild --script tests/frontier_team_hud_contract.gd | tee "$out/team-hud-checks.log"
           timeout 45s "$engine" --headless --path rebuild --script tests/frontier_team_minimap_contract.gd | tee "$out/team-minimap-checks.log"
           timeout 45s "$engine" --headless --path rebuild --script tests/frontier_team_landmark_contract.gd | tee "$out/team-landmark-checks.log"
+          timeout 45s "$engine" --headless --path rebuild --script tests/frontier_team_landmark_art_contract.gd | tee "$out/team-landmark-art.log"
+          timeout 60s "$engine" --headless --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/frontier_team_open_ground_contract.gd | tee "$out/team-open-ground-checks.log"
           timeout 90s "$engine" --headless --path rebuild --script tests/frontier_team_construction_recovery_contract.gd | tee "$out/team-construction-recovery.log"
           timeout 60s "$engine" --headless --path rebuild --script tests/frontier_team_resume_view_contract.gd | tee "$out/team-resume-view-checks.log"
           mkdir -p "$out/team-maps"

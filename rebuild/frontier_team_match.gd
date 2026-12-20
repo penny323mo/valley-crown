@@ -245,7 +245,46 @@ func build(seat:int,worker:int,kind:String,pad:int)->bool:
 	if a.is_empty() or a.mode=="build" or not BUILD.has(kind):return false
 	var reserved:Array=map.seats[seat].yards
 	if pad<0 or pad>=reserved.size() or pad in players[seat].pledges:return false
-	var center:Vector2i=reserved[pad]
+	return _build_site(a,kind,reserved[pad],pad)
+
+func build_open(seat:int,worker:int,kind:String,center:Vector2i)->bool:
+	# Open-ground placements are separate from suggested AI yards. The slot
+	# placement API used by existing bots and older clients stays unchanged.
+	var a=_actor(seat,worker,true)
+	if a.is_empty() or a.mode=="build" or not BUILD.has(kind) or not _visible(seat,center):return false
+	for flag in outposts:
+		if map.distance(center-flag.pos)<=map.yard_radius+2:return false
+	for player in players:
+		if map.distance(center-player.entry)<=map.yard_radius+1:return false
+	return _build_site(a,kind,center,-1)
+
+func _open_routes_survive(origin:Vector2i)->bool:
+	# One flood over real occupied cells. Require all home entries, remaining
+	# live resource approaches and neutral objectives to stay connected.
+	var seen={origin:true}
+	var paths:Array[Vector2i]=[origin]
+	var next:=0
+	var dirs=Layout.HEX_DIRS if map.hex else Layout.SQUARE_DIRS
+	while next<paths.size():
+		var point:Vector2i=paths[next]
+		next+=1
+		for delta in dirs:
+			var cell:Vector2i=point+delta
+			if seen.has(cell) or not _free(cell):continue
+			seen[cell]=true
+			paths.append(cell)
+	for player in players:
+		if player.hp>0.0 and not seen.has(player.entry):return false
+	for flag in outposts:
+		if not seen.has(flag.pos):return false
+	for pile in stock:
+		if pile.owner<0 or pile.left<=0 or pile.source>=0 or not _live(pile.owner):continue
+		if not map.area(pile.pos,3).any(func(cell):return seen.has(cell)):return false
+	return true
+
+func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
+	var seat:int=a.seat
+	var worker:int=a.id
 	var blocked=map.area(center,map.yard_radius)
 	for p in blocked:
 		if not _free(p):return false
@@ -254,6 +293,9 @@ func build(seat:int,worker:int,kind:String,pad:int)->bool:
 	# Find work positions around the now-reserved footprint. Failure rolls
 	# back provisional blockers and never transfers any of the build cost.
 	for p in blocked:blockers[p]=true
+	if pad<0 and not _open_routes_survive(players[seat].entry):
+		for p in blocked:blockers.erase(p)
+		return false
 	var approaches=map.area(center,map.yard_radius+1)
 	var deliver:Dictionary={}
 	var start:Vector2i=a.pos
@@ -264,7 +306,7 @@ func build(seat:int,worker:int,kind:String,pad:int)->bool:
 	if path.is_empty() or (a.cargo>0 and deliver.is_empty()) or not _pay(seat,BUILD[kind].cost):
 		for p in blocked:blockers.erase(p)
 		return false
-	players[seat].pledges.append(pad)
+	if pad>=0:players[seat].pledges.append(pad)
 	var i=sites.size()
 	sites.append({"owner":seat,"kind":kind,"pos":center,"exit":path.goal,
 		"remaining":BUILD[kind].seconds,"builder":worker,"queue":[],"done":false})

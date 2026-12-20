@@ -477,8 +477,13 @@ func point(screen:Vector2):
 			else:
 				status="未能建造：選村民，確認有木材同空地。"
 			return
-		pending=""
-		status="已取消選址。"
+		if visible_now(cell):
+			for id in picked_units():
+				if sim.build_open(seat,id,pending,cell):
+					pending=""
+					status="村民交貨後會去建造，木材已扣除。" if sim.people[id].cargo>0 else "村民出發建造，木材已扣除。"
+					return
+		status="未能建造：揀可見空地，避開資源、地標同通道。"
 		return
 	if try_resume_at(cell):return
 	var closest=-1
