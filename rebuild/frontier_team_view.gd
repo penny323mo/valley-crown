@@ -50,6 +50,11 @@ var camera:Camera3D
 var yard_nodes:Array[MeshInstance3D]=[]
 var status_label:Label
 var hint_label:Label
+var end_card:Panel
+var end_title:Label
+var end_detail:Label
+var rematch_button:Button
+var end_announced:=false
 var world:Node3D
 var settlement=Settlement.new()
 var flora=Flora.new()
@@ -95,6 +100,7 @@ func open_map(count:int)->bool:
 	seat=0
 	bots=TeamAI.new(sim,seat,1) if enable_bots else null
 	clock_remainder=0.0
+	end_announced=false
 	status="點單位選取，再點地面移動；選村民可採集或建造。"
 	var environment=WorldEnvironment.new()
 	var env=Environment.new()
@@ -335,11 +341,66 @@ func make_ui():
 	selection_box.add_theme_stylebox_override("panel",casing)
 	root.add_child(selection_box)
 	selection_box.hide()
+	make_end_card(root)
+	announce_round("%d 人對局已開始" % sim.players.size(),"running")
+
+func make_end_card(parent:Control):
+	end_card=Panel.new()
+	end_card.name="MatchResult"
+	parent.add_child(end_card)
+	end_card.set_anchors_preset(Control.PRESET_CENTER)
+	end_card.offset_left=-240.0
+	end_card.offset_right=240.0
+	end_card.offset_top=-116.0
+	end_card.offset_bottom=116.0
+	end_card.add_theme_stylebox_override("panel",panel_skin(Color("#18272b"),Color("#d9b879")))
+	end_title=Label.new()
+	end_title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	end_title.position=Vector2(0,24)
+	end_title.size=Vector2(480,58)
+	locale.label(end_title)
+	end_title.add_theme_font_size_override("font_size",40)
+	end_title.add_theme_color_override("font_color",Color("#ecca8a"))
+	end_card.add_child(end_title)
+	end_detail=Label.new()
+	end_detail.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	end_detail.position=Vector2(0,89)
+	end_detail.size=Vector2(480,44)
+	locale.label(end_detail)
+	end_detail.add_theme_font_size_override("font_size",19)
+	end_detail.add_theme_color_override("font_color",Color("#e8dfc9"))
+	end_card.add_child(end_detail)
+	rematch_button=order_button("再戰","rematch")
+	rematch_button.name="Rematch"
+	end_card.add_child(rematch_button)
+	rematch_button.position=Vector2(130,155)
+	rematch_button.size=Vector2(220,60)
+	end_card.hide()
+
+func announce_round(message:String,phase:String):
+	if not OS.has_feature("web"):return
+	# The canvas cannot expose changing result text to a screen reader. Mirror
+	# only the public label; there is no engine command or state-control API.
+	var payload:=JSON.stringify([message,phase])
+	JavaScriptBridge.eval("""(function(d){ const id='valley-team-status'; let n=document.getElementById(id);
+	if(!n){n=document.createElement('div');n.id=id;n.setAttribute('role','status');n.setAttribute('aria-live','polite');
+	n.lang='zh-Hant';n.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';document.body.appendChild(n);}
+	n.dataset.phase=d[1];n.textContent=d[0]; })(%s);""" % payload,true)
+
+func refresh_result():
+	if sim.winner<0 or end_announced:return
+	end_announced=true
+	end_title.text="石衛勝出" if sim.winner==0 else "灰原勝出"
+	end_detail.text="守住過半旗點 120 秒" if sim.reason=="territory" else "攻陷敵方所有主城"
+	end_card.show()
+	announce_round("%s。%s" % [end_title.text,end_detail.text],"finished")
 
 func command(action:String):
 	match action:
 		"four","six":
 			open_map(4 if action=="four" else 6)
+		"rematch":
+			if sim.winner>=0:open_map(sim.players.size())
 		"home":
 			focus=where(sim.players[seat].entry)
 			pan(Vector3.ZERO)
@@ -695,3 +756,4 @@ func refresh(delta:float):
 	status_label.text="%d人  糧%d  木%d  鐵%d   旗 %d:%d%s" % [sim.players.size(),bank[0],bank[1],bank[2],scores[0],scores[1],end]
 	hint_label.text=status
 	update_map_marks()
+	refresh_result()
