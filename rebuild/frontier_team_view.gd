@@ -631,7 +631,9 @@ func refresh_sight():
 	for i in pixels.size():
 		if sight_now[i]>0:sight_then[i]=128
 		elif sight_then[i]>0:pixels[i]=128
-	sight_texture.update(Image.create_from_data(sim.map.width,sim.map.width,false,Image.FORMAT_R8,pixels))
+	var sight_image:=Image.create_from_data(sim.map.width,sim.map.width,false,Image.FORMAT_R8,pixels)
+	sight_texture.update(sight_image)
+	terrain_art.update_soft_sight(sight_image)
 	update_map_bitmap()
 
 func jump_map(ground:Vector2):

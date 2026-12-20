@@ -17,12 +17,14 @@ var lanes:Array[Vector2]=[]
 var extent:PackedFloat32Array=[]
 var facing:PackedVector2Array=[]
 var visibility:Texture2D
+var soft_visibility:ImageTexture
 var art_materials:Array[ShaderMaterial]=[]
 
 func build(map_layout,scale_unit:float,sight_cells:Texture2D=null)->Node3D:
 	layout=map_layout
 	cell_size=scale_unit
 	visibility=sight_cells
+	soft_visibility=ImageTexture.create_from_image(visibility.get_image()) if visibility!=null else null
 	art_materials.clear()
 	lanes.clear(); extent.clear(); facing.clear()
 	for seat in layout.seats:
@@ -140,6 +142,9 @@ func _vertex(st:SurfaceTool,angle_id:int,row:int):
 	st.set_uv(p)
 	st.add_vertex(Vector3(p.x,h,p.y))
 
+func update_soft_sight(image:Image):
+	if soft_visibility!=null:soft_visibility.update(image)
+
 func set_staff_overview(enabled:bool):
 	for surface in art_materials:surface.set_shader_parameter("staff_overview",enabled)
 
@@ -150,6 +155,7 @@ func _material(is_water:bool=false,decor:bool=false)->ShaderMaterial:
 	surface.set_shader_parameter("decor",decor)
 	surface.set_shader_parameter("fog_enabled",visibility!=null)
 	surface.set_shader_parameter("sight_cells",visibility)
+	surface.set_shader_parameter("sight_soft",soft_visibility)
 	surface.set_shader_parameter("cell_size",cell_size)
 	surface.set_shader_parameter("atlas_radius",float(layout.radius))
 	surface.set_shader_parameter("hex_layout",layout.hex)

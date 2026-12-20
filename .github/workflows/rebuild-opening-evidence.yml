@@ -110,6 +110,8 @@ jobs:
           timeout 60s "$engine" --headless --path rebuild --script tests/frontier_team_terrain_contract.gd | tee "$out/team-terrain-checks.log"
           timeout 45s "$engine" --headless --path rebuild --script tests/frontier_team_hud_contract.gd | tee "$out/team-hud-checks.log"
           timeout 45s "$engine" --headless --path rebuild --script tests/frontier_team_minimap_contract.gd | tee "$out/team-minimap-checks.log"
+          timeout 45s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/test_fog_edge_pixels.gd | tee "$out/team-fog-pixel-checks.log"
+          test "$(grep -c 'leaked=0' "$out/team-fog-pixel-checks.log")" -eq 4
           timeout 45s "$engine" --headless --path rebuild --script tests/frontier_team_landmark_contract.gd | tee "$out/team-landmark-checks.log"
           timeout 45s "$engine" --headless --path rebuild --script tests/frontier_team_landmark_art_contract.gd | tee "$out/team-landmark-art.log"
           timeout 60s "$engine" --headless --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/frontier_team_open_ground_contract.gd | tee "$out/team-open-ground-checks.log"

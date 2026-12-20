@@ -9,6 +9,7 @@ uniform bool hex_layout = false;
 uniform float cell_size = 0.85;
 uniform float atlas_radius = 64.0;
 uniform sampler2D sight_cells : filter_nearest, repeat_disable;
+uniform sampler2D sight_soft : filter_linear, repeat_disable;
 uniform vec3 water_light : source_color = vec3(0.22,0.34,0.37);
 uniform vec3 water_depth : source_color = vec3(0.105,0.17,0.21);
 varying vec3 terrain_position;
@@ -85,6 +86,21 @@ float sight_at(vec2 p) {
 	vec2 texel=(cell+atlas_radius+0.5)/(2.0*atlas_radius+1.0);
 	return texture(sight_cells,texel).r;
 }
+float inside_fog_fade(vec2 p,float legal_sight) {
+	if (!fog_enabled || staff_overview || decor) {
+		return 1.0;
+	}
+	vec2 f=p/cell_size;
+	if (hex_layout) {
+		float axial_y=f.y/0.8660254038;
+		f=vec2(f.x-axial_y*0.5,axial_y);
+	}
+	vec2 uv=(f+atlas_radius+0.5)/(2.0*atlas_radius+1.0);
+	float local=texture(sight_soft,uv).r;
+	// The nearest-cell mask has already accepted this pixel. Linear sight
+	// can darken it, but never decides which pixels can show terrain.
+	return smoothstep(0.47,0.82,local/max(legal_sight,0.25));
+}
 void vertex() {
 	terrain_position=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 }
@@ -123,7 +139,9 @@ void fragment() {
 		}
 		float known=step(0.75,sight);
 		vec3 remembered=mix(vec3(dot(tone,vec3(0.22,0.70,0.08))),tone,0.42)*0.52;
-		ALBEDO=mix(remembered,tone,known);
+		float fade=inside_fog_fade(p,sight);
+		ALBEDO=mix(remembered,tone,known)*fade;
+		EMISSION=output_color(vec3(0.065,0.088,0.084))*(1.0-fade);
 		ROUGHNESS=0.95;
 	}
 }
