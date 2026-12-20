@@ -149,21 +149,37 @@ async function freeGround(page,n) {
   assert(picked,'could not select a worker for unrestricted building');
   await click(page,center(picked.state.buttons['兵營']));
   await wait(page,()=>window.__teamWebQA.pending==='barracks');
-  const armed=await observe(page);
-  const target=armed.free_plot;
-  assert(target && target.clearance>target.yard_radius,'test cell is not outside every suggested yard');
-  assert(canvasWorkPoint(target.at,armed),'open ground test point is inside the HUD or offscreen: '+JSON.stringify(target));
-  assert.equal(armed.sites.length,0,'free placement must begin from a fresh bank and empty site list');
-  await page.screenshot({path:save('diagnostic-team-'+n+'-open-ground-before')});
-  await click(page,target.at);
-  try {
-    await wait(page,serial=>window.__teamWebQA.serial>serial&&window.__teamWebQA.sites.length>0,armed.serial,12000);
-  } catch(error) {
+  let armed,paid,target;
+  let rejected=0;
+  // A live villager periodically crosses this legal plot on the way to iron.
+  // Do not pre-clear the world or inject a build. If a crossing races the
+  // real touch, retry only after a confirmed rejection with no debit/site.
+  for(let i=0;i<4;i++){
+    await wait(page,()=>window.__teamWebQA.free_plot?.visible&&
+      window.__teamWebQA.free_plot.occupied===0,null,35000);
+    armed=await observe(page);
+    target=armed.free_plot;
+    assert(target && target.clearance>target.yard_radius,'test cell is not outside every suggested yard');
+    assert(canvasWorkPoint(target.at,armed),'open ground point is obscured: '+JSON.stringify(target));
+    assert.equal(armed.sites.length,0,'free placement must begin with an empty site list');
+    if(target.occupied!==0 || !target.visible)continue;
+    if(i===0)await page.screenshot({path:save('diagnostic-team-'+n+'-open-ground-before')});
+    await click(page,target.at);
+    await wait(page,serial=>window.__teamWebQA.serial>=serial+2&&
+      (window.__teamWebQA.sites.length>0||window.__teamWebQA.hint.startsWith('未能建造')),armed.serial,12000);
+    paid=await observe(page);
+    if(paid.sites.length>0)break;
+    assert.equal(paid.pending,'barracks','a rejected tap unexpectedly exited build mode');
+    assert.equal(armed.bank[1]+paid.deposited_wood-armed.deposited_wood-paid.bank[1],0,
+      'a rejected placement changed the bank beyond real wood deposits');
+    rejected++;
+    console.log(JSON.stringify({phase:'open-ground-no-debit',n,cell:target.cell,tick:paid.ticks,rejected}));
+  }
+  if(!paid || paid.sites.length===0) {
     console.error(JSON.stringify({phase:'open-ground-miss',n,target,after:await observe(page)}));
     await page.screenshot({path:save('diagnostic-team-'+n+'-open-ground-miss')}).catch(()=>{});
-    throw error;
+    throw Error('no paid open-ground foundation after four bounded real-touch attempts');
   }
-  const paid=await observe(page);
   assert.equal(paid.sites.length,1);
   assert.equal(paid.pending,'');
   const [site]=paid.sites;
@@ -176,7 +192,7 @@ async function freeGround(page,n) {
   const charged=armed.bank[1]+deposited-paid.bank[1];
   assert.equal(charged,70);
   await page.screenshot({path:save('diagnostic-team-'+n+'-open-ground-foundation')});
-  return {cell:site.cell,padIndex:site.pad_index,clearance:target.clearance,yardRadius:target.yard_radius,charged,foundation:true};
+  return {cell:site.cell,padIndex:site.pad_index,clearance:target.clearance,yardRadius:target.yard_radius,charged,rejected,foundation:true};
 }
 async function diagnostic(page) {
   await boot(page,'/diagnostic/');

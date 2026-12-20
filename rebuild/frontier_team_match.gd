@@ -66,8 +66,8 @@ func setup(count:int)->bool:
 		for j in 5:
 			var id=_spawn(i,"worker",template.entry)
 			player.worker_ids.append(id)
-			# Slots begin harvesting familiar resources, equally for all seats.
-			gather(i,id,player.stocks[[0,0,1,1,2][j]])
+			# Split opening cutters across both forests so one exhausted pile does not strand both.
+			gather(i,id,player.stocks[[0,0,1,4,2][j]])
 		for unit in ["spear","bow"]:
 			player.troop_ids.append(_spawn(i,unit,template.entry))
 	for p in map.neutral:

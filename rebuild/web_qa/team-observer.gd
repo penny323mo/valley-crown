@@ -51,8 +51,12 @@ func snapshot():
 		var clearance:=999
 		for pad in view.sim.map.seats[0].yards:
 			clearance=mini(clearance,view.sim.map.distance(pad-cell))
+		var footprint:Array=view.sim.map.area(cell,view.sim.map.yard_radius)
+		var occupied:int=0
+		for actor in view.sim.people.values():
+			if actor.hp>0 and actor.pos in footprint:occupied+=1
 		free_plot={"cell":[cell.x,cell.y],"at":xy(screen*view.camera.unproject_position(view.where(cell))),
-			"clearance":clearance,"yard_radius":view.sim.map.yard_radius}
+			"clearance":clearance,"yard_radius":view.sim.map.yard_radius,"visible":view.visible_now(cell),"occupied":occupied}
 	for site in view.sim.sites:
 		if site.owner!=0:continue
 		var builder:Dictionary=view.sim.people.get(site.builder,{})
