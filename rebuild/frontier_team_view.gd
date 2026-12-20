@@ -565,6 +565,11 @@ func point(screen:Vector2):
 			if try_build_selected(pending,i):
 				pending=""
 				status="村民交貨後會去建造，木材已扣除。" if sim.people[sim.sites[-1].builder].cargo>0 else "村民出發建造，木材已扣除。"
+			elif suggested_pad_blocked_by_selected_builder(pending,i):
+				# Exit placement mode so the next tap can be a normal move.
+				# Keep the worker selected; the player explicitly retries the build.
+				pending=""
+				status="村民企咗喺地基內。點外圍空地移開，再揀建築。"
 			else:
 				status="未能建造：選村民，確認有木材同空地。"
 			return
@@ -622,6 +627,31 @@ func point(screen:Vector2):
 			return
 	if group_move(cell):
 		status="已落移動指令。"
+
+func suggested_pad_blocked_by_selected_builder(kind:String,pad:int)->bool:
+	# Diagnostic only for a single selected builder standing in a suggested
+	# footprint. Require every examined cell to be known now; the hint
+	# must not distinguish a hidden-occupant denial from ordinary denial.
+	var picked:=picked_units()
+	if picked.size()!=1 or not MatchModel.BUILD.has(kind):return false
+	var worker:int=picked[0]
+	var actor:Dictionary=sim._actor(seat,worker,true)
+	if actor.is_empty() or actor.mode!="idle" or actor.cargo!=0:return false
+	var yards:Array=sim.map.seats[seat].yards
+	if pad<0 or pad>=yards.size() or pad in sim.players[seat].pledges:return false
+	var price:Array=MatchModel.BUILD[kind].cost
+	var bank:Array=sim.bank(seat)
+	if range(price.size()).any(func(i):return bank[i]<price[i]):return false
+	var center:Vector2i=yards[pad]
+	var footprint:Array=sim.map.area(center,sim.map.yard_radius)
+	if not actor.pos in footprint:return false
+	if not footprint.all(func(p):return sim._free(p) and visible_now(p)):return false
+	for person in sim.people.values():
+		if person.id!=worker and person.hp>0.0 and person.pos in footprint:return false
+	var rim:Array=sim.map.area(center,sim.map.yard_radius+1).filter(func(p):
+		return sim.map.distance(p-center)==sim.map.yard_radius+1 and visible_now(p) and sim._free(p))
+	var route:Dictionary=sim._search(actor.pos,rim)
+	return not route.is_empty() and route.cells.all(func(p):return visible_now(p))
 
 func try_build_selected(kind:String,pad:int)->bool:
 	for id in picked_units():

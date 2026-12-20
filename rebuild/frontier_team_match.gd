@@ -29,6 +29,8 @@ var stock:Array=[]
 var outposts:Array=[]
 var sites:Array=[]
 var blockers:Dictionary={}
+var deployment_reachable:Dictionary={}
+var deployment_dirty:=true
 var next_id=1
 var ticks=0
 var time=0.0
@@ -48,6 +50,8 @@ func setup(count:int)->bool:
 	outposts.clear()
 	sites.clear()
 	blockers.clear()
+	deployment_reachable.clear()
+	deployment_dirty=true
 	next_id=1
 	ticks=0
 	time=0.0
@@ -307,6 +311,7 @@ func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
 		for p in blocked:blockers.erase(p)
 		return false
 	if pad>=0:players[seat].pledges.append(pad)
+	deployment_dirty=true
 	var i=sites.size()
 	sites.append({"owner":seat,"kind":kind,"pos":center,"exit":path.goal,
 		"remaining":BUILD[kind].seconds,"builder":worker,"queue":[],"done":false})
@@ -369,13 +374,67 @@ func train(seat:int,facility:int,kind:String)->bool:
 	s.queue.append({"kind":kind,"left":UNIT[kind].time})
 	return true
 
+func _deployment_routes()->Dictionary:
+	if not deployment_dirty:return deployment_reachable
+	deployment_dirty=false
+	deployment_reachable.clear()
+	# Crown Court is a permanent strategic anchor, independent of the
+	# owner's home entry and present on both team map profiles.
+	var crown:=Vector2i.ZERO
+	if not _free(crown):return deployment_reachable
+	var queue:Array[Vector2i]=[crown]
+	deployment_reachable[crown]=true
+	var i:=0
+	var dirs=Layout.HEX_DIRS if map.hex else Layout.SQUARE_DIRS
+	while i<queue.size():
+		var here:Vector2i=queue[i]
+		i+=1
+		for delta in dirs:
+			var next:Vector2i=here+delta
+			if deployment_reachable.has(next) or not _free(next):continue
+			deployment_reachable[next]=true
+			queue.append(next)
+	return deployment_reachable
+
+func facility_deployment(s:Dictionary)->Dictionary:
+	# Construction contact remains the worker's actual endpoint. Deployment
+	# uses the current clear exterior, not that worker's approach tie-break.
+	var seat:int=s.owner
+	var center:Vector2i=s.pos
+	var dirs=Layout.HEX_DIRS if map.hex else Layout.SQUARE_DIRS
+	var choices:Array=[]
+	var reachable:=_deployment_routes()
+	for c in map.area(center,map.yard_radius+1):
+		if map.distance(c-center)!=map.yard_radius+1 or not reachable.has(c):continue
+		var clear:int=dirs.filter(func(d):return _free(c+d)).size()
+		var future_yard:=false
+		for i in map.seats[seat].yards.size():
+			if i in players[seat].pledges:continue
+			if map.distance(c-map.seats[seat].yards[i])<=map.yard_radius:
+				future_yard=true
+				break
+		var canonical:Vector2i=map.rotate(c-center,(players.size()-seat)%players.size())
+		choices.append({"cell":c,"clear":mini(clear,4 if map.hex else 3),"conflict":future_yard,
+			"recall_steps":map.distance(c-players[seat].entry),"key":canonical})
+	choices.sort_custom(func(a:Dictionary,b:Dictionary):
+		if a.clear!=b.clear:return a.clear>b.clear
+		if a.conflict!=b.conflict:return not a.conflict
+		if a.recall_steps!=b.recall_steps:return a.recall_steps<b.recall_steps
+		return a.key.y<b.key.y or (a.key.y==b.key.y and a.key.x<b.key.x))
+	return {} if choices.is_empty() else {"cell":choices[0].cell}
+
 func _train_tick():
 	for s in sites:
 		if not s.done or not _live(s.owner) or s.queue.is_empty():continue
 		var item:Dictionary=s.queue[0]
-		item.left-=DT
-		if item.left<=0.00001:
-			players[s.owner].troop_ids.append(_spawn(s.owner,item.kind,s.exit))
+		item.left=maxf(0.0,item.left-DT)
+		if item.left<=0.00001 and ticks>=int(item.get("retry_at",0)):
+			item.left=0.0
+			var deployment:=facility_deployment(s)
+			if deployment.is_empty():
+				item.retry_at=ticks+10
+				continue
+			players[s.owner].troop_ids.append(_spawn(s.owner,item.kind,deployment.cell))
 			s.queue.pop_front()
 
 func _visible(seat:int,p:Vector2i)->bool:

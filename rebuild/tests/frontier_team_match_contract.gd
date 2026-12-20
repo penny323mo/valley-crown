@@ -54,7 +54,7 @@ func economy_and_construction(n:int):
 	check(first.troop_ids.size()==count_before,"recruit does not appear instantaneously")
 	game.advance_ticks(5)
 	var reinforcement:Dictionary=game.people[first.troop_ids[-1]]
-	check(first.troop_ids.size()==count_before+1 and reinforcement.pos==game.sites[0].exit and reinforcement.kind=="spear",
+	check(first.troop_ids.size()==count_before+1 and reinforcement.pos==game.facility_deployment(game.sites[0]).cell and reinforcement.kind=="spear",
 		"new local reinforcement uses the facility's completed access exit")
 
 func carrying_builder(n:int):
