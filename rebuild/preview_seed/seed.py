@@ -10,14 +10,22 @@ import urllib.parse
 import urllib.request
 
 from curate_seed import curate
+from curate_team_seed import curate as curate_team
 from preview import COMMIT, LIMIT_ZIP, SHA, json_unique, require, sha, validate_pin
 
 REPO = "penny323mo/valley-crown"
 REPO_ID = 1448921570
 WORKFLOW_ID = 460269783  # Export and replay Frontier Web
-PIN = "rebuild/preview_seed/approved.json"
+ORDINARY_PIN = "rebuild/preview_seed/approved.json"
+TEAM_PIN = "rebuild/preview_seed/approved-team.json"
+PIN = os.environ.get("SEED_PIN", ORDINARY_PIN)
+require(PIN in (ORDINARY_PIN, TEAM_PIN), "Unknown seed pin path")
+IS_TEAM = PIN == TEAM_PIN
+if IS_TEAM:
+    WORKFLOW_ID = 460974780
 API = "https://api.github.com"
-ARTIFACT_NAMES = {"frontier-web-replay-opening", "frontier-web-replay-match"}
+ARTIFACT_NAMES = ({"frontier-team-clean-candidate-not-for-publishing"} if IS_TEAM else
+                  {"frontier-web-replay-opening", "frontier-web-replay-match"})
 FIELDS = {"source_commit", "workflow_run_id", "run_attempt", "source_artifact_id",
           "source_artifact_name", "source_artifact_sha256"}
 
@@ -218,7 +226,7 @@ def prepare(approved, directory):
     verify_source(approved, run, art, api_json(""))
     raw = download_api(f"/actions/artifacts/{approved['source_artifact_id']}/zip", "source artifact")
     c = approved["source_commit"]
-    data,p = curate(raw, c, approved["workflow_run_id"],
+    data,p = (curate_team if IS_TEAM else curate)(raw, c, approved["workflow_run_id"],
                     approved["source_artifact_id"], approved["source_artifact_sha256"])
     _,filename,_ = labels(c)
     directory.mkdir(exist_ok=False)
@@ -240,6 +248,7 @@ def publish(approved, directory):
     require(sha(pin_bytes) == os.environ["VERIFIED_PIN_SHA256"], "Transmitted config checksum differs")
     p = json_unique(pin_bytes)
     validate_pin(p)
+    require((p.get("kind") == "team") if IS_TEAM else "kind" not in p, "Unexpected preview kind")
     for key in ("source_commit","workflow_run_id","source_artifact_id","source_artifact_sha256"):
         require(p[key] == approved[key], "Curated config binding changed")
     data = load_bytes(directory/filename, LIMIT_ZIP)

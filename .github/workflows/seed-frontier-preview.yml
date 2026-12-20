@@ -4,7 +4,7 @@ name: Seed a reviewed Frontier preview archive
 on:
   push:
     branches: [main]
-    paths: [rebuild/preview_seed/approved.json]
+    paths: [rebuild/preview_seed/approved.json, rebuild/preview_seed/approved-team.json]
 
 permissions: {}
 concurrency:
@@ -20,6 +20,7 @@ jobs:
       contents: read
       actions: read
     outputs:
+      seed_pin: ${{ steps.verify.outputs.seed_pin }}
       archive_sha256: ${{ steps.verify.outputs.archive_sha256 }}
       pin_sha256: ${{ steps.verify.outputs.pin_sha256 }}
     steps:
@@ -27,11 +28,23 @@ jobs:
         with:
           sparse-checkout: rebuild/preview_seed
           persist-credentials: false
+      - name: Choose the only changed reviewed pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          case "$changes" in
+            rebuild/preview_seed/approved.json|rebuild/preview_seed/approved-team.json) ;;
+            *) echo "Exactly one approved pin must be the only changed file"; exit 1 ;;
+          esac
+          printf 'SEED_PIN=%s\n' "$changes" >> "$GITHUB_ENV"
       - name: Verify source run, attest exact raw bundle, and curate
         id: verify
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 rebuild/preview_seed/seed.py prepare "${RUNNER_TEMP}/frontier-seed"
+        run: |
+          python3 rebuild/preview_seed/seed.py prepare "${RUNNER_TEMP}/frontier-seed"
+          printf 'seed_pin=%s\n' "$SEED_PIN" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: reviewed-frontier-seed-${{ github.run_attempt }}
@@ -60,4 +73,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERIFIED_ARCHIVE_SHA256: ${{ needs.verify.outputs.archive_sha256 }}
           VERIFIED_PIN_SHA256: ${{ needs.verify.outputs.pin_sha256 }}
+          SEED_PIN: ${{ needs.verify.outputs.seed_pin }}
         run: python3 rebuild/preview_seed/seed.py publish "${RUNNER_TEMP}/frontier-seed"

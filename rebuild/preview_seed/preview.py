@@ -30,6 +30,8 @@ ENGINE_NOTICE = {
 FILES = RUNTIME | NOTICES
 CRITICAL = {"index.html", "index.js", "index.pck", "index.wasm"}
 RECEIPT = "production-smoke-receipt.json"
+TEAM_RECEIPT = "team-web-receipt.json"
+from team_preview_receipt import verify_team_receipt
 FIELDS = {"source_commit", "workflow_run_id", "source_artifact_id", "source_artifact_sha256",
           "archive_url", "archive_sha256", "smoke_sha256", "files_sha256"}
 
@@ -53,7 +55,7 @@ def release_url(commit):
     return RELEASE_PREFIX + f"frontier-preview-{commit}/frontier-preview-{commit}.zip"
 
 def validate_pin(p):
-    require(type(p) is dict and set(p) == FIELDS, "Unexpected preview pin fields")
+    require(type(p) is dict and (set(p) == FIELDS or (set(p) == FIELDS | {"kind"} and p.get("kind") == "team")), "Unexpected preview pin fields")
     c = p["source_commit"]
     require(type(c) is str and COMMIT.fullmatch(c), "Expected full immutable source commit")
     require(p["archive_url"] == release_url(c), "Unexpected preview archive host/path")
@@ -69,6 +71,8 @@ def validate_pin(p):
 def verify_smoke(raw, pins):
     require(len(raw) <= 64_000 and sha(raw) == pins["smoke_sha256"], "Raw smoke receipt hash mismatch")
     r = json_unique(raw)
+    if pins.get("kind") == "team":
+        return verify_team_receipt(r, pins)
     require(type(r) is dict and set(r) == {"phase", "viewport", "observer", "legacySaveCanary",
               "servedSha256", "regionsChanged", "sourceCommit", "productionFiles"},
             "Unexpected smoke receipt fields")
@@ -94,5 +98,5 @@ def verify_index(html):
     require(len(hits) == 1, "Unknown preview launcher")
     cfg = json_unique(hits[0])
     require(cfg.get("executable") == "index" and cfg.get("persistentPaths") == []
-            and not cfg.get("serviceWorker") and b"__frontierQA" not in html,
+            and not cfg.get("serviceWorker") and b"__frontierQA" not in html and b"__teamWebQA" not in html,
             "Launcher is not the isolated, no-persistence release")
