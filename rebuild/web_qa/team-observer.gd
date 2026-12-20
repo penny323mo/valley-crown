@@ -49,7 +49,12 @@ func snapshot():
 			"at":xy(screen*view.camera.unproject_position(view.where(site.pos))),"remaining":site.remaining,"path_left":maxi(0,builder.get("path",[]).size()-int(builder.get("cursor",0))),
 			"builder_mode":builder.get("mode","missing"),"builder_health":builder.get("hp",0.0)})
 	var status_rect:Rect2=screen*view.status_label.get_global_rect()
-	var state={"serial":serial,"blocked_rects":blockers,"status_origin":xy(status_rect.position),"players":view.sim.players.size(),"ticks":view.sim.ticks,"focus":[view.focus.x,view.focus.z],"zoom":view.camera.size,
+	var tactical:Dictionary={}
+	if is_instance_valid(view.map_panel) and view.map_panel.visible:
+		var goal:=Vector2(-16,8)
+		var panel:Control=view.map_panel
+		tactical={"goal":xy(goal),"at":xy(screen*(panel.get_global_transform()*view.map_panel.screen_at(goal)))}
+	var state={"tactical":tactical,"serial":serial,"blocked_rects":blockers,"status_origin":xy(status_rect.position),"players":view.sim.players.size(),"ticks":view.sim.ticks,"focus":[view.focus.x,view.focus.z],"zoom":view.camera.size,
 		"hint":view.status,"active":[active.position.x,active.position.y,active.size.x,active.size.y],"buttons":buttons,"workers":worker_candidates,
 		"pads":pads,"selected":view.selected,"pending":view.pending,"bank":view.sim.bank(0),"deposited_wood":view.sim.players[0].deposited[1],"sites":sites,"winner":view.sim.winner}
 	JavaScriptBridge.eval("window.__teamWebQA="+JSON.stringify(state),true)

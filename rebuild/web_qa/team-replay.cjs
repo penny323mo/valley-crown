@@ -149,6 +149,16 @@ async function diagnostic(page) {
     controls[n]=chosen;
     if(n===4)controls.statusOrigin=state.status_origin;
     await page.screenshot({path:save('diagnostic-team-'+n+'-opening')});
+    assert(state.tactical && canvasWorkPoint(state.tactical.at,
+      {...state,blocked_rects:state.blocked_rects.slice(0,2)}),'minimap destination is not tappable');
+    await click(page,state.tactical.at);
+    await wait(page,goal=>window.__teamWebQA.focus.every((p,i)=>Math.abs(p-goal[i])<1.8),state.tactical.goal,12000);
+    const mini=await observe(page);
+    assert.equal(mini.selected,state.selected,'minimap unexpectedly emitted selection');
+    assert.equal(mini.zoom,state.zoom,'minimap unexpectedly changed zoom');
+    await page.screenshot({path:save('diagnostic-team-'+n+'-after-minimap')});
+    await click(page,center(mini.buttons['回主城']));
+    await wait(page,goal=>window.__teamWebQA.focus.every((p,i)=>Math.abs(p-goal[i])<0.05),state.focus,12000);
     const cdp=await page.context().newCDPSession(page);
     const drag=(name,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type:name,touchPoints});
     try {
@@ -176,7 +186,9 @@ async function diagnostic(page) {
     await click(page,center(ready.buttons['兵營']));
     await wait(page,()=>window.__teamWebQA.pending==='barracks');
     const armed=await observe(page);
-    const padIndex=armed.pads.findIndex(p=>canvasWorkPoint(p,armed));
+    // The opening completion check uses a rear plot, away from the exposed
+    // center approach. AI remains live; front-pad fighting is a separate test.
+    const padIndex=[2,5].find(i=>canvasWorkPoint(armed.pads[i],armed))??-1;
     assert(padIndex>=0,'no onscreen build plot');
     const before=armed.sites.length;
     assert.equal(before,0,'fresh player already owns a construction site');
@@ -203,7 +215,7 @@ async function diagnostic(page) {
     assert.equal(charged,70,'starting wood + actual worker deposits − ending wood must equal the barracks cost');
     const completion=await completePaidSite(page,n,paid,padIndex,selected);
     await page.screenshot({path:save('diagnostic-team-'+n+'-barracks-complete')});
-    proof.diagnostic.push({players:n,teamButton:chosen,selectedWorker:selected,pan:[state.focus,panned.focus],zoom:[state.zoom,panned.zoom],wood:[armed.bank[1],paid.bank[1]],deposited,charged,padIndex,completion,paidBarracksCompleted:true});
+    proof.diagnostic.push({players:n,teamButton:chosen,minimapPan:[state.focus,mini.focus],selectedWorker:selected,pan:[state.focus,panned.focus],zoom:[state.zoom,panned.zoom],wood:[armed.bank[1],paid.bank[1]],deposited,charged,padIndex,completion,paidBarracksCompleted:true});
   }
   return controls;
 }
