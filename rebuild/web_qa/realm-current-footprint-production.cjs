@@ -30,9 +30,12 @@ async function main(){
  const loc=guide.coords;
  assert.deepEqual(Object.keys(loc).sort(),['begin','buildAgain','buildInitial','first','near','wide']);
  for(const p of Object.values(loc))assert(p.length===2&&p.every(Number.isFinite)&&p[0]>8&&p[0]<836&&p[1]>8&&p[1]<382);
- const world=p=>[p[0]-30,p[1]-39,p[0]+30,p[1]+10].map(Math.round);
+ // On the 844×390 opening the score/status HUD ends at y=81.
+ // The two legitimate taps land immediately below it at y≈85. Judge
+ // only the exposed wall/roof band, never the HUD covering the roof.
+ const world=p=>[p[0]-30,Math.max(82,p[1]-39),p[0]+30,p[1]+17].map(Math.round);
  const firstBox=world(loc.first), wideBox=world(loc.wide), toast=[103,354,253,375], armed=[16,324,91,375];
- for(const box of [firstBox,wideBox])assert(box[0]>4&&box[1]>80&&box[2]<840&&box[3]<319,'Plot evidence crop overlaps HUD');
+ for(const box of [firstBox,wideBox])assert(box[0]>4&&box[1]>=82&&box[2]<678&&box[3]<319&&box[3]-box[1]>=12,'Plot evidence crop overlaps HUD or has no usable world band');
  const firstRef=refs('02-overlap-230-rejected'), wideRef=refs('04-clear-285-complete'), unbuiltRef=refs('01-first-armed');
  const firstSeparation=difference(firstRef,unbuiltRef,firstBox), wideSeparation=difference(wideRef,firstRef,wideBox);
  assert(firstSeparation>.10&&wideSeparation>.10,'Diagnostic frame has no distinct formation in plot crop');
