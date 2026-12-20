@@ -1,9 +1,9 @@
 extends RefCounted
 ## Original fieldstone watch compound. Decorative geometry only.
-const STONE=[Color("#7f7566"),Color("#8e8474"),Color("#746c60"),Color("#a09885")]
+const STONE=[Color("#6b6458"),Color("#777066"),Color("#645f54"),Color("#817767")]
 const MORTAR=Color("#625d52")
 const OAK=Color("#503d30")
-const SLATE=[Color("#4b5354"),Color("#575b5b"),Color("#646769")]
+const SLATE=[Color("#344044"),Color("#39454b"),Color("#414b4d")]
 var st:SurfaceTool
 
 func start():
@@ -24,11 +24,67 @@ func block(p:Vector3,sz:Vector3,tint:Color):
 		var c:=p+n*h;var u:=a*h;var v:=b*h
 		quad(c-u-v,c-u+v,c+u+v,c+u-v,tint.darkened(0.10 if n.y<0.75 else 0.0))
 
-func ring(center:Vector3,bottom:float,top:float,lo:float,hi:float,tones:Array,row:int):
+func tower_course(center:Vector3,bottom:float,top:float,lo:float,hi:float,row:int):
+	# Stone widths vary by course while their angular support stays closed.
+	# A broad damp streak plus subdued joint-to-joint variation avoids a
+	# checkerboard when many blocks are close to one pixel.
 	for i in 12:
 		var a:=TAU*(float(i)+0.15)/12.0;var b:=TAU*(float(i)+1.15)/12.0
 		var u:=Vector3(cos(a),0,sin(a));var v:=Vector3(cos(b),0,sin(b))
-		quad(center+u*lo+Vector3.UP*bottom,center+v*lo+Vector3.UP*bottom,center+v*hi+Vector3.UP*top,center+u*hi+Vector3.UP*top,tones[posmod(i*3+row,tones.size())])
+		var x:=sin(float(i)*1.2+float(row)*0.83)
+		var mid:=TAU*(float(i)+0.70+0.14*x)/12.0
+		# Linear chords keep all vertical tiers attached to each other.
+		var mix_at:=clampf((mid-a)/(b-a),0.24,0.76)
+		var joint:=u.lerp(v,mix_at)
+		var streak:=0.5+0.5*sin(a*1.3+row*0.29)
+		var tint:=STONE[0].lerp(STONE[2],0.21+0.56*streak)
+		var fleck:=0.5+0.5*sin(float(i)*23.11-row*8.67)
+		var color:=tint.lightened(fleck*0.12)
+		quad(center+u*lo+Vector3.UP*bottom,center+joint*lo+Vector3.UP*bottom,center+joint*hi+Vector3.UP*top,center+u*hi+Vector3.UP*top,color)
+		quad(center+joint*lo+Vector3.UP*bottom,center+v*lo+Vector3.UP*bottom,center+v*hi+Vector3.UP*top,center+joint*hi+Vector3.UP*top,tint.lightened((1.0-fleck)*0.07))
+
+func slate_roof(center:Vector3):
+	# A narrow steep roof in eight facets. Courses are separate layered
+	# profiles, not alternating bright flat strips on a broad shallow cap.
+	const EAVE=1.642
+	const PEAK=2.231
+	var levels:=7
+	for side in 8:
+		var a:=TAU*(float(side)+0.18)/8.0
+		var b:=TAU*(float(side)+1.18)/8.0
+		var u:=Vector3(cos(a),0,sin(a));var v:=Vector3(cos(b),0,sin(b))
+		var face_tint:Color=SLATE[0].lerp(SLATE[2],0.13+0.61*(0.5+0.5*sin(a+2.2)))
+		for row in levels:
+			var a0:=float(row)/levels
+			var a1:=float(row+1)/levels
+			var low_y:=lerpf(EAVE,PEAK,a0)
+			var high_y:=lerpf(EAVE,PEAK,a1)
+			var outer:=lerpf(0.481,0.018,a0)
+			var inner:=lerpf(0.481,0.018,a1)
+			# Three offset pieces per cheek. The small overlaps make a readable
+			# stepped eave without giving the cone a mushroom profile.
+			var edges: Array[float]=[0.0,0.31+0.064*sin(float(row)*2.7+side),0.64+0.052*sin(float(row)*3.9),1.0]
+			for i in 3:
+				var va:=u.lerp(v,float(edges[i]));var vb:=u.lerp(v,float(edges[i+1]))
+				var wear:=0.5+0.5*sin(float(side)*8.1+float(row)*17.7+float(i)*13.3)
+				var tint:=face_tint.lightened(0.018+0.12*wear)
+				var down_a:=center+va*outer+Vector3.UP*low_y
+				var down_b:=center+vb*outer+Vector3.UP*low_y
+				quad(down_a,down_b,center+vb*inner+Vector3.UP*high_y,center+va*inner+Vector3.UP*high_y,tint)
+				quad(down_b,down_a,down_a-Vector3.UP*0.016,down_b-Vector3.UP*0.016,tint.darkened(0.31))
+
+func pennant(center:Vector3,banner:Color):
+	block(center+Vector3(0,2.300,0),Vector3(0.033,0.294,0.033),OAK)
+	var p:=center+Vector3(0.006,2.429,0.028)
+	var q:=p+Vector3(0.205,-0.017,0.020)
+	var r:=p+Vector3(0.442,-0.072,0.069)
+	var t:=p+Vector3(0.254,-0.136,0.055)
+	var low:=p+Vector3(0.0,-0.207,0.019)
+	var strong:=banner.lightened(0.22)
+	triangle(p,q,low,strong)
+	triangle(q,t,low,strong.darkened(0.17))
+	triangle(q,r,t,strong.lightened(0.06))
+	quad(p,p+Vector3(0.031,-0.004,0.003),low+Vector3(0.031,0.008,0.006),low,Color("#ad9770"))
 
 func strip(lo:float,hi:float,z:float,row_count:int,rng:RandomNumberGenerator):
 	for row in row_count:
@@ -70,16 +126,13 @@ func attach(holder:Node3D,banner:Color):
 	var rng:=RandomNumberGenerator.new();rng.seed=16374
 	var p:=Vector3(-0.80,0,-0.49)
 	start()
-	ring(p,0.0,0.16,0.56,0.51,STONE,0)
+	tower_course(p,0.0,0.16,0.56,0.51,0)
 	for row in 14:
-		var a:=0.16+float(row)*0.105;var r:=0.512-float(row)*0.005
-		ring(p,a,a+0.105,r,r-0.005,STONE,row+1)
-	ring(p,1.63,1.72,0.447,0.516,STONE,2)
-	ring(p,1.72,1.78,0.516,0.558,[OAK],0)
-	ring(p,1.78,1.96,0.558,0.363,SLATE,0)
-	ring(p,1.96,2.17,0.363,0.152,SLATE,1)
-	ring(p,2.17,2.30,0.152,0.027,SLATE,2)
-	block(Vector3(-0.80,2.325,-0.49),Vector3(0.045,0.058,0.045),OAK)
+		var a:=0.16+float(row)*0.102;var r:=0.510-float(row)*0.005
+		tower_course(p,a,a+0.102,r,r-0.005,row+1)
+	tower_course(p,1.588,1.657,0.440,0.470,15)
+	slate_roof(p)
+	pennant(p,banner)
 	block(Vector3(-0.80,1.276,-0.018),Vector3(0.076,0.28,0.027),OAK.darkened(0.32))
 	block(Vector3(-0.80,1.125,0.0),Vector3(0.171,0.042,0.051),STONE[3])
 	# Roofed lookout, gate court and a low return remain joined.
@@ -109,3 +162,4 @@ func attach(holder:Node3D,banner:Color):
 			x=end
 	block(Vector3(-0.025,0.414,-1.001),Vector3(1.875,0.059,0.244),STONE[3])
 	finish(holder,"RearBoundaryWall")
+
