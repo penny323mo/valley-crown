@@ -38,6 +38,11 @@ def verify_current_realm(raw, head, digest):
                 "Realm observer-free served build does not match footprint and terminal")
         require(clean["realObservedActions"] == ACTION and ledger["debits"] == [70,0,70] and ledger["ownedBarracks"] == 2,
                 "Realm did not demonstrate the real placement/refusal/build sequence")
+        funded=clean.get("readiness", {})
+        delta=funded.get("matchedCleanGlyphDelta")
+        require(type(funded.get("diagnosticMinimumWood")) is int and funded["diagnosticMinimumWood"]>=70
+                and type(delta) in (int,float) and 0<=delta<.09,
+                "Realm did not verify naturally funded visible wood before the second build")
         result=terminal["canvas"]["result"]
         reset=terminal["canvas"]["rematch"]
         require(terminal["terminal"].startswith("natural canvas result;")

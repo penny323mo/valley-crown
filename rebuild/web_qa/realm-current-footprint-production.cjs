@@ -20,6 +20,18 @@ assert a.size==b.size==(844,390)
 r,s=a.crop(box),b.crop(box)
 print(json.dumps(sum(max(abs(x-y) for x,y in zip(p,q))>22 for p,q in zip(r.getdata(),s.getdata()))/(r.width*r.height)))
 `;
+const readyMask=`from PIL import Image
+import json,sys
+a,b=[Image.open(p).convert("RGB") for p in sys.argv[1:3]]
+assert a.size==b.size==(844,390)
+def delta(dx):
+ # Mostly color-insensitive stable ink mask; include 木材 plus its digits.
+ points=[(sum(a.getpixel((x,y)))>220,sum(b.getpixel((x+dx,y)))>220) for y in range(24,36) for x in range(260,307)]
+ union=sum(p or q for p,q in points)
+ return sum(p!=q for p,q in points)/max(1,union) if union>=65 else 1
+print(json.dumps(min(delta(dx) for dx in range(-9,10))))
+`;
+const woodMaskDelta=(a,b)=>Number(execFileSync('python3',['-c',readyMask,a,b],{encoding:'utf8',timeout:8000}));
 function difference(a,b,box){return Number(execFileSync('python3',['-c',measure,a,b,...box.map(String)],{encoding:'utf8',timeout:8000}));}
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 async function main(){
@@ -84,6 +96,20 @@ async function main(){
   await page.touchscreen.tap(...loc.first);
   const built=await waitVisual('first-built',firstRef,firstBox,.22,180_000);
   assert(difference(built.file,unbuiltRef,firstBox)>built.delta+.04,'First build patch never visibly changed toward completed structure');
+  assert(Number.isInteger(guide.rejectedMinWood)&&guide.rejectedMinWood>=70,'Diagnostic wood reference lacks a safe minimum');
+  // The same-run reference is an actual rendered post-denial HUD; its
+  // unmutated diagnostic ledger already proved >=70 wood. Require the
+  // clean HUD's wood label+digits to match twice before a second order.
+  const readyDeadline=Date.now()+165000;
+  let streak=0,woodDelta=1;
+  do{
+    const f=await snap('wood-ready');
+    woodDelta=woodMaskDelta(firstRef,f);
+    streak=woodDelta<.09?streak+1:0;
+    if(streak>=2)break;
+    await delay(900);
+  }while(Date.now()<readyDeadline);
+  assert(streak>=2,'Clean HUD did not show the same naturally funded wood as the diagnostic receipt');
   // Old-valid overlap must expose genuine rejection toast while comparison
   // crops cover the unchanged nearest plot and completed first foundation.
   // Re-tap only when still outside placement mode, never tap the world twice.
@@ -109,6 +135,7 @@ async function main(){
   const proof={sourceCommit:guide.sourceCommit,viewport:[844,390],servedSha256,idbOpens:0,frames,
      realObservedActions:['first built','2.30m refused','2.85m built'],
      limits:'Clean visible production touch checks; 70/0/70 exact ledger verified only in companion current-source diagnostic replay.',
+     readiness:{diagnosticMinimumWood:guide.rejectedMinWood,matchedCleanGlyphDelta:woodDelta},
      differences:{built:built.delta,denial:denied.delta,wider:wide.delta}};
   writeFileSync(join(out,'realm-current-clean-footprint-receipt.json'),JSON.stringify(proof,null,2)+'\n');
   console.log(JSON.stringify(proof));

@@ -106,7 +106,7 @@ const viewport={width:844,height:390};
       faction:done.faction,camera:gap.camera,provenance:{first:armed.sim_time,refusal:denied.sim_time,paid:paid.sim_time,complete:done.sim_time},
       first:done.own[0],near:pair.near.ground,wider:done.own[1],depositedWood:done.deposited_wood,debits:[70,0,70],ownedBarracks:done.completed_count};
     writeFileSync('frontier-footprint-proof.json',JSON.stringify(result,null,2)+'\n');
-    if(guided)writeFileSync('frontier-footprint-guide.json',JSON.stringify({sourceCommit,coords},null,2)+'\n');
+    if(guided)writeFileSync('frontier-footprint-guide.json',JSON.stringify({sourceCommit,coords,rejectedMinWood:denied.wood},null,2)+'\n');
     log(result);
   } catch(error){
     if(page){
