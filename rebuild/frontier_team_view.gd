@@ -1,0 +1,422 @@
+extends Node3D
+## Dedicated local research scene. No save, networking, or Realm/menu integration.
+const MatchModel=preload("res://frontier_team_match.gd")
+const TeamAI=preload("res://frontier_team_ai.gd")
+const Stronghold=preload("res://frontier_stronghold.gd")
+const Settlement=preload("res://frontier_settlement.gd")
+const Units=preload("res://frontier_units.gd")
+const Locale=preload("res://frontier_locale.gd")
+const Flora=preload("res://frontier_flora.gd")
+const CELL=0.85
+const INK=Color("#181f1d")
+const TEAMS=[Color("#71a8bb"),Color("#ca7266")]
+
+var sim=MatchModel.new()
+var bots:RefCounted
+var enable_bots=true
+var focus=Vector3.ZERO
+var touches={}
+var touch_origin=Vector2.ZERO
+var touch_consumed=false
+var selected=-1
+var seat=0
+var pending=""
+var clock_remainder=0.0
+var status=""
+var units={}
+var facilities={}
+var flags={}
+var resource_views={}
+var camera:Camera3D
+var yard_nodes:Array[MeshInstance3D]=[]
+var status_label:Label
+var world:Node3D
+var settlement=Settlement.new()
+var flora=Flora.new()
+var locale=Locale.new()
+var material_cache={}
+
+func _ready():
+	var count=6 if "--six" in OS.get_cmdline_user_args() else 4
+	open_map(count)
+
+func open_map(count:int)->bool:
+	if not sim.setup(count):return false
+	if is_instance_valid(world):
+		remove_child(world)
+		world.queue_free()
+	for level in get_children():
+		if level is CanvasLayer:
+			remove_child(level)
+			level.queue_free()
+	world=Node3D.new()
+	add_child(world)
+	units.clear()
+	facilities.clear()
+	flags.clear()
+	resource_views.clear()
+	touches.clear()
+	yard_nodes.clear()
+	pending=""
+	selected=-1
+	seat=0
+	bots=TeamAI.new(sim,seat,1) if enable_bots else null
+	clock_remainder=0.0
+	status="點單位選取，再點地面移動；選村民可採集或建造。"
+	var environment=WorldEnvironment.new()
+	var env=Environment.new()
+	env.background_mode=Environment.BG_COLOR
+	env.background_color=INK
+	env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color=Color("#bcb8a6")
+	env.ambient_light_energy=0.64
+	environment.environment=env
+	world.add_child(environment)
+	var sun=DirectionalLight3D.new()
+	sun.rotation_degrees=Vector3(-55,-33,0)
+	sun.light_energy=1.03
+	sun.shadow_enabled=true
+	world.add_child(sun)
+	camera=Camera3D.new()
+	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
+	camera.size=31.0
+	camera.far=360.0
+	world.add_child(camera)
+	var initial:Vector2i=sim.players[seat].entry
+	focus=where(initial)
+	pan(Vector3.ZERO)
+	flora.load_assets()
+	draw_ground()
+	for player in sim.players:
+		var base=Node3D.new()
+		world.add_child(base)
+		base.position=where(player.keep)
+		base.scale=Vector3.ONE*1.18
+		base.rotation.y=atan2(float(player.entry.x-player.keep.x),float(player.entry.y-player.keep.y))
+		Stronghold.new().attach(base,TEAMS[player.team])
+		var label=Label3D.new()
+		label.text="%s %d" % ["石衛" if player.team==0 else "灰原",player.seat+1]
+		label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		label.font=locale.body
+		label.font_size=40
+		label.pixel_size=0.019
+		label.position.y=3.25
+		base.add_child(label)
+	for pile in sim.stock:
+		if pile.source>=0:continue
+		var p=where(pile.pos)
+		var first=world.get_child_count()
+		match int(pile.kind):
+			0:
+				for j in 5:
+					var angle=float(j)*TAU/5.0
+					var off=Vector3(cos(angle),0,sin(angle))*0.63
+					sphere(p+off+Vector3.UP*0.24,Vector3(0.42,0.32,0.51),Color("#667240"))
+					sphere(p+off+Vector3.UP*0.42,Vector3(0.12,0.10,0.13),Color("#ae5945"))
+			1:
+				for off in [Vector3(-0.56,0,-0.32),Vector3(0.59,0,0.29),Vector3(-0.16,0,0.78)]:
+					flora.tree(world,p+off)
+			2:
+				for j in 3:
+					flora.boulder(world,p+Vector3(float(j-1)*0.44,0,float(j%2)*0.25),0.54+0.11*float(j),j)
+		resource_views[pile.id]=world.get_children().slice(first)
+	for i in sim.outposts.size():
+		var p=where(sim.outposts[i].pos)
+		box(p+Vector3.UP*0.11,Vector3(1.5,0.22,1.5),Color("#777362"))
+		box(p+Vector3.UP*0.92,Vector3(0.10,1.8,0.10),Color("#514335"))
+		flags[i]=box(p+Vector3(0.33,1.58,0),Vector3(0.68,0.39,0.055),Color("#d3bd87"))
+	for pad in sim.map.seats[seat].yards:
+		yard_nodes.append(box(where(pad)+Vector3.UP*0.028,Vector3(3.35,0.026,3.35),Color("#aa9768")))
+	make_ui()
+	refresh(0.0)
+	return true
+
+func where(cell:Vector2i)->Vector3:
+	var p:Vector2=sim.map.world_position(cell,CELL)
+	return Vector3(p.x,0.0,p.y)
+
+func cell_at(p:Vector3)->Vector2i:
+	var y:float=p.z/CELL/(sqrt(3.0)*0.5) if sim.map.hex else p.z/CELL
+	var x:float=p.x/CELL-0.5*y if sim.map.hex else p.x/CELL
+	var center=Vector2i(roundi(x),roundi(y))
+	var best=center
+	var distance=INF
+	for q in sim.map.area(center,1):
+		var d=where(q).distance_squared_to(p)
+		if d<distance:
+			distance=d
+			best=q
+	return best
+
+func color_mat(color:Color)->StandardMaterial3D:
+	if not material_cache.has(color):
+		var mat=StandardMaterial3D.new()
+		mat.albedo_color=color
+		mat.roughness=0.93
+		material_cache[color]=mat
+	return material_cache[color]
+
+func mesh_at(p:Vector3,mesh:Mesh,tint:Color)->MeshInstance3D:
+	var view=MeshInstance3D.new()
+	view.mesh=mesh
+	view.material_override=color_mat(tint)
+	view.position=p
+	world.add_child(view)
+	return view
+
+func box(p:Vector3,size:Vector3,tint:Color)->MeshInstance3D:
+	var mesh=BoxMesh.new()
+	mesh.size=size
+	return mesh_at(p,mesh,tint)
+
+func sphere(p:Vector3,size:Vector3,tint:Color)->MeshInstance3D:
+	var mesh=SphereMesh.new()
+	mesh.radial_segments=8
+	mesh.rings=4
+	var thing=mesh_at(p,mesh,tint)
+	thing.scale=size
+	return thing
+
+func draw_ground():
+	var st=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var edge=4 if not sim.map.hex else 6
+	var corners:Array[Vector3]=[]
+	for j in edge:
+		var angle=(float(j)+0.5)*TAU/float(edge)
+		corners.append(Vector3(cos(angle),0,sin(angle))*CELL/(sqrt(2.0) if edge==4 else sqrt(3.0)))
+	var soil=Color("#60694a")
+	for y in range(-sim.map.radius+1,sim.map.radius):
+		for x in range(-sim.map.radius+1,sim.map.radius):
+			var p=Vector2i(x,y)
+			var radial:int=sim.map.distance(p)
+			if radial>=sim.map.radius:continue
+			var pos=where(p)
+			var noise=sin(float(x)*0.12)*cos(float(y)*0.13)*0.08
+			var stone=absi(radial-sim.map.inner_ring)<=2 and not sim.map.can_walk(p)
+			var tint=Color("#776d58").darkened(0.05+noise) if stone else soil.lightened(0.08+noise)
+			if stone:
+				pos.y=0.19
+			for j in edge:
+				for v in [Vector3.ZERO,corners[j],corners[(j+1)%edge]]:
+					st.set_color(tint)
+					st.set_normal(Vector3.UP)
+					st.add_vertex(pos+v)
+	var ground=MeshInstance3D.new()
+	ground.mesh=st.commit()
+	var mat=StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo=true
+	mat.vertex_color_is_srgb=true
+	mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+	mat.roughness=1.0
+	ground.material_override=mat
+	world.add_child(ground)
+
+func make_ui():
+	var ui=CanvasLayer.new()
+	add_child(ui)
+	var root=Control.new()
+	ui.add_child(root)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var upper=PanelContainer.new()
+	root.add_child(upper)
+	upper.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	var col=VBoxContainer.new()
+	upper.add_child(col)
+	var tools=HFlowContainer.new()
+	col.add_child(tools)
+	for pair in [["四人","four"],["六人","six"],["回主城","home"],["兵營","barracks"],["馬廄","stable"],["長槍兵","spear"],["弓兵","bow"],["騎兵","horse"]]:
+		var button=Button.new()
+		button.text=pair[0]
+		locale.button(button)
+		button.custom_minimum_size=Vector2(54,29)
+		button.pressed.connect(command.bind(pair[1]))
+		tools.add_child(button)
+	status_label=Label.new()
+	locale.label(status_label)
+	status_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(status_label)
+
+func command(action:String):
+	match action:
+		"four","six":
+			open_map(4 if action=="four" else 6)
+		"home":
+			focus=where(sim.players[seat].entry)
+			pan(Vector3.ZERO)
+		"barracks","stable":
+			pending=action
+			status="點金色建地選址，必須先選未負重嘅村民。"
+		_:
+			for i in sim.sites.size():
+				if sim.train(seat,i,action):
+					status="已排入訓練。"
+					return
+			status="未能訓練：檢查建築、資源同人口。"
+
+func pan(delta:Vector3):
+	focus+=delta
+	var bound:float=sim.map.radius*CELL
+	focus.x=clampf(focus.x,-bound,bound)
+	focus.z=clampf(focus.z,-bound,bound)
+	camera.position=focus+Vector3(0,49,37)
+	camera.look_at(focus)
+
+func advance_one():
+	sim.advance_ticks()
+	if bots!=null:bots.update()
+
+func _process(delta:float):
+	clock_remainder+=minf(delta,0.25)
+	while clock_remainder>=sim.DT:
+		clock_remainder-=sim.DT
+		advance_one()
+	var move=Vector3(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),0,float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W)))
+	if move!=Vector3.ZERO:pan(move.normalized()*camera.size*delta)
+	refresh(delta)
+
+func _unhandled_input(event:InputEvent):
+	if event.device==InputEvent.DEVICE_ID_EMULATION:return
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index==MOUSE_BUTTON_LEFT:
+			point(event.position)
+		elif event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+			camera.size=clampf(camera.size*(0.88 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 1.13),12.0,145.0)
+	elif event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+		var shift:Vector2=-event.relative*camera.size/maxf(1.0,get_viewport().get_visible_rect().size.y)
+		pan(Vector3(shift.x,0,shift.y*1.2))
+	elif event is InputEventScreenTouch:
+		if event.pressed:
+			if touches.is_empty():
+				touch_origin=event.position
+				touch_consumed=false
+			else:touch_consumed=true
+			touches[event.index]=event.position
+		elif touches.has(event.index):
+			touches.erase(event.index)
+			if touches.is_empty() and not touch_consumed and touch_origin.distance_to(event.position)<=9.0:
+				point(event.position)
+	elif event is InputEventScreenDrag and touches.has(event.index):
+		var old:Vector2=touches[event.index]
+		touches[event.index]=event.position
+		if touches.size()==2:
+			var other:Vector2
+			for id in touches:
+				if id!=event.index:other=touches[id]
+			var old_span=maxf(1.0,old.distance_to(other))
+			var new_span=maxf(1.0,event.position.distance_to(other))
+			camera.size=clampf(camera.size*old_span/new_span,12.0,145.0)
+			var shift=-(event.position-old)*0.5*camera.size/maxf(1.0,get_viewport().get_visible_rect().size.y)
+			pan(Vector3(shift.x,0,shift.y*1.2))
+		elif touch_origin.distance_to(event.position)>9.0:touch_consumed=true
+
+func point(screen:Vector2):
+	var start=camera.project_ray_origin(screen)
+	var ray=camera.project_ray_normal(screen)
+	if absf(ray.y)<0.0001:return
+	var at=start-ray*start.y/ray.y
+	var cell=cell_at(at)
+	if not pending.is_empty():
+		var pads:Array=sim.map.seats[seat].yards
+		for i in pads.size():
+			if sim.map.distance(cell-pads[i])>sim.map.yard_radius:continue
+			if sim.build(seat,selected,pending,i):
+				pending=""
+				status="村民出發建造，木材已扣除。"
+			else:
+				status="未能建造：選村民，確認有木材同空地。"
+			return
+		pending=""
+		status="已取消選址。"
+		return
+	var closest=-1
+	var best=22.0
+	for a in sim.people.values():
+		if a.hp<=0.0 or not units[a.id].visible:continue
+		var pos:Vector3=units[a.id].position+Vector3.UP*0.52
+		if camera.is_position_behind(pos):continue
+		var d=camera.unproject_position(pos).distance_to(screen)
+		if d<best:
+			best=d
+			closest=a.id
+	if closest>=0:
+		var a:Dictionary=sim.people[closest]
+		if a.seat==seat:
+			selected=closest
+			status="已選取 %s #%d" % [unit_name(a.kind),closest]
+			return
+		if not sim.allied(seat,a.seat) and sim.attack(seat,selected,"unit",closest):
+			status="部隊已出發迎敵。"
+			return
+	if selected<0:return
+	for pile in sim.stock:
+		if pile.owner==seat and pile.left>0 and sim.map.distance(cell-pile.pos)<=2:
+			if sim.gather(seat,selected,pile.id):
+				status="村民已出發採集。"
+				return
+	for i in sim.outposts.size():
+		var outpost:Dictionary=sim.outposts[i]
+		if sim.map.distance(cell-outpost.pos)>2 and screen.distance_to(camera.unproject_position(flags[i].position))>14.0:continue
+		if sim.claim(seat,i):
+			status="隊伍已佔領據點。"
+			return
+		if sim.attack(seat,selected,"outpost",i):
+			status="部隊已出發攻打據點。"
+			return
+	for foe in sim.players:
+		if sim.map.distance(cell-foe.keep)<=2 and sim.attack(seat,selected,"keep",foe.seat):
+			status="部隊已出發攻打主城。"
+			return
+	if sim.order_move(seat,selected,cell):
+		status="已落移動指令。"
+
+func unit_name(kind:String)->String:
+	return {"worker":"村民","spear":"長槍兵","bow":"弓兵","horse":"騎兵"}.get(kind,kind)
+
+func refresh(delta:float):
+	for a in sim.people.values():
+		var target=where(a.pos)
+		# Separate occupants visually; simulation remains on its existing cell.
+		if a.pos==sim.players[a.seat].entry:
+			var angle=float(a.id%7)*TAU/7.0
+			target+=Vector3(cos(angle),0,sin(angle))*0.72
+		if not units.has(a.id):
+			var team:int=sim.players[a.seat].team
+			var look=Units.build("labor" if a.kind=="worker" else a.kind,team,world,"wardens" if team==0 else "riders")
+			if look==null:look=sphere(target+Vector3.UP*0.44,Vector3(0.50,0.88,0.50),TEAMS[team])
+			look.position=target
+			units[a.id]=look
+		var view:Node3D=units[a.id]
+		view.visible=a.hp>0.0 and (sim.allied(seat,a.seat) or sim._visible(seat,a.pos))
+		var shift=target-view.position
+		if shift.length_squared()>0.0001 and delta>0.0:
+			view.rotation.y=lerp_angle(view.rotation.y,atan2(shift.x,shift.z),minf(1.0,delta*13.0))
+		view.position=view.position.lerp(target,1.0 if delta<=0.0 else minf(1.0,delta*14.0))
+		var marker=view.get_node_or_null("Selection") as Node3D
+		if marker!=null:marker.visible=a.id==selected
+		if a.kind=="worker":
+			Units.update_labor(view,{"building_at_site":a.mode=="build" and a.pos==a.goal,"carry":a.cargo,"phase":a.phase,"load":a.work,"kind":sim.stock[a.job].kind if a.mode=="gather" and a.job>=0 else 0},view.position)
+		else:
+			Units.update_troop(view,{"wait":a.cool},view.position)
+	for i in sim.sites.size():
+		var s:Dictionary=sim.sites[i]
+		if not facilities.has(i):
+			facilities[i]={"foundation":box(where(s.pos)+Vector3.UP*0.095,Vector3(3.5,0.19,3.4),Color("#927955")),"model":null}
+		var v:Dictionary=facilities[i]
+		if s.done and v.model==null:
+			v.model=settlement.build(world,where(s.pos),s.kind,sim.players[s.owner].team)
+			if v.model==null:v.model=v.foundation
+			else:v.foundation.visible=false
+			v.model.scale=Vector3.ONE*1.40
+	for pile_id in resource_views:
+		for piece in resource_views[pile_id]:piece.visible=sim.stock[pile_id].left>0
+	for i in flags:
+		var owner:int=sim.outposts[i].owner
+		flags[i].material_override=color_mat(Color("#d3bd87") if owner==-1 else TEAMS[sim.players[owner].team])
+	for i in yard_nodes.size():
+		yard_nodes[i].visible=not pending.is_empty() and i not in sim.players[seat].pledges
+	var bank=sim.bank(seat)
+	var scores=sim.team_flags()
+	var end="" if sim.winner<0 else "  ｜  %s勝出" % ("石衛" if sim.winner==0 else "灰原")
+	status_label.text="%d人  糧%d 木%d 鐵%d    據點 %d:%d%s\n%s" % [sim.players.size(),bank[0],bank[1],bank[2],scores[0],scores[1],end,status]
