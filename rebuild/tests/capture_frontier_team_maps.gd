@@ -38,14 +38,25 @@ func run():
 		view.camera.size=113.0 if count==4 else 149.0
 		view.pan(Vector3.ZERO)
 		view.refresh(0.0)
+		await wait_on_render()
+		var logical:Rect2=view.camera.get_viewport().get_visible_rect()
+		var physical:=Vector2(root.size)
+		# canvas_items + expand fills the native window. Assert the two aspects
+		# match within rounding before mapping into the fullscreen capture.
+		if physical!=Vector2(844,390) or logical.size.y<=0.0 or absf(logical.size.x/logical.size.y-physical.x/physical.y)>0.008:
+			printerr("Unexpected capture presentation: ",logical," -> ",physical)
+			quit(1);return
+		var scale:=physical/logical.size
 		var keeps:Array=[]
 		for seat in view.sim.players:
 			var p:Vector3=view.where(seat.keep)
-			var px:Vector2=view.camera.unproject_position(p)
-			if not Rect2(0,0,844,390).grow(-40.0).has_point(px):
-				printerr("Starting position outside overview capture: ",px)
+			var viewport_px:Vector2=view.camera.unproject_position(p)
+			var frame_px:Vector2=(viewport_px-logical.position)*scale
+			if not Rect2(Vector2.ZERO,physical).grow(-40.0).has_point(frame_px):
+				printerr("Starting position outside overview capture: ",viewport_px," -> ",frame_px," within ",physical)
 				quit(1);return
-			keeps.append({"seat":seat.seat,"team":seat.team,"world":[p.x,p.z],"frame":[px.x,px.y]})
+			keeps.append({"seat":seat.seat,"team":seat.team,"world":[p.x,p.z],
+				"viewport":[viewport_px.x,viewport_px.y],"frame":[frame_px.x,frame_px.y]})
 		var name:="team-%d-overview-844x390.png" % count
 		if not await capture(out.path_join(name)):quit(1);return
 		view.command("home")
@@ -54,7 +65,7 @@ func run():
 		var base_name:="team-%d-home-844x390.png" % count
 		if not await capture(out.path_join(base_name)):quit(1);return
 		manifests.append({"count":count,"camera_scene":"frontier_team_view.tscn",
-			"frame":[844,390],"sim_tick":view.sim.ticks,"keeps":keeps,"files":[name,base_name]})
+			"frame":[844,390],"logical_view":[logical.position.x,logical.position.y,logical.size.x,logical.size.y],"sim_tick":view.sim.ticks,"keeps":keeps,"files":[name,base_name]})
 	var file:=FileAccess.open(out.path_join("capture-states.json"),FileAccess.WRITE)
 	if file==null:quit(1);return
 	file.store_string(JSON.stringify({"scope":"scripted desktop render of playable prototype before first tick; not a phone or public browser release",
