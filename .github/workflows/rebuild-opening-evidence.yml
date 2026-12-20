@@ -97,6 +97,7 @@ jobs:
           "$engine" --headless --path rebuild --script tests/locale_contract.gd | tee "$out/locale-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_construction_contract.gd | tee "$out/construction-checks.log"
           timeout 60s "$engine" --headless --path rebuild --script tests/frontier_home_space_contract.gd | tee "$out/home-space-checks.log"
+          timeout 60s "$engine" --headless --path rebuild --script tests/frontier_map_layout_contract.gd | tee "$out/layout-topology-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_grounding_contract.gd | tee "$out/grounding-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_stronghold_contract.gd | tee "$out/stronghold-checks.log"
           timeout 120s "$engine" --headless --path rebuild --script tests/frontier_ai_territory_contract.gd | tee "$out/territorial-ai-checks.log"

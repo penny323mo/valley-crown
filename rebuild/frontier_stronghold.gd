@@ -4,25 +4,29 @@ const STONE=[Color("#6b6458"),Color("#777066"),Color("#645f54"),Color("#817767")
 const MORTAR=Color("#625d52")
 const OAK=Color("#503d30")
 const SLATE=[Color("#344044"),Color("#39454b"),Color("#414b4d")]
+const SurfaceFinish=preload("res://frontier_masonry_finish.gdshader")
+const WOOD=1.0
+const SLATE_FACE=2.0
+const FABRIC=3.0
 var st:SurfaceTool
 
 func start():
 	st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
 
-func triangle(a:Vector3,b:Vector3,c:Vector3,tint:Color):
+func triangle(a:Vector3,b:Vector3,c:Vector3,tint:Color,kind:float=0.0):
 	var n:Vector3=(c-a).cross(b-a).normalized()
 	for v in [a,b,c]:
-		st.set_normal(n);st.set_color(tint);st.add_vertex(v)
+		st.set_normal(n);st.set_color(tint);st.set_uv(Vector2(kind,0.0));st.add_vertex(v)
 
-func quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,tint:Color):
-	triangle(a,b,c,tint);triangle(a,c,d,tint)
+func quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,tint:Color,kind:float=0.0):
+	triangle(a,b,c,tint,kind);triangle(a,c,d,tint,kind)
 
-func block(p:Vector3,sz:Vector3,tint:Color):
+func block(p:Vector3,sz:Vector3,tint:Color,kind:float=0.0):
 	var h:=sz*0.5
 	for f in [[Vector3.RIGHT,Vector3.UP,Vector3.BACK],[Vector3.LEFT,Vector3.UP,Vector3.FORWARD],[Vector3.UP,Vector3.BACK,Vector3.RIGHT],[Vector3.DOWN,Vector3.FORWARD,Vector3.RIGHT],[Vector3.BACK,Vector3.RIGHT,Vector3.UP],[Vector3.FORWARD,Vector3.LEFT,Vector3.UP]]:
 		var n:Vector3=f[0];var a:Vector3=f[1];var b:Vector3=f[2]
 		var c:=p+n*h;var u:=a*h;var v:=b*h
-		quad(c-u-v,c-u+v,c+u+v,c+u-v,tint.darkened(0.10 if n.y<0.75 else 0.0))
+		quad(c-u-v,c-u+v,c+u+v,c+u-v,tint.darkened(0.10 if n.y<0.75 else 0.0),kind)
 
 func tower_course(center:Vector3,bottom:float,top:float,lo:float,hi:float,row:int):
 	# Stone widths vary by course while their angular support stays closed.
@@ -70,21 +74,21 @@ func slate_roof(center:Vector3):
 				var tint:=face_tint.lightened(0.018+0.12*wear)
 				var down_a:=center+va*outer+Vector3.UP*low_y
 				var down_b:=center+vb*outer+Vector3.UP*low_y
-				quad(down_a,down_b,center+vb*inner+Vector3.UP*high_y,center+va*inner+Vector3.UP*high_y,tint)
-				quad(down_b,down_a,down_a-Vector3.UP*0.016,down_b-Vector3.UP*0.016,tint.darkened(0.31))
+				quad(down_a,down_b,center+vb*inner+Vector3.UP*high_y,center+va*inner+Vector3.UP*high_y,tint,SLATE_FACE)
+				quad(down_b,down_a,down_a-Vector3.UP*0.016,down_b-Vector3.UP*0.016,tint.darkened(0.31),SLATE_FACE)
 
 func pennant(center:Vector3,banner:Color):
-	block(center+Vector3(0,2.300,0),Vector3(0.033,0.294,0.033),OAK)
+	block(center+Vector3(0,2.300,0),Vector3(0.033,0.294,0.033),OAK,WOOD)
 	var p:=center+Vector3(0.006,2.429,0.028)
 	var q:=p+Vector3(0.205,-0.017,0.020)
 	var r:=p+Vector3(0.442,-0.072,0.069)
 	var t:=p+Vector3(0.254,-0.136,0.055)
 	var low:=p+Vector3(0.0,-0.207,0.019)
 	var strong:=banner.lightened(0.22)
-	triangle(p,q,low,strong)
-	triangle(q,t,low,strong.darkened(0.17))
-	triangle(q,r,t,strong.lightened(0.06))
-	quad(p,p+Vector3(0.031,-0.004,0.003),low+Vector3(0.031,0.008,0.006),low,Color("#ad9770"))
+	triangle(p,q,low,strong,FABRIC)
+	triangle(q,t,low,strong.darkened(0.17),FABRIC)
+	triangle(q,r,t,strong.lightened(0.06),FABRIC)
+	quad(p,p+Vector3(0.031,-0.004,0.003),low+Vector3(0.031,0.008,0.006),low,Color("#ad9770"),FABRIC)
 
 func strip(lo:float,hi:float,z:float,row_count:int,rng:RandomNumberGenerator):
 	for row in row_count:
@@ -115,10 +119,8 @@ func arch():
 		quad(bo,bi,bi+depth,bo+depth,color.darkened(0.13))
 
 func finish(holder:Node3D,part_name:String):
-	var m:=StandardMaterial3D.new()
-	m.vertex_color_use_as_albedo=true;m.vertex_color_is_srgb=true
-	m.roughness=0.97;m.metallic_specular=0.09
-	m.cull_mode=BaseMaterial3D.CULL_DISABLED
+	var m:=ShaderMaterial.new()
+	m.shader=SurfaceFinish
 	st.set_material(m);st.index()
 	var view:=MeshInstance3D.new();view.name=part_name;view.mesh=st.commit();holder.add_child(view)
 
@@ -133,7 +135,7 @@ func attach(holder:Node3D,banner:Color):
 	tower_course(p,1.588,1.657,0.440,0.470,15)
 	slate_roof(p)
 	pennant(p,banner)
-	block(Vector3(-0.80,1.276,-0.018),Vector3(0.076,0.28,0.027),OAK.darkened(0.32))
+	block(Vector3(-0.80,1.276,-0.018),Vector3(0.076,0.28,0.027),OAK.darkened(0.32),WOOD)
 	block(Vector3(-0.80,1.125,0.0),Vector3(0.171,0.042,0.051),STONE[3])
 	# Roofed lookout, gate court and a low return remain joined.
 	block(Vector3(-0.236,0.37,-0.235),Vector3(0.303,0.738,0.724),MORTAR)
@@ -147,8 +149,8 @@ func attach(holder:Node3D,banner:Color):
 	block(Vector3(0.852,0.221,-0.738),Vector3(0.22,0.44,0.438),MORTAR)
 	for i in 4:
 		block(Vector3(0.856,0.563,-0.525+i*0.158),Vector3(0.330,0.091,0.150),STONE[i])
-	block(Vector3(0.528,0.637,0.357),Vector3(0.187,0.285,0.023),banner.darkened(0.18))
-	block(Vector3(0.528,0.790,0.357),Vector3(0.231,0.035,0.040),OAK)
+	block(Vector3(0.528,0.637,0.357),Vector3(0.187,0.285,0.023),banner.darkened(0.18),FABRIC)
+	block(Vector3(0.528,0.790,0.357),Vector3(0.231,0.035,0.040),OAK,WOOD)
 	finish(holder,"WatchAndGateCourt")
 
 	start()
