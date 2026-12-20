@@ -32,9 +32,10 @@ func snapshot():
 	for pad in view.sim.map.seats[0].yards:
 		pads.append(xy(screen*view.camera.unproject_position(view.where(pad))))
 	for site in view.sim.sites:
-		if site.owner==0:sites.append({"kind":site.kind,"done":site.done})
+		if site.owner==0:sites.append({"kind":site.kind,"done":site.done,"builder":site.builder,
+			"pad_index":view.sim.map.seats[0].yards.find(site.pos)})
 	var status_rect:Rect2=screen*view.status_label.get_global_rect()
 	var state={"status_origin":xy(status_rect.position),"players":view.sim.players.size(),"ticks":view.sim.ticks,"focus":[view.focus.x,view.focus.z],"zoom":view.camera.size,
 		"active":[active.position.x,active.position.y,active.size.x,active.size.y],"buttons":buttons,"workers":worker_candidates,
-		"pads":pads,"selected":view.selected,"pending":view.pending,"bank":view.sim.bank(0),"sites":sites}
+		"pads":pads,"selected":view.selected,"pending":view.pending,"bank":view.sim.bank(0),"deposited_wood":view.sim.players[0].deposited[1],"sites":sites}
 	JavaScriptBridge.eval("window.__teamWebQA="+JSON.stringify(state),true)

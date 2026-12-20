@@ -79,19 +79,27 @@ async function diagnostic(page) {
     }
     assert(selected>=0,'could not select a visible villager with browser touch');
     ready=await observe(page);
-    const wood=ready.bank[1];
     await click(page,center(ready.buttons['兵營']));
     await wait(page,()=>window.__teamWebQA.pending==='barracks');
     const armed=await observe(page);
-    const chosenPad=armed.pads.find(p=>p[0]>38&&p[0]<806&&p[1]>85&&p[1]<350);
-    assert(chosenPad,'no onscreen build plot');
-    await click(page,chosenPad);
-    await wait(page,()=>window.__teamWebQA.sites.some(s=>s.kind==='barracks'));
+    const padIndex=armed.pads.findIndex(p=>p[0]>38&&p[0]<806&&p[1]>85&&p[1]<350);
+    assert(padIndex>=0,'no onscreen build plot');
+    const before=armed.sites.length;
+    assert.equal(before,0,'fresh player already owns a construction site');
+    await click(page,armed.pads[padIndex]);
+    await wait(page,()=>window.__teamWebQA.sites.length>0);
     const paid=await observe(page);
-    assert.equal(paid.bank[1],wood-70,'build must debit actual bank');
-    await wait(page,()=>window.__teamWebQA.sites.some(s=>s.kind==='barracks'&&s.done),null,190000);
+    assert.equal(paid.sites.length,before+1,'one touch must create exactly one owned site');
+    const site=paid.sites[before];
+    assert.equal(site.kind,'barracks'); assert.equal(site.pad_index,padIndex); assert.equal(site.builder,selected);
+    const deposited=paid.deposited_wood-armed.deposited_wood;
+    assert(Number.isInteger(deposited)&&deposited>=0,'invalid intervening wood deposits');
+    const charged=armed.bank[1]+deposited-paid.bank[1];
+    console.log(JSON.stringify({phase:'team-barracks-ledger',players:n,padIndex,woodBefore:armed.bank[1],woodAfter:paid.bank[1],deposited,charged}));
+    assert.equal(charged,70,'starting wood + actual worker deposits − ending wood must equal the barracks cost');
+    await wait(page,([pad,worker])=>window.__teamWebQA.sites.some(s=>s.kind==='barracks'&&s.pad_index===pad&&s.builder===worker&&s.done),[padIndex,selected],190000);
     await page.screenshot({path:save('diagnostic-team-'+n+'-barracks-complete')});
-    proof.diagnostic.push({players:n,teamButton:chosen,selectedWorker:selected,pan:[state.focus,panned.focus],zoom:[state.zoom,panned.zoom],wood:[wood,paid.bank[1]],paidBarracksCompleted:true});
+    proof.diagnostic.push({players:n,teamButton:chosen,selectedWorker:selected,pan:[state.focus,panned.focus],zoom:[state.zoom,panned.zoom],wood:[armed.bank[1],paid.bank[1]],deposited,charged,padIndex,paidBarracksCompleted:true});
   }
   return controls;
 }
