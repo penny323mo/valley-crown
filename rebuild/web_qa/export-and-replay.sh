@@ -101,7 +101,18 @@ if [[ "${FRONTIER_PARALLEL_HUD:-0}" == 1 ]]; then
 elif [[ "${VC_REALM_FOOTPRINT_QA:-0}" == 1 ]]; then
   timeout 495s node realm-footprint-replay.cjs 2>&1 | tee "$out/realm-footprint-replay.log" || { cp frontier-*.png "$out/" 2>/dev/null || true; exit 1; }
   cp frontier-footprint-proof.json "$out/"
+  if [[ "${VC_REALM_CURRENT_CLEAN:-0}" == 1 ]]; then cp frontier-footprint-guide.json "$out/"; fi
 else
   node replay.cjs 2>&1 | tee "$out/replay.log" || { cp frontier-*.png "$out/" 2>/dev/null || true; exit 1; }
 fi
 cp frontier-*.png "$out/"
+if [[ "${VC_REALM_CURRENT_CLEAN:-0}" == 1 ]]; then
+  test "${VC_REALM_FOOTPRINT_QA:-0}" = 1
+  cp "$tool_dir/realm-current-footprint-production.cjs" .
+  # Generate a distinct current-source runner from the calibrated frozen test
+  # using a checked transform. The historical script remains untouched.
+  python3 "$tool_dir/realm-current-terminal.py" "$tool_dir/realm-clean-terminal.cjs" "$out" "$temp"
+  timeout 700s node realm-current-footprint-production.cjs "$out" | tee "$out/clean-footprint.log"
+  timeout 1440s node realm-current-terminal.cjs realm-current-exact-input.zip "$out" | tee "$out/clean-terminal.log"
+  python3 "$tool_dir/realm-current-terminal.py" --verify "$out" "$temp"
+fi

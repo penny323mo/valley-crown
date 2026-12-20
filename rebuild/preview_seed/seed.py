@@ -11,6 +11,7 @@ import urllib.request
 
 from curate_seed import curate
 from curate_team_seed import curate as curate_team
+from current_realm_gate import verify_current_realm
 from preview import COMMIT, LIMIT_ZIP, SHA, json_unique, require, sha, validate_pin
 
 REPO = "penny323mo/valley-crown"
@@ -25,7 +26,7 @@ if IS_TEAM:
     WORKFLOW_ID = 460974780
 API = "https://api.github.com"
 ARTIFACT_NAMES = ({"frontier-team-clean-candidate-not-for-publishing"} if IS_TEAM else
-                  {"frontier-web-replay-opening", "frontier-web-replay-match"})
+                  {"frontier-web-replay-opening", "frontier-web-replay-match", "frontier-web-replay-realm-clean-current"})
 FIELDS = {"source_commit", "workflow_run_id", "run_attempt", "source_artifact_id",
           "source_artifact_name", "source_artifact_sha256"}
 
@@ -236,6 +237,11 @@ def prepare(approved, directory):
     verify_source(approved, run, art, api_json(""))
     raw = download_api(f"/actions/artifacts/{approved['source_artifact_id']}/zip", "source artifact")
     c = approved["source_commit"]
+    if approved["source_artifact_name"] == "frontier-web-replay-realm-clean-current":
+        ref = api_json("/commits/"+c)
+        require(ref.get("sha")==c and (ref.get("commit",{}).get("message","").splitlines() or [""])[0].endswith(" [realm-clean-current]"),
+                "Realm candidate is not a deliberate exact current-main cut")
+        verify_current_realm(raw, c, approved["source_artifact_sha256"])
     data,p = (curate_team if IS_TEAM else curate)(raw, c, approved["workflow_run_id"],
                     approved["source_artifact_id"], approved["source_artifact_sha256"])
     _,filename,_ = labels(c)

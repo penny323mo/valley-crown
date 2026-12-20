@@ -11,11 +11,11 @@ jobs:
     if: github.repository == 'penny323mo/valley-crown'
     runs-on: ubuntu-24.04
     name: Chromium (${{ matrix.mode }})
-    timeout-minutes: ${{ matrix.mode == 'match' && 65 || 20 }}
+    timeout-minutes: ${{ (matrix.mode == 'match' || matrix.mode == 'realm-clean-current') && 65 || 20 }}
     strategy:
       fail-fast: false
       matrix:
-        mode: ${{ fromJSON((github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[full-web]')) && '["opening","match"]' || contains(github.event.head_commit.message, '[realm-footprint-web]') && '["opening","realm-footprint"]' || '["opening"]') }}
+        mode: ${{ fromJSON((github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[full-web]')) && '["opening","match"]' || contains(github.event.head_commit.message, '[realm-clean-current]') && '["opening","realm-clean-current"]' || contains(github.event.head_commit.message, '[realm-footprint-web]') && '["opening","realm-footprint"]' || '["opening"]') }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -25,9 +25,19 @@ jobs:
       - name: Export and replay in Chromium
         env:
           FRONTIER_FULL_MATCH: ${{ matrix.mode == 'match' && '1' || '0' }}
-          VC_REALM_FOOTPRINT_QA: ${{ matrix.mode == 'realm-footprint' && '1' || '0' }}
+          VC_REALM_FOOTPRINT_QA: ${{ (matrix.mode == 'realm-footprint' || matrix.mode == 'realm-clean-current') && '1' || '0' }}
+          VC_REALM_CURRENT_CLEAN: ${{ matrix.mode == 'realm-clean-current' && '1' || '0' }}
           FRONTIER_MATCH_WALL_MS: '2880000'
-        run: bash rebuild/web_qa/export-and-replay.sh "$GITHUB_WORKSPACE/rebuild" "$RUNNER_TEMP/frontier-web-output"
+        run: |
+          if [[ "$VC_REALM_CURRENT_CLEAN" == 1 ]]; then
+            test "$GITHUB_REPOSITORY" = penny323mo/valley-crown
+            test "$GITHUB_REF" = refs/heads/main
+            test "$GITHUB_EVENT_NAME" = push
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            subject="$(git log -1 --format=%s)"
+            [[ "$subject" == *' [realm-clean-current]' ]]
+          fi
+          bash rebuild/web_qa/export-and-replay.sh "$GITHUB_WORKSPACE/rebuild" "$RUNNER_TEMP/frontier-web-output"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

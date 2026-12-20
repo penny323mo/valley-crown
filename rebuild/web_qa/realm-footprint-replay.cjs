@@ -27,27 +27,32 @@ const viewport={width:844,height:390};
     await page.goto('http://127.0.0.1:8080/',{waitUntil:'domcontentloaded',timeout:60000});
     const wait=async (f,arg,timeout=20000)=>page.waitForFunction(f,arg,{timeout,polling:180});
     const read=()=>page.evaluate(()=>window.__realmFootprintQA);
-    async function tap(pt){
+    async function css(pt){
       assert(pt&&pt.length===2,'Missing touch coordinate');
       const canvas=page.locator('canvas'), [w,h]=await canvas.evaluate(c=>[c.width,c.height]);
       const box=await canvas.boundingBox(), [x,y]=pt;
       const actual=[box.x+x/w*box.width,box.y+y/h*box.height];
       assert(actual[0]>8&&actual[0]<836&&actual[1]>8&&actual[1]<382,'tap off active mobile viewport');
-      await page.touchscreen.tap(...actual);
+      return actual;
     }
+    async function tap(pt){await page.touchscreen.tap(...await css(pt));}
+    const guided=process.env.VC_REALM_CURRENT_CLEAN==='1', coords={};
     const screenshot=(tag)=>page.screenshot({path:'frontier-footprint-'+tag+'.png',timeout:10000});
     await wait(()=>window.__realmFootprintQA?.buttons?.begin_wardens,undefined,85000);
+    if(guided)coords.begin=await css((await read()).buttons.begin_wardens);
     await tap((await read()).buttons.begin_wardens);
     await wait(()=>{const s=window.__realmFootprintQA;return s.deployed&&s.faction==='wardens'&&s.buttons.barracks&&!s.placing;});
     const round=await read();
     assert.equal(round.home_only,true);
     assert.equal(round.own.length,0);
+    if(guided)coords.buildInitial=await css(round.buttons.barracks);
     await tap(round.buttons.barracks);
     await wait(()=>{const s=window.__realmFootprintQA;return s.placing&&s.kind==='barracks'&&s.plots.length===1&&s.wood>=70;});
     const armed=await read(), plot=armed.plots[0];
     assert.equal(armed.own.length,0);
     assert(plot.first.clear&&plot.first.visible&&plot.first.on_canvas);
     await screenshot('01-first-armed');
+    if(guided)coords.first=await css(plot.first.at);
     await tap(plot.first.at);
     await wait(()=>{const s=window.__realmFootprintQA;return s.own.length===1&&!s.placing;});
     const first=await read();
@@ -57,6 +62,7 @@ const viewport={width:844,height:390};
     await wait(()=>{const s=window.__realmFootprintQA;return s.completed_count===1&&s.wood>=70&&s.buttons.barracks;},undefined,200000);
     const woodReady=await read();
     assert(woodReady.deposited_wood>=65,'second barracks must be funded by actual home timber');
+    if(guided)coords.buildAgain=await css(woodReady.buttons.barracks);
     await tap(woodReady.buttons.barracks);
     await wait(()=>{const s=window.__realmFootprintQA;return s.placing&&s.plots.length===2;});
     const gap=await read(), pair=gap.plots.find(p=>p.side===plot.side);
@@ -65,6 +71,7 @@ const viewport={width:844,height:390};
       '2.30 old-valid plot is not an actionable overlap witness '+JSON.stringify(pair));
     assert(pair.wide.visible&&pair.wide.on_canvas&&pair.wide.old_valid&&pair.wide.clear,
       '2.85m plot is not eligible '+JSON.stringify(pair));
+    if(guided){coords.near=await css(pair.near.at);coords.wide=await css(pair.wide.at);}
     await tap(pair.near.at);
     await wait(pageInputs=>{
       const s=window.__realmFootprintQA;
@@ -99,6 +106,7 @@ const viewport={width:844,height:390};
       faction:done.faction,camera:gap.camera,provenance:{first:armed.sim_time,refusal:denied.sim_time,paid:paid.sim_time,complete:done.sim_time},
       first:done.own[0],near:pair.near.ground,wider:done.own[1],depositedWood:done.deposited_wood,debits:[70,0,70],ownedBarracks:done.completed_count};
     writeFileSync('frontier-footprint-proof.json',JSON.stringify(result,null,2)+'\n');
+    if(guided)writeFileSync('frontier-footprint-guide.json',JSON.stringify({sourceCommit,coords},null,2)+'\n');
     log(result);
   } catch(error){
     if(page){
