@@ -794,7 +794,7 @@ func refresh(delta:float):
 		var v:Dictionary=facilities[i]
 		var done:bool=s.done if staff_overview else seen_sites[i]
 		if done and v.model==null:
-			v.model=settlement.build(world,where(s.pos),s.kind,sim.players[s.owner].team)
+			v.model=settlement.build(world,where(s.pos),s.kind,sim.players[s.owner].team,true)
 			if v.model==null:v.model=v.foundation
 			v.model.scale=Vector3.ONE*1.40
 		var halted:=false
