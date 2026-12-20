@@ -1,6 +1,7 @@
 extends RefCounted
 const Grounding=preload("res://frontier_grounding.gd")
 ## Reusable authored architecture. Fallback is for offline debug only.
+const BarracksCote=preload("res://frontier_barracks_cote.gd")
 const ART="res://art/settlement/"
 const PIECES={
 	"cottage":["cottage.glb",0.84,0.796,0.15],
@@ -33,4 +34,6 @@ func build(parent:Node3D,position:Vector3,kind:String,team:int)->Node3D:
 	module.scale=Vector3.ONE*config[1];module.position.y=config[2]
 	module.rotation.y=config[3]
 	Grounding.apply(n,key)
+	if kind=="barracks":
+		BarracksCote.new().mount(n,Color("#4b899e") if team==0 else Color("#ac6848"))
 	return n

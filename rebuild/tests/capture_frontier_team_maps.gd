@@ -102,12 +102,19 @@ func run():
 		var base_name:="team-%d-home-844x390.png" % count
 		if not await capture(out.path_join(base_name)):quit(1);return
 		var overview_home_tick:int=view.sim.ticks
+		var worker:int=view.sim.players[0].worker_ids[0]
+		view.selected=worker
+		view.command("barracks")
+		view.refresh(0.0)
+		if view.pending!="barracks" or view.sim.ticks!=overview_home_tick or not view.sim.sites.is_empty():quit(1);return
+		var build_name:="team-%d-build-suggestions-844x390.png" % count
+		if not await capture(out.path_join(build_name)):quit(1);return
 		var center:Dictionary=await capture_center(view,count,out,logical,scale)
 		if center.is_empty():
 			printerr("Normal-zoom Crown Court capture did not satisfy authentic scouting checks for ",count)
 			quit(1);return
 		manifests.append({"count":count,"camera_scene":"frontier_team_view.tscn",
-			"frame":[844,390],"logical_view":[logical.position.x,logical.position.y,logical.size.x,logical.size.y],"overview_is_staff_only":true,"home_uses_player_fog":true,"sim_tick":overview_home_tick,"keeps":keeps,"scouted_center":center,"files":[name,base_name,center.file]})
+			"frame":[844,390],"logical_view":[logical.position.x,logical.position.y,logical.size.x,logical.size.y],"overview_is_staff_only":true,"home_uses_player_fog":true,"sim_tick":overview_home_tick,"keeps":keeps,"scouted_center":center,"build_suggestions":{"selected":worker,"sim_tick":overview_home_tick,"file":build_name},"files":[name,base_name,center.file,build_name]})
 	var file:=FileAccess.open(out.path_join("capture-states.json"),FileAccess.WRITE)
 	if file==null:quit(1);return
 	file.store_string(JSON.stringify({"scope":"scripted desktop render of playable prototype at setup and after real simulated scouting orders; not a phone or public browser release",

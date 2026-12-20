@@ -168,7 +168,7 @@ func open_map(count:int)->bool:
 		flags[i]=marker
 		flag_pieces[i]=[marker]
 	for pad in sim.map.seats[seat].yards:
-		yard_nodes.append(box(where(pad)+Vector3.UP*0.028,Vector3(3.35,0.026,3.35),Color("#aa9768")))
+		yard_nodes.append(draw_yard_hint(where(pad)))
 	make_ui()
 	refresh(0.0)
 	return true
@@ -218,6 +218,36 @@ func sphere(p:Vector3,size:Vector3,tint:Color)->MeshInstance3D:
 	var thing=mesh_at(p,mesh,tint)
 	thing.scale=size
 	return thing
+
+## Optional suggested plots, not world blockers and not a filled footprint.
+func draw_yard_hint(at:Vector3)->MeshInstance3D:
+	var mesh:=SurfaceTool.new()
+	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+	const EDGE:=1.67
+	const WIDTH:=0.095
+	const LEG:=0.59
+	# Four thin brackets leave the floor, grass and workers readable underneath.
+	for sx in [-1.0,1.0]:
+		for sz in [-1.0,1.0]:
+			var x:float=sx*EDGE
+			var z:float=sz*EDGE
+			yard_stroke(mesh,Vector2(x,z),Vector2(x-sx*LEG,z-sz*WIDTH))
+			yard_stroke(mesh,Vector2(x,z-sz*WIDTH),Vector2(x-sx*WIDTH,z-sz*LEG))
+	var marker=mesh_at(at+Vector3.UP*0.045,mesh.commit(),Color("#c9a565"))
+	var ink:=StandardMaterial3D.new()
+	ink.albedo_color=Color("#c9a565")
+	ink.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	ink.cull_mode=BaseMaterial3D.CULL_DISABLED
+	marker.material_override=ink
+	marker.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return marker
+
+func yard_stroke(mesh:SurfaceTool,a:Vector2,b:Vector2):
+	var p:=Vector3(a.x,0,a.y)
+	var q:=Vector3(b.x,0,a.y)
+	var r:=Vector3(b.x,0,b.y)
+	var s:=Vector3(a.x,0,b.y)
+	for v in [p,q,r,p,r,s]:mesh.add_vertex(v)
 
 func draw_ground():
 	terrain_art=Terrain.new()
@@ -406,7 +436,7 @@ func command(action:String):
 			pan(Vector3.ZERO)
 		"barracks","stable":
 			pending=action
-			status="點金色建地選址，必須先選未負重嘅村民。"
+			status="揀村民，點可見空地。金框只係建議位。"
 		_:
 			for i in sim.sites.size():
 				if sim.train(seat,i,action):
