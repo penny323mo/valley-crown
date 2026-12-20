@@ -12,6 +12,12 @@ func advance(m:RefCounted,bots:RefCounted,count:int):
 func run():
 	var m=Match.new()
 	assert(m.setup(6))
+	# Pin deliberate conventional lumber orders for this hostile frontage drill.
+	# Normal new-start economy is tested separately by the paid settlement stress.
+	# The drill must not depend on whatever split default the game ships next.
+	for starting in m.players:
+		var cutter:int=starting.worker_ids[3]
+		assert(m.gather(starting.seat,cutter,starting.stocks[1]))
 	var bots=AI.new(m,0,1)
 	advance(m,bots,35)
 	var owner:Dictionary=m.players[0]

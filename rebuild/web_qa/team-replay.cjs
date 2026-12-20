@@ -181,6 +181,9 @@ async function freeGround(page,n) {
     throw Error('no paid open-ground foundation after four bounded real-touch attempts');
   }
   assert.equal(paid.sites.length,1);
+  assert.equal(paid.players,n,'placement changed the active map');
+  assert.deepEqual(paid.focus,armed.focus,'placement moved the camera');
+  assert.equal(paid.zoom,armed.zoom,'placement changed camera zoom');
   assert.equal(paid.pending,'');
   const [site]=paid.sites;
   assert.equal(site.kind,'barracks');
