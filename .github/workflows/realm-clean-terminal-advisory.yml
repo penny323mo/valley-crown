@@ -1,0 +1,145 @@
+name: Verify pinned clean Realm terminal (advisory)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/realm-clean-terminal-advisory.yml'
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: pinned-e4ed-realm-terminal
+  cancel-in-progress: false
+
+jobs:
+  clean-terminal:
+    if: >-
+      github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && github.event.head_commit != null &&
+        contains(github.event.head_commit.message, '[realm-frozen-terminal]')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      REALM_SOURCE: e4ed75e8ada48df3ea857d5143f76cb11951d5a4
+      REALM_RUN: '50654740113'
+      REALM_ARTIFACT: '17378141271'
+      REALM_ZIP_SHA: 1af36879e543ab4411b55c6a65e6307308cd5955082864cee7bb6ff3862b1e74
+    steps:
+      - name: Check out advisory harness only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: rebuild/web_qa/realm-clean-terminal.cjs
+          sparse-checkout-cone-mode: false
+      - name: Check exact head-commit opt-in
+        id: optin
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess
+          allowed = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch"
+          if os.environ["GITHUB_EVENT_NAME"] == "push":
+              with open(os.environ["GITHUB_EVENT_PATH"]) as event_file:
+                  event = json.load(event_file)
+              head = event.get("head_commit") or {}
+              path = ".github/workflows/realm-clean-terminal-advisory.yml"
+              actual = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+              assert event.get("after") == actual == head.get("id")
+              own_changes = subprocess.check_output(
+                  ["git", "diff", "--name-only", "--diff-filter=AM", "HEAD^", "HEAD", "--", path],
+                  text=True,
+              ).splitlines()
+              # Actions expression contains() is case-insensitive; recheck
+              # exact case and the head diff, not the cumulative push range.
+              allowed = path in own_changes and "[realm-frozen-terminal]" in head.get("message", "")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("enabled=" + ("true" if allowed else "false") + "\n")
+          PY
+      - name: Download and validate the pinned historical artifact
+        if: steps.optin.outputs.enabled == 'true'
+        shell: bash
+        env:
+          ACTIONS_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/realm-terminal"
+          mkdir -p "$work/out"
+          api="https://api.github.com/repos/penny323mo/valley-crown/actions/artifacts/$REALM_ARTIFACT"
+          request() {
+            curl --fail --silent --show-error --proto '=https' --proto-redir '=https' \
+              --connect-timeout 15 --max-time 150 --retry 2 --max-filesize 40000000 \
+              -H "Authorization: Bearer $ACTIONS_READ_TOKEN" \
+              -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' "$@"
+          }
+          request "$api" -o "$work/metadata.json"
+          python3 - "$work/metadata.json" <<'PY'
+          import json, os, sys
+          d = json.load(open(sys.argv[1]))
+          assert d["id"] == int(os.environ["REALM_ARTIFACT"]) and d["expired"] is False
+          assert d["name"] == "frontier-web-replay-realm-footprint"
+          assert d["workflow_run"]["id"] == int(os.environ["REALM_RUN"])
+          assert d["workflow_run"]["head_sha"] == os.environ["REALM_SOURCE"]
+          assert d["workflow_run"]["repository_id"] == d["workflow_run"]["head_repository_id"] == 1448921570
+          assert d["digest"] == "sha256:" + os.environ["REALM_ZIP_SHA"]
+          PY
+          # Curl's ordinary HTTPS redirect handling strips Authorization on
+          # cross-origin redirects. Do not use --location-trusted or print headers.
+          request --location --max-redirs 3 "$api/zip" -o "$work/realm-e4ed.zip"
+          printf '%s  %s\n' "$REALM_ZIP_SHA" "$work/realm-e4ed.zip" | sha256sum --strict --check
+      - name: Prepare isolated Chromium tooling
+        if: steps.optin.outputs.enabled == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/realm-terminal"
+          cp "$GITHUB_WORKSPACE/rebuild/web_qa/realm-clean-terminal.cjs" .
+          npm install --no-audit --no-fund --save-exact playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m venv py
+          py/bin/python -m pip install --disable-pip-version-check pillow==11.3.0
+      - name: Observe natural terminal and use the real Restart button
+        if: steps.optin.outputs.enabled == 'true'
+        id: terminal
+        continue-on-error: true
+        shell: bash
+        env:
+          VC_REALM_TERMINAL_WALL_MS: '1200000'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/realm-terminal"
+          export PATH="$PWD/py/bin:$PATH"
+          # Renderer entry, 20 minute natural-match observation and restart
+          # are bounded independently of the 30 minute job watchdog.
+          timeout 24m node realm-clean-terminal.cjs "$PWD/realm-e4ed.zip" "$PWD/out" 2>&1 | tee "$PWD/out/terminal.log"
+      - name: Describe the advisory result
+        if: always() && steps.optin.outputs.enabled == 'true'
+        shell: bash
+        env:
+          OBSERVATION: ${{ steps.terminal.outcome }}
+        run: |
+          {
+            echo '### Advisory pinned 2-player Realm terminal observation'
+            echo '- This run does not publish, change the game, or promote a release.'
+            echo '- Browses only exact 2-player production bytes served by localhost; not Safari, physical iPhone, current main, or public Pages.'
+            echo '- The older canvas/result-button calibration is provisional; a miss or timeout is inconclusive, never a synthesized result.'
+            printf -- '- Terminal probe step outcome: %s\n' "${OBSERVATION:-not-run}"
+            echo '- On a pass, confirm the actual winner/reason in the genuine result screenshot; this harness does not OCR the title.'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save advisory browser evidence
+        if: always() && steps.optin.outputs.enabled == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: realm-e4ed-clean-terminal-advisory
+          path: |
+            ${{ runner.temp }}/realm-terminal/out/realm-clean-terminal-*.png
+            ${{ runner.temp }}/realm-terminal/out/realm-clean-terminal-receipt.json
+            ${{ runner.temp }}/realm-terminal/out/terminal.log
+          if-no-files-found: warn
+          retention-days: 7
