@@ -12,7 +12,7 @@ const FACTIONS = {
 }
 const HOLD_SECONDS=120.0
 const SITES = [Vector2(108,270),Vector2(289,118),Vector2(460,371),Vector2(650,116),Vector2(804,270)]
-const FIELD = Rect2(22,88,916,335)
+const FIELD = Rect2(22,52,916,407)
 const COUNTER = {"spear":"horse","bow":"spear","horse":"bow"}
 const STOCK = [[90,95,42],[70,150,33],[130,65,95],[70,150,33],[90,95,42]]
 var sides=[]

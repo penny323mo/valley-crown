@@ -8,12 +8,12 @@ var grid=AStarGrid2D.new()
 var shallow=false
 func _init(enable_ford:bool=false):
 	shallow=enable_ford
-	grid.region=Rect2i(2,8,92,35)
+	grid.region=Rect2i(2,5,92,42)
 	grid.cell_size=Vector2(10,10)
 	grid.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	grid.update()
-	for y in range(8,43):
-		for x in range(2,94):
+	for y in range(grid.region.position.y,grid.region.end.y):
+		for x in range(grid.region.position.x,grid.region.end.x):
 			var p=Vector2(x,y)*10
 			if is_water(p):grid.set_point_solid(Vector2i(x,y))
 			elif ford_ground(p):grid.set_point_weight_scale(Vector2i(x,y),1.30)
@@ -30,7 +30,7 @@ func channel(p:Vector2)->bool:
 		if Geometry2D.get_closest_point_to_segment(p,BENDS[i],BENDS[i+1]).distance_to(p)<30.0:return true
 	return false
 func nearest(p:Vector2)->Vector2i:
-	var id=Vector2i((p/10.0).round()).clamp(Vector2i(2,8),Vector2i(93,42))
+	var id=Vector2i((p/10.0).round()).clamp(grid.region.position,grid.region.end-Vector2i.ONE)
 	if not grid.is_point_solid(id):return id
 	var candidate=id
 	var best=INF

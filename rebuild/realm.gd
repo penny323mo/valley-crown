@@ -154,7 +154,7 @@ func refresh_map_camera():
 func map_recenter(point:Vector2):
 	if not overview.visible or not point.is_finite():return
 	var center=field(point)
-	pan=Vector2(center.x,center.z).clamp(Vector2(-10,-6),Vector2(10,6))
+	pan=Vector2(center.x,center.z).clamp(Vector2(-10,-7),Vector2(10,7))
 	frame_camera()
 
 func field(v:Vector2)->Vector3:return Vector3((v.x-480.0)/33.0,0,(v.y-255.0)/33.0)
@@ -249,6 +249,17 @@ func resource_layout():
 			pockets.append(obj)
 			obstacles.append(pt)
 		resource_views.append(pockets)
+func reserved_home_meadow(p:Vector2)->bool:
+	# Keep two broad shoulders off each home road free of blocking forest.
+	# Resource deposits, keep, workshops and ford remain at their old anchors.
+	for home in [0,4]:
+		var inward:float=1.0 if home==0 else -1.0
+		for flank in [-1.0,1.0]:
+			var center:Vector2=Match.SITES[home]+Vector2(inward*95.0,flank*116.0)
+			var rel:Vector2=(p-center)/Vector2(107.0,77.0)
+			if rel.length_squared()<1.0:return true
+	return false
+
 func landscape():
 	buildings=Node3D.new();add_child(buildings)
 	world_units=Node3D.new();add_child(world_units)
@@ -279,13 +290,14 @@ func landscape():
 	for i in 126:
 		var x=rng.randf_range(-15.7,15.7);var z=rng.randf_range(-10,10)
 		if (absf(x)>12.1 or absf(z)>5.1 or (absf(x)>4.1 and z<-2.2)) and Match.SITES.all(func(v):return field(v).distance_to(Vector3(x,0,z))>1.7):
-			tree(Vector3(x,0,z))
+			if not reserved_home_meadow(board(Vector3(x,0,z))):tree(Vector3(x,0,z))
 	for i in 39:
 		var x=rng.randf_range(-15,15);var z=rng.randf_range(-9,9)
 		if absf(x)>13 or absf(z)>6:
 			var radius=rng.randf_range(0.28,0.68)
 			var height=rng.randf_range(0.37,0.85)
 			var yaw=rng.randf_range(0,TAU)
+			if reserved_home_meadow(board(Vector3(x,0,z))):continue
 			var rock=flora.boulder(self,Vector3(x,0,z),2.0*radius,i)
 			if rock==null:
 				rock=pillar(self,Vector3(x,0.11,z),radius,height,"#77796d",0.52,6)
@@ -814,7 +826,7 @@ func camera_gesture(delta:Vector2,ratio:float,center:Vector2):
 	var under=position_from_pixel(center)
 	if anchored!=null and under!=null:
 		pan+=Vector2(anchored.x-under.x,anchored.z-under.z)
-		pan=pan.clamp(Vector2(-10,-6),Vector2(10,6))
+		pan=pan.clamp(Vector2(-10,-7),Vector2(10,7))
 		frame_camera()
 func world_box(bounds:Rect2):
 	selected=m.troops.filter(func(u):return u.team==0 and bounds.has_point(camera.unproject_position(field(u.pos)))).map(func(u):return u.id)
