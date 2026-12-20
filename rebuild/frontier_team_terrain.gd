@@ -103,12 +103,12 @@ func _dirt_signal(p:Vector2)->Vector2:
 			dist_trail=minf(dist_trail,_nearest_segment(p,last,b))
 	return Vector2(1.0-smoothstep(0.85,2.25,dist_main+jitter),1.0-smoothstep(0.33,1.42,dist_trail+jitter))
 
-func _sample(p:Vector2,dy:float,exterior:float)->Color:
+func _sample(p:Vector2,dy:float,exterior:float,lanes_mask:Vector2)->Color:
 	# Broad variation (not 1px dots) keeps unit silhouettes legible over the
 	# brightest fields. Track shoulders are muted ochre, not lines of light.
 	var broad:=0.5+0.15*sin(p.x*0.109+p.y*0.137)+0.12*cos(p.y*0.209-p.x*0.15)+0.06*sin(p.x*0.30)*cos(p.y*0.31)
 	var grass:=GRASS.lerp(FIELD,clampf(broad,0.0,1.0))
-	var tracks:=_dirt_signal(p)*(1.0-dy)
+	var tracks:=lanes_mask*(1.0-dy)
 	var center:float=p.length()
 	if center<6.0:tracks.x=maxf(tracks.x,0.70*(1.0-smoothstep(2.0,5.7,center)))
 	var approach:=0.0
@@ -134,12 +134,17 @@ func _vertex(st:SurfaceTool,angle_id:int,row:int):
 	var bank:=ridge*(0.44+0.24*(sin(p.x*0.51+p.y*0.41)+1.0))
 	var h:=bank + smoothstep(1.0,4.5,beyond)*0.50
 	if shore<2.0:h=lerpf(-0.67,h,smoothstep(0.0,2.0,shore))
-	var tint:=_sample(p,ridge,beyond)
+	var lanes_mask:=_dirt_signal(p)
+	var tint:=_sample(p,ridge,beyond,lanes_mask)
 	# Blue-grey wet-rock band grounds the contour into the basin with the
 	# existing shared vertices and no transparent overlay or extra surfaces.
 	tint=tint.lerp(Color("#485857"), (1.0-smoothstep(0.38,2.45,shore))*0.76)
 	st.set_color(tint)
+	# Reuse the actual walkable central approach network, not decorative road
+	# decal geometry. UV2 carries only a visual stone and earth coverage.
+	var walkable:=float(lanes_mask!=Vector2.ZERO and layout.can_walk(_cell(p)))
 	st.set_uv(p)
+	st.set_uv2(Vector2(lanes_mask.x, maxf(lanes_mask.y,lanes_mask.x*0.68))*walkable*(1.0-ridge))
 	st.add_vertex(Vector3(p.x,h,p.y))
 
 func update_soft_sight(image:Image):

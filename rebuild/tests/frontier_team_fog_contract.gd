@@ -25,7 +25,20 @@ func run():
 		var flag:Dictionary=s.outposts[0]
 		expect(not view.staff_overview and not view.visible_now(flag.pos) and not view.flags[0].visible,"unscouted flag hidden by default")
 		expect(not view.keep_views[enemy].visible and not view.resource_views[enemy_pile][0].visible,"unscouted rival keep and pile hidden")
-		expect(view.keep_views[0].visible and view.resource_views[s.players[0].stocks[0]][0].visible,"own known town and starting stock still usable")
+		var own_id:int=s.players[0].stocks[0]
+		var own:Dictionary=s.stock[own_id]
+		var own_marks:Array=view.build_map_marks().filter(func(mark):return mark.kind=="stock" and mark.id==own_id)
+		expect(view.keep_views[0].visible and own_marks.size()==1 and
+			view.seen_stocks[own_id]==own.left,"own known starting stock remains available on tactical map")
+		expect(view.resource_views[own_id][0].visible==(view.sight_then[s.map.index(own.pos)]>0),
+			"own stock does not float over unexplored territory")
+		var original:Vector2i=scout.pos
+		scout.pos=own.pos
+		view.refresh(0)
+		expect(view.visible_now(own.pos) and view.resource_views[own_id][0].visible,
+			"scout seeing own resource shows actual world model")
+		scout.pos=original
+		view.refresh(0)
 		expect(s.build(enemy,player.worker_ids[0],"barracks",0),"hostile worker pays for genuine foundation")
 		view.refresh(0)
 		expect(not view.facilities.has(0),"unscouted hostile site must not instantiate even a foundation")

@@ -52,6 +52,57 @@ vec3 crown_forecourt(vec2 p,vec3 soil,float grain) {
 	float edge = 1.0-smoothstep(2.15,4.20,d+(wear-0.5)*0.76);
 	return mix(soil,laid,edge);
 }
+// Original packed earth and split-slab road on the existing ground mesh.
+vec3 lane_material(vec2 p,vec3 soil,float grain,vec2 coverage) {
+	float earth=smoothstep(0.08,0.73,coverage.y);
+	float center=smoothstep(0.19,0.70,coverage.x);
+	vec3 dry_earth=vec3(0.39,0.34,0.26);
+	soil=mix(soil,dry_earth,0.66*earth);
+	if (center<0.015) {
+		return soil;
+	}
+	// Align every course to the real central approach: 4 cardinal or
+	// 6 axial radials. All inputs are local material coordinates.
+	// The largest absolute projection selects the same bin as nearest
+	// angular approach. At boundaries consistently prefer the first axis.
+	vec2 axis=vec2(1.0,0.0);
+	float axial=p.x;
+	if (!hex_layout) {
+		if (abs(p.y)>abs(axial)) {
+			axis=vec2(0.0,1.0);
+			axial=p.y;
+		}
+	} else {
+		vec2 rising=vec2(0.5,0.8660254038);
+		vec2 falling=vec2(-0.5,0.8660254038);
+		float rise=dot(p,rising);
+		float fall=dot(p,falling);
+		if (abs(rise)>abs(axial)) {
+			axis=rising;
+			axial=rise;
+		}
+		if (abs(fall)>abs(axial)) {
+			axis=falling;
+			axial=fall;
+		}
+	}
+	vec2 forward=axial<0.0 ? -axis : axis;
+	vec2 lane=vec2(dot(p,forward),dot(p,vec2(-forward.y,forward.x)));
+	vec2 q=lane*vec2(2.12,1.72);
+	q+=vec2(0.23*sin(lane.x*2.79+lane.y*4.1),0.19*sin(lane.x*3.24-lane.y*2.5));
+	q.x+=height_hash(vec2(floor(q.y),73.0));
+	vec2 block=floor(q);
+	vec2 inside=fract(q);
+	vec2 edge=min(inside,1.0-inside);
+	float near_joint=min(edge.x,edge.y)+(max(edge.x,edge.y)-0.5)*0.14;
+	float joint=smoothstep(0.02,0.18,near_joint);
+	joint=mix(joint,0.79,smoothstep(0.17,0.50,grain));
+	float stone_id=height_hash(block+17.5);
+	vec3 stone=mix(vec3(0.34,0.355,0.32),vec3(0.47,0.46,0.41), stone_id);
+	vec3 laid=mix(soil*0.92,stone,0.91*joint);
+	float broken=0.76+0.24*height_hash(floor(p*0.91));
+	return mix(soil,laid,center*broken);
+}
 vec3 output_color(vec3 srgb) {
 	if (OUTPUT_IS_SRGB) {
 		return srgb;
@@ -99,7 +150,14 @@ float inside_fog_fade(vec2 p,float legal_sight) {
 	float local=texture(sight_soft,uv).r;
 	// The nearest-cell mask has already accepted this pixel. Linear sight
 	// can darken it, but never decides which pixels can show terrain.
-	return smoothstep(0.47,0.82,local/max(legal_sight,0.25));
+	float edge=local/max(legal_sight,0.25);
+	// Satin fog eats back into only the authorized terrain. Interior fully
+	// revealed fragments are unchanged; border breakup never samples terrain.
+	if (edge >= 0.995) {
+		return 1.0;
+	}
+	float curl=(rolling(p*0.78)-0.5)*0.18;
+	return smoothstep(0.54,0.99,edge+curl);
 }
 void vertex() {
 	terrain_position=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
@@ -133,6 +191,7 @@ void fragment() {
 			float broad=rolling(p*0.17)-0.5;
 			tone *= 1.0+0.16*broad+0.086*mid+0.064*fine;
 			if (!decor) {
+				tone=lane_material(p,tone,grain,UV2);
 				tone=crown_forecourt(p,tone,grain);
 			}
 			tone=output_color(tone);

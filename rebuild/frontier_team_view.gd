@@ -718,6 +718,12 @@ func map_point(p:Vector2i)->Vector2:
 
 func build_map_marks()->Array:
 	var items:Array=[]
+	var resource_colors:=[Color("#b5ae69"),Color("#91ae76"),Color("#b39b83")]
+	# The player already knows their starting resource plots. On unrevealed
+	# terrain represent that knowledge on the map, not as floating world models.
+	for pile in sim.stock:
+		if pile.owner!=seat or pile.source>=0 or seen_stocks.get(pile.id,0)<=0:continue
+		items.append({"kind":"stock","id":pile.id,"where":map_point(pile.pos),"tint":resource_colors[pile.kind]})
 	for keep in sim.players:
 		if seen_keeps.get(keep.seat,false):
 			items.append({"kind":"keep","id":keep.seat,"where":map_point(keep.keep),"tint":TEAMS[keep.team]})
@@ -802,7 +808,8 @@ func refresh(delta:float):
 		var pile:Dictionary=sim.stock[pile_id]
 		if pile.owner==seat or visible_now(pile.pos):seen_stocks[pile_id]=pile.left
 		var remaining:int=pile.left if staff_overview else seen_stocks.get(pile_id,0)
-		for piece in resource_views[pile_id]:piece.visible=remaining>0
+		var explored:=sight_then[sim.map.index(pile.pos)]>0
+		for piece in resource_views[pile_id]:piece.visible=remaining>0 and (staff_overview or explored)
 	for i in flags:
 		var flag:Dictionary=sim.outposts[i]
 		if visible_now(flag.pos):seen_flags[i]=flag.owner

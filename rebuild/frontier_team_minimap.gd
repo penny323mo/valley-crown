@@ -51,6 +51,8 @@ func _draw():
 			draw_rect(Rect2(p-Vector2.ONE*3.1,Vector2.ONE*6.2),mark.tint)
 		elif mark.kind=="flag":
 			draw_colored_polygon(PackedVector2Array([p+Vector2(0,-3.5),p+Vector2(3.5,0),p+Vector2(0,3.5),p+Vector2(-3.5,0)]),mark.tint)
+		elif mark.kind=="stock":
+			draw_rect(Rect2(p-Vector2.ONE*1.3,Vector2.ONE*2.6),mark.tint)
 		else:draw_circle(p,1.7,mark.tint,true,-1.0,true)
 	var frame:=Rect2(screen_at(focus-visible_box*0.5),visible_box/bounds.size*r.size).intersection(r)
 	if frame.has_area():draw_rect(frame,Color("#e6d7a8"),false,1.0)
