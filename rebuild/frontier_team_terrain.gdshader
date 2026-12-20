@@ -25,6 +25,32 @@ float rolling(vec2 p) {
 	return mix(mix(height_hash(cell),height_hash(cell+vec2(1,0)),f.x),
 	           mix(height_hash(cell+vec2(0,1)),height_hash(cell+vec2(1)),f.x),f.y);
 }
+// A worn original stone forecourt around the central flag, attached to
+// terrain shading rather than another mesh. It has no nav or fog inputs.
+vec3 crown_forecourt(vec2 p,vec3 soil,float grain) {
+	vec2 center = vec2(p.x*0.92,p.y*1.06);
+	float d = length(center);
+	if (d > 4.4) {
+		return soil;
+	}
+	// Uneven alternating courses with eroded edges. At phone scale tone and
+	// outline remain legible after removing sub-pixel seams.
+	float wear = rolling(p*1.35);
+	vec2 q = p*vec2(1.60,2.35);
+	q.x += 0.5*mod(floor(q.y),2.0);
+	vec2 block = floor(q);
+	vec2 uv = fract(q);
+	vec2 rim = min(uv,1.0-uv);
+	float joint = smoothstep(0.04,0.115,min(rim.x,rim.y));
+	joint = mix(joint,0.82,smoothstep(0.23,0.72,grain));
+	vec3 stone = mix(vec3(0.32,0.30,0.23),vec3(0.59,0.53,0.41),0.28+0.57*height_hash(block));
+	stone *= 0.90+0.16*wear;
+	vec3 laid = mix(soil*0.84,stone,joint);
+	float border = 1.0-smoothstep(0.06,0.28,abs(d-2.89));
+	laid = mix(laid,mix(vec3(0.33,0.28,0.21),vec3(0.51,0.45,0.33),wear),border*0.42);
+	float edge = 1.0-smoothstep(2.15,4.20,d+(wear-0.5)*0.76);
+	return mix(soil,laid,edge);
+}
 vec3 output_color(vec3 srgb) {
 	if (OUTPUT_IS_SRGB) {
 		return srgb;
@@ -90,6 +116,9 @@ void fragment() {
 			float fine=(rolling(p*2.6)-0.5)*(1.0-smoothstep(0.18,0.68,grain));
 			float broad=rolling(p*0.17)-0.5;
 			tone *= 1.0+0.16*broad+0.086*mid+0.064*fine;
+			if (!decor) {
+				tone=crown_forecourt(p,tone,grain);
+			}
 			tone=output_color(tone);
 		}
 		float known=step(0.75,sight);
