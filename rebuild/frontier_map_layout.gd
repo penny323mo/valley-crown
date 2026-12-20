@@ -61,7 +61,10 @@ func setup(count:int)->bool:
 		for offset in (HEX_PADS if hex else SQUARE_PADS):
 			yards.append(keep+rotate(offset,turns))
 		for row in PILES:
-			var target=keep+rotate(row[0],turns)
+			var offset:Vector2i=row[0]
+			# Keep both stocks and all yards; open one axial tile at the 4-seat inside choke.
+			if count==4 and offset==Vector2i(-16,0):offset.x-=1
+			var target=keep+rotate(offset,turns)
 			resources.append({"cell":target,"kind":row[1],"amount":row[2]})
 			for p in area(target,2):solid[index(p)]=1
 		for p in area(keep,2):solid[index(p)]=1

@@ -57,7 +57,7 @@ func snapshot():
 			var clearance:=999
 			for pad in map.seats[0].yards:
 				clearance=mini(clearance,map.distance(pad-cell))
-			var footprint:Array=map.area(cell,map.yard_radius)
+			var footprint:Array=view.sim.site_footprint("barracks",cell)
 			var terrain_clear:bool=footprint.all(func(p):return view.sim._free(p))
 			var protected:bool=view.sim.outposts.any(func(p):return map.distance(cell-p.pos)<=map.yard_radius+2)
 			protected=protected or view.sim.players.any(func(p):return map.distance(cell-p.entry)<=map.yard_radius+1)
@@ -65,7 +65,7 @@ func snapshot():
 			for actor in view.sim.people.values():
 				if actor.hp>0 and actor.pos in footprint:occupied+=1
 			var plot={"cell":[cell.x,cell.y],"at":xy(screen*view.camera.unproject_position(view.where(cell))),
-				"clearance":clearance,"yard_radius":map.yard_radius,"visible":view.visible_now(cell),"occupied":occupied,
+				"clearance":clearance,"yard_radius":map.yard_radius,"visible":footprint.all(func(p):return view.visible_now(p)),"occupied":occupied,
 				"terrain_clear":terrain_clear and not protected,"control":cell==control}
 			if cell==control:free_plot=plot
 			free_plots.append(plot)

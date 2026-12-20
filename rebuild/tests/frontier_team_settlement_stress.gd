@@ -49,7 +49,8 @@ func run_case(count:int):
 		if not check(a.id!=b.id and a.pos!=b.pos and a.owner==player.seat and b.owner==player.seat and a.kind==1 and b.kind==1 and a.left==140 and b.left==140,"Expected two distinct own finite forests per seat"):return
 		var first:Dictionary=g._search(player.entry,g.map.area(a.pos,3))
 		var second:Dictionary=g._search(player.entry,g.map.area(b.pos,3))
-		if not check(not first.is_empty() and not second.is_empty() and first.cells.size()+second.cells.size()==29,"Opening forest travel differs by seat"):return
+		var expected_near:int=10 if count==4 else 9
+		if not check(not first.is_empty() and not second.is_empty() and first.cells.size()==expected_near and second.cells.size()==20,"Opening forest routes differ from the authored per-seat layout"):return
 		opening_forests.append([first.cells.size(),second.cells.size()])
 	var roles:Array[int]=[0,floori(float(count)*0.5)]
 	if OS.get_environment("VC_STRESS_DEFAULT_GATHER")!="1":

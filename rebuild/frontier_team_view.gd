@@ -643,13 +643,12 @@ func suggested_pad_blocked_by_selected_builder(kind:String,pad:int)->bool:
 	var bank:Array=sim.bank(seat)
 	if range(price.size()).any(func(i):return bank[i]<price[i]):return false
 	var center:Vector2i=yards[pad]
-	var footprint:Array=sim.map.area(center,sim.map.yard_radius)
+	var footprint:Array=sim.site_footprint(kind,center,true)
 	if not actor.pos in footprint:return false
 	if not footprint.all(func(p):return sim._free(p) and visible_now(p)):return false
 	for person in sim.people.values():
 		if person.id!=worker and person.hp>0.0 and person.pos in footprint:return false
-	var rim:Array=sim.map.area(center,sim.map.yard_radius+1).filter(func(p):
-		return sim.map.distance(p-center)==sim.map.yard_radius+1 and visible_now(p) and sim._free(p))
+	var rim:Array=sim.site_contact(kind,center,true).filter(func(p):return visible_now(p) and sim._free(p))
 	var route:Dictionary=sim._search(actor.pos,rim)
 	return not route.is_empty() and route.cells.all(func(p):return visible_now(p))
 
@@ -790,7 +789,8 @@ func refresh(delta:float):
 				if hidden.model!=null:hidden.model.visible=false
 			continue
 		if not facilities.has(i):
-			facilities[i]={"foundation":box(where(s.pos)+Vector3.UP*0.095,Vector3(3.5,0.19,3.4),Color("#927955")),"model":null}
+			var ground:Vector2=sim.foundation_size(s.kind,s.get("legacy_pad",false))
+			facilities[i]={"foundation":box(where(s.pos)+Vector3.UP*0.095,Vector3(ground.x,0.19,ground.y),Color("#927955")),"model":null}
 		var v:Dictionary=facilities[i]
 		var done:bool=s.done if staff_overview else seen_sites[i]
 		if done and v.model==null:

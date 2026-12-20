@@ -2,6 +2,7 @@ extends RefCounted
 ## Native team simulation prototype, intentionally not connected to the live
 ## two-player Realm. Commands are seat-authorized; this is not a network server.
 const Layout=preload("res://frontier_map_layout.gd")
+const Footprint=preload("res://frontier_team_role_occupancy.gd")
 const DT=0.1
 const HOLD=120.0
 const CLAIM_PRICE=[15,25,0]
@@ -29,6 +30,7 @@ var stock:Array=[]
 var outposts:Array=[]
 var sites:Array=[]
 var blockers:Dictionary={}
+var role_masks:Dictionary={}
 var deployment_reachable:Dictionary={}
 var deployment_dirty:=true
 var next_id=1
@@ -44,6 +46,8 @@ func setup(count:int)->bool:
 	if not map.setup(count):return false
 	team_report=map.describe_teams()
 	if not team_report.valid:return false
+	role_masks.clear()
+	for kind in BUILD:role_masks[kind]=Footprint.cells(map,kind,true)
 	players.clear()
 	people.clear()
 	stock.clear()
@@ -256,6 +260,9 @@ func build_open(seat:int,worker:int,kind:String,center:Vector2i)->bool:
 	# placement API used by existing bots and older clients stays unchanged.
 	var a=_actor(seat,worker,true)
 	if a.is_empty() or a.mode=="build" or not BUILD.has(kind) or not _visible(seat,center):return false
+	# A partly fogged foundation cannot probe hidden unit or building occupancy.
+	for cell in site_footprint(kind,center):
+		if not _visible(seat,cell):return false
 	for flag in outposts:
 		if map.distance(center-flag.pos)<=map.yard_radius+2:return false
 	for player in players:
@@ -286,10 +293,26 @@ func _open_routes_survive(origin:Vector2i)->bool:
 		if not map.area(pile.pos,3).any(func(cell):return seen.has(cell)):return false
 	return true
 
+func site_footprint(kind:String,center:Vector2i,legacy_pad:bool=false)->Array[Vector2i]:
+	if legacy_pad:return map.area(center,map.yard_radius)
+	var cells:Array[Vector2i]=[]
+	for offset in role_masks[kind]:cells.append(center+offset)
+	return cells
+
+func site_contact(kind:String,center:Vector2i,legacy_pad:bool=false)->Array[Vector2i]:
+	if legacy_pad:
+		var radius:int=map.yard_radius+1
+		return map.area(center,radius).filter(func(p):return map.distance(p-center)==radius)
+	return Footprint.perimeter(map,role_masks[kind],center)
+
+func foundation_size(kind:String,legacy_pad:bool=false)->Vector2:
+	if legacy_pad:return Vector2(3.5,3.4)
+	return Footprint.profile_dims(kind)
+
 func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
 	var seat:int=a.seat
 	var worker:int=a.id
-	var blocked=map.area(center,map.yard_radius)
+	var blocked:=site_footprint(kind,center,pad>=0)
 	for p in blocked:
 		if not _free(p):return false
 	for b in people.values():
@@ -300,7 +323,7 @@ func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
 	if pad<0 and not _open_routes_survive(players[seat].entry):
 		for p in blocked:blockers.erase(p)
 		return false
-	var approaches=map.area(center,map.yard_radius+1)
+	var approaches:=site_contact(kind,center,pad>=0)
 	var deliver:Dictionary={}
 	var start:Vector2i=a.pos
 	if a.cargo>0:
@@ -314,7 +337,7 @@ func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
 	deployment_dirty=true
 	var i=sites.size()
 	sites.append({"owner":seat,"kind":kind,"pos":center,"exit":path.goal,
-		"remaining":BUILD[kind].seconds,"builder":worker,"queue":[],"done":false})
+		"legacy_pad":pad>=0,"remaining":BUILD[kind].seconds,"builder":worker,"queue":[],"done":false})
 	_keep_path(a,deliver if a.cargo>0 else path)
 	a.job=i
 	a.mode="build"
@@ -329,7 +352,7 @@ func resume_construction(seat:int,worker:int,site_id:int)->bool:
 	if site.owner!=seat or site.done:return false
 	var previous:Dictionary=people.get(site.builder,{})
 	if not previous.is_empty() and previous.hp>0.0 and previous.mode=="build" and previous.job==site_id:return false
-	var approaches=map.area(site.pos,map.yard_radius+1)
+	var approaches:=site_contact(site.kind,site.pos,site.get("legacy_pad",false))
 	var path=_search(a.pos,approaches)
 	if not _keep_path(a,path):return false
 	site.builder=worker
@@ -345,7 +368,7 @@ func _work_build(a:Dictionary):
 		# Finish the existing delivery before taking the paid site; depositing
 		# early or simply discarding a bundle changes the match economy.
 		if not _walk(a,WORKER_SPEED):return
-		var path=_search(a.pos,map.area(site.pos,map.yard_radius+1))
+		var path=_search(a.pos,site_contact(site.kind,site.pos,site.get("legacy_pad",false)))
 		_deposit_cargo(a)
 		if path.is_empty():
 			a.mode="idle" # Leave the original paid foundation available to resume.
@@ -404,13 +427,15 @@ func facility_deployment(s:Dictionary)->Dictionary:
 	var dirs=Layout.HEX_DIRS if map.hex else Layout.SQUARE_DIRS
 	var choices:Array=[]
 	var reachable:=_deployment_routes()
-	for c in map.area(center,map.yard_radius+1):
-		if map.distance(c-center)!=map.yard_radius+1 or not reachable.has(c):continue
+	var legacy_pad:bool=s.get("legacy_pad",false)
+	for c in site_contact(s.kind,center,legacy_pad):
+		if not reachable.has(c):continue
 		var clear:int=dirs.filter(func(d):return _free(c+d)).size()
 		var future_yard:=false
 		for i in map.seats[seat].yards.size():
 			if i in players[seat].pledges:continue
-			if map.distance(c-map.seats[seat].yards[i])<=map.yard_radius:
+			var offset:Vector2i=c-map.seats[seat].yards[i]
+			if (map.distance(offset)<=map.yard_radius if legacy_pad else offset in role_masks["stable"]):
 				future_yard=true
 				break
 		var canonical:Vector2i=map.rotate(c-center,(players.size()-seat)%players.size())
