@@ -140,6 +140,44 @@ async function completePaidSite(page,n,paid,padIndex,worker) {
     throw error;
   }
 }
+// Keep the suggested-yard completion contract distinct from free placement.
+async function freeGround(page,n) {
+  await switchMap(page,n===6?4:6);
+  await switchMap(page,n);
+  const ready=await observe(page);
+  const picked=await pickWorker(page,ready,ready.free_plot?.at);
+  assert(picked,'could not select a worker for unrestricted building');
+  await click(page,center(picked.state.buttons['兵營']));
+  await wait(page,()=>window.__teamWebQA.pending==='barracks');
+  const armed=await observe(page);
+  const target=armed.free_plot;
+  assert(target && target.clearance>target.yard_radius,'test cell is not outside every suggested yard');
+  assert(canvasWorkPoint(target.at,armed),'open ground test point is inside the HUD or offscreen: '+JSON.stringify(target));
+  assert.equal(armed.sites.length,0,'free placement must begin from a fresh bank and empty site list');
+  await page.screenshot({path:save('diagnostic-team-'+n+'-open-ground-before')});
+  await click(page,target.at);
+  try {
+    await wait(page,serial=>window.__teamWebQA.serial>serial&&window.__teamWebQA.sites.length>0,armed.serial,12000);
+  } catch(error) {
+    console.error(JSON.stringify({phase:'open-ground-miss',n,target,after:await observe(page)}));
+    await page.screenshot({path:save('diagnostic-team-'+n+'-open-ground-miss')}).catch(()=>{});
+    throw error;
+  }
+  const paid=await observe(page);
+  assert.equal(paid.sites.length,1);
+  assert.equal(paid.pending,'');
+  const [site]=paid.sites;
+  assert.equal(site.kind,'barracks');
+  assert.equal(site.builder,picked.worker.id);
+  assert.equal(site.pad_index,-1);
+  assert.deepEqual(site.cell,target.cell,'tapped ground must not silently snap into another cell');
+  const deposited=paid.deposited_wood-armed.deposited_wood;
+  assert(Number.isInteger(deposited)&&deposited>=0);
+  const charged=armed.bank[1]+deposited-paid.bank[1];
+  assert.equal(charged,70);
+  await page.screenshot({path:save('diagnostic-team-'+n+'-open-ground-foundation')});
+  return {cell:site.cell,padIndex:site.pad_index,clearance:target.clearance,yardRadius:target.yard_radius,charged,foundation:true};
+}
 async function diagnostic(page) {
   await boot(page,'/diagnostic/');
   await wait(page,()=>window.__teamWebQA?.players===4);
@@ -215,7 +253,7 @@ async function diagnostic(page) {
     assert.equal(charged,70,'starting wood + actual worker deposits − ending wood must equal the barracks cost');
     const completion=await completePaidSite(page,n,paid,padIndex,selected);
     await page.screenshot({path:save('diagnostic-team-'+n+'-barracks-complete')});
-    proof.diagnostic.push({players:n,teamButton:chosen,minimapPan:[state.focus,mini.focus],selectedWorker:selected,pan:[state.focus,panned.focus],zoom:[state.zoom,panned.zoom],wood:[armed.bank[1],paid.bank[1]],deposited,charged,padIndex,completion,paidBarracksCompleted:true});
+    proof.diagnostic.push({players:n,teamButton:chosen,minimapPan:[state.focus,mini.focus],selectedWorker:selected,pan:[state.focus,panned.focus],zoom:[state.zoom,panned.zoom],wood:[armed.bank[1],paid.bank[1]],deposited,charged,padIndex,completion,paidBarracksCompleted:true,openGround:await freeGround(page,n)});
   }
   return controls;
 }

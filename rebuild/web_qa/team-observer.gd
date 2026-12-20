@@ -41,11 +41,23 @@ func snapshot():
 				"mode":a.mode,"cargo":a.cargo,"can_resume":a.mode!="build" and a.cargo==0})
 	for pad in view.sim.map.seats[0].yards:
 		pads.append(xy(screen*view.camera.unproject_position(view.where(pad))))
+
+	# World cells exercised by the separate native open-ground contract.
+	# Read only: project points and record spacing; never place buildings.
+	var free_plot:Dictionary={}
+	var count:int=view.sim.players.size()
+	if count in [4,6]:
+		var cell:=Vector2i(40 if count==4 else 52,7)
+		var clearance:=999
+		for pad in view.sim.map.seats[0].yards:
+			clearance=mini(clearance,view.sim.map.distance(pad-cell))
+		free_plot={"cell":[cell.x,cell.y],"at":xy(screen*view.camera.unproject_position(view.where(cell))),
+			"clearance":clearance,"yard_radius":view.sim.map.yard_radius}
 	for site in view.sim.sites:
 		if site.owner!=0:continue
 		var builder:Dictionary=view.sim.people.get(site.builder,{})
 		sites.append({"kind":site.kind,"done":site.done,"builder":site.builder,
-			"pad_index":view.sim.map.seats[0].yards.find(site.pos),
+			"cell":[site.pos.x,site.pos.y],"pad_index":view.sim.map.seats[0].yards.find(site.pos),
 			"at":xy(screen*view.camera.unproject_position(view.where(site.pos))),"remaining":site.remaining,"path_left":maxi(0,builder.get("path",[]).size()-int(builder.get("cursor",0))),
 			"builder_mode":builder.get("mode","missing"),"builder_health":builder.get("hp",0.0)})
 	var status_rect:Rect2=screen*view.status_label.get_global_rect()
@@ -56,5 +68,5 @@ func snapshot():
 		tactical={"goal":xy(goal),"at":xy(screen*(panel.get_global_transform()*view.map_panel.screen_at(goal)))}
 	var state={"tactical":tactical,"serial":serial,"blocked_rects":blockers,"status_origin":xy(status_rect.position),"players":view.sim.players.size(),"ticks":view.sim.ticks,"focus":[view.focus.x,view.focus.z],"zoom":view.camera.size,
 		"hint":view.status,"active":[active.position.x,active.position.y,active.size.x,active.size.y],"buttons":buttons,"workers":worker_candidates,
-		"pads":pads,"selected":view.selected,"pending":view.pending,"bank":view.sim.bank(0),"deposited_wood":view.sim.players[0].deposited[1],"sites":sites,"winner":view.sim.winner}
+		"pads":pads,"free_plot":free_plot,"selected":view.selected,"pending":view.pending,"bank":view.sim.bank(0),"deposited_wood":view.sim.players[0].deposited[1],"sites":sites,"winner":view.sim.winner}
 	JavaScriptBridge.eval("window.__teamWebQA="+JSON.stringify(state),true)
