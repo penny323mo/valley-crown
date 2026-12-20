@@ -18,6 +18,7 @@ const Scout=preload("res://frontier_scout.gd")
 const Grid=preload("res://frontier_grid.gd")
 const Construction=preload("res://front_construction.gd")
 const Labor=preload("res://frontier_labor.gd")
+const Footprints=preload("res://frontier_realm_footprints.gd")
 const MATCH_LIMIT=720.0
 const DRAW=2
 const BUILD={
@@ -74,6 +75,7 @@ var unit_views:Dictionary={}
 var selected:Array=[]
 var selected_workers:Array=[]
 var cottages=[]
+var construction_footprints:Array=[]
 var facilities:Dictionary={}
 var enemy_facilities:Dictionary={}
 var next_enemy_foundation=0.2
@@ -519,7 +521,7 @@ func begin(key:String):
 		m.troops[i].pos=Match.SITES[0]+Vector2(92,14*(i*2-1))
 		m.troops[i].goal=m.troops[i].pos
 	for n in building_tags:n.queue_free()
-	building_tags.clear();building_jobs.clear();active_foundations.clear();known_owners=[-1,-1,-1,-1,-1];known_stock=Match.STOCK.duplicate(true);facilities.clear();enemy_facilities.clear();next_enemy_foundation=0.2;cottages.clear();selected.clear();selected_workers.clear();extra_workers=0;selected_site=-1;placement=false
+	building_tags.clear();building_jobs.clear();active_foundations.clear();known_owners=[-1,-1,-1,-1,-1];known_stock=Match.STOCK.duplicate(true);facilities.clear();enemy_facilities.clear();next_enemy_foundation=0.2;cottages.clear();construction_footprints.clear();selected.clear();selected_workers.clear();extra_workers=0;selected_site=-1;placement=false
 	for n in unit_views.values():n.queue_free()
 	unit_views.clear()
 	start_menu.hide();deployed=true;mobile.reset_gesture()
@@ -563,12 +565,14 @@ func arm_building(kind:String):
 		hint="石衛領至第二時代才可建馬廄。";return
 	placement=true;placement_kind=kind
 	hint="在空地興建%s，需要木材 %d。" % [BUILD[kind].name,BUILD[kind].cost]
-func clear_plot(v:Vector3,kind_override:String="")->bool:
+func clear_plot(v:Vector3,kind_override:String="",team:int=0)->bool:
 	if not Match.FIELD.grow(-24).has_point(board(v)):return false
-	var radius:float=BUILD[placement_kind if kind_override.is_empty() else kind_override].radius
+	var kind:String=placement_kind if kind_override.is_empty() else kind_override
+	var radius:float=BUILD[kind].radius
 	if Match.SITES.any(func(p):return v.distance_to(field(p))<radius):return false
 	if obstacles.any(func(p):return v.distance_to(p)<radius-0.42):return false
 	if cottages.any(func(p):return v.distance_to(p)<radius+0.32):return false
+	if Footprints.conflicts(construction_footprints,v,kind,m.sides[team].faction):return false
 	return not waterways.any(func(seg):return Geometry3D.get_closest_point_to_segment(v,seg[0],seg[1]).distance_to(v)<radius)
 func place(v:Vector3):
 	var kind=placement_kind
@@ -584,6 +588,7 @@ func add_foundation(v:Vector3,kind:String,team:int):
 	var holder=Node3D.new();buildings.add_child(holder);building_tags.append(holder)
 	block(holder,v+Vector3(0,0.15,0),Vector3(recipe.radius,0.24,1.03),"#746857")
 	cottages.append(v)
+	construction_footprints.append_array(Footprints.at(v,kind,m.sides[team].faction))
 	building_jobs.append({"holder":holder,"position":v,"kind":kind,"team":team,"remaining":recipe.seconds})
 	active_foundations.append({"holder":holder,"point":board(v),"team":team,"seen":team==0})
 	apply_fog()
@@ -594,7 +599,7 @@ func enemy_economy():
 	if kind=="stable" and m.sides[1].faction!="riders" and m.sides[1].age<2:return
 	if enemy_facilities.has(kind) or building_jobs.any(func(j):return j.team==1 and j.kind==kind):return
 	for plot in [Vector3(7.9,0,2.5),Vector3(5.5,0,2.5),Vector3(7.5,0,0.5),Vector3(6.5,0,-1.8),Vector3(9.0,0,-2.5)]:
-		if clear_plot(plot,kind):
+		if clear_plot(plot,kind,1):
 			if kind=="stable" and not m.enemy_can_spend([0,BUILD[kind].cost,0],m.enemy_home_defense):return
 			if m.pay(1,[0,BUILD[kind].cost,0]):add_foundation(plot,kind,1)
 			return

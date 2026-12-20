@@ -90,6 +90,7 @@ jobs:
           import_project baseline/rebuild "$out/baseline-import.log"
           import_project rebuild "$out/import.log"
           VC_REQUIRE_FORT=1 VC_REQUIRE_SETTLEMENT_MODELS=1 "$engine" --headless --path rebuild --script tests/realm_contract.gd | tee "$out/realm-checks.log"
+          VC_REQUIRE_SETTLEMENT_MODELS=1 timeout 100s "$engine" --headless --path rebuild --script tests/frontier_realm_footprints_contract.gd | tee "$out/realm-footprints-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_mobile_contract.gd | tee "$out/mobile-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_rig_contract.gd | tee "$out/rig-checks.log"
           "$engine" --headless --path rebuild --script tests/frontier_scout_contract.gd | tee "$out/scout-checks.log"
