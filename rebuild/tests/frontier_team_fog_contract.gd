@@ -60,17 +60,20 @@ func run():
 		scout.pos=flag.pos+Vector2i(2,0)
 		view.refresh(0)
 		expect(view.flags[0].visible and view.seen_flags[0]==-1 and view.presented_scores()==[0,0],"last seen neutral")
-		var color=view.flags[0].material_override
+		var under_fog=view.build_map_marks().filter(func(mark):return mark.kind=="flag" and mark.id==0)
+		expect(under_fog.size()==1,"seen flag appears in tactical map")
+		var color=view.flags[0].get_node("Pennant").material_override
 		scout.pos=home
 		view.refresh(0)
 		var enemy_spear=s.people[player.troop_ids[0]]
 		enemy_spear.pos=flag.pos
 		expect(s.claim(enemy,0),"actual rival troop pays to capture while hidden")
 		view.refresh(0)
-		expect(view.seen_flags[0]==-1 and view.flags[0].material_override==color and view.presented_scores()==[0,0],"hidden flag swap sends neither color nor HUD score")
+		expect(view.seen_flags[0]==-1 and view.flags[0].get_node("Pennant").material_override==color and view.presented_scores()==[0,0],"hidden flag swap sends neither color nor HUD score")
 		scout.pos=flag.pos+Vector2i(2,0)
 		view.refresh(0)
-		expect(view.seen_flags[0]==enemy and view.flags[0].material_override!=color and view.presented_scores()==[0,1],"authorized rescout reveals flag and score")
+		expect(view.build_map_marks().filter(func(mark):return mark.kind=="flag" and mark.id==0)[0].tint!=under_fog[0].tint,"rescout changes tactical flag color")
+		expect(view.seen_flags[0]==enemy and view.flags[0].get_node("Pennant").material_override!=color and view.presented_scores()==[0,1],"authorized rescout reveals flag and score")
 		print("FOG TEAM %d complete" % count)
 	print("FOG TEAM %d/%d" % [checks-fails,checks])
 	quit(0 if fails==0 else 1)

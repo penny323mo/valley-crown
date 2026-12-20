@@ -7,6 +7,8 @@ const Settlement=preload("res://frontier_settlement.gd")
 const Units=preload("res://frontier_units.gd")
 const Locale=preload("res://frontier_locale.gd")
 const Flora=preload("res://frontier_flora.gd")
+const TacticalMap=preload("res://frontier_team_minimap.gd")
+const Landmark=preload("res://frontier_team_landmark.gd")
 const SelectionGesture=preload("res://frontier_team_selection.gd")
 const Terrain=preload("res://frontier_team_terrain.gd")
 const CELL=0.85
@@ -31,6 +33,9 @@ var flags={}
 var resource_views={}
 var keep_views={}
 var flag_pieces={}
+var landmarks=Landmark.new()
+var map_panel:Control
+var map_pixels:=PackedInt32Array()
 var seen_flags={}
 var seen_stocks={}
 var seen_sites={}
@@ -151,10 +156,11 @@ func open_map(count:int)->bool:
 		resource_views[pile.id]=world.get_children().slice(first)
 	for i in sim.outposts.size():
 		var p=where(sim.outposts[i].pos)
-		var foot=box(p+Vector3.UP*0.11,Vector3(1.5,0.22,1.5),Color("#777362"))
-		var pole=box(p+Vector3.UP*0.92,Vector3(0.10,1.8,0.10),Color("#514335"))
-		flags[i]=box(p+Vector3(0.33,1.58,0),Vector3(0.68,0.39,0.055),Color("#d3bd87"))
-		flag_pieces[i]=[foot,pole,flags[i]]
+		var marker:=landmarks.create(i==0,Vector2(p.x,p.z).normalized())
+		world.add_child(marker)
+		marker.position=p
+		flags[i]=marker
+		flag_pieces[i]=[marker]
 	for pad in sim.map.seats[seat].yards:
 		yard_nodes.append(box(where(pad)+Vector3.UP*0.028,Vector3(3.35,0.026,3.35),Color("#aa9768")))
 	make_ui()
@@ -300,6 +306,26 @@ func make_ui():
 	deck.add_child(hint_label)
 	for row in [["兵營","barracks","barracks"],["馬廄","stable","stable"],["長槍兵","spear","spearman"],["弓兵","bow","archer"],["騎兵","horse","cavalry"]]:
 		deck.add_child(order_button(row[0],row[1],"res://ui/%s.svg" % row[2]))
+	map_panel=TacticalMap.new()
+	map_panel.name="TacticalMap"
+	map_panel.caption_font=locale.body
+	root.add_child(map_panel)
+	map_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	map_panel.offset_left=-206.0
+	map_panel.offset_right=-16.0
+	map_panel.offset_top=99.0
+	map_panel.offset_bottom=243.0
+	var extent:float=sim.map.radius*CELL
+	var shape:=Vector2(1.0,0.8660254) if sim.map.hex else Vector2.ONE
+	map_panel.set_frame(Rect2(-extent*shape,extent*shape*2.0))
+	map_panel.destination_requested.connect(jump_map)
+	map_pixels.resize(TacticalMap.RASTER*TacticalMap.RASTER)
+	for k in map_pixels.size():
+		@warning_ignore("integer_division")
+		var uv:Vector2=(Vector2(k%TacticalMap.RASTER,k/TacticalMap.RASTER)+Vector2.ONE*0.5)/float(TacticalMap.RASTER)
+		var ground:Vector2=map_panel.bounds.position+uv*map_panel.bounds.size
+		var cell:=cell_at(Vector3(ground.x,0,ground.y))
+		map_pixels[k]=sim.map.index(cell) if sim.map.distance(cell)<sim.map.radius else -1
 	selection_box=Panel.new()
 	selection_box.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	var casing=StyleBoxFlat.new()
@@ -514,6 +540,7 @@ func unit_name(kind:String)->String:
 func set_staff_overview(enabled:bool):
 	staff_overview=enabled
 	terrain_art.set_staff_overview(enabled)
+	map_panel.visible=not enabled
 	refresh(0.0)
 
 func visible_now(p:Vector2i)->bool:
@@ -539,6 +566,47 @@ func refresh_sight():
 		if sight_now[i]>0:sight_then[i]=128
 		elif sight_then[i]>0:pixels[i]=128
 	sight_texture.update(Image.create_from_data(sim.map.width,sim.map.width,false,Image.FORMAT_R8,pixels))
+	update_map_bitmap()
+
+func jump_map(ground:Vector2):
+	# Camera jumps cannot change selection, spawn anything or grant knowledge.
+	focus=Vector3(ground.x,0,ground.y)
+	pan(Vector3.ZERO)
+	update_map_marks()
+
+func update_map_bitmap():
+	var rgb:=PackedByteArray()
+	rgb.resize(map_pixels.size()*3)
+	for k in map_pixels.size():
+		var idx:=map_pixels[k]
+		var tone:=0 if idx<0 else (2 if sight_now[idx]>0 else (1 if sight_then[idx]>0 else 0))
+		rgb[k*3]=[16,43,78][tone]
+		rgb[k*3+1]=[26,52,96][tone]
+		rgb[k*3+2]=[27,45,66][tone]
+	map_panel.set_bitmap(Image.create_from_data(TacticalMap.RASTER,TacticalMap.RASTER,false,Image.FORMAT_RGB8,rgb))
+
+func map_point(p:Vector2i)->Vector2:
+	return sim.map.world_position(p,CELL)
+
+func build_map_marks()->Array:
+	var items:Array=[]
+	for keep in sim.players:
+		if seen_keeps.get(keep.seat,false):
+			items.append({"kind":"keep","id":keep.seat,"where":map_point(keep.keep),"tint":TEAMS[keep.team]})
+	for id in seen_flags:
+		var owner:int=seen_flags[id]
+		items.append({"kind":"flag","id":id,"where":map_point(sim.outposts[id].pos),
+			"tint":Color("#d1bf85") if owner<0 else TEAMS[sim.players[owner].team]})
+	for a in sim.people.values():
+		if a.hp>0 and (sim.allied(seat,a.seat) or visible_now(a.pos)):
+			items.append({"kind":"unit","id":a.id,"where":map_point(a.pos),"tint":TEAMS[sim.players[a.seat].team]})
+	return items
+
+func update_map_marks():
+	if staff_overview or not is_instance_valid(map_panel):return
+	var window_size:=get_viewport().get_visible_rect().size
+	var coverage:=Vector2(camera.size*window_size.aspect(),camera.size*1.27)
+	map_panel.update_marks(build_map_marks(),Vector2(focus.x,focus.z),coverage)
 
 func presented_scores()->Array:
 	if staff_overview:return sim.team_flags()
@@ -613,7 +681,7 @@ func refresh(delta:float):
 		var known:bool=seen_flags.has(i) or staff_overview
 		for piece in flag_pieces[i]:piece.visible=known
 		var owner:int=flag.owner if staff_overview else seen_flags.get(i,-1)
-		flags[i].material_override=color_mat(Color("#d3bd87") if owner==-1 else TEAMS[sim.players[owner].team])
+		landmarks.set_color(flags[i],Color("#d3bd87") if owner==-1 else TEAMS[sim.players[owner].team])
 	for i in yard_nodes.size():
 		yard_nodes[i].visible=not pending.is_empty() and i not in sim.players[seat].pledges
 	var bank=sim.bank(seat)
@@ -621,3 +689,4 @@ func refresh(delta:float):
 	var end="" if sim.winner<0 else "  ｜  %s勝出" % ("石衛" if sim.winner==0 else "灰原")
 	status_label.text="%d人  糧%d  木%d  鐵%d   旗 %d:%d%s" % [sim.players.size(),bank[0],bank[1],bank[2],scores[0],scores[1],end]
 	hint_label.text=status
+	update_map_marks()
