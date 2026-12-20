@@ -11,6 +11,7 @@ const TacticalMap=preload("res://frontier_team_minimap.gd")
 const Landmark=preload("res://frontier_team_landmark.gd")
 const SelectionGesture=preload("res://frontier_team_selection.gd")
 const Terrain=preload("res://frontier_team_terrain.gd")
+const ExpansionHint=preload("res://frontier_team_expansion_hint.gd")
 const CELL=0.85
 const INK=Color("#181f1d")
 const TEAMS=[Color("#71a8bb"),Color("#ca7266")]
@@ -48,6 +49,10 @@ var sight_texture:ImageTexture
 var terrain_art
 var camera:Camera3D
 var yard_nodes:Array[MeshInstance3D]=[]
+var expansion_guide=ExpansionHint.new()
+var expansion_marker:MeshInstance3D
+var expansion_key:Array=[]
+var expansion_show:=false
 var status_label:Label
 var hint_label:Label
 var end_card:Panel
@@ -95,6 +100,8 @@ func open_map(count:int)->bool:
 	touch.reset()
 	selected_group.clear()
 	yard_nodes.clear()
+	expansion_key.clear()
+	expansion_show=false
 	pending=""
 	selected=-1
 	seat=0
@@ -169,6 +176,9 @@ func open_map(count:int)->bool:
 		flag_pieces[i]=[marker]
 	for pad in sim.map.seats[seat].yards:
 		yard_nodes.append(draw_yard_hint(where(pad)))
+	expansion_marker=draw_yard_hint(where(expansion_guide.anchor(sim,seat)),1.40)
+	expansion_marker.name="SuggestedFifthBarracks"
+	expansion_marker.visible=false
 	make_ui()
 	refresh(0.0)
 	return true
@@ -220,17 +230,16 @@ func sphere(p:Vector3,size:Vector3,tint:Color)->MeshInstance3D:
 	return thing
 
 ## Optional suggested plots, not world blockers and not a filled footprint.
-func draw_yard_hint(at:Vector3)->MeshInstance3D:
+func draw_yard_hint(at:Vector3,edge:=1.67)->MeshInstance3D:
 	var mesh:=SurfaceTool.new()
 	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
-	const EDGE:=1.67
 	const WIDTH:=0.095
 	const LEG:=0.59
 	# Four thin brackets leave the floor, grass and workers readable underneath.
 	for sx in [-1.0,1.0]:
 		for sz in [-1.0,1.0]:
-			var x:float=sx*EDGE
-			var z:float=sz*EDGE
+			var x:float=sx*edge
+			var z:float=sz*edge
 			yard_stroke(mesh,Vector2(x,z),Vector2(x-sx*LEG,z-sz*WIDTH))
 			yard_stroke(mesh,Vector2(x,z-sz*WIDTH),Vector2(x-sx*WIDTH,z-sz*LEG))
 	var marker=mesh_at(at+Vector3.UP*0.045,mesh.commit(),Color("#c9a565"))
@@ -819,6 +828,7 @@ func refresh(delta:float):
 		landmarks.set_color(flags[i],Color("#d3bd87") if owner==-1 else TEAMS[sim.players[owner].team])
 	for i in yard_nodes.size():
 		yard_nodes[i].visible=not pending.is_empty() and i not in sim.players[seat].pledges
+	refresh_expansion_hint()
 	var bank=sim.bank(seat)
 	var scores=sim.team_flags() if sim.winner>=0 else presented_scores()
 	var end="" if sim.winner<0 else "  ｜  %s勝出" % ("石衛" if sim.winner==0 else "灰原")
@@ -826,3 +836,17 @@ func refresh(delta:float):
 	hint_label.text=status
 	update_map_marks()
 	refresh_result()
+
+func refresh_expansion_hint():
+	if pending!=ExpansionHint.KIND or staff_overview or sim.winner>=0:
+		expansion_key.clear()
+		expansion_marker.visible=false
+		return
+	var picked:=picked_units()
+	# World positions/resources/sight change on simulation ticks. A different
+	# selection can arrive between ticks; recompute then as well.
+	var key:Array=[sim.ticks,seat,picked.duplicate()]
+	if expansion_key!=key:
+		expansion_key=key
+		expansion_show=expansion_guide.show_for(sim,seat,picked,visible_now)
+	expansion_marker.visible=expansion_show

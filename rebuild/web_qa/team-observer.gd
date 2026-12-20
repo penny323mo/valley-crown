@@ -1,9 +1,14 @@
 extends Node
-## Read-only observer in separate QA-only Web export. Never enables options or issues orders.
+## Observer in separate QA-only Web export. Standard probes are read-only.
+## The opt-in fifth fixture first prepares four sites through normal paid
+## orders and actual gathering; it never sets banks or injects a building.
 var serial:=0
+var fifth_request:=false
+var fifth_setup:Dictionary={}
 
 func _ready():
 	if not OS.has_feature("web"):return
+	fifth_request=ResourceLoader.exists("res://team_fifth_fixture.gd") and JavaScriptBridge.eval("new URLSearchParams(location.search).get('qa-team-fifth') === '6'",true)==true
 	var timer:=Timer.new()
 	timer.wait_time=0.35
 	add_child(timer)
@@ -15,6 +20,9 @@ func xy(p:Vector2)->Array:return [p.x,p.y]
 func snapshot():
 	var view=get_tree().current_scene
 	if view==null or not ("yard_nodes" in view) or not is_instance_valid(view.camera):return
+	if fifth_request and fifth_setup.is_empty():
+		var fixture:RefCounted=load("res://team_fifth_fixture.gd").new()
+		fifth_setup=fixture.prepare(view)
 	var viewport:Viewport=view.get_viewport()
 	var screen:Transform2D=viewport.get_screen_transform()
 	var active:Rect2=screen*viewport.get_visible_rect()
@@ -85,4 +93,9 @@ func snapshot():
 	var state={"tactical":tactical,"serial":serial,"blocked_rects":blockers,"status_origin":xy(status_rect.position),"players":view.sim.players.size(),"ticks":view.sim.ticks,"focus":[view.focus.x,view.focus.z],"zoom":view.camera.size,
 		"hint":view.status,"active":[active.position.x,active.position.y,active.size.x,active.size.y],"buttons":buttons,"workers":worker_candidates,
 		"pads":pads,"free_plot":free_plot,"free_plots":free_plots,"selected":view.selected,"pending":view.pending,"bank":view.sim.bank(0),"deposited_wood":view.sim.players[0].deposited[1],"sites":sites,"winner":view.sim.winner}
+	if fifth_request:
+		state["fifth_setup"]=fifth_setup
+		var marker=view.get("expansion_marker")
+		if is_instance_valid(marker):
+			state["fifth"]={"visible":marker.visible,"at":xy(screen*view.camera.unproject_position(marker.position))}
 	JavaScriptBridge.eval("window.__teamWebQA="+JSON.stringify(state),true)

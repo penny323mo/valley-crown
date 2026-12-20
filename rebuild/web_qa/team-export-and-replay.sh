@@ -5,6 +5,11 @@ set -euo pipefail
 work="$1"; engine="$2"; out="$3"; temp="$4"; src="$5"
 tools="$(cd "$(dirname "$0")" && pwd)"
 site="$temp/team-site"
+fifth=0
+if git -C "$src" log -1 --format=%B | grep -F '[team-fifth-hint]' >/dev/null; then
+  fifth=1
+fi
+export VC_TEAM_FIFTH_HINT_QA="$fifth"
 mkdir -p "$site/clean" "$site/diagnostic" "$temp/team-playwright"
 trap 'if [[ -n "${server_pid:-}" ]]; then kill "$server_pid" 2>/dev/null || true; fi' EXIT
 python3 - "$work/project.godot" <<'PY'
@@ -21,6 +26,9 @@ PY
 "$engine" --headless --path "$work" --export-release Web "$site/clean/index.html" 2>&1 | tee "$out/team-clean-export.log"
 test -s "$site/clean/index.pck"
 cp "$tools/team-observer.gd" "$work/team_observer.gd"
+if [[ "$fifth" == 1 ]]; then
+  cp "$tools/team-fifth-fixture.gd" "$work/team_fifth_fixture.gd"
+fi
 printf '\n[autoload]\nTeamWebQA="*res://team_observer.gd"\n' >> "$work/project.godot"
 "$engine" --headless --path "$work" --editor --import --quit 2>&1 | tee "$out/team-diagnostic-import.log"
 "$engine" --headless --path "$work" --export-release Web "$site/diagnostic/index.html" 2>&1 | tee "$out/team-diagnostic-export.log"
@@ -63,6 +71,15 @@ assert receipt["sourceCommit"] == os.environ["GITHUB_SHA"]
 assert receipt["clean"]["terminal"]["verdict"] == "full natural match and same-size restart"
 assert receipt["clean"]["observer"] is False and "no IndexedDB opened" in receipt["clean"]["canary"]
 assert sorted(d["players"] for d in receipt["diagnostic"] if d["charged"] == 70 and d["paidBarracksCompleted"]) == [4, 6]
+if os.environ["VC_TEAM_FIFTH_HINT_QA"] == "1":
+    fifth = receipt["fifth"]
+    setup = fifth["setup"]
+    assert fifth["debit"] == 70 and fifth["markerPixels"] >= 15
+    assert setup["site"] == [49, -3] and setup["sites"] == 4 and setup["enemyAI"] is False
+    assert setup["visible"] == setup["mask"] == 19 and setup["stockLeft"] == 0
+    assert fifth["afterTicks"] > setup["ticks"]
+    for key, label in [("control", "stable-control"), ("marker", "marker"), ("completed", "completed")]:
+        assert sha256((receipt_path.parent / ("fifth-team-six-" + label + ".png")).read_bytes()).hexdigest() == fifth["received"][key]
 required = {"index.html", "index.js", "index.pck", "index.wasm"}
 assert set(receipt["clean"]["files"]) == required
 assert required <= {item.name for item in clean.iterdir()}

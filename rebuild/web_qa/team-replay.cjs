@@ -301,6 +301,84 @@ async function diagnostic(page) {
   }
   return controls;
 }
+async function sixthSeatFifth(page){
+  await boot(page,'/diagnostic/?qa-team-fifth=6');
+  await wait(page,()=>window.__teamWebQA?.fifth_setup!==undefined,undefined,110000);
+  let s=await observe(page);
+  const setup=s.fifth_setup;
+  assert(!setup.error,JSON.stringify(setup));
+  assert.equal(s.players,6);
+  assert.equal(setup.enemyAI,false);
+  assert.equal(setup.sites,4);
+  assert.deepEqual(setup.pledges,[0,1,2,3]);
+  assert.equal(setup.visible,setup.mask);
+  assert.equal(setup.stockLeft,0,'actual remote timber should have been exhausted by the naturally funded setup');
+  assert(setup.wood>=314 && setup.wood<=330,'wood ledger outside verified fixture range');
+  assert.equal(75+setup.wood-25-(70+84+70+70),setup.bank[1]);
+  assert.equal(s.fifth.visible,false,'not armed: marker must be hidden');
+  assert.equal(s.sites.filter(q=>q.done).length,4);
+  const worker=s.workers.find(q=>q.id===setup.worker);
+  assert(worker && canvasWorkPoint(worker.at,s),'expected prepared worker is not visible at the actual browser touchpoint');
+  await click(page,worker.at);
+  await wait(page,id=>window.__teamWebQA?.selected===id,worker.id,10000);
+  s=await observe(page);
+  // Legacy brackets appear for both orders. Compare against the stable
+  // order, not an empty UI, so the different pixels evidence this marker.
+  await click(page,center(s.buttons['馬廄']));
+  await wait(page,()=>window.__teamWebQA?.pending==='stable' && !window.__teamWebQA.fifth?.visible,undefined,12000);
+  s=await observe(page);
+  const u=save('fifth-team-six-stable-control');
+  await page.screenshot({path:u,timeout:18000});
+  await click(page,center(s.buttons['兵營']));
+  await wait(page,()=>window.__teamWebQA?.pending==='barracks' && window.__teamWebQA.fifth?.visible,undefined,12000);
+  const armed=await observe(page);
+  assert.deepEqual(armed.active.map(Math.round),[0,0,844,390],'fifth started outside the target canvas');
+  const point=armed.fifth.at;
+  assert(Array.isArray(point)&&point.length===2&&point.every(Number.isFinite)&&
+    point[0]>=31&&point[0]<813&&point[1]>=31&&point[1]<359&&canvasWorkPoint(point,armed),
+    'fifth marker is outside the playable 844x390 region: '+JSON.stringify(point));
+  const a=save('fifth-team-six-marker');
+  await page.screenshot({path:a,timeout:18000});
+  const py=`from PIL import Image
+import sys
+a,b=[Image.open(p).convert('RGB') for p in sys.argv[1:3]]
+x,y=map(int,sys.argv[3:])
+assert a.size==b.size==(844,390)
+gold=0
+for j in range(y-30,y+31):
+ for i in range(x-30,x+31):
+  old=a.getpixel((i,j)); new=b.getpixel((i,j))
+  if max(abs(a-b) for a,b in zip(new,(201,165,101)))<=5 and max(abs(a-b) for a,b in zip(old,new))>18: gold+=1
+print(gold)`;
+  const gold=Number(execFileSync('python3',['-c',py,u,a,...point.map(Math.round)],{encoding:'utf8'}));
+  assert(gold>=15,'no recognizably rendered gold brackets in marker area: '+gold);
+  await click(page,point);
+  await wait(page,()=>window.__teamWebQA?.sites.length===5,undefined,14000);
+  const paid=await observe(page);
+  const last=paid.sites[4];
+  assert.equal(paid.fifth.visible,false);
+  assert.equal(paid.pending,'');
+  assert.equal(last.kind,'barracks');
+  assert.equal(last.pad_index,-1);
+  assert.equal(last.builder,worker.id);
+  assert.deepEqual(last.cell,setup.site);
+  const deposits=paid.deposited_wood-armed.deposited_wood;
+  assert(Number.isInteger(deposits)&&deposits>=0);
+  const debit=armed.bank[1]+deposits-paid.bank[1];
+  assert.equal(debit,70);
+  await wait(page,()=>window.__teamWebQA?.sites[4]?.done,undefined,210000);
+  const completed=await observe(page);
+  assert.equal(completed.sites.length,5);
+  assert.deepEqual(completed.sites[4].cell,setup.site);
+  const completedFrame=save('fifth-team-six-completed');
+  await page.screenshot({path:completedFrame,timeout:18000});
+  assert.deepEqual(await page.evaluate(()=>window.__teamQaIdb),[],'fifth diagnostic unexpectedly opened saves');
+  const received={control:sha(fs.readFileSync(u)),marker:sha(fs.readFileSync(a)),completed:sha(fs.readFileSync(completedFrame))};
+  const result={scope:'QA diagnostic export; four prior sites and neutral timber naturally funded via normal model orders; opponents disabled; actual Chromium worker/button/ground touch for fifth; no live/iPhone claim',setup,debit,markerPixels:gold,afterTicks:completed.ticks,finalWood:completed.bank[1],received};
+  console.log(JSON.stringify({phase:'team-six-fifth-touch-completed',...result}));
+  return result;
+}
+
 const CANARY={db:'/userfs',store:'FILE_DATA',key:'/userfs/qa-team-web-canary',content:[74,88,4,6]};
 const canary=({db,store,key,content,write})=>new Promise((resolve,reject)=>{
   const req=indexedDB.open(db,21);
@@ -385,6 +463,7 @@ async function clean(page, controls) {
     });
     const controls=await diagnostic(page);
     await clean(page,controls);
+    if(process.env.VC_TEAM_FIFTH_HINT_QA==='1')proof.fifth=await sixthSeatFifth(page);
     assert.deepEqual(errors,[]);
     fs.writeFileSync(join(out,'team-web-receipt.json'),JSON.stringify(proof,null,2)+'\n');
     console.log(JSON.stringify(proof));
