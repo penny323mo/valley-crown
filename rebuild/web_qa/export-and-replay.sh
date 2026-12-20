@@ -69,6 +69,10 @@ cp "$src/../game/art/action_characters/licenses/"*.txt "$out/production/notices/
 # Keep the observer strictly separate from published export bytes.
 observer=web_observer.gd
 if [[ "${FRONTIER_PARALLEL_HUD:-0}" == 1 ]]; then observer=parallel-observer.gd; fi
+if [[ "${VC_REALM_FOOTPRINT_QA:-0}" == 1 ]]; then
+  test "${FRONTIER_PARALLEL_HUD:-0}" != 1
+  observer=realm-footprint-observer.gd
+fi
 cp "$tool_dir/$observer" "$work/web_observer.gd"
 if grep -q '^\[autoload\]' "$work/project.godot"; then
  sed -i '/^\[autoload\]/a FrontierQA="*res://web_observer.gd"' "$work/project.godot"
@@ -78,8 +82,12 @@ fi
 "$engine" --headless --path "$work" --editor --import --quit 2>&1|tee "$out/import-qa.log"
 "$engine" --headless --path "$work" --export-release Web "$temp/qa/index.html" 2>&1|tee "$out/export-qa.log"
 test -s "$temp/qa/index.pck"
+if [[ "${VC_REALM_FOOTPRINT_QA:-0}" == 1 ]]; then
+  python3 "$tool_dir/isolate-preview.py" "$temp/qa/index.html"
+fi
 cd "$temp"
 cp "$tool_dir/replay.cjs" "$tool_dir/production-smoke.cjs" "$tool_dir/parallel-training.cjs" .
+if [[ "${VC_REALM_FOOTPRINT_QA:-0}" == 1 ]]; then cp "$tool_dir/realm-footprint-replay.cjs" .; fi
 npm install --no-audit --no-fund playwright@1.56.1
 npx playwright install --with-deps chromium
 ln -s "$out/production" "$temp/qa/production-exact"
@@ -90,6 +98,9 @@ node production-smoke.cjs "$out/production" 2>&1 | tee "$out/production-smoke.lo
 if [[ "${FRONTIER_PARALLEL_HUD:-0}" == 1 ]]; then
   node parallel-training.cjs 2>&1 | tee "$out/parallel-training.log" || { cp frontier-*.png "$out/" 2>/dev/null || true; exit 1; }
   cp frontier-parallel-training-proof.json "$out/"
+elif [[ "${VC_REALM_FOOTPRINT_QA:-0}" == 1 ]]; then
+  timeout 495s node realm-footprint-replay.cjs 2>&1 | tee "$out/realm-footprint-replay.log" || { cp frontier-*.png "$out/" 2>/dev/null || true; exit 1; }
+  cp frontier-footprint-proof.json "$out/"
 else
   node replay.cjs 2>&1 | tee "$out/replay.log" || { cp frontier-*.png "$out/" 2>/dev/null || true; exit 1; }
 fi

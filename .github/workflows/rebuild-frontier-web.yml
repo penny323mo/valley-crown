@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: ${{ fromJSON((github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[full-web]')) && '["opening","match"]' || '["opening"]') }}
+        mode: ${{ fromJSON((github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[full-web]')) && '["opening","match"]' || contains(github.event.head_commit.message, '[realm-footprint-web]') && '["opening","realm-footprint"]' || '["opening"]') }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -25,6 +25,7 @@ jobs:
       - name: Export and replay in Chromium
         env:
           FRONTIER_FULL_MATCH: ${{ matrix.mode == 'match' && '1' || '0' }}
+          VC_REALM_FOOTPRINT_QA: ${{ matrix.mode == 'realm-footprint' && '1' || '0' }}
           FRONTIER_MATCH_WALL_MS: '2880000'
         run: bash rebuild/web_qa/export-and-replay.sh "$GITHUB_WORKSPACE/rebuild" "$RUNNER_TEMP/frontier-web-output"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
