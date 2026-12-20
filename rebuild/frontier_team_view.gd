@@ -422,6 +422,19 @@ func group_move(cell:Vector2i)->bool:
 				break
 	return ordered>0
 
+func try_resume_at(cell:Vector2i)->bool:
+	if selected<0:return false
+	for i in sim.sites.size():
+		var site:Dictionary=sim.sites[i]
+		if site.owner!=seat or site.done or sim.map.distance(cell-site.pos)>2:continue
+		var incumbent:Dictionary=sim.people.get(site.builder,{})
+		if not incumbent.is_empty() and incumbent.hp>0.0 and incumbent.mode=="build" and incumbent.job==i:continue
+		for id in picked_units():
+			if sim.resume_construction(seat,id,i):
+				status="新村民接手未完工程，唔使再扣木材。"
+				return true
+	return false
+
 func point(screen:Vector2):
 	var start=camera.project_ray_origin(screen)
 	var ray=camera.project_ray_normal(screen)
@@ -441,6 +454,7 @@ func point(screen:Vector2):
 		pending=""
 		status="已取消選址。"
 		return
+	if try_resume_at(cell):return
 	var closest=-1
 	var best=22.0
 	for a in sim.people.values():
@@ -581,6 +595,11 @@ func refresh(delta:float):
 			v.model=settlement.build(world,where(s.pos),s.kind,sim.players[s.owner].team)
 			if v.model==null:v.model=v.foundation
 			v.model.scale=Vector3.ONE*1.40
+		var halted:=false
+		if s.owner==seat and not s.done:
+			var builder:Dictionary=sim.people.get(s.builder,{})
+			halted=builder.is_empty() or builder.hp<=0.0
+		v.foundation.material_override=color_mat(Color("#c28d56") if halted else Color("#927955"))
 		v.foundation.visible=not done or v.model==v.foundation
 		if v.model!=null and v.model!=v.foundation:v.model.visible=done
 	for pile_id in resource_views:

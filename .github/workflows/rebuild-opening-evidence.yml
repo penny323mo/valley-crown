@@ -109,6 +109,8 @@ jobs:
           timeout 90s "$engine" --headless --path rebuild --script tests/frontier_team_fog_contract.gd | tee "$out/team-fog-checks.log"
           timeout 60s "$engine" --headless --path rebuild --script tests/frontier_team_terrain_contract.gd | tee "$out/team-terrain-checks.log"
           timeout 45s "$engine" --headless --path rebuild --script tests/frontier_team_hud_contract.gd | tee "$out/team-hud-checks.log"
+          timeout 90s "$engine" --headless --path rebuild --script tests/frontier_team_construction_recovery_contract.gd | tee "$out/team-construction-recovery.log"
+          timeout 60s "$engine" --headless --path rebuild --script tests/frontier_team_resume_view_contract.gd | tee "$out/team-resume-view-checks.log"
           mkdir -p "$out/team-maps"
           VC_TEAM_MAP_OUT="$out/team-maps" timeout 120s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/capture_frontier_team_maps.gd 2>&1 | tee "$out/team-map-captures.log"
           if grep -Ei "shader compilation failed|shader error|script error" "$out/team-map-captures.log"; then exit 1; fi

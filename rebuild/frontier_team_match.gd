@@ -265,6 +265,24 @@ func build(seat:int,worker:int,kind:String,pad:int)->bool:
 	a.mode="build"
 	return true
 
+func resume_construction(seat:int,worker:int,site_id:int)->bool:
+	# A paid foundation survives a lost builder. Reassignment requires an
+	# owned, living, unloaded worker and an actually reachable work position.
+	var a=_actor(seat,worker,true)
+	if a.is_empty() or a.mode=="build" or a.cargo>0 or site_id<0 or site_id>=sites.size():return false
+	var site:Dictionary=sites[site_id]
+	if site.owner!=seat or site.done:return false
+	var previous:Dictionary=people.get(site.builder,{})
+	if not previous.is_empty() and previous.hp>0.0 and previous.mode=="build" and previous.job==site_id:return false
+	var approaches=map.area(site.pos,map.yard_radius+1)
+	var path=_search(a.pos,approaches)
+	if not _keep_path(a,path):return false
+	site.builder=worker
+	site.exit=path.goal
+	a.job=site_id
+	a.mode="build"
+	return true
+
 func _work_build(a:Dictionary):
 	var site:Dictionary=sites[a.job]
 	if site.done or not _walk(a,WORKER_SPEED):return

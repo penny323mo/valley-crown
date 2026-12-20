@@ -39,6 +39,83 @@ async function switchMap(page, count) {
   assert.deepEqual(state.active.map(Math.round),[0,0,844,390],'unexpected presentation rect');
   return {state,chosen};
 }
+// The model advances by ticks while SwiftShader rendering consumes wall time.
+const MAX_BUILD_TICKS = 360; // 36 game seconds incl. travel, never wall seconds.
+const WALL_BUILD_WATCHDOG_MS = 360000;
+const ownBarracks = (state,padIndex) => state?.sites.find(s=>s.kind==='barracks'&&s.pad_index===padIndex);
+const canvasWorkPoint = ([x,y]) => x>30&&x<814&&y>85&&y<320;
+async function touchReplacement(page,padIndex,site,state) {
+  const eligible=state.workers.filter(w=>w.can_resume&&canvasWorkPoint(w.at)).sort((a,b)=>
+    Math.hypot(a.at[0]-site.at[0],a.at[1]-site.at[1])-Math.hypot(b.at[0]-site.at[0],b.at[1]-site.at[1]));
+  if(!canvasWorkPoint(site.at))throw Error('abandoned foundation moved outside the action area');
+  for(const worker of eligible){
+    const current=await observe(page);
+    if(current.selected!==worker.id){
+      await click(page,worker.at);
+      try { await wait(page,id=>window.__teamWebQA?.selected===id,worker.id,4200); }
+      catch { continue; }
+    }
+    const before=await observe(page);
+    const abandoned=ownBarracks(before,padIndex);
+    if(!abandoned || abandoned.builder!==site.builder || abandoned.builder_health>0) continue;
+    if(!before.workers.some(w=>w.id===worker.id&&w.can_resume))continue;
+    await click(page,abandoned.at);
+    try {
+      await wait(page,([pad,id])=>window.__teamWebQA?.sites.some(s=>s.kind==='barracks'&&s.pad_index===pad&&s.builder===id),[padIndex,worker.id],5200);
+    } catch { continue; }
+    const after=await observe(page);
+    const resumed=ownBarracks(after,padIndex);
+    assert.equal(after.sites.length,before.sites.length,'touch recovery must not create a duplicate');
+    assert(resumed.remaining<=abandoned.remaining,'touch recovery must preserve work already done');
+    const deposit=after.deposited_wood-before.deposited_wood;
+    assert(Number.isInteger(deposit)&&deposit>=0,'invalid intervening wood deposits on recovery');
+    assert.equal(before.bank[1]+deposit-after.bank[1],0,'touch recovery must not charge again');
+    const event={from:site.builder,to:worker.id,before:abandoned.remaining,after:resumed.remaining,charged:0,tick:after.ticks};
+    console.log(JSON.stringify({phase:'team-barracks-resumed',...event}));
+    return event;
+  }
+  return null;
+}
+async function completePaidSite(page,n,paid,padIndex,worker) {
+  const begin=Date.now(), recovered=[];
+  let lastTick=paid.ticks, lastTickAt=begin, lastReport=0, state=paid, expectedBuilder=worker, nextTryTick=0;
+  try {
+    for (;;) {
+      state=await observe(page);
+      const now=Date.now();
+      const site=ownBarracks(state,padIndex);
+      assert(site,'the exact paid site disappeared');
+      assert.equal(state.sites.length,paid.sites.length,'same paid site count must survive the replay');
+      assert.equal(site.builder,expectedBuilder,'builder can only change via the verified real resume tap');
+      const elapsedTicks=state.ticks-paid.ticks;
+      assert(elapsedTicks>=0&&elapsedTicks<=MAX_BUILD_TICKS,'paid barracks exceeded '+MAX_BUILD_TICKS+' simulation ticks');
+      if(site.done && site.remaining<=0.00001)return {elapsedTicks,wallMs:now-begin,recovered};
+      assert.equal(state.winner,-1,'match ended before the paid barracks completed');
+      assert(now-begin<WALL_BUILD_WATCHDOG_MS,'runner wall watchdog expired without proven completion');
+      if(state.ticks>lastTick){lastTick=state.ticks;lastTickAt=now;}
+      assert(now-lastTickAt<45000,'render runner stopped advancing the match clock');
+      if(site.builder_health>0){
+        assert.equal(site.builder_mode,'build','live builder stopped the accepted work order');
+      } else if(state.ticks>=nextTryTick){
+        nextTryTick=state.ticks+8;
+        const resumed=await touchReplacement(page,padIndex,site,state);
+        if(resumed){
+          recovered.push(resumed);
+          expectedBuilder=resumed.to;
+        }
+      }
+      if(now-lastReport>=15000){
+        lastReport=now;
+        console.log(JSON.stringify({phase:'team-barracks-progress',players:n,elapsedTicks,wallMs:now-begin,site}));
+      }
+      await new Promise(resolve=>setTimeout(resolve,1500));
+    }
+  } catch(error) {
+    console.error(JSON.stringify({phase:'team-barracks-failed',players:n,startTick:paid.ticks,recovered,last:state}));
+    await page.screenshot({path:save('diagnostic-team-'+n+'-barracks-failed'),timeout:10000}).catch(()=>{});
+    throw error;
+  }
+}
 async function diagnostic(page) {
   await boot(page,'/diagnostic/');
   await wait(page,()=>window.__teamWebQA?.players===4);
@@ -82,7 +159,7 @@ async function diagnostic(page) {
     await click(page,center(ready.buttons['兵營']));
     await wait(page,()=>window.__teamWebQA.pending==='barracks');
     const armed=await observe(page);
-    const padIndex=armed.pads.findIndex(p=>p[0]>38&&p[0]<806&&p[1]>85&&p[1]<350);
+    const padIndex=armed.pads.findIndex(canvasWorkPoint);
     assert(padIndex>=0,'no onscreen build plot');
     const before=armed.sites.length;
     assert.equal(before,0,'fresh player already owns a construction site');
@@ -97,9 +174,9 @@ async function diagnostic(page) {
     const charged=armed.bank[1]+deposited-paid.bank[1];
     console.log(JSON.stringify({phase:'team-barracks-ledger',players:n,padIndex,woodBefore:armed.bank[1],woodAfter:paid.bank[1],deposited,charged}));
     assert.equal(charged,70,'starting wood + actual worker deposits − ending wood must equal the barracks cost');
-    await wait(page,([pad,worker])=>window.__teamWebQA.sites.some(s=>s.kind==='barracks'&&s.pad_index===pad&&s.builder===worker&&s.done),[padIndex,selected],190000);
+    const completion=await completePaidSite(page,n,paid,padIndex,selected);
     await page.screenshot({path:save('diagnostic-team-'+n+'-barracks-complete')});
-    proof.diagnostic.push({players:n,teamButton:chosen,selectedWorker:selected,pan:[state.focus,panned.focus],zoom:[state.zoom,panned.zoom],wood:[armed.bank[1],paid.bank[1]],deposited,charged,padIndex,paidBarracksCompleted:true});
+    proof.diagnostic.push({players:n,teamButton:chosen,selectedWorker:selected,pan:[state.focus,panned.focus],zoom:[state.zoom,panned.zoom],wood:[armed.bank[1],paid.bank[1]],deposited,charged,padIndex,completion,paidBarracksCompleted:true});
   }
   return controls;
 }
