@@ -1,0 +1,419 @@
+extends RefCounted
+## Native team simulation prototype, intentionally not connected to the live
+## two-player Realm. Commands are seat-authorized; this is not a network server.
+const Layout=preload("res://frontier_map_layout.gd")
+const DT=0.1
+const HOLD=120.0
+const CLAIM_PRICE=[15,25,0]
+const INITIAL_BANK=[75,75,18]
+const HOME_HP=820.0
+const OUTPOST_HP=160.0
+const BUILD={
+	"barracks":{"cost":[0,70,0],"seconds":19.0,"unit":"spear"},
+	"stable":{"cost":[0,84,0],"seconds":23.0,"unit":"horse"},
+}
+const UNIT={
+	"spear":{"hp":95.0,"hit":12.0,"speed":7.0,"range":2,"cost":[30,20,0],"time":6.0,"facility":"barracks"},
+	"bow":{"hp":66.0,"hit":13.0,"speed":6.0,"range":4,"cost":[20,38,0],"time":7.0,"facility":"barracks"},
+	"horse":{"hp":116.0,"hit":18.0,"speed":10.0,"range":2,"cost":[43,12,15],"time":9.0,"facility":"stable"},
+}
+const COUNTER={"spear":"horse","horse":"bow","bow":"spear"}
+const WORKER_SPEED=6.0
+const LOAD=2.5
+const BUNDLE=6
+
+var map=Layout.new()
+var players:Array=[]
+var people:Dictionary={}
+var stock:Array=[]
+var outposts:Array=[]
+var sites:Array=[]
+var blockers:Dictionary={}
+var next_id=1
+var ticks=0
+var time=0.0
+var hold=[0.0,0.0]
+var winner=-1
+var reason=""
+var team_report={}
+
+func setup(count:int)->bool:
+	if count not in [4,6]:return false
+	if not map.setup(count):return false
+	team_report=map.describe_teams()
+	if not team_report.valid:return false
+	players.clear()
+	people.clear()
+	stock.clear()
+	outposts.clear()
+	sites.clear()
+	blockers.clear()
+	next_id=1
+	ticks=0
+	time=0.0
+	hold=[0.0,0.0]
+	winner=-1
+	reason=""
+	for i in count:
+		var template:Dictionary=map.seats[i]
+		var player={"seat":i,"team":template.team,"role":template.role,"keep":template.keep,
+			"entry":template.entry,"hp":HOME_HP,"bank":INITIAL_BANK.duplicate(),"deposited":[0,0,0],
+			"stocks":[],"worker_ids":[],"troop_ids":[],"pledges":[]}
+		players.append(player)
+		for node in template.resources:
+			var nr=_create_stock(node.cell,node.kind,node.amount,i,-1)
+			player.stocks.append(nr)
+		for j in 5:
+			var id=_spawn(i,"worker",template.entry)
+			player.worker_ids.append(id)
+			# Slots begin harvesting familiar resources, equally for all seats.
+			gather(i,id,player.stocks[[0,0,1,1,2][j]])
+		for unit in ["spear","bow"]:
+			player.troop_ids.append(_spawn(i,unit,template.entry))
+	for p in map.neutral:
+		var site={"pos":p,"owner":-1,"hp":0.0,"stocks":[]}
+		var i=outposts.size()
+		for kind in 3:
+			site.stocks.append(_create_stock(p,kind,[50,50,20][kind],-1,i))
+		outposts.append(site)
+	return true
+
+func _create_stock(at:Vector2i,kind:int,n:int,owner:int,source:int)->int:
+	var id=stock.size()
+	stock.append({"id":id,"pos":at,"kind":kind,"left":n,"owner":owner,"source":source})
+	return id
+
+func _spawn(seat:int,kind:String,at:Vector2i)->int:
+	var id=next_id
+	next_id+=1
+	var worker=kind=="worker"
+	people[id]={"id":id,"seat":seat,"kind":kind,"hp":30.0 if worker else UNIT[kind].hp,"pos":at,
+		"goal":at,"path":[],"cursor":0,"pace":0.0,"mode":"idle","cool":0.0,
+		"job":-1,"phase":"seek","work":0.0,"cargo":0,"material":-1,"attack":{}}
+	return id
+
+func _live(seat:int)->bool:
+	return seat>=0 and seat<players.size() and players[seat].hp>0.0
+
+func _can_order(seat:int)->bool:
+	return winner<0 and _live(seat)
+
+func allied(a:int,b:int)->bool:
+	return a>=0 and a<players.size() and b>=0 and b<players.size() and players[a].team==players[b].team
+
+func _actor(seat:int,id:int,worker_only:bool=false)->Dictionary:
+	if not _can_order(seat) or not people.has(id):return {}
+	var a:Dictionary=people[id]
+	if a.seat!=seat or a.hp<=0.0 or (worker_only and a.kind!="worker"):return {}
+	return a
+
+func bank(seat:int)->Array:
+	return players[seat].bank.duplicate() if seat>=0 and seat<players.size() else []
+
+func _pay(seat:int,cost:Array)->bool:
+	var b:Array=players[seat].bank
+	for i in 3:
+		if b[i]<cost[i]:return false
+	for i in 3:b[i]-=cost[i]
+	return true
+
+func _free(p:Vector2i)->bool:
+	return map.can_walk(p) and not blockers.has(p)
+
+func _search(start:Vector2i,candidates:Array)->Dictionary:
+	# One breadth-first search finds the closest valid target approach. Real
+	# movement traverses this returned sequence, never the straight line.
+	var goals={}
+	for p in candidates:
+		if _free(p):goals[p]=true
+	if goals.is_empty():return {}
+	if goals.has(start):return {"goal":start,"cells":[]}
+	var previous={}
+	previous[start]=start
+	var q:Array[Vector2i]=[start]
+	var i=0
+	var dirs=Layout.HEX_DIRS if map.hex else Layout.SQUARE_DIRS
+	while i<q.size():
+		var at=q[i]
+		i+=1
+		for d in dirs:
+			var land=at+d
+			if previous.has(land) or not _free(land):continue
+			previous[land]=at
+			if goals.has(land):
+				var path:Array[Vector2i]=[]
+				var cur:Vector2i=land
+				while cur!=start:
+					path.append(cur)
+					cur=previous[cur]
+				path.reverse()
+				return {"goal":land,"cells":path}
+			q.append(land)
+	return {}
+
+func _keep_path(a:Dictionary,found:Dictionary)->bool:
+	if found.is_empty():return false
+	a.goal=found.goal
+	a.path=found.cells
+	a.cursor=0
+	a.pace=0.0
+	return true
+
+func _clear_path(a:Dictionary):
+	a.goal=a.pos
+	a.path=[]
+	a.cursor=0
+	a.pace=0.0
+
+func _walk(a:Dictionary,speed:float)->bool:
+	if a.pos==a.goal:return true
+	if a.cursor>=a.path.size() or not _free(a.path[a.cursor]):
+		if not _keep_path(a,_search(a.pos,[a.goal])):return false
+	a.pace+=speed*DT
+	while a.pace>=1.0-0.00001 and a.cursor<a.path.size():
+		var p:Vector2i=a.path[a.cursor]
+		if not _free(p):break
+		a.pace-=1.0
+		a.pos=p
+		a.cursor+=1
+	return a.pos==a.goal
+
+func order_move(seat:int,id:int,to:Vector2i)->bool:
+	var a=_actor(seat,id)
+	if a.is_empty() or a.cargo>0 or a.mode=="build":return false
+	if not _keep_path(a,_search(a.pos,[to])):return false
+	a.mode="move"
+	a.attack={}
+	a.job=-1
+	return true
+
+func _deposit_target(a:Dictionary)->Vector2i:
+	var seat:int=a.seat
+	if a.job>=0 and a.job<stock.size():
+		var source:int=stock[a.job].source
+		if source>=0 and outposts[source].owner==seat:return outposts[source].pos
+	return players[seat].entry
+
+func _go_home(a:Dictionary):
+	a.phase="deliver"
+	_keep_path(a,_search(a.pos,[_deposit_target(a)]))
+
+func gather(seat:int,id:int,node:int)->bool:
+	var a=_actor(seat,id,true)
+	if a.is_empty() or a.mode=="build" or a.cargo>0 or node<0 or node>=stock.size():return false
+	var target:Dictionary=stock[node]
+	if target.owner!=seat or target.left<=0:return false
+	var around=map.area(target.pos,3) if target.source<0 else [target.pos]
+	if not _keep_path(a,_search(a.pos,around)):return false
+	a.mode="gather"
+	a.job=node
+	a.phase="seek"
+	a.work=0.0
+	return true
+
+func _work_gather(a:Dictionary):
+	if a.phase=="deliver":
+		var destination=_deposit_target(a)
+		if a.goal!=destination:_keep_path(a,_search(a.pos,[destination]))
+		if _walk(a,WORKER_SPEED) and a.pos==destination:
+			players[a.seat].bank[a.material]+=a.cargo
+			players[a.seat].deposited[a.material]+=a.cargo
+			a.cargo=0
+			a.material=-1
+			a.phase="seek"
+			a.work=0.0
+			var node:Dictionary=stock[a.job]
+			if not gather(a.seat,a.id,node.id):a.mode="idle"
+		return
+	var target:Dictionary=stock[a.job]
+	if target.owner!=a.seat or target.left<=0:
+		a.mode="idle"
+		return
+	if not _walk(a,WORKER_SPEED):return
+	a.work+=DT
+	if a.work<LOAD-0.00001:return
+	a.cargo=mini(target.left,BUNDLE)
+	target.left-=a.cargo
+	a.material=target.kind
+	_go_home(a)
+
+func build(seat:int,worker:int,kind:String,pad:int)->bool:
+	var a=_actor(seat,worker,true)
+	if a.is_empty() or a.mode=="build" or a.cargo>0 or not BUILD.has(kind):return false
+	var reserved:Array=map.seats[seat].yards
+	if pad<0 or pad>=reserved.size() or pad in players[seat].pledges:return false
+	var center:Vector2i=reserved[pad]
+	var blocked=map.area(center,map.yard_radius)
+	for p in blocked:
+		if not _free(p):return false
+	for b in people.values():
+		if b.hp>0.0 and b.pos in blocked:return false
+	# Find work positions around the now-reserved footprint. Failure rolls
+	# back provisional blockers and never transfers any of the build cost.
+	for p in blocked:blockers[p]=true
+	var approaches=map.area(center,map.yard_radius+1)
+	var path=_search(a.pos,approaches)
+	if path.is_empty() or not _pay(seat,BUILD[kind].cost):
+		for p in blocked:blockers.erase(p)
+		return false
+	players[seat].pledges.append(pad)
+	var i=sites.size()
+	sites.append({"owner":seat,"kind":kind,"pos":center,"exit":path.goal,
+		"remaining":BUILD[kind].seconds,"builder":worker,"queue":[],"done":false})
+	_keep_path(a,path)
+	a.job=i
+	a.mode="build"
+	return true
+
+func _work_build(a:Dictionary):
+	var site:Dictionary=sites[a.job]
+	if site.done or not _walk(a,WORKER_SPEED):return
+	site.remaining=maxf(0.0,site.remaining-DT)
+	if site.remaining<=0.00001:
+		site.done=true
+		a.mode="idle"
+		# A complete facility has its own spawn point and FIFO.
+		site.exit=a.pos
+
+func train(seat:int,facility:int,kind:String)->bool:
+	if not _can_order(seat) or facility<0 or facility>=sites.size() or not UNIT.has(kind):return false
+	var s:Dictionary=sites[facility]
+	if s.owner!=seat or not s.done or s.kind!=UNIT[kind].facility or s.queue.size()>=4:return false
+	var population=0
+	for id in players[seat].troop_ids:
+		if people[id].hp>0.0:population+=1
+	for other in sites:
+		if other.owner==seat:population+=other.queue.size()
+	if population>=10 or not _pay(seat,UNIT[kind].cost):return false
+	s.queue.append({"kind":kind,"left":UNIT[kind].time})
+	return true
+
+func _train_tick():
+	for s in sites:
+		if not s.done or not _live(s.owner) or s.queue.is_empty():continue
+		var item:Dictionary=s.queue[0]
+		item.left-=DT
+		if item.left<=0.00001:
+			players[s.owner].troop_ids.append(_spawn(s.owner,item.kind,s.exit))
+			s.queue.pop_front()
+
+func _visible(seat:int,p:Vector2i)->bool:
+	for ally in players:
+		if ally.hp>0.0 and allied(seat,ally.seat) and map.distance(ally.entry-p)<=10:return true
+	for actor in people.values():
+		if actor.hp>0.0 and _live(actor.seat) and allied(seat,actor.seat) and map.distance(actor.pos-p)<=8:return true
+	return false
+
+func _target(kind:String,index:int)->Dictionary:
+	match kind:
+		"unit":
+			if people.has(index):return {"data":people[index],"owner":people[index].seat,"pos":people[index].pos}
+		"keep":
+			if _live(index):return {"data":players[index],"owner":index,"pos":players[index].keep}
+		"outpost":
+			if index>=0 and index<outposts.size() and outposts[index].owner>=0:
+				return {"data":outposts[index],"owner":outposts[index].owner,"pos":outposts[index].pos}
+	return {}
+
+func attack(seat:int,id:int,kind:String,target_id:int)->bool:
+	var a=_actor(seat,id)
+	if a.is_empty() or a.kind=="worker":return false
+	var target=_target(kind,target_id)
+	if target.is_empty() or target.data.hp<=0.0 or allied(seat,target.owner) or not _visible(seat,target.pos):return false
+	var path=_search(a.pos,map.area(target.pos,UNIT[a.kind].range+1 if kind=="keep" else UNIT[a.kind].range))
+	if path.is_empty():return false
+	a.attack={"kind":kind,"id":target_id}
+	a.mode="attack"
+	_keep_path(a,path)
+	return true
+
+func _lose_outpost(j:int):
+	var s:Dictionary=outposts[j]
+	s.owner=-1
+	s.hp=0.0
+	for k in s.stocks:stock[k].owner=-1
+
+func _lose_keep(seat:int):
+	for i in outposts.size():
+		if outposts[i].owner==seat:_lose_outpost(i)
+
+func _attack_tick(a:Dictionary):
+	var order:Dictionary=a.attack
+	var target=_target(order.kind,order.id)
+	if target.is_empty() or target.data.hp<=0.0 or allied(a.seat,target.owner) or not _visible(a.seat,target.pos):
+		a.mode="idle"
+		_clear_path(a)
+		return
+	var spec:Dictionary=UNIT[a.kind]
+	var reach:int=spec.range+1 if order.kind=="keep" else spec.range
+	if map.distance(a.pos-target.pos)>reach:
+		if map.distance(a.goal-target.pos)>reach:
+			_keep_path(a,_search(a.pos,map.area(target.pos,reach)))
+		_walk(a,spec.speed)
+		return
+	if a.cool>0.00001:return
+	var boost=1.9 if order.kind=="unit" and target.data.kind==COUNTER[a.kind] else 1.0
+	target.data.hp=maxf(0.0,target.data.hp-spec.hit*boost)
+	a.cool=1.0
+	if target.data.hp>0.0:return
+	if order.kind=="outpost":_lose_outpost(order.id)
+	elif order.kind=="keep":_lose_keep(order.id)
+
+func claim(seat:int,id:int)->bool:
+	if not _can_order(seat) or id<0 or id>=outposts.size():return false
+	var s:Dictionary=outposts[id]
+	if s.owner>=0:return false
+	var present=false
+	for a in people.values():
+		if a.hp<=0.0 or a.kind=="worker" or not _live(a.seat) or map.distance(a.pos-s.pos)>4:continue
+		if not allied(seat,a.seat):return false
+		if a.seat==seat:present=true
+	if not present or not _pay(seat,CLAIM_PRICE):return false
+	s.owner=seat
+	s.hp=OUTPOST_HP
+	for k in s.stocks:stock[k].owner=seat
+	return true
+
+func team_flags()->Array:
+	var counts=[0,0]
+	for site in outposts:
+		if site.owner>=0:counts[players[site.owner].team]+=1
+	return counts
+
+func _result():
+	var living=[0,0]
+	for player in players:
+		if player.hp>0.0:living[player.team]+=1
+	for team in 2:
+		if living[team]==0:
+			winner=1-team
+			reason="keeps"
+			return
+	var majority=floori(float(outposts.size())*0.5)+1
+	var flags=team_flags()
+	for team in 2:
+		hold[team]=hold[team]+DT if flags[team]>=majority else 0.0
+		if hold[team]>=HOLD-0.00001:
+			winner=team
+			reason="territory"
+			return
+
+func advance_ticks(count:int=1):
+	# Fixed 100 ms simulation clock; callers cannot add jobs by large dt/wall jumps.
+	for i in clampi(count,0,12000):
+		if winner>=0:return
+		ticks+=1
+		time=float(ticks)*DT
+		var ids=people.keys()
+		for id in ids:
+			var a:Dictionary=people[id]
+			if a.hp<=0.0 or not _live(a.seat):continue
+			a.cool=maxf(0.0,a.cool-DT)
+			match a.mode:
+				"move":
+					if _walk(a,WORKER_SPEED if a.kind=="worker" else UNIT[a.kind].speed):a.mode="idle"
+				"gather":_work_gather(a)
+				"build":_work_build(a)
+				"attack":_attack_tick(a)
+		_train_tick()
+		_result()
