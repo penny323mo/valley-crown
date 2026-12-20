@@ -9,8 +9,8 @@ uniform bool hex_layout = false;
 uniform float cell_size = 0.85;
 uniform float atlas_radius = 64.0;
 uniform sampler2D sight_cells : filter_nearest, repeat_disable;
-uniform vec3 water_light : source_color = vec3(0.30,0.39,0.32);
-uniform vec3 water_depth : source_color = vec3(0.13,0.22,0.19);
+uniform vec3 water_light : source_color = vec3(0.22,0.34,0.37);
+uniform vec3 water_depth : source_color = vec3(0.105,0.17,0.21);
 varying vec3 terrain_position;
 
 float height_hash(vec2 p) {
@@ -77,16 +77,19 @@ void fragment() {
 	} else {
 		vec3 tone=COLOR.rgb;
 		if (water) {
-			float curl=rolling(p*0.19+vec2(TIME*0.027,0.0));
-			float breeze=0.5+0.5*sin(p.x*1.1+p.y*1.8+curl*3.6-TIME*0.65);
-			float pool=rolling(p*0.065+vec2(11.9,0.6))*0.72 + breeze*0.09;
-			float filtered=1.0-smoothstep(0.28,0.9,grain);
-			tone=mix(water_depth,water_light,pool+(breeze-0.5)*filtered*0.11);
+			float curl=rolling(p*0.15+vec2(TIME*0.018,0.0));
+			float basin=rolling(p*0.047+vec2(11.9,0.6));
+			// Cross two quiet swell directions, then attenuate wavelengths
+			// near screen scale. No uniform high-contrast diagonal bands.
+			float ripple=sin(dot(p,vec2(0.72,0.41))+curl*4.4-TIME*0.43);
+			ripple+=0.44*sin(dot(p,vec2(-0.29,0.61))+curl*3.5+TIME*0.24);
+			float ripple_mask=(1.0-smoothstep(0.35,0.81,grain))*(0.21+0.27*curl);
+			tone=mix(water_depth,water_light,clamp(0.28+basin*0.42+ripple*0.08*ripple_mask,0.0,1.0));
 		} else {
 			float mid=rolling(p*0.73)-0.5;
 			float fine=(rolling(p*2.6)-0.5)*(1.0-smoothstep(0.18,0.68,grain));
 			float broad=rolling(p*0.17)-0.5;
-			tone *= 1.0+0.29*broad+0.17*mid+0.13*fine;
+			tone *= 1.0+0.16*broad+0.086*mid+0.064*fine;
 			tone=output_color(tone);
 		}
 		float known=step(0.75,sight);

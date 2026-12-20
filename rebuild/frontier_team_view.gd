@@ -44,6 +44,7 @@ var terrain_art
 var camera:Camera3D
 var yard_nodes:Array[MeshInstance3D]=[]
 var status_label:Label
+var hint_label:Label
 var world:Node3D
 var settlement=Settlement.new()
 var flora=Flora.new()
@@ -210,6 +211,36 @@ func draw_ground():
 	terrain_art=Terrain.new()
 	world.add_child(terrain_art.build(sim.map,CELL,sight_texture))
 
+func panel_skin(fill:Color,edge:Color)->StyleBoxFlat:
+	var skin=StyleBoxFlat.new()
+	skin.bg_color=fill
+	skin.border_color=edge
+	skin.set_border_width_all(1)
+	skin.set_corner_radius_all(7)
+	skin.content_margin_left=12.0
+	skin.content_margin_right=12.0
+	skin.content_margin_top=5.0
+	skin.content_margin_bottom=5.0
+	return skin
+
+func order_button(title:String,action:String,icon_path:String="")->Button:
+	var button=Button.new()
+	button.text=title
+	locale.button(button)
+	button.custom_minimum_size=Vector2(91,60)
+	button.add_theme_font_size_override("font_size",19)
+	button.add_theme_color_override("font_color",Color("#ebdebd"))
+	button.add_theme_color_override("font_hover_color",Color("#fff4ce"))
+	button.add_theme_stylebox_override("normal",panel_skin(Color("#262d29"),Color("#6b6a4a")))
+	button.add_theme_stylebox_override("hover",panel_skin(Color("#39473e"),Color("#b6a66b")))
+	button.add_theme_stylebox_override("pressed",panel_skin(Color("#455853"),Color("#c4b379")))
+	if not icon_path.is_empty():
+		button.icon=load(icon_path)
+		button.add_theme_constant_override("icon_max_width",24)
+		button.expand_icon=true
+	button.pressed.connect(command.bind(action))
+	return button
+
 func make_ui():
 	var ui=CanvasLayer.new()
 	add_child(ui)
@@ -218,23 +249,57 @@ func make_ui():
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	var upper=PanelContainer.new()
+	upper.name="TeamHeader"
 	root.add_child(upper)
 	upper.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	var col=VBoxContainer.new()
-	upper.add_child(col)
-	var tools=HFlowContainer.new()
-	col.add_child(tools)
-	for pair in [["四人","four"],["六人","six"],["回主城","home"],["兵營","barracks"],["馬廄","stable"],["長槍兵","spear"],["弓兵","bow"],["騎兵","horse"]]:
-		var button=Button.new()
-		button.text=pair[0]
-		locale.button(button)
-		button.custom_minimum_size=Vector2(54,29)
-		button.pressed.connect(command.bind(pair[1]))
-		tools.add_child(button)
+	upper.offset_left=16.0;upper.offset_right=-16.0;upper.offset_top=10.0
+	upper.add_theme_stylebox_override("panel",panel_skin(Color("#151f21ef"),Color("#a59264")))
+	var header=HBoxContainer.new()
+	header.add_theme_constant_override("separation",10)
+	upper.add_child(header)
+	var column=VBoxContainer.new()
+	column.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	header.add_child(column)
+	var title=Label.new()
+	title.text="霧谷王旗 ／ 分隊遭遇戰"
+	locale.label(title)
+	title.add_theme_font_size_override("font_size",24)
+	title.add_theme_color_override("font_color",Color("#ddca9c"))
+	column.add_child(title)
 	status_label=Label.new()
 	locale.label(status_label)
-	status_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	col.add_child(status_label)
+	status_label.add_theme_font_size_override("font_size",19)
+	status_label.add_theme_color_override("font_color",Color("#e5dac0"))
+	column.add_child(status_label)
+	var nav=HBoxContainer.new()
+	nav.alignment=BoxContainer.ALIGNMENT_END
+	nav.add_theme_constant_override("separation",6)
+	header.add_child(nav)
+	for pair in [["四人","four",4],["六人","six",6],["回主城","home",0]]:
+		var button:=order_button(pair[0],pair[1])
+		if pair[2]==sim.players.size():
+			button.add_theme_stylebox_override("normal",panel_skin(Color("#475749"),Color("#c8b883")))
+		nav.add_child(button)
+	var lower=PanelContainer.new()
+	lower.name="CommandDeck"
+	root.add_child(lower)
+	lower.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	lower.grow_vertical=Control.GROW_DIRECTION_BEGIN
+	lower.offset_left=16.0;lower.offset_right=-16.0;lower.offset_bottom=-9.0
+	lower.add_theme_stylebox_override("panel",panel_skin(Color("#151f21ef"),Color("#a59264")))
+	var deck=HBoxContainer.new()
+	deck.add_theme_constant_override("separation",7)
+	lower.add_child(deck)
+	hint_label=Label.new()
+	locale.label(hint_label)
+	hint_label.add_theme_font_size_override("font_size",18)
+	hint_label.custom_minimum_size.x=160.0
+	hint_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	hint_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	hint_label.add_theme_color_override("font_color",Color("#d7ccb2"))
+	deck.add_child(hint_label)
+	for row in [["兵營","barracks","barracks"],["馬廄","stable","stable"],["長槍兵","spear","spearman"],["弓兵","bow","archer"],["騎兵","horse","cavalry"]]:
+		deck.add_child(order_button(row[0],row[1],"res://ui/%s.svg" % row[2]))
 	selection_box=Panel.new()
 	selection_box.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	var casing=StyleBoxFlat.new()
@@ -535,4 +600,5 @@ func refresh(delta:float):
 	var bank=sim.bank(seat)
 	var scores=presented_scores()
 	var end="" if sim.winner<0 else "  ｜  %s勝出" % ("石衛" if sim.winner==0 else "灰原")
-	status_label.text="%d人  糧%d 木%d 鐵%d    已知據點 %d:%d%s\n%s" % [sim.players.size(),bank[0],bank[1],bank[2],scores[0],scores[1],end,status]
+	status_label.text="%d人  糧%d  木%d  鐵%d   旗 %d:%d%s" % [sim.players.size(),bank[0],bank[1],bank[2],scores[0],scores[1],end]
+	hint_label.text=status

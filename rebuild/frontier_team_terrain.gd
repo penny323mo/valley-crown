@@ -4,12 +4,12 @@ extends RefCounted
 const Ground=preload("res://frontier_team_terrain.gdshader")
 const RINGS:=55
 const ANGLES:=132
-const SOIL:=Color("#6d6852")
-const GRASS:=Color("#5c653f")
-const FIELD:=Color("#838b52")
-const STONE:=Color("#625e4b")
-const SAND:=Color("#8e8060")
-const CANOPY:=Color("#4e5935")
+const SOIL:=Color("#655646")
+const GRASS:=Color("#374732")
+const FIELD:=Color("#596044")
+const STONE:=Color("#554f45")
+const SAND:=Color("#746852")
+const CANOPY:=Color("#344638")
 
 var layout
 var cell_size:float
@@ -78,34 +78,47 @@ func _nearest_segment(p:Vector2,a:Vector2,b:Vector2)->float:
 	var t:=clampf((p-a).dot(line)/maxf(0.01,line.length_squared()),0.0,1.0)
 	return p.distance_to(a+line*t)
 
-func _dirt_signal(p:Vector2)->float:
-	# Small irregular edges never bend the actual central traffic lanes.
-	var edge:=0.27*sin(p.y*0.64)+0.24*sin(p.x*0.48+p.y*0.51)
+func _dirt_signal(p:Vector2)->Vector2:
+	# Central approaches read as well-used routes; the perimeter network is
+	# thinner, curves around its neutral junction, and never paints the ridge.
+	var jitter:=0.23*sin(p.y*0.53)+0.14*sin(p.x*0.43+p.y*0.38)
 	var dist_main:=1000.0
 	var dist_trail:=1000.0
 	for i in lanes.size():
 		var a:=lanes[i]
 		dist_main=minf(dist_main,_nearest_segment(p,Vector2.ZERO,a))
 		if lanes.size()>2:
-			# Link adjacent starts along broad outer route. Never paints the high inner ridges.
 			var b:=lanes[(i+1)%lanes.size()]
-			var middle:=(a+b)*0.5
-			middle+=middle.normalized()*4.5
-			dist_trail=minf(dist_trail,_nearest_segment(p,a,middle))
-			dist_trail=minf(dist_trail,_nearest_segment(p,middle,b))
-	return maxf(1.0-smoothstep(0.60,2.05,dist_main+edge),0.74*(1.0-smoothstep(0.48,1.57,dist_trail+edge)))
+			var meet:=(a+b)*0.50
+			# Route joins each existing neutral at its real midpoint. Its two
+			# legs bow slightly outward, staying off the inner blocked bank.
+			var outer_dir:=meet.normalized()
+			var first:=a.lerp(meet,0.53)+outer_dir*2.5
+			var last:=meet.lerp(b,0.47)+outer_dir*2.5
+			dist_trail=minf(dist_trail,_nearest_segment(p,a,first))
+			dist_trail=minf(dist_trail,_nearest_segment(p,first,meet))
+			dist_trail=minf(dist_trail,_nearest_segment(p,meet,last))
+			dist_trail=minf(dist_trail,_nearest_segment(p,last,b))
+	return Vector2(1.0-smoothstep(0.85,2.25,dist_main+jitter),1.0-smoothstep(0.33,1.42,dist_trail+jitter))
 
 func _sample(p:Vector2,dy:float,exterior:float)->Color:
-	var broad:=0.5+0.21*sin(p.x*0.109+p.y*0.137)+0.15*cos(p.y*0.209-p.x*0.15)+0.10*sin(p.x*0.35)*cos(p.y*0.37)
+	# Broad variation (not 1px dots) keeps unit silhouettes legible over the
+	# brightest fields. Track shoulders are muted ochre, not lines of light.
+	var broad:=0.5+0.15*sin(p.x*0.109+p.y*0.137)+0.12*cos(p.y*0.209-p.x*0.15)+0.06*sin(p.x*0.30)*cos(p.y*0.31)
 	var grass:=GRASS.lerp(FIELD,clampf(broad,0.0,1.0))
-	var lane:=_dirt_signal(p)*(1.0-dy)
+	var tracks:=_dirt_signal(p)*(1.0-dy)
 	var center:float=p.length()
-	# Center landmark reads as a weathered causeway court; outer flags stay meadow-facing.
-	if center<6.0:lane=maxf(lane,0.62*(1.0-smoothstep(2.1,5.9,center)))
-	grass=grass.lerp(SOIL.lerp(SAND,0.44+0.20*sin((p.x+p.y)*0.22)),lane)
+	if center<6.0:tracks.x=maxf(tracks.x,0.70*(1.0-smoothstep(2.0,5.7,center)))
+	var approach:=0.0
+	for entry in lanes:
+		approach=maxf(approach,1.0-smoothstep(2.1,6.7,p.distance_to(entry)))
+	var dirt:=SOIL.lerp(SAND,0.19+0.09*sin((p.x+p.y)*0.15))
+	grass=grass.lerp(dirt,0.32*approach)
+	grass=grass.lerp(dirt.darkened(0.08),tracks.y*0.64)
+	grass=grass.lerp(dirt,tracks.x*0.89)
 	grass=grass.lerp(STONE,dy*0.72)
 	grass=grass.lerp(CANOPY,smoothstep(0.0,3.4,exterior)*0.62)
-	return grass.lerp(SAND,smoothstep(3.0,9.0,exterior)*0.38)
+	return grass.lerp(SAND,smoothstep(3.4,9.0,exterior)*0.26)
 
 func _vertex(st:SurfaceTool,angle_id:int,row:int):
 	var base:=extent[angle_id]
@@ -119,7 +132,11 @@ func _vertex(st:SurfaceTool,angle_id:int,row:int):
 	var bank:=ridge*(0.44+0.24*(sin(p.x*0.51+p.y*0.41)+1.0))
 	var h:=bank + smoothstep(1.0,4.5,beyond)*0.50
 	if shore<2.0:h=lerpf(-0.67,h,smoothstep(0.0,2.0,shore))
-	st.set_color(_sample(p,ridge,beyond))
+	var tint:=_sample(p,ridge,beyond)
+	# Blue-grey wet-rock band grounds the contour into the basin with the
+	# existing shared vertices and no transparent overlay or extra surfaces.
+	tint=tint.lerp(Color("#485857"), (1.0-smoothstep(0.38,2.45,shore))*0.76)
+	st.set_color(tint)
 	st.set_uv(p)
 	st.add_vertex(Vector3(p.x,h,p.y))
 
