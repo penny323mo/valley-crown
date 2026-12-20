@@ -69,15 +69,20 @@ func run():
 	defend.enemy()
 	check(not defend.enemy_home_defense,"AI cannot recall defenders based on the enemy's future move order")
 	var scouting=Match.new("riders");scouting.ai_enabled=false
-	scouting.spawn(0,"horse")
-	var hidden_horse=scouting.troops[0]
-	hidden_horse.pos=Vector2(310,189)
+	scouting.spawn(0,"spear")
+	var hidden_spear=scouting.troops[0]
+	hidden_spear.pos=Vector2(310,189)
+	scouting.site_state[1].owner=0
+	scouting.site_state[2].owner=0
 	scouting.enemy()
-	check(scouting.sides[1].queue.size()==1 and scouting.sides[1].queue[0].kind=="bow","AI does not pre-counter a hidden cavalry unit")
+	check(scouting.sides[1].queue.size()==1 and scouting.sides[1].queue[0].kind=="spear","opening spear does not pre-counter an unseen opposing spear")
+	check(not scouting.enemy_seen_sites.has(1) and not scouting.enemy_seen_sites.has(2),"unseen hostile camp ownership never enters territorial plans")
 	scouting.sides[1].queue.clear()
+	scouting.sides[1].bank=[75.0,80.0,18.0]
 	scouting.spawn(1,"spear");scouting.troops[-1].pos=Vector2(380,189)
 	scouting.enemy()
-	check(scouting.sides[1].queue.size()==1 and scouting.sides[1].queue[0].kind=="spear","a scouting contact lets the AI react with a counter-unit")
+	check(scouting.sides[1].queue.size()==1 and scouting.sides[1].queue[0].kind=="bow","genuine scouting contact lets the AI recruit a bow counter")
+
 	var split=Match.new("riders");split.ai_enabled=false
 	split.spawn(0,"horse");split.spawn(0,"bow");split.spawn(1,"spear")
 	var detachment=split.troops[0];var rear=split.troops[1];var threat=split.troops[2]

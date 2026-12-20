@@ -32,6 +32,13 @@ func run():
 	assert(map.markers.any(func(z):return z.kind=="keep" and z.team==0))
 	assert(map.markers.any(func(z):return z.kind=="unit" and z.team==0))
 	assert(foe_marks(map,"keep").is_empty())
+	var fog_before:Array=map.markers.duplicate(true)
+	r.m.territory_hold[1]=31.2
+	r.refresh_hud()
+	assert(r.objective.text.begins_with("敵軍守點　尚餘 89 秒"))
+	assert("敵堡 未偵察" in r.objective.text and map.markers==fog_before,"Public countdown must not reveal sites")
+	r.m.territory_hold[1]=0.0;r.refresh_hud()
+	assert(r.objective.text.begins_with("據點計時 0／120 秒"))
 	# A live foe and differently owned camp must never break fog.
 	r.m.spawn(1,"spear")
 	var foe:Dictionary=r.m.troops[-1]

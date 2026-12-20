@@ -26,6 +26,7 @@ var serial=0
 var next_enemy_action=2.0
 var ai_enabled=true
 var enemy_home_defense=false
+var enemy_seen_sites:Dictionary={}
 var route_grid
 var external_labor=false
 var production_gate:Callable
@@ -134,34 +135,80 @@ func enemy_spots(point:Vector2, scouts:Array)->bool:
 		if point.distance_squared_to(unit.pos)<=radius*radius:return true
 	return false
 
+# Home timber is finite. Without protecting a claim deposit, two opening
+# archers and the barracks consume 146 of the home 170 timber and nobody can
+# claim. Keep the real faction camp cost in reserve until pressure has begun.
+func enemy_can_spend(cost:Array,emergency:bool=false)->bool:
+	var reserve=[0,0,0] if emergency or frontier_count(1)>=2 else faction(1).camp
+	var bank=sides[1].bank
+	for i in 3:
+		if bank[i]+0.0001<cost[i]+reserve[i]:return false
+	return true
+
+func enemy_queue(kind:String,emergency:bool=false)->bool:
+	return enemy_can_spend(unit_cost(1,kind),emergency) and enqueue(1,kind)
+
 func enemy():
 	var own=troops.filter(func(u):return u.team==1 and u.hp>0)
 	var foes=troops.filter(func(u):return u.team==0 and u.hp>0 and enemy_spots(u.pos,own))
-	if now>22 and sides[1].age==1 and site_state[3].owner==1:
-		set_workers(1,[3,1,1])
-		age_up(1)
-	var has_bows=foes.filter(func(u):return u.kind=="bow").size()>foes.filter(func(u):return u.kind=="spear").size()
+	for i in range(1,4):
+		if site_state[i].owner==1 or enemy_spots(SITES[i],own):
+			enemy_seen_sites[i]=site_state[i].owner
 	var home=SITES[4]
 	var intruders=foes.filter(func(u):return u.pos.distance_squared_to(home)<22500.0)
 	enemy_home_defense=not intruders.is_empty()
-	var kind="bow"
+	var stationed=own.size()+sides[1].queue.size()
+	var owned=frontier_count(1)
+	var kind="spear"
+	# Only recently visible troops shape composition; never inspect the unseen
+	# player roster, their orders, or actual ownership of unrevealed outposts.
+	var bow_count=foes.filter(func(u):return u.kind=="bow").size()
+	var spear_count=foes.filter(func(u):return u.kind=="spear").size()
 	if foes.any(func(u):return u.kind=="horse"):kind="spear"
-	elif sides[1].faction=="riders" and (has_bows or (own.is_empty() and foes.is_empty()) or sides[1].age==2):kind="horse"
-	if own.size()+sides[1].queue.size()<2 or (site_state[3].owner==1 and (own.size()<5 or sides[1].age==2)): if not enqueue(1,kind) and kind!="bow": enqueue(1,"bow")
+	elif bow_count>spear_count and (sides[1].faction=="riders" or sides[1].age==2):kind="horse"
+	elif spear_count>0:kind="bow"
 	if enemy_home_defense:
-		if sides[1].queue.size()<2 and not enqueue(1,kind) and kind!="bow":enqueue(1,"bow")
+		if stationed<5 and not enemy_queue(kind,true) and kind!="spear":enemy_queue("spear",true)
 		order(1,home+Vector2(-32,0))
 		return
-	if own.size()>=2:
+	if stationed<2 or (owned>0 and stationed<4):
+		if not enemy_queue(kind) and kind!="spear":enemy_queue("spear")
+	if own.size()<2:return
+	for i in [3,2,1]:
+		if enemy_spots(SITES[i],own) and expand(1,i):
+			enemy_seen_sites[i]=1
+			break
+	owned=frontier_count(1)
+	# Keep wood flowing once the first camp is owned; the larger age spend
+	# is postponed until a second claim is possible or done.
+	if owned>=1 and sides[1].age==1 and enemy_can_spend([65,40,20]):
+		age_up(1)
+	if owned>=2:
+		var defense=-1
+		for i in [2,3,1]:
+			if site_state[i].owner!=1:continue
+			if defense<0:defense=i
+			if foes.any(func(u):return u.pos.distance_to(SITES[i])<127.0):
+				defense=i
+				break
+		order(1,SITES[defense])
+		return
+	var target=-1
+	# If scouts have actually seen two hostile flags, break their hold; when no
+	# such pressure is known, take the nearest previously neutral or unseen site.
+	var known_foe=enemy_seen_sites.values().count(0)
+	if known_foe>=2:
+		for i in [2,3,1]:
+			if enemy_seen_sites.get(i,-1)==0:target=i;break
+	if target<0:
 		for i in [3,2,1]:
-			if expand(1,i):break
-		var target=3
-		if site_state[3].owner==1:target=2
-		if frontier_count(1)>=2:target=2
-		elif sides[1].faction=="riders" and (own.size()>=4 or (now>72 and own.size()>=3)) and frontier_count(0)<2:target=0
-		elif frontier_count(0)>=2:
-			target=2 if site_state[2].owner==0 else (1 if site_state[1].owner==0 else 3)
-		order(1,SITES[target])
+			if site_state[i].owner!=1 and enemy_seen_sites.get(i,-1)!=0:
+				target=i;break
+	if target<0:
+		for i in [2,3,1]:
+			if enemy_seen_sites.get(i,-1)==0:
+				target=i;break
+	if target>=0:order(1,SITES[target])
 # A completed facility owns its own FIFO. Keep the shared population/queue
 # cap, and keep the old single FIFO when no scene production gate is present.
 func active_production(team:int)->Array:

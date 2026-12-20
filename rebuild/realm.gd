@@ -583,6 +583,7 @@ func enemy_economy():
 	if enemy_facilities.has(kind) or building_jobs.any(func(j):return j.team==1 and j.kind==kind):return
 	for plot in [Vector3(7.9,0,2.5),Vector3(5.5,0,2.5),Vector3(7.5,0,0.5),Vector3(6.5,0,-1.8),Vector3(9.0,0,-2.5)]:
 		if clear_plot(plot,kind):
+			if kind=="stable" and not m.enemy_can_spend([0,BUILD[kind].cost,0],m.enemy_home_defense):return
 			if m.pay(1,[0,BUILD[kind].cost,0]):add_foundation(plot,kind,1)
 			return
 func economy_tick(dt:float):
@@ -637,7 +638,14 @@ func refresh_hud():
 	if not deployed or scout.state(Match.SITES[4])==Scout.VISIBLE:
 		enemy_hp="%d 生命" % maxf(m.sides[1].hp,0)
 	var remaining=maxi(0,ceili(MATCH_LIMIT-m.now))
-	objective.text="據點計時 %d／120 秒　　敵堡 %s　　剩餘 %02d:%02d" % [m.territory_hold[0],enemy_hp,remaining/60,remaining%60]
+	# The global victory countdown is public. Do not expose which camps the
+	# other side holds, their stocks, or the occupants behind fog.
+	var contested:bool=deployed and m.territory_hold[1]>0.0
+	var hold_status:String="據點計時 %d／%d 秒" % [m.territory_hold[0],Match.HOLD_SECONDS]
+	if contested:
+		hold_status="敵軍守點　尚餘 %d 秒" % maxi(0,ceili(Match.HOLD_SECONDS-m.territory_hold[1]))
+	objective.text="%s　　敵堡 %s　　剩餘 %02d:%02d" % [hold_status,enemy_hp,remaining/60,remaining%60]
+	objective.modulate=Color("#ffd18b") if contested else IVORY
 	ford_tag.position=camera.unproject_position(field(Grid.FORD)+Vector3(0,0.1,0.62))-Vector2(ford_tag.size.x/2,0)
 	ford_tag.visible=not deployed or scout.state(Grid.FORD)!=Scout.UNKNOWN
 	var queue_status:Array=m.active_production(0).slice(0,2).map(func(job):return "%s %d秒" % [FrontierLocale.TROOP[job.kind],ceili(job.left)])
