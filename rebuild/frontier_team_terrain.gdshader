@@ -101,6 +101,28 @@ float inside_fog_fade(vec2 p,float legal_sight) {
 	// can darken it, but never decides which pixels can show terrain.
 	return smoothstep(0.47,0.82,local/max(legal_sight,0.25));
 }
+// Worn wheel paths follow the existing radial roads, not a new geometry
+// or sight signal. Two broad channels, a grassy centre and broken shoulders.
+vec3 travel_village_road(vec2 p,vec3 tone,float grain,float mid) {
+	float near_axis=hex_layout
+		? min(abs(p.y),min(abs(.8660254*p.x-.5*p.y),abs(.8660254*p.x+.5*p.y)))
+		: min(abs(p.x),abs(p.y));
+	if (near_axis>1.85) {return tone;}
+	float radial=max(abs(p.x),abs(p.y));
+	float inner=hex_layout ? 14.0 : 12.0;
+	float edge=hex_layout ? 49.0 : 38.3;
+	float usable=smoothstep(inner,inner+4.0,radial)*(1.0-smoothstep(edge-3.0,edge,radial));
+	float skew=near_axis+mid*.34;
+	float wheel=1.0-smoothstep(.22,.47,abs(skew-.60));
+	float verge=smoothstep(1.02,1.47,skew)*(1.0-smoothstep(1.52,1.83,skew));
+	float centre=1.0-smoothstep(.10,.48,skew);
+	float broken=clamp(.75+mid*.56,0.42,1.0);
+	float resolvable=1.0-smoothstep(.19,.54,grain);
+	tone=mix(tone,tone*vec3(.80,.77,.68),wheel*usable*resolvable*broken*.61);
+	tone=mix(tone,tone*vec3(.81,.92,.76),centre*usable*resolvable*.42);
+	tone=mix(tone,tone*vec3(.75,.83,.70),verge*usable*broken*.41);
+	return tone;
+}
 void vertex() {
 	terrain_position=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 }
@@ -134,6 +156,7 @@ void fragment() {
 			tone *= 1.0+0.16*broad+0.086*mid+0.064*fine;
 			if (!decor) {
 				tone=crown_forecourt(p,tone,grain);
+				tone=travel_village_road(p,tone,grain,mid);
 			}
 			tone=output_color(tone);
 		}

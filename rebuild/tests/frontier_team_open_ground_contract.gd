@@ -11,6 +11,42 @@ func pointer(view:Node3D,cell:Vector2i):
 	event.position=view.camera.unproject_position(view.where(cell))
 	view._unhandled_input(event)
 
+func until(game:RefCounted,ready:Callable,limit:int)->bool:
+	for step in limit:
+		if ready.call():return true
+		game.advance_ticks()
+	return ready.call()
+
+func verify_spent_grove(count:int):
+	var game=Match.new()
+	assert(game.setup(count))
+	var owner:Dictionary=game.players[0]
+	var grove:Dictionary=game.stock[owner.stocks[1]]
+	var other_grove:Dictionary=game.stock[owner.stocks[4]]
+	var iron:Dictionary=game.stock[owner.stocks[2]]
+	var builder:int=owner.worker_ids[3]
+	var forester:int=owner.worker_ids[2]
+	var kept:PackedByteArray=game.map.solid.duplicate()
+	assert(not game._free(grove.pos) and not game._free(other_grove.pos))
+	assert(game.gather(0,owner.worker_ids[1],grove.id))
+	assert(game.build(0,builder,"barracks",1))
+	assert(until(game,func():return game.sites[0].done,350))
+	assert(game.gather(0,builder,other_grove.id))
+	assert(until(game,func():return grove.left==0,1100))
+	assert(game._free(grove.pos) and not game._free(other_grove.pos) and not game._free(iron.pos))
+	var released:=0
+	for cell in game.map.area(grove.pos,2):
+		if kept[game.map.index(cell)]>0 and game.map.can_walk(cell):released+=1
+	assert(released==(25 if count==4 else 19))
+	assert(until(game,func():return game.people[forester].mode=="idle" and game.people[forester].cargo==0,250))
+	var stand:Vector2i=grove.pos+Vector2i(5,2)
+	assert(game.order_move(0,forester,stand) and until(game,func():return game.people[forester].pos==stand,400))
+	var paid:int=game.bank(0)[1]
+	assert(game.build_open(0,forester,"barracks",grove.pos) and game.bank(0)[1]==paid-70)
+	assert(game.sites.size()==2 and game.sites[1].pos==grove.pos and until(game,func():return game.sites[1].done,500))
+	assert(game._open_routes_survive(owner.entry))
+	print("TEAM_SPENT_GROVE %d | %d cleared cells | paid previously unavailable plot from earned wood" % [count,released])
+
 func run():
 	root.size=Vector2i(844,390)
 	await process_frame
@@ -58,4 +94,5 @@ func run():
 		pointer(view,chosen)
 		assert(view.pending.is_empty() and view.sim.sites.size()==1 and view.sim.sites[0].pos==chosen)
 		print("TEAM_OPEN_GROUND %d plot %s completes outside all suggested plots" % [count,chosen])
+		verify_spent_grove(count)
 	quit()

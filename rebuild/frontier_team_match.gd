@@ -189,6 +189,9 @@ func _walk(a:Dictionary,speed:float)->bool:
 func order_move(seat:int,id:int,to:Vector2i)->bool:
 	var a=_actor(seat,id)
 	if a.is_empty() or a.cargo>0 or a.mode=="build":return false
+	# Do not let an exact ground order probe an enemy's exhausted stock
+	# through unexplored ground. Ordinary scouting paths are still allowed.
+	if map.reclaimed.has(to) and not _visible(seat,to):return false
 	if not _keep_path(a,_search(a.pos,[to])):return false
 	a.mode="move"
 	a.attack={}
@@ -245,6 +248,11 @@ func _work_gather(a:Dictionary):
 	if a.work<LOAD-0.00001:return
 	a.cargo=mini(target.left,BUNDLE)
 	target.left-=a.cargo
+	# A fully cut starting grove leaves usable ground. Keep the other
+	# resource reservations unchanged (some screen the 6-seat lanes).
+	# The final carried bundle still walks home normally.
+	if target.left==0 and target.source<0 and target.kind==1 and map.release_exhausted_stock(target.pos):
+		deployment_dirty=true
 	a.material=target.kind
 	_go_home(a)
 

@@ -7,9 +7,11 @@ const Settlement=preload("res://frontier_settlement.gd")
 const Units=preload("res://frontier_units.gd")
 const Locale=preload("res://frontier_locale.gd")
 const Flora=preload("res://frontier_flora.gd")
+const Woodland=preload("res://frontier_team_woodland.gd")
 const TacticalMap=preload("res://frontier_team_minimap.gd")
 const Landmark=preload("res://frontier_team_landmark.gd")
 const SelectionGesture=preload("res://frontier_team_selection.gd")
+const StockArt=preload("res://frontier_team_stock_art.gd")
 const Terrain=preload("res://frontier_team_terrain.gd")
 const ExpansionHint=preload("res://frontier_team_expansion_hint.gd")
 const CELL=0.85
@@ -63,6 +65,7 @@ var end_announced:=false
 var world:Node3D
 var settlement=Settlement.new()
 var flora=Flora.new()
+var woodland=Woodland.new()
 var locale=Locale.new()
 var material_cache={}
 
@@ -149,23 +152,19 @@ func open_map(count:int)->bool:
 		label.position.y=3.25
 		base.add_child(label)
 		keep_views[player.seat]=base
+	var stock_art:=StockArt.new()
+	var grove_material:ShaderMaterial=terrain_art._material(false,true)
 	for pile in sim.stock:
 		if pile.source>=0:continue
 		var p=where(pile.pos)
 		var first=world.get_child_count()
 		match int(pile.kind):
 			0:
-				for j in 5:
-					var angle=float(j)*TAU/5.0
-					var off=Vector3(cos(angle),0,sin(angle))*0.63
-					sphere(p+off+Vector3.UP*0.24,Vector3(0.42,0.32,0.51),Color("#667240"))
-					sphere(p+off+Vector3.UP*0.42,Vector3(0.12,0.10,0.13),Color("#ae5945"))
+				world.add_child(stock_art.make(0,pile.id%3,p))
 			1:
-				for off in [Vector3(-0.56,0,-0.32),Vector3(0.59,0,0.29),Vector3(-0.16,0,0.78)]:
-					flora.tree(world,p+off)
+				woodland.mount(world,p,grove_material,hash(pile.pos))
 			2:
-				for j in 3:
-					flora.boulder(world,p+Vector3(float(j-1)*0.44,0,float(j%2)*0.25),0.54+0.11*float(j),j)
+				world.add_child(stock_art.make(2,pile.id%3,p))
 		resource_views[pile.id]=world.get_children().slice(first)
 	for i in sim.outposts.size():
 		var p=where(sim.outposts[i].pos)

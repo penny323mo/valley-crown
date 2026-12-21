@@ -27,6 +27,12 @@ var width=0
 var seats:Array=[]
 var neutral:Array[Vector2i]=[]
 var solid=PackedByteArray()
+# Only resource contributions are removable. Borders, banks and keeps stay
+# solid even if a resource mask ever overlaps them.
+var stock_mask:Dictionary={}
+var stock_cover:Dictionary={}
+var static_solid=PackedByteArray()
+var reclaimed:Dictionary={}
 
 func setup(count:int)->bool:
 	if not PROFILES.has(count):return false
@@ -42,6 +48,9 @@ func setup(count:int)->bool:
 	neutral.clear()
 	solid.resize(width*width)
 	solid.fill(0)
+	stock_mask.clear()
+	stock_cover.clear()
+	reclaimed.clear()
 	for y in range(-radius,radius+1):
 		for x in range(-radius,radius+1):
 			var p=Vector2i(x,y)
@@ -73,9 +82,15 @@ func setup(count:int)->bool:
 			var tight:bool=count in [4,6] and row[1]!=1
 			if count==6 and offset==Vector2i(-16,10):tight=false
 			var stock_radius:=1 if tight else 2
-			for p in area(target,stock_radius):solid[index(p)]=1
+			stock_mask[target]=area(target,stock_radius)
 		for p in area(keep,2):solid[index(p)]=1
 		seats.append({"keep":keep,"entry":entry,"yards":yards,"resources":resources})
+	static_solid=solid.duplicate()
+	for center in stock_mask:
+		for tile in stock_mask[center]:
+			var i:=index(tile)
+			stock_cover[i]=int(stock_cover.get(i,0))+1
+			solid[i]=1
 	neutral.append(Vector2i.ZERO)
 	if count==2:
 		neutral.append(Vector2i(0,inner_ring+7))
@@ -91,6 +106,25 @@ func setup(count:int)->bool:
 		seats[i]["team"]=default_teams[i]
 		seats[i]["role"]=role_for_seat(default_teams,i)
 	return true
+
+## Remove one exhausted starting site. Remaining stock masks and base terrain
+## stay solid; repeated release of the same center has no effect.
+func release_exhausted_stock(center:Vector2i)->bool:
+	if not stock_mask.has(center):return false
+	var opened:=false
+	for tile in stock_mask[center]:
+		var i:=index(tile)
+		var cover:=int(stock_cover[i])-1
+		if cover==0:
+			stock_cover.erase(i)
+			if static_solid[i]==0:
+				solid[i]=0
+				reclaimed[tile]=true
+				opened=true
+		else:stock_cover[i]=cover
+	stock_mask.erase(center)
+	return opened
+
 
 func rotate(p:Vector2i,turns:int)->Vector2i:
 	for i in turns:
