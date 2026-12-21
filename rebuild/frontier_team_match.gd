@@ -40,6 +40,8 @@ var hold=[0.0,0.0]
 var winner=-1
 var reason=""
 var team_report={}
+var home_survey:Array[Dictionary]=[]
+var home_sight_indices:Array[PackedInt32Array]=[]
 
 func setup(count:int)->bool:
 	if count not in [4,6]:return false
@@ -48,6 +50,8 @@ func setup(count:int)->bool:
 	if not team_report.valid:return false
 	role_masks.clear()
 	for kind in BUILD:role_masks[kind]=Footprint.cells(map,kind,true)
+	home_survey.clear()
+	home_sight_indices.clear()
 	players.clear()
 	people.clear()
 	stock.clear()
@@ -68,6 +72,19 @@ func setup(count:int)->bool:
 			"entry":template.entry,"hp":HOME_HP,"bank":INITIAL_BANK.duplicate(),"deposited":[0,0,0],
 			"stocks":[],"worker_ids":[],"troop_ids":[],"pledges":[]}
 		players.append(player)
+		var survey:Dictionary={}
+		var survey_indices:=PackedInt32Array()
+		# Live local sight belongs to the surviving team home, not the camera.
+		for dx in range(-22,23):
+			for dy in range(-14,15):
+				# Rounded envelope includes connected approaches and actual plot masks.
+				if pow(absf(dx)/22.0,4)+pow(absf(dy)/14.0,4)>1.0:continue
+				var p:Vector2i=template.keep+map.rotate(Vector2i(dx,dy),i)
+				if map.distance(p)>=map.radius:continue
+				survey[p]=true
+				survey_indices.append(map.index(p))
+		home_survey.append(survey)
+		home_sight_indices.append(survey_indices)
 		for node in template.resources:
 			var nr=_create_stock(node.cell,node.kind,node.amount,i,-1)
 			player.stocks.append(nr)
@@ -494,7 +511,8 @@ func _train_tick():
 
 func _visible(seat:int,p:Vector2i)->bool:
 	for ally in players:
-		if ally.hp>0.0 and allied(seat,ally.seat) and map.distance(ally.entry-p)<=10:return true
+		if ally.hp<=0.0 or not allied(seat,ally.seat):continue
+		if map.distance(ally.entry-p)<=10 or home_survey[ally.seat].has(p):return true
 	for actor in people.values():
 		if actor.hp>0.0 and _live(actor.seat) and allied(seat,actor.seat) and map.distance(actor.pos-p)<=8:return true
 	return false

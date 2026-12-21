@@ -689,7 +689,9 @@ func visible_now(p:Vector2i)->bool:
 func refresh_sight():
 	var sources:Array=[]
 	for ally in sim.players:
-		if ally.hp>0.0 and sim.allied(seat,ally.seat):sources.append([ally.entry,10])
+		if ally.hp>0.0 and sim.allied(seat,ally.seat):
+			sources.append([ally.entry,10])
+			sources.append([ally.entry,-1,ally.seat])
 	for actor in sim.people.values():
 		if actor.hp>0.0 and sim.players[actor.seat].hp>0.0 and sim.allied(seat,actor.seat):
 			sources.append([actor.pos,8])
@@ -697,6 +699,10 @@ func refresh_sight():
 	sight_sources=sources
 	sight_now.fill(0)
 	for src in sources:
+		if src[1]<0:
+			for index in sim.home_sight_indices[src[2]]:
+				sight_now[index]=255
+			continue
 		for p in sim.map.area(src[0],src[1]):
 			if sim.map.distance(p)>=sim.map.radius:continue
 			var i:int=sim.map.index(p)

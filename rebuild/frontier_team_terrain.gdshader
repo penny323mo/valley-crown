@@ -6,6 +6,8 @@ uniform bool decor = false;
 uniform bool fog_enabled = false;
 uniform bool staff_overview = false;
 uniform bool hex_layout = false;
+uniform int home_count = 0;
+uniform vec2 home_centers[6];
 uniform float cell_size = 0.85;
 uniform float atlas_radius = 64.0;
 uniform sampler2D sight_cells : filter_nearest, repeat_disable;
@@ -123,6 +125,48 @@ vec3 travel_village_road(vec2 p,vec3 tone,float grain,float mid) {
 	tone=mix(tone,tone*vec3(.75,.83,.70),verge*usable*broken*.41);
 	return tone;
 }
+// Ground use around each keep is painted onto the existing terrain. The
+// apron, worn shoulders and meadow have no collider or sight side effects.
+vec3 settled_ground(vec2 p, vec3 tone, float grain, float mid) {
+	vec2 origin=vec2(0.0);
+	float closest=170.0;
+	for (int i=0;i<home_count;i++) {
+		vec2 d=p-home_centers[i];
+		float dd=dot(d,d);
+		if (dd<closest) { closest=dd; origin=home_centers[i]; }
+	}
+	if (closest>=170.0) { return tone; }
+	vec2 inward=-normalize(origin);
+	vec2 across=vec2(-inward.y,inward.x);
+	vec2 world=p-origin;
+	vec2 u=vec2(dot(world,inward),dot(world,across));
+	float edge=rolling(u*0.45)-0.5;
+	// One stone-to-dirt entry court, widening on the settlement side.
+	float apron=1.0-smoothstep(0.76,1.08,length((u-vec2(1.58,-0.22))/vec2(3.75,2.8))+0.34*edge+0.11*sin(u.y*.74));
+	float wide=2.55-0.12*clamp(u.x-3.0,0.0,9.0);
+	float track=(1.0-smoothstep(wide-0.38,wide+0.67,abs(u.y)+0.44*edge))
+		*smoothstep(0.0,2.5,u.x)*(1.0-smoothstep(7.0,10.3,u.x));
+	float resolved=1.0-smoothstep(0.29,0.68,grain);
+	vec2 slabs=u*vec2(1.24,1.65);
+	slabs.x+=0.49*mod(floor(slabs.y),2.0);
+	vec2 rim=min(fract(slabs),1.0-fract(slabs));
+	float joint=mix(0.77,smoothstep(0.04,0.17,min(rim.x,rim.y)),resolved);
+	float broken=rolling(u*1.05);
+	vec3 paving=mix(vec3(.393,.362,.325),vec3(.535,.491,.430),joint*(.60+.31*height_hash(floor(slabs))));
+	paving*=.89+.20*broken;
+	float paved=apron*(.60+.24*broken);
+	vec3 dirt=mix(vec3(.43,.36,.29), vec3(.53,.45,.37), .50+mid*.48);
+	tone=mix(tone,dirt,track*.75);
+	tone=mix(tone,paving,paved);
+	// Low-contrast, asymmetrical pasture outlines, readable before scouting
+	// without implying a second resource or changing buildability.
+	float side=max(abs(u.y)-2.15,0.0);
+	float pasture=1.0-smoothstep(.74,1.12,length((vec2(u.x,side)-vec2(4.65,3.3))/vec2(5.2,2.44))+edge*.25);
+	pasture*=smoothstep(2.8,4.0,abs(u.y))*(1.0-apron);
+	float rhythm=.5+.5*sin(u.x*1.04+u.y*.29+edge*.75);
+	tone=mix(tone,tone*vec3(.77+rhythm*.08,.84+rhythm*.09,.72+rhythm*.10),pasture*.69);
+	return tone;
+}
 void vertex() {
 	terrain_position=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 }
@@ -157,6 +201,7 @@ void fragment() {
 			if (!decor) {
 				tone=crown_forecourt(p,tone,grain);
 				tone=travel_village_road(p,tone,grain,mid);
+				tone=settled_ground(p,tone,grain,mid);
 			}
 			tone=output_color(tone);
 		}

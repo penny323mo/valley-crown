@@ -159,6 +159,13 @@ func _material(is_water:bool=false,decor:bool=false)->ShaderMaterial:
 	surface.set_shader_parameter("cell_size",cell_size)
 	surface.set_shader_parameter("atlas_radius",float(layout.radius))
 	surface.set_shader_parameter("hex_layout",layout.hex)
+	if not is_water and not decor:
+		var centers:=PackedVector2Array()
+		centers.resize(6)
+		for i in layout.seats.size():
+			centers[i]=layout.world_position(layout.seats[i].keep,cell_size)
+		surface.set_shader_parameter("home_centers",centers)
+		surface.set_shader_parameter("home_count",layout.seats.size())
 	art_materials.append(surface)
 	return surface
 
