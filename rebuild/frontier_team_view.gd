@@ -26,6 +26,8 @@ var touch=SelectionGesture.new()
 var selected_group:Array[int]=[]
 var selection_box:Panel
 var selected=-1
+var selected_facility:=-1
+var production_marker:MeshInstance3D
 var seat=0
 var pending=""
 var clock_remainder=0.0
@@ -107,6 +109,7 @@ func open_map(count:int)->bool:
 	expansion_show=false
 	pending=""
 	selected=-1
+	selected_facility=-1
 	seat=0
 	bots=TeamAI.new(sim,seat,1) if enable_bots else null
 	clock_remainder=0.0
@@ -188,6 +191,9 @@ func open_map(count:int)->bool:
 	expansion_marker=draw_yard_hint(where(expansion_guide.anchor(sim,seat)),1.40)
 	expansion_marker.name="SuggestedFifthBarracks"
 	expansion_marker.visible=false
+	production_marker=draw_yard_hint(Vector3.ZERO,1.95)
+	production_marker.name="SelectedProductionFacility"
+	production_marker.hide()
 	make_ui()
 	refresh(0.0)
 	return true
@@ -453,9 +459,27 @@ func command(action:String):
 			focus=where(sim.players[seat].entry)
 			pan(Vector3.ZERO)
 		"barracks","stable":
+			selected_facility=-1
 			pending=action
 			status="揀村民，點可見空地。金框只係建議位。"
 		_:
+			if selected_facility>=0 and MatchModel.UNIT.has(action):
+				if selected_facility>=sim.sites.size() or not sim._can_order(seat):
+					selected_facility=-1
+					status="所選建築已唔能夠訓練。"
+					return
+				var target:Dictionary=sim.sites[selected_facility]
+				if target.owner!=seat or not target.done or not visible_now(target.pos):
+					selected_facility=-1
+					status="所選建築唔喺視野內，請重新揀。"
+					return
+				if MatchModel.UNIT[action].facility!=target.kind:
+					status="所選建築唔能夠訓練呢個兵種。"
+				elif sim.train(seat,selected_facility,action):
+					status="已排入所選%s訓練。" % facility_name(target.kind)
+				else:
+					status="所選%s未能訓練：檢查資源、人口或隊列。" % facility_name(target.kind)
+				return
 			for i in sim.sites.size():
 				if sim.train(seat,i,action):
 					status="已排入訓練。"
@@ -519,6 +543,7 @@ func pixel_scale()->float:
 	return minf(absf(axes.x),absf(axes.y))
 
 func select_rectangle(rect:Rect2):
+	selected_facility=-1
 	var projected:Array=[]
 	for a in sim.people.values():
 		if a.seat!=seat or not units.has(a.id):continue
@@ -610,7 +635,7 @@ func point(screen:Vector2):
 	var closest=-1
 	var best=22.0
 	for a in sim.people.values():
-		if a.hp<=0.0 or not units[a.id].visible:continue
+		if a.hp<=0.0 or not units.has(a.id) or not units[a.id].visible:continue
 		var pos:Vector3=units[a.id].position+Vector3.UP*0.52
 		if camera.is_position_behind(pos):continue
 		var d=camera.unproject_position(pos).distance_to(screen)
@@ -620,6 +645,7 @@ func point(screen:Vector2):
 	if closest>=0:
 		var a:Dictionary=sim.people[closest]
 		if a.seat==seat:
+			selected_facility=-1
 			selected=closest
 			selected_group.clear()
 			status="已選取 %s #%d" % [unit_name(a.kind),closest]
@@ -627,7 +653,12 @@ func point(screen:Vector2):
 		if not sim.allied(seat,a.seat) and group_attack("unit",closest):
 			status="部隊已出發迎敵。"
 			return
-	if selected<0:return
+	if selected<0:
+		if pick_facility(at,ray):return
+		if selected_facility>=0:
+			selected_facility=-1
+			status="已取消選取建築。"
+		return
 	var nearest:Dictionary={}
 	var stock_distance:=3
 	for pile in sim.stock:
@@ -657,8 +688,41 @@ func point(screen:Vector2):
 		if visible_now(foe.keep) and sim.map.distance(cell-foe.keep)<=2 and group_attack("keep",foe.seat):
 			status="部隊已出發攻打主城。"
 			return
+	# Don't consume an existing contextual resource/attack order if a
+	# building's projected roof overlaps the same touch.
+	if pick_facility(at,ray):return
 	if group_move(cell):
 		status="已落移動指令。"
+
+func facility_name(kind:String)->String:
+	return "兵營" if kind=="barracks" else "馬廄"
+
+func pick_facility(ground:Vector3,ray:Vector3)->bool:
+	# Check the footprint and the roof projection. Security still comes
+	# from the same seat-owned, finished-site gate used by sim.train.
+	var picked:=-1
+	var best:=INF
+	for i in sim.sites.size():
+		var site:Dictionary=sim.sites[i]
+		if site.owner!=seat or not site.done or not visible_now(site.pos):continue
+		var at:Vector3=where(site.pos)
+		var footprint_size:Vector2=sim.foundation_size(site.kind,site.get("legacy_pad",false))
+		var roof:Vector3=ground+ray*(1.65/ray.y)
+		var base_rect:=Rect2(Vector2(at.x,at.z)-footprint_size*0.5,footprint_size)
+		var base2:=Vector2(ground.x,ground.z)
+		var roof2:=Vector2(roof.x,roof.z)
+		if not base_rect.has_point(base2) and not base_rect.has_point(roof2):continue
+		var score:=minf(base2.distance_squared_to(base_rect.get_center()),roof2.distance_squared_to(base_rect.get_center()))
+		if score<best:
+			picked=i
+			best=score
+	if picked<0:return false
+	selected=-1
+	selected_group.clear()
+	selected_facility=picked
+	var site:Dictionary=sim.sites[picked]
+	status="已選%s，兵種會喺呢度訓練。" % facility_name(site.kind)
+	return true
 
 func suggested_pad_blocked_by_selected_builder(kind:String,pad:int)->bool:
 	# Diagnostic only for a single selected builder standing in a suggested
@@ -842,6 +906,15 @@ func refresh(delta:float):
 		v.foundation.material_override=color_mat(Color("#c28d56") if halted else Color("#927955"))
 		v.foundation.visible=not done or v.model==v.foundation
 		if v.model!=null and v.model!=v.foundation:v.model.visible=done
+	production_marker.visible=false
+	if selected_facility>=0 and not staff_overview and sim.winner<0:
+		var site:Dictionary=sim.sites[selected_facility]
+		var center:Vector3=where(site.pos)
+		var marker_in_sight:bool=visible_now(site.pos)
+		for corner in [Vector3(-1.95,0,-1.95),Vector3(1.95,0,-1.95),Vector3(-1.95,0,1.95),Vector3(1.95,0,1.95)]:
+			marker_in_sight=marker_in_sight and visible_now(cell_at(center+corner))
+		production_marker.position=center+Vector3.UP*0.065
+		production_marker.visible=marker_in_sight
 	for pile_id in resource_views:
 		var pile:Dictionary=sim.stock[pile_id]
 		if pile.source>=0:
@@ -866,7 +939,7 @@ func refresh(delta:float):
 	var scores=sim.team_flags() if sim.winner>=0 else presented_scores()
 	var end="" if sim.winner<0 else "  ｜  %s勝出" % ("石衛" if sim.winner==0 else "灰原")
 	status_label.text="%d人  糧%d  木%d  鐵%d   旗 %d:%d%s" % [sim.players.size(),bank[0],bank[1],bank[2],scores[0],scores[1],end]
-	hint_label.text=status
+	hint_label.text=status if selected_facility<0 else "%s 隊列 %d/4" % [status,sim.sites[selected_facility].queue.size()]
 	update_map_marks()
 	refresh_result()
 
