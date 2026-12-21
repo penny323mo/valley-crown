@@ -9,7 +9,39 @@ func advance(m:RefCounted,bots:RefCounted,count:int):
 		m.advance_ticks()
 		bots.update()
 
+func adjacent_paid_foundations(count:int,seat:int):
+	var m=Match.new()
+	assert(m.setup(count))
+	var owner:Dictionary=m.players[seat]
+	var first:int=owner.worker_ids[0]
+	var second:int=owner.worker_ids[1]
+	if count==6:
+		var scout:int=owner.troop_ids[0]
+		var overlook:Vector2i=m.map.rotate(Vector2i(35,0),seat)
+		assert(m.order_move(seat,first,owner.entry) and m.order_move(seat,second,owner.entry))
+		assert(m.order_move(seat,scout,overlook))
+		while m.people[scout].pos!=overlook and m.ticks<150:m.advance_ticks()
+		assert(m.people[scout].pos==overlook)
+	# Fixed budget to exercise two fast orders, not an opening economy test.
+	owner.bank[1]=140
+	var a:Vector2i=m.map.rotate(Vector2i(35,-3) if count==4 else Vector2i(35,-6),seat)
+	var b:Vector2i=m.map.rotate(Vector2i(35,2) if count==4 else Vector2i(37,-3),seat)
+	assert(m.build_open(seat,first,"barracks",a) and m.bank(seat)[1]==70)
+	var old_goal:Vector2i=m.people[first].goal
+	assert(m.build_open(seat,second,"barracks",b) and m.bank(seat)[1]==0)
+	assert(not m._free(old_goal))
+	var alternate:Dictionary=m._search(m.people[first].pos,m.site_contact("barracks",a))
+	assert(not alternate.is_empty() and alternate.goal!=old_goal)
+	var occupied:Dictionary=m.blockers.duplicate()
+	m.advance_ticks(400)
+	assert(m.sites.size()==2 and m.sites[0].done and m.sites[1].done)
+	assert(m.sites[0].builder==first and m.sites[1].builder==second and m.blockers==occupied)
+	assert(m.sites[0].pos==a and m.sites[1].pos==b and m.sites[0].exit==alternate.goal)
+	print("TEAM_ADJACENT_CONSTRUCTION %d seats owner=%d | old=%s alternate=%s | both paid sites completed" % [count,seat,old_goal,alternate.goal])
+
 func run():
+	for seat in [0,2]:adjacent_paid_foundations(4,seat)
+	for seat in [0,3]:adjacent_paid_foundations(6,seat)
 	var m=Match.new()
 	assert(m.setup(6))
 	# Pin deliberate conventional lumber orders for this hostile frontage drill.

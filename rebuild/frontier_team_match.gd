@@ -367,6 +367,11 @@ func resume_construction(seat:int,worker:int,site_id:int)->bool:
 	a.mode="build"
 	return true
 
+func _halt_construction(a:Dictionary,site:Dictionary):
+	_clear_path(a)
+	a.mode="idle"
+	site.builder=-1 # Retain the paid structure for explicit resume.
+
 func _work_build(a:Dictionary):
 	var site:Dictionary=sites[a.job]
 	if site.done:return
@@ -377,11 +382,22 @@ func _work_build(a:Dictionary):
 		var path=_search(a.pos,site_contact(site.kind,site.pos,site.get("legacy_pad",false)))
 		_deposit_cargo(a)
 		if path.is_empty():
-			a.mode="idle" # Leave the original paid foundation available to resume.
+			_halt_construction(a,site)
 			return
 		_keep_path(a,path)
 		site.exit=path.goal
 		return
+	# A second paid foundation can occupy our intended approach, or cut
+	# the path to it. Keep the existing contact whenever it is reachable.
+	if a.pos!=a.goal and (a.cursor>=a.path.size() or not _free(a.path[a.cursor])):
+		var path:=_search(a.pos,[a.goal])
+		if path.is_empty():
+			path=_search(a.pos,site_contact(site.kind,site.pos,site.get("legacy_pad",false)))
+			if path.is_empty():
+				_halt_construction(a,site)
+				return
+			site.exit=path.goal
+		_keep_path(a,path)
 	if not _walk(a,WORKER_SPEED):return
 	site.remaining=maxf(0.0,site.remaining-DT)
 	if site.remaining<=0.00001:
