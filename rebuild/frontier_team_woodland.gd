@@ -3,10 +3,10 @@ extends RefCounted
 ## Original geometry; one material/surface/mesh. Team map only.
 const BARK_SHADE=Color("#3c3228")
 const BARK_LIGHT=Color("#68523a")
-const OLIVE_DARK=Color("#2e4030")
-const OLIVE_LIGHT=Color("#586b48")
-const PINE_DARK=Color("#253b33")
-const PINE_LIGHT=Color("#496148")
+const OLIVE_DARK=Color("#284438")
+const OLIVE_LIGHT=Color("#6c8256")
+const PINE_DARK=Color("#244839")
+const PINE_LIGHT=Color("#5c795e")
 var models:Array[ArrayMesh]=[]
 var mesh_tool:SurfaceTool
 
@@ -20,7 +20,7 @@ func mount(parent:Node3D,p:Vector3,mat:ShaderMaterial,variant:int)->MeshInstance
 	# No shadows may spill onto unseen cells. Keep ground texture intact.
 	node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.position=p
-	node.scale=Vector3(1.23,1.0,1.23)
+	node.scale=Vector3(1.23,1.12,1.23)
 	parent.add_child(node)
 	return node
 
@@ -79,22 +79,22 @@ func trunk(p:Vector3,height:float,radius:float):
 		patch(p+a*radius,c,d,tint)
 
 func oak(p:Vector3,scale_:float,seed:int):
-	trunk(p,.91*scale_,.084)
+	trunk(p,1.05*scale_,.092)
 	# Lobe positions and sizes overlap their center, creating a continuous,
 	# irregular broadleaf crown without billboard-card outlines.
-	var stages:=[Vector3(-.19,.90,.07),Vector3(.17,1.09,-.08),Vector3(-.045,1.29,-.025),Vector3(.035,.861,.185)]
+	var stages:=[Vector3(-.18,.91,.07),Vector3(.17,1.19,-.08),Vector3(-.045,1.43,-.025),Vector3(.035,1.04,.185)]
 	for i in stages.size():
 		var q:Vector3=stages[i]
-		var scale_v:=Vector3(0.316+(i%2)*.03,.38,.303)
+		var scale_v:=Vector3(0.31+(i%2)*.03,.46,.302)
 		shape(p+q*scale_,scale_v*scale_,[-.86,-.53,.0,.52,.87],[.04,.78,1.,.78,.03],.32*i,
 			OLIVE_DARK,OLIVE_LIGHT.lightened(.018*float(seed%4)),seed*19+i,8)
 
 func fir(p:Vector3,scale_:float,seed:int):
-	trunk(p,1.29*scale_,.058)
+	trunk(p,1.40*scale_,.062)
 	# Fir has irregular lifted branch whorls and an open lower trunk.
 	for level in 4:
 		var level_d:=float(level)
-		var anchor:=p+Vector3(.033*level_d,.67+level_d*.27,-.019*level_d)*scale_
+		var anchor:=p+Vector3(.033*level_d,.73+level_d*.29,-.019*level_d)*scale_
 		var width:=.337-level_d*.054
 		shape(anchor,Vector3(width,.41-level_d*.012,width*.89)*scale_,
 			[-.43,-.18,.13,.55,1.0],[.21,1.0,.83,.52,.015],.53*level_d,
@@ -105,7 +105,7 @@ func build(variant:int)->ArrayMesh:
 	mesh_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var a:=float(variant)*.524
 	var positions:=[Vector3(-.53,0,-.24),Vector3(-.04,0,-.56),Vector3(.52,0,-.08),Vector3(.35,0,.48),Vector3(-.29,0,.57)]
-	var sizes:=[1.20,1.19,1.07,.94,.93]
+	var sizes:=[1.28,1.45,1.07,.88,.95]
 	for i in positions.size():
 		var p:Vector3=positions[i].rotated(Vector3.UP,a)
 		if i in [1,3]:
