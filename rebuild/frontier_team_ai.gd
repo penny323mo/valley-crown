@@ -141,6 +141,43 @@ func _guard(seat: int, army: Array) -> void:
 			if match_state.order_move(seat, troop.id, point):
 				_record(seat, "guard", -1)
 
+# Count only contacts this side can actually see. No opponent economy,
+# hidden units, order targets, or last-known state grant information.
+func _visible_force(seat: int) -> Dictionary:
+	var counts := {"spear":0,"bow":0,"horse":0}
+	for unit: Dictionary in match_state.people.values():
+		if not counts.has(unit.kind) or unit.hp <= 0.0 or match_state.allied(seat,unit.seat):
+			continue
+		if match_state.players[unit.seat].hp <= 0.0:continue
+		if match_state._visible(seat,unit.pos):
+			counts[unit.kind] += 1
+	return counts
+
+func _current_force(seat: int, player: Dictionary) -> Dictionary:
+	var counts := {"spear":0,"bow":0,"horse":0}
+	for id in player.troop_ids:
+		var unit: Dictionary = match_state.people[id]
+		if unit.hp > 0.0: counts[unit.kind] += 1
+	return counts
+
+func _try_facility(seat: int, player: Dictionary, building: String) -> int:
+	for pad in match_state.map.seats[seat].yards.size():
+		for id in player.worker_ids:
+			if match_state.build(seat,id,building,pad):
+				_record(seat,"build",pad)
+				return match_state.sites.size()-1
+	return -1
+
+func _try_recruit(seat: int, player: Dictionary, facility: int, kind: String) -> bool:
+	if facility < 0: return false
+	var site: Dictionary = match_state.sites[facility]
+	if not site.done or not site.queue.is_empty():return false
+	var price: Array = MatchState.UNIT[kind].cost
+	if player.bank[0] < price[0]+15 or player.bank[1] < price[1]+25 or player.bank[2] < price[2]:return false
+	if not match_state.train(seat,facility,kind):return false
+	_record(seat,"train",facility)
+	return true
+
 func _economy(seat: int, player: Dictionary) -> void:
 	var barracks := -1
 	for i in match_state.sites.size():
@@ -148,26 +185,23 @@ func _economy(seat: int, player: Dictionary) -> void:
 		if site.owner == seat and site.kind == "barracks":
 			barracks = i
 			break
-	var wood: int = player.bank[1]
-	if barracks < 0 and wood >= 70:
-		for pad in match_state.map.seats[seat].yards.size():
-			for id in player.worker_ids:
-				if match_state.build(seat, id, "barracks", pad):
-					_record(seat, "build", pad)
-					barracks = match_state.sites.size() - 1
-					break
-			if barracks >= 0:
-				break
-	if barracks >= 0 and match_state.sites[barracks].done:
-		var site: Dictionary = match_state.sites[barracks]
-		# Leave resources for a contested claim and alternate arms after
-		# losses. Keep one queued so purchasing cannot consume the entire bank.
-		var army_size: int = player.troop_ids.size()
-		var kind := "spear" if army_size % 2 == 0 else "bow"
-		var price: Array = MatchState.UNIT[kind].cost
-		if site.queue.is_empty() and player.bank[0] >= price[0] + 15 and player.bank[1] >= price[1] + 25:
-			if match_state.train(seat, barracks, kind):
-				_record(seat, "train", barracks)
+	if barracks < 0 and player.bank[1] >= 70:
+		barracks = _try_facility(seat,player,"barracks")
+	if barracks >= 0 and match_state.sites[barracks].done and match_state.sites[barracks].queue.is_empty():
+		var default_kind := "spear" if player.troop_ids.size() % 2 == 0 else "bow"
+		var preference := default_kind
+		var their := _visible_force(seat)
+		# Preserve the established blind opening and tighten the response
+		# only for observed opposing units. No new expenditure path.
+		var ours := _current_force(seat,player)
+		var need_spears: int = their.horse * 2 - ours.spear
+		var need_archers: int = their.spear * 2 - ours.bow
+		if their.horse > 0 and need_spears > maxi(need_archers,0):
+			preference = "spear"
+		elif their.spear > 0 and need_archers > maxi(need_spears,0):
+			preference = "bow"
+		if not _try_recruit(seat,player,barracks,preference) and preference != default_kind:
+			_try_recruit(seat,player,barracks,default_kind)
 	for id in player.worker_ids:
 		var worker: Dictionary = match_state.people[id]
 		if worker.hp <= 0.0 or worker.mode != "idle" or worker.cargo > 0:
