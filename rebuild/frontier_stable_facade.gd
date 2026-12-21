@@ -5,7 +5,7 @@ const ASHLAR=Color("#8e8270")
 const WATTLE=Color("#a59678")
 const OAK=Color("#695139")
 const SOOT=Color("#272520")
-const TILE=Color("#503027")
+const TILE=Color("#6a4332")
 const FLOOR=Color("#473729")
 const STRAW=Color("#7f683d")
 var tool:SurfaceTool
@@ -68,8 +68,8 @@ func mount(parent:Node3D,banner:Color):
 			var z1:float=lerpf(side*edge,-.231,q1)
 			var y0:=lerpf(.823,1.337,q0)
 			var y1:=lerpf(.823,1.337,q1)
-			var a:=Vector3(-1.307,y0,z0);var b:=Vector3(1.307,y0,z0)
-			var c:=Vector3(1.307,y1,z1);var d:=Vector3(-1.307,y1,z1)
+			var a:=Vector3(-1.244,y0,z0);var b:=Vector3(1.244,y0,z0)
+			var c:=Vector3(1.244,y1,z1);var d:=Vector3(-1.244,y1,z1)
 			var tint=TILE.lightened((.052 if course%2==0 else .012)+(.018 if side>0 else 0.0))
 			if side>0:
 				quad(b,a,d,c,tint,2.0)
@@ -79,7 +79,7 @@ func mount(parent:Node3D,banner:Color):
 				quad(a,b,b-Vector3.UP*.032,a-Vector3.UP*.032,tint.darkened(.27),2.0)
 	tri(Vector3(-1.191,.823,.277),Vector3(-1.191,.823,-.804),Vector3(-1.191,1.337,-.231),WATTLE,0.0)
 	tri(Vector3(1.191,.823,-.804),Vector3(1.191,.823,.277),Vector3(1.191,1.337,-.231),WATTLE,0.0)
-	solid(Vector3(0,1.333,-.231),Vector3(2.62,.072,.105),TILE.lightened(.12),2.0)
+	solid(Vector3(0,1.333,-.231),Vector3(2.46,.072,.105),TILE.lightened(.12),2.0)
 	solid(Vector3(0,.654,.267),Vector3(.118,.173,.048),banner.darkened(.12),3.0)
 	var finish:=ShaderMaterial.new();finish.shader=FINISH
 	tool.set_material(finish);tool.index()

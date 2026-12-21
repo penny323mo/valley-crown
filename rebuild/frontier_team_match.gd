@@ -234,6 +234,12 @@ func _work_gather(a:Dictionary):
 	if target.owner!=a.seat or target.left<=0:
 		a.mode="idle"
 		return
+	# A legal new foundation may occupy the old approach tile without
+	# closing the stock. Seek the same owned stock from another open tile.
+	# A failed re-route releases the task instead of pathfinding every tick.
+	if not _free(a.goal):
+		if not gather(a.seat,a.id,target.id):a.mode="idle"
+		return
 	if not _walk(a,WORKER_SPEED):return
 	a.work+=DT
 	if a.work<LOAD-0.00001:return

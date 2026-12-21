@@ -23,71 +23,111 @@ func solid(at:Vector3,size:Vector3,paint:Color,kind:float=0.0):
 		var p:=at+n*h
 		quad(p-u-v,p-u+v,p+u+v,p+u-v,paint.darkened(0.09 if absf(n.y)<0.5 else 0.0),kind)
 
-func brace(a:Vector3,b:Vector3,width:float):
-	var side:Vector3=(b-a).normalized().cross(Vector3.BACK)*width*0.5
-	var thin:=Vector3.BACK*0.036
-	quad(a-side+thin,a+side+thin,b+side+thin,b-side+thin,OAK,1.0)
-	quad(a+side-thin,a-side-thin,b-side-thin,b+side-thin,OAK.darkened(0.17),1.0)
+# The roof runs north–south, exposing a tall gable and a sheltered round
+# entrance at normal game camera height instead of another long blue box.
+const WALL=Color("#8e8272")
+const PLINTH=Color("#6b6256")
+const DRESS=Color("#a79a82")
+const IRON=Color("#3e3b38")
+const TILE=Color("#4b514f")
+const TILE_LIT=Color("#606260")
 
-func hall():
-	# Low long masonry volume. The forewall has a true central void, backed
-	# by a dark interior plane; it is not a painted stripe on the facade.
-	solid(Vector3(0,0.068,0.01),Vector3(2.16,0.135,1.06),STONE.darkened(0.20))
-	solid(Vector3(0,0.477,-0.453),Vector3(2.05,0.82,0.17),STONE.darkened(0.09))
-	solid(Vector3(-0.964,0.497,0.018),Vector3(0.17,0.86,0.90),STONE)
-	solid(Vector3(0.964,0.497,0.018),Vector3(0.17,0.86,0.90),STONE)
-	solid(Vector3(-0.705,0.463,0.355),Vector3(0.61,0.76,0.196),STONE)
-	solid(Vector3(0.705,0.463,0.355),Vector3(0.61,0.76,0.196),STONE)
-	solid(Vector3(0,0.875,0.355),Vector3(2.04,0.16,0.196),OAK,1.0)
-	quad(Vector3(-0.46,0.14,-0.15),Vector3(0.46,0.14,-0.15),Vector3(0.46,0.85,-0.15),Vector3(-0.46,0.85,-0.15),SLOT,1.0)
-	# Subdued alternating ashlar shoulders emphasize the window jambs in
-	# wide bands, rather than many independent high-contrast tiny bricks.
-	for x in [-0.51,0.51]:
-		solid(Vector3(x,0.22,0.458),Vector3(0.12,0.36,0.08),STONE.lightened(0.08))
-	for z in [-0.512,0.479]:
-		solid(Vector3(0.0,0.865,z),Vector3(2.16,0.105,0.08),OAK.darkened(0.20),1.0)
-	var a:=Vector3(-1.155,0.94,-0.573);var b:=Vector3(1.155,0.94,-0.573)
-	var c:=Vector3(1.155,1.443,-0.048);var d:=Vector3(-1.155,1.443,-0.048)
-	var e:=Vector3(-1.155,0.94,0.487);var f:=Vector3(1.155,0.94,0.487)
-	quad(b,a,d,c,SLATE.darkened(0.22),2.0)
-	quad(e,f,c,d,SLATE,2.0)
-	tri(a,e,d,STONE);tri(f,b,c,STONE)
-	solid(Vector3(0,1.435,-0.045),Vector3(2.30,0.047,0.071),SLATE.lightened(0.13),2.0)
+func face_roof(cx:float, zh:float, xh:float, eave:float, peak:float, zc:float, tile:Color):
+	var a:=Vector3(cx-xh,eave,zc-zh)
+	var b:=Vector3(cx-xh,eave,zc+zh)
+	var c:=Vector3(cx,eave+peak,zc+zh)
+	var d:=Vector3(cx,eave+peak,zc-zh)
+	var f:=Vector3(cx+xh,eave,zc+zh)
+	var g:=Vector3(cx+xh,eave,zc-zh)
+	quad(a,b,c,d,tile,2.0)
+	quad(f,g,d,c,tile.darkened(0.20),2.0)
+	# A true edge thickness and a shallow raised ridge remove paper roof.
+	var down:=Vector3.DOWN*.058
+	quad(b,c,c+down,b+down,IRON,2.0)
+	quad(c,f,f+down,c+down,IRON,2.0)
+	quad(d,a,a+down,d+down,IRON,2.0)
+	quad(g,d,d+down,g+down,IRON,2.0)
+	solid(Vector3(cx,eave+peak-.017,zc),Vector3(.067,.060,zh*2),tile.lightened(.09),2.0)
 
-func porch(banner:Color):
-	# Keep both oak posts independently readable at low zoom; deep cover
-	# stands out against a sunlit ashlar shoulder and earth apron.
-	for x in [-0.426,0.426]:
-		solid(Vector3(x,0.368,0.568),Vector3(0.113,0.736,0.121),OAK,1.0)
-		solid(Vector3(x,0.067,0.561),Vector3(0.17,0.133,0.153),STONE.lightened(0.018))
-		brace(Vector3(x,0.49,0.584),Vector3(x-signf(x)*0.17,0.712,0.584),0.053)
-	solid(Vector3(0,0.737,0.575),Vector3(1.025,0.145,0.14),OAK,1.0)
-	# A broad perpendicular gable gives the training entrance a distinct
-	# silhouette above the porch. The rear terminates inside the main slope.
-	var left:=Vector3(-0.55,0.836,0.653)
-	var right:=Vector3(0.55,0.836,0.653)
-	var peak:=Vector3(0,1.236,0.653)
-	var left_join:=Vector3(-0.55,0.95,0.115)
-	var right_join:=Vector3(0.55,0.95,0.115)
-	var peak_join:=Vector3(0,1.235,0.115)
-	tri(left,right,peak,OAK.lightened(0.06),1.0)
-	quad(left_join,left,peak,peak_join,SLATE.lightened(0.11),2.0)
-	quad(right,right_join,peak_join,peak,SLATE.darkened(0.05),2.0)
-	var eave:=Vector3.UP*0.063
-	quad(left,peak,peak-eave,left-eave,OAK.darkened(0.18),1.0)
-	quad(peak,right,right-eave,peak-eave,OAK.darkened(0.18),1.0)
-	quad(Vector3(-0.10,0.963,0.655),Vector3(0.10,0.963,0.655),
-		Vector3(0.10,1.083,0.655),Vector3(-0.10,1.083,0.655),SLOT,1.0)
-	var bright:=banner.lightened(0.12)
-	var p:=Vector3(-0.113,0.77,0.654);var q:=Vector3(0.115,0.77,0.654)
-	var r:=Vector3(0.103,0.55,0.655);var l:=Vector3(-0.102,0.55,0.655)
-	quad(p,q,r,l,bright,3.0)
-	tri(l,r,Vector3(0,0.47,0.655),bright.darkened(0.12),3.0)
+func portal(cx:float,front:float,banner:Color):
+	const R=.225
+	const TOP=.365
+	var center:=Vector3(cx,TOP,front)
+	var retreat:=Vector3.FORWARD*.135
+	# Spring line rises out of shared jamb piers. These are real arch
+	# apertures with an inner reveal, not a painted dark rectangle.
+	for i in 9:
+		var a:=PI*float(i)/9
+		var b:=PI*float(i+1)/9
+		var u:=Vector3(cos(a),sin(a),0)
+		var v:=Vector3(cos(b),sin(b),0)
+		var ai:=center+u*R
+		var bi:=center+v*R
+		var ao:=center+u*(R+.088)
+		var bo:=center+v*(R+.088)
+		quad(ai,bi,bo,ao,DRESS.lightened(.075 if i==4 else 0))
+		quad(bi,ai,ai+retreat,bi+retreat,PLINTH.darkened(.28))
+		var up_y:=.725
+		quad(ao,bo,Vector3(bo.x,up_y,front),Vector3(ao.x,up_y,front),WALL)
+	for s in [-1.0,1.0]:
+		var x:float=cx+s*(R+.05)
+		solid(Vector3(x,.223,front-.039),Vector3(.102,.295,.11),DRESS.darkened(.055))
+		solid(Vector3(x,.074,front-.026),Vector3(.154,.148,.163),PLINTH)
+		solid(Vector3(cx+s*.376,.361,front-.04),Vector3(.117,.728,.093),WALL.darkened(.072))
+	var z:=front-.20
+	quad(Vector3(cx-R,.13,z),Vector3(cx+R,.13,z),Vector3(cx+R,.63,z),Vector3(cx-R,.63,z),SLOT,1)
+	solid(Vector3(cx,.059,front+.056),Vector3(.608,.118,.243),PLINTH)
+	solid(Vector3(cx,.142,front+.012),Vector3(.493,.052,.184),DRESS.darkened(.19))
+	var v:=Vector3(cx-.073,.72,front+.009)
+	quad(v,v+Vector3(.146,0,0),v+Vector3(.146,.257,0),v+Vector3(0,.257,0),banner.darkened(.12),3.0)
+	tri(v,v+Vector3(.146,0,0),v+Vector3(.073,-.045,0),banner,3.0)
+
+func nave(cx:float,banner:Color):
+	var roof_tile:=Color("#795c46") if banner.r>banner.b else TILE_LIT
+	var front:=.456
+	solid(Vector3(cx,.074,-.020),Vector3(1.005,.148,.967),PLINTH)
+	solid(Vector3(cx,.439,-.463),Vector3(.985,.72,.115),WALL.darkened(.11))
+	for s in [-1.0,1.0]:
+		solid(Vector3(cx+s*.438,.421,-.021),Vector3(.112,.708,.934),WALL)
+		solid(Vector3(cx+s*.443,.69,.24),Vector3(.123,.062,.231),DRESS.darkened(.10))
+		solid(Vector3(cx+s*.454,.599,.24),Vector3(.108,.132,.115),SLOT,1)
+	solid(Vector3(cx,.769,front-.039),Vector3(.973,.116,.077),WALL)
+	for z in [-.512,front]:
+		tri(Vector3(cx-.487,.817,z),Vector3(cx+.487,.817,z),Vector3(cx,1.38,z),WALL)
+	solid(Vector3(cx,1.06,front+.005),Vector3(.118,.158,.018),SLOT,1)
+	portal(cx,front,banner)
+	face_roof(cx,.547,.561,.829,.597,-.027,roof_tile)
+
+func wing(x:float,banner:Color):
+	var roof_tile:=Color("#695140") if banner.r>banner.b else TILE.darkened(.11)
+	# One lower timber annex houses equipment; split bays with diagonal
+	# framing remain distinct from the vertical round-arch drill entrance.
+	solid(Vector3(x,.086,-.136),Vector3(1.089,.172,.688),PLINTH)
+	solid(Vector3(x,.395,-.155),Vector3(.986,.512,.635),Color("#776449"),1)
+	for q in [-.44,0,.44]:
+		solid(Vector3(x+float(q),.392,.189),Vector3(.097,.571,.075),OAK.darkened(.20),1)
+	for s in [-1.0,1.0]:
+		var a:=Vector3(x+s*.06,.219,.232)
+		var b:=Vector3(x+s*.407,.548,.232)
+		var w:=Vector3(-.028*s,.029,0)
+		quad(a-w,a+w,b+w,b-w,OAK.darkened(.13),1)
+	solid(Vector3(x,.624,.179),Vector3(1.086,.114,.109),OAK.darkened(.11),1)
+	var a:=Vector3(x-.558,.662,.263)
+	var b:=Vector3(x+.558,.662,.263)
+	var c:=Vector3(x+.558,1.011,-.513)
+	var d:=Vector3(x-.558,1.011,-.513)
+	quad(a,b,c,d,roof_tile,2)
+	quad(a,a+Vector3.DOWN*.052,b+Vector3.DOWN*.052,b,IRON,2)
+	solid(Vector3(x,.188,.268),Vector3(.39,.056,.197),DRESS.darkened(.22))
+	var post:=Vector3(x-.348,.68,-.459)
+	solid(post+Vector3.UP*.142,Vector3(.149,.284,.144),PLINTH)
+	solid(post+Vector3.UP*.285,Vector3(.192,.053,.175),DRESS.darkened(.19))
 
 func mount(holder:Node3D,banner:Color):
 	tool=SurfaceTool.new();tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	hall()
-	porch(banner)
+	var flip:=1.0 if posmod(roundi(holder.position.x+holder.position.z),2)==0 else -1.0
+	nave(flip*-.531,banner)
+	wing(flip*.526,banner)
 	var mat:=ShaderMaterial.new()
 	mat.shader=FINISH
 	tool.set_material(mat);tool.index()

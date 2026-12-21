@@ -66,7 +66,14 @@ func setup(count:int)->bool:
 			if count==4 and offset==Vector2i(-16,0):offset.x-=1
 			var target=keep+rotate(offset,turns)
 			resources.append({"cell":target,"kind":row[1],"amount":row[2]})
-			for p in area(target,2):solid[index(p)]=1
+			# Keep the pine grove buffer unchanged. Food and iron clusters use
+			# the central one-cell ring, matching their smaller ground footprint.
+			# Keep the 6-seat inner iron outcrop's existing route screen:
+			# trimming it cuts a cell from both adjacent seat-to-seat approaches.
+			var tight:bool=count in [4,6] and row[1]!=1
+			if count==6 and offset==Vector2i(-16,10):tight=false
+			var stock_radius:=1 if tight else 2
+			for p in area(target,stock_radius):solid[index(p)]=1
 		for p in area(keep,2):solid[index(p)]=1
 		seats.append({"keep":keep,"entry":entry,"yards":yards,"resources":resources})
 	neutral.append(Vector2i.ZERO)
