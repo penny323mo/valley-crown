@@ -272,10 +272,13 @@ async function diagnostic(page) {
     await click(page,center(ready.buttons['兵營']));
     await wait(page,()=>window.__teamWebQA.pending==='barracks');
     const armed=await observe(page);
-    // The opening completion check uses a rear plot, away from the exposed
-    // center approach. AI remains live; front-pad fighting is a separate test.
-    const padIndex=[2,5].find(i=>canvasWorkPoint(armed.pads[i],armed))??-1;
-    assert(padIndex>=0,'no onscreen build plot');
+    // Keep the live-AI completion test on each map's calibrated plot.
+    // In six-seat mode the former index 2 was on the approach used in
+    // the captured worker casualty; index 5 is the less exposed back plot.
+    // The separate casualty/resume contracts still cover interrupted sites.
+    const padIndex=n===6?5:2;
+    assert(canvasWorkPoint(armed.pads[padIndex],armed),
+      'calibrated build plot is outside the usable canvas: '+JSON.stringify({n,padIndex,at:armed.pads[padIndex]}));
     const before=armed.sites.length;
     assert.equal(before,0,'fresh player already owns a construction site');
     await click(page,armed.pads[padIndex]);
