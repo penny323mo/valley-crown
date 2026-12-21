@@ -23,6 +23,7 @@ var radius=0
 var base_ring=0
 var inner_ring=0
 var yard_radius=0
+var central_gate_half_width=4
 var width=0
 var seats:Array=[]
 var neutral:Array[Vector2i]=[]
@@ -43,6 +44,8 @@ func setup(count:int)->bool:
 	base_ring=spec[2]
 	inner_ring=spec[3]
 	yard_radius=spec[4]
+	# Leave two wider shoulders where independent foundations can narrow the main road.
+	central_gate_half_width=6 if count in [4,6] else 4
 	width=2*radius+1
 	seats.clear()
 	neutral.clear()
@@ -60,7 +63,7 @@ func setup(count:int)->bool:
 				continue
 			var gate=mini(absi(x),absi(y))
 			if hex:gate=mini(gate,absi(x+y))
-			if absi(radial-inner_ring)<=2 and gate>4:solid[index(p)]=1
+			if absi(radial-inner_ring)<=2 and gate>central_gate_half_width:solid[index(p)]=1
 	for i in count:
 		var turns=i*2 if count==2 else i
 		var keep=rotate(Vector2i(base_ring,0),turns)

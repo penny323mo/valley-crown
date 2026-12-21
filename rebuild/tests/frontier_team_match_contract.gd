@@ -140,6 +140,55 @@ func contested_match(n:int):
 	check(not game.order_move(0,party[0][1],game.players[0].entry),"post-victory commands reject")
 	print(JSON.stringify({"seats":n,"flags":game.team_flags(),"winner":game.winner,"reason":game.reason,"sim_seconds":game.time}))
 
+# Art and navigation use the same gate width. Exercise the actual paid footprints,
+# not the six suggested home yards and not manually injected blockers.
+func crown_formation_route(game:RefCounted,start:Vector2i)->int:
+	var dirs:Array=Core.Layout.HEX_DIRS if game.map.hex else Core.Layout.SQUARE_DIRS
+	var pending:Array[Vector2i]=[start]
+	var distance:Dictionary={start:0}
+	var from:=0
+	while from<pending.size():
+		var cell:=pending[from]
+		from+=1
+		if cell==Vector2i.ZERO:return distance[cell]
+		for delta in dirs:
+			var next:Vector2i=cell+delta
+			if distance.has(next) or not game._free(next):continue
+			if not game.map.area(next,1).all(func(c):return game._free(c)):continue
+			distance[next]=distance[cell]+1
+			pending.append(next)
+	return -1
+
+func shared_crown_breathing_room(n:int):
+	var game:=Core.new()
+	if not game.setup(n):
+		check(false,"shared-gate setup "+str(n));return
+	var scouts:Array[Vector2i]=[]
+	var plots:Array[Vector2i]=[]
+	for seat in n:
+		scouts.append(game.map.rotate(Vector2i(26,-3) if n==4 else Vector2i(23,3),seat))
+		plots.append(game.map.rotate(Vector2i(20,0) if n==4 else Vector2i(21,0),seat))
+		check(game.order_move(seat,game.players[seat].troop_ids[0],scouts[seat]),"gate scenario scouts route")
+	var cost:int=Core.BUILD["stable"].cost[1]
+	for tick in 420:
+		if game.players.all(func(p):return game.people[p.troop_ids[0]].pos==scouts[p.seat] and game.bank(p.seat)[1]>=cost):break
+		game.advance_ticks()
+	var start:Vector2i=game.players[0].entry
+	var before:=crown_formation_route(game,start)
+	for seat in n:
+		var wood:int=game.bank(seat)[1]
+		check(game.people[game.players[seat].troop_ids[0]].pos==scouts[seat],"gate scenario scout arrives")
+		check(game.build_open(seat,game.players[seat].worker_ids[0],"stable",plots[seat]) and wood-game.bank(seat)[1]==cost,
+			"keep genuine strategic empty ground buildable, without an injected balance")
+	for tick in 900:
+		if game.sites.all(func(site):return site.done):break
+		game.advance_ticks()
+	check(game.sites.size()==n and game.sites.all(func(site):return site.done),"every stable completes")
+	var after:=crown_formation_route(game,start)
+	check(before>0 and after>0 and after<=before+2 and game._open_routes_survive(start,0),
+		"all stable footprints retain a reasonably direct three-cell Crown approach")
+	print(JSON.stringify({"gate_formation_lane":n,"wide_before":before,"wide_after":after}))
+
 func run():
 	var legacy=Core.new()
 	check(not legacy.setup(2),"future team prototype cannot take over the live duel")
@@ -147,5 +196,6 @@ func run():
 		economy_and_construction(n)
 		carrying_builder(n)
 		contested_match(n)
+		shared_crown_breathing_room(n)
 	print(JSON.stringify({"passed":passed,"failed":failed,"scope":"isolated team simulation; no graphical or networking claim"}))
 	quit(1 if failed else 0)

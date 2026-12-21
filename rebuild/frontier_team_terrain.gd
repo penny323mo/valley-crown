@@ -69,7 +69,8 @@ func _ridge(p:Vector2)->float:
 			if layout.distance(grid-node.cell)<=3:return 0.0
 	var gate:=mini(absi(grid.x),absi(grid.y))
 	if layout.hex:gate=mini(gate,absi(grid.x+grid.y))
-	return smoothstep(0.0,1.8,2.8-absf(_radial(p/cell_size)-layout.inner_ring)) * smoothstep(4.2,6.6,float(gate))
+	var shoulder:=float(layout.central_gate_half_width)
+	return smoothstep(0.0,1.8,2.8-absf(_radial(p/cell_size)-layout.inner_ring)) * smoothstep(shoulder+.2,shoulder+2.6,float(gate))
 
 func _land_at(angle_id:int)->float:
 	var a:=float(angle_id)*TAU/ANGLES
