@@ -15,6 +15,9 @@ const StockArt=preload("res://frontier_team_stock_art.gd")
 const Terrain=preload("res://frontier_team_terrain.gd")
 const ExpansionHint=preload("res://frontier_team_expansion_hint.gd")
 const CELL=0.85
+# In logical viewport pixels. Near a visible production model a direct
+# touch still means the actor, but its forgiving halo must not mask the roof.
+const DIRECT_ACTOR_RADIUS_MAX:=8.0
 const INK=Color("#181f1d")
 const TEAMS=[Color("#71a8bb"),Color("#ca7266")]
 
@@ -632,6 +635,9 @@ func point(screen:Vector2):
 			status="未能建造：揀可見空地，避開資源、地標同通道。"
 		return
 	if try_resume_at(cell):return
+	var production_target:=facility_at(at,ray)
+	var logical_pixels_per_m:=get_viewport().get_visible_rect().size.y/camera.size
+	var direct_actor_radius:=clampf(logical_pixels_per_m*0.8,3.0,DIRECT_ACTOR_RADIUS_MAX)
 	var closest=-1
 	var best=22.0
 	for a in sim.people.values():
@@ -644,7 +650,7 @@ func point(screen:Vector2):
 			closest=a.id
 	if closest>=0:
 		var a:Dictionary=sim.people[closest]
-		if a.seat==seat:
+		if a.seat==seat and (production_target<0 or best<=direct_actor_radius):
 			selected_facility=-1
 			selected=closest
 			selected_group.clear()
@@ -654,7 +660,7 @@ func point(screen:Vector2):
 			status="部隊已出發迎敵。"
 			return
 	if selected<0:
-		if pick_facility(at,ray):return
+		if select_facility(production_target):return
 		if selected_facility>=0:
 			selected_facility=-1
 			status="已取消選取建築。"
@@ -690,14 +696,14 @@ func point(screen:Vector2):
 			return
 	# Don't consume an existing contextual resource/attack order if a
 	# building's projected roof overlaps the same touch.
-	if pick_facility(at,ray):return
+	if select_facility(production_target):return
 	if group_move(cell):
 		status="已落移動指令。"
 
 func facility_name(kind:String)->String:
 	return "兵營" if kind=="barracks" else "馬廄"
 
-func pick_facility(ground:Vector3,ray:Vector3)->bool:
+func facility_at(ground:Vector3,ray:Vector3)->int:
 	# Check the footprint and the roof projection. Security still comes
 	# from the same seat-owned, finished-site gate used by sim.train.
 	var picked:=-1
@@ -716,6 +722,9 @@ func pick_facility(ground:Vector3,ray:Vector3)->bool:
 		if score<best:
 			picked=i
 			best=score
+	return picked
+
+func select_facility(picked:int)->bool:
 	if picked<0:return false
 	selected=-1
 	selected_group.clear()
