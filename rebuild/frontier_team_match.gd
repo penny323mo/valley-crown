@@ -308,11 +308,24 @@ func build_open(seat:int,worker:int,kind:String,center:Vector2i)->bool:
 	# A partly fogged foundation cannot probe hidden unit or building occupancy.
 	for cell in site_footprint(kind,center):
 		if not _visible(seat,cell):return false
-	for flag in outposts:
-		if map.distance(center-flag.pos)<=map.yard_radius+2:return false
+	for i in outposts.size():
+		var flag:Dictionary=outposts[i]
+		if map.distance(center-flag.pos)>map.yard_radius+2:continue
+		# The large perimeter still protects neutral, contested and central
+		# objectives. A seat can develop a captured outer station, but never
+		# cover its physical flag collar or interrupt live resource access.
+		if i==0 or not _visible(seat,flag.pos) or flag.owner!=seat or _flag_contested(i):return false
+		if site_footprint(kind,center).any(func(c):return map.distance(c-flag.pos)<=1):return false
 	for player in players:
 		if map.distance(center-player.entry)<=map.yard_radius+1:return false
 	return _build_site(a,kind,center,-1)
+
+func _flag_contested(id:int)->bool:
+	var flag:Dictionary=outposts[id]
+	for actor in people.values():
+		if actor.hp<=0.0 or actor.kind=="worker" or not _live(actor.seat):continue
+		if not allied(flag.owner,actor.seat) and _visible(flag.owner,actor.pos) and map.distance(actor.pos-flag.pos)<=4:return true
+	return false
 
 func live_flag_stock_at(cell:Vector2i)->bool:
 	var i:int=flag_stock_cells.get(cell,-1)
