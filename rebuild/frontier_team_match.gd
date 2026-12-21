@@ -532,6 +532,24 @@ func facility_deployment(s:Dictionary)->Dictionary:
 		return a.key.y<b.key.y or (a.key.y==b.key.y and a.key.x<b.key.x))
 	return {} if choices.is_empty() else {"cell":choices[0].cell}
 
+# A production order belongs to one owned finished building, not to a
+# global unit type. Rallying never targets fog, enemy units or resources.
+func can_edit_rally(seat:int,facility:int)->bool:
+	if not _can_order(seat) or facility<0 or facility>=sites.size():return false
+	var s:Dictionary=sites[facility]
+	return s.owner==seat and s.done and _visible(seat,s.pos)
+
+func set_rally(seat:int,facility:int,to:Vector2i)->bool:
+	if not can_edit_rally(seat,facility) or not _visible(seat,to):return false
+	if not _free(to) or not _deployment_routes().has(to):return false
+	sites[facility].rally=to
+	return true
+
+func clear_rally(seat:int,facility:int)->bool:
+	if not can_edit_rally(seat,facility):return false
+	sites[facility].erase("rally")
+	return true
+
 func _train_tick():
 	for s in sites:
 		if not s.done or not _live(s.owner) or s.queue.is_empty():continue
@@ -543,8 +561,13 @@ func _train_tick():
 			if deployment.is_empty():
 				item.retry_at=ticks+10
 				continue
-			players[s.owner].troop_ids.append(_spawn(s.owner,item.kind,deployment.cell))
+			var troop_id:=_spawn(s.owner,item.kind,deployment.cell)
+			players[s.owner].troop_ids.append(troop_id)
 			s.queue.pop_front()
+			# If the marker falls out of current sight there is no order.
+			# If later blocked, a trained soldier still spawns with no lost fee.
+			if s.has("rally") and _visible(s.owner,s.rally) and _free(s.rally):
+				order_move(s.owner,troop_id,s.rally)
 
 func _visible(seat:int,p:Vector2i)->bool:
 	for ally in players:

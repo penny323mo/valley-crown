@@ -31,6 +31,11 @@ var selection_box:Panel
 var selected=-1
 var selected_facility:=-1
 var production_marker:MeshInstance3D
+var rally_marker:MeshInstance3D
+var rally_arm:Button
+var rally_clear:Button
+var ordinary_build_buttons:Array[Button]=[]
+var rally_mode:=false
 var seat=0
 var pending=""
 var clock_remainder=0.0
@@ -111,6 +116,8 @@ func open_map(count:int)->bool:
 	expansion_key.clear()
 	expansion_show=false
 	pending=""
+	rally_mode=false
+	ordinary_build_buttons.clear()
 	selected=-1
 	selected_facility=-1
 	seat=0
@@ -197,6 +204,11 @@ func open_map(count:int)->bool:
 	production_marker=draw_yard_hint(Vector3.ZERO,1.95)
 	production_marker.name="SelectedProductionFacility"
 	production_marker.hide()
+	rally_marker=draw_yard_hint(Vector3.ZERO,.64)
+	rally_marker.name="CurrentRallyPoint"
+	var rally_ink:StandardMaterial3D=rally_marker.material_override
+	rally_ink.albedo_color=Color("#a9e1c7")
+	rally_marker.hide()
 	make_ui()
 	refresh(0.0)
 	return true
@@ -310,6 +322,13 @@ func order_button(title:String,action:String,icon_path:String="")->Button:
 	button.pressed.connect(command.bind(action))
 	return button
 
+func rally_icon(clear:bool)->ImageTexture:
+	var image:=Image.new()
+	var path:="M7 4v16 M7 5c4-4 6 3 12 0v8c-6 3-8-4-12 0 M5 20h5"
+	if clear:path="M7 7l10 10 M17 7L7 17"
+	image.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="%s" fill="none" stroke="#eeddb8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'%path)
+	return ImageTexture.create_from_image(image)
+
 func make_ui():
 	var ui=CanvasLayer.new()
 	add_child(ui)
@@ -367,7 +386,22 @@ func make_ui():
 	hint_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	hint_label.add_theme_color_override("font_color",Color("#d7ccb2"))
 	deck.add_child(hint_label)
-	for row in [["兵營","barracks","barracks"],["馬廄","stable","stable"],["長槍兵","spear","spearman"],["弓兵","bow","archer"],["騎兵","horse","cavalry"]]:
+	for row in [["兵營","barracks","barracks"],["馬廄","stable","stable"]]:
+		var building:=order_button(row[0],row[1],"res://ui/%s.svg" % row[2])
+		ordinary_build_buttons.append(building)
+		deck.add_child(building)
+	rally_arm=order_button("集結","rally_point")
+	rally_clear=order_button("清除","rally_clear")
+	rally_arm.icon=rally_icon(false)
+	rally_clear.icon=rally_icon(true)
+	for button in [rally_arm,rally_clear]:
+		button.add_theme_constant_override("icon_max_width",22)
+		button.expand_icon=true
+	deck.add_child(rally_arm)
+	deck.add_child(rally_clear)
+	rally_arm.hide()
+	rally_clear.hide()
+	for row in [["長槍兵","spear","spearman"],["弓兵","bow","archer"],["騎兵","horse","cavalry"]]:
 		deck.add_child(order_button(row[0],row[1],"res://ui/%s.svg" % row[2]))
 	map_panel=TacticalMap.new()
 	map_panel.name="TacticalMap"
@@ -453,7 +487,14 @@ func refresh_result():
 	announce_round("%s。%s" % [end_title.text,end_detail.text],"finished")
 
 func command(action:String):
+	if action!="rally_point":rally_mode=false
 	match action:
+		"rally_point":
+			if not sim.can_edit_rally(seat,selected_facility):return
+			rally_mode=not rally_mode
+			status="點可見空地，設定新兵集合點。" if rally_mode else "取消設定集合點。"
+		"rally_clear":
+			if sim.clear_rally(seat,selected_facility):status="已清除集合點，新兵留喺門口。"
 		"four","six":
 			open_map(4 if action=="four" else 6)
 		"rematch":
@@ -546,6 +587,7 @@ func pixel_scale()->float:
 	return minf(absf(axes.x),absf(axes.y))
 
 func select_rectangle(rect:Rect2):
+	rally_mode=false
 	selected_facility=-1
 	var projected:Array=[]
 	for a in sim.people.values():
@@ -604,6 +646,17 @@ func point(screen:Vector2):
 	if absf(ray.y)<0.0001:return
 	var at=start-ray*start.y/ray.y
 	var cell=cell_at(at)
+	if rally_mode:
+		if not sim.can_edit_rally(seat,selected_facility):
+			rally_mode=false
+			selected_facility=-1
+			status="所選建築唔喺視野內，請重新揀。"
+		elif visible_now(cell) and sim.set_rally(seat,selected_facility,cell):
+			rally_mode=false
+			status="已設集合點，新兵會自動行過去。"
+		else:
+			status="集合點要揀可見、行得到嘅空地。"
+		return
 	if not pending.is_empty():
 		var pads:Array=sim.map.seats[seat].yards
 		var suggested:=-1
@@ -916,6 +969,13 @@ func refresh(delta:float):
 		v.foundation.visible=not done or v.model==v.foundation
 		if v.model!=null and v.model!=v.foundation:v.model.visible=done
 	production_marker.visible=false
+	rally_marker.hide()
+	var can_rally:bool=sim.can_edit_rally(seat,selected_facility)
+	for button in ordinary_build_buttons:button.visible=not can_rally
+	rally_arm.visible=can_rally
+	rally_clear.visible=can_rally
+	rally_arm.text="取消" if rally_mode else "集結"
+	rally_clear.disabled=not can_rally or not sim.sites[selected_facility].has("rally")
 	if selected_facility>=0 and not staff_overview and sim.winner<0:
 		var site:Dictionary=sim.sites[selected_facility]
 		var center:Vector3=where(site.pos)
@@ -924,6 +984,13 @@ func refresh(delta:float):
 			marker_in_sight=marker_in_sight and visible_now(cell_at(center+corner))
 		production_marker.position=center+Vector3.UP*0.065
 		production_marker.visible=marker_in_sight
+		if can_rally and site.has("rally") and visible_now(site.rally) and sim._free(site.rally):
+			var target:=where(site.rally)
+			var whole:=true
+			for corner in [Vector3(-.64,0,-.64),Vector3(.64,0,-.64),Vector3(-.64,0,.64),Vector3(.64,0,.64)]:
+				whole=whole and visible_now(cell_at(target+corner))
+			rally_marker.position=target+Vector3.UP*.085
+			rally_marker.visible=whole
 	for pile_id in resource_views:
 		var pile:Dictionary=sim.stock[pile_id]
 		if pile.source>=0:

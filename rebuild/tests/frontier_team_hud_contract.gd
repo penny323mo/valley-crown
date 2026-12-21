@@ -25,7 +25,7 @@ func run():
 				var rect:=panel.get_global_rect()
 				assert(active.has_point(rect.position) and active.grow(1).has_point(rect.end))
 				boxes.append(rect)
-				var buttons:=panel.find_children("*","Button",true,false)
+				var buttons:=panel.find_children("*","Button",true,false).filter(func(b):return b.is_visible_in_tree())
 				assert(buttons.size()==(3 if panel_name=="TeamHeader" else 5))
 				for button in buttons:
 					var target:Rect2=button.get_global_rect()
@@ -37,6 +37,23 @@ func run():
 				var w:Node3D=view.units[key]
 				var p:Vector2=view.camera.unproject_position(w.position+Vector3.UP*0.52)
 				for rect in boxes:assert(not rect.has_point(p))
+			# Isolate HUD geometry; the native rally test separately proves
+			# normal paid build, selection and actual troop movement.
+			view.sim.sites.append({"owner":0,"pos":view.sim.players[0].entry,"kind":"barracks","done":true,"queue":[]})
+			view.selected_facility=0
+			view.refresh(0)
+			await process_frame
+			await process_frame
+			var deck:Control=view.find_child("CommandDeck",true,false)
+			var targets:=deck.find_children("*","Button",true,false).filter(func(b):return b.is_visible_in_tree())
+			assert(targets.size()==5 and view.rally_arm in targets and view.rally_clear in targets)
+			assert(not view.ordinary_build_buttons.any(func(b):return b.is_visible_in_tree()))
+			var deck_rect:=deck.get_global_rect()
+			assert(active.has_point(deck_rect.position) and active.grow(1).has_point(deck_rect.end) and not boxes[0].intersects(deck_rect))
+			for button in targets:
+				var target:Rect2=button.get_global_rect()
+				assert(deck_rect.encloses(target) and target.size.y*raw.get_scale().y>=35.0 and button.icon!=null)
+				checked+=1
 			print("HUD %s %d seats %s" % [resolution,seats,boxes])
 	print("TEAM_HUD validated %d visible press targets" % checked)
 	quit()
