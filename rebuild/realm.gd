@@ -82,6 +82,7 @@ var next_enemy_foundation=0.2
 var placement_kind="cottage"
 var mobile:Control
 var obstacles:Array[Vector3]=[]
+var home_wood_anchor:=Vector3.INF
 var waterways:Array=[]
 var building_jobs:Array=[]
 var deployed=false
@@ -249,7 +250,10 @@ func resource_layout():
 			# A captured outpost uses the same spot for either owner.
 			var obj=art_work.resource(self,buildings,pt,kind,Match.STOCK[site][kind])
 			pockets.append(obj)
-			obstacles.append(pt)
+			# Keep the player's starting grove distinguishable from permanent
+			# trees, stores and other deposits when validating a building plot.
+			if site==0 and kind==1:home_wood_anchor=pt
+			else:obstacles.append(pt)
 		resource_views.append(pockets)
 func reserved_home_meadow(p:Vector2)->bool:
 	# Keep two broad shoulders off each home road free of blocking forest.
@@ -571,9 +575,17 @@ func clear_plot(v:Vector3,kind_override:String="",team:int=0)->bool:
 	var radius:float=BUILD[kind].radius
 	if Match.SITES.any(func(p):return v.distance_to(field(p))<radius):return false
 	if obstacles.any(func(p):return v.distance_to(p)<radius-0.42):return false
+	if v.distance_to(home_wood_anchor)<radius-0.42 and not _known_cleared_home_wood(v,team):return false
 	if cottages.any(func(p):return v.distance_to(p)<radius+0.32):return false
 	if Footprints.conflicts(construction_footprints,v,kind,m.sides[team].faction):return false
 	return not waterways.any(func(seg):return Geometry3D.get_closest_point_to_segment(v,seg[0],seg[1]).distance_to(v)<radius)
+func _known_cleared_home_wood(plot:Vector3,team:int)->bool:
+	# Reuse only the player-owned starting grove after actual empty stock
+	# is observed directly. Never use an enemy or last-known fogged value.
+	return team==0 and deployed and m.site_state[0].owner==0 \
+		and scout.state(Match.SITES[0])==Scout.VISIBLE and scout.state(board(plot))==Scout.VISIBLE \
+		and known_stock[0][1]<=0.001 and m.site_state[0].stock[1]<=0.001
+
 func place(v:Vector3):
 	var kind=placement_kind
 	if kind=="stable" and m.sides[0].faction!="riders" and m.sides[0].age<2:hint="第二時代才可建馬廄。";return
