@@ -569,26 +569,33 @@ func point(screen:Vector2):
 	var cell=cell_at(at)
 	if not pending.is_empty():
 		var pads:Array=sim.map.seats[seat].yards
+		var suggested:=-1
 		for i in pads.size():
 			if sim.map.distance(cell-pads[i])>sim.map.yard_radius:continue
+			suggested=i
 			if try_build_selected(pending,i):
 				pending=""
 				status="村民交貨後會去建造，木材已扣除。" if sim.people[sim.sites[-1].builder].cargo>0 else "村民出發建造，木材已扣除。"
-			elif suggested_pad_blocked_by_selected_builder(pending,i):
+				return
+			break
+		# A blocked suggestion must not consume a legal off-center touch.
+		# Exact-center taps retain the existing suggestion and move-aside hint.
+		if (suggested<0 or cell!=pads[suggested]) and visible_now(cell):
+			for id in picked_units():
+				if sim.build_open(seat,id,pending,cell):
+					pending=""
+					status="村民交貨後會去建造，木材已扣除。" if sim.people[id].cargo>0 else "村民出發建造，木材已扣除。"
+					return
+		if suggested>=0 and cell==pads[suggested]:
+			if suggested_pad_blocked_by_selected_builder(pending,suggested):
 				# Exit placement mode so the next tap can be a normal move.
 				# Keep the worker selected; the player explicitly retries the build.
 				pending=""
 				status="村民企咗喺地基內。點外圍空地移開，再揀建築。"
 			else:
 				status="未能建造：選村民，確認有木材同空地。"
-			return
-		if visible_now(cell):
-			for id in picked_units():
-				if sim.build_open(seat,id,pending,cell):
-					pending=""
-					status="村民交貨後會去建造，木材已扣除。" if sim.people[id].cargo>0 else "村民出發建造，木材已扣除。"
-					return
-		status="未能建造：揀可見空地，避開資源、地標同通道。"
+		else:
+			status="未能建造：揀可見空地，避開資源、地標同通道。"
 		return
 	if try_resume_at(cell):return
 	var closest=-1
