@@ -29,6 +29,7 @@ var people:Dictionary={}
 var stock:Array=[]
 var outposts:Array=[]
 var sites:Array=[]
+var flag_stock_cells:Dictionary={}
 var blockers:Dictionary={}
 var role_masks:Dictionary={}
 var deployment_reachable:Dictionary={}
@@ -56,6 +57,7 @@ func setup(count:int)->bool:
 	people.clear()
 	stock.clear()
 	outposts.clear()
+	flag_stock_cells.clear()
 	sites.clear()
 	blockers.clear()
 	deployment_reachable.clear()
@@ -98,8 +100,20 @@ func setup(count:int)->bool:
 	for p in map.neutral:
 		var site={"pos":p,"owner":-1,"hp":0.0,"stocks":[]}
 		var i=outposts.size()
+		var offsets:Array=[Vector2i(-4,0),Vector2i(0,4),Vector2i(4,0)]
+		if i==0:
+			offsets=[Vector2i(-4,0),Vector2i(0,-4),Vector2i(-2,-2)]
 		for kind in 3:
-			site.stocks.append(_create_stock(p,kind,[50,50,20][kind],-1,i))
+			var target:Vector2i=p+map.rotate(offsets[kind],maxi(i-1,0))
+			var allotment:int=[50,50,20][kind]
+			if i==0:allotment=[25,25,10][kind]
+			var primary:=_create_stock(target,kind,allotment,-1,i)
+			flag_stock_cells[target]=primary
+			site.stocks.append(primary)
+			if i==0:
+				var twin:=_create_stock(-target,kind,allotment,-1,i)
+				flag_stock_cells[-target]=twin
+				site.stocks.append(twin)
 		outposts.append(site)
 	return true
 
@@ -300,7 +314,11 @@ func build_open(seat:int,worker:int,kind:String,center:Vector2i)->bool:
 		if map.distance(center-player.entry)<=map.yard_radius+1:return false
 	return _build_site(a,kind,center,-1)
 
-func _open_routes_survive(origin:Vector2i)->bool:
+func live_flag_stock_at(cell:Vector2i)->bool:
+	var i:int=flag_stock_cells.get(cell,-1)
+	return i>=0 and stock[i].left>0
+
+func _open_routes_survive(origin:Vector2i,seat:int=-1)->bool:
 	# One flood over real occupied cells. Require all home entries, remaining
 	# live resource approaches and neutral objectives to stay connected.
 	var seen={origin:true}
@@ -320,7 +338,13 @@ func _open_routes_survive(origin:Vector2i)->bool:
 	for flag in outposts:
 		if not seen.has(flag.pos):return false
 	for pile in stock:
-		if pile.owner<0 or pile.left<=0 or pile.source>=0 or not _live(pile.owner):continue
+		if pile.left<=0:continue
+		if pile.source>=0:
+			# A foundation may not cut public routes to a visible, active bounty.
+			# Ignore unseen bounties here so rules can't probe their depletion.
+			if seat>=0 and _visible(seat,pile.pos) and not seen.has(pile.pos):return false
+			continue
+		if pile.owner<0 or not _live(pile.owner):continue
 		if not map.area(pile.pos,3).any(func(cell):return seen.has(cell)):return false
 	return true
 
@@ -345,13 +369,13 @@ func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
 	var worker:int=a.id
 	var blocked:=site_footprint(kind,center,pad>=0)
 	for p in blocked:
-		if not _free(p):return false
+		if not _free(p) or live_flag_stock_at(p):return false
 	for b in people.values():
 		if b.hp>0.0 and b.pos in blocked:return false
 	# Find work positions around the now-reserved footprint. Failure rolls
 	# back provisional blockers and never transfers any of the build cost.
 	for p in blocked:blockers[p]=true
-	if pad<0 and not _open_routes_survive(players[seat].entry):
+	if pad<0 and not _open_routes_survive(players[seat].entry,seat):
 		for p in blocked:blockers.erase(p)
 		return false
 	var approaches:=site_contact(kind,center,pad>=0)

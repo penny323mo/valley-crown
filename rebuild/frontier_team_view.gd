@@ -155,16 +155,26 @@ func open_map(count:int)->bool:
 	var stock_art:=StockArt.new()
 	var grove_material:ShaderMaterial=terrain_art._material(false,true)
 	for pile in sim.stock:
-		if pile.source>=0:continue
 		var p=where(pile.pos)
 		var first=world.get_child_count()
-		match int(pile.kind):
-			0:
-				world.add_child(stock_art.make(0,pile.id%3,p))
-			1:
-				woodland.mount(world,p,grove_material,hash(pile.pos))
-			2:
-				world.add_child(stock_art.make(2,pile.id%3,p))
+		if pile.source>=0:
+			var marker:=Node3D.new()
+			world.add_child(marker)
+			marker.position=p
+			if pile.kind==1:
+				woodland.mount(marker,Vector3.ZERO,grove_material,hash(pile.pos))
+				marker.scale=Vector3.ONE*0.40
+			else:
+				marker.add_child(stock_art.make(pile.kind,pile.id%3,Vector3.ZERO))
+			marker.visible=false
+		else:
+			match int(pile.kind):
+				0:
+					world.add_child(stock_art.make(0,pile.id%3,p))
+				1:
+					woodland.mount(world,p,grove_material,hash(pile.pos))
+				2:
+					world.add_child(stock_art.make(2,pile.id%3,p))
 		resource_views[pile.id]=world.get_children().slice(first)
 	for i in sim.outposts.size():
 		var p=where(sim.outposts[i].pos)
@@ -618,14 +628,21 @@ func point(screen:Vector2):
 			status="部隊已出發迎敵。"
 			return
 	if selected<0:return
+	var nearest:Dictionary={}
+	var stock_distance:=3
 	for pile in sim.stock:
-		if pile.owner==seat and (pile.source<0 or visible_now(pile.pos)) and sim.map.distance(cell-pile.pos)<=2:
-			var ordered:=false
-			for id in picked_units():
-				if sim.gather(seat,id,pile.id):ordered=true
-			if ordered:
-				status="村民已出發採集。"
-				return
+		if pile.owner!=seat or pile.left<=0 or (pile.source>=0 and not visible_now(pile.pos)):continue
+		var distance:int=sim.map.distance(cell-pile.pos)
+		if distance<stock_distance:
+			nearest=pile
+			stock_distance=distance
+	if not nearest.is_empty():
+		var ordered:=false
+		for id in picked_units():
+			if sim.gather(seat,id,nearest.id):ordered=true
+		if ordered:
+			status="村民已出發採集%s。" % ["糧食","木材","鐵礦"][nearest.kind]
+			return
 	for i in sim.outposts.size():
 		var outpost:Dictionary=sim.outposts[i]
 		if not visible_now(outpost.pos):continue
@@ -827,6 +844,10 @@ func refresh(delta:float):
 		if v.model!=null and v.model!=v.foundation:v.model.visible=done
 	for pile_id in resource_views:
 		var pile:Dictionary=sim.stock[pile_id]
+		if pile.source>=0:
+			for piece in resource_views[pile_id]:
+				piece.visible=pile.left>0 and pile.owner>=0 and (staff_overview or visible_now(pile.pos))
+			continue
 		if pile.owner==seat or visible_now(pile.pos):seen_stocks[pile_id]=pile.left
 		var remaining:int=pile.left if staff_overview else seen_stocks.get(pile_id,0)
 		var explored:=sight_then[sim.map.index(pile.pos)]>0
