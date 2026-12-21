@@ -503,9 +503,13 @@ func command(action:String):
 			focus=where(sim.players[seat].entry)
 			pan(Vector3.ZERO)
 		"barracks","stable":
-			selected_facility=-1
-			pending=action
-			status="揀村民，點可見空地。金框只係建議位。"
+			if pending==action:
+				pending=""
+				status="已取消建造，村民維持原本指令。"
+			else:
+				selected_facility=-1
+				pending=action
+				status="點可見空地建造；再撳同一掣可取消。"
 		_:
 			if selected_facility>=0 and MatchModel.UNIT.has(action):
 				if selected_facility>=sim.sites.size() or not sim._can_order(seat):
@@ -971,7 +975,11 @@ func refresh(delta:float):
 	production_marker.visible=false
 	rally_marker.hide()
 	var can_rally:bool=sim.can_edit_rally(seat,selected_facility)
-	for button in ordinary_build_buttons:button.visible=not can_rally
+	for i in ordinary_build_buttons.size():
+		var build_button:Button=ordinary_build_buttons[i]
+		build_button.visible=not can_rally
+		var kind: String="barracks" if i==0 else "stable"
+		build_button.text="取消" if pending==kind else facility_name(kind)
 	rally_arm.visible=can_rally
 	rally_clear.visible=can_rally
 	rally_arm.text="取消" if rally_mode else "集結"
