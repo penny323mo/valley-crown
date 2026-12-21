@@ -613,23 +613,82 @@ func group_attack(kind:String,target:int)->bool:
 		if sim.attack(seat,id,kind,target):acted=true
 	return acted
 
+func formation_rank(kind:String)->int:
+	match kind:
+		"spear":return 0
+		"horse":return 1
+		"bow":return 2
+		_:return 3
+
 func group_move(cell:Vector2i)->bool:
-	var ordered:=0
-	var candidates:Array=[cell] if selected_group.size()<2 else sim.map.area(cell,3)
-	if selected_group.size()>=2:
-		candidates.sort_custom(func(a:Vector2i,b:Vector2i):
+	# An ordinary tap to open ground is still a move, not a stance or attack.
+	# Preserve old single-unit orders exactly and keep loaded/building workers.
+	var ids:Array=picked_units()
+	if selected_group.size()<2:
+		return not ids.is_empty() and sim.order_move(seat,ids[0],cell)
+	var actors:Array=[]
+	var origin:=Vector2.ZERO
+	for id in ids:
+		var a:Dictionary=sim.people.get(id,{})
+		if a.is_empty() or a.hp<=0.0 or a.seat!=seat or a.cargo>0 or a.mode=="build":continue
+		actors.append(a)
+		origin+=sim.map.world_position(a.pos,1.0)
+	if actors.is_empty():return false
+	if actors.size()==1:return _ground_fallback(cell,actors[0].id,{})
+	var anchor:Vector2=sim.map.world_position(cell,1.0)
+	var heading:Vector2=anchor-origin/actors.size()
+	if heading.length_squared()<0.01:heading=Vector2.RIGHT
+	heading=heading.normalized()
+	var across:=Vector2(-heading.y,heading.x)
+	var near:Array=sim.map.area(cell,3).filter(func(p):return sim._free(p))
+	near.sort_custom(func(a:Vector2i,b:Vector2i):
+		var pa:Vector2=sim.map.world_position(a,1.0)
+		var pb:Vector2=sim.map.world_position(b,1.0)
+		var aa:=roundi(100.0*pa.distance_squared_to(anchor))
+		var bb:=roundi(100.0*pb.distance_squared_to(anchor))
+		return aa<bb or (aa==bb and (a.y<b.y or (a.y==b.y and a.x<b.x))))
+	var slots:Array=near.slice(0,actors.size())
+	slots.sort_custom(func(a:Vector2i,b:Vector2i):
+		var pa:Vector2=sim.map.world_position(a,1.0)-anchor
+		var pb:Vector2=sim.map.world_position(b,1.0)-anchor
+		var fa:=roundi(100.0*pa.dot(heading))
+		var fb:=roundi(100.0*pb.dot(heading))
+		var la:=roundi(100.0*pa.dot(across))
+		var lb:=roundi(100.0*pb.dot(across))
+		return fa>fb or (fa==fb and (la<lb or (la==lb and (a.y<b.y or (a.y==b.y and a.x<b.x))))))
+	actors.sort_custom(func(a:Dictionary,b:Dictionary):
+		var ra:=formation_rank(a.kind)
+		var rb:=formation_rank(b.kind)
+		var la:=roundi(100.0*sim.map.world_position(a.pos,1.0).dot(across))
+		var lb:=roundi(100.0*sim.map.world_position(b.pos,1.0).dot(across))
+		return ra<rb or (ra==rb and (la<lb or (la==lb and a.id<b.id))))
+	var used:Dictionary={}
+	var failed:Array=[]
+	var ordered:Array=[]
+	for i in actors.size():
+		var id:int=actors[i].id
+		if i<slots.size() and sim.order_move(seat,id,slots[i]):
+			used[slots[i]]=true
+			ordered.append(id)
+		else:failed.append(id)
+	for id in failed:
+		if _ground_fallback(cell,id,used,near):ordered.append(id)
+	sim.pace_mixed_march(seat,ids,ordered)
+	return not ordered.is_empty()
+
+func _ground_fallback(cell:Vector2i,id:int,used:Dictionary,near:Array=[])->bool:
+	var choices:Array=near if not near.is_empty() else sim.map.area(cell,3)
+	if near.is_empty():
+		choices.sort_custom(func(a:Vector2i,b:Vector2i):
 			var aa:=a.distance_squared_to(cell)
 			var bb:=b.distance_squared_to(cell)
 			return aa<bb or (aa==bb and (a.y<b.y or (a.y==b.y and a.x<b.x))))
-	var used={}
-	for id in picked_units():
-		for pos in candidates:
-			if used.has(pos) or not sim._free(pos):continue
-			if sim.order_move(seat,id,pos):
-				used[pos]=true
-				ordered+=1
-				break
-	return ordered>0
+	for pos in choices:
+		if used.has(pos) or not sim._free(pos):continue
+		if sim.order_move(seat,id,pos):
+			used[pos]=true
+			return true
+	return false
 
 func try_resume_at(cell:Vector2i)->bool:
 	if selected<0:return false

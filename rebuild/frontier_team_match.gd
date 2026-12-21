@@ -190,8 +190,42 @@ func _search(start:Vector2i,candidates:Array)->Dictionary:
 			q.append(land)
 	return {}
 
-func _keep_path(a:Dictionary,found:Dictionary)->bool:
+# A shared move-only pace never carries into rally, attack or a later order.
+func _detach_march(a:Dictionary):
+	# A new order detaches this actor only. Its success or failure may rely
+	# on fogged ground, so it must not signal through another actor's speed.
+	a.erase("march")
+	a.erase("march_speed")
+
+func pace_mixed_march(seat:int,selected:Array,accepted:Array):
+	# Use visibly chosen unit classes, not hidden route length or successful
+	# path count, to choose the speed. Path contents never set another unit's pace.
+	var kinds:Dictionary={}
+	var slowest:=INF
+	for id in selected:
+		var a:Dictionary=_actor(seat,id)
+		if a.is_empty() or a.kind=="worker":continue
+		kinds[a.kind]=true
+		slowest=minf(slowest,float(UNIT[a.kind].speed))
+	if not kinds.has("horse") or kinds.size()<2:return
+	var march:Dictionary={"valid":true}
+	for id in accepted:
+		var a:Dictionary=_actor(seat,id)
+		if a.is_empty() or a.kind=="worker" or a.mode!="move":continue
+		a.march=march
+		a.march_speed=slowest
+
+func _check_marches(ids:Array):
+	for id in ids:
+		var a:Dictionary=people[id]
+		var march:Dictionary=a.get("march",{})
+		if march.is_empty() or not march.valid:continue
+		if a.hp<=0.0 or not _live(a.seat) or (a.mode!="move" and a.pos!=a.goal):
+			march.valid=false
+
+func _keep_path(a:Dictionary,found:Dictionary,new_command:bool=true)->bool:
 	if found.is_empty():return false
+	if new_command:_detach_march(a)
 	a.goal=found.goal
 	a.path=found.cells
 	a.cursor=0
@@ -199,6 +233,7 @@ func _keep_path(a:Dictionary,found:Dictionary)->bool:
 	return true
 
 func _clear_path(a:Dictionary):
+	_detach_march(a)
 	a.goal=a.pos
 	a.path=[]
 	a.cursor=0
@@ -207,7 +242,7 @@ func _clear_path(a:Dictionary):
 func _walk(a:Dictionary,speed:float)->bool:
 	if a.pos==a.goal:return true
 	if a.cursor>=a.path.size() or not _free(a.path[a.cursor]):
-		if not _keep_path(a,_search(a.pos,[a.goal])):return false
+		if not _keep_path(a,_search(a.pos,[a.goal]),false):return false
 	a.pace+=speed*DT
 	while a.pace>=1.0-0.00001 and a.cursor<a.path.size():
 		var p:Vector2i=a.path[a.cursor]
@@ -678,13 +713,22 @@ func advance_ticks(count:int=1):
 		ticks+=1
 		time=float(ticks)*DT
 		var ids=people.keys()
+		_check_marches(ids)
 		for id in ids:
 			var a:Dictionary=people[id]
 			if a.hp<=0.0 or not _live(a.seat):continue
 			a.cool=maxf(0.0,a.cool-DT)
 			match a.mode:
 				"move":
-					if _walk(a,WORKER_SPEED if a.kind=="worker" else UNIT[a.kind].speed):a.mode="idle"
+					var speed:float=WORKER_SPEED if a.kind=="worker" else UNIT[a.kind].speed
+					var march:Dictionary=a.get("march",{})
+					if not march.is_empty():
+						if march.valid:speed=a.march_speed
+						else:_detach_march(a)
+					if _walk(a,speed):
+						a.mode="idle"
+						a.erase("march")
+						a.erase("march_speed")
 				"gather":_work_gather(a)
 				"build":_work_build(a)
 				"attack":_attack_tick(a)
