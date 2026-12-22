@@ -340,8 +340,9 @@ func build_open(seat:int,worker:int,kind:String,center:Vector2i)->bool:
 	# placement API used by existing bots and older clients stays unchanged.
 	var a=_actor(seat,worker,true)
 	if a.is_empty() or a.mode=="build" or not BUILD.has(kind) or not _visible(seat,center):return false
+	var footprint:=site_footprint(kind,center)
 	# A partly fogged foundation cannot probe hidden unit or building occupancy.
-	for cell in site_footprint(kind,center):
+	for cell in footprint:
 		if not _visible(seat,cell):return false
 	for i in outposts.size():
 		var flag:Dictionary=outposts[i]
@@ -352,8 +353,19 @@ func build_open(seat:int,worker:int,kind:String,center:Vector2i)->bool:
 		if i==0 or not _visible(seat,flag.pos) or flag.owner!=seat or _flag_contested(i):return false
 		if site_footprint(kind,center).any(func(c):return map.distance(c-flag.pos)<=1):return false
 	for player in players:
-		if map.distance(center-player.entry)<=map.yard_radius+1:return false
+		if map.distance(center-player.entry)>map.yard_radius+1:continue
+		# Only your own home shoulders are freed. Keep a full three-tile
+		# muster/traffic strip through the middle of the old exclusion.
+		if player.seat!=seat or not _clears_home_drive(player,footprint):return false
 	return _build_site(a,kind,center,-1)
+
+func _clears_home_drive(player:Dictionary,footprint:Array[Vector2i])->bool:
+	var along:=map.rotate(Vector2i.RIGHT,int(player.seat))
+	var across:=map.rotate(Vector2i.DOWN,int(player.seat))
+	for x in range(-map.yard_radius-2,2):
+		for y in range(-1,2):
+			if player.entry+x*along+y*across in footprint:return false
+	return true
 
 func _flag_contested(id:int)->bool:
 	var flag:Dictionary=outposts[id]
