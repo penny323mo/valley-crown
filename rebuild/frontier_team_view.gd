@@ -67,6 +67,7 @@ var expansion_key:Array=[]
 var expansion_show:=false
 var status_label:Label
 var hint_label:Label
+var selection_summary:Label
 var end_card:Panel
 var end_title:Label
 var end_detail:Label
@@ -378,6 +379,22 @@ func make_ui():
 	var deck=HBoxContainer.new()
 	deck.add_theme_constant_override("separation",7)
 	lower.add_child(deck)
+	var context:=VBoxContainer.new()
+	context.name="SelectionContext"
+	context.custom_minimum_size.x=160.0
+	context.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	context.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+	context.add_theme_constant_override("separation",2)
+	deck.add_child(context)
+	selection_summary=Label.new()
+	selection_summary.name="SelectionSummary"
+	locale.label(selection_summary)
+	selection_summary.add_theme_font_size_override("font_size",22)
+	selection_summary.add_theme_color_override("font_color",Color("#ffe1a1"))
+	selection_summary.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	selection_summary.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	selection_summary.hide()
+	context.add_child(selection_summary)
 	hint_label=Label.new()
 	locale.label(hint_label)
 	hint_label.add_theme_font_size_override("font_size",18)
@@ -385,7 +402,7 @@ func make_ui():
 	hint_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	hint_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	hint_label.add_theme_color_override("font_color",Color("#d7ccb2"))
-	deck.add_child(hint_label)
+	context.add_child(hint_label)
 	for row in [["兵營","barracks","barracks"],["馬廄","stable","stable"]]:
 		var building:=order_button(row[0],row[1],"res://ui/%s.svg" % row[2])
 		ordinary_build_buttons.append(building)
@@ -952,7 +969,7 @@ func build_map_marks()->Array:
 		items.append({"kind":"stock","id":pile.id,"where":map_point(pile.pos),"tint":resource_colors[pile.kind]})
 	for keep in sim.players:
 		if seen_keeps.get(keep.seat,false):
-			items.append({"kind":"keep","id":keep.seat,"where":map_point(keep.keep),"tint":TEAMS[keep.team]})
+			items.append({"kind":"keep","id":keep.seat,"where":map_point(keep.keep),"tint":TEAMS[keep.team],"home":keep.seat==seat})
 	for id in seen_flags:
 		var owner:int=seen_flags[id]
 		items.append({"kind":"flag","id":id,"where":map_point(sim.outposts[id].pos),
@@ -1083,8 +1100,35 @@ func refresh(delta:float):
 	var end="" if sim.winner<0 else "  ｜  %s勝出" % ("石衛" if sim.winner==0 else "灰原")
 	status_label.text="%d人  糧%d  木%d  鐵%d   旗 %d:%d%s" % [sim.players.size(),bank[0],bank[1],bank[2],scores[0],scores[1],end]
 	hint_label.text=status if selected_facility<0 else "%s 隊列 %d/4" % [status,sim.sites[selected_facility].queue.size()]
+	var summary:=own_selection_summary()
+	if selection_summary.text!=summary:selection_summary.text=summary
+	selection_summary.visible=not summary.is_empty()
 	update_map_marks()
 	refresh_result()
+
+func own_selection_summary()->String:
+	if staff_overview or sim.winner>=0 or selected_facility>=0:return ""
+	var counts:Dictionary={}
+	var count:=0
+	var active_cohorts:Array[Dictionary]=[]
+	var marching:=false
+	for id in picked_units():
+		var actor:Dictionary=sim._actor(seat,id)
+		if actor.is_empty() or not units.has(id) or not units[id].visible:continue
+		var kind:String=actor.kind
+		counts[kind]=int(counts.get(kind,0))+1
+		var march:Dictionary=actor.get("march",{})
+		if actor.mode=="move" and not march.is_empty() and march.valid:
+			for earlier in active_cohorts:
+				if is_same(earlier,march):marching=true;break
+			active_cohorts.append(march)
+		count+=1
+	if count<1:return ""
+	var tags:=PackedStringArray()
+	for kind in ["worker","spear","bow","horse"]:
+		if counts.has(kind):
+			tags.append({"worker":"村","spear":"槍","bow":"弓","horse":"騎"}[kind]+str(counts[kind]))
+	return ("行軍 " if marching else "已選 ")+" ".join(tags)
 
 func refresh_expansion_hint():
 	if pending!=ExpansionHint.KIND or staff_overview or sim.winner>=0:

@@ -56,6 +56,18 @@ func _draw():
 		else:draw_circle(p,1.7,mark.tint,true,-1.0,true)
 	var frame:=Rect2(screen_at(focus-visible_box*0.5),visible_box/bounds.size*r.size).intersection(r)
 	if frame.has_area():draw_rect(frame,Color("#e6d7a8"),false,1.0)
+	# Only distinguish the existing authorized home marker; never add new info.
+	for mark in marks:
+		if mark.kind!="keep" or not mark.get("home",false):continue
+		var p:=screen_at(mark.where)
+		if not r.grow(-7.0).has_point(p):continue
+		for x in [-1,1]:
+			for y in [-1,1]:
+				var corner:=p+Vector2(x,y)*5.5
+				var bracket:=PackedVector2Array([corner-Vector2(3.5*x,0),corner,corner-Vector2(0,3.5*y)])
+				draw_polyline(bracket,Color("#171b19"),3.0,true)
+				draw_polyline(bracket,Color("#fff0be"),1.5,true)
+
 
 func back()->StyleBoxFlat:
 	var skin:=StyleBoxFlat.new()
