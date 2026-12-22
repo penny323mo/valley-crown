@@ -35,6 +35,8 @@ var rally_marker:MeshInstance3D
 var rally_arm:Button
 var rally_clear:Button
 var ordinary_build_buttons:Array[Button]=[]
+var command_prices:Dictionary={}
+var price_symbols:Dictionary={}
 var rally_mode:=false
 var seat=0
 var pending=""
@@ -114,6 +116,7 @@ func open_map(count:int)->bool:
 	touch.reset()
 	selected_group.clear()
 	yard_nodes.clear()
+	command_prices.clear()
 	expansion_key.clear()
 	expansion_show=false
 	pending=""
@@ -321,8 +324,82 @@ func order_button(title:String,action:String,icon_path:String="")->Button:
 		button.icon=load(icon_path)
 		button.add_theme_constant_override("icon_max_width",24)
 		button.expand_icon=true
+	if MatchModel.BUILD.has(action) or MatchModel.UNIT.has(action):
+		bind_command_price(button,action)
 	button.pressed.connect(command.bind(action))
 	return button
+
+# Label-only second row inside the existing command hit boxes. Cost is
+# derived from the same command tables as payment, never used to gate input.
+func bind_command_price(button:Button,action:String):
+	var cost:Array=MatchModel.BUILD[action].cost if MatchModel.BUILD.has(action) else MatchModel.UNIT[action].cost
+	for state in ["normal","hover","pressed"]:
+		var skin:StyleBoxFlat=button.get_theme_stylebox(state).duplicate()
+		skin.content_margin_bottom=22.0
+		button.add_theme_stylebox_override(state,skin)
+	var row:=HBoxContainer.new()
+	row.name="CommandPrice"
+	row.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	row.alignment=BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation",2)
+	button.add_child(row)
+	row.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	row.offset_left=2.0
+	row.offset_right=-2.0
+	row.offset_top=-23.0
+	row.offset_bottom=-3.0
+	var items:Array[Dictionary]=[]
+	for k in cost.size():
+		if cost[k]<=0:continue
+		var group:=HBoxContainer.new()
+		group.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		group.add_theme_constant_override("separation",0)
+		row.add_child(group)
+		var symbol:=TextureRect.new()
+		symbol.custom_minimum_size=Vector2(11.0,13.0)
+		symbol.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		symbol.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		symbol.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		symbol.texture=command_resource_symbol(k)
+		group.add_child(symbol)
+		var count:=Label.new()
+		locale.label(count)
+		count.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		count.text=str(cost[k])
+		count.add_theme_font_size_override("font_size",15)
+		group.add_child(count)
+		var deficit:=ColorRect.new()
+		deficit.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		deficit.color=Color.WHITE
+		count.add_child(deficit)
+		deficit.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		deficit.offset_top=-2.5
+		deficit.offset_bottom=-1.0
+		deficit.hide()
+		items.append({"index":k,"cost":int(cost[k]),"node":group,"mark":deficit,"label":count})
+	command_prices[action]={"row":row,"items":items}
+	button.tooltip_text="  ".join(Array(items).map(func(item):return "%s %d" % [["糧食","木材","鐵礦"][item.index],item.cost]))
+
+func command_resource_symbol(kind:int)->ImageTexture:
+	if price_symbols.has(kind):return price_symbols[kind]
+	var paths:=["M6 11V5M6 7C2 7 1 3 1 2C4 2 6 4 6 7M6 8C6 5 8 3 11 3C11 6 9 8 6 8",
+		"M2 8L8 2L11 5L5 11Z M2 8L5 11M3 8L4 9",
+		"M1 7L4 3H9L11 7L9 10H3Z M4 3L5 7H11"]
+	var im:=Image.new()
+	if im.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path d="%s" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/></svg>'%paths[kind])!=OK:return null
+	var tex:=ImageTexture.create_from_image(im)
+	price_symbols[kind]=tex
+	return tex
+
+func refresh_command_prices(bank:Array):
+	for action in command_prices:
+		var entry:Dictionary=command_prices[action]
+		entry.row.visible=pending!=action
+		for item in entry.items:
+			var shortage:bool=bank[item.index]<item.cost
+			var tone:=Color("#eda88d") if shortage else Color("#d4bf91")
+			if item.mark.visible!=shortage:item.mark.visible=shortage
+			if item.node.modulate!=tone:item.node.modulate=tone
 
 func rally_icon(clear:bool)->ImageTexture:
 	var image:=Image.new()
@@ -1097,6 +1174,7 @@ func refresh(delta:float):
 		yard_nodes[i].visible=not pending.is_empty() and i not in sim.players[seat].pledges
 	refresh_expansion_hint()
 	var bank=sim.bank(seat)
+	refresh_command_prices(bank)
 	var scores=sim.team_flags() if sim.winner>=0 else presented_scores()
 	var end="" if sim.winner<0 else "  ｜  %s勝出" % ("石衛" if sim.winner==0 else "灰原")
 	status_label.text="%d人  糧%d  木%d  鐵%d   旗 %d:%d%s" % [sim.players.size(),bank[0],bank[1],bank[2],scores[0],scores[1],end]
