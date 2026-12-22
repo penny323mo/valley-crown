@@ -43,6 +43,7 @@ var reason=""
 var team_report={}
 var home_survey:Array[Dictionary]=[]
 var home_sight_indices:Array[PackedInt32Array]=[]
+var home_food_handoff_seat:=-1
 
 func setup(count:int)->bool:
 	if count not in [4,6]:return false
@@ -53,6 +54,7 @@ func setup(count:int)->bool:
 	for kind in BUILD:role_masks[kind]=Footprint.cells(map,kind,true)
 	home_survey.clear()
 	home_sight_indices.clear()
+	home_food_handoff_seat=-1
 	players.clear()
 	people.clear()
 	stock.clear()
@@ -288,6 +290,22 @@ func gather(seat:int,id:int,node:int)->bool:
 	a.work=0.0
 	return true
 
+func enable_home_food_handoff(seat:int):
+	# The local controller explicitly declares its human seat after setup.
+	# Bot workers retain the existing independent economy scheduler.
+	home_food_handoff_seat=seat if seat>=0 and seat<players.size() else -1
+
+func _continue_home_food(a:Dictionary,target:Dictionary)->bool:
+	# Only food uses this bounded first handoff. Wood and iron can gate
+	# settlement or routes; keep existing job selection for those resources.
+	if a.seat!=home_food_handoff_seat or target.kind!=0 or target.source>=0 or target.owner!=a.seat or target.left>0:return false
+	for id in players[a.seat].stocks:
+		var next:Dictionary=stock[id]
+		if next.id==target.id or next.kind!=target.kind or next.owner!=a.seat or next.source>=0 or next.left<=0:continue
+		if not _visible(a.seat,next.pos):continue
+		if gather(a.seat,a.id,next.id):return true
+	return false
+
 func _work_gather(a:Dictionary):
 	if a.phase=="deliver":
 		var destination=_deposit_target(a)
@@ -297,11 +315,11 @@ func _work_gather(a:Dictionary):
 			a.phase="seek"
 			a.work=0.0
 			var node:Dictionary=stock[a.job]
-			if not gather(a.seat,a.id,node.id):a.mode="idle"
+			if not gather(a.seat,a.id,node.id) and not _continue_home_food(a,node):a.mode="idle"
 		return
 	var target:Dictionary=stock[a.job]
 	if target.owner!=a.seat or target.left<=0:
-		a.mode="idle"
+		if not _continue_home_food(a,target):a.mode="idle"
 		return
 	# A legal new foundation may occupy the old approach tile without
 	# closing the stock. Seek the same owned stock from another open tile.

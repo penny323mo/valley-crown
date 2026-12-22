@@ -122,6 +122,7 @@ func open_map(count:int)->bool:
 	selected=-1
 	selected_facility=-1
 	seat=0
+	sim.enable_home_food_handoff(seat)
 	bots=TeamAI.new(sim,seat,1) if enable_bots else null
 	clock_remainder=0.0
 	end_announced=false
