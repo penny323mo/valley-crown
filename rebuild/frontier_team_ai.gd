@@ -4,6 +4,7 @@ extends RefCounted
 const MatchState = preload("res://frontier_team_match.gd")
 const DECISION_TICKS := 13
 const SCOUT_MEMORY_TICKS := 100
+const CAVALRY_COMMISSION_TICKS := 450
 
 var match_state
 var human_seat: int
@@ -18,7 +19,7 @@ func _init(state, human: int = 0, seed_value: int = 1):
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
 	for p in state.players:
-		plans.append({"target": -1, "blocked": {}, "tie": rng.randi_range(0, 499)})
+		plans.append({"target": -1, "blocked": {}, "tie": rng.randi_range(0, 499), "cavalry_commission_until": -1})
 
 func update() -> void:
 	if match_state.winner >= 0 or match_state.ticks < next_tick:
@@ -178,30 +179,70 @@ func _try_recruit(seat: int, player: Dictionary, facility: int, kind: String) ->
 	_record(seat,"train",facility)
 	return true
 
+# Midgame counter investment: three visible enemy archers are needed to justify
+# a stable; one visible scout or enemies behind fog never trigger the build.
+# Bank must cover the stable, first cavalry and one ordinary flag claim.
+func _cavalry_response(seat:int,player:Dictionary,stable:int,their:Dictionary,ours:Dictionary)->bool:
+	var plan:Dictionary=plans[seat]
+	var bows:int=their.bow
+	if stable<0 and bows>=3 and bows>their.spear and ours.horse*2<bows:
+		var price:Array=MatchState.UNIT.horse.cost
+		var roof:Array=MatchState.BUILD.stable.cost
+		for i in 3:
+			if player.bank[i]<price[i]+roof[i]+MatchState.CLAIM_PRICE[i]:return false
+		stable=_try_facility(seat,player,"stable")
+		if stable>=0:
+			plan.cavalry_commission_until=match_state.ticks+CAVALRY_COMMISSION_TICKS
+			return true # This decision has already paid for a building.
+	elif stable>=0:
+		var site:Dictionary=match_state.sites[stable]
+		if not site.done:
+			var builder:Dictionary=match_state.people.get(site.builder,{})
+			if builder.is_empty() or builder.hp<=0.0 or builder.mode!="build" or builder.job!=stable:
+				plan.cavalry_commission_until=-1
+			return false
+		if (plan.cavalry_commission_until>match_state.ticks or (bows>=3 and bows>their.spear and ours.horse*2<bows)) and _try_recruit(seat,player,stable,"horse"):
+			plan.cavalry_commission_until=-1
+			return true # One paid queue per decision, as before.
+	return false
+
+func _try_infantry(seat:int,player:Dictionary,site:int,kind:String,reserve_horse:bool)->bool:
+	# The finite commission is not a second price: spend only the infantry
+	# cost, and allow it even during construction if the first horse stays funded.
+	if reserve_horse:
+		var horse:Array=MatchState.UNIT.horse.cost
+		var infantry:Array=MatchState.UNIT[kind].cost
+		for i in 3:
+			if player.bank[i]<horse[i]+infantry[i]+MatchState.CLAIM_PRICE[i]:return false
+	return _try_recruit(seat,player,site,kind)
+
 func _economy(seat: int, player: Dictionary) -> void:
 	var barracks := -1
+	var stable := -1
 	for i in match_state.sites.size():
 		var site: Dictionary = match_state.sites[i]
-		if site.owner == seat and site.kind == "barracks":
-			barracks = i
-			break
+		if site.owner != seat:continue
+		if barracks < 0 and site.kind == "barracks":barracks=i
+		if stable < 0 and site.kind == "stable":stable=i
 	if barracks < 0 and player.bank[1] >= 70:
 		barracks = _try_facility(seat,player,"barracks")
 	if barracks >= 0 and match_state.sites[barracks].done and match_state.sites[barracks].queue.is_empty():
 		var default_kind := "spear" if player.troop_ids.size() % 2 == 0 else "bow"
 		var preference := default_kind
 		var their := _visible_force(seat)
-		# Preserve the established blind opening and tighten the response
-		# only for observed opposing units. No new expenditure path.
+		# Preserve the established blind opening. Visible opposing forces
+		# can justify a normal paid counter or a later stable investment.
 		var ours := _current_force(seat,player)
+		var spent:=_cavalry_response(seat,player,stable,their,ours)
+		var waiting:bool=plans[seat].cavalry_commission_until>match_state.ticks
 		var need_spears: int = their.horse * 2 - ours.spear
 		var need_archers: int = their.spear * 2 - ours.bow
 		if their.horse > 0 and need_spears > maxi(need_archers,0):
 			preference = "spear"
 		elif their.spear > 0 and need_archers > maxi(need_spears,0):
 			preference = "bow"
-		if not _try_recruit(seat,player,barracks,preference) and preference != default_kind:
-			_try_recruit(seat,player,barracks,default_kind)
+		if not spent and not _try_infantry(seat, player, barracks, preference, waiting) and preference != default_kind:
+			_try_infantry(seat, player, barracks, default_kind, waiting)
 	for id in player.worker_ids:
 		var worker: Dictionary = match_state.people[id]
 		if worker.hp <= 0.0 or worker.mode != "idle" or worker.cargo > 0:
