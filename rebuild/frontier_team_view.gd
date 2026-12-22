@@ -156,7 +156,7 @@ func open_map(count:int)->bool:
 		base.position=where(player.keep)
 		base.scale=Vector3.ONE*1.18
 		base.rotation.y=atan2(float(player.entry.x-player.keep.x),float(player.entry.y-player.keep.y))
-		Stronghold.new().attach(base,TEAMS[player.team])
+		Stronghold.new().attach_team_gatecourt(base,TEAMS[player.team])
 		var label=Label3D.new()
 		label.text="%s %d" % ["石衛" if player.team==0 else "灰原",player.seat+1]
 		label.billboard=BaseMaterial3D.BILLBOARD_ENABLED

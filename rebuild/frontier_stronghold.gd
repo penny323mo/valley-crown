@@ -211,3 +211,110 @@ func attach(holder:Node3D,banner:Color):
 	block(Vector3(-0.025,0.414,-1.001),Vector3(1.875,0.059,0.244),STONE[3])
 	finish(holder,"RearBoundaryWall")
 
+
+# Original Team seat architecture: compact gate courts with opposite ridge and
+# watch silhouettes. Local mesh envelope is held to the old fieldstone compound.
+func court_roof(lo:float,hi:float,near:float,far:float,eave:float,top:float,hip:float,roof:Color):
+	var l:=Vector3(lo,eave,near)
+	var r:=Vector3(hi,eave,near)
+	var nl:=Vector3(lo,eave,far)
+	var nr:=Vector3(hi,eave,far)
+	var peak_l:=Vector3(lo+hip,top,(near+far)*0.5)
+	var peak_r:=Vector3(hi-hip,top,(near+far)*0.5)
+	if hip>0:
+		triangle(l,nl,peak_l,roof.darkened(.10),SLATE_FACE)
+		triangle(nr,r,peak_r,roof.lightened(.07),SLATE_FACE)
+	else:
+		triangle(l,nl,peak_l,STONE[3])
+		triangle(nr,r,peak_r,STONE[3])
+	for row in 4:
+		var a:=float(row)/4.0
+		var b:=float(row+1)/4.0
+		var tint:=roof.lightened(float(row)*.018)
+		quad(l.lerp(peak_l,a),r.lerp(peak_r,a),r.lerp(peak_r,b),l.lerp(peak_l,b),tint,SLATE_FACE)
+		quad(nr.lerp(peak_r,a),nl.lerp(peak_l,a),nl.lerp(peak_l,b),nr.lerp(peak_r,b),tint.darkened(.19),SLATE_FACE)
+	var length:=hi-lo
+	block(Vector3((lo+hi)*.5,eave-.017,near-.014),Vector3(length,.049,.044),OAK,WOOD)
+	block(Vector3((lo+hi)*.5,eave-.017,far+.016),Vector3(length,.049,.040),OAK,WOOD)
+	block((peak_l+peak_r)*.5,Vector3(maxf(.08,peak_r.x-peak_l.x),.046,.056),roof.lightened(.16),SLATE_FACE)
+
+func seat_court_arch(x:float,z:float,stone:Color):
+	# Visible shadow opening, large enough to resolve on landscape without a
+	# bright door icon. Only the two shoulders are solid below the arch.
+	var width:=.252
+	var spring:=Vector3(x,.57,z)
+	var front:=Vector3(0,0,.083)
+	for i in 8:
+		var a:=PI*float(i)/8.0
+		var b:=PI*float(i+1)/8.0
+		var ai:=spring+Vector3(cos(a),sin(a),0)*width
+		var bi:=spring+Vector3(cos(b),sin(b),0)*width
+		var ao:=spring+Vector3(cos(a),sin(a),0)*.370
+		var bo:=spring+Vector3(cos(b),sin(b),0)*.370
+		quad(ai+front,bi+front,bo+front,ao+front,stone.lightened(.055 if i==3 else .0))
+		quad(bi+front,ai+front,ai-front,bi-front,stone.darkened(.32))
+	for side in [-1.0,1.0]:
+		block(Vector3(x+float(side)*.303,.295,z),Vector3(.125,.60,.190),stone)
+	block(Vector3(x,.35,z-.094),Vector3(.479,.70,.035),Color("#382d24"),WOOD)
+
+func court_standard(x:float,y:float,z:float,banner:Color):
+	block(Vector3(x,y+.12,z),Vector3(.022,.295,.022),OAK,WOOD)
+	var p:=Vector3(x+.015,y+.24,z)
+	var q:=p+Vector3(.334,-.040,.037)
+	var r:=p+Vector3(.26,-.152,.030)
+	var s:=p+Vector3(0,-.184,0)
+	quad(p,q,r,s,banner.lightened(.18),FABRIC)
+
+func attach_team_gatecourt(holder:Node3D,banner:Color):
+	var riders:=banner.r>banner.b
+	var stone:=Color("#a5957b") if riders else Color("#90928b")
+	var shade:=Color("#736b59") if riders else Color("#626763")
+	var roof:=Color("#9d5c47") if riders else Color("#516978")
+	start()
+	# Slight plinth and joined masonry walls, no outlying objects.
+	block(Vector3(-.15,.076,-.38),Vector3(2.30,.151,1.47),shade)
+	block(Vector3(.246,.55,-.568),Vector3(1.418,.968,.976),stone)
+	court_roof(-.510,.998,.045,-1.085,1.066,1.783,.278 if riders else 0.0,roof)
+	for side in [-1.0,1.0]:
+		var x:=.245+float(side)*.455
+		block(Vector3(x,.55,-.052),Vector3(.124,.235,.034),shade.darkened(.22))
+		block(Vector3(x,.421,-.028),Vector3(.219,.043,.081),shade)
+	# Compact projecting gate, kept inside existing local z envelope.
+	block(Vector3(.229,.79,.164),Vector3(.849,.153,.291),stone)
+	seat_court_arch(.23,.241,stone.lightened(.08))
+	block(Vector3(.23,.937,.172),Vector3(.875,.055,.345),roof.darkened(.23),SLATE_FACE)
+	for x in [-.06,.23,.52]:
+		block(Vector3(x,1.014,.224),Vector3(.158,.105,.132),stone)
+	# Two genuinely different side silhouettes: octagonal fired roof over
+	# limestone for Ash, squared parapet and slot windows for Stone.
+	var center:=Vector3(-.829,0,-.502)
+	if riders:
+		for i in 8:
+			var a:=TAU*(float(i)+.12)/8.
+			var b:=TAU*(float(i)+1.12)/8.
+			var u:=Vector3(cos(a),0,sin(a))
+			var v:=Vector3(cos(b),0,sin(b))
+			var wall_tint:=stone.darkened(.065*float(i%3))
+			quad(center+u*.463,center+v*.463,center+v*.438+Vector3.UP*1.55,center+u*.438+Vector3.UP*1.55,wall_tint)
+			quad(center+u*.438+Vector3.UP*1.53,center+v*.438+Vector3.UP*1.53,center+v*.504+Vector3.UP*1.61,center+u*.504+Vector3.UP*1.61,shade)
+			var tint:=roof.darkened(.10*float(i%3))
+			quad(center+u*.505+Vector3.UP*1.60,center+v*.505+Vector3.UP*1.60,center+v*.281+Vector3.UP*1.995,center+u*.281+Vector3.UP*1.995,tint,SLATE_FACE)
+			triangle(center+u*.281+Vector3.UP*1.995,center+v*.281+Vector3.UP*1.995,center+Vector3.UP*2.209,tint.lightened(.09),SLATE_FACE)
+		court_standard(center.x,2.154,center.z,banner)
+	else:
+		block(center+Vector3.UP*.951,Vector3(.852,1.753,.879),stone)
+		block(center+Vector3.UP*1.813,Vector3(1.01,.144,1.03),shade)
+		block(center+Vector3.UP*1.901,Vector3(.926,.052,.955),roof,SLATE_FACE)
+		var top:=center+Vector3.UP*1.995
+		for side in [-1.0,1.0]:
+			for offset in [-.353,0.0,.353]:
+				block(top+Vector3(float(offset),0,float(side)*.411),Vector3(.198,.175,.141),stone.lightened(.09))
+			block(top+Vector3(float(side)*.410,0,0),Vector3(.143,.175,.203),stone.lightened(.09))
+		for side in [-1.0,1.0]:
+			block(center+Vector3(float(side)*.432,1.323,0),Vector3(.020,.292,.108),shade.darkened(.54))
+			block(center+Vector3(0,1.323,float(side)*.447),Vector3(.115,.300,.018),shade.darkened(.54))
+		court_standard(center.x,2.134,center.z,banner)
+	# Broad team fabric at the left shoulder remains legible at 16–22 pixels.
+	block(Vector3(-.222,.696,.263),Vector3(.208,.326,.020),banner,FABRIC)
+	block(Vector3(-.222,.858,.265),Vector3(.251,.030,.034),OAK,WOOD)
+	finish(holder,"TeamCourt")
