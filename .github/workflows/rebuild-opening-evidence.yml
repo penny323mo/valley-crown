@@ -121,6 +121,9 @@ jobs:
           timeout 90s "$engine" --headless --path rebuild --script tests/frontier_team_construction_recovery_contract.gd | tee "$out/team-construction-recovery.log"
           timeout 90s "$engine" --headless --path rebuild --script tests/ai_paid_recovery.gd | tee "$out/team-ai-paid-recovery.log"
           timeout 90s "$engine" --headless --path rebuild --script tests/frontier_team_home_shoulder_contract.gd | tee "$out/team-home-shoulder.log"
+          timeout 90s "$engine" --headless --path rebuild --script tests/frontier_team_footprint_fog_contract.gd 2>&1 | tee "$out/team-footprint-fog.log"
+          grep -qx 'FOOTPRINT_FOG_CONTRACT_PASS' "$out/team-footprint-fog.log"
+          if grep -Eq 'SCRIPT ERROR|FOOTPRINT_FOG_FAIL' "$out/team-footprint-fog.log"; then exit 1; fi
           timeout 60s "$engine" --headless --path rebuild --script tests/frontier_team_resume_view_contract.gd | tee "$out/team-resume-view-checks.log"
           mkdir -p "$out/team-maps"
           VC_TEAM_MAP_OUT="$out/team-maps" timeout 120s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/capture_frontier_team_maps.gd 2>&1 | tee "$out/team-map-captures.log"
