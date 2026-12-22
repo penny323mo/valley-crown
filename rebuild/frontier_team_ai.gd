@@ -216,6 +216,24 @@ func _try_infantry(seat:int,player:Dictionary,site:int,kind:String,reserve_horse
 			if player.bank[i]<horse[i]+infantry[i]+MatchState.CLAIM_PRICE[i]:return false
 	return _try_recruit(seat,player,site,kind)
 
+# Recover owned, paid work using the same route and payment rules as players.
+# Prefer idle workers, then reassign an empty-handed gatherer if all are busy.
+func _resume_facility(seat:int,player:Dictionary,facility:int)->void:
+	if facility<0:return
+	var site:Dictionary=match_state.sites[facility]
+	if site.done:return
+	var builder:Dictionary=match_state.people.get(site.builder,{})
+	if not builder.is_empty() and builder.hp>0.0 and builder.mode=="build" and builder.job==facility:return
+	if site.kind=="stable":
+		plans[seat].cavalry_commission_until=-1
+	for mode in ["idle","gather"]:
+		for id in player.worker_ids:
+			var worker:Dictionary=match_state.people[id]
+			if worker.hp<=0.0 or worker.mode!=mode or worker.cargo>0:continue
+			if match_state.resume_construction(seat,id,facility):
+				_record(seat,"resume",facility)
+				return
+
 func _economy(seat: int, player: Dictionary) -> void:
 	var barracks := -1
 	var stable := -1
@@ -224,6 +242,8 @@ func _economy(seat: int, player: Dictionary) -> void:
 		if site.owner != seat:continue
 		if barracks < 0 and site.kind == "barracks":barracks=i
 		if stable < 0 and site.kind == "stable":stable=i
+	_resume_facility(seat,player,barracks)
+	_resume_facility(seat,player,stable)
 	if barracks < 0 and player.bank[1] >= 70:
 		barracks = _try_facility(seat,player,"barracks")
 	if barracks >= 0 and match_state.sites[barracks].done and match_state.sites[barracks].queue.is_empty():

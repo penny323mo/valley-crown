@@ -119,6 +119,7 @@ jobs:
           mkdir -p "$out/team-result"
           VC_TEAM_RESULT_OUT="$out/team-result" timeout 165s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/frontier_team_result_contract.gd | tee "$out/team-result-checks.log"
           timeout 90s "$engine" --headless --path rebuild --script tests/frontier_team_construction_recovery_contract.gd | tee "$out/team-construction-recovery.log"
+          timeout 90s "$engine" --headless --path rebuild --script tests/ai_paid_recovery.gd | tee "$out/team-ai-paid-recovery.log"
           timeout 60s "$engine" --headless --path rebuild --script tests/frontier_team_resume_view_contract.gd | tee "$out/team-resume-view-checks.log"
           mkdir -p "$out/team-maps"
           VC_TEAM_MAP_OUT="$out/team-maps" timeout 120s xvfb-run -a -s "-screen 0 844x390x24" "$engine" --fullscreen --path rebuild --resolution 844x390 --audio-driver Dummy --script tests/capture_frontier_team_maps.gd 2>&1 | tee "$out/team-map-captures.log"
