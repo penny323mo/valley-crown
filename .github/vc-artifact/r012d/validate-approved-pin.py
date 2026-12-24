@@ -9,3 +9,10 @@ a=json.loads((D/'approved.json').read_text())
 want={'schema':'vc-r012d-artifact-build-only-v1','source_commit':'be123780394215a93f7909404eabb1e95d5c056b','source_tree':'c8b26d6da8a665b201bfa39729c1774a6dc24217','pins_sha256':'fc6b5f6677461027bf66dad0853506685c94fff8ab117c73176663f5d41b4427','prior_actual_pack_sha256':'45238421e5852ac52e82a11b722ca793ad2e1da549a3a2d0831d3545450697f5','prior_actual_bounded_browser_receipt_sha256':'6368a23468e18e5d4d7ec3c7b8f30f23d261a9bcf6c149bdbb3af1a7d1591aa7','artifact_only':True,'publish':False}
 assert a==want,'wrong or unapproved artifact revision'
 print('Exact R012d artifact build pin; publication explicitly false.')
+
+retry=D/'retry-auth-v1.json'
+if retry.exists():
+ r=json.loads(retry.read_text())
+ expected={'schema':'vc-r012d-compare-auth-retry-v1','source_commit':want['source_commit'],'previous_failed_run':51677796290,'previous_failed_job':159745529731,'failure':'initial public unauthenticated compare HTTP 403 before source fetch','artifact_only':True,'publish':False,'authentication':'ephemeral same-repository built-in token contents:read only'}
+ assert r==expected,'wrong retry pin'
+ print('Exact reviewed source-only compare authentication retry; publication explicitly false.')

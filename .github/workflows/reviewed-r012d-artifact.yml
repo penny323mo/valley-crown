@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/vc-artifact/r012d/approved.json
+      - .github/vc-artifact/r012d/retry-auth-v1.json
 permissions:
   contents: read
 concurrency:
@@ -26,13 +27,20 @@ jobs:
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
-            test "$changes" = '.github/vc-artifact/r012d/approved.json'
+            case "$changes" in
+              .github/vc-artifact/r012d/approved.json) ;;
+              .github/vc-artifact/r012d/retry-auth-v1.json)
+                test -s .github/vc-artifact/r012d/retry-auth-v1.json ;;
+              *) echo "Exactly one approved build or reviewed retry pin must be the only changed file"; exit 1 ;;
+            esac
           fi
           test -s .github/vc-artifact/r012d/approved.json
           python3 -m venv "$RUNNER_TEMP/vc-verifier"
           "$RUNNER_TEMP/vc-verifier/bin/pip" install zstandard==0.25.0
           echo "$RUNNER_TEMP/vc-verifier/bin" >>"$GITHUB_PATH"
       - name: Exact artifact-only build
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           cd .github/vc-artifact/r012d
           sha256sum -c SHA256SUMS

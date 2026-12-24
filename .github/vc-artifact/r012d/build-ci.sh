@@ -15,10 +15,36 @@ function prove_ancestor() {
   local phase="$1"
   local tip="$(git -C "$R/source" ls-remote origin refs/heads/main|cut -f1)"
   [[ "$tip" =~ ^[0-9a-f]{40}$ ]]
-  curl -fsS --proto '=https' --max-time 90 -H 'Accept: application/vnd.github+json' \
+  # Built-in ephemeral same-repository token, contents:read only.
+  # Do not follow redirects or write credential material. Public commit
+  # IDs and sanitized status are the only diagnostic output.
+  test -n "${GH_TOKEN:-}" || { echo "MAIN_COMPARE missing same-repo read token"; return 1; }
+  local response="$R/main-compare-$phase.json" status rc
+  echo "MAIN_COMPARE phase=$phase sampled_main=$tip"
+  set +e
+  status="$(curl -sS --proto '=https' --max-time 90 -H 'Accept: application/vnd.github+json' \
+    -H "Authorization: Bearer $GH_TOKEN" \
     "https://api.github.com/repos/penny323mo/valley-crown/compare/be123780394215a93f7909404eabb1e95d5c056b...$tip" \
-    -o "$R/main-compare-$phase.json"
-  python3 "$D/verify-ancestor.py" "$tip" "$R/main-compare-$phase.json" "$R/main-ancestry-$phase.json"
+    --write-out '%{http_code}' -o "$response")"
+  rc=$?
+  set -e
+  if [[ "$rc" != 0 || "$status" != 200 ]]; then
+    python3 - "$phase" "$tip" "$rc" "$status" "$response" "$R/main-ancestry-$phase-failure.json" <<'PY_STATUS'
+import hashlib,json,pathlib,re,sys
+phase,tip,rc,status,raw,out=sys.argv[1:]
+p=pathlib.Path(raw);data=p.read_bytes() if p.is_file() else b''
+try:message=str(json.loads(data).get('message','')).lower()
+except Exception:message=''
+category=('rate_limit' if 'rate limit' in message else 'forbidden' if status=='403' else 'not_found' if status=='404' else 'transport_or_http_failure')
+record={'phase':phase,'sampled_main':tip,'curl_exit':int(rc),'http_status':status if re.fullmatch(r'[0-9]{3}',status) else 'unknown','category':category,'response_sha256':hashlib.sha256(data).hexdigest(),'response_bytes':len(data)}
+pathlib.Path(out).write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+if p.is_file():p.unlink() # discard only this ephemeral failed response; never print raw body
+print('MAIN_COMPARE_FAILURE',json.dumps(record,sort_keys=True))
+PY_STATUS
+    return 1
+  fi
+  echo "MAIN_COMPARE phase=$phase HTTP=$status"
+  python3 "$D/verify-ancestor.py" "$tip" "$response" "$R/main-ancestry-$phase.json"
 }
 python3 "$D/validate-approved-pin.py"
 prove_ancestor initial
