@@ -32,6 +32,15 @@ func _ready():
 			return
 		match_view=saved.instantiate()
 		match_view.boot_title=false
+	elif args==PackedStringArray(["--pocket-guarded-save-r018"]):
+		# Same real Openlands product menu, new explicitly identified
+		# guarded economy controller and independent storage.
+		var guarded:=load("res://frontier_v9_pocket_guarded_title.tscn") as PackedScene
+		if guarded==null:
+			push_error("Openlands guarded save route unavailable")
+			return
+		match_view=guarded.instantiate()
+		match_view.boot_title=false
 	else:
 		match_view=Team.instantiate()
 		match_view.boot_title=not "--legacy-classic" in OS.get_cmdline_user_args()
