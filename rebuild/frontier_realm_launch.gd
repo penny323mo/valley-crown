@@ -11,8 +11,19 @@ var blocked:=false
 var locale=Locale.new()
 
 func _ready():
-	match_view=Team.instantiate()
-	match_view.boot_title=not "--legacy-classic" in OS.get_cmdline_user_args()
+	var args:=OS.get_cmdline_user_args()
+	if args==PackedStringArray(["--compact-v9-openlands-pocket-preview-ui"]):
+		# Exact explicit fresh route only; never select old save or silently
+		# fall back to another mode if its independently qualified scene fails.
+		var wide:=load("res://frontier_v9_pocket_architecture_preview.tscn") as PackedScene
+		if wide==null:
+			push_error("Openlands private preview unavailable")
+			return
+		match_view=wide.instantiate()
+		match_view.boot_title=false
+	else:
+		match_view=Team.instantiate()
+		match_view.boot_title=not "--legacy-classic" in OS.get_cmdline_user_args()
 	add_child(match_view)
 	create_rotate_overlay()
 	get_viewport().size_changed.connect(check_orientation)
