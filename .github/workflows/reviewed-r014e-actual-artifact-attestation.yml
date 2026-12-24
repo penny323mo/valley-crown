@@ -1,0 +1,54 @@
+name: Attest exact observed R014e CI pack (artifact only, no new export)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/r014e-attest/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  attest:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require separate exact one-time acceptance pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+            [[ "$changes" == .github/vc-artifact/r014e-attest/approved.json ]] || { echo "Only exact separate attestation pin may trigger"; exit 1; }
+          fi
+          test -s .github/vc-artifact/r014e-attest/approved.json
+          python3 -m venv "$RUNNER_TEMP/vc-verifier"
+          "$RUNNER_TEMP/vc-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-verifier/bin" >>"$GITHUB_PATH"
+      - name: Verify exact retained actual artifacts, immutable source and official template
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd .github/vc-artifact/r014e-attest
+          sha256sum -c SHA256SUMS
+          bash ../r014e/prepare-pins.sh
+          python3 validate-approved-pin.py
+          bash build-attest.sh "$RUNNER_TEMP/vc-r014e-observed-attestation"
+      - name: Exact observed verified candidate artifact only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reviewed-r014e-exact-observed-attested-artifact
+          path: |
+            ${{ runner.temp }}/vc-r014e-observed-attestation/candidate/release.zip
+            ${{ runner.temp }}/vc-r014e-observed-attestation/candidate/candidate-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
