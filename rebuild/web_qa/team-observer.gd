@@ -76,7 +76,18 @@ func snapshot():
 			"cell":[site.pos.x,site.pos.y],"pad_index":view.sim.map.seats[0].yards.find(site.pos),
 			"at":xy(screen*view.camera.unproject_position(view.where(site.pos))),"remaining":site.remaining,"path_left":maxi(0,builder.get("path",[]).size()-int(builder.get("cursor",0))),
 			"builder_mode":builder.get("mode","missing"),"builder_health":builder.get("hp",0.0)})
-	var status_rect:Rect2=screen*view.status_label.get_global_rect()
+	# The shipping HUD deliberately hides the old diagnostic status_label.
+	# Calibrate the existing 9x19 digit-only screenshot assertion against
+	# the visible score_value, not an invisible sibling control. No new
+	# runtime observer or game action; this script remains diagnostic-only.
+	var badge:Label=view.score_value
+	if not is_instance_valid(badge) or not badge.is_visible_in_tree() or not badge.text.begins_with(str(view.sim.players.size())+"人"):
+		push_error("Team visual seat badge missing or inconsistent")
+		return
+	var status_rect:Rect2=screen*badge.get_global_rect()
+	if not active.encloses(Rect2(status_rect.position,Vector2(9,19))) or status_rect.size.x<9. or status_rect.size.y<19.:
+		push_error("Team visual seat digit crop outside visible badge")
+		return
 	var tactical:Dictionary={}
 	if is_instance_valid(view.map_panel) and view.map_panel.visible:
 		var goal:=Vector2(-16,8)
