@@ -6,6 +6,7 @@ on:
     paths:
       - .github/vc-artifact/r012d/approved.json
       - .github/vc-artifact/r012d/retry-auth-v1.json
+      - .github/vc-artifact/r012d/retry-diagnostic-v2.json
 permissions:
   contents: read
 concurrency:
@@ -31,6 +32,8 @@ jobs:
               .github/vc-artifact/r012d/approved.json) ;;
               .github/vc-artifact/r012d/retry-auth-v1.json)
                 test -s .github/vc-artifact/r012d/retry-auth-v1.json ;;
+              .github/vc-artifact/r012d/retry-diagnostic-v2.json)
+                test -s .github/vc-artifact/r012d/retry-diagnostic-v2.json ;;
               *) echo "Exactly one approved build or reviewed retry pin must be the only changed file"; exit 1 ;;
             esac
           fi
@@ -55,6 +58,17 @@ jobs:
             ${{ runner.temp }}/vc-exact-candidate/candidate/release.zip
             ${{ runner.temp }}/vc-exact-candidate/candidate/candidate-audit.json
           if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Retain FAILED unqualified raw PCK diagnostics (never publish or play)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: FAILED-r012d-unqualified-pack-diagnostic-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-exact-candidate/official/index.pck
+            ${{ runner.temp }}/vc-exact-candidate/failed-diagnostic/
+          if-no-files-found: warn
           retention-days: 14
           compression-level: 0
       - name: Retain exact build/check/ancestry logs

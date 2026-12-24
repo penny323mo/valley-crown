@@ -16,3 +16,11 @@ if retry.exists():
  expected={'schema':'vc-r012d-compare-auth-retry-v1','source_commit':want['source_commit'],'previous_failed_run':51677796290,'previous_failed_job':159745529731,'failure':'initial public unauthenticated compare HTTP 403 before source fetch','artifact_only':True,'publish':False,'authentication':'ephemeral same-repository built-in token contents:read only'}
  assert r==expected,'wrong retry pin'
  print('Exact reviewed source-only compare authentication retry; publication explicitly false.')
+
+diagnostic=D/'retry-diagnostic-v2.json'
+if diagnostic.exists():
+ assert retry.exists(),'prior authenticated retry pin missing'
+ x=json.loads(diagnostic.read_text())
+ expected={'schema':'vc-r012d-failed-pack-diagnostic-retry-v2','source_commit':want['source_commit'],'previous_failed_run':51678254879,'previous_failed_job':159747064536,'failure':'actual fresh official pack canonical mismatch at covered-ram-game imported scene','artifact_only':True,'publish':False,'retain_failed_pack_diagnostic_only':True,'strict_audit_unchanged':True}
+ assert x==expected,'wrong diagnostic retry pin'
+ print('Exact reviewed FAILED diagnostic retry; strict gate unchanged and publication explicitly false.')
