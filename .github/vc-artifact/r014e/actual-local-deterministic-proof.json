@@ -1,0 +1,66 @@
+{
+  "actual_cache_application_sha256": "8a4d55f799ed2c28faced1e6585f55092dfd754ae88c8cfdff329248048e3eab",
+  "actual_final_1021_entries_exact": true,
+  "all_31_scene_cache_entries_exact": true,
+  "all_8_shell_hashes_reconstructed_exact": true,
+  "cache_archive": {
+    "bytes": 4538636,
+    "sha256": "30b0e2d75838021112e7218a968a0188c5796873f139fff42e25f3cd675b1d0a"
+  },
+  "cache_manifest_sha256": "e0be3f8ca92db7f42cb07642d860f159878cdff03822cea21567af92dd601f9f",
+  "exact_prior_raw_pck": true,
+  "first_pack": {
+    "bytes": 51418288,
+    "sha256": "f8d31de9fce225adc57c8ec574249e49f5e333aa6d360e8eb21b73884c8129a8"
+  },
+  "first_profile": "prior_exact",
+  "logs": {
+    "check-flag": {
+      "actual_exit": 0,
+      "exit_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "check-only": {
+      "actual_exit": 0,
+      "exit_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "check-roster": {
+      "actual_exit": 0,
+      "exit_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "fresh-export": {
+      "actual_exit": 0,
+      "exit_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "log_sha256": "db380d57e5ebd4888d2cd21f117083dc288c93edd051800a10d135a528e701c1"
+    },
+    "import": {
+      "actual_exit": 0,
+      "exit_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "log_sha256": "694217513d1b3e6dac0add76e21123d47b437d83684568fa2de5f1e3a95d552b"
+    },
+    "reused-export": {
+      "actual_exit": 0,
+      "exit_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "log_sha256": "db380d57e5ebd4888d2cd21f117083dc288c93edd051800a10d135a528e701c1"
+    },
+    "strict-original-baseline": {
+      "actual_exit": 0,
+      "exit_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "log_sha256": "c154a0b1052a97a1ef1504bd12eca5b555296dda2a7ab626b972dd67a323f393"
+    }
+  },
+  "publication": false,
+  "reference_gate_81_ids_exact": true,
+  "scope": "actual cloud isolated official fresh source/import/first export, exact31 prior generated scene reuse, second official export and strict exact raw prior baseline; not fresh-all generated scene reproduction or published",
+  "second_pack": {
+    "bytes": 51418288,
+    "sha256": "69ec6b6cf5bb5b4bee74361844abf7ab5448dcf88127245aac7992e2166ba580"
+  },
+  "source_1030_exact": true,
+  "source_commit": "4d13807fed986363512cb03bf8ca315501613791",
+  "source_manifest_sha256": "03fa38eb2f555626639ad52b83d5ad3e9a9e41679ba291a1c1ea66239b2c3ed0",
+  "source_tree": "b6cdb85a13bb3604453902def0a409a56c19f5a8",
+  "uid_488_raw_exact": true
+}

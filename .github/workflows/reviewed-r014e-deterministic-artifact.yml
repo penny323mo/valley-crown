@@ -1,0 +1,84 @@
+name: Export reviewed immutable R014e Valley Crown runtime (artifact only, exact generated-scene reuse)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/r014e/approved.json
+permissions:
+  contents: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require explicit immutable reviewed cache-reuse artifact pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+            [[ "$changes" == .github/vc-artifact/r014e/approved.json ]] || { echo "Exactly one approved pin must be the only changed file"; exit 1; }
+          fi
+          test -s .github/vc-artifact/r014e/approved.json
+          python3 -m venv "$RUNNER_TEMP/vc-verifier"
+          "$RUNNER_TEMP/vc-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-verifier/bin" >>"$GITHUB_PATH"
+      - name: Fresh first official export, exact 31 scene reuse, strict second official export
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd .github/vc-artifact/r014e
+          sha256sum -c SHA256SUMS
+          bash prepare-pins.sh
+          python3 validate-approved-pin.py
+          bash build-ci.sh "$RUNNER_TEMP/vc-r014e-exact-candidate"
+      - name: Verified exact R014e artifact only (not public release or Pages)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reviewed-r014e-exact-candidate
+          path: |
+            ${{ runner.temp }}/vc-r014e-exact-candidate/candidate/release.zip
+            ${{ runner.temp }}/vc-r014e-exact-candidate/candidate/candidate-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Retain actual unqualified pristine first export and cache reuse evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: actual-r014e-pristine-first-export-unqualified
+          path: |
+            ${{ runner.temp }}/vc-r014e-exact-candidate/fresh-official/index.pck
+            ${{ runner.temp }}/vc-r014e-exact-candidate/cache-application.json
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - name: Retain FAILED second export raw pack only if strict build fails
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: FAILED-r014e-deterministic-second-export-do-not-publish
+          path: ${{ runner.temp }}/vc-r014e-exact-candidate/official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - name: Retain actual build, compare and gate logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: actual-r014e-deterministic-build-logs
+          path: |
+            ${{ runner.temp }}/vc-r014e-exact-candidate/*.log
+            ${{ runner.temp }}/vc-r014e-exact-candidate/*.exit
+            ${{ runner.temp }}/vc-r014e-exact-candidate/main-*.json
+          if-no-files-found: warn
+          retention-days: 14
