@@ -21,6 +21,17 @@ func _ready():
 			return
 		match_view=wide.instantiate()
 		match_view.boot_title=false
+	elif args==PackedStringArray(["--pocket-flag-save-lab"]):
+		# Explicit saved Openlands route; keep the independently qualified
+		# exact sole SaveScope argument and its typed pocket slot. The
+		# earlier Openlands no-save route and all six older shells stay
+		# distinct. A missing scene does not silently fall back.
+		var saved:=load("res://frontier_v9_pocket_title_hero_parent_exit_preview.tscn") as PackedScene
+		if saved==null:
+			push_error("Openlands saved preview unavailable")
+			return
+		match_view=saved.instantiate()
+		match_view.boot_title=false
 	else:
 		match_view=Team.instantiate()
 		match_view.boot_title=not "--legacy-classic" in OS.get_cmdline_user_args()
