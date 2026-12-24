@@ -225,6 +225,13 @@ func finish_pocket_continue(count:int):
 
 func restore_lab_text(text:String)->bool:
 	if not super.restore_lab_text(text):return false
-	if not mount_player_pause():return false
+	if not mount_player_pause() or not match_paused or not SaveScope.live_view(self):
+		set_process(false)
+		return false
 	pause_ui.show_load_result()
+	# Rebuild deliberately stops processing. Re-arm the normal frame
+	# cadence only after the verified paused model and real pause controls
+	# are restored. _process returns while match_paused, so no ticks run
+	# until the player's ordinary Resume action removes that gate.
+	set_process(true)
 	return true
