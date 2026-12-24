@@ -4,40 +4,70 @@ const Wardrobe=preload("res://frontier_equipment.gd")
 const AshArcher=preload("res://frontier_ash_archer.gd")
 const FrontGuard=preload("res://frontier_guard.gd")
 const Mount=preload("res://frontier_mount.gd")
+const SilhouetteGear=preload("res://frontier_realm_silhouette_gear.gd")
 const SRC="res://art/frontier_units/"
+const FARMER_NATIVE_PATH="res://art/frontier_donor/vinish-farmer-work-native.scn"
+# Compare actual body AABB only (exclude stowed tools): legacy 2.014179 m,
+# new 1.777999 m. Preserve legacy rendered body height .51*2.014179 m.
+const FARMER_MATCHED_SCALE:float=0.5777594
 const TYPES={"spear":"spearman","bow":"archer","labor":"villager"}
 const TEAM=[Color("#71a8bb"),Color("#ca7266")]
 static var packs:Dictionary={}
 static var materials:Dictionary={}
 
-static func build(kind:String, team:int, parent:Node3D, faction:String="wardens")->Node3D:
+static func build(kind:String, team:int, parent:Node3D, faction:String="wardens", use_farmer:bool=false,role_art:bool=false,silhouette:bool=false,weathered:bool=false,restore_archer_lod:bool=false)->Node3D:
 	if kind=="horse":
 		var cavalry=Node3D.new();parent.add_child(cavalry)
-		Mount.build(cavalry,TEAM[team])
+		Mount.build(cavalry,TEAM[team],silhouette)
 		add_markers(cavalry,team,1.3)
 		return cavalry
 	if not TYPES.has(kind):return null
-	if not packs.has(kind):
-		var path=SRC+TYPES[kind]+".glb"
-		if not ResourceLoader.exists(path):return null
-		packs[kind]=load(path)
-	var scene:PackedScene=packs[kind]
+	var native_farmer:bool=kind=="labor" and use_farmer
+	var derivative:bool=(role_art or silhouette) and kind in ["spear","bow"]
+	if derivative and not ResourceLoader.exists(SRC+TYPES[kind]+"-role-art.glb"):
+		push_warning("R131 missing derivative held: "+kind)
+		derivative=false
+	var pack_key:String="licensed_farmer_native" if native_farmer else kind+("_role_art" if derivative else "")
+	if not packs.has(pack_key):
+		var path:String=FARMER_NATIVE_PATH if native_farmer else SRC+TYPES[kind]+("-role-art.glb" if derivative else ".glb")
+		if not ResourceLoader.exists(path):
+			if native_farmer:push_error("Qualified Vinish farmer resource missing")
+			return null
+		packs[pack_key]=load(path)
+	var scene:PackedScene=packs[pack_key]
 	if scene==null:return null
 	var rig=scene.instantiate() as Node3D
 	var result=Node3D.new()
 	parent.add_child(result)
 	result.add_child(rig)
-	rig.scale=Vector3.ONE*(0.51 if kind=="labor" else 0.68)
+	rig.scale=Vector3.ONE*(FARMER_MATCHED_SCALE if native_farmer else (0.51 if kind=="labor" else 0.68))
 	var anim=rig.find_child("AnimationPlayer",true,false) as AnimationPlayer
 	if anim==null:
 		result.queue_free()
 		return null
-	result.set_meta("wardrobe_parts",Wardrobe.attach(rig,kind,TEAM[team],faction))
+	# The older Quaternius Head/spine_03 outfit is fit to a different rig;
+	# no incompatible hood/basket overlay on the actual Vinish skinned mesh.
+	result.set_meta("wardrobe_parts",0 if native_farmer else Wardrobe.attach(rig,kind,TEAM[team],faction,role_art,silhouette,weathered))
+	if native_farmer:result.set_meta("licensed_farmer",true)
 	result.set_meta("visual_faction",faction)
-	if kind=="bow" and faction=="riders":
-		result.set_meta("ash_archer_hood_vertices",AshArcher.tailor(rig))
-	if kind=="spear" and faction=="wardens":
+	if derivative:result.set_meta("role_art_geometry",true)
+	if kind=="bow" and (faction=="riders" or weathered):
+		var hood_vertices:=AshArcher.tailor(rig,weathered,restore_archer_lod)
+		if faction=="riders":result.set_meta("ash_archer_hood_vertices",hood_vertices)
+		if weathered:result.set_meta("weathered_archer_hood_vertices",hood_vertices)
+		if rig.get_meta("weathered_archer_lod_restored",false):result.set_meta("weathered_archer_lod_restored",true)
+	if kind=="spear" and silhouette:
+		var actual_shield:=SilhouetteGear.shield(team)
+		if actual_shield!=null:
+			var removed:=FrontGuard.apply(rig,Color("#657474") if team==0 else Color("#78563e"),actual_shield,SilhouetteGear.grip(),faction=="wardens")
+			result.set_meta("silhouette_authentic_shield",removed>0)
+			result.set_meta("wardens_replaced_board_triangles",removed)
+		elif faction=="wardens":result.set_meta("wardens_replaced_board_triangles",FrontGuard.apply(rig,TEAM[team]))
+	elif kind=="spear" and faction=="wardens":
 		result.set_meta("wardens_replaced_board_triangles",FrontGuard.apply(rig,TEAM[team]))
+	if silhouette and kind=="bow":
+		result.set_meta("silhouette_tall_quiver",true)
+		if weathered:result.set_meta("weathered_archer_case",true)
 	result.set_meta("rig_anim",anim)
 	result.set_meta("rig_mesh",rig)
 	add_markers(result,team,1.10 if kind=="labor" else 1.22)
@@ -65,6 +95,20 @@ static func mat(tint:Color)->StandardMaterial3D:
 
 static func play(view:Node3D, clip:String):
 	var player=view.get_meta("rig_anim") as AnimationPlayer
+	if view.has_meta("licensed_farmer"):
+		var name:String={"idle":"Idle","walk":"Walk","run":"Run","build":"build","repair":"repair","carry_walk":"carry_walk","gather_food":"gather_food","gather_wood":"gather_wood"}.get(clip,"")
+		if name.is_empty() or not player.has_animation(name):
+			push_error("Unexpected qualified farmer animation "+clip)
+			return
+		if str(player.current_animation)==name:return
+		player.get_animation(name).loop_mode=Animation.LOOP_LINEAR
+		player.play(name,0.13)
+		return
+	if view.has_meta("donor_polearm"):
+		var name:String={"idle":"Idle","walk":"Walk","attack":"Attack","run":"Run"}.get(clip,"Idle")
+		if not player.has_animation(name) or str(player.current_animation)==name:return
+		player.get_animation(name).loop_mode=Animation.LOOP_NONE if name=="Attack" else Animation.LOOP_LINEAR
+		player.play(name,.1);return
 	if not player.has_animation(clip):clip="idle"
 	if not player.has_animation(clip) or str(player.current_animation)==clip:return
 	player.get_animation(clip).loop_mode=Animation.LOOP_NONE if clip=="attack" else Animation.LOOP_LINEAR
@@ -86,7 +130,9 @@ static func update_troop(view:Node3D,u:Dictionary,world:Vector3):
 static func update_labor(view:Node3D,p:Dictionary,world:Vector3):
 	if not view.has_meta("rig_anim"):return
 	if p.get("building_at_site",false):
-		play(view,"build");return
+		# Preserve legacy builder mode exactly; only qualified farmer uses its
+		# genuine separately retargeted original repair action.
+		play(view,"repair" if view.has_meta("licensed_farmer") and p.get("repair_at_site",false) else "build");return
 	if motion(view,world):
 		play(view,"carry_walk" if p.carry>0.0 else "walk")
 	elif p.phase!="home" and p.load>0.0:

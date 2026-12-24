@@ -2,6 +2,8 @@ extends RefCounted
 ## Presentation-only. Never changes topology, reservations or simulation coordinates.
 ## Terrain grid, water and paired instanced rock/woodland batches.
 const Ground=preload("res://frontier_team_terrain.gdshader")
+const CivicAtlas=preload("res://frontier_spacious_civic_atlas.gd")
+const TownStone=preload("res://frontier_realm_stone_forecourt.gd")
 const RINGS:=55
 const ANGLES:=132
 const SOIL:=Color("#655646")
@@ -19,10 +21,80 @@ var facing:PackedVector2Array=[]
 var visibility:Texture2D
 var soft_visibility:ImageTexture
 var art_materials:Array[ShaderMaterial]=[]
+var civic_landscape_enabled:=false
+var civic_soft_fog_enabled:=false
+var realm_atmosphere_enabled:=false
+var cloud_bank_shape:Texture2D
+var cloud_shroud_enabled:=false
+var realm_meadow_photo_enabled:=false
+var mature_roads_enabled:=false
+var worn_route_profile_enabled:=false
+var town_court_ground_enabled:=false
+# Exact current completed production sites only; dynamic material atlas
+# on the original terrain, never additional build reservations.
+const PAID_COURT_SUBDIVISION:=3
+var paid_court_enabled:=false
+var paid_court_authority:ImageTexture
+var paid_court_atlas:ImageTexture
+var paid_court_signature:Array=[]
+var paid_court_uploads:=0
+var town_pavers:Texture2D
+var town_pavers_normal:Texture2D
+var town_pavers_arm:Texture2D
+var highland_mask:ImageTexture
+var highland_rock:Texture2D
+var highland_soil:Texture2D
+var meadow_photo:Texture2D
+var track_photo:Texture2D
+var civic_atlas:RefCounted
+var civic_grass:Texture2D
+var civic_earth:Texture2D
 
-func build(map_layout,scale_unit:float,sight_cells:Texture2D=null)->Node3D:
+func build(map_layout,scale_unit:float,sight_cells:Texture2D=null,civic_landscape:bool=false,civic_soft_fog:bool=false,realm_atmosphere:bool=false,realm_meadow_photo:bool=false,mature_roads:bool=false,town_court:bool=false,paid_court:bool=false,worn_route_profile:bool=false)->Node3D:
 	layout=map_layout
 	cell_size=scale_unit
+	civic_landscape_enabled=false;civic_atlas=null;civic_grass=null;civic_earth=null
+	if civic_landscape and layout.profile_id in ["spacious","stronghold"]:
+		civic_grass=load("res://art/civic/civic_grass.png") as Texture2D
+		civic_earth=load("res://art/civic/civic_earth.png") as Texture2D
+		if civic_grass!=null and civic_earth!=null:
+			civic_atlas=CivicAtlas.new()
+			civic_landscape_enabled=civic_atlas.build(layout,cell_size)
+			if not civic_landscape_enabled:civic_atlas=null
+	civic_soft_fog_enabled=civic_landscape_enabled and civic_soft_fog
+	realm_atmosphere_enabled=realm_atmosphere and sight_cells!=null
+	cloud_shroud_enabled=false;cloud_bank_shape=null
+	realm_meadow_photo_enabled=false;meadow_photo=null;track_photo=null;mature_roads_enabled=false;worn_route_profile_enabled=false
+	if realm_meadow_photo and civic_landscape_enabled and sight_cells!=null:
+		meadow_photo=load("res://art/civic/meadow_photo.jpg") as Texture2D
+		track_photo=load("res://art/civic/track_photo.jpg") as Texture2D
+		realm_meadow_photo_enabled=meadow_photo!=null and track_photo!=null
+		if mature_roads and realm_meadow_photo_enabled:mature_roads_enabled=civic_atlas.build_mature_roads(worn_route_profile)
+	worn_route_profile_enabled=worn_route_profile and mature_roads_enabled and realm_meadow_photo_enabled and sight_cells!=null and civic_atlas.projected_wheel_atlas!=null
+	town_court_ground_enabled=false;town_pavers=null;town_pavers_normal=null;town_pavers_arm=null
+	if town_court and realm_meadow_photo_enabled and TownStone.ready():
+		town_pavers=load(TownStone.COURT_DIFF) as Texture2D
+		town_pavers_normal=load(TownStone.COURT_NORMAL) as Texture2D
+		town_pavers_arm=load(TownStone.COURT_ARM) as Texture2D
+		town_court_ground_enabled=town_pavers!=null and town_pavers_normal!=null and town_pavers_arm!=null
+	paid_court_enabled=false;paid_court_authority=null;paid_court_atlas=null
+	paid_court_signature.clear();paid_court_uploads=0
+	if paid_court and town_court_ground_enabled and sight_cells!=null:
+		var width:int=layout.width
+		var fine:int=width*PAID_COURT_SUBDIVISION
+		var auth:=Image.create_empty(width,width,false,Image.FORMAT_R8)
+		auth.fill(Color.BLACK)
+		var detail:=Image.create_empty(fine,fine,false,Image.FORMAT_RG8)
+		detail.fill(Color.BLACK)
+		paid_court_authority=ImageTexture.create_from_image(auth)
+		paid_court_atlas=ImageTexture.create_from_image(detail)
+		paid_court_enabled=paid_court_authority!=null and paid_court_atlas!=null
+	# Exact immutable authored blocked Highland cells; no actor/stock data.
+	highland_mask=null;highland_rock=null;highland_soil=null
+	if realm_meadow_photo_enabled and layout.landscape_profile=="highlands":
+		highland_mask=ImageTexture.create_from_image(highland_image(layout))
+		highland_rock=load("res://art/landscape/photo-ore-cluster_boulder_01_diff_1k.jpg") as Texture2D
+		highland_soil=load("res://art/landscape/forest.jpg") as Texture2D
 	visibility=sight_cells
 	soft_visibility=ImageTexture.create_from_image(visibility.get_image()) if visibility!=null else null
 	art_materials.clear()
@@ -41,6 +113,12 @@ func build(map_layout,scale_unit:float,sight_cells:Texture2D=null)->Node3D:
 	_create_water(root)
 	_create_scatter(root)
 	return root
+
+static func highland_image(map_layout)->Image:
+	if map_layout.landscape_profile!="highlands":return null
+	var im:=Image.create_empty(map_layout.width,map_layout.width,false,Image.FORMAT_R8);im.fill(Color.BLACK)
+	for c:Vector2i in map_layout.highland_cells:im.set_pixelv(c+Vector2i.ONE*map_layout.radius,Color.WHITE)
+	return im
 
 func _radial(world_in_cells:Vector2)->float:
 	if not layout.hex:return maxf(absf(world_in_cells.x),absf(world_in_cells.y))
@@ -62,6 +140,9 @@ func _cell(p:Vector2)->Vector2i:
 
 func _ridge(p:Vector2)->float:
 	var grid:=_cell(p)
+	# The river reuses the actual blocked central ridge as a water basin.
+	# Flatten only those authored water cells so the real shoreline is not buried.
+	if layout.landscape_profile=="river" and layout.pond_cells.has(grid):return 0.0
 	if absi(layout.distance(grid)-layout.inner_ring)>2 or layout.can_walk(grid):return 0.0
 	for seat in layout.seats:
 		if layout.distance(grid-seat.keep)<=3:return 0.0
@@ -82,6 +163,7 @@ func _nearest_segment(p:Vector2,a:Vector2,b:Vector2)->float:
 	return p.distance_to(a+line*t)
 
 func _dirt_signal(p:Vector2)->Vector2:
+	if civic_landscape_enabled:return civic_atlas.road_at(p,_cell(p))
 	# Central approaches read as well-used routes; the perimeter network is
 	# thinner, curves around its neutral junction, and never paints the ridge.
 	var jitter:=0.23*sin(p.y*0.53)+0.14*sin(p.x*0.43+p.y*0.38)
@@ -143,8 +225,76 @@ func _vertex(st:SurfaceTool,angle_id:int,row:int):
 	st.set_uv(p)
 	st.add_vertex(Vector3(p.x,h,p.y))
 
+func clear_paid_court()->bool:
+	if paid_court_authority==null or paid_court_atlas==null:return false
+	var width:int=layout.width;var fine:int=width*PAID_COURT_SUBDIVISION
+	var auth:=Image.create_empty(width,width,false,Image.FORMAT_R8);auth.fill(Color.BLACK)
+	var art:=Image.create_empty(fine,fine,false,Image.FORMAT_RG8);art.fill(Color.BLACK)
+	paid_court_authority.update(auth);paid_court_atlas.update(art)
+	paid_court_signature.clear();paid_court_uploads+=1
+	return false
+
+func update_paid_court(descriptors:Array)->bool:
+	if not paid_court_enabled:return false
+	if paid_court_signature==descriptors:return true
+	var width:int=layout.width
+	var fine:int=width*PAID_COURT_SUBDIVISION
+	var authority:=PackedByteArray();authority.resize(width*width);authority.fill(0)
+	var art:=PackedByteArray();art.resize(fine*fine*2);art.fill(0)
+	for item:Dictionary in descriptors:
+		if item.kind not in ["barracks","stable"] or item.cells.is_empty():return clear_paid_court()
+		var mask:Dictionary={}
+		var low:Vector2i=item.cells[0];var high:Vector2i=low
+		for c:Vector2i in item.cells:
+			if layout.distance(c)>=layout.radius:return clear_paid_court()
+			mask[c]=true;authority[layout.index(c)]=255
+			low=low.min(c);high=high.max(c)
+		# Sample the actual authored geometry's door-facing yard in continuous
+		# axial coordinates at 3× resolution. Exact nearest occupied cell
+		# membership is tested again before a pixel can receive any paint.
+		var start:Vector2i=(low+Vector2i.ONE*layout.radius-Vector2i.ONE)*PAID_COURT_SUBDIVISION
+		var end:Vector2i=(high+Vector2i.ONE*layout.radius+Vector2i.ONE*2)*PAID_COURT_SUBDIVISION
+		for y in range(maxi(0,start.y),mini(fine,end.y)):
+			for x in range(maxi(0,start.x),mini(fine,end.x)):
+				var axial:Vector2=(Vector2(x+.5,y+.5)/PAID_COURT_SUBDIVISION)-Vector2.ONE*(layout.radius+.5)
+				var p:Vector2=Vector2(axial.x+.5*axial.y,.8660254038*axial.y)*cell_size if layout.hex else axial*cell_size
+				if not mask.has(_cell(p)):continue
+				var local:Vector3=item.inverse*Vector3(p.x,0.,p.y)
+				var z:float=local.z
+				var radial:float=0.
+				var cover:float=0.
+				if item.kind=="barracks":
+					# Original stone portal +Z: rounded drill forecourt and
+					# tapered gate approach, not a full rectangular foundation.
+					radial=Vector2(local.x/1.62,(z-1.05)/1.18).length()
+					cover=1.-smoothstep(.48,1.02,radial)
+					art[(y*fine+x)*2]=maxi(int(art[(y*fine+x)*2]),roundi(cover*255.))
+				else:
+					# Original real +Z 3 stall openings: broader rounded
+					# packed-earth apron, no extra road or stock token.
+					radial=Vector2(local.x/2.00,(z-1.08)/1.05).length()
+					cover=1.-smoothstep(.44,1.02,radial)
+					art[(y*fine+x)*2+1]=maxi(int(art[(y*fine+x)*2+1]),roundi(cover*255.))
+	paid_court_authority.update(Image.create_from_data(width,width,false,Image.FORMAT_R8,authority))
+	paid_court_atlas.update(Image.create_from_data(fine,fine,false,Image.FORMAT_RG8,art))
+	paid_court_signature=descriptors.duplicate(true);paid_court_uploads+=1
+	return true
+
 func update_soft_sight(image:Image):
 	if soft_visibility!=null:soft_visibility.update(image)
+
+# Qualification-only: genuine loaded data texture. No production caller;
+# original appearance closed by default, no extra allocation until opt-in.
+func set_cloud_shroud(enabled:bool)->bool:
+	if enabled and (not realm_atmosphere_enabled or visibility==null):return false
+	if enabled and cloud_bank_shape==null:
+		cloud_bank_shape=load("res://art/atmosphere/cloud_bank_shape.res") as Texture2D
+		if cloud_bank_shape==null:return false
+	cloud_shroud_enabled=enabled
+	for material in art_materials:
+		material.set_shader_parameter("cloud_bank_shape",cloud_bank_shape)
+		material.set_shader_parameter("realm_cloud_shroud",enabled)
+	return true
 
 func set_staff_overview(enabled:bool):
 	for surface in art_materials:surface.set_shader_parameter("staff_overview",enabled)
@@ -153,6 +303,7 @@ func _material(is_water:bool=false,decor:bool=false)->ShaderMaterial:
 	var surface:=ShaderMaterial.new()
 	surface.shader=Ground
 	surface.set_shader_parameter("water",is_water)
+	surface.set_shader_parameter("realm_atmosphere",realm_atmosphere_enabled)
 	surface.set_shader_parameter("decor",decor)
 	surface.set_shader_parameter("fog_enabled",visibility!=null)
 	surface.set_shader_parameter("sight_cells",visibility)
@@ -161,12 +312,51 @@ func _material(is_water:bool=false,decor:bool=false)->ShaderMaterial:
 	surface.set_shader_parameter("atlas_radius",float(layout.radius))
 	surface.set_shader_parameter("hex_layout",layout.hex)
 	if not is_water and not decor:
+		if civic_landscape_enabled:
+			surface.set_shader_parameter("civic_landscape",true)
+			if realm_meadow_photo_enabled:
+				surface.set_shader_parameter("realm_meadow_photo",true)
+				surface.set_shader_parameter("realm_landcover",true)
+				surface.set_shader_parameter("meadow_photo",meadow_photo)
+				surface.set_shader_parameter("track_photo",track_photo)
+				if mature_roads_enabled:
+					surface.set_shader_parameter("realm_mature_roads",true)
+					surface.set_shader_parameter("mature_road_atlas",civic_atlas.mature_atlas)
+					if worn_route_profile_enabled:
+						surface.set_shader_parameter("realm_worn_route_profile",true)
+						surface.set_shader_parameter("projected_wheel_atlas",civic_atlas.projected_wheel_atlas)
+				if highland_mask!=null and highland_rock!=null and highland_soil!=null:
+					surface.set_shader_parameter("realm_highlands",true)
+					surface.set_shader_parameter("highland_mask",highland_mask)
+					surface.set_shader_parameter("highland_soft",highland_mask)
+					surface.set_shader_parameter("highland_rock",highland_rock)
+					surface.set_shader_parameter("highland_soil",highland_soil)
+			surface.set_shader_parameter("civic_soft_fog",civic_soft_fog_enabled)
+			surface.set_shader_parameter("civic_atlas",civic_atlas.atlas)
+			surface.set_shader_parameter("civic_legal",civic_atlas.legal_mask)
+			surface.set_shader_parameter("civic_grass",civic_grass)
+			surface.set_shader_parameter("civic_earth",civic_earth)
 		var centers:=PackedVector2Array()
 		centers.resize(6)
 		for i in layout.seats.size():
 			centers[i]=layout.world_position(layout.seats[i].keep,cell_size)
 		surface.set_shader_parameter("home_centers",centers)
 		surface.set_shader_parameter("home_count",layout.seats.size())
+		if paid_court_enabled:
+			surface.set_shader_parameter("realm_paid_workcourt",true)
+			surface.set_shader_parameter("paid_court_authority",paid_court_authority)
+			surface.set_shader_parameter("paid_court_atlas",paid_court_atlas)
+		if town_court_ground_enabled:
+			# Public authored static entry axes only; no enemy model, alive,
+			# allocation, action or remembered-state inputs.
+			var entry_axes:=PackedVector2Array();entry_axes.resize(6)
+			for i in layout.seats.size():entry_axes[i]=layout.world_position(layout.seats[i].entry-layout.seats[i].keep,cell_size).normalized()
+			surface.set_shader_parameter("realm_town_court",true)
+			surface.set_shader_parameter("town_entry_axes",entry_axes)
+			surface.set_shader_parameter("town_keep_radius",float(layout.keep_radius))
+			surface.set_shader_parameter("town_pavers",town_pavers)
+			surface.set_shader_parameter("town_pavers_normal",town_pavers_normal)
+			surface.set_shader_parameter("town_pavers_arm",town_pavers_arm)
 	art_materials.append(surface)
 	return surface
 

@@ -2,6 +2,44 @@ shader_type spatial;
 render_mode cull_disabled, specular_disabled;
 
 uniform bool water = false;
+uniform bool civic_landscape = false;
+uniform bool civic_soft_fog = false;
+uniform bool realm_atmosphere = false;
+// Private appearance-only alternate, never controls sight.
+uniform bool realm_cloud_shroud = false;
+uniform sampler2D cloud_bank_shape : filter_linear, repeat_disable;
+uniform bool realm_meadow_photo = false;
+uniform bool realm_landcover = false;
+// Private immutable road-art-only atlas, never used by sight or models.
+uniform bool realm_mature_roads = false;
+// Exact typed ordinary V5/private V6, current visible mature road only.
+uniform bool realm_worn_route_profile = false;
+// Optional single-channel perpendicular wheel coverage. Same exact road
+// curves and masks; old mature atlas stays byte-identical for other paths.
+uniform sampler2D projected_wheel_atlas : filter_linear, repeat_disable;
+uniform sampler2D mature_road_atlas : filter_linear, repeat_disable;
+// Optional authentic court painted on existing terrain, no extra plane.
+uniform bool realm_town_court = false;
+uniform vec2 town_entry_axes[6];
+uniform float town_keep_radius=3.0;
+uniform sampler2D town_pavers : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D town_pavers_normal : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D town_pavers_arm : filter_linear_mipmap, repeat_enable;
+// Real fully currently visible occupied completed site workcourt only.
+uniform bool realm_paid_workcourt=false;
+uniform sampler2D paid_court_authority : filter_nearest,repeat_disable;
+uniform sampler2D paid_court_atlas : filter_linear,repeat_disable;
+uniform bool realm_highlands = false;
+uniform sampler2D highland_mask:filter_nearest,repeat_disable;
+uniform sampler2D highland_soft:filter_linear,repeat_disable;
+uniform sampler2D highland_rock:source_color,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D highland_soil:source_color,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D meadow_photo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D track_photo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D civic_atlas : filter_linear, repeat_disable;
+uniform sampler2D civic_legal : filter_nearest, repeat_disable;
+uniform sampler2D civic_grass : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D civic_earth : source_color, filter_linear_mipmap, repeat_enable;
 uniform bool decor = false;
 uniform bool fog_enabled = false;
 uniform bool staff_overview = false;
@@ -88,7 +126,35 @@ float sight_at(vec2 p) {
 	vec2 texel=(cell+atlas_radius+0.5)/(2.0*atlas_radius+1.0);
 	return texture(sight_cells,texel).r;
 }
-float inside_fog_fade(vec2 p,float legal_sight) {
+// Pure screen-space neutral atmosphere. No world coordinates, time, hidden
+// terrain, entities, camera motion, random seeds or texture samples.
+// Screen-anchored opaque cloud volume appearance. The texture is only
+// deterministic cloud density, light slope and wisps; no world data,
+// camera coordinates, seeds or TIME. Match the prior horizon fade.
+vec3 cloud_shape(vec2 screen_uv,float aspect) {
+	vec2 uv=vec2((screen_uv.x-.5)*clamp(aspect/2.4,.48,1.0)+.5,screen_uv.y);
+	return texture(cloud_bank_shape,uv).rgb;
+}
+vec3 unknown_field(vec2 uv,float strength,vec3 cloud) {
+	if (strength<=0.0) return output_color(vec3(0.065,0.088,0.084));
+	vec2 q=uv-vec2(0.48,0.43);
+	float wash=1.0-smoothstep(0.10,0.72,length(q*vec2(0.94,1.12)));
+	// Previous appearance retained byte-for-byte when preview is closed.
+	vec3 slate=mix(vec3(0.105,0.131,0.136),vec3(0.173,0.195,0.197),wash);
+	if (realm_cloud_shroud) {
+		// Broad layered masses and lit curved shoulders, not terrain,
+		// weather animation, high-frequency noise or a flat gradient.
+		float body=smoothstep(.12,.86,cloud.r);
+		float shoulders=smoothstep(.22,.78,cloud.r)*(1.0-smoothstep(.76,.99,cloud.r));
+		float lit=clamp(.37+.43*cloud.g+.20*cloud.b,0.,1.);
+		vec3 depth=mix(vec3(.061,.079,.086),vec3(.115,.139,.143),wash*.58);
+		vec3 billow=mix(vec3(.12,.15,.16),vec3(.24,.265,.27),lit);
+		slate=mix(depth,billow,body*.88);
+		slate+=vec3(.025,.026,.022)*shoulders*max(0.,cloud.g-.34);
+	}
+	return output_color(mix(vec3(0.065,0.088,0.084),slate,strength));
+}
+float inside_fog_fade(vec2 p,float legal_sight,float atmosphere_strength,vec3 cloud) {
 	if (!fog_enabled || staff_overview || decor) {
 		return 1.0;
 	}
@@ -101,7 +167,31 @@ float inside_fog_fade(vec2 p,float legal_sight) {
 	float local=texture(sight_soft,uv).r;
 	// The nearest-cell mask has already accepted this pixel. Linear sight
 	// can darken it, but never decides which pixels can show terrain.
-	return smoothstep(0.47,0.82,local/max(legal_sight,0.25));
+	float divisor=max(legal_sight,0.25);
+	float original=smoothstep(0.47,0.82,local/divisor);
+	if ((!civic_soft_fog && atmosphere_strength<=0.0) || water) return original;
+	// The exact nearest-cell authorized sight remains the sole disclosure
+	// gate. This wider, isotropic inward-only support uses the already
+	// uploaded public current/explored texture, never hidden-world data.
+	float denom=2.0*atlas_radius+1.0;
+	vec2 dx=vec2(1.10,0.0)/denom;
+	vec2 dz=(hex_layout?vec2(-0.6350853,1.2701706):vec2(0.0,1.10))/denom;
+	float support=0.40*clamp(local/divisor,0.0,1.0);
+	support+=0.15*clamp(texture(sight_soft,uv+dx).r/divisor,0.0,1.0);
+	support+=0.15*clamp(texture(sight_soft,uv-dx).r/divisor,0.0,1.0);
+	support+=0.15*clamp(texture(sight_soft,uv+dz).r/divisor,0.0,1.0);
+	support+=0.15*clamp(texture(sight_soft,uv-dz).r/divisor,0.0,1.0);
+	// Never brighten any pixel versus the old soft edge, and leave
+	// fully supported known interior exactly as it was.
+	// Keep legal cell centers usable even at narrow one-cell scout tips.
+	float legacy=mix(original,max(original*0.65,min(original,smoothstep(0.48,0.91,support))),civic_soft_fog?1.0:atmosphere_strength);
+	if (!realm_cloud_shroud || atmosphere_strength<=0.0 || legacy>=.995) return legacy;
+	// Only the already-authorized inward feather changes. Current and
+	// remembered interiors retain exact old values; never reveal unknown
+	// geometry or widen the nearest-cell disclosure gate.
+	float edge=(1.0-smoothstep(.35,.93,legacy))*atmosphere_strength;
+	float cover=.10+.18*smoothstep(.22,.81,cloud.r);
+	return legacy*(1.0-edge*cover);
 }
 // Worn wheel paths follow the existing radial roads, not a new geometry
 // or sight signal. Two broad channels, a grassy centre and broken shoulders.
@@ -167,20 +257,294 @@ vec3 settled_ground(vec2 p, vec3 tone, float grain, float mid) {
 	tone=mix(tone,tone*vec3(.77+rhythm*.08,.84+rhythm*.09,.72+rhythm*.10),pasture*.69);
 	return tone;
 }
+// New coherent whole-landscape composition; never called in unknown
+// terrain or on decor/water. The nearest public static legality mask keeps
+// actual reserved road and narrow decorative feeder trails distinct.
+vec3 civic_ground(vec2 p,vec3 original,float grain) {
+	vec2 world_uv=(p/cell_size+atlas_radius+.5)/(2.*atlas_radius+1.);
+	vec2 cell=local_grid(p);
+	if (max(abs(cell.x),abs(cell.y))>atlas_radius) return original;
+	float legal=texture(civic_legal,(cell+atlas_radius+.5)/(2.*atlas_radius+1.)).r;
+	// Nearest-cell legality controls roads only, never the underlying
+	// pasture. Solid stock/keep cells share the same continuous surface:
+	// no rectangular islands of the old darker material beneath props.
+	float walkable=step(.25,legal);
+	vec4 design=texture(civic_atlas,world_uv);
+	float undulation=rolling(p*.18+vec2(7.31,2.14));
+	float moist=clamp(design.b*.84+smoothstep(.28,.76,undulation)*.20,0.,1.);
+	float dry=design.a*(1.-moist*.65);
+	vec3 pasture=mix(vec3(.29,.35,.245),vec3(.215,.305,.215),moist*.90);
+	pasture=mix(pasture,vec3(.42,.405,.275),dry*.82);
+	// Previously owned project albedo, broad low-frequency contribution:
+	// no granular extra normal noise or repeating high contrast clumps.
+	vec3 grass=texture(civic_grass,p*.28).rgb*vec3(.67,.79,.73);
+	vec3 earth=texture(civic_earth,p*.30).rgb*vec3(.85,.91,.94);
+	pasture=mix(pasture,grass,.24);
+	// Retain original artist-authored terrain variation rather than
+	// replacing nearly three quarters of the scene by flat green.
+	vec3 ground=mix(original,pasture,.56);
+	float reserved=step(.75,legal);
+	float main=design.r*reserved;
+	float minor=design.g*walkable*(1.-main*.86);
+	vec3 dust=mix(vec3(.40,.345,.26),earth,.42);
+	float lane=smoothstep(.16,.88,main);
+	float wheel=1.-smoothstep(.12,.34,abs(main-.62));
+	float median=smoothstep(.79,.99,main)*.22;
+	// Every actual reserved road cell has matte shoulder tint. The
+	// continuous atlas controls cart tracks over the real centreline,
+	// while remaining grass shoulders never advertise a new reservation.
+	// Feather shoulders by the continuous authored centerline, not an
+	// entire nearest-cell reservation rectangle. Still no route on blocked land.
+	ground=mix(ground,dust,reserved*.14*smoothstep(.025,.31,design.r));
+	ground=mix(ground,dust,lane*(.76-median));
+	ground=mix(ground,dust*.83,wheel*lane*.20);
+	ground=mix(ground,dust,minor*.61*(1.-lane));
+	// Near the actual public home keep, reuse existing original court
+	// paving with true world anchor; no fake extra building/obstacle.
+	for(int i=0;i<home_count;i++){
+		vec2 q=p-home_centers[i];
+		if(!realm_town_court && dot(q,q)<19.36)ground=crown_forecourt(q,ground,grain);
+	}
+	return ground;
+}
+// Realm-only real diffuse field and wheel path artwork. The legal mask
+// and exact static atlas reserve/routes are unchanged. Photographs supply
+// organic mottling, not topology. No new noise-driven clouds or decals.
+vec3 palette_photo(vec3 color) {
+	if (OUTPUT_IS_SRGB) return color;
+	return mix(12.92*color,1.055*pow(max(color,vec3(0.)),vec3(1./2.4))-.055,step(vec3(.0031308),color));
+}
+vec3 photographed_meadow(vec2 p,vec3 original,float grain,vec2 surface_dx,vec2 surface_dy) {
+	vec2 world_uv=(p/cell_size+atlas_radius+.5)/(2.*atlas_radius+1.);
+	vec2 cell=local_grid(p);
+	if (max(abs(cell.x),abs(cell.y))>atlas_radius) return original;
+	float legal=texture(civic_legal,(cell+atlas_radius+.5)/(2.*atlas_radius+1.)).r;
+	vec4 design=texture(civic_atlas,world_uv);
+	float meadow=clamp(design.b,0.,1.);
+	float fallow=clamp(design.a*(1.-meadow*.7),0.,1.);
+	// Long 6-12m authored pasture shapes from original atlas, not noise.
+	vec3 lush=vec3(.257,.348,.205);
+	vec3 open_grass=vec3(.318,.375,.232);
+	vec3 dry_grass=vec3(.376,.372,.25);
+	vec3 field=mix(open_grass,lush,smoothstep(.02,.84,meadow));
+	field=mix(field,dry_grass,smoothstep(.04,.85,fallow)*.62);
+	// Source leafy grass is subtly browned. Preserve its real variation
+	// rather than turning the entire pastoral region orange: normalized
+	// luminance modulates the artist palette, with a small chroma component.
+	vec3 photo=palette_photo(texture(meadow_photo,p*.32).rgb);
+	vec2 rp=vec2(.9063*p.x-.4226*p.y,.4226*p.x+.9063*p.y);
+	vec3 broad=palette_photo(texture(meadow_photo,rp*.123+vec2(.37,.64)).rgb);
+	float lum=dot(photo,vec3(.22,.70,.08));
+	float broad_lum=dot(broad,vec3(.22,.70,.08));
+	float band=clamp((lum-.519)*2.4,-.16,.16);
+	float patch=clamp((broad_lum-.519)*3.1,-.20,.20);
+	// Actual photo has 2m source width; two world scales soften local tiling
+	// and preserve read at 31m phone camera without aliasing individual blades.
+	field*=1.+band*.55+patch*.75;
+	field+=vec3(-.012,.012,-.008)*clamp((photo.g-photo.r)*7.,-1.,1.);
+	// Public coordinate land-cover only. No nearest hidden stock, actor,
+	// layout resource state or procedural height. Actual existing road
+	// and keep court materials are composited afterward unchanged.
+	if (realm_landcover && sight_at(p)>=.75) {
+		vec2 warp=vec2(rolling(p*.075+vec2(6.1,2.7)),rolling(p*.081+vec2(1.9,9.3)))-.5;
+		vec2 q=p+warp*5.6;
+		float broad_cover=rolling(q*.115+vec2(3.7,11.3));
+		float damp=smoothstep(.29,.68,broad_cover);
+		float dryness=smoothstep(.42,.73,rolling(q*.082+vec2(13.1,1.7)))*(1.-damp*.72);
+		float moss=smoothstep(.55,.82,rolling(q*.15+vec2(7.3,2.8)))*damp;
+		vec3 green=mix(vec3(.257,.345,.172),vec3(.203,.328,.167),damp);
+		green=mix(green,vec3(.177,.259,.133),moss*.80);
+		vec3 gold=vec3(.46,.426,.246);
+		vec3 cover=mix(green,gold,dryness*.94);
+		// Real photo values cover the broad patch with organic nonuniform
+		// grain; preserve worn roads and buildable turf, no painted blockers.
+		cover*=1.+band*.82+patch*.93;
+		cover+=vec3(-.012,.012,-.008)*clamp((photo.g-photo.r)*7.,-1.,1.);
+		field=mix(field,cover,.85);
+	}
+	vec3 ground=mix(original,field,.82);
+	float reserved=step(.75,legal);
+	float walkable=step(.25,legal);
+	float main=design.r*reserved;
+	float minor=design.g*walkable*(1.-main*.86);
+	vec3 grit=palette_photo(texture(track_photo,rp*.41+vec2(.29,.71)).rgb);
+	float grit_lum=dot(grit,vec3(.22,.70,.08));
+	// Normalized actual ground texture for cool-earth surface; no repeated
+	// high contrast gravel blanket. A broad wheel-wear band stays inside
+	// the exact real reserved mask, and narrow trails remain walkable.
+	vec3 dust=mix(vec3(.42,.36,.285),grit*vec3(.82,.76,.73),.48);
+	float lane=smoothstep(.10,.63,main);
+	float edge=smoothstep(.08,.35,main)*(1.-smoothstep(.42,.66,main));
+	float wheel=(1.-smoothstep(.115,.24,abs(main-.58)))*lane;
+	float median=smoothstep(.79,.98,main)*.41;
+	float irregular=clamp((grit_lum-.506)*1.8+.82,.62,1.);
+	if (realm_mature_roads) {
+		// One additional texture read on already-authorized ground only.
+		// Gate sampled channels again by the exact nearest legal cell:
+		// bilinear filtering may soften the inward edge, never spread
+		// primary road beyond a real reserved cell or trail onto blockers.
+		vec4 route=texture(mature_road_atlas,world_uv);
+		float bed=route.r*reserved;
+		float ruts=route.g*reserved;
+		float verge=route.b*reserved;
+		float feeder=route.a*walkable;
+		vec3 verge_tone=mix(field*vec3(.83,.90,.70),dust,.22);
+		vec3 worn=mix(dust,vec3(.43,.34,.25),.15);
+		// Preserve the original road composition byte-for-byte outside the
+		// optional exact currently visible reserved road support.
+		if (realm_worn_route_profile && !staff_overview && fog_enabled && sight_at(p)>=.75 && reserved>.5 && max(max(bed,ruts),verge)>.001) {
+			// Remove the remaining coarse vertex-painted brown ribbon only
+			// INSIDE the actual smooth bed. Recover existing photographic
+			// meadow between paired cart tracks; never draw a new path.
+			float inward=smoothstep(.02,.56,bed);
+			ground=mix(ground,field,inward*.98);
+			// Same licensed real grass path photo, broader source sampling
+			// so the actual gravel grain remains visible at gameplay scale.
+			vec2 route_dx=vec2(.9063*surface_dx.x-.4226*surface_dx.y,.4226*surface_dx.x+.9063*surface_dx.y)*.27;
+			vec2 route_dy=vec2(.9063*surface_dy.x-.4226*surface_dy.y,.4226*surface_dy.x+.9063*surface_dy.y)*.27;
+			vec3 worn_photo=palette_photo(textureGrad(track_photo,rp*.27+vec2(.29,.71),route_dx,route_dy).rgb);
+			vec3 compacted=mix(vec3(.36,.323,.265),worn_photo*vec3(.72,.76,.77),.72);
+			float projected=texture(projected_wheel_atlas,world_uv).r*reserved;
+			float wear=smoothstep(.12,.72,projected);
+			vec3 shoulder=mix(field,compacted,.26);
+			// Keep the real eroded verge/bed, leave the grassy median
+			// and make the already-authored twin worn tracks do the work.
+			ground=mix(ground,shoulder,verge*.55*irregular);
+			ground=mix(ground,compacted,bed*.13*irregular);
+			ground=mix(ground,compacted,wear*.96);
+		} else {
+			// Original closed, remembered, nonreserved and staff material.
+			// Broad earthy sides, exposed grassy median and compacted twin
+			// wheel traces remain distinguishable at the 31m gameplay zoom.
+			ground=mix(ground,verge_tone,verge*.56*irregular);
+			ground=mix(ground,worn,bed*.78*irregular);
+			ground=mix(ground,worn*vec3(.68,.67,.58),ruts*.70);
+		}
+		ground=mix(ground,dust,feeder*.61*(1.-max(bed,ruts))*irregular);
+	} else {
+		ground=mix(ground,dust,edge*.22*irregular);
+		ground=mix(ground,dust,lane*(.88-median)*irregular);
+		ground=mix(ground,dust*vec3(.76,.75,.71),wheel*.30);
+		ground=mix(ground,dust,minor*.55*(1.-lane)*irregular);
+	}
+	for (int i=0;i<home_count;i++){
+		vec2 q=p-home_centers[i];
+		if(!realm_town_court && dot(q,q)<19.36)ground=crown_forecourt(q,ground,grain);
+	}
+	return ground;
+}
+// Existing immutable static home footprint, already on map. Do not shade a
+// home court before actual home-center sight is known; never sample dynamic
+// hidden building/team/ruined status. The existing fragment sight gate still
+// decides visibility and remembered color for each actual terrain pixel.
+float town_cell_distance(vec2 q) {
+	return hex_layout ? max(max(abs(q.x),abs(q.y)),abs(q.x+q.y)) : max(abs(q.x),abs(q.y));
+}
+int which_town_court(vec2 p) {
+	vec2 cell=local_grid(p);
+	for(int i=0;i<home_count;i++) {
+		vec2 d=p-home_centers[i];
+		if(dot(d,d)>14.0)continue;
+		if(town_cell_distance(cell-local_grid(home_centers[i]))>town_keep_radius)continue;
+		if(sight_at(home_centers[i])<.25)continue;
+		return i;
+	}
+	return -1;
+}
+vec4 town_court_profile(vec2 p,int i) {
+	vec2 d=p-home_centers[i];
+	vec2 axis=town_entry_axes[i];
+	vec2 lateral=vec2(axis.y,-axis.x);
+	vec2 local=vec2(dot(d,lateral),dot(d,axis));
+	vec2 grid=d/cell_size;
+	if(hex_layout){float y=grid.y/.8660254038;grid=vec2(grid.x-.5*y,y);}
+	// Fade inwards before the true occupied-cell boundary; no bright square
+	// edge or new reservable path. Legal-cell lookup is still the outer guard.
+	float trim=1.-smoothstep(town_keep_radius-.60,town_keep_radius+.02,town_cell_distance(grid));
+	float erosion=rolling(local*1.46)-.5;
+	// Broad mixed soil beneath compound walls. More intimate rounded paving
+	// between the front gate and actual core door, with narrowing entry lane.
+	float worn=1.-smoothstep(.74,1.05,length((local-vec2(0.,-.22))/vec2(2.05,2.30))+erosion*.17);
+	float court=1.-smoothstep(.73,1.05,length((local-vec2(0.,.50))/vec2(1.54,1.36))+erosion*.17);
+	float ahead=smoothstep(.45,.95,local.y)*(1.-smoothstep(2.35,2.90,local.y));
+	float lane=(1.-smoothstep(.43,.82,abs(local.x)+erosion*.12))*ahead;
+	float stone=clamp(max(court*.93,lane*.82)*trim,0.,1.);
+	return vec4(local,worn*trim,stone);
+}
+// Actual Highland solid terrain painted directly on its existing physical
+// surface, not extra raised overlays. Exact nearest-cell mask means no road or
+// buildable earth is ever misclassified; linear support only shades INWARD.
+vec3 highland_ground(vec2 p,vec3 original,vec2 dx,vec2 dy) {
+	vec2 c=local_grid(p);
+	if (max(abs(c.x),abs(c.y))>atlas_radius || texelFetch(highland_mask,ivec2(c+atlas_radius),0).r<.5) return original;
+	vec2 axial=p/cell_size;
+	if(hex_layout){float r=axial.y/.8660254038;axial=vec2(axial.x-r*.5,r);}
+	float inside=texture(highland_soft,(axial+atlas_radius+.5)/(2.*atlas_radius+1.)).r;
+	vec3 rock=palette_photo(textureGrad(highland_rock,p*.69,dx*.69,dy*.69).rgb);
+	vec3 soil=palette_photo(textureGrad(highland_soil,p*.56,dx*.56,dy*.56).rgb);
+	float mineral=dot(rock,vec3(.22,.70,.08));
+	float humus=dot(soil,vec3(.22,.70,.08));
+	vec3 slate=mix(vec3(.23,.25,.23),vec3(.55,.53,.46),smoothstep(.16,.77,mineral));
+	slate=mix(slate,rock*.82,.28);
+	vec3 scree=mix(vec3(.28,.30,.24),vec3(.43,.43,.34),humus);
+	vec3 surface_tone=mix(scree,slate,smoothstep(.20,.87,inside));
+	// Every actual solid pixel is visibly distinct, even at edge; no
+	// transparent grass holes or material beyond the actual no-build mask.
+	return mix(original,surface_tone,.88+.12*smoothstep(.10,.85,inside));
+}
+// Paint the real gate/stall forecourt. Continuous 3× geometric atlas
+// provides rounded local-material lobe, exact nearest authority still
+// rejects every unpaid or partially visible pixel. No extra plane.
+vec4 paid_workcourt(vec2 p,vec3 original,vec2 dx,vec2 dy,float sight) {
+	if(sight<.75)return vec4(original,0.);
+	vec2 c=local_grid(p);
+	if(max(abs(c.x),abs(c.y))>atlas_radius || texelFetch(paid_court_authority,ivec2(c+atlas_radius),0).r<.5)return vec4(original,0.);
+	vec2 axial=p/cell_size;
+	if(hex_layout){float r=axial.y/.8660254038;axial=vec2(axial.x-.5*r,r);}
+	vec2 coverage=texture(paid_court_atlas,(axial+atlas_radius+.5)/(2.*atlas_radius+1.)).rg;
+	float erosion=rolling(p*.93+vec2(3.2,7.1));
+	coverage=smoothstep(vec2(.08),vec2(.88),clamp(coverage+(erosion-.5)*min(coverage,vec2(.16)),0.,1.));
+	// Same real licensed stone and worn-track textures as town court.
+	// Lower contrast than a road: still obvious working district, not
+	// an inviting new lane that falsely appears traversable.
+	vec3 tone=original;
+	if(coverage.r>.001) {
+		vec3 scan=palette_photo(textureGrad(town_pavers,p/2.4,dx/2.4,dy/2.4).rgb);
+		vec3 stone=mix(vec3(.42,.385,.31),scan*vec3(.86,.83,.77),.67);
+		tone=mix(tone,stone,coverage.r*.76);
+	}
+	if(coverage.g>.001) {
+		vec3 scan=palette_photo(textureGrad(track_photo,p*.43,dx*.43,dy*.43).rgb);
+		vec3 earth=mix(vec3(.38,.315,.245),scan*vec3(.76,.73,.65),.58);
+		tone=mix(tone,earth,coverage.g*.68);
+	}
+	return vec4(tone,max(coverage.r,coverage.g));
+}
 void vertex() {
 	terrain_position=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 }
 void fragment() {
 	vec2 p=terrain_position.xz;
 	float sight=sight_at(p);
+	// At extreme zoom the legacy finite water plane can end inside view.
+	// Fade out before that point using only the public fixed map/basin sizes
+	// and projection scale. Conservative extent assumes every legal pan.
+	float half_w=1.0/max(abs(PROJECTION_MATRIX[0][0]),0.00001);
+	float half_h=1.0/max(abs(PROJECTION_MATRIX[1][1]),0.00001);
+	float bound=atlas_radius*cell_size*1.75;
+	float atmo=realm_atmosphere?1.0-smoothstep(bound*0.78,bound*0.96,half_w+half_h*1.35):0.0;
 	// Evaluate fragment derivatives before the sight branch so a boundary quad stays valid.
 	float grain=length(fwidth(p));
+	vec2 surface_dx=dFdx(p);vec2 surface_dy=dFdy(p);
+	vec3 veil=vec3(0.0);
+	// Single new texture fetch in the opt-in scene; never on hidden decor.
+	if (realm_cloud_shroud && atmo>0.0 && !decor) veil=cloud_shape(SCREEN_UV,half_w/max(half_h,0.00001));
 	if (sight<0.25) {
 		if (decor) {
 			discard;
 		}
 		ALBEDO=vec3(0.0);
-		EMISSION=output_color(vec3(0.065,0.088,0.084));
+		EMISSION=unknown_field(SCREEN_UV,atmo,veil);
 		ROUGHNESS=1.0;
 	} else {
 		vec3 tone=COLOR.rgb;
@@ -199,17 +563,54 @@ void fragment() {
 			float broad=rolling(p*0.17)-0.5;
 			tone *= 1.0+0.16*broad+0.086*mid+0.064*fine;
 			if (!decor) {
-				tone=crown_forecourt(p,tone,grain);
-				tone=travel_village_road(p,tone,grain,mid);
-				tone=settled_ground(p,tone,grain,mid);
+				if (civic_landscape) {
+					tone=realm_meadow_photo?photographed_meadow(p,tone,grain,surface_dx,surface_dy):civic_ground(p,tone,grain);
+					tone=crown_forecourt(p,tone,grain);
+				} else {
+					tone=crown_forecourt(p,tone,grain);
+					tone=travel_village_road(p,tone,grain,mid);
+					tone=settled_ground(p,tone,grain,mid);
+				}
+			}
+			if(realm_highlands && !decor)tone=highland_ground(p,tone,surface_dx,surface_dy);
+			if(realm_paid_workcourt && !decor && realm_town_court && realm_meadow_photo){
+				vec4 court=paid_workcourt(p,tone,surface_dx,surface_dy,sight);
+				tone=court.rgb;
+				AO=mix(1.,.88,court.a);
+			}
+			if(realm_town_court && !decor && realm_meadow_photo) {
+				int home=which_town_court(p);
+				if(home>=0) {
+					vec4 court=town_court_profile(p,home);
+					// Actual source photograph, in same sRGB convention as meadow.
+					// Worn dirt is the same real imported track-photo texture.
+					if(court.z>.001 || court.w>.001) {
+						vec3 dirt=palette_photo(texture(track_photo,p*.41+vec2(.29,.71)).rgb);
+						vec3 earth=mix(vec3(.44,.365,.285),dirt*vec3(.79,.74,.67),.43);
+						tone=mix(tone,earth,court.z*.72);
+					}
+					if(court.w>.001) {
+						vec2 uv=court.xy/2.4; // actual source cobble tile 2.4 m
+						vec3 scan=palette_photo(texture(town_pavers,uv).rgb);
+						vec3 stone=mix(vec3(.48,.445,.38),scan*vec3(.89,.88,.83),.69);
+						tone=mix(tone,stone,court.w);
+						vec3 arm=texture(town_pavers_arm,uv).rgb;
+						AO=mix(1.,arm.r,court.w*.55);
+						vec3 n=texture(town_pavers_normal,uv).rgb*2.-1.;
+						vec2 dir=town_entry_axes[home];vec2 side=vec2(dir.y,-dir.x);
+						vec2 planar=side*n.x+dir*n.y;
+						vec3 world_n=normalize(vec3(planar.x*.22,max(n.z,.1),planar.y*.22));
+						NORMAL=normalize(mix(NORMAL,normalize((VIEW_MATRIX*vec4(world_n,0.)).xyz),court.w));
+					}
+				}
 			}
 			tone=output_color(tone);
 		}
 		float known=step(0.75,sight);
 		vec3 remembered=mix(vec3(dot(tone,vec3(0.22,0.70,0.08))),tone,0.42)*0.52;
-		float fade=inside_fog_fade(p,sight);
+		float fade=inside_fog_fade(p,sight,atmo,veil);
 		ALBEDO=mix(remembered,tone,known)*fade;
-		EMISSION=output_color(vec3(0.065,0.088,0.084))*(1.0-fade);
+		EMISSION=unknown_field(SCREEN_UV,atmo,veil)*(1.0-fade);
 		ROUGHNESS=0.95;
 	}
 }

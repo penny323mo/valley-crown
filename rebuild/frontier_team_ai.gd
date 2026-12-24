@@ -119,7 +119,7 @@ func _enemy_near(seat: int, troop: Dictionary, point: Vector2i, radius: int) -> 
 		var rank := float(distance)
 		if enemy.kind == "worker":
 			rank += 3.0
-		elif MatchState.COUNTER[troop.kind] == enemy.kind:
+		elif MatchState.COUNTER.get(troop.kind,"") == enemy.kind or (troop.kind=="horse" and enemy.kind=="siege_crew"):
 			rank -= 2.0
 		if rank < score:
 			score = rank
@@ -158,7 +158,7 @@ func _current_force(seat: int, player: Dictionary) -> Dictionary:
 	var counts := {"spear":0,"bow":0,"horse":0}
 	for id in player.troop_ids:
 		var unit: Dictionary = match_state.people[id]
-		if unit.hp > 0.0: counts[unit.kind] += 1
+		if unit.hp > 0.0 and counts.has(unit.kind): counts[unit.kind] += 1
 	return counts
 
 func _try_facility(seat: int, player: Dictionary, building: String) -> int:
@@ -240,6 +240,7 @@ func _economy(seat: int, player: Dictionary) -> void:
 	for i in match_state.sites.size():
 		var site: Dictionary = match_state.sites[i]
 		if site.owner != seat:continue
+		if match_state.production_hall_combat_enabled() and site.kind in ["barracks","stable"] and site.get("hp",0.0)<=0.0:continue
 		if barracks < 0 and site.kind == "barracks":barracks=i
 		if stable < 0 and site.kind == "stable":stable=i
 	_resume_facility(seat,player,barracks)

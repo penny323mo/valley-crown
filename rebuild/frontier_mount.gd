@@ -23,7 +23,7 @@ static func limb(parent:Node3D,a:Vector3,b:Vector3,rx:float,tint:Color)->MeshIns
 	n.look_at(parent.to_global(b),Vector3.RIGHT)
 	return n
 
-static func build(view:Node3D,tint:Color):
+static func build(view:Node3D,tint:Color,neutral:bool=false):
 	var body=Node3D.new();view.add_child(body)
 	var coat=Color("#62422d");var lower=Color("#382c23");var dark=Color("#262322")
 	var coat_model=MeshInstance3D.new()
@@ -47,7 +47,8 @@ static func build(view:Node3D,tint:Color):
 	oval(body,Vector3(0,0.85,0.05),Vector3(0.253,0.064,0.245),tint.darkened(0.24))
 	oval(body,Vector3(0,0.915,0.07),Vector3(0.151,0.087,0.194),lower)
 	var rider=Node3D.new();body.add_child(rider);rider.position=Vector3(0,0.99,0.075)
-	oval(rider,Vector3(0,0.202,-0.025),Vector3(0.164,0.244,0.111),tint.darkened(0.12))
+	var rider_cloth=Color("#71604b") if neutral else tint.darkened(0.12)
+	oval(rider,Vector3(0,0.202,-0.025),Vector3(0.164,0.244,0.111),rider_cloth)
 	oval(rider,Vector3(0,0.426,-0.062),Vector3(0.087,0.108,0.086),Color("#bfa282"))
 	oval(rider,Vector3(0,0.482,-0.067),Vector3(0.093,0.086,0.093),Color("#68696b"))
 	for x in [-0.173,0.173]:
@@ -55,12 +56,12 @@ static func build(view:Node3D,tint:Color):
 		limb(rider,Vector3(x,-0.15,-0.09),Vector3(x*1.11,-0.31,0.049),0.043,dark)
 	# The left hand remains toward the reins. The active, right hand and shaft
 	# share the exact same swept grip socket, rather than two loose meshes.
-	limb(rider,Vector3(-0.139,0.291,-0.006),Vector3(-0.174,0.177,-0.136),0.047,tint.darkened(0.12))
+	limb(rider,Vector3(-0.139,0.291,-0.006),Vector3(-0.174,0.177,-0.136),0.047,rider_cloth)
 	limb(rider,Vector3(-0.174,0.177,-0.136),Vector3(-0.132,0.160,-0.282),0.039,lower)
 	oval(rider,Vector3(-0.132,0.160,-0.282),Vector3(0.040,0.039,0.046),dark)
 	var shoulder=Vector3(0.139,0.291,-0.006)
 	var elbow=Vector3(0.203,0.155,-0.13)
-	var arm=limb(rider,shoulder,elbow,0.047,tint.darkened(0.12))
+	var arm=limb(rider,shoulder,elbow,0.047,rider_cloth)
 	var forearm=limb(rider,elbow,WRIST,0.039,lower)
 	var socket=Node3D.new();socket.name="LanceGrip";rider.add_child(socket)
 	oval(socket,Vector3.ZERO,Vector3(0.039,0.038,0.048),dark).name="RightGlove"

@@ -159,7 +159,7 @@ static func attach_part(skeleton:Skeleton3D,bone:String,id:String,mesh:Mesh):
 	render.basis=skeleton.get_bone_global_rest(index).basis.orthonormalized().inverse()
 	socket.add_child(render)
 
-static func apply(rig:Node3D,tint:Color)->int:
+static func apply(rig:Node3D,tint:Color,authentic:Mesh=null,actual_grip:Mesh=null,add_coat:bool=true)->int:
 	var bones=rig.find_children("*","Skeleton3D",true,false)
 	if bones.is_empty():return 0
 	var skeleton=bones[0] as Skeleton3D
@@ -174,8 +174,12 @@ static func apply(rig:Node3D,tint:Color)->int:
 		var change=cut_board(body.mesh,guard_bind)
 		if change.is_empty():continue
 		body.mesh=change.mesh
-		attach_part(skeleton,"prop_shield","WardensHeaterShield",heater_shape(tint))
-		attach_part(skeleton,"thigh_l","WardensSurcoatLeft",folded_surcoat(tint,1.0))
-		attach_part(skeleton,"thigh_r","WardensSurcoatRight",folded_surcoat(tint,-1.0))
+		if authentic!=null and actual_grip!=null:
+			attach_part(skeleton,"prop_shield","AuthenticVinishCurvedShield",authentic)
+			attach_part(skeleton,"prop_shield","ExactOriginalShieldGrip",actual_grip)
+		else:attach_part(skeleton,"prop_shield","WardensHeaterShield",heater_shape(tint))
+		if add_coat:
+			attach_part(skeleton,"thigh_l","WardensSurcoatLeft",folded_surcoat(tint,1.0))
+			attach_part(skeleton,"thigh_r","WardensSurcoatRight",folded_surcoat(tint,-1.0))
 		return change.removed
 	return 0

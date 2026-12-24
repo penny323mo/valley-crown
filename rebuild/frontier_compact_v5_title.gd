@@ -1,0 +1,70 @@
+extends RefCounted
+## One ordinary unified product launcher. Older actual slots are optional history.
+var overlay:Control
+var view
+var launcher:Button
+var btns:Array[Button]=[]
+func mount(v):
+	view=v
+	# Promote unified product into the actual existing primary New position.
+	# Preserve old standard New's original pressed callback, moving only its
+	# existing Button to the secondary row and labeling the compatibility path.
+	var old:=v.title_screen.menu.find_child("TitleNewMatch",true,false) as Button
+	var classic:=v.title_screen.menu.find_child("TitleClassic",true,false) as Button
+	if old==null or classic==null or old.get_parent()!=v.title_screen.menu_col or not classic.get_parent() is HBoxContainer:
+		push_error("Unified product primary menu donor missing");return
+	var index:int=old.get_index()
+	var col:VBoxContainer=v.title_screen.menu_col
+	var secondary:=classic.get_parent() as HBoxContainer
+	old.reparent(secondary,false)
+	old.text="舊版戰場";old.custom_minimum_size=Vector2(170,88)
+	old.add_theme_font_size_override("font_size",26)
+	old.add_theme_color_override("font_color",Color("#eee1bc"))
+	old.add_theme_color_override("font_hover_color",Color("#fff2ce"))
+	old.add_theme_color_override("font_pressed_color",Color("#fff2ce"))
+	old.add_theme_stylebox_override("normal",v.title_screen.skin(Color("#202c29"),Color("#887854")))
+	old.add_theme_stylebox_override("hover",v.title_screen.skin(Color("#354840"),Color("#efdaa2")))
+	old.add_theme_stylebox_override("pressed",v.title_screen.skin(Color("#41554a"),Color("#f0d5a1")))
+	launcher=v.title_screen.action(col,"TitleCompactV5","城區攻防",show_selector,true,350.)
+	col.move_child(launcher,index)
+	v.title_screen.layout_menu.call_deferred()
+func panel(heading:String,description:String)->Control:
+	overlay=Control.new();overlay.name="CompactV5Selector";view.title_screen.menu.add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);overlay.mouse_filter=Control.MOUSE_FILTER_STOP
+	var shade=ColorRect.new();shade.color=Color("#101818f0");overlay.add_child(shade);shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);shade.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var centre=Panel.new();overlay.add_child(centre);centre.set_anchors_preset(Control.PRESET_CENTER)
+	centre.offset_left=-390;centre.offset_right=390;centre.offset_top=-238;centre.offset_bottom=238
+	centre.add_theme_stylebox_override("panel",view.title_screen.skin(Color("#202d28"),Color("#bd9b61")))
+	var title=view.title_screen.label(heading,36,Color("#f5e6c2"),true);centre.add_child(title);title.position=Vector2(24,16)
+	var desc=view.title_screen.label(description,22,Color("#b6c4b7"));centre.add_child(desc);desc.position=Vector2(24,70)
+	return centre
+func put(p:Control,id:String,label:String,callback:Callable,primary:bool,at:Vector2,dims:Vector2)->Button:
+	var b:Button=view.title_screen.action(p,id,label,callback,primary,dims.x)
+	b.position=at;b.size=dims;btns.append(b);return b
+func show_selector():
+	if not view.compact_v5_ui_enabled() or not view.title_active or view.transition_pending or is_instance_valid(overlay):return
+	var p=panel("城區攻防","擴張領土 · 採集建造 · 攻陷敵方主城")
+	for i:int in range(3):
+		var count:int=[2,4,6][i];var x:=24.+float(i)*247.
+		put(p,"CompactV5New%d"%count,"%d 人新局\n%d 對 %d"%[count,count>>1,count>>1],func():view.request_compact_v5_new(count),true,Vector2(x,140),Vector2(236,88))
+		var hint:Dictionary=view.compact_v5_continue_hint(count)
+		# Presence is only a transport-header hint, not a valid checkpoint.
+		# Pressing the real action performs one complete typed decode.
+		var b:=put(p,"CompactV5Continue%d"%count,"繼續 %d 人\n讀取時檢查"%count,func():view.request_compact_v5_continue(count,hint.get("sha","")),false,Vector2(x,241),Vector2(236,88));b.disabled=hint.is_empty()
+	put(p,"CompactV5Back","返回",close_selector,false,Vector2(24,355),Vector2(360,88))
+	if view.compact_v5_history_present():put(p,"CompactV5History","舊存檔",show_history,false,Vector2(396,355),Vector2(360,88))
+func show_history():
+	close_selector()
+	var p=panel("舊存檔","沿用原本版本，不會轉換或覆蓋")
+	for ver:int in [2,3,4]:
+		for i:int in range(3):
+			var count:int=[2,4,6][i];var meta:Dictionary=view.compact_history_descriptor(ver,count)
+			var b:=put(p,"CompactHistory%dContinue%d"%[ver,count],"v%d · %d 人"%[ver,count],func():view.request_compact_history_continue(ver,count,meta.get("sha","")),false,Vector2(24.+i*247.,119.+(ver-2)*79.),Vector2(236,72));b.disabled=meta.is_empty()
+	put(p,"CompactV5HistoryBack","返回",return_selector,false,Vector2(24,367),Vector2(732,76))
+func return_selector():
+	close_selector();show_selector()
+func close_selector():
+	for b in btns:view.title_screen.buttons.erase(b)
+	btns.clear()
+	if is_instance_valid(overlay):overlay.hide();overlay.queue_free()
+	overlay=null
