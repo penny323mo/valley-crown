@@ -51,6 +51,73 @@ const canvasWorkPoint = (point,state) => pointIn(point,state.active) &&
   !state.blocked_rects.some(rect=>pointIn(point,rect)) &&
   point[0]>14 && point[0]<830 && point[1]>14 && point[1]<376;
 
+// The calibrated *world* yard identity is retained. If its projected
+// center now falls under the actual HUD, reframe using the real shipping
+// two-finger gesture. Never tap through the HUD, select an easier yard,
+// alter the observer/model, or waive any payment/completion assertion.
+const targetHasMargin=(p,state)=>[-8,0,8].every(dx=>[-8,0,8].every(dy=>canvasWorkPoint([p[0]+dx,p[1]+dy],state)));
+function planCalibratedReframe(state,padIndex) {
+  const pad=state.pads[padIndex];
+  assert(pad&&pad.length===2);
+  // Deterministic candidate translation, largest useful central clearance
+  // first. All gesture coordinates come from the actual observed HUD mask.
+  const shifts=[[0,-96],[0,-72],[0,-120],[0,-48],[0,96],[0,72],[0,120],[0,48],
+    [-96,0],[96,0],[-72,-72],[72,-72],[-72,72],[72,72],[-144,0],[144,0]];
+  for(const [dx,dy] of shifts) {
+    if(!targetHasMargin([pad[0]+dx,pad[1]+dy],state))continue;
+    for(const x of [420,360,480,300,540,240,600])for(const y of [230,200,260,170,140,290]) {
+      const from=[[x-32,y],[x+32,y]];
+      const steps=Array.from({length:7},(_,i)=>from.map(([a,b])=>[Math.round(a+dx*i/6),Math.round(b+dy*i/6)]));
+      if(steps.every(pair=>pair.every(p=>targetHasMargin(p,state))))return {dx,dy,steps};
+    }
+  }
+  return null;
+}
+async function reframeCalibratedPad(page,state,n,padIndex,selected) {
+  const events=[];
+  if(canvasWorkPoint(state.pads[padIndex],state))return {state,events};
+  await page.screenshot({path:save('diagnostic-team-'+n+'-calibrated-pad-obstructed')});
+  for(let attempt=1;attempt<=3;attempt++) {
+    const before=state,plan=planCalibratedReframe(before,padIndex);
+    if(!plan)break;
+    assert.equal(before.pending,'barracks');assert.equal(before.selected,selected);
+    assert.equal(before.players,n);assert.equal(before.sites.length,0);
+    const cdp=await page.context().newCDPSession(page);
+    const send=(type,pair)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pair.map(([x,y],i)=>({x,y,id:41+i}))});
+    try {
+      await send('touchStart',plan.steps[0]);
+      for(const points of plan.steps.slice(1)){
+        await send('touchMove',points);
+        await new Promise(resolve=>setTimeout(resolve,70));
+      }
+    } finally { await send('touchEnd',[]);await cdp.detach(); }
+    await wait(page,serial=>window.__teamWebQA.serial>=serial+2,before.serial,16000);
+    state=await observe(page);
+    // A real two-finger pan is not an implicit placement or command.
+    assert.equal(state.players,n);assert.equal(state.winner,-1);
+    assert.equal(state.pending,'barracks');assert.equal(state.selected,selected);
+    assert.equal(state.sites.length,before.sites.length);
+    const deposited=state.deposited_wood-before.deposited_wood;
+    assert(Number.isInteger(deposited)&&deposited>=0);
+    assert.equal(before.bank[1]+deposited-state.bank[1],0,'camera reframe must not charge for construction');
+    assert(state.focus.some((v,i)=>Math.abs(v-before.focus[i])>0.15),'real camera did not move');
+    assert(Math.abs(state.zoom-before.zoom)<0.05,'constant-separation reframe unexpectedly changed zoom');
+    const target=state.pads[padIndex];
+    assert(Math.hypot(target[0]-before.pads[padIndex][0],target[1]-before.pads[padIndex][1])>14,
+      'calibrated world pad did not move on screen');
+    const event={attempt,padIndex,gesture:plan.steps,from:before.pads[padIndex],to:target,
+      focus:[before.focus,state.focus],zoom:[before.zoom,state.zoom],blockedRects:state.blocked_rects,
+      beforeTick:before.ticks,afterTick:state.ticks,charged:0,selected,statePending:state.pending};
+    events.push(event);
+    console.log(JSON.stringify({phase:'team-calibrated-pad-reframe',n,...event}));
+    await page.screenshot({path:save('diagnostic-team-'+n+'-calibrated-pad-reframe-'+attempt)});
+    if(targetHasMargin(target,state))return {state,events};
+  }
+  console.error(JSON.stringify({phase:'team-calibrated-pad-still-obstructed',n,padIndex,events,final:state}));
+  await page.screenshot({path:save('diagnostic-team-'+n+'-calibrated-pad-hold'),timeout:10000}).catch(()=>{});
+  throw Error('same calibrated yard could not be reached by bounded real two-finger reframe');
+}
+
 // Taking over an already-paid site requires empty hands; paying for new
 // construction may first deliver the selected worker's current bundle.
 const eligibleWorker=(w,allowCargo)=>allowCargo ? w.mode!=='build' : w.can_resume;
@@ -271,14 +338,16 @@ async function diagnostic(page) {
     ready=picked.state;
     await click(page,center(ready.buttons['兵營']));
     await wait(page,()=>window.__teamWebQA.pending==='barracks');
-    const armed=await observe(page);
+    let armed=await observe(page);
     // Keep the live-AI completion test on each map's calibrated plot.
     // In six-seat mode the former index 2 was on the approach used in
     // the captured worker casualty; index 5 is the less exposed back plot.
     // The separate casualty/resume contracts still cover interrupted sites.
     const padIndex=n===6?5:2;
+    const calibrated=await reframeCalibratedPad(page,armed,n,padIndex,selected);
+    armed=calibrated.state;
     assert(canvasWorkPoint(armed.pads[padIndex],armed),
-      'calibrated build plot is outside the usable canvas: '+JSON.stringify({n,padIndex,at:armed.pads[padIndex]}));
+      'calibrated build plot is outside the usable canvas: '+JSON.stringify({n,padIndex,at:armed.pads[padIndex],blocked:armed.blocked_rects}));
     const before=armed.sites.length;
     assert.equal(before,0,'fresh player already owns a construction site');
     await click(page,armed.pads[padIndex]);
@@ -304,7 +373,7 @@ async function diagnostic(page) {
     assert.equal(charged,70,'starting wood + actual worker deposits − ending wood must equal the barracks cost');
     const completion=await completePaidSite(page,n,paid,padIndex,selected);
     await page.screenshot({path:save('diagnostic-team-'+n+'-barracks-complete')});
-    proof.diagnostic.push({players:n,teamButton:chosen,minimapPan:[state.focus,mini.focus],selectedWorker:selected,pan:[state.focus,panned.focus],zoom:[state.zoom,panned.zoom],wood:[armed.bank[1],paid.bank[1]],deposited,charged,padIndex,completion,paidBarracksCompleted:true,openGround:await freeGround(page,n)});
+    proof.diagnostic.push({players:n,teamButton:chosen,minimapPan:[state.focus,mini.focus],selectedWorker:selected,pan:[state.focus,panned.focus],zoom:[state.zoom,panned.zoom],wood:[armed.bank[1],paid.bank[1]],deposited,charged,padIndex,calibratedReframe:calibrated.events,completion,paidBarracksCompleted:true,openGround:await freeGround(page,n)});
   }
   return controls;
 }
