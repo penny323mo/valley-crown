@@ -67,6 +67,19 @@ b3330849267d56ddd3d62a513817506606c2195034411fe05859f0140bff9d8a  COPYRIGHT.txt"
 )
 cp "$src/../game/art/action_characters/licenses/"*.txt "$out/production/notices/"
 # Keep the observer strictly separate from published export bytes.
+# The preserved legacy Realm diagnostic replays target realm.tscn and
+# observe fields on SceneTree.current_scene. Product export above remains
+# untouched; only this disposable diagnostic project is routed to legacy.
+python3 - "$work/project.godot" <<'PYLEGACY'
+from pathlib import Path
+import sys
+p=Path(sys.argv[1]);text=p.read_text()
+legacy='run/main_scene="res://realm.tscn"'
+launcher='run/main_scene="res://frontier_realm_launch.tscn"'
+assert text.count(legacy)+text.count(launcher)==1
+assert text.count('run/main_scene=')==1
+if launcher in text:p.write_text(text.replace(launcher,legacy,1))
+PYLEGACY
 observer=web_observer.gd
 if [[ "${FRONTIER_PARALLEL_HUD:-0}" == 1 ]]; then observer=parallel-observer.gd; fi
 if [[ "${VC_REALM_FOOTPRINT_QA:-0}" == 1 ]]; then

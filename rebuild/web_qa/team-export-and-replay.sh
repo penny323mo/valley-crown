@@ -17,10 +17,14 @@ from pathlib import Path
 import sys
 p=Path(sys.argv[1])
 text=p.read_text()
-old='run/main_scene="res://realm.tscn"'
-assert text.count(old)==1
+# Historical launch scene or R007 explicit product launcher. Only
+# this disposable legacy QA project is changed; never the source tree.
+known=('run/main_scene="res://realm.tscn"','run/main_scene="res://frontier_realm_launch.tscn"')
+assert sum(text.count(x) for x in known)==1
+assert text.count('run/main_scene=')==1
 assert '[autoload]' not in text
-p.write_text(text.replace(old,'run/main_scene="res://frontier_team_view.tscn"'))
+old=next(x for x in known if x in text)
+p.write_text(text.replace(old,'run/main_scene="res://frontier_team_view.tscn"',1))
 PY
 "$engine" --headless --path "$work" --editor --import --quit 2>&1 | tee "$out/team-import.log"
 "$engine" --headless --path "$work" --export-release Web "$site/clean/index.html" 2>&1 | tee "$out/team-clean-export.log"
