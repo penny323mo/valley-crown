@@ -1,0 +1,60 @@
+{
+  "actual_checks": 28,
+  "actual_exit": 0,
+  "actual_failures": 0,
+  "actual_first_natural_tick": {
+    "after": 706,
+    "armed_before_resume": true,
+    "before": 703,
+    "elapsed_ms": 314,
+    "process_enabled": true
+  },
+  "actual_gather_delivery": {
+    "actual_tick": 896,
+    "delivered": [
+      {
+        "amount": 8,
+        "crop_origin": -1,
+        "kind": 0,
+        "tick": 896,
+        "worker": 1
+      }
+    ],
+    "kind": 0,
+    "left_after": 186,
+    "left_before": 218,
+    "source": 0,
+    "worker": 1
+  },
+  "actual_overwrite": {
+    "bank": [
+      289,
+      262,
+      200
+    ],
+    "payload_sha256": "a90a8a70a5e2c6f96e6fbaceecaf93bca6125721c3bdb8ecebebebc0834e9180",
+    "tick": 896,
+    "transport_sha256": "65ab93ae620ad10246298929b3669cf33dd3d5e02035b4f026d827da24d7e953"
+  },
+  "actual_paid_hire": {
+    "before_workers": 7,
+    "debit": [
+      35,
+      15,
+      0
+    ],
+    "order_tick": 706,
+    "ready_tick": 826
+  },
+  "actual_second_natural_tick": {
+    "after": 899,
+    "before": 896
+  },
+  "exit_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "genuine_sibling_slot_count_preserved": 9,
+  "log_sha256": "70358bc821f5009f7593481734e13dddd68a4414e290570f8378c404bf0c2fe1",
+  "new_target_slot_only_changed": true,
+  "receipt_sha256": "4ad00107711ee6637a943ba4f88d07c6e67c5b03955f9eaa98209223d0c6c440",
+  "scope": "actual Godot headless Button signal natural process after genuine cold Continue; not raw mobile/Web",
+  "source_patch_sha256": "290014ab4a9ff64d5f815d885a3f229447544a034df731b4fab74299a5b42a15"
+}
