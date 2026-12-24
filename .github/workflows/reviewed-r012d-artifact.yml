@@ -1,0 +1,62 @@
+name: Export reviewed immutable Valley Crown runtime (artifact only)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/r012d/approved.json
+permissions:
+  contents: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require explicit immutable source pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+            test "$changes" = '.github/vc-artifact/r012d/approved.json'
+          fi
+          test -s .github/vc-artifact/r012d/approved.json
+          python3 -m venv "$RUNNER_TEMP/vc-verifier"
+          "$RUNNER_TEMP/vc-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-verifier/bin" >>"$GITHUB_PATH"
+      - name: Exact artifact-only build
+        run: |
+          cd .github/vc-artifact/r012d
+          sha256sum -c SHA256SUMS
+          bash prepare-pins.sh
+          python3 validate-approved-pin.py
+          bash build-ci.sh "$RUNNER_TEMP/vc-exact-candidate"
+      - name: Artifact only (not a public release or Pages)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reviewed-valley-crown-exact-candidate
+          path: |
+            ${{ runner.temp }}/vc-exact-candidate/candidate/release.zip
+            ${{ runner.temp }}/vc-exact-candidate/candidate/candidate-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Retain exact build/check/ancestry logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: actual-vc-exact-build-logs
+          path: |
+            ${{ runner.temp }}/vc-exact-candidate/*.log
+            ${{ runner.temp }}/vc-exact-candidate/*.exit
+            ${{ runner.temp }}/vc-exact-candidate/main-*.json
+          if-no-files-found: warn
+          retention-days: 14
