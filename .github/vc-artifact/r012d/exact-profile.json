@@ -1,0 +1,106 @@
+{
+  "actual_decode_receipt_sha256": "722b89433077839a91b017ed30b4d518a5a5e690b3344fef655d595998949859",
+  "actual_diagnostic_raw_web_receipt_sha256": "aae81bb708b5dca904120e3c7e843bfd807925b5005fb161b73cc70f6d102403",
+  "actual_diagnostic_raw_web_scope": "2P844 raw title/New actual field, raw singleton worker30/30 and enabled barracks70, no-save Pause/Resume, 7 actual empty storage checks, zero errors; no full match or public deployment",
+  "actual_native_render_receipt_sha256": "5e3a619157be4ac5ca1193d11ada16d4b77beb301e184e83ddcefd163e2d1214",
+  "actual_strict_id_collision_receipt_sha256": "294257b4e14503f584a3c301c859a0903b19e081f1b57c32f88c7fe916f3f4a6",
+  "diagnostic_pack": {
+    "bytes": 51355632,
+    "sha256": "e494485d9b74ad3df5d2ce73f58e3bcfce496059cca7c3acf20a27ecbb7b4d5d"
+  },
+  "prior_pack": {
+    "bytes": 51355600,
+    "sha256": "45238421e5852ac52e82a11b722ca793ad2e1da549a3a2d0831d3545450697f5"
+  },
+  "private_diagnostic_site_audit_sha256": "167e9c962da5e90b16235f4b576c305d444782f8a4a75a401fd181af92c0a2f1",
+  "publication": false,
+  "schema": "vc-r012d-exact-canonical-profile-reviewed-source-v1",
+  "source_commit": "be123780394215a93f7909404eabb1e95d5c056b",
+  "source_tree": "c8b26d6da8a665b201bfa39729c1774a6dc24217",
+  "state": "reviewed exact whole profile source; fresh artifact still requires all unchanged strict gates and independent actual Web proof",
+  "strict_id_collision_gate_unchanged": true,
+  "strict_prior_failure_retained": true,
+  "three_scene_rows": {
+    ".godot/imported/covered-ram-game.glb-2b3f293cdd6bfd45b417ed6e698b9c04.scn": {
+      "actual_canonical": {
+        "bytes": 344403,
+        "sha256": "0fea4f511025c69203e1a2cf22b040eaed4c9caa83e16e392477118534ffd2ee"
+      },
+      "exact_angle_changes": [
+        {
+          "channel": "compressed normal/tangent axis-angle W",
+          "format": 34896613399,
+          "new_word": 7709,
+          "offset": 116292,
+          "old_word": 7708,
+          "vertex": 559,
+          "vertex_count": 5868
+        },
+        {
+          "channel": "compressed normal/tangent axis-angle W",
+          "format": 34896613399,
+          "new_word": 7709,
+          "offset": 122692,
+          "old_word": 7708,
+          "vertex": 1359,
+          "vertex_count": 5868
+        }
+      ],
+      "old_canonical": {
+        "bytes": 344403,
+        "sha256": "692ca3c48553ec5d224188287e0757fb04c2e97d43710c878155fd0479a3fd1c"
+      }
+    },
+    ".godot/imported/fort.gltf-10b00b4f73055382be6b469ca63b1565.scn": {
+      "actual_canonical": {
+        "bytes": 612460,
+        "sha256": "f3429dfcba841eec26716f8291d228f84825d29eb9dc9423d6a58f3683251c12"
+      },
+      "exact_angle_changes": [
+        {
+          "channel": "compressed normal/tangent axis-angle W",
+          "format": 34896613431,
+          "new_word": 58335,
+          "offset": 92527,
+          "old_word": 58336,
+          "vertex": 200,
+          "vertex_count": 620
+        },
+        {
+          "channel": "compressed normal/tangent axis-angle W",
+          "format": 34896613431,
+          "new_word": 53929,
+          "offset": 351634,
+          "old_word": 53928,
+          "vertex": 103,
+          "vertex_count": 1846
+        }
+      ],
+      "old_canonical": {
+        "bytes": 612460,
+        "sha256": "59a263fdaea75075d67d4ea5aba6aca861277216a9dcfe3bae2aa0ca23f7fc26"
+      }
+    },
+    ".godot/imported/siege-workshop.glb-ceb2d1a267290e10bcc4c5b7457fbd09.scn": {
+      "actual_canonical": {
+        "bytes": 115221,
+        "sha256": "0d4d47380f150a1f89492d60ff3cc1a3e3e93c23c3e0b6bb7bbca4873e889b54"
+      },
+      "exact_angle_changes": [
+        {
+          "channel": "compressed normal/tangent axis-angle W",
+          "format": 34896613383,
+          "new_word": 54894,
+          "offset": 99942,
+          "old_word": 54893,
+          "vertex": 358,
+          "vertex_count": 480
+        }
+      ],
+      "old_canonical": {
+        "bytes": 115221,
+        "sha256": "ccc504fd679c4c89cd654efef422d9409ca95bfee820583db28502035a81946a"
+      }
+    }
+  }
+}

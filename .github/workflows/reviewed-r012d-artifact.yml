@@ -7,6 +7,7 @@ on:
       - .github/vc-artifact/r012d/approved.json
       - .github/vc-artifact/r012d/retry-auth-v1.json
       - .github/vc-artifact/r012d/retry-diagnostic-v2.json
+      - .github/vc-artifact/r012d/retry-exact-profile-v3.json
 permissions:
   contents: read
 concurrency:
@@ -34,6 +35,8 @@ jobs:
                 test -s .github/vc-artifact/r012d/retry-auth-v1.json ;;
               .github/vc-artifact/r012d/retry-diagnostic-v2.json)
                 test -s .github/vc-artifact/r012d/retry-diagnostic-v2.json ;;
+              .github/vc-artifact/r012d/retry-exact-profile-v3.json)
+                test -s .github/vc-artifact/r012d/retry-exact-profile-v3.json ;;
               *) echo "Exactly one approved build or reviewed retry pin must be the only changed file"; exit 1 ;;
             esac
           fi

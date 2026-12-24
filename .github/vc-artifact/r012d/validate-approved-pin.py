@@ -24,3 +24,12 @@ if diagnostic.exists():
  expected={'schema':'vc-r012d-failed-pack-diagnostic-retry-v2','source_commit':want['source_commit'],'previous_failed_run':51678254879,'previous_failed_job':159747064536,'failure':'actual fresh official pack canonical mismatch at covered-ram-game imported scene','artifact_only':True,'publish':False,'retain_failed_pack_diagnostic_only':True,'strict_audit_unchanged':True}
  assert x==expected,'wrong diagnostic retry pin'
  print('Exact reviewed FAILED diagnostic retry; strict gate unchanged and publication explicitly false.')
+
+profile=D/'retry-exact-profile-v3.json'
+if profile.exists():
+ assert diagnostic.exists() and retry.exists(),'prior reviewed retry pins missing'
+ x=json.loads(profile.read_text())
+ expected={'schema': 'vc-r012d-reviewed-exact-profile-retry-v3', 'source_commit': 'be123780394215a93f7909404eabb1e95d5c056b', 'previous_failed_run': 51678772086, 'previous_failed_job': 159748775642, 'failed_diagnostic_artifact_sha256': 'fb101ba8fe6d3c07c89e79078f231899b9ef921972292c29a8d764a3633e233d', 'exact_profile_sha256': '45428fb5fe1a5e92a81cd420330996371bfe69ead613610c5c058a0c944f32fd', 'actual_decode_receipt_sha256': '722b89433077839a91b017ed30b4d518a5a5e690b3344fef655d595998949859', 'actual_native_render_receipt_sha256': '5e3a619157be4ac5ca1193d11ada16d4b77beb301e184e83ddcefd163e2d1214', 'actual_diagnostic_raw_web_receipt_sha256': 'aae81bb708b5dca904120e3c7e843bfd807925b5005fb161b73cc70f6d102403', 'strict_id_collision_gate_unchanged': True, 'artifact_only': True, 'publish': False}
+ assert x==expected,'wrong reviewed exact profile retry pin'
+ assert H(D/'exact-profile.json')==x['exact_profile_sha256']
+ print('Exact reviewed complete canonical profile retry; original ID/reference gate and publication false unchanged.')
