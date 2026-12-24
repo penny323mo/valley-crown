@@ -1,0 +1,10 @@
+{
+  "artifact_only": true,
+  "authentication": "ephemeral same-repository built-in token contents:read only",
+  "failure": "initial public unauthenticated compare HTTP 403 before source fetch",
+  "previous_failed_job": 159745529731,
+  "previous_failed_run": 51677796290,
+  "publish": false,
+  "schema": "vc-r012d-compare-auth-retry-v1",
+  "source_commit": "be123780394215a93f7909404eabb1e95d5c056b"
+}
