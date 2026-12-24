@@ -1,0 +1,90 @@
+{
+  "source_asset": "Poly Haven Modular Fort 01",
+  "author": "Rico Cilliers",
+  "license": "CC0-1.0",
+  "source_url": "https://polyhaven.com/a/modular_fort_01",
+  "license_url": "https://polyhaven.com/license",
+  "repository_source_provenance": "art/REALM-FORT-PROVENANCE.json",
+  "original_repository_path": "art/fort/fort.gltf",
+  "original": {
+    "bytes": 46032,
+    "sha256": "5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e"
+  },
+  "derived_repository_path": "art/fort/fort_curtain.gltf",
+  "derived": {
+    "bytes": 46023,
+    "sha256": "4f371cb63a571edcf1dadd658b91f99ff511e7cd7f23554af387f9166ef133df"
+  },
+  "operation": "Byte-preserving replacement of the single scene root list [1,2,6,12,17] with [10,14]. All remaining JSON bytes and every mesh, accessor, buffer view, node transform, material, image URI, sampler are exact; original file remains untouched.",
+  "original_scene_roots": [
+    1,
+    2,
+    6,
+    12,
+    17
+  ],
+  "derived_scene_roots": [
+    10,
+    14
+  ],
+  "new_donors": [
+    {
+      "node_index": 10,
+      "name": "modular_fort_01_wall_thin_straight_04",
+      "mesh_index": 10,
+      "surfaces": 2,
+      "triangles": 622
+    },
+    {
+      "node_index": 14,
+      "name": "modular_fort_01_wall_thin_straight_03",
+      "mesh_index": 14,
+      "surfaces": 2,
+      "triangles": 406
+    }
+  ],
+  "expected_batched_triangle_count": 1650,
+  "unchanged_relative_dependencies": {
+    "modular_fort_01.bin": {
+      "bytes": 1288144,
+      "sha256": "de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57"
+    },
+    "textures/modular_fort_01_wall_nor_gl_1k.jpg": {
+      "bytes": 97986,
+      "sha256": "116100efedc8f990668d3cfae1a333f1abe7ec6db320ffa9ac480572a03d156f"
+    },
+    "textures/modular_fort_01_wall_diff_1k.jpg": {
+      "bytes": 89095,
+      "sha256": "1f23f1c2579db66f7ab6fe2761a386088d6d08a3be14658291c16bbd3e2674d1"
+    },
+    "textures/modular_fort_01_wall_arm_1k.jpg": {
+      "bytes": 70614,
+      "sha256": "4cfe98a10168a9dc121314606226bc040fd6e2b307c28d0913f209fa62604a9d"
+    },
+    "textures/modular_fort_01_trim_nor_gl_1k.jpg": {
+      "bytes": 73536,
+      "sha256": "93a3a18f2a36b55a4573456afd620e8d25a7451595f9cd872d8c428489e07c00"
+    },
+    "textures/modular_fort_01_trim_diff_1k.jpg": {
+      "bytes": 81420,
+      "sha256": "b56d7e6db1f01f68a5900eb619aa7cd74ca81e76476eda97f4c86126967292c6"
+    },
+    "textures/modular_fort_01_trim_arm_1k.jpg": {
+      "bytes": 52161,
+      "sha256": "3c194b82b0924759f71d6f7d0c9c3db74eb008f94d4649f033c7503bdeeca4cb"
+    },
+    "textures/modular_fort_01_plaster_nor_gl_1k.jpg": {
+      "bytes": 113013,
+      "sha256": "17339c4f0c69ff50519954ff28fb73be07f801e476312f7be5b6d3a3cb6e25f3"
+    },
+    "textures/modular_fort_01_plaster_diff_1k.jpg": {
+      "bytes": 78240,
+      "sha256": "185b41f9aec0893b30775868d38c60c86b3e789bccda9cdb6755b7e04d1b2967"
+    },
+    "textures/modular_fort_01_plaster_arm_1k.jpg": {
+      "bytes": 42573,
+      "sha256": "f53d586872372b19d7beb837d6f879b9dc579216540feadad80ab68dbcd1dd06"
+    }
+  },
+  "scope": "Scene selection only; no new asset download, binary or texture copying; no native import or engine execution by author."
+}
