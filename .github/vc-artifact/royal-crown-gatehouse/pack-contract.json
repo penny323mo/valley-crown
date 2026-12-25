@@ -1,0 +1,88 @@
+{
+  "donor_actual_artifact": {
+    "activation_commit": "a1b7cdd80a44724cb370198263aee1991614da2f",
+    "actual_independent_artifact_pass": true,
+    "artifact_id": 17843797339,
+    "cache_application_sha256": "90c78f9413ac8f2cb54a8fa06192a3f6543c21cfd9d4bbff0ac8c97d9abf9c19",
+    "independent_audit_sha256": "1b6a2e2211afc7bf9410cac0f4dbfb64644925fde65b56ef9ad9c7ad034960b7",
+    "inner": {
+      "bytes": 64316601,
+      "sha256": "602dbae5ab527790f596bbce777ff9adf878d9907785c761ee86a927154323d5"
+    },
+    "job_id": 160055647559,
+    "name": "high-marches-ordinary-exact-reference-NOT-PUBLIC",
+    "outer": {
+      "bytes": 64936822,
+      "sha256": "f2085bd7c849c3ed665dc3739718e0ad8587d21e97eb0c9de636525b47337a09"
+    },
+    "pack": {
+      "bytes": 55372344,
+      "sha256": "0371332a4510c689ca4bb8ce40919a2ba50b4d5128ca87410dce10207780f248"
+    },
+    "pack_audit_sha256": "29654a6709ff252faf3c437ceaf0d1b18f94d6ab15af251ec51c9acef27f61bd",
+    "reference_audit_sha256": "03f863d7eb916ae70d2887aad0a4ae968eb66f7c883ebfcc49ca60d88c11fc9b",
+    "run_id": 51773312514
+  },
+  "exact_other_old_entries_expected": 1486,
+  "expected_additions": [
+    "frontier_neutral_crown_precinct.gd.remap",
+    "frontier_neutral_crown_precinct.gdc"
+  ],
+  "expected_changed_old": [
+    ".godot/uid_cache.bin",
+    "frontier_v10_regional_royal_product_landscape_view.gdc"
+  ],
+  "expected_pck_count": 1490,
+  "expected_scene_count": 43,
+  "expected_shell_count": 14,
+  "expected_site_files": 60,
+  "expected_uid_count": 714,
+  "native_scope": {
+    "headless2": "019da384b114a8e2bc516bbf0e7752f8899a99044319205802d15a2a72c3d4e4",
+    "headless4": "a8cdd72bd3286c9c55cdeae0d7840badb5fe04bec446ad85a7d7889ef7b565c5",
+    "headless6": "4c6b995c31f663992df75f8daff5fc43fb36b3599494b1662d7907c4c6e7e4df",
+    "headless_total": 136,
+    "native4": "26aa97f5e1d4d4d70941bc44649543a23c715ee02dddda54b57a803499aa949a",
+    "native_total": 52,
+    "scope": "actual native Adaptive 4P lawful current sight gatehouse and teardown; controlled all2/4/6 model and no broad phone or full match claim",
+    "uid": "b6c5e00853abe6f45f61b35877222b8808f2e8b60236e8720ef31b47c95adcf5"
+  },
+  "new_uid_source": {
+    "uid://bm0ch0mbbas6s": "frontier_neutral_crown_precinct.gd.uid"
+  },
+  "old_scene_count": 43,
+  "old_uid_exact_plus1": true,
+  "prospective_donor_source_commit": "625a8727ca801138be955a50c88616949c774460",
+  "prospective_donor_source_tree": "d1ff7fbe3cae5ee25c58b4a5179e727b73f8d69e",
+  "publish": false,
+  "release_ready": false,
+  "schema": "vc-royal-crown-gatehouse-pack-contract-v1",
+  "source_commit": "7e59f5e4c81159238cef12f335dc4cf36aed1ec2",
+  "source_count": 1493,
+  "source_manifest_sha256": "945796d6f860c4bc0b8aa8ae426a688c9c89e9d00b3cd5679d0ba71d62d7585c",
+  "source_tree": "129430258cc1dd7dae8147020084a963d166f19b",
+  "unchanged_notice_files": [
+    "art/REALM-THIRD-PARTY-NOTICES.txt",
+    "art/GODOT-COPYRIGHT.txt",
+    "art/LANDSCAPE-CREDITS.md",
+    "art/GODOT-LEGACY-NOTICES.txt",
+    "art/ASSET-CREDITS.md",
+    "art/GODOT-LICENSE.txt",
+    "art/frontier_donor/ASSET-CREDITS.txt",
+    "art/strongholds/stone-keep-ensemble-credits.txt",
+    "art/strongholds/forecourt/SOURCE-CREDITS.md",
+    "art/frontier_units/licenses/quaternius-ual2.txt",
+    "art/frontier_units/licenses/quaternius-outfits.txt",
+    "art/frontier_units/licenses/kaykit-animations.txt",
+    "art/frontier_units/licenses/quaternius-base.txt",
+    "art/frontier_units/licenses/quaternius-ual.txt",
+    "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+    "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+    "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+    "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+    "ui/WOODLOT-PORTRAIT-CREDITS.md",
+    "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+    "ui/fonts/NOTO-LICENSE.txt",
+    "ui/fonts/ROYAL-FONT-CREDITS.md"
+  ]
+}
