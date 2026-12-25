@@ -1,0 +1,78 @@
+{
+  "artifact_only": true,
+  "changed_gdc": [
+    "frontier_v9_bounded_coherent_landscape_view.gdc",
+    "frontier_v9_pocket_tactical_console.gdc"
+  ],
+  "console_proof_pins": {
+    "combined-headless-actual/cold-receipt.json": "6fc1e3af88a3c424f671a9a60896632ee620dc24e7ab98259af7d79bfb5a0bd4",
+    "combined-headless-actual/food-pan-receipt.json": "a7d9ecc3be6678b93b38e1a01f41357b63a0441990dd5eb0b37270e731ed3eb4",
+    "combined-headless-actual/geometry-receipt.json": "8e470106eb3d6d0f3dfd93a94b7cbca0ca4d3bf5514ce57c2cf25febe361f8a8",
+    "native-matched-baseline2-568/receipt.json": "fdda1bf88a5fb53a92f567d90136b03ea9c8c85e063b62716806df240908b71c",
+    "native-matched-baseline4-844/receipt.json": "322893698903d49ccd77d4bf65d44683294f7622413baf99d368045feb0b8d8e",
+    "native-matched-baseline6-568-prior-scope/receipt.json": "2ca978daf8619301f05f6cc3c476f714d2b669a04157af55fabce3ccecdfb7c4",
+    "native-matched-candidate2-568/receipt.json": "31810f29bbe5069c16b9bbea6a53b2f95028d48f220eea0b821cafd13b9e958e",
+    "native-matched-candidate4-844/receipt.json": "c89f987721dcca83c627f969785509bba39c5b8965a156918090ffbe27bff33b",
+    "native-matched-candidate6-568-prior-scope/receipt.json": "ee8190a4ab50d39ac9550fadea3ff1818b7bfe53e9c1f461c60a419b798c864a"
+  },
+  "donor_activation_commit": "e3b1845789329d104aab72239b099f78c89307ba",
+  "donor_artifact_id": 17827856407,
+  "donor_artifact_name": "r050-combat-exact-reference-NOT-PUBLIC",
+  "donor_audit_sha256": "b6bc85804deb45957123c4f429c6906e82479554d3bd0f8702dc596fdf6a6122",
+  "donor_cache_sha256": "bb24edc4f2a05dfb4cc724276926c8af33b663e81798998f1d2f34c084c31eb7",
+  "donor_independent_audit_sha256": "ce973371c61dd3c354f1bc0991f324341f5c07587ebbe0a069c72e04bb36aff3",
+  "donor_inner": {
+    "bytes": 62996149,
+    "sha256": "f229df5fcf77d0ec1a348099ce677b1548b858c1042138f373417a32c22429d7"
+  },
+  "donor_job_id": 159924876880,
+  "donor_outer": {
+    "bytes": 63250611,
+    "sha256": "100f9e30b804622102c4835415ed441032c65676f47d680697be7986168d9b60"
+  },
+  "donor_pack": {
+    "bytes": 53989128,
+    "sha256": "3d4b5676d4943f7109c71c8d99edf750e99cc38de1d7a8dce3746ca69731c30d"
+  },
+  "donor_run_id": 51732606029,
+  "donor_source_commit": "a453647d306163890f8dd5bfd19b4887b6c83c39",
+  "donor_source_tree": "eac56d8b78a6d858401ac8dd61fcffed037dc6f1",
+  "entry_count": 1175,
+  "existing_notice": "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+  "official_runtime_names": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.icon.png",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm"
+  ],
+  "official_shell_config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "index",
+    "experimentalVK": false,
+    "fileSizes": {
+      "index.pck": 51660868,
+      "index.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "official_shell_normalized_sha256": "10477f9a503a13dbcb52b477ed05e6c43fa698b04d4cfb6d9acf070f12132b75",
+  "publish": false,
+  "scene_reuse_only": 36,
+  "schema": "vc-r050b-bounded-battle-console-exact-reference-only-v1",
+  "source_commit": "bf74910dd2d521f19d05e86e43055ac3aa2efbea",
+  "source_count": 1181,
+  "source_manifest_sha256": "9b236ce112177d7a728aa6c50d99844db6d479beabe044ac804a76ab14e702e3",
+  "source_parts": 2,
+  "source_tree": "cdcab9fd3733479eb9ebcf8e826b56a728265d35",
+  "uid_count": 561
+}
