@@ -4,6 +4,7 @@ var overlay:Control
 var view
 var launcher:Button
 var regional_button:Button
+var meandering_button:Button
 var btns:Array[Button]=[]
 func mount(v):
 	view=v
@@ -54,7 +55,13 @@ func show_selector():
 		var b:=put(p,"CompactV5Continue%d"%count,"繼續 %d 人\n讀取時檢查"%count,func():view.request_compact_v5_continue(count,hint.get("sha","")),false,Vector2(x,241),Vector2(236,88));b.disabled=hint.is_empty()
 	var host=view.get_parent()
 	var regional_ok:bool=is_instance_valid(host) and host.has_method("offer_regional_product") and host.offer_regional_product(view,self)
-	if regional_ok:
+	var river_ok:bool=regional_ok and host.has_method("offer_river_product") and host.offer_river_product(view,self)
+	if river_ok:
+		put(p,"CompactV5Back","返回",close_selector,false,Vector2(24,355),Vector2(174,88))
+		regional_button=put(p,"CompactV5RegionalProduct","大地戰場\n加大地圖",request_regional_choice,false,Vector2(210,355),Vector2(174,88))
+		meandering_button=put(p,"CompactV5MeanderingProduct","曲流戰區\n標準規則",request_meandering_choice,false,Vector2(396,355),Vector2(174,88))
+		if view.compact_v5_history_present():put(p,"CompactV5History","舊存檔",show_history,false,Vector2(582,355),Vector2(174,88))
+	elif regional_ok:
 		put(p,"CompactV5Back","返回",close_selector,false,Vector2(24,355),Vector2(236,88))
 		regional_button=put(p,"CompactV5RegionalProduct","大地戰場\n加大地圖",request_regional_choice,false,Vector2(271,355),Vector2(236,88))
 		if view.compact_v5_history_present():put(p,"CompactV5History","舊存檔",show_history,false,Vector2(518,355),Vector2(236,88))
@@ -73,6 +80,7 @@ func return_selector():
 	close_selector();show_selector()
 func close_selector():
 	regional_button=null
+	meandering_button=null
 	for b in btns:view.title_screen.buttons.erase(b)
 	btns.clear()
 	if is_instance_valid(overlay):overlay.hide();overlay.queue_free()
@@ -82,3 +90,8 @@ func request_regional_choice():
 	if not is_instance_valid(regional_button) or regional_button.disabled:return
 	var host=view.get_parent()
 	if is_instance_valid(host) and host.has_method("request_regional_product"):host.request_regional_product(view,self)
+
+func request_meandering_choice():
+	if not is_instance_valid(meandering_button) or meandering_button.disabled:return
+	var host=view.get_parent()
+	if is_instance_valid(host) and host.has_method("request_river_product"):host.request_river_product(view,self)
