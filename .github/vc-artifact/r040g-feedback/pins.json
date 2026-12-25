@@ -1,0 +1,68 @@
+{
+  "artifact_only": true,
+  "changed_gdc": "frontier_v9_pocket_tactical_console_view.gdc",
+  "donor_artifact_id": 17820143920,
+  "donor_artifact_name": "r040f-district-exact-reference-NOT-PUBLIC",
+  "donor_audit_sha256": "70e9819d97293e641a87a6e0a9daaf23ca76144798f64263a6c8ef46245737ca",
+  "donor_cache_sha256": "f17760193ce67998c6f906f693b165ca3c4615b3332e4cc0434037dc249344cb",
+  "donor_independent_audit_sha256": "4ac038d78f1b8ca211da8264af6f2ba83125cf1ab04c8ed7ffa9dacffa1408d7",
+  "donor_inner": {
+    "bytes": 60707026,
+    "sha256": "cdb22e5ec53c3940eede685555211bfb0ae171fdf68f829f630cb7cac92039a1"
+  },
+  "donor_job_id": 159868500284,
+  "donor_outer": {
+    "bytes": 60946541,
+    "sha256": "ae6b215ce9310f2fbc5a27bafaf623db558a6c01dc50e288b066552813eccc0e"
+  },
+  "donor_pack": {
+    "bytes": 51657988,
+    "sha256": "165b0e4a74750d5a9812b4b869f1f30d4e7f3c3e94c6b1c1c6909d05c9c48379"
+  },
+  "donor_run_id": 51715208906,
+  "donor_source_commit": "7b92617684402105cefe0618d8215af5559287cd",
+  "donor_source_tree": "06310c817984abf94abd1c1097655ff8a0cafe19",
+  "entry_count": 1103,
+  "feedback_headless_sha256": "5c4c6135c1ad7b8519b8a22753ccbef2a9fa69609bb7a728c103b057c9085ee9",
+  "feedback_native_matched_sha256": "c0776b059e4895838a66caeb9e789c152449e40acd4cdd1653e4af6f9586eeab",
+  "integrated_headless_sha256": "60732914875e27ed9ed0aa9b6349cc5747ac8acde479d3f694be771525a89687",
+  "native6_receipt_sha256": "74862e6c314fc36171e04584b6f501c6d30c2f677e23c102b46db4b6b7e2e551",
+  "native_receipt_sha256": "c5227003a7f5e249e1406e6ab3e28b452722c808607e0c0942ccb03b6bc548dc",
+  "official_runtime_names": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.icon.png",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm"
+  ],
+  "official_shell_config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "index",
+    "experimentalVK": false,
+    "fileSizes": {
+      "index.pck": 51657988,
+      "index.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "official_shell_normalized_sha256": "10477f9a503a13dbcb52b477ed05e6c43fa698b04d4cfb6d9acf070f12132b75",
+  "publish": false,
+  "scene_reuse_only": 34,
+  "schema": "vc-r040g-bounded-direct-move-feedback-exact-reference-only-v1",
+  "source_commit": "d7753c246676b04a2d7540183a867d1e4ca1ebb0",
+  "source_count": 1109,
+  "source_manifest_sha256": "ba6abd0ae7d1d67bcf75625626622f3b5e9839b216d0a23dea0fa6a49a8ec467",
+  "source_parts": 2,
+  "source_tree": "2523e30ea4b77a07a520c9a6da9b49e4113be669",
+  "typed_cold_sha256": "8b2b4fbb02f15134cbd00b95ec4ee75bea7c90ab063819cc3dbffa6106bc852e",
+  "uid_count": 526
+}
