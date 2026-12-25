@@ -1,0 +1,68 @@
+name: Private R137 Crossroads actual browser qualification (no publication)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/vc-qa/r137-crossroads-web/approved.json']
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: valley-crown-private-r137-crossroads-web
+  cancel-in-progress: false
+jobs:
+  actual-web:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        count: [2,4,6]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-review-approved marker and exact source payload
+        run: |
+          set -eu
+          Q=.github/vc-qa/r137-crossroads-web
+          test "$(git diff --name-only HEAD^ HEAD)" = "$Q/approved.json"
+          cd "$Q"
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          a=json.loads(Path('approved.json').read_bytes())
+          assert a['approved_scope']=='actual-private-r137-crossroads-web-2-4-6-no-publish'
+          assert a['publish'] is False and a['release_ready'] is False
+          assert a['image']=='node:24.24.0-trixie@sha256:66535e914b6d0423303e53d66b90cf7be93b2a7b2698ae898d3c41006074ba72'
+          for field,f in [('reviewed_payload_sha256','SHA256SUMS'),('pin_sha256','pin.json')]:
+              assert a[field]==hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          PY
+          sha256sum -c SHA256SUMS
+      - name: Materialize only exact privately built official R137 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r137-crossroads-web"
+          mkdir -p "$RUNNER_TEMP/vc-r137-work/qa"
+          cp "$Q"/{actual_crossroads.cjs,civic-pair-slot-inspect.cjs,crossroads-slot-inspect.cjs,anchors.json,genuine-seed-state.json,run_in_debian.sh,pin.json,npm-public-pins.jsonl} "$RUNNER_TEMP/vc-r137-work/qa/"
+          python3 "$Q/materialize_official.py" "$Q/pin.json" "$RUNNER_TEMP/vc-r137-work/sites"
+      - name: Actual ordinary raw touchscreen New, Cancel, Save, cold Continue and Resume
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r137-crossroads-web"
+          IMAGE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["image"])' "$Q/approved.json")
+          docker pull "$IMAGE"
+          docker run --rm --platform linux/amd64 -e COUNT="${{ matrix.count }}" -v "$RUNNER_TEMP/vc-r137-work:/work" "$IMAGE" bash /work/qa/run_in_debian.sh
+      - name: Retain only actual small screenshots, environment and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-r137-private-crossroads-${{ matrix.count }}p-actual-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-r137-work/evidence/
+            ${{ runner.temp }}/vc-r137-work/environment/
+          if-no-files-found: warn
+          retention-days: 14
