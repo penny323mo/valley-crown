@@ -1,0 +1,77 @@
+{
+  "artifact_only": true,
+  "changed_gdc": [
+    "frontier_team_view.gdc",
+    "frontier_v9_bounded_coherent_landscape_view.gdc"
+  ],
+  "combat_legacy_2_sha256": "f56114e8026e2c9bc03264801e38684ab2a54d376edaad9243ce92de02191fff",
+  "combat_legacy_guarded4_sha256": "341113972f4e44bd50c31542d439f12500cc6b24979ca09ae236f35833012dcf",
+  "combat_native_4_A0_sha256": "dc888e9de3b04b17bc73137973c0d84539b28efe8e6875ef55a31276410dea6a",
+  "combat_native_4_B_sha256": "62e08010846c0953833ddb5b3d6a4faebbf18cabc8a2c8bacba2f4eb46ae34cd",
+  "combat_native_6_A0_sha256": "b226b78138b96774c878550fc236b789628a68e36be0c9ea39fe88e8edc26092",
+  "combat_native_6_B_sha256": "8ee3c16440bfbd8aa2cd9562391cd3ab2f340c3586d40a54373419c840c1273b",
+  "combat_native_stage_scope_diff_sha256": "7b32798a6510e2f0cf0fb8aebde5085522e6754f1cf7462f22db7f13b03afa19",
+  "combat_natural_4_sha256": "34bda9d754ff4104d7f2a125c60df740b85f8e34d6a3af526d5d4589e81b2599",
+  "donor_activation_commit": "602f9090d812f1fab84e183eb875cae3ece85043",
+  "donor_artifact_id": 17824949596,
+  "donor_artifact_name": "r049-formation-exact-reference-NOT-PUBLIC",
+  "donor_audit_sha256": "c605f99c1d0a27d08c7fbd3e19e655cc8d873d667c11cb196018481501ecc36f",
+  "donor_cache_sha256": "a22f8f693aaef1bf8aeb37ddfddd97d893cf7f35f04d234be5fe8a0e7b45473b",
+  "donor_independent_audit_sha256": "aa27b99419f69f468e654a0f9b1dfc9aaf0d8620bf68108486ccb8d144f17e7a",
+  "donor_inner": {
+    "bytes": 62991772,
+    "sha256": "afa3705a706834ea9ff24bf0952a2ce8d9bc831b4bbb64dc7a25bc85007248b8"
+  },
+  "donor_job_id": 159910011906,
+  "donor_outer": {
+    "bytes": 63245554,
+    "sha256": "6857a4f7565e4279a648bed4e6ccdcd3877b9b3374ca9df6dbef2422464da01b"
+  },
+  "donor_pack": {
+    "bytes": 53985300,
+    "sha256": "d41164b4f7c36b8e84b95887f933739367ed2eb988d2e541c0ebfab9ea1d78df"
+  },
+  "donor_run_id": 51727967639,
+  "donor_source_commit": "728e740a5d74d5ce0c05b113aed11bc5eac42d52",
+  "donor_source_tree": "ecab80fea63f92b2a40b733d12dac18bc3cd18ed",
+  "entry_count": 1175,
+  "existing_notice": "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+  "new_script": "frontier_v9_bounded_visible_combat",
+  "new_uid": "uid://c0e56y8o1jphg",
+  "official_runtime_names": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.icon.png",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm"
+  ],
+  "official_shell_config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "index",
+    "experimentalVK": false,
+    "fileSizes": {
+      "index.pck": 51660868,
+      "index.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "official_shell_normalized_sha256": "10477f9a503a13dbcb52b477ed05e6c43fa698b04d4cfb6d9acf070f12132b75",
+  "publish": false,
+  "scene_reuse_only": 36,
+  "schema": "vc-r050-bounded-visible-combat-exact-reference-only-v1",
+  "source_commit": "a453647d306163890f8dd5bfd19b4887b6c83c39",
+  "source_count": 1181,
+  "source_manifest_sha256": "5636c6a224ca3241b43802dbc1d395753d7f6edf307fa71240864d9403f0509d",
+  "source_parts": 2,
+  "source_tree": "eac56d8b78a6d858401ac8dd61fcffed037dc6f1",
+  "uid_count": 561
+}

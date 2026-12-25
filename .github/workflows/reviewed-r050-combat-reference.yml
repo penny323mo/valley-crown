@@ -1,0 +1,74 @@
+name: Build exact R050 bounded visible infantry combat reference only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/r050-combat/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/r050-combat/approved.json ]]
+          test -s .github/vc-artifact/r050-combat/approved.json
+          cd .github/vc-artifact/r050-combat
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-r050-combat-verifier"
+          "$RUNNER_TEMP/vc-r050-combat-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-r050-combat-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a453647d306163890f8dd5bfd19b4887b6c83c39
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source-only fresh official import, first export, 36 audited unchanged generated scenes (including licensed R048b house and district/Standard), two freshly compiled existing view GDCs and new scoped combat helper, second official export
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/r050-combat/build-ci.sh "$RUNNER_TEMP/vc-r050-combat-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r050-combat-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-r050-combat-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-r050-combat-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-r050-combat-reference/cache-application.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-r050-combat-reference-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-r050-combat-reference/official/index.pck
+            ${{ runner.temp }}/vc-r050-combat-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r050-combat-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-r050-combat-reference/*.log
+            ${{ runner.temp }}/vc-r050-combat-reference/*.exit
+            ${{ runner.temp }}/vc-r050-combat-reference/main-*.json
+          if-no-files-found: warn
+          retention-days: 14
