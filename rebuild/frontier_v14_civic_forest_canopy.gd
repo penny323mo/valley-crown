@@ -125,10 +125,14 @@ static func present(view)->void:
     if piece.visible and piece.mesh==prior:piece.mesh=crown
     continue
    if not authorized or not piece.visible or stock.left<=0:continue
+   # Cold restore has a valid bot before TeamView's first refresh, but
+   # parent RecoveryWood has not installed canonical volume yet. Defer.
+   if not piece.has_meta("v9_original_photo_mesh") or not piece.has_meta("v9_volume_record"):continue
    var old:Mesh=piece.get_meta("belt_photo_mesh")
-   if piece.mesh!=old or not old is ArrayMesh:continue
-   var source:Mesh=piece.get_meta("v9_original_photo_mesh",old)
-   if not source is ArrayMesh:continue
+   var source:Mesh=piece.get_meta("v9_original_photo_mesh")
+   var volume:Variant=piece.get_meta("v9_volume_record")
+   if not old is ArrayMesh or not source is ArrayMesh or source==old or piece.mesh!=old:continue
+   if not volume is Dictionary or volume.get("mesh",null)!=old or int(volume.get("folds",0))<=0:continue
    var baseline:=Prior.derive(source,old)
    if baseline.is_empty() or not Prior.strict_shell(view,stock.pos,baseline.mesh):continue
    var candidate:=derive(view,stock.pos,source,old,baseline.mesh)
