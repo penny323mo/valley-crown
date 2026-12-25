@@ -9,6 +9,8 @@ const RoyalForge=preload("res://frontier_royal_paid_forge_art.gd")
 var royal_forge_rows:Dictionary={}
 const DistrictForest=preload("res://frontier_v9_r043_woodland_shell.gd")
 const DistrictLandscape=preload("res://frontier_v9_r043e_district_contact.gd")
+const SettledCartway=preload("res://frontier_royal_standard4_settled_cartway.gd")
+var settled_cartway:=SettledCartway.new()
 const Folio=preload("res://frontier_v10_regional_command_folio.gd")
 const DeskFrame=preload("res://frontier_realm_field_folio.gd")
 const CrownRuins=preload("res://frontier_neutral_crown_precinct.gd")
@@ -36,6 +38,7 @@ func _r040_scope()->bool:
 	# art if texture/resource/scene initialization fails.
 	return product_landscape!=null and _bounded_landscape_route()
 func _release_landscape_art()->void:
+	settled_cartway.release()
 	RoyalForge.release(self)
 	if product_landscape==null:return
 	# Return every alternate render/query to exact existing original.
@@ -78,6 +81,9 @@ func _refresh_crown():
 	if neutral_crown_ruins!=null and (neutral_crown_sight!=sight_sources or neutral_crown_staff!=staff_overview):
 		neutral_crown_ruins.refresh(self,true)
 		neutral_crown_sight=sight_sources.duplicate(true);neutral_crown_staff=staff_overview
+func _exit_tree():
+	settled_cartway.release()
+	super._exit_tree()
 func _show_lab_menu():
 	_release_crown()
 	if is_instance_valid(lower_desk):lower_desk.hide()
@@ -117,6 +123,8 @@ func _update_product_landscape()->void:
 	if not product_landscape.refresh(self):
 		_release_landscape_art()
 		product_landscape_attempted=true
+		return
+	settled_cartway.sync(self,product_landscape)
 func present_troop(view:Node3D,a:Dictionary,delta:float)->void:
 	if _bounded_landscape_route() and VisibleCombat.present(self,view,a,delta):return
 	VisibleCombat.clear(view)
