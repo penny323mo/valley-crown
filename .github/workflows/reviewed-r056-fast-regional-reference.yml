@@ -1,0 +1,75 @@
+name: Build exact R056 fast Regional Product reference only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/r056-fast-regional/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/r056-fast-regional/approved.json ]]
+          test -s .github/vc-artifact/r056-fast-regional/approved.json
+          cd .github/vc-artifact/r056-fast-regional
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-r056-fast-regional-verifier"
+          "$RUNNER_TEMP/vc-r056-fast-regional-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-r056-fast-regional-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 690febaf5085952d69cab6dd8f7ebbfd988c893f
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source-only import, two official exports, 40 prior scenes exact, one compiled checkpoint and new immutable bootstrap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/r056-fast-regional/build-ci.sh "$RUNNER_TEMP/vc-r056-fast-regional-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r056-fast-regional-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-r056-fast-regional-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-r056-fast-regional-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-r056-fast-regional-reference/cache-application.json
+            ${{ runner.temp }}/vc-r056-fast-regional-reference/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-r056-fast-regional-reference-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-r056-fast-regional-reference/official/index.pck
+            ${{ runner.temp }}/vc-r056-fast-regional-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r056-fast-regional-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-r056-fast-regional-reference/*.log
+            ${{ runner.temp }}/vc-r056-fast-regional-reference/*.exit
+            ${{ runner.temp }}/vc-r056-fast-regional-reference/main-*.json
+          if-no-files-found: warn
+          retention-days: 14
