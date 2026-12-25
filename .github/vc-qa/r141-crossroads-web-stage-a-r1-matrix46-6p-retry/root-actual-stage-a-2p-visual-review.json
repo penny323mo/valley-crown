@@ -1,0 +1,27 @@
+{
+  "activation": "8eb399d9a4dda3bfbcdcf548aed5fd12a9d1710f",
+  "actual_job": 160320410516,
+  "actual_receipt_sha256": "3e45499c342ef04cf817d25f85742f53053b546f15277e8d896a8740d378791b",
+  "actual_run": 51856226771,
+  "actual_screenshots_reviewed": {
+    "05-fresh-v2-opening-pause.png": "880d64a7f82dbc0a807ae384b019586d05c45cacdee754455d9a1f5de10f5cbb",
+    "11-resume.png": "074585bb39a349baceb1f9d11c750d43cf97fdc1fcd4f3bc3d690ba36fa4b28f",
+    "18-actual-v2-resumed-field.png": "0ede6d588073686458232d920b6eb6561f6756cc8529c58328727175bef48252"
+  },
+  "all_player_matrix_qualified": false,
+  "artifact_id": 17876043804,
+  "artifact_sha256": "2dcac27d9ddd2f943082865f2b1c57968b472a1234b5164186e52b74562e55f8",
+  "independent_capture_audit_sha256": "0b407f83d046dc9709fdc978647ca1d9009e60bbf05b90031cc565da2922a386",
+  "independent_core_audit_sha256": "6077594d623fa0850e019185302d7ab26a836f7397d7962c1bf98ad72ec76f4f",
+  "paid_ui_claim": false,
+  "physical_iphone_claim": false,
+  "players": 2,
+  "public_qualification": false,
+  "root_findings": [
+    "Genuine opening 征服2人 with revised Warden castle visible.",
+    "Saved Pause menu shows 本局進度已儲存.",
+    "Actual resumed field shows clock00:04 and building command deck."
+  ],
+  "root_visual_review_pass": true,
+  "scope": "Root actually viewed three genuine R141 Stage A 2P private Chromium frames; scoped visual admission for Stage B 2P same genuine V2 compatibility and later separately qualified 4/6. No visual parity with AoE, no general 4/6, public, paid, or physical phone claim."
+}
