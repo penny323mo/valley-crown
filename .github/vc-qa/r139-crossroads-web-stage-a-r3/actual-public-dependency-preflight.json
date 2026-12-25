@@ -1,0 +1,23 @@
+{
+  "actual_public_dependency_preflight": true,
+  "chromium_common": {
+    "actual_http_head_status": 200,
+    "bytes": 31678384,
+    "head_sha256": "4240edeed4d82bf7e45caa2a72a74baca2ef6b5bc7b1141fc374a68a3ebab5aa",
+    "sha256": "e6f04d70c96c6ed5c7addf57322cb336b4051ca917137658d3f0c27257cabc3c",
+    "sha_origin": "actual prior retained package, not new public body",
+    "url": "https://deb.debian.org/debian/pool/main/c/chromium/chromium-common_156.0.8078.129-1~deb13u1_amd64.deb"
+  },
+  "chromium_headless_shell": {
+    "actual_http_head_status": 200,
+    "bytes": 69372752,
+    "head_sha256": "62ba145b2de7c933566a83791b021c7d61a6e8afb5ddc55237c1d8999b3e6a0a",
+    "sha256": "c72f52761bf10ef78d98a8d955882686de201aa85eda3f713f75e635dc5c6be4",
+    "sha_origin": "actual prior retained package, not new public body",
+    "url": "https://deb.debian.org/debian/pool/main/c/chromium/chromium-headless-shell_156.0.8078.129-1~deb13u1_amd64.deb"
+  },
+  "docker_metadata_sha256": "75e68085c797552f95ab6980ad6c6142c50e60e49835be21b49b47963ccc64b3",
+  "linux_amd64_image": "node:24.24.0-trixie@sha256:66535e914b6d0423303e53d66b90cf7be93b2a7b2698ae898d3c41006074ba72",
+  "manifest_list_digest": "sha256:d1ad65ef0c4244223de9fb5fb5752cf756231585484fd1de67e1d66e156ca4c5",
+  "scope": "Public Hub tag metadata GET and Debian main-pool HEAD only; expected full SHA from prior actual retained same-size .deb. No large package transfer made. Remote actual full SHA required before installation."
+}
