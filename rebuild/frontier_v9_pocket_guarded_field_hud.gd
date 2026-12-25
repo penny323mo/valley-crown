@@ -48,7 +48,7 @@ static func safe_rect(view,origin:Vector2,bounds:Rect2,scale:Vector2)->Rect2:
 		var os_safe:=Rect2(a,z-a)
 		if os_safe.has_area() and usable.intersects(os_safe):usable=usable.intersection(os_safe)
 	return usable
-static func layout_pause(view)->Dictionary:
+static func layout_pause(view,scale_override:Vector2=Vector2.ZERO)->Dictionary:
 	var pause=view.pause_ui
 	# During cold reconstruction the inherited legacy HUD exists briefly.
 	# Only the exact pocket pause owns the confirmation controls.
@@ -66,6 +66,7 @@ static func layout_pause(view)->Dictionary:
 	if not is_instance_valid(title):return {"ok":false,"why":"actual_title"}
 	var bounds:=Rect2(Vector2.ZERO,pause.overlay.size)
 	var scale:Vector2=view.get_viewport().get_stretch_transform().get_scale().abs()
+	if scale_override!=Vector2.ZERO:scale=scale_override
 	if not bounds.has_area() or scale.x<=0. or scale.y<=0.:return {"ok":false,"why":"viewport_pending"}
 	var origin:Vector2=pause.overlay.get_global_rect().position
 	var resources:Array[Rect2]=[];var top:=0.

@@ -72,7 +72,9 @@ func make_ui():
 	visible_role_buttons.clear()
 	visible_role_snapshot.clear()
 	super.make_ui()
-	if not SaveScope.enabled() or not _lab_scope() or not console_active or not is_instance_valid(compact_action_grid):return
+	_mount_marches_role_controls()
+func _mount_marches_role_controls():
+	if not visible_role_buttons.is_empty() or not SaveScope.enabled() or not _lab_scope() or not console_active or not is_instance_valid(compact_action_grid):return
 	if not SaveScope.enabled():return
 	for row:Array in [["idle_worker","RoleIdleWorker","待命村民"],["worker","RoleVisibleWorker","可見村民"],["idle_military","RoleIdleMilitary","待命部隊"]]:
 		var b:=Button.new();b.name=row[1];b.text=row[2]+"\n0";locale.button(b);b.focus_mode=Control.FOCUS_NONE
@@ -91,6 +93,12 @@ func _role_candidates()->Dictionary:
 	if not _role_scope() or not is_instance_valid(camera):return result
 	var vp:Rect2=Console.safe_area(self)
 	var sc:Vector2=get_viewport().get_stretch_transform().get_scale().abs()
+	if _css_battle_scope():
+		var measured:=regional_css_battle_metrics()
+		if not measured.get("ok",false):return result
+		sc=measured.scale
+		if console_plan.get("scale",Vector2.ZERO)!=sc:return result
+		vp=console_plan.safe
 	if not vp.has_area() or minf(sc.x,sc.y)<=0.01:return result
 	var blockers:Array[Rect2]=[]
 	# Actual existing presentation controls only; no hypothetical map area.

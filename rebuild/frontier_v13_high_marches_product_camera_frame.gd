@@ -28,6 +28,10 @@ static func collect(v)->Dictionary:
 	var cam:Camera3D=v.camera
 	var vp:Rect2=v.get_viewport().get_visible_rect()
 	var scale:Vector2=v.get_viewport().get_stretch_transform().get_scale()
+	if v._css_battle_scope():
+		var measured:Dictionary=v.regional_css_battle_metrics()
+		if not measured.get("ok",false):return {}
+		scale=measured.scale
 	var physical_scale:=minf(absf(scale.x),absf(scale.y))
 	if physical_scale<=0.01 or not vp.has_area() or not v.visible_now(p.keep) or not v.sim._visible(v.seat,p.keep) or not v.keep_views.has(v.seat):return {}
 	var holder:Node3D=v.keep_views[v.seat]

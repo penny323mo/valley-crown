@@ -76,6 +76,14 @@ static func collect(v)->Dictionary:
 	if keep.is_empty():return {}
 	var vp:Rect2=v.get_viewport().get_visible_rect()
 	var sf:Vector2=v.get_viewport().get_stretch_transform().get_scale()
+	var safe:=Console.safe_area(v)
+	if v._css_battle_scope():
+		var measured:Dictionary=v.regional_css_battle_metrics()
+		if not measured.get("ok",false):return {}
+		sf=measured.scale
+		var inset:=Vector2(8.,8.)/sf
+		var bounds:Rect2=measured.logical_bounds
+		safe=Rect2(bounds.position+inset,bounds.size-inset*2.)
 	var physical:=minf(absf(sf.x),absf(sf.y))
 	if physical<.01:return {}
 	var kb:Rect2=keep.box
@@ -126,7 +134,7 @@ static func collect(v)->Dictionary:
 		row["material"]=int(s.kind);stocks.append(row)
 	var open:=shoulders(v,p,physical)
 	if stocks.size()<3 or open.size()<2:return {}
-	return {"required":required,"paid":paid,"actors":actors,"stocks":stocks,"open":open,"center":vp.get_center(),"safe":Console.safe_area(v).intersection(vp.grow(-5./physical)),"blocked":actual_console_controls(v,4./physical),"entry":v.where(p.entry),"physical":physical}
+	return {"required":required,"paid":paid,"actors":actors,"stocks":stocks,"open":open,"center":vp.get_center(),"safe":safe.intersection(vp.grow(-5./physical)),"blocked":actual_console_controls(v,4./physical),"entry":v.where(p.entry),"physical":physical}
 static func projected(row:Dictionary,center:Vector2,ratio:float,shift:Vector2)->Rect2:
 	return OldFrame.projected(row,center,ratio,shift)
 static func exposed(rows:Array,d:Dictionary,ratio:float,shift:Vector2)->Array:
