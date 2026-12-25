@@ -20,6 +20,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Refuse historical-only redeploy after any reviewed source Pages append activation
+        run: |
+          set -euo pipefail
+          if [[ -e .github/vc-source-pages-reviewed-append/approved.json ]]; then
+            echo 'Source Pages append registry is active. Use reviewed cumulative append workflow; historical-only deployment would drop published routes.'
+            exit 1
+          fi
       - name: Restore durable verified archive 13854909658
         env:
           GH_TOKEN: ${{ github.token }}
