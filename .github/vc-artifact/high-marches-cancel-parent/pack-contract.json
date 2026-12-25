@@ -1,0 +1,83 @@
+{
+  "donor_actual_artifact": {
+    "activation_commit": "b25ae08b95f421b1caa2c682acb0c3164cbef3ee",
+    "actual_independent_artifact_pass": true,
+    "artifact_id": 17850278805,
+    "cache_application_sha256": "ce12cb47419671f7525cd21d6c35b5bdfbe1d1a22dcc3dac092a4049feb0d684",
+    "independent_audit_sha256": "91de9f687a34af8b5af9084998f391e0c423ca0b854346b0ef8a222742744285",
+    "inner": {
+      "bytes": 65557243,
+      "sha256": "12daba121962398c716aa49a524a31674cf645c05c0b337071bacc6bad0858e6"
+    },
+    "job_id": 160108521743,
+    "name": "royal-standard4-cartway-exact-reference-NOT-PUBLIC",
+    "outer": {
+      "bytes": 66185994,
+      "sha256": "783f6ef8c0267ce4a5f98d69ee300dcb60c3929d4a56004628db5d61a2242263"
+    },
+    "pack": {
+      "bytes": 56669500,
+      "sha256": "b8e2776a3a7160656c4e717443b00140c1c3d5d6f38937caa5ae45d4d812775d"
+    },
+    "pack_audit_sha256": "9ba80094dd223453646d9e340b11e5f6aed0dcf6d8b6acf386821fb94eccee0a",
+    "reference_audit_sha256": "7f4c3c30544f189c0fa875440cc3c2138a49d10026e09f75ef787668841e43f4",
+    "run_id": 51789882520
+  },
+  "exact_other_old_entries_expected": 1550,
+  "expected_additions": [],
+  "expected_changed_old": [
+    "frontier_v13_high_marches_frontier_settlement_product_tactical_view.gdc",
+    "frontier_v13_high_marches_product_tactical_view.gdc"
+  ],
+  "expected_pck_count": 1552,
+  "expected_scene_count": 44,
+  "expected_shell_count": 14,
+  "expected_site_files": 60,
+  "expected_uid_count": 744,
+  "native_scope": {
+    "actual_prior_web_hold_preserved": true,
+    "actual_prior_web_hold_receipt_sha256": "61806706dc6e781b6b2ea66524c1d104b3d939a37e0d410f06254636e8211720",
+    "actual_web_candidate_qualified": false,
+    "combined_headless_proof_sha256": "51b28219653b6d491ad06f81f82b4ca6122293be63d2577647f9be6a0e9ad28c",
+    "publish": false,
+    "scope": "actual same baseline headless error reproduced from raw rotation/cancel, isolated candidate V3 844/568 83 each, V2 844/568 77 each, exact production native ordinary route/save/cold173, old23 exact. Total493; corrected actual Web still pending.",
+    "source_commit": "a505bbe296ec7296085c5e3f4503622d105d7cca",
+    "source_delta_proof_sha256": "2b727bd8ebe05b9551009da91cbc8c25ebdedff14b4c66ac78e091c7b2abd56a",
+    "source_tree": "d9eee52fb20ac2bfe6c4f22235f080278685ea2a"
+  },
+  "new_uid_source": {},
+  "old_uid_exact": true,
+  "prospective_donor_source_commit": "2c555e0c8f03199b2b55006fca6e6996b3d91cc7",
+  "prospective_donor_source_tree": "ea6df4b967fd9d8bcead2410ddd9d9ec09e34639",
+  "publish": false,
+  "release_ready": false,
+  "schema": "vc-high-marches-cancel-parent-pack-contract-v1",
+  "source_commit": "a505bbe296ec7296085c5e3f4503622d105d7cca",
+  "source_count": 1556,
+  "source_manifest_sha256": "a649e5c96be4bec471fc27cf79dc713a4474f30c757aa2362d1974c40a2744bb",
+  "source_tree": "d9eee52fb20ac2bfe6c4f22235f080278685ea2a",
+  "unchanged_notice_files": [
+    "art/REALM-THIRD-PARTY-NOTICES.txt",
+    "art/GODOT-COPYRIGHT.txt",
+    "art/LANDSCAPE-CREDITS.md",
+    "art/GODOT-LEGACY-NOTICES.txt",
+    "art/ASSET-CREDITS.md",
+    "art/GODOT-LICENSE.txt",
+    "art/frontier_donor/ASSET-CREDITS.txt",
+    "art/strongholds/stone-keep-ensemble-credits.txt",
+    "art/strongholds/forecourt/SOURCE-CREDITS.md",
+    "art/frontier_units/licenses/quaternius-ual2.txt",
+    "art/frontier_units/licenses/quaternius-outfits.txt",
+    "art/frontier_units/licenses/kaykit-animations.txt",
+    "art/frontier_units/licenses/quaternius-base.txt",
+    "art/frontier_units/licenses/quaternius-ual.txt",
+    "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+    "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+    "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+    "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+    "ui/WOODLOT-PORTRAIT-CREDITS.md",
+    "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+    "ui/fonts/NOTO-LICENSE.txt",
+    "ui/fonts/ROYAL-FONT-CREDITS.md"
+  ]
+}
