@@ -1,0 +1,56 @@
+{
+  "2": {
+    "receiptSha256": "200941b4b7fd7581593dfee8eba6693d8d18a7413b63ec41872e1b08d24cffda",
+    "actualPauseScreenshotSha256": "96bf0d04dd2f1a3b380b44c7f73d78a80c9787970e2bf264f0484c63dd150f6a",
+    "failure": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+    "strictPauseMeasurement": [
+      {
+        "rect": [
+          730,
+          18,
+          772,
+          57
+        ],
+        "meanAbs": 0,
+        "fractionOver22": 0,
+        "pass": true
+      }
+    ]
+  },
+  "4": {
+    "receiptSha256": "21642593e3c239d74bde8b18785a767b1def8e774f5306ef653d78b40344afa2",
+    "actualPauseScreenshotSha256": "af9a9163f2fa1804b6c50a8499b25e968f5ee0710dc6ad99945de9b040790d3c",
+    "failure": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+    "strictPauseMeasurement": [
+      {
+        "rect": [
+          730,
+          18,
+          772,
+          57
+        ],
+        "meanAbs": 0,
+        "fractionOver22": 0,
+        "pass": true
+      }
+    ]
+  },
+  "6": {
+    "receiptSha256": "4bdc2d7684d3cf8cacda1369a4c041e936c14fac53b389f0462498a1ba66adb9",
+    "actualPauseScreenshotSha256": "aada533383005e62a84ba75ee9228fe0e29e404ad335c75896f3e53f53b92f10",
+    "failure": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+    "strictPauseMeasurement": [
+      {
+        "rect": [
+          730,
+          18,
+          772,
+          57
+        ],
+        "meanAbs": 0,
+        "fractionOver22": 0,
+        "pass": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "r1_run": 51842375913,
+  "r1_activation": "6f77354b7aedc729af942916214e9c5f7cc0e97a",
+  "jobs": {
+    "2": 160275883658,
+    "4": 160275883644,
+    "6": 160275883362
+  },
+  "receipt_shas": {
+    "2": "ed56a3f0203a12ac8362cdb473549b5083a1ecbeeca8919640be0995e9b91d9f",
+    "4": "7eb582e7b20de00fe6d41e93734e450ebecfb5955e395ef0b61361c87b6b2055",
+    "6": "38fc3647cf545eda237a45baabfbea0d94683a7cc510cd040c86cb22804fe0d1"
+  },
+  "identical_screenshot_sha": "9d4731e7dbe3fc104dde345f1461cdc2529b001fbc487ee4b5305ad2f190f212",
+  "new_anchor_crops": [
+    {
+      "rect": [
+        566,
+        264,
+        708,
+        297
+      ],
+      "sha256": "b60e93a4a4f5ca9877ee08b38b7b3b615e070ccf148c02dccc9b5838d1e4425f"
+    },
+    {
+      "rect": [
+        106,
+        30,
+        289,
+        107
+      ],
+      "sha256": "214f879bf987650312fb601c593f3aa112d743f4365662d0aeb6287a7cdece7c"
+    }
+  ],
+  "point": [
+    638,
+    280
+  ],
+  "buttonRect": [
+    545,
+    253,
+    732,
+    307
+  ],
+  "kind": "web",
+  "thresholds": {
+    "meanAbs": 6,
+    "fractionOver22": 0.08
+  },
+  "only_crossroads_anchor_changed": true,
+  "no_visual_or_core_qualification_claim": true
+}
