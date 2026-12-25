@@ -3387,7 +3387,7 @@ func _unhandled_input(event:InputEvent):
 			touch.begin(event.index,event.position)
 			if touch.positions.size()>1:selection_box.hide()
 		else:
-			var result:Dictionary=touch.finish(event.index,event.position,pixel_scale(),event.canceled)
+			var result:Dictionary=touch.finish(event.index,event.position,gesture_pixel_scale(),event.canceled)
 			selection_box.hide()
 			if result.kind=="tap":
 				if preview_worker_tap_scope() and preview_worker_tap_release(event.index,result.at):return
@@ -3396,7 +3396,7 @@ func _unhandled_input(event:InputEvent):
 				preview_worker_tap.clear()
 				if result.kind=="box" and pending.is_empty():select_rectangle(result.rect)
 	elif event is InputEventScreenDrag:
-		var result:Dictionary=touch.drag(event.index,event.position,pixel_scale())
+		var result:Dictionary=touch.drag(event.index,event.position,gesture_pixel_scale())
 		if result.kind=="camera":
 			selection_box.hide()
 			camera.size=clampf(camera.size*result.scale,12.0,145.0)
@@ -3405,6 +3405,10 @@ func _unhandled_input(event:InputEvent):
 			selection_box.position=result.rect.position
 			selection_box.size=result.rect.size
 			selection_box.show()
+
+func gesture_pixel_scale()->float:
+	# Default exact legacy distance. Scoped Product Web may use CSS.
+	return pixel_scale()
 
 func pixel_scale()->float:
 	var axes:Vector2=get_viewport().get_stretch_transform().get_scale()

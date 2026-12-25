@@ -51,6 +51,18 @@ static func safe_area(v:Node)->Rect2:
 static func layout(v:Node)->Dictionary:
 	var scale:Vector2=v.get_viewport().get_stretch_transform().get_scale().abs()
 	var safe:=safe_area(v)
+	# Exact scoped Regional Product Web only: use measured browser CSS
+	# pixels for battle-console dimensions, never change world projection.
+	# Old/native routes execute the exact existing scale/safe calculations.
+	if v.has_method("regional_css_battle_metrics"):
+		var measured:Dictionary=v.regional_css_battle_metrics()
+		if measured.get("mode","")=="web-css-pending":return {}
+		if measured.get("mode","")=="web-css":
+			if not measured.get("ok",false):return {}
+			scale=measured.scale
+			var bounds:Rect2=measured.logical_bounds
+			var inset:=Vector2(8./scale.x,8./scale.y)
+			safe=Rect2(bounds.position+inset,bounds.size-inset*2.)
 	if not safe.has_area():return {}
 	var w:=safe.size.x*scale.x;var h:=safe.size.y*scale.y
 	# These are actual physical minima. A smaller/portrait viewport retains

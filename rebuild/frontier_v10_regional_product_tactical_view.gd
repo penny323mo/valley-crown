@@ -2,6 +2,7 @@ extends "res://frontier_v10_regional_product_field_hud_view.gd"
 ## Private scene only; all game state, slot and command handlers remain in
 ## exact R031. New presentation nodes only (no public launcher change).
 const Console=preload("res://frontier_v9_pocket_tactical_console.gd")
+const CssBattleMetrics=preload("res://frontier_v10_regional_product_css_metrics.gd")
 var console_plan:Dictionary={}
 var console_root:Control
 var console_header:Panel
@@ -28,10 +29,71 @@ var console_paged:=false
 var move_feedback:Dictionary={}
 var move_feedback_probe:=false
 var move_feedback_attempt:Dictionary={}
+# Web-only metrics cache: actual window/visible bounds key, bounded retry
+# if the browser backing and viewport resize have not committed together.
+var css_battle_metrics_key:Array=[]
+var css_battle_metrics_cache:Dictionary={}
+var css_battle_metrics_last_ms:int=-1000
+var css_console_waiting:=false
+var css_console_restore_queued:=false
+
+func _css_battle_scope()->bool:
+	return OS.has_feature("web") and get_script()!=null and get_script().resource_path==CssBattleMetrics.PRODUCT and _lab_scope() and not staff_overview and not title_active
+
+func regional_css_battle_metrics()->Dictionary:
+	if not _css_battle_scope():return {}
+	var vp:=get_viewport()
+	var window:=get_window()
+	if not is_instance_valid(vp) or not is_instance_valid(window):return CssBattleMetrics.fail("viewport_pending")
+	var key:Array=[window.size,vp.get_visible_rect(),vp.get_stretch_transform().get_scale().abs()]
+	var now:=Time.get_ticks_msec()
+	if key==css_battle_metrics_key and (css_battle_metrics_cache.get("ok",false) or now-css_battle_metrics_last_ms<250):
+		return css_battle_metrics_cache
+	css_battle_metrics_key=key
+	css_battle_metrics_last_ms=now
+	css_battle_metrics_cache=CssBattleMetrics.for_view(self)
+	return css_battle_metrics_cache
+
+func gesture_pixel_scale()->float:
+	# Only the real touch classifier uses this CSS distance. Preserve
+	# marker display, world projection, logical pointer and camera/pinch.
+	if _css_battle_scope():
+		var measured:=regional_css_battle_metrics()
+		if measured.get("ok",false) and measured.get("mode","")=="web-css":
+			var sc:Vector2=measured.scale
+			return minf(sc.x,sc.y)
+	return super.gesture_pixel_scale()
+
+func _css_portrait_blocked()->bool:
+	if not _css_battle_scope():return false
+	var dims:=get_viewport().get_visible_rect().size
+	return orientation_suspended or (dims.x>0. and dims.y>dims.x)
+
+func restore_css_console(identity:int):
+	# Only a CSS layout retirement/uncommitted initial measurement asks
+	# for a remount, never a targeting/cancel semantic retirement.
+	if not is_inside_tree():
+		css_console_restore_queued=false
+		return
+	await get_tree().process_frame
+	css_console_restore_queued=false
+	if not is_inside_tree() or not css_console_waiting or console_active or not _css_battle_scope() or not is_instance_valid(console_root) or console_root.get_instance_id()!=identity or _css_portrait_blocked():return
+	if not pending.is_empty() or rally_mode or construction_retreat_actor>=0:return
+	var next:=Console.layout(self)
+	if next.is_empty():return
+	console_base.clear()
+	console_restore_visuals.clear()
+	console_plan=next
+	mount_console()
+	if console_active:
+		css_console_waiting=false
+		queue_console()
 func movement_feedback_enabled()->bool:
 	return SaveScope.enabled() and _lab_scope() and not staff_overview and not title_active and not match_paused and debrief==null
 
 func make_ui():
+	css_battle_metrics_key.clear();css_battle_metrics_cache.clear();css_battle_metrics_last_ms=-1000
+	css_console_waiting=false;css_console_restore_queued=false
 	move_feedback.clear();move_feedback_attempt.clear();move_feedback_probe=false
 	console_active=false;console_queued=false;console_styled=false;console_paged=false
 	console_commands.clear();console_signature.clear();console_context.clear();console_base.clear();console_restore_visuals.clear();console_layout_key.clear()
@@ -41,8 +103,13 @@ func make_ui():
 	if not is_instance_valid(console_root):return
 	for b:Node in compact_action_grid.get_children():
 		if b is Button:console_commands.append(b)
+	if _css_battle_scope() and not console_root.resized.is_connected(queue_console):console_root.resized.connect(queue_console,CONNECT_DEFERRED)
 	console_plan=Console.layout(self)
-	if console_plan.is_empty():return
+	if console_plan.is_empty():
+		if _css_battle_scope():
+			css_console_waiting=true
+			queue_console()
+		return
 	mount_console()
 	queue_console()
 func mount_console():
@@ -165,16 +232,26 @@ func _r102_reflow():
 	if console_active:queue_console()
 	else:super._r102_reflow()
 func queue_console():
-	if not console_active or console_queued:return
+	if not console_active:
+		if css_console_waiting and _css_battle_scope() and not css_console_restore_queued and is_instance_valid(console_root):
+			css_console_restore_queued=true
+			restore_css_console.call_deferred(console_root.get_instance_id())
+		return
+	if console_queued:return
 	console_queued=true
 	apply_console.call_deferred(console_root.get_instance_id())
 func apply_console(identity:int):
 	console_queued=false
 	if not console_active or not is_inside_tree() or not is_instance_valid(console_root) or console_root.get_instance_id()!=identity or title_active:return
+	# Existing real portrait guard already blocks touch and pauses a
+	# running match. Keep the mounted battle nodes under that guard so
+	# rotation back can reflow, rather than destroy pages/callbacks.
+	if _css_portrait_blocked():return
 	var next:=Console.layout(self)
-	# Narrow portrait/fold fallback: leave original semantic set accessible,
-	# but do not claim safe sizing outside the landscape contract.
+	# Narrow/too-short fallback retains original controls. A later actual
+	# valid CSS resize can recover this presentation without changing orders.
 	if next.is_empty():
+		if _css_battle_scope():css_console_waiting=true
 		retire_console();return
 	var plan_changed:=next!=console_plan
 	console_plan=next
