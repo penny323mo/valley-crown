@@ -1,0 +1,65 @@
+{
+  "artifact_only": true,
+  "donor_artifact_id": 17818247642,
+  "donor_artifact_name": "r034h-opening-ready-exact-reference-NOT-PUBLIC",
+  "donor_audit_sha256": "37d59a5012740280052a67fadae975d88de443b07636e2b035af476e5bbdb641",
+  "donor_cache_sha256": "fd45dc11b109cd41210328c2bed330c2bd8965d98654418de716ebfe619844d8",
+  "donor_independent_audit_sha256": "172c9da3b6db7e78d133fcab5232412e75a11ce44c9baa74d722d12883fdad0a",
+  "donor_inner": {
+    "bytes": 60692089,
+    "sha256": "bd309d3bc2f7b95b2f25ae1428ff9f8e0026d72fa5359b97bd972d4b8cb1fc0c"
+  },
+  "donor_job_id": 159847043360,
+  "donor_outer": {
+    "bytes": 60935522,
+    "sha256": "808e2b42e60b524258d334761bed8190c273e179e73a3b424be138ed8714aa04"
+  },
+  "donor_pack": {
+    "bytes": 51642776,
+    "sha256": "d5dc61d20c460563fe61163b91988a918960a7e3f46ecdb87e56031b35ca7ec1"
+  },
+  "donor_run_id": 51708608802,
+  "donor_source_commit": "740881de32acee74b4d9e98f2514c088076ff618",
+  "donor_source_tree": "28623a6767e818720d9b95b98bb55048d64da4e8",
+  "entry_count": 1103,
+  "integrated_headless_sha256": "60732914875e27ed9ed0aa9b6349cc5747ac8acde479d3f694be771525a89687",
+  "native6_receipt_sha256": "74862e6c314fc36171e04584b6f501c6d30c2f677e23c102b46db4b6b7e2e551",
+  "native_receipt_sha256": "c5227003a7f5e249e1406e6ab3e28b452722c808607e0c0942ccb03b6bc548dc",
+  "official_runtime_names": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.icon.png",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm"
+  ],
+  "official_shell_config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "index",
+    "experimentalVK": false,
+    "fileSizes": {
+      "index.pck": 51642776,
+      "index.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "official_shell_normalized_sha256": "10477f9a503a13dbcb52b477ed05e6c43fa698b04d4cfb6d9acf070f12132b75",
+  "publish": false,
+  "scene_reuse_only": 33,
+  "schema": "vc-r040f-district-same-route-exact-reference-only-v1",
+  "source_commit": "7b92617684402105cefe0618d8215af5559287cd",
+  "source_count": 1109,
+  "source_manifest_sha256": "047532676d1e0a6b33402fb11de46ec2fce3e70621c0a25657ceb319c88d71bd",
+  "source_parts": 2,
+  "source_tree": "06310c817984abf94abd1c1097655ff8a0cafe19",
+  "typed_cold_sha256": "8b2b4fbb02f15134cbd00b95ec4ee75bea7c90ab063819cc3dbffa6106bc852e",
+  "uid_count": 526
+}
