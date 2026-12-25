@@ -4,7 +4,7 @@ sys.dont_write_bytecode=True
 sys.path.insert(0,str(D.parent/'vc-source-pages-dry-run'))
 import dry_run as d
 H=lambda b:hashlib.sha256(b).hexdigest()
-A=json.loads((D/'approved.json').read_bytes());assert H((D/'approved.json').read_bytes())=='bb93c2910340a0faaa34575643b00cb27a2c1bc5e3bb35ffdaa4d25aae431bc3'
+A=json.loads((D/'approved.json').read_bytes());assert H((D/'approved.json').read_bytes())=='b9ac56841081ace5de9c484b171517d9debc7ed9cbad24d27c9cca143d2c518b'
 assert A['deploy'] and A['schema']=='vc-source-pages-r048-cumulative-public-append-v1'
 assert A['previous_public_receipt_sha256']=='07062e832a2b016857319ede7c44af585aa3e7c919665504b98a44f9981996f6' and A['previous_public_live_sha256']=='f5b75c861611e9cd253c101f340ad7bca1d54b802a3eddaea5598083263fe938'
 for p,v in A['payload_files'].items():assert d.sha_file(D/p)==v
@@ -59,7 +59,7 @@ def main(mode,root,out):
  assert len(base)==362 and sum(v['bytes'] for v in base.values())==990002448
  prior=base.copy()
  for e,p in prior_files:assert e['path'] not in prior;prior[e['path']]=meta(e)
- assert len(prior)==A['old_count']==368 and sum(v['bytes'] for v in prior.values())==A['old_bytes']==990012700
+ assert len(prior)==A['old_count']==368 and sum(v['bytes'] for v in prior.values())==A['old_bytes']==990023005
  newfiles=[(NEW,D/'bounded.html')];expected=prior.copy()
  for e,p in newfiles:assert e['path'] not in expected;expected[e['path']]=meta(e)
  assert len(expected)==A['new_count']==369 and sum(v['bytes'] for v in expected.values())==A['new_bytes']<995000000

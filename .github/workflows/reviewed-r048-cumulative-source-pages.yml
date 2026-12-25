@@ -37,7 +37,7 @@ jobs:
           sha256sum -c SHA256SUMS
           cd ../vc-source-pages-r048-cumulative
           sha256sum -c SHA256SUMS
-          echo 'bb93c2910340a0faaa34575643b00cb27a2c1bc5e3bb35ffdaa4d25aae431bc3  approved.json' | sha256sum --check --strict
+          echo 'b9ac56841081ace5de9c484b171517d9debc7ed9cbad24d27c9cca143d2c518b  approved.json' | sha256sum --check --strict
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: 7392261ab13e621640344b63b62580975b842c52
