@@ -1,0 +1,342 @@
+{
+  "actual_public_engine_receipt_sha256": "6e655e73ff24e8e172570a323be35479e2214341f68180e134da8eeccb141e12",
+  "actual_reviewed_combined_browser_scope_sha256": "eebc8b0f590b9e7bb8433fe981c47dccd86fa82ee9c66a9db6ff4185678eb95e",
+  "archive": {
+    "bytes": 64071667,
+    "sha256": "f62796593dcd5257af2c6a1eaac2158fa4e00af98440c2a7f5553531a2e97ca9"
+  },
+  "args": [
+    "--main-pack",
+    "index.pck"
+  ],
+  "artifact_name": "royal-command-folio-exact-reference-NOT-PUBLIC",
+  "artifact_run_id": 51765092656,
+  "asset_path": "release-artifacts/vc-2bd680f953e9c11b/index.pck",
+  "attestation": {
+    "activation_commit": "ef924d7802af602184ba3600d25f3acc8b469404",
+    "artifact_id": 17839844396,
+    "cache_application": {
+      "bytes": 10876,
+      "sha256": "247def03d7fb041e4e2efbd9f39b7447afd26c552a29c087dc3cc92830f1709b"
+    },
+    "candidate_audit": {
+      "bytes": 288495,
+      "sha256": "f6a743b8376eede6554ed5a954c40d1eb8f4dfb3232055e70449ce3e1504d001"
+    },
+    "job_id": 160029055903,
+    "outer": {
+      "bytes": 64643994,
+      "sha256": "fda56e7c606fb3653d3a0cafbb69ba6df8e898c397e02f6ed20a820e21e45ba0"
+    },
+    "pack_audit": {
+      "bytes": 272386,
+      "sha256": "79572cbb4c8db0daf8e31c53abe94ddcc1d489c200611c072fc4d7e5d9cd4700"
+    },
+    "run_id": 51765092656
+  },
+  "author_email": "release@users.noreply.github.com",
+  "author_name": "Valley Crown release automation",
+  "canonical_prefix_length": 16,
+  "commit_date": "2026-12-25T00:00:00+00:00",
+  "commit_message": "Valley Crown combined Royal folio River localization reviewed web pack 2bd680f953e9c11b (artifact only)",
+  "engine": {
+    ".audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    ".audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    ".js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    ".wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  },
+  "engine_base": "/valley-crown-play/builds/vc-561fdd2865e3/index",
+  "expected_orphan": {
+    "commit": "777737dbfe0d3fdee4d755c9bc8eb17971691824",
+    "entries": 40,
+    "tree": "465ec14fb09e8f115f303c318574bd0c181caca6"
+  },
+  "files": {
+    "index-openlands-bounded-haul.html": {
+      "bytes": 5509,
+      "sha256": "ce120e2bd9c2da86c0a847a653fabcd65a90f758311fa0526a290cdc31a2376c"
+    },
+    "index-openlands-guarded.html": {
+      "bytes": 5506,
+      "sha256": "1a47b52c4e7fdca6722b308dc79ee36a01ccc5a3b6c6769ccf50142f03887e21"
+    },
+    "index-openlands-opening-ready.html": {
+      "bytes": 5510,
+      "sha256": "61aeea4d08fc3578622342459371905cc6d46d280c6cdf4de006d8fbde05e04e"
+    },
+    "index-openlands-outer-settlement.html": {
+      "bytes": 5513,
+      "sha256": "49ca4cc71e9fba6bcef2dafef0947482b0815812cd7c6095b598aa9ae6269f78"
+    },
+    "index-openlands-save.html": {
+      "bytes": 5502,
+      "sha256": "04b9caf40847d948365ad300fd0739d43872835586050f3f19df4b2a2f771a0d"
+    },
+    "index-openlands.html": {
+      "bytes": 5520,
+      "sha256": "c09cd97fec7d975749eedcbd7e3786b92a126366b8bd4c18426b4697a3c8d3f9"
+    },
+    "index-recovery.html": {
+      "bytes": 5512,
+      "sha256": "e859bd89a91467038c1848fd7afa064e158c815a1bfda094f4a7f9d130022a0e"
+    },
+    "index-regional-product.html": {
+      "bytes": 5473,
+      "sha256": "a3b6224a1192e0972e7f8335258c9261ff079dd19edf986970c30f13765a0544"
+    },
+    "index-regional-royal.html": {
+      "bytes": 5473,
+      "sha256": "a3b6224a1192e0972e7f8335258c9261ff079dd19edf986970c30f13765a0544"
+    },
+    "index-v5.html": {
+      "bytes": 5473,
+      "sha256": "a3b6224a1192e0972e7f8335258c9261ff079dd19edf986970c30f13765a0544"
+    },
+    "index-v6.html": {
+      "bytes": 5504,
+      "sha256": "c4171eb8f923ef79209733f8009b468fa5aa2ef2d665ea773607580dd605d6c5"
+    },
+    "index-v7.html": {
+      "bytes": 5505,
+      "sha256": "6e7e2fac3f324097e4f8d113ffdfd6d52935366400b5166a80bc2afb4b5ce685"
+    },
+    "index-v8.html": {
+      "bytes": 5506,
+      "sha256": "1eebb162cf9f82c364394c990ba253037012dc5d08f2c44a6a3f1649ee957247"
+    },
+    "index.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "index.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "index.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "index.html": {
+      "bytes": 5505,
+      "sha256": "79c8a0024ca4a07c658a24fbb5dbf60af749989d91cb63ca0567327b5c8e03bb"
+    },
+    "index.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "index.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "index.pck": {
+      "bytes": 55113996,
+      "sha256": "2bd680f953e9c11b1ff125fe71e7aa33f9287e16eb59103ef5d66e9075bacdb2"
+    },
+    "index.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "index.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "licenses/art/ASSET-CREDITS.md": {
+      "bytes": 8351,
+      "sha256": "4775b86d2c45505fcbfe2c5ca75d13a85f35ddf86f130b7c17730c4b6523543d"
+    },
+    "licenses/art/GODOT-COPYRIGHT.txt": {
+      "bytes": 99790,
+      "sha256": "b3330849267d56ddd3d62a513817506606c2195034411fe05859f0140bff9d8a"
+    },
+    "licenses/art/GODOT-LEGACY-NOTICES.txt": {
+      "bytes": 2718,
+      "sha256": "764383beefaab35533bca4cf65654aeb4ef1a4a5a2f6074e5e4e98a56389ece2"
+    },
+    "licenses/art/GODOT-LICENSE.txt": {
+      "bytes": 1149,
+      "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80"
+    },
+    "licenses/art/LANDSCAPE-CREDITS.md": {
+      "bytes": 1829,
+      "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3"
+    },
+    "licenses/art/REALM-FORT-PROVENANCE.json": {
+      "bytes": 2906,
+      "sha256": "91bab2093d3f17267018c2873325cfb2efb7680a3a98bb54e531b6b6515eebfa"
+    },
+    "licenses/art/REALM-THIRD-PARTY-NOTICES.txt": {
+      "bytes": 6469,
+      "sha256": "63e1c27889762f415442a128b06bf5a0796f76bddb159da2c944770b78e33751"
+    },
+    "licenses/art/civic/DERIVED-PROVENANCE.json": {
+      "bytes": 967,
+      "sha256": "45b7583e41b8f42ab2a0fc64f7f364176e10f7a7118457c5d5af71abf383aaa1"
+    },
+    "licenses/art/civic/MEADOW-PHOTO-PROVENANCE.json": {
+      "bytes": 1382,
+      "sha256": "9f5150840a7ef544c197f0125aa890f68169461eecac4981e3382472fd0dfde3"
+    },
+    "licenses/art/civic/ORIGINAL-PROVENANCE.json": {
+      "bytes": 2587,
+      "sha256": "c39f44067b28aaf569cd544e8a5b6bed709774dce25c5a2e63a9e83dda79b206"
+    },
+    "licenses/art/fort/FORT_CURTAIN_BASTION_PROVENANCE.json": {
+      "bytes": 3898,
+      "sha256": "581dc2f9992b39ed8454c1ec5d3553372896651091043433b0532760bcb74911"
+    },
+    "licenses/art/fort/FORT_CURTAIN_PROVENANCE.json": {
+      "bytes": 3193,
+      "sha256": "704c0e9668754a282dd47bd47b08f716005bcb7b09a1e59a310faead872c0b58"
+    },
+    "licenses/art/frontier_donor/ASSET-CREDITS.txt": {
+      "bytes": 7377,
+      "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3"
+    },
+    "licenses/art/frontier_donor/R131-ROLE-ART-PROVENANCE.json": {
+      "bytes": 8517,
+      "sha256": "001d3409d16e46f1ef93ee5af6bbb2560dfcd2b7fff01f73558b987a2a8ffb65"
+    },
+    "licenses/art/frontier_donor/R133-SHIELD-PROOF.json": {
+      "bytes": 3080,
+      "sha256": "3ea3c3696bc953d2e0a0df97b9c4f3ea53f425ae239d0108e22515c0b2fd5d83"
+    },
+    "licenses/art/frontier_donor/R133-WOOL-PROOF.json": {
+      "bytes": 1599,
+      "sha256": "7691fa0bd076ad70c2196881a7d98a50e2e2db3deec3545c10e1e104d9f4b8cf"
+    },
+    "licenses/art/frontier_donor/R133C-ARCHER-PROOF.json": {
+      "bytes": 1374,
+      "sha256": "7ea9f03639f9f2e3fc72ef2a0a0395582ea263960a4f5c2bb8d86ea19a8c0014"
+    },
+    "licenses/art/frontier_donor/R133C-REED-PROOF.json": {
+      "bytes": 829,
+      "sha256": "0ef2561bfd5e432e0b6ba73abdd866c5f50b9d5b660ad7decb9f233b90c7f7d3"
+    },
+    "licenses/art/frontier_units/licenses/kaykit-animations.txt": {
+      "bytes": 1548,
+      "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9"
+    },
+    "licenses/art/frontier_units/licenses/quaternius-base.txt": {
+      "bytes": 806,
+      "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e"
+    },
+    "licenses/art/frontier_units/licenses/quaternius-outfits.txt": {
+      "bytes": 728,
+      "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb"
+    },
+    "licenses/art/frontier_units/licenses/quaternius-ual.txt": {
+      "bytes": 332,
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+    },
+    "licenses/art/frontier_units/licenses/quaternius-ual2.txt": {
+      "bytes": 332,
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+    },
+    "licenses/art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt": {
+      "bytes": 748,
+      "sha256": "df11bf28c13a3dde19cb7d33a644e7ff01d1a9b247ebb7d2d15864f0394ec691"
+    },
+    "licenses/art/settlement/R132-COMPACT-PRODUCTION-PROVENANCE.json": {
+      "bytes": 13349,
+      "sha256": "a02feb36577e96d4bf0a613eb4244b5b8229f3161b81ae3505876f92b3fb198b"
+    },
+    "licenses/art/settlement/R132B-ARCHITECTURE-PROVENANCE.json": {
+      "bytes": 12988,
+      "sha256": "276a4ead5775887b9cdf5487278d0478354af6012671597cef903c4846e39481"
+    },
+    "licenses/art/settlement/R132B-ROOF-PROOF.json": {
+      "bytes": 792,
+      "sha256": "8f3155221fab68522ab78e500c3afcd77bcffcb0d8c6e906046bf84df966bbee"
+    },
+    "licenses/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt": {
+      "bytes": 1553,
+      "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f"
+    },
+    "licenses/art/settlement/REALM-FURROWS-PROVENANCE.json": {
+      "bytes": 1221,
+      "sha256": "0dcc7cbda830133e78b03c46b8c7d03d22bc06e8e2dbfd9529b489b3ed217350"
+    },
+    "licenses/art/settlement/REALM-LOOKOUT-CREDITS.txt": {
+      "bytes": 1186,
+      "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee"
+    },
+    "licenses/art/settlement/SIEGE-WORKSHOP-CREDITS.txt": {
+      "bytes": 709,
+      "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb"
+    },
+    "licenses/art/strongholds/R134-TOWN-COURT-PROVENANCE.json": {
+      "bytes": 2106,
+      "sha256": "1c6b163948fd674f6ecfbee11a21788476d8f801331f48f7a955916de509b5a1"
+    },
+    "licenses/art/strongholds/forecourt/SOURCE-CREDITS.md": {
+      "bytes": 978,
+      "sha256": "56bb14717cbf34299fe66b53b758b05f2621da3d9241e52342287bb3cf8c1f24"
+    },
+    "licenses/art/strongholds/stone-keep-ensemble-credits.txt": {
+      "bytes": 2949,
+      "sha256": "328bf369c648afc3621a9994bc0117798e1f1cc89c027c6ab54508e77da31db4"
+    },
+    "licenses/ui/REALM-COMMAND-PORTRAIT-CREDITS.md": {
+      "bytes": 3218,
+      "sha256": "4182be86f73cdcd197e1c3f5d8e85e4f1ce6f1903f2ea5ac73a953995e3801a1"
+    },
+    "licenses/ui/WOODLOT-PORTRAIT-CREDITS.md": {
+      "bytes": 501,
+      "sha256": "4b6d9457e4f08106ff5261f497e74d0a00b2bde49d746754bcc4d32a8aaca71c"
+    },
+    "licenses/ui/fonts/NOTO-LICENSE.txt": {
+      "bytes": 14712,
+      "sha256": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b"
+    },
+    "licenses/ui/fonts/ROYAL-FONT-CREDITS.md": {
+      "bytes": 792,
+      "sha256": "6a6448664a3910e5a36f6fe1d7193633a2275a7e1f751d3a797533292c50353f"
+    }
+  },
+  "independent_actual_candidate_download_proof_sha256": "6af06c90ff7711bdfbf490b2d7eade7f3ac0810a96138166ed94b2f2e48da174",
+  "loader_v5": {
+    "bytes": 8132,
+    "format": "vc-regional-primary-v1",
+    "mode": "regional-primary",
+    "sha256": "470543a6c67c85e7b2b98f8b15fa50a57285f70acbbe4c4015298af4bdf9dea2"
+  },
+  "local_orphan_proof_sha256": "ab25818b295c183c3e72d6e25c3cf29683cff1e590940fde851c7a5c478504ed",
+  "locale_native_proof_sha256": "feb6de4b63b1074c46c715e3bed148da039a6101660106685bda2fa00d077d2e",
+  "ordinary_primary_noargs_shell": {
+    "args": [],
+    "file": {
+      "bytes": 5473,
+      "sha256": "a3b6224a1192e0972e7f8335258c9261ff079dd19edf986970c30f13765a0544"
+    },
+    "name": "index-regional-royal.html",
+    "persistentPaths": []
+  },
+  "origin": "https://penny323mo.github.io",
+  "pack": {
+    "bytes": 55113996,
+    "sha256": "2bd680f953e9c11b1ff125fe71e7aa33f9287e16eb59103ef5d66e9075bacdb2"
+  },
+  "persistentPaths": [],
+  "preserved_prior_17_commit": "0625d18f0b9ee132ae56ce679995714ef2ee2160",
+  "preserved_prior_17_official_receipt_sha256": "cfdfe738607f0b705f373cd998d6b91d4fff8758fbf1ecfb4565c5bae713d803",
+  "preserved_prior_17_tag": "vc-web-e6cb02e06f5be5241",
+  "publication_hold": "Both independently reviewed actual scoped browser receipts present; root sole raw activation only, Pages separate",
+  "royal_cpu_proof_sha256": "c224464226d14608729bb2165ab7e83e2e27a795d24ed2fc37adc8255743a0dc",
+  "royal_native_proof_sha256": "e70916c2ede86ab33ab8991beda32cf16e2d899e890aa3f8c556ce1d876d169d",
+  "schema": "vc-shared-immutable-raw-asset-v1",
+  "source_commit": "b1cec495856e8ac4c1205f19bbe435e5347734a1",
+  "source_tree": "850df6deb56f9899378d5e31cd8245e301504915",
+  "tag": "vc-web-2bd680f953e9c11b"
+}
