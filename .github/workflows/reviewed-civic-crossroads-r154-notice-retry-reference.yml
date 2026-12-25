@@ -1,0 +1,76 @@
+name: Build exact Civic Crossroads R154 native notice order retry only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r154-notice-retry/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r154-notice-retry/approved.json ]]
+          test -s .github/vc-artifact/civic-crossroads-r154-notice-retry/approved.json
+          cd .github/vc-artifact/civic-crossroads-r154-notice-retry
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-civic-crossroads-r154-notice-retry-verifier"
+          "$RUNNER_TEMP/vc-civic-crossroads-r154-notice-retry-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-civic-crossroads-r154-notice-retry-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: d90ef7f46d98d9d497ec11cff293962f77b11280
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source import and dual official export, all46 prior raw scenes exact, 2 UID additions, 4 new packed entries, all 22 notice bytes/paths exact, exact previously observed native order/relative offsets both exports, no deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r154-notice-retry/build-ci.sh "$RUNNER_TEMP/vc-civic-crossroads-r154-notice-retry-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-crossroads-r154-notice-retry-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-r154-notice-retry-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-civic-crossroads-r154-notice-retry-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-civic-crossroads-r154-notice-retry-reference/cache-application.json
+            ${{ runner.temp }}/vc-civic-crossroads-r154-notice-retry-reference/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-civic-crossroads-r154-notice-retry-reference-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-r154-notice-retry-reference/official/index.pck
+            ${{ runner.temp }}/vc-civic-crossroads-r154-notice-retry-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r154-notice-retry-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-r154-notice-retry-reference/*.log
+            ${{ runner.temp }}/vc-civic-crossroads-r154-notice-retry-reference/*.exit
+            ${{ runner.temp }}/vc-civic-crossroads-r154-notice-retry-reference/main-*.json
+            ${{ runner.temp }}/vc-civic-crossroads-r154-notice-retry-reference/uid-roundtrip.json
+          if-no-files-found: warn
+          retention-days: 14
