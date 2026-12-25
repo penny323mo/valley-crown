@@ -1,0 +1,108 @@
+{
+  "actual_r102_core": {
+    "actual_cancel_preserved": true,
+    "actual_cold_loaded_exact": true,
+    "actual_first_save_sha256": "18b67c87a8777a0ec0bb0cb0fda01f170efcfa50be87b16380b4a6da0edebd89",
+    "actual_four_css_header_targets_44_plus": true,
+    "actual_natural_resume": true,
+    "actual_natural_tick_progress": {
+      "from": 47,
+      "to": 87
+    },
+    "actual_receipt_sha256": "42200444b2720ac803251e6a1df8bdb2ae816676ff24e2978f86e8fbcec5dc62",
+    "actual_screenshot_sha256": {
+      "001-actual-fresh-title.png": "788de3248d77e289c30adc5899f93963174c078a5536808b9644b6a7c1a968a8",
+      "002-actual-fresh-ordinary-primary.png": "f80efdfdfd77cf14cc997e9db59e13071daf71d613b29e91ebe9f11d76f1add2",
+      "003-actual-fresh-marches-title.png": "21d96d9acbe173fe05db641ec6ff7d7a1edd2880ffabd090613e6b831f3c7c81",
+      "004-actual-fresh-frontier-v3-title.png": "4b9937da540f392776861786e4c74a67c40ed99155075a6148f6879562129b8a",
+      "005-actual-fresh-actual-field.png": "9c7aea46b52a4773870520217878a3f5b1ab1e27ef4985cf6b3a5c1aefe49bf0",
+      "006-actual-first-pause.png": "45267a66cbae4a0bd45393c2ca032e3ab790df6b4775f195926078d8c430c967",
+      "007-actual-first-save-confirmation.png": "7483a407f998263f8bfa097b90f07419d460c367b64ac3782d9566eedd1c14af",
+      "008-actual-first-save-cancel.png": "45267a66cbae4a0bd45393c2ca032e3ab790df6b4775f195926078d8c430c967",
+      "009-actual-first-save-confirmation-again.png": "7483a407f998263f8bfa097b90f07419d460c367b64ac3782d9566eedd1c14af",
+      "010-firstSave-actual-written-paused.png": "5beb293e32eeefcc17e045674f952aba87a50dfac375b8b194ab630e79c4ddac",
+      "011-actual-cold-title.png": "7d69030c6e3dad8c4c955c7374f304f0bd416c92791860ec0aaddc4a2d53557b",
+      "012-actual-cold-ordinary-primary.png": "f80efdfdfd77cf14cc997e9db59e13071daf71d613b29e91ebe9f11d76f1add2",
+      "013-actual-cold-marches-title.png": "21d96d9acbe173fe05db641ec6ff7d7a1edd2880ffabd090613e6b831f3c7c81",
+      "014-actual-cold-frontier-v3-title.png": "1f7e340e3c1672725b0ae7be688a371d974165e70cc1016b8407fa93ed11c6e1",
+      "015-actual-cold-actual-field.png": "13241c4e8ccd9deea71216f94ead1fbd24a52dcd0363de402680fa0406bddf9e",
+      "016-actual-cold-frozen-pause-sampling.png": "13241c4e8ccd9deea71216f94ead1fbd24a52dcd0363de402680fa0406bddf9e",
+      "017-actual-cold-resumed.png": "3615642c51cba26c3519a8aa1c6f124c1842941a380474f8f3673ccb22754a0b",
+      "018-actual-second-pause-after-natural-resume.png": "9f53011b09b9c63d2cf84bef7597a1d32f11c601b99208571f7f65edcabc8757",
+      "019-actual-overwrite-confirmation.png": "87ff3ba2d69bf7c83411be8194002d996212687ca04e5d83cafcaeccf76f84fa",
+      "020-secondSave-actual-written-paused.png": "5f052310f4972eeb45d5a9cea278a7d9647b1792a2021b606a07ebc0999eae66"
+    },
+    "actual_second_save_sha256": "c189fe59a3a7d29d5193494a2235edc8c518eefdf23caed5617e859b834b3f43",
+    "actual_v3_new6": true,
+    "dpr": 3,
+    "header_targets": {
+      "battle": {
+        "cssHeight": 50,
+        "cssWidth": 44,
+        "rect": [
+          420,
+          8,
+          464,
+          58
+        ],
+        "sha256": "9c7aea46b52a4773870520217878a3f5b1ab1e27ef4985cf6b3a5c1aefe49bf0",
+        "source": "005-actual-fresh-actual-field.png"
+      },
+      "home": {
+        "cssHeight": 50,
+        "cssWidth": 44,
+        "rect": [
+          372,
+          8,
+          416,
+          58
+        ],
+        "sha256": "9c7aea46b52a4773870520217878a3f5b1ab1e27ef4985cf6b3a5c1aefe49bf0",
+        "source": "005-actual-fresh-actual-field.png"
+      },
+      "largeMap": {
+        "cssHeight": 50,
+        "cssWidth": 44,
+        "rect": [
+          516,
+          8,
+          560,
+          58
+        ],
+        "sha256": "9c7aea46b52a4773870520217878a3f5b1ab1e27ef4985cf6b3a5c1aefe49bf0",
+        "source": "005-actual-fresh-actual-field.png"
+      },
+      "pause": {
+        "cssHeight": 50,
+        "cssWidth": 44,
+        "rect": [
+          468,
+          8,
+          512,
+          58
+        ],
+        "sha256": "9c7aea46b52a4773870520217878a3f5b1ab1e27ef4985cf6b3a5c1aefe49bf0",
+        "source": "005-actual-fresh-actual-field.png"
+      }
+    },
+    "network_exact": true,
+    "old_nine_keys_exact": true,
+    "paid_settlement_web_claim": false,
+    "retained_duplicate_aborts": 2,
+    "screenshot_count": 20,
+    "terminal_scope_complete": true,
+    "viewport": [
+      568,
+      320
+    ]
+  },
+  "artifact_id": 17849060457,
+  "full_natural_match_claim": false,
+  "native_paid_568_sha256": "5ab6ad122e909fd5789c4f4aee38802c8a37f0e3328688788e4ae8bd0c2cfda1",
+  "native_paid_844_sha256": "bbc1e6547cac9771da04c9b1b945bc08d06179e0feb5d50ccf9f08be05d4d089",
+  "native_paid_settlement_distinct": true,
+  "ordinary_primary_user_args": [],
+  "physical_iphone_claim": false,
+  "public_network_claim": false,
+  "raw_pck_sha256": "01baf8d007c62776e3075c9c94749aa69e2df2c7763dc055136e37360e333c19"
+}
