@@ -1,0 +1,192 @@
+{
+  "actual_baseline_failure_sha256": "83136a26c6f6ce68f2bcf08a7085245af7779c5f8ba8e9d99447151fc953b3f4",
+  "actual_native_proof_sha256": "4900f3fedb677357eb294002f55b71fea609ad5092757102a443a85a4d17457b",
+  "actual_retina4": {
+    "actual_field_sha256": "da98072e79c14a14444d3243b3eeb08763165f8bacff0155c7955a6ff40decca",
+    "actual_post_resume_sha256": "8307f064a788ced9ad03ef82b2ad4c5f4538d86add4ac1128b51f9f5e6e8f301",
+    "actual_raw_8css_keep_tap_sha256": "18e71a42e16466f291fa511420be37751054834faf8092075fedfab8af85df4f",
+    "actual_raw_box_sha256": "a1df8e5f15d2be28691239e203811ef357db27dd0868d0323353e925b131761d",
+    "backing": [
+      2532,
+      1170
+    ],
+    "css44_all_measured": true,
+    "dimensions_css": [
+      844,
+      390
+    ],
+    "dpr": 3,
+    "measurements": [
+      {
+        "label": "retina-map",
+        "rect": [
+          8,
+          270,
+          152,
+          382
+        ],
+        "sha256": "da98072e79c14a14444d3243b3eeb08763165f8bacff0155c7955a6ff40decca",
+        "sizeCss": [
+          144,
+          112
+        ],
+        "source": "004-retina-actual-field.png"
+      },
+      {
+        "label": "retina-home",
+        "rect": [
+          608,
+          8,
+          662,
+          69
+        ],
+        "sha256": "da98072e79c14a14444d3243b3eeb08763165f8bacff0155c7955a6ff40decca",
+        "sizeCss": [
+          54,
+          61
+        ],
+        "source": "004-retina-actual-field.png"
+      },
+      {
+        "label": "retina-pause",
+        "rect": [
+          724,
+          8,
+          778,
+          69
+        ],
+        "sha256": "da98072e79c14a14444d3243b3eeb08763165f8bacff0155c7955a6ff40decca",
+        "sizeCss": [
+          54,
+          61
+        ],
+        "source": "004-retina-actual-field.png"
+      },
+      {
+        "label": "retina-resume",
+        "rect": [
+          426,
+          200,
+          604,
+          255
+        ],
+        "sha256": "ea5e5868fc85b6c346b06af463f459a8ac6e55ebbe80dc9ecbdc816135dee191",
+        "sizeCss": [
+          178,
+          55
+        ],
+        "source": "005-retina-pause.png"
+      },
+      {
+        "label": "retina-save",
+        "rect": [
+          240,
+          200,
+          418,
+          255
+        ],
+        "sha256": "ea5e5868fc85b6c346b06af463f459a8ac6e55ebbe80dc9ecbdc816135dee191",
+        "sizeCss": [
+          178,
+          55
+        ],
+        "source": "005-retina-pause.png"
+      },
+      {
+        "label": "retina-return",
+        "rect": [
+          426,
+          262,
+          604,
+          317
+        ],
+        "sha256": "ea5e5868fc85b6c346b06af463f459a8ac6e55ebbe80dc9ecbdc816135dee191",
+        "sizeCss": [
+          178,
+          55
+        ],
+        "source": "005-retina-pause.png"
+      },
+      {
+        "label": "retina-return-resume",
+        "rect": [
+          426,
+          200,
+          604,
+          255
+        ],
+        "sha256": "9a1d2458972785bacdd34b554139d38794ad944c2705c8cf9c5cbfb3e893e46c",
+        "sizeCss": [
+          178,
+          55
+        ],
+        "source": "007-retina-landscape-return.png"
+      },
+      {
+        "label": "restored-map",
+        "rect": [
+          8,
+          270,
+          152,
+          382
+        ],
+        "sha256": "8307f064a788ced9ad03ef82b2ad4c5f4538d86add4ac1128b51f9f5e6e8f301",
+        "sizeCss": [
+          144,
+          112
+        ],
+        "source": "008-retina-return-resume.png"
+      },
+      {
+        "label": "restored-home",
+        "rect": [
+          608,
+          8,
+          662,
+          69
+        ],
+        "sha256": "8307f064a788ced9ad03ef82b2ad4c5f4538d86add4ac1128b51f9f5e6e8f301",
+        "sizeCss": [
+          54,
+          61
+        ],
+        "source": "008-retina-return-resume.png"
+      },
+      {
+        "label": "restored-pause",
+        "rect": [
+          724,
+          8,
+          778,
+          69
+        ],
+        "sha256": "8307f064a788ced9ad03ef82b2ad4c5f4538d86add4ac1128b51f9f5e6e8f301",
+        "sizeCss": [
+          54,
+          61
+        ],
+        "source": "008-retina-return-resume.png"
+      }
+    ],
+    "network_duplicate_aborts_retained": [
+      {
+        "disposition": "aborted request retained; full exact same-URL response stream + independent browser complete body observation; no claim pristine transport",
+        "stage": "retina",
+        "text": "net::ERR_ABORTED",
+        "type": "criticalRequestFailed",
+        "url": "http://127.0.0.1:46339/index.pck"
+      }
+    ],
+    "raw_gesture_actual": true,
+    "receipt_sha256": "852c3baa4563e7303e8a0449a24daedb217a8d66ddb00eb05cceb4e75506e545",
+    "rotation_resume_actual": true,
+    "terminal_scope_complete": true
+  },
+  "artifact_id": 17833014979,
+  "full_natural_match_claim": false,
+  "ordinary_primary_user_args": [],
+  "paid_save_claim": false,
+  "physical_iphone_claim": false,
+  "public_network_claim": false,
+  "raw_pck_sha256": "22ea9467440375ceab331f1a428f864414f2f1fffec274b40ca043b10362400a"
+}
