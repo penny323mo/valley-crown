@@ -60,11 +60,11 @@ def inspect(project,raw,p,oldraw,base,t0,e0,prior_scene,final=False,first=None,r
  changed={k for k in e0 if e[k]!=e0[k] and k not in scenes};assert changed==GDCS|{UID},sorted(changed)
  old_uid=uid_map(e0[UID]);new_uid=uid_map(e[UID]);delta={}
  for key,k in CONTRACT['new_uid_source'].items():
-  raw=(project/k).read_bytes()
+  uid_source_raw=(project/k).read_bytes()
   if k.endswith('.uid'):
-   assert raw==key.encode()+b'\n';source=k[:-4]
+   assert uid_source_raw==key.encode()+b'\n';source=k[:-4]
   else:
-   assert k.endswith('.import') and re.search(rb'^uid="([^"]+)"',raw,re.M).group(1).decode()==key;source=k[:-7]
+   assert k.endswith('.import') and re.search(rb'^uid="([^"]+)"',uid_source_raw,re.M).group(1).decode()==key;source=k[:-7]
   delta['res://'+source]=sidecar(key.encode()+b'\n')
  assert len(old_uid)==604 and len(delta)==27 and set(delta).isdisjoint(old_uid) and set(delta.values()).isdisjoint(old_uid.values()) and new_uid==old_uid|delta and len(new_uid)==631
  if require_cache:assert (project/UID).read_bytes()==e[UID]

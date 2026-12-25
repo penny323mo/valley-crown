@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - .github/vc-artifact/royal-v4/approved.json
+      - .github/vc-artifact/royal-v4/approved-retry.json
 permissions:
   contents: read
   actions: read
@@ -25,8 +25,8 @@ jobs:
         run: |
           set -euo pipefail
           changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
-          [[ "$changes" == .github/vc-artifact/royal-v4/approved.json ]]
-          test -s .github/vc-artifact/royal-v4/approved.json
+          [[ "$changes" == .github/vc-artifact/royal-v4/approved-retry.json ]]
+          test -s .github/vc-artifact/royal-v4/approved-retry.json
           cd .github/vc-artifact/royal-v4
           sha256sum -c SHA256SUMS
           python3 -m venv "$RUNNER_TEMP/vc-royal-v4-verifier"

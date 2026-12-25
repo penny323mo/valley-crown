@@ -13,7 +13,7 @@ export XDG_DATA_HOME="$R/data" XDG_CONFIG_HOME="$R/config" XDG_CACHE_HOME="$R/ca
 python3 - <<'PY'
 import json,hashlib
 from pathlib import Path
-p=Path('approved.json');actual=json.loads(p.read_bytes())
+p=Path('approved-retry.json');actual=json.loads(p.read_bytes())
 expected={'artifact_only': True, 'generated_scene_donor_artifact': 17833014979, 'pins_sha256': '73af2c1590db1eba790ab5e4b432ca7a22cdd8d4bd95ade3f12dc0afdaab256d', 'publish': False, 'reference_not_release': True, 'royal_headless_proof_sha256': 'be16fc42d57d80910bd4a1fc05ff023d8ceee908deeeccf70fccb16dd5bd54ac', 'royal_native_forest_sha256': '4e42c981f1a8b38fcbf952d330efc050e83f77d6d584946729b5b99bbfdfda9c', 'royal_native_market_sha256': 'f47c434d02d15e7ce13d00fc40d872a28a7d08fa67e4041e3a998851c320c87b', 'schema': 'vc-royal-v4-exact-reference-only-v1', 'source_commit': '844fcca5b511b1b9dcf10400a10adbec5d55f275', 'source_tree': '0def1681da9908c33d522caaa51f0fe14b9d1e23'}
 assert actual==expected and hashlib.sha256(Path('pins.json').read_bytes()).hexdigest()==expected['pins_sha256']
 pins=json.loads(Path('pins.json').read_bytes())
