@@ -1,0 +1,97 @@
+name: Actual official CC0 creator conifer LOD inventory only (no game changes or deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/r071-authored-fir/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-authored-fir-inventory
+  cancel-in-progress: false
+jobs:
+  creator-source:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        asset: [fir_tree_01, pine_tree_01]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file owner-reviewed activation and bounded source pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/r071-authored-fir/approved.json ]]
+          cd .github/vc-artifact/r071-authored-fir
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          a=json.loads(Path('approved.json').read_text());p=Path('pins.json')
+          assert a=={'scope':'R071 creator-authored conifer LOD inventory/artifact only','pins_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'sha256sums_sha256':hashlib.sha256(Path('SHA256SUMS').read_bytes()).hexdigest(),'approved_assets':['fir_tree_01','pine_tree_01'],'no_publish':True}
+          PY
+      - name: Verify official pinned Blender, exact CC0 creator source, inspect and optional static original LOD export
+        env:
+          ASSET: ${{ matrix.asset }}
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/.github/vc-artifact/r071-authored-fir"
+          T="$RUNNER_TEMP/r071-$ASSET"
+          mkdir -p "$T/out"
+          test "$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1)" -ge 6000000000
+          curl -fSL --retry 2 --max-time 600 --max-filesize 500000000 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o "$T/blender.tar.xz"
+          echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  blender.tar.xz' > "$T/blender.sha256"
+          (cd "$T" && sha256sum -c blender.sha256)
+          tar -xJf "$T/blender.tar.xz" -C "$T"
+          "$T/blender-4.3.2-linux-x64/blender" --version > "$T/out/blender-version.log"
+          head -2 "$T/out/blender-version.log"
+          python3 "$P/source_fetch.py" "$T" "$ASSET" > "$T/out/source-fetch.log" 2>&1
+          mkdir -p "$T/blender-user"
+          # Source is local, explicit autoexec disabled; no downloaded Python is executed.
+          set +e
+          BLENDER_USER_CONFIG="$T/blender-user" BLENDER_USER_SCRIPTS="$T/blender-user" BLENDER_USER_DATAFILES="$T/blender-user" \
+            timeout 1200 "$T/blender-4.3.2-linux-x64/blender" --background --factory-startup --disable-autoexec --threads 2 \
+            "$T/source/${ASSET}_1k.blend" --python-exit-code 7 --python "$P/inventory-export.py" -- "$T" "$ASSET" "$P" \
+            > "$T/out/blender-inventory-export.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$T/out/blender.exit"
+          test "$rc" = 0
+          test -s "$T/out/creator-inventory.json"
+          test -s "$T/out/creator-lod-status.json"
+          python3 - "$T/out" <<'PY'
+          import sys,json,hashlib
+          from pathlib import Path
+          d=Path(sys.argv[1]);j=json.loads((d/'creator-lod-status.json').read_text())
+          assert j['not_published'] is True
+          assert j['status'] in ['HOLD_NO_BOUNDED_STATIC_CREATOR_LOD','HOLD_AUTHORED_STATIC_LOD_EXPORT_GATE','ACTUAL_AUTHORED_STATIC_LOD_EXPORTED_NOT_QUALIFIED']
+          glb=d/'creator-original-lod.glb'
+          if j['status']=='ACTUAL_AUTHORED_STATIC_LOD_EXPORTED_NOT_QUALIFIED':
+            assert glb.is_file() and glb.stat().st_size<=24000000 and hashlib.sha256(glb.read_bytes()).hexdigest()==j['actual_export']['sha256']
+          else: assert not glb.exists()
+          assert sum(p.stat().st_size for p in d.iterdir() if p.is_file())<35000000
+          print(j['status'])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r071-${{ matrix.asset }}-creator-inventory-NOT-GAME-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/r071-${{ matrix.asset }}/out/download-proof.json
+            ${{ runner.temp }}/r071-${{ matrix.asset }}/out/creator-inventory.json
+            ${{ runner.temp }}/r071-${{ matrix.asset }}/out/creator-lod-status.json
+            ${{ runner.temp }}/r071-${{ matrix.asset }}/out/creator-original-lod.glb
+            ${{ runner.temp }}/r071-${{ matrix.asset }}/out/*.log
+            ${{ runner.temp }}/r071-${{ matrix.asset }}/out/*.exit
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
