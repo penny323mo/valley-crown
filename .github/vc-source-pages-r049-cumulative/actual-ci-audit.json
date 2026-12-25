@@ -1,0 +1,195 @@
+{
+  "scope": "actual official R049 formation reference, exact Outer guidance donor, no browser or public deployment",
+  "run_id": 51727967639,
+  "job_id": 159910011906,
+  "artifact_id": 17824949596,
+  "artifact_name": "r049-formation-exact-reference-NOT-PUBLIC",
+  "outer_zip": {
+    "bytes": 63245554,
+    "sha256": "6857a4f7565e4279a648bed4e6ccdcd3877b9b3374ca9df6dbef2422464da01b"
+  },
+  "inner_archive": {
+    "bytes": 62991772,
+    "sha256": "afa3705a706834ea9ff24bf0952a2ce8d9bc831b4bbb64dc7a25bc85007248b8"
+  },
+  "reference_audit_sha256": "c605f99c1d0a27d08c7fbd3e19e655cc8d873d667c11cb196018481501ecc36f",
+  "cache_application_sha256": "a22f8f693aaef1bf8aeb37ddfddd97d893cf7f35f04d234be5fe8a0e7b45473b",
+  "source_commit": "728e740a5d74d5ce0c05b113aed11bc5eac42d52",
+  "source_tree": "ecab80fea63f92b2a40b733d12dac18bc3cd18ed",
+  "pack": {
+    "bytes": 53985300,
+    "sha256": "d41164b4f7c36b8e84b95887f933739367ed2eb988d2e541c0ebfab9ea1d78df"
+  },
+  "entry_count": 1173,
+  "uid_count": 560,
+  "new_entries": {
+    "frontier_v9_bounded_group_formation.gd.remap": {
+      "bytes": 62,
+      "sha256": "4a8ddecb4901053bd0fe107dae6acf24af46c6b57c493299264a3734415da21c"
+    },
+    "frontier_v9_bounded_group_formation.gdc": {
+      "bytes": 6264,
+      "sha256": "e50831df014d1d71d3ad9cbb4946185ae30f4f8e8a6bfb097e319fad956be9e4"
+    }
+  },
+  "changed_existing_gdc": {
+    "frontier_v9_console_district_d_lens_view.gdc": {
+      "bytes": 7855,
+      "sha256": "1c56e24a3d440add0850b6141bd17219cc22cebae8986d1b24bb7e1f3eeb4927"
+    },
+    "frontier_v9_pocket_tactical_console_view.gdc": {
+      "bytes": 16485,
+      "sha256": "786d63ef0b1929504760df14952e27f3aaf1fd1c05bcbfe931993609499ee6c8"
+    }
+  },
+  "changed_uid": {
+    ".godot/uid_cache.bin": {
+      "bytes": 30241,
+      "sha256": "8e4ebee7befa5c05b69bf4288a3018bf9f78fb777a2bcb960c88e471981c8d22"
+    }
+  },
+  "old_gdc": {
+    "frontier_v9_console_district_d_lens_view.gdc": {
+      "bytes": 7528,
+      "sha256": "ccd3ce601d54d36fb97dcdd9f08f3e24b0d4494611c58b4d55e7b7266eab281b"
+    },
+    "frontier_v9_pocket_tactical_console_view.gdc": {
+      "bytes": 16270,
+      "sha256": "9c26cadd11ebecada00d95edcae709047ea7fd553433c07eaff8a6e81640c405"
+    }
+  },
+  "other_old_entries_exact": 1168,
+  "unchanged_scene_bytes": 38,
+  "scene_donors": 36,
+  "old_uid_exact_plus_one": true,
+  "shells": {
+    "index-openlands-bounded-haul.html": {
+      "args": [
+        "--",
+        "--pocket-bounded-haul-save-v1"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "d41164b4f7c36b8e84b95887f933739367ed2eb988d2e541c0ebfab9ea1d78df",
+      "sha256": "2a3b8fdfd4e95e40549a33f9db2187a2cf126e51e85314818df9bf64ecc37ff4"
+    },
+    "index-openlands-guarded.html": {
+      "args": [
+        "--",
+        "--pocket-guarded-save-r018"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "d41164b4f7c36b8e84b95887f933739367ed2eb988d2e541c0ebfab9ea1d78df",
+      "sha256": "3f20c05c37822dc663e5a78a31aa1e87ecf61b3a1e3a3b0929def984a4aa129c"
+    },
+    "index-openlands-opening-ready.html": {
+      "args": [
+        "--",
+        "--pocket-opening-ready-save-v1"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "d41164b4f7c36b8e84b95887f933739367ed2eb988d2e541c0ebfab9ea1d78df",
+      "sha256": "1ca282a21a1e707f1fdf467b353375c25b62096595f7622ac40d255b2822198c"
+    },
+    "index-openlands-outer-settlement.html": {
+      "args": [
+        "--",
+        "--pocket-outer-settlement-save-v1"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "d41164b4f7c36b8e84b95887f933739367ed2eb988d2e541c0ebfab9ea1d78df",
+      "sha256": "c7fe766c3036a6036bac6588af7e4697e84bb08a009b764c12ef0394e6586962"
+    },
+    "index-openlands-save.html": {
+      "args": [
+        "--",
+        "--pocket-flag-save-lab"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "d41164b4f7c36b8e84b95887f933739367ed2eb988d2e541c0ebfab9ea1d78df",
+      "sha256": "8e244e95629776c12178d311018dc6362810a6cf4a418588205b30b94139ca5c"
+    },
+    "index-openlands.html": {
+      "args": [
+        "--",
+        "--compact-v9-openlands-pocket-preview-ui"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "d41164b4f7c36b8e84b95887f933739367ed2eb988d2e541c0ebfab9ea1d78df",
+      "sha256": "1061a0abb4de5e4ccdfcd591f34e267361a560ec083cc214d66eab54c6101d03"
+    },
+    "index-recovery.html": {
+      "args": [
+        "--",
+        "--compact-v9-recovery-preview-ui"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "d41164b4f7c36b8e84b95887f933739367ed2eb988d2e541c0ebfab9ea1d78df",
+      "sha256": "429c31213c0f591cfde5cfb1e237448bc1183222a088abf08b9c42f672fc59a0"
+    },
+    "index-v5.html": {
+      "args": [],
+      "persistentPaths": [],
+      "same_pck_sha256": "d41164b4f7c36b8e84b95887f933739367ed2eb988d2e541c0ebfab9ea1d78df",
+      "sha256": "5e847141f80a4fbdfef7119eb76b29ec6a0529094bc59543ab13dc8980b5118d"
+    },
+    "index-v6.html": {
+      "args": [
+        "--",
+        "--compact-v6-doctrine-ui"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "d41164b4f7c36b8e84b95887f933739367ed2eb988d2e541c0ebfab9ea1d78df",
+      "sha256": "24568ebe54b97e138b0a16d220c3dec2bea43292f9dd4ee8957090c33a3073af"
+    },
+    "index-v7.html": {
+      "args": [
+        "--",
+        "--compact-v7-fortified-ui"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "d41164b4f7c36b8e84b95887f933739367ed2eb988d2e541c0ebfab9ea1d78df",
+      "sha256": "728244601f7e81fbff9a2e709cd30075d1ae9a3231f9cebd967915f1a7a61498"
+    },
+    "index-v8.html": {
+      "args": [
+        "--",
+        "--compact-v8-sequential-ui"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "d41164b4f7c36b8e84b95887f933739367ed2eb988d2e541c0ebfab9ea1d78df",
+      "sha256": "7635a0835b56847334e664ce5eb5878a11db678be3293f6e25bd51149f25a298"
+    },
+    "index.html": {
+      "args": [
+        "--",
+        "--compact-v9-satellite-ui"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "d41164b4f7c36b8e84b95887f933739367ed2eb988d2e541c0ebfab9ea1d78df",
+      "sha256": "83aa4e6af1405b492e4a90ddc28e0f6a8d0178d7a75bbba8c365e45a20432c87"
+    }
+  },
+  "site_files": 57,
+  "hardlinked_exact_immutable": 44,
+  "written": [
+    "index-openlands-bounded-haul.html",
+    "index-openlands-guarded.html",
+    "index-openlands-opening-ready.html",
+    "index-openlands-outer-settlement.html",
+    "index-openlands-save.html",
+    "index-openlands.html",
+    "index-recovery.html",
+    "index-v5.html",
+    "index-v6.html",
+    "index-v7.html",
+    "index-v8.html",
+    "index.html",
+    "index.pck"
+  ],
+  "prior_pack": {
+    "bytes": 53978192,
+    "sha256": "a4b28eb59aa07cc0a6079af0f14661290e03226f9ff9652b27e0694a52dbea74"
+  },
+  "site_path": "/workspace/scratch/539b1a9434de/recovery-r049-formation-ci-actual/site",
+  "public": false
+}
