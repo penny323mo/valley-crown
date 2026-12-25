@@ -1,0 +1,195 @@
+{
+  "donor_actual_artifact": {
+    "activation_commit": "263c1efa0bf9bb0974f5598dba0d50af66446414",
+    "actual_independent_artifact_pass": true,
+    "artifact_id": 17854824595,
+    "cache_application_sha256": "345bbbe758b2cd938777710c46bbfe1c433f9e2eb071b911ec8db6a09fdb90e6",
+    "independent_audit_sha256": "3b8960feaaaa829fe0b474af2ebac40b777ff4f315a6d94d3222b12053c9821a",
+    "inner": {
+      "bytes": 65984255,
+      "sha256": "8540588c7adfe1517aa3ac4810e8be7f8e778b2ccd06f4b96877ecde00fe0daa"
+    },
+    "job_id": 160155580286,
+    "name": "civic-scale-product-v2-exact-reference-NOT-PUBLIC",
+    "outer": {
+      "bytes": 66651661,
+      "sha256": "f201799b251c9c2435025bdba457c16047bcc232c290eab367badc648e7688a3"
+    },
+    "pack": {
+      "bytes": 57146596,
+      "sha256": "e0b77208bd19a50321a2fd7adf7a8137c5dec8e22565c6866f1818f133b6d3a3"
+    },
+    "pack_audit_sha256": "aab6854a82329090e729c7801aed60ca360c6327380ef59fa516dd08a7a2d4f6",
+    "reference_audit_sha256": "483d4e17d46afad6ce557f52d39b2aac79963628e30b8ee773533755b69367b5",
+    "run_id": 51804652748
+  },
+  "exact_other_old_entries_expected": 1611,
+  "expected_additions": [
+    "frontier_v14_civic_barracks_guard_tower.gd.remap",
+    "frontier_v14_civic_barracks_guard_tower.gdc",
+    "frontier_v14_civic_forest_canopy.gd.remap",
+    "frontier_v14_civic_forest_canopy.gdc",
+    "frontier_v14_civic_forest_dense_shell.gd.remap",
+    "frontier_v14_civic_forest_dense_shell.gdc"
+  ],
+  "expected_changed_old": [
+    ".godot/uid_cache.bin",
+    "frontier_v14_civic_product_landscape_view.gdc",
+    "frontier_v14_civic_product_player_view.gdc"
+  ],
+  "expected_pck_count": 1620,
+  "expected_scene_count": 45,
+  "expected_shell_count": 14,
+  "expected_site_files": 60,
+  "expected_uid_count": 778,
+  "native_scope": {
+    "actual_cases": [
+      {
+        "actual_log_sha256": "3eb9f2b3432a52d0ee95828f89fd25099ea5c8c87bc6f1ec010192c6d0925467",
+        "case": "actual-2-844-new",
+        "checks": 3527,
+        "exit": 0,
+        "receipt_sha256": "3f638c84cc5218e1f68ad8b86f28654635b8ee3d8b6b0f7381f7dc7a88c5848c"
+      },
+      {
+        "actual_log_sha256": "96fb4a3ccbb64f1908cf0be974fecf487a9159a4da5ef7124f6b738fb027ff11",
+        "case": "actual-2-844-cold",
+        "checks": 1758,
+        "exit": 0,
+        "receipt_sha256": "3793e4de1c1c04c5d0cfab91882717cb544fa3b154018029abb30ef61c29d7b8"
+      },
+      {
+        "actual_log_sha256": "b4a688ef9308b768c84f264fb3798c906fb1796b5816d7b8afcb04a750ff2749",
+        "case": "actual-2-844-fog",
+        "checks": 24,
+        "exit": 0,
+        "receipt_sha256": "5be7a42d4f1fe03e893dc423135c7e875bc43966c70bfbd143cd2c030e6095d6"
+      },
+      {
+        "actual_log_sha256": "9a75474e3c9841274caf4e92a9f61307f3dafa393d3ec9624d18e0756e387a5e",
+        "case": "actual-2-844-two-scout-first",
+        "checks": 37,
+        "exit": 0,
+        "receipt_sha256": "79f520cc01d20ea0aeb759bb35a29c16c1fad8500be51debaed68f1b2a49faa5"
+      },
+      {
+        "actual_log_sha256": "d9c37b995df58117bc0b490b3888daccf0ad6ad8922dcd0283b6b7e565138f2a",
+        "case": "control-2-568-new",
+        "checks": 3527,
+        "exit": 0,
+        "receipt_sha256": "a588a801c5ffafee68a722878ea6e7565c481d743362a82486f7e682143a424c"
+      },
+      {
+        "actual_log_sha256": "d9431197ec37ce48e2f5da75e2fc47c9c6007394f784c2846802bd3d0092d8b3",
+        "case": "control-2-568-cold",
+        "checks": 1758,
+        "exit": 0,
+        "receipt_sha256": "b80e51d04d4bf2699a20867f36f5a7486ded84a167ce301fbe79b3c224d8280f"
+      },
+      {
+        "actual_log_sha256": "d4a8930b34b84d6d3ae756acabbf5c44c3d9687f8f5a728915a432542d6ef171",
+        "case": "control-4-844-new",
+        "checks": 1005,
+        "exit": 0,
+        "receipt_sha256": "f735d427d59791a69ab310b3e3529ea9f30d9f3ae3af838098b70d620524f03e"
+      },
+      {
+        "actual_log_sha256": "f1faf8996f594c85ca240f9871cd7e5347f08432647593418e80d0deb3ab5973",
+        "case": "control-4-844-cold",
+        "checks": 9,
+        "exit": 0,
+        "receipt_sha256": "2f98e98a655c02e59f95dc3443b04e9fe0bf4787e653760897e09fd75843edc3"
+      },
+      {
+        "actual_log_sha256": "1842c02eaa463c7b00824015434eeec8b3aad27bd56d3712a5561c0ee58ff0c8",
+        "case": "control-6-844-new",
+        "checks": 1196,
+        "exit": 0,
+        "receipt_sha256": "68bff288b266c851aa4e4bd9edc168c1a1768a1b75174fc30c25fc6345031df6"
+      },
+      {
+        "actual_log_sha256": "5905d6dca8330828c1d7597f48cd0529a318a89d33caa3abee495cdb14bd290d",
+        "case": "control-6-844-cold",
+        "checks": 9,
+        "exit": 0,
+        "receipt_sha256": "65f94ee1cb9392a2ac57a7ae41cfd7dbe89c59129fc36a6a299fe1fd58a21128"
+      },
+      {
+        "actual_log_sha256": "9ecff8a11f0987750122d8a5fe41b2a5d4ede8ea9e8231af2ada3065c825d9e6",
+        "case": "control-forest-4-844",
+        "checks": 117,
+        "exit": 0,
+        "receipt_sha256": "7425344154ea2fd961de78057dcb9e781f3833079456b5460dc198550b488a6e"
+      },
+      {
+        "actual_log_sha256": "9f73b6a4775b31b2be52db506f1f72afb55bf933b91beb985674960c0465ab4e",
+        "case": "control-forest-6-844",
+        "checks": 165,
+        "exit": 0,
+        "receipt_sha256": "568271781ae545fed2868ef9c0a8e3720494ef689829d5653d48efe15e8ce0d7"
+      },
+      {
+        "actual_log_sha256": "f652c87acbcd66e74e1a1bb6d170cfa905881429a16bde45d491f42b22107a7b",
+        "case": "control-guard-4-844",
+        "checks": 1016,
+        "exit": 0,
+        "receipt_sha256": "5728875ae2f46e3f68be35d5ebad2b96aca97ec31320f3a0b9e54a7432b01a46"
+      },
+      {
+        "actual_log_sha256": "4d8cc3ab075f806e1558d0da3d2f17fc1c4405352fab765c87daeed74c2ed2cc",
+        "case": "control-guard-6-844",
+        "checks": 1207,
+        "exit": 0,
+        "receipt_sha256": "b637f647e550b3b4a63330af67df4e5eaa7a8d99f7ba577dcbdc49722f20383c"
+      }
+    ],
+    "actual_web_candidate_qualified": false,
+    "engine_uid_generation_sha256": "299f8aa5d8659f4ff2f27cae32721669ce231ac0e3f3cbec70f1a8a7bf2838dd",
+    "engine_uid_roundtrip_sha256": "822d987fb379fe8583ebc3204da5fbe9725f6333bd40b954b88476467e8175c2",
+    "publish": false,
+    "scope": "R117r2 forest and R118r2 guard combined with R119 Duel contact; actual headless geometry/current fog/ordinary new+cold and raw logical controls only; not matched rendered/browser art",
+    "source_commit": "fa1bb96ddd2e6eb8586c5a80e1d93e6605d41309",
+    "source_lease_sha256": "0ac51451e4c06a37beed385231e4fa98b3a5cc54849c0bf4690d1a6f6161e80d",
+    "source_tree": "e482458a7a6a60ed9330f96c16d0e001a54b8569",
+    "visual_qualified": false
+  },
+  "new_uid_source": {
+    "uid://cg7dpual3d6ct": "frontier_v14_civic_forest_dense_shell.gd.uid",
+    "uid://fjc35t4osmbo": "frontier_v14_civic_barracks_guard_tower.gd.uid",
+    "uid://pqbm4kglr10y": "frontier_v14_civic_forest_canopy.gd.uid"
+  },
+  "old_uid_exact_plus3_expected": true,
+  "prospective_donor_source_commit": "35b0744ba555b76e802e1c03f393fac3378f4c38",
+  "prospective_donor_source_tree": "157b65f86b7434e951af23323df13b3db9dbab46",
+  "publish": false,
+  "release_ready": false,
+  "schema": "vc-civic-combined-art-pack-contract-v1",
+  "source_commit": "fa1bb96ddd2e6eb8586c5a80e1d93e6605d41309",
+  "source_count": 1625,
+  "source_manifest_sha256": "4bf913d3165b56503e038f5565123d4f3c36c8428b8ce67577a011a26caed891",
+  "source_tree": "e482458a7a6a60ed9330f96c16d0e001a54b8569",
+  "unchanged_notice_files": [
+    "art/REALM-THIRD-PARTY-NOTICES.txt",
+    "art/GODOT-COPYRIGHT.txt",
+    "art/LANDSCAPE-CREDITS.md",
+    "art/GODOT-LEGACY-NOTICES.txt",
+    "art/ASSET-CREDITS.md",
+    "art/GODOT-LICENSE.txt",
+    "art/frontier_donor/ASSET-CREDITS.txt",
+    "art/strongholds/stone-keep-ensemble-credits.txt",
+    "art/strongholds/forecourt/SOURCE-CREDITS.md",
+    "art/frontier_units/licenses/quaternius-ual2.txt",
+    "art/frontier_units/licenses/quaternius-outfits.txt",
+    "art/frontier_units/licenses/kaykit-animations.txt",
+    "art/frontier_units/licenses/quaternius-base.txt",
+    "art/frontier_units/licenses/quaternius-ual.txt",
+    "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+    "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+    "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+    "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+    "ui/WOODLOT-PORTRAIT-CREDITS.md",
+    "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+    "ui/fonts/NOTO-LICENSE.txt",
+    "ui/fonts/ROYAL-FONT-CREDITS.md"
+  ]
+}
