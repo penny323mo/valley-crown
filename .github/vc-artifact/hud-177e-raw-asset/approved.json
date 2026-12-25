@@ -1,0 +1,77 @@
+{
+  "archive": {
+    "bytes": 60530980,
+    "sha256": "57750176b6c731d23d776de3989b0570003d1b145e21eb21e1f737162bf9be0a"
+  },
+  "artifact": {
+    "activation_commit": "96946ee67bf4e957210255a062df950ad589f99e",
+    "artifact_id": 17810807391,
+    "candidate_audit": {
+      "bytes": 226505,
+      "sha256": "ab9e2cc12bb6fb3b52c9eeb1dc942877fa67eebebfbf36106b62942ec756c2de"
+    },
+    "job_id": 159791319203,
+    "outer": {
+      "bytes": 60757757,
+      "sha256": "7fdd19e9c270fde4839b9ce75b53c0bbc8bea1bf02705363756af9ccf3f05d87"
+    },
+    "run_id": 51691664485
+  },
+  "artifact_only": true,
+  "base_commit": "84f46d0acae00c527e283f80621d19f38c932c52",
+  "base_tree": "dce73ac9845927e38cb5ef608f75f27d8ac95493",
+  "combined_scoped_artifact_qualification": {
+    "artifact_id": 17810807391,
+    "http_partial": {
+      "actual_cancel_exact": true,
+      "actual_cold_restored": true,
+      "actual_direct_order": true,
+      "actual_errors_count": 0,
+      "actual_save_ticks_after": 1428,
+      "actual_save_ticks_before": 921,
+      "failure": "AssertionError [ERR_ASSERTION]: actual new resource bank differs post-resume",
+      "receipt_sha256": "4c64e3f3c77684ce7326ba4468d8b9360a80df33b01d637a8ace0a25fdd0f4a8",
+      "requested_scope_complete": false
+    },
+    "pages_authorized": false,
+    "private_clock_partial": {
+      "actual_bank_unchanged": true,
+      "actual_cancel_exact": true,
+      "actual_errors": [
+        {
+          "text": "AbortError: Failed to load worklet module script: http://127.0.0.1:46327/index.audio.position.worklet.js (Network error)",
+          "type": "pageerror"
+        },
+        {
+          "text": "AbortError: Failed to load worklet module script: http://127.0.0.1:46327/index.audio.worklet.js (Network error)",
+          "type": "pageerror"
+        }
+      ],
+      "actual_save_ticks_after": 1608,
+      "actual_save_ticks_before": 1428,
+      "actual_sibling_keys_exact": true,
+      "mapping_exact": true,
+      "prior_save_link_exact": true,
+      "receipt_sha256": "b553d7cbaffa6ec2e0422e892c678a58e891a020e8f547ed6f4181ad92a72cad",
+      "requested_scope_complete": false
+    },
+    "public_network_clean_browser_required": true,
+    "raw_pck_sha256": "177e1b8fcfce0c9b15d63af8f75c7ac4c9390c5c1a199bc3906c9578cfee354f",
+    "scope": "partial actual raw HTTP and private mapped clock evidence; artifact-only, not clean browser or public game qualification"
+  },
+  "install_tree": "adea4e07fe0701d51a52f2b6d78b242beb659726",
+  "orphan": {
+    "commit": "7c1abf8b6190b8f764e2be248b8e1c399cdc1b7d",
+    "entries": 38,
+    "tree": "c42d2c18f45b34c8921a484e08e23732606cd6be"
+  },
+  "pack": {
+    "bytes": 51478004,
+    "sha256": "177e1b8fcfce0c9b15d63af8f75c7ac4c9390c5c1a199bc3906c9578cfee354f"
+  },
+  "publish_pages": false,
+  "schema": "vc-hud-177e-exact-public-raw-asset-approval-v1",
+  "source_commit": "7a06dd8d7de5ea746d321516bf67e421629e6fc5",
+  "source_tree": "12debad2b0b9cc943aa33a3821e85196dc9e22a2",
+  "tag": "vc-web-177e1b8fcfce0c9b"
+}
