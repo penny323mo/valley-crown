@@ -1,0 +1,68 @@
+{
+  "artifact_only": true,
+  "changed_gdc": "frontier_outer_settlement_field_hud_view.gdc",
+  "donor_artifact_id": 17825211637,
+  "donor_artifact_name": "r048b-landscape-exact-reference-NOT-PUBLIC",
+  "donor_audit_sha256": "38b2c8340e3202c999718bf0e3b909ce188991b73f400296902ccd8ea2aa7980",
+  "donor_cache_sha256": "c529b258aab85a886cbad3801cd40a47f04e7cba2397cb3f14c3df3ad474429a",
+  "donor_independent_audit_sha256": "d516a5a66c1def8213d7f883f15a3ad3361d6080342b38ef9ac4db2f6a36df69",
+  "donor_inner": {
+    "bytes": 62977112,
+    "sha256": "6c79c5c209182f2cdd4125834a987a4f089c2a36a70e9542baf08ea75640a64f"
+  },
+  "donor_job_id": 159903632422,
+  "donor_outer": {
+    "bytes": 63249240,
+    "sha256": "538422f69cc7c604f5ca4919d40b5d3f98e859021f828d5d67b46f2e6e08d40a"
+  },
+  "donor_pack": {
+    "bytes": 53970532,
+    "sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408"
+  },
+  "donor_run_id": 51725986403,
+  "donor_source_commit": "e9af61ec07346c7aee314f631d741af55e7c1eb9",
+  "donor_source_tree": "fdf8171633dd084ef694856b96580c548eb56d26",
+  "entry_count": 1171,
+  "existing_notice": "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+  "guidance_native_568_sha256": "8584716df6ec777467b43d0317a1bab047a2962eb9a8db5fda4c1d0ec90bced0",
+  "guidance_native_844_sha256": "71d3d70a80f8834519daf29e3dfda02e659c04932a9a721e1e982e67d9fc4fe2",
+  "guidance_rebased_headless_sha256": "e7ffaeb525d5561e67dd596a0592632f3ba348c93abd41068fcf2a67d2aa9eb9",
+  "new_script": "frontier_outer_settlement_guide",
+  "new_uid": "uid://3ovyvlmo5r4l",
+  "official_runtime_names": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.icon.png",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm"
+  ],
+  "official_shell_config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "index",
+    "experimentalVK": false,
+    "fileSizes": {
+      "index.pck": 51660868,
+      "index.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "official_shell_normalized_sha256": "10477f9a503a13dbcb52b477ed05e6c43fa698b04d4cfb6d9acf070f12132b75",
+  "publish": false,
+  "scene_reuse_only": 36,
+  "schema": "vc-outer-settlement-context-guidance-exact-reference-only-v1",
+  "source_commit": "a64a9f786d311a67786d9902d0c2d7f1b04532e4",
+  "source_count": 1177,
+  "source_manifest_sha256": "16f5feec8c5cebc4753f10bf59d577e4e50150fac4cf7407916fc5fd8118cdc7",
+  "source_parts": 2,
+  "source_tree": "84ef20d8c182b20a95187caca83974b26aa3817e",
+  "uid_count": 559
+}

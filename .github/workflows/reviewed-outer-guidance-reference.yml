@@ -1,0 +1,74 @@
+name: Build exact Outer Settlement five-step guidance reference only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/outer-guidance/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/outer-guidance/approved.json ]]
+          test -s .github/vc-artifact/outer-guidance/approved.json
+          cd .github/vc-artifact/outer-guidance
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-outer-guidance-verifier"
+          "$RUNNER_TEMP/vc-outer-guidance-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-outer-guidance-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a64a9f786d311a67786d9902d0c2d7f1b04532e4
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source-only fresh official import, first export, 36 audited unchanged generated scenes (including licensed R048b house and district/Standard), one freshly compiled changed Outer GDC and new helper, second official export
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/outer-guidance/build-ci.sh "$RUNNER_TEMP/vc-outer-guidance-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: outer-guidance-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-outer-guidance-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-outer-guidance-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-outer-guidance-reference/cache-application.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-outer-guidance-reference-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-outer-guidance-reference/official/index.pck
+            ${{ runner.temp }}/vc-outer-guidance-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: outer-guidance-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-outer-guidance-reference/*.log
+            ${{ runner.temp }}/vc-outer-guidance-reference/*.exit
+            ${{ runner.temp }}/vc-outer-guidance-reference/main-*.json
+          if-no-files-found: warn
+          retention-days: 14
