@@ -1,0 +1,76 @@
+{
+  "actual_raw_browser_qualification": {
+    "arms": {
+      "4": {
+        "actual_all_sibling_slots_unchanged": true,
+        "actual_cancel_before_confirm": true,
+        "actual_errors_count": 0,
+        "actual_keep_edge_and_center": true,
+        "actual_natural_resume_bank_and_motion": true,
+        "actual_raw_world_action": true,
+        "actual_save_and_cold_resume": true,
+        "actual_scope_complete": true,
+        "actual_terrain_visual": true,
+        "art_quality": "HOLD",
+        "full_exact_served_body_and_browser_counts": true,
+        "receipt_sha256": "96a7e444f996d4c24b00157ff2ecef8a079502ca0bcbffb914f4bd69a49c7cd5",
+        "retained_pck_abort_warnings": 2
+      },
+      "6": {
+        "actual_all_sibling_slots_unchanged": true,
+        "actual_cancel_before_confirm": true,
+        "actual_errors_count": 0,
+        "actual_keep_edge_and_center": true,
+        "actual_natural_resume_bank_and_motion": true,
+        "actual_raw_world_action": true,
+        "actual_save_and_cold_resume": true,
+        "actual_scope_complete": true,
+        "actual_terrain_visual": true,
+        "art_quality": "HOLD",
+        "full_exact_served_body_and_browser_counts": true,
+        "receipt_sha256": "3b6a5298db84dfc33d272f5f296008a48f3c586bb832ed4de2b78b7ac8b7372b",
+        "retained_pck_abort_warnings": 2
+      }
+    },
+    "artifact_id": 17812556483,
+    "local_browser_only": true,
+    "public_network_pending": true,
+    "raw_pck_sha256": "761aec1172b1cc28c376d2ef9ec98d958d5377c5663794e4351e9e969e758636"
+  },
+  "archive": {
+    "bytes": 60547528,
+    "sha256": "43980eb6c33ffcd525f49bdde00e862d9cb3bc37acde98f00be23d34fade1dfb"
+  },
+  "artifact": {
+    "activation_commit": "84f46d0acae00c527e283f80621d19f38c932c52",
+    "artifact_id": 17812556483,
+    "candidate_audit": {
+      "bytes": 227310,
+      "sha256": "614c08ff5abc56f14b2d8e80d0531e70492dafb4d7d9ba388b2d5412f3b86f45"
+    },
+    "job_id": 159802158144,
+    "outer": {
+      "bytes": 60775110,
+      "sha256": "a9066f5d5363d4d842b8c75e6828fe457ab630c6e470803e26e62e4188d39680"
+    },
+    "run_id": 51694927817
+  },
+  "artifact_only": true,
+  "base_commit": "77179ffee6b9c98c4e9f48e6144a357da05269e0",
+  "base_tree": "51ca9280666299b2904fb8a3970fac1a8c0ecce5",
+  "install_tree": "a16973f20dd70c490762ce547dd978c2489f61b2",
+  "orphan": {
+    "commit": "651c8b2f90c71915c2b9712865adcc39d7fec968",
+    "entries": 38,
+    "tree": "26dc6652eab36b2d5ad06c130ead81d77677eef7"
+  },
+  "pack": {
+    "bytes": 51495068,
+    "sha256": "761aec1172b1cc28c376d2ef9ec98d958d5377c5663794e4351e9e969e758636"
+  },
+  "publish_pages": false,
+  "schema": "vc-r030-761a-exact-public-raw-asset-approval-v1",
+  "source_commit": "35c09ca4543550122c694a8e1ea1a1f7ae4a08a7",
+  "source_tree": "dc0c0b88d835bd246b75f1cb877791023c07bf81",
+  "tag": "vc-web-761aec1172b1cc28"
+}
