@@ -1,0 +1,235 @@
+{
+  "run": 51843310539,
+  "receipt_shas": {
+    "2": "a223d99f7dece7d7c248fd2c7bb798d544acd95f1a3dcfc6b10e3829506d6c1d",
+    "4": "0e613b25136edc089f03052abf829f00f9050d3b3983d9e19dcbdd1bbd7e9d62",
+    "6": "db440db75823d799cfdf7fca3d60fdad3307c1cd1bd8369d0dc8dab2322acf02"
+  },
+  "identical_actual_screenshot_sha": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+  "new_actual_anchors": [
+    {
+      "id": "new2",
+      "buttonRect": [
+        275,
+        124,
+        378,
+        178
+      ],
+      "point": [
+        326,
+        151
+      ],
+      "source": "R2 run51843310539 actual 2p 04-HOLD-new2.png",
+      "sourceSha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "kind": "web",
+      "crops": [
+        {
+          "rect": [
+            293,
+            135,
+            359,
+            166
+          ],
+          "sha256": "c097c5f5d6441e3c011016df64f25555facd2ca83d7de4380d9548fb6b1935b8"
+        },
+        {
+          "rect": [
+            107,
+            29,
+            287,
+            106
+          ],
+          "sha256": "0fb1b0e2f88693b45a2ef174ee9fb1f1813e9b346f3b34535e9a0a1edad99fdb"
+        }
+      ]
+    },
+    {
+      "id": "new4",
+      "buttonRect": [
+        275,
+        199,
+        378,
+        253
+      ],
+      "point": [
+        326,
+        226
+      ],
+      "source": "R2 run51843310539 actual 4p 04-HOLD-new4.png",
+      "sourceSha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "kind": "web",
+      "crops": [
+        {
+          "rect": [
+            293,
+            210,
+            359,
+            241
+          ],
+          "sha256": "66d58cff98d851283e6323bde87d31cd647e7425ef2ab1041b24eafd2588fe6c"
+        },
+        {
+          "rect": [
+            107,
+            29,
+            287,
+            106
+          ],
+          "sha256": "0fb1b0e2f88693b45a2ef174ee9fb1f1813e9b346f3b34535e9a0a1edad99fdb"
+        }
+      ]
+    },
+    {
+      "id": "new6",
+      "buttonRect": [
+        275,
+        274,
+        378,
+        328
+      ],
+      "point": [
+        326,
+        301
+      ],
+      "source": "R2 run51843310539 actual 6p 04-HOLD-new6.png",
+      "sourceSha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "kind": "web",
+      "crops": [
+        {
+          "rect": [
+            293,
+            285,
+            359,
+            316
+          ],
+          "sha256": "885e94d2a451a66121930fdeaeaf31eb64e578fa17d885a8450a98ac12f7f190"
+        },
+        {
+          "rect": [
+            107,
+            29,
+            287,
+            106
+          ],
+          "sha256": "0fb1b0e2f88693b45a2ef174ee9fb1f1813e9b346f3b34535e9a0a1edad99fdb"
+        }
+      ]
+    },
+    {
+      "id": "continue2",
+      "buttonRect": [
+        385,
+        124,
+        492,
+        178
+      ],
+      "point": [
+        439,
+        151
+      ],
+      "source": "R126 actual enabled Continue4 (translated row), R2 actual Web Crossroads header sha bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "sourceSha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "kind": "web",
+      "crops": [
+        {
+          "rect": [
+            405,
+            134,
+            472,
+            166
+          ],
+          "sha256": "527299a52801d4a9d5bac88622dfe8628e88048fbfde3173ccbaf606a523a406"
+        },
+        {
+          "rect": [
+            107,
+            29,
+            287,
+            106
+          ],
+          "sha256": "0fb1b0e2f88693b45a2ef174ee9fb1f1813e9b346f3b34535e9a0a1edad99fdb"
+        }
+      ]
+    },
+    {
+      "id": "continue4",
+      "buttonRect": [
+        385,
+        199,
+        492,
+        253
+      ],
+      "point": [
+        439,
+        226
+      ],
+      "source": "R126 actual enabled Continue4 (translated row), R2 actual Web Crossroads header sha bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "sourceSha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "kind": "web",
+      "crops": [
+        {
+          "rect": [
+            405,
+            209,
+            472,
+            241
+          ],
+          "sha256": "527299a52801d4a9d5bac88622dfe8628e88048fbfde3173ccbaf606a523a406"
+        },
+        {
+          "rect": [
+            107,
+            29,
+            287,
+            106
+          ],
+          "sha256": "0fb1b0e2f88693b45a2ef174ee9fb1f1813e9b346f3b34535e9a0a1edad99fdb"
+        }
+      ]
+    },
+    {
+      "id": "continue6",
+      "buttonRect": [
+        385,
+        274,
+        492,
+        328
+      ],
+      "point": [
+        439,
+        301
+      ],
+      "source": "R126 actual enabled Continue4 (translated row), R2 actual Web Crossroads header sha bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "sourceSha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "kind": "web",
+      "crops": [
+        {
+          "rect": [
+            405,
+            284,
+            472,
+            316
+          ],
+          "sha256": "527299a52801d4a9d5bac88622dfe8628e88048fbfde3173ccbaf606a523a406"
+        },
+        {
+          "rect": [
+            107,
+            29,
+            287,
+            106
+          ],
+          "sha256": "0fb1b0e2f88693b45a2ef174ee9fb1f1813e9b346f3b34535e9a0a1edad99fdb"
+        }
+      ]
+    }
+  ],
+  "thresholds": {
+    "meanAbs": 6,
+    "fractionOver22": 0.08
+  },
+  "only_new_and_continue_anchors_updated": true,
+  "continue_enabled_button_still_independent_prior_actual_web": true,
+  "no_core_qualification_claim": true,
+  "continue_enabled_button_reference_screenshot_sha256": "5d5872307f2bb0472d6d917f4443e6734e6a3fc0638e01ce47321ca1f93d1b97"
+}
