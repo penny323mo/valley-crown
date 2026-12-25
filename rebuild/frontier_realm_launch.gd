@@ -6,6 +6,7 @@ const RoyalRoute=preload("res://frontier_v10_regional_royal_product_route_gate.g
 const RegionalRoute=preload("res://frontier_v10_regional_product_route_gate.gd")
 const MeanderingRoute=preload("res://frontier_v12_meandering_product_route_gate.gd")
 const HighMarchesRoute=preload("res://frontier_v13_high_marches_product_route_gate.gd")
+const CivicRoute=preload("res://frontier_v14_civic_product_route_gate.gd")
 const HighMarchesFrontierRoute=preload("res://frontier_v13_high_marches_frontier_settlement_product_route_gate.gd")
 const Locale=preload("res://frontier_locale.gd")
 var match_view:Node3D
@@ -23,6 +24,9 @@ var _meandering_product_active_ticket:RefCounted
 var _high_marches_product_transition:=false
 var _high_marches_product_ticket:RefCounted
 var _high_marches_product_active_ticket:RefCounted
+var _civic_product_transition:=false
+var _civic_product_ticket:RefCounted
+var _civic_product_active_ticket:RefCounted
 var _high_marches_frontier_product_transition:=false
 var _high_marches_frontier_product_ticket:RefCounted
 var _high_marches_frontier_product_active_ticket:RefCounted
@@ -355,6 +359,52 @@ func _finish_high_marches_product_return(v,ticket:RefCounted)->void:
 	match_view=Team.instantiate();match_view.boot_title=true;add_child(match_view);match_view.orientation_suspended=blocked;check_orientation()
 	_high_marches_product_transition=false;_high_marches_product_ticket=null
 	if not blocked and match_view.title_active and match_view.compact_v5_title!=null:match_view.compact_v5_title.show_selector()
+func offer_civic_product(v,selector)->bool:
+	return OS.get_cmdline_user_args().is_empty() and not blocked and not _civic_product_transition and not _regional_product_transition and not _meandering_product_transition and not _high_marches_product_transition and not _high_marches_frontier_product_transition and is_instance_valid(v) and is_same(match_view,v) and v.get_script()!=null and v.get_script().resource_path=="res://frontier_team_view.gd" and v.title_active and not v.transition_pending and v.compact_v5_ui_enabled() and is_same(v.compact_v5_title,selector) and is_instance_valid(selector.overlay)
+func request_civic_product(v,selector)->void:
+	if not offer_civic_product(v,selector) or not is_instance_valid(selector.civic_button) or selector.civic_button.disabled or not selector.civic_button.is_visible_in_tree():return
+	_civic_product_transition=true;_civic_product_ticket=RefCounted.new();v.transition_pending=true;selector.civic_button.disabled=true
+	_finish_civic_product.call_deferred(v,selector,_civic_product_ticket)
+func _cancel_civic_product(v,selector,ticket:RefCounted)->void:
+	if not is_same(ticket,_civic_product_ticket):return
+	_civic_product_transition=false;_civic_product_ticket=null
+	if is_instance_valid(v) and is_same(match_view,v):
+		v.transition_pending=false
+		if is_same(v.compact_v5_title,selector) and is_instance_valid(selector.civic_button):selector.civic_button.disabled=false
+func _finish_civic_product(v,selector,ticket:RefCounted)->void:
+	if not _civic_product_transition or not is_same(ticket,_civic_product_ticket) or not is_instance_valid(v) or not is_same(match_view,v) or not v.title_active or not v.transition_pending or not is_same(v.compact_v5_title,selector) or not is_instance_valid(selector.overlay) or blocked:
+		_cancel_civic_product(v,selector,ticket);return
+	var scene:=load("res://frontier_v14_civic_product_title.tscn") as PackedScene
+	if scene==null:
+		_cancel_civic_product(v,selector,ticket);return
+	var next:=scene.instantiate() as Node3D
+	if next==null or next.get_script()==null or next.get_script().resource_path!=CivicRoute.PRODUCT or next.scene_file_path!="res://frontier_v14_civic_product_title.tscn":
+		if is_instance_valid(next):next.queue_free()
+		_cancel_civic_product(v,selector,ticket);return
+	# Bind exact pending view before its _ready creates scoped controls.
+	match_view=next
+	if not CivicRoute.bind(self,next,ticket,0):
+		match_view=v;next.queue_free();_cancel_civic_product(v,selector,ticket);return
+	_civic_product_active_ticket=ticket
+	selector.close_selector();v.set_process(false);remove_child(v);v.queue_free()
+	next.boot_title=false;add_child(next);next.orientation_suspended=blocked;check_orientation()
+	_civic_product_transition=false;_civic_product_ticket=null
+func request_civic_product_return(v)->void:
+	if _civic_product_transition or not CivicRoute.ordinary_active_for(v) or not is_same(v,match_view) or not v.title_active or v.transition_pending or v.pocket_busy or not v.hero_route_pending.is_empty() or blocked:return
+	_civic_product_transition=true;_civic_product_ticket=RefCounted.new();v.transition_pending=true
+	_finish_civic_product_return.call_deferred(v,_civic_product_ticket)
+func _finish_civic_product_return(v,ticket:RefCounted)->void:
+	if not _civic_product_transition or not is_same(ticket,_civic_product_ticket) or not CivicRoute.ordinary_active_for(v) or not is_same(v,match_view) or not v.title_active or not v.transition_pending or v.pocket_busy or not v.hero_route_pending.is_empty() or blocked:
+		if is_same(ticket,_civic_product_ticket):
+			_civic_product_transition=false;_civic_product_ticket=null
+			if is_instance_valid(v) and is_same(v,match_view):v.transition_pending=false
+		return
+	_civic_product_active_ticket=null
+	CivicRoute.clear(self,v);v.set_process(false);remove_child(v);v.queue_free()
+	match_view=Team.instantiate();match_view.boot_title=true;add_child(match_view);match_view.orientation_suspended=blocked;check_orientation()
+	_civic_product_transition=false;_civic_product_ticket=null
+	if not blocked and match_view.title_active and match_view.compact_v5_title!=null:match_view.compact_v5_title.show_selector()
+
 func _exit_tree():
 	_regional_product_active_ticket=null
 	RegionalRoute.clear(self,match_view)
@@ -365,6 +415,8 @@ func _exit_tree():
 	HighMarchesRoute.clear(self,match_view)
 	_high_marches_frontier_product_active_ticket=null
 	HighMarchesFrontierRoute.clear(self,match_view)
+	_civic_product_active_ticket=null
+	CivicRoute.clear(self,match_view)
 
 func _regional_any_active(v)->bool:return RegionalRoute.ordinary_active_for(v) or RoyalRoute.ordinary_active_for(v)
 

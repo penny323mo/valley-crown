@@ -6,6 +6,7 @@ var launcher:Button
 var regional_button:Button
 var meandering_button:Button
 var high_marches_button:Button
+var civic_button:Button
 var btns:Array[Button]=[]
 func mount(v):
 	view=v
@@ -39,7 +40,7 @@ func panel(heading:String,description:String)->Control:
 	centre.offset_left=-390;centre.offset_right=390;centre.offset_top=-238;centre.offset_bottom=238
 	centre.add_theme_stylebox_override("panel",view.title_screen.skin(Color("#202d28"),Color("#bd9b61")))
 	var title=view.title_screen.label(heading,36,Color("#f5e6c2"),true);centre.add_child(title);title.position=Vector2(24,16)
-	var desc=view.title_screen.label(description,22,Color("#b6c4b7"));centre.add_child(desc);desc.position=Vector2(24,70)
+	var desc=view.title_screen.label(description,22,Color("#b6c4b7"));centre.add_child(desc);desc.name="SelectorDescription";desc.position=Vector2(24,70)
 	return centre
 func put(p:Control,id:String,label:String,callback:Callable,primary:bool,at:Vector2,dims:Vector2)->Button:
 	var b:Button=view.title_screen.action(p,id,label,callback,primary,dims.x)
@@ -59,6 +60,10 @@ func show_selector():
 	var river_ok:bool=regional_ok and host.has_method("offer_river_product") and host.offer_river_product(view,self)
 	if regional_ok and host.has_method("offer_high_marches_product") and host.offer_high_marches_product(view,self):
 		high_marches_button=put(p,"CompactV5HighMarchesProduct","大型戰場\n6 人",request_high_marches_choice,false,Vector2(580,16),Vector2(174,88))
+	if regional_ok and host.has_method("offer_civic_product") and host.offer_civic_product(view,self):
+		var desc:=p.get_node_or_null("SelectorDescription") as Label
+		if is_instance_valid(desc):desc.position=Vector2(24,107)
+		civic_button=put(p,"CompactV5CivicProduct","大型城區\n2/4/6 人",request_civic_choice,false,Vector2(396,16),Vector2(174,88))
 	if river_ok:
 		put(p,"CompactV5Back","返回",close_selector,false,Vector2(24,355),Vector2(174,88))
 		regional_button=put(p,"CompactV5RegionalProduct","大地戰場\n加大地圖",request_regional_choice,false,Vector2(210,355),Vector2(174,88))
@@ -85,6 +90,7 @@ func close_selector():
 	regional_button=null
 	meandering_button=null
 	high_marches_button=null
+	civic_button=null
 	for b in btns:view.title_screen.buttons.erase(b)
 	btns.clear()
 	if is_instance_valid(overlay):overlay.hide();overlay.queue_free()
@@ -104,3 +110,8 @@ func request_high_marches_choice():
 	if not is_instance_valid(high_marches_button) or high_marches_button.disabled:return
 	var host=view.get_parent()
 	if is_instance_valid(host) and host.has_method("request_high_marches_product"):host.request_high_marches_product(view,self)
+
+func request_civic_choice():
+	if not is_instance_valid(civic_button) or civic_button.disabled:return
+	var host=view.get_parent()
+	if is_instance_valid(host) and host.has_method("request_civic_product"):host.request_civic_product(view,self)
