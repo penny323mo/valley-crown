@@ -2,6 +2,7 @@ extends Node
 ## Product entry. Direct FrontierTeamView scene remains the explicit legacy
 ## compatibility path; title never calls a simulated game setup.
 const Team=preload("res://frontier_team_view.tscn")
+const RoyalRoute=preload("res://frontier_v10_regional_royal_product_route_gate.gd")
 const RegionalRoute=preload("res://frontier_v10_regional_product_route_gate.gd")
 const Locale=preload("res://frontier_locale.gd")
 var match_view:Node3D
@@ -53,6 +54,13 @@ func _ready():
 			push_error("Openlands bounded supply route unavailable")
 			return
 		match_view=bounded.instantiate()
+		match_view.boot_title=false
+	elif args==PackedStringArray([RoyalRoute.ARG]):
+		var royal:=load("res://frontier_v10_regional_royal_product_title.tscn") as PackedScene
+		if royal==null:
+			push_error("Regional Royal product route unavailable")
+			return
+		match_view=royal.instantiate()
 		match_view.boot_title=false
 	elif args==PackedStringArray([RegionalRoute.ARG]):
 		var regional:=load("res://frontier_v10_regional_product_title.tscn") as PackedScene
@@ -201,36 +209,65 @@ func _cancel_regional_product(v,selector,ticket:RefCounted)->void:
 func _finish_regional_product(v,selector,ticket:RefCounted)->void:
 	if not _regional_product_transition or not is_same(ticket,_regional_product_ticket) or not is_instance_valid(v) or not is_same(match_view,v) or not v.title_active or not v.transition_pending or not is_same(v.compact_v5_title,selector) or not is_instance_valid(selector.overlay) or blocked:
 		_cancel_regional_product(v,selector,ticket);return
-	var scene:=load("res://frontier_v10_regional_product_title.tscn") as PackedScene
+	var scene:=load("res://frontier_v10_regional_royal_product_title.tscn") as PackedScene
 	if scene==null:
 		_cancel_regional_product(v,selector,ticket);return
 	var next:=scene.instantiate() as Node3D
-	if next==null or next.get_script()==null or next.get_script().resource_path!=RegionalRoute.PRODUCT:
+	if next==null or next.get_script()==null or next.get_script().resource_path!=RoyalRoute.PRODUCT:
 		if is_instance_valid(next):next.queue_free()
 		_cancel_regional_product(v,selector,ticket);return
 	# Bind exact pending view before its _ready creates scoped controls.
 	match_view=next
-	if not RegionalRoute.bind(self,next,ticket,0):
+	if not RoyalRoute.bind(self,next,ticket,0):
 		match_view=v;next.queue_free();_cancel_regional_product(v,selector,ticket);return
 	_regional_product_active_ticket=ticket
 	selector.close_selector();v.set_process(false);remove_child(v);v.queue_free()
 	next.boot_title=false;add_child(next);next.orientation_suspended=blocked;check_orientation()
 	_regional_product_transition=false;_regional_product_ticket=null
 func request_regional_product_return(v)->void:
-	if _regional_product_transition or not RegionalRoute.ordinary_active_for(v) or not is_same(v,match_view) or not v.title_active or v.transition_pending or v.pocket_busy or not v.hero_route_pending.is_empty() or blocked:return
+	if _regional_product_transition or not _regional_any_active(v) or not is_same(v,match_view) or not v.title_active or v.transition_pending or v.pocket_busy or not v.hero_route_pending.is_empty() or blocked:return
 	_regional_product_transition=true;_regional_product_ticket=RefCounted.new();v.transition_pending=true
 	_finish_regional_product_return.call_deferred(v,_regional_product_ticket)
 func _finish_regional_product_return(v,ticket:RefCounted)->void:
-	if not _regional_product_transition or not is_same(ticket,_regional_product_ticket) or not RegionalRoute.ordinary_active_for(v) or not is_same(v,match_view) or not v.title_active or not v.transition_pending or v.pocket_busy or not v.hero_route_pending.is_empty() or blocked:
+	if not _regional_product_transition or not is_same(ticket,_regional_product_ticket) or not _regional_any_active(v) or not is_same(v,match_view) or not v.title_active or not v.transition_pending or v.pocket_busy or not v.hero_route_pending.is_empty() or blocked:
 		if is_same(ticket,_regional_product_ticket):
 			_regional_product_transition=false;_regional_product_ticket=null
 			if is_instance_valid(v) and is_same(v,match_view):v.transition_pending=false
 		return
 	_regional_product_active_ticket=null
-	RegionalRoute.clear(self,v);v.set_process(false);remove_child(v);v.queue_free()
+	RegionalRoute.clear(self,v);RoyalRoute.clear(self,v);v.set_process(false);remove_child(v);v.queue_free()
 	match_view=Team.instantiate();match_view.boot_title=true;add_child(match_view);match_view.orientation_suspended=blocked;check_orientation()
 	_regional_product_transition=false;_regional_product_ticket=null
 	if not blocked and match_view.title_active and match_view.compact_v5_title!=null:match_view.compact_v5_title.show_selector()
 func _exit_tree():
 	_regional_product_active_ticket=null
 	RegionalRoute.clear(self,match_view)
+	RoyalRoute.clear(self,match_view)
+
+func _regional_any_active(v)->bool:return RegionalRoute.ordinary_active_for(v) or RoyalRoute.ordinary_active_for(v)
+
+## Only the real ordinary V4 Regional title exposes a legacy V3 menu.
+## Do not read or deserialize V3 saves while V4 scene has authority.
+func request_regional_legacy(v)->void:
+	if _regional_product_transition or not RoyalRoute.ordinary_active_for(v) or not is_same(v,match_view) or not v.title_active or v.transition_pending or v.pocket_busy or not v.hero_route_pending.is_empty() or blocked:return
+	_regional_product_transition=true;_regional_product_ticket=RefCounted.new();v.transition_pending=true
+	_finish_regional_legacy.call_deferred(v,_regional_product_ticket)
+func _finish_regional_legacy(v,ticket:RefCounted)->void:
+	if not _regional_product_transition or not is_same(ticket,_regional_product_ticket) or not RoyalRoute.ordinary_active_for(v) or not is_same(v,match_view) or not v.title_active or not v.transition_pending or v.pocket_busy or not v.hero_route_pending.is_empty() or blocked:
+		if is_same(ticket,_regional_product_ticket):
+			_regional_product_transition=false;_regional_product_ticket=null
+			if is_instance_valid(v) and is_same(match_view,v):v.transition_pending=false
+		return
+	var scene:=load("res://frontier_v10_regional_product_title.tscn") as PackedScene
+	var next:Node3D=scene.instantiate() as Node3D if scene!=null else null
+	if next==null or next.get_script()==null or next.get_script().resource_path!=RegionalRoute.PRODUCT:
+		if is_instance_valid(next):next.queue_free()
+		_regional_product_transition=false;_regional_product_ticket=null;v.transition_pending=false;return
+	match_view=next
+	if not RegionalRoute.bind(self,next,ticket,0):
+		match_view=v;next.queue_free();_regional_product_transition=false;_regional_product_ticket=null;v.transition_pending=false;return
+	RoyalRoute.clear(self,v)
+	_regional_product_active_ticket=ticket
+	v.set_process(false);remove_child(v);v.queue_free()
+	next.boot_title=false;add_child(next);next.orientation_suspended=blocked;check_orientation()
+	_regional_product_transition=false;_regional_product_ticket=null
