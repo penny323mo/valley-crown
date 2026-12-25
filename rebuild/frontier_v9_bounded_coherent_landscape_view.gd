@@ -294,3 +294,13 @@ func open_match_menu():
 func close_match_menu():
 	super.close_match_menu()
 	_refresh_battle_console_clock()
+
+## Expanded-map input can show/hide the modal synchronously before the
+## normal refresh loop has a chance to reflect its visibility. Keep the
+## clock's existing scope predicate and actual map callbacks unchanged.
+func open_expanded_map():
+	super.open_expanded_map()
+	_refresh_battle_console_clock()
+func close_expanded_map():
+	super.close_expanded_map()
+	_refresh_battle_console_clock()
