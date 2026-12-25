@@ -1,0 +1,78 @@
+name: Private R149c Timber Web reviewed variant saves and cold picker discovery (no publication)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/vc-qa/r149c-timber-web-save-picker/approved.json']
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: valley-crown-private-r149c-timber-web-save-picker
+  cancel-in-progress: false
+jobs:
+  actual-web:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        count: [2]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-review-approved marker and exact source payload
+        run: |
+          set -eu
+          Q=.github/vc-qa/r149c-timber-web-save-picker
+          test "$(git diff --name-only HEAD^ HEAD)" = "$Q/approved.json"
+          cd "$Q"
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          a=json.loads(Path('approved.json').read_bytes())
+          assert a['approved_scope']=='actual-private-r149c-timber-web-save-picker-2p-no-publish'
+          assert a['publish'] is False and a['release_ready'] is False
+          assert hashlib.sha256(Path('actual-official-pin.json').read_bytes()).hexdigest()=='9d2c12966b62b4a8c5eabe9e4c8b0cade210570fb713a68b7baa7a43b04b9fca'
+          assert json.loads(Path('actual-admission-config.json').read_bytes())=={'mode':'save-picker-discovery','publish':False,'releaseReady':False,'newPin':json.loads(Path('actual-official-pin.json').read_bytes()),'genuineNativeOldV1':json.loads(Path('actual-admission-config.json').read_bytes())['genuineNativeOldV1']}
+          assert a['image']=='node:24.24.0-trixie@sha256:66535e914b6d0423303e53d66b90cf7be93b2a7b2698ae898d3c41006074ba72'
+          for field,f in [('reviewed_payload_sha256','SHA256SUMS'),('pin_sha256','actual-admission-config.json')]:
+              assert a[field]==hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          PY
+          python3 - <<'PYANCHOR'
+          import json
+          from pathlib import Path
+          a=json.loads(Path('anchor-review.json').read_bytes())
+          assert a['workflow_run']==51859971942 and a['artifact']==17877546487 and a['variant_sha256']=='be8dc84d9772210f4347bc7616901f55715ce00d740ffbe9f44231b37bb0eb9f' and a['receipt_sha256']=='b781eb11d41125cdc8b2ca40b488c14f793d803f1e327031604c1125ce9465ca'
+          assert a['approved_anchor_ids']==['variantStandard','variantTimber','continueSingleV1','continueThree2GeometryDiscovery']
+          assert a['no_native_variant_anchor'] and a['raw_touch_to_picker_only_if_reviewed']
+          PYANCHOR
+          sha256sum -c SHA256SUMS
+      - name: Materialize only exact privately built official R149c artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r149c-timber-web-save-picker"
+          mkdir -p "$RUNNER_TEMP/vc-r149c-timber-save-picker-work/qa"
+          cp "$Q"/{actual_versioned_crossroads.cjs,civic-pair-slot-inspect.cjs,crossroads-slot-inspect.cjs,anchors.json,genuine-seed-state.json,genuine-native-v1-2.json,run_in_debian.sh,actual-admission-config.json,npm-public-pins.jsonl} "$RUNNER_TEMP/vc-r149c-timber-save-picker-work/qa/"
+          python3 "$Q/materialize_official.py" "$Q/actual-admission-config.json" "$RUNNER_TEMP/vc-r149c-timber-save-picker-work/sites"
+      - name: Actual approved variants and genuine saves, cold three-slot picker discovery only; no publication
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r149c-timber-web-save-picker"
+          IMAGE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["image"])' "$Q/approved.json")
+          docker pull "$IMAGE"
+          docker run --rm --platform linux/amd64 -e COUNT="${{ matrix.count }}" -v "$RUNNER_TEMP/vc-r149c-timber-save-picker-work:/work" "$IMAGE" bash /work/qa/run_in_debian.sh
+      - name: Retain only actual small screenshots, environment and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-r149c-private-timber-save-picker-${{ matrix.count }}p-actual-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-r149c-timber-save-picker-work/evidence/
+            ${{ runner.temp }}/vc-r149c-timber-save-picker-work/environment/
+          if-no-files-found: warn
+          retention-days: 14
