@@ -1,0 +1,95 @@
+import base64,concurrent.futures,hashlib,json,pathlib,re,sys,time,urllib.request,urllib.error
+D=pathlib.Path(__file__).resolve().parent
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(D.parent/'vc-source-pages-dry-run'))
+import dry_run as d
+H=lambda b:hashlib.sha256(b).hexdigest()
+A=json.loads((D/'approved.json').read_bytes());assert H((D/'approved.json').read_bytes())=='ba45a451e587d3be42cf6f87dff4f0283537ba4b09633cea9172af7bf25e20cc'
+assert A['deploy'] and A['schema']=='vc-source-pages-royal-v4-cumulative-public-append-v1' and A['previous_public_receipt_sha256']=='b59b3a0def8d1bcce2f82023949c1f60d2e66b233141f7c1b107389f56bee1d3' and A['previous_public_live_sha256']=='fd70d2218ab52d227e25e603c81ead61181d3bfa0e2af2a3221953bb8cb70ea5'
+assert A['old_count']==375 and A['old_bytes']==990035938 and A['new_count']==376 and A['new_bytes']==990036754
+for p,v in A['payload_files'].items():assert d.sha_file(D/p)==v
+OLD=[{'path': 'preview/669ba7f4c0037a85b32c51639ec471c2a779a3c7/index.html', 'bytes': 795, 'sha256': 'ef1b1773de04699349547a37c6065ef7514dc96c621e620edf6f7426dc610e86'}, {'path': 'shared/5b91e4b08b1336e6.js', 'bytes': 8661, 'sha256': '5b91e4b08b1336e609775aa344f41d1eab9a665e7b4027ae2d99070a84e6b293'}, {'path': 'preview/740881de32acee74b4d9e98f2514c088076ff618/index.html', 'bytes': 796, 'sha256': '7c4043dffbc29a22a5a3524548ce4ac5b65959bac3039040c326972bef661bfc'}, {'path': 'shared/1e45cc7f27184cb5.js', 'bytes': 8716, 'sha256': '1e45cc7f27184cb5486fa16f697070b7ec1c5ee8d6972c0e2a4e9141be52342f'}, {'path': 'preview/bfc3539963b525844f967c8f91759b596e1f261a/index.html', 'bytes': 790, 'sha256': '2c799b7191e6d95fa8938031a99297775508447979d48af7b7e7725020b9e836'}, {'path': 'preview/bfc3539963b525844f967c8f91759b596e1f261a/index-outer.html', 'bytes': 799, 'sha256': 'dbdb6e97e93c26a74044911f01bb42aebdb9ec9d9d78fd9dbd07033d7ff782c9'}, {'path': 'preview/e9af61ec07346c7aee314f631d741af55e7c1eb9/index.html', 'bytes': 790, 'sha256': '10f936f7505e7bacdba634478b148a2781f8597df6e05c3ccf140556d616eeb7'}, {'path': 'preview/a64a9f786d311a67786d9902d0c2d7f1b04532e4/index-outer.html', 'bytes': 799, 'sha256': '21e37ed4758c42e0b134383bf4bd05a73c144cd8b597a2401fd699291c02092d'}, {'path': 'preview/728e740a5d74d5ce0c05b113aed11bc5eac42d52/index.html', 'bytes': 790, 'sha256': 'b5e1a261499bccf101857fea106fe1ea270abe789ff107206880ef93d47336d3'}, {'path': 'preview/bf74910dd2d521f19d05e86e43055ac3aa2efbea/index.html', 'bytes': 790, 'sha256': 'd9191af4d863b7f586704315fd368a745a5e17cfc5f76b10e66e4dced27f2365'}, {'path': 'shared/470543a6c67c85e7.js', 'bytes': 8132, 'sha256': '470543a6c67c85e7b2b98f8b15fa50a57285f70acbbe4c4015298af4bdf9dea2'}, {'path': 'preview/690febaf5085952d69cab6dd8f7ebbfd988c893f/index.html', 'bytes': 816, 'sha256': '620f813f46beb30c0503c926962adc7f35c683a4ab5d146514c306548df1710c'}, {'path': 'preview/13d5ec45f351d4106684cdc3dcff0022ce29f85a/index.html', 'bytes': 816, 'sha256': '2e1f7252bbb20f1a37e979a803c9fca2019f2a5e24c0db3c6aad85727d0068b9'}]
+NEW=[{'path': 'preview/844fcca5b511b1b9dcf10400a10adbec5d55f275/index.html', 'bytes': 816, 'sha256': '7bd2ed50f68b32db5b7eb2fc0a53f90ad8716ba0543f321eb8999eff4109311d'}]
+assert A['active_entries']==OLD+NEW
+PACK={'bytes': 54674488, 'sha256': '7df63e9bfcd7ca07d4c2c52d432de89118e64f5c379b9fc41333e0b0e88ae2d2'}
+RAW='https://raw.githubusercontent.com/penny323mo/valley-crown/02fbc619a898c4090e93466b5820e28828d87549/release-artifacts/vc-7df63e9bfcd7ca07/index.pck'
+RAW_COMMIT='02fbc619a898c4090e93466b5820e28828d87549'
+SOURCE='844fcca5b511b1b9dcf10400a10adbec5d55f275'
+TREE='0def1681da9908c33d522caaa51f0fe14b9d1e23'
+meta=lambda x:{k:x[k] for k in ('bytes','sha256')}
+def proof():
+ for name in ('raw-receipt.json','independent-raw.json'):
+  q=json.loads((D/name).read_bytes());assert q['url']==RAW and q['commit']==RAW_COMMIT and q['bytes']==PACK['bytes'] and q['sha256']==PACK['sha256'] and q['status']==200 and q['acao']=='*' and q['redirects']==0 and q['origin']==d.ORIGIN
+  assert q['content_type'].split(';')[0] in ['application/octet-stream','application/x-godot-pack']
+ raw=[json.loads((D/n).read_bytes()) for n in ('raw-receipt.json','independent-raw.json')]
+ assert raw[0]['content_type']==raw[1]['content_type'] and raw[0]['scope']!=raw[1]['scope']
+ q=json.loads((D/'actual-ci-audit.json').read_bytes());assert q['source_commit']==SOURCE and q['source_tree']==TREE and q['pack']==PACK and q['entry_count']==1322 and q['uid_count']==631 and q['artifact_id']==17836226825 and q['old_other_payloads_exact']==1263
+ assert q['all_13_old_shell_configs_exact_except_filesizes'] and q['all_40_old_scene_bytes_exact'] and q['old_uid_exact_plus27'] and q['noargs_shell']=='index-regional-royal.html' and q['site_files']==60 and q['new_shell_sha256']=='e2cd7060b329b33ba893d71d43882d73e3966285ae7b9d1d680577a09cb42e01'
+ review=json.loads((D/'actual-local-scope.json').read_bytes());assert H((D/'actual-local-scope.json').read_bytes())=='c2e4d649db20129cbac6b61c53a36a7458a4f5e1d80e503f21a60bd57aab41c4' and review['actual_royal4']['actual_receipt_sha256']=='d540a1ee0249a8161de3cb52e67839626af1c96d63355fe1bf9328d3a9c781c7' and review['raw_pck_sha256']==PACK['sha256'] and review['artifact_id']==17836226825 and review['actual_royal4']['terminal_scope_complete'] and review['ordinary_primary_user_args']==[] and not review['physical_iphone_claim'] and not review['public_network_claim'] and not review['royal_council_paid_web_claim'] and not review['full_natural_match_claim']
+ txt=(D/'regional.html').read_bytes();assert d.sha_file(D/'regional.html')==meta(NEW[0])
+ cfg=re.findall(rb'<script id="release-pin" type="application/json">(\{[^<>]*\})</script>',txt);assert len(cfg)==1 and json.loads(cfg[0])=={'bytes':PACK['bytes'],'commit':RAW_COMMIT,'format':'vc-regional-primary-v1','mode':'regional-primary','sha256':PACK['sha256']}
+ loader=OLD[10];sri='sha256-'+base64.b64encode(bytes.fromhex(loader['sha256'])).decode();assert ('src="/valley-crown/'+loader['path']+'" integrity="'+sri+'" crossorigin="anonymous"').encode() in txt
+ assert d.sha_file(D.parent/'vc-source-pages-r056-cumulative/loader-v5.js')==meta(loader) and loader['sha256']=='470543a6c67c85e7b2b98f8b15fa50a57285f70acbbe4c4015298af4bdf9dea2'
+def inventory(root):
+ for path,pin,n in [('vc-source-pages-reviewed-append/approved.json', 'ff7d7f482299778e77aa38f1f67334018cbbe8f428272ba4f115600128be4ab6', 1), ('vc-source-pages-r034h-cumulative/approved.json', '86c99699ede0d4beb43e9a7c7d828cf008853c5b18d96e7203c62b20a9b34c23', 3), ('vc-source-pages-r046-cumulative/approved.json', '4acbc2faa839906ccd07d417fa86019117487a3b4feed82a6640d6de4c8a96ec', 6), ('vc-source-pages-r048-cumulative/approved.json', '35eb99be90e7c42a2b5d7e26f8b8b4963b5c9f63dff3ae2db84be531388ef1d0', 7), ('vc-source-pages-outer-guidance-cumulative/approved.json', '0f0cf39cedcc2e6dfcd4a9f798513cb36a77f4fff63542f882bf2d301500df08', 8), ('vc-source-pages-r049-cumulative/approved.json', '8b02e52f114a2849e06ff93a4a8eaa1b2e468855c91c265101be850ac090c133', 9), ('vc-source-pages-r050b-cumulative/approved.json', '3eaea360058549e90e53b979ca1537e52fbfe520bcb719292bfad3f4d1e9bf71', 10), ('vc-source-pages-r056-cumulative/approved.json', '9601db8d73d3a73e729e907662b5157b883f3d5f5610bdfab9efec9146ed0719', 12), ('vc-source-pages-r057-cumulative/approved.json', 'e2a0a92ad8a75e8c750633d17ed246e37ca3570cfbfa1bc6213e4a100ffc9d1a', 13)]:
+  f=D.parent/path;assert H(f.read_bytes())==pin
+  obj=json.loads(f.read_bytes());assert obj['deploy'] and obj['active_entries']==OLD[:n]
+ base_bytes=(root/'release-history/PAGES_ARCHIVE_BASELINE.json').read_bytes();assert H(base_bytes)=='dcd2e91789668f20b451f27b202e31e1e817b0e2713fb8f8de75f2d5361079f3'
+ base=json.loads(base_bytes)['files'];assert len(base)==362 and sum(v['bytes'] for v in base.values())==990002448
+ prior=base.copy();prior_files=[]
+ for e,rel in zip(OLD,['vc-source-pages-dry-run/stub.html', 'vc-source-pages-r034h-cumulative/loader.js', 'vc-source-pages-r034h-cumulative/stub.html', 'vc-source-pages-r046-cumulative/loader-v4.js', 'vc-source-pages-r046-cumulative/bounded.html', 'vc-source-pages-r046-cumulative/outer.html', 'vc-source-pages-r048-cumulative/bounded.html', 'vc-source-pages-outer-guidance-cumulative/outer.html', 'vc-source-pages-r049-cumulative/bounded.html', 'vc-source-pages-r050b-cumulative/bounded.html', 'vc-source-pages-r056-cumulative/loader-v5.js', 'vc-source-pages-r056-cumulative/regional.html', 'vc-source-pages-r057-cumulative/regional.html']):
+  p=D.parent/rel;assert d.sha_file(p)==meta(e) and e['path'] not in prior
+  prior[e['path']]=meta(e);prior_files.append((e,p))
+ assert len(prior)==A['old_count']==375 and sum(v['bytes'] for v in prior.values())==A['old_bytes']==990035938
+ expected=prior.copy()
+ for e in NEW:
+  assert e['path'] not in expected;expected[e['path']]=meta(e)
+ assert len(expected)==A['new_count']==376 and sum(v['bytes'] for v in expected.values())==A['new_bytes']==990036754<995000000
+ return base,prior,expected,prior_files
+def exact_get(url,m,raw=False):
+ h=hashlib.sha256();n=0
+ with urllib.request.urlopen(urllib.request.Request(url,headers={'Cache-Control':'no-cache','Accept-Encoding':'identity',**({'Origin':d.ORIGIN} if raw else {})}),timeout=90) as r:
+  assert r.status==200 and r.geturl()==url and r.headers.get('Content-Encoding','identity')=='identity'
+  if raw:assert r.headers['Access-Control-Allow-Origin']=='*'
+  for b in iter(lambda:r.read(1024*1024),b''):n+=len(b);assert n<=m['bytes'];h.update(b)
+ assert {'bytes':n,'sha256':h.hexdigest()}==m;return {'status':200,'url':url,**m}
+def missing(url):
+ try:
+  with urllib.request.urlopen(urllib.request.Request(url,headers={'Cache-Control':'no-cache'}),timeout=30) as r:raise AssertionError('Already exists '+r.geturl())
+ except urllib.error.HTTPError as e:assert e.code==404 and e.geturl()==url
+def live(expected):
+ out={}
+ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+  for f in concurrent.futures.as_completed([ex.submit(d.live_one,k,v) for k,v in expected.items()]):
+   k,v=f.result();out[k]=v
+ assert set(out)==set(expected) and all(meta(v)==expected[k] for k,v in out.items());return out
+def main(mode,root,out):
+ d.source_check(root);proof()
+ base,prior,expected,prior_files=inventory(root);newfiles=[D/'regional.html']
+ if mode=='stage':
+  site=root/'site';assert d.snapshot(site)==base
+  for e,p in prior_files:
+   target=site/e['path'];assert not target.exists();target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(p.read_bytes())
+  assert d.snapshot(site)==prior;report=live(prior)
+  for e in NEW:missing(d.BASE+e['path'])
+  raw=exact_get(RAW,PACK,True)
+  for e in (OLD[1],OLD[3],OLD[10]):exact_get(d.BASE+e['path'],meta(e))
+  for e,p in zip(NEW,newfiles):
+   target=site/e['path'];assert not target.exists();target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(p.read_bytes())
+  assert d.snapshot(site)==expected
+  summary={'public_deploy':False,'all_prior375_disk_live_exact':True,'staged_count':376,'staged_bytes':A['new_bytes'],'new_paths':NEW,'raw_actual':raw,'regional_public_browser_pending':True}
+ elif mode=='published':
+  for e in NEW:
+   for attempt in range(24):
+    try:exact_get(d.BASE+e['path'],meta(e));break
+    except urllib.error.HTTPError as ex:
+     if ex.code!=404:raise
+     time.sleep(5)
+   else:raise RuntimeError('New exact Royal V4 path never visible')
+  report=live(expected)
+  summary={'all_prior375_exact':True,'new_regional_stub_exact':True,'actual_count':376,'actual_bytes':A['new_bytes'],'new_paths':NEW,'regional_public_browser_pending':True}
+ else:raise ValueError(mode)
+ out.mkdir(parents=True,exist_ok=False)
+ bb=(json.dumps(report,indent=2,sort_keys=True)+'\n').encode();(out/'actual-live-receipt.json').write_bytes(bb);summary['actual_live_receipt_sha256']=H(bb)
+ (out/'receipt.json').write_text(json.dumps(summary,sort_keys=True,indent=2)+'\n');print(json.dumps(summary,indent=2))
+if __name__=='__main__':main(sys.argv[1],pathlib.Path(sys.argv[2]),pathlib.Path(sys.argv[3]))
