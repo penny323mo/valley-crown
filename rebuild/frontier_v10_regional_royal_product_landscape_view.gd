@@ -7,6 +7,9 @@ const Finish=preload("res://frontier_v9_r041_district_finish.gd")
 const Workshop=preload("res://frontier_v9_r042b_workshop_query.gd")
 const DistrictForest=preload("res://frontier_v9_r043_woodland_shell.gd")
 const DistrictLandscape=preload("res://frontier_v9_r043e_district_contact.gd")
+const Folio=preload("res://frontier_v10_regional_command_folio.gd")
+var folio:Control
+var folio_queued:=false
 const VisibleCombat=preload("res://frontier_v9_bounded_visible_combat.gd")
 var product_landscape
 var product_landscape_attempted:=false
@@ -204,6 +207,7 @@ func _refresh_battle_console_clock():
 func refresh_deck():
 	super.refresh_deck()
 	if _battle_scope():_battle_inspector()
+	_queue_folio()
 func _battle_inspector():
 	var p:Dictionary=console_plan;var sc:Vector2=p.scale
 	realm_card_icon.custom_minimum_size=Vector2(52.,46.)/sc if p.wide else Vector2(48.,44.)/sc
@@ -218,6 +222,7 @@ func _battle_inspector():
 	realm_card_title.max_lines_visible=2
 func apply_console(identity:int):
 	super.apply_console(identity)
+	_queue_folio()
 	if not _battle_scope():return
 	var p:Dictionary=console_plan;var sc:Vector2=p.scale
 	var k:Array=[console_layout_key,compact_action_grid.visible,compact_grid_target_row.visible,console_page_label.text,console_prev.visible,console_next.visible]
@@ -280,6 +285,9 @@ func settle_console_fold():
 	super.settle_console_fold()
 	_refresh_battle_console_clock()
 func retire_console():
+	_hide_folio()
+	if is_instance_valid(folio):folio.queue_free()
+	folio=null
 	if is_instance_valid(battle_console_clock):
 		battle_console_clock.hide();battle_console_clock.queue_free()
 	battle_console_clock=null;battle_console_clock_title=null;battle_console_clock_value=null
@@ -287,13 +295,17 @@ func retire_console():
 	super.retire_console()
 
 func set_match_paused(paused:bool,background:bool=false):
+	if paused:_hide_folio()
 	super.set_match_paused(paused,background)
+	_queue_folio()
 	_refresh_battle_console_clock()
 func open_match_menu():
+	_hide_folio()
 	super.open_match_menu()
 	_refresh_battle_console_clock()
 func close_match_menu():
 	super.close_match_menu()
+	_queue_folio()
 	_refresh_battle_console_clock()
 
 const RegionalTerrain=preload("res://frontier_v10_regional_terrain.gd")
@@ -318,10 +330,12 @@ func draw_ground(town_court:bool=false):
 ## normal refresh loop has a chance to reflect its visibility. Keep the
 ## clock's existing scope predicate and actual map callbacks unchanged.
 func open_expanded_map():
+	_hide_folio()
 	super.open_expanded_map()
 	_refresh_battle_console_clock()
 func close_expanded_map():
 	super.close_expanded_map()
+	_queue_folio()
 	_refresh_battle_console_clock()
 
 # Real new context commands, same whole-card paging and visible selection
@@ -330,6 +344,9 @@ var royal_command_buttons:Dictionary={}
 var royal_cancel_armed:Array=[]
 var royal_refresh_seen:Dictionary={}
 func make_ui():
+	_hide_folio()
+	if is_instance_valid(folio):folio.queue_free()
+	folio=null
 	royal_command_buttons.clear();royal_cancel_armed.clear();royal_refresh_seen.clear()
 	super.make_ui()
 	_ensure_royal_commands()
@@ -421,6 +438,7 @@ func _refresh_royal_context():
 func compact_grid_present():
 	_refresh_royal_context()
 	super.compact_grid_present()
+	_queue_folio()
 
 func command(action:String):
 	if not action.begins_with("royal_"):
@@ -452,3 +470,20 @@ func command(action:String):
 			grand_controls.replant_pending_site=selected_facility;grand_controls.replant_generation=sim.stock[sim.sites[selected_facility].timber].generation;grand_controls.replant_worker=-1;grand_controls.replant_target=-1
 		status="擴林已付款，村民補種中。" if ok else "未付款，條件未達成。"
 	refresh(0.)
+
+## Royal-only passive command folio. Do not alter Royal dispatch, model, slots
+## or legacy V3/River pages. Synchronous modal/retire restores real card alpha.
+func _hide_folio():
+	if is_instance_valid(folio):folio.restore()
+func _queue_folio():
+	if folio_queued:return
+	folio_queued=true
+	_sync_folio.call_deferred()
+func _sync_folio():
+	folio_queued=false
+	if get_script().resource_path!="res://frontier_v10_regional_royal_product_landscape_view.gd" or not _battle_scope() or _css_portrait_blocked() or not is_instance_valid(compact_action_grid) or not compact_action_grid.visible or not compact_action_grid.is_visible_in_tree() or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or match_paused or transition_pending or match_menu_open() or expanded_map_open() or debrief!=null or sim.winner>=0:
+		_hide_folio();return
+	if not is_instance_valid(folio):
+		folio=Folio.new();folio.name="CommandFolio";folio.mouse_filter=Control.MOUSE_FILTER_IGNORE;folio.focus_mode=Control.FOCUS_NONE
+		compact_action_grid.get_parent().add_child(folio)
+	folio.update_deck(self,compact_action_grid,console_plan.scale,console_commands)
