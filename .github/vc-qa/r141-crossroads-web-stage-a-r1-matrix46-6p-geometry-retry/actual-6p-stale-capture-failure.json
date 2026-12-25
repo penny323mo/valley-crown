@@ -1,0 +1,16 @@
+{
+  "artifact": 17876344325,
+  "artifact_sha256": "4ea6945ee257e7d6a71c03a59d6c1eb113be0fbc98cd631bdccebdcc0421de24",
+  "failure": "AssertionError [ERR_ASSERTION]: HOLD stale pre-click capture",
+  "fix": "bounded genuine recapture and strict reanchor before any tap; no increase of 10 second guard or capture tolerance",
+  "genuine_anchors_pass": 5,
+  "genuine_opening_png_sha256": "38351c336ff4845926803e5bc5ec23936d14395140d27948f4f63493cd2f2256",
+  "independent_capture_audit_sha256": "b7305894c1fff46e86570123f165e381c14073e55c3c1b2927a05cadb90d3421",
+  "job": 160330654530,
+  "old_core_pass": false,
+  "raw_taps": 4,
+  "receipt_sha256": "a5227365dac7bee0037c846a04a2b86ca5f640eb798f6f513b3eebd21a34e57c",
+  "run": 51859418636,
+  "scope": "Actual 6P prior matrix failure after exact genuine opening frame and four taps; no Pause action executed; capture age strict guard triggered. No Save or gameplay failure inference.",
+  "stale_pause_not_tapped": true
+}

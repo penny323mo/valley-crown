@@ -1,0 +1,114 @@
+{
+  "actualTiming": [
+    {
+      "anchorId": "primary",
+      "captureId": 1,
+      "postCaptureMs": 154,
+      "tapOrSupersededObservedAgeMs": 2742
+    },
+    {
+      "anchorId": "civic",
+      "captureId": 2,
+      "postCaptureMs": 2710,
+      "tapOrSupersededObservedAgeMs": 5397
+    },
+    {
+      "anchorId": "crossroads",
+      "captureId": 3,
+      "postCaptureMs": 972,
+      "tapOrSupersededObservedAgeMs": 1804
+    },
+    {
+      "anchorId": "new6",
+      "captureId": 4,
+      "postCaptureMs": 1078,
+      "tapOrSupersededObservedAgeMs": 2117
+    },
+    {
+      "anchorId": "pause",
+      "captureId": 5,
+      "postCaptureMs": 5092,
+      "tapOrSupersededObservedAgeMs": 10053
+    },
+    {
+      "anchorId": "pause",
+      "captureId": 6,
+      "postCaptureMs": 4939,
+      "tapOrSupersededObservedAgeMs": 5175
+    },
+    {
+      "anchorId": "saveFresh",
+      "captureId": 7,
+      "postCaptureMs": 4914,
+      "tapOrSupersededObservedAgeMs": 9994
+    },
+    {
+      "anchorId": "cancel",
+      "captureId": 8,
+      "postCaptureMs": 5114,
+      "tapOrSupersededObservedAgeMs": 10099
+    },
+    {
+      "anchorId": "cancel",
+      "captureId": 9,
+      "postCaptureMs": 16,
+      "tapOrSupersededObservedAgeMs": 5196
+    },
+    {
+      "anchorId": "resume",
+      "captureId": 10,
+      "postCaptureMs": 5011,
+      "tapOrSupersededObservedAgeMs": null
+    },
+    {
+      "anchorId": "saveFresh",
+      "captureId": 11,
+      "postCaptureMs": 5121,
+      "tapOrSupersededObservedAgeMs": 10179
+    },
+    {
+      "anchorId": "saveFresh",
+      "captureId": 12,
+      "postCaptureMs": 5097,
+      "tapOrSupersededObservedAgeMs": 10032
+    },
+    {
+      "anchorId": "saveFresh",
+      "captureId": 13,
+      "postCaptureMs": 4926,
+      "tapOrSupersededObservedAgeMs": 9991
+    },
+    {
+      "anchorId": "confirm",
+      "captureId": 14,
+      "postCaptureMs": 5144,
+      "tapOrSupersededObservedAgeMs": 10316
+    },
+    {
+      "anchorId": "confirm",
+      "captureId": 15,
+      "postCaptureMs": 5133,
+      "tapOrSupersededObservedAgeMs": 10244
+    },
+    {
+      "anchorId": "confirm",
+      "captureId": 16,
+      "postCaptureMs": 5167,
+      "tapOrSupersededObservedAgeMs": null
+    }
+  ],
+  "artifact": 17879873425,
+  "artifactSha256": "ab841c1a6761e33869f36a5f16966812358c60af60851c6cef67204ab052faa3",
+  "captureAuditSha256": "da7ea214732af6fd6fb4eb4662cd9e15b11e3fbf91c0320e90f5aaf5d8d290cc",
+  "coldContinue": false,
+  "confirmedSave": false,
+  "diagnosis": "capture() already samples exact geometryAfter; shot() makes a second sequential geometry RPC. Postcapture capture completion ~5s and total strict freshness age ~10.2s for Confirm. Duplicate geometry roundtrip hypothesis supported by actual timing; no actual fix tested.",
+  "failure": "AssertionError [ERR_ASSERTION]: HOLD stale pre-click capture after two bounded fresh re-anchors",
+  "priorSlotAndCancelPreserved": true,
+  "rawTaps": 8,
+  "receiptSha256": "a437f4d84e13d8950d8ef125ec56a23013a080f738dac03892a26f80ab37484d",
+  "resume": false,
+  "scope": "actual 6P private bounded freshness retry terminal failure; not a complete core or public qualification",
+  "staleSuperseded": 6,
+  "strictAnchors": 16
+}

@@ -1,0 +1,17 @@
+{
+  "activation": "f2142bae9e41eb61a387d77f8ed29c820a57fb3d",
+  "actual_capture_audit_sha256": "da7ea214732af6fd6fb4eb4662cd9e15b11e3fbf91c0320e90f5aaf5d8d290cc",
+  "actual_failure_scope_sha256": "00cf24555be02e972be96996b9de81157e0c52cdaff8a81802e26cd1564f418c",
+  "actual_receipt_sha256": "a437f4d84e13d8950d8ef125ec56a23013a080f738dac03892a26f80ab37484d",
+  "artifact": 17879873425,
+  "artifact_sha256": "ab841c1a6761e33869f36a5f16966812358c60af60851c6cef67204ab052faa3",
+  "confirmed_save": false,
+  "failure": "AssertionError [ERR_ASSERTION]: HOLD stale pre-click capture after two bounded fresh re-anchors",
+  "job": 160344851832,
+  "old_civic_seed_and_cancel_preserved": true,
+  "raw_actions": 8,
+  "run": 51863861041,
+  "scope": "actual second failed 6P retry before Confirm touch; duplicate sequential geometry provenance timing",
+  "stale_superseded": 6,
+  "strict_anchor_shots": 16
+}

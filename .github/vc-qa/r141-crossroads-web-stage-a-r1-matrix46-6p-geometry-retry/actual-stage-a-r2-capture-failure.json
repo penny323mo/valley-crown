@@ -1,0 +1,121 @@
+{
+  "run": 51849130457,
+  "activation": "9bf78e13ccd87817b8947c12516874ce8fd005bd",
+  "arms": [
+    {
+      "count": 2,
+      "artifact_id": 17873491640,
+      "artifact_bytes": 10127,
+      "artifact_sha256": "ab9e00b6b50beb39f888d8655da90012f40e4b0beebc22345a69fe6db1ad27a8",
+      "receipt_sha256": "feae76062f2ccf7458fc01f4f9b89197914ac50fc21c85b2682f998e3a6a8a56",
+      "capture": {
+        "captureId": 1,
+        "id": "primary",
+        "generation": 1,
+        "attempt": 1,
+        "timeoutMs": 90000,
+        "beganMs": 1798233407312,
+        "backend": "CDP.Page.captureScreenshot",
+        "parameters": {
+          "format": "png",
+          "fromSurface": true,
+          "captureBeyondViewport": false,
+          "clip": {
+            "x": 0,
+            "y": 0,
+            "width": 844,
+            "height": 390,
+            "scale": 0.3333333333333333
+          },
+          "optimizeForSpeed": true
+        },
+        "endedMs": 1798233421487,
+        "status": "error",
+        "error": "AssertionError [ERR_ASSERTION]: HOLD unexpected actual compositor PNG size\n+ actual - expected\n\n  [\n+   281,\n+   130\n-   2532,\n-   1170\n  ]\n"
+      },
+      "observed_actual_dimensions_from_assertion": [
+        281,
+        130
+      ],
+      "real_png_retained": false,
+      "raw_actions": 0
+    },
+    {
+      "count": 4,
+      "artifact_id": 17873695248,
+      "artifact_bytes": 10125,
+      "artifact_sha256": "410f71ac53f2ab9e52c7600b371d669c7341d7c48fa911efd5a52bca9b5cfe5f",
+      "receipt_sha256": "bf1d163515392dc253c60ce880d3a3b394f7bb1c3667ab7ef67bd49ba3229e37",
+      "capture": {
+        "captureId": 1,
+        "id": "primary",
+        "generation": 1,
+        "attempt": 1,
+        "timeoutMs": 90000,
+        "beganMs": 1798233410473,
+        "backend": "CDP.Page.captureScreenshot",
+        "parameters": {
+          "format": "png",
+          "fromSurface": true,
+          "captureBeyondViewport": false,
+          "clip": {
+            "x": 0,
+            "y": 0,
+            "width": 844,
+            "height": 390,
+            "scale": 0.3333333333333333
+          },
+          "optimizeForSpeed": true
+        },
+        "endedMs": 1798233425052,
+        "status": "error",
+        "error": "AssertionError [ERR_ASSERTION]: HOLD unexpected actual compositor PNG size\n+ actual - expected\n\n  [\n+   281,\n+   130\n-   2532,\n-   1170\n  ]\n"
+      },
+      "observed_actual_dimensions_from_assertion": [
+        281,
+        130
+      ],
+      "real_png_retained": false,
+      "raw_actions": 0
+    },
+    {
+      "count": 6,
+      "artifact_id": 17872812437,
+      "artifact_bytes": 10123,
+      "artifact_sha256": "dafab729c83e2a16644377441e0d32722c92e5970c1a1803d61c44c1a983fd7d",
+      "receipt_sha256": "efedf8c590918484cd7a0d22a47983f593728ae03893a61697b74fc8c3554539",
+      "capture": {
+        "captureId": 1,
+        "id": "primary",
+        "generation": 1,
+        "attempt": 1,
+        "timeoutMs": 90000,
+        "beganMs": 1798233405571,
+        "backend": "CDP.Page.captureScreenshot",
+        "parameters": {
+          "format": "png",
+          "fromSurface": true,
+          "captureBeyondViewport": false,
+          "clip": {
+            "x": 0,
+            "y": 0,
+            "width": 844,
+            "height": 390,
+            "scale": 0.3333333333333333
+          },
+          "optimizeForSpeed": true
+        },
+        "endedMs": 1798233418582,
+        "status": "error",
+        "error": "AssertionError [ERR_ASSERTION]: HOLD unexpected actual compositor PNG size\n+ actual - expected\n\n  [\n+   281,\n+   130\n-   2532,\n-   1170\n  ]\n"
+      },
+      "observed_actual_dimensions_from_assertion": [
+        281,
+        130
+      ],
+      "real_png_retained": false,
+      "raw_actions": 0
+    }
+  ],
+  "source_delta": "CDP clip scale 1/3\u21921, expected 844\u00d7390 actual CSS or 2532\u00d71170 true backing retained; exact prior threshold unchanged; unexpected dimensions original PNG retained before HOLD; no engine/game/anchor/storage change"
+}

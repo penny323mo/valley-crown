@@ -1,0 +1,86 @@
+{
+  "run": 51847190291,
+  "activation": "71abd43db3f42fcf15db618888ed31ba085078f7",
+  "scope": "actual R139 Stage A captured failure evidence; not an anchor mismatch; no game/save qualification",
+  "arms": [
+    {
+      "count": 2,
+      "artifact": 17871414809,
+      "outer_sha256": "263c02dce0257b6b97d5bb0309530937d50437b10e6ed8a25c9ed0bc6b349e7b",
+      "outer_bytes": 1788295,
+      "receipt_sha256": "e46d68c30faa83324511048c2586ad0243b4731d9bdb4e2a35d38254af7fddce",
+      "actions": [
+        "primary",
+        "civic",
+        "crossroads",
+        "new2",
+        "pause"
+      ],
+      "last_capture_id": "saveFresh",
+      "elapsed_timeout_sec": 135.065,
+      "prior_actual_new_menu_sha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "actual_real_field_screenshot_sha256": "348f194adddc5d81815b9fe5f7c32a8d117accdefdf2afdd5a394969842889ae",
+      "errors": []
+    },
+    {
+      "count": 4,
+      "artifact": 17871614113,
+      "outer_sha256": "26bf7b82d659d8de1659373ec2998423aad709703c63757431bb17d6ed6b27d5",
+      "outer_bytes": 1330961,
+      "receipt_sha256": "aff2b98ceb1e5b86d74aeef733780ed17c822d92b49941b45298b4550e17a781",
+      "actions": [
+        "primary",
+        "civic",
+        "crossroads",
+        "new4"
+      ],
+      "last_capture_id": "pause",
+      "elapsed_timeout_sec": 135.041,
+      "prior_actual_new_menu_sha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "actual_real_field_screenshot_sha256": null,
+      "errors": []
+    },
+    {
+      "count": 6,
+      "artifact": 17871429854,
+      "outer_sha256": "466e3f91da6748fe9081b510350f4d89492f3a70f165312165378a4a1c219fa1",
+      "outer_bytes": 1719317,
+      "receipt_sha256": "14e3faeaa955ca11cd265ae479388d210c845cf2dfe0c5949e9bf1d40d6a6b28",
+      "actions": [
+        "primary",
+        "civic",
+        "crossroads",
+        "new6",
+        "pause"
+      ],
+      "last_capture_id": "saveFresh",
+      "elapsed_timeout_sec": 135.054,
+      "prior_actual_new_menu_sha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "actual_real_field_screenshot_sha256": "fc908fc980a9148d65e77c1a0bc0d13884234f2d71226d19b99468b3dc961d81",
+      "errors": []
+    }
+  ],
+  "source_delta": {
+    "capture_backend": {
+      "old": "Playwright page.screenshot CSS",
+      "new": "genuine direct CDP Page.captureScreenshot explicit CSS clip scale 1/3; only if true backing 2532\u00d71170 returns, preserve raw PNG and deterministic exact 3\u00d73 rounded box average"
+    },
+    "capture_timeout_ms": {
+      "old": 45000,
+      "new": 90000
+    },
+    "capture_retries": {
+      "old": 2,
+      "new": 1
+    },
+    "anchor_deadline_ms": {
+      "old": 180000,
+      "new": 300000
+    },
+    "job_timeout_minutes": {
+      "old": 50,
+      "new": 75
+    },
+    "no_runtime_or_anchor_change": true
+  }
+}
