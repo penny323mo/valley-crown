@@ -8,7 +8,7 @@ func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->boo
 	district_lens=SettlementLens.new()
 	return super.rebuild_map_view(profile,dev_map,restored)
 func _lens_scope()->bool:
-	return SaveScope.enabled() and _lab_scope() and SaveScope.controller(sim,bots) and console_active and not console_plan.is_empty() and lab_wide and not staff_overview and not title_active and not transition_pending
+	return SaveScope.enabled() and _lab_scope() and Versions.controller(sim,bots) and console_active and not console_plan.is_empty() and lab_wide and not staff_overview and not title_active and not transition_pending
 func open_match_menu():
 	super.open_match_menu()
 	if not _lens_scope() or not is_instance_valid(match_menu):return

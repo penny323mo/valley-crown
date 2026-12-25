@@ -2,6 +2,8 @@ extends "res://frontier_v9_pocket_console_restore_base.gd"
 ## Explicit separate fresh no-slot pocket scenario; not old V9/Openlands.
 const FlagModel=preload("res://frontier_v15_civic_crossroads_match.gd")
 const FlagAI=preload("res://frontier_v15_civic_crossroads_bounded_ai.gd")
+const Versions=preload("res://frontier_v16_civic_crossroads_product_versions.gd")
+const FreshAI=preload("res://frontier_v16_civic_crossroads_affordable_ai.gd")
 const InitialTemplate=preload("res://frontier_v15_civic_crossroads_initial_template.gd")
 func _lab_scope()->bool:
 	return SaveScope.ordinary_active_for(self) and lab_ready and sim!=null and sim.get_script()==FlagModel and sim.roster_enabled() and sim.satellite_enabled() and realm_difficulty=="normal"
@@ -43,9 +45,9 @@ func start_lab(count:int,wide:bool)->bool:
 	var ok:=rebuild_map_view("grand_estates_realm","stronghold")
 	if not ok:
 		lab_ready=false;_show_lab_menu();return false
-	bots=FlagAI.new(sim,seat,1)
+	bots=FreshAI.new(sim,seat,1)
 	enable_bots=true
-	if not _lab_scope() or not SaveScope.controller(sim,bots) or not bots._selected(1) or is_instance_valid(pause_ui.save_button):
+	if not _lab_scope() or not Versions.controller(sim,bots) or not bots._selected(1) or is_instance_valid(pause_ui.save_button):
 		lab_error="new runtime scope rejected";_show_lab_menu();return false
 	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="外圍據點｜不儲存"
 	set_process(true)
@@ -84,19 +86,21 @@ const SaveView=preload("res://frontier_v15_civic_crossroads_product_view_checkpo
 const RegionalLoadWitness=preload("res://frontier_v10_regional_product_load_witness.gd")
 func restore_lab_text(text:String)->bool:
 	if not SaveScope.enabled() or not title_active or transition_pending or staff_overview or _pocket_restoring:return false
-	var r:Dictionary=SaveView.new().decode(text)
-	return _mount_regional_verified(r)
+	var ver:=Versions.envelope_version(text)
+	if ver==0:return false
+	var r:Dictionary=Versions.view(ver).decode(text)
+	return _mount_regional_verified(r,ver)
 func restore_lab_witness(_w,_count:int,_sha:String)->bool:return false
 
-func _mount_regional_verified(r:Dictionary)->bool:
-	if not r.get("ok",false) or not SaveScope.controller(r.model,r.bot) or not Precinct.ready() or not GrandControls.assets_ready() or not StorehouseArt.prepare():return false
+func _mount_regional_verified(r:Dictionary,ver:int=0)->bool:
+	if not r.get("ok",false) or ver not in [Versions.OLD,Versions.NEW] or Versions.version(r.bot)!=ver or not Versions.controller(r.model,r.bot) or not Precinct.ready() or not GrandControls.assets_ready() or not StorehouseArt.prepare():return false
 	set_process(false)
 	sim=r.model;realm_difficulty="normal";lab_count=sim.players.size();lab_wide=true;lab_ready=true;lab_error=""
 	enable_bots=true
 	_pocket_restoring=true
 	var ok:=rebuild_map_view("grand_estates_realm","stronghold",r)
 	_pocket_restoring=false
-	if not ok or not _lab_scope() or not match_paused or not SaveScope.controller(sim,bots) or not sight_now==r.current or not sight_then==r.explored:
+	if not ok or not _lab_scope() or not match_paused or not Versions.controller(sim,bots) or Versions.version(bots)!=ver or not sight_now==r.current or not sight_then==r.explored:
 		lab_ready=false;_show_lab_menu();return false
 	return true
 
@@ -127,3 +131,9 @@ func compact_v8_ui_enabled()->bool:return false
 func compact_v8_slot_active()->bool:return false
 func compact_v9_ui_enabled()->bool:return false
 func compact_v9_slot_active()->bool:return false
+
+func refresh_result():
+	super.refresh_result()
+	if _lab_scope() and sim.winner>=0 and Versions.version(bots)==Versions.OLD and is_instance_valid(debrief):
+		var again:=debrief.layer.find_child("DebriefRematch",true,false) as Button
+		if is_instance_valid(again):again.text="再戰（新版）"

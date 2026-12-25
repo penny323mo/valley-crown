@@ -66,6 +66,13 @@ const RegionalSaveWitness=preload("res://frontier_v10_regional_product_save_witn
 const RegionalFastModel=preload("res://frontier_v10_regional_product_match_witness.gd")
 var pocket_busy:=false
 var pocket_slot_before:=""
+var pocket_save_token:Dictionary={}
+var pocket_picker:ColorRect
+var pocket_picker_count:=0
+var title_version_status:Dictionary={}
+func title_slot_status(n:int)->Dictionary:
+	if not title_version_status.has(n):title_version_status[n]=Versions.inventory(n)
+	return title_version_status[n]
 var pocket_last_save:Dictionary={}
 var pocket_last_load:Dictionary={}
 
@@ -103,6 +110,7 @@ func _show_lab_menu():
 	civic_ready=false;civic_faces.clear()
 	super._show_lab_menu()
 	pocket_busy=false;pocket_title_diorama=null
+	pocket_save_token.clear();pocket_picker=null;pocket_picker_count=0;title_version_status.clear()
 	# Actual recovered lightweight licensed title castle, not a purported
 	# gameplay screenshot. One real camera/keep/plane/road; never loads
 	# any old slot or builds a match, and frees before match allocation.
@@ -128,9 +136,9 @@ func _show_lab_menu():
 		title_label(b,"MatchCount","%d 人大型戰場"%n,23,Vector2(10,60),Vector2(268,31),muted,true)
 		var mark:=TitleEmblem.new();mark.name="ActualTeamSchematic";b.add_child(mark);mark.position=Vector2(56,90);mark.size=Vector2(176,79);mark.setup(n)
 		title_label(b,"MatchStart","開始新局",27,Vector2(10,173),Vector2(268,37),gold,true)
-		var raw:Dictionary=PocketSlot.new(n).read_slot()
-		var can_load:bool=enabled and raw.get("ok",false) and not raw.get("text","").is_empty()
-		var label_:String=("繼續 %d 人"%n) if can_load else ("未能讀取" if enabled and not raw.get("ok",false) else "未有存檔")
+		var info:Dictionary=title_slot_status(n)
+		var can_load:bool=enabled and not info.available.is_empty()
+		var label_:String=Versions.continue_text(info)
 		var c:=title_button(p,"ContinuePockets"+str(n),label_,Vector2(x,372),Vector2(288,80),false)
 		c.disabled=not can_load;c.pressed.connect(request_pocket_continue.bind(n))
 	lab_status=title_label(p,"PocketSlotStatus","手動儲存｜不會自動覆蓋" if enabled else "此獨立存檔未啟用",23,Vector2(8,462),Vector2(884,35),muted,true)
@@ -142,8 +150,10 @@ func mount_player_pause()->bool:
 	if parent==null:return false
 	var anchors:Array=[old.open_button.anchor_left,old.open_button.anchor_top,old.open_button.anchor_right,old.open_button.anchor_bottom]
 	var offsets:Array=[old.open_button.offset_left,old.open_button.offset_top,old.open_button.offset_right,old.open_button.offset_bottom]
+	var ver:int=Versions.version(bots)
+	if ver==0:return false
 	parent.remove_child(old);old.queue_free()
-	var slot:Dictionary=PocketSlot.new(lab_count).read_slot()
+	var slot:Dictionary=Versions.slot(ver,lab_count).read_slot()
 	pause_ui=PlayerPause.new()
 	pause_ui.mount_pocket(parent,locale,map_panel.back(false),not slot.get("text","").is_empty(),realm_high_quality)
 	pause_ui.open_button.anchor_left=anchors[0];pause_ui.open_button.anchor_top=anchors[1];pause_ui.open_button.anchor_right=anchors[2];pause_ui.open_button.anchor_bottom=anchors[3]
@@ -153,79 +163,139 @@ func mount_player_pause()->bool:
 	pause_ui.save_requested.connect(request_realm_save_slot)
 	pause_ui.return_requested.connect(request_pocket_title)
 	pause_ui.confirm_requested.connect(confirm_pocket_action)
+	pause_ui.cancel_button.pressed.connect(_clear_pocket_save_token)
 	pause_ui.set_paused(match_paused,false)
+	if match_paused:pause_ui.mode_label.text=Versions.lineage(ver)+"｜手動儲存"
 	return is_instance_valid(pause_ui.save_button)
+
+func _clear_pocket_save_token():pocket_save_token.clear()
 
 func set_match_paused(paused:bool,background:bool=false):
 	if pocket_busy:return
+	if not paused:pocket_save_token.clear()
 	super.set_match_paused(paused,background)
-	if _lab_scope() and pause_ui is PlayerPause and match_paused:pause_ui.mode_label.text="多路戰場｜手動儲存"
+	if _lab_scope() and pause_ui is PlayerPause and match_paused:pause_ui.mode_label.text=Versions.lineage(Versions.version(bots))+"｜手動儲存"
 
 func request_realm_save_slot():
-	if pocket_busy or not SaveScope.live_view(self) or not pause_ui is PlayerPause:return
-	var raw:Dictionary=PocketSlot.new(lab_count).read_slot()
+	if pocket_busy or not Versions.live_view(self) or not pause_ui is PlayerPause:return
+	var ver:int=Versions.version(bots)
+	if ver==0:return
+	var raw:Dictionary=Versions.slot(ver,lab_count).read_slot()
 	if not raw.get("ok",false):
 		pause_ui.mode_label.text="原有存檔未能確認，不會覆蓋"
 		return
 	var old_text:String=raw.get("text","")
 	pocket_slot_before=old_text.sha256_text() if not old_text.is_empty() else ""
-	pause_ui.ask("save",("覆蓋現有 "+str(lab_count)+" 人存檔?") if not old_text.is_empty() else ("儲存目前 "+str(lab_count)+" 人對局?"))
+	pocket_save_token={"version":ver,"count":lab_count,"sha":pocket_slot_before,"model":sim.get_instance_id(),"bot":bots.get_instance_id()}
+	pause_ui.ask("save",("覆蓋"+Versions.lineage(ver)+" "+str(lab_count)+" 人存檔？") if not old_text.is_empty() else ("儲存"+Versions.lineage(ver)+" "+str(lab_count)+" 人對局？"))
 
 func request_pocket_title():
-	if pocket_busy or not SaveScope.live_view(self) or not pause_ui is PlayerPause:return
-	pause_ui.ask("title","返回主選單?未儲存的進度不會保留。")
+	if pocket_busy or not Versions.live_view(self) or not pause_ui is PlayerPause:return
+	pocket_save_token.clear();pause_ui.ask("title","返回主選單?未儲存的進度不會保留。")
 
 func confirm_pocket_action(action:String):
-	if pocket_busy or not SaveScope.live_view(self):return
+	if pocket_busy or not Versions.live_view(self):return
 	if action=="title":_show_lab_menu();return
-	if action!="save":return
+	if action!="save" or not _save_token_valid():return
 	pocket_busy=true;pocket_last_save={}
 	pause_ui.save_button.disabled=true;pause_ui.resume_button.disabled=true;pause_ui.quality_button.disabled=true
 	pause_ui.mode_label.text="正在儲存..."
 	finish_realm_save_slot.call_deferred()
 
+func _save_token_valid()->bool:
+	return Versions.live_view(self) and not pocket_save_token.is_empty() and pocket_save_token.version==Versions.version(bots) and pocket_save_token.count==lab_count and pocket_save_token.model==sim.get_instance_id() and pocket_save_token.bot==bots.get_instance_id()
+
 func finish_realm_save_slot():
 	await get_tree().process_frame
-	if not pocket_busy or not SaveScope.live_view(self) or not pause_ui is PlayerPause:return
-	var slot:=PocketSlot.new(lab_count)
+	if not pocket_busy or not Versions.live_view(self) or not pause_ui is PlayerPause:
+		pocket_save_token.clear();pocket_busy=false;return
+	var ver:int=Versions.version(bots)
+	var slot=Versions.slot(ver,lab_count)
 	var raw:Dictionary=slot.read_slot()
 	var old_text:String=raw.get("text","")
 	var actual_hash:=old_text.sha256_text() if not old_text.is_empty() else ""
 	var result:Dictionary={"ok":false,"error":"slot changed or invalid"}
-	if raw.get("ok",false) and actual_hash==pocket_slot_before:
-		var captured:Dictionary=SaveView.new().capture(self)
+	if _save_token_valid() and raw.get("ok",false) and actual_hash==pocket_save_token.sha:
+		var captured:Dictionary=Versions.view(ver).capture(self)
 		if captured.get("ok",false):
 			result=slot.write_slot(captured.text)
 			if result.get("ok",false):result["sha"]=captured.text.sha256_text()
 		else:result=captured
 	pocket_last_save=result
-	pocket_busy=false
+	pocket_save_token.clear();pocket_busy=false
 	pause_ui.show_save_result(result.get("ok",false),not old_text.is_empty())
 	pause_ui.save_button.disabled=false;pause_ui.resume_button.disabled=false;pause_ui.quality_button.disabled=false
 
 func request_pocket_continue(count:int):
-	if pocket_busy or transition_pending or not SaveScope.enabled() or not title_active or not SaveScope.count_allowed(count):return
+	if pocket_busy or transition_pending or orientation_suspended or not SaveScope.enabled() or not title_active or not SaveScope.count_allowed(count) or is_instance_valid(pocket_picker):return
+	var info:=Versions.inventory(count)
+	if info.available.is_empty():lab_status.text="不能讀取存檔，原資料保留";return
+	if info.available.size()==1 and info.errors==0:
+		request_version_continue(count,int(info.available[0]));return
+	show_version_picker(count,info)
+
+func show_version_picker(count:int,info:Dictionary):
+	if not title_active or is_instance_valid(pocket_picker):return
+	pocket_picker_count=count
+	pocket_picker=ColorRect.new();pocket_picker.name="CrossroadsSavePicker";pocket_picker.color=Color("#0e1a17e8")
+	lab_menu.add_child(pocket_picker);pocket_picker.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);pocket_picker.mouse_filter=Control.MOUSE_FILTER_STOP
+	var panel:=Panel.new();pocket_picker.add_child(panel);panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.offset_left=-260;panel.offset_right=260;panel.offset_top=-202;panel.offset_bottom=202
+	panel.add_theme_stylebox_override("panel",title_style(Color("#19271f"),Color("#c7aa72"),2));panel.mouse_filter=Control.MOUSE_FILTER_STOP
+	title_label(panel,"SavePickerHeading","選擇 "+str(count)+" 人存檔",32,Vector2(20,12),Vector2(480,74),Color("#f4e6c8"),true)
+	for i:int in info.rows.size():
+		var row:Dictionary=info.rows[i];var ver:int=row.version
+		var label_:String=Versions.lineage(ver)
+		if row.error:label_+="｜未能讀取"
+		elif not row.present:label_+="｜未有存檔"
+		var b:=title_button(panel,"CrossroadsContinueVersion"+str(ver),label_,Vector2(24,94+i*98),Vector2(472,88),ver==Versions.NEW)
+		b.disabled=not row.present;b.pressed.connect(request_version_continue.bind(count,ver))
+	var back:=title_button(panel,"CrossroadsCancelPicker","返回",Vector2(24,300),Vector2(472,88),false)
+	back.pressed.connect(request_cancel_picker)
+
+func request_cancel_picker():
+	if not is_instance_valid(pocket_picker) or pocket_busy:return
+	var expected:=pocket_picker
+	_finish_cancel_picker.call_deferred(expected)
+
+func _finish_cancel_picker(expected):
+	if is_instance_valid(expected) and is_same(expected,pocket_picker) and not pocket_busy:
+		expected.hide();expected.queue_free();pocket_picker=null;pocket_picker_count=0
+
+func request_version_continue(count:int,ver:int):
+	if pocket_busy or transition_pending or orientation_suspended or not SaveScope.enabled() or not title_active or not SaveScope.count_allowed(count) or ver not in [Versions.OLD,Versions.NEW]:return
+	if is_instance_valid(pocket_picker) and pocket_picker_count!=count:return
+	var slot=Versions.slot(ver,count)
+	var check_raw:Dictionary=slot.read_slot()
+	if not check_raw.get("ok",false) or check_raw.get("text","").is_empty():return
+	var expected_sha:String=check_raw.text.sha256_text()
 	pocket_busy=true;pocket_last_load={}
-	lab_status.text="正在讀取 "+str(count)+" 人存檔..."
+	lab_status.text="正在讀取 "+Versions.lineage(ver)+"..."
 	for n:int in [2,4,6]:
 		for prefix:String in ["NewPockets","ContinuePockets"]:
 			var b:=find_child(prefix+str(n),true,false) as Button
 			if is_instance_valid(b):b.disabled=true
-	finish_pocket_continue.call_deferred(count)
+	if is_instance_valid(pocket_picker):
+		for name_:String in ["CrossroadsContinueVersion1","CrossroadsContinueVersion2","CrossroadsCancelPicker"]:
+			var b:=pocket_picker.find_child(name_,true,false) as Button
+			if is_instance_valid(b):b.disabled=true
+	finish_pocket_continue.call_deferred(count,ver,expected_sha)
 
-func finish_pocket_continue(count:int):
+func finish_pocket_continue(count:int,ver:int,expected_sha:String):
 	await get_tree().process_frame
 	if not pocket_busy or not title_active:return
-	var slot:=PocketSlot.new(count)
+	if orientation_suspended or not SaveScope.count_allowed(count):
+		pocket_busy=false;_show_lab_menu();return
+	var slot=Versions.slot(ver,count)
 	var raw:Dictionary=slot.read_slot()
-	var decoded:Dictionary=SaveView.new().decode(raw.get("text","")) if raw.get("ok",false) else {}
-	if not slot._valid_payload(decoded):
-		pocket_last_load={"ok":false,"error":"invalid or cross-layout slot"};pocket_busy=false;_show_lab_menu();lab_status.text="不能讀取存檔，原資料保留";return
+	var decoded:Dictionary=Versions.view(ver).decode(raw.get("text","")) if raw.get("ok",false) and raw.get("text","").sha256_text()==expected_sha else {}
+	if not slot._valid_payload(decoded) or Versions.version(decoded.get("bot"))!=ver:
+		pocket_last_load={"ok":false,"error":"invalid or cross-layout/version slot"};pocket_busy=false;_show_lab_menu();lab_status.text="不能讀取存檔，原資料保留";return
 	pocket_busy=false
 	release_pocket_title_art()
-	var ok:=_mount_regional_verified(decoded)
+	var ok:=_mount_regional_verified(decoded,ver)
 	if ok:ok=_finish_regional_restore()
-	pocket_last_load={"ok":ok,"sha":raw.text.sha256_text()}
+	pocket_last_load={"ok":ok,"sha":raw.text.sha256_text(),"version":ver}
 	if not ok:_show_lab_menu();lab_status.text="不能重建對局，原存檔保留"
 
 func restore_lab_text(text:String)->bool:
@@ -234,10 +304,11 @@ func restore_lab_text(text:String)->bool:
 func restore_lab_witness(_w,_count:int,_sha:String)->bool:return false
 
 func _finish_regional_restore()->bool:
-	if not mount_player_pause() or not match_paused or not SaveScope.live_view(self):
+	if not mount_player_pause() or not match_paused or not Versions.live_view(self):
 		set_process(false)
 		return false
 	pause_ui.show_load_result()
+	pause_ui.mode_label.text="已讀取"+Versions.lineage(Versions.version(bots))
 	# Rebuild deliberately stops processing. Re-arm the normal frame
 	# cadence only after the verified paused model and real pause controls
 	# are restored. _process returns while match_paused, so no ticks run

@@ -45,9 +45,9 @@ func _show_lab_menu():
 		mark.position=Vector2(100,5);mark.size=Vector2(128,84);mark.setup(n)
 		var b:=title_button(row,"NewPockets"+str(n),"新遊戲",Vector2(236,9),Vector2(144,76),true)
 		b.disabled=not enabled;b.pressed.connect(request_hero_new.bind(n))
-		var raw:Dictionary=PocketSlot.new(n).read_slot()
-		var can_load:bool=enabled and raw.get("ok",false) and not raw.get("text","").is_empty()
-		var label_:String="繼續" if can_load else ("未能讀取" if enabled and not raw.get("ok",false) else "未有存檔")
+		var info:Dictionary=title_slot_status(n)
+		var can_load:bool=enabled and not info.available.is_empty()
+		var label_:String=Versions.continue_text(info)
 		var c:=title_button(row,"ContinuePockets"+str(n),label_,Vector2(388,9),Vector2(150,76),false)
 		c.disabled=not can_load;c.pressed.connect(request_pocket_continue.bind(n))
 	lab_status=title_label(p,"PocketSlotStatus","多路戰場｜手動儲存｜不自動覆蓋" if enabled else "此獨立存檔未啟用",23,Vector2(10,462),Vector2(548,34),muted,true)
@@ -142,7 +142,7 @@ func restore_lab_text(text:String)->bool:
 # alive for the complete input dispatch. Only scene changes are deferred;
 # no direct touch/mouse emulation or gameplay rules are changed.
 func request_hero_new(count:int):
-	if not hero_route_pending.is_empty() or pocket_busy or transition_pending or not title_active or not SaveScope.enabled() or not SaveScope.count_allowed(count):return
+	if is_instance_valid(pocket_picker) or not hero_route_pending.is_empty() or pocket_busy or transition_pending or not title_active or not SaveScope.enabled() or not SaveScope.count_allowed(count):return
 	hero_route_pending="new";hero_requested_count=count;pocket_busy=true
 	for n:int in [2,4,6]:
 		for prefix:String in ["NewPockets","ContinuePockets"]:
@@ -152,7 +152,7 @@ func request_hero_new(count:int):
 
 func confirm_pocket_action(action:String):
 	if action!="title":super.confirm_pocket_action(action);return
-	if not hero_route_pending.is_empty() or pocket_busy or not SaveScope.live_view(self):return
+	if not hero_route_pending.is_empty() or pocket_busy or not Versions.live_view(self):return
 	hero_route_pending="title";pocket_busy=true
 	arm_hero_route.call_deferred()
 
@@ -166,9 +166,10 @@ func finish_hero_route():
 	var route:=hero_route_pending;var count:=hero_requested_count
 	hero_route_pending="";hero_requested_count=0;pocket_busy=false
 	if route=="new" and title_active and SaveScope.enabled():start_lab(count,true)
-	elif route=="title" and SaveScope.live_view(self):_show_lab_menu()
+	elif route=="title" and Versions.live_view(self):_show_lab_menu()
 
 func _exit_tree():
+	pocket_save_token.clear();pocket_picker=null;pocket_picker_count=0
 	cancel_hero_fit()
 	var tree:=get_tree()
 	if tree!=null and tree.process_frame.is_connected(finish_hero_route):tree.process_frame.disconnect(finish_hero_route)
@@ -177,6 +178,6 @@ func _exit_tree():
 	super._exit_tree()
 
 func request_regional_back():
-	if not SaveScope.ordinary_active_for(self) or not title_active or transition_pending or pocket_busy or not hero_route_pending.is_empty() or orientation_suspended:return
+	if is_instance_valid(pocket_picker) or not SaveScope.ordinary_active_for(self) or not title_active or transition_pending or pocket_busy or not hero_route_pending.is_empty() or orientation_suspended:return
 	var owner:=get_parent()
 	if is_instance_valid(owner) and owner.has_method("request_crossroads_product_return"):owner.request_crossroads_product_return(self)
