@@ -1,0 +1,75 @@
+name: Build exact curved River playable reference only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/curved-river/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/curved-river/approved.json ]]
+          test -s .github/vc-artifact/curved-river/approved.json
+          cd .github/vc-artifact/curved-river
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-curved-river-verifier"
+          "$RUNNER_TEMP/vc-curved-river-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-curved-river-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 4dd2b8c696fbb65daa94c5734ac3fa416b683392
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source-only import, two official exports, 41 prior scenes exact, 42 total, new typed curved River, strict codec, explicit visual HOLD
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/curved-river/build-ci.sh "$RUNNER_TEMP/vc-curved-river-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: curved-river-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-curved-river-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-curved-river-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-curved-river-reference/cache-application.json
+            ${{ runner.temp }}/vc-curved-river-reference/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-curved-river-reference-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-curved-river-reference/official/index.pck
+            ${{ runner.temp }}/vc-curved-river-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: curved-river-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-curved-river-reference/*.log
+            ${{ runner.temp }}/vc-curved-river-reference/*.exit
+            ${{ runner.temp }}/vc-curved-river-reference/main-*.json
+          if-no-files-found: warn
+          retention-days: 14
