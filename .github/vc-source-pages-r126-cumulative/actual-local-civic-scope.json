@@ -1,0 +1,26 @@
+{
+  "actual_r126_target_visual_review_pass": true,
+  "actual_web_arm_r126_receipt_sha256": "7aa73ffa3b2b25e4fe39d92ff332e39752e5ec978e8cb18ba22c758af0cc8088",
+  "actual_web_artifact_sha256": "201c47b406f3a6eb0f7bb425d4055448666a1b97d6c5f90b1a4caa6fcdb42649",
+  "actual_web_independent_core_pass": true,
+  "actual_web_job": 160216094825,
+  "actual_web_pair_receipt_sha256": "2d60cdaaabbc6c701b0531ed246601d0632854f6ef542dfb42809967a3e603ed",
+  "actual_web_run": 51823633317,
+  "artifact_id": 17862827120,
+  "frozen_png_sha256": {
+    "r116": "b182f5036ec023d9acbbc7ee00df0c3a63bf68cc5c5f13a6a488bb09f0013806",
+    "r120": "32efa6505cfa3e7a1ecb68116e7fae69555a852b222d9d43ddb31f6cb948bb76",
+    "r126": "ae7a5bd442023a782642b90ecfafccf1e562b5eb4912b490fb7a1eedba8663da"
+  },
+  "full_natural_match_claim": false,
+  "independent_web_audit_sha256": "701936adb40d2dd64359ee873394a6ea7f39d09959aa8d32407748626e9d1026",
+  "official_headless_cold_259_actual": true,
+  "ordinary_primary_user_args": [],
+  "physical_iphone_claim": false,
+  "public_network_claim": false,
+  "raw_pck_sha256": "4c4819d0ad3c2d6e158d61b9cea0ad4682d34ecba1f8976aa5874b47a32905eb",
+  "reviewer_scope": "Exact official R116/R120/R126 private actual 844x390 DPR3 paused restored 4P tick128, exact frozen save and resave. Inspected all actual same-view full frames and R120/R126 nearest-neighbor identical-size ROI crops: three tree crowns are taller and fuller than prior sparse crop; no claim of ambient or whole-map art increase. Raw actual touchscreen title/Continue/save/confirm, no errors. Scoped target visual pass only.",
+  "schema": "vc-r126-civic-frozen-actual-browser-v1",
+  "source_commit": "d710830481bd6e2eb8563458edbc4e47b1581920",
+  "source_tree": "6e6f13f13c015a895fceecc95ab7f826dc74fd56"
+}
