@@ -1,0 +1,75 @@
+name: Build exact High Marches CSS safe V2/V3 playable reference only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/high-marches-css-safe/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/high-marches-css-safe/approved.json ]]
+          test -s .github/vc-artifact/high-marches-css-safe/approved.json
+          cd .github/vc-artifact/high-marches-css-safe
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-high-marches-css-safe-verifier"
+          "$RUNNER_TEMP/vc-high-marches-css-safe-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-high-marches-css-safe-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 3f888209364f09da0fb6e869f2c07183ff0585cb
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source-only import, two official exports, all 44 prior raw scenes and UID cache exact, nine CSS-only compiled scripts, all old routes and credits retained, no deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/high-marches-css-safe/build-ci.sh "$RUNNER_TEMP/vc-high-marches-css-safe-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: high-marches-css-safe-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-high-marches-css-safe-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-high-marches-css-safe-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-high-marches-css-safe-reference/cache-application.json
+            ${{ runner.temp }}/vc-high-marches-css-safe-reference/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-high-marches-css-safe-reference-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-high-marches-css-safe-reference/official/index.pck
+            ${{ runner.temp }}/vc-high-marches-css-safe-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: high-marches-css-safe-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-high-marches-css-safe-reference/*.log
+            ${{ runner.temp }}/vc-high-marches-css-safe-reference/*.exit
+            ${{ runner.temp }}/vc-high-marches-css-safe-reference/main-*.json
+          if-no-files-found: warn
+          retention-days: 14
