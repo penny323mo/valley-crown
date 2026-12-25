@@ -1,0 +1,75 @@
+name: Build exact Royal Standard4 settled cartway playable reference only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/royal-standard4-cartway/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/royal-standard4-cartway/approved.json ]]
+          test -s .github/vc-artifact/royal-standard4-cartway/approved.json
+          cd .github/vc-artifact/royal-standard4-cartway
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-royal-standard4-cartway-verifier"
+          "$RUNNER_TEMP/vc-royal-standard4-cartway-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-royal-standard4-cartway-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 2c555e0c8f03199b2b55006fca6e6996b3d91cc7
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source-only import, two official exports, 44 prior raw scenes unchanged, two exact UID additions, three payload additions, only Royal GDC changed, no deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/royal-standard4-cartway/build-ci.sh "$RUNNER_TEMP/vc-royal-standard4-cartway-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: royal-standard4-cartway-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-royal-standard4-cartway-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-royal-standard4-cartway-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-royal-standard4-cartway-reference/cache-application.json
+            ${{ runner.temp }}/vc-royal-standard4-cartway-reference/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-royal-standard4-cartway-reference-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-royal-standard4-cartway-reference/official/index.pck
+            ${{ runner.temp }}/vc-royal-standard4-cartway-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: royal-standard4-cartway-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-royal-standard4-cartway-reference/*.log
+            ${{ runner.temp }}/vc-royal-standard4-cartway-reference/*.exit
+            ${{ runner.temp }}/vc-royal-standard4-cartway-reference/main-*.json
+          if-no-files-found: warn
+          retention-days: 14
