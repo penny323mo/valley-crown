@@ -1,0 +1,68 @@
+{
+  "artifact_only": true,
+  "changed_gdc": [
+    "frontier_team_view.gdc",
+    "frontier_v9_console_district_d_lens_view.gdc"
+  ],
+  "donor_artifact_id": 17822017545,
+  "donor_artifact_name": "outer-settlement-exact-reference-NOT-PUBLIC",
+  "donor_audit_sha256": "2d6406e35d6276cb8bfbfc9acf686a07664c33dc279209878f9842dd4f1a0178",
+  "donor_cache_sha256": "f5ad93e0e00737326b902144516892c718b84e31a7053f98e237f2ca4063b0e2",
+  "donor_independent_audit_sha256": "a1a3daf388d2d21106c3b9ae40e44d60a74c5b9a1c3bbc91302b09a5aecb7482",
+  "donor_inner": {
+    "bytes": 60820965,
+    "sha256": "8746f5b7b16e5514af83dbc9f546e29c03624b0499ad40c0f7b556e57845dc73"
+  },
+  "donor_job_id": 159879584383,
+  "donor_outer": {
+    "bytes": 61073138,
+    "sha256": "3d35c407eb2f5a0c97de40e2d47fb1aaadf76073d1db0517c1825ce6ad2e4d80"
+  },
+  "donor_pack": {
+    "bytes": 51773400,
+    "sha256": "49fa6f9d8fa51bde28fd1cf22ea6b277d86d638d15da7d7de0f7e02b7b7d2ec8"
+  },
+  "donor_run_id": 51718609060,
+  "donor_source_commit": "3126d3bc2ae66aa386853ccebd14e0ab15e88903",
+  "donor_source_tree": "82c26a85839962e893c16d4f30119c78915f6543",
+  "entry_count": 1131,
+  "official_runtime_names": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.icon.png",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm"
+  ],
+  "official_shell_config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "index",
+    "experimentalVK": false,
+    "fileSizes": {
+      "index.pck": 51660868,
+      "index.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "official_shell_normalized_sha256": "10477f9a503a13dbcb52b477ed05e6c43fa698b04d4cfb6d9acf070f12132b75",
+  "publish": false,
+  "role_headless_matrix_sha256": "2a56d110dcb5d4a5aafe77694ede0dea6b447e8687e9aead17f5a5061b025836",
+  "role_native_pair_sha256": "8a342d87cf99cdd5fc9c793d9d5d03e235ed4bed0742115745391070469e6b47",
+  "scene_reuse_only": 35,
+  "schema": "vc-r046-touch-role-exact-reference-only-v1",
+  "source_commit": "bfc3539963b525844f967c8f91759b596e1f261a",
+  "source_count": 1136,
+  "source_manifest_sha256": "ecd1b3a05748f1b23c5168d1bb2041f3e6023b4b43c7a1c00cd89cacce23fcb2",
+  "source_parts": 2,
+  "source_tree": "c1d5e78137a00ccf51ad0df559cc3c706cc0c583",
+  "touch_native_pair_sha256": "9550bb859b35563528509c777d51a07a8f0a833168f47e701d4f01380718a1f8",
+  "uid_count": 539
+}
