@@ -1,0 +1,98 @@
+{
+  "donor_actual_artifact": {
+    "activation_commit": "71079879cefbf77a0185bbc22b68da33a69b3a1a",
+    "actual_independent_artifact_pass": true,
+    "artifact_id": 17843234758,
+    "cache_application_sha256": "f1d88cc87ab144ad8e62de5a0f97abaaf3f172116a14ec23d457ee249a7c71e4",
+    "independent_audit_sha256": "ce72c23fe3597bbb7134d2fcc18fc66a9489b309f33088577b935da37a2cb596",
+    "inner": {
+      "bytes": 64326683,
+      "sha256": "efe4ad4bd954bfc86d5ee33a9c4ca550c793fc589ba1e539e834c959fa79493c"
+    },
+    "job_id": 160060991971,
+    "name": "royal-crown-gatehouse-exact-reference-NOT-PUBLIC",
+    "outer": {
+      "bytes": 64929618,
+      "sha256": "f117f2951aa53aa93e9d8c13c3076eace6de24a1a8d48250003d32509b467b65"
+    },
+    "pack": {
+      "bytes": 55382964,
+      "sha256": "03e9928decb2e0e11fcc70c8fd25d0bd7c4bad95ff4ce60d50d40ad34ecf00b5"
+    },
+    "pack_audit_sha256": "1f59c2c1e4c7ed835bfa57e4ea5f75eb1a2045e2c0e4328d0076dcd2b4bdcd91",
+    "reference_audit_sha256": "784f894690885b609da5dbf5bb772e9b20c010d753bb9180911fdaa8affa81a8",
+    "run_id": 51774998282
+  },
+  "exact_other_old_entries_expected": 1488,
+  "expected_additions": [
+    "art/settlement/r090-cc0-forge-calibrated.res",
+    "frontier_royal_paid_forge_art.gd.remap",
+    "frontier_royal_paid_forge_art.gdc"
+  ],
+  "expected_changed_old": [
+    ".godot/uid_cache.bin",
+    "frontier_v10_regional_royal_product_landscape_view.gdc"
+  ],
+  "expected_pck_count": 1493,
+  "expected_scene_count": 43,
+  "expected_shell_count": 14,
+  "expected_site_files": 60,
+  "expected_uid_count": 715,
+  "native_scope": {
+    "cpu_calibration_sha256": "1d52ba5b41e8e2133a4c58f3304263ae2b971bd7820861d9f7a91b28cc073b36",
+    "cpu_material_checks": 2131,
+    "cpu_material_receipt_sha256": "047a8331983706f4f1b5cfc3b4996c6ff50db93129bd720890d1ba73ae2ac448",
+    "native_compare_sha256": "e537ebd53fbb2ddd78bee9fc3ec919500aadc2c9afd8d617403ea26b71b812e0",
+    "native_receipt_sha256": "f497ee2e3056a129fa4a5f89b9d72469a17c142f656237f0ce3ef28523d49cf3",
+    "native_total": 60,
+    "original_r089_4_scope_HOLD": true,
+    "original_r089_6_geometry_checks": 42,
+    "original_r089_6_receipt_sha256": "59861786d01161d020c507d50fcf7f6b4a3ab22911ab877bdcbbc632bd1b20cd",
+    "scope": "actual R090 native earned Royal 4P844 exact old/rejected/calibrated/restore real frame and actual independent texture proof; no public, full 2/4/6 visual or phone claim",
+    "uid_receipt_sha256": "85449e75831eef37797ef54565eb6fc4e61b26741b9c2322d7dc23c277c18507"
+  },
+  "new_resource": "art/settlement/r090-cc0-forge-calibrated.res",
+  "new_resource_raw": {
+    "bytes": 1026366,
+    "sha256": "8a3d773f1413a2a43885ecec311207d4f05dec94a14fad0c7ec2571991f5d4db"
+  },
+  "new_uid_source": {
+    "uid://mhnrshijpc0l": "frontier_royal_paid_forge_art.gd.uid"
+  },
+  "old_scene_count": 43,
+  "old_uid_exact_plus1": true,
+  "prospective_donor_source_commit": "7e59f5e4c81159238cef12f335dc4cf36aed1ec2",
+  "prospective_donor_source_tree": "129430258cc1dd7dae8147020084a963d166f19b",
+  "publish": false,
+  "release_ready": false,
+  "schema": "vc-royal-calibrated-forge-pack-contract-v1",
+  "source_commit": "b7d3f343daf38fdb08b2b4cdc055039080ecdded",
+  "source_count": 1497,
+  "source_manifest_sha256": "7200786e3cf8724e727203ad4c5fcf285455b8963f04625f6d8f5286ad9085a1",
+  "source_only_credit": "art/settlement/R090-FORGE-CREDITS.md",
+  "source_tree": "daffb2d6dc7d6dabddb481328623d091231e9011",
+  "unchanged_notice_files": [
+    "art/REALM-THIRD-PARTY-NOTICES.txt",
+    "art/GODOT-COPYRIGHT.txt",
+    "art/LANDSCAPE-CREDITS.md",
+    "art/GODOT-LEGACY-NOTICES.txt",
+    "art/ASSET-CREDITS.md",
+    "art/GODOT-LICENSE.txt",
+    "art/frontier_donor/ASSET-CREDITS.txt",
+    "art/strongholds/stone-keep-ensemble-credits.txt",
+    "art/strongholds/forecourt/SOURCE-CREDITS.md",
+    "art/frontier_units/licenses/quaternius-ual2.txt",
+    "art/frontier_units/licenses/quaternius-outfits.txt",
+    "art/frontier_units/licenses/kaykit-animations.txt",
+    "art/frontier_units/licenses/quaternius-base.txt",
+    "art/frontier_units/licenses/quaternius-ual.txt",
+    "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+    "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+    "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+    "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+    "ui/WOODLOT-PORTRAIT-CREDITS.md",
+    "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+    "ui/fonts/NOTO-LICENSE.txt",
+    "ui/fonts/ROYAL-FONT-CREDITS.md"
+  ]
+}
