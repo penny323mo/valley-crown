@@ -1,0 +1,40 @@
+{
+  "actual_artifact_id": 17875481496,
+  "actual_artifact_sha256": "8304d402af993a7628aed7e827be050c2b1652b2e477fb123c0475792b367b00",
+  "actual_job_id": 160304104654,
+  "actual_r139_capture_mechanism_proven": true,
+  "actual_receipt_sha256": "8737ec7fed90304ccb35748ed926b876a63a21341d4d369a753d255d35ed6de4",
+  "actual_root_visual_review": {
+    "findings": [
+      "Actual opening 2P HUD shows \u5f81\u670d 2\u4eba, visible seven villagers and starting keep",
+      "Actual saved Pause menu visible \u672c\u5c40\u9032\u5ea6\u5df2\u5132\u5b58",
+      "Actual resumed field shows 00:03 clock and opened command deck; not a paid action proof"
+    ],
+    "screenshots": {
+      "05-fresh-v2-opening-pause.png": "ea1ead70c70b3e276462cefa761609e019e75b9a5890b6c275b499f8c3b08a7f",
+      "11-resume.png": "c3ebf13a56a8db7035cc722e62d4419ee2d2db2b614e857e1ed84d36681f9cf3",
+      "18-actual-v2-resumed-field.png": "a707b712c63f79d66ae568c24306f2adb9ff357a2ca6e7d531246b853d69166d"
+    }
+  },
+  "actual_run_id": 51851165503,
+  "actual_scope_review_sha256": "8797f79861a08ec187b8a28ff56d9ba47c249354be9ada05af0c9dc140f70991",
+  "all_dpr3": true,
+  "backend_diff_only_exact_pin_route_label": true,
+  "count": 2,
+  "current_v2_cold_exact": true,
+  "direct_persistent_captures": 12,
+  "independent_capture_audit_sha256": "ae93a124c39da7f850be0b1a2b76c7563b90248e337d4d74a6785fbe65ac32e8",
+  "independently_reviewed": true,
+  "matrix_4_6_not_qualified": true,
+  "old_civic_seed_preserved": true,
+  "pck_sha256": "9459c332b60d3fb836f92b81d311cb5ab5d6d0d248780968a19ac484071bf7c3",
+  "playwright_captures": 10,
+  "prior_actual_harness_sha256": "bfcfc7952882c35d2988b920135b579cfda06b1fd220f7ef6cf1e84e2aa69137",
+  "publish": false,
+  "raw_actions": 17,
+  "reviewed_harness_sha256": "9c3561c407d58798dfa577788d1e66ba260473811d5f47ad5c2b2eca7ed8cd31",
+  "scope": "Actual R139 R4 private 2P only, unchanged capture/control backend applied to exact R141 official candidate. R141 2P diagnostic first; no 4/6 or public claim. Independent capture audit and root actual visual review bound.",
+  "source_commit": "50af685ff614d8ee102d4714b77c86d36b0391e5",
+  "source_tree": "9ad41a054cfefa2adb2e8297b215d10f9ff6f72a",
+  "strict_anchor_shots": 22
+}

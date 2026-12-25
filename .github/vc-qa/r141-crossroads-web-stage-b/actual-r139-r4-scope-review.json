@@ -1,0 +1,39 @@
+{
+  "scope": "Actual private R139 stage A 2P only, independently compared official source/network receipts and exact observed storage outputs, and visually inspected genuine opening, saved Pause menu and resumed field. No paid/public/physical/full game claim.",
+  "run": 51851165503,
+  "job": 160304104654,
+  "artifact": 17875481496,
+  "artifactSha256": "8304d402af993a7628aed7e827be050c2b1652b2e477fb123c0475792b367b00",
+  "actualReceiptSha256": "8737ec7fed90304ccb35748ed926b876a63a21341d4d369a753d255d35ed6de4",
+  "independentCaptureAuditSha256": "ae93a124c39da7f850be0b1a2b76c7563b90248e337d4d74a6785fbe65ac32e8",
+  "actualSourceCommit": "50af685ff614d8ee102d4714b77c86d36b0391e5",
+  "actualSourceTree": "9ad41a054cfefa2adb2e8297b215d10f9ff6f72a",
+  "actualPckSha256": "9459c332b60d3fb836f92b81d311cb5ab5d6d0d248780968a19ac484071bf7c3",
+  "exactBothGenerationNetwork": true,
+  "rawActions": 17,
+  "strictAnchorShots": 22,
+  "playwrightCaptureCount": 10,
+  "directPersistentCaptureCount": 12,
+  "allGeometryDpr3": true,
+  "oldCivic4SeedChecks": 6,
+  "cancelNoNewSlot": true,
+  "coldExactVersion2SaveBytes": true,
+  "firstTicks": 20,
+  "secondTicks": 92,
+  "firstSaveSha256": "ca91fe5ae441a3fb5fca9b526ac1bf301ce8532cf53d1478d9c117290ec13445",
+  "secondSaveSha256": "09bb70d85d45701d367a58b2a6b14624e31aaca9911637ba34d220e7342dc97d",
+  "actualVisualReview": {
+    "screenshots": {
+      "05-fresh-v2-opening-pause.png": "ea1ead70c70b3e276462cefa761609e019e75b9a5890b6c275b499f8c3b08a7f",
+      "11-resume.png": "c3ebf13a56a8db7035cc722e62d4419ee2d2db2b614e857e1ed84d36681f9cf3",
+      "18-actual-v2-resumed-field.png": "a707b712c63f79d66ae568c24306f2adb9ff357a2ca6e7d531246b853d69166d"
+    },
+    "findings": [
+      "Actual opening 2P HUD shows 征服 2人, visible seven villagers and starting keep",
+      "Actual saved Pause menu visible 本局進度已儲存",
+      "Actual resumed field shows 00:03 clock and opened command deck; not a paid action proof"
+    ]
+  },
+  "publicQualification": false,
+  "allPlayerMatrixQualified": false
+}
