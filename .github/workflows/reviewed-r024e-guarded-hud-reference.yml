@@ -1,0 +1,70 @@
+name: Build exact R024e guarded HUD fresh CI reference only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/r024e-guarded-hud/approved.json
+permissions:
+  contents: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/r024e-guarded-hud/approved.json ]]
+          test -s .github/vc-artifact/r024e-guarded-hud/approved.json
+          cd .github/vc-artifact/r024e-guarded-hud
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-hud-verifier"
+          "$RUNNER_TEMP/vc-hud-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-hud-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 7a06dd8d7de5ea746d321516bf67e421629e6fc5
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source-only staging and fresh official HUD reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/r024e-guarded-hud/build-ci.sh "$RUNNER_TEMP/vc-hud-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r024e-guarded-hud-fresh-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-hud-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-hud-reference/reference/reference-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-r024e-hud-reference-do-not-publish
+          path: ${{ runner.temp }}/vc-hud-reference/official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r024e-hud-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-hud-reference/*.log
+            ${{ runner.temp }}/vc-hud-reference/*.exit
+            ${{ runner.temp }}/vc-hud-reference/main-*.json
+          if-no-files-found: warn
+          retention-days: 14
