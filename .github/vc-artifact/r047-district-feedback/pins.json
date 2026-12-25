@@ -1,0 +1,76 @@
+{
+  "artifact_only": true,
+  "changed_gdc": [
+    "frontier_v9_console_district_d_lens_view.gdc"
+  ],
+  "district_headless_receipts": {
+    "actual-568": "f20f791363839028844e53c8783719a0e9ede935daab29be40a918193a025181",
+    "actual-844": "f93930891aae59ff845ba0c9152bbc620c1cd90ecf280bcbe9097b4e782c8761",
+    "baseline-844": "58959ba5cc4e2d8e4afd3c506c2afbc024ce6a9b48443b8114c0ae3bb5fe1d43",
+    "depleted-844": "569120187452fff6816ee612648510fb7a6ff64bfe53f923c239a8c0f3b18e7c",
+    "selected-844": "f784eab0e723ddb9c7a734be12c2ab4150cdfa1407fbd62649eeef3d80b9a394"
+  },
+  "district_native_receipts": {
+    "native-baseline-selected-844": "2bf065b40dcd3d33939f11caf0728dffec003e98a363c62c2f3fe0af86ec9717",
+    "native-candidate-depleted-844": "63471f38fe97126c650ac27a3566f72f02b80929149e142d2887a525f1cdf6f1",
+    "native-candidate-selected-844": "109f2b2612f8341fedb585d8b1a5eecb99fbc0f9ffe7e4e9da61ece3b5cf2206"
+  },
+  "donor_artifact_id": 17822389125,
+  "donor_artifact_name": "r046-touch-role-exact-reference-NOT-PUBLIC",
+  "donor_audit_sha256": "2416be266034fb380498c4291e43e57115ddf8c0475d9c9e45c9711763f29b10",
+  "donor_cache_sha256": "56c33785344a479743280b1786553262ffc443fbb4239aad4e56c47586758bea",
+  "donor_independent_audit_sha256": "bc54ee247fb7cb1b6a4891c985035da4d688961ee35aac5417aa2bb36b88291a",
+  "donor_inner": {
+    "bytes": 60828242,
+    "sha256": "a616649ca9a838e554e84803b5b97dd0e9df257222e71db9feb4073ce9ce95d5"
+  },
+  "donor_job_id": 159881781552,
+  "donor_outer": {
+    "bytes": 61071632,
+    "sha256": "2e90a3ebd9932bf3fecb0515faf47d7537368b38ff2705c881b7978779e9491b"
+  },
+  "donor_pack": {
+    "bytes": 51781464,
+    "sha256": "06ba2cbddc0184fb5eac5ae346a9dfac68fc023c91dd8edc417cd181eabc14ec"
+  },
+  "donor_run_id": 51719285700,
+  "donor_source_commit": "bfc3539963b525844f967c8f91759b596e1f261a",
+  "donor_source_tree": "c1d5e78137a00ccf51ad0df559cc3c706cc0c583",
+  "entry_count": 1131,
+  "official_runtime_names": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.icon.png",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm"
+  ],
+  "official_shell_config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "index",
+    "experimentalVK": false,
+    "fileSizes": {
+      "index.pck": 51660868,
+      "index.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "official_shell_normalized_sha256": "10477f9a503a13dbcb52b477ed05e6c43fa698b04d4cfb6d9acf070f12132b75",
+  "publish": false,
+  "scene_reuse_only": 35,
+  "schema": "vc-r047-district-feedback-exact-reference-only-v1",
+  "source_commit": "120190ea8ed19cc1d539063dfab9e5e3df0a19f6",
+  "source_count": 1136,
+  "source_manifest_sha256": "ba65befe85863bb1387efd9e9e0722a7c852cbe4073bbffd8ca6713e9c2d75f9",
+  "source_parts": 2,
+  "source_tree": "0842c3eb79372b78a4f72a94406005b7e1061e12",
+  "uid_count": 539
+}
