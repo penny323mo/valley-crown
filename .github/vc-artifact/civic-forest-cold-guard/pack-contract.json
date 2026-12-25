@@ -1,0 +1,90 @@
+{
+  "donor_actual_artifact": {
+    "activation_commit": "921ac7353bddb6d8d39500ab3dbb8f10e7c7bd0b",
+    "actual_independent_artifact_pass": true,
+    "artifact_id": 17860687708,
+    "cache_application_sha256": "614e06e30523d80395637e09a719fd7806dde97f357c86257a7aeec89718a8a2",
+    "independent_audit_sha256": "ac842ad76d0e0cf6c0d3cc23f6da5a0bec4fc6a41642a9fb51f8a657a7211f62",
+    "inner": {
+      "bytes": 66007385,
+      "sha256": "ad35b44d10ebc1d0064c87fe9e60661fadf74daf82bd82078407783dcfde545a"
+    },
+    "job_id": 160192487057,
+    "name": "civic-combined-art-exact-reference-NOT-PUBLIC",
+    "outer": {
+      "bytes": 66661461,
+      "sha256": "fd1a5c844f51dcd02b3562f8cecdf1f38c913292c5cfbff8f3a86954ca893d8a"
+    },
+    "pack": {
+      "bytes": 57169868,
+      "sha256": "82ee6d12a4167413fcb635e6d4d209e1597efbda1f1e2eface3c7bf4b287b648"
+    },
+    "pack_audit_sha256": "e0a7a3663056ac67596d02d4e0be84544425cc0c1efff336462562c1378af1eb",
+    "reference_audit_sha256": "7b7fc5a0e225c64053bc7fcbf94d330e4f82cb22d07055fbad93cc8473c38a57",
+    "run_id": 51816239522
+  },
+  "exact_other_old_entries_expected": 1619,
+  "expected_additions": [],
+  "expected_changed_old": [
+    "frontier_v14_civic_forest_canopy.gdc"
+  ],
+  "expected_pck_count": 1620,
+  "expected_scene_count": 45,
+  "expected_shell_count": 14,
+  "expected_site_files": 60,
+  "expected_uid_count": 778,
+  "native_scope": {
+    "actual_web_candidate_qualified": false,
+    "guard_overlay_log_sha256": "91db2cbbaef24c22c220f4411e3b07c9915b076f031237136affb420a77d5164",
+    "guard_overlay_receipt_sha256": "171c0599971e27f9ff9b453405c5151f13b2efdb8d51b74896502c5b643b9d96",
+    "new_git_blob": "857de96ea65dcdf7d39481b565b2c363d877739f",
+    "new_source": {
+      "bytes": 8285,
+      "sha256": "f5bbdf9846c3be6b74bd1110bf5dcba810738573849c8a6398b953cd80641229"
+    },
+    "old_git_blob": "ce6bffd362b09d4cdcd0f557e3ba0193a60816c0",
+    "old_source": {
+      "bytes": 7879,
+      "sha256": "88f3900a327d15c19adf576876015683f57bfd2831e1d219cae3f5352130d26f"
+    },
+    "publish": false,
+    "scope": "Actual R120 exact official frozen PCK plus isolated one-file R126 guarded source overlay cold restore, 259/259 actual headless checks. Not a new official Web package; actual private browser remains mandatory. No invented model/game/old storage changes.",
+    "source_commit": "d710830481bd6e2eb8563458edbc4e47b1581920",
+    "source_tree": "6e6f13f13c015a895fceecc95ab7f826dc74fd56"
+  },
+  "new_uid_source": {},
+  "old_uid_exact": true,
+  "prospective_donor_source_commit": "fa1bb96ddd2e6eb8586c5a80e1d93e6605d41309",
+  "prospective_donor_source_tree": "e482458a7a6a60ed9330f96c16d0e001a54b8569",
+  "publish": false,
+  "release_ready": false,
+  "schema": "vc-civic-forest-cold-guard-pack-contract-v1",
+  "source_commit": "d710830481bd6e2eb8563458edbc4e47b1581920",
+  "source_count": 1625,
+  "source_manifest_sha256": "7818f3c9dd75dc4dbc7dfb222032ed1265224ae5cf5dad2f51ab8b8e301a6ba9",
+  "source_tree": "6e6f13f13c015a895fceecc95ab7f826dc74fd56",
+  "unchanged_notice_files": [
+    "art/REALM-THIRD-PARTY-NOTICES.txt",
+    "art/GODOT-COPYRIGHT.txt",
+    "art/LANDSCAPE-CREDITS.md",
+    "art/GODOT-LEGACY-NOTICES.txt",
+    "art/ASSET-CREDITS.md",
+    "art/GODOT-LICENSE.txt",
+    "art/frontier_donor/ASSET-CREDITS.txt",
+    "art/strongholds/stone-keep-ensemble-credits.txt",
+    "art/strongholds/forecourt/SOURCE-CREDITS.md",
+    "art/frontier_units/licenses/quaternius-ual2.txt",
+    "art/frontier_units/licenses/quaternius-outfits.txt",
+    "art/frontier_units/licenses/kaykit-animations.txt",
+    "art/frontier_units/licenses/quaternius-base.txt",
+    "art/frontier_units/licenses/quaternius-ual.txt",
+    "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+    "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+    "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+    "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+    "ui/WOODLOT-PORTRAIT-CREDITS.md",
+    "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+    "ui/fonts/NOTO-LICENSE.txt",
+    "ui/fonts/ROYAL-FONT-CREDITS.md"
+  ]
+}
