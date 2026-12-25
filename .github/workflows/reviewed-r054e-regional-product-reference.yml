@@ -1,0 +1,75 @@
+name: Build exact R054e ordinary Regional Product reference only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/r054e-regional-product/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/r054e-regional-product/approved.json ]]
+          test -s .github/vc-artifact/r054e-regional-product/approved.json
+          cd .github/vc-artifact/r054e-regional-product
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-r054e-regional-product-verifier"
+          "$RUNNER_TEMP/vc-r054e-regional-product-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-r054e-regional-product-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9b82205b24e8ccbd36f2bca1468a27dd50a1b279
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source-only import, two official exports, 38 previous scenes and two actual source-proven new scenes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/r054e-regional-product/build-ci.sh "$RUNNER_TEMP/vc-r054e-regional-product-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r054e-regional-product-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-r054e-regional-product-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-r054e-regional-product-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-r054e-regional-product-reference/cache-application.json
+            ${{ runner.temp }}/vc-r054e-regional-product-reference/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-r054e-regional-product-reference-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-r054e-regional-product-reference/official/index.pck
+            ${{ runner.temp }}/vc-r054e-regional-product-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r054e-regional-product-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-r054e-regional-product-reference/*.log
+            ${{ runner.temp }}/vc-r054e-regional-product-reference/*.exit
+            ${{ runner.temp }}/vc-r054e-regional-product-reference/main-*.json
+          if-no-files-found: warn
+          retention-days: 14
