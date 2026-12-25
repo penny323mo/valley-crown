@@ -1,0 +1,27 @@
+{
+  "options": {
+    "ecma": 2022,
+    "compress": false,
+    "mangle": {
+      "toplevel": true,
+      "reserved": [
+        "run",
+        "releasePin",
+        "verifiedPack",
+        "PIN",
+        "node",
+        "sri"
+      ]
+    },
+    "format": {
+      "comments": false,
+      "ascii_only": false,
+      "ecma": 2022
+    }
+  },
+  "bytes": 8716,
+  "sha256": "1e45cc7f27184cb5486fa16f697070b7ec1c5ee8d6972c0e2a4e9141be52342f",
+  "source_sha256": "cd81a83902f5c6650ff2e7c1bbd1d64f02f547c03c09d646269e53442f62a4eb",
+  "terser": "5.44.1",
+  "lock_sha256": "e34f29c33a02a24179addea1cb5bbaa5ce0f89ce5155a829b58cf2bcee011b62"
+}

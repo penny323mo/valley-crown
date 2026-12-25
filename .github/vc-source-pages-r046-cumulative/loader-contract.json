@@ -1,0 +1,37 @@
+{
+  "scope": "source/Node VM transport and mode contracts with existing exact R034h PCK and engine assets, mocked engine only; R046 pack and Outer gameplay NOT tested",
+  "v3_source_unchanged": true,
+  "source_only_change": "outer-settlement allowlist",
+  "rows": [
+    {
+      "label": "exact v4 unminified source",
+      "checks": 78,
+      "storageCalls": 0,
+      "events": [
+        "engine",
+        "init",
+        "preload",
+        "start"
+      ],
+      "loader_sha256": "cd81a83902f5c6650ff2e7c1bbd1d64f02f547c03c09d646269e53442f62a4eb"
+    },
+    {
+      "label": "exact v4 minified deploy candidate",
+      "checks": 78,
+      "storageCalls": 0,
+      "events": [
+        "engine",
+        "init",
+        "preload",
+        "start"
+      ],
+      "loader_sha256": "1e45cc7f27184cb5486fa16f697070b7ec1c5ee8d6972c0e2a4e9141be52342f"
+    }
+  ],
+  "all_pass": true,
+  "actual_pack": {
+    "bytes": 51642776,
+    "sha256": "d5dc61d20c460563fe61163b91988a918960a7e3f46ecdb87e56031b35ca7ec1"
+  },
+  "future_raw_commit_placeholder_not_publishable": true
+}

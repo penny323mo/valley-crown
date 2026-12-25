@@ -1,0 +1,83 @@
+{
+  "source_commit": "bfc3539963b525844f967c8f91759b596e1f261a",
+  "source_tree": "c1d5e78137a00ccf51ad0df559cc3c706cc0c583",
+  "pack": {
+    "bytes": 51781464,
+    "sha256": "06ba2cbddc0184fb5eac5ae346a9dfac68fc023c91dd8edc417cd181eabc14ec"
+  },
+  "independent_ci_audit_sha256": "bc54ee247fb7cb1b6a4891c985035da4d688961ee35aac5417aa2bb36b88291a",
+  "outer_scope": {
+    "actual_receipt_sha256": "ee5286cf7d69bce732c22360ccb138cde20259a01fdd57dc15aae445cccd9820",
+    "actual_raw_images_verified": 16,
+    "actual_save_cold_scope_complete": true,
+    "full_paid_web": false,
+    "fresh_origin_no_prior_sibling_canary": true,
+    "first": {
+      "ticks": 126,
+      "bank": [
+        139,
+        134,
+        40
+      ],
+      "storageSha256": "065d8e5511f8188f4d1bf29a947fb84a5bf194b9b19b974ea80a840626bfabe5",
+      "modelSha256": "1c4cf74f56063ecb89b5627d4c649532804eada427d44b063130f726f168899d",
+      "viewSha256": "3a10605bc0c17a3d64b4d96bd771106e34f86eb3849418c386a22000f11f43ea",
+      "sessionSha256": "f3281a651edbd778f2affed1c53b8f9c107f6c75df16f61f350f996c3f1c3dff",
+      "count": 2
+    },
+    "later": {
+      "ticks": 230,
+      "bank": [
+        163,
+        150,
+        64
+      ],
+      "storageSha256": "ef0edf97f4ef736384ed3fbfcf23158ec38125410e0bf530b32e1354d63abea9",
+      "modelSha256": "2539087c876d85c7ade4adb83bdd0bb057dac03ceb30b05b447a07fb255fb021",
+      "viewSha256": "9a745ef991b397f8c06d3d2726610b758e27756428b9404132f21dafb2b2ab63",
+      "sessionSha256": "5a2f1ee2a1111e6b31092e8913891765e33b63c5e79bbb594bdba36ffcbc76c4",
+      "count": 2
+    },
+    "retained_transport_abort_warnings": 2
+  },
+  "bounded_role_partial_scope": {
+    "actual_receipt_sha256": "3e9c43caf50b8c5ff55ed80b51b25073ea0de699e967407be4d722db29eef997",
+    "role_sequence": [
+      6,
+      5,
+      2
+    ],
+    "actual_prior_cold_tick": 1014,
+    "actual_direct_military_move": true,
+    "all_six_old_slots_exact": true,
+    "moving_worker_raw_scope": "HOLD",
+    "terminal_full_scope_complete": false,
+    "first_harness_failed_receipt_sha256": "756f4313b90ab6b40ec109ae45a0a4b0b76ed7b902b7d533aaf1ff80c721d447"
+  },
+  "bounded_save_cold_pending": false,
+  "raw_publication_pending": true,
+  "public_deploy": false,
+  "bounded_save_cold_scope": {
+    "actual_receipt_sha256": "080ca4265ac6aef1b4f9f9d737067738986a6a3b2a5009cad06d4e3b172d69bf",
+    "actual_raw_images_verified": 15,
+    "visible_worker_role_count": 5,
+    "actual_cancel_preserved": true,
+    "actual_explicit_save_and_cold_resume": true,
+    "actual_save": {
+      "ticks": 201,
+      "bank": [
+        163,
+        150,
+        56
+      ],
+      "storageSha256": "6739e208b8fb569d5406daa15b4235a22404aa8a25a29d2061bfbde87bd75efd",
+      "modelSha256": "213dd1fcebdbda26243303864d5f560dba38c654a21300b7f7a0768548f74f92",
+      "viewSha256": "ef4834206b32fbd6abff9c33c7200ef5e7df090cb56ad0c7fada69fb3f192912",
+      "sessionSha256": "5a1b7118cf800813fbf0b9cf025540580d511926d029e4c1effff8ae07dfaff7",
+      "count": 2
+    },
+    "five_other_old_slots_exact": true,
+    "retained_transport_abort_warnings": 3
+  },
+  "combined_scoped_local_mode_acceptance": true
+}
