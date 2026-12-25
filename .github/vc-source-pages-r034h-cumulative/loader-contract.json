@@ -1,0 +1,37 @@
+{
+  "scope": "source/Node VM contracts with actual R034h PCK and exact engine assets, mocks only; browser and public NOT tested",
+  "v2_source_unchanged": true,
+  "source_only_change": "opening-ready allowlist",
+  "rows": [
+    {
+      "label": "exact v3 unminified source",
+      "checks": 73,
+      "storageCalls": 0,
+      "events": [
+        "engine",
+        "init",
+        "preload",
+        "start"
+      ],
+      "loader_sha256": "476d8dd3b797b5c4e890282ad2c75cd0adb145646bc8381a70b2e7bbf35228fa"
+    },
+    {
+      "label": "exact v3 minified deploy candidate",
+      "checks": 73,
+      "storageCalls": 0,
+      "events": [
+        "engine",
+        "init",
+        "preload",
+        "start"
+      ],
+      "loader_sha256": "5b91e4b08b1336e609775aa344f41d1eab9a665e7b4027ae2d99070a84e6b293"
+    }
+  ],
+  "all_pass": true,
+  "actual_pack": {
+    "bytes": 51642776,
+    "sha256": "d5dc61d20c460563fe61163b91988a918960a7e3f46ecdb87e56031b35ca7ec1"
+  },
+  "future_raw_commit_placeholder_not_publishable": true
+}

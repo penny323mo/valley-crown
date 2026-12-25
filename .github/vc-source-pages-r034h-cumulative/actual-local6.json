@@ -1,0 +1,27 @@
+{
+  "actual_integrated_headless_sha256": "7d555547ca74cb5a4d32dd8eb0897b9304cec686144965aeedad6888137e2786",
+  "actual_native_receipt_sha256": "70aba6f87b9d416fae64062629397ef3dfc8caf5d26fc8fad952ae29f6ac7c30",
+  "actual_typed_cold_sha256": "059714eeb690ec47843971349c8dffc1d159bfb8e3da27c63611726d612a6576",
+  "arms": {
+    "6": {
+      "actual_all_sibling_slots_unchanged": true,
+      "actual_cancel_before_confirm": true,
+      "actual_errors_count": 0,
+      "actual_natural_resume_bank_and_motion": true,
+      "actual_natural_resume_tick_progress": {
+        "from": 168,
+        "to": 306
+      },
+      "actual_raw_world_action": true,
+      "actual_save_and_cold_resume": true,
+      "actual_scope_complete": true,
+      "full_exact_served_body_and_browser_counts": true,
+      "receipt_sha256": "061eaab05cc1394f1ca1b696d84a6bf37946b6669f693004ac28c1e587aacef3",
+      "retained_pck_abort_warnings": 2
+    }
+  },
+  "artifact_id": 17818247642,
+  "local_browser_only": true,
+  "public_network_pending": true,
+  "raw_pck_sha256": "d5dc61d20c460563fe61163b91988a918960a7e3f46ecdb87e56031b35ca7ec1"
+}
