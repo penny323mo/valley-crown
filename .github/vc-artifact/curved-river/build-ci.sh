@@ -13,8 +13,8 @@ export XDG_DATA_HOME="$R/data" XDG_CONFIG_HOME="$R/config" XDG_CACHE_HOME="$R/ca
 python3 - <<'PY'
 import json,hashlib
 from pathlib import Path
-p=Path('approved.json');actual=json.loads(p.read_bytes())
-expected={'schema': 'vc-curved-river-exact-reference-only-v1', 'source_commit': '4dd2b8c696fbb65daa94c5734ac3fa416b683392', 'source_tree': '455e41c8a58e48983e69355407cf5e4af7cac890', 'pins_sha256': '5e0b7925e4d1e8ae1fdd4d467787d7e7669331a8fa867537602797a9fc9fd299', 'reference_not_release': True, 'publish': False, 'artifact_only': True, 'curved_headless_proof_sha256': '4bd25936211989cb67a666497256f12c0b66048a8541d5dda0bc85c49aa4354a', 'visual_hold': True}
+p=Path('approved-retry.json');actual=json.loads(p.read_bytes())
+expected={'artifact_only': True, 'curved_headless_proof_sha256': '4bd25936211989cb67a666497256f12c0b66048a8541d5dda0bc85c49aa4354a', 'pins_sha256': '5e0b7925e4d1e8ae1fdd4d467787d7e7669331a8fa867537602797a9fc9fd299', 'publish': False, 'reference_not_release': True, 'schema': 'vc-curved-river-exact-reference-only-v1', 'source_commit': '4dd2b8c696fbb65daa94c5734ac3fa416b683392', 'source_tree': '455e41c8a58e48983e69355407cf5e4af7cac890', 'validator_revision': 'uid-source-local-no-pck-raw-shadow-v2', 'visual_hold': True}
 assert actual==expected and hashlib.sha256(Path('pins.json').read_bytes()).hexdigest()==expected['pins_sha256']
 pins=json.loads(Path('pins.json').read_bytes());assert pins['curved_headless_proof_sha256']==expected['curved_headless_proof_sha256'] and pins['visual_hold'] is True
 
