@@ -844,6 +844,8 @@ const PLACEMENT_UI_KINDS:=["barracks","stable","housing","farm","woodlot","siege
 var placement_ui_feedback:Dictionary={}
 func placement_ui_active()->bool:
 	return Scope9.placement_enabled() and not staff_overview and compact_v9_slot_active()
+## Default false: only explicitly scoped guarded modes can retry an exact blocked suggested yard.
+func exact_open_pad_fallback_active()->bool:return false
 func placement_ui_kind(kind:String)->bool:
 	return kind in PLACEMENT_UI_KINDS
 func placement_ui_arm(kind:String):
@@ -3642,7 +3644,8 @@ func _point_original(screen:Vector2):
 			# Exact pad center retains the original paid reserved-pad API.
 			if placement_ui_active() and pending in ["barracks","stable"] and cell!=pads[i]:continue
 			suggested=i
-			if try_build_selected(pending,i):
+			var exact_guarded:bool=exact_open_pad_fallback_active() and placement_ui_active() and pending in ["barracks","stable"] and cell==pads[i]
+			if (try_scoped_exact_pad_authority(sim,seat,picked_units(),pending,i,cell,visible_now(cell)) if exact_guarded else try_build_selected(pending,i)):
 				pending=""
 				status="村民交貨後會去建造，木材已扣除。" if sim.people[sim.sites[-1].builder].cargo>0 else "村民出發建造，木材已扣除。"
 				if sim.economy_profile in ["grand_estates_realm","grand_estates_realm_charter"] and grand_controls!=null:
@@ -3652,7 +3655,7 @@ func _point_original(screen:Vector2):
 				return
 			break
 		# A blocked suggestion must not consume a legal off-center touch.
-		# Exact-center taps retain the existing suggestion and move-aside hint.
+		# Exact scoped pad authority has already handled any legal same-cell retry.
 		if (suggested<0 or cell!=pads[suggested]) and visible_now(cell):
 			for id in picked_units():
 				if sim.build_open(seat,id,pending,cell):
@@ -3996,6 +3999,22 @@ func suggested_pad_blocked_by_selected_builder(kind:String,pad:int)->bool:
 	var rim:Array=sim.site_contact(kind,center,true).filter(func(p):return visible_now(p) and sim._free(p))
 	var route:Dictionary=sim._search(actor.pos,rim)
 	return not route.is_empty() and route.cells.all(func(p):return visible_now(p))
+
+## Exact guarded pad caller; no model mutation beyond the ordinary APIs.
+## Legacy accepted order returns immediately. A failed legacy order has
+## no site or fee; ordinary retry is same-cell and full authority only.
+static func try_scoped_exact_pad_authority(model,owner:int,workers:Array,kind:String,pad:int,cell:Vector2i,current_visible:bool)->bool:
+	if not current_visible or kind not in ["barracks","stable"] or owner<0 or owner>=model.players.size():return false
+	var pads:Array=model.map.seats[owner].yards
+	if pad<0 or pad>=pads.size() or pads[pad]!=cell or not model._visible(owner,cell):return false
+	# Legacy oversized footprint must itself be current-visible; otherwise
+	# the smaller real footprint may qualify through build_open only.
+	if model.site_footprint(kind,cell,true).all(func(q):return model._visible(owner,q)):
+		for id:int in workers:
+			if model.build(owner,id,kind,pad):return true
+	for id:int in workers:
+		if model.build_open(owner,id,kind,cell):return true
+	return false
 
 func try_build_selected(kind:String,pad:int)->bool:
 	for id in picked_units():

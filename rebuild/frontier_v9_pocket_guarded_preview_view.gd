@@ -5,6 +5,10 @@ const FlagAI=preload("res://frontier_v9_pocket_opportunity_guard_ai.gd")
 func _lab_scope()->bool:
 	return lab_ready and sim!=null and sim.get_script()==FlagModel and sim.roster_enabled() and sim.satellite_enabled() and realm_difficulty=="normal"
 
+## Exact typed guarded route only; not old V9/ordinary Openlands.
+func exact_open_pad_fallback_active()->bool:
+	return SaveScope.enabled() and _lab_scope() and lab_wide and not staff_overview
+
 func _show_lab_menu():
 	set_process(false);lab_ready=false;title_active=true;lab_count=0
 	if is_instance_valid(world):remove_child(world);world.queue_free()
