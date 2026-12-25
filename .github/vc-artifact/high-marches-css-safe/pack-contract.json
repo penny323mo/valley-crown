@@ -1,0 +1,106 @@
+{
+  "donor_actual_artifact": {
+    "activation_commit": "ead49456c7d6d18f1f8587047540061e14e629dc",
+    "actual_independent_artifact_pass": true,
+    "artifact_id": 17847935047,
+    "cache_application_sha256": "a706421814ea286f75e1e70f0848a16d4852370c8c58817ca3d22bf59546ce80",
+    "independent_audit_sha256": "f83034c1b51f450ab2515ee629fd776b50549c515912a35cab33e55d6513f659",
+    "inner": {
+      "bytes": 65530195,
+      "sha256": "e21d91ab058bd74151a5840da007e2100812cc092e196964005a89601d14c481"
+    },
+    "job_id": 160084525760,
+    "name": "high-marches-frontier-settlement-exact-reference-NOT-PUBLIC",
+    "outer": {
+      "bytes": 66177128,
+      "sha256": "e5b753c269ceb9b9a7022aea6f9ccbfe8f878b9228e90d707de1fd532ac77fef"
+    },
+    "pack": {
+      "bytes": 56617740,
+      "sha256": "58ccea1a8650bce945ab406fbccdc93cfa62a31426dca8e39852d01921d3dcb7"
+    },
+    "pack_audit_sha256": "c88164f41f5a1ef6f4799fd1efd0bc75d5c501e63d18b171b348629d6a527652",
+    "reference_audit_sha256": "4c867ceaed32cf25e9b8125ae64024dd93f9f95df7191fe4a7fbca6264fff46e",
+    "run_id": 51782372208
+  },
+  "exact_other_old_entries_expected": 1540,
+  "expected_additions": [],
+  "expected_changed_old": [
+    "frontier_v13_high_marches_frontier_settlement_product_camera_frame.gdc",
+    "frontier_v13_high_marches_frontier_settlement_product_district_frame.gdc",
+    "frontier_v13_high_marches_frontier_settlement_product_district_view.gdc",
+    "frontier_v13_high_marches_frontier_settlement_product_tactical_view.gdc",
+    "frontier_v13_high_marches_product_camera_frame.gdc",
+    "frontier_v13_high_marches_product_district_frame.gdc",
+    "frontier_v13_high_marches_product_district_view.gdc",
+    "frontier_v13_high_marches_product_tactical_view.gdc",
+    "frontier_v9_pocket_guarded_field_hud.gdc"
+  ],
+  "expected_pck_count": 1549,
+  "expected_scene_count": 44,
+  "expected_shell_count": 14,
+  "expected_site_files": 60,
+  "expected_uid_count": 742,
+  "native_scope": {
+    "actual_native_headless_ordinary_v3": {
+      "checks": 173,
+      "sha256": "c3dda0903c73308cdb4a13e0ed26f7f789f0104396356120e60cab0e3046beff"
+    },
+    "actual_original_R098_web_HOLD_sha256": "c77232863796160405f2f1acc4624c4f727454766ff1d36a6d6a7d0eb9b43f73",
+    "actual_qa_synthetic_dom_568_v2": {
+      "checks": 43,
+      "sha256": "eb1fddccfa33c5e83b487306d2e920ce06bd802c126b60fd265db546bc01af79"
+    },
+    "actual_qa_synthetic_dom_568_v3": {
+      "checks": 45,
+      "sha256": "7c03acad80c2a56cfe6f8ed904f7218254fc4803c72046d10699dc7738007a80"
+    },
+    "actual_qa_synthetic_dom_844_v3": {
+      "checks": 45,
+      "sha256": "e3012b8467a6761ff74b54984f9e59d2ff2d648eb762b836b8e2176d3604a702"
+    },
+    "exact_candidate_source_stage": "40e2b673575f9db64cfba95a8dce7114c312c7acd553ebb8c71eee979c659992",
+    "native_ordinary_old23_preserved": true,
+    "physical_iphone_claim": false,
+    "production_delta_parser_clean9": true,
+    "qa_synthetic_dom_not_web": true,
+    "scope": "Actual pinned 4.6.3 ordinary 844 save/cold 173/173; synthetic DOM headless CSS metrics on actual UI 844 V3 45/45, 568 V3 45/45 and V2 43/43; real Web qualification pending.",
+    "source_changes": 9,
+    "source_count": 1552
+  },
+  "new_uid_source": {},
+  "old_uid_exact": true,
+  "prospective_donor_source_commit": "884e954fd198f43e3ccaac67e0beade060fc913a",
+  "prospective_donor_source_tree": "521e775f7d8e81c34f5cb198f0c61eba177abb18",
+  "publish": false,
+  "release_ready": false,
+  "schema": "vc-high-marches-css-safe-pack-contract-v1",
+  "source_commit": "3f888209364f09da0fb6e869f2c07183ff0585cb",
+  "source_count": 1552,
+  "source_manifest_sha256": "cbe4db1cbc70d4b69b3cbe2e0c57eb1a6c5971c99476b0afd5b492e85cefe6d4",
+  "source_tree": "a7bcca5b3dfa814c482265bbaf9e25cc53e094bf",
+  "unchanged_notice_files": [
+    "art/REALM-THIRD-PARTY-NOTICES.txt",
+    "art/GODOT-COPYRIGHT.txt",
+    "art/LANDSCAPE-CREDITS.md",
+    "art/GODOT-LEGACY-NOTICES.txt",
+    "art/ASSET-CREDITS.md",
+    "art/GODOT-LICENSE.txt",
+    "art/frontier_donor/ASSET-CREDITS.txt",
+    "art/strongholds/stone-keep-ensemble-credits.txt",
+    "art/strongholds/forecourt/SOURCE-CREDITS.md",
+    "art/frontier_units/licenses/quaternius-ual2.txt",
+    "art/frontier_units/licenses/quaternius-outfits.txt",
+    "art/frontier_units/licenses/kaykit-animations.txt",
+    "art/frontier_units/licenses/quaternius-base.txt",
+    "art/frontier_units/licenses/quaternius-ual.txt",
+    "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+    "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+    "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+    "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+    "ui/WOODLOT-PORTRAIT-CREDITS.md",
+    "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+    "ui/fonts/NOTO-LICENSE.txt",
+    "ui/fonts/ROYAL-FONT-CREDITS.md"
+  ]
+}
