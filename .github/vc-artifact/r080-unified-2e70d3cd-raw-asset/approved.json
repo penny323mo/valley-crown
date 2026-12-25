@@ -1,0 +1,94 @@
+{
+  "actual_raw_browser_qualification": {
+    "actual_r080_narrow_ui": null,
+    "actual_r080_ui": {
+      "actual_adaptive_selected": true,
+      "actual_group_context": "group \u5df2\u9078 \u67513 \u69cd1 \u5f131",
+      "actual_receipt_sha256": "3cc77a94b17679c1c13c605fc67d1b56a055db2a98836c99245a9a764a93f2cd",
+      "dpr": 1,
+      "fresh_actual_royal4": true,
+      "fresh_storage_empty": true,
+      "network_exact": true,
+      "pager_location": "right wide",
+      "raw_pages": [
+        1,
+        2
+      ],
+      "raw_previous": true,
+      "retained_duplicate_aborts": 1,
+      "screenshot_count": 10,
+      "terminal_scope_complete": true,
+      "viewport": [
+        844,
+        390
+      ]
+    },
+    "artifact_id": 17843422724,
+    "full_natural_match_claim": false,
+    "ordinary_primary_user_args": [],
+    "physical_iphone_claim": false,
+    "prior_adaptive_actual_core_distinct": true,
+    "prior_adaptive_actual_receipt_sha256": "562875b5e03aa8fa6dfbc23c905dd8f1fe6856244a3d8ca714b1d44088846df7",
+    "prior_adaptive_actual_tick_progress": {
+      "from": 43,
+      "to": 121
+    },
+    "prior_river_actual_core_distinct": true,
+    "prior_river_actual_receipt_sha256": "b2af09b12f4947d229470c6ea3b7738ae3dbcb2cee40bf1bfb41f6f03cc0a74e",
+    "prior_river_actual_tick_progress": {
+      "from": 245,
+      "to": 316
+    },
+    "public_network_claim": false,
+    "r080_native_scope_prior_route_only": true,
+    "r080_native_scope_sha256": "f2364759db74e10458e17b55c077f88ebb626cc13279d5048f8bad034207ed84",
+    "r080_new_save_cold_claim": false,
+    "r080_paid_web_claim": false,
+    "raw_pck_sha256": "2e70d3cd98c16fd6bf99b676a465d3cd844b87a94c8cf150234bdc679c75c25d",
+    "whole_game_art_maturity_claim": false
+  },
+  "archive": {
+    "bytes": 64134844,
+    "sha256": "d7248c07520acace70150c4b759c637b95ae81f867ff853dd3301240fa4e3bbe"
+  },
+  "artifact": {
+    "activation_commit": "453d81dfa3b99b856fb798a3efe26ce9379573b0",
+    "artifact_id": 17843422724,
+    "cache_application": {
+      "bytes": 8743,
+      "sha256": "ed529988cd96669808b5d6f8b3a42812006341fa4764d06ef0cbbc628faee1e6"
+    },
+    "candidate_audit": {
+      "bytes": 292445,
+      "sha256": "775c247821e78dcdc4960c062bd5f56337c0f97c7a7259731dde07645a728502"
+    },
+    "job_id": 160051284937,
+    "outer": {
+      "bytes": 64712975,
+      "sha256": "fd1fec50e0d9f32ef24c37297dc291dd75852c91284eef78e5ac95698ae7d678"
+    },
+    "pack_audit": {
+      "bytes": 276373,
+      "sha256": "9cd4eb9b46c8e1c3a70ae1f47560f3d9e605cf190b95df8391770fea60bfda3d"
+    },
+    "run_id": 51771985374
+  },
+  "artifact_only": true,
+  "base_commit": "7e59f5e4c81159238cef12f335dc4cf36aed1ec2",
+  "base_tree": "129430258cc1dd7dae8147020084a963d166f19b",
+  "install_tree": "c88a1e4af2789cbfddf788c575c5996f2f4e3c97",
+  "orphan": {
+    "commit": "7788fcd361feae223a7f7494c65dff0301f0ab0c",
+    "entries": 40,
+    "tree": "f4ff5096305f2ba5d5ca5c0850a7f012ef1e31a5"
+  },
+  "pack": {
+    "bytes": 55180864,
+    "sha256": "2e70d3cd98c16fd6bf99b676a465d3cd844b87a94c8cf150234bdc679c75c25d"
+  },
+  "publish_pages": false,
+  "schema": "vc-r080-unified-2e70d3cd-public-raw-asset-approval-v1",
+  "source_commit": "923eab473ffad6050e4c63c2767a02ba6af547ad",
+  "source_tree": "a74df836acc17312c4837e82e61cf4d0bb42bd2a",
+  "tag": "vc-web-2e70d3cd98c16fd6"
+}
