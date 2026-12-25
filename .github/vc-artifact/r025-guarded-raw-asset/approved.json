@@ -1,0 +1,48 @@
+{
+  "actual_raw_browser_qualification": {
+    "actual_errors_count": 0,
+    "actual_natural_resume_tick_progress": true,
+    "actual_raw_world_action": true,
+    "actual_save_and_cold_resume": true,
+    "actual_scope_complete": true,
+    "artifact_id": 17809134756,
+    "raw_pck_sha256": "3073df907b8c1a7a01572b83bec7bd3b324af733215fd8a7c2a679af36fdb7b5",
+    "receipt_sha256": "92a9ddcb407a33117089758cfc06c84c655ec73ba31fd187b85ac903cf663c64"
+  },
+  "archive": {
+    "bytes": 60521513,
+    "sha256": "ac3191844ddcc5e1330e34b14763d145041d6818ad851941888609f963c6b18d"
+  },
+  "artifact": {
+    "activation_commit": "0a44c6854dc87200a034402576428703d74bdb52",
+    "artifact_id": 17809134756,
+    "candidate_audit": {
+      "bytes": 245230,
+      "sha256": "8117b495f13ea2ed483702d504bc8b8a963ad190b3eea237e10f3aeff7ed0898"
+    },
+    "job_id": 159782892240,
+    "outer": {
+      "bytes": 60767011,
+      "sha256": "998b24965ae48443967c8ce3523b901e6b79fa86740a857c9cdd4ef6b7125796"
+    },
+    "run_id": 51689109383
+  },
+  "artifact_only": true,
+  "base_commit": "0a44c6854dc87200a034402576428703d74bdb52",
+  "base_tree": "f07fb50a37620c7779e9aba219474aaa991751ea",
+  "install_tree": "dfa4387146f2f87b6e2a9792cb986e211362ae06",
+  "orphan": {
+    "commit": "9952e70c6fede884c27dc5905bb3f98135bac194",
+    "entries": 38,
+    "tree": "701b0ec994e4b9f8d88ebbc01082f99f1b5fac64"
+  },
+  "pack": {
+    "bytes": 51468344,
+    "sha256": "3073df907b8c1a7a01572b83bec7bd3b324af733215fd8a7c2a679af36fdb7b5"
+  },
+  "publish_pages": false,
+  "schema": "vc-r025-guarded-exact-public-raw-asset-approval-v1",
+  "source_commit": "cd02ce64d6d4cffb9d6417deed6943f41a5c812f",
+  "source_tree": "3db97479eccdddf22fffd4a47762f4c095d0a28e",
+  "tag": "vc-web-r025-guarded-3073df90"
+}
