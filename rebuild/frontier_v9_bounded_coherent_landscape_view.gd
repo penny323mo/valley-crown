@@ -10,6 +10,10 @@ const DistrictLandscape=preload("res://frontier_v9_r043e_district_contact.gd")
 const VisibleCombat=preload("res://frontier_v9_bounded_visible_combat.gd")
 var product_landscape
 var product_landscape_attempted:=false
+var battle_console_clock:Panel
+var battle_console_clock_value:Label
+var battle_console_clock_title:Label
+var battle_console_skin_key:Array=[]
 func _bounded_landscape_route()->bool:
 	return sim!=null and OS.get_cmdline_user_args()==PackedStringArray(["--pocket-bounded-haul-save-v1"]) and _lens_scope() and sim.players.size() in [4,6] and sim.map.landscape_profile=="plain"
 func _r040_scope()->bool:
@@ -41,6 +45,7 @@ func _release_landscape_art()->void:
 	if terrain_art!=null:terrain_art.set_staff_overview(staff_overview)
 	if sim!=null and not title_active and is_instance_valid(camera):refresh_stronghold_markers()
 func _show_lab_menu():
+	if is_instance_valid(battle_console_clock):battle_console_clock.hide()
 	# Title teardown disables processing and removes the old world before
 	# another refresh. Release scoped materials while that world is live.
 	_release_landscape_art()
@@ -79,6 +84,7 @@ func present_troop(view:Node3D,a:Dictionary,delta:float)->void:
 func refresh(delta:float):
 	super.refresh(delta)
 	_update_product_landscape()
+	_refresh_battle_console_clock()
 func facility_at(ground:Vector3,ray:Vector3)->int:
 	# Check the footprint and the roof projection. Security still comes
 	# from the same seat-owned, finished-site gate used by sim.train.
@@ -139,3 +145,152 @@ func facility_at(ground:Vector3,ray:Vector3)->int:
 			best=score
 	return picked
 
+
+## R050 actual bounded tactical console redesign: same node ownership and
+## semantic signal dispatch. Page controls separate from command categories.
+## No gameplay/collision/vision/AI/slot logic is changed.
+func bounded_battle_console_v2()->bool:
+	return sim!=null and OS.get_cmdline_user_args()==PackedStringArray(["--pocket-bounded-haul-save-v1"]) and SaveScope.enabled() and _lab_scope() and lab_wide and not staff_overview and not title_active and sim.players.size() in [2,4,6]
+func _battle_scope()->bool:
+	return bounded_battle_console_v2() and console_active and console_plan.get("battle_console_v2",false) and is_instance_valid(console_root)
+func mount_console():
+	super.mount_console()
+	if not _battle_scope() or not is_instance_valid(console_context_frame):return
+	# Move only existing page Buttons: no replacement, callback, or hidden
+	# copy. Their actual page/cancel/selection ownership stays in parent.
+	for b:Button in [console_prev,console_next]:
+		if is_instance_valid(b) and b.get_parent()!=console_context_frame:b.reparent(console_context_frame,false)
+	battle_console_skin_key.clear()
+	_mount_battle_console_clock()
+func _mount_battle_console_clock():
+	if not _battle_scope():return
+	if is_instance_valid(battle_console_clock):return
+	battle_console_clock=Panel.new();battle_console_clock.name="TacticalMatchClock"
+	battle_console_clock.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	battle_console_clock.add_theme_stylebox_override("panel",Console.flat(Color("#28332b"),Color("#9a8056"),3.,2))
+	console_root.add_child(battle_console_clock);battle_console_clock.hide()
+	battle_console_clock_title=Label.new();battle_console_clock_title.name="BattleClockTitle";locale.label(battle_console_clock_title)
+	battle_console_clock_title.text="戰時";battle_console_clock_title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	battle_console_clock_title.mouse_filter=Control.MOUSE_FILTER_IGNORE;battle_console_clock.add_child(battle_console_clock_title)
+	battle_console_clock_value=Label.new();battle_console_clock_value.name="BattleClockElapsed";locale.label(battle_console_clock_value)
+	battle_console_clock_value.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	battle_console_clock_value.mouse_filter=Control.MOUSE_FILTER_IGNORE;battle_console_clock.add_child(battle_console_clock_value)
+func _refresh_battle_console_clock():
+	if not is_instance_valid(battle_console_clock):return
+	if not _battle_scope() or match_paused or match_menu_open() or expanded_map_open() or debrief!=null:
+		battle_console_clock.hide();return
+	if not is_instance_valid(battle_console_clock_value):return
+	var seconds:int=maxi(0,floori(sim.ticks*sim.DT))
+	var next:String="%02d:%02d"%[seconds/60,seconds%60]
+	if battle_console_clock_value.text!=next:battle_console_clock_value.text=next
+	# Actual visible gap after legacy fold; don't invent an empty 568 slot.
+	var header:=find_child("TeamHeader",true,false) as Control
+	var toggle:Button=grand_controls.economy_toggle
+	if not console_plan.wide or not is_instance_valid(header) or not is_instance_valid(toggle) or not toggle.is_visible_in_tree():
+		battle_console_clock.hide();return
+	var sc:Vector2=console_plan.scale;var a:Rect2=header.get_global_rect();var b:Rect2=toggle.get_global_rect()
+	var r:=Rect2(Vector2(a.end.x+4./sc.x,a.position.y),Vector2(b.position.x-a.end.x-8./sc.x,minf(a.size.y,b.size.y)))
+	if r.size.x*sc.x<64. or r.size.y*sc.y<44.:
+		battle_console_clock.hide();return
+	if not console_plan.header.encloses(r):battle_console_clock.hide();return
+	r.position-=console_root.get_global_rect().position
+	Console.place(battle_console_clock,r)
+	Console.text_label(battle_console_clock_title,11.,sc,Console.MUTED)
+	Console.text_label(battle_console_clock_value,17.,sc)
+	Console.place(battle_console_clock_title,Rect2(Vector2.ZERO,Vector2(r.size.x,22./sc.y)))
+	Console.place(battle_console_clock_value,Rect2(Vector2(0.,22./sc.y),Vector2(r.size.x,r.size.y-22./sc.y)))
+	battle_console_clock.show()
+func refresh_deck():
+	super.refresh_deck()
+	if _battle_scope():_battle_inspector()
+func _battle_inspector():
+	var p:Dictionary=console_plan;var sc:Vector2=p.scale
+	realm_card_icon.custom_minimum_size=Vector2(52.,46.)/sc if p.wide else Vector2(48.,44.)/sc
+	var portrait:=realm_card_icon.get_parent() as PanelContainer
+	if is_instance_valid(portrait):portrait.add_theme_stylebox_override("panel",Console.flat(Color("#26362d"),Color("#b19464"),2.,2))
+	realm_card_health.custom_minimum_size.y=10./sc.y
+	realm_card_value.custom_minimum_size.y=14./sc.y
+	Console.text_label(realm_card_value,12.,sc)
+	Console.text_label(realm_card_title,14. if p.wide else 13.,sc)
+	Console.text_label(realm_card_hint,12.,sc,Color("#e1d9c7"))
+	realm_card_title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	realm_card_title.max_lines_visible=2
+func apply_console(identity:int):
+	super.apply_console(identity)
+	if not _battle_scope():return
+	var p:Dictionary=console_plan;var sc:Vector2=p.scale
+	var k:Array=[console_layout_key,compact_action_grid.visible,compact_grid_target_row.visible,console_page_label.text,console_prev.visible,console_next.visible]
+	if battle_console_skin_key==k:return
+	battle_console_skin_key=k.duplicate(true)
+	_battle_inspector()
+	# Distinct actual minimap, portrait panel and action rail instead of one
+	# flat rectangular button grid. Actual map object unchanged.
+	map_panel.add_theme_stylebox_override("panel",Console.flat(Color("#1e2824"),Color("#b89b66"),3.,2))
+	r102_feedback.add_theme_stylebox_override("panel",Console.flat(Color("#192822"),Color("#ad9468"),4.,2))
+	console_rail.add_theme_stylebox_override("panel",Console.flat(Color("#17221d"),Color("#b39b70"),0.,2))
+	if compact_action_grid.visible:
+		var info:Rect2=p.info
+		var multiple:bool=console_prev.visible or console_next.visible
+		var h:float=48. if multiple else 25.
+		var strip:=Rect2(Vector2(info.position.x,info.position.y-(h+4.)/sc.y),Vector2(info.size.x,h/sc.y))
+		Console.place(console_context_frame,strip)
+		console_context_frame.add_theme_stylebox_override("panel",Console.flat(Color("#27362d"),Color("#a18b60"),0.,2))
+		if multiple:
+			var left:=Rect2(Vector2(2.,2.)/sc,Vector2(44.,44.)/sc)
+			var right:=Rect2(Vector2(strip.size.x-46./sc.x,2./sc.y),Vector2(44.,44.)/sc)
+			Console.control(console_prev,left.size,sc);Console.place(console_prev,left)
+			Console.control(console_next,right.size,sc);Console.place(console_next,right)
+			var mid_x:=48./sc.x;var mid_w:=strip.size.x-96./sc.x
+			Console.place(compact_grid_heading,Rect2(Vector2(mid_x,0.),Vector2(mid_w,24./sc.y)))
+			Console.place(console_page_label,Rect2(Vector2(mid_x,24./sc.y),Vector2(mid_w,22./sc.y)))
+			compact_grid_heading.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;console_page_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		else:
+			Console.place(compact_grid_heading,Rect2(Vector2(4.,0.)/sc,Vector2(strip.size.x-42./sc.x,25./sc.y)))
+			Console.place(console_page_label,Rect2(Vector2(strip.size.x-38./sc.x,0.),Vector2(34.,25.)/sc))
+			compact_grid_heading.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT;console_page_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+		Console.text_label(compact_grid_heading,12.,sc);Console.text_label(console_page_label,11.,sc,Console.MUTED)
+		# Same real cards and cost nodes. Enlarge actual authored portraits;
+		# dedicated art/caption/price rows rather than a tiny floating image.
+		for button:Button in console_commands:
+			if is_instance_valid(button) and button.get_parent()==compact_action_grid and button.is_visible_in_tree():_battle_action_card(button,sc)
+	elif compact_grid_target_row.visible and is_instance_valid(compact_grid_target_button):
+		_battle_action_card(compact_grid_target_button,sc)
+	_refresh_battle_console_clock()
+func _battle_action_card(button:Button,sc:Vector2):
+	var portrait:=button.get_node_or_null("ArtPortrait") as TextureRect
+	var price:=button.get_node_or_null("CommandPrice") as Control
+	var pictured:=is_instance_valid(portrait) and portrait.visible and portrait.texture!=null
+	var priced:=is_instance_valid(price) and price.visible
+	if pictured:
+		portrait.set_anchors_preset(Control.PRESET_CENTER_TOP)
+		portrait.offset_left=-34./sc.x;portrait.offset_right=34./sc.x
+		portrait.offset_top=2./sc.y;portrait.offset_bottom=40./sc.y
+		portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	for state:String in ["normal","hover","pressed","disabled"]:
+		var fill:=Color("#25352b");var edge:=Color("#9c845a")
+		if state=="hover":fill=Color("#354a38");edge=Console.GOLD
+		elif state=="pressed":fill=Color("#665331");edge=Color("#e4c98c")
+		elif state=="disabled":fill=Color("#1d2722");edge=Color("#57645a")
+		var skin:=Console.flat(fill,edge,2.,2)
+		skin.content_margin_top=(42. if pictured else 3.)/sc.y
+		skin.content_margin_bottom=(22. if priced else 3.)/sc.y
+		button.add_theme_stylebox_override(state,skin)
+func settle_console_fold():
+	super.settle_console_fold()
+	_refresh_battle_console_clock()
+func retire_console():
+	if is_instance_valid(battle_console_clock):
+		battle_console_clock.hide();battle_console_clock.queue_free()
+	battle_console_clock=null;battle_console_clock_title=null;battle_console_clock_value=null
+	battle_console_skin_key.clear()
+	super.retire_console()
+
+func set_match_paused(paused:bool,background:bool=false):
+	super.set_match_paused(paused,background)
+	_refresh_battle_console_clock()
+func open_match_menu():
+	super.open_match_menu()
+	_refresh_battle_console_clock()
+func close_match_menu():
+	super.close_match_menu()
+	_refresh_battle_console_clock()

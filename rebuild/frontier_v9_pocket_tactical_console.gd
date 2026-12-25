@@ -57,6 +57,9 @@ static func layout(v:Node)->Dictionary:
 	# original full legacy layout until a measured landscape range exists.
 	if w<515. or h<275.:return {}
 	var wide:=w>=740.;var gap:=4.
+	# Only the exact new bounded child opts in. All other view plans retain
+	# the original dictionary, geometry and control hierarchy.
+	var mature:bool=v.has_method("bounded_battle_console_v2") and v.bounded_battle_console_v2()
 	var bank_w:=clampf(floorf(w*(.148 if wide else .127)),66.,112.)
 	var nav_w:=maxf(44.,floorf(w*(.066 if wide else .080)))
 	var status_w:=w-3.*bank_w-4.*nav_w-7.*gap
@@ -64,13 +67,18 @@ static func layout(v:Node)->Dictionary:
 	var top_h:=62. if wide else 50.
 	var map_w:=136. if wide else 100.;var map_h:=106. if wide else 84.
 	var info_w:=204. if wide else 130.
+	if mature:
+		map_w=144. if wide else 108.;map_h=112. if wide else 88.
+		info_w=230. if wide else 164.
 	var deck_w:=w-map_w-info_w-12.
-	if deck_w<292.:return {}
+	if deck_w<(256. if mature else 292.):return {}
 	var cards:=4 if wide else 3
 	var header:=Rect2(safe.position,Vector2(w,top_h)/scale)
 	var footer_y:=safe.end.y
 	var map_rect:=Rect2(Vector2(safe.position.x,footer_y-map_h/scale.y),Vector2(map_w,map_h)/scale)
-	var info_rect:=Rect2(Vector2(map_rect.end.x+6./scale.x,footer_y-(88. if wide else 72.)/scale.y),Vector2(info_w,88. if wide else 72.)/scale)
+	var info_h:=98. if wide else 84. if mature else 72.
+	if not mature:info_h=88. if wide else 72.
+	var info_rect:=Rect2(Vector2(map_rect.end.x+6./scale.x,footer_y-info_h/scale.y),Vector2(info_w,info_h)/scale)
 	var deck_h:=149.
 	var deck:=Rect2(Vector2(info_rect.end.x+6./scale.x,footer_y-deck_h/scale.y),Vector2(deck_w,deck_h)/scale)
 	var central:=Rect2(Vector2(safe.position.x+(map_w+8.)/scale.x,header.end.y+2./scale.y),Vector2(w-map_w-16.,(deck.position.y-header.end.y)*scale.y-4.)/scale)
@@ -78,7 +86,9 @@ static func layout(v:Node)->Dictionary:
 	var slots:Array[Rect2]=[];var x:=0.
 	for pw:float in [bank_w,bank_w,bank_w,status_w,nav_w,nav_w,nav_w,nav_w]:
 		slots.append(Rect2(safe.position+Vector2(x,0.)/scale,Vector2(pw,top_h)/scale));x+=pw+gap
-	return {"safe":safe,"scale":scale,"header":header,"slots":slots,"map":map_rect,"info":info_rect,"deck":deck,"central":central,"cards":cards,"wide":wide}
+	var result:Dictionary={"safe":safe,"scale":scale,"header":header,"slots":slots,"map":map_rect,"info":info_rect,"deck":deck,"central":central,"cards":cards,"wide":wide}
+	if mature:result["battle_console_v2"]=true
+	return result
 
 static func action_card(b:Button,dimensions:Vector2,scale:Vector2):
 	# Explicit physical rows: actual donor portrait, caption, actual price.
