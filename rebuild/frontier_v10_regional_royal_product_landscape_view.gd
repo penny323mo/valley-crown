@@ -5,6 +5,8 @@ extends "res://frontier_v10_regional_royal_product_district_view.gd"
 const Housing=preload("res://frontier_v9_r040_paid_house.gd")
 const Finish=preload("res://frontier_v9_r041_district_finish.gd")
 const Workshop=preload("res://frontier_v9_r042b_workshop_query.gd")
+const RoyalForge=preload("res://frontier_royal_paid_forge_art.gd")
+var royal_forge_rows:Dictionary={}
 const DistrictForest=preload("res://frontier_v9_r043_woodland_shell.gd")
 const DistrictLandscape=preload("res://frontier_v9_r043e_district_contact.gd")
 const Folio=preload("res://frontier_v10_regional_command_folio.gd")
@@ -34,6 +36,7 @@ func _r040_scope()->bool:
 	# art if texture/resource/scene initialization fails.
 	return product_landscape!=null and _bounded_landscape_route()
 func _release_landscape_art()->void:
+	RoyalForge.release(self)
 	if product_landscape==null:return
 	# Return every alternate render/query to exact existing original.
 	for id in facilities:
@@ -107,7 +110,9 @@ func _update_product_landscape()->void:
 	if not _r040_scope():return
 	Housing.present(self)
 	Finish.present(self)
+	RoyalForge.present(self)
 	Workshop.markers(self)
+	RoyalForge.markers(self)
 	DistrictForest.present(self)
 	if not product_landscape.refresh(self):
 		_release_landscape_art()
@@ -124,8 +129,10 @@ func refresh(delta:float):
 	_refresh_battle_console_clock()
 func refresh_sight():
 	super.refresh_sight()
+	RoyalForge.release_invalid(self)
 	_refresh_crown()
 func facility_at(ground:Vector3,ray:Vector3)->int:
+	RoyalForge.release_invalid(self)
 	# Check the footprint and the roof projection. Security still comes
 	# from the same seat-owned, finished-site gate used by sim.train.
 	if not _r040_scope():return super.facility_at(ground,ray)
@@ -138,6 +145,11 @@ func facility_at(ground:Vector3,ray:Vector3)->int:
 		# New exact body authority only while this own workshop really has
 		# the new fully-current visible art. Partial/current fallback keeps
 		# the previous picker for the actual unchanged old body.
+		if site.kind=="siege_workshop" and RoyalForge.active(self,i)!=null:
+			if RoyalForge.hit(self,i,ground,ray):
+				var candidate_score:=Vector2(ground.x-at.x,ground.z-at.z).length_squared()
+				if candidate_score<best:picked=i;best=candidate_score
+			continue
 		if site.kind=="siege_workshop" and sim.players[site.owner].team==0 and Workshop.eligible(self,i)!=null:
 			if Workshop.hit(self,i,ground,ray):
 				var actual_score:=Vector2(ground.x-at.x,ground.z-at.z).length_squared()
