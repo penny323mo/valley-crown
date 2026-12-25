@@ -1,0 +1,94 @@
+{
+  "donor_actual_artifact": {
+    "activation_commit": "74dfc37add2669d48ba0b7795188577842c94351",
+    "actual_independent_artifact_pass": true,
+    "artifact_id": 17849060457,
+    "cache_application_sha256": "aea20b8df4e8691398135837257720b6ffe3bece034484fc753ef1037a085406",
+    "independent_audit_sha256": "f1a493efa3e929fad7b73019b0ff812ae29eca15622ecba1596313a60bb21916",
+    "inner": {
+      "bytes": 65538553,
+      "sha256": "05681acfb3aa18b1ad734173375ed052c2bf197add42d1481e83888452588639"
+    },
+    "job_id": 160092660406,
+    "name": "high-marches-css-safe-exact-reference-NOT-PUBLIC",
+    "outer": {
+      "bytes": 66167642,
+      "sha256": "15ffedb51e265d12a730b14b74bf148bfed038c6886e1fde2b6a1c3684f29fbd"
+    },
+    "pack": {
+      "bytes": 56624988,
+      "sha256": "01baf8d007c62776e3075c9c94749aa69e2df2c7763dc055136e37360e333c19"
+    },
+    "pack_audit_sha256": "c2ef73a92a5b4c57397cf8f6db20f17dcc0630195ebeea5e1c18dc4e65ffea75",
+    "reference_audit_sha256": "9554bceb778c6e86b27843b32e2af6107d4c1bb1dcd2f64d346a88f187dda5fb",
+    "run_id": 51784892270
+  },
+  "exact_other_old_entries_expected": 1547,
+  "expected_additions": [
+    "frontier_r101c_broken_cartway.gdshader",
+    "frontier_royal_standard4_settled_cartway.gd.remap",
+    "frontier_royal_standard4_settled_cartway.gdc"
+  ],
+  "expected_changed_old": [
+    ".godot/uid_cache.bin",
+    "frontier_v10_regional_royal_product_landscape_view.gdc"
+  ],
+  "expected_pck_count": 1552,
+  "expected_scene_count": 44,
+  "expected_shell_count": 14,
+  "expected_site_files": 60,
+  "expected_uid_count": 744,
+  "native_scope": {
+    "actual_cold_control_proof_sha256": "07ea1d39c2b61caf03500f6e747a82af85500cfeca183508d1c939565c34e06a",
+    "actual_component_844_proof_sha256": "0a91d535f2f81cc57620540bd27914bfa13b67e1d632fceb52986b8a7c3ed1cc",
+    "actual_merge_ready_proof_sha256": "429e5937a2e9ce47531db67992fe386f38a1097255fadede6bf07909476f36f0",
+    "actual_native_568_proof_sha256": "a8efec70345ac515804f8f2e63314a7d29ef299f4e0611ac7e4d752c7c2d2e30",
+    "actual_negative_scope_proof_sha256": "ff643b13db291e946d7d3cd52bcec95e69ec48f77a9994038b3739d2eab1dba0",
+    "actual_paid_cold_proof_sha256": "b0b3c2574050e9db7f9af215cefa06db20a62bda7ef9b3e33e8d50c1394de63d",
+    "actual_uid_proof_sha256": "59d86ea0c21331496dbc04d44c7e659064762cf1650113045898adb8a6ed1e51",
+    "physical_iphone_claim": false,
+    "publish": false,
+    "scope": "Actual pinned4.6.3 integrated Royal Standard4 568 79/79, private component844 45/45, actual CPU28/28, negative modes and exact baseline controls, paid/Save30/30, strict cold20/20, inherited cold contact candidate/control22/22. 23 prior QA slots exact, no Web/device claim.",
+    "source_changes": 5,
+    "source_count": 1556
+  },
+  "new_uid_source": {
+    "uid://0ivxbecmgygp": "frontier_r101c_broken_cartway.gdshader.uid",
+    "uid://bnrsjeddug44h": "frontier_royal_standard4_settled_cartway.gd.uid"
+  },
+  "old_uid_exact_plus2": true,
+  "old_uid_raw_records_exact": true,
+  "prospective_donor_source_commit": "3f888209364f09da0fb6e869f2c07183ff0585cb",
+  "prospective_donor_source_tree": "a7bcca5b3dfa814c482265bbaf9e25cc53e094bf",
+  "publish": false,
+  "release_ready": false,
+  "schema": "vc-royal-standard4-cartway-pack-contract-v1",
+  "source_commit": "2c555e0c8f03199b2b55006fca6e6996b3d91cc7",
+  "source_count": 1556,
+  "source_manifest_sha256": "89ceb00df2a9ee85322ee331f552d1f2622203c73504996742a53435e1c8eb37",
+  "source_tree": "ea6df4b967fd9d8bcead2410ddd9d9ec09e34639",
+  "unchanged_notice_files": [
+    "art/REALM-THIRD-PARTY-NOTICES.txt",
+    "art/GODOT-COPYRIGHT.txt",
+    "art/LANDSCAPE-CREDITS.md",
+    "art/GODOT-LEGACY-NOTICES.txt",
+    "art/ASSET-CREDITS.md",
+    "art/GODOT-LICENSE.txt",
+    "art/frontier_donor/ASSET-CREDITS.txt",
+    "art/strongholds/stone-keep-ensemble-credits.txt",
+    "art/strongholds/forecourt/SOURCE-CREDITS.md",
+    "art/frontier_units/licenses/quaternius-ual2.txt",
+    "art/frontier_units/licenses/quaternius-outfits.txt",
+    "art/frontier_units/licenses/kaykit-animations.txt",
+    "art/frontier_units/licenses/quaternius-base.txt",
+    "art/frontier_units/licenses/quaternius-ual.txt",
+    "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+    "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+    "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+    "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+    "ui/WOODLOT-PORTRAIT-CREDITS.md",
+    "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+    "ui/fonts/NOTO-LICENSE.txt",
+    "ui/fonts/ROYAL-FONT-CREDITS.md"
+  ]
+}
