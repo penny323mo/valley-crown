@@ -2,6 +2,17 @@ extends "res://frontier_v9_pocket_console_restore_base.gd"
 ## Explicit separate fresh no-slot pocket scenario; not old V9/Openlands.
 const FlagModel=preload("res://frontier_v10_regional_royal_council_match.gd")
 const FlagAI=preload("res://frontier_v10_regional_royal_council_ai.gd")
+const AdaptiveAI=preload("res://frontier_v10_regional_royal_adaptive_ai.gd")
+const AdaptiveScope=preload("res://frontier_v10_regional_royal_adaptive_product_save_scope.gd")
+const AdaptiveView=preload("res://frontier_v10_regional_royal_adaptive_product_view_checkpoint.gd")
+const AdaptiveLoadWitness=preload("res://frontier_v10_regional_royal_adaptive_product_load_witness.gd")
+var royal_adaptive_selected:=false # only explicit ordinary Royal title toggle; no auto migration
+func royal_controller(g,b)->bool:
+	return AdaptiveScope.controller(g,b) if royal_adaptive_selected else SaveScope.controller(g,b)
+func royal_live_view()->bool:
+	return AdaptiveScope.live_view(self) if royal_adaptive_selected else SaveScope.live_view(self)
+func royal_load_view():return AdaptiveView.new() if royal_adaptive_selected else SaveView.new()
+func royal_load_witness():return AdaptiveLoadWitness.new() if royal_adaptive_selected else RegionalLoadWitness.new()
 # Private local font clones: never mutate old shared resources or V3 locale.
 func _ready():
 	if not _royal_locale_ready():
@@ -64,9 +75,9 @@ func start_lab(count:int,wide:bool)->bool:
 	var ok:=rebuild_map_view("grand_estates_realm","stronghold")
 	if not ok:
 		lab_ready=false;_show_lab_menu();return false
-	bots=FlagAI.new(sim,seat,1)
+	bots=AdaptiveAI.new(sim,seat,1) if royal_adaptive_selected else FlagAI.new(sim,seat,1)
 	enable_bots=true
-	if not _lab_scope() or not SaveScope.controller(sim,bots) or not bots._selected(1) or is_instance_valid(pause_ui.save_button):
+	if not _lab_scope() or not royal_controller(sim,bots) or not bots._selected(1) or is_instance_valid(pause_ui.save_button):
 		lab_error="new runtime scope rejected";_show_lab_menu();return false
 	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="外圍據點｜不儲存"
 	set_process(true)
@@ -105,20 +116,20 @@ const SaveView=preload("res://frontier_v10_regional_royal_product_view_checkpoin
 const RegionalLoadWitness=preload("res://frontier_v10_regional_royal_product_load_witness.gd")
 func restore_lab_text(text:String)->bool:
 	if not SaveScope.enabled() or not title_active or transition_pending or staff_overview or _pocket_restoring:return false
-	var r:Dictionary=SaveView.new().decode(text)
+	var r:Dictionary=royal_load_view().decode(text)
 	return _mount_regional_verified(r)
 func restore_lab_witness(w,count:int,sha:String)->bool:
-	if not SaveScope.enabled() or not title_active or transition_pending or staff_overview or _pocket_restoring or not w is RegionalLoadWitness or w.get_script()!=RegionalLoadWitness:return false
+	if not SaveScope.enabled() or not title_active or transition_pending or staff_overview or _pocket_restoring or w==null or w.get_script()!=(AdaptiveLoadWitness if royal_adaptive_selected else RegionalLoadWitness):return false
 	return _mount_regional_verified(w.take(count,sha,self))
 func _mount_regional_verified(r:Dictionary)->bool:
-	if not r.get("ok",false) or not SaveScope.controller(r.model,r.bot) or not Precinct.ready() or not GrandControls.assets_ready() or not StorehouseArt.prepare():return false
+	if not r.get("ok",false) or not royal_controller(r.model,r.bot) or not Precinct.ready() or not GrandControls.assets_ready() or not StorehouseArt.prepare():return false
 	set_process(false)
 	sim=r.model;realm_difficulty="normal";lab_count=sim.players.size();lab_wide=true;lab_ready=true;lab_error=""
 	enable_bots=true
 	_pocket_restoring=true
 	var ok:=rebuild_map_view("grand_estates_realm","stronghold",r)
 	_pocket_restoring=false
-	if not ok or not _lab_scope() or not match_paused or not SaveScope.controller(sim,bots) or not sight_now==r.current or not sight_then==r.explored:
+	if not ok or not _lab_scope() or not match_paused or not royal_controller(sim,bots) or not sight_now==r.current or not sight_then==r.explored:
 		lab_ready=false;_show_lab_menu();return false
 	return true
 

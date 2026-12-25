@@ -24,7 +24,7 @@ func _show_lab_menu():
 	var gold:=Color("#c7aa72");var ivory:=Color("#f4e6c8");var muted:=Color("#c1cdc0")
 	title_label(p,"PocketTitle","霧谷王旗",46,Vector2(14,6),Vector2(540,60),ivory,false,true)
 	title_label(p,"PocketSubtitle","大地戰場｜皇家議會",28,Vector2(16,63),Vector2(540,38),gold)
-	title_label(p,"PocketMode","2/4/6 人｜皇家議會獨立存檔",23,Vector2(16,100),Vector2(540,32),muted)
+	title_label(p,"PocketMode",("2/4/6 人｜開局調度獨立存檔" if royal_adaptive_selected else "2/4/6 人｜皇家議會獨立存檔"),23,Vector2(16,100),Vector2(540,32),muted)
 
 	var backing:=Panel.new();backing.name="PocketMenuHost";p.add_child(backing);p.move_child(backing,0)
 	backing.position=Vector2(0,0);backing.size=Vector2(568,500)
@@ -45,14 +45,17 @@ func _show_lab_menu():
 		mark.position=Vector2(100,5);mark.size=Vector2(128,84);mark.setup(n)
 		var b:=title_button(row,"NewPockets"+str(n),"新遊戲",Vector2(236,9),Vector2(144,76),true)
 		b.disabled=not enabled;b.pressed.connect(request_hero_new.bind(n))
-		var raw:Dictionary=PocketSlot.new(n).read_slot()
+		var raw:Dictionary=royal_slot(n).read_slot()
 		var can_load:bool=enabled and raw.get("ok",false) and not raw.get("text","").is_empty()
 		var label_:String="繼續" if can_load else ("未能讀取" if enabled and not raw.get("ok",false) else "未有存檔")
 		var c:=title_button(row,"ContinuePockets"+str(n),label_,Vector2(388,9),Vector2(150,76),false)
 		c.disabled=not can_load;c.pressed.connect(request_pocket_continue.bind(n))
-	lab_status=title_label(p,"PocketSlotStatus","皇家議會｜手動儲存｜不自動覆蓋" if enabled else "此獨立存檔未啟用",23,Vector2(10,462),Vector2(548,34),muted,true)
+	lab_status=title_label(p,"PocketSlotStatus",("開局調度｜手動儲存｜不自動覆蓋" if royal_adaptive_selected else "皇家議會｜手動儲存｜不自動覆蓋") if enabled else "此獨立存檔未啟用",23,Vector2(10,462),Vector2(548,34),muted,true)
 	if SaveScope.ordinary_active_for(self):
 		hero_caption.hide()
+		var selector:=title_button(p,"RoyalOpponentSelector",("對手：開局調度" if royal_adaptive_selected else "對手：標準"),Vector2(620,244),Vector2(260,76),royal_adaptive_selected)
+		selector.disabled=not Array("對手：開局調度標準".split("")).all(func(ch):return ch.is_empty() or locale.body.has_char(ch.unicode_at(0)))
+		selector.pressed.connect(toggle_royal_opponent)
 		var back:=title_button(p,"RegionalBackToMaps","返回地圖選擇",Vector2(620,420),Vector2(260,76),false)
 		back.pressed.connect(request_regional_back)
 		var legacy:=title_button(p,"RegionalLegacyContinue","舊版續玩",Vector2(620,332),Vector2(260,76),false)
@@ -154,7 +157,7 @@ func request_hero_new(count:int):
 
 func confirm_pocket_action(action:String):
 	if action!="title":super.confirm_pocket_action(action);return
-	if not hero_route_pending.is_empty() or pocket_busy or not SaveScope.live_view(self):return
+	if not hero_route_pending.is_empty() or pocket_busy or not royal_live_view():return
 	hero_route_pending="title";pocket_busy=true
 	arm_hero_route.call_deferred()
 
@@ -168,7 +171,7 @@ func finish_hero_route():
 	var route:=hero_route_pending;var count:=hero_requested_count
 	hero_route_pending="";hero_requested_count=0;pocket_busy=false
 	if route=="new" and title_active and SaveScope.enabled():start_lab(count,true)
-	elif route=="title" and SaveScope.live_view(self):_show_lab_menu()
+	elif route=="title" and royal_live_view():_show_lab_menu()
 
 func _exit_tree():
 	cancel_hero_fit()
@@ -187,3 +190,22 @@ func request_regional_legacy():
 	if not SaveScope.ordinary_active_for(self) or not title_active or transition_pending or pocket_busy or not hero_route_pending.is_empty() or orientation_suspended:return
 	var owner:=get_parent()
 	if is_instance_valid(owner) and owner.has_method("request_regional_legacy"):owner.request_regional_legacy(self)
+
+# Same panel, no additional menu or automatic storage operation. Existing
+# standard default, legacy and map return remain explicit independent routes.
+func toggle_royal_opponent():
+	if not SaveScope.ordinary_active_for(self) or not title_active or transition_pending or pocket_busy or orientation_suspended or not hero_route_pending.is_empty():return
+	var selector:=find_child("RoyalOpponentSelector",true,false) as Button
+	if not is_instance_valid(selector) or selector.disabled:return
+	royal_adaptive_selected=not royal_adaptive_selected
+	selector.text="對手：開局調度" if royal_adaptive_selected else "對手：標準"
+	var mode:=find_child("PocketMode",true,false) as Label
+	if is_instance_valid(mode):mode.text="2/4/6 人｜開局調度獨立存檔" if royal_adaptive_selected else "2/4/6 人｜皇家議會獨立存檔"
+	if is_instance_valid(lab_status):lab_status.text="開局調度｜手動儲存｜不自動覆蓋" if royal_adaptive_selected else "皇家議會｜手動儲存｜不自動覆蓋"
+	for n:int in [2,4,6]:
+		var button:=find_child("ContinuePockets"+str(n),true,false) as Button
+		if not is_instance_valid(button):continue
+		var raw:Dictionary=royal_slot(n).read_slot()
+		var can_load:bool=raw.get("ok",false) and not raw.get("text","").is_empty()
+		button.text="繼續" if can_load else ("未有存檔" if raw.get("ok",false) else "未能讀取")
+		button.disabled=not can_load

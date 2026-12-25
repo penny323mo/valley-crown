@@ -74,6 +74,18 @@ const FastSlot=preload("res://frontier_v10_regional_royal_product_slot_witness.g
 const FastView=preload("res://frontier_v10_regional_royal_product_view_witness.gd")
 const RegionalSaveWitness=preload("res://frontier_v10_regional_royal_product_save_witness.gd")
 const RegionalFastModel=preload("res://frontier_v10_regional_royal_product_match_witness.gd")
+const AdaptiveSlot=preload("res://frontier_v10_regional_royal_adaptive_product_slot.gd")
+const AdaptiveFastSlot=preload("res://frontier_v10_regional_royal_adaptive_product_slot_witness.gd")
+const AdaptiveFastView=preload("res://frontier_v10_regional_royal_adaptive_product_view_witness.gd")
+const AdaptiveSaveWitness=preload("res://frontier_v10_regional_royal_adaptive_product_save_witness.gd")
+const AdaptiveFastModel=preload("res://frontier_v10_regional_royal_adaptive_product_match_witness.gd")
+func royal_slot(count:int):return AdaptiveSlot.new(count) if royal_adaptive_selected else PocketSlot.new(count)
+func royal_fast_slot(count:int):return AdaptiveFastSlot.new(count) if royal_adaptive_selected else FastSlot.new(count)
+func royal_fast_view():return AdaptiveFastView.new() if royal_adaptive_selected else FastView.new()
+func royal_save_witness():return AdaptiveSaveWitness.new() if royal_adaptive_selected else RegionalSaveWitness.new()
+func royal_forget_witness(tx):
+	if royal_adaptive_selected:AdaptiveFastModel.forget(tx)
+	else:RegionalFastModel.forget(tx)
 var pocket_busy:=false
 var pocket_slot_before:=""
 var pocket_last_save:Dictionary={}
@@ -136,7 +148,7 @@ func _show_lab_menu():
 		title_label(b,"MatchCount","%d 人大型戰場"%n,23,Vector2(10,60),Vector2(268,31),muted,true)
 		var mark:=TitleEmblem.new();mark.name="ActualTeamSchematic";b.add_child(mark);mark.position=Vector2(56,90);mark.size=Vector2(176,79);mark.setup(n)
 		title_label(b,"MatchStart","開始新局",27,Vector2(10,173),Vector2(268,37),gold,true)
-		var raw:Dictionary=PocketSlot.new(n).read_slot()
+		var raw:Dictionary=royal_slot(n).read_slot()
 		var can_load:bool=enabled and raw.get("ok",false) and not raw.get("text","").is_empty()
 		var label_:String=("繼續 %d 人"%n) if can_load else ("未能讀取" if enabled and not raw.get("ok",false) else "未有存檔")
 		var c:=title_button(p,"ContinuePockets"+str(n),label_,Vector2(x,372),Vector2(288,80),false)
@@ -151,7 +163,7 @@ func mount_player_pause()->bool:
 	var anchors:Array=[old.open_button.anchor_left,old.open_button.anchor_top,old.open_button.anchor_right,old.open_button.anchor_bottom]
 	var offsets:Array=[old.open_button.offset_left,old.open_button.offset_top,old.open_button.offset_right,old.open_button.offset_bottom]
 	parent.remove_child(old);old.queue_free()
-	var slot:Dictionary=PocketSlot.new(lab_count).read_slot()
+	var slot:Dictionary=royal_slot(lab_count).read_slot()
 	pause_ui=PlayerPause.new()
 	pause_ui.mount_pocket(parent,locale,map_panel.back(false),not slot.get("text","").is_empty(),realm_high_quality)
 	pause_ui.open_button.anchor_left=anchors[0];pause_ui.open_button.anchor_top=anchors[1];pause_ui.open_button.anchor_right=anchors[2];pause_ui.open_button.anchor_bottom=anchors[3]
@@ -167,11 +179,11 @@ func mount_player_pause()->bool:
 func set_match_paused(paused:bool,background:bool=false):
 	if pocket_busy:return
 	super.set_match_paused(paused,background)
-	if _lab_scope() and pause_ui is PlayerPause and match_paused:pause_ui.mode_label.text="大地戰場｜手動儲存"
+	if _lab_scope() and pause_ui is PlayerPause and match_paused:pause_ui.mode_label.text=("開局調度｜獨立存檔" if royal_adaptive_selected else "大地戰場｜手動儲存")
 
 func request_realm_save_slot():
-	if pocket_busy or not SaveScope.live_view(self) or not pause_ui is PlayerPause:return
-	var raw:Dictionary=PocketSlot.new(lab_count).read_slot()
+	if pocket_busy or not royal_live_view() or not pause_ui is PlayerPause:return
+	var raw:Dictionary=royal_slot(lab_count).read_slot()
 	if not raw.get("ok",false):
 		pause_ui.mode_label.text="原有存檔未能確認，不會覆蓋"
 		return
@@ -180,11 +192,11 @@ func request_realm_save_slot():
 	pause_ui.ask("save",("覆蓋現有 "+str(lab_count)+" 人存檔?") if not old_text.is_empty() else ("儲存目前 "+str(lab_count)+" 人對局?"))
 
 func request_pocket_title():
-	if pocket_busy or not SaveScope.live_view(self) or not pause_ui is PlayerPause:return
+	if pocket_busy or not royal_live_view() or not pause_ui is PlayerPause:return
 	pause_ui.ask("title","返回主選單?未儲存的進度不會保留。")
 
 func confirm_pocket_action(action:String):
-	if pocket_busy or not SaveScope.live_view(self):return
+	if pocket_busy or not royal_live_view():return
 	if action=="title":_show_lab_menu();return
 	if action!="save":return
 	pocket_busy=true;pocket_last_save={}
@@ -194,21 +206,21 @@ func confirm_pocket_action(action:String):
 
 func finish_realm_save_slot():
 	await get_tree().process_frame
-	if not pocket_busy or not SaveScope.live_view(self) or not pause_ui is PlayerPause:return
-	var slot:=PocketSlot.new(lab_count)
+	if not pocket_busy or not royal_live_view() or not pause_ui is PlayerPause:return
+	var slot=royal_slot(lab_count)
 	var raw:Dictionary=slot.read_slot()
 	var old_text:String=raw.get("text","")
 	var actual_hash:=old_text.sha256_text() if not old_text.is_empty() else ""
 	var result:Dictionary={"ok":false,"error":"slot changed or invalid"}
 	if raw.get("ok",false) and actual_hash==pocket_slot_before:
-		var tx:=RegionalSaveWitness.new()
+		var tx=royal_save_witness()
 		if tx.bind(self):
-			var captured:Dictionary=FastView.new()._capture(self,tx)
+			var captured:Dictionary=royal_fast_view()._capture(self,tx)
 			if captured.get("ok",false):
-				result=FastSlot.new(lab_count)._write_slot(captured.text,tx)
+				result=royal_fast_slot(lab_count)._write_slot(captured.text,tx)
 				if result.get("ok",false):result["sha"]=captured.text.sha256_text()
 			else:result=captured
-		RegionalFastModel.forget(tx);tx.close()
+		royal_forget_witness(tx);tx.close()
 	pocket_last_save=result
 	pocket_busy=false
 	pause_ui.show_save_result(result.get("ok",false),not old_text.is_empty())
@@ -227,11 +239,11 @@ func request_pocket_continue(count:int):
 func finish_pocket_continue(count:int):
 	await get_tree().process_frame
 	if not pocket_busy or not title_active:return
-	var slot:=PocketSlot.new(count)
+	var slot=royal_slot(count)
 	var raw:Dictionary=slot.read_slot()
 	# Full slot identity and count, canonical strict verification before any
 	# view state mutation. Invalid data leaves existing title and slot.
-	var witness:=RegionalLoadWitness.new()
+	var witness=royal_load_witness()
 	if not raw.get("ok",false) or not witness.verify(raw.get("text",""),count,self):
 		pocket_last_load={"ok":false,"error":"invalid or cross-layout slot"};pocket_busy=false;_show_lab_menu();lab_status.text="不能讀取存檔，原資料保留";return
 	# Parent restored scene function requires paused state; it reconstructs
@@ -249,7 +261,7 @@ func restore_lab_witness(w,count:int,sha:String)->bool:
 	if not super.restore_lab_witness(w,count,sha):return false
 	return _finish_regional_restore()
 func _finish_regional_restore()->bool:
-	if not mount_player_pause() or not match_paused or not SaveScope.live_view(self):
+	if not mount_player_pause() or not match_paused or not royal_live_view():
 		set_process(false)
 		return false
 	pause_ui.show_load_result()
