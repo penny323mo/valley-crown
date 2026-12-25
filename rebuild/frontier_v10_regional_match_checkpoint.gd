@@ -1,6 +1,7 @@
 extends "res://frontier_compact_satellite_match_checkpoint.gd"
 ## Independent optional exact pocket-sight schema. Historical codecs untouched.
 const Pocket=preload("res://frontier_v10_regional_match.gd")
+const InitialTemplate=preload("res://frontier_v10_regional_initial_template.gd")
 const OpenMap=preload("res://frontier_v10_openlands_regional_geometry_v2.gd")
 const POCKET_FORMAT="valley-crown-match-openlands-regional-v2"
 const POCKET_MODEL="960a45df9371e34c480ca610c38602da313da975c7f7c8b23b15a0c58b949b4c"
@@ -50,8 +51,8 @@ func restore_model(text:String)->Dictionary:
 	if not error.is_empty() or not d is Dictionary:return _fail("satellite_payload_schema")
 	if not _keys(d,["players","people","stock","outposts","sites","blockers","reclaimed","groups","next_id","ticks","time","hold","winner","reason","handoff","deployment_dirty","count","economy","layout","resource","landscape","settlement","valley_layout","development","satellite_layout","satellite_records","satellite_masks","typed_paths","map_radius","roster_plan","flag_local_sight"]):return _fail("satellite_model_fields")
 	if not _int_range(d.count,2,6) or d.count not in [2,4,6] or d.economy!="grand_estates_realm" or d.layout!="stronghold" or d.resource!="belt" or d.landscape!="plain" or d.settlement!=Match.VALLEY_COMPACT_HALL_COMBAT or d.development!=Pocket.OPEN_MODEL_PROFILE or d.valley_layout!=OpenMap.OPENLANDS_IDS.get(d.count,"") or d.satellite_layout!=Pocket.OPEN_MODEL_IDS.get(d.count,"")+"-fields":return _fail("satellite_setup_schema")
-	var candidate:=Pocket.new()
-	if not candidate.setup(d.count,d.economy,d.layout,d.resource,d.landscape,d.settlement,0,Pocket.OPEN_MODEL_PROFILE,Pocket.OPEN_MODEL_IDS[d.count]) or not _typed_scope(candidate):return _fail("satellite_unsupported_setup")
+	var candidate=InitialTemplate.fresh(d.count)
+	if candidate==null or not _typed_scope(candidate):return _fail("satellite_unsupported_setup")
 	if d.map_radius!=candidate.map.radius or d.roster_plan!=candidate.roster_plan or d.flag_local_sight!=Pocket.FLAG_LOCAL_SIGHT:return _fail("pocket_exact_layout_or_local_sight")
 	# Exact inherited validation calls the V5-specific site/actor additions.
 	if not _validate(candidate,d):return _fail(error)
