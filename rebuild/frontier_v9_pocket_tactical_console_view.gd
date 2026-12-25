@@ -23,7 +23,16 @@ var console_active:=false
 var console_styled:=false
 var console_base:Dictionary={}
 var console_paged:=false
+# Scoped presentation-only outcome from the real existing ground dispatcher.
+# No order queue, paid changes, resource transfer or save schema.
+var move_feedback:Dictionary={}
+var move_feedback_probe:=false
+var move_feedback_attempt:Dictionary={}
+func movement_feedback_enabled()->bool:
+	return SaveScope.enabled() and _lab_scope() and not staff_overview and not title_active and not match_paused and debrief==null
+
 func make_ui():
+	move_feedback.clear();move_feedback_attempt.clear();move_feedback_probe=false
 	console_active=false;console_queued=false;console_styled=false;console_paged=false
 	console_commands.clear();console_signature.clear();console_context.clear();console_base.clear();console_restore_visuals.clear();console_layout_key.clear()
 	super.make_ui()
@@ -345,3 +354,80 @@ func mount_player_pause()->bool:
 	if not super.mount_player_pause():return false
 	queue_console()
 	return true
+
+
+# Only a real world point which reaches the inherited group_move path can set
+# these outcomes. Friendly actor, stock, facility, enemy and build-placement
+# arbitration remain entirely in the parent. A point on any other target
+# clears the previous local move feedback.
+func point(screen:Vector2):
+	move_feedback.clear();move_feedback_attempt.clear()
+	move_feedback_probe=movement_feedback_enabled()
+	super.point(screen)
+	move_feedback_probe=false
+	if not move_feedback_attempt.is_empty():
+		move_feedback=move_feedback_attempt.duplicate(true)
+		status=move_feedback.short
+	move_feedback_attempt.clear()
+
+func select_rectangle(rect:Rect2):
+	move_feedback.clear();move_feedback_attempt.clear()
+	super.select_rectangle(rect)
+
+func compact_grid_after_selection():
+	move_feedback.clear()
+	super.compact_grid_after_selection()
+
+func compact_grid_after_order():
+	move_feedback.clear()
+	super.compact_grid_after_order()
+
+func group_move(cell:Vector2i)->bool:
+	if not move_feedback_probe:return super.group_move(cell)
+	var ids:Array=picked_units().duplicate()
+	var cargo_count:=0
+	var build_count:=0
+	var owned_count:=0
+	for id:int in ids:
+		var a:Dictionary=sim._actor(seat,id)
+		if a.is_empty() or not units.has(id) or not is_instance_valid(units[id]) or not units[id].visible:continue
+		owned_count+=1
+		if a.mode=="build":build_count+=1
+		elif a.cargo>0:cargo_count+=1
+	var accepted:bool=super.group_move(cell)
+	if owned_count==0:return accepted
+	# Inherited ordinary scalar/group and formation order paths exclude
+	# cargo/build actors. Never infer accepted exact count from bool.
+	var short:=""
+	var detail:=""
+	if cargo_count+build_count>0:
+		if accepted:
+			short="部分已下令"
+			if cargo_count>0 and build_count>0:short+="\n載%d 施工%d"%[cargo_count,build_count]
+			elif cargo_count>0:short+="\n載貨%d未移"%cargo_count
+			else:short+="\n施工%d未移"%build_count
+		else:
+			if cargo_count>0 and build_count>0:short="未能移動\n載%d 施工%d"%[cargo_count,build_count]
+			elif cargo_count>0:short="載貨未移動\n交貨後再點" if cargo_count==owned_count else "未能移動\n載貨%d人"%cargo_count
+			else:short="施工未移動\n原工程保留" if build_count==owned_count else "未能移動\n施工%d人"%build_count
+		detail="本次移動部分接受。" if accepted else "本次移動未接受。"
+		if cargo_count>0:detail+="%d名載貨村民需先交貨，再點地面。"%cargo_count
+		if build_count>0:detail+="%d名施工村民未移動；原工程不變。"%build_count
+		if owned_count>cargo_count+build_count and not accepted:detail+="其他單位請選可通行空地。"
+	elif not accepted:
+		short="未能移動\n請選空地"
+		detail="本次移動未接受。請選可通行空地。"
+	if not short.is_empty():
+		move_feedback_attempt={"short":short,"detail":detail,"ids":ids,"accepted":accepted,"cargo":cargo_count,"building":build_count}
+	return accepted
+
+func refresh_realm_card(summary:String):
+	super.refresh_realm_card(summary)
+	if move_feedback.is_empty():return
+	if not movement_feedback_enabled() or status!=move_feedback.short or picked_units()!=move_feedback.ids or selected_facility>=0 or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or not placement_ui_feedback.is_empty():
+		move_feedback.clear()
+		return
+	if not is_instance_valid(realm_card) or not realm_card.is_visible_in_tree() or not is_instance_valid(realm_card_hint):return
+	hint_label.text=move_feedback.short
+	sync_realm_card_hint()
+	realm_card_hint.tooltip_text=move_feedback.detail
