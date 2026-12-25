@@ -2,6 +2,7 @@ extends Node
 ## Product entry. Direct FrontierTeamView scene remains the explicit legacy
 ## compatibility path; title never calls a simulated game setup.
 const Team=preload("res://frontier_team_view.tscn")
+const RegionalRoute=preload("res://frontier_v10_regional_product_route_gate.gd")
 const Locale=preload("res://frontier_locale.gd")
 var match_view:Node3D
 var rotate_layer:CanvasLayer
@@ -9,6 +10,9 @@ var rotate_root:Control
 var rotate_label:Label
 var blocked:=false
 var locale=Locale.new()
+var _regional_product_transition:=false
+var _regional_product_ticket:RefCounted
+var _regional_product_active_ticket:RefCounted
 
 func _ready():
 	var args:=OS.get_cmdline_user_args()
@@ -49,6 +53,13 @@ func _ready():
 			push_error("Openlands bounded supply route unavailable")
 			return
 		match_view=bounded.instantiate()
+		match_view.boot_title=false
+	elif args==PackedStringArray([RegionalRoute.ARG]):
+		var regional:=load("res://frontier_v10_regional_product_title.tscn") as PackedScene
+		if regional==null:
+			push_error("Regional product route unavailable")
+			return
+		match_view=regional.instantiate()
 		match_view.boot_title=false
 	elif args==PackedStringArray(["--pocket-opening-ready-save-v1"]):
 		var ready:=load("res://frontier_v9_pocket_opening_ready_title.tscn") as PackedScene
@@ -152,6 +163,7 @@ func add_rotate_label(parent:Control,text:String,sz:int,c:Color,display:bool=fal
 	return l
 
 func check_orientation():
+	if not is_instance_valid(match_view):return
 	var size:=get_viewport().get_visible_rect().size
 	var vertical:=size.x>0 and size.y>size.x
 	if vertical==blocked:return
@@ -171,3 +183,54 @@ func check_orientation():
 func _input(event:InputEvent):
 	if blocked and (event is InputEventMouse or event is InputEventScreenTouch or event is InputEventScreenDrag or event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion):
 		get_viewport().set_input_as_handled()
+
+# Existing no-args primary Compact V5 selector only. No compatibility
+# lobby or explicit mode gets this extra product route.
+func offer_regional_product(v,selector)->bool:
+	return OS.get_cmdline_user_args().is_empty() and not blocked and not _regional_product_transition and is_instance_valid(v) and is_same(match_view,v) and v.get_script()!=null and v.get_script().resource_path=="res://frontier_team_view.gd" and v.title_active and not v.transition_pending and v.compact_v5_ui_enabled() and is_same(v.compact_v5_title,selector) and is_instance_valid(selector.overlay)
+func request_regional_product(v,selector)->void:
+	if not offer_regional_product(v,selector) or not is_instance_valid(selector.regional_button) or selector.regional_button.disabled or not selector.regional_button.is_visible_in_tree():return
+	_regional_product_transition=true;_regional_product_ticket=RefCounted.new();v.transition_pending=true;selector.regional_button.disabled=true
+	_finish_regional_product.call_deferred(v,selector,_regional_product_ticket)
+func _cancel_regional_product(v,selector,ticket:RefCounted)->void:
+	if not is_same(ticket,_regional_product_ticket):return
+	_regional_product_transition=false;_regional_product_ticket=null
+	if is_instance_valid(v) and is_same(match_view,v):
+		v.transition_pending=false
+		if is_same(v.compact_v5_title,selector) and is_instance_valid(selector.regional_button):selector.regional_button.disabled=false
+func _finish_regional_product(v,selector,ticket:RefCounted)->void:
+	if not _regional_product_transition or not is_same(ticket,_regional_product_ticket) or not is_instance_valid(v) or not is_same(match_view,v) or not v.title_active or not v.transition_pending or not is_same(v.compact_v5_title,selector) or not is_instance_valid(selector.overlay) or blocked:
+		_cancel_regional_product(v,selector,ticket);return
+	var scene:=load("res://frontier_v10_regional_product_title.tscn") as PackedScene
+	if scene==null:
+		_cancel_regional_product(v,selector,ticket);return
+	var next:=scene.instantiate() as Node3D
+	if next==null or next.get_script()==null or next.get_script().resource_path!=RegionalRoute.PRODUCT:
+		if is_instance_valid(next):next.queue_free()
+		_cancel_regional_product(v,selector,ticket);return
+	# Bind exact pending view before its _ready creates scoped controls.
+	match_view=next
+	if not RegionalRoute.bind(self,next,ticket,0):
+		match_view=v;next.queue_free();_cancel_regional_product(v,selector,ticket);return
+	_regional_product_active_ticket=ticket
+	selector.close_selector();v.set_process(false);remove_child(v);v.queue_free()
+	next.boot_title=false;add_child(next);next.orientation_suspended=blocked;check_orientation()
+	_regional_product_transition=false;_regional_product_ticket=null
+func request_regional_product_return(v)->void:
+	if _regional_product_transition or not RegionalRoute.ordinary_active_for(v) or not is_same(v,match_view) or not v.title_active or v.transition_pending or v.pocket_busy or not v.hero_route_pending.is_empty() or blocked:return
+	_regional_product_transition=true;_regional_product_ticket=RefCounted.new();v.transition_pending=true
+	_finish_regional_product_return.call_deferred(v,_regional_product_ticket)
+func _finish_regional_product_return(v,ticket:RefCounted)->void:
+	if not _regional_product_transition or not is_same(ticket,_regional_product_ticket) or not RegionalRoute.ordinary_active_for(v) or not is_same(v,match_view) or not v.title_active or not v.transition_pending or v.pocket_busy or not v.hero_route_pending.is_empty() or blocked:
+		if is_same(ticket,_regional_product_ticket):
+			_regional_product_transition=false;_regional_product_ticket=null
+			if is_instance_valid(v) and is_same(v,match_view):v.transition_pending=false
+		return
+	_regional_product_active_ticket=null
+	RegionalRoute.clear(self,v);v.set_process(false);remove_child(v);v.queue_free()
+	match_view=Team.instantiate();match_view.boot_title=true;add_child(match_view);match_view.orientation_suspended=blocked;check_orientation()
+	_regional_product_transition=false;_regional_product_ticket=null
+	if not blocked and match_view.title_active and match_view.compact_v5_title!=null:match_view.compact_v5_title.show_selector()
+func _exit_tree():
+	_regional_product_active_ticket=null
+	RegionalRoute.clear(self,match_view)

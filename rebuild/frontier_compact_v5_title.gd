@@ -3,6 +3,7 @@ extends RefCounted
 var overlay:Control
 var view
 var launcher:Button
+var regional_button:Button
 var btns:Array[Button]=[]
 func mount(v):
 	view=v
@@ -51,8 +52,15 @@ func show_selector():
 		# Presence is only a transport-header hint, not a valid checkpoint.
 		# Pressing the real action performs one complete typed decode.
 		var b:=put(p,"CompactV5Continue%d"%count,"繼續 %d 人\n讀取時檢查"%count,func():view.request_compact_v5_continue(count,hint.get("sha","")),false,Vector2(x,241),Vector2(236,88));b.disabled=hint.is_empty()
-	put(p,"CompactV5Back","返回",close_selector,false,Vector2(24,355),Vector2(360,88))
-	if view.compact_v5_history_present():put(p,"CompactV5History","舊存檔",show_history,false,Vector2(396,355),Vector2(360,88))
+	var host=view.get_parent()
+	var regional_ok:bool=is_instance_valid(host) and host.has_method("offer_regional_product") and host.offer_regional_product(view,self)
+	if regional_ok:
+		put(p,"CompactV5Back","返回",close_selector,false,Vector2(24,355),Vector2(236,88))
+		regional_button=put(p,"CompactV5RegionalProduct","大地戰場\n加大地圖",request_regional_choice,false,Vector2(271,355),Vector2(236,88))
+		if view.compact_v5_history_present():put(p,"CompactV5History","舊存檔",show_history,false,Vector2(518,355),Vector2(236,88))
+	else:
+		put(p,"CompactV5Back","返回",close_selector,false,Vector2(24,355),Vector2(360,88))
+		if view.compact_v5_history_present():put(p,"CompactV5History","舊存檔",show_history,false,Vector2(396,355),Vector2(360,88))
 func show_history():
 	close_selector()
 	var p=panel("舊存檔","沿用原本版本，不會轉換或覆蓋")
@@ -64,7 +72,13 @@ func show_history():
 func return_selector():
 	close_selector();show_selector()
 func close_selector():
+	regional_button=null
 	for b in btns:view.title_screen.buttons.erase(b)
 	btns.clear()
 	if is_instance_valid(overlay):overlay.hide();overlay.queue_free()
 	overlay=null
+
+func request_regional_choice():
+	if not is_instance_valid(regional_button) or regional_button.disabled:return
+	var host=view.get_parent()
+	if is_instance_valid(host) and host.has_method("request_regional_product"):host.request_regional_product(view,self)
