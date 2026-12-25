@@ -1,0 +1,23 @@
+{
+  "actual_baseline_retina_failure_sha256": "83136a26c6f6ce68f2bcf08a7085245af7779c5f8ba8e9d99447151fc953b3f4",
+  "actual_native_exact": 90,
+  "actual_retina_headless_proof_sha256": "4900f3fedb677357eb294002f55b71fea609ad5092757102a443a85a4d17457b",
+  "actual_simulated_css_headless": 340,
+  "artifact_only": true,
+  "changed_existing_sources": [
+    "frontier_team_view.gd",
+    "frontier_v10_regional_product_tactical_view.gd",
+    "frontier_v9_pocket_tactical_console.gd"
+  ],
+  "expected_pck_count": 1265,
+  "expected_uid_count": 604,
+  "new_helper": "frontier_v10_regional_product_css_metrics.gd",
+  "publish": false,
+  "separate_gesture_checks": 50,
+  "separate_helper_checks": 440,
+  "source_commit": "13d5ec45f351d4106684cdc3dcff0022ce29f85a",
+  "source_count": 1269,
+  "source_manifest_sha256": "690adf4843c45e3b31d2d17e4773d044ad43a2b636b388785416758bca1d0ece",
+  "source_parts": 1,
+  "source_tree": "8f7221f0cbe33ebe731bdb502aa0c740da8fd430"
+}

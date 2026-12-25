@@ -1,0 +1,75 @@
+name: Build exact R057 Regional Retina CSS battle/gesture reference only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/r057-retina-css/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/r057-retina-css/approved.json ]]
+          test -s .github/vc-artifact/r057-retina-css/approved.json
+          cd .github/vc-artifact/r057-retina-css
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-r057-retina-css-verifier"
+          "$RUNNER_TEMP/vc-r057-retina-css-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-r057-retina-css-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 13d5ec45f351d4106684cdc3dcff0022ce29f85a
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source-only import, two official exports, 40 prior scenes exact, three compiled UI/gesture scripts and new scoped CSS metrics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/r057-retina-css/build-ci.sh "$RUNNER_TEMP/vc-r057-retina-css-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r057-retina-css-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-r057-retina-css-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-r057-retina-css-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-r057-retina-css-reference/cache-application.json
+            ${{ runner.temp }}/vc-r057-retina-css-reference/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-r057-retina-css-reference-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-r057-retina-css-reference/official/index.pck
+            ${{ runner.temp }}/vc-r057-retina-css-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r057-retina-css-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-r057-retina-css-reference/*.log
+            ${{ runner.temp }}/vc-r057-retina-css-reference/*.exit
+            ${{ runner.temp }}/vc-r057-retina-css-reference/main-*.json
+          if-no-files-found: warn
+          retention-days: 14
