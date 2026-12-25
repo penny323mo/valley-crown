@@ -1,0 +1,75 @@
+name: Build exact High Marches V2/V3 cancel parent playable reference only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/high-marches-cancel-parent/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/high-marches-cancel-parent/approved.json ]]
+          test -s .github/vc-artifact/high-marches-cancel-parent/approved.json
+          cd .github/vc-artifact/high-marches-cancel-parent
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-high-marches-cancel-parent-verifier"
+          "$RUNNER_TEMP/vc-high-marches-cancel-parent-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-high-marches-cancel-parent-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a505bbe296ec7296085c5e3f4503622d105d7cca
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source-only import, two official exports, 44 prior raw scenes and UID unchanged, only two High Marches GDC changed, no deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/high-marches-cancel-parent/build-ci.sh "$RUNNER_TEMP/vc-high-marches-cancel-parent-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: high-marches-cancel-parent-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-high-marches-cancel-parent-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-high-marches-cancel-parent-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-high-marches-cancel-parent-reference/cache-application.json
+            ${{ runner.temp }}/vc-high-marches-cancel-parent-reference/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-high-marches-cancel-parent-reference-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-high-marches-cancel-parent-reference/official/index.pck
+            ${{ runner.temp }}/vc-high-marches-cancel-parent-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: high-marches-cancel-parent-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-high-marches-cancel-parent-reference/*.log
+            ${{ runner.temp }}/vc-high-marches-cancel-parent-reference/*.exit
+            ${{ runner.temp }}/vc-high-marches-cancel-parent-reference/main-*.json
+          if-no-files-found: warn
+          retention-days: 14
