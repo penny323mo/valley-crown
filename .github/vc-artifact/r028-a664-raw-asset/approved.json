@@ -1,0 +1,62 @@
+{
+  "actual_raw_browser_qualification": {
+    "arms": {
+      "4": {
+        "actual_errors_count": 0,
+        "actual_natural_resume_tick_progress": true,
+        "actual_raw_world_action": true,
+        "actual_save_and_cold_resume": true,
+        "actual_scope_complete": true,
+        "actual_terrain_visual": true,
+        "receipt_sha256": "cdce01bfc89908a6e72ce039c65d12145f5cbb7ac8b9865acc6be81659c9f92f"
+      },
+      "6": {
+        "actual_errors_count": 0,
+        "actual_natural_resume_tick_progress": true,
+        "actual_raw_world_action": true,
+        "actual_save_and_cold_resume": true,
+        "actual_scope_complete": true,
+        "actual_terrain_visual": true,
+        "receipt_sha256": "5c739b7e1eb15a4ab317af7a87c3fb3674e4e47c3034b43e03c26c3aaf40c961"
+      }
+    },
+    "artifact_id": 17812086089,
+    "raw_pck_sha256": "a66429cf01d25bbf3f12be7042549d907aa870a74a6e5564aa1f62ccda1532f4"
+  },
+  "archive": {
+    "bytes": 60531548,
+    "sha256": "d85284d9ca4203b623143ccd81590bca90e3f61f7ddbf332c187295752678a7b"
+  },
+  "artifact": {
+    "activation_commit": "fd2b8bcb5d4d475274564373be15b42b08619a3b",
+    "artifact_id": 17812086089,
+    "candidate_audit": {
+      "bytes": 225012,
+      "sha256": "da19a325779fe430fa5ec8f7094b2669f56b7b3292f0117a34fb6655ad049546"
+    },
+    "job_id": 159794307859,
+    "outer": {
+      "bytes": 60756832,
+      "sha256": "12964269880792c02026f53bda503129893808cf7c377db3c0d28e84e451cc5a"
+    },
+    "run_id": 51692565559
+  },
+  "artifact_only": true,
+  "base_commit": "931e7b48b83f2d20fd8944e708d4bcbd42b28fc4",
+  "base_tree": "6ea4fa6badc52b066f5d2ebade11e704bb5f287b",
+  "install_tree": "441a8e4fff75498235bf9e2f81f6004dadebeb25",
+  "orphan": {
+    "commit": "9bf9deff7566ff9dca95a2e78685de260e23d0d5",
+    "entries": 38,
+    "tree": "23dc337eef43b1d0461232fd83881af297697eed"
+  },
+  "pack": {
+    "bytes": 51478100,
+    "sha256": "a66429cf01d25bbf3f12be7042549d907aa870a74a6e5564aa1f62ccda1532f4"
+  },
+  "publish_pages": false,
+  "schema": "vc-r028-a664-exact-public-raw-asset-approval-v1",
+  "source_commit": "669ba7f4c0037a85b32c51639ec471c2a779a3c7",
+  "source_tree": "6c756b8155bec74e4f8a5ef4e0fc40333544a5c6",
+  "tag": "vc-web-a66429cf01d25bbf"
+}
