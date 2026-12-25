@@ -1,0 +1,64 @@
+{
+  "artifact_only": true,
+  "donor_artifact_id": 17822560207,
+  "donor_artifact_name": "r040g-feedback-exact-reference-NOT-PUBLIC",
+  "donor_audit_sha256": "a3150b250a377e3cecfd1a180f07ae6410b5d033093a50362dd89f46fd81460c",
+  "donor_cache_sha256": "e60884863cd80c09f051a27a6197a6a1829ace05049e4cae83bf94b4b9604540",
+  "donor_independent_audit_sha256": "7f87b68fc86befd837a3f60aa4d7e8c7bfa6e827364c19f40427fb9e2393a611",
+  "donor_inner": {
+    "bytes": 60708866,
+    "sha256": "33d789d9ec8283d7c7a668ddc380d298bbcb061dad11f3699e3897eebd7054ea"
+  },
+  "donor_job_id": 159876649965,
+  "donor_outer": {
+    "bytes": 60945612,
+    "sha256": "931691a8ae7caef196279a61153bf352f9db62460501829c9e9739215d88476a"
+  },
+  "donor_pack": {
+    "bytes": 51660868,
+    "sha256": "0039bf6127b04ffcffcabb565e563a2822d382d92d849807d5f9b65c6abf3674"
+  },
+  "donor_run_id": 51717712909,
+  "donor_source_commit": "d7753c246676b04a2d7540183a867d1e4ca1ebb0",
+  "donor_source_tree": "2523e30ea4b77a07a520c9a6da9b49e4113be669",
+  "entry_count": 1131,
+  "integrated_headless_sha256": "7e6a557fe01ffc7cb1fe7653772605b74bc2784af0a8a5a217b33df4197a71f6",
+  "native_receipt_sha256": "dbca5e72d121a1d597f9a53253be2ffa89c939a70f5b6d3004d2e6632efdc2fb",
+  "official_runtime_names": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.icon.png",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm"
+  ],
+  "official_shell_config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "index",
+    "experimentalVK": false,
+    "fileSizes": {
+      "index.pck": 51660868,
+      "index.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "official_shell_normalized_sha256": "10477f9a503a13dbcb52b477ed05e6c43fa698b04d4cfb6d9acf070f12132b75",
+  "publish": false,
+  "scene_reuse_only": 34,
+  "schema": "vc-outer-settlement-exact-reference-only-v1",
+  "source_commit": "3126d3bc2ae66aa386853ccebd14e0ab15e88903",
+  "source_count": 1136,
+  "source_manifest_sha256": "41da40ce59400116a652a1f3ed2792478c4a4f91034a64eb2517e9db90627a01",
+  "source_parts": 2,
+  "source_tree": "82c26a85839962e893c16d4f30119c78915f6543",
+  "typed_cold_sha256": "075f2f4f7ba21cbc17c31f5cd2fa354789f8936506cb64205959716d5a824d15",
+  "uid_count": 539
+}
