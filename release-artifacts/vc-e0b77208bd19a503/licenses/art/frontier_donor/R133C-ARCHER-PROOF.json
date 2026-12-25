@@ -1,0 +1,47 @@
+{
+  "source_sha256": "07762832df37b57452e878fb9759849ef2806943e82a9e9d59e034b9035bb66e",
+  "source_hood_vertices": 354,
+  "changed_positions": 174,
+  "all_nonhood_exact": true,
+  "front_aperture_unchanged": true,
+  "hood_bounds_old": [
+    [
+      -0.15259617567062378,
+      1.5253551006317139,
+      -0.1957017332315445
+    ],
+    [
+      0.15259619057178497,
+      1.865963339805603,
+      0.14117519557476044
+    ]
+  ],
+  "hood_bounds_new": [
+    [
+      -0.15486827492713928,
+      1.4468963146209717,
+      -0.30046600103378296
+    ],
+    [
+      0.15486828982830048,
+      1.8727236986160278,
+      0.14117519557476044
+    ]
+  ],
+  "minimum_positive_jacobian": 0.8529244297417592,
+  "minimum_face_normal_dot": 0.6692448258399963,
+  "case_capsule_radius_including_pad": 0.13840000000000002,
+  "case_anchor_samples": 640,
+  "case_anchor_intrusions": 30,
+  "case_visible_product_clips_intrusions": 0,
+  "case_old_death_intrusions": 30,
+  "case_new_death_intrusions": 30,
+  "minimum_case_anchor": [
+    "death",
+    0.53125,
+    "hand_l",
+    0.03994546158827648,
+    -0.09845453841172355
+  ],
+  "limitations": "source-only source rest/pose sample, conservative capsule test, no actual imported rig or full triangle intersection, mantle touches existing rear cloth intentionally; death clip can intersect and is not played by current product, actor invisible at hp<=0"
+}
