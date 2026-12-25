@@ -1,0 +1,59 @@
+{
+  "artifact_only": true,
+  "donor_artifact_id": 17813454516,
+  "donor_artifact_name": "r031-haul-fresh-reference-NOT-PUBLIC",
+  "donor_audit_sha256": "e6b4a90f9137d1c08a65ee68ff84a2fd70c677d1d2b1abbc1ddccf466712a263",
+  "donor_independent_audit_sha256": "998aae0969ef393e20e579cff3c5688f0e5770e22dd16a0800e4a5aea4191683",
+  "donor_inner": {
+    "bytes": 60607015,
+    "sha256": "12d6eac641ed7cc052a35da5d0f0ff7ab665e3e9a7d03b8de58f4eac53e8a49b"
+  },
+  "donor_job_id": 159811353403,
+  "donor_outer": {
+    "bytes": 60840604,
+    "sha256": "1ec821e03a63840432ab4fad680e8e403ce71619b0086ef4a07bcc9380fd87d0"
+  },
+  "donor_pack": {
+    "bytes": 51556024,
+    "sha256": "1f9dfbf1286f190a5668a200e04d90968c8e7fda61b5ea081ec60bfa084e1d45"
+  },
+  "donor_run_id": 51697360120,
+  "donor_source_commit": "6142a3fa5445af90743840cf45f6b794ae3428fe",
+  "donor_source_tree": "f3335748715c654b845811d9f9a5a98e1a86cc02",
+  "native_receipt_sha256": "1c91b659747d4ba29fd40b31f89ddbe3206c84b2c32fa6fc1bb989cbc9a23b87",
+  "official_runtime_names": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.icon.png",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm"
+  ],
+  "official_shell_config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "index",
+    "experimentalVK": false,
+    "fileSizes": {
+      "index.pck": 51556024,
+      "index.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "official_shell_normalized_sha256": "10477f9a503a13dbcb52b477ed05e6c43fa698b04d4cfb6d9acf070f12132b75",
+  "publish": false,
+  "scene_reuse_only": 33,
+  "schema": "vc-r035-placement-exact-reference-only-v1",
+  "source_commit": "8e703d893dd586ab983847a225a5bbd267632177",
+  "source_count": 1078,
+  "source_manifest_sha256": "aaf37441a680433ebb79e64b63830c422d1fdbd1bb85aa65a6e720dea447b5f7",
+  "source_parts": 2,
+  "source_tree": "c55ee7962f62ffad81e111a26d409431518a96dc"
+}
