@@ -1,0 +1,196 @@
+{
+  "actual_local_official_engine_atlas_import": {
+    "actual_local_import_options_sha256": "01dfcf44dc68c1d1629c02f3b4c5fc462113f68f28361821704be1090537e041",
+    "bytes": 171296,
+    "path": ".godot/imported/command-folio-atlas.png-bdcbede15654b2530024a994dfd3935a.ctex",
+    "sha256": "5fd7062d20ea988042e20880652c8de2ef1f02e2cca05794f42de4420119270a",
+    "source_png_sha256": "4b5e57d0584af538dbd26ca7be43ce36c767a9ff7bde8694244b3f79949f785e"
+  },
+  "all_prior_shell_configs_exact_except_pack_filesize": true,
+  "credit_exact_append": {
+    "new": {
+      "bytes": 3218,
+      "sha256": "4182be86f73cdcd197e1c3f5d8e85e4f1ce6f1903f2ea5ac73a953995e3801a1"
+    },
+    "notice_aligned_size_delta": 816,
+    "old": {
+      "bytes": 2405,
+      "sha256": "371e01579435cc8110863f06850783027db72d7305760f932a391d85d4cae16f"
+    },
+    "path": "ui/REALM-COMMAND-PORTRAIT-CREDITS.md"
+  },
+  "donor_actual_artifact": {
+    "activation_commit": "5219a55b26c3c0252b054bafaca33d6d25783605",
+    "actual_independent_artifact_pass": true,
+    "artifact_id": 17839557126,
+    "artifact_name": "curved-river-exact-reference-NOT-PUBLIC",
+    "cache_application_sha256": "bb73362826c9861177e0d14880d01f5ea39fbfa2449ec44cd0a615bbcc6bb7e6",
+    "independent_audit_sha256": "ab43ef867fe8203b302464ee4318a9f81da2d69f392c207d153087b89e9489c2",
+    "inner": {
+      "bytes": 63884902,
+      "sha256": "ecd10c67b709e250ad9dfecf26228ae3afd0b871743863564ee3256776d1f88f"
+    },
+    "job_id": 160021064227,
+    "outer": {
+      "bytes": 64472524,
+      "sha256": "04135e8bf941770545440b33d43980115f7a0f4eeea15731e33510af56f411b0"
+    },
+    "pack": {
+      "bytes": 54926008,
+      "sha256": "cf7ab1580f58da134c4191fb6954d2649e6f6ee95768be3d45addbb60cf6affb"
+    },
+    "pack_audit_sha256": "3cdfee21a8c102c3b7acce147abfaec148834c73da0928c764a974006d19f2b2",
+    "reference_audit_sha256": "93735c0876299e28d00cd60b18df358288a16bc8a4a13bf7b008845e50b2281d",
+    "run_id": 51762599030
+  },
+  "donor_expected_pck_count": 1394,
+  "donor_expected_scene_count": 42,
+  "donor_expected_uid_count": 667,
+  "exact_other_old_entries_expected": 1386,
+  "expected_additions": [
+    ".godot/imported/command-folio-atlas.png-bdcbede15654b2530024a994dfd3935a.ctex",
+    "frontier_v10_regional_blueprint_card.gd.remap",
+    "frontier_v10_regional_blueprint_card.gdc",
+    "frontier_v10_regional_command_folio.gd.remap",
+    "frontier_v10_regional_command_folio.gdc",
+    "ui/folios/command-folio-atlas.png.import"
+  ],
+  "expected_changed_old": [
+    ".godot/uid_cache.bin",
+    "frontier_compact_v5_title.gdc",
+    "frontier_v10_regional_royal_product_landscape_view.gdc",
+    "frontier_v12_meandering_product_player_view.gdc",
+    "frontier_v12_meandering_product_preview_view.gdc",
+    "frontier_v12_meandering_product_tactical_view.gdc",
+    "frontier_v12_meandering_product_title_view.gdc",
+    "ui/REALM-COMMAND-PORTRAIT-CREDITS.md"
+  ],
+  "expected_exported_atlas_import_remap": {
+    "bytes": 208,
+    "sha256": "6d009f6cf80f7bc1b5fb40714869e8b3aa3eb70854988cd6b7024141648e0235"
+  },
+  "expected_pck_count": 1400,
+  "expected_scene_count": 42,
+  "expected_uid_count": 670,
+  "locale_correction_source_changes": {
+    "frontier_compact_v5_title.gd": {
+      "gdc": "frontier_compact_v5_title.gdc",
+      "new": {
+        "bytes": 6671,
+        "sha256": "a1f6fd8b9e6f2a9d0f8775308528123794d8cdf08727d55f3aa6c6c70cbb8e29"
+      },
+      "new_git": "df5c25414f14f1bceed461f0cbf08d817df74ed4",
+      "old": {
+        "bytes": 6671,
+        "sha256": "99cbbbda01dad9281b115e75d8ec3bf0b137033fff9cc042bb898d14e9e93231"
+      },
+      "old_gdc": {
+        "bytes": 5551,
+        "sha256": "bd1fbeea0527daaaf1ac2e4d6b4f31c4aac565f1cbae07b90a54f234b7b92d51"
+      },
+      "old_git": "d039b73b01e84f0dd42eb71f2261907a2ed80574"
+    },
+    "frontier_v12_meandering_product_player_view.gd": {
+      "gdc": "frontier_v12_meandering_product_player_view.gdc",
+      "new": {
+        "bytes": 15651,
+        "sha256": "b7d9563cf630c12c153846229a7b922d0d59dfceb29344b3b78c6b574454478a"
+      },
+      "new_git": "9b13267678720e2ae8377df17bc16fb7774a4b5a",
+      "old": {
+        "bytes": 15651,
+        "sha256": "6ff7cc047a2f0f0dabbc1af92203b9734689596deb2aa6fd40afeef402e00d23"
+      },
+      "old_gdc": {
+        "bytes": 11886,
+        "sha256": "af091e3e7fcb8bafeb38708361be4bbede36d70ed6c360a48454b820a3b82f4b"
+      },
+      "old_git": "f2ae075600be22022378684a75799b99e05331ed"
+    },
+    "frontier_v12_meandering_product_preview_view.gd": {
+      "gdc": "frontier_v12_meandering_product_preview_view.gdc",
+      "new": {
+        "bytes": 8242,
+        "sha256": "fde15c79882a4331a69cd846a86dc55a4443e8278bb268af242f4437807b92ea"
+      },
+      "new_git": "21038cfc89a647627972cbccc417850cc33b499d",
+      "old": {
+        "bytes": 8245,
+        "sha256": "01199f57704f82cfceb24f2c10afccd140f92f4275093eed79aa62e0cc675d1f"
+      },
+      "old_gdc": {
+        "bytes": 6387,
+        "sha256": "153e5a248a26432580ca279958cd4677b631399786320c8f347ec5087f30d8f3"
+      },
+      "old_git": "afe088bfc29f47260e41999f530abd69527138e4"
+    },
+    "frontier_v12_meandering_product_tactical_view.gd": {
+      "gdc": "frontier_v12_meandering_product_tactical_view.gdc",
+      "new": {
+        "bytes": 27995,
+        "sha256": "ac0ca9453aa3f12b6f562174daa8b054a51ec8a259397ac8496de6036189bb5f"
+      },
+      "new_git": "6333d62ede6da7cf68d3a029e02317eeed8fd77a",
+      "old": {
+        "bytes": 27995,
+        "sha256": "0fd4dfb9e652868b2e25a86777b95d249748b125ecef222d30ea09dcc8c8c515"
+      },
+      "old_gdc": {
+        "bytes": 18619,
+        "sha256": "a22dab3bff01ad45010707b3879d9058b0f5658b988cf72e2bacfc2c0c057ad6"
+      },
+      "old_git": "86186fd658cfa9ef38e9a4c51d74a816b048e98c"
+    },
+    "frontier_v12_meandering_product_title_view.gd": {
+      "gdc": "frontier_v12_meandering_product_title_view.gdc",
+      "new": {
+        "bytes": 10680,
+        "sha256": "08025715bee40b975428b7f8ff6f6fc3acbea3d2fdf8c56783b0b5d3eade6573"
+      },
+      "new_git": "2488e781d9731aa8ccee7ce8d013d7e0890fc7d9",
+      "old": {
+        "bytes": 10680,
+        "sha256": "24c35bf25a0ec18662472cbf212714e58c73a0ec5ce460c10566a2ef5042d651"
+      },
+      "old_gdc": {
+        "bytes": 7873,
+        "sha256": "f2f4089c6a9833e081955d12fab48f67ab0496636ec1052508cf5256225109ee"
+      },
+      "old_git": "dd09453338e8bd5546a1d4a9a726e2ca1fe851aa"
+    }
+  },
+  "locale_static_proof_sha256": "37be68ee8fcd602b5b62ef4cb5a1f82c99f08e97338a99bf86a065386efd7e08",
+  "native_scope_evidence": {
+    "charter-568.json": "33b34b8b2f546095d2ee2299180cfe2f00d33d04ce826992db8ab5ae94cd3c87",
+    "charter-844.json": "8cfadd4f1f55f3e054af0f97761941024fa862b9e0e21457264013bbc689177d",
+    "fresh-paid-568-barracks.json": "4810367e2ee8fcecab5843e3d552ae71aa3a8dc3587276af1608c9fd725815ba",
+    "fresh-paid-568-stable.json": "5931bec645bc9ad0551e479a66a54142adc99ebf33979cab93d34c22cecbb771",
+    "fresh-paid-844-barracks.json": "0eeca1c116e7d7a4fc42dee18129a484cbf20276ffc767debc8b8e34c1e02484",
+    "fresh-paid-844-stable.json": "de58f88ca9b0d3d3f9a22f475096b585dbe5f821b04762b3e9960bbfa31faafd",
+    "native-current-b/568/a/receipt.json": "de2ab018c66d270b5073b976df5d0835ce96372f425f502e78eae5c4d4bdf798",
+    "native-current-b/568/b/receipt.json": "27b36f571f2bbd35bd73cee77d3ec30b8df48788d51178422c0238dd866761d7",
+    "native-current-b/568/comparison.json": "7827488377f4457c172ce7b9ab07fdf6c101bd1d2551c5e0cd4e48a2453ab84f",
+    "native-current-b/844/a/receipt.json": "b9c64ece584de7fe32301a1f31c8d5f3ee149afb19779fc4303d378814f34985",
+    "native-current-b/844/b/receipt.json": "20fc9f2d4a936cd0b4602a9c160aacf34525a7d21d9456f0d9959ab71ac7c8f6",
+    "native-current-b/844/comparison.json": "7cc25d6820f9e6d0eca5cb85e2e54ae8a50f105ec87d35a2196df3a8b9a3d017",
+    "pending-forest-568/receipt.json": "8c4d6ac297cca7f2bcc9273b700bf933b150937ba6b0fdbad0f8e1162d60d4cd",
+    "pending-forest-844/receipt.json": "e43aa53d9440929f4b5ef0a727629d2699d4367d1b232dddfb376e7cdf62dd26",
+    "pending-market-568/receipt.json": "85bc707486ffb70ac763429db434929aaa2087117fa4688b532bd719119d5205",
+    "pending-market-844/receipt.json": "7128d1445b6c6601c6f63513711632aa11037439777e16f57b598ac5776dfbd9"
+  },
+  "new_uid_source": {
+    "uid://bmy6x4og5kdcp": "frontier_v10_regional_blueprint_card.gd.uid",
+    "uid://cqyeesrlqg21w": "frontier_v10_regional_command_folio.gd.uid",
+    "uid://cyk6q3l1qwxrq": "ui/folios/command-folio-atlas.png.import"
+  },
+  "no_new_shell_or_args": true,
+  "no_old_scene_or_river_source_change": true,
+  "prospective_donor_source_commit": "4dd2b8c696fbb65daa94c5734ac3fa416b683392",
+  "prospective_donor_source_tree": "455e41c8a58e48983e69355407cf5e4af7cac890",
+  "publish": false,
+  "source_commit": "b1cec495856e8ac4c1205f19bbe435e5347734a1",
+  "source_count": 1404,
+  "source_manifest_sha256": "a0549900771c342790ed1e750ecc48de59cb586d95a2c4a01b21cab106b72c20",
+  "source_tree": "850df6deb56f9899378d5e31cd8245e301504915",
+  "status": "actual exact combined source committed and native localization proof; new official export remains untested; no publish"
+}
