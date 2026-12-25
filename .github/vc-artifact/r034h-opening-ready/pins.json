@@ -1,0 +1,64 @@
+{
+  "artifact_only": true,
+  "donor_artifact_id": 17816203339,
+  "donor_artifact_name": "r032-console-exact-reference-NOT-PUBLIC",
+  "donor_audit_sha256": "c85258746f6f604474418132dabcd017d077d8373765fdbea30ad95fa5380048",
+  "donor_cache_sha256": "d4760a370d6c216bf2b02b36ed8edc0312d29bf2594222087b6dc8790352e3d4",
+  "donor_independent_audit_sha256": "ccfcfb86322631419804f3c60d2ec2fc746dd85b9f1a4617fb6470536ffc5e93",
+  "donor_inner": {
+    "bytes": 60627213,
+    "sha256": "39d4d35783fa6bf73964ee762b7055e0be27866d1caa37a265b9ac5f2702c633"
+  },
+  "donor_job_id": 159837802556,
+  "donor_outer": {
+    "bytes": 60859716,
+    "sha256": "51dd4eeff4e8f1b8cace044abad17912fdd62c016212ed4f54f3d88f8e1b929b"
+  },
+  "donor_pack": {
+    "bytes": 51576940,
+    "sha256": "bf27a1d42230a52ff0373cf7dca855c78d6b9b4b1f9636ddb1aab150b979a0ae"
+  },
+  "donor_run_id": 51705799028,
+  "donor_source_commit": "2f11193f060a21a07c956465f53ce65f7a8d91e6",
+  "donor_source_tree": "f1a1f557d861e0a1d099066853d1c4b0b9ca0cea",
+  "entry_count": 1097,
+  "integrated_headless_sha256": "7d555547ca74cb5a4d32dd8eb0897b9304cec686144965aeedad6888137e2786",
+  "native_receipt_sha256": "70aba6f87b9d416fae64062629397ef3dfc8caf5d26fc8fad952ae29f6ac7c30",
+  "official_runtime_names": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.icon.png",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm"
+  ],
+  "official_shell_config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "index",
+    "experimentalVK": false,
+    "fileSizes": {
+      "index.pck": 51576940,
+      "index.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "official_shell_normalized_sha256": "10477f9a503a13dbcb52b477ed05e6c43fa698b04d4cfb6d9acf070f12132b75",
+  "publish": false,
+  "scene_reuse_only": 33,
+  "schema": "vc-r034h-opening-ready-exact-reference-only-v1",
+  "source_commit": "740881de32acee74b4d9e98f2514c088076ff618",
+  "source_count": 1103,
+  "source_manifest_sha256": "648ff7a4687fd110db2e205b2734230cec10ba9482161352077c7ba3dde0f1ca",
+  "source_parts": 2,
+  "source_tree": "28623a6767e818720d9b95b98bb55048d64da4e8",
+  "typed_cold_sha256": "059714eeb690ec47843971349c8dffc1d159bfb8e3da27c63611726d612a6576",
+  "uid_count": 523
+}
