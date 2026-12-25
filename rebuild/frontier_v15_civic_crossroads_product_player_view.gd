@@ -10,7 +10,7 @@ func start_lab(count:int,wide:bool)->bool:
 	var ok:=super.start_lab(count,wide)
 	if not ok:
 		var reason:=lab_error;_show_lab_menu();lab_status.text=reason;return false
-	if not ok or not wide or not _lab_scope() or sim.get_script()!=FlagModel:return ok
+	if not ok or not wide or not _lab_scope() or not Versions.map_scope(sim):return ok
 	if not mount_player_pause():
 		_show_lab_menu();lab_status.text="未能建立獨立存檔選單";return false
 	# Same actual New setup, defer projection until real Control minimums
@@ -22,7 +22,7 @@ func _finish_openlands_frame(expected,base_focus:Vector3):
 	await get_tree().process_frame
 	await get_tree().process_frame
 	if not opening_frame_pending:return
-	var eligible:bool=is_same(sim,expected) and _lab_scope() and lab_wide and sim.get_script()==FlagModel and sim.ticks==0 and picked_units().is_empty() and not staff_overview and focus.is_equal_approx(base_focus) and is_equal_approx(camera.size,31.) and not compact_grid_want_open
+	var eligible:bool=is_same(sim,expected) and _lab_scope() and lab_wide and Versions.map_scope(sim) and sim.ticks==0 and picked_units().is_empty() and not staff_overview and focus.is_equal_approx(base_focus) and is_equal_approx(camera.size,31.) and not compact_grid_want_open
 	if eligible:
 		var plan_:Dictionary=CameraFrame.plan(self)
 		if plan_.get("qualified",false):
@@ -57,7 +57,7 @@ func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->boo
 	# Fresh R139 matches select the V2 controller only after rebuild;
 	# explicit validated restored envelopes carry their actual typed bot.
 	# Never change the historical V1 visual route or any other game mode.
-	var use_gateway:bool=restored.is_empty() or Versions.version(restored.get("bot"))==Versions.NEW
+	var use_gateway:bool=restored.is_empty() or Versions.version(restored.get("bot")) in [Versions.NEW,Versions.TIMBER]
 	if not civic_mount(use_gateway):return false
 	refresh(0.)
 	return true
@@ -184,6 +184,9 @@ func request_realm_save_slot():
 	if pocket_busy or not Versions.live_view(self) or not pause_ui is PlayerPause:return
 	var ver:int=Versions.version(bots)
 	if ver==0:return
+	if ver==Versions.TIMBER and (bots.next_tick<=sim.ticks or not bots.committed.is_empty()):
+		pause_ui.mode_label.text="暫時不能儲存，請繼續對局後再暫停"
+		return
 	var raw:Dictionary=Versions.slot(ver,lab_count).read_slot()
 	if not raw.get("ok",false):
 		pause_ui.mode_label.text="原有存檔未能確認，不會覆蓋"
@@ -191,7 +194,8 @@ func request_realm_save_slot():
 	var old_text:String=raw.get("text","")
 	pocket_slot_before=old_text.sha256_text() if not old_text.is_empty() else ""
 	pocket_save_token={"version":ver,"count":lab_count,"sha":pocket_slot_before,"model":sim.get_instance_id(),"bot":bots.get_instance_id()}
-	pause_ui.ask("save",("覆蓋"+Versions.lineage(ver)+" "+str(lab_count)+" 人存檔？") if not old_text.is_empty() else ("儲存"+Versions.lineage(ver)+" "+str(lab_count)+" 人對局？"))
+	var punct:="?" if ver==Versions.TIMBER else "？"
+	pause_ui.ask("save",("覆蓋"+Versions.lineage(ver)+" "+str(lab_count)+" 人存檔"+punct) if not old_text.is_empty() else ("儲存"+Versions.lineage(ver)+" "+str(lab_count)+" 人對局"+punct))
 
 func request_pocket_title():
 	if pocket_busy or not Versions.live_view(self) or not pause_ui is PlayerPause:return
@@ -244,7 +248,7 @@ func show_version_picker(count:int,info:Dictionary):
 	pocket_picker=ColorRect.new();pocket_picker.name="CrossroadsSavePicker";pocket_picker.color=Color("#0e1a17e8")
 	lab_menu.add_child(pocket_picker);pocket_picker.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);pocket_picker.mouse_filter=Control.MOUSE_FILTER_STOP
 	var panel:=Panel.new();pocket_picker.add_child(panel);panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.offset_left=-260;panel.offset_right=260;panel.offset_top=-202;panel.offset_bottom=202
+	panel.offset_left=-260;panel.offset_right=260;panel.offset_top=-245;panel.offset_bottom=245
 	panel.add_theme_stylebox_override("panel",title_style(Color("#19271f"),Color("#c7aa72"),2));panel.mouse_filter=Control.MOUSE_FILTER_STOP
 	title_label(panel,"SavePickerHeading","選擇 "+str(count)+" 人存檔",32,Vector2(20,12),Vector2(480,74),Color("#f4e6c8"),true)
 	for i:int in info.rows.size():
@@ -254,7 +258,7 @@ func show_version_picker(count:int,info:Dictionary):
 		elif not row.present:label_+="｜未有存檔"
 		var b:=title_button(panel,"CrossroadsContinueVersion"+str(ver),label_,Vector2(24,94+i*98),Vector2(472,88),ver==Versions.NEW)
 		b.disabled=not row.present;b.pressed.connect(request_version_continue.bind(count,ver))
-	var back:=title_button(panel,"CrossroadsCancelPicker","返回",Vector2(24,300),Vector2(472,88),false)
+	var back:=title_button(panel,"CrossroadsCancelPicker","返回",Vector2(24,394),Vector2(472,80),false)
 	back.pressed.connect(request_cancel_picker)
 
 func request_cancel_picker():
@@ -267,7 +271,7 @@ func _finish_cancel_picker(expected):
 		expected.hide();expected.queue_free();pocket_picker=null;pocket_picker_count=0
 
 func request_version_continue(count:int,ver:int):
-	if pocket_busy or transition_pending or orientation_suspended or not SaveScope.enabled() or not title_active or not SaveScope.count_allowed(count) or ver not in [Versions.OLD,Versions.NEW]:return
+	if pocket_busy or transition_pending or orientation_suspended or not SaveScope.enabled() or not title_active or not SaveScope.count_allowed(count) or ver not in [Versions.OLD,Versions.NEW,Versions.TIMBER]:return
 	if is_instance_valid(pocket_picker) and pocket_picker_count!=count:return
 	var slot=Versions.slot(ver,count)
 	var check_raw:Dictionary=slot.read_slot()
@@ -280,7 +284,7 @@ func request_version_continue(count:int,ver:int):
 			var b:=find_child(prefix+str(n),true,false) as Button
 			if is_instance_valid(b):b.disabled=true
 	if is_instance_valid(pocket_picker):
-		for name_:String in ["CrossroadsContinueVersion1","CrossroadsContinueVersion2","CrossroadsCancelPicker"]:
+		for name_:String in ["CrossroadsContinueVersion1","CrossroadsContinueVersion2","CrossroadsContinueVersion3","CrossroadsCancelPicker"]:
 			var b:=pocket_picker.find_child(name_,true,false) as Button
 			if is_instance_valid(b):b.disabled=true
 	finish_pocket_continue.call_deferred(count,ver,expected_sha)
@@ -340,7 +344,7 @@ func civic_full(k:int)->bool:
 		if not civic_current(c):return false
 	return true
 func civic_mount(use_gateway:bool=false)->bool:
-	if not _lab_scope() or sim.get_script()!=FlagModel or staff_overview or not CivicAsh.prepare():return false
+	if not _lab_scope() or not Versions.map_scope(sim) or staff_overview or not CivicAsh.prepare():return false
 	# Same actual prior Warden fallback on missing art. A qualification
 	# run must prove gateway_art_ready, not confuse fallback with upgrade.
 	gateway_art_ready=use_gateway and GatewayArt.prepare()

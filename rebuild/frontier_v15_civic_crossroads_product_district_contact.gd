@@ -36,7 +36,7 @@ static func full(view,cells:Array)->bool:
   if not current(view,c):return false
  return true
 func mount(view)->bool:
- if view.sim==null or view.sim.get_script()!=preload("res://frontier_v15_civic_crossroads_match.gd") or not view.sim.openlands_enabled():return false
+ if view.sim==null or not preload("res://frontier_v19_civic_crossroads_product_geometry_scope.gd").exact(view.sim) or not view.sim.openlands_enabled():return false
  layout=view.sim.map;cell_size=view.CELL
  if layout.landscape_profile!="plain" or not view.terrain_art.paid_court_enabled:return false
  var land:=view.world.find_child("ContinuousLandscape",true,false) as MeshInstance3D

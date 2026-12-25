@@ -38,7 +38,7 @@ static func prepare()->bool:
 	if tris!=416 or out.get_surface_count()!=4 or absf(out.get_aabb().end.y-2.46)>.001:return false
 	shared_mesh=out;return true
 func scope(v)->bool:
-	return v.civic_ready and v._lab_scope() and v.lab_wide and not v.staff_overview and not v.title_active and v.sim.get_script()==Model and v.sim.players.size() in [2,4,6]
+	return v.civic_ready and v._lab_scope() and v.lab_wide and not v.staff_overview and not v.title_active and preload("res://frontier_v19_civic_crossroads_product_geometry_scope.gd").exact(v.sim) and v.sim.players.size() in [2,4,6]
 func eligible(v,site:Dictionary,h:Node3D)->bool:
 	if site.kind!="barracks" or site.owner!=v.seat or not site.done or site.get("hp",0.)<=0. or site.get("ruined",false) or not h.is_visible_in_tree():return false
 	var cells:Array=v.sim.site_footprint(site.kind,site.pos,site.get("legacy_pad",false))

@@ -41,7 +41,7 @@ func _wrap_exact(t:String,width:float,px:float)->PackedStringArray:
 	if not line.is_empty():out.append(line)
 	return out
 func _scope(v)->bool:
-	return v!=null and v.get_script().resource_path==PRODUCT and v.sim!=null and v.sim.get_script()==Model and v._battle_scope() and not v.title_active and not v.staff_overview and not v.match_paused and not v.match_menu_open() and not v.expanded_map_open() and not v._css_portrait_blocked() and v.debrief==null and v.sim.winner<0 and v.selected_facility<0 and v.resource_inspection_info.is_empty() and v.pending.is_empty() and not v.rally_mode and v.construction_retreat_actor<0 and v.placement_ui_feedback.is_empty()
+	return v!=null and v.get_script().resource_path==PRODUCT and v.sim!=null and preload("res://frontier_v19_civic_crossroads_product_geometry_scope.gd").exact(v.sim) and v._battle_scope() and not v.title_active and not v.staff_overview and not v.match_paused and not v.match_menu_open() and not v.expanded_map_open() and not v._css_portrait_blocked() and v.debrief==null and v.sim.winner<0 and v.selected_facility<0 and v.resource_inspection_info.is_empty() and v.pending.is_empty() and not v.rally_mode and v.construction_retreat_actor<0 and v.placement_ui_feedback.is_empty()
 func _own(v,id:int)->Dictionary:
 	var a:Dictionary=v.sim._actor(v.seat,id)
 	if a.is_empty() or not v.units.has(id) or not is_instance_valid(v.units[id]) or not v.units[id].is_visible_in_tree() or not v.visible_now(a.pos) or not v.sim._visible(v.seat,a.pos):return {}

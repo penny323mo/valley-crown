@@ -23,7 +23,7 @@ static func controls(v,pad:float)->Array[Rect2]:
 		result.append(v.pause_ui.open_button.get_global_rect().grow(pad))
 	return result
 static func collect(v)->Dictionary:
-	if not v._lab_scope() or not v.lab_wide or v.sim.get_script()!=Open or v.staff_overview or not is_instance_valid(v.camera):return {}
+	if not v._lab_scope() or not v.lab_wide or not preload("res://frontier_v19_civic_crossroads_product_geometry_scope.gd").exact(v.sim) or v.staff_overview or not is_instance_valid(v.camera):return {}
 	var p:Dictionary=v.sim.players[v.seat]
 	var cam:Camera3D=v.camera
 	var vp:Rect2=v.get_viewport().get_visible_rect()

@@ -64,7 +64,7 @@ static func actual_console_controls(v,pad:float)->Array[Rect2]:
 			result.append(c.get_global_rect().grow(pad))
 	return result
 static func collect(v)->Dictionary:
-	if not v.console_active or v.console_plan.is_empty() or v.staff_overview or not is_instance_valid(v.camera) or not v._lab_scope() or not v.lab_wide or v.sim.get_script()!=Open or v.sim.map.get_script()!=OpenMap or v.sim.map.mirror_layout_id!=OpenMap.OPENLANDS_IDS.get(v.sim.players.size()):return {}
+	if not v.console_active or v.console_plan.is_empty() or v.staff_overview or not is_instance_valid(v.camera) or not v._lab_scope() or not v.lab_wide or not preload("res://frontier_v19_civic_crossroads_product_geometry_scope.gd").exact(v.sim) or v.sim.map.get_script()!=OpenMap or v.sim.map.mirror_layout_id!=OpenMap.OPENLANDS_IDS.get(v.sim.players.size()):return {}
 	var g=v.sim;var p:Dictionary=g.players[v.seat]
 	if p.hp<=0. or not current(v,p.keep) or not v.keep_views.has(v.seat):return {}
 	var holder:Node3D=v.keep_views[v.seat];var real:=holder.get_node_or_null("LicensedCompleteCastle")

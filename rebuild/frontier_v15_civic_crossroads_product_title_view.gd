@@ -13,7 +13,7 @@ var hero_fit_world_id:=0
 func _show_lab_menu():
 	cancel_hero_fit()
 	super._show_lab_menu()
-	hero_route_pending="";hero_requested_count=0
+	hero_route_pending="";hero_requested_count=0;next_variant=Versions.NEW
 	hero_fit_qualified=false;hero_fit_receipt={}
 	for control:Node in lab_menu.get_children():
 		lab_menu.remove_child(control);control.queue_free()
@@ -44,7 +44,7 @@ func _show_lab_menu():
 		var mark:=TitleEmblem.new();mark.name="ActualTeamSchematic";row.add_child(mark)
 		mark.position=Vector2(100,5);mark.size=Vector2(128,84);mark.setup(n)
 		var b:=title_button(row,"NewPockets"+str(n),"新遊戲",Vector2(236,9),Vector2(144,76),true)
-		b.disabled=not enabled;b.pressed.connect(request_hero_new.bind(n))
+		b.disabled=not enabled;b.pressed.connect(show_new_variant_picker.bind(n))
 		var info:Dictionary=title_slot_status(n)
 		var can_load:bool=enabled and not info.available.is_empty()
 		var label_:String=Versions.continue_text(info)
@@ -181,3 +181,37 @@ func request_regional_back():
 	if is_instance_valid(pocket_picker) or not SaveScope.ordinary_active_for(self) or not title_active or transition_pending or pocket_busy or not hero_route_pending.is_empty() or orientation_suspended:return
 	var owner:=get_parent()
 	if is_instance_valid(owner) and owner.has_method("request_crossroads_product_return"):owner.request_crossroads_product_return(self)
+
+func show_new_variant_picker(count:int):
+	if is_instance_valid(pocket_picker) or not hero_route_pending.is_empty() or pocket_busy or transition_pending or orientation_suspended or not title_active or not SaveScope.count_allowed(count):return
+	pocket_picker_count=count
+	pocket_picker=ColorRect.new();pocket_picker.name="CrossroadsNewVariantPicker";pocket_picker.color=Color("#0e1a17ee")
+	lab_menu.add_child(pocket_picker);pocket_picker.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);pocket_picker.mouse_filter=Control.MOUSE_FILTER_STOP
+	var panel:=Panel.new();pocket_picker.add_child(panel);panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.offset_left=-280;panel.offset_right=280;panel.offset_top=-240;panel.offset_bottom=240
+	panel.add_theme_stylebox_override("panel",title_style(Color("#19271f"),Color("#c7aa72"),2));panel.mouse_filter=Control.MOUSE_FILTER_STOP
+	title_label(panel,"NewVariantHeading","選擇 %d 人戰場｜資源數目相同"%count,32,Vector2(20,12),Vector2(520,65),Color("#f4e6c8"),true)
+	var standard:=title_button(panel,"CrossroadsNewStandard","開始標準",Vector2(24,84),Vector2(512,80),true)
+	title_label(panel,"StandardVariantDetail","標準｜糧食較近據點",22,Vector2(24,166),Vector2(512,32),Color("#c1cdc0"),true)
+	var timber:=title_button(panel,"CrossroadsNewTimber","開始木材前線",Vector2(24,212),Vector2(512,80),false)
+	title_label(panel,"TimberVariantDetail","木材較近據點｜糧食稍遠",22,Vector2(24,294),Vector2(512,32),Color("#c1cdc0"),true)
+	var back:=title_button(panel,"CrossroadsCancelPicker","返回",Vector2(24,378),Vector2(512,80),false)
+	standard.pressed.connect(request_new_variant.bind(count,Versions.NEW))
+	timber.pressed.connect(request_new_variant.bind(count,Versions.TIMBER))
+	back.pressed.connect(request_cancel_picker)
+
+func request_new_variant(count:int,ver:int):
+	if not is_instance_valid(pocket_picker) or pocket_picker.name!="CrossroadsNewVariantPicker" or pocket_picker_count!=count or pocket_busy or transition_pending or orientation_suspended or not title_active or not SaveScope.count_allowed(count) or ver not in [Versions.NEW,Versions.TIMBER]:return
+	pocket_busy=true
+	for name_:String in ["CrossroadsNewStandard","CrossroadsNewTimber","CrossroadsCancelPicker"]:
+		var b:=pocket_picker.find_child(name_,true,false) as Button
+		if is_instance_valid(b):b.disabled=true
+	_finish_new_variant.call_deferred(pocket_picker,count,ver)
+
+func _finish_new_variant(expected,count:int,ver:int):
+	await get_tree().process_frame
+	if not is_instance_valid(expected) or not is_same(expected,pocket_picker) or not title_active or not pocket_busy:return
+	expected.hide();expected.queue_free();pocket_picker=null;pocket_picker_count=0;pocket_busy=false
+	if orientation_suspended or transition_pending or not SaveScope.count_allowed(count):return
+	next_variant=ver
+	request_hero_new(count)

@@ -24,7 +24,7 @@ var last_tick:int=-1
 var metrics:Dictionary={}
 var reason:String=""
 func eligible(v)->bool:
- return v!=null and v.sim!=null and not v.title_active and not v.staff_overview and v.sim.get_script()==Model and v.sim.openlands_enabled() and v.sim.roster_enabled() and v.sim.map.get_script()==Map and v.sim.map.mirror_layout_id==Map.OPENLANDS_IDS.get(v.sim.players.size(),"") and LIMITS.has(v.sim.players.size())
+ return v!=null and v.sim!=null and not v.title_active and not v.staff_overview and preload("res://frontier_v19_civic_crossroads_product_geometry_scope.gd").exact(v.sim) and v.sim.openlands_enabled() and v.sim.roster_enabled() and v.sim.map.get_script()==Map and v.sim.map.mirror_layout_id==Map.OPENLANDS_IDS.get(v.sim.players.size(),"") and LIMITS.has(v.sim.players.size())
 func center_key(c:Vector2i)->Vector2i:
  return Vector2i(2*c.x+c.y,3*c.y) if layout.hex else c*2
 func position(key:Vector2i)->Vector2:

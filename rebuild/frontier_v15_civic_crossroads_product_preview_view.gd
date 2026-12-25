@@ -2,11 +2,13 @@ extends "res://frontier_v9_pocket_console_restore_base.gd"
 ## Explicit separate fresh no-slot pocket scenario; not old V9/Openlands.
 const FlagModel=preload("res://frontier_v15_civic_crossroads_match.gd")
 const FlagAI=preload("res://frontier_v15_civic_crossroads_bounded_ai.gd")
-const Versions=preload("res://frontier_v16_civic_crossroads_product_versions.gd")
+const Versions=preload("res://frontier_v19_civic_crossroads_product_versions.gd")
+const TimberInitial=preload("res://frontier_v17_civic_crossroads_timber_initial.gd")
+var next_variant:int=Versions.NEW
 const FreshAI=preload("res://frontier_v16_civic_crossroads_affordable_ai.gd")
 const InitialTemplate=preload("res://frontier_v15_civic_crossroads_initial_template.gd")
 func _lab_scope()->bool:
-	return SaveScope.ordinary_active_for(self) and lab_ready and sim!=null and sim.get_script()==FlagModel and sim.roster_enabled() and sim.satellite_enabled() and realm_difficulty=="normal"
+	return SaveScope.ordinary_active_for(self) and lab_ready and sim!=null and Versions.map_scope(sim) and sim.roster_enabled() and sim.satellite_enabled() and realm_difficulty=="normal"
 
 ## Exact typed guarded route only; not old V9/ordinary Openlands.
 func exact_open_pad_fallback_active()->bool:
@@ -33,7 +35,10 @@ func start_lab(count:int,wide:bool)->bool:
 	if not SaveScope.enabled() or not wide or not SaveScope.count_allowed(count) or not title_active or transition_pending:return false
 	if not Precinct.ready() or not GrandControls.assets_ready() or not StorehouseArt.prepare() or not ResourceLoader.exists("res://ui/storehouse.svg"):
 		lab_error="required recovered game art unavailable";lab_status.text=lab_error;return false
-	var next=InitialTemplate.fresh(count)
+	var chosen:int=next_variant
+	next_variant=Versions.NEW
+	if chosen not in [Versions.NEW,Versions.TIMBER]:return false
+	var next=TimberInitial.fresh(count) if chosen==Versions.TIMBER else InitialTemplate.fresh(count)
 	if next==null or not next.roster_enabled():
 		lab_error="typed Crossroads setup rejected";lab_status.text="地圖未通過";return false
 	set_process(false)
@@ -45,7 +50,7 @@ func start_lab(count:int,wide:bool)->bool:
 	var ok:=rebuild_map_view("grand_estates_realm","stronghold")
 	if not ok:
 		lab_ready=false;_show_lab_menu();return false
-	bots=FreshAI.new(sim,seat,1)
+	bots=Versions.TimberAI.new(sim,seat,1) if chosen==Versions.TIMBER else FreshAI.new(sim,seat,1)
 	enable_bots=true
 	if not _lab_scope() or not Versions.controller(sim,bots) or not bots._selected(1) or is_instance_valid(pause_ui.save_button):
 		lab_error="new runtime scope rejected";_show_lab_menu();return false
@@ -93,7 +98,7 @@ func restore_lab_text(text:String)->bool:
 func restore_lab_witness(_w,_count:int,_sha:String)->bool:return false
 
 func _mount_regional_verified(r:Dictionary,ver:int=0)->bool:
-	if not r.get("ok",false) or ver not in [Versions.OLD,Versions.NEW] or Versions.version(r.bot)!=ver or not Versions.controller(r.model,r.bot) or not Precinct.ready() or not GrandControls.assets_ready() or not StorehouseArt.prepare():return false
+	if not r.get("ok",false) or ver not in [Versions.OLD,Versions.NEW,Versions.TIMBER] or Versions.version(r.bot)!=ver or not Versions.controller(r.model,r.bot) or not Precinct.ready() or not GrandControls.assets_ready() or not StorehouseArt.prepare():return false
 	set_process(false)
 	sim=r.model;realm_difficulty="normal";lab_count=sim.players.size();lab_wide=true;lab_ready=true;lab_error=""
 	enable_bots=true
@@ -134,6 +139,12 @@ func compact_v9_slot_active()->bool:return false
 
 func refresh_result():
 	super.refresh_result()
-	if _lab_scope() and sim.winner>=0 and Versions.version(bots)==Versions.OLD and is_instance_valid(debrief):
+	if _lab_scope() and sim.winner>=0 and Versions.version(bots) in [Versions.OLD,Versions.TIMBER] and is_instance_valid(debrief):
 		var again:=debrief.layer.find_child("DebriefRematch",true,false) as Button
-		if is_instance_valid(again):again.text="再戰（新版）"
+		if is_instance_valid(again):again.text="再戰（木材前線）" if Versions.version(bots)==Versions.TIMBER else "再戰（新版）"
+
+func command(action:String):
+	if action=="rematch" and _lab_scope() and sim.winner>=0 and Versions.version(bots)==Versions.TIMBER:
+		var count:=lab_count;var wide:=lab_wide
+		_show_lab_menu();next_variant=Versions.TIMBER;start_lab(count,wide);return
+	super.command(action)
