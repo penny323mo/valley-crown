@@ -1,0 +1,41 @@
+name: Publish canonical16 exact approved attested R113 High Marches cancel parent 5acc8380 raw asset tag only (no Pages)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/r113-cancel-5acc8380-raw-asset/approved.json
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: vc-r113-cancel-5acc83803a716065-immutable-raw-asset
+  cancel-in-progress: false
+jobs:
+  asset-only:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact separately approved sole-file lease and anonymous raw readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd .github/vc-artifact/r113-cancel-5acc8380-raw-asset
+          sha256sum -c SHA256SUMS
+          bash publish_once.sh "${RUNNER_TEMP}/vc-r113-cancel-5acc8380-public-raw"
+      - name: Record actual raw origin receipt and exact proof only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vc-r113-cancel-5acc83803a716065-public-raw-receipt
+          path: |
+            ${{ runner.temp }}/vc-r113-cancel-5acc8380-public-raw/activation-proof.json
+            ${{ runner.temp }}/vc-r113-cancel-5acc8380-public-raw/input-proof.json
+            ${{ runner.temp }}/vc-r113-cancel-5acc8380-public-raw/local-git-proof.json
+            ${{ runner.temp }}/vc-r113-cancel-5acc8380-public-raw/tag-readback.json
+            ${{ runner.temp }}/vc-r113-cancel-5acc8380-public-raw/raw-receipt.json
+          if-no-files-found: error
+          retention-days: 14
