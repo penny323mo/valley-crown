@@ -1,0 +1,111 @@
+name: Private actual Civic4 frozen browser pair (no publication)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/vc-qa/r126-frozen-web/approved.json']
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: valley-crown-private-r126-frozen-web
+  cancel-in-progress: false
+jobs:
+  actual-web:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact reviewed QA source and one approved marker
+        run: |
+          set -eu
+          Q=.github/vc-qa/r126-frozen-web
+          test "$(git diff --name-only HEAD^ HEAD)" = "$Q/approved.json"
+          cd "$Q"
+          test -f approved.json
+          python3 - <<'PY'
+          import json,hashlib,re
+          from pathlib import Path
+          a=json.loads(Path('approved.json').read_bytes())
+          assert a['approved_scope']=='actual-private-frozen-civic4-r116-r120-r126-no-publish'
+          assert a['publish'] is False and a['release_ready'] is False
+          assert a['image']=='node:24.24.0-trixie@sha256:66535e914b6d0423303e53d66b90cf7be93b2a7b2698ae898d3c41006074ba72'
+          assert a['actual_dependency_preflight_sha256']==hashlib.sha256(Path('actual-public-dependency-preflight.json').read_bytes()).hexdigest()
+          assert a['reviewed_payload_sha256']==hashlib.sha256(Path('SHA256SUMS').read_bytes()).hexdigest()
+          PY
+          sha256sum -c SHA256SUMS
+      - name: Materialize exact official artifact arms (runner only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r126-frozen-web"
+          mkdir -p "$RUNNER_TEMP/vc-frozen-work/qa"
+          cp "$Q"/{actual_frozen_pair.cjs,civic-pair-slot-inspect.cjs,actual-ui-anchor-templates.json,genuine-seed-state.json,run_in_debian.sh,pins.json,npm-public-pins.jsonl} "$RUNNER_TEMP/vc-frozen-work/qa/"
+          python3 "$Q/materialize_official.py" "$Q/pins.json" "$RUNNER_TEMP/vc-frozen-work/sites"
+      - name: Run genuine raw touchscreen frozen comparisons (no game hooks)
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r126-frozen-web"
+          IMAGE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["image"])' "$Q/approved.json")
+          docker pull "$IMAGE"
+          docker run --rm --platform linux/amd64 -v "$RUNNER_TEMP/vc-frozen-work:/work" "$IMAGE" bash /work/qa/run_in_debian.sh
+      - name: Retain only actual small screenshots, environment and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-r126-private-frozen-browser-actual-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-frozen-work/evidence/
+            ${{ runner.temp }}/vc-frozen-work/environment/
+          if-no-files-found: warn
+          retention-days: 14
+  actual-headless:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact reviewed QA source and one approved marker
+        run: |
+          set -eu
+          Q=.github/vc-qa/r126-frozen-web
+          test "$(git diff --name-only HEAD^ HEAD)" = "$Q/approved.json"
+          cd "$Q"
+          test -f approved.json
+          python3 - <<'PY'
+          import json,hashlib,re
+          from pathlib import Path
+          a=json.loads(Path('approved.json').read_bytes())
+          assert a['approved_scope']=='actual-private-frozen-civic4-r116-r120-r126-no-publish'
+          assert a['publish'] is False and a['release_ready'] is False
+          assert a['image']=='node:24.24.0-trixie@sha256:66535e914b6d0423303e53d66b90cf7be93b2a7b2698ae898d3c41006074ba72'
+          assert a['actual_dependency_preflight_sha256']==hashlib.sha256(Path('actual-public-dependency-preflight.json').read_bytes()).hexdigest()
+          assert a['reviewed_payload_sha256']==hashlib.sha256(Path('SHA256SUMS').read_bytes()).hexdigest()
+          PY
+          sha256sum -c SHA256SUMS
+      - name: Actual official R126 frozen state cold reconstruction (no overlay)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: '17862827120'
+          ARTIFACT_BYTES: '66659421'
+          ARTIFACT_SHA: '73578c5583add6c4c57c01f0beb0c0704c289fb05390f7c4246baebf3d27a607'
+          RUN_ID: '51822049904'
+          ACTIVATION: '21920c667ed820d7944e1ccd0290f766426e8297'
+          PCK_SHA: '4c4819d0ad3c2d6e158d61b9cea0ad4682d34ecba1f8976aa5874b47a32905eb'
+          PCK_BYTES: '57169996'
+        run: bash .github/vc-qa/r126-frozen-web/run_exact_remote_frozen_qa.sh "$RUNNER_TEMP/vc-r126-frozen-headless"
+      - name: Retain actual small headless receipts only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-r126-private-frozen-headless-actual-NOT-PUBLIC
+          path: ${{ runner.temp }}/vc-r126-frozen-headless/evidence/
+          if-no-files-found: warn
+          retention-days: 14
