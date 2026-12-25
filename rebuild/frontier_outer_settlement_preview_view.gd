@@ -1,0 +1,98 @@
+extends "res://frontier_v9_pocket_console_restore_base.gd"
+## Explicit separate fresh no-slot pocket scenario; not old V9/Openlands.
+const FlagModel=preload("frontier_outer_settlement_match.gd")
+const FlagAI=preload("frontier_outer_settlement_ai.gd")
+func _lab_scope()->bool:
+	return lab_ready and sim!=null and sim.get_script()==FlagModel and sim.players.size() in [2,4,6] and sim.roster_enabled() and sim.satellite_enabled() and realm_difficulty=="normal"
+
+## Exact six-player opening-ready route. Preserve R035 legal open-pad reason fallback.
+func exact_open_pad_fallback_active()->bool:
+	return SaveScope.enabled() and _lab_scope() and lab_wide and not staff_overview
+
+func _show_lab_menu():
+	set_process(false);lab_ready=false;title_active=true;lab_count=0
+	if is_instance_valid(world):remove_child(world);world.queue_free()
+	for level in get_children():
+		if level is CanvasLayer:remove_child(level);level.queue_free()
+	world=null;pause_ui=null;debrief=null;bots=null
+	lab_menu=CanvasLayer.new();lab_menu.name="PrivatePocketFlagMenu";add_child(lab_menu)
+	var root:=ColorRect.new();root.color=Color("#15211b");lab_menu.add_child(root);root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var box:=VBoxContainer.new();root.add_child(box);box.set_anchors_preset(Control.PRESET_CENTER);box.offset_left=-345;box.offset_right=345;box.offset_top=-210;box.offset_bottom=210;box.add_theme_constant_override("separation",12)
+	var title:=Label.new();locale.label(title,"title");title.text="霧谷王旗｜外圍據點";title.add_theme_font_size_override("font_size",39);title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;box.add_child(title)
+	lab_status=Label.new();locale.label(lab_status);lab_status.text="全新大型資源地圖，據點提供有限視野｜不儲存";lab_status.add_theme_font_size_override("font_size",22);lab_status.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;box.add_child(lab_status)
+	for wide:bool in [true]:
+		var row:=HBoxContainer.new();row.add_theme_constant_override("separation",12);box.add_child(row)
+		for n:int in [2,4,6]:
+			var b:=Button.new();b.name="NewPockets"+str(n);locale.button(b);b.text="據點 "+str(n)+"人";b.custom_minimum_size=Vector2(216,78);b.size_flags_horizontal=Control.SIZE_EXPAND_FILL;row.add_child(b)
+			b.pressed.connect(start_lab.bind(n,wide))
+
+func start_lab(count:int,wide:bool)->bool:
+	if not SaveScope.enabled() or not wide or count not in [2,4,6] or not title_active or transition_pending:return false
+	if not Precinct.ready() or not GrandControls.assets_ready() or not StorehouseArt.prepare() or not ResourceLoader.exists("res://ui/storehouse.svg"):
+		lab_error="required recovered game art unavailable";lab_status.text=lab_error;return false
+	var next=FlagModel.new()
+	var profile:String=FlagModel.SETTLEMENT_PROFILE
+	var identity:String=FlagModel.OPEN_MODEL_IDS[count]
+	if not next.setup(count,"grand_estates_realm","stronghold","belt","plain",MatchModel.VALLEY_COMPACT_HALL_COMBAT,0,profile,identity) or not next.roster_enabled():
+		lab_error=next.open_failure
+		lab_status.text="地圖未通過："+lab_error;return false
+	set_process(false)
+	if sim!=null and sim.watchtower_fired.is_connected(on_tower_fired):sim.watchtower_fired.disconnect(on_tower_fired)
+	sim=next;realm_difficulty="normal";lab_count=count;lab_wide=wide;lab_ready=true;lab_error=""
+	# Parent view renderer/HUD uses actual model, but do not create its old
+	# typed bot/old save UI. Install exact new bot before first process tick.
+	enable_bots=false
+	var ok:=rebuild_map_view("grand_estates_realm","stronghold")
+	if not ok:
+		lab_ready=false;_show_lab_menu();return false
+	bots=FlagAI.new(sim,seat,1)
+	enable_bots=true
+	if not _lab_scope() or not SaveScope.controller(sim,bots) or not bots._selected(1) or is_instance_valid(pause_ui.save_button):
+		lab_error="new runtime scope rejected";_show_lab_menu();return false
+	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="外圍據點｜不儲存"
+	set_process(true)
+	return true
+
+func refresh_sight():
+	var sources:Array=[]
+	for ally in sim.players:
+		if ally.hp>0.0 and sim.allied(seat,ally.seat):
+			sources.append([ally.entry,10])
+			sources.append([ally.entry,-1,ally.seat])
+	for actor in sim.people.values():
+		if actor.hp>0.0 and sim.players[actor.seat].hp>0.0 and sim.allied(seat,actor.seat):
+			sources.append([actor.pos,8])
+	for center:Vector2i in sim.tower_sight_sources(seat):sources.append([center,MatchModel.WATCHTOWER_SIGHT])
+	if _lab_scope():
+		for center:Vector2i in sim.pocket_flag_sight_sources(seat):sources.append([center,FlagModel.FLAG_LOCAL_SIGHT])
+	if sources==sight_sources:return
+	sight_sources=sources
+	# Source list retains its ordinary exact order; model state stays
+	# untouched. Only the final union can dirty texture work.
+	if not dirty_sight.apply(sources,sim.map,sim.home_sight_indices):return
+	sight_now=dirty_sight.now
+	sight_then=dirty_sight.explored
+	var sight_image:=Image.create_from_data(sim.map.width,sim.map.width,false,Image.FORMAT_R8,dirty_sight.pixels)
+	sight_texture.update(sight_image)
+	terrain_art.update_soft_sight(sight_image)
+	update_map_bitmap()
+
+
+# Separate fresh-scene restore entry, not a generic legacy slot.
+# Existing title/save routes untouched; no ordinary Save/Continue button
+# exposed before explicit candidate qualification.
+const SaveScope=preload("frontier_outer_settlement_save_scope.gd")
+const SaveView=preload("frontier_outer_settlement_view_checkpoint.gd")
+func restore_lab_text(text:String)->bool:
+	if not SaveScope.enabled() or not title_active or transition_pending or staff_overview or _pocket_restoring:return false
+	var r:Dictionary=SaveView.new().decode(text)
+	if not r.get("ok",false) or not SaveScope.controller(r.model,r.bot) or not Precinct.ready() or not GrandControls.assets_ready() or not StorehouseArt.prepare():return false
+	set_process(false)
+	sim=r.model;realm_difficulty="normal";lab_count=sim.players.size();lab_wide=true;lab_ready=true;lab_error=""
+	enable_bots=true
+	_pocket_restoring=true
+	var ok:=rebuild_map_view("grand_estates_realm","stronghold",r)
+	_pocket_restoring=false
+	if not ok or not _lab_scope() or not match_paused or not SaveScope.controller(sim,bots) or not sight_now==r.current or not sight_then==r.explored:
+		lab_ready=false;_show_lab_menu();return false
+	return true

@@ -57,6 +57,13 @@ func _ready():
 			return
 		match_view=ready.instantiate()
 		match_view.boot_title=false
+	elif args==PackedStringArray(["--pocket-outer-settlement-save-v1"]):
+		var outer:=load("res://frontier_outer_settlement_title.tscn") as PackedScene
+		if outer==null:
+			push_error("Outer settlement route unavailable")
+			return
+		match_view=outer.instantiate()
+		match_view.boot_title=false
 	else:
 		match_view=Team.instantiate()
 		match_view.boot_title=not "--legacy-classic" in OS.get_cmdline_user_args()
