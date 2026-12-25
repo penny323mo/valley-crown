@@ -1,0 +1,75 @@
+name: Build exact Civic forest cold guard reference only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-forest-cold-guard/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-forest-cold-guard/approved.json ]]
+          test -s .github/vc-artifact/civic-forest-cold-guard/approved.json
+          cd .github/vc-artifact/civic-forest-cold-guard
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-civic-forest-cold-guard-verifier"
+          "$RUNNER_TEMP/vc-civic-forest-cold-guard-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-civic-forest-cold-guard-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: d710830481bd6e2eb8563458edbc4e47b1581920
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source-only import and dual official export, prior45 raw scenes and UID exact, sole forest canopy GDC changed, no deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-forest-cold-guard/build-ci.sh "$RUNNER_TEMP/vc-civic-forest-cold-guard-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-forest-cold-guard-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-civic-forest-cold-guard-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-civic-forest-cold-guard-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-civic-forest-cold-guard-reference/cache-application.json
+            ${{ runner.temp }}/vc-civic-forest-cold-guard-reference/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-civic-forest-cold-guard-reference-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-civic-forest-cold-guard-reference/official/index.pck
+            ${{ runner.temp }}/vc-civic-forest-cold-guard-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-forest-cold-guard-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-civic-forest-cold-guard-reference/*.log
+            ${{ runner.temp }}/vc-civic-forest-cold-guard-reference/*.exit
+            ${{ runner.temp }}/vc-civic-forest-cold-guard-reference/main-*.json
+          if-no-files-found: warn
+          retention-days: 14
