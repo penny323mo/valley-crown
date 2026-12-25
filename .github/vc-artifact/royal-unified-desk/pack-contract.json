@@ -1,0 +1,73 @@
+{
+  "donor_actual_artifact": {
+    "activation_commit": "e1d5097a268fc2327e5051a16644b1377ad62798",
+    "actual_independent_artifact_pass": true,
+    "artifact_id": 17841500303,
+    "cache_application_sha256": "1aca477f0cc2a43ea42188a0e77fd2101837a1ae45c48e95866961c70963dc51",
+    "independent_audit_sha256": "13eca88b626482f00fe69f95ad066b13198c208630be4c7ad4812dd75a80c0ad",
+    "inner": {
+      "bytes": 64132621,
+      "sha256": "f9e864a46c7cafbeb29e473e08917fda49aa86e5279d3db1111cb44a2c9a72e7"
+    },
+    "job_id": 160032688232,
+    "name": "royal-adaptive-exact-reference-NOT-PUBLIC",
+    "outer": {
+      "bytes": 64719853,
+      "sha256": "9b6657ae580f4863422fb548c2ba47089965ffe8771579e490c1da6e7d8117b3"
+    },
+    "pack": {
+      "bytes": 55178016,
+      "sha256": "1cba01359ceb5dbe43becbf987a74d987380a54cb7b5f1463e3201a70646f93c"
+    },
+    "pack_audit_sha256": "2773ccd16d836abf190a1adfcce39ecfcd06eb7d8a862647cc7b4984fc1baf20",
+    "reference_audit_sha256": "813030d23e0ddc4b2ba95923f7db8fb4ab7b0cd71171c88ab26f9146fdbd2baa",
+    "run_id": 51766221595
+  },
+  "exact_other_old_entries_expected": 1425,
+  "expected_additions": [],
+  "expected_changed_old": [
+    "frontier_v10_regional_royal_product_landscape_view.gdc"
+  ],
+  "expected_pck_count": 1426,
+  "expected_scene_count": 42,
+  "expected_shell_count": 14,
+  "expected_site_files": 60,
+  "expected_uid_count": 683,
+  "native_scope": "R080 prior Royal/River actual UI tests, not integrated Adaptive source; exact source/official export candidate preserves all Adaptive donor payloads except sole view GDC",
+  "new_uid_source": {},
+  "old_uid_exact": true,
+  "prospective_donor_source_commit": "53f01a4f3af25462ba9a71250da6536c43d77719",
+  "prospective_donor_source_tree": "6cc8ce364a981e8fc10ed3030dfd6ed5dfafb2a1",
+  "publish": false,
+  "release_ready": false,
+  "schema": "vc-royal-unified-desk-pack-contract-v1",
+  "source_commit": "923eab473ffad6050e4c63c2767a02ba6af547ad",
+  "source_count": 1430,
+  "source_manifest_sha256": "7661a0d64729604e87d4bc79194eab1d8540e7972733c43e3d83946cc7d19d98",
+  "source_only_single_changed_view": true,
+  "source_tree": "a74df836acc17312c4837e82e61cf4d0bb42bd2a",
+  "unchanged_notice_files": [
+    "art/REALM-THIRD-PARTY-NOTICES.txt",
+    "art/GODOT-COPYRIGHT.txt",
+    "art/LANDSCAPE-CREDITS.md",
+    "art/GODOT-LEGACY-NOTICES.txt",
+    "art/ASSET-CREDITS.md",
+    "art/GODOT-LICENSE.txt",
+    "art/frontier_donor/ASSET-CREDITS.txt",
+    "art/strongholds/stone-keep-ensemble-credits.txt",
+    "art/strongholds/forecourt/SOURCE-CREDITS.md",
+    "art/frontier_units/licenses/quaternius-ual2.txt",
+    "art/frontier_units/licenses/quaternius-outfits.txt",
+    "art/frontier_units/licenses/kaykit-animations.txt",
+    "art/frontier_units/licenses/quaternius-base.txt",
+    "art/frontier_units/licenses/quaternius-ual.txt",
+    "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+    "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+    "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+    "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+    "ui/WOODLOT-PORTRAIT-CREDITS.md",
+    "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+    "ui/fonts/NOTO-LICENSE.txt",
+    "ui/fonts/ROYAL-FONT-CREDITS.md"
+  ]
+}
