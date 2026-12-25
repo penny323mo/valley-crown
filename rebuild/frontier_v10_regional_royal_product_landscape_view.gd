@@ -9,6 +9,12 @@ const DistrictForest=preload("res://frontier_v9_r043_woodland_shell.gd")
 const DistrictLandscape=preload("res://frontier_v9_r043e_district_contact.gd")
 const Folio=preload("res://frontier_v10_regional_command_folio.gd")
 const DeskFrame=preload("res://frontier_realm_field_folio.gd")
+const CrownRuins=preload("res://frontier_neutral_crown_precinct.gd")
+var neutral_crown_ruins
+var neutral_crown_attempted:=false
+var neutral_crown_ready:=false
+var neutral_crown_sight:Array=[]
+var neutral_crown_staff:=false
 var lower_desk:Panel
 var moved_wide_pager:=false
 var folio:Control
@@ -50,7 +56,28 @@ func _release_landscape_art()->void:
 	product_landscape=null
 	if terrain_art!=null:terrain_art.set_staff_overview(staff_overview)
 	if sim!=null and not title_active and is_instance_valid(camera):refresh_stronghold_markers()
+func _crown_route()->bool:
+	return neutral_crown_ready and sim!=null and terrain_art!=null and SaveScope.enabled() and _lab_scope() and not title_active and sim.players.size() in [2,4,6] and sim.map.landscape_profile=="plain" and is_instance_valid(world)
+func _release_crown():
+	if neutral_crown_ruins!=null:
+		neutral_crown_ruins.release();neutral_crown_ruins=null
+	neutral_crown_attempted=false;neutral_crown_ready=false;neutral_crown_sight.clear()
+func _refresh_crown():
+	if not _crown_route():
+		if neutral_crown_ruins!=null:_release_crown()
+		return
+	if neutral_crown_ruins==null and not neutral_crown_attempted:
+		neutral_crown_attempted=true
+		var candidate=CrownRuins.new()
+		if candidate.mount(self):
+			neutral_crown_ruins=candidate;neutral_crown_sight=sight_sources.duplicate(true);neutral_crown_staff=staff_overview
+		else:push_warning("Neutral Crown lawful gatehouse art held: "+candidate.failure)
+	if neutral_crown_ruins!=null and (neutral_crown_sight!=sight_sources or neutral_crown_staff!=staff_overview):
+		neutral_crown_ruins.refresh(self,true)
+		neutral_crown_sight=sight_sources.duplicate(true);neutral_crown_staff=staff_overview
 func _show_lab_menu():
+	_release_crown()
+	if is_instance_valid(lower_desk):lower_desk.hide()
 	if is_instance_valid(battle_console_clock):battle_console_clock.hide()
 	# Title teardown disables processing and removes the old world before
 	# another refresh. Release scoped materials while that world is live.
@@ -58,10 +85,13 @@ func _show_lab_menu():
 	product_landscape_attempted=false
 	super._show_lab_menu()
 func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->bool:
+	_release_crown()
 	_release_landscape_art()
 	product_landscape_attempted=false
 	if not super.rebuild_map_view(profile,dev_map,restored):return false
 	_update_product_landscape()
+	neutral_crown_ready=true
+	_refresh_crown()
 	return true
 func _update_product_landscape()->void:
 	if not _bounded_landscape_route() or terrain_art==null or not is_instance_valid(world):
@@ -89,8 +119,12 @@ func present_troop(view:Node3D,a:Dictionary,delta:float)->void:
 
 func refresh(delta:float):
 	super.refresh(delta)
+	_refresh_crown()
 	_update_product_landscape()
 	_refresh_battle_console_clock()
+func refresh_sight():
+	super.refresh_sight()
+	_refresh_crown()
 func facility_at(ground:Vector3,ray:Vector3)->int:
 	# Check the footprint and the roof projection. Security still comes
 	# from the same seat-owned, finished-site gate used by sim.train.
