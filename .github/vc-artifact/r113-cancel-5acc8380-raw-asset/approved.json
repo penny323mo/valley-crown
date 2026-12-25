@@ -1,0 +1,125 @@
+{
+  "actual_raw_browser_qualification": {
+    "actual_r113_core": {
+      "actual_banks_before_after": [
+        [
+          115,
+          110,
+          24
+        ],
+        [
+          179,
+          190,
+          80
+        ]
+      ],
+      "actual_baseline_save_sha256": "f75779078ab1ca64fca1e625e6a498dc4054c7605aa597b3f0057f3273a436c5",
+      "actual_cancel_save_sha256": "b6d298995922f779e2aee8b0c742ecfaa212a18784286ef760e47286b41aa16e",
+      "actual_credits": [
+        64,
+        80,
+        56
+      ],
+      "actual_header_targets_44plus_before_after": true,
+      "actual_new6": true,
+      "actual_own_sites_flags_empty": true,
+      "actual_portrait_landscape_retained_pending": true,
+      "actual_raw_cancel_qualified": true,
+      "actual_receipt_sha256": "6fac805e5ee4990351320edecb91d4ed2b528bc954b4cde648547ec54ff6dda3",
+      "actual_same_seven_workers": true,
+      "actual_screenshot_sha256": {
+        "001-actual-fresh-title.png": "88c443f75afaac51ddc96451d7e19a54447c4ef0f7b02c218bff347c81724212",
+        "002-actual-fresh-ordinary-primary.png": "5312b5a8abaf21f3e7360382ba718ae854e4ed872206be83948057b17721ad36",
+        "003-actual-fresh-marches-title.png": "9e3fd3441d23389d5cb21dcab4ac30c8225380688371d991c936f51c7b16418b",
+        "004-actual-fresh-frontier-v3-title.png": "efc84daba22b554424066bd03c9fd2f80f293734931ae3271317a657415ad257",
+        "005-actual-fresh-actual-field.png": "ce19f248d0168cd3a35d838ae1e6df69ca7bb3a66ad9d821e4988b98b08181d0",
+        "006-actual-baseline-pause.png": "2e6a3b815542536a7528219b24da49e3de843edbe3e5de64e3e8df7ecaa806c4",
+        "007-baselineSave-save-dialog.png": "35bf8b28ed825cfedbe2e93e75016aba025cfb32c5fcef524bad98dd7973524f",
+        "008-baselineSave-actual-written-paused.png": "8ff5a2d649c9fec03bb4bcb391e668dc8ae310c35bf94bb210484d2bbc2d880b",
+        "009-actual-baseline-resume.png": "b8e70c320a17d51ac7365e0edb586465fea7169ec3b9187aa04633de2e440935",
+        "010-actual-raw-box.png": "7879f216b87b4971108901190734cb735ebdd24a64590dd132498db7d2a003f3",
+        "011-before-rotation-expand.png": "a1622a6447455246557e813738251552f5352ce979893738fd2c33e0e0606d9c",
+        "012-before-rotation-arm.png": "a1fb9eff868e5e8d59143ae4253a0765ee8bb8de2cc28b392ef378e65d0f2fcc",
+        "013-actual-portrait-pending.png": "095c9107416fdbf6d90a4b3d5606d80d6823e7c16b4cf2f44f5b42c83468e598",
+        "014-actual-landscape-return.png": "a0d469aff45eab05047a78739db3a61e86a502816030c2f3bbd88cdbac496507",
+        "015-actual-landscape-explicit-resume.png": "a667705a8f900cc26fe7c1d7bb74515eb4e6d1f9f0e35d06df99d9d075481440",
+        "016-actual-pending-cancel.png": "e0f8cd235e99f4f54c53254de270b13c57484f933d0fb994436b424dcface9f1",
+        "017-actual-after-cancel-pause.png": "328fd7c1101db545b1029ec7d22fc926f7ce2c99710274e84c84ba477b0954ba",
+        "018-cancelSave-save-dialog.png": "ca454af96fe832464856addeb97350368d4933cf813aff9906cc26762244d463",
+        "019-cancelSave-actual-written-paused.png": "f0db493d98041d1633698b0685396bbb2a83fa40d0a4b0b4fe2666a2f5b4007f"
+      },
+      "actual_ticks": [
+        33,
+        303
+      ],
+      "actual_zero_debit": [
+        0,
+        0,
+        0
+      ],
+      "dpr": 3,
+      "network_exact": true,
+      "old_nine_keys_exact": true,
+      "paid_web_claim": false,
+      "retained_duplicate_aborts": 1,
+      "screenshot_count": 19,
+      "terminal_scope_complete": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "web_cold_claim": false
+    },
+    "artifact_id": 17854385972,
+    "full_natural_match_claim": false,
+    "native_and_headless_scope_distinct_sha256": "0160530c6016216d0bc2c049a1fa0cb3ff59f8bc308ff7c3fe6baabb2677b2e9",
+    "ordinary_primary_user_args": [],
+    "physical_iphone_claim": false,
+    "public_network_claim": false,
+    "raw_pck_sha256": "5acc8380cfc9afc11115ff91a631ce19483a364ebe500c6816de765040674c77"
+  },
+  "archive": {
+    "bytes": 65557462,
+    "sha256": "0e228a9315e1d856cd8571614b806cd2b6669975884c480e0a66c43861cf22fc"
+  },
+  "artifact": {
+    "activation_commit": "f9894ab9efbbf92155cec21a4a7254e77912c0f3",
+    "artifact_id": 17854385972,
+    "cache_application": {
+      "bytes": 9411,
+      "sha256": "e3cef6bdacd1d72d0ea3557ea7a98a150f25eb20437a60c2bf147cb3d9a13240"
+    },
+    "candidate_audit": {
+      "bytes": 317064,
+      "sha256": "f9d3243e50c5d385124d88012a3d63aa5079bfa12fe2ab16357950d3eab9ee5c"
+    },
+    "job_id": 160137014302,
+    "outer": {
+      "bytes": 66185404,
+      "sha256": "e427500d417e510bf73395ced99c9306a696d72c4476d0880ea04a1e742e0ada"
+    },
+    "pack_audit": {
+      "bytes": 300897,
+      "sha256": "e80dcab6d451e30dce13a92e0beb5c3dfefb1c2e2c5799e5567dc42861adf32d"
+    },
+    "run_id": 51798829919
+  },
+  "artifact_only": true,
+  "base_commit": "f9894ab9efbbf92155cec21a4a7254e77912c0f3",
+  "base_tree": "1d0b8e4b0206abd30c96110403c6f278ed75742c",
+  "install_tree": "246edb0a262021b28e7dae69eab9c3ac08998eab",
+  "orphan": {
+    "commit": "694fbf5109463c3f5d47915634e7736ef741b222",
+    "entries": 40,
+    "tree": "769d99bba17576316275a31e6d982909deb6e32a"
+  },
+  "pack": {
+    "bytes": 56669756,
+    "sha256": "5acc8380cfc9afc11115ff91a631ce19483a364ebe500c6816de765040674c77"
+  },
+  "publish_pages": false,
+  "schema": "vc-r113-cancel-5acc8380-public-raw-asset-approval-v1",
+  "source_commit": "a505bbe296ec7296085c5e3f4503622d105d7cca",
+  "source_tree": "d9eee52fb20ac2bfe6c4f22235f080278685ea2a",
+  "tag": "vc-web-5acc8380cfc9afc1"
+}
