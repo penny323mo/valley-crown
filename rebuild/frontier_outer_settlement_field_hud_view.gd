@@ -1,6 +1,7 @@
 extends "frontier_outer_settlement_title_view.gd"
 ## Guarded route only. Presentation overlay; codecs, model, bot, save keys,
 ## existing control signals, touch, camera and old routes remain unchanged.
+const OuterGuide=preload("frontier_outer_settlement_guide.gd")
 const FieldHUD=preload("res://frontier_v9_pocket_guarded_field_hud.gd")
 var field_hud_layout:Dictionary={}
 func make_ui():
@@ -42,6 +43,10 @@ var outer_hire_button:Button
 var outer_cancel_worker_button:Button
 var outer_abandon_button:Button
 var outer_confirm:=""
+var outer_guide_build:Dictionary={}
+var outer_guide_local:Dictionary={}
+var outer_guide_marker:MeshInstance3D
+var outer_guide_cells:Array=[]
 func outer_full_sight(i:int)->bool:
 	if not _lab_scope() or i<0 or i>=sim.sites.size():return false
 	var s:Dictionary=sim.sites[i]
@@ -57,6 +62,8 @@ func outer_afford(cost:Array)->bool:
 	return true
 func mount_outer_controls():
 	outer_confirm=""
+	outer_guide_build.clear();outer_guide_local.clear();outer_guide_cells.clear()
+	outer_guide_marker=null
 	outer_build_button=order_button("前線村落","outer_build","res://ui/house.svg")
 	outer_hire_button=order_button("村民","outer_hire","res://ui/villager.svg")
 	outer_cancel_worker_button=order_button("取消村民","outer_cancel_worker")
@@ -77,15 +84,18 @@ func refresh_outer_controls():
 	var armed:bool=pending==sim.SETTLEMENT_KIND
 	var worker:bool=picked_units().any(func(id):return not sim._actor(seat,id,true).is_empty())
 	outer_build_button.visible=i<0 and deck_category=="build" and (worker or armed)
-	outer_build_button.text="取消村落" if armed else ("前線村落" if sim.players[seat].age>=2 else "需時代II")
-	outer_build_button.disabled=not armed and (not worker or sim.players[seat].age<2 or not sim._slot_available(seat) or not outer_afford(sim.SETTLEMENT_SPEC.cost))
+	outer_guide_build=OuterGuide.build(sim,seat,picked_units(),visible_now)
+	outer_build_button.text="取消村落" if armed else outer_guide_build.get("caption","前線村落")
+	outer_build_button.tooltip_text=outer_guide_build.get("detail","")
+	outer_build_button.disabled=not armed and (not worker or not outer_guide_build.get("ready",false))
 	outer_hire_button.hide();outer_cancel_worker_button.hide();outer_abandon_button.hide()
-	if i<0:outer_confirm="";return
+	if i<0:outer_confirm="";outer_guide_local.clear();return
 	var s:Dictionary=sim.sites[i]
 	outer_hire_button.visible=s.done
-	var room:bool=sim.worker_population(seat)+int(sim.players[seat].worker_ready>0)+sim._local_reservations(seat)<sim.worker_cap(seat)
-	outer_hire_button.disabled=not sim._ready_site(seat,i) or s.local_pending or not room or not outer_afford(sim.WORKER_COST)
-	outer_hire_button.text="排隊中" if s.local_pending else ("人口上限" if not room else "村民")
+	outer_guide_local=OuterGuide.local(sim,seat,i,visible_now)
+	outer_hire_button.disabled=not outer_guide_local.get("ready",false) or not sim._ready_site(seat,i)
+	outer_hire_button.text=outer_guide_local.get("caption","村民")
+	outer_hire_button.tooltip_text=outer_guide_local.get("detail","")
 	outer_cancel_worker_button.visible=s.local_pending
 	outer_cancel_worker_button.text="再點確認" if outer_confirm=="outer_cancel_worker" else "取消村民"
 	outer_abandon_button.show()
@@ -105,7 +115,7 @@ func _command_original(action:String):
 			pending="";status="已取消建造前線村落。";return
 		if not is_instance_valid(outer_build_button) or outer_build_button.disabled:return
 		pending=sim.SETTLEMENT_KIND;rally_mode=false;selected_facility=-1;deck_category="build"
-		status="據點附近可見空地｜未付款"
+		status="旗外4-7格可見空地｜未付款"
 		return
 	var i:=outer_selected_site()
 	if i<0:return
@@ -129,7 +139,7 @@ func _point_original(screen:Vector2):
 		for id:int in picked_units():
 			if sim.build_open(seat,id,sim.SETTLEMENT_KIND,cell):
 				status="已付款，村民出發建造前線村落。";grand_controls.build_site=sim.sites.size()-1;pending="";compact_grid_after_order();return
-	status="揀可見空地，未付款。"
+	status="旗外4-7格可見空地｜未付款。"
 func facility_name(kind:String)->String:
 	return "前線村落" if _lab_scope() and kind==sim.SETTLEMENT_KIND else super.facility_name(kind)
 func facility_at(ground:Vector3,ray:Vector3)->int:
@@ -205,15 +215,52 @@ func restrict_enemy_tower(i:int)->bool:
 	return true
 func refresh_realm_card(summary:String):
 	super.refresh_realm_card(summary)
+	if not _lab_scope() or staff_overview or sim.winner>=0:return
 	var i:=outer_selected_site()
-	if i<0:return
-	var s:Dictionary=sim.sites[i]
-	realm_card_icon.texture=command_portrait("house");realm_card_icon.visible=realm_card_icon.texture!=null
-	var safe:bool=sim.frontier_flag_secure(seat,s.frontier_flag)
-	var caption:="村民35糧15木"
-	if not safe:caption="受敵停工"
-	elif not s.done:caption="建造中 %d秒"%ceili(s.remaining)
-	elif s.local_pending:caption="等待空地" if s.local_left==0 else "村民 %d秒"%ceili(float(s.local_left)/10.)
-	hint_label.text=caption;sync_realm_card_hint()
+	if i>=0:
+		var s:Dictionary=sim.sites[i]
+		realm_card_icon.texture=command_portrait("house");realm_card_icon.visible=realm_card_icon.texture!=null
+		var info:=OuterGuide.local(sim,seat,i,visible_now)
+		if not info.is_empty() and outer_confirm.is_empty():
+			hint_label.text=info.line;sync_realm_card_hint();realm_card_hint.tooltip_text=info.detail
+		return
+	var guide:=OuterGuide.build(sim,seat,picked_units(),visible_now)
+	if guide.is_empty():return
+	# Do not cover ordinary action, cargo or stock feedback. New-game
+	# generic hint and requested settlement/build context alone use the guide.
+	if pending==sim.SETTLEMENT_KIND:
+		hint_label.text=guide.line;sync_realm_card_hint();realm_card_hint.tooltip_text=guide.detail
+	elif deck_category=="build" and compact_grid_want_open and picked_units().any(func(id):return not sim._actor(seat,id,true).is_empty()) and pending.is_empty() and status.begins_with("已選") and not picked_units().any(func(id):var a:Dictionary=sim._actor(seat,id,true);return not a.is_empty() and a.cargo>0):
+		hint_label.text=guide.line;sync_realm_card_hint();realm_card_hint.tooltip_text=guide.detail
+	elif picked_units().is_empty() and selected_facility<0 and resource_inspection_info.is_empty() and status.begins_with("攻陷敵方所有主城"):
+		hint_label.text="攻陷所有敵方主城\n前線 "+guide.line.split("\n")[0];hint_label.tooltip_text=guide.detail
+func refresh_expansion_hint():
+	super.refresh_expansion_hint()
+	if not _lab_scope() or staff_overview or sim.winner>=0 or pending!=sim.SETTLEMENT_KIND:
+		if is_instance_valid(outer_guide_marker):outer_guide_marker.hide()
+		outer_guide_cells.clear();return
+	var guide:=OuterGuide.build(sim,seat,picked_units(),visible_now)
+	var cells:=OuterGuide.collar(sim,seat,guide,visible_now)
+	if cells==outer_guide_cells:return
+	outer_guide_cells=cells
+	if not is_instance_valid(outer_guide_marker):
+		outer_guide_marker=MeshInstance3D.new();outer_guide_marker.name="OuterVisibleDistanceGuide";world.add_child(outer_guide_marker)
+		var material:=StandardMaterial3D.new();material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;material.albedo_color=Color("#8fc7cc");outer_guide_marker.material_override=material
+	if cells.is_empty():outer_guide_marker.hide();return
+	# Single mesh of visible distance-edge corner marks; never a green
+	# legal-placement preview. Current sight is rechecked each refresh.
+	var mesh:=ImmediateMesh.new();mesh.surface_begin(Mesh.PRIMITIVE_LINES)
+	for cell:Vector2i in cells:
+		var p:=where(cell)+Vector3.UP*.13
+		for dx:float in [-.30,.30]:
+			for dz:float in [-.30,.30]:
+				var corner:=p+Vector3(dx,0.,dz)
+				mesh.surface_add_vertex(corner);mesh.surface_add_vertex(corner+Vector3(-signf(dx)*.12,0.,0.))
+				mesh.surface_add_vertex(corner);mesh.surface_add_vertex(corner+Vector3(0.,0.,-signf(dz)*.12))
+	mesh.surface_end();outer_guide_marker.mesh=mesh;outer_guide_marker.show()
+func compact_grid_present():
+	super.compact_grid_present()
+	if _lab_scope() and pending==sim.SETTLEMENT_KIND and is_instance_valid(compact_grid_target_label):
+		compact_grid_target_label.text="旗外4-7格"
 func refresh_deck():
 	super.refresh_deck();refresh_outer_controls()
