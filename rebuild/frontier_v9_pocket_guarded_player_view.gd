@@ -41,11 +41,17 @@ func _finish_openlands_frame(expected,base_focus:Vector3):
 	if _lab_scope():set_process(true)
 
 const MatureGate=preload("res://frontier_v9_pocket_architecture.gd")
+const CivicMass=preload("res://frontier_v9_pocket_civic_mass.gd")
+const OuterKeep=preload("res://frontier_v9_pocket_outer_keep.gd")
+var outer_keep_rows:Array=[]
+var outer_keep_failure:=""
+var civic_mass_rows:Array=[]
+var civic_mass_failure:=""
 var architecture_count:int=0
 var architecture_failure:String=""
 func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->bool:
 	var ok:=super.rebuild_map_view(profile,dev_map,restored)
-	architecture_count=0;architecture_failure=""
+	architecture_count=0;architecture_failure="";civic_mass_rows.clear();civic_mass_failure="";outer_keep_rows.clear();outer_keep_failure=""
 	if not ok or not _lab_scope() or not lab_wide or sim.get_script()!=FlagModel or staff_overview:return ok
 	for p:Dictionary in sim.players:
 		if p.team!=0:continue
@@ -54,6 +60,12 @@ func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->boo
 			push_warning("Authentic gate architecture held: "+architecture_failure)
 			return false
 		architecture_count+=1
+	if SaveScope.enabled() and sim.players.size() in [4,6]:
+		civic_mass_rows=CivicMass.mount_all(self,sim.map,sim.players,CELL)
+		if civic_mass_rows.is_empty():civic_mass_failure=CivicMass.failure # retain exact prior architecture for all seats
+		else:
+			outer_keep_rows=OuterKeep.mount_all(self,sim.map,sim.players,CELL,civic_mass_rows)
+			if outer_keep_rows.is_empty():outer_keep_failure=OuterKeep.failure # retain R029 art, do not enlarge selection
 	return true
 
 const PlayerPause=preload("res://frontier_v9_pocket_player_pause.gd")
