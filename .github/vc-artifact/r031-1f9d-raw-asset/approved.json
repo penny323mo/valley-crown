@@ -1,0 +1,64 @@
+{
+  "actual_raw_browser_qualification": {
+    "actual_native_receipt_sha256": "9d7a15fd7260e3c82fb72dfc808ca0080ebc88e1fca6da0b55278af5d187fe5f",
+    "arms": {
+      "2": {
+        "actual_all_sibling_slots_unchanged": true,
+        "actual_bounded_renewal_proof_count": 0,
+        "actual_cancel_before_confirm": true,
+        "actual_errors_count": 0,
+        "actual_natural_resume_bank_and_motion": true,
+        "actual_natural_resume_tick_progress": {
+          "from": 193,
+          "to": 336
+        },
+        "actual_raw_world_action": true,
+        "actual_save_and_cold_resume": true,
+        "actual_scope_complete": true,
+        "full_exact_served_body_and_browser_counts": true,
+        "receipt_sha256": "fa5a716b93360be0e3354b59c17f43478c530a7d02d3d67eec2296f93e6714fc",
+        "retained_pck_abort_warnings": 2
+      }
+    },
+    "artifact_id": 17813454516,
+    "local_browser_only": true,
+    "public_network_pending": true,
+    "raw_pck_sha256": "1f9dfbf1286f190a5668a200e04d90968c8e7fda61b5ea081ec60bfa084e1d45"
+  },
+  "archive": {
+    "bytes": 60607015,
+    "sha256": "12d6eac641ed7cc052a35da5d0f0ff7ab665e3e9a7d03b8de58f4eac53e8a49b"
+  },
+  "artifact": {
+    "activation_commit": "931e7b48b83f2d20fd8944e708d4bcbd42b28fc4",
+    "artifact_id": 17813454516,
+    "candidate_audit": {
+      "bytes": 233317,
+      "sha256": "e6b4a90f9137d1c08a65ee68ff84a2fd70c677d1d2b1abbc1ddccf466712a263"
+    },
+    "job_id": 159811353403,
+    "outer": {
+      "bytes": 60840604,
+      "sha256": "1ec821e03a63840432ab4fad680e8e403ce71619b0086ef4a07bcc9380fd87d0"
+    },
+    "run_id": 51697360120
+  },
+  "artifact_only": true,
+  "base_commit": "e88f74cc82b38ec5a594b53b091adbec8857bbba",
+  "base_tree": "1f4842b656d1719d51efde91de1b0ac370ef6b44",
+  "install_tree": "7a181916cc2fee624b2041f9c514c939ec8faf0c",
+  "orphan": {
+    "commit": "543dc0e720831738c26ed28a757bb7a5eb6c26fd",
+    "entries": 38,
+    "tree": "1f0f6287c2c59e1bd8180b0fc87e8994c6e07c66"
+  },
+  "pack": {
+    "bytes": 51556024,
+    "sha256": "1f9dfbf1286f190a5668a200e04d90968c8e7fda61b5ea081ec60bfa084e1d45"
+  },
+  "publish_pages": false,
+  "schema": "vc-r031-1f9d-exact-public-raw-asset-approval-v1",
+  "source_commit": "6142a3fa5445af90743840cf45f6b794ae3428fe",
+  "source_tree": "f3335748715c654b845811d9f9a5a98e1a86cc02",
+  "tag": "vc-web-1f9dfbf1286f190a"
+}
