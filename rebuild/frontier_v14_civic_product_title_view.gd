@@ -53,6 +53,12 @@ func _show_lab_menu():
 	lab_status=title_label(p,"PocketSlotStatus","大型戰場｜手動儲存｜不自動覆蓋" if enabled else "此獨立存檔未啟用",23,Vector2(10,462),Vector2(548,34),muted,true)
 	if SaveScope.ordinary_active_for(self):
 		hero_caption.hide()
+		var owner:=get_parent()
+		if is_instance_valid(owner) and owner.has_method("request_crossroads_product"):
+			# Keep real hero projection above both independent navigation controls.
+			hero_pane.size.y=280.
+			var cross:=title_button(p,"OpenCrossroads","多路戰場",Vector2(620,330),Vector2(260,76),false)
+			cross.pressed.connect(Callable(owner,"request_crossroads_product").bind(self,cross))
 		var back:=title_button(p,"RegionalBackToMaps","返回地圖選擇",Vector2(620,420),Vector2(260,76),false)
 		back.pressed.connect(request_regional_back)
 	queue_hero_fit()

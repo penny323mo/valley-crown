@@ -7,6 +7,7 @@ const RegionalRoute=preload("res://frontier_v10_regional_product_route_gate.gd")
 const MeanderingRoute=preload("res://frontier_v12_meandering_product_route_gate.gd")
 const HighMarchesRoute=preload("res://frontier_v13_high_marches_product_route_gate.gd")
 const CivicRoute=preload("res://frontier_v14_civic_product_route_gate.gd")
+const CrossroadsRoute=preload("res://frontier_v15_civic_crossroads_product_route_gate.gd")
 const HighMarchesFrontierRoute=preload("res://frontier_v13_high_marches_frontier_settlement_product_route_gate.gd")
 const Locale=preload("res://frontier_locale.gd")
 var match_view:Node3D
@@ -25,6 +26,7 @@ var _high_marches_product_transition:=false
 var _high_marches_product_ticket:RefCounted
 var _high_marches_product_active_ticket:RefCounted
 var _civic_product_transition:=false
+var _crossroads_route_pending:=false
 var _civic_product_ticket:RefCounted
 var _civic_product_active_ticket:RefCounted
 var _high_marches_frontier_product_transition:=false
@@ -405,7 +407,55 @@ func _finish_civic_product_return(v,ticket:RefCounted)->void:
 	_civic_product_transition=false;_civic_product_ticket=null
 	if not blocked and match_view.title_active and match_view.compact_v5_title!=null:match_view.compact_v5_title.show_selector()
 
+func _crossroads_source(v,button)->bool:
+	return OS.get_cmdline_user_args().is_empty() and not blocked and is_instance_valid(v) and is_same(match_view,v) and CivicRoute.ordinary_active_for(v) and v.get_script()!=null and v.get_script().resource_path==CivicRoute.PRODUCT and v.title_active and not v.pocket_busy and v.hero_route_pending.is_empty() and is_instance_valid(button) and button is Button and is_same(v.find_child("OpenCrossroads",true,false),button) and button.is_visible_in_tree()
+func request_crossroads_product(v,button)->void:
+	if _civic_product_transition or _crossroads_route_pending or not _crossroads_source(v,button) or v.transition_pending or button.disabled:return
+	_civic_product_transition=true;_crossroads_route_pending=true
+	_civic_product_ticket=RefCounted.new();v.transition_pending=true;button.disabled=true
+	_finish_crossroads_product.call_deferred(v,button,_civic_product_ticket)
+func _cancel_crossroads_product(v,button,ticket:RefCounted)->void:
+	if not is_same(ticket,_civic_product_ticket):return
+	_civic_product_transition=false;_crossroads_route_pending=false;_civic_product_ticket=null
+	if is_instance_valid(v) and is_same(match_view,v):
+		v.transition_pending=false
+		if is_instance_valid(button) and is_same(v.find_child("OpenCrossroads",true,false),button):button.disabled=false
+func _finish_crossroads_product(v,button,ticket:RefCounted)->void:
+	if not _civic_product_transition or not _crossroads_route_pending or not is_same(ticket,_civic_product_ticket) or not _crossroads_source(v,button) or not v.transition_pending or not button.disabled:
+		_cancel_crossroads_product(v,button,ticket);return
+	var scene:=load("res://frontier_v15_civic_crossroads_product_title.tscn") as PackedScene
+	if scene==null:_cancel_crossroads_product(v,button,ticket);return
+	var next:=scene.instantiate() as Node3D
+	if next==null or next.get_script()==null or next.get_script().resource_path!=CrossroadsRoute.PRODUCT or next.scene_file_path!="res://frontier_v15_civic_crossroads_product_title.tscn":
+		if is_instance_valid(next):next.queue_free()
+		_cancel_crossroads_product(v,button,ticket);return
+	match_view=next
+	if not CrossroadsRoute.bind(self,next,ticket,0):
+		match_view=v;next.queue_free();_cancel_crossroads_product(v,button,ticket);return
+	CivicRoute.clear(self,v)
+	_civic_product_active_ticket=ticket
+	v.set_process(false);remove_child(v);v.queue_free()
+	next.boot_title=false;add_child(next);next.orientation_suspended=blocked;check_orientation()
+	_civic_product_transition=false;_crossroads_route_pending=false;_civic_product_ticket=null
+func request_crossroads_product_return(v)->void:
+	if _civic_product_transition or _crossroads_route_pending or not CrossroadsRoute.ordinary_active_for(v) or not is_same(v,match_view) or not v.title_active or v.transition_pending or v.pocket_busy or not v.hero_route_pending.is_empty() or blocked:return
+	_civic_product_transition=true;_civic_product_ticket=RefCounted.new();v.transition_pending=true
+	_finish_crossroads_product_return.call_deferred(v,_civic_product_ticket)
+func _finish_crossroads_product_return(v,ticket:RefCounted)->void:
+	if not _civic_product_transition or _crossroads_route_pending or not is_same(ticket,_civic_product_ticket) or not CrossroadsRoute.ordinary_active_for(v) or not is_same(v,match_view) or not v.title_active or not v.transition_pending or v.pocket_busy or not v.hero_route_pending.is_empty() or blocked:
+		if is_same(ticket,_civic_product_ticket):
+			_civic_product_transition=false;_civic_product_ticket=null
+			if is_instance_valid(v) and is_same(match_view,v):v.transition_pending=false
+		return
+	_civic_product_active_ticket=null
+	CrossroadsRoute.clear(self,v);v.set_process(false);remove_child(v);v.queue_free()
+	match_view=Team.instantiate();match_view.boot_title=true;add_child(match_view);match_view.orientation_suspended=blocked;check_orientation()
+	_civic_product_transition=false;_civic_product_ticket=null
+	if not blocked and match_view.title_active and match_view.compact_v5_title!=null:match_view.compact_v5_title.show_selector()
+
 func _exit_tree():
+	_crossroads_route_pending=false
+	CrossroadsRoute.clear(self,match_view)
 	_regional_product_active_ticket=null
 	RegionalRoute.clear(self,match_view)
 	RoyalRoute.clear(self,match_view)
