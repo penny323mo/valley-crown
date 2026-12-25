@@ -41,6 +41,15 @@ func _ready():
 			return
 		match_view=guarded.instantiate()
 		match_view.boot_title=false
+	elif args==PackedStringArray(["--pocket-bounded-haul-save-v1"]):
+		# Separate bounded follow-up economy policy, exact own typed slots.
+		# No legacy or previous Openlands save may be selected by this route.
+		var bounded:=load("res://frontier_v9_pocket_bounded_haul_title.tscn") as PackedScene
+		if bounded==null:
+			push_error("Openlands bounded supply route unavailable")
+			return
+		match_view=bounded.instantiate()
+		match_view.boot_title=false
 	else:
 		match_view=Team.instantiate()
 		match_view.boot_title=not "--legacy-classic" in OS.get_cmdline_user_args()
