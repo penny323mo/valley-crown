@@ -50,6 +50,13 @@ func _ready():
 			return
 		match_view=bounded.instantiate()
 		match_view.boot_title=false
+	elif args==PackedStringArray(["--pocket-opening-ready-save-v1"]):
+		var ready:=load("res://frontier_v9_pocket_opening_ready_title.tscn") as PackedScene
+		if ready==null:
+			push_error("Openlands standard opening route unavailable")
+			return
+		match_view=ready.instantiate()
+		match_view.boot_title=false
 	else:
 		match_view=Team.instantiate()
 		match_view.boot_title=not "--legacy-classic" in OS.get_cmdline_user_args()
