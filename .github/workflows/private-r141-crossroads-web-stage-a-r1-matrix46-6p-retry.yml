@@ -1,0 +1,104 @@
+name: Private R141 Warden Crossroads Stage A exact hybrid capture qualification (no publication)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/vc-qa/r141-crossroads-web-stage-a-r1-matrix46-6p-retry/approved.json']
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: valley-crown-private-r141-crossroads-web-stage-a-r1-matrix46-6p-retry
+  cancel-in-progress: false
+jobs:
+  actual-web:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        count: [6]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-review-approved marker and exact source payload
+        run: |
+          set -eu
+          Q=.github/vc-qa/r141-crossroads-web-stage-a-r1-matrix46-6p-retry
+          test "$(git diff --name-only HEAD^ HEAD)" = "$Q/approved.json"
+          cd "$Q"
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          a=json.loads(Path('approved.json').read_bytes())
+          assert a['approved_scope']=='actual-private-r141-crossroads-web-stage-a-r1-matrix46-6p-retry-no-publish'
+          assert a['publish'] is False and a['release_ready'] is False
+          s=json.loads(Path('actual-r141-stage-a-2p-admission.json').read_bytes())
+          assert hashlib.sha256(Path('actual-r141-stage-a-2p-admission.json').read_bytes()).hexdigest()==a['prior_stage_a_2p_admission_sha256']=='7932193abb13005bb362dab524867b17581660dff7edea5f136fba3e715f30b7'
+          assert s['players']==2 and s['actual_stage_a_core_pass'] is True and s['actual_independent_capture_review_pass'] and s['root_visual_review_pass'] and not s['all_player_matrix_qualified']
+          assert hashlib.sha256(Path('root-actual-stage-a-2p-visual-review.json').read_bytes()).hexdigest()==s['root_visual_review_sha256']=='28eae14adee6a6f372769b6ccc98e9b618e6314727dce24842be0441d23dcab4'
+          c=json.loads(Path('actual-r139-capture-admission.json').read_bytes())
+          assert hashlib.sha256(Path('actual-r139-capture-admission.json').read_bytes()).hexdigest()==a['capture_admission_sha256']
+          assert c['actual_r139_capture_mechanism_proven'] is True and c['independently_reviewed'] is True and c['source_commit']=='50af685ff614d8ee102d4714b77c86d36b0391e5' and c['pck_sha256']=='9459c332b60d3fb836f92b81d311cb5ab5d6d0d248780968a19ac484071bf7c3'
+          assert c['count']==2 and c['actual_run_id']==51851165503 and c['actual_job_id']==160304104654 and c['actual_artifact_id']==17875481496 and c['strict_anchor_shots']==22 and c['raw_actions']==17 and c['playwright_captures']==10 and c['direct_persistent_captures']==12 and c['all_dpr3'] and c['matrix_4_6_not_qualified']
+          assert c['actual_scope_review_sha256']=='8797f79861a08ec187b8a28ff56d9ba47c249354be9ada05af0c9dc140f70991' and hashlib.sha256(Path('actual-r139-r4-scope-review.json').read_bytes()).hexdigest()==c['actual_scope_review_sha256']
+          assert hashlib.sha256(Path('actual-r139-r4-capture-audit.json').read_bytes()).hexdigest()==c['independent_capture_audit_sha256'] and c['reviewed_harness_sha256']=='9c3561c407d58798dfa577788d1e66ba260473811d5f47ad5c2b2eca7ed8cd31'
+          assert c['prior_actual_harness_sha256']=='bfcfc7952882c35d2988b920135b579cfda06b1fd220f7ef6cf1e84e2aa69137' and c['backend_diff_only_exact_pin_route_label']
+          f=json.loads(Path('actual-6p-stale-capture-failure.json').read_bytes())
+          assert hashlib.sha256(Path('actual-6p-stale-capture-failure.json').read_bytes()).hexdigest()==a['actual_prior_6p_failure_sha256']
+          assert f['run']==51859418636 and f['job']==160330654530 and f['artifact']==17876344325 and f['failure']=='AssertionError [ERR_ASSERTION]: HOLD stale pre-click capture' and f['stale_pause_not_tapped'] and not f['old_core_pass']
+          assert hashlib.sha256(Path('actual-official-pin.json').read_bytes()).hexdigest()=='e7dfaa95a71dd106948c6fc79ee45c5dc5c0882203dd3146a0070ec61c1274d2'
+          assert json.loads(Path('actual-admission-config.json').read_bytes())=={'mode':'single','publish':False,'releaseReady':False,'newPin':json.loads(Path('actual-official-pin.json').read_bytes())}
+          assert a['image']=='node:24.24.0-trixie@sha256:66535e914b6d0423303e53d66b90cf7be93b2a7b2698ae898d3c41006074ba72'
+          for field,f in [('reviewed_payload_sha256','SHA256SUMS'),('pin_sha256','actual-admission-config.json')]:
+              assert a[field]==hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          PY
+          sha256sum -c SHA256SUMS
+      - name: Materialize only exact privately built official R141 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r141-crossroads-web-stage-a-r1-matrix46-6p-retry"
+          mkdir -p "$RUNNER_TEMP/vc-r141-v2-a-work/qa"
+          cp "$Q"/{actual_versioned_crossroads.cjs,civic-pair-slot-inspect.cjs,crossroads-slot-inspect.cjs,anchors.json,genuine-seed-state.json,run_in_debian.sh,actual-admission-config.json,npm-public-pins.jsonl} "$RUNNER_TEMP/vc-r141-v2-a-work/qa/"
+          python3 "$Q/materialize_official.py" "$Q/actual-admission-config.json" "$RUNNER_TEMP/vc-r141-v2-a-work/sites"
+      - name: Actual ordinary raw touchscreen New, Cancel, Save, cold Continue and Resume
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r141-crossroads-web-stage-a-r1-matrix46-6p-retry"
+          IMAGE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["image"])' "$Q/approved.json")
+          docker pull "$IMAGE"
+          set +e
+          set -o pipefail
+          docker run --rm --platform linux/amd64 -e COUNT="${{ matrix.count }}" -v "$RUNNER_TEMP/vc-r141-v2-a-work:/work" "$IMAGE" bash /work/qa/run_in_debian.sh 2>&1 | tee "$RUNNER_TEMP/vc-r141-v2-a-work/docker-process.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/vc-r141-v2-a-work/docker-process.exit"
+          exit "$rc"
+      - name: Make only exact retained Docker evidence readable
+        if: always()
+        run: |
+          set -eu
+          ROOT="$RUNNER_TEMP/vc-r141-v2-a-work"
+          for rel in evidence environment; do
+            p="$ROOT/$rel"
+            if [[ -e "$p" ]]; then
+              [[ -d "$p" && ! -L "$p" ]]
+              sudo chmod -R a+rX "$p"
+            fi
+          done
+      - name: Retain only actual small screenshots, environment and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-r141-private-warden-stage-a-r1-matrix46-6p-retry-${{ matrix.count }}p-actual-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-r141-v2-a-work/evidence/
+            ${{ runner.temp }}/vc-r141-v2-a-work/environment/
+            ${{ runner.temp }}/vc-r141-v2-a-work/docker-process.log
+            ${{ runner.temp }}/vc-r141-v2-a-work/docker-process.exit
+          if-no-files-found: warn
+          retention-days: 14
