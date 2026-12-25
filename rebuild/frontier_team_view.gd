@@ -626,7 +626,7 @@ func _finish_private_compact_return():
 		if level is CanvasLayer:remove_child(level);level.free()
 	debrief=null;pause_ui=null;expanded_map=null;compact_hall_feedback=null
 	sim=MatchModel.new();bots=null;match_paused=false;clock_remainder=0.;end_announced=false
-	touch.reset();title_active=true;transition_pending=false
+	preview_worker_tap.clear();touch.reset();title_active=true;transition_pending=false
 	title_screen=LaunchTitle.new();title_screen.mount(self);world=title_screen.world
 	mount_compact_v2_title()
 	announce_round("霧谷王旗","title")
@@ -990,7 +990,7 @@ func set_match_paused(paused:bool,background:bool=false):
 	if not is_instance_valid(pause_ui) or sim.winner>=0 or match_paused==paused:return
 	match_paused=paused
 	construction_retreat_actor=-1
-	touch.reset()
+	preview_worker_tap.clear();touch.reset()
 	if is_instance_valid(selection_box):selection_box.hide()
 	pause_ui.set_paused(paused,background)
 	if expanded_map_open():pause_ui.open_button.hide()
@@ -1580,7 +1580,7 @@ func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->boo
 	sight_now=dirty_sight.now
 	sight_then=dirty_sight.explored
 	sight_texture=ImageTexture.create_from_image(Image.create_from_data(sim.map.width,sim.map.width,false,Image.FORMAT_R8,dirty_sight.pixels))
-	touch.reset()
+	preview_worker_tap.clear();touch.reset()
 	selected_group.clear()
 	yard_nodes.clear()
 	command_prices.clear()
@@ -2911,14 +2911,14 @@ func expanded_map_open()->bool:
 
 func open_expanded_map():
 	if staff_overview or sim.winner>=0 or not is_instance_valid(expanded_map):return
-	touch.reset();selection_box.hide()
+	preview_worker_tap.clear();touch.reset();selection_box.hide()
 	expanded_map.show()
 	if is_instance_valid(pause_ui):pause_ui.open_button.hide()
 	expanded_map.sync(map_panel)
 
 func close_expanded_map():
 	if not is_instance_valid(expanded_map):return
-	expanded_map.hide();touch.reset();selection_box.hide()
+	expanded_map.hide();preview_worker_tap.clear();touch.reset();selection_box.hide()
 	if is_instance_valid(pause_ui):pause_ui.open_button.visible=not match_paused and sim.winner<0
 
 func refresh_result():
@@ -2929,7 +2929,7 @@ func refresh_result():
 	end_title.text="石衛勝出" if sim.winner==0 else "灰原勝出"
 	end_detail.text="守住過半旗點 120 秒" if sim.reason=="territory" else "攻陷敵方所有主城"
 	if sim.economy_profile in ["grand_estates_realm","grand_estates_realm_charter"] and not staff_overview:
-		touch.reset();selection_box.hide()
+		preview_worker_tap.clear();touch.reset();selection_box.hide()
 		debrief=Debrief.new();debrief.mount(self)
 	else:end_card.show()
 	announce_round("%s。%s" % [end_title.text,end_detail.text],"finished")
@@ -3036,11 +3036,11 @@ func close_match_menu():
 	if is_instance_valid(match_menu):
 		match_menu.hide();match_menu.queue_free()
 	match_menu=null
-	touch.reset()
+	preview_worker_tap.clear();touch.reset()
 
 func open_match_menu():
 	if title_active or transition_pending or match_paused or expanded_map_open() or match_menu_open() or not is_instance_valid(match_menu_root):return
-	touch.reset();selection_box.hide()
+	preview_worker_tap.clear();touch.reset();selection_box.hide()
 	var overlay:=Control.new();overlay.name="RealmMatchMenuOverlay";match_menu=overlay;match_menu_root.add_child(overlay);overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);overlay.mouse_filter=Control.MOUSE_FILTER_STOP
 	var shade:=ColorRect.new();shade.color=Color("#14201ee8");overlay.add_child(shade);shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);shade.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	var panel:=Panel.new();panel.name="MatchMenuPanel";overlay.add_child(panel);panel.set_anchors_preset(Control.PRESET_CENTER);panel.offset_left=-340.;panel.offset_right=340.;panel.offset_top=-180.;panel.offset_bottom=180.;panel.add_theme_stylebox_override("panel",hud_panel_skin(Color("#202b27"),Color("#b49f6e"),"frame"))
@@ -3242,7 +3242,7 @@ func return_to_launch_title():
 		if level is CanvasLayer:remove_child(level);level.queue_free()
 	debrief=null;pause_ui=null;expanded_map=null
 	sim=MatchModel.new();bots=null;match_paused=false;clock_remainder=0.;end_announced=false
-	touch.reset();title_active=true;title_screen=LaunchTitle.new();title_screen.mount(self);world=title_screen.world
+	preview_worker_tap.clear();touch.reset();title_active=true;title_screen=LaunchTitle.new();title_screen.mount(self);world=title_screen.world
 	mount_compact_v2_title()
 	announce_round("霧谷王旗","title")
 
@@ -3273,6 +3273,86 @@ func _process(delta:float):
 	if move!=Vector3.ZERO and not expanded_map_open():pan_pixels(Vector2(move.x,move.z).normalized()*get_viewport().get_visible_rect().size.y*delta)
 	refresh(delta)
 
+# R043 narrowly pinned R032/R035 explicit guarded/haul preview only. A direct first-selection worker hit
+# at touch DOWN can survive ordinary short motion until a genuine TAP UP.
+# No wider hitbox, no latent click recovery, no model/command changes.
+const PREVIEW_WORKER_TAP_MAX_MS:=450
+const PREVIEW_WORKER_TAP_MAX_TICKS:=4
+const PREVIEW_WORKER_TAP_MAX_WORLD:=2.1*CELL
+var preview_worker_tap:Dictionary={}
+func preview_worker_tap_scope()->bool:
+	var args:=OS.get_cmdline_user_args()
+	return (args==PackedStringArray(["--pocket-guarded-save-r018"]) or args==PackedStringArray(["--pocket-bounded-haul-save-v1"])) and exact_open_pad_fallback_active()
+func preview_first_worker_tap_active()->bool:
+	return preview_worker_tap_scope() and not staff_overview and not orientation_suspended and not title_active and not transition_pending and not match_paused and debrief==null and not match_menu_open() and not expanded_map_open() and sim.winner<0 and picked_units().is_empty() and selected_facility<0 and selected_resource<0 and pending.is_empty() and not rally_mode and construction_retreat_actor<0
+func preview_worker_tap_clear_ground(screen:Vector2)->bool:
+	var at:=ground_on_screen(screen)
+	var cell:=cell_at(at)
+	var ray:Vector3=-camera.global_transform.basis.z
+	if not get_viewport().get_visible_rect().has_point(screen) or not visible_now(cell) or not sim._visible(seat,cell):return false
+	# Any existing recognized structure retains its original input priority.
+	if facility_at(at,ray)>=0 or stronghold_at(cell,at,ray)>=0 or hostile_hall_at(at,ray)>=0 or hostile_tower_at(at,ray)>=0:return false
+	if sim.grand_economy() and visible_now(sim.players[seat].keep) and sim.map.distance(cell-sim.players[seat].keep)<=2:return false
+	# Unfinished/other visible actual foundations must not acquire a new
+	# forgiving actor intercept either. No unknown actor/site readback.
+	for s:Dictionary in sim.sites:
+		if not visible_now(s.pos) or not sim._visible(seat,s.pos) or s.get("hp",1.)<=0.:continue
+		if cell in sim.site_footprint(s.kind,s.pos,s.get("legacy_pad",false) if sim.valley_compact_hall_combat_enabled() else false):return false
+	return true
+func preview_worker_tap_direct_id(screen:Vector2)->int:
+	# Same actual original nearest rendered actor ordering and strict
+	# direct radius. Do not expand selection on either event.
+	var radius:=clampf(get_viewport().get_visible_rect().size.y/camera.size*.8,3.,DIRECT_ACTOR_RADIUS_MAX)
+	var closest:=-1;var best:=22.0
+	for a:Dictionary in sim.people.values():
+		if a.hp<=0. or not units.has(a.id) or not units[a.id].visible:continue
+		var at:Vector3=units[a.id].position+Vector3.UP*.52
+		if camera.is_position_behind(at):continue
+		var distance:float=camera.unproject_position(at).distance_to(screen)
+		if distance<best:best=distance;closest=a.id
+	return closest if closest>=0 and best<=radius else -1
+func preview_worker_tap_begin(index:int,screen:Vector2):
+	preview_worker_tap.clear()
+	if not touch.positions.is_empty() or not preview_first_worker_tap_active():return
+	if not preview_worker_tap_clear_ground(screen):return
+	var closest:=preview_worker_tap_direct_id(screen)
+	if closest<0:return
+	var worker:Dictionary=sim._actor(seat,closest,true)
+	if worker.is_empty() or not visible_now(worker.pos) or not sim._visible(seat,worker.pos):return
+	var model:Node3D=units[closest]
+	preview_worker_tap={"index":index,"worker":closest,"match":sim.get_instance_id(),"tick":sim.ticks,"ms":Time.get_ticks_msec(),"root":model.position,"camera":camera.global_transform,"zoom":camera.size,"viewport":get_viewport().get_visible_rect(),"stretch":get_viewport().get_stretch_transform()}
+func preview_worker_tap_release(index:int,screen:Vector2)->bool:
+	if preview_worker_tap.is_empty():return false
+	var intent:Dictionary=preview_worker_tap.duplicate()
+	preview_worker_tap.clear()
+	# Any captured direct-pick that no longer qualifies must not become a
+	# stale movement/build/attack/resource command or choose another actor.
+	# The user can immediately tap the current visible target again.
+	if not preview_first_worker_tap_active() or index!=intent.index or sim.get_instance_id()!=intent.match:return true
+	if camera.global_transform!=intent.camera or camera.size!=intent.zoom or get_viewport().get_visible_rect()!=intent.viewport or get_viewport().get_stretch_transform()!=intent.stretch:return true
+	if not preview_worker_tap_clear_ground(screen):return true
+	var id:int=intent.worker
+	var worker:Dictionary=sim._actor(seat,id,true)
+	if worker.is_empty() or not units.has(id) or not units[id].visible or not visible_now(worker.pos) or not sim._visible(seat,worker.pos):return true
+	var model:Node3D=units[id]
+	if camera.is_position_behind(model.position+Vector3.UP*.52):return true
+	if Time.get_ticks_msec()-intent.ms>PREVIEW_WORKER_TAP_MAX_MS or sim.ticks-intent.tick>PREVIEW_WORKER_TAP_MAX_TICKS or model.position.distance_to(intent.root)>PREVIEW_WORKER_TAP_MAX_WORLD:
+		# A stationary/accurately followed long touch still gets the
+		# original direct pick. Never retarget an expired moving intent.
+		return preview_worker_tap_direct_id(screen)!=id
+	# Identical selection effects as a current direct actor pick. No sim
+	# mutation, order, payment or camera pan. Never runs on the old route.
+	depot_abandon_confirm=false
+	clear_resource_inspection()
+	if placement_ui_active():placement_ui_feedback.clear()
+	selected_facility=-1
+	selected=id
+	selected_group.clear()
+	status="已選取 %s #%d" % [unit_name(worker.kind),id]
+	compact_grid_after_selection()
+	return true
+
+
 func _unhandled_input(event:InputEvent):
 	if orientation_suspended or transition_pending or debrief!=null:return
 	if title_active:
@@ -3294,6 +3374,7 @@ func _unhandled_input(event:InputEvent):
 		return
 	if event.device==InputEvent.DEVICE_ID_EMULATION:return
 	if event is InputEventMouseButton and event.pressed:
+		preview_worker_tap.clear()
 		if event.button_index==MOUSE_BUTTON_LEFT:
 			point(event.position)
 		elif event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
@@ -3302,13 +3383,18 @@ func _unhandled_input(event:InputEvent):
 		pan_pixels(-event.relative)
 	elif event is InputEventScreenTouch:
 		if event.pressed:
+			if preview_worker_tap_scope():preview_worker_tap_begin(event.index,event.position)
 			touch.begin(event.index,event.position)
 			if touch.positions.size()>1:selection_box.hide()
 		else:
 			var result:Dictionary=touch.finish(event.index,event.position,pixel_scale(),event.canceled)
 			selection_box.hide()
-			if result.kind=="tap":point(result.at)
-			elif result.kind=="box" and pending.is_empty():select_rectangle(result.rect)
+			if result.kind=="tap":
+				if preview_worker_tap_scope() and preview_worker_tap_release(event.index,result.at):return
+				point(result.at)
+			else:
+				preview_worker_tap.clear()
+				if result.kind=="box" and pending.is_empty():select_rectangle(result.rect)
 	elif event is InputEventScreenDrag:
 		var result:Dictionary=touch.drag(event.index,event.position,pixel_scale())
 		if result.kind=="camera":
