@@ -18,6 +18,81 @@ var battle_console_clock:Panel
 var battle_console_clock_value:Label
 var battle_console_clock_title:Label
 var battle_console_skin_key:Array=[]
+var command_table_face
+var command_table_settle_queued:=false
+func _restore_command_table_now():
+	if is_instance_valid(command_table_face):command_table_face.restore()
+	if CommandTable.REVIEW_CANDIDATE:CommandTable.restore_prepared_buttons(self)
+func _retire_command_table():
+	if CommandTable.REVIEW_CANDIDATE:CommandTable.restore_prepared_buttons(self)
+	if is_instance_valid(command_table_face):
+		command_table_face.restore()
+		command_table_face.queue_free()
+	command_table_face=null
+	command_table_settle_queued=false
+func _queue_command_table_settle():
+	if not CommandTable.REVIEW_CANDIDATE or command_table_settle_queued or not is_instance_valid(console_root):return
+	command_table_settle_queued=true
+	_settle_command_table.call_deferred(console_root.get_instance_id())
+func _command_table_valid_settle(identity:int)->bool:
+	return is_inside_tree() and is_instance_valid(console_root) and console_root.get_instance_id()==identity and CommandTable.active(self) and console_active and not command_table_hold and console_plan.get("command_table_v3",false) and compact_action_grid.visible
+func _hold_command_table():
+	command_table_hold=true
+	_restore_command_table_now()
+	console_layout_key.clear()
+	battle_console_skin_key.clear()
+	queue_console()
+func _settle_command_table(identity:int):
+	# Final style preparation is complete before this deferred wait.
+	# Wait for combined minimum and container sort, then request the exact
+	# supported grid extent again. Godot may retain a former larger size
+	# even after its minimum falls. Never size below actual new minimum.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not _command_table_valid_settle(identity):
+		command_table_settle_queued=false
+		_restore_command_table_now()
+		return
+	var page:int=console_page
+	var pin:Array=console_layout_key.duplicate(true)
+	if not CommandTable.settle_requested_grid(self):
+		command_table_settle_queued=false
+		_hold_command_table()
+		return
+	await get_tree().process_frame
+	command_table_settle_queued=false
+	if not _command_table_valid_settle(identity):
+		_restore_command_table_now()
+		return
+	# A different page/context/resize during wait must be measured from
+	# its own last final skin, never apply stale geometry to new commands.
+	if page!=console_page or pin!=console_layout_key:
+		_queue_command_table_settle()
+		return
+	if not is_instance_valid(command_table_face):
+		command_table_face=CommandTable.new()
+		command_table_face.name="ReviewedCrossroadsCommandTable"
+		console_root.add_child(command_table_face)
+	if not command_table_face.apply(self):
+		# Actual settled geometry/descriptor mismatch: restore original live
+		# cards and conservatively return to original layout for this match.
+		_hold_command_table()
+func _command_table_palette():
+	if not CommandTable.active(self) or not console_plan.get("command_table_v3",false):return
+	var header:=find_child("TeamHeader",true,false) as PanelContainer
+	var nav:=find_child("RealmNavigationDock",true,false) as PanelContainer
+	if not is_instance_valid(header) or not is_instance_valid(nav):return
+	# Original ownership and fold layout unchanged; continuous surface,
+	# low-contrast actual ashlar backing already mounted by Console.crust.
+	header.add_theme_stylebox_override("panel",Console.flat(CommandTable.INK,CommandTable.INK,2.,0))
+	nav.add_theme_stylebox_override("panel",Console.flat(CommandTable.INK,CommandTable.INK,0.,0))
+	for k:int in 3:
+		var tile:=find_child("ResourceLedger"+str(k),true,false) as PanelContainer
+		if is_instance_valid(tile):tile.add_theme_stylebox_override("panel",Console.flat(CommandTable.INK,CommandTable.BRONZE,2.,0))
+	console_rail.add_theme_stylebox_override("panel",Console.flat(CommandTable.INK,CommandTable.BRONZE,0.,1))
+	map_panel.add_theme_stylebox_override("panel",Console.flat(CommandTable.INK,CommandTable.BRONZE,3.,1))
+	r102_feedback.add_theme_stylebox_override("panel",Console.flat(CommandTable.INK,CommandTable.BRONZE,4.,1))
+
 func _civic_contact_route()->bool:
 	return sim!=null and SaveScope.enabled() and _lens_scope() and sim.players.size() in [2,4,6] and sim.map.landscape_profile=="plain"
 func _bounded_landscape_route()->bool:
@@ -51,6 +126,8 @@ func _release_landscape_art()->void:
 	if terrain_art!=null:terrain_art.set_staff_overview(staff_overview)
 	if sim!=null and not title_active and is_instance_valid(camera):refresh_stronghold_markers()
 func _show_lab_menu():
+	_retire_command_table()
+	command_table_hold=false
 	crossroads_ridge.retire()
 	_retire_civic_dossier()
 	if is_instance_valid(battle_console_clock):battle_console_clock.hide()
@@ -60,6 +137,8 @@ func _show_lab_menu():
 	product_landscape_attempted=false
 	super._show_lab_menu()
 func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->bool:
+	_retire_command_table()
+	command_table_hold=false
 	crossroads_ridge.retire()
 	_retire_civic_dossier()
 	_release_landscape_art()
@@ -232,6 +311,7 @@ func _retire_civic_dossier():
 	civic_dossier=null
 func refresh_deck():
 	super.refresh_deck()
+	if CommandTable.REVIEW_CANDIDATE:_queue_command_table_settle()
 	if _battle_scope():_battle_inspector()
 	_refresh_civic_dossier()
 func _battle_inspector():
@@ -248,6 +328,10 @@ func _battle_inspector():
 	realm_card_title.max_lines_visible=2
 func apply_console(identity:int):
 	super.apply_console(identity)
+	if CommandTable.REVIEW_CANDIDATE:
+		if not CommandTable.active(self) or not console_plan.get("command_table_v3",false):
+			_restore_command_table_now()
+		else:_queue_command_table_settle()
 	_refresh_civic_dossier()
 	if not _battle_scope():return
 	var p:Dictionary=console_plan;var sc:Vector2=p.scale
@@ -284,9 +368,23 @@ func apply_console(identity:int):
 		# Same real cards and cost nodes. Enlarge actual authored portraits;
 		# dedicated art/caption/price rows rather than a tiny floating image.
 		for button:Button in console_commands:
-			if is_instance_valid(button) and button.get_parent()==compact_action_grid and button.is_visible_in_tree():_battle_action_card(button,sc)
+			if not is_instance_valid(button) or button.get_parent()!=compact_action_grid or not button.is_visible_in_tree():continue
+			if CommandTable.REVIEW_CANDIDATE:CommandTable.restore_prepared_hitbox(button)
+			_battle_action_card(button,sc)
+		if CommandTable.REVIEW_CANDIDATE:
+			CommandTable.snapshot(self,"post_landscape_final_skin")
+			# This is the LAST skin writer for the current page. Prepare the
+			# paid-only hit surfaces only now, not inside super.apply_console.
+			if CommandTable.active(self) and not command_table_hold and p.get("command_table_v3",false):
+				for button:Button in console_commands:
+					if not is_instance_valid(button) or button.get_parent()!=compact_action_grid or not button.is_visible_in_tree():continue
+					if not CommandTable.prepare_overlay_hitbox(self,button,button.custom_minimum_size,sc):
+						_hold_command_table()
+						return
+				CommandTable.snapshot(self,"post_final_paid_hitbox_prepare")
 	elif compact_grid_target_row.visible and is_instance_valid(compact_grid_target_button):
 		_battle_action_card(compact_grid_target_button,sc)
+	_command_table_palette()
 	_refresh_battle_console_clock()
 func _battle_action_card(button:Button,sc:Vector2):
 	var portrait:=button.get_node_or_null("ArtPortrait") as TextureRect
@@ -312,6 +410,7 @@ func settle_console_fold():
 	_refresh_battle_console_clock()
 	_refresh_civic_dossier()
 func retire_console():
+	_retire_command_table()
 	_retire_civic_dossier()
 	if is_instance_valid(battle_console_clock):
 		battle_console_clock.hide();battle_console_clock.queue_free()
@@ -320,15 +419,19 @@ func retire_console():
 	super.retire_console()
 
 func set_match_paused(paused:bool,background:bool=false):
+	if paused and CommandTable.REVIEW_CANDIDATE:_restore_command_table_now()
 	super.set_match_paused(paused,background)
+	if CommandTable.REVIEW_CANDIDATE:queue_console()
 	_refresh_battle_console_clock()
 	_refresh_civic_dossier()
 func open_match_menu():
+	if CommandTable.REVIEW_CANDIDATE:_restore_command_table_now()
 	super.open_match_menu()
 	_refresh_battle_console_clock()
 	_refresh_civic_dossier()
 func close_match_menu():
 	super.close_match_menu()
+	if CommandTable.REVIEW_CANDIDATE:queue_console()
 	_refresh_battle_console_clock()
 	_refresh_civic_dossier()
 
@@ -355,11 +458,13 @@ func draw_ground(town_court:bool=false):
 ## normal refresh loop has a chance to reflect its visibility. Keep the
 ## clock's existing scope predicate and actual map callbacks unchanged.
 func open_expanded_map():
+	_restore_command_table_now()
 	super.open_expanded_map()
 	_refresh_battle_console_clock()
 	_refresh_civic_dossier()
 func close_expanded_map():
 	super.close_expanded_map()
+	if CommandTable.REVIEW_CANDIDATE:queue_console()
 	_refresh_battle_console_clock()
 	_refresh_civic_dossier()
 

@@ -2,6 +2,10 @@ extends "res://frontier_v15_civic_crossroads_product_field_hud_view.gd"
 ## Private scene only; all game state, slot and command handlers remain in
 ## exact R031. New presentation nodes only (no public launcher change).
 const Console=preload("res://frontier_v9_pocket_tactical_console.gd")
+const CommandTable=preload("res://frontier_v17_crossroads_command_table.gd")
+var command_table_hold:=false
+func _crossroads_console_plan()->Dictionary:
+	return CommandTable.plan(self,Console.layout(self))
 const CssBattleMetrics=preload("res://frontier_v10_regional_product_css_metrics.gd")
 const CIVIC_CSS_PRODUCT="res://frontier_v15_civic_crossroads_product_landscape_view.gd"
 var console_plan:Dictionary={}
@@ -83,7 +87,7 @@ func restore_css_console(identity:int):
 	css_console_restore_queued=false
 	if not is_inside_tree() or not css_console_waiting or console_active or not _css_battle_scope() or not is_instance_valid(console_root) or console_root.get_instance_id()!=identity or _css_portrait_blocked():return
 	if not pending.is_empty() or rally_mode or construction_retreat_actor>=0:return
-	var next:=Console.layout(self)
+	var next:=_crossroads_console_plan()
 	if next.is_empty():return
 	console_base.clear()
 	console_restore_visuals.clear()
@@ -116,7 +120,7 @@ func make_ui():
 	for b:Node in compact_action_grid.get_children():
 		if b is Button:console_commands.append(b)
 	if _css_battle_scope() and not console_root.resized.is_connected(queue_console):console_root.resized.connect(queue_console,CONNECT_DEFERRED)
-	console_plan=Console.layout(self)
+	console_plan=_crossroads_console_plan()
 	if console_plan.is_empty():
 		if _css_battle_scope():
 			css_console_waiting=true
@@ -195,12 +199,14 @@ func restore_console_buttons():
 		compact_action_grid.move_child(b,mini(i,compact_action_grid.get_child_count()-1))
 	console_paged=false
 func change_console_page(step:int):
+	if CommandTable.REVIEW_CANDIDATE and has_method("_restore_command_table_now"):call("_restore_command_table_now")
 	if not console_active or not compact_action_grid.visible or match_paused or not pending.is_empty() or rally_mode or construction_retreat_actor>=0:return
 	console_page=maxi(0,console_page+step)
 	console_signature.clear()
 	present_console_page()
 	queue_console()
 func compact_grid_present():
+	if CommandTable.REVIEW_CANDIDATE and (not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or not compact_grid_want_open) and has_method("_restore_command_table_now"):call("_restore_command_table_now")
 	if not console_active:
 		super.compact_grid_present();return
 	var targeting:=not pending.is_empty() or rally_mode or construction_retreat_actor>=0
@@ -265,7 +271,7 @@ func apply_console(identity:int):
 	# running match. Keep the mounted battle nodes under that guard so
 	# rotation back can reflow, rather than destroy pages/callbacks.
 	if _css_portrait_blocked():return
-	var next:=Console.layout(self)
+	var next:=_crossroads_console_plan()
 	# Narrow/too-short fallback retains original controls. A later actual
 	# valid CSS resize can recover this presentation without changing orders.
 	if next.is_empty():
@@ -366,6 +372,7 @@ func apply_console(identity:int):
 		Console.place(compact_grid_heading,Rect2(Vector2(4.,0.)/sc,Vector2(strip.size.x-39./sc.x,21./sc.y)))
 		Console.place(console_page_label,Rect2(Vector2(strip.size.x-38./sc.x,0.),Vector2(34.,21.)/sc))
 		var card_w:float=floorf((panel.size.x*sc.x-8.-4.*(float(p.cards)-1.))/float(p.cards))
+		var card_h:float=float(p.get("card_height_css",96.))
 		var tabs:Array[Button]=[]
 		for child:Node in compact_grid_tabs.get_children():
 			if child is Button and child.visible:tabs.append(child)
@@ -376,9 +383,14 @@ func apply_console(identity:int):
 		Console.place(compact_grid_tabs,Rect2(Vector2(4.,4.)/sc,Vector2(panel.size.x-8./sc.x,44./sc.y)))
 		compact_action_grid.add_theme_constant_override("h_separation",roundi(4./sc.x))
 		for b:Button in console_commands:
+			if CommandTable.REVIEW_CANDIDATE:CommandTable.restore_prepared_hitbox(b)
 			if b.get_parent()==compact_action_grid:
-				Console.action_card(b,Vector2(card_w,96.)/sc,sc)
-		Console.place(compact_action_grid,Rect2(Vector2(4.,50.)/sc,Vector2(panel.size.x-8./sc.x,96./sc.y)))
+				var dims:=Vector2(card_w,card_h)/sc
+				# Tactical base owns dimensions only; final landscape skin owns
+				# the last decoration before the paid overlay hitbox preparation.
+				Console.action_card(b,dims,sc)
+		Console.place(compact_action_grid,Rect2(Vector2(4.,50.)/sc,Vector2(panel.size.x-8./sc.x,card_h/sc.y)))
+		if CommandTable.REVIEW_CANDIDATE:CommandTable.snapshot(self,"post_tactical_grid_place")
 	elif targeted:
 		if is_instance_valid(compact_grid_target_button):Console.action_card(compact_grid_target_button,Vector2(124.,96.)/sc,sc)
 		Console.place(compact_grid_target_row,Rect2(Vector2(4.,4.)/sc,panel.size-Vector2(8.,8.)/sc))
