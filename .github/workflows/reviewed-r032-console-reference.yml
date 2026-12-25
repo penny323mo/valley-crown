@@ -1,0 +1,74 @@
+name: Build exact R032 tactical console reference only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/r032-console/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/r032-console/approved.json ]]
+          test -s .github/vc-artifact/r032-console/approved.json
+          cd .github/vc-artifact/r032-console
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-r032-verifier"
+          "$RUNNER_TEMP/vc-r032-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-r032-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 2f11193f060a21a07c956465f53ce65f7a8d91e6
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source-only fresh official import, first export, 32 audited unchanged generated scenes and one fresh changed bounded scene, second official export
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/r032-console/build-ci.sh "$RUNNER_TEMP/vc-r032-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r032-console-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-r032-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-r032-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-r032-reference/cache-application.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-r032-console-reference-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-r032-reference/official/index.pck
+            ${{ runner.temp }}/vc-r032-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r032-console-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-r032-reference/*.log
+            ${{ runner.temp }}/vc-r032-reference/*.exit
+            ${{ runner.temp }}/vc-r032-reference/main-*.json
+          if-no-files-found: warn
+          retention-days: 14

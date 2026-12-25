@@ -1,0 +1,64 @@
+{
+  "artifact_only": true,
+  "donor_artifact_id": 17816495099,
+  "donor_artifact_name": "r035-placement-exact-reference-NOT-PUBLIC",
+  "donor_audit_sha256": "180ee13b0c507316ff98be6529680a4eb5c44325fc8670d8879e56995098c4c7",
+  "donor_cache_sha256": "426031c83fe804a729def205edc18d457ec9a3041d30fd8b442c9d711168c21d",
+  "donor_independent_audit_sha256": "55c8241c193a4b970f4fa65daff0d3904c9c0b2fb6dad7b9833f53a6c489fd34",
+  "donor_inner": {
+    "bytes": 60607615,
+    "sha256": "8add00e4b3b67e9549961812b4d4096265e980dde1e3455a03756cd5b3cd359b"
+  },
+  "donor_job_id": 159828835336,
+  "donor_outer": {
+    "bytes": 60837700,
+    "sha256": "03af2b3e4f72d569958e3dc8e1aa8330d91521b84117407434b05a74b90e3dbd"
+  },
+  "donor_pack": {
+    "bytes": 51556760,
+    "sha256": "1e6d3a0612cbbcde19ec5e2489a1f13191faa438f2cd4b32b3c53ae60f0b9167"
+  },
+  "donor_run_id": 51703056119,
+  "donor_source_commit": "8e703d893dd586ab983847a225a5bbd267632177",
+  "donor_source_tree": "c55ee7962f62ffad81e111a26d409431518a96dc",
+  "entry_count": 1075,
+  "integrated_headless_sha256": "55d2762b432a13925a17087ed657b86aaa900f83e260e59fb6bf07294559477a",
+  "integrated_pad_sha256": "0c47b44f681c08f53e28f34e9bc1ce6900087003da33d66eeb426dc9d52d273f",
+  "native_receipt_sha256": "e3f813fbc156b63976bb1c871209f1cd1109340c86ba3610a8f803e026ebc682",
+  "official_runtime_names": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.icon.png",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm"
+  ],
+  "official_shell_config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "index",
+    "experimentalVK": false,
+    "fileSizes": {
+      "index.pck": 51556760,
+      "index.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "official_shell_normalized_sha256": "10477f9a503a13dbcb52b477ed05e6c43fa698b04d4cfb6d9acf070f12132b75",
+  "publish": false,
+  "scene_reuse_only": 32,
+  "schema": "vc-r032-console-exact-reference-only-v1",
+  "source_commit": "2f11193f060a21a07c956465f53ce65f7a8d91e6",
+  "source_count": 1082,
+  "source_manifest_sha256": "008a533d5c515f7621f364584bce7393d3ff5c81500d4818ba5c393bea5bdca8",
+  "source_parts": 2,
+  "source_tree": "f1a1f557d861e0a1d099066853d1c4b0b9ca0cea",
+  "uid_count": 513
+}
