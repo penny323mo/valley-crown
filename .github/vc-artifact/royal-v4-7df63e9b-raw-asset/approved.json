@@ -1,0 +1,82 @@
+{
+  "actual_raw_browser_qualification": {
+    "actual_royal4": {
+      "actual_receipt_sha256": "d540a1ee0249a8161de3cb52e67839626af1c96d63355fe1bf9328d3a9c781c7",
+      "cancel_preserved": true,
+      "cold_exact": true,
+      "dpr": 3,
+      "duplicate_pck_abort_warnings": 3,
+      "first_save_tick": 22,
+      "local_complete_pck_wasm_streams": true,
+      "network_exact": true,
+      "new_royal_actual_route": true,
+      "old_keys_preserved": 6,
+      "old_v3_continue_exact": true,
+      "old_v3_original_unchanged": true,
+      "old_v3_tick": 801,
+      "optional_paid_barracks_qualified": false,
+      "pristine_transport_claim": false,
+      "real_screenshots": 23,
+      "requested_scope": "paid",
+      "requested_scope_fully_qualified": false,
+      "second_save_tick": 50,
+      "terminal_scope_complete": true,
+      "viewport_css": [
+        844,
+        390
+      ]
+    },
+    "artifact_id": 17836226825,
+    "full_natural_match_claim": false,
+    "ordinary_primary_user_args": [],
+    "physical_iphone_claim": false,
+    "public_network_claim": false,
+    "raw_pck_sha256": "7df63e9bfcd7ca07d4c2c52d432de89118e64f5c379b9fc41333e0b0e88ae2d2",
+    "royal_council_paid_web_claim": false,
+    "schema": "reviewed-royal-v4-actual-local-browser-core-v1"
+  },
+  "archive": {
+    "bytes": 63663608,
+    "sha256": "75d118fb7644ce2080d0ffbd61677016f3fd8671e7eaa38f8265fa281377095f"
+  },
+  "artifact": {
+    "activation_commit": "4a720ac270950a65576f46dec716cd66f0a3b1ed",
+    "artifact_id": 17836226825,
+    "cache_application": {
+      "bytes": 18597,
+      "sha256": "65431d66bf5180cd4dad7fadf6be21b47ca59a80da7412676bd4672726ae31c9"
+    },
+    "candidate_audit": {
+      "bytes": 277128,
+      "sha256": "1a2648642c1091e2162c5427e05776c713dd245a2ae904bb26af6ad9ec4f7523"
+    },
+    "job_id": 159994259459,
+    "outer": {
+      "bytes": 64221036,
+      "sha256": "5cff2590a293c287ba2a3c292a9e223a827cdf346dcd79dff5f56b1166028290"
+    },
+    "pack_audit": {
+      "bytes": 261133,
+      "sha256": "8ab57f79275757361061ace1dbfae63049bc205dbfa66efc5b3c85a87c5474ec"
+    },
+    "run_id": 51754319840
+  },
+  "artifact_only": true,
+  "base_commit": "4a720ac270950a65576f46dec716cd66f0a3b1ed",
+  "base_tree": "c8e3a26af4a5e823c5c5b9e5b5f1e8b5e6481246",
+  "install_tree": "00b13d86c4a79cc5afde0d5d04f393fd793c9be5",
+  "orphan": {
+    "commit": "02fbc619a898c4090e93466b5820e28828d87549",
+    "entries": 40,
+    "tree": "c2c7fc691817623612416fb3cb2d157768b7091d"
+  },
+  "pack": {
+    "bytes": 54674488,
+    "sha256": "7df63e9bfcd7ca07d4c2c52d432de89118e64f5c379b9fc41333e0b0e88ae2d2"
+  },
+  "publish_pages": false,
+  "schema": "vc-royal-v4-7df63e9b-public-raw-asset-approval-v1",
+  "source_commit": "844fcca5b511b1b9dcf10400a10adbec5d55f275",
+  "source_tree": "0def1681da9908c33d522caaa51f0fe14b9d1e23",
+  "tag": "vc-web-7df63e9bfcd7ca07"
+}
