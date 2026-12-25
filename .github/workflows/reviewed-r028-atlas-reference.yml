@@ -1,0 +1,70 @@
+name: Build exact R028 combined HUD + atlas fresh CI reference only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/r028-atlas/approved.json
+permissions:
+  contents: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/r028-atlas/approved.json ]]
+          test -s .github/vc-artifact/r028-atlas/approved.json
+          cd .github/vc-artifact/r028-atlas
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-r028-verifier"
+          "$RUNNER_TEMP/vc-r028-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-r028-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 669ba7f4c0037a85b32c51639ec471c2a779a3c7
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source-only staging and fresh official combined reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/r028-atlas/build-ci.sh "$RUNNER_TEMP/vc-r028-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r028-atlas-fresh-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-r028-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-r028-reference/reference/reference-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-r028-atlas-reference-do-not-publish
+          path: ${{ runner.temp }}/vc-r028-reference/official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r028-atlas-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-r028-reference/*.log
+            ${{ runner.temp }}/vc-r028-reference/*.exit
+            ${{ runner.temp }}/vc-r028-reference/main-*.json
+          if-no-files-found: warn
+          retention-days: 14
