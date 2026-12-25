@@ -1,0 +1,133 @@
+{
+  "actual_r116_core": {
+    "actual_2p_844_opening": true,
+    "actual_4p_cancel_scope": {
+      "actual_rotation_cancel": true,
+      "baseline_save_sha256": "f47a72069f8e0a1b021090be8935091b983b023e792ecb13424eb50f883b2af9",
+      "cancel_save_sha256": "40123d9d8c7ab8e95b998b5899483c9179dd121f8cde0d31044102c85b44e851",
+      "dpr": 3,
+      "first_hold_reason": "TypeError [ERR_INVALID_ARG_TYPE]: The \"path\" argument must be of type string. Received undefined",
+      "first_terminal_scope_complete": false,
+      "header44_before_after": true,
+      "no_own_sites_flags_created": true,
+      "old_ten_keys_exact": true,
+      "same_seven_workers": true,
+      "ticks": [
+        59,
+        395
+      ],
+      "viewport": [
+        568,
+        320
+      ],
+      "zero_debit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "actual_4p_cold_scope": {
+      "actual_cold_loaded_exact": true,
+      "actual_natural_resave": true,
+      "dpr": 3,
+      "old_ten_keys_exact": true,
+      "prior_cancel_save_sha256": "40123d9d8c7ab8e95b998b5899483c9179dd121f8cde0d31044102c85b44e851",
+      "second_save_sha256": "2ce9563bb3c83f7f35b3756bc1a3ec41f17aaa6668bb9e37205f19b723cc541a",
+      "terminal_pass": true,
+      "ticks": [
+        395,
+        452
+      ],
+      "viewport": [
+        568,
+        320
+      ]
+    },
+    "actual_6p_844_opening": true,
+    "combined_scoped_pass": true,
+    "four_receipt_sha256": {
+      "civic-2-844-opening": "a0555f75829046e474a9468b324eafac88d03d17ffdab1cc67c31a193dba1a28",
+      "civic-4-568-cold-retry": "0e0c2baa81fb166f23e8417ba68f5eae758c7b64ca3f9ad732232252ccdd2bfa",
+      "civic-4-568-first": "1cbbe901b087f3b5bd7ddccac2116de9d10a01d414e8c3b6d458732547035a61",
+      "civic-6-844-opening": "ca117cf8f5dd70b78208dde8908b5d62d7db934e00f7c940e50362974dc1a6d9"
+    },
+    "fresh_2p_6p_storage_empty": true,
+    "network_exact": true,
+    "retained_duplicate_aborts": [
+      4,
+      1,
+      1,
+      2
+    ],
+    "screenshot_counts": [
+      22,
+      9,
+      6,
+      6
+    ],
+    "screenshot_sha256": {
+      "civic-2-844-opening": {
+        "001-actual-fresh-title.png": "7b1e8b1f39d18f0dd899b4a97582a005847858f19f686e05ca96dc693fed1120",
+        "002-actual-fresh-ordinary-primary.png": "7042215ec95724abec5e85a33031495a6183e6546154b4bb5491c69db9b2a72c",
+        "003-actual-fresh-civic-title.png": "572ee1ee125daf79b5b9dc6e486f220af5df3b271e2dbd489d149392a181e1c7",
+        "004-actual-fresh-actual-field.png": "2e4af0cf964a7f9bdc4f0e8c7e6917f19b4247a0fa528389b588a6c314f8df59",
+        "005-actual-paused.png": "9d018fbac095b9ad9df8508a22163a9850843fc42c2bf67c6d724f5debca343d",
+        "006-actual-resumed.png": "d445ff2b6e4bb105c49133e10f99f642e56ed0896d91dbf4dafa742315bb952c"
+      },
+      "civic-4-568-cold-retry": {
+        "001-actual-cold-title.png": "2c342031829bcfb066ba20b4742e2c8da7956ccb5e657a517626469423ea975a",
+        "002-actual-cold-ordinary-primary.png": "4ccd0a92c6c6859e0be43320c770548d721d385d6c9dcb5b1df19c4f7158bf2c",
+        "003-actual-cold-civic-title.png": "363bc04c886fcca2b05cfbdf3b6accfd536a946bdb596db19cfdcaf23584ef86",
+        "004-actual-cold-actual-field.png": "6964c2614cd9966e73e9ec125891e1a8d0bca638b53c0c94941b1f32a4e35a02",
+        "005-actual-cold-frozen-pause-sampling.png": "6964c2614cd9966e73e9ec125891e1a8d0bca638b53c0c94941b1f32a4e35a02",
+        "006-actual-cold-resumed.png": "d32046cfeeab3964e8f06d973b71abe54c089685c90419be144c56aa1a029d92",
+        "007-actual-second-pause-after-natural-resume.png": "fd09b7d170a80f917e4c68823c0e5ad3c5d06a48ffb5be3791061fd26181d5d9",
+        "008-actual-overwrite-confirmation.png": "929eb59fdd272eb93e22a0366497417db8511ec00db30e2096bf7fb20067ab30",
+        "009-secondSave-actual-written-paused.png": "82195ba720c9f971409401c027dab45d21263b84f14008b31a94ed3191aef6aa"
+      },
+      "civic-4-568-first": {
+        "001-actual-fresh-title.png": "c93d49f595439c0b867202b7b10ac0f605fdecb953f0b6ee85a77b294e4c68a0",
+        "002-actual-fresh-ordinary-primary.png": "4ccd0a92c6c6859e0be43320c770548d721d385d6c9dcb5b1df19c4f7158bf2c",
+        "003-actual-fresh-civic-title.png": "2c8d4eb54effc0a15eb6c92b9dda2d2a5ffc9e16036fc25cdafb6763ed19b88f",
+        "004-actual-fresh-actual-field.png": "fa4f28ca34f5c88c7fe9cb27f8709168834cf0e8e97d39ef1bfcf4e2d0964610",
+        "005-actual-baseline-pause.png": "4f78fdc5b3fae8bd4ae3e11f3f83136d4d4f3c991a85d20d058dd6becb14dc89",
+        "006-baselineSave-save-dialog.png": "a91f7119f625603da671b3b0d6ed607adea58a567a643dad7d9c69daa94a3802",
+        "007-baselineSave-actual-written-paused.png": "fc2f919d0c93a365775bb85b8301d828ac222f844227caf4e99127536cd8e45f",
+        "008-actual-baseline-resume.png": "20b55a65df665d08e10d4f4996ceaca9a629b0a02236bc6510dd564b7d30732e",
+        "009-actual-raw-box.png": "a8c9d1dc94453e9bf6a912a4fb642d3b1d92421363746e15f2bd3c619e55d767",
+        "010-before-rotation-expand.png": "bcb45e4115ac89ca091b875f9106f04bf6f834eb42512c1b4db73d906894f0b2",
+        "011-before-rotation-arm.png": "1a7f683df450bc88c62d86ba0d2b1707773ae6ae2f9ffdd889b89ea02315a008",
+        "012-actual-portrait-pending.png": "78601d790beb64c9d3742a01ec922e44131905cd8f653205c1a2a9b28dc1ee75",
+        "013-actual-landscape-return.png": "801ce74508926f1b5c89672b5071d17ebe872468fc8db8a03ae402255087a760",
+        "014-actual-landscape-explicit-resume.png": "2f3854a42343586a5079fb428b27c9ba94beab35ec9714f446a5928fc66f224d",
+        "015-actual-pending-cancel.png": "b9d65cfc78836ebea5c26ff85decfa392d64fa15869a97c3a40e76511c0053ea",
+        "016-actual-after-cancel-pause.png": "3fe5e46a39708a6191d3d2115fa6479665c6b228517310d0ecb3c41c4dd91b7e",
+        "017-cancelSave-save-dialog.png": "1e6dc3cd635905902dbb0630cd6b6161253ea0974ef0747be4de03f8ce3afc9a",
+        "018-cancelSave-actual-written-paused.png": "9d2089193970ffc4a0948ccc5aa01a4f24212a3af2f4e6eccb7537d13a4cda21",
+        "019-actual-cold-title.png": "09c7a16fca8ae183390d940a1b414db1be9c9c69a304ca2b27f864c372594124",
+        "020-actual-cold-ordinary-primary.png": "4ccd0a92c6c6859e0be43320c770548d721d385d6c9dcb5b1df19c4f7158bf2c",
+        "021-actual-cold-civic-title.png": "363bc04c886fcca2b05cfbdf3b6accfd536a946bdb596db19cfdcaf23584ef86",
+        "022-actual-cold-actual-field.png": "6964c2614cd9966e73e9ec125891e1a8d0bca638b53c0c94941b1f32a4e35a02"
+      },
+      "civic-6-844-opening": {
+        "001-actual-fresh-title.png": "e6ec117f2fd931c75871ca5e415236b8c72463981fc0a08fdad22d179b39a251",
+        "002-actual-fresh-ordinary-primary.png": "7042215ec95724abec5e85a33031495a6183e6546154b4bb5491c69db9b2a72c",
+        "003-actual-fresh-civic-title.png": "572ee1ee125daf79b5b9dc6e486f220af5df3b271e2dbd489d149392a181e1c7",
+        "004-actual-fresh-actual-field.png": "9c55d9dc77d338de516139be00b555378a6445787cb6dd64252f51ad5fe4bffb",
+        "005-actual-paused.png": "c73d60c2de6220537bfa6efa037f88f7c2cd6c4fed28996d27130bad4ec86ab6",
+        "006-actual-resumed.png": "9659212f1e95ea01a30bbb37918e2a195d4e7331085defc5aa4aa0db2a05a82a"
+      }
+    }
+  },
+  "artifact_id": 17854824595,
+  "full_natural_match_claim": false,
+  "native_and_headless_scope_distinct_sha256": "6f6f8ce1e5451443e8971b87996ad9300c86309d133d05adffad68ca161ed8b7",
+  "ordinary_primary_user_args": [],
+  "paid_web_claim": false,
+  "physical_iphone_claim": false,
+  "public_network_claim": false,
+  "raw_pck_sha256": "e0b77208bd19a50321a2fd7adf7a8137c5dec8e22565c6866f1818f133b6d3a3",
+  "schema": "vc-r116-civic-scoped-actual-browser-v1",
+  "source_commit": "35b0744ba555b76e802e1c03f393fac3378f4c38",
+  "source_tree": "157b65f86b7434e951af23323df13b3db9dbab46"
+}
