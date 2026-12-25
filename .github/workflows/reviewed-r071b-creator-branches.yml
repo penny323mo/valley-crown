@@ -1,0 +1,93 @@
+name: Exact official creator Fir C LOD2 branch extraction and source-preserving donor only
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/r071b-creator-branches/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-authored-fir-branches
+  cancel-in-progress: false
+jobs:
+  source:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file source-only activation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/r071b-creator-branches/approved.json ]]
+          cd .github/vc-artifact/r071b-creator-branches
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          a=json.loads(Path('approved.json').read_text())
+          assert a=={'scope':'R071b exact actual source Fir C LOD2 branch extraction only','pins_sha256':hashlib.sha256(Path('pins.json').read_bytes()).hexdigest(),'sha256sums_sha256':hashlib.sha256(Path('SHA256SUMS').read_bytes()).hexdigest(),'no_game_or_public':True}
+          PY
+      - name: Exact previously proven source bytes and actual authored topology, UV/PBR, alpha-aware branch subset
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/.github/vc-artifact/r071b-creator-branches"
+          T="$RUNNER_TEMP/r071b-fir-branches"
+          mkdir -p "$T/out"
+          test "$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1)" -ge 6000000000
+          curl -fSL --retry 2 --max-time 600 --max-filesize 500000000 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o "$T/blender.tar.xz"
+          echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  blender.tar.xz' > "$T/blender.sha256"
+          (cd "$T" && sha256sum -c blender.sha256)
+          tar -xJf "$T/blender.tar.xz" -C "$T"
+          "$T/blender-4.3.2-linux-x64/blender" --version > "$T/out/blender-version.log"
+          python3 "$P/source_fetch.py" "$T" fir_tree_01 > "$T/out/source-fetch.log" 2>&1
+          mkdir -p "$T/blender-user"
+          set +e
+          BLENDER_USER_CONFIG="$T/blender-user" BLENDER_USER_SCRIPTS="$T/blender-user" BLENDER_USER_DATAFILES="$T/blender-user" \
+            timeout 1200 "$T/blender-4.3.2-linux-x64/blender" --background --factory-startup --disable-autoexec --threads 2 \
+            "$T/source/fir_tree_01_1k.blend" --python-exit-code 7 --python "$P/extract-actual-branches.py" -- "$T" "$P" > "$T/out/blender-branch-extraction.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$T/out/blender.exit"
+          test "$rc" = 0
+          test -s "$T/out/actual-source-extraction.json"
+          test -s "$T/out/actual-branch-selection.json"
+          python3 - "$T/out" <<'PY'
+          import sys,json,hashlib
+          from pathlib import Path
+          d=Path(sys.argv[1]);j=json.loads((d/'actual-source-extraction.json').read_text());s=json.loads((d/'actual-branch-selection.json').read_text())
+          assert j['source_object']=='fir_tree_01_c_LOD2' and j['actual_original_triangles']==31512 and j['actual_original_vertices']==22574
+          assert j['no_gameplay_or_release'] and s['no_public']
+          assert hashlib.sha256((d/'actual-full-fir-c-lod2-source.npz').read_bytes()).hexdigest()==j['source_npz_sha256']
+          assert hashlib.sha256((d/'actual-creator-twig-templates.npz').read_bytes()).hexdigest()==j['template_npz_sha256']
+          assert len(j['actual_template_meshes'])==7 and len(j['actual_original_twig_texture_rows'])==5
+          for row in j['actual_original_twig_texture_rows']:
+            p=d/row['name'];assert p.stat().st_size==row['bytes'] and hashlib.sha256(p.read_bytes()).hexdigest()==row['sha256']
+          assert s['result'] in ('HOLD_SOURCE_UV_OR_SELECTION_GATE','HOLD_EXACT_SOURCE_SUBSET_COVERAGE','ACTUAL_SOURCE_BRANCH_SUBSET_EXTRACTED_NOT_GAME_QUALIFIED')
+          c=d/'actual-mobile-twig-branch-subset.npz'
+          if s['result']=='ACTUAL_SOURCE_BRANCH_SUBSET_EXTRACTED_NOT_GAME_QUALIFIED':
+            assert s['candidate_is_exact_original_face_subset'] and s['all_strata_retained'] and s['selected_triangles']<=1800 and min(s['actual_source_alpha_recall'])>=.75
+            assert c.is_file() and hashlib.sha256(c.read_bytes()).hexdigest()==s['candidate_npz_sha256']
+          else:assert not c.exists()
+          assert sum(p.stat().st_size for p in d.iterdir() if p.is_file())<35000000
+          print(s['result'])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r071b-fir-authored-branches-NOT-GAME-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/r071b-fir-branches/out/*.json
+            ${{ runner.temp }}/r071b-fir-branches/out/*.npz
+            ${{ runner.temp }}/r071b-fir-branches/out/fir_tree_01_twig_*_1k.png
+            ${{ runner.temp }}/r071b-fir-branches/out/*.log
+            ${{ runner.temp }}/r071b-fir-branches/out/*.exit
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0

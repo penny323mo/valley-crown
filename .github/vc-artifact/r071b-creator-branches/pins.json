@@ -1,0 +1,898 @@
+{
+  "assets": {
+    "fir_tree_01": {
+      "author_modeling": "Rico Cilliers",
+      "author_photography": "Rob Tuytel",
+      "blend": {
+        "md5": "a08031ea8ffb49711b294e1c8213a909",
+        "size": 218986261,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/fir_tree_01/fir_tree_01_1k.blend"
+      },
+      "includes": {
+        "textures/fir_tree_01_bark_diff_1k.png": {
+          "md5": "3a0fa82c548618135f9d64af79a3fcd1",
+          "size": 5652976,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_bark_diff_1k.png"
+        },
+        "textures/fir_tree_01_bark_disp_1k.png": {
+          "md5": "ca8b268477c8e08e0b7d8ef89495e991",
+          "size": 1561378,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_bark_disp_1k.png"
+        },
+        "textures/fir_tree_01_bark_nor_gl_1k.png": {
+          "md5": "2210cba4d4f7474a3e195c81f3b47093",
+          "size": 5778805,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_bark_nor_gl_1k.png"
+        },
+        "textures/fir_tree_01_bark_rough_1k.png": {
+          "md5": "cf3118cd7ab3e3993f7a8e60d01903a5",
+          "size": 1778413,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_bark_rough_1k.png"
+        },
+        "textures/fir_tree_01_trunk_a_diff_1k.png": {
+          "md5": "8fa66dc48ee624dcfe30ad68fe0d8724",
+          "size": 5013819,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_a_diff_1k.png"
+        },
+        "textures/fir_tree_01_trunk_a_nor_gl_1k.png": {
+          "md5": "6c6f69ce3ce2ab332e92366fbbe7b95a",
+          "size": 4338077,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_a_nor_gl_1k.png"
+        },
+        "textures/fir_tree_01_trunk_a_rough_1k.png": {
+          "md5": "9228f23b16bed747765f65fe9263e767",
+          "size": 1656557,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_a_rough_1k.png"
+        },
+        "textures/fir_tree_01_trunk_b_diff_1k.png": {
+          "md5": "a3e4cc704875d7d8795a2b7949927952",
+          "size": 4847111,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_b_diff_1k.png"
+        },
+        "textures/fir_tree_01_trunk_b_nor_gl_1k.png": {
+          "md5": "944aed03478cf0590469c7de834b4ec4",
+          "size": 4129931,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_b_nor_gl_1k.png"
+        },
+        "textures/fir_tree_01_trunk_b_rough_1k.png": {
+          "md5": "b251b18420d550baa7a1e81a2c19d8a3",
+          "size": 1626272,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_b_rough_1k.png"
+        },
+        "textures/fir_tree_01_trunk_c_diff_1k.png": {
+          "md5": "bbf00b9de62c4d7c7b3d66a9f74d57d4",
+          "size": 5140137,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_c_diff_1k.png"
+        },
+        "textures/fir_tree_01_trunk_c_nor_gl_1k.png": {
+          "md5": "023ad88ebc76989ccbe1e3476174d997",
+          "size": 4450875,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_c_nor_gl_1k.png"
+        },
+        "textures/fir_tree_01_trunk_c_rough_1k.png": {
+          "md5": "bb1f564376e3863ffa0fe91564f146e9",
+          "size": 1722380,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_c_rough_1k.png"
+        },
+        "textures/fir_tree_01_twig_alpha_1k.png": {
+          "md5": "02ab808c8b2ff77ad9fdb2f92892db80",
+          "size": 371026,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_alpha_1k.png"
+        },
+        "textures/fir_tree_01_twig_diff_1k.png": {
+          "md5": "3791a2e595b63410ed0bd054633373de",
+          "size": 3411459,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_diff_1k.png"
+        },
+        "textures/fir_tree_01_twig_mask_1k.png": {
+          "md5": "bffb132164ba6325c8846d71436eeae2",
+          "size": 1388205,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_mask_1k.png"
+        },
+        "textures/fir_tree_01_twig_nor_gl_1k.png": {
+          "md5": "300954dfeee0541ad8512db4616de3c1",
+          "size": 1825146,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_nor_gl_1k.png"
+        },
+        "textures/fir_tree_01_twig_rough_1k.png": {
+          "md5": "2b0e9158d4038029171651371668a8ee",
+          "size": 1155354,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_rough_1k.png"
+        }
+      },
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "official_creator_page": "https://polyhaven.com/a/fir_tree_01",
+      "official_files_metadata_sha256": "54bab67d466adc9dd2cef2ba69c4d0f1afab843a4faac68fd3d0f373cb08bcff",
+      "official_files_url": "https://api.polyhaven.com/files/fir_tree_01"
+    }
+  },
+  "blender": {
+    "checksum_file_sha256": "eee745a32c28b3e6ae90d246474dacfde6d2e05291c118b153d8ef72cff45c7f",
+    "official_checksums_url": "https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz",
+    "version": "4.3.2"
+  },
+  "exact_objects": {
+    "fir_tree_01_c_LOD2": {
+      "bounds_local": [
+        [
+          -2.761598587036133,
+          -2.982006311416626,
+          -0.09382282942533493
+        ],
+        [
+          -2.761598587036133,
+          -2.982006311416626,
+          14.45848560333252
+        ],
+        [
+          -2.761598587036133,
+          3.023411273956299,
+          14.45848560333252
+        ],
+        [
+          -2.761598587036133,
+          3.023411273956299,
+          -0.09382282942533493
+        ],
+        [
+          3.5883054733276367,
+          -2.982006311416626,
+          -0.09382282942533493
+        ],
+        [
+          3.5883054733276367,
+          -2.982006311416626,
+          14.45848560333252
+        ],
+        [
+          3.5883054733276367,
+          3.023411273956299,
+          14.45848560333252
+        ],
+        [
+          3.5883054733276367,
+          3.023411273956299,
+          -0.09382282942533493
+        ]
+      ],
+      "materials": [
+        "fir_tree_01_bark",
+        "fir_tree_01_twig",
+        "fir_tree_01_dead_branches",
+        "fir_tree_01_trunk_c"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          12.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mesh": "NurbsPath.010",
+      "triangles": 31512,
+      "uv_layers": [],
+      "vertices": 22574
+    },
+    "fir_tree_01_twig_main_a_LOD2": {
+      "bounds_local": [
+        [
+          -0.9991307258605957,
+          -0.013753777369856834,
+          -0.39232128858566284
+        ],
+        [
+          -0.9991307258605957,
+          -0.013753777369856834,
+          0.14492517709732056
+        ],
+        [
+          -0.9991307258605957,
+          2.2125766277313232,
+          0.14492517709732056
+        ],
+        [
+          -0.9991307258605957,
+          2.2125766277313232,
+          -0.39232128858566284
+        ],
+        [
+          0.9616771340370178,
+          -0.013753777369856834,
+          -0.39232128858566284
+        ],
+        [
+          0.9616771340370178,
+          -0.013753777369856834,
+          0.14492517709732056
+        ],
+        [
+          0.9616771340370178,
+          2.2125766277313232,
+          0.14492517709732056
+        ],
+        [
+          0.9616771340370178,
+          2.2125766277313232,
+          -0.39232128858566284
+        ]
+      ],
+      "materials": [
+        "fir_tree_01_twig"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mesh": "Plane.012",
+      "triangles": 21,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "vertices": 37
+    },
+    "fir_tree_01_twig_main_b_LOD2": {
+      "bounds_local": [
+        [
+          -0.6990750432014465,
+          -0.00258718547411263,
+          -0.38009604811668396
+        ],
+        [
+          -0.6990750432014465,
+          -0.00258718547411263,
+          0.13427786529064178
+        ],
+        [
+          -0.6990750432014465,
+          1.5615872144699097,
+          0.13427786529064178
+        ],
+        [
+          -0.6990750432014465,
+          1.5615872144699097,
+          -0.38009604811668396
+        ],
+        [
+          0.7696188688278198,
+          -0.00258718547411263,
+          -0.38009604811668396
+        ],
+        [
+          0.7696188688278198,
+          -0.00258718547411263,
+          0.13427786529064178
+        ],
+        [
+          0.7696188688278198,
+          1.5615872144699097,
+          0.13427786529064178
+        ],
+        [
+          0.7696188688278198,
+          1.5615872144699097,
+          -0.38009604811668396
+        ]
+      ],
+      "materials": [
+        "fir_tree_01_twig"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mesh": "Plane.014",
+      "triangles": 14,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "vertices": 22
+    },
+    "fir_tree_01_twig_main_c_LOD2": {
+      "bounds_local": [
+        [
+          -0.9543176889419556,
+          -0.004977354314178228,
+          -0.3862248659133911
+        ],
+        [
+          -0.9543176889419556,
+          -0.004977354314178228,
+          0.16553886234760284
+        ],
+        [
+          -0.9543176889419556,
+          2.1805171966552734,
+          0.16553886234760284
+        ],
+        [
+          -0.9543176889419556,
+          2.1805171966552734,
+          -0.3862248659133911
+        ],
+        [
+          0.9226668477058411,
+          -0.004977354314178228,
+          -0.3862248659133911
+        ],
+        [
+          0.9226668477058411,
+          -0.004977354314178228,
+          0.16553886234760284
+        ],
+        [
+          0.9226668477058411,
+          2.1805171966552734,
+          0.16553886234760284
+        ],
+        [
+          0.9226668477058411,
+          2.1805171966552734,
+          -0.3862248659133911
+        ]
+      ],
+      "materials": [
+        "fir_tree_01_twig"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mesh": "Plane.013",
+      "triangles": 25,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "vertices": 35
+    },
+    "fir_tree_01_twig_tip_a_LOD2": {
+      "bounds_local": [
+        [
+          -0.3013526499271393,
+          -0.03255951404571533,
+          -0.24290859699249268
+        ],
+        [
+          -0.3013526499271393,
+          -0.03255951404571533,
+          0.11104905605316162
+        ],
+        [
+          -0.3013526499271393,
+          0.5964583158493042,
+          0.11104905605316162
+        ],
+        [
+          -0.3013526499271393,
+          0.5964583158493042,
+          -0.24290859699249268
+        ],
+        [
+          0.1630663275718689,
+          -0.03255951404571533,
+          -0.24290859699249268
+        ],
+        [
+          0.1630663275718689,
+          -0.03255951404571533,
+          0.11104905605316162
+        ],
+        [
+          0.1630663275718689,
+          0.5964583158493042,
+          0.11104905605316162
+        ],
+        [
+          0.1630663275718689,
+          0.5964583158493042,
+          -0.24290859699249268
+        ]
+      ],
+      "materials": [
+        "fir_tree_01_twig"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mesh": "Plane.018",
+      "triangles": 7,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "vertices": 13
+    },
+    "fir_tree_01_twig_tip_b_LOD2": {
+      "bounds_local": [
+        [
+          -0.3277263939380646,
+          0.02600710466504097,
+          -0.3284313678741455
+        ],
+        [
+          -0.3277263939380646,
+          0.02600710466504097,
+          0.12983113527297974
+        ],
+        [
+          -0.3277263939380646,
+          0.8525611162185669,
+          0.12983113527297974
+        ],
+        [
+          -0.3277263939380646,
+          0.8525611162185669,
+          -0.3284313678741455
+        ],
+        [
+          0.5554207563400269,
+          0.02600710466504097,
+          -0.3284313678741455
+        ],
+        [
+          0.5554207563400269,
+          0.02600710466504097,
+          0.12983113527297974
+        ],
+        [
+          0.5554207563400269,
+          0.8525611162185669,
+          0.12983113527297974
+        ],
+        [
+          0.5554207563400269,
+          0.8525611162185669,
+          -0.3284313678741455
+        ]
+      ],
+      "materials": [
+        "fir_tree_01_twig"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mesh": "Plane.017",
+      "triangles": 10,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "vertices": 18
+    },
+    "fir_tree_01_twig_tip_c_LOD2": {
+      "bounds_local": [
+        [
+          -0.13529977202415466,
+          -0.004042009823024273,
+          -0.17599067091941833
+        ],
+        [
+          -0.13529977202415466,
+          -0.004042009823024273,
+          0.17796804010868073
+        ],
+        [
+          -0.13529977202415466,
+          0.7783792614936829,
+          0.17796804010868073
+        ],
+        [
+          -0.13529977202415466,
+          0.7783792614936829,
+          -0.17599067091941833
+        ],
+        [
+          0.21857400238513947,
+          -0.004042009823024273,
+          -0.17599067091941833
+        ],
+        [
+          0.21857400238513947,
+          -0.004042009823024273,
+          0.17796804010868073
+        ],
+        [
+          0.21857400238513947,
+          0.7783792614936829,
+          0.17796804010868073
+        ],
+        [
+          0.21857400238513947,
+          0.7783792614936829,
+          -0.17599067091941833
+        ]
+      ],
+      "materials": [
+        "fir_tree_01_twig"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mesh": "Plane.016",
+      "triangles": 4,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "vertices": 8
+    },
+    "fir_tree_01_twig_tip_d_LOD2": {
+      "bounds_local": [
+        [
+          -0.9453465938568115,
+          -0.023553628474473953,
+          -0.3725352883338928
+        ],
+        [
+          -0.9453465938568115,
+          -0.023553628474473953,
+          0.134868785738945
+        ],
+        [
+          -0.9453465938568115,
+          1.8978207111358643,
+          0.134868785738945
+        ],
+        [
+          -0.9453465938568115,
+          1.8978207111358643,
+          -0.3725352883338928
+        ],
+        [
+          0.7982909083366394,
+          -0.023553628474473953,
+          -0.3725352883338928
+        ],
+        [
+          0.7982909083366394,
+          -0.023553628474473953,
+          0.134868785738945
+        ],
+        [
+          0.7982909083366394,
+          1.8978207111358643,
+          0.134868785738945
+        ],
+        [
+          0.7982909083366394,
+          1.8978207111358643,
+          -0.3725352883338928
+        ]
+      ],
+      "materials": [
+        "fir_tree_01_twig"
+      ],
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mesh": "Plane.015",
+      "triangles": 19,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "vertices": 29
+    }
+  },
+  "max_candidate_glb_bytes": 24000000,
+  "max_candidate_original_triangles_per_object": 24000,
+  "max_candidate_total_triangles": 60000,
+  "max_output_bytes": 35000000,
+  "min_alpha_projection_recall_each_angle": 0.75,
+  "never_publish": true,
+  "prior_actual_fir_artifact_sha256": "ad3ae9b526e2c1144e158e0c434c25be1593b06b4827167fcf64caf27955d8b7",
+  "prior_actual_fir_inventory_sha256": "234a06ff5eeb921f057ce1205b83c257897b99f4e547e36097576fd31fcc8318",
+  "prior_actual_fir_receipt_sha256": "bb141085686547c25130847f20ce7349830bb09fe8709e6829e0d3f3e422bff1",
+  "prior_actual_source_rows": [
+    {
+      "actual_sha256": "153d20aae6d7c63a4c52689d91e8bead78f6d17a70e11ef4d03d19953383de00",
+      "bytes": 218986261,
+      "official_md5": "a08031ea8ffb49711b294e1c8213a909",
+      "path": "fir_tree_01_1k.blend",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/fir_tree_01/fir_tree_01_1k.blend"
+    },
+    {
+      "actual_sha256": "508ca0a40d118beec98e8375b4611e8a16123eec94b5d2b4870617cf4d24e6fa",
+      "bytes": 5652976,
+      "official_md5": "3a0fa82c548618135f9d64af79a3fcd1",
+      "path": "textures/fir_tree_01_bark_diff_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_bark_diff_1k.png"
+    },
+    {
+      "actual_sha256": "ab08f400d208487b7bfd5d9cd4386456ed8e5fbcfdd045eca1705e3ed4b3dab8",
+      "bytes": 1561378,
+      "official_md5": "ca8b268477c8e08e0b7d8ef89495e991",
+      "path": "textures/fir_tree_01_bark_disp_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_bark_disp_1k.png"
+    },
+    {
+      "actual_sha256": "b889e7080d6efb0592f83e64cc5a5afa5fb7787b4b7d1ae13a65602689e793e8",
+      "bytes": 5778805,
+      "official_md5": "2210cba4d4f7474a3e195c81f3b47093",
+      "path": "textures/fir_tree_01_bark_nor_gl_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_bark_nor_gl_1k.png"
+    },
+    {
+      "actual_sha256": "b198105d3022db6c459ae9c307ecdb7b644832ee20bcbfd89c3741cecc77881f",
+      "bytes": 1778413,
+      "official_md5": "cf3118cd7ab3e3993f7a8e60d01903a5",
+      "path": "textures/fir_tree_01_bark_rough_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_bark_rough_1k.png"
+    },
+    {
+      "actual_sha256": "50e8911ac39d8eeb720d7412495d00f8639f2a0ad01dec1c22aa79efc16e9f08",
+      "bytes": 5013819,
+      "official_md5": "8fa66dc48ee624dcfe30ad68fe0d8724",
+      "path": "textures/fir_tree_01_trunk_a_diff_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_a_diff_1k.png"
+    },
+    {
+      "actual_sha256": "e1dfe1dcfd4d92eb7dd732cff98ac32c8a3aa5a36b9eea220e22030ea604ec09",
+      "bytes": 4338077,
+      "official_md5": "6c6f69ce3ce2ab332e92366fbbe7b95a",
+      "path": "textures/fir_tree_01_trunk_a_nor_gl_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_a_nor_gl_1k.png"
+    },
+    {
+      "actual_sha256": "ebda61e833608c3df8d65018330c9e0bb80ec39b30d9416de0cc088c520ca8b6",
+      "bytes": 1656557,
+      "official_md5": "9228f23b16bed747765f65fe9263e767",
+      "path": "textures/fir_tree_01_trunk_a_rough_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_a_rough_1k.png"
+    },
+    {
+      "actual_sha256": "41bd8a65e0a827646b3a33dc1607eba2082ddc25fe714752259447c49d0600cc",
+      "bytes": 4847111,
+      "official_md5": "a3e4cc704875d7d8795a2b7949927952",
+      "path": "textures/fir_tree_01_trunk_b_diff_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_b_diff_1k.png"
+    },
+    {
+      "actual_sha256": "fe5f1dafe611a7f04142abf7878622a6212ed7c1737711d548ec3301b3210cf7",
+      "bytes": 4129931,
+      "official_md5": "944aed03478cf0590469c7de834b4ec4",
+      "path": "textures/fir_tree_01_trunk_b_nor_gl_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_b_nor_gl_1k.png"
+    },
+    {
+      "actual_sha256": "ff399f6d054f903deee0e4d455c09f12ac3441f5c9547a0e9d06c163e6958dee",
+      "bytes": 1626272,
+      "official_md5": "b251b18420d550baa7a1e81a2c19d8a3",
+      "path": "textures/fir_tree_01_trunk_b_rough_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_b_rough_1k.png"
+    },
+    {
+      "actual_sha256": "edbceb8657a036e98831a3550433ab2d78928fcf9060e400ca84748cedcaf962",
+      "bytes": 5140137,
+      "official_md5": "bbf00b9de62c4d7c7b3d66a9f74d57d4",
+      "path": "textures/fir_tree_01_trunk_c_diff_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_c_diff_1k.png"
+    },
+    {
+      "actual_sha256": "08a40a7486ad3a8d97cf3da0afe5951f1a038cb51395020e2c4a2113f46d1610",
+      "bytes": 4450875,
+      "official_md5": "023ad88ebc76989ccbe1e3476174d997",
+      "path": "textures/fir_tree_01_trunk_c_nor_gl_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_c_nor_gl_1k.png"
+    },
+    {
+      "actual_sha256": "48fcced840b4beed4e03e09a352a67dd36185c9cd4247090069391bfb9746de9",
+      "bytes": 1722380,
+      "official_md5": "bb1f564376e3863ffa0fe91564f146e9",
+      "path": "textures/fir_tree_01_trunk_c_rough_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_trunk_c_rough_1k.png"
+    },
+    {
+      "actual_sha256": "3f399629337e7ac3af27a01b08ffb9c0d60224a9dd374a1427761a5c2eea9d6e",
+      "bytes": 371026,
+      "official_md5": "02ab808c8b2ff77ad9fdb2f92892db80",
+      "path": "textures/fir_tree_01_twig_alpha_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_alpha_1k.png"
+    },
+    {
+      "actual_sha256": "76f6d0c0044d76bac08fbbd3d2ac1c9b66bb046de7d0b1a22aa9b319308f3833",
+      "bytes": 3411459,
+      "official_md5": "3791a2e595b63410ed0bd054633373de",
+      "path": "textures/fir_tree_01_twig_diff_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_diff_1k.png"
+    },
+    {
+      "actual_sha256": "67ac3d141278c0e21dbca3e821683fc618240c51ace7cf34d37aeb42a5aeba52",
+      "bytes": 1388205,
+      "official_md5": "bffb132164ba6325c8846d71436eeae2",
+      "path": "textures/fir_tree_01_twig_mask_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_mask_1k.png"
+    },
+    {
+      "actual_sha256": "cbb6b8179a9f7f6e84fd15d1f422bc342841d20845b2bad437612f03fb0067de",
+      "bytes": 1825146,
+      "official_md5": "300954dfeee0541ad8512db4616de3c1",
+      "path": "textures/fir_tree_01_twig_nor_gl_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_nor_gl_1k.png"
+    },
+    {
+      "actual_sha256": "a4f0a4c8bc93946dea229def779ffe5d32c555c717e4bf7b0e4b4d86bc21987a",
+      "bytes": 1155354,
+      "official_md5": "2b0e9158d4038029171651371668a8ee",
+      "path": "textures/fir_tree_01_twig_rough_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/fir_tree_01/fir_tree_01_twig_rough_1k.png"
+    }
+  ],
+  "scope": "R071b true creator Fir C LOD2 branch-level source extraction/selection only; no product or deployment",
+  "target_foliage_triangles_per_tree": 1800
+}
