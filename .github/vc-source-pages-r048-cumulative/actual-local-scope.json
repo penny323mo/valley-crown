@@ -1,0 +1,121 @@
+{
+  "all_one_run": false,
+  "arms": {
+    "fresh4": {
+      "actual_group_selected": 6,
+      "actual_window": [
+        844,
+        390
+      ],
+      "current_landscape_visual_authority": true,
+      "errors_count": 0,
+      "fresh_empty_storage_exact": true,
+      "paid_art_web_claim": false,
+      "raw_direct_actor_pick_web_claim": false,
+      "raw_new": true,
+      "raw_one_finger_box": true,
+      "raw_two_finger_pan": true,
+      "raw_two_finger_pinch": true,
+      "receipt_sha256": "5135fce119252befd7cebdeab16cd6a87d8a09724e410f90498a4899a6f92076",
+      "retained_transport_aborts": [
+        {
+          "error": "net::ERR_ABORTED",
+          "exact_stream_bytes": 53970532,
+          "exact_stream_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+          "file": "index.pck",
+          "independent_browser_encoded_decoded_bytes": 53970532,
+          "stage": "actual-fresh-4"
+        }
+      ],
+      "terminal_opening_scope_complete": true
+    },
+    "fresh6": {
+      "actual_group_selected": 4,
+      "actual_window": [
+        568,
+        320
+      ],
+      "current_landscape_visual_authority": true,
+      "errors_count": 0,
+      "fresh_empty_storage_exact": true,
+      "paid_art_web_claim": false,
+      "raw_direct_actor_pick_web_claim": false,
+      "raw_new": true,
+      "raw_one_finger_box": true,
+      "raw_two_finger_pan": true,
+      "raw_two_finger_pinch": true,
+      "receipt_sha256": "068073cb76e4ebba604199969ab7cba596cc9d7312cac2a5ae1f842ec86860a6",
+      "retained_transport_aborts": [
+        {
+          "error": "net::ERR_ABORTED",
+          "exact_stream_bytes": 37700666,
+          "exact_stream_sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6",
+          "file": "index.wasm",
+          "independent_browser_encoded_decoded_bytes": 37700666,
+          "stage": "actual-fresh-6"
+        },
+        {
+          "error": "net::ERR_ABORTED",
+          "exact_stream_bytes": 53970532,
+          "exact_stream_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+          "file": "index.pck",
+          "independent_browser_encoded_decoded_bytes": 53970532,
+          "stage": "actual-fresh-6"
+        }
+      ],
+      "terminal_opening_scope_complete": true
+    },
+    "prior_cold2": {
+      "actual_R047_city_no_gain_and_return": true,
+      "actual_continue_tick": 1117,
+      "actual_original_2p_art_route": true,
+      "actual_raw_resume": true,
+      "actual_saved_bank": [
+        427,
+        139,
+        240
+      ],
+      "actual_saved_zoom": 22,
+      "errors_count": 0,
+      "old_slot_bytes_exact": true,
+      "old_slot_count": 1,
+      "previous_r047_receipt_sha256": "bc59cd58255db70d730810fc794f51e92b76ebe7fd5d456bd12dba09e0511f25",
+      "receipt_sha256": "92de31aa73fc5c8c509fee52cfaaa7be78aa082a1e17578059bb745af179bf1c",
+      "retained_transport_aborts": [
+        {
+          "error": "net::ERR_ABORTED",
+          "exact_stream_bytes": 53970532,
+          "exact_stream_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+          "file": "index.pck",
+          "independent_browser_encoded_decoded_bytes": 53970532,
+          "stage": "actual-prior-cold"
+        }
+      ],
+      "storage_writes": false,
+      "terminal_scope_complete": true
+    }
+  },
+  "artifact_id": 17825211637,
+  "local_browser_only": true,
+  "native_actual_paid_art": {
+    "actual_paid_house_workshop": true,
+    "actual_same_pose_fog_raster_exact": true,
+    "checks4_844": 252,
+    "checks6_568": 325,
+    "proof_index_sha256": "896bf24ec878cd5f53da41038e966bea3421d88c47ad8dc5364ac5dfa9b793a4",
+    "total": 577
+  },
+  "paid_art_web_claim": false,
+  "physical_iphone_claim": false,
+  "pristine_transport": false,
+  "public_network_pending": true,
+  "raw_direct_actor_pick_web_claim": false,
+  "raw_pck_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+  "retained_first6_hold": {
+    "actual_opening_rendered": true,
+    "failure": "AssertionError [ERR_ASSERTION]: actual physical button >=44px",
+    "receipt_sha256": "53a019bcf6a4a41979e4aeea8610dfd5ae4a0a73ede9283920be4df5e95f6986",
+    "scope": "separate first 6P attempt, retained; later retry must independently qualify",
+    "terminal_scope_complete": false
+  }
+}

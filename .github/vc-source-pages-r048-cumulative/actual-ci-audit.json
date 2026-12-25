@@ -1,0 +1,333 @@
+{
+  "scope": "actual official R048b bounded landscape reference exact audited R047 donor, no browser or public deployment",
+  "run_id": 51725986403,
+  "job_id": 159903632422,
+  "artifact_id": 17825211637,
+  "artifact_name": "r048b-landscape-exact-reference-NOT-PUBLIC",
+  "outer_zip": {
+    "bytes": 63249240,
+    "sha256": "538422f69cc7c604f5ca4919d40b5d3f98e859021f828d5d67b46f2e6e08d40a"
+  },
+  "inner_archive": {
+    "bytes": 62977112,
+    "sha256": "6c79c5c209182f2cdd4125834a987a4f089c2a36a70e9542baf08ea75640a64f"
+  },
+  "reference_audit_sha256": "38b2c8340e3202c999718bf0e3b909ce188991b73f400296902ccd8ea2aa7980",
+  "cache_application_sha256": "c529b258aab85a886cbad3801cd40a47f04e7cba2397cb3f14c3df3ad474429a",
+  "source_commit": "e9af61ec07346c7aee314f631d741af55e7c1eb9",
+  "source_tree": "fdf8171633dd084ef694856b96580c548eb56d26",
+  "pack": {
+    "bytes": 53970532,
+    "sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408"
+  },
+  "entry_count": 1169,
+  "uid_count": 558,
+  "new_entries": {
+    "art/settlement/guarded-half-timbered-house-mobile_oak_normal.jpg.import": {
+      "bytes": 301,
+      "sha256": "0d4c8ce4cce61f27a11a5105d1d1ade5c04d9f84a856557bb20b2d6b13168f23"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_boards_normal.jpg.import": {
+      "bytes": 303,
+      "sha256": "10f28470ec3addeb1b1b0d1271fd554b79e105196a742aae4cf88ddd24c873f7"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_tiles.jpg-f5fb26786ede0b7df7bf11340500d068.ctex": {
+      "bytes": 364924,
+      "sha256": "a94646391dde2918575f38195e9841ded28cebb5e679f5e92937ff062c870d12"
+    },
+    "frontier_v9_r043e_landscape.gdshader": {
+      "bytes": 36081,
+      "sha256": "e5cd39c2b7b8e782855f8e893d443f41d76c8b1861e55b6b524b657d9f715d9f"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_boards.jpg-6ad3293459b949f5eaeee91bdab3b474.ctex": {
+      "bytes": 85280,
+      "sha256": "f1a5eb4c104f41e918c77021227966e90098ec71a6488cfcef9839afc72bad24"
+    },
+    "frontier_v9_r040_paid_house.gdc": {
+      "bytes": 3223,
+      "sha256": "ef1215483e7a294c4c86d786029815be43c26d10f281e5e9f781c565d8bde578"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_plaster.jpg-ed14ceef1b59e8a1f05f5898a56a1e62.ctex": {
+      "bytes": 58476,
+      "sha256": "9c83fc64ddf373354205a5e6605345abbbfa53393482a0ff0dea99a95f55ad94"
+    },
+    "frontier_v9_bounded_coherent_landscape_view.gd.remap": {
+      "bytes": 70,
+      "sha256": "715495fcee886738be868bcd23dba9ef4ae2451b19bf77488ea64ce8ac6addd4"
+    },
+    "frontier_v9_bounded_coherent_landscape_view.gdc": {
+      "bytes": 5419,
+      "sha256": "f286a8000be41ace185e709c25c4cc4e44080b858f021f33366b97fdb3eac2c0"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_oak_normal.jpg-39f65eaddac14d0732f0aba628b1dd1d.ctex": {
+      "bytes": 290000,
+      "sha256": "50ad3cc72825e6c0d959ab555d084f6059e824e1f2940eff12c0199b3326ad01"
+    },
+    "frontier_v9_r043_woodland_shell.gdc": {
+      "bytes": 8787,
+      "sha256": "be7a61ef09f278caabe2db30cdd4b09b8e1382b8b01b381f45ba1c201afce02c"
+    },
+    "frontier_v9_r043e_district_contact.gdc": {
+      "bytes": 11012,
+      "sha256": "641c822e44844522dcb4e266f804d85d75b0c99c3abed261d341313eb55b5cf3"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_boards.jpg.import": {
+      "bytes": 297,
+      "sha256": "23aca04b0b23659574d7a6fc6c1b7f2dcda942402904b268c3c1daece85f3aeb"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_plaster_normal.jpg-9215bc05585ea1495f0ed1645143d1cc.ctex": {
+      "bytes": 111968,
+      "sha256": "3e733ffb024962decd7849363ac0fe97de6920dc7c101752ff2c7f0776275a51"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_tiles_normal.jpg.import": {
+      "bytes": 303,
+      "sha256": "2d5e43b3ffc3457c019a6e69a804daa05f5ce9f3eea526279ef8501e717428ae"
+    },
+    "frontier_v9_r041_district_finish.gdc": {
+      "bytes": 3985,
+      "sha256": "65e9f2f8485d6717b0d2b1485525344696687f380abaeae6d5870fc6fe172423"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_leaded.jpg.import": {
+      "bytes": 297,
+      "sha256": "622df02d01c22ef0cb3af435d89f9a702e5ee0770f702c16bd866d19d177ef83"
+    },
+    "frontier_v9_r043e_district_contact.gd.remap": {
+      "bytes": 61,
+      "sha256": "ed7f105cbac7623f863ccd5c3e543e466945f0b402c3ab10ab05b13b06f8e387"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_oak.jpg.import": {
+      "bytes": 294,
+      "sha256": "3b22dccb379c58588640b675636089f0820f5b73550977ba4fcf6eb004fed5ea"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile.glb.import": {
+      "bytes": 195,
+      "sha256": "c5c8af595c6d7f84c5cf111ea04e338f71faad127a30f889d4188acb5f4643b7"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_plaster.jpg.import": {
+      "bytes": 297,
+      "sha256": "14d1a5d55ad3941a39aa3ae393f1ef77a63bf02a4864c078dea00aede3cf05e0"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_ashlar.jpg.import": {
+      "bytes": 296,
+      "sha256": "7c5cfcf4217d04181b689ce411093fe4e107aa785842c32d770ee33420a9c107"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_oak.jpg-a0ff171bfadfd07d61309cbbe0b6a530.ctex": {
+      "bytes": 56896,
+      "sha256": "c4a3d3254d4fb8fc16eb9b485513479d986a29f274275df8a2b3ee272433c50e"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_tiles.jpg.import": {
+      "bytes": 296,
+      "sha256": "5e94585f1d005d3bd1a06b3849446f26c5063112db616b7863499f5a64b2c225"
+    },
+    "frontier_v9_r042b_workshop_query.gdc": {
+      "bytes": 5022,
+      "sha256": "30e722cb3ad2a252cb4e9fb3e6c9405c7d87f38f6c853867deb7a648a0b137d0"
+    },
+    "frontier_v9_r042b_workshop_query.gd.remap": {
+      "bytes": 59,
+      "sha256": "186b7e44c19f6ac9931320249f5dcc662a8d48f0330b1450dce8a6e969c41c11"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_ashlar.jpg-35a55b6b57612137a277f44abc1735f1.ctex": {
+      "bytes": 9312,
+      "sha256": "e4de0377a15bc29e633a8932d498b902a7e929dfb4f5370e3326b786a1c33824"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile.glb-26f7baff1941af9d018f3bf4920840a8.scn": {
+      "bytes": 85561,
+      "sha256": "3923d243755bc117a126b96a5506cb979f2c591ce729147751add341d7cdee5c"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_plaster_normal.jpg.import": {
+      "bytes": 305,
+      "sha256": "4c4c20fc08199d030d6d31f75ec117aa3e5896d3d77e183ddd0eeb30bcb4be92"
+    },
+    "frontier_v9_r043_woodland_shell.gd.remap": {
+      "bytes": 58,
+      "sha256": "cc0de6d243853e5c808a3ebbf108ed95ca38095a112909f4bd6c155352224ae9"
+    },
+    "frontier_v9_r041_district_finish.gd.remap": {
+      "bytes": 59,
+      "sha256": "94d64467ee2b53584f9f2c0c88dd14615b817b1f86a6e71fa09dd7a21247f3d6"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_leaded.jpg-7f9381812e9a959cbe630137f36aa669.ctex": {
+      "bytes": 50130,
+      "sha256": "783f548f326b37488c4406b41d24dfed576e84c9f9936cd9707e6eaab8019d53"
+    },
+    "frontier_v9_r040_paid_house.gd.remap": {
+      "bytes": 54,
+      "sha256": "509ce5c8cff66b686748ceffe9b13fecaddc955f448445187d6ad097dde2b4df"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_masonry.jpg-6393708c8e07a3a64f7c70807e073d9e.ctex": {
+      "bytes": 64090,
+      "sha256": "ee064bb81fdf3ee026f09c68d688e76b571fd0cce8f48304c344a2917b63d241"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_boards_normal.jpg-7ebe8a07e0a12d1c9e0bebee21740bb8.ctex": {
+      "bytes": 313666,
+      "sha256": "597360c06ba9fb4db3cfc4e4c401ee4357a5e8aa3e80cb4445834ae212ddcbd9"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_tiles_normal.jpg-3dcac69fd09cc9a83a338e6012259021.ctex": {
+      "bytes": 612602,
+      "sha256": "c3ac10b7928375865821ee75e6f5d1a328ad22ad76dffb99d870180d9dbe9713"
+    },
+    "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt": {
+      "bytes": 748,
+      "sha256": "df11bf28c13a3dde19cb7d33a644e7ff01d1a9b247ebb7d2d15864f0394ec691"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_masonry.jpg.import": {
+      "bytes": 298,
+      "sha256": "fbc47c02a18045623adc0a5e2b89ff265975a06a64f599d991a918fab54255b8"
+    }
+  },
+  "changed_existing_entries": {
+    ".godot/uid_cache.bin": {
+      "bytes": 30133,
+      "sha256": "1d04b4d66472e28d7aaf35ea8fb26f4e3848108c342997a202df6bb7b3f19971"
+    },
+    "art/ASSET-CREDITS.md": {
+      "bytes": 8351,
+      "sha256": "4775b86d2c45505fcbfe2c5ca75d13a85f35ddf86f130b7c17730c4b6523543d"
+    },
+    ".godot/exported/133200997/export-cf54a717864252dfc1d388fcbe1dec7a-frontier_v9_pocket_bounded_haul_title.scn": {
+      "bytes": 726,
+      "sha256": "769dbe9464917567abe69774c6fb4828bad18fff3d707703eaf81b87dcc0cf5d"
+    }
+  },
+  "other_old_entries_exact": 1128,
+  "unchanged_scene_bytes": 36,
+  "scene_donors": 34,
+  "fresh_house_canonical": {
+    "bytes": 158259,
+    "sha256": "2bf5cc9136728d103b36bf2c17b32ab89bb4232ed060c2e5400063e46e13673c"
+  },
+  "all_old_uid_exact": true,
+  "shells": {
+    "index-openlands-bounded-haul.html": {
+      "args": [
+        "--",
+        "--pocket-bounded-haul-save-v1"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+      "sha256": "55cd4aaa22899fc517d6a77e089738374880a786c813c88b4a089faa2a62fd75"
+    },
+    "index-openlands-guarded.html": {
+      "args": [
+        "--",
+        "--pocket-guarded-save-r018"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+      "sha256": "184d5bda011a6a34b82f225e709896da1dc224887d2c8c12346b02cce1dd66ee"
+    },
+    "index-openlands-opening-ready.html": {
+      "args": [
+        "--",
+        "--pocket-opening-ready-save-v1"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+      "sha256": "c22f8c5f14fc3a1c28f72543f200a1d1052a69d3fd85ce62d7b8c9d0e0ff1e38"
+    },
+    "index-openlands-outer-settlement.html": {
+      "args": [
+        "--",
+        "--pocket-outer-settlement-save-v1"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+      "sha256": "0bd315133c9af78a4827fa3e3f9aa6e24f3879ec54063b42625ff96e6728e7fe"
+    },
+    "index-openlands-save.html": {
+      "args": [
+        "--",
+        "--pocket-flag-save-lab"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+      "sha256": "92778b48bc48734715cb1c76a503259b548758f6f1bcade45a0bd109a750474e"
+    },
+    "index-openlands.html": {
+      "args": [
+        "--",
+        "--compact-v9-openlands-pocket-preview-ui"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+      "sha256": "64e446c0ee6f7e93c6e724720c5bb020be428f6e28c3f00a5a7b1612d77b43dd"
+    },
+    "index-recovery.html": {
+      "args": [
+        "--",
+        "--compact-v9-recovery-preview-ui"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+      "sha256": "84508cdeacf106cb4ec17b5a8fc1e5a40df25c519abcc281036d7162c2a1a821"
+    },
+    "index-v5.html": {
+      "args": [],
+      "persistentPaths": [],
+      "same_pck_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+      "sha256": "9f8e7567f2ab87ff6a83397ea3e8ae4830513c43feaea6cc67a7ba5a2a078b4b"
+    },
+    "index-v6.html": {
+      "args": [
+        "--",
+        "--compact-v6-doctrine-ui"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+      "sha256": "e90170092093026ead042f40d22dcb09293c78bfe25d0653189377b4235da7f5"
+    },
+    "index-v7.html": {
+      "args": [
+        "--",
+        "--compact-v7-fortified-ui"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+      "sha256": "9de403dd286ec169bcd2afed741dfc9489e595c55b99c117037a67ac11be0fd6"
+    },
+    "index-v8.html": {
+      "args": [
+        "--",
+        "--compact-v8-sequential-ui"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+      "sha256": "ee9d6f49d5fc7f02053853e3076b0b8d7730d6b8b73011c2c8ea1cc6c66c5bd0"
+    },
+    "index.html": {
+      "args": [
+        "--",
+        "--compact-v9-satellite-ui"
+      ],
+      "persistentPaths": [],
+      "same_pck_sha256": "e84a4392ac2b6593754b660997f275466b72cbd1eeeca8b10821d2a7e26cf408",
+      "sha256": "4b5ba5a85916f185083ca62c06b0096ed4793279dc8a5a655115ceade90fbb56"
+    }
+  },
+  "site_files": 57,
+  "hardlinked_exact_immutable": 42,
+  "written": [
+    "index-openlands-bounded-haul.html",
+    "index-openlands-guarded.html",
+    "index-openlands-opening-ready.html",
+    "index-openlands-outer-settlement.html",
+    "index-openlands-save.html",
+    "index-openlands.html",
+    "index-recovery.html",
+    "index-v5.html",
+    "index-v6.html",
+    "index-v7.html",
+    "index-v8.html",
+    "index.html",
+    "index.pck",
+    "licenses/art/ASSET-CREDITS.md",
+    "licenses/art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt"
+  ],
+  "prior_pack": {
+    "bytes": 51782312,
+    "sha256": "0b40b5de1cb64d175b76cc7e81890843fb79f6ae049a1499b19fea45bf485e3c"
+  },
+  "site_path": "/workspace/scratch/539b1a9434de/recovery-r048b-landscape-ci-actual/site",
+  "public": false
+}
