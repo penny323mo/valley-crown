@@ -6,6 +6,7 @@ const RoyalRoute=preload("res://frontier_v10_regional_royal_product_route_gate.g
 const RegionalRoute=preload("res://frontier_v10_regional_product_route_gate.gd")
 const MeanderingRoute=preload("res://frontier_v12_meandering_product_route_gate.gd")
 const HighMarchesRoute=preload("res://frontier_v13_high_marches_product_route_gate.gd")
+const HighMarchesFrontierRoute=preload("res://frontier_v13_high_marches_frontier_settlement_product_route_gate.gd")
 const Locale=preload("res://frontier_locale.gd")
 var match_view:Node3D
 var rotate_layer:CanvasLayer
@@ -22,6 +23,9 @@ var _meandering_product_active_ticket:RefCounted
 var _high_marches_product_transition:=false
 var _high_marches_product_ticket:RefCounted
 var _high_marches_product_active_ticket:RefCounted
+var _high_marches_frontier_product_transition:=false
+var _high_marches_frontier_product_ticket:RefCounted
+var _high_marches_frontier_product_active_ticket:RefCounted
 
 func _ready():
 	var args:=OS.get_cmdline_user_args()
@@ -62,6 +66,13 @@ func _ready():
 			push_error("Openlands bounded supply route unavailable")
 			return
 		match_view=bounded.instantiate()
+		match_view.boot_title=false
+	elif args==PackedStringArray([HighMarchesFrontierRoute.ARG]):
+		var frontier:=load("res://frontier_v13_high_marches_frontier_settlement_product_title.tscn") as PackedScene
+		if frontier==null:
+			push_error("High Marches frontier product route unavailable")
+			return
+		match_view=frontier.instantiate()
 		match_view.boot_title=false
 	elif args==PackedStringArray([HighMarchesRoute.ARG]):
 		var marches:=load("res://frontier_v13_high_marches_product_title.tscn") as PackedScene
@@ -352,6 +363,8 @@ func _exit_tree():
 	MeanderingRoute.clear(self,match_view)
 	_high_marches_product_active_ticket=null
 	HighMarchesRoute.clear(self,match_view)
+	_high_marches_frontier_product_active_ticket=null
+	HighMarchesFrontierRoute.clear(self,match_view)
 
 func _regional_any_active(v)->bool:return RegionalRoute.ordinary_active_for(v) or RoyalRoute.ordinary_active_for(v)
 
@@ -380,3 +393,59 @@ func _finish_regional_legacy(v,ticket:RefCounted)->void:
 	v.set_process(false);remove_child(v);v.queue_free()
 	next.boot_title=false;add_child(next);next.orientation_suspended=blocked;check_orientation()
 	_regional_product_transition=false;_regional_product_ticket=null
+
+# Independent V2/V3 titles. Only a current ordinary title may request a swap.
+func request_high_marches_frontier_product(v)->void:
+	_request_marches_title_swap(v,true)
+func request_high_marches_frontier_product_return(v)->void:
+	_request_marches_title_swap(v,false)
+func _marches_title_swap_source(v,to_frontier:bool)->bool:
+	if not OS.get_cmdline_user_args().is_empty() or blocked or not is_instance_valid(v) or not is_same(match_view,v) or not v.title_active or v.orientation_suspended or v.pocket_busy or not v.hero_route_pending.is_empty():return false
+	return HighMarchesRoute.ordinary_active_for(v) if to_frontier else HighMarchesFrontierRoute.ordinary_active_for(v)
+func _request_marches_title_swap(v,to_frontier:bool)->void:
+	if _high_marches_product_transition or _high_marches_frontier_product_transition or _regional_product_transition or _meandering_product_transition or not _marches_title_swap_source(v,to_frontier) or v.transition_pending:return
+	var b:=v.find_child("FrontierSettlementTitle" if to_frontier else "RegionalBackToMaps",true,false) as Button
+	if not is_instance_valid(b) or b.disabled or not b.is_visible_in_tree():return
+	var ticket:=RefCounted.new()
+	_high_marches_product_transition=true;_high_marches_frontier_product_transition=true
+	_high_marches_product_ticket=ticket;_high_marches_frontier_product_ticket=ticket
+	v.transition_pending=true;b.disabled=true
+	_finish_marches_title_swap.call_deferred(v,to_frontier,ticket)
+func _finish_marches_title_swap(v,to_frontier:bool,ticket:RefCounted)->void:
+	if not is_same(ticket,_high_marches_product_ticket) or not is_same(ticket,_high_marches_frontier_product_ticket):return
+	if not _high_marches_product_transition or not _high_marches_frontier_product_transition or not _marches_title_swap_source(v,to_frontier) or not v.transition_pending:
+		_cancel_marches_title_swap(v,to_frontier,ticket);return
+	var b:=v.find_child("FrontierSettlementTitle" if to_frontier else "RegionalBackToMaps",true,false) as Button
+	if not is_instance_valid(b) or not b.disabled or not b.is_visible_in_tree():
+		_cancel_marches_title_swap(v,to_frontier,ticket);return
+	var path:String="res://frontier_v13_high_marches_frontier_settlement_product_title.tscn" if to_frontier else "res://frontier_v13_high_marches_product_title.tscn"
+	var product:String=HighMarchesFrontierRoute.PRODUCT if to_frontier else HighMarchesRoute.PRODUCT
+	var scene:=load(path) as PackedScene
+	if scene==null:
+		_cancel_marches_title_swap(v,to_frontier,ticket);return
+	var next:=scene.instantiate() as Node3D
+	if next==null or next.get_script()==null or next.get_script().resource_path!=product or next.scene_file_path!=path:
+		if is_instance_valid(next):next.queue_free()
+		_cancel_marches_title_swap(v,to_frontier,ticket);return
+	match_view=next
+	var bound:bool=HighMarchesFrontierRoute.bind(self,next,ticket,0) if to_frontier else HighMarchesRoute.bind(self,next,ticket,0)
+	if not bound:
+		match_view=v;next.queue_free();_cancel_marches_title_swap(v,to_frontier,ticket);return
+	if to_frontier:
+		_high_marches_product_active_ticket=null;HighMarchesRoute.clear(self,v)
+		_high_marches_frontier_product_active_ticket=ticket
+	else:
+		_high_marches_frontier_product_active_ticket=null;HighMarchesFrontierRoute.clear(self,v)
+		_high_marches_product_active_ticket=ticket
+	v.set_process(false);remove_child(v);v.queue_free()
+	next.boot_title=false;add_child(next);next.orientation_suspended=blocked;check_orientation()
+	_high_marches_product_transition=false;_high_marches_frontier_product_transition=false
+	_high_marches_product_ticket=null;_high_marches_frontier_product_ticket=null
+func _cancel_marches_title_swap(v,to_frontier:bool,ticket:RefCounted)->void:
+	if not is_same(ticket,_high_marches_product_ticket) or not is_same(ticket,_high_marches_frontier_product_ticket):return
+	_high_marches_product_transition=false;_high_marches_frontier_product_transition=false
+	_high_marches_product_ticket=null;_high_marches_frontier_product_ticket=null
+	if is_instance_valid(v) and is_same(match_view,v):
+		v.transition_pending=false
+		var b:=v.find_child("FrontierSettlementTitle" if to_frontier else "RegionalBackToMaps",true,false) as Button
+		if is_instance_valid(b):b.disabled=false

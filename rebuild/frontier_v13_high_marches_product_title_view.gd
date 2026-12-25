@@ -55,6 +55,10 @@ func _show_lab_menu():
 	lab_status=title_label(p,"PocketSlotStatus","大地戰場｜手動儲存｜不自動覆蓋" if enabled else "此獨立存檔未啟用",23,Vector2(12,442),Vector2(544,40),muted,true)
 	if SaveScope.ordinary_active_for(self):
 		hero_caption.hide()
+		# Right-side dedicated controls; leave actual existing left map card/New/Continue untouched.
+		hero_pane.size.y=270.
+		var frontier:=title_button(p,"FrontierSettlementTitle","前線村落\n獨立存檔",Vector2(620,326),Vector2(260,80),false)
+		frontier.pressed.connect(request_frontier_title)
 		var back:=title_button(p,"RegionalBackToMaps","返回地圖選擇",Vector2(620,420),Vector2(260,76),false)
 		back.pressed.connect(request_regional_back)
 	queue_hero_fit()
@@ -182,3 +186,8 @@ func request_regional_back():
 	if not SaveScope.ordinary_active_for(self) or not title_active or transition_pending or pocket_busy or not hero_route_pending.is_empty() or orientation_suspended:return
 	var owner:=get_parent()
 	if is_instance_valid(owner) and owner.has_method("request_high_marches_product_return"):owner.request_high_marches_product_return(self)
+
+func request_frontier_title():
+	if not SaveScope.ordinary_active_for(self) or not title_active or transition_pending or pocket_busy or not hero_route_pending.is_empty() or orientation_suspended:return
+	var owner:=get_parent()
+	if is_instance_valid(owner) and owner.has_method("request_high_marches_frontier_product"):owner.request_high_marches_frontier_product(self)
