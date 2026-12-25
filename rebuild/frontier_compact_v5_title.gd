@@ -5,6 +5,7 @@ var view
 var launcher:Button
 var regional_button:Button
 var meandering_button:Button
+var high_marches_button:Button
 var btns:Array[Button]=[]
 func mount(v):
 	view=v
@@ -56,6 +57,8 @@ func show_selector():
 	var host=view.get_parent()
 	var regional_ok:bool=is_instance_valid(host) and host.has_method("offer_regional_product") and host.offer_regional_product(view,self)
 	var river_ok:bool=regional_ok and host.has_method("offer_river_product") and host.offer_river_product(view,self)
+	if regional_ok and host.has_method("offer_high_marches_product") and host.offer_high_marches_product(view,self):
+		high_marches_button=put(p,"CompactV5HighMarchesProduct","大型戰場\n6 人",request_high_marches_choice,false,Vector2(580,16),Vector2(174,88))
 	if river_ok:
 		put(p,"CompactV5Back","返回",close_selector,false,Vector2(24,355),Vector2(174,88))
 		regional_button=put(p,"CompactV5RegionalProduct","大地戰場\n加大地圖",request_regional_choice,false,Vector2(210,355),Vector2(174,88))
@@ -81,6 +84,7 @@ func return_selector():
 func close_selector():
 	regional_button=null
 	meandering_button=null
+	high_marches_button=null
 	for b in btns:view.title_screen.buttons.erase(b)
 	btns.clear()
 	if is_instance_valid(overlay):overlay.hide();overlay.queue_free()
@@ -95,3 +99,8 @@ func request_meandering_choice():
 	if not is_instance_valid(meandering_button) or meandering_button.disabled:return
 	var host=view.get_parent()
 	if is_instance_valid(host) and host.has_method("request_river_product"):host.request_river_product(view,self)
+
+func request_high_marches_choice():
+	if not is_instance_valid(high_marches_button) or high_marches_button.disabled:return
+	var host=view.get_parent()
+	if is_instance_valid(host) and host.has_method("request_high_marches_product"):host.request_high_marches_product(view,self)
