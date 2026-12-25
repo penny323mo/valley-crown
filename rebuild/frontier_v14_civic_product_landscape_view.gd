@@ -1,11 +1,11 @@
 extends "res://frontier_v14_civic_product_district_view.gd"
 ## Bounded production route integration draft. Inherit current role selection,
 ## direct touch, feedback, district lens, save/Continue lifecycle verbatim.
-## No global TeamView, 2P, guarded, Outer or old mode changes.
+## Exact typed Civic route: contact only extends to 2P; existing 4/6 art/query remain unchanged. No old route changes.
 const Housing=preload("res://frontier_v9_r040_paid_house.gd")
 const Finish=preload("res://frontier_v9_r041_district_finish.gd")
 const Workshop=preload("res://frontier_v9_r042b_workshop_query.gd")
-const DistrictForest=preload("res://frontier_v9_r043_woodland_shell.gd")
+const DistrictForest=preload("res://frontier_v14_civic_forest_canopy.gd")
 const FieldDossier=preload("res://frontier_v14_civic_field_dossier.gd")
 const DistrictLandscape=preload("res://frontier_v14_civic_product_district_contact.gd")
 const VisibleCombat=preload("res://frontier_v9_bounded_visible_combat.gd")
@@ -16,6 +16,8 @@ var battle_console_clock:Panel
 var battle_console_clock_value:Label
 var battle_console_clock_title:Label
 var battle_console_skin_key:Array=[]
+func _civic_contact_route()->bool:
+	return sim!=null and SaveScope.enabled() and _lens_scope() and sim.players.size() in [2,4,6] and sim.map.landscape_profile=="plain"
 func _bounded_landscape_route()->bool:
 	return sim!=null and SaveScope.enabled() and _lens_scope() and sim.players.size() in [4,6] and sim.map.landscape_profile=="plain"
 func _r040_scope()->bool:
@@ -62,7 +64,7 @@ func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->boo
 	_update_product_landscape()
 	return true
 func _update_product_landscape()->void:
-	if not _bounded_landscape_route() or terrain_art==null or not is_instance_valid(world):
+	if not _civic_contact_route() or terrain_art==null or not is_instance_valid(world):
 		if product_landscape!=null:
 			_release_landscape_art()
 			product_landscape_attempted=false
@@ -72,18 +74,20 @@ func _update_product_landscape()->void:
 		var candidate:=DistrictLandscape.new()
 		if candidate.mount(self):product_landscape=candidate
 		else:push_warning("Bounded coherent landscape held: "+candidate.failure)
-	if not _r040_scope():return
-	Housing.present(self)
-	Finish.present(self)
-	Workshop.markers(self)
-	DistrictForest.present(self)
+	if product_landscape==null:return
+	# Contact-only 2P. Existing 4/6 replacement meshes and their query/animation scope stay exact.
+	if _r040_scope():
+		Housing.present(self)
+		Finish.present(self)
+		Workshop.markers(self)
+		DistrictForest.present(self)
 	if not product_landscape.refresh(self):
 		_release_landscape_art()
 		product_landscape_attempted=true
 		return
 	for p:Dictionary in sim.players:
 		var h:Node3D=keep_views[p.seat]
-		if p.hp>0. and h.get_node("LicensedCompleteCastle").visible and product_landscape.courtyard_ready(p.seat):h.get_node("OccupiedPaving").hide()
+		if h.get_node("LicensedCompleteCastle").visible and civic_full(p.seat) and p.hp>0. and product_landscape.courtyard_ready(p.seat):h.get_node("OccupiedPaving").hide()
 func present_troop(view:Node3D,a:Dictionary,delta:float)->void:
 	if _bounded_landscape_route() and VisibleCombat.present(self,view,a,delta):return
 	VisibleCombat.clear(view)
@@ -327,7 +331,7 @@ func draw_ground(town_court:bool=false):
 	terrain_art=RegionalTerrain.new()
 	# Private road appearance only, isolated to explicitly selected compact v2/v3 maps.
 	var exact:=_lab_scope() and not staff_overview
-	world.add_child(terrain_art.build(sim.map,CELL,sight_texture,exact,exact,exact,exact,exact,false,exact and sim.players.size() in [4,6],exact))
+	world.add_child(terrain_art.build(sim.map,CELL,sight_texture,exact,exact,exact,exact,exact,false,exact and sim.players.size() in [2,4,6],exact))
 
 	if sim.map.landscape_profile in ["ponds","river"]:
 		var pond:=PondArt.build(sim.map,sight_texture)

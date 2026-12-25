@@ -50,6 +50,7 @@ var civic_mass_failure:=""
 var architecture_count:int=0
 var architecture_failure:String=""
 func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->bool:
+	civic_guard_tower.retire()
 	civic_ready=false;civic_faces.clear()
 	if not super.rebuild_map_view(profile,dev_map,restored):return false
 	if not _lab_scope() or not lab_wide or staff_overview:return false
@@ -98,6 +99,7 @@ func release_pocket_title_art():
 	pocket_title_diorama=null;pocket_title_art_ready=false
 
 func _show_lab_menu():
+	civic_guard_tower.retire()
 	civic_ready=false;civic_faces.clear()
 	super._show_lab_menu()
 	pocket_busy=false;pocket_title_diorama=null
@@ -245,6 +247,8 @@ func _finish_regional_restore()->bool:
 
 const CivicWarden=preload("res://frontier_v14_civic_tall_warden_v2.gd")
 const CivicAsh=preload("res://frontier_v14_civic_tall_ash.gd")
+const GuardTower=preload("res://frontier_v14_civic_barracks_guard_tower.gd")
+var civic_guard_tower=GuardTower.new()
 var civic_ready:=false
 var civic_faces:Dictionary={}
 func compact_town_court_enabled()->bool:return false
@@ -312,6 +316,7 @@ func triangle_hit(m:MeshInstance3D,start:Vector3,end:Vector3)->float:
 	return best
 
 func refresh_stronghold_markers():
+	civic_guard_tower.present(self)
 	if not civic_ready:super.refresh_stronghold_markers();return
 	civic_gate_art()
 	var ray:Vector3=-camera.global_transform.basis.z
