@@ -8,6 +8,9 @@ const Workshop=preload("res://frontier_v9_r042b_workshop_query.gd")
 const DistrictForest=preload("res://frontier_v9_r043_woodland_shell.gd")
 const DistrictLandscape=preload("res://frontier_v9_r043e_district_contact.gd")
 const Folio=preload("res://frontier_v10_regional_command_folio.gd")
+const DeskFrame=preload("res://frontier_realm_field_folio.gd")
+var lower_desk:Panel
+var moved_wide_pager:=false
 var folio:Control
 var folio_queued:=false
 const VisibleCombat=preload("res://frontier_v9_bounded_visible_combat.gd")
@@ -164,8 +167,43 @@ func mount_console():
 	for b:Button in [console_prev,console_next]:
 		if is_instance_valid(b) and b.get_parent()!=console_context_frame:b.reparent(console_context_frame,false)
 	battle_console_skin_key.clear()
+	_mount_lower_desk()
 	_mount_battle_console_clock()
 	_ensure_royal_commands()
+func _mount_lower_desk():
+	if not _battle_scope() or is_instance_valid(lower_desk):return
+	lower_desk=Panel.new();lower_desk.name="UnifiedLowerCommandDesk"
+	lower_desk.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	lower_desk.focus_mode=Control.FOCUS_NONE
+	lower_desk.clip_contents=false
+	lower_desk.add_theme_stylebox_override("panel",DeskFrame.box("frame",Vector4.ZERO))
+	console_root.add_child(lower_desk);console_root.move_child(lower_desk,0);lower_desk.hide()
+func _sync_lower_desk()->bool:
+	if not is_instance_valid(lower_desk):return false
+	var show_:bool=_battle_scope() and is_instance_valid(compact_action_grid) and compact_action_grid.is_visible_in_tree() and not compact_grid_target_row.visible and pending.is_empty() and not rally_mode and construction_retreat_actor<0 and not title_active and not transition_pending and not match_paused and not match_menu_open() and not expanded_map_open() and debrief==null
+	if show_:
+		var p:Dictionary=console_plan
+		var r:=Rect2(Vector2(p.safe.position.x,p.deck.position.y),Vector2(p.safe.size.x,p.deck.size.y))
+		Console.place(lower_desk,r)
+	lower_desk.visible=show_
+	return show_
+func _desk_tabs(p:Dictionary,eligible:bool)->Dictionary:
+	var sc:Vector2=p.scale;var rail:Rect2=p.deck;var tabs:Array[Button]=[]
+	for n:Node in compact_grid_tabs.get_children():
+		if n is Button and n.visible:tabs.append(n)
+	if tabs.is_empty():return {"moved":false}
+	var gap_log:=maxi(1,roundi(4./sc.x));var gap_css:=float(gap_log)*sc.x
+	var inner:=floorf(rail.size.x*sc.x-8.);var pager_width:=130.
+	var tabs_area:=floorf(inner-pager_width-4.)
+	var tw:=floorf((tabs_area-gap_css*float(tabs.size()-1))/float(tabs.size()))
+	var move:bool=eligible and p.wide and (console_prev.visible or console_next.visible) and tw>=44. and tabs.all(func(b):return b.get_minimum_size().x*sc.x<=tw)
+	if not move:
+		tabs_area=inner;tw=maxf(44.,floorf((inner-gap_css*float(tabs.size()-1))/float(tabs.size())))
+	compact_grid_tabs.add_theme_constant_override("separation",gap_log)
+	for b:Button in tabs:
+		Console.control(b,Vector2(tw,44.)/sc,sc,(b==deck_build_tab and deck_category=="build") or (b==deck_train_tab and deck_category=="train") or (b==deck_economy_tab and deck_category=="economy"))
+	Console.place(compact_grid_tabs,Rect2(Vector2(4.,4.)/sc,Vector2(tabs_area,44.)/sc))
+	return {"moved":move,"tabs_area":tabs_area}
 func _mount_battle_console_clock():
 	if not _battle_scope():return
 	if is_instance_valid(battle_console_clock):return
@@ -223,25 +261,39 @@ func _battle_inspector():
 func apply_console(identity:int):
 	super.apply_console(identity)
 	_queue_folio()
+	var unified:=_sync_lower_desk()
 	if not _battle_scope():return
 	var p:Dictionary=console_plan;var sc:Vector2=p.scale
-	var k:Array=[console_layout_key,compact_action_grid.visible,compact_grid_target_row.visible,console_page_label.text,console_prev.visible,console_next.visible]
+	var k:Array=[console_layout_key,compact_action_grid.visible,compact_grid_target_row.visible,console_page_label.text,console_prev.visible,console_next.visible,unified]
 	if battle_console_skin_key==k:return
 	battle_console_skin_key=k.duplicate(true)
 	_battle_inspector()
 	# Distinct actual minimap, portrait panel and action rail instead of one
 	# flat rectangular button grid. Actual map object unchanged.
 	map_panel.add_theme_stylebox_override("panel",Console.flat(Color("#1e2824"),Color("#b89b66"),3.,2))
-	r102_feedback.add_theme_stylebox_override("panel",Console.flat(Color("#192822"),Color("#ad9468"),4.,2))
-	console_rail.add_theme_stylebox_override("panel",Console.flat(Color("#17221d"),Color("#b39b70"),0.,2))
+	r102_feedback.add_theme_stylebox_override("panel",Console.flat(Color("#18241f"),Color.TRANSPARENT,4.,0) if unified else Console.flat(Color("#192822"),Color("#ad9468"),4.,2))
+	console_rail.add_theme_stylebox_override("panel",Console.flat(Color.TRANSPARENT,Color.TRANSPARENT,0.,0) if unified else Console.flat(Color("#17221d"),Color("#b39b70"),0.,2))
 	if compact_action_grid.visible:
-		var info:Rect2=p.info
+		var info:Rect2=p.info;var rail:Rect2=p.deck
 		var multiple:bool=console_prev.visible or console_next.visible
 		var h:float=48. if multiple else 25.
-		var strip:=Rect2(Vector2(info.position.x,info.position.y-(h+4.)/sc.y),Vector2(info.size.x,h/sc.y))
+		var fit:Dictionary=_desk_tabs(p,unified)
+		moved_wide_pager=unified and fit.get("moved",false)
+		var strip:=Rect2(Vector2(info.position.x,rail.position.y if unified else info.position.y-(h+4.)/sc.y),Vector2(info.size.x,h/sc.y))
+		if moved_wide_pager:strip.size.x=rail.end.x-info.position.x
 		Console.place(console_context_frame,strip)
-		console_context_frame.add_theme_stylebox_override("panel",Console.flat(Color("#27362d"),Color("#a18b60"),0.,2))
-		if multiple:
+		console_context_frame.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		console_context_frame.add_theme_stylebox_override("panel",Console.flat(Color.TRANSPARENT,Color.TRANSPARENT,0.,0) if moved_wide_pager else Console.flat(Color("#27362d"),Color("#a18b60"),0.,2))
+		if moved_wide_pager:
+			var px:float=rail.position.x-info.position.x+(fit.tabs_area+8.)/sc.x
+			var left:=Rect2(Vector2(px,2./sc.y),Vector2(44.,44.)/sc)
+			var right:=Rect2(Vector2(px+86./sc.x,2./sc.y),Vector2(44.,44.)/sc)
+			Console.control(console_prev,left.size,sc);Console.place(console_prev,left)
+			Console.control(console_next,right.size,sc);Console.place(console_next,right)
+			Console.place(console_page_label,Rect2(Vector2(px+48./sc.x,2./sc.y),Vector2(34.,44.)/sc))
+			Console.place(compact_grid_heading,Rect2(Vector2(4./sc.x,0.),Vector2(info.size.x-8./sc.x,48./sc.y)))
+			compact_grid_heading.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;console_page_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		elif multiple:
 			var left:=Rect2(Vector2(2.,2.)/sc,Vector2(44.,44.)/sc)
 			var right:=Rect2(Vector2(strip.size.x-46./sc.x,2./sc.y),Vector2(44.,44.)/sc)
 			Console.control(console_prev,left.size,sc);Console.place(console_prev,left)
@@ -283,8 +335,11 @@ func _battle_action_card(button:Button,sc:Vector2):
 		button.add_theme_stylebox_override(state,skin)
 func settle_console_fold():
 	super.settle_console_fold()
+	_sync_lower_desk()
 	_refresh_battle_console_clock()
 func retire_console():
+	if is_instance_valid(lower_desk):lower_desk.hide();lower_desk.queue_free()
+	lower_desk=null;moved_wide_pager=false
 	_hide_folio()
 	if is_instance_valid(folio):folio.queue_free()
 	folio=null
@@ -297,14 +352,17 @@ func retire_console():
 func set_match_paused(paused:bool,background:bool=false):
 	if paused:_hide_folio()
 	super.set_match_paused(paused,background)
+	_sync_lower_desk()
 	_queue_folio()
 	_refresh_battle_console_clock()
 func open_match_menu():
 	_hide_folio()
 	super.open_match_menu()
+	_sync_lower_desk()
 	_refresh_battle_console_clock()
 func close_match_menu():
 	super.close_match_menu()
+	_sync_lower_desk()
 	_queue_folio()
 	_refresh_battle_console_clock()
 
@@ -332,9 +390,11 @@ func draw_ground(town_court:bool=false):
 func open_expanded_map():
 	_hide_folio()
 	super.open_expanded_map()
+	_sync_lower_desk()
 	_refresh_battle_console_clock()
 func close_expanded_map():
 	super.close_expanded_map()
+	_sync_lower_desk()
 	_queue_folio()
 	_refresh_battle_console_clock()
 
