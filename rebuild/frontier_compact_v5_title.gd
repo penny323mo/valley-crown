@@ -59,7 +59,7 @@ func show_selector():
 	if river_ok:
 		put(p,"CompactV5Back","返回",close_selector,false,Vector2(24,355),Vector2(174,88))
 		regional_button=put(p,"CompactV5RegionalProduct","大地戰場\n加大地圖",request_regional_choice,false,Vector2(210,355),Vector2(174,88))
-		meandering_button=put(p,"CompactV5MeanderingProduct","曲流戰區\n標準規則",request_meandering_choice,false,Vector2(396,355),Vector2(174,88))
+		meandering_button=put(p,"CompactV5MeanderingProduct","河道戰區\n標準對局",request_meandering_choice,false,Vector2(396,355),Vector2(174,88))
 		if view.compact_v5_history_present():put(p,"CompactV5History","舊存檔",show_history,false,Vector2(582,355),Vector2(174,88))
 	elif regional_ok:
 		put(p,"CompactV5Back","返回",close_selector,false,Vector2(24,355),Vector2(236,88))

@@ -167,7 +167,7 @@ func mount_player_pause()->bool:
 func set_match_paused(paused:bool,background:bool=false):
 	if pocket_busy:return
 	super.set_match_paused(paused,background)
-	if _lab_scope() and pause_ui is PlayerPause and match_paused:pause_ui.mode_label.text="曲流戰區｜手動儲存"
+	if _lab_scope() and pause_ui is PlayerPause and match_paused:pause_ui.mode_label.text="河道戰區｜手動儲存"
 
 func request_realm_save_slot():
 	if pocket_busy or not SaveScope.live_view(self) or not pause_ui is PlayerPause:return

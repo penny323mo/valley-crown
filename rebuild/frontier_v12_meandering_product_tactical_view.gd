@@ -160,8 +160,8 @@ func mount_console():
 	r102_command.hide()
 	console_parking=Control.new();console_parking.name="WholePageParking";console_parking.mouse_filter=Control.MOUSE_FILTER_IGNORE;console_rail.add_child(console_parking);console_parking.hide()
 	console_page_label=Label.new();console_page_label.name="ActualCommandPage";locale.label(console_page_label);console_page_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT;console_page_label.mouse_filter=Control.MOUSE_FILTER_IGNORE;console_context_frame.add_child(console_page_label)
-	console_prev=page_button("PreviousCommandPage","上頁",-1)
-	console_next=page_button("NextCommandPage","下頁",1)
+	console_prev=page_button("PreviousCommandPage","上一",-1)
+	console_next=page_button("NextCommandPage","下一",1)
 	compact_grid_tabs.add_child(console_prev);compact_grid_tabs.add_child(console_next)
 	console_active=true
 	if not console_root.resized.is_connected(queue_console):console_root.resized.connect(queue_console,CONNECT_DEFERRED)

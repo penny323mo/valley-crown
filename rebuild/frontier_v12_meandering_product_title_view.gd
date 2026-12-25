@@ -23,8 +23,8 @@ func _show_lab_menu():
 	p.set_anchors_preset(Control.PRESET_CENTER);p.offset_left=-450;p.offset_right=450;p.offset_top=-250;p.offset_bottom=250;p.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	var gold:=Color("#c7aa72");var ivory:=Color("#f4e6c8");var muted:=Color("#c1cdc0")
 	title_label(p,"PocketTitle","霧谷王旗",46,Vector2(14,6),Vector2(540,60),ivory,false,true)
-	title_label(p,"PocketSubtitle","曲流戰區｜跨河攻防",28,Vector2(16,63),Vector2(540,38),gold)
-	title_label(p,"PocketMode","2/4/6 人｜曲流獨立存檔",23,Vector2(16,100),Vector2(540,32),muted)
+	title_label(p,"PocketSubtitle","河道戰區｜渡口攻防",28,Vector2(16,63),Vector2(540,38),gold)
+	title_label(p,"PocketMode","2/4/6 人｜河道獨立存檔",23,Vector2(16,100),Vector2(540,32),muted)
 
 	var backing:=Panel.new();backing.name="PocketMenuHost";p.add_child(backing);p.move_child(backing,0)
 	backing.position=Vector2(0,0);backing.size=Vector2(568,500)
@@ -50,7 +50,7 @@ func _show_lab_menu():
 		var label_:String="繼續" if can_load else ("未能讀取" if enabled and not raw.get("ok",false) else "未有存檔")
 		var c:=title_button(row,"ContinuePockets"+str(n),label_,Vector2(388,9),Vector2(150,76),false)
 		c.disabled=not can_load;c.pressed.connect(request_pocket_continue.bind(n))
-	lab_status=title_label(p,"PocketSlotStatus","曲流戰區｜手動儲存｜不自動覆蓋" if enabled else "此獨立存檔未啟用",23,Vector2(10,462),Vector2(548,34),muted,true)
+	lab_status=title_label(p,"PocketSlotStatus","河道戰區｜手動儲存｜不自動覆蓋" if enabled else "此獨立存檔未啟用",23,Vector2(10,462),Vector2(548,34),muted,true)
 	if SaveScope.ordinary_active_for(self):
 		hero_caption.hide()
 		var back:=title_button(p,"RegionalBackToMaps","返回地圖選擇",Vector2(620,420),Vector2(260,76),false)

@@ -19,7 +19,7 @@ func _show_lab_menu():
 	var root:=ColorRect.new();root.color=Color("#15211b");lab_menu.add_child(root);root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var box:=VBoxContainer.new();root.add_child(box);box.set_anchors_preset(Control.PRESET_CENTER);box.offset_left=-345;box.offset_right=345;box.offset_top=-210;box.offset_bottom=210;box.add_theme_constant_override("separation",12)
 	var title:=Label.new();locale.label(title,"title");title.text="霧谷王旗｜外圍據點";title.add_theme_font_size_override("font_size",39);title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;box.add_child(title)
-	lab_status=Label.new();locale.label(lab_status);lab_status.text="全新大型資源地圖，據點提供有限視野｜不儲存";lab_status.add_theme_font_size_override("font_size",22);lab_status.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;box.add_child(lab_status)
+	lab_status=Label.new();locale.label(lab_status);lab_status.text="全新大型資源地圖，據點有限視野｜獨立存檔";lab_status.add_theme_font_size_override("font_size",22);lab_status.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;box.add_child(lab_status)
 	for wide:bool in [true]:
 		var row:=HBoxContainer.new();row.add_theme_constant_override("separation",12);box.add_child(row)
 		for n:int in [2,4,6]:
@@ -49,7 +49,7 @@ func start_lab(count:int,wide:bool)->bool:
 	enable_bots=true
 	if not _lab_scope() or not SaveScope.controller(sim,bots) or not bots._selected(1) or is_instance_valid(pause_ui.save_button):
 		lab_error="new runtime scope rejected";_show_lab_menu();return false
-	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="曲流戰區｜獨立對局"
+	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="河道戰區｜獨立對局"
 	set_process(true)
 	return true
 
