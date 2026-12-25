@@ -231,6 +231,13 @@ func outer_local_console_tabs(active:bool):
 		outer_local_context_tabs_hidden=false
 func present_console_page():
 	if not console_active or console_plan.is_empty():return
+	# A real Cancel clears pending before the ordinary refresh_deck call;
+	# the existing Cancel button can still belong to the targeting row.
+	# Never repage a live armed command. Restore that exact original node
+	# through the existing authoritative target cleanup before paging.
+	if not pending.is_empty() or rally_mode or construction_retreat_actor>=0:return
+	if is_instance_valid(compact_grid_target_button):compact_grid_restore_target()
+
 	var local_context:bool=outer_local_console_context()
 	outer_local_console_tabs(local_context)
 	var context:Array=[deck_category,selected_facility,picked_units().duplicate(),local_context]
