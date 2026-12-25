@@ -1,0 +1,164 @@
+{
+  "actual_raw_browser_qualification": {
+    "all_one_run": false,
+    "arms": {
+      "bounded-role-direct": {
+        "actual_idle_military_group_count": 2,
+        "actual_old_continue_tick": 1014,
+        "actual_raw_direct_move_feedback": true,
+        "actual_short_touch_positive": false,
+        "actual_visible_worker_role_taps": 2,
+        "all_six_old_keys_exact": true,
+        "errors_count": 0,
+        "receipt_sha256": "3e9c43caf50b8c5ff55ed80b51b25073ea0de699e967407be4d722db29eef997",
+        "retained_hold": "Error: HOLD actual short touch smoke not observed",
+        "retained_transport_aborts": [
+          {
+            "error": "net::ERR_ABORTED",
+            "exact_stream_bytes": 51781464,
+            "exact_stream_sha256": "06ba2cbddc0184fb5eac5ae346a9dfac68fc023c91dd8edc417cd181eabc14ec",
+            "file": "index.pck",
+            "independent_browser_encoded_decoded_bytes": 51781464,
+            "stage": "r046-local"
+          }
+        ],
+        "terminal_scope_complete": false
+      },
+      "bounded-save-cold": {
+        "actual_cancel_all_six_exact": true,
+        "actual_cold_resume": true,
+        "actual_confirm_saved_tick": 201,
+        "actual_role": true,
+        "actual_save_bytes_sha256": "6739e208b8fb569d5406daa15b4235a22404aa8a25a29d2061bfbde87bd75efd",
+        "actual_saved_and_cold_paused_bank": [
+          163,
+          150,
+          56
+        ],
+        "errors_count": 0,
+        "five_other_keys_exact": true,
+        "receipt_sha256": "080ca4265ac6aef1b4f9f9d737067738986a6a3b2a5009cad06d4e3b172d69bf",
+        "retained_transport_aborts": [
+          {
+            "error": "net::ERR_ABORTED",
+            "exact_stream_bytes": 37700666,
+            "exact_stream_sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6",
+            "file": "index.wasm",
+            "independent_browser_encoded_decoded_bytes": 37700666,
+            "stage": "r046-local"
+          },
+          {
+            "error": "net::ERR_ABORTED",
+            "exact_stream_bytes": 51781464,
+            "exact_stream_sha256": "06ba2cbddc0184fb5eac5ae346a9dfac68fc023c91dd8edc417cd181eabc14ec",
+            "file": "index.pck",
+            "independent_browser_encoded_decoded_bytes": 51781464,
+            "stage": "r046-local"
+          },
+          {
+            "error": "net::ERR_ABORTED",
+            "exact_stream_bytes": 51781464,
+            "exact_stream_sha256": "06ba2cbddc0184fb5eac5ae346a9dfac68fc023c91dd8edc417cd181eabc14ec",
+            "file": "index.pck",
+            "independent_browser_encoded_decoded_bytes": 51781464,
+            "stage": "actual-role-cold"
+          }
+        ],
+        "second_decoded_tick_claim": false,
+        "terminal_scope_complete": true
+      },
+      "outer-exact-new": {
+        "actual_tick_from": 126,
+        "actual_tick_to": 230,
+        "errors_count": 0,
+        "fresh_origin_only": true,
+        "paid_outer_scope_complete": false,
+        "receipt_sha256": "ee5286cf7d69bce732c22360ccb138cde20259a01fdd57dc15aae445cccd9820",
+        "retained_transport_aborts": [
+          {
+            "error": "net::ERR_ABORTED",
+            "exact_stream_bytes": 51781464,
+            "exact_stream_sha256": "06ba2cbddc0184fb5eac5ae346a9dfac68fc023c91dd8edc417cd181eabc14ec",
+            "file": "index.pck",
+            "independent_browser_encoded_decoded_bytes": 51781464,
+            "stage": "new-outer"
+          },
+          {
+            "error": "net::ERR_ABORTED",
+            "exact_stream_bytes": 51781464,
+            "exact_stream_sha256": "06ba2cbddc0184fb5eac5ae346a9dfac68fc023c91dd8edc417cd181eabc14ec",
+            "file": "index.pck",
+            "independent_browser_encoded_decoded_bytes": 51781464,
+            "stage": "cold-outer-opening"
+          }
+        ],
+        "sole_new_slot_no_old_claim": true,
+        "terminal_opening_scope_complete": true
+      },
+      "outer-prior-pack-opening": {
+        "actual_cold_opening_complete": true,
+        "actual_tick_from": 251,
+        "actual_tick_to": 332,
+        "cold_receipt_sha256": "55b3aea02c1ce9c9ce6d89985f70278d0f85e929378a49fc1f7a975ca3f8d884",
+        "different_prior_pack_sha256": "49fa6f9d8fa51bde28fd1cf22ea6b277d86d638d15da7d7de0f7e02b7b7d2ec8",
+        "errors_count": 0,
+        "first_receipt_sha256": "6d7258ca7b1511cfae7c351ae9fb4f2fa589d4285b0300c82a686bcd817f9543",
+        "old_seven_keys_exact": true,
+        "paid_outer_scope_complete": false
+      }
+    },
+    "artifact_id": 17822389125,
+    "local_browser_only": true,
+    "native_headless": {
+      "moving_worker_pair_sha256": "9550bb859b35563528509c777d51a07a8f0a833168f47e701d4f01380718a1f8",
+      "outer_paid_native_72_sha256": "dbca5e72d121a1d597f9a53253be2ffa89c939a70f5b6d3004d2e6632efdc2fb",
+      "visible_role_headless_195_sha256": "2a56d110dcb5d4a5aafe77694ede0dea6b447e8687e9aead17f5a5061b025836",
+      "visible_role_native_142_sha256": "8a342d87cf99cdd5fc9c793d9d5d03e235ed4bed0742115745391070469e6b47"
+    },
+    "outer_paid_web_claim": false,
+    "physical_iphone_claim": false,
+    "pristine_transport": false,
+    "public_network_pending": true,
+    "raw_pck_sha256": "06ba2cbddc0184fb5eac5ae346a9dfac68fc023c91dd8edc417cd181eabc14ec"
+  },
+  "archive": {
+    "bytes": 60828242,
+    "sha256": "a616649ca9a838e554e84803b5b97dd0e9df257222e71db9feb4073ce9ce95d5"
+  },
+  "artifact": {
+    "activation_commit": "e44dcbc2cd3a6dd6a4b59a031fbe7a7539d5feda",
+    "artifact_id": 17822389125,
+    "cache_application": {
+      "bytes": 8099,
+      "sha256": "56c33785344a479743280b1786553262ffc443fbb4239aad4e56c47586758bea"
+    },
+    "candidate_audit": {
+      "bytes": 234843,
+      "sha256": "2416be266034fb380498c4291e43e57115ddf8c0475d9c9e45c9711763f29b10"
+    },
+    "job_id": 159881781552,
+    "outer": {
+      "bytes": 61071632,
+      "sha256": "2e90a3ebd9932bf3fecb0515faf47d7537368b38ff2705c881b7978779e9491b"
+    },
+    "run_id": 51719285700
+  },
+  "artifact_only": true,
+  "base_commit": "1f7bbb3248052c4b86626b2500cb9c188f517b8d",
+  "base_tree": "3f966f5cfc527b21186e75f3d742fa3b866de811",
+  "install_tree": "eb4442909c663f83c97b3baf4e61865d9cd18e98",
+  "orphan": {
+    "commit": "aef97e7404e2b4069e603496a92758059e77edfb",
+    "entries": 38,
+    "tree": "dffb1a0ac8080272185c76c2eea9e276559c5cb4"
+  },
+  "pack": {
+    "bytes": 51781464,
+    "sha256": "06ba2cbddc0184fb5eac5ae346a9dfac68fc023c91dd8edc417cd181eabc14ec"
+  },
+  "publish_pages": false,
+  "schema": "vc-r046-06ba2c-exact-public-raw-asset-approval-v1",
+  "source_commit": "bfc3539963b525844f967c8f91759b596e1f261a",
+  "source_tree": "c1d5e78137a00ccf51ad0df559cc3c706cc0c583",
+  "tag": "vc-web-06ba2cbddc0184fb"
+}
