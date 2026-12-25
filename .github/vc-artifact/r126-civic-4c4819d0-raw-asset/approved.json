@@ -1,0 +1,72 @@
+{
+  "actual_raw_browser_qualification": {
+    "actual_r126_target_visual_review_pass": true,
+    "actual_web_arm_r126_receipt_sha256": "7aa73ffa3b2b25e4fe39d92ff332e39752e5ec978e8cb18ba22c758af0cc8088",
+    "actual_web_artifact_sha256": "201c47b406f3a6eb0f7bb425d4055448666a1b97d6c5f90b1a4caa6fcdb42649",
+    "actual_web_independent_core_pass": true,
+    "actual_web_job": 160216094825,
+    "actual_web_pair_receipt_sha256": "2d60cdaaabbc6c701b0531ed246601d0632854f6ef542dfb42809967a3e603ed",
+    "actual_web_run": 51823633317,
+    "artifact_id": 17862827120,
+    "frozen_png_sha256": {
+      "r116": "b182f5036ec023d9acbbc7ee00df0c3a63bf68cc5c5f13a6a488bb09f0013806",
+      "r120": "32efa6505cfa3e7a1ecb68116e7fae69555a852b222d9d43ddb31f6cb948bb76",
+      "r126": "ae7a5bd442023a782642b90ecfafccf1e562b5eb4912b490fb7a1eedba8663da"
+    },
+    "full_natural_match_claim": false,
+    "independent_web_audit_sha256": "701936adb40d2dd64359ee873394a6ea7f39d09959aa8d32407748626e9d1026",
+    "official_headless_cold_259_actual": true,
+    "ordinary_primary_user_args": [],
+    "physical_iphone_claim": false,
+    "public_network_claim": false,
+    "raw_pck_sha256": "4c4819d0ad3c2d6e158d61b9cea0ad4682d34ecba1f8976aa5874b47a32905eb",
+    "reviewer_scope": "Exact official R116/R120/R126 private actual 844x390 DPR3 paused restored 4P tick128, exact frozen save and resave. Inspected all actual same-view full frames and R120/R126 nearest-neighbor identical-size ROI crops: three tree crowns are taller and fuller than prior sparse crop; no claim of ambient or whole-map art increase. Raw actual touchscreen title/Continue/save/confirm, no errors. Scoped target visual pass only.",
+    "schema": "vc-r126-civic-frozen-actual-browser-v1",
+    "source_commit": "d710830481bd6e2eb8563458edbc4e47b1581920",
+    "source_tree": "6e6f13f13c015a895fceecc95ab7f826dc74fd56"
+  },
+  "archive": {
+    "bytes": 66007508,
+    "sha256": "8ecef28bd92bc563be774553ec98c2b95090185614e196f5566d88a85adbb02c"
+  },
+  "artifact": {
+    "activation_commit": "21920c667ed820d7944e1ccd0290f766426e8297",
+    "artifact_id": 17862827120,
+    "cache_application": {
+      "bytes": 9424,
+      "sha256": "820415bb3403794798ba1b739bedc8344b9d5f006fc1d87dc1205b58e9eff0e7"
+    },
+    "candidate_audit": {
+      "bytes": 329021,
+      "sha256": "c83b7c3eb7cb212a46ea72dcc6d40350506f66b5d39ddaf26dc47fccfe1ab3d6"
+    },
+    "job_id": 160211073100,
+    "outer": {
+      "bytes": 66659421,
+      "sha256": "73578c5583add6c4c57c01f0beb0c0704c289fb05390f7c4246baebf3d27a607"
+    },
+    "pack_audit": {
+      "bytes": 312898,
+      "sha256": "2a885abd662af5ef6dd089e0a27db6d6b020b95a16c8da824fd3d08b7849e705"
+    },
+    "run_id": 51822049904
+  },
+  "artifact_only": true,
+  "base_commit": "319af13cccf0e0138215f69595652deae3115618",
+  "base_tree": "160f26d5b215fa261ab89edcce3648aef115a3a6",
+  "install_tree": "b34925209cfb16dae46aba3a629a2e1840756f88",
+  "orphan": {
+    "commit": "00d75967aaed617a80eb80232905b77c21a8ad78",
+    "entries": 40,
+    "tree": "566ba36503b39442e1b476e6a69b99c5581e3571"
+  },
+  "pack": {
+    "bytes": 57169996,
+    "sha256": "4c4819d0ad3c2d6e158d61b9cea0ad4682d34ecba1f8976aa5874b47a32905eb"
+  },
+  "publish_pages": false,
+  "schema": "vc-r126-civic-4c4819d0-public-raw-asset-approval-v1",
+  "source_commit": "d710830481bd6e2eb8563458edbc4e47b1581920",
+  "source_tree": "6e6f13f13c015a895fceecc95ab7f826dc74fd56",
+  "tag": "vc-web-4c4819d0ad3c2d6e"
+}
