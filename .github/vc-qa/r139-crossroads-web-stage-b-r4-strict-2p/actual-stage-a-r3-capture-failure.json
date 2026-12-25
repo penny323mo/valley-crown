@@ -1,0 +1,175 @@
+{
+  "run": 51849852538,
+  "activation": "f92a67d83048f79c087bbe559becc30664644db1",
+  "status": "HOLD: direct CDP measurement system changed actual geometry or failed capture; no game qualification",
+  "arms": [
+    {
+      "players": 2,
+      "job": 160299861478,
+      "artifact": 17873099297,
+      "artifactBytes": 396499,
+      "artifactSha256": "b94f662375e46f7e25f83c1897f02787150a715d7f47f5ad9b0b35bef49df773",
+      "receiptSha256": "17524481ee19dc3c92830e90b9fadb9ebaf9278044f646584db9653ffaa1c38b",
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 3\n",
+      "rawTapCount": 0,
+      "actualPrimaryCaptureCount": 65,
+      "actualSucceededCaptureCount": 65,
+      "lastAttempt": {
+        "captureId": 65,
+        "id": "primary",
+        "generation": 1,
+        "attempt": 1,
+        "timeoutMs": 3916,
+        "beganMs": 1798234064514,
+        "backend": "CDP.Page.captureScreenshot",
+        "parameters": {
+          "format": "png",
+          "fromSurface": true,
+          "captureBeyondViewport": false,
+          "clip": {
+            "x": 0,
+            "y": 0,
+            "width": 844,
+            "height": 390,
+            "scale": 1
+          },
+          "optimizeForSpeed": true
+        },
+        "endedMs": 1798234067835,
+        "capturedAtMs": 1798234067813,
+        "status": "captured",
+        "sha256": "e9a5814d9b8a61a5720f563a567fcfc0dd5ea663ebd5809cda805fe459601e6e",
+        "rawSha256": "e9a5814d9b8a61a5720f563a567fcfc0dd5ea663ebd5809cda805fe459601e6e",
+        "rawBytes": 381578,
+        "rawFile": null,
+        "rawDimensions": [
+          844,
+          390
+        ],
+        "outputDimensions": [
+          844,
+          390
+        ],
+        "conversion": "CDP-direct-css-identity"
+      },
+      "actualOldSeedUntouched": true,
+      "actualConsoleErrors": [],
+      "actualHoldScreenshot": {
+        "file": "evidence/01-HOLD-primary.png",
+        "sha256": "e9a5814d9b8a61a5720f563a567fcfc0dd5ea663ebd5809cda805fe459601e6e",
+        "dimensions": [
+          844,
+          390
+        ],
+        "measurements": [
+          {
+            "rect": [
+              165,
+              190,
+              281,
+              216
+            ],
+            "meanAbs": 11.444518125552609,
+            "fractionOver22": 0.21783819628647214,
+            "passesStrictWebGate": false
+          },
+          {
+            "rect": [
+              31,
+              82,
+              205,
+              124
+            ],
+            "meanAbs": 15.237456668491152,
+            "fractionOver22": 0.23946360153256704,
+            "passesStrictWebGate": false
+          }
+        ],
+        "rootCauseNotGameQualified": "Post-capture live geometry assertion reports DPR 1 instead of required DPR 3"
+      }
+    },
+    {
+      "players": 4,
+      "job": 160299861622,
+      "artifact": 17873328450,
+      "artifactBytes": 15350,
+      "artifactSha256": "9d82e729577f72841397719f913b79664b5dec46f60d0bfc73970fa2f0b892dd",
+      "receiptSha256": "f08f510d75060482bb8060604e74969423a3c2f408b67169bfea1b271eacd842",
+      "failure": "CaptureTimeout: bounded direct CDP screenshot timeout",
+      "rawTapCount": 0,
+      "actualPrimaryCaptureCount": 74,
+      "actualSucceededCaptureCount": 73,
+      "lastAttempt": {
+        "captureId": 74,
+        "id": "primary",
+        "generation": 1,
+        "attempt": 1,
+        "timeoutMs": 1257,
+        "beganMs": 1798234068219,
+        "backend": "CDP.Page.captureScreenshot",
+        "parameters": {
+          "format": "png",
+          "fromSurface": true,
+          "captureBeyondViewport": false,
+          "clip": {
+            "x": 0,
+            "y": 0,
+            "width": 844,
+            "height": 390,
+            "scale": 1
+          },
+          "optimizeForSpeed": true
+        },
+        "endedMs": 1798234069478,
+        "status": "timeout",
+        "error": "CaptureTimeout: bounded direct CDP screenshot timeout"
+      },
+      "actualOldSeedUntouched": true,
+      "actualConsoleErrors": [],
+      "actualHoldScreenshot": null
+    },
+    {
+      "players": 6,
+      "job": 160299861640,
+      "artifact": 17873895926,
+      "artifactBytes": 13677,
+      "artifactSha256": "d970161d56e7eac31b95865ec409227b576eb9b01658ca4ec6458495b7ffaa61",
+      "receiptSha256": "faf42ef1245b4a58c127f7c6969fbf1ad16e8d948c40af949b9520189d575b05",
+      "failure": "CaptureTimeout: bounded direct CDP screenshot timeout",
+      "rawTapCount": 0,
+      "actualPrimaryCaptureCount": 49,
+      "actualSucceededCaptureCount": 48,
+      "lastAttempt": {
+        "captureId": 49,
+        "id": "primary",
+        "generation": 1,
+        "attempt": 1,
+        "timeoutMs": 3019,
+        "beganMs": 1798234081053,
+        "backend": "CDP.Page.captureScreenshot",
+        "parameters": {
+          "format": "png",
+          "fromSurface": true,
+          "captureBeyondViewport": false,
+          "clip": {
+            "x": 0,
+            "y": 0,
+            "width": 844,
+            "height": 390,
+            "scale": 1
+          },
+          "optimizeForSpeed": true
+        },
+        "endedMs": 1798234084077,
+        "status": "timeout",
+        "error": "CaptureTimeout: bounded direct CDP screenshot timeout"
+      },
+      "actualOldSeedUntouched": true,
+      "actualConsoleErrors": [],
+      "actualHoldScreenshot": null
+    }
+  ],
+  "noRasterToleranceRelaxation": true,
+  "noGameOrSaveResult": true,
+  "inference": "DPR1 observed after capture is consistent with clip/detach changing or losing emulation; actual pre/post per-capture instrumentation required to localize it, not assert exact Chromium internals from receipt."
+}

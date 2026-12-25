@@ -1,0 +1,198 @@
+{
+  "scope": "Actual R139 private 2P Stage B discovery only: genuine R137 v1 and R139 v2 both exact across cold launches and provisional Continue tap; no picker choice tested, no Stage B/public qualification",
+  "run": 51858969164,
+  "job": 160329211547,
+  "artifact": 17878547740,
+  "artifactSha256": "e4897999145f5f9ea099b8e90c388f495cd5669c2a8598fcace287b27b8eeaa5",
+  "receiptSha256": "980fd99f7d55537352da965e69976030fe5e2769fc6b222cf79605a28038243f",
+  "oldPck": "13fb0bb841912b5236c2b1822c690e3de82316e481911ea010ce989487ddfec5",
+  "newPck": "9459c332b60d3fb836f92b81d311cb5ab5d6d0d248780968a19ac484071bf7c3",
+  "actualThreeGenerationExactNetwork": true,
+  "actualV1OldFromRealRawSave": {
+    "version": 1,
+    "viewFormat": "valley-crown-view-civic-crossroads-product-v1",
+    "viewBuildSha256": "4219780bc88d61c8e3975afbb33da2da63b44bbdad625a46b141cf2d132e04b5",
+    "sessionFormat": "valley-crown-session-civic-crossroads-v1",
+    "sessionBuildSha256": "52a82fcd86f7f53e53891c5238a59c76d40093d3b2be45eef784c74716b2e234",
+    "controllerKind": "civic_crossroads_bounded_typed_v1",
+    "storageBytes": 17707,
+    "storageSha256": "dfbcde46d2c0fc12474985c391685dc01a6118a82611ccd4fa96affd76403a73",
+    "rawSha256": "f49176c1916c97e06e23a0a61417f9920c37dddea46085cc0fd21d5f24d69899",
+    "viewSha256": "5fde4ab55fa4365bab7bebde9a2fe89bbae59e50cf6fcb1539843dbeaa2f5f65",
+    "sessionSha256": "4343156198d31fe9c888b5e739ea9e5c63701cb438ebb02d3f94e55136fb0162",
+    "modelSha256": "87b3d2ad037e8ad9e09ea3ca7eb9ddcd378b5f2aef383bd88ba0f89896f55ab2",
+    "modelIdentity": "v15_civic_crossroads_model_2p_v1-fields",
+    "mapIdentity": "v15_civic_crossroads_2p_geometry_v1",
+    "count": 2,
+    "ticks": 18,
+    "mapRadius": 98,
+    "focus": [
+      50.04444885253906,
+      -0.7444418668746948
+    ],
+    "zoom": 24,
+    "player0Bank": [
+      115,
+      110,
+      24
+    ],
+    "deposited": [
+      0,
+      0,
+      0
+    ],
+    "pledges": [],
+    "ownTroops": [
+      {
+        "id": 8,
+        "kind": "spear",
+        "hp": 95,
+        "pos": [
+          54,
+          -2
+        ],
+        "goal": [
+          54,
+          -2
+        ],
+        "mode": "idle"
+      },
+      {
+        "id": 9,
+        "kind": "bow",
+        "hp": 66,
+        "pos": [
+          59,
+          4
+        ],
+        "goal": [
+          59,
+          4
+        ],
+        "mode": "idle"
+      }
+    ],
+    "workerIds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "aliveWorkers": 7,
+    "age": 1,
+    "ageReady": 0,
+    "ownSites": [],
+    "ownFlags": [],
+    "civicGeometry": "3ada444d443ccb1556a045a0f80f4dedeffe99cb3c61bcccdf75600cc57bed61",
+    "currentSightBytes": 38809,
+    "currentSightCount": 2813,
+    "exploredSightCount": 2813,
+    "currentSightSha256": "760711f6159f4f17d11ad6d2df76a79af501d696dab5e645f1f5fcebe2c67adf",
+    "exploredSightSha256": "47827045201e1d6c61e566834608087a57ec866ffd66ae17ac619772736830ef"
+  },
+  "actualV2NewFromRealRawSave": {
+    "version": 2,
+    "viewFormat": "valley-crown-view-civic-crossroads-product-v2",
+    "viewBuildSha256": "51e07de227325fb1addf3c4f345425c93a26591a7e2651110041fe4db797cf69",
+    "sessionFormat": "valley-crown-session-civic-crossroads-affordable-v1",
+    "sessionBuildSha256": "39b8a89243ccbc9f61934822051ae18c0fe59663537fbbf44474764832beda25",
+    "controllerKind": "civic_crossroads_affordable_typed_v1",
+    "storageBytes": 17827,
+    "storageSha256": "bb4f999a07f581fcb1012bf1b8f4f4cefc25025b76df8866b6d2c8c8f40740fb",
+    "rawSha256": "f1bc01cdc0eda90173c60fdaad38a5cb5b3639e08d38cda3852ed6de2c1a1c0d",
+    "viewSha256": "55f403c377273f358a7781d18527c3e93a23b4c7f791cebd81c0e81a7887971e",
+    "sessionSha256": "1655f7475d5e49d12c55b8b4bd943abac54cf6950d4811f39972b40ce0ec1850",
+    "modelSha256": "f224e5cdf63d9e862c2fecac6d5ba2ce440ac65b21c8dc66f65ec0be4fbae150",
+    "modelIdentity": "v15_civic_crossroads_model_2p_v1-fields",
+    "mapIdentity": "v15_civic_crossroads_2p_geometry_v1",
+    "count": 2,
+    "ticks": 16,
+    "mapRadius": 98,
+    "focus": [
+      50.04444885253906,
+      -0.7444418668746948
+    ],
+    "zoom": 24,
+    "player0Bank": [
+      115,
+      110,
+      24
+    ],
+    "deposited": [
+      0,
+      0,
+      0
+    ],
+    "pledges": [],
+    "ownTroops": [
+      {
+        "id": 8,
+        "kind": "spear",
+        "hp": 95,
+        "pos": [
+          54,
+          -2
+        ],
+        "goal": [
+          54,
+          -2
+        ],
+        "mode": "idle"
+      },
+      {
+        "id": 9,
+        "kind": "bow",
+        "hp": 66,
+        "pos": [
+          59,
+          4
+        ],
+        "goal": [
+          59,
+          4
+        ],
+        "mode": "idle"
+      }
+    ],
+    "workerIds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "aliveWorkers": 7,
+    "age": 1,
+    "ageReady": 0,
+    "ownSites": [],
+    "ownFlags": [],
+    "civicGeometry": "3ada444d443ccb1556a045a0f80f4dedeffe99cb3c61bcccdf75600cc57bed61",
+    "currentSightBytes": 38809,
+    "currentSightCount": 2813,
+    "exploredSightCount": 2813,
+    "currentSightSha256": "760711f6159f4f17d11ad6d2df76a79af501d696dab5e645f1f5fcebe2c67adf",
+    "exploredSightSha256": "47827045201e1d6c61e566834608087a57ec866ffd66ae17ac619772736830ef"
+  },
+  "actualCivic4Checks": 9,
+  "oldNewStoredBytesExactAcrossColdAndPickerOpen": true,
+  "rawActionCount": 22,
+  "strictOtherActionCount": 21,
+  "diagnosticProvisionalDualContinueCount": 1,
+  "pickerSelectionTested": false,
+  "actualDualMenu": {
+    "file": "26-continueBothDiscovery2.png",
+    "sha256": "9e4ddee1f73c321457fef223ebf723a22b60209ce8b4f4de1a8a452386eec696"
+  },
+  "actualPicker": {
+    "file": "27-actual-dual-picker-discovery-only.png",
+    "sha256": "be4d851f49f87d973de4e9974025896f5e05608a584a7a879f47c40088e0b238"
+  },
+  "rootVisualReviewPending": true,
+  "stageBQualified": false,
+  "publicQualification": false
+}

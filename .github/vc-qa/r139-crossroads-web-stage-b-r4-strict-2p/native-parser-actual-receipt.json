@@ -1,0 +1,57 @@
+{
+  "scope": "source-only prior native exact typed save parser, not Web seed/not test evidence of browser",
+  "actual_main": "50af685ff614d8ee102d4714b77c86d36b0391e5",
+  "source_tree": "9ad41a054cfefa2adb2e8297b215d10f9ff6f72a",
+  "native_source_receipt_sha256": "11a5e100aeaebb68bab2d2ac6e01ddbdeec62e6f3e1d916e2215d0d60d7d8ec2",
+  "actual_native_slots": [
+    {
+      "count": 2,
+      "version": 1,
+      "sha256": "045916b6a3b260309795e55386a3fc3eab2fe3261c0a1b32831bfa949369105d",
+      "bytes": 17715,
+      "own_version_canonical_parse": "PASS",
+      "opposite_version_reject": "PASS"
+    },
+    {
+      "count": 2,
+      "version": 2,
+      "sha256": "e07e7c6aa8cab66011b0bbf41f70ca51a113284f4e0369ce1217f056355134e9",
+      "bytes": 17835,
+      "own_version_canonical_parse": "PASS",
+      "opposite_version_reject": "PASS"
+    },
+    {
+      "count": 4,
+      "version": 1,
+      "sha256": "ac19cc11ae0b4df11076de2c96411dee85e477c4ee883b8d5bcf5b70522ac19f",
+      "bytes": 28375,
+      "own_version_canonical_parse": "PASS",
+      "opposite_version_reject": "PASS"
+    },
+    {
+      "count": 4,
+      "version": 2,
+      "sha256": "c4356860700494796743b582608de3debd99dab4a1675d9fd5a3c2262a265768",
+      "bytes": 29075,
+      "own_version_canonical_parse": "PASS",
+      "opposite_version_reject": "PASS"
+    },
+    {
+      "count": 6,
+      "version": 1,
+      "sha256": "e2231b95e59198607ced9a3101561dc467e9ee158d08aaeaea9580394ecefac2",
+      "bytes": 43568,
+      "own_version_canonical_parse": "PASS",
+      "opposite_version_reject": "PASS"
+    },
+    {
+      "count": 6,
+      "version": 2,
+      "sha256": "77f721f5df0a6bdb89b469706312391f4a468fd4d38bc4539487bf9de89c9710",
+      "bytes": 42624,
+      "own_version_canonical_parse": "PASS",
+      "opposite_version_reject": "PASS"
+    }
+  ],
+  "actual_web_admission_pending": true
+}

@@ -1,0 +1,2244 @@
+{
+  "scope": "R137 ordinary exact official PCK private Chromium raw touch R4b bounded capture, no public deployment",
+  "captureAttempts": [
+    {
+      "captureId": 1,
+      "id": "primary",
+      "generation": 1,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798231579844,
+      "endedMs": 1798231597007,
+      "status": "captured",
+      "sha256": "47b78d1372acc64a9ec8fcffd48fb1f76d8669989f27236a6cda789312883341"
+    },
+    {
+      "captureId": 2,
+      "id": "civic",
+      "generation": 1,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798231605209,
+      "endedMs": 1798231631430,
+      "status": "captured",
+      "sha256": "7042215ec95724abec5e85a33031495a6183e6546154b4bb5491c69db9b2a72c"
+    },
+    {
+      "captureId": 3,
+      "id": "crossroads",
+      "generation": 1,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798231636621,
+      "endedMs": 1798231659602,
+      "status": "captured",
+      "sha256": "9d4731e7dbe3fc104dde345f1461cdc2529b001fbc487ee4b5305ad2f190f212"
+    },
+    {
+      "captureId": 4,
+      "id": "new2",
+      "generation": 1,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798231661087,
+      "endedMs": 1798231671235,
+      "status": "captured",
+      "sha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c"
+    },
+    {
+      "captureId": 5,
+      "id": "pause",
+      "generation": 1,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798231673426,
+      "endedMs": 1798231703039,
+      "status": "captured",
+      "sha256": "795cc7cf998190810fb5cb37e793ae8a702ad3112479a9a4c8fab0b3d506421f"
+    },
+    {
+      "captureId": 6,
+      "id": "saveFresh",
+      "generation": 1,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798231714616,
+      "endedMs": 1798231759621,
+      "status": "captured",
+      "sha256": "edfcf296e595949f23d930ae4dc1905561f0a750371c895c316fba8ff6052578"
+    },
+    {
+      "captureId": 7,
+      "id": "cancel",
+      "generation": 1,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798231769732,
+      "endedMs": 1798231813823,
+      "status": "captured",
+      "sha256": "8942212d55b2ac94bb00398d29af24b2165a431fa25aa7f52945529de50cdeb4"
+    },
+    {
+      "captureId": 8,
+      "id": "resume",
+      "generation": 1,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798231822940,
+      "endedMs": 1798231867969,
+      "status": "timeout",
+      "error": "TimeoutError: page.screenshot: Timeout 45000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+    },
+    {
+      "captureId": 8,
+      "id": "resume",
+      "generation": 1,
+      "attempt": 2,
+      "timeoutMs": 45000,
+      "beganMs": 1798231868720,
+      "endedMs": 1798231911607,
+      "status": "captured",
+      "sha256": "edfcf296e595949f23d930ae4dc1905561f0a750371c895c316fba8ff6052578"
+    },
+    {
+      "captureId": 9,
+      "id": "saveFresh",
+      "generation": 1,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798231920369,
+      "endedMs": 1798231965371,
+      "status": "captured",
+      "sha256": "edfcf296e595949f23d930ae4dc1905561f0a750371c895c316fba8ff6052578"
+    },
+    {
+      "captureId": 10,
+      "id": "confirm",
+      "generation": 1,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798231973053,
+      "endedMs": 1798232018054,
+      "status": "captured",
+      "sha256": "8942212d55b2ac94bb00398d29af24b2165a431fa25aa7f52945529de50cdeb4"
+    },
+    {
+      "captureId": 11,
+      "id": "resume",
+      "generation": 1,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798232031863,
+      "endedMs": 1798232076865,
+      "status": "captured",
+      "sha256": "376664e5382f4c390a49bf8dc0be970f11da199978732f0096d3913d75426dfd"
+    },
+    {
+      "captureId": 12,
+      "id": "primary",
+      "generation": 2,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798232118621,
+      "endedMs": 1798232144071,
+      "status": "captured",
+      "sha256": "19dfc72cf5e9126082c5ef7aa233651a2fd0915007ccb6302e8b840f5ea27d24"
+    },
+    {
+      "captureId": 13,
+      "id": "civic",
+      "generation": 2,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798232150657,
+      "endedMs": 1798232171481,
+      "status": "captured",
+      "sha256": "7042215ec95724abec5e85a33031495a6183e6546154b4bb5491c69db9b2a72c"
+    },
+    {
+      "captureId": 14,
+      "id": "crossroads",
+      "generation": 2,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798232176673,
+      "endedMs": 1798232199372,
+      "status": "captured",
+      "sha256": "9d4731e7dbe3fc104dde345f1461cdc2529b001fbc487ee4b5305ad2f190f212"
+    },
+    {
+      "captureId": 15,
+      "id": "continue2",
+      "generation": 2,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798232200847,
+      "endedMs": 1798232211024,
+      "status": "captured",
+      "sha256": "eb0a81f344747257d61773a55e122ddb60a3cf5fc3521c608452a3f45b0ccd00"
+    },
+    {
+      "captureId": 16,
+      "id": "resume",
+      "generation": 2,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798232212529,
+      "endedMs": 1798232246580,
+      "status": "captured",
+      "sha256": "4099fe1409bfbc2c23130c1e5088598ac4220260c5ad42eb58f386f40b25f6ad"
+    },
+    {
+      "captureId": 17,
+      "id": "resume",
+      "generation": 2,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798232252643,
+      "endedMs": 1798232297655,
+      "status": "timeout",
+      "error": "TimeoutError: page.screenshot: Timeout 45000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+    },
+    {
+      "captureId": 17,
+      "id": "resume",
+      "generation": 2,
+      "attempt": 2,
+      "timeoutMs": 45000,
+      "beganMs": 1798232298409,
+      "endedMs": 1798232340980,
+      "status": "captured",
+      "sha256": "4099fe1409bfbc2c23130c1e5088598ac4220260c5ad42eb58f386f40b25f6ad"
+    },
+    {
+      "captureId": 18,
+      "id": "pause",
+      "generation": 2,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798232352851,
+      "endedMs": 1798232397869,
+      "status": "timeout",
+      "error": "TimeoutError: page.screenshot: Timeout 45000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+    },
+    {
+      "captureId": 18,
+      "id": "pause",
+      "generation": 2,
+      "attempt": 2,
+      "timeoutMs": 45000,
+      "beganMs": 1798232398624,
+      "endedMs": 1798232442579,
+      "status": "captured",
+      "sha256": "c7271420a9496fa5cc7b85ae91e5f2fc7b8b45191c8a431da3bc523514ea674e"
+    },
+    {
+      "captureId": 19,
+      "id": "pause",
+      "generation": 2,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798232447970,
+      "endedMs": 1798232491508,
+      "status": "captured",
+      "sha256": "72fd116cc191a7a079d7da79bad1027cf153db2cce520321ca3df1f6fea0cd91"
+    },
+    {
+      "captureId": 20,
+      "id": "save",
+      "generation": 2,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798232497590,
+      "endedMs": 1798232542603,
+      "status": "timeout",
+      "error": "TimeoutError: page.screenshot: Timeout 45000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+    },
+    {
+      "captureId": 20,
+      "id": "save",
+      "generation": 2,
+      "attempt": 2,
+      "timeoutMs": 45000,
+      "beganMs": 1798232543362,
+      "endedMs": 1798232584756,
+      "status": "captured",
+      "sha256": "4c648d7606f02329cbc52f2d922440af80a64ebf9538817be6e16c628e02241f"
+    },
+    {
+      "captureId": 21,
+      "id": "confirm",
+      "generation": 2,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798232593811,
+      "endedMs": 1798232638812,
+      "status": "captured",
+      "sha256": "28326276ffbcfec1fa84ef1329cce490f7f49001d801c67203d6c6a72dd0975f"
+    },
+    {
+      "captureId": 22,
+      "id": "resume",
+      "generation": 2,
+      "attempt": 1,
+      "timeoutMs": 45000,
+      "beganMs": 1798232652998,
+      "endedMs": 1798232697998,
+      "status": "captured",
+      "sha256": "777e720eaeee34a7403a3a47efc35a88efc83c4592a821f409f1b94e725fa604"
+    }
+  ],
+  "fieldCaptures": [
+    {
+      "label": "fresh-opening-pause",
+      "file": "05-fresh-opening-pause.png",
+      "sha256": "795cc7cf998190810fb5cb37e793ae8a702ad3112479a9a4c8fab0b3d506421f",
+      "captureId": 5,
+      "capturedAtMs": 1798231703039,
+      "generation": 1
+    },
+    {
+      "label": "actual-resumed-field",
+      "file": "18-actual-resumed-field.png",
+      "sha256": "c7271420a9496fa5cc7b85ae91e5f2fc7b8b45191c8a431da3bc523514ea674e",
+      "captureId": 18,
+      "capturedAtMs": 1798232442579,
+      "generation": 2
+    }
+  ],
+  "count": 2,
+  "seedReceipt": "1f4fbdc411ad5d25e7b4eee239bd0738afbbca895fec063de30c5d033b7a05c2",
+  "actualPin": {
+    "artifactId": 17869984708,
+    "artifactName": "civic-crossroads-r137-exact-reference-NOT-PUBLIC",
+    "outerBytes": 67168605,
+    "outerSha256": "870a967b177b6f75b63c0e73d88a05d0ea9ccaaa2f91ea4a243012cf227d318d",
+    "runId": 51841385652,
+    "jobId": 160272753722,
+    "activation": "f373bddcbb882af451f6288e14187c33008bda1c",
+    "sourceCommit": "834ada923bdbd09bc9815229183ea73acd051cb2",
+    "sourceTree": "1a4b192b58c22ab3d18f4a20360832b0f40b4a59",
+    "sourceCount": 1692,
+    "entryCount": 1687,
+    "uidCount": 811,
+    "sceneCount": 46,
+    "shellCount": 14,
+    "fileCount": 60,
+    "pckBytes": 57647720,
+    "pckSha256": "13fb0bb841912b5236c2b1822c690e3de82316e481911ea010ce989487ddfec5",
+    "innerBytes": 66470847,
+    "innerSha256": "da7a1be367b3640b7a36afee359875c36d5a983d3183da39be54d713139527b5",
+    "referenceAuditSha256": "e49793f63658fa9a06e0eb721e630e080716c4cc1a06e966fd737482e4b5a318",
+    "packAuditSha256": "e2795e6d7c87d82b5e34ae57ddecd626bd9e2f2080743ea86007f0f8fce89d3a",
+    "cacheAuditSha256": "2890dcfc16cfd07ea53c54bd531e5d8b9d3380cbef6feca42c7229272b494501"
+  },
+  "actions": [
+    {
+      "id": "primary",
+      "point": [
+        223,
+        203
+      ],
+      "rect": [
+        31,
+        171,
+        414,
+        235
+      ],
+      "currentActualScreenshot": "01-primary.png",
+      "currentActualSha256": "47b78d1372acc64a9ec8fcffd48fb1f76d8669989f27236a6cda789312883341",
+      "reference": "001-A0-cold-title.png",
+      "referenceScreenshotSha256": "d762e74091a68772558572a63383f92615268e09dc9d98d625fb316d77f49dd5",
+      "captureId": 1,
+      "capturedAtMs": 1798231597007,
+      "tappedAtMs": 1798231599370
+    },
+    {
+      "id": "civic",
+      "point": [
+        489,
+        68
+      ],
+      "rect": [
+        426,
+        35,
+        552,
+        101
+      ],
+      "currentActualScreenshot": "02-civic.png",
+      "currentActualSha256": "7042215ec95724abec5e85a33031495a6183e6546154b4bb5491c69db9b2a72c",
+      "reference": "002-A0-cold-ordinary-primary.png",
+      "referenceScreenshotSha256": "7042215ec95724abec5e85a33031495a6183e6546154b4bb5491c69db9b2a72c",
+      "captureId": 2,
+      "capturedAtMs": 1798231631430,
+      "tappedAtMs": 1798231634634
+    },
+    {
+      "id": "crossroads",
+      "point": [
+        638,
+        280
+      ],
+      "rect": [
+        545,
+        253,
+        732,
+        307
+      ],
+      "currentActualScreenshot": "03-crossroads.png",
+      "currentActualSha256": "9d4731e7dbe3fc104dde345f1461cdc2529b001fbc487ee4b5305ad2f190f212",
+      "reference": "actual-matrix-first/{2,4,6}p-03-HOLD-crossroads.png; identical SHA verified from GitHub run 51842375913, 3 raw screenshot receipts",
+      "referenceScreenshotSha256": "9d4731e7dbe3fc104dde345f1461cdc2529b001fbc487ee4b5305ad2f190f212",
+      "captureId": 3,
+      "capturedAtMs": 1798231659602,
+      "tappedAtMs": 1798231660233
+    },
+    {
+      "id": "new2",
+      "point": [
+        326,
+        151
+      ],
+      "rect": [
+        275,
+        124,
+        378,
+        178
+      ],
+      "currentActualScreenshot": "04-new2.png",
+      "currentActualSha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "reference": "R2 run51843310539 actual 2p 04-HOLD-new2.png",
+      "referenceScreenshotSha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "captureId": 4,
+      "capturedAtMs": 1798231671235,
+      "tappedAtMs": 1798231671997
+    },
+    {
+      "id": "pause",
+      "point": [
+        751,
+        39
+      ],
+      "rect": [
+        724,
+        8,
+        778,
+        70
+      ],
+      "currentActualScreenshot": "05-fresh-opening-pause.png",
+      "currentActualSha256": "795cc7cf998190810fb5cb37e793ae8a702ad3112479a9a4c8fab0b3d506421f",
+      "reference": "recovery-r116-civic-css-cancel-audit-source/official-artifact-actual/civic-6-844-opening/004-actual-fresh-actual-field.png",
+      "referenceScreenshotSha256": "9c55d9dc77d338de516139be00b555378a6445787cb6dd64252f51ad5fe4bffb",
+      "captureId": 5,
+      "capturedAtMs": 1798231703039,
+      "tappedAtMs": 1798231705895
+    },
+    {
+      "id": "saveFresh",
+      "point": [
+        329,
+        227
+      ],
+      "rect": [
+        240,
+        200,
+        417,
+        254
+      ],
+      "currentActualScreenshot": "06-saveFresh.png",
+      "currentActualSha256": "edfcf296e595949f23d930ae4dc1905561f0a750371c895c316fba8ff6052578",
+      "reference": "recovery-r116-civic-css-cancel-audit-source/official-artifact-actual/civic-6-844-opening/005-actual-paused.png",
+      "referenceScreenshotSha256": "c73d60c2de6220537bfa6efa037f88f7c2cd6c4fed28996d27130bad4ec86ab6",
+      "captureId": 6,
+      "capturedAtMs": 1798231759621,
+      "tappedAtMs": 1798231760751
+    },
+    {
+      "id": "cancel",
+      "point": [
+        329,
+        267
+      ],
+      "rect": [
+        240,
+        240,
+        417,
+        294
+      ],
+      "currentActualScreenshot": "07-cancel.png",
+      "currentActualSha256": "8942212d55b2ac94bb00398d29af24b2165a431fa25aa7f52945529de50cdeb4",
+      "reference": "recovery-r116-civic-css-cancel-audit-source/official-artifact-actual/civic-pair-4-A0/006-A0-resave-dialog.png",
+      "referenceScreenshotSha256": "3785f0af475d834ebc6c9f492bc4b906717b22184f953d3eda362dd375a7f102",
+      "captureId": 7,
+      "capturedAtMs": 1798231813823,
+      "tappedAtMs": 1798231816647
+    },
+    {
+      "id": "saveFresh",
+      "point": [
+        329,
+        227
+      ],
+      "rect": [
+        240,
+        200,
+        417,
+        254
+      ],
+      "currentActualScreenshot": "09-saveFresh.png",
+      "currentActualSha256": "edfcf296e595949f23d930ae4dc1905561f0a750371c895c316fba8ff6052578",
+      "reference": "recovery-r116-civic-css-cancel-audit-source/official-artifact-actual/civic-6-844-opening/005-actual-paused.png",
+      "referenceScreenshotSha256": "c73d60c2de6220537bfa6efa037f88f7c2cd6c4fed28996d27130bad4ec86ab6",
+      "captureId": 9,
+      "capturedAtMs": 1798231965371,
+      "tappedAtMs": 1798231967023
+    },
+    {
+      "id": "confirm",
+      "point": [
+        515,
+        267
+      ],
+      "rect": [
+        427,
+        240,
+        603,
+        294
+      ],
+      "currentActualScreenshot": "10-confirm.png",
+      "currentActualSha256": "8942212d55b2ac94bb00398d29af24b2165a431fa25aa7f52945529de50cdeb4",
+      "reference": "006-A0-resave-dialog.png",
+      "referenceScreenshotSha256": "3785f0af475d834ebc6c9f492bc4b906717b22184f953d3eda362dd375a7f102",
+      "captureId": 10,
+      "capturedAtMs": 1798232018054,
+      "tappedAtMs": 1798232019946
+    },
+    {
+      "id": "primary",
+      "point": [
+        223,
+        203
+      ],
+      "rect": [
+        31,
+        171,
+        414,
+        235
+      ],
+      "currentActualScreenshot": "12-primary.png",
+      "currentActualSha256": "19dfc72cf5e9126082c5ef7aa233651a2fd0915007ccb6302e8b840f5ea27d24",
+      "reference": "001-A0-cold-title.png",
+      "referenceScreenshotSha256": "d762e74091a68772558572a63383f92615268e09dc9d98d625fb316d77f49dd5",
+      "captureId": 12,
+      "capturedAtMs": 1798232144071,
+      "tappedAtMs": 1798232147212
+    },
+    {
+      "id": "civic",
+      "point": [
+        489,
+        68
+      ],
+      "rect": [
+        426,
+        35,
+        552,
+        101
+      ],
+      "currentActualScreenshot": "13-civic.png",
+      "currentActualSha256": "7042215ec95724abec5e85a33031495a6183e6546154b4bb5491c69db9b2a72c",
+      "reference": "002-A0-cold-ordinary-primary.png",
+      "referenceScreenshotSha256": "7042215ec95724abec5e85a33031495a6183e6546154b4bb5491c69db9b2a72c",
+      "captureId": 13,
+      "capturedAtMs": 1798232171481,
+      "tappedAtMs": 1798232173139
+    },
+    {
+      "id": "crossroads",
+      "point": [
+        638,
+        280
+      ],
+      "rect": [
+        545,
+        253,
+        732,
+        307
+      ],
+      "currentActualScreenshot": "14-crossroads.png",
+      "currentActualSha256": "9d4731e7dbe3fc104dde345f1461cdc2529b001fbc487ee4b5305ad2f190f212",
+      "reference": "actual-matrix-first/{2,4,6}p-03-HOLD-crossroads.png; identical SHA verified from GitHub run 51842375913, 3 raw screenshot receipts",
+      "referenceScreenshotSha256": "9d4731e7dbe3fc104dde345f1461cdc2529b001fbc487ee4b5305ad2f190f212",
+      "captureId": 14,
+      "capturedAtMs": 1798232199372,
+      "tappedAtMs": 1798232199981
+    },
+    {
+      "id": "continue2",
+      "point": [
+        439,
+        151
+      ],
+      "rect": [
+        385,
+        124,
+        492,
+        178
+      ],
+      "currentActualScreenshot": "15-continue2.png",
+      "currentActualSha256": "eb0a81f344747257d61773a55e122ddb60a3cf5fc3521c608452a3f45b0ccd00",
+      "reference": "R126 actual enabled Continue4 (translated row), R2 actual Web Crossroads header sha bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "referenceScreenshotSha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "captureId": 15,
+      "capturedAtMs": 1798232211024,
+      "tappedAtMs": 1798232211683
+    },
+    {
+      "id": "resume",
+      "point": [
+        515,
+        227
+      ],
+      "rect": [
+        426,
+        200,
+        604,
+        254
+      ],
+      "currentActualScreenshot": "17-resume.png",
+      "currentActualSha256": "4099fe1409bfbc2c23130c1e5088598ac4220260c5ad42eb58f386f40b25f6ad",
+      "reference": "recovery-r116-civic-css-cancel-audit-source/official-artifact-actual/civic-6-844-opening/005-actual-paused.png",
+      "referenceScreenshotSha256": "c73d60c2de6220537bfa6efa037f88f7c2cd6c4fed28996d27130bad4ec86ab6",
+      "captureId": 17,
+      "capturedAtMs": 1798232340980,
+      "tappedAtMs": 1798232343905
+    },
+    {
+      "id": "pause",
+      "point": [
+        751,
+        39
+      ],
+      "rect": [
+        724,
+        8,
+        778,
+        70
+      ],
+      "currentActualScreenshot": "19-pause.png",
+      "currentActualSha256": "72fd116cc191a7a079d7da79bad1027cf153db2cce520321ca3df1f6fea0cd91",
+      "reference": "recovery-r116-civic-css-cancel-audit-source/official-artifact-actual/civic-6-844-opening/004-actual-fresh-actual-field.png",
+      "referenceScreenshotSha256": "9c55d9dc77d338de516139be00b555378a6445787cb6dd64252f51ad5fe4bffb",
+      "captureId": 19,
+      "capturedAtMs": 1798232491508,
+      "tappedAtMs": 1798232494406
+    },
+    {
+      "id": "save",
+      "point": [
+        329,
+        227
+      ],
+      "rect": [
+        240,
+        200,
+        417,
+        254
+      ],
+      "currentActualScreenshot": "20-save.png",
+      "currentActualSha256": "4c648d7606f02329cbc52f2d922440af80a64ebf9538817be6e16c628e02241f",
+      "reference": "005-A0-PAUSED-exact-field.png",
+      "referenceScreenshotSha256": "bfc4c331176d7097984ff53e039ed65370b6ab53211b141e05ca7fdb1b49e19e",
+      "captureId": 20,
+      "capturedAtMs": 1798232584756,
+      "tappedAtMs": 1798232587705
+    },
+    {
+      "id": "confirm",
+      "point": [
+        515,
+        267
+      ],
+      "rect": [
+        427,
+        240,
+        603,
+        294
+      ],
+      "currentActualScreenshot": "21-confirm.png",
+      "currentActualSha256": "28326276ffbcfec1fa84ef1329cce490f7f49001d801c67203d6c6a72dd0975f",
+      "reference": "006-A0-resave-dialog.png",
+      "referenceScreenshotSha256": "3785f0af475d834ebc6c9f492bc4b906717b22184f953d3eda362dd375a7f102",
+      "captureId": 21,
+      "capturedAtMs": 1798232638812,
+      "tappedAtMs": 1798232640819
+    }
+  ],
+  "shots": [
+    {
+      "file": "01-primary.png",
+      "sha256": "47b78d1372acc64a9ec8fcffd48fb1f76d8669989f27236a6cda789312883341",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            165,
+            190,
+            281,
+            216
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        },
+        {
+          "rect": [
+            31,
+            82,
+            205,
+            124
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 1,
+      "anchorId": "primary",
+      "captureId": 1,
+      "capturedAtMs": 1798231597007
+    },
+    {
+      "file": "02-civic.png",
+      "sha256": "7042215ec95724abec5e85a33031495a6183e6546154b4bb5491c69db9b2a72c",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            447,
+            43,
+            532,
+            86
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        },
+        {
+          "rect": [
+            155,
+            39,
+            266,
+            72
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 1,
+      "anchorId": "civic",
+      "captureId": 2,
+      "capturedAtMs": 1798231631430
+    },
+    {
+      "file": "03-crossroads.png",
+      "sha256": "9d4731e7dbe3fc104dde345f1461cdc2529b001fbc487ee4b5305ad2f190f212",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            566,
+            264,
+            708,
+            297
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        },
+        {
+          "rect": [
+            106,
+            30,
+            289,
+            107
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 1,
+      "anchorId": "crossroads",
+      "captureId": 3,
+      "capturedAtMs": 1798231659602
+    },
+    {
+      "file": "04-new2.png",
+      "sha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            293,
+            135,
+            359,
+            166
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        },
+        {
+          "rect": [
+            107,
+            29,
+            287,
+            106
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 1,
+      "anchorId": "new2",
+      "captureId": 4,
+      "capturedAtMs": 1798231671235
+    },
+    {
+      "file": "05-fresh-opening-pause.png",
+      "sha256": "795cc7cf998190810fb5cb37e793ae8a702ad3112479a9a4c8fab0b3d506421f",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            730,
+            18,
+            772,
+            57
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 1,
+      "anchorId": "pause",
+      "captureId": 5,
+      "capturedAtMs": 1798231703039
+    },
+    {
+      "file": "06-saveFresh.png",
+      "sha256": "edfcf296e595949f23d930ae4dc1905561f0a750371c895c316fba8ff6052578",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            271,
+            210,
+            389,
+            245
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        },
+        {
+          "rect": [
+            374,
+            129,
+            470,
+            157
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 1,
+      "anchorId": "saveFresh",
+      "captureId": 6,
+      "capturedAtMs": 1798231759621
+    },
+    {
+      "file": "07-cancel.png",
+      "sha256": "8942212d55b2ac94bb00398d29af24b2165a431fa25aa7f52945529de50cdeb4",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            281,
+            250,
+            375,
+            284
+          ],
+          "meanAbs": 0.00010429703796412182,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 1,
+      "anchorId": "cancel",
+      "captureId": 7,
+      "capturedAtMs": 1798231813823
+    },
+    {
+      "file": "08-resume.png",
+      "sha256": "edfcf296e595949f23d930ae4dc1905561f0a750371c895c316fba8ff6052578",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            471,
+            210,
+            558,
+            245
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        },
+        {
+          "rect": [
+            374,
+            129,
+            470,
+            157
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 1,
+      "anchorId": "resume",
+      "captureId": 8,
+      "capturedAtMs": 1798231911607
+    },
+    {
+      "file": "09-saveFresh.png",
+      "sha256": "edfcf296e595949f23d930ae4dc1905561f0a750371c895c316fba8ff6052578",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            271,
+            210,
+            389,
+            245
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        },
+        {
+          "rect": [
+            374,
+            129,
+            470,
+            157
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 1,
+      "anchorId": "saveFresh",
+      "captureId": 9,
+      "capturedAtMs": 1798231965371
+    },
+    {
+      "file": "10-confirm.png",
+      "sha256": "8942212d55b2ac94bb00398d29af24b2165a431fa25aa7f52945529de50cdeb4",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            479,
+            250,
+            552,
+            285
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 1,
+      "anchorId": "confirm",
+      "captureId": 10,
+      "capturedAtMs": 1798232018054
+    },
+    {
+      "file": "11-resume.png",
+      "sha256": "376664e5382f4c390a49bf8dc0be970f11da199978732f0096d3913d75426dfd",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            471,
+            210,
+            558,
+            245
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        },
+        {
+          "rect": [
+            374,
+            129,
+            470,
+            157
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 1,
+      "anchorId": "resume",
+      "captureId": 11,
+      "capturedAtMs": 1798232076865
+    },
+    {
+      "file": "12-primary.png",
+      "sha256": "19dfc72cf5e9126082c5ef7aa233651a2fd0915007ccb6302e8b840f5ea27d24",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            165,
+            190,
+            281,
+            216
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        },
+        {
+          "rect": [
+            31,
+            82,
+            205,
+            124
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 2,
+      "anchorId": "primary",
+      "captureId": 12,
+      "capturedAtMs": 1798232144071
+    },
+    {
+      "file": "13-civic.png",
+      "sha256": "7042215ec95724abec5e85a33031495a6183e6546154b4bb5491c69db9b2a72c",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            447,
+            43,
+            532,
+            86
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        },
+        {
+          "rect": [
+            155,
+            39,
+            266,
+            72
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 2,
+      "anchorId": "civic",
+      "captureId": 13,
+      "capturedAtMs": 1798232171481
+    },
+    {
+      "file": "14-crossroads.png",
+      "sha256": "9d4731e7dbe3fc104dde345f1461cdc2529b001fbc487ee4b5305ad2f190f212",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            566,
+            264,
+            708,
+            297
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        },
+        {
+          "rect": [
+            106,
+            30,
+            289,
+            107
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 2,
+      "anchorId": "crossroads",
+      "captureId": 14,
+      "capturedAtMs": 1798232199372
+    },
+    {
+      "file": "15-continue2.png",
+      "sha256": "eb0a81f344747257d61773a55e122ddb60a3cf5fc3521c608452a3f45b0ccd00",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            405,
+            134,
+            472,
+            166
+          ],
+          "meanAbs": 3.0261194029850746,
+          "fractionOver22": 0.05083955223880597,
+          "pass": true
+        },
+        {
+          "rect": [
+            107,
+            29,
+            287,
+            106
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 2,
+      "anchorId": "continue2",
+      "captureId": 15,
+      "capturedAtMs": 1798232211024
+    },
+    {
+      "file": "16-resume.png",
+      "sha256": "4099fe1409bfbc2c23130c1e5088598ac4220260c5ad42eb58f386f40b25f6ad",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            471,
+            210,
+            558,
+            245
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        },
+        {
+          "rect": [
+            374,
+            129,
+            470,
+            157
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 2,
+      "anchorId": "resume",
+      "captureId": 16,
+      "capturedAtMs": 1798232246580
+    },
+    {
+      "file": "17-resume.png",
+      "sha256": "4099fe1409bfbc2c23130c1e5088598ac4220260c5ad42eb58f386f40b25f6ad",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            471,
+            210,
+            558,
+            245
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        },
+        {
+          "rect": [
+            374,
+            129,
+            470,
+            157
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 2,
+      "anchorId": "resume",
+      "captureId": 17,
+      "capturedAtMs": 1798232340980
+    },
+    {
+      "file": "18-actual-resumed-field.png",
+      "sha256": "c7271420a9496fa5cc7b85ae91e5f2fc7b8b45191c8a431da3bc523514ea674e",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            730,
+            18,
+            772,
+            57
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 2,
+      "anchorId": "pause",
+      "captureId": 18,
+      "capturedAtMs": 1798232442579
+    },
+    {
+      "file": "19-pause.png",
+      "sha256": "72fd116cc191a7a079d7da79bad1027cf153db2cce520321ca3df1f6fea0cd91",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            730,
+            18,
+            772,
+            57
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 2,
+      "anchorId": "pause",
+      "captureId": 19,
+      "capturedAtMs": 1798232491508
+    },
+    {
+      "file": "20-save.png",
+      "sha256": "4c648d7606f02329cbc52f2d922440af80a64ebf9538817be6e16c628e02241f",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            271,
+            210,
+            389,
+            245
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 2,
+      "anchorId": "save",
+      "captureId": 20,
+      "capturedAtMs": 1798232584756
+    },
+    {
+      "file": "21-confirm.png",
+      "sha256": "28326276ffbcfec1fa84ef1329cce490f7f49001d801c67203d6c6a72dd0975f",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            479,
+            250,
+            552,
+            285
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 2,
+      "anchorId": "confirm",
+      "captureId": 21,
+      "capturedAtMs": 1798232638812
+    },
+    {
+      "file": "22-resume.png",
+      "sha256": "777e720eaeee34a7403a3a47efc35a88efc83c4592a821f409f1b94e725fa604",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "dpr": 3,
+        "canvas": [
+          2532,
+          1170
+        ],
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "measurements": [
+        {
+          "rect": [
+            471,
+            210,
+            558,
+            245
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        },
+        {
+          "rect": [
+            374,
+            129,
+            470,
+            157
+          ],
+          "meanAbs": 0,
+          "fractionOver22": 0,
+          "pass": true
+        }
+      ],
+      "generation": 2,
+      "anchorId": "resume",
+      "captureId": 22,
+      "capturedAtMs": 1798232697998
+    }
+  ],
+  "storage": [
+    {
+      "label": "initial genuine QA seed",
+      "oldSlotSha256": "06ef361d633faccac5a66fab11906dec2471b450dd8be3b9232c0f9c57b027b5",
+      "oldSlotBytes": 29976,
+      "current": null,
+      "sessionEmpty": true,
+      "indexedDBEmpty": true,
+      "otherKeys": []
+    },
+    {
+      "label": "cancel retained only old authentic slot",
+      "oldSlotSha256": "06ef361d633faccac5a66fab11906dec2471b450dd8be3b9232c0f9c57b027b5",
+      "oldSlotBytes": 29976,
+      "current": null,
+      "sessionEmpty": true,
+      "indexedDBEmpty": true,
+      "otherKeys": []
+    },
+    {
+      "label": "first actual confirmed save",
+      "oldSlotSha256": "06ef361d633faccac5a66fab11906dec2471b450dd8be3b9232c0f9c57b027b5",
+      "oldSlotBytes": 29976,
+      "current": {
+        "storageBytes": 17695,
+        "storageSha256": "4b55135f2ebbda72acb5429444ef088894d9dc4d378a4b9034e5cd8a4ff2665d",
+        "rawSha256": "73fc00e0f7fe9791ae249ca691241d2b5f9ae89756b3106faf1f78e75897ae20",
+        "viewSha256": "f12e020ff1156bba9c19bf0d83caf904bdd5ca8e9253c2be556b506363d236db",
+        "sessionSha256": "cec8b6fbd20894187fe2fede2761563b739193404473cdce964507823e0d4353",
+        "modelSha256": "bfa053de21b44982bc83abc8a24c81a5bd6c92b8898973224789d358c8ec57ea",
+        "modelIdentity": "v15_civic_crossroads_model_2p_v1-fields",
+        "mapIdentity": "v15_civic_crossroads_2p_geometry_v1",
+        "count": 2,
+        "ticks": 17,
+        "mapRadius": 98,
+        "focus": [
+          50.04444885253906,
+          -0.7444418668746948
+        ],
+        "zoom": 24,
+        "player0Bank": [
+          115,
+          110,
+          24
+        ],
+        "deposited": [
+          0,
+          0,
+          0
+        ],
+        "pledges": [],
+        "ownTroops": [
+          {
+            "id": 8,
+            "kind": "spear",
+            "hp": 95,
+            "pos": [
+              54,
+              -2
+            ],
+            "goal": [
+              54,
+              -2
+            ],
+            "mode": "idle"
+          },
+          {
+            "id": 9,
+            "kind": "bow",
+            "hp": 66,
+            "pos": [
+              59,
+              4
+            ],
+            "goal": [
+              59,
+              4
+            ],
+            "mode": "idle"
+          }
+        ],
+        "workerIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "aliveWorkers": 7,
+        "age": 1,
+        "ageReady": 0,
+        "ownSites": [],
+        "ownFlags": [],
+        "civicGeometry": "3ada444d443ccb1556a045a0f80f4dedeffe99cb3c61bcccdf75600cc57bed61",
+        "currentSightBytes": 38809,
+        "currentSightCount": 2813,
+        "exploredSightCount": 2813,
+        "currentSightSha256": "760711f6159f4f17d11ad6d2df76a79af501d696dab5e645f1f5fcebe2c67adf",
+        "exploredSightSha256": "47827045201e1d6c61e566834608087a57ec866ffd66ae17ac619772736830ef"
+      },
+      "sessionEmpty": true,
+      "indexedDBEmpty": true,
+      "otherKeys": []
+    },
+    {
+      "label": "cold reopened before Continue",
+      "oldSlotSha256": "06ef361d633faccac5a66fab11906dec2471b450dd8be3b9232c0f9c57b027b5",
+      "oldSlotBytes": 29976,
+      "current": {
+        "storageBytes": 17695,
+        "storageSha256": "4b55135f2ebbda72acb5429444ef088894d9dc4d378a4b9034e5cd8a4ff2665d",
+        "rawSha256": "73fc00e0f7fe9791ae249ca691241d2b5f9ae89756b3106faf1f78e75897ae20",
+        "viewSha256": "f12e020ff1156bba9c19bf0d83caf904bdd5ca8e9253c2be556b506363d236db",
+        "sessionSha256": "cec8b6fbd20894187fe2fede2761563b739193404473cdce964507823e0d4353",
+        "modelSha256": "bfa053de21b44982bc83abc8a24c81a5bd6c92b8898973224789d358c8ec57ea",
+        "modelIdentity": "v15_civic_crossroads_model_2p_v1-fields",
+        "mapIdentity": "v15_civic_crossroads_2p_geometry_v1",
+        "count": 2,
+        "ticks": 17,
+        "mapRadius": 98,
+        "focus": [
+          50.04444885253906,
+          -0.7444418668746948
+        ],
+        "zoom": 24,
+        "player0Bank": [
+          115,
+          110,
+          24
+        ],
+        "deposited": [
+          0,
+          0,
+          0
+        ],
+        "pledges": [],
+        "ownTroops": [
+          {
+            "id": 8,
+            "kind": "spear",
+            "hp": 95,
+            "pos": [
+              54,
+              -2
+            ],
+            "goal": [
+              54,
+              -2
+            ],
+            "mode": "idle"
+          },
+          {
+            "id": 9,
+            "kind": "bow",
+            "hp": 66,
+            "pos": [
+              59,
+              4
+            ],
+            "goal": [
+              59,
+              4
+            ],
+            "mode": "idle"
+          }
+        ],
+        "workerIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "aliveWorkers": 7,
+        "age": 1,
+        "ageReady": 0,
+        "ownSites": [],
+        "ownFlags": [],
+        "civicGeometry": "3ada444d443ccb1556a045a0f80f4dedeffe99cb3c61bcccdf75600cc57bed61",
+        "currentSightBytes": 38809,
+        "currentSightCount": 2813,
+        "exploredSightCount": 2813,
+        "currentSightSha256": "760711f6159f4f17d11ad6d2df76a79af501d696dab5e645f1f5fcebe2c67adf",
+        "exploredSightSha256": "47827045201e1d6c61e566834608087a57ec866ffd66ae17ac619772736830ef"
+      },
+      "sessionEmpty": true,
+      "indexedDBEmpty": true,
+      "otherKeys": []
+    },
+    {
+      "label": "actual cold Continue paused and exact bytes",
+      "oldSlotSha256": "06ef361d633faccac5a66fab11906dec2471b450dd8be3b9232c0f9c57b027b5",
+      "oldSlotBytes": 29976,
+      "current": {
+        "storageBytes": 17695,
+        "storageSha256": "4b55135f2ebbda72acb5429444ef088894d9dc4d378a4b9034e5cd8a4ff2665d",
+        "rawSha256": "73fc00e0f7fe9791ae249ca691241d2b5f9ae89756b3106faf1f78e75897ae20",
+        "viewSha256": "f12e020ff1156bba9c19bf0d83caf904bdd5ca8e9253c2be556b506363d236db",
+        "sessionSha256": "cec8b6fbd20894187fe2fede2761563b739193404473cdce964507823e0d4353",
+        "modelSha256": "bfa053de21b44982bc83abc8a24c81a5bd6c92b8898973224789d358c8ec57ea",
+        "modelIdentity": "v15_civic_crossroads_model_2p_v1-fields",
+        "mapIdentity": "v15_civic_crossroads_2p_geometry_v1",
+        "count": 2,
+        "ticks": 17,
+        "mapRadius": 98,
+        "focus": [
+          50.04444885253906,
+          -0.7444418668746948
+        ],
+        "zoom": 24,
+        "player0Bank": [
+          115,
+          110,
+          24
+        ],
+        "deposited": [
+          0,
+          0,
+          0
+        ],
+        "pledges": [],
+        "ownTroops": [
+          {
+            "id": 8,
+            "kind": "spear",
+            "hp": 95,
+            "pos": [
+              54,
+              -2
+            ],
+            "goal": [
+              54,
+              -2
+            ],
+            "mode": "idle"
+          },
+          {
+            "id": 9,
+            "kind": "bow",
+            "hp": 66,
+            "pos": [
+              59,
+              4
+            ],
+            "goal": [
+              59,
+              4
+            ],
+            "mode": "idle"
+          }
+        ],
+        "workerIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "aliveWorkers": 7,
+        "age": 1,
+        "ageReady": 0,
+        "ownSites": [],
+        "ownFlags": [],
+        "civicGeometry": "3ada444d443ccb1556a045a0f80f4dedeffe99cb3c61bcccdf75600cc57bed61",
+        "currentSightBytes": 38809,
+        "currentSightCount": 2813,
+        "exploredSightCount": 2813,
+        "currentSightSha256": "760711f6159f4f17d11ad6d2df76a79af501d696dab5e645f1f5fcebe2c67adf",
+        "exploredSightSha256": "47827045201e1d6c61e566834608087a57ec866ffd66ae17ac619772736830ef"
+      },
+      "sessionEmpty": true,
+      "indexedDBEmpty": true,
+      "otherKeys": []
+    },
+    {
+      "label": "actual second save observation",
+      "oldSlotSha256": "06ef361d633faccac5a66fab11906dec2471b450dd8be3b9232c0f9c57b027b5",
+      "oldSlotBytes": 29976,
+      "current": {
+        "storageBytes": 17275,
+        "storageSha256": "a36001d1deb25552867892d9da4107028576c0cd8abd1ecc9452d43754211eb2",
+        "rawSha256": "cad19ab4f543f2d181150c272b884ce2bcd76646ea0c4c00fc47dbe721682755",
+        "viewSha256": "d09049676433b6ed9cab13cea09abf1807b6fead00bb4757952cfe128b63e504",
+        "sessionSha256": "bbf08eb09365e5ec7adfa9c255d4ef5825e2fa60ff64969b501ed37f48dfee38",
+        "modelSha256": "d2a72e945452030f4c18fd57f016bebfd62eb2d74cdfa67102b8fedeaa0aecec",
+        "modelIdentity": "v15_civic_crossroads_model_2p_v1-fields",
+        "mapIdentity": "v15_civic_crossroads_2p_geometry_v1",
+        "count": 2,
+        "ticks": 83,
+        "mapRadius": 98,
+        "focus": [
+          50.04444885253906,
+          -0.7444418668746948
+        ],
+        "zoom": 24,
+        "player0Bank": [
+          131,
+          118,
+          40
+        ],
+        "deposited": [
+          16,
+          8,
+          16
+        ],
+        "pledges": [],
+        "ownTroops": [
+          {
+            "id": 8,
+            "kind": "spear",
+            "hp": 95,
+            "pos": [
+              54,
+              -2
+            ],
+            "goal": [
+              54,
+              -2
+            ],
+            "mode": "idle"
+          },
+          {
+            "id": 9,
+            "kind": "bow",
+            "hp": 66,
+            "pos": [
+              59,
+              4
+            ],
+            "goal": [
+              59,
+              4
+            ],
+            "mode": "idle"
+          }
+        ],
+        "workerIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "aliveWorkers": 7,
+        "age": 1,
+        "ageReady": 0,
+        "ownSites": [],
+        "ownFlags": [],
+        "civicGeometry": "3ada444d443ccb1556a045a0f80f4dedeffe99cb3c61bcccdf75600cc57bed61",
+        "currentSightBytes": 38809,
+        "currentSightCount": 2813,
+        "exploredSightCount": 2813,
+        "currentSightSha256": "760711f6159f4f17d11ad6d2df76a79af501d696dab5e645f1f5fcebe2c67adf",
+        "exploredSightSha256": "47827045201e1d6c61e566834608087a57ec866ffd66ae17ac619772736830ef"
+      },
+      "sessionEmpty": true,
+      "indexedDBEmpty": true,
+      "otherKeys": []
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "generation": 1,
+      "url": "http://127.0.0.1:46327/index-regional-royal.html",
+      "status": 200
+    },
+    {
+      "generation": 1,
+      "url": "http://127.0.0.1:46327/index.js",
+      "status": 200
+    },
+    {
+      "generation": 1,
+      "url": "http://127.0.0.1:46327/index.wasm",
+      "status": 200
+    },
+    {
+      "generation": 1,
+      "url": "http://127.0.0.1:46327/index.pck",
+      "status": 200
+    },
+    {
+      "generation": 2,
+      "url": "http://127.0.0.1:46327/index-regional-royal.html",
+      "status": 200
+    },
+    {
+      "generation": 2,
+      "url": "http://127.0.0.1:46327/index.js",
+      "status": 200
+    },
+    {
+      "generation": 2,
+      "url": "http://127.0.0.1:46327/index.wasm",
+      "status": 200
+    },
+    {
+      "generation": 2,
+      "url": "http://127.0.0.1:46327/index.pck",
+      "status": 200
+    }
+  ],
+  "streams": [
+    {
+      "generation": 1,
+      "file": "index-regional-royal.html",
+      "bytes": 5473,
+      "sha256": "269d0be9661694f609aa5ecbdf3a9c30f5fb1755c93798f1a5bd438fdbaf671a",
+      "complete": true
+    },
+    {
+      "generation": 1,
+      "file": "index.png",
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+      "complete": true
+    },
+    {
+      "generation": 1,
+      "file": "index.js",
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+      "complete": true
+    },
+    {
+      "generation": 1,
+      "file": "index.wasm",
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6",
+      "complete": true
+    },
+    {
+      "generation": 1,
+      "file": "index.pck",
+      "bytes": 57647720,
+      "sha256": "13fb0bb841912b5236c2b1822c690e3de82316e481911ea010ce989487ddfec5",
+      "complete": true
+    },
+    {
+      "generation": 1,
+      "file": "index.audio.position.worklet.js",
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+      "complete": true
+    },
+    {
+      "generation": 1,
+      "file": "index.audio.worklet.js",
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+      "complete": true
+    },
+    {
+      "generation": 2,
+      "file": "index-regional-royal.html",
+      "bytes": 5473,
+      "sha256": "269d0be9661694f609aa5ecbdf3a9c30f5fb1755c93798f1a5bd438fdbaf671a",
+      "complete": true
+    },
+    {
+      "generation": 2,
+      "file": "index.png",
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+      "complete": true
+    },
+    {
+      "generation": 2,
+      "file": "index.js",
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+      "complete": true
+    },
+    {
+      "generation": 2,
+      "file": "index.wasm",
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6",
+      "complete": true
+    },
+    {
+      "generation": 2,
+      "file": "index.pck",
+      "bytes": 57647720,
+      "sha256": "13fb0bb841912b5236c2b1822c690e3de82316e481911ea010ce989487ddfec5",
+      "complete": true
+    },
+    {
+      "generation": 2,
+      "file": "index.audio.position.worklet.js",
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+      "complete": true
+    },
+    {
+      "generation": 2,
+      "file": "index.audio.worklet.js",
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+      "complete": true
+    }
+  ],
+  "expectedAbortReports": [
+    {
+      "generation": 1,
+      "url": "http://127.0.0.1:46327/index.pck",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "generation": 2,
+      "url": "http://127.0.0.1:46327/index.wasm",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "coreComplete": true,
+  "paidUI": "NOT_TESTED: no independently verified actual Crossroads browser command anchor",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "release": "7.0.0-1018-aws",
+    "viewport": [
+      844,
+      390
+    ],
+    "dpr": 3,
+    "chromiumBinarySha256": "051958040909e20447c5eecd2309516b6004ff2581da5827a8d5d0024f26ce1a",
+    "browserUA": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.129 Safari/537.36"
+  },
+  "coldClosed": true,
+  "publication": false,
+  "releaseReady": false,
+  "endedUtc": "2026-12-25T21:05:00.275Z"
+}

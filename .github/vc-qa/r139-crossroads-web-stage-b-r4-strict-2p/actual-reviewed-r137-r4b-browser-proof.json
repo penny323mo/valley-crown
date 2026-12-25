@@ -1,0 +1,63 @@
+{
+  "actual_r137_target_visual_review_pass": true,
+  "actual_selected_new_route_cold_pass": true,
+  "actual_web_activation": "0413bd24205696e8d7d0da6ec3ad469b04e0b957",
+  "actual_web_independent_core_pass": true,
+  "actual_web_matrix": {
+    "2": {
+      "activation": "0413bd24205696e8d7d0da6ec3ad469b04e0b957",
+      "actual_receipt_sha256": "f4a160da746849f2a8719d516f1768629350ba70c48058b9299b8411bab78407",
+      "artifact_id": 17872142700,
+      "artifact_sha256": "6ec38d5e4c3b4427fb5f2bf4ef06597b190d8474af95dabfbb46dc5dee966e18",
+      "core_pass": true,
+      "independent_review_sha256": "fc849cb7a418a1af215092c9259ffb67576e4834ccb80aa5b29374c92edcffa3",
+      "job_id": 160286191243,
+      "players": 2,
+      "root_visual_review_sha256": "ddd8c09e38bfdea5cbb45a5bbb410e30f4ef0087d605e2dc4982f7acd8393cd0",
+      "run_id": 51845591917,
+      "selected_new_route_cold_pass": true
+    },
+    "4": {
+      "activation": "0413bd24205696e8d7d0da6ec3ad469b04e0b957",
+      "actual_receipt_sha256": "0a0dc19388cf97ed4dd00a4baa4819f92bda412226eefb29d3f40f74c43ee66a",
+      "artifact_id": 17872985252,
+      "artifact_sha256": "49a1ac3adfa9e0c99601500ca089d207d8c82761a600af9bd3239069177bbe68",
+      "core_pass": true,
+      "independent_review_sha256": "c747f841d6c1b3027406590dcb3e7ec73783c25ea62fe5f011e41945e2738445",
+      "job_id": 160286191218,
+      "players": 4,
+      "root_visual_review_sha256": "58b43f35161308ec9dcb5c5596110b6c6383adcd0a03894e3c5f414ace5f3814",
+      "run_id": 51845591917,
+      "selected_new_route_cold_pass": true
+    },
+    "6": {
+      "activation": "0413bd24205696e8d7d0da6ec3ad469b04e0b957",
+      "actual_receipt_sha256": "7022e2b6f9fbee4fa169acd205c80a019d7e0b34a5d72727bf8f4af8c97c6ae4",
+      "artifact_id": 17871949532,
+      "artifact_sha256": "f171d5feadf59fdc6943d8872d6030f5a7a70785c1a5fcf2452bfa1868032cef",
+      "core_pass": true,
+      "independent_review_sha256": "720b59f07542e119e6e8375a314ce218e5f19a34b9e4b98bf2f02c55aa23de47",
+      "job_id": 160286190853,
+      "players": 6,
+      "root_visual_review_sha256": "dbdfc9e282a769eba78006405e0337e3e8600f4f1da866ab63600217bf3734eb",
+      "run_id": 51845591917,
+      "selected_new_route_cold_pass": true
+    }
+  },
+  "actual_web_run": 51845591917,
+  "artifact_id": 17869984708,
+  "full_natural_match_claim": false,
+  "independent_auditor_sha256": "83ad5d4365490b6192a571cc1f098d9657157cb3d0b1a42cf6137ba2d96285c2",
+  "independent_official_artifact_audit_sha256": "82d6f374208c5c60426467604a33885ac5b64793f4b5d075d2533c0129625342",
+  "official_headless_r137_247_exit0_actual": true,
+  "ordinary_primary_user_args": [],
+  "physical_iphone_claim": false,
+  "public_network_claim": false,
+  "qualifying_harness_payload_sha256": "c1bdd344b2fdd4835128481af83f0156a7d2dd16590ce0b9c2c95922cb7b46eb",
+  "qualifying_harness_pin_sha256": "391709fd2f7f95b0b5839cf8396549b05f630bb218185769e47e5ac12dbd6dc9",
+  "raw_pck_sha256": "13fb0bb841912b5236c2b1822c690e3de82316e481911ea010ce989487ddfec5",
+  "reviewer_scope": "Actual R4b private 2/4/6 844x390 CSS DPR3 browser core, selected new route cold readback, authentic genuine old slot preserved, two genuine field captures separately reviewed by root; no paid/full natural/public/physical iPhone claim.",
+  "schema": "vc-r137-crossroads-official-actual-web-r4b-matrix-v1",
+  "source_commit": "834ada923bdbd09bc9815229183ea73acd051cb2",
+  "source_tree": "1a4b192b58c22ab3d18f4a20360832b0f40b4a59"
+}
