@@ -154,3 +154,13 @@ func _finish_visible_role(key:String,b:Button,match_id:int,owner:int,previous:Ar
 	else:status="已選取 %s #%d"%[unit_name(sim.people[selected].kind),selected]
 	compact_grid_after_selection()
 	refresh(0.)
+
+
+# Exact bounded command route only; inherited guarded/Outer/opening-ready
+# and old slot dispatch remain unchanged. No pending or rally interception.
+const BoundedFormation=preload("res://frontier_v9_bounded_group_formation.gd")
+func _scoped_military_formation(cell:Vector2i)->Variant:
+	if not _lens_scope() or OS.get_cmdline_user_args()!=PackedStringArray(["--pocket-bounded-haul-save-v1"]) or not pending.is_empty() or rally_mode or match_paused or selected_group.size()<2:return null
+	var planned:=BoundedFormation.issue(sim,seat,picked_units(),cell,visible_now)
+	if planned.is_empty():return null
+	return not planned.ordered.is_empty()

@@ -382,8 +382,15 @@ func compact_grid_after_order():
 	move_feedback.clear()
 	super.compact_grid_after_order()
 
+# Virtual override only for an exact child command scope. Null preserves old dispatch.
+func _scoped_military_formation(_cell:Vector2i)->Variant:return null
+
+func _formation_or_inherited(cell:Vector2i)->bool:
+	var planned:Variant=_scoped_military_formation(cell)
+	return super.group_move(cell) if planned==null else bool(planned)
+
 func group_move(cell:Vector2i)->bool:
-	if not move_feedback_probe:return super.group_move(cell)
+	if not move_feedback_probe:return _formation_or_inherited(cell)
 	var ids:Array=picked_units().duplicate()
 	var cargo_count:=0
 	var build_count:=0
@@ -394,7 +401,7 @@ func group_move(cell:Vector2i)->bool:
 		owned_count+=1
 		if a.mode=="build":build_count+=1
 		elif a.cargo>0:cargo_count+=1
-	var accepted:bool=super.group_move(cell)
+	var accepted:bool=_formation_or_inherited(cell)
 	if owned_count==0:return accepted
 	# Inherited ordinary scalar/group and formation order paths exclude
 	# cargo/build actors. Never infer accepted exact count from bool.
