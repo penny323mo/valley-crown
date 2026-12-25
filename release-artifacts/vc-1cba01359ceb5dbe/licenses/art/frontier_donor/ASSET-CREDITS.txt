@@ -1,0 +1,74 @@
+# Independent actual game actor candidate (not a released game build)
+Source models: Vinish.dev free Knights collection, CC BY 4.0:
+https://vinish.dev/free-3d-models/knights
+- Man-at-Arms: https://vinish-models.pages.dev/knights/man-at-arms.glb
+- Chain Mail Knight: https://vinish-models.pages.dev/knights/chain-mail-knight.glb
+Source checked 2026-12-23, original raw binary hashes in manifest. Modified by Valley Crown: decimated skinned meshes (6200 triangle target), repeated material UVs sampled into a single 512px or 1024px PBR atlas, new stylized fictional game Attack clip from imported rig, Warden fabric recolored only within donor Brig_Red atlas region. No creator endorsement. Current candidate actual man-at-arms only; chain mail knight source and atlas R&D not in live game. License: https://creativecommons.org/licenses/by/4.0/
+
+Viking Farmer character by Vinish (Vinish.Dev), Creative Commons Attribution 4.0 International (CC BY 4.0).
+Original: https://vinish.dev/free-3d-models/vikings
+Model: https://vinish-models.pages.dev/vikings/viking-farmer.glb
+License: https://creativecommons.org/licenses/by/4.0/
+Valley Crown modifications: skinned mesh reduction, 512px PBR atlas, remove separate original axe, retain original locomotion and retarget five existing Quaternius/KayKit CC0 game work/carry/repair clips and three existing CC0 tools to donor anatomy; scale matched to existing game worker. No creator endorsement.
+
+R131 conditional role-art adaptations (only when selected by the game):
+Viking Farmer (Vinish.Dev), CC BY 4.0, source and retargeting credit above.
+The original 512px game-derived diffuse atlas is selectively adapted in
+wardens-cloth-albedo.png and riders-cloth-albedo.png: only the Wool_Green and
+Wool_Cream regions are recoloured with preserved luminance texture. All other
+texels, skin, facial and tool details, original rig and work animations are
+preserved. See R131-ROLE-ART-PROVENANCE.json for exact source/derivative hashes.
+Original model: https://vinish-models.pages.dev/vikings/viking-farmer.glb
+License: https://creativecommons.org/licenses/by/4.0/
+Quaternius and KayKit CC0 game kits: see art/frontier_units/licenses/ and
+art/REALM-THIRD-PARTY-NOTICES.txt; R131 spear and bow variants adapt only the
+existing game meshes' visual prop geometry, with grip regions, skin binds,
+animation, textures and all non-prop body geometry preserved. No creator
+endorsement. Existing game-authored back gear and saddlecloth are original
+Valley Crown art. Source: https://quaternius.com/ and https://kaylousberg.com/
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+R133 independent conditional role silhouette adaptations (not a release claim):
+- Vinish.Dev Chain Mail Knight, Creative Commons Attribution 4.0, https://vinish.dev/free-3d-models/knights and direct original https://vinish-models.pages.dev/knights/chain-mail-knight.glb. Static authentic shield derived from the existing game-source LOD's three exclusively LowerArm_L material groups, Shield_C, Shield_Back and Plate. Fitted to existing Quaternius animated shield socket (original old grip retained); positions/normal geometry normalized, conservative per-material static vertex clustering, exact original wood/normal and crest texture source; muted faction field selectively dyed, original pale crest and all other table pixels retained. Original shield source skin/body not imported as an additional actor. Source SHA, exclusive triangle counts, static derivative and texture SHA records: R133-SHIELD-PROOF.json. No creator endorsement.
+- Vinish.Dev Viking Farmer CC BY 4.0, source and work retargeting above. Exact existing native source diffuse wool tiles only selectively neutral-dyed ([natural earth-colored tunic and muted hood] with source luminance pattern retained). R133-WOOL-PROOF.json includes unchanged 229,376 texels and exact original native atlas RGBA proof. Actual existing source Stable Hay diffuse/normal (Vinish.Dev CC BY4.0, https://vinish.dev/free-3d-models/medieval-village) applied on the existing original Valley Crown woven pack, refitted to the actual native Farmer Chest bone, with original fitted straps. No claim that unfinished prior Poly Haven basket donor was used.
+- Existing original Valley Crown quiver geometry extended at the same Quaternius/KayKit CC0 archer rig spine socket; original cape, bow, skin and original animation kept. Original Valley Crown horse sculpture, gait and saddlecloth retained, only body cloth neutralized and team accent remains small. See original CC0 rig licenses in art/frontier_units/licenses and existing R131-ROLE-ART-PROVENANCE.json. No additional licensed horse rig or outside asset fetched.
+CC BY4.0: https://creativecommons.org/licenses/by/4.0/
+
+R133c optional weathered role art (independent candidate; not a release claim):
+- Vinish.Dev Medieval Village Stable Hay diffuse/normal, CC BY 4.0,
+  https://vinish.dev/free-3d-models/medieval-village and license
+  https://creativecommons.org/licenses/by/4.0/. New r133c-weathered-reed.png
+  is a luminance-preserving softened neutral hue adaptation of the existing
+  actual hay texture; its grain retained, exact original normal untouched.
+  See R133C-REED-PROOF.json. Applied to the existing original Valley Crown
+  woven basket and leather harness; R133b rear fit and mesh geometry retained,
+  only the basket's original alternating vertex pigments changed. No artist
+  endorsement and no newly fetched basket model.
+- Quaternius/KayKit CC0 ranger game source, see original source credits above,
+  art/frontier_units/licenses/ and art/REALM-THIRD-PARTY-NOTICES.txt. Existing
+  real archer-role-art.glb (R131), unique original skinned textured hood shell
+  selectively refitted as a deeper rear weather-cowl with shoulder drape.
+  Changed hood normals/tangents follow deformation; face, bow vertices, original
+  UVs, texture, skin/bones/weights and animation unmodified. See
+  R133C-ARCHER-PROOF.json. Existing original Valley Crown rear mantle and quiver
+  geometry adapted into a broader diagonal case and layered clothing fold,
+  at the same animated original spine socket. Original CC0 source kit links
+  https://quaternius.com/ and https://kaylousberg.com/; license
+  https://creativecommons.org/publicdomain/zero/1.0/. No creator endorsement.
+
+R144 compact V5 archer rendering budget adaptation (source rights unchanged):
+- Quaternius and KayKit CC0 1.0 ranger character game kits and animation
+  sources, https://quaternius.com/, https://kaylousberg.com/,
+  https://creativecommons.org/publicdomain/zero/1.0/. The exact existing
+  game derivative `art/frontier_units/archer-role-art.glb` has SHA-256
+  07762832df37b57452e878fb9759849ef2806943e82a9e9d59e034b9035bb66e.
+  Valley Crown restores three native Godot imported LOD index levels on
+  the two existing surfaces of its previously adapted R133c weathered
+  archer (`frontier_archer_lod_data.gd`, SHA-256
+  dce7be77bab9384fcc029233bb74e831b03191383038d522e712ee76d932f38b).
+  This is index-only render metadata from the prior licensed source, no
+  new donor geometry, texture or animation; LOD0 arrays, skin/weights,
+  UVs, actual animation and earlier hood adaptation are retained. No
+  new upstream download or creator endorsement. Existing source license
+  texts remain in art/frontier_units/licenses/; R133C-ARCHER-PROOF.json
+  documents the earlier hood geometry adaptation.
