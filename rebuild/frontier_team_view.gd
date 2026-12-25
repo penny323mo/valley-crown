@@ -4337,6 +4337,11 @@ func refresh_paid_workcourt():
 	descriptors.sort_custom(func(a,b):return a.id<b.id)
 	terrain_art.update_paid_court(descriptors)
 
+# Presentation extension point: all existing routes retain this exact
+# original troop animation call unless a scoped derived view opts in.
+func present_troop(view:Node3D,a:Dictionary,_delta:float)->void:
+	Units.update_troop(view,{"wait":a.cool},view.position)
+
 func refresh(delta:float):
 	if title_active:return
 	refresh_sight()
@@ -4384,7 +4389,7 @@ func refresh(delta:float):
 		if a.kind=="worker":
 			Units.update_labor(view,{"building_at_site":a.mode in ["build","repair"] and a.cargo==0 and a.pos==a.goal,"repair_at_site":a.mode=="repair" and a.cargo==0 and a.pos==a.goal,"carry":a.cargo,"phase":a.phase,"load":a.work,"kind":sim.stock[a.job].kind if a.mode=="gather" and a.job>=0 else 0},view.position)
 		else:
-			Units.update_troop(view,{"wait":a.cool},view.position)
+			present_troop(view,a,delta)
 	for k in sim.players.size():
 		var hold:Dictionary=sim.players[k]
 		if sim.allied(seat,k) or visible_now(hold.keep):seen_keeps[k]=hold.hp>0.0

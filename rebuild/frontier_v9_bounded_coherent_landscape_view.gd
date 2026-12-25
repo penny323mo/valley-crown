@@ -7,6 +7,7 @@ const Finish=preload("res://frontier_v9_r041_district_finish.gd")
 const Workshop=preload("res://frontier_v9_r042b_workshop_query.gd")
 const DistrictForest=preload("res://frontier_v9_r043_woodland_shell.gd")
 const DistrictLandscape=preload("res://frontier_v9_r043e_district_contact.gd")
+const VisibleCombat=preload("res://frontier_v9_bounded_visible_combat.gd")
 var product_landscape
 var product_landscape_attempted:=false
 func _bounded_landscape_route()->bool:
@@ -70,6 +71,11 @@ func _update_product_landscape()->void:
 	if not product_landscape.refresh(self):
 		_release_landscape_art()
 		product_landscape_attempted=true
+func present_troop(view:Node3D,a:Dictionary,delta:float)->void:
+	if _bounded_landscape_route() and VisibleCombat.present(self,view,a,delta):return
+	VisibleCombat.clear(view)
+	super.present_troop(view,a,delta)
+
 func refresh(delta:float):
 	super.refresh(delta)
 	_update_product_landscape()
