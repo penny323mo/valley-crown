@@ -4,7 +4,7 @@ sys.dont_write_bytecode=True
 sys.path.insert(0,str(D.parent/'vc-source-pages-dry-run'))
 import dry_run as d
 H=lambda b:hashlib.sha256(b).hexdigest()
-A=json.loads((D/'approved.json').read_bytes());assert H((D/'approved.json').read_bytes())=='b9ac56841081ace5de9c484b171517d9debc7ed9cbad24d27c9cca143d2c518b'
+A=json.loads((D/'approved.json').read_bytes());assert H((D/'approved.json').read_bytes())=='35eb99be90e7c42a2b5d7e26f8b8b4963b5c9f63dff3ae2db84be531388ef1d0'
 assert A['deploy'] and A['schema']=='vc-source-pages-r048-cumulative-public-append-v1'
 assert A['previous_public_receipt_sha256']=='07062e832a2b016857319ede7c44af585aa3e7c919665504b98a44f9981996f6' and A['previous_public_live_sha256']=='f5b75c861611e9cd253c101f340ad7bca1d54b802a3eddaea5598083263fe938'
 for p,v in A['payload_files'].items():assert d.sha_file(D/p)==v
