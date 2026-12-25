@@ -1,0 +1,242 @@
+{
+  "artifact_only": true,
+  "donor_artifact_id": 17823254451,
+  "donor_artifact_name": "r047-district-feedback-exact-reference-NOT-PUBLIC",
+  "donor_audit_sha256": "83e0ab3814d37c50f0b187c77a5244be4f7bad0cd2cee7deb3f1978b23cc5aca",
+  "donor_cache_sha256": "720e1d92ba75e3311e41b80df31ed846e034d0905fd80820eab4b3000e494dca",
+  "donor_independent_audit_sha256": "42208264595cb595748b71621180f0a4df97a7ddd8e168d8fc30985e14cdd4a9",
+  "donor_inner": {
+    "bytes": 60828917,
+    "sha256": "dfa85b210b0e692e11eeb13cd262a0fdd1b91d484c2901b880c1d6bdd47408b8"
+  },
+  "donor_job_id": 159895845583,
+  "donor_outer": {
+    "bytes": 61072490,
+    "sha256": "f4c60000e614a4e92b9f56c77f7a2b73d16572d050ed986edde6a681594cbee4"
+  },
+  "donor_pack": {
+    "bytes": 51782312,
+    "sha256": "0b40b5de1cb64d175b76cc7e81890843fb79f6ae049a1499b19fea45bf485e3c"
+  },
+  "donor_run_id": 51723595935,
+  "donor_source_commit": "120190ea8ed19cc1d539063dfab9e5e3df0a19f6",
+  "donor_source_tree": "0842c3eb79372b78a4f72a94406005b7e1061e12",
+  "entry_count": 1169,
+  "native_product_proof_index_sha256": "896bf24ec878cd5f53da41038e966bea3421d88c47ad8dc5364ac5dfa9b793a4",
+  "new_imports": {
+    "art/settlement/guarded-half-timbered-house-mobile.glb.import": {
+      "canonical": {
+        "bytes": 158259,
+        "sha256": "2bf5cc9136728d103b36bf2c17b32ab89bb4232ed060c2e5400063e46e13673c"
+      },
+      "dest": ".godot/imported/guarded-half-timbered-house-mobile.glb-26f7baff1941af9d018f3bf4920840a8.scn",
+      "field": {
+        "bundle_version": 3,
+        "empty_conn_count": true,
+        "empty_editable_instances": true,
+        "empty_id_paths": true,
+        "empty_node_paths": true,
+        "footer_sha256": "db61879185582601fcd28acb85b8e9d7b241c5aaa83a4312da7e32305f257817",
+        "length": 36,
+        "node_count": 9,
+        "node_count_value_offset": 157620,
+        "offset": 158051
+      },
+      "packed_import": {
+        "bytes": 195,
+        "sha256": "c5c8af595c6d7f84c5cf111ea04e338f71faad127a30f889d4188acb5f4643b7"
+      },
+      "source": "art/settlement/guarded-half-timbered-house-mobile.glb",
+      "uid": "uid://r7mhpfk703wp"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_ashlar.jpg.import": {
+      "dest": ".godot/imported/guarded-half-timbered-house-mobile_ashlar.jpg-35a55b6b57612137a277f44abc1735f1.ctex",
+      "packed_import": {
+        "bytes": 296,
+        "sha256": "7c5cfcf4217d04181b689ce411093fe4e107aa785842c32d770ee33420a9c107"
+      },
+      "payload": {
+        "bytes": 9312,
+        "sha256": "e4de0377a15bc29e633a8932d498b902a7e929dfb4f5370e3326b786a1c33824"
+      },
+      "source": "art/settlement/guarded-half-timbered-house-mobile_ashlar.jpg",
+      "uid": "uid://d170652iyvwi"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_boards.jpg.import": {
+      "dest": ".godot/imported/guarded-half-timbered-house-mobile_boards.jpg-6ad3293459b949f5eaeee91bdab3b474.ctex",
+      "packed_import": {
+        "bytes": 297,
+        "sha256": "23aca04b0b23659574d7a6fc6c1b7f2dcda942402904b268c3c1daece85f3aeb"
+      },
+      "payload": {
+        "bytes": 85280,
+        "sha256": "f1a5eb4c104f41e918c77021227966e90098ec71a6488cfcef9839afc72bad24"
+      },
+      "source": "art/settlement/guarded-half-timbered-house-mobile_boards.jpg",
+      "uid": "uid://bugc5616hvppb"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_boards_normal.jpg.import": {
+      "dest": ".godot/imported/guarded-half-timbered-house-mobile_boards_normal.jpg-7ebe8a07e0a12d1c9e0bebee21740bb8.ctex",
+      "packed_import": {
+        "bytes": 303,
+        "sha256": "10f28470ec3addeb1b1b0d1271fd554b79e105196a742aae4cf88ddd24c873f7"
+      },
+      "payload": {
+        "bytes": 313666,
+        "sha256": "597360c06ba9fb4db3cfc4e4c401ee4357a5e8aa3e80cb4445834ae212ddcbd9"
+      },
+      "source": "art/settlement/guarded-half-timbered-house-mobile_boards_normal.jpg",
+      "uid": "uid://jsrejsjlffqu"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_leaded.jpg.import": {
+      "dest": ".godot/imported/guarded-half-timbered-house-mobile_leaded.jpg-7f9381812e9a959cbe630137f36aa669.ctex",
+      "packed_import": {
+        "bytes": 297,
+        "sha256": "622df02d01c22ef0cb3af435d89f9a702e5ee0770f702c16bd866d19d177ef83"
+      },
+      "payload": {
+        "bytes": 50130,
+        "sha256": "783f548f326b37488c4406b41d24dfed576e84c9f9936cd9707e6eaab8019d53"
+      },
+      "source": "art/settlement/guarded-half-timbered-house-mobile_leaded.jpg",
+      "uid": "uid://cx700hhsws7r1"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_masonry.jpg.import": {
+      "dest": ".godot/imported/guarded-half-timbered-house-mobile_masonry.jpg-6393708c8e07a3a64f7c70807e073d9e.ctex",
+      "packed_import": {
+        "bytes": 298,
+        "sha256": "fbc47c02a18045623adc0a5e2b89ff265975a06a64f599d991a918fab54255b8"
+      },
+      "payload": {
+        "bytes": 64090,
+        "sha256": "ee064bb81fdf3ee026f09c68d688e76b571fd0cce8f48304c344a2917b63d241"
+      },
+      "source": "art/settlement/guarded-half-timbered-house-mobile_masonry.jpg",
+      "uid": "uid://cwml5gu0bfilq"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_oak.jpg.import": {
+      "dest": ".godot/imported/guarded-half-timbered-house-mobile_oak.jpg-a0ff171bfadfd07d61309cbbe0b6a530.ctex",
+      "packed_import": {
+        "bytes": 294,
+        "sha256": "3b22dccb379c58588640b675636089f0820f5b73550977ba4fcf6eb004fed5ea"
+      },
+      "payload": {
+        "bytes": 56896,
+        "sha256": "c4a3d3254d4fb8fc16eb9b485513479d986a29f274275df8a2b3ee272433c50e"
+      },
+      "source": "art/settlement/guarded-half-timbered-house-mobile_oak.jpg",
+      "uid": "uid://cpao3p2vkymra"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_oak_normal.jpg.import": {
+      "dest": ".godot/imported/guarded-half-timbered-house-mobile_oak_normal.jpg-39f65eaddac14d0732f0aba628b1dd1d.ctex",
+      "packed_import": {
+        "bytes": 301,
+        "sha256": "0d4c8ce4cce61f27a11a5105d1d1ade5c04d9f84a856557bb20b2d6b13168f23"
+      },
+      "payload": {
+        "bytes": 290000,
+        "sha256": "50ad3cc72825e6c0d959ab555d084f6059e824e1f2940eff12c0199b3326ad01"
+      },
+      "source": "art/settlement/guarded-half-timbered-house-mobile_oak_normal.jpg",
+      "uid": "uid://dn5xtw6xfmu0u"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_plaster.jpg.import": {
+      "dest": ".godot/imported/guarded-half-timbered-house-mobile_plaster.jpg-ed14ceef1b59e8a1f05f5898a56a1e62.ctex",
+      "packed_import": {
+        "bytes": 297,
+        "sha256": "14d1a5d55ad3941a39aa3ae393f1ef77a63bf02a4864c078dea00aede3cf05e0"
+      },
+      "payload": {
+        "bytes": 58476,
+        "sha256": "9c83fc64ddf373354205a5e6605345abbbfa53393482a0ff0dea99a95f55ad94"
+      },
+      "source": "art/settlement/guarded-half-timbered-house-mobile_plaster.jpg",
+      "uid": "uid://brrbcru7ntuq"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_plaster_normal.jpg.import": {
+      "dest": ".godot/imported/guarded-half-timbered-house-mobile_plaster_normal.jpg-9215bc05585ea1495f0ed1645143d1cc.ctex",
+      "packed_import": {
+        "bytes": 305,
+        "sha256": "4c4c20fc08199d030d6d31f75ec117aa3e5896d3d77e183ddd0eeb30bcb4be92"
+      },
+      "payload": {
+        "bytes": 111968,
+        "sha256": "3e733ffb024962decd7849363ac0fe97de6920dc7c101752ff2c7f0776275a51"
+      },
+      "source": "art/settlement/guarded-half-timbered-house-mobile_plaster_normal.jpg",
+      "uid": "uid://dpdp72uiaqqdt"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_tiles.jpg.import": {
+      "dest": ".godot/imported/guarded-half-timbered-house-mobile_tiles.jpg-f5fb26786ede0b7df7bf11340500d068.ctex",
+      "packed_import": {
+        "bytes": 296,
+        "sha256": "5e94585f1d005d3bd1a06b3849446f26c5063112db616b7863499f5a64b2c225"
+      },
+      "payload": {
+        "bytes": 364924,
+        "sha256": "a94646391dde2918575f38195e9841ded28cebb5e679f5e92937ff062c870d12"
+      },
+      "source": "art/settlement/guarded-half-timbered-house-mobile_tiles.jpg",
+      "uid": "uid://dyy480u5lk8u4"
+    },
+    "art/settlement/guarded-half-timbered-house-mobile_tiles_normal.jpg.import": {
+      "dest": ".godot/imported/guarded-half-timbered-house-mobile_tiles_normal.jpg-3dcac69fd09cc9a83a338e6012259021.ctex",
+      "packed_import": {
+        "bytes": 303,
+        "sha256": "2d5e43b3ffc3457c019a6e69a804daa05f5ce9f3eea526279ef8501e717428ae"
+      },
+      "payload": {
+        "bytes": 612602,
+        "sha256": "c3ac10b7928375865821ee75e6f5d1a328ad22ad76dffb99d870180d9dbe9713"
+      },
+      "source": "art/settlement/guarded-half-timbered-house-mobile_tiles_normal.jpg",
+      "uid": "uid://c8vdieyx5aaxr"
+    }
+  },
+  "new_notice": "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+  "new_scripts": [
+    "frontier_v9_bounded_coherent_landscape_view",
+    "frontier_v9_r040_paid_house",
+    "frontier_v9_r041_district_finish",
+    "frontier_v9_r042b_workshop_query",
+    "frontier_v9_r043_woodland_shell",
+    "frontier_v9_r043e_district_contact"
+  ],
+  "new_shader": "frontier_v9_r043e_landscape.gdshader",
+  "official_runtime_names": [
+    "index.apple-touch-icon.png",
+    "index.audio.position.worklet.js",
+    "index.audio.worklet.js",
+    "index.html",
+    "index.icon.png",
+    "index.js",
+    "index.pck",
+    "index.png",
+    "index.wasm"
+  ],
+  "official_shell_config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "index",
+    "experimentalVK": false,
+    "fileSizes": {
+      "index.pck": 51660868,
+      "index.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "official_shell_normalized_sha256": "10477f9a503a13dbcb52b477ed05e6c43fa698b04d4cfb6d9acf070f12132b75",
+  "publish": false,
+  "scene_reuse_only": 34,
+  "schema": "vc-r048b-coherent-landscape-exact-reference-only-v1",
+  "source_commit": "e9af61ec07346c7aee314f631d741af55e7c1eb9",
+  "source_count": 1175,
+  "source_manifest_sha256": "070781b2a6635524a05cc3d4ff3fee1f0f20c877689c62435dd88d50b43f29f7",
+  "source_parts": 2,
+  "source_tree": "fdf8171633dd084ef694856b96580c548eb56d26",
+  "uid_count": 558
+}
