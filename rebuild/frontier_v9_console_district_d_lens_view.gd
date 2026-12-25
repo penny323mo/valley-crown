@@ -37,8 +37,32 @@ func _finish_district_lens(origin:Control):
 	var returning:=district_lens.active(self)
 	close_match_menu()
 	var ok:bool=district_lens.apply(self)
-	status=("已回戰略" if returning else "已選城區") if ok else "保留原地"
+	if ok:
+		status="已回戰略" if returning else "已選城區"
+		refresh(0.)
+		return
+	# A conservative no-fit/no-gain is NOT a world command failure.
+	# Reopen the actual Battle menu with a readable result, instead of
+	# replacing the worker's paid/construction/movement receipt or silently
+	# closing the modal. Camera, selection, pending and checkpoint are untouched.
 	refresh(0.)
+	open_match_menu()
+	if not is_instance_valid(match_menu):return
+	var panel:=match_menu.find_child("MatchMenuPanel",true,false) as Panel
+	if not is_instance_valid(panel):return
+	var answer:=Label.new();answer.name="DistrictLensResult";locale.label(answer)
+	answer.text=_district_result_caption(str(district_lens.receipt.get("reason","")))
+	answer.add_theme_font_size_override("font_size",22)
+	answer.add_theme_color_override("font_color",Color("#eddeb7"))
+	answer.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	panel.add_child(answer);answer.position=Vector2(22,307);answer.size=Vector2(636,36)
+
+func _district_result_caption(reason:String)->String:
+	if reason=="current camera already preserves the complete district; no extra readable detail":
+		return "目前視野已完整，保持原位。"
+	if reason=="no lens preserves paid district, actors, materials and two exposed open shoulders" or reason=="developed current visible settlement geometry unavailable":
+		return "資源及建築未能同時保留，保持原位。"
+	return "未能調整城區視野，保持原位。"
 
 ## R044 optional visible own-role shortcuts. Exact R040e bounded district
 ## console only. Never issue an order, pan, reveal, or edit checkpoint.
