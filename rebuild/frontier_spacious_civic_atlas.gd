@@ -2,6 +2,7 @@ extends RefCounted
 ## Immutable static geography art only. No Match, live stock/actors, current
 ## placements, sight, economy, or time. All route centres actual physical
 ## static terrain; surface decoration never modifies navigation.
+const OPENLANDS_MAP=preload("res://frontier_v9_openlands_lab.gd")
 var layout
 var unit:float
 var static_open:=PackedByteArray()
@@ -136,6 +137,11 @@ func routes_build()->bool:
 	# seat transform. This changes art route placement only: no model,
 	# stock, terrain, resource mask, sight or navigation writes.
 	var city:bool=layout.mirror_layout_id in ["valley_estates_v1","valley_estates_square_v1","valley_estates_hex_v1"]
+	# Exact new Openlands square/hex maps retain the original reflected
+	# seat-local geometry, despite their intentionally new map identities.
+	# Do not widen old model/codec scope or other experimental layouts.
+	var reflected_openlands:bool=layout.get_script()==OPENLANDS_MAP and ((layout.player_count==4 and layout.mirror_layout_id==OPENLANDS_MAP.OPENLANDS_IDS[4] and layout.valley_square_team_layout()) or (layout.player_count==6 and layout.mirror_layout_id==OPENLANDS_MAP.OPENLANDS_IDS[6] and layout.valley_hex_team_layout()))
+	city=city or reflected_openlands
 	for seat in layout.player_count:
 		for role in feeders.size():
 			var points:Array=feeders[role]
