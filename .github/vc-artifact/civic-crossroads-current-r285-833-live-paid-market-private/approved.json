@@ -1,0 +1,48 @@
+{
+  "schema": "vc-private-r285-833-live-paid-market-warm/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_fresh_new_not_seeded": true,
+  "actual_live_pending": true,
+  "actual_physical_cold_not_claimed": true,
+  "actual_prior_829_manifest_sha256": "a732bde5ec3c565d38181db9acb3a5424ed57c15cc57f42f72b3b7687ea9672d",
+  "actual_market_833_manifest_sha256": "54c56418871b42b4c80ec9a7cebffa668ab5edd636435a3c57df0fa197f70771",
+  "actual_exact_native_pck_sha256": "391e98def1b00b24b50e896b5ded461d1e1a13d81460683f1869fe6739c2d4b0",
+  "actual_current_market_detached_proof_sha256": "22543f77120bf4866fe01926184fbcc6af58f2856b27ee4cc1d8ca7d2b4bcab6",
+  "actual_native_done_remaining_max": 1e-05,
+  "actual_native_done_rule_source_sha256": "bc1f55284da558fe9e55b0bab4f50082b2899563bb660234c70284c8cd93993e",
+  "actual_exact_same_compiled_match_gdc_sha256": "c0fcd1a843d628f3bc4269b3bcb1b58d2f59b0ca61d9c7ac80dad98bfb5732ea",
+  "actual_paid_market_fee": [
+    0,
+    90,
+    25
+  ],
+  "actual_age2_fee": [
+    80,
+    60,
+    30
+  ],
+  "actual_prior_paid_barracks_fee": [
+    0,
+    70,
+    0
+  ],
+  "source_files": {
+    "prospective-source-manifest.json": "54c56418871b42b4c80ec9a7cebffa668ab5edd636435a3c57df0fa197f70771",
+    "overlay/assets/verified-assets.json": "5599fd4d3a95397135e1e373be557ae558222005d8488eab545a96a5ec796649",
+    "overlay/runtime/dynamic-battle-scene.mjs": "4b1def0f8aeef6ecc25baa1c9219cabd8e89c57091bb2bed7629f6b564730d4f",
+    "overlay/runtime/hosted-integrate.mjs": "20dd8eb0238d6a73d728b4d76144568ecc81d94b936b8dfd2668f6d3ad017077",
+    "overlay/runtime/tevy-pilot.mjs": "7dc8949d0a14d9f122a22490cdab1ac79aafd8bc12341ee7206f57eb99ee5e04",
+    "overlay/vc-launch.js": "bf377b988d1bf7db423fcd45ef6c9445134fefc89e7ed0c6f666f239f57d042f",
+    "overlay/vc-static-config.js": "6f093eeebacd4e45df6ddf4855be2142c3bf4742b2eb047561e228921f912484",
+    "overlay/assets/market/ACTUAL-DETACHED-MARKET-PROOF.json": "22543f77120bf4866fe01926184fbcc6af58f2856b27ee4cc1d8ca7d2b4bcab6",
+    "overlay/runtime/current-warden-market-authority.mjs": "cac6d3830f06113edeb2723a91e974a84c9997f3726c4bff59addce5a7a4ae6d",
+    "overlay/runtime/r285-market-exchange.mjs": "35e83eea21f52de300e419f4678f698e470c23adb074eff54a7aaeb1d62fda11",
+    "overlay/runtime/r285-market-geometry.mjs": "35cd60709e58778e9a38bf836ba3d4b78efcd6e3a3a96604472356dbe7a8a5d5",
+    "actual-market-ordinary-age2.cjs": "178e689513d4097ea1bd84a64f761dd9774aa0024db219cc313839eb25d0959a",
+    "run-actual-market-paid-warm.cjs": "32e72653971a4e9d996057135430b6983484d17d4b84ffbaf48c6daadcb12809",
+    "bind-market-833.py": "f89a476a1b4f7e36598a1751248d3d48145aeb782232340ebf4a6657df591251",
+    "run-r285-market.ps1": "000ced3c0d1ed34a7051eb9dbf779c64332739d4d8434e3020aa668c0e0b3ae0"
+  }
+}
