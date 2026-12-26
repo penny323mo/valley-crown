@@ -1,0 +1,45 @@
+{
+  "actual_independent_texture_audit_sha256": "70f22b4a2d2abc100fec6da6f0fac1cfd168bf1f2d62df7a9f7e2bed08990c69",
+  "actual_native_receipt_sha256": "f9e0a8c911f38c3af8b25c0952e107917dc0075e93ad714e20ae4780ff1cbd02",
+  "actual_native_stage_audit_sha256": "447dbd77ad1420d75abb42ed65ed69a5c656d133b5b32ef6f719e6c9251d1cfa",
+  "actual_native_texture_audit": true,
+  "actual_original_credits_pins": {
+    "R132-COMPACT-PRODUCTION-PROVENANCE.json": "a02feb36577e96d4bf0a613eb4244b5b8229f3161b81ae3505876f92b3fb198b",
+    "civic-derived-provenance.json": "45b7583e41b8f42ab2a0fc64f7f364176e10f7a7118457c5d5af71abf383aaa1",
+    "civic-original-provenance.json": "c39f44067b28aaf569cd544e8a5b6bed709774dce25c5a2e63a9e83dda79b206",
+    "native-art-credit-exact.md": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e"
+  },
+  "actual_original_native_pck_sha256": "8ed9bae2cdd6a20bebbfd9998f5ccd6c5307a507514f6b89115513bd5708140d",
+  "actual_original_shader_sha256": "fb969da48d633b18d818f06f377b114d363ca98c2d6a3a72c2bfebfa498632eb",
+  "public": false,
+  "schema": "vc-native-construction-stage-textures/1",
+  "textures": {
+    "ashlar": {
+      "bytes": 14450,
+      "decoded_rgba_sha256": "eba29e757aeea433a7b836b1729c3085a30d5e281789331da720d4668f7555c6",
+      "file": "ashlar.png",
+      "height": 512,
+      "sha256": "c6c1bf2cc032d5484437517f03e1be728cbff5e4c313f4b9fffba06a4278c663",
+      "source_path": "res://art/settlement/barracks_ashlar.jpg",
+      "width": 512
+    },
+    "boards": {
+      "bytes": 80541,
+      "decoded_rgba_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+      "file": "boards.png",
+      "height": 512,
+      "sha256": "fc893af90ef9e5c09475c43a280307a74492d58490db1a1982014a05f5d80091",
+      "source_path": "res://art/settlement/barracks_boards.jpg",
+      "width": 512
+    },
+    "soil": {
+      "bytes": 446251,
+      "decoded_rgba_sha256": "04e36f6d86ba16c83f7eff7fc4fb501dce7025c8223628721d3e05579afa5ac6",
+      "file": "soil.png",
+      "height": 512,
+      "sha256": "4c937c985b307270d03d8925dcd395ff578dd67d806ca48afde4cfd46728a608",
+      "source_path": "res://art/civic/civic_earth.png",
+      "width": 512
+    }
+  }
+}
