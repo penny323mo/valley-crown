@@ -1,0 +1,58 @@
+name: R187 actual WebGL2 568 exact real 4P chooser retry (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r187-webgl2-568-anchor-retry/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-private-webgl2-568-anchor-retry
+  cancel-in-progress: false
+jobs:
+  first-game:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker and actual 4P chooser/corrected catalog source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r187-webgl2-568-anchor-retry/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r187-webgl2-568-anchor-retry
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r187-webgl2-568-real-chooser-private-retry-v1' and p['private'] and not p['public'] and p['root_actual_4p_chooser_visual_reviewed']
+          assert p['source_delta_sha256']==h('source-delta.json') and p['checksum_manifest_sha256']==h('SHA256SUMS')
+          PY
+      - name: Actual same new Tevy 4P 568 WebGL2 with exact current native chooser and original icon alias
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r187-webgl2-568-anchor-retry/run-overlay.sh "$RUNNER_TEMP/r187-webgl2-568-actual" 568x320
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r187-actual-tevy-first-game-webgl2-568x320-private-not-public
+          path: |
+            ${{ runner.temp }}/r187-webgl2-568-actual/artifact-meta.json
+            ${{ runner.temp }}/r187-webgl2-568-actual/run-meta.json
+            ${{ runner.temp }}/r187-webgl2-568-actual/job-meta.json
+            ${{ runner.temp }}/r187-webgl2-568-actual/actual-assets/verified-assets.json
+            ${{ runner.temp }}/r187-webgl2-568-actual/actual-first-open-direct-move-summary.json
+            ${{ runner.temp }}/r187-webgl2-568-actual/actual.log
+            ${{ runner.temp }}/r187-webgl2-568-actual/actual.exit
+            ${{ runner.temp }}/r187-webgl2-568-actual/actual/receipt.json
+            ${{ runner.temp }}/r187-webgl2-568-actual/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14
