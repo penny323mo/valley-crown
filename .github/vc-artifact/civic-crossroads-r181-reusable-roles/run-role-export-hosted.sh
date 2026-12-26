@@ -30,7 +30,7 @@ export VC_R181_ROLE_PINS="$S/actual-role-packed-input-pins.json" VC_R181_QA_SCRI
 set +e
 (ulimit -f 4096;timeout --kill-after=15 180 "$G" --headless --main-pack "$P" --script "$S/bootstrap.gd") >"$OUT/actual/actual.log" 2>&1
 RC=$?;set -e;echo "$RC" >"$OUT/actual/actual.exit";tail -40 "$OUT/actual/actual.log"
-test "$RC" = 0 && test -s "$OUT/actual/role-export-receipt.json" && ! grep -qE 'SCRIPT ERROR|^ERROR:|SHADER ERROR' "$OUT/actual/actual.log"
+if [[ "$RC" != 0 ]] || [[ ! -s "$OUT/actual/role-export-receipt.json" ]] || grep -qE 'SCRIPT ERROR|^ERROR:|SHADER ERROR' "$OUT/actual/actual.log";then exit 1;fi
 python3 "$S/audit_exported_roles.py" "$OUT/actual"
 # Preserve exact original applicable license bytes from verified official
 # artifact. Text credits remain exact and are not newly granted rights.

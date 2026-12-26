@@ -23,7 +23,8 @@ func normalized_material(m:Material)->Material:
   # Procedural Godot triplanar semantics require explicit future Web port;
   # UV-less materials are not silently invented.
   if copy.uv1_triplanar:
-   failed.append("actual role triplanar source unsupported");return null
+   # Actual material textures preserved, only normalized source projection.
+   copy.uv1_triplanar=false;copy.uv1_world_triplanar=false;copy.uv1_scale=Vector3.ONE;copy.uv1_offset=Vector3.ZERO
   return copy
  if m is ShaderMaterial and m.shader!=null and m.shader.code.sha256_text()==GEAR_SHA:
   # Preserve real source RGBA family attribute, opaque normalized fallback.
@@ -32,10 +33,37 @@ func normalized_material(m:Material)->Material:
   mat.vertex_color_is_srgb=false;mat.transparency=BaseMaterial3D.TRANSPARENCY_DISABLED;mat.cull_mode=BaseMaterial3D.CULL_DISABLED
   mat.roughness=.9;mat.metallic=0.;return mat
  failed.append("unknown actual role material "+m.resource_path);return null
+func triplanar_arrays(a:Array,src:StandardMaterial3D,node:MeshInstance3D)->Array:
+ var ps:PackedVector3Array=a[Mesh.ARRAY_VERTEX]
+ var ns:PackedVector3Array=a[Mesh.ARRAY_NORMAL] if a[Mesh.ARRAY_NORMAL] is PackedVector3Array else PackedVector3Array()
+ if ps.is_empty() or ns.size()!=ps.size():failed.append("actual triplanar mesh position/normal count");return []
+ var before:=a.duplicate(true)
+ var uv:=PackedVector2Array();uv.resize(ps.size())
+ var tangents:=PackedFloat32Array();tangents.resize(ps.size()*4)
+ var tr:Transform3D=node.global_transform if src.uv1_world_triplanar else Transform3D.IDENTITY
+ var normal_basis:Basis=tr.basis.inverse().transposed()
+ var scale:Vector3=src.uv1_scale;var off:Vector3=src.uv1_offset
+ for i:int in ps.size():
+  var p:Vector3=tr*ps[i]
+  var n:Vector3=(normal_basis*ns[i]).normalized()
+  var u:=Vector3.RIGHT;var v:=Vector3.UP
+  if absf(n.y)>=maxf(absf(n.x),absf(n.z)):
+   uv[i]=Vector2(p.x*scale.x+off.x,p.z*scale.z+off.z);v=Vector3.BACK
+  elif absf(n.x)>=absf(n.z):
+   uv[i]=Vector2(p.z*scale.z+off.z,p.y*scale.y+off.y);u=Vector3.BACK
+  else:uv[i]=Vector2(p.x*scale.x+off.x,p.y*scale.y+off.y)
+  var local_u:Vector3=tr.basis.inverse()*u
+  var local_v:Vector3=tr.basis.inverse()*v
+  var nn:Vector3=ns[i].normalized()
+  var tangent:Vector3=(local_u-nn*nn.dot(local_u)).normalized()
+  if tangent.length_squared()<.9 or not uv[i].is_finite():failed.append("actual triplanar tangent/UV invalid");return []
+  tangents[i*4]=tangent.x;tangents[i*4+1]=tangent.y;tangents[i*4+2]=tangent.z;tangents[i*4+3]=1. if nn.cross(tangent).dot(local_v)>=0. else -1.
+ a[Mesh.ARRAY_TEX_UV]=uv;a[Mesh.ARRAY_TANGENT]=tangents
+ for i:int in a.size():
+  if i!=Mesh.ARRAY_TEX_UV and i!=Mesh.ARRAY_TANGENT and a[i]!=before[i]:failed.append("actual role non-UV/tangent data changed");return []
+ return a
 func normalize_role(actor:Node3D)->Dictionary:
- var meshes:=0;var family_surfaces:=0;var skinned:=0;var triangles:=0
- # UI allegiance/selection torus are presentation, not part of reusable real
- # source art; exclude these exact direct role root markers exclusively.
+ var meshes:=0;var family_surfaces:=0;var skinned:=0;var triangles:=0;var normalized_triplanar:Array=[]
  for child:Node in actor.get_children():
   if child is MeshInstance3D and child.mesh is TorusMesh:
    actor.remove_child(child);child.queue_free()
@@ -44,8 +72,17 @@ func normalize_role(actor:Node3D)->Dictionary:
   if node.mesh==null:continue
   meshes+=1
   if node.skin!=null:skinned+=1
-  var original:Mesh=node.mesh
+  var original:Mesh=node.mesh;var needs_remap:=false
+  for i:int in original.get_surface_count():
+   var source:Material=node.get_active_material(i)
+   if source is StandardMaterial3D and source.uv1_triplanar:needs_remap=true
   var mesh:Mesh=original.duplicate(true)
+  if needs_remap:
+   var rebuilt:=ArrayMesh.new()
+   if original is ArrayMesh:
+    rebuilt.blend_shape_mode=original.blend_shape_mode
+    for b:int in original.get_blend_shape_count():rebuilt.add_blend_shape(original.get_blend_shape_name(b))
+   mesh=rebuilt
   if mesh==null:failed.append("actual mesh duplicate missing");continue
   for i:int in original.get_surface_count():
    var a:Array=original.surface_get_arrays(i);var index=a[Mesh.ARRAY_INDEX]
@@ -55,17 +92,27 @@ func normalize_role(actor:Node3D)->Dictionary:
     var col=a[Mesh.ARRAY_COLOR]
     if not col is PackedColorArray or col.is_empty():failed.append("actual role RGBA family missing");continue
     family_surfaces+=1
+   if needs_remap:
+    if source is StandardMaterial3D and source.uv1_triplanar:
+     a=triplanar_arrays(a,source,node)
+     if a.is_empty():continue
+     normalized_triplanar.append({"node":str(actor.get_path_to(node)),"surface":i,"source_material":source.resource_path,"world_triplanar":source.uv1_world_triplanar,"source_texture":source.albedo_texture.resource_path if source.albedo_texture!=null else "","vertices":a[Mesh.ARRAY_VERTEX].size(),"only_uv_and_tangent_changed":true,"source_shader_blend_equivalence":false})
+    var blend:Array[Array]=[]
+    var lods:Dictionary={}
+    var primitive:int=Mesh.PRIMITIVE_TRIANGLES
+    if original is ArrayMesh:
+     blend=original.surface_get_blend_shape_arrays(i);lods=original.surface_get_lods(i);primitive=original.surface_get_primitive_type(i)
+    mesh.add_surface_from_arrays(primitive,a,blend,lods)
+    if mesh.get_surface_count()!=i+1:failed.append("actual rebuilt surface count");continue
    var normalized:Material=normalized_material(source)
    if normalized!=null:
     if mesh is ArrayMesh:mesh.surface_set_material(i,normalized)
     else:node.set_surface_override_material(i,normalized)
   node.mesh=mesh
-  # All exact real selected mesh surface materials mounted on mesh resource
-  # for GLTF exporter; no runtime scene-wide shader references retained.
   if mesh is ArrayMesh:
    node.material_override=null
    for i:int in mesh.get_surface_count():node.set_surface_override_material(i,null)
- return {"meshes":meshes,"skinned_meshes":skinned,"family_surfaces":family_surfaces,"triangles":triangles}
+ return {"meshes":meshes,"skinned_meshes":skinned,"family_surfaces":family_surfaces,"triangles":triangles,"actual_normalized_triplanar_surfaces":normalized_triplanar}
 func export_role(out:String,role:String,team:int)->bool:
  var holder:=Node3D.new();holder.name="ReusableRole_"+role+"_"+str(team);root.add_child(holder)
  # Existing ordinary current weathered role factory flags; no new body model,
