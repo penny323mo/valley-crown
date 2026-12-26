@@ -96,12 +96,15 @@ func normalize_role(actor:Node3D)->Dictionary:
     if source is StandardMaterial3D and source.uv1_triplanar:
      a=triplanar_arrays(a,source,node)
      if a.is_empty():continue
-     normalized_triplanar.append({"node":str(actor.get_path_to(node)),"surface":i,"source_material":source.resource_path,"world_triplanar":source.uv1_world_triplanar,"source_texture":source.albedo_texture.resource_path if source.albedo_texture!=null else "","vertices":a[Mesh.ARRAY_VERTEX].size(),"only_uv_and_tangent_changed":true,"source_shader_blend_equivalence":false})
+     normalized_triplanar.append({"node":str(actor.get_path_to(node)),"surface":i,"source_material":source.resource_path,"world_triplanar":source.uv1_world_triplanar,"source_texture":source.albedo_texture.resource_path if source.albedo_texture!=null else "","vertices":a[Mesh.ARRAY_VERTEX].size(),"only_uv_and_tangent_changed":true,"source_shader_blend_equivalence":false,"godot_internal_lod_metadata_not_exported":true})
     var blend:Array[Array]=[]
     var lods:Dictionary={}
     var primitive:int=Mesh.PRIMITIVE_TRIANGLES
     if original is ArrayMesh:
-     blend=original.surface_get_blend_shape_arrays(i);lods=original.surface_get_lods(i);primitive=original.surface_get_primitive_type(i)
+     # Godot 4.6.3 actual ArrayMesh exposes source base arrays and blend
+     # shapes; no surface_get_lods in runtime. GLB transports real base
+     # geometry, not Godot-specific internal LOD metadata.
+     blend=original.surface_get_blend_shape_arrays(i);primitive=original.surface_get_primitive_type(i)
     mesh.add_surface_from_arrays(primitive,a,blend,lods)
     if mesh.get_surface_count()!=i+1:failed.append("actual rebuilt surface count");continue
    var normalized:Material=normalized_material(source)
@@ -131,7 +134,7 @@ func export_role(out:String,role:String,team:int)->bool:
  for clip:String in required:
   if not ck(clips.has(clip) and clips[clip].tracks>0 and clips[clip].length>0,"actual source role clip "+role+"/"+clip):holder.queue_free();return false
  var geometry:=normalize_role(actor)
- if not ck(geometry.skinned_meshes>0 and geometry.triangles>0 and failed.is_empty(),"actual role geometry/rig normalized "+role):holder.queue_free();return false
+ if not ck(int(geometry.get("skinned_meshes",0))>0 and int(geometry.get("triangles",0))>0 and failed.is_empty(),"actual role geometry/rig normalized "+role):holder.queue_free();return false
  # Export every source clip via actual GLTFDocument; actual result parser
  # must independently confirm real skins, tracks, names and RGBA preservation.
  var doc:=GLTFDocument.new();var state:=GLTFState.new()
