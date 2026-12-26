@@ -1,0 +1,89 @@
+{
+  "actual_artifact": 17910609447,
+  "actual_independent_filtered_photo_rgba_sha256": "fc6ba3b0def9076c81bd0ab44f31df28f14ee165e95a1201a8dade97a72cc912",
+  "actual_job": 160608456121,
+  "actual_native_raw_zoom_size": 16.111120223999,
+  "actual_no_synthetic_camera": true,
+  "actual_original_photo_rgba_sha256": "d76b47bdbc1cebdab9f3d4e0a2702e605aca74cb95fe6d3dad813354b76c0604",
+  "actual_originals": {
+    "baseline": "21222b89ac3250a691e56431477c90340578add612c0b0fb06c21df44616a32d",
+    "candidate": "aaa591c7a7b15eaede9c53e00c56dee464fd2cc07dc49339f1c2296003013df7"
+  },
+  "actual_outer_sha256": "823032872db8b1b2b8b7ab5801be68e2b211eb9c523aa3c93ecd1aa045471af3",
+  "actual_pair_verified": true,
+  "actual_receipt_sha256": "afed4ab8c4c492f718ff98922407e5a071d8f9e8b124d9b4c9c19ed90cca4db6",
+  "actual_run": 51946468568,
+  "actual_source_wall_ray_fixture": {
+    "actual_prior_camera": {
+      "basis": [
+        [
+          0.707106709480286,
+          0,
+          0.70710688829422
+        ],
+        [
+          0.500000059604645,
+          0.707106828689575,
+          -0.499999910593033
+        ],
+        [
+          -0.50000011920929,
+          0.70710676908493,
+          0.5
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        60.7411918640137,
+        0,
+        -5.09518384933472
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 16.111120223999,
+      "position": [
+        34.578239440918,
+        37,
+        21.0677661895752
+      ]
+    },
+    "actual_prior_source_mesh_hits": 432,
+    "actual_source_cpu_only": true,
+    "mesh": "body_stone",
+    "roi": [
+      509,
+      197,
+      18,
+      24
+    ],
+    "source_local_anchor": [
+      0.35499714142276523,
+      2.8741331945964474,
+      0.2712665566617005
+    ],
+    "source_sha256": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f"
+  },
+  "baseline_sha256": {
+    "current-nonwood-stock-pilot.mjs": "51e5ff3e290f0c9fac44a1e392506d13b1893ad5651ee65e886fc2ab8871fcd4",
+    "current-terrain-pbr-r193.mjs": "ac418f06a334c9fa3fc917cd53b87e508024b7f0e46c74090368f694bfbe233b",
+    "current-terrain-tufts.mjs": "00fd056868ce1d081e62dfb0ca5b8b6f1f541167cfac19b3418d37af2a0025c7",
+    "current-woods-pilot.mjs": "e53469dfe0068ea297a4b0f42cec9c3baf07630bb5f61a35b6de578bd9d70c13",
+    "dynamic-battle-scene.mjs": "ee3a62ed37cd94d4cf7ec326a3c15fc9ec62c2e078e259e685db224ac3dbd962",
+    "main-keep-detail.mjs": "bb0ec5584637c18fcee15b4f07e9ae66c72aec2ae72711ef2279f8f2dff75408",
+    "mature-fortress-court.mjs": "a82fd7654d45819f9040dcd49ce2544e4e041b840bee17ba95c669e0f76dda7b",
+    "mature-fortress-geometry.mjs": "e0416970d845334baaf6460fe302634f5d78999ac58de278b61509953c2f8355",
+    "tevy-pilot.mjs": "b5041e0c884806710a5346d21fc099e77d79a0ef79d9cab008ecedddca6c4df9"
+  },
+  "candidate_sha256": {
+    "main-keep-detail.mjs": "85625c154f939405187fadb990f95263f824d0461f11a1362467556daa8b3fe9",
+    "mature-fortress-court.mjs": "97ef97bbfcfda2ca21ed360763fae96cf56431a980da05be78bbaf963ff6c3bb"
+  },
+  "public": false,
+  "schema": "vc-balanced-keep-actual-mottled-native-close-gate-v1"
+}
