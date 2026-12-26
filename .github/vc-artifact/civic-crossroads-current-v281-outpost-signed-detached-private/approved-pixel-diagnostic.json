@@ -1,0 +1,26 @@
+{
+  "schema": "vc-r281-signed-same-native-packet-source-pixel-diagnostic/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live": false,
+  "actual_prior_visual_hold": true,
+  "actual_prior_signed_scope": {
+    "run": 51999768123,
+    "job": 160776990766,
+    "artifact": 17931398342,
+    "bytes": 1856260,
+    "sha256": "8432d5736ea2792199de53c02c823872f66d8761e5b589d5defe6d6dde4d3a86",
+    "receipt_sha256": "0fcba9eb140faa947bbde850e02f6535973ca42f23ffe3a83fae2e9c9addabc1",
+    "camera181_png_sha256": "bbe4c75ca24c0f1d834ab5c3ac010120719224e66fcdf59c8aec7f50b0d81020",
+    "camera183_png_sha256": "8d106160b8c9e376404fb6bb2b912baa13c56befac942d847bfe22036a03dd4c",
+    "actual_full_scene_all_pass": false
+  },
+  "prior_quote_marker_sha256": "e6969a1d78a5326f6803dea212fd456e9868be28eb54287f253c123f675f8673",
+  "actual_same_compiled_packet_sha256": "9b3af593fb735ac133e6fc2003573b5ee3a427f1bef163341081aadf566ad169",
+  "source_files": {
+    "pixel-diagnostic/overlay/runtime/dynamic-battle-scene.mjs": "46ece883faa7e80ee6d761a339a17fdaf2397ce73acbcf5ca3fbde43a774a739",
+    "pixel-diagnostic/probe.mjs": "1b5a45cfe136a023ebf74215d312a4b6997722227c688ddedfc6cd11c132a3ee",
+    "pixel-diagnostic/runner.cjs": "4ebfa9bc24c673a9dc5cf0b9e4a10ff6470e3f8aa2b6ee03ebd85c02b5733f0f"
+  }
+}
