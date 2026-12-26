@@ -1,0 +1,390 @@
+{
+  "actual_artifact_bytes": 792353,
+  "actual_artifact_id": 17905213603,
+  "actual_artifact_sha256": "fd40dbd405dcf73b186b0a26e132017c4bfb34c63454912403c3178cb1b65edf",
+  "actual_before_camera": false,
+  "actual_box": false,
+  "actual_clean_errors": false,
+  "actual_cold_three": false,
+  "actual_complete": false,
+  "actual_console_error_chronology": [
+    {
+      "atMs": 1798279261823,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798279261824,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798279261824,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": ""
+    },
+    {
+      "atMs": 1798279261825,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798279261826,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798279261826,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798279261852,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798279261853,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798279261853,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": ""
+    },
+    {
+      "atMs": 1798279261854,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798279261854,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798279261855,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798279261875,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798279261876,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798279261877,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": ""
+    },
+    {
+      "atMs": 1798279261877,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798279261877,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798279261878,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798279261901,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798279261901,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798279261902,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": ""
+    },
+    {
+      "atMs": 1798279261902,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798279261903,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798279261903,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798279261923,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798279261925,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798279261925,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": ""
+    },
+    {
+      "atMs": 1798279261926,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798279261926,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798279261927,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798279261928,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "WARNING: shader failed to compile, unable to bind shader."
+    },
+    {
+      "atMs": 1798279261928,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _version_bind_shader (./drivers/gles3/shader_gles3.h:217)"
+    },
+    {
+      "atMs": 1798279261948,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798279261948,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798279261949,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": ""
+    },
+    {
+      "atMs": 1798279261950,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798279261950,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798279261950,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798279268183,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798279268184,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798279268184,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": ""
+    },
+    {
+      "atMs": 1798279268184,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798279268186,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798279268187,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798279268219,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798279268219,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798279268220,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": ""
+    },
+    {
+      "atMs": 1798279268220,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798279268220,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798279268222,
+      "lastCheck": "genuine original native raw anchor variantTimber4",
+      "stage": "native_raw_variantTimber4",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    }
+  ],
+  "actual_direct_arrival": false,
+  "actual_direct_selection": false,
+  "actual_errors": [
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: WARNING: shader failed to compile, unable to bind shader.",
+    "console error:    at: _version_bind_shader (./drivers/gles3/shader_gles3.h:217)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "AssertionError [ERR_ASSERTION]: actual native early camera cull BEFORE tree entry and actual first native snapshot retains original mask"
+  ],
+  "actual_job_conclusion": "failure",
+  "actual_job_id": 160561120156,
+  "actual_namespace_cold": false,
+  "actual_new_renderer_opening": false,
+  "actual_original_compositor_png_sha256": {
+    "actual-terminal-failure.png": "d3fa0ef99b051c9d3bc6359185ec8bb04fe7a8ab99221cdece6ad7563c0f5a18"
+  },
+  "actual_paid": false,
+  "actual_physical_camera": false,
+  "actual_receipt_sha256": "909541bd4e33a4298bd6235d5d2a5d959e1281de17d7e335c9a487b7d1dcf48d",
+  "actual_run_id": 51931390434,
+  "actual_same_platform_queued_canary": true,
+  "actual_signed_stock_chrome_exact": true,
+  "actual_training": false,
+  "actual_transfer_sha256": "ac0274a4d3e1bcd7bffb8790db2011d338e90cf6c214ad946b313ada82974a23",
+  "mode": "direct",
+  "physical_iphone": false,
+  "public": false,
+  "schema": "vc-r263-independent-actual-window-scope-v1",
+  "viewport": [
+    568,
+    320
+  ]
+}

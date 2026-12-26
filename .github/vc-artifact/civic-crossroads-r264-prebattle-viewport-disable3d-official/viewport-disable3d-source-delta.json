@@ -1,0 +1,14 @@
+{
+  "scope": "R264 private actual viewport disable3d test candidate only; no runtime/browser claim",
+  "base": "recovery-r263b-provisional-native-draw-type-fix-source/official-private-overlay-source/frontier_v15_civic_crossroads_product_landscape_view.gd",
+  "base_sha256": "e8a7b1516921c75532070515ce6510fffaf12288c5b33f28562d0ebcc4c00e15",
+  "candidate": "recovery-r264-prebattle-viewport-disable3d-source/frontier_v15_civic_crossroads_product_landscape_view.gd",
+  "candidate_sha256": "0fd9aefa73f3ee64637bbd1cad663980b1878b10f37160d6a21c4f335018815a",
+  "runtime_changes": [
+    "frontier_v15_civic_crossroads_product_landscape_view.gd"
+  ],
+  "new_host_profile": "r264-viewport-3d-authority-probe-v1",
+  "old_scope_unchanged": true,
+  "actual_browser": false,
+  "public": false
+}
