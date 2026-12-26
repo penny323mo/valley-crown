@@ -1,0 +1,48 @@
+name: R208w2 actual Windows WARP raw committed source checkout retry (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r208w2-windows-raw-source-checkout-retry/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-private-r208w2-windows-warp-dual-webgpu
+  cancel-in-progress: false
+jobs:
+  windows-warp-same-tab-diagnostic:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 18
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker and raw Git blob source readback (no text normalization)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $changes=gh api "repos/$env:GITHUB_REPOSITORY/commits/$env:GITHUB_SHA" --jq '.files[].filename'
+          if ($LASTEXITCODE -ne 0 -or @($changes).Count -ne 1 -or $changes -ne '.github/vc-artifact/civic-crossroads-r208w2-windows-raw-source-checkout-retry/approved.json') { throw 'Exact sole marker required' }
+          python '.github/vc-artifact/civic-crossroads-r208w2-windows-raw-source-checkout-retry/recover_exact_git_source.py' "$env:GITHUB_SHA" "$env:RUNNER_TEMP/r208w2-source-raw" "$env:RUNNER_TEMP/r208w2-source-proof.json"
+          if ($LASTEXITCODE -ne 0) { throw 'Exact raw Git source readback failed' }
+      - name: Actual unchanged Windows stock signed Chrome WARP and visible same-tab Three backend
+        shell: pwsh
+        run: |
+          & "$env:RUNNER_TEMP/r208w2-source-raw/run-hosted.ps1" -Out "$env:RUNNER_TEMP/r208w2-actual"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r208w2-actual-windows-warp-dual-webgpu-three-private-not-game
+          path: |
+            ${{ runner.temp }}/r208w2-source-proof.json
+            ${{ runner.temp }}/r208w2-actual/actual/
+          if-no-files-found: warn
+          retention-days: 14
