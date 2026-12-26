@@ -1,0 +1,80 @@
+name: Private R159b 568 variant, 844 actual return confirm and barracks arm discovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/vc-qa/r159b-fixed-r4-discovery/approved.json']
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: vc-r159b-fixed-r4-discovery
+  cancel-in-progress: false
+jobs:
+  actual-web:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arm: new, count: 2, width: 844, mode: warm-confirm-discovery}
+          - {arm: new, count: 2, width: 844, mode: command-arm-discovery}
+          - {arm: new, count: 2, width: 568, mode: warm}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Exact private sole activation and source pin
+        run: |
+          set -eu
+          Q=.github/vc-qa/r159b-fixed-r4-discovery
+          test "$(git diff --name-only HEAD^ HEAD)" = "$Q/approved.json"
+          cd "$Q"
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          J=lambda p:json.loads(Path(p).read_bytes())
+          a=J('approved.json');c=J('actual-admission-config.json');p=J('actual-official-pin.json')
+          assert a['approved_scope']=='actual-private-r159b-fixed-r4-discovery-no-publish' and a['publish'] is False and a['release_ready'] is False
+          assert a['reviewed_payload_sha256']==H('SHA256SUMS') and a['pin_sha256']==H('actual-admission-config.json') and a['official_pin_sha256']==H('actual-official-pin.json')
+          assert a['image']=='node:24.24.0-trixie@sha256:66535e914b6d0423303e53d66b90cf7be93b2a7b2698ae898d3c41006074ba72'
+          assert c['newPin']==p and c['matrix']==[['new',2,568,'warm'],['new',2,844,'warm-confirm-discovery'],['new',2,844,'command-arm-discovery']]
+          assert p['sourceCommit']=='50ac3de6cc1485c355633e787e4d1943082251fa' and p['sourceTree']=='090764ff6eaf672d1fe42145887e2b05776671cc'
+          assert p['candidateNoticeExactBoundedSemantics'] and p['actualOfficialLogExit0Count']==269 and not p['publish']
+          PY
+          sha256sum -c SHA256SUMS
+      - name: Materialize exact actual fixed official
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARM: ${{ matrix.arm }}
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r159b-fixed-r4-discovery"
+          mkdir -p "$RUNNER_TEMP/vc-r159b-fixed/qa"
+          cp "$Q"/{actual_versioned_crossroads.cjs,civic-pair-slot-inspect.cjs,crossroads-slot-inspect.cjs,anchors.json,genuine-seed-state.json,genuine-native-v1-2.json,actual-browser-v2-save.transport.json,actual-browser-v3-save.transport.json,run_in_debian.sh,actual-admission-config.json,npm-public-pins.jsonl} "$RUNNER_TEMP/vc-r159b-fixed/qa/"
+          python3 "$Q/materialize_official.py" "$Q/actual-admission-config.json" "$RUNNER_TEMP/vc-r159b-fixed/sites" "$ARM"
+      - name: Actual Web warm New or cold plus warm three lineage
+        env:
+          ARM: ${{ matrix.arm }}
+          COUNT: ${{ matrix.count }}
+          WIDTH: ${{ matrix.width }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r159b-fixed-r4-discovery"
+          IMAGE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["image"])' "$Q/approved.json")
+          docker pull "$IMAGE"
+          docker run --rm --platform linux/amd64 -e ARM -e COUNT -e WIDTH -e MODE -v "$RUNNER_TEMP/vc-r159b-fixed:/work" "$IMAGE" bash -c 'trap "chmod -R a+rX /work/evidence /work/environment 2>/dev/null || true" EXIT; bash /work/qa/run_in_debian.sh'
+      - name: Retain actual unedited screenshots receipts and environment
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r159b-fixed-r4-${{ matrix.width }}-${{ matrix.mode }}
+          path: |
+            ${{ runner.temp }}/vc-r159b-fixed/evidence/
+            ${{ runner.temp }}/vc-r159b-fixed/environment/
+          if-no-files-found: error
+          retention-days: 7
