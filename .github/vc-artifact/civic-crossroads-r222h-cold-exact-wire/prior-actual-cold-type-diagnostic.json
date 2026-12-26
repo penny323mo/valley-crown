@@ -1,0 +1,2600 @@
+{
+  "actual_archive_members": {
+    "artifact-meta.json": {
+      "bytes": 759,
+      "sha256": "0e988c78178b2a4741f59fb64244ed6d72117eb9a0f6b06b65ca43f6ebcd76a5"
+    },
+    "job-meta.json": {
+      "bytes": 3367,
+      "sha256": "709d9a7f90b4af5bf57754c9c5359a7b822fd631c659cc9263e3be1b15ede377"
+    },
+    "results/official-native/continue.exit": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "results/official-native/continue.log": {
+      "bytes": 3235248,
+      "sha256": "3ad8d0f41c7a725e65bc87142bef109996c5b3a71eca59e6a335e1d0c2e52e74"
+    },
+    "results/official-native/continue.receipt.json": {
+      "bytes": 3219078,
+      "sha256": "8821af521569cc647d7f205e9da616a047f195fb1862068890928a63b16ae1ed"
+    },
+    "results/official-native/save.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "results/official-native/save.log": {
+      "bytes": 21042049,
+      "sha256": "a623cb57e9163001b92ed5776491497037a348e91ad8675fdbbde36acf9a538e"
+    },
+    "results/official-native/save.receipt.json": {
+      "bytes": 21037243,
+      "sha256": "da21a42ec1cbcfa3038a2be2d19f96a11526adda7a61e6ee6db2470f5a43b7cd"
+    },
+    "results/official-overlay.sha256": {
+      "bytes": 133,
+      "sha256": "ba10be745f707e50d90a64f486571e2f1dec08bfcad9521fbf0d1e9342ccb865"
+    },
+    "results/packer-official.log": {
+      "bytes": 73,
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "run-meta.json": {
+      "bytes": 12807,
+      "sha256": "2cadbbc561831beee8f6501a7a636dec44bb4b90676d1cab106466e53b2c3f95"
+    }
+  },
+  "actual_artifact_id": 17901813199,
+  "actual_cold_checks": 25,
+  "actual_cold_receipt_sha256": "8821af521569cc647d7f205e9da616a047f195fb1862068890928a63b16ae1ed",
+  "actual_gd_scalar_diff_groups": [
+    {
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "count": 142,
+      "kind": "scalar",
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "count": 23,
+      "kind": "scalar",
+      "prior_type": "float",
+      "variant_equal": false
+    }
+  ],
+  "actual_gd_scalar_differences": [
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/0/cargo_amount",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/0/cargo_material",
+      "prior": -1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 42,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/0/cell/0",
+      "prior": 42.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -8,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/0/cell/1",
+      "prior": -8.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/0/id",
+      "prior": 1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/0/seat",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/0/team",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/1/cargo_amount",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/1/cargo_material",
+      "prior": -1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 51,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/1/cell/0",
+      "prior": 51.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -9,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/1/cell/1",
+      "prior": -9.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 2,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/1/id",
+      "prior": 2.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/1/seat",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/1/team",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 8,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/2/cargo_amount",
+      "prior": 8.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/2/cargo_material",
+      "prior": 1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 50,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/2/cell/0",
+      "prior": 50.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -4,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/2/cell/1",
+      "prior": -4.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 3,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/2/id",
+      "prior": 3.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/2/seat",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/2/team",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/3/cargo_amount",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/3/cargo_material",
+      "prior": -1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 73,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/3/cell/0",
+      "prior": 73.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 7,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/3/cell/1",
+      "prior": 7.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 4,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/3/id",
+      "prior": 4.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/3/seat",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/3/team",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/4/cargo_amount",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/4/cargo_material",
+      "prior": -1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 49,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/4/cell/0",
+      "prior": 49.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 8,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/4/cell/1",
+      "prior": 8.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 5,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/4/id",
+      "prior": 5.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/4/seat",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/4/team",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/5/cargo_amount",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/5/cargo_material",
+      "prior": -1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 68,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/5/cell/0",
+      "prior": 68.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 9,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/5/cell/1",
+      "prior": 9.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 6,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/5/id",
+      "prior": 6.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/5/seat",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/5/team",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/6/cargo_amount",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/6/cargo_material",
+      "prior": -1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 68,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/6/cell/0",
+      "prior": 68.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -5,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/6/cell/1",
+      "prior": -5.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 7,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/6/id",
+      "prior": 7.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/6/seat",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/6/team",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/7/cargo_amount",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/7/cargo_material",
+      "prior": -1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 54,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/7/cell/0",
+      "prior": 54.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -2,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/7/cell/1",
+      "prior": -2.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 8,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/7/id",
+      "prior": 8.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/7/seat",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/7/team",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/8/cargo_amount",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/8/cargo_material",
+      "prior": -1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 59,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/8/cell/0",
+      "prior": 59.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 4,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/8/cell/1",
+      "prior": 4.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 9,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/8/id",
+      "prior": 9.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/8/seat",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/actors/8/team",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/age",
+      "prior": 1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 115,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/bank/0",
+      "prior": 115.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 110,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/bank/1",
+      "prior": 110.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 24,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/bank/2",
+      "prior": 24.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 50.0444488525391,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/focus/0",
+      "prior": 50.0444488525391,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": -0.744441866874695,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/focus/2",
+      "prior": -0.744441866874695,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 64,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/keeps/0/cell/0",
+      "prior": 64.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/keeps/0/cell/1",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/keeps/0/id",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/keeps/0/team",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 54.4000015258789,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/keeps/0/world/0",
+      "prior": 54.4000015258789,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": -1.57079637050629,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/keeps/0/yaw",
+      "prior": -1.57079637050629,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 3,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/lineage",
+      "prior": 3.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 26.3999996185303,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/ortho",
+      "prior": 26.3999996185303,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/seat",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 48,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/0/cell/0",
+      "prior": 48.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -12,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/0/cell/1",
+      "prior": -12.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/0/id",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/0/kind",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 330,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/0/left",
+      "prior": 330.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/0/owner",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 40.8000030517578,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/0/world/0",
+      "prior": 40.8000030517578,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": -10.2000007629395,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/0/world/2",
+      "prior": -10.2000007629395,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 46,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/1/cell/0",
+      "prior": 46.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/1/cell/1",
+      "prior": -1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/1/id",
+      "prior": 1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/1/kind",
+      "prior": 1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 132,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/1/left",
+      "prior": 132.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/1/owner",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 39.1000022888184,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/1/world/0",
+      "prior": 39.1000022888184,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": -0.850000023841858,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/1/world/2",
+      "prior": -0.850000023841858,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 46,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/2/cell/0",
+      "prior": 46.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 11,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/2/cell/1",
+      "prior": 11.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 2,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/2/id",
+      "prior": 2.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 2,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/2/kind",
+      "prior": 2.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 120,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/2/left",
+      "prior": 120.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/2/owner",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 39.1000022888184,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/2/world/0",
+      "prior": 39.1000022888184,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 9.35000038146973,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/2/world/2",
+      "prior": 9.35000038146973,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 71,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/3/cell/0",
+      "prior": 71.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -8,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/3/cell/1",
+      "prior": -8.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 3,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/3/id",
+      "prior": 3.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 2,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/3/kind",
+      "prior": 2.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 120,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/3/left",
+      "prior": 120.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/3/owner",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 60.3500022888184,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/3/world/0",
+      "prior": 60.3500022888184,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": -6.80000019073486,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/3/world/2",
+      "prior": -6.80000019073486,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 76,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/4/cell/0",
+      "prior": 76.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 10,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/4/cell/1",
+      "prior": 10.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 4,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/4/id",
+      "prior": 4.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/4/kind",
+      "prior": 1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 140,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/4/left",
+      "prior": 140.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/4/owner",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 71,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/5/cell/0",
+      "prior": 71.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 12,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/5/cell/1",
+      "prior": 12.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 5,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/5/id",
+      "prior": 5.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/5/kind",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 330,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/5/left",
+      "prior": 330.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/5/owner",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 60.3500022888184,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/5/world/0",
+      "prior": 60.3500022888184,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 10.2000007629395,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/5/world/2",
+      "prior": 10.2000007629395,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 82,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/6/cell/0",
+      "prior": 82.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -17,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/6/cell/1",
+      "prior": -17.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 6,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/6/id",
+      "prior": 6.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/6/kind",
+      "prior": 1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 140,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/6/left",
+      "prior": 140.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/6/owner",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 69.7000045776367,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/6/world/0",
+      "prior": 69.7000045776367,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": -14.4500007629395,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/6/world/2",
+      "prior": -14.4500007629395,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 82,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/7/cell/0",
+      "prior": 82.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -6,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/7/cell/1",
+      "prior": -6.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 7,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/7/id",
+      "prior": 7.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/7/kind",
+      "prior": 1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 140,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/7/left",
+      "prior": 140.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/7/owner",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 69.7000045776367,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/7/world/0",
+      "prior": 69.7000045776367,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": -5.10000038146973,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/7/world/2",
+      "prior": -5.10000038146973,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 82,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/8/cell/0",
+      "prior": 82.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 6,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/8/cell/1",
+      "prior": 6.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 8,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/8/id",
+      "prior": 8.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/8/kind",
+      "prior": 1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 140,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/8/left",
+      "prior": 140.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/8/owner",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 69.7000045776367,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/8/world/0",
+      "prior": 69.7000045776367,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 5.10000038146973,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/8/world/2",
+      "prior": 5.10000038146973,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 82,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/9/cell/0",
+      "prior": 82.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 17,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/9/cell/1",
+      "prior": 17.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 9,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/9/id",
+      "prior": 9.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/9/kind",
+      "prior": 1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 140,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/9/left",
+      "prior": 140.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/stocks/9/owner",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 69.7000045776367,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/9/world/0",
+      "prior": 69.7000045776367,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 14.4500007629395,
+      "actual_type": "float",
+      "canonical_json_equal": true,
+      "kind": "scalar",
+      "path": "/stocks/9/world/2",
+      "prior": 14.4500007629395,
+      "prior_type": "float",
+      "variant_equal": false
+    },
+    {
+      "actual": 98,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/terrain/radius",
+      "prior": 98.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/terrain/terrain_codes/grass",
+      "prior": 1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 3,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/terrain/terrain_codes/highland",
+      "prior": 3.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 255,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/terrain/terrain_codes/off_map",
+      "prior": 255.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 0,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/terrain/terrain_codes/unknown",
+      "prior": 0.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 2,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/terrain/terrain_codes/water",
+      "prior": 2.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 197,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/terrain/width",
+      "prior": 197.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": 41,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/tick",
+      "prior": 41.0,
+      "prior_type": "float",
+      "variant_equal": true
+    },
+    {
+      "actual": -1,
+      "actual_type": "int",
+      "canonical_json_equal": false,
+      "kind": "scalar",
+      "path": "/winner",
+      "prior": -1.0,
+      "prior_type": "float",
+      "variant_equal": true
+    }
+  ],
+  "actual_old_cold_gate_failures": [
+    "cold actual typed saved tick/model/bank/fog/current/projection facts preserved",
+    "diagnostic post-resume before camera exact canonical saved facts (old direct gate not waived)"
+  ],
+  "actual_post_resume_pre_camera_canonical_equal": false,
+  "actual_pre_resume_canonical_json_equal": false,
+  "actual_pre_resume_direct_variant_equal": false,
+  "actual_pre_resume_live_hash": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+  "actual_pre_resume_prior_hash": "5dbc5cbc2515cc7b6738d5ba7a7f0c85393405c5ac44be28b2af58d77e4fd605",
+  "actual_pre_resume_to_post_resume_canonical_equal": true,
+  "actual_python_json_exact_type_diffs": [
+    [
+      "/actors/0/cargo_amount",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/0/cargo_material",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/0/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/0/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/0/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/0/seat",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/0/team",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/1/cargo_amount",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/1/cargo_material",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/1/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/1/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/1/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/1/seat",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/1/team",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/2/cargo_amount",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/2/cargo_material",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/2/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/2/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/2/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/2/seat",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/2/team",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/3/cargo_amount",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/3/cargo_material",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/3/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/3/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/3/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/3/seat",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/3/team",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/4/cargo_amount",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/4/cargo_material",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/4/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/4/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/4/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/4/seat",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/4/team",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/5/cargo_amount",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/5/cargo_material",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/5/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/5/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/5/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/5/seat",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/5/team",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/6/cargo_amount",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/6/cargo_material",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/6/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/6/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/6/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/6/seat",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/6/team",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/7/cargo_amount",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/7/cargo_material",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/7/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/7/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/7/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/7/seat",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/7/team",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/8/cargo_amount",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/8/cargo_material",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/8/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/8/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/8/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/8/seat",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/actors/8/team",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/age",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/bank/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/bank/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/bank/2",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/keeps/0/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/keeps/0/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/keeps/0/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/keeps/0/team",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/lineage",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/seat",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/0/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/0/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/0/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/0/kind",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/0/left",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/0/owner",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/1/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/1/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/1/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/1/kind",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/1/left",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/1/owner",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/2/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/2/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/2/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/2/kind",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/2/left",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/2/owner",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/3/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/3/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/3/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/3/kind",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/3/left",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/3/owner",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/4/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/4/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/4/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/4/kind",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/4/left",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/4/owner",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/5/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/5/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/5/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/5/kind",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/5/left",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/5/owner",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/6/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/6/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/6/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/6/kind",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/6/left",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/6/owner",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/7/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/7/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/7/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/7/kind",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/7/left",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/7/owner",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/8/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/8/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/8/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/8/kind",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/8/left",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/8/owner",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/9/cell/0",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/9/cell/1",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/9/id",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/9/kind",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/9/left",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/stocks/9/owner",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/terrain/radius",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/terrain/terrain_codes/grass",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/terrain/terrain_codes/highland",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/terrain/terrain_codes/off_map",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/terrain/terrain_codes/unknown",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/terrain/terrain_codes/water",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/terrain/width",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/tick",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ],
+    [
+      "/winner",
+      "<class 'int'>",
+      "<class 'float'>",
+      true
+    ]
+  ],
+  "actual_python_json_values_equal": true,
+  "actual_python_post_resume_equal": true,
+  "actual_snapshot_hashes": {
+    "live": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+    "post_resume": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+    "prior": "5dbc5cbc2515cc7b6738d5ba7a7f0c85393405c5ac44be28b2af58d77e4fd605"
+  },
+  "actual_warm_checks": 85,
+  "actual_warm_receipt_sha256": "da21a42ec1cbcfa3038a2be2d19f96a11526adda7a61e6ee6db2470f5a43b7cd",
+  "head": "109a45c52c2f4fea7eaec083bbc0908814746c54",
+  "original_remote_archive_preserved": true,
+  "outer_bytes": 885353,
+  "outer_sha256": "be0038a40ec96b9014492e54240bf01366ebfeac2e29ca644dc43a0764e5f423",
+  "public": false,
+  "scope": "actual one 2P official warm/cold stable paused live vs parsed prior diagnostic, old exact gate retained; no runtime or browser claim"
+}
