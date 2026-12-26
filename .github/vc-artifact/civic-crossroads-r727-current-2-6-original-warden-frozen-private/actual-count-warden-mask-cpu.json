@@ -1,0 +1,58 @@
+{
+  "schema": "vc-count2-and-count6-original-warden-native-mask-cpu/1",
+  "actualPriorFrozenCount2Packet": {
+    "sha256": "26d8daf51a00b68d07d2a304739fba83de195231ba65cb3c5958d2a80de025f3",
+    "bytes": 818838,
+    "ownKeep": "keep:0",
+    "currentCells": 81,
+    "allTriangleSAT": 8292,
+    "fails": 0,
+    "exactV2Compound": true
+  },
+  "actualPriorFrozenCount6Packet": {
+    "sha256": "0faed0c10520fa89c3c779c4741057c61410cdac5e1b9328dd3e42ebca67c891",
+    "bytes": 1638132,
+    "ownKeep": "keep:0",
+    "currentCells": 60,
+    "actualUnscaledCentralV2FailsPerRotatedKeep": [
+      328,
+      328,
+      328
+    ],
+    "actualNativeFitAllRotatedKeeps": [
+      "keep:0",
+      "keep:1",
+      "keep:2"
+    ],
+    "actualTriangleSATPerKeep": [
+      5036,
+      5036,
+      5036
+    ],
+    "actualFailsPerKeep": [
+      0,
+      0,
+      0
+    ],
+    "actualCentralScale": [
+      0.7,
+      0.88,
+      0.7
+    ],
+    "actualCentralZ": 0.02,
+    "actualCentralTriangles": 3626,
+    "actualOuterTriangles": 1408,
+    "actualPavingTriangles": 2,
+    "actualOuterWallSegments": 8,
+    "actualBastions": 7,
+    "actualMerlons": 26,
+    "actualOpenGateClearWidth": 1.42,
+    "actualMissingFrontNativeCellUnchanged": true,
+    "actualMinCenterToWallAxis": 0.19113962451073588,
+    "actualWallHalfThickness": 0.14,
+    "actualMinCenterToBastionCenter": 0.6186857037300927
+  },
+  "actualSimulationCollisionFogCameraUnchanged": true,
+  "actualNativeRendered": false,
+  "public": false
+}
