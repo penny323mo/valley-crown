@@ -1,0 +1,40 @@
+{
+  "actual_activation": "47fb21cfd41e3f05c9f715fadadaa45100ed4d66",
+  "actual_artifact": 17907581954,
+  "actual_independent_audit_sha256": "c7808d59e4235e067d5f381d180260cfb2e5311f981908a115ba802617f93e7b",
+  "actual_job": 160574913290,
+  "actual_outer_sha256": "71c21833cfb52a1b4fc8cfcdff67cddbca53be9e59701fed4d137f8e1a600a62",
+  "actual_prior_count_no_touch": true,
+  "actual_prior_first_three_only": true,
+  "actual_prior_no_sentinel_result": true,
+  "actual_prior_stale_count_attempts": [
+    {
+      "age_ms": 19435,
+      "capture_ms": 15917,
+      "decode_geo_ms": 3518,
+      "sha256": "4d2168919f466ba4d27ef2b55665366c0f1f5c127937ff3aba1690f59c52dac7"
+    },
+    {
+      "age_ms": 10938,
+      "capture_ms": 7423,
+      "decode_geo_ms": 3515,
+      "sha256": "4d2168919f466ba4d27ef2b55665366c0f1f5c127937ff3aba1690f59c52dac7"
+    },
+    {
+      "age_ms": 12176,
+      "capture_ms": 7834,
+      "decode_geo_ms": 4342,
+      "sha256": "4d2168919f466ba4d27ef2b55665366c0f1f5c127937ff3aba1690f59c52dac7"
+    }
+  ],
+  "actual_prior_status": "HOLD_ACTUAL_BROWSER",
+  "actual_run": 51935795161,
+  "exact_prior_844_geometry_and_3x3_conversion_source_match": true,
+  "prior_qualified_geometry_source_git_blob": "0cbf74a83b59e1d8fbadc28e3fba590a346cb611",
+  "prior_qualified_geometry_source_sha256": "37df49d94b1b4c80f304cbcc67496c38ea17738bf9c71ffedee64bd2f686869d",
+  "public": false,
+  "schema": "vc-r252m-prior-anchor-timing-hold/1",
+  "source_only_geometry_retry": true,
+  "source_validation_sha256": "eae863a4adb4d3c7efa847bb05264a7e26fb9bb69a74d8e9364eb35245b7a6bf",
+  "strict_completion_age_ms": 10000
+}
