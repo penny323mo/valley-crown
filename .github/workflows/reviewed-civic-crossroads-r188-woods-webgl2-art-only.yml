@@ -1,0 +1,72 @@
+name: R188 current finite mature woodland private actual Three WebGL2 opening art only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r188-woods-webgl2-art-only/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-private-webgpu
+  cancel-in-progress: false
+jobs:
+  first-current-woods:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport: [568x320, 844x390]
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact root-approved single marker and current forest source verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r188-woods-webgl2-art-only/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r188-woods-webgl2-art-only
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          j=lambda p:json.loads(Path(p).read_bytes());h=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          p=j('approved.json')
+          assert p['schema']=='vc-r188-private-current-woods-webgl2-art-only-activation/1' and p['private'] and not p['publish'] and not p['public']
+          assert p['checksum_manifest_sha256']==h('SHA256SUMS') and p['actual_official_pin_sha256']==h('actual-official-pin.json') and p['runtime_overlay_manifest_sha256']==h('runtime-overlay-files.json')
+          # No source-only approval or placeholder prior visual result.
+          q=j('prior-actual-r187-visible-review.json')
+          assert p['prior_actual_r187_visible_review_sha256']==h('prior-actual-r187-visible-review.json')
+          assert q['actual_visible_game_reviewed'] is True and q['unmodified_original_png_sha256'] and q['actual_backend']=='webgl2' and q['private'] and not q['public']
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9129f1e4b8564974316a47bd54687aaa7bab3a47
+          path: prior-source-pin
+          persist-credentials: false
+      - name: Fresh actual 4P Timber scene, original dynamic authority, finite native stock masks, original canvas art only; no new renderer input qualification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r188-woods-webgl2-art-only/run-overlay.sh "$GITHUB_WORKSPACE/prior-source-pin/.github/vc-artifact/civic-crossroads-r187-tevy-current-game" "$RUNNER_TEMP/r188-current-woods-actual" "$RUNNER_TEMP/r188-current-woods-runtime" "${{ matrix.viewport }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r188-actual-current-woods-webgl2-${{ matrix.viewport }}-private-not-public
+          path: |
+            ${{ runner.temp }}/r188-current-woods-actual/artifact-meta.json
+            ${{ runner.temp }}/r188-current-woods-actual/run-meta.json
+            ${{ runner.temp }}/r188-current-woods-actual/job-meta.json
+            ${{ runner.temp }}/r188-current-woods-actual/actual-assets/verified-assets.json
+            ${{ runner.temp }}/r188-current-woods-actual/actual-current-woods-art-only-summary.json
+            ${{ runner.temp }}/r188-current-woods-actual/actual.log
+            ${{ runner.temp }}/r188-current-woods-actual/actual.exit
+            ${{ runner.temp }}/r188-current-woods-actual/actual/receipt.json
+            ${{ runner.temp }}/r188-current-woods-actual/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14
