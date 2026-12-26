@@ -1,0 +1,64 @@
+name: R252l actual string sentinel v4 current native packet diagnostic
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r252l-v4-string-guard-actual-browser-diagnostic/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r252l-v4-string-guard-actual-browser-diagnostic
+  cancel-in-progress: false
+jobs:
+  actual-v4-private:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact separate private v4 activation only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r252l-v4-string-guard-actual-browser-diagnostic/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r252l-v4-string-guard-actual-browser-diagnostic
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          p=json.load(open('approved.json'));q=Path('../civic-crossroads-r252e-v4-private-live-cold');g=Path('../civic-crossroads-r252g-v4-count-reviewed-picker');h=Path('../civic-crossroads-r252h-v4-live-cold-render');a=json.load(open('actual-new-v4-official-pin.json'));c=json.load(open('actual-prior-v4-one-gdc-comparison-proof.json'))
+          assert p['schema']=='vc-r252l-private-v4-string-sentinel-native-diagnostic-activation/1' and p['private'] and not p['public'] and not p['playable'] and p['sha256_manifest']==H('SHA256SUMS') and p['actual_new_official_pin_sha256']==H('actual-new-v4-official-pin.json') and p['actual_previous_comparison_sha256']==H('actual-prior-v4-one-gdc-comparison-proof.json') and H(q/'SHA256SUMS')=='a9c7f4e8fb627c8dd3bc4074bbbe9d5f2a55276666f0a4a3bb5d83f779790dc1' and H(g/'SHA256SUMS')=='0e3e291c393ce17ad5b948a8b69ec92b510396156f67e796ab956d97cae7f40f' and H(h/'SHA256SUMS')=='c7516bc0b8dc99296164a22c03346b36c4c7a1c523db8d07257488403199fc70' and a['pack']['sha256']=='2b8176dbdba5b251f87103d8898d44c69a1cd9d8abafcb05fec2e9c0d36763fe' and a['actual_previous_full_visual_phase_HOLD_preserved'] and c['changed_only']==['frontier_v21_crossroads_webgpu_bridge.gdc'] and c['exact_other_prior_raw_entries']==1776
+          PY
+      - name: Actual four artifact private v4 materialization including exact genuine prior disposable raw slots
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-r252l-v4-string-guard-actual-browser-diagnostic/run-hosted.sh "$RUNNER_TEMP/r252l-private-v4"
+      - name: Exact signed actual stock Chrome and genuine known raw anchors; HOLD when unreviewed
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-r252l-v4-string-guard-actual-browser-diagnostic/run-native-diagnostic.ps1 -Source .github/vc-artifact/civic-crossroads-r252l-v4-string-guard-actual-browser-diagnostic -Out (Join-Path $env:RUNNER_TEMP 'r252l-private-v4') -CountReviewed .github/vc-artifact/civic-crossroads-r252g-v4-count-reviewed-picker/reviewed-v4-anchors-844.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r252l-actual-string-sentinel-v4-current-native-diagnostic
+          path: |
+            ${{ runner.temp }}/r252l-private-v4/*-meta.json
+            ${{ runner.temp }}/r252l-private-v4/actual-materialization.json
+            ${{ runner.temp }}/r252l-private-v4/actual-stock-chrome.json
+            ${{ runner.temp }}/r252l-private-v4/actual-browser.log
+            ${{ runner.temp }}/r252l-private-v4/actual-browser.exit
+            ${{ runner.temp }}/r252l-private-v4/actual/receipt.json
+            ${{ runner.temp }}/r252l-private-v4/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14
