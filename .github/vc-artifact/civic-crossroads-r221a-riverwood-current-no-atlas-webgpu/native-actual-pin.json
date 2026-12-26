@@ -1,0 +1,60 @@
+{
+  "actual_native_checks": 137,
+  "actual_native_rich_atlas_available": false,
+  "artifact_id": 17898100459,
+  "frames": {
+    "scouted-relief": {
+      "camera_current_counts": [
+        0,
+        0,
+        0,
+        87
+      ],
+      "current_counts": [
+        0,
+        6187,
+        10,
+        87
+      ],
+      "current_timber_rows": 12,
+      "label": "scouted-relief",
+      "no_hidden_leak": true,
+      "packet_sha256": "b1c683481455fcb17a3a7589aa5001ca1cd6bbdd98d9484a413902262ad62faa",
+      "png_sha256": "fcfc0ea977d8cb6f706509f7fea9b43edc5752e173042196981e361fadf27e76",
+      "sequence": 3,
+      "session": 1,
+      "terrain_atlas_eligible": false,
+      "terrain_atlas_reason": "scope",
+      "tick": 153
+    },
+    "scouted-water": {
+      "camera_current_counts": [
+        0,
+        0,
+        21,
+        0
+      ],
+      "current_counts": [
+        0,
+        6448,
+        21,
+        0
+      ],
+      "current_timber_rows": 12,
+      "label": "scouted-water",
+      "no_hidden_leak": true,
+      "packet_sha256": "02f638f0c76d050927876406d44ae0f3a0b6f6e20a9dc5c4bd67baf65b93807c",
+      "png_sha256": "2f822c65301fca59cd750df076ae09ed28e4b77dccfe963893a508cf1104cfae",
+      "sequence": 2,
+      "session": 1,
+      "terrain_atlas_eligible": false,
+      "terrain_atlas_reason": "scope",
+      "tick": 78
+    }
+  },
+  "outer_bytes": 1026029,
+  "outer_sha256": "db8f7f13fa06e8465898b8d4a92ab8f497cabf78bf145ae66a67d97ef027da9a",
+  "public": false,
+  "receipt_sha256": "9a3c12390f12be6b1ad03ba46c89fb51ccb93551b9a1aa364a2c1d2150c3210b",
+  "schema": "vc-r221-actual-riverwood-native-pin/1"
+}
