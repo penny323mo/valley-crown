@@ -1,0 +1,16 @@
+from pathlib import Path
+import json,hashlib,sys,re,base64
+P=Path(sys.argv[1]);o=P/'old';H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();J=lambda p:json.loads(p.read_bytes())
+assert (o/'actual.exit').read_text().strip()=='0' and not re.search(r'SCRIPT ERROR|^ERROR:|SHADER ERROR',(o/'actual.log').read_text(),re.M)
+r=J(o/'receipt.json');t=J(o/'actual-native-construction-stage-tree.json');p=J(o/'actual-paid-packet.json');a=J(o/'actual-before-paid-packet.json')
+assert r['schema']=='vc-current-native-construction-stage-diagnostic/1' and not r['public'] and r['native_only'] and r['actual_paid'] and r['actual_readonly_preview'] and not r['failures']
+f=r['result']['foundation_diagnostic'];b=r['result']['paid'];assert t['schema']=='vc-current-native-construction-stage-tree/1' and t['site_id']==b['id'] and t['tick']==b['tick'] and t['builder']==b['worker']==1 and t['foundation_visible'] and t['facility_model_null'] and t['own'] and not t['legacy'] and t['remaining']>0 and f['actual_native_storage_unchanged'] and b['native_raw_accepted'] and b['bank_after']==[b['bank_before'][0],b['bank_before'][1]-70,b['bank_before'][2]] and len(b['footprint'])==21
+row=next(v for v in p['sites'] if v['id']==b['id']);assert row==t['site_wire']==f['actual_site_wire'] and not row['done'] and 'yaw' not in row and 'construction_box' not in row and row['footprint']==b['footprint'] and p['tick']==a['tick']==b['tick']
+visible=[n for n in t['node_rows'] if n.get('render_visible_mesh')];assert visible and len({n['path'] for n in t['node_rows']})==len(t['node_rows']) and all(n['actual_geometry_complete'] and n['face_vertex_count']>0 and n['face_vertex_count']%3==0 and n['triangles']*3==n['face_vertex_count'] and n['visible_in_tree'] and n['surface_count']==len(n['surfaces']) for n in visible)
+for n in visible:
+ assert base64.b64decode(n['local_face_vertices_variant_base64'],validate=True)
+ for surface in n['surfaces']:
+  for q in surface['array_slots']:assert len(base64.b64decode(q['variant_base64'],validate=True))==q['variant_bytes']
+assert not any('local_face_vertices_variant_base64' in n for n in t['node_rows'] if not n.get('render_visible_mesh'))
+out={'schema':'vc-actual-native-stage-tree-diagnostic-audit/1','actual_paid_once':True,'actual_old_missing_yaw':True,'actual_native_profile':t['profile'],'actual_native_settlement_profile':t['settlement_profile'],'actual_stage_enabled':t['enable_construction_stage_art'],'actual_stage_exists':t['construction_exists'],'actual_foundation_class':t['foundation_mesh_class'],'actual_visible_meshes':[{'path':n['path'],'class':n['mesh_class'],'triangles':n['triangles'],'surfaces':n['surface_count'],'native_global_aabb':n['global_aabb'],'materials':[s['material'] for s in n['surfaces']]} for n in visible],'actual_native_model_guard':f['actual_paid_model_guard'],'actual_files_sha256':{n:H(o/n) for n in ['receipt.json','actual-native-construction-stage-tree.json','actual-paid-packet.json','actual-before-paid-packet.json','actual.log','actual.exit']},'actual_native_only':True,'actual_live_webgpu':False,'actual_material_render_equivalence':False,'public':False}
+(P/'actual-stage-tree-audit.json').write_text(json.dumps(out,sort_keys=True,indent=2)+'\n');print(json.dumps(out))

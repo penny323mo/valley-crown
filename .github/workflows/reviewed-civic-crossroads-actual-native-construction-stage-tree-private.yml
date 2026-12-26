@@ -1,0 +1,54 @@
+name: Private actual native paid construction stage geometry diagnostic
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-actual-native-construction-stage-tree-private/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-actual-native-construction-stage-tree-private
+  cancel-in-progress: false
+jobs:
+  actual-native-stage-diagnostic:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Actual sole diagnostic marker and original native frozen donor source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-actual-native-construction-stage-tree-private
+          P=.github/vc-artifact/civic-crossroads-direct-native-frozen-barracks-box-private
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          (cd "$P";sha256sum -c SHA256SUMS)
+          python3 - "$D" "$P" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys
+          d,p=map(Path,sys.argv[1:]);H=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+          a=json.loads((d/'approved.json').read_bytes());q=json.loads((d/'prior-native-box-hold.json').read_bytes())
+          assert a['schema']=='vc-private-native-current-construction-stage-tree-diagnostic/1' and a['private'] and not a['public'] and not a['publish'] and a['original_only'] and a['checksum_manifest_sha256']==H(d/'SHA256SUMS') and a['prior_native_box_hold_sha256']==H(d/'prior-native-box-hold.json')
+          assert a['prior_exact_native_pair_marker_sha256']==H(p/'approved.json')=='923fc423be6194fc96293e8f451f1807ed06ccea0f6cba0f44dd4e64e9abb461'
+          assert H(d/'qa-native-construction-stage-tree.gd')=='ffcc10933abf608065f10ebef365f6f8a16dfb017a216faf21f9b1d3a5a40ce1'
+          assert q['actual_archive_id']==17921158452 and q['actual_archive_sha256']=='a0dd97591dd66752856a526c6fc57d43e612b553fae11b776c8cae7b03f705e5' and q['actual_paid_both'] and q['actual_original_and_candidate_box_gate_failed'] and not q['actual_geometry_qualified'] and not q['public']
+          PY
+      - name: Real native paid stage source inspection and actual geometry arrays only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          command -v xvfb-run
+          bash .github/vc-artifact/civic-crossroads-actual-native-construction-stage-tree-private/run-native.sh "$RUNNER_TEMP/actual-native-stage-tree"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-actual-native-paid-construction-stage-tree-private-not-public
+          path: ${{ runner.temp }}/actual-native-stage-tree/actual/
+          if-no-files-found: warn
+          retention-days: 14

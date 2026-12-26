@@ -1,0 +1,235 @@
+{
+  "actual_archive_id": 17921158452,
+  "actual_archive_sha256": "a0dd97591dd66752856a526c6fc57d43e612b553fae11b776c8cae7b03f705e5",
+  "actual_geometry_qualified": false,
+  "actual_original_and_candidate_box_gate_failed": true,
+  "actual_paid_both": true,
+  "arms": {
+    "candidate": {
+      "actual_paid": {
+        "bank_after": [
+          115,
+          48,
+          32
+        ],
+        "bank_before": [
+          115,
+          118,
+          32
+        ],
+        "cell": [
+          55,
+          1
+        ],
+        "footprint": [
+          [
+            54,
+            -1
+          ],
+          [
+            55,
+            -1
+          ],
+          [
+            56,
+            -1
+          ],
+          [
+            53,
+            0
+          ],
+          [
+            54,
+            0
+          ],
+          [
+            55,
+            0
+          ],
+          [
+            56,
+            0
+          ],
+          [
+            57,
+            0
+          ],
+          [
+            53,
+            1
+          ],
+          [
+            54,
+            1
+          ],
+          [
+            55,
+            1
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            54,
+            2
+          ],
+          [
+            55,
+            2
+          ],
+          [
+            56,
+            2
+          ],
+          [
+            57,
+            2
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            55,
+            3
+          ],
+          [
+            56,
+            3
+          ]
+        ],
+        "id": 3,
+        "native_raw_accepted": true,
+        "tick": 56,
+        "worker": 1
+      },
+      "failed": [
+        "actual native visible BoxMesh foundation"
+      ],
+      "receipt_sha256": "46052ed3a05830271665bd5d36a312a375e44470213fbc65c6d6ef16c735eb75"
+    },
+    "old": {
+      "actual_paid": {
+        "bank_after": [
+          115,
+          48,
+          32
+        ],
+        "bank_before": [
+          115,
+          118,
+          32
+        ],
+        "cell": [
+          55,
+          1
+        ],
+        "footprint": [
+          [
+            54,
+            -1
+          ],
+          [
+            55,
+            -1
+          ],
+          [
+            56,
+            -1
+          ],
+          [
+            53,
+            0
+          ],
+          [
+            54,
+            0
+          ],
+          [
+            55,
+            0
+          ],
+          [
+            56,
+            0
+          ],
+          [
+            57,
+            0
+          ],
+          [
+            53,
+            1
+          ],
+          [
+            54,
+            1
+          ],
+          [
+            55,
+            1
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            54,
+            2
+          ],
+          [
+            55,
+            2
+          ],
+          [
+            56,
+            2
+          ],
+          [
+            57,
+            2
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            55,
+            3
+          ],
+          [
+            56,
+            3
+          ]
+        ],
+        "id": 3,
+        "native_raw_accepted": true,
+        "tick": 56,
+        "worker": 1
+      },
+      "failed": [
+        "actual native visible BoxMesh foundation"
+      ],
+      "receipt_sha256": "8895e48976876b1ddeb0d70a7be24a6541e05b3bf309bb3c9356ea4ec63cc3a2"
+    }
+  },
+  "public": false,
+  "schema": "vc-actual-native-paired-box-assumption-hold/1"
+}
