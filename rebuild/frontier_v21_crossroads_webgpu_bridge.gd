@@ -25,6 +25,20 @@ var disposed:=false
 var qa_native:=false
 var qa_r186_art:=false
 var qa_r188_stock_art:=false
+# Opt-in presentation transport only; legacy /1 (including R186 art) is unchanged.
+var art_cache_key:Array=[]
+var art_cache_payload:Dictionary={}
+var art_cache_digest:=""
+var art_gate_cache_blocked:=false
+var art_cache_hits:=0
+var art_cache_misses:=0
+var qa_r188_art_cache:=false
+var core_fog_map_id:=0
+var core_fog_current:PackedByteArray
+var core_fog_explored:PackedByteArray
+var core_fog_packet:Dictionary={}
+var core_fog_hits:=0
+var core_fog_misses:=0
 
 func _init(v=null,native_qa:bool=false):
 	if is_instance_valid(v):owner=weakref(v)
@@ -47,6 +61,8 @@ func session()->int:
 	var id:int=g.sim.get_instance_id()
 	if id!=last_model_id:
 		last_model_id=id;epoch+=1;last_request_id=0;seq=0
+		_invalidate_art_cache();_invalidate_core_fog_cache()
+		art_gate_cache_blocked=false
 	return epoch
 func _vec2(q:Vector2)->Array:
 	return [q.x,q.y]
@@ -58,6 +74,36 @@ func _visible(g,p:Vector2i)->bool:
 	# Conservative intersection of actual human view and model authorization;
 	# never export enemy entries outside current sight or staff overview.
 	return g.visible_now(p) and g.sim._visible(g.seat,p)
+func _invalidate_core_fog_cache():
+	core_fog_map_id=0;core_fog_current=PackedByteArray();core_fog_explored=PackedByteArray();core_fog_packet={}
+func _terrain_cached(g)->Dictionary:
+	# Exact actual source arrays, not tick-only memoization: current and
+	# explored sight can mutate during native raw actions or camera refresh.
+	var id:int=g.sim.map.get_instance_id()
+	var cur:PackedByteArray=g.sight_now
+	var seen:PackedByteArray=g.sight_then
+	if id!=core_fog_map_id or core_fog_packet.is_empty():
+		_invalidate_core_fog_cache()
+		core_fog_map_id=id
+		core_fog_packet=_terrain(g)
+		core_fog_current=cur.duplicate()
+		core_fog_explored=seen.duplicate()
+		core_fog_misses+=1
+		return core_fog_packet
+	if seen!=core_fog_explored:
+		# Exact native original generator; cannot substitute static hidden map
+		# grid or assume explored never decreases on a restored/new state.
+		core_fog_packet=_terrain(g)
+		core_fog_current=cur.duplicate()
+		core_fog_explored=seen.duplicate()
+		core_fog_misses+=1
+	elif cur!=core_fog_current:
+		core_fog_packet=core_fog_packet.duplicate(false)
+		core_fog_packet["current_b64"]=Marshalls.raw_to_base64(cur)
+		core_fog_current=cur.duplicate()
+		core_fog_misses+=1
+	else:core_fog_hits+=1
+	return core_fog_packet
 func _terrain(g)->Dictionary:
 	var width:int=g.sim.map.width
 	assert(g.sight_now.size()==width*width and g.sight_then.size()==width*width)
@@ -199,11 +245,85 @@ func _projection(g)->Dictionary:
 	var rect:Rect2=g.get_viewport().get_visible_rect()
 	var basis:=c.global_transform.basis
 	return {"logical_rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"position":_vec3(c.global_position),"basis":[_vec3(basis.x),_vec3(basis.y),_vec3(basis.z)],"focus":_vec3(g.focus),"orthographic_size":c.size,"keep_aspect":int(c.keep_aspect),"near":c.near,"far":c.far}
-func snapshot()->Dictionary:
+func _art_delta_enabled()->bool:
+	return (qa_native and qa_r188_art_cache) or (host!=null and str(host.art_delta)=="r188-sha256-v1")
+func _invalidate_art_cache():
+	art_cache_key=[];art_cache_payload={};art_cache_digest=""
+static func _gate_revision_is_initial(revision:Variant)->bool:
+	return revision is int and revision==1
+func _terrain_art_key(g)->Array:
+	# Revisions are the actual source upload counters of the exact current
+	# Timber visual helper. The static civic textures are mount-time only;
+	# dynamic paid/gate sources increment these counters on every upload.
+	var art=g.product_landscape
+	# Initial actual gate revision is the only measured scope. Any later
+	# gate bake (including current sight loss) is NOT admitted for the
+	# transport cache: empty key forces original full current-only art
+	# generator and clears prior digest; the JS host receives no ref.
+	if art_gate_cache_blocked:return []
+	if not is_instance_valid(art) or art.get_script().resource_path!="res://frontier_v19_timber_gate_forecourt.gd" or not art.apron_initialized or not _gate_revision_is_initial(art.apron_uploads):
+		art_gate_cache_blocked=true
+		return []
+	var mat:ShaderMaterial=art.material as ShaderMaterial
+	if mat==null or mat.shader==null or mat.shader.code.sha256_text()!=CurrentTerrain.SOURCE_SHA:return []
+	var crop:=CurrentTerrain._crop(g)
+	if crop.is_empty():return []
+	var origin:Vector2i=crop.origin;var size:Vector2i=crop.size
+	var key:Array=[g.sim.get_instance_id(),art.get_instance_id(),mat.get_instance_id(),mat.shader.get_instance_id(),origin,size,art.uploads,art.authority_uploads,art.apron_uploads]
+	for k:String in ["civic_atlas","civic_legal","mature_road_atlas","projected_wheel_atlas","paid_court_authority","paid_court_atlas","timber_gate_authority","timber_gate_mask"]:
+		var tex:Variant=mat.get_shader_parameter(k)
+		if not tex is Texture2D:return []
+		key.append(tex.get_instance_id())
+	# Do not key only from sight_now: require exact view+model current
+	# intersection for every crop cell and actual reserved artery membership.
+	var mask:=PackedByteArray();mask.resize(size.x*size.y);mask.fill(0)
+	var model_visible:Dictionary=g.sim._repair_visible_cells(g.seat)
+	for z:int in size.y:
+		for x:int in size.x:
+			var p:=origin+Vector2i(x,z)
+			if not g.visible_now(p) or not model_visible.has(p):continue
+			mask[z*size.x+x]=2 if g.sim.map.artery_cells.has(p) else 1
+	key.append(mask)
+	return key
+func _terrain_art_cached(g)->Dictionary:
+	var key:=_terrain_art_key(g)
+	if key.is_empty():
+		_invalidate_art_cache()
+		return CurrentTerrain.snapshot(g)
+	if key==art_cache_key and not art_cache_payload.is_empty():
+		art_cache_hits+=1
+		return art_cache_payload
+	var data:=CurrentTerrain.snapshot(g)
+	art_cache_misses+=1
+	if not bool(data.get("eligible",false)):
+		_invalidate_art_cache()
+		return data
+	art_cache_key=key
+	art_cache_payload=data
+	art_cache_digest=JSON.stringify(data).sha256_text()
+	return data
+func _set_terrain_art(packet:Dictionary,g,force_art:bool):
+	if not _art_delta_enabled():
+		packet["terrain_art_current"]=CurrentTerrain.snapshot(g)
+		return
+	var data:=_terrain_art_cached(g)
+	if bool(data.get("eligible",false)) and not art_cache_digest.is_empty():
+		# The authoritative native producer may emit a compact reference only
+		# after this same live JS host ACKs the exact session+digest accepted
+		# from a real full packet. Failed/missing ACK => resend full; no stale
+		# previously visible content is substituted.
+		packet["terrain_art_digest"]=art_cache_digest
+		if not force_art and host!=null and str(host.art_cache_digest)==art_cache_digest and int(host.art_cache_session)==int(packet.session):
+			packet["terrain_art_ref"]=art_cache_digest
+			return
+	packet["terrain_art_current"]=data
+func snapshot(force_art:bool=false)->Dictionary:
 	var sid:=session()
 	seq+=1
 	var g=v()
-	if sid==0:return {"schema":PROTOCOL,"session":0,"sequence":seq,"active":false}
+	if sid==0:
+		_invalidate_art_cache();_invalidate_core_fog_cache()
+		return {"schema":PROTOCOL,"session":0,"sequence":seq,"active":false}
 	var people:Array=[]
 	var ids:Array=g.sim.people.keys();ids.sort()
 	var selected_safe:Array=[]
@@ -258,15 +378,13 @@ func snapshot()->Dictionary:
 	var facility_safe:int=-1
 	for s:Dictionary in sites:
 		if s.selected:facility_safe=s.id
-	var packet:Dictionary={"schema":PROTOCOL,"session":sid,"sequence":seq,"active":true,"lineage":Versions.version(g.bots),"tick":int(g.sim.ticks),"seat":g.seat,"paused":bool(g.match_paused),"input_allowed":input_allowed(),"winner":int(g.sim.winner),"view":_projection(g),"terrain":_terrain(g),"actors":people,"sites":sites,"stocks":stocks,"keeps":keeps,"flags":flags,"hud":{"bank":g.sim.bank(g.seat),"age":int(g.sim.players[g.seat].age),"selected":selected_safe,"facility":facility_safe,"pending":String(g.pending),"rally":bool(g.rally_mode),"status":String(g.status),"commands":_button_rows(),"lifecycle_state":lifecycle_state(),"lifecycle_label":_lifecycle_label(),"lifecycle_commands":_lifecycle_rows(),"world_input_exclusions":_world_input_exclusions()}}
+	var packet:Dictionary={"schema":PROTOCOL,"session":sid,"sequence":seq,"active":true,"lineage":Versions.version(g.bots),"tick":int(g.sim.ticks),"seat":g.seat,"paused":bool(g.match_paused),"input_allowed":input_allowed(),"winner":int(g.sim.winner),"view":_projection(g),"terrain":(_terrain_cached(g) if _art_delta_enabled() else _terrain(g)),"actors":people,"sites":sites,"stocks":stocks,"keeps":keeps,"flags":flags,"hud":{"bank":g.sim.bank(g.seat),"age":int(g.sim.players[g.seat].age),"selected":selected_safe,"facility":facility_safe,"pending":String(g.pending),"rally":bool(g.rally_mode),"status":String(g.status),"commands":_button_rows(),"lifecycle_state":lifecycle_state(),"lifecycle_label":_lifecycle_label(),"lifecycle_commands":_lifecycle_rows(),"world_input_exclusions":_world_input_exclusions()}}
 	# Explicit private art-research host or native QA opt-in only. Baseline
 	# /1 packet remains byte-identical when absent; no model/input mutation.
-	# Existing R186 profile remains byte-identical. Explicit stock profile
-	# includes the same qualified R186 scope; its sole delta is current wood masks.
 	if (qa_native and (qa_r186_art or qa_r188_stock_art)) or (host!=null and str(host.art_profile) in ["r186-current-tevy","r188-current-stock"]):
 		if Versions.version(g.bots)==Versions.TIMBER and g.sim.players.size()==4 and not g.sim.map.hex:
 			packet["settlement_authority"]=TevySettlement.capture(g)
-			packet["terrain_art_current"]=CurrentTerrain.snapshot(g)
+			_set_terrain_art(packet,g,force_art)
 			if (qa_native and qa_r188_stock_art) or (host!=null and str(host.art_profile)=="r188-current-stock"):
 				packet["stock_art_current"]=CurrentStockArt.capture(g,stocks)
 	return packet
@@ -290,7 +408,7 @@ func _drag(g,a:Vector2,b:Vector2):
 	e.index=0;e.position=b;e.relative=b-a
 	g.get_viewport().push_input(e,true)
 func _reply(ok:bool,reason:String,id:int=0)->Dictionary:
-	return {"schema":PROTOCOL,"session":session(),"request_id":id,"accepted":ok,"reason":reason,"snapshot":snapshot()}
+	return {"schema":PROTOCOL,"session":session(),"request_id":id,"accepted":ok,"reason":reason,"snapshot":snapshot(true)}
 func dispatch(raw:String)->Dictionary:
 	if disposed or busy or applying or raw.length()>MAX_REQUEST:return _reply(false,"busy_or_bad_size")
 	var q=JSON.parse_string(raw)
@@ -381,6 +499,7 @@ func publish():
 func dispose():
 	if disposed:return
 	disposed=true
+	_invalidate_art_cache();_invalidate_core_fog_cache()
 	if host!=null:
 		var g=v()
 		if is_instance_valid(g) and g.is_inside_tree() and g.get_tree().process_frame.is_connected(publish):g.get_tree().process_frame.disconnect(publish)
