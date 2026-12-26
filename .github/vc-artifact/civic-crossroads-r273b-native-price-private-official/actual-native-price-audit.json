@@ -1,0 +1,51 @@
+{
+  "actual_both_exact_authorized_display_cost": true,
+  "actual_both_paid": true,
+  "actual_native_only": true,
+  "public": false,
+  "rows": {
+    "barracks": {
+      "actual_open_priced_sha256": "bbbcdf49403bce6f74c6d5eae2070dda5df497904df33b321b3231b4ffe054cb",
+      "actual_paid_sha256": "4a31633e6ed3d3455ee52707b41f0f049efdca01af1de2be30ba865ea0a5578e",
+      "bank_after": [
+        115,
+        40,
+        24
+      ],
+      "bank_before": [
+        115,
+        110,
+        24
+      ],
+      "checks": 32,
+      "fee": [
+        0,
+        70,
+        0
+      ],
+      "receipt_sha256": "0ff6152ac30c02ea672dc2cb46f4b0500242a50f7ca3b0b5cd9b81e5e7cba5dc"
+    },
+    "stable": {
+      "actual_open_priced_sha256": "ed6b9075cc06dc6dd5c2b107d42be02ff7e9e5135749e924d383467508a3e9ff",
+      "actual_paid_sha256": "6b0ee13fa9b370048c63d2e565030153662b561e051db91ca7c738178e4eaebe",
+      "bank_after": [
+        115,
+        26,
+        24
+      ],
+      "bank_before": [
+        115,
+        110,
+        24
+      ],
+      "checks": 32,
+      "fee": [
+        0,
+        84,
+        0
+      ],
+      "receipt_sha256": "ac670eaf05f87b04dd2e35a7387db26ed046a791244f0a49c4a6bcad93a5801c"
+    }
+  },
+  "schema": "vc-r273-actual-native-build-price-audit/1"
+}

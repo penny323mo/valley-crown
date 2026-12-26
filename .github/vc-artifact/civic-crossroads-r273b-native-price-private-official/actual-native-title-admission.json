@@ -1,0 +1,41 @@
+{
+  "actual_activation": "7e451c4e72aaa4412e2cd8bc0c93777fc2a69e03",
+  "actual_all_492_checks": true,
+  "actual_browser_title": false,
+  "actual_four_native_candidate_sources": {
+    "frontier_realm_launch.gd": "4402027659b48bb20275c0c71a461c3e3e54790c0909152f8703d48aea3efca7",
+    "frontier_v15_civic_crossroads_product_landscape_view.gd": "69b98b49fb1ab507d1de2fff3e4b7ed66201f1b1faa542338dc854cd290662c9",
+    "frontier_v23_crossroads_entry_title_bridge.gd": "cfad70afb663d503e92a03b48121a48cae78f1951798813eb0d1a0e51249a43d",
+    "frontier_v23_crossroads_title_bridge.gd": "94ca2e4a67fe58c9654ab2399c2c31beed7317a79843b1cee69dcc4cada47369"
+  },
+  "actual_independent_audit_sha256": "ebe9e459455a6a48b48aa51bbb58c0587204abb6faf71f796d0a41a38a293a67",
+  "actual_job": 160526156861,
+  "actual_native_artifact": 17901144113,
+  "actual_native_artifact_bytes": 20285,
+  "actual_native_artifact_sha256": "7a27615443b6012214c19cf7b221ae26fa97d6d57d4d72cf78f9e64b4cd742b4",
+  "actual_native_prior_r220_pck_sha256": "6d491d5b2422890645323725954c2ab9085f8ec10892bcd2cdca4267d84a8a79",
+  "actual_native_receipts": {
+    "568/candidate": {
+      "checks": 123,
+      "sha256": "77b82b047a2dc7c551273c158210ed78a71ea6b22019eb3175b264304f63218e"
+    },
+    "568/legacy": {
+      "checks": 123,
+      "sha256": "67a95a371d4d694862aa1430a07dd0f43afc9e4f70a53e1aa7b5f9267f74a3ff"
+    },
+    "844/candidate": {
+      "checks": 123,
+      "sha256": "2737b515b0bcd490874c30719bf6de08498d2fbc5310c364d7294fd6cb8a4b0a"
+    },
+    "844/legacy": {
+      "checks": 123,
+      "sha256": "26b80271940855a9179713b91cc05db84406030a1f1a4ca4b650f264f00f4207"
+    }
+  },
+  "actual_native_title_optout_parity": true,
+  "actual_native_title_overlay_pins_sha256": "3dd64a67c4714d6f51079e5c411029d607aecd472fac9cbc9cf3b7b4732255a5",
+  "actual_run": 51920436667,
+  "actual_scope": "legacy/candidate 568/844 genuine native title + typed slots only",
+  "public": false,
+  "schema": "vc-r242b-actual-native-optout-title-admission-v1"
+}
