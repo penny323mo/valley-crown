@@ -1,0 +1,57 @@
+--- exact-prior-bridge
++++ candidate-bridge
+@@ -36,6 +36,8 @@
+ var qa_r216_nonwood_art:=false
+ # Explicitly opt-in exact actual native contextual-slot bridge. Existing routes unchanged.
+ var qa_r198_grand_slots:=false
++# Explicit current price display transport only. No payment or input change.
++var qa_r273_command_prices:=false
+ # Opt-in presentation transport only; legacy /1 (including R186 art) is unchanged.
+ var art_cache_key:Array=[]
+ var art_cache_payload:Dictionary={}
+@@ -299,6 +301,33 @@
+ 			out[token]={"button":b,"action":action,"method":method,"rect":box}
+ 			break
+ 	return out
++# Actual UI child label & effective payment table must agree. Do not infer
++# cost from action string on browser or expose disabled/invisible/cancel rows.
++func _actual_grand_build_display_cost(g,b:Button,action:String,method:String)->Array:
++	if not ((qa_native and qa_r273_command_prices) or (host!=null and str(host.current_command_price_profile)=="r273-authorized-native-build-cost-v1")):return []
++	if method!="command" or action not in ["barracks","stable"] or g.pending==action or b.disabled or not b.is_visible_in_tree():return []
++	if not g.command_prices.has(action):return []
++	var entry:Dictionary=g.command_prices[action]
++	var row:Control=entry.get("row") as Control
++	if not is_instance_valid(row) or row.get_parent()!=b or row.name!="CommandPrice" or not row.is_visible_in_tree():return []
++	var items:Variant=entry.get("items")
++	if not items is Array or items.is_empty():return []
++	var cost:Array=[0,0,0]
++	var seen:Dictionary={}
++	for item:Variant in items:
++		if not item is Dictionary:return []
++		var index:Variant=item.get("index")
++		var amount:Variant=item.get("cost")
++		var label:Label=item.get("label") as Label
++		var node:Control=item.get("node") as Control
++		if not index is int or index<0 or index>=3 or seen.has(index) or not amount is int or amount<=0:return []
++		if not is_instance_valid(label) or not is_instance_valid(node) or node.get_parent()!=row or label.get_parent()!=node or not label.is_visible_in_tree() or label.text!=str(amount):return []
++		seen[index]=true
++		cost[index]=amount
++	var spec:Dictionary=g.sim._building_spec(action)
++	if not spec.has("cost") or not spec.cost is Array or spec.cost!=cost:return []
++	return cost
++
+ func _button_rows()->Array:
+ 	var rows:Array=[]
+ 	var buttons:=_authorized_buttons()
+@@ -306,7 +335,10 @@
+ 	for token:String in keys:
+ 		var a:Dictionary=buttons[token]
+ 		var b:Button=a.button
+-		rows.append({"token":token,"action":a.action,"label":b.text,"method":a.method,"rect":[a.rect.position.x,a.rect.position.y,a.rect.size.x,a.rect.size.y]})
++		var row:Dictionary={"token":token,"action":a.action,"label":b.text,"method":a.method,"rect":[a.rect.position.x,a.rect.position.y,a.rect.size.x,a.rect.size.y]}
++		var display_cost:Array=_actual_grand_build_display_cost(v(),b,a.action,a.method)
++		if not display_cost.is_empty():row["display_cost"]=display_cost
++		rows.append(row)
+ 	return rows
+ func _projection(g)->Dictionary:
+ 	var c:Camera3D=g.camera
