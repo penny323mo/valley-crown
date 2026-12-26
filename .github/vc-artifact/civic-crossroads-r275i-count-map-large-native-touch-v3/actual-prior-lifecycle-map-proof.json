@@ -1,0 +1,76 @@
+{
+  "prior_large_map_visual": {
+    "actual_identical_native_canvas_sha256": "4dbce48f0f4ee64e1ac00c93d321e1bf6f99ce2169ae5be2774ae3fc6759551c",
+    "actual_live_gameplay": false,
+    "actual_new_map_css_px": 340,
+    "actual_old_map_css_px": 150,
+    "actual_strict_exterior_pixel_hold": 3,
+    "archive_sha256": "0a7451ae864a4a6376603f2f7328d5190d33dea3e8b59c41b5392c7f7c9b5e28",
+    "artifact_id": 17916167409,
+    "receipt_sha256": "7c0862db41755bec9376895673c890605e8eab56b62f0d607ac89b6efdd39358"
+  },
+  "prior_six_map_hold": {
+    "actual_current_webgpu_field": true,
+    "actual_map_blocked_ages_ms": [
+      10715,
+      11544,
+      11032
+    ],
+    "actual_native_map_requests": 0,
+    "actual_resume_age_ms": 9538,
+    "archive_sha256": "791eeefa0cc86520897c2e109b2e777bd997621356189a0735482cb7b57eccdf",
+    "artifact_id": 17916660389,
+    "receipt_sha256": "15bb8c1902b951b7459980d4b68c2945f115734a783b82fda06d3a14e2c785a4"
+  },
+  "prior_v3_lifecycle": {
+    "actual_controls": [
+      [
+        "pause",
+        "touch"
+      ],
+      [
+        "request_save",
+        "touch"
+      ],
+      [
+        "cancel_save",
+        "touch"
+      ],
+      [
+        "request_save",
+        "touch"
+      ],
+      [
+        "confirm_save",
+        "touch"
+      ],
+      [
+        "request_save",
+        "mouse"
+      ],
+      [
+        "cancel_save",
+        "keyboard"
+      ],
+      [
+        "resume",
+        "touch"
+      ]
+    ],
+    "actual_lifecycle_complete": true,
+    "actual_negative_controls": [
+      "drag",
+      "cancel",
+      "multitouch"
+    ],
+    "actual_typed_save_bytes": 30136,
+    "actual_typed_save_sha256": "2d4d776b3d6465ac6c4ebe60ae42bc75299e924b44c2ca6e6c64b4b3ab85c2bc",
+    "actual_worker_strict_hold": true,
+    "archive_sha256": "7f91546bd708c9fdd41300948ff32e9e0ce0147bd5c3ad905a53642c440e5d33",
+    "artifact_id": 17916326859,
+    "product_sha256": "02e200f66c9657adf6f680249c62261a68e611bacd48f3e0a49b04a3bd34d081",
+    "receipt_sha256": "466137d76d8c30c15e8462ad26024ff08a7dc07dcd36d2ed6d675cd056d0e164"
+  },
+  "public": false,
+  "schema": "vc-r275i-exact-prior-actual-scoped-holds/1"
+}

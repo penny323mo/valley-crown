@@ -1,0 +1,149 @@
+name: R275i actual six-player large current map V3 immediate native lifecycle
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r275i-count-map-large-native-touch-v3/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-r275i-count-map-large-native-touch-v3
+  cancel-in-progress: false
+jobs:
+  actual-windows-live:
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {viewport: 844x390, mode: paid, count: 6}
+    timeout-minutes: 30
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: "false"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify actual transfer archive and exact stock signed Chrome
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSFER_ID: "17908731345"
+          TRANSFER_SHA: "df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c"
+          MANIFEST_SHA: "18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb"
+        run: |
+          set -euo pipefail
+          V=.github/vc-artifact/civic-crossroads-r275c-count-safe-selector-path-normalization
+          N=.github/vc-artifact/civic-crossroads-r275b-count-safe-gather-worker-selector
+          D=.github/vc-artifact/civic-crossroads-r275-count-safe-current-webgpu
+          X=.github/vc-artifact/civic-crossroads-r275i-count-map-large-native-touch-v3
+          Y=.github/vc-artifact/civic-crossroads-r275g-actual-six-player-map-only
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$X/approved.json" ]]
+          (cd "$X";sha256sum -c SHA256SUMS)
+          python - "$X" "$Y" <<'PY_COUNT_V3_MARKER'
+          import json,hashlib,sys
+          from pathlib import Path
+          x,y=map(Path,sys.argv[1:]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();m=json.loads((x/'approved.json').read_bytes());p=json.loads((x/'actual-prior-lifecycle-map-proof.json').read_bytes());v=p['prior_v3_lifecycle'];g=p['prior_six_map_hold'];h=p['prior_large_map_visual']
+          assert m['schema']=='vc-r275i-private-count-map-large-v3-lifecycle/1' and m['manifest_sha256']==H(x/'SHA256SUMS') and m['prior_marker_sha256']==H(y/'approved.json') and m['private'] and not m['public'] and not m['playable'] and not p['public']
+          assert v['artifact_id']==17916326859 and v['archive_sha256']=='7f91546bd708c9fdd41300948ff32e9e0ce0147bd5c3ad905a53642c440e5d33' and v['receipt_sha256']=='466137d76d8c30c15e8462ad26024ff08a7dc07dcd36d2ed6d675cd056d0e164' and v['product_sha256']=='02e200f66c9657adf6f680249c62261a68e611bacd48f3e0a49b04a3bd34d081' and v['actual_lifecycle_complete'] and len(v['actual_controls'])==8 and len(v['actual_negative_controls'])==3 and v['actual_typed_save_bytes']==30136 and v['actual_worker_strict_hold']
+          assert g['artifact_id']==17916660389 and g['archive_sha256']=='791eeefa0cc86520897c2e109b2e777bd997621356189a0735482cb7b57eccdf' and g['receipt_sha256']=='15bb8c1902b951b7459980d4b68c2945f115734a783b82fda06d3a14e2c785a4' and g['actual_resume_age_ms']==9538 and g['actual_map_blocked_ages_ms']==[10715,11544,11032] and g['actual_native_map_requests']==0
+          assert h['artifact_id']==17916167409 and h['archive_sha256']=='0a7451ae864a4a6376603f2f7328d5190d33dea3e8b59c41b5392c7f7c9b5e28' and h['receipt_sha256']=='7c0862db41755bec9376895673c890605e8eab56b62f0d607ac89b6efdd39358' and h['actual_old_map_css_px']==150 and h['actual_new_map_css_px']==340 and h['actual_strict_exterior_pixel_hold']==3 and not h['actual_live_gameplay']
+          PY_COUNT_V3_MARKER
+          (cd "$D";sha256sum -c SHA256SUMS)
+          (cd "$N";sha256sum -c SHA256SUMS)
+          python - "$D" "$N" "$V" <<'PY_MARKER'
+          from pathlib import Path
+          import json,hashlib,sys
+          d=Path(sys.argv[1]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();p=json.loads((d/'approved.json').read_bytes());a=json.loads((d/'source-delta.json').read_bytes());assert p['schema']=='vc-r275-private-native-count-webgpu-activation/1' and p['private'] and not p['public'] and not p['playable'] and p['manifest_sha256']==H(d/'SHA256SUMS') and p['source_delta_sha256']==H(d/'source-delta.json') and a['source_only'] and not a['actual_current_gpu_qualified'] and p['actual_count_official_pin_sha256']==H(d/'independent-actual-count-official-pin.json')
+          n=Path(sys.argv[2]);q=json.loads((n/'approved.json').read_bytes());hold=json.loads((n/'actual-prior-2p-resume-hold.json').read_bytes());assert q['schema']=='vc-r275b-private-current-count-gather-selector-retry/1' and q['prior_manifest_sha256']==H(d/'SHA256SUMS') and q['retry_manifest_sha256']==H(n/'SHA256SUMS') and q['prior_actual_2p_hold_sha256']==H(n/'actual-prior-2p-resume-hold.json')=='b131345b2c4b72d22bf1834d282b620f9891132b868009f4f592db54a470cee0' and q['actual_retry_selector_sha256']==H(n/'actual-count-stable-worker-selection.cjs') and hold['actual_current_webgpu_render'] and hold['actual_signed_native_resume_accepted'] and hold['actual_full_contextual_hold'] and hold['actual_no_worker_tap_or_paid_save'] and all(x[1]=='gather'for x in hold['actual_worker_modes']) and not q['public'] and not q['playable']
+          h6=json.loads((n/'actual-prior-6p-resume-hold.json').read_bytes());assert q['prior_actual_6p_hold_sha256']==H(n/'actual-prior-6p-resume-hold.json')=='6f0ef7318dadbef217ea2fbbc4ba15d9a5bea38f5cd621e6b60df4159df9445e' and h6['actual_current_webgpu_render'] and h6['actual_signed_native_resume_accepted'] and h6['actual_full_contextual_hold'] and h6['actual_no_worker_tap_or_paid_save'] and h6['actual_stale_anchor_preserved_no_touch_age_ms']>10000 and all(x[1]=='gather'for x in h6['actual_worker_modes'])
+          v=Path(sys.argv[3]);m=json.loads((v/'approved.json').read_bytes());hh=json.loads((v/'actual-both-prebrowser-hold.json').read_bytes());assert m['schema']=='vc-r275c-private-path-normalization-only-activation/1' and m['prior_retry_marker_sha256']==H(n/'approved.json') and m['actual_both_prebrowser_hold_sha256']==H(v/'actual-both-prebrowser-hold.json') and hh['actual_both_browser_not_started'] and hh['actual_both_exact_original_materialization_sha256']=='37484a005bbe056fb7a0da7bc1eb3aa7d72d316e4888226f54488746327b541c' and hh['actual_prior_helper_source_sha256']==q['actual_retry_selector_sha256'] and not m['public'] and not m['playable']
+          PY_MARKER
+          O="$RUNNER_TEMP/r275i-windows";mkdir -p "$O"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$TRANSFER_ID" >"$O/transfer-meta.json"
+          python - "$O/transfer-meta.json" <<'PY'
+          import os,json,sys
+          p=json.load(open(sys.argv[1]));assert p['id']==int(os.environ['TRANSFER_ID']) and p['digest']=='sha256:'+os.environ['TRANSFER_SHA'] and p['name']=='civic-crossroads-r268c-actual-safe-device-recovery-exact-transfer-private' and p['workflow_run']['id']==51939379343 and p['workflow_run']['head_sha']=='931fd700c56384b311d9bab3784dcde6e34197ad' and not p['expired']
+          PY
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$TRANSFER_ID/zip" -o "$O/transfer.zip"
+          python "$D/verify-transfer.py" "$O/transfer.zip" "$O/transfer" "$TRANSFER_SHA" "$MANIFEST_SHA"
+          rm "$O/transfer.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17913050635" >"$O/count-official-meta.json"
+          python - "$D" "$O/count-official-meta.json" <<'PY_COUNT_META'
+          import sys,json
+          from pathlib import Path
+          d=Path(sys.argv[1]);a=json.loads((d/'outer-actual-artifact-0-meta.json').read_bytes());b=json.load(open(sys.argv[2]));assert all(a[k]==b[k] for k in ('id','name','size_in_bytes','digest','workflow_run')) and not b['expired']
+          PY_COUNT_META
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17896132360" >"$O/flags-meta.json"
+          python - "$O/flags-meta.json" <<'PY_FLAGS'
+          import json,sys
+          a=json.load(open(sys.argv[1]));assert a['id']==17896132360 and a['size_in_bytes']==66502 and a['digest']=='sha256:855689d15ccb4d7994d1574e6288ea84d3940c365e253b46ac5fc44403456263' and not a['expired']
+          PY_FLAGS
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17913050635/zip" -o "$O/count-official.zip"
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 120 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17896132360/zip" -o "$O/flags.zip"
+          python "$D/materialize-count-private.py" "$O/transfer" "$O/count-official.zip" "$O/flags.zip" ".github/vc-artifact/civic-crossroads-r203-count-aware-live/actual-native-title-anchor-catalog.json" "$O/isolated"
+          rm "$O/count-official.zip" "$O/flags.zip"
+          python - "$X" "$O/isolated" <<'PY_COUNT_V3_OVERLAY'
+          import json,hashlib,sys
+          from pathlib import Path
+          x,o=map(Path,sys.argv[1:]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();r=o/'runtime-count';changed={'battle-console-count.mjs':'6330f626149db33d3209b09f21ad16be88327799a822a86a169c679051b475ec','run-actual-count-safe.cjs':'8855d26b183a754c9a941b6a837ce5685b84a74f8a0a702112865ca7a83f22e6'};added=['count-v3-lifecycle-touch-proof.cjs','map-large.css','actual-count-native-map-proof.cjs'];assert all(H(r/k)==v for k,v in changed.items()) and all(not (r/k).exists() for k in added);before={f.relative_to(o).as_posix():H(f)for f in o.rglob('*')if f.is_file()}
+          for k in [*changed,*added]:(r/k).write_bytes((x/k).read_bytes())
+          after={f.relative_to(o).as_posix():H(f)for f in o.rglob('*')if f.is_file()};assert set(after)-set(before)=={'runtime-count/'+k for k in added} and not set(before)-set(after) and {k for k in before if before[k]!=after[k]}=={'runtime-count/'+k for k in changed} and all(H(r/k)==H(x/k)for k in [*changed,*added]);(o/'actual-count-v3-overlay.json').write_bytes((json.dumps({'schema':'vc-r275i-exact-count-lifecycle-map-overlay/1','actual_all_other_materialized_bytes_exact':True,'changed':{k:H(r/k)for k in changed},'added':{k:H(r/k)for k in added},'public':False},sort_keys=True,indent=2)+'\n').encode())
+          PY_COUNT_V3_OVERLAY
+          (cd "$O/transfer";npm ci --ignore-scripts --no-audit --no-fund)
+          python - "$O/transfer" <<'PY'
+          import sys,json
+          from pathlib import Path
+          p=Path(sys.argv[1]);a=json.loads((p/'runtime/npm-integrity-pins.json').read_bytes());q=json.loads((p/'package-lock.json').read_bytes())
+          for k,v in a.items():
+           x=q['packages']['node_modules/'+k];assert x['version']==v['version'] and x['integrity']==v['integrity']
+          PY
+      - name: Actual stock Chrome signature and exact raw native map open return only
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $o=Join-Path $env:RUNNER_TEMP 'r275i-windows'
+          $t=Join-Path $o 'transfer'
+          $gate=Get-Content (Join-Path $t 'actual-windows-webgpu-gate.json') -Raw | ConvertFrom-Json
+          $chrome=Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'
+          $sig=Get-AuthenticodeSignature -LiteralPath $chrome
+          $version=(Get-Item -LiteralPath $chrome).VersionInfo.ProductVersion
+          $sha=(Get-FileHash -LiteralPath $chrome -Algorithm SHA256).Hash.ToLowerInvariant()
+          $proof=@{actual_stock_chrome=$chrome;chrome_version=$version;chrome_sha256=$sha;signature_status=[string]$sig.Status;signature_subject=$sig.SignerCertificate.Subject;runner_os=$env:RUNNER_OS;actual_same_tab_gate=$gate.actual_independent_scope_sha256;physical_hardware_claim=$false;public=$false}
+          $proof | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $o 'actual-stock-chrome.json')
+          if ($env:RUNNER_OS -ne 'Windows' -or $sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'CN=Google LLC' -or $version -ne $gate.chrome_version -or $sha -ne $gate.chrome_sha256) {throw 'Exact admitted signed stock Chrome drift; no GPU gameplay claim'}
+          $env:VC_R206_MODE='${{ matrix.mode }}'
+          $env:VC_R208_ACTUAL_ADMISSION_FILE=Join-Path $t 'actual-windows-webgpu-gate.json'
+          $env:VC_ACTUAL_CHROME_VERSION=$version
+          $env:NODE_PATH=Join-Path $t 'node_modules'
+          $env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1'
+          node (Join-Path $t 'runtime/run-actual-box-clock-canary.cjs') $chrome $env:VC_R208_ACTUAL_ADMISSION_FILE (Join-Path $o 'actual-clock-canary')
+          if ($LASTEXITCODE -ne 0) {throw 'Actual same signed Chrome freshness guard canary HOLD; no gameplay attempt'}
+          $canary=Get-Content (Join-Path $o 'actual-clock-canary/receipt.json') -Raw | ConvertFrom-Json
+          if (-not $canary.complete -or $canary.arms.Count -ne 3 -or -not $canary.arms[0].delivery.ok -or $canary.arms[1].delivery.ok -or $canary.arms[2].delivery.ok) {throw 'Actual freshness canary incomplete; no gameplay attempt'}
+          node (Join-Path $o 'isolated/runtime-count/run-actual-count-safe.cjs') (Join-Path $o 'isolated/site-count') (Join-Path $o 'isolated/assets-count') (Join-Path $t 'node_modules/three') $chrome (Join-Path $o 'actual') webgpu ${{ matrix.viewport }} ${{ matrix.count }} 2>&1 | Tee-Object -FilePath (Join-Path $o 'actual.log')
+          $rc=$LASTEXITCODE
+          "$rc" | Set-Content -Encoding ascii (Join-Path $o 'actual.exit')
+          if ($rc -ne 0) {throw "Actual WebGPU gameplay scope HOLD: $rc"}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r275i-actual-count-map-large-v3-webgpu-${{ matrix.count }}p-${{ matrix.viewport }}-private-not-public
+          path: |
+            ${{ runner.temp }}/r275i-windows/transfer-meta.json
+            ${{ runner.temp }}/r275i-windows/count-official-meta.json
+            ${{ runner.temp }}/r275i-windows/flags-meta.json
+            ${{ runner.temp }}/r275i-windows/isolated/actual-count-materialization.json
+            ${{ runner.temp }}/r275i-windows/actual-stock-chrome.json
+            ${{ runner.temp }}/r275i-windows/actual-clock-canary/
+            ${{ runner.temp }}/r275i-windows/actual.log
+            ${{ runner.temp }}/r275i-windows/actual.exit
+            ${{ runner.temp }}/r275i-windows/actual/receipt.json
+            ${{ runner.temp }}/r275i-windows/actual/*.png
+            ${{ runner.temp }}/r275i-windows/actual/*.bin
+            ${{ runner.temp }}/r275i-windows/isolated/actual-count-v3-overlay.json
+          if-no-files-found: warn
+          retention-days: 14
