@@ -1,0 +1,82 @@
+{
+  "schema": "vc-r207-actual-failed-lod2-source-proof/1",
+  "activation": "369456da67d090ac44796612066769bf482dc229",
+  "run": 51904848912,
+  "job": 160476474991,
+  "artifact": 17894483656,
+  "outer_sha256": "1399576d850572f0ec6a382eea34a93d87bc14e038b36567280ccbcf793ea799",
+  "actual_old_exit": 0,
+  "actual_new_exit": 1,
+  "actual_old_baseline_meaningful_pixel_delta": 0,
+  "actual_new_screenshot": false,
+  "actual_failure_log_sha256": "ed524de8dec2ee2ebff0fcec16d25574e9a3dc996b41a6c34584d33250d3b18a",
+  "actual_failure_receipt_sha256": "a73bda68a479cb4fc90fc57d12a22bf93d73f28cc5865200dc9c10979ad2b39c",
+  "actual_failure": "page.evaluate: Error: actual loaded GLB triangle/PBR evidence changed\n    at Object.get (http://127.0.0.1:39771/__new/tevy-catalog-loader.mjs:45:50)\n    at async Promise.all (index 0)\n    at async createKeepCourtArchitecture (http://127.0.0.1:39771/__new/keep-court-architecture.mjs:14:29)\n    at async createTevySettlementPilot (http://127.0.0.1:39771/__new/tevy-pilot.mjs:59:33)\n    at async createDynamicBattle (http://127.0.0.1:39771/__new/dynamic-battle-scene.mjs:133:38)\n    at async eval (eval at evaluate (:1:1), <anonymous>:5:15)\n    at async <anonymous>:316:30\n    at /home/runner/work/valley-crown/valley-crown/.github/vc-artifact/civic-crossroads-r207-current-keep-court/render_court_archived.cjs:45:23\n",
+  "actual_source_cpu_decoder_sha256": "21a6741031fc66226c1fb1c44f703bd1a77d11d88a1866c6543a43579975def2",
+  "exact_creator_lod2_house_material_rows": [
+    {
+      "name": "dark_l2",
+      "basecolor": false,
+      "normal": false,
+      "metallicRoughness": false,
+      "occlusion": false
+    },
+    {
+      "name": "daub_l2",
+      "basecolor": true,
+      "normal": false,
+      "metallicRoughness": true,
+      "occlusion": false
+    },
+    {
+      "name": "dressed_l2",
+      "basecolor": true,
+      "normal": false,
+      "metallicRoughness": true,
+      "occlusion": false
+    },
+    {
+      "name": "oak_l2",
+      "basecolor": true,
+      "normal": false,
+      "metallicRoughness": true,
+      "occlusion": false
+    },
+    {
+      "name": "plank_l2",
+      "basecolor": true,
+      "normal": false,
+      "metallicRoughness": true,
+      "occlusion": false
+    },
+    {
+      "name": "shingle_l2",
+      "basecolor": true,
+      "normal": false,
+      "metallicRoughness": true,
+      "occlusion": false
+    },
+    {
+      "name": "stone_l2",
+      "basecolor": true,
+      "normal": false,
+      "metallicRoughness": true,
+      "occlusion": false
+    },
+    {
+      "name": "thatch_l2",
+      "basecolor": true,
+      "normal": false,
+      "metallicRoughness": true,
+      "occlusion": false
+    },
+    {
+      "name": "wood_l2",
+      "basecolor": true,
+      "normal": false,
+      "metallicRoughness": true,
+      "occlusion": false
+    }
+  ],
+  "public": false
+}
