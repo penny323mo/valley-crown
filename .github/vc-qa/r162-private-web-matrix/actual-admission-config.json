@@ -1,0 +1,155 @@
+{
+  "genuineBrowserPriorSaves": {
+    "2": [
+      {
+        "bytes": 17835,
+        "file": "actual-browser-v2-save.transport.json",
+        "genuineUiSave": true,
+        "layoutVariant": "crossroads_standard",
+        "sha256": "93d89512aaad3df44a15a182aa3cd7602f0a5b370bab306d2c19236b338b623f",
+        "source": "R155 actual genuine browser Confirm Save, exact archived transport bytes, imported in disposable fixture only",
+        "ticks": 17,
+        "version": 2
+      },
+      {
+        "bytes": 18327,
+        "file": "actual-browser-v3-save.transport.json",
+        "genuineUiSave": true,
+        "layoutVariant": "crossroads_timber_frontier",
+        "sha256": "d4e9da21707b4c41ba863b22f21ec3d91d32bd3afd5e5220f9ef6ae9df38ae98",
+        "source": "R155 actual genuine browser Confirm Save, exact archived transport bytes, imported in disposable fixture only",
+        "ticks": 17,
+        "version": 3
+      }
+    ],
+    "4": [
+      {
+        "bytes": 29756,
+        "file": "actual-browser-4-p-v2-save.transport.json",
+        "layoutVariant": "crossroads_standard",
+        "sha256": "bee276e18b853e10f25ddbb3c6f3b85fb4183fa08b9bdacd4d3f050b121ee5a4",
+        "source": "R157c actual 4P browser Confirm Save, genuine exact archived transport imported into disposable fixture only",
+        "ticks": 31,
+        "version": 2
+      },
+      {
+        "bytes": 30284,
+        "file": "actual-browser-4-p-v3-save.transport.json",
+        "layoutVariant": "crossroads_timber_frontier",
+        "sha256": "c3798c5be9c57bde5a54a1572891feb5f7f642fe89fc48cbcbe3d2e5e8c9431c",
+        "source": "R157c actual 4P browser Confirm Save, genuine exact archived transport imported into disposable fixture only",
+        "ticks": 32,
+        "version": 3
+      }
+    ],
+    "6": [
+      {
+        "bytes": 40844,
+        "file": "actual-browser-6-p-v2-save.transport.json",
+        "layoutVariant": "crossroads_standard",
+        "sha256": "5dd2bff267f404044de59016ddb0ac78775d5cf5fc0777d2ae9a8cc9361e41fa",
+        "source": "R157c actual 6P browser Confirm Save, genuine exact archived transport imported into disposable fixture only",
+        "ticks": 31,
+        "version": 2
+      },
+      {
+        "bytes": 41056,
+        "file": "actual-browser-6-p-v3-save.transport.json",
+        "layoutVariant": "crossroads_timber_frontier",
+        "sha256": "b08437aef5621bdac5dfc451249deb24ab92fc3fba6f7c84f4efa6fd09e84ad2",
+        "source": "R157c actual 6P browser Confirm Save, genuine exact archived transport imported into disposable fixture only",
+        "ticks": 21,
+        "version": 3
+      }
+    ]
+  },
+  "genuineNativeOldV1": {
+    "2": {
+      "bytes": 17739,
+      "key": "valley-crown.realm.session.civic-crossroads-product.v1.2",
+      "sha256": "071e0d325a521610aedb7c668d02017ac60d20908957d15e43cfc732fa234132",
+      "source": "actual R149c native copied genuine old Standard V1 slot; exact stored transport, not regenerated browser save",
+      "ticks": 210
+    },
+    "4": {
+      "bytes": 28375,
+      "key": "valley-crown.realm.session.civic-crossroads-product.v1.4",
+      "sha256": "ac19cc11ae0b4df11076de2c96411dee85e477c4ee883b8d5bcf5b70522ac19f",
+      "source": "R149c actual same-count native prior V1 disposable warm/cold profile; exact stored transport, independent strict parser; not prior browser save",
+      "ticks": 218
+    },
+    "6": {
+      "bytes": 43568,
+      "key": "valley-crown.realm.session.civic-crossroads-product.v1.6",
+      "sha256": "e2231b95e59198607ced9a3101561dc467e9ee158d08aaeaea9580394ecefac2",
+      "source": "R149c actual same-count native prior V1 disposable warm/cold profile; exact stored transport, independent strict parser; not prior browser save",
+      "ticks": 223
+    }
+  },
+  "matrix": [
+    [
+      2,
+      "new"
+    ],
+    [
+      4,
+      "new"
+    ],
+    [
+      6,
+      "new"
+    ],
+    [
+      2,
+      "prior"
+    ]
+  ],
+  "mode": "r162-actual-new-and-prior-lineage",
+  "newPin": {
+    "activation": "caf0fac831d0940ce08bc198d05c640bae4d2603",
+    "actualOfficialLogExit0Count": 272,
+    "actualPrivateOfficialReferenceOnly": true,
+    "actualUidRoundtripSha256": "5e00c8578a504d4305e13b48d5e82cfbb877213d6e100be9d1f529f4908ad672",
+    "all21OtherNoticeBytesUnchanged": true,
+    "artCreditExactAppendOnly": true,
+    "artifactId": 17884876086,
+    "artifactName": "civic-crossroads-r162-warden-timber-exact-reference-NOT-PUBLIC",
+    "cacheAuditSha256": "cda525b2617169f51aa8ae534dc10ad2c276a8e1b20eb6da2bf078d592fb42c6",
+    "candidateNoticeContiguousOffsetsExact": true,
+    "candidateNoticeExactBoundedSemantics": true,
+    "entryCount": 1739,
+    "fileCount": 60,
+    "independentActualAuditSha256": "3a8f758ceef7bf6d3712a2c31ddc595de99405cb066efed387881e30328d5df4",
+    "independentActualLogAuditSha256": "2704033dc41b0b140b43da144241b4f78624f3a51cf93f9d94af3bbebe94a7dc",
+    "innerBytes": 66636895,
+    "innerSha256": "cb4a60dbe6b7fad6ae2411e7d049ad96d86e463cf6411eccd64890ebd0c259c5",
+    "jobId": 160388664515,
+    "logArtifactId": 17884327264,
+    "logArtifactSha256": "e5d85ae6403911fa695f2275bcaf1224f798d134a9a03b79bc456dca1372c487",
+    "noticeBlockAnchoredSameNeighbors": true,
+    "noticeDonorActualAuditSha256": "7596cbdc2dfabfbe9dde8ddd1c026f637d6a4637901c69cf5105365c11f8b763",
+    "noticeDonorSemanticSha256": "12f1dd36dab8bbab78d47ae3fc29d96acca19d75481112a5565b18f007e92b84",
+    "noticeSemanticSha256": "a193c868c94c27aba3487ff57a88560226c80fb3a6d082d9cad9c85d7edb1d60",
+    "oldOtherPayloadsExact": 1727,
+    "oldUidExactPlus5": true,
+    "outerBytes": 67338615,
+    "outerSha256": "8b38b6543eefa5a5fca32f862b814ceefe3abd891f832517b8ba03a391c1d330",
+    "outsideOffsetsExactAlignedDeltaOnly": true,
+    "packAuditSha256": "58e4ccd57a18a25d9f63d44ab99f143264234cc1bd5b5c8378210bed00505f9c",
+    "pckBytes": 57847264,
+    "pckSha256": "6df4fe417f9e467e8294072628140677418f1bdf94e2380c04b5997fcd390e77",
+    "publish": false,
+    "referenceAuditSha256": "e9fe609e659f0d1ac5af72ec92ca6eb1f2a727f1ac72e3ed701077e382dea55c",
+    "releaseReady": false,
+    "runId": 51877452633,
+    "sceneCount": 46,
+    "shellCount": 14,
+    "sourceCommit": "811a182074c6aa2d9d9586f248154fe2fffec960",
+    "sourceCount": 1746,
+    "sourceManifestSha256": "423c09d6173fb8d471b540896021cd6ba912c0d0bc03ac26d471c59bd1d9e3eb",
+    "sourceTree": "b389e75d4d590b4121fdbf0d87eba4ab75562317",
+    "uidCount": 838
+  },
+  "publish": false,
+  "releaseReady": false
+}
