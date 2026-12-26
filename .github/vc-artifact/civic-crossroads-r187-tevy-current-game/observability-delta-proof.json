@@ -1,0 +1,21 @@
+{
+  "prior_frozen_manifest_sha256": "4dd8c088e630731388a5fdff3c5386c6aedee26e76fc48bcfe1ba102296bb63c",
+  "private": true,
+  "public": false,
+  "rows": {
+    "dynamic-battle-scene.mjs": {
+      "new_bytes": 18656,
+      "new_sha256": "5f93f020f33c14f5b7106f6c481aa7c338278f0fb0a84c274f5fa9e054559c86",
+      "original_bytes": 18677,
+      "original_sha256": "386500b9ce610bac4788e2bb0e227d69d5b2349996fce1ee74a909aae6f7648b"
+    },
+    "run-actual-playable.cjs": {
+      "new_bytes": 25510,
+      "new_sha256": "9ece889a6ba0eb1f91779e1cd15d9c852385733f183268b3aa5513d3073957d3",
+      "original_bytes": 24974,
+      "original_sha256": "833f4b469cdf5452f367934bc40592a3c5359a85520e670bb3aeb4c8b2dc0644"
+    }
+  },
+  "schema": "vc-r187b-source-only-transport-observability-v1",
+  "scope": "remove deprecated disabled timestamp option; preserve actual backend queue check and never request timestamps; collect every actual HTTP>=400 and request failure exact URL/status/resource; do not assume or waive favicon or asset errors"
+}

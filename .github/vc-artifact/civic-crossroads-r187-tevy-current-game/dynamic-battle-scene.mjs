@@ -87,7 +87,7 @@ export async function createDynamicBattle({canvas,catalog,assetBase,pixelRatio=1
  if(!Array.isArray(catalog.roles)||catalog.roles.length<6)throw Error("HOLD missing actual reusable current roles");
  if(!["baseline","tevy-current","tevy-current-webgl2"].includes(artProfile)||artProfile==="tevy-current"&&expectedBackend!=="webgpu"||artProfile==="tevy-current-webgl2"&&expectedBackend!=="webgl2")throw Error("exact private art profile/backend pair required");
  if(!["webgpu","webgl2"].includes(expectedBackend))throw Error("Explicit backend arm required");
- const renderer=new T.WebGPURenderer({canvas,forceWebGL:expectedBackend==="webgl2",antialias:true,powerPreference:"high-performance",trackTimestamp:false});await renderer.init();
+ const renderer=new T.WebGPURenderer({canvas,forceWebGL:expectedBackend==="webgl2",antialias:true,powerPreference:"high-performance"});await renderer.init();
  const actualBackend=renderer.backend?.isWebGPUBackend===true?"webgpu":renderer.backend?.isWebGLBackend===true?"webgl2":"unknown";
  if(actualBackend!==expectedBackend)throw Error("HOLD requested "+expectedBackend+" but initialized "+actualBackend);
  const gl=renderer.backend.gl??renderer.backend.context;

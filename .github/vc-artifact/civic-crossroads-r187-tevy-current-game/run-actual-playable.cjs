@@ -62,12 +62,16 @@ let context;
  page.on("pageerror",e=>{receipt.errors.push(String(e));save();});
  page.on("console",e=>{const x=e.text();if(e.type()==="error"||/Instance dropped|WebGPUTimestampQueryPool|Vertex attribute .* not found/.test(x)){receipt.errors.push("console "+e.type()+": "+x);save();}});
  page.on("request",r=>{if(!r.url().startsWith(origin+"/")&&!r.url().startsWith("blob:")&&!r.url().startsWith("data:")){receipt.errors.push("external request");save();}});
+ receipt.actual_http_failures=[];receipt.actual_request_failures=[];
+ page.on("response",r=>{if(r.status()>=400){const x={url:r.url(),status:r.status(),resource_type:r.request().resourceType()};receipt.actual_http_failures.push(x);receipt.errors.push("actual HTTP "+x.status+" "+x.url);save();}});
+ page.on("requestfailed",r=>{const x={url:r.url(),resource_type:r.resourceType(),error:r.failure()?.errorText??"unknown"};receipt.actual_request_failures.push(x);receipt.errors.push("actual request failed "+x.url+" "+x.error);save();});
+
  await page.goto(origin+"/"+shell,{waitUntil:"domcontentloaded"});const prior=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));ck(Object.keys(prior).length===0,"fresh isolated actual profile, no user saves");
  for(const id of ["primary","civic","crossroads","new4","variantTimber4"]){
   const a=anchors.find(x=>x.id===id);assert(a,id);let b=null;for(let i=0;i<60;i++){const candidate=await page.screenshot({scale:"css",timeout:45000}),im=PNG.sync.read(candidate);assert.deepEqual([im.width,im.height],[W,VH]);if(matches(im,a)){b=candidate;break;}await page.waitForTimeout(500);}
   ck(!!b,"genuine original native raw anchor "+id);const f="native-anchor-"+id+".png";fs.writeFileSync(path.join(out,f),b,{flag:"wx"});receipt.anchors.push({id,file:f,sha256:H(b),point:a.point});save();await page.touchscreen.tap(...a.point);
  }
- await page.waitForFunction(()=>{const q=window.__R185;return q.client.snapshot?.active&&q.client.snapshot.input_allowed&&q.client.snapshot.lineage===3;},null,{timeout:120000});
+ await page.waitForFunction(()=>{const q=window.__R185;const s=q.client.snapshot;return s?.active&&s.input_allowed&&s.lineage===3&&!s.terrain.hex&&s.terrain.width===257&&s.terrain.radius===128&&s.settlement_authority?.schema==="vc-r183-settlement-authority/1"&&s.settlement_authority.eligible===true;},null,{timeout:120000});
  ck(await page.evaluate(()=>window.__R185.attached===1&&!window.__R185.errors.length),"actual original Godot bridge attached, Timber V3");
  // Original game shown before. Private new renderer intentionally covers it.
  const capture=async(label,kind)=>{const b=await page.screenshot({scale:"css",timeout:45000});const im=PNG.sync.read(b);assert.deepEqual([im.width,im.height],[W,VH]);const f=label+".png";fs.writeFileSync(path.join(out,f),b,{flag:"wx"});let colors=new Set(),dark=0,light=0,n=0;for(let y=Math.ceil(.28*VH);y<Math.floor(.66*VH);y++)for(let x=Math.ceil(.12*W);x<Math.floor(.88*W);x++){const i=(y*W+x)*4,a=im.data[i],c=im.data[i+1],d=im.data[i+2],l=.2126*a+.7152*c+.0722*d;n++;colors.add(((a>>4)<<8)|((c>>4)<<4)|(d>>4));if(l<8)dark++;if(l>247)light++;}const pixel={colors:colors.size,dark_fraction:dark/n,light_fraction:light/n,nonblank:colors.size>=32&&dark/n<.95&&light/n<.95};receipt.screenshots.push({file:f,sha256:H(b),bytes:b.length,dimensions:[W,VH],kind,unmodified:true,actual_field_pixels:pixel});save();return pixel;};

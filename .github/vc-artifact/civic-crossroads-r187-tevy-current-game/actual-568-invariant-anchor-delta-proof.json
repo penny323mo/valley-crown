@@ -1,0 +1,41 @@
+{
+  "actual_4p_postcondition_required": true,
+  "actual_original_popup_source": "2P chooser; no 4P screenshot fabricated",
+  "fresh_anchor_crop_rects": [
+    [
+      236,
+      153,
+      334,
+      179
+    ],
+    [
+      217,
+      31,
+      410,
+      59
+    ],
+    [
+      205,
+      194,
+      363,
+      211
+    ]
+  ],
+  "original_root_reviewed_actual_source_png_sha256": "dd422a1bad59b5bce38876b00272e778de761a07db6201e3fadfa5992fb0ad6e",
+  "prior_actual_568_new4_row_required": true,
+  "private": true,
+  "public": false,
+  "root_visual_review_pending": true,
+  "rows": {
+    "anchors-568-actual.json": {
+      "new_sha256": "c788d2b8236694c98ebff625002309160d40e29ea3d52537f20be4c891305a46",
+      "original_sha256": "9745dc72d7ad85706d60cf0660f96f324165025761958212e9b4b1c037cc6dd1"
+    },
+    "run-actual-playable.cjs": {
+      "new_sha256": "9ee81eb6dcd157eecdc1f1681592e7229258ad146e99f9af414bf7a56a84466a",
+      "original_staged_sha256": "833f4b469cdf5452f367934bc40592a3c5359a85520e670bb3aeb4c8b2dc0644",
+      "prior_observability_delta_sha256": "9ece889a6ba0eb1f91779e1cd15d9c852385733f183268b3aa5513d3073957d3"
+    }
+  },
+  "schema": "vc-r187c-actual-568-variant-invariant-anchor-source-only-v1"
+}
