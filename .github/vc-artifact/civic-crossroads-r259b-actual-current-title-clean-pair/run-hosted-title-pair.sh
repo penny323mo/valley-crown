@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ "${GITHUB_ACTIONS:-}" == true && $# == 2 ]];S="$(cd "$(dirname "$0")" && pwd -P)";OUT="$1";viewport="$2";[[ "$viewport" == 568x320 || "$viewport" == 844x390 ]];test ! -e "$OUT";mkdir -p "$OUT"
+(cd "$S";sha256sum -c SHA256SUMS)
+: "${GH_TOKEN:?ephemeral read-only Actions token}"
+read -r A R J B < <(python3 - "$S/actual-private-candidate-pin.json" <<'PY'
+import json,sys
+p=json.load(open(sys.argv[1]));assert p['actual_independent_candidate_byte_proof_pass'] and p['actual_prior_native_authority_admitted'] and p['actual_before_camera_candidate_only'] and not p['actual_string_guard_web_verified'] and not p['actual_combined_browser_qualified'] and not p['actual_native_headless_admission_pending'] and not p['actual_official_or_release_admitted'] and p['entry_count']==1757 and p['uid_count']==847 and not p['publish'] and not p['release_ready'];print(p['artifact_id'],p['run_id'],p['job_id'],p['outer']['bytes'])
+PY
+)
+gh api "repos/penny323mo/valley-crown/actions/artifacts/$A" >"$OUT/artifact-meta.json"
+gh api "repos/penny323mo/valley-crown/actions/runs/$R" >"$OUT/run-meta.json"
+gh api "repos/penny323mo/valley-crown/actions/jobs/$J" >"$OUT/job-meta.json"
+python3 - "$S" "$OUT" <<'PY'
+from pathlib import Path
+import json,sys
+s,o=map(Path,sys.argv[1:]);J=lambda p:json.loads(p.read_bytes());p=J(s/'actual-private-candidate-pin.json');a=J(o/'artifact-meta.json');r=J(o/'run-meta.json');j=J(o/'job-meta.json')
+expected='civic-crossroads-r258-current-string-host-guard-official-exact-reference-NOT-PUBLIC'
+assert p['source_commit']=='81e7595d70ea7cceb614c85f2fb94f62af877574' and p['source_manifest_sha256']=='b4855838ac5165901e1a922f931539ae3d19a25e79c131e8d47027fa685a2bde' and p['pack']['sha256']=='727defb1c26b7541de5532a8f48441e80684ff356cf57d91cfb644d3e5636a27'
+assert a['id']==p['artifact_id'] and a['name']==expected and a['size_in_bytes']==p['outer']['bytes'] and a['digest']=='sha256:'+p['outer']['sha256'] and not a['expired']
+assert a['workflow_run']['id']==r['id']==j['run_id']==p['run_id'] and j['id']==p['job_id'] and r['status']==j['status']=='completed' and r['conclusion']==j['conclusion']=='success' and a['workflow_run']['head_sha']==r['head_sha']==p['activation_commit']
+PY
+curl -fsSL --proto '=https' --proto-redir '=https' --max-time 180 --max-filesize "$B" -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/penny323mo/valley-crown/actions/artifacts/$A/zip" -o "$OUT/candidate.zip"
+python3 - "$S" "$OUT" <<'PY'
+import hashlib,io,json,sys,zipfile
+from pathlib import Path
+s,o=map(Path,sys.argv[1:]);H=lambda b:hashlib.sha256(b).hexdigest();p=json.loads((s/'actual-private-candidate-pin.json').read_bytes());b=(o/'candidate.zip').read_bytes();assert {'bytes':len(b),'sha256':H(b)}==p['outer']
+with zipfile.ZipFile(io.BytesIO(b)) as z:
+ assert z.testzip() is None and sorted(z.namelist())==['cache-application.json','pack-audit.json','reference/reference-audit.json','reference/reference.zip']
+ assert H(z.read('pack-audit.json'))==p['pack_audit_sha256'] and H(z.read('reference/reference-audit.json'))==p['official_audit_sha256']
+ inner=z.read('reference/reference.zip');assert {'bytes':len(inner),'sha256':H(inner)}==p['inner']
+with zipfile.ZipFile(io.BytesIO(inner)) as z:
+ assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))==60 and set(z.namelist())==set(p['files'])
+ site=o/'site';site.mkdir()
+ for n in z.namelist():
+  assert not n.startswith('/') and '..' not in n.split('/');v=z.read(n);assert {'bytes':len(v),'sha256':H(v)}==p['files'][n];f=site/n;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(v)
+PY
+PT="$OUT/browser-tools";mkdir "$PT";cp "$S/package.json" "$PT/"
+(cd "$PT";npm install --ignore-scripts --no-audit --no-fund)
+python3 - "$S/npm-integrity-pins.json" "$PT/package-lock.json" <<'PY'
+import json,sys
+p,q=(json.load(open(x)) for x in sys.argv[1:])
+for k,v in p.items():
+ a=q['packages']['node_modules/'+k];assert a['version']==v['version'] and a['integrity']==v['integrity']
+PY
+export PLAYWRIGHT_BROWSERS_PATH="$OUT/browser-binaries" NODE_PATH="$PT/node_modules"
+bash "$S/ensure_chromium_minimal.sh" "$PT" "$OUT/chromium-preflight"
+CHROME="$(node -p 'require("playwright").chromium.executablePath()')";test -x "$CHROME"
+original="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r205c-current-touch-568/raw-original-title-navigation.cjs"
+# Reuse actual prior exact reviewed original anchor source, never scale.
+python3 - "$original" <<'PY'
+import hashlib,sys
+from pathlib import Path
+p=Path(sys.argv[1]);H=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+assert H(p)=="cc1a701ee02b41860bc9224b2f8e22ecc93a4c25a50cb61064ddc330ebe6b6c7" and H(p.parent/'actual-native-title-anchor-catalog.json')=="4c6dcaf1a65af7d820ae37c8c7ef3534c1674c7ea5697efff45dea63b1809b75"
+PY
+set +e;timeout --kill-after=15 1200 node "$S/run-actual-localized-title-pair.cjs" "$OUT/site" "$S/actual-private-candidate-pin.json" "$CHROME" "$OUT/title-result" "$viewport" 4 "$original" >"$OUT/actual.log" 2>&1
+rc=$?;set -e;echo "$rc" >"$OUT/actual.exit";tail -40 "$OUT/actual.log"
+test "$rc" = 0 && test -s "$OUT/title-result/actual-title-scope.json"

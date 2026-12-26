@@ -1,0 +1,38 @@
+/* Original medieval strategy UI motif; no game imagery or map availability is fabricated. */
+.vct-root{position:fixed;inset:0;z-index:2147482000;isolation:isolate;overflow:auto;box-sizing:border-box;background:radial-gradient(ellipse at 12% 12%,#304238 0%,#17241e 38%,#101713 83%);color:#f2e5cb;font:500 clamp(14px,2vw,17px)/1.35 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.vct-root[hidden]{display:none!important}
+#vc-render-stage[hidden]{display:none!important}
+.vct-root::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.19;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 220'%3E%3Cg fill='none' stroke='%23d2b280' stroke-width='.8'%3E%3Cpath d='M-20 25Q40 20 50 72T120 100 171 43 255 28 340 83'/%3E%3Cpath d='M-20 38Q30 35 38 80T119 115 177 57 250 42 340 98'/%3E%3Cpath d='M-20 55Q18 49 25 89T117 132 186 73 248 57 340 115'/%3E%3Cpath d='M-20 73Q6 64 12 103T117 151 197 93 245 72 340 132'/%3E%3Cpath d='M150 245Q175 177 228 166T325 195M140 245Q162 166 223 154T325 181M128 245Q148 154 218 141T325 168'/%3E%3C/g%3E%3C/svg%3E");background-size:380px 260px}
+.vct-shell{min-height:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(160px,28%) 1fr;gap:clamp(12px,3vw,28px);padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));align-items:center;max-width:1120px;margin:auto}
+.vct-brand{min-width:0;padding:8px 8px 8px 2px;align-self:center}
+.vct-brand>.vct-glyph{width:clamp(48px,9vw,80px);height:auto;color:#d6b77c;filter:drop-shadow(0 0 18px #c2a06d3b);margin:0 0 8px}
+.vct-eyebrow,.vct-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:#d4b685;font-weight:750;margin:0}
+.vct-brand h1{font-weight:760;font-family:ui-serif,"Songti TC","Noto Serif TC",serif;font-size:clamp(25px,4.9vw,46px);letter-spacing:.045em;margin:4px 0 7px;line-height:1.15;text-shadow:0 3px 14px #0009}
+.vct-subtitle,.vct-mode{margin:0 0 5px;color:#d5cbaf;font-size:clamp(12px,1.8vw,16px)}
+.vct-native-note{margin:13px 0 0;padding-top:10px;border-top:1px solid #c8a87050;color:#b9c3b5;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.vct-main{min-width:0;display:flex;flex-direction:column;gap:8px;align-self:center;padding:10px 13px 9px;background:linear-gradient(120deg,#192720ef,#111b16f4);border:1px solid #8c7959;border-radius:15px;box-shadow:0 16px 40px #0007,inset 0 1px 0 #ecd8a51c}
+.vct-heading{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:0 0 6px;border-bottom:1px solid #9d855d65}
+.vct-heading h2{margin:0;font-family:ui-serif,"Songti TC","Noto Serif TC",serif;font-weight:700;color:#f4e7c9;font-size:clamp(18px,2.6vw,25px);letter-spacing:.025em}
+.vct-list{display:grid;gap:7px}
+.vct-card{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:7px 8px;border:1px solid #9b85534d;border-radius:10px;background:linear-gradient(110deg,#28382b,#1a2920);box-shadow:inset 0 1px 0 #d6b77c14;min-width:0}
+.vct-card-info{display:flex;align-items:center;gap:9px;min-width:0}
+.vct-card-info>.vct-glyph{height:30px;width:30px;flex:0 0 auto;color:#d6b77c}
+.vct-card-info strong{display:block;font-size:clamp(15px,2vw,20px);color:#f1e3c3;line-height:1.15;overflow-wrap:anywhere}
+.vct-card-info small{display:block;font-size:11px;color:#b7c3b6;margin-top:3px;line-height:1.2}
+.vct-card-actions{display:flex;align-items:center;gap:7px}
+.vct-button{box-sizing:border-box;min-height:44px;min-width:44px;max-width:100%;padding:6px 11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:clamp(12px,1.7vw,15px);font-weight:740;line-height:1.22;border-radius:8px;cursor:pointer;white-space:normal;color:#f6e6c7;transition:transform .12s,background .12s,border-color .12s}
+.vct-button .vct-glyph{width:19px;height:19px;flex:0 0 auto}
+.vct-primary{border:1px solid #c4a46d;background:linear-gradient(#566349,#394b38);box-shadow:0 2px 7px #0005,inset 0 1px 0 #e5d1a33b}
+.vct-secondary,.vct-back{border:1px solid #8b7959;background:#223028}
+.vct-button:not(:disabled):active{transform:translateY(1px);background:#526148}
+.vct-button:focus-visible{outline:2px solid #fff0b5;outline-offset:2px}
+.vct-button:disabled{cursor:default;color:#899389;background:#1b2720;border-color:#657062;opacity:.72;box-shadow:none}
+.vct-footer{display:flex;justify-content:flex-end}
+.vct-back{font-size:12px;min-height:44px}
+.vct-status{font-size:11px;color:#e5c58d;min-height:0}
+.vct-status:empty{display:none}
+.vct-loading{min-height:86px;display:grid;place-items:center;font-size:19px;color:#d6b77c}
+@media(max-width:650px) and (orientation:landscape){.vct-shell{grid-template-columns:minmax(124px,25%) 1fr;gap:9px;padding:max(7px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left))}.vct-brand{padding:2px}.vct-brand>.vct-glyph{width:45px;margin-bottom:3px}.vct-brand h1{font-size:24px;letter-spacing:0}.vct-native-note{font-size:10px;margin-top:8px;padding-top:6px}.vct-main{padding:7px 8px;gap:5px}.vct-list{gap:5px}.vct-card{padding:4px 5px;gap:5px}.vct-card-info{gap:5px}.vct-card-info>.vct-glyph{width:22px;height:22px}.vct-card-actions{gap:4px}.vct-button{padding:4px 7px}.vct-button .vct-glyph{width:15px;height:15px}.vct-card-info small{font-size:10px}.vct-heading{padding-bottom:4px}.vct-heading h2{font-size:17px}.vct-kicker{font-size:10px}}
+@media(orientation:portrait){.vct-shell{grid-template-columns:1fr;gap:12px;align-items:start}.vct-brand{display:grid;grid-template-columns:58px 1fr;column-gap:13px}.vct-brand>.vct-glyph{grid-row:1/4;width:55px}.vct-brand h1,.vct-brand p{grid-column:2}.vct-native-note{margin:1px 0;border:0;padding:0}.vct-main{align-self:start}.vct-card{flex-wrap:wrap}.vct-card-actions{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.vct-button{transition:none}}
+.vct-entry-medallion{display:grid;place-items:center;width:clamp(42px,9vw,72px);aspect-ratio:1;border:1px solid #c8a26e;border-radius:50%;font:600 clamp(15px,3vw,24px)/1 Georgia,serif;letter-spacing:.08em;color:#f0d3a0;background:radial-gradient(circle,#4b3826,#1d201d 72%);box-shadow:0 0 0 4px #ad8a5830}

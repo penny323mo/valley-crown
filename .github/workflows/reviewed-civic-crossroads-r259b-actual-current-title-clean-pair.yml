@@ -1,0 +1,57 @@
+name: R259b exact actual current title-only clean paired admission
+on:
+  push:
+    branches: [main]
+    paths: [".github/vc-artifact/civic-crossroads-r259b-actual-current-title-clean-pair/approved.json"]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-r259b-actual-current-title-clean-pair
+  cancel-in-progress: false
+jobs:
+  title-pair:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport: ["568x320","844x390"]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Exact private title-only current source and actual candidate pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          Q="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r259b-actual-current-title-clean-pair"
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/vc-artifact/civic-crossroads-r259b-actual-current-title-clean-pair/approved.json"
+          cd "$Q";sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();a=json.loads(Path('approved.json').read_bytes())
+          assert a['schema']=='vc-r259b-private-actual-title-clean-pair/1' and a['private'] and not a['public'] and not a['publish'] and not a['actual_game_qualified'] and a['checksum_manifest_sha256']==H('SHA256SUMS') and a['actual_candidate_pin_sha256']==H('actual-private-candidate-pin.json') and a['actual_candidate_log_gate_sha256']==H('actual-private-candidate-log-gate.json')
+          g=json.loads(Path('actual-private-candidate-log-gate.json').read_bytes());assert g['actual_independent_candidate_pin_sha256']==a['actual_candidate_pin_sha256'] and g['actual_exit_count']==279 and g['actual_uid_roundtrip'] and g['actual_uid_roundtrip_exact_count']==847 and g['new_uid_roundtrip_exact_count']==0 and not g['actual_game_qualified'] and not g['public']
+          PY
+          bash "$Q/run-hosted-title-pair.sh" "$RUNNER_TEMP/r259b-title-pair" "${{ matrix.viewport }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r259b-actual-title-only-before-after-${{ matrix.viewport }}-private
+          path: |
+            ${{ runner.temp }}/r259b-title-pair/*-meta.json
+            ${{ runner.temp }}/r259b-title-pair/actual.log
+            ${{ runner.temp }}/r259b-title-pair/actual.exit
+            ${{ runner.temp }}/r259b-title-pair/title-result/actual-title-*.json
+            ${{ runner.temp }}/r259b-title-pair/title-result/actual/pair.json
+            ${{ runner.temp }}/r259b-title-pair/title-result/actual/before/*.png
+            ${{ runner.temp }}/r259b-title-pair/title-result/actual/before/actual-original-native-title-receipt.json
+            ${{ runner.temp }}/r259b-title-pair/title-result/actual/after/*.png
+            ${{ runner.temp }}/r259b-title-pair/title-result/actual/after/receipt.json
+          if-no-files-found: warn
+          retention-days: 7
