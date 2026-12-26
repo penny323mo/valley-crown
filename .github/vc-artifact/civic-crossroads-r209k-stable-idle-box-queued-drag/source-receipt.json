@@ -1,0 +1,28 @@
+{
+  "actual_naturally_idle_group_required": true,
+  "actual_original_10s_delivery_guard_preserved": true,
+  "actual_prior_accepted_native_box_request_id": 3,
+  "actual_prior_box_scope_sha256": "743e10af936437df4942204a2e9b2f541918abec0108dea8aa88dbff230c8754",
+  "actual_prior_intended_ids": [
+    1,
+    2
+  ],
+  "actual_prior_native_selected_ids": [
+    2
+  ],
+  "actual_prior_no_multi_select_pass": true,
+  "actual_prior_queued_anchor_windows_canary_sha256": "146ca4ab144e95500a8fdbb7a03fcf29608c0f034eb0271d639db5a51d53a5ba",
+  "actual_queued_full_drag_canary_required": true,
+  "prior_movement_camera_not_repeated": true,
+  "public": false,
+  "schema": "vc-r209k-actual-stable-idle-queued-drag-source-v1",
+  "source_only": true,
+  "source_pins": {
+    "live-raw-input-proof.cjs": "fe72d575efcd8c0d387b3d8d507364ad278c20e4659bc77a21a0966f1bfbcffb",
+    "run-actual-box-clock-canary.cjs": "916ba74afcf71345c17695abfadeb99c78be04f1bc3c3fb0f2a9a25739762f52",
+    "run-actual-box-only-webgpu.CANDIDATE.cjs": "c04d522c132a4edf9cd76ee1a99b917fee15c2fecf4773f3c455b0d4b86cff7c"
+  },
+  "stable_min_distinct_tick_samples": 3,
+  "stable_min_ticks": 8,
+  "stable_position_tolerance_m": 0.025
+}

@@ -1,0 +1,101 @@
+name: R209k actual Windows WebGPU naturally stable own group queued full drag (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r209k-stable-idle-box-queued-drag/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r209k-stable-idle-box-queued-drag
+  cancel-in-progress: false
+jobs:
+  actual-direct:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 55
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: "false"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker and actual immutable transfer verification
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r209k-stable-idle-box-queued-drag
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          O="$RUNNER_TEMP/r209k-actual";mkdir -p "$O"
+          python - "$D" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();p=json.loads((d/'approved.json').read_bytes());assert p['schema']=='vc-r209k-private-stable-idle-box-activation-v1' and p['private'] and not p['publish'] and not p['public'] and p['checksum_manifest_sha256']==H(d/'SHA256SUMS') and p['actual_source_receipt_sha256']==H(d/'source-receipt.json')
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17895812825" >"$O/transfer-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51906796453" >"$O/prior-run-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/160482636452" >"$O/prior-stage-meta.json"
+          python "$D/fetch_and_validate_transfer.py" "$D/actual-transfer-pin.json" "$O/transfer-meta.json" "$O/prior-run-meta.json" "$O/prior-stage-meta.json"
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 87800093 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17895812825/zip" -o "$O/transfer.zip"
+          python "$D/verify_transfer.py" "$O/transfer.zip" "$O/transfer" d92bce79e81340867744a1bceeaa51a7f909fd42726d13912e55f9b95b983f38 53fcf1e7989a021c0f9d93a481acdc550d97c364a69118be050e43e7e24c32d3
+          rm "$O/transfer.zip"
+          (cd "$O/transfer";npm ci --ignore-scripts --no-audit --no-fund)
+          python - "$O/transfer" <<'PY'
+          import sys,json
+          from pathlib import Path
+          p=Path(sys.argv[1]);a=json.loads((p/'runtime/npm-integrity-pins.json').read_bytes());q=json.loads((p/'package-lock.json').read_bytes())
+          for k,v in a.items():
+           x=q['packages']['node_modules/'+k];assert x['version']==v['version'] and x['integrity']==v['integrity']
+          PY
+          cp "$D/run-actual-box-only-webgpu.CANDIDATE.cjs" "$O/transfer/runtime/run-actual-combined.cjs"
+          cp "$D/live-raw-input-proof.cjs" "$O/transfer/runtime/live-raw-input-proof.cjs"
+          cp "$D/run-actual-box-clock-canary.cjs" "$O/transfer/runtime/run-actual-box-clock-canary.cjs"
+          cp "$D/source-receipt.json" "$O/source-receipt.json"
+      - name: Actual admitted Windows WebGPU queued full drag canary then stable own group raw box
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $o=Join-Path $env:RUNNER_TEMP 'r209k-actual';$t=Join-Path $o 'transfer'
+          $gate=Get-Content (Join-Path $t 'actual-windows-webgpu-gate.json') -Raw | ConvertFrom-Json
+          $chrome=Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'
+          $sig=Get-AuthenticodeSignature -LiteralPath $chrome
+          $version=(Get-Item -LiteralPath $chrome).VersionInfo.ProductVersion
+          $sha=(Get-FileHash -LiteralPath $chrome -Algorithm SHA256).Hash.ToLowerInvariant()
+          $proof=@{actual_stock_chrome=$chrome;chrome_version=$version;chrome_sha256=$sha;signature_status=[string]$sig.Status;signature_subject=$sig.SignerCertificate.Subject;runner_os=$env:RUNNER_OS;actual_same_tab_gate=$gate.actual_independent_scope_sha256;physical_hardware_claim=$false;public=$false}
+          $proof | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $o 'actual-stock-chrome.json')
+          if ($env:RUNNER_OS -ne 'Windows' -or $sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'CN=Google LLC' -or $version -ne $gate.chrome_version -or $sha -ne $gate.chrome_sha256) {throw 'Exact admitted signed stock Chrome drift; no GPU gameplay claim'}
+          $env:VC_R206_MODE='direct'
+          $env:VC_R208_ACTUAL_ADMISSION_FILE=Join-Path $t 'actual-windows-webgpu-gate.json'
+          $env:VC_ACTUAL_CHROME_VERSION=$version;$env:NODE_PATH=Join-Path $t 'node_modules'
+          $env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1'
+          node (Join-Path $t 'runtime/run-actual-box-clock-canary.cjs') $chrome $env:VC_R208_ACTUAL_ADMISSION_FILE (Join-Path $o 'actual-clock-canary')
+          if ($LASTEXITCODE -ne 0) {throw 'Actual same signed Chrome freshness guard canary HOLD; no gameplay attempt'}
+          $canary=Get-Content (Join-Path $o 'actual-clock-canary/receipt.json') -Raw | ConvertFrom-Json
+          if (-not $canary.complete -or $canary.arms.Count -ne 3 -or -not $canary.arms[0].delivery.ok -or $canary.arms[1].delivery.ok -or $canary.arms[2].delivery.ok) {throw 'Actual freshness canary incomplete; no gameplay attempt'}
+          node (Join-Path $t 'runtime/run-actual-combined.cjs') (Join-Path $t 'site') (Join-Path $t 'assets') (Join-Path $t 'node_modules/three') $chrome (Join-Path $o 'actual') webgpu 844x390 2>&1 | Tee-Object -FilePath (Join-Path $o 'actual.log')
+          $rc=$LASTEXITCODE
+          "$rc" | Set-Content -Encoding ascii (Join-Path $o 'actual.exit')
+          if ($rc -ne 0) {throw "Actual WebGPU gameplay scope HOLD: $rc"}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r209k-actual-webgpu-stable-idle-box-844x390-private-not-public
+          path: |
+            ${{ runner.temp }}/r209k-actual/transfer-meta.json
+            ${{ runner.temp }}/r209k-actual/prior-run-meta.json
+            ${{ runner.temp }}/r209k-actual/prior-stage-meta.json
+            ${{ runner.temp }}/r209k-actual/actual-stock-chrome.json
+            ${{ runner.temp }}/r209k-actual/source-receipt.json
+            ${{ runner.temp }}/r209k-actual/actual-clock-canary/
+            ${{ runner.temp }}/r209k-actual/actual.log
+            ${{ runner.temp }}/r209k-actual/actual.exit
+            ${{ runner.temp }}/r209k-actual/actual/receipt.json
+            ${{ runner.temp }}/r209k-actual/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14
