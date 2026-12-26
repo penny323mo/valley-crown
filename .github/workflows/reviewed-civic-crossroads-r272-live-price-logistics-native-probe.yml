@@ -1,0 +1,52 @@
+name: R272 current priced logistics actual single-model native probe
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r272-live-price-logistics-native-probe/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r272-live-price-logistics-native-probe
+  cancel-in-progress: false
+jobs:
+  actual-native:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Actual sole reviewed marker and immutable donor source check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r272-live-price-logistics-native-probe
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          python3 - "$D" <<'PY'
+          import json,hashlib,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();x=json.loads((d/'approved.json').read_bytes())
+          assert x['schema']=='vc-r272-live-price-logistics-native-probe-approved-private-v1' and x['private'] and not x['public'] and not x['publish'] and x['checksum_manifest_sha256']==H(d/'SHA256SUMS') and x['actual_reference_pack_sha256']=='e0ac7ef80c85e14e829d170f2879c6fbc510ecffdd0d3c30f57d13c20e46dce3' and x['actual_live_native_telemetry_pending']
+          a=d/'actual-r272h-independent-gather-deposit-pass.json';q=json.loads(a.read_bytes());assert H(a)==x['actual_prior_r272h_gather_deposit_pass_sha256']=='4570a08b4a5ad448f1e6dffe988e600081e670c866581597c7891e1de996a0ee' and q['actual_native_exit']==0 and q['actual_native_checks']==275 and q['actual_deposit']['event']['tick']==56 and not q['public']
+          a=d/'actual-price-official-independent-pin.json';q=json.loads(a.read_bytes());assert H(a)=='503de7cb5c5b78629e8962001be951f8d0b62824c817dcb43c2336fc548970e3' and q['actual_independent_artifact_pass'] and q['actual_workflow_completed_success'] and q['actual_native_price_checks']==64 and q['pack']['sha256']=='e0ac7ef80c85e14e829d170f2879c6fbc510ecffdd0d3c30f57d13c20e46dce3' and not q['public']
+          PY
+      - name: Actual immutable safe pack and one private source-only alias
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r272-live-price-logistics-native-probe
+          command -v xvfb-run
+          bash "$D/run-native-probe.sh" "$RUNNER_TEMP/r272-live-logistics"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r272-live-price-logistics-native-probe-private-not-public
+          path: ${{ runner.temp }}/r272-live-logistics/actual/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,187 @@
+{
+  "activation": "61df5d8add189dd79706144112b13a48b355399d",
+  "actual_browser": false,
+  "actual_deposit": {
+    "after": {
+      "bank": [
+        115,
+        118,
+        32
+      ],
+      "cargo": 0,
+      "cell": [
+        66,
+        0
+      ],
+      "goal": [
+        61,
+        -6
+      ],
+      "home_entry": [
+        66,
+        0
+      ],
+      "iron_deposited": 8,
+      "job": 2,
+      "material": -1,
+      "mode": "gather",
+      "phase": "seek",
+      "stock": 2,
+      "stock_left": 104,
+      "tick": 56,
+      "work": 0.0,
+      "worker": 1
+    },
+    "before": {
+      "bank": [
+        115,
+        118,
+        24
+      ],
+      "cargo": 8,
+      "cell": [
+        66,
+        -1
+      ],
+      "goal": [
+        66,
+        0
+      ],
+      "home_entry": [
+        66,
+        0
+      ],
+      "iron_deposited": 0,
+      "job": 2,
+      "material": 2,
+      "mode": "gather",
+      "phase": "deliver",
+      "stock": 2,
+      "stock_left": 104,
+      "tick": 55,
+      "work": 2.5,
+      "worker": 1
+    },
+    "event": {
+      "amount": 8,
+      "crop_origin": -1,
+      "kind": 2,
+      "owner": 0,
+      "tick": 56,
+      "worker": 1
+    },
+    "real_return_path_seen": true
+  },
+  "actual_errors": false,
+  "actual_gather_authority_ticks_exact": 45,
+  "actual_gather_tick_range": [
+    12,
+    56
+  ],
+  "actual_geometry_states": [
+    {
+      "actors": 18,
+      "atlas_arrays_exact": 8,
+      "contacts": 14,
+      "tick": 1
+    },
+    {
+      "actors": 18,
+      "atlas_arrays_exact": 8,
+      "contacts": 14,
+      "tick": 11
+    },
+    {
+      "actors": 18,
+      "atlas_arrays_exact": 8,
+      "contacts": 14,
+      "tick": 36
+    },
+    {
+      "actors": 18,
+      "atlas_arrays_exact": 8,
+      "contacts": 14,
+      "tick": 56
+    }
+  ],
+  "actual_legacy_native_optout_preserved": true,
+  "actual_move_ticks_exact": 10,
+  "actual_native_checks": 275,
+  "actual_native_exit": 0,
+  "actual_paid": false,
+  "actual_pose_mismatch_ticks": 0,
+  "actual_positive_cargo": {
+    "bank": [
+      115,
+      110,
+      24
+    ],
+    "cargo": 8,
+    "cell": [
+      61,
+      -7
+    ],
+    "goal": [
+      66,
+      0
+    ],
+    "home_entry": [
+      66,
+      0
+    ],
+    "iron_deposited": 0,
+    "job": 2,
+    "material": 2,
+    "mode": "gather",
+    "phase": "deliver",
+    "stock": 2,
+    "stock_left": 112,
+    "tick": 36,
+    "work": 2.5,
+    "worker": 1
+  },
+  "actual_save_write": false,
+  "actual_standalone_game": false,
+  "actual_two_worlds_independent": true,
+  "actual_zero_refresh_boundary_rows": [
+    {
+      "actual_ordered_sight_exact": true,
+      "after_mismatch_count": 0,
+      "before_mismatch_count": 0,
+      "delta": 0.0,
+      "label": "select",
+      "native_and_cpu_authority_unchanged": true,
+      "pass": true,
+      "tick": 1
+    },
+    {
+      "actual_ordered_sight_exact": true,
+      "after_mismatch_count": 0,
+      "before_mismatch_count": 0,
+      "delta": 0.0,
+      "label": "move",
+      "native_and_cpu_authority_unchanged": true,
+      "pass": true,
+      "tick": 1
+    },
+    {
+      "actual_ordered_sight_exact": true,
+      "after_mismatch_count": 0,
+      "before_mismatch_count": 16,
+      "delta": 0.0,
+      "label": "gather",
+      "native_and_cpu_authority_unchanged": true,
+      "pass": true,
+      "tick": 11
+    }
+  ],
+  "archive_sha256": "1c88030833487342e5aed054691790b6de796dfa2e91014614d20989f3cde695",
+  "artifact": 17912525325,
+  "job": 160610331244,
+  "log_sha256": "cd912f9ea08f7057afce38d508c35c54c33ccc9819e808a3fce19ceca0fe4350",
+  "public": false,
+  "receipt_sha256": "134532cf84c0d36f47acf20a381691b412c11022b490e3191a8969f9546a9f72",
+  "run": 51947073941,
+  "schema": "vc-r272h-independent-actual-two-world-iron-cargo-deposit-v1",
+  "source_checksum_sha256": "c00c4de4b4e51104e9b95e0f58e6202b22e2beacf109d738c166c9cc859ff80e"
+}
