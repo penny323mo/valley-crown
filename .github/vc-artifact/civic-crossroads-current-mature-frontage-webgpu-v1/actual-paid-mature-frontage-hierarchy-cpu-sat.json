@@ -1,0 +1,194 @@
+{
+  "schema": "vc-actual-current-paid-mature-house-garrison-market-original-source-sat/2",
+  "actual_native_packet_sha256": "53bc0b591d9b100d9c45637dddf973acb920f25e86cda256fa6099debb27a3f5",
+  "actual_tick": 866,
+  "actual_native_paid_rows_verified": true,
+  "actual_full_triangle_sat": true,
+  "rows": [
+    {
+      "id": 0,
+      "kind": "housing",
+      "retained_original_stall_triangles": 0,
+      "total_triangles": 2014,
+      "actual_current_occupied_cells": 9,
+      "actual_world": [
+        56.1000022888184,
+        0,
+        7.65000009536743
+      ],
+      "actual_yaw": 0,
+      "authored_triangles": 2014,
+      "actual_local_bounds": [
+        [
+          -1.2100000381469727,
+          0,
+          -1.1200000047683716
+        ],
+        [
+          1.2100000381469727,
+          3.180000066757202,
+          1.190000057220459
+        ]
+      ],
+      "float32_minimum_triangle_area": 0.0005175002348423163,
+      "maxNormalError": 2.7287518467034033e-8,
+      "minLocalCentralStripClearance_m": 0.06499996185302725,
+      "outside_triangles": 0
+    },
+    {
+      "id": 1,
+      "kind": "housing",
+      "retained_original_stall_triangles": 0,
+      "total_triangles": 2014,
+      "actual_current_occupied_cells": 9,
+      "actual_world": [
+        7.65000009536743,
+        0,
+        56.1000022888184
+      ],
+      "actual_yaw": 0,
+      "authored_triangles": 2014,
+      "actual_local_bounds": [
+        [
+          -1.2100000381469727,
+          0,
+          -1.1200000047683716
+        ],
+        [
+          1.2100000381469727,
+          3.180000066757202,
+          1.190000057220459
+        ]
+      ],
+      "float32_minimum_triangle_area": 0.0005175002348423163,
+      "maxNormalError": 2.7287518467034033e-8,
+      "minLocalCentralStripClearance_m": 0.06499996185302725,
+      "outside_triangles": 0
+    },
+    {
+      "id": 4,
+      "kind": "barracks",
+      "retained_original_stall_triangles": 0,
+      "total_triangles": 1330,
+      "actual_current_occupied_cells": 21,
+      "actual_world": [
+        51.8500022888184,
+        0,
+        -10.2000007629395
+      ],
+      "actual_yaw": -1.57079637050629,
+      "authored_triangles": 1330,
+      "actual_local_bounds": [
+        [
+          -1.215000033378601,
+          0,
+          -2.059999942779541
+        ],
+        [
+          1.215000033378601,
+          3.4800000190734863,
+          2.0350000858306885
+        ]
+      ],
+      "float32_minimum_triangle_area": 0.0007000020921239525,
+      "maxNormalError": 2.853428426874416e-8,
+      "minLocalCentralStripClearance_m": 0.05999996662139884,
+      "outside_triangles": 0
+    },
+    {
+      "id": 5,
+      "kind": "barracks",
+      "retained_original_stall_triangles": 0,
+      "total_triangles": 1330,
+      "actual_current_occupied_cells": 21,
+      "actual_world": [
+        -10.2000007629395,
+        0,
+        51.8500022888184
+      ],
+      "actual_yaw": -3.14159250259399,
+      "authored_triangles": 1330,
+      "actual_local_bounds": [
+        [
+          -1.215000033378601,
+          0,
+          -2.059999942779541
+        ],
+        [
+          1.215000033378601,
+          3.4800000190734863,
+          2.0350000858306885
+        ]
+      ],
+      "float32_minimum_triangle_area": 0.0007000020921239525,
+      "maxNormalError": 2.853428426874416e-8,
+      "minLocalCentralStripClearance_m": 0.05999996662139884,
+      "outside_triangles": 0
+    },
+    {
+      "id": 8,
+      "kind": "market",
+      "retained_original_stall_triangles": 2182,
+      "total_triangles": 3512,
+      "actual_current_occupied_cells": 21,
+      "actual_world": [
+        67.1500015258789,
+        0,
+        5.10000038146973
+      ],
+      "actual_yaw": 0,
+      "authored_triangles": 1330,
+      "actual_local_bounds": [
+        [
+          -1.2000000476837158,
+          0,
+          -2.075000047683716
+        ],
+        [
+          1.2000000476837158,
+          3.2699999809265137,
+          2.059999942779541
+        ]
+      ],
+      "float32_minimum_triangle_area": 0.0007874984979636679,
+      "maxNormalError": 1.864732168677108e-8,
+      "minLocalCentralStripClearance_m": 0.04999995231628418,
+      "outside_triangles": 0
+    },
+    {
+      "id": 9,
+      "kind": "market",
+      "retained_original_stall_triangles": 2182,
+      "total_triangles": 3512,
+      "actual_current_occupied_cells": 21,
+      "actual_world": [
+        5.10000038146973,
+        0,
+        67.1500015258789
+      ],
+      "actual_yaw": 0,
+      "authored_triangles": 1330,
+      "actual_local_bounds": [
+        [
+          -1.2000000476837158,
+          0,
+          -2.075000047683716
+        ],
+        [
+          1.2000000476837158,
+          3.2699999809265137,
+          2.059999942779541
+        ]
+      ],
+      "float32_minimum_triangle_area": 0.0007874984979636679,
+      "maxNormalError": 1.864732168677108e-8,
+      "minLocalCentralStripClearance_m": 0.04999995231628418,
+      "outside_triangles": 0
+    }
+  ],
+  "original_authored_geometry": true,
+  "rendered": false,
+  "public": false,
+  "source_material_donor_sha256": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+  "actual_scanned_stone_manifest_sha256": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9"
+}

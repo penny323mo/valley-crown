@@ -1,0 +1,426 @@
+{
+  "activation": "613d949c26682b36fa386c6d93cc29729183ff0d",
+  "actual_camera_projected_scale_ratio": 2.4166666666666665,
+  "actual_close_camera_size": 12,
+  "actual_close_replay_native_receipt_sha256": "61e29bdf0a09ed16fdc6a60183c0ba4151b1ae65efdc3880b42167191cf26d80",
+  "actual_close_replay_native_stage_sha256": "2a7911bfce2ee6e0a14e04fecac624ad97c5002144e29061c4a1d656352b42cd",
+  "actual_error_lines": [
+    "ERROR: 9 resources still in use at exit (run with --verbose for details)."
+  ],
+  "actual_native_camera_verified": true,
+  "actual_native_checks": 58,
+  "actual_native_stage_strict_clean": false,
+  "actual_native_terrain_atlas_current_only": true,
+  "actual_normal_camera_size": 29,
+  "actual_prior_normal_paid_model_same": true,
+  "actual_same_native_authority": true,
+  "actual_terminal_fixture_cleanup_hold": true,
+  "artifact": 17900864516,
+  "files": {
+    "artifact-meta.json": {
+      "bytes": 759,
+      "sha256": "0e988c78178b2a4741f59fb64244ed6d72117eb9a0f6b06b65ca43f6ebcd76a5"
+    },
+    "job-meta.json": {
+      "bytes": 3367,
+      "sha256": "709d9a7f90b4af5bf57754c9c5359a7b822fd631c659cc9263e3be1b15ede377"
+    },
+    "results/actual-4/actual-armour-native.png": {
+      "bytes": 391444,
+      "sha256": "0f48ce9fb8a10f53863372031886f0f95cfe6fe0261b023116f39184b6e87ec4"
+    },
+    "results/actual-4/actual-armour-packet.json": {
+      "bytes": 1246904,
+      "sha256": "7c88d7ec7f89c1824072c427a5a05f9e7dd0eb183c1a180dae432876b9dc4411"
+    },
+    "results/actual-4/actual-armour-stage.json": {
+      "bytes": 804,
+      "sha256": "2a7911bfce2ee6e0a14e04fecac624ad97c5002144e29061c4a1d656352b42cd"
+    },
+    "results/actual-4/actual-native-before-paid.png": {
+      "bytes": 389497,
+      "sha256": "28db25e9b344becf93f4499235accd51c0bd2b9bc8bb5cd5817de4f7c188c939"
+    },
+    "results/actual-4/actual.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "results/actual-4/actual.log": {
+      "bytes": 50501,
+      "sha256": "78ae2db4154fc0ec0d4063d82a81f4564a14246f863fab7a41174a17db3b1f52"
+    },
+    "results/actual-4/paid-armour.json": {
+      "bytes": 535745,
+      "sha256": "84789c29fba0597edff659337381ae104af2716eea0a47ce0dbfccc2cdca858f"
+    },
+    "results/actual-4/paid-armour.png": {
+      "bytes": 487151,
+      "sha256": "eca1b1e7a4d52b6d14b87a40c8ac0ceabc512a52288c0f9d2d4c1aa11d043371"
+    },
+    "results/actual-4/paid-market.json": {
+      "bytes": 535684,
+      "sha256": "b851c22ca00b442e9f6c679a130a8d518fff8ba286584fafec32e5a949fca251"
+    },
+    "results/actual-4/paid-market.png": {
+      "bytes": 476448,
+      "sha256": "2e8c08e7082fa885740c9d5798a47e89c774f5d70f50ecf15937c5cb05f9006e"
+    },
+    "results/actual-4/receipt.json": {
+      "bytes": 45854,
+      "sha256": "61e29bdf0a09ed16fdc6a60183c0ba4151b1ae65efdc3880b42167191cf26d80"
+    },
+    "results/overlay.sha256": {
+      "bytes": 155,
+      "sha256": "544605a24f2cfc98fd2a280af74f4c068973dd34c26f7c82dc29863aea9219fc"
+    },
+    "results/packer.log": {
+      "bytes": 73,
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "run-meta.json": {
+      "bytes": 12807,
+      "sha256": "2cadbbc561831beee8f6501a7a636dec44bb4b90676d1cab106466e53b2c3f95"
+    }
+  },
+  "job": 160525373246,
+  "original_paid_armour_stage_sha256": "e0e63093f8b2e2aed448d0d498afbc5119611f53b38e4f80fdf57aa7b1fa6cfc",
+  "outer_bytes": 1816921,
+  "outer_sha256": "975ed38a20d34d7e4f352b178e78a9bcbb0d6c7bd3651a597168bdbb59e402d8",
+  "public": false,
+  "raw_browser_input": false,
+  "run": 51920189235,
+  "schema": "vc-independent-actual-current-close-camera-pin/1",
+  "stages": [
+    {
+      "actual_authorized_camera_actions": [
+        {
+          "accepted": true,
+          "pan": [
+            0.0,
+            0.0
+          ],
+          "request_id": 1,
+          "view": {
+            "basis": [
+              [
+                0.707106828689575,
+                0.0,
+                0.707106828689575
+              ],
+              [
+                0.499999970197678,
+                0.707106828689575,
+                -0.499999970197678
+              ],
+              [
+                -0.5,
+                0.70710676908493,
+                0.5
+              ]
+            ],
+            "far": 360.0,
+            "focus": [
+              60.3111534118652,
+              0.0,
+              -6.3281888961792
+            ],
+            "keep_aspect": 1,
+            "logical_rect": [
+              0.0,
+              0.0,
+              1168.0,
+              540.0
+            ],
+            "near": 0.0500000007450581,
+            "orthographic_size": 14.5,
+            "position": [
+              34.1482009887695,
+              37.0,
+              19.8347625732422
+            ]
+          },
+          "zoom": 0.5
+        },
+        {
+          "accepted": true,
+          "pan": [
+            0.0,
+            0.0
+          ],
+          "request_id": 2,
+          "view": {
+            "basis": [
+              [
+                0.707106828689575,
+                0.0,
+                0.707106828689575
+              ],
+              [
+                0.499999970197678,
+                0.707106828689575,
+                -0.499999970197678
+              ],
+              [
+                -0.5,
+                0.70710676908493,
+                0.5
+              ]
+            ],
+            "far": 360.0,
+            "focus": [
+              60.3111534118652,
+              0.0,
+              -6.3281888961792
+            ],
+            "keep_aspect": 1,
+            "logical_rect": [
+              0.0,
+              0.0,
+              1168.0,
+              540.0
+            ],
+            "near": 0.0500000007450581,
+            "orthographic_size": 12.0,
+            "position": [
+              34.1482009887695,
+              37.0,
+              19.8347625732422
+            ]
+          },
+          "zoom": 0.827586206896552
+        },
+        {
+          "accepted": true,
+          "pan": [
+            -311.291961669922,
+            160.635314941406
+          ],
+          "request_id": 3,
+          "view": {
+            "basis": [
+              [
+                0.707106828689575,
+                0.0,
+                0.70710676908493
+              ],
+              [
+                0.500000059604645,
+                0.70710676908493,
+                -0.50000011920929
+              ],
+              [
+                -0.499999910593033,
+                0.70710688829422,
+                0.5
+              ]
+            ],
+            "far": 360.0,
+            "focus": [
+              51.8499984741211,
+              0.0,
+              -7.64999485015869
+            ],
+            "keep_aspect": 1,
+            "logical_rect": [
+              0.0,
+              0.0,
+              1168.0,
+              540.0
+            ],
+            "near": 0.0500000007450581,
+            "orthographic_size": 12.0,
+            "position": [
+              25.687047958374,
+              37.0,
+              18.5129547119141
+            ]
+          },
+          "zoom": 1.0
+        }
+      ],
+      "actual_model_tick": 866,
+      "actual_native_frame": true,
+      "actual_native_terrain_atlas_size": [
+        39,
+        39
+      ],
+      "actual_same_authority": true,
+      "actual_session": 1,
+      "exact_original_png_bytes": 487151,
+      "id": 37,
+      "independent_projected_logical": [
+        584.000055001648,
+        269.9996044040356
+      ],
+      "kind": "armour",
+      "name": "paid-armour",
+      "original_native_png_sha256": "eca1b1e7a4d52b6d14b87a40c8ac0ceabc512a52288c0f9d2d4c1aa11d043371",
+      "packet_bytes": 535745,
+      "packet_sha256": "84789c29fba0597edff659337381ae104af2716eea0a47ce0dbfccc2cdca858f",
+      "public": false,
+      "raw_browser_input": false,
+      "target_projected_armour_height_css": 34.1726955837674,
+      "target_projected_logical": [
+        584.000061035156,
+        269.999603271484
+      ],
+      "view": {
+        "basis": [
+          [
+            0.707106828689575,
+            0.0,
+            0.70710676908493
+          ],
+          [
+            0.500000059604645,
+            0.70710676908493,
+            -0.50000011920929
+          ],
+          [
+            -0.499999910593033,
+            0.70710688829422,
+            0.5
+          ]
+        ],
+        "far": 360.0,
+        "focus": [
+          51.8499984741211,
+          0.0,
+          -7.64999485015869
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0.0,
+          0.0,
+          1168.0,
+          540.0
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 12.0,
+        "position": [
+          25.687047958374,
+          37.0,
+          18.5129547119141
+        ]
+      }
+    },
+    {
+      "actual_authorized_camera_actions": [
+        {
+          "accepted": true,
+          "pan": [
+            892.545654296875,
+            -57.3752593994141
+          ],
+          "request_id": 4,
+          "view": {
+            "basis": [
+              [
+                0.707106709480286,
+                0.0,
+                0.707106828689575
+              ],
+              [
+                0.5,
+                0.707106828689575,
+                -0.499999910593033
+              ],
+              [
+                -0.500000059604645,
+                0.70710676908493,
+                0.499999970197678
+              ]
+            ],
+            "far": 360.0,
+            "focus": [
+              67.150016784668,
+              0.0,
+              5.10000228881836
+            ],
+            "keep_aspect": 1,
+            "logical_rect": [
+              0.0,
+              0.0,
+              1168.0,
+              540.0
+            ],
+            "near": 0.0500000007450581,
+            "orthographic_size": 12.0,
+            "position": [
+              40.9870681762695,
+              37.0,
+              31.2629528045654
+            ]
+          },
+          "zoom": 1.0
+        }
+      ],
+      "actual_model_tick": 866,
+      "actual_native_frame": true,
+      "actual_native_terrain_atlas_size": [
+        39,
+        39
+      ],
+      "actual_same_authority": true,
+      "actual_session": 1,
+      "exact_original_png_bytes": 476448,
+      "id": 8,
+      "independent_projected_logical": [
+        583.9992527364318,
+        270.0005451440383
+      ],
+      "kind": "market",
+      "name": "paid-market",
+      "original_native_png_sha256": "2e8c08e7082fa885740c9d5798a47e89c774f5d70f50ecf15937c5cb05f9006e",
+      "packet_bytes": 535684,
+      "packet_sha256": "b851c22ca00b442e9f6c679a130a8d518fff8ba286584fafec32e5a949fca251",
+      "public": false,
+      "raw_browser_input": false,
+      "target_projected_armour_height_css": 0.0,
+      "target_projected_logical": [
+        583.999328613281,
+        270.000518798828
+      ],
+      "view": {
+        "basis": [
+          [
+            0.707106709480286,
+            0.0,
+            0.707106828689575
+          ],
+          [
+            0.5,
+            0.707106828689575,
+            -0.499999910593033
+          ],
+          [
+            -0.500000059604645,
+            0.70710676908493,
+            0.499999970197678
+          ]
+        ],
+        "far": 360.0,
+        "focus": [
+          67.150016784668,
+          0.0,
+          5.10000228881836
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0.0,
+          0.0,
+          1168.0,
+          540.0
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 12.0,
+        "position": [
+          40.9870681762695,
+          37.0,
+          31.2629528045654
+        ]
+      }
+    }
+  ],
+  "webgpu_rendered": false
+}

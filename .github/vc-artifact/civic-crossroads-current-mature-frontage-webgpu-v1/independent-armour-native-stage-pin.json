@@ -1,0 +1,31 @@
+{
+  "schema": "vc-independent-actual-paid-armour-native-stage-pin/1",
+  "actual_native_stage_verified": true,
+  "actual_native_stage_strict_clean": true,
+  "count": 4,
+  "tick": 866,
+  "native_actor_id": 37,
+  "actual_paid_native_receipt_sha256": "283d9bc5c0cd00e0959ee5e87df41dc8cbfdd1f7c030ea1dbd2b1c4a6cbaa603",
+  "actual_native_run": 51917737333,
+  "actual_native_job": 160517491435,
+  "artifact_id": 17900775422,
+  "outer_bytes": 1239902,
+  "outer_sha256": "71bd9b8caa125fdcda8b12d5545031bfaf6ddf70db5d93cb4bac94c64337cbd8",
+  "actual_independent_full_audit_sha256": "9973d5331388cf1585be1361d3c99ec6a3f12fe0af0aea41895b06bcbc591cf4",
+  "actual_later_static_ram_wire_log_hold": true,
+  "files": {
+    "actual-armour-stage.json": {
+      "bytes": 803,
+      "sha256": "e0e63093f8b2e2aed448d0d498afbc5119611f53b38e4f80fdf57aa7b1fa6cfc"
+    },
+    "actual-armour-packet.json": {
+      "bytes": 1246898,
+      "sha256": "53bc0b591d9b100d9c45637dddf973acb920f25e86cda256fa6099debb27a3f5"
+    },
+    "actual-armour-native.png": {
+      "bytes": 391640,
+      "sha256": "cc9f64cfc69fe413b708286a2d44806a03a1d9be43994e525f7ffcef14283214"
+    }
+  },
+  "public": false
+}
