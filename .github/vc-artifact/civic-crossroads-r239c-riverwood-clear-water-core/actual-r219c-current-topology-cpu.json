@@ -1,0 +1,63 @@
+{
+  "schema": "vc-r224-real-native-current-topology-cpu/1",
+  "actualGpuRender": false,
+  "public": false,
+  "frames": [
+    {
+      "label": "scouted-water",
+      "actualPacketSha256": "02f638f0c76d050927876406d44ae0f3a0b6f6e20a9dc5c4bd67baf65b93807c",
+      "tick": 78,
+      "water": {
+        "knownCells": 6469,
+        "currentCells": 6469,
+        "triangles": 13568,
+        "unknownGeometry": false,
+        "hex": false,
+        "currentWaterCells": 21,
+        "currentWaterVertices": 525,
+        "currentBankVertices": 266,
+        "currentLandWaterSharedEdges": 27,
+        "actualWaterSubdivisions": 4,
+        "noNewWaterCells": true
+      },
+      "relief": {
+        "actualCurrentReliefCells": 0,
+        "actualReliefTriangles": 0,
+        "uniqueVertices": 0,
+        "boundaryVertices": 0,
+        "maxHeight": 0.006,
+        "divisions": 3,
+        "unknownGeometry": false,
+        "logicalHeightUnchanged": true
+      }
+    },
+    {
+      "label": "scouted-relief",
+      "actualPacketSha256": "b1c683481455fcb17a3a7589aa5001ca1cd6bbdd98d9484a413902262ad62faa",
+      "tick": 153,
+      "water": {
+        "knownCells": 7046,
+        "currentCells": 6284,
+        "triangles": 14392,
+        "unknownGeometry": false,
+        "hex": false,
+        "currentWaterCells": 10,
+        "currentWaterVertices": 250,
+        "currentBankVertices": 92,
+        "currentLandWaterSharedEdges": 10,
+        "actualWaterSubdivisions": 4,
+        "noNewWaterCells": true
+      },
+      "relief": {
+        "actualCurrentReliefCells": 87,
+        "actualReliefTriangles": 1566,
+        "uniqueVertices": 856,
+        "boundaryVertices": 144,
+        "maxHeight": 0.7057893872261047,
+        "divisions": 3,
+        "unknownGeometry": false,
+        "logicalHeightUnchanged": true
+      }
+    }
+  ]
+}

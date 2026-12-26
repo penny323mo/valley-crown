@@ -1,0 +1,58 @@
+{
+  "schema": "vc-r239c-current-clear-water-core-cpu/1",
+  "rows": [
+    {
+      "file": "recovery-r219e-riverwood-actual-forecourt-shader-source/actual-d30df63-first/results/actual-4/scouted-water-packet.json",
+      "source_packet_sha256": "72949d990facdc1b5b7786c5f6662cb1aeeef7cf9b67cfb5d73bc9963620cbe4",
+      "actual_tick": 125,
+      "current_water_cells": 117,
+      "exact_positions_normals_and_flow": true,
+      "actualOldCore80Vertices": 1940,
+      "actualNewCore80Vertices": 2335,
+      "actualOldCore95Vertices": 1782,
+      "actualNewCore95Vertices": 2270,
+      "actualOldShoulderVertices": 919,
+      "actualNewShoulderVertices": 543,
+      "actualBoundaryVertices": 470,
+      "zeroHiddenInfluence": true,
+      "wetUnionUnchanged": true,
+      "actual_gpu": false
+    },
+    {
+      "file": "recovery-r237-riverwood-adaptive-shadow-resolution-source/actual-653d491-first/native/village-river-corridor-packet.json",
+      "source_packet_sha256": "57f1d34dd97f2fef9e9c56212b12abeb60a677dbef56f9c084dddaa7a189efe9",
+      "actual_tick": 416,
+      "current_water_cells": 66,
+      "exact_positions_normals_and_flow": true,
+      "actualOldCore80Vertices": 1033,
+      "actualNewCore80Vertices": 1282,
+      "actualOldCore95Vertices": 935,
+      "actualNewCore95Vertices": 1242,
+      "actualOldShoulderVertices": 575,
+      "actualNewShoulderVertices": 337,
+      "actualBoundaryVertices": 292,
+      "zeroHiddenInfluence": true,
+      "wetUnionUnchanged": true,
+      "actual_gpu": false
+    },
+    {
+      "file": "recovery-r237-riverwood-adaptive-shadow-resolution-source/actual-653d491-first/native/paid-home-packet.json",
+      "source_packet_sha256": "418221480f5f975675bba3ce6c9666ba5ec7266f36df94ba1e5842c55ec6317e",
+      "actual_tick": 327,
+      "current_water_cells": 0,
+      "exact_positions_normals_and_flow": true,
+      "actualOldCore80Vertices": 0,
+      "actualNewCore80Vertices": 0,
+      "actualOldCore95Vertices": 0,
+      "actualNewCore95Vertices": 0,
+      "actualOldShoulderVertices": 0,
+      "actualNewShoulderVertices": 0,
+      "actualBoundaryVertices": 0,
+      "zeroHiddenInfluence": true,
+      "wetUnionUnchanged": true,
+      "actual_gpu": false
+    }
+  ],
+  "actual_gpu": false,
+  "public": false
+}

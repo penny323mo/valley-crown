@@ -1,0 +1,9 @@
+import fs from 'node:fs';import {createHash} from 'node:crypto';import {actualRiverwoodTerrain,buildRiverwoodKnownGeometry} from './riverwood-current-water-topology.mjs';import {currentNaturalRiverField} from './current-natural-river-field.mjs';
+const h=b=>createHash('sha256').update(b).digest('hex'),rows=[];
+for(const file of process.argv.slice(2)){
+ const raw=fs.readFileSync(file),s=JSON.parse(raw),t=actualRiverwoodTerrain(s),data=buildRiverwoodKnownGeometry(t),a=currentNaturalRiverField(t,data,false),b=currentNaturalRiverField(t,data,true);
+ if(h(Buffer.from(a.position.buffer))!==h(Buffer.from(b.position.buffer))||h(Buffer.from(a.normal.buffer))!==h(Buffer.from(b.normal.buffer))||h(Buffer.from(a.direction.buffer))!==h(Buffer.from(b.direction.buffer))||!b.evidence.noNewWetGeometry||b.evidence.maxSharedAttributeDelta!==0||b.evidence.unknownInfluencedVertices!==0)throw Error('exact source geometry/authority changed');
+ if(data.currentWaterCells>0&&!(b.evidence.actualCore80Vertices>a.evidence.actualCore80Vertices*1.2&&b.evidence.actualCore95Vertices>a.evidence.actualCore95Vertices))throw Error('no actual defined water interior gain');
+ rows.push({file,source_packet_sha256:h(raw),actual_tick:s.tick,current_water_cells:data.currentWaterCells,exact_positions_normals_and_flow:true,actualOldCore80Vertices:a.evidence.actualCore80Vertices,actualNewCore80Vertices:b.evidence.actualCore80Vertices,actualOldCore95Vertices:a.evidence.actualCore95Vertices,actualNewCore95Vertices:b.evidence.actualCore95Vertices,actualOldShoulderVertices:a.evidence.actualVisualShoulderVertices,actualNewShoulderVertices:b.evidence.actualVisualShoulderVertices,actualBoundaryVertices:b.evidence.actualExactDryBoundaryVertices,zeroHiddenInfluence:true,wetUnionUnchanged:true,actual_gpu:false})
+}
+console.log(JSON.stringify({schema:'vc-r239c-current-clear-water-core-cpu/1',rows,actual_gpu:false,public:false},null,2))
