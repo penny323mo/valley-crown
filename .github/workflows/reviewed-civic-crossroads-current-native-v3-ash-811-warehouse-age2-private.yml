@@ -1,0 +1,518 @@
+name: Actual current V3 Ash 811 ordinary actual AgeII paid warehouse complete warm Save private
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-single-paid-physical-cold-private/approved-warehouse-age2.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-native-v3-ash-811-warehouse-age2-private
+  cancel-in-progress: false
+jobs:
+  actual-windows-live:
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {viewport: 844x390, mode: paid-cold, runtime: runtime}
+    timeout-minutes: 120
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: "false"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact prior private activation and source checksum gates
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSFER_ID: "17908731345"
+          TRANSFER_SHA: "df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c"
+          MANIFEST_SHA: "18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb"
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-current-integrated-706-three-paid-cold-private
+          X=.github/vc-artifact/civic-crossroads-current-integrated-706-three-paid-cold-r2-private
+          Q=.github/vc-artifact/civic-crossroads-current-native-stage-actual-live-717-r4-utf8-private
+          F=.github/vc-artifact/civic-crossroads-current-six-flag-actual-live-724-private
+          M=.github/vc-artifact/civic-crossroads-current-native-five-stage-road-flag-727-single-paid-private
+          C=.github/vc-artifact/civic-crossroads-current-native-five-stage-road-flag-727-single-paid-cold-private
+          N=.github/vc-artifact/civic-crossroads-current-native-v25-ash-800-scout-retreat-private
+          V=.github/vc-artifact/civic-crossroads-current-native-v3-ash-800-single-paid-private
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-single-paid-physical-cold-private/approved-warehouse-age2.json" ]]
+          (cd "$V";sha256sum -c SHA256SUMS)
+          W=.github/vc-artifact/civic-crossroads-current-native-v3-ash-811-single-paid-physical-cold-private
+          (cd "$W";sha256sum -c SHA256SUMS)
+          python "$W/verify-811-marker.py" "$W"
+          python - "$W" <<'PY_DOWNLOAD_RETRY'
+          from pathlib import Path
+          import hashlib,json,sys
+          d=Path(sys.argv[1]);H=lambda b:hashlib.sha256(b).hexdigest()
+          r=json.loads((d/'approved-download-retry.json').read_bytes());assert r=={'schema': 'vc-private-current-811-physical-cold-download-gate-retry/1', 'private': True, 'public': False, 'publish': False, 'actual_live_pending': True, 'prior_workflow_sha256': 'ee9dda63124809b4d082e24e3db56711492a3c8b06e117fc2020e80bcc791bc5', 'prior_approved_sha256': 'c977ed1d09789a79f707e481088200d3e7dc57ef0964c60c77ce50189bb735ef', 'prior_checksum_manifest_sha256': 'b332a574d03d7634cdad2bf33347443ac1fcdb3a609a1582aa058a475ffdcb30', 'actual_prior_prebrowser_hold': {'run': 51998851889, 'job': 160774056693, 'artifact': 17931247833, 'bytes': 25838, 'sha256': '836b05e4b59451c8257e0586904a4d836268bf50635815a2fbebf805234c5390', 'actual_browser_attempted': False, 'actual_stage': 'first warehouse native archive download or shell byte/hash comparison, silent exit1; first exact metadata fetched, no next artifact metadata'}}
+          assert H((d/'approved.json').read_bytes())==r['prior_approved_sha256'] and H((d/'SHA256SUMS').read_bytes())==r['prior_checksum_manifest_sha256']
+          PY_DOWNLOAD_RETRY
+          python - "$W" <<'PY_WAREHOUSE'
+          from pathlib import Path
+          import hashlib,json,sys
+          d=Path(sys.argv[1]);H=lambda b:hashlib.sha256(b).hexdigest()
+          r=json.loads((d/'approved-warehouse-age2.json').read_bytes());assert r=={'schema': 'vc-private-current-811-actual-age2-warehouse-warm-activation/1', 'private': True, 'public': False, 'publish': False, 'actual_warehouse_live_pending': True, 'actual_physical_cold_claim': False, 'actual_previous_811_physical_cold_pending_separate': True, 'actual_manifest_sha256': '74855b8599d49c28931d5240d4a18914ffed17c3792897760b5955e8ca77b873', 'actual_expected_warehouse_fee': [0, 65, 10], 'actual_expected_age2_fee': [80, 60, 30], 'actual_expected_prior_barracks_fee': [0, 70, 0], 'prior_download_retry_marker_sha256': 'c7a3069eeb5486fbf9fbd2eed33bb33a9a927970dd8c7e38c82c601c5873f321', 'prior_workflow_sha256': 'ad3eccbc13743299f785bc22a5f5ae48ba30d3f8b43b7b5818cfbc5b38f7ee39', 'actual_warehouse_helper_sha256': 'e078eff68dc3e3fbc5f43926513d4bb19f2f8cf1d991572d449cc1109d93c9e0', 'actual_warehouse_driver_sha256': '77e2210edc21c12b8b091ee6201c610277a5c377cb0d63c889bc2218f6d1680f'}
+          assert H((d/'approved-download-retry.json').read_bytes())==r['prior_download_retry_marker_sha256']
+          assert H((d/'actual-warehouse-ordinary-age2.cjs').read_bytes())==r['actual_warehouse_helper_sha256'] and H((d/'run-static-actual-warehouse-age2.cjs').read_bytes())==r['actual_warehouse_driver_sha256']
+          PY_WAREHOUSE
+          python - "$V" "$N" <<'PYV3MARK'
+          from pathlib import Path
+          import json,hashlib,sys
+          v,n=map(Path,sys.argv[1:]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();a=json.loads((v/'approved.json').read_bytes())
+          retry=json.loads((v/'approved-retry.json').read_bytes())
+          assert H(v/'approved.json')=='81cc86d71ea6f545dcaae56d6a46377d6adc566b0c4399df375a15ed301e082a'
+          assert retry=={'schema':'vc-private-v3-ash-800-single-paid-quote-retry/1','private':True,'public':False,'publish':False,'actual_live_pending':True,'prior_approved_sha256':H(v/'approved.json'),'prior_workflow_sha256':'167d62a65f2500ca80ba69d3974d5759c775a5b74abc32799d0f9d8ab06bfeaf','checksum_manifest_sha256':H(v/'SHA256SUMS'),'actual_prior_prebrowser_failure':{'run':51991646163,'job':160751035705,'artifact':17928658153,'bytes':22533,'sha256':'5298b3291f5525d85595aef95d6cd9d583c859619a89249bd398205fa2ebab9a','actual_browser_attempted':False,'cause':'missing PowerShell closing single quote'}}
+          assert H(v/'approved-retry.json')=='c0e72de4b5aed29acba431e6f7d813b4eb934393387bcd8779b77cc42aa472f4'
+          title_refresh=json.loads((v/'approved-title-refresh.json').read_bytes())
+          assert title_refresh=={'schema': 'vc-private-v3-ash-800-single-paid-title-refresh-retry/1', 'private': True, 'public': False, 'publish': False, 'actual_live_pending': True, 'prior_quote_retry_sha256': 'c0e72de4b5aed29acba431e6f7d813b4eb934393387bcd8779b77cc42aa472f4', 'prior_driver_sha256': '96939b9eb65a6d221f03806ebe69c603ff86cc3762aae700f5cb011d74aede4b', 'actual_title_refresh_driver_sha256': 'b12e8f84a2c729f3e8c8dfda024caef689e4a7ee34c238f1f4c1b04442ff5da2', 'actual_prior_browser_hold': {'run': 51992388113, 'job': 160753402410, 'artifact': 17929641120, 'bytes': 346438, 'sha256': '83fe737daa1bf45bd9b546e64fc46546d1166673446639f80473f11e06b82ea1', 'receipt_sha256': 'ff60226e880d306b69859230d9f2d8f7c0c9e88f395fb8367bcf82f7018cbc34', 'actual_new_game': False, 'actual_title_accepted_actions': 4, 'cause': 'Actual title observation stale; no physical tap'}}
+          assert H(v/'run-static-actual-three-build-cold-title-refresh.cjs')==title_refresh['actual_title_refresh_driver_sha256']
+          assert a['schema']=='vc-private-actual-native-v3-ash-800-single-paid-warm-activation/1' and a['private'] is True and a['public'] is False and a['publish'] is False and a['actual_live_v3_milestones_pending'] and a['actual_single_paid_warm_scope_only'] and not a['actual_cold_claim'] and not a['actual_three_paid_claim']
+          assert a['checksum_manifest_sha256']==H(v/'SHA256SUMS') and H(v/'bind-v3.py')=='9d7b5dc719735c55c5c13865434773133b17ce47b7863e6537b535bcc506670b' and H(v/'independent-v3-pin.json')=='2adcc2769f7b10417178854c68dd2f93881ef2ecfe4254c25dfdad2aa4f17718'
+          assert H(n/'approved-retry.json')=='97c07cf8f84ff78c3edbf17eb6f969766bb6ff815789219131585c1268ea6ebe' and H(n/'SHA256SUMS')=='06ac09831b4e3f0a74db5c67eb3ef21ca8ae49b3d4855a078bf50ac9469b590c'
+          assert a['actual_manifest_sha256']==H(v/'actual-v3-ash-800-candidate-manifest.json')=='66093cd865173a8fd78374afb4ce5fceb783eea43a9f03a6c7302bec325efc7b' and a['actual_pck_sha256']=='0185bfba02523538ef8a26d7c682bffba5dc43b62755b6456221e5b257994294'
+          assert H(v/'actual-three-build.cjs')==a['actual_helper_sha256'] and H(v/'run-static-actual-three-build-cold.cjs')==a['actual_driver_sha256']
+          PYV3MARK
+          (cd "$N";sha256sum -c SHA256SUMS)
+          python - "$N" <<'PY800MARK'
+          from pathlib import Path
+          import json,hashlib,sys
+          p=Path(sys.argv[1]);H=lambda x:hashlib.sha256(x.read_bytes()).hexdigest();a=json.loads((p/'approved-retry.json').read_bytes())
+          assert H(p/'approved.json')=='16830de18f4c6d11eef18fc645dbedf34580f0ef264a26a0ddecbf897ac8bb94'
+          assert a['actual_prior_prebrowser_failure']=={'run':51990160827,'job':160746311424,'artifact':17927749299,'bytes':18006,'sha256':'2dc0bf5a205afcb723055b9f6a96f8780eeca10535424dcc79cf205744a0fe33','actual_browser_attempted':False,'cause':'missing PowerShell closing single quote'}
+          assert a['schema']=='vc-private-v25-ash-800-live-scout-retreat-activation/1' and a['private'] and not a['public'] and not a['publish'] and a['actual_live_current_ash_pending'] and a['actual_v3_progress_profile_disabled']
+          assert a['checksum_manifest_sha256']==H(p/'SHA256SUMS') and a['actual_manifest_sha256']=='4ed968dc40cc015e146c7192f249884b539c507e6f226bf40c13d2e57355c1db'
+          assert H(p/'independent-pin.json')=='0443c15b791b2c720d159e843fb655d721aa80fe9e291e6970e3547083dd5bf3'
+          PY800MARK
+          python - "$M" "$C" <<'PY727COLD'
+          from pathlib import Path
+          import hashlib,json,sys
+          m,c=map(Path,sys.argv[1:]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();a=json.loads((c/'approved.json').read_bytes())
+          assert a['schema']=='vc-private-actual-native-two-source-727-single-paid-cold-activation/1' and a['private'] and not a['public'] and not a['publish'] and a['actual_single_paid_cold_scope_only'] and not a['actual_three_paid_regression_claim']
+          assert H(m/'approved.json')==a['prior_727_approved_sha256']=='27fd7a456ff60b6a2f541122e630426458f697a52860a9762c19164e887fe6d9' and H(m/'SHA256SUMS')==a['prior_727_checksum_sha256']=='16345e13207ffd561c8ab379c5d4bcc1955a7ba5e9fd97f204a70946133295c5'
+          assert a['prior_actual_717_single_artifact']==17926388660 and a['prior_actual_717_single_archive_sha256']=='2f854d166c8e7c0b55407458136f69be3c0305d6e2340640018a682a17d49400' and a['prior_actual_717_single_receipt_sha256']=='be0ee0119e27f8533c9a445fd5b00f50f953fff6992fe022836721844d9d98f0'
+          assert H(c/'SHA256SUMS')==a['checksum_manifest_sha256']=='260e7edeaa040486500da38628d599e9f2b5e312ddbcd8c863b9cf22bb5a70d4' and H(c/'run-static-actual-three-build-cold.cjs')==a['actual_cold_driver_sha256']=='15ca993a86bd02a80e484a4b3ed63a361fd722354440ad6c86f3f0f7019a8477' and H(m/'actual-three-build.cjs')==a['actual_single_helper_sha256']=='bb8874fc71427639ea5c55a4c24b0792509f1717a4df9599c5cad30d59a0a470'
+          assert a['actual_final_727_manifest_sha256']=='aaec578a6686e8f315be0d592ec5f08e241364216651fe92e817ca31f1ab9796' and a['actual_new_native_pck_sha256']=='0c770e83a76771b2a86d6c932cc982b9468904ccf11fc5eb14a6bad5f056b910'
+          PY727COLD
+          (cd "$F";sha256sum -c SHA256SUMS)
+          python - "$F" "$Q" <<'PYFLAGMARK'
+          from pathlib import Path
+          import hashlib,json,sys
+          f,q=map(Path,sys.argv[1:]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          m=json.loads((f/'approved.json').read_bytes())
+          assert m['schema']=='vc-private-current-six-flag-724-live-activation/1' and m['private'] is True and m['public'] is False and m['publish'] is False and m['actual_current_flag_ownership_pending'] is True
+          assert m['checksum_manifest_sha256']==H(f/'SHA256SUMS') and H(q/'approved.json')=='9a5b711c44c4b67b77293b29b5a6e4fd9614e870ed1c96d2502a802512cc27a6'
+          assert m['prior_717_manifest_sha256']=='40677241fbfeac19b79980784aa3b8bdba04ce7d5c39c43e1de5f849e2de89ae' and m['actual_final_724_manifest_sha256']=='fecde45e468e47bc70bb48952c7fa2a0bc06bd7584fdfc229867809545d4e32a' and m['native_pck_sha256']=='8822fc592f1f3cea03a2e4312684991fa334e8d05508c6876e8a9abf70bd8f9d'
+          assert H(f/'generate.py')=='34a92fadec799f812917e2150c287f39fa44830985602138e7ae628f143fc28e' and H(f/'bind-prospective-724.py')=='5a86c771571fdc2ae1f28ad4087efca420c3d3c643e9a4a585a17f932b4aea94' and H(f/'prospective-source-manifest.json')=='094d779ab79a098efa459d82faba166529c4b275169bf23edb1e61db68fe6430'
+          assert H(f/'actual-six-flag-factory-audit.json')=='cbba65482f32ee5a2917e3fe34088557f477140e498f233be41589734678a91a' and H(f/'current-flag-family.mjs')=='5c0c72de861fa7d7ae5dea4337efa90eab18073725dd616c70079e69999d0b8f' and H(f/'frontier_team_landmark.gd')=='bf98686dfbfecc850610823c9a91368f162b7b64725f4ca8e7ae129efb279ca2'
+          assert H(f/'actual-flag-ownership.cjs')=='645cc8942a45d77c78abd3118f5f5fb0747d9b9dd9cf9f4d4ec10f61a1b9e491' and H(f/'actual-flag-roi.cjs')=='bc6574f10ee75eedd9ddd16ea2f4c56eb65994c05326f999a10c478e2b08613b' and H(f/'run-static-actual-flag.cjs')=='5bb28873a5c4b245584dbb8b56e08e6f8a25cdd20f412185d1414177370e3b13'
+          PYFLAGMARK
+          python - "$F" "$M" <<'PY727MARK'
+          from pathlib import Path
+          import hashlib,json,sys
+          f,m=map(Path,sys.argv[1:]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();a=json.loads((m/'approved.json').read_bytes())
+          assert a['schema']=='vc-private-actual-native-two-source-727-single-paid-mature-activation/1' and a['private'] and not a['public'] and not a['publish'] and a['actual_single_paid_scope_only'] and not a['actual_three_paid_regression_claim'] and not a['actual_cold_claim'] and a['checksum_manifest_sha256']==H(m/'SHA256SUMS')
+          assert H(f/'approved.json')==a['prior_724_approved_sha256']=='e8875fda774d8391c27d11ddee1bb371211be9a0c87e33ed6cdb2f7e5d24d57d' and H(f/'SHA256SUMS')==a['prior_724_checksum_sha256']=='8b61787ad3ac32ba68c926f83635cfc32eec4e76762546fb4d64966cbc7bdce3'
+          for line in (m/'SHA256SUMS').read_bytes().decode('ascii').splitlines():
+           h,n=line.split('  ',1);assert len(h)==64 and not n.startswith('/') and '..' not in n.split('/') and H(m/n)==h,n
+          assert H(m/'bind-two-source-private-product.py')=='3ad08bf74454f6183b98c667333705f62cd33a2dc2f337717fb4707d99dba65a' and H(m/'independent-two-source-official-pin.json')=='00b09bcd2d85c29a9ef0d34b915a2b36b8cfcb7a87bb20302cfc0e5b246bb294'
+          assert H(m/'actual-three-build.cjs')==a['actual_single_fixture_helper_sha256']=='bb8874fc71427639ea5c55a4c24b0792509f1717a4df9599c5cad30d59a0a470' and H(m/'run-static-actual-three-build-cold.cjs')==a['actual_single_fixture_driver_sha256']=='81c9c55a7dfbe7b68d3a58afe1b33160024a604cded2cb689c10eeaf893dac8c'
+          assert a['actual_final_727_manifest_sha256']=='aaec578a6686e8f315be0d592ec5f08e241364216651fe92e817ca31f1ab9796' and a['actual_new_native_pck_sha256']=='0c770e83a76771b2a86d6c932cc982b9468904ccf11fc5eb14a6bad5f056b910' and a['actual_new_native_artifact_sha256']=='f7625ea19bfc9b2b0eaec5b517b8adf3375e7e12cf301465958859790b637a25'
+          PY727MARK
+          (cd "$D";sha256sum -c SHA256SUMS)
+          (cd "$X";sha256sum -c SHA256SUMS)
+          python - "$X" "$D" <<'PYR2MARK'
+          from pathlib import Path
+          import json,hashlib,sys
+          x,d=map(Path,sys.argv[1:]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();m=json.loads((x/'approved.json').read_bytes());p=json.loads((x/'prior-actual-scoped-hold.json').read_bytes())
+          assert m['schema']=='vc-current-integrated-706-three-paid-cold-r2-activation/1' and m['private'] and not m['public'] and not m['publish'] and m['actual_product_bytes_unchanged'] and m['checksum_manifest_sha256']==H(x/'SHA256SUMS')
+          assert m['prior_checksum_manifest_sha256']==H(d/'SHA256SUMS')=='b38a257646588ff2c76f7c608a959e7e07bb263a6e1b7be457504c954541279e' and m['prior_approved_marker_sha256']==H(d/'approved.json')=='8cc67974fbc0f66489a9dcbd6081f9e8e304b496e5780f68f23a4ca2a2e77f66'
+          assert m['prior_actual_scoped_hold_sha256']==H(x/'prior-actual-scoped-hold.json')=='ca8819890538b08c97530d6be38986c0e64a86de23afcb4775a501857a74dddb' and p['actual_hosted_all_706_exact'] and p['actual_webgpu_opening'] and p['actual_strict_worker_endpoint'] and p['actual_no_paid_placement'] and p['actual_cold_not_tested'] and not p['actual_complete'] and not p['public'] and len(p['actual_three_native_red_preview_proofs'])==3
+          assert m['actual_fixture_helper_sha256']==H(x/'actual-three-build.cjs')=='73bc832ff0fbb7c76fea41d57e55d5b96d3f9797c9415396e6646812191bc543' and p['actual_archive']['id']==17918414864 and p['actual_archive']['sha256']=='c10df04c9a49b5a5acf98322e949f24a08d40b78ec12cf28ab1abf34d5d5f205' and p['actual_receipt_sha256']=='e3e3e37dbc0e51348d016abbe5f7077c783961557ab3d031cf887760c89513fd'
+          old=json.loads((d/'approved.json').read_bytes());assert m['actual_final_manifest_sha256']==old['actual_final_manifest_sha256']==p['actual_manifest_sha256']=='9c925a91a084f51d3133f53328e5284e88f6f24cf9a120300600777aeb5365b5' and m['actual_final_pck_sha256']==old['actual_final_pck_sha256']==p['actual_pck']['sha256']=='8ed9bae2cdd6a20bebbfd9998f5ccd6c5307a507514f6b89115513bd5708140d'
+          PYR2MARK
+          (cd "$Q";sha256sum -c SHA256SUMS)
+          python - "$Q" <<'PYR4MARK'
+          from pathlib import Path
+          import hashlib,json,sys
+          q=Path(sys.argv[1]);H=lambda n:hashlib.sha256((q/n).read_bytes()).hexdigest();m=json.loads((q/'approved.json').read_bytes())
+          assert m['schema']=='vc-private-actual-native-stage-717-live-activation/1' and m['private'] and not m['public'] and not m['publish'] and m['checksum_manifest_sha256']==H('SHA256SUMS')
+          assert m['actual_final_manifest_sha256']=='40677241fbfeac19b79980784aa3b8bdba04ce7d5c39c43e1de5f849e2de89ae' and m['actual_new_native_pck_sha256']=='8822fc592f1f3cea03a2e4312684991fa334e8d05508c6876e8a9abf70bd8f9d'
+          assert H('independent-actual-native-paid-stage-transport-official-pin.json')=='2ca89e51fb8b6b066b3819917070ca575a36402a2c9b71e159322ede72dd0473' and H('actual-three-build.cjs')=='cfd5695259b8c693fcfdb71546fbdbb2041ac0b39eba0dba58eb84b3b1874020' and H('run-static-actual-three-build-cold.cjs')=='b2f4edfdac98ac8a1fd779a0fb9781d7e612b4ea1c47498dbba27b178220f33f'
+          assert m['actual_frozen_receipt_sha256']=='4a01d5b606b882fe014a11d8d0327cf43830b9c0603c831709e0292af1087203' and m['actual_frozen_artifact_sha256']=='0e52b286714d0c1252f7cfd38b2986822f7d532fe6a339a1e222d5399452de62'
+          PYR4MARK
+          python - "$D" <<'PYMARK'
+          from pathlib import Path
+          import json,hashlib,sys
+          d=Path(sys.argv[1]);a=json.loads((d/'approved.json').read_bytes());H=lambda n:hashlib.sha256((d/n).read_bytes()).hexdigest()
+          assert a['schema']=='vc-current-integrated-706-three-paid-cold-activation/1' and a['checksum_manifest_sha256']==H('SHA256SUMS') and a['actual_final_donor_admission_sha256']==H('final-donor-admission.json') and a['actual_native_paid_audit_sha256']==H('final-native-paid-audit.json') and a['actual_native_official_pin_sha256']==H('final-native-official-pin.json') and a['private'] and not a['public'] and not a['publish']
+          z=json.loads((d/'final-donor-admission.json').read_bytes());assert z['actual_native_paid_route_subtype_admitted'] and z['actual_final_pck_sha256']==a['actual_final_pck_sha256'] and z['actual_expected_final_manifest_sha256']==a['actual_final_manifest_sha256']
+          PYMARK
+      - name: Verify actual transfer archive and exact stock signed Chrome
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSFER_ID: "17908731345"
+          TRANSFER_SHA: "df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c"
+          MANIFEST_SHA: "18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb"
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-current-integrated-706-three-paid-cold-private
+          B=.github/vc-artifact/civic-crossroads-safe-verified-art-selected-static-direct-endpoint-private
+          [[ "$(sha256sum "$B/SHA256SUMS" | cut -d' ' -f1)" == "60ab8841b3ee9e7f5d56bf4a4328107b9b07f98b751fb648f124a3692ba0d3d7" ]]
+          (cd "$B";sha256sum -c SHA256SUMS)
+          G=.github/vc-artifact/civic-crossroads-r272-premium-current-iron-gather-private
+          [[ "$(sha256sum "$G/SHA256SUMS" | cut -d' ' -f1)" == "fb97ec0ab797fd8c1c5ede3d20ed9241d48874f84aaab2ec8fa3bc077d60edff" ]]
+          (cd "$G";sha256sum -c SHA256SUMS)
+          O="$RUNNER_TEMP/integrated-727-source-art-single-windows";mkdir -p "$O"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$TRANSFER_ID" >"$O/transfer-meta.json"
+          python - "$O/transfer-meta.json" <<'PY'
+          import os,json,sys
+          p=json.load(open(sys.argv[1]));assert p['id']==int(os.environ['TRANSFER_ID']) and p['digest']=='sha256:'+os.environ['TRANSFER_SHA'] and p['name']=='civic-crossroads-r268c-actual-safe-device-recovery-exact-transfer-private' and p['workflow_run']['id']==51939379343 and p['workflow_run']['head_sha']=='931fd700c56384b311d9bab3784dcde6e34197ad' and not p['expired']
+          PY
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$TRANSFER_ID/zip" -o "$O/transfer.zip"
+          python "$B/verify-transfer.py" "$O/transfer.zip" "$O/transfer" "$TRANSFER_SHA" "$MANIFEST_SHA"
+          rm "$O/transfer.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17913940895" >"$O/actual-telemetry-meta.json"
+          python - "$O/actual-telemetry-meta.json" <<'PY2'
+          import json,sys
+          a=json.load(open(sys.argv[1]));assert a['id']==17913940895 and a['name']=='civic-crossroads-r272-live-price-logistics-official-exact-reference-NOT-PUBLIC' and a['size_in_bytes']==67454207 and a['digest']=='sha256:511020a8bd6fca42be847d88eaaafd6b17ff0cae3a3fe9e55c6c0cf9cabe3435' and a['workflow_run']['id']==51951549940 and a['workflow_run']['head_sha']=='0b923e384f5130fd5641a204d49d025c453b8d8d' and not a['expired']
+          PY2
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17913940895/zip" -o "$O/actual-telemetry.zip"
+          (cd "$O/transfer";npm ci --ignore-scripts --no-audit --no-fund)
+          python - "$O/transfer" <<'PY'
+          import sys,json
+          from pathlib import Path
+          p=Path(sys.argv[1]);a=json.loads((p/'runtime/npm-integrity-pins.json').read_bytes());q=json.loads((p/'package-lock.json').read_bytes())
+          for k,v in a.items():
+           x=q['packages']['node_modules/'+k];assert x['version']==v['version'] and x['integrity']==v['integrity']
+          PY
+          bash "$D/download-exact-source-assets.sh" "$D" "$O"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17922069555" >"$O/actual-stage-texture-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17922932720" >"$O/actual-stage-official-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17923647513" >"$O/actual-stage-frozen-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/160708067095" >"$O/actual-stage-frozen-job.json"
+          python - "$O" <<'PYR4ASSETS'
+          from pathlib import Path
+          import json,sys
+          o=Path(sys.argv[1]);t,a,f,j=[json.loads((o/n).read_bytes()) for n in ('actual-stage-texture-meta.json','actual-stage-official-meta.json','actual-stage-frozen-meta.json','actual-stage-frozen-job.json')]
+          assert t['id']==17922069555 and t['digest']=='sha256:5a1da45fd0546e71de72847ac845e64bfbec4feab0cbef23bf7a0cefdf46f7d9' and t['size_in_bytes']==1147205 and not t['expired']
+          assert a['id']==17922932720 and a['digest']=='sha256:3cf162d3022ba93388b3678d25a7476c02bf78550a0cefd90998d5ef9f87e5e0' and a['size_in_bytes']==67458543 and a['workflow_run']['id']==51976130654 and a['workflow_run']['head_sha']=='ea3567918c49fc71fdaf6c914d96cf9b43cbedcb' and not a['expired']
+          assert f['id']==17923647513 and f['digest']=='sha256:0e52b286714d0c1252f7cfd38b2986822f7d532fe6a339a1e222d5399452de62' and f['size_in_bytes']==948745 and f['workflow_run']['id']==j['run_id']==51978113676 and f['workflow_run']['head_sha']=='4f5b9eb46f39ab18c888d252530253a5c216bce6' and j['id']==160708067095 and j['conclusion']=='success' and j['status']=='completed' and not f['expired']
+          PYR4ASSETS
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 180 --max-filesize 1147205 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17922069555/zip" -o "$O/actual-stage-textures.zip"
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 67458543 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17922932720/zip" -o "$O/actual-stage-official.zip"
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 120 --max-filesize 948745 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17923647513/zip" -o "$O/actual-stage-frozen.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17896132360" >"$O/actual-six-flags-meta.json"
+          python - "$O/actual-six-flags-meta.json" <<'PYFLAGMETA'
+          import json,sys
+          x=json.load(open(sys.argv[1]))
+          assert x['id']==17896132360 and x['name']=='civic-crossroads-r213-actual-six-authored-flag-prototypes-private-not-public' and x['digest']=='sha256:855689d15ccb4d7994d1574e6288ea84d3940c365e253b46ac5fc44403456263' and x['size_in_bytes']==66502 and x['workflow_run']['id']==51907405870 and x['workflow_run']['head_sha']=='8998b09f935ccf63ebaed499d3dbc960a07c75f7' and not x['expired']
+          PYFLAGMETA
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 120 --max-filesize 66502 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17896132360/zip" -o "$O/actual-six-flags.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17927136705" >"$O/actual-two-source-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/160731052044" >"$O/actual-two-source-job.json"
+          python - "$O" <<'PY727META'
+          from pathlib import Path
+          import json,sys
+          p=Path(sys.argv[1]);m=json.loads((p/'actual-two-source-meta.json').read_bytes());j=json.loads((p/'actual-two-source-job.json').read_bytes())
+          assert m['id']==17927136705 and m['name']=='civic-crossroads-current-native-count-five-stage-private-official-exact-reference-NOT-PUBLIC' and m['size_in_bytes']==67464154 and m['digest']=='sha256:f7625ea19bfc9b2b0eaec5b517b8adf3375e7e12cf301465958859790b637a25' and m['workflow_run']['id']==j['run_id']==51985357437 and m['workflow_run']['head_sha']=='520cd0e1424a8e688546f204d9b72961d71e915d' and j['id']==160731052044 and j['status']=='completed' and j['conclusion']=='success' and not m['expired']
+          PY727META
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 67464154 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17927136705/zip" -o "$O/actual-two-source-official.zip"
+      - name: Exact current v25 native reference and original Ash geometry plus detached proof
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/integrated-727-source-art-single-windows"
+          D=.github/vc-artifact/civic-crossroads-native-12m-ash-daylight-identity-retry-private
+          (cd "$D";sha256sum -c SHA256SUMS)
+          for row in '17925271266 51981007009 160717223107 9935684 aeb4269e88ecc2f02993db3d7d18e6daeae7939c4f0badd578eadb2bc2881e70 9f091e7bf86e75290732085d096a3445ee61fef6 seat2' '17925365657 51981007009 160717223370 9957080 11b0d075ca0e079d8d41ab1f3aaf2b03c176494a6e2067161783465fc57b0d82 9f091e7bf86e75290732085d096a3445ee61fef6 seat3' '17928220331 51987653029 160738348666 67470278 e3ae7ed9ef71267824d569e2f3140e1dcf6f3314419b14e2cf18584c46c54b39 675683c1c96062157ae93dbd66f42dcdcf3a5566 native-v25' '17926831434 51985897513 160732768952 9177339 9c9d68bd0c25fbe8a3ac54d0874d5f7aa9339310b6cdfb3b8827992787848ffd a4042e5e07d4de04830aee2981fa1638aff8f0b2 ash-daylight';do
+            read -r aid rid jid size sha head label <<<"$row"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" >"$O/$label-meta.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$jid" >"$O/$label-job.json"
+            python - "$O" "$aid" "$rid" "$jid" "$size" "$sha" "$head" "$label" <<'PYV25META'
+          import sys,json
+          from pathlib import Path
+          p=Path(sys.argv[1]);aid,rid,jid,size=map(int,sys.argv[2:6]);sha,head,label=sys.argv[6:]
+          a=json.loads((p/(label+'-meta.json')).read_bytes());j=json.loads((p/(label+'-job.json')).read_bytes())
+          assert a['id']==aid and a['size_in_bytes']==size and a['digest']=='sha256:'+sha and a['workflow_run']['head_sha']==head and a['workflow_run']['id']==j['run_id']==rid and j['id']==jid and not a['expired'] and j['status']=='completed' and j['conclusion']=='success'
+          PYV25META
+            curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize "$size" -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" -o "$O/$label.zip"
+            printf '%s  %s\n' "$sha" "$O/$label.zip"|sha256sum -c -
+          done
+          python "$D/materialize-ash-source.py" "$O/seat2.zip" "$O/seat3.zip" "$O/ash-source"
+          python - "$O" <<'PYV25PROOF'
+          from pathlib import Path
+          import json,sys,hashlib,zipfile
+          p=Path(sys.argv[1]);H=lambda b:hashlib.sha256(b).hexdigest()
+          with zipfile.ZipFile(p/'ash-daylight.zip') as z:
+           assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+           b=z.read('detached-actual-ash/final-receipt.json')
+          assert H(b)=='de173be7b70c25fae5f7ea648ebc7bd9894de0b622702ef165752142632abd89'
+          d=json.loads(b);assert d['private'] and not d['public'] and not d['playable'] and not d['errors'] and not d['denied'] and len(d['roles'])==4
+          (p/'ash-daylight-proof.json').write_bytes(b)
+          PYV25PROOF
+      - name: Exact actual V3 native official reference and two terminal detached milestone proofs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/integrated-727-source-art-single-windows"
+          V=.github/vc-artifact/civic-crossroads-current-native-v3-ash-800-single-paid-private
+          mkdir "$O/native-v3" "$O/v3-proof"
+          cp "$V/independent-v3-pin.json" "$O/native-v3/independent-pin.json"
+          for row in '17929090350 51989862664 160745361019 67470910 381057c1ca8d1dc764ae777f4c0985a195c1f7a1c450fa5a7de7c1652d06cede 0400f260578bd11171502e052b471f9810d44ad5 native-v3' '17926973825 51987352072 160737375057 20107589 76e00a5c49e741c30723d607425c829ced0a477a8cbcb66e029979bb8fa5e286 2219e2dbec0d54f59abb7ba70ac9f8eb57dab29c four' '17926189985 51987352072 160737375571 5156679 fa9c584e0ab6dfe5ced5096783f3012abd2e9abf1c7f53bdc505a22a335ca335 2219e2dbec0d54f59abb7ba70ac9f8eb57dab29c warehouse';do
+            read -r aid rid jid size sha head label <<<"$row"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" >"$O/v3-$label-meta.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$jid" >"$O/v3-$label-job.json"
+            python - "$O" "$aid" "$rid" "$jid" "$size" "$sha" "$head" "$label" <<'PYV3META'
+          import sys,json
+          from pathlib import Path
+          p=Path(sys.argv[1]);aid,rid,jid,size=map(int,sys.argv[2:6]);sha,head,label=sys.argv[6:]
+          a=json.loads((p/('v3-'+label+'-meta.json')).read_bytes());j=json.loads((p/('v3-'+label+'-job.json')).read_bytes())
+          names={'native-v3':'civic-crossroads-current-native-count-stage-v3-ash-private-official-exact-reference-NOT-PUBLIC','four':'civic-crossroads-actual-native-stage-v3-work-progress-detached-webgpu-private-actual-webgpu-1168x540-four-private-not-public','warehouse':'civic-crossroads-actual-native-stage-v3-work-progress-detached-webgpu-private-actual-webgpu-1168x540-warehouse-private-not-public'}
+          assert a['name']==names[label] and a['id']==aid and a['size_in_bytes']==size and a['digest']=='sha256:'+sha and a['workflow_run']['head_sha']==head and a['workflow_run']['id']==j['run_id']==rid and j['id']==jid and not a['expired'] and j['status']=='completed' and j['conclusion']=='success'
+          PYV3META
+            if [[ "$label" == native-v3 ]];then dest="$O/native-v3/outer.zip";cp "$O/v3-$label-meta.json" "$O/native-v3/meta.json";cp "$O/v3-$label-job.json" "$O/native-v3/job.json";else dest="$O/v3-proof/$label.zip";fi
+            curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize "$size" -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" -o "$dest"
+            printf '%s  %s\n' "$sha" "$dest"|sha256sum -c -
+          done
+      - name: Verify exact native completed warehouse source and detached WebGPU proof archives
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/integrated-727-source-art-single-windows"
+          download() {
+            d="$O/$1";aid="$2";rid="$3";jid="$4";size="$5";digest="$6"
+            mkdir -p "$d"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" >"$d/meta.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$rid" >"$d/run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$jid" >"$d/job.json"
+            curl -fsSL --proto '=https' --proto-redir '=https' --max-time 180 --max-filesize "$size" -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" -o "$d/outer.zip"
+            python - "$d/outer.zip" "$size" "$digest" "$aid" <<'PY_EXACT_DOWNLOAD'
+          from pathlib import Path
+          import hashlib,sys
+          p=Path(sys.argv[1]);n=int(sys.argv[2]);h=sys.argv[3];aid=sys.argv[4]
+          b=p.read_bytes();actual=hashlib.sha256(b).hexdigest()
+          print(f"Actual archived transfer {aid}: bytes={len(b)} expected={n}; sha256={actual} expected={h}",flush=True)
+          assert len(b)==n and actual==h,(aid,len(b),n,actual,h)
+          PY_EXACT_DOWNLOAD
+          }
+          download warehouse-native 17927454861 51988739209 160741788613 12201830 2d2c73bb882933b9b6086f78826750593db10198394e0a0a2c1c47f7e7c8ace6
+          download warehouse-detached 17928694254 51991271896 160749848299 2434811 7b06c5563f76343b0d7940ba665c0dfcf0130a2471f65c05830c2bd8a0130913
+          download prior-v3-800 17931621124 51993313703 160756365311 3388460 b6fe6f4f1b7778cd417f56ee2b97d61ca61e835664ceaf5e77d805ca4989cb42
+          W=.github/vc-artifact/civic-crossroads-current-native-v3-ash-811-single-paid-physical-cold-private
+          python "$W/verify-811-marker.py" "$W" "$O/prior-v3-800"
+          download warden-v1 17930383008 51995487832 160763266387 3269875 aebd70332b9439d3c9d8514ede2cb7dcfdf7ef50978639e444e5ee4314a12ece
+          download warden-v2 17931189197 51997824330 160770716725 1257007 5d4381b56cc88a04c4aabb3d6797545d6874ae31868e1e505deb3f3f177de828
+          download prior-seeded-cold 17931288892 51997153893 160768586996 742755 3f0ed4dca9397aedfc1fc3085342d77ddd8a1d9d009ffe3332af53571f7bcd7e
+          python - "$O" <<'PY811'
+          from pathlib import Path
+          import json,hashlib,zipfile,sys
+          o=Path(sys.argv[1]);checks={
+           'warden-v1':(17930383008,51995487832,160763266387,'bd5b31eefb6b66d057ffa31a84c7a10c892f3107','civic-crossroads-original-warden-hall-close-pair-actual-webgpu-844x390-direct-private-not-public'),
+           'warden-v2':(17931189197,51997824330,160770716725,'a6005f6d623e60e23f7b706f23307548fb015c5f','civic-crossroads-original-warden-hall-v2-frozen-evidence-api-retry-actual-webgpu-844x390-direct-private-not-public'),
+           'prior-seeded-cold':(17931288892,51997153893,160768586996,'28c9b162dd859e929cd5a49c52bf71de25a45cbb','civic-crossroads-current-native-five-stage-road-flag-727-seeded-cold-lifecycle-repair-private-actual-webgpu-844x390-seeded-cold-lifecycle-repair-private-not-public')}
+          for n,(aid,rid,jid,head,name) in checks.items():
+           d=o/n;m,r,j=[json.loads((d/f).read_bytes())for f in ('meta.json','run.json','job.json')]
+           assert m['id']==aid and m['name']==name and not m['expired'] and m['workflow_run']['id']==r['id']==j['run_id']==rid and j['id']==jid and r['status']==j['status']=='completed' and r['conclusion']==j['conclusion']=='success' and m['workflow_run']['head_sha']==r['head_sha']==head
+           b=(d/'outer.zip').read_bytes();assert len(b)==m['size_in_bytes'] and hashlib.sha256(b).hexdigest()==m['digest'][7:]
+           with zipfile.ZipFile(d/'outer.zip') as z:
+            assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+            if n=='prior-seeded-cold':
+             q=z.read('actual/receipt.json');assert hashlib.sha256(q).hexdigest()=='bafa48521b69dfe98c9547e9f41551ce010d780600b0578458e0fc515eeeb0d2';(d/'receipt.json').write_bytes(q)
+          PY811
+      - name: Actual raw WebGPU one paid barracks plus genuine AgeII and ordinary warehouse current phases mature warm Save
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $o=Join-Path $env:RUNNER_TEMP 'integrated-727-source-art-single-windows'
+          $t=Join-Path $o 'transfer'
+          $gate=Get-Content (Join-Path $t 'actual-windows-webgpu-gate.json') -Raw | ConvertFrom-Json
+          $chrome=Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'
+          $sig=Get-AuthenticodeSignature -LiteralPath $chrome
+          $version=(Get-Item -LiteralPath $chrome).VersionInfo.ProductVersion
+          $sha=(Get-FileHash -LiteralPath $chrome -Algorithm SHA256).Hash.ToLowerInvariant()
+          $proof=@{actual_stock_chrome=$chrome;chrome_version=$version;chrome_sha256=$sha;signature_status=[string]$sig.Status;signature_subject=$sig.SignerCertificate.Subject;runner_os=$env:RUNNER_OS;actual_same_tab_gate=$gate.actual_independent_scope_sha256;physical_hardware_claim=$false;public=$false}
+          $proof | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $o 'actual-stock-chrome.json')
+          if ($env:RUNNER_OS -ne 'Windows' -or $sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'CN=Google LLC' -or $version -ne $gate.chrome_version -or $sha -ne $gate.chrome_sha256) {throw 'Exact admitted signed stock Chrome drift; no GPU gameplay claim'}
+          $env:VC_R206_MODE='${{ matrix.mode }}'
+          $env:VC_R208_ACTUAL_ADMISSION_FILE=Join-Path $t 'actual-windows-webgpu-gate.json'
+          $env:VC_ACTUAL_CHROME_VERSION=$version
+          $env:NODE_PATH=Join-Path $t 'node_modules'
+          $env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1'
+          node (Join-Path $t 'runtime/run-actual-box-clock-canary.cjs') $chrome $env:VC_R208_ACTUAL_ADMISSION_FILE (Join-Path $o 'actual-clock-canary')
+          if ($LASTEXITCODE -ne 0) {throw 'Actual same signed Chrome freshness guard canary HOLD; no gameplay attempt'}
+          $canary=Get-Content (Join-Path $o 'actual-clock-canary/receipt.json') -Raw | ConvertFrom-Json
+          if (-not $canary.complete -or $canary.arms.Count -ne 3 -or -not $canary.arms[0].delivery.ok -or $canary.arms[1].delivery.ok -or $canary.arms[2].delivery.ok) {throw 'Actual freshness canary incomplete; no gameplay attempt'}
+          $d=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-current-integrated-706-three-paid-cold-private'
+          $base=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-safe-verified-art-selected-static-direct-endpoint-private'
+          python (Join-Path $base 'build-exact-static.py') $t (Join-Path $t 'node_modules/three') (Join-Path $o 'static-package')
+          if ($LASTEXITCODE -ne 0) {throw 'Exact private static package closure HOLD'}
+          python (Join-Path $base 'bind-private-static-candidate.py') (Join-Path $o 'static-package') (Join-Path $o 'combined-package')
+          if ($LASTEXITCODE -ne 0) {throw 'Exact combined static package closure HOLD'}
+          $actual=(Get-FileHash -LiteralPath (Join-Path $o 'combined-package-materialization.json') -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne 'cfd8bf5d442246a7dcb4247cb4d83c6549253a264ebdd2e7d1ff63cfcf46346d') {throw 'Combined exact materialization digest HOLD'}
+          $old=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-r272-premium-current-iron-gather-private'
+          python (Join-Path $old 'materialize-exact-current-gather.py') (Join-Path $o 'combined-package') (Join-Path $o 'actual-telemetry.zip') (Join-Path $o 'actual-current-gather-package')
+          if ($LASTEXITCODE -ne 0) {throw 'Exact current gather 684-file materialization HOLD'}
+          $actualGather=(Get-FileHash -LiteralPath (Join-Path $o 'actual-gather-static-manifest.json') -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actualGather -ne '6c98311df70cae8c6713baf716edf822deb8b81c2ec46c1cb3a000ac421c2a39') {throw 'Actual exact current gather manifest HOLD'}
+          $ad=Get-Content (Join-Path $d 'final-donor-admission.json') -Raw|ConvertFrom-Json
+          python (Join-Path $d 'materialize-final-integrated-706.py') $env:GITHUB_WORKSPACE (Join-Path $o 'actual-current-gather-package') (Join-Path $o 'source-assets') (Join-Path $o 'generated-roles') (Join-Path $o 'source-assets/final-native.zip') (Join-Path $d 'final-native-official-pin.json') (Join-Path $d 'final-native-paid-audit.json') (Join-Path $d 'final-donor-admission.json') (Join-Path $o 'actual-final-package')
+          if ($LASTEXITCODE -ne 0) {throw 'Exact final 706 package HOLD'}
+          node --check (Join-Path $o 'actual-final-package/vc-launch.js')
+          if ($LASTEXITCODE -ne 0) {throw 'Actual exact static source syntax HOLD'}
+          $q=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-current-native-stage-actual-live-717-r4-utf8-private'
+          python (Join-Path $q 'materialize-current-stage-R4.py') (Join-Path $o 'actual-final-package') (Join-Path $o 'actual-integrated-706-final-manifest.json') $q (Join-Path $o 'actual-stage-textures.zip') (Join-Path $q 'independent-actual-native-paid-stage-transport-official-pin.json') (Join-Path $o 'actual-stage-official.zip') (Join-Path $o 'actual-stage-frozen.zip') (Join-Path $o 'actual-stage-frozen-meta.json') (Join-Path $o 'actual-stage-frozen-job.json') (Join-Path $o 'actual-final-717') full
+          if ($LASTEXITCODE -ne 0) {throw 'Exact verified actual current717 stage package HOLD'}
+          $manifest=Join-Path $o 'actual-final-717/actual-integrated-717-stage-final-manifest.json'
+          $sha=(Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($sha -ne '40677241fbfeac19b79980784aa3b8bdba04ce7d5c39c43e1de5f849e2de89ae') {throw 'Exact current717 actual manifest HOLD'}
+          $f=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-current-six-flag-actual-live-724-private'
+          python (Join-Path $f 'generate.py') (Join-Path $o 'actual-final-717/package') $f (Join-Path $o 'actual-six-flags.zip') (Join-Path $f 'frontier_team_landmark.gd') (Join-Path $o 'actual-flag-overlay') | Set-Content -Encoding ascii (Join-Path $o 'actual-flag-overlay-receipt.json')
+          if ($LASTEXITCODE -ne 0) {throw 'Exact six source flag factory overlay HOLD'}
+          $actualOverlay=Get-Content (Join-Path $o 'actual-flag-overlay-receipt.json') -Raw | ConvertFrom-Json
+          if (!$actualOverlay.source_only -or !$actualOverlay.private -or $actualOverlay.public -or !$actualOverlay.actual_native_claim_pending) {throw 'Six flag exact overlay receipt HOLD'}
+          python -c "import json,sys;assert json.load(open(sys.argv[1]))==json.load(open(sys.argv[2]))" (Join-Path $o 'actual-flag-overlay-receipt.json') (Join-Path $f 'prospective-source-manifest.json')
+          if ($LASTEXITCODE -ne 0) {throw 'Six flag generated exact 11-file source manifest HOLD'}
+          python (Join-Path $f 'bind-prospective-724.py') (Join-Path $o 'actual-final-717/package') $manifest (Join-Path $o 'actual-flag-overlay') (Join-Path $o 'actual-flag-overlay-receipt.json') (Join-Path $o 'actual-final-724') | Set-Content -Encoding ascii (Join-Path $o 'actual-flag-bind-receipt.json')
+          if ($LASTEXITCODE -ne 0) {throw 'Exact 724 source package closure HOLD'}
+          $manifest724=Join-Path $o 'actual-final-724/prospective-724-manifest.json'
+          $sha724=(Get-FileHash -LiteralPath $manifest724 -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($sha724 -ne 'fecde45e468e47bc70bb48952c7fa2a0bc06bd7584fdfc229867809545d4e32a') {throw 'Exact 724 prospective manifest mismatch'}
+          $m=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-current-native-five-stage-road-flag-727-single-paid-private'
+          python (Join-Path $m 'bind-two-source-private-product.py') (Join-Path $o 'actual-final-724/package') $manifest724 (Join-Path $m 'overlay') (Join-Path $o 'actual-two-source-official.zip') (Join-Path $o 'actual-two-source-meta.json') (Join-Path $o 'actual-two-source-job.json') (Join-Path $m 'independent-two-source-official-pin.json') (Join-Path $o 'actual-final-727')
+          if ($LASTEXITCODE -ne 0) {throw 'Exact actual current727 merged source package HOLD'}
+          $manifest727=Join-Path $o 'actual-final-727/actual-727-integrated-candidate-manifest.json'
+          $sha727=(Get-FileHash -LiteralPath $manifest727 -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($sha727 -ne 'aaec578a6686e8f315be0d592ec5f08e241364216651fe92e817ca31f1ab9796') {throw 'Exact current727 actual manifest HOLD'}
+          $n=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-current-native-v25-ash-800-scout-retreat-private'
+          $a=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-native-12m-ash-daylight-identity-retry-private'
+          python (Join-Path $n 'bind.py') (Join-Path $o 'actual-final-727/package') $manifest727 (Join-Path $n 'v3') (Join-Path $n 'overlay') (Join-Path $a 'runtime') (Join-Path $o 'ash-source') (Join-Path $o 'ash-daylight-proof.json') (Join-Path $o 'native-v25.zip') (Join-Path $o 'native-v25-meta.json') (Join-Path $o 'native-v25-job.json') (Join-Path $n 'independent-pin.json') (Join-Path $o 'actual-final-800')
+          if ($LASTEXITCODE -ne 0) {throw 'Actual v25 current Ash 800 package HOLD'}
+          $manifest800=Join-Path $o 'actual-final-800/actual-v25-ash-800-candidate-manifest.json'
+          $sha800=(Get-FileHash -LiteralPath $manifest800 -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($sha800 -ne '4ed968dc40cc015e146c7192f249884b539c507e6f226bf40c13d2e57355c1db') {throw 'Exact actual Ash 800 manifest HOLD'}
+          $v=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-current-native-v3-ash-800-single-paid-private'
+          python (Join-Path $v 'bind-v3.py') (Join-Path $o 'actual-final-800/package') $manifest800 (Join-Path $o 'native-v3') (Join-Path $o 'v3-proof') (Join-Path $o 'actual-final-v3-800')
+          if ($LASTEXITCODE -ne 0) {throw 'Exact actual V3 Ash 800 materialization HOLD'}
+          $manifestV3=Join-Path $o 'actual-final-v3-800/actual-v3-ash-800-candidate-manifest.json'
+          $shaV3=(Get-FileHash -LiteralPath $manifestV3 -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($shaV3 -ne '66093cd865173a8fd78374afb4ce5fceb783eea43a9f03a6c7302bec325efc7b') {throw 'Exact current V3 800 candidate manifest HOLD'}
+          $w=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-current-native-v3-ash-811-single-paid-physical-cold-private'
+          $src=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-actual-native-completed-storehouse-phase4-detached-webgpu-private'
+          python (Join-Path $w 'generate-runtime.py') (Join-Path $o 'actual-final-v3-800/package') $src (Join-Path $o 'warehouse-overlay')
+          if ($LASTEXITCODE -ne 0) {throw 'Exact warehouse runtime overlay HOLD'}
+          python (Join-Path $w 'bind.py') (Join-Path $o 'actual-final-v3-800/package') $manifestV3 (Join-Path $o 'warehouse-overlay') (Join-Path $w 'overlay-pins.json') $src (Join-Path $o 'warehouse-native') (Join-Path $o 'warehouse-detached') (Join-Path $o 'actual-final-807')
+          if ($LASTEXITCODE -ne 0) {throw 'Exact 807 source closure HOLD'}
+          $manifest807=Join-Path $o 'actual-final-807/actual-v3-ash-807-candidate-manifest.json'
+          $sha807=(Get-FileHash -LiteralPath $manifest807 -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($sha807 -ne 'e566acfee9c220ff3b7e70ae452afedd92d7c0751e8bb1582e4e165eb500d9ce') {throw 'Exact current 807 manifest HOLD'}
+          $sW1=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-original-warden-hall-close-pair'
+          $sW2=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-original-warden-hall-v2-frozen-pair'
+          $sCold=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-current-native-five-stage-road-flag-727-seeded-cold-lifecycle-repair-private'
+          python (Join-Path $w 'bind-warden.py') (Join-Path $o 'actual-final-807/package') $manifest807 $sW1 (Join-Path $o 'warden-v1/outer.zip') (Join-Path $o 'actual-final-810')
+          if ($LASTEXITCODE -ne 0) {throw 'Exact current 810 Warden V1 source closure HOLD'}
+          $manifest810=Join-Path $o 'actual-final-810/actual-v3-ash-810-candidate-manifest.json'
+          if ((Get-FileHash -LiteralPath $manifest810 -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'd0319615057c3ede7d9f014fb522b3ed349216ed9f0a914ec93997f0714b537a') {throw 'Exact 810 manifest HOLD'}
+          python (Join-Path $w 'bind-811.py') (Join-Path $o 'actual-final-810/package') $manifest810 $sW2 (Join-Path $o 'warden-v2/outer.zip') (Join-Path $sCold 'cold-lifecycle-exact-launch-patch.json') (Join-Path $o 'prior-seeded-cold/receipt.json') (Join-Path $o 'actual-final-811')
+          if ($LASTEXITCODE -ne 0) {throw 'Exact 811 Warden V2 plus prior seeded lifecycle source closure HOLD'}
+          $manifest811=Join-Path $o 'actual-final-811/actual-v3-ash-811-candidate-manifest.json'
+          $sha811=(Get-FileHash -LiteralPath $manifest811 -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($sha811 -ne '74855b8599d49c28931d5240d4a18914ffed17c3792897760b5955e8ca77b873') {throw 'Exact 811 manifest HOLD'}
+          $fixture=Join-Path $o 'single-811-fixture'
+          New-Item -ItemType Directory -Path $fixture | Out-Null
+          Copy-Item -LiteralPath (Join-Path $w 'run-static-actual-warehouse-age2.cjs') -Destination (Join-Path $fixture 'run-static-actual-three-build-cold.cjs')
+          Copy-Item -LiteralPath (Join-Path $w 'actual-warehouse-ordinary-age2.cjs') -Destination $fixture
+          Copy-Item -LiteralPath (Join-Path $w 'actual-three-build.cjs') -Destination $fixture
+          Copy-Item -LiteralPath (Join-Path $q 'actual-integrated-native-controls.cjs') -Destination $fixture
+          $a807=Get-Content (Join-Path $w 'approved.json') -Raw | ConvertFrom-Json
+          $aWarehouse=Get-Content (Join-Path $w 'approved-warehouse-age2.json') -Raw | ConvertFrom-Json
+          $helperSha=(Get-FileHash -LiteralPath (Join-Path $fixture 'actual-three-build.cjs') -Algorithm SHA256).Hash.ToLowerInvariant()
+          $driverSha=(Get-FileHash -LiteralPath (Join-Path $fixture 'run-static-actual-three-build-cold.cjs') -Algorithm SHA256).Hash.ToLowerInvariant()
+          $controlSha=(Get-FileHash -LiteralPath (Join-Path $fixture 'actual-integrated-native-controls.cjs') -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($helperSha -ne $a807.actual_helper_sha256 -or $driverSha -ne $aWarehouse.actual_warehouse_driver_sha256 -or (Get-FileHash -LiteralPath (Join-Path $fixture 'actual-warehouse-ordinary-age2.cjs') -Algorithm SHA256).Hash.ToLowerInvariant() -ne $aWarehouse.actual_warehouse_helper_sha256 -or $controlSha -ne '284fd4249983d561b3ead48c10dfe3adac3bdf360c40a08c48b2f131e8395058') {throw 'Actual 811 fixture exact digest HOLD'}
+          foreach($name in @('run-static-actual-three-build-cold.cjs','actual-three-build.cjs','actual-integrated-native-controls.cjs','actual-warehouse-ordinary-age2.cjs')) {node --check (Join-Path $fixture $name);if ($LASTEXITCODE -ne 0) {throw "Actual 811 fixture syntax HOLD $name"}}
+          node (Join-Path $fixture 'run-static-actual-three-build-cold.cjs') (Join-Path $o 'actual-final-811/package') $manifest811 $env:VC_R208_ACTUAL_ADMISSION_FILE $chrome (Join-Path $o 'actual') 844x390 (Join-Path $t 'runtime/crossroads-slot-inspect.cjs') $sha811 '0185bfba02523538ef8a26d7c682bffba5dc43b62755b6456221e5b257994294' 2>&1 | Tee-Object -FilePath (Join-Path $o 'actual.log')
+          $rc=$LASTEXITCODE
+          "$rc" | Set-Content -Encoding ascii (Join-Path $o 'actual.exit')
+          if ($rc -ne 0) {throw "Actual 811 ordinary paid warehouse AgeII complete warm Save HOLD: $rc"}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-current-native-v3-ash-811-single-paid-physical-cold-private-warehouse-age2-actual-webgpu-${{ matrix.viewport }}-private-not-public
+          path: |
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/transfer-meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stock-chrome.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-telemetry-meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-gather-static-manifest.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-gather-static-build-receipt.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-clock-canary/
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/source-assets/*-meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-integrated-706-final-manifest.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stage-official-meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stage-texture-meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stage-frozen-meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stage-frozen-job.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-final-717/actual-integrated-717-stage-final-manifest.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-final-717/actual-integrated-717-stage-materialization-receipt.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-integrated-706-materialization-receipt.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.log
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.exit
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-six-flags-meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-flag-overlay-receipt.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-flag-bind-receipt.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-final-724/prospective-724-manifest.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-final-727/actual-727-integrated-candidate-manifest.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-two-source-meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-two-source-job.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-final-800/actual-v25-ash-800-candidate-manifest.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/native-v25-meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/native-v25-job.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/ash-source/actual-ash-source-catalog.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/ash-daylight-proof.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-final-v3-800/actual-v3-ash-800-candidate-manifest.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-final-807/actual-v3-ash-807-candidate-manifest.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-final-810/actual-v3-ash-810-candidate-manifest.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-final-811/actual-v3-ash-811-candidate-manifest.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/prior-v3-800/meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/prior-v3-800/run.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/prior-v3-800/job.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/warden-v1/meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/warden-v1/run.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/warden-v1/job.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/warden-v2/meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/warden-v2/run.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/warden-v2/job.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/prior-seeded-cold/meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/prior-seeded-cold/run.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/prior-seeded-cold/job.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/warehouse-native/meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/warehouse-native/run.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/warehouse-native/job.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/warehouse-detached/meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/warehouse-detached/run.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/warehouse-detached/job.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/v3-*-meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/v3-*-job.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/receipt.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-static-materialization.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/combined-package-materialization.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.png
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.transport.json
+          if-no-files-found: warn
+          retention-days: 14
