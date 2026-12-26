@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "slug": "norway-spruce",
+  "name": "Norway Spruce",
+  "category": "trees",
+  "tags": [
+    "tree",
+    "spruce",
+    "conifer",
+    "forest",
+    "nature",
+    "roadside"
+  ],
+  "description": "Mature roadside Norway spruce, about 20 m tall, with drooping branchlets and needle spray cards.",
+  "license": "CC0-1.0",
+  "version": 1,
+  "changes": "First release.",
+  "created": "2026-10-26",
+  "updated": "2026-10-26",
+  "units": "meters",
+  "up": "+Y",
+  "forward": "+Z",
+  "dimensions": {
+    "x": 9.99,
+    "y": 20.595,
+    "z": 9.077
+  },
+  "parts": [],
+  "animations": [],
+  "wind": true,
+  "preview": "/models/norway-spruce/v1/preview.webp",
+  "files": [
+    {
+      "lod": 0,
+      "path": "/models/norway-spruce/v1/lod0.glb",
+      "bytes": 4735960,
+      "sha256": "63d364cdec9bbcef366c25ed0397d17f3cff57d3e62cf8aff2ce06fc987fbbf7",
+      "triangles": 41432
+    },
+    {
+      "lod": 1,
+      "path": "/models/norway-spruce/v1/lod1.glb",
+      "bytes": 1837856,
+      "sha256": "1a99b9b1d8c5307337c204e4db26cecaf6493e4c2e11f51f6254d822dd1e6d07",
+      "triangles": 14282
+    },
+    {
+      "lod": 2,
+      "path": "/models/norway-spruce/v1/lod2.glb",
+      "bytes": 507592,
+      "sha256": "2dbb026f880470e94924e9eb99acba144a7486ecc27908487235a1558b91285f",
+      "triangles": 2520
+    }
+  ],
+  "versions": [
+    {
+      "version": 1,
+      "date": "2026-10-26",
+      "changes": "First release.",
+      "preview": "/models/norway-spruce/v1/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/norway-spruce/v1/lod0.glb",
+          "bytes": 4735960,
+          "sha256": "63d364cdec9bbcef366c25ed0397d17f3cff57d3e62cf8aff2ce06fc987fbbf7",
+          "triangles": 41432
+        },
+        {
+          "lod": 1,
+          "path": "/models/norway-spruce/v1/lod1.glb",
+          "bytes": 1837856,
+          "sha256": "1a99b9b1d8c5307337c204e4db26cecaf6493e4c2e11f51f6254d822dd1e6d07",
+          "triangles": 14282
+        },
+        {
+          "lod": 2,
+          "path": "/models/norway-spruce/v1/lod2.glb",
+          "bytes": 507592,
+          "sha256": "2dbb026f880470e94924e9eb99acba144a7486ecc27908487235a1558b91285f",
+          "triangles": 2520
+        }
+      ]
+    }
+  ]
+}
