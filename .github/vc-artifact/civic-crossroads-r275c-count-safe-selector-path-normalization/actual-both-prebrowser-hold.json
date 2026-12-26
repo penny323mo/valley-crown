@@ -1,0 +1,24 @@
+{
+  "actual_activation": "e617066b6428d33f2e7b84d270b594e0750f01ea",
+  "actual_both_browser_not_started": true,
+  "actual_both_exact_original_materialization_sha256": "37484a005bbe056fb7a0da7bc1eb3aa7d72d316e4888226f54488746327b541c",
+  "actual_jobs": {
+    "2": {
+      "artifact_id": 17913138437,
+      "artifact_sha256": "4a8339d37e64c139217778c818cbcf759fd43d57a84606f27268194ebee2e40a",
+      "job_id": 160627762038,
+      "job_log_sha256": "0eee23074e2af8a2857c309727c9900681de6bd4ae5475239b47f6bf85494c56"
+    },
+    "6": {
+      "artifact_id": 17913457501,
+      "artifact_sha256": "a02a8af4669b33e8af440ffec99a4dcf9e0f70fc4e21ead922fe714fae678b52",
+      "job_id": 160627762241,
+      "job_log_sha256": "a29554f0c0fde268e7fb7dc65f3583cd5a9ca3faaa40e40c01475751a28e9c8c"
+    }
+  },
+  "actual_overlay_assertion_line": 3,
+  "actual_prior_helper_source_sha256": "cc6ca4e6c57f00f4373151a3ee330b233c069fd2a79d2f25d942452d4bcef84f",
+  "actual_run": 51952646080,
+  "actual_source_path_comparison_uses_windows_str_relative_backslash_expected_posix_slash": true,
+  "schema": "vc-r275b-actual-both-count-prebrowser-path-normalization-hold/1"
+}
