@@ -1,0 +1,891 @@
+{
+  "actual_artifact_id": 17908902421,
+  "actual_artifact_sha256": "8fc212aff15a361d1c2f20a11715a2f341b48257372bb35ba5f589ed74ffbc2f",
+  "actual_first_differences": [
+    {
+      "cpu_id": "wood:1",
+      "first_differences": [
+        {
+          "cpu": {
+            "sha256": "2f505f9b8716b79ba9196ec73436cf7f85f9a528974de0accb7621abd694b50d",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "9b66fda10e203891a566307bee6a4e238b798e489cf3a8e3bdf0cd801d273715",
+            "value": [
+              0.983768343925476,
+              0.0582624338567257,
+              0.169721081852913
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "e4f10a7ea0241bbd1c1c95a26aa57ad0c87b0347e575afb89c17fa5d88a94519",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "1dee302d8e6412d1e195b64bf721b3a7141dd13d4d0802af98d17fd34b39d8e3",
+            "value": [
+              0.984311044216156,
+              0.0477767325937748,
+              0.169850438833237
+            ],
+            "variant_type": 9
+          },
+          "path": "row[2].parts[0].cpu_surfaces[0].normals",
+          "reason": "packed vectors differ"
+        },
+        {
+          "cpu": {
+            "sha256": "4a6b4c707fd1af206c232075c049ea9528b81b0bbf7d569d5383b5788fd256b3",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "b99f7729d6038121058b25b7ff5ac9707fb35c07d9c18bca5001b083261c9625",
+            "value": [
+              -0.0713362619280815,
+              3.08040118217468,
+              -0.056369848549366
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "57dc624293807dfc5c321c06326b6f2aa9af69e5f5d928cd3bf05118559203b9",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "079df1504f6e691401e9ba2f05f02b959da7dd3899206929cec6dfc99d7748fa",
+            "value": [
+              -0.0713362619280815,
+              3.75808954238892,
+              -0.056369848549366
+            ],
+            "variant_type": 9
+          },
+          "path": "row[2].parts[0].cpu_surfaces[0].vertices",
+          "reason": "packed vectors differ"
+        }
+      ],
+      "native_id": "wood:1"
+    },
+    {
+      "cpu_id": "wood:11",
+      "first_differences": [
+        {
+          "cpu": {
+            "sha256": "2f505f9b8716b79ba9196ec73436cf7f85f9a528974de0accb7621abd694b50d",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "9b66fda10e203891a566307bee6a4e238b798e489cf3a8e3bdf0cd801d273715",
+            "value": [
+              0.983768343925476,
+              0.0582624338567257,
+              0.169721081852913
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "e4f10a7ea0241bbd1c1c95a26aa57ad0c87b0347e575afb89c17fa5d88a94519",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "1dee302d8e6412d1e195b64bf721b3a7141dd13d4d0802af98d17fd34b39d8e3",
+            "value": [
+              0.984311044216156,
+              0.0477767325937748,
+              0.169850438833237
+            ],
+            "variant_type": 9
+          },
+          "path": "row[3].parts[0].cpu_surfaces[0].normals",
+          "reason": "packed vectors differ"
+        },
+        {
+          "cpu": {
+            "sha256": "4a6b4c707fd1af206c232075c049ea9528b81b0bbf7d569d5383b5788fd256b3",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "b99f7729d6038121058b25b7ff5ac9707fb35c07d9c18bca5001b083261c9625",
+            "value": [
+              -0.0713362619280815,
+              3.08040118217468,
+              -0.056369848549366
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "57dc624293807dfc5c321c06326b6f2aa9af69e5f5d928cd3bf05118559203b9",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "079df1504f6e691401e9ba2f05f02b959da7dd3899206929cec6dfc99d7748fa",
+            "value": [
+              -0.0713362619280815,
+              3.75808954238892,
+              -0.056369848549366
+            ],
+            "variant_type": 9
+          },
+          "path": "row[3].parts[0].cpu_surfaces[0].vertices",
+          "reason": "packed vectors differ"
+        }
+      ],
+      "native_id": "wood:11"
+    },
+    {
+      "cpu_id": "wood:14",
+      "first_differences": [
+        {
+          "cpu": {
+            "sha256": "2f505f9b8716b79ba9196ec73436cf7f85f9a528974de0accb7621abd694b50d",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "9b66fda10e203891a566307bee6a4e238b798e489cf3a8e3bdf0cd801d273715",
+            "value": [
+              0.983768343925476,
+              0.0582624338567257,
+              0.169721081852913
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "e4f10a7ea0241bbd1c1c95a26aa57ad0c87b0347e575afb89c17fa5d88a94519",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "1dee302d8e6412d1e195b64bf721b3a7141dd13d4d0802af98d17fd34b39d8e3",
+            "value": [
+              0.984311044216156,
+              0.0477767325937748,
+              0.169850438833237
+            ],
+            "variant_type": 9
+          },
+          "path": "row[4].parts[0].cpu_surfaces[0].normals",
+          "reason": "packed vectors differ"
+        },
+        {
+          "cpu": {
+            "sha256": "4a6b4c707fd1af206c232075c049ea9528b81b0bbf7d569d5383b5788fd256b3",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "b99f7729d6038121058b25b7ff5ac9707fb35c07d9c18bca5001b083261c9625",
+            "value": [
+              -0.0713362619280815,
+              3.08040118217468,
+              -0.056369848549366
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "57dc624293807dfc5c321c06326b6f2aa9af69e5f5d928cd3bf05118559203b9",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "079df1504f6e691401e9ba2f05f02b959da7dd3899206929cec6dfc99d7748fa",
+            "value": [
+              -0.0713362619280815,
+              3.75808954238892,
+              -0.056369848549366
+            ],
+            "variant_type": 9
+          },
+          "path": "row[4].parts[0].cpu_surfaces[0].vertices",
+          "reason": "packed vectors differ"
+        }
+      ],
+      "native_id": "wood:14"
+    },
+    {
+      "cpu_id": "wood:16",
+      "first_differences": [
+        {
+          "cpu": {
+            "sha256": "2f505f9b8716b79ba9196ec73436cf7f85f9a528974de0accb7621abd694b50d",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "9b66fda10e203891a566307bee6a4e238b798e489cf3a8e3bdf0cd801d273715",
+            "value": [
+              0.983768343925476,
+              0.0582624338567257,
+              0.169721081852913
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "e4f10a7ea0241bbd1c1c95a26aa57ad0c87b0347e575afb89c17fa5d88a94519",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "1dee302d8e6412d1e195b64bf721b3a7141dd13d4d0802af98d17fd34b39d8e3",
+            "value": [
+              0.984311044216156,
+              0.0477767325937748,
+              0.169850438833237
+            ],
+            "variant_type": 9
+          },
+          "path": "row[5].parts[0].cpu_surfaces[0].normals",
+          "reason": "packed vectors differ"
+        },
+        {
+          "cpu": {
+            "sha256": "4a6b4c707fd1af206c232075c049ea9528b81b0bbf7d569d5383b5788fd256b3",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "b99f7729d6038121058b25b7ff5ac9707fb35c07d9c18bca5001b083261c9625",
+            "value": [
+              -0.0713362619280815,
+              3.08040118217468,
+              -0.056369848549366
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "57dc624293807dfc5c321c06326b6f2aa9af69e5f5d928cd3bf05118559203b9",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "079df1504f6e691401e9ba2f05f02b959da7dd3899206929cec6dfc99d7748fa",
+            "value": [
+              -0.0713362619280815,
+              3.75808954238892,
+              -0.056369848549366
+            ],
+            "variant_type": 9
+          },
+          "path": "row[5].parts[0].cpu_surfaces[0].vertices",
+          "reason": "packed vectors differ"
+        }
+      ],
+      "native_id": "wood:16"
+    },
+    {
+      "cpu_id": "wood:17",
+      "first_differences": [
+        {
+          "cpu": {
+            "sha256": "2f505f9b8716b79ba9196ec73436cf7f85f9a528974de0accb7621abd694b50d",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "9b66fda10e203891a566307bee6a4e238b798e489cf3a8e3bdf0cd801d273715",
+            "value": [
+              0.983768343925476,
+              0.0582624338567257,
+              0.169721081852913
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "e4f10a7ea0241bbd1c1c95a26aa57ad0c87b0347e575afb89c17fa5d88a94519",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "1dee302d8e6412d1e195b64bf721b3a7141dd13d4d0802af98d17fd34b39d8e3",
+            "value": [
+              0.984311044216156,
+              0.0477767325937748,
+              0.169850438833237
+            ],
+            "variant_type": 9
+          },
+          "path": "row[6].parts[0].cpu_surfaces[0].normals",
+          "reason": "packed vectors differ"
+        },
+        {
+          "cpu": {
+            "sha256": "4a6b4c707fd1af206c232075c049ea9528b81b0bbf7d569d5383b5788fd256b3",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "b99f7729d6038121058b25b7ff5ac9707fb35c07d9c18bca5001b083261c9625",
+            "value": [
+              -0.0713362619280815,
+              3.08040118217468,
+              -0.056369848549366
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "57dc624293807dfc5c321c06326b6f2aa9af69e5f5d928cd3bf05118559203b9",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "079df1504f6e691401e9ba2f05f02b959da7dd3899206929cec6dfc99d7748fa",
+            "value": [
+              -0.0713362619280815,
+              3.75808954238892,
+              -0.056369848549366
+            ],
+            "variant_type": 9
+          },
+          "path": "row[6].parts[0].cpu_surfaces[0].vertices",
+          "reason": "packed vectors differ"
+        }
+      ],
+      "native_id": "wood:17"
+    },
+    {
+      "cpu_id": "wood:18",
+      "first_differences": [
+        {
+          "cpu": {
+            "sha256": "a9b808f0a4e73459f4752bc4937eeda11ab11a4226fd775104151ba875a747f0",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "3976f6066b7e65b2a6975edc72ff919fb941733b8f14581dc0d8ad993ca8237f",
+            "value": [
+              0.643307030200958,
+              0.0525417514145374,
+              0.76380330324173
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "3a7e45511289d88a264c779e6dc480f34a6646d482ddb77d0408b71b9aff3672",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "263fe78ec2197812ad7f8d51f2cc393b0e8ba0af1c36f146a27f93327d1f2281",
+            "value": [
+              0.643569052219391,
+              0.0430581271648407,
+              0.764175891876221
+            ],
+            "variant_type": 9
+          },
+          "path": "row[7].parts[0].cpu_surfaces[0].normals",
+          "reason": "packed vectors differ"
+        },
+        {
+          "cpu": {
+            "sha256": "673aa8e4d34f2a2287476460a41e6d7cdeb7e174e23d844beaea9b89b832366c",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "7cd9963ffb885d34fb117df5dd35c42727cc9c050a324f3ff0ea198e1720c8a8",
+            "value": [
+              -0.0886623412370682,
+              3.08040118217468,
+              -0.0227044746279716
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "60e77e9b867f89936de41d1797d28ad5729c1623184d2a0e9a8eaba810901af8",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "4270c83d2a317a9ba7713605f1241d4f04155783eaaa06f971365bc088411eac",
+            "value": [
+              -0.0886623412370682,
+              3.75808954238892,
+              -0.0227044746279716
+            ],
+            "variant_type": 9
+          },
+          "path": "row[7].parts[0].cpu_surfaces[0].vertices",
+          "reason": "packed vectors differ"
+        }
+      ],
+      "native_id": "wood:18"
+    },
+    {
+      "cpu_id": "wood:19",
+      "first_differences": [
+        {
+          "cpu": {
+            "sha256": "e5dd3965678005047e4b2da1ca66d8fef067b75f3129b736302fa1442c2d3000",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "9490011778a0a12d5b0f94acab256cd1d9b7b36c347301478ec03924ab25ab42",
+            "value": [
+              -1.58997936523519e-05,
+              0.0429141633212566,
+              0.999078810214996
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "75cbb5de8d9d046cd4b59a6f26d2e536f85e40f6c79cf0c4bb0c34854d87425e",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "88ee94f1bb63b2c94d062b93ce4e52829cc76b3281e46aca284f917b6cadc108",
+            "value": [
+              -4.73596010124311e-05,
+              0.0351571030914783,
+              0.99938178062439
+            ],
+            "variant_type": 9
+          },
+          "path": "row[8].parts[0].cpu_surfaces[0].normals",
+          "reason": "packed vectors differ"
+        },
+        {
+          "cpu": {
+            "sha256": "9cefcacfa0cedd333681f78685abadee233d82b678ad580427de317f76fcc9e9",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "110d70ffa3438ee07ea66963265c36c5ebc455099ca72205259c0a7cecb0479f",
+            "value": [
+              -0.100000001490116,
+              3.33374905586243,
+              0.0101999994367361
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "b108b3f2819413627465c40751cb6c84550fee3ed87321968cea83b53301a353",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "fe02b191e46cf7e5cf12994fc49ac50533b4efeecad0fa142f57ff37fe1ad476",
+            "value": [
+              -0.100000001490116,
+              4.06717395782471,
+              0.0101999994367361
+            ],
+            "variant_type": 9
+          },
+          "path": "row[8].parts[0].cpu_surfaces[0].vertices",
+          "reason": "packed vectors differ"
+        }
+      ],
+      "native_id": "wood:19"
+    },
+    {
+      "cpu_id": "wood:4",
+      "first_differences": [
+        {
+          "cpu": {
+            "sha256": "e5dd3965678005047e4b2da1ca66d8fef067b75f3129b736302fa1442c2d3000",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "9490011778a0a12d5b0f94acab256cd1d9b7b36c347301478ec03924ab25ab42",
+            "value": [
+              -1.58997936523519e-05,
+              0.0429141633212566,
+              0.999078810214996
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "75cbb5de8d9d046cd4b59a6f26d2e536f85e40f6c79cf0c4bb0c34854d87425e",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "88ee94f1bb63b2c94d062b93ce4e52829cc76b3281e46aca284f917b6cadc108",
+            "value": [
+              -4.73596010124311e-05,
+              0.0351571030914783,
+              0.99938178062439
+            ],
+            "variant_type": 9
+          },
+          "path": "row[9].parts[0].cpu_surfaces[0].normals",
+          "reason": "packed vectors differ"
+        },
+        {
+          "cpu": {
+            "sha256": "9cefcacfa0cedd333681f78685abadee233d82b678ad580427de317f76fcc9e9",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "110d70ffa3438ee07ea66963265c36c5ebc455099ca72205259c0a7cecb0479f",
+            "value": [
+              -0.100000001490116,
+              3.33374905586243,
+              0.0101999994367361
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "b108b3f2819413627465c40751cb6c84550fee3ed87321968cea83b53301a353",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "fe02b191e46cf7e5cf12994fc49ac50533b4efeecad0fa142f57ff37fe1ad476",
+            "value": [
+              -0.100000001490116,
+              4.06717395782471,
+              0.0101999994367361
+            ],
+            "variant_type": 9
+          },
+          "path": "row[9].parts[0].cpu_surfaces[0].vertices",
+          "reason": "packed vectors differ"
+        }
+      ],
+      "native_id": "wood:4"
+    },
+    {
+      "cpu_id": "wood:6",
+      "first_differences": [
+        {
+          "cpu": {
+            "sha256": "e5dd3965678005047e4b2da1ca66d8fef067b75f3129b736302fa1442c2d3000",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "9490011778a0a12d5b0f94acab256cd1d9b7b36c347301478ec03924ab25ab42",
+            "value": [
+              -1.58997936523519e-05,
+              0.0429141633212566,
+              0.999078810214996
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "75cbb5de8d9d046cd4b59a6f26d2e536f85e40f6c79cf0c4bb0c34854d87425e",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "88ee94f1bb63b2c94d062b93ce4e52829cc76b3281e46aca284f917b6cadc108",
+            "value": [
+              -4.73596010124311e-05,
+              0.0351571030914783,
+              0.99938178062439
+            ],
+            "variant_type": 9
+          },
+          "path": "row[10].parts[0].cpu_surfaces[0].normals",
+          "reason": "packed vectors differ"
+        },
+        {
+          "cpu": {
+            "sha256": "9cefcacfa0cedd333681f78685abadee233d82b678ad580427de317f76fcc9e9",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "110d70ffa3438ee07ea66963265c36c5ebc455099ca72205259c0a7cecb0479f",
+            "value": [
+              -0.100000001490116,
+              3.33374905586243,
+              0.0101999994367361
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "b108b3f2819413627465c40751cb6c84550fee3ed87321968cea83b53301a353",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "fe02b191e46cf7e5cf12994fc49ac50533b4efeecad0fa142f57ff37fe1ad476",
+            "value": [
+              -0.100000001490116,
+              4.06717395782471,
+              0.0101999994367361
+            ],
+            "variant_type": 9
+          },
+          "path": "row[10].parts[0].cpu_surfaces[0].vertices",
+          "reason": "packed vectors differ"
+        }
+      ],
+      "native_id": "wood:6"
+    },
+    {
+      "cpu_id": "wood:7",
+      "first_differences": [
+        {
+          "cpu": {
+            "sha256": "a9b808f0a4e73459f4752bc4937eeda11ab11a4226fd775104151ba875a747f0",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "3976f6066b7e65b2a6975edc72ff919fb941733b8f14581dc0d8ad993ca8237f",
+            "value": [
+              0.643307030200958,
+              0.0525417514145374,
+              0.76380330324173
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "3a7e45511289d88a264c779e6dc480f34a6646d482ddb77d0408b71b9aff3672",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "263fe78ec2197812ad7f8d51f2cc393b0e8ba0af1c36f146a27f93327d1f2281",
+            "value": [
+              0.643569052219391,
+              0.0430581271648407,
+              0.764175891876221
+            ],
+            "variant_type": 9
+          },
+          "path": "row[11].parts[0].cpu_surfaces[0].normals",
+          "reason": "packed vectors differ"
+        },
+        {
+          "cpu": {
+            "sha256": "673aa8e4d34f2a2287476460a41e6d7cdeb7e174e23d844beaea9b89b832366c",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "7cd9963ffb885d34fb117df5dd35c42727cc9c050a324f3ff0ea198e1720c8a8",
+            "value": [
+              -0.0886623412370682,
+              3.08040118217468,
+              -0.0227044746279716
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "60e77e9b867f89936de41d1797d28ad5729c1623184d2a0e9a8eaba810901af8",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "4270c83d2a317a9ba7713605f1241d4f04155783eaaa06f971365bc088411eac",
+            "value": [
+              -0.0886623412370682,
+              3.75808954238892,
+              -0.0227044746279716
+            ],
+            "variant_type": 9
+          },
+          "path": "row[11].parts[0].cpu_surfaces[0].vertices",
+          "reason": "packed vectors differ"
+        }
+      ],
+      "native_id": "wood:7"
+    },
+    {
+      "cpu_id": "wood:8",
+      "first_differences": [
+        {
+          "cpu": {
+            "sha256": "a9b808f0a4e73459f4752bc4937eeda11ab11a4226fd775104151ba875a747f0",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "3976f6066b7e65b2a6975edc72ff919fb941733b8f14581dc0d8ad993ca8237f",
+            "value": [
+              0.643307030200958,
+              0.0525417514145374,
+              0.76380330324173
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "3a7e45511289d88a264c779e6dc480f34a6646d482ddb77d0408b71b9aff3672",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "263fe78ec2197812ad7f8d51f2cc393b0e8ba0af1c36f146a27f93327d1f2281",
+            "value": [
+              0.643569052219391,
+              0.0430581271648407,
+              0.764175891876221
+            ],
+            "variant_type": 9
+          },
+          "path": "row[12].parts[0].cpu_surfaces[0].normals",
+          "reason": "packed vectors differ"
+        },
+        {
+          "cpu": {
+            "sha256": "673aa8e4d34f2a2287476460a41e6d7cdeb7e174e23d844beaea9b89b832366c",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "7cd9963ffb885d34fb117df5dd35c42727cc9c050a324f3ff0ea198e1720c8a8",
+            "value": [
+              -0.0886623412370682,
+              3.08040118217468,
+              -0.0227044746279716
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "60e77e9b867f89936de41d1797d28ad5729c1623184d2a0e9a8eaba810901af8",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "4270c83d2a317a9ba7713605f1241d4f04155783eaaa06f971365bc088411eac",
+            "value": [
+              -0.0886623412370682,
+              3.75808954238892,
+              -0.0227044746279716
+            ],
+            "variant_type": 9
+          },
+          "path": "row[12].parts[0].cpu_surfaces[0].vertices",
+          "reason": "packed vectors differ"
+        }
+      ],
+      "native_id": "wood:8"
+    },
+    {
+      "cpu_id": "wood:9",
+      "first_differences": [
+        {
+          "cpu": {
+            "sha256": "e5dd3965678005047e4b2da1ca66d8fef067b75f3129b736302fa1442c2d3000",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "9490011778a0a12d5b0f94acab256cd1d9b7b36c347301478ec03924ab25ab42",
+            "value": [
+              -1.58997936523519e-05,
+              0.0429141633212566,
+              0.999078810214996
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "75cbb5de8d9d046cd4b59a6f26d2e536f85e40f6c79cf0c4bb0c34854d87425e",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "88ee94f1bb63b2c94d062b93ce4e52829cc76b3281e46aca284f917b6cadc108",
+            "value": [
+              -4.73596010124311e-05,
+              0.0351571030914783,
+              0.99938178062439
+            ],
+            "variant_type": 9
+          },
+          "path": "row[13].parts[0].cpu_surfaces[0].normals",
+          "reason": "packed vectors differ"
+        },
+        {
+          "cpu": {
+            "sha256": "9cefcacfa0cedd333681f78685abadee233d82b678ad580427de317f76fcc9e9",
+            "size": 238,
+            "variant_type": 36
+          },
+          "cpu_first": {
+            "sha256": "110d70ffa3438ee07ea66963265c36c5ebc455099ca72205259c0a7cecb0479f",
+            "value": [
+              -0.100000001490116,
+              3.33374905586243,
+              0.0101999994367361
+            ],
+            "variant_type": 9
+          },
+          "first": 0,
+          "native": {
+            "sha256": "b108b3f2819413627465c40751cb6c84550fee3ed87321968cea83b53301a353",
+            "size": 238,
+            "variant_type": 36
+          },
+          "native_first": {
+            "sha256": "fe02b191e46cf7e5cf12994fc49ac50533b4efeecad0fa142f57ff37fe1ad476",
+            "value": [
+              -0.100000001490116,
+              4.06717395782471,
+              0.0101999994367361
+            ],
+            "variant_type": 9
+          },
+          "path": "row[13].parts[0].cpu_surfaces[0].vertices",
+          "reason": "packed vectors differ"
+        }
+      ],
+      "native_id": "wood:9"
+    }
+  ],
+  "actual_job_id": 160586659112,
+  "actual_log_sha256": "0ede0d43d4e187ddf06484751ea0d7ba03743baf55f9bcc0240d7416e9eeecf7",
+  "actual_mismatched_wood_ids": [
+    "wood:1",
+    "wood:11",
+    "wood:14",
+    "wood:16",
+    "wood:17",
+    "wood:18",
+    "wood:19",
+    "wood:4",
+    "wood:6",
+    "wood:7",
+    "wood:8",
+    "wood:9"
+  ],
+  "actual_previous_activation": "2f906047aee40f11c49e80a065e1be3c0eb9258b",
+  "actual_previous_strict_hold": true,
+  "actual_receipt_sha256": "27fc5702fbd1925d05ef26d99e85c379c6c350eabad31dad40854a8671951aba",
+  "actual_run_id": 51939528634,
+  "actual_source_diagnosis": "native recovered V9 volume HEIGHT1.22 and exact decoded bark preserved by R043 and current forest canopy; not untransformed mature source"
+}
