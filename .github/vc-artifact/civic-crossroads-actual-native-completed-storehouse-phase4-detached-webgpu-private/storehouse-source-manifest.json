@@ -1,0 +1,49 @@
+{
+  "actual_current_full_mask_cells": 25,
+  "actual_factory_git_blob": "bccb24e83c8ac74b9c88d2b35b96c2aef9935d96",
+  "actual_native_asset_acquisition_artifact": {
+    "bytes": 12201830,
+    "id": 17927454861,
+    "sha256": "2d2c73bb882933b9b6086f78826750593db10198394e0a0a2c1c47f7e7c8ace6"
+  },
+  "actual_native_receipt_sha256": "e936db092462e6048e45df7141ae707c38f222ab0f2c30a2631ba32adeeb646c",
+  "actual_native_render_equivalence": false,
+  "actual_native_scope_sha256": "400945162203087dcef4d6764a3c77fd8244b04a83a3d4deee21984eb66d89f8",
+  "actual_native_source_qualified": true,
+  "actual_native_triangles": 2428,
+  "actual_original_source_git_blob": "9753559278aa71bc0098d213e830ec17e6633b5b",
+  "actual_original_source_sha256": "8b1b608c2245e12d8ee603f50abef1712e3356717443a3ae75cf149b24da116f",
+  "audit": {
+    "bytes": 44998,
+    "file": "independent-storehouse-source.json",
+    "sha256": "9c91ce9572297f08aa746e80bafb2db0ee34789a9e1599af8446a28b700dfd22"
+  },
+  "credits": {
+    "bytes": 12752,
+    "file": "native-license-ASSET-CREDITS.md",
+    "sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e"
+  },
+  "original_hosted_dependency_hold_retained": true,
+  "public": false,
+  "schema": "vc-actual-current-completed-storehouse-native-source/1",
+  "teams": [
+    {
+      "bytes": 2048376,
+      "file": "team0.glb",
+      "sha256": "29b720dfce7542e8d8e388b81b796e715513b41ebfaa3c859f1c5f99debb197c",
+      "source_member": "native/actual-complete-storehouse-own-site4.glb",
+      "source_receipt_sha256": "4919971960dddbb3e93cf6a1c8eb6da6d617a232841c5ca7a26e24757cf084de",
+      "source_role": "own",
+      "team": 0
+    },
+    {
+      "bytes": 2048360,
+      "file": "team1.glb",
+      "sha256": "cefac232d713d23f236b8f66be7e8e8e88414bc0e08aaa4a14c6ce18d61d3a97",
+      "source_member": "native/actual-complete-storehouse-enemy-site6.glb",
+      "source_receipt_sha256": "70e2e61101943615779da223b57f608abb7b0b6a15868b614f998f2e970dfb18",
+      "source_role": "enemy",
+      "team": 1
+    }
+  ]
+}

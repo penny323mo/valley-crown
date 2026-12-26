@@ -1,0 +1,1023 @@
+{
+  "actual_browser_gpu": false,
+  "actual_footprint_sat_browser_pending": true,
+  "actual_native_geometry_array_dedup_exact": true,
+  "actual_rows": [
+    {
+      "actual_browser_gpu": false,
+      "actual_full_native_square_mask_triangle_support": true,
+      "actual_materials": [
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 3888,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 2.1073424255447017e-08,
+            "maximum_normal_length_delta": 8.357976932771294e-08,
+            "maximum_normalized_component_delta": 1.562445728353623e-08,
+            "maximum_raw_component_delta": 5.960464477539063e-08,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Stone_Trim",
+          "native_array_pins": {
+            "0": "1f7a14eab63a109cd72def9faece4ba6f63f2a6977c4cdeb3a382e6a7f32f1a9",
+            "1": "cf10571c739e9faaacfe40ed587aef67f5086ce7e9bab8c8f107e9da2a0925f5",
+            "12": "4976cfd4de8e58288f0dfc333d2c50dd65fa4169187cce7cee8764441bdf5415",
+            "2": "71a168eac067c14560e0a45934ce0a674f9a87c0339c5302d5929d47a7a1e644",
+            "4": "15cfd7838ae724b9317d63318e9c0c4799e443a80c34315f9f72b815d52970f8"
+          },
+          "native_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "roughness": 0.850000023841858,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "265f9c313a37c76d1fe3926978705891402124318fcbde47947c2626c518dde3",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "eba29e757aeea433a7b836b1729c3085a30d5e281789331da720d4668f7555c6",
+              "actual_source_native_rgba8_sha256": "eba29e757aeea433a7b836b1729c3085a30d5e281789331da720d4668f7555c6"
+            }
+          },
+          "triangles": 1296
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 1788,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 3.332000937312528e-08,
+            "maximum_normal_length_delta": 1.7328187595921918e-07,
+            "maximum_normalized_component_delta": 1.9060463873898925e-08,
+            "maximum_raw_component_delta": 1.1920928955078125e-07,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Timber",
+          "native_array_pins": {
+            "0": "a1fcf0028f9a50d32a6105fae1685cbe307d5c36aa8309c6821701579b8aa6dc",
+            "1": "94064f29870183b31c0d96e02a9adbac074b10e428354c580173b9954153a6e7",
+            "12": "c606bacddddc9d6a2a43d7242f799d032564ffd128dfbbb3fe134ba6af5ce82c",
+            "2": "bccc11e96a01f195a8536d7d08ab89c0d69e9f2050e0dd7ed9ee79cf98f2751c",
+            "4": "559a972cf70ac33b99094655fa401768749fd8de40ecc05d5cdd3e2698ef0509"
+          },
+          "native_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "roughness": 0.800000011920929,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "83f6812729bb9a414e7eddbf2df6c05616c117ed62964733746fc7fac1231f2e",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "a1fb0faf035d673df566551bdb1bf572f2bb7320badd681fe9742f35877635b5",
+              "actual_source_native_rgba8_sha256": "a1fb0faf035d673df566551bdb1bf572f2bb7320badd681fe9742f35877635b5"
+            },
+            "normal_texture": {
+              "actual_export_image_sha256": "a33745588082e0769247ab1d1c1d45d107989e0bd2b46a8a8d7002e6b3ccfe6f",
+              "actual_rgb_pixels_exact": false,
+              "actual_rgba8_sha256": "284f79b90e13578b5c922448ceba4bb534f21a3b1bb280be8e7f613fb2da8902",
+              "actual_source_native_rgba8_sha256": "5f70629e4c3dcd3a9070bb50a6b88063f9ac750022568e94f02f999535c25837"
+            }
+          },
+          "triangles": 596
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 1074,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 2.580956827951785e-08,
+            "maximum_normal_length_delta": 1.7328187595921918e-07,
+            "maximum_normalized_component_delta": 1.9060463873898925e-08,
+            "maximum_raw_component_delta": 1.1920928955078125e-07,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Boards",
+          "native_array_pins": {
+            "0": "32e85c6d3d6bf56c15829b696aa3c52e650b63f12c7a24733df8f4e4a720c479",
+            "1": "c9c787ee2643a5159587bab6c3ee138b08e52ca64c7ced0a934e20270bb06aa8",
+            "12": "ab83bb44546f058bae759baf2e38a02ed6ece4bac623340045a2526f4ad5d177",
+            "2": "4d9ffd136af533c266bbd86f3dff0c77ea71977a0d2611c7033d38adf9ed6802",
+            "4": "a06b029fafc6294e2a4f8377fcb7ee668473d4765225d66ba169463939acd7bd"
+          },
+          "native_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "roughness": 0.850000023841858,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "actual_source_native_rgba8_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f"
+            },
+            "normal_texture": {
+              "actual_export_image_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "actual_rgb_pixels_exact": false,
+              "actual_rgba8_sha256": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "actual_source_native_rgba8_sha256": "9fc1ac5e60cc988fbaf17c0ffdb108e9559fb1b135309f97638696dbb358783c"
+            }
+          },
+          "triangles": 358
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 84,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 2.1073424255447017e-08,
+            "maximum_normal_length_delta": 8.429369668938591e-08,
+            "maximum_normalized_component_delta": 7.275956990767177e-12,
+            "maximum_raw_component_delta": 5.960464477539063e-08,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            0.3915724754333496,
+            0.21586047112941742,
+            0.10224172472953796,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Door_Wood",
+          "native_array_pins": {
+            "0": "237f03ac6bb344abc3f7fb28abdf395adf34ebcde5f504cbcca864a44238347e",
+            "1": "46469dea210be27b095f7d603ac2c014bd53aa52aa6e3b7f0f613d773b720b0a",
+            "12": "dced4109559948a3051252bd3a324f7ab2befdda3935b3a4ea1479456ae4e87e",
+            "2": "ada5819e727349426aad5a152abe1cc63e53f429ac6b8e6541d72305fe671973",
+            "4": "b8b963cdafbf65c1af382d6ca67e50c960b55fdb07f518b1ab148d56907f0c8f"
+          },
+          "native_color": [
+            0.658823549747467,
+            0.501960754394531,
+            0.352941185235977,
+            1.0
+          ],
+          "roughness": 0.800000011920929,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "actual_source_native_rgba8_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f"
+            },
+            "normal_texture": {
+              "actual_export_image_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "actual_rgb_pixels_exact": false,
+              "actual_rgba8_sha256": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "actual_source_native_rgba8_sha256": "9fc1ac5e60cc988fbaf17c0ffdb108e9559fb1b135309f97638696dbb358783c"
+            }
+          },
+          "triangles": 28
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 186,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 2.1073424255447017e-08,
+            "maximum_normal_length_delta": 1.0319354126764324e-07,
+            "maximum_normalized_component_delta": 1.575561869859854e-08,
+            "maximum_raw_component_delta": 5.960464477539063e-08,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            1.0,
+            0.8275707960128784,
+            0.6559306383132935,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Tile_Red",
+          "native_array_pins": {
+            "0": "b95607d60a6806a107681ad05db0e75732d61171df8262240eac9bb09005bd13",
+            "1": "6858121d8384cc4394dc2990daa01c6cd06cf16bfea0e6df9a43e12289485f8a",
+            "12": "376ffa3e574e4e702bad1a6a11510551e8c480d68df702dab49a8d533fa6f349",
+            "2": "3ed53e144859f068dfaaab7fa42fbb6b4314cd0faba49e7a228dea1fb34e315e",
+            "4": "76cfbcc9d5575db140eca56ad0ac43c2af49769998093b136dcb66f027e54dfc"
+          },
+          "native_color": [
+            1.0,
+            0.920000016689301,
+            0.829999983310699,
+            1.0
+          ],
+          "roughness": 0.850000023841858,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "740b68455f8dd95d3ebab8446f257b2e8ac663b0ec7e30e3f9e5256cbd17e5d1",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "a1fe9f9e1b03cbc8c5d2476123c5c07fc6da1214b13c389f4965be2400f97a0f",
+              "actual_source_native_rgba8_sha256": "a1fe9f9e1b03cbc8c5d2476123c5c07fc6da1214b13c389f4965be2400f97a0f"
+            },
+            "normal_texture": {
+              "actual_export_image_sha256": "e501995cc33eb5302b98d00af2659a1ce79348edb2df18a1021ddc6cf110a74c",
+              "actual_rgb_pixels_exact": false,
+              "actual_rgba8_sha256": "ef9397672d509b9fda858d45a2ebac153c3a785564dc14c3af048bfe5ba3586c",
+              "actual_source_native_rgba8_sha256": "ed9e42346b60d3ddfbc5c9301211e2df70c127c296e0e44e1432bddc62a6f186"
+            }
+          },
+          "triangles": 62
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 264,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 3.6500241499888574e-08,
+            "maximum_normal_length_delta": 2.5905711109608376e-07,
+            "maximum_normalized_component_delta": 2.1046815068537228e-08,
+            "maximum_raw_component_delta": 1.7881393432617188e-07,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "absent",
+          "export_color": [
+            0.027320891618728638,
+            0.027320891618728638,
+            0.02955683320760727,
+            1.0
+          ],
+          "metallic": 0.800000011920929,
+          "name": "Iron",
+          "native_array_pins": {
+            "0": "26c4ced627ac3a8a083cb08ad10b55ccb249bb458e0035cb4cd003890aca7ce9",
+            "1": "2f00ba51496539389cd50f94cd97b138ed1bcaba5434f3ba16ca005f6c201a61",
+            "12": "91b3a8cdc5fb220a0924acd679944038b33ba64034324f17cae7c24b8db4308f",
+            "2": "553d798e61854448a0997465ba5f36441c682ee24b732ba96d9484d03b90290e"
+          },
+          "native_color": [
+            0.180392175912857,
+            0.180392175912857,
+            0.18823529779911,
+            1.0
+          ],
+          "roughness": 0.5,
+          "textures": {},
+          "triangles": 88
+        }
+      ],
+      "actual_min_mask_boundary_clearance": 0.8225159358978171,
+      "actual_native_full_current_cells": 25,
+      "actual_native_local_geometry_verified": true,
+      "actual_native_render_equivalence": false,
+      "actual_original_source_sha256": "8b1b608c2245e12d8ee603f50abef1712e3356717443a3ae75cf149b24da116f",
+      "actual_source_transform": {
+        "basis": [
+          [
+            0.550000011920929,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.550000011920929,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.550000011920929
+          ]
+        ],
+        "origin": [
+          0.0,
+          0.0262733586132526,
+          -0.25748348236084
+        ]
+      },
+      "actual_triangles": 2428,
+      "glb_bytes": 2048360,
+      "glb_file": "actual-complete-storehouse-enemy-site6.glb",
+      "glb_sha256": "cefac232d713d23f236b8f66be7e8e8e88414bc0e08aaa4a14c6ce18d61d3a97",
+      "id": 6,
+      "owner": 2,
+      "packet_sha256": "e479fde957a611882281a7d75b68f986060603ef467415bd864354bb5de96f17",
+      "role": "enemy",
+      "source_receipt_sha256": "70e2e61101943615779da223b57f608abb7b0b6a15868b614f998f2e970dfb18",
+      "team": 1
+    },
+    {
+      "actual_browser_gpu": false,
+      "actual_full_native_square_mask_triangle_support": true,
+      "actual_materials": [
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 3888,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 2.1073424255447017e-08,
+            "maximum_normal_length_delta": 8.357976932771294e-08,
+            "maximum_normalized_component_delta": 1.562445728353623e-08,
+            "maximum_raw_component_delta": 5.960464477539063e-08,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Stone_Trim",
+          "native_array_pins": {
+            "0": "1f7a14eab63a109cd72def9faece4ba6f63f2a6977c4cdeb3a382e6a7f32f1a9",
+            "1": "cf10571c739e9faaacfe40ed587aef67f5086ce7e9bab8c8f107e9da2a0925f5",
+            "12": "4976cfd4de8e58288f0dfc333d2c50dd65fa4169187cce7cee8764441bdf5415",
+            "2": "71a168eac067c14560e0a45934ce0a674f9a87c0339c5302d5929d47a7a1e644",
+            "4": "15cfd7838ae724b9317d63318e9c0c4799e443a80c34315f9f72b815d52970f8"
+          },
+          "native_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "roughness": 0.850000023841858,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "265f9c313a37c76d1fe3926978705891402124318fcbde47947c2626c518dde3",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "eba29e757aeea433a7b836b1729c3085a30d5e281789331da720d4668f7555c6",
+              "actual_source_native_rgba8_sha256": "eba29e757aeea433a7b836b1729c3085a30d5e281789331da720d4668f7555c6"
+            }
+          },
+          "triangles": 1296
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 1788,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 3.332000937312528e-08,
+            "maximum_normal_length_delta": 1.7328187595921918e-07,
+            "maximum_normalized_component_delta": 1.9060463873898925e-08,
+            "maximum_raw_component_delta": 1.1920928955078125e-07,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Timber",
+          "native_array_pins": {
+            "0": "a1fcf0028f9a50d32a6105fae1685cbe307d5c36aa8309c6821701579b8aa6dc",
+            "1": "94064f29870183b31c0d96e02a9adbac074b10e428354c580173b9954153a6e7",
+            "12": "c606bacddddc9d6a2a43d7242f799d032564ffd128dfbbb3fe134ba6af5ce82c",
+            "2": "bccc11e96a01f195a8536d7d08ab89c0d69e9f2050e0dd7ed9ee79cf98f2751c",
+            "4": "559a972cf70ac33b99094655fa401768749fd8de40ecc05d5cdd3e2698ef0509"
+          },
+          "native_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "roughness": 0.800000011920929,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "83f6812729bb9a414e7eddbf2df6c05616c117ed62964733746fc7fac1231f2e",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "a1fb0faf035d673df566551bdb1bf572f2bb7320badd681fe9742f35877635b5",
+              "actual_source_native_rgba8_sha256": "a1fb0faf035d673df566551bdb1bf572f2bb7320badd681fe9742f35877635b5"
+            },
+            "normal_texture": {
+              "actual_export_image_sha256": "a33745588082e0769247ab1d1c1d45d107989e0bd2b46a8a8d7002e6b3ccfe6f",
+              "actual_rgb_pixels_exact": false,
+              "actual_rgba8_sha256": "284f79b90e13578b5c922448ceba4bb534f21a3b1bb280be8e7f613fb2da8902",
+              "actual_source_native_rgba8_sha256": "5f70629e4c3dcd3a9070bb50a6b88063f9ac750022568e94f02f999535c25837"
+            }
+          },
+          "triangles": 596
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 1074,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 2.580956827951785e-08,
+            "maximum_normal_length_delta": 1.7328187595921918e-07,
+            "maximum_normalized_component_delta": 1.9060463873898925e-08,
+            "maximum_raw_component_delta": 1.1920928955078125e-07,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Boards",
+          "native_array_pins": {
+            "0": "32e85c6d3d6bf56c15829b696aa3c52e650b63f12c7a24733df8f4e4a720c479",
+            "1": "c9c787ee2643a5159587bab6c3ee138b08e52ca64c7ced0a934e20270bb06aa8",
+            "12": "ab83bb44546f058bae759baf2e38a02ed6ece4bac623340045a2526f4ad5d177",
+            "2": "4d9ffd136af533c266bbd86f3dff0c77ea71977a0d2611c7033d38adf9ed6802",
+            "4": "a06b029fafc6294e2a4f8377fcb7ee668473d4765225d66ba169463939acd7bd"
+          },
+          "native_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "roughness": 0.850000023841858,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "actual_source_native_rgba8_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f"
+            },
+            "normal_texture": {
+              "actual_export_image_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "actual_rgb_pixels_exact": false,
+              "actual_rgba8_sha256": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "actual_source_native_rgba8_sha256": "9fc1ac5e60cc988fbaf17c0ffdb108e9559fb1b135309f97638696dbb358783c"
+            }
+          },
+          "triangles": 358
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 84,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 2.1073424255447017e-08,
+            "maximum_normal_length_delta": 8.429369668938591e-08,
+            "maximum_normalized_component_delta": 7.275956990767177e-12,
+            "maximum_raw_component_delta": 5.960464477539063e-08,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            0.3915724754333496,
+            0.21586047112941742,
+            0.10224172472953796,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Door_Wood",
+          "native_array_pins": {
+            "0": "237f03ac6bb344abc3f7fb28abdf395adf34ebcde5f504cbcca864a44238347e",
+            "1": "46469dea210be27b095f7d603ac2c014bd53aa52aa6e3b7f0f613d773b720b0a",
+            "12": "dced4109559948a3051252bd3a324f7ab2befdda3935b3a4ea1479456ae4e87e",
+            "2": "ada5819e727349426aad5a152abe1cc63e53f429ac6b8e6541d72305fe671973",
+            "4": "b8b963cdafbf65c1af382d6ca67e50c960b55fdb07f518b1ab148d56907f0c8f"
+          },
+          "native_color": [
+            0.658823549747467,
+            0.501960754394531,
+            0.352941185235977,
+            1.0
+          ],
+          "roughness": 0.800000011920929,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "actual_source_native_rgba8_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f"
+            },
+            "normal_texture": {
+              "actual_export_image_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "actual_rgb_pixels_exact": false,
+              "actual_rgba8_sha256": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "actual_source_native_rgba8_sha256": "9fc1ac5e60cc988fbaf17c0ffdb108e9559fb1b135309f97638696dbb358783c"
+            }
+          },
+          "triangles": 28
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 186,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 2.1073424255447017e-08,
+            "maximum_normal_length_delta": 1.0319354126764324e-07,
+            "maximum_normalized_component_delta": 1.575561869859854e-08,
+            "maximum_raw_component_delta": 5.960464477539063e-08,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            0.6382831335067749,
+            0.7484140992164612,
+            0.911407470703125,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Tile_Red",
+          "native_array_pins": {
+            "0": "b95607d60a6806a107681ad05db0e75732d61171df8262240eac9bb09005bd13",
+            "1": "6858121d8384cc4394dc2990daa01c6cd06cf16bfea0e6df9a43e12289485f8a",
+            "12": "376ffa3e574e4e702bad1a6a11510551e8c480d68df702dab49a8d533fa6f349",
+            "2": "3ed53e144859f068dfaaab7fa42fbb6b4314cd0faba49e7a228dea1fb34e315e",
+            "4": "76cfbcc9d5575db140eca56ad0ac43c2af49769998093b136dcb66f027e54dfc"
+          },
+          "native_color": [
+            0.819999992847443,
+            0.879999995231628,
+            0.959999978542328,
+            1.0
+          ],
+          "roughness": 0.850000023841858,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "740b68455f8dd95d3ebab8446f257b2e8ac663b0ec7e30e3f9e5256cbd17e5d1",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "a1fe9f9e1b03cbc8c5d2476123c5c07fc6da1214b13c389f4965be2400f97a0f",
+              "actual_source_native_rgba8_sha256": "a1fe9f9e1b03cbc8c5d2476123c5c07fc6da1214b13c389f4965be2400f97a0f"
+            },
+            "normal_texture": {
+              "actual_export_image_sha256": "e501995cc33eb5302b98d00af2659a1ce79348edb2df18a1021ddc6cf110a74c",
+              "actual_rgb_pixels_exact": false,
+              "actual_rgba8_sha256": "ef9397672d509b9fda858d45a2ebac153c3a785564dc14c3af048bfe5ba3586c",
+              "actual_source_native_rgba8_sha256": "ed9e42346b60d3ddfbc5c9301211e2df70c127c296e0e44e1432bddc62a6f186"
+            }
+          },
+          "triangles": 62
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 264,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 3.6500241499888574e-08,
+            "maximum_normal_length_delta": 2.5905711109608376e-07,
+            "maximum_normalized_component_delta": 2.1046815068537228e-08,
+            "maximum_raw_component_delta": 1.7881393432617188e-07,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "absent",
+          "export_color": [
+            0.027320891618728638,
+            0.027320891618728638,
+            0.02955683320760727,
+            1.0
+          ],
+          "metallic": 0.800000011920929,
+          "name": "Iron",
+          "native_array_pins": {
+            "0": "26c4ced627ac3a8a083cb08ad10b55ccb249bb458e0035cb4cd003890aca7ce9",
+            "1": "2f00ba51496539389cd50f94cd97b138ed1bcaba5434f3ba16ca005f6c201a61",
+            "12": "91b3a8cdc5fb220a0924acd679944038b33ba64034324f17cae7c24b8db4308f",
+            "2": "553d798e61854448a0997465ba5f36441c682ee24b732ba96d9484d03b90290e"
+          },
+          "native_color": [
+            0.180392175912857,
+            0.180392175912857,
+            0.18823529779911,
+            1.0
+          ],
+          "roughness": 0.5,
+          "textures": {},
+          "triangles": 88
+        }
+      ],
+      "actual_min_mask_boundary_clearance": 0.8225137849294697,
+      "actual_native_full_current_cells": 25,
+      "actual_native_local_geometry_verified": true,
+      "actual_native_render_equivalence": false,
+      "actual_original_source_sha256": "8b1b608c2245e12d8ee603f50abef1712e3356717443a3ae75cf149b24da116f",
+      "actual_source_transform": {
+        "basis": [
+          [
+            0.550000011920929,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.550000011920929,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.550000011920929
+          ]
+        ],
+        "origin": [
+          0.0,
+          0.0262733586132526,
+          -0.257484436035156
+        ]
+      },
+      "actual_triangles": 2428,
+      "glb_bytes": 2048376,
+      "glb_file": "actual-complete-storehouse-ally-site5.glb",
+      "glb_sha256": "e02e517181d38520b13d4ae329f40aae5937c7b1a82769826171d9ae03aaf911",
+      "id": 5,
+      "owner": 1,
+      "packet_sha256": "979bc5dcdc1d8034c62a2f78449bf621b485a8f97c81db6ed9f6f57f24949ac4",
+      "role": "ally",
+      "source_receipt_sha256": "4bfcc304f56ee0879fe99ef2f92b24c9c3c7a224d898184c814945a230184032",
+      "team": 0
+    },
+    {
+      "actual_browser_gpu": false,
+      "actual_full_native_square_mask_triangle_support": true,
+      "actual_materials": [
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 3888,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 2.1073424255447017e-08,
+            "maximum_normal_length_delta": 8.357976932771294e-08,
+            "maximum_normalized_component_delta": 1.562445728353623e-08,
+            "maximum_raw_component_delta": 5.960464477539063e-08,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Stone_Trim",
+          "native_array_pins": {
+            "0": "1f7a14eab63a109cd72def9faece4ba6f63f2a6977c4cdeb3a382e6a7f32f1a9",
+            "1": "cf10571c739e9faaacfe40ed587aef67f5086ce7e9bab8c8f107e9da2a0925f5",
+            "12": "4976cfd4de8e58288f0dfc333d2c50dd65fa4169187cce7cee8764441bdf5415",
+            "2": "71a168eac067c14560e0a45934ce0a674f9a87c0339c5302d5929d47a7a1e644",
+            "4": "15cfd7838ae724b9317d63318e9c0c4799e443a80c34315f9f72b815d52970f8"
+          },
+          "native_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "roughness": 0.850000023841858,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "265f9c313a37c76d1fe3926978705891402124318fcbde47947c2626c518dde3",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "eba29e757aeea433a7b836b1729c3085a30d5e281789331da720d4668f7555c6",
+              "actual_source_native_rgba8_sha256": "eba29e757aeea433a7b836b1729c3085a30d5e281789331da720d4668f7555c6"
+            }
+          },
+          "triangles": 1296
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 1788,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 3.332000937312528e-08,
+            "maximum_normal_length_delta": 1.7328187595921918e-07,
+            "maximum_normalized_component_delta": 1.9060463873898925e-08,
+            "maximum_raw_component_delta": 1.1920928955078125e-07,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Timber",
+          "native_array_pins": {
+            "0": "a1fcf0028f9a50d32a6105fae1685cbe307d5c36aa8309c6821701579b8aa6dc",
+            "1": "94064f29870183b31c0d96e02a9adbac074b10e428354c580173b9954153a6e7",
+            "12": "c606bacddddc9d6a2a43d7242f799d032564ffd128dfbbb3fe134ba6af5ce82c",
+            "2": "bccc11e96a01f195a8536d7d08ab89c0d69e9f2050e0dd7ed9ee79cf98f2751c",
+            "4": "559a972cf70ac33b99094655fa401768749fd8de40ecc05d5cdd3e2698ef0509"
+          },
+          "native_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "roughness": 0.800000011920929,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "83f6812729bb9a414e7eddbf2df6c05616c117ed62964733746fc7fac1231f2e",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "a1fb0faf035d673df566551bdb1bf572f2bb7320badd681fe9742f35877635b5",
+              "actual_source_native_rgba8_sha256": "a1fb0faf035d673df566551bdb1bf572f2bb7320badd681fe9742f35877635b5"
+            },
+            "normal_texture": {
+              "actual_export_image_sha256": "a33745588082e0769247ab1d1c1d45d107989e0bd2b46a8a8d7002e6b3ccfe6f",
+              "actual_rgb_pixels_exact": false,
+              "actual_rgba8_sha256": "284f79b90e13578b5c922448ceba4bb534f21a3b1bb280be8e7f613fb2da8902",
+              "actual_source_native_rgba8_sha256": "5f70629e4c3dcd3a9070bb50a6b88063f9ac750022568e94f02f999535c25837"
+            }
+          },
+          "triangles": 596
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 1074,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 2.580956827951785e-08,
+            "maximum_normal_length_delta": 1.7328187595921918e-07,
+            "maximum_normalized_component_delta": 1.9060463873898925e-08,
+            "maximum_raw_component_delta": 1.1920928955078125e-07,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Boards",
+          "native_array_pins": {
+            "0": "32e85c6d3d6bf56c15829b696aa3c52e650b63f12c7a24733df8f4e4a720c479",
+            "1": "c9c787ee2643a5159587bab6c3ee138b08e52ca64c7ced0a934e20270bb06aa8",
+            "12": "ab83bb44546f058bae759baf2e38a02ed6ece4bac623340045a2526f4ad5d177",
+            "2": "4d9ffd136af533c266bbd86f3dff0c77ea71977a0d2611c7033d38adf9ed6802",
+            "4": "a06b029fafc6294e2a4f8377fcb7ee668473d4765225d66ba169463939acd7bd"
+          },
+          "native_color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "roughness": 0.850000023841858,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "actual_source_native_rgba8_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f"
+            },
+            "normal_texture": {
+              "actual_export_image_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "actual_rgb_pixels_exact": false,
+              "actual_rgba8_sha256": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "actual_source_native_rgba8_sha256": "9fc1ac5e60cc988fbaf17c0ffdb108e9559fb1b135309f97638696dbb358783c"
+            }
+          },
+          "triangles": 358
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 84,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 2.1073424255447017e-08,
+            "maximum_normal_length_delta": 8.429369668938591e-08,
+            "maximum_normalized_component_delta": 7.275956990767177e-12,
+            "maximum_raw_component_delta": 5.960464477539063e-08,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            0.3915724754333496,
+            0.21586047112941742,
+            0.10224172472953796,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Door_Wood",
+          "native_array_pins": {
+            "0": "237f03ac6bb344abc3f7fb28abdf395adf34ebcde5f504cbcca864a44238347e",
+            "1": "46469dea210be27b095f7d603ac2c014bd53aa52aa6e3b7f0f613d773b720b0a",
+            "12": "dced4109559948a3051252bd3a324f7ab2befdda3935b3a4ea1479456ae4e87e",
+            "2": "ada5819e727349426aad5a152abe1cc63e53f429ac6b8e6541d72305fe671973",
+            "4": "b8b963cdafbf65c1af382d6ca67e50c960b55fdb07f518b1ab148d56907f0c8f"
+          },
+          "native_color": [
+            0.658823549747467,
+            0.501960754394531,
+            0.352941185235977,
+            1.0
+          ],
+          "roughness": 0.800000011920929,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "actual_source_native_rgba8_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f"
+            },
+            "normal_texture": {
+              "actual_export_image_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "actual_rgb_pixels_exact": false,
+              "actual_rgba8_sha256": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "actual_source_native_rgba8_sha256": "9fc1ac5e60cc988fbaf17c0ffdb108e9559fb1b135309f97638696dbb358783c"
+            }
+          },
+          "triangles": 28
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 186,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 2.1073424255447017e-08,
+            "maximum_normal_length_delta": 1.0319354126764324e-07,
+            "maximum_normalized_component_delta": 1.575561869859854e-08,
+            "maximum_raw_component_delta": 5.960464477539063e-08,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "direct",
+          "export_color": [
+            0.6382831335067749,
+            0.7484140992164612,
+            0.911407470703125,
+            1.0
+          ],
+          "metallic": 0.0,
+          "name": "Tile_Red",
+          "native_array_pins": {
+            "0": "b95607d60a6806a107681ad05db0e75732d61171df8262240eac9bb09005bd13",
+            "1": "6858121d8384cc4394dc2990daa01c6cd06cf16bfea0e6df9a43e12289485f8a",
+            "12": "376ffa3e574e4e702bad1a6a11510551e8c480d68df702dab49a8d533fa6f349",
+            "2": "3ed53e144859f068dfaaab7fa42fbb6b4314cd0faba49e7a228dea1fb34e315e",
+            "4": "76cfbcc9d5575db140eca56ad0ac43c2af49769998093b136dcb66f027e54dfc"
+          },
+          "native_color": [
+            0.819999992847443,
+            0.879999995231628,
+            0.959999978542328,
+            1.0
+          ],
+          "roughness": 0.850000023841858,
+          "textures": {
+            "albedo_texture": {
+              "actual_export_image_sha256": "740b68455f8dd95d3ebab8446f257b2e8ac663b0ec7e30e3f9e5256cbd17e5d1",
+              "actual_rgb_pixels_exact": true,
+              "actual_rgba8_sha256": "a1fe9f9e1b03cbc8c5d2476123c5c07fc6da1214b13c389f4965be2400f97a0f",
+              "actual_source_native_rgba8_sha256": "a1fe9f9e1b03cbc8c5d2476123c5c07fc6da1214b13c389f4965be2400f97a0f"
+            },
+            "normal_texture": {
+              "actual_export_image_sha256": "e501995cc33eb5302b98d00af2659a1ce79348edb2df18a1021ddc6cf110a74c",
+              "actual_rgb_pixels_exact": false,
+              "actual_rgba8_sha256": "ef9397672d509b9fda858d45a2ebac153c3a785564dc14c3af048bfe5ba3586c",
+              "actual_source_native_rgba8_sha256": "ed9e42346b60d3ddfbc5c9301211e2df70c127c296e0e44e1432bddc62a6f186"
+            }
+          },
+          "triangles": 62
+        },
+        {
+          "actual_native_local_triangle_positions_exact_quantized_1e5": true,
+          "actual_native_normals_strict_float32_roundoff": {
+            "actual_matched_corners": 264,
+            "angle_gate_radians": 1e-06,
+            "exact_position_triangle_corner_correspondence": true,
+            "maximum_angle_radians": 3.6500241499888574e-08,
+            "maximum_normal_length_delta": 2.5905711109608376e-07,
+            "maximum_normalized_component_delta": 2.1046815068537228e-08,
+            "maximum_raw_component_delta": 1.7881393432617188e-07,
+            "normalized_component_gate": 1e-07,
+            "raw_component_gate": 1e-06
+          },
+          "actual_uv_correspondence": "absent",
+          "export_color": [
+            0.027320891618728638,
+            0.027320891618728638,
+            0.02955683320760727,
+            1.0
+          ],
+          "metallic": 0.800000011920929,
+          "name": "Iron",
+          "native_array_pins": {
+            "0": "26c4ced627ac3a8a083cb08ad10b55ccb249bb458e0035cb4cd003890aca7ce9",
+            "1": "2f00ba51496539389cd50f94cd97b138ed1bcaba5434f3ba16ca005f6c201a61",
+            "12": "91b3a8cdc5fb220a0924acd679944038b33ba64034324f17cae7c24b8db4308f",
+            "2": "553d798e61854448a0997465ba5f36441c682ee24b732ba96d9484d03b90290e"
+          },
+          "native_color": [
+            0.180392175912857,
+            0.180392175912857,
+            0.18823529779911,
+            1.0
+          ],
+          "roughness": 0.5,
+          "textures": {},
+          "triangles": 88
+        }
+      ],
+      "actual_min_mask_boundary_clearance": 0.8225157451629173,
+      "actual_native_full_current_cells": 25,
+      "actual_native_local_geometry_verified": true,
+      "actual_native_render_equivalence": false,
+      "actual_original_source_sha256": "8b1b608c2245e12d8ee603f50abef1712e3356717443a3ae75cf149b24da116f",
+      "actual_source_transform": {
+        "basis": [
+          [
+            0.550000011920929,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.550000011920929,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.550000011920929
+          ]
+        ],
+        "origin": [
+          0.0,
+          0.0262733586132526,
+          -0.25748348236084
+        ]
+      },
+      "actual_triangles": 2428,
+      "glb_bytes": 2048376,
+      "glb_file": "actual-complete-storehouse-own-site4.glb",
+      "glb_sha256": "29b720dfce7542e8d8e388b81b796e715513b41ebfaa3c859f1c5f99debb197c",
+      "id": 4,
+      "owner": 0,
+      "packet_sha256": "70d158776484afdb56c875a60525e8f8c51f8b4c532b4d1bbd3a3a4eeb6468b0",
+      "role": "own",
+      "source_receipt_sha256": "4919971960dddbb3e93cf6a1c8eb6da6d617a232841c5ca7a26e24757cf084de",
+      "team": 0
+    }
+  ],
+  "actual_source_qualified": true,
+  "original_decimal_rounded_normal_false_negative_retained": true,
+  "original_hosted_audit_missing_pillow_hold_retained": true,
+  "public": false,
+  "schema": "vc-current-native-completed-storehouse-independent-source/1"
+}
