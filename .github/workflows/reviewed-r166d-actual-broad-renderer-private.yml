@@ -1,0 +1,52 @@
+name: R166d actual full-field Three WebGPU PBR visual reference (no deployment)
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/r166d-broad-renderer-private/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  actual-renderer:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require sole exact private renderer activation and pinned source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          P=.github/vc-artifact/r166d-broad-renderer-private
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == "$P/approved.json" ]]
+          cd "$P"
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          a=json.loads(Path('approved.json').read_text())
+          assert a.get('schema')=='vc-r166-private-broad-renderer-reference-v1' and a.get('official_source_commit')=='07e9f68268e804a676dc1d8706f38f06ff0426d4' and a.get('official_pck_sha256')=='9cd1436d4b63163b54af58c458f0c0aec1f1c00857f0d85a0166d01f2987a9c5' and a['publish'] is False and a['artifact_only'] is True
+          assert a['source_manifest_sha256']==hashlib.sha256(Path('SHA256SUMS').read_bytes()).hexdigest()
+          PY
+      - name: Actual full-field native export and same-glb PBR WebGPU renderer, no deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/r166d-broad-renderer-private/ci/run-private-reference.sh "$RUNNER_TEMP/r166d-private-reference"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r166d-actual-broad-webgpu-pbr-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/r166d-private-reference/actual/**
+            ${{ runner.temp }}/r166d-private-reference/reference/artifact-meta.json
+            ${{ runner.temp }}/r166d-private-reference/reference/run-meta.json
+            ${{ runner.temp }}/r166d-private-reference/reference/job-meta.json
+          if-no-files-found: warn
+          retention-days: 14
