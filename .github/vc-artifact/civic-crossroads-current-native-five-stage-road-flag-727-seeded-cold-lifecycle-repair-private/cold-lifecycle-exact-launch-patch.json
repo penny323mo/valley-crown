@@ -1,0 +1,34 @@
+[
+  [
+    "onEvidence({kind:\"actual-title-ui-request\",request:req});",
+    "onEvidence({kind:\"actual-title-ui-request\",request:req,actualNativeRoute:{action:r.action,count:r.count,lineage:r.lineage,token:r.token}});"
+  ],
+  [
+    "onEvidence({kind:\"actual-title-native-reply\",request_id:q.request_id,accepted:q.accepted,reason:q.reason});",
+    "onEvidence({kind:\"actual-title-native-reply\",request_id:q.request_id,accepted:q.accepted,reason:q.reason,lease,generation:requestMatch?.generation??null,token:requestMatch?.token??null});"
+  ],
+  [
+    "const title=makeStaticCrossroadsTitle({enabled:true,saveNamespace:cfg.namespace,expectedBackend:cfg.backend,parent:document.body,qualifiedTimber4Only:true,onVisible:v=>{titleVisible=v;titleState();},onEvidence:e=>log(\"title-evidence\",{e})});",
+    "// Only an actual current title button request and its matching accepted native\n// reply can classify startup. Continue never authorizes an owned loading Pause.\nlet openingIntent=null;\nfunction openingTitleEvidence(e){\n log(\"title-evidence\",{e});\n if(e.kind===\"actual-title-ui-request\"){\n  const q=e.request,r=e.actualNativeRoute;if(!q||!r||r.token!==q.token){openingIntent=null;return;}\n  const kind=r.count===4&&((r.action===\"continue\"&&r.lineage===0)||(r.action===\"continue_variant\"&&r.lineage===3))?\"continue\":r.count===4&&r.action===\"new_variant\"&&r.lineage===3?\"new\":null;\n  openingIntent=kind?{kind,action:r.action,count:r.count,lineage:r.lineage,lease:q.lease,generation:q.generation,request_id:q.request_id,token:q.token,accepted:false,consumed:false}:null;\n }else if(e.kind===\"actual-title-native-reply\"){\n  const i=openingIntent;if(!i||i.lease!==e.lease||i.generation!==e.generation||i.request_id!==e.request_id||i.token!==e.token)return;\n  if(e.accepted!==true||e.reason!==\"routed_existing_native_title_button\"){openingIntent=null;return;}\n  i.accepted=true;log(\"actual-native-opening-intent\",{...i});\n }\n}\nconst title=makeStaticCrossroadsTitle({enabled:true,saveNamespace:cfg.namespace,expectedBackend:cfg.backend,parent:document.body,qualifiedTimber4Only:true,onVisible:v=>{titleVisible=v;titleState();},onEvidence:openingTitleEvidence});"
+  ],
+  [
+    " if(s.hud.lifecycle_state===\"battle\"){\n  const beforeTick=s.tick,beforeSequence=s.sequence;const reply=await sendLifecycle(\"pause\",sid);",
+    " // The first active restore publication may precede the restored pause UI.\n // Wait for the same actual native session and accepted, unconsumed title intent.\n // Native lifecycle rows are from enabled, visible, connected actual Buttons.\n const ready=await wait(()=>{const v=client.snapshot,i=openingIntent;if(generation!==startGeneration||fatal||!i?.accepted||i.consumed||!eligible(v)||v.session!==sid||v.sequence<s.sequence||v.native_viewport_recovery?.hold===true)return false;\n  const one=action=>Array.isArray(v.hud.lifecycle_commands)&&v.hud.lifecycle_commands.filter(r=>r.action===action&&typeof r.token===\"string\"&&r.token.length).length===1;\n  const paused=v.paused===true&&v.input_allowed===false&&v.hud.lifecycle_state===\"paused\"&&one(\"resume\"),battle=v.paused===false&&v.input_allowed===true&&v.hud.lifecycle_state===\"battle\"&&one(\"pause\");\n  return paused||i.kind===\"new\"&&battle?{v,intent:i,mode:paused?\"paused\":\"battle\"}:false;\n },30000);\n if(openingIntent!==ready.intent||ready.intent.consumed||!ready.intent.accepted||client.snapshot.session!==sid||generation!==startGeneration||fatal)throw Error(\"Actual native title/lifecycle opening intent changed\");\n ready.intent.consumed=true;const openingKind=ready.intent.kind;log(\"actual-coherent-native-opening-lifecycle\",{session:sid,initial_sequence:s.sequence,initial_tick:s.tick,initial_lifecycle:s.hud.lifecycle_state,initial_paused:s.paused,initial_input_allowed:s.input_allowed,initial_tokens:s.hud.lifecycle_commands.map(r=>r.action),sequence:ready.v.sequence,tick:ready.v.tick,lifecycle:ready.mode,paused:ready.v.paused,input_allowed:ready.v.input_allowed,actual_title_intent:{...ready.intent}});\n if(ready.mode===\"battle\"){\n  if(openingKind!==\"new\")throw Error(\"Actual cold Continue must remain natively paused\");\n  const beforeTick=ready.v.tick,beforeSequence=ready.v.sequence;const reply=await sendLifecycle(\"pause\",sid);"
+  ],
+  [
+    " }else if(s.hud.lifecycle_state!==\"paused\")throw Error(\"Actual native opening state not supported: \"+s.hud.lifecycle_state);",
+    " }else if(ready.mode!==\"paused\")throw Error(\"Actual native opening lifecycle not supported\");\n if(openingKind===\"continue\"&&ownedPause)throw Error(\"Actual cold Continue cannot own loading Pause\");"
+  ],
+  [
+    " const current=client.snapshot;if(current.session!==sid||current.hud.lifecycle_state!==\"paused\"||current.input_allowed)throw Error(\"Actual native scene is not paused for loading\");",
+    " const current=client.snapshot;if(current.session!==sid||current.hud.lifecycle_state!==\"paused\"||current.paused!==true||current.input_allowed!==false)throw Error(\"Actual native scene is not paused for loading\");"
+  ],
+  [
+    " if(ownedPause){if(ownedPause.session!==sid",
+    " if(ownedPause){if(openingKind!==\"new\"||ownedPause.session!==sid"
+  ],
+  [
+    "if(game||loading||fatal){startGeneration++;ownedPause=null;loading=false;",
+    "if(game||loading||fatal){startGeneration++;openingIntent=null;ownedPause=null;loading=false;"
+  ]
+]
