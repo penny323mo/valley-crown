@@ -35,7 +35,7 @@ CHROME="$(node -p 'require("playwright").chromium.executablePath()')";test -x "$
 python3 "$S/bind_hosted_candidate.py" "$S/independent-actual-audit.json" "$OUT/reference/reference-audit.json" "$OUT/reference/site" "$PT" "$CHROME" "$OUT/actual-browser-candidate.json"
 for lineage in 2 3;do
  set +e
- timeout --kill-after=15 900 node "$S/run-hosted-live-bridge.cjs" "$OUT/actual-browser-candidate.json" "$OUT/reference/site" "$OUT/lineage-$lineage" "$PT/node_modules/three/build" "$CHROME" >"$OUT/lineage-$lineage.log" 2>&1
+ timeout --kill-after=15 900 node "$S/run-hosted-live-bridge.cjs" "$OUT/actual-browser-candidate.json" "$OUT/reference/site" "$OUT/lineage-$lineage" "$lineage" "$PT/node_modules/three/build" "$CHROME" >"$OUT/lineage-$lineage.log" 2>&1
  rc=$?;set -e;echo "$rc" >"$OUT/lineage-$lineage.exit"
  tail -40 "$OUT/lineage-$lineage.log"
 done
