@@ -1,0 +1,78 @@
+{
+  "activation": "89edbf7ba84bdf00e87111cd2a470d946334412a",
+  "actual_archive_sha256": "8fffae38a1d67798ebd8d1e9c49caf59881b347e94bf13ec3b362536ba374a58",
+  "actual_artifact_id": 17909268182,
+  "actual_bank_after": [
+    115,
+    40,
+    24
+  ],
+  "actual_bank_before": [
+    115,
+    110,
+    24
+  ],
+  "actual_compiled_cpu_source_files": 16,
+  "actual_completed_tick": 200,
+  "actual_cpu_projection_actor_source_sha256": "b35f27c186bede209de8791bcdaafff06314b827817db575d6b47c717efefd7c",
+  "actual_current_sync_count": 199,
+  "actual_independent_model_command_tape_verified": false,
+  "actual_isolated_native_cpu_reference_pass": true,
+  "actual_job": 160592581144,
+  "actual_log_sha256": "15a6f5e72a1f31bf4c605b9ed339a643250aea9e669195df3dfa283b28a4769f",
+  "actual_native_checks": 247,
+  "actual_native_exit": 0,
+  "actual_native_optout_camera_mask": 1048575,
+  "actual_no_errors": true,
+  "actual_paid_cell": [
+    55,
+    1
+  ],
+  "actual_prior_failure_tick100_requalified": {
+    "actual_cpu_source_count": 23,
+    "actual_current_exact": true,
+    "actual_explored_exact": true,
+    "actual_flag_count": 1,
+    "actual_native_source_count": 23,
+    "actual_ordered_sources_exact": true,
+    "tick": 100
+  },
+  "actual_receipt_sha256": "9c152a4fa8da2f4efb2ce54088e8fca9ba9cfd60c12e2d24c8d872c119c4eac5",
+  "actual_roles": [
+    {
+      "actors": 18,
+      "atlas_arrays_exact": 8,
+      "contacts": 14,
+      "label": "actual_opening_tick1",
+      "queries": 2630,
+      "rectangles": 12,
+      "tick": 1
+    },
+    {
+      "actors": 20,
+      "atlas_arrays_exact": 8,
+      "contacts": 15,
+      "label": "actual_completed_paid_site",
+      "queries": 3397,
+      "rectangles": 12,
+      "tick": 200
+    },
+    {
+      "actors": 20,
+      "atlas_arrays_exact": 8,
+      "contacts": 15,
+      "label": "actual_completed_paid_site_reframed",
+      "queries": 3165,
+      "rectangles": 12,
+      "tick": 200
+    }
+  ],
+  "actual_run": 51941400980,
+  "actual_source_checksum_manifest_sha256": "92dd33e6f4e8e7ecd83511422d183d3eec567b247f0a1d467a267a1e2c6a2f87",
+  "actual_standalone_game_verified": false,
+  "actual_total_queries_exact": 9192,
+  "actual_total_rect_methods_exact": 36,
+  "actual_webgpu_rendered": false,
+  "public": false,
+  "schema": "vc-r270f-independent-actual-cpu-slice-audit-v1"
+}

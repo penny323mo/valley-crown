@@ -1,0 +1,328 @@
+{
+  "activation": "198251a2b2e8a64f73376aab45a8a8e7a5b259fe",
+  "actual_arrival_tick": 11,
+  "actual_arrived_cell": [
+    61,
+    -7
+  ],
+  "actual_browser": false,
+  "actual_checks": 85,
+  "actual_command_tape": [
+    {
+      "actual_model_compare": {
+        "canonical_exact": true,
+        "pass": true,
+        "same_bot_object": false,
+        "same_model_object": false,
+        "scratch_exact": true,
+        "source_sha256": "5669c86d65faffa116a664ec3fe185483b35e1113b210446cd4ae624e3385437",
+        "source_tick": 1,
+        "twin_sha256": "5669c86d65faffa116a664ec3fe185483b35e1113b210446cd4ae624e3385437",
+        "twin_tick": 1
+      },
+      "cpu_reply": {
+        "accepted": true,
+        "hold": false,
+        "kind": "direct_own_selection",
+        "pending": "",
+        "selected": 1
+      },
+      "kind": "direct_own_selection",
+      "native_bridge_accepted": true,
+      "native_selected": [
+        1
+      ],
+      "screen": [
+        544.723876953125,
+        377.105804443359
+      ],
+      "worker": 1
+    },
+    {
+      "actual_model_compare": {
+        "canonical_exact": true,
+        "pass": true,
+        "same_bot_object": false,
+        "same_model_object": false,
+        "scratch_exact": true,
+        "source_sha256": "b875667821e8fc12adcc04a48ed20ba02be4376cb54e8bc38c009230470c017a",
+        "source_tick": 1,
+        "twin_sha256": "b875667821e8fc12adcc04a48ed20ba02be4376cb54e8bc38c009230470c017a",
+        "twin_tick": 1
+      },
+      "cell": [
+        61,
+        -7
+      ],
+      "cpu_reply": {
+        "accepted": true,
+        "hold": false,
+        "kind": "direct_single_worker_move",
+        "pending": "",
+        "selected": 1
+      },
+      "kind": "direct_single_worker_move",
+      "native_bridge_accepted": true,
+      "native_selected": [
+        1
+      ],
+      "screen": [
+        477.573150634766,
+        352.29736328125
+      ],
+      "worker": 1
+    },
+    {
+      "actual_model_compare": {
+        "canonical_exact": true,
+        "pass": true,
+        "same_bot_object": false,
+        "same_model_object": false,
+        "scratch_exact": true,
+        "source_sha256": "52842d8146454965112956ba45d96fc23a09ecca3c47c96cc9c8f763505b69a4",
+        "source_tick": 11,
+        "twin_sha256": "52842d8146454965112956ba45d96fc23a09ecca3c47c96cc9c8f763505b69a4",
+        "twin_tick": 11
+      },
+      "cpu_reply": {
+        "accepted": true,
+        "hold": false,
+        "kind": "nearest_initial_stock_gather",
+        "pending": "",
+        "selected": 1
+      },
+      "kind": "nearest_initial_stock_gather",
+      "native_bridge_accepted": true,
+      "native_selected": [
+        1
+      ],
+      "screen": [
+        421.614166259766,
+        360.211120605469
+      ],
+      "stock": 2,
+      "worker": 1
+    }
+  ],
+  "actual_current_allied_site": {
+    "cpu": {
+      "0": {
+        "allied": true,
+        "cell": [
+          10,
+          64
+        ],
+        "done": false,
+        "id": 0,
+        "kind": "barracks",
+        "owner": 1,
+        "team": 0
+      }
+    },
+    "exact": true,
+    "native": {
+      "0": {
+        "allied": true,
+        "cell": [
+          10,
+          64
+        ],
+        "done": false,
+        "id": 0,
+        "kind": "barracks",
+        "owner": 1,
+        "team": 0
+      }
+    }
+  },
+  "actual_deposit": false,
+  "actual_errors": false,
+  "actual_full_context_input": false,
+  "actual_gather_order_only": true,
+  "actual_gather_order_stock": 2,
+  "actual_geometry_states": [
+    {
+      "actor_count": 18,
+      "atlas_arrays_exact": 8,
+      "contact_rows": 14,
+      "tick": 1
+    },
+    {
+      "actor_count": 18,
+      "atlas_arrays_exact": 8,
+      "contact_rows": 14,
+      "tick": 11
+    }
+  ],
+  "actual_initial_twin": {
+    "canonical_exact": true,
+    "distinct_bot": true,
+    "distinct_model": true,
+    "scratch_exact": true,
+    "source_scratch_epoch": 37,
+    "source_scratch_sha256": "fee5995fda41a2b2c1dfb216cd5f7759e7a0e953b9e7a8f69a7735565374a9ba",
+    "source_scratch_sizes": [
+      66049,
+      66049,
+      66049
+    ],
+    "source_sha256": "5669c86d65faffa116a664ec3fe185483b35e1113b210446cd4ae624e3385437",
+    "source_tick": 1,
+    "twin_scratch_epoch": 37,
+    "twin_scratch_sha256": "fee5995fda41a2b2c1dfb216cd5f7759e7a0e953b9e7a8f69a7735565374a9ba",
+    "twin_scratch_sizes": [
+      66049,
+      66049,
+      66049
+    ],
+    "twin_sha256": "5669c86d65faffa116a664ec3fe185483b35e1113b210446cd4ae624e3385437",
+    "twin_tick": 1
+  },
+  "actual_legacy_native_optout_preserved": true,
+  "actual_move_ticks": [
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "bd3cd39ef1545f111d1dcd487100168ac8af8a6a3b03c453c75fdd096e148bae",
+      "source_tick": 2,
+      "twin_sha256": "bd3cd39ef1545f111d1dcd487100168ac8af8a6a3b03c453c75fdd096e148bae",
+      "twin_tick": 2
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "9a40f29e2eb6d0ebf1858533eccddbcf9ff71da7526a77b7b9ea57e785893a89",
+      "source_tick": 3,
+      "twin_sha256": "9a40f29e2eb6d0ebf1858533eccddbcf9ff71da7526a77b7b9ea57e785893a89",
+      "twin_tick": 3
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "5d55506c4deb5f7b85ccb599a594b2568d0791bffc0aff2a019519ada5829b69",
+      "source_tick": 4,
+      "twin_sha256": "5d55506c4deb5f7b85ccb599a594b2568d0791bffc0aff2a019519ada5829b69",
+      "twin_tick": 4
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "20ac2dc8bc3c6914082181323545bcda5dbf43b07eeb4123ac86fcf859d10717",
+      "source_tick": 5,
+      "twin_sha256": "20ac2dc8bc3c6914082181323545bcda5dbf43b07eeb4123ac86fcf859d10717",
+      "twin_tick": 5
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "9dab55bd555b65f4763d7f4e67fe17ce76d96e901aaba5cb6ff71e0b16c1d603",
+      "source_tick": 6,
+      "twin_sha256": "9dab55bd555b65f4763d7f4e67fe17ce76d96e901aaba5cb6ff71e0b16c1d603",
+      "twin_tick": 6
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "b3362debe486f11267e496a7bd5c774ffa1124bf78280d18435fb829e77132d0",
+      "source_tick": 7,
+      "twin_sha256": "b3362debe486f11267e496a7bd5c774ffa1124bf78280d18435fb829e77132d0",
+      "twin_tick": 7
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "663d518108b6e4ce150290d1e1435b080baef7c69caf0b157ead907c05955b70",
+      "source_tick": 8,
+      "twin_sha256": "663d518108b6e4ce150290d1e1435b080baef7c69caf0b157ead907c05955b70",
+      "twin_tick": 8
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "73fcbe859fac853abe368996dc71248eb071c5a385ec6709cadd919cc595fe60",
+      "source_tick": 9,
+      "twin_sha256": "73fcbe859fac853abe368996dc71248eb071c5a385ec6709cadd919cc595fe60",
+      "twin_tick": 9
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "194fa5d5019407af580197bd24ac8948fdc7894d1002f49b354e6584a5366638",
+      "source_tick": 10,
+      "twin_sha256": "194fa5d5019407af580197bd24ac8948fdc7894d1002f49b354e6584a5366638",
+      "twin_tick": 10
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "467f34cbffc8cb0b5d9e9628462f780fe6e5dc3456cea915983ad7e91c3d194e",
+      "source_tick": 11,
+      "twin_sha256": "467f34cbffc8cb0b5d9e9628462f780fe6e5dc3456cea915983ad7e91c3d194e",
+      "twin_tick": 11
+    }
+  ],
+  "actual_native_exit": 0,
+  "actual_paid": false,
+  "actual_save_write": false,
+  "actual_scope": "4P Timber ordinary direct own worker select/move/arrive/gather order, same native UI exclusion witness",
+  "actual_standalone_game": false,
+  "actual_two_independent_fresh_worlds": [
+    {
+      "actual_bot_id": "-9223371682184425959",
+      "actual_model_id": "-9223371730049825131",
+      "actual_native_optout": true,
+      "actual_view_id": "298013690195",
+      "initial_tick_before_manual": 1,
+      "label": "detached_cpu_model_source",
+      "tick": 1
+    },
+    {
+      "actual_bot_id": "-9223371614085706088",
+      "actual_model_id": "-9223371646516065841",
+      "actual_native_optout": true,
+      "actual_view_id": "382923180586",
+      "initial_tick_before_manual": 1,
+      "label": "native_reference",
+      "tick": 1
+    }
+  ],
+  "archive_sha256": "0c0464ee4380e7f03f40f6600ab5a7e824181f5cac68632f9837eda9d04f62e4",
+  "artifact": 17910705006,
+  "job": 160595581440,
+  "log_sha256": "1648b0ea3385d1d5a8070cd289af423fecd4de8676eae8d9d22a444c7fb617dc",
+  "public": false,
+  "receipt_sha256": "a5fd40001f3019f163e8eb1ec5f9e8c0350c74632bbb0d249138cbc6159edfa2",
+  "run": 51942366098,
+  "schema": "vc-r272e-independent-actual-two-world-raw-command-tape-v1",
+  "source_checksum_sha256": "a0efb1d05238cfbcb3d19fba06b09cefd2ac29da02fdd87f460956de79c30b09"
+}
