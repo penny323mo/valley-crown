@@ -1,0 +1,22 @@
+{
+  "actual_live_pending": true,
+  "actual_prior_prebrowser_hold": {
+    "actual_browser_attempted": false,
+    "artifact": 17940753306,
+    "bytes": 108771,
+    "cause": "Inherited exact prior activation shell requires sole old category marker path; current direct marker differs.",
+    "job": 160848318390,
+    "run": 52022013400,
+    "sha256": "0eb2bf5a31eb7d63f983dd43ec188bbf4333340608d3d1a9ece311fa33fc59f3"
+  },
+  "actual_product_bytes_unchanged": true,
+  "current_gate_sha256": "123c3be5191a207dfe86d274e18bbd881c69f3c69fce14d7657577b0f606d14e",
+  "prior_driver_sha256": "ec43b03ac4fdff1cb90b8089fc2e5029031a31f73e961079e2fabfeb4e6aea86",
+  "prior_gate_sha256": "6137484224ce30d386053edeefc9a40d30280e442d6a36aa73e0e013203e0c55",
+  "prior_marker_sha256": "a6d730d47a556cf7fae6d4a8b41c97be42c2659721db5173c34079e857d945b6",
+  "prior_workflow_sha256": "dad5e9d7f766ab2a1315f68148e4dc62e29a994285dfce94738c669f472e1160",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-private-current-829-four-direct-context-exact-activation-marker-r2/1"
+}
