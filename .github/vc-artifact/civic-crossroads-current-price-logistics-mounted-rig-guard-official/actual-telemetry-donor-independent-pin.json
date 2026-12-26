@@ -1,0 +1,54 @@
+{
+  "actual_283_exits_zero": true,
+  "actual_browser_qualified": false,
+  "actual_independent_artifact_pass": true,
+  "actual_inner": {
+    "bytes": 66728028,
+    "sha256": "3eefbd26875aa07c12201960b091f9111d9a98e49b3f7326f074df75d9aaef26"
+  },
+  "actual_log_artifact": 17913143679,
+  "actual_logs_outer": {
+    "bytes": 912605,
+    "id": 17913143679,
+    "sha256": "62fbb01dbe613264bd8b72865fa3be9e95f9ee4e6b28b46abadcee8e6c1838e9"
+  },
+  "actual_native_price_check_stdout": "{'barracks': {'checks': 32, 'receipt_sha256': '02cb3a6da12000a2eb78331746eda54a22e2fed6daf9fb311dffe45ea02dcd55', 'actual_open_priced_sha256': '31b9b33f6701d03f40eb9f5e0845e130ee0766e87c94294e89be4e6af4b054fb', 'actual_paid_sha256': '40212052aebae0a8770f9fdf60052427b30ebddbc57824ff3faf8cb272f9d43f', 'bank_before': [115, 110, 24], 'bank_after': [115, 40, 24], 'fee': [0, 70, 0]}, 'stable': {'checks': 32, 'receipt_sha256': '1bf496429bb717cdf47ae715a684b0440725dbd513ffc518865ab7e36e5b1d26', 'actual_open_priced_sha256': '84fbcb7496fefc6e63c1761a08e525d05d43bd0162057b9cf98164fc879963fe', 'actual_paid_sha256': '347b74802074c68cf3010a474f0556521a60aace355ad76541cdb2419264e896', 'bank_before': [115, 110, 24], 'bank_after': [115, 26, 24], 'fee': [0, 84, 0]}}\n",
+  "actual_notice_bytes_exact": 22,
+  "actual_only_changed_gdc": "frontier_v21_crossroads_webgpu_bridge.gdc",
+  "actual_other_raw_entries_exact": 1756,
+  "actual_pack_audit_sha256": "ff4d784066512ee6d8f55f2cf885571fd50248295fa7eaf6d587a12e043bdf91",
+  "actual_previous_native_telemetry_143_engine_pass_wrapper_hold": true,
+  "actual_previous_native_telemetry_engine_scope_audit_sha256": "a57985116ff246a555db1701ef4e1b1b2687da4cffaff75be2317080fbaa46d0",
+  "actual_price_receipts": {
+    "barracks": {
+      "path": "price-native/actual/barracks/receipt.json",
+      "sha256": "02cb3a6da12000a2eb78331746eda54a22e2fed6daf9fb311dffe45ea02dcd55"
+    },
+    "stable": {
+      "path": "price-native/actual/stable/receipt.json",
+      "sha256": "1bf496429bb717cdf47ae715a684b0440725dbd513ffc518865ab7e36e5b1d26"
+    }
+  },
+  "actual_raw_scenes_exact": 46,
+  "actual_reference_artifact": 17913940895,
+  "actual_reference_audit_sha256": "5cb10665ad316e559e145f7d70f5d97524e46a69d6332fe7441d0a83b4bcc160",
+  "actual_reference_outer": {
+    "bytes": 67454207,
+    "id": 17913940895,
+    "sha256": "511020a8bd6fca42be847d88eaaafd6b17ff0cae3a3fe9e55c6c0cf9cabe3435"
+  },
+  "actual_source_manifest_sha256": "3bf3b15e31a3a42da022996eabe75c699398b054739ab221d10563dfab923454",
+  "actual_source_rows": 1764,
+  "actual_uid_count": 847,
+  "actual_uid_roundtrip_sha256": "ff26b98d46b8685499787cea33e595b08d36ee49d6785583b165f0e179ce4404",
+  "pack": {
+    "bytes": 57943292,
+    "sha256": "b902f84a94ca1f6993ca6db53955fad9351784a388a986720e670b9948661286"
+  },
+  "prior_pack": {
+    "bytes": 57940492,
+    "sha256": "e0ac7ef80c85e14e829d170f2879c6fbc510ecffdd0d3c30f57d13c20e46dce3"
+  },
+  "public": false,
+  "schema": "vc-r272-independent-actual-price-logistics-official-export/1"
+}
