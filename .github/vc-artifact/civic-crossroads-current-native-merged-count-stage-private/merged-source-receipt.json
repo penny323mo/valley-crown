@@ -1,0 +1,36 @@
+{
+  "actual_native_merged_pending": true,
+  "additions": [],
+  "all_other_source_rows_exact": true,
+  "ash_scope_pending": true,
+  "candidate_source_manifest_sha256": "84770aecd287b974e979a1af6599439cd1071736ad3ae187e1ef6fbcebbb868b",
+  "changed": {
+    "frontier_v15_civic_crossroads_product_landscape_view.gd": {
+      "candidate": {
+        "bytes": 42563,
+        "sha256": "adbed294e78e6dc6e03bb688add930e99dc81fe6f73da5021a9182002da56c75"
+      },
+      "prior": {
+        "bytes": 41063,
+        "sha256": "7111a7a4164352b8004e45c9a9a742adde2080cb2118fbe8d969ce5fa18a9fcf"
+      }
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "candidate": {
+        "bytes": 59620,
+        "sha256": "545f7a28b012cb67b28e2fd6068bf0ca20b062c5a70e045640205d06d0dc6e5d"
+      },
+      "prior": {
+        "bytes": 52379,
+        "sha256": "c4f877b6f03582eca688381ce1ea4c5a98a24a90536e40744f3a258070e5e63b"
+      }
+    }
+  },
+  "deletions": [],
+  "native_only": true,
+  "prior_pck_sha256": "8822fc592f1f3cea03a2e4312684991fa334e8d05508c6876e8a9abf70bd8f9d",
+  "prior_source_manifest_sha256": "f7fe281a6fb47a314d6983ec9dd83d2500c2ce8be17367e43d6e1d57d6e3adcc",
+  "public": false,
+  "schema": "vc-private-native-merged-count-five-stage-source/1",
+  "source_count": 1764
+}
