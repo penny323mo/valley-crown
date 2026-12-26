@@ -1,0 +1,686 @@
+{
+  "actual_artifact_bytes": 6269449,
+  "actual_artifact_id": 17907167560,
+  "actual_artifact_sha256": "31c9008c98e4032700d8b0a18dfb9fabc6cf330fd259de895c9b4c6e263ea887",
+  "actual_before_camera": true,
+  "actual_before_camera_marker": {
+    "atMs": 1798280994279,
+    "event": {
+      "actual_camera_identity": "273082747163",
+      "actual_camera_in_tree": false,
+      "actual_controller_present": false,
+      "actual_current_mask": 0,
+      "actual_model_identity": "-9223371764157904819",
+      "actual_model_mutated": false,
+      "actual_ms": 93025,
+      "actual_original_mask": 1048575,
+      "actual_provisional_draw_only": true,
+      "actual_session": 0
+    },
+    "raw": "VC_NATIVE_PRE_CAMERA_CULL {\"actual_camera_identity\":\"273082747163\",\"actual_camera_in_tree\":false,\"actual_controller_present\":false,\"actual_current_mask\":0,\"actual_model_identity\":\"-9223371764157904819\",\"actual_model_mutated\":false,\"actual_ms\":93025,\"actual_original_mask\":1048575,\"actual_provisional_draw_only\":true,\"actual_session\":0}",
+    "stage": "native_raw_variantTimber4"
+  },
+  "actual_before_camera_real_handoff": {
+    "atMs": 1798281001741,
+    "event": {
+      "actual_camera_identity": "273082747163",
+      "actual_camera_in_tree": true,
+      "actual_controller_authorized": true,
+      "actual_current_mask": 0,
+      "actual_model_identity": "-9223371764157904819",
+      "actual_model_mutated": false,
+      "actual_ms": 100489,
+      "actual_original_mask": 1048575,
+      "actual_session": 1
+    },
+    "raw": "VC_NATIVE_PRE_CAMERA_HANDOFF {\"actual_camera_identity\":\"273082747163\",\"actual_camera_in_tree\":true,\"actual_controller_authorized\":true,\"actual_current_mask\":0,\"actual_model_identity\":\"-9223371764157904819\",\"actual_model_mutated\":false,\"actual_ms\":100489,\"actual_original_mask\":1048575,\"actual_session\":1}",
+    "stage": "native_raw_variantTimber4"
+  },
+  "actual_box": false,
+  "actual_clean_errors": false,
+  "actual_cold_three": false,
+  "actual_complete": false,
+  "actual_console_error_chronology": [
+    {
+      "atMs": 1798281138522,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798281138524,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798281138526,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": ""
+    },
+    {
+      "atMs": 1798281138528,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798281138530,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798281138532,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798281138548,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798281138550,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798281138552,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": ""
+    },
+    {
+      "atMs": 1798281138554,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798281138556,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798281138557,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798281138570,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798281138573,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798281138574,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": ""
+    },
+    {
+      "atMs": 1798281138577,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798281138578,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798281138580,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798281138595,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798281138598,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798281138599,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": ""
+    },
+    {
+      "atMs": 1798281138601,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798281138602,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798281138604,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798281138623,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798281138627,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798281138629,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": ""
+    },
+    {
+      "atMs": 1798281138631,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798281138633,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798281138634,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798281138636,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "WARNING: shader failed to compile, unable to bind shader."
+    },
+    {
+      "atMs": 1798281138638,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _version_bind_shader (./drivers/gles3/shader_gles3.h:217)"
+    },
+    {
+      "atMs": 1798281138647,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798281138649,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798281138651,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": ""
+    },
+    {
+      "atMs": 1798281138653,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798281138655,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798281138657,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798281138681,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798281138683,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798281138685,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": ""
+    },
+    {
+      "atMs": 1798281138687,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798281138689,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798281138691,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798281138714,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798281138717,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798281138719,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": ""
+    },
+    {
+      "atMs": 1798281138721,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798281138723,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798281138724,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798281138743,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798281138745,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798281138747,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": ""
+    },
+    {
+      "atMs": 1798281138749,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798281138751,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798281138753,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798281138772,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798281138774,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798281138776,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": ""
+    },
+    {
+      "atMs": 1798281138778,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798281138781,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798281138784,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798281138815,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798281138818,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798281138820,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": ""
+    },
+    {
+      "atMs": 1798281138822,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798281138825,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798281138830,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798281143826,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798281143829,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798281143831,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": ""
+    },
+    {
+      "atMs": 1798281143834,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798281143835,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798281143837,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798281143853,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798281143856,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798281143858,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": ""
+    },
+    {
+      "atMs": 1798281143860,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798281143863,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798281143865,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    },
+    {
+      "atMs": 1798281143886,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: SceneShaderGLES3: Program linking failed:"
+    },
+    {
+      "atMs": 1798281143889,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)"
+    },
+    {
+      "atMs": 1798281143892,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": ""
+    },
+    {
+      "atMs": 1798281143894,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)"
+    },
+    {
+      "atMs": 1798281143896,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "ERROR: Method/function failed."
+    },
+    {
+      "atMs": 1798281143898,
+      "lastCheck": "actual Tevy own keep/current-authorized terrain PBR and directed light, no guessed art",
+      "stage": "actual_three_raw_resume",
+      "text": "   at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)"
+    }
+  ],
+  "actual_direct_arrival": true,
+  "actual_direct_selection": true,
+  "actual_errors": [
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: WARNING: shader failed to compile, unable to bind shader.",
+    "console error:    at: _version_bind_shader (./drivers/gles3/shader_gles3.h:217)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "console error: ERROR: SceneShaderGLES3: Program linking failed:",
+    "console error: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+    "console error: ",
+    "console error:    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:259)",
+    "console error: ERROR: Method/function failed.",
+    "console error:    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:461)",
+    "Error: HOLD all 3 actual guard attempts stale or blocked native no-op; no accepted box"
+  ],
+  "actual_job_conclusion": "failure",
+  "actual_job_id": 160571199268,
+  "actual_move_cell": [
+    72,
+    -16
+  ],
+  "actual_namespace_cold": false,
+  "actual_new_renderer_opening": true,
+  "actual_original_compositor_png_sha256": {
+    "01-native-authority-only-preload.png": "16096e933950bd8e0a7b12ef9e287a7e155ee8edcce179b38e4cb6c1d6f9b0e3",
+    "02-after-actual-three-opening.png": "1f3d112d21c4cab58eb5d090d32c0630504425b919231e3025aa4d57e0fa9b8a",
+    "03-actual-three-selected.png": "0718e4d65675b6cea245fd3b09430b466d9f5b2c6819671cf5635b3fd6b84456",
+    "04-actual-three-direct-moved.png": "3b70e2a755de1874590505f945d03850c46b61412845ac7663c1d40f3368f648",
+    "05-actual-three-camera-pan-zoom.png": "8a60a1df7471e7ac0569bb17993bf838df75acf427ecc6d59415ccd39416a7c0",
+    "actual-native-paused-before-three.png": "17c55f99453b70b8ed59012836735f5a6979a3aa7bf675a4bbe2040b2ffb4656",
+    "actual-terminal-failure.png": "954eaca523daaf33a6cf94caadd5640d5931e64a14ab97fbaf1b80463e82e3e0"
+  },
+  "actual_paid": false,
+  "actual_physical_camera": true,
+  "actual_receipt_sha256": "8e64b1947b843ccce79c7df5c288ec9747d9f85dccea36e80f29cb9e14122930",
+  "actual_run_id": 51934571151,
+  "actual_same_platform_queued_canary": true,
+  "actual_selected_actor": 9,
+  "actual_signed_stock_chrome_exact": true,
+  "actual_training": false,
+  "actual_transfer_sha256": "29f47cf9db7e2e9d72c617471a9fcfa9b0989c16236213afbe44222070e0c650",
+  "mode": "direct",
+  "physical_iphone": false,
+  "public": false,
+  "schema": "vc-r265-signed-model-independent-actual-window-scope-v1",
+  "viewport": [
+    844,
+    390
+  ]
+}
