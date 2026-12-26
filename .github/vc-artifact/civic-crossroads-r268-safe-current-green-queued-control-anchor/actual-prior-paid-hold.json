@@ -1,0 +1,100 @@
+{
+  "actual_artifact_bytes": 3432720,
+  "actual_artifact_id": 17910863784,
+  "actual_artifact_sha256": "c49d1b6541d34b5c95e139ee32b7c3225821041d662e6d310bde24e1bd1f56f2",
+  "actual_before_camera": true,
+  "actual_box": false,
+  "actual_clean_errors": false,
+  "actual_cold_three": false,
+  "actual_complete": false,
+  "actual_console_error_chronology": [],
+  "actual_control_post_dispatch_checkpoints": [
+    {
+      "action": "pause",
+      "gestureKinds": [
+        "pointerdown",
+        "pointerup",
+        "click"
+      ],
+      "nativeAccepted": false,
+      "nativeReplies": [],
+      "nativeRequests": [],
+      "observerError": null,
+      "storageHashes": {}
+    },
+    {
+      "action": "pause",
+      "gestureKinds": [
+        "pointerdown",
+        "pointerup",
+        "click"
+      ],
+      "nativeAccepted": false,
+      "nativeReplies": [],
+      "nativeRequests": [],
+      "observerError": null,
+      "storageHashes": {}
+    },
+    {
+      "action": "pause",
+      "gestureKinds": [
+        "pointerdown",
+        "pointerup",
+        "click"
+      ],
+      "nativeAccepted": false,
+      "nativeReplies": [],
+      "nativeRequests": [],
+      "observerError": null,
+      "storageHashes": {}
+    }
+  ],
+  "actual_direct_arrival": false,
+  "actual_direct_selection": true,
+  "actual_errors": [
+    "Error: HOLD all actual current 44px control freshness attempts stale/blocked native no-op; no accepted action"
+  ],
+  "actual_job_conclusion": "failure",
+  "actual_job_id": 160607191445,
+  "actual_namespace_cold": false,
+  "actual_new_renderer_opening": true,
+  "actual_original_compositor_png_sha256": {
+    "01-native-authority-only-preload.png": "81ee7566f12c184a29389bba8f304ccf12bb7a43d2e34258c2f0a6fe814c34e7",
+    "02-after-actual-three-opening.png": "a55df00fe6a5e7877129b388be3559bb2b079976dd55d46e4cea12404848a379",
+    "03-actual-three-selected.png": "b538167c61cf4980651106e3f7df1598cbb0a956f75f10c401ddaa9415ea258e",
+    "actual-native-paused-before-three.png": "f6d1d1d056af38a54d73b1d4873dc325d23d9b56d6a84c8ea16a1d896d8d3d14",
+    "actual-terminal-failure.png": "7e8c042c3cda0e72b2cd5af7edfa7c7d6d2e7ca19f6c0aa9b62e70d572a4fea1"
+  },
+  "actual_paid": false,
+  "actual_paid_partial_controls": 0,
+  "actual_physical_camera": false,
+  "actual_queued_control_count": 0,
+  "actual_receipt_sha256": "ef16ea922d7662a1db601ff6bf609377bfc63c523a9c1f93fcfa00bf2dd438bf",
+  "actual_run_id": 51946059589,
+  "actual_same_platform_queued_canary": true,
+  "actual_selected_actor": 5,
+  "actual_signed_stock_chrome_exact": true,
+  "actual_training": false,
+  "actual_transfer_sha256": "63508034846d75ec5a2c7a2a0839656e84ac8f31b2d5b1bb1e0856b93b5e36ac",
+  "actual_viewport_before_world": {
+    "atMs": 1798287354114,
+    "event": {
+      "actual_disable_3d": true,
+      "actual_ms": 92569,
+      "model_id": -9223371767496571000,
+      "native_tick": 0,
+      "saved_disable_3d": false,
+      "stage": "before_native_world_rebuild"
+    },
+    "raw": "VC_VIEWPORT_3D_PROBE {\"actual_disable_3d\":true,\"actual_ms\":92569,\"model_id\":-9223371767496570803,\"native_tick\":0,\"saved_disable_3d\":false,\"stage\":\"before_native_world_rebuild\"}",
+    "stage": "native_raw_variantTimber4"
+  },
+  "mode": "paid",
+  "physical_iphone": false,
+  "public": false,
+  "schema": "vc-r268-safe-current-green-immediate-confirm-independent-actual-paid-v1",
+  "viewport": [
+    844,
+    390
+  ]
+}
