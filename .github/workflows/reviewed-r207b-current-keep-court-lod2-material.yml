@@ -1,0 +1,69 @@
+name: R207b exact creator LOD2 material current keep courtyard architecture matched private visual
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r207b-current-keep-court-lod2-material/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r207-keep-court
+  cancel-in-progress: false
+jobs:
+  actual-keep-court-pair:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private marker current source and pinned prior actual packet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r207b-current-keep-court-lod2-material/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r207b-current-keep-court-lod2-material
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          H=lambda n:hashlib.sha256(Path(n).read_bytes()).hexdigest();p=json.loads(Path('approved.json').read_bytes());q=json.loads(Path('actual-cpu-court-proof.json').read_bytes());assert p['schema']=='vc-r207b-private-actual-court-activation/1' and p['private'] and not p['public'] and not p['playable'];assert p['checksum_manifest_sha256']==H('SHA256SUMS') and p['actual_cpu_court_proof_sha256']==H('actual-cpu-court-proof.json') and p['actual_prior_failure_sha256']==H('actual-r207-failure.json') and q['packet_sha256']=='cf0f3d33b36b4e84869755deae0458a5707a8ace9f879aa837e441b55f38cbf2' and q['total_triangles']==18818 and len(q['actual_current_rows'])==2
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 67f0527324661b18cdc4f0ccd0ec08219ae1b4b3
+          path: r188-source-pin
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9129f1e4b8564974316a47bd54687aaa7bab3a47
+          path: r187-source-pin
+          persist-credentials: false
+      - name: Actual same-packet old and enclosed service courtyard full SAT and original PNGs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r207b-current-keep-court-lod2-material/run-court-archived.sh "$GITHUB_WORKSPACE/r188-source-pin/.github/vc-artifact/civic-crossroads-r188-woods-webgl2-art-only" "$GITHUB_WORKSPACE/r187-source-pin/.github/vc-artifact/civic-crossroads-r187-tevy-current-game" "$RUNNER_TEMP/r207-court-actual"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r207b-actual-keep-court-pair-private
+          path: |
+            ${{ runner.temp }}/r207-court-actual/actual-r201-baseline-original.png
+            ${{ runner.temp }}/r207-court-actual/actual-court-source-binding.json
+            ${{ runner.temp }}/r207-court-actual/actual-court-pair-proof.json
+            ${{ runner.temp }}/r207-court-actual/archived/native/actual-native-packet.json
+            ${{ runner.temp }}/r207-court-actual/archived/native/actual-native-proof.json
+            ${{ runner.temp }}/r207-court-actual/old/receipt.json
+            ${{ runner.temp }}/r207-court-actual/old/*.png
+            ${{ runner.temp }}/r207-court-actual/old.log
+            ${{ runner.temp }}/r207-court-actual/old.exit
+            ${{ runner.temp }}/r207-court-actual/court/receipt.json
+            ${{ runner.temp }}/r207-court-actual/court/*.png
+            ${{ runner.temp }}/r207-court-actual/court.log
+            ${{ runner.temp }}/r207-court-actual/court.exit
+          if-no-files-found: warn
+          retention-days: 14
