@@ -1,0 +1,100 @@
+{
+  "actual_compatibility": {
+    "actual_receipt_sha256": "0704340ba086e88be03f1410f2f92330f913120b73a1c465bb3154aa03adbde9",
+    "actual_terminal_success": true,
+    "artifact_id": 17886450398,
+    "artifact_outer_bytes": 10261089,
+    "artifact_outer_sha256": "a1486effa4f4f88ca99f1da50ef4135fe5562e4cdb1feee4a4c2e96c3604a5f1",
+    "independent_scope_sha256": "33a7a1d0a0e5c2c09bb7b1445345c85fd4e585ce2e7481c8c0b68cf487ba33b5",
+    "job_id": 160392181743,
+    "retained_root_visual_screenshot_sha256": {
+      "10-actual-resumed-v1.png": "4d4e879ece1f1115deab2e3670b44b51e44dcd4893e8b77c9537ff5c9c69ee55",
+      "18-actual-resumed-v2.png": "8a40742a9f26ca08bad1823ae36979775fc19c68427345063b3fbb41d9208fa8",
+      "33-actual-resumed-v3.png": "283b5d296b1fee28879f5b713f5fad66110769b5c92da2c08e68f6344c83909e"
+    },
+    "root_actual_visual_review_pass": true,
+    "run_id": 51878537659
+  },
+  "actual_official_pin_sha256": "507db0a23e62661ad294d43d3af17c93a8c5c0608f0e956ccdb089b679a4e910",
+  "actual_private_stage_a_2_4_6_pass": true,
+  "actual_private_stage_b_applicable_compatibility_pass": true,
+  "actual_totals": {
+    "actualPckColdStreams": 22,
+    "actualRawActions": 150,
+    "actualScreenshots": 190,
+    "actualStorageChecks": 72
+  },
+  "artifact_id": 17884876086,
+  "canonical_root_reviewed_gate_sha256": "23e8f04d72649b0d670b967f38bc9d73542451b9c734750cb877c5c08ecf8fd1",
+  "compatibility_scope": "2P actual prior V2/V3 Web saves + genuine native V1 (not old V1 Web); 3 lineage cold Continue/Resume and explicit V2/V3 resaves; 4/6 actual new V2/V3 only",
+  "full_natural_match_claim": false,
+  "matrix_activation": "8ba26448762c86e2036dac78bee7dde25e79d544",
+  "matrix_run_id": 51878537659,
+  "paid_ui_claim": false,
+  "physical_iphone_claim": false,
+  "private_matrix": {
+    "2": {
+      "actual_receipt_sha256": "e326c46fce9437b8603a7f8521d997f37892717a2f63c62401be4d5df0e7e1d0",
+      "actual_terminal_success": true,
+      "artifact_id": 17887905142,
+      "artifact_outer_bytes": 14598846,
+      "artifact_outer_sha256": "50e9d07ca1dab6f541fd3700c8c0b5d488bfa222fad1466566def3c04f4150b8",
+      "independent_scope_sha256": "9ed69ae66279ba221a292af448cacbbd336c90383d880959f9d7433852cef0b6",
+      "job_id": 160392181466,
+      "retained_root_visual_screenshot_sha256": {
+        "06-fresh-v2-opening.png": "f2772df6acab5e90361fcb84e94acfa198eb6d02e725fcb79ccb5fe256a65173",
+        "18-fresh-v3-opening.png": "5147242675170a63915986a241db44749af3de9d126fc9b9c8595f4e6369fd37",
+        "34-actual-resumed-v1.png": "35d7948af93702fac4974e15812ca2602aeccce83122983abd67d83d40cf5723",
+        "42-actual-resumed-v2.png": "30a1704c9f62182c36f33af91c748e95c5296b4b361bb248e476662ffc005b1d",
+        "50-actual-resumed-v3.png": "98483ad5ddd52213619740acf67e5bec88ffa4420ac161c37443945e3b858398"
+      },
+      "root_actual_visual_review_pass": true,
+      "run_id": 51878537659
+    },
+    "4": {
+      "actual_receipt_sha256": "ec7af408fe5f279f61659bc035e4ca15ca0d99defcdb1514d9c6c916b34b82ae",
+      "actual_terminal_success": true,
+      "artifact_id": 17886567049,
+      "artifact_outer_bytes": 13323542,
+      "artifact_outer_sha256": "b1dd90ed1c4201404af4b8acb4f18805fbfd29012d09e1dd2bed8872b2e32ef9",
+      "independent_scope_sha256": "6bcf25f23e5d640180cb015a0ecea78d568a1fef463d8ec37af46575e624a69f",
+      "job_id": 160392181686,
+      "retained_root_visual_screenshot_sha256": {
+        "06-fresh-v2-opening.png": "4253fea7160765368a08565c50f933bc95d6fe53a98f1bd963766aaa556f6561",
+        "18-fresh-v3-opening.png": "842b3c9e3ebbfe784458f407b2dfd4f30f032f82280265933e47cee5b45169d9",
+        "34-actual-resumed-v1.png": "09bc80226a5e4a2c88fe622df183d0d17571779791773cf6ed5f12eeeb9011fd",
+        "42-actual-resumed-v2.png": "8e753a1cfac9a6424e987643798a20e28d0491f9893df84b3086d58f2138205b",
+        "50-actual-resumed-v3.png": "af27a2443300fa362ce3ef19d19c5c387e1e87e174baff9558317dbec887dcfd"
+      },
+      "root_actual_visual_review_pass": true,
+      "run_id": 51878537659
+    },
+    "6": {
+      "actual_receipt_sha256": "c627e071914a8d8e7cb0b96cd46ac06426cee639b82ed00fb46f5545e4ac761b",
+      "actual_terminal_success": true,
+      "artifact_id": 17886785400,
+      "artifact_outer_bytes": 12980535,
+      "artifact_outer_sha256": "c13c4bbff8049eae7e20509312ecce4a2202b31a4842e77f64b3443ee636904b",
+      "independent_scope_sha256": "94ccfbf414ef43227bf42973bc6d93e06097030fc244865111c2c9efb3fb7ce8",
+      "job_id": 160392181816,
+      "retained_root_visual_screenshot_sha256": {
+        "06-fresh-v2-opening.png": "50d8b3a651af32ac5337f3ea405c46a4286c73ccce09a51cc767f4e5bd07fbc4",
+        "18-fresh-v3-opening.png": "e0a13e73a4178e6b8b6ce867101065506d159b3e4c5ff6c0446995119f8d0b17",
+        "34-actual-resumed-v1.png": "592b12c37068be9eea257421f28bf1fd24a28d07843b5914483f3100dc97fd0b",
+        "42-actual-resumed-v2.png": "8e7ba10c6efda24d6499cb09190cfed0850c24e4e526d6687cbe1b32c8267942",
+        "50-actual-resumed-v3.png": "da38ed41815c47ee4485fc88964728387fbbaf5aa238f825aa1f0b0a8ef7aa80"
+      },
+      "root_actual_visual_review_pass": true,
+      "run_id": 51878537659
+    }
+  },
+  "public_claim": false,
+  "public_raw_and_pages_pending": true,
+  "raw_pck_sha256": "6df4fe417f9e467e8294072628140677418f1bdf94e2380c04b5997fcd390e77",
+  "root_actual_visual_all_pass": true,
+  "root_review_statement": "Root personally viewed all eighteen retained genuine R162 actual field PNG originals across prior2 and fresh2/4/6, and accepted narrow New/cold Continue and lineage visual scope only; no matched frame, paid commands, physical iPhone, full gameplay or publication claim.",
+  "schema": "vc-r162-reviewed-release-browser-proof-v1",
+  "source_commit": "811a182074c6aa2d9d9586f248154fe2fffec960",
+  "source_tree": "b389e75d4d590b4121fdbf0d87eba4ab75562317",
+  "web_568_and_paid_commands_untested": true
+}
