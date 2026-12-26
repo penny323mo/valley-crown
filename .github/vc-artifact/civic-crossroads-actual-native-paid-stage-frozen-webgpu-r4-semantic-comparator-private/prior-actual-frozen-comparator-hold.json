@@ -1,0 +1,83 @@
+{
+  "actual_archive_id": 17922784595,
+  "actual_archive_sha256": "4461894126873b140907a9103a8560f1e71a1b0389e6322031aa0842530a2fb3",
+  "actual_before_original": {
+    "actualOriginalPng": true,
+    "bytes": 398724,
+    "dimensions": [
+      844,
+      390
+    ],
+    "file": "actual-native-stage-before.png",
+    "sha256": "d0e8aed0181828fbc0d1b8abc8d1a5051ca54e1adb39fb86a01e233a403646f3"
+  },
+  "actual_both_webgpu_draws": true,
+  "actual_fog_cache_flags": [
+    true,
+    false
+  ],
+  "actual_lighting_sequence": [
+    11,
+    13
+  ],
+  "actual_original_aggregate_hold": true,
+  "actual_paid_original": {
+    "actualOriginalPng": true,
+    "bytes": 399220,
+    "dimensions": [
+      844,
+      390
+    ],
+    "file": "actual-native-stage-paid.png",
+    "sha256": "94119dd188aabb89134546b9124402f6057c01c22dc6ac48eea2582c6230572e"
+  },
+  "actual_paid_stage": {
+    "actual_mesh_count": 3,
+    "actual_native_clockwise_to_three_ccw": true,
+    "actual_native_footprint_cells": 21,
+    "actual_native_source_layers": [
+      "WeatheredOccupiedEarth",
+      "StakesAndCarpentry",
+      "DressedStoneStock"
+    ],
+    "actual_native_stage": true,
+    "actual_native_triangles": 444,
+    "actual_source_texture_manifest_sha256": "f3d2d938c504f608dec4a46fe5ceadb49063b487186837983dabefec7eab723c",
+    "actual_three_geometry_triangles": 444,
+    "actual_three_index_counts": [
+      252,
+      864,
+      216
+    ],
+    "actual_three_material_names": [
+      "VC actual WeatheredOccupiedEarth",
+      "VC actual stage boards",
+      "VC actual stage ashlar"
+    ],
+    "actual_three_position_counts": [
+      252,
+      576,
+      144
+    ],
+    "geometry_sha256": "fd620a7ed92234ed8de63cd9716f56e3f1cd5bdf6f13741dc2fc1043134e7019",
+    "id": "site:3",
+    "kind": "actual-native-current-barracks-stage",
+    "material_render_equivalence": false
+  },
+  "actual_product_unchanged": true,
+  "actual_receipt_sha256": "265184544e6a5825875a07555684716afb0c2dd51a47423d42dcc84ba5161c90",
+  "actual_tuft_before": [
+    2037,
+    269,
+    5649,
+    72
+  ],
+  "actual_tuft_paid": [
+    2016,
+    263,
+    5523,
+    68
+  ],
+  "public": false,
+  "schema": "vc-actual-frozen-native-stage-semantic-comparator-hold/1"
+}

@@ -1,0 +1,129 @@
+{
+  "actual_before_wire_delta_only": [
+    "construction_stage"
+  ],
+  "actual_files_sha256": {
+    "actual-before-paid-packet.json": "d447c1e390f2ebbaf761ba6a878a5a1bc692779e068307c8f6d3d9478762f271",
+    "actual-native-construction-stage-tree.json": "10096847fdfb6a846cecaeead50182f4799163962639293244886a177e515093",
+    "actual-paid-packet.json": "7e1d479611b04298404e81e03167ec6161a609a428f9473fcef83bdea8f15a08",
+    "actual.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "actual.log": "a20a4db7b790afa15ff1f3dfb899fed83b873650793be608610db4c554b2b142",
+    "receipt.json": "25e2c9c04f4ca529da6f1052baf0ca4f518194470ee8371431f76285bd7b16ab"
+  },
+  "actual_geometry_sha256": "fd620a7ed92234ed8de63cd9716f56e3f1cd5bdf6f13741dc2fc1043134e7019",
+  "actual_native_current_cells": 21,
+  "actual_native_model_guard": "2af61ada3b7302eca5eef1222fba221e9fa8eb6b964959cf51db2f6d05707c76",
+  "actual_native_source_profile": "grand_estates_realm",
+  "actual_native_triangles": 444,
+  "actual_paid": {
+    "bank_after": [
+      115,
+      48,
+      32
+    ],
+    "bank_before": [
+      115,
+      118,
+      32
+    ],
+    "cell": [
+      55,
+      1
+    ],
+    "footprint": [
+      [
+        54,
+        -1
+      ],
+      [
+        55,
+        -1
+      ],
+      [
+        56,
+        -1
+      ],
+      [
+        53,
+        0
+      ],
+      [
+        54,
+        0
+      ],
+      [
+        55,
+        0
+      ],
+      [
+        56,
+        0
+      ],
+      [
+        57,
+        0
+      ],
+      [
+        53,
+        1
+      ],
+      [
+        54,
+        1
+      ],
+      [
+        55,
+        1
+      ],
+      [
+        56,
+        1
+      ],
+      [
+        57,
+        1
+      ],
+      [
+        53,
+        2
+      ],
+      [
+        54,
+        2
+      ],
+      [
+        55,
+        2
+      ],
+      [
+        56,
+        2
+      ],
+      [
+        57,
+        2
+      ],
+      [
+        54,
+        3
+      ],
+      [
+        55,
+        3
+      ],
+      [
+        56,
+        3
+      ]
+    ],
+    "id": 3,
+    "native_raw_accepted": true,
+    "tick": 56,
+    "worker": 1
+  },
+  "actual_real_native_geometry_transport_exact": true,
+  "actual_webgpu": false,
+  "native_only": true,
+  "public": false,
+  "schema": "vc-actual-native-stage-transport-actual-audit/1"
+}
