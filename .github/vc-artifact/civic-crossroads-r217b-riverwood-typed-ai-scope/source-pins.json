@@ -1,0 +1,96 @@
+{
+  "actual_candidate_gameplay": false,
+  "actual_geometry_receipt_pins_sha256": "86436cf80d6feb2becf5aafe583b8baa783058e5b24e32b4ee158251250d3cd9",
+  "actual_official_artifact_id": 17890829434,
+  "actual_official_pack_audit_sha256": "49024259aa791efd884557a4b9f3b2f050fd2c4cd4448938de26d584dacf77bb",
+  "actual_official_pck_sha256": "357fe13d04dcc01f3fec5bacffdacadb61b2cb4476686c298e0e988f939acc3e",
+  "actual_official_source_commit": "be8ec44b73ef6015795b833ac5c1f80fe25403ab",
+  "actual_packed_resources": {
+    "bounded_haul_checkpoint_base.gdc": {
+      "bytes": 10536,
+      "sha256": "07d88ba70b7988c93e8731525711f2efdb214deb2f992baa4b891a09eb98ce24"
+    },
+    "frontier_compact_satellite_match.gdc": {
+      "bytes": 6686,
+      "sha256": "74278e848f9103a0d4674f1d61d99b8337472f384ae9ed81fb6e561009aef890"
+    },
+    "frontier_map_layout.gdc": {
+      "bytes": 23168,
+      "sha256": "7e569b3f30a5cc1589b1ddc5a13c9891de689347bfec21e41b89f00c3b270046"
+    },
+    "frontier_resource_variant_plan.gdc": {
+      "bytes": 794,
+      "sha256": "2226e983651f5de4c9809f99e2921f22a2fbe44d0f076f47435ab6e408b8fdd9"
+    },
+    "frontier_team_match.gdc": {
+      "bytes": 56246,
+      "sha256": "b9a658af87ee207652b9b3e3d2c0aed06682117a500fb412a66563ef0ed2f4a5"
+    },
+    "frontier_team_role_occupancy.gdc": {
+      "bytes": 2717,
+      "sha256": "132f4fdc5295cb47b0987f8dc833e892d8b568c8510939244301705dd3930f50"
+    },
+    "frontier_v15_civic_crossroads_geometry.gdc": {
+      "bytes": 15589,
+      "sha256": "59872fe45db42ecb497e561ddafe3188ccbd2b339a32ee48936ed771a7b731c3"
+    },
+    "frontier_v15_civic_crossroads_pockets.gdc": {
+      "bytes": 1895,
+      "sha256": "26ea79e7f1d89c66b0186ab20e021692d7c70bc0d4133f7b49327ff9f3c58342"
+    },
+    "frontier_v15_civic_crossroads_roster.gdc": {
+      "bytes": 5632,
+      "sha256": "41e6d2639548886464b5880fbc4d25bee9f4415f49e8f326f813f69527f69bec"
+    },
+    "frontier_v17_civic_crossroads_timber_initial.gdc": {
+      "bytes": 595,
+      "sha256": "f66aa4cc66e0b5e47575b6c6ba4dc9cbcc90ff4178f4ec6b8b7dbda6dcae5574"
+    },
+    "frontier_v17_civic_crossroads_timber_match.gdc": {
+      "bytes": 10641,
+      "sha256": "43533b3e120b41665af61ea8176679de5fea9cc0ca6c1c36554c7a521df059f3"
+    },
+    "frontier_v17_civic_crossroads_timber_match_checkpoint.gdc": {
+      "bytes": 6157,
+      "sha256": "5a401ab1142e9cd5fa934a17833dfc8438639e65eabf0d545a183295c55ec428"
+    },
+    "frontier_v19_civic_crossroads_timber_secure_composition_ai.gdc": {
+      "bytes": 2550,
+      "sha256": "8090488fabaabe551c48a8d00adb14cba054498c7f39172aea6ab6333b297774"
+    },
+    "frontier_v19_civic_crossroads_timber_secure_composition_session.gdc": {
+      "bytes": 10455,
+      "sha256": "04f43c07ae601ec64941e6fce3c81e7c0f074b78c96ae81cfa4af9bde7057a85"
+    }
+  },
+  "actual_r211d_native_artifact": 17897141304,
+  "actual_r211d_native_result_pins_sha256": "4db994bd0409fe8b861f4038edfefea3e655c66d279ca85a656e3ddf456e72ea",
+  "actual_r214_zero_orders_receipt_sha256": [
+    "523857d0691cd70ad3b6272d990fff4576be311e1f0c113d24c6bc9d2f9e48d5",
+    "b6a05a264eba816cf98cddea671fffa2be8392fa34f366bb010bee42efe60954",
+    "4ab9ba00fe5b5f06793376522dfc6f6ea808274877aada283d12c59dc5c66ac5"
+  ],
+  "exact_observed_initial_path_failure": "actual worker7 seat0 original stock3 path from(65,1) to(89,10) crosses new stock collision (88,5),(89,5)",
+  "prior_actual_2_receipt_sha256": "9a3565dfe693932d22249dcc1a24cf039ab99451edbeaaad13a8e8a9a0e7dace",
+  "prior_actual_4_setup_hold_artifact": 17896440265,
+  "prior_actual_4_setup_hold_receipt_sha256": "ad6de0962b0203526a8f03ff60293ebca7c26739b9ab548acda276caa2f25aa8",
+  "prior_actual_6_receipt_sha256": "54f9e375d7075aad16f96982223d635cdcac6326151f78301366d35311b6c620",
+  "prior_r211c_actual_4_setup_hold_artifact": 17895518786,
+  "prior_r211c_actual_4_setup_hold_log_sha256": "1cbfa02d46b1dd5e3af1a6b4b0b55bebbf5cad996b31cc0d4a769e5075ec0d2b",
+  "prior_r211c_actual_4_setup_hold_receipt_sha256": "6280fa075e91d8cedbcbb57aaa02a722a9e67ba44c5b9e2c90cd1bf1c9475940",
+  "public": false,
+  "research_sources": {
+    "frontier_riverwood_geometry_2p_v1.gd": "f82c238aa387a026e022033618ec36342dabb71b367bd0549cefaf93941b9e42",
+    "frontier_riverwood_geometry_4p_v1.gd": "5bb72eddef9336d45244ee554289748fea6b581ce1507f6d542641a874774ab0",
+    "frontier_riverwood_geometry_6p_v1.gd": "1da281dffc29c12a3211d080a76a6b22a0858b43b78e03f3527bfa5540fe281c",
+    "frontier_riverwood_geometry_v1.gd": "636297e9c1367e3bf24bad1060d9cb0ad79f0d747232d7265b274926768ddc19",
+    "frontier_v23_crossroads_riverwood_ai.gd": "95fee5a1e00be6d1041bf740c7b77bad3691c42640a20c3bfaf8b23fd1bb4d1a",
+    "frontier_v23_crossroads_riverwood_initial.gd": "7c3ebcb60ba7894229ca60054e17de4b3788d99001fbb646fecc966031e448fa",
+    "frontier_v23_crossroads_riverwood_match.gd": "38205873eae41ef0534412d11daa8e95fb760b60c640d94ccf7f696807dfbfe1",
+    "frontier_v23_crossroads_riverwood_match_checkpoint.gd": "4dc6f5ba2d33e34fb38cf9a23c873a24687dd5aa8ed6db8e5c9bddb64bf96b1e",
+    "frontier_v23_crossroads_riverwood_session.gd": "55c4f0c67d82e422e499c01d24514a640006d08835df49fc3d8cf141b4b87896",
+    "qa_riverwood_typed_session_actual.gd": "0167c510d52808d7353cb6531f375b397a5c8bbcc974685c1e2ee77107959698"
+  },
+  "schema": "vc-r217-riverwood-session-source-pins/1",
+  "scope_correction": "inherited exact TimberMatch script gate cannot select new Riverwood model; explicit new typed gate only"
+}
