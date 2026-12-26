@@ -1,0 +1,62 @@
+name: R210 actual current nonwood food and ore matched visual (private)
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r210-current-nonwood-visual/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r210-current-nonwood-visual
+  cancel-in-progress: false
+jobs:
+  actual-current-nonwood-pairs:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private approval and actual native stock masks source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r210-current-nonwood-visual/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r210-current-nonwood-visual
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          H=lambda n:hashlib.sha256(Path(n).read_bytes()).hexdigest();p=json.loads(Path('approved.json').read_bytes());q=json.loads(Path('native-artifact-pins.json').read_bytes());assert p['schema']=='vc-r210-private-actual-nonwood-visual-activation/1' and p['private'] and not p['public'] and not p['playable'];assert p['checksum_manifest_sha256']==H('SHA256SUMS') and p['actual_native_artifact_pins_sha256']==H('native-artifact-pins.json') and q['actual_terminal_native_success'] and [x['count']for x in q['rows']]==[2,4,6]
+          PY
+      - name: Actual 2 4 6 same native masks old and new WebGL2 full SAT original PNGs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r210-current-nonwood-visual/run-hosted-actual-nonwood-pair.sh "$RUNNER_TEMP/r210-actual-nonwood-visual"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r210-actual-nonwood-matched-visual-private
+          path: |
+            ${{ runner.temp }}/r210-actual-nonwood-visual/actual-native/*.json
+            ${{ runner.temp }}/r210-actual-nonwood-visual/2p/**/receipt.json
+            ${{ runner.temp }}/r210-actual-nonwood-visual/2p/**/*.png
+            ${{ runner.temp }}/r210-actual-nonwood-visual/2p/*.json
+            ${{ runner.temp }}/r210-actual-nonwood-visual/2p/*.log
+            ${{ runner.temp }}/r210-actual-nonwood-visual/2p/*.exit
+            ${{ runner.temp }}/r210-actual-nonwood-visual/4p/**/receipt.json
+            ${{ runner.temp }}/r210-actual-nonwood-visual/4p/**/*.png
+            ${{ runner.temp }}/r210-actual-nonwood-visual/4p/*.json
+            ${{ runner.temp }}/r210-actual-nonwood-visual/4p/*.log
+            ${{ runner.temp }}/r210-actual-nonwood-visual/4p/*.exit
+            ${{ runner.temp }}/r210-actual-nonwood-visual/6p/**/receipt.json
+            ${{ runner.temp }}/r210-actual-nonwood-visual/6p/**/*.png
+            ${{ runner.temp }}/r210-actual-nonwood-visual/6p/*.json
+            ${{ runner.temp }}/r210-actual-nonwood-visual/6p/*.log
+            ${{ runner.temp }}/r210-actual-nonwood-visual/6p/*.exit
+          if-no-files-found: warn
+          retention-days: 14
