@@ -1,0 +1,485 @@
+{
+  "scope": "actual exact GLBs decoded geometry and all top-level KTX2 images via official pinned Three r188 CPU decoders; no renderer/gameplay admission",
+  "decoder_receipt_sha": "0bd9d653c9437bce67c537cfb71e32a137ed1543261721bfbda6cf783c71a768",
+  "acquisition_receipt_sha": "b886fd74208c07dcfdcbffcb217a85d9b0da584b64ba1d30d60c065fe0c3cfef",
+  "actual_total_source_bytes": 1758648,
+  "actual_rows": [
+    {
+      "file": "scots-pine-lod2.glb",
+      "source_url": "https://tevy.dev/models/scots-pine/v1/lod2.glb",
+      "lod": 2,
+      "path": "/models/scots-pine/v1/lod2.glb",
+      "bytes": 317720,
+      "sha256": "56a64a57948d13d22ed859bcee0ce5e284159a069942d2ea0e3f0d2169a41a8b",
+      "triangles": 1942,
+      "actual_decoded_triangles": 1942,
+      "actual_decoded_vertices": 2106,
+      "mesh_nodes": 3,
+      "actual_degenerate_triangles": 0,
+      "actual_decoded_world_bounds": [
+        [
+          -4.46623420715332,
+          -0.15000000596046448,
+          -5.837009059748724
+        ],
+        [
+          6.324289798736572,
+          20.800319230701646,
+          4.828376876673773
+        ]
+      ],
+      "actual_texture_count": 4,
+      "actual_texture_rows": [
+        {
+          "alpha0": 0,
+          "alphaOpaque": 32768,
+          "alphaThreshold": 32768,
+          "pixelCount": 32768,
+          "width": 128,
+          "height": 256,
+          "levels": 9,
+          "transfer": 1,
+          "actual_ktx2_sha": "ac658cae457be0659018201f6a614c524d4127475e1caef50c1d3a5e7f14a26b",
+          "actual_decoded_rgba_sha": "cc68c4fbf81bee584d2e274b16ae53e922e2ba3b038293404def7f07904bb18c",
+          "rgb_variation": true
+        },
+        {
+          "alpha0": 0,
+          "alphaOpaque": 32768,
+          "alphaThreshold": 32768,
+          "pixelCount": 32768,
+          "width": 128,
+          "height": 256,
+          "levels": 9,
+          "transfer": 2,
+          "actual_ktx2_sha": "f3433f19b19c6ae16f6989632b131d76b08572430fa1ccf64f6879ad67c37803",
+          "actual_decoded_rgba_sha": "7033b94c6cd0890aa3de867ad2aef9e69e88d033109eb88ae1f7bc55c5768e8d",
+          "rgb_variation": true
+        },
+        {
+          "alpha0": 0,
+          "alphaOpaque": 262144,
+          "alphaThreshold": 262144,
+          "pixelCount": 262144,
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "transfer": 1,
+          "actual_ktx2_sha": "5d1ec08a24c6d8e4110849337051099757ec125a35c6fae17e530bab0ec8cfdc",
+          "actual_decoded_rgba_sha": "5dfb410cce3fd83f5f9eec9e9ec266aa180f94910de49224815852ac354a700a",
+          "rgb_variation": true
+        },
+        {
+          "alpha0": 233079,
+          "alphaOpaque": 24891,
+          "alphaThreshold": 26752,
+          "pixelCount": 262144,
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "transfer": 2,
+          "actual_ktx2_sha": "ba237d6192d953d21ecf9e6b50d0b4963a6170005e918f12c058cf2e50cacb71",
+          "actual_decoded_rgba_sha": "3ab7f9dfb93f79e183e722f05d61f42aee6fe2242c8583cf91d7f8a575c5041a",
+          "rgb_variation": true
+        }
+      ],
+      "actual_material_rows": [
+        {
+          "name": "pine_branch_lod2",
+          "alphaMode": "OPAQUE",
+          "alphaCutoff": null,
+          "doubleSided": false,
+          "baseColorImage": 1,
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": false,
+          "occlusion": false
+        },
+        {
+          "name": "pine_needles_lod2",
+          "alphaMode": "MASK",
+          "alphaCutoff": 0.5,
+          "doubleSided": true,
+          "baseColorImage": 3,
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": false,
+          "occlusion": false
+        },
+        {
+          "name": "pine_bark_lod2",
+          "alphaMode": "OPAQUE",
+          "alphaCutoff": null,
+          "doubleSided": false,
+          "baseColorImage": 1,
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": false,
+          "occlusion": false
+        }
+      ],
+      "required_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "embedded_cc0_notice": "CC0 1.0, https://tevy.dev"
+    },
+    {
+      "file": "norway-spruce-lod2.glb",
+      "source_url": "https://tevy.dev/models/norway-spruce/v1/lod2.glb",
+      "lod": 2,
+      "path": "/models/norway-spruce/v1/lod2.glb",
+      "bytes": 507592,
+      "sha256": "2dbb026f880470e94924e9eb99acba144a7486ecc27908487235a1558b91285f",
+      "triangles": 2520,
+      "actual_decoded_triangles": 2520,
+      "actual_decoded_vertices": 3656,
+      "mesh_nodes": 2,
+      "actual_degenerate_triangles": 0,
+      "actual_decoded_world_bounds": [
+        [
+          -5.2835910783091915,
+          -0.15000000596046448,
+          -4.417302390150654
+        ],
+        [
+          4.71921806195177,
+          20.122289657592773,
+          5.548733969740498
+        ]
+      ],
+      "actual_texture_count": 4,
+      "actual_texture_rows": [
+        {
+          "alpha0": 0,
+          "alphaOpaque": 262144,
+          "alphaThreshold": 262144,
+          "pixelCount": 262144,
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "transfer": 1,
+          "actual_ktx2_sha": "d382cfa6185f7bf87947809e75f9d463816eb564297793a1f0a811ecf6bc3cf5",
+          "actual_decoded_rgba_sha": "62f54b1c0a65c9c6e95de49ac531255cd5f0b2dca00e7a4339dd76e352ea0207",
+          "rgb_variation": true
+        },
+        {
+          "alpha0": 165388,
+          "alphaOpaque": 78806,
+          "alphaThreshold": 87185,
+          "pixelCount": 262144,
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "transfer": 2,
+          "actual_ktx2_sha": "481c526eb1fbbc272ae12d8f3550a841adefed9d771eed27e31af869d586f0ce",
+          "actual_decoded_rgba_sha": "9fb3caa7c512aaec6ac4af5aa57af12a98c8a75514e9041afe0db02d5e6cacd1",
+          "rgb_variation": true
+        },
+        {
+          "alpha0": 0,
+          "alphaOpaque": 16384,
+          "alphaThreshold": 16384,
+          "pixelCount": 16384,
+          "width": 64,
+          "height": 256,
+          "levels": 9,
+          "transfer": 1,
+          "actual_ktx2_sha": "8fff0ecdce9d95044fd690726d09b0f0124d933bb1e1fc72688438cc1e43cf7e",
+          "actual_decoded_rgba_sha": "32076f0b8fa70fb41173bf6f3d6c3da9cda4678c039b91a3a94603d301c1c83f",
+          "rgb_variation": true
+        },
+        {
+          "alpha0": 0,
+          "alphaOpaque": 16384,
+          "alphaThreshold": 16384,
+          "pixelCount": 16384,
+          "width": 64,
+          "height": 256,
+          "levels": 9,
+          "transfer": 2,
+          "actual_ktx2_sha": "7fa841077552537e6e14db6ea97b17ee6b0105e1c6f22569417b9d1a1f9ad5f6",
+          "actual_decoded_rgba_sha": "210170c31d057dbe48dd471ddcbb9a25ced9a84e5448cc03365099cc24aae278",
+          "rgb_variation": true
+        }
+      ],
+      "actual_material_rows": [
+        {
+          "name": "spruce_needles_lod2",
+          "alphaMode": "MASK",
+          "alphaCutoff": 0.5,
+          "doubleSided": true,
+          "baseColorImage": 1,
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": false,
+          "occlusion": false
+        },
+        {
+          "name": "spruce_bark_lod2",
+          "alphaMode": "OPAQUE",
+          "alphaCutoff": null,
+          "doubleSided": false,
+          "baseColorImage": 3,
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": false,
+          "occlusion": false
+        }
+      ],
+      "required_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "embedded_cc0_notice": "CC0 1.0, https://tevy.dev"
+    },
+    {
+      "file": "european-beech-lod2.glb",
+      "source_url": "https://tevy.dev/models/european-beech/v1/lod2.glb",
+      "lod": 2,
+      "path": "/models/european-beech/v1/lod2.glb",
+      "bytes": 450368,
+      "sha256": "f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00",
+      "triangles": 5708,
+      "actual_decoded_triangles": 5708,
+      "actual_decoded_vertices": 6837,
+      "mesh_nodes": 3,
+      "actual_degenerate_triangles": 0,
+      "actual_decoded_world_bounds": [
+        [
+          -6.452722309848433,
+          -0.20000000298023224,
+          -7.259529873475451
+        ],
+        [
+          7.825581311008101,
+          24.62909507751465,
+          8.206341549500841
+        ]
+      ],
+      "actual_texture_count": 4,
+      "actual_texture_rows": [
+        {
+          "alpha0": 0,
+          "alphaOpaque": 32768,
+          "alphaThreshold": 32768,
+          "pixelCount": 32768,
+          "width": 128,
+          "height": 256,
+          "levels": 9,
+          "transfer": 1,
+          "actual_ktx2_sha": "b0635a1c14c21c16408c6c6b528b3887cf89fe9aa81921e0b23da6a799f95fa3",
+          "actual_decoded_rgba_sha": "f60d348e8f1779e553cd4a13152af54db3316126d89448216c3f7ab37ed2a672",
+          "rgb_variation": true
+        },
+        {
+          "alpha0": 0,
+          "alphaOpaque": 32768,
+          "alphaThreshold": 32768,
+          "pixelCount": 32768,
+          "width": 128,
+          "height": 256,
+          "levels": 9,
+          "transfer": 2,
+          "actual_ktx2_sha": "31cee7af452298525c3e94879292a0eec69ae6f281aa0adc6baa3f726cb3af9f",
+          "actual_decoded_rgba_sha": "36a098a11f8edf3fe6dedceb6f9a5d256e644d3f19e2072fa3841c8db299e9f6",
+          "rgb_variation": true
+        },
+        {
+          "alpha0": 0,
+          "alphaOpaque": 262144,
+          "alphaThreshold": 262144,
+          "pixelCount": 262144,
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "transfer": 1,
+          "actual_ktx2_sha": "50496e25c3c9188227895f4ab10f7e2f1c711c1416af2a9561a642919e4b71fb",
+          "actual_decoded_rgba_sha": "46f806f5553593316729810abfac14ddda2c09cf2f3e44d501a79d20aa95d8e1",
+          "rgb_variation": true
+        },
+        {
+          "alpha0": 215916,
+          "alphaOpaque": 46228,
+          "alphaThreshold": 46228,
+          "pixelCount": 262144,
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "transfer": 2,
+          "actual_ktx2_sha": "e188d6c701d8a19cac7bc4977611f14c7bdf7b4ca452aadcb242c458234ee998",
+          "actual_decoded_rgba_sha": "a79b6f095eee242382648f78644a7e811786c9d183dbee8539e978bf56a401cc",
+          "rgb_variation": true
+        }
+      ],
+      "actual_material_rows": [
+        {
+          "name": "beech_bark_lod2",
+          "alphaMode": "OPAQUE",
+          "alphaCutoff": null,
+          "doubleSided": false,
+          "baseColorImage": 1,
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": false,
+          "occlusion": false
+        },
+        {
+          "name": "beech_leaves_lod2",
+          "alphaMode": "MASK",
+          "alphaCutoff": 0.5,
+          "doubleSided": true,
+          "baseColorImage": 3,
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": false,
+          "occlusion": false
+        }
+      ],
+      "required_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "embedded_cc0_notice": "CC0 1.0, https://tevy.dev"
+    },
+    {
+      "file": "apple-tree-lod2.glb",
+      "source_url": "https://tevy.dev/models/apple-tree/v1/lod2.glb",
+      "lod": 2,
+      "path": "/models/apple-tree/v1/lod2.glb",
+      "bytes": 482968,
+      "sha256": "d842a75ff1923e8558f028f36ff1bd48fe9209df06e5932aa30ec946e61ae100",
+      "triangles": 4398,
+      "actual_decoded_triangles": 4398,
+      "actual_decoded_vertices": 6373,
+      "mesh_nodes": 4,
+      "actual_degenerate_triangles": 1032,
+      "actual_decoded_world_bounds": [
+        [
+          -2.614549398422241,
+          -0.20000000298023224,
+          -2.113589064284073
+        ],
+        [
+          2.6977665424346924,
+          4.809567453724481,
+          2.87397146582236
+        ]
+      ],
+      "actual_texture_count": 5,
+      "actual_texture_rows": [
+        {
+          "alpha0": 0,
+          "alphaOpaque": 65536,
+          "alphaThreshold": 65536,
+          "pixelCount": 65536,
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 1,
+          "actual_ktx2_sha": "80038d70bb80361c71bdbff30c6357b77112c5e1fbbbea7fd9605e2ad6cbb1e8",
+          "actual_decoded_rgba_sha": "145e84424c5d4a66413c1ce72bafe32f04520a81f230cad356d5a4970088cacd",
+          "rgb_variation": true
+        },
+        {
+          "alpha0": 0,
+          "alphaOpaque": 65536,
+          "alphaThreshold": 65536,
+          "pixelCount": 65536,
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 2,
+          "actual_ktx2_sha": "cfd508c5beda1536262f8242b0ecb77aa9be0b1505b1dcce65ee662964c47f54",
+          "actual_decoded_rgba_sha": "bb2a6bf53c85a8b66b347c508e99ddaea9b20c695366a0161171d4a06e7ef909",
+          "rgb_variation": true
+        },
+        {
+          "alpha0": 0,
+          "alphaOpaque": 2048,
+          "alphaThreshold": 2048,
+          "pixelCount": 2048,
+          "width": 64,
+          "height": 32,
+          "levels": 7,
+          "transfer": 2,
+          "actual_ktx2_sha": "44cd91817b56f902cc6ea820bbc09198882e10641d38265b45cf5a2086a681fb",
+          "actual_decoded_rgba_sha": "f9973226690f609d89c530089c4e61c03283762310b5a7cc0b40cba6b3b102ae",
+          "rgb_variation": true
+        },
+        {
+          "alpha0": 0,
+          "alphaOpaque": 262144,
+          "alphaThreshold": 262144,
+          "pixelCount": 262144,
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "transfer": 1,
+          "actual_ktx2_sha": "c2ff33cc2ce6cb25336f174e9a1697a799b34aef6394a4ca25a69f8c2b6e7bf0",
+          "actual_decoded_rgba_sha": "39a44fda411e99a853bdc01847fb44fa3f8a482fdd3e51a57a9cee9f7295607c",
+          "rgb_variation": true
+        },
+        {
+          "alpha0": 179824,
+          "alphaOpaque": 82285,
+          "alphaThreshold": 82320,
+          "pixelCount": 262144,
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "transfer": 2,
+          "actual_ktx2_sha": "5a3cd7af579bd9ad9896290c4a83f7f95821cc4cfb0b1cb07db77eb3e47909b0",
+          "actual_decoded_rgba_sha": "eaf8b169ce9815a304aeb556f53367c0ab7522ed19008bbfef65c7c81b89fdea",
+          "rgb_variation": true
+        }
+      ],
+      "actual_material_rows": [
+        {
+          "name": "apple_bark_lod2",
+          "alphaMode": "OPAQUE",
+          "alphaCutoff": null,
+          "doubleSided": false,
+          "baseColorImage": 1,
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": false,
+          "occlusion": false
+        },
+        {
+          "name": "apple_lod2",
+          "alphaMode": "OPAQUE",
+          "alphaCutoff": null,
+          "doubleSided": true,
+          "baseColorImage": 2,
+          "basecolor": true,
+          "normal": false,
+          "metallicRoughness": false,
+          "occlusion": false
+        },
+        {
+          "name": "apple_leaves_lod2",
+          "alphaMode": "MASK",
+          "alphaCutoff": 0.5,
+          "doubleSided": true,
+          "baseColorImage": 4,
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": false,
+          "occlusion": false
+        }
+      ],
+      "required_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "embedded_cc0_notice": "CC0 1.0, https://tevy.dev"
+    }
+  ],
+  "webgpu_hardware_transcode_unverified": true,
+  "actual_visual_admission": false
+}
