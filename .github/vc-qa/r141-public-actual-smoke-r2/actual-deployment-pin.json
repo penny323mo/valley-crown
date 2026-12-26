@@ -1,0 +1,59 @@
+{
+  "engine": {
+    ".audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    ".audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    ".js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    ".wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  },
+  "engine_base": "/valley-crown-play/builds/vc-561fdd2865e3/index",
+  "launcher_bytes": 816,
+  "launcher_sha256": "7875834ae2d01cb6f8bb51437ea852c20f8ffa1275ee90d38ee105be5f3a8806",
+  "loader_bytes": 8132,
+  "loader_sha256": "470543a6c67c85e7b2b98f8b15fa50a57285f70acbbe4c4015298af4bdf9dea2",
+  "manifest": {
+    "bytes": 7812,
+    "sha256": "71e09b3bceeeb9b751571a81d4a0094457a1698fd134134d8cfcf500867464da",
+    "url": "https://raw.githubusercontent.com/penny323mo/valley-crown/a7b36f36d8c0fa209f3bbb24c16011071bbdcfcc/release-artifacts/vc-1ea09ecef0fbd397/manifest.json"
+  },
+  "origin": "https://penny323mo.github.io",
+  "pack": {
+    "bytes": 57690008,
+    "sha256": "1ea09ecef0fbd397298a4b0e0ed08d7b6d86567c0bf24cb64d576555014377af"
+  },
+  "public_bytes": 990047362,
+  "public_count": 389,
+  "public_url": "https://penny323mo.github.io/valley-crown/preview/0726033238ef70154e9f68d140899e781f719eba/index.html",
+  "raw_commit": "a7b36f36d8c0fa209f3bbb24c16011071bbdcfcc",
+  "raw_tree": "e220e0e8acd5a4916e4cfc6e0872bc50a1623688",
+  "raw_url": "https://raw.githubusercontent.com/penny323mo/valley-crown/a7b36f36d8c0fa209f3bbb24c16011071bbdcfcc/release-artifacts/vc-1ea09ecef0fbd397/index.pck",
+  "source_commit": "0726033238ef70154e9f68d140899e781f719eba",
+  "source_tree": "409f8101a595249993c86535ecbb126102bfd9f5",
+  "tag": "vc-web-1ea09ecef0fbd397",
+  "loader_url": "https://penny323mo.github.io/valley-crown/shared/470543a6c67c85e7.js",
+  "actual_publication_verified": true,
+  "browser_verified": false,
+  "exact_prior388_preserved": true,
+  "pages_run": 51872433491,
+  "pages_activation": "17df4ffb46e7b87d3f64cc6efa34a71f52134fcb",
+  "pages_artifact": 17881638205,
+  "pages_artifact_sha256": "b99782bea132d774ebe4edb09d8d8f60a92af75d95de087fb7440774fb0e9b6c",
+  "pages_public_readback_job": 160373140234,
+  "pages_receipt_sha256": "b76547ecf18f34dbd081138ea5504e0c0dcd5948f916a59cdba4289da667e095",
+  "pages_live_sha256": "a6670fe3c4ebccb7941b6c8e23b91c06ed1b94d51fe09d5e01fda9cf4d34d6ba",
+  "independent_all389_summary_sha256": "74baafb49a503c00dff959843a49c145b614b0572b514a47cbe0cbfbf1bc70ab",
+  "independent_all389_live_sha256": "88b644f15b6593fbed91b38472af8d9d1e1d54bcef18766323c3d73ef3651396",
+  "raw_tag_proof_sha256": "078395fd5db757c1b1d7b0fbddea8fd698ecc4cc603b8dc3e2286035ce3f71c1",
+  "private_matrix_proof_sha256": "64d350029f00330d2bac97618f341da15a41af0c931bb425e25fc2e506e8c279"
+}
