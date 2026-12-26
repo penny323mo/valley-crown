@@ -1,0 +1,76 @@
+{
+  "schema": "vc-actual-extended-role-existing-source-pins/1",
+  "source_main": "b235be218fa3c57fec9ba839451fe8a4edf35e34",
+  "actual_main_tree": "4d02e03414bf1bf21a2fa55e1c1303b0756c8341",
+  "readback_sha256": "c48c95482ce4746239025303b114b3f25802f79ba115cae22cecde3bb583d7d3",
+  "paths": [
+    {
+      "path": "rebuild/art/frontier_donor/man-at-arms.glb",
+      "bytes": 1255176,
+      "sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+      "git_blob": "10edac939d2c9e774ff12bc8bade1dd3d35c1166"
+    },
+    {
+      "path": "rebuild/art/frontier_donor/covered-ram-game.glb",
+      "bytes": 615960,
+      "sha256": "a5cf618cf157aeccea1754d878b3afe8ca315d9edcf73039f02a08f223bfc4f4",
+      "git_blob": "8084da8bfa281038671feacea5e17e6b019eb0ee"
+    },
+    {
+      "path": "rebuild/art/frontier_donor/warden-atlas.png",
+      "bytes": 236935,
+      "sha256": "ae3f92e6e47b3c67f3d3dc0a9fcbc6587552f0c31872195771ecc10325d0d441",
+      "git_blob": "12804278beab7f6b6cbf74eb1cbd083ce2ba0352"
+    },
+    {
+      "path": "rebuild/art/frontier_donor/ASSET-CREDITS.txt",
+      "bytes": 7377,
+      "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+      "git_blob": "fc0311e5c03b23dc988152d4b6cba48edc1a8337"
+    },
+    {
+      "path": "rebuild/art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+      "bytes": 709,
+      "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb",
+      "git_blob": "7a68d845e855bb7adda5c54440ab21e7cd1502a5"
+    },
+    {
+      "path": "rebuild/frontier_mount.gd",
+      "bytes": 7025,
+      "sha256": "b67cee7b1581b8c610448e770109f111f52cdcbe6ea969328cf47154ede1410d",
+      "git_blob": "e92154aeab4519368fe040b7029cdf5d6f716be7"
+    },
+    {
+      "path": "rebuild/frontier_guard.gd",
+      "bytes": 8677,
+      "sha256": "53e9eb14b5ad96a36713fa76bff64516d8da892046e440e5ad33d0a3f6826b6e",
+      "git_blob": "4c236ce7adc2dacb119d63b4ade6344fdcff6d8a"
+    },
+    {
+      "path": "rebuild/frontier_recovery_armoured_polearm.gd",
+      "bytes": 2109,
+      "sha256": "f40459639d2c82fd3a440f96214f057a7eb35ce78376460270f6460d625cddbb",
+      "git_blob": "a57a61adc68bb0c5b50eeb103cefb2454b897f62"
+    },
+    {
+      "path": "rebuild/frontier_team_view.gd",
+      "bytes": 291837,
+      "sha256": "635b768716369e5f26dbfc75c7f0129b1e1eae8317c604b5fb26e1acb96311c6",
+      "git_blob": "c20e5f9ae7c3835794ba2d0677b4e0964d6439cd"
+    },
+    {
+      "path": "rebuild/frontier_units.gd",
+      "bytes": 7822,
+      "sha256": "01cc4ca2651fcfb1eb7d8d6500cbcf980ca4440b2012a59e78d166bc7792082c",
+      "git_blob": "e946cf1868602520780c0c03c69d0935b22ed0fc"
+    },
+    {
+      "path": "rebuild/frontier_team_match.gd",
+      "bytes": 88656,
+      "sha256": "83d34a9dcd3d909099781fce5e01687f526a993eb7997bddf9f77c2f99494ab2",
+      "git_blob": "40a887ad9ab22a8c8d07cb3d4196792787a307f6"
+    }
+  ],
+  "actual_source_licenses": "Vinish.Dev CC BY 4.0 licensed existing modified 6199tris man-at-arms and authentic 7304tris ram. Native cavalry entirely original Valley Crown sculpture/gait, no licensed external horse rig. Exact current source visual policy scoped to role names armour/horse/siege_crew; separate paid gameplay proof pending.",
+  "public": false
+}
