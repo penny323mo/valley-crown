@@ -1,0 +1,45 @@
+name: R208w actual Windows stock Chrome WARP same-tab WebGPU compositor diagnostic (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r208w-windows-warp-dual-webgpu/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-private-r208w-windows-warp-dual-webgpu
+  cancel-in-progress: false
+jobs:
+  windows-warp-same-tab-diagnostic:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker and previous actual Linux failure
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $changes=gh api "repos/$env:GITHUB_REPOSITORY/commits/$env:GITHUB_SHA" --jq '.files[].filename'
+          if ($LASTEXITCODE -ne 0 -or @($changes).Count -ne 1 -or $changes -ne '.github/vc-artifact/civic-crossroads-r208w-windows-warp-dual-webgpu/approved.json') { throw 'Exact sole marker required' }
+          Set-Location '.github/vc-artifact/civic-crossroads-r208w-windows-warp-dual-webgpu'
+          $r=Get-Content -Raw 'approved.json' | ConvertFrom-Json
+          if ($r.schema -ne 'vc-r208w-windows-warp-dual-webgpu-diagnostic-activation-v1' -or !$r.private -or $r.public -or $r.gameplay -or $r.physical_hardware_claim) { throw 'Exact private diagnostic marker required' }
+          if ($r.checksum_manifest_sha256 -ne (Get-FileHash SHA256SUMS -Algorithm SHA256).Hash.ToLowerInvariant()) { throw 'Source manifest mismatch' }
+          if ($r.prior_evidence_sha256 -ne (Get-FileHash prior-actual-backend-evidence.json -Algorithm SHA256).Hash.ToLowerInvariant()) { throw 'Prior evidence mismatch' }
+      - name: Actual Windows signed stock Chrome with native WARP and visible same-tab Three backend
+        shell: pwsh
+        run: |
+          & '.github/vc-artifact/civic-crossroads-r208w-windows-warp-dual-webgpu/run-hosted.ps1' -Out "$env:RUNNER_TEMP/r208w-actual"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r208w-actual-windows-warp-dual-webgpu-three-private-not-game
+          path: ${{ runner.temp }}/r208w-actual/actual/
+          if-no-files-found: warn
+          retention-days: 14
