@@ -1,0 +1,55 @@
+{
+  "scope": "independent actual R214 paid mass originals and exact receipts, private frozen native packet only",
+  "actual_terminal_success": true,
+  "actual_pair_sha256": "9d25895bb2db4b36e9fac138d37dc3935e6624b943d73cc68d683f7d2a22e1e4",
+  "actual_old_receipt_sha256": "708cfeca018efabe2540df1d7c405a7542ff9b4b3dfc5711c9b3fed59e0ccc30",
+  "actual_new_receipt_sha256": "c50343d35171518dcfc666cdf83374c1d05eddafb8fc45762270d29be3e5a6d5",
+  "actual_old_hud_png_sha256": "3eee41c1cb79d663522d3f1cf6d2f8227877cdd187221d9c894c9cb80f613fa2",
+  "actual_new_hud_png_sha256": "ab1ae725d39effc299d30d7e3de86cfa75729768dbce1156f006647871f6ae71",
+  "actual_model_unchanged": true,
+  "actual_current_paid_rows": [
+    {
+      "id": "site:0",
+      "cells": 9,
+      "old_triangles": 10946,
+      "new_triangles": 10982,
+      "actual_full_sat": true,
+      "material_source_manifest": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9"
+    },
+    {
+      "id": "site:1",
+      "cells": 9,
+      "old_triangles": 10946,
+      "new_triangles": 10982,
+      "actual_full_sat": true,
+      "material_source_manifest": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9"
+    },
+    {
+      "id": "site:4",
+      "cells": 21,
+      "old_triangles": 4856,
+      "new_triangles": 4856,
+      "actual_full_sat": true,
+      "max_xz_error": 1.1102230246251565e-16,
+      "actual_source_parts": 18
+    },
+    {
+      "id": "site:5",
+      "cells": 21,
+      "old_triangles": 4856,
+      "new_triangles": 4856,
+      "actual_full_sat": true,
+      "max_xz_error": 1.1102230246251565e-16,
+      "actual_source_parts": 18
+    }
+  ],
+  "actual_pixels_inside": 2153,
+  "actual_pixels_outside": 0,
+  "actual_housing_changed_pixels": 904,
+  "actual_barracks_changed_pixels": 1249,
+  "actual_baseline_replay_diff": 0,
+  "actual_old_draws": 219,
+  "actual_new_draws": 221,
+  "actual_backend": "webgl2",
+  "public": false
+}

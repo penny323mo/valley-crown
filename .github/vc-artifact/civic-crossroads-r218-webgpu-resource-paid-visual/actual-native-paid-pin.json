@@ -1,0 +1,69 @@
+{
+  "activation": "b40008b515102a8ad761bdf6f663d2ecc045c045",
+  "actual_independent_audit_sha256": "142d4116b51aaccb5227c9693684d0198ac6d502bf8f0de5aba32eee9aa6e571",
+  "actual_native_checks": 610,
+  "actual_native_complete": true,
+  "actual_paid_native_only": true,
+  "actual_pasture_pair_proof_sha256": "aedaf43593b560fd60cf5158233142bc2e6a927ae3e33e26a02477f5bfe73615",
+  "actual_r207_paid_orders_deposits_completions_exact": true,
+  "artifact": 17895882821,
+  "exact_pasture_module_sha256": "80320143418d296be4c05d1f5a31685bd30a958d161e58a8513fd4bb87f7bd8c",
+  "exact_underlying_native_pck_sha256": "357fe13d04dcc01f3fec5bacffdacadb61b2cb4476686c298e0e988f939acc3e",
+  "job": 160482098337,
+  "members": {
+    "artifact-meta.json": {
+      "bytes": 738,
+      "sha256": "75297dcb7e45e0e89d29ce196bfd5d92db0184e934995fb7423182aef7ad82bf"
+    },
+    "job-meta.json": {
+      "bytes": 3313,
+      "sha256": "f31436ab54b376c68a2f742e82385bcd03c400d82a807210377efc9c7c08d588"
+    },
+    "results/actual-4/actual-native-before-paid.png": {
+      "bytes": 389505,
+      "sha256": "99d881e6cedd411cceb8f289e608d213948266ce70245a383d78ce8f5105141c"
+    },
+    "results/actual-4/actual-native-packet.json": {
+      "bytes": 1244165,
+      "sha256": "6c34455135581c6e7551e01480b3102779ab453c3d4d7905ed77fd5a235dad05"
+    },
+    "results/actual-4/actual-native-same-state.png": {
+      "bytes": 393594,
+      "sha256": "9f18f6a5698f94ebd56821b133e86112333c62beba918898a6152984213af27a"
+    },
+    "results/actual-4/actual.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "results/actual-4/actual.log": {
+      "bytes": 49925,
+      "sha256": "0faf276a05237f87cace762b3122a103f877e011f7b15801d4633967c3fcb386"
+    },
+    "results/actual-4/receipt.json": {
+      "bytes": 10594,
+      "sha256": "2b2736ad0ad358a8eacec66e9f1067a58b27976277f016ec4c5f2cf4bc2ee4ab"
+    },
+    "results/overlay.sha256": {
+      "bytes": 157,
+      "sha256": "bb18b81581da44c81cfe31149c4890dd6b84821a212248cabd46682eadeb1828"
+    },
+    "results/packer.log": {
+      "bytes": 73,
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "run-meta.json": {
+      "bytes": 12725,
+      "sha256": "10c12efc4ff5b076cdda355417fb39fe9c10710d7acd543b45d0606ba22e0efa"
+    }
+  },
+  "name": "civic-crossroads-r210c-actual-4-paid-village-opening-latch-private-not-public",
+  "outer_bytes": 814539,
+  "outer_sha256": "281c58889f58c0555a4035299a477e53b5dce1535c2bae6e66585ff47cd4b407",
+  "previous_paid_4_receipt_sha256": "b5dac9eb68e91cf6257bca060d2f798c84a42802985faacf9f6bac356b64c5db",
+  "private": true,
+  "public": false,
+  "renderer_donor_commit": "41e59be4aa4de2a807737178e24998f8476f5996",
+  "run": 51906630497,
+  "schema": "vc-r212-actual-paid-native-packet-pin/1",
+  "tick": 350
+}
