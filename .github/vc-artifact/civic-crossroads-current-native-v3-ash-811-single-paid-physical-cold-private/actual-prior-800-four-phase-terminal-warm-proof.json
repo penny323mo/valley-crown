@@ -1,0 +1,467 @@
+{
+  "schema": "vc-actual-independent-800-v3-live-four-phase-terminal-mature-warm-scope/1",
+  "actual_artifact_id": 17931621124,
+  "actual_outer_sha256": "b6fe6f4f1b7778cd417f56ee2b97d61ca61e835664ceaf5e77d805ca4989cb42",
+  "actual_receipt_sha256": "5fd05b5b454f557825a01e864f9a890e34df98f9cddcf17ef5640c30e9eabf00",
+  "actual_original_aggregate_hold": true,
+  "actual_original_error": [
+    "Error: HOLD actual paid site progress: actual_paid_progress_wall_bound; paid request never repeated\n    at place (D:\\a\\_temp\\integrated-727-source-art-single-windows\\single-v3-fixture\\actual-three-build.cjs:106:10)\n    at async exports.runActualThreeBuild (D:\\a\\_temp\\integrated-727-source-art-single-windows\\single-v3-fixture\\actual-three-build.cjs:110:2)\n    at async D:\\a\\_temp\\integrated-727-source-art-single-windows\\single-v3-fixture\\run-static-actual-three-build-cold.cjs:68:247"
+  ],
+  "actual_four_native_displayed_three_phases": [
+    {
+      "phase": 0,
+      "tick": 227,
+      "sequence": 886,
+      "triangles": 444,
+      "actual_native_pose": {
+        "actual_kind": "barracks",
+        "actual_owner": 0,
+        "actual_team": 0,
+        "basis": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "construction_progress": {
+          "basis": "actual_paid_work_milestone",
+          "phase": 0,
+          "phase_count": 4,
+          "schema": "vc-current-native-construction-progress/1"
+        },
+        "form": "own_native_stage",
+        "legacy_pad": false,
+        "native_footprint_cells": 21,
+        "native_halted": false,
+        "native_layer_triangles": [
+          84,
+          288,
+          72
+        ],
+        "native_mesh_class": "null",
+        "origin": [
+          47.6000022888184,
+          0.0949999988079071,
+          -11.0500001907349
+        ],
+        "schema": "vc-current-native-site-construction-presentation/2",
+        "site_id": 3,
+        "source_factory_git_blob": "e33037c8eeeb2a118b55edbd38b82c8418884d0d"
+      },
+      "actual_three_render_row": {
+        "id": "site:3",
+        "kind": "actual-native-construction-source-art-v2",
+        "actual_cached_triangle_support_reused": false,
+        "actual_native_role": "barracks",
+        "actual_native_owner": 0,
+        "actual_native_team": 0,
+        "actual_native_form": "own_native_stage",
+        "actual_native_footprint_cells": 21,
+        "actual_native_halted": false,
+        "actual_reusable_source_geometry_sha256": "2b8b9f26ab728fbe8f1c82a483c53efef3d4fb77c56ebbf51f9688a5349f4e81",
+        "actual_reusable_source_row_sha256": "17f680f50f203b28276441d4f0ce1436ae177f6a0e6db8c811412957a3bc7621",
+        "actual_source_triangles": 444,
+        "source_art_not_native_box_equivalent": true,
+        "actual_render_pending": true,
+        "material_render_equivalence": false,
+        "actual_three_instantiated_source_triangles": 444,
+        "actual_three_mesh_count": 3,
+        "actual_source_geometry_shared_per_kind": true,
+        "actual_material_source_manifest_sha256": "f3d2d938c504f608dec4a46fe5ceadb49063b487186837983dabefec7eab723c",
+        "actual_geometry_source_manifest_sha256": "2753c2cc050604490c541916c08ea2d233190e072a63e7f7771bbe4c45417c80",
+        "actual_progress_art_v3": {
+          "phase": 0,
+          "kind": "barracks",
+          "new_authored_progress_art": true,
+          "native_model_equivalence": false,
+          "actual_native_milestone": 0,
+          "actual_source_material_families": [],
+          "actual_new_authored_triangles": 0,
+          "actual_new_authored_members": 0,
+          "actual_new_mesh_count": 0,
+          "actual_current_occupied_cells": 21,
+          "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+          "actual_full_current_triangle_support": true,
+          "no_model_change": true,
+          "actual_final_roof_only_on_native_done": true
+        },
+        "actual_total_stage_triangles": 444,
+        "actual_progress_new_geometry_shared_per_kind_phase": true,
+        "actual_progress_cast_shadow": false,
+        "actual_not_final_complete_art": true
+      }
+    },
+    {
+      "phase": 1,
+      "tick": 255,
+      "sequence": 928,
+      "triangles": 1368,
+      "actual_native_pose": {
+        "actual_kind": "barracks",
+        "actual_owner": 0,
+        "actual_team": 0,
+        "basis": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "construction_progress": {
+          "basis": "actual_paid_work_milestone",
+          "phase": 1,
+          "phase_count": 4,
+          "schema": "vc-current-native-construction-progress/1"
+        },
+        "form": "own_native_stage",
+        "legacy_pad": false,
+        "native_footprint_cells": 21,
+        "native_halted": false,
+        "native_layer_triangles": [
+          84,
+          288,
+          72
+        ],
+        "native_mesh_class": "null",
+        "origin": [
+          47.6000022888184,
+          0.0949999988079071,
+          -11.0500001907349
+        ],
+        "schema": "vc-current-native-site-construction-presentation/2",
+        "site_id": 3,
+        "source_factory_git_blob": "e33037c8eeeb2a118b55edbd38b82c8418884d0d"
+      },
+      "actual_three_render_row": {
+        "id": "site:3",
+        "kind": "actual-native-construction-source-art-v2",
+        "actual_cached_triangle_support_reused": false,
+        "actual_native_role": "barracks",
+        "actual_native_owner": 0,
+        "actual_native_team": 0,
+        "actual_native_form": "own_native_stage",
+        "actual_native_footprint_cells": 21,
+        "actual_native_halted": false,
+        "actual_reusable_source_geometry_sha256": "2b8b9f26ab728fbe8f1c82a483c53efef3d4fb77c56ebbf51f9688a5349f4e81",
+        "actual_reusable_source_row_sha256": "17f680f50f203b28276441d4f0ce1436ae177f6a0e6db8c811412957a3bc7621",
+        "actual_source_triangles": 444,
+        "source_art_not_native_box_equivalent": true,
+        "actual_render_pending": true,
+        "material_render_equivalence": false,
+        "actual_three_instantiated_source_triangles": 444,
+        "actual_three_mesh_count": 5,
+        "actual_source_geometry_shared_per_kind": true,
+        "actual_material_source_manifest_sha256": "f3d2d938c504f608dec4a46fe5ceadb49063b487186837983dabefec7eab723c",
+        "actual_geometry_source_manifest_sha256": "2753c2cc050604490c541916c08ea2d233190e072a63e7f7771bbe4c45417c80",
+        "actual_progress_art_v3": {
+          "phase": 1,
+          "kind": "barracks",
+          "new_authored_progress_art": true,
+          "native_model_equivalence": false,
+          "actual_native_milestone": 1,
+          "actual_source_material_families": [
+            "boards",
+            "ashlar"
+          ],
+          "actual_new_authored_triangles": 924,
+          "actual_new_authored_members": 33,
+          "actual_new_mesh_count": 2,
+          "actual_current_occupied_cells": 21,
+          "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+          "actual_full_current_triangle_support": true,
+          "no_model_change": true,
+          "actual_final_roof_only_on_native_done": true
+        },
+        "actual_total_stage_triangles": 1368,
+        "actual_progress_new_geometry_shared_per_kind_phase": true,
+        "actual_progress_cast_shadow": true,
+        "actual_not_final_complete_art": true
+      }
+    },
+    {
+      "phase": 2,
+      "tick": 302,
+      "sequence": 998,
+      "triangles": 2236,
+      "actual_native_pose": {
+        "actual_kind": "barracks",
+        "actual_owner": 0,
+        "actual_team": 0,
+        "basis": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "construction_progress": {
+          "basis": "actual_paid_work_milestone",
+          "phase": 2,
+          "phase_count": 4,
+          "schema": "vc-current-native-construction-progress/1"
+        },
+        "form": "own_native_stage",
+        "legacy_pad": false,
+        "native_footprint_cells": 21,
+        "native_halted": false,
+        "native_layer_triangles": [
+          84,
+          288,
+          72
+        ],
+        "native_mesh_class": "null",
+        "origin": [
+          47.6000022888184,
+          0.0949999988079071,
+          -11.0500001907349
+        ],
+        "schema": "vc-current-native-site-construction-presentation/2",
+        "site_id": 3,
+        "source_factory_git_blob": "e33037c8eeeb2a118b55edbd38b82c8418884d0d"
+      },
+      "actual_three_render_row": {
+        "id": "site:3",
+        "kind": "actual-native-construction-source-art-v2",
+        "actual_cached_triangle_support_reused": false,
+        "actual_native_role": "barracks",
+        "actual_native_owner": 0,
+        "actual_native_team": 0,
+        "actual_native_form": "own_native_stage",
+        "actual_native_footprint_cells": 21,
+        "actual_native_halted": false,
+        "actual_reusable_source_geometry_sha256": "2b8b9f26ab728fbe8f1c82a483c53efef3d4fb77c56ebbf51f9688a5349f4e81",
+        "actual_reusable_source_row_sha256": "17f680f50f203b28276441d4f0ce1436ae177f6a0e6db8c811412957a3bc7621",
+        "actual_source_triangles": 444,
+        "source_art_not_native_box_equivalent": true,
+        "actual_render_pending": true,
+        "material_render_equivalence": false,
+        "actual_three_instantiated_source_triangles": 444,
+        "actual_three_mesh_count": 5,
+        "actual_source_geometry_shared_per_kind": true,
+        "actual_material_source_manifest_sha256": "f3d2d938c504f608dec4a46fe5ceadb49063b487186837983dabefec7eab723c",
+        "actual_geometry_source_manifest_sha256": "2753c2cc050604490c541916c08ea2d233190e072a63e7f7771bbe4c45417c80",
+        "actual_progress_art_v3": {
+          "phase": 2,
+          "kind": "barracks",
+          "new_authored_progress_art": true,
+          "native_model_equivalence": false,
+          "actual_native_milestone": 2,
+          "actual_source_material_families": [
+            "boards",
+            "ashlar"
+          ],
+          "actual_new_authored_triangles": 1792,
+          "actual_new_authored_members": 64,
+          "actual_new_mesh_count": 2,
+          "actual_current_occupied_cells": 21,
+          "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+          "actual_full_current_triangle_support": true,
+          "no_model_change": true,
+          "actual_final_roof_only_on_native_done": true
+        },
+        "actual_total_stage_triangles": 2236,
+        "actual_progress_new_geometry_shared_per_kind_phase": true,
+        "actual_progress_cast_shadow": true,
+        "actual_not_final_complete_art": true
+      }
+    },
+    {
+      "phase": 3,
+      "tick": 357,
+      "sequence": 1082,
+      "triangles": 2992,
+      "actual_native_pose": {
+        "actual_kind": "barracks",
+        "actual_owner": 0,
+        "actual_team": 0,
+        "basis": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "construction_progress": {
+          "basis": "actual_paid_work_milestone",
+          "phase": 3,
+          "phase_count": 4,
+          "schema": "vc-current-native-construction-progress/1"
+        },
+        "form": "own_native_stage",
+        "legacy_pad": false,
+        "native_footprint_cells": 21,
+        "native_halted": false,
+        "native_layer_triangles": [
+          84,
+          288,
+          72
+        ],
+        "native_mesh_class": "null",
+        "origin": [
+          47.6000022888184,
+          0.0949999988079071,
+          -11.0500001907349
+        ],
+        "schema": "vc-current-native-site-construction-presentation/2",
+        "site_id": 3,
+        "source_factory_git_blob": "e33037c8eeeb2a118b55edbd38b82c8418884d0d"
+      },
+      "actual_three_render_row": {
+        "id": "site:3",
+        "kind": "actual-native-construction-source-art-v2",
+        "actual_cached_triangle_support_reused": false,
+        "actual_native_role": "barracks",
+        "actual_native_owner": 0,
+        "actual_native_team": 0,
+        "actual_native_form": "own_native_stage",
+        "actual_native_footprint_cells": 21,
+        "actual_native_halted": false,
+        "actual_reusable_source_geometry_sha256": "2b8b9f26ab728fbe8f1c82a483c53efef3d4fb77c56ebbf51f9688a5349f4e81",
+        "actual_reusable_source_row_sha256": "17f680f50f203b28276441d4f0ce1436ae177f6a0e6db8c811412957a3bc7621",
+        "actual_source_triangles": 444,
+        "source_art_not_native_box_equivalent": true,
+        "actual_render_pending": true,
+        "material_render_equivalence": false,
+        "actual_three_instantiated_source_triangles": 444,
+        "actual_three_mesh_count": 5,
+        "actual_source_geometry_shared_per_kind": true,
+        "actual_material_source_manifest_sha256": "f3d2d938c504f608dec4a46fe5ceadb49063b487186837983dabefec7eab723c",
+        "actual_geometry_source_manifest_sha256": "2753c2cc050604490c541916c08ea2d233190e072a63e7f7771bbe4c45417c80",
+        "actual_progress_art_v3": {
+          "phase": 3,
+          "kind": "barracks",
+          "new_authored_progress_art": true,
+          "native_model_equivalence": false,
+          "actual_native_milestone": 3,
+          "actual_source_material_families": [
+            "boards",
+            "ashlar"
+          ],
+          "actual_new_authored_triangles": 2548,
+          "actual_new_authored_members": 91,
+          "actual_new_mesh_count": 2,
+          "actual_current_occupied_cells": 21,
+          "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+          "actual_full_current_triangle_support": true,
+          "no_model_change": true,
+          "actual_final_roof_only_on_native_done": true
+        },
+        "actual_total_stage_triangles": 2992,
+        "actual_progress_new_geometry_shared_per_kind_phase": true,
+        "actual_progress_cast_shadow": true,
+        "actual_not_final_complete_art": true
+      }
+    }
+  ],
+  "actual_all_four_original_same_phase_brackets": true,
+  "actual_healthy_terminal_mature_tick": 419,
+  "actual_healthy_terminal_mature_sequence": 1174,
+  "actual_terminal_mature_triangles": 2402,
+  "actual_terminal_mature_current21": true,
+  "actual_exact_accrued_debit": [
+    0,
+    70,
+    0
+  ],
+  "actual_completed_typed_save_sha256": "fa87fc81c603ea1ff2e54158a6d9e9d4de514363c090edd1306ccf582a10f099",
+  "actual_completed_typed_save_tick": 428,
+  "actual_bank": [
+    235,
+    144,
+    96
+  ],
+  "actual_original_pngs": [
+    {
+      "file": "01-actual-static-new-three-opening.png",
+      "sha256": "8da3f21737d2126bc39502b101af15e1539592de3c47475dee37a49daf740b70",
+      "actual_tick_bracket": [
+        5,
+        17
+      ]
+    },
+    {
+      "file": "actual-b-paid-phase-0.png",
+      "sha256": "c5059ffddc70cc378354dd6523b76c0fa7007f10e00b8d56469219a7327bc4eb",
+      "actual_tick_bracket": [
+        229,
+        240
+      ]
+    },
+    {
+      "file": "actual-b-paid-phase-1.png",
+      "sha256": "0a9a5abf3a863c80c7ff421bb53213b4356d65083e9be11ed56a06f551466aa3",
+      "actual_tick_bracket": [
+        256,
+        267
+      ]
+    },
+    {
+      "file": "actual-b-paid-phase-2.png",
+      "sha256": "5c03121913d3f2df7eb343e06136f551bb758864a199dfeef9c55b663ac154d8",
+      "actual_tick_bracket": [
+        303,
+        313
+      ]
+    },
+    {
+      "file": "actual-b-paid-phase-3.png",
+      "sha256": "470cd65678e043c18d49efeb39a07de9b86340fd0ee6839b65ba34c042c31bf4",
+      "actual_tick_bracket": [
+        360,
+        369
+      ]
+    },
+    {
+      "file": "actual-b-paid-terminal.png",
+      "sha256": "9bdb3f861c86d883089d77195682ef85d4cd210bdfae9017052ed3ed081074e3",
+      "actual_tick_bracket": [
+        408,
+        417
+      ]
+    }
+  ],
+  "actual_safe_holds": [],
+  "actual_cold_claim": false,
+  "public": false
+}

@@ -1,0 +1,46 @@
+{
+  "actual_base_manifest_sha256": "66093cd865173a8fd78374afb4ce5fceb783eea43a9f03a6c7302bec325efc7b",
+  "actual_live_browser": false,
+  "files": {
+    "runtime/current-completed-storehouse.mjs": {
+      "candidate": {
+        "bytes": 9787,
+        "sha256": "c3bff211d12c9a5f88a5c09598190409312ffa4dea062f09da24ca39763247cb"
+      },
+      "prior": null
+    },
+    "runtime/dynamic-battle-scene.mjs": {
+      "candidate": {
+        "bytes": 40396,
+        "sha256": "93d3c510487649c79b34951e39a9e1e7e351bb099ec6bbe3476745762e005bd4"
+      },
+      "prior": {
+        "bytes": 38794,
+        "sha256": "4137170da84903584a6e3c7c0fc389f881f86488e98a210071af39fb22c0327b"
+      }
+    },
+    "runtime/hosted-integrate.mjs": {
+      "candidate": {
+        "bytes": 10655,
+        "sha256": "9f4d0b778d863ef657844acc14b5feb4100092969c77325bbbd90a732a81f4ac"
+      },
+      "prior": {
+        "bytes": 10471,
+        "sha256": "62aff6176f5fb6b9b4a82279fb1337607aa1fbb8d5ddd97d0248eee81206edbc"
+      }
+    },
+    "vc-launch.js": {
+      "candidate": {
+        "bytes": 60915,
+        "sha256": "34c34e6b6e0ed0c2b697062fb356fb7f85873e7db7bcbae4d018963869419511"
+      },
+      "prior": {
+        "bytes": 60427,
+        "sha256": "e1ce9469b0f9606c8c9703a90e859295d005a73a180f49e022d7ba19cbc26ee0"
+      }
+    }
+  },
+  "private": true,
+  "public": false,
+  "schema": "vc-private-v3-ash-800-completed-storehouse-overlay-source/1"
+}
