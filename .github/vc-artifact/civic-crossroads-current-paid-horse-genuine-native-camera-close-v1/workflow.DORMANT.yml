@@ -1,0 +1,58 @@
+name: Actual current trained horse real native 12m camera witness
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-current-paid-horse-genuine-native-camera-close-v1/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-paid-horse-genuine-native-camera-close-v1
+  cancel-in-progress: false
+jobs:
+  actual-paid-cavalry:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private marker and actual current candidate PCK pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-current-paid-horse-genuine-native-camera-close-v1/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-current-paid-horse-genuine-native-camera-close-v1
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-current-paid-horse-genuine-native-close/1' and p['private'] and not p['public'] and not p['playable'] and p['checksum_manifest_sha256']==h('SHA256SUMS') and p['prior_actual_paid_native_pass_sha256']==h('prior-actual-paid-native-pass.json')=='51251b308db6f3cb3a898de0e731a542597e91a173a8a4f5f4b92cbab4470e96' and p['actual_guard_candidate_audit_sha256']==h('independent-actual-audit.json')=='2832be303162ae250bca5e8f49d5ef9237c04e7eab0ae1758785bf2caa707d77'
+          PY
+      - name: Actual legal stable construction, actual training and native current horse motion/packet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-current-paid-horse-genuine-native-camera-close-v1/run-hosted.sh "$RUNNER_TEMP/actual-paid-horse-genuine-native-close"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-current-paid-horse-genuine-native-close-private
+          path: |
+            ${{ runner.temp }}/actual-paid-horse-genuine-native-close/artifact-meta.json
+            ${{ runner.temp }}/actual-paid-horse-genuine-native-close/run-meta.json
+            ${{ runner.temp }}/actual-paid-horse-genuine-native-close/job-meta.json
+            ${{ runner.temp }}/actual-paid-horse-genuine-native-close/results/packer.log
+            ${{ runner.temp }}/actual-paid-horse-genuine-native-close/results/overlay.sha256
+            ${{ runner.temp }}/actual-paid-horse-genuine-native-close/results/actual-*/receipt.json
+            ${{ runner.temp }}/actual-paid-horse-genuine-native-close/results/actual-*/actual.log
+            ${{ runner.temp }}/actual-paid-horse-genuine-native-close/results/actual-*/actual.exit
+            ${{ runner.temp }}/actual-paid-horse-genuine-native-close/results/actual-*/actual-native-before-paid.png
+            ${{ runner.temp }}/actual-paid-horse-genuine-native-close/results/actual-*/horse-*.json
+            ${{ runner.temp }}/actual-paid-horse-genuine-native-close/results/actual-*/horse-*.png
+            ${{ runner.temp }}/actual-paid-horse-genuine-native-close/results/actual-*/actual-strict-cleanup-log.json
+          if-no-files-found: warn
+          retention-days: 14
