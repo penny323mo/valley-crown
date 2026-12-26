@@ -1,0 +1,19 @@
+{
+  "actual_live_pending": true,
+  "actual_prior_prebrowser_hold": {
+    "actual_browser_attempted": false,
+    "actual_cause": "UnicodeDecodeError Windows default charmap codec reading UTF-8 runtime overlay source; exact generate-runtime.py read_text",
+    "actual_evidence_transfers_pass": true,
+    "artifact": 17932215611,
+    "bytes": 363697,
+    "job": 160775154822,
+    "run": 51999196307,
+    "sha256": "183522e400ad95a543a151b59f00e11e177e2c62d56d62bf891481e230a83c0c"
+  },
+  "prior_download_retry_marker_sha256": "c7a3069eeb5486fbf9fbd2eed33bb33a9a927970dd8c7e38c82c601c5873f321",
+  "prior_workflow_sha256": "ad3eccbc13743299f785bc22a5f5ae48ba30d3f8b43b7b5818cfbc5b38f7ee39",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-private-current-811-physical-cold-utf8-retry/1"
+}
