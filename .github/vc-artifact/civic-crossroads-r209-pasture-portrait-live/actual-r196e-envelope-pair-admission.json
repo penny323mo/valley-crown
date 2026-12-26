@@ -1,0 +1,65 @@
+{
+  "schema": "vc-r196e-independent-actual-envelope-pair-audit/1",
+  "actual_artifact_id": 17893888597,
+  "actual_run": 51901965015,
+  "actual_job": 160467279491,
+  "actual_activation": "bf97b357437c67722e6386c0bed307d11b7cc64b",
+  "actual_outer_bytes": 1343705,
+  "actual_outer_sha256": "9ec639661658c78a94e05b10c148b2eaadfd7103299e4041ad893fbf7d1d8887",
+  "actual_pair_receipt_sha256": "09d74e1d6853007bd8e3af82e2c175e3aaef90c0b1ea60dbe8bde7dd901fa8b3",
+  "actual_source_packet_sha256": "aecda9b6e0888d18508a549e569400aee3f3b647a1b1cca38e8a53b2b2bc9c31",
+  "actual_source_site_id": 3,
+  "actual_source_current_cells": 21,
+  "actual_source_triangles": 4856,
+  "actual_source_manifest_sha256": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+  "actual_source_geometry_unchanged": true,
+  "actual_same_paid_model_source": true,
+  "actual_same_shadow_fit": true,
+  "actual_same_draws": true,
+  "actual_before_scale": 1,
+  "actual_after_scale": 1.15,
+  "actual_both_full_current_triangle_sat": true,
+  "actual_verified_source_assets": [
+    {
+      "arm": "baseline",
+      "exact_barracks_source_members": 12
+    },
+    {
+      "arm": "enlarged",
+      "exact_barracks_source_members": 12
+    }
+  ],
+  "actual_original_pair": {
+    "baseline": {
+      "png_sha256": "e78a80edeeb93ea6f62ba5bbcb0d8293a96f9614da0b39176fdc276183dba5c9",
+      "png_bytes": 305035,
+      "actual_receipt_sha256": "1b8f145f3df4af6ad64508c85c1baaed962bcb539c9ac81b02ca7097c3792396",
+      "draws": 190,
+      "roi": [
+        485,
+        303,
+        531,
+        347
+      ]
+    },
+    "enlarged": {
+      "png_sha256": "574992e9bc38c6d8bc33a062f231e6be0f1cb95d186957a6f5d321811e97a0fe",
+      "png_bytes": 305212,
+      "actual_receipt_sha256": "df87f94c94d78d3be46096d224b359f3e59b64f5d6811e7c844032b2a6a80b9e",
+      "draws": 190,
+      "roi": [
+        481,
+        299,
+        535,
+        349
+      ]
+    }
+  },
+  "actual_meaningful_inside_pixels": 1214,
+  "actual_meaningful_outside_pixels": 11,
+  "actual_prior_baseline_replay_meaningful_diff": 0,
+  "actual_visual_pair_pass": true,
+  "actual_live_browser_input": false,
+  "actual_product_visual_admission": false,
+  "public": false
+}

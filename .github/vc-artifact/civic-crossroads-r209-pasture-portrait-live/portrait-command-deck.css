@@ -1,0 +1,18 @@
+/* Explicit private verified portraits only. Preserve actual button authority. */
+.vc-battle.vc-actual-portraits{--vc-actual-card-min:86px}
+.vc-actual-portraits .vc-cmds{grid-template-columns:repeat(var(--deck-cols,1),minmax(var(--vc-actual-card-min),1fr));grid-auto-rows:minmax(80px,auto);align-items:stretch}
+.vc-actual-portraits .vc-cmd{min-height:80px;padding:4px 3px;gap:2px;background:radial-gradient(ellipse at 50% 20%,#46554b,#26372e 58%,#15211d);border:1px solid #a78c54;box-shadow:inset 0 1px #f6dda42a,0 2px 3px #0008}
+.vc-actual-portraits .vc-real-command-portrait{display:block;width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 2px #0008);flex:none;pointer-events:none}
+.vc-actual-portraits .vc-cmd svg{height:31px;width:31px}
+.vc-actual-portraits .vc-label{font:600 11px/1.2 system-ui,-apple-system,sans-serif;color:#f5e8c8;display:block;white-space:pre-line;overflow-wrap:anywhere}
+.vc-actual-portraits .vc-with-pages .vc-pages button{min-width:44px;min-height:44px}
+@media(max-width:660px){.vc-battle.vc-actual-portraits{--vc-actual-card-min:76px}.vc-actual-portraits .vc-real-command-portrait{width:40px;height:40px}.vc-actual-portraits .vc-cmd{min-height:76px}}
+
+.vc-actual-portraits .vc-command-price{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;line-height:1;font-size:11px;color:#f2d8a3;white-space:nowrap}.vc-actual-portraits .vc-cost-chip{display:inline-flex;align-items:center;gap:1px}.vc-actual-portraits .vc-cost-chip svg{width:13px;height:13px;stroke:#dfc58d;filter:none}
+
+/* Standalone exact native presentation toggle; no giant single-card slab.
+   Adjacent real deck keeps its own safe space, no duplicate action. */
+.vc-native-deck-toggle{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom));z-index:5;box-sizing:border-box;width:56px;min-width:44px;height:44px;min-height:44px;padding:2px;pointer-events:auto;touch-action:manipulation;border:1px solid #b39b62;border-radius:5px;background:linear-gradient(160deg,#435349,#17251e);box-shadow:0 2px 5px #0009;color:#f4e6bc;font:700 12px/1.2 system-ui,-apple-system,sans-serif;white-space:normal}
+.vc-native-deck-toggle[hidden]{display:none!important}
+.vc-battle.vc-has-native-deck-toggle .vc-bottom{right:calc(max(8px,env(safe-area-inset-right)) + 62px)}
+.vc-battle.vc-no-commands .vc-bottom{right:max(8px,env(safe-area-inset-right))}
