@@ -1,0 +1,35 @@
+{
+  "schema": "vc-private-actual-v281-829-four-native-ridge-readiness-diagnostic-retry/1",
+  "checksum_manifest_sha256": "43f01716290ebfd2e053602a95ab564bfc92a14a9e71aa65e584b730eb090f83",
+  "actual_expected_829_manifest_sha256": "a732bde5ec3c565d38181db9acb3a5424ed57c15cc57f42f72b3b7687ea9672d",
+  "prior_helper_sha256": "7ab2dd90b4bf111019468f5a8b37ea29b3bef1e7c68ac8ea10395c2724c9962d",
+  "prior_marker_sha256": "60037b091c166ce2540e5d96df0cf2bbf882d7872cec8c347da983189923ed7e",
+  "actual_prior_hold": {
+    "run": 52010407587,
+    "job": 160811192318,
+    "artifact": 17937240171,
+    "outer_bytes": 901375,
+    "outer_sha256": "228b6683e02a5ad5cbcee94e63c7f736c3e71d19c54b1fd67a0ce7ebe5ca29f7",
+    "receipt_sha256": "aad6cbd2f9972f94a82e2aa4fe89d61fc7ed02ddf75c1c8eea109a3fb0baccc9",
+    "actual_native_scout_raw_selected": 8,
+    "actual_selected_request_id": 3,
+    "actual_selected_tick": 39,
+    "actual_selected_sequence": 591,
+    "actual_native_selection_accepted": true,
+    "actual_ready_timeout_before_minimap_physical_dispatch": true,
+    "actual_minimap_outcome_unqualified": true
+  },
+  "actual_separate_same_package_two_finger_proof": {
+    "run": 52013514034,
+    "job": 160821149630,
+    "artifact": 17936489984,
+    "outer_sha256": "0deed3abbc1ee14629a490f509405ef1d0c0400c9f59969adb14c96992b32014",
+    "receipt_sha256": "b9c20ed676e60e6d4b68faa09f6aebbf792c04d6f349779c4c7a0e3cf9e6cff6",
+    "actual_native_camera": true
+  },
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live_raw_pending": true,
+  "observer_only": true
+}
