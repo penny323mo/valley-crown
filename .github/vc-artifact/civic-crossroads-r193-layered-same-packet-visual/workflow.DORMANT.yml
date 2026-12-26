@@ -1,0 +1,60 @@
+name: R193 actual same archived native state layered Three WebGL2 visual (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r193-layered-same-packet-visual/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r193-same-packet-visual
+  cancel-in-progress: false
+jobs:
+  visual:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker and actual R191 archived packet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r193-layered-same-packet-visual/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r193-layered-same-packet-visual
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r193-actual-same-packet-visual-private-v1' and p['private'] and not p['public'] and not p['playable']
+          assert p['checksum_manifest_sha256']==h('SHA256SUMS') and p['actual_native_packet_sha256']=='ccbe67d7c8cd828f7e45f257f808f9c0f3a44a1764d0490147f6e12003ac5db9'
+          PY
+      - name: Actual same archived packet two independent real browser visual arms
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r193-layered-same-packet-visual/run-archived-same-packet.sh "$RUNNER_TEMP/r193-layered-same-packet"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r193-actual-layered-same-native-packet-private-not-playable
+          path: |
+            ${{ runner.temp }}/r193-layered-same-packet/baseline/receipt.json
+            ${{ runner.temp }}/r193-layered-same-packet/baseline/*.png
+            ${{ runner.temp }}/r193-layered-same-packet/baseline.log
+            ${{ runner.temp }}/r193-layered-same-packet/baseline.exit
+            ${{ runner.temp }}/r193-layered-same-packet/layered/receipt.json
+            ${{ runner.temp }}/r193-layered-same-packet/layered/*.png
+            ${{ runner.temp }}/r193-layered-same-packet/layered.log
+            ${{ runner.temp }}/r193-layered-same-packet/layered.exit
+            ${{ runner.temp }}/r193-layered-same-packet/actual-comparison.json
+            ${{ runner.temp }}/r193-layered-same-packet/archived/actual-source-packet-pins.json
+            ${{ runner.temp }}/r193-layered-same-packet/actual-assets/verified-assets.json
+          if-no-files-found: warn
+          retention-days: 14
