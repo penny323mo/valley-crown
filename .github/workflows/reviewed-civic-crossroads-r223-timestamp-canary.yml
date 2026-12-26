@@ -1,0 +1,47 @@
+name: R223 actual Chromium raw timestamp fail-closed canary private
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r223-timestamp-canary/approved.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-canary:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact private sole marker and source fingerprints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == .github/vc-artifact/civic-crossroads-r223-timestamp-canary/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r223-timestamp-canary
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes())
+          assert p['schema']=='vc-r223-private-timestamp-canary-v1' and p['private'] and not p['public'] and not p['gameplay']
+          assert p['checksum_manifest_sha256']==hashlib.sha256(Path('SHA256SUMS').read_bytes()).hexdigest()
+          PY
+      - name: Actual trusted CDP timestamp fresh and stale click canaries
+        run: bash .github/vc-artifact/civic-crossroads-r223-timestamp-canary/run-hosted.sh "$RUNNER_TEMP/r223-actual"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r223-actual-chromium-timestamp-canary-not-gameplay-private
+          path: |
+            ${{ runner.temp }}/r223-actual/actual.log
+            ${{ runner.temp }}/r223-actual/launch/*.txt
+            ${{ runner.temp }}/r223-actual/launch/*.json
+            ${{ runner.temp }}/r223-actual/launch/*.sha256
+            ${{ runner.temp }}/r223-actual/canary/receipt.json
+          if-no-files-found: warn
+          retention-days: 14
