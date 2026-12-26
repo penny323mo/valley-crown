@@ -1,0 +1,137 @@
+{
+  "actual_browser_live": false,
+  "actual_prior_discovery": [
+    {
+      "actual_independent_audit_sha256": "09b0337e9e3210faa362af082a3b9f45fb4c04491091ce3a3e77e19a38f22951",
+      "count": 2,
+      "crop_rects": [
+        [
+          235,
+          155,
+          335,
+          181
+        ],
+        [
+          156,
+          29,
+          413,
+          59
+        ],
+        [
+          204,
+          194,
+          363,
+          211
+        ],
+        [
+          133,
+          143,
+          163,
+          151
+        ],
+        [
+          408,
+          182,
+          435,
+          190
+        ],
+        [
+          198,
+          33,
+          218,
+          56
+        ]
+      ],
+      "point": [
+        284,
+        167
+      ],
+      "rect": [
+        133,
+        143,
+        435,
+        190
+      ],
+      "source_sha256": "536766faa68c2426ea1c16d5cea87a3f3614398c8ffcdd6e44bb6f7d4ef1b1c3"
+    },
+    {
+      "actual_independent_audit_sha256": "bd80bfafe84fa617a5046f512924b790ccd4337a9930c80034491f914e619d38",
+      "count": 6,
+      "crop_rects": [
+        [
+          235,
+          155,
+          335,
+          181
+        ],
+        [
+          156,
+          29,
+          413,
+          59
+        ],
+        [
+          204,
+          194,
+          363,
+          211
+        ],
+        [
+          133,
+          143,
+          163,
+          151
+        ],
+        [
+          408,
+          182,
+          435,
+          190
+        ],
+        [
+          198,
+          33,
+          218,
+          56
+        ]
+      ],
+      "point": [
+        284,
+        167
+      ],
+      "rect": [
+        133,
+        143,
+        435,
+        190
+      ],
+      "source_sha256": "13ccc32670fd423d32366d625aa7fecc78edc52e52aa79154e45fc62c6a495f0"
+    }
+  ],
+  "actual_prior_r202c_source_correction": {
+    "actual_568_count_live_runner_sha256": "51e3bb2953357df4ad54785fb6a2a9420031cb08e90e75f40efae0f88a0f15e9",
+    "actual_prior_corrected_runner_sha256": "d95fac080274566f2c3dfafd2091287097fab6bfcfcfd70340453db55d8b6f23",
+    "actual_prior_trace_sha256": "eca96f461e768b218d767deb16d79d6f2da697364291512070176255ff6f5b64",
+    "move": "same exact native accepted ordinary move, bounded180s and 75s/50ticks no progress, must reach physical destination and matching visible actor; 6P metric exact axial physical basis",
+    "selection": "same exact trusted pointerdown/up current actor, native accepted singleton, exact displayed; no uncertain retry",
+    "source_only": true
+  },
+  "actual_wrong_count_crop_rejection": {
+    "actual_pair_identity_rejected_both_directions": true,
+    "count_digit_rect": [
+      198,
+      33,
+      218,
+      56
+    ],
+    "threshold_fractionOver22": 0.08,
+    "threshold_meanAbs": 6,
+    "wrong_count_fractionOver22": 0.1782608695652174,
+    "wrong_count_meanAbs": 24.549275362318834
+  },
+  "catalog_sha256": "4c6dcaf1a65af7d820ae37c8c7ef3534c1674c7ea5697efff45dea63b1809b75",
+  "prior_844_unchanged": true,
+  "public": false,
+  "root_actual_visual_review": true,
+  "scope": "actual source anchors only, not raw variant selection nor live renderer yet"
+}
