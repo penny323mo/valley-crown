@@ -1,0 +1,48 @@
+{
+  "actual_R252_decoded_save_sha256": "a8237bbf4ab22828beee460e0198fbf4c30c4876a1144104c4b607115852ddf3",
+  "actual_R252_house_paid_fee": {
+    "actual_completed_tick": 139,
+    "bank_before": [
+      115,
+      110,
+      24
+    ],
+    "cell": [
+      66,
+      9
+    ],
+    "fee": [
+      0,
+      45,
+      0
+    ],
+    "site": 0,
+    "worker": 1
+  },
+  "actual_R252_native_audit_sha256": "d529de17e4d58113d282b5b827aeefe586999c7494ee11332ad84281787e2df4",
+  "actual_R252_raw_paid_house_slot_sha256": "5293bcf5e1f4181aaaae03e87cec50e4f115158ae72add06b23422cef572c867",
+  "actual_R252_save_tick": 139,
+  "actual_R252_warm_receipt_sha256": "0829bc4ea3bdcde21cf198c0438b22420ce7a618178564d8e1230cf724dd84db",
+  "actual_disposable_QA_slots_not_user_saves": true,
+  "new_test_width": 844,
+  "rows": {
+    "realm-session-civic-crossroads-product-v1-4.json": {
+      "bytes": 28375,
+      "sha256": "ac19cc11ae0b4df11076de2c96411dee85e477c4ee883b8d5bcf5b70522ac19f"
+    },
+    "realm-session-civic-crossroads-product-v2-4.json": {
+      "bytes": 29051,
+      "sha256": "990b32cbf1a62059e93a7c45e6ddcffb5f1ce638bf941901e709dee6c02b155d"
+    },
+    "realm-session-civic-crossroads-riverwood-v1-4.json": {
+      "bytes": 30800,
+      "sha256": "5293bcf5e1f4181aaaae03e87cec50e4f115158ae72add06b23422cef572c867"
+    },
+    "realm-session-civic-crossroads-timber-v1-4.json": {
+      "bytes": 29579,
+      "sha256": "f90e5b4fdb16f66aee21369082a8d7eb79b962c124c40529e08246929e1756eb"
+    }
+  },
+  "schema": "vc-r252b-actual-prior-R252-v4-paid-house-native-seed/1",
+  "source_prior_width": 568
+}

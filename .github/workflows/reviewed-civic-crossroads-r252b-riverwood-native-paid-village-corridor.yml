@@ -1,0 +1,57 @@
+name: R252b actual prior paid house v4 raw barracks and scout corridor
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r252b-riverwood-native-paid-village-corridor/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r252b-riverwood-native-paid-village-corridor
+  cancel-in-progress: false
+jobs:
+  actual-riverwood-native-product:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole approval marker and native source pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r252b-riverwood-native-paid-village-corridor/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r252b-riverwood-native-paid-village-corridor
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r252b-private-native-riverwood-paid-village-corridor-activation/1' and p['private'] and not p['public'] and not p['actual_candidate_gameplay']
+          assert p['sha256_manifest']==h('SHA256SUMS') and p['source_pins_sha256']==h('source-pins.json') and p['seed_proof_sha256']==h('seed-proof.json') and p['actual_official_pin_sha256']==h('actual-official-pin.json')
+          PY
+      - name: Native noargs raw menu paid housing and genuine cold distinct lineage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-r252b-riverwood-native-paid-village-corridor/run-hosted.sh "$RUNNER_TEMP/r252b-native-paid-corridor"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r252b-actual-native-riverwood-paid-village-corridor-private
+          path: |
+            ${{ runner.temp }}/r252b-native-paid-corridor/*-meta.json
+            ${{ runner.temp }}/r252b-native-paid-corridor/results/packer.log
+            ${{ runner.temp }}/r252b-native-paid-corridor/results/overlay.sha256
+            ${{ runner.temp }}/r252b-native-paid-corridor/results/actual-*/*/receipt.json
+            ${{ runner.temp }}/r252b-native-paid-corridor/results/actual-*/*/actual.log
+            ${{ runner.temp }}/r252b-native-paid-corridor/results/actual-*/*/actual.exit
+            ${{ runner.temp }}/r252b-native-paid-corridor/results/actual-*/*/*.png
+            ${{ runner.temp }}/r252b-native-paid-corridor/results/actual-*/*/*-packet.json
+            ${{ runner.temp }}/r252b-native-paid-corridor/results/actual-*/*/disposable-slots/*.json
+          if-no-files-found: warn
+          retention-days: 14
