@@ -1,0 +1,80 @@
+{
+  "actual_raw_browser_qualification": {
+    "actual_official_pin_sha256": "e7dfaa95a71dd106948c6fc79ee45c5dc5c0882203dd3146a0070ec61c1274d2",
+    "actual_private_stage_a_2_4_6_pass": true,
+    "actual_private_stage_b_same_v2_2p_pass": true,
+    "actual_stage_ab_sha256": "6c807eae504c2c34db0a12e59d1472373620f35fb195d83514586e33cb9d0477",
+    "artifact_id": 17873843198,
+    "full_natural_match_claim": false,
+    "official_actual_log_exit0_count": 254,
+    "ordinary_primary_user_args": [],
+    "paid_ui_claim": false,
+    "physical_iphone_claim": false,
+    "private_stage_a_counts": [
+      2,
+      4,
+      6
+    ],
+    "private_stage_b_same_v2_counts": [
+      2
+    ],
+    "public_claim": false,
+    "r139_strict_actual_artifact": 17881596492,
+    "r139_strict_actual_job": 160345328308,
+    "r139_strict_actual_run": 51864010319,
+    "r139_strict_independent_scope_sha256": "741abeb0bb6f62e168ea54d017bfdc0de6439e1d704b65ac34ad34eb5ff796d3",
+    "r139_strict_old_new_compatibility_actual_pass": true,
+    "r139_strict_root_gate_sha256": "c05517ef5cb1d7a22cc240e1a513de95459fb122cc35e910fd605a1cbb68ee23",
+    "r139_strict_root_visual_review_pass": true,
+    "r139_to_r141_actual_compatibility_chain_scope": "Actual R137\u2192R139 strict old V1/new V2 picker 2P; separate exact R139\u2192R141 same V2 2P acceptance. No direct R137 V1\u2192R141 picker claim.",
+    "raw_pck_sha256": "1ea09ecef0fbd397298a4b0e0ed08d7b6d86567c0bf24cb64d576555014377af",
+    "root_actual_visual_all_pass": true,
+    "schema": "vc-r141-reviewed-direct-release-proof-v1",
+    "source_commit": "0726033238ef70154e9f68d140899e781f719eba",
+    "source_tree": "409f8101a595249993c86535ecbb126102bfd9f5"
+  },
+  "archive": {
+    "bytes": 66511849,
+    "sha256": "4af53c1a4f0dd39d53991116b80c9bf08b3a9ec331e0779740920f9105d8209f"
+  },
+  "artifact": {
+    "activation_commit": "bbe3242b1fb9d6956e7a35f4f1b06416642b0e69",
+    "artifact_id": 17873843198,
+    "cache_application": {
+      "bytes": 10291,
+      "sha256": "1bdbb25539b9f14a3529272fb25aed835109be266ce0b7fb67e68f15a2bf9ab8"
+    },
+    "candidate_audit": {
+      "bytes": 344814,
+      "sha256": "a4ca488cf6ed2b0827b88758744ee159450042f11b730d61032b07a12b0b1594"
+    },
+    "job_id": 160301651281,
+    "outer": {
+      "bytes": 67196085,
+      "sha256": "68060d00ca04d40a4706858ca62d67fdb474bf7ee607f86d134d43a554168669"
+    },
+    "pack_audit": {
+      "bytes": 328561,
+      "sha256": "a0262fccfc352bc18ed824685664e9c25a1710d54047b503dbdf0e7a26cec628"
+    },
+    "run_id": 51850409169
+  },
+  "artifact_only": true,
+  "base_commit": "50ac3de6cc1485c355633e787e4d1943082251fa",
+  "base_tree": "090764ff6eaf672d1fe42145887e2b05776671cc",
+  "install_tree": "f5e1aa79e54c7cf509f586a949f5766a8897592d",
+  "orphan": {
+    "commit": "a7b36f36d8c0fa209f3bbb24c16011071bbdcfcc",
+    "entries": 40,
+    "tree": "e220e0e8acd5a4916e4cfc6e0872bc50a1623688"
+  },
+  "pack": {
+    "bytes": 57690008,
+    "sha256": "1ea09ecef0fbd397298a4b0e0ed08d7b6d86567c0bf24cb64d576555014377af"
+  },
+  "publish_pages": false,
+  "schema": "vc-r141-warden-1ea09ece-public-raw-asset-approval-v1",
+  "source_commit": "0726033238ef70154e9f68d140899e781f719eba",
+  "source_tree": "409f8101a595249993c86535ecbb126102bfd9f5",
+  "tag": "vc-web-1ea09ecef0fbd397"
+}
