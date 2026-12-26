@@ -1,0 +1,41 @@
+{
+  "actual_explicit_preview_current_positive_road_negative_hidden_denied": true,
+  "actual_native_70W_exact": true,
+  "actual_native_checks": 99,
+  "actual_native_default_optout_exact_current_wire_except_original_local_phase_opaque_tokens_sequence": true,
+  "actual_native_original_three_arm_receipt_sha256": "4c8f6b3e6651ab06933e9d12bbaee4cb4c8a9b17608596bc998f359cd7f359d5",
+  "actual_native_packed_nine_path_input_sha256": "ac30e30320dc28a2fe819fbb500e12de8dad4d962fad12bd55e695ed43f2ecb1",
+  "actual_native_three_arms": true,
+  "actual_web_early_mask": false,
+  "actual_web_paid": false,
+  "artifact_id": 17907310165,
+  "artifact_sha256": "6920b0a9f85974c735219aa28999fd70806dab6ee32c378d916184bf34531df7",
+  "job_id": 160571086824,
+  "native_original_camera_mask": 1048575,
+  "public": false,
+  "rows": {
+    "new": {
+      "actual-armed.json": "0a62fb856f964b493e1d9bcf2ad8daa06d432657b6699210e362de82a7fe6beb",
+      "actual-paid.json": "a0d81ba39fd244a2ff292fcd033e6fe1ab6308ca739d09696ebd55555a0f1259",
+      "actual.log": "14c7b1368b59ea265f2debe18f88df3ef6964f953f6fab126002310a57ef7a5f",
+      "checks": 37,
+      "receipt.json": "7b82f882fca4bf5c250c365891edc3fd3947f0ae32cb3bcb4f0e44dc8d82a758"
+    },
+    "new-optout": {
+      "actual-armed.json": "fa067a87fe577cf1c65aea2bb64680533f579dfdc2a83d9f5efc51de90f5ab87",
+      "actual-paid.json": "9301bb19941bc2a560c3a59c3aeab2ad501db406ebfc7c47e31c2b07d327aa7d",
+      "actual.log": "46d66575a3a29b929edf35ec2e65b43018108c2db69458f3e7dcc95d0938dafb",
+      "checks": 31,
+      "receipt.json": "7965159e3dc0058d7ad01b0163c4b1ef6d0ba2681ebdd3e0e017272cd545789f"
+    },
+    "old": {
+      "actual-armed.json": "54bafcbb4f44d8758265758fc92c30df6e2c5db18f76465b00cd149982c08979",
+      "actual-paid.json": "e2b127a557761d22e68b1a4f529920aea5dc3b2bcaa314d5113cdbb9b2ca96e2",
+      "actual.log": "8e5d7eb606e24dd071df4ec074dcdaadad683d7f9ad9ebe7592b841dea034ced",
+      "checks": 31,
+      "receipt.json": "6e3a4fc214509fedc77d4ea5d95b4aad2e4052719f9974d3b348c9a3c836a2db"
+    }
+  },
+  "run_id": 51934571151,
+  "schema": "vc-r265-independent-actual-native-optout-readonly-preview-scope-v1"
+}

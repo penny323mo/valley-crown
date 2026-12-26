@@ -1,0 +1,97 @@
+{
+  "actual_exit_breakdown": {
+    "0": 281
+  },
+  "actual_exit_count": 281,
+  "actual_native_camera_unit": {
+    "actual_native_camera": true,
+    "actual_signed_model_a": "-9223372004944509510",
+    "actual_signed_model_b": "-9223372004910955069",
+    "actual_web": false,
+    "actual_zero_sentinel_rejected": true,
+    "checks": 27,
+    "failed": false,
+    "public": false
+  },
+  "actual_native_camera_unit_log_sha256": "f7673156809e85212ca166cf4fd162549747df8bea5ca17cf94ab14404082b4f",
+  "actual_safe_native_held": {
+    "actual_hold_tick": 1,
+    "actual_model_identity": "-9223371752816507178",
+    "actual_native_battle_attached": true,
+    "actual_old_battle_fallback_forbidden": true,
+    "actual_paused": true,
+    "actual_tick": 1,
+    "actual_viewport_disable_3d": true,
+    "automatic_return": false,
+    "automatic_save": false,
+    "hold": true,
+    "profile": "r268-viewport-safe-title-recovery-v1",
+    "reason": "actual_native_qa_controlled_lease_failure",
+    "saved_viewport_disable_3d": false
+  },
+  "actual_safe_native_log_sha256": "eedaa5211498bd231a06bb8da0dd1d84b3687bcfb71c21cc2a260ebff8fc168e",
+  "actual_safe_native_title_detached": {
+    "actual_model_identity": "-9223371752816507178",
+    "actual_ms": 33137,
+    "actual_old_battle_attached": false,
+    "actual_title_active": true,
+    "reason": "return_title",
+    "saved_disable_3d": false,
+    "stage": "restore_after_battle_detached"
+  },
+  "actual_safe_native_viewport_restore": {
+    "actual_disable_3d": false,
+    "actual_ms": 33137,
+    "model_id": -9223371752816507178,
+    "reason": "return_title",
+    "saved_disable_3d": false,
+    "stage": "restore"
+  },
+  "actual_safe_title_native": {
+    "actual_paid": false,
+    "actual_readonly_preview": false,
+    "arm": "new",
+    "checks": 45,
+    "failures": [],
+    "lineage": 3,
+    "native_only": true,
+    "public": false,
+    "result": {
+      "actual_native_model_frozen_tick": 1,
+      "actual_native_qa_internal_failure_only": true,
+      "actual_native_save_only": true,
+      "actual_saved_tick": 1,
+      "actual_title_world_detached": true,
+      "actual_viewport_restore_title": true,
+      "physical_saved_sha256": "cebaf90915601a8408da54b461c1a07df50644ffdbb99d3984edfa0856d6cf4e"
+    },
+    "schema": "vc-r268-actual-native-safe-title-recovery-v1",
+    "trace": [],
+    "webgpu_rendered": false
+  },
+  "actual_safe_title_native_receipt_sha256": "f0e6f9d285d92b1ccc82c0cce9d059de8c16d8fc32dee574ee7b21d2e6a69410",
+  "actual_uid_roundtrip_exact_count": 847,
+  "artifact_id": 17908237585,
+  "errors": {},
+  "independent_pack_proof_sha256": "b183a5a45be4113aede72aa2f6516090d38a527453c0c7304c53d3df83021fdb",
+  "new_uid_roundtrip_exact_count": 0,
+  "outer_bytes": 866938,
+  "outer_sha256": "f55303035b5a0fdc12ddf81637406934149abdd1c5ecdf05b4ed014b06cfc2e5",
+  "publish": false,
+  "schema": "vc-r268b-r265-safe-title-current-logs-v1",
+  "uid_count": 847,
+  "uid_roundtrip_sha256": "ff26b98d46b8685499787cea33e595b08d36ee49d6785583b165f0e179ce4404",
+  "uid_rows_match_exact_contract": true,
+  "warnings": {
+    "import.log": [
+      "WARNING: The load-time scene is not defined in the glTF2 file. Picking the first scene.",
+      "WARNING: The load-time scene is not defined in the glTF2 file. Picking the first scene.",
+      "WARNING: The load-time scene is not defined in the glTF2 file. Picking the first scene.",
+      "WARNING: The load-time scene is not defined in the glTF2 file. Picking the first scene.",
+      "WARNING: The load-time scene is not defined in the glTF2 file. Picking the first scene.",
+      "WARNING: The load-time scene is not defined in the glTF2 file. Picking the first scene.",
+      "WARNING: The load-time scene is not defined in the glTF2 file. Picking the first scene."
+    ]
+  },
+  "zip_members": 568
+}
