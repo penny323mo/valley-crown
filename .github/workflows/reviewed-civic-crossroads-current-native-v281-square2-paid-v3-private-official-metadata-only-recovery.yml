@@ -1,0 +1,97 @@
+name: Recover exact square2 paid V3 official reference metadata only
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-current-native-v281-square2-paid-v3-private-official-metadata-only-recovery/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-square2-official-reference-metadata-only
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact prior source closures and one approved metadata-only marker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-current-native-v281-square2-paid-v3-private-official-metadata-only-recovery/approved.json ]]
+          cd .github/vc-artifact
+          python3 - <<'PY_COPY'
+          from pathlib import Path
+          import hashlib,json
+          h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          d=Path('civic-crossroads-current-native-v281-square2-paid-v3-private-official-metadata-only-recovery');orig=Path('civic-crossroads-current-native-v281-square2-paid-v3-private-official');r3=Path('civic-crossroads-current-native-v281-square2-paid-v3-private-official-notice-order-audit')
+          assert h(d/'approved.json')=='8dda38454bf7bf3d2eab10afc9088d08b837b160f8626f0c38c7bc1a39b56f43'
+          q=json.loads((d/'approved.json').read_text());assert q['private'] and not q['public'] and not q['publish']
+          assert h(d/'recover.py')==q['recovery_source_sha256']=='f92f2d335b4941a6e7b4b411d27a11cbcc8c28fc80195558e64f5f52a0712c1f'
+          files={'strict_crossroads_pack.py': 'ba45ffa08f04caa60b09bbaa2f060b5528cdce3e696d99487b629e4c99d7f634', 'source.part-00': 'a032887f2c2060f3f1f1febae78523c98d2e0c701cb43a686b6f60c43c53361a', 'source.part-01': '7dc31f9b11ca930d575f5a27db4dce03837d9677ab4372ead4344d543e856726', 'source.part-02': '0579b3e84ef0f94e32746de7d8f9f282a3f592098db3b3a37d2762f7b3d5987d', 'prior-current-source.part-00': 'aa930ab34c9cd57b8609699386b9fc03320280810f9738bd4c36dc3d5aa60293', 'prior-current-source.part-01': '4a3613229052c34133e7448b70e5d869f5ff2adb0a8565f4bac0a7df613f3be1', 'prior-current-source.part-02': '6f736a2f32729437c3f106e8477552169af99e148efe324ca5daa7889d649f86', 'source-plan.json': '520215b45ec09934aa0af8ed6e843a24b4a7280d141be1179a55877fddc0f690', 'overlay-binding.json': '428d61111110baa93c6f3b0cb5cf897b3b831b4030c0d1483b8f34579f3c326d', 'pins.json': '85f6e96a665e2a9f92d0b4c69bef8ba54fad3233e29b6848dfda02a8b13095b6', 'pack-contract.json': '554426bf0871c334ba592298b575637ef71406352d1a19895522a68ad8171b17'}
+          for n,sha in files.items():
+           f=(r3 if n in ('pins.json','pack-contract.json') else orig)/n
+           assert h(f)==sha,n
+           p=d/n;assert not p.exists();p.write_bytes(f.read_bytes())
+          assert h(Path('r025-guarded/scene_fields.py'))=='52e91c24e023505d8951d4e513706283029edd76e394f35a048aab1df63b75ab'
+          assert h(Path('r025-guarded/notice_container.py'))=='bedd06d0a9b6c35c4098770138e5a9a8780c3d4df417432664a9ef075de13c2d'
+          PY_COPY
+      - name: Download and verify exact actual failed source artifacts, immutable successful donor, and run provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          R="$RUNNER_TEMP/square2-metadata-only";mkdir "$R"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52014001025" >"$R/source-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/160822695848" >"$R/source-job.json"
+          for id in 17938380935 17937888741 17931118182;do gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" >"$R/$id.json";done
+          python3 - "$R" <<'PY_META'
+          import sys,json
+          from pathlib import Path
+          r=Path(sys.argv[1]);read=lambda n:json.loads((r/n).read_text())
+          a=read('source-run.json');j=read('source-job.json');assert a['id']==52014001025 and j['id']==160822695848 and a['status']==j['status']=='completed' and a['conclusion']==j['conclusion']=='failure' and a['head_sha']=='25191c5f8cddea9701c0c0c34d02a4d7c5cf4f25'
+          for id,sha,run,size in [(17938380935,'2ec9f0fb55ce4d3dbd138236cb5346a5169503ce69c5c0bc0afa91b9e9d2535d',52014001025,115920202),(17937888741,'6a27107d991ed3007128b3d67e79e97e7d6947a4d8584715bca14af5cc47e77b',52014001025,1505650),(17931118182,'87721e6121aa94b89f1a0e3ec5dcbde73dc6831312cd5be54af3c9cc859b8bf5',51997030133,67476712)]:
+           q=read(str(id)+'.json');assert q['id']==id and q['digest']=='sha256:'+sha and q['workflow_run']['id']==run and q['size_in_bytes']==size and not q['expired']
+          PY_META
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 180 --max-filesize 116000000 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17938380935/zip" -o "$R/failed-packs.zip"
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 180 --max-filesize 1600000 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17937888741/zip" -o "$R/logs.zip"
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 180 --max-filesize 68000000 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17931118182/zip" -o "$R/actual-current-v281-donor.zip"
+          echo "2ec9f0fb55ce4d3dbd138236cb5346a5169503ce69c5c0bc0afa91b9e9d2535d  $R/failed-packs.zip"|sha256sum -c
+          echo "6a27107d991ed3007128b3d67e79e97e7d6947a4d8584715bca14af5cc47e77b  $R/logs.zip"|sha256sum -c
+          echo "87721e6121aa94b89f1a0e3ec5dcbde73dc6831312cd5be54af3c9cc859b8bf5  $R/actual-current-v281-donor.zip"|sha256sum -c
+          python3 - "$R" <<'PY_ZIP'
+          from pathlib import Path
+          import zipfile,sys
+          r=Path(sys.argv[1])
+          for name in ['failed-packs.zip','logs.zip']:
+           with zipfile.ZipFile(r/name) as z:
+            assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+            for k in z.namelist():
+             assert not Path(k).is_absolute() and '..' not in Path(k).parts and not (r/k).exists()
+            z.extractall(r)
+          PY_ZIP
+      - name: Independently verify exact final exported PCK and reconstruct reference archive metadata only
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/square2-rescue-venv"
+          "$RUNNER_TEMP/square2-rescue-venv/bin/pip" install zstandard==0.25.0
+          D=".github/vc-artifact/civic-crossroads-current-native-v281-square2-paid-v3-private-official-metadata-only-recovery";R="$RUNNER_TEMP/square2-metadata-only"
+          "$RUNNER_TEMP/square2-rescue-venv/bin/python" "$D/recover.py" "$D" "$R" "$R/reference"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: square2-paid-v3-exact-actual-pck-metadata-recovered-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/square2-metadata-only/reference/reference.zip
+            ${{ runner.temp }}/square2-metadata-only/reference/reference-audit.json
+            ${{ runner.temp }}/square2-metadata-only/paid-native-replay/actual-compiled-audit.json
+            ${{ runner.temp }}/square2-metadata-only/paid-native-replay/actual-source-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
