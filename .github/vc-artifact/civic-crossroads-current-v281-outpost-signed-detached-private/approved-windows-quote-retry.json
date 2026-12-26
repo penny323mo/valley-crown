@@ -1,0 +1,19 @@
+{
+  "schema": "vc-r281-signed-detached-windows-quote-retry/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live": false,
+  "actual_prior_windows_transport_pass": true,
+  "actual_prior_parser_hold": {
+    "run": 51999340538,
+    "job": 160775623013,
+    "artifact": 17932425565,
+    "bytes": 19678,
+    "sha256": "9baeda415bf2241248b421c7f8b71fdea90f9b0743945cc61043c1ed0878e88b",
+    "actual_browser_attempted": false,
+    "cause": "one missing closing single quote in PowerShell source path"
+  },
+  "prior_windows_transfer_marker_sha256": "77684344f41be89e8894908a6683957f3f65c7b63f7c25051b5dc2704e244013",
+  "actual_native_compiled_packet_archive_sha256": "59276a89ff8bd0859df330047495df2e6171ae83c4350679cc15b493760421f0"
+}
