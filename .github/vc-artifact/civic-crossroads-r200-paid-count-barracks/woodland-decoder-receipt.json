@@ -1,0 +1,37 @@
+{
+  "scope": "exact pinned npm Three r188 package tar SHA512 SRI stream verified; extracted only runtime meshopt/KTX2 decoder and MIT license",
+  "package": {
+    "version": "0.188.0",
+    "resolved": "https://registry.npmjs.org/three/-/three-0.188.0.tgz",
+    "integrity": "sha512-GaivmqgAanchd5Jcw3qV2BY6HwWjkJsYDIuG7MHFNAiVFqrJJjgUtZR+wfCNNIfoWb7pFGcI5nywzfeyvCamYg==",
+    "license": "MIT"
+  },
+  "actual_tar_bytes": 4490394,
+  "actual_tar_integrity": "sha512-GaivmqgAanchd5Jcw3qV2BY6HwWjkJsYDIuG7MHFNAiVFqrJJjgUtZR+wfCNNIfoWb7pFGcI5nywzfeyvCamYg==",
+  "rows": [
+    {
+      "source_package_path": "package/LICENSE",
+      "file": "LICENSE",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "source_package_path": "package/examples/jsm/libs/basis/basis_transcoder.js",
+      "file": "basis_transcoder.js",
+      "bytes": 57529,
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+    },
+    {
+      "source_package_path": "package/examples/jsm/libs/meshopt_decoder.module.js",
+      "file": "meshopt_decoder.module.js",
+      "bytes": 28989,
+      "sha256": "09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47"
+    },
+    {
+      "source_package_path": "package/examples/jsm/libs/basis/basis_transcoder.wasm",
+      "file": "basis_transcoder.wasm",
+      "bytes": 527333,
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+    }
+  ]
+}

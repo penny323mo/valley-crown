@@ -1,0 +1,65 @@
+name: R200 actual paid completed barracks on 2P and 6P same-state Three WebGL2 diagnostic (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r200-paid-count-barracks/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r200-paid-count-barracks
+  cancel-in-progress: false
+jobs:
+  visual:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact sole private marker and exact archived native packets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r200-paid-count-barracks/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r200-paid-count-barracks
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r200-paid-count-barracks-private-v1' and p['private'] and not p['public'] and not p['playable'] and not p['live_gameplay']
+          assert p['checksum_manifest_sha256']==h('SHA256SUMS') and p['packet_manifest_sha256']==h('actual-native-packet-pins.json') and p['actual_archive_sha256']=='5e9dfc30244e88a8aa4009ac280d609647a00e092560b6a72d19689b81b9a1e2'
+          assert p['original_r199_independent_audit_sha256']==h('prior-r199-independent-actual-audit.json') and p['original_archive_sha256']=='41acdf1fe27a77bdc803d70e5244e7a3c093ea73538736cce24c37db57a20270'
+          PY
+      - name: Actual R199 paid same packet baseline and R200 two isolated count-aware Three browser after contexts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r200-paid-count-barracks/run-frozen-count-visual.sh "$RUNNER_TEMP/r200-paid-count-barracks"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r200-actual-matched-paid-count-barracks-webgl2-private-not-playable
+          path: |
+            ${{ runner.temp }}/r200-paid-count-barracks/*p-tick-*/receipt.json
+            ${{ runner.temp }}/r200-paid-count-barracks/*p-tick-*/*.png
+            ${{ runner.temp }}/r200-paid-count-barracks/*p-tick-*.log
+            ${{ runner.temp }}/r200-paid-count-barracks/*p-tick-*.exit
+            ${{ runner.temp }}/r200-paid-count-barracks/archived/manifest.json
+            ${{ runner.temp }}/r200-paid-count-barracks/actual-assets/verified-assets.json
+            ${{ runner.temp }}/r200-paid-count-barracks/r190-*.json
+            ${{ runner.temp }}/r200-paid-count-barracks/local-import-closure.json
+            ${{ runner.temp }}/r200-paid-count-barracks/before/*/receipt.json
+            ${{ runner.temp }}/r200-paid-count-barracks/before/*/*.png
+            ${{ runner.temp }}/r200-paid-count-barracks/before/exact-original-audit.json
+            ${{ runner.temp }}/r200-paid-count-barracks/actual-matched-count-comparison.json
+            ${{ runner.temp }}/r200-paid-count-barracks/r199-*.json
+            ${{ runner.temp }}/r200-paid-count-barracks/barracks-*.json
+            ${{ runner.temp }}/r200-paid-count-barracks/barracks-source/audit-recheck.json
+          if-no-files-found: warn
+          retention-days: 14

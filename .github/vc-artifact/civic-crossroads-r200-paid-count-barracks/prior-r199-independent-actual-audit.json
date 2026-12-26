@@ -1,0 +1,231 @@
+{
+  "actual_archive_sha256": "41acdf1fe27a77bdc803d70e5244e7a3c093ea73538736cce24c37db57a20270",
+  "actual_artifact": 17894240877,
+  "actual_four_contexts_rendered": true,
+  "actual_four_matched": true,
+  "actual_native_archive_sha256": "5e9dfc30244e88a8aa4009ac280d609647a00e092560b6a72d19689b81b9a1e2",
+  "arms": [
+    {
+      "actual_keeps": [
+        "keep:0"
+      ],
+      "actual_missing": [],
+      "actual_native_packet_sha256": "2241fa44e583b9b6897991a34a85a915ad2098fc09d1ee4d30820948b3a6aa91",
+      "actual_woods": [
+        {
+          "id": "stock:1",
+          "trees": 3
+        },
+        {
+          "id": "stock:4",
+          "trees": 3
+        },
+        {
+          "id": "stock:6",
+          "trees": 3
+        },
+        {
+          "id": "stock:7",
+          "trees": 3
+        },
+        {
+          "id": "stock:8",
+          "trees": 3
+        },
+        {
+          "id": "stock:9",
+          "trees": 3
+        }
+      ],
+      "art_status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+      "changed_pixels": 318405,
+      "count": 2,
+      "diagnostic_rendered": true,
+      "exit": 0,
+      "full_art_admission": true,
+      "log_sha256": "57d9462134c41b440348e7130fc7e72ac34ba21aab91e04b9368347cdf0326bf",
+      "mean_rgb_absolute_delta": 18.61600234941467,
+      "original_receipt_sha256": "7003764163ea19c73474eb4ce519af487e791541f76170e2f51f1f3dab308b0f",
+      "original_screenshot_sha256": "7b572fa99b0cdbc8812bdae524fd959e5cf96ad3338ff3d88d2ae00761144291",
+      "receipt_sha256": "1a4e60aed978d9dcc2b519249267b6853f3b1b541974df45537e7fb462c87d03",
+      "same_actual_packet_matched": true,
+      "screenshot": {
+        "actual_pixels_nonblank": true,
+        "bins": 170,
+        "file": "2p-tick-1/actual-three-frozen-native-count.png",
+        "sha256": "0aad582bfcfdd6e084c97cf13fbed05326b3b60df933357f4b424ca0ff464231"
+      },
+      "tick": 1
+    },
+    {
+      "actual_keeps": [
+        "keep:0"
+      ],
+      "actual_missing": [
+        {
+          "id": "site:1",
+          "kind": "site:barracks:0:complete"
+        }
+      ],
+      "actual_native_packet_sha256": "2a26c76b6ae03aa9d84d54ac0b0d0f98e2f529feb1ee643d7c27aa41894e6212",
+      "actual_woods": [
+        {
+          "id": "stock:1",
+          "trees": 3
+        },
+        {
+          "id": "stock:4",
+          "trees": 3
+        },
+        {
+          "id": "stock:7",
+          "trees": 3
+        },
+        {
+          "id": "stock:8",
+          "trees": 3
+        },
+        {
+          "id": "stock:9",
+          "trees": 3
+        }
+      ],
+      "art_status": "HOLD_UNSUPPORTED_VISIBLE_ASSETS",
+      "changed_pixels": 316995,
+      "count": 2,
+      "diagnostic_rendered": true,
+      "exit": 0,
+      "full_art_admission": false,
+      "log_sha256": "f1917f27d0f0804a13893a5e0ad2834dd1a20787aeaa78ccc208ed95d9738d6c",
+      "mean_rgb_absolute_delta": 16.756952039534976,
+      "original_receipt_sha256": "fbd3feea315bb59cd27a5141cfb05f2cb9124e62d3f6fea82a765097d8f96153",
+      "original_screenshot_sha256": "6c70828447b3aad4568eadfb9946924ca89764d5c88716974643cc6933304bbb",
+      "receipt_sha256": "21cfa1bfe849695cfc3877ff4c361d78c12657531e1147493e0ec02d9ca171de",
+      "same_actual_packet_matched": true,
+      "screenshot": {
+        "actual_pixels_nonblank": true,
+        "bins": 180,
+        "file": "2p-tick-601/actual-three-frozen-native-count.png",
+        "sha256": "724c2f21253d03399ea15da51abc840c8db00010b01b8a74e0bbcad953d6b275"
+      },
+      "tick": 601
+    },
+    {
+      "actual_keeps": [
+        "keep:0",
+        "keep:1",
+        "keep:2"
+      ],
+      "actual_missing": [],
+      "actual_native_packet_sha256": "3de48f6dd9427c66db10900221c2a7b54fb0a7a22c64e80cc0b17fed7d77d3ff",
+      "actual_woods": [
+        {
+          "id": "stock:1",
+          "trees": 2
+        },
+        {
+          "id": "stock:4",
+          "trees": 2
+        },
+        {
+          "id": "stock:6",
+          "trees": 2
+        },
+        {
+          "id": "stock:7",
+          "trees": 2
+        },
+        {
+          "id": "stock:8",
+          "trees": 2
+        },
+        {
+          "id": "stock:9",
+          "trees": 2
+        }
+      ],
+      "art_status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+      "changed_pixels": 323914,
+      "count": 6,
+      "diagnostic_rendered": true,
+      "exit": 0,
+      "full_art_admission": true,
+      "log_sha256": "343b91a973b80c92b30a6399363a381caa9f6cbf01959ebdc05dffabdf405ddc",
+      "mean_rgb_absolute_delta": 24.326115971969053,
+      "original_receipt_sha256": "e8ba6c16cb75950a8cb46acd58bc7cfdf9f48777b25697d73784805cf4c594c6",
+      "original_screenshot_sha256": "28213c71abcfdd1704a40ec985b0599270d8b665eb4726aff29ca0f6f60d90f9",
+      "receipt_sha256": "8210b7a4e7aa545836c8ce0b3dce6a50ee8bc3158cada1a8205bdb3bf462a88a",
+      "same_actual_packet_matched": true,
+      "screenshot": {
+        "actual_pixels_nonblank": true,
+        "bins": 144,
+        "file": "6p-tick-1/actual-three-frozen-native-count.png",
+        "sha256": "4be833533077841942fb5c5289417d35cb2f0c04f16bc101e2077c6a572ad063"
+      },
+      "tick": 1
+    },
+    {
+      "actual_keeps": [
+        "keep:0",
+        "keep:1",
+        "keep:2"
+      ],
+      "actual_missing": [
+        {
+          "id": "site:5",
+          "kind": "site:barracks:0:complete"
+        }
+      ],
+      "actual_native_packet_sha256": "88c01b3cd05bd2853c75f0486399baf11afbf19fbe0afb4fffd7d0b8032b7ac5",
+      "actual_woods": [
+        {
+          "id": "stock:1",
+          "trees": 2
+        },
+        {
+          "id": "stock:4",
+          "trees": 2
+        },
+        {
+          "id": "stock:6",
+          "trees": 2
+        },
+        {
+          "id": "stock:7",
+          "trees": 2
+        },
+        {
+          "id": "stock:8",
+          "trees": 2
+        },
+        {
+          "id": "stock:9",
+          "trees": 2
+        }
+      ],
+      "art_status": "HOLD_UNSUPPORTED_VISIBLE_ASSETS",
+      "changed_pixels": 322722,
+      "count": 6,
+      "diagnostic_rendered": true,
+      "exit": 0,
+      "full_art_admission": false,
+      "log_sha256": "f2c737c8414a6a4a41f79669b23775c391c00419372a4d631d75e22d29422452",
+      "mean_rgb_absolute_delta": 21.808921699679992,
+      "original_receipt_sha256": "496ca6d0805e55c575f236d4451be81f388b6a6ab19b656dccf24d32652141fa",
+      "original_screenshot_sha256": "056b27113068e0a2bfb1ddc087d9c408991fba129be9829d7555cfe8af280f04",
+      "receipt_sha256": "3f65a5eeaaa8b9ebd3ac26c3681cbd9e7eeb2cca9ee8fb4fea22d77d05e4d755",
+      "same_actual_packet_matched": true,
+      "screenshot": {
+        "actual_pixels_nonblank": true,
+        "bins": 151,
+        "file": "6p-tick-601/actual-three-frozen-native-count.png",
+        "sha256": "c34d3d23a13627c559ccf276be238a2d484b4bc95b7caaff291531ed374a8493"
+      },
+      "tick": 601
+    }
+  ],
+  "full_art_admission_matrix": false,
+  "live_gameplay": false,
+  "public": false,
+  "schema": "vc-r199-actual-matched-frozen-landscape-independent-audit-v1"
+}

@@ -1,0 +1,451 @@
+{
+  "schema": "vc-r200-actual-complete-barracks-count-physical-source-fit-v1",
+  "source_manifest_sha256": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+  "source_geometry_sha256": "3f56d3aa5e81fdde86adeafff91af036bcefecd9c4f4d61db175970000a1f424",
+  "original_4p_source_artifact": 17893696698,
+  "actual_source_triangles": 4856,
+  "actual_browser_rendered": false,
+  "public": false,
+  "rows": [
+    {
+      "count": 2,
+      "actual_native_packet_sha256": "2a26c76b6ae03aa9d84d54ac0b0d0f98e2f529feb1ee643d7c27aa41894e6212",
+      "actual_site_id": 1,
+      "actual_site_cell": [
+        55,
+        -8
+      ],
+      "actual_world_pose": {
+        "world": [
+          46.75,
+          0,
+          -6.80000019073486
+        ],
+        "yaw": -1.57079637050629
+      },
+      "actual_occupied_cells": [
+        [
+          54,
+          -10
+        ],
+        [
+          55,
+          -10
+        ],
+        [
+          56,
+          -10
+        ],
+        [
+          53,
+          -9
+        ],
+        [
+          54,
+          -9
+        ],
+        [
+          55,
+          -9
+        ],
+        [
+          56,
+          -9
+        ],
+        [
+          57,
+          -9
+        ],
+        [
+          53,
+          -8
+        ],
+        [
+          54,
+          -8
+        ],
+        [
+          55,
+          -8
+        ],
+        [
+          56,
+          -8
+        ],
+        [
+          57,
+          -8
+        ],
+        [
+          53,
+          -7
+        ],
+        [
+          54,
+          -7
+        ],
+        [
+          55,
+          -7
+        ],
+        [
+          56,
+          -7
+        ],
+        [
+          57,
+          -7
+        ],
+        [
+          54,
+          -6
+        ],
+        [
+          55,
+          -6
+        ],
+        [
+          56,
+          -6
+        ]
+      ],
+      "physical_triangles": 4856,
+      "physical_pass": 4856,
+      "physical_fail": 0,
+      "actual_source_fit": true,
+      "max_local_ground_extent": [
+        -1.239999186417755,
+        1.0750007661900796,
+        -1.5199999227139083,
+        1.4399988425774017
+      ],
+      "bySurface": [
+        {
+          "node_path": "AuthenticStoneDrillHall",
+          "surface": 0,
+          "triangles": 592,
+          "physical_pass": 592
+        },
+        {
+          "node_path": "AuthenticStoneDrillHall",
+          "surface": 1,
+          "triangles": 408,
+          "physical_pass": 408
+        },
+        {
+          "node_path": "AuthenticStoneDrillHall",
+          "surface": 2,
+          "triangles": 202,
+          "physical_pass": 202
+        },
+        {
+          "node_path": "AuthenticStoneDrillHall",
+          "surface": 3,
+          "triangles": 62,
+          "physical_pass": 62
+        },
+        {
+          "node_path": "AuthenticStoneDrillHall",
+          "surface": 4,
+          "triangles": 560,
+          "physical_pass": 560
+        },
+        {
+          "node_path": "AuthenticStoneDrillHall",
+          "surface": 5,
+          "triangles": 352,
+          "physical_pass": 352
+        },
+        {
+          "node_path": "AuthenticStoneGuardPortal",
+          "surface": 0,
+          "triangles": 384,
+          "physical_pass": 384
+        },
+        {
+          "node_path": "AuthenticStoneGuardPortal",
+          "surface": 1,
+          "triangles": 984,
+          "physical_pass": 984
+        },
+        {
+          "node_path": "AuthenticGuardPortalPierLeft",
+          "surface": 0,
+          "triangles": 128,
+          "physical_pass": 128
+        },
+        {
+          "node_path": "AuthenticGuardPortalPierLeft",
+          "surface": 1,
+          "triangles": 314,
+          "physical_pass": 314
+        },
+        {
+          "node_path": "AuthenticGuardPortalPierRight",
+          "surface": 0,
+          "triangles": 128,
+          "physical_pass": 128
+        },
+        {
+          "node_path": "AuthenticGuardPortalPierRight",
+          "surface": 1,
+          "triangles": 314,
+          "physical_pass": 314
+        },
+        {
+          "node_path": "AuthenticMilitaryGableHeraldry/ActualBarracksGableHeraldry",
+          "surface": 0,
+          "triangles": 6,
+          "physical_pass": 6
+        },
+        {
+          "node_path": "@Node3D@415/ActualBarracksGableHeraldry",
+          "surface": 0,
+          "triangles": 6,
+          "physical_pass": 6
+        },
+        {
+          "node_path": "CivicBarracksGuardTower",
+          "surface": 0,
+          "triangles": 72,
+          "physical_pass": 72
+        },
+        {
+          "node_path": "CivicBarracksGuardTower",
+          "surface": 1,
+          "triangles": 80,
+          "physical_pass": 80
+        },
+        {
+          "node_path": "CivicBarracksGuardTower",
+          "surface": 2,
+          "triangles": 224,
+          "physical_pass": 224
+        },
+        {
+          "node_path": "CivicBarracksGuardTower",
+          "surface": 3,
+          "triangles": 40,
+          "physical_pass": 40
+        }
+      ],
+      "first_failed_triangles": []
+    },
+    {
+      "count": 6,
+      "actual_native_packet_sha256": "88c01b3cd05bd2853c75f0486399baf11afbf19fbe0afb4fffd7d0b8032b7ac5",
+      "actual_site_id": 5,
+      "actual_site_cell": [
+        72,
+        7
+      ],
+      "actual_world_pose": {
+        "world": [
+          64.1750030517578,
+          0,
+          5.15285110473633
+        ],
+        "yaw": -2.09439492225647
+      },
+      "actual_occupied_cells": [
+        [
+          72,
+          5
+        ],
+        [
+          73,
+          5
+        ],
+        [
+          74,
+          5
+        ],
+        [
+          71,
+          6
+        ],
+        [
+          72,
+          6
+        ],
+        [
+          73,
+          6
+        ],
+        [
+          74,
+          6
+        ],
+        [
+          70,
+          7
+        ],
+        [
+          71,
+          7
+        ],
+        [
+          72,
+          7
+        ],
+        [
+          73,
+          7
+        ],
+        [
+          74,
+          7
+        ],
+        [
+          70,
+          8
+        ],
+        [
+          71,
+          8
+        ],
+        [
+          72,
+          8
+        ],
+        [
+          73,
+          8
+        ],
+        [
+          70,
+          9
+        ],
+        [
+          71,
+          9
+        ],
+        [
+          72,
+          9
+        ]
+      ],
+      "physical_triangles": 4856,
+      "physical_pass": 4856,
+      "physical_fail": 0,
+      "actual_source_fit": true,
+      "max_local_ground_extent": [
+        -1.3285906545915864,
+        1.642811599971509,
+        -1.664343413657201,
+        1.7798591670512076
+      ],
+      "bySurface": [
+        {
+          "node_path": "AuthenticStoneDrillHall",
+          "surface": 0,
+          "triangles": 592,
+          "physical_pass": 592
+        },
+        {
+          "node_path": "AuthenticStoneDrillHall",
+          "surface": 1,
+          "triangles": 408,
+          "physical_pass": 408
+        },
+        {
+          "node_path": "AuthenticStoneDrillHall",
+          "surface": 2,
+          "triangles": 202,
+          "physical_pass": 202
+        },
+        {
+          "node_path": "AuthenticStoneDrillHall",
+          "surface": 3,
+          "triangles": 62,
+          "physical_pass": 62
+        },
+        {
+          "node_path": "AuthenticStoneDrillHall",
+          "surface": 4,
+          "triangles": 560,
+          "physical_pass": 560
+        },
+        {
+          "node_path": "AuthenticStoneDrillHall",
+          "surface": 5,
+          "triangles": 352,
+          "physical_pass": 352
+        },
+        {
+          "node_path": "AuthenticStoneGuardPortal",
+          "surface": 0,
+          "triangles": 384,
+          "physical_pass": 384
+        },
+        {
+          "node_path": "AuthenticStoneGuardPortal",
+          "surface": 1,
+          "triangles": 984,
+          "physical_pass": 984
+        },
+        {
+          "node_path": "AuthenticGuardPortalPierLeft",
+          "surface": 0,
+          "triangles": 128,
+          "physical_pass": 128
+        },
+        {
+          "node_path": "AuthenticGuardPortalPierLeft",
+          "surface": 1,
+          "triangles": 314,
+          "physical_pass": 314
+        },
+        {
+          "node_path": "AuthenticGuardPortalPierRight",
+          "surface": 0,
+          "triangles": 128,
+          "physical_pass": 128
+        },
+        {
+          "node_path": "AuthenticGuardPortalPierRight",
+          "surface": 1,
+          "triangles": 314,
+          "physical_pass": 314
+        },
+        {
+          "node_path": "AuthenticMilitaryGableHeraldry/ActualBarracksGableHeraldry",
+          "surface": 0,
+          "triangles": 6,
+          "physical_pass": 6
+        },
+        {
+          "node_path": "@Node3D@415/ActualBarracksGableHeraldry",
+          "surface": 0,
+          "triangles": 6,
+          "physical_pass": 6
+        },
+        {
+          "node_path": "CivicBarracksGuardTower",
+          "surface": 0,
+          "triangles": 72,
+          "physical_pass": 72
+        },
+        {
+          "node_path": "CivicBarracksGuardTower",
+          "surface": 1,
+          "triangles": 80,
+          "physical_pass": 80
+        },
+        {
+          "node_path": "CivicBarracksGuardTower",
+          "surface": 2,
+          "triangles": 224,
+          "physical_pass": 224
+        },
+        {
+          "node_path": "CivicBarracksGuardTower",
+          "surface": 3,
+          "triangles": 40,
+          "physical_pass": 40
+        }
+      ],
+      "first_failed_triangles": []
+    }
+  ]
+}
