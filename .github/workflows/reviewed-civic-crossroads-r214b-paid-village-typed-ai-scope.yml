@@ -1,0 +1,59 @@
+name: R214b actual 2 4 6 paid village model/AI/session (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r214b-paid-village-typed-ai-scope/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r214b-paid-village-typed-ai-scope
+  cancel-in-progress: false
+jobs:
+  actual-paid-village-typed:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole approval marker, private research source pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r214b-paid-village-typed-ai-scope/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r214b-paid-village-typed-ai-scope
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r214b-private-paid-village-typed-ai-scope-activation/1' and p['private'] and not p['public'] and not p['actual_candidate_gameplay']
+          assert p['sha256_manifest']==h('SHA256SUMS') and p['exact_native_source_manifest']==h('native-SHA256SUMS') and p['assembled_manifest_sha256']==h('assembled-SHA256SUMS')
+          PY
+      - name: Actual immutable ordinary Timber geometry, actual new paid opening model, unchanged AI, real combat, strict codec
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D=.github/vc-artifact/civic-crossroads-r214b-paid-village-typed-ai-scope
+          python3 "$D/assemble_scope.py" .github/vc-artifact/civic-crossroads-r214-paid-village-typed "$RUNNER_TEMP/r214b-assembled"
+          bash "$RUNNER_TEMP/r214b-assembled/run-hosted.sh" "$RUNNER_TEMP/r214-paid-village-typed"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r214b-actual-2-4-6-paid-village-typed-private-not-public
+          path: |
+            ${{ runner.temp }}/r214-paid-village-typed/artifact-meta.json
+            ${{ runner.temp }}/r214-paid-village-typed/run-meta.json
+            ${{ runner.temp }}/r214-paid-village-typed/job-meta.json
+            ${{ runner.temp }}/r214-paid-village-typed/results/packer.log
+            ${{ runner.temp }}/r214-paid-village-typed/results/overlay.sha256
+            ${{ runner.temp }}/r214-paid-village-typed/results/actual-*/receipt.json
+            ${{ runner.temp }}/r214-paid-village-typed/results/actual-*/actual.log
+            ${{ runner.temp }}/r214-paid-village-typed/results/actual-*/actual.exit
+          if-no-files-found: warn
+          retention-days: 14
