@@ -1,0 +1,86 @@
+{
+  "scope": "actual prior source and actual failed complete static export provenance; no new rendered geometry or source license admission",
+  "prior_r184b_actual_candidate_sha256": "a16c289519d6d34c76902dc08fdaf8bed272b4a494e7ec43e7690c13ee58c783",
+  "prior_r184b_independent_audit_sha256": "c862cc20ebfba45b25c317f90bdd71bb3442b2c3f03c65bd0640cbe04cf6252d",
+  "actual_prior_complete_barracks_holds": [
+    {
+      "key": "site:barracks:0:complete",
+      "reason": "actual nonstandard material requires explicit port",
+      "source_id": 0,
+      "tick": 601
+    },
+    {
+      "key": "site:barracks:0:complete",
+      "observed_bytes": 14373343,
+      "reason": "actual GLB empty or byte cap",
+      "source_id": 3,
+      "tick": 601
+    }
+  ],
+  "native_original_donor": {
+    "file": "art/settlement/barracks.glb",
+    "bytes": 361252,
+    "sha256": "9ca9d9bcae9351937a7b13a0ea2ed5a0255fdd22712eb1e0a24b1b396f624fcf",
+    "artist": "Vinish",
+    "asset": "Tithe Barn",
+    "license": "CC BY 4.0; exact source credit and current donor identity must be independently verified in actual hosted extraction"
+  },
+  "native_exact_wall_prior": {
+    "source_receipt_sha256": "f058c70aaa6f476c32c1167dc403967be53d21ee1c60d9e599bfba6fe32ca90f",
+    "license": "CC0 1.0 / Castle Wall Variation / Rob Tuytel / Poly Haven",
+    "source_url": "https://polyhaven.com/a/castle_wall_varriation",
+    "source_rows": {
+      "wall_diff_512.res": {
+        "sha256": "ac6a3ddb8fb5a8be3521df7471a68bd4fa1ac31ad7a4cc17ff18377d3857fe5b",
+        "bytes": 1081941,
+        "decoded_mips_sha256": "01621b76d1efe9be048708a290b5c0bf90199059240bd86326eb9efb9fd40258",
+        "original_top_level_pixel_sha256": "d76b47bdbc1cebdab9f3d4e0a2702e605aca74cb95fe6d3dad813354b76c0604"
+      },
+      "wall_nor_gl_512.res": {
+        "sha256": "e39c9ba18afcb426d7f6b5857aedc1a6f7fb249519ccf2ef4f20a7668c45604a",
+        "bytes": 1007102,
+        "decoded_mips_sha256": "bf867ccefbf888da043ab9b0ee603f99ebbdd717fb1d1b5512ba3a4d7c19846f",
+        "original_top_level_pixel_sha256": "c9b06df201760153718e835cc8dae7bbd66089b81cd752309b386cbcd70756b9"
+      },
+      "wall_arm_512.res": {
+        "sha256": "636a3b0372b1b561573b2329325cf55a65070184f2f0713a4615a79af6a986c4",
+        "bytes": 1011459,
+        "decoded_mips_sha256": "0788a048889b75f376a83ffc15f50d4e91f28435fe054c58efab39e62cb3c203",
+        "original_top_level_pixel_sha256": "eb2cd73e6842f6fb832abb31c9e1c50c8a3498824d026e07ffab791eb8f65749"
+      }
+    },
+    "png_rows": {
+      "wall_diff": {
+        "sha256": "7e5009190b2846d06a530e47b8dfd3e9e668bfc35dd02c15c642eb678d633983",
+        "bytes": 545104,
+        "pixels": [
+          512,
+          512
+        ]
+      },
+      "wall_normal": {
+        "sha256": "94cd137c47bf3bef19e804f0a9427675b6d9fa98b172cd394bb6b4c152ed39a0",
+        "bytes": 555834,
+        "pixels": [
+          512,
+          512
+        ]
+      },
+      "wall_arm": {
+        "sha256": "dcd7f354fc3366b4ff77ba10dbb3edcf845d4ac9a2c330eb76eb31fc2b52ae64",
+        "bytes": 457993,
+        "pixels": [
+          512,
+          512
+        ]
+      }
+    }
+  },
+  "known_role_shader_source": {
+    "file": "frontier_realm_role_finish.gdshader",
+    "sha256": "bcfdaf9f64103d31e26549f6ce3f0f1df9865696ab05596641e2eeb99757404f",
+    "actual_current_shader_match_required": true
+  },
+  "actual_new_export": false,
+  "public": false
+}

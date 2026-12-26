@@ -1,0 +1,41 @@
+{
+  "actual_r180_pack_audit_sha256": "1d7f4df00f7d3d234dd237e33df125df55ae4e573597b2b195e865a22c93b918",
+  "actual_r186_pack_audit_sha256": "4d842b5db7f1f2203749123e0df122f31efac8aeb977e06dae26ebfc5b4ddad6",
+  "old_count": 1743,
+  "new_count": 1747,
+  "exact_old_art_imported_count": 468,
+  "changed_old_non_art": [
+    ".godot/uid_cache.bin",
+    "frontier_v21_crossroads_webgpu_bridge.gdc"
+  ],
+  "added": [
+    "frontier_v22_current_terrain_authority.gd.remap",
+    "frontier_v22_current_terrain_authority.gdc",
+    "frontier_v22_tevy_settlement_authority.gd.remap",
+    "frontier_v22_tevy_settlement_authority.gdc"
+  ],
+  "exact_arch_shader_rows": {
+    "frontier_compact_production_architecture.gd.remap": {
+      "bytes": 67,
+      "sha256": "c03584a65bc750757ca53c448e9a3bb1aa2484efb493b0c5b129f7075408c60e"
+    },
+    "frontier_compact_production_architecture.gdc": {
+      "bytes": 12617,
+      "sha256": "b64d344f2f9f78a6e2bbe9e54b46b5eec8f1c63b8418242aca1f332e26a8087f"
+    },
+    "frontier_realm_role_finish.gd.remap": {
+      "bytes": 53,
+      "sha256": "192602f56bc06286b35aca849bf95296de3c5ced46fd4fd364754d7516e37036"
+    },
+    "frontier_realm_role_finish.gdc": {
+      "bytes": 1322,
+      "sha256": "409570e46ce2b5ab03706b533a35411a97c9fe5c603fd341023a1325f55a3067"
+    },
+    "frontier_realm_role_finish.gdshader": {
+      "bytes": 3199,
+      "sha256": "bcfdaf9f64103d31e26549f6ce3f0f1df9865696ab05596641e2eeb99757404f"
+    }
+  },
+  "no_other_old_entry_change": true,
+  "public": false
+}

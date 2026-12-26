@@ -1,0 +1,378 @@
+{
+  "actual_official_source_commit": "d4dcc3c14ba90c815af107ec609257bd6d757786",
+  "actual_official_source_tree": "2e055eaece0fe541ead99efa2b7e6c0d843010ca",
+  "actual_role_animation_webgpu_pending": true,
+  "actual_source_assembled_worker_export_pending": true,
+  "actual_source_manifest_sha256": "736690b0080cfff757c87a0dd8c1afb72f5b8cdefbc77ef49ceafd037f354b1c",
+  "credit_source_paths": {
+    "rebuild/art/ASSET-CREDITS.md": {
+      "bytes": 12752,
+      "sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e"
+    },
+    "rebuild/art/LANDSCAPE-CREDITS.md": {
+      "bytes": 1829,
+      "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3"
+    },
+    "rebuild/art/frontier_donor/ASSET-CREDITS.txt": {
+      "bytes": 7377,
+      "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3"
+    },
+    "rebuild/art/frontier_units/licenses/kaykit-animations.txt": {
+      "bytes": 1548,
+      "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9"
+    },
+    "rebuild/art/frontier_units/licenses/quaternius-base.txt": {
+      "bytes": 806,
+      "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e"
+    },
+    "rebuild/art/frontier_units/licenses/quaternius-outfits.txt": {
+      "bytes": 728,
+      "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb"
+    },
+    "rebuild/art/frontier_units/licenses/quaternius-ual.txt": {
+      "bytes": 332,
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+    },
+    "rebuild/art/frontier_units/licenses/quaternius-ual2.txt": {
+      "bytes": 332,
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+    },
+    "rebuild/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt": {
+      "bytes": 1553,
+      "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f"
+    },
+    "rebuild/art/settlement/REALM-LOOKOUT-CREDITS.txt": {
+      "bytes": 1186,
+      "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee"
+    },
+    "rebuild/art/settlement/SIEGE-WORKSHOP-CREDITS.txt": {
+      "bytes": 709,
+      "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb"
+    }
+  },
+  "no_hidden_source_world_geometry": true,
+  "no_static_scene_snapshot_used": true,
+  "note": "Use exact original source checkout at immutable official commit, preserve all named actual source credit/license bytes. Actual production assembled worker/castle/woodland require native reusable GLTF export, not raw source stand-ins.",
+  "public_admission_pending": true,
+  "rows": {
+    "ash_keep_donor": {
+      "animations": [],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 584672,
+        "sha256": "683d54d950bbc2a0bf7f0bcdff1b1ec91e63e43b91c35d950ccd615ec7c90a31"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 0,
+      "source_path": "rebuild/art/strongholds/desert-fortress-lod.glb"
+    },
+    "barracks_donor": {
+      "animations": [],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 361252,
+        "sha256": "9ca9d9bcae9351937a7b13a0ea2ed5a0255fdd22712eb1e0a24b1b396f624fcf"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 0,
+      "source_path": "rebuild/art/settlement/barracks.glb"
+    },
+    "berry_donor": {
+      "animations": [],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 455412,
+        "sha256": "c25bee09daf2fc5750118519026ae720fa4c1dfa9e06bb96ece86d8ef176ba76"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 0,
+      "source_path": "rebuild/art/landscape/authentic-berry-shrub.glb"
+    },
+    "bow_role_rig": {
+      "animations": [
+        "attack",
+        "death",
+        "hit",
+        "idle",
+        "walk"
+      ],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 1167568,
+        "sha256": "07762832df37b57452e878fb9759849ef2806943e82a9e9d59e034b9035bb66e"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 1,
+      "source_path": "rebuild/art/frontier_units/archer-role-art.glb"
+    },
+    "civic_earth": {
+      "local_byte_verified": true,
+      "official_source": {
+        "bytes": 414537,
+        "sha256": "25900218d94eaba1d7ab76b33ea9e342cebccf3c8a7d5f19c4737f7d2dc2eece"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "source_path": "rebuild/art/civic/civic_earth.png"
+    },
+    "civic_grass": {
+      "local_byte_verified": true,
+      "official_source": {
+        "bytes": 406515,
+        "sha256": "98acca664c47ce4afef8348802cc1323f0dfb45fba7a8de1269f1c97bc8d6a1e"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "source_path": "rebuild/art/civic/civic_grass.png"
+    },
+    "cottage_donor": {
+      "animations": [],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 1839544,
+        "sha256": "ec3695ebd6d31740fdd270e6bd5ffc1fe6aa14538bee7d017ddc6bb35f3efb6f"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 0,
+      "source_path": "rebuild/art/settlement/cottage.glb"
+    },
+    "forest_texture": {
+      "local_byte_verified": true,
+      "official_source": {
+        "bytes": 92849,
+        "sha256": "31180ca68182b7c367536e0f5fd42b4a5049c8525f73ccc433f232a610f8f94d"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "source_path": "rebuild/art/landscape/forest.jpg"
+    },
+    "keep_compound_donor": {
+      "animations": [],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 1446116,
+        "sha256": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 0,
+      "source_path": "rebuild/art/strongholds/stone-keep-compound.glb"
+    },
+    "keep_ensemble_donor": {
+      "animations": [],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 1446268,
+        "sha256": "61c96ec760807e078450e9b712286afcec1b6bbc69fef41cb4b029a5138be5a9"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 0,
+      "source_path": "rebuild/art/strongholds/stone-keep-ensemble.glb"
+    },
+    "keep_lod_donor": {
+      "animations": [],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 566488,
+        "sha256": "17ac8284916dd727171f47cdb1b533aa263fd83958e6a1a4410f01353f76e139"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 0,
+      "source_path": "rebuild/art/strongholds/castle-keep-lod.glb"
+    },
+    "lookout_donor": {
+      "animations": [],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 456440,
+        "sha256": "7a7d769a37b253cdcb9639bbaf894e9ec8cc9075c50f468c98e65781307a0e46"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 0,
+      "source_path": "rebuild/art/settlement/realm-lookout.glb"
+    },
+    "meadow_photo": {
+      "local_byte_verified": true,
+      "official_source": {
+        "bytes": 176486,
+        "sha256": "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "source_path": "rebuild/art/civic/meadow_photo.jpg"
+    },
+    "ore_donor": {
+      "animations": [],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 250652,
+        "sha256": "26c8a07cc5ff2f9d9bbb9776df04a0324a8dde9a4fa6f53f25a768f1135a0d74"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 0,
+      "source_path": "rebuild/art/landscape/photo-ore-cluster.glb"
+    },
+    "rider_cottage_donor": {
+      "animations": [],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 656288,
+        "sha256": "d8ecdc7b88bdd0f3caa7eee6f1c701773ca3f611333f95172e688da66906b5f6"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 0,
+      "source_path": "rebuild/art/settlement/rider-cottage.glb"
+    },
+    "siege_workshop_donor": {
+      "animations": [],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 460472,
+        "sha256": "ce1c27ae3ea7a893dd04b121a56a7589e614fe7bcf6a16d7f11d18ad0ccf08d3"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 0,
+      "source_path": "rebuild/art/settlement/siege-workshop.glb"
+    },
+    "spear_role_rig": {
+      "animations": [
+        "attack",
+        "death",
+        "hit",
+        "idle",
+        "walk"
+      ],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 998968,
+        "sha256": "3fcaa584746aab8b6819324c23cd0cf63d6e4f85dd03a3d32f3d3b6492ae59ef"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 1,
+      "source_path": "rebuild/art/frontier_units/spearman-role-art.glb"
+    },
+    "stable_donor": {
+      "animations": [],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 432052,
+        "sha256": "4539422edfadb091a1394f16952b0a0013b075e7a91a0fe4f70b4e69a2fb7694"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 0,
+      "source_path": "rebuild/art/settlement/stable.glb"
+    },
+    "storehouse_donor": {
+      "animations": [],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 442652,
+        "sha256": "8b1b608c2245e12d8ee603f50abef1712e3356717443a3ae75cf149b24da116f"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 0,
+      "source_path": "rebuild/art/settlement/storehouse.glb"
+    },
+    "wheat_donor": {
+      "animations": [],
+      "external_dependencies": [],
+      "glb_actual": true,
+      "local_byte_verified": true,
+      "meshes": 1,
+      "official_source": {
+        "bytes": 97748,
+        "sha256": "b2da39f0ccbd584bdb4f13a14d5b79f971808d14235efb521ada157fee65d96b"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "self_contained": true,
+      "skins": 0,
+      "source_path": "rebuild/art/settlement/realm-drilled-wheat.glb"
+    },
+    "wood_bark_texture": {
+      "local_byte_verified": true,
+      "official_source": {
+        "bytes": 50371,
+        "sha256": "89ca2b99173fb2716d39bea13dd65c7e474b18bc1ab3944365be1157b6b71a5b"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "source_path": "rebuild/art/landscape/pine_bark.jpg"
+    },
+    "wood_needle_texture": {
+      "local_byte_verified": true,
+      "official_source": {
+        "bytes": 105766,
+        "sha256": "c24bab247f59d91d1039c3b0642d57ca999bd458bbba270d66305ba32aa2fc65"
+      },
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "source_path": "rebuild/art/landscape/pine_atlas.png"
+    },
+    "worker_native_rig": {
+      "actual_reusable_ready": false,
+      "local_byte_verified": true,
+      "native_packed_scene": true,
+      "official_source": {
+        "bytes": 1665006,
+        "sha256": "771eaf071bb0f1b24004383fb05d6aef3a82f33ad277dabf1e768b5bfc341798"
+      },
+      "requires_actual_native_rig_gltf_export": true,
+      "scope": "original licensed reusable donor asset, not final current game assembled role",
+      "source_path": "rebuild/art/frontier_donor/vinish-farmer-work-native.scn"
+    }
+  },
+  "schema": "vc-r181-authorized-reusable-role-catalog-source-v1"
+}
