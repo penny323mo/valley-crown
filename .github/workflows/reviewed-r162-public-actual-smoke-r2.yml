@@ -1,0 +1,93 @@
+name: Public R162 immutable 2/4/6 Timber V3 fresh browser smoke (read only)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/vc-qa/r162-public-actual-smoke-r2/approved.json']
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: valley-crown-private-r162-public-actual-smoke-r2
+  cancel-in-progress: false
+jobs:
+  actual-web:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        count: [2,4,6]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-review-approved marker and exact source payload
+        run: |
+          set -eu
+          Q=.github/vc-qa/r162-public-actual-smoke-r2
+          test "$(git diff --name-only HEAD^ HEAD)" = "$Q/approved.json"
+          cd "$Q"
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          a=json.loads(Path('approved.json').read_bytes())
+          assert a['approved_scope']=='actual-public-r162-fresh-2-4-6-timber-read-only-smoke-r2'
+          assert a['publish'] is False and a['release_ready'] is False
+          assert a['image']=='node:24.24.0-trixie@sha256:66535e914b6d0423303e53d66b90cf7be93b2a7b2698ae898d3c41006074ba72'
+          for field,f in [('reviewed_payload_sha256','SHA256SUMS'),('actual_deployment_pin_sha256','actual-deployment-pin.json')]:
+              assert a[field]==hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          PY
+          sha256sum -c SHA256SUMS
+      - name: Require exact already-deployed Pages receipt pin
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r162-public-actual-smoke-r2"
+          mkdir -p "$RUNNER_TEMP/vc-r162-public/qa"
+          cp "$Q"/{public_smoke.cjs,expected.json,anchors.json,crossroads-slot-inspect.cjs,civic-pair-slot-inspect.cjs,run_in_debian.sh,npm-public-pins.jsonl,actual-deployment-pin.json} "$RUNNER_TEMP/vc-r162-public/qa/"
+          Q="$Q" python3 - <<'PIN'
+          import os,json,hashlib,pathlib
+          q=pathlib.Path(os.environ['Q'])
+          p=json.loads((q/'actual-deployment-pin.json').read_bytes()); a=json.loads((q/'approved.json').read_bytes())
+          assert a['actual_deployment_pin_sha256']==hashlib.sha256((q/'actual-deployment-pin.json').read_bytes()).hexdigest()
+          assert p['actual_publication_verified'] and not p['browser_verified'] and p['exact_prior389_preserved']
+          assert p['public_count']==390 and p['public_bytes']==990048178
+          PIN
+      - name: Actual anonymous public HTTPS route and Timber V3 raw New Cancel Save cold Continue Resume
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r162-public-actual-smoke-r2"
+          IMAGE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["image"])' "$Q/approved.json")
+          docker pull "$IMAGE"
+          set +e
+          set -o pipefail
+          docker run --rm --platform linux/amd64 -e COUNT=${{ matrix.count }} -v "$RUNNER_TEMP/vc-r162-public:/work" "$IMAGE" bash /work/qa/run_in_debian.sh 2>&1 | tee "$RUNNER_TEMP/vc-r162-public/docker-process.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/vc-r162-public/docker-process.exit"
+          exit "$rc"
+      - name: Make only exact retained Docker evidence readable for artifact upload
+        if: always()
+        run: |
+          set -eu
+          ROOT="$RUNNER_TEMP/vc-r162-public"
+          for rel in evidence environment; do
+            p="$ROOT/$rel"
+            if [[ -e "$p" ]]; then
+              [[ -d "$p" && ! -L "$p" ]]
+              sudo chmod -R a+rX "$p"
+            fi
+          done
+      - name: Retain only actual small screenshots, environment and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-r162-public-fresh-${{ matrix.count }}p-timber-actual-smoke-r2
+          path: |
+            ${{ runner.temp }}/vc-r162-public/evidence/
+            ${{ runner.temp }}/vc-r162-public/environment/
+            ${{ runner.temp }}/vc-r162-public/docker-process.log
+            ${{ runner.temp }}/vc-r162-public/docker-process.exit
+          if-no-files-found: warn
+          retention-days: 14
