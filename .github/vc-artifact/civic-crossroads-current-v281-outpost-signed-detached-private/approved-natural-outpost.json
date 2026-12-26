@@ -1,0 +1,35 @@
+{
+  "schema": "vc-r284-natural-outpost-frozen-source-visual-pair-activation/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live": false,
+  "actual_prior_mature_source_scope": {
+    "run": 52003338270,
+    "job": 160788491947,
+    "artifact": 17933636700,
+    "bytes": 2544088,
+    "sha256": "4eab6b7adf39bc18a60c54158129a26af8e94e3fe4c5e02aafe5e21d7545237f",
+    "receipt_sha256": "3ca1f6fe4b8c4951768e4b57859dd4890b67a65be4836f36113721de07c0f196",
+    "actual_r283_owned_camera_png_sha256": "f2628a26be518305ec9728b1bf987fef6941f210b58176821bd75a4de920895d",
+    "actual_neutral_camera_png_sha256": "bbe4c75ca24c0f1d834ab5c3ac010120719224e66fcdf59c8aec7f50b0d81020",
+    "actual_r283_detached_source_pixels_pass": true,
+    "actual_mature_art_public": false
+  },
+  "prior_r283_marker_sha256": "0759b19919ba5b532531a729d925132f38e89b7060c54edaed0423abdac6301e",
+  "actual_new_assets_downloaded": false,
+  "actual_cpu_source_full_current_triangle_fit": 13372,
+  "actual_cpu_static_six_source_shape_triangle_fit": 26744,
+  "actual_cpu_iron_area_sample_count": 42840,
+  "actual_cpu_iron_local_core_area_fraction": 0.15900799498257465,
+  "actual_cpu_iron_local_extent_area_fraction": 0.34083147017510607,
+  "actual_same_native_root_scale_and_support": true,
+  "actual_new_art_looks_good": false,
+  "source_files": {
+    "natural-outpost/overlay/runtime/dynamic-battle-scene.mjs": "69c4b1c95af04843d103f48e15130cb9712f1522494f20acee4b8c54f03ef674",
+    "natural-outpost/r284-natural-outpost-art.mjs": "2634f1ed57644882928ebcee14291dd52b21a8ca5e1b0fc7184df705ae7806d4",
+    "natural-outpost/probe.mjs": "61a28ed2c02534863e8a5d4784d261b6b83b689a5311bf8c21f9bd423b5a61d4",
+    "natural-outpost/runner.cjs": "32b5d1bfa3d0110d5c92fa00ce1901f2b20b2b39ec83a6d7728b355857c8abb3",
+    "natural-outpost/cpu-source-fit.mjs": "6ed4156e8f885b18531ccbea4c1a3e01084ed29292acbb10adbd889d2c174be4"
+  }
+}
