@@ -1,0 +1,178 @@
+{
+  "actual_all_three_exact_rgba8": true,
+  "actual_godot_version": {
+    "build": "official",
+    "hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+    "hex": 263683,
+    "major": 4,
+    "minor": 6,
+    "patch": 3,
+    "status": "stable",
+    "string": "4.6.3-stable (official)",
+    "timestamp": 0
+  },
+  "actual_native_only": true,
+  "actual_native_stage_audit_sha256": "447dbd77ad1420d75abb42ed65ed69a5c656d133b5b32ef6f719e6c9251d1cfa",
+  "actual_no_gameplay_or_scene": true,
+  "actual_original_credits_pins": {
+    "R132-COMPACT-PRODUCTION-PROVENANCE.json": "a02feb36577e96d4bf0a613eb4244b5b8229f3161b81ae3505876f92b3fb198b",
+    "civic-derived-provenance.json": "45b7583e41b8f42ab2a0fc64f7f364176e10f7a7118457c5d5af71abf383aaa1",
+    "civic-original-provenance.json": "c39f44067b28aaf569cd544e8a5b6bed709774dce25c5a2e63a9e83dda79b206",
+    "native-art-credit-exact.md": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e"
+  },
+  "actual_original_pck_sha256": "8ed9bae2cdd6a20bebbfd9998f5ccd6c5307a507514f6b89115513bd5708140d",
+  "actual_original_shader_sha256": "fb969da48d633b18d818f06f377b114d363ca98c2d6a3a72c2bfebfa498632eb",
+  "actual_receipt_sha256": "f9e0a8c911f38c3af8b25c0952e107917dc0075e93ad714e20ae4780ff1cbd02",
+  "actual_rows": {
+    "soil": {
+      "actual_height": 512,
+      "actual_independent_png_rgba_exact": true,
+      "actual_png_bytes": 446251,
+      "actual_png_sha256": "4c937c985b307270d03d8925dcd395ff578dd67d806ca48afde4cfd46728a608",
+      "actual_rgba8_sha256": "04e36f6d86ba16c83f7eff7fc4fb501dce7025c8223628721d3e05579afa5ac6",
+      "actual_stage_mesh_triangles": 84,
+      "actual_width": 512,
+      "native_ctex_sha256": "af665e3c47434a62c4af92739b73c0e29c9dfedc25df7312bd83443a24228812",
+      "native_import_sha256": "5adb27659a24735d16042fb963bdc4db1511270dfead253decc8abb2ba3de2a1",
+      "native_material": {
+        "class": "ShaderMaterial",
+        "path": "",
+        "shader_code_sha256": "fb969da48d633b18d818f06f377b114d363ca98c2d6a3a72c2bfebfa498632eb",
+        "shader_parameters": {
+          "earth_albedo": {
+            "class": "CompressedTexture2D",
+            "path": "res://art/civic/civic_earth.png"
+          },
+          "halted": false
+        },
+        "shader_path": "res://frontier_realm_construction_soil.gdshader"
+      },
+      "native_resource_path": "res://art/civic/civic_earth.png"
+    },
+    "stone": {
+      "actual_height": 512,
+      "actual_independent_png_rgba_exact": true,
+      "actual_png_bytes": 14450,
+      "actual_png_sha256": "c6c1bf2cc032d5484437517f03e1be728cbff5e4c313f4b9fffba06a4278c663",
+      "actual_rgba8_sha256": "eba29e757aeea433a7b836b1729c3085a30d5e281789331da720d4668f7555c6",
+      "actual_stage_mesh_triangles": 72,
+      "actual_width": 512,
+      "native_ctex_sha256": "1a97b1775805e696955d7ebfdcb6db04401acfb6a8fbd3db65e8d5e970baddf7",
+      "native_import_sha256": "378ab40fb6702ed3f61a6e55b8f7d36aaede52931bb9a1ae2226a0e4badd4c68",
+      "native_material": {
+        "albedo_color": [
+          0.772549033164978,
+          0.733333349227905,
+          0.650980412960052,
+          1.0
+        ],
+        "albedo_texture": {
+          "class": "CompressedTexture2D",
+          "path": "res://art/settlement/barracks_ashlar.jpg"
+        },
+        "ao_enabled": false,
+        "ao_texture": "<Object#null>",
+        "class": "StandardMaterial3D",
+        "cull_mode": 0,
+        "metallic": 0.0,
+        "metallic_texture": "<Object#null>",
+        "normal_enabled": false,
+        "normal_scale": 1.0,
+        "normal_texture": "<Object#null>",
+        "path": "",
+        "roughness": 0.959999978542328,
+        "roughness_texture": "<Object#null>",
+        "shading_mode": 1,
+        "texture_filter": 3,
+        "transparency": 0,
+        "uv1_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "uv1_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "uv1_triplanar": false,
+        "uv1_world_triplanar": false,
+        "vertex_color_use_as_albedo": false
+      },
+      "native_resource_path": "res://art/settlement/barracks_ashlar.jpg"
+    },
+    "timber": {
+      "actual_height": 512,
+      "actual_independent_png_rgba_exact": true,
+      "actual_png_bytes": 80541,
+      "actual_png_sha256": "fc893af90ef9e5c09475c43a280307a74492d58490db1a1982014a05f5d80091",
+      "actual_rgba8_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+      "actual_stage_mesh_triangles": 288,
+      "actual_width": 512,
+      "native_ctex_sha256": "a8d876d8ab24510478a1a856e808f484981dabc75f52ec779ff57ad5bd57c491",
+      "native_import_sha256": "ea90730713cf0339fb483336cec13749e5c0c9d42522ccdf87211f323c11b168",
+      "native_material": {
+        "albedo_color": [
+          0.662745118141174,
+          0.603921592235565,
+          0.501960813999176,
+          1.0
+        ],
+        "albedo_texture": {
+          "class": "CompressedTexture2D",
+          "path": "res://art/settlement/barracks_boards.jpg"
+        },
+        "ao_enabled": false,
+        "ao_texture": "<Object#null>",
+        "class": "StandardMaterial3D",
+        "cull_mode": 0,
+        "metallic": 0.0,
+        "metallic_texture": "<Object#null>",
+        "normal_enabled": false,
+        "normal_scale": 1.0,
+        "normal_texture": "<Object#null>",
+        "path": "",
+        "roughness": 0.959999978542328,
+        "roughness_texture": "<Object#null>",
+        "shading_mode": 1,
+        "texture_filter": 3,
+        "transparency": 0,
+        "uv1_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "uv1_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "uv1_triplanar": false,
+        "uv1_world_triplanar": false,
+        "vertex_color_use_as_albedo": false
+      },
+      "native_resource_path": "res://art/settlement/barracks_boards.jpg"
+    }
+  },
+  "actual_source_original_derivation_refs": {
+    "soil": {
+      "derived_sha256": "25900218d94eaba1d7ab76b33ea9e342cebccf3c8a7d5f19c4737f7d2dc2eece",
+      "derived_size": [
+        512,
+        512
+      ],
+      "original_file": "game/assets/mature/terrain/earth_original_albedo.png",
+      "original_sha256": "3b3533b517636669321869b6936ae9b6225dc0cfb47fe3994b267fe7bdd75157",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "transform": "Pillow RGB LANCZOS resize only, no generated new image, grade or content alteration"
+    },
+    "stone": "c3b4ed456ba8f899fa311afa8b7401eaa1e6ed37c0a15683ddc0486746ac66a4",
+    "timber": "291dde104486e6a0c7f41d2ca50fd6e26fb46d93cebbb4abfc0948e2d5cdb98f"
+  },
+  "actual_webgpu_material_equivalence": false,
+  "public": false,
+  "schema": "vc-actual-independent-native-stage-texture-export/1"
+}
