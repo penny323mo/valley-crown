@@ -1,0 +1,52 @@
+name: R272f actual independent iron cargo return and deposit
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r272f-independent-gather-deposit/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r272f-independent-gather-deposit
+  cancel-in-progress: false
+jobs:
+  actual-native:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Actual sole reviewed marker and immutable donor source check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r272f-independent-gather-deposit
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          python3 - "$D" <<'PY'
+          import json,hashlib,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();x=json.loads((d/'approved.json').read_bytes());assert x['schema']=='vc-r272f-independent-gather-deposit-approved-private-v1' and x['private'] and not x['public'] and not x['publish'] and x['checksum_manifest_sha256']==H(d/'SHA256SUMS') and x['actual_reference_pack_sha256']=='476e9b00487934dcfa438fdf6e6a9fe640c182c81bfa04309042a30fb7465f13' and x['actual_cpu_parity_pending']
+          a=d/'actual-r270f-independent-qualified-current-cpu-slice.json';q=json.loads(a.read_bytes());assert x['actual_qualified_r270f_cpu_slice_sha256']==H(a)=='60eaa7bde73f6f37a9d00170c5d1c2ec59a775db98a7da185650e7e5563d2966' and q['actual_isolated_native_cpu_reference_pass'] and q['actual_native_checks']==247 and q['actual_current_sync_count']==199 and q['actual_total_queries_exact']==9192 and not q['public'] and H(d/'payload/frontier_r270_cpu_projection_actor_slice.gd')==q['actual_cpu_projection_actor_source_sha256']
+          a=d/'actual-r272d-independent-site-context-hold.json';q=json.loads(a.read_bytes());assert x['actual_prior_r272d_hold_sha256']==H(a)=='36337101819a55c280de8f104ed5ad4a54f566202b9918adca2a84d064b4ad72' and q['actual_native_exit']==1 and q['actual_passed']==34 and q['actual_selection']['cpu_reply']['hold'] and q['actual_selection']['native_bridge_accepted'] and not q['actual_move'] and not q['actual_gather'] and not q['public']
+          a=d/'actual-r272e-independent-command-pass.json';q=json.loads(a.read_bytes());assert x['actual_prior_r272e_command_pass_sha256']==H(a)=='e9d19cb00212d2878464030ca9b3f5a7adca3d6f58994c1110a548fa095d7171' and q['actual_native_exit']==0 and q['actual_checks']==85 and q['actual_arrival_tick']==11 and q['actual_gather_order_stock']==2 and not q['actual_deposit'] and not q['public']
+          PY
+      - name: Actual native immutable pack plus eighteen isolated CPU command and source files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r272f-independent-gather-deposit
+          command -v xvfb-run
+          bash "$D/run-native.sh" "$RUNNER_TEMP/r272f-cpu"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r272f-independent-gather-deposit-private-not-public
+          path: ${{ runner.temp }}/r272f-cpu/actual/
+          if-no-files-found: warn
+          retention-days: 14
