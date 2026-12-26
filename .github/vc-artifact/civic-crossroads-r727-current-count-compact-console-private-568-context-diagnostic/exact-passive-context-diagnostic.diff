@@ -1,0 +1,45 @@
+--- original
++++ diagnostic
+@@ -180,9 +180,39 @@
+  rec.actualSelectedCompact={target:again,layout:selectedView,portrait};save();capture("actual-count-compact-selected",await page.screenshot({scale:"css",timeout:45000}),"actual current selected unit compact dossier");
+  // Actual existing context opener only: no paid build/train.
+  const deckTarget=()=>page.evaluate(()=>{const q=window.__NativeCountProbe,g=q.game,s=q.client.snapshot,b=g.host.querySelector('[data-actual-action="deck_open"]');if(!b||b.hidden||b.disabled||!s.input_allowed)throw Error("native context open unavailable");const a=s.hud.commands.filter(x=>x.action==="deck_open"&&x.method==="presentation_control"&&x.token===b.dataset.actualToken&&x.label===b.getAttribute("aria-label"));const r=b.getBoundingClientRect(),p=[Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)],hit=document.elementFromPoint(...p);if(a.length!==1||r.width<44||r.height<44||!hit||!(hit===b||b.contains(hit)))throw Error("actual current context control unsafe");return {point:p,rect:[r.x,r.y,r.width,r.height],token:a[0].token,label:a[0].label,session:s.session,selected:s.hud.selected};});
+- const d0=await deckTarget(),ds=await grab(),dAt=Date.now(),d1=await deckTarget();check(JSON.stringify(d0)===JSON.stringify(d1),"actual context opener exact current token/rect");A(Date.now()-dAt<=10000);
+- await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:d1.point[0],y:d1.point[1],radiusX:1,radiusY:1,force:1,id:0}]});await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});capture("actual-context-open-witness",ds,"actual raw current native context opener");
+- await page.waitForFunction(()=>{const q=window.__NativeCountProbe,s=q.client.snapshot,g=q.game;return s.hud.commands.some(x=>x.action==="deck_close")&&g.displayedSnapshot.hud.commands.some(x=>x.action==="deck_close")&&!g.nativeFallback},null,{timeout:30000});
++ // Passive actual DOM/bridge diagnostic: no dispatch, callbacks, mutation of game or renderer.
++ await page.evaluate(()=>{
++  const q=window.__NativeCountProbe,g=q.game,h=g.host,rows=[],ids=new WeakMap();let uid=0;
++  const sid=b=>b?(ids.has(b)?ids.get(b):(ids.set(b,++uid),uid)):null;
++  const br=b=>{if(!b)return null;const r=b.getBoundingClientRect();return {node:sid(b),connected:b.isConnected,hidden:b.hidden,disabled:b.disabled,hostContains:h.contains(b),action:b.dataset.actualAction,token:b.dataset.actualToken,label:b.getAttribute("aria-label"),rect:[r.x,r.y,r.width,r.height]}};
++  const state=(s,b)=>{if(!s?.active||!b)return null;const x=s.hud.commands.filter(x=>x.token===b.dataset.actualToken&&x.action===b.dataset.actualAction&&x.label===b.getAttribute("aria-label"));const v=s.view;return {session:s.session,sequence:s.sequence,tick:s.tick,input:s.input_allowed,life:s.hud.lifecycle_state,selected:s.hud.selected,pending:s.hud.pending,facility:s.hud.facility,bank:s.hud.bank,deck_category:s.hud.deck_category??null,view:v,current:s.terrain?.current_b64,explored:s.terrain?.explored_b64,commandRows:x,actionNames:s.hud.commands.map(x=>x.action)}};
++  const chosen=()=>h.querySelector('[data-actual-action="deck_open"]');
++  const sample=(b=chosen())=>{const now=q.client.snapshot,shown=g.displayedSnapshot,rr=g.evidence,canvas=g.canvas.getBoundingClientRect(),a=state(now,b),d=state(shown,b);return {at:Date.now(),button:br(b),native:a,displayed:d,ready:{backend:rr?.actual_backend,status:rr?.status,session:rr?.session,sequence:rr?.sequence,missing:rr?.missing,canvas:[canvas.x,canvas.y,canvas.width,canvas.height],nativeFallback:g.nativeFallback},requests:q.threeEvents.filter(x=>x.kind==="ui-routed-request"),replies:q.replies.map(x=>({request_id:x.request_id,accepted:x.accepted,reason:x.reason})),errors:q.threeErrors}};
++  // Do not stop, cancel, call or synthesize any event. Capture existing trusted path.
++  for(const type of ["pointerdown","pointerup","pointercancel","click","touchstart","touchend"]){
++   document.addEventListener(type,e=>{const b=e.composedPath().find(x=>x?.dataset?.actualAction==="deck_open")??null,p=e.changedTouches?.[0]??e,pt=[p.clientX,p.clientY];if(rows.length>=64)return;const hit=pt.every(Number.isFinite)?document.elementFromPoint(...pt):null;if(!b&&!hit?.closest?.('[data-actual-action="deck_open"]'))return;rows.push({type,trusted:e.isTrusted,primary:e.isPrimary??null,pointerType:e.pointerType??null,pointerId:e.pointerId??null,point:pt,target:b?br(b):null,hit:br(hit?.closest?.('[data-actual-action="deck_open"]')),sameNode:b===chosen(),snapshot:sample(b??chosen())});},{capture:true,passive:true});
++  }
++  const changes=[];let last=chosen();
++  const observe=new MutationObserver(()=>{const current=chosen();if(current!==last&&changes.length<64){changes.push({at:Date.now(),prior:sid(last),next:sid(current),priorConnected:last?.isConnected??false,nextConnected:current?.isConnected??false});last=current;}});
++  observe.observe(h.querySelector(".vc-cmds"),{childList:true,subtree:true});
++  window.__Actual568ContextDiag={sample,rows,changes};
++ });
++ const readDiag=()=>page.evaluate(()=>{const x=window.__Actual568ContextDiag;return {sample:x.sample(),events:x.rows,nodeChanges:x.changes};});
++ let witness=null;const dExpiry=Date.now()+120000;
++ while(Date.now()<dExpiry&&!witness){
++  const d0=await deckTarget(),ds=await grab(),dAt=Date.now(),d1=await deckTarget(),before=await readDiag(),age=Date.now()-dAt;
++  const same=JSON.stringify(d0)===JSON.stringify(d1)&&before.sample.button?.token===d1.token&&JSON.stringify(before.sample.native?.selected)===JSON.stringify(d1.selected)&&JSON.stringify(before.sample.button?.rect)===JSON.stringify(d1.rect);
++  if(!same||age<0||age>10000){(rec.actualContextWitnessDiscards??=[]).push({ageMs:age,same,reason:"raw context passive pre-touch witness drift/stale; no touch"});save();await page.waitForTimeout(200);continue;}
++  witness={d0,ds,dAt,d1,before};
++ }
++ A(witness,"actual bounded fresh context diagnostic before one raw dispatch; no stale touch");
++ const {d0,ds,dAt,d1,before}=witness;check(JSON.stringify(d0)===JSON.stringify(d1),"actual context opener exact current token/rect");A(Date.now()-dAt<=10000);
++ rec.actual568ContextDiagnostic={before,rawOnce:{point:d1.point,token:d1.token,selected:d1.selected,startedAtMs:Date.now(),completedAtMs:null}};save();
++ // Guard against additional diagnostic latency, keep original <10s screenshot threshold.
++ if(Date.now()-dAt>10000)throw Error("actual context diagnostic stale before raw dispatch; no touch");
++ await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:d1.point[0],y:d1.point[1],radiusX:1,radiusY:1,force:1,id:0}]});await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});rec.actual568ContextDiagnostic.rawOnce.completedAtMs=Date.now();capture("actual-context-open-witness",ds,"actual raw current native context opener");rec.actual568ContextDiagnostic.after=await readDiag();save();
++ try{await page.waitForFunction(()=>{const q=window.__NativeCountProbe,s=q.client.snapshot,g=q.game;return s.hud.commands.some(x=>x.action==="deck_close")&&g.displayedSnapshot.hud.commands.some(x=>x.action==="deck_close")&&!g.nativeFallback},null,{timeout:30000});}
++ finally{rec.actual568ContextDiagnostic.terminal=await readDiag();save();}
+  const context=await measurements();const endActions=await page.evaluate(()=>{const q=window.__NativeCountProbe;return {requests:q.threeEvents.filter(e=>e.kind==="ui-routed-request"),replies:q.replies.map(r=>({request_id:r.request_id,accepted:r.accepted})),selected:q.client.snapshot.hud.selected,bank:q.client.snapshot.hud.bank,commands:q.client.snapshot.hud.commands,portraits:[...q.game.host.querySelectorAll(".vc-cmd img[data-actual-portrait]")].map(p=>({key:p.dataset.actualPortrait,loaded:p.complete&&p.naturalWidth>0})),fallback:q.game.nativeFallback,errors:q.threeErrors};});
+  check(context.allVisibleReconciled&&context.inspect&&context.deck&&endActions.requests.length===3&&endActions.requests.map(x=>x.type).join(",")==="lifecycle,tap,command"&&endActions.requests[2].action==="deck_open"&&endActions.requests.every(r=>endActions.replies.some(x=>x.request_id===r.request_id&&x.accepted))&&!endActions.fallback&&!endActions.errors.length,"actual selected context compact deck, every routed native input accepted, no paid action");
+  rec.actualSelectedContext={layout:context,actual:endActions};save();capture("actual-count-compact-context",await page.screenshot({scale:"css",timeout:45000}),"actual selected unit contextual command deck; no paid action");
