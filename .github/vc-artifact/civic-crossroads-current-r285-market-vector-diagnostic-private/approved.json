@@ -1,0 +1,40 @@
+{
+  "schema": "vc-private-r285-market-vector-diagnostic-api-retry/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live": false,
+  "actual_visual_approval_pending": true,
+  "prior_prefix": ".github/vc-artifact/civic-crossroads-current-r285-market-hosted-compiled-private",
+  "prior_marker_sha256": "69c1a58b09c38347978e9036e67565cb39876a93c3f10d4cc5fbd95827d703c8",
+  "actual_prior_diagnostic_hold": {
+    "head": "0f2f89b933dedf58f90db42944a2ed1fd0f16f2c",
+    "run": 52014224405,
+    "job": 160823413595,
+    "artifact": 17937632968,
+    "bytes": 562356,
+    "sha256": "fb32144a4aa13b83937a32df41c4b1534198526d67b8aa99cb3fa893eb326217",
+    "receipt_sha256": "0db62603ae1051bc9876425180f2d7940240e9a9b8ab7134ad8bd44462422ee4",
+    "actual_baseline_gpu_queue_pass": true,
+    "actual_candidate_not_rendered": true,
+    "actual_source_png_count": 0,
+    "actual_error": "TypeError: sh.subScaledVector is not a function",
+    "corrected_equivalent": "sh.addScaledVector(light,-Math.max(0,h)/light.y)"
+  },
+  "actual_native_compiled_pck_sha256": "391e98def1b00b24b50e896b5ded461d1e1a13d81460683f1869fe6739c2d4b0",
+  "source_files": {
+    "runner.cjs": "8f0325eb8e76c59e602f8ef13488c1b8b0e5f8bf466849a1b4eeea809d2478cd",
+    "dynamic-battle-scene.mjs": "833bdd5136a494339babd6e1a69081ea7cf4434fc661cc35bfb8987675e5566d"
+  },
+  "actual_native_archive": {
+    "artifact": 17937722479,
+    "run": 52013818505,
+    "job": 160822117401,
+    "head": "76eea498f871aba8759500bc8f75318fa53baea0",
+    "bytes": 42047,
+    "sha256": "7592d604a0089d2237032e82d7994414bb8867495533318f7ebdb5ca364a9318",
+    "actual_native_engine_exit": 0,
+    "actual_native_checks": 155,
+    "actual_workflow_failure_cause": "strict local receipt SHA, only phase and lifecycle tokens differ, Windows skipped"
+  }
+}
