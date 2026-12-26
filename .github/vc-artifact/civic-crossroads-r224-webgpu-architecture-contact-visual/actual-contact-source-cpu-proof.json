@@ -1,0 +1,75 @@
+{
+  "schema": "vc-r224-current-architecture-contact-cpu-v1",
+  "scope": "actual native current crop with exact authored R223 geometry source only, no engine/browser/visual claim",
+  "contact": {
+    "height": 0.4,
+    "radius": 0.47,
+    "samplesPerCell": 4,
+    "atlasSide": 448,
+    "maxNearTriangles": 60000,
+    "maxSamples": 14000000
+  },
+  "rows": [
+    {
+      "actual_native_packet_sha256": "005a067c0fb152644e20a18ccb46a9e43112dd0a0449256b29279ac1cd4cfec0",
+      "tick": 20,
+      "crop": [
+        26,
+        -52,
+        91,
+        90
+      ],
+      "actual_authorized_current_cells": 2813,
+      "actual_noncurrent_cells": 5377,
+      "actual_source_keep_rows": [
+        {
+          "id": "keep:0",
+          "actual_native_cells": 81,
+          "real_source_ground_polygons": 394
+        },
+        {
+          "id": "keep:1",
+          "actual_native_cells": 81,
+          "real_source_ground_polygons": 394
+        }
+      ],
+      "source_geometry_clipped_polygons": 788,
+      "actual_changed_current_texels": 760,
+      "actual_noncurrent_changed_texels": 0,
+      "max_raster_value": 255,
+      "deterministic_cpu_contact_bytes_sha256": "c50b3e7f45727f974864c2a19551ac2c7e4b16c8e92ff543c5896771530da633",
+      "actual_raster_visits": 19906
+    },
+    {
+      "actual_native_packet_sha256": "6c34455135581c6e7551e01480b3102779ab453c3d4d7905ed77fd5a235dad05",
+      "tick": 350,
+      "crop": [
+        26,
+        -52,
+        91,
+        90
+      ],
+      "actual_authorized_current_cells": 2813,
+      "actual_noncurrent_cells": 5377,
+      "actual_source_keep_rows": [
+        {
+          "id": "keep:0",
+          "actual_native_cells": 81,
+          "real_source_ground_polygons": 394
+        },
+        {
+          "id": "keep:1",
+          "actual_native_cells": 81,
+          "real_source_ground_polygons": 394
+        }
+      ],
+      "source_geometry_clipped_polygons": 788,
+      "actual_changed_current_texels": 760,
+      "actual_noncurrent_changed_texels": 0,
+      "max_raster_value": 255,
+      "deterministic_cpu_contact_bytes_sha256": "c50b3e7f45727f974864c2a19551ac2c7e4b16c8e92ff543c5896771530da633",
+      "actual_raster_visits": 19906
+    }
+  ],
+  "public": false
+}

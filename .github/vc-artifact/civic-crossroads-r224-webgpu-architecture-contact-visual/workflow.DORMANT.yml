@@ -1,0 +1,70 @@
+name: R224 actual WebGPU current physical architecture contact paired private visual
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r224-webgpu-architecture-contact-visual/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r224-webgpu-architecture-contact-visual
+  cancel-in-progress: false
+jobs:
+  actual-webgpu-contact-pair:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 55
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private activation marker and previous genuine native/visual evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r224-webgpu-architecture-contact-visual/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r224-webgpu-architecture-contact-visual
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          H=lambda n:hashlib.sha256(Path(n).read_bytes()).hexdigest();p=json.loads(Path('approved.json').read_bytes());assert p['schema']=='vc-r224-private-actual-webgpu-contact-activation/1' and p['private'] and not p['public'] and not p['playable'] and p['checksum_manifest_sha256']==H('SHA256SUMS') and p['actual_r223_audit']==H('actual-r223-gpu-court-audit.json')=='3820b2ab2e231fac4559d31b9fb95a90065d668e1d2ae3eb7f8d389667b35710' and p['actual_cpu_contact']==H('actual-contact-source-cpu-proof.json')=='80babb9afc995c3c0d4aaacc5cf12b7a61bdf6acdbb5d8e8895e2e8f655c464e'
+          PY
+      - name: Verify prior actual materialized transfer and immutable genuine native packet
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r224-webgpu-architecture-contact-visual/run-hosted-windows-gpu-prep.sh "$RUNNER_TEMP/r224-gpu-art"
+      - name: Exact admitted signed Chrome actual WebGPU physical architecture contact pair (two independent contexts)
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-r224-webgpu-architecture-contact-visual/run-hosted-windows-gpu-pairs.ps1 -Source .github/vc-artifact/civic-crossroads-r224-webgpu-architecture-contact-visual -Out (Join-Path $env:RUNNER_TEMP 'r224-gpu-art')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r224-actual-webgpu-architecture-contact-pair-private
+          path: |
+            ${{ runner.temp }}/r224-gpu-art/actual-stock-chrome.json
+            ${{ runner.temp }}/r224-gpu-art/actual-gpu-source-binding.json
+            ${{ runner.temp }}/r224-gpu-art/actual-native-input-binding.json
+            ${{ runner.temp }}/r224-gpu-art/actual-asset-binding.json
+            ${{ runner.temp }}/r224-gpu-art/native/resource-packet.json
+            ${{ runner.temp }}/r224-gpu-art/native/resource-receipt.json
+            ${{ runner.temp }}/r224-gpu-art/native/prior-r223-new-original.png
+            ${{ runner.temp }}/r224-gpu-art/contact-pair/old/receipt.json
+            ${{ runner.temp }}/r224-gpu-art/contact-pair/old/*.png
+            ${{ runner.temp }}/r224-gpu-art/contact-pair/new/receipt.json
+            ${{ runner.temp }}/r224-gpu-art/contact-pair/new/*.png
+            ${{ runner.temp }}/r224-gpu-art/contact-pair/*.log
+            ${{ runner.temp }}/r224-gpu-art/contact-pair/*.exit
+            ${{ runner.temp }}/r224-gpu-art/contact-pair/actual-pair-proof.json
+          if-no-files-found: warn
+          retention-days: 14
