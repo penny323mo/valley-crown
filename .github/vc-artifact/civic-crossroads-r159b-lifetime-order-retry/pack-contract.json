@@ -1,0 +1,1815 @@
+{
+  "all_notices_must_remain_byte_exact": true,
+  "candidate_notice_order_exact": [
+    "art/REALM-THIRD-PARTY-NOTICES.txt",
+    "art/GODOT-LEGACY-NOTICES.txt",
+    "art/LANDSCAPE-CREDITS.md",
+    "art/ASSET-CREDITS.md",
+    "art/GODOT-COPYRIGHT.txt",
+    "art/GODOT-LICENSE.txt",
+    "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+    "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+    "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+    "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+    "art/frontier_donor/ASSET-CREDITS.txt",
+    "art/strongholds/stone-keep-ensemble-credits.txt",
+    "art/strongholds/forecourt/SOURCE-CREDITS.md",
+    "art/frontier_units/licenses/quaternius-ual2.txt",
+    "art/frontier_units/licenses/quaternius-outfits.txt",
+    "art/frontier_units/licenses/kaykit-animations.txt",
+    "art/frontier_units/licenses/quaternius-base.txt",
+    "art/frontier_units/licenses/quaternius-ual.txt",
+    "ui/WOODLOT-PORTRAIT-CREDITS.md",
+    "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+    "ui/fonts/ROYAL-FONT-CREDITS.md",
+    "ui/fonts/NOTO-LICENSE.txt"
+  ],
+  "candidate_rebuild_tree": "8745570ad13c72f075a0b87d76cf57911dbc7aef",
+  "donor_actual_artifact": {
+    "activation_commit": "290522a4ad9632de85d96efdc354068fb05c4b14",
+    "actual_independent_artifact_pass": true,
+    "artifact_id": 17879642878,
+    "cache_application_sha256": "29a6957f7387666f79e96ffa7e76a07efb65a28fdb94f13a759af2bc8c7e4741",
+    "independent_audit_sha256": "401a05e4cd7d14350d0a988f9d6bba1853557a95ed81a5124ffe7c1a583d9a03",
+    "inner": {
+      "bytes": 66589289,
+      "sha256": "b29e536b89f66a20753b41809bd247baabee43b085177dde44b83e27b15dbe88"
+    },
+    "job_id": 160350895335,
+    "name": "civic-crossroads-r154-notice-retry-exact-reference-NOT-PUBLIC",
+    "outer": {
+      "bytes": 67286381,
+      "sha256": "3009da130f2511967de08c7a04bd11b3bf3247136c0f89e2dc28878fd697efa3"
+    },
+    "pack": {
+      "bytes": 57772792,
+      "sha256": "4f4d867d8a50aececdccdaba0bdc33306dec03d6421b82ffa3e2064f98e35d63"
+    },
+    "pack_audit_sha256": "a2573982aefd4dfb1fbd67bae135dafb8514ed7cb1a82af43b68a670a6ed0ecd",
+    "reference_audit_sha256": "ccb062f22229d1df7cc40ad1c9f8bd644a2eb159a993dd35ffdd4b346d22de50",
+    "run_id": 51865727659
+  },
+  "exact_other_old_entries_expected": 1728,
+  "expected_additions": [],
+  "expected_changed_old": [
+    "frontier_v15_civic_crossroads_product_landscape_view.gdc",
+    "frontier_v15_civic_crossroads_product_tactical_view.gdc",
+    "frontier_v17_crossroads_command_table.gdc"
+  ],
+  "expected_pck_count": 1731,
+  "expected_scene_count": 46,
+  "expected_scene_proof_count": 44,
+  "expected_shell_count": 14,
+  "expected_site_files": 60,
+  "expected_uid_count": 833,
+  "native_scope": {
+    "actual_lifecycle_audit_sha256": "48ec4aadd8071889134d4e423cd6e51dfc862917837ad21fdf169a5b0dc312a3",
+    "actual_lifecycle_checks": 4272,
+    "actual_raw_checks": 8184,
+    "actual_raw_image_receipts": 58,
+    "actual_raw_six_arms": {
+      "standard-2-568": {
+        "actual_build_faces": 7,
+        "actual_screenshots": [
+          {
+            "file": "opening-collapsed.png",
+            "sha256": "4b79e07404cbea5c11a402000bdac96165d0dbc94bfde6824edfb69df2d5edb8"
+          },
+          {
+            "file": "build-opening-page1.png",
+            "sha256": "64260432c9e78d82d23cc547babc558b46fdec3b342c8face13fe0e0b178c5ac"
+          },
+          {
+            "file": "build-worker-page1.png",
+            "sha256": "1f8f8b2558c75c96220f4863b0e16ad95f25bfa7162013cfdd4d7d87b0d9b12e"
+          },
+          {
+            "file": "build-worker-page2.png",
+            "sha256": "ede338a090d903e2cf63b1919eaf2b460fc639aafa6c253a92fe816ff8706413"
+          },
+          {
+            "file": "build-worker-page3.png",
+            "sha256": "a24a93737f7bb04c641ab492d2c16b012cc5c931d9d687ed7c6048a0a29ebcd5"
+          },
+          {
+            "file": "build-worker-page4.png",
+            "sha256": "1c0aaaf5b98d14b1afb74b7b66d385680176072957b445350a631ece7c1f9f7b"
+          },
+          {
+            "file": "armed-original-cancel.png",
+            "sha256": "6fd684fee87cd06f0eccb0ddef0405d78d3445d8f8aee4eafc014a4acdd87293"
+          },
+          {
+            "file": "hire-original-fallback.png",
+            "sha256": "b5ef6fc9f45a71a074e9cb1d256ce9d7290cd24ee4460a4ccf183738e9e8c4b2"
+          },
+          {
+            "file": "train-real-page1.png",
+            "sha256": "606fa3ad95095c584d7b896118e9a0bc7837d1a1d1c36386dbfba4bfa8a205f9"
+          },
+          {
+            "file": "train-real-page2.png",
+            "sha256": "3768317368b215783bde8a14f5b4e4a9bd1601ba73bc43bc0491fb2c332f54f9"
+          },
+          {
+            "file": "train-real-page3.png",
+            "sha256": "a5dff91b288875f86d6ab2618494861e6b4eb6115657e6f43b9b6589b74fc40a"
+          }
+        ],
+        "actual_train_faces": 4,
+        "checks": 1486,
+        "exact_semantics_geometry_callbacks_prior": true,
+        "independent_audit_sha256": "d6b7e4e4bded74892b6d89823ea27cf3db72c50bb5ed2d392e9c45d07c876388",
+        "log_sha256": "696b98ba5b60b0b014c68cc52b878db66b2c22d7801f12454f629c7803e1a9dc",
+        "raw_rows": 40,
+        "receipt_sha256": "d4959edbfe685110d9e6175518e6d84f76816ae2f477faa3dbc0c13bd7daea35"
+      },
+      "standard-4-844": {
+        "actual_build_faces": 7,
+        "actual_screenshots": [
+          {
+            "file": "opening-collapsed.png",
+            "sha256": "390f4fa43cc50c57c66fe11ef7cf3dc05cdc73c92c66c8e4cf7e7b34418551f9"
+          },
+          {
+            "file": "build-opening-page1.png",
+            "sha256": "79448ce1bd9c86a072d33dd8cec3b89ee97a37fdb7b6f58ea1250b4bef47353c"
+          },
+          {
+            "file": "build-worker-page1.png",
+            "sha256": "d8f45c002880f836dfa36c3cd4bb844c0d039b9e5dc19d7b0deaa56a038e90bc"
+          },
+          {
+            "file": "build-worker-page2.png",
+            "sha256": "6b2a907f071487cd8e42dab3b66a7d1e5630dadfebeb2f64f25b2cbc47ad5813"
+          },
+          {
+            "file": "build-worker-page3.png",
+            "sha256": "0f458a281a15061a6c041222708240b058ea5430af5989aa1792197bc8d8ef74"
+          },
+          {
+            "file": "armed-original-cancel.png",
+            "sha256": "c8289ebcef43d8b9def96b4b6fd6984f861243ab8f443fbc1a6e42e521da89be"
+          },
+          {
+            "file": "hire-original-fallback.png",
+            "sha256": "b735acec0e7e22bf4949171faac358d3cbbf174585b4c0db5f3470df3cbbd54e"
+          },
+          {
+            "file": "train-real-page1.png",
+            "sha256": "824bc43ae7104beead0d931a1cbc3b78a96c68d1632d01d99bbb3ad151780ab7"
+          },
+          {
+            "file": "train-real-page2.png",
+            "sha256": "c7b55132b37986f585ea6a552dd41fd57546f3521d3660ef5f25b378b4e75bb4"
+          }
+        ],
+        "actual_train_faces": 4,
+        "checks": 1303,
+        "exact_semantics_geometry_callbacks_prior": true,
+        "independent_audit_sha256": "b3a6241fbcb7ed3f153ac5d01aad4d03c55b1b467b075a2404e1db57d53e3abd",
+        "log_sha256": "56518aa47b02cef0910e6ca8a4719cf83832647b1e9c7544c9f7dd2598c706b9",
+        "raw_rows": 36,
+        "receipt_sha256": "80c69a2b389565f258108187e9af8f9a6f1ca2f8710ca0a04cd2ef5f76bdb875"
+      },
+      "standard-6-844": {
+        "actual_build_faces": 7,
+        "actual_screenshots": [
+          {
+            "file": "opening-collapsed.png",
+            "sha256": "27403104621b9830320121692ce1205f3d6a24c9f40db7c6d5f0c2645e135c70"
+          },
+          {
+            "file": "build-opening-page1.png",
+            "sha256": "91ec49f5a8396628f56116f40a770c9a7c1bfde81801af9ae2f778846ddb1d51"
+          },
+          {
+            "file": "build-worker-page1.png",
+            "sha256": "f7ad3d70d3b19f6b2a5448fbde36b405fea073a23e6d90b6c4a3ddc1f96b6e9a"
+          },
+          {
+            "file": "build-worker-page2.png",
+            "sha256": "a6da3be2b0fc4a34797f89660ab4557651a643151f7655e07b910ec99d2342d4"
+          },
+          {
+            "file": "build-worker-page3.png",
+            "sha256": "988bb518617c683659f40fa87a9384eb52d486cd3597a7fc5c88b49f3ca8c1a8"
+          },
+          {
+            "file": "armed-original-cancel.png",
+            "sha256": "3c13e459186c21b0537cd1e48e89c698c31e5ba260db1a418a7376bd798860ee"
+          },
+          {
+            "file": "hire-original-fallback.png",
+            "sha256": "e3e78dd785b68bf688151f7bb5ba7cc2d6ca2ff9cd6122d39f489bedfb88aeeb"
+          },
+          {
+            "file": "train-real-page1.png",
+            "sha256": "603483e75437a5091a540b2b46c91551e0200d121a249c0d7d9cc65f5f1726bd"
+          },
+          {
+            "file": "train-real-page2.png",
+            "sha256": "68453afb2c850ced4bc4d97c1e2bb046ba72741e86afe5f74ca91ef764d3f942"
+          }
+        ],
+        "actual_train_faces": 4,
+        "checks": 1303,
+        "exact_semantics_geometry_callbacks_prior": true,
+        "independent_audit_sha256": "71c6920eb85c0b7a7f0e5b38e01f7e631a8edea49272e208e8d7640d816f329f",
+        "log_sha256": "e507cf6886259744ab0e1c880f46650462950f1f31a79def017b97e337b6af7b",
+        "raw_rows": 36,
+        "receipt_sha256": "58e060281bad1b6c90473a8de8d78736d37c5b358592ac57445013dfa0edba2c"
+      },
+      "timber-2-568": {
+        "actual_build_faces": 7,
+        "actual_screenshots": [
+          {
+            "file": "opening-collapsed.png",
+            "sha256": "48d3ce6825ab7e7e4e4f80239315e948c94c4d0cf33394357ef1ce1894ea79cc"
+          },
+          {
+            "file": "build-opening-page1.png",
+            "sha256": "eef78e7b0359b00e2b391137774d4d710c5312f0ca65ab1e2f22c21049843ac9"
+          },
+          {
+            "file": "build-worker-page1.png",
+            "sha256": "57c78cb90dc5f8beb7482bbabadf0ea46bac3d67d383da4429fe777b27a4f88f"
+          },
+          {
+            "file": "build-worker-page2.png",
+            "sha256": "a1ff4f48d9c6da80cd38b56309f6e6e4aa2a29592168e558ec56a0ca6e8481e9"
+          },
+          {
+            "file": "build-worker-page3.png",
+            "sha256": "fcdbd9f56fd07dcfff952dd35b45a6e6c14e41cd010aeb76da5fe8f8dbe9836b"
+          },
+          {
+            "file": "build-worker-page4.png",
+            "sha256": "4e3c1f2532ba9c3aea8eceb1ef8b9a5f049992c5deeb692f55325cdb17d94f9e"
+          },
+          {
+            "file": "armed-original-cancel.png",
+            "sha256": "e8ffdde4bec2494fc6382187686921d2f8f05f13ed356727522160c3e46734b1"
+          },
+          {
+            "file": "hire-original-fallback.png",
+            "sha256": "6d1934a2417b58305ffc4f700feecb166b2c5466b417649e609bcb16c75a1d5a"
+          },
+          {
+            "file": "train-real-page1.png",
+            "sha256": "b1e96ad5fb794c5172c2c35e61965b5cb8844e6bdf5b78be49872b83eaaf84e5"
+          },
+          {
+            "file": "train-real-page2.png",
+            "sha256": "430c332b39033d54ff5d53b107b64369591a62b31ff19abce44588c5da82f835"
+          },
+          {
+            "file": "train-real-page3.png",
+            "sha256": "8faf6931bbc011872d8cf5a4ff5d79cf05e91ae549fdd8e125be3210f4dc0870"
+          }
+        ],
+        "actual_train_faces": 4,
+        "checks": 1486,
+        "exact_semantics_geometry_callbacks_prior": true,
+        "independent_audit_sha256": "8acec452086bf0c8fd72c719d8145afac1039d0a6c77c063dc135553105bdffb",
+        "log_sha256": "aba2e31b29ca3d78830440f0f6d323a210a026b560bdc3cf758c05632a6c4f14",
+        "raw_rows": 40,
+        "receipt_sha256": "dc05ce1edca1fa925d45409cc64010f88c2e285e68d46bc026adbb32205ce0c3"
+      },
+      "timber-4-844": {
+        "actual_build_faces": 7,
+        "actual_screenshots": [
+          {
+            "file": "opening-collapsed.png",
+            "sha256": "2ef8a40f250f87ef46a25adb779ff4ac7e0a744b57e689fafbf591d0f2435cda"
+          },
+          {
+            "file": "build-opening-page1.png",
+            "sha256": "44be618d2150d3d8d32676a641b131659cdcd53f37a50edcc0c7a18674acb929"
+          },
+          {
+            "file": "build-worker-page1.png",
+            "sha256": "6595cedb5009e9a042881ccba18a105d491bea718392289c9566d04f5f0df6dd"
+          },
+          {
+            "file": "build-worker-page2.png",
+            "sha256": "58e1dcea0ea93808ce07d21c220101e00cfb53e725dccf24515fba035a4eb6dd"
+          },
+          {
+            "file": "build-worker-page3.png",
+            "sha256": "3212624cdf18d11cce234c08d956d31ba96b0e565b467d973953866d7864dbd8"
+          },
+          {
+            "file": "armed-original-cancel.png",
+            "sha256": "b4106ff79c741d018c1d77c8ef67147bf811e4bef642e15073cfe90d3d615586"
+          },
+          {
+            "file": "hire-original-fallback.png",
+            "sha256": "a04c8394f1b212aba5b1bb372d973a0a5c7ac9b746e7da8da5945bbdf99b5a0a"
+          },
+          {
+            "file": "train-real-page1.png",
+            "sha256": "44bf4a169cdc60061b99a4f2bddba7845d44d21a15a85b288e3d9a3351114ada"
+          },
+          {
+            "file": "train-real-page2.png",
+            "sha256": "49a8a3b8a0f55db92b14c0da98c28d78ec5296f607ec794ebeec8afd9b165b93"
+          }
+        ],
+        "actual_train_faces": 4,
+        "checks": 1303,
+        "exact_semantics_geometry_callbacks_prior": true,
+        "independent_audit_sha256": "68b6a245ee545737967d9a5982fdd025e583f698d0a83c28c22f31e54772c8b5",
+        "log_sha256": "d5fb7e3934fb5dc4d10ada633b925446a03af2a2a52531cf110fcb2d1a5abc78",
+        "raw_rows": 36,
+        "receipt_sha256": "600fdbcec886e2468405df15933f0469b96cd48f2605b8a2e5c83f7c08d13cb5"
+      },
+      "timber-6-844": {
+        "actual_build_faces": 7,
+        "actual_screenshots": [
+          {
+            "file": "opening-collapsed.png",
+            "sha256": "5c9d0ad00c4201d786c7963e52370ff13e90ce5d7de8cbdd526dde8dde183351"
+          },
+          {
+            "file": "build-opening-page1.png",
+            "sha256": "95c8b1c386a85a557a449968a2534198c67815e0099b697f0a76b83854cea0c4"
+          },
+          {
+            "file": "build-worker-page1.png",
+            "sha256": "cd6ced6591d65a2662b8166bb9b1ac2a977365a4d31d97c5152dfd453ca4142d"
+          },
+          {
+            "file": "build-worker-page2.png",
+            "sha256": "0bf4b6984fe66c4628be3a68b9bb8e115adc5e65e34d01a5fa09816cf4218d0e"
+          },
+          {
+            "file": "build-worker-page3.png",
+            "sha256": "aab5e441fcbbe90fc2eff5122e03985875d155f7eb7d1165d644821052433481"
+          },
+          {
+            "file": "armed-original-cancel.png",
+            "sha256": "fa54bd71d32383cb202b8d092fd6c67ac48ef678668c6b355bcdfb27b177e85a"
+          },
+          {
+            "file": "hire-original-fallback.png",
+            "sha256": "031e176bf0dbffbad59459c1060efb9d2b82c8945fd71717114e1f14d177044d"
+          },
+          {
+            "file": "train-real-page1.png",
+            "sha256": "14dc46c6da3a654bc164eab161961e0615ae1b8e1b1b8fd42d8ba1ef95002b52"
+          },
+          {
+            "file": "train-real-page2.png",
+            "sha256": "0c8fc854ecafd1d570915939bbb76633bf8219a8900ee214474c0700418b52ee"
+          }
+        ],
+        "actual_train_faces": 4,
+        "checks": 1303,
+        "exact_semantics_geometry_callbacks_prior": true,
+        "independent_audit_sha256": "37e50f113d1cd2dc16621ac419a3ac1235eedf78515adb765ee37ecceeb43336",
+        "log_sha256": "caacad819c0a385a4af79c78addeb9f02092ff34cb9c1897dc90dabc47bdc3b4",
+        "raw_rows": 36,
+        "receipt_sha256": "4f01b4f0123b9fe4bd4305f4a3f992ee05064670659f39f88f8f41185b1d1ee6"
+      }
+    },
+    "candidate_pck_sha256": "78cf742c12019f5b9b25f2adeb77eea81da252c6c9d98b44d228e5f115639661",
+    "lifecycle_fixture_sha256": "f42b36b17b3a11c9fa538a4eb4afa6084376bd911d3c30fee0ba81827e7dcc14",
+    "no_full_frame_pixel_equality_claim": true,
+    "no_web_or_ios_claim": true,
+    "publish": false,
+    "raw_fixture_sha256": "719dbacf8500cad57742240ce9db9007a391e2cf85eb7824fff3c3afaef24372",
+    "status": "ACTUAL_NATIVE_R159B_LIFECYCLE_AND_RAW_MATRIX_PASS_NOT_PUBLISHED",
+    "total_checks": 12456
+  },
+  "new_uid_source": {},
+  "notice_donor_actual_exact": {
+    "actual_donor_audit_sha256": "401a05e4cd7d14350d0a988f9d6bba1853557a95ed81a5124ffe7c1a583d9a03",
+    "actual_donor_pack_audit_sha256": "a2573982aefd4dfb1fbd67bae135dafb8514ed7cb1a82af43b68a670a6ed0ecd",
+    "exact_notice_block_bytes": 159968,
+    "exact_order": [
+      "art/REALM-THIRD-PARTY-NOTICES.txt",
+      "art/GODOT-COPYRIGHT.txt",
+      "art/LANDSCAPE-CREDITS.md",
+      "art/GODOT-LEGACY-NOTICES.txt",
+      "art/ASSET-CREDITS.md",
+      "art/GODOT-LICENSE.txt",
+      "art/frontier_donor/ASSET-CREDITS.txt",
+      "art/strongholds/stone-keep-ensemble-credits.txt",
+      "art/strongholds/forecourt/SOURCE-CREDITS.md",
+      "art/frontier_units/licenses/quaternius-ual2.txt",
+      "art/frontier_units/licenses/quaternius-outfits.txt",
+      "art/frontier_units/licenses/kaykit-animations.txt",
+      "art/frontier_units/licenses/quaternius-base.txt",
+      "art/frontier_units/licenses/quaternius-ual.txt",
+      "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+      "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+      "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+      "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+      "ui/WOODLOT-PORTRAIT-CREDITS.md",
+      "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+      "ui/fonts/NOTO-LICENSE.txt",
+      "ui/fonts/ROYAL-FONT-CREDITS.md"
+    ],
+    "relative_offsets_and_raw": {
+      "art/ASSET-CREDITS.md": {
+        "bytes_and_sha256": {
+          "bytes": 9350,
+          "sha256": "c84873d5d4a4302b05c2e55495985c5573f490edd861ec26063fc991ffac3f32"
+        },
+        "offset": 110832
+      },
+      "art/GODOT-COPYRIGHT.txt": {
+        "bytes_and_sha256": {
+          "bytes": 99790,
+          "sha256": "b3330849267d56ddd3d62a513817506606c2195034411fe05859f0140bff9d8a"
+        },
+        "offset": 6480
+      },
+      "art/GODOT-LEGACY-NOTICES.txt": {
+        "bytes_and_sha256": {
+          "bytes": 2718,
+          "sha256": "764383beefaab35533bca4cf65654aeb4ef1a4a5a2f6074e5e4e98a56389ece2"
+        },
+        "offset": 108112
+      },
+      "art/GODOT-LICENSE.txt": {
+        "bytes_and_sha256": {
+          "bytes": 1149,
+          "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80"
+        },
+        "offset": 120192
+      },
+      "art/LANDSCAPE-CREDITS.md": {
+        "bytes_and_sha256": {
+          "bytes": 1829,
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3"
+        },
+        "offset": 106272
+      },
+      "art/REALM-THIRD-PARTY-NOTICES.txt": {
+        "bytes_and_sha256": {
+          "bytes": 6469,
+          "sha256": "63e1c27889762f415442a128b06bf5a0796f76bddb159da2c944770b78e33751"
+        },
+        "offset": 0
+      },
+      "art/frontier_donor/ASSET-CREDITS.txt": {
+        "bytes_and_sha256": {
+          "bytes": 7377,
+          "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3"
+        },
+        "offset": 121344
+      },
+      "art/frontier_units/licenses/kaykit-animations.txt": {
+        "bytes_and_sha256": {
+          "bytes": 1548,
+          "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9"
+        },
+        "offset": 133760
+      },
+      "art/frontier_units/licenses/quaternius-base.txt": {
+        "bytes_and_sha256": {
+          "bytes": 806,
+          "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e"
+        },
+        "offset": 135312
+      },
+      "art/frontier_units/licenses/quaternius-outfits.txt": {
+        "bytes_and_sha256": {
+          "bytes": 728,
+          "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb"
+        },
+        "offset": 133024
+      },
+      "art/frontier_units/licenses/quaternius-ual.txt": {
+        "bytes_and_sha256": {
+          "bytes": 332,
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+        },
+        "offset": 136128
+      },
+      "art/frontier_units/licenses/quaternius-ual2.txt": {
+        "bytes_and_sha256": {
+          "bytes": 332,
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+        },
+        "offset": 132688
+      },
+      "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt": {
+        "bytes_and_sha256": {
+          "bytes": 748,
+          "sha256": "df11bf28c13a3dde19cb7d33a644e7ff01d1a9b247ebb7d2d15864f0394ec691"
+        },
+        "offset": 139232
+      },
+      "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt": {
+        "bytes_and_sha256": {
+          "bytes": 1553,
+          "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f"
+        },
+        "offset": 136464
+      },
+      "art/settlement/REALM-LOOKOUT-CREDITS.txt": {
+        "bytes_and_sha256": {
+          "bytes": 1186,
+          "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee"
+        },
+        "offset": 138032
+      },
+      "art/settlement/SIEGE-WORKSHOP-CREDITS.txt": {
+        "bytes_and_sha256": {
+          "bytes": 709,
+          "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb"
+        },
+        "offset": 139984
+      },
+      "art/strongholds/forecourt/SOURCE-CREDITS.md": {
+        "bytes_and_sha256": {
+          "bytes": 978,
+          "sha256": "56bb14717cbf34299fe66b53b758b05f2621da3d9241e52342287bb3cf8c1f24"
+        },
+        "offset": 131696
+      },
+      "art/strongholds/stone-keep-ensemble-credits.txt": {
+        "bytes_and_sha256": {
+          "bytes": 2949,
+          "sha256": "328bf369c648afc3621a9994bc0117798e1f1cc89c027c6ab54508e77da31db4"
+        },
+        "offset": 128736
+      },
+      "ui/REALM-COMMAND-PORTRAIT-CREDITS.md": {
+        "bytes_and_sha256": {
+          "bytes": 3218,
+          "sha256": "4182be86f73cdcd197e1c3f5d8e85e4f1ce6f1903f2ea5ac73a953995e3801a1"
+        },
+        "offset": 141216
+      },
+      "ui/WOODLOT-PORTRAIT-CREDITS.md": {
+        "bytes_and_sha256": {
+          "bytes": 501,
+          "sha256": "4b6d9457e4f08106ff5261f497e74d0a00b2bde49d746754bcc4d32a8aaca71c"
+        },
+        "offset": 140704
+      },
+      "ui/fonts/NOTO-LICENSE.txt": {
+        "bytes_and_sha256": {
+          "bytes": 14712,
+          "sha256": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b"
+        },
+        "offset": 144448
+      },
+      "ui/fonts/ROYAL-FONT-CREDITS.md": {
+        "bytes_and_sha256": {
+          "bytes": 792,
+          "sha256": "6a6448664a3910e5a36f6fe1d7193633a2275a7e1f751d3a797533292c50353f"
+        },
+        "offset": 159168
+      }
+    }
+  },
+  "notice_order_exact": [
+    "art/REALM-THIRD-PARTY-NOTICES.txt",
+    "art/GODOT-COPYRIGHT.txt",
+    "art/LANDSCAPE-CREDITS.md",
+    "art/GODOT-LEGACY-NOTICES.txt",
+    "art/ASSET-CREDITS.md",
+    "art/GODOT-LICENSE.txt",
+    "art/frontier_donor/ASSET-CREDITS.txt",
+    "art/strongholds/stone-keep-ensemble-credits.txt",
+    "art/strongholds/forecourt/SOURCE-CREDITS.md",
+    "art/frontier_units/licenses/quaternius-ual2.txt",
+    "art/frontier_units/licenses/quaternius-outfits.txt",
+    "art/frontier_units/licenses/kaykit-animations.txt",
+    "art/frontier_units/licenses/quaternius-base.txt",
+    "art/frontier_units/licenses/quaternius-ual.txt",
+    "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+    "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+    "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+    "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+    "ui/WOODLOT-PORTRAIT-CREDITS.md",
+    "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+    "ui/fonts/NOTO-LICENSE.txt",
+    "ui/fonts/ROYAL-FONT-CREDITS.md"
+  ],
+  "notice_retry_current_failure": {
+    "actual_failed_artifact": 17882637111,
+    "actual_failed_log_artifact": 17881769363,
+    "actual_failed_log_outer": {
+      "bytes": 299547,
+      "sha256": "bb7d2194792178c0a9b6f8668d046c14941ba08f81e3ca4e238db023fe9a2ed1"
+    },
+    "actual_failed_outer": {
+      "bytes": 57773834,
+      "sha256": "60f92aa6a63f670ba9de496eb94443b578824294f8535a8199f16808bac36aaa"
+    },
+    "actual_failure_audit_sha256": "cac1706a71ea0e5a4d8eedb389ffd1671f46bce47afbf9e172ab39233581f3b9",
+    "actual_failure_joblog_sha256": "2fc02f3df26c81e2ee8140d5e0a1d9ba341d82885e0e9bb96be2b3309b84b649",
+    "exact_candidate_observed_order": [
+      "art/REALM-THIRD-PARTY-NOTICES.txt",
+      "art/GODOT-LEGACY-NOTICES.txt",
+      "art/LANDSCAPE-CREDITS.md",
+      "art/ASSET-CREDITS.md",
+      "art/GODOT-COPYRIGHT.txt",
+      "art/GODOT-LICENSE.txt",
+      "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+      "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+      "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+      "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+      "art/frontier_donor/ASSET-CREDITS.txt",
+      "art/strongholds/stone-keep-ensemble-credits.txt",
+      "art/strongholds/forecourt/SOURCE-CREDITS.md",
+      "art/frontier_units/licenses/quaternius-ual2.txt",
+      "art/frontier_units/licenses/quaternius-outfits.txt",
+      "art/frontier_units/licenses/kaykit-animations.txt",
+      "art/frontier_units/licenses/quaternius-base.txt",
+      "art/frontier_units/licenses/quaternius-ual.txt",
+      "ui/WOODLOT-PORTRAIT-CREDITS.md",
+      "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+      "ui/fonts/ROYAL-FONT-CREDITS.md",
+      "ui/fonts/NOTO-LICENSE.txt"
+    ],
+    "exact_expected_donor_order": [
+      "art/REALM-THIRD-PARTY-NOTICES.txt",
+      "art/GODOT-COPYRIGHT.txt",
+      "art/LANDSCAPE-CREDITS.md",
+      "art/GODOT-LEGACY-NOTICES.txt",
+      "art/ASSET-CREDITS.md",
+      "art/GODOT-LICENSE.txt",
+      "art/frontier_donor/ASSET-CREDITS.txt",
+      "art/strongholds/stone-keep-ensemble-credits.txt",
+      "art/strongholds/forecourt/SOURCE-CREDITS.md",
+      "art/frontier_units/licenses/quaternius-ual2.txt",
+      "art/frontier_units/licenses/quaternius-outfits.txt",
+      "art/frontier_units/licenses/kaykit-animations.txt",
+      "art/frontier_units/licenses/quaternius-base.txt",
+      "art/frontier_units/licenses/quaternius-ual.txt",
+      "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+      "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+      "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+      "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+      "ui/WOODLOT-PORTRAIT-CREDITS.md",
+      "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+      "ui/fonts/NOTO-LICENSE.txt",
+      "ui/fonts/ROYAL-FONT-CREDITS.md"
+    ],
+    "exact_failed_first_export_pck": {
+      "bytes": 57773672,
+      "sha256": "baa46b809ff3a300be039d74c9e6f88cc8d9962ea2225f369661c05a842446a7"
+    },
+    "exact_notice_block_bytes": 159968,
+    "exact_relative_offsets_and_raw": {
+      "art/ASSET-CREDITS.md": {
+        "actual_offset": 11040,
+        "exact": true,
+        "new": {
+          "bytes": 9350,
+          "sha256": "c84873d5d4a4302b05c2e55495985c5573f490edd861ec26063fc991ffac3f32"
+        },
+        "old": {
+          "bytes": 9350,
+          "sha256": "c84873d5d4a4302b05c2e55495985c5573f490edd861ec26063fc991ffac3f32"
+        },
+        "old_offset": 110832
+      },
+      "art/GODOT-COPYRIGHT.txt": {
+        "actual_offset": 20400,
+        "exact": true,
+        "new": {
+          "bytes": 99790,
+          "sha256": "b3330849267d56ddd3d62a513817506606c2195034411fe05859f0140bff9d8a"
+        },
+        "old": {
+          "bytes": 99790,
+          "sha256": "b3330849267d56ddd3d62a513817506606c2195034411fe05859f0140bff9d8a"
+        },
+        "old_offset": 6480
+      },
+      "art/GODOT-LEGACY-NOTICES.txt": {
+        "actual_offset": 6480,
+        "exact": true,
+        "new": {
+          "bytes": 2718,
+          "sha256": "764383beefaab35533bca4cf65654aeb4ef1a4a5a2f6074e5e4e98a56389ece2"
+        },
+        "old": {
+          "bytes": 2718,
+          "sha256": "764383beefaab35533bca4cf65654aeb4ef1a4a5a2f6074e5e4e98a56389ece2"
+        },
+        "old_offset": 108112
+      },
+      "art/GODOT-LICENSE.txt": {
+        "actual_offset": 120192,
+        "exact": true,
+        "new": {
+          "bytes": 1149,
+          "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80"
+        },
+        "old": {
+          "bytes": 1149,
+          "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80"
+        },
+        "old_offset": 120192
+      },
+      "art/LANDSCAPE-CREDITS.md": {
+        "actual_offset": 9200,
+        "exact": true,
+        "new": {
+          "bytes": 1829,
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3"
+        },
+        "old": {
+          "bytes": 1829,
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3"
+        },
+        "old_offset": 106272
+      },
+      "art/REALM-THIRD-PARTY-NOTICES.txt": {
+        "actual_offset": 0,
+        "exact": true,
+        "new": {
+          "bytes": 6469,
+          "sha256": "63e1c27889762f415442a128b06bf5a0796f76bddb159da2c944770b78e33751"
+        },
+        "old": {
+          "bytes": 6469,
+          "sha256": "63e1c27889762f415442a128b06bf5a0796f76bddb159da2c944770b78e33751"
+        },
+        "old_offset": 0
+      },
+      "art/frontier_donor/ASSET-CREDITS.txt": {
+        "actual_offset": 125584,
+        "exact": true,
+        "new": {
+          "bytes": 7377,
+          "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3"
+        },
+        "old": {
+          "bytes": 7377,
+          "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3"
+        },
+        "old_offset": 121344
+      },
+      "art/frontier_units/licenses/kaykit-animations.txt": {
+        "actual_offset": 138000,
+        "exact": true,
+        "new": {
+          "bytes": 1548,
+          "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9"
+        },
+        "old": {
+          "bytes": 1548,
+          "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9"
+        },
+        "old_offset": 133760
+      },
+      "art/frontier_units/licenses/quaternius-base.txt": {
+        "actual_offset": 139552,
+        "exact": true,
+        "new": {
+          "bytes": 806,
+          "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e"
+        },
+        "old": {
+          "bytes": 806,
+          "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e"
+        },
+        "old_offset": 135312
+      },
+      "art/frontier_units/licenses/quaternius-outfits.txt": {
+        "actual_offset": 137264,
+        "exact": true,
+        "new": {
+          "bytes": 728,
+          "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb"
+        },
+        "old": {
+          "bytes": 728,
+          "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb"
+        },
+        "old_offset": 133024
+      },
+      "art/frontier_units/licenses/quaternius-ual.txt": {
+        "actual_offset": 140368,
+        "exact": true,
+        "new": {
+          "bytes": 332,
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+        },
+        "old": {
+          "bytes": 332,
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+        },
+        "old_offset": 136128
+      },
+      "art/frontier_units/licenses/quaternius-ual2.txt": {
+        "actual_offset": 136928,
+        "exact": true,
+        "new": {
+          "bytes": 332,
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+        },
+        "old": {
+          "bytes": 332,
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+        },
+        "old_offset": 132688
+      },
+      "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt": {
+        "actual_offset": 124832,
+        "exact": true,
+        "new": {
+          "bytes": 748,
+          "sha256": "df11bf28c13a3dde19cb7d33a644e7ff01d1a9b247ebb7d2d15864f0394ec691"
+        },
+        "old": {
+          "bytes": 748,
+          "sha256": "df11bf28c13a3dde19cb7d33a644e7ff01d1a9b247ebb7d2d15864f0394ec691"
+        },
+        "old_offset": 139232
+      },
+      "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt": {
+        "actual_offset": 123264,
+        "exact": true,
+        "new": {
+          "bytes": 1553,
+          "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f"
+        },
+        "old": {
+          "bytes": 1553,
+          "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f"
+        },
+        "old_offset": 136464
+      },
+      "art/settlement/REALM-LOOKOUT-CREDITS.txt": {
+        "actual_offset": 121344,
+        "exact": true,
+        "new": {
+          "bytes": 1186,
+          "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee"
+        },
+        "old": {
+          "bytes": 1186,
+          "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee"
+        },
+        "old_offset": 138032
+      },
+      "art/settlement/SIEGE-WORKSHOP-CREDITS.txt": {
+        "actual_offset": 122544,
+        "exact": true,
+        "new": {
+          "bytes": 709,
+          "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb"
+        },
+        "old": {
+          "bytes": 709,
+          "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb"
+        },
+        "old_offset": 139984
+      },
+      "art/strongholds/forecourt/SOURCE-CREDITS.md": {
+        "actual_offset": 135936,
+        "exact": true,
+        "new": {
+          "bytes": 978,
+          "sha256": "56bb14717cbf34299fe66b53b758b05f2621da3d9241e52342287bb3cf8c1f24"
+        },
+        "old": {
+          "bytes": 978,
+          "sha256": "56bb14717cbf34299fe66b53b758b05f2621da3d9241e52342287bb3cf8c1f24"
+        },
+        "old_offset": 131696
+      },
+      "art/strongholds/stone-keep-ensemble-credits.txt": {
+        "actual_offset": 132976,
+        "exact": true,
+        "new": {
+          "bytes": 2949,
+          "sha256": "328bf369c648afc3621a9994bc0117798e1f1cc89c027c6ab54508e77da31db4"
+        },
+        "old": {
+          "bytes": 2949,
+          "sha256": "328bf369c648afc3621a9994bc0117798e1f1cc89c027c6ab54508e77da31db4"
+        },
+        "old_offset": 128736
+      },
+      "ui/REALM-COMMAND-PORTRAIT-CREDITS.md": {
+        "actual_offset": 141216,
+        "exact": true,
+        "new": {
+          "bytes": 3218,
+          "sha256": "4182be86f73cdcd197e1c3f5d8e85e4f1ce6f1903f2ea5ac73a953995e3801a1"
+        },
+        "old": {
+          "bytes": 3218,
+          "sha256": "4182be86f73cdcd197e1c3f5d8e85e4f1ce6f1903f2ea5ac73a953995e3801a1"
+        },
+        "old_offset": 141216
+      },
+      "ui/WOODLOT-PORTRAIT-CREDITS.md": {
+        "actual_offset": 140704,
+        "exact": true,
+        "new": {
+          "bytes": 501,
+          "sha256": "4b6d9457e4f08106ff5261f497e74d0a00b2bde49d746754bcc4d32a8aaca71c"
+        },
+        "old": {
+          "bytes": 501,
+          "sha256": "4b6d9457e4f08106ff5261f497e74d0a00b2bde49d746754bcc4d32a8aaca71c"
+        },
+        "old_offset": 140704
+      },
+      "ui/fonts/NOTO-LICENSE.txt": {
+        "actual_offset": 145248,
+        "exact": true,
+        "new": {
+          "bytes": 14712,
+          "sha256": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b"
+        },
+        "old": {
+          "bytes": 14712,
+          "sha256": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b"
+        },
+        "old_offset": 144448
+      },
+      "ui/fonts/ROYAL-FONT-CREDITS.md": {
+        "actual_offset": 144448,
+        "exact": true,
+        "new": {
+          "bytes": 792,
+          "sha256": "6a6448664a3910e5a36f6fe1d7193633a2275a7e1f751d3a797533292c50353f"
+        },
+        "old": {
+          "bytes": 792,
+          "sha256": "6a6448664a3910e5a36f6fe1d7193633a2275a7e1f751d3a797533292c50353f"
+        },
+        "old_offset": 159168
+      }
+    }
+  },
+  "old_uid_exact_no_delta": true,
+  "prior_last_two_uid_sidecars": {
+    "frontier_v17_crossroads_command_table.gd.uid": {
+      "actual_engine_roundtrip": false,
+      "bytes": 19,
+      "id": "981716998590434612",
+      "nonce": 0,
+      "sha256": "3c2e4f6ed41e4c7f714b6144afec286bd40e427c011a5f68f4d79f8ecf7bc88a",
+      "source": "frontier_v17_crossroads_command_table.gd",
+      "uid": "uid://n8s0ajrog57m"
+    },
+    "frontier_v17_crossroads_console_geometry_proposal.gd.uid": {
+      "actual_engine_roundtrip": false,
+      "bytes": 20,
+      "id": "9032039491855748702",
+      "nonce": 0,
+      "sha256": "9dcced1bdccb2f04abd056fcb12af0f19a500332dccbb7b630c1808afa96f192",
+      "source": "frontier_v17_crossroads_console_geometry_proposal.gd",
+      "uid": "uid://d1xgmuxh83qti"
+    }
+  },
+  "prospective_donor_source_commit": "d90ef7f46d98d9d497ec11cff293962f77b11280",
+  "prospective_donor_source_tree": "df909599979c9aa1ee352739ac68141a961350bf",
+  "publish": false,
+  "release_ready": false,
+  "reserved_uid_ids": [
+    "19054937793632584",
+    "25066329519429733",
+    "36414529132645686",
+    "39204755473176086",
+    "46900655620780317",
+    "61207740767531340",
+    "62274840755927135",
+    "69019494839517010",
+    "78536585967539405",
+    "96872620220140724",
+    "105280872889679055",
+    "106317372388363564",
+    "113181093794884541",
+    "118424661930503433",
+    "123258860407804369",
+    "137202525659462091",
+    "151745348702224612",
+    "172318146840662137",
+    "172983605113937919",
+    "175319103993938252",
+    "179522954687462538",
+    "196235901745779206",
+    "205411392687297135",
+    "208418582514813013",
+    "244175595763140272",
+    "251405968819624051",
+    "258481388030834106",
+    "263968323402455706",
+    "264178842379599834",
+    "264825200123293964",
+    "266229616942202984",
+    "279123178643606238",
+    "280474239875626762",
+    "290027627562392815",
+    "292626987141302842",
+    "306778531211262587",
+    "311199006859975267",
+    "351318996007488297",
+    "369696660580415536",
+    "390454255171274233",
+    "406138048151193434",
+    "421139850311937065",
+    "429461761744859278",
+    "435195807129893418",
+    "438925909368845329",
+    "443913148005289632",
+    "460612002896665546",
+    "463873202300174959",
+    "502400701902679170",
+    "522133021175927851",
+    "524082484568810758",
+    "536465359284812299",
+    "554113045433210383",
+    "554917027957454788",
+    "569695492261840735",
+    "575497411381364328",
+    "590317487885908345",
+    "592980560382414849",
+    "606762457455819340",
+    "620283106017252422",
+    "656079768677697472",
+    "657455659102343774",
+    "669898225308469056",
+    "672469167964126741",
+    "673375391406968396",
+    "693804809905065905",
+    "694393363943232201",
+    "696221231885449090",
+    "709567991699172099",
+    "723991721080084294",
+    "738912663210179288",
+    "739815710823912158",
+    "748780907085641336",
+    "753690911631425442",
+    "765978283731666224",
+    "778862961152794641",
+    "787735533407651707",
+    "790351797689765564",
+    "792171713081078417",
+    "819474596591720130",
+    "845470951460768806",
+    "856363216043495279",
+    "857537403947190957",
+    "859143749125080333",
+    "865297942277268839",
+    "868696883109107513",
+    "901489491601113208",
+    "906819442301936162",
+    "918282480881426226",
+    "923394239176545035",
+    "927212991367923351",
+    "927775376166240849",
+    "954773419090069885",
+    "965108931402482991",
+    "966008566217481122",
+    "972433655189924556",
+    "972797067783033415",
+    "982970173252727198",
+    "1017599723325977509",
+    "1019240892291463517",
+    "1029832115195286828",
+    "1040447406688906725",
+    "1041004728894004556",
+    "1043274851446245919",
+    "1056416772622569775",
+    "1070470484018677426",
+    "1075573081209746906",
+    "1078489790203667221",
+    "1085946384068277066",
+    "1088778377840595903",
+    "1099962510634474672",
+    "1117160775362620968",
+    "1118930792089123253",
+    "1119912072722006802",
+    "1121626005603114567",
+    "1130660614608548856",
+    "1132704688891011810",
+    "1133096460476726055",
+    "1134277523148812307",
+    "1138090042747812492",
+    "1168822270221130108",
+    "1174075041665509109",
+    "1174892055214852687",
+    "1180841415723070772",
+    "1182348716857999694",
+    "1195014672238969471",
+    "1196140071433113910",
+    "1204599316669460086",
+    "1208769885269835721",
+    "1212557732402757755",
+    "1213787249704515273",
+    "1233196665351008311",
+    "1247393187694546436",
+    "1260012330519402163",
+    "1265549149394435325",
+    "1273287286146281582",
+    "1289980606491883178",
+    "1290411807833643371",
+    "1323989497648052252",
+    "1364343059667011395",
+    "1392923110547827503",
+    "1398842489782842932",
+    "1406088620276010213",
+    "1434327981636112472",
+    "1490218664646945122",
+    "1491490659815256310",
+    "1501135446709967094",
+    "1503041442385211167",
+    "1511412427250372332",
+    "1516918346800117336",
+    "1517962985390127348",
+    "1524964008411811007",
+    "1565414718861103828",
+    "1569554707119997028",
+    "1578145628328894445",
+    "1592287943681292159",
+    "1612653974575588233",
+    "1641822581803931838",
+    "1646579653112644096",
+    "1655842661066795583",
+    "1691020189025248964",
+    "1695955735022134563",
+    "1696408143078038931",
+    "1697309029013784964",
+    "1700979355207352996",
+    "1707177379946975653",
+    "1722052812653590935",
+    "1723161964846092390",
+    "1723669746671970598",
+    "1731475681864711203",
+    "1733555256903733582",
+    "1739937098533797972",
+    "1743735841229564173",
+    "1765743219557751832",
+    "1767119239923981752",
+    "1772552301900934635",
+    "1795586566323130048",
+    "1820847424544429061",
+    "1830652740299811028",
+    "1843595936208303615",
+    "1849435036529092108",
+    "1870496233605535473",
+    "1881437611667994129",
+    "1889635188310403929",
+    "1903205371304524283",
+    "1925695133750358818",
+    "1931868572904220788",
+    "1934839200380429316",
+    "1937950833628264054",
+    "1950237228181562187",
+    "1960145124657983450",
+    "1988642705664109432",
+    "1995507946871892025",
+    "2000612449182959477",
+    "2003395932038055165",
+    "2023257223543824596",
+    "2058775586283479878",
+    "2063425840516931241",
+    "2081532366469292591",
+    "2104008836203150825",
+    "2112261502211713393",
+    "2128713166737243727",
+    "2180593797688803260",
+    "2206062390461251479",
+    "2214037659363006084",
+    "2214613322781562152",
+    "2236186101088369565",
+    "2237406032346960472",
+    "2256091886926690054",
+    "2256703959915060406",
+    "2258621210039533419",
+    "2301643190812898144",
+    "2303555832662682159",
+    "2333782887664300220",
+    "2359382006633401821",
+    "2372166771883484883",
+    "2375462870944706437",
+    "2376657537212283922",
+    "2405497499500687762",
+    "2405636401426311146",
+    "2407486678432808390",
+    "2407889152660975474",
+    "2438305566428755086",
+    "2466552011432761748",
+    "2467187754996862306",
+    "2470341579942514043",
+    "2503490373002682746",
+    "2510405365292781334",
+    "2523344634072377864",
+    "2524875787229884761",
+    "2534024274327354774",
+    "2552165890054383354",
+    "2557616217310056774",
+    "2558272934732643726",
+    "2565046243731820968",
+    "2568678999020585410",
+    "2608857416313327477",
+    "2610319710085402513",
+    "2613549044460541859",
+    "2648241429905716355",
+    "2666186046463938105",
+    "2671937764537205692",
+    "2673269363292833097",
+    "2678180307923252059",
+    "2705545733871677431",
+    "2710968722792870068",
+    "2721792927734392604",
+    "2723864451588901775",
+    "2735232006491504092",
+    "2755098864809247823",
+    "2766708974982493065",
+    "2771855130491495953",
+    "2777439302597565545",
+    "2778505488307863960",
+    "2796623914620756881",
+    "2797915603007318971",
+    "2798041507433692357",
+    "2802862545187310163",
+    "2807554886816830010",
+    "2815696340396913210",
+    "2819189431301266702",
+    "2821526981333931167",
+    "2851483288849217472",
+    "2862260046344137963",
+    "2869763334300812720",
+    "2885287066694862316",
+    "2887240969142454579",
+    "2913840488515684119",
+    "2929058171936054516",
+    "2931673125634194928",
+    "2959078988751303529",
+    "3002865946325605015",
+    "3010285147699323451",
+    "3024111556994903199",
+    "3024382842143890454",
+    "3034814527209316334",
+    "3056197556039799993",
+    "3069757326493155325",
+    "3072206226386141577",
+    "3073177604654281505",
+    "3074411887531256422",
+    "3098232896588232069",
+    "3108844162356349263",
+    "3111844169892053616",
+    "3143924468651176796",
+    "3148705096545285276",
+    "3154801619053304389",
+    "3179309984705038190",
+    "3185049440709947305",
+    "3196101398191692069",
+    "3205691553923020365",
+    "3244373244414471739",
+    "3250328408886393073",
+    "3250956411956248228",
+    "3268355781358340441",
+    "3276662273471637331",
+    "3280134963454374311",
+    "3280156718600012495",
+    "3280431517412051496",
+    "3283465815298650461",
+    "3284180445851381764",
+    "3286741103504320511",
+    "3302520222917739099",
+    "3318658078429390236",
+    "3327739644451458746",
+    "3335079265712595813",
+    "3335827340104757312",
+    "3340157199446012090",
+    "3344754117419527498",
+    "3367745746090899005",
+    "3401876032709755031",
+    "3414071291979591199",
+    "3486021042980061907",
+    "3488255790263515144",
+    "3491776401708958906",
+    "3509069439706616490",
+    "3519151342864678813",
+    "3527786299429233313",
+    "3530939562497697537",
+    "3550685640224542034",
+    "3559478377365944818",
+    "3569855690759264728",
+    "3575259739435960731",
+    "3584138972374039851",
+    "3588854819675961856",
+    "3592288388267085387",
+    "3593005613575753218",
+    "3603785010984284605",
+    "3605880576007067541",
+    "3623059672254455255",
+    "3637376555303554822",
+    "3658199732587363805",
+    "3670660478822475442",
+    "3672033855893219444",
+    "3674268197749546305",
+    "3725143981444823582",
+    "3731148185214159557",
+    "3763722611665452670",
+    "3764108590574363882",
+    "3767813299765612126",
+    "3785734529278165246",
+    "3797678292132240160",
+    "3802083785575202812",
+    "3802760500588252211",
+    "3817365458273526406",
+    "3854260000453668799",
+    "3877685931510734495",
+    "3887636178096818703",
+    "3924890349934553608",
+    "3929020626202612695",
+    "3963299103706082117",
+    "3983448259281636549",
+    "3985628520321315526",
+    "3993607633864317436",
+    "3996179388256475532",
+    "3999829939351067330",
+    "4033410820579302645",
+    "4037213117042521002",
+    "4046070457960557050",
+    "4048190476204948609",
+    "4049913384816913995",
+    "4053826172206230637",
+    "4067342210864587051",
+    "4068755729918341437",
+    "4073315858286162838",
+    "4084464393732315059",
+    "4089621516044879381",
+    "4091954312211526063",
+    "4092775998210041109",
+    "4102776400199994332",
+    "4105037001330689011",
+    "4128731158443820945",
+    "4181191010762883344",
+    "4184025639874452820",
+    "4184667232012159799",
+    "4202489493006301910",
+    "4209066475102136089",
+    "4213899361825691889",
+    "4255396576079088852",
+    "4266321574597680190",
+    "4267005375350390847",
+    "4271982438881636758",
+    "4275134867899256128",
+    "4290334482855917618",
+    "4300120432818635224",
+    "4303305281782645420",
+    "4320042818758441446",
+    "4347508899270745109",
+    "4350732504344719034",
+    "4357358247443016158",
+    "4366288516744588057",
+    "4384829845300297413",
+    "4407548190244855450",
+    "4409904628172340691",
+    "4451197727659126330",
+    "4484441746331365604",
+    "4493001753617277273",
+    "4499181050639573507",
+    "4500081457231274570",
+    "4558076007553845245",
+    "4560066166325949983",
+    "4562898291449334228",
+    "4565428201747692042",
+    "4576602958819780842",
+    "4590228422980039170",
+    "4590504017594281211",
+    "4593164844478253079",
+    "4599646069581645346",
+    "4601035903810263958",
+    "4602209172691880145",
+    "4606021820591455016",
+    "4618443882691899908",
+    "4631319568377013341",
+    "4639645839079775915",
+    "4670733527355671150",
+    "4677546849227391346",
+    "4700052199538404470",
+    "4706374785544382692",
+    "4738781192822790635",
+    "4744929995503934537",
+    "4749950973430801533",
+    "4761396379468366047",
+    "4773122158253658702",
+    "4850025765145511737",
+    "4869758351458533354",
+    "4874297617618669607",
+    "4875941923051206209",
+    "4883717111383594347",
+    "4915731899446223143",
+    "4927823056949660126",
+    "4936219487789546970",
+    "4951691386633601419",
+    "4953308137288052751",
+    "4968071061964518866",
+    "4972248256226822899",
+    "4983076751911489406",
+    "4985733423077001882",
+    "5008413003809770552",
+    "5038571593158575509",
+    "5039343642935683812",
+    "5048150185097224779",
+    "5048971117559450005",
+    "5049684998817918894",
+    "5052727763190559021",
+    "5073499813436889306",
+    "5082988897754794056",
+    "5104385569910106474",
+    "5108022883869099537",
+    "5114018018121964644",
+    "5129294777136111008",
+    "5135178851409540296",
+    "5144821773486455626",
+    "5144933751824333499",
+    "5147490109426577212",
+    "5151788868904521104",
+    "5164988677928451330",
+    "5165989688847375715",
+    "5168067337236112567",
+    "5168847984916267033",
+    "5171788084047955773",
+    "5175377272368371022",
+    "5199486400163870372",
+    "5205077786475161762",
+    "5206035539529865531",
+    "5212182582766118739",
+    "5216890493282002676",
+    "5235598442047328039",
+    "5260244506235545867",
+    "5282332313777981620",
+    "5284636445901808619",
+    "5297346773898828852",
+    "5303640872850049381",
+    "5303748039686831475",
+    "5330725631648974306",
+    "5332817652449206971",
+    "5350350212606490694",
+    "5363883318528676291",
+    "5365773135552669219",
+    "5371932109308687929",
+    "5374481002099209355",
+    "5416502515680556042",
+    "5426293821526004918",
+    "5437212788733695867",
+    "5438378011492167285",
+    "5448625937912375938",
+    "5450868261115261011",
+    "5464369141244409391",
+    "5467350305294386929",
+    "5471749403176286825",
+    "5477997004332625185",
+    "5483063834160174690",
+    "5489221302225263913",
+    "5497052715205503379",
+    "5504499563243668293",
+    "5506747375477254853",
+    "5507379132797010531",
+    "5545583952616142598",
+    "5546910333325477497",
+    "5557066239693517627",
+    "5562210204386141173",
+    "5565436470762303196",
+    "5576429805494741377",
+    "5578334089795546991",
+    "5591626653642432822",
+    "5594488577329077843",
+    "5598267641901192735",
+    "5603753757784119968",
+    "5634646854011716271",
+    "5638408580311812121",
+    "5639289555493842140",
+    "5656603601650658029",
+    "5657143892747242136",
+    "5659242452255347032",
+    "5666636292963859237",
+    "5671848134811911650",
+    "5690961498261480924",
+    "5713000681239223733",
+    "5716444490094440398",
+    "5750141203576888319",
+    "5773331672554802102",
+    "5778648611423293296",
+    "5801122653389325294",
+    "5805001011223835504",
+    "5810364525971082203",
+    "5826574892613191858",
+    "5830396491102768447",
+    "5836093052678804373",
+    "5842232697454715095",
+    "5854392955478447094",
+    "5859146121789652726",
+    "5861393500683355993",
+    "5876103094681237171",
+    "5886384219130069465",
+    "5893826242724011099",
+    "5894021806630500053",
+    "5901017856199929555",
+    "5919371849680857431",
+    "5926406540097560644",
+    "5945658915042256966",
+    "5964391399051849241",
+    "5972485116632829558",
+    "5977369085564331304",
+    "5990423131616894731",
+    "5991564981780126996",
+    "6014341761850938482",
+    "6015196321529972036",
+    "6017972264637877987",
+    "6041778547238360424",
+    "6053767832189511116",
+    "6063826774907290737",
+    "6067155247139495463",
+    "6083940059544124560",
+    "6090645073959569997",
+    "6099476420709126554",
+    "6107479139933748756",
+    "6115356716023304367",
+    "6150221816558011075",
+    "6163702926224437390",
+    "6173999010754041236",
+    "6180210086694800508",
+    "6187958180784907864",
+    "6199302200200285213",
+    "6206006326617878769",
+    "6210215170759966520",
+    "6211770361785165961",
+    "6219011013884262247",
+    "6222337794214851980",
+    "6223888293757086903",
+    "6224817436236253049",
+    "6227536798339520064",
+    "6230008073262672746",
+    "6233207894678072984",
+    "6238686001197311986",
+    "6239068711747052744",
+    "6254737380718219550",
+    "6254749823032025834",
+    "6262535104073123870",
+    "6280377001938816393",
+    "6282829700710001107",
+    "6283417016623806927",
+    "6293887138417272391",
+    "6306514370431377876",
+    "6314775507129605962",
+    "6332383234837781004",
+    "6339889105435167922",
+    "6342490268382827134",
+    "6353969808421709350",
+    "6356137984141091209",
+    "6359544161471444359",
+    "6367389945670868068",
+    "6368333042543695553",
+    "6370941216864615684",
+    "6387062429880259283",
+    "6406953924701059198",
+    "6442971780194799889",
+    "6453518035176726025",
+    "6454807808182707788",
+    "6458049667034560052",
+    "6459208454078501305",
+    "6469006099717323180",
+    "6472862494251364073",
+    "6473998042808699251",
+    "6479929680568062686",
+    "6494679901466414872",
+    "6507191958042184552",
+    "6511189576860141245",
+    "6528231048619740890",
+    "6537698150957457688",
+    "6592819856196096788",
+    "6598306119044205366",
+    "6603161622530960220",
+    "6607869921164421349",
+    "6615784525536830565",
+    "6617624147114062193",
+    "6620342079338924652",
+    "6623505186979855149",
+    "6637337915186237639",
+    "6649366486961077594",
+    "6654981453479706244",
+    "6679307292591921984",
+    "6691706244010966031",
+    "6697204203899972191",
+    "6735578797237170155",
+    "6740857835216640868",
+    "6744277030285086332",
+    "6746681129830746142",
+    "6761707838489230924",
+    "6763109828918250251",
+    "6779080251581109432",
+    "6790188207430897167",
+    "6800693855438485825",
+    "6801813535094841677",
+    "6809505422518424162",
+    "6809669025205552302",
+    "6825917105295278539",
+    "6830206636059791766",
+    "6839182118322930567",
+    "6841241197951299048",
+    "6864721299881777659",
+    "6903987561588021256",
+    "6921027074094038917",
+    "6927080200599623881",
+    "6973495640859922540",
+    "6979219749507522935",
+    "7012380752658207301",
+    "7025080524734798821",
+    "7033875359289735426",
+    "7045212955726346306",
+    "7067126496420654823",
+    "7083394005286496403",
+    "7090591812654446235",
+    "7091706696518390177",
+    "7097540162636914023",
+    "7111848773105725335",
+    "7125945372662745672",
+    "7128736110473624039",
+    "7132621825859876831",
+    "7152183871467175386",
+    "7182061999999531347",
+    "7190146612455248011",
+    "7190913756207031806",
+    "7193891148586746361",
+    "7199035532692731983",
+    "7243382874398063447",
+    "7245618677713775341",
+    "7255224076024839303",
+    "7282687254947773755",
+    "7290458820706104359",
+    "7296991323210344799",
+    "7297231511273069882",
+    "7316960118162087793",
+    "7319984274170577668",
+    "7329332836411020366",
+    "7330992010969201526",
+    "7344223839082534562",
+    "7350758069013353955",
+    "7353963565775828769",
+    "7360331286723812857",
+    "7381003432322983508",
+    "7383669572468048336",
+    "7388332822410140799",
+    "7400751135288515095",
+    "7404280308122087846",
+    "7415536123665703949",
+    "7436709295214564379",
+    "7459176072234103446",
+    "7476256757077090424",
+    "7487862931383831251",
+    "7489766758565690326",
+    "7492935706539274261",
+    "7524799232396430598",
+    "7526887634333096582",
+    "7533196245420615608",
+    "7548149777797375616",
+    "7555810834204712115",
+    "7558050542445042987",
+    "7558934105569305307",
+    "7561735355366731954",
+    "7568237904511840724",
+    "7584445404970925446",
+    "7616209341852291399",
+    "7618893715781394702",
+    "7619829644652668255",
+    "7621809767947213107",
+    "7638552339873946020",
+    "7640825027589049620",
+    "7643615262425701950",
+    "7647428953188914046",
+    "7649797095685924256",
+    "7656612629710215589",
+    "7662456251598534925",
+    "7692641731654961433",
+    "7696439502339468331",
+    "7707256484798514229",
+    "7724948427455065178",
+    "7726309925283166344",
+    "7734972472899114923",
+    "7765094644459596926",
+    "7777611500182054801",
+    "7782997581779617754",
+    "7818770980818706750",
+    "7819621165507190902",
+    "7820824538524079132",
+    "7833399695039574595",
+    "7834752596967610953",
+    "7835272625415534473",
+    "7843174624913385343",
+    "7855365310208398400",
+    "7866785067122827373",
+    "7901222760798571619",
+    "7914977231475540050",
+    "7917621663104276147",
+    "7926726044025122989",
+    "7926744246233448231",
+    "7935785977375960616",
+    "7950767097128057617",
+    "7952507683589955560",
+    "7961042417425781519",
+    "7961507372615843048",
+    "7961574943653401470",
+    "7966707851014836668",
+    "7973808725405530119",
+    "8018155613448329076",
+    "8019131205471130688",
+    "8035624642377088990",
+    "8039310191502898108",
+    "8056271133512072814",
+    "8065098023617923065",
+    "8071267453619932974",
+    "8072405770139789986",
+    "8087038892964372897",
+    "8115186039608239891",
+    "8128046076539769315",
+    "8135079976368171270",
+    "8141718834912056077",
+    "8154695435819553884",
+    "8156719434769659939",
+    "8159356682289025786",
+    "8166476230556944514",
+    "8179781238547149458",
+    "8180104517390906467",
+    "8195814327903132988",
+    "8219257188599094969",
+    "8232318249778171075",
+    "8232621800522678839",
+    "8254236382362990415",
+    "8283185003067681744",
+    "8287513062582319384",
+    "8288494025930825862",
+    "8307925297139420663",
+    "8324265312003235282",
+    "8353720056955153478",
+    "8375382926886031368",
+    "8396648702982452924",
+    "8460318445540409587",
+    "8462135109704728751",
+    "8506476589614064483",
+    "8509958760455756377",
+    "8510501706546531512",
+    "8514523733034578672",
+    "8515331894540936076",
+    "8533308874199149160",
+    "8537096225669541498",
+    "8540118812149352688",
+    "8546945546988427034",
+    "8560049227337511049",
+    "8563386938345629833",
+    "8580902176120159280",
+    "8582733187216511669",
+    "8607495577866623347",
+    "8648645588274575833",
+    "8653663133514102891",
+    "8661389109977131457",
+    "8670925825149856758",
+    "8701958058092210073",
+    "8708175856754902170",
+    "8721877965456071332",
+    "8730186575285412682",
+    "8737516689964372026",
+    "8751038233483465706",
+    "8754256355385663367",
+    "8755974325715047028",
+    "8787720619356855427",
+    "8788709556783393229",
+    "8808007351202769467",
+    "8832675369317934048",
+    "8846262870344189785",
+    "8862652612033706566",
+    "8886188192772536001",
+    "8887452992128042978",
+    "8894673768387419227",
+    "8895160433836640265",
+    "8905775991455021444",
+    "8909418947418684061",
+    "8916882176785818308",
+    "8948227770934626320",
+    "8961949067965042114",
+    "8964540766510753753",
+    "8980286751290899354",
+    "8987942640131935623",
+    "9019671535793388526",
+    "9022412727844065213",
+    "9041464624468878651",
+    "9068131143320522313",
+    "9103281256908405754",
+    "9121955294121179945",
+    "9175800883106970138",
+    "9207093227745554461",
+    "9210395474251495704",
+    "9214775948733333342",
+    "9221400127968443441",
+    "981716998590434612",
+    "9032039491855748702"
+  ],
+  "schema": "vc-civic-crossroads-r159b-lifetime-exact-native-notice-retry-v1",
+  "source_commit": "50ac3de6cc1485c355633e787e4d1943082251fa",
+  "source_count": 1736,
+  "source_manifest_sha256": "7b067dc67a74bd96130acf57bbfc7032c45565713be7ec7d5d23ae0ef29ce55b",
+  "source_tree": "090764ff6eaf672d1fe42145887e2b05776671cc"
+}
