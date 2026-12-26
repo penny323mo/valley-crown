@@ -1,0 +1,60 @@
+name: R210b actual 4P paid village native capture parse-scope correction (private controlled simulation)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r210b-paid-village-visible-names/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r210b-paid-village-visible-names
+  cancel-in-progress: false
+jobs:
+  actual-paid-village-visible:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole approval marker, private research source pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r210b-paid-village-visible-names/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r210b-paid-village-visible-names
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r210b-private-paid-village-visible-names-activation/1' and p['private'] and not p['public'] and not p['actual_candidate_gameplay']
+          assert p['sha256_manifest']==h('SHA256SUMS') and p['exact_native_source_manifest']==h('native-SHA256SUMS')
+          PY
+      - name: Actual immutable ordinary Timber geometry, real same actual paid opening and native snapshot, no original model replacement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r210b-paid-village-visible-names/run-hosted.sh "$RUNNER_TEMP/r210b-paid-village-visible-names"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r210b-actual-4-paid-village-native-visible-names-private-not-public
+          path: |
+            ${{ runner.temp }}/r210b-paid-village-visible-names/artifact-meta.json
+            ${{ runner.temp }}/r210b-paid-village-visible-names/run-meta.json
+            ${{ runner.temp }}/r210b-paid-village-visible-names/job-meta.json
+            ${{ runner.temp }}/r210b-paid-village-visible-names/results/packer.log
+            ${{ runner.temp }}/r210b-paid-village-visible-names/results/overlay.sha256
+            ${{ runner.temp }}/r210b-paid-village-visible-names/results/actual-*/receipt.json
+            ${{ runner.temp }}/r210b-paid-village-visible-names/results/actual-*/actual.log
+            ${{ runner.temp }}/r210b-paid-village-visible-names/results/actual-*/actual.exit
+            ${{ runner.temp }}/r210b-paid-village-visible-names/results/actual-*/actual-native-before-paid.png
+            ${{ runner.temp }}/r210b-paid-village-visible-names/results/actual-*/actual-native-packet.json
+            ${{ runner.temp }}/r210b-paid-village-visible-names/results/actual-*/actual-native-same-state.png
+          if-no-files-found: warn
+          retention-days: 14
