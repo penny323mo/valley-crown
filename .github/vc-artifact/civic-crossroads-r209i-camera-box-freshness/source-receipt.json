@@ -1,0 +1,20 @@
+{
+  "actual_camera_gate_timeout_ms": 30000,
+  "actual_prior_pinch_accepted_ids": [
+    4,
+    5,
+    6
+  ],
+  "actual_prior_strict_camera_pass": false,
+  "actual_r209h_webgpu_scope_sha256": "64dbbc987af6f818b08457f5a4b53515321926409a856d5fd4e43b6d2999e446",
+  "camera_hold_never_full_pass": true,
+  "exact_original_predicate_retained": true,
+  "independent_box_if_actual_current_scene_aligned": true,
+  "new_runner": {
+    "run-actual-combined-webgl2.CANDIDATE.cjs": "7e02390cc4d2cd3b63d0e45d3635a981644a64be234cf6b290c050117089c1c3",
+    "run-actual-combined-webgpu.CANDIDATE.cjs": "6a1afd6cf7fbae2b144b9dc2abb467fab0fbe349b32e3d703e7db2235176d250"
+  },
+  "public": false,
+  "schema": "vc-r209i-exact-actual-camera-predicate-observability-source-only-v1",
+  "source_only": true
+}
