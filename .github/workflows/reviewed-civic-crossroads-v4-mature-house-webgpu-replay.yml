@@ -1,0 +1,69 @@
+name: Actual private V4 paid house close WebGPU visual pair
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-v4-mature-house-webgpu-replay/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-v4-mature-house-webgpu-replay
+  cancel-in-progress: false
+jobs:
+  actual-native-replay-pair:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 35
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private replay marker and immutable qualified native close source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-v4-mature-house-webgpu-replay/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-v4-mature-house-webgpu-replay
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          a=json.load(open('approved.json'));p=json.load(open('actual-native-replay-pins.json'))
+          assert a['schema']=='vc-private-actual-v4-native-paid-house-replay-webgpu/1' and a['private'] and not a['public'] and not a['playable'] and not a['live_gameplay'] and a['checksum_manifest_sha256']==H('SHA256SUMS') and a['actual_native_packet_sha256']==p['actual_native_full_packet_sha256']=='a68a3bd8c1dfb2ea90b0fbe4c8be63845327f1c7b270360f0a2c3beb2ab35aca' and p['independent_native_audit_sha256']=='1e21eb1535fcfcdc43b8e6656ce5d17cecfdfb18fe064219afbb670f4d5ab18b' and p['actual_native_only'] and not p['public']
+          PY
+      - name: Exact immutable V4 current source assets and actual private native replay materialization
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-v4-mature-house-webgpu-replay/run-hosted.sh "$RUNNER_TEMP/v4-native-house-pair"
+      - name: Actual signed stock Chrome WebGPU same native current close paid housing before-after
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-v4-mature-house-webgpu-replay/run-browser.ps1 -Source .github/vc-artifact/civic-crossroads-v4-mature-house-webgpu-replay -Out (Join-Path $env:RUNNER_TEMP 'v4-native-house-pair')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-v4-mature-paid-house-actual-native-replay-webgpu-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/v4-native-house-pair/*-meta.json
+            ${{ runner.temp }}/v4-native-house-pair/actual-materialization.json
+            ${{ runner.temp }}/v4-native-house-pair/materialized/pair-runtime-manifest.json
+            ${{ runner.temp }}/v4-native-house-pair/materialized/actual-native-close/independent-native-close-audit.json
+            ${{ runner.temp }}/v4-native-house-pair/actual-stock-chrome.json
+            ${{ runner.temp }}/v4-native-house-pair/actual-*-browser.log
+            ${{ runner.temp }}/v4-native-house-pair/actual-*-browser.exit
+            ${{ runner.temp }}/v4-native-house-pair/actual/old/receipt.json
+            ${{ runner.temp }}/v4-native-house-pair/actual/new/receipt.json
+            ${{ runner.temp }}/v4-native-house-pair/actual/old/*.png
+            ${{ runner.temp }}/v4-native-house-pair/actual/new/*.png
+            ${{ runner.temp }}/v4-native-house-pair/actual/independent-actual-pair.json
+          if-no-files-found: warn
+          retention-days: 14
