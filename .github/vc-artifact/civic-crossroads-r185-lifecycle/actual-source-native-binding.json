@@ -1,0 +1,56 @@
+{
+  "actual_commit_sha": "3c50669cf20c49acfa29e36eade797a843fa0f98715fa4da2e722544fb3c6887",
+  "actual_full_tree_readback_sha": "166325dd1032b6b880b069ff430b8edd03210aa76e7211aec9322f036227bab2",
+  "actual_ref_sha": "e10de60b032e6b490f6a79380e48a57436200c1ac1d2322ff2fdda559c21197f",
+  "actual_source_commit": "c1642d42d5de4f04ad188dc77fd18317fdbab463",
+  "actual_source_tree": "5219dfe03ae8baf5aa497013cb1766a1a8c76251",
+  "added": 0,
+  "current_commit_receipt_sha": "f5e91a191d2660a1b5233510825b1614508df8b4a13348fc785f61e8179bb0ba",
+  "current_main": "bb941e7de7119408aba1940292fe408fd11e11b6",
+  "current_main_leaves": 5199,
+  "current_main_tree": "5af1fedd2fc0e8507073735e86341cf6b2ac63a7",
+  "current_rebuild_tree": "b69994fddd756304df177cd26d93ac42eec20183",
+  "current_recursive_tree_receipt_sha": "b77f9c4cb0becedbb9c9ca1c8a4179b153be069f715cc0248229e521ca368da2",
+  "current_ref_receipt_sha": "131b23ff1bb52c865d856f12193da2c2222c1d3af35a43ace59d74265b2be951",
+  "default_host_absent_no_bridge": true,
+  "deleted": 0,
+  "native_arms": [
+    {
+      "actual_pass_checks": 73,
+      "lineage": 2,
+      "native_log_sha256": "8f126f8f1a98de6c624780215b765b442de2bc986940e421ac840ece9d5559fb",
+      "pck_sha256": "fb21f3e1d2f57aee2eb59c5cad8176fe59b24245a7d0ea80ed3a7fe914d5c13d",
+      "receipt_sha256": "6a04c9a62ab1c543f6ce45f62d2b9f0de26949726a304dab5add4868e4a2843f"
+    },
+    {
+      "actual_pass_checks": 73,
+      "lineage": 3,
+      "native_log_sha256": "823c3f3c2e252947bc9aa920626b91f2aae491210c4b65242035f057493402a2",
+      "pck_sha256": "fb21f3e1d2f57aee2eb59c5cad8176fe59b24245a7d0ea80ed3a7fe914d5c13d",
+      "receipt_sha256": "ff19ac1dbf2ce57a8c4ae2f6454a73e22db0feecd4d9d7e4c2b50e4cdf4a7c90"
+    }
+  ],
+  "native_checks": 146,
+  "official_exact_46_prior_scene_bytes_required": true,
+  "official_expected_changed_existing_PCK_entries": [
+    "frontier_v21_crossroads_webgpu_bridge.gdc"
+  ],
+  "official_expected_new_PCK_entries": [],
+  "official_expected_pck_entries": 1743,
+  "official_expected_uid_count": 840,
+  "official_expected_unchanged_other_old_PCK_entries": 1742,
+  "old_official_artifact_pin_sha": "be8edaab8d8ba3d8e51de62df902f2a7bf0adb27fbb35a9165ca9946efb8c2da",
+  "preserved_old_leaves": 5198,
+  "prior_authoritative_model_ai_slots_unchanged": true,
+  "publication": false,
+  "qa_script_excluded": true,
+  "replaced": 1,
+  "runtime_change_only_one_script": true,
+  "source_delta_sha": "2fa7227c529f6540ea17fe16c3cceaf369044ebe757c6619b95e073def1fd129",
+  "source_manifest_sha": "ceb85bc745f13ca642d0185d931b62e1a10afd00714597a6486bfec13a068bda",
+  "status": "PROSPECTIVE_SOURCE_ONLY_ACTUAL_NATIVE_TWO_LINEAGES_146_CHECKS",
+  "target_leaves": 5199,
+  "target_rebuild_tree": "d32dfb450a3277c94e1cda84bf6176d683046de4",
+  "target_tree_if_exact_lease_unchanged": "5219dfe03ae8baf5aa497013cb1766a1a8c76251",
+  "tree_request_sha": "c45aebaef6a182cec530f3d08a4adde8b05c88fdae2a8aea9d472bd562c2d25c"
+}
