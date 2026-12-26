@@ -1,0 +1,114 @@
+{
+  "activation": "3966b5cd7a5befb1a317288058d77faacdabf766",
+  "actual_webgpu_opening_both": true,
+  "arms": [
+    {
+      "actual_checks": 21,
+      "actual_isolated_saves_unchanged": true,
+      "actual_live_actor_count": 9,
+      "actual_live_draws": 171,
+      "actual_live_nonwood_near_camera_rendered": 4,
+      "actual_live_screenshot": {
+        "bytes": 522596,
+        "dimensions": [
+          844,
+          390
+        ],
+        "sha256": "cea44554b1039432aeddd4173062b2e3c5d80913da40e2f397cbcabc11199257"
+      },
+      "actual_live_settlement_count": 1,
+      "actual_live_woodland_near_camera_rendered": 6,
+      "all_raw_screenshot_hashes": 10,
+      "artifact_sha256": "57eb2fc30e1d958478c6969a78c8bb935350dfbcb77b87c867abd460914e0a9b",
+      "count": 2,
+      "current_fog": {
+        "boundaryVertices": 452,
+        "count": 2,
+        "currentCells": 2813,
+        "ground_only": true,
+        "knownCells": 2813,
+        "neutral_unknown_veil_rendered": true,
+        "opacity_fades_inward_only": true,
+        "physical_shared_vertices": true,
+        "source_visibility_unchanged": true,
+        "status": "PRIVATE_ACTUAL_COUNT_PHYSICAL_NEUTRAL_FOG",
+        "unknown_alpha_exact_one": true,
+        "unknown_geography_rendered": false,
+        "vertices": 11252
+      },
+      "full_match_and_paid_save_cold_unverified": true,
+      "live_tick": 20,
+      "model_identity": "-9223371766640932787",
+      "native_marker_pre_world_and_presented": true,
+      "paused_tick": 14,
+      "receipt_sha256": "bf8530d7c75245627468714ca502f636febfc97367e99d1c04075522e37d21e4",
+      "terrain": {
+        "actualHex": false,
+        "currentCells": 2813,
+        "explicitMapCount": 2,
+        "flatLogicalGround": true,
+        "knownCells": 2813,
+        "triangles": 5626,
+        "unknownRendered": false
+      },
+      "webgpu_queue_and_raw_resume": true
+    },
+    {
+      "actual_checks": 21,
+      "actual_isolated_saves_unchanged": true,
+      "actual_live_actor_count": 27,
+      "actual_live_draws": 171,
+      "actual_live_nonwood_near_camera_rendered": 4,
+      "actual_live_screenshot": {
+        "bytes": 421255,
+        "dimensions": [
+          844,
+          390
+        ],
+        "sha256": "a4d2e6f1b0bd9938d223055679bab0c31cc644c0780a83a2502a831b859efdc7"
+      },
+      "actual_live_settlement_count": 3,
+      "actual_live_woodland_near_camera_rendered": 6,
+      "all_raw_screenshot_hashes": 10,
+      "artifact_sha256": "e1ab9394480f601432af3125b7e52c7e32fba1fb855311155fdfb0df5b054538",
+      "count": 6,
+      "current_fog": {
+        "boundaryVertices": 1908,
+        "count": 6,
+        "currentCells": 9837,
+        "ground_only": true,
+        "knownCells": 9837,
+        "neutral_unknown_veil_rendered": true,
+        "opacity_fades_inward_only": true,
+        "physical_shared_vertices": true,
+        "source_visibility_unchanged": true,
+        "status": "PRIVATE_ACTUAL_COUNT_PHYSICAL_NEUTRAL_FOG",
+        "unknown_alpha_exact_one": true,
+        "unknown_geography_rendered": false,
+        "vertices": 68859
+      },
+      "full_match_and_paid_save_cold_unverified": true,
+      "live_tick": 21,
+      "model_identity": "-9223371763503593395",
+      "native_marker_pre_world_and_presented": true,
+      "paused_tick": 16,
+      "receipt_sha256": "256e7e65293d1613fa8d75d43f5423e90d8889cb76ba4100706b75814fce72db",
+      "terrain": {
+        "actualHex": true,
+        "currentCells": 9837,
+        "explicitMapCount": 6,
+        "flatLogicalGround": true,
+        "knownCells": 9837,
+        "triangles": 59022,
+        "unknownRendered": false
+      },
+      "webgpu_queue_and_raw_resume": true
+    }
+  ],
+  "genuine_visual_review": "2P visually larger keep and wider road fork; 6P fog-limited larger overall map and three allied minimap islands. Distinct map views, not matched A/B. Both opening presentation sparse and bottom console oversized, new 727 construction and road count art withheld.",
+  "pck": "0c770e83a76771b2a86d6c932cc982b9468904ccf11fc5eb14a6bad5f056b910",
+  "production_quality_admission": false,
+  "public": false,
+  "run": 51988224508,
+  "schema": "vc-r727-actual-count-opening-independent-review/1"
+}
