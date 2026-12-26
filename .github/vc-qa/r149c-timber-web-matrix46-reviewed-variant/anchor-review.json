@@ -1,0 +1,94 @@
+{
+  "actual_command_table_pck": "4f4d867d8a50aececdccdaba0bdc33306dec03d6421b82ffa3e2064f98e35d63",
+  "approved_variant_ids": [
+    "variantStandard4",
+    "variantTimber4",
+    "variantStandard6",
+    "variantTimber6"
+  ],
+  "no_geometry_only_continue": true,
+  "previous_2p_strict_receipt_sha256": "74491d142d399d4e13e116f2e7c639fc4a10ad358eb79ca28f370339940152c2",
+  "previous_count_anchors": [
+    {
+      "actual_action": {
+        "captureId": 4,
+        "capturedAtMs": 1798237083896,
+        "currentActualScreenshot": "04-new4.png",
+        "currentActualSha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+        "id": "new4",
+        "point": [
+          326,
+          226
+        ],
+        "rect": [
+          275,
+          199,
+          378,
+          253
+        ],
+        "reference": "R2 run51843310539 actual 4p 04-HOLD-new4.png",
+        "referenceScreenshotSha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+        "tappedAtMs": 1798237084641
+      },
+      "count": 4,
+      "previous_core_complete": true,
+      "receipt_sha256": "af2e983f629a6fe4f2f579b16791e26fdc94358682f4c9220e9ecc921bc9ba54"
+    },
+    {
+      "actual_action": {
+        "captureId": 4,
+        "capturedAtMs": 1798237065847,
+        "currentActualScreenshot": "04-new6.png",
+        "currentActualSha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+        "id": "new6",
+        "point": [
+          326,
+          301
+        ],
+        "rect": [
+          275,
+          274,
+          378,
+          328
+        ],
+        "reference": "R2 run51843310539 actual 6p 04-HOLD-new6.png",
+        "referenceScreenshotSha256": "bbd7091c90cc211378c41c6a6d2bc84b3c45dd78dc2cc912221f793c57e8766c",
+        "tappedAtMs": 1798237066470
+      },
+      "count": 6,
+      "previous_core_complete": true,
+      "receipt_sha256": "c1efcde29bfb308a5a7e0a23d29b6de56ca468463c0973bb5cccb0ae3f22d620"
+    }
+  ],
+  "purpose": "Strict same-count actual Web variant label crops from source-equivalent title view; R149c official PCK remains distinct. First unreviewed count-specific Continue must HOLD without tap.",
+  "root_independently_reviewed_actual_4_6_variant_screenshots": true,
+  "source_title_blob": "15021f9745518b3e6709f0ddeb9fc884b0d57433",
+  "title_source_refs": [
+    "9c57a53a564ba7d80b366c2db44c587f0c9c2c13",
+    "d90ef7f46d98d9d497ec11cff293962f77b11280"
+  ],
+  "unreviewed_anchors": [
+    "continueThree4",
+    "continueThree6",
+    "pickerCancelThree4",
+    "pickerCancelThree6"
+  ],
+  "variant_actual_sources": [
+    {
+      "actual_artifact": 17878799968,
+      "actual_run": 51866827567,
+      "count": 4,
+      "receipt_sha256": "a7d52f2e4c7d0094f4c7dbe84e21f2533a7cf43bb6e41825b13f874fc7b62f8e",
+      "same_original_hash_independent_timber_arm": true,
+      "screenshot_sha256": "4f59a62db09f7e93c92fcea16894f6ff87ba8874f333803f36b585b51a1180c0"
+    },
+    {
+      "actual_artifact": 17880490955,
+      "actual_run": 51866827567,
+      "count": 6,
+      "receipt_sha256": "8bf6b4173d28376572b72fb2df74611f292e0a2cc1b2411c4fdbc7a1f2de8bfd",
+      "same_original_hash_independent_timber_arm": true,
+      "screenshot_sha256": "90ff9654e5a49e977e7188f3bdc4dac21b34f6677a93963a3148b3199e04d35a"
+    }
+  ]
+}
