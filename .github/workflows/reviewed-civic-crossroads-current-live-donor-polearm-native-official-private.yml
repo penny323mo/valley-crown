@@ -1,0 +1,88 @@
+name: Current exact private official live DonorPolearm native source transport
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-current-live-donor-polearm-native-official-private/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-live-donor-polearm-native-official-private
+  cancel-in-progress: false
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact private marker and original official source closure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-current-live-donor-polearm-native-official-private
+          P=.github/vc-artifact/civic-crossroads-current-native-v281-ridge-classifier-private-official
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          test "$(sha256sum "$P/SHA256SUMS"|cut -d' ' -f1)" = aa380d7039d038dda6d8a213c5d178da9f448332228b46b5b46b6abd47e80679
+          python3 "$D/inherit-ridge.py"
+          (cd "$P";sha256sum -c SHA256SUMS)
+          python3 - "$D" <<'PY'
+          from pathlib import Path
+          import json,hashlib,sys
+          d=Path(sys.argv[1]);p=json.loads((d/'approved.json').read_bytes())
+          H=lambda f:hashlib.sha256((d/f).read_bytes()).hexdigest()
+          assert p=={'schema':'vc-private-current-live-donor-polearm-native-official/1','private':True,'public':False,'publish':False,'actual_compiled_native_pending':True,'actual_browser_pending':True,'checksum_manifest_sha256':H('SHA256SUMS'),'native_actual_pin_sha256':H('native-actual-pin.json'),'actual_donor_pck_sha256':'391e98def1b00b24b50e896b5ded461d1e1a13d81460683f1869fe6739c2d4b0','candidate_source_manifest_sha256':'7ab398ce52478cb5687b7bacb271fe32b453c28013abba78603a58ef24a15aa4'}
+          PY
+          python3 -m venv "$RUNNER_TEMP/vc-armour-official-verifier"
+          "$RUNNER_TEMP/vc-armour-official-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-armour-official-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 81e7595d70ea7cceb614c85f2fb94f62af877574
+          path: source-pin
+          persist-credentials: false
+      - name: Actual official dual source export, exact one GDC and compiled both-faction native authority
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-current-live-donor-polearm-native-official-private/build.sh "$RUNNER_TEMP/current-armour-official" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: civic-crossroads-current-live-donor-polearm-native-official-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/current-armour-official/reference/reference.zip
+            ${{ runner.temp }}/current-armour-official/reference/reference-audit.json
+            ${{ runner.temp }}/current-armour-official/cache-application.json
+            ${{ runner.temp }}/current-armour-official/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-current-live-donor-polearm-native-official-proof-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/current-armour-official/*.log
+            ${{ runner.temp }}/current-armour-official/*.exit
+            ${{ runner.temp }}/current-armour-official/native-independent-actual.json
+            ${{ runner.temp }}/current-armour-official/native-meta.json
+            ${{ runner.temp }}/current-armour-official/native-job.json
+            ${{ runner.temp }}/current-armour-official/donor-meta.json
+            ${{ runner.temp }}/current-armour-official/donor-job.json
+            ${{ runner.temp }}/current-armour-official/uid-roundtrip.json
+            ${{ runner.temp }}/current-armour-official/actual-ridge-compiled-replay/**/receipt.json
+            ${{ runner.temp }}/current-armour-official/actual-ridge-compiled-replay/**/actual.exit
+            ${{ runner.temp }}/current-armour-official/actual-ridge-compiled-replay/actual-replay-independent-audit.json
+            ${{ runner.temp }}/current-armour-official/armour-compiled/actual/*.json
+            ${{ runner.temp }}/current-armour-official/armour-compiled/actual/*.log
+            ${{ runner.temp }}/current-armour-official/armour-compiled/actual/*.exit
+            ${{ runner.temp }}/current-armour-official/armour-compiled/compiled-independent.json
+          if-no-files-found: warn
+          retention-days: 14
