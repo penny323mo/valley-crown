@@ -1,0 +1,55 @@
+{
+  "schema": "vc-private-r285-actual-historical-native-current-811-market-frozen/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live": false,
+  "actual_current_811_manifest_sha256": "74855b8599d49c28931d5240d4a18914ffed17c3792897760b5955e8ca77b873",
+  "actual_native_historical_tick": 866,
+  "actual_scope": "two genuine native camera packets, paired exact old/new per camera; current 811 detached research, newer optional native live wire disabled in both arms",
+  "actual_paid_markets": [
+    "site:8",
+    "site:9"
+  ],
+  "source_files": {
+    "overlay/runtime/dynamic-battle-scene.mjs": "5df7ca13cc5b888fbfa36e5ded4a3282eb4c69a1877f72495d4b2206392cec91",
+    "overlay/runtime/tevy-pilot.mjs": "1e9bc7db423aa3b945b6a2c22881efaa592ef9c2852a1ce86d163ae6bad83778",
+    "overlay/runtime/r285-market-geometry.mjs": "35cd60709e58778e9a38bf836ba3d4b78efcd6e3a3a96604472356dbe7a8a5d5",
+    "overlay/runtime/r285-market-exchange.mjs": "35e83eea21f52de300e419f4678f698e470c23adb074eff54a7aaeb1d62fda11",
+    "runner.cjs": "c5afdfc9d7f4c25455e8903cd2ed442181a5038161b22fb866f07adf62d17651"
+  },
+  "actual_cpu_full_current_physical_triangles": 10004,
+  "actual_market_render_triangles": 5002,
+  "actual_market_material_buckets": 7,
+  "actual_original_zero_area_triangles_removed_only": 268,
+  "actual_normal": {
+    "run": 51917737333,
+    "job": 160517491435,
+    "artifact": 17900775422,
+    "bytes": 1239902,
+    "sha256": "71bd9b8caa125fdcda8b12d5545031bfaf6ddf70db5d93cb4bac94c64337cbd8",
+    "head": "bbed7549360d67beb929601ad6988beedfad2b9c",
+    "packet": "results/actual-4/actual-armour-packet.json",
+    "packet_sha256": "53bc0b591d9b100d9c45637dddf973acb920f25e86cda256fa6099debb27a3f5",
+    "packet_bytes": 1246898,
+    "png": "results/actual-4/actual-armour-native.png",
+    "camera": 29,
+    "sequence": 2
+  },
+  "actual_close": {
+    "run": 51921455727,
+    "job": 160529414084,
+    "artifact": 17901153176,
+    "bytes": 2772020,
+    "sha256": "f0401a679a33046824b569b94bfb9b3ed5790d9b95e4a78af124ffe9e4e43404",
+    "head": "2944ee0cc359b68d64855a03389bdf515da6b47c",
+    "packet": "results/actual-4/paid-market.json",
+    "packet_sha256": "6d6f01054451eab8036815b7beb7a093fbbe61455c550f1bca2be1d1214c200c",
+    "packet_bytes": 535698,
+    "png": "results/actual-4/paid-market.png",
+    "camera": 12,
+    "sequence": 7,
+    "actual_prior_native_terminal_cleanup_hold_retained": true
+  },
+  "actual_visual_approval_pending": true
+}
