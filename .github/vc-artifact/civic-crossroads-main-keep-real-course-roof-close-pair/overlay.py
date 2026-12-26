@@ -1,0 +1,17 @@
+from pathlib import Path
+import sys,hashlib,json
+T,O=map(Path,sys.argv[1:3]);mode=sys.argv[3];D=Path(__file__).parent;H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+manifest=json.loads((T/'transfer-manifest.json').read_bytes());assert H(T/'transfer-manifest.json')=='98e2f883ecffc681dfde5c16efdefb9fced917ad38a222337d8f572c338f5dc8'
+assert manifest['actual_pck_sha256']=='48c1acde3dfd6444925c66e0ce86e99e00169324789af866772645d10bd03026' and mode=='direct'
+rows={'runtime/run-actual-combined.cjs': ('run-direct-current.cjs', '75d85ac0fd3f8dd9f06097b6fd64e277fdad764fc2b283a7b51f127d284b65e3', '15ac77815a0035bec395d1e382d6bb5f3beade4f11f40ca68f576a79197ad159'), 'runtime/current-nonwood-stock-pilot.mjs': ('baseline-current-nonwood-stock-pilot.mjs', 'afb1a7829475ebb1114bd963be73346452722602eeb12bcbc9ce7c629cc5ead3', '51e5ff3e290f0c9fac44a1e392506d13b1893ad5651ee65e886fc2ab8871fcd4'), 'runtime/current-terrain-pbr-r193.mjs': ('baseline-current-terrain-pbr-r193.mjs', '011a6ff172050ee190c91a84c7111ac13d73467d8401ade3169559a1fb92f158', 'ac418f06a334c9fa3fc917cd53b87e508024b7f0e46c74090368f694bfbe233b'), 'runtime/current-terrain-tufts.mjs': ('baseline-current-terrain-tufts.mjs', 'ad29ea4618e1c494bda00291fcb08fefdfa942876c7b0c5dcfa54081a542ad31', '00fd056868ce1d081e62dfb0ca5b8b6f1f541167cfac19b3418d37af2a0025c7'), 'runtime/current-woods-pilot.mjs': ('baseline-current-woods-pilot.mjs', 'b86c15bbd54232dca42e92582ed2759b8fba76ac2b3e4d76dae11952bda6ec1b', 'e53469dfe0068ea297a4b0f42cec9c3baf07630bb5f61a35b6de578bd9d70c13'), 'runtime/dynamic-battle-scene.mjs': ('baseline-dynamic-battle-scene.mjs', '16e47bcd161eb7e4b1e22ec1d0cd198abdd479f5f27afcc6d40082275935dc06', 'cbf757a9cef2947918075299691b0843d802155297d09beb4fd9e71d07eaeb6f'), 'runtime/mature-fortress-court.mjs': ('baseline-mature-fortress-court.mjs', None, 'b5fe22c333c1e5531c3a7a8c884d2ffd85099c5e1745a1471cb7474ff5728037'), 'runtime/mature-fortress-geometry.mjs': ('baseline-mature-fortress-geometry.mjs', None, 'e0416970d845334baaf6460fe302634f5d78999ac58de278b61509953c2f8355'), 'runtime/tevy-pilot.mjs': ('baseline-tevy-pilot.mjs', '1c20cd4211680f29ec7ab875a65aa41050401e22c21c543f187c574f8ee2be5a', '915b85539fa49f6b844c6749937f6b38240bc2cea3a9908f255d30b3aa6675ac')}
+for path,(src,old,new) in rows.items():
+ assert H(D/src)==new
+ if old is None:assert path not in manifest['files'] and not (T/path).exists()
+ else:assert H(T/path)==old==manifest['files'][path]['sha256']
+ (T/path).write_bytes((D/src).read_bytes())
+for n,r in manifest['files'].items():assert H(T/n)==(rows[n][2] if n in rows else r['sha256'])
+proofFile=D/'actual-private-main-keep-close-gate.json'
+assert H(proofFile)=='6065f5efd5b1738022c0cd70173a064f69c8b5c0de2ca90917b85088b4b92ef2'
+proof=json.loads(proofFile.read_bytes());assert proof['actual_pair_verified'] and proof['actual_no_synthetic_camera'] and 12<=proof['actual_native_raw_zoom_size']<=18 and not proof['public']
+candidate=proof['candidate_sha256'];assert len(candidate)==4 and all(H(D/n)==h for n,h in candidate.items())
+O.write_text(json.dumps({'schema':'vc-main-keep-detail-exact-private-close-overlay-v1','mode':mode,'baseline_overrides':{k:{'old_sha256':v[1],'new_sha256':v[2]} for k,v in rows.items()},'candidate_only':candidate,'exact_unchanged_files':len(manifest['files'])-sum(v[1] is not None for v in rows.values()),'pck_sha256':manifest['actual_pck_sha256'],'actual_prior_close_gate_sha256':H(proofFile),'public':False},sort_keys=True,indent=2)+'\n')
