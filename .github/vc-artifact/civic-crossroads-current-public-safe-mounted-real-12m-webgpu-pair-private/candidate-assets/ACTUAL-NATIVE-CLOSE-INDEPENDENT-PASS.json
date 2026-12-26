@@ -1,0 +1,321 @@
+{
+  "actual_activation": "d03abe9b9ea9b9e5920c97994cec4fd7f1635df3",
+  "actual_actor_world_identical": true,
+  "actual_archive_sha256": "a6df9def990461e72de3fb3a51cb1648de985ef875f81165a38769189e3e4d5d",
+  "actual_artifact": 17912633006,
+  "actual_atlas_crop_channel_differences": {
+    "authority_b64": 0,
+    "court_b64": 0,
+    "design_b64": 0,
+    "road_b64": 0
+  },
+  "actual_camera_atlas_close_is_exact_crop_of_normal_source": true,
+  "actual_camera_size_close": 12,
+  "actual_camera_size_old": 29,
+  "actual_close_webgpu_rendered": false,
+  "actual_engine_exit": 0,
+  "actual_exact_camera_actions": [
+    {
+      "accepted": true,
+      "actual_tick": 730,
+      "actual_view": {
+        "basis": [
+          [
+            0.707106828689575,
+            0.0,
+            0.707106828689575
+          ],
+          [
+            0.499999970197678,
+            0.707106828689575,
+            -0.499999970197678
+          ],
+          [
+            -0.5,
+            0.70710676908493,
+            0.5
+          ]
+        ],
+        "far": 360.0,
+        "focus": [
+          60.3111534118652,
+          0.0,
+          -6.3281888961792
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0.0,
+          0.0,
+          1168.0,
+          540.0
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 14.5,
+        "position": [
+          34.1482009887695,
+          37.0,
+          19.8347625732422
+        ]
+      },
+      "request_id": 910,
+      "type": "native_bridge_camera_zoom"
+    },
+    {
+      "accepted": true,
+      "actual_tick": 730,
+      "actual_view": {
+        "basis": [
+          [
+            0.707106828689575,
+            0.0,
+            0.707106828689575
+          ],
+          [
+            0.499999970197678,
+            0.707106828689575,
+            -0.499999970197678
+          ],
+          [
+            -0.5,
+            0.70710676908493,
+            0.5
+          ]
+        ],
+        "far": 360.0,
+        "focus": [
+          60.3111534118652,
+          0.0,
+          -6.3281888961792
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0.0,
+          0.0,
+          1168.0,
+          540.0
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 12.0,
+        "position": [
+          34.1482009887695,
+          37.0,
+          19.8347625732422
+        ]
+      },
+      "request_id": 911,
+      "type": "native_bridge_camera_zoom"
+    },
+    {
+      "accepted": true,
+      "actual_native_actor_id": 37,
+      "actual_source_actor_target": [
+        {
+          "cargo_amount": 0,
+          "cargo_material": -1,
+          "cell": [
+            66,
+            0
+          ],
+          "has_cargo": false,
+          "hp": 116.0,
+          "id": 37,
+          "kind": "horse",
+          "mode": "idle",
+          "seat": 0,
+          "selected": false,
+          "team": 0,
+          "world": [
+            55.9397888183594,
+            0.0,
+            0.70194810628891
+          ],
+          "yaw": 0.0
+        }
+      ],
+      "actual_tick": 730,
+      "actual_view": {
+        "basis": [
+          [
+            0.707106828689575,
+            0.0,
+            0.707106828689575
+          ],
+          [
+            0.499999970197678,
+            0.707106828689575,
+            -0.499999970197678
+          ],
+          [
+            -0.5,
+            0.70710676908493,
+            0.5
+          ]
+        ],
+        "far": 360.0,
+        "focus": [
+          55.9397888183594,
+          0.0,
+          0.701957225799561
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0.0,
+          0.0,
+          1168.0,
+          540.0
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 12.0,
+        "position": [
+          29.7768383026123,
+          37.0,
+          26.8649082183838
+        ]
+      },
+      "request_id": 912,
+      "type": "native_bridge_camera_pan"
+    }
+  ],
+  "actual_native_actor_id": 37,
+  "actual_native_checks": 92,
+  "actual_native_close_packet_bytes": 543416,
+  "actual_native_close_packet_sha256": "5e18d6a548a40de19fb023a7f828f13fd120653c1cc5c5058ab86ed321f5d7d6",
+  "actual_native_close_png_sha256": "8e163385cd7ef62233395233a24ed9f4d93b226b27c16f80cda3a866d23a374b",
+  "actual_native_genuine_frame": true,
+  "actual_native_normal_packet_sha256": "4d12c61604dc4ae1690f2b6b49882ff46cf462554e01305c43a9fa0c89c1c945",
+  "actual_native_receipt_sha256": "a244dbebc199e9b63c4fd9a4710647010e248c26cf2e48e64c4d078d4294b914",
+  "actual_native_tick": 730,
+  "actual_nonhorse_visual_clock_phase_deltas": [
+    {
+      "clip": "gather_food",
+      "close_visual_phase": 0.43466296026357,
+      "id": 1,
+      "kind": "worker",
+      "prior_visual_phase": 0.0
+    },
+    {
+      "clip": "gather_food",
+      "close_visual_phase": 0.43466296026357,
+      "id": 2,
+      "kind": "worker",
+      "prior_visual_phase": 0.0
+    },
+    {
+      "clip": "Idle",
+      "close_visual_phase": 3.05211566666667,
+      "id": 3,
+      "kind": "worker",
+      "prior_visual_phase": 1.03411933333333
+    },
+    {
+      "clip": "gather_wood",
+      "close_visual_phase": 0.726329706403096,
+      "id": 4,
+      "kind": "worker",
+      "prior_visual_phase": 0.0
+    },
+    {
+      "clip": "gather_wood",
+      "close_visual_phase": 0.726329706403096,
+      "id": 5,
+      "kind": "worker",
+      "prior_visual_phase": 0.0
+    },
+    {
+      "clip": "Idle",
+      "close_visual_phase": 2.01799633333333,
+      "id": 6,
+      "kind": "worker",
+      "prior_visual_phase": 0.0
+    },
+    {
+      "clip": "Idle",
+      "close_visual_phase": 3.05211566666667,
+      "id": 7,
+      "kind": "worker",
+      "prior_visual_phase": 1.03411933333333
+    },
+    {
+      "clip": "idle",
+      "close_visual_phase": 1.28201758719381,
+      "id": 8,
+      "kind": "spear",
+      "prior_visual_phase": 1.680688
+    },
+    {
+      "clip": "idle",
+      "close_visual_phase": 1.28201758719381,
+      "id": 9,
+      "kind": "bow",
+      "prior_visual_phase": 1.680688
+    },
+    {
+      "clip": "gather_food",
+      "close_visual_phase": 0.43466296026357,
+      "id": 10,
+      "kind": "worker",
+      "prior_visual_phase": 0.0
+    },
+    {
+      "clip": "gather_food",
+      "close_visual_phase": 0.43466296026357,
+      "id": 11,
+      "kind": "worker",
+      "prior_visual_phase": 0.0
+    },
+    {
+      "clip": "Idle",
+      "close_visual_phase": 3.05211566666667,
+      "id": 12,
+      "kind": "worker",
+      "prior_visual_phase": 1.03411933333333
+    },
+    {
+      "clip": "gather_wood",
+      "close_visual_phase": 0.726329706403096,
+      "id": 13,
+      "kind": "worker",
+      "prior_visual_phase": 0.0
+    },
+    {
+      "clip": "gather_wood",
+      "close_visual_phase": 0.726329706403096,
+      "id": 14,
+      "kind": "worker",
+      "prior_visual_phase": 0.0
+    },
+    {
+      "clip": "Idle",
+      "close_visual_phase": 2.01799633333333,
+      "id": 15,
+      "kind": "worker",
+      "prior_visual_phase": 0.0
+    },
+    {
+      "clip": "Idle",
+      "close_visual_phase": 3.05211566666667,
+      "id": 16,
+      "kind": "worker",
+      "prior_visual_phase": 1.03411933333333
+    },
+    {
+      "clip": "idle",
+      "close_visual_phase": 1.28201758719381,
+      "id": 17,
+      "kind": "spear",
+      "prior_visual_phase": 1.680688
+    },
+    {
+      "clip": "idle",
+      "close_visual_phase": 1.28201758719381,
+      "id": 18,
+      "kind": "bow",
+      "prior_visual_phase": 1.680688
+    }
+  ],
+  "actual_raw_current_fog_and_model_equal": true,
+  "actual_world_camera_focus_delta_m": 9.119510650967833e-06,
+  "actual_world_visual_drift_during_camera_m": 0.0,
+  "public": false,
+  "schema": "vc-actual-native-trained-horse-close-camera-independent-pass/1"
+}
