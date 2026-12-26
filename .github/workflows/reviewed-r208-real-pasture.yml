@@ -1,0 +1,65 @@
+name: R208 true matched current terrain photo chroma pasture (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r208-real-pasture/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r208-matched-real-pasture
+  cancel-in-progress: false
+jobs:
+  actual-pasture-pair:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private marker and candidate source hash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r208-real-pasture/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r208-real-pasture
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import pathlib,json,hashlib
+          p=json.loads(pathlib.Path('approved.json').read_bytes())
+          assert p['private'] and not p['public'] and not p['playable'] and p['source_manifest_sha256']==hashlib.sha256(pathlib.Path('SHA256SUMS').read_bytes()).hexdigest()
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 67f0527324661b18cdc4f0ccd0ec08219ae1b4b3
+          path: r188-source-pin
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9129f1e4b8564974316a47bd54687aaa7bab3a47
+          path: r187-source-pin
+          persist-credentials: false
+      - name: Exact old R201 and real candidate identical packet and actual Three scene
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r208-real-pasture/run-hosted.sh "$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r201-integrated-stock-visual" "$GITHUB_WORKSPACE/r188-source-pin/.github/vc-artifact/civic-crossroads-r188-woods-webgl2-art-only" "$GITHUB_WORKSPACE/r187-source-pin/.github/vc-artifact/civic-crossroads-r187-tevy-current-game" "$RUNNER_TEMP/r208-pasture-actual"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r208-real-matched-pasture-private-not-public
+          path: |
+            ${{ runner.temp }}/r208-pasture-actual/baseline-meta.json
+            ${{ runner.temp }}/r208-pasture-actual/baseline-job.json
+            ${{ runner.temp }}/r208-pasture-actual/baseline/combined/*
+            ${{ runner.temp }}/r208-pasture-actual/actual/combined/*
+            ${{ runner.temp }}/r208-pasture-actual/actual/combined.log
+            ${{ runner.temp }}/r208-pasture-actual/actual/combined.exit
+            ${{ runner.temp }}/r208-pasture-actual/actual/assembled/actual-integrated-source-binding.json
+            ${{ runner.temp }}/r208-pasture-actual/actual-pasture-paired-proof.json
+          if-no-files-found: warn
+          retention-days: 14
