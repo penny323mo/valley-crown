@@ -1,0 +1,30 @@
+{
+  "schema": "vc-private-r285-833-market-proof-path-opening-only/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_opening_only": true,
+  "actual_market_payment_not_attempted": true,
+  "prior_833_manifest_sha256": "54c56418871b42b4c80ec9a7cebffa668ab5edd636435a3c57df0fa197f70771",
+  "actual_corrected_833_manifest_sha256": "891d84f23e8ba675d622a60b333b101accdabf552dd875074fe37163675d45fb",
+  "proof_path": "market/ACTUAL-DETACHED-MARKET-PROOF.json",
+  "proof_sha256": "22543f77120bf4866fe01926184fbcc6af58f2856b27ee4cc1d8ca7d2b4bcab6",
+  "actual_prior_hold": {
+    "run": 52016598760,
+    "job": 160834889883,
+    "artifact": 17939647593,
+    "archive_sha256": "6822f24e1de79ef1b2e08cbc8fcac1107d745f57075aba80f01b290d6f19082f",
+    "receipt_sha256": "69865f3d3de08b63d763e9650b72b92a6e368eaa5d48b3c034111f8f21aa18b0",
+    "actual_title_actions_accepted": 5,
+    "actual_native_tick": 0,
+    "actual_market_proof_not_requested": true,
+    "cause": "exactJSON receives digest-substituted filename absent in actual cfg asset map, source cause measured"
+  },
+  "source_files": {
+    "vc-launch.js": "b851e4e107ada260e009d9888c136c317e70f00960e5d9dc18b5f01a6d99701e",
+    "manifest-corrected.json": "891d84f23e8ba675d622a60b333b101accdabf552dd875074fe37163675d45fb",
+    "run-market-init-ready.cjs": "5a7d427de490490532f52e396b84aa3dc6a155d465cef8d5dd20cf6f083ea546",
+    "bind-proof-path.py": "70869a9da596d66e393c84b38f9ebffd2fdd89fa0d829ffa6d535eed0bccb41a",
+    "run-proof-ready.ps1": "446d6fe80b88ae11fba2944b621cf0c7a177aa91f4852309430824c42d056806"
+  }
+}
