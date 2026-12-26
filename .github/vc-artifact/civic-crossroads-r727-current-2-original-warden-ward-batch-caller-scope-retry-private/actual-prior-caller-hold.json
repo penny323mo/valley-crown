@@ -1,0 +1,18 @@
+{
+  "schema": "vc-count2-warden-wrapper-path-scope-actual-hold/1",
+  "workflowRun": 52001425430,
+  "job": 160782348874,
+  "commit": "134ab34e43bb4f5d89a6ecf9fa52d08fde83b0eb",
+  "actualMarkerStepPassed": true,
+  "actualDonorMaterializationReached": false,
+  "actualBrowserReached": false,
+  "actualArtifacts": 0,
+  "actualError": "RETRY: unbound variable",
+  "actualOriginalEvidenceLines": [
+    "2026-12-26T20:05:20.7095662Z verify-prior-batch-marker.sh: OK",
+    "2026-12-26T20:05:20.7097653Z verify-prior-count2-hold.sh: OK",
+    "2026-12-26T20:05:20.7099528Z verify-prior-current-count.sh: OK",
+    "2026-12-26T20:05:24.0082722Z D:\\a\\_temp\\b73534b2-4ef4-4600-a1a6-cb6a48823fd6.sh: line 13: RETRY: unbound variable"
+  ],
+  "public": false
+}
