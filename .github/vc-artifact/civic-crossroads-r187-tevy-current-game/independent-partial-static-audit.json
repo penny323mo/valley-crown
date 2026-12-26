@@ -1,0 +1,335 @@
+{
+  "schema": "vc-r184-independent-partial-static-audit/1",
+  "run_id": 51892444827,
+  "job_id": 160436782708,
+  "activation": "3096f51fd2e827bd13676eb533448a1233b3a945",
+  "artifact_id": 17890750791,
+  "artifact_outer_bytes": 11309604,
+  "artifact_outer_sha256": "01860a30a8f7b927a858c34623fd7ade91cdc2c0a6c610fc583bfa9ac0896061",
+  "archive_crc_pass": true,
+  "actual_receipt_sha256": "47d67dc726c19d1ef7a9e028a7cad187cfe5dc77572f76cc592b2ad46f2b9150",
+  "exact_prior_control_fingerprints": {
+    "raw_menu": true,
+    "marks": true,
+    "tape": true,
+    "extra": true,
+    "own_worker_trace": true
+  },
+  "engine_exit": 0,
+  "actual_checks": 1092,
+  "actual_assertion_failures": [],
+  "overall_job_failed": true,
+  "actual_script_errors": [
+    "SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_primitive_type' in base 'BoxMesh'.",
+    "SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_primitive_type' in base 'BoxMesh'.",
+    "SCRIPT ERROR: Invalid call. Nonexistent function 'surface_get_primitive_type' in base 'BoxMesh'."
+  ],
+  "candidate_manifest_sha256": "3fd41e4ac98ffc46929aa98a779c4d28d7807eee1c80f6a22dd17dfa5637eefc",
+  "rows": [
+    {
+      "key": "stock:0",
+      "category": "static",
+      "archive_member": "actual/assets/stock-0.glb",
+      "file": "stock-0.glb",
+      "bytes": 471224,
+      "sha256": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "triangles": 584,
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "requires_material_port": false,
+      "world_geometry": false,
+      "source_license_pins": [
+        {
+          "path": "rebuild/art/LANDSCAPE-CREDITS.md",
+          "bytes": 1829,
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3"
+        }
+      ],
+      "source_id": 0,
+      "source_tick": 10,
+      "actual_source_local_bounds": [
+        {
+          "local_bounds": [
+            [
+              -0.793333530426025,
+              0.0,
+              -0.654584348201752
+            ],
+            [
+              1.53498184680939,
+              0.620000004768372,
+              1.37926983833313
+            ]
+          ],
+          "mesh_resource": "res://art/landscape/authentic-berry-shrub.glb::ArrayMesh_5fnph",
+          "node": "@MeshInstance3D@115"
+        },
+        {
+          "local_bounds": [
+            [
+              -0.477677077054977,
+              0.252602159976959,
+              -0.497111260890961
+            ],
+            [
+              0.954593300819397,
+              0.291234910488129,
+              1.19727826118469
+            ]
+          ],
+          "mesh_resource": "",
+          "node": "@MeshInstance3D@116"
+        }
+      ],
+      "material_visual_equivalence": false,
+      "scope": "partial private native-reusable art transport; no actual browser renderer or overall R184 PASS"
+    },
+    {
+      "key": "stock:1",
+      "category": "static",
+      "archive_member": "actual/assets/stock-1.glb",
+      "file": "stock-1.glb",
+      "bytes": 908361,
+      "sha256": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "requires_material_port": false,
+      "world_geometry": false,
+      "source_license_pins": [
+        {
+          "path": "rebuild/art/LANDSCAPE-CREDITS.md",
+          "bytes": 1829,
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3"
+        }
+      ],
+      "source_id": 1,
+      "source_tick": 10,
+      "actual_source_local_bounds": [
+        {
+          "local_bounds": [
+            [
+              -1.77871346473694,
+              0.0,
+              -1.72283625602722
+            ],
+            [
+              3.49209356307983,
+              4.40140962600708,
+              3.47139692306519
+            ]
+          ],
+          "mesh_resource": "",
+          "node": "GatherableWoodGrove"
+        }
+      ],
+      "material_visual_equivalence": false,
+      "scope": "partial private native-reusable art transport; no actual browser renderer or overall R184 PASS"
+    },
+    {
+      "key": "stock:2",
+      "category": "static",
+      "archive_member": "actual/assets/stock-2.glb",
+      "file": "stock-2.glb",
+      "bytes": 1477493,
+      "sha256": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "requires_material_port": false,
+      "world_geometry": false,
+      "source_license_pins": [
+        {
+          "path": "rebuild/art/LANDSCAPE-CREDITS.md",
+          "bytes": 1829,
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3"
+        }
+      ],
+      "source_id": 2,
+      "source_tick": 10,
+      "actual_source_local_bounds": [
+        {
+          "local_bounds": [
+            [
+              -1.00287699699402,
+              0.0,
+              -1.01078605651855
+            ],
+            [
+              2.00575399398804,
+              0.779999911785126,
+              2.02157211303711
+            ]
+          ],
+          "mesh_resource": "res://art/landscape/photo-ore-cluster.glb::ArrayMesh_t6y1e",
+          "node": "PhotogrammetryIronOutcrop"
+        }
+      ],
+      "material_visual_equivalence": false,
+      "scope": "partial private native-reusable art transport; no actual browser renderer or overall R184 PASS"
+    },
+    {
+      "key": "keep:0",
+      "category": "static",
+      "archive_member": "actual/assets/keep-0.glb",
+      "file": "keep-0.glb",
+      "bytes": 9273927,
+      "sha256": "6e78b1ad3fff4e845a533d8d2c36d5c00164367e8bc9bd8cc179a95c5aa7d261",
+      "triangles": 10896,
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": false,
+      "requires_material_port": true,
+      "world_geometry": false,
+      "source_license_pins": [
+        {
+          "path": "rebuild/art/ASSET-CREDITS.md",
+          "bytes": 12752,
+          "sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e"
+        }
+      ],
+      "source_id": 0,
+      "source_tick": 10,
+      "actual_source_local_bounds": [
+        {
+          "local_bounds": [
+            [
+              -2.80999994277954,
+              0.0,
+              -2.09500002861023
+            ],
+            [
+              5.61999988555908,
+              4.09999990463257,
+              4.30500030517578
+            ]
+          ],
+          "mesh_resource": "",
+          "node": "LicensedCompleteCastle"
+        }
+      ],
+      "material_visual_equivalence": false,
+      "scope": "partial private native-reusable art transport; no actual browser renderer or overall R184 PASS"
+    },
+    {
+      "key": "flag:central:owner:2",
+      "category": "static",
+      "archive_member": "actual/assets/flag-central-owner-2.glb",
+      "file": "flag-central-owner-2.glb",
+      "bytes": 83000,
+      "sha256": "72fdb421d9569a0d99bc8b608c8c6ede3997016c40d84a1be71bf14056b85b78",
+      "triangles": 748,
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "requires_material_port": false,
+      "world_geometry": false,
+      "source_license_pins": [
+        {
+          "path": "rebuild/frontier_team_landmark.gd",
+          "sha256": "bf98686dfbfecc850610823c9a91368f162b7b64725f4ca8e7ae129efb279ca2",
+          "bytes": 9094,
+          "scope": "actual official original authored presentation source, no third-party mesh"
+        }
+      ],
+      "source_id": 0,
+      "source_tick": 201,
+      "actual_source_local_bounds": [
+        {
+          "local_bounds": [
+            [
+              -1.21000003814697,
+              0.0,
+              -1.69072830677032
+            ],
+            [
+              2.42000007629395,
+              3.15000009536743,
+              3.39095306396484
+            ]
+          ],
+          "mesh_resource": "",
+          "node": "MasonryAndTimber"
+        },
+        {
+          "local_bounds": [
+            [
+              -0.639999985694885,
+              1.83300006389618,
+              0.0700000002980232
+            ],
+            [
+              1.27999997138977,
+              1.13099992275238,
+              0.457000017166138
+            ]
+          ],
+          "mesh_resource": "",
+          "node": "Pennant"
+        }
+      ],
+      "material_visual_equivalence": false,
+      "scope": "partial private native-reusable art transport; no actual browser renderer or overall R184 PASS"
+    },
+    {
+      "key": "flag:outer:owner:1",
+      "category": "static",
+      "archive_member": "actual/assets/flag-outer-owner-1.glb",
+      "file": "flag-outer-owner-1.glb",
+      "bytes": 21230,
+      "sha256": "81b1c35edcbd4fafc8268d3758f6fe76abb490e8ebdc0ec93299db7c487e0ebf",
+      "triangles": 174,
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "requires_material_port": false,
+      "world_geometry": false,
+      "source_license_pins": [
+        {
+          "path": "rebuild/frontier_team_landmark.gd",
+          "sha256": "bf98686dfbfecc850610823c9a91368f162b7b64725f4ca8e7ae129efb279ca2",
+          "bytes": 9094,
+          "scope": "actual official original authored presentation source, no third-party mesh"
+        }
+      ],
+      "source_id": 1,
+      "source_tick": 201,
+      "actual_source_local_bounds": [
+        {
+          "local_bounds": [
+            [
+              -0.836918294429779,
+              0.00999999977648258,
+              -0.4277004301548
+            ],
+            [
+              1.60648620128632,
+              2.43999981880188,
+              0.915199756622314
+            ]
+          ],
+          "mesh_resource": "",
+          "node": "MasonryAndTimber"
+        },
+        {
+          "local_bounds": [
+            [
+              0.0450000017881393,
+              1.69479990005493,
+              0.104999996721745
+            ],
+            [
+              0.599999964237213,
+              0.595200061798096,
+              0.063000001013279
+            ]
+          ],
+          "mesh_resource": "",
+          "node": "Pennant"
+        }
+      ],
+      "material_visual_equivalence": false,
+      "scope": "partial private native-reusable art transport; no actual browser renderer or overall R184 PASS"
+    }
+  ],
+  "public_admission": false,
+  "full_static_game_admission": false,
+  "keep_material_port_required": true
+}

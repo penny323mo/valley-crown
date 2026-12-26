@@ -1,0 +1,63 @@
+{
+  "scope": "standalone asset review exact existing licensed CC0 ground/needle/bark textures",
+  "actual_official_audit_sha256": "799675cea0eea9106087cc325b69608110c8b468ae6eff66d8af476fd50c453e",
+  "rows": {
+    "court_diff_512.res": {
+      "source_sha256": "0f425834e3cd3daf6193e49ddf3ac2de3a400030e2ba6a08f5f644ac5d38bdc5",
+      "decoded_mip_sha256": "fa3dbce9e8b7f0e0dfa37fcee249fb4ff8a7a0f2f48b9e91e25584f7a91f1c33"
+    },
+    "court_nor_gl_512.res": {
+      "source_sha256": "f60edfc0bc3b8126cca060b3daf64677427569b75019b203308f26614597c73f",
+      "decoded_mip_sha256": "dda4033303d4b50ee248eab32d0bf1aefd80446f0006bc2e240ec816c1cdcad8"
+    },
+    "court_arm_512.res": {
+      "source_sha256": "aa92652a2b09f3714b42d195a51340bb9d69c104a88b77d5ab6c53d97b62df60",
+      "decoded_mip_sha256": "b7b3a19c95f37ecb01b7e74d6604fcfbd0ca85249086bf4cd1ec417392e21e99"
+    },
+    "meadow_photo.jpg": {
+      "sha256": "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2",
+      "bytes": 176486
+    },
+    "track_photo.jpg": {
+      "sha256": "cecd4c0003aecf8d44fd3b837890dc7c205c0b1978261107ad35098dbef5ea08",
+      "bytes": 157672
+    },
+    "MEADOW-PHOTO-PROVENANCE.json": {
+      "sha256": "9f5150840a7ef544c197f0125aa890f68169461eecac4981e3382472fd0dfde3",
+      "bytes": 1382
+    },
+    "pine_atlas.png": {
+      "sha256": "c24bab247f59d91d1039c3b0642d57ca999bd458bbba270d66305ba32aa2fc65",
+      "bytes": 105766
+    },
+    "pine_bark.jpg": {
+      "sha256": "89ca2b99173fb2716d39bea13dd65c7e474b18bc1ab3944365be1157b6b71a5b",
+      "bytes": 50371
+    },
+    "LANDSCAPE-CREDITS.md": {
+      "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+      "bytes": 1829
+    },
+    "SOURCE-CREDITS.md": {
+      "sha256": "56bb14717cbf34299fe66b53b758b05f2621da3d9241e52342287bb3cf8c1f24",
+      "bytes": 978
+    },
+    "court_diff.png": {
+      "sha256": "37f59cb579c4f9bc991a4be85c607cc261c8a541523ad073926fdd91edbfcede",
+      "bytes": 516456,
+      "original_pixels_sha256": "4538579d9611588abb699dff6fb62187bb6f7cee9476bdfd69f12c883991cfa9"
+    },
+    "court_normal.png": {
+      "sha256": "4fb4c8b4df1e34fefe35865e12ffa4c8173238d5ce2196077466cddc56d833ae",
+      "bytes": 534293,
+      "original_pixels_sha256": "ce4a6d67f2fb25e431a395998e3832b1f9f3b840ad0d30c41bac33edb63b82e3"
+    },
+    "court_arm.png": {
+      "sha256": "775e83ff4dd188fa5ef6cbeeb3718ef09c954e9b9d6a4b18b55bb16b9f822e7b",
+      "bytes": 373002,
+      "original_pixels_sha256": "0af3504cd0e638ca3e1c1f3285df84f615b4b22160109655d350320f1cccf6bb"
+    }
+  },
+  "no_donor_mesh": true,
+  "no_game_state": true
+}

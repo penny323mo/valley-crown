@@ -1,0 +1,1225 @@
+{
+  "scope": "actual exact GLBs decoded geometry and all top-level KTX2 images via official pinned Three r188 CPU decoders; no renderer/gameplay admission",
+  "decoder_receipt_sha": "0bd9d653c9437bce67c537cfb71e32a137ed1543261721bfbda6cf783c71a768",
+  "acquisition_receipt_sha": "c62eaa5cc3625acaca9b4cb4a8718bf881f70f59647a9426055400d7cbfb0b8e",
+  "actual_total_source_bytes": 2482708,
+  "actual_rows": [
+    {
+      "file": "bakers-awning-stall-lod1.glb",
+      "source_url": "https://tevy.dev/models/bakers-awning-stall/v1/lod1.glb",
+      "lod": 1,
+      "path": "/models/bakers-awning-stall/v1/lod1.glb",
+      "bytes": 92032,
+      "sha256": "3356ec1b33c2b2dc45aef050040de2610f4db5628009b7d46175a7ff324eeb82",
+      "triangles": 2182,
+      "actual_decoded_triangles": 2182,
+      "actual_decoded_vertices": 1771,
+      "mesh_nodes": 1,
+      "actual_degenerate_triangles": 268,
+      "actual_decoded_world_bounds": [
+        [
+          -1.2599524426955773,
+          0,
+          -0.5700177736949866
+        ],
+        [
+          1.2599524426955773,
+          2.5269999504089355,
+          0.7874532528591102
+        ]
+      ],
+      "actual_texture_count": 3,
+      "actual_texture_rows": [
+        {
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 1,
+          "actual_ktx2_sha": "2c5a69c02f7d58d06b2f6bd990147d29f31c299d095945df319d1ed0ba0ac1a9",
+          "actual_decoded_rgba_sha": "70f89b6af0e262316155c3bb8819464782351e3b637fcf5b2ed1fdce49a511d6",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "a06281e6a018661762a201daa1b72626dae60e1071cabe51d38eb39bcf3c5759",
+          "actual_decoded_rgba_sha": "f76827ed804aa461b4b605001774b736aae971fc522230f8956282aa42edad06",
+          "rgb_variation": true
+        },
+        {
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "transfer": 2,
+          "actual_ktx2_sha": "4bc09adc8e3eef537dbbd9264fe957e2953a09df9fb1b603f70842b5d7264cda",
+          "actual_decoded_rgba_sha": "1f6d2717a94cc4817f2328ad12f45b2562af18d360b7e75d0e5b1631967dd950",
+          "rgb_variation": true
+        }
+      ],
+      "actual_material_rows": [
+        {
+          "name": "awning_stall_1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": true
+        }
+      ],
+      "required_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "embedded_cc0_notice": "CC0 1.0, https://tevy.dev"
+    },
+    {
+      "file": "bakers-awning-stall-lod2.glb",
+      "source_url": "https://tevy.dev/models/bakers-awning-stall/v1/lod2.glb",
+      "lod": 2,
+      "path": "/models/bakers-awning-stall/v1/lod2.glb",
+      "bytes": 38640,
+      "sha256": "dce7eeee518c16ecbe70eef40a49346df152d4c2a44f0653f1cbe234e61d303f",
+      "triangles": 1160,
+      "actual_decoded_triangles": 1160,
+      "actual_decoded_vertices": 1126,
+      "mesh_nodes": 1,
+      "actual_degenerate_triangles": 138,
+      "actual_decoded_world_bounds": [
+        [
+          -1.2599524426955773,
+          0,
+          -0.5700177736949866
+        ],
+        [
+          1.2599524426955773,
+          2.5269999504089355,
+          0.7874532528591102
+        ]
+      ],
+      "actual_texture_count": 3,
+      "actual_texture_rows": [
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "546fb4694df4d891c6c021496a699160cc26c348e9ab72d7d64af1d91e1e7c51",
+          "actual_decoded_rgba_sha": "bc4333c0eb427c419d7aff9bb92ca473cd506dacd01ae37a9f31d6cde0e47603",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "181bbb4a70c4097a1fa140ad0f02744ddaafedd1d30ad2d2500759a2e060e787",
+          "actual_decoded_rgba_sha": "a177ae17537cb07f7b1f3e0695a86508ae66ca66e276e18a9a3df7e09e88c7e1",
+          "rgb_variation": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 2,
+          "actual_ktx2_sha": "0fdfd5ebf8d511a47efeec6d835e52d4d95c393d4a7953f25ec7a116923b5873",
+          "actual_decoded_rgba_sha": "221bf1cbe9e497c0cdd268677e1d04362db870daf685abdb415682326ccc3fa0",
+          "rgb_variation": true
+        }
+      ],
+      "actual_material_rows": [
+        {
+          "name": "awning_stall_2",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": true
+        }
+      ],
+      "required_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "embedded_cc0_notice": "CC0 1.0, https://tevy.dev"
+    },
+    {
+      "file": "castle-keep-lod1.glb",
+      "source_url": "https://tevy.dev/models/castle-keep/v2/lod1.glb",
+      "lod": 1,
+      "path": "/models/castle-keep/v2/lod1.glb",
+      "bytes": 1209296,
+      "sha256": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+      "triangles": 15600,
+      "actual_decoded_triangles": 15600,
+      "actual_decoded_vertices": 22782,
+      "mesh_nodes": 8,
+      "actual_degenerate_triangles": 68,
+      "actual_decoded_world_bounds": [
+        [
+          -16.200000762939453,
+          -0.051032018543613944,
+          -12.099382381623732
+        ],
+        [
+          16.200000762939453,
+          27.800761895926904,
+          12.300126783047503
+        ]
+      ],
+      "actual_texture_count": 15,
+      "actual_texture_rows": [
+        {
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 1,
+          "actual_ktx2_sha": "3963bff013809ea9e6945be4ec6b57df504d2398a20bb28cf4f0539cc806efd7",
+          "actual_decoded_rgba_sha": "7fbd0fe403df0535644c9ab595b7cf5c8626fa0aaedd0d69c5b62aeafd1cca08",
+          "rgb_variation": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 2,
+          "actual_ktx2_sha": "3ae00c07da75096792d502c4786adcc95b8877334ee1ea7dea2d34b708519f84",
+          "actual_decoded_rgba_sha": "9deb43b09201843b017521dafcf3ea529e3bc44b30ecad4200955c05a6b7e20c",
+          "rgb_variation": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 1,
+          "actual_ktx2_sha": "87eb3a664f38e5afc96586acca0b302300cb42b06f5ddfb25f6cce596c2ad0c0",
+          "actual_decoded_rgba_sha": "812c2e0b066ee402afa4db182c5397a93647f80e07833f3f062e584935d04381",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "8c3b09d923bbb2ffedb3582089fe6f8deb5b9877e28b81c7e0416b6e9d72b6df",
+          "actual_decoded_rgba_sha": "60b22634b6964d35da27710d9acbaf10fb4ab4c803990567d872b63a1c379830",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 2,
+          "actual_ktx2_sha": "f11bd9762188f860108384986bbbfb3590a1f00d6866173a652a0fca707e55d9",
+          "actual_decoded_rgba_sha": "f6ea2775fdf693670d35a0790fbd38ec027a7cdce973b922d2a61236038ddcf6",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "fee18fdf089054966745c7161e40d62a3e4b989a79bcb0f14d4bb1220de9f5ce",
+          "actual_decoded_rgba_sha": "050c4093ba85220a981e39052a8f6f52b36f7fbd2342fb26b89ab7532a28b46c",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "e5128e887bfbf03e66ed6b8838d719a936cc01af6e1780c9f35ef6bd6b5a66ac",
+          "actual_decoded_rgba_sha": "ababa3aae427b93ac43a23891f50a7aaefe7bea01596937a6a942e0335183f45",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "b18ac69e19a7224840852e36db2c16925426064dda167ef34c872dafc93b519f",
+          "actual_decoded_rgba_sha": "5898823004533e4d8bd0b8602a73536bc540d6534d9bd4de0f234f602bbd6559",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "8ef3debabb6c96d563c032764c8901c5cd7f40cde6041dd765ca04baebc57a65",
+          "actual_decoded_rgba_sha": "4f5e8b9acd5b74bee21a2ac88e974416631118f3eccec9d86ff539b9f1f6ff85",
+          "rgb_variation": true
+        },
+        {
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "transfer": 1,
+          "actual_ktx2_sha": "a88dcade542d13040e2ed41b5d621aa8adae3ba7a211c2792b33fd45fcde31b6",
+          "actual_decoded_rgba_sha": "040ab4d9e687e8691877a93ef4b410b79bb0a28773807aa535f779f549375de4",
+          "rgb_variation": true
+        },
+        {
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "transfer": 2,
+          "actual_ktx2_sha": "a38c42dc447f7c1b22714240ac8d267b6180395652d579aa880cf82b4f95edb8",
+          "actual_decoded_rgba_sha": "475500cf3f4793fb848b59a722d5278028f357b33614caa6abaa8e2b66419067",
+          "rgb_variation": true
+        },
+        {
+          "width": 512,
+          "height": 512,
+          "levels": 10,
+          "transfer": 1,
+          "actual_ktx2_sha": "77f40bb34af1e0dc209666a8061df4a31b02c38f23427d333115b9bdc980e26b",
+          "actual_decoded_rgba_sha": "c9ffe28aae65b5870af914873d191684f0297f2ed4dd1ad678192ae0ec1d4be6",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "c2a47dd6950d4c81e89002a916c43ff0c14ce5cb72abd9f670eb93a61b253124",
+          "actual_decoded_rgba_sha": "11e7249d83bddaf7c4e4e47c03807fe76030dde11ab97eafc141727c93c16365",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "e5bca4248c935ec6249015a09c57f2cc591d3417b02044b20914b84cd079447d",
+          "actual_decoded_rgba_sha": "7f3b7c03010556d63dc788786ad52907018a0fab599fd3f8438c2480050b8cc4",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "f41c9faa2d08763423043dbee45054de0c4be1e202b48010b82d7d0cd50ff909",
+          "actual_decoded_rgba_sha": "d0ecc8a30cbafddbf2fe1da3192599b962942925ca55603834e2be19cde8c4a1",
+          "rgb_variation": true
+        }
+      ],
+      "actual_material_rows": [
+        {
+          "name": "dark_l1",
+          "basecolor": false,
+          "normal": false,
+          "metallicRoughness": false,
+          "occlusion": false
+        },
+        {
+          "name": "dressed_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "iron_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "lead_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "stone_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "wood_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        }
+      ],
+      "required_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "embedded_cc0_notice": "CC0 1.0, https://tevy.dev"
+    },
+    {
+      "file": "castle-keep-lod2.glb",
+      "source_url": "https://tevy.dev/models/castle-keep/v2/lod2.glb",
+      "lod": 2,
+      "path": "/models/castle-keep/v2/lod2.glb",
+      "bytes": 255268,
+      "sha256": "21db454fa55190e229c1997e2bdb34815f1b787b7d0bab9cb64858be9ee225a7",
+      "triangles": 5336,
+      "actual_decoded_triangles": 5336,
+      "actual_decoded_vertices": 8579,
+      "mesh_nodes": 6,
+      "actual_degenerate_triangles": 0,
+      "actual_decoded_world_bounds": [
+        [
+          -16.200000762939453,
+          -0.050760763438651324,
+          -12.099382381623732
+        ],
+        [
+          16.200000762939453,
+          27.800761895926904,
+          12.199382763093459
+        ]
+      ],
+      "actual_texture_count": 8,
+      "actual_texture_rows": [
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "2efa668b5201e52a2ced8d3db4374bd3e1b906d734a88194ce8b13729b429e6f",
+          "actual_decoded_rgba_sha": "b737c338d086aedf93a5d4e30f7b3a4e91717900e70ad4611c6d425d7d99ef7a",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "a92531b1dc734623c2b0c541a80c03b5fe94b150a07f41931ee74de71331fd43",
+          "actual_decoded_rgba_sha": "23bf07304b20b61024b4385b1664325e039951a9b51540ca3cee098c196c1d41",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 2,
+          "actual_ktx2_sha": "cf2d3c72c03264feaca93572e07b57876d5da26dd35435b185723d5e661dcaa5",
+          "actual_decoded_rgba_sha": "2d4f31c8dc5ab09904844fb631c2a985ba0f62be51f8729a83c2a8ba6c34ff20",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "94c1261e7eef6b302dcccad9f3c1a8df0b8e21892ef2bebdcf79b03a146a4db2",
+          "actual_decoded_rgba_sha": "b506898a8793bf1d6a74b7d17732d5e6176781d48c244acc4e966f3a6cd30517",
+          "rgb_variation": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 2,
+          "actual_ktx2_sha": "8c03c1764232d2299247afe98039fdc83800a377dd0adc8b51266bcefc654ead",
+          "actual_decoded_rgba_sha": "1d64a38bcaac2918c093421fb7baae3c89308ffbee77e92f74db04d237b0baab",
+          "rgb_variation": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 1,
+          "actual_ktx2_sha": "056228a9939d0887c04226cbed3d9cff4cd9fc08498f6d192515034669f030d5",
+          "actual_decoded_rgba_sha": "205ae58b3cec1df940be8d3abc45673e439e1ea79ef3f96f592dc26cd413a9d4",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 2,
+          "actual_ktx2_sha": "9d4d783d010f6e4f3bbfd46b8b050613e67565095fec965d4cda80371a5ef254",
+          "actual_decoded_rgba_sha": "56e60cedff8787640737e3404f6dc7cddb6b857cca358078371b0079f42a4fea",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "54191684cb8cf915a03bb47fd6c07f6491bcd82a597e15854e69359773abf4b9",
+          "actual_decoded_rgba_sha": "48fac931d8c4e7bc42989c1530756f78ecb07677cd8b5a451a820c170a3b4787",
+          "rgb_variation": true
+        }
+      ],
+      "actual_material_rows": [
+        {
+          "name": "dark_l2",
+          "basecolor": false,
+          "normal": false,
+          "metallicRoughness": false,
+          "occlusion": false
+        },
+        {
+          "name": "dressed_l2",
+          "basecolor": true,
+          "normal": false,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "lead_l2",
+          "basecolor": true,
+          "normal": false,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "stone_l2",
+          "basecolor": true,
+          "normal": false,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "wood_l2",
+          "basecolor": true,
+          "normal": false,
+          "metallicRoughness": true,
+          "occlusion": false
+        }
+      ],
+      "required_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "embedded_cc0_notice": "CC0 1.0, https://tevy.dev"
+    },
+    {
+      "file": "timber-frame-house-lod1.glb",
+      "source_url": "https://tevy.dev/models/timber-frame-house/v1/lod1.glb",
+      "lod": 1,
+      "path": "/models/timber-frame-house/v1/lod1.glb",
+      "bytes": 751972,
+      "sha256": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+      "triangles": 10946,
+      "actual_decoded_triangles": 10946,
+      "actual_decoded_vertices": 18180,
+      "mesh_nodes": 24,
+      "actual_degenerate_triangles": 37,
+      "actual_decoded_world_bounds": [
+        [
+          -5.5,
+          -0.020293076873979743,
+          -3.448720861413341
+        ],
+        [
+          7.596738338470459,
+          10.419811248779297,
+          4.1733434993754255
+        ]
+      ],
+      "actual_texture_count": 38,
+      "actual_texture_rows": [
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "5c12a773a0af77a4baf70e68416826cc552cbc4c27476ffed5a04313cb9bd241",
+          "actual_decoded_rgba_sha": "79d9070d1d38fa86a141a0c836caf445426ccf8704a3a7c9bc69f20209369302",
+          "rgb_variation": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 2,
+          "actual_ktx2_sha": "3c7f9cef4606e4c23ec3195f2747eb637b30013fb3df51a7788346e2687c6d7f",
+          "actual_decoded_rgba_sha": "c07fbe1268ae289a7d63bef7cf68c2c29968b120ed386306aa6dbff94c80dec0",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "4aa51633631c60416fffed76398bc65a1cc5fa62667edfa7b64fd05282ede7ae",
+          "actual_decoded_rgba_sha": "c4e7e2473db8ec6290566dfb460c19ad7ff17ae914f4db778cf379dfcef6dd7f",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "5cdf813f982ca6e557c99c43cafd8e7a481c1f659fa598947bb5ff83b9a918b5",
+          "actual_decoded_rgba_sha": "4e2a466d14a9a106ad8cfc3ab1a2a0f251334ee1a8bc0af512c19a067777b4f1",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "69ed8891ea4fd4a0f754acbd389493363bf8d3c56ac9f9da5450ce0215b82dbe",
+          "actual_decoded_rgba_sha": "8fc32fda83a0f6ae333c5309962ea1fffe722430ab558b701e089e6786cf56e2",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "56ceb4c22ea638e25f850c13dca84df9ac81a1976beeebed6af64fbb4e146736",
+          "actual_decoded_rgba_sha": "e5f1642e8d9cb3823033b57866e2d6aceac163c5e8418b31f32a9297f0d736ec",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "7893517db0d3a35d6839ce297b93da1a4a57f4763a6e09f471b54a7b6eabe3b4",
+          "actual_decoded_rgba_sha": "816e469ca025cc1346c1397dd218f7178bf6f8f2c78022edc3f7ede979b8ff93",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "6e75550d296999cadbc691d70efe30d3947bc54350e5b28f1fa76143bddb5156",
+          "actual_decoded_rgba_sha": "f54e871970516418362e170c2390fbc5d36bbd1634c57c24112fd544357ff084",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "65c29bf03d423bc08eff3ae6c8dcae6a53dffb55ab7a91939b139bc8d5736e83",
+          "actual_decoded_rgba_sha": "6ef95f007d83f62f22283fc80ec1e6f8eef32bf0e2153c0900845d0ac776c0ee",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "2bba717a880c2c96cc62f4ae1eaa399729a080f4cb1a5ebff15e2f3467666056",
+          "actual_decoded_rgba_sha": "60b22634b6964d35da27710d9acbaf10fb4ab4c803990567d872b63a1c379830",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 2,
+          "actual_ktx2_sha": "865493e594ef8cd2fbe2e532d74a4198eaf098cd3964d29733624e3cb3904cf4",
+          "actual_decoded_rgba_sha": "f6ea2775fdf693670d35a0790fbd38ec027a7cdce973b922d2a61236038ddcf6",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "344ec080c2b475b40b86838bb27826d8468d52f53cbe09ec7194a8fb0f7ff3f8",
+          "actual_decoded_rgba_sha": "f50fde374174fbfaa8ec42abedf64b3a485c24aa47ce8338907a905344448877",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "7dc3a35982f2c114b824e006122f9f02a715a0ecde2b030fb13fe6f550677214",
+          "actual_decoded_rgba_sha": "97db78087cb6b3f613058d62463b0bc32271647ccc1916ecf0e27e07556b3997",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "66316578efc5698e2cecba055e6e867b5ab7bcc8de7c61630ece6e1ed690f687",
+          "actual_decoded_rgba_sha": "02d9cd89965183c133cb87ba780564e719fd4c5c8d6b429094297f9290a154fb",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "1a9b0dbcac9743b6ebba4f78f08becf77094287e107d9c968789250f4c11b38f",
+          "actual_decoded_rgba_sha": "38d8b4b3dd74464b0218b293e07af261f895e3cd4974b510b61c3157e2ba3b7f",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "6991ba41c0838b9439043c139e9673759f4e2836356b05f764da6cff36c7f9d8",
+          "actual_decoded_rgba_sha": "cc6ff11c64abdc689ac6e4fcefe31a335bb0eef9556e75915edf35fd6c665028",
+          "rgb_variation": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 2,
+          "actual_ktx2_sha": "21e86612baef46fc57960e32dd75229ec03ae9bf54a6ecfd913d8464c711952a",
+          "actual_decoded_rgba_sha": "3e94eb23abad299f15de08610b2104c144e6065e8461dbb50368770d960eba96",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "9ffe77ce058bac16a49f06112707a0b1c64e235f45ef1e26cab06beb966a89de",
+          "actual_decoded_rgba_sha": "31edff6c034933bb5a5eb938ca3b8a76c0d63738679015d37a0adde6f66722e3",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "8f4623dbde379b4b039866e9a035554556dd0fd6e0e615cd78c9fe3462aeabbf",
+          "actual_decoded_rgba_sha": "54655b166c261794652b10a693cec4bec7539f3599f96607323bbbe3682046d5",
+          "rgb_variation": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 2,
+          "actual_ktx2_sha": "da6d3efedf5fec638add6129f7db9716905f47b52d7a1f5134dc1356548ee698",
+          "actual_decoded_rgba_sha": "ba001c69bc0b08e9b2309512b246b692a95faf0906ec65cbf3f938bd1b6af82d",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "a73e605d303f77f2ca5f1eba650436b95fa6ede6dc44fb9c141b2644708587e7",
+          "actual_decoded_rgba_sha": "68d5817e86c5321cbae695d58965ee0b14126bcf28720c5c1acd01350c8d496b",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "1862d6246192da35b76b36e72ea52d1b266542616919cb07831ebc215c0cb1c0",
+          "actual_decoded_rgba_sha": "72726c25a9b334eda4ea9240f618df39a247eff9367645f6c4b1d13b7914300d",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "e43e2e1acda8fdefacb9551413a27146f64ed42617547f4bcf03756b52831d1e",
+          "actual_decoded_rgba_sha": "77e383a75a824de2d862edbfec135c6a09561fd2de3b3653e24be3faaa8697fa",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "f10a1a94cf393532996a99526f55dc686c84390458e226f2337cba632ed5930a",
+          "actual_decoded_rgba_sha": "c448ed04c5b82bfbf21301171b4bf440c9f7e58c7c25d2d64d08ce9d57638a63",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "02715753e8293a7630b1943d1f5086414689bfaf1c723e926b21edec36058076",
+          "actual_decoded_rgba_sha": "36ea566b1746678be0530bef005492dcd05fb1b49e9a5ad45b4fcfd1f7e1f5b8",
+          "rgb_variation": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 2,
+          "actual_ktx2_sha": "d17d3aeb5f0337740eeaefea154751dffee43da2c1b3c774cdf99c80c629d521",
+          "actual_decoded_rgba_sha": "a3d5442f51f866d8d35365656c107da736e0785dfc73a549c871ff5824a96590",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "720cfae251bb87901eb8815c36ef2a6883888b69efd3927d691579537baf2024",
+          "actual_decoded_rgba_sha": "49d81aee9fa8485a0dcb38caaefbce2bd15f192ec23b2c99e54df3248aecad72",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "f6b75960d88f83c13b410fe2fe4b75da44614e414e553b4771125b2ccce6d62e",
+          "actual_decoded_rgba_sha": "4dd8cb35fa740511e2e1c3f82f2f4f057515431212b913f676f9be45f34103dd",
+          "rgb_variation": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 2,
+          "actual_ktx2_sha": "704d78ce8fe4b721e58b6478b6878f72066ac94fff7805ef629d03d542d875ab",
+          "actual_decoded_rgba_sha": "55007be34bf93327c16fa87cdc5cf36146cf36a0d537c0d740b40818a1b6b836",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "703e81e5e98b942c2dcfb9d83e68c74e487bcf3d8852572d54da6b0ba9dddd91",
+          "actual_decoded_rgba_sha": "b2fec3b272aef5670490bc18ce7e06f97c252ab26f5efe102791da1f2dfc32aa",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "e9e9c5fc6fac31bcac05f352520171200137c8ec803fcf907212656d2de0af90",
+          "actual_decoded_rgba_sha": "5f7136f514427a3e4481728d66db4ec6f9b442c37427a297c30babc5604ccd52",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "be7ca17f15a0910ec653fe32ee4f0944dc51043a72b9780ccd3d620f8117d9d3",
+          "actual_decoded_rgba_sha": "ddc5307eb13d8518b62425502afed47e1f568555fdac79e02eb90598a45feddf",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "a6614afd7dd54b8c4c2c9694462deca19420e37e8da5e5116efd8ecb8387fae4",
+          "actual_decoded_rgba_sha": "60f551a7e765e7eefc6030e201be23f3f519744e89b3e9ecd147f8506423ca8a",
+          "rgb_variation": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 2,
+          "actual_ktx2_sha": "4975aa5e7390a32f85c9b76520add316d1245f72da03fa82543ad8ec767d5fdb",
+          "actual_decoded_rgba_sha": "aee6a021d927e4a6877483c23a168cabefb35edac256d6f4cd2e0d7e8b2490c0",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "4a837b3d0a089034096249982240c7daa400649a756b09246cfec16056a9e1d7",
+          "actual_decoded_rgba_sha": "a1c0b3db1989cbf113eece6101d652358d33c869920094064b524c05e473aeb7",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 1,
+          "actual_ktx2_sha": "401251ba16d3b4e304673793d9a81e8ab38d31685d26d0289da83166820e1974",
+          "actual_decoded_rgba_sha": "dbd44147e619b4992016b305dfaf2bfacda04e4532d3c30e02802d42092b865b",
+          "rgb_variation": true
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "levels": 9,
+          "transfer": 2,
+          "actual_ktx2_sha": "4027740c5602ba24e4ba7a56933f509ec76e267f01bad702f568b233b1a8d434",
+          "actual_decoded_rgba_sha": "c8d8b4bf88636c6455257edcf4750f04040e045f0cd8a7ce30db6147ddf8bea4",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 1,
+          "actual_ktx2_sha": "19f55b23e970884f0e906ba2adaa2f3c828f2f9469cdf669a7c9bd4a59a4d23d",
+          "actual_decoded_rgba_sha": "32d623e0557b63d70ce1f476507915ca73babf7122487dd8c69f35a3131eddee",
+          "rgb_variation": true
+        }
+      ],
+      "actual_material_rows": [
+        {
+          "name": "dark_l1",
+          "basecolor": false,
+          "normal": false,
+          "metallicRoughness": false,
+          "occlusion": false
+        },
+        {
+          "name": "daub_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "dressed_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "ember_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "iron_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "moss_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "oak_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "plank_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "sack_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "shingle_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "stone_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "straw_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": false,
+          "occlusion": false
+        },
+        {
+          "name": "thatch_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "wood_l1",
+          "basecolor": true,
+          "normal": true,
+          "metallicRoughness": true,
+          "occlusion": false
+        }
+      ],
+      "required_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "embedded_cc0_notice": "CC0 1.0, https://tevy.dev"
+    },
+    {
+      "file": "timber-frame-house-lod2.glb",
+      "source_url": "https://tevy.dev/models/timber-frame-house/v1/lod2.glb",
+      "lod": 2,
+      "path": "/models/timber-frame-house/v1/lod2.glb",
+      "bytes": 135500,
+      "sha256": "be0ed9e3f126adf698ac0a1eeecc067e55adc6bba2e4dedbd607c0bdd69c328f",
+      "triangles": 2054,
+      "actual_decoded_triangles": 2054,
+      "actual_decoded_vertices": 3676,
+      "mesh_nodes": 14,
+      "actual_degenerate_triangles": 0,
+      "actual_decoded_world_bounds": [
+        [
+          -5.5,
+          -0.020293076873979743,
+          -3.4163867723888326
+        ],
+        [
+          6.900032051962885,
+          10.419811248779297,
+          3.9163867723888326
+        ]
+      ],
+      "actual_texture_count": 16,
+      "actual_texture_rows": [
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "ff2cfe30befc1db91ea95964f0e860e60980af30f442985a55388050dec8a003",
+          "actual_decoded_rgba_sha": "dbf0c7646995bcdd1496beafe7680b837422962e714578f6bd523fd5f437ce72",
+          "rgb_variation": true
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "levels": 6,
+          "transfer": 1,
+          "actual_ktx2_sha": "88ca68b1cd8c9fa84684944609389d296ca6f3a8e3af81f0faeaf9391db588b3",
+          "actual_decoded_rgba_sha": "7f9e1003649fb58412c8c3ab9f4112581c3958af2a09a0c029c4203c0be543b8",
+          "rgb_variation": true
+        },
+        {
+          "width": 64,
+          "height": 64,
+          "levels": 7,
+          "transfer": 2,
+          "actual_ktx2_sha": "b06b25ad06ad772b8686a4b5b9adaddd68472915ee670aa91208fe11f178f453",
+          "actual_decoded_rgba_sha": "d7ae1d9129519ba02712345132e9e7351a501e0d6662ce229a74e4538ae96bca",
+          "rgb_variation": true
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "levels": 6,
+          "transfer": 1,
+          "actual_ktx2_sha": "69c8c3e0c83bb4f641163673e72e1962e4e750c176f82caa2fcd54e2bb946c06",
+          "actual_decoded_rgba_sha": "2439c0f6d140645c64afe8211e4f712d176a3593bf5ea31f9176659d0a83f77c",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "e424498957e004eec627d20dc2b26c2005ea6e79116e6a9668fa4d59ad63cf6e",
+          "actual_decoded_rgba_sha": "8fc353104ec48bbb22d4a6a95135f8cf33196f1eb4cf7096bed2878dfe21b658",
+          "rgb_variation": true
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "levels": 6,
+          "transfer": 1,
+          "actual_ktx2_sha": "21cf424fde9c7f4809bd2cbd9e733621793bfb19c3f50f8a2b42a458e96bd15a",
+          "actual_decoded_rgba_sha": "ad42742171b703cd83bf9210a0664aa65a770e24957e6f6e333013e336aee2ce",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "91826cfe7647fcc0be9b698972aa7da0f7ad8c992b92c56b8d90e41606e8296f",
+          "actual_decoded_rgba_sha": "603818c77ddd8cc0f47581ae7323d3751aafd0b7c9fa4e27bc20e79e0bdce059",
+          "rgb_variation": true
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "levels": 6,
+          "transfer": 1,
+          "actual_ktx2_sha": "a6bd25f1a37af3d015c92f750e353489b14bbc864444dd1fce7c8455797a553d",
+          "actual_decoded_rgba_sha": "b07b53c3a725dc74c051253969d778a698d3a8ab80e3e33e91331425431fbba2",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "2315e3f3c675d061bb6d6aeb51356e76c6f2f8183f43cafd4e23abb54be8f6cb",
+          "actual_decoded_rgba_sha": "ee91d2be3e6b2a960c082423cfa36b9de6afd10929a079ba9b33a6581b4bc18e",
+          "rgb_variation": true
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "levels": 6,
+          "transfer": 1,
+          "actual_ktx2_sha": "3cbff74e0c8a7ed40f63216da716b5f2fcab11a1ae65b7cba4a0ef230b2048bd",
+          "actual_decoded_rgba_sha": "489be5826fc47bf7ce65410248188694c166af6b887ddc35cf1ac25d060f7ec6",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "04762269e8efe4e3aa5b32707e9461a294f2bf89e5214eb89a754b98eb233782",
+          "actual_decoded_rgba_sha": "dd3b44cc5c5f960861b2fc091659846ff3a03576fd34c9266497bab64aa1fb52",
+          "rgb_variation": true
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "levels": 6,
+          "transfer": 1,
+          "actual_ktx2_sha": "80d3ffe35e8ff1861eda59022e9e34df3cde5c3ea2c4152eb0ace17dd9438f2d",
+          "actual_decoded_rgba_sha": "39079cc8ea71e4626041f4a8e42b6c44dd432bc6bce1e1bc0db89746bcdbdc41",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "3ec2099a3400f5a9e2a0382ddfa284ab971c7dfd8d1ce9f673ed9847b6fa5b26",
+          "actual_decoded_rgba_sha": "d8ac534d8c856275bf5fbc54dad6773565d96155fa9f513849590a7dd80a6bd3",
+          "rgb_variation": true
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "levels": 6,
+          "transfer": 1,
+          "actual_ktx2_sha": "b619cefc4410adc243b54c93e300cb10283b1f51449a4e7a75e05db3f51de633",
+          "actual_decoded_rgba_sha": "a48df09409d0adcde50ea6aaac8cf73f8fdace8f5091eecd4acc6fa4431ffad8",
+          "rgb_variation": true
+        },
+        {
+          "width": 128,
+          "height": 128,
+          "levels": 8,
+          "transfer": 2,
+          "actual_ktx2_sha": "11687fdbc58d0d8e332aa7c650c1a0de40c5e88067cd1eac59e298b57792d42f",
+          "actual_decoded_rgba_sha": "6f52d9c7bec87d6742b7754d9bd5d2ded8b93fc577b201c1a50cc7cfa975abd3",
+          "rgb_variation": true
+        },
+        {
+          "width": 32,
+          "height": 32,
+          "levels": 6,
+          "transfer": 1,
+          "actual_ktx2_sha": "e21808575d2ed1ac9f9324bab1501750018232344547bf7fc29ce66e32df84c3",
+          "actual_decoded_rgba_sha": "465998b60b21bcde608726b4ce5595beeb5a40dc0af3fd800ad9ee143343dd6d",
+          "rgb_variation": true
+        }
+      ],
+      "actual_material_rows": [
+        {
+          "name": "dark_l2",
+          "basecolor": false,
+          "normal": false,
+          "metallicRoughness": false,
+          "occlusion": false
+        },
+        {
+          "name": "daub_l2",
+          "basecolor": true,
+          "normal": false,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "dressed_l2",
+          "basecolor": true,
+          "normal": false,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "oak_l2",
+          "basecolor": true,
+          "normal": false,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "plank_l2",
+          "basecolor": true,
+          "normal": false,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "shingle_l2",
+          "basecolor": true,
+          "normal": false,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "stone_l2",
+          "basecolor": true,
+          "normal": false,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "thatch_l2",
+          "basecolor": true,
+          "normal": false,
+          "metallicRoughness": true,
+          "occlusion": false
+        },
+        {
+          "name": "wood_l2",
+          "basecolor": true,
+          "normal": false,
+          "metallicRoughness": true,
+          "occlusion": false
+        }
+      ],
+      "required_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "embedded_cc0_notice": "CC0 1.0, https://tevy.dev"
+    }
+  ],
+  "webgpu_hardware_transcode_unverified": true,
+  "actual_visual_admission": false
+}

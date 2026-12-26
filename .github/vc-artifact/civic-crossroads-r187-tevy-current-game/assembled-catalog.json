@@ -1,0 +1,967 @@
+{
+  "actual_role_export_audited": true,
+  "actual_static_partial_only": true,
+  "actual_tevy_current_pilot_separate": true,
+  "no_world_geometry": true,
+  "public_admission": false,
+  "roles": [
+    {
+      "actual_joint_count": 20,
+      "actual_material_equivalence": false,
+      "actual_reusable_audit": true,
+      "actual_skin_animation_motion": {
+        "Idle": {
+          "actual_varying_joint_tracks": 12,
+          "duration_sec": 4.0,
+          "max_joint_component_delta": 0.06540394975277906
+        },
+        "Run": {
+          "actual_varying_joint_tracks": 15,
+          "duration_sec": 0.699999988079071,
+          "max_joint_component_delta": 0.8054935439538999
+        },
+        "Walk": {
+          "actual_varying_joint_tracks": 15,
+          "duration_sec": 1.100000023841858,
+          "max_joint_component_delta": 0.41772722044934807
+        },
+        "build": {
+          "actual_varying_joint_tracks": 9,
+          "duration_sec": 1.0833333730697632,
+          "max_joint_component_delta": 0.9153852004438497
+        },
+        "carry_walk": {
+          "actual_varying_joint_tracks": 15,
+          "duration_sec": 1.0,
+          "max_joint_component_delta": 0.5134171205679176
+        },
+        "gather_food": {
+          "actual_varying_joint_tracks": 18,
+          "duration_sec": 1.5833333730697632,
+          "max_joint_component_delta": 1.0792899625087802
+        },
+        "gather_wood": {
+          "actual_varying_joint_tracks": 18,
+          "duration_sec": 1.2916666269302368,
+          "max_joint_component_delta": 0.4973200200802277
+        },
+        "repair": {
+          "actual_varying_joint_tracks": 18,
+          "duration_sec": 1.4166666269302368,
+          "max_joint_component_delta": 1.0420836509749356
+        }
+      },
+      "artifact_member": "actual/worker-team0.glb",
+      "bytes": 2170412,
+      "category": "actor",
+      "file": "roles/worker-team0.glb",
+      "key": "actor:worker:0",
+      "sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+      "source_license_pins": [
+        {
+          "bytes": 12752,
+          "file": "licenses/art/ASSET-CREDITS.md",
+          "sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e",
+          "source_path": "rebuild/art/ASSET-CREDITS.md"
+        },
+        {
+          "bytes": 1829,
+          "file": "licenses/art/LANDSCAPE-CREDITS.md",
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+          "source_path": "rebuild/art/LANDSCAPE-CREDITS.md"
+        },
+        {
+          "bytes": 7377,
+          "file": "licenses/art/frontier_donor/ASSET-CREDITS.txt",
+          "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+          "source_path": "rebuild/art/frontier_donor/ASSET-CREDITS.txt"
+        },
+        {
+          "bytes": 1548,
+          "file": "licenses/art/frontier_units/licenses/kaykit-animations.txt",
+          "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9",
+          "source_path": "rebuild/art/frontier_units/licenses/kaykit-animations.txt"
+        },
+        {
+          "bytes": 806,
+          "file": "licenses/art/frontier_units/licenses/quaternius-base.txt",
+          "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-base.txt"
+        },
+        {
+          "bytes": 728,
+          "file": "licenses/art/frontier_units/licenses/quaternius-outfits.txt",
+          "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-outfits.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual2.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual2.txt"
+        },
+        {
+          "bytes": 1553,
+          "file": "licenses/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+          "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f",
+          "source_path": "rebuild/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt"
+        },
+        {
+          "bytes": 1186,
+          "file": "licenses/art/settlement/REALM-LOOKOUT-CREDITS.txt",
+          "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee",
+          "source_path": "rebuild/art/settlement/REALM-LOOKOUT-CREDITS.txt"
+        },
+        {
+          "bytes": 709,
+          "file": "licenses/art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+          "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb",
+          "source_path": "rebuild/art/settlement/SIEGE-WORKSHOP-CREDITS.txt"
+        }
+      ],
+      "world_geometry": false
+    },
+    {
+      "actual_joint_count": 25,
+      "actual_material_equivalence": false,
+      "actual_reusable_audit": true,
+      "actual_skin_animation_motion": {
+        "attack": {
+          "actual_varying_joint_tracks": 19,
+          "duration_sec": 1.0,
+          "max_joint_component_delta": 0.7622327359580601
+        },
+        "idle": {
+          "actual_varying_joint_tracks": 18,
+          "duration_sec": 2.4166667461395264,
+          "max_joint_component_delta": 0.0752754683294419
+        },
+        "walk": {
+          "actual_varying_joint_tracks": 22,
+          "duration_sec": 0.8333333134651184,
+          "max_joint_component_delta": 0.6602928303944324
+        }
+      },
+      "artifact_member": "actual/spear-team0.glb",
+      "bytes": 1433152,
+      "category": "actor",
+      "file": "roles/spear-team0.glb",
+      "key": "actor:spear:0",
+      "sha256": "10dcae42c6db954836e04a70c06eaee579ff099d918fb42ed0cfa629f2eeb293",
+      "source_license_pins": [
+        {
+          "bytes": 12752,
+          "file": "licenses/art/ASSET-CREDITS.md",
+          "sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e",
+          "source_path": "rebuild/art/ASSET-CREDITS.md"
+        },
+        {
+          "bytes": 1829,
+          "file": "licenses/art/LANDSCAPE-CREDITS.md",
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+          "source_path": "rebuild/art/LANDSCAPE-CREDITS.md"
+        },
+        {
+          "bytes": 7377,
+          "file": "licenses/art/frontier_donor/ASSET-CREDITS.txt",
+          "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+          "source_path": "rebuild/art/frontier_donor/ASSET-CREDITS.txt"
+        },
+        {
+          "bytes": 1548,
+          "file": "licenses/art/frontier_units/licenses/kaykit-animations.txt",
+          "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9",
+          "source_path": "rebuild/art/frontier_units/licenses/kaykit-animations.txt"
+        },
+        {
+          "bytes": 806,
+          "file": "licenses/art/frontier_units/licenses/quaternius-base.txt",
+          "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-base.txt"
+        },
+        {
+          "bytes": 728,
+          "file": "licenses/art/frontier_units/licenses/quaternius-outfits.txt",
+          "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-outfits.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual2.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual2.txt"
+        },
+        {
+          "bytes": 1553,
+          "file": "licenses/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+          "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f",
+          "source_path": "rebuild/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt"
+        },
+        {
+          "bytes": 1186,
+          "file": "licenses/art/settlement/REALM-LOOKOUT-CREDITS.txt",
+          "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee",
+          "source_path": "rebuild/art/settlement/REALM-LOOKOUT-CREDITS.txt"
+        },
+        {
+          "bytes": 709,
+          "file": "licenses/art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+          "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb",
+          "source_path": "rebuild/art/settlement/SIEGE-WORKSHOP-CREDITS.txt"
+        }
+      ],
+      "world_geometry": false
+    },
+    {
+      "actual_joint_count": 24,
+      "actual_material_equivalence": false,
+      "actual_reusable_audit": true,
+      "actual_skin_animation_motion": {
+        "attack": {
+          "actual_varying_joint_tracks": 19,
+          "duration_sec": 1.0,
+          "max_joint_component_delta": 1.0481198737517787
+        },
+        "idle": {
+          "actual_varying_joint_tracks": 18,
+          "duration_sec": 2.4166667461395264,
+          "max_joint_component_delta": 0.0752754683294419
+        },
+        "walk": {
+          "actual_varying_joint_tracks": 22,
+          "duration_sec": 0.8333333134651184,
+          "max_joint_component_delta": 0.6602928303944324
+        }
+      },
+      "artifact_member": "actual/bow-team0.glb",
+      "bytes": 1202692,
+      "category": "actor",
+      "file": "roles/bow-team0.glb",
+      "key": "actor:bow:0",
+      "sha256": "4d73e8ddb4518c1b74ee39f389bd2481ddc43eb5bbe4c907a6bfa88998353075",
+      "source_license_pins": [
+        {
+          "bytes": 12752,
+          "file": "licenses/art/ASSET-CREDITS.md",
+          "sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e",
+          "source_path": "rebuild/art/ASSET-CREDITS.md"
+        },
+        {
+          "bytes": 1829,
+          "file": "licenses/art/LANDSCAPE-CREDITS.md",
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+          "source_path": "rebuild/art/LANDSCAPE-CREDITS.md"
+        },
+        {
+          "bytes": 7377,
+          "file": "licenses/art/frontier_donor/ASSET-CREDITS.txt",
+          "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+          "source_path": "rebuild/art/frontier_donor/ASSET-CREDITS.txt"
+        },
+        {
+          "bytes": 1548,
+          "file": "licenses/art/frontier_units/licenses/kaykit-animations.txt",
+          "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9",
+          "source_path": "rebuild/art/frontier_units/licenses/kaykit-animations.txt"
+        },
+        {
+          "bytes": 806,
+          "file": "licenses/art/frontier_units/licenses/quaternius-base.txt",
+          "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-base.txt"
+        },
+        {
+          "bytes": 728,
+          "file": "licenses/art/frontier_units/licenses/quaternius-outfits.txt",
+          "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-outfits.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual2.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual2.txt"
+        },
+        {
+          "bytes": 1553,
+          "file": "licenses/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+          "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f",
+          "source_path": "rebuild/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt"
+        },
+        {
+          "bytes": 1186,
+          "file": "licenses/art/settlement/REALM-LOOKOUT-CREDITS.txt",
+          "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee",
+          "source_path": "rebuild/art/settlement/REALM-LOOKOUT-CREDITS.txt"
+        },
+        {
+          "bytes": 709,
+          "file": "licenses/art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+          "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb",
+          "source_path": "rebuild/art/settlement/SIEGE-WORKSHOP-CREDITS.txt"
+        }
+      ],
+      "world_geometry": false
+    },
+    {
+      "actual_joint_count": 20,
+      "actual_material_equivalence": false,
+      "actual_reusable_audit": true,
+      "actual_skin_animation_motion": {
+        "Idle": {
+          "actual_varying_joint_tracks": 12,
+          "duration_sec": 4.0,
+          "max_joint_component_delta": 0.06540394975277906
+        },
+        "Run": {
+          "actual_varying_joint_tracks": 15,
+          "duration_sec": 0.699999988079071,
+          "max_joint_component_delta": 0.8054935439538999
+        },
+        "Walk": {
+          "actual_varying_joint_tracks": 15,
+          "duration_sec": 1.100000023841858,
+          "max_joint_component_delta": 0.41772722044934807
+        },
+        "build": {
+          "actual_varying_joint_tracks": 9,
+          "duration_sec": 1.0833333730697632,
+          "max_joint_component_delta": 0.9153852004438497
+        },
+        "carry_walk": {
+          "actual_varying_joint_tracks": 15,
+          "duration_sec": 1.0,
+          "max_joint_component_delta": 0.5134171205679176
+        },
+        "gather_food": {
+          "actual_varying_joint_tracks": 18,
+          "duration_sec": 1.5833333730697632,
+          "max_joint_component_delta": 1.0792899625087802
+        },
+        "gather_wood": {
+          "actual_varying_joint_tracks": 18,
+          "duration_sec": 1.2916666269302368,
+          "max_joint_component_delta": 0.4973200200802277
+        },
+        "repair": {
+          "actual_varying_joint_tracks": 18,
+          "duration_sec": 1.4166666269302368,
+          "max_joint_component_delta": 1.0420836509749356
+        }
+      },
+      "artifact_member": "actual/worker-team1.glb",
+      "bytes": 2167464,
+      "category": "actor",
+      "file": "roles/worker-team1.glb",
+      "key": "actor:worker:1",
+      "sha256": "bf2948299c0248160a45cddf0e5e4ef70170e5b8cceda262a321cd9cc6c91f66",
+      "source_license_pins": [
+        {
+          "bytes": 12752,
+          "file": "licenses/art/ASSET-CREDITS.md",
+          "sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e",
+          "source_path": "rebuild/art/ASSET-CREDITS.md"
+        },
+        {
+          "bytes": 1829,
+          "file": "licenses/art/LANDSCAPE-CREDITS.md",
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+          "source_path": "rebuild/art/LANDSCAPE-CREDITS.md"
+        },
+        {
+          "bytes": 7377,
+          "file": "licenses/art/frontier_donor/ASSET-CREDITS.txt",
+          "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+          "source_path": "rebuild/art/frontier_donor/ASSET-CREDITS.txt"
+        },
+        {
+          "bytes": 1548,
+          "file": "licenses/art/frontier_units/licenses/kaykit-animations.txt",
+          "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9",
+          "source_path": "rebuild/art/frontier_units/licenses/kaykit-animations.txt"
+        },
+        {
+          "bytes": 806,
+          "file": "licenses/art/frontier_units/licenses/quaternius-base.txt",
+          "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-base.txt"
+        },
+        {
+          "bytes": 728,
+          "file": "licenses/art/frontier_units/licenses/quaternius-outfits.txt",
+          "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-outfits.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual2.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual2.txt"
+        },
+        {
+          "bytes": 1553,
+          "file": "licenses/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+          "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f",
+          "source_path": "rebuild/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt"
+        },
+        {
+          "bytes": 1186,
+          "file": "licenses/art/settlement/REALM-LOOKOUT-CREDITS.txt",
+          "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee",
+          "source_path": "rebuild/art/settlement/REALM-LOOKOUT-CREDITS.txt"
+        },
+        {
+          "bytes": 709,
+          "file": "licenses/art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+          "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb",
+          "source_path": "rebuild/art/settlement/SIEGE-WORKSHOP-CREDITS.txt"
+        }
+      ],
+      "world_geometry": false
+    },
+    {
+      "actual_joint_count": 25,
+      "actual_material_equivalence": false,
+      "actual_reusable_audit": true,
+      "actual_skin_animation_motion": {
+        "attack": {
+          "actual_varying_joint_tracks": 19,
+          "duration_sec": 1.0,
+          "max_joint_component_delta": 0.7622327359580601
+        },
+        "idle": {
+          "actual_varying_joint_tracks": 18,
+          "duration_sec": 2.4166667461395264,
+          "max_joint_component_delta": 0.0752754683294419
+        },
+        "walk": {
+          "actual_varying_joint_tracks": 22,
+          "duration_sec": 0.8333333134651184,
+          "max_joint_component_delta": 0.6602928303944324
+        }
+      },
+      "artifact_member": "actual/spear-team1.glb",
+      "bytes": 1395932,
+      "category": "actor",
+      "file": "roles/spear-team1.glb",
+      "key": "actor:spear:1",
+      "sha256": "738b6ca113d568d7e7212f382b0fc00dbc575e3ec280445aaaa2de65c91954b1",
+      "source_license_pins": [
+        {
+          "bytes": 12752,
+          "file": "licenses/art/ASSET-CREDITS.md",
+          "sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e",
+          "source_path": "rebuild/art/ASSET-CREDITS.md"
+        },
+        {
+          "bytes": 1829,
+          "file": "licenses/art/LANDSCAPE-CREDITS.md",
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+          "source_path": "rebuild/art/LANDSCAPE-CREDITS.md"
+        },
+        {
+          "bytes": 7377,
+          "file": "licenses/art/frontier_donor/ASSET-CREDITS.txt",
+          "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+          "source_path": "rebuild/art/frontier_donor/ASSET-CREDITS.txt"
+        },
+        {
+          "bytes": 1548,
+          "file": "licenses/art/frontier_units/licenses/kaykit-animations.txt",
+          "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9",
+          "source_path": "rebuild/art/frontier_units/licenses/kaykit-animations.txt"
+        },
+        {
+          "bytes": 806,
+          "file": "licenses/art/frontier_units/licenses/quaternius-base.txt",
+          "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-base.txt"
+        },
+        {
+          "bytes": 728,
+          "file": "licenses/art/frontier_units/licenses/quaternius-outfits.txt",
+          "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-outfits.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual2.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual2.txt"
+        },
+        {
+          "bytes": 1553,
+          "file": "licenses/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+          "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f",
+          "source_path": "rebuild/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt"
+        },
+        {
+          "bytes": 1186,
+          "file": "licenses/art/settlement/REALM-LOOKOUT-CREDITS.txt",
+          "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee",
+          "source_path": "rebuild/art/settlement/REALM-LOOKOUT-CREDITS.txt"
+        },
+        {
+          "bytes": 709,
+          "file": "licenses/art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+          "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb",
+          "source_path": "rebuild/art/settlement/SIEGE-WORKSHOP-CREDITS.txt"
+        }
+      ],
+      "world_geometry": false
+    },
+    {
+      "actual_joint_count": 24,
+      "actual_material_equivalence": false,
+      "actual_reusable_audit": true,
+      "actual_skin_animation_motion": {
+        "attack": {
+          "actual_varying_joint_tracks": 19,
+          "duration_sec": 1.0,
+          "max_joint_component_delta": 1.0481198737517787
+        },
+        "idle": {
+          "actual_varying_joint_tracks": 18,
+          "duration_sec": 2.4166667461395264,
+          "max_joint_component_delta": 0.0752754683294419
+        },
+        "walk": {
+          "actual_varying_joint_tracks": 22,
+          "duration_sec": 0.8333333134651184,
+          "max_joint_component_delta": 0.6602928303944324
+        }
+      },
+      "artifact_member": "actual/bow-team1.glb",
+      "bytes": 1202692,
+      "category": "actor",
+      "file": "roles/bow-team1.glb",
+      "key": "actor:bow:1",
+      "sha256": "886e9369c5a5adc71f3098fad2f17ad78218d3469c3707e4e7177b10f41c941f",
+      "source_license_pins": [
+        {
+          "bytes": 12752,
+          "file": "licenses/art/ASSET-CREDITS.md",
+          "sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e",
+          "source_path": "rebuild/art/ASSET-CREDITS.md"
+        },
+        {
+          "bytes": 1829,
+          "file": "licenses/art/LANDSCAPE-CREDITS.md",
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+          "source_path": "rebuild/art/LANDSCAPE-CREDITS.md"
+        },
+        {
+          "bytes": 7377,
+          "file": "licenses/art/frontier_donor/ASSET-CREDITS.txt",
+          "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+          "source_path": "rebuild/art/frontier_donor/ASSET-CREDITS.txt"
+        },
+        {
+          "bytes": 1548,
+          "file": "licenses/art/frontier_units/licenses/kaykit-animations.txt",
+          "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9",
+          "source_path": "rebuild/art/frontier_units/licenses/kaykit-animations.txt"
+        },
+        {
+          "bytes": 806,
+          "file": "licenses/art/frontier_units/licenses/quaternius-base.txt",
+          "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-base.txt"
+        },
+        {
+          "bytes": 728,
+          "file": "licenses/art/frontier_units/licenses/quaternius-outfits.txt",
+          "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-outfits.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual2.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual2.txt"
+        },
+        {
+          "bytes": 1553,
+          "file": "licenses/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+          "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f",
+          "source_path": "rebuild/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt"
+        },
+        {
+          "bytes": 1186,
+          "file": "licenses/art/settlement/REALM-LOOKOUT-CREDITS.txt",
+          "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee",
+          "source_path": "rebuild/art/settlement/REALM-LOOKOUT-CREDITS.txt"
+        },
+        {
+          "bytes": 709,
+          "file": "licenses/art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+          "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb",
+          "source_path": "rebuild/art/settlement/SIEGE-WORKSHOP-CREDITS.txt"
+        }
+      ],
+      "world_geometry": false
+    }
+  ],
+  "schema": "vc-r181-live-assembled-catalog-v1",
+  "statics": [
+    {
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "actual_source_local_bounds": [
+        {
+          "local_bounds": [
+            [
+              -0.793333530426025,
+              0.0,
+              -0.654584348201752
+            ],
+            [
+              1.53498184680939,
+              0.620000004768372,
+              1.37926983833313
+            ]
+          ],
+          "mesh_resource": "res://art/landscape/authentic-berry-shrub.glb::ArrayMesh_5fnph",
+          "node": "@MeshInstance3D@115"
+        },
+        {
+          "local_bounds": [
+            [
+              -0.477677077054977,
+              0.252602159976959,
+              -0.497111260890961
+            ],
+            [
+              0.954593300819397,
+              0.291234910488129,
+              1.19727826118469
+            ]
+          ],
+          "mesh_resource": "",
+          "node": "@MeshInstance3D@116"
+        }
+      ],
+      "archive_member": "actual/assets/stock-0.glb",
+      "bytes": 471224,
+      "category": "static",
+      "file": "statics/stock-0.glb",
+      "key": "stock:0",
+      "material_visual_equivalence": false,
+      "requires_material_port": false,
+      "scope": "private actual reusable source art, no visual/game renderer admission",
+      "sha256": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "source_id": 0,
+      "source_license_pins": [
+        {
+          "bytes": 1829,
+          "file": "licenses/art/LANDSCAPE-CREDITS.md",
+          "path": "rebuild/art/LANDSCAPE-CREDITS.md",
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3"
+        }
+      ],
+      "source_tick": 10,
+      "triangles": 584,
+      "world_geometry": false
+    },
+    {
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "actual_source_local_bounds": [
+        {
+          "local_bounds": [
+            [
+              -1.77871346473694,
+              0.0,
+              -1.72283625602722
+            ],
+            [
+              3.49209356307983,
+              4.40140962600708,
+              3.47139692306519
+            ]
+          ],
+          "mesh_resource": "",
+          "node": "GatherableWoodGrove"
+        }
+      ],
+      "archive_member": "actual/assets/stock-1.glb",
+      "bytes": 908361,
+      "category": "static",
+      "file": "statics/stock-1.glb",
+      "key": "stock:1",
+      "material_visual_equivalence": false,
+      "requires_material_port": false,
+      "scope": "private actual reusable source art, no visual/game renderer admission",
+      "sha256": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "source_id": 1,
+      "source_license_pins": [
+        {
+          "bytes": 1829,
+          "file": "licenses/art/LANDSCAPE-CREDITS.md",
+          "path": "rebuild/art/LANDSCAPE-CREDITS.md",
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3"
+        }
+      ],
+      "source_tick": 10,
+      "triangles": 2562,
+      "world_geometry": false
+    },
+    {
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "actual_source_local_bounds": [
+        {
+          "local_bounds": [
+            [
+              -1.00287699699402,
+              0.0,
+              -1.01078605651855
+            ],
+            [
+              2.00575399398804,
+              0.779999911785126,
+              2.02157211303711
+            ]
+          ],
+          "mesh_resource": "res://art/landscape/photo-ore-cluster.glb::ArrayMesh_t6y1e",
+          "node": "PhotogrammetryIronOutcrop"
+        }
+      ],
+      "archive_member": "actual/assets/stock-2.glb",
+      "bytes": 1477493,
+      "category": "static",
+      "file": "statics/stock-2.glb",
+      "key": "stock:2",
+      "material_visual_equivalence": false,
+      "requires_material_port": false,
+      "scope": "private actual reusable source art, no visual/game renderer admission",
+      "sha256": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "source_id": 2,
+      "source_license_pins": [
+        {
+          "bytes": 1829,
+          "file": "licenses/art/LANDSCAPE-CREDITS.md",
+          "path": "rebuild/art/LANDSCAPE-CREDITS.md",
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3"
+        }
+      ],
+      "source_tick": 10,
+      "triangles": 2040,
+      "world_geometry": false
+    },
+    {
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "actual_source_local_bounds": [
+        {
+          "local_bounds": [
+            [
+              -1.75,
+              0.0,
+              -1.70000004768372
+            ],
+            [
+              3.5,
+              0.189999997615814,
+              3.40000009536743
+            ]
+          ],
+          "mesh_resource": "",
+          "node": "@MeshInstance3D@383"
+        }
+      ],
+      "archive_member": "actual/assets/site-barracks-0-construction.glb",
+      "bytes": 2968,
+      "category": "static",
+      "file": "statics/site-barracks-0-construction.glb",
+      "key": "site:barracks:0:construction",
+      "material_visual_equivalence": false,
+      "requires_material_port": false,
+      "scope": "private actual reusable source art, no visual/game renderer admission",
+      "sha256": "602fbbb35256b7fc68957631dbfea0ce2b02822b1e493257677ddf144834525a",
+      "source_id": 0,
+      "source_license_pins": [
+        {
+          "bytes": 291837,
+          "file": "licenses/source/frontier_team_view.gd",
+          "path": "rebuild/frontier_team_view.gd",
+          "scope": "actual official original game-authored native BoxMesh foundation factory, no third-party model",
+          "sha256": "635b768716369e5f26dbfc75c7f0129b1e1eae8317c604b5fb26e1acb96311c6"
+        }
+      ],
+      "source_tick": 10,
+      "triangles": 12,
+      "world_geometry": false
+    },
+    {
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "actual_source_local_bounds": [
+        {
+          "local_bounds": [
+            [
+              -1.21000003814697,
+              0.0,
+              -1.69072830677032
+            ],
+            [
+              2.42000007629395,
+              3.15000009536743,
+              3.39095306396484
+            ]
+          ],
+          "mesh_resource": "",
+          "node": "MasonryAndTimber"
+        },
+        {
+          "local_bounds": [
+            [
+              -0.639999985694885,
+              1.83300006389618,
+              0.0700000002980232
+            ],
+            [
+              1.27999997138977,
+              1.13099992275238,
+              0.457000017166138
+            ]
+          ],
+          "mesh_resource": "",
+          "node": "Pennant"
+        }
+      ],
+      "archive_member": "actual/assets/flag-central-owner-2.glb",
+      "bytes": 83000,
+      "category": "static",
+      "file": "statics/flag-central-owner-2.glb",
+      "key": "flag:central:owner:2",
+      "material_visual_equivalence": false,
+      "requires_material_port": false,
+      "scope": "private actual reusable source art, no visual/game renderer admission",
+      "sha256": "72fdb421d9569a0d99bc8b608c8c6ede3997016c40d84a1be71bf14056b85b78",
+      "source_id": 0,
+      "source_license_pins": [
+        {
+          "bytes": 9094,
+          "file": "licenses/source/frontier_team_landmark.gd",
+          "path": "rebuild/frontier_team_landmark.gd",
+          "scope": "actual official original authored presentation source, no third-party mesh",
+          "sha256": "bf98686dfbfecc850610823c9a91368f162b7b64725f4ca8e7ae129efb279ca2"
+        }
+      ],
+      "source_tick": 201,
+      "triangles": 748,
+      "world_geometry": false
+    },
+    {
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "actual_source_local_bounds": [
+        {
+          "local_bounds": [
+            [
+              -0.836918294429779,
+              0.00999999977648258,
+              -0.4277004301548
+            ],
+            [
+              1.60648620128632,
+              2.43999981880188,
+              0.915199756622314
+            ]
+          ],
+          "mesh_resource": "",
+          "node": "MasonryAndTimber"
+        },
+        {
+          "local_bounds": [
+            [
+              0.0450000017881393,
+              1.69479990005493,
+              0.104999996721745
+            ],
+            [
+              0.599999964237213,
+              0.595200061798096,
+              0.063000001013279
+            ]
+          ],
+          "mesh_resource": "",
+          "node": "Pennant"
+        }
+      ],
+      "archive_member": "actual/assets/flag-outer-owner-1.glb",
+      "bytes": 21230,
+      "category": "static",
+      "file": "statics/flag-outer-owner-1.glb",
+      "key": "flag:outer:owner:1",
+      "material_visual_equivalence": false,
+      "requires_material_port": false,
+      "scope": "private actual reusable source art, no visual/game renderer admission",
+      "sha256": "81b1c35edcbd4fafc8268d3758f6fe76abb490e8ebdc0ec93299db7c487e0ebf",
+      "source_id": 1,
+      "source_license_pins": [
+        {
+          "bytes": 9094,
+          "file": "licenses/source/frontier_team_landmark.gd",
+          "path": "rebuild/frontier_team_landmark.gd",
+          "scope": "actual official original authored presentation source, no third-party mesh",
+          "sha256": "bf98686dfbfecc850610823c9a91368f162b7b64725f4ca8e7ae129efb279ca2"
+        }
+      ],
+      "source_tick": 201,
+      "triangles": 174,
+      "world_geometry": false
+    }
+  ],
+  "textures": {
+    "earth": {
+      "bytes": 414537,
+      "file": "textures/civic_earth.png",
+      "sha256": "25900218d94eaba1d7ab76b33ea9e342cebccf3c8a7d5f19c4737f7d2dc2eece",
+      "source_path": "rebuild/art/civic/civic_earth.png"
+    },
+    "meadow": {
+      "bytes": 176486,
+      "file": "textures/meadow_photo.jpg",
+      "sha256": "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2",
+      "source_path": "rebuild/art/civic/meadow_photo.jpg"
+    }
+  }
+}

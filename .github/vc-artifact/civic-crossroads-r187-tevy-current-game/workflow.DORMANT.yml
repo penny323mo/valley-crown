@@ -1,0 +1,63 @@
+name: R187 actual Tevy current art private Three backend matrix game opening and direct touch (not publication)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r187-tevy-current-game/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-private-webgpu
+  cancel-in-progress: false
+jobs:
+  first-game:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [webgpu, webgl2]
+        viewport: [568x320, 844x390]
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker and actual reviewed role and static admissions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r187-tevy-current-game/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r187-tevy-current-game
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r185-actual-private-three-game-first-activation-v1' and p['private'] and not p['public'] and not p['full_game_release']
+          assert p['actual_official_pin_sha256']==h('actual-official-pin.json') and p['actual_catalog_admission_sha256']==h('actual-catalog-admission.json') and p['checksum_manifest_sha256']==h('SHA256SUMS')
+          PY
+      - name: Real fresh 4P Timber game, WebGPU dynamic reusable scene, original mobile shell entry, genuine Three touch selection and move
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r187-tevy-current-game/run-hosted.sh "$RUNNER_TEMP/r185-actual-three-game" "${{ matrix.backend }}" "${{ matrix.viewport }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r187-actual-tevy-first-game-${{ matrix.backend }}-${{ matrix.viewport }}-private-not-public
+          path: |
+            ${{ runner.temp }}/r185-actual-three-game/artifact-meta.json
+            ${{ runner.temp }}/r185-actual-three-game/run-meta.json
+            ${{ runner.temp }}/r185-actual-three-game/job-meta.json
+            ${{ runner.temp }}/r185-actual-three-game/actual-assets/verified-assets.json
+            ${{ runner.temp }}/r185-actual-three-game/actual-first-open-direct-move-summary.json
+            ${{ runner.temp }}/r185-actual-three-game/actual.log
+            ${{ runner.temp }}/r185-actual-three-game/actual.exit
+            ${{ runner.temp }}/r185-actual-three-game/actual/receipt.json
+            ${{ runner.temp }}/r185-actual-three-game/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14

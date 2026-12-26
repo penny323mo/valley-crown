@@ -1,0 +1,202 @@
+{
+  "actual_joint_animation_motion_all_six": true,
+  "rows": [
+    {
+      "file": "worker-team0.glb",
+      "role": "worker",
+      "team": 0,
+      "sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+      "actual_joint_count": 20,
+      "actual_clip_motion": {
+        "Idle": {
+          "actual_varying_joint_tracks": 12,
+          "max_joint_component_delta": 0.06540394975277906,
+          "duration_sec": 4.0
+        },
+        "Walk": {
+          "actual_varying_joint_tracks": 15,
+          "max_joint_component_delta": 0.41772722044934807,
+          "duration_sec": 1.100000023841858
+        },
+        "Run": {
+          "actual_varying_joint_tracks": 15,
+          "max_joint_component_delta": 0.8054935439538999,
+          "duration_sec": 0.699999988079071
+        },
+        "build": {
+          "actual_varying_joint_tracks": 9,
+          "max_joint_component_delta": 0.9153852004438497,
+          "duration_sec": 1.0833333730697632
+        },
+        "repair": {
+          "actual_varying_joint_tracks": 18,
+          "max_joint_component_delta": 1.0420836509749356,
+          "duration_sec": 1.4166666269302368
+        },
+        "carry_walk": {
+          "actual_varying_joint_tracks": 15,
+          "max_joint_component_delta": 0.5134171205679176,
+          "duration_sec": 1.0
+        },
+        "gather_food": {
+          "actual_varying_joint_tracks": 18,
+          "max_joint_component_delta": 1.0792899625087802,
+          "duration_sec": 1.5833333730697632
+        },
+        "gather_wood": {
+          "actual_varying_joint_tracks": 18,
+          "max_joint_component_delta": 0.4973200200802277,
+          "duration_sec": 1.2916666269302368
+        }
+      }
+    },
+    {
+      "file": "spear-team0.glb",
+      "role": "spear",
+      "team": 0,
+      "sha256": "10dcae42c6db954836e04a70c06eaee579ff099d918fb42ed0cfa629f2eeb293",
+      "actual_joint_count": 25,
+      "actual_clip_motion": {
+        "idle": {
+          "actual_varying_joint_tracks": 18,
+          "max_joint_component_delta": 0.0752754683294419,
+          "duration_sec": 2.4166667461395264
+        },
+        "walk": {
+          "actual_varying_joint_tracks": 22,
+          "max_joint_component_delta": 0.6602928303944324,
+          "duration_sec": 0.8333333134651184
+        },
+        "attack": {
+          "actual_varying_joint_tracks": 19,
+          "max_joint_component_delta": 0.7622327359580601,
+          "duration_sec": 1.0
+        }
+      }
+    },
+    {
+      "file": "bow-team0.glb",
+      "role": "bow",
+      "team": 0,
+      "sha256": "4d73e8ddb4518c1b74ee39f389bd2481ddc43eb5bbe4c907a6bfa88998353075",
+      "actual_joint_count": 24,
+      "actual_clip_motion": {
+        "idle": {
+          "actual_varying_joint_tracks": 18,
+          "max_joint_component_delta": 0.0752754683294419,
+          "duration_sec": 2.4166667461395264
+        },
+        "walk": {
+          "actual_varying_joint_tracks": 22,
+          "max_joint_component_delta": 0.6602928303944324,
+          "duration_sec": 0.8333333134651184
+        },
+        "attack": {
+          "actual_varying_joint_tracks": 19,
+          "max_joint_component_delta": 1.0481198737517787,
+          "duration_sec": 1.0
+        }
+      }
+    },
+    {
+      "file": "worker-team1.glb",
+      "role": "worker",
+      "team": 1,
+      "sha256": "bf2948299c0248160a45cddf0e5e4ef70170e5b8cceda262a321cd9cc6c91f66",
+      "actual_joint_count": 20,
+      "actual_clip_motion": {
+        "Idle": {
+          "actual_varying_joint_tracks": 12,
+          "max_joint_component_delta": 0.06540394975277906,
+          "duration_sec": 4.0
+        },
+        "Walk": {
+          "actual_varying_joint_tracks": 15,
+          "max_joint_component_delta": 0.41772722044934807,
+          "duration_sec": 1.100000023841858
+        },
+        "Run": {
+          "actual_varying_joint_tracks": 15,
+          "max_joint_component_delta": 0.8054935439538999,
+          "duration_sec": 0.699999988079071
+        },
+        "build": {
+          "actual_varying_joint_tracks": 9,
+          "max_joint_component_delta": 0.9153852004438497,
+          "duration_sec": 1.0833333730697632
+        },
+        "repair": {
+          "actual_varying_joint_tracks": 18,
+          "max_joint_component_delta": 1.0420836509749356,
+          "duration_sec": 1.4166666269302368
+        },
+        "carry_walk": {
+          "actual_varying_joint_tracks": 15,
+          "max_joint_component_delta": 0.5134171205679176,
+          "duration_sec": 1.0
+        },
+        "gather_food": {
+          "actual_varying_joint_tracks": 18,
+          "max_joint_component_delta": 1.0792899625087802,
+          "duration_sec": 1.5833333730697632
+        },
+        "gather_wood": {
+          "actual_varying_joint_tracks": 18,
+          "max_joint_component_delta": 0.4973200200802277,
+          "duration_sec": 1.2916666269302368
+        }
+      }
+    },
+    {
+      "file": "spear-team1.glb",
+      "role": "spear",
+      "team": 1,
+      "sha256": "738b6ca113d568d7e7212f382b0fc00dbc575e3ec280445aaaa2de65c91954b1",
+      "actual_joint_count": 25,
+      "actual_clip_motion": {
+        "idle": {
+          "actual_varying_joint_tracks": 18,
+          "max_joint_component_delta": 0.0752754683294419,
+          "duration_sec": 2.4166667461395264
+        },
+        "walk": {
+          "actual_varying_joint_tracks": 22,
+          "max_joint_component_delta": 0.6602928303944324,
+          "duration_sec": 0.8333333134651184
+        },
+        "attack": {
+          "actual_varying_joint_tracks": 19,
+          "max_joint_component_delta": 0.7622327359580601,
+          "duration_sec": 1.0
+        }
+      }
+    },
+    {
+      "file": "bow-team1.glb",
+      "role": "bow",
+      "team": 1,
+      "sha256": "886e9369c5a5adc71f3098fad2f17ad78218d3469c3707e4e7177b10f41c941f",
+      "actual_joint_count": 24,
+      "actual_clip_motion": {
+        "idle": {
+          "actual_varying_joint_tracks": 18,
+          "max_joint_component_delta": 0.0752754683294419,
+          "duration_sec": 2.4166667461395264
+        },
+        "walk": {
+          "actual_varying_joint_tracks": 22,
+          "max_joint_component_delta": 0.6602928303944324,
+          "duration_sec": 0.8333333134651184
+        },
+        "attack": {
+          "actual_varying_joint_tracks": 19,
+          "max_joint_component_delta": 1.0481198737517787,
+          "duration_sec": 1.0
+        }
+      }
+    }
+  ],
+  "total_role_bytes": 9572344,
+  "public": false,
+  "visual_quality_unverified": true
+}

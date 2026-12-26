@@ -1,0 +1,69 @@
+/** Private real live Tevy art direction. Actual current-authorized scene only.
+ * No actor/building placement, terrain masks, camera, touch or gameplay mutation.
+ * Keep neutral original R185 baseline untouched; only enable explicit tevy-current.
+ */
+import * as T from "three/webgpu";
+const visible=node=>{for(let p=node;p;p=p.parent)if(!p.visible)return false;return true};
+const finiteBox=b=>!b.isEmpty()&&[...b.min.toArray(),...b.max.toArray()].every(Number.isFinite);
+const snapCamera=c=>JSON.stringify({world:c.matrixWorld.elements,projection:c.projectionMatrix.elements});
+const corners=(box,f)=>{for(let j=0;j<8;j++)f(new T.Vector3(j&1?box.max.x:box.min.x,j&2?box.max.y:box.min.y,j&4?box.max.z:box.min.z))};
+export function createLiveDirectedDaylight({renderer,scene,sun,hemisphere,quality="tevy-current",targetTexel=.04}){
+ if(quality!=="tevy-current")throw Error("explicit Tevy live visual profile only");
+ const backend=renderer.backend?.isWebGPUBackend===true?"webgpu":renderer.backend?.isWebGLBackend===true?"webgl2":null;
+ if(!backend||!sun?.isDirectionalLight||!hemisphere?.isHemisphereLight)throw Error("actual Three backend/light nodes required");
+ renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.11;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
+ // Broad landscape fill, mature warm stone/wood against cooler open sky;
+ // higher physical light intensity than original Godot-to-Three parity pass.
+ sun.color.setRGB(1,.94,.83,T.SRGBColorSpace);sun.intensity=2.9;
+ hemisphere.color.setRGB(.82,.91,1,T.SRGBColorSpace);hemisphere.groundColor.setRGB(.56,.45,.32,T.SRGBColorSpace);hemisphere.intensity=1.38;
+ sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00012;sun.shadow.normalBias=.015;sun.shadow.radius=2;
+ let last=null;
+ function update(camera,snapshot){
+  if(!snapshot?.active||!camera.isOrthographicCamera||!Array.isArray(snapshot.view?.focus)||snapshot.view.focus.length!==3)throw Error("actual live RTS snapshot/camera required");
+  camera.updateMatrixWorld(true);const before=snapCamera(camera);
+  const focus=new T.Vector3(...snapshot.view.focus),floor=new T.Box3(),shadowPoints=[];
+  // Preserve actual camera. Use exact near/far rays to intersect current terrain y=0.
+  for(const x of [-1,1])for(const y of [-1,1]){
+   const a=new T.Vector3(x,y,-1).unproject(camera),b=new T.Vector3(x,y,1).unproject(camera),d=b.sub(a);
+   if(Math.abs(d.y)<1e-7)throw Error("actual orthographic camera cannot resolve terrain footprint");
+   const t=-a.y/d.y;if(t<0||t>1.02)throw Error("actual camera terrain intersection outside projection");
+   const w=a.addScaledVector(d,t);floor.expandByPoint(w);shadowPoints.push(w);
+  }
+  if(!finiteBox(floor))throw Error("actual camera footprint missing");
+  // Preserve old live azimuth (-28,45,19) but lower altitude to 42°
+  // for readable shadows across real roofs/trees and current terrain.
+  const h=new T.Vector3(-28,0,19).normalize(),e=T.MathUtils.degToRad(42);
+  const offset=h.multiplyScalar(58*Math.cos(e));offset.y=58*Math.sin(e);
+  sun.target.position.copy(focus);sun.position.copy(focus).add(offset);
+  scene.updateMatrixWorld(true);sun.shadow.updateMatrices(sun);
+  const lc=sun.shadow.camera,volume=floor.clone().expandByScalar(8);volume.min.y=-1;volume.max.y=15;
+  let casterCount=0,casterTriangles=0,woodTevyCount=0;
+  const worldBox=new T.Box3();
+  scene.traverse(n=>{
+   if(!n.isMesh||!n.castShadow||!visible(n))return;
+   const p=n.geometry?.getAttribute("position");if(!p?.count)return;
+   // Only actual currently rendered caster geometry; terrain and markers
+   // are explicitly noncasters in live renderer. Do not add hidden donors.
+   if(!n.geometry.boundingBox)n.geometry.computeBoundingBox();
+   worldBox.copy(n.geometry.boundingBox).applyMatrix4(n.matrixWorld);
+   if(!finiteBox(worldBox)||!volume.intersectsBox(worldBox))return;
+   corners(worldBox,v=>shadowPoints.push(v));casterCount++;
+   casterTriangles+=(n.geometry.index?.count??p.count)/3;
+   if(String(n.name).toLowerCase().includes("tevy"))woodTevyCount++;
+  });
+  if(casterCount<=0||!shadowPoints.length)throw Error("actual current scene has no authorized casters");
+  const ls=new T.Box3();for(const p of shadowPoints)ls.expandByPoint(p.clone().applyMatrix4(lc.matrixWorldInverse));
+  const pad=1.6,spanX=ls.max.x-ls.min.x+2*pad,spanY=ls.max.y-ls.min.y+2*pad,span=Math.max(spanX,spanY);
+  if(!finiteBox(ls)||span>100||span<4)throw Error("actual live shadow-fit budget exceeded");
+  const texel=span/2048,midX=Math.round((ls.max.x+ls.min.x)*.5/texel)*texel,midY=Math.round((ls.max.y+ls.min.y)*.5/texel)*texel;
+  lc.left=midX-span*.5;lc.right=midX+span*.5;lc.bottom=midY-span*.5;lc.top=midY+span*.5;
+  lc.near=Math.max(.1,-ls.max.z-pad);lc.far=Math.max(lc.near+1,-ls.min.z+pad);
+  if(lc.far>150)throw Error("actual live shadow depth budget exceeded");
+  lc.updateProjectionMatrix();sun.shadow.needsUpdate=true;
+  if(before!==snapCamera(camera))throw Error("live art changed authoritative camera");
+  last={scope:"private actual Tevy current-authorized live art direction; no visual admission",actual_backend:backend,actual_source_session:snapshot.session,actual_source_sequence:snapshot.sequence,actual_source_tick:snapshot.tick,actual_current_visibility_unchanged:true,actual_camera_unchanged:true,actual_entities_unchanged:true,actual_caster_meshes:casterCount,actual_caster_triangles:casterTriangles,tevy_named_casters:woodTevyCount,actual_shadow_fit:[lc.left,lc.right,lc.bottom,lc.top,lc.near,lc.far],shadow_world_units_per_texel:texel,target_world_units_per_texel:targetTexel,within_target_texel:texel<=targetTexel,physical_hardware_perf_unverified:true,lighting:{sun_intensity:sun.intensity,hemisphere_intensity:hemisphere.intensity,exposure:renderer.toneMappingExposure,solar_altitude_deg:42}};
+  return last;
+ }
+ return {update,get evidence(){return last}};
+}
