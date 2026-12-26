@@ -1,0 +1,17 @@
+{
+  "schema": "vc-current-811-V281-frozen-four-ridge-private-activation-path-retry/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "live": false,
+  "prior_marker_sha256": "5d6663eafa9dcdf2cfa72c01e2df6763fad67350ce96b0abb1874583832fa052",
+  "prior_workflow_sha256": "da05df9d6f2725852b35709feba4c6b1e35bc816dac566ac3ff8195195f04ba5",
+  "actual_prebrowser_hold": {
+    "run": 52004103347,
+    "job": 160790956349,
+    "actual_browser_attempted": false,
+    "actual_native_input_gate_passed": true,
+    "actual_log_utf8_sha256": "e80f246a95f9bf38957b00aaadc9e0328346d64805d9f7c797d7f63d1676182b",
+    "actual_cause": "inherited old 811 sole commit path predicate; no package transfer or browser"
+  }
+}
