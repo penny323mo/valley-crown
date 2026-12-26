@@ -1,0 +1,51 @@
+{
+  "actual_native_packet_only": true,
+  "public": false,
+  "gpu": false,
+  "rows": [
+    {
+      "label": "water",
+      "packet_sha256": "72949d990facdc1b5b7786c5f6662cb1aeeef7cf9b67cfb5d73bc9963620cbe4",
+      "actual_geometry_hashes": {
+        "position": "a00e6d0b45b049257d00adbc5d9e82ea88c287302d33db65434e7157343d016d",
+        "normal": "56a2986a1d99943c67978a71c0c85df0d86e87edd2daeb5b9b51d272c470d552",
+        "uv": "bb0c8228f1456edcb22a8b86f52686844abd16687020bcae1f09c621fdde13ef",
+        "vcCell": "b05f38cbacde7c467888d34d5bb40aa9c8afa9844449dcc8cea7700440d4c467",
+        "waterBank": "7d9ae8479b202e229137aa3acaf2c8a1b09785ff18847fb281d404307c392594",
+        "index": "0dd90e9967a24008dd6d523c77dea6bc26c5b4f250356bc0423d8eb877f3ef8b"
+      },
+      "geometry_unchanged": true,
+      "coverage_sha256": "b846972697ce98aceb6af09a30be0239b0feda33417f43a3b84db61ea377dbdc",
+      "actualCurrentWaterVertices": 2925,
+      "actualShoreInteriorVertices": 2237,
+      "actualVisualShoulderVertices": 508,
+      "supportMin": 0,
+      "supportMax": 1,
+      "gaussianSigma": 0.29,
+      "unknownNotDry": true,
+      "noNewWaterCells": true
+    },
+    {
+      "label": "relief",
+      "packet_sha256": "c77ffdf4d8ac3c97d707dffec2ab44b015682d5a37ce4ac9f328255d4472dd79",
+      "actual_geometry_hashes": {
+        "position": "3c8166c62846ad06f601e91720183680441869e5526701e4d355afc9072ef1b5",
+        "normal": "a19e51d744b91b9f5c935eb4118095f95440a98f83463642f53832865ab490e0",
+        "uv": "cf77157ab0e3ca31e536cf354ec9f86ff6750a4c77ce4b01ae20ff7d828284d9",
+        "vcCell": "1d4bbc22b22190c412c26743e2c528d38b8616109072b5e6c37199d587f51bba",
+        "waterBank": "8d2a8cd0d3049d1960bc8fff21b51c7d42ecd306a8a2fc61d702e98a2c1c6891",
+        "index": "123e60726cab8d26fc67816e784f7942827bfa2a3f081961c64c4b54d28d6e19"
+      },
+      "geometry_unchanged": true,
+      "coverage_sha256": "567d16bf04a4ea5cbca71454e5e6de29b36eeb7c99ad8999b5e6fc33944ac9ff",
+      "actualCurrentWaterVertices": 0,
+      "actualShoreInteriorVertices": 0,
+      "actualVisualShoulderVertices": 0,
+      "supportMin": 0,
+      "supportMax": 0,
+      "gaussianSigma": 0.29,
+      "unknownNotDry": true,
+      "noNewWaterCells": true
+    }
+  ]
+}

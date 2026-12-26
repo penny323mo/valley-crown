@@ -1,0 +1,68 @@
+name: R239d actual Riverwood paid village clear water same-packet private visual
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r239d-riverwood-paid-village-clear-water/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r239d-riverwood-paid-village-clear-water
+  cancel-in-progress: false
+jobs:
+  actual-riverwood-webgpu-source-pairs:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 55
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private activation marker and previous genuine native/visual evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r239d-riverwood-paid-village-clear-water/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r239d-riverwood-paid-village-clear-water
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          H=lambda n:hashlib.sha256(Path(n).read_bytes()).hexdigest();p=json.loads(Path('approved.json').read_bytes());a=json.loads(Path('native-actual-pin.json').read_bytes());assert p['schema']=='vc-r221-private-actual-riverwood-webgpu-activation/1' and p['private'] and not p['public'] and not p['playable'] and p['sha256_manifest']==H('SHA256SUMS') and p['actual_native_pin_sha256']==H('native-actual-pin.json') and p['source_delta_sha256']==H('source-delta.json') and a['schema']=='vc-r221-actual-riverwood-native-pin/1' and set(a['frames'])=={'paid-home','village-river-corridor'} and a['actual_native_checks']>0
+          PY
+      - name: Verify prior actual materialized renderer transfer and exact genuine Riverwood native packets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r239d-riverwood-paid-village-clear-water/run-hosted-windows-prep.sh "$RUNNER_TEMP/r221-riverwood-gpu-art"
+      - name: Exact admitted signed Chrome actual WebGPU water and relief pairs (four independent contexts)
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-r239d-riverwood-paid-village-clear-water/run-hosted-windows-pairs.ps1 -Source .github/vc-artifact/civic-crossroads-r239d-riverwood-paid-village-clear-water -Out (Join-Path $env:RUNNER_TEMP 'r221-riverwood-gpu-art')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r239d-actual-integrated-natural-landform-webgpu-private
+          path: |
+            ${{ runner.temp }}/r221-riverwood-gpu-art/actual-stock-chrome.json
+            ${{ runner.temp }}/r221-riverwood-gpu-art/actual-r218-source-binding.json
+            ${{ runner.temp }}/r221-riverwood-gpu-art/actual-riverwood-source-binding.json
+            ${{ runner.temp }}/r221-riverwood-gpu-art/native/*.json
+            ${{ runner.temp }}/r221-riverwood-gpu-art/native/*.png
+            ${{ runner.temp }}/r221-riverwood-gpu-art/*/old/receipt.json
+            ${{ runner.temp }}/r221-riverwood-gpu-art/*/old/*.png
+            ${{ runner.temp }}/r221-riverwood-gpu-art/*/new/receipt.json
+            ${{ runner.temp }}/r221-riverwood-gpu-art/*/new/*.png
+            ${{ runner.temp }}/r221-riverwood-gpu-art/*/*.log
+            ${{ runner.temp }}/r221-riverwood-gpu-art/*/*.exit
+            ${{ runner.temp }}/r221-riverwood-gpu-art/*/paired-receipt.json
+          if-no-files-found: warn
+          retention-days: 14
