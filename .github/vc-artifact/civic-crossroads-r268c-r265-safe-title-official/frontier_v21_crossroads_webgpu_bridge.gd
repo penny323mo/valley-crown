@@ -1,0 +1,674 @@
+extends RefCounted
+## Opt-in presentation-only bridge for exact R164 Crossroads Standard v2 /
+## Timber v3. The Godot model, AI, saves and raw native context rules remain
+## authoritative. No renderer replacement or backend performance claim.
+const Versions=preload("res://frontier_v19_civic_crossroads_product_versions.gd")
+const PROTOCOL="vc-crossroads-render/1"
+const TevySettlement=preload("res://frontier_v22_tevy_settlement_authority.gd")
+const CurrentTerrain=preload("res://frontier_v22_current_terrain_authority.gd")
+const CurrentStockArt=preload("res://frontier_v22_current_stock_art_authority.gd")
+const NonwoodStockArt=preload("res://frontier_v23_nonwood_stock_art_authority.gd")
+const NativeDrawBudget=preload("res://frontier_v24_external_battle_draw_budget.gd")
+const HOST="ValleyCrownRenderBridge"
+const PRODUCT="res://frontier_v15_civic_crossroads_product_landscape_view.gd"
+const MAX_REQUEST=4096
+const MAX_SNAPSHOT_BYTES=2*1024*1024
+var owner:WeakRef
+var host
+var request_callback
+var last_model_id:=0
+var epoch:=0
+var seq:=0
+var last_publish_ms:=-10000
+var last_request_id:=0
+var busy:=false
+var applying:=false
+var disposed:=false
+var qa_native:=false
+var draw_budget=NativeDrawBudget.new()
+var draw_budget_last:Dictionary={}
+var qa_r222_draw_budget:=false
+var qa_r229_barracks_preview:=false
+var qa_r186_art:=false
+var qa_r188_stock_art:=false
+var qa_r190_count_art:=false
+# Explicitly independent nonwood scope; old packet/default unchanged.
+var qa_r216_nonwood_art:=false
+# Explicitly opt-in exact actual native contextual-slot bridge. Existing routes unchanged.
+var qa_r198_grand_slots:=false
+# Opt-in presentation transport only; legacy /1 (including R186 art) is unchanged.
+var art_cache_key:Array=[]
+var art_cache_payload:Dictionary={}
+var art_cache_digest:=""
+var art_gate_cache_blocked:=false
+var art_cache_hits:=0
+var art_cache_misses:=0
+var qa_r188_art_cache:=false
+var core_fog_map_id:=0
+var core_fog_current:PackedByteArray
+var core_fog_explored:PackedByteArray
+var core_fog_packet:Dictionary={}
+var core_fog_hits:=0
+var core_fog_misses:=0
+
+func _init(v=null,native_qa:bool=false):
+	if is_instance_valid(v):owner=weakref(v)
+	qa_native=native_qa
+func v():
+	return owner.get_ref() if owner!=null else null
+func scope()->bool:
+	var g=v()
+	if disposed or not is_instance_valid(g) or g.get_script()==null or g.get_script().resource_path!=PRODUCT:return false
+	if not g._lab_scope() or g.staff_overview or g.title_active or g.transition_pending or not g.lab_wide or g.seat!=0:return false
+	if not is_instance_valid(g.camera) or g.sim==null or g.bots==null:return false
+	var version:=Versions.version(g.bots)
+	return version in [Versions.NEW,Versions.TIMBER] and Versions.map_scope(g.sim) and Versions.controller(g.sim,g.bots)
+func input_allowed()->bool:
+	var g=v()
+	return scope() and not g.orientation_suspended and not g.match_paused and g.debrief==null and not g.match_menu_open() and not g.expanded_map_open() and not is_instance_valid(g.realm_lobby.layer) and g.sim.winner<0 and g.sim._live(g.seat) and g.touch.positions.is_empty()
+func session()->int:
+	var g=v()
+	if not scope():return 0
+	var id:int=g.sim.get_instance_id()
+	if id!=last_model_id:
+		last_model_id=id;epoch+=1;last_request_id=0;seq=0
+		_invalidate_art_cache();_invalidate_core_fog_cache()
+		art_gate_cache_blocked=false
+	return epoch
+func _vec2(q:Vector2)->Array:
+	return [q.x,q.y]
+func _cell(q:Vector2i)->Array:
+	return [q.x,q.y]
+func _vec3(q:Vector3)->Array:
+	return [q.x,q.y,q.z]
+func _visible(g,p:Vector2i)->bool:
+	# Conservative intersection of actual human view and model authorization;
+	# never export enemy entries outside current sight or staff overview.
+	return g.visible_now(p) and g.sim._visible(g.seat,p)
+func _invalidate_core_fog_cache():
+	core_fog_map_id=0;core_fog_current=PackedByteArray();core_fog_explored=PackedByteArray();core_fog_packet={}
+func _terrain_cached(g)->Dictionary:
+	# Exact actual source arrays, not tick-only memoization: current and
+	# explored sight can mutate during native raw actions or camera refresh.
+	var id:int=g.sim.map.get_instance_id()
+	var cur:PackedByteArray=g.sight_now
+	var seen:PackedByteArray=g.sight_then
+	if id!=core_fog_map_id or core_fog_packet.is_empty():
+		_invalidate_core_fog_cache()
+		core_fog_map_id=id
+		core_fog_packet=_terrain(g)
+		core_fog_current=cur.duplicate()
+		core_fog_explored=seen.duplicate()
+		core_fog_misses+=1
+		return core_fog_packet
+	if seen!=core_fog_explored:
+		# Exact native original generator; cannot substitute static hidden map
+		# grid or assume explored never decreases on a restored/new state.
+		core_fog_packet=_terrain(g)
+		core_fog_current=cur.duplicate()
+		core_fog_explored=seen.duplicate()
+		core_fog_misses+=1
+	elif cur!=core_fog_current:
+		core_fog_packet=core_fog_packet.duplicate(false)
+		core_fog_packet["current_b64"]=Marshalls.raw_to_base64(cur)
+		core_fog_current=cur.duplicate()
+		core_fog_misses+=1
+	else:core_fog_hits+=1
+	return core_fog_packet
+func _terrain(g)->Dictionary:
+	var width:int=g.sim.map.width
+	assert(g.sight_now.size()==width*width and g.sight_then.size()==width*width)
+	var data:=PackedByteArray()
+	data.resize(width*width);data.fill(0)
+	for i:int in data.size():
+		var q:Vector2i=g.sim.map.decode(i)
+		if g.sim.map.distance(q)>=g.sim.map.radius:
+			data[i]=255
+		elif g.sight_then[i]>0:
+			data[i]=2 if g.sim.map.pond_cells.has(q) else (3 if g.sim.map.highland_cells.has(q) else 1)
+	return {"width":width,"radius":g.sim.map.radius,"hex":g.sim.map.hex,"cell_m":g.CELL,"current_b64":Marshalls.raw_to_base64(g.sight_now),"explored_b64":Marshalls.raw_to_base64(g.sight_then),"known_terrain_b64":Marshalls.raw_to_base64(data),"terrain_codes":{"unknown":0,"grass":1,"water":2,"highland":3,"off_map":255}}
+func _clipped_control_rect(g,c:Control)->Rect2:
+	var r:Rect2=c.get_global_rect().intersection(g.get_viewport().get_visible_rect())
+	var p:Node=c.get_parent()
+	while is_instance_valid(p):
+		if p is Control and p.clip_contents:r=r.intersection(p.get_global_rect())
+		p=p.get_parent()
+	return r
+func _world_input_exclusions()->Array:
+	var g=v();var out:Array=[]
+	if not scope():return out
+	for node:Node in g.find_children("*","Control",true,false):
+		var c:=node as Control
+		if c==null or not c.is_visible_in_tree():continue
+		# Exactly actual visible controls that STOP mouse propagation, plus all
+		# real Button rectangles (including disabled); native GUI remains final.
+		if c.mouse_filter!=Control.MOUSE_FILTER_STOP and not c is Button:continue
+		var r:=_clipped_control_rect(g,c)
+		if r.size.x>0. and r.size.y>0.:out.append([r.position.x,r.position.y,r.size.x,r.size.y])
+	return out
+func _world_point(g,p:Vector2)->bool:
+	if not _inside(g,p):return false
+	for a:Array in _world_input_exclusions():
+		if Rect2(a[0],a[1],a[2],a[3]).has_point(p):return false
+	return true
+func lifecycle_state()->String:
+	var g=v()
+	if not scope():return "inactive"
+	if g.orientation_suspended:return "orientation"
+	if g.pocket_busy:return "saving"
+	if g.debrief!=null:return "debrief"
+	if g.match_menu_open():return "match_menu"
+	if g.expanded_map_open():return "map"
+	if g.match_paused:
+		if is_instance_valid(g.pause_ui) and is_instance_valid(g.pause_ui.confirmation) and g.pause_ui.confirmation.is_visible_in_tree():return "confirm"
+		return "paused"
+	return "battle"
+func _lifecycle_add(g,out:Dictionary,button,action:String):
+	if not is_instance_valid(button) or not button is Button or button.disabled or not button.is_visible_in_tree():return
+	var r:=_clipped_control_rect(g,button)
+	if r.size.x<1. or r.size.y<1. or button.pressed.get_connections().is_empty():return
+	out["lifecycle:"+str(button.get_instance_id())]={"button":button,"action":action,"rect":r}
+func _lifecycle_buttons()->Dictionary:
+	var g=v();var rows:Dictionary={};var state:=lifecycle_state()
+	if state in ["inactive","orientation","saving"] or not g.touch.positions.is_empty() or is_instance_valid(g.realm_lobby.layer):return rows
+	var pause=g.pause_ui
+	if state=="battle":
+		if is_instance_valid(pause):_lifecycle_add(g,rows,pause.open_button,"pause")
+		_lifecycle_add(g,rows,g.find_child("RealmMatchMenu",true,false),"open_match_menu")
+		_lifecycle_add(g,rows,g.map_expand_button,"open_map")
+	elif state=="paused" and is_instance_valid(pause):
+		if not g.external_viewport_recovery_active():_lifecycle_add(g,rows,pause.resume_button,"resume")
+		_lifecycle_add(g,rows,pause.save_button,"request_save")
+		_lifecycle_add(g,rows,pause.find_child("ReturnPocketTitle",true,false),"request_title")
+	elif state=="confirm" and is_instance_valid(pause):
+		# Only the top actual confirmation controls, never underlying modal.
+		if pause.pending_action in ["save","title"]:
+			_lifecycle_add(g,rows,pause.cancel_button,"cancel_"+pause.pending_action)
+			_lifecycle_add(g,rows,pause.confirmed_button,"confirm_"+pause.pending_action)
+	elif state=="match_menu":
+		_lifecycle_add(g,rows,g.find_child("RealmCloseMatchMenu",true,false),"close_match_menu")
+	elif state=="map":
+		_lifecycle_add(g,rows,g.find_child("ExpandedMapReturn",true,false),"close_map")
+		_lifecycle_add(g,rows,g.find_child("ExpandedMapPause",true,false),"pause")
+	elif state=="debrief":
+		for node:Node in g.find_children("*","Button",true,false):
+			for cn:Dictionary in node.pressed.get_connections():
+				var c:Callable=cn.get("callable",Callable())
+				if c.is_valid() and is_same(c.get_object(),g) and String(c.get_method())=="command" and c.get_bound_arguments()==["debrief_title"]:_lifecycle_add(g,rows,node,"return_finished_title")
+	return rows
+func _lifecycle_rows()->Array:
+	var out:Array=[];var rows:=_lifecycle_buttons();var keys:Array=rows.keys();keys.sort()
+	for token:String in keys:
+		var a:Dictionary=rows[token]
+		out.append({"token":token,"action":a.action,"label":a.button.text,"rect":[a.rect.position.x,a.rect.position.y,a.rect.size.x,a.rect.size.y]})
+	return out
+func _lifecycle_label()->String:
+	var g=v()
+	if not scope() or not is_instance_valid(g.pause_ui):return ""
+	var p=g.pause_ui
+	if lifecycle_state()=="confirm" and is_instance_valid(p.confirm_text):return p.confirm_text.text
+	return p.mode_label.text if is_instance_valid(p.mode_label) and lifecycle_state() in ["paused","saving"] else ""
+func _visual_animation(model:Node3D)->Dictionary:
+	# Read only visible visual pose already rendered; never infer private
+	# path/attack target/destination. Original gameplay animation stays owner.
+	var p=model.get_meta("rig_anim",null)
+	if not is_instance_valid(p) or not p is AnimationPlayer:return {}
+	var clip:String=String(p.current_animation)
+	if clip.is_empty() or not p.has_animation(clip):return {}
+	return {"clip":clip,"phase":float(p.current_animation_position),"speed":float(p.speed_scale),"playing":p.is_playing(),"native_farmer":model.has_meta("licensed_farmer"),"faction":String(model.get_meta("visual_faction",""))}
+func _grand_slot_enabled()->bool:
+	return (qa_native and qa_r198_grand_slots) or (host!=null and str(host.grand_slot_commands)=="r198-current-grand-v1")
+func _grand_slot_row(g,b:Button,c:Callable,box:Rect2)->Dictionary:
+	if not _grand_slot_enabled() or not c.is_valid() or String(c.get_method())!="_invoke":return {}
+	var controls:Variant=g.get("grand_controls")
+	if not is_instance_valid(controls) or not is_same(c.get_object(),controls) or not is_same(controls.view,g):return {}
+	var script:Script=controls.get_script()
+	if script==null or script.resource_path!="res://frontier_grand_controls.gd":return {}
+	var args:Array=c.get_bound_arguments()
+	if args.size()!=1 or not args[0] is int:return {}
+	var slot:int=args[0]
+	if slot<0 or slot>=controls.buttons.size() or slot>=controls.actions.size() or not is_same(controls.buttons[slot],b):return {}
+	if b.name!="GrandAction%d"%slot or not controls._actions_open() or not b.is_visible_in_tree() or b.disabled:return {}
+	var action:String=String(controls.actions[slot])
+	# Scope only exact live action, never expose inactive/cancelled slot or
+	# lifecycle controls through this path. Actual original callback owns cost.
+	if action.is_empty() or action in ["grand_noop","grand_charter_done","grand_charter_wait","grand_market_wait","open_match_menu","close_match_menu","home","two","four","six","rematch","debrief_title","grand_toggle","grand_forestry_toggle"]:return {}
+	var picked:Array=g.picked_units().duplicate()
+	picked.sort()
+	# Dynamic native slots are reused for different commands and for arm/cancel.
+	# Bind token to exact current session, callback slot, action and visible
+	# selection/pending/label so a stale browser card cannot execute a new action.
+	var context:Array=[session(),slot,action,picked,int(g.selected_facility),String(g.pending),b.text]
+	var fingerprint:String=JSON.stringify(context).sha256_text()
+	var token:String="button:"+str(b.get_instance_id())+":grand:"+fingerprint
+	return {"token":token,"button":b,"action":action,"method":"grand_slot","rect":box}
+# Exact same presentation-only controls already owned by the active native
+# view. Never expose a folded/paged hidden gameplay button.
+func _presentation_slot_row(g,b:Button,c:Callable,box:Rect2)->Dictionary:
+	if not _grand_slot_enabled() or not c.is_valid() or not is_same(c.get_object(),g) or not b.is_visible_in_tree() or b.disabled:return {}
+	if not g.pending.is_empty() or g.rally_mode or g.construction_retreat_actor>=0:return {}
+	var method:String=String(c.get_method())
+	var args:Array=c.get_bound_arguments()
+	if args.size()!=1:return {}
+	var action:String=""
+	if method=="compact_grid_manual" and args[0] is bool and g.compact_grid_retract_enabled():
+		if bool(args[0]) and b.name=="CompactGridReopen" and is_same(b,g.compact_grid_reopen) and not g.compact_grid_want_open:action="deck_open"
+		elif not bool(args[0]) and b.name=="CompactGridClose" and is_same(b,g.compact_grid_close) and g.compact_grid_want_open:action="deck_close"
+	elif method=="change_console_page" and args[0] is int and g.console_active and is_instance_valid(g.compact_action_grid) and g.compact_action_grid.is_visible_in_tree():
+		if int(args[0])==1 and b.name=="NextCommandPage" and is_same(b,g.console_next):action="deck_next"
+		elif int(args[0])==-1 and b.name=="PreviousCommandPage" and is_same(b,g.console_prev):action="deck_prev"
+	if action.is_empty():return {}
+	var picked:Array=g.picked_units().duplicate()
+	picked.sort()
+	var context:Array=[session(),action,method,args,picked,int(g.selected_facility),String(g.pending),String(g.deck_category),bool(g.compact_grid_want_open),int(g.console_page),b.text,[box.position.x,box.position.y,box.size.x,box.size.y]]
+	var token:String="button:"+str(b.get_instance_id())+":presentation:"+JSON.stringify(context).sha256_text()
+	return {"token":token,"button":b,"action":action,"method":"presentation_control","rect":box}
+func _authorized_buttons()->Dictionary:
+	var g=v()
+	var out:Dictionary={}
+	if not input_allowed():return out
+	# Only the existing currently enabled & visible button with its live
+	# pressed signal. Never call model mutation methods or fabricate commands.
+	var rect:Rect2=g.get_viewport().get_visible_rect()
+	for node:Node in g.find_children("*","Button",true,false):
+		var b:=node as Button
+		if b==null or b.disabled or not b.is_visible_in_tree():continue
+		var box:Rect2=b.get_global_rect()
+		if box.size.x<1.0 or box.size.y<1.0 or not rect.encloses(box):continue
+		for connection:Dictionary in b.pressed.get_connections():
+			var c:Callable=connection.get("callable",Callable())
+			if not c.is_valid():continue
+			if not is_same(c.get_object(),g):
+				var slot_row:=_grand_slot_row(g,b,c,box)
+				if not slot_row.is_empty():
+					out[slot_row.token]=slot_row
+					break
+				continue
+			var presentation_row:=_presentation_slot_row(g,b,c,box)
+			if not presentation_row.is_empty():
+				out[presentation_row.token]=presentation_row
+				break
+			var method:String=String(c.get_method())
+			if method not in ["command","set_deck_category"]:continue
+			var args:Array=c.get_bound_arguments()
+			if args.size()!=1 or not args[0] is String:continue
+			var action:String=args[0]
+			# Exclude title, transitions, save, rematch and app settings.
+			if action in ["open_match_menu","close_match_menu","home","two","four","six","rematch","debrief_title","grand_toggle","grand_forestry_toggle"]:continue
+			var token:String="button:"+str(b.get_instance_id())
+			out[token]={"button":b,"action":action,"method":method,"rect":box}
+			break
+	return out
+func _button_rows()->Array:
+	var rows:Array=[]
+	var buttons:=_authorized_buttons()
+	var keys:Array=buttons.keys();keys.sort()
+	for token:String in keys:
+		var a:Dictionary=buttons[token]
+		var b:Button=a.button
+		rows.append({"token":token,"action":a.action,"label":b.text,"method":a.method,"rect":[a.rect.position.x,a.rect.position.y,a.rect.size.x,a.rect.size.y]})
+	return rows
+func _projection(g)->Dictionary:
+	var c:Camera3D=g.camera
+	var rect:Rect2=g.get_viewport().get_visible_rect()
+	var basis:=c.global_transform.basis
+	return {"logical_rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"position":_vec3(c.global_position),"basis":[_vec3(basis.x),_vec3(basis.y),_vec3(basis.z)],"focus":_vec3(g.focus),"orthographic_size":c.size,"keep_aspect":int(c.keep_aspect),"near":c.near,"far":c.far}
+func _art_delta_enabled()->bool:
+	return (qa_native and qa_r188_art_cache) or (host!=null and str(host.art_delta)=="r188-sha256-v1")
+func _invalidate_art_cache():
+	art_cache_key=[];art_cache_payload={};art_cache_digest=""
+static func _gate_revision_is_initial(revision:Variant)->bool:
+	return revision is int and revision==1
+func _terrain_art_key(g)->Array:
+	# Revisions are the actual source upload counters of the exact current
+	# Timber visual helper. The static civic textures are mount-time only;
+	# dynamic paid/gate sources increment these counters on every upload.
+	var art=g.product_landscape
+	# Initial actual gate revision is the only measured scope. Any later
+	# gate bake (including current sight loss) is NOT admitted for the
+	# transport cache: empty key forces original full current-only art
+	# generator and clears prior digest; the JS host receives no ref.
+	if art_gate_cache_blocked:return []
+	if not is_instance_valid(art) or art.get_script().resource_path!="res://frontier_v19_timber_gate_forecourt.gd" or not art.apron_initialized or not _gate_revision_is_initial(art.apron_uploads):
+		art_gate_cache_blocked=true
+		return []
+	var mat:ShaderMaterial=art.material as ShaderMaterial
+	if mat==null or mat.shader==null or mat.shader.code.sha256_text()!=CurrentTerrain.SOURCE_SHA:return []
+	var crop:=CurrentTerrain._crop(g)
+	if crop.is_empty():return []
+	var origin:Vector2i=crop.origin;var size:Vector2i=crop.size
+	var key:Array=[g.sim.get_instance_id(),art.get_instance_id(),mat.get_instance_id(),mat.shader.get_instance_id(),origin,size,art.uploads,art.authority_uploads,art.apron_uploads]
+	for k:String in ["civic_atlas","civic_legal","mature_road_atlas","projected_wheel_atlas","paid_court_authority","paid_court_atlas","timber_gate_authority","timber_gate_mask"]:
+		var tex:Variant=mat.get_shader_parameter(k)
+		if not tex is Texture2D:return []
+		key.append(tex.get_instance_id())
+	# Do not key only from sight_now: require exact view+model current
+	# intersection for every crop cell and actual reserved artery membership.
+	var mask:=PackedByteArray();mask.resize(size.x*size.y);mask.fill(0)
+	var model_visible:Dictionary=g.sim._repair_visible_cells(g.seat)
+	for z:int in size.y:
+		for x:int in size.x:
+			var p:=origin+Vector2i(x,z)
+			if not g.visible_now(p) or not model_visible.has(p):continue
+			mask[z*size.x+x]=2 if g.sim.map.artery_cells.has(p) else 1
+	key.append(mask)
+	return key
+func _terrain_art_cached(g,requested_count:int=4)->Dictionary:
+	var key:=_terrain_art_key(g)
+	if key.is_empty():
+		_invalidate_art_cache()
+		return CurrentTerrain.snapshot(g,requested_count)
+	if key==art_cache_key and not art_cache_payload.is_empty():
+		art_cache_hits+=1
+		return art_cache_payload
+	var data:=CurrentTerrain.snapshot(g,requested_count)
+	art_cache_misses+=1
+	if not bool(data.get("eligible",false)):
+		_invalidate_art_cache()
+		return data
+	art_cache_key=key
+	art_cache_payload=data
+	art_cache_digest=JSON.stringify(data).sha256_text()
+	return data
+func _set_terrain_art(packet:Dictionary,g,force_art:bool,requested_count:int=4):
+	if not _art_delta_enabled():
+		packet["terrain_art_current"]=CurrentTerrain.snapshot(g,requested_count)
+		return
+	var data:=_terrain_art_cached(g,requested_count)
+	if bool(data.get("eligible",false)) and not art_cache_digest.is_empty():
+		# The authoritative native producer may emit a compact reference only
+		# after this same live JS host ACKs the exact session+digest accepted
+		# from a real full packet. Failed/missing ACK => resend full; no stale
+		# previously visible content is substituted.
+		packet["terrain_art_digest"]=art_cache_digest
+		if not force_art and host!=null and str(host.art_cache_digest)==art_cache_digest and int(host.art_cache_session)==int(packet.session):
+			packet["terrain_art_ref"]=art_cache_digest
+			return
+	packet["terrain_art_current"]=data
+# Narrow presentation-only native draw lease. Default absent host is unchanged.
+func _native_draw_opted()->bool:
+	return host!=null and host.enabled==true and str(host.native_draw_profile)==NativeDrawBudget.PROFILE
+# Provisional draw is not native gameplay authorization. Only this exact
+# current explicit startup profile can reserve a fresh typed battle camera.
+func _pre_camera_host()->bool:
+	return host!=null and host.enabled==true and str(host.protocol)==PROTOCOL and str(host.native_draw_profile)==NativeDrawBudget.PROFILE and str(host.native_draw_state)=="preload" and str(host.native_draw_startup_profile)=="r229-before-camera-tree-v1"
+
+func _pre_camera_route(g)->bool:
+	return is_instance_valid(g) and g.get_script()!=null and g.get_script().resource_path==PRODUCT and g._lab_scope() and not g.title_active and g.lab_wide and not g.staff_overview and not g.orientation_suspended and g.debrief==null and g.seat==0 and g.sim!=null and g.sim.get_script()==Versions.TimberModel and g.sim.players.size()==4 and Versions.map_scope(g.sim) and is_instance_valid(g.camera)
+
+func _sync_native_draw_budget():
+	var g=v()
+	if not _native_draw_opted():
+		if draw_budget.saved_mask>=0:draw_budget.reset("native_host_opted_out")
+		return
+	var sid:=session()
+	var ok:bool=sid>0 and is_instance_valid(g) and not g.orientation_suspended and g.debrief==null
+	var c:Camera3D=g.camera if is_instance_valid(g) and is_instance_valid(g.camera) else null
+	var hs=host.native_draw_session
+	var hb=host.native_draw_heartbeat
+	var state:String=str(host.native_draw_state)
+	if draw_budget.provisional_model_id!=0:
+		var now:=Time.get_ticks_msec()
+		var same_model:bool=_pre_camera_route(g) and g.sim.get_instance_id()==draw_budget.provisional_model_id
+		var hsid:int=int(hs) if _integer(hs) else -1
+		var startup_ok:bool=same_model and _pre_camera_host() and hsid in [0,sid]
+		var controller_ok:bool=same_model and g.bots!=null and Versions.version(g.bots) in [Versions.NEW,Versions.TIMBER] and Versions.controller(g.sim,g.bots)
+		var opening_pending:bool=same_model and g.sim.ticks==0 and ((g.bots==null and not g.enable_bots and not g.transition_pending) or (controller_ok and (not g.transition_pending or g.opening_frame_pending)))
+		if startup_ok and sid>0 and ok and controller_ok and Engine.get_process_frames()>draw_budget.provisional_frame and not g.opening_frame_pending:
+			var model_id:int=g.sim.get_instance_id()
+			if draw_budget.adopt_pre_camera(c,model_id,sid,now):
+				print("VC_NATIVE_PRE_CAMERA_HANDOFF ",JSON.stringify({"actual_session":sid,"actual_model_identity":str(model_id),"actual_camera_identity":str(c.get_instance_id()),"actual_original_mask":draw_budget.saved_mask,"actual_current_mask":c.cull_mask,"actual_controller_authorized":true,"actual_camera_in_tree":c.is_inside_tree(),"actual_model_mutated":false,"actual_ms":now}))
+		elif startup_ok and opening_pending and draw_budget.retain_pre_camera(c,g.sim.get_instance_id(),now):
+			draw_budget_last=draw_budget.receipt(c,0)
+			return
+		else:draw_budget.reset("native_pre_camera_scope_or_host_lost")
+	# The ordinary held session and heartbeat gate remains the sole ongoing draw lease.
+	draw_budget_last=draw_budget.reconcile(c,sid,ok,true,state,int(hs) if _integer(hs) else -1,int(hb) if _integer(hb) else -1,Time.get_ticks_msec())
+	draw_budget_last["actual_native_renderer_frame_draw_calls"]=int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+	draw_budget_last["actual_native_renderer_frame_primitives"]=int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+	draw_budget_last["native_frame_monitor_scope"]="native renderer total previous frame, includes native UI; not Three GPU or iPhone FPS"
+# Native deterministic QA only. No production/browser command dispatch.
+func qa_native_draw_reconcile(state:String,host_sid:int,hb:int,now_ms:int)->Dictionary:
+	if not qa_native or not qa_r222_draw_budget:return {}
+	var g=v()
+	var sid:=session()
+	var ok:bool=sid>0 and is_instance_valid(g) and not g.orientation_suspended and g.debrief==null
+	var c:Camera3D=g.camera if is_instance_valid(g) and is_instance_valid(g.camera) else null
+	draw_budget_last=draw_budget.reconcile(c,sid,ok,true,state,host_sid,hb,now_ms)
+	return draw_budget_last
+func snapshot(force_art:bool=false)->Dictionary:
+	var sid:=session()
+	seq+=1
+	var g=v()
+	if sid==0:
+		_invalidate_art_cache();_invalidate_core_fog_cache()
+		return {"schema":PROTOCOL,"session":0,"sequence":seq,"active":false}
+	var people:Array=[]
+	var ids:Array=g.sim.people.keys();ids.sort()
+	var selected_safe:Array=[]
+	for id:int in ids:
+		var a:Dictionary=g.sim.people[id]
+		if a.hp<=0.0 or not g.units.has(id):continue
+		var allied:bool=g.sim.allied(g.seat,a.seat)
+		if not allied and not _visible(g,a.pos):continue
+		var model:Node3D=g.units[id]
+		if not is_instance_valid(model) or not model.visible:continue
+		var own:bool=a.seat==g.seat
+		var selected:bool=own and id in g.picked_units()
+		if selected:selected_safe.append(id)
+		# Current visual transform + exact current sim cell, never hidden goal/path.
+		var row:Dictionary={"id":id,"kind":a.kind,"seat":a.seat,"team":g.sim.players[a.seat].team,"cell":_cell(a.pos),"world":_vec3(model.global_position),"yaw":model.rotation.y,"selected":selected,"has_cargo":a.cargo>0,"cargo_material":a.material if a.cargo>0 else -1}
+		var visual:=_visual_animation(model)
+		if not visual.is_empty():row["visual"]=visual
+		if allied:row.merge({"hp":float(a.hp),"mode":String(a.mode),"cargo_amount":int(a.cargo)})
+		people.append(row)
+	var sites:Array=[]
+	for id:int in g.sim.sites.size():
+		var s:Dictionary=g.sim.sites[id]
+		if float(s.get("hp",1.0))<=0.0:continue
+		var allied:bool=g.sim.allied(g.seat,s.owner)
+		if not allied and not _visible(g,s.pos):continue
+		# All current site footprint locations are from the actual typed model.
+		var footprint:Array=[]
+		for q:Vector2i in g.sim.site_footprint(s.kind,s.pos):footprint.append(_cell(q))
+		var sr:Dictionary={"id":id,"kind":s.kind,"owner":s.owner,"team":g.sim.players[s.owner].team,"cell":_cell(s.pos),"world":_vec3(g.where(s.pos)),"done":bool(s.done),"footprint":footprint,"selected":id==g.selected_facility and s.owner==g.seat}
+		if g.facilities.has(id) and is_instance_valid(g.facilities[id].model) and g.facilities[id].model.is_visible_in_tree():sr["yaw"]=float(g.facilities[id].model.global_rotation.y)
+		sites.append(sr)
+	var stocks:Array=[]
+	for s:Dictionary in g.sim.stock:
+		if not _visible(g,s.pos) or int(s.left)<=0:continue
+		stocks.append({"id":int(s.id),"kind":int(s.kind),"owner":int(s.owner),"cell":_cell(s.pos),"world":_vec3(g.where(s.pos)),"left":int(s.left)})
+	var keeps:Array=[]
+	for p:Dictionary in g.sim.players:
+		if not g.sim.allied(g.seat,p.seat) and not _visible(g,p.keep):continue
+		var kr:Dictionary={"id":p.seat,"team":p.team,"cell":_cell(p.keep),"world":_vec3(g.where(p.keep)),"alive":p.hp>0.0}
+		if g.keep_views.has(p.seat) and is_instance_valid(g.keep_views[p.seat]) and g.keep_views[p.seat].is_visible_in_tree():kr["yaw"]=float(g.keep_views[p.seat].global_rotation.y)
+		keeps.append(kr)
+	var flags:Array=[]
+	for id:int in g.sim.outposts.size():
+		var flag:Dictionary=g.sim.outposts[id]
+		if not _visible(g,flag.pos):continue
+		# Owner discovery information is not recomputed outside sight.
+		if not g.seen_flags.has(id):continue
+		var fo:int=int(g.seen_flags[id])
+		var fr:Dictionary={"id":id,"owner":fo,"owner_team":g.sim.players[fo].team if fo>=0 else -1,"marker_shape":"central" if id==0 else "outer","cell":_cell(flag.pos),"world":_vec3(g.where(flag.pos))}
+		if g.flags.has(id) and is_instance_valid(g.flags[id]) and g.flags[id].is_visible_in_tree():fr["yaw"]=float(g.flags[id].global_rotation.y)
+		flags.append(fr)
+	var facility_safe:int=-1
+	for s:Dictionary in sites:
+		if s.selected:facility_safe=s.id
+	var packet:Dictionary={"schema":PROTOCOL,"session":sid,"sequence":seq,"active":true,"lineage":Versions.version(g.bots),"tick":int(g.sim.ticks),"seat":g.seat,"paused":bool(g.match_paused),"input_allowed":input_allowed(),"winner":int(g.sim.winner),"view":_projection(g),"terrain":(_terrain_cached(g) if _art_delta_enabled() else _terrain(g)),"actors":people,"sites":sites,"stocks":stocks,"keeps":keeps,"flags":flags,"hud":{"bank":g.sim.bank(g.seat),"age":int(g.sim.players[g.seat].age),"selected":selected_safe,"facility":facility_safe,"pending":String(g.pending),"rally":bool(g.rally_mode),"status":String(g.status),"commands":_button_rows(),"lifecycle_state":lifecycle_state(),"lifecycle_label":_lifecycle_label(),"lifecycle_commands":_lifecycle_rows(),"world_input_exclusions":_world_input_exclusions()}}
+	# Explicit private art-research host or native QA opt-in only. Baseline
+	# /1 packet remains byte-identical when absent; no model/input mutation.
+	if (qa_native and (qa_r186_art or qa_r188_stock_art)) or (host!=null and str(host.art_profile) in ["r186-current-tevy","r188-current-stock"]):
+		if Versions.version(g.bots)==Versions.TIMBER and g.sim.players.size()==4 and not g.sim.map.hex:
+			packet["settlement_authority"]=TevySettlement.capture(g)
+			_set_terrain_art(packet,g,force_art)
+			if (qa_native and qa_r188_stock_art) or (host!=null and str(host.art_profile)=="r188-current-stock"):
+				packet["stock_art_current"]=CurrentStockArt.capture(g,stocks)
+	# Separate explicit profile for 2P square / 6P true axial. The R186
+	# and R188 route above is still 4P exactly, even with this helper present.
+	if (qa_native and qa_r190_count_art) or (host!=null and str(host.art_profile)=="r190-current-map-art"):
+		var count:int=g.sim.players.size()
+		if Versions.version(g.bots)==Versions.TIMBER and count in [2,4,6] and CurrentTerrain.exact_map_scope(g,count):
+			packet["settlement_authority"]=TevySettlement.capture(g,count)
+			_set_terrain_art(packet,g,force_art,count)
+			packet["stock_art_current"]=CurrentStockArt.capture(g,stocks,count)
+			# Add exact current finite nonwood geometry only when both the actual
+			# count art profile and explicit separate opt-in apply.
+			if (qa_native and qa_r216_nonwood_art) or (host!=null and str(host.nonwood_stock_art)=="r211b-current-nonwood-v1"):
+				packet["nonwood_stock_art_current"]=NonwoodStockArt.capture(g,stocks)
+	if _native_draw_opted() or (qa_native and qa_r222_draw_budget):packet["native_draw_budget"]=draw_budget_last.duplicate(true)
+	var recovery:Dictionary=g.external_viewport_recovery_snapshot()
+	if not recovery.is_empty():packet["native_viewport_recovery"]=recovery
+	return packet
+func _number(x)->bool:
+	return (x is int or x is float) and is_finite(float(x))
+func _xy(x)->bool:
+	return x is Array and x.size()==2 and _number(x[0]) and _number(x[1])
+func _integer(x)->bool:
+	return _number(x) and absf(float(x))<9007199254740991.0 and float(x)==floorf(float(x))
+func _inside(g,p:Vector2)->bool:
+	return g.get_viewport().get_visible_rect().has_point(p)
+# Use the actual viewport raw touch dispatch; it applies the same GUI
+# occlusion, selection thresholds, context priority and native gesture
+# classifier. Coordinates are Godot logical viewport pixels, not CSS px.
+func _touch(g,p:Vector2,pressed:bool):
+	var e:=InputEventScreenTouch.new()
+	e.index=0;e.position=p;e.pressed=pressed
+	g.get_viewport().push_input(e,true)
+func _drag(g,a:Vector2,b:Vector2):
+	var e:=InputEventScreenDrag.new()
+	e.index=0;e.position=b;e.relative=b-a
+	g.get_viewport().push_input(e,true)
+func _reply(ok:bool,reason:String,id:int=0)->Dictionary:
+	return {"schema":PROTOCOL,"session":session(),"request_id":id,"accepted":ok,"reason":reason,"snapshot":snapshot(true)}
+func dispatch(raw:String)->Dictionary:
+	# No gameplay authority or hidden/current model packet before actual controller handoff.
+	if draw_budget.provisional_model_id!=0:return {"schema":PROTOCOL,"session":0,"request_id":0,"accepted":false,"reason":"native_camera_preload_pending","snapshot":{"schema":PROTOCOL,"session":0,"sequence":0,"active":false}}
+	if disposed or busy or applying or raw.length()>MAX_REQUEST:return _reply(false,"busy_or_bad_size")
+	var q=JSON.parse_string(raw)
+	if not q is Dictionary or q.get("schema","")!=PROTOCOL:return _reply(false,"bad_schema")
+	if q.get("type","")=="snapshot":return _reply(true,"snapshot")
+	var requested_type:String=String(q.get("type",""))
+	if requested_type!="lifecycle" and not input_allowed():return _reply(false,"not_live_input")
+	if requested_type=="lifecycle" and not scope():return _reply(false,"not_live_lifecycle")
+	var sid:=session()
+	if not _integer(q.get("session")) or int(q.session)!=sid or not _integer(q.get("request_id")):return _reply(false,"stale_session_or_sequence")
+	var request_id:int=int(q.request_id)
+	if request_id<=last_request_id:return _reply(false,"stale_request",request_id)
+	last_request_id=request_id
+	var g=v()
+	var t:String=String(q.get("type",""))
+	if t=="placement_preview":
+		if not ((qa_native and qa_r229_barracks_preview) or (host!=null and str(host.placement_preview_profile)=="r229-current-barracks-preview-v1")):return _reply(false,"unknown_action",request_id)
+		if Versions.version(g.bots)!=Versions.TIMBER or g.sim.players.size()!=4 or g.sim.map.hex or str(g.pending)!="barracks" or not g.placement_ui_active() or not _xy(q.get("at")):return _reply(false,"preview_scope",request_id)
+		var at:=Vector2(q.at[0],q.at[1])
+		if not _inside(g,at) or not _world_point(g,at):return _reply(false,"native_control_exclusion",request_id)
+		var workers:Array=g.picked_units()
+		if workers.size()!=1:return _reply(false,"preview_worker_scope",request_id)
+		var worker:int=int(workers[0])
+		var cell:Vector2i=g.cell_at(g.ground_on_screen(at))
+		var footprint:Array=g.sim.site_footprint("barracks",cell)
+		# No hidden footprint, route or resource disclosure.
+		for c:Vector2i in footprint:
+			if not g.visible_now(c):return _reply(false,"preview_not_current",request_id)
+		var legal:bool=g.sim.preview_open_barracks(g.seat,worker,cell)
+		var cells:Array=[]
+		for c:Vector2i in footprint:cells.append(_cell(c))
+		var reply:=_reply(true,"read_only_current_barracks_preview",request_id)
+		reply["placement_preview"]={"schema":"vc-current-barracks-preview/1","kind":"barracks","session":sid,"tick":int(g.sim.ticks),"worker":worker,"cell":_cell(cell),"footprint":cells,"legal":legal,"model_mutated":false,"payment":false}
+		return reply
+	if t=="lifecycle":
+		var lt=q.get("token","")
+		if not lt is String:return _reply(false,"bad_lifecycle_button",request_id)
+		var permitted:=_lifecycle_buttons()
+		if not permitted.has(lt):return _reply(false,"lifecycle_button_not_visible_enabled",request_id)
+		var live_button:Button=permitted[lt].button
+		applying=true
+		live_button.pressed.emit()
+	elif t in ["tap_px","world_tap_px"]:
+		if not _xy(q.get("at")):return _reply(false,"bad_point",request_id)
+		var p:=Vector2(q.at[0],q.at[1])
+		if not _inside(g,p):return _reply(false,"outside_viewport",request_id)
+		if t=="world_tap_px" and not _world_point(g,p):return _reply(false,"native_control_exclusion",request_id)
+		applying=true
+		_touch(g,p,true);_touch(g,p,false)
+	elif t in ["box_px","world_box_px"]:
+		if not _xy(q.get("a")) or not _xy(q.get("b")) or not g.pending.is_empty():return _reply(false,"bad_box_or_pending",request_id)
+		var a:=Vector2(q.a[0],q.a[1]);var b:=Vector2(q.b[0],q.b[1])
+		if not _inside(g,a) or not _inside(g,b):return _reply(false,"outside_viewport",request_id)
+		if t=="world_box_px" and (not _world_point(g,a) or not _world_point(g,b)):return _reply(false,"native_control_exclusion",request_id)
+		applying=true
+		_touch(g,a,true);_drag(g,a,b);_touch(g,b,false)
+	elif t=="camera":
+		if not _xy(q.get("pan")) or not _number(q.get("zoom")):return _reply(false,"bad_camera",request_id)
+		var d:=Vector2(q.pan[0],q.pan[1]);var zoom:float=float(q.zoom)
+		var size:Vector2=g.get_viewport().get_visible_rect().size
+		if absf(d.x)>size.x or absf(d.y)>size.y or zoom<.5 or zoom>2.:return _reply(false,"camera_bounds",request_id)
+		applying=true
+		g.camera.size=clampf(g.camera.size*zoom,12.0,145.0)
+		g.pan_pixels(d)
+	elif t=="command":
+		var token=q.get("token","")
+		if not token is String:return _reply(false,"bad_button",request_id)
+		var buttons:=_authorized_buttons()
+		if not buttons.has(token):return _reply(false,"button_not_visible_enabled",request_id)
+		var b:Button=buttons[token].button
+		applying=true
+		b.pressed.emit()
+	else:return _reply(false,"unknown_action",request_id)
+	# Do not call advance_one, save, create actor, AI or mutate sim directly.
+	# Explicitly refresh presentation after routed input only; native
+	# authoritative charge/order status remains the source of truth.
+	if scope() and not g.pocket_busy:g.refresh(0.0)
+	applying=false
+	return _reply(true,"routed_native_input",request_id)
+func _on_request(args:Array):
+	if busy or disposed or args.size()!=1 or not args[0] is String:return
+	var payload:=dispatch(args[0])
+	_send(payload)
+func _send(payload:Dictionary):
+	if host==null or disposed:return
+	var encoded:=JSON.stringify(payload)
+	if encoded.to_utf8_buffer().size()>MAX_SNAPSHOT_BYTES:return
+	busy=true
+	host.receive(encoded)
+	busy=false
+func mount_web(pre_camera:bool=false)->bool:
+	if disposed or not OS.has_feature("web"):return false
+	# Missing/disabled optional feature hosts are normal in native opt-out and title-only modes.
+	var host_enabled:Variant=JavaScriptBridge.eval("(function(){try{var h=window["+JSON.stringify(HOST)+"];return !!h&&h.enabled===true&&h.protocol==="+JSON.stringify(PROTOCOL)+"?'enabled':'absent';}catch(e){return 'absent';}})()",true)
+	if str(host_enabled)!="enabled":return false
+	host=JavaScriptBridge.get_interface(HOST)
+	if host==null or str(host.protocol)!=PROTOCOL or host.enabled!=true:
+		host=null
+		return false
+	request_callback=JavaScriptBridge.create_callback(_on_request)
+	host.attach(request_callback)
+	if pre_camera and _pre_camera_host():
+		var g=v()
+		if _pre_camera_route(g) and g.sim.ticks==0 and not g.transition_pending and g.bots==null and not g.enable_bots and not g.camera.is_inside_tree() and _integer(host.native_draw_session) and int(host.native_draw_session)==0:
+			draw_budget.reserve_pre_camera(g.camera,g.sim.get_instance_id(),Time.get_ticks_msec(),Engine.get_process_frames())
+	_sync_native_draw_budget()
+	v().get_tree().process_frame.connect(publish)
+	return true
+func publish():
+	if host==null or disposed:return
+	_sync_native_draw_budget()
+	if draw_budget.provisional_model_id!=0:return
+	if busy or applying:return
+	var now:=Time.get_ticks_msec()
+	if now-last_publish_ms<100:return
+	last_publish_ms=now
+	_send({"schema":PROTOCOL,"type":"snapshot","snapshot":snapshot()})
+func dispose():
+	if disposed:return
+	draw_budget.reset("native_bridge_disposed")
+	disposed=true
+	_invalidate_art_cache();_invalidate_core_fog_cache()
+	if host!=null:
+		var g=v()
+		if is_instance_valid(g) and g.is_inside_tree() and g.get_tree().process_frame.is_connected(publish):g.get_tree().process_frame.disconnect(publish)
+		host.detach()
+	host=null;request_callback=null;owner=null
