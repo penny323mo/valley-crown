@@ -1,0 +1,21 @@
+{
+  "schema": "vc-r281-signed-detached-native-checksum-retry/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live": false,
+  "actual_prior_failure": {
+    "run": 51998464739,
+    "job": 160772797145,
+    "artifact": 17931396941,
+    "bytes": 1634,
+    "sha256": "fc187a610ef2a38cd2082423376690a7528a3e11aaf43de5e07fe40c305c81bd",
+    "cause": "malformed 62-hex-character Godot archive checksum pin",
+    "actual_native_packet_attempted": false,
+    "actual_browser_attempted": false
+  },
+  "prior_approved_sha256": "2e2fc1d7d2d41596106e6241c5d83e09e9bbe2ef6508d44686ceabb24f822dda",
+  "prior_checksum_manifest_sha256": "6ef0058f0bf1e7b070588682a59b7dda1aae4ff472a902ca8fd44b19198aa835",
+  "actual_corrected_prep_sha256": "bc1ede216bc44c02468134ba8eb48c1e0fc6dbe39131b402060efac462502539",
+  "actual_godot_installer_sha256": "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3"
+}
