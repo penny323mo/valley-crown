@@ -1,0 +1,333 @@
+{
+  "A": {
+    "actualInitialLegal": true,
+    "cell": [
+      52,
+      -17
+    ],
+    "mask": [
+      [
+        51,
+        -19
+      ],
+      [
+        52,
+        -19
+      ],
+      [
+        53,
+        -19
+      ],
+      [
+        50,
+        -18
+      ],
+      [
+        51,
+        -18
+      ],
+      [
+        52,
+        -18
+      ],
+      [
+        53,
+        -18
+      ],
+      [
+        54,
+        -18
+      ],
+      [
+        50,
+        -17
+      ],
+      [
+        51,
+        -17
+      ],
+      [
+        52,
+        -17
+      ],
+      [
+        53,
+        -17
+      ],
+      [
+        54,
+        -17
+      ],
+      [
+        50,
+        -16
+      ],
+      [
+        51,
+        -16
+      ],
+      [
+        52,
+        -16
+      ],
+      [
+        53,
+        -16
+      ],
+      [
+        54,
+        -16
+      ],
+      [
+        51,
+        -15
+      ],
+      [
+        52,
+        -15
+      ],
+      [
+        53,
+        -15
+      ]
+    ],
+    "realCancelNoSite": true
+  },
+  "B": {
+    "after": [
+      195,
+      112,
+      72
+    ],
+    "before": [
+      195,
+      182,
+      72
+    ],
+    "cell": [
+      56,
+      -13
+    ],
+    "mask": [
+      [
+        55,
+        -15
+      ],
+      [
+        56,
+        -15
+      ],
+      [
+        57,
+        -15
+      ],
+      [
+        54,
+        -14
+      ],
+      [
+        55,
+        -14
+      ],
+      [
+        56,
+        -14
+      ],
+      [
+        57,
+        -14
+      ],
+      [
+        58,
+        -14
+      ],
+      [
+        54,
+        -13
+      ],
+      [
+        55,
+        -13
+      ],
+      [
+        56,
+        -13
+      ],
+      [
+        57,
+        -13
+      ],
+      [
+        58,
+        -13
+      ],
+      [
+        54,
+        -12
+      ],
+      [
+        55,
+        -12
+      ],
+      [
+        56,
+        -12
+      ],
+      [
+        57,
+        -12
+      ],
+      [
+        58,
+        -12
+      ],
+      [
+        55,
+        -11
+      ],
+      [
+        56,
+        -11
+      ],
+      [
+        57,
+        -11
+      ]
+    ],
+    "paid_site": {
+      "cell": [
+        56,
+        -13
+      ],
+      "done": false,
+      "footprint": [
+        [
+          55,
+          -15
+        ],
+        [
+          56,
+          -15
+        ],
+        [
+          57,
+          -15
+        ],
+        [
+          54,
+          -14
+        ],
+        [
+          55,
+          -14
+        ],
+        [
+          56,
+          -14
+        ],
+        [
+          57,
+          -14
+        ],
+        [
+          58,
+          -14
+        ],
+        [
+          54,
+          -13
+        ],
+        [
+          55,
+          -13
+        ],
+        [
+          56,
+          -13
+        ],
+        [
+          57,
+          -13
+        ],
+        [
+          58,
+          -13
+        ],
+        [
+          54,
+          -12
+        ],
+        [
+          55,
+          -12
+        ],
+        [
+          56,
+          -12
+        ],
+        [
+          57,
+          -12
+        ],
+        [
+          58,
+          -12
+        ],
+        [
+          55,
+          -11
+        ],
+        [
+          56,
+          -11
+        ],
+        [
+          57,
+          -11
+        ]
+      ],
+      "id": 3,
+      "kind": "barracks",
+      "owner": 0
+    },
+    "same_tick": true,
+    "tick": 284
+  },
+  "actual_artifact": {
+    "bytes": 751852,
+    "id": 17920557580,
+    "job": 160672036387,
+    "run": 51966711586,
+    "sha256": "d0f5bad1e7345637180aae5111c06a1bb9710fc67ef8212d480c14dbb6768d42"
+  },
+  "actual_cold": false,
+  "actual_complete": false,
+  "actual_manifest_sha256": "9c925a91a084f51d3133f53328e5284e88f6f24cf9a120300600777aeb5365b5",
+  "actual_move_idle_arrival": true,
+  "actual_pck_sha256": "8ed9bae2cdd6a20bebbfd9998f5ccd6c5307a507514f6b89115513bd5708140d",
+  "actual_raw_selection": true,
+  "actual_receipt_sha256": "bd90ada479e42ba5c8cc47067cab032948782bf548402a00d976dd8c0b44fe8c",
+  "actual_safe_hold": {
+    "actual_hold_tick": 285,
+    "actual_model_identity": "-9223371774693996465",
+    "actual_native_battle_attached": true,
+    "actual_old_battle_fallback_forbidden": true,
+    "actual_paused": true,
+    "actual_tick": 285,
+    "actual_viewport_disable_3d": true,
+    "automatic_return": false,
+    "automatic_save": false,
+    "hold": true,
+    "profile": "r268-viewport-safe-title-recovery-v1",
+    "reason": "native_fallback_or_invalid_lease",
+    "saved_viewport_disable_3d": false
+  },
+  "move": [
+    54,
+    -15
+  ],
+  "private": true,
+  "public": false,
+  "schema": "vc-actual-integrated-706-r2-partial-paid-safe-hold/1",
+  "worker": 4
+}
