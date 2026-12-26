@@ -1,0 +1,36 @@
+{
+  "exact_git_ref": "54d298b",
+  "original": {
+    "frontier_spacious_civic_atlas.gd": "e2e9a10b9d96e34e3aa3d133fe968a573fd205ee09c45a8b08ca5013e88be13f",
+    "frontier_v15_civic_crossroads_product_atlas.gd": "30b659a05aa4d23759f051d36763c77fc3763637d56ddbe1743bdcf08d5d134b",
+    "frontier_v15_civic_crossroads_product_district_contact.gd": "d06fd08b61b2914b9808b223186a8568daa4a7389d6ec9e449240df1ae027850",
+    "frontier_v15_civic_crossroads_product_terrain.gd": "4c9fec03390e15736adb4b60ed403641303ef9da4a38361a94fc952c937f47e1",
+    "frontier_v19_timber_gate_forecourt.gd": "49e8e3d6adcdfb037b930596fc527a2b1a1817f0aabe01e9501c1aa3fc35b5d2",
+    "frontier_v22_current_terrain_authority.gd": "c887a47df85cfb65a4e6b96726e4c2a661682e67df18020c84198e9ceae7b601"
+  },
+  "derived": {
+    "frontier_r265_cpu_civic_atlas.gd": "fdd0d62f1261ae6bf734a49a62bb9d6cae4ff022e3bd3ee94d61b24af0905326",
+    "frontier_r265_cpu_district_contact.gd": "03589af6e9ac0104c94c0c43f9e9dd339065e1181ce0188bbb0ecdf272321cf3",
+    "frontier_r265_cpu_regional_atlas.gd": "ecd3b4f51195d1f8d04bae99af4c8a6eb33c3cca8ff5d2374d0fa0965b17b488",
+    "frontier_r265_cpu_terrain_crop.gd": "7b6f301f2f79106a43f8fa71e5e5fb5a057a077dfdaebb90d73e2a1a0cfcb31e",
+    "frontier_r265_cpu_timber_contact.gd": "94de956e32564d585ac48edaa1f55b1f535464101db0e2ad8a6cd60f4674950a"
+  },
+  "retained_exact_function_sha256": {
+    "frontier_r265_cpu_district_contact.gd": {
+      "_axis": "700e860d35e59fd90e1c3628cf8259ae366fec5572d3bcda5d6d9aedb8836875",
+      "_world": "01b8cb3dcacdc3e0072e8e7dae157eb8b0e49e940e2f3cbd4a119310cad70d88",
+      "_cell": "cfbdd24d48ac8a1c3eb30e647d1882a3bd3b5dcb7fa51492b64d0abe3cfd09b4",
+      "source_sparse": "99998f3a107654eb97ccce368893d29084c8797e8d0635054816865393e1b806",
+      "bake": "fd83636e47489e50b86cd6ccbe8323315fb9944987c52b0acfd243be47e3893c",
+      "edge_mask": "23ba21058581537c0534579dccb8864fa3694535f734a093807371098ecf972e",
+      "keep_boundary": "80cbfcb80ef7071cb22b92af2e55355a456ea5ab825549be3a0904edae799623",
+      "keep_yard_sparse": "112f5d8abc673be27da289374bd4b35d4a198c675bcbe21394681fb9195ec6fd"
+    },
+    "frontier_r265_cpu_timber_contact.gd": {
+      "source_sparse": "2872b1751e883d7726a5237b743048c2769eab6fbaa972e4e37b000f6b14ef0d"
+    }
+  },
+  "actual_engine": false,
+  "actual_browser": false,
+  "public": false
+}
