@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Root-authorized cloud Godot engine and exact already admitted official PCK.
+# Do not use user's local device/Codex. Fresh disposable outputs.
+[[ $# == 3 ]];S="$(cd "$(dirname "$0")" && pwd -P)";G="$(realpath "$1")";BASE="$(realpath "$2")";OUT="$(realpath -m "$3")";test -x "$G";test ! -e "$OUT"
+echo "357fe13d04dcc01f3fec5bacffdacadb61b2cb4476686c298e0e988f939acc3e  $BASE"|sha256sum -c
+echo "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3  $G"|sha256sum -c
+(cd "$S";sha256sum -c SHA256SUMS)
+mkdir -p "$OUT/packer";cp "$S"/{project.godot,pack.gd} "$OUT/packer/"
+"$G" --headless --path "$OUT/packer" --script "$OUT/packer/pack.gd" -- "$S" "$OUT/riverwood-typed-research.pck" >"$OUT/packer.log" 2>&1
+sha256sum "$OUT/riverwood-typed-research.pck" >"$OUT/overlay.sha256"
+result=0
+for n in 2 4 6;do
+ d="$OUT/actual-$n";mkdir -p "$d"/{data,config,cache}
+ set +e
+ env HOME="$d" XDG_DATA_HOME="$d/data" XDG_CONFIG_HOME="$d/config" XDG_CACHE_HOME="$d/cache" GODOT_SILENCE_ROOT_WARNING=1 VC_N="$n" VC_OUT="$d/receipt.json" VC_R211_PINS="$S/source-pins.json" VC_R211_OVERLAY="$OUT/riverwood-typed-research.pck" timeout --kill-after=20 600 "$G" --headless --main-pack "$BASE" --script "$S/bootstrap.gd" >"$d/actual.log" 2>&1
+ rc=$?;set -e;echo "$rc" >"$d/actual.exit";tail -10 "$d/actual.log";[[ "$rc" = 0 ]]||result=1
+done
+exit "$result"
