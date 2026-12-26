@@ -1,0 +1,21 @@
+{
+  "actual_browser_test": false,
+  "actual_r219_duplicate_fetch_cause_proven": false,
+  "primary_api": "https://raw.githubusercontent.com/mrdoob/three.js/r188/examples/jsm/loaders/KTX2Loader.js#L277-L337",
+  "public": false,
+  "rows": {
+    "old-live": {
+      "candidate": "old-live.tevy-catalog-loader.mjs",
+      "candidate_sha256": "f8ccac8ac329e5984f8367e44cc9c4b1c394f46a21e3cf195712439ce2009edf",
+      "source": "recovery-r187-hosted-tevy-current-art-source/tevy-catalog-loader.mjs",
+      "source_sha256": "373b9ebfbadda2140440463cefe5cd259b7e463450269d7129582a14d03c5e62"
+    },
+    "whole-live": {
+      "candidate": "whole-live.tevy-catalog-loader.mjs",
+      "candidate_sha256": "ffe286e8bd9811c094935b42eea29a30b156a628c1f09e14e97513af76fb6602",
+      "source": "recovery-r221-whole-webgpu-direct-live-binding-source/tevy-catalog-loader.mjs",
+      "source_sha256": "cbb674a642e15da531fcf215c34782278f94be213c5d1f8dfb30fe2fdb58cf28"
+    }
+  },
+  "schema": "vc-r228-tevy-decoder-byte-reuse-source-v1"
+}
