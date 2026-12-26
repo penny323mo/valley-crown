@@ -1,0 +1,94 @@
+name: Current measured native paid stage transport bridge private exact official dual
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-current-native-paid-stage-transport-private-official/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-r272-live-price-logistics-official-export
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-current-native-paid-stage-transport-private-official/approved.json ]]
+          test -s .github/vc-artifact/civic-crossroads-current-native-paid-stage-transport-private-official/approved.json
+          python3 - <<'PY_COPY'
+          from pathlib import Path
+          import hashlib
+          root=Path('.github/vc-artifact');prior=root/'civic-crossroads-r272m-typed-satellite-preview-official';new=root/'civic-crossroads-current-native-paid-stage-transport-private-official'
+          H=lambda b:hashlib.sha256(b).hexdigest()
+          old=(prior/'SHA256SUMS').read_bytes();assert H(old)=='b38c76fa27b86b11a203e47066709dda5fb6b913229f5c9863b64f5fb381076d'
+          custom={n for l in (new/'SHA256SUMS').read_text().splitlines() for h,n in [l.split('  ',1)]}
+          assert custom=={n for n in ['source-plan.json','prior-independent-official-pin.json','frontier_v21_crossroads_webgpu_bridge.gd','overlay-binding.json','pack-contract.json','pins.json','source.part-00','source.part-01','source.part-02','strict_crossroads_pack.py','strict_crossroads_shell.py','build-ci.sh','actual-native-stage-transport-admission.json','actual-native-stage-transport-audit.json','actual-native-js-wire-contract.json','actual-r3-causal-hold.json']}
+          for line in old.decode().splitlines():
+           sha,n=line.split('  ',1);p=Path(n);assert not p.is_absolute() and '..' not in p.parts and n!='approved.json'
+           b=(prior/p).read_bytes();assert H(b)==sha
+           if n in custom:continue
+           q=new/p;assert not q.exists();q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(b)
+          PY_COPY
+          cd .github/vc-artifact/civic-crossroads-current-native-paid-stage-transport-private-official
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-civic-crossroads-current-native-paid-stage-transport-private-official-verifier"
+          "$RUNNER_TEMP/vc-civic-crossroads-current-native-paid-stage-transport-private-official-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-civic-crossroads-current-native-paid-stage-transport-private-official-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 81e7595d70ea7cceb614c85f2fb94f62af877574
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source import and dual candidate export, all46 prior raw scenes exact, one exact bridge-only paid-stage transport telemetry GDC, all847 prior UID exact actual roundtrip, all22 notices unchanged, all other offsets exact aligned delta, both exports, no deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-current-native-paid-stage-transport-private-official/build-ci.sh "$RUNNER_TEMP/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-crossroads-current-native-paid-stage-transport-private-official-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference/cache-application.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-civic-crossroads-current-native-paid-stage-transport-private-official-candidate-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference/official/index.pck
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-current-native-paid-stage-transport-private-official-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference/*.log
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference/*.exit
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference/main-*.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference/uid-roundtrip.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference/safe-title-native/receipt.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference/price-native/actual-native-price-audit.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference/price-native/actual/*/*.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-paid-stage-transport-private-official-reference/price-native/actual/*/*.exit
+          if-no-files-found: warn
+          retention-days: 14

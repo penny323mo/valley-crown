@@ -1,0 +1,33 @@
+{
+  "actual_candidate_bridge_sha256": "c4f877b6f03582eca688381ce1ea4c5a98a24a90536e40744f3a258070e5e63b",
+  "actual_candidate_webgpu": false,
+  "actual_frozen_gpu_admission_pending": true,
+  "actual_native_current_cells": 21,
+  "actual_native_geometry_sha256": "fd620a7ed92234ed8de63cd9716f56e3f1cd5bdf6f13741dc2fc1043134e7019",
+  "actual_native_stage_artifact": {
+    "activation": "ee6ee1de708859133ffd30a54979c6c76f3abb2a",
+    "bytes": 98272,
+    "id": 17922935013,
+    "job": 160696539370,
+    "name": "civic-crossroads-actual-native-current-paid-stage-transport-private-not-public",
+    "run": 51974459076,
+    "sha256": "251ae493e3246d4e97737e72336ae648fe810a2d531a1c1523b3b5014266e748"
+  },
+  "actual_native_stage_audit_sha256": "592e24cc48aba8ae85155851f4d2f131c8af8487a2d252c10b0930fdc918db57",
+  "actual_native_transport_pass": true,
+  "actual_native_triangles": 444,
+  "actual_native_wire_sha256": "4f2d1cb141b9c097166140579a7112873e52a87c7532477ce63c65d3044043a6",
+  "actual_prior_bridge_source_sha256": "2989ea7fed3031fdacd981dc6b55c5353a5b34d8d48ae8cbc246a9e93f173f41",
+  "actual_prior_pck_sha256": "8ed9bae2cdd6a20bebbfd9998f5ccd6c5307a507514f6b89115513bd5708140d",
+  "actual_r3_artifact": {
+    "bytes": 856687,
+    "id": 17921499509,
+    "sha256": "9a81b8f2c9396a0a7bde3e53e855302173a7b7cdbc6a81a890ccce88108e5740"
+  },
+  "actual_r3_causal_hold_sha256": "b0f7132c77bde06d074c04abba9c77ab18b7d4da9d7cf2f26b9629ce680e16f9",
+  "actual_r3_prior_missing_yaw_causal_hold": true,
+  "actual_transport_native_checks": 132,
+  "private": true,
+  "public": false,
+  "schema": "vc-current-native-measured-paid-stage-transport-source/1"
+}
