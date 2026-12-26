@@ -1,0 +1,43 @@
+{
+  "actualNativeGrandSlotOptOutParityVerified": true,
+  "actualNativeGrandSlotWireVerified": true,
+  "actual_browser_renderer": false,
+  "actual_confirmed_parent": "bb8b888c1ee3a5a5ce7896d20a3dd6da373e6bff",
+  "actual_full_tree_readback_sha": "535957a3c980fd2c621b4ae687c548babab351b3b069f4ed8f42eb949b3a6882",
+  "actual_full_tree_reconstructed_exact": true,
+  "actual_native_checks": {
+    "new": 77,
+    "new-optout": 37,
+    "old": 37
+  },
+  "actual_source_commit": "81e7595d70ea7cceb614c85f2fb94f62af877574",
+  "actual_source_tree": "2e2eb403d8d4384622a8deeea2aef27bd009d8ff",
+  "added": 0,
+  "current_main": "bb8b888c1ee3a5a5ce7896d20a3dd6da373e6bff",
+  "current_main_leaves": 5931,
+  "current_main_tree": "afd0cab07585d3873c10195453aaa36586801834",
+  "default_host_absent_no_bridge": true,
+  "deleted": 0,
+  "exact_fresh_base_jsonl_sha": "4aa32c05e4566adba78c81993a015ac9ca036e70f2450bc1c6f0a80a76c083d3",
+  "native_grand_scope_audit_sha": "25268afbde549c47f98cc40d7a9485352181e16838e76f2378f62b00ac05af91",
+  "official_exact_46_prior_scene_bytes_required": true,
+  "official_expected_changed_existing_PCK_entries": [
+    "frontier_v21_crossroads_webgpu_bridge.gdc"
+  ],
+  "official_expected_new_PCK_entries": [],
+  "official_expected_pck_entries": 1749,
+  "official_expected_uid_count": 843,
+  "official_expected_unchanged_other_old_PCK_entries": 1748,
+  "old_official_artifact_pin_sha": "2c01b8b95d797dd79af0a9f74f2b8ea9d643d979334ac692ff088cbfb62ed9f3",
+  "preserved_old_leaves": 5930,
+  "publication": false,
+  "qa_excluded": true,
+  "replaced": 1,
+  "source_delta_sha": "bc41da9f12c697f3a0e9b7c8df7243c859ebd33fb20cc50fa2e1fb0ec3dab416",
+  "source_manifest_sha": "c59a0cb6ad5881016fe014fd3f2186e9e53804df42524a98df250a58bbdf9ab0",
+  "status": "PROSPECTIVE_ONLY_ACTUAL_PRIVATE_NATIVE_GRAND_WIRE",
+  "target_leaves": 5931,
+  "target_rebuild_tree": "24bac8b2361f00cadcc6d2d741be913045ccd254",
+  "target_tree": "2e2eb403d8d4384622a8deeea2aef27bd009d8ff",
+  "tree_request_sha": "29fe098202009ac22a26f39029c6bfa21b97cbb7193032e1940ee9a05029285d"
+}
