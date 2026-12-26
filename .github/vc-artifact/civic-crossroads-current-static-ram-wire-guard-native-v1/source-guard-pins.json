@@ -1,0 +1,25 @@
+{
+  "schema": "vc-prospective-static-no-rig-meta-guard/1",
+  "actual_failure_audit_sha256": "9973d5331388cf1585be1361d3c99ec6a3f12fe0af0aea41895b06bcbc591cf4",
+  "actual_engine_errors": 12,
+  "scope": "No animation metadata means intentionally omit visual field exactly as prior actual wire returned {} after Godot error. Valid animation unchanged. No role/authority mutation. Native actual same paid sequence once qualified, strict 0 errors; actual R222 current visual-only draw contract preserved.",
+  "rows": [
+    {
+      "base": "recovery-current-extended-role-native-source/bridge-81e7595d70ea7cceb614c85f2fb94f62af877574.gd",
+      "base_sha256": "6542720581350a70ed8d02d9d45320f8450586638a327ad918d00e499a2de1db",
+      "candidate": "r220-frontier_v21_crossroads_webgpu_bridge.CANDIDATE.gd",
+      "candidate_sha256": "22b9ec38bb729ca2b2953275e1a8c4429e73aa0f339e120f86ec4780c8d6a113",
+      "exact_addition": "\\tif not model.has_meta(\"rig_anim\"):return {}",
+      "no_other_source_change": true
+    },
+    {
+      "base": "recovery-r222-authority-only-native-render-budget-source/frontier_v21_crossroads_webgpu_bridge.CANDIDATE.gd",
+      "base_sha256": "39ffdbfa60a0df99b0b597abd5fc6b1913c246aeb3d8ff4cd0c085a3259425aa",
+      "candidate": "r222-frontier_v21_crossroads_webgpu_bridge.CANDIDATE.gd",
+      "candidate_sha256": "d5c5fd8152cfa03cad015976d63b32701fc646b0158231f6ecae25a92278e2e9",
+      "exact_addition": "\\tif not model.has_meta(\"rig_anim\"):return {}",
+      "no_other_source_change": true
+    }
+  ],
+  "public": false
+}
