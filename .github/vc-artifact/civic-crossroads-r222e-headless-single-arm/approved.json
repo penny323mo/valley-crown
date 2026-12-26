@@ -1,0 +1,49 @@
+{
+  "browser_qualified": false,
+  "checksum_manifest_sha256": "46bd642910ce54b0e1f0257c42268dbb579992ae1b4b01b5dd17c0215269b2f5",
+  "gl_draw_claim": false,
+  "missing_arms": [
+    {
+      "count": 2,
+      "pair": "official-native"
+    },
+    {
+      "count": 2,
+      "pair": "candidate-native"
+    },
+    {
+      "count": 2,
+      "pair": "candidate-external"
+    },
+    {
+      "count": 4,
+      "pair": "official-native"
+    },
+    {
+      "count": 4,
+      "pair": "candidate-native"
+    },
+    {
+      "count": 4,
+      "pair": "candidate-external"
+    },
+    {
+      "count": 6,
+      "pair": "official-native"
+    },
+    {
+      "count": 6,
+      "pair": "candidate-native"
+    },
+    {
+      "count": 6,
+      "pair": "candidate-external"
+    }
+  ],
+  "prior_actual_terminal_audit_sha256": "9a93645b799464da12bebffc8f646f449ebeeed4139f9094cc48797a01b032da",
+  "prior_run": 51917184141,
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-r222e-private-headless-missing-single-arm-v1"
+}
