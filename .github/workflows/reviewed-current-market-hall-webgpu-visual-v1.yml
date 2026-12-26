@@ -1,0 +1,70 @@
+name: Actual WebGPU genuine paid market hall paired private visual
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-current-market-hall-webgpu-visual-v1/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-current-market-hall-webgpu-visual-v1
+  cancel-in-progress: false
+jobs:
+  actual-webgpu-market-pair:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 55
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private activation marker and previous genuine native/visual evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-current-market-hall-webgpu-visual-v1/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-current-market-hall-webgpu-visual-v1
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          H=lambda n:hashlib.sha256(Path(n).read_bytes()).hexdigest();p=json.loads(Path('approved.json').read_bytes());assert p['schema']=='vc-private-actual-webgpu-paid-market-hall-activation/1' and p['private'] and not p['public'] and not p['playable'] and p['checksum_manifest_sha256']==H('SHA256SUMS') and p['actual_market_native_pins']==H('actual-native-market-pins.json')=='bf02f67df77be5b8463513d7eee4dc9b1250993ba8922b556031662af136af27' and p['actual_market_source_fit']==H('actual-paid-market-source-fit-proof.json')=='fb8e92b06b135e99f6a71ad172202cfc9284dac6f8fcd7f656ecf37f6bb4ea78'
+          PY
+      - name: Verify prior actual materialized transfer and immutable genuine native packet
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-current-market-hall-webgpu-visual-v1/run-hosted-windows-gpu-prep.sh "$RUNNER_TEMP/market-hall-gpu-art"
+      - name: Exact admitted signed Chrome actual WebGPU genuine paid market large architectural pair (two independent contexts)
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-current-market-hall-webgpu-visual-v1/run-hosted-windows-gpu-pairs.ps1 -Source .github/vc-artifact/civic-crossroads-current-market-hall-webgpu-visual-v1 -Out (Join-Path $env:RUNNER_TEMP 'market-hall-gpu-art')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-actual-webgpu-paid-market-hall-pair-private
+          path: |
+            ${{ runner.temp }}/market-hall-gpu-art/actual-stock-chrome.json
+            ${{ runner.temp }}/market-hall-gpu-art/actual-gpu-source-binding.json
+            ${{ runner.temp }}/market-hall-gpu-art/actual-native-input-binding.json
+            ${{ runner.temp }}/market-hall-gpu-art/actual-asset-binding.json
+            ${{ runner.temp }}/market-hall-gpu-art/native/resource-packet.json
+            ${{ runner.temp }}/market-hall-gpu-art/native/resource-receipt.json
+            ${{ runner.temp }}/market-hall-gpu-art/native/actual-native-same-state.png
+            ${{ runner.temp }}/market-hall-gpu-art/market-pair/old/receipt.json
+            ${{ runner.temp }}/market-hall-gpu-art/market-pair/old/*.png
+            ${{ runner.temp }}/market-hall-gpu-art/market-pair/new/receipt.json
+            ${{ runner.temp }}/market-hall-gpu-art/market-pair/new/*.png
+            ${{ runner.temp }}/market-hall-gpu-art/market-pair/*.log
+            ${{ runner.temp }}/market-hall-gpu-art/market-pair/*.exit
+            ${{ runner.temp }}/market-hall-gpu-art/market-pair/actual-pair-proof.json
+          if-no-files-found: warn
+          retention-days: 14

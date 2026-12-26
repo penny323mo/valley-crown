@@ -1,0 +1,159 @@
+{
+  "schema": "vc-market-hall-actual-source-geometry-prospective-fit-v1",
+  "scope": "exact immutable native role occupancy source mathematically reconstructed 21-cell mask and actual prior licensed donor decoded bounds; NO actual paid market packet yet, no runtime/browser claim.",
+  "actual_native_occupancy_source_sha256": "8bd88d3eb0caa08e61f2496b4a466c6afde976a081ea87e3abec8e37a4c1d742",
+  "actual_licensed_source_decoder_audit_sha256": "21a6741031fc66226c1fb1c44f703bd1a77d11d88a1866c6543a43579975def2",
+  "source_mask_cells": [
+    [
+      -1,
+      -2
+    ],
+    [
+      0,
+      -2
+    ],
+    [
+      1,
+      -2
+    ],
+    [
+      -2,
+      -1
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      2,
+      -1
+    ],
+    [
+      -2,
+      0
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      -2,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      -1,
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "actual_source_donor_rows": {
+    "hall": {
+      "sha256": "be0ed9e3f126adf698ac0a1eeecc067e55adc6bba2e4dedbd607c0bdd69c328f",
+      "triangles": 2054,
+      "bounds": [
+        [
+          -1.1829999999999998,
+          0.2,
+          -1.74900330079755
+        ],
+        [
+          1.1707524293838716,
+          2.9358291140621975,
+          -0.29552079009282894
+        ]
+      ]
+    },
+    "stall": {
+      "sha256": "3356ec1b33c2b2dc45aef050040de2610f4db5628009b7d46175a7ff324eeb82",
+      "triangles": 2182,
+      "bounds": [
+        [
+          -1.2285000000000004,
+          0.2,
+          0.03548664116296818
+        ],
+        [
+          1.2285000000000004,
+          3.0159062280030615,
+          1.6645133588370318
+        ]
+      ]
+    }
+  },
+  "source_donor_gap_m": 0.3310074312557971,
+  "authored_structure_triangles": 132,
+  "original_source_triangles": 4236,
+  "new_total_triangles": 4368,
+  "original_market_triangles": 2182,
+  "quarter_turn_source_qa": [
+    {
+      "yaw_quarter_turn": 0,
+      "authored_triangle_sat": 132,
+      "licensed_actual_source_aabb_sat": true,
+      "min_source_mask_margin_m": 0.04499999999999993
+    },
+    {
+      "yaw_quarter_turn": 1,
+      "authored_triangle_sat": 132,
+      "licensed_actual_source_aabb_sat": true,
+      "min_source_mask_margin_m": 0.04499999999999993
+    },
+    {
+      "yaw_quarter_turn": 2,
+      "authored_triangle_sat": 132,
+      "licensed_actual_source_aabb_sat": true,
+      "min_source_mask_margin_m": 0.04499999999999971
+    },
+    {
+      "yaw_quarter_turn": 3,
+      "authored_triangle_sat": 132,
+      "licensed_actual_source_aabb_sat": true,
+      "min_source_mask_margin_m": 0.04499999999999971
+    }
+  ],
+  "payments_or_entities_added": 0,
+  "public": false
+}

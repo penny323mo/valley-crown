@@ -1,0 +1,44 @@
+{
+  "schema": "vc-current-market-hall-actual-native-paid-source-fit-v1",
+  "scope": "actual controlled paid R220 native complete market rows from real earned AgeII/ordinary costs. Exact authored source SAT and conservative prior decoded licensed donor AABB on genuine native full current masks, actual WebGPU import/render still pending",
+  "actual_packet_sha256": "c902798f33aca747a56389fbd5a3d0bc1f91367b05a206030713c5eb17c12c99",
+  "actual_receipt_sha256": "9eb312bc8df4da5043c4edda85d19c8d9b4a9183f5a7c404ed3d7282f1d419bf",
+  "actual_prospective_source_fit_sha256": "79e3785a4d6dd3cc9417c31519e966090d712699a4761e24d05e70104e248f86",
+  "actual_paid_rows": [
+    {
+      "key": "site:8",
+      "actual_paid_seat": 0,
+      "actual_pay_tick": 530,
+      "actual_completed_tick": 751,
+      "actual_world": [
+        67.1500015258789,
+        0,
+        5.10000038146973
+      ],
+      "actual_yaw": 0,
+      "actual_full_current_occupied_mask": 21,
+      "source_authored_triangles": 132,
+      "actual_source_donor_conservative_aabb_sat": true,
+      "actual_min_native_footprint_margin_m": 0.04499999999999593
+    },
+    {
+      "key": "site:9",
+      "actual_paid_seat": 1,
+      "actual_pay_tick": 530,
+      "actual_completed_tick": 751,
+      "actual_world": [
+        5.10000038146973,
+        0,
+        67.1500015258789
+      ],
+      "actual_yaw": 0,
+      "actual_full_current_occupied_mask": 21,
+      "source_authored_triangles": 132,
+      "actual_source_donor_conservative_aabb_sat": true,
+      "actual_min_native_footprint_margin_m": 0.044999999999999485
+    }
+  ],
+  "actual_new_triangles": 4368,
+  "no_new_entity_or_capacity": true,
+  "public": false
+}
