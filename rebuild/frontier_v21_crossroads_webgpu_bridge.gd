@@ -65,6 +65,95 @@ func _terrain(g)->Dictionary:
 		elif g.sight_then[i]>0:
 			data[i]=2 if g.sim.map.pond_cells.has(q) else (3 if g.sim.map.highland_cells.has(q) else 1)
 	return {"width":width,"radius":g.sim.map.radius,"hex":g.sim.map.hex,"cell_m":g.CELL,"current_b64":Marshalls.raw_to_base64(g.sight_now),"explored_b64":Marshalls.raw_to_base64(g.sight_then),"known_terrain_b64":Marshalls.raw_to_base64(data),"terrain_codes":{"unknown":0,"grass":1,"water":2,"highland":3,"off_map":255}}
+func _clipped_control_rect(g,c:Control)->Rect2:
+	var r:Rect2=c.get_global_rect().intersection(g.get_viewport().get_visible_rect())
+	var p:Node=c.get_parent()
+	while is_instance_valid(p):
+		if p is Control and p.clip_contents:r=r.intersection(p.get_global_rect())
+		p=p.get_parent()
+	return r
+func _world_input_exclusions()->Array:
+	var g=v();var out:Array=[]
+	if not scope():return out
+	for node:Node in g.find_children("*","Control",true,false):
+		var c:=node as Control
+		if c==null or not c.is_visible_in_tree():continue
+		# Exactly actual visible controls that STOP mouse propagation, plus all
+		# real Button rectangles (including disabled); native GUI remains final.
+		if c.mouse_filter!=Control.MOUSE_FILTER_STOP and not c is Button:continue
+		var r:=_clipped_control_rect(g,c)
+		if r.size.x>0. and r.size.y>0.:out.append([r.position.x,r.position.y,r.size.x,r.size.y])
+	return out
+func _world_point(g,p:Vector2)->bool:
+	if not _inside(g,p):return false
+	for a:Array in _world_input_exclusions():
+		if Rect2(a[0],a[1],a[2],a[3]).has_point(p):return false
+	return true
+func lifecycle_state()->String:
+	var g=v()
+	if not scope():return "inactive"
+	if g.orientation_suspended:return "orientation"
+	if g.pocket_busy:return "saving"
+	if g.debrief!=null:return "debrief"
+	if g.match_menu_open():return "match_menu"
+	if g.expanded_map_open():return "map"
+	if g.match_paused:
+		if is_instance_valid(g.pause_ui) and is_instance_valid(g.pause_ui.confirmation) and g.pause_ui.confirmation.is_visible_in_tree():return "confirm"
+		return "paused"
+	return "battle"
+func _lifecycle_add(g,out:Dictionary,button,action:String):
+	if not is_instance_valid(button) or not button is Button or button.disabled or not button.is_visible_in_tree():return
+	var r:=_clipped_control_rect(g,button)
+	if r.size.x<1. or r.size.y<1. or button.pressed.get_connections().is_empty():return
+	out["lifecycle:"+str(button.get_instance_id())]={"button":button,"action":action,"rect":r}
+func _lifecycle_buttons()->Dictionary:
+	var g=v();var rows:Dictionary={};var state:=lifecycle_state()
+	if state in ["inactive","orientation","saving"] or not g.touch.positions.is_empty() or is_instance_valid(g.realm_lobby.layer):return rows
+	var pause=g.pause_ui
+	if state=="battle":
+		if is_instance_valid(pause):_lifecycle_add(g,rows,pause.open_button,"pause")
+		_lifecycle_add(g,rows,g.find_child("RealmMatchMenu",true,false),"open_match_menu")
+		_lifecycle_add(g,rows,g.map_expand_button,"open_map")
+	elif state=="paused" and is_instance_valid(pause):
+		_lifecycle_add(g,rows,pause.resume_button,"resume")
+		_lifecycle_add(g,rows,pause.save_button,"request_save")
+		_lifecycle_add(g,rows,pause.find_child("ReturnPocketTitle",true,false),"request_title")
+	elif state=="confirm" and is_instance_valid(pause):
+		# Only the top actual confirmation controls, never underlying modal.
+		if pause.pending_action in ["save","title"]:
+			_lifecycle_add(g,rows,pause.cancel_button,"cancel_"+pause.pending_action)
+			_lifecycle_add(g,rows,pause.confirmed_button,"confirm_"+pause.pending_action)
+	elif state=="match_menu":
+		_lifecycle_add(g,rows,g.find_child("RealmCloseMatchMenu",true,false),"close_match_menu")
+	elif state=="map":
+		_lifecycle_add(g,rows,g.find_child("ExpandedMapReturn",true,false),"close_map")
+		_lifecycle_add(g,rows,g.find_child("ExpandedMapPause",true,false),"pause")
+	elif state=="debrief":
+		for node:Node in g.find_children("*","Button",true,false):
+			for cn:Dictionary in node.pressed.get_connections():
+				var c:Callable=cn.get("callable",Callable())
+				if c.is_valid() and is_same(c.get_object(),g) and String(c.get_method())=="command" and c.get_bound_arguments()==["debrief_title"]:_lifecycle_add(g,rows,node,"return_finished_title")
+	return rows
+func _lifecycle_rows()->Array:
+	var out:Array=[];var rows:=_lifecycle_buttons();var keys:Array=rows.keys();keys.sort()
+	for token:String in keys:
+		var a:Dictionary=rows[token]
+		out.append({"token":token,"action":a.action,"label":a.button.text,"rect":[a.rect.position.x,a.rect.position.y,a.rect.size.x,a.rect.size.y]})
+	return out
+func _lifecycle_label()->String:
+	var g=v()
+	if not scope() or not is_instance_valid(g.pause_ui):return ""
+	var p=g.pause_ui
+	if lifecycle_state()=="confirm" and is_instance_valid(p.confirm_text):return p.confirm_text.text
+	return p.mode_label.text if is_instance_valid(p.mode_label) and lifecycle_state() in ["paused","saving"] else ""
+func _visual_animation(model:Node3D)->Dictionary:
+	# Read only visible visual pose already rendered; never infer private
+	# path/attack target/destination. Original gameplay animation stays owner.
+	var p=model.get_meta("rig_anim",null)
+	if not is_instance_valid(p) or not p is AnimationPlayer:return {}
+	var clip:String=String(p.current_animation)
+	if clip.is_empty() or not p.has_animation(clip):return {}
+	return {"clip":clip,"phase":float(p.current_animation_position),"speed":float(p.speed_scale),"playing":p.is_playing(),"native_farmer":model.has_meta("licensed_farmer"),"faction":String(model.get_meta("visual_faction",""))}
 func _authorized_buttons()->Dictionary:
 	var g=v()
 	var out:Dictionary={}
@@ -125,6 +214,8 @@ func snapshot()->Dictionary:
 		if selected:selected_safe.append(id)
 		# Current visual transform + exact current sim cell, never hidden goal/path.
 		var row:Dictionary={"id":id,"kind":a.kind,"seat":a.seat,"team":g.sim.players[a.seat].team,"cell":_cell(a.pos),"world":_vec3(model.global_position),"yaw":model.rotation.y,"selected":selected,"has_cargo":a.cargo>0,"cargo_material":a.material if a.cargo>0 else -1}
+		var visual:=_visual_animation(model)
+		if not visual.is_empty():row["visual"]=visual
 		if allied:row.merge({"hp":float(a.hp),"mode":String(a.mode),"cargo_amount":int(a.cargo)})
 		people.append(row)
 	var sites:Array=[]
@@ -136,7 +227,9 @@ func snapshot()->Dictionary:
 		# All current site footprint locations are from the actual typed model.
 		var footprint:Array=[]
 		for q:Vector2i in g.sim.site_footprint(s.kind,s.pos):footprint.append(_cell(q))
-		sites.append({"id":id,"kind":s.kind,"owner":s.owner,"team":g.sim.players[s.owner].team,"cell":_cell(s.pos),"world":_vec3(g.where(s.pos)),"done":bool(s.done),"footprint":footprint,"selected":id==g.selected_facility and s.owner==g.seat})
+		var sr:Dictionary={"id":id,"kind":s.kind,"owner":s.owner,"team":g.sim.players[s.owner].team,"cell":_cell(s.pos),"world":_vec3(g.where(s.pos)),"done":bool(s.done),"footprint":footprint,"selected":id==g.selected_facility and s.owner==g.seat}
+		if g.facilities.has(id) and is_instance_valid(g.facilities[id].model) and g.facilities[id].model.is_visible_in_tree():sr["yaw"]=float(g.facilities[id].model.global_rotation.y)
+		sites.append(sr)
 	var stocks:Array=[]
 	for s:Dictionary in g.sim.stock:
 		if not _visible(g,s.pos) or int(s.left)<=0:continue
@@ -144,18 +237,23 @@ func snapshot()->Dictionary:
 	var keeps:Array=[]
 	for p:Dictionary in g.sim.players:
 		if not g.sim.allied(g.seat,p.seat) and not _visible(g,p.keep):continue
-		keeps.append({"id":p.seat,"team":p.team,"cell":_cell(p.keep),"world":_vec3(g.where(p.keep)),"alive":p.hp>0.0})
+		var kr:Dictionary={"id":p.seat,"team":p.team,"cell":_cell(p.keep),"world":_vec3(g.where(p.keep)),"alive":p.hp>0.0}
+		if g.keep_views.has(p.seat) and is_instance_valid(g.keep_views[p.seat]) and g.keep_views[p.seat].is_visible_in_tree():kr["yaw"]=float(g.keep_views[p.seat].global_rotation.y)
+		keeps.append(kr)
 	var flags:Array=[]
 	for id:int in g.sim.outposts.size():
 		var flag:Dictionary=g.sim.outposts[id]
 		if not _visible(g,flag.pos):continue
 		# Owner discovery information is not recomputed outside sight.
 		if not g.seen_flags.has(id):continue
-		flags.append({"id":id,"owner":int(g.seen_flags[id]),"cell":_cell(flag.pos),"world":_vec3(g.where(flag.pos))})
+		var fo:int=int(g.seen_flags[id])
+		var fr:Dictionary={"id":id,"owner":fo,"owner_team":g.sim.players[fo].team if fo>=0 else -1,"marker_shape":"central" if id==0 else "outer","cell":_cell(flag.pos),"world":_vec3(g.where(flag.pos))}
+		if g.flags.has(id) and is_instance_valid(g.flags[id]) and g.flags[id].is_visible_in_tree():fr["yaw"]=float(g.flags[id].global_rotation.y)
+		flags.append(fr)
 	var facility_safe:int=-1
 	for s:Dictionary in sites:
 		if s.selected:facility_safe=s.id
-	return {"schema":PROTOCOL,"session":sid,"sequence":seq,"active":true,"lineage":Versions.version(g.bots),"tick":int(g.sim.ticks),"seat":g.seat,"paused":bool(g.match_paused),"input_allowed":input_allowed(),"winner":int(g.sim.winner),"view":_projection(g),"terrain":_terrain(g),"actors":people,"sites":sites,"stocks":stocks,"keeps":keeps,"flags":flags,"hud":{"bank":g.sim.bank(g.seat),"age":int(g.sim.players[g.seat].age),"selected":selected_safe,"facility":facility_safe,"pending":String(g.pending),"rally":bool(g.rally_mode),"status":String(g.status),"commands":_button_rows()}}
+	return {"schema":PROTOCOL,"session":sid,"sequence":seq,"active":true,"lineage":Versions.version(g.bots),"tick":int(g.sim.ticks),"seat":g.seat,"paused":bool(g.match_paused),"input_allowed":input_allowed(),"winner":int(g.sim.winner),"view":_projection(g),"terrain":_terrain(g),"actors":people,"sites":sites,"stocks":stocks,"keeps":keeps,"flags":flags,"hud":{"bank":g.sim.bank(g.seat),"age":int(g.sim.players[g.seat].age),"selected":selected_safe,"facility":facility_safe,"pending":String(g.pending),"rally":bool(g.rally_mode),"status":String(g.status),"commands":_button_rows(),"lifecycle_state":lifecycle_state(),"lifecycle_label":_lifecycle_label(),"lifecycle_commands":_lifecycle_rows(),"world_input_exclusions":_world_input_exclusions()}}
 func _number(x)->bool:
 	return (x is int or x is float) and is_finite(float(x))
 func _xy(x)->bool:
@@ -182,7 +280,9 @@ func dispatch(raw:String)->Dictionary:
 	var q=JSON.parse_string(raw)
 	if not q is Dictionary or q.get("schema","")!=PROTOCOL:return _reply(false,"bad_schema")
 	if q.get("type","")=="snapshot":return _reply(true,"snapshot")
-	if not input_allowed():return _reply(false,"not_live_input")
+	var requested_type:String=String(q.get("type",""))
+	if requested_type!="lifecycle" and not input_allowed():return _reply(false,"not_live_input")
+	if requested_type=="lifecycle" and not scope():return _reply(false,"not_live_lifecycle")
 	var sid:=session()
 	if not _integer(q.get("session")) or int(q.session)!=sid or not _integer(q.get("request_id")):return _reply(false,"stale_session_or_sequence")
 	var request_id:int=int(q.request_id)
@@ -190,16 +290,26 @@ func dispatch(raw:String)->Dictionary:
 	last_request_id=request_id
 	var g=v()
 	var t:String=String(q.get("type",""))
-	if t=="tap_px":
+	if t=="lifecycle":
+		var lt=q.get("token","")
+		if not lt is String:return _reply(false,"bad_lifecycle_button",request_id)
+		var permitted:=_lifecycle_buttons()
+		if not permitted.has(lt):return _reply(false,"lifecycle_button_not_visible_enabled",request_id)
+		var live_button:Button=permitted[lt].button
+		applying=true
+		live_button.pressed.emit()
+	elif t in ["tap_px","world_tap_px"]:
 		if not _xy(q.get("at")):return _reply(false,"bad_point",request_id)
 		var p:=Vector2(q.at[0],q.at[1])
 		if not _inside(g,p):return _reply(false,"outside_viewport",request_id)
+		if t=="world_tap_px" and not _world_point(g,p):return _reply(false,"native_control_exclusion",request_id)
 		applying=true
 		_touch(g,p,true);_touch(g,p,false)
-	elif t=="box_px":
+	elif t in ["box_px","world_box_px"]:
 		if not _xy(q.get("a")) or not _xy(q.get("b")) or not g.pending.is_empty():return _reply(false,"bad_box_or_pending",request_id)
 		var a:=Vector2(q.a[0],q.a[1]);var b:=Vector2(q.b[0],q.b[1])
 		if not _inside(g,a) or not _inside(g,b):return _reply(false,"outside_viewport",request_id)
+		if t=="world_box_px" and (not _world_point(g,a) or not _world_point(g,b)):return _reply(false,"native_control_exclusion",request_id)
 		applying=true
 		_touch(g,a,true);_drag(g,a,b);_touch(g,b,false)
 	elif t=="camera":
@@ -222,7 +332,7 @@ func dispatch(raw:String)->Dictionary:
 	# Do not call advance_one, save, create actor, AI or mutate sim directly.
 	# Explicitly refresh presentation after routed input only; native
 	# authoritative charge/order status remains the source of truth.
-	g.refresh(0.0)
+	if scope() and not g.pocket_busy:g.refresh(0.0)
 	applying=false
 	return _reply(true,"routed_native_input",request_id)
 func _on_request(args:Array):
