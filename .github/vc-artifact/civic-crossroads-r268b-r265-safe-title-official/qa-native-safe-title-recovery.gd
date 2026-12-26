@@ -1,0 +1,183 @@
+extends SceneTree
+## Actual R190 official PCK, one private optional bridge source overlay, no game args.
+const Launch=preload("res://frontier_realm_launch.tscn")
+const OldRoute=preload("res://frontier_v14_civic_product_route_gate.gd")
+const NewRoute=preload("res://frontier_v15_civic_crossroads_product_route_gate.gd")
+const Versions=preload("res://frontier_v19_civic_crossroads_product_versions.gd")
+const Bridge=preload("res://frontier_v21_crossroads_webgpu_bridge.gd")
+var failures:Array=[]
+var checks:=0
+var h
+var v
+var lineage:int=0
+var trace:Array=[]
+var result:Dictionary={}
+var arm:String=""
+var rid:int=0
+func _initialize():run.call_deferred()
+func ck(ok:bool,msg:String)->bool:
+ checks+=1;print("R185_NATIVE ", "PASS " if ok else "HOLD ",msg)
+ if not ok:failures.append(msg)
+ return ok
+func frames(n:int=4):
+ for i:int in n:await process_frame
+func wait_for(p:Callable,n:int=1200)->bool:
+ for i:int in n:
+  if p.call():return true
+  await process_frame
+ return false
+func raw(name_:String)->bool:
+ var b:=v.find_child(name_,true,false) as Button
+ if not ck(is_instance_valid(b) and b.is_visible_in_tree() and not b.disabled,"actual raw enabled "+name_):return false
+ var r:Rect2=root.get_stretch_transform()*b.get_global_rect()
+ for down:bool in [true,false]:
+  var e:=InputEventScreenTouch.new();e.index=0;e.position=r.get_center();e.pressed=down
+  Input.parse_input_event(e);Input.flush_buffered_events();await process_frame
+ await frames()
+ return true
+func enter()->bool:
+ await frames(6)
+ if not is_instance_valid(v.find_child("CompactV5Selector",true,false)):
+  if not await raw("TitleCompactV5"):return false
+ var id:int=v.get_instance_id()
+ if not await raw("CompactV5CivicProduct"):return false
+ if not ck(await wait_for(func():return OldRoute.ordinary_active() and is_instance_valid(h.match_view) and h.match_view.get_instance_id()!=id),"actual ordinary Civic title"):return false
+ v=h.match_view;await frames(7);id=v.get_instance_id()
+ if not await raw("OpenCrossroads"):return false
+ if not ck(await wait_for(func():return NewRoute.ordinary_active() and is_instance_valid(h.match_view) and h.match_view.get_instance_id()!=id),"actual ordinary Crossroads title"):return false
+ v=h.match_view;await frames(7)
+ return ck(v.title_active and NewRoute.ordinary_active_for(v) and not OldRoute.ordinary_active(),"exact intended title authority")
+func ready()->bool:
+ return not v.title_active and not v.transition_pending and not v.opening_frame_pending and not v.pocket_busy and v.hero_route_pending.is_empty() and v._lab_scope()
+func files()->Dictionary:
+ var a:Dictionary={}
+ var d:=DirAccess.open("user://")
+ if d==null:return {"PROFILE_UNREADABLE":true}
+ for f:String in d.get_files():
+  if f.ends_with(".json") or f.ends_with(".tmp"):a[f]=FileAccess.get_sha256("user://"+f)
+ return a
+func finish():
+ var payload:Dictionary={"schema":"vc-r268-actual-native-safe-title-recovery-v1","arm":arm,"checks":checks,"failures":failures,"lineage":lineage,"native_only":true,"webgpu_rendered":false,"actual_paid":result.get("actual_paid",false),"actual_readonly_preview":result.get("actual_readonly_preview",false),"public":false,"result":result,"trace":trace}
+ var f:=FileAccess.open(OS.get_environment("VC_R185_RECEIPT"),FileAccess.WRITE)
+ if f!=null:f.store_string(JSON.stringify(payload));f.close()
+ else:failures.append("actual receipt write failed")
+ print("R198_NATIVE_RESULT ",JSON.stringify(payload));quit(0 if failures.is_empty() else 1)
+func xy(p:Vector2)->Array:return [p.x,p.y]
+func bank()->Array:return v.sim.bank(0).duplicate()
+func request(b,typ:String,extra:Dictionary={},explicit_id:int=-1)->Dictionary:
+ if explicit_id<0:rid+=1
+ var id:int=rid if explicit_id<0 else explicit_id
+ var q:Dictionary={"schema":Bridge.PROTOCOL,"type":typ,"session":b.session(),"request_id":id}
+ q.merge(extra,true)
+ var before:Array=bank();var tick:int=v.sim.ticks;var sites:int=v.sim.sites.size()
+ var r:Dictionary=b.dispatch(JSON.stringify(q))
+ trace.append({"type":typ,"request":q,"accepted":r.get("accepted",false),"reason":r.get("reason",""),"tick_before":tick,"tick_after":v.sim.ticks,"bank_before":before,"bank_after":bank(),"site_count_before":sites,"site_count_after":v.sim.sites.size(),"pending":v.pending,"selected":v.picked_units().duplicate()})
+ ck(v.sim.ticks==tick,"routed actual command did not advance native tick")
+ return r
+func rows(s:Dictionary,action:String)->Array:
+ return s.hud.commands.filter(func(c):return c.action==action and c.method=="grand_slot")
+func capture(b,path:String)->bool:
+ var s:Dictionary=b.snapshot()
+ var f:=FileAccess.open(OS.get_environment("VC_R198_OUT").path_join(path),FileAccess.WRITE)
+ if f==null:return ck(false,"actual snapshot write "+path)
+ f.store_string(JSON.stringify(s));f.close();return true
+func normalized(s:Dictionary)->Dictionary:
+ var x:Dictionary=s.duplicate(true);x.erase("sequence")
+ for a:Dictionary in x.actors:
+  if a.has("visual"):a.visual.erase("phase")
+ for row:Dictionary in x.hud.commands:row.erase("token")
+ for row:Dictionary in x.hud.lifecycle_commands:row.erase("token")
+ x.hud.commands.sort_custom(func(a,b):return JSON.stringify(a)<JSON.stringify(b))
+ x.hud.lifecycle_commands.sort_custom(func(a,b):return JSON.stringify(a)<JSON.stringify(b))
+ return x
+func actual_house_button()->Button:
+ var node:=v.find_child("GrandAction0",true,false) as Button
+ if node==null or not node.is_visible_in_tree() or node.disabled:return null
+ var controls:Variant=v.get("grand_controls")
+ if not is_instance_valid(controls) or not is_same(controls.buttons[0],node) or controls.actions[0]!="grand_house" or not controls._actions_open():return null
+ return node
+func select_worker(b)->int:
+ var g=v.sim
+ var ids:Array=g.players[0].worker_ids.duplicate();ids.sort()
+ for id:int in ids:
+  var a:Dictionary=g.people[id]
+  if a.hp<=0. or not v.visible_now(a.pos) or not g._visible(0,a.pos) or not v.units.has(id):continue
+  var p:Vector2=v.camera.unproject_position(v.units[id].global_position+Vector3.UP*.52)
+  if not b._world_point(v,p):continue
+  var r:Dictionary=request(b,"world_tap_px",{"at":xy(p)})
+  if r.accepted and v.picked_units()==[id]:return id
+ return -1
+
+func model_guard()->String:
+ var g=v.sim
+ return Marshalls.raw_to_base64(var_to_bytes({"tick":g.ticks,"people":g.people,"sites":g.sites,"stock":g.stock,"players":g.players,"blockers":g.blockers,"bfs_epoch":g._bfs_epoch,"bfs_seen":g._bfs_seen,"bfs_target":g._bfs_target,"bfs_parent":g._bfs_parent,"files":files()})).sha256_text()
+func hold_snapshot(b)->Dictionary:
+ return b.snapshot()
+
+func raw_lifecycle(b,action:String,expected:String)->bool:
+ var before:Dictionary=b.snapshot()
+ var rows:Array=before.hud.lifecycle_commands.filter(func(x):return x.action==action)
+ if not ck(rows.size()==1 and before.active and before.paused and not before.input_allowed and before.native_viewport_recovery.hold,"actual held native visible lifecycle "+action):return false
+ var btn:Button=b._lifecycle_buttons()[rows[0].token].button
+ if not ck(is_instance_valid(btn) and btn.is_visible_in_tree() and not btn.disabled,"actual native raw button enabled "+action):return false
+ var rect:Rect2=root.get_stretch_transform()*btn.get_global_rect()
+ for down:bool in [true,false]:
+  var e:=InputEventScreenTouch.new();e.index=0;e.position=rect.get_center();e.pressed=down
+  Input.parse_input_event(e);Input.flush_buffered_events();await process_frame
+ await frames()
+ if expected=="title":return ck(await wait_for(func():return v.title_active and not b.snapshot().active),"actual original title reached")
+ return ck(await wait_for(func():return _held_state(b,expected)),"actual held native state "+expected)
+
+func _held_state(b,expected:String)->bool:
+ var s:Dictionary=b.snapshot()
+ return s.active and s.hud.lifecycle_state==expected and s.paused and not s.input_allowed and s.native_viewport_recovery.hold
+
+func run():
+ arm=OS.get_environment("VC_R198_ARM");lineage=3
+ if arm!="new" or not OS.get_cmdline_user_args().is_empty():quit(2);return
+ root.size=Vector2i(844,390);await frames(3)
+ var initial:Dictionary=files()
+ if not ck(initial.is_empty() and ProjectSettings.globalize_path("user://").begins_with(OS.get_environment("XDG_DATA_HOME")+"/"),"actual fresh isolated native profile"):finish();return
+ h=Launch.instantiate();root.add_child(h);await frames(8);v=h.match_view
+ if not await enter() or not await raw("NewPockets4") or not await raw("CrossroadsNewTimber") or not ck(await wait_for(ready),"actual ordinary Timber4 ready"):finish();return
+ v.set_process(false)
+ var b=Bridge.new(v,true)
+ if not ck(not OS.has_feature("web") and v._web_render_bridge==null and v.external_viewport_recovery_snapshot().is_empty() and not root.disable_3d and v.camera.cull_mask==1048575 and not b.snapshot().has("native_viewport_recovery"),"actual default native optout exact before controlled QA failure"):b.dispose();finish();return
+ var tick:int=v.sim.ticks
+ if not ck(tick in [0,1],"actual tick0/1 native opening"):b.dispose();finish();return
+ if tick==0:v.advance_one()
+ v.refresh(0.0)
+ var stable:Dictionary=b.snapshot()
+ var old_world:=weakref(v.world)
+ # QA-only explicit internal setup after genuine ordinary battle. Native
+ # no-Web host was independently proven absent above; actual Web host
+ # and real GPU loss are verified only by separate browser.
+ v._vp_probe=root;v._vp_prior_disable=root.disable_3d;v._vp_safe_mode=true;v._vp_model_id=v.sim.get_instance_id();v._vp_battle_world=old_world
+ root.disable_3d=true
+ process_frame.connect(v._vp_probe_tick)
+ v._vp_safe_hold("actual_native_qa_controlled_lease_failure")
+ v.set_process(true)
+ await frames(8)
+ var held:Dictionary=b.snapshot()
+ if not ck(held.paused and not held.input_allowed and held.tick==stable.tick and held.terrain==stable.terrain and held.hud.bank==stable.hud.bank and held.view==stable.view and held.native_viewport_recovery.hold and root.disable_3d and held.native_viewport_recovery.actual_native_battle_attached and files()==initial,"actual native recovery pause freezes genuine model/fog/bank/camera and no save"):b.dispose();finish();return
+ if not ck(held.hud.lifecycle_commands.all(func(x):return x.action!="resume") and v.pause_ui.resume_button.disabled,"actual original Resume unavailable only while held"):b.dispose();finish();return
+ # Negative controlled direct QA attempt verifies same original method guard;
+ # real Save/Return actions below use original native raw touches.
+ v.set_match_paused(false);await frames(4)
+ if not ck(v.match_paused and b.snapshot().tick==held.tick,"actual attempted Resume cannot reactivate held game"):b.dispose();finish();return
+ if not await raw_lifecycle(b,"request_save","confirm") or not await raw_lifecycle(b,"cancel_save","paused") or not ck(files()==initial,"actual Save cancel no write"):b.dispose();finish();return
+ if not await raw_lifecycle(b,"request_save","confirm") or not await raw_lifecycle(b,"confirm_save","paused"):b.dispose();finish();return
+ var slot=Versions.slot(3,4);var physical:String=slot.slot_path()
+ if not ck(FileAccess.file_exists(physical) and files().size()==1 and files().has(physical.trim_prefix("user://")),"actual physical only own Timber4 native slot created"):b.dispose();finish();return
+ var saved_files:=files();var actual_sha:=FileAccess.get_sha256(physical)
+ var verified:Dictionary=slot.read_verified()
+ if not ck(verified.get("ok",false) and not verified.get("text","").is_empty(),"actual own slot native strict decode"):b.dispose();finish();return
+ var decoded:Dictionary=Versions.view(3).decode(verified.text)
+ if not ck(decoded.get("ok",false) and decoded.model.ticks==held.tick and decoded.model.bank(0)==held.hud.bank,"actual exact held model tick/bank saved and restored by original codec"):b.dispose();finish();return
+ result["physical_saved_sha256"]=actual_sha;result["actual_saved_tick"]=decoded.model.ticks;result["actual_native_save_only"]=true
+ if not await raw_lifecycle(b,"request_title","confirm") or not await raw_lifecycle(b,"cancel_title","paused") or not ck(files()==saved_files,"actual cancelled Return no rewrite"):b.dispose();finish();return
+ if not await raw_lifecycle(b,"request_title","confirm") or not await raw_lifecycle(b,"confirm_title","title"):b.dispose();finish();return
+ var old:Variant=old_world.get_ref()
+ if not ck((not is_instance_valid(old) or not old.is_inside_tree()) and not root.disable_3d and v._vp_probe==null and v.title_active and files()==saved_files and FileAccess.get_sha256(physical)==actual_sha,"actual original battle detached first, viewport restored only title, saved bytes unchanged"):b.dispose();finish();return
+ result["actual_native_qa_internal_failure_only"]=true;result["actual_native_model_frozen_tick"]=held.tick;result["actual_title_world_detached"]=true;result["actual_viewport_restore_title"]=true
+ b.dispose();finish()
