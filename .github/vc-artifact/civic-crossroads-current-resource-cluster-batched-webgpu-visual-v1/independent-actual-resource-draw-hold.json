@@ -1,0 +1,109 @@
+{
+  "schema": "vc-actual-resource-cluster-independent-draw-budget-hold/1",
+  "run": 51915428348,
+  "job": 160510104987,
+  "artifact": 17899561853,
+  "outer_sha256": "83f8d9dec6604674bd61d4d84dd072c6dad09c8d9eb1896d7c60aee38b25619d",
+  "archive_crc_verified": true,
+  "actual_terminal_failure": true,
+  "actual_receipts_exit_zero": [
+    true,
+    true
+  ],
+  "actual_backend": "webgpu",
+  "actual_pair_sha256": "e75c871c7af64e918008119ffeec4abf1aaa4233fcb48d287d3b24d0040ddbb4",
+  "originals": {
+    "old": "ae66b9061398eef1e5732805770b9f6f1efde2314c7170ff4dd26da3e88f8299",
+    "new": "3dc904844699cb975e5bc431b9f408dcbfcb4ae6ee85bdcd9b24c66627236c55"
+  },
+  "receipts": {
+    "old": "3472bfb1dc7cacb6e5ec9ac5fbd46826f793065364a4e67ee470ef985000ea4a",
+    "new": "109a775328dbaec6259d610c6b8845b3be69870dc0118b36c90784d52a8ceea6"
+  },
+  "actual_original_baseline_sha256": "ae66b9061398eef1e5732805770b9f6f1efde2314c7170ff4dd26da3e88f8299",
+  "actual_same_packet_sha256": "005a067c0fb152644e20a18ccb46a9e43112dd0a0449256b29279ac1cd4cfec0",
+  "actual_meaningful_resource_pixels": 1789,
+  "actual_outside": 0,
+  "regions": [
+    {
+      "id": "stock:0",
+      "kind": 0,
+      "roi": [
+        426,
+        339,
+        475,
+        394
+      ],
+      "shadow": [
+        426,
+        337,
+        479,
+        394
+      ],
+      "geometryPixels": 557,
+      "shadowOnlyPixels": 0
+    },
+    {
+      "id": "stock:2",
+      "kind": 2,
+      "roi": [
+        281,
+        229,
+        328,
+        279
+      ],
+      "shadow": [
+        281,
+        227,
+        332,
+        279
+      ],
+      "geometryPixels": 418,
+      "shadowOnlyPixels": 0
+    },
+    {
+      "id": "stock:3",
+      "kind": 2,
+      "roi": [
+        736,
+        159,
+        783,
+        210
+      ],
+      "shadow": [
+        736,
+        158,
+        787,
+        210
+      ],
+      "geometryPixels": 319,
+      "shadowOnlyPixels": 0
+    },
+    {
+      "id": "stock:5",
+      "kind": 0,
+      "roi": [
+        467,
+        47,
+        516,
+        102
+      ],
+      "shadow": [
+        467,
+        46,
+        520,
+        102
+      ],
+      "geometryPixels": 495,
+      "shadowOnlyPixels": 0
+    }
+  ],
+  "actual_draws": [
+    184,
+    220
+  ],
+  "preserved_max_draws": 216,
+  "hold_reason": "actual draw budget +36 > +32; no visual/source failure observed; actual human view shows larger but still modest stock clusters, no admission",
+  "public": false,
+  "playable": false
+}

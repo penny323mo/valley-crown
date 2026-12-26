@@ -1,0 +1,577 @@
+{
+  "schema": "vc-current-resource-cluster-exact-actual-native-mask-cpu-bound-v1",
+  "scope": "actual R218 prior rendered original source bounds; conservative source AABB proof on all real native current 4P nonwood rows. Exact actual runtime full triangle SAT, visual review pending.",
+  "source_packet_sha256": "005a067c0fb152644e20a18ccb46a9e43112dd0a0449256b29279ac1cd4cfec0",
+  "prior_actual_webgpu_receipt_sha256": "60bea3a5c7785d3137ef31d6dcbb2b2f4c443651d5b0eaedbc6f5f44ce2517ae",
+  "actual_source_half_bounds": {
+    "apple": [
+      2.656157970428467,
+      2.4937802650532164
+    ],
+    "berry": [
+      1.146977305412289,
+      0.8836778417275248
+    ],
+    "ore": [
+      0.720847456287943,
+      0.8242742475796727
+    ]
+  },
+  "actual_native_stock_rows": [
+    {
+      "stock_id": 0,
+      "kind": 0,
+      "left": 330,
+      "actual_mask_cells": 9,
+      "actual_source_visual_parts": [
+        {
+          "part": "orchard-apple-main",
+          "source_aabb": [
+            [
+              47.232838110923815,
+              7.626679328435632
+            ],
+            [
+              48.66716341495519,
+              8.97332067156437
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "orchard-apple-young",
+          "source_aabb": [
+            [
+              48.4713691046278,
+              8.265645246505738
+            ],
+            [
+              49.56863242125121,
+              9.434354753494262
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "berry-understory-left",
+          "source_aabb": [
+            [
+              47.59699862049301,
+              8.617981120347977
+            ],
+            [
+              48.46300290538599,
+              9.742018879652022
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "berry-understory-right",
+          "source_aabb": [
+            [
+              48.429451656341605,
+              7.455834635970788
+            ],
+            [
+              49.5305498695374,
+              8.304165364029211
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        }
+      ],
+      "full_cluster_aabb": [
+        [
+          47.232838110923815,
+          7.455834635970788
+        ],
+        [
+          49.56863242125121,
+          9.742018879652022
+        ]
+      ],
+      "min_actual_mask_edge_m": 0.03298112034797818,
+      "prospective_render_triangles": 7900
+    },
+    {
+      "stock_id": 2,
+      "kind": 2,
+      "left": 120,
+      "actual_mask_cells": 9,
+      "actual_source_visual_parts": [
+        {
+          "part": "iron-main-outcrop",
+          "source_aabb": [
+            [
+              48.637070849841066,
+              -8.51670176770507
+            ],
+            [
+              50.222935253674535,
+              -6.703298423029789
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "iron-shoulder-vein",
+          "source_aabb": [
+            [
+              48.13083689787115,
+              -8.481589925259884
+            ],
+            [
+              48.88916920564445,
+              -7.818410265474976
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "iron-fragment-bed",
+          "source_aabb": [
+            [
+              48.366081018368384,
+              -7.263224309447706
+            ],
+            [
+              48.91392508514722,
+              -6.636775881287154
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        }
+      ],
+      "full_cluster_aabb": [
+        [
+          48.13083689787115,
+          -8.51670176770507
+        ],
+        [
+          50.222935253674535,
+          -6.636775881287154
+        ]
+      ],
+      "min_actual_mask_edge_m": 0.10583384611334878,
+      "prospective_render_triangles": 6120
+    },
+    {
+      "stock_id": 3,
+      "kind": 2,
+      "left": 120,
+      "actual_mask_cells": 9,
+      "actual_source_visual_parts": [
+        {
+          "part": "iron-main-outcrop",
+          "source_aabb": [
+            [
+              77.33330290529906,
+              10.127067988818162
+            ],
+            [
+              79.14670624997436,
+              11.712932392651638
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "iron-shoulder-vein",
+          "source_aabb": [
+            [
+              77.36841474774425,
+              11.46083403684825
+            ],
+            [
+              78.03159440752916,
+              12.219166344621549
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "iron-fragment-bed",
+          "source_aabb": [
+            [
+              78.58678036355643,
+              11.436078157345483
+            ],
+            [
+              79.21322879171699,
+              11.983922224124319
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        }
+      ],
+      "full_cluster_aabb": [
+        [
+          77.33330290529906,
+          10.127067988818162
+        ],
+        [
+          79.21322879171699,
+          12.219166344621549
+        ]
+      ],
+      "min_actual_mask_edge_m": 0.10583384611335234,
+      "prospective_render_triangles": 6120
+    },
+    {
+      "stock_id": 5,
+      "kind": 0,
+      "left": 330,
+      "actual_mask_cells": 9,
+      "actual_source_visual_parts": [
+        {
+          "part": "orchard-apple-main",
+          "source_aabb": [
+            [
+              71.37667932843563,
+              -11.267162842750587
+            ],
+            [
+              72.72332067156437,
+              -9.832837538719215
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "orchard-apple-young",
+          "source_aabb": [
+            [
+              72.01564524650573,
+              -12.168631849046609
+            ],
+            [
+              73.18435475349426,
+              -11.071368532423193
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "berry-understory-left",
+          "source_aabb": [
+            [
+              72.36798112034799,
+              -11.063002333181387
+            ],
+            [
+              73.49201887965202,
+              -10.196998048288414
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "berry-understory-right",
+          "source_aabb": [
+            [
+              71.20583463597079,
+              -12.130549297332799
+            ],
+            [
+              72.0541653640292,
+              -11.029451084137001
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        }
+      ],
+      "full_cluster_aabb": [
+        [
+          71.20583463597079,
+          -12.168631849046609
+        ],
+        [
+          73.49201887965202,
+          -9.832837538719215
+        ]
+      ],
+      "min_actual_mask_edge_m": 0.032981120347983506,
+      "prospective_render_triangles": 7900
+    },
+    {
+      "stock_id": 10,
+      "kind": 0,
+      "left": 330,
+      "actual_mask_cells": 9,
+      "actual_source_visual_parts": [
+        {
+          "part": "orchard-apple-main",
+          "source_aabb": [
+            [
+              8.282837347984314,
+              47.97668009137514
+            ],
+            [
+              9.717162652015686,
+              49.323321434503875
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "orchard-apple-young",
+          "source_aabb": [
+            [
+              7.381368341688292,
+              47.51564600944524
+            ],
+            [
+              8.478631658311707,
+              48.68435551643376
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "berry-understory-left",
+          "source_aabb": [
+            [
+              8.486997857553513,
+              47.20798188328748
+            ],
+            [
+              9.353002142446487,
+              48.332019642591526
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "berry-understory-right",
+          "source_aabb": [
+            [
+              7.419450893402101,
+              48.645835398910286
+            ],
+            [
+              8.5205491065979,
+              49.494166126968715
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        }
+      ],
+      "full_cluster_aabb": [
+        [
+          7.381368341688292,
+          47.20798188328748
+        ],
+        [
+          9.717162652015686,
+          49.494166126968715
+        ]
+      ],
+      "min_actual_mask_edge_m": 0.0329811203479764,
+      "prospective_render_triangles": 7900
+    },
+    {
+      "stock_id": 12,
+      "kind": 2,
+      "left": 120,
+      "actual_mask_cells": 9,
+      "actual_source_visual_parts": [
+        {
+          "part": "iron-main-outcrop",
+          "source_aabb": [
+            [
+              -8.572932297284167,
+              48.35330137942016
+            ],
+            [
+              -6.987067893450693,
+              50.16670472409544
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "iron-shoulder-vein",
+          "source_aabb": [
+            [
+              -7.23916624925408,
+              49.46841322186535
+            ],
+            [
+              -6.48083394148078,
+              50.13159288165025
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "iron-fragment-bed",
+          "source_aabb": [
+            [
+              -7.263922128756848,
+              48.28677883767752
+            ],
+            [
+              -6.716078061978012,
+              48.913227265838074
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        }
+      ],
+      "full_cluster_aabb": [
+        [
+          -8.572932297284167,
+          48.28677883767752
+        ],
+        [
+          -6.48083394148078,
+          50.16670472409544
+        ]
+      ],
+      "min_actual_mask_edge_m": 0.10583384611335056,
+      "prospective_render_triangles": 6120
+    },
+    {
+      "stock_id": 13,
+      "kind": 2,
+      "left": 120,
+      "actual_mask_cells": 9,
+      "actual_source_visual_parts": [
+        {
+          "part": "iron-main-outcrop",
+          "source_aabb": [
+            [
+              10.103298518397262,
+              77.53707237571996
+            ],
+            [
+              11.916701863072541,
+              79.12293677955344
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "iron-shoulder-vein",
+          "source_aabb": [
+            [
+              11.218410360842446,
+              77.03083842375005
+            ],
+            [
+              11.881590020627355,
+              77.78917073152334
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "iron-fragment-bed",
+          "source_aabb": [
+            [
+              10.036775976654626,
+              77.26608254424728
+            ],
+            [
+              10.663224404815177,
+              77.81392661102613
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        }
+      ],
+      "full_cluster_aabb": [
+        [
+          10.036775976654626,
+          77.03083842375005
+        ],
+        [
+          11.916701863072541,
+          79.12293677955344
+        ]
+      ],
+      "min_actual_mask_edge_m": 0.10583384611335589,
+      "prospective_render_triangles": 6120
+    },
+    {
+      "stock_id": 15,
+      "kind": 0,
+      "left": 330,
+      "actual_mask_cells": 9,
+      "actual_source_visual_parts": [
+        {
+          "part": "orchard-apple-main",
+          "source_aabb": [
+            [
+              -11.52332086229927,
+              71.03283734798431
+            ],
+            [
+              -10.176679519170532,
+              72.46716265201569
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "orchard-apple-young",
+          "source_aabb": [
+            [
+              -11.984354944229164,
+              72.27136834168829
+            ],
+            [
+              -10.815645437240637,
+              73.3686316583117
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "berry-understory-left",
+          "source_aabb": [
+            [
+              -12.292019070386923,
+              71.39699785755352
+            ],
+            [
+              -11.167981311082878,
+              72.26300214244648
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        },
+        {
+          "part": "berry-understory-right",
+          "source_aabb": [
+            [
+              -10.854165554764114,
+              72.2294508934021
+            ],
+            [
+              -10.005834826705689,
+              73.3305491065979
+            ]
+          ],
+          "conservative_actual_source_bounds": true
+        }
+      ],
+      "full_cluster_aabb": [
+        [
+          -12.292019070386923,
+          71.03283734798431
+        ],
+        [
+          -10.005834826705689,
+          73.3686316583117
+        ]
+      ],
+      "min_actual_mask_edge_m": 0.03298112034797818,
+      "prospective_render_triangles": 7900
+    }
+  ],
+  "actual_new_geometry_entities": 0,
+  "actual_quantities_unchanged": true,
+  "public": false
+}
