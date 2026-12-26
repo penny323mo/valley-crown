@@ -1,0 +1,24 @@
+{
+  "schema": "vc-actual-roof-color-source-audit/1",
+  "sourceSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+  "sourceShingleVertexColors": true,
+  "sourceShingleColors": 32,
+  "min": [
+    0.27058823529411763,
+    0.27058823529411763,
+    0.27058823529411763
+  ],
+  "max": [
+    0.8117647058823529,
+    0.8117647058823529,
+    0.8117647058823529
+  ],
+  "mean": [
+    0.6015931372549022,
+    0.6015931372549022,
+    0.6015931372549022
+  ],
+  "unique": 11,
+  "authoredRoofHasColors": false,
+  "priorActualRoofBlackHypothesis": "missing COLOR_0 for cloned actual source vertex-color-enabled material; measured source and authored attribute mismatch, visual causality needs real pair"
+}
