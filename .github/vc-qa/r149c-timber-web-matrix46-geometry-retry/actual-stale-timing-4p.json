@@ -1,0 +1,165 @@
+{
+  "artifact": 17881690954,
+  "artifact_sha256": "7992210442ce97c95578450656769e1bb3e60ab3411e93e8aef7e6de8bff6a03",
+  "capture_before_and_after_required_unchanged": true,
+  "count": 4,
+  "failure": "AssertionError [ERR_ASSERTION]: HOLD stale pre-click capture",
+  "job": 160364534979,
+  "last_actual_action": {
+    "captureId": 5,
+    "capturedAtMs": 1798244692456,
+    "currentActualScreenshot": "05-variantStandard4.png",
+    "currentActualSha256": "4f59a62db09f7e93c92fcea16894f6ff87ba8874f333803f36b585b51a1180c0",
+    "id": "variantStandard4",
+    "point": [
+      422,
+      111
+    ],
+    "rect": [
+      237,
+      82,
+      607,
+      140
+    ],
+    "reference": "R157 command table actual private run51866827567 artifact17878799968, 4P original 05-variantStandard; both actual arms matched identical original PNG; title source blob byte identical R149c; exact count heading + chosen label + description",
+    "referenceScreenshotSha256": "4f59a62db09f7e93c92fcea16894f6ff87ba8874f333803f36b585b51a1180c0",
+    "tappedAtMs": 1798244693523
+  },
+  "last_capture": {
+    "attempt": 1,
+    "backend": "Playwright.page.screenshot",
+    "beganMs": 1798244715703,
+    "captureId": 7,
+    "capturedAtMs": 1798244764186,
+    "conversion": "Playwright-actual-css-identity",
+    "endedMs": 1798244769418,
+    "generation": 1,
+    "geometryAfter": {
+      "canvas": [
+        2532,
+        1170
+      ],
+      "dpr": 3,
+      "rect": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "viewport": [
+        844,
+        390
+      ],
+      "visible": "visible"
+    },
+    "geometryBefore": {
+      "canvas": [
+        2532,
+        1170
+      ],
+      "dpr": 3,
+      "rect": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "viewport": [
+        844,
+        390
+      ],
+      "visible": "visible"
+    },
+    "id": "pause",
+    "outputDimensions": [
+      844,
+      390
+    ],
+    "parameters": {
+      "animations": "allow",
+      "scale": "css",
+      "timeout": 45000
+    },
+    "rawBytes": 410905,
+    "rawDimensions": [
+      844,
+      390
+    ],
+    "rawFile": null,
+    "rawSha256": "f0f1d6bac2f2d4e38042ec1a204421223d89815fb5ff32fba3a8ddc9b2d2b399",
+    "sha256": "f0f1d6bac2f2d4e38042ec1a204421223d89815fb5ff32fba3a8ddc9b2d2b399",
+    "status": "captured",
+    "timeoutMs": 45000
+  },
+  "max_fresh_reanchors": 2,
+  "no_geometry_only_taps": true,
+  "prior_exact_geometry_retry_source": "recovery-r141-crossroads-web-stage-a-r1-matrix46-6p-geometry-retry-source",
+  "receipt_sha256": "fdfa6fe11bffbd832513470baece0e4edb31d86b22b3203ef4ecb344c3108857",
+  "run": 51869960830,
+  "stale_never_tapped": true,
+  "stale_shot": {
+    "anchorId": "pause",
+    "backend": "Playwright.page.screenshot",
+    "captureId": 7,
+    "capturedAtMs": 1798244764186,
+    "conversion": "Playwright-actual-css-identity",
+    "file": "06-fresh-v2-opening-pause.png",
+    "generation": 1,
+    "geometry": {
+      "canvas": [
+        2532,
+        1170
+      ],
+      "dpr": 3,
+      "rect": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "viewport": [
+        844,
+        390
+      ],
+      "visible": "visible"
+    },
+    "measurements": [
+      {
+        "fractionOver22": 0,
+        "meanAbs": 0,
+        "pass": true,
+        "rect": [
+          730,
+          18,
+          772,
+          57
+        ]
+      }
+    ],
+    "rawDimensions": [
+      844,
+      390
+    ],
+    "rawFile": null,
+    "rawSha256": "f0f1d6bac2f2d4e38042ec1a204421223d89815fb5ff32fba3a8ddc9b2d2b399",
+    "sha256": "f0f1d6bac2f2d4e38042ec1a204421223d89815fb5ff32fba3a8ddc9b2d2b399"
+  },
+  "strict_freshness_limit_ms": 10000,
+  "verbatim_source_blocks": [
+    {
+      "copied_verbatim": true,
+      "function": "async function capture",
+      "sha256_prior_exact_block": "cf72466af3c056348074ea97765a8fee1c64d915aab44246899194e25d503b05"
+    },
+    {
+      "copied_verbatim": true,
+      "function": "async function shot",
+      "sha256_prior_exact_block": "8c5f34fead18419dd412f1bb7ae7681cd027a5b2878801cd19cc4ed53f2de8cb"
+    },
+    {
+      "copied_verbatim": true,
+      "function": "async function touch",
+      "sha256_prior_exact_block": "c80242cfcef2c812609822ed7f08db43d212fc38bd91de110a3c456389afa801"
+    }
+  ]
+}

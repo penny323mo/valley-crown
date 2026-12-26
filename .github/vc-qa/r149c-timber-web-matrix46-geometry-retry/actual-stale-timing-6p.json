@@ -1,0 +1,166 @@
+{
+  "artifact": 17882380055,
+  "artifact_sha256": "c929869fe82dea67016f82340f49dfe5fd05f56e78af76c5945dbbc2a0fde5cc",
+  "capture_before_and_after_required_unchanged": true,
+  "count": 6,
+  "failure": "AssertionError [ERR_ASSERTION]: HOLD stale pre-click capture",
+  "job": 160364534686,
+  "last_actual_action": {
+    "captureId": 8,
+    "capturedAtMs": 1798244899637,
+    "currentActualScreenshot": "07-saveFresh.png",
+    "currentActualSha256": "76dc7fa6da60a54afb981d551a1277c4f5af0cc5f94815742f6508bd21e67311",
+    "id": "saveFresh",
+    "point": [
+      329,
+      227
+    ],
+    "rect": [
+      240,
+      200,
+      417,
+      254
+    ],
+    "reference": "recovery-r116-civic-css-cancel-audit-source/official-artifact-actual/civic-6-844-opening/005-actual-paused.png",
+    "referenceScreenshotSha256": "c73d60c2de6220537bfa6efa037f88f7c2cd6c4fed28996d27130bad4ec86ab6",
+    "tappedAtMs": 1798244909579
+  },
+  "last_capture": {
+    "attempt": 2,
+    "backend": "CDP.Page.captureScreenshot-persistent-no-clip",
+    "beganMs": 1798244965580,
+    "captureId": 9,
+    "capturedAtMs": 1798245037175,
+    "conversion": "CDP-direct-css-identity",
+    "endedMs": 1798245042299,
+    "generation": 1,
+    "geometryAfter": {
+      "canvas": [
+        2532,
+        1170
+      ],
+      "dpr": 3,
+      "rect": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "viewport": [
+        844,
+        390
+      ],
+      "visible": "visible"
+    },
+    "geometryBefore": {
+      "canvas": [
+        2532,
+        1170
+      ],
+      "dpr": 3,
+      "rect": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "viewport": [
+        844,
+        390
+      ],
+      "visible": "visible"
+    },
+    "geometryExistingSession": {
+      "canvas": [
+        2532,
+        1170
+      ],
+      "dpr": 3,
+      "rect": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "viewport": [
+        844,
+        390
+      ],
+      "visible": "visible"
+    },
+    "id": "cancel",
+    "outputDimensions": [
+      844,
+      390
+    ],
+    "parameters": {
+      "captureBeyondViewport": false,
+      "format": "png",
+      "fromSurface": true,
+      "optimizeForSpeed": true
+    },
+    "rawBytes": 160531,
+    "rawDimensions": [
+      844,
+      390
+    ],
+    "rawFile": null,
+    "rawSha256": "56d24ca1a640b8ecc776f7842e96c4dc1aa13bee47471e44cdceac044da200b1",
+    "sha256": "56d24ca1a640b8ecc776f7842e96c4dc1aa13bee47471e44cdceac044da200b1",
+    "status": "captured",
+    "timeoutMs": 90000
+  },
+  "max_fresh_reanchors": 2,
+  "no_geometry_only_taps": true,
+  "receipt_sha256": "1ecae4b1f7e2eedbcf5e904f4a7d8d6f7f0d10cf76cd70f03d45f495bb3c14e0",
+  "run": 51869960830,
+  "stale_never_tapped": true,
+  "stale_shot": {
+    "anchorId": "cancel",
+    "backend": "CDP.Page.captureScreenshot-persistent-no-clip",
+    "captureId": 9,
+    "capturedAtMs": 1798245037175,
+    "conversion": "CDP-direct-css-identity",
+    "file": "08-cancel.png",
+    "generation": 1,
+    "geometry": {
+      "canvas": [
+        2532,
+        1170
+      ],
+      "dpr": 3,
+      "rect": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "viewport": [
+        844,
+        390
+      ],
+      "visible": "visible"
+    },
+    "measurements": [
+      {
+        "fractionOver22": 0,
+        "meanAbs": 0.00010429703796412182,
+        "pass": true,
+        "rect": [
+          281,
+          250,
+          375,
+          284
+        ]
+      }
+    ],
+    "rawDimensions": [
+      844,
+      390
+    ],
+    "rawFile": null,
+    "rawSha256": "56d24ca1a640b8ecc776f7842e96c4dc1aa13bee47471e44cdceac044da200b1",
+    "sha256": "56d24ca1a640b8ecc776f7842e96c4dc1aa13bee47471e44cdceac044da200b1"
+  },
+  "strict_freshness_limit_ms": 10000
+}
