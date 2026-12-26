@@ -1,14 +1,14 @@
-name: R727 exact frozen native 2 6 woodland five-canopy WebGPU private pair
+name: R727 exact frozen count woodland WebGPU pair step-limit retry private
 on:
   push:
     branches: [main]
     paths:
-      - .github/vc-artifact/civic-crossroads-r727-current-2-6-five-canopy-frozen-pair-private/approved.json
+      - .github/vc-artifact/civic-crossroads-r727-current-2-6-five-canopy-step-limit-retry-private/approved.json
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: valley-crown-civic-crossroads-r727-current-2-6-five-canopy-frozen-pair-private
+  group: valley-crown-civic-crossroads-r727-current-2-6-five-canopy-step-limit-retry-private
   cancel-in-progress: false
 jobs:
   actual-windows-live:
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify actual transfer archive and exact stock signed Chrome
+      - name: Verify sole retry marker and prior source closure
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -45,7 +45,19 @@ jobs:
           Z=.github/vc-artifact/civic-crossroads-r727-current-2-6-opening-private
           N=.github/vc-artifact/civic-crossroads-r727-current-2-6-opening-marker-retry-private
           P=.github/vc-artifact/civic-crossroads-r727-current-2-6-five-canopy-frozen-pair-private
-          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$P/approved.json" ]]
+          R=.github/vc-artifact/civic-crossroads-r727-current-2-6-five-canopy-step-limit-retry-private
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$R/approved.json" ]]
+          [[ "$(sha256sum "$P/approved.json" | cut -d' ' -f1)" == "d302da4a95c53ab0559bd6fc885835d12c71b5b67333b3fc2e02326a166f49dd" ]]
+          [[ "$(sha256sum ".github/vc-artifact/civic-crossroads-r727-current-2-6-five-canopy-step-limit-retry-private/original-invalid-workflow.yml" | cut -d' ' -f1)" == "c1be678673f7fb40f33b059d2d1f4455f4766a795c97b9ebd3b460e22f3b06b6" ]]
+          python - "$R" <<'PYRETRYMARK'
+          import json,sys
+          from pathlib import Path
+          a=json.loads((Path(sys.argv[1])/'approved.json').read_bytes())
+          assert a['schema']=='vc-r727-count-five-canopy-step-limit-retry/1' and a['private'] and not a['public'] and not a['publish'] and not a['live'] and not a['playable'] and a['actual_pair_pending']
+          assert a['actual_prior_activation']=='6e68a7943d7297dc9bac965e048344d8a7ad12c0' and a['actual_prior_run']==51990290698 and a['actual_prior_job_count']==0
+          assert a['prior_workflow_sha256']=='c1be678673f7fb40f33b059d2d1f4455f4766a795c97b9ebd3b460e22f3b06b6' and a['prior_marker_sha256']=='d302da4a95c53ab0559bd6fc885835d12c71b5b67333b3fc2e02326a166f49dd'
+          assert a['actual_previous_first_run_chars']==24869 and a['documented_max_run_chars']==21000 and a['candidate_sha256']=='0b9fa5a01d58dd22a1de9f6fcc97250a2634927eabfaa061ec4b9c200c21eb2e' and a['runner_sha256']=='f598020d0c71101fd2db0bd6d763c69c58fd4e870136194fb18719368a0af7d6'
+          PYRETRYMARK
           (cd "$P";sha256sum -c SHA256SUMS)
           python - "$P" <<'PYMATUREMARK'
           import json,sys,hashlib
@@ -136,6 +148,25 @@ jobs:
           G=.github/vc-artifact/civic-crossroads-r272-premium-current-iron-gather-private
           [[ "$(sha256sum "$G/SHA256SUMS" | cut -d' ' -f1)" == "fb97ec0ab797fd8c1c5ede3d20ed9241d48874f84aaab2ec8fa3bc077d60edff" ]]
           (cd "$G";sha256sum -c SHA256SUMS)
+      - name: Stream exact prior packets and materializer donor archives
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSFER_ID: "17908731345"
+          TRANSFER_SHA: "df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c"
+          MANIFEST_SHA: "18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb"
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-current-integrated-706-three-paid-cold-private
+          X=.github/vc-artifact/civic-crossroads-current-integrated-706-three-paid-cold-r2-private
+          Q=.github/vc-artifact/civic-crossroads-current-native-stage-actual-live-717-r4-utf8-private
+          F=.github/vc-artifact/civic-crossroads-current-six-flag-actual-live-724-private
+          M=.github/vc-artifact/civic-crossroads-current-native-five-stage-road-flag-727-single-paid-private
+          Z=.github/vc-artifact/civic-crossroads-r727-current-2-6-opening-private
+          N=.github/vc-artifact/civic-crossroads-r727-current-2-6-opening-marker-retry-private
+          P=.github/vc-artifact/civic-crossroads-r727-current-2-6-five-canopy-frozen-pair-private
+          B=.github/vc-artifact/civic-crossroads-safe-verified-art-selected-static-direct-endpoint-private
+          G=.github/vc-artifact/civic-crossroads-r272-premium-current-iron-gather-private
           O="$RUNNER_TEMP/integrated-727-source-art-single-windows";mkdir -p "$O"
           count=${{ matrix.count }}
           case "$count" in
@@ -320,7 +351,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: vc-r727-actual-count-${{ matrix.count }}p-five-canopy-frozen-webgpu-pair-private-not-public
+          name: vc-r727-actual-count-${{ matrix.count }}p-five-canopy-frozen-webgpu-pair-step-limit-retry-private-not-public
           path: |
             ${{ runner.temp }}/integrated-727-source-art-single-windows/transfer-meta.json
             ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stock-chrome.json
