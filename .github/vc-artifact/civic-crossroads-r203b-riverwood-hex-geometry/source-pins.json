@@ -1,0 +1,58 @@
+{
+  "actual_candidate_gameplay": false,
+  "actual_official_artifact_id": 17890829434,
+  "actual_official_pack_audit_sha256": "49024259aa791efd884557a4b9f3b2f050fd2c4cd4448938de26d584dacf77bb",
+  "actual_official_pck_sha256": "357fe13d04dcc01f3fec5bacffdacadb61b2cb4476686c298e0e988f939acc3e",
+  "actual_official_source_commit": "be8ec44b73ef6015795b833ac5c1f80fe25403ab",
+  "actual_packed_resources": {
+    "frontier_compact_satellite_match.gdc": {
+      "bytes": 6686,
+      "sha256": "74278e848f9103a0d4674f1d61d99b8337472f384ae9ed81fb6e561009aef890"
+    },
+    "frontier_map_layout.gdc": {
+      "bytes": 23168,
+      "sha256": "7e569b3f30a5cc1589b1ddc5a13c9891de689347bfec21e41b89f00c3b270046"
+    },
+    "frontier_resource_variant_plan.gdc": {
+      "bytes": 794,
+      "sha256": "2226e983651f5de4c9809f99e2921f22a2fbe44d0f076f47435ab6e408b8fdd9"
+    },
+    "frontier_team_match.gdc": {
+      "bytes": 56246,
+      "sha256": "b9a658af87ee207652b9b3e3d2c0aed06682117a500fb412a66563ef0ed2f4a5"
+    },
+    "frontier_team_role_occupancy.gdc": {
+      "bytes": 2717,
+      "sha256": "132f4fdc5295cb47b0987f8dc833e892d8b568c8510939244301705dd3930f50"
+    },
+    "frontier_v15_civic_crossroads_geometry.gdc": {
+      "bytes": 15589,
+      "sha256": "59872fe45db42ecb497e561ddafe3188ccbd2b339a32ee48936ed771a7b731c3"
+    },
+    "frontier_v15_civic_crossroads_pockets.gdc": {
+      "bytes": 1895,
+      "sha256": "26ea79e7f1d89c66b0186ab20e021692d7c70bc0d4133f7b49327ff9f3c58342"
+    },
+    "frontier_v15_civic_crossroads_roster.gdc": {
+      "bytes": 5632,
+      "sha256": "41e6d2639548886464b5880fbc4d25bee9f4415f49e8f326f813f69527f69bec"
+    },
+    "frontier_v17_civic_crossroads_timber_initial.gdc": {
+      "bytes": 595,
+      "sha256": "f66aa4cc66e0b5e47575b6c6ba4dc9cbcc90ff4178f4ec6b8b7dbda6dcae5574"
+    },
+    "frontier_v17_civic_crossroads_timber_match.gdc": {
+      "bytes": 10641,
+      "sha256": "43533b3e120b41665af61ea8176679de5fea9cc0ca6c1c36554c7a521df059f3"
+    }
+  },
+  "prior_2_4_passed_actual_artifact": 17893654753,
+  "prior_6_hold_receipt_sha256": "d26b2c4a828aacf0cb3df594044d6b4ec1332feab778c38780f34915587ab8f8",
+  "public": false,
+  "research_sources": {
+    "frontier_riverwood_plan.gd": "8d69a9bf8f0b4ffd04da572c4209fff75c21999b69145230311ad783e8916be8",
+    "qa_riverwood_geometry_actual.gd": "b6e6197f88c04089de9242d8fde655496eb3ecb351df627084c5797392e24e79"
+  },
+  "schema": "vc-r203-readonly-riverwood-geometry-exact-base/1",
+  "scope": "6P retry only; original 2/4 actual results remain immutable"
+}

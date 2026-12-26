@@ -1,0 +1,57 @@
+name: R203b actual immutable 6P Riverwood hex-only meander geometry retry (private read-only)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r203b-riverwood-hex-geometry/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r203b-riverwood-hex-geometry
+  cancel-in-progress: false
+jobs:
+  actual-riverwood-geometric-probe:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole approval marker, private research source pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r203b-riverwood-hex-geometry/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r203b-riverwood-hex-geometry
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r203b-private-readonly-hex-map-geometry-activation/1' and p['private'] and not p['public'] and not p['actual_candidate_gameplay']
+          assert p['sha256_manifest']==h('SHA256SUMS') and p['exact_native_source_manifest']==h('native-SHA256SUMS')
+          PY
+      - name: Actual immutable ordinary Timber geometry, candidate-only physical topology metrics for 6 only, no simulation writes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r203b-riverwood-hex-geometry/run-hosted.sh "$RUNNER_TEMP/r203b-riverwood-hex-geometry"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r203b-actual-6-readonly-riverwood-hex-geometry-private-not-public
+          path: |
+            ${{ runner.temp }}/r203b-riverwood-hex-geometry/artifact-meta.json
+            ${{ runner.temp }}/r203b-riverwood-hex-geometry/run-meta.json
+            ${{ runner.temp }}/r203b-riverwood-hex-geometry/job-meta.json
+            ${{ runner.temp }}/r203b-riverwood-hex-geometry/results/packer.log
+            ${{ runner.temp }}/r203b-riverwood-hex-geometry/results/overlay.sha256
+            ${{ runner.temp }}/r203b-riverwood-hex-geometry/results/actual-*/receipt.json
+            ${{ runner.temp }}/r203b-riverwood-hex-geometry/results/actual-*/actual.log
+            ${{ runner.temp }}/r203b-riverwood-hex-geometry/results/actual-*/actual.exit
+          if-no-files-found: warn
+          retention-days: 14
