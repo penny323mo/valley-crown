@@ -1,0 +1,68 @@
+{
+  "actual_backend": "webgpu",
+  "actual_live_browser": true,
+  "actual_no_fallback": true,
+  "actual_no_paid_or_save": true,
+  "actual_original_browser_receipt_sha256": "c49f738a272e72d09120ff6bc7c5834e53acc6191074ccafba627cdb1961ba5b",
+  "actual_paid_rows": [],
+  "actual_raw_deck_open": true,
+  "actual_raw_paid_deck_open": false,
+  "actual_raw_worker_selected": true,
+  "actual_safe_viewport": true,
+  "actual_same_displayed_packet": true,
+  "actual_source_artifact_id": 17910951639,
+  "actual_source_artifact_sha256": "743357c0ab8d9ae3c39340db5b17dcd5c2c888037cc75a9d6a9755a320c0f9bb",
+  "commands": [
+    [
+      "button:290094844395",
+      "set_deck_category",
+      "build",
+      "\u5efa\u9020"
+    ],
+    [
+      "button:290212284914",
+      "set_deck_category",
+      "train",
+      "\u8a13\u7df4"
+    ],
+    [
+      "button:290329725433",
+      "set_deck_category",
+      "economy",
+      "\u8cc7\u6e90"
+    ],
+    [
+      "button:290463943169:presentation:a960e18892d172cdea9a0d0454c2eb510e749991b3ccdd9edbad256e97dc34f0",
+      "presentation_control",
+      "deck_close",
+      "\u6307\u4ee4 -"
+    ],
+    [
+      "button:290581383688",
+      "command",
+      "barracks",
+      "\u5175\u71df"
+    ],
+    [
+      "button:291437021710",
+      "command",
+      "stable",
+      "\u99ac\u5ec4"
+    ],
+    [
+      "button:303248182145:presentation:3a159ac91db307ddd9d4414f43431da34acd8354b49b79ef96674f0140bffc51",
+      "presentation_control",
+      "deck_next",
+      "\u4e0b\u9801"
+    ]
+  ],
+  "packet_bytes": 1246481,
+  "packet_sha256": "8f1751a69c38ba62ead4f41568df7332362e5eff02a75b9505d43488cb7d52dc",
+  "public": false,
+  "schema": "vc-r271d-actual-opened-worker-deck-source/1",
+  "scope": "actual-opened-worker-deck",
+  "sequence": 523,
+  "session": 1,
+  "tick": 107,
+  "worker_id": 5
+}
