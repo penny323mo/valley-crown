@@ -1,0 +1,323 @@
+{
+  "schema": "vc-independent-actual-market-gpu-visual-audit/1",
+  "artifact": 17899207540,
+  "outer_sha256": "32683459265c979dd6726f33c7f345a88b5681b35c1072053b4516faf1cad862",
+  "run": 51914951819,
+  "job": 160508559307,
+  "archive_crc_verified": true,
+  "actual_terminal_success": true,
+  "native_packet_sha256": "c902798f33aca747a56389fbd5a3d0bc1f91367b05a206030713c5eb17c12c99",
+  "native_tick": 751,
+  "actual_pair_proof_sha256": "e4f642fc809cd0dcda51409ad2069e77ac740b6583f6d7c9352fd86b355275e4",
+  "actual_gpu_originals": {
+    "old": "b3c2ca65584ae27f51f77e6fb19f7004f8f92f027944f1eca825966ff69c6d1a",
+    "new": "bc9f756cb2cb85e5888ec13265b13d75abf657f64c7d8eeba10447de7fcea4be"
+  },
+  "receipt_sha256": {
+    "old": "c77eca59e554a95e04b6274d18a12559acd6eccc6261336bf6de4f9347b89f24",
+    "new": "a9bb509efca2316b36b1d133d0244b1c1487e738ace3a53a34ab1713e19d7911"
+  },
+  "actual_same_unrelated_model_fog_camera_terrain": true,
+  "actual_geometry_sat": [
+    {
+      "id": "site:8",
+      "kind": "market",
+      "triangles": 4368,
+      "actual_asset_sha": "3356ec1b33c2b2dc45aef050040de2610f4db5628009b7d46175a7ff324eeb82",
+      "actual_source_degenerate_cpu": 268,
+      "actual_loader_degenerate": 268,
+      "actual_current_occupied_cells": 21,
+      "world": [
+        67.1500015258789,
+        0,
+        5.10000038146973
+      ],
+      "yaw": 0,
+      "lod": 1,
+      "actual_paid_market_hall": {
+        "profile": "single actual paid market hall with connected raised trade platform and supported covered front stall",
+        "source_sha256": {
+          "hall": {
+            "sha": "be0ed9e3f126adf698ac0a1eeecc067e55adc6bba2e4dedbd607c0bdd69c328f",
+            "tris": 2054
+          },
+          "stall": {
+            "sha": "3356ec1b33c2b2dc45aef050040de2610f4db5628009b7d46175a7ff324eeb82",
+            "tris": 2182
+          },
+          "stone": {
+            "manifest": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+            "diff": [
+              "texture-512x512-d76b47bdbc1cebdab9f3d4e0a2702e605aca74cb95fe6d3dad813354b76c0604.png",
+              618075,
+              "0703c22d1e912c7bb7a53b055fffd40c8873421a88e35b934ca9a5fcf887b19d",
+              true
+            ],
+            "normal": [
+              "texture-512x512-c9b06df201760153718e835cc8dae7bbd66089b81cd752309b386cbcd70756b9.png",
+              639457,
+              "eee3a3da616b0e712e02466ce07e016fc7b0057d13ee7465988a03a37fbeceb5",
+              false
+            ],
+            "arm": [
+              "texture-512x512-eb2cd73e6842f6fb832abb31c9e1c50c8a3498824d026e07ffab791eb8f65749.png",
+              534288,
+              "3fd9b799b7ed6e719924b75d301a277541280a121064b521f67015e4c90d20d3",
+              false
+            ]
+          }
+        },
+        "original_source_triangles": 4236,
+        "authored_structure_triangles": 132,
+        "layout": {
+          "hall": {
+            "scale": [
+              1.13,
+              1.56,
+              1.18
+            ],
+            "x": 0.06,
+            "y": 0.2,
+            "z": -1
+          },
+          "stall": {
+            "scale": [
+              0.91,
+              1.04,
+              1.12
+            ],
+            "x": 0,
+            "y": 0.2,
+            "z": 0.85
+          },
+          "platform": {
+            "width": 2.46,
+            "depth": 3.57,
+            "y": 0.2,
+            "z": -0.025
+          },
+          "steps": [
+            [
+              1.48,
+              0.105,
+              0.2,
+              1.935
+            ],
+            [
+              1.48,
+              0.16,
+              0.18,
+              1.8
+            ]
+          ],
+          "connector": {
+            "eave": 1.86,
+            "ridge": 2.12,
+            "halfWidth": 1.08,
+            "z0": -0.305,
+            "z1": 0.045,
+            "roofDepth": 0.06
+          },
+          "actualTriangles": {
+            "stone": 36,
+            "timber": 72,
+            "roof": 24
+          }
+        },
+        "actual_source_donor_bounds": {
+          "hall": [
+            [
+              -1.1829999999999998,
+              0.20000000000000018,
+              -1.74900330079755
+            ],
+            [
+              1.1707524293838714,
+              2.935829114062197,
+              -0.29552079009282917
+            ]
+          ],
+          "stall": [
+            [
+              -1.2285000000000004,
+              0.19999999999999996,
+              0.03548664116296818
+            ],
+            [
+              1.2285000000000004,
+              3.015906228003061,
+              1.6645133588370318
+            ]
+          ]
+        },
+        "actual_original_source_materials_preserved": true,
+        "actual_original_wood_roof_materials": [
+          "oak_l2",
+          "shingle_l2"
+        ],
+        "selectable_entities_added": 0,
+        "additional_gameplay_capacity": 0,
+        "footprint_authority_unchanged": true,
+        "requires_full_triangle_sat": true,
+        "public": false
+      },
+      "actual_full_triangle_sat": true
+    },
+    {
+      "id": "site:9",
+      "kind": "market",
+      "triangles": 4368,
+      "actual_asset_sha": "3356ec1b33c2b2dc45aef050040de2610f4db5628009b7d46175a7ff324eeb82",
+      "actual_source_degenerate_cpu": 268,
+      "actual_loader_degenerate": 268,
+      "actual_current_occupied_cells": 21,
+      "world": [
+        5.10000038146973,
+        0,
+        67.1500015258789
+      ],
+      "yaw": 0,
+      "lod": 1,
+      "actual_paid_market_hall": {
+        "profile": "single actual paid market hall with connected raised trade platform and supported covered front stall",
+        "source_sha256": {
+          "hall": {
+            "sha": "be0ed9e3f126adf698ac0a1eeecc067e55adc6bba2e4dedbd607c0bdd69c328f",
+            "tris": 2054
+          },
+          "stall": {
+            "sha": "3356ec1b33c2b2dc45aef050040de2610f4db5628009b7d46175a7ff324eeb82",
+            "tris": 2182
+          },
+          "stone": {
+            "manifest": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+            "diff": [
+              "texture-512x512-d76b47bdbc1cebdab9f3d4e0a2702e605aca74cb95fe6d3dad813354b76c0604.png",
+              618075,
+              "0703c22d1e912c7bb7a53b055fffd40c8873421a88e35b934ca9a5fcf887b19d",
+              true
+            ],
+            "normal": [
+              "texture-512x512-c9b06df201760153718e835cc8dae7bbd66089b81cd752309b386cbcd70756b9.png",
+              639457,
+              "eee3a3da616b0e712e02466ce07e016fc7b0057d13ee7465988a03a37fbeceb5",
+              false
+            ],
+            "arm": [
+              "texture-512x512-eb2cd73e6842f6fb832abb31c9e1c50c8a3498824d026e07ffab791eb8f65749.png",
+              534288,
+              "3fd9b799b7ed6e719924b75d301a277541280a121064b521f67015e4c90d20d3",
+              false
+            ]
+          }
+        },
+        "original_source_triangles": 4236,
+        "authored_structure_triangles": 132,
+        "layout": {
+          "hall": {
+            "scale": [
+              1.13,
+              1.56,
+              1.18
+            ],
+            "x": 0.06,
+            "y": 0.2,
+            "z": -1
+          },
+          "stall": {
+            "scale": [
+              0.91,
+              1.04,
+              1.12
+            ],
+            "x": 0,
+            "y": 0.2,
+            "z": 0.85
+          },
+          "platform": {
+            "width": 2.46,
+            "depth": 3.57,
+            "y": 0.2,
+            "z": -0.025
+          },
+          "steps": [
+            [
+              1.48,
+              0.105,
+              0.2,
+              1.935
+            ],
+            [
+              1.48,
+              0.16,
+              0.18,
+              1.8
+            ]
+          ],
+          "connector": {
+            "eave": 1.86,
+            "ridge": 2.12,
+            "halfWidth": 1.08,
+            "z0": -0.305,
+            "z1": 0.045,
+            "roofDepth": 0.06
+          },
+          "actualTriangles": {
+            "stone": 36,
+            "timber": 72,
+            "roof": 24
+          }
+        },
+        "actual_source_donor_bounds": {
+          "hall": [
+            [
+              -1.1829999999999998,
+              0.20000000000000018,
+              -1.74900330079755
+            ],
+            [
+              1.1707524293838714,
+              2.935829114062197,
+              -0.29552079009282917
+            ]
+          ],
+          "stall": [
+            [
+              -1.2285000000000004,
+              0.19999999999999996,
+              0.03548664116296818
+            ],
+            [
+              1.2285000000000004,
+              3.015906228003061,
+              1.6645133588370318
+            ]
+          ]
+        },
+        "actual_original_source_materials_preserved": true,
+        "actual_original_wood_roof_materials": [
+          "oak_l2",
+          "shingle_l2"
+        ],
+        "selectable_entities_added": 0,
+        "additional_gameplay_capacity": 0,
+        "footprint_authority_unchanged": true,
+        "requires_full_triangle_sat": true,
+        "public": false
+      },
+      "actual_full_triangle_sat": true
+    }
+  ],
+  "actual_independent_meaningful_pixels": {
+    "market_roi": 2651,
+    "outside": 0
+  },
+  "draws": [
+    272,
+    306
+  ],
+  "visual_review": "actual old stall replaced by connected roofed timber hall with stone platform visibly larger and coherent; still modest at default camera, no claim AoE IV quality or live gameplay",
+  "private": true,
+  "public": false,
+  "playable": false
+}
