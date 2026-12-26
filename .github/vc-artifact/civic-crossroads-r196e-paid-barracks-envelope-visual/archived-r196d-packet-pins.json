@@ -1,0 +1,41 @@
+{
+  "schema": "vc-r196e-exact-archived-paid-current-packet/1",
+  "artifact_id": 17893474488,
+  "run": 51901236811,
+  "job": 160464954781,
+  "head": "48b6284cc0c309675cfc1ef9facdc4e586264107",
+  "outer_bytes": 756089,
+  "outer_sha256": "6767135e22fb3738af79ccb7728be67d5a5acf6070bbea5e15047961e34a4f96",
+  "actual_member_pins": {
+    "native/actual-native-packet.json": {
+      "bytes": 1239815,
+      "sha256": "aecda9b6e0888d18508a549e569400aee3f3b647a1b1cca38e8a53b2b2bc9c31"
+    },
+    "native/actual-native-same-state.png": {
+      "bytes": 383614,
+      "sha256": "a5909728e7724fd56cb6fae332be23434e6b068063b802a7a10e036849476866"
+    },
+    "native/receipt.json": {
+      "bytes": 1520180,
+      "sha256": "d72c464b76cbb7da2d6fd3aa0c5878975ddbf326f6c4714a1d51ee02a52627cb"
+    },
+    "native/actual-native-proof.json": {
+      "bytes": 464,
+      "sha256": "baa1a7bb1c401527cc5173ae7757ec443c821457551bea6f3eecbf7fd4911fd2"
+    },
+    "actual/receipt.json": {
+      "bytes": 27955,
+      "sha256": "bda262ba4cf6dfd0dd9ee34eaa76dbf386bf22aa48c8959a5b30b7e306324ff7"
+    },
+    "actual/actual-three-new-same-native-state.png": {
+      "bytes": 305031,
+      "sha256": "5cd3721b0f6bc8b77da2f21a0ef42c37bba14e79065930eaa8c4ea7c74dd6cc8"
+    }
+  },
+  "independent_prior_audit_sha256": "8f12c0b46094bafa599e5cec2723b560b016fa21f6c8ef91d76eaa2e4e7668ad",
+  "actual_native_tick": 601,
+  "actual_native_session": 1,
+  "actual_native_sequence": 7,
+  "actual_paid_id": 3,
+  "public": false
+}
