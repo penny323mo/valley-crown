@@ -1,0 +1,367 @@
+{
+  "actual_727_manifest_sha256": "aaec578a6686e8f315be0d592ec5f08e241364216651fe92e817ca31f1ab9796",
+  "actual_727_native_pck": {
+    "bytes": 57950076,
+    "sha256": "0c770e83a76771b2a86d6c932cc982b9468904ccf11fc5eb14a6bad5f056b910"
+  },
+  "actual_assets_verified": {
+    "assets/barracks/barracks-source.json": {
+      "bytes": 46898,
+      "sha256": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9"
+    },
+    "assets/barracks/credit-pins.json": {
+      "bytes": 1587,
+      "sha256": "d205594ae00c8246641e9d9965eb75a4bce7198f88b84a6622949663fe528031"
+    },
+    "assets/barracks/geometry.bin": {
+      "bytes": 364928,
+      "sha256": "3f56d3aa5e81fdde86adeafff91af036bcefecd9c4f4d61db175970000a1f424"
+    },
+    "assets/barracks/independent-barracks-source-audit.json": {
+      "bytes": 6747,
+      "sha256": "12444aa29a709307e187590bebd3534296f8dd86154ff99740f35235fb510ab6"
+    },
+    "assets/barracks/paid-proof.json": {
+      "bytes": 311,
+      "sha256": "831c4c47a880db5ee6a71d4d09b83ee920c263bd2968a9c1cbab44cd20504a6e"
+    },
+    "assets/barracks/texture-512x512-1c12e61476f57a4014b5270ab586860bbade62c577479090e24b29e2127e3685.png": {
+      "bytes": 507245,
+      "sha256": "e322ddc4153df23a0a4dae82463c915969a65923440b0fb9b43389afc9d877d2"
+    },
+    "assets/barracks/texture-512x512-465d21c511da7281dcdd4ed8c9565874639079e98d0726fc90595d4047c02a48.png": {
+      "bytes": 406527,
+      "sha256": "54d5be355b7dfb66e8a8ebff78a20a6159c49eece566eeefcf8316ad9de0ff20"
+    },
+    "assets/barracks/texture-512x512-7fc887ce31127f1cc4daf6bd62c9afc4478b8ddc6e6ba7e9304a05058170bf4d.png": {
+      "bytes": 209720,
+      "sha256": "abd377dd674d1ceeb6e761c09b7bbcb817ad208ec1883fa0eb056ddd8f90c4d1"
+    },
+    "assets/barracks/texture-512x512-9fc1ac5e60cc988fbaf17c0ffdb108e9559fb1b135309f97638696dbb358783c.png": {
+      "bytes": 289656,
+      "sha256": "cd1fd31e4e15b50fa27b1362d58d5dc7df0200691ea15716fdcf0ec5a08de09b"
+    },
+    "assets/barracks/texture-512x512-bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f.png": {
+      "bytes": 80541,
+      "sha256": "fc893af90ef9e5c09475c43a280307a74492d58490db1a1982014a05f5d80091"
+    },
+    "assets/barracks/texture-512x512-c9b06df201760153718e835cc8dae7bbd66089b81cd752309b386cbcd70756b9.png": {
+      "bytes": 639457,
+      "sha256": "eee3a3da616b0e712e02466ce07e016fc7b0057d13ee7465988a03a37fbeceb5"
+    },
+    "assets/barracks/texture-512x512-d76b47bdbc1cebdab9f3d4e0a2702e605aca74cb95fe6d3dad813354b76c0604.png": {
+      "bytes": 618075,
+      "sha256": "0703c22d1e912c7bb7a53b055fffd40c8873421a88e35b934ca9a5fcf887b19d"
+    },
+    "assets/barracks/texture-512x512-e3b7b49202582cdd8befc48352b5ca247ef903eda80b897864fcf15b73e79c8e.png": {
+      "bytes": 542979,
+      "sha256": "a1d76a3730ebe909a2091fb0953bba782e320ad958542929f10295b2edb73d8c"
+    },
+    "assets/barracks/texture-512x512-eb2cd73e6842f6fb832abb31c9e1c50c8a3498824d026e07ffab791eb8f65749.png": {
+      "bytes": 534288,
+      "sha256": "3fd9b799b7ed6e719924b75d301a277541280a121064b521f67015e4c90d20d3"
+    },
+    "assets/flags/flag-central-team-0.glb": {
+      "bytes": 82996,
+      "sha256": "0768e03a5669646d23d46c854c6273ad7ad72b1c6f00c5b7d5e19acc4ec65bc2"
+    },
+    "assets/flags/flag-central-team-neutral.glb": {
+      "bytes": 82996,
+      "sha256": "b356665dbe47d2d39f91f23fe57e715578bf3c129c875527cdca97adfe37bcc6"
+    },
+    "assets/flags/flag-outer-team-1.glb": {
+      "bytes": 21230,
+      "sha256": "24a9ab7214c6f80dd66e1a442e386b839a4c91a56dc4fd4a92fa219a1a597f39"
+    },
+    "assets/flags/flag-outer-team-neutral.glb": {
+      "bytes": 21230,
+      "sha256": "e278937cc5f5cafece8f54e7ae8c9736c27e9002448a87daa5a66e0a3d9f00a9"
+    },
+    "assets/nonwood/apple-tree-lod2.glb": {
+      "bytes": 482968,
+      "sha256": "d842a75ff1923e8558f028f36ff1bd48fe9209df06e5932aa30ec946e61ae100"
+    },
+    "assets/nonwood/apple-tree.metadata.json": {
+      "bytes": 2413,
+      "sha256": "c2258cfef6db961f1cc80b11a5a2fdd31684538d42dfdb2759adfdac4a4bacd0"
+    },
+    "assets/roles/bow-team0.glb": {
+      "bytes": 1202692,
+      "sha256": "4d73e8ddb4518c1b74ee39f389bd2481ddc43eb5bbe4c907a6bfa88998353075"
+    },
+    "assets/roles/bow-team1.glb": {
+      "bytes": 1202692,
+      "sha256": "886e9369c5a5adc71f3098fad2f17ad78218d3469c3707e4e7177b10f41c941f"
+    },
+    "assets/roles/spear-team0.glb": {
+      "bytes": 1433152,
+      "sha256": "10dcae42c6db954836e04a70c06eaee579ff099d918fb42ed0cfa629f2eeb293"
+    },
+    "assets/roles/spear-team1.glb": {
+      "bytes": 1395932,
+      "sha256": "738b6ca113d568d7e7212f382b0fc00dbc575e3ec280445aaaa2de65c91954b1"
+    },
+    "assets/roles/worker-team0.glb": {
+      "bytes": 2170412,
+      "sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7"
+    },
+    "assets/roles/worker-team1.glb": {
+      "bytes": 2167464,
+      "sha256": "bf2948299c0248160a45cddf0e5e4ef70170e5b8cceda262a321cd9cc6c91f66"
+    },
+    "assets/statics/flag-central-owner-2.glb": {
+      "bytes": 83000,
+      "sha256": "72fdb421d9569a0d99bc8b608c8c6ede3997016c40d84a1be71bf14056b85b78"
+    },
+    "assets/statics/flag-outer-owner-1.glb": {
+      "bytes": 21230,
+      "sha256": "81b1c35edcbd4fafc8268d3758f6fe76abb490e8ebdc0ec93299db7c487e0ebf"
+    },
+    "assets/statics/site-barracks-0-construction.glb": {
+      "bytes": 2968,
+      "sha256": "602fbbb35256b7fc68957631dbfea0ce2b02822b1e493257677ddf144834525a"
+    },
+    "assets/statics/stock-0.glb": {
+      "bytes": 471224,
+      "sha256": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767"
+    },
+    "assets/statics/stock-1.glb": {
+      "bytes": 908361,
+      "sha256": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0"
+    },
+    "assets/statics/stock-2.glb": {
+      "bytes": 1477493,
+      "sha256": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db"
+    },
+    "assets/terrain-pbr/MEADOW-PHOTO-PROVENANCE.json": {
+      "bytes": 1382,
+      "sha256": "9f5150840a7ef544c197f0125aa890f68169461eecac4981e3382472fd0dfde3"
+    },
+    "assets/terrain-pbr/court_arm.png": {
+      "bytes": 373002,
+      "sha256": "775e83ff4dd188fa5ef6cbeeb3718ef09c954e9b9d6a4b18b55bb16b9f822e7b"
+    },
+    "assets/terrain-pbr/court_diff.png": {
+      "bytes": 516456,
+      "sha256": "37f59cb579c4f9bc991a4be85c607cc261c8a541523ad073926fdd91edbfcede"
+    },
+    "assets/terrain-pbr/court_normal.png": {
+      "bytes": 534293,
+      "sha256": "4fb4c8b4df1e34fefe35865e12ffa4c8173238d5ce2196077466cddc56d833ae"
+    },
+    "assets/terrain-pbr/meadow_photo.jpg": {
+      "bytes": 176486,
+      "sha256": "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2"
+    },
+    "assets/terrain-pbr/stone-keep-compound_earth_normal.jpg": {
+      "bytes": 23534,
+      "sha256": "4542ecbb84e6d74836fe3707946c72054df2866b4b253ecf805cf4cfca2dc4d8"
+    },
+    "assets/terrain-pbr/stone-keep-compound_grass_normal.jpg": {
+      "bytes": 24983,
+      "sha256": "354e16625e64b81835504de46e2a4d26f51b71b6b00a8b449a907334808693c3"
+    },
+    "assets/terrain-pbr/track_photo.jpg": {
+      "bytes": 157672,
+      "sha256": "cecd4c0003aecf8d44fd3b837890dc7c205c0b1978261107ad35098dbef5ea08"
+    },
+    "assets/tevy-decoders/basis_transcoder.js": {
+      "bytes": 57529,
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+    },
+    "assets/tevy-decoders/basis_transcoder.wasm": {
+      "bytes": 527333,
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+    },
+    "assets/tevy-decoders/meshopt_decoder.module.js": {
+      "bytes": 28989,
+      "sha256": "09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47"
+    },
+    "assets/tevy/bakers-awning-stall-lod1.glb": {
+      "bytes": 92032,
+      "sha256": "3356ec1b33c2b2dc45aef050040de2610f4db5628009b7d46175a7ff324eeb82"
+    },
+    "assets/tevy/bakers-awning-stall-lod2.glb": {
+      "bytes": 38640,
+      "sha256": "dce7eeee518c16ecbe70eef40a49346df152d4c2a44f0653f1cbe234e61d303f"
+    },
+    "assets/tevy/castle-keep-lod1.glb": {
+      "bytes": 1209296,
+      "sha256": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f"
+    },
+    "assets/tevy/castle-keep-lod2.glb": {
+      "bytes": 255268,
+      "sha256": "21db454fa55190e229c1997e2bdb34815f1b787b7d0bab9cb64858be9ee225a7"
+    },
+    "assets/tevy/timber-frame-house-lod1.glb": {
+      "bytes": 751972,
+      "sha256": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d"
+    },
+    "assets/tevy/timber-frame-house-lod2.glb": {
+      "bytes": 135500,
+      "sha256": "be0ed9e3f126adf698ac0a1eeecc067e55adc6bba2e4dedbd607c0bdd69c328f"
+    },
+    "assets/textures/civic_earth.png": {
+      "bytes": 414537,
+      "sha256": "25900218d94eaba1d7ab76b33ea9e342cebccf3c8a7d5f19c4737f7d2dc2eece"
+    },
+    "assets/textures/meadow_photo.jpg": {
+      "bytes": 176486,
+      "sha256": "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2"
+    },
+    "assets/woodland/european-beech-lod2.glb": {
+      "bytes": 450368,
+      "sha256": "f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00"
+    },
+    "assets/woodland/european-beech.metadata.json": {
+      "bytes": 2355,
+      "sha256": "169703434cb2784e44de5a85b1476db350e038ba29cb8346a97fb33d905a9227"
+    },
+    "assets/woodland/norway-spruce-lod2.glb": {
+      "bytes": 507592,
+      "sha256": "2dbb026f880470e94924e9eb99acba144a7486ecc27908487235a1558b91285f"
+    },
+    "assets/woodland/norway-spruce.metadata.json": {
+      "bytes": 2240,
+      "sha256": "e1b34c502cc0f25d5ed60839cefb2388c840354966427b6ed797eeba1c532f71"
+    },
+    "assets/woodland/scots-pine-lod2.glb": {
+      "bytes": 317720,
+      "sha256": "56a64a57948d13d22ed859bcee0ce5e284159a069942d2ea0e3f0d2169a41a8b"
+    },
+    "assets/woodland/scots-pine.metadata.json": {
+      "bytes": 2236,
+      "sha256": "f76e674aacc590ad80c7cb8d48ffedd5ab209b041cb6cae4d6d4749470483bee"
+    }
+  },
+  "actual_assets_verified_count": 57,
+  "actual_both_counts_browser_pending": true,
+  "actual_count_woodland_uses_prior_three_tree_geometry_with_current_source_asset_pins": true,
+  "actual_current_catalog_actor_keys": {
+    "actor:bow:0": "roles/bow-team0.glb",
+    "actor:bow:1": "roles/bow-team1.glb",
+    "actor:spear:0": "roles/spear-team0.glb",
+    "actor:spear:1": "roles/spear-team1.glb",
+    "actor:worker:0": "roles/worker-team0.glb",
+    "actor:worker:1": "roles/worker-team1.glb"
+  },
+  "actual_current_catalog_sha256": "766c125e6e9556399f575bb2c96a98ae4920805e838bbc37acba3875df8ac381",
+  "actual_new_727_five_construction_source_art_count_mount_pending": true,
+  "actual_new_727_road_count_material_pending": true,
+  "added": {
+    "runtime/battle-console-count.mjs": {
+      "bytes": 22524,
+      "sha256": "1df80f1935b4099d995ddba286258b5a7791b7493098d6b67623a0322b8b0f2c"
+    },
+    "runtime/complete-barracks-loader-count.mjs": {
+      "bytes": 13320,
+      "sha256": "f0ab954d24cfc0fadf63e48113ba69cf5f52b9869bafd033b43bac3cf83f8e7c"
+    },
+    "runtime/console-contract-count.mjs": {
+      "bytes": 3277,
+      "sha256": "1bfdffe5c0bed05c171363872d487a58a33d672db88de434a4a442b2937321f5"
+    },
+    "runtime/count-aware-scene-authority.mjs": {
+      "bytes": 4199,
+      "sha256": "5d33cbfd184af80452258e684c229b48576d902ab1fbbfd0fa5b5a80d7fc28ba"
+    },
+    "runtime/current-barracks-pilot-count.mjs": {
+      "bytes": 3760,
+      "sha256": "412d178ae9edd45c5c039ae98cd39afc1b10c521a531550e9d408973ca5c97d4"
+    },
+    "runtime/current-fog-physical.mjs": {
+      "bytes": 3600,
+      "sha256": "7778f06123e88aa426f4cdfdb200efc4567986954dd72149a2edeeb0581c0c79"
+    },
+    "runtime/current-terrain-authority.mjs": {
+      "bytes": 3405,
+      "sha256": "6059fdccd1a9dd781c71f3556a694a827efc2603c6157a5e63ceb92880eb5111"
+    },
+    "runtime/current-terrain-pbr-r199.mjs": {
+      "bytes": 11213,
+      "sha256": "c134e48ea22ea5520aacfca5f06bb0ef240aad17344c25a30c6f7e0c0370d9df"
+    },
+    "runtime/current-woods-pilot-count.mjs": {
+      "bytes": 9802,
+      "sha256": "7d7f07d264eb7405dc07bb80d26cb15337561c3b5e0e2a8940674407eb7d5b6e"
+    },
+    "runtime/dynamic-battle-scene-count-safe.mjs": {
+      "bytes": 27802,
+      "sha256": "ab6be3d0ae65ac3d9063a501104de98bc9be0d9d82620a2dedfa51e202b26d29"
+    },
+    "runtime/hosted-integrate-count-safe.mjs": {
+      "bytes": 10156,
+      "sha256": "ba02a712ff727591937a6720c306a27d0bbccc17e06ab4a99a44c11d49af7500"
+    },
+    "runtime/map-large.css": {
+      "bytes": 1185,
+      "sha256": "8b8909a5b878ef8aa99854d7c593d9b3bc4ad2511e089e8aa21dc4f883cae7aa"
+    },
+    "runtime/physical-fog-distance.mjs": {
+      "bytes": 2943,
+      "sha256": "1156593e6fb29274e15d193d9ad175a100c5e2b8113d23f5e646f923ce89cf7d"
+    },
+    "runtime/same-cell-detail.mjs": {
+      "bytes": 935,
+      "sha256": "0a20d6a95c01bd78c577a7b1a9d1ec643c710290d89e27ed5f6cc1b9101823ec"
+    },
+    "runtime/tevy-pilot-count.mjs": {
+      "bytes": 7924,
+      "sha256": "9b5a18c091fb4a7ff23cf5f73819e72e4072ae1824113d580d24acafac0aab0b"
+    }
+  },
+  "all_existing_package_bytes_unchanged": true,
+  "changed": {},
+  "existing_imports_exact": {
+    "runtime/actual-footprint-fit.mjs": {
+      "bytes": 3397,
+      "sha256": "fbfe938423ea927408632fbcb9ab83e534f054766ea6f9882f7b7d4ea7874eb3"
+    },
+    "runtime/actual-topology.mjs": {
+      "bytes": 6301,
+      "sha256": "6f1795f981d4b130f51a9c8605facb99c050403f7646ca92fc5f8d1ce626543a"
+    },
+    "runtime/current-flag-family.mjs": {
+      "bytes": 2554,
+      "sha256": "5c0c72de861fa7d7ae5dea4337efa90eab18073725dd616c70079e69999d0b8f"
+    },
+    "runtime/current-nonwood-stock-pilot.mjs": {
+      "bytes": 14371,
+      "sha256": "51e5ff3e290f0c9fac44a1e392506d13b1893ad5651ee65e886fc2ab8871fcd4"
+    },
+    "runtime/current-terrain-pbr.mjs": {
+      "bytes": 9177,
+      "sha256": "d48022967af5e353b9a0de3d191229e51cd223f2fb19c3b91cd8f2eb444696a7"
+    },
+    "runtime/current-woods-pilot.mjs": {
+      "bytes": 13777,
+      "sha256": "a6eb11414012ce221f49e57cd210c91acb4d2b7fdb9059fb6e7c8ff312c99e81"
+    },
+    "runtime/keep-envelope-candidate.mjs": {
+      "bytes": 915,
+      "sha256": "5bebbdd833b9e4018609a1ccfe723dc85974d56cd48d7c03d5522cc26778f0ba"
+    },
+    "runtime/live-directed-daylight.mjs": {
+      "bytes": 6688,
+      "sha256": "c4c4c14603a4eb0703a728649d8e921210a0057633b6fa5c2c81efdd0da63482"
+    },
+    "runtime/tevy-catalog-loader.mjs": {
+      "bytes": 6975,
+      "sha256": "26c56ed49c6c797eca9d87ff75341a28645800a08bfcd6a71014fdd032e538a4"
+    },
+    "runtime/tevy-pilot.mjs": {
+      "bytes": 11232,
+      "sha256": "591f02a531bb060a5cc53e320c8128b11ce49e394151e3aa4a951507ce6275a2"
+    }
+  },
+  "no_simulation_or_save_code_changed": true,
+  "playable": false,
+  "public": false,
+  "schema": "vc-r727-current-native-count-renderer-private-sibling-source/1",
+  "unsupported_visible_actor_keys": [
+    "horse",
+    "armor",
+    "ram",
+    "guardian"
+  ]
+}
