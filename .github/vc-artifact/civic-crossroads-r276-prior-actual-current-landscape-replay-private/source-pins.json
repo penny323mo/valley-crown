@@ -1,0 +1,70 @@
+{
+  "schema": "vc-r276-private-current-landscape-ecotone-source-v1",
+  "scope": "source-only single terrain render module; no runtime model or public changes",
+  "exact_baseline_opening_file": "recovery-current-safe-combined-art-selected-static-LF-RETRY-SOURCE/actual-844-a0ccf61-first/01-actual-static-new-three-opening.png",
+  "baseline_opening_sha256": "e47fa75149c96773a5ec2cafd79785fbeb2ffc872155bfa3ffc86245b70a95ec",
+  "baseline_receipt_sha256": "4bdd6d6fa8f85c8f6b76e04bc004524dfdaa1919207049fcef7450314710df3a",
+  "preimage_module_sha256": "ac418f06a334c9fa3fc917cd53b87e508024b7f0e46c74090368f694bfbe233b",
+  "candidate_module_sha256": "0c0e1bf9296c520950a1d3dcb1788384c8c6840e613525e173f9f8b33eb51a4c",
+  "companion_source_pins": {
+    "runtime/current-terrain-pbr-r193.mjs": "ac418f06a334c9fa3fc917cd53b87e508024b7f0e46c74090368f694bfbe233b",
+    "runtime/dynamic-battle-scene.mjs": "61d829ce720b8eb48049fefdb059f07dcfb5f0b838dd3ea8391180c9f5a4f2f7",
+    "runtime/live-directed-daylight.mjs": "c4c4c14603a4eb0703a728649d8e921210a0057633b6fa5c2c81efdd0da63482",
+    "runtime/current-architecture-contact.mjs": "aa57b0d6851ef815448c39409b723ed6942835d2af369ea03605cb4d61ecac39",
+    "runtime/ground-contact-raster.mjs": "df684ad3be34d89105fc7d350bcd9053e562db84d158082df2cc1944ae18cada",
+    "runtime/current-terrain-tufts.mjs": "00fd056868ce1d081e62dfb0ca5b8b6f1f541167cfac19b3418d37af2a0025c7",
+    "runtime/current-fog-veil.mjs": "63654582ee7ce7e9dd989397b4a38f77fdc943c2df4d25b4700e93907c751d01"
+  },
+  "licensed_existing_asset_pins": {
+    "assets/terrain-pbr/LANDSCAPE-CREDITS.md": {
+      "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+      "bytes": 1829
+    },
+    "assets/terrain-pbr/MEADOW-PHOTO-PROVENANCE.json": {
+      "sha256": "9f5150840a7ef544c197f0125aa890f68169461eecac4981e3382472fd0dfde3",
+      "bytes": 1382
+    },
+    "assets/terrain-pbr/SOURCE-CREDITS.md": {
+      "sha256": "56bb14717cbf34299fe66b53b758b05f2621da3d9241e52342287bb3cf8c1f24",
+      "bytes": 978
+    },
+    "assets/terrain-pbr/VINISH-EXACT-SOURCE-CREDITS.txt": {
+      "sha256": "328bf369c648afc3621a9994bc0117798e1f1cc89c027c6ab54508e77da31db4",
+      "bytes": 2949
+    },
+    "assets/terrain-pbr/court_arm.png": {
+      "sha256": "775e83ff4dd188fa5ef6cbeeb3718ef09c954e9b9d6a4b18b55bb16b9f822e7b",
+      "bytes": 373002
+    },
+    "assets/terrain-pbr/court_diff.png": {
+      "sha256": "37f59cb579c4f9bc991a4be85c607cc261c8a541523ad073926fdd91edbfcede",
+      "bytes": 516456
+    },
+    "assets/terrain-pbr/court_normal.png": {
+      "sha256": "4fb4c8b4df1e34fefe35865e12ffa4c8173238d5ce2196077466cddc56d833ae",
+      "bytes": 534293
+    },
+    "assets/terrain-pbr/meadow_photo.jpg": {
+      "sha256": "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2",
+      "bytes": 176486
+    },
+    "assets/terrain-pbr/stone-keep-compound_earth_normal.jpg": {
+      "sha256": "4542ecbb84e6d74836fe3707946c72054df2866b4b253ecf805cf4cfca2dc4d8",
+      "bytes": 23534
+    },
+    "assets/terrain-pbr/stone-keep-compound_grass_normal.jpg": {
+      "sha256": "354e16625e64b81835504de46e2a4d26f51b71b6b00a8b449a907334808693c3",
+      "bytes": 24983
+    },
+    "assets/terrain-pbr/track_photo.jpg": {
+      "sha256": "cecd4c0003aecf8d44fd3b837890dc7c205c0b1978261107ad35098dbef5ea08",
+      "bytes": 157672
+    }
+  },
+  "new_asset_count": 0,
+  "source_texture_fetches_static_baseline": 18,
+  "source_texture_fetches_static_candidate": 18,
+  "camera_model_fog_authority_unchanged_source_only": true,
+  "actual_engine_browser_candidate_verified": false,
+  "public": false
+}
