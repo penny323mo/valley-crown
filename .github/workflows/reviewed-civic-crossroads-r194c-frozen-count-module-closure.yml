@@ -1,0 +1,57 @@
+name: R194c actual frozen native 2P square and 6P hex Three WebGL2 diagnostic (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r194c-frozen-count-module-closure/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r194c-frozen-count-module-closure
+  cancel-in-progress: false
+jobs:
+  visual:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact sole private marker and exact archived native packets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r194c-frozen-count-module-closure/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r194c-frozen-count-module-closure
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r194c-frozen-count-visual-private-v1' and p['private'] and not p['public'] and not p['playable'] and not p['live_gameplay']
+          assert p['checksum_manifest_sha256']==h('SHA256SUMS') and p['packet_manifest_sha256']==h('actual-native-packet-pins.json') and p['actual_archive_sha256']=='5e9dfc30244e88a8aa4009ac280d609647a00e092560b6a72d19689b81b9a1e2'
+          PY
+      - name: Actual native frozen 2P and 6P opening and paid-completed four isolated Three browser contexts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r194c-frozen-count-module-closure/run-frozen-count-visual.sh "$RUNNER_TEMP/r194c-frozen-count-module-closure"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r194c-actual-frozen-native-count-webgl2-private-not-playable
+          path: |
+            ${{ runner.temp }}/r194c-frozen-count-module-closure/*p-tick-*/receipt.json
+            ${{ runner.temp }}/r194c-frozen-count-module-closure/*p-tick-*/*.png
+            ${{ runner.temp }}/r194c-frozen-count-module-closure/*p-tick-*.log
+            ${{ runner.temp }}/r194c-frozen-count-module-closure/*p-tick-*.exit
+            ${{ runner.temp }}/r194c-frozen-count-module-closure/archived/manifest.json
+            ${{ runner.temp }}/r194c-frozen-count-module-closure/actual-assets/verified-assets.json
+            ${{ runner.temp }}/r194c-frozen-count-module-closure/r190-*.json
+            ${{ runner.temp }}/r194c-frozen-count-module-closure/local-import-closure.json
+          if-no-files-found: warn
+          retention-days: 14
