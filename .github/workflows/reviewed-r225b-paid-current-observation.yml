@@ -1,0 +1,97 @@
+name: R225b actual paid-only native preload and current raw DOM observation (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r225b-paid-current-observation/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r225b-paid-current-observation
+  cancel-in-progress: false
+jobs:
+  actual-paid:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 105
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: "false"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker and actual immutable transfer verification
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r225b-paid-current-observation
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          O="$RUNNER_TEMP/r225b-actual";mkdir -p "$O"
+          python - "$D" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();p=json.loads((d/'approved.json').read_bytes());assert p['schema']=='vc-r225b-private-paid-current-observation-activation-v1' and p['private'] and not p['publish'] and not p['public'] and p['checksum_manifest_sha256']==H(d/'SHA256SUMS') and p['actual_source_receipt_sha256']==H(d/'source-receipt.json')
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17895812825" >"$O/transfer-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51906796453" >"$O/prior-run-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/160482636452" >"$O/prior-stage-meta.json"
+          python "$D/fetch_and_validate_transfer.py" "$D/actual-transfer-pin.json" "$O/transfer-meta.json" "$O/prior-run-meta.json" "$O/prior-stage-meta.json"
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 87800093 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17895812825/zip" -o "$O/transfer.zip"
+          python "$D/verify_transfer.py" "$O/transfer.zip" "$O/transfer" d92bce79e81340867744a1bceeaa51a7f909fd42726d13912e55f9b95b983f38 53fcf1e7989a021c0f9d93a481acdc550d97c364a69118be050e43e7e24c32d3
+          rm "$O/transfer.zip"
+          (cd "$O/transfer";npm ci --ignore-scripts --no-audit --no-fund)
+          python - "$O/transfer" <<'PY'
+          import sys,json
+          from pathlib import Path
+          p=Path(sys.argv[1]);a=json.loads((p/'runtime/npm-integrity-pins.json').read_bytes());q=json.loads((p/'package-lock.json').read_bytes())
+          for k,v in a.items():
+           x=q['packages']['node_modules/'+k];assert x['version']==v['version'] and x['integrity']==v['integrity']
+          PY
+          python - "$D" "$O/transfer/runtime" <<'PY_PIN'
+          import json,hashlib,sys
+          from pathlib import Path
+          d,r=map(Path,sys.argv[1:]);p=json.loads((d/'source-receipt.json').read_bytes());H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          assert H(r/'live-raw-input-proof.cjs')==p['old_capture_helper_sha256'] and H(r/'paid-build-train-save.cjs')==p['unchanged_original_paid_helper_sha256'] and H(r/'live-save-cycle.cjs')==p['unchanged_original_save_helper_sha256'] and H(r/'crossroads-slot-inspect.cjs')==p['unchanged_original_typed_decoder_sha256']
+          assert H(d/'run-actual-combined-webgl2.CANDIDATE.cjs')==p['exact_r209h_corrected_preload_runner_sha256'] and H(d/'live-raw-input-proof.cjs')==p['new_capture_helper_sha256'] and H(d/'paid-build-train-save.cjs')==p['candidate_paid_helper_sha256'] and H(d/'live-save-archive.cjs')==p['candidate_save_archive_sha256'] and H(r/'tevy-catalog-loader.mjs')==p['old_decoder_loader_sha256'] and H(d/'tevy-catalog-loader.mjs')==p['candidate_decoder_loader_sha256'] and H(d/'cold-native-verified-anchors.json')==p['cold_native_anchors_sha256']
+          PY_PIN
+          cp "$D/run-actual-combined-webgl2.CANDIDATE.cjs" "$O/transfer/runtime/run-actual-combined.cjs"
+          cp "$D/live-raw-input-proof.cjs" "$O/transfer/runtime/live-raw-input-proof.cjs"
+          cp "$D/paid-build-train-save.cjs" "$O/transfer/runtime/paid-build-train-save.cjs"
+          cp "$D/live-save-archive.cjs" "$O/transfer/runtime/live-save-archive.cjs"
+          cp "$D/tevy-catalog-loader.mjs" "$O/transfer/runtime/tevy-catalog-loader.mjs"
+          cp "$D/cold-native-verified-anchors.json" "$O/transfer/runtime/cold-native-verified-anchors.json"
+          cp "$D/source-receipt.json" "$O/source-receipt.json"
+      - name: Actual WebGL2 raw selected worker, contextual build train and typed warm save
+        shell: bash
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/r225b-actual";T="$O/transfer";R="$T/runtime"
+          export PLAYWRIGHT_BROWSERS_PATH="$O/browser-binaries" NODE_PATH="$T/node_modules" VC_R206_MODE=paid
+          bash "$R/ensure_chromium_minimal.sh" "$T" "$O/chromium-preflight"
+          CHROME="$(node -p 'require("playwright").chromium.executablePath()')";test -x "$CHROME"
+          set +e
+          timeout --kill-after=15 5400 node "$R/run-actual-combined.cjs" "$T/site" "$T/assets" "$T/node_modules/three" "$CHROME" "$O/actual" webgl2 844x390 >"$O/actual.log" 2>&1
+          rc=$?;set -e;echo "$rc" >"$O/actual.exit";tail -45 "$O/actual.log";test "$rc" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r225b-actual-paid-844x390-private-not-public
+          path: |
+            ${{ runner.temp }}/r225b-actual/transfer-meta.json
+            ${{ runner.temp }}/r225b-actual/prior-run-meta.json
+            ${{ runner.temp }}/r225b-actual/prior-stage-meta.json
+            ${{ runner.temp }}/r225b-actual/source-receipt.json
+            ${{ runner.temp }}/r225b-actual/chromium-preflight/
+            ${{ runner.temp }}/r225b-actual/actual.log
+            ${{ runner.temp }}/r225b-actual/actual.exit
+            ${{ runner.temp }}/r225b-actual/actual/receipt.json
+            ${{ runner.temp }}/r225b-actual/actual/*.png
+            ${{ runner.temp }}/r225b-actual/actual/paid-*/*.transport.json
+          if-no-files-found: warn
+          retention-days: 14
