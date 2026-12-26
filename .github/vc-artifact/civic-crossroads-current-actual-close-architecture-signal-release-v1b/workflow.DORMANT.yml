@@ -1,0 +1,77 @@
+name: Actual close architecture early observer signal release strict verbose cleanup
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-current-actual-close-architecture-signal-release-v1b/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-current-actual-close-architecture-signal-release-v1b
+  cancel-in-progress: false
+jobs:
+  actual-paid-village-visible:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole approval marker, private research source pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-current-actual-close-architecture-signal-release-v1b/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-current-actual-close-architecture-signal-release-v1b
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-private-current-close-architecture-signal-release-v1b-activation/1' and p['private'] and not p['public'] and not p['actual_candidate_gameplay']
+          assert p['actual_verbose_cleanup_hold_sha256']==h('independent-actual-verbose-cleanup-HOLD.json')=='044521e9867c0e056f64c4e2439d66768d2b6b100ecf3140fd2e53f20c09a236'
+          assert p['actual_second_cleanup_hold_sha256']==h('independent-actual-native-close-architecture-HOLD.json')=='9bd0161a278917bbaa83cc1c101af6c1689604bed08938ffdaba86062b4cbc0a'
+          assert p['actual_close_cleanup_hold_sha256']==h('independent-actual-native-close-camera-HOLD.json')=='289cdf47b7339dc5c50ec58e95af6d7ddbe5e5dfdaaf89d6459a0ca4225f44ce'
+          assert p['sha256_manifest']==h('SHA256SUMS') and p['exact_native_source_manifest']==h('native-SHA256SUMS')
+          assert json.loads(Path('source-pins.json').read_bytes())['actual_existing_source_pins_sha256']==h('actual-existing-role-source-pins.json')=='c14e76109a7bebd9fe4ed3942f8bc2ba409283ddeb779375d2b549a831b71f64'
+          assert p['actual_prior_native_hold_sha256']==h('independent-advanced-native-hold.json')=='aa28b1cbd41b37e7332553efdcc0f857b858fe49aa3a2f4f3af851eba938af80'
+          PY
+      - name: Actual immutable ordinary Timber geometry, real same actual paid opening and native snapshot, no original model replacement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-current-actual-close-architecture-signal-release-v1b/run-hosted.sh "$RUNNER_TEMP/current-actual-close-architecture-signal-release-v1b"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-actual-close-architecture-signal-release-v1b-private-not-public
+          path: |
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/artifact-meta.json
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/run-meta.json
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/job-meta.json
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/packer.log
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/overlay.sha256
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/receipt.json
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/actual.log
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/actual.exit
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/actual-native-before-paid.png
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/actual-native-packet.json
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/actual-native-same-state.png
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/actual-armour-packet.json
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/actual-armour-native.png
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/actual-armour-stage.json
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/paid-armour.json
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/paid-armour.png
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/paid-market.json
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/paid-market.png
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/paid-house.json
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/paid-house.png
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/paid-barracks.json
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/paid-barracks.png
+            ${{ runner.temp }}/current-actual-close-architecture-signal-release-v1b/results/actual-*/actual-strict-cleanup-log.json
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,132 @@
+{
+  "actual_engine_exit": 0,
+  "actual_files": {
+    "artifact-meta.json": {
+      "bytes": 759,
+      "sha256": "0e988c78178b2a4741f59fb64244ed6d72117eb9a0f6b06b65ca43f6ebcd76a5"
+    },
+    "job-meta.json": {
+      "bytes": 3367,
+      "sha256": "709d9a7f90b4af5bf57754c9c5359a7b822fd631c659cc9263e3be1b15ede377"
+    },
+    "results/actual-4/actual-armour-native.png": {
+      "bytes": 391548,
+      "sha256": "409138c6fcb9bdcccb6d3a71abf0fa0c8e1baca1f4d975c2d2545679130f0b67"
+    },
+    "results/actual-4/actual-armour-packet.json": {
+      "bytes": 1246900,
+      "sha256": "54f01fbe58b50b298bde6cb6eab58623bca7e4d0ffdda19671bf3f611dc5a840"
+    },
+    "results/actual-4/actual-armour-stage.json": {
+      "bytes": 804,
+      "sha256": "f279d188884f8e5e2c46c3c0ed30b785aeae8fd9f73ec67cf022ee42af0cebfc"
+    },
+    "results/actual-4/actual-native-before-paid.png": {
+      "bytes": 389519,
+      "sha256": "a0fc6234f452d3bf342b35a6df2e12eed3b72e05319aa6774a86c02b88f1a757"
+    },
+    "results/actual-4/actual-strict-cleanup-log.json": {
+      "bytes": 301,
+      "sha256": "6831b18a10f2b45cb0bc71ac866e73f9cbbe40654ceee7d8925c951e0f7240f8"
+    },
+    "results/actual-4/actual.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "results/actual-4/actual.log": {
+      "bytes": 114177,
+      "sha256": "920c1ee1421553d3b489e852600b15069a3b82e8c80cc5ab8ea2b72b556ed5b5"
+    },
+    "results/actual-4/paid-armour.json": {
+      "bytes": 535713,
+      "sha256": "87624c211f7d57d67d93dcc65fc5a1ef5bff5474e6ecba13c8a91f1f762250e3"
+    },
+    "results/actual-4/paid-armour.png": {
+      "bytes": 487297,
+      "sha256": "0d4d8f8b07dfc7ec6a4391fcd9cfff71cc4a99bbd79c5f68a3a528c98be5be4a"
+    },
+    "results/actual-4/paid-barracks.json": {
+      "bytes": 535730,
+      "sha256": "0fa759b3f9b4b7f45ef303c4c82cfc8077d4c43d0c121f609fed3577b8bfef3f"
+    },
+    "results/actual-4/paid-barracks.png": {
+      "bytes": 467435,
+      "sha256": "5f3aeb85ec9d99acc2a4b373ebdddd86a35f700200a97a0867c2102f4f5f95d0"
+    },
+    "results/actual-4/paid-house.json": {
+      "bytes": 535658,
+      "sha256": "32fda0de34e7a1d22e125ed8744ad22c48f73c66235139132c19c994aaffd7ee"
+    },
+    "results/actual-4/paid-house.png": {
+      "bytes": 450228,
+      "sha256": "9c5cb4847971cea7c21d39a1553876094037816e889893e70d939496f22ce89e"
+    },
+    "results/actual-4/paid-market.json": {
+      "bytes": 535720,
+      "sha256": "122122c68489fa58e45256612deb3b4bd7ee2ba0a48b8f2fe7cf667b075f16d7"
+    },
+    "results/actual-4/paid-market.png": {
+      "bytes": 476566,
+      "sha256": "352ebb386b89b567601e14ac82fc47fbd4a216e429a8c22fe0eb9d764b6bdf95"
+    },
+    "results/actual-4/receipt.json": {
+      "bytes": 48517,
+      "sha256": "c39e6abb704217293bd8ca1b58d1e33564ae0088d3f779b6b88055829366aadd"
+    },
+    "results/overlay.sha256": {
+      "bytes": 169,
+      "sha256": "77c9fdb0e262a3a2645f3025c37c3df955a95458d2c9056904a3ceeaf09185ba"
+    },
+    "results/packer.log": {
+      "bytes": 73,
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "run-meta.json": {
+      "bytes": 12807,
+      "sha256": "2cadbbc561831beee8f6501a7a636dec44bb4b90676d1cab106466e53b2c3f95"
+    }
+  },
+  "actual_host_and_view_freed_before_deferred_finish": true,
+  "actual_leaked_instances": [
+    "GDScriptNativeClass:9223372052793131907 - Reference count: 9",
+    "GDScript:9223372066248459710 - Reference count: 1",
+    "GDScript:9223372066533672384 - Reference count: 1",
+    "GDScript:9223372149127906753 - Reference count: 1",
+    "GDScript:9223372149765440976 - Reference count: 1",
+    "GDScript:9223372071835272680 - Reference count: 1",
+    "GDScript:9223372074351855097 - Reference count: 1",
+    "GDScript:9223372075710809602 - Reference count: 1",
+    "GDScript:9223372077472417294 - Reference count: 1",
+    "RefCounted:9223372315658552866 - Reference count: 1",
+    "GDScript:9223372159378785859 - Reference count: 1",
+    "RefCounted:9223372315692108054 - Reference count: 1",
+    "RefCounted:9223372371526683636 - Reference count: 1"
+  ],
+  "actual_leaked_resource_names": [
+    "res://frontier_map_layout.gd (GDScript)",
+    "res://frontier_team_match.gd (GDScript)",
+    "res://frontier_compact_storehouse_match.gd (GDScript)",
+    "res://frontier_compact_doctrine_match.gd (GDScript)",
+    "res://frontier_compact_fortified_match.gd (GDScript)",
+    "res://frontier_compact_satellite_match.gd (GDScript)",
+    "res://frontier_v15_civic_crossroads_geometry.gd (GDScript)",
+    "res://frontier_v17_civic_crossroads_timber_match.gd (GDScript)",
+    "res://frontier_paid_village_opening.gd (GDScript)"
+  ],
+  "actual_native_checks": 70,
+  "actual_no_save_changes": true,
+  "actual_real_verbose_errors": [
+    "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+    "ERROR: 9 resources still in use at exit."
+  ],
+  "actual_source_controller_sha256": "fe9d777517fde247aad41276614de39f41753d60eb7c723b3656f72ddecd31d6",
+  "actual_wrapper_terminal_hold": true,
+  "artifact": 17901358559,
+  "job": 160532767435,
+  "outer_bytes": 2783808,
+  "outer_sha256": "58450a86554e52928af68f1bc7005625af6e81467139865633d2f7d0902a67e2",
+  "public": false,
+  "run": 51922473919,
+  "schema": "vc-independent-actual-close-fixture-verbose-cleanup-HOLD/1",
+  "source_precise_cycle_hypothesis": "early fixture stops after run_advanced_armour_after_market; source connects resource_deposited Callable capturing controller + model, but disconnect and clear only in later run_advanced_roles_after_armour. Releasing node/model/controller variable alone cannot break signal/closure reference cycle. Explicit fixture early disconnect/clear before releasing controller is narrow testable fix; not claimed actual confirmed yet."
+}
