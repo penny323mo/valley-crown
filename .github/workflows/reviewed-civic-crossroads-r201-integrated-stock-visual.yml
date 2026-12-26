@@ -1,0 +1,74 @@
+name: R201 integrated mature woodland terrain fog keep and frozen compact HUD actual same stock packet visual (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r201-integrated-stock-visual/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r201-integrated-same-packet
+  cancel-in-progress: false
+jobs:
+  actual-integrated-stock-visual:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private approval marker and reviewed actual prior native packet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r201-integrated-stock-visual/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r201-integrated-stock-visual
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          h=lambda n:hashlib.sha256(Path(n).read_bytes()).hexdigest()
+          p=json.loads(Path('approved.json').read_bytes());q=json.loads(Path('actual-prior-art-pins.json').read_bytes())
+          assert p['schema']=='vc-r201-private-integrated-frozen-stock-visual-activation/1' and p['private'] and not p['public'] and p['not_playable']
+          assert p['sha256_manifest']==h('SHA256SUMS') and p['actual_prior_art_pins_sha256']==h('actual-prior-art-pins.json')
+          assert q['actual_source_packet_sha256']=='cf0f3d33b36b4e84869755deae0458a5707a8ace9f879aa837e441b55f38cbf2' and q['prior_r197_actual_independent_audit_sha256']=='2d24446a1a9298a0f4d0412be34ed00aeb0e1f16cd0633607e6f9bc840048645'
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 67f0527324661b18cdc4f0ccd0ec08219ae1b4b3
+          path: r188-source-pin
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9129f1e4b8564974316a47bd54687aaa7bab3a47
+          path: r187-source-pin
+          persist-credentials: false
+      - name: Actual original native packet archived unchanged, combined current-only renderer and actual state-derived noninteractive compact HUD
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r201-integrated-stock-visual/run-integrated-archived.sh "$GITHUB_WORKSPACE/r188-source-pin/.github/vc-artifact/civic-crossroads-r188-woods-webgl2-art-only" "$GITHUB_WORKSPACE/r187-source-pin/.github/vc-artifact/civic-crossroads-r187-tevy-current-game" "$RUNNER_TEMP/r201-integrated-stock-actual"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r201-actual-integrated-same-native-stock-844-private-not-public
+          path: |
+            ${{ runner.temp }}/r201-integrated-stock-actual/r197-artifact-meta.json
+            ${{ runner.temp }}/r201-integrated-stock-actual/r197-run-meta.json
+            ${{ runner.temp }}/r201-integrated-stock-actual/r197-job-meta.json
+            ${{ runner.temp }}/r201-integrated-stock-actual/assembled/actual-integrated-source-binding.json
+            ${{ runner.temp }}/r201-integrated-stock-actual/archived/native/actual-native-proof.json
+            ${{ runner.temp }}/r201-integrated-stock-actual/archived/native/actual-native-packet.json
+            ${{ runner.temp }}/r201-integrated-stock-actual/archived/native/actual-native-same-state.png
+            ${{ runner.temp }}/r201-integrated-stock-actual/archived/canopy/actual-three-new-same-native-state.png
+            ${{ runner.temp }}/r201-integrated-stock-actual/combined/receipt.json
+            ${{ runner.temp }}/r201-integrated-stock-actual/combined/*.png
+            ${{ runner.temp }}/r201-integrated-stock-actual/combined.log
+            ${{ runner.temp }}/r201-integrated-stock-actual/combined.exit
+            ${{ runner.temp }}/r201-integrated-stock-actual/actual-integrated-visual-proof.json
+          if-no-files-found: warn
+          retention-days: 14

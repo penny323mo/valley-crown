@@ -1,0 +1,108 @@
+{
+  "actual_source_packet_sha256": "cf0f3d33b36b4e84869755deae0458a5707a8ace9f879aa837e441b55f38cbf2",
+  "prior_r193_independent_actual_audit_sha256": "9c4459174a3f585290be6ba529ccf5c2f87a99d3363f112a77c3ae7b150823f4",
+  "prior_r197_actual_activation": "0a9b3d420e756f0f8229bd8a0ce908c75f748004",
+  "prior_r197_actual_artifact_id": 17893647464,
+  "prior_r197_actual_artifact_sha256": "ae1dafff5f1a3a04b6b0b69386eea6ed35a28e328302b6f33151b4fd065a5178",
+  "prior_r197_actual_independent_audit_sha256": "2d24446a1a9298a0f4d0412be34ed00aeb0e1f16cd0633607e6f9bc840048645",
+  "prior_r197_actual_job_id": 160464126652,
+  "prior_r197_actual_members": {
+    "actual-ab-visual-proof.json": {
+      "bytes": 1316,
+      "sha256": "82ce6bd6caa12c514e2932a4e476fae4056fcee9a19b01b76a409cb630814274"
+    },
+    "artifact-meta.json": {
+      "bytes": 738,
+      "sha256": "75297dcb7e45e0e89d29ce196bfd5d92db0184e934995fb7423182aef7ad82bf"
+    },
+    "assembled/actual-ab-source-binding.json": {
+      "bytes": 1654,
+      "sha256": "e201e8a6104806d262c465b8be697c29cf4f17d90c5e30728964099f3203e12b"
+    },
+    "baseline.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "baseline.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline/actual-three-new-same-native-state.png": {
+      "bytes": 300054,
+      "sha256": "c9a883b2765f85110ece5eab767035277c8c13fe98d303006d7d077bcd75f4df"
+    },
+    "baseline/receipt.json": {
+      "bytes": 40282,
+      "sha256": "2757bb31d1c6034bf86c6b0b235013ddc20379de7971405235a67a6dad70ecf6"
+    },
+    "canopy.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "canopy.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canopy/actual-three-new-same-native-state.png": {
+      "bytes": 307756,
+      "sha256": "f444bda1bf708ded50a16e81cd1f8b5fb38b8bc7bce8e19fec7bb752eff3d607"
+    },
+    "canopy/receipt.json": {
+      "bytes": 49360,
+      "sha256": "f2074bbf59acbd8dd593db115f5204055a414b307c8a831e07a94430745336cb"
+    },
+    "job-meta.json": {
+      "bytes": 3313,
+      "sha256": "f31436ab54b376c68a2f742e82385bcd03c400d82a807210377efc9c7c08d588"
+    },
+    "native/actual-native-packet.json": {
+      "bytes": 1242041,
+      "sha256": "cf0f3d33b36b4e84869755deae0458a5707a8ace9f879aa837e441b55f38cbf2"
+    },
+    "native/actual-native-proof.json": {
+      "bytes": 390,
+      "sha256": "0b8ab2e1f224560447f277fe77350786b7d4f13f8e74a361341d565a25eb8f05"
+    },
+    "native/actual-native-same-state.png": {
+      "bytes": 389810,
+      "sha256": "c1e2df6ef85c40c03b8f43e4b563f47c054702d432e0430f30d9f8230e5c6e5f"
+    },
+    "native/actual.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "native/actual.log": {
+      "bytes": 33975,
+      "sha256": "a12421a98f85feda0d06ad85f45e87172463a4eec7765a98ebfa7bacfa7d4387"
+    },
+    "native/receipt.json": {
+      "bytes": 106,
+      "sha256": "b1838d54cffee69a844eb364df6c04e9c1c239c8539897ad4317a95093d7b1db"
+    },
+    "run-meta.json": {
+      "bytes": 12725,
+      "sha256": "10c12efc4ff5b076cdda355417fb39fe9c10710d7acd543b45d0606ba22e0efa"
+    }
+  },
+  "prior_r197_actual_outer_bytes": 1042010,
+  "prior_r197_actual_run_id": 51900977448,
+  "private": true,
+  "public": false,
+  "root_relative_visual_approval": "R197 direct original PNGs root reviewed, admit as relative canopy improvement only; integrated same packet private visual scope.",
+  "schema": "vc-r201-exact-prior-actual-stock-art-source-pins/1",
+  "source_files": {
+    "actual-vinish-credit.txt": "328bf369c648afc3621a9994bc0117798e1f1cc89c027c6ab54508e77da31db4",
+    "battle-console.css": "0c87d1eccf2ee271c30775ac7b62397e61734f26c42fa201ca40050bc6a11811",
+    "battle-console.mjs": "30ee7cda739b5108a15832eb73d90e8b9d08c00a1e8171e14f661f35aabf5fc8",
+    "current-fog-veil.mjs": "63654582ee7ce7e9dd989397b4a38f77fdc943c2df4d25b4700e93907c751d01",
+    "current-terrain-pbr-r193.mjs": "0e6ad6d6f2b74b1ee23f5787cdc9bc4ba480a63a19ae696f03b05e60ecc45973",
+    "current-terrain-tufts.mjs": "ad29ea4618e1c494bda00291fcb08fefdfa942876c7b0c5dcfa54081a542ad31",
+    "current-woods-pilot.mjs": "b86c15bbd54232dca42e92582ed2759b8fba76ac2b3e4d76dae11952bda6ec1b",
+    "dynamic-battle-scene.mjs": "01815346ba86e0846c90e0f81c8bcd8a75ead7d2a0f950c99508c8d2b6ccc9b7",
+    "keep-envelope-candidate.mjs": "5bebbdd833b9e4018609a1ccfe723dc85974d56cd48d7c03d5522cc26778f0ba",
+    "live-directed-daylight.mjs": "c4c4c14603a4eb0703a728649d8e921210a0057633b6fa5c2c81efdd0da63482",
+    "materialize_r193_normals.py": "d01a380961d704a79611fe2191876bbc90b40a6cb86b4af2f72ad657e4aa8b17",
+    "opening-composition.mjs": "e3de741e49135f2c64b0b0401f3410b16772a6d5151c602671e78f1aa3136f00",
+    "tevy-pilot.mjs": "f42b8b852547800ad8a29af46945ec9c4d04bd80dbdd3e09972290d51d418866"
+  }
+}

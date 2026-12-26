@@ -1,0 +1,21 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),crypto=require("node:crypto"),{PNG}=require("pngjs");
+const D=path.resolve(process.argv[2]),H=b=>crypto.createHash("sha256").update(b).digest("hex"),J=p=>JSON.parse(fs.readFileSync(p)),P=n=>path.join(D,n);
+const native=J(P("archived/native/actual-native-proof.json")),a=J(P("archived/canopy/receipt.json")),b=J(P("combined/receipt.json")),src=J(P("assembled/actual-integrated-source-binding.json"));
+assert(b.schema==="vc-r201-real-archived-full-stock-packet-integrated-visual/1"&&b.arm==="combined"&&b.actual_game_renderer_pass&&b.actual_integrated_terrain_fog_keep_canopy_verified&&b.actual_frozen_compact_hud_verified&&b.private&&!b.public&&!b.live_gameplay&&!b.playable&&!b.errors.length);
+assert(b.source_packet_sha256===a.source_packet_sha256&&a.source_packet_sha256===native.packet_sha256);
+assert(b.actual_native_tick===a.actual_native_tick&&b.actual_native_session===a.actual_native_session&&b.actual_native_sequence===a.actual_native_sequence&&b.native_png_sha256===a.native_png_sha256);
+assert.deepEqual(a.source_view,b.source_view);assert.deepEqual(b.module_sha256,src.combined);
+const x=a.actual.actual,y=b.actual.actual;for(const k of ["actors","terrain","tick","session","sequence"])assert.deepEqual(x[k],y[k],k);
+assert.deepEqual(a.actual_current_stock_ids,b.actual_current_stock_ids);assert(a.actual_tree_count===b.actual_tree_count&&b.actual_tree_count===30&&b.actual_woodland_source_triangles===106920);
+assert.deepEqual(x.currentWoodsArt.rendered,y.currentWoodsArt.rendered);assert(x.lighting.lighting.hemisphere_intensity===y.lighting.lighting.hemisphere_intensity&&y.lighting.source_material_unchanged);
+assert(y.tevy.rendered.find(z=>z.id==="keep:0").actual_full_triangle_sat);
+const p0=P("archived/canopy/"+a.screenshots[0].file),p1=P("combined/"+b.screenshots[0].file),p2=P("combined/"+b.screenshots[1].file);
+for(const [file,sha] of [[p0,a.screenshots[0].sha256],[p1,b.screenshots[0].sha256],[p2,b.screenshots[1].sha256]])assert(H(fs.readFileSync(file))===sha);
+const im0=PNG.sync.read(fs.readFileSync(p0)),im1=PNG.sync.read(fs.readFileSync(p1)),ui=PNG.sync.read(fs.readFileSync(p2));for(const im of [im0,im1,ui])assert.deepEqual([im.width,im.height],[844,390]);
+let changed=0,n=0,l0=0,l1=0;
+for(let i=0;i<im0.data.length;i+=4){const x=im0.data.subarray(i,i+3),y=im1.data.subarray(i,i+3);changed+=Math.max(...Array.from(x,(v,j)=>Math.abs(v-y[j])))>12?1:0;l0+=.2126*x[0]+.7152*x[1]+.0722*x[2];l1+=.2126*y[0]+.7152*y[1]+.0722*y[2];n++;}
+assert(changed>1000);
+const out={schema:"vc-r201-actual-integrated-same-stock-frozen-visual/1",actual_same_packet_sha256:native.packet_sha256,actual_tick:native.tick,actual_session:native.session,actual_sequence:native.sequence,actual_same_view:true,actual_same_30_tree_instances_exact:true,actual_same_source_materials:true,actual_same_source_actors:true,actual_new_keep_scale:1.24,actual_keep_full_triangle_sat:true,actual_r193_current_fog:y.currentFogVeil,actual_r193_current_tufts:y.currentTufts,actual_woodland_count:b.actual_woodland_count,actual_tree_count:b.actual_tree_count,actual_source_triangles:b.actual_woodland_source_triangles,prior_actual_canopy_png_sha256:a.screenshots[0].sha256,new_actual_canvas_png_sha256:b.screenshots[0].sha256,new_actual_compact_frozen_hud_png_sha256:b.screenshots[1].sha256,native_png_sha256:native.actual_native_same_state_png_sha256,actual_changed_pixels_above12:changed,total_pixels:n,mean_luma_prior:l0/n,mean_luma_combined:l1/n,prior_actual_draw_calls:x.draws,combined_actual_draw_calls:y.draws,actual_readonly_hud:b.actual_compact_frozen_hud,root_visual_quality_review_pending:true,actual_live_gameplay:false,public:false};
+fs.writeFileSync(P("actual-integrated-visual-proof.json"),JSON.stringify(out,null,2)+"\n",{flag:"wx"});
+console.log(JSON.stringify(out));
