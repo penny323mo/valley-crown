@@ -1,0 +1,78 @@
+name: R209 actual pasture portrait compact command toggle and paid live (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r209-pasture-portrait-live/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r209-pasture-portrait-live
+  cancel-in-progress: false
+jobs:
+  first-current-woods:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - viewport: 568x320
+            mode: direct
+          - viewport: 844x390
+            mode: direct
+          - viewport: 844x390
+            mode: paid
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact root-approved single marker and current forest source verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r209-pasture-portrait-live/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r209-pasture-portrait-live
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          j=lambda p:json.loads(Path(p).read_bytes());h=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          p=j('approved.json')
+          assert p['schema']=='vc-r209-combined-private-live-activation-v1' and p['private'] and not p['publish'] and not p['public']
+          assert p['checksum_manifest_sha256']==h('SHA256SUMS') and p['actual_official_pin_sha256']==h('actual-official-pin.json') and p['runtime_overlay_manifest_sha256']==h('source-runtime-files.json') and p['actual_prerequisites_sha256']==h('actual-prerequisites.json') and p['actual_r206_prerequisites_sha256']==h('actual-r206-prerequisites.json') and p['actual_r209_prerequisites_sha256']==h('actual-r206-568-opening-toggle-hold.json')
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9129f1e4b8564974316a47bd54687aaa7bab3a47
+          path: prior-source-pin
+          persist-credentials: false
+      - name: Actual combined new Three field and strict selection movement camera and box input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r209-pasture-portrait-live
+          python3 "$D/assemble_runtime.py" "$GITHUB_WORKSPACE/prior-source-pin/.github/vc-artifact/civic-crossroads-r187-tevy-current-game" "$RUNNER_TEMP/r209-runtime"
+          bash "$RUNNER_TEMP/r209-runtime/run-hosted.sh" "$RUNNER_TEMP/r209-actual" webgl2 "${{ matrix.viewport }}" "${{ matrix.mode }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r209-actual-combined-live-canopy-webgl2-${{ matrix.viewport }}-${{ matrix.mode }}-private-not-public
+          path: |
+            ${{ runner.temp }}/r209-actual/artifact-meta.json
+            ${{ runner.temp }}/r209-actual/run-meta.json
+            ${{ runner.temp }}/r209-actual/job-meta.json
+            ${{ runner.temp }}/r209-actual/actual-assets/verified-assets.json
+            ${{ runner.temp }}/r209-actual/actual-summary.json
+            ${{ runner.temp }}/r209-actual/actual.log
+            ${{ runner.temp }}/r209-actual/actual.exit
+            ${{ runner.temp }}/r209-actual/actual/receipt.json
+            ${{ runner.temp }}/r209-actual/actual/*.png
+            ${{ runner.temp }}/r209-actual/actual/paid-*/*.transport.json
+          if-no-files-found: warn
+          retention-days: 14
