@@ -1,0 +1,758 @@
+{
+  "actual_browser": false,
+  "actual_enemy_scout": {
+    "actual_camera_orders": [
+      {
+        "accepted": true,
+        "pan": [
+          -1051.19995117188,
+          486.0
+        ],
+        "tick": 876
+      },
+      {
+        "accepted": true,
+        "pan": [
+          -487.775939941406,
+          486.0
+        ],
+        "tick": 876
+      },
+      {
+        "accepted": true,
+        "pan": [
+          0.00018310546875,
+          344.847717285156
+        ],
+        "tick": 876
+      }
+    ],
+    "actual_native_current_source_frame_sha256": "d625707a68a75da37c8a508b5246425f16fc9a158b5a1a3d994880b5c2291f4a",
+    "actual_seat": 0,
+    "actual_visible_tick": 876,
+    "destination": [
+      -79,
+      5
+    ],
+    "full_mask_current": true,
+    "ordinary_move_tick": 730,
+    "source_site": 10,
+    "status": "ACTUAL_CURRENT_OPPOSITE_TEAM_SOURCE"
+  },
+  "actual_native_arm_clean": true,
+  "actual_native_receipt_sha256": "0b788e5afc18bc2371fb7d0f750c3e15ec9ad4d8d325d0e36f4ef075ef8421de",
+  "actual_rows": [
+    {
+      "actual_browser_renderer": false,
+      "actual_native_arm_clean": true,
+      "actual_native_full_current_cells": 21,
+      "actual_shader_brdf_equivalence": false,
+      "actual_source_material_links_verified": true,
+      "actual_triangle_footprint_sat_pending": true,
+      "id": 10,
+      "material_rows": [
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "cf691510e20c5597f958cb13bed37c2b1f8e0a12d94d260711e38af4388bfe34",
+              "source_tex_sha256": "83f6812729bb9a414e7eddbf2df6c05616c117ed62964733746fc7fac1231f2e",
+              "top_rgb": "cf691510e20c5597f958cb13bed37c2b1f8e0a12d94d260711e38af4388bfe34",
+              "top_rgba": "a1fb0faf035d673df566551bdb1bf572f2bb7320badd681fe9742f35877635b5",
+              "width": 512
+            },
+            "normal_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "30e53ccfe0574ba4a20fc51e94a10e1844bb61ff14b5b5886242fdc18c57e957",
+              "source_tex_sha256": "a33745588082e0769247ab1d1c1d45d107989e0bd2b46a8a8d7002e6b3ccfe6f",
+              "top_rgb": "c4111bf375aff4880cc47e40fff51aa3e44eca79c5440419089d2b4f70b46eea",
+              "top_rgba": "284f79b90e13578b5c922448ceba4bb534f21a3b1bb280be8e7f613fb2da8902",
+              "width": 512
+            }
+          },
+          "triangles": 350
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "source_tex_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "top_rgb": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "top_rgba": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "width": 512
+            },
+            "normal_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "7a2e997b3f3d7e8dfd2bfb69c0cd38d2e1835e52fc581f0e8da6da7bc93e0254",
+              "source_tex_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "top_rgb": "e96c55b748ec47c8021fbaa19c54c5b828dfaee2eb484c4d52535e89fde06df2",
+              "top_rgba": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "width": 512
+            }
+          },
+          "triangles": 181
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "source_tex_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "top_rgb": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "top_rgba": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "width": 512
+            },
+            "normal_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "7a2e997b3f3d7e8dfd2bfb69c0cd38d2e1835e52fc581f0e8da6da7bc93e0254",
+              "source_tex_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "top_rgb": "e96c55b748ec47c8021fbaa19c54c5b828dfaee2eb484c4d52535e89fde06df2",
+              "top_rgba": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "width": 512
+            }
+          },
+          "triangles": 196
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 128,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "418637c6b0b31cedc9e39d22ba4634245d7557eb5bf2e1d313027360156a3a20",
+              "source_tex_sha256": "46ce66a5bce8a90c853854f3d1ad2fb108c157d507c53f3e8e713ab681b8f448",
+              "top_rgb": "e05bd6b317f165a241a2fa25578980ddb6d7acf5176f90d755cf5074ee253be1",
+              "top_rgba": "55e3483d5c66ca109700694f7b4b738010083014cd2e78ebe2deff6d0ab58869",
+              "width": 128
+            },
+            "normal_texture": {
+              "height": 128,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "dc9a302946717a6bea113df9fc2d1e5e33c73be779d3940ab4c01f8c2b6ac1d7",
+              "source_tex_sha256": "7a2554c18e95428988db99c9689d7a373a99a6d4cba52db12d4eb89cc7f4bd9f",
+              "top_rgb": "8b018772fdaa603145da5947e2d9ad2d6f3a7b291b30734badaf4902b7532898",
+              "top_rgba": "30a3ef6a5dffd285631b44c4b9e4328e457d0e5bc3d6c249a7260be5e73e3bd7",
+              "width": 128
+            }
+          },
+          "triangles": 62
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {},
+          "triangles": 288
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {},
+          "triangles": 132
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {},
+          "triangles": 44
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 256,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "source_tex_sha256": "3a8be2bb7c283bfb24563a8fcb9fe6835fc168bab50a41073efcf82bd3244415",
+              "top_rgb": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "top_rgba": "9ca1a2ad4eff507797579b17e5c793c61f1909716adb8ff3a80aa335f134c786",
+              "width": 256
+            },
+            "normal_texture": {
+              "height": 256,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "d0c07966b6e378845398dca867d9190e5d7a1f7c641ac9304a48f873bcbfc6c3",
+              "source_tex_sha256": "2c505fc865ec4b7640eeef994ef3a74660bdd922024815117756f1bb1c8dcd92",
+              "top_rgb": "b410fd25f8c876ea9c1eaf2b9f6b52c7155cf76084e45f918d344ec336533a42",
+              "top_rgba": "5292fc79601f3534a1f24c45c6d8f95bebc76c4d5c371e0fa1fd124c585f7a2e",
+              "width": 256
+            }
+          },
+          "triangles": 132
+        },
+        {
+          "source": "AuthenticShelteredStable/AuthenticThreeStallFrontPanels",
+          "textures": {
+            "albedo_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "source_tex_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "top_rgb": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "top_rgba": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "width": 512
+            },
+            "normal_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "7a2e997b3f3d7e8dfd2bfb69c0cd38d2e1835e52fc581f0e8da6da7bc93e0254",
+              "source_tex_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "top_rgb": "e96c55b748ec47c8021fbaa19c54c5b828dfaee2eb484c4d52535e89fde06df2",
+              "top_rgba": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "width": 512
+            }
+          },
+          "triangles": 20
+        },
+        {
+          "source": "AuthenticShelteredStable/AuthenticThreeStallStrawThresholds",
+          "textures": {
+            "albedo_texture": {
+              "height": 256,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "source_tex_sha256": "3a8be2bb7c283bfb24563a8fcb9fe6835fc168bab50a41073efcf82bd3244415",
+              "top_rgb": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "top_rgba": "9ca1a2ad4eff507797579b17e5c793c61f1909716adb8ff3a80aa335f134c786",
+              "width": 256
+            },
+            "normal_texture": {
+              "height": 256,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "d0c07966b6e378845398dca867d9190e5d7a1f7c641ac9304a48f873bcbfc6c3",
+              "source_tex_sha256": "2c505fc865ec4b7640eeef994ef3a74660bdd922024815117756f1bb1c8dcd92",
+              "top_rgb": "b410fd25f8c876ea9c1eaf2b9f6b52c7155cf76084e45f918d344ec336533a42",
+              "top_rgba": "5292fc79601f3534a1f24c45c6d8f95bebc76c4d5c371e0fa1fd124c585f7a2e",
+              "width": 256
+            }
+          },
+          "triangles": 6
+        }
+      ],
+      "meshes": 3,
+      "native_tick": 876,
+      "packet_sha256": "9a3bf930c0a7f7007d522e4bd72003198ae3b28387757274ac410f074e6aa96f",
+      "source_glb_sha256": "be535bf1e3885d60e174bc8f4a7ce97538b7ddbdc2d455bbb239099a54e218b1",
+      "source_receipt_sha256": "d17ce15c792379887ad410c521076ea86fb6d102830bde97c6ad54cd532ceea3",
+      "stage": "complete",
+      "status": "ACTUAL_SOURCE_GEOMETRY_MATERIAL_CURRENT_QUALIFIED",
+      "team": 1,
+      "triangles": 1411
+    },
+    {
+      "actual_browser_renderer": false,
+      "actual_native_arm_clean": true,
+      "actual_native_full_current_cells": 21,
+      "actual_shader_brdf_equivalence": false,
+      "actual_source_material_links_verified": true,
+      "actual_triangle_footprint_sat_pending": true,
+      "id": 8,
+      "material_rows": [
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "cf691510e20c5597f958cb13bed37c2b1f8e0a12d94d260711e38af4388bfe34",
+              "source_tex_sha256": "83f6812729bb9a414e7eddbf2df6c05616c117ed62964733746fc7fac1231f2e",
+              "top_rgb": "cf691510e20c5597f958cb13bed37c2b1f8e0a12d94d260711e38af4388bfe34",
+              "top_rgba": "a1fb0faf035d673df566551bdb1bf572f2bb7320badd681fe9742f35877635b5",
+              "width": 512
+            },
+            "normal_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "30e53ccfe0574ba4a20fc51e94a10e1844bb61ff14b5b5886242fdc18c57e957",
+              "source_tex_sha256": "a33745588082e0769247ab1d1c1d45d107989e0bd2b46a8a8d7002e6b3ccfe6f",
+              "top_rgb": "c4111bf375aff4880cc47e40fff51aa3e44eca79c5440419089d2b4f70b46eea",
+              "top_rgba": "284f79b90e13578b5c922448ceba4bb534f21a3b1bb280be8e7f613fb2da8902",
+              "width": 512
+            }
+          },
+          "triangles": 350
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "source_tex_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "top_rgb": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "top_rgba": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "width": 512
+            },
+            "normal_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "7a2e997b3f3d7e8dfd2bfb69c0cd38d2e1835e52fc581f0e8da6da7bc93e0254",
+              "source_tex_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "top_rgb": "e96c55b748ec47c8021fbaa19c54c5b828dfaee2eb484c4d52535e89fde06df2",
+              "top_rgba": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "width": 512
+            }
+          },
+          "triangles": 181
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "source_tex_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "top_rgb": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "top_rgba": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "width": 512
+            },
+            "normal_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "7a2e997b3f3d7e8dfd2bfb69c0cd38d2e1835e52fc581f0e8da6da7bc93e0254",
+              "source_tex_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "top_rgb": "e96c55b748ec47c8021fbaa19c54c5b828dfaee2eb484c4d52535e89fde06df2",
+              "top_rgba": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "width": 512
+            }
+          },
+          "triangles": 196
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 128,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "418637c6b0b31cedc9e39d22ba4634245d7557eb5bf2e1d313027360156a3a20",
+              "source_tex_sha256": "46ce66a5bce8a90c853854f3d1ad2fb108c157d507c53f3e8e713ab681b8f448",
+              "top_rgb": "e05bd6b317f165a241a2fa25578980ddb6d7acf5176f90d755cf5074ee253be1",
+              "top_rgba": "55e3483d5c66ca109700694f7b4b738010083014cd2e78ebe2deff6d0ab58869",
+              "width": 128
+            },
+            "normal_texture": {
+              "height": 128,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "dc9a302946717a6bea113df9fc2d1e5e33c73be779d3940ab4c01f8c2b6ac1d7",
+              "source_tex_sha256": "7a2554c18e95428988db99c9689d7a373a99a6d4cba52db12d4eb89cc7f4bd9f",
+              "top_rgb": "8b018772fdaa603145da5947e2d9ad2d6f3a7b291b30734badaf4902b7532898",
+              "top_rgba": "30a3ef6a5dffd285631b44c4b9e4328e457d0e5bc3d6c249a7260be5e73e3bd7",
+              "width": 128
+            }
+          },
+          "triangles": 62
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {},
+          "triangles": 288
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {},
+          "triangles": 132
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {},
+          "triangles": 44
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 256,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "source_tex_sha256": "3a8be2bb7c283bfb24563a8fcb9fe6835fc168bab50a41073efcf82bd3244415",
+              "top_rgb": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "top_rgba": "9ca1a2ad4eff507797579b17e5c793c61f1909716adb8ff3a80aa335f134c786",
+              "width": 256
+            },
+            "normal_texture": {
+              "height": 256,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "d0c07966b6e378845398dca867d9190e5d7a1f7c641ac9304a48f873bcbfc6c3",
+              "source_tex_sha256": "2c505fc865ec4b7640eeef994ef3a74660bdd922024815117756f1bb1c8dcd92",
+              "top_rgb": "b410fd25f8c876ea9c1eaf2b9f6b52c7155cf76084e45f918d344ec336533a42",
+              "top_rgba": "5292fc79601f3534a1f24c45c6d8f95bebc76c4d5c371e0fa1fd124c585f7a2e",
+              "width": 256
+            }
+          },
+          "triangles": 132
+        },
+        {
+          "source": "AuthenticShelteredStable/AuthenticThreeStallFrontPanels",
+          "textures": {
+            "albedo_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "source_tex_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "top_rgb": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "top_rgba": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "width": 512
+            },
+            "normal_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "7a2e997b3f3d7e8dfd2bfb69c0cd38d2e1835e52fc581f0e8da6da7bc93e0254",
+              "source_tex_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "top_rgb": "e96c55b748ec47c8021fbaa19c54c5b828dfaee2eb484c4d52535e89fde06df2",
+              "top_rgba": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "width": 512
+            }
+          },
+          "triangles": 20
+        },
+        {
+          "source": "AuthenticShelteredStable/AuthenticThreeStallStrawThresholds",
+          "textures": {
+            "albedo_texture": {
+              "height": 256,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "source_tex_sha256": "3a8be2bb7c283bfb24563a8fcb9fe6835fc168bab50a41073efcf82bd3244415",
+              "top_rgb": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "top_rgba": "9ca1a2ad4eff507797579b17e5c793c61f1909716adb8ff3a80aa335f134c786",
+              "width": 256
+            },
+            "normal_texture": {
+              "height": 256,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "d0c07966b6e378845398dca867d9190e5d7a1f7c641ac9304a48f873bcbfc6c3",
+              "source_tex_sha256": "2c505fc865ec4b7640eeef994ef3a74660bdd922024815117756f1bb1c8dcd92",
+              "top_rgb": "b410fd25f8c876ea9c1eaf2b9f6b52c7155cf76084e45f918d344ec336533a42",
+              "top_rgba": "5292fc79601f3534a1f24c45c6d8f95bebc76c4d5c371e0fa1fd124c585f7a2e",
+              "width": 256
+            }
+          },
+          "triangles": 6
+        }
+      ],
+      "meshes": 3,
+      "native_tick": 704,
+      "packet_sha256": "d9e318e6d3aca7c6f088a184c11ee7189107502cc5d60c9936b34b3b70f3620c",
+      "source_glb_sha256": "5beea3d1d54f057e4713591ed72b6c7ed3c903604ee7ea6bbe14e0291778ecc0",
+      "source_receipt_sha256": "2b8b9ee44d0ba4c66b63b1848a963e4067b50ab0877ef545d22ea1e56baa9697",
+      "stage": "complete",
+      "status": "ACTUAL_SOURCE_GEOMETRY_MATERIAL_CURRENT_QUALIFIED",
+      "team": 0,
+      "triangles": 1411
+    },
+    {
+      "actual_browser_renderer": false,
+      "actual_native_arm_clean": true,
+      "actual_native_full_current_cells": 21,
+      "actual_shader_brdf_equivalence": false,
+      "actual_source_material_links_verified": true,
+      "actual_triangle_footprint_sat_pending": true,
+      "id": 9,
+      "material_rows": [
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "cf691510e20c5597f958cb13bed37c2b1f8e0a12d94d260711e38af4388bfe34",
+              "source_tex_sha256": "83f6812729bb9a414e7eddbf2df6c05616c117ed62964733746fc7fac1231f2e",
+              "top_rgb": "cf691510e20c5597f958cb13bed37c2b1f8e0a12d94d260711e38af4388bfe34",
+              "top_rgba": "a1fb0faf035d673df566551bdb1bf572f2bb7320badd681fe9742f35877635b5",
+              "width": 512
+            },
+            "normal_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "30e53ccfe0574ba4a20fc51e94a10e1844bb61ff14b5b5886242fdc18c57e957",
+              "source_tex_sha256": "a33745588082e0769247ab1d1c1d45d107989e0bd2b46a8a8d7002e6b3ccfe6f",
+              "top_rgb": "c4111bf375aff4880cc47e40fff51aa3e44eca79c5440419089d2b4f70b46eea",
+              "top_rgba": "284f79b90e13578b5c922448ceba4bb534f21a3b1bb280be8e7f613fb2da8902",
+              "width": 512
+            }
+          },
+          "triangles": 350
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "source_tex_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "top_rgb": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "top_rgba": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "width": 512
+            },
+            "normal_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "7a2e997b3f3d7e8dfd2bfb69c0cd38d2e1835e52fc581f0e8da6da7bc93e0254",
+              "source_tex_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "top_rgb": "e96c55b748ec47c8021fbaa19c54c5b828dfaee2eb484c4d52535e89fde06df2",
+              "top_rgba": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "width": 512
+            }
+          },
+          "triangles": 181
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "source_tex_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "top_rgb": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "top_rgba": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "width": 512
+            },
+            "normal_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "7a2e997b3f3d7e8dfd2bfb69c0cd38d2e1835e52fc581f0e8da6da7bc93e0254",
+              "source_tex_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "top_rgb": "e96c55b748ec47c8021fbaa19c54c5b828dfaee2eb484c4d52535e89fde06df2",
+              "top_rgba": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "width": 512
+            }
+          },
+          "triangles": 196
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 128,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "418637c6b0b31cedc9e39d22ba4634245d7557eb5bf2e1d313027360156a3a20",
+              "source_tex_sha256": "46ce66a5bce8a90c853854f3d1ad2fb108c157d507c53f3e8e713ab681b8f448",
+              "top_rgb": "e05bd6b317f165a241a2fa25578980ddb6d7acf5176f90d755cf5074ee253be1",
+              "top_rgba": "55e3483d5c66ca109700694f7b4b738010083014cd2e78ebe2deff6d0ab58869",
+              "width": 128
+            },
+            "normal_texture": {
+              "height": 128,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "dc9a302946717a6bea113df9fc2d1e5e33c73be779d3940ab4c01f8c2b6ac1d7",
+              "source_tex_sha256": "7a2554c18e95428988db99c9689d7a373a99a6d4cba52db12d4eb89cc7f4bd9f",
+              "top_rgb": "8b018772fdaa603145da5947e2d9ad2d6f3a7b291b30734badaf4902b7532898",
+              "top_rgba": "30a3ef6a5dffd285631b44c4b9e4328e457d0e5bc3d6c249a7260be5e73e3bd7",
+              "width": 128
+            }
+          },
+          "triangles": 62
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {},
+          "triangles": 288
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {},
+          "triangles": 132
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {},
+          "triangles": 44
+        },
+        {
+          "source": "AuthenticShelteredStable",
+          "textures": {
+            "albedo_texture": {
+              "height": 256,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "source_tex_sha256": "3a8be2bb7c283bfb24563a8fcb9fe6835fc168bab50a41073efcf82bd3244415",
+              "top_rgb": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "top_rgba": "9ca1a2ad4eff507797579b17e5c793c61f1909716adb8ff3a80aa335f134c786",
+              "width": 256
+            },
+            "normal_texture": {
+              "height": 256,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "d0c07966b6e378845398dca867d9190e5d7a1f7c641ac9304a48f873bcbfc6c3",
+              "source_tex_sha256": "2c505fc865ec4b7640eeef994ef3a74660bdd922024815117756f1bb1c8dcd92",
+              "top_rgb": "b410fd25f8c876ea9c1eaf2b9f6b52c7155cf76084e45f918d344ec336533a42",
+              "top_rgba": "5292fc79601f3534a1f24c45c6d8f95bebc76c4d5c371e0fa1fd124c585f7a2e",
+              "width": 256
+            }
+          },
+          "triangles": 132
+        },
+        {
+          "source": "AuthenticShelteredStable/AuthenticThreeStallFrontPanels",
+          "textures": {
+            "albedo_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "source_tex_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "top_rgb": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "top_rgba": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "width": 512
+            },
+            "normal_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "7a2e997b3f3d7e8dfd2bfb69c0cd38d2e1835e52fc581f0e8da6da7bc93e0254",
+              "source_tex_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "top_rgb": "e96c55b748ec47c8021fbaa19c54c5b828dfaee2eb484c4d52535e89fde06df2",
+              "top_rgba": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "width": 512
+            }
+          },
+          "triangles": 20
+        },
+        {
+          "source": "AuthenticShelteredStable/AuthenticThreeStallStrawThresholds",
+          "textures": {
+            "albedo_texture": {
+              "height": 256,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "source_tex_sha256": "3a8be2bb7c283bfb24563a8fcb9fe6835fc168bab50a41073efcf82bd3244415",
+              "top_rgb": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "top_rgba": "9ca1a2ad4eff507797579b17e5c793c61f1909716adb8ff3a80aa335f134c786",
+              "width": 256
+            },
+            "normal_texture": {
+              "height": 256,
+              "native_top_rgb_or_rgba_exact": false,
+              "source_native_image_sha256": "d0c07966b6e378845398dca867d9190e5d7a1f7c641ac9304a48f873bcbfc6c3",
+              "source_tex_sha256": "2c505fc865ec4b7640eeef994ef3a74660bdd922024815117756f1bb1c8dcd92",
+              "top_rgb": "b410fd25f8c876ea9c1eaf2b9f6b52c7155cf76084e45f918d344ec336533a42",
+              "top_rgba": "5292fc79601f3534a1f24c45c6d8f95bebc76c4d5c371e0fa1fd124c585f7a2e",
+              "width": 256
+            }
+          },
+          "triangles": 6
+        }
+      ],
+      "meshes": 3,
+      "native_tick": 704,
+      "packet_sha256": "d9e318e6d3aca7c6f088a184c11ee7189107502cc5d60c9936b34b3b70f3620c",
+      "source_glb_sha256": "600c86134f4e028160373c7b861f22a104cee106d2d5149aca60f6f38b4d2d67",
+      "source_receipt_sha256": "98cea7787b6a51031cf066532e970a4183c2305ac6f44fdb8f86474f0c37c571",
+      "stage": "complete",
+      "status": "ACTUAL_SOURCE_GEOMETRY_MATERIAL_CURRENT_QUALIFIED",
+      "team": 0,
+      "triangles": 1411
+    },
+    {
+      "actual_browser_renderer": false,
+      "actual_native_arm_clean": true,
+      "actual_native_full_current_cells": 21,
+      "actual_shader_brdf_equivalence": false,
+      "actual_source_material_links_verified": true,
+      "actual_triangle_footprint_sat_pending": true,
+      "id": 8,
+      "material_rows": [
+        {
+          "actual_browser_material_pending": true,
+          "actual_earth_png_sha256": "59cc34b2bc354778074c143743e01c260954e45e04f4d217d9cbacef6a80fd90",
+          "actual_halted": "false",
+          "actual_known_soil_shader_source_sha256": "fb969da48d633b18d818f06f377b114d363ca98c2d6a3a72c2bfebfa498632eb",
+          "source": "PaidConstructionScene/WeatheredOccupiedEarth",
+          "triangles": 84
+        },
+        {
+          "source": "PaidConstructionScene/StakesAndCarpentry",
+          "textures": {
+            "albedo_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "source_tex_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "top_rgb": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "top_rgba": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "width": 512
+            }
+          },
+          "triangles": 288
+        },
+        {
+          "source": "PaidConstructionScene/DressedStoneStock",
+          "textures": {
+            "albedo_texture": {
+              "height": 512,
+              "native_top_rgb_or_rgba_exact": true,
+              "source_native_image_sha256": "8d03fef3bfda94a92e9dd7c35bd811dad9af511bb86e25aa10144123aa72e1bc",
+              "source_tex_sha256": "265f9c313a37c76d1fe3926978705891402124318fcbde47947c2626c518dde3",
+              "top_rgb": "8d03fef3bfda94a92e9dd7c35bd811dad9af511bb86e25aa10144123aa72e1bc",
+              "top_rgba": "eba29e757aeea433a7b836b1729c3085a30d5e281789331da720d4668f7555c6",
+              "width": 512
+            }
+          },
+          "triangles": 72
+        }
+      ],
+      "meshes": 3,
+      "native_tick": 350,
+      "packet_sha256": "39599b39287a1af461b64d3e69856b8b49e45d071d8469fbc8e8d0ed6fef3828",
+      "source_glb_sha256": "4dae74e5533a5582054f463ac9ffcd508f332fe44e46c211f5791e2950141a3e",
+      "source_receipt_sha256": "3d8aaef7e774467f5ea0e9bc2ae3e747fa6ed9556021539c813625a4d2d040e2",
+      "stage": "construction",
+      "status": "ACTUAL_SOURCE_GEOMETRY_KNOWN_SOIL_GPU_MATERIAL_PENDING",
+      "team": 0,
+      "triangles": 444
+    },
+    {
+      "actual_browser_renderer": false,
+      "actual_native_arm_clean": true,
+      "actual_native_full_current_cells": 21,
+      "actual_shader_brdf_equivalence": false,
+      "actual_source_material_links_verified": true,
+      "actual_triangle_footprint_sat_pending": true,
+      "id": 9,
+      "material_rows": [
+        {
+          "source": ".",
+          "textures": {},
+          "triangles": 12
+        }
+      ],
+      "meshes": 1,
+      "native_tick": 350,
+      "packet_sha256": "39599b39287a1af461b64d3e69856b8b49e45d071d8469fbc8e8d0ed6fef3828",
+      "source_glb_sha256": "a6c42a49b226ee2eb34bdcf9764f9f0ab6f92fe73194d26e0d895f3f894b63dc",
+      "source_receipt_sha256": "41b55acad44fe4ffa9eec51a949f8e93548222363e7fdfef489cef0373874bbf",
+      "stage": "construction",
+      "status": "ACTUAL_SOURCE_GEOMETRY_MATERIAL_CURRENT_QUALIFIED",
+      "team": 0,
+      "triangles": 12
+    }
+  ],
+  "expected_owned_allied_complete_construction": [
+    [
+      8,
+      "construction"
+    ],
+    [
+      9,
+      "construction"
+    ],
+    [
+      8,
+      "complete"
+    ],
+    [
+      9,
+      "complete"
+    ]
+  ],
+  "public": false,
+  "schema": "vc-current-native-stable-source-matrix-independent/1"
+}

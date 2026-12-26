@@ -1,0 +1,89 @@
+{
+  "actual_counterfactual_soil_hidden_only_internal": true,
+  "actual_native_source_artifact": 17913619959,
+  "actual_native_source_job": 160635826092,
+  "actual_native_source_outer_bytes": 7754190,
+  "actual_native_source_outer_sha256": "c69c07922c89c60c6bfbd3587d8b05ca7858c2c267fcce206a69f5a05ca05464",
+  "actual_native_source_run": 51955196648,
+  "actual_source_matrix_audit_sha256": "d61bb0e67edea6496731ca62ad3a64347a7d2ff34a96a2cd7a7c645beb0947bd",
+  "catalog": {
+    "bytes": 36881,
+    "sha256": "16fff950645979a1212f63bbbd2b2aa796066690d667cd691d1c2fb0f557c1b6"
+  },
+  "native_game_stream": false,
+  "private": true,
+  "public": false,
+  "runtimeOverlay": {
+    "runtime/bridge-client.mjs": {
+      "bytes": 12602,
+      "sha256": "d764cfca62c63ed5acab8fc3330caa069ac635800830586228222b20c801958a"
+    },
+    "runtime/current-actual-allied-stable-construction-source.mjs": {
+      "bytes": 2672,
+      "sha256": "c8afca51668d9acd034d089c945e270fde8eff3009067495d179eaa4b9afa62c"
+    },
+    "runtime/current-actual-construction-soil.mjs": {
+      "bytes": 3014,
+      "sha256": "a2174b439a0a5a3526ca4a264d5273858a8316655b73782467b78589d15786ce"
+    },
+    "runtime/current-actual-stable-construction-source.mjs": {
+      "bytes": 4948,
+      "sha256": "c0fc58cdd25fdc81a868160530da4c605d09d06577ae0b976a69f08cf66a945b"
+    },
+    "runtime/current-paid-stable-source.mjs": {
+      "bytes": 2839,
+      "sha256": "7ffa84cf6badd46c5e35611960f07716e19f60a94efc01c1494fddffdc3b5d7f"
+    },
+    "runtime/current-public-safe-mounted-role.mjs": {
+      "bytes": 13910,
+      "sha256": "cf551a88fe69a0036aa78985c33e45cbe2a8a897e2417a599ec22f07d8ff2321"
+    },
+    "runtime/dynamic-battle-scene.mjs": {
+      "bytes": 34523,
+      "sha256": "1f08504139f1d84019cdad8023808d47cf5ac5720cb85a81fc3deaff18fb2fa3"
+    },
+    "runtime/main-keep-detail.mjs": {
+      "bytes": 9935,
+      "sha256": "85625c154f939405187fadb990f95263f824d0461f11a1362467556daa8b3fe9"
+    },
+    "runtime/mature-fortress-court.mjs": {
+      "bytes": 12155,
+      "sha256": "97ef97bbfcfda2ca21ed360763fae96cf56431a980da05be78bbaf963ff6c3bb"
+    },
+    "runtime/mature-house-frontage-geometry.mjs": {
+      "bytes": 7998,
+      "sha256": "b175371e24a1ab0478826b1d09836b1c70996795bb7d6f5b29a2bc2bc187f405"
+    },
+    "runtime/mature-house-frontage.mjs": {
+      "bytes": 5930,
+      "sha256": "5f0c6ecfef0921d368b7fbc321f74617e7dd5873ba2bd847e5fd7bece1e9d730"
+    },
+    "runtime/tevy-pilot.mjs": {
+      "bytes": 11042,
+      "sha256": "2d4a87b9147bebcf6d7b7467893a51ccb4912c62f5f829514f82bc2f0f06730f"
+    }
+  },
+  "schema": "vc-actual-current-stable-construction-frozen-webgpu-source/1",
+  "sourceFiles": {
+    "stable-actual-construction-packet.json": {
+      "bytes": 1246346,
+      "sha256": "39599b39287a1af461b64d3e69856b8b49e45d071d8469fbc8e8d0ed6fef3828"
+    },
+    "stable-current-construction-site8-source.json": {
+      "bytes": 6133,
+      "sha256": "3d8aaef7e774467f5ea0e9bc2ae3e747fa6ed9556021539c813625a4d2d040e2"
+    },
+    "stable-current-construction-site8.glb": {
+      "bytes": 144124,
+      "sha256": "4dae74e5533a5582054f463ac9ffcd508f332fe44e46c211f5791e2950141a3e"
+    },
+    "stable-current-construction-site9-source.json": {
+      "bytes": 2323,
+      "sha256": "41b55acad44fe4ffa9eec51a949f8e93548222363e7fdfef489cef0373874bbf"
+    },
+    "stable-current-construction-site9.glb": {
+      "bytes": 2988,
+      "sha256": "a6c42a49b226ee2eb34bdcf9764f9f0ab6f92fe73194d26e0d895f3f894b63dc"
+    }
+  }
+}
