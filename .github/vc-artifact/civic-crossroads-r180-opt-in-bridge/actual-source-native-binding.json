@@ -1,0 +1,100 @@
+{
+  "actual_2p_standard_600_tick_pair": {
+    "bridge_advance_one_cpu_observed": {
+      "count": 600,
+      "max_usec": 63668,
+      "p50_usec": 141,
+      "p95_usec": 2911
+    },
+    "bridge_receipt_sha256": "b489590cbc4fc01d54f407f0325fc85ad8914738e9599ac20077b0dfb4198a87",
+    "exact_model_ai_fog_view_selection_stock_and_paid_state": true,
+    "lineage": 2,
+    "native_advance_one_cpu_observed": {
+      "count": 600,
+      "max_usec": 54066,
+      "p50_usec": 138,
+      "p95_usec": 3297
+    },
+    "native_receipt_sha256": "8c2bef88902ebf147bdaa544c51b2ea379ae897b0103ef7654ff7ca4fc692810",
+    "no_visual_clone_in_sim": true,
+    "schema": "vc-crossroads-authority-paired-audit/1",
+    "scope": "paired native QA logical tick test, not actual Three.js browser frame throughput or iPhone",
+    "seats": 2,
+    "strict_existing_save_compatibility": true
+  },
+  "actual_2p_standard_600_tick_pair_audit_sha": "d01daccb8cfc674b1722e743f52c91291676b664df9a2e91005e79b157fc70cb",
+  "actual_exact_unchanged_old_leaves": 5012,
+  "actual_leaves": 5015,
+  "actual_webgpu": false,
+  "changed_paths": {
+    "rebuild/frontier_v15_civic_crossroads_product_landscape_view.gd": {
+      "new_bytes": 27249,
+      "new_git_blob": "e1408612faa2763d889beaa0d0969958bace1265",
+      "new_sha256": "ed9419d3c7a94e17e5336843bc8622b1b0bf4667635574636f6ede0b9e288c12",
+      "old_bytes": 26515,
+      "old_git_blob": "5009cf435e7fd933fb8baf43b8cabfcc84d9aa38",
+      "op": "replace"
+    },
+    "rebuild/frontier_v21_crossroads_webgpu_bridge.gd": {
+      "new_bytes": 13303,
+      "new_git_blob": "8ef5a19b06f704586527c2c499168f646393b63e",
+      "new_sha256": "372916c0fddb9f36e658999af64795086c530c844eced27d3026933cb34724d8",
+      "old_bytes": null,
+      "old_git_blob": null,
+      "op": "add"
+    },
+    "rebuild/frontier_v21_crossroads_webgpu_bridge.gd.uid": {
+      "new_bytes": 20,
+      "new_git_blob": "c4fc57e6d425f80343ff85b1d093b0728b90b9df",
+      "new_sha256": "1d9495dc55b0a635f8d7c884aa56e9654ad6885762a700d7bbba2c932f78a08e",
+      "old_bytes": null,
+      "old_git_blob": null,
+      "op": "add"
+    }
+  },
+  "native_actual_audit_sha": "7ac77d91d01be894ddd06adcab0d6ffadd03b004c00aaf67bf08208998bb6703",
+  "native_arms": [
+    {
+      "actual_final_verified_sources": 69,
+      "actual_old_source_count": 67,
+      "actual_pass_checks": 41,
+      "hidden_enemy_rows_omitted": 9,
+      "lineage": 2,
+      "native_log_sha256": "3d50da8b398e6aebca0b352eff9daecf29df013c3455b0788a386cb569cb1625",
+      "pck_sha256": "82bc3d1702375c897805db969250f6c5dba3740deb489a7e942fce1dcc354aa0",
+      "receipt_sha256": "882171cd7c9e63a07c3a92f637c106ddeb4c84c75fc10e8b78781bb602eaaef3",
+      "webgpu_rendered": false
+    },
+    {
+      "actual_final_verified_sources": 69,
+      "actual_old_source_count": 67,
+      "actual_pass_checks": 41,
+      "hidden_enemy_rows_omitted": 9,
+      "lineage": 3,
+      "native_log_sha256": "74cc9fe8e58302bef6156c020a681129d3b580c03540d06194d32bd42967f91e",
+      "pck_sha256": "82bc3d1702375c897805db969250f6c5dba3740deb489a7e942fce1dcc354aa0",
+      "receipt_sha256": "9b939de117d0cc4d408231b69a3852675ecafc5f807c7cae0f5dce992da4783e",
+      "webgpu_rendered": false
+    }
+  ],
+  "parent_commit": "a9f42c7c8ae264ab2c98c5bc14468daf1b419b4a",
+  "parent_tree": "d3afade9f99e3ecf6454f208fbb99bd96ffe186a",
+  "publish": false,
+  "readback_hashes": {
+    "actual": {
+      "commit.json": "865ab71cc3b2012a6156cd8679d753cf6c9ce4b3942ed4966cbbd95dae53cdaa",
+      "recursive-tree.json": "d41d1da94a705cb61b544ac29e0e1ace475b6a3ad6157087cd5fc944356ed34b",
+      "ref.json": "3bd7740f8924c1846e63cf64fafd21667b7fd943f0cc40128e33d38d95b25f22"
+    },
+    "parent": {
+      "commit.json": "1bb7b7cadcc079ef101289ae7e7532e2791235507d602becd8d391984532dc4a",
+      "recursive-tree.json": "38b6920041374b69acda74c1ddc998f9a6958e3fe0946ff0b5248a2c5085f656",
+      "ref.json": "ff3b64e22d0b7f5e2709cbe8873e2373d395b118931eef0ffc58deee1786519d"
+    }
+  },
+  "removed": 0,
+  "schema": "vc-r180-actual-source-native-binding-v1",
+  "source_commit": "d4dcc3c14ba90c815af107ec609257bd6d757786",
+  "source_rebuild_tree": "b69994fddd756304df177cd26d93ac42eec20183",
+  "source_tree": "2e055eaece0fe541ead99efa2b7e6c0d843010ca"
+}
