@@ -1,0 +1,54 @@
+{
+  "actual_backend": "WebGPU; SwiftShader software fallback adapter, not WebGL fallback",
+  "actual_contact": {
+    "actual_current_samples": 1458,
+    "actual_model_or_camera_mutation": false,
+    "actual_raster_visits": 102161,
+    "actual_scene_roots": [
+      {
+        "complete_geometry_triangles": 19606,
+        "id": "keep:0",
+        "source_ground_polygons": 2594
+      },
+      {
+        "complete_geometry_triangles": 19606,
+        "id": "keep:1",
+        "source_ground_polygons": 2594
+      }
+    ],
+    "actual_texture_reused": false,
+    "noncurrent_changed": 0,
+    "physical_contact_radius": 0.47,
+    "physical_near_ground_height": 0.4,
+    "public": false,
+    "status": "PRIVATE_ACTUAL_ARCHITECTURE_CONTACT"
+  },
+  "actual_draws": 184,
+  "actual_new_receipt_sha256": "626ed48125e19570aedd44d977079e7bac8e5182df64f03c04d66971e33633f9",
+  "actual_old_receipt_sha256": "e576aeb90fe4f16b851139f113a5ed563004b85438a911b6739a7d73a8372455",
+  "actual_original_images": {
+    "new": "ae66b9061398eef1e5732805770b9f6f1efde2314c7170ff4dd26da3e88f8299",
+    "old": "51ffa129f48da1141f2f4549e6f964db9c612a545ed4982bca4dcf6d8e1275e6"
+  },
+  "actual_original_pixel_diff_recomputed": {
+    "all": 1842,
+    "mean_max_rgb_delta_changed": 10.607491856677525,
+    "meaningful_inside": 732,
+    "meaningful_outside": 0
+  },
+  "actual_packet_sha256": "005a067c0fb152644e20a18ccb46a9e43112dd0a0449256b29279ac1cd4cfec0",
+  "actual_pair_proof_sha256": "ff6b75620e60640a8d68f5053141cd299befa5ab60c78e54cdad6458bfe9002d",
+  "actual_prior_original_byte_identical": true,
+  "actual_queue_pass_both": true,
+  "actual_same_model_fog_camera_other_geometry_lighting": true,
+  "actual_visual_human_review": "Both actual originals viewed, subtle believable edge contact/shading around walls and foundation without affecting other ground; not a separate major visual milestone.",
+  "live_gameplay": false,
+  "outer_artifact": {
+    "bytes": 1276696,
+    "id": 17898366335,
+    "sha256": "d13f828273b85a833cdf6668e5703c222054b72ab0c81fca66e5c7ae733017e9"
+  },
+  "physical_iphone_verified": false,
+  "public": false,
+  "schema": "vc-r224-independent-actual-webgpu-contact-audit-v1"
+}
