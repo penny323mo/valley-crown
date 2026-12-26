@@ -1,0 +1,32 @@
+{
+  "actual_official_pending": true,
+  "actual_prior_failed_first_export": {
+    "actual_cause": "stale one-GDC layout expected 45; exact V281 two changed old entries plus 44 scene proof entries is 46",
+    "actual_corrected_layout_independently_passed": true,
+    "actual_first_pck_bytes": 57959476,
+    "actual_first_pck_entry_count": 1761,
+    "actual_first_pck_sha256": "7f0afeb074771c0117c14068e21ad84bca1adabd4c40ce8121008ca09d15d570",
+    "actual_prior_uid_raw_records_exact": 848,
+    "artifact": 17930369339,
+    "bytes": 57959638,
+    "job": 160764415331,
+    "run": 51995853587,
+    "sha256": "1fcca9ad074bc442df9a7bca788e53448ddb19bf6bc1fd362005bb211e454111"
+  },
+  "actual_prior_native_replay": {
+    "actual_audit_sha256": "cdc31fc1b3fa3aeb19830760865932cb8043937541e48c27c5f0ceaf7bc7aefe",
+    "artifact": 17931062627,
+    "bytes": 682131,
+    "sha256": "d1dcea1ce204f57d949226ff164864bbbbaacb0e3ba6989ecd54425fb81faa2d",
+    "wire_receipt_sha256": "6a6223f96fe123a47f0ba5e1965518fe1cc072bfd8141ee129dd00c3359b61f9"
+  },
+  "corrected_pack_guard_sha256": "b9f8f22abe12f4177aa69da6dbec2c11559af179a9551c3f54afb85c914f1a46",
+  "prior_approved_sha256": "b5ea6704320148ee4d2a7538e2877ed13cc69e1bae701ca1f3044229d4a73f8d",
+  "prior_checksum_manifest_sha256": "cddc126376e78ac0e1bd145072ebe5aa4a952c402954e3fe18df017f843bac64",
+  "prior_pack_guard_sha256": "50c37865d3b433987a4094b7c863869358b558888ed1f905ab12048e3e39a836",
+  "prior_workflow_sha256": "93bd88deac7178a72b472c7354ce3d68cad3fd40f586f7ec43fbb0ddf31799f5",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-current-native-v281-official-layout-retry/1"
+}
