@@ -1,0 +1,82 @@
+{
+  "actual_artifact_bytes": 2278660,
+  "actual_artifact_id": 17907510639,
+  "actual_artifact_sha256": "6288fc6ed30a90bcc2196eea8a187c3528ce50fac98530a7ce669ac0fd36a31d",
+  "actual_before_camera": true,
+  "actual_before_camera_marker": {
+    "atMs": 1798280959479,
+    "event": {
+      "actual_camera_identity": "275649661211",
+      "actual_camera_in_tree": false,
+      "actual_controller_present": false,
+      "actual_current_mask": 0,
+      "actual_model_identity": "-9223371761590990771",
+      "actual_model_mutated": false,
+      "actual_ms": 62625,
+      "actual_original_mask": 1048575,
+      "actual_provisional_draw_only": true,
+      "actual_session": 0
+    },
+    "raw": "VC_NATIVE_PRE_CAMERA_CULL {\"actual_camera_identity\":\"275649661211\",\"actual_camera_in_tree\":false,\"actual_controller_present\":false,\"actual_current_mask\":0,\"actual_model_identity\":\"-9223371761590990771\",\"actual_model_mutated\":false,\"actual_ms\":62625,\"actual_original_mask\":1048575,\"actual_provisional_draw_only\":true,\"actual_session\":0}",
+    "stage": "native_raw_variantTimber4"
+  },
+  "actual_before_camera_real_handoff": {
+    "atMs": 1798280965439,
+    "event": {
+      "actual_camera_identity": "275649661211",
+      "actual_camera_in_tree": true,
+      "actual_controller_authorized": true,
+      "actual_current_mask": 0,
+      "actual_model_identity": "-9223371761590990771",
+      "actual_model_mutated": false,
+      "actual_ms": 68586,
+      "actual_original_mask": 1048575,
+      "actual_session": 1
+    },
+    "raw": "VC_NATIVE_PRE_CAMERA_HANDOFF {\"actual_camera_identity\":\"275649661211\",\"actual_camera_in_tree\":true,\"actual_controller_authorized\":true,\"actual_current_mask\":0,\"actual_model_identity\":\"-9223371761590990771\",\"actual_model_mutated\":false,\"actual_ms\":68586,\"actual_original_mask\":1048575,\"actual_session\":1}",
+    "stage": "native_raw_variantTimber4"
+  },
+  "actual_box": true,
+  "actual_clean_errors": false,
+  "actual_cold_three": false,
+  "actual_complete": false,
+  "actual_console_error_chronology": [],
+  "actual_direct_arrival": false,
+  "actual_direct_selection": false,
+  "actual_errors": [
+    "Error: page.evaluate: Error: No current unselected displayed native view\n    at eval (eval at evaluate (:290:30), <anonymous>:2:123)\n    at UtilityScript.evaluate (<anonymous>:292:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+  ],
+  "actual_group_selected": [
+    3,
+    5,
+    8,
+    9
+  ],
+  "actual_job_conclusion": "failure",
+  "actual_job_id": 160571199214,
+  "actual_namespace_cold": false,
+  "actual_new_renderer_opening": true,
+  "actual_original_compositor_png_sha256": {
+    "01-native-authority-only-preload.png": "1bf9626b6f0601212067e1558771e07dcb0d63ce99fb547f87aeeee960b0b84d",
+    "02-after-actual-three-opening.png": "8b03ddfe0e54f042c84e2b14c1d7e044be728544f3e3db5f7752e9daf1c5420a",
+    "06-actual-three-box-selected.png": "cc33cc984bdc82500bd430d9bb6687d71a420ef8144dd876c8de6e210e10dc1f",
+    "actual-native-paused-before-three.png": "b0ae087124f60df34f1030cf7aab57b9f235c7eff6460595596219900b4b974a",
+    "actual-terminal-failure.png": "28950738dc7a90ee78b224adca7855084f38dd0bd6d395dea87555b63d4200e7"
+  },
+  "actual_paid": false,
+  "actual_physical_camera": false,
+  "actual_receipt_sha256": "f625fec77b5cd61d9500c05a2fa01d94ceb7b01e770729f8224575cd9560986b",
+  "actual_run_id": 51934571151,
+  "actual_same_platform_queued_canary": true,
+  "actual_signed_stock_chrome_exact": true,
+  "actual_training": false,
+  "actual_transfer_sha256": "29f47cf9db7e2e9d72c617471a9fcfa9b0989c16236213afbe44222070e0c650",
+  "mode": "direct",
+  "physical_iphone": false,
+  "public": false,
+  "schema": "vc-r265-signed-model-independent-actual-window-scope-v1",
+  "viewport": [
+    568,
+    320
+  ]
+}

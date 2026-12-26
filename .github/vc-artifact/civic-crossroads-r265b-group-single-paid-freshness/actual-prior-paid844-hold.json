@@ -1,0 +1,78 @@
+{
+  "actual_artifact_bytes": 3975375,
+  "actual_artifact_id": 17906829236,
+  "actual_artifact_sha256": "dbe6a1cf646a2a3885b995fc62bf42815c90c57c3cf4798ee479aa4d068f01a6",
+  "actual_before_camera": true,
+  "actual_before_camera_marker": {
+    "atMs": 1798280970774,
+    "event": {
+      "actual_camera_identity": "272797534491",
+      "actual_camera_in_tree": false,
+      "actual_controller_present": false,
+      "actual_current_mask": 0,
+      "actual_model_identity": "-9223371764443117491",
+      "actual_model_mutated": false,
+      "actual_ms": 75766,
+      "actual_original_mask": 1048575,
+      "actual_provisional_draw_only": true,
+      "actual_session": 0
+    },
+    "raw": "VC_NATIVE_PRE_CAMERA_CULL {\"actual_camera_identity\":\"272797534491\",\"actual_camera_in_tree\":false,\"actual_controller_present\":false,\"actual_current_mask\":0,\"actual_model_identity\":\"-9223371764443117491\",\"actual_model_mutated\":false,\"actual_ms\":75766,\"actual_original_mask\":1048575,\"actual_provisional_draw_only\":true,\"actual_session\":0}",
+    "stage": "native_raw_variantTimber4"
+  },
+  "actual_before_camera_real_handoff": {
+    "atMs": 1798280976824,
+    "event": {
+      "actual_camera_identity": "272797534491",
+      "actual_camera_in_tree": true,
+      "actual_controller_authorized": true,
+      "actual_current_mask": 0,
+      "actual_model_identity": "-9223371764443117491",
+      "actual_model_mutated": false,
+      "actual_ms": 81817,
+      "actual_original_mask": 1048575,
+      "actual_session": 1
+    },
+    "raw": "VC_NATIVE_PRE_CAMERA_HANDOFF {\"actual_camera_identity\":\"272797534491\",\"actual_camera_in_tree\":true,\"actual_controller_authorized\":true,\"actual_current_mask\":0,\"actual_model_identity\":\"-9223371764443117491\",\"actual_model_mutated\":false,\"actual_ms\":81817,\"actual_original_mask\":1048575,\"actual_session\":1}",
+    "stage": "native_raw_variantTimber4"
+  },
+  "actual_box": false,
+  "actual_clean_errors": false,
+  "actual_cold_three": false,
+  "actual_complete": false,
+  "actual_console_error_chronology": [],
+  "actual_direct_arrival": false,
+  "actual_direct_selection": true,
+  "actual_errors": [
+    "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(current.cssRect[2]>=44-.1&&current.cssRect[3]>=44-.1&&current.session===cap.shot.session&&Date.now()-cap.shot.capturedAtMs<=10000)\n"
+  ],
+  "actual_job_conclusion": "failure",
+  "actual_job_id": 160571199305,
+  "actual_namespace_cold": false,
+  "actual_new_renderer_opening": true,
+  "actual_original_compositor_png_sha256": {
+    "01-native-authority-only-preload.png": "d41ed10c707fead92b11ee617c859c71153a52f91cef59ab8b98c7e5f9de31c8",
+    "02-after-actual-three-opening.png": "b1c51b9bd091dd6f857c6a776b6c058673837f3fbbd2cba5122b44eb0d5d8f86",
+    "03-actual-three-selected.png": "82780a6bd5df8067228e8ce3262279c8c3a32d980311a88d120d3454cfb6e6b2",
+    "actual-native-paused-before-three.png": "17c55f99453b70b8ed59012836735f5a6979a3aa7bf675a4bbe2040b2ffb4656",
+    "actual-terminal-failure.png": "fc74a62d504f083e40511c66114ebf997028b5e19d685d859b2bf951b4ff0707"
+  },
+  "actual_paid": false,
+  "actual_paid_partial_controls": 0,
+  "actual_physical_camera": false,
+  "actual_receipt_sha256": "f329b30994c0a9873575fa7bf00e1bc74f35cb8eb8b03cb119df53c641c459da",
+  "actual_run_id": 51934571151,
+  "actual_same_platform_queued_canary": true,
+  "actual_selected_actor": 5,
+  "actual_signed_stock_chrome_exact": true,
+  "actual_training": false,
+  "actual_transfer_sha256": "29f47cf9db7e2e9d72c617471a9fcfa9b0989c16236213afbe44222070e0c650",
+  "mode": "paid",
+  "physical_iphone": false,
+  "public": false,
+  "schema": "vc-r265-signed-model-independent-actual-window-scope-v1",
+  "viewport": [
+    844,
+    390
+  ]
+}
