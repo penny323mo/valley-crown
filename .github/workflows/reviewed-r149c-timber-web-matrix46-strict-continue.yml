@@ -1,0 +1,92 @@
+name: Private R149c Timber Web 4/6 strict three-lineage cold Continue and resave (no publication)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/vc-qa/r149c-timber-web-matrix46-strict-continue/approved.json']
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: valley-crown-private-r149c-timber-web-matrix46-strict-continue
+  cancel-in-progress: false
+jobs:
+  actual-web:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        count: [4, 6]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-review-approved marker and exact source payload
+        run: |
+          set -eu
+          Q=.github/vc-qa/r149c-timber-web-matrix46-strict-continue
+          test "$(git diff --name-only HEAD^ HEAD)" = "$Q/approved.json"
+          cd "$Q"
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          a=json.loads(Path('approved.json').read_bytes())
+          assert a['approved_scope']=='actual-private-r149c-timber-web-matrix46-strict-continue-4-6p-no-publish'
+          assert a['publish'] is False and a['release_ready'] is False
+          assert hashlib.sha256(Path('actual-official-pin.json').read_bytes()).hexdigest()=='9d2c12966b62b4a8c5eabe9e4c8b0cade210570fb713a68b7baa7a43b04b9fca'
+          assert json.loads(Path('actual-admission-config.json').read_bytes())=={'mode':'matrix46-strict-lineage-continue','publish':False,'releaseReady':False,'newPin':json.loads(Path('actual-official-pin.json').read_bytes()),'genuineNativeOldV1':json.loads(Path('actual-admission-config.json').read_bytes())['genuineNativeOldV1'],'genuineBrowserPriorSaves':json.loads(Path('actual-admission-config.json').read_bytes())['genuineBrowserPriorSaves']}
+          assert a['image']=='node:24.24.0-trixie@sha256:66535e914b6d0423303e53d66b90cf7be93b2a7b2698ae898d3c41006074ba72'
+          for field,f in [('reviewed_payload_sha256','SHA256SUMS'),('pin_sha256','actual-admission-config.json')]:
+              assert a[field]==hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          PY
+          python3 - <<'PYANCHOR'
+          import json,hashlib
+          from pathlib import Path
+          a=json.loads(Path('anchor-review.json').read_bytes())
+          assert a['source_run']==51871577073 and a['prior_source_pck']=='bb0909263f1fe497677a009c4fdffa18100b2394e73e6d7f9375c87ffc8ac814' and a['geometry_only_allowed'] is False and a['approved_only_count_specific_actual_labels']
+          anchors=json.loads(Path('anchors.json').read_bytes());assert len(anchors)==len({q['id'] for q in anchors})==23
+          assert all(q['kind']=='web' for q in anchors)
+          assert a['root_reviewed_exact_picker_labels_count_specific'] is True
+          for n,art,receipt,png in [(4,17884502287,'bb49d8bcc3b43412fa8cde99bca10a10db7e37a15715104da351db67fe7ec6ac','dab3f285e4e3cf569e043f2571e86548c2c197dc840bfa961b94c22c294e6787'),(6,17884101798,'6bab1cef46b9fefabbd295129e39857050b6b92ad9ef928d3da20fa2bee976ce','089583f4a8f2ea3214161483789d94d1850566bff64be76ed5190ff5b9070441')]:
+              q=next(x for x in a['picker_sources'] if x['count']==n);assert q['actual_run']==51877217657 and q['artifact']==art and q['receipt_sha256']==receipt and q['picker_screenshot_sha256']==png and q['root_independent_review']
+              for k in ['pickerVersion1','pickerVersion2','pickerVersion3','pickerCancelThree']:
+                  z=next(x for x in anchors if x['id']==k+str(n));assert z['sourceSha256']==png
+              fs=next(x for x in a['field_sources'] if x['count']==n);assert fs['source_run']==51871577073 and fs['verified_from_original_artifact_and_previous_actual_successful_crop_match']
+              for v in fs['actual_same_size_count_control_sources']:
+                  z=next(x for x in anchors if x['id']==v['id']);assert z['sourceSha256']==v['sha256'] and z['kind']=='web'
+          pairs=[(4,17883997741,'fc2b04ea62099333fa0661ad639f29fdc02e30c58e5ca3a02003d4b6586b997d','bf8c5a22f23c2016e394f4115e6aa9ecd469e4c7312874c9335f695ede255e81'),(6,17883752863,'29332a1e1049d3011d09468dd39d4875a11ac84e742fe96dd161b9d89cefa898','95bfb42a87971483f6854882ec832881cbe469b07cadb65987f88b34d8f14a78')]
+          for r,(n,art,receipt,png) in zip(a['sources'],pairs):
+              assert r['count']==n and r['artifact']==art and r['receipt_sha256']==receipt and r['continue_screenshot_sha256']==png and r['actual_continues_not_tapped']
+              q=next(x for x in anchors if x['id']=='continueThree'+str(n));assert q['kind']=='web' and q['sourceSha256']==png
+          for n,v,h,size in [(4,2,'bee276e18b853e10f25ddbb3c6f3b85fb4183fa08b9bdacd4d3f050b121ee5a4',29756),(4,3,'c3798c5be9c57bde5a54a1572891feb5f7f642fe89fc48cbcbe3d2e5e8c9431c',30284),(6,2,'5dd2bff267f404044de59016ddb0ac78775d5cf5fc0777d2ae9a8cc9361e41fa',40844),(6,3,'b08437aef5621bdac5dfc451249deb24ab92fc3fba6f7c84f4efa6fd09e84ad2',41056)]:
+              raw=Path('actual-browser-'+str(n)+'-p-v'+str(v)+'-save.transport.json').read_bytes();assert len(raw)==size and hashlib.sha256(raw).hexdigest()==h
+          PYANCHOR
+          sha256sum -c SHA256SUMS
+      - name: Materialize only exact privately built official R149c artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r149c-timber-web-matrix46-strict-continue"
+          mkdir -p "$RUNNER_TEMP/vc-r149c-timber-matrix46-strict-continue-work/qa"
+          cp "$Q"/{actual_versioned_crossroads.cjs,civic-pair-slot-inspect.cjs,crossroads-slot-inspect.cjs,anchors.json,genuine-seed-state.json,genuine-native-v1-4.json,genuine-native-v1-6.json,actual-browser-4-p-v2-save.transport.json,actual-browser-4-p-v3-save.transport.json,actual-browser-6-p-v2-save.transport.json,actual-browser-6-p-v3-save.transport.json,run_in_debian.sh,actual-admission-config.json,npm-public-pins.jsonl} "$RUNNER_TEMP/vc-r149c-timber-matrix46-strict-continue-work/qa/"
+          python3 "$Q/materialize_official.py" "$Q/actual-admission-config.json" "$RUNNER_TEMP/vc-r149c-timber-matrix46-strict-continue-work/sites"
+      - name: Actual strict each 4/6 cold lineage Continue and separate typed resaves using genuine prior transports; no publication
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r149c-timber-web-matrix46-strict-continue"
+          IMAGE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["image"])' "$Q/approved.json")
+          docker pull "$IMAGE"
+          docker run --rm --platform linux/amd64 -e COUNT="${{ matrix.count }}" -v "$RUNNER_TEMP/vc-r149c-timber-matrix46-strict-continue-work:/work" "$IMAGE" bash /work/qa/run_in_debian.sh
+      - name: Retain only actual small screenshots, environment and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-r149c-private-timber-matrix46-strict-continue-${{ matrix.count }}p-actual-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-r149c-timber-matrix46-strict-continue-work/evidence/
+            ${{ runner.temp }}/vc-r149c-timber-matrix46-strict-continue-work/environment/
+          if-no-files-found: warn
+          retention-days: 14
