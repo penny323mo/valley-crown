@@ -1,0 +1,66 @@
+name: R236 private PRE-ADMISSION current valid-only exact actual private same-origin new-engine save namespace pair
+on:
+  push:
+    branches: [main]
+    paths: ['.github/vc-qa/r236-pre-admission-current-valid-only-private-save-namespace-pair/approved.json']
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: vc-r236-pre-admission-current-valid-only-private-save-namespace-pair
+  cancel-in-progress: false
+jobs:
+  actual-web:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Exact private sole activation and actual official pin
+        run: |
+          set -eu
+          Q=.github/vc-qa/r236-pre-admission-current-valid-only-private-save-namespace-pair
+          test "$(git diff --name-only HEAD^ HEAD)" = "$Q/approved.json"
+          cd "$Q"
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          J=lambda p:json.loads(Path(p).read_bytes())
+          a=J('approved.json');c=J('actual-admission-config.json')
+          assert a['approved_scope']=='actual-private-r236-pre-admission-current-valid-only-isolated-namespace-legacy-new-cold-no-publish' and not a['publish'] and not a['release_ready']
+          assert a['reviewed_payload_sha256']==H('SHA256SUMS') and a['config_sha256']==H('actual-admission-config.json') and a['candidate_official_pin_sha256']==c['newPinSha256']
+          assert c['oldPinSha256']=='3bfd25667d655d65d25d5e8697f34cc667c7244f97d35bd423c90763cb1e5123'
+          assert a['image']=='node:24.24.0-trixie@sha256:66535e914b6d0423303e53d66b90cf7be93b2a7b2698ae898d3c41006074ba72'
+          PY
+          sha256sum -c SHA256SUMS
+      - name: Materialize exact independently verified two official sites
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r236-pre-admission-current-valid-only-private-save-namespace-pair"
+          mkdir -p "$RUNNER_TEMP/vc-r236-pre-admission-current-valid-only-pair/qa"
+          cp "$Q"/{run_actual_namespace_pair.cjs,civic-pair-slot-inspect.cjs,crossroads-slot-inspect.cjs,anchors.json,genuine-seed-state.json,genuine-native-v1-4.json,actual-browser-4-p-v2-save.transport.json,actual-browser-4-p-v3-save.transport.json,run_in_debian.sh,actual-admission-config.json,npm-public-pins.jsonl} "$RUNNER_TEMP/vc-r236-pre-admission-current-valid-only-pair/qa/"
+          python3 "$Q/materialize_official.py" "$Q/actual-admission-config.json" "$RUNNER_TEMP/vc-r236-pre-admission-current-valid-only-pair/sites"
+      - name: Actual raw legacy new namespaced save cold Continue legacy (malformed scope separate)
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r236-pre-admission-current-valid-only-private-save-namespace-pair"
+          IMAGE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["image"])' "$Q/approved.json")
+          docker pull "$IMAGE"
+          docker run --rm --platform linux/amd64 -v "$RUNNER_TEMP/vc-r236-pre-admission-current-valid-only-pair:/work" "$IMAGE" bash -c 'trap "chmod -R a+rX /work/evidence /work/environment 2>/dev/null || true" EXIT; bash /work/qa/run_in_debian.sh'
+      - name: Retain actual unedited screenshots receipts and environment
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r236-pre-admission-current-valid-only-private-same-origin-save-namespace-actual-not-public
+          path: |
+            ${{ runner.temp }}/vc-r236-pre-admission-current-valid-only-pair/evidence/
+            ${{ runner.temp }}/vc-r236-pre-admission-current-valid-only-pair/environment/
+          if-no-files-found: error
+          retention-days: 7
+
