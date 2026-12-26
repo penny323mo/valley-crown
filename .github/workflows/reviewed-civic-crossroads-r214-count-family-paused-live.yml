@@ -1,0 +1,97 @@
+name: R214 count flags paused true current count-aware native authority raw live 2P and 6P Three WebGL2 private
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r214-count-family-paused-live/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r214-count-family-paused-live
+  cancel-in-progress: false
+jobs:
+  live:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        count: [2, 6]
+        viewport: [568x320, 844x390]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact sole private marker and current real source and authority pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r214-count-family-paused-live/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r214-count-family-paused-live
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r214-count-family-paused-live-private-v1' and p['private'] and not p['public'] and not p['publish'] and not p['full_game_release']
+          assert p['checksum_manifest_sha256']==h('SHA256SUMS') and p['old_checksum_manifest_sha256']=='2ff37b9333ba75464cb97ae70c1a7381651ddbba33f01a4d936083cd221985fe' and p['actual_568_variant_source_binding_sha256']==h('actual-568-variant-source-binding.json') and p['actual_568_title_catalog_sha256']==h('actual-native-title-anchor-catalog.json') and p['actual_r213_factory_audit_sha256']==h('actual-r213-independent-factory-audit.json') and p['actual_r215_pasture_sha256']==h('current-terrain-pbr-r199.mjs') and p['authority_pause_visual_clock_separate'] is True
+          assert p['map_counts']==[2,6] and p['viewport']==['568x320','844x390'] and p['actual_host_profile']=='r190-current-map-art'
+          PY
+      - name: Actual original noArgs native title raw controls on live count-specific Three renderer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          old="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r203-count-aware-live"
+          patch="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r214-count-family-paused-live"
+          [[ "$(sha256sum "$old/SHA256SUMS"|cut -d' ' -f1)" == 2ff37b9333ba75464cb97ae70c1a7381651ddbba33f01a4d936083cd221985fe ]]
+          (cd "$old"; sha256sum -c SHA256SUMS)
+          (cd "$patch"; sha256sum -c SHA256SUMS)
+          parent="$RUNNER_TEMP/r214-exact-source-overlay"
+          work="$parent/civic-crossroads-r203-count-aware-live"
+          mkdir -p "$work"; cp -a "$old"/. "$work/"
+          ln -s "$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r187-tevy-current-game" "$parent/civic-crossroads-r187-tevy-current-game"
+          for f in actual-native-title-anchor-catalog.json raw-original-title-navigation.cjs run-actual-count-live.cjs run-hosted-count-live.sh check_live_module_closure.py dynamic-battle-scene.mjs current-terrain-pbr-r199.mjs current-flag-family.mjs materialize_actual_flag_family.py actual-r213-independent-factory-audit.json actual-r213-independent-archive-audit.json live-raw-input-proof.cjs; do
+            cp "$patch/$f" "$work/$f"; cmp "$patch/$f" "$work/$f"
+          done
+          python3 - "$old" "$patch" "$work" <<'PY2'
+          import hashlib,sys
+          from pathlib import Path
+          old,patch,work=map(Path,sys.argv[1:]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          lines=(old/'SHA256SUMS').read_text().splitlines()
+          rows=[line.split('  ') for line in lines]
+          changed={'actual-native-title-anchor-catalog.json','raw-original-title-navigation.cjs','run-actual-count-live.cjs','run-hosted-count-live.sh','check_live_module_closure.py','dynamic-battle-scene.mjs','current-terrain-pbr-r199.mjs','live-raw-input-proof.cjs'}
+          new={'current-flag-family.mjs','materialize_actual_flag_family.py','actual-r213-independent-factory-audit.json','actual-r213-independent-archive-audit.json'}
+          assert changed<={name for _,name in rows}
+          assert all(H(old/name)==sha and H(work/name)==sha for sha,name in rows if name not in changed)
+          assert all(H(work/name)==H(patch/name) for name in changed|new) and not new&{name for _,name in rows}
+          (work/'SHA256SUMS').write_text(''.join((H(work/name) if name in changed else sha)+'  '+name+'\n' for sha,name in rows)+''.join(H(work/name)+'  '+name+'\n' for name in sorted(new)))
+          PY2
+          (cd "$work"; sha256sum -c SHA256SUMS)
+          bash "$work/run-hosted-count-live.sh" "$RUNNER_TEMP/r203-live" "${{ matrix.count }}" "${{ matrix.viewport }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r214-actual-count-${{ matrix.count }}p-${{ matrix.viewport }}-live-webgl2-private-not-public
+          path: |
+            ${{ runner.temp }}/r203-live/artifact-meta.json
+            ${{ runner.temp }}/r203-live/run-meta.json
+            ${{ runner.temp }}/r203-live/job-meta.json
+            ${{ runner.temp }}/r203-live/actual-assets/verified-assets.json
+            ${{ runner.temp }}/r203-live/flag-artifact-meta.json
+            ${{ runner.temp }}/r203-live/flag-run-meta.json
+            ${{ runner.temp }}/r203-live/flag-job-meta.json
+            ${{ runner.temp }}/r203-live/actual-live-count-summary.json
+            ${{ runner.temp }}/r203-live/local-import-closure.json
+            ${{ runner.temp }}/r203-live/actual.log
+            ${{ runner.temp }}/r203-live/actual.exit
+            ${{ runner.temp }}/r203-live/actual/receipt.json
+            ${{ runner.temp }}/r203-live/actual/*.png
+            ${{ runner.temp }}/r203-live/actual/arm-cancel-*/**/*.transport.json
+            ${{ runner.temp }}/r203-live/actual/*.transport.json
+          if-no-files-found: warn
+          retention-days: 14
