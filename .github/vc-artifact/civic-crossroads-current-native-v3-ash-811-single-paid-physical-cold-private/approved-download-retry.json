@@ -1,0 +1,19 @@
+{
+  "actual_live_pending": true,
+  "actual_prior_prebrowser_hold": {
+    "actual_browser_attempted": false,
+    "actual_stage": "first warehouse native archive download or shell byte/hash comparison, silent exit1; first exact metadata fetched, no next artifact metadata",
+    "artifact": 17931247833,
+    "bytes": 25838,
+    "job": 160774056693,
+    "run": 51998851889,
+    "sha256": "836b05e4b59451c8257e0586904a4d836268bf50635815a2fbebf805234c5390"
+  },
+  "prior_approved_sha256": "c977ed1d09789a79f707e481088200d3e7dc57ef0964c60c77ce50189bb735ef",
+  "prior_checksum_manifest_sha256": "b332a574d03d7634cdad2bf33347443ac1fcdb3a609a1582aa058a475ffdcb30",
+  "prior_workflow_sha256": "ee9dda63124809b4d082e24e3db56711492a3c8b06e117fc2020e80bcc791bc5",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-private-current-811-physical-cold-download-gate-retry/1"
+}
