@@ -1,0 +1,42 @@
+{
+  "actual_artifact_bytes": 1475301,
+  "actual_artifact_id": 17913920245,
+  "actual_artifact_sha256": "09f01ca3141beb857a32073db67f29fb05dc36c36e2d743983e5de5c0efd9e50",
+  "actual_before_camera": false,
+  "actual_box": false,
+  "actual_clean_errors": false,
+  "actual_cold_three": false,
+  "actual_complete": false,
+  "actual_console_error_chronology": [],
+  "actual_control_post_dispatch_checkpoints": [],
+  "actual_direct_arrival": false,
+  "actual_direct_selection": false,
+  "actual_errors": [
+    "TimeoutError: page.screenshot: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  ],
+  "actual_job_conclusion": "failure",
+  "actual_job_id": 160622965111,
+  "actual_namespace_cold": false,
+  "actual_new_renderer_opening": false,
+  "actual_original_compositor_png_sha256": {
+    "actual-terminal-failure.png": "9449898e10b1f38a4fe08a3b020bd9a13bf81817d65f710628c5b3d38b7d7d4c"
+  },
+  "actual_paid": false,
+  "actual_paid_partial_controls": 0,
+  "actual_physical_camera": false,
+  "actual_queued_control_count": 0,
+  "actual_receipt_sha256": "ab5598f1c2a5c2e9c336056a99c94caf6fd4146a32a6d99ff085d3afb3499db1",
+  "actual_run_id": 51951092816,
+  "actual_same_platform_queued_canary": true,
+  "actual_signed_stock_chrome_exact": true,
+  "actual_training": false,
+  "actual_transfer_sha256": "63508034846d75ec5a2c7a2a0839656e84ac8f31b2d5b1bb1e0856b93b5e36ac",
+  "mode": "paid",
+  "physical_iphone": false,
+  "public": false,
+  "schema": "vc-current-balanced-price-expired-intent-independent-actual-paid-v1",
+  "viewport": [
+    844,
+    390
+  ]
+}

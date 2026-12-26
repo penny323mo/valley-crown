@@ -1,0 +1,93 @@
+{
+  "actual_authorized_price_rows": true,
+  "actual_backend": "webgpu",
+  "actual_live_browser": true,
+  "actual_no_fallback": true,
+  "actual_no_paid_or_save": true,
+  "actual_original_browser_receipt_sha256": "57e9edda352c4cc8c02943a11c6a310ad4a0430e073a21b3b2521086a346298f",
+  "actual_paid_rows": [
+    {
+      "action": "barracks",
+      "cost": [
+        0,
+        70,
+        0
+      ],
+      "label": "\u5175\u71df",
+      "method": "command",
+      "token": "button:292376545800"
+    },
+    {
+      "action": "stable",
+      "cost": [
+        0,
+        84,
+        0
+      ],
+      "label": "\u99ac\u5ec4",
+      "method": "command",
+      "token": "button:293232183822"
+    }
+  ],
+  "actual_price_native_pack": "e0ac7ef80c85e14e829d170f2879c6fbc510ecffdd0d3c30f57d13c20e46dce3",
+  "actual_raw_deck_open": true,
+  "actual_raw_paid_deck_open": false,
+  "actual_raw_worker_selected": true,
+  "actual_safe_viewport": true,
+  "actual_same_displayed_packet": true,
+  "actual_source_artifact_id": 17912163396,
+  "actual_source_artifact_sha256": "1f370ffa707042946f29325cc1afbf912fad83f22c9d39d6c716623594cc1565",
+  "commands": [
+    [
+      "button:291890006507",
+      "set_deck_category",
+      "build",
+      "\u5efa\u9020"
+    ],
+    [
+      "button:292007447026",
+      "set_deck_category",
+      "train",
+      "\u8a13\u7df4"
+    ],
+    [
+      "button:292124887545",
+      "set_deck_category",
+      "economy",
+      "\u8cc7\u6e90"
+    ],
+    [
+      "button:292259105281:presentation:a960e18892d172cdea9a0d0454c2eb510e749991b3ccdd9edbad256e97dc34f0",
+      "presentation_control",
+      "deck_close",
+      "\u6307\u4ee4 -"
+    ],
+    [
+      "button:292376545800",
+      "command",
+      "barracks",
+      "\u5175\u71df"
+    ],
+    [
+      "button:293232183822",
+      "command",
+      "stable",
+      "\u99ac\u5ec4"
+    ],
+    [
+      "button:305043344257:presentation:3a159ac91db307ddd9d4414f43431da34acd8354b49b79ef96674f0140bffc51",
+      "presentation_control",
+      "deck_next",
+      "\u4e0b\u9801"
+    ]
+  ],
+  "packet_bytes": 1247123,
+  "packet_sha256": "dbefaab2dadac723522ac9564583b4a8a2edd309cb8c8ab78621f437a711d185",
+  "public": false,
+  "schema": "vc-r271d-actual-opened-worker-deck-source/1",
+  "scope": "actual-opened-worker-deck",
+  "sequence": 351,
+  "session": 1,
+  "tick": 85,
+  "worker_id": 5
+}
