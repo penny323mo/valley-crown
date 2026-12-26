@@ -1,0 +1,71 @@
+{
+  "actual_archive_sha256": "19fcb838bf699f22559dd8687b392a0698aa71f6d3429dfc0607be2404f10b00",
+  "actual_artifact_id": 17909004473,
+  "actual_browser_gameplay_verified": false,
+  "actual_clean_cavalry_wire_verified": true,
+  "actual_exact_prior_payment_movement": true,
+  "actual_guarded_native_pck_sha256": "04a250a9d50ea88dd52f7b37007d5214434047ac78fecd03577556cd2ec4c28c",
+  "actual_native_checks": 75,
+  "actual_native_log_sha256": "e68dfeeb7056d7e12c702bfb3a5dfc4d2f02e54cfee39cbae2d57779f5c596d8",
+  "actual_native_receipt_sha256": "2e6973e7b4d00aad87a9edc6238e8079ca98e6c33ff3ded26eebcd0b1c4c687d",
+  "actual_new_licensed_horse_rendered": false,
+  "actual_paid_current_wire_stage_pairs": [
+    {
+      "actor_cell": [
+        80,
+        -10
+      ],
+      "actor_id": 37,
+      "actor_mode": "idle",
+      "actor_world": [
+        68.0,
+        0.0,
+        -8.5
+      ],
+      "actual_native_png_sha256": "87615418b873ded4c4fa4b806613e012e3002dfda18b661cf8d41b0261d410d7",
+      "actual_packet_sha256": "5eb11165cb9ed69a4a7a9cf8e2e08445c459a5e9eb5ecdbc81faa8cdfd781f07",
+      "exact_prior_current_actor_camera_fog_and_model_rows": true,
+      "stage": "idle",
+      "tick": 704
+    },
+    {
+      "actor_cell": [
+        79,
+        -10
+      ],
+      "actor_id": 37,
+      "actor_mode": "move",
+      "actor_world": [
+        67.1500015258789,
+        0.0,
+        -8.5
+      ],
+      "actual_native_png_sha256": "84704b829d1cfc057a139336e078ad168ec08d65b50264539ec3dc5f484332eb",
+      "actual_packet_sha256": "ffe9f705b37291f0d8828bce6aed44b9400d2d06adb8e6b9cc21bc64fb00c0ce",
+      "exact_prior_current_actor_camera_fog_and_model_rows": true,
+      "stage": "moving",
+      "tick": 705
+    },
+    {
+      "actor_cell": [
+        66,
+        0
+      ],
+      "actor_id": 37,
+      "actor_mode": "idle",
+      "actor_world": [
+        55.9397888183594,
+        0.0,
+        0.70194810628891
+      ],
+      "actual_native_png_sha256": "cf0c11f9f8094c49c1c27c49d4d80aa83032aa090c551014596be2a0d299d237",
+      "actual_packet_sha256": "1c22192e58d676a0e6399c1b5ab1392f1d9c9747115ec9e3f3ea002af3191aaf",
+      "exact_prior_current_actor_camera_fog_and_model_rows": true,
+      "stage": "arrived",
+      "tick": 730
+    }
+  ],
+  "actual_strict_zero_errors": true,
+  "public": false,
+  "schema": "vc-r268d-safe-guarded-native-paid-cavalry-actual-replay/1"
+}
