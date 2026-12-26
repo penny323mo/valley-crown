@@ -1,0 +1,570 @@
+{
+  "actual_native_arms": {
+    "2": {
+      "actual_existing_v281_fields_guard": true,
+      "actual_exit": 0,
+      "actual_native_no_png": true,
+      "actual_no_errors": true,
+      "actual_retreat": {
+        "actor": 8,
+        "actual_current_only": true,
+        "destination": [
+          58,
+          0
+        ],
+        "newly_hidden": 69
+      },
+      "actual_scout": {
+        "actor": 8,
+        "actual_ordinary_model_move": true,
+        "camera_orders": [
+          [
+            -513.890014648438,
+            -212.749908447266
+          ]
+        ],
+        "destination": [
+          51,
+          -31
+        ],
+        "geometry_profile_unchanged": true,
+        "origin": [
+          54,
+          -2
+        ]
+      },
+      "actual_stages": {
+        "home": {
+          "actual_old_known_code_grass_current_only": true,
+          "cells": 0,
+          "packet": {
+            "bytes": 818749,
+            "sha256": "87bed681ba4c4f5d2463a5afb7ce4dbaf74065887b1de58372950abafc8341bf"
+          },
+          "peak_m": 0,
+          "raw_rows": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "sequence": 3,
+          "session": 1,
+          "tick": 1,
+          "triangles": 0,
+          "vertices": 0
+        },
+        "retreated": {
+          "actual_old_known_code_grass_current_only": true,
+          "cells": 0,
+          "packet": {
+            "bytes": 818727,
+            "sha256": "980a7a95d1f0bc274b8ffa95c128b52efb65a59b0c2194a99877c7e1995787d0"
+          },
+          "peak_m": 0,
+          "raw_rows": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "sequence": 10,
+          "session": 1,
+          "tick": 102,
+          "triangles": 0,
+          "vertices": 0
+        },
+        "revealed": {
+          "actual_old_known_code_grass_current_only": true,
+          "cells": 69,
+          "packet": {
+            "bytes": 833897,
+            "sha256": "d4a48df1ce40ed66d0a386bf28c322b26d9a551d12056c1de158c7eeb65b3ac8"
+          },
+          "peak_m": 2.6198182106018066,
+          "raw_rows": {
+            "bytes": 11316,
+            "sha256": "d5eab661fe8234ce1b9d24952b6393de7e62c9878b1d737b6b7553959a9aacc2"
+          },
+          "sequence": 7,
+          "session": 1,
+          "tick": 47,
+          "triangles": 276,
+          "vertices": 345
+        }
+      },
+      "checks": 526,
+      "log": {
+        "bytes": 35947,
+        "sha256": "77397caa3a4c05fb979470e06402620634fab02465f9118378578bc8491a2849"
+      },
+      "receipt": {
+        "bytes": 3286,
+        "sha256": "fd90bc7ad315d5f5b803bc52cc73334c40ccdf348e70dc7811aace963ca18dc5"
+      }
+    },
+    "4": {
+      "actual_existing_v281_fields_guard": true,
+      "actual_exit": 0,
+      "actual_native_no_png": true,
+      "actual_no_errors": true,
+      "actual_retreat": {
+        "actor": 8,
+        "actual_current_only": true,
+        "destination": [
+          66,
+          0
+        ],
+        "newly_hidden": 68
+      },
+      "actual_retreat_source_classification": {
+        "masked_current": [],
+        "unmasked_attachment_rows": [
+          {
+            "actual_current_support_cells": [
+              [
+                32,
+                35
+              ],
+              [
+                33,
+                35
+              ],
+              [
+                32,
+                36
+              ],
+              [
+                33,
+                36
+              ],
+              [
+                32,
+                37
+              ],
+              [
+                33,
+                37
+              ]
+            ],
+            "actual_support_cell_count": 8,
+            "actual_support_full_current": false,
+            "cell": [
+              32,
+              36
+            ],
+            "id": 46,
+            "kind": 0,
+            "left": 50,
+            "native_marker_visible": true,
+            "native_root_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "owner": 1,
+            "role": "native_outpost_stock_attachment",
+            "state": "native_owned_current_partial"
+          },
+          {
+            "actual_current_support_cells": [
+              [
+                36,
+                39
+              ],
+              [
+                35,
+                40
+              ],
+              [
+                36,
+                40
+              ],
+              [
+                37,
+                40
+              ]
+            ],
+            "actual_support_cell_count": 5,
+            "actual_support_full_current": false,
+            "cell": [
+              36,
+              40
+            ],
+            "id": 47,
+            "kind": 1,
+            "left": 50,
+            "native_marker_visible": true,
+            "native_root_scale": [
+              0.400000005960464,
+              0.400000005960464,
+              0.400000005960464
+            ],
+            "owner": 1,
+            "role": "native_outpost_stock_attachment",
+            "state": "native_owned_current_partial"
+          },
+          {
+            "actual_current_support_cells": [
+              [
+                39,
+                35
+              ],
+              [
+                40,
+                35
+              ],
+              [
+                39,
+                36
+              ],
+              [
+                40,
+                36
+              ],
+              [
+                40,
+                37
+              ]
+            ],
+            "actual_support_cell_count": 8,
+            "actual_support_full_current": false,
+            "cell": [
+              40,
+              36
+            ],
+            "id": 48,
+            "kind": 2,
+            "left": 20,
+            "native_marker_visible": true,
+            "native_root_scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "owner": 1,
+            "role": "native_outpost_stock_attachment",
+            "state": "native_owned_current_partial"
+          }
+        ]
+      },
+      "actual_revealed_source_classification": {
+        "masked_current": [
+          {
+            "actual_native_marker_visible": false,
+            "current_full": true,
+            "id": 62,
+            "kind": 1,
+            "mask_cell_count": 9,
+            "owner": -1,
+            "source_art_rows": 1
+          },
+          {
+            "actual_native_marker_visible": false,
+            "current_full": true,
+            "id": 66,
+            "kind": 0,
+            "mask_cell_count": 9,
+            "owner": -1,
+            "source_art_rows": 1
+          },
+          {
+            "actual_native_marker_visible": false,
+            "current_full": true,
+            "id": 70,
+            "kind": 0,
+            "mask_cell_count": 9,
+            "owner": -1,
+            "source_art_rows": 1
+          },
+          {
+            "actual_native_marker_visible": false,
+            "current_full": false,
+            "id": 74,
+            "kind": 2,
+            "mask_cell_count": 9,
+            "owner": -1,
+            "source_art_rows": 0
+          }
+        ],
+        "unmasked_attachment_rows": [
+          {
+            "actual_current_support_cells": [],
+            "actual_support_cell_count": 0,
+            "actual_support_full_current": false,
+            "cell": [
+              36,
+              40
+            ],
+            "id": 47,
+            "kind": 1,
+            "left": 50,
+            "native_marker_visible": false,
+            "native_root_scale": [
+              0.400000005960464,
+              0.400000005960464,
+              0.400000005960464
+            ],
+            "owner": -1,
+            "role": "native_outpost_stock_attachment",
+            "state": "native_neutral_hidden"
+          }
+        ]
+      },
+      "actual_scout": {
+        "actor": 8,
+        "actual_ordinary_model_move": true,
+        "camera_orders": [
+          [
+            497.930053710938,
+            486.0
+          ],
+          [
+            -0.00018310546875,
+            39.4706726074219
+          ]
+        ],
+        "destination": [
+          60,
+          48
+        ],
+        "geometry_profile_unchanged": true,
+        "origin": [
+          60,
+          4
+        ]
+      },
+      "actual_stages": {
+        "home": {
+          "actual_old_known_code_grass_current_only": true,
+          "cells": 0,
+          "packet": {
+            "bytes": 1244785,
+            "sha256": "0690d4b2d192badeb03b087f8047dea7cc378ee69d343013d6fcdba89fe87c56"
+          },
+          "peak_m": 0,
+          "raw_rows": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "sequence": 3,
+          "session": 1,
+          "tick": 1,
+          "triangles": 0,
+          "vertices": 0
+        },
+        "retreated": {
+          "actual_old_known_code_grass_current_only": true,
+          "cells": 0,
+          "packet": {
+            "bytes": 1255964,
+            "sha256": "0b3549d2699cd4aa3775f5e72925444b1e03b6e4fe693004f06c5bf3aad55844"
+          },
+          "peak_m": 0,
+          "raw_rows": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "sequence": 11,
+          "session": 1,
+          "tick": 142,
+          "triangles": 0,
+          "vertices": 0
+        },
+        "revealed": {
+          "actual_old_known_code_grass_current_only": true,
+          "cells": 68,
+          "packet": {
+            "bytes": 1270728,
+            "sha256": "0aba126bbbf30c15090d667f5fd6332c033323dec02c0bfef54f66f21abd6ba9"
+          },
+          "peak_m": 3.2001986503601074,
+          "raw_rows": {
+            "bytes": 11152,
+            "sha256": "60b408fa4849393fb8ad0eeb5ffa6eaf2dae27c16c4f390b59f174b907acec15"
+          },
+          "sequence": 8,
+          "session": 1,
+          "tick": 64,
+          "triangles": 272,
+          "vertices": 340
+        }
+      },
+      "checks": 533,
+      "log": {
+        "bytes": 40022,
+        "sha256": "bd90ee1da8422437a336922fb1b1c5371d2ad09d12d2ad44d172fd8cf722b77c"
+      },
+      "receipt": {
+        "bytes": 6617,
+        "sha256": "680129b7d9a0b363463f88d6e3b9cf6e4e8bdf8aa53be49e4c2e0d2bffbd44cf"
+      }
+    },
+    "6": {
+      "actual_existing_v281_fields_guard": true,
+      "actual_exit": 0,
+      "actual_native_no_png": true,
+      "actual_no_errors": true,
+      "actual_retreat": {
+        "actor": 8,
+        "actual_current_only": true,
+        "destination": [
+          85,
+          0
+        ],
+        "newly_hidden": 67
+      },
+      "actual_scout": {
+        "actor": 8,
+        "actual_ordinary_model_move": true,
+        "camera_orders": [
+          [
+            -490.574584960938,
+            141.724426269531
+          ]
+        ],
+        "destination": [
+          60,
+          -16
+        ],
+        "geometry_profile_unchanged": true,
+        "origin": [
+          79,
+          -1
+        ]
+      },
+      "actual_stages": {
+        "home": {
+          "actual_old_known_code_grass_current_only": true,
+          "cells": 0,
+          "packet": {
+            "bytes": 1638277,
+            "sha256": "75761811e27822fa03d0b734a171008e3ca4c2934a645bb1c667950b90e178b1"
+          },
+          "peak_m": 0,
+          "raw_rows": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "sequence": 3,
+          "session": 1,
+          "tick": 1,
+          "triangles": 0,
+          "vertices": 0
+        },
+        "retreated": {
+          "actual_old_known_code_grass_current_only": true,
+          "cells": 0,
+          "packet": {
+            "bytes": 1639160,
+            "sha256": "aafe2ff7d048b70a90a7104df315b191fdff3d8418a2bc1ab9eb35db6940326a"
+          },
+          "peak_m": 0,
+          "raw_rows": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "sequence": 10,
+          "session": 1,
+          "tick": 109,
+          "triangles": 0,
+          "vertices": 0
+        },
+        "revealed": {
+          "actual_old_known_code_grass_current_only": true,
+          "cells": 67,
+          "packet": {
+            "bytes": 1658791,
+            "sha256": "93511a6105feb7ab7d415d333edbcfcff53053c18712f55e2bc22260d5a2dfb9"
+          },
+          "peak_m": 2.8120927810668945,
+          "raw_rows": {
+            "bytes": 15276,
+            "sha256": "3b0fcb270aeb87b2b8c24343787bd88227c7cea8ada628aeebd46fdff052809b"
+          },
+          "sequence": 7,
+          "session": 1,
+          "tick": 50,
+          "triangles": 402,
+          "vertices": 469
+        }
+      },
+      "checks": 654,
+      "log": {
+        "bytes": 45547,
+        "sha256": "b6618056d0b2c30c5bcadeb90b6e9dc72883784a7a0fc4aef529fccf2fab2f3b"
+      },
+      "receipt": {
+        "bytes": 4968,
+        "sha256": "d9c42114eecce0212a50d91da403b65bd36bec37500892ce7e86d8cb2e7a3575"
+      }
+    },
+    "wire": {
+      "actual_classification": "native_neutral_outpost_attachment_hidden_by_design",
+      "actual_existing_v281_fields_guard": true,
+      "actual_exit": 0,
+      "actual_legacy_outpost_all_role_authority": true,
+      "actual_native_no_png": true,
+      "actual_no_errors": true,
+      "actual_prior_official_v281_wire_receipt_byte_exact": true,
+      "actual_prior_wire_packets": {
+        "actual-r281-wire-tick175-on.json": {
+          "bytes": 1255280,
+          "sha256": "f0cb7116cd58470db00c309691a273bb1b0b7366ad15acbfd3dc991cc25161a7"
+        },
+        "actual-r281-wire-tick181-on.json": {
+          "bytes": 1256526,
+          "sha256": "bcbce8f245146b0d0d7b97365301399fbd658676e98ca58fa92b66112742284b"
+        },
+        "actual-r281-wire-tick183-on.json": {
+          "bytes": 1256682,
+          "sha256": "39636e79962b05aac89900289517ef7466015803036fa0f36d938f015f717c31"
+        },
+        "actual-r281-wire-tick186-on.json": {
+          "bytes": 1257070,
+          "sha256": "932b1fc20cc3f140351e1d154b0595b6e7324d8f53b1ca7d0e37b390092fc768"
+        }
+      },
+      "checks": 120,
+      "log": {
+        "bytes": 44484,
+        "sha256": "9f868c35426601816e81fa494709911866ddbc34d6d9ec9602ecda4a16d8866f"
+      },
+      "receipt": {
+        "bytes": 36595,
+        "sha256": "6a6223f96fe123a47f0ba5e1965518fe1cc072bfd8141ee129dd00c3359b61f9"
+      }
+    }
+  },
+  "actual_native_headless": true,
+  "actual_official_artifact": 17931118182,
+  "actual_official_pck": {
+    "bytes": 57959460,
+    "sha256": "6ef1c33d07996c6c1487b7a1b023b3fd3812a073799a86cc026c99274acda42d"
+  },
+  "actual_source_files": {
+    "bootstrap.gd": {
+      "bytes": 3140,
+      "sha256": "8d0a9c35e27090b8a2f921ef1de2e035ccf6d0e070ee4079049b3201420bc7d0"
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "bytes": 69103,
+      "sha256": "43dd36587685885ac3b25860c5e6f01bc5f94851a4778ef386b2ad4b4322ceea"
+    },
+    "frontier_v26_current_outpost_stock_presentation.gd": {
+      "bytes": 6168,
+      "sha256": "f9adfc3d87164d64fb3fd056ec6644f360a5a33867633fd2ffe9275746d0d34d"
+    },
+    "qa-native-current-ridge-scout.gd": {
+      "bytes": 25673,
+      "sha256": "80452028bd121d087115cd6607389dcb09034f4412831409cc8dcae5a76bbcd8"
+    },
+    "qa-r281-wire.gd": {
+      "bytes": 28289,
+      "sha256": "48d3b77f4098e162b51874ec0ba86a1611884359989a84cc4176607a10b582cc"
+    }
+  },
+  "actual_source_overlay_pck": {
+    "bytes": 130104,
+    "sha256": "34f853c1fb5316739ae075352e29337f7e4dd6a98cc6a240c1f8e11898ca362e"
+  },
+  "actual_webgpu": false,
+  "public": false,
+  "schema": "vc-v281-ridge-masked-native-classifier-independent-local-proof/1"
+}

@@ -1,0 +1,53 @@
+{
+  "actual_added_source_rows": {},
+  "actual_ash_helper_source_path": "frontier_v25_current_ash_settlement_authority.gd",
+  "actual_candidate_source_manifest_sha256": "2ba573cb0000c82e26172d32925345020d429489c9f41107d70082f356696944",
+  "actual_candidate_source_overlay_sha256": "2af0c23523783aca501a099e9e454acf03293a99f0ebe383fc9c8112a4493974",
+  "actual_changed_source_rows": {
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "candidate": {
+        "bytes": 69103,
+        "sha256": "43dd36587685885ac3b25860c5e6f01bc5f94851a4778ef386b2ad4b4322ceea"
+      },
+      "prior": {
+        "bytes": 62317,
+        "sha256": "1159604a499d6437b043a40c02bdc8524e2a58325a00d3434f7a376ef04ee38a"
+      }
+    },
+    "frontier_v26_current_outpost_stock_presentation.gd": {
+      "candidate": {
+        "bytes": 6168,
+        "sha256": "f9adfc3d87164d64fb3fd056ec6644f360a5a33867633fd2ffe9275746d0d34d"
+      },
+      "prior": {
+        "bytes": 4719,
+        "sha256": "cb73af2e8b205c2dee30074f91f806506081312762f530f9114aef6643b1b59f"
+      }
+    }
+  },
+  "actual_independent_evidence_sha256": {
+    "actual-ridge-classifier-independent-audit.json": "d86b294bcd6bdd63873831080b37d6ce555a1d5a7930312a13c0bd12c9428cfb",
+    "audit-ridge-classifier-packets.py": "f1380a5b3676f9171b506a3f03236f12e81c3af5d136f43a5739407d72a777c6",
+    "bootstrap-ridge-classifier.gd": "8d0a9c35e27090b8a2f921ef1de2e035ccf6d0e070ee4079049b3201420bc7d0",
+    "pack-ridge-classifier.gd": "0eef20433396f2540fc37c68d7b505ee5a301290b2dd27067c0714f5f370c0f1",
+    "qa-native-current-ridge-scout.gd": "80452028bd121d087115cd6607389dcb09034f4412831409cc8dcae5a76bbcd8",
+    "qa-r281-wire.gd": "48d3b77f4098e162b51874ec0ba86a1611884359989a84cc4176607a10b582cc",
+    "verify-ridge-classifier-replay.sh": "2e94ba7458a2809d871da3a1729c4f000eee787d51d12805494d7de0896fae9a"
+  },
+  "actual_masked_source_classifier_scope": true,
+  "actual_merged_native_ash_current_scope": true,
+  "actual_merged_native_count2_pass": true,
+  "actual_merged_native_count6_pass": true,
+  "actual_merged_native_default_timber4_parity": true,
+  "actual_merged_native_stage_wire_five_roles": true,
+  "actual_merged_native_v3_work_milestones": true,
+  "actual_native_ridge_current_scope": true,
+  "actual_prior_pck_sha256": "6ef1c33d07996c6c1487b7a1b023b3fd3812a073799a86cc026c99274acda42d",
+  "actual_prior_stage_ash_proof_carried_only": true,
+  "actual_v281_current_outpost_stock_scope": true,
+  "actual_v281_helper_source_path": "frontier_v26_current_outpost_stock_presentation.gd",
+  "actual_webgpu": false,
+  "native_only": true,
+  "public": false,
+  "schema": "vc-current-actual-ridge-classifier-native-admission/1"
+}
