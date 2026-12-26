@@ -1,0 +1,374 @@
+{
+  "actual_actual_browser_receipt_sha256": "a6e942ffe1b3463138f4aa62f2eccc48d6230dbae07c9629454e5b312a8c9e14",
+  "actual_actual_recovery_scope_sha256": "22f1b73540999408f97c7610fd88fe73be52e4d0819a716e9c3b0372fc52fe2d",
+  "actual_actual_title_detachment_before_viewport_restore_verified": true,
+  "actual_artifact_id": 17909530342,
+  "actual_artifact_outer": {
+    "bytes": 3071717,
+    "sha256": "60513432ea0ab50654d86b0d82e2bb51457db670dbc91a2f227dbb8b7fffdd49"
+  },
+  "actual_browser_raw_native_control_count": 8,
+  "actual_candidate_pck_sha256": "4b640fb6906ae729add63a7810a98f1c98f1e1125fedc46424d3dca71ef017c4",
+  "actual_candidate_pin_sha256": "e86c7f385f5dccc29a34a87fc2cc5482bfb5b1d22b969c7b37c9a73770e5e881",
+  "actual_current_namespace_explicit_save_verified": true,
+  "actual_current_paid_training_cold_pending": true,
+  "actual_current_transfer_sha256": "63508034846d75ec5a2c7a2a0839656e84ac8f31b2d5b1bb1e0856b93b5e36ac",
+  "actual_job_id": 160586295098,
+  "actual_legacy_battle_fallback_forbidden_verified": true,
+  "actual_max_raw_pointer_age_ms": 568,
+  "actual_native_45_and_281_exit0_pin": "60306c88d44fb486101496055830e7412fa27009ca85808e46339a36514554e3",
+  "actual_native_shader_errors": false,
+  "actual_no_automatic_save_or_return": true,
+  "actual_original_png_sha256": {
+    "01-native-authority-only-preload.png": "81ee7566f12c184a29389bba8f304ccf12bb7a43d2e34258c2f0a6fe814c34e7",
+    "02-after-actual-three-opening.png": "a55df00fe6a5e7877129b388be3559bb2b079976dd55d46e4cea12404848a379",
+    "actual-native-paused-before-three.png": "f6d1d1d056af38a54d73b1d4873dc325d23d9b56d6a84c8ea16a1d896d8d3d14",
+    "actual-r268-native-return-confirm.png": "06752a1189926097e4f34c2dec3c60e10db565db9baaa4937ffb67ddd1cf516f",
+    "actual-r268-native-safe-held.png": "2b29b518df20efcd67f5c13f51f630ab3271d862dc7d51e305dd88efa4bd91bd",
+    "actual-r268-native-save-confirm.png": "7e72af0d3102c1dcc344e9ff6fcb53c074d92b6a99abb6273703e8574fcba65a",
+    "actual-r268-native-saved-held.png": "a8520c8a3dbd1270c422723d359517c3032e29dd5c506874af9df889c4202cf1",
+    "actual-r268-native-title-restored.png": "9a40d680a329b7c48bc3e9fb959cdddd20e50f94561caab34434e297f2d3bc34"
+  },
+  "actual_physical_iphone_pending": true,
+  "actual_real_gpu_device_loss_verified": true,
+  "actual_real_new_webgpu_opening_verified": true,
+  "actual_run_id": 51939379343,
+  "actual_same_native_authority_sticky_pause_verified": true,
+  "actual_saved": {
+    "bytes": 30304,
+    "file": "actual-r268-native-explicit-save-v3-4p.transport.json",
+    "sha256": "56b1299e14bd71219c20106ff74294980a8cc5a9b96878942bddfebcc16a138e",
+    "typed": {
+      "age": 1,
+      "ageReady": 0,
+      "aliveWorkers": 7,
+      "civicGeometry": "69aa2ab706412e1494729d042c15cd5891900bb11a4a5922ff7fe9e55142303b",
+      "controllerKind": "civic_crossroads_timber_secure_composition_typed_v1",
+      "count": 4,
+      "currentSightBytes": 66049,
+      "currentSightCount": 5987,
+      "currentSightSha256": "51cdbcf1758e85091342f7bcdff9841b2b66822b927e614c8fc80a1028e2443f",
+      "deposited": [
+        0,
+        8,
+        0
+      ],
+      "exploredSightCount": 6051,
+      "exploredSightSha256": "a4501320798354a17df0276a6c6022b92d75d80672d1dbb6b49231c0161a0239",
+      "finitePockets": [
+        {
+          "amount": 105,
+          "center": [
+            50,
+            40
+          ],
+          "contactsSha256": "ce343ba9f36c7316a7b155dbbe2b94a5c7c0f152b4ee4d2f4cf3ac0ce9e1d619",
+          "flag": 1,
+          "id": 58,
+          "kind": 1,
+          "left": 105
+        },
+        {
+          "amount": 105,
+          "center": [
+            -40,
+            50
+          ],
+          "contactsSha256": "831bad4330e36ed1091d1526840757b6481019ac3bd9ca588f21887fc731841d",
+          "flag": 2,
+          "id": 59,
+          "kind": 1,
+          "left": 105
+        },
+        {
+          "amount": 105,
+          "center": [
+            -50,
+            -40
+          ],
+          "contactsSha256": "9e0d5e8e0ddf1b35837da4d4ec1a6a2510b3daffd61fe7324d8ff30c8e1f2ae5",
+          "flag": 3,
+          "id": 60,
+          "kind": 1,
+          "left": 105
+        },
+        {
+          "amount": 105,
+          "center": [
+            40,
+            -50
+          ],
+          "contactsSha256": "c55fbf463bf7131381c39ba9a6a91e5bd3773401ea41f921dadaa4fa9bbfca24",
+          "flag": 4,
+          "id": 61,
+          "kind": 1,
+          "left": 105
+        },
+        {
+          "amount": 105,
+          "center": [
+            40,
+            50
+          ],
+          "contactsSha256": "396e324544e7cbf4d25e9d4e2e7199592d0679a04b0f8d68d20b62c7b514e88e",
+          "flag": 1,
+          "id": 62,
+          "kind": 1,
+          "left": 105
+        },
+        {
+          "amount": 105,
+          "center": [
+            -50,
+            40
+          ],
+          "contactsSha256": "f4f4b463d227ef1892c7cf4166f65d740f14b4080eec9f5f676206051868350e",
+          "flag": 2,
+          "id": 63,
+          "kind": 1,
+          "left": 105
+        },
+        {
+          "amount": 105,
+          "center": [
+            -40,
+            -50
+          ],
+          "contactsSha256": "19d5c15a066a3edb238f8341aca578318d3bff65c19f7875ec238f48f4e7b38c",
+          "flag": 3,
+          "id": 64,
+          "kind": 1,
+          "left": 105
+        },
+        {
+          "amount": 105,
+          "center": [
+            50,
+            -40
+          ],
+          "contactsSha256": "f118d94e822f53ad7468caff02859fbf9b570f1dee35d966bffa1c8a6f58b686",
+          "flag": 4,
+          "id": 65,
+          "kind": 1,
+          "left": 105
+        },
+        {
+          "amount": 90,
+          "center": [
+            55,
+            41
+          ],
+          "contactsSha256": "30d479f01aa27c20cebdc8d10c63d972f081298f75f1ae3e8626c8b4b8be1691",
+          "flag": 1,
+          "id": 66,
+          "kind": 0,
+          "left": 90
+        },
+        {
+          "amount": 90,
+          "center": [
+            -41,
+            55
+          ],
+          "contactsSha256": "179e361fc2881ab519f866ecd48001f5d1584712b28bf565c64b6d12e71ba1b7",
+          "flag": 2,
+          "id": 67,
+          "kind": 0,
+          "left": 90
+        },
+        {
+          "amount": 90,
+          "center": [
+            -55,
+            -41
+          ],
+          "contactsSha256": "02129976e621a31b87996b4b51435f2037cf9df97a850b1ad4b8c9441bef6621",
+          "flag": 3,
+          "id": 68,
+          "kind": 0,
+          "left": 90
+        },
+        {
+          "amount": 90,
+          "center": [
+            41,
+            -55
+          ],
+          "contactsSha256": "2437a6b610a869b020abb17c644615b8204289bcc029dbb3462bb8f32d89d165",
+          "flag": 4,
+          "id": 69,
+          "kind": 0,
+          "left": 90
+        },
+        {
+          "amount": 90,
+          "center": [
+            41,
+            55
+          ],
+          "contactsSha256": "f34152cbf7e709fc6e7757f4420f42d71fda4de4a27d65e500e5d5924e549116",
+          "flag": 1,
+          "id": 70,
+          "kind": 0,
+          "left": 90
+        },
+        {
+          "amount": 90,
+          "center": [
+            -55,
+            41
+          ],
+          "contactsSha256": "8958b6db4614c783fd18b89ffd1ab2685670b00d96ab6429cf6e736e456a3976",
+          "flag": 2,
+          "id": 71,
+          "kind": 0,
+          "left": 90
+        },
+        {
+          "amount": 90,
+          "center": [
+            -41,
+            -55
+          ],
+          "contactsSha256": "76993dc06551ae0d2b6618c9b4144ad96579f51fb877f907fb6bfbe2f4d2d28a",
+          "flag": 3,
+          "id": 72,
+          "kind": 0,
+          "left": 90
+        },
+        {
+          "amount": 90,
+          "center": [
+            55,
+            -41
+          ],
+          "contactsSha256": "b95df846816b684d7c74fc4da9b05de25275db4736e517e91e186921da988599",
+          "flag": 4,
+          "id": 73,
+          "kind": 0,
+          "left": 90
+        },
+        {
+          "amount": 65,
+          "center": [
+            52,
+            52
+          ],
+          "contactsSha256": "303766697d14eb79054ebaef1a55f04eae86806129a3353d3d88bb17e3b8a992",
+          "flag": 1,
+          "id": 74,
+          "kind": 2,
+          "left": 65
+        },
+        {
+          "amount": 65,
+          "center": [
+            -52,
+            52
+          ],
+          "contactsSha256": "e988c8454d508c170f83713ae59195ed8ce0b6f718b0da8c4388b48873ad595a",
+          "flag": 2,
+          "id": 75,
+          "kind": 2,
+          "left": 65
+        },
+        {
+          "amount": 65,
+          "center": [
+            -52,
+            -52
+          ],
+          "contactsSha256": "755c907e428768c9216fca46675d7493555e2dd0de890cee60c72777eab0d817",
+          "flag": 3,
+          "id": 76,
+          "kind": 2,
+          "left": 65
+        },
+        {
+          "amount": 65,
+          "center": [
+            52,
+            -52
+          ],
+          "contactsSha256": "ea12c38ee1f8dfa26d4a03aa8af77b11d8b95ff4b93c7bbe6243a880da018526",
+          "flag": 4,
+          "id": 77,
+          "kind": 2,
+          "left": 65
+        }
+      ],
+      "focus": [
+        60.311153411865234,
+        -6.328188896179199
+      ],
+      "layoutVariant": "crossroads_timber_frontier",
+      "mapIdentity": "v15_civic_crossroads_4p_geometry_v1",
+      "mapRadius": 128,
+      "modelIdentity": "v17_civic_crossroads_timber_model_4p_v1-fields",
+      "modelSha256": "5799a8b7814e89e3372c091823110fcc04c1c5e0044d419495cb3876c3143d04",
+      "ownFlags": [],
+      "ownSites": [],
+      "ownTroops": [
+        {
+          "goal": [
+            60,
+            4
+          ],
+          "hp": 95,
+          "id": 8,
+          "kind": "spear",
+          "mode": "idle",
+          "pos": [
+            60,
+            4
+          ]
+        },
+        {
+          "goal": [
+            67,
+            -4
+          ],
+          "hp": 66,
+          "id": 9,
+          "kind": "bow",
+          "mode": "idle",
+          "pos": [
+            67,
+            -4
+          ]
+        }
+      ],
+      "player0Bank": [
+        115,
+        118,
+        24
+      ],
+      "pledges": [],
+      "rawSha256": "653c5e54f419aaa4c0d9b00592bde2846ca81f3cc69969b0e7e0489c4dad1215",
+      "sessionBuildSha256": "59dd416819ade6f4b4ade31b27f9fb8625394be18bb540b1fb413b9cd4f1c944",
+      "sessionFormat": "valley-crown-session-civic-crossroads-timber-secure-composition-v1",
+      "sessionSha256": "c5d03b1d9a307ae80393ed7ca8db5a07b9b60bdf5d5d0df4eb4515b817d55719",
+      "storageBytes": 30304,
+      "storageSha256": "56b1299e14bd71219c20106ff74294980a8cc5a9b96878942bddfebcc16a138e",
+      "ticks": 53,
+      "version": 3,
+      "viewBuildSha256": "64a0c18307fcd17d67ab96945cf4a310a24f6df2229557dcad67484a7071f4b8",
+      "viewFormat": "valley-crown-view-civic-crossroads-timber-product-v1",
+      "viewSha256": "d3b350998bcab03b850be4a247666453af4dc8db1a58561602e45aeddfb33a4c",
+      "workerIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "zoom": 29
+    }
+  },
+  "actual_static_no_injection_pending": true,
+  "public": false,
+  "release_ready": false,
+  "schema": "vc-r268d-actual-safe-device-recovery-scoped-admission-v1"
+}
