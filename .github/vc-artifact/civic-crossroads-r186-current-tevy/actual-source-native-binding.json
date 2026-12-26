@@ -1,0 +1,95 @@
+{
+  "actual_commit_sha": "d077a850467fd69c93abd69e0dc34aa96f03ccf439ec106a4bd313d1a409b03d",
+  "actual_full_tree_readback_sha": "c483a15b43f2045e04d431b60d8b97c931ce0d869925a2971f85444bab9002e7",
+  "actual_ref_sha": "8c1c25fb2627ac34b19f94e9c1bf6cd8622ac83ba42517ba724b7cfc00e41599",
+  "actual_source_commit": "42822a6d235dc3b7ffaa3374dac73625776ea5dc",
+  "actual_source_tree": "4ac6a9cc8961783ecffecfde2894a7f179307a8b",
+  "added": 4,
+  "current_commit_receipt_sha": "ac0e9ef40a338ab019692f3952937d0f5c43002c7224bceaa5dd036f820db643",
+  "current_main": "23c325b04acc570f74f0fc318a36d2f92e6d17ef",
+  "current_main_leaves": 5219,
+  "current_main_tree": "b1379b32184e7002b1f3509843e6f507de3a5094",
+  "current_rebuild_tree": "d32dfb450a3277c94e1cda84bf6176d683046de4",
+  "current_recursive_tree_receipt_sha": "8fc0ef270a5b6763960c38a951e51ec3cf23fb5e66d1da828d83c46e28c227e7",
+  "current_ref_receipt_sha": "36a48f212805f6e96bdb3494f8ee70750041cb9a8b573e9ac0fb22d38e7f02e0",
+  "default_host_absent_no_bridge": true,
+  "deleted": 0,
+  "native_arm": {
+    "actual_pass_checks": 184,
+    "lineage": 3,
+    "native_log_sha256": "e0438a73b7ca8b89db765475b3479dd7d983f63d5785816ba75811419a544008",
+    "pck_sha256": "05f2afd0edcce944a27e908198015a9398b460e075dbf54b7f9fe9272a6dddb5",
+    "receipt_sha256": "5f507b6cd910eef7ad216e453b1480a3e69f96489d7331dfbe28ac4e0604ba24"
+  },
+  "native_checks": 184,
+  "new_uid": {
+    "frontier_v22_current_terrain_authority.gd.uid": {
+      "bytes": 20,
+      "engine_roundtrip": false,
+      "id": "2934013435862297406",
+      "nonce": 0,
+      "sha256": "ee4e4a0bd941af91c1d15106a4fb2a75269c8816cc2744e503133ee5ec931e2f",
+      "source": "frontier_v22_current_terrain_authority.gd",
+      "uid": "uid://bh2i1jfhfugtq"
+    },
+    "frontier_v22_tevy_settlement_authority.gd.uid": {
+      "bytes": 19,
+      "engine_roundtrip": false,
+      "id": "800728635491701114",
+      "nonce": 0,
+      "sha256": "7f34236c598830a604106c2c2925dc280e2ebd0d6782a024857c42dc124dd8bc",
+      "source": "frontier_v22_tevy_settlement_authority.gd",
+      "uid": "uid://ln45bqsd3wco"
+    }
+  },
+  "official_exact_46_prior_scene_bytes_required": true,
+  "official_expected_changed_existing_PCK_entries": [
+    ".godot/uid_cache.bin",
+    "frontier_v21_crossroads_webgpu_bridge.gdc"
+  ],
+  "official_expected_new_PCK_entries": [
+    "frontier_v22_current_terrain_authority.gd.remap",
+    "frontier_v22_current_terrain_authority.gdc",
+    "frontier_v22_tevy_settlement_authority.gd.remap",
+    "frontier_v22_tevy_settlement_authority.gdc"
+  ],
+  "official_expected_pck_entries": 1747,
+  "official_expected_uid_count": 842,
+  "official_expected_unchanged_other_old_PCK_entries": 1741,
+  "preserved_old_leaves": 5218,
+  "prior_authoritative_model_ai_slots_unchanged": true,
+  "publication": false,
+  "qa_script_excluded": true,
+  "replaced": 1,
+  "reserved_nonruntime_3": {
+    "tests/frontier_team_landmark_art_contract.gd.uid": {
+      "bytes": 20,
+      "git_blob": "18c3a8f5b0b494202a93a86070dbeadd22a8f6c8",
+      "id": "7877575359216258924",
+      "sha256": "d7c4f1080ab4ee5a7bc212cee8c5d7e3770b1548fa5350cf38bfe592185105ad",
+      "uid": "uid://dkh7rru6i2k5q"
+    },
+    "tests/frontier_team_open_ground_contract.gd.uid": {
+      "bytes": 20,
+      "git_blob": "17820eaa79fd2baa70eb1c1967884f9ee546b0a5",
+      "id": "4601068464992994356",
+      "sha256": "71dd4f97edb531a0e3517c44c8662d0f350b56b1e046eac694131e505e80b01a",
+      "uid": "uid://b6s16p0xhcuf1"
+    },
+    "tests/frontier_team_self_builder_hint_contract.gd.uid": {
+      "bytes": 19,
+      "git_blob": "bbe527940e139ab6c020eb23636811a95c2c30fe",
+      "id": "1923518774789943488",
+      "sha256": "4916fcdbfc6f3608daadebc11d5ce493f1cdc5bab79df284c335010c11035de0",
+      "uid": "uid://2n1cquyakrue"
+    }
+  },
+  "reserved_uid_count_actual": 840,
+  "source_delta_sha": "d57d9b9c665838f247a667f980569b4538df07059d170b78dd9ef8326341a227",
+  "source_manifest_sha": "50b51fa086c44c11b4e2e0c0139f494238a803ef7c23f9e1d745f6f9be0b5d46",
+  "status": "PROSPECTIVE_SOURCE_ONLY_ACTUAL_NATIVE_4P_184_CHECKS",
+  "target_leaves": 5223,
+  "target_rebuild_tree": "6b3ee0c0a9ec9bb907e5b3756613ab6cecbf43c5",
+  "target_tree_if_exact_lease_unchanged": "4ac6a9cc8961783ecffecfde2894a7f179307a8b",
+  "tree_request_sha": "fca3b42f8bd5b89143ae4df7cf69758219ba9e454cb5a5d5a4d9d5e4ce90e1a7"
+}
