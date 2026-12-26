@@ -1,0 +1,102 @@
+{
+  "actual_ash_canonical_source_material_only_delta": true,
+  "actual_avoid_duplicate_glb_bytes": 3770528,
+  "actual_gpu_material_reuse_pending": true,
+  "actual_other_rows": [
+    {
+      "actual_buffer_view_count": 57,
+      "actual_container_padding_delta_offsets": [
+        75446,
+        75447
+      ],
+      "actual_glb_sha256": "600c86134f4e028160373c7b861f22a104cee106d2d5149aca60f6f38b4d2d67",
+      "actual_json_changed_keys": [],
+      "actual_only_material_base_color_factor_rows": [],
+      "actual_same_all_bufferViews": true,
+      "actual_site": 9
+    },
+    {
+      "actual_buffer_view_count": 57,
+      "actual_container_padding_delta_offsets": [
+        75446,
+        75447
+      ],
+      "actual_glb_sha256": "be535bf1e3885d60e174bc8f4a7ce97538b7ddbdc2d455bbb239099a54e218b1",
+      "actual_json_changed_keys": [
+        "materials"
+      ],
+      "actual_only_material_base_color_factor_rows": [
+        {
+          "ash_baseColorFactor": [
+            0.890005350112915,
+            0.6559306383132935,
+            0.4479883313179016,
+            1.0
+          ],
+          "material_index": 0,
+          "material_name": "Timber",
+          "warden_baseColorFactor": [
+            0.807345986366272,
+            0.7677688002586365,
+            0.6559306383132935,
+            1.0
+          ]
+        },
+        {
+          "ash_baseColorFactor": [
+            0.890005350112915,
+            0.6559306383132935,
+            0.4479883313179016,
+            1.0
+          ],
+          "material_index": 1,
+          "material_name": "Boards",
+          "warden_baseColorFactor": [
+            0.807345986366272,
+            0.7677688002586365,
+            0.6559306383132935,
+            1.0
+          ]
+        },
+        {
+          "ash_baseColorFactor": [
+            0.3495965600013733,
+            0.14482107758522034,
+            0.04970656335353851,
+            1.0
+          ],
+          "material_index": 2,
+          "material_name": "Door_Wood",
+          "warden_baseColorFactor": [
+            0.3179977834224701,
+            0.16801713407039642,
+            0.06979238986968994,
+            1.0
+          ]
+        },
+        {
+          "ash_baseColorFactor": [
+            0.890005350112915,
+            0.6559306383132935,
+            0.4479883313179016,
+            1.0
+          ],
+          "material_index": 8,
+          "material_name": "Boards2",
+          "warden_baseColorFactor": [
+            0.807345986366272,
+            0.7677688002586365,
+            0.6559306383132935,
+            1.0
+          ]
+        }
+      ],
+      "actual_same_all_bufferViews": true,
+      "actual_site": 10
+    }
+  ],
+  "actual_source_geometry_and_texture_semantics_identical_across_sites": true,
+  "actual_warden_site8_source_sha256": "5beea3d1d54f057e4713591ed72b6c7ed3c903604ee7ea6bbe14e0291778ecc0",
+  "public": false,
+  "schema": "vc-actual-current-stable-source-semantic-dedup/1"
+}

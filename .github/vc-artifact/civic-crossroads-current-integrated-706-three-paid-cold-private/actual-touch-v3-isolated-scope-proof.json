@@ -1,0 +1,56 @@
+{
+  "actual_archive_sha256": "7f91546bd708c9fdd41300948ff32e9e0ce0147bd5c3ad905a53642c440e5d33",
+  "actual_artifact": 17916326859,
+  "actual_cancel_and_resume_no_rewrite": true,
+  "actual_lifecycle_complete": true,
+  "actual_native_accepted_exact_worker": true,
+  "actual_negative_controls": [
+    "drag",
+    "cancel",
+    "multitouch"
+  ],
+  "actual_no_historical_packet_committed": true,
+  "actual_no_paid_or_cold": true,
+  "actual_qualified_lifecycle_controls": [
+    {
+      "action": "pause",
+      "mode": "touch"
+    },
+    {
+      "action": "request_save",
+      "mode": "touch"
+    },
+    {
+      "action": "cancel_save",
+      "mode": "touch"
+    },
+    {
+      "action": "request_save",
+      "mode": "touch"
+    },
+    {
+      "action": "confirm_save",
+      "mode": "touch"
+    },
+    {
+      "action": "request_save",
+      "mode": "mouse"
+    },
+    {
+      "action": "cancel_save",
+      "mode": "keyboard"
+    },
+    {
+      "action": "resume",
+      "mode": "touch"
+    }
+  ],
+  "actual_receipt_sha256": "466137d76d8c30c15e8462ad26024ff08a7dc07dcd36d2ed6d675cd056d0e164",
+  "actual_typed_save": {
+    "bytes": 30136,
+    "requestId": 7,
+    "sha256": "2d4d776b3d6465ac6c4ebe60ae42bc75299e924b44c2ca6e6c64b4b3ab85c2bc"
+  },
+  "actual_worker_strict_scope_hold": true,
+  "public": false
+}

@@ -1,0 +1,387 @@
+{
+  "actual_changed_from_base": 33,
+  "actual_previous_main_leaf_readback_source": "38a355c",
+  "actual_sources": {
+    "assets/mounted-current/ACTUAL-STABLE-INDEPENDENT-AUDIT.json": {
+      "git_blob": "97608d6a0b85f6c79d9a5ed7f406890dd25eaf3f",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-current-public-safe-mounted-real-12m-webgpu-pair-private/candidate-assets/ACTUAL-STABLE-INDEPENDENT-AUDIT.json",
+      "row": {
+        "bytes": 12184,
+        "sha256": "37487b9a902012fd32e2cd488f807a2f7897667c40aec03c78cad38dd923917a"
+      }
+    },
+    "assets/mounted-current/ACTUAL-STABLE-SEMANTIC-DEDUP.json": {
+      "kind": "overlay",
+      "old": null,
+      "path": "overlay/assets/mounted-current/ACTUAL-STABLE-SEMANTIC-DEDUP.json",
+      "row": {
+        "bytes": 2922,
+        "sha256": "bff468eb957934387670b9afd2ed2f254a181519572f6723ba3eceecee744a61"
+      }
+    },
+    "assets/mounted-current/ACTUAL-STABLE-SOURCE-MATRIX.json": {
+      "git_blob": "56a0700ae4d9d20cdb7e1c497486c61624f7d4ba",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-current-stable-construction-soil-webgpu-frozen-private/ACTUAL-STABLE-SOURCE-MATRIX-PASS.json",
+      "row": {
+        "bytes": 34781,
+        "sha256": "d61bb0e67edea6496731ca62ad3a64347a7d2ff34a96a2cd7a7c645beb0947bd"
+      }
+    },
+    "assets/mounted-current/ASSET-CREDITS.md": {
+      "git_blob": "ef6e955e984b4e027640319cb2e4d8c95d5e9807",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-current-public-safe-mounted-real-12m-webgpu-pair-private/candidate-assets/ASSET-CREDITS.md",
+      "row": {
+        "bytes": 12752,
+        "sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e"
+      }
+    },
+    "assets/mounted-current/CC0-CREATOR-PROVENANCE.json": {
+      "git_blob": "da406965d01bc79afa13a5f4c7ad4de2a39cecdd",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-current-public-safe-mounted-real-12m-webgpu-pair-private/candidate-assets/CC0-CREATOR-PROVENANCE.json",
+      "row": {
+        "bytes": 17451,
+        "sha256": "fcd7795fef8ec6d499ea8d61f00ef4dcefd8f1d7bc42ac16c1278b07ad44870f"
+      }
+    },
+    "assets/mounted-current/LICENSE-MESH2MOTION-CC0.MD": {
+      "git_blob": "94ad1fbd6db91a77e2890ebf92c868a1201308a6",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-current-public-safe-mounted-real-12m-webgpu-pair-private/candidate-assets/LICENSE-MESH2MOTION-CC0.MD",
+      "row": {
+        "bytes": 294,
+        "sha256": "52fec1c484df708c16b4c27b2bf0d7f0d3994105c57adc4b9e6f95bcfd9de65f"
+      }
+    },
+    "assets/mounted-current/MOUNTED-SOURCE-LICENSE-CLOSURE.json": {
+      "git_blob": "99788713517e57e87ff0a1b69e42022c1eee8073",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-current-public-safe-mounted-real-12m-webgpu-pair-private/candidate-assets/MOUNTED-SOURCE-LICENSE-CLOSURE.json",
+      "row": {
+        "bytes": 5288,
+        "sha256": "afbc5969d40a3c6da1a78c46342961919b5e3f6ace8b218d92af625f751dea47"
+      }
+    },
+    "assets/mounted-current/ORIGINAL-NATIVE-RIDER-CREDITS.txt": {
+      "git_blob": "fc0311e5c03b23dc988152d4b6cba48edc1a8337",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-current-public-safe-mounted-real-12m-webgpu-pair-private/candidate-assets/ORIGINAL-NATIVE-RIDER-CREDITS.txt",
+      "row": {
+        "bytes": 7377,
+        "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3"
+      }
+    },
+    "assets/mounted-current/horse.glb": {
+      "git_blob": "a158ef6f0677e3a700918ec1d2a4c251b6f1c3b0",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-current-public-safe-mounted-real-12m-webgpu-pair-private/candidate-assets/horse.glb",
+      "row": {
+        "bytes": 3813704,
+        "sha256": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70"
+      }
+    },
+    "assets/mounted-current/original-core.glb": {
+      "artifact": "core",
+      "kind": "artifact-member-by-basename",
+      "member": "original-horse-team0.glb",
+      "old": null,
+      "row": {
+        "bytes": 218608,
+        "sha256": "735936a7d7ce50a045ed75326330ab0f1a32228ee50c3a3f1d31e5b97409b084"
+      }
+    },
+    "assets/mounted-current/rider0.glb": {
+      "kind": "generated-role",
+      "member": "armour-team0.glb",
+      "old": null,
+      "row": {
+        "bytes": 1492360,
+        "sha256": "2af196b0bd7775c2480ba8a768876b9707c07766a9638fa2649224ae64078c7a"
+      }
+    },
+    "assets/mounted-current/rider1.glb": {
+      "kind": "generated-role",
+      "member": "armour-team1.glb",
+      "old": null,
+      "row": {
+        "bytes": 1255272,
+        "sha256": "26d9cf1dd0ae3024d9fcf727d8a97cc1df4560c9560ca6ea8b515a2b9577e758"
+      }
+    },
+    "assets/mounted-current/stable-current-site8.glb": {
+      "artifact": "stable",
+      "kind": "artifact-member",
+      "member": "results/actual-4/stable-current-site8.glb",
+      "old": null,
+      "row": {
+        "bytes": 1885264,
+        "sha256": "5beea3d1d54f057e4713591ed72b6c7ed3c903604ee7ea6bbe14e0291778ecc0"
+      }
+    },
+    "assets/portraits/actual-stable-portrait-source-proof.json": {
+      "git_blob": "a9d45fc3c709d2f2efe8982c6c00e7ac59dc1403",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-r273e-actual-stable-icon-priced-premium-pair/actual-stable-portrait-source-proof.json",
+      "row": {
+        "bytes": 1481,
+        "sha256": "e770a77c91ddbe1764b720d555b05b380e18ad1c78f3a2bf8dd467ab35448135"
+      }
+    },
+    "assets/portraits/icons/stable-current-webgpu.png": {
+      "artifact": "stable-icon",
+      "kind": "artifact-member-by-basename",
+      "member": "offscreen-readback.png",
+      "old": null,
+      "row": {
+        "bytes": 42877,
+        "sha256": "0beac8f9631a6cd39b398c496b002d3291b6bac66908f9bbdd3739cc81c62ba1"
+      }
+    },
+    "assets/verified-assets.json": {
+      "kind": "overlay",
+      "old": {
+        "bytes": 17838,
+        "sha256": "29e1583c5181e58275fd2809797537f3800ef231969c8592fc6074bd16cc63dc"
+      },
+      "path": "overlay/assets/verified-assets.json",
+      "row": {
+        "bytes": 20774,
+        "sha256": "1cdbd92950963662e73d75ac54c7764af1e501f438502c3417ed772a7cec3785"
+      }
+    },
+    "index.html": {
+      "kind": "overlay",
+      "old": {
+        "bytes": 6107,
+        "sha256": "f88ab978daeb7bbe7f7d1ce43be0dfcc9905f1c7c843adbb130b62adf0c07e1b"
+      },
+      "path": "overlay/index.html",
+      "row": {
+        "bytes": 6107,
+        "sha256": "a370752c3f08051ff6e6c5da6fbd6a77ca444b5f0d03c91dd0a27f42a4a775d2"
+      }
+    },
+    "index.pck": {
+      "kind": "pending-final-official-pck",
+      "old": {
+        "bytes": 57943292,
+        "sha256": "b902f84a94ca1f6993ca6db53955fad9351784a388a986720e670b9948661286"
+      },
+      "row": {
+        "bytes": 57943244,
+        "sha256": "ffc4b73191bd1a17f3cdf82a21dc7ab96c7a996538aee80e675e43cc14e286f3"
+      }
+    },
+    "runtime/battle-console-portraits.mjs": {
+      "git_blob": "104376aee0e9f44e7a999194c052db0852a74ebd",
+      "kind": "repository-blob",
+      "old": {
+        "bytes": 21556,
+        "sha256": "9afd2f3a457616d89825d9fe37d1545ca8db9582c00113ca2f98efc68b949d15"
+      },
+      "path": ".github/vc-artifact/civic-crossroads-current-native-touch-up-lifecycle-v3-private/battle-console-portraits.mjs",
+      "row": {
+        "bytes": 25412,
+        "sha256": "02e200f66c9657adf6f680249c62261a68e611bacd48f3e0a49b04a3bd34d081"
+      }
+    },
+    "runtime/current-barracks-pilot.mjs": {
+      "kind": "overlay",
+      "old": {
+        "bytes": 4167,
+        "sha256": "e5d4690515ea42ace188fe83d6f80c9e2fee57f520fd043f4c36f3d0698bbcb9"
+      },
+      "path": "overlay/runtime/current-barracks-pilot.mjs",
+      "row": {
+        "bytes": 4777,
+        "sha256": "7e438a26b29a0888395175318204704784a1efbac4a8833ef94933a982941357"
+      }
+    },
+    "runtime/current-paid-stable-source.mjs": {
+      "kind": "overlay",
+      "old": null,
+      "path": "overlay/runtime/current-paid-stable-source.mjs",
+      "row": {
+        "bytes": 5008,
+        "sha256": "662a55d1c831aa75c4359e8ffd40ee53921256086bb25ded6ac77f7f73805ec8"
+      }
+    },
+    "runtime/current-public-safe-mounted-role.mjs": {
+      "git_blob": "6e9cf73f935f841a2932e443e71b93f37264fa1b",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-current-public-safe-mounted-real-12m-webgpu-pair-private/runtime/current-public-safe-mounted-role.mjs",
+      "row": {
+        "bytes": 13910,
+        "sha256": "cf551a88fe69a0036aa78985c33e45cbe2a8a897e2417a599ec22f07d8ff2321"
+      }
+    },
+    "runtime/current-terrain-pbr-r193.mjs": {
+      "git_blob": "1d88244ea94c1a1c9fea91d5e831dd4e98da7b3f",
+      "kind": "repository-blob",
+      "old": {
+        "bytes": 13224,
+        "sha256": "ac418f06a334c9fa3fc917cd53b87e508024b7f0e46c74090368f694bfbe233b"
+      },
+      "path": ".github/vc-artifact/civic-crossroads-r276-frozen-landscape-ecotone-private-capture-r2/current-terrain-pbr-r193.mjs",
+      "row": {
+        "bytes": 14557,
+        "sha256": "0c0e1bf9296c520950a1d3dcb1788384c8c6840e613525e173f9f8b33eb51a4c"
+      }
+    },
+    "runtime/dynamic-battle-scene.mjs": {
+      "kind": "overlay",
+      "old": {
+        "bytes": 27028,
+        "sha256": "d98e151e6965f4a7a9e330a88efdd4a0f38df4616971ce529c26c78931550907"
+      },
+      "path": "overlay/runtime/dynamic-battle-scene.mjs",
+      "row": {
+        "bytes": 33053,
+        "sha256": "6c69e09fdc505fc6ef637b0f418eb7c0ec0c188488a8a154949bf1cdd2dcd3b0"
+      }
+    },
+    "runtime/hosted-integrate.mjs": {
+      "kind": "overlay",
+      "old": {
+        "bytes": 9759,
+        "sha256": "62bfc17d37362ecafc181e43dad682ab55edb55fe4185d58d6ca349957dd1c52"
+      },
+      "path": "overlay/runtime/hosted-integrate.mjs",
+      "row": {
+        "bytes": 9971,
+        "sha256": "1b283cc391b5d42a4564b431f903083c1f13aa45f7b5b5b0cc4c51a122d63505"
+      }
+    },
+    "runtime/mature-garrison-frontage.mjs": {
+      "git_blob": "c3d0935c2695c78b1eeab18d62aa36600fc1143a",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-v4-mature-garrison-warden-detail-webgpu-replay/candidate-mature-garrison-frontage.mjs",
+      "row": {
+        "bytes": 6060,
+        "sha256": "3413f7d0608e315c87a935345682184306f01170c5d23db6cd67993fb7dac8f0"
+      }
+    },
+    "runtime/mature-garrison-geometry.mjs": {
+      "git_blob": "08bd4baa09e3d61efee4c4ab66847cc304e9be12",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-v4-mature-garrison-warden-detail-webgpu-replay/candidate-mature-garrison-geometry.mjs",
+      "row": {
+        "bytes": 11638,
+        "sha256": "5f00d8ae689a2dd925d488959e90f97fb48dad11742bdb9726c4504c97a512b7"
+      }
+    },
+    "runtime/mature-house-frontage-geometry.mjs": {
+      "git_blob": "46a288f365f2e5aaa46d8d672f32984cab5ae6f8",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-v4-mature-garrison-warden-detail-webgpu-replay/mature-house-frontage-geometry.mjs",
+      "row": {
+        "bytes": 7998,
+        "sha256": "b175371e24a1ab0478826b1d09836b1c70996795bb7d6f5b29a2bc2bc187f405"
+      }
+    },
+    "runtime/mature-house-frontage.mjs": {
+      "git_blob": "b725f527290aba1bc30c8b1ab0083d017f105d66",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-v4-mature-garrison-warden-detail-webgpu-replay/mature-house-frontage.mjs",
+      "row": {
+        "bytes": 5930,
+        "sha256": "5f0c6ecfef0921d368b7fbc321f74617e7dd5873ba2bd847e5fd7bece1e9d730"
+      }
+    },
+    "runtime/tevy-pilot.mjs": {
+      "kind": "overlay",
+      "old": {
+        "bytes": 9959,
+        "sha256": "b5041e0c884806710a5346d21fc099e77d79a0ef79d9cab008ecedddca6c4df9"
+      },
+      "path": "overlay/runtime/tevy-pilot.mjs",
+      "row": {
+        "bytes": 11232,
+        "sha256": "591f02a531bb060a5cc53e320c8128b11ce49e394151e3aa4a951507ce6275a2"
+      }
+    },
+    "runtime/verified-command-portraits-stable.mjs": {
+      "git_blob": "bcb98c10012eac73e42c7b39c61f348291d285a9",
+      "kind": "repository-blob",
+      "old": null,
+      "path": ".github/vc-artifact/civic-crossroads-r273e-actual-stable-icon-priced-premium-pair/verified-command-portraits-stable.mjs",
+      "row": {
+        "bytes": 2847,
+        "sha256": "a44cadbd29bd2f99384210afb1882292c492de3611f0b94a22c14a41505a93b7"
+      }
+    },
+    "vc-launch.js": {
+      "kind": "overlay",
+      "old": {
+        "bytes": 49508,
+        "sha256": "e3b410a0c560811371a3658995967ce13e770479f403c59730135ece128f40e6"
+      },
+      "path": "overlay/vc-launch.js",
+      "row": {
+        "bytes": 53334,
+        "sha256": "c870fbd439e5da56fb2e26bd41cfd5d4fd918fdd1db140349c28e4627b9c9eef"
+      }
+    },
+    "vc-static-config.js": {
+      "kind": "overlay",
+      "old": {
+        "bytes": 13386,
+        "sha256": "00d9735a936af6d0574c29c4f0c3bfeeacef0b970e754e3da152ce1bc546d059"
+      },
+      "path": "overlay/vc-static-config.js",
+      "row": {
+        "bytes": 15463,
+        "sha256": "8aecbcfb5d112bccc9d94233d338a0a5e688b2e6158a1bec17756b1341ca9d99"
+      }
+    }
+  },
+  "artifact_sources": {
+    "core": {
+      "bytes": 106100,
+      "id": 17901939561,
+      "job": 160536316640,
+      "run": 51923570517,
+      "sha256": "825d1cb14c9f81c606c19e5d9a8d90532d89608c7798acbfdce10f2024a5770f",
+      "source": "f08f6fd722586fc5d9b116562db8fd2d4e1ee91a"
+    },
+    "stable": {
+      "bytes": 3437066,
+      "id": 17912024047,
+      "job": 160614639405,
+      "run": 51948439691,
+      "sha256": "92b2cd54a953298754bc396708d38d8f0aedaebcd4846b4700d0cc36a1fc2bbb",
+      "source": "a85740f7a35c4b27b50e2dbde938d0c70cb3a47e"
+    },
+    "stable-icon": {
+      "bytes": 47261,
+      "id": 17913831381,
+      "job": 160626211966,
+      "run": 51952146457,
+      "sha256": "40466d7fdedb40f1aeec47797c88be43cbd3e4c88203b223c9a96b8c329d1612",
+      "source": "e1baaa7ab6da7c59ec3644650bdf947708492b0a"
+    }
+  },
+  "guarded_706_manifest_sha256": "500038274dcd9fdaebf69c870227cbaf7bd4961954f71571e453c8b2412f1267",
+  "native_final_donor_pending": true,
+  "prior_684_manifest_sha256": "6c98311df70cae8c6713baf716edf822deb8b81c2ec46c1cb3a000ac421c2a39",
+  "public": false,
+  "reviewed_role_helper": ".github/vc-artifact/civic-crossroads-current-public-safe-mounted-real-12m-webgpu-pair-private/materialize_exact_licensed_roles.py",
+  "schema": "vc-current-integrated-706-guarded-source-origin-pins/1"
+}

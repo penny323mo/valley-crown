@@ -1,0 +1,43 @@
+{
+  "actual_full_prior_703_exact": true,
+  "actual_integrated_live_browser_pending": true,
+  "actual_new_three_sources": {
+    "runtime/current-terrain-pbr-r193.mjs": {
+      "new": {
+        "bytes": 14557,
+        "sha256": "0c0e1bf9296c520950a1d3dcb1788384c8c6840e613525e173f9f8b33eb51a4c"
+      },
+      "old": {
+        "bytes": 13224,
+        "sha256": "ac418f06a334c9fa3fc917cd53b87e508024b7f0e46c74090368f694bfbe233b"
+      }
+    },
+    "runtime/mature-garrison-frontage.mjs": {
+      "new": {
+        "bytes": 6060,
+        "sha256": "3413f7d0608e315c87a935345682184306f01170c5d23db6cd67993fb7dac8f0"
+      },
+      "old": {
+        "bytes": 4155,
+        "sha256": "6acd72c5ae6c670bab917aa79e8c5f8cc89fa4d05db4e6183471cdaece12e440"
+      }
+    },
+    "runtime/mature-garrison-geometry.mjs": {
+      "new": {
+        "bytes": 11638,
+        "sha256": "5f00d8ae689a2dd925d488959e90f97fb48dad11742bdb9726c4504c97a512b7"
+      },
+      "old": {
+        "bytes": 7132,
+        "sha256": "a9efb8ce45b611f636391a3aa9c02346ff6be6cb57414447a11b25aafe67e8ba"
+      }
+    }
+  },
+  "actual_root_visual_admission": true,
+  "garrison_private_actual_pair_artifact": 17917191263,
+  "garrison_private_actual_pair_audit_sha256": "9de6c938f57b3476dab369615cb9a0d2e7463e050a820069578438cd464c0a32",
+  "public": false,
+  "schema": "vc-integrated-current-actual-art-three-source-delta/1",
+  "terrain_private_actual_pair_artifact": 17917265828,
+  "terrain_private_actual_pair_receipt_sha256": "31d982e04844fc65cf01cc844a574aecba104d47d5d98d3c12500f7fcdc24d6f"
+}
