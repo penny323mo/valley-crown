@@ -1,0 +1,79 @@
+{
+  "actual_hosted_independent_audit_sha256": "ccd3a4af6b20d660f621f0d809200be912929f92f434f2f36bfecc0e56641028",
+  "actual_original_factory_native_source_only": true,
+  "actual_original_receipt_sha256": "3f56fd6a174a3b834e1d1da35d14e91c2f7f62650572fad0497e83fc4ef4bcfa",
+  "actual_source_native_log_sha256": "1113e930058687903b8579e9134cd6b1d0badb26efbc1b264aa6e2e63bf3c007",
+  "artifact": 17901939561,
+  "external_horse_license_claim": false,
+  "gameplay_rendered": false,
+  "job": 160536316640,
+  "outer_bytes": 106100,
+  "outer_sha256": "825d1cb14c9f81c606c19e5d9a8d90532d89608c7798acbfdce10f2024a5770f",
+  "public": false,
+  "rows": [
+    {
+      "actual_bytes": 218608,
+      "actual_candidate_new_total_triangles_if_whole_licensed_rider": 8277,
+      "actual_glb_sha256": "735936a7d7ce50a045ed75326330ab0f1a32228ee50c3a3f1d31e5b97409b084",
+      "actual_native_source_triangles": 4178,
+      "actual_native_toy_rider_subtree_triangles": 2100,
+      "actual_original_factory_audited": true,
+      "actual_retained_original_horse_triangles": 2078,
+      "actual_source_animation_channels": {
+        "attack": 102,
+        "idle": 102,
+        "walk": 102
+      },
+      "actual_source_geometry_materials_verified": true,
+      "actual_source_node_paths": {
+        "mount_body": "Part_0001__Node3D_3",
+        "mount_grip": "Part_0001__Node3D_3/Part_0017__Node3D_18/Part_0030_LanceGrip",
+        "mount_lance": "Part_0001__Node3D_3/Part_0017__Node3D_18/Part_0030_LanceGrip/Part_0032_Lance",
+        "mount_rider": "Part_0001__Node3D_3/Part_0017__Node3D_18"
+      },
+      "actual_source_original_mesh_instances": 30,
+      "actual_toy_rider_subtree_channels": {
+        "attack": 51,
+        "idle": 51,
+        "walk": 51
+      },
+      "file": "original-horse-team0.glb",
+      "licensed_external_horse_used": false,
+      "original_authored_sculpture": true,
+      "team": 0
+    },
+    {
+      "actual_bytes": 218616,
+      "actual_candidate_new_total_triangles_if_whole_licensed_rider": 8277,
+      "actual_glb_sha256": "d9ca5ef6b21a75539e12532f70a26c24fd118b4d0ae866da70b0bba91c1d2bc4",
+      "actual_native_source_triangles": 4178,
+      "actual_native_toy_rider_subtree_triangles": 2100,
+      "actual_original_factory_audited": true,
+      "actual_retained_original_horse_triangles": 2078,
+      "actual_source_animation_channels": {
+        "attack": 102,
+        "idle": 102,
+        "walk": 102
+      },
+      "actual_source_geometry_materials_verified": true,
+      "actual_source_node_paths": {
+        "mount_body": "Part_0001__Node3D_37",
+        "mount_grip": "Part_0001__Node3D_37/Part_0017__Node3D_52/Part_0030_LanceGrip",
+        "mount_lance": "Part_0001__Node3D_37/Part_0017__Node3D_52/Part_0030_LanceGrip/Part_0032_Lance",
+        "mount_rider": "Part_0001__Node3D_37/Part_0017__Node3D_52"
+      },
+      "actual_source_original_mesh_instances": 30,
+      "actual_toy_rider_subtree_channels": {
+        "attack": 51,
+        "idle": 51,
+        "walk": 51
+      },
+      "file": "original-horse-team1.glb",
+      "licensed_external_horse_used": false,
+      "original_authored_sculpture": true,
+      "team": 1
+    }
+  ],
+  "run": 51923570517,
+  "schema": "vc-independent-actual-original-cavalry-source-audit/1"
+}

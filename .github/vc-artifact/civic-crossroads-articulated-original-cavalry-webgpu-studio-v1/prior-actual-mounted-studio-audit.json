@@ -1,0 +1,63 @@
+{
+  "actual_receipt_sha256": "d07618a6ca8c176fbdbc118050c516a00d5a799621c8317fdcab201fd9051bea",
+  "actual_signed_gpu_verified": true,
+  "actual_software_gpu_only": true,
+  "attack_pose_native_equivalence": false,
+  "gameplay": false,
+  "live": false,
+  "outer_bytes": 380091,
+  "outer_sha256": "970671f9c74aff0de72dff3f78c6a98b224709fb893b176f5d832dd6678c301e",
+  "pairs": [
+    {
+      "actual_changed_gt8": 11647,
+      "actual_idle_or_walk_source_retained": true,
+      "mode": "idle",
+      "new_sha256": "740700bd5f47ce19a03461ad7809a5092e2c9ba20ee068ac28b27484de5aa83f",
+      "new_tracks": 51,
+      "new_triangles": 8277,
+      "old_sha256": "20d5ea462ba7c9c3d15532730b23ae26ab8f9767b9052bbddda95686262dec0c",
+      "old_tracks": 102,
+      "old_triangles": 4178,
+      "team": 0
+    },
+    {
+      "actual_changed_gt8": 11156,
+      "actual_idle_or_walk_source_retained": true,
+      "mode": "walk",
+      "new_sha256": "cb18e3fa12e627c47b95e7c093e32e5e3d2866edc3fcf22bf8beb9d1254bb64e",
+      "new_tracks": 51,
+      "new_triangles": 8277,
+      "old_sha256": "d32572eafb3574135fbc9741af03b6cbc4e6e75a09d219706c7a634f91cbf258",
+      "old_tracks": 102,
+      "old_triangles": 4178,
+      "team": 0
+    },
+    {
+      "actual_changed_gt8": 11659,
+      "actual_idle_or_walk_source_retained": true,
+      "mode": "idle",
+      "new_sha256": "d8be6d4acac710d4bd2395f9ee2159851ed4fabb165396979a1696533d28b800",
+      "new_tracks": 51,
+      "new_triangles": 8277,
+      "old_sha256": "d9172bf5bae6a47c4c2ad327359ffb5280df50ba7a3ba684ef228f7b64b5cc11",
+      "old_tracks": 102,
+      "old_triangles": 4178,
+      "team": 1
+    },
+    {
+      "actual_changed_gt8": 11170,
+      "actual_idle_or_walk_source_retained": true,
+      "mode": "walk",
+      "new_sha256": "95e34d2a539486f5ecbc89e6e96ed59cd0b1a7f72f04e34647e424ad6a62574d",
+      "new_tracks": 51,
+      "new_triangles": 8277,
+      "old_sha256": "c68da8112338a507bc16d6781ca82442fede6585e32b62720aaf92007b6bb32a",
+      "old_tracks": 102,
+      "old_triangles": 4178,
+      "team": 1
+    }
+  ],
+  "public": false,
+  "requires_human_visual_review": true,
+  "schema": "vc-independent-actual-private-mounted-cavalry-studio/1"
+}

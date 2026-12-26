@@ -1,0 +1,185 @@
+{
+  "derivative_only": true,
+  "public": false,
+  "rows": [
+    {
+      "actual_source_body_mesh_geometry_unchanged": true,
+      "actual_source_file_sha256": "2af196b0bd7775c2480ba8a768876b9707c07766a9638fa2649224ae64078c7a",
+      "exact_weapon_components": [
+        {
+          "exact_rigid_hand_r": true,
+          "first_triangle": 3265,
+          "last_triangle": 3366,
+          "source_aabb": [
+            [
+              -0.07365855574607849,
+              1.5916240215301514,
+              0.06045584753155708
+            ],
+            [
+              0.21205826103687286,
+              1.8569750785827637,
+              0.09112590551376343
+            ]
+          ],
+          "source_component_disconnected": true,
+          "triangles": 102
+        },
+        {
+          "exact_rigid_hand_r": true,
+          "first_triangle": 3367,
+          "last_triangle": 3374,
+          "source_aabb": [
+            [
+              0.08003108948469162,
+              1.85593843460083,
+              0.07537472993135452
+            ],
+            [
+              0.23747412860393524,
+              2.063175916671753,
+              0.11901696771383286
+            ]
+          ],
+          "source_component_disconnected": true,
+          "triangles": 8
+        },
+        {
+          "exact_rigid_hand_r": true,
+          "first_triangle": 3375,
+          "last_triangle": 3422,
+          "source_aabb": [
+            [
+              -0.05995446816086769,
+              1.6652647256851196,
+              0.046954091638326645
+            ],
+            [
+              0.035665929317474365,
+              1.7734549045562744,
+              0.10206025838851929
+            ]
+          ],
+          "source_component_disconnected": true,
+          "triangles": 48
+        },
+        {
+          "exact_rigid_hand_r": true,
+          "first_triangle": 6151,
+          "last_triangle": 6198,
+          "source_aabb": [
+            [
+              -1.0458471775054932,
+              0.30412259697914124,
+              -0.1236523762345314
+            ],
+            [
+              0.11988072097301483,
+              1.8926559686660767,
+              0.11188726127147675
+            ]
+          ],
+          "source_component_disconnected": true,
+          "triangles": 48
+        }
+      ],
+      "removed_exact_weapon_component_triangles": 206,
+      "retained": 5993,
+      "retained_index_sha256": "c532e466aa7da5c369adbd46ab3762943903f3957c04b74cf34ec1a771a26e92",
+      "source_index_sha256": "4687154535b304e56110b5e6395cce5492c252722b99b1b07946e1224f4e09ed",
+      "source_triangles": 6199,
+      "team": 0
+    },
+    {
+      "actual_source_body_mesh_geometry_unchanged": true,
+      "actual_source_file_sha256": "26d9cf1dd0ae3024d9fcf727d8a97cc1df4560c9560ca6ea8b515a2b9577e758",
+      "exact_weapon_components": [
+        {
+          "exact_rigid_hand_r": true,
+          "first_triangle": 3265,
+          "last_triangle": 3366,
+          "source_aabb": [
+            [
+              -0.07365855574607849,
+              1.5916240215301514,
+              0.06045584753155708
+            ],
+            [
+              0.21205826103687286,
+              1.8569750785827637,
+              0.09112590551376343
+            ]
+          ],
+          "source_component_disconnected": true,
+          "triangles": 102
+        },
+        {
+          "exact_rigid_hand_r": true,
+          "first_triangle": 3367,
+          "last_triangle": 3374,
+          "source_aabb": [
+            [
+              0.08003108948469162,
+              1.85593843460083,
+              0.07537472993135452
+            ],
+            [
+              0.23747412860393524,
+              2.063175916671753,
+              0.11901696771383286
+            ]
+          ],
+          "source_component_disconnected": true,
+          "triangles": 8
+        },
+        {
+          "exact_rigid_hand_r": true,
+          "first_triangle": 3375,
+          "last_triangle": 3422,
+          "source_aabb": [
+            [
+              -0.05995446816086769,
+              1.6652647256851196,
+              0.046954091638326645
+            ],
+            [
+              0.035665929317474365,
+              1.7734549045562744,
+              0.10206025838851929
+            ]
+          ],
+          "source_component_disconnected": true,
+          "triangles": 48
+        },
+        {
+          "exact_rigid_hand_r": true,
+          "first_triangle": 6151,
+          "last_triangle": 6198,
+          "source_aabb": [
+            [
+              -1.0458471775054932,
+              0.30412259697914124,
+              -0.1236523762345314
+            ],
+            [
+              0.11988072097301483,
+              1.8926559686660767,
+              0.11188726127147675
+            ]
+          ],
+          "source_component_disconnected": true,
+          "triangles": 48
+        }
+      ],
+      "removed_exact_weapon_component_triangles": 206,
+      "retained": 5993,
+      "retained_index_sha256": "c532e466aa7da5c369adbd46ab3762943903f3957c04b74cf34ec1a771a26e92",
+      "source_index_sha256": "4687154535b304e56110b5e6395cce5492c252722b99b1b07946e1224f4e09ed",
+      "source_triangles": 6199,
+      "team": 1
+    }
+  ],
+  "schema": "vc-actual-independent-licensed-weapon-components/1",
+  "source_geometry_unauthored": false,
+  "source_license": "Vinish.Dev CC BY 4.0"
+}
