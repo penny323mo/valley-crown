@@ -1,0 +1,49 @@
+name: R190 true count-aware native art source proof private (no publication)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r190-count-aware-native/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-private-assets
+  cancel-in-progress: false
+jobs:
+  count-proof:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact sole private marker and reviewed source bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r190-count-aware-native/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r190-count-aware-native
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r190-count-aware-native-private-v1' and p['private'] and not p['publish'] and not p['game_renderer_admitted']
+          assert p['actual_official_pin_sha256']==h('actual-official-pin.json') and p['checksum_manifest_sha256']==h('SHA256SUMS')
+          PY
+      - name: Actual two isolated native map-count proof arms; square 2P and axial 6P, no renderer or deployment claim
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r190-count-aware-native/run-hosted-count.sh "$RUNNER_TEMP/r190-count-native"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r190-count-aware-actual-native-private-not-public
+          path: ${{ runner.temp }}/r190-count-native/actual/
+          if-no-files-found: warn
+          retention-days: 14

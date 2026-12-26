@@ -1,0 +1,72 @@
+{
+  "actual_independent_artifact_sha": "e269310b5a700643a6b4507267392f35f13e411ba84f1439208b4c9e125d9a8e",
+  "actual_pck": {
+    "bytes": 57891216,
+    "sha256": "e38d87b2cd5207cace18cd3ff36602848427327043fcb96c1ee8dff28b4e61cc"
+  },
+  "native_counts": [
+    2,
+    6
+  ],
+  "new_renderer_admitted": false,
+  "new_sources": {
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "bytes": 27501,
+      "sha256": "41d27af2d710a91b40e675197d819c1d1e524ee9f3c9ef9a17f1c293fdfdf1e6"
+    },
+    "frontier_v22_current_stock_art_authority.gd": {
+      "bytes": 2553,
+      "sha256": "c44683ff6d177abc7790e8d4deb3e381b1eb35920f62ab81464caab85f9e0de4"
+    },
+    "frontier_v22_current_terrain_authority.gd": {
+      "bytes": 8785,
+      "sha256": "c887a47df85cfb65a4e6b96726e4c2a661682e67df18020c84198e9ceae7b601"
+    },
+    "frontier_v22_tevy_settlement_authority.gd": {
+      "bytes": 3689,
+      "sha256": "5e9d349bf9d78e0aea8d196aaf7212bd81c08e59d5aaf1e2ef65561923bb0ec8"
+    },
+    "qa_lifecycle_native.gd": {
+      "bytes": 19424,
+      "sha256": "20b1306c86b1f594660d52f99c04d464e7ae05c4b59908026177536e80fcd558"
+    }
+  },
+  "old_packed": {
+    "frontier_v21_crossroads_webgpu_bridge.gd.remap": {
+      "bytes": 64,
+      "sha256": "1bdcb2eb300c665d379990de453fcc8e6f91e20098139dd218eceab3f2821e34"
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gdc": {
+      "bytes": 21679,
+      "sha256": "32df4d090940aab86c68a005a929c0bc2227c02f95b4d237370e0cbfccd82395"
+    },
+    "frontier_v22_current_stock_art_authority.gd.remap": {
+      "bytes": 67,
+      "sha256": "2f4b2954fe46d801346c0b0f972e771835603cca922ff5c0d9e7871ba6e1cdb0"
+    },
+    "frontier_v22_current_stock_art_authority.gdc": {
+      "bytes": 1984,
+      "sha256": "952e2d4ab1dab91e6ef928ef16d849b56df7999cdca837ac221bcef4a648e4af"
+    },
+    "frontier_v22_current_terrain_authority.gd.remap": {
+      "bytes": 65,
+      "sha256": "407b50f8b4271215bb0599ea2b7fd1d378a98476fec262cedebac8d53ffe55e9"
+    },
+    "frontier_v22_current_terrain_authority.gdc": {
+      "bytes": 5072,
+      "sha256": "594b12f34f416e07970e545565e3a156726f365cd834fecb3a8190709846eafa"
+    },
+    "frontier_v22_tevy_settlement_authority.gd.remap": {
+      "bytes": 65,
+      "sha256": "9fb6a2673f148814bcad9ebaf85437a820117ee44577f77f43babea8fce5a14d"
+    },
+    "frontier_v22_tevy_settlement_authority.gdc": {
+      "bytes": 2961,
+      "sha256": "40840970f0545720d2e68a6b01b723951410725a2bab0841b8dbe5d11276dbc1"
+    }
+  },
+  "publication": false,
+  "schema": "vc-r190-private-direct-official-native-overlay-v1",
+  "source_commit": "f8acb493d64992ddfbfb97f8c92867c45a135262",
+  "source_tree": "3abb92d06b6885d916a6fd851c51e0ac4e1e90c7"
+}
