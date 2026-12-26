@@ -1,0 +1,80 @@
+name: R197 actual native same stock packet three-tree versus five-canopy WebGL2 visual pair (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r197-canopy-matched/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r197-same-packet-canopy
+  cancel-in-progress: false
+jobs:
+  actual-matched-canopy:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private approval marker and unchanged source packet fixtures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r197-canopy-matched/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r197-canopy-matched
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          h=lambda n:hashlib.sha256(Path(n).read_bytes()).hexdigest()
+          p=json.loads(Path('approved.json').read_bytes())
+          assert p['schema']=='vc-r197-private-same-packet-canopy-activation/1' and p['private'] and not p['public']
+          assert p['sha256_manifest']==h('SHA256SUMS') and p['native_stock_source_pins_sha256']==h('native-packet-source-pins.json')
+          assert p['actual_prior_844_stock_art_audit_sha256']=='6cb1a30f5a00fc4c0d87b6c6f8262088c46b8c90890f6ae28a129e65e569e1d4'
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 67f0527324661b18cdc4f0ccd0ec08219ae1b4b3
+          path: r188-source-pin
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9129f1e4b8564974316a47bd54687aaa7bab3a47
+          path: r187-source-pin
+          persist-credentials: false
+      - name: Actual original native frozen frame capture and same exact packet two Three renderer arms
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r197-canopy-matched/run-matched-canopy.sh "$GITHUB_WORKSPACE/r188-source-pin/.github/vc-artifact/civic-crossroads-r188-woods-webgl2-art-only" "$GITHUB_WORKSPACE/r187-source-pin/.github/vc-artifact/civic-crossroads-r187-tevy-current-game" "$RUNNER_TEMP/r197-stock-canopy-actual"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r197-actual-same-native-stock-canopy-844-private-not-public
+          path: |
+            ${{ runner.temp }}/r197-stock-canopy-actual/artifact-meta.json
+            ${{ runner.temp }}/r197-stock-canopy-actual/run-meta.json
+            ${{ runner.temp }}/r197-stock-canopy-actual/job-meta.json
+            ${{ runner.temp }}/r197-stock-canopy-actual/assembled/actual-ab-source-binding.json
+            ${{ runner.temp }}/r197-stock-canopy-actual/native/receipt.json
+            ${{ runner.temp }}/r197-stock-canopy-actual/native/actual-native-proof.json
+            ${{ runner.temp }}/r197-stock-canopy-actual/native/actual-native-packet.json
+            ${{ runner.temp }}/r197-stock-canopy-actual/native/actual-native-same-state.png
+            ${{ runner.temp }}/r197-stock-canopy-actual/native/actual.log
+            ${{ runner.temp }}/r197-stock-canopy-actual/native/actual.exit
+            ${{ runner.temp }}/r197-stock-canopy-actual/baseline/receipt.json
+            ${{ runner.temp }}/r197-stock-canopy-actual/baseline/*.png
+            ${{ runner.temp }}/r197-stock-canopy-actual/baseline.log
+            ${{ runner.temp }}/r197-stock-canopy-actual/baseline.exit
+            ${{ runner.temp }}/r197-stock-canopy-actual/canopy/receipt.json
+            ${{ runner.temp }}/r197-stock-canopy-actual/canopy/*.png
+            ${{ runner.temp }}/r197-stock-canopy-actual/canopy.log
+            ${{ runner.temp }}/r197-stock-canopy-actual/canopy.exit
+            ${{ runner.temp }}/r197-stock-canopy-actual/actual-ab-visual-proof.json
+          if-no-files-found: warn
+          retention-days: 14
