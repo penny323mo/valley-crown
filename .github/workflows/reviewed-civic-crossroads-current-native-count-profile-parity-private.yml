@@ -1,0 +1,57 @@
+name: R724 exact current native 2 4 6 count profile source overlay parity private
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-current-native-count-profile-parity-private/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: civic-crossroads-current-native-count-profile-parity-private
+  cancel-in-progress: false
+jobs:
+  native:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify private activation and exact single source rebase
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-current-native-count-profile-parity-private
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          python3 - "$D" <<'PY_MARKER'
+          from pathlib import Path
+          import sys,json,hashlib
+          d=Path(sys.argv[1]);h=lambda n:hashlib.sha256((d/n).read_bytes()).hexdigest();a=json.loads((d/'approved.json').read_bytes());r=json.loads((d/'source-rebase-receipt.json').read_bytes())
+          assert a['schema']=='vc-r724-native-count-profile-parity-private-activation/1' and a['private'] and not a['public'] and not a['publish'] and a['actual_native_overlay_only'] and a['actual_native_matrix_pending']
+          assert a['checksum_manifest_sha256']==h('SHA256SUMS')=='80bed738aec1812b028d142d887fac6469229c5c74cf680a6851de15fef9449b' and a['source_rebase_receipt_sha256']==h('source-rebase-receipt.json')=='43a5a6b02e91936a2537c84db5b520bc1b47baeb91f3364884f2ae556c6032c1' and a['source_pins_sha256']==h('source-pins.json')=='556abb17452ccb7bf03b0b9c3ba26db9f4434e98a2100e3efa15073d1d280cd2'
+          assert r['source_only'] and not r['remote_mutation'] and r['changed']==['frontier_v15_civic_crossroads_product_landscape_view.gd'] and r['source_count']==1764 and r['all_other_source_entries_exact']
+          assert r['after']['sha256']==h(r['changed'][0])=='adbed294e78e6dc6e03bb688add930e99dc81fe6f73da5021a9182002da56c75' and r['before']['sha256']=='7111a7a4164352b8004e45c9a9a742adde2080cb2118fbe8d969ce5fa18a9fcf'
+          assert r['current_724_pck']['sha256']=='8822fc592f1f3cea03a2e4312684991fa334e8d05508c6876e8a9abf70bd8f9d' and r['current_724_pck']['view']['r274_offset']==-1 and r['prior_count_pck']['view']['r274_offset']==22856
+          PY_MARKER
+      - name: Actual current official immutable donor, baseline and single source overlay native parity 2 4 6
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bash .github/vc-artifact/civic-crossroads-current-native-count-profile-parity-private/run-hosted-native-parity.sh "$RUNNER_TEMP/r724-native-count-profile-parity"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-r724-current-native-count-profile-parity-2-4-6-private-not-export
+          path: |
+            ${{ runner.temp }}/r724-native-count-profile-parity/*-meta.json
+            ${{ runner.temp }}/r724-native-count-profile-parity/*-packer.log
+            ${{ runner.temp }}/r724-native-count-profile-parity/*-overlay.sha256
+            ${{ runner.temp }}/r724-native-count-profile-parity/baseline/
+            ${{ runner.temp }}/r724-native-count-profile-parity/candidate/
+            ${{ runner.temp }}/r724-native-count-profile-parity/parity-audit.json
+          if-no-files-found: warn
+          retention-days: 14

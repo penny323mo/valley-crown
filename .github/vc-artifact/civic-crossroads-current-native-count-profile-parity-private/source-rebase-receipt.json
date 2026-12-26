@@ -1,0 +1,69 @@
+{
+  "actual_browser_pending": true,
+  "actual_compilation_not_claimed": true,
+  "actual_native_export_pending": true,
+  "after": {
+    "bytes": 42563,
+    "sha256": "adbed294e78e6dc6e03bb688add930e99dc81fe6f73da5021a9182002da56c75"
+  },
+  "all_other_source_entries_exact": true,
+  "before": {
+    "bytes": 41063,
+    "sha256": "7111a7a4164352b8004e45c9a9a742adde2080cb2118fbe8d969ce5fa18a9fcf"
+  },
+  "changed": [
+    "frontier_v15_civic_crossroads_product_landscape_view.gd"
+  ],
+  "current_724_pck": {
+    "sha256": "8822fc592f1f3cea03a2e4312684991fa334e8d05508c6876e8a9abf70bd8f9d",
+    "view": {
+      "bridge_gdc": {
+        "bytes": 36764,
+        "sha256": "d53e9597f333bef57036f0795225e1d3ff1bd5e212ee978b615a6f6dd7c92f70"
+      },
+      "decompressed": {
+        "bytes": 94416,
+        "sha256": "d4631bfedfde01206a6b5706dcd20b7bd6451037121894b5020b85883ca235ec"
+      },
+      "r268_offset": 22264,
+      "r274_offset": -1,
+      "raw": {
+        "bytes": 27414,
+        "sha256": "b689bc2afec7972ca496f9ede1a8e06a47dab94964f9b5be30cfe8ab4f0d8120"
+      }
+    }
+  },
+  "current_native_stage_bridge_preserved": {
+    "bytes": 52379,
+    "sha256": "c4f877b6f03582eca688381ce1ea4c5a98a24a90536e40744f3a258070e5e63b"
+  },
+  "current_source_manifest_sha256": "f7fe281a6fb47a314d6983ec9dd83d2500c2ce8be17367e43d6e1d57d6e3adcc",
+  "diff_sha256": "d810634ae0883f7b4225a4d89eeef3eadbf4b34599042b3ca1a53635481568dc",
+  "expected_future_pack_changed_gdc_only": "frontier_v15_civic_crossroads_product_landscape_view.gdc",
+  "expected_new_source_manifest_sha256": "6517231dc6c6f5e9ac2d3e05e348be37c4f1fbf9002cec82caf0069c678975ff",
+  "old_count_approved_source_exact": true,
+  "prior_count_pck": {
+    "sha256": "bd791219455edaa49feb7de83d14c5f849d09be5f5d4dee3b538fb49c3cfea3b",
+    "view": {
+      "bridge_gdc": {
+        "bytes": 30322,
+        "sha256": "e3fe48f905287e755eaefa974b0e2c604e045130044a0dcf2a7cc60ab2296e01"
+      },
+      "decompressed": {
+        "bytes": 97612,
+        "sha256": "baf8f10ffd57ddf7e0271afd73c41f22caf2fe3d302fd42f13182db3a4d4b36f"
+      },
+      "r268_offset": 22812,
+      "r274_offset": 22856,
+      "raw": {
+        "bytes": 28369,
+        "sha256": "43a82eba3721394454b1b7c5d2a8c41425e46b2fd45cf7234f1777fccc017198"
+      }
+    }
+  },
+  "public": false,
+  "remote_mutation": false,
+  "schema": "vc-r724-native-count-profile-one-source-rebase/1",
+  "source_count": 1764,
+  "source_only": true
+}
