@@ -1,0 +1,46 @@
+{
+  "schema": "vc-private-r285-833-corrected-live-paid-market-warm/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_fresh_new_not_seeded": true,
+  "actual_live_pending": true,
+  "actual_physical_cold_not_claimed": true,
+  "corrected_manifest_sha256": "891d84f23e8ba675d622a60b333b101accdabf552dd875074fe37163675d45fb",
+  "actual_prior_opening": {
+    "run": 52019414106,
+    "job": 160841699294,
+    "artifact": 17939773718,
+    "bytes": 985190,
+    "archive_sha256": "324c19c0b4cd3b8e0c633dcd3c9bd407075e84d8d346b00461cebf8354af2d96",
+    "receipt_sha256": "e8c2da17d8205bd9e528234afce140b16a11093988a1b8414d3c6dc277bf1852",
+    "actual_genuine_opening_png_sha256": "f9bf68a37eb81839d1872f01f83cd62514242d6b967e59feeb506b71439a6a65",
+    "actual_signed_webgpu_ready": true,
+    "actual_market_opt_in": true,
+    "actual_paid_not_tested": true
+  },
+  "actual_exact_raw_helper_sha256": "178e689513d4097ea1bd84a64f761dd9774aa0024db219cc313839eb25d0959a",
+  "actual_native_done_remaining_max": 1e-05,
+  "actual_native_done_rule_source_sha256": "bc1f55284da558fe9e55b0bab4f50082b2899563bb660234c70284c8cd93993e",
+  "actual_exact_same_compiled_match_gdc_sha256": "c0fcd1a843d628f3bc4269b3bcb1b58d2f59b0ca61d9c7ac80dad98bfb5732ea",
+  "actual_paid_market_fee": [
+    0,
+    90,
+    25
+  ],
+  "actual_age2_fee": [
+    80,
+    60,
+    30
+  ],
+  "actual_prior_paid_barracks_fee": [
+    0,
+    70,
+    0
+  ],
+  "source_files": {
+    "run-market-paid-corrected.cjs": "2c69614dc4278530ba8a6014ba5d263cc7489b20e219c6391999fd714d50783f",
+    "verify-opening.sh": "a5469c36ed01d1dfd8136fc7ea74abe0a7ff7e91b909ea7ff983300d5bded6e8",
+    "run-corrected-paid.ps1": "2258aea584bd34ade98e49a392756d5efddddc75287d7ad2931440a7a4a6043b"
+  }
+}
