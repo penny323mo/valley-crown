@@ -1,0 +1,106 @@
+{
+  "actual_current_rows": [
+    {
+      "actual_world": [
+        61.2000007629395,
+        0.0,
+        0.0
+      ],
+      "actual_yaw": -1.57079637050629,
+      "current_cells": 81,
+      "id": "keep:0",
+      "min_authorized_edge_m": 0.41000063726924907,
+      "source_AABB_corners_tested": 16
+    },
+    {
+      "actual_world": [
+        0.0,
+        0.0,
+        61.2000007629395
+      ],
+      "actual_yaw": -3.14159250259399,
+      "current_cells": 81,
+      "id": "keep:1",
+      "min_authorized_edge_m": 0.4100003288266052,
+      "source_AABB_corners_tested": 16
+    }
+  ],
+  "actual_fully_paid_sites_in_packet": 0,
+  "actual_source_decoder_sha256": "21a6741031fc66226c1fb1c44f703bd1a77d11d88a1866c6543a43579975def2",
+  "baseline_triangles": 15600,
+  "central_clearance_m": 2.1100112534328854,
+  "model_entities_added": 0,
+  "packet_sha256": "cf0f3d33b36b4e84869755deae0458a5707a8ace9f879aa837e441b55f38cbf2",
+  "parts": {
+    "keep": {
+      "bounds": [
+        [
+          -2.9120000000000004,
+          0.0,
+          -2.9729434364616205
+        ],
+        [
+          2.9120000000000004,
+          5.006445682674273,
+          1.4129434364616207
+        ]
+      ],
+      "source_bytes": 1209296,
+      "source_sha256": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+      "source_triangles": 15600
+    },
+    "paving": {
+      "authored_triangles": 2,
+      "bounds": [
+        [
+          -2.875,
+          0.011,
+          0.6449999999999998
+        ],
+        [
+          2.875,
+          0.011,
+          3.415
+        ]
+      ]
+    },
+    "service": {
+      "bounds": [
+        [
+          1.0139999999999998,
+          0.0,
+          2.1172945065034425
+        ],
+        [
+          3.0660000000000003,
+          2.0577776281560833,
+          3.2227054934965573
+        ]
+      ],
+      "source_bytes": 38640,
+      "source_sha256": "dce7eeee518c16ecbe70eef40a49346df152d4c2a44f0653f1cbe234e61d303f",
+      "source_triangles": 1160
+    },
+    "ward": {
+      "bounds": [
+        [
+          -3.0540000000000003,
+          0.0,
+          2.083336353601952
+        ],
+        [
+          -1.0960112534328856,
+          1.6485124148836314,
+          3.2411953028074074
+        ]
+      ],
+      "source_bytes": 135500,
+      "source_sha256": "be0ed9e3f126adf698ac0a1eeecc067e55adc6bba2e4dedbd607c0bdd69c328f",
+      "source_triangles": 2054
+    }
+  },
+  "public": false,
+  "scope": "conservative CPU source AABB bound on genuine current R201 square opening packet, not runtime/SAT/pick/visual acceptance",
+  "source_triangle_delta_ratio": 0.20615384615384613,
+  "total_triangles": 18816
+}

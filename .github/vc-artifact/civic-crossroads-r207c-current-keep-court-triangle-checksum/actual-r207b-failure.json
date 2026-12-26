@@ -1,0 +1,34 @@
+{
+  "schema": "vc-r207b-actual-triangle-checksum-failure/1",
+  "activation": "2b1b834260b6aa8a15761e6c7623865a223e0d27",
+  "run": 51905336068,
+  "job": 160478010572,
+  "artifact": 17895407254,
+  "outer_sha256": "0afae69a8b3f39ece3113b3ba19f4945e08642653fefd286fba3b7aaeae6683b",
+  "actual_old_exit": 0,
+  "actual_new_exit": 1,
+  "actual_new_keep_rendered": false,
+  "actual_new_failure_screenshot_sha256": "3ac4cd2fa4a15e4a5dda97321b73d34ab150c41b553d5d234070bd7b8fc4070f",
+  "actual_failure_log_sha256": "1b68c73425c26f7a4d3e8d7e8c69df3ae95f7ec0700767d723e16c69a89cc60a",
+  "actual_failure_receipt_sha256": "5d645239151f98a99e1ff871f8403fd761267c0a721cfaa96a2af1750c0e3a55",
+  "actual_held": [
+    {
+      "key": "keep:0",
+      "error": "Error: actual triangles altered"
+    },
+    {
+      "key": "keep:1",
+      "error": "Error: actual triangles altered"
+    }
+  ],
+  "wrong_declared_total": 18818,
+  "exact_named_source_triangles": [
+    15600,
+    2054,
+    1160
+  ],
+  "correct_source_sum": 18814,
+  "authored_paving_triangles": 2,
+  "correct_total": 18816,
+  "public": false
+}
