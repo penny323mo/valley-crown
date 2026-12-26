@@ -1,0 +1,255 @@
+{
+  "actual_baseline_pck_sha256": "8e4b8d03dd0ef19cd64f627ae5e030a191b5b082adbd4bde2a04762dce6bc74e",
+  "actual_candidate_bridge_source_sha256": "66d928354089653f8cb447ab68781afb5ec4a62c261af0fc359f4ddb43bb770d",
+  "actual_official_export_pending": true,
+  "counts": {
+    "2": {
+      "all_native_game_packets_semantic_exact": true,
+      "baseline": {
+        "raw_packets": [
+          "7a0a8c504090bd9f7c59bc48b61c92dcde0c62fa982920753ab89a5e5fcfd43f",
+          "20ba5be2d9c0ca0069ff8c21122f159cf716974406905fc90c4776fd45dda24b",
+          "9927966570b8149e802e08584fe4f81e75a4e144f083f92c74b75b6b1f557bf9",
+          "64ed84e3d09aa548475aef5ac4451b1ac4fb96f81098e48fe278fe52e3abfaee",
+          "1f6dc963c964478e98e9679bd3725b23c6e9d6551d66d6c689d3c9ef94008986"
+        ],
+        "receipt_sha256": "ea160e47697fee17e243c3933d45a7b913d3658fa3f5817d9720d9b34d3295a7",
+        "semantic_packets": [
+          "37bd8c132abda5698218f977ef4454f24616d1fc237cd9d81e8b766471a6140a",
+          "7ac0b5fd85d29d8162bb34a104c2a424ba8078c1342a4ed8ad360ef0d982058a",
+          "de7fedd40e574f4b5ed1849f4e4ebb539266956ac91d770c27e51d764e9e745e",
+          "703e7b400a7391590bb9f9b94cdc41700e9fe1398068ca6b9ba73c127e3dd7ce",
+          "e75bc37a266f66a39e29d7f063d42a336f9b558d497c6018fe0842b8684d1bce"
+        ],
+        "token_map": [
+          {
+            "canonical": 1,
+            "numeric": 294373034248,
+            "type": "button"
+          },
+          {
+            "canonical": 2,
+            "numeric": 293383178450,
+            "type": "lifecycle"
+          },
+          {
+            "canonical": 3,
+            "numeric": 306687511514,
+            "type": "lifecycle"
+          },
+          {
+            "canonical": 4,
+            "numeric": 321048808812,
+            "type": "lifecycle"
+          }
+        ]
+      },
+      "candidate": {
+        "raw_packets": [
+          "e59ed3d958f2c2f6565f2f6e06b69823479a8b8db8b506e77d5ffafa8ee8ad37",
+          "9bed6f079fc7d730bedba2e786d4e90b5f0b5f3494f1e557eb82d84c598dc980",
+          "a63279c585223f34ce154c2b51894580677d477ee4ebfecd008ca678203ca81a",
+          "33112ccb7b2c43f63eb74fdf05a65b93ac2d52e802ca31245d616933cc6ed651",
+          "b186e2fc18f49195c364e46a4171d843109c28c1d1f59dead519fc5789b00660"
+        ],
+        "receipt_sha256": "ea160e47697fee17e243c3933d45a7b913d3658fa3f5817d9720d9b34d3295a7",
+        "semantic_packets": [
+          "37bd8c132abda5698218f977ef4454f24616d1fc237cd9d81e8b766471a6140a",
+          "7ac0b5fd85d29d8162bb34a104c2a424ba8078c1342a4ed8ad360ef0d982058a",
+          "de7fedd40e574f4b5ed1849f4e4ebb539266956ac91d770c27e51d764e9e745e",
+          "703e7b400a7391590bb9f9b94cdc41700e9fe1398068ca6b9ba73c127e3dd7ce",
+          "e75bc37a266f66a39e29d7f063d42a336f9b558d497c6018fe0842b8684d1bce"
+        ],
+        "token_map": [
+          {
+            "canonical": 1,
+            "numeric": 294876350728,
+            "type": "button"
+          },
+          {
+            "canonical": 2,
+            "numeric": 293886494930,
+            "type": "lifecycle"
+          },
+          {
+            "canonical": 3,
+            "numeric": 307207605213,
+            "type": "lifecycle"
+          },
+          {
+            "canonical": 4,
+            "numeric": 321585679728,
+            "type": "lifecycle"
+          }
+        ]
+      },
+      "mesh_raw_sha256": "b9e46a6e61489f9595de86290141382257303170982201d296d3db9e0b56e86e"
+    },
+    "4": {
+      "all_native_game_packets_semantic_exact": true,
+      "baseline": {
+        "raw_packets": [
+          "ce8ae9ef38587730ed2d9c90a9587615b44c65db1088f50987d3f6249e516e01",
+          "39763b75017a8c78bab78e320ed518b22ae296afd0a79f5b09ac343e4f003828",
+          "1f2015a32dbea2c114896002fd81d9aee7fe9a40b22c93327337e9fa322569d8",
+          "843baa6eedd77978f714c7e7215fa596a946087592f06e5b8e3863e83340ad8e",
+          "8822ed656a05d6d1145853d6689c01965fc1ae1a797d9b5b4257f8a286087dd0"
+        ],
+        "receipt_sha256": "35f243704446a1e7634baff791a8cda169328c600f40063e9f0e4e9167f3acd1",
+        "semantic_packets": [
+          "06082e06ddb0b7e6ea581dc93177cdf17b4048a60656f9617978436c47d5a0a2",
+          "574b662ee2e3afd53ee6e91bc8b87ecb9ee1ce72a9b0a802f89ecdb7f96ab705",
+          "b7a65cacb688df2c87cd4d29335321347a83f89a3dd2388a8165f36a34d80893",
+          "a165256252b3e461c827f6f1324445d34efc170da667d81bdabc6039145a7b3c",
+          "9e4a72eb043cf5c4c0545e6575e06b038a4efaeee80a91e268c19433a94fbde6"
+        ],
+        "token_map": [
+          {
+            "canonical": 1,
+            "numeric": 296688290525,
+            "type": "button"
+          },
+          {
+            "canonical": 2,
+            "numeric": 295698434727,
+            "type": "lifecycle"
+          },
+          {
+            "canonical": 3,
+            "numeric": 309002767416,
+            "type": "lifecycle"
+          },
+          {
+            "canonical": 4,
+            "numeric": 325930978905,
+            "type": "lifecycle"
+          }
+        ]
+      },
+      "candidate": {
+        "raw_packets": [
+          "2f7af1286eb9de38df5aefd73dcdf43c5c8e59eefd0d7cdfc63a6efae0e0e5a8",
+          "8e861196f1717b9e60034a2b6f897dc23e42f1249560b1f314fc065531dcfe65",
+          "b0c4461d62e9cc685a8b05d091a432961e4b96abd971d71b68b0360a706f0dfc",
+          "41d01a7a8cac8b6819d7e71e0500bb60b47ec0dfbb39cea2bc519b172178106b",
+          "de923288902767d0d25b90972577d4cd1cd61d4ee946150dc9080b7777490d74"
+        ],
+        "receipt_sha256": "35f243704446a1e7634baff791a8cda169328c600f40063e9f0e4e9167f3acd1",
+        "semantic_packets": [
+          "06082e06ddb0b7e6ea581dc93177cdf17b4048a60656f9617978436c47d5a0a2",
+          "574b662ee2e3afd53ee6e91bc8b87ecb9ee1ce72a9b0a802f89ecdb7f96ab705",
+          "b7a65cacb688df2c87cd4d29335321347a83f89a3dd2388a8165f36a34d80893",
+          "a165256252b3e461c827f6f1324445d34efc170da667d81bdabc6039145a7b3c",
+          "9e4a72eb043cf5c4c0545e6575e06b038a4efaeee80a91e268c19433a94fbde6"
+        ],
+        "token_map": [
+          {
+            "canonical": 1,
+            "numeric": 297174829791,
+            "type": "button"
+          },
+          {
+            "canonical": 2,
+            "numeric": 296184973993,
+            "type": "lifecycle"
+          },
+          {
+            "canonical": 3,
+            "numeric": 309506083899,
+            "type": "lifecycle"
+          },
+          {
+            "canonical": 4,
+            "numeric": 326451072605,
+            "type": "lifecycle"
+          }
+        ]
+      },
+      "mesh_raw_sha256": "1b0b1218ee6272fa1cc63751ef3d955123ca02d4993da40b17b4aa3ad33cfdb1"
+    },
+    "6": {
+      "all_native_game_packets_semantic_exact_except_new_pose_and_local_token_instances": true,
+      "baseline": {
+        "raw_packets": [
+          "f49888985536d8ab556ec91fb200df8fd85ce5ddac8ef9c4679171d9f74cb134",
+          "eace67e310db97a43c5bfdd4bb3fb7d27fad88cda64dcad10564ba30cdb8701b",
+          "869d1a809dea38e16466911da28437f785118c6d7e4ae263663cb623de21da07",
+          "1853649a123e29b7f47f29cbde3ad8071e011ef2a8b28577b3600411a30f13fc",
+          "95cc8ce427b40f73a2f0c5adaf58a432a4067b764de9f2e11a63a3123d789bfc"
+        ],
+        "receipt_sha256": "56e9eaebe99edbbfb97e9ccbf7b88244f389a8eadd7a18e28307bbd919ee57e5",
+        "semantic_packets": [
+          "07994eb22479a3e85a0f126eac0746ee4755c21c4e8730ba71e61acf9a6422f2",
+          "7ba022f040c2288206bc9a8a3092e536ea5ee5ce6a5751c29646a966214265cd",
+          "70e6ab958705e946c7e92b1b05e516015f9f1c95bfbf2f5356ef953a3ab9c786",
+          "08949484b738f9ea9f9073a0ee155ad2fb17a02e6ecf39928ae5e0c5066c48c1",
+          "c084abb131dc227dbb94b4a1dca7a44b68c03bb35cc38c23e57b64d674142cbe"
+        ],
+        "token_map": [
+          {
+            "canonical": 1,
+            "numeric": 298936437563,
+            "type": "button"
+          },
+          {
+            "canonical": 2,
+            "numeric": 297946581765,
+            "type": "lifecycle"
+          },
+          {
+            "canonical": 3,
+            "numeric": 311267691671,
+            "type": "lifecycle"
+          },
+          {
+            "canonical": 4,
+            "numeric": 330746040135,
+            "type": "lifecycle"
+          }
+        ]
+      },
+      "candidate": {
+        "raw_packets": [
+          "8aebecf45e815d7050448b94f433a10eafab39dcef944a4466d95c184dadffac",
+          "907ab24a7a1ac19f69ace4c00a13dbd63beaa13d6e9321aa96c53515720d8e85",
+          "bd02275c4e84400568619451e25091eba4489ec04b32290e10007d6341900fa6",
+          "2f6432f1a8507f965f333e5edf40abbf1f49496d4d550d20a3663c40e8310fe4",
+          "2507b0320f4e41a41b01e48ec569f6837793c2893868f226149e0e0e508a60cb"
+        ],
+        "receipt_sha256": "64748a2e10aaac7d7527a7da9697789f2eca9ea379b163c0fd90b7bfe2eedf22",
+        "semantic_packets": [
+          "07994eb22479a3e85a0f126eac0746ee4755c21c4e8730ba71e61acf9a6422f2",
+          "7ba022f040c2288206bc9a8a3092e536ea5ee5ce6a5751c29646a966214265cd",
+          "70e6ab958705e946c7e92b1b05e516015f9f1c95bfbf2f5356ef953a3ab9c786",
+          "08949484b738f9ea9f9073a0ee155ad2fb17a02e6ecf39928ae5e0c5066c48c1",
+          "c084abb131dc227dbb94b4a1dca7a44b68c03bb35cc38c23e57b64d674142cbe"
+        ],
+        "token_map": [
+          {
+            "canonical": 1,
+            "numeric": 299339090747,
+            "type": "button"
+          },
+          {
+            "canonical": 2,
+            "numeric": 298349234949,
+            "type": "lifecycle"
+          },
+          {
+            "canonical": 3,
+            "numeric": 311670344855,
+            "type": "lifecycle"
+          },
+          {
+            "canonical": 4,
+            "numeric": 331148693319,
+            "type": "lifecycle"
+          }
+        ]
+      },
+      "native_geometry_arrays_exact": true
+    }
+  },
+  "public": false,
+  "schema": "vc-hex6-distinct-native-source-scope-parity/1"
+}

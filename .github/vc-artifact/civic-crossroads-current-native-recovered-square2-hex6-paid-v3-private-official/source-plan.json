@@ -1,0 +1,84 @@
+{
+  "actual_2_4_five_packets_and_mesh_equal": true,
+  "actual_browser_cold_pending": true,
+  "actual_hex6_baseline_native_checks": 238,
+  "actual_hex6_paid_native_checks": 238,
+  "actual_hex6_source_sat_checks": 31,
+  "actual_prior_official_pck_sha256": "8e4b8d03dd0ef19cd64f627ae5e030a191b5b082adbd4bde2a04762dce6bc74e",
+  "actual_prior_source_manifest_sha256": "9ccad7b566dd15ec6adb1f846d1500f71c6ca6e8e2691b6c87d77d7a03d0dc27",
+  "actual_source_added_rows": {},
+  "actual_source_changed_rows": {
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "candidate": {
+        "bytes": 64096,
+        "sha256": "66d928354089653f8cb447ab68781afb5ec4a62c261af0fc359f4ddb43bb770d"
+      },
+      "prior": {
+        "bytes": 63232,
+        "sha256": "8702fb894ae38ea32fab4f704bc96e567ae841421ffea880d35c862339b72e92"
+      }
+    }
+  },
+  "actual_source_manifest_sha256": "450cb8ebeab8741a13d87f3dc43ab1778545c9cc80cbcb028182b58b8b46f4af",
+  "actual_source_overlay_sha256": "6db94ebf52626173e4667f735681bf4b34cb211f7f01ba2aea9799cf66532f5d",
+  "actual_square2_paid_native_checks": 241,
+  "actual_square4_paid_native_checks": 249,
+  "evidence": {
+    "actual-count2-native-receipt.json": {
+      "bytes": 4906,
+      "sha256": "ea160e47697fee17e243c3933d45a7b913d3658fa3f5817d9720d9b34d3295a7"
+    },
+    "actual-count4-parity-receipt.json": {
+      "bytes": 5105,
+      "sha256": "35f243704446a1e7634baff791a8cda169328c600f40063e9f0e4e9167f3acd1"
+    },
+    "actual-count6-baseline-receipt.json": {
+      "bytes": 2284,
+      "sha256": "56e9eaebe99edbbfb97e9ccbf7b88244f389a8eadd7a18e28307bbd919ee57e5"
+    },
+    "actual-count6-native-receipt.json": {
+      "bytes": 4814,
+      "sha256": "64748a2e10aaac7d7527a7da9697789f2eca9ea379b163c0fd90b7bfe2eedf22"
+    },
+    "actual-hex6-js-source-sat-receipt.json": {
+      "bytes": 2169,
+      "sha256": "b106789d262f3f250d34542a82f349c7da12e2e34e15d8b2c447892c043758a7"
+    },
+    "actual-native-parity-audit.json": {
+      "bytes": 9812,
+      "sha256": "d9fcd464e24e41629db2d520a696e7de32b3db2b1e5af509370e1d62910091cc"
+    },
+    "frontier_paid_village_opening.gd": {
+      "bytes": 22186,
+      "sha256": "fe9d777517fde247aad41276614de39f41753d60eb7c723b3656f72ddecd31d6"
+    },
+    "frontier_v26_current_outpost_stock_presentation.gd": {
+      "bytes": 4719,
+      "sha256": "cb73af2e8b205c2dee30074f91f806506081312762f530f9114aef6643b1b59f"
+    },
+    "qa-native-count2-paid-barracks.gd": {
+      "bytes": 17575,
+      "sha256": "9dd4e79ac2d3fe954786a161a8e8f157426067940832107c9624e3720b098a4a"
+    },
+    "qa-native-count4-paid-barracks.gd": {
+      "bytes": 17805,
+      "sha256": "d1d45d33e6aa4a066148967e142d570e09e70dccae45a9d3f41a66dde199d48c"
+    },
+    "qa-native-count6-baseline-paid-barracks.gd": {
+      "bytes": 17090,
+      "sha256": "72a5f556f6d3a84d02c2007a98c705c7b4d139e1c016724904aaba0be81a4f6f"
+    },
+    "qa-native-count6-paid-barracks.gd": {
+      "bytes": 17621,
+      "sha256": "626c812774f8766f381968c17308321a079bfe5b8baeec19504ab77381239183"
+    },
+    "verify_uid_roundtrip.gd": {
+      "bytes": 1413,
+      "sha256": "35f4f43d321854efc234beed18b7e038e1a69fc17dfbb08689fee7a25b7df62b"
+    }
+  },
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-hex6-paid-v3-private-official-source/1"
+}

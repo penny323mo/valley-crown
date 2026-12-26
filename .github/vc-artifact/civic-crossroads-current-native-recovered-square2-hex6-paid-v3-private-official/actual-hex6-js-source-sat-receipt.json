@@ -1,0 +1,74 @@
+{
+  "schema": "vc-current-native-hex6-paid-v3-source-sat/1",
+  "checks": 31,
+  "rows": [
+    {
+      "phase": 0,
+      "tick": 0,
+      "nativeTriangles": 474,
+      "authoredTriangles": 0,
+      "totalTriangles": 474,
+      "meshes": 3,
+      "currentCells": 19,
+      "sourceGeometry": "c6a6f1eefda9c3bde67b8713177aa22ebc04a876b345eef8934b6545784d6b8a"
+    },
+    {
+      "phase": 1,
+      "tick": 35,
+      "nativeTriangles": 474,
+      "authoredTriangles": 784,
+      "totalTriangles": 1258,
+      "meshes": 5,
+      "currentCells": 19,
+      "sourceGeometry": "c6a6f1eefda9c3bde67b8713177aa22ebc04a876b345eef8934b6545784d6b8a"
+    },
+    {
+      "phase": 2,
+      "tick": 80,
+      "nativeTriangles": 474,
+      "authoredTriangles": 1652,
+      "totalTriangles": 2126,
+      "meshes": 5,
+      "currentCells": 19,
+      "sourceGeometry": "c6a6f1eefda9c3bde67b8713177aa22ebc04a876b345eef8934b6545784d6b8a"
+    },
+    {
+      "phase": 3,
+      "tick": 137,
+      "nativeTriangles": 474,
+      "authoredTriangles": 2408,
+      "totalTriangles": 2882,
+      "meshes": 5,
+      "currentCells": 19,
+      "sourceGeometry": "c6a6f1eefda9c3bde67b8713177aa22ebc04a876b345eef8934b6545784d6b8a"
+    }
+  ],
+  "rejections": [
+    "wrong-square-map",
+    "foreign-owner",
+    "foreign-team",
+    "wrong-role",
+    "incomplete-mask",
+    "duplicate-mask",
+    "hidden-required-cell-even-cached",
+    "unexplored-required-cell",
+    "invalid-count-authority",
+    "invalid-native-axial-basis",
+    "invalid-current-site-origin",
+    "wrong-square-native-triangle-count",
+    "halted-not-qualified",
+    "missing-native-pose",
+    "completed-site-not-construction",
+    "changed-prototype-byte",
+    "unsupported-kind-progression",
+    "invalid-phase",
+    "authored-outside-real-mask"
+  ],
+  "assetSha256": "76d111b96c7e876c5a135c8249c905d818232826a1fdd9d1f231ee7e2d2b6b71",
+  "nativeSourceReceiptSha256": "64748a2e10aaac7d7527a7da9697789f2eca9ea379b163c0fd90b7bfe2eedf22",
+  "actualNativePckSha256": "8e4b8d03dd0ef19cd64f627ae5e030a191b5b082adbd4bde2a04762dce6bc74e",
+  "actualNativeSourceOverlay": true,
+  "actualGpuPending": true,
+  "actualBrowser": false,
+  "public": false
+}
