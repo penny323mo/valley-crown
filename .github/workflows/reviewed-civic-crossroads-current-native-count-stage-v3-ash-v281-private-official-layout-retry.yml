@@ -1,0 +1,146 @@
+name: Current actual native count V3 Ash and V281 stock source private exact dual layout retry
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-current-native-count-stage-v3-ash-v281-private-official/approved-layout-retry.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-r272-live-price-logistics-official-export
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-current-native-count-stage-v3-ash-v281-private-official/approved-layout-retry.json ]]
+          test -s .github/vc-artifact/civic-crossroads-current-native-count-stage-v3-ash-v281-private-official/approved.json
+          python3 - <<'PY_COPY'
+          from pathlib import Path
+          import hashlib
+          root=Path('.github/vc-artifact')
+          priors=[(root/'civic-crossroads-r272m-typed-satellite-preview-official','b38c76fa27b86b11a203e47066709dda5fb6b913229f5c9863b64f5fb381076d'),(root/'civic-crossroads-current-native-paid-stage-transport-private-official','03cc2731cd2fc16c4dd8767d90a7b8422966d7235a1ae8aebdda35b6e8739187'),(root/'civic-crossroads-current-native-count-five-stage-private-official','fc0cb7043cc631e44f624df91cea7c7629c4bfde339eaa057852ba6c6ee15184'),(root/'civic-crossroads-current-native-count-stage-ash-private-official','494b9e05773b991fd3b50dcf35a78efc7b906e544c36aa12ab6ee82b4ed11284'),(root/'civic-crossroads-current-native-count-stage-v3-ash-private-official','32d88b45814bd02e26bb252bee57317761a8212b504622ccf1caa53468f67f4c')]
+          new=root/'civic-crossroads-current-native-count-stage-v3-ash-v281-private-official'
+          import json,re
+          H=lambda b:hashlib.sha256(b).hexdigest()
+          def rows(d,expected=None):
+           f=(d/'SHA256SUMS').read_bytes()
+           if expected is not None:assert H(f)==expected
+           out={}
+           for l in f.decode().splitlines():
+            sha,n=l.split('  ',1);p=Path(n)
+            assert re.fullmatch('[0-9a-f]{64}',sha) and not p.is_absolute() and '..' not in p.parts and p.as_posix()==n and n not in out and n!='approved.json'
+            b=(d/p).read_bytes();assert H(b)==sha;out[n]=b
+           return out
+          inherited={}
+          for path,h in priors:inherited.update(rows(path,h))
+          custom=rows(new)
+          a=json.loads(custom['actual-v281-independent-admission.json'])
+          assert a['schema']=='vc-current-actual-v281-native-admission/1' and a['native_only'] is True and a['public'] is False
+          assert a['actual_merged_native_ash_current_scope'] is True and a['actual_ash_helper_source_path']=='frontier_v25_current_ash_settlement_authority.gd' and set(a['actual_added_source_rows'])=={'frontier_v26_current_outpost_stock_presentation.gd','frontier_v26_current_outpost_stock_presentation.gd.uid'} and a['actual_v281_current_outpost_stock_scope'] is True
+          source_names=set(a['actual_changed_source_rows'])|set(a['actual_added_source_rows'])
+          required={'source-plan.json','prior-independent-official-pin.json','overlay-binding.json','pack-contract.json','pins.json','source.part-00','source.part-01','source.part-02','prior-current-source.part-00','prior-current-source.part-01','prior-current-source.part-02','strict_crossroads_pack.py','strict_crossroads_shell.py','verify_uid_roundtrip.gd','build-ci.sh','actual-v281-independent-admission.json','verify-actual-v281-admission.py'}
+          # Evidence files are individually pinned in the admission by exact relative filename and SHA. They are not inferred from checkout.
+          proof=set(a['actual_independent_evidence_sha256'])
+          assert not (proof&required or proof&source_names)
+          assert set(custom)==required|source_names|proof
+          for n,h in a['actual_independent_evidence_sha256'].items():assert H(custom[n])==h
+          for i in range(3):assert custom[f'prior-current-source.part-{i:02}']==inherited[f'source.part-{i:02}']
+          for n,b in inherited.items():
+           if n in custom:continue
+           p=new/n;assert not p.exists();p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+          PY_COPY
+          cd .github/vc-artifact/civic-crossroads-current-native-count-stage-v3-ash-v281-private-official
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY_LAYOUT_RETRY'
+          from pathlib import Path
+          import hashlib,json
+          H=lambda b:hashlib.sha256(b).hexdigest()
+          a=Path('approved.json').read_bytes();assert H(a)=='b5ea6704320148ee4d2a7538e2877ed13cc69e1bae701ca1f3044229d4a73f8d'
+          r=json.loads(Path('approved-layout-retry.json').read_bytes())
+          assert r=={'schema': 'vc-current-native-v281-official-layout-retry/1', 'private': True, 'public': False, 'publish': False, 'actual_official_pending': True, 'prior_approved_sha256': 'b5ea6704320148ee4d2a7538e2877ed13cc69e1bae701ca1f3044229d4a73f8d', 'prior_checksum_manifest_sha256': 'cddc126376e78ac0e1bd145072ebe5aa4a952c402954e3fe18df017f843bac64', 'prior_workflow_sha256': '93bd88deac7178a72b472c7354ce3d68cad3fd40f586f7ec43fbb0ddf31799f5', 'actual_prior_failed_first_export': {'run': 51995853587, 'job': 160764415331, 'artifact': 17930369339, 'bytes': 57959638, 'sha256': '1fcca9ad074bc442df9a7bca788e53448ddb19bf6bc1fd362005bb211e454111', 'actual_first_pck_sha256': '7f0afeb074771c0117c14068e21ad84bca1adabd4c40ce8121008ca09d15d570', 'actual_first_pck_bytes': 57959476, 'actual_first_pck_entry_count': 1761, 'actual_prior_uid_raw_records_exact': 848, 'actual_corrected_layout_independently_passed': True, 'actual_cause': 'stale one-GDC layout expected 45; exact V281 two changed old entries plus 44 scene proof entries is 46'}, 'actual_prior_native_replay': {'artifact': 17931062627, 'bytes': 682131, 'sha256': 'd1dcea1ce204f57d949226ff164864bbbbaacb0e3ba6989ecd54425fb81faa2d', 'actual_audit_sha256': 'cdc31fc1b3fa3aeb19830760865932cb8043937541e48c27c5f0ceaf7bc7aefe', 'wire_receipt_sha256': '6a6223f96fe123a47f0ba5e1965518fe1cc072bfd8141ee129dd00c3359b61f9'}, 'prior_pack_guard_sha256': '50c37865d3b433987a4094b7c863869358b558888ed1f905ab12048e3e39a836', 'corrected_pack_guard_sha256': 'b9f8f22abe12f4177aa69da6dbec2c11559af179a9551c3f54afb85c914f1a46'}
+          assert H(Path('SHA256SUMS').read_bytes())==r['prior_checksum_manifest_sha256']
+          old=Path('strict_crossroads_pack.py').read_bytes();new=Path('strict_crossroads_pack-layout-retry.py').read_bytes()
+          x=b"len(CHANGED)+len(prior['scene_proof'])==45";y=x[:-2]+b'46'
+          assert H(old)==r['prior_pack_guard_sha256'] and old.count(x)==1 and new==old.replace(x,y,1) and H(new)==r['corrected_pack_guard_sha256']
+          compile(new,'strict_crossroads_pack.py','exec')
+          Path('strict_crossroads_pack.py').write_bytes(new)
+          PY_LAYOUT_RETRY
+          python3 -m venv "$RUNNER_TEMP/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-verifier"
+          "$RUNNER_TEMP/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 81e7595d70ea7cceb614c85f2fb94f62af877574
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source import and dual candidate export, all46 prior raw scenes exact, exact admitted bridge GDC and UID cache plus added V281 helper GDC/remap, all848 prior UID records and one distinct new UID, all22 notices unchanged, strict aligned deltas, both exports, no deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-current-native-count-stage-v3-ash-v281-private-official/build-ci.sh "$RUNNER_TEMP/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-layout-retry-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/cache-application.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-layout-retry-candidate-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/official/index.pck
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-layout-retry-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/*.log
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/*.exit
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/main-*.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/uid-roundtrip.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-native-replay/actual-replay-independent-audit.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-native-replay/wire/receipt.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-native-replay/wire/actual.log
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-native-replay/wire/actual.exit
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-native-replay/wire/actual-r281-wire-tick*-on.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-native-replay/count/*/receipt.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-native-replay/count/*/actual.log
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-native-replay/count/*/actual.exit
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-compiled-replay/actual-replay-independent-audit.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-compiled-replay/wire/receipt.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-compiled-replay/wire/actual.log
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-compiled-replay/wire/actual.exit
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-compiled-replay/wire/actual-r281-wire-tick*-on.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-compiled-replay/count/*/receipt.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-compiled-replay/count/*/actual.log
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/actual-v281-compiled-replay/count/*/actual.exit
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/safe-title-native/receipt.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/price-native/actual-native-price-audit.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/price-native/actual/*/*.json
+            ${{ runner.temp }}/vc-civic-crossroads-current-native-count-stage-v3-ash-v281-private-official-reference/price-native/actual/*/*.exit
+          if-no-files-found: warn
+          retention-days: 14
+
