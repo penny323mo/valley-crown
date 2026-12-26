@@ -1,0 +1,102 @@
+name: Private R149c Timber Web reviewed 4/6 variant saves strict geometry timing retry (no publication)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/vc-qa/r149c-timber-web-matrix46-geometry-retry/approved.json']
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: valley-crown-private-r149c-timber-web-matrix46-geometry-retry
+  cancel-in-progress: false
+jobs:
+  actual-web:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        count: [4, 6]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify one-review-approved marker and exact source payload
+        run: |
+          set -eu
+          Q=.github/vc-qa/r149c-timber-web-matrix46-geometry-retry
+          test "$(git diff --name-only HEAD^ HEAD)" = "$Q/approved.json"
+          cd "$Q"
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          a=json.loads(Path('approved.json').read_bytes())
+          assert a['approved_scope']=='actual-private-r149c-timber-web-matrix46-geometry-retry-4-6p-no-publish'
+          assert a['publish'] is False and a['release_ready'] is False
+          assert hashlib.sha256(Path('actual-official-pin.json').read_bytes()).hexdigest()=='9d2c12966b62b4a8c5eabe9e4c8b0cade210570fb713a68b7baa7a43b04b9fca'
+          assert json.loads(Path('actual-admission-config.json').read_bytes())=={'mode':'matrix46-reviewed-variant-saves','publish':False,'releaseReady':False,'newPin':json.loads(Path('actual-official-pin.json').read_bytes()),'genuineNativeOldV1':json.loads(Path('actual-admission-config.json').read_bytes())['genuineNativeOldV1']}
+          assert a['image']=='node:24.24.0-trixie@sha256:66535e914b6d0423303e53d66b90cf7be93b2a7b2698ae898d3c41006074ba72'
+          for field,f in [('reviewed_payload_sha256','SHA256SUMS'),('pin_sha256','actual-admission-config.json')]:
+              assert a[field]==hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          PY
+          python3 - <<'PYANCHOR'
+          import json
+          from pathlib import Path
+          a=json.loads(Path('anchor-review.json').read_bytes())
+          assert a['previous_2p_strict_receipt_sha256']=='74491d142d399d4e13e116f2e7c639fc4a10ad358eb79ca28f370339940152c2'
+          assert a['no_geometry_only_continue'] and a['root_independently_reviewed_actual_4_6_variant_screenshots'] is True
+          assert a['source_title_blob']=='15021f9745518b3e6709f0ddeb9fc884b0d57433' and a['title_source_refs']==['9c57a53a564ba7d80b366c2db44c587f0c9c2c13','d90ef7f46d98d9d497ec11cff293962f77b11280']
+          assert a['actual_command_table_pck']=='4f4d867d8a50aececdccdaba0bdc33306dec03d6421b82ffa3e2064f98e35d63'
+          assert [z['count'] for z in a['previous_count_anchors']]==[4,6]
+          assert all(z['previous_core_complete'] for z in a['previous_count_anchors'])
+          anchors=json.loads(Path('anchors.json').read_bytes())
+          assert not set(x['id'] for x in anchors)&set(a['unreviewed_anchors'])
+          assert a['approved_variant_ids']==['variantStandard4','variantTimber4','variantStandard6','variantTimber6']
+          for q in a['previous_count_anchors']:
+              anchor=next(x for x in anchors if x['id']=='new'+str(q['count'])); assert anchor['kind']=='web' and anchor['sourceSha256']==q['actual_action']['referenceScreenshotSha256']
+          for q,h,num in zip(a['variant_actual_sources'],['4f59a62db09f7e93c92fcea16894f6ff87ba8874f333803f36b585b51a1180c0','90ff9654e5a49e977e7188f3bdc4dac21b34f6677a93963a3148b3199e04d35a'],[4,6]):
+              assert q['count']==num and q['actual_run']==51866827567 and q['screenshot_sha256']==h and q['same_original_hash_independent_timber_arm']
+              for kind in ['Standard','Timber']:
+                  v=next(x for x in anchors if x['id']=='variant'+kind+str(num));assert v['kind']=='web' and v['sourceSha256']==h
+          from hashlib import sha256
+          for n,h,size in [(4,'ac19cc11ae0b4df11076de2c96411dee85e477c4ee883b8d5bcf5b70522ac19f',28375),(6,'e2231b95e59198607ced9a3101561dc467e9ee158d08aaeaea9580394ecefac2',43568)]:
+              raw=Path('genuine-native-v1-'+str(n)+'.json').read_bytes();assert len(raw)==size and sha256(raw).hexdigest()==h
+          PYANCHOR
+          python3 - <<'PYFAIL'
+          import json
+          from pathlib import Path
+          for n,j,a,h,control in [(4,160364534979,17881690954,'fdfa6fe11bffbd832513470baece0e4edb31d86b22b3203ef4ecb344c3108857','pause'),(6,160364534686,17882380055,'1ecae4b1f7e2eedbcf5e904f4a7d8d6f7f0d10cf76cd70f03d45f495bb3c14e0','cancel')]:
+              x=json.loads(Path('actual-stale-timing-'+str(n)+'p.json').read_bytes())
+              assert x['run']==51869960830 and x['job']==j and x['artifact']==a and x['receipt_sha256']==h
+              assert x['failure']=='AssertionError [ERR_ASSERTION]: HOLD stale pre-click capture' and x['stale_never_tapped'] and x['stale_shot']['anchorId']==control and x['stale_shot']['measurements'][0]['pass']
+              assert x['strict_freshness_limit_ms']==10000 and x['max_fresh_reanchors']==2 and x['capture_before_and_after_required_unchanged'] and x['no_geometry_only_taps']
+          PYFAIL
+          sha256sum -c SHA256SUMS
+      - name: Materialize only exact privately built official R149c artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r149c-timber-web-matrix46-geometry-retry"
+          mkdir -p "$RUNNER_TEMP/vc-r149c-timber-matrix46-geometry-retry-work/qa"
+          cp "$Q"/{actual_versioned_crossroads.cjs,civic-pair-slot-inspect.cjs,crossroads-slot-inspect.cjs,anchors.json,genuine-seed-state.json,genuine-native-v1-4.json,genuine-native-v1-6.json,run_in_debian.sh,actual-admission-config.json,npm-public-pins.jsonl} "$RUNNER_TEMP/vc-r149c-timber-matrix46-geometry-retry-work/qa/"
+          python3 "$Q/materialize_official.py" "$Q/actual-admission-config.json" "$RUNNER_TEMP/vc-r149c-timber-matrix46-geometry-retry-work/sites"
+      - name: Actual strict reviewed 4/6 saves with exact same-capture geometry timing and at most two fresh re-anchors; no guessed control
+        run: |
+          set -eu
+          Q="$PWD/.github/vc-qa/r149c-timber-web-matrix46-geometry-retry"
+          IMAGE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["image"])' "$Q/approved.json")
+          docker pull "$IMAGE"
+          docker run --rm --platform linux/amd64 -e COUNT="${{ matrix.count }}" -v "$RUNNER_TEMP/vc-r149c-timber-matrix46-geometry-retry-work:/work" "$IMAGE" bash /work/qa/run_in_debian.sh
+      - name: Retain only actual small screenshots, environment and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-r149c-private-timber-matrix46-geometry-retry-${{ matrix.count }}p-actual-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-r149c-timber-matrix46-geometry-retry-work/evidence/
+            ${{ runner.temp }}/vc-r149c-timber-matrix46-geometry-retry-work/environment/
+          if-no-files-found: warn
+          retention-days: 14
