@@ -1,0 +1,52 @@
+name: R242 exact genuine native title opt-out parity private
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r242-title-native-parity/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r242-title-native-parity
+  cancel-in-progress: false
+jobs:
+  title-native:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Exact private sole marker and current native source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          Q="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r242-title-native-parity"
+          [[ "$(git diff --name-only HEAD^ HEAD)" == .github/vc-artifact/civic-crossroads-r242-title-native-parity/approved.json ]]
+          cd "$Q"; sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          a=json.loads(Path('approved.json').read_bytes())
+          assert a['schema']=='vc-r242-private-native-title-parity/1' and a['private'] and not a['publish'] and not a['public'] and not a['browser_qualified'] and a['checksum_manifest_sha256']==H('SHA256SUMS') and a['r220_overlay_pin_sha256']==H('r220-overlay-pins.json')
+          PY
+          bash "$Q/run-hosted-title-overlay.sh" "$RUNNER_TEMP/r242-title-actual"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r242-actual-native-title-parity-private
+          path: |
+            ${{ runner.temp }}/r242-title-actual/*-meta.json
+            ${{ runner.temp }}/r242-title-actual/results/packer-*.log
+            ${{ runner.temp }}/r242-title-actual/results/*-overlay.sha256
+            ${{ runner.temp }}/r242-title-actual/results/*/*/receipt.json
+            ${{ runner.temp }}/r242-title-actual/results/*/*/actual.log
+            ${{ runner.temp }}/r242-title-actual/results/*/*/exit
+            ${{ runner.temp }}/r242-title-actual/results/independent-audit.json
+          if-no-files-found: warn
+          retention-days: 7
