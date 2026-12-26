@@ -1,0 +1,62 @@
+name: R216 actual current nonwood live bridge opt-in and old packet parity (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r216-nonwood-live-bridge/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r216-nonwood-live-bridge
+  cancel-in-progress: false
+jobs:
+  actual-nonwood-stock-authority:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole approval marker, private research source pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r216-nonwood-live-bridge/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r216-nonwood-live-bridge
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r216-private-nonwood-live-bridge-activation/1' and p['private'] and not p['public'] and not p['actual_candidate_gameplay']
+          assert p['sha256_manifest']==h('SHA256SUMS') and p['exact_native_source_manifest']==h('native-SHA256SUMS')
+          PY
+      - name: Actual immutable ordinary Timber stock masks, no new resources or changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r216-nonwood-live-bridge/run-hosted.sh "$RUNNER_TEMP/r216-nonwood-live-bridge"
+      - name: Exact old and candidate opt-out packet parity and actual opt-in scope
+        run: python3 .github/vc-artifact/civic-crossroads-r216-nonwood-live-bridge/compare-native.py "$RUNNER_TEMP/r216-nonwood-live-bridge/results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r216-actual-nonwood-live-bridge-private-not-public
+          path: |
+            ${{ runner.temp }}/r216-nonwood-live-bridge/artifact-meta.json
+            ${{ runner.temp }}/r216-nonwood-live-bridge/run-meta.json
+            ${{ runner.temp }}/r216-nonwood-live-bridge/job-meta.json
+            ${{ runner.temp }}/r216-nonwood-live-bridge/results/packer-*.log
+            ${{ runner.temp }}/r216-nonwood-live-bridge/results/*-overlay.sha256
+            ${{ runner.temp }}/r216-nonwood-live-bridge/results/*-*/receipt.json
+            ${{ runner.temp }}/r216-nonwood-live-bridge/results/*-*/actual.log
+            ${{ runner.temp }}/r216-nonwood-live-bridge/results/*-*/actual.exit
+            ${{ runner.temp }}/r216-nonwood-live-bridge/results/*-*/actual-nonwood-packet.json
+            ${{ runner.temp }}/r216-nonwood-live-bridge/results/*-*/actual-optout-packet.json
+            ${{ runner.temp }}/r216-nonwood-live-bridge/results/actual-nonwood-wire-parity.json
+          if-no-files-found: warn
+          retention-days: 14
