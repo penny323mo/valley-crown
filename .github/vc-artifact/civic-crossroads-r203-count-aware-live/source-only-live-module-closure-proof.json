@@ -1,0 +1,189 @@
+{
+  "actual_css_sha256": "0c87d1eccf2ee271c30775ac7b62397e61734f26c42fa201ca40050bc6a11811",
+  "actual_live_browser_verified": false,
+  "dynamic_browser_imports": [
+    "hosted-integrate-count.mjs"
+  ],
+  "explicit_native_profile": "r190-current-map-art",
+  "harness_sha256": "380dcad6d7914c221d4d1379052bafe5b644aa3e8311e91db6aee279547f3d72",
+  "module_allowlist": [
+    "actual-footprint-fit.mjs",
+    "actual-topology.mjs",
+    "battle-console-count.mjs",
+    "bridge-client.mjs",
+    "complete-barracks-loader-count.mjs",
+    "console-contract-count.mjs",
+    "count-aware-scene-authority.mjs",
+    "current-barracks-pilot-count.mjs",
+    "current-fog-physical.mjs",
+    "current-terrain-authority.mjs",
+    "current-terrain-pbr-r199.mjs",
+    "current-terrain-pbr.mjs",
+    "current-woods-pilot-count.mjs",
+    "current-woods-pilot.mjs",
+    "dynamic-battle-scene.mjs",
+    "hosted-integrate-count.mjs",
+    "keep-envelope-candidate.mjs",
+    "live-directed-daylight.mjs",
+    "opening-composition.mjs",
+    "physical-fog-distance.mjs",
+    "same-cell-detail.mjs",
+    "tevy-catalog-loader.mjs",
+    "tevy-pilot-count.mjs",
+    "tevy-pilot.mjs",
+    "battle-console.css"
+  ],
+  "modules": {
+    "actual-footprint-fit.mjs": {
+      "local_dependencies": [
+        "./actual-topology.mjs"
+      ],
+      "sha256": "fbfe938423ea927408632fbcb9ab83e534f054766ea6f9882f7b7d4ea7874eb3"
+    },
+    "actual-topology.mjs": {
+      "local_dependencies": [],
+      "sha256": "6f1795f981d4b130f51a9c8605facb99c050403f7646ca92fc5f8d1ce626543a"
+    },
+    "battle-console-count.mjs": {
+      "local_dependencies": [
+        "./console-contract-count.mjs"
+      ],
+      "sha256": "6330f626149db33d3209b09f21ad16be88327799a822a86a169c679051b475ec"
+    },
+    "bridge-client.mjs": {
+      "local_dependencies": [],
+      "sha256": "53541a982e2b43202af30c187a44514fe0d928fc4d894aa95216fcee86d50df7"
+    },
+    "complete-barracks-loader-count.mjs": {
+      "local_dependencies": [
+        "./actual-footprint-fit.mjs",
+        "./count-aware-scene-authority.mjs"
+      ],
+      "sha256": "f0ab954d24cfc0fadf63e48113ba69cf5f52b9869bafd033b43bac3cf83f8e7c"
+    },
+    "console-contract-count.mjs": {
+      "local_dependencies": [
+        "./actual-topology.mjs"
+      ],
+      "sha256": "1bfdffe5c0bed05c171363872d487a58a33d672db88de434a4a442b2937321f5"
+    },
+    "count-aware-scene-authority.mjs": {
+      "local_dependencies": [
+        "./actual-footprint-fit.mjs",
+        "./actual-topology.mjs"
+      ],
+      "sha256": "5d33cbfd184af80452258e684c229b48576d902ab1fbbfd0fa5b5a80d7fc28ba"
+    },
+    "current-barracks-pilot-count.mjs": {
+      "local_dependencies": [
+        "./complete-barracks-loader-count.mjs",
+        "./count-aware-scene-authority.mjs"
+      ],
+      "sha256": "412d178ae9edd45c5c039ae98cd39afc1b10c521a531550e9d408973ca5c97d4"
+    },
+    "current-fog-physical.mjs": {
+      "local_dependencies": [],
+      "sha256": "7778f06123e88aa426f4cdfdb200efc4567986954dd72149a2edeeb0581c0c79"
+    },
+    "current-terrain-authority.mjs": {
+      "local_dependencies": [
+        "./actual-topology.mjs"
+      ],
+      "sha256": "6059fdccd1a9dd781c71f3556a694a827efc2603c6157a5e63ceb92880eb5111"
+    },
+    "current-terrain-pbr-r199.mjs": {
+      "local_dependencies": [
+        "./current-terrain-authority.mjs",
+        "./same-cell-detail.mjs"
+      ],
+      "sha256": "019e1bbfd9cae76960ed3ec03cdf4935f83103b8c8f380240c508cb30bc20917"
+    },
+    "current-terrain-pbr.mjs": {
+      "local_dependencies": [
+        "./current-terrain-authority.mjs"
+      ],
+      "sha256": "e65ff24338bfc22921e6d34d67483d5961466f4bb47de5bd66873ab7ad4a19eb"
+    },
+    "current-woods-pilot-count.mjs": {
+      "local_dependencies": [
+        "./actual-footprint-fit.mjs",
+        "./actual-topology.mjs"
+      ],
+      "sha256": "7d7f07d264eb7405dc07bb80d26cb15337561c3b5e0e2a8940674407eb7d5b6e"
+    },
+    "current-woods-pilot.mjs": {
+      "local_dependencies": [],
+      "sha256": "8db1f963052f21d3c54c95e1ffd0b4427e6e48edca03119d915f99079e4d7ed1"
+    },
+    "dynamic-battle-scene.mjs": {
+      "local_dependencies": [
+        "./count-aware-scene-authority.mjs",
+        "./current-barracks-pilot-count.mjs",
+        "./current-fog-physical.mjs",
+        "./current-terrain-pbr-r199.mjs",
+        "./current-terrain-pbr.mjs",
+        "./current-woods-pilot.mjs",
+        "./live-directed-daylight.mjs",
+        "./physical-fog-distance.mjs",
+        "./tevy-pilot.mjs"
+      ],
+      "sha256": "610a4d3a973159d7286a126fd3b36a0c6fe26b9cab8f63e791d34a53c7ebeed7"
+    },
+    "hosted-integrate-count.mjs": {
+      "local_dependencies": [
+        "./battle-console-count.mjs",
+        "./count-aware-scene-authority.mjs",
+        "./current-woods-pilot-count.mjs",
+        "./dynamic-battle-scene.mjs",
+        "./tevy-pilot-count.mjs"
+      ],
+      "sha256": "f914659098bb767cfb789c21d8ec3a624f6c7f644f0875bbc654f3e34266af38"
+    },
+    "keep-envelope-candidate.mjs": {
+      "local_dependencies": [
+        "./opening-composition.mjs"
+      ],
+      "sha256": "5bebbdd833b9e4018609a1ccfe723dc85974d56cd48d7c03d5522cc26778f0ba"
+    },
+    "live-directed-daylight.mjs": {
+      "local_dependencies": [],
+      "sha256": "652920e4a7d45712e9f19cbfc20a70e465b0cb9589319588d3d4961e8d33c8a9"
+    },
+    "opening-composition.mjs": {
+      "local_dependencies": [],
+      "sha256": "e3de741e49135f2c64b0b0401f3410b16772a6d5151c602671e78f1aa3136f00"
+    },
+    "physical-fog-distance.mjs": {
+      "local_dependencies": [
+        "./actual-topology.mjs"
+      ],
+      "sha256": "1156593e6fb29274e15d193d9ad175a100c5e2b8113d23f5e646f923ce89cf7d"
+    },
+    "same-cell-detail.mjs": {
+      "local_dependencies": [
+        "./actual-topology.mjs"
+      ],
+      "sha256": "0a20d6a95c01bd78c577a7b1a9d1ec643c710290d89e27ed5f6cc1b9101823ec"
+    },
+    "tevy-catalog-loader.mjs": {
+      "local_dependencies": [],
+      "sha256": "373b9ebfbadda2140440463cefe5cd259b7e463450269d7129582a14d03c5e62"
+    },
+    "tevy-pilot-count.mjs": {
+      "local_dependencies": [
+        "./actual-footprint-fit.mjs",
+        "./actual-topology.mjs",
+        "./keep-envelope-candidate.mjs",
+        "./tevy-catalog-loader.mjs"
+      ],
+      "sha256": "9b5a18c091fb4a7ff23cf5f73819e72e4072ae1824113d580d24acafac0aab0b"
+    },
+    "tevy-pilot.mjs": {
+      "local_dependencies": [
+        "./tevy-catalog-loader.mjs"
+      ],
+      "sha256": "4a6685f095ce8f2efc15bbdd7aa406dbe1110754b54e1b83af7f15451e7dc9c9"
+    }
+  },
+  "schema": "vc-r203-live-count-source-closure-v1"
+}

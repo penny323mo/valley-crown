@@ -1,0 +1,66 @@
+name: R203 true current count-aware native authority raw live 2P and 6P Three WebGL2 private
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r203-count-aware-live/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r203-count-aware-live
+  cancel-in-progress: false
+jobs:
+  live:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        count: [2, 6]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact sole private marker and current real source and authority pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r203-count-aware-live/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r203-count-aware-live
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r203-count-aware-live-private-v1' and p['private'] and not p['public'] and not p['publish'] and not p['full_game_release']
+          assert p['checksum_manifest_sha256']==h('SHA256SUMS') and p['actual_official_pin_sha256']==h('actual-official-pin.json') and p['prior_actual_r200_binding_sha256']==h('actual-prior-count-renderer-source-binding.json')
+          assert p['map_counts']==[2,6] and p['viewport']=='844x390' and p['actual_host_profile']=='r190-current-map-art'
+          PY
+      - name: Actual original noArgs native title raw controls on live count-specific Three renderer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r203-count-aware-live/run-hosted-count-live.sh "$RUNNER_TEMP/r203-live" "${{ matrix.count }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r203-actual-count-${{ matrix.count }}p-844-live-webgl2-private-not-public
+          path: |
+            ${{ runner.temp }}/r203-live/artifact-meta.json
+            ${{ runner.temp }}/r203-live/run-meta.json
+            ${{ runner.temp }}/r203-live/job-meta.json
+            ${{ runner.temp }}/r203-live/actual-assets/verified-assets.json
+            ${{ runner.temp }}/r203-live/actual-live-count-summary.json
+            ${{ runner.temp }}/r203-live/local-import-closure.json
+            ${{ runner.temp }}/r203-live/actual.log
+            ${{ runner.temp }}/r203-live/actual.exit
+            ${{ runner.temp }}/r203-live/actual/receipt.json
+            ${{ runner.temp }}/r203-live/actual/*.png
+            ${{ runner.temp }}/r203-live/actual/arm-cancel-*/**/*.transport.json
+            ${{ runner.temp }}/r203-live/actual/*.transport.json
+          if-no-files-found: warn
+          retention-days: 14

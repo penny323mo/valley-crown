@@ -1,0 +1,62 @@
+{
+  "actual_new_live_unverified": true,
+  "actual_r200_independent_audit_sha256": "672fccf5aa55ee1498b9edcaf7b8e0d5c1924b2cb52828b6ec8b599f2a08c727",
+  "public": false,
+  "rows": [
+    {
+      "actual_receipt_sha256": "b1e5ce4ab050e67d8764fb2fc4fbe8aee2cab7ccaae1fe747daf629a73800969",
+      "count": 2,
+      "exact_prior_renderer_modules": {
+        "actual-footprint-fit.mjs": "fbfe938423ea927408632fbcb9ab83e534f054766ea6f9882f7b7d4ea7874eb3",
+        "actual-topology.mjs": "6f1795f981d4b130f51a9c8605facb99c050403f7646ca92fc5f8d1ce626543a",
+        "bridge-client.mjs": "53541a982e2b43202af30c187a44514fe0d928fc4d894aa95216fcee86d50df7",
+        "complete-barracks-loader-count.mjs": "f0ab954d24cfc0fadf63e48113ba69cf5f52b9869bafd033b43bac3cf83f8e7c",
+        "count-aware-scene-authority.mjs": "5d33cbfd184af80452258e684c229b48576d902ab1fbbfd0fa5b5a80d7fc28ba",
+        "current-barracks-pilot-count.mjs": "412d178ae9edd45c5c039ae98cd39afc1b10c521a531550e9d408973ca5c97d4",
+        "current-fog-physical.mjs": "7778f06123e88aa426f4cdfdb200efc4567986954dd72149a2edeeb0581c0c79",
+        "current-terrain-authority.mjs": "6059fdccd1a9dd781c71f3556a694a827efc2603c6157a5e63ceb92880eb5111",
+        "current-terrain-pbr-r199.mjs": "019e1bbfd9cae76960ed3ec03cdf4935f83103b8c8f380240c508cb30bc20917",
+        "current-terrain-pbr.mjs": "e65ff24338bfc22921e6d34d67483d5961466f4bb47de5bd66873ab7ad4a19eb",
+        "current-woods-pilot-count.mjs": "7d7f07d264eb7405dc07bb80d26cb15337561c3b5e0e2a8940674407eb7d5b6e",
+        "current-woods-pilot.mjs": "8db1f963052f21d3c54c95e1ffd0b4427e6e48edca03119d915f99079e4d7ed1",
+        "dynamic-battle-scene.mjs": "610a4d3a973159d7286a126fd3b36a0c6fe26b9cab8f63e791d34a53c7ebeed7",
+        "keep-envelope-candidate.mjs": "5bebbdd833b9e4018609a1ccfe723dc85974d56cd48d7c03d5522cc26778f0ba",
+        "live-directed-daylight.mjs": "652920e4a7d45712e9f19cbfc20a70e465b0cb9589319588d3d4961e8d33c8a9",
+        "opening-composition.mjs": "e3de741e49135f2c64b0b0401f3410b16772a6d5151c602671e78f1aa3136f00",
+        "physical-fog-distance.mjs": "1156593e6fb29274e15d193d9ad175a100c5e2b8113d23f5e646f923ce89cf7d",
+        "same-cell-detail.mjs": "0a20d6a95c01bd78c577a7b1a9d1ec643c710290d89e27ed5f6cc1b9101823ec",
+        "tevy-catalog-loader.mjs": "373b9ebfbadda2140440463cefe5cd259b7e463450269d7129582a14d03c5e62",
+        "tevy-pilot-count.mjs": "9b5a18c091fb4a7ff23cf5f73819e72e4072ae1824113d580d24acafac0aab0b",
+        "tevy-pilot.mjs": "4a6685f095ce8f2efc15bbdd7aa406dbe1110754b54e1b83af7f15451e7dc9c9"
+      }
+    },
+    {
+      "actual_receipt_sha256": "c4b05dff084df14620b8e85da9fa31f58f131f60f335b6d97703a6a736da0d50",
+      "count": 6,
+      "exact_prior_renderer_modules": {
+        "actual-footprint-fit.mjs": "fbfe938423ea927408632fbcb9ab83e534f054766ea6f9882f7b7d4ea7874eb3",
+        "actual-topology.mjs": "6f1795f981d4b130f51a9c8605facb99c050403f7646ca92fc5f8d1ce626543a",
+        "bridge-client.mjs": "53541a982e2b43202af30c187a44514fe0d928fc4d894aa95216fcee86d50df7",
+        "complete-barracks-loader-count.mjs": "f0ab954d24cfc0fadf63e48113ba69cf5f52b9869bafd033b43bac3cf83f8e7c",
+        "count-aware-scene-authority.mjs": "5d33cbfd184af80452258e684c229b48576d902ab1fbbfd0fa5b5a80d7fc28ba",
+        "current-barracks-pilot-count.mjs": "412d178ae9edd45c5c039ae98cd39afc1b10c521a531550e9d408973ca5c97d4",
+        "current-fog-physical.mjs": "7778f06123e88aa426f4cdfdb200efc4567986954dd72149a2edeeb0581c0c79",
+        "current-terrain-authority.mjs": "6059fdccd1a9dd781c71f3556a694a827efc2603c6157a5e63ceb92880eb5111",
+        "current-terrain-pbr-r199.mjs": "019e1bbfd9cae76960ed3ec03cdf4935f83103b8c8f380240c508cb30bc20917",
+        "current-terrain-pbr.mjs": "e65ff24338bfc22921e6d34d67483d5961466f4bb47de5bd66873ab7ad4a19eb",
+        "current-woods-pilot-count.mjs": "7d7f07d264eb7405dc07bb80d26cb15337561c3b5e0e2a8940674407eb7d5b6e",
+        "current-woods-pilot.mjs": "8db1f963052f21d3c54c95e1ffd0b4427e6e48edca03119d915f99079e4d7ed1",
+        "dynamic-battle-scene.mjs": "610a4d3a973159d7286a126fd3b36a0c6fe26b9cab8f63e791d34a53c7ebeed7",
+        "keep-envelope-candidate.mjs": "5bebbdd833b9e4018609a1ccfe723dc85974d56cd48d7c03d5522cc26778f0ba",
+        "live-directed-daylight.mjs": "652920e4a7d45712e9f19cbfc20a70e465b0cb9589319588d3d4961e8d33c8a9",
+        "opening-composition.mjs": "e3de741e49135f2c64b0b0401f3410b16772a6d5151c602671e78f1aa3136f00",
+        "physical-fog-distance.mjs": "1156593e6fb29274e15d193d9ad175a100c5e2b8113d23f5e646f923ce89cf7d",
+        "same-cell-detail.mjs": "0a20d6a95c01bd78c577a7b1a9d1ec643c710290d89e27ed5f6cc1b9101823ec",
+        "tevy-catalog-loader.mjs": "373b9ebfbadda2140440463cefe5cd259b7e463450269d7129582a14d03c5e62",
+        "tevy-pilot-count.mjs": "9b5a18c091fb4a7ff23cf5f73819e72e4072ae1824113d580d24acafac0aab0b",
+        "tevy-pilot.mjs": "4a6685f095ce8f2efc15bbdd7aa406dbe1110754b54e1b83af7f15451e7dc9c9"
+      }
+    }
+  ],
+  "schema": "vc-r203-exact-prior-actual-count-renderer-source-binding-v1"
+}

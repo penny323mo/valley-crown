@@ -1,0 +1,157 @@
+{
+  "actual_archive_sha256": "26d1855e066a3f86b8be5a7a74f0d150ffb089fcb66d016d38e93f5f261965b3",
+  "actual_artifact": 17893593437,
+  "actual_native_archive_sha256": "5e9dfc30244e88a8aa4009ac280d609647a00e092560b6a72d19689b81b9a1e2",
+  "actual_two_contexts_rendered": true,
+  "actual_two_matched": true,
+  "arms": [
+    {
+      "actual_keeps": [
+        "keep:0"
+      ],
+      "actual_missing": [],
+      "actual_native_packet_sha256": "2a26c76b6ae03aa9d84d54ac0b0d0f98e2f529feb1ee643d7c27aa41894e6212",
+      "actual_paid_complete_barracks": {
+        "actualHex": false,
+        "actual_count_aware_physical_sat": true,
+        "actual_current_occupied_cells": 21,
+        "actual_full_triangle_sat": true,
+        "actual_materials": 16,
+        "actual_source_sha": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+        "actual_unique_textures": 9,
+        "explicitMapCount": 2,
+        "id": "site:1",
+        "kind": "barracks",
+        "model_mutation": false,
+        "public": false,
+        "triangles": 4856,
+        "world": [
+          46.75,
+          0,
+          -6.80000019073486
+        ],
+        "yaw": -1.57079637050629
+      },
+      "actual_woods": [
+        {
+          "id": "stock:1",
+          "trees": 3
+        },
+        {
+          "id": "stock:4",
+          "trees": 3
+        },
+        {
+          "id": "stock:7",
+          "trees": 3
+        },
+        {
+          "id": "stock:8",
+          "trees": 3
+        },
+        {
+          "id": "stock:9",
+          "trees": 3
+        }
+      ],
+      "art_status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+      "changed_pixels": 2967,
+      "count": 2,
+      "diagnostic_rendered": true,
+      "exit": 0,
+      "full_art_admission": true,
+      "log_sha256": "718a5e5df248171fd9a890b021ca6d47c83f48a786f467d525061da93487dc5d",
+      "mean_rgb_absolute_delta": 0.2580609227528659,
+      "original_receipt_sha256": "21cfa1bfe849695cfc3877ff4c361d78c12657531e1147493e0ec02d9ca171de",
+      "original_screenshot_sha256": "724c2f21253d03399ea15da51abc840c8db00010b01b8a74e0bbcad953d6b275",
+      "receipt_sha256": "b1e5ce4ab050e67d8764fb2fc4fbe8aee2cab7ccaae1fe747daf629a73800969",
+      "same_actual_packet_matched": true,
+      "screenshot": {
+        "actual_pixels_nonblank": true,
+        "bins": 197,
+        "file": "2p-tick-601/actual-three-frozen-native-count.png",
+        "sha256": "06e8a8d3313336b598f14dc9625064c3ccfd4473ed335f07873d04b35d7753af"
+      },
+      "tick": 601
+    },
+    {
+      "actual_keeps": [
+        "keep:0",
+        "keep:1",
+        "keep:2"
+      ],
+      "actual_missing": [],
+      "actual_native_packet_sha256": "88c01b3cd05bd2853c75f0486399baf11afbf19fbe0afb4fffd7d0b8032b7ac5",
+      "actual_paid_complete_barracks": {
+        "actualHex": true,
+        "actual_count_aware_physical_sat": true,
+        "actual_current_occupied_cells": 19,
+        "actual_full_triangle_sat": true,
+        "actual_materials": 16,
+        "actual_source_sha": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+        "actual_unique_textures": 9,
+        "explicitMapCount": 6,
+        "id": "site:5",
+        "kind": "barracks",
+        "model_mutation": false,
+        "public": false,
+        "triangles": 4856,
+        "world": [
+          64.1750030517578,
+          0,
+          5.15285110473633
+        ],
+        "yaw": -2.09439492225647
+      },
+      "actual_woods": [
+        {
+          "id": "stock:1",
+          "trees": 2
+        },
+        {
+          "id": "stock:4",
+          "trees": 2
+        },
+        {
+          "id": "stock:6",
+          "trees": 2
+        },
+        {
+          "id": "stock:7",
+          "trees": 2
+        },
+        {
+          "id": "stock:8",
+          "trees": 2
+        },
+        {
+          "id": "stock:9",
+          "trees": 2
+        }
+      ],
+      "art_status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+      "changed_pixels": 1750,
+      "count": 6,
+      "diagnostic_rendered": true,
+      "exit": 0,
+      "full_art_admission": true,
+      "log_sha256": "6f9f627e06be2784bfdafea174a576cd3902c065b3bf223742e1cf7e30f1a303",
+      "mean_rgb_absolute_delta": 0.159918175557986,
+      "original_receipt_sha256": "3f65a5eeaaa8b9ebd3ac26c3681cbd9e7eeb2cca9ee8fb4fea22d77d05e4d755",
+      "original_screenshot_sha256": "c34d3d23a13627c559ccf276be238a2d484b4bc95b7caaff291531ed374a8493",
+      "receipt_sha256": "c4b05dff084df14620b8e85da9fa31f58f131f60f335b6d97703a6a736da0d50",
+      "same_actual_packet_matched": true,
+      "screenshot": {
+        "actual_pixels_nonblank": true,
+        "bins": 167,
+        "file": "6p-tick-601/actual-three-frozen-native-count.png",
+        "sha256": "b425844ce9d4938894eac21d96aa2fd61ea410ac08dd24accb46beb17880a629"
+      },
+      "tick": 601
+    }
+  ],
+  "full_art_admission_matrix": true,
+  "live_gameplay": false,
+  "public": false,
+  "schema": "vc-r200-actual-matched-frozen-paid-count-independent-audit-v1"
+}
