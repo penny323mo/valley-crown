@@ -1,0 +1,68 @@
+name: R252u activation manifest marker-only retry actual private Riverwood v4 safe current paused then genuine resumed WebGPU renderer
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r252u-resume-marker-retry/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r252u-resume-marker-retry
+  cancel-in-progress: false
+jobs:
+  actual-v4-private:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 35
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private marker and actual prior native+official+browser scope
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r252u-resume-marker-retry/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r252t-v4-safe-paused-browser
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();J=lambda p:json.load(open(p))
+          a=J('../civic-crossroads-r252u-resume-marker-retry/approved.json');prior=J('approved.json');hold=J('../civic-crossroads-r252u-resume-marker-retry/actual-prebrowser-manifest-hold.json');p=J('actual-new-v4-official-pin.json');q=J('actual-prior-v4-two-gdc-comparison-proof.json');s=J('safe-runtime-source-pins.json')
+          assert a['schema']=='vc-r252u-private-v4-resume-manifest-marker-retry/1' and a['private'] and not a['public'] and not a['playable'] and a['resume_requested'] and a['manifest_sha256']==H('SHA256SUMS') and a['actual_official_pin_sha256']==H('actual-new-v4-official-pin.json')=='5b4aeea093fe0d3289892618d2122fb5041c0d3727db095420218b8e0f2077d6'
+          assert H('../civic-crossroads-r252u-resume-marker-retry/actual-prebrowser-manifest-hold.json')==a['prior_actual_hold_sha256']=='28162f72f0dd2af6f19de2cd50eb358ff1798d500a1d2213a0f343ea63522153' and hold['actual_all_12_source_sha_checks_passed'] and not hold['actual_browser_started'] and H('approved.json')==hold['actual_old_marker_sha256'] and prior['manifest_sha256']==hold['actual_wrong_manifest_key_value'] and prior['source_manifest_sha256']==a['manifest_sha256']==hold['actual_correct_source_manifest'] and all(a[k]==v for k,v in prior.items() if k not in ['schema','manifest_sha256'])
+          assert p['actual_independent_artifact_pass'] and p['actual_workflow_completed_success'] and p['actual_imported_uid_cache_sha256']=='7c35a95527dbf093c91920a8d71fcfa4fa5adf27496bd77255d804939ae78c82' and p['pack']['sha256']=='747b2ed350b454f82d110456549e4014f6278e442cab31d3f424077877fb85fb' and not p['actual_browser_qualified'] and not p['public']
+          assert q['actual_private_v4_native_and_import_proof'] and q['actual_title_and_save_source_unchanged'] and q['exact_other_prior_raw_entries']==1775 and q['actual_native_v4_controlled_recovery_proof_sha256']=='1ece2d1dc5aa00244d298d826da7e3255e84eb481e1d537e86a86a0713320701' and q['new_pack']==p['pack'] and not q['actual_browser_verified']
+          assert all(H(k)==v['sha256'] and Path(k).stat().st_size==v['bytes'] for k,v in s.items())
+          PY
+      - name: Exact four immutable artifact materialization of actual safe v4 PCK and prior seven disposable raw slots
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-r252t-v4-safe-paused-browser/run-hosted.sh "$RUNNER_TEMP/r252u-private-v4"
+      - name: Actual signed stock Chrome exact strict raw five anchors then current paused new WebGPU only, actual Resume and stable selection only
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-r252t-v4-safe-paused-browser/run-safe-paused-render.ps1 -Source .github/vc-artifact/civic-crossroads-r252t-v4-safe-paused-browser -Out (Join-Path $env:RUNNER_TEMP 'r252u-private-v4') -CountReviewed .github/vc-artifact/civic-crossroads-r252g-v4-count-reviewed-picker/reviewed-v4-anchors-844.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r252u-actual-v4-current-resume-private
+          path: |
+            ${{ runner.temp }}/r252u-private-v4/*-meta.json
+            ${{ runner.temp }}/r252u-private-v4/actual-materialization.json
+            ${{ runner.temp }}/r252u-private-v4/actual-stock-chrome.json
+            ${{ runner.temp }}/r252u-private-v4/actual-browser.log
+            ${{ runner.temp }}/r252u-private-v4/actual-browser.exit
+            ${{ runner.temp }}/r252u-private-v4/actual/receipt.json
+            ${{ runner.temp }}/r252u-private-v4/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14
