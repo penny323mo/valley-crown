@@ -1,0 +1,75 @@
+{
+  "actual_native_pin_sha256": "fac3ff26bb3af94893f0fe4e192874724a9017a53424303b0a2a60d2c7a42974",
+  "actual_packet_pending": false,
+  "actual_prior_coherent_topology_cpu_sha256": "aac39a7f52fd67e335923178ecbad485d7fe3aebee76f636d46ea986d678307b",
+  "actual_r218_base_modules": {
+    "actual-footprint-fit.mjs": "fbfe938423ea927408632fbcb9ab83e534f054766ea6f9882f7b7d4ea7874eb3",
+    "actual-topology.mjs": "6f1795f981d4b130f51a9c8605facb99c050403f7646ca92fc5f8d1ce626543a",
+    "battle-console.mjs": "30ee7cda739b5108a15832eb73d90e8b9d08c00a1e8171e14f661f35aabf5fc8",
+    "bridge-client.mjs": "53541a982e2b43202af30c187a44514fe0d928fc4d894aa95216fcee86d50df7",
+    "complete-barracks-loader.mjs": "ee6da4dd8244b49b3160b8bb01bf682fb1f1ab80e0c38ff2f438aef41ba60142",
+    "console-contract.mjs": "255db09e3a7e45312d3a753fd778d3b3ef9b15dce1b9cde905645e33ac5b1fac",
+    "current-barracks-pilot.mjs": "b86e211ba58613b50826a48f4850894297a833bdd2f43a7b2c7bb383471af2ea",
+    "current-fog-veil.mjs": "63654582ee7ce7e9dd989397b4a38f77fdc943c2df4d25b4700e93907c751d01",
+    "current-nonwood-stock-pilot.mjs": "afb1a7829475ebb1114bd963be73346452722602eeb12bcbc9ce7c629cc5ead3",
+    "current-terrain-pbr-r193.mjs": "80320143418d296be4c05d1f5a31685bd30a958d161e58a8513fd4bb87f7bd8c",
+    "current-terrain-pbr.mjs": "d48022967af5e353b9a0de3d191229e51cd223f2fb19c3b91cd8f2eb444696a7",
+    "current-terrain-tufts.mjs": "ad29ea4618e1c494bda00291fcb08fefdfa942876c7b0c5dcfa54081a542ad31",
+    "current-woods-pilot.mjs": "b86c15bbd54232dca42e92582ed2759b8fba76ac2b3e4d76dae11952bda6ec1b",
+    "dynamic-battle-scene.mjs": "452de65e694c60b70536c5a1df1a4c3989a7e35454435700091bbb086a97db19",
+    "keep-envelope-candidate.mjs": "5bebbdd833b9e4018609a1ccfe723dc85974d56cd48d7c03d5522cc26778f0ba",
+    "live-directed-daylight.mjs": "c4c4c14603a4eb0703a728649d8e921210a0057633b6fa5c2c81efdd0da63482",
+    "opening-composition.mjs": "e3de741e49135f2c64b0b0401f3410b16772a6d5151c602671e78f1aa3136f00",
+    "paid-settlement-architectural-mass.mjs": "2a5090880ed9bfcdeedc812b380ee5408f5df9a1420ea6be4532b54f6ba86dce",
+    "tevy-catalog-loader.mjs": "373b9ebfbadda2140440463cefe5cd259b7e463450269d7129582a14d03c5e62",
+    "tevy-pilot.mjs": "5a289c8d42a46dd7e5c373e63bc2ed03b6bc808f7a03a39f3468ff6210b75a9a"
+  },
+  "actual_r227_baseline_pair": {
+    "relief": "9102743b1ca3d5fed4ce3f8b962520601a4140a3868a9e87640d3ff9bc527194",
+    "water": "b38781781ffcf4c8987c6835510d4eee6a8f0ffa1c8c799e893f544e7f9a732b"
+  },
+  "actual_rich_native_atlas_required": true,
+  "added": {
+    "current-smooth-water-coverage.mjs": "5a658a6682d158b9105101f55253183a1e91ae3814f19659646783da512d8d7a",
+    "current-square-relief-mesh.mjs": "e8c4e5b4ad417dfe34ba2ad9fb9fdee85fd81f5f8f4da7a3231ec58b9011933a",
+    "current-water-relief-art-r224.mjs": "48e61b9e14c15f609c103c7e5e0bdf00e83bdac0b353a38f0f57e5abf636c2b7",
+    "riverwood-authority.mjs": "af898f3df8ddc159f465c1ed02c52911e577f08b49b1cef1405204c55333b2bb",
+    "riverwood-current-water-topology.mjs": "f62926cde55961285fa8fbb2413659ce8a79a6c5f4dbb23cf715a89d4673704e"
+  },
+  "modified": {
+    "actual-topology.mjs": {
+      "candidate_sha256": "db0b3403869ea7afe25064e0a7f1c3945ca9b24978de75e42072cfced687ec02",
+      "source_sha256": "6f1795f981d4b130f51a9c8605facb99c050403f7646ca92fc5f8d1ce626543a"
+    },
+    "bridge-client.mjs": {
+      "candidate_sha256": "e354d2c8bf1b16d21c42ca60d56f41f90d8db1300ef9fb28a61d8a7f2540ac0e",
+      "source_sha256": "53541a982e2b43202af30c187a44514fe0d928fc4d894aa95216fcee86d50df7"
+    },
+    "current-barracks-pilot.mjs": {
+      "candidate_sha256": "36200d85b7cfa466c2107eeaa732557a7757605d1a048358040874f286a39a57",
+      "source_sha256": "b86e211ba58613b50826a48f4850894297a833bdd2f43a7b2c7bb383471af2ea"
+    },
+    "current-terrain-pbr-r193.mjs": {
+      "candidate_sha256": "f5566cfaa3a1d790b46d158fb2bb8ecc9c203a7d0da3be7249c78e307f1cc9ca",
+      "source_sha256": "80320143418d296be4c05d1f5a31685bd30a958d161e58a8513fd4bb87f7bd8c"
+    },
+    "current-terrain-pbr.mjs": {
+      "candidate_sha256": "c012c07ad421b52dad328578040d8b7797c96cd8c6b48bafda45b27bd6616d87",
+      "source_sha256": "d48022967af5e353b9a0de3d191229e51cd223f2fb19c3b91cd8f2eb444696a7"
+    },
+    "current-woods-pilot.mjs": {
+      "candidate_sha256": "d34d1a4793b4739a06db4acd5081d764600c04f095ab62675a222ce399b8ed91",
+      "source_sha256": "b86c15bbd54232dca42e92582ed2759b8fba76ac2b3e4d76dae11952bda6ec1b"
+    },
+    "dynamic-battle-scene.mjs": {
+      "candidate_sha256": "ec4ae9f209fa62d01087b1ef809f485361d8920e3e7b3d168d03fceae82f1696",
+      "source_sha256": "452de65e694c60b70536c5a1df1a4c3989a7e35454435700091bbb086a97db19"
+    },
+    "tevy-pilot.mjs": {
+      "candidate_sha256": "d2236227b9fc4668de008898bfca08f85d5ef6a508ecd90332d7c78bbb7d90f4",
+      "source_sha256": "5a289c8d42a46dd7e5c373e63bc2ed03b6bc808f7a03a39f3468ff6210b75a9a"
+    }
+  },
+  "public": false,
+  "schema": "vc-r221-preactual-riverwood-renderer-source/1"
+}
