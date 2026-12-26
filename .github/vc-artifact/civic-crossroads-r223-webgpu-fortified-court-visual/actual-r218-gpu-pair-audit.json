@@ -1,0 +1,140 @@
+{
+  "outer_artifact": {
+    "bytes": 2570836,
+    "id": 17896976781,
+    "sha256": "4b825e24dc9ee903e2032183c79ee96520620b7755cb20ec07acbbd7f287a996"
+  },
+  "paid": {
+    "actual_backend": "webgpu",
+    "actual_errors": 0,
+    "actual_exit": [
+      0,
+      0
+    ],
+    "actual_queue_completed_both": true,
+    "device": "swiftshader software fallback adapter; no physical hardware or iPhone claim",
+    "diff": {
+      "inside": 2148,
+      "outside": 0
+    },
+    "draws": [
+      219,
+      221
+    ],
+    "native_receipt": "2b2736ad0ad358a8eacec66e9f1067a58b27976277f016ec4c5f2cf4bc2ee4ab",
+    "new_png": "c4e36da77aed019fa7e9a602ae1baf9b23276a37906377fc96c2ecbcfbb919f7",
+    "new_receipt": "d4dd915450d8e4faf15b474270daaf13481e5a702d33fa6118a9dcf3c9e6e389",
+    "old_png": "fb606b2544eca80563796fce82582898a3b352d676352de5164dde73b352d7b3",
+    "old_receipt": "1a85d5e1c0356fcc063701d5468097edde6583c3a5965a8f7015f3a9e52654b4",
+    "packet": "6c34455135581c6e7551e01480b3102779ab453c3d4d7905ed77fd5a235dad05",
+    "pair_proof": "18abc623dbec3708fc9687c0cf803b0c9b6331e73dabf62c6f08b43f439cea5d",
+    "rois": [
+      {
+        "id": "site:0",
+        "meaningful": 904
+      },
+      {
+        "id": "site:4",
+        "meaningful": 1244
+      }
+    ],
+    "sat": [
+      {
+        "cells": 9,
+        "id": "site:0",
+        "kind": "housing",
+        "triangles": 10982
+      },
+      {
+        "cells": 9,
+        "id": "site:1",
+        "kind": "housing",
+        "triangles": 10982
+      },
+      {
+        "cells": 21,
+        "id": "site:4",
+        "kind": "barracks",
+        "triangles": 4856
+      },
+      {
+        "cells": 21,
+        "id": "site:5",
+        "kind": "barracks",
+        "triangles": 4856
+      }
+    ],
+    "tick": 350
+  },
+  "resource": {
+    "actual_backend": "webgpu",
+    "actual_errors": 0,
+    "actual_exit": [
+      0,
+      0
+    ],
+    "actual_queue_completed_both": true,
+    "device": "swiftshader software fallback adapter; no physical hardware or iPhone claim",
+    "diff": {
+      "inside": 1490,
+      "outside": 0
+    },
+    "draws": [
+      135,
+      151
+    ],
+    "native_receipt": "1c5456e44b2c821191f1e180b32f5f275674afe4fdde1d73fd839a0bc1b1af2d",
+    "new_png": "ae0ea71d29d5c240a88643c4f6377d44b1965d43b758241297dea4ee4dceb709",
+    "new_receipt": "60bea3a5c7785d3137ef31d6dcbb2b2f4c443651d5b0eaedbc6f5f44ce2517ae",
+    "old_png": "082c0769c7d9ff524a2ea3622e38b3482e7731100837605141b4e57f4d4fd4a7",
+    "old_receipt": "9cf2155ac3afc994d619eb8d05128a67f931a26c7cdb1fafe3297060bd6f32c7",
+    "packet": "005a067c0fb152644e20a18ccb46a9e43112dd0a0449256b29279ac1cd4cfec0",
+    "pair_proof": "bf682a710e6e451c7c48e4560fd440bb664c81627800702fc84b49bd232469bc",
+    "rois": [
+      {
+        "id": "stock:0",
+        "meaningful": 392
+      },
+      {
+        "id": "stock:2",
+        "meaningful": 416
+      },
+      {
+        "id": "stock:3",
+        "meaningful": 270
+      },
+      {
+        "id": "stock:5",
+        "meaningful": 412
+      }
+    ],
+    "sat": [
+      {
+        "cells": 9,
+        "id": "stock:0",
+        "left": 330,
+        "triangles": 3950
+      },
+      {
+        "cells": 9,
+        "id": "stock:2",
+        "left": 120,
+        "triangles": 2040
+      },
+      {
+        "cells": 9,
+        "id": "stock:3",
+        "left": 120,
+        "triangles": 2040
+      },
+      {
+        "cells": 9,
+        "id": "stock:5",
+        "left": 330,
+        "triangles": 3950
+      }
+    ],
+    "tick": 20
+  },
+  "scope": "exact artifact ZIP SHA/CRC verified at extraction; genuine private frozen separate actual native packets; no live gameplay/public/physical iPhone claim"
+}

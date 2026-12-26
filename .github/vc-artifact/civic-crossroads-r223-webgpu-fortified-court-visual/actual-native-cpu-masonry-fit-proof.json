@@ -1,0 +1,483 @@
+{
+  "schema": "vc-r223-exact-authored-masonry-court-cpu-proof-v1",
+  "scope": "source-authored geometry CPU test on genuine actual native packet keeps. No Three render, no visual/product acceptance.",
+  "authored_parts": [
+    {
+      "name": "rear-curtain",
+      "triangles": 28,
+      "bounds": [
+        -3.2800000000000002,
+        0,
+        -3.6700000000000004,
+        3.2800000000000002,
+        1.06,
+        -3.31
+      ]
+    },
+    {
+      "name": "left-curtain",
+      "triangles": 28,
+      "bounds": [
+        -3.6700000000000004,
+        0,
+        -3.2800000000000002,
+        -3.31,
+        1.06,
+        3.2800000000000002
+      ]
+    },
+    {
+      "name": "right-curtain",
+      "triangles": 28,
+      "bounds": [
+        3.31,
+        0,
+        -3.2800000000000002,
+        3.6700000000000004,
+        1.06,
+        3.2800000000000002
+      ]
+    },
+    {
+      "name": "front-left-curtain",
+      "triangles": 28,
+      "bounds": [
+        -3.2800000000000002,
+        0,
+        3.31,
+        -1.43,
+        1.06,
+        3.6700000000000004
+      ]
+    },
+    {
+      "name": "front-right-curtain",
+      "triangles": 28,
+      "bounds": [
+        1.43,
+        0,
+        3.31,
+        3.2800000000000002,
+        1.06,
+        3.6700000000000004
+      ]
+    },
+    {
+      "name": "corner--3.49:-3.49",
+      "triangles": 108,
+      "bounds": [
+        -3.72,
+        0,
+        -3.72,
+        -3.2600000000000002,
+        1.25,
+        -3.2600000000000002
+      ]
+    },
+    {
+      "name": "corner--3.49:3.49",
+      "triangles": 108,
+      "bounds": [
+        -3.72,
+        0,
+        3.2600000000000002,
+        -3.2600000000000002,
+        1.25,
+        3.72
+      ]
+    },
+    {
+      "name": "corner-3.49:-3.49",
+      "triangles": 108,
+      "bounds": [
+        3.2600000000000002,
+        0,
+        -3.72,
+        3.72,
+        1.25,
+        -3.2600000000000002
+      ]
+    },
+    {
+      "name": "corner-3.49:3.49",
+      "triangles": 108,
+      "bounds": [
+        3.2600000000000002,
+        0,
+        3.2600000000000002,
+        3.72,
+        1.25,
+        3.72
+      ]
+    },
+    {
+      "name": "gate-pier--1.22",
+      "triangles": 108,
+      "bounds": [
+        -1.45,
+        0,
+        3.2600000000000002,
+        -0.99,
+        1.25,
+        3.72
+      ]
+    },
+    {
+      "name": "gate-pier-1.22",
+      "triangles": 108,
+      "bounds": [
+        0.99,
+        0,
+        3.2600000000000002,
+        1.45,
+        1.25,
+        3.72
+      ]
+    }
+  ],
+  "actual_connected_joints": 10,
+  "joint_evidence": "wall endpoints meet exact pillar body side; upper coping separate; candidate native renderer visual gate required",
+  "unchanged_source_donors": {
+    "keep": {
+      "bounds": [
+        [
+          -2.9120000000000004,
+          0,
+          -2.9729434364616205
+        ],
+        [
+          2.9120000000000004,
+          5.006445682674273,
+          1.4129434364616207
+        ]
+      ],
+      "source_bytes": 1209296,
+      "source_sha256": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+      "source_triangles": 15600
+    },
+    "paving": {
+      "authored_triangles": 2,
+      "bounds": [
+        [
+          -2.875,
+          0.011,
+          0.6449999999999998
+        ],
+        [
+          2.875,
+          0.011,
+          3.415
+        ]
+      ]
+    },
+    "service": {
+      "bounds": [
+        [
+          1.0139999999999998,
+          0,
+          2.1172945065034425
+        ],
+        [
+          3.0660000000000003,
+          2.0577776281560833,
+          3.2227054934965573
+        ]
+      ],
+      "source_bytes": 38640,
+      "source_sha256": "dce7eeee518c16ecbe70eef40a49346df152d4c2a44f0653f1cbe234e61d303f",
+      "source_triangles": 1160
+    },
+    "ward": {
+      "bounds": [
+        [
+          -3.0540000000000003,
+          0,
+          2.083336353601952
+        ],
+        [
+          -1.0960112534328856,
+          1.6485124148836314,
+          3.2411953028074074
+        ]
+      ],
+      "source_bytes": 135500,
+      "source_sha256": "be0ed9e3f126adf698ac0a1eeecc067e55adc6bba2e4dedbd607c0bdd69c328f",
+      "source_triangles": 2054
+    }
+  },
+  "donor_aabb_separation": [
+    {
+      "part": "rear-curtain",
+      "donor": "keep",
+      "min_separating_gap_m": 0.33705656353837954
+    },
+    {
+      "part": "rear-curtain",
+      "donor": "ward",
+      "min_separating_gap_m": 5.393336353601952
+    },
+    {
+      "part": "rear-curtain",
+      "donor": "service",
+      "min_separating_gap_m": 5.427294506503443
+    },
+    {
+      "part": "left-curtain",
+      "donor": "keep",
+      "min_separating_gap_m": 0.3979999999999997
+    },
+    {
+      "part": "left-curtain",
+      "donor": "ward",
+      "min_separating_gap_m": 0.2559999999999998
+    },
+    {
+      "part": "left-curtain",
+      "donor": "service",
+      "min_separating_gap_m": 4.324
+    },
+    {
+      "part": "right-curtain",
+      "donor": "keep",
+      "min_separating_gap_m": 0.3979999999999997
+    },
+    {
+      "part": "right-curtain",
+      "donor": "ward",
+      "min_separating_gap_m": 4.406011253432886
+    },
+    {
+      "part": "right-curtain",
+      "donor": "service",
+      "min_separating_gap_m": 0.24399999999999977
+    },
+    {
+      "part": "front-left-curtain",
+      "donor": "keep",
+      "min_separating_gap_m": 1.8970565635383794
+    },
+    {
+      "part": "front-left-curtain",
+      "donor": "ward",
+      "min_separating_gap_m": 0.06880469719259263
+    },
+    {
+      "part": "front-left-curtain",
+      "donor": "service",
+      "min_separating_gap_m": 2.444
+    },
+    {
+      "part": "front-right-curtain",
+      "donor": "keep",
+      "min_separating_gap_m": 1.8970565635383794
+    },
+    {
+      "part": "front-right-curtain",
+      "donor": "ward",
+      "min_separating_gap_m": 2.526011253432886
+    },
+    {
+      "part": "front-right-curtain",
+      "donor": "service",
+      "min_separating_gap_m": 0.08729450650344273
+    },
+    {
+      "part": "corner--3.49:-3.49",
+      "donor": "keep",
+      "min_separating_gap_m": 0.34799999999999986
+    },
+    {
+      "part": "corner--3.49:-3.49",
+      "donor": "ward",
+      "min_separating_gap_m": 5.343336353601952
+    },
+    {
+      "part": "corner--3.49:-3.49",
+      "donor": "service",
+      "min_separating_gap_m": 5.377294506503443
+    },
+    {
+      "part": "corner--3.49:3.49",
+      "donor": "keep",
+      "min_separating_gap_m": 1.8470565635383795
+    },
+    {
+      "part": "corner--3.49:3.49",
+      "donor": "ward",
+      "min_separating_gap_m": 0.20599999999999996
+    },
+    {
+      "part": "corner--3.49:3.49",
+      "donor": "service",
+      "min_separating_gap_m": 4.274
+    },
+    {
+      "part": "corner-3.49:-3.49",
+      "donor": "keep",
+      "min_separating_gap_m": 0.34799999999999986
+    },
+    {
+      "part": "corner-3.49:-3.49",
+      "donor": "ward",
+      "min_separating_gap_m": 5.343336353601952
+    },
+    {
+      "part": "corner-3.49:-3.49",
+      "donor": "service",
+      "min_separating_gap_m": 5.377294506503443
+    },
+    {
+      "part": "corner-3.49:3.49",
+      "donor": "keep",
+      "min_separating_gap_m": 1.8470565635383795
+    },
+    {
+      "part": "corner-3.49:3.49",
+      "donor": "ward",
+      "min_separating_gap_m": 4.356011253432886
+    },
+    {
+      "part": "corner-3.49:3.49",
+      "donor": "service",
+      "min_separating_gap_m": 0.19399999999999995
+    },
+    {
+      "part": "gate-pier--1.22",
+      "donor": "keep",
+      "min_separating_gap_m": 1.8470565635383795
+    },
+    {
+      "part": "gate-pier--1.22",
+      "donor": "ward",
+      "min_separating_gap_m": 0.018804697192592812
+    },
+    {
+      "part": "gate-pier--1.22",
+      "donor": "service",
+      "min_separating_gap_m": 2.0039999999999996
+    },
+    {
+      "part": "gate-pier-1.22",
+      "donor": "keep",
+      "min_separating_gap_m": 1.8470565635383795
+    },
+    {
+      "part": "gate-pier-1.22",
+      "donor": "ward",
+      "min_separating_gap_m": 2.0860112534328854
+    },
+    {
+      "part": "gate-pier-1.22",
+      "donor": "service",
+      "min_separating_gap_m": 0.037294506503442904
+    }
+  ],
+  "min_donor_separating_gap_m": 0.018804697192592812,
+  "authored_triangles": 790,
+  "min_3d_triangle_area_m2": 0.0013846241367244775,
+  "new_total_keep_triangles": 19606,
+  "prior_total_keep_triangles": 18816,
+  "orig_keep_y_factor": 1.18,
+  "original_keep_xz_unchanged": true,
+  "additional_batch_count": 1,
+  "gate_clear_m": 1.98,
+  "packet_rows": [
+    {
+      "source_packet_sha256": "efc8b1bd66db91a76d9b05fc46a4c7140cf9abe7d49dc92e5b67021cb0a143d9",
+      "actual_tick": 20,
+      "key": "keep:0",
+      "world": [
+        61.2000007629395,
+        0,
+        0
+      ],
+      "yaw": -1.57079637050629,
+      "current_native_cells": 81,
+      "authored_triangles_tested": 790,
+      "actual_transformed_vertices_tested": 2370,
+      "min_actual_edge_m": 0.10499983879238428,
+      "all_authored_triangles_inside_actual_full_current_mask": true
+    },
+    {
+      "source_packet_sha256": "efc8b1bd66db91a76d9b05fc46a4c7140cf9abe7d49dc92e5b67021cb0a143d9",
+      "actual_tick": 20,
+      "key": "keep:1",
+      "world": [
+        0,
+        0,
+        61.2000007629395
+      ],
+      "yaw": -3.14159250259399,
+      "current_native_cells": 81,
+      "authored_triangles_tested": 790,
+      "actual_transformed_vertices_tested": 2370,
+      "min_actual_edge_m": 0.10499944312751497,
+      "all_authored_triangles_inside_actual_full_current_mask": true
+    },
+    {
+      "source_packet_sha256": "005a067c0fb152644e20a18ccb46a9e43112dd0a0449256b29279ac1cd4cfec0",
+      "actual_tick": 20,
+      "key": "keep:0",
+      "world": [
+        61.2000007629395,
+        0,
+        0
+      ],
+      "yaw": -1.57079637050629,
+      "current_native_cells": 81,
+      "authored_triangles_tested": 790,
+      "actual_transformed_vertices_tested": 2370,
+      "min_actual_edge_m": 0.10499983879238428,
+      "all_authored_triangles_inside_actual_full_current_mask": true
+    },
+    {
+      "source_packet_sha256": "005a067c0fb152644e20a18ccb46a9e43112dd0a0449256b29279ac1cd4cfec0",
+      "actual_tick": 20,
+      "key": "keep:1",
+      "world": [
+        0,
+        0,
+        61.2000007629395
+      ],
+      "yaw": -3.14159250259399,
+      "current_native_cells": 81,
+      "authored_triangles_tested": 790,
+      "actual_transformed_vertices_tested": 2370,
+      "min_actual_edge_m": 0.10499944312751497,
+      "all_authored_triangles_inside_actual_full_current_mask": true
+    },
+    {
+      "source_packet_sha256": "6c34455135581c6e7551e01480b3102779ab453c3d4d7905ed77fd5a235dad05",
+      "actual_tick": 350,
+      "key": "keep:0",
+      "world": [
+        61.2000007629395,
+        0,
+        0
+      ],
+      "yaw": -1.57079637050629,
+      "current_native_cells": 81,
+      "authored_triangles_tested": 790,
+      "actual_transformed_vertices_tested": 2370,
+      "min_actual_edge_m": 0.10499983879238428,
+      "all_authored_triangles_inside_actual_full_current_mask": true
+    },
+    {
+      "source_packet_sha256": "6c34455135581c6e7551e01480b3102779ab453c3d4d7905ed77fd5a235dad05",
+      "actual_tick": 350,
+      "key": "keep:1",
+      "world": [
+        0,
+        0,
+        61.2000007629395
+      ],
+      "yaw": -3.14159250259399,
+      "current_native_cells": 81,
+      "authored_triangles_tested": 790,
+      "actual_transformed_vertices_tested": 2370,
+      "min_actual_edge_m": 0.10499944312751497,
+      "all_authored_triangles_inside_actual_full_current_mask": true
+    }
+  ],
+  "public": false
+}
