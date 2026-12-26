@@ -1,0 +1,148 @@
+name: R209g actual live Three WebGPU on admitted Windows same-tab backend (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r209g-windows-live-webgpu/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r209g-windows-live-webgpu
+  cancel-in-progress: false
+jobs:
+  actual-materialize:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      artifact-digest: ${{ steps.upload.outputs.artifact-digest }}
+      transfer-manifest: ${{ steps.materialize.outputs.transfer-manifest }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Actual sole reviewed marker and exact source pin verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r209g-windows-live-webgpu
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          python3 - "$D" <<'PY'
+          import json,hashlib,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();p=json.loads((d/'approved.json').read_bytes());assert p['schema']=='vc-r209g-private-windows-live-activation-v1' and p['private'] and not p['public'] and not p['publish'] and p['checksum_manifest_sha256']==H(d/'SHA256SUMS') and p['actual_windows_gate_sha256']==H(d/'actual-windows-webgpu-gate.json')
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 88b23ade5f8213bd48b78c01ac3add8e72a9cdfe
+          path: r209-source
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9129f1e4b8564974316a47bd54687aaa7bab3a47
+          path: prior-source-pin
+          persist-credentials: false
+      - name: Actual original official PCK and validated licensed assets
+        id: materialize
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r209g-windows-live-webgpu
+          S=r209-source/.github/vc-artifact/civic-crossroads-r209-pasture-portrait-live
+          (cd "$S";sha256sum -c SHA256SUMS)
+          R="$RUNNER_TEMP/r209g-runtime";O="$RUNNER_TEMP/r209g-assets";T="$RUNNER_TEMP/r209g-transfer"
+          python3 "$S/assemble_runtime.py" "$GITHUB_WORKSPACE/prior-source-pin/.github/vc-artifact/civic-crossroads-r187-tevy-current-game" "$R"
+          # Exact existing R209 prep prefix. No Linux browser, no engine fallback.
+          cp "$D/prepare-assets-hosted.sh" "$R/prepare-assets-hosted.sh"
+          bash "$R/prepare-assets-hosted.sh" "$O" webgl2 844x390 direct
+          python3 "$D/finalize_transfer.py" "$D" "$R" "$O" "$T"
+          echo "transfer-manifest=$(sha256sum "$T/transfer-manifest.json" | cut -d' ' -f1)" >>"$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: upload
+        with:
+          name: civic-crossroads-r209g-exact-actual-live-transfer-private
+          path: ${{ runner.temp }}/r209g-transfer/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 3
+  actual-windows-live:
+    needs: actual-materialize
+    runs-on: windows-2025
+    timeout-minutes: 55
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: "false"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify actual transfer archive and exact stock signed Chrome
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSFER_ID: ${{ needs.actual-materialize.outputs.artifact-id }}
+          TRANSFER_SHA: ${{ needs.actual-materialize.outputs.artifact-digest }}
+          MANIFEST_SHA: ${{ needs.actual-materialize.outputs.transfer-manifest }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r209g-windows-live-webgpu
+          (cd "$D";sha256sum -c SHA256SUMS)
+          O="$RUNNER_TEMP/r209g-windows";mkdir -p "$O"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$TRANSFER_ID" >"$O/transfer-meta.json"
+          python - "$O/transfer-meta.json" <<'PY'
+          import os,json,sys
+          p=json.load(open(sys.argv[1]));assert p['id']==int(os.environ['TRANSFER_ID']) and p['digest']=='sha256:'+os.environ['TRANSFER_SHA'] and p['name']=='civic-crossroads-r209g-exact-actual-live-transfer-private' and p['workflow_run']['id']==int(os.environ['GITHUB_RUN_ID']) and p['workflow_run']['head_sha']==os.environ['GITHUB_SHA'] and not p['expired']
+          PY
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$TRANSFER_ID/zip" -o "$O/transfer.zip"
+          python "$D/verify_transfer.py" "$O/transfer.zip" "$O/transfer" "$TRANSFER_SHA" "$MANIFEST_SHA"
+          rm "$O/transfer.zip"
+          (cd "$O/transfer";npm ci --ignore-scripts --no-audit --no-fund)
+          python - "$O/transfer" <<'PY'
+          import sys,json
+          from pathlib import Path
+          p=Path(sys.argv[1]);a=json.loads((p/'runtime/npm-integrity-pins.json').read_bytes());q=json.loads((p/'package-lock.json').read_bytes())
+          for k,v in a.items():
+           x=q['packages']['node_modules/'+k];assert x['version']==v['version'] and x['integrity']==v['integrity']
+          PY
+      - name: Actual stock Chrome signature and exact live WebGPU raw game direct arm
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $o=Join-Path $env:RUNNER_TEMP 'r209g-windows'
+          $t=Join-Path $o 'transfer'
+          $gate=Get-Content (Join-Path $t 'actual-windows-webgpu-gate.json') -Raw | ConvertFrom-Json
+          $chrome=Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'
+          $sig=Get-AuthenticodeSignature -LiteralPath $chrome
+          $version=(Get-Item -LiteralPath $chrome).VersionInfo.ProductVersion
+          $sha=(Get-FileHash -LiteralPath $chrome -Algorithm SHA256).Hash.ToLowerInvariant()
+          $proof=@{actual_stock_chrome=$chrome;chrome_version=$version;chrome_sha256=$sha;signature_status=[string]$sig.Status;signature_subject=$sig.SignerCertificate.Subject;runner_os=$env:RUNNER_OS;actual_same_tab_gate=$gate.actual_independent_scope_sha256;physical_hardware_claim=$false;public=$false}
+          $proof | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $o 'actual-stock-chrome.json')
+          if ($env:RUNNER_OS -ne 'Windows' -or $sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'CN=Google LLC' -or $version -ne $gate.chrome_version -or $sha -ne $gate.chrome_sha256) {throw 'Exact admitted signed stock Chrome drift; no GPU gameplay claim'}
+          $env:VC_R206_MODE='direct'
+          $env:VC_R208_ACTUAL_ADMISSION_FILE=Join-Path $t 'actual-windows-webgpu-gate.json'
+          $env:VC_ACTUAL_CHROME_VERSION=$version
+          $env:NODE_PATH=Join-Path $t 'node_modules'
+          $env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1'
+          node (Join-Path $t 'runtime/run-actual-combined.cjs') (Join-Path $t 'site') (Join-Path $t 'assets') (Join-Path $t 'node_modules/three') $chrome (Join-Path $o 'actual') webgpu 844x390 2>&1 | Tee-Object -FilePath (Join-Path $o 'actual.log')
+          $rc=$LASTEXITCODE
+          "$rc" | Set-Content -Encoding ascii (Join-Path $o 'actual.exit')
+          if ($rc -ne 0) {throw "Actual WebGPU gameplay scope HOLD: $rc"}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r209g-actual-windows-live-webgpu-844x390-direct-private-not-public
+          path: |
+            ${{ runner.temp }}/r209g-windows/transfer-meta.json
+            ${{ runner.temp }}/r209g-windows/actual-stock-chrome.json
+            ${{ runner.temp }}/r209g-windows/actual.log
+            ${{ runner.temp }}/r209g-windows/actual.exit
+            ${{ runner.temp }}/r209g-windows/actual/receipt.json
+            ${{ runner.temp }}/r209g-windows/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14
