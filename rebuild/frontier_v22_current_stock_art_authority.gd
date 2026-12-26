@@ -1,4 +1,5 @@
 extends RefCounted
+const TerrainScope=preload("res://frontier_v22_current_terrain_authority.gd")
 ## Explicit private opt-in renderer art geometry authority, not stock/economy
 ## authority. Existing visible stock packet is the only starting list.
 const SCHEMA:="vc-r188-current-stock-art/1"
@@ -8,9 +9,12 @@ static func _full(v,cells:Array)->bool:
  for c:Variant in cells:
   if not c is Vector2i or not v.visible_now(c) or not v.sim._visible(v.seat,c):return false
  return true
-static func capture(v,visible_stock_rows:Array)->Dictionary:
+static func capture(v,visible_stock_rows:Array,requested_count:int=4)->Dictionary:
  var rows:Array=[]
- if not is_instance_valid(v) or v.staff_overview or v.seat!=0 or v.sim==null or v.sim.map.hex or v.sim.players.size()!=4:
+ if requested_count==4:
+  if not is_instance_valid(v) or v.staff_overview or v.seat!=0 or v.sim==null or v.sim.map.hex or v.sim.players.size()!=4:
+   return {"schema":SCHEMA,"rows":rows}
+ elif requested_count not in [2,6] or not TerrainScope.exact_map_scope(v,requested_count):
   return {"schema":SCHEMA,"rows":rows}
  var g=v.sim
  for source:Dictionary in visible_stock_rows:

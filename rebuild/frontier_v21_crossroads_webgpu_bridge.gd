@@ -25,6 +25,7 @@ var disposed:=false
 var qa_native:=false
 var qa_r186_art:=false
 var qa_r188_stock_art:=false
+var qa_r190_count_art:=false
 # Opt-in presentation transport only; legacy /1 (including R186 art) is unchanged.
 var art_cache_key:Array=[]
 var art_cache_payload:Dictionary={}
@@ -285,15 +286,15 @@ func _terrain_art_key(g)->Array:
 			mask[z*size.x+x]=2 if g.sim.map.artery_cells.has(p) else 1
 	key.append(mask)
 	return key
-func _terrain_art_cached(g)->Dictionary:
+func _terrain_art_cached(g,requested_count:int=4)->Dictionary:
 	var key:=_terrain_art_key(g)
 	if key.is_empty():
 		_invalidate_art_cache()
-		return CurrentTerrain.snapshot(g)
+		return CurrentTerrain.snapshot(g,requested_count)
 	if key==art_cache_key and not art_cache_payload.is_empty():
 		art_cache_hits+=1
 		return art_cache_payload
-	var data:=CurrentTerrain.snapshot(g)
+	var data:=CurrentTerrain.snapshot(g,requested_count)
 	art_cache_misses+=1
 	if not bool(data.get("eligible",false)):
 		_invalidate_art_cache()
@@ -302,11 +303,11 @@ func _terrain_art_cached(g)->Dictionary:
 	art_cache_payload=data
 	art_cache_digest=JSON.stringify(data).sha256_text()
 	return data
-func _set_terrain_art(packet:Dictionary,g,force_art:bool):
+func _set_terrain_art(packet:Dictionary,g,force_art:bool,requested_count:int=4):
 	if not _art_delta_enabled():
-		packet["terrain_art_current"]=CurrentTerrain.snapshot(g)
+		packet["terrain_art_current"]=CurrentTerrain.snapshot(g,requested_count)
 		return
-	var data:=_terrain_art_cached(g)
+	var data:=_terrain_art_cached(g,requested_count)
 	if bool(data.get("eligible",false)) and not art_cache_digest.is_empty():
 		# The authoritative native producer may emit a compact reference only
 		# after this same live JS host ACKs the exact session+digest accepted
@@ -387,6 +388,14 @@ func snapshot(force_art:bool=false)->Dictionary:
 			_set_terrain_art(packet,g,force_art)
 			if (qa_native and qa_r188_stock_art) or (host!=null and str(host.art_profile)=="r188-current-stock"):
 				packet["stock_art_current"]=CurrentStockArt.capture(g,stocks)
+	# Separate explicit profile for 2P square / 6P true axial. The R186
+	# and R188 route above is still 4P exactly, even with this helper present.
+	if (qa_native and qa_r190_count_art) or (host!=null and str(host.art_profile)=="r190-current-map-art"):
+		var count:int=g.sim.players.size()
+		if Versions.version(g.bots)==Versions.TIMBER and count in [2,4,6] and CurrentTerrain.exact_map_scope(g,count):
+			packet["settlement_authority"]=TevySettlement.capture(g,count)
+			_set_terrain_art(packet,g,force_art,count)
+			packet["stock_art_current"]=CurrentStockArt.capture(g,stocks,count)
 	return packet
 func _number(x)->bool:
 	return (x is int or x is float) and is_finite(float(x))

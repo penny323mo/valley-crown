@@ -1,4 +1,5 @@
 extends RefCounted
+const TerrainScope=preload("res://frontier_v22_current_terrain_authority.gd")
 ## Source-only additional opt-in R180/181 presentation packet builder.
 ## Does not mutate view/model, expose hidden geometry, or change legacy packets.
 ## Call only from independently qualified new private bridge revision; not installed.
@@ -24,8 +25,11 @@ static func _pose(v,node:Node3D,cell:Vector2i)->Dictionary:
  var y:float=node.global_rotation.y
  if not is_finite(y):return {}
  return {"world":[p.x,p.y,p.z],"yaw":y}
-static func capture(v)->Dictionary:
- if not is_instance_valid(v) or v.staff_overview or v.seat!=0 or v.sim.map.hex or v.sim.players.size()!=4 or not v.sim.has_method("civic_keep_footprint") or v.sim.production_halls_enabled():
+static func capture(v,requested_count:int=4)->Dictionary:
+ if requested_count==4:
+  if not is_instance_valid(v) or v.staff_overview or v.seat!=0 or v.sim.map.hex or v.sim.players.size()!=4 or not v.sim.has_method("civic_keep_footprint") or v.sim.production_halls_enabled():
+   return {"schema":Schema,"eligible":false}
+ elif requested_count not in [2,6] or not TerrainScope.exact_map_scope(v,requested_count) or not v.sim.has_method("civic_keep_footprint") or v.sim.production_halls_enabled():
   return {"schema":Schema,"eligible":false}
  var g=v.sim;var rows:Array=[]
  # Scope Warden existing team only; do not give Ash a clone/incorrect art.

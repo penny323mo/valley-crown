@@ -5,6 +5,26 @@ extends RefCounted
 const SCHEMA:="vc-current-terrain-art/1"
 const MAX_SIDE:=112
 const SOURCE_SHA:="3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978"
+# Explicit exact typed source dimensions; the 6P layout is hexagonal,
+# not a square approximation. Existing 4P private profile stays unchanged.
+static func exact_map_scope(v,count:int)->bool:
+ if not is_instance_valid(v) or v.staff_overview or v.seat!=0 or v.sim==null or count not in [2,4,6]:return false
+ var g=v.sim
+ if g.get_script().resource_path!="res://frontier_v17_civic_crossroads_timber_match.gd" or g.map==null or g.map.get_script().resource_path!="res://frontier_v15_civic_crossroads_geometry.gd":return false
+ var radius:int={2:98,4:128,6:168}[count]
+ return g.players.size()==count and g.map.player_count==count and g.map.radius==radius and g.map.width==2*radius+1 and g.map.hex==(count==6) and g.map.mirror_layout_id=="v15_civic_crossroads_%dp_geometry_v1"%count and g.map.profile_id=="stronghold" and g.map.resource_profile=="belt" and g.map.resource_pattern==0 and g.map.landscape_profile=="plain" and is_equal_approx(v.CELL,.85)
+static func _hex_axis(w:Vector3,cell_m:float)->Vector2:
+ # Exact native where()/cell_at() inverse basis.
+ var r:float=w.z/(cell_m*sqrt(3.)*.5)
+ return Vector2(w.x/cell_m-.5*r,r)
+static func _hex_interior(q:Vector2)->bool:
+ # Physical Voronoi domain for a unit-spacing pointy/axial cell.
+ # Conservative strict interior; exact boundary is not copied because
+ # two source cells may own that sub-sample. No neighbor detail inferred.
+ var p:=Vector2(q.x+.5*q.y,sqrt(3.)*.5*q.y)
+ for d:Vector2 in [Vector2(1.,0.),Vector2(.5,sqrt(3.)*.5),Vector2(-.5,sqrt(3.)*.5)]:
+  if absf(p.dot(d))>=.5-1e-7:return false
+ return true
 static func _hold(reason:String)->Dictionary:return {"schema":SCHEMA,"eligible":false,"reason":reason}
 static func _src(material:ShaderMaterial,key:String,w:int,format:int,channels:int)->PackedByteArray:
  var t:Variant=material.get_shader_parameter(key)
@@ -23,19 +43,25 @@ static func _crop(v)->Dictionary:
    if absf(d.y)<.001:return {}
    var t:float=-o.y/d.y
    if t<0:return {}
-   var p:Vector3=o+d*t;view_min=view_min.min(Vector2(p.x,p.z));view_max=view_max.max(Vector2(p.x,p.z))
+   var p:Vector3=o+d*t
+   var axis:Vector2=_hex_axis(p,v.CELL) if v.sim.map.hex else Vector2(p.x,p.z)
+   view_min=view_min.min(axis);view_max=view_max.max(axis)
  var r:int=v.sim.map.radius
- var lo:=Vector2i(maxi(-r,floori(view_min.x/v.CELL)-1),maxi(-r,floori(view_min.y/v.CELL)-1))
- var hi:=Vector2i(mini(r,ceili(view_max.x/v.CELL)+1),mini(r,ceili(view_max.y/v.CELL)+1))
+ var factor:float=1. if v.sim.map.hex else v.CELL
+ var lo:=Vector2i(maxi(-r,floori(view_min.x/factor)-1),maxi(-r,floori(view_min.y/factor)-1))
+ var hi:=Vector2i(mini(r,ceili(view_max.x/factor)+1),mini(r,ceili(view_max.y/factor)+1))
  var size:=hi-lo+Vector2i.ONE
  if size.x<=0 or size.y<=0 or size.x>MAX_SIDE or size.y>MAX_SIDE:return {}
  return {"origin":lo,"size":size}
-static func snapshot(v)->Dictionary:
- if not is_instance_valid(v) or v.staff_overview or v.seat!=0 or v.sim.map.hex or v.sim.players.size()!=4 or v.sim.map.radius!=128 or v.product_landscape==null:return _hold("scope")
+static func snapshot(v,requested_count:int=4)->Dictionary:
+ # Old 4P scope checks exactly retained. 2/6 are explicit opt-in only.
+ if requested_count==4:
+  if not is_instance_valid(v) or v.staff_overview or v.seat!=0 or v.sim.map.hex or v.sim.players.size()!=4 or v.sim.map.radius!=128 or v.product_landscape==null:return _hold("scope")
+ elif requested_count not in [2,6] or not exact_map_scope(v,requested_count) or v.product_landscape==null:return _hold("exact count/map scope")
  var mat:ShaderMaterial=v.product_landscape.material as ShaderMaterial
  if mat==null or mat.shader==null or mat.shader.code.sha256_text()!=SOURCE_SHA:return _hold("exact current Timber shader")
  var w:int=v.sim.map.width;var r:int=v.sim.map.radius
- if w!=257:return _hold("exact square map")
+ if w!=int({2:197,4:257,6:337}[requested_count]):return _hold("exact map dimension")
  var design:=_src(mat,"civic_atlas",w,Image.FORMAT_RGBA8,4)
  var legal:=_src(mat,"civic_legal",w,Image.FORMAT_R8,1)
  var route:=_src(mat,"mature_road_atlas",w*3,Image.FORMAT_RGBA8,4)
@@ -56,6 +82,7 @@ static func snapshot(v)->Dictionary:
  var road:=PackedByteArray();road.resize(count*36);road.fill(0)
  var court:=PackedByteArray();court.resize(count*36);court.fill(0)
  var current_count:=0;var reserved_count:=0;var paid_count:=0;var gate_count:=0
+ var rejected_hex3:=0;var rejected_hex6:=0;var hex:bool=v.sim.map.hex
  for z:int in size.y:
   for x:int in size.x:
    var cell:=origin+Vector2i(x,z)
@@ -76,15 +103,32 @@ static func snapshot(v)->Dictionary:
     for dx:int in 3:
      var ix:int=(cell.x+r)*3+dx;var iz:int=(cell.y+r)*3+dz;var j:int=iz*w*3+ix
      var k:int=((z*3+dz)*size.x*3+x*3+dx)*4
+     # Axial grid texture texel corners may belong to an adjacent
+     # physical hex. Never copy these samples into a current cell.
+     var inside3:bool=not hex or _hex_interior(Vector2((float(dx)+.5)/3.-.5,(float(dz)+.5)/3.-.5))
+     if not inside3:
+      rejected_hex3+=1
+      continue
      if reserved:
       road[k]=route[j*4];road[k+1]=route[j*4+1];road[k+2]=route[j*4+2];road[k+3]=wheel[j]
      if paid:court[k]=pc[j*4];court[k+1]=pc[j*4+1]
      if gate:
-      var dirt:=0;var stone:=0
+      var dirt:=0;var stone:=0;var all_inside:=true
       for oy:int in 2:
        for ox:int in 2:
+        if hex and not _hex_interior(Vector2((float(dx*2+ox)+.5)/6.-.5,(float(dz*2+oy)+.5)/6.-.5)):all_inside=false
         var f:int=((iz*2+oy)*w*6+ix*2+ox)*2
-        dirt+=gc[f];stone+=gc[f+1]
-      court[k+2]=roundi(float(dirt)/4.);court[k+3]=roundi(float(stone)/4.)
+        # Never dereference a physical neighbor texel in admitted output.
+        if all_inside:dirt+=gc[f];stone+=gc[f+1]
+      if all_inside:court[k+2]=roundi(float(dirt)/4.);court[k+3]=roundi(float(stone)/4.)
+      else:rejected_hex6+=1
  if count*80>1000000 or current_count<=0:return _hold("crop byte/current budget")
- return {"schema":SCHEMA,"eligible":true,"origin":[origin.x,origin.y],"size":[size.x,size.y],"cell_m":v.CELL,"source_shader_sha":SOURCE_SHA,"current_count":current_count,"reserved_count":reserved_count,"paid_count":paid_count,"gate_count":gate_count,"design_b64":Marshalls.raw_to_base64(out_design),"authority_b64":Marshalls.raw_to_base64(authority),"road_b64":Marshalls.raw_to_base64(road),"court_b64":Marshalls.raw_to_base64(court),"gate_downsample_2x2_within_current_cell":true}
+ var packet:Dictionary={"schema":SCHEMA,"eligible":true,"origin":[origin.x,origin.y],"size":[size.x,size.y],"cell_m":v.CELL,"source_shader_sha":SOURCE_SHA,"current_count":current_count,"reserved_count":reserved_count,"paid_count":paid_count,"gate_count":gate_count,"design_b64":Marshalls.raw_to_base64(out_design),"authority_b64":Marshalls.raw_to_base64(authority),"road_b64":Marshalls.raw_to_base64(road),"court_b64":Marshalls.raw_to_base64(court),"gate_downsample_2x2_within_current_cell":true}
+ if requested_count!=4:
+  packet["actual_map_count"]=requested_count;packet["actual_map_radius"]=r;packet["actual_map_width"]=w;packet["hex"]=hex
+  packet["coordinate_space"]="axial_qr" if hex else "square_xz"
+  packet["cell_basis_world_xz"]=[[v.CELL,0.],[v.CELL*.5,v.CELL*sqrt(3.)*.5]] if hex else [[v.CELL,0.],[0.,v.CELL]]
+  packet["hex_subcell_strict_interior"]=hex
+  packet["hex_rejected_3x_current_samples"]=rejected_hex3
+  packet["hex_rejected_6x_downsample_groups"]=rejected_hex6
+ return packet
