@@ -1,0 +1,32 @@
+{
+  "actual_adverse_test_sha256": "e36337c1bedff67df8b2e11df55565fd44c48c3fc421b80e4a9da7c53f7812a1",
+  "actual_binder_sha256": "c5160e7910a83bc17cb0597ab5ba58920764ac78feb27a9ad5122d0e94dde1fb",
+  "actual_driver_sha256": "07426ccf053bc1ed464ace1e372cb844b60f8d7676153dca3baaa81276ec96c1",
+  "actual_expected_one_source_manifest_sha256": "3b42c49e29dc7ec43f038dbbc5fa453d7b7c39233d80f3b314e7e5fb17f9bb25",
+  "actual_four_source_only_before_browser": true,
+  "actual_live_pending": true,
+  "actual_module_sha256": "8b1494357a6acb3040da1864078e30f48d5445ec15241959d4c80934ccd48756",
+  "actual_no_paid_no_storage_actions": true,
+  "actual_paid_guard_unchanged": true,
+  "actual_pck_sha256": "391e98def1b00b24b50e896b5ded461d1e1a13d81460683f1869fe6739c2d4b0",
+  "actual_prior_6p568_exact_raw_category_proof": {
+    "artifact": 17937648322,
+    "job": 160819696593,
+    "receipt_sha256": "6b868cd52ad99aa83e6d31a28ff262aa926f2f328c0c87e587da2eb802145bda",
+    "run": 52013059479,
+    "sha256": "070a746f11d97e9ffc2793560ca8cad50fff4b821f8ecc48bfdadb45fb3e7831"
+  },
+  "actual_prior_829_manifest_sha256": "a732bde5ec3c565d38181db9acb3a5424ed57c15cc57f42f72b3b7687ea9672d",
+  "actual_prior_module_sha256": "02e200f66c9657adf6f680249c62261a68e611bacd48f3e0a49b04a3bd34d081",
+  "actual_requested_category": "train",
+  "actual_scope": [
+    "build",
+    "train",
+    "economy"
+  ],
+  "prior_workflow_sha256": "7c8234664f4921d1b381a055f2673daf754c65fc14bb47283ccbb13e6f8a68fc",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-private-current-829-four-costless-category-context-only/1"
+}
