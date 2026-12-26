@@ -1,0 +1,37 @@
+{
+  "actual_cold_pending": true,
+  "actual_driver_sha256": "d444cf91739f564ddbd346c39810fce322116d7f11150118a5121f6b89dce105",
+  "actual_imported_exact_original_typed_diagnostic_then_real_restored_session_resave": true,
+  "actual_no_new_payment": true,
+  "actual_original_preimport_same_session_claim": false,
+  "actual_original_profile_not_retained": true,
+  "actual_original_warm_aggregate_hold": {
+    "actual_native_threshold": 1e-05,
+    "actual_remaining_residue": 1.3461454173580023e-14,
+    "artifact": 17938776860,
+    "bytes": 6051097,
+    "head": "9dbc9ea34706b235cdf632d72580f4fb8c849b2c",
+    "job": 160800225753,
+    "receipt_sha256": "3705a6fffdc6cb9f01cfe6a1ee0fcc154fd79f48d27e439f005177056e6ba270",
+    "run": 52007010859,
+    "sha256": "e8047771b3a98b5431f5488927045eecc99cc8059c3e511ac5d59248779c2597",
+    "typed_seed_age": 2,
+    "typed_seed_bank": [
+      347,
+      63,
+      160
+    ],
+    "typed_seed_bytes": 40912,
+    "typed_seed_file": "actual/actual-warehouse-complete-v3-4p.transport.json",
+    "typed_seed_sha256": "796ff2b1487ed7fa4e2b25c86a78281256c4c6cb2be29b78050901bbad53fe4c",
+    "typed_seed_tick": 1049
+  },
+  "actual_prior_approved_sha256": "8e5b985dc7228f274a33c3f18576f06d092191559ebb6e2fe28c49cbfcc11d4c",
+  "actual_warm_scoped_proof_sha256": "f0156787c1955fc8c9c9517ddc6f042103d16080948b83d7ac9447a1f6b7369d",
+  "prior_source_gate_sha256": "ce29bbbda1ffb12445a8dc0cdcbe717b94c776a21b666343ac61d9e518beee67",
+  "prior_workflow_sha256": "4383c0d151a48d464f1e928045750014d55a4a26b8321bcd247e7ae63218f1cd",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-private-current-811-import-exact-warehouse-then-real-resave-physical-cold/1"
+}
