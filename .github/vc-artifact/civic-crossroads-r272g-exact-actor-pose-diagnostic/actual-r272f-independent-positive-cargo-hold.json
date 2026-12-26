@@ -1,0 +1,95 @@
+{
+  "activation": "69b80c1556f643ad363c2c78c7525ec881736cba",
+  "actual_checks": 188,
+  "actual_deposit": false,
+  "actual_failures": [
+    "actual loaded current CPU geometry/atlas exact"
+  ],
+  "actual_gather_tick_range": [
+    12,
+    36
+  ],
+  "actual_gather_ticks_exact": 25,
+  "actual_initial_gather": {
+    "bank": [
+      115,
+      110,
+      24
+    ],
+    "cargo": 0,
+    "cell": [
+      61,
+      -7
+    ],
+    "goal": [
+      61,
+      -7
+    ],
+    "home_entry": [
+      66,
+      0
+    ],
+    "iron_deposited": 0,
+    "job": 2,
+    "material": -1,
+    "mode": "gather",
+    "phase": "seek",
+    "stock": 2,
+    "stock_left": 120,
+    "tick": 11,
+    "work": 0.0,
+    "worker": 1
+  },
+  "actual_loaded_actor_count": 18,
+  "actual_loaded_actor_pose_exact": false,
+  "actual_loaded_arrays_exact": 8,
+  "actual_loaded_contact_rows_exact": 14,
+  "actual_loaded_other_geometry_exact": true,
+  "actual_measured_actor_detail_not_present": true,
+  "actual_native_exit": 1,
+  "actual_paid": false,
+  "actual_passed": 187,
+  "actual_positive_cargo": {
+    "bank": [
+      115,
+      110,
+      24
+    ],
+    "cargo": 8,
+    "cell": [
+      61,
+      -7
+    ],
+    "goal": [
+      66,
+      0
+    ],
+    "home_entry": [
+      66,
+      0
+    ],
+    "iron_deposited": 0,
+    "job": 2,
+    "material": 2,
+    "mode": "gather",
+    "phase": "deliver",
+    "stock": 2,
+    "stock_left": 112,
+    "tick": 36,
+    "work": 2.5,
+    "worker": 1
+  },
+  "actual_prior_commands_exact": true,
+  "actual_return_arrival": false,
+  "actual_return_goal_only": true,
+  "actual_selected_worker_deposit_events": [],
+  "actual_standalone_game": false,
+  "archive_sha256": "a76a3da5b70f82af99d38084a128effa3cd67852f67cab662e44a2913855a084",
+  "artifact": 17911325478,
+  "job": 160599651127,
+  "log_sha256": "f0124202274fc8d40fefe5dfbdca17c2406ca09a309bee6f0252fad0e4ad193b",
+  "public": false,
+  "receipt_sha256": "f511eb55485519894c69c32c7ac520b25e53fb1ab64ca0eea521a8e1d40f600b",
+  "run": 51943646759,
+  "schema": "vc-r272f-independent-actual-positive-cargo-actor-pose-hold-v1"
+}
