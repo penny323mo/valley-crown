@@ -1,0 +1,112 @@
+name: Actual signed 811 count exact post-screenshot title freshness
+'on':
+  push:
+    branches:
+    - main
+    paths:
+    - .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private-title-fresh-retry/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-811-count-private-static
+  cancel-in-progress: false
+jobs:
+  actual-windows-live:
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+        - count: 2
+          viewport: 568x320
+        - count: 2
+          viewport: 844x390
+        - count: 6
+          viewport: 568x320
+        - count: 6
+          viewport: 844x390
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+      VC_COUNT: ${{ matrix.count }}
+      VC_VIEWPORT: ${{ matrix.viewport }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - name: Exact prior official source reconstruction stage 1
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "0ecedb4c1d6021ae97ae330018593b12e83c309de8287ebe4eb1a965f7f7afec  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private-title-fresh-retry/prior-official-step-1-title-fresh.sh" | sha256sum -c -
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private-title-fresh-retry/prior-official-step-1-title-fresh.sh"
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TRANSFER_ID: '17908731345'
+        TRANSFER_SHA: df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c
+        MANIFEST_SHA: 18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb
+    - name: Exact prior official source reconstruction stage 2
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "6008c18827f83bbdb75032eb7ff5e52581ddd84dcb665d6bb3dee84853d3b7ef  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-2.sh" | sha256sum -c -
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-2.sh"
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TRANSFER_ID: '17908731345'
+        TRANSFER_SHA: df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c
+        MANIFEST_SHA: 18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb
+    - name: Exact prior official source reconstruction stage 3
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "08ff30b837e7143d3ade4ba79f65f672f574ff8478f0bfdd668fc1e682794473  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-3.sh" | sha256sum -c -
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-3.sh"
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Exact prior official source reconstruction stage 4
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "d8cefa565bfc80f42285b61856d8c3120c94373b0eeb4c27350db087be98219d  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-4.sh" | sha256sum -c -
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-4.sh"
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Exact prior official source reconstruction stage 5
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "ae8e0435a579d8424191226941d9d27f1a502a7c140970026b9a61cbf076d740  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-5.sh" | sha256sum -c -
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-5.sh"
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Exact prior official source reconstruction stage 6
+      shell: pwsh
+      run: |
+        $ErrorActionPreference='Stop'
+        $f=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private-title-fresh-retry/prior-official-step-6-title-fresh.ps1'
+        if ((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLowerInvariant() -ne '77a55f752d0e105ac98c0c36433d95a0d6ecea65b36e7d70a6e1621db49aea72') {throw 'Exact reconstruction script checksum HOLD'}
+        & $f
+        if ($LASTEXITCODE -ne 0) {throw 'Exact actual count static runner HOLD'}
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: civic-crossroads-811-private-count-static-title-fresh-actual-${{ matrix.count }}-${{
+          matrix.viewport }}-not-public
+        path: |
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stock-chrome.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-clock-canary/receipt.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-final-811/actual-v3-ash-811-candidate-manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/count-product-832/manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.log
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.exit
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/receipt.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.png
+        if-no-files-found: warn
+        retention-days: 7
+        compression-level: 3
