@@ -1,0 +1,49 @@
+name: Actual native Riverwood paid house close packet private
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-v4-native-paid-house-close/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-v4-native-paid-house-close-private
+  cancel-in-progress: false
+jobs:
+  actual-native-close:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Actual exact private sole native camera packet marker
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-v4-native-paid-house-close
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS;python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=json.load(open('approved.json'));assert p['schema']=='vc-private-actual-native-v4-paid-house-close-packet/1' and p['private'] and not p['public'] and not p['playable'] and p['checksum_manifest_sha256']==hashlib.sha256(Path('SHA256SUMS').read_bytes()).hexdigest()
+          PY
+          )
+          bash "$D/run-hosted.sh" "$RUNNER_TEMP/v4-paid-house-close"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-v4-native-paid-house-close-actual-private-not-public
+          path: |
+            ${{ runner.temp }}/v4-paid-house-close/*-meta.json
+            ${{ runner.temp }}/v4-paid-house-close/results/candidate/receipt.json
+            ${{ runner.temp }}/v4-paid-house-close/results/candidate/actual.log
+            ${{ runner.temp }}/v4-paid-house-close/results/candidate/actual.exit
+            ${{ runner.temp }}/v4-paid-house-close/results/candidate/*.png
+            ${{ runner.temp }}/v4-paid-house-close/results/candidate/actual-v4-native-paid-house-close-packet.json
+            ${{ runner.temp }}/v4-paid-house-close/results/independent-native-close-audit.json
+          if-no-files-found: warn
+          retention-days: 14
