@@ -1,0 +1,65 @@
+{
+  "actual_movement_or_projection_root": "native/displayed projected coordinates exact at plan; real worker advances 0.85 or 2.55m between plan and pointerup, not coordinate transform error",
+  "public": false,
+  "rows": {
+    "568": {
+      "actual_closest_distance_up": 13.17513602804592,
+      "actual_closest_up": 3,
+      "actual_native_current_selected": [
+        3
+      ],
+      "actual_native_reply_selected": [
+        3
+      ],
+      "actual_plan_displayed_logical": [
+        490.46975361620684,
+        315.4176170100958
+      ],
+      "actual_plan_id": 3,
+      "actual_plan_native_logical": [
+        490.46975361620684,
+        315.4176170100958
+      ],
+      "actual_planned_tick": 28,
+      "actual_pointer_logical": [
+        490.14084507042253,
+        315.5625
+      ],
+      "actual_pointerdown_tick": 32,
+      "actual_pointerup_tick": 32,
+      "actual_product_native_noop": false,
+      "actual_receipt_sha256": "a7d7f1855014b6ace301399909c2b31cd22ca3763289197b2cf4c440defd4472",
+      "actual_strict_2_px_pass": false,
+      "actual_worker_distance_up_logical": 13.17513602804592,
+      "actual_worker_world_movement_m": 0.8499984741211009
+    },
+    "844": {
+      "actual_closest_distance_up": 40.807538711744726,
+      "actual_closest_up": 8,
+      "actual_native_current_selected": [],
+      "actual_native_reply_selected": [],
+      "actual_plan_displayed_logical": [
+        623.0664666854507,
+        416.67472380743374
+      ],
+      "actual_plan_id": 3,
+      "actual_plan_native_logical": [
+        623.0664666854507,
+        416.67472380743374
+      ],
+      "actual_planned_tick": 30,
+      "actual_pointer_logical": [
+        622.7488151658767,
+        416.7692307692308
+      ],
+      "actual_pointerdown_tick": 34,
+      "actual_pointerup_tick": 34,
+      "actual_product_native_noop": true,
+      "actual_receipt_sha256": "6bf12dcac5d20631418dc08c565e67a83e46781e64c416242c21b07e313356bc",
+      "actual_strict_2_px_pass": false,
+      "actual_worker_distance_up_logical": 41.43532511267568,
+      "actual_worker_world_movement_m": 2.5499992370606037
+    }
+  },
+  "schema": "vc-r229-actual-stale-worker-selection-diagnostic-v1"
+}
