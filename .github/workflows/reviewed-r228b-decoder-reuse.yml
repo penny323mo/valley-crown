@@ -1,0 +1,74 @@
+name: R228b exact actual browser decoder reuse diagnostic (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r228b-decoder-reuse/approved.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: "false"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private marker, immutable actual transfer and source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r228b-decoder-reuse
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          O="$RUNNER_TEMP/r228b-actual";mkdir -p "$O"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17898335287" >"$O/transfer-meta.json"
+          python - "$D" "$O/transfer-meta.json" <<'PY'
+          import sys,json,hashlib
+          from pathlib import Path
+          d,p=map(Path,sys.argv[1:]);q=json.loads(p.read_bytes());a=json.loads((d/'approved.json').read_bytes())
+          assert a['schema']=='vc-r228b-private-decoder-reuse-activation-v1' and not a['gameplay'] and not a['public'] and a['checksum_manifest_sha256']==hashlib.sha256((d/'SHA256SUMS').read_bytes()).hexdigest()
+          assert q['id']==17898335287 and q['size_in_bytes']==88267520 and q['digest']=='sha256:f353cc0194e1a44de374c8102daeff695840481bee53f5a1ff3c88aa0e485efd' and q['workflow_run']['id']==51911541591 and q['workflow_run']['head_sha']=='635bf9efdc750001703ca65deb4efa2c4f3c8159'
+          PY
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 88267520 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17898335287/zip" -o "$O/transfer.zip"
+          python "$D/verify_whole_transfer.py" "$O/transfer.zip" "$O/transfer" f353cc0194e1a44de374c8102daeff695840481bee53f5a1ff3c88aa0e485efd 16ef58e5fc9b2a81920bdd173b97a938fde2ba2268b0fb02cffc4a38ea7b3194
+          rm "$O/transfer.zip"
+          (cd "$O/transfer";npm ci --ignore-scripts --no-audit --no-fund)
+          python - "$O/transfer" <<'PY'
+          import sys,json
+          from pathlib import Path
+          p=Path(sys.argv[1]);a=json.loads((p/'runtime/npm-integrity-pins.json').read_bytes());q=json.loads((p/'package-lock.json').read_bytes())
+          for k,v in a.items():
+           x=q['packages']['node_modules/'+k];assert x['version']==v['version'] and x['integrity']==v['integrity']
+          PY
+      - name: Actual real WebGL2 exact prior GLBs both decoder versions, count HTTP responses
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r228b-decoder-reuse
+          O="$RUNNER_TEMP/r228b-actual";T="$O/transfer"
+          export PLAYWRIGHT_BROWSERS_PATH="$O/browser-binaries" NODE_PATH="$T/node_modules"
+          bash "$T/runtime/ensure_chromium_minimal.sh" "$T" "$O/chromium-preflight"
+          set +e
+          timeout --kill-after=15 900 node "$D/run-decoder-actual.cjs" "$T" "$D" "$O/actual" >"$O/actual.log" 2>&1
+          rc=$?;set -e;echo "$rc" >"$O/actual.exit";tail -45 "$O/actual.log";test "$rc" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r228b-actual-decoder-reuse-private-not-gameplay
+          path: |
+            ${{ runner.temp }}/r228b-actual/transfer-meta.json
+            ${{ runner.temp }}/r228b-actual/chromium-preflight/
+            ${{ runner.temp }}/r228b-actual/actual.log
+            ${{ runner.temp }}/r228b-actual/actual.exit
+            ${{ runner.temp }}/r228b-actual/actual/receipt.json
+          if-no-files-found: warn
+          retention-days: 14
