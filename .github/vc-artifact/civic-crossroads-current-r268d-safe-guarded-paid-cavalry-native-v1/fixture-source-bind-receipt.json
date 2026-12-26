@@ -1,0 +1,39 @@
+{
+  "actual_clean_cavalry_wire_pending": true,
+  "actual_current_pinned_resource_delta_from_old_r263b": {
+    "frontier_v21_crossroads_webgpu_bridge.gdc": {
+      "after": {
+        "bytes": 30623,
+        "sha256": "b663135a38703a74e23f50608c1cdd3991462cc39737a800555aa87ed1047b1b"
+      },
+      "before": {
+        "bytes": 30191,
+        "sha256": "6aa01472da916d922025253ad8370a755b9ab5b8ae5238bb49ceb091f9f67867"
+      }
+    }
+  },
+  "actual_guarded_candidate_audit_sha256": "2832be303162ae250bca5e8f49d5ef9237c04e7eab0ae1758785bf2caa707d77",
+  "actual_native_pck_sha256": "04a250a9d50ea88dd52f7b37007d5214434047ac78fecd03577556cd2ec4c28c",
+  "actual_prior_clean_paid75_proof_sha256": "7c2136591dae663b3830c025b83b4d4f35a98dea585656fe2d640b7fd049bcb1",
+  "actual_prior_paid_cavalry_proof_sha256": "15d4d4e576d45efdc5840d906614b53086f235d9aaeaadfc971efda38e791888",
+  "exact_changed_pack_entries": [
+    "frontier_v21_crossroads_webgpu_bridge.gdc"
+  ],
+  "exact_new_pack_entry": {
+    "bytes": 30623,
+    "sha256": "b663135a38703a74e23f50608c1cdd3991462cc39737a800555aa87ed1047b1b"
+  },
+  "exact_preserved_fixture_files": {
+    "bootstrap.gd": "0c65d56ff308e447c7c1dacef2a5d6727a928d4bb292df7cf889514285fd43c3",
+    "frontier_paid_village_opening.gd": "fe9d777517fde247aad41276614de39f41753d60eb7c723b3656f72ddecd31d6",
+    "pack.gd": "8c6b4878460f6305b67509ff0f11b184434e17eb528bc0ee40695855a56516b4",
+    "project.godot": "4aad05c5223411959e8bff28a48ee17a101cac08385a7b3e47b77b3db5cae3dc",
+    "qa_paid_village_native_visible.gd": "ae9dc7e50042293c741eaaa11603eee493ac11dedff72cce51e3ed5c35c05669"
+  },
+  "exact_prior_r263b_guarded_pck_sha256": "d9a0e0c48e3d3118d20ff1801c6d958a3098f911bd294b065c0dddbca77840aa",
+  "exact_prior_r263b_pack_sha256": "476e9b00487934dcfa438fdf6e6a9fe640c182c81bfa04309042a30fb7465f13",
+  "exact_prior_safe_r268d_pck_sha256": "4b640fb6906ae729add63a7810a98f1c98f1e1125fedc46424d3dca71ef017c4",
+  "exact_replay_pending": true,
+  "public": false,
+  "schema": "vc-current-guarded-native-paid-cavalry-source-bind/1"
+}
