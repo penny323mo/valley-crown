@@ -1,0 +1,265 @@
+{
+  "actual_archive_sha256": "42ef429d2984db0b922eab437cf51804b96fe39146ffd15e69f780de1c0b101c",
+  "actual_artifact_id": 17905380615,
+  "actual_bridge_missing_rig_anim_errors": 12,
+  "actual_bridge_strict_log_pass": false,
+  "actual_current_licensed_horse_not_rendered": true,
+  "actual_engine_process_exit": 0,
+  "actual_four_ordinary_paid_horse_moves": [
+    {
+      "actor": 37,
+      "actual_end": [
+        66,
+        0
+      ],
+      "end_tick": 730,
+      "goal": [
+        66,
+        0
+      ],
+      "order_tick": 704,
+      "seat": 0,
+      "start": [
+        80,
+        -10
+      ]
+    },
+    {
+      "actor": 38,
+      "actual_end": [
+        0,
+        66
+      ],
+      "end_tick": 730,
+      "goal": [
+        0,
+        66
+      ],
+      "order_tick": 704,
+      "seat": 1,
+      "start": [
+        -4,
+        80
+      ]
+    },
+    {
+      "actor": 39,
+      "actual_end": [
+        -66,
+        0
+      ],
+      "end_tick": 730,
+      "goal": [
+        -66,
+        0
+      ],
+      "order_tick": 704,
+      "seat": 2,
+      "start": [
+        -80,
+        10
+      ]
+    },
+    {
+      "actor": 40,
+      "actual_end": [
+        0,
+        -66
+      ],
+      "end_tick": 730,
+      "goal": [
+        0,
+        -66
+      ],
+      "order_tick": 704,
+      "seat": 3,
+      "start": [
+        4,
+        -80
+      ]
+    }
+  ],
+  "actual_log_sha256": "108277f1ad15c60e798d1a3b59b3ae38777558e9d6c13b90ab5b082113196170",
+  "actual_native_checks": 75,
+  "actual_native_current_role_packets": [
+    {
+      "actual_packet_native_mode": "idle",
+      "actual_packet_sha256": "933aa6ab78c0790364e4a9fd28124ec6fb37e5087f3bb6132d0b2f31e38af365",
+      "actual_png_sha256": "4595e2bc1c4f2b587ead7156d04be5971419eebeeae31dc4e30e0beac63ba1e0",
+      "external_ring": 340,
+      "own_actor": {
+        "cargo_amount": 0,
+        "cargo_material": -1,
+        "cell": [
+          80,
+          -10
+        ],
+        "has_cargo": false,
+        "hp": 116.0,
+        "id": 37,
+        "kind": "horse",
+        "mode": "idle",
+        "seat": 0,
+        "selected": false,
+        "team": 0,
+        "world": [
+          68.0,
+          0.0,
+          -8.5
+        ],
+        "yaw": 0.0
+      },
+      "source_body": 4202,
+      "source_cloth": 24,
+      "source_geometry_core": 4178,
+      "stage": "idle",
+      "tick": 704
+    },
+    {
+      "actual_packet_native_mode": "move",
+      "actual_packet_sha256": "b3b40761279afdcd25aeb38173d722bb7b59780402a26a15e94038b9e3b32827",
+      "actual_png_sha256": "7bc912a319cb15ea73da2a462ac0def22fc1875ed7733aedc388c31b8a5a489c",
+      "external_ring": 340,
+      "own_actor": {
+        "cargo_amount": 0,
+        "cargo_material": -1,
+        "cell": [
+          79,
+          -10
+        ],
+        "has_cargo": false,
+        "hp": 116.0,
+        "id": 37,
+        "kind": "horse",
+        "mode": "move",
+        "seat": 0,
+        "selected": false,
+        "team": 0,
+        "world": [
+          67.1500015258789,
+          0.0,
+          -8.5
+        ],
+        "yaw": 0.0
+      },
+      "source_body": 4202,
+      "source_cloth": 24,
+      "source_geometry_core": 4178,
+      "stage": "moving",
+      "tick": 705
+    },
+    {
+      "actual_packet_native_mode": "idle",
+      "actual_packet_sha256": "6c3d296db7a9263b212734dd8f02fc23b963b917ecd7b43b4dadad5feaa2b335",
+      "actual_png_sha256": "b664009a935a0ee5c25164fc574605cd59fbb26ee1d5bd29547f19ceff40e663",
+      "external_ring": 340,
+      "own_actor": {
+        "cargo_amount": 0,
+        "cargo_material": -1,
+        "cell": [
+          66,
+          0
+        ],
+        "has_cargo": false,
+        "hp": 116.0,
+        "id": 37,
+        "kind": "horse",
+        "mode": "idle",
+        "seat": 0,
+        "selected": false,
+        "team": 0,
+        "world": [
+          55.9397888183594,
+          0.0,
+          0.70194810628891
+        ],
+        "yaw": 0.0
+      },
+      "source_body": 4202,
+      "source_cloth": 24,
+      "source_geometry_core": 4178,
+      "stage": "arrived",
+      "tick": 730
+    }
+  ],
+  "actual_no_other_strict_errors": true,
+  "actual_ordinary_paid_model_and_motion_pass": true,
+  "actual_paid_economy": [
+    {
+      "bank": [
+        280,
+        119,
+        97
+      ],
+      "deposit": [
+        208,
+        220,
+        88
+      ],
+      "expected": [
+        280,
+        119,
+        97
+      ],
+      "seat": 0
+    },
+    {
+      "bank": [
+        280,
+        119,
+        97
+      ],
+      "deposit": [
+        208,
+        220,
+        88
+      ],
+      "expected": [
+        280,
+        119,
+        97
+      ],
+      "seat": 1
+    },
+    {
+      "bank": [
+        280,
+        119,
+        97
+      ],
+      "deposit": [
+        208,
+        220,
+        88
+      ],
+      "expected": [
+        280,
+        119,
+        97
+      ],
+      "seat": 2
+    },
+    {
+      "bank": [
+        280,
+        119,
+        97
+      ],
+      "deposit": [
+        208,
+        220,
+        88
+      ],
+      "expected": [
+        280,
+        119,
+        97
+      ],
+      "seat": 3
+    }
+  ],
+  "actual_receipt_sha256": "27e38d38952b20d0a9f83ae43899cdb4cd20497195ed9120cfea98a426113322",
+  "public": false,
+  "raw_browser": false,
+  "schema": "vc-independent-actual-current-paid-cavalry-native-motion-wire-hold/1"
+}
