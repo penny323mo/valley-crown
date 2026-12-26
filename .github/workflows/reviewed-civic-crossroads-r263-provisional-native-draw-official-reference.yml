@@ -1,0 +1,76 @@
+name: Build exact R263 provisional native draw current private overlay (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r263-provisional-native-draw-official/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-r263-provisional-native-draw-private-export
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r263-provisional-native-draw-official/approved.json ]]
+          test -s .github/vc-artifact/civic-crossroads-r263-provisional-native-draw-official/approved.json
+          cd .github/vc-artifact/civic-crossroads-r263-provisional-native-draw-official
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-civic-crossroads-r263-provisional-native-draw-official-verifier"
+          "$RUNNER_TEMP/vc-civic-crossroads-r263-provisional-native-draw-official-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-civic-crossroads-r263-provisional-native-draw-official-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 81e7595d70ea7cceb614c85f2fb94f62af877574
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source import and dual candidate export, all46 prior raw scenes exact, three exact provisional draw changed GDC, all847 prior UID exact actual roundtrip, all22 notices unchanged, all other offsets exact aligned delta, both exports, no deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r263-provisional-native-draw-official/build-ci.sh "$RUNNER_TEMP/vc-civic-crossroads-r263-provisional-native-draw-official-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-crossroads-r263-provisional-native-draw-official-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-r263-provisional-native-draw-official-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-civic-crossroads-r263-provisional-native-draw-official-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-civic-crossroads-r263-provisional-native-draw-official-reference/cache-application.json
+            ${{ runner.temp }}/vc-civic-crossroads-r263-provisional-native-draw-official-reference/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-civic-crossroads-r263-provisional-native-draw-official-candidate-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-r263-provisional-native-draw-official-reference/official/index.pck
+            ${{ runner.temp }}/vc-civic-crossroads-r263-provisional-native-draw-official-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r263-provisional-native-draw-official-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-r263-provisional-native-draw-official-reference/*.log
+            ${{ runner.temp }}/vc-civic-crossroads-r263-provisional-native-draw-official-reference/*.exit
+            ${{ runner.temp }}/vc-civic-crossroads-r263-provisional-native-draw-official-reference/main-*.json
+            ${{ runner.temp }}/vc-civic-crossroads-r263-provisional-native-draw-official-reference/uid-roundtrip.json
+          if-no-files-found: warn
+          retention-days: 14
