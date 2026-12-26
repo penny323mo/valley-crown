@@ -1,0 +1,77 @@
+--- exact-prior
++++ candidate
+@@ -13,6 +13,8 @@
+ # No authority granted by this lease. Old native routes never enter it.
+ const VIEWPORT_3D_PROBE:="r264-viewport-3d-authority-probe-v1"
+ const VIEWPORT_SAFE_TITLE:="r268-viewport-safe-title-recovery-v1"
++const VIEWPORT_SAFE_COUNT:="r274-viewport-safe-count-two-six-v1"
++var _vp_safe_profile:=""
+ var _vp_safe_mode:=false
+ var _vp_recovery_active:=false
+ var _vp_recovery_reason:=""
+@@ -29,7 +31,7 @@
+ 
+ func external_viewport_recovery_snapshot()->Dictionary:
+ 	if not _vp_safe_mode or not is_instance_valid(_vp_probe):return {}
+-	return {"profile":VIEWPORT_SAFE_TITLE,"hold":_vp_recovery_active,"reason":_vp_recovery_reason,"actual_viewport_disable_3d":_vp_probe.disable_3d,"saved_viewport_disable_3d":_vp_prior_disable,"actual_native_battle_attached":_vp_battle_attached(),"actual_paused":match_paused,"actual_hold_tick":_vp_recovery_tick,"actual_tick":int(sim.ticks) if sim!=null else -1,"actual_model_identity":str(_vp_model_id),"actual_old_battle_fallback_forbidden":true,"automatic_save":false,"automatic_return":false}
++	return {"profile":_vp_safe_profile if not _vp_safe_profile.is_empty() else VIEWPORT_SAFE_TITLE,"hold":_vp_recovery_active,"reason":_vp_recovery_reason,"actual_viewport_disable_3d":_vp_probe.disable_3d,"saved_viewport_disable_3d":_vp_prior_disable,"actual_native_battle_attached":_vp_battle_attached(),"actual_paused":match_paused,"actual_hold_tick":_vp_recovery_tick,"actual_tick":int(sim.ticks) if sim!=null else -1,"actual_model_identity":str(_vp_model_id),"actual_old_battle_fallback_forbidden":true,"automatic_save":false,"automatic_return":false}
+ 
+ func _vp_safe_hold(reason:String)->void:
+ 	if not _vp_safe_mode or not is_instance_valid(_vp_probe):return
+@@ -58,7 +60,7 @@
+ func _vp_probe_host()->Dictionary:
+ 	if not OS.has_feature("web"):return {}
+ 	# One JS-side primitive string, not ambiguous JavaScriptObject equality.
+-	var raw:Variant=JavaScriptBridge.eval("(function(){try{var h=window.ValleyCrownRenderBridge;if(!h||h.enabled!==true||h.protocol!=='vc-crossroads-render/1'||!['r264-viewport-3d-authority-probe-v1','r268-viewport-safe-title-recovery-v1'].includes(h.native_viewport_3d_profile))return '{}';return JSON.stringify({profile:h.native_viewport_3d_profile,state:h.native_draw_state,sid:h.native_draw_session,hb:h.native_draw_heartbeat});}catch(e){return '{}';}})()",true)
++	var raw:Variant=JavaScriptBridge.eval("(function(){try{var h=window.ValleyCrownRenderBridge;if(!h||h.enabled!==true||h.protocol!=='vc-crossroads-render/1'||!['r264-viewport-3d-authority-probe-v1','r268-viewport-safe-title-recovery-v1','r274-viewport-safe-count-two-six-v1'].includes(h.native_viewport_3d_profile))return '{}';return JSON.stringify({profile:h.native_viewport_3d_profile,state:h.native_draw_state,sid:h.native_draw_session,hb:h.native_draw_heartbeat});}catch(e){return '{}';}})()",true)
+ 	var row:Variant=JSON.parse_string(str(raw))
+ 	return row if row is Dictionary else {}
+ 
+@@ -78,18 +80,33 @@
+ 	if is_inside_tree() and get_tree().process_frame.is_connected(_vp_probe_tick):get_tree().process_frame.disconnect(_vp_probe_tick)
+ 	print("VC_VIEWPORT_3D_PROBE ",JSON.stringify({"stage":"restore","reason":reason,"actual_disable_3d":vp.disable_3d,"saved_disable_3d":_vp_prior_disable,"model_id":_vp_model_id,"actual_ms":Time.get_ticks_msec()}))
+ 	_vp_probe=null;_vp_model_id=0;_vp_started=-1;_vp_hb=-1;_vp_hb_at=-1;_vp_presented=false
+-	_vp_safe_mode=false;_vp_recovery_active=false;_vp_recovery_reason="";_vp_battle_world=null;_vp_recovery_tick=-1
++	_vp_safe_mode=false;_vp_safe_profile="";_vp_recovery_active=false;_vp_recovery_reason="";_vp_battle_world=null;_vp_recovery_tick=-1
++
++# Separate actual typed geometry scope; no change to original four-player
++# host route. Native QA can read the real model predicate independently, not
++# activate a Web viewport or fabricate a browser result.
++func _vp_exact_count_safe_scope(profile:String,dev_map:String)->bool:
++	if profile!="grand_estates_realm" or dev_map!="stronghold" or not lab_wide or staff_overview or sim==null or sim.get_script()!=TimberVisualModel or sim.map==null:return false
++	var count:int=sim.players.size()
++	if count not in [2,6]:return false
++	var radius:int=98 if count==2 else 168
++	return sim.map.player_count==count and sim.map.hex==(count==6) and sim.map.radius==radius and sim.map.width==radius*2+1 and sim.map.mirror_layout_id=="v15_civic_crossroads_%dp_geometry_v1"%count and sim.map.profile_id=="stronghold" and sim.map.resource_profile=="belt" and sim.map.resource_pattern==0 and sim.map.landscape_profile=="plain"
+ 
+ func _vp_probe_begin(profile:String,dev_map:String)->void:
+-	# This first probe is ONLY the exact actual Timber four-seat route.
+-	# Must be applied while entering the synchronous rebuild, before world
+-	# environment, shadow-light, terrain, and scene geometry are constructed.
+-	if not OS.has_feature("web") or profile!="grand_estates_realm" or dev_map!="stronghold" or not lab_wide or staff_overview or sim==null or sim.get_script()!=TimberVisualModel or sim.players.size()!=4 or sim.map==null or sim.map.hex or sim.map.radius!=128 or sim.map.width!=257 or sim.map.mirror_layout_id!="v15_civic_crossroads_4p_geometry_v1":return
++	# Original scope is unchanged; only the new explicit host profile may
++	# request exact 2/6 typed battle viewport preparation.
++	if not OS.has_feature("web"):return
++	var old_four:bool=profile=="grand_estates_realm" and dev_map=="stronghold" and lab_wide and not staff_overview and sim!=null and sim.get_script()==TimberVisualModel and sim.players.size()==4 and sim.map!=null and not sim.map.hex and sim.map.radius==128 and sim.map.width==257 and sim.map.mirror_layout_id=="v15_civic_crossroads_4p_geometry_v1"
++	if not old_four and not _vp_exact_count_safe_scope(profile,dev_map):return
+ 	var h:=_vp_probe_host()
++	if h.get("profile","")==VIEWPORT_SAFE_COUNT:
++		if not _vp_exact_count_safe_scope(profile,dev_map):return
++	elif not old_four:return
+ 	if h.get("state","")!="preload" or not _vp_exact_int(h.get("sid")) or int(h.sid)!=0:return
+ 	var vp:Viewport=get_viewport()
+ 	if not is_instance_valid(vp) or is_instance_valid(_vp_probe):return
+-	_vp_safe_mode=h.get("profile","")==VIEWPORT_SAFE_TITLE
++	_vp_safe_mode=h.get("profile","") in [VIEWPORT_SAFE_TITLE,VIEWPORT_SAFE_COUNT]
++	_vp_safe_profile=String(h.get("profile","")) if _vp_safe_mode else ""
+ 	_vp_recovery_active=false;_vp_recovery_reason="";_vp_battle_world=null;_vp_recovery_tick=-1
+ 	_vp_probe=vp;_vp_prior_disable=vp.disable_3d;_vp_model_id=sim.get_instance_id();_vp_started=Time.get_ticks_msec()
+ 	_vp_hb=-1;_vp_hb_at=-1;_vp_presented=false
+@@ -105,6 +122,7 @@
+ 	if sim==null or sim.get_instance_id()!=_vp_model_id or title_active or staff_overview or orientation_suspended or debrief!=null:
+ 		_vp_probe_restore("scope_lost");return
+ 	var h:=_vp_probe_host()
++	if _vp_safe_profile==VIEWPORT_SAFE_COUNT and h.get("profile","")!=VIEWPORT_SAFE_COUNT:_vp_probe_restore("count_safe_host_profile_lost");return
+ 	var state:String=str(h.get("state",""))
+ 	var now:=Time.get_ticks_msec()
+ 	if not _vp_exact_int(h.get("sid")):

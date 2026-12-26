@@ -1,0 +1,53 @@
+name: R274 actual native count aware 2P 6P map authority and safe scope
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r274-count-aware-safe-native-map/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r274-count-map
+  cancel-in-progress: false
+jobs:
+  actual-native-count-map:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker and current native bridge source with unchanged immutable model/view
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r274-count-aware-safe-native-map
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          python - "$D" <<'PY'
+          from pathlib import Path
+          import json,hashlib,sys
+          d=Path(sys.argv[1]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();a=json.loads((d/'approved.json').read_bytes());p=json.loads((d/'source-pins.json').read_bytes());s=json.loads((d/'source-delta.json').read_bytes())
+          assert a['schema']=='vc-r274-private-actual-native-count-activation/1' and a['private'] and not a['public'] and not a['gameplay_web_qualified'] and a['source_manifest_sha256']==H(d/'SHA256SUMS') and a['actual_donor_pin']==H(d/'source-pins.json')
+          assert p['actual_official_pin_sha256']=='e86c7f385f5dccc29a34a87fc2cc5482bfb5b1d22b969c7b37c9a73770e5e881' and p['actual_pck']['pckSha256']=='4b640fb6906ae729add63a7810a98f1c98f1e1125fedc46424d3dca71ef017c4' and p['candidate_source']['frontier_v15_civic_crossroads_product_landscape_view.gd']==H(d/'frontier_v15_civic_crossroads_product_landscape_view.gd')==s['candidate_landscape_sha256'] and p['candidate_source']['qa_native_count_safe_map.gd']==H(d/'qa_native_count_safe_map.gd')
+          PY
+      - name: Actual native two fresh profiles actual 2P and 6P current fog, fair map geometry, real contextual deck
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-r274-count-aware-safe-native-map/run-hosted.sh "$RUNNER_TEMP/r274-count"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r274-actual-native-count-safe-map-private
+          path: |
+            ${{ runner.temp }}/r274-count/artifact-meta.json
+            ${{ runner.temp }}/r274-count/packer.log
+            ${{ runner.temp }}/r274-count/overlay.sha256
+            ${{ runner.temp }}/r274-count/actual/**
+            ${{ runner.temp }}/r274-count/actual-native-count-authority-audit.json
+          if-no-files-found: warn
+          retention-days: 14
