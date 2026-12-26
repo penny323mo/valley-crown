@@ -26,6 +26,8 @@ var qa_native:=false
 var qa_r186_art:=false
 var qa_r188_stock_art:=false
 var qa_r190_count_art:=false
+# Explicitly opt-in exact actual native contextual-slot bridge. Existing routes unchanged.
+var qa_r198_grand_slots:=false
 # Opt-in presentation transport only; legacy /1 (including R186 art) is unchanged.
 var art_cache_key:Array=[]
 var art_cache_payload:Dictionary={}
@@ -206,6 +208,53 @@ func _visual_animation(model:Node3D)->Dictionary:
 	var clip:String=String(p.current_animation)
 	if clip.is_empty() or not p.has_animation(clip):return {}
 	return {"clip":clip,"phase":float(p.current_animation_position),"speed":float(p.speed_scale),"playing":p.is_playing(),"native_farmer":model.has_meta("licensed_farmer"),"faction":String(model.get_meta("visual_faction",""))}
+func _grand_slot_enabled()->bool:
+	return (qa_native and qa_r198_grand_slots) or (host!=null and str(host.grand_slot_commands)=="r198-current-grand-v1")
+func _grand_slot_row(g,b:Button,c:Callable,box:Rect2)->Dictionary:
+	if not _grand_slot_enabled() or not c.is_valid() or String(c.get_method())!="_invoke":return {}
+	var controls:Variant=g.get("grand_controls")
+	if not is_instance_valid(controls) or not is_same(c.get_object(),controls) or not is_same(controls.view,g):return {}
+	var script:Script=controls.get_script()
+	if script==null or script.resource_path!="res://frontier_grand_controls.gd":return {}
+	var args:Array=c.get_bound_arguments()
+	if args.size()!=1 or not args[0] is int:return {}
+	var slot:int=args[0]
+	if slot<0 or slot>=controls.buttons.size() or slot>=controls.actions.size() or not is_same(controls.buttons[slot],b):return {}
+	if b.name!="GrandAction%d"%slot or not controls._actions_open() or not b.is_visible_in_tree() or b.disabled:return {}
+	var action:String=String(controls.actions[slot])
+	# Scope only exact live action, never expose inactive/cancelled slot or
+	# lifecycle controls through this path. Actual original callback owns cost.
+	if action.is_empty() or action in ["grand_noop","grand_charter_done","grand_charter_wait","grand_market_wait","open_match_menu","close_match_menu","home","two","four","six","rematch","debrief_title","grand_toggle","grand_forestry_toggle"]:return {}
+	var picked:Array=g.picked_units().duplicate()
+	picked.sort()
+	# Dynamic native slots are reused for different commands and for arm/cancel.
+	# Bind token to exact current session, callback slot, action and visible
+	# selection/pending/label so a stale browser card cannot execute a new action.
+	var context:Array=[session(),slot,action,picked,int(g.selected_facility),String(g.pending),b.text]
+	var fingerprint:String=JSON.stringify(context).sha256_text()
+	var token:String="button:"+str(b.get_instance_id())+":grand:"+fingerprint
+	return {"token":token,"button":b,"action":action,"method":"grand_slot","rect":box}
+# Exact same presentation-only controls already owned by the active native
+# view. Never expose a folded/paged hidden gameplay button.
+func _presentation_slot_row(g,b:Button,c:Callable,box:Rect2)->Dictionary:
+	if not _grand_slot_enabled() or not c.is_valid() or not is_same(c.get_object(),g) or not b.is_visible_in_tree() or b.disabled:return {}
+	if not g.pending.is_empty() or g.rally_mode or g.construction_retreat_actor>=0:return {}
+	var method:String=String(c.get_method())
+	var args:Array=c.get_bound_arguments()
+	if args.size()!=1:return {}
+	var action:String=""
+	if method=="compact_grid_manual" and args[0] is bool and g.compact_grid_retract_enabled():
+		if bool(args[0]) and b.name=="CompactGridReopen" and is_same(b,g.compact_grid_reopen) and not g.compact_grid_want_open:action="deck_open"
+		elif not bool(args[0]) and b.name=="CompactGridClose" and is_same(b,g.compact_grid_close) and g.compact_grid_want_open:action="deck_close"
+	elif method=="change_console_page" and args[0] is int and g.console_active and is_instance_valid(g.compact_action_grid) and g.compact_action_grid.is_visible_in_tree():
+		if int(args[0])==1 and b.name=="NextCommandPage" and is_same(b,g.console_next):action="deck_next"
+		elif int(args[0])==-1 and b.name=="PreviousCommandPage" and is_same(b,g.console_prev):action="deck_prev"
+	if action.is_empty():return {}
+	var picked:Array=g.picked_units().duplicate()
+	picked.sort()
+	var context:Array=[session(),action,method,args,picked,int(g.selected_facility),String(g.pending),String(g.deck_category),bool(g.compact_grid_want_open),int(g.console_page),b.text,[box.position.x,box.position.y,box.size.x,box.size.y]]
+	var token:String="button:"+str(b.get_instance_id())+":presentation:"+JSON.stringify(context).sha256_text()
+	return {"token":token,"button":b,"action":action,"method":"presentation_control","rect":box}
 func _authorized_buttons()->Dictionary:
 	var g=v()
 	var out:Dictionary={}
@@ -220,7 +269,17 @@ func _authorized_buttons()->Dictionary:
 		if box.size.x<1.0 or box.size.y<1.0 or not rect.encloses(box):continue
 		for connection:Dictionary in b.pressed.get_connections():
 			var c:Callable=connection.get("callable",Callable())
-			if not c.is_valid() or not is_same(c.get_object(),g):continue
+			if not c.is_valid():continue
+			if not is_same(c.get_object(),g):
+				var slot_row:=_grand_slot_row(g,b,c,box)
+				if not slot_row.is_empty():
+					out[slot_row.token]=slot_row
+					break
+				continue
+			var presentation_row:=_presentation_slot_row(g,b,c,box)
+			if not presentation_row.is_empty():
+				out[presentation_row.token]=presentation_row
+				break
 			var method:String=String(c.get_method())
 			if method not in ["command","set_deck_category"]:continue
 			var args:Array=c.get_bound_arguments()
