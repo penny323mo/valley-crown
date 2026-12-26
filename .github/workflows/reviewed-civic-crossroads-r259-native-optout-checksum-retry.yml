@@ -1,0 +1,46 @@
+name: R259 native optout exact checksum fixture retry private
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r259-native-optout-checksum-retry/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-r259-native-optout-checksum-retry
+  cancel-in-progress: false
+jobs:
+  actual-native-optout:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact single fixture checksum correction and same actual native old/current packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r259-native-optout-checksum-retry
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          python3 - "$D" <<'PY'
+          import json,sys,hashlib
+          from pathlib import Path
+          p=Path(sys.argv[1]);H=lambda f:hashlib.sha256(f.read_bytes()).hexdigest();J=lambda f:json.loads(f.read_bytes());m=J(p/'approved.json');assert m['private'] and not m['publish'] and not m['public'] and m['checksum_manifest_sha256']==H(p/'SHA256SUMS') and m['actual_prior_hold_sha256']==H(p/'actual-prior-checksum-hold.json')
+          assert J(p/'old-actual-pin.json')['pckSha256']==m['actual_old_pck_sha256'] and J(p/'new-actual-pin.json')['pckSha256']==m['actual_current_pck_sha256']
+          PY
+          mkdir -p "$RUNNER_TEMP/r259-native-optout-retry"
+          bash "$D/run-native.sh" "$RUNNER_TEMP/r259-native-optout-retry" 2>&1 | tee "$RUNNER_TEMP/r259-native-optout-retry/actual-native-run.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r259-current-actual-native-optout-checksum-retry-private-not-public
+          path: |
+            ${{ runner.temp }}/r259-native-optout-retry/actual/
+            ${{ runner.temp }}/r259-native-optout-retry/actual-native-run.log
+          if-no-files-found: warn
+          retention-days: 14

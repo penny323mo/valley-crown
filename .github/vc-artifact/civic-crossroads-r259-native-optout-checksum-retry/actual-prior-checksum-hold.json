@@ -1,0 +1,18 @@
+{
+  "actual_activation": "865b2629d27d9ded2b3de7a1f7d5c9f06ce1bc29",
+  "actual_artifact_uploaded": false,
+  "actual_current_pck_unchanged": true,
+  "actual_engine_launched": false,
+  "actual_full_decoded_job_log_sha256": "e4810bd64623c078b067a51d32f73c0ca5de4c01c76f6684a6c80181027bc16a",
+  "actual_job_conclusion": "failure",
+  "actual_job_id": 160551205740,
+  "actual_native_model_observed": false,
+  "actual_previous_pck_unchanged": true,
+  "actual_root_cause": "fixture engine archive checksum expected hash was 62 hexadecimal digits, sha256sum refused input; exact prior qualified engine hash is 64 digits",
+  "actual_run_id": 51928272887,
+  "actual_single_checksum_only_change": true,
+  "candidate_fixture_sha256": "b6ad61a18418b457b94d4c4cf6ed51dfeb23bdbba1602cd1a0dbc665f84d6f51",
+  "old_fixture_sha256": "4d8ab10fdaec80fdfbe5901f3e46c8df489995c3adf3048aca2df1fc6e97e278",
+  "public": false,
+  "schema": "vc-r259-native-optout-actual-checksum-fixture-hold-v1"
+}
