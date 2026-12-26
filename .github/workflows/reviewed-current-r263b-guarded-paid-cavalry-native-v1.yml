@@ -1,0 +1,58 @@
+name: Actual current native ordinary paid cavalry and movement private proof
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-current-r263b-guarded-paid-cavalry-native-v1/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-r263b-guarded-paid-cavalry-native-v1
+  cancel-in-progress: false
+jobs:
+  actual-paid-cavalry:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private marker and actual current candidate PCK pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-current-r263b-guarded-paid-cavalry-native-v1/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-current-r263b-guarded-paid-cavalry-native-v1
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-current-r263b-guarded-private-paid-cavalry-native/1' and p['private'] and not p['public'] and not p['playable'] and p['checksum_manifest_sha256']==h('SHA256SUMS') and p['actual_guard_candidate_audit_sha256']==h('independent-actual-audit.json')=='80d5417b67c4da97c887d0359bee7567fd20d67bb2000fad8eda250f8dcdf639' and p['prior_actual_wire_hold_sha256']==h('prior-actual-wire-hold.json')=='15d4d4e576d45efdc5840d906614b53086f235d9aaeaadfc971efda38e791888' and p['fixture_source_bind_receipt_sha256']==h('fixture-source-bind-receipt.json')
+          PY
+      - name: Actual legal stable construction, actual training and native current horse motion/packet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-current-r263b-guarded-paid-cavalry-native-v1/run-hosted.sh "$RUNNER_TEMP/paid-cavalry-r263b-guarded"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-current-r263b-actual-guarded-paid-cavalry-native-v1-private
+          path: |
+            ${{ runner.temp }}/paid-cavalry-r263b-guarded/artifact-meta.json
+            ${{ runner.temp }}/paid-cavalry-r263b-guarded/run-meta.json
+            ${{ runner.temp }}/paid-cavalry-r263b-guarded/job-meta.json
+            ${{ runner.temp }}/paid-cavalry-r263b-guarded/results/packer.log
+            ${{ runner.temp }}/paid-cavalry-r263b-guarded/results/overlay.sha256
+            ${{ runner.temp }}/paid-cavalry-r263b-guarded/results/actual-*/receipt.json
+            ${{ runner.temp }}/paid-cavalry-r263b-guarded/results/actual-*/actual.log
+            ${{ runner.temp }}/paid-cavalry-r263b-guarded/results/actual-*/actual.exit
+            ${{ runner.temp }}/paid-cavalry-r263b-guarded/results/actual-*/actual-native-before-paid.png
+            ${{ runner.temp }}/paid-cavalry-r263b-guarded/results/actual-*/horse-*.json
+            ${{ runner.temp }}/paid-cavalry-r263b-guarded/results/actual-*/horse-*.png
+            ${{ runner.temp }}/paid-cavalry-r263b-guarded/results/actual-*/actual-strict-cleanup-log.json
+          if-no-files-found: warn
+          retention-days: 14
