@@ -1,0 +1,37 @@
+{
+  "schema": "vc-square2-stage-source-contract-cpu/1",
+  "checks": 30,
+  "proof": [
+    {
+      "phase": 0,
+      "tick": 0,
+      "base": 444,
+      "delta": 0,
+      "mask": 21
+    },
+    {
+      "phase": 1,
+      "tick": 38,
+      "base": 444,
+      "delta": 924,
+      "mask": 21
+    },
+    {
+      "phase": 2,
+      "tick": 83,
+      "base": 444,
+      "delta": 1792,
+      "mask": 21
+    },
+    {
+      "phase": 3,
+      "tick": 140,
+      "base": 444,
+      "delta": 2548,
+      "mask": 21
+    }
+  ],
+  "actual_native_packets": true,
+  "actual_browser": false,
+  "public": false
+}

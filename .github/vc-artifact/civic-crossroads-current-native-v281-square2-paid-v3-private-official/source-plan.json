@@ -1,0 +1,54 @@
+{
+  "actual_browser_cold_pending": true,
+  "actual_old4_five_packets_and_mesh_equal": true,
+  "actual_old4_same_native_checks_each": 249,
+  "actual_prior_official_pck_sha256": "6ef1c33d07996c6c1487b7a1b023b3fd3812a073799a86cc026c99274acda42d",
+  "actual_prior_source_manifest_sha256": "4617a39d2c52d71cef8a3de7f3e02adbea8c4e46dd69a570ecdd4d179e58ceed",
+  "actual_source_added_rows": {},
+  "actual_source_changed_rows": {
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "candidate": {
+        "bytes": 63232,
+        "sha256": "8702fb894ae38ea32fab4f704bc96e567ae841421ffea880d35c862339b72e92"
+      },
+      "prior": {
+        "bytes": 62317,
+        "sha256": "1159604a499d6437b043a40c02bdc8524e2a58325a00d3434f7a376ef04ee38a"
+      }
+    }
+  },
+  "actual_source_manifest_sha256": "9ccad7b566dd15ec6adb1f846d1500f71c6ca6e8e2691b6c87d77d7a03d0dc27",
+  "actual_source_overlay_sha256": "428d61111110baa93c6f3b0cb5cf897b3b831b4030c0d1483b8f34579f3c326d",
+  "actual_square2_js_cpu_checks": 30,
+  "actual_square2_paid_native_checks": 241,
+  "evidence": {
+    "actual-count2-js-cpu-receipt.json": {
+      "bytes": 589,
+      "sha256": "41f01a4da0d357f1ed2a7431a8e3abd50cd236cc448b9cc7a689b2bbe563ffb2"
+    },
+    "actual-count2-native-receipt.json": {
+      "bytes": 4906,
+      "sha256": "ea160e47697fee17e243c3933d45a7b913d3658fa3f5817d9720d9b34d3295a7"
+    },
+    "actual-count4-parity-receipt.json": {
+      "bytes": 5105,
+      "sha256": "35f243704446a1e7634baff791a8cda169328c600f40063e9f0e4e9167f3acd1"
+    },
+    "frontier_paid_village_opening.gd": {
+      "bytes": 22186,
+      "sha256": "fe9d777517fde247aad41276614de39f41753d60eb7c723b3656f72ddecd31d6"
+    },
+    "qa-native-count2-paid-barracks.gd": {
+      "bytes": 17575,
+      "sha256": "9dd4e79ac2d3fe954786a161a8e8f157426067940832107c9624e3720b098a4a"
+    },
+    "qa-native-count4-paid-barracks.gd": {
+      "bytes": 17805,
+      "sha256": "d1d45d33e6aa4a066148967e142d570e09e70dccae45a9d3f41a66dde199d48c"
+    }
+  },
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-square2-paid-v3-private-official-source/1"
+}
