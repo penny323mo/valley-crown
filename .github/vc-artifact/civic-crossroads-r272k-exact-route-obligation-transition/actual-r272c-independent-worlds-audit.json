@@ -1,0 +1,195 @@
+{
+  "actual_activation": "191b56f8a2a971c3f5800f435db79e625c6d79a2",
+  "actual_artifact": 17909670219,
+  "actual_artifact_sha256": "21a64d7aafc7eb3d18ba4990a2d059af42f8a0c42d175ed5bab19d9e7a1b039d",
+  "actual_checks": 61,
+  "actual_detached_route_diagnostic": {
+    "after_ai_sha256": "484dcde9ccc9bd86ee88c97f34c1b6cc95950935679a44c452932d6a9cfff6e6",
+    "after_model_sha256": "1b595f32cc00012fa676f92b659fb07c5114215d044190b31e5efc0c5775396d",
+    "before_ai_sha256": "484dcde9ccc9bd86ee88c97f34c1b6cc95950935679a44c452932d6a9cfff6e6",
+    "before_model_sha256": "1b595f32cc00012fa676f92b659fb07c5114215d044190b31e5efc0c5775396d",
+    "canonical_available": false,
+    "controller_scope": false,
+    "native_route_active": false,
+    "original_composite_exact": false,
+    "raw_original_model_ai_payload_exact": true,
+    "scratch_exact": true,
+    "storage_exact": true
+  },
+  "actual_exit": 0,
+  "actual_failures": [],
+  "actual_independent_worlds_strict_pass": true,
+  "actual_initial_twin": {
+    "canonical_exact": true,
+    "distinct_bot": true,
+    "distinct_model": true,
+    "scratch_exact": true,
+    "source_scratch_epoch": 37,
+    "source_scratch_sha256": "fee5995fda41a2b2c1dfb216cd5f7759e7a0e953b9e7a8f69a7735565374a9ba",
+    "source_scratch_sizes": [
+      66049,
+      66049,
+      66049
+    ],
+    "source_sha256": "5669c86d65faffa116a664ec3fe185483b35e1113b210446cd4ae624e3385437",
+    "source_tick": 1,
+    "twin_scratch_epoch": 37,
+    "twin_scratch_sha256": "fee5995fda41a2b2c1dfb216cd5f7759e7a0e953b9e7a8f69a7735565374a9ba",
+    "twin_scratch_sizes": [
+      66049,
+      66049,
+      66049
+    ],
+    "twin_sha256": "5669c86d65faffa116a664ec3fe185483b35e1113b210446cd4ae624e3385437",
+    "twin_tick": 1
+  },
+  "actual_job": 160588844406,
+  "actual_log_sha256": "ec37bb7ca32960716b6473ffba5c303d0c482dabe197d8d456cd971b1437dbd2",
+  "actual_openings": [
+    {
+      "actual_bot_id": "-9223371708574986753",
+      "actual_model_id": "-9223371756440386013",
+      "actual_native_optout": true,
+      "actual_view_id": "271790901561",
+      "initial_tick_before_manual": 1,
+      "label": "detached_cpu_model_source",
+      "tick": 1
+    },
+    {
+      "actual_bot_id": "-9223371641147355522",
+      "actual_model_id": "-9223371673577715275",
+      "actual_native_optout": true,
+      "actual_view_id": "355995748880",
+      "initial_tick_before_manual": 0,
+      "label": "native_reference",
+      "tick": 1
+    }
+  ],
+  "actual_receipt_sha256": "30aa42417b6fdddbd64e9e094bf5a303cee3dbcb7c0ddf8f92bc693faf3e9c46",
+  "actual_run": 51940216807,
+  "actual_tick_comparisons": [
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "5669c86d65faffa116a664ec3fe185483b35e1113b210446cd4ae624e3385437",
+      "source_tick": 1,
+      "twin_sha256": "5669c86d65faffa116a664ec3fe185483b35e1113b210446cd4ae624e3385437",
+      "twin_tick": 1
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "8175c838e74197a565ec0e2fdcf34d9576e042a735909b1cdbbb8963859b47d4",
+      "source_tick": 2,
+      "twin_sha256": "8175c838e74197a565ec0e2fdcf34d9576e042a735909b1cdbbb8963859b47d4",
+      "twin_tick": 2
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "058eeca03cdb6e328ce09527a361e4bca77880724a522ad3cf345ca15c0e7c25",
+      "source_tick": 3,
+      "twin_sha256": "058eeca03cdb6e328ce09527a361e4bca77880724a522ad3cf345ca15c0e7c25",
+      "twin_tick": 3
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "1719b67f87558251f95d56449fd7a122d10db25e18c1e2b5b69f332f602f735d",
+      "source_tick": 4,
+      "twin_sha256": "1719b67f87558251f95d56449fd7a122d10db25e18c1e2b5b69f332f602f735d",
+      "twin_tick": 4
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "b415925b15b6940efb389312a22281db03078145221de7a30a03684673fe2ae1",
+      "source_tick": 5,
+      "twin_sha256": "b415925b15b6940efb389312a22281db03078145221de7a30a03684673fe2ae1",
+      "twin_tick": 5
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "2500c730ee47e9ca512bc42ac675d00a77e527879c9192ed2b58129cda689e24",
+      "source_tick": 6,
+      "twin_sha256": "2500c730ee47e9ca512bc42ac675d00a77e527879c9192ed2b58129cda689e24",
+      "twin_tick": 6
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "1f09444b4a8d9ab2f746a707848d05299815aa4442617086657e755399a739d4",
+      "source_tick": 7,
+      "twin_sha256": "1f09444b4a8d9ab2f746a707848d05299815aa4442617086657e755399a739d4",
+      "twin_tick": 7
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "42a777bf2c38832d7765db210c2b4a72d15831c8717100856c9f2299c44ec68f",
+      "source_tick": 8,
+      "twin_sha256": "42a777bf2c38832d7765db210c2b4a72d15831c8717100856c9f2299c44ec68f",
+      "twin_tick": 8
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "61239b5ce8deff30e41b60fbe1ddf515f6e9803c857f052e10846ac08290805a",
+      "source_tick": 9,
+      "twin_sha256": "61239b5ce8deff30e41b60fbe1ddf515f6e9803c857f052e10846ac08290805a",
+      "twin_tick": 9
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "e1ddbb81dccfbf84318557a6466fea0d7b50d0753c57ff8fa015b5700500e533",
+      "source_tick": 10,
+      "twin_sha256": "e1ddbb81dccfbf84318557a6466fea0d7b50d0753c57ff8fa015b5700500e533",
+      "twin_tick": 10
+    },
+    {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "fe095a5a322375355084bef82ca5ada34f7cb0326b7cc3c60d966418bee8c624",
+      "source_tick": 11,
+      "twin_sha256": "fe095a5a322375355084bef82ca5ada34f7cb0326b7cc3c60d966418bee8c624",
+      "twin_tick": 11
+    }
+  ],
+  "public": false,
+  "scope": "two actual independently fresh ordinary native Timber4 worlds, first renderer destroyed and model+AI retained, read-only detached payload; native vs detached model/AI ticks only, no browser or gameplay input claim"
+}

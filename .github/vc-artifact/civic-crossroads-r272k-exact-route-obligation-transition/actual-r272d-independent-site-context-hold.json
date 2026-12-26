@@ -1,0 +1,180 @@
+{
+  "actual_activation": "d6811edc86bb3409907800191ca7731e0d59d75c",
+  "actual_artifact": 17909886587,
+  "actual_checks": 35,
+  "actual_failures": [
+    "actual raw native vs independent CPU selection, model unchanged"
+  ],
+  "actual_gather": false,
+  "actual_log_sha256": "f7a09396efb9e9cfe0b6bb8dd141728e1ef46912a4541a3a55060bde586ceba0",
+  "actual_move": false,
+  "actual_native_exit": 1,
+  "actual_opening_cpu_geometry_exact": true,
+  "actual_passed": 34,
+  "actual_prior_tick1_packet_sha256": "dce247437fb42fb5435985ecbb13bf442d751a0415ab68bf024d715a0a9be677",
+  "actual_prior_tick1_sole_current_site": {
+    "cell": [
+      10,
+      64
+    ],
+    "done": false,
+    "footprint": [
+      [
+        9,
+        62
+      ],
+      [
+        10,
+        62
+      ],
+      [
+        11,
+        62
+      ],
+      [
+        8,
+        63
+      ],
+      [
+        9,
+        63
+      ],
+      [
+        10,
+        63
+      ],
+      [
+        11,
+        63
+      ],
+      [
+        12,
+        63
+      ],
+      [
+        8,
+        64
+      ],
+      [
+        9,
+        64
+      ],
+      [
+        10,
+        64
+      ],
+      [
+        11,
+        64
+      ],
+      [
+        12,
+        64
+      ],
+      [
+        8,
+        65
+      ],
+      [
+        9,
+        65
+      ],
+      [
+        10,
+        65
+      ],
+      [
+        11,
+        65
+      ],
+      [
+        12,
+        65
+      ],
+      [
+        9,
+        66
+      ],
+      [
+        10,
+        66
+      ],
+      [
+        11,
+        66
+      ]
+    ],
+    "id": 0,
+    "kind": "barracks",
+    "owner": 1,
+    "selected": false,
+    "team": 0,
+    "world": [
+      8.5,
+      0.0,
+      54.4000015258789
+    ]
+  },
+  "actual_r272d_current_site_specific_diagnostic_captured": false,
+  "actual_receipt_sha256": "5dbc7222e0f7e6d6ce5e8228329aeef413fe1ab267a5d204f8ca143137cec6bc",
+  "actual_selection": {
+    "actual_model_compare": {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "5669c86d65faffa116a664ec3fe185483b35e1113b210446cd4ae624e3385437",
+      "source_tick": 1,
+      "twin_sha256": "5669c86d65faffa116a664ec3fe185483b35e1113b210446cd4ae624e3385437",
+      "twin_tick": 1
+    },
+    "cpu_reply": {
+      "accepted": false,
+      "hold": true,
+      "pending": "",
+      "reason": "current site context unsupported",
+      "selected": -1
+    },
+    "kind": "direct_own_selection",
+    "native_bridge_accepted": true,
+    "native_selected": [
+      1
+    ],
+    "screen": [
+      544.723876953125,
+      377.105804443359
+    ],
+    "worker": 1
+  },
+  "actual_standalone_game": false,
+  "actual_two_worlds_exact": {
+    "canonical_exact": true,
+    "distinct_bot": true,
+    "distinct_model": true,
+    "scratch_exact": true,
+    "source_scratch_epoch": 37,
+    "source_scratch_sha256": "fee5995fda41a2b2c1dfb216cd5f7759e7a0e953b9e7a8f69a7735565374a9ba",
+    "source_scratch_sizes": [
+      66049,
+      66049,
+      66049
+    ],
+    "source_sha256": "5669c86d65faffa116a664ec3fe185483b35e1113b210446cd4ae624e3385437",
+    "source_tick": 1,
+    "twin_scratch_epoch": 37,
+    "twin_scratch_sha256": "fee5995fda41a2b2c1dfb216cd5f7759e7a0e953b9e7a8f69a7735565374a9ba",
+    "twin_scratch_sizes": [
+      66049,
+      66049,
+      66049
+    ],
+    "twin_sha256": "5669c86d65faffa116a664ec3fe185483b35e1113b210446cd4ae624e3385437",
+    "twin_tick": 1
+  },
+  "archive_sha256": "353e263e4bad69986879433b987ee9c8af2f7d792d5ddaacb298fffd80e9a9f0",
+  "next_correction": "skip strictly allied non-own current sites, never own unsupported or enemy",
+  "original_native_context_source_sha256": "3723c14bb6423e8b6d372ef840f8cbeddbacd7ba0347e15a71e22b3c74789ea3",
+  "public": false,
+  "schema": "vc-r272d-independent-actual-allied-site-context-hold-v1"
+}

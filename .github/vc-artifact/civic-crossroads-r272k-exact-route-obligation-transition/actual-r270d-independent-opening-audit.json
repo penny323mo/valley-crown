@@ -1,0 +1,69 @@
+{
+  "actual_activation": "796baf499cc111f1c0beac4bb5aeb89a77851e9c",
+  "actual_artifact": 17909600171,
+  "actual_artifact_sha256": "35b1cfa559c41b6a26be3244c779717c442349d46eff18f12457718fbb68423c",
+  "actual_checks": 139,
+  "actual_exit": 1,
+  "actual_failures": [
+    "actual synchronized native visual update"
+  ],
+  "actual_independent_cpu_slice_strict_pass": false,
+  "actual_job": 160588614269,
+  "actual_log_sha256": "8898dd190ace47b4c64fbb8e32c68c0da4dccbc120cffd079e4d6e8866b07e00",
+  "actual_paid": true,
+  "actual_readonly_preview": true,
+  "actual_receipt_sha256": "f3fcbf18c71b4f3e94fb25d22d2e46663b06c6bdd777c185d58705b7dd08a9f5",
+  "actual_run": 51940144416,
+  "actual_samples": [
+    {
+      "actual_actor_count": 18,
+      "actual_actor_pose_exact": true,
+      "actual_camera_exact": true,
+      "actual_contact_rows": 14,
+      "actual_contact_rows_exact": true,
+      "actual_current_wood_source_keys": {
+        "1": "2:1.00:volume",
+        "11": "2:1.00:volume",
+        "14": "2:1.00:volume",
+        "16": "2:1.00:volume",
+        "17": "2:1.00:volume",
+        "18": "1:1.00:volume",
+        "19": "0:1.00:volume",
+        "4": "0:1.00:volume",
+        "6": "0:1.00:volume",
+        "7": "1:1.00:volume",
+        "8": "1:1.00:volume",
+        "9": "0:1.00:volume"
+      },
+      "actual_gate_count": 2,
+      "actual_gate_plans_exact": true,
+      "actual_model_unchanged": true,
+      "actual_query_count": 2630,
+      "actual_query_stats": {
+        "direct_hit": 67,
+        "direct_miss": 2563,
+        "hall_clear": 0,
+        "hall_hit": 0,
+        "hall_miss": 2630,
+        "hall_occluded": 0,
+        "keep_clear": 18,
+        "keep_hit": 867,
+        "keep_miss": 1763,
+        "keep_occluded": 0
+      },
+      "actual_rectangle_count": 12,
+      "actual_reference_rows": 14,
+      "actual_tick": 1,
+      "current_crop_exact": true,
+      "equal_contact_rows": 14,
+      "exact_atlas_arrays": 8,
+      "exact_raw_contact_row_serialization": true,
+      "label": "actual_opening_tick1",
+      "mismatched_contact_row_ids": [],
+      "raw_serialized_equal_contact_rows": 14,
+      "strict_pass": true
+    }
+  ],
+  "public": false,
+  "scope": "isolated native exact source/CPU presentation comparison only, not standalone gameplay or browser"
+}
