@@ -1,0 +1,414 @@
+(()=>{
+/** R180 opt-in presentation adapter, independent of Three.js so validation can
+ * run without graphics. No simulation, saves, AI, or production integration. */
+const PROTOCOL = "vc-crossroads-render/1";
+const finite = n => typeof n === "number" && Number.isFinite(n);
+const integer = Number.isSafeInteger;
+const vector = (x,n)=>Array.isArray(x)&&x.length===n&&x.every(finite);
+const assert=(ok,label)=>{if(!ok)throw new Error("bridge contract: "+label);};
+const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function validateNonwood(s,current,explored,known){
+ const p=s.nonwood_stock_art_current,t=s.terrain;
+ const supported=t.hex===false&&((t.radius===128&&t.width===257)||(t.radius===98&&t.width===197))||t.hex===true&&t.radius===168&&t.width===337;
+ assert(supported,"actual nonwood supported topology");
+ const allowed=p?.schema==="vc-r210-current-nonwood-stock-art/1"&&Array.isArray(p.rows);
+ assert(allowed,"actual opted-in nonwood authority required");
+ const seen=new Set(),covered=new Set(),woodCovered=new Set((s.stock_art_current?.rows??[]).flatMap(r=>r.cells?.map(c=>c.join(","))??[]));
+ const currentCell=c=>vector(c,2)&&c.every(integer)&&Math.max(Math.abs(c[0]),Math.abs(c[1]),t.hex?Math.abs(c[0]+c[1]):0)<t.radius&&(()=>{const i=(c[1]+t.radius)*t.width+c[0]+t.radius;return !!current[i]&&!!explored[i]&&[1,2,3].includes(known[i]);})();
+ for(const r of p.rows){
+  assert(Object.keys(r).sort().join(",")==="cell,cells,id,kind,left,owner,world","exact nonwood wire row fields");
+  const actual=s.stocks.find(a=>a.id===r.id);
+  assert(integer(r.id)&&!seen.has(r.id)&&actual&&[0,2].includes(r.kind)&&integer(r.left)&&r.left>0&&actual.kind===r.kind&&actual.left===r.left&&actual.owner===r.owner&&currentCell(r.cell)&&JSON.stringify(actual.cell)===JSON.stringify(r.cell)&&JSON.stringify(actual.world)===JSON.stringify(r.world),"same real finite native stock identity");
+  assert(Array.isArray(r.cells)&&r.cells.length>0&&r.cells.length<=25&&r.cells.some(c=>c[0]===r.cell[0]&&c[1]===r.cell[1]),"actual full nonwood mask");
+  seen.add(r.id);
+  for(const c of r.cells){assert(currentCell(c),"nonwood current cell");const k=c.join(",");assert(!covered.has(k)&&!woodCovered.has(k),"nonwood unique disjoint native occupancy");covered.add(k);}
+ }
+}
+function validateOwnLogistics(s,current){
+ const p=s.own_logistics_current,t=s.terrain;
+ assert(s.lineage===3&&t.radius===128&&t.width===257&&t.hex===false&&p?.schema==="vc-r272-current-own-iron-logistics/1"&&p.session===s.session&&p.tick===s.tick&&Array.isArray(p.workers)&&Array.isArray(p.events)&&p.events.length<=16,"private selected worker logistics scope");
+ const cell=c=>vector(c,2)&&c.every(integer)&&Math.max(...c.map(Math.abs))<t.radius&&current[(c[1]+t.radius)*t.width+c[0]+t.radius]>0;
+ const ids=new Set;
+ for(const r of p.workers){
+  const actor=s.actors.find(a=>a.id===r.worker);
+  assert(Object.keys(r).sort().join(",")==="cargo,entry,iron_deposited,material,phase,stock,stock_cell,worker"&&integer(r.worker)&&!ids.has(r.worker)&&actor?.kind==="worker"&&actor.seat===s.seat&&s.hud.selected.includes(r.worker)&&actor.selected&&cell(actor.cell)&&cell(r.entry)&&r.cargo===actor.cargo_amount&&r.material===actor.cargo_material&&typeof r.phase==="string"&&integer(r.iron_deposited)&&r.iron_deposited>=0&&integer(r.stock),"current selected own logistics row");
+  if(r.stock>=0){const stock=s.stocks.find(z=>z.id===r.stock);assert(cell(r.stock_cell)&&(!stock||(stock.kind===2&&stock.owner===s.seat&&JSON.stringify(stock.cell)===JSON.stringify(r.stock_cell))),"actual current own iron stock");}else assert(r.stock===-1&&Array.isArray(r.stock_cell)&&r.stock_cell.length===0,"no hidden stock detail");
+  ids.add(r.worker);
+ }
+ let last=0;
+ for(const e of p.events){
+  const row=p.workers.find(r=>r.worker===e.worker);
+  assert(Object.keys(e).sort().join(",")==="amount,bank_after,crop_origin,entry,id,iron_deposited_after,kind,session,stock,stock_cell,tick,worker"&&integer(e.id)&&e.id>last&&e.session===s.session&&integer(e.tick)&&e.tick>=0&&e.tick<=s.tick&&row&&e.kind===2&&integer(e.amount)&&e.amount>0&&e.crop_origin===-1&&integer(e.stock)&&e.stock>=0&&cell(e.stock_cell)&&cell(e.entry)&&JSON.stringify(row.entry)===JSON.stringify(e.entry)&&Array.isArray(e.bank_after)&&e.bank_after.length===3&&e.bank_after.every(x=>integer(x)&&x>=0)&&integer(e.iron_deposited_after)&&e.iron_deposited_after>=e.amount&&e.iron_deposited_after<=row.iron_deposited,"actual selected own iron deposit event");
+  last=e.id;
+ }
+}
+function validateSnapshot(s,{nonwoodArt=false,logisticsProbe=false}={}) {
+  assert(s?.schema===PROTOCOL&&integer(s.session)&&integer(s.sequence)&&typeof s.active==="boolean","envelope");
+  if (!s.active) return s;
+  assert(s.session>0&&[2,3].includes(s.lineage)&&integer(s.tick)&&s.tick>=0&&s.seat===0,"scope");
+  assert(typeof s.paused==="boolean"&&typeof s.input_allowed==="boolean"&&integer(s.winner),"match state");
+  const v=s.view, t=s.terrain;
+  assert(vector(v.logical_rect,4)&&v.logical_rect[2]>0&&v.logical_rect[3]>0&&vector(v.position,3)&&vector(v.focus,3)&&Array.isArray(v.basis)&&v.basis.length===3&&v.basis.every(x=>vector(x,3))&&finite(v.orthographic_size)&&v.orthographic_size>0&&[0,1].includes(v.keep_aspect)&&finite(v.near)&&finite(v.far)&&v.far>v.near,"camera");
+  assert(integer(t.width)&&t.width>0&&t.width<=512&&integer(t.radius)&&finite(t.cell_m)&&t.cell_m>0,"terrain");
+  const current=decode(t.current_b64), explored=decode(t.explored_b64), known=decode(t.known_terrain_b64);
+  assert([current,explored,known].every(a=>a.length===t.width*t.width),"fog byte count");
+  for(let i=0;i<known.length;i++) {
+    assert([0,1,2,3,255].includes(known[i]),"terrain code");
+    assert(!(current[i]>0&&explored[i]===0),"current/explored relation");
+    assert(!(explored[i]===0&&[1,2,3].includes(known[i])),"unexplored terrain leak");
+  }
+  for (const list of [s.actors,s.sites,s.stocks,s.keeps,s.flags]) {
+    assert(Array.isArray(list),"entity list");
+    const ids=new Set;
+    for(const row of list) {
+      assert(integer(row.id)&&!ids.has(row.id)&&vector(row.cell,2)&&row.cell.every(integer)&&vector(row.world,3),"entity");
+      ids.add(row.id);
+      assert(!("goal" in row)&&!("path" in row)&&!("bank" in row),"unauthorized detail");
+    }
+  }
+  assert(Array.isArray(s.hud.bank)&&s.hud.bank.length===3&&s.hud.bank.every(x=>integer(x)&&x>=0),"own bank");
+  assert(Array.isArray(s.hud.selected)&&s.hud.selected.every(id=>s.actors.some(a=>a.id===id&&a.selected&&a.seat===0)),"selected ownership");
+  assert(Array.isArray(s.hud.commands)&&s.hud.commands.every(c=>typeof c.token==="string"&&c.token.startsWith("button:")&&typeof c.action==="string"&&typeof c.label==="string"&&vector(c.rect,4)),"commands");
+  if("lifecycle_state" in s.hud){
+    assert(["battle","paused","confirm","saving","match_menu","map","debrief","orientation","inactive"].includes(s.hud.lifecycle_state),"actual lifecycle state");
+    assert(typeof s.hud.lifecycle_label==="string"&&Array.isArray(s.hud.lifecycle_commands)&&s.hud.lifecycle_commands.every(c=>typeof c.token==="string"&&c.token.startsWith("lifecycle:")&&typeof c.action==="string"&&typeof c.label==="string"&&vector(c.rect,4)),"actual lifecycle buttons");
+    assert(Array.isArray(s.hud.world_input_exclusions)&&s.hud.world_input_exclusions.every(r=>vector(r,4)&&r[2]>0&&r[3]>0),"native world exclusions");
+  }
+  if(nonwoodArt&&s.lineage===3)validateNonwood(s,current,explored,known);
+  if(logisticsProbe)validateOwnLogistics(s,current);else assert(!("own_logistics_current" in s),"unexpected private logistics field");
+  return {...s, terrain:{...t,current,explored,known}};
+}
+function worldToLogical(view, point) {
+  const delta=point.map((v,i)=>v-view.position[i]);
+  const dot=a=>a.reduce((sum,v,i)=>sum+v*delta[i],0);
+  const [x,y,w,h]=view.logical_rect, ratio=w/h;
+  const worldH=view.keep_aspect===1?view.orthographic_size:view.orthographic_size/ratio;
+  const worldW=worldH*ratio;
+  return [x+w*(.5+dot(view.basis[0])/worldW),y+h*(.5-dot(view.basis[1])/worldH)];
+}
+function cssToLogical(view,rect,clientX,clientY) {
+  const [x,y,w,h]=view.logical_rect;
+  assert(rect.width>0&&rect.height>0,"CSS viewport");
+  return [x+(clientX-rect.left)*w/rect.width,y+(clientY-rect.top)*h/rect.height];
+}
+/** Install only before opt-in development Godot load. Listener callbacks run
+ * in a microtask, avoiding JS/Godot synchronous response reentrancy. */
+function installBridge(target,{onSnapshot=()=>{},onReply=()=>{},onError=()=>{},artDelta=false,nonwoodArt=false,placementPreview=false,logisticsProbe=false}={}) {
+  assert(!target.ValleyCrownRenderBridge,"single host");
+  let callback=null,snapshot=null,nextId=1,art=null,artDigest="",artSession=0;
+  function clearArt(){art=null;artDigest="";artSession=0;host.art_cache_digest="";host.art_cache_session=0;}
+  const host={
+    enabled:true,protocol:PROTOCOL,...(logisticsProbe?{native_logistics_probe:"r272-current-own-iron-logistics-v1"}:{}),...(placementPreview?{placement_preview_profile:"r229-current-barracks-preview-v1"}:{}),...(nonwoodArt?{art_profile:"r190-current-map-art",nonwood_stock_art:"r211b-current-nonwood-v1"}:{}),art_delta:artDelta?"r188-sha256-v1":"",art_cache_digest:"",art_cache_session:0,
+    attach(cb){assert(typeof cb==="function","Godot callback");callback=cb;},
+    detach(){callback=null;snapshot=null;nextId=1;clearArt();queueMicrotask(()=>onSnapshot(null));},
+    receive(encoded){
+      try{
+        const p=JSON.parse(encoded);assert(p.schema===PROTOCOL,"packet");
+        let raw=p.snapshot;
+        // Scope/sequence check before consuming any cached art reference.
+        if(snapshot?.active&&raw?.active&&snapshot.session===raw.session&&raw.sequence<=snapshot.sequence)return;
+        if(!raw?.active||raw.session!==artSession)clearArt();
+        if(artDelta&&raw?.active){
+          const digest=raw.terrain_art_digest,ref=raw.terrain_art_ref,full=raw.terrain_art_current;
+          if(ref!==undefined){
+            assert(typeof ref==="string"&&/^[a-f0-9]{64}$/.test(ref)&&digest===ref&&!full,"art reference");
+            if(art&&artSession===raw.session&&artDigest===ref){
+              raw={...raw,terrain_art_current:art};
+            }else{
+              // Fail closed on missing reference; never retain old visible
+              // art. Native will observe cleared ACK and send a full packet.
+              clearArt();
+              raw={...raw,terrain_art_current:{schema:"vc-current-terrain-art/1",eligible:false,reason:"art cache miss awaiting authoritative full packet"}};
+            }
+          }else if(full?.eligible&&typeof digest==="string"&&/^[a-f0-9]{64}$/.test(digest)){
+            // ACK only native-defined digest identity; renderer still
+            // independently validates exact current crop and masks.
+            art=structuredClone(full);Object.freeze(art);
+            raw={...raw,terrain_art_current:art};
+            artDigest=digest;artSession=raw.session;
+            host.art_cache_digest=digest;host.art_cache_session=raw.session;
+          }else clearArt();
+        }
+        const next=validateSnapshot(raw,{nonwoodArt,logisticsProbe});
+        if(snapshot&&next.active&&(!snapshot.active||next.session!==snapshot.session))nextId=1;
+        snapshot=next;queueMicrotask(()=>onSnapshot(next));
+        if("accepted" in p)queueMicrotask(()=>onReply(p));
+      }catch(e){clearArt();queueMicrotask(()=>onError(e));}
+    },
+  };
+  target.ValleyCrownRenderBridge=host;
+  function send(type,data={}){
+    assert(callback,"bridge not attached");
+    if(type==="lifecycle")assert(snapshot?.active&&snapshot.hud.lifecycle_commands?.some(c=>c.token===data.token),"actual lifecycle button unavailable");
+    else if(type!=="snapshot")assert(snapshot?.active&&snapshot.input_allowed,"input unavailable");
+    const request_id=type==="snapshot"?0:nextId++;
+    callback(JSON.stringify({...data,schema:PROTOCOL,type,session:snapshot?.session??0,request_id}));
+    return request_id;
+  }
+  return {get snapshot(){return snapshot;},snapshotRequest:()=>send("snapshot"),tap:at=>send("tap_px",{at}),box:(a,b)=>send("box_px",{a,b}),placementPreview:placementPreview?(at=>send("placement_preview",{at})):undefined,worldTap:at=>send("world_tap_px",{at}),worldBox:(a,b)=>send("world_box_px",{a,b}),lifecycle:token=>send("lifecycle",{token}),camera:(pan,zoom)=>send("camera",{pan,zoom}),command:token=>{assert(snapshot?.hud.commands.some(c=>c.token===token),"current actual button");return send("command",{token});},dispose(){host.detach();if(target.ValleyCrownRenderBridge===host)delete target.ValleyCrownRenderBridge;}};
+}
+
+/** Exact opt-in new-only private route. Legacy host remains untouched.
+ * State is a rendering capability signal, never a native input command. */
+const DRAW_PROFILE='r222-external-battle-authority-only-v1';
+function createNativeDrawLease(host){
+ if(!host||host.protocol!=='vc-crossroads-render/1'||host.enabled!==true||Object.hasOwn(host,'native_draw_profile'))throw Error('HOLD explicit new-only draw host');
+ host.native_draw_profile=DRAW_PROFILE;
+ host.native_draw_state='preload';host.native_draw_session=0;host.native_draw_heartbeat=0;
+ let lastSession=0,closed=false;
+ const native=(state='native')=>{if(closed)return;host.native_draw_state=state;host.native_draw_session=0;};
+ const preload=(session=0)=>{if(closed||!Number.isSafeInteger(session)||session<0)throw Error('bad native draw preload session');lastSession=session;host.native_draw_session=session;host.native_draw_state='preload';};
+ // Call only AFTER actual visible and admitted Three scene renders a current
+ // authoritative packet, no background marker or hidden stale renderer.
+ const present=(s,e,visible)=>{
+  if(closed||!visible||!s?.active||!Number.isSafeInteger(s.session)||s.session<=0||e?.status!=='PRIVATE_PLAYABLE_RENDERER_RESEARCH'||e?.missing?.length!==0||!['webgl2','webgpu'].includes(e.actual_backend)){native('failed');return false}
+  // A normal asynchronous refresh may briefly lag one authoritative packet.
+  // Do not renew that lease or allow stale input; native restores on expiry.
+  if(e.session!==s.session||e.sequence!==s.sequence)return false;
+  if(lastSession&&lastSession!==s.session){native();return false}
+  lastSession=s.session;
+  host.native_draw_session=s.session;host.native_draw_heartbeat++;host.native_draw_state='presented';return true;
+ };
+ return {preload,present,native,dispose(){native();closed=true;delete host.native_draw_profile;delete host.native_draw_state;delete host.native_draw_session;delete host.native_draw_heartbeat;}};
+}
+
+const makeStaticEntryTitle=(()=>{
+// Actual ordinary native title entry only; no save or routing shortcut.
+function installCrossroadsEntryTitle({enabled=false,saveNamespace="",expectedBackend="",parent=document.body,onVisible=()=>{},allowLegacy=true}={}){
+ const protocol="vc-crossroads-entry-title/1";
+ if(enabled!==true||saveNamespace!=="vc-three-v1"||window.ValleyCrownNewEngineSaveNamespace!==saveNamespace||!["webgpu","webgl2"].includes(expectedBackend)||!parent)throw Error("Explicit new-engine entry required");
+ if(Object.hasOwn(window,"ValleyCrownEntryTitleBridge"))throw Error("Duplicate entry host");
+ const allowed={primary:{TitleCompactV5:"open_maps"},map_selector:{CompactV5CivicProduct:"open_civic",CompactV5Back:"back"},civic_title:{OpenCrossroads:"open_crossroads",RegionalBackToMaps:"back"},busy:{},inactive:{}};
+ const pos=n=>Number.isSafeInteger(n)&&n>=1&&n<=2147483647;
+ const el=(tag,cls,t)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(t!==undefined)a.textContent=t;return a;};
+ const root=el("main","vct-root");root.hidden=true;root.dataset.actualNewEntry="true";root.setAttribute("aria-label","霧谷王旗 · 戰場入口");parent.append(root);
+ let callback=null,lease=null,snapshot=null,pending=null,lastReply=null,id=0,visible=false,fallback=false,lastRender="";
+ const requests=[],replies=[];
+ function retain(list,item){list.push(structuredClone(item));if(list.length>64)list.shift();}
+ function show(value){root.hidden=!value;if(visible!==value){visible=value;onVisible(value);}}
+ function valid(s){
+  if(!s||s.schema!==protocol||s.lease!==lease||!pos(s.generation)||!pos(s.sequence)||!Object.hasOwn(allowed,s.state)||s.active!==(s.state!=="inactive")||!s.labels||typeof s.labels!=="object"||!Array.isArray(s.rows)||s.rows.length>2)return false;
+  const seen=new Set();for(const r of s.rows){
+   if(!r||!Object.hasOwn(allowed[s.state],r.name)||allowed[s.state][r.name]!==r.action||seen.has(r.name)||typeof r.token!=="string"||!/^entry_button:\d+$/.test(r.token)||typeof r.label!=="string"||!r.label.trim()||r.label.length>120||typeof r.enabled!=="boolean"||!Array.isArray(r.rect)||r.rect.length!==4||!r.rect.every(Number.isFinite)||r.rect[2]<=0||r.rect[3]<=0)return false;seen.add(r.name);
+  }
+  return Object.values(s.labels).every(v=>typeof v==="string"&&v.length<=240);
+ }
+ function request(row){
+  if(!callback||!snapshot?.active||pending||!snapshot.rows.some(r=>r.name===row.name&&r.token===row.token&&r.enabled))return;
+  const q={schema:protocol,lease,generation:snapshot.generation,sequence:snapshot.sequence,request_id:++id,type:"entry_button",token:row.token};
+  pending=q;retain(requests,q);lastRender="";render();callback(JSON.stringify(q));
+ }
+ function render(){
+  const s=snapshot;if(!s?.active||fallback||(!s.rows.length&&s.state!=="busy")){show(false);lastRender="";return;}
+  const key=JSON.stringify([s.generation,s.state,s.labels,s.rows,pending?.request_id,lastReply]);if(key===lastRender){show(true);return;}lastRender=key;
+  const shell=el("div","vct-shell"),brand=el("section","vct-brand");
+  const mark=el("div","vct-entry-medallion","VC");mark.setAttribute("aria-hidden","true");
+  brand.append(mark,el("p","vct-eyebrow","VALLEY CROWN"),el("h1","","霧谷王旗"),el("p","vct-subtitle",s.labels.PocketSubtitle||"戰場入口"));
+  if(s.labels.PocketTitle)brand.append(el("p","vct-mode",s.labels.PocketTitle));if(!allowLegacy)brand.append(el("p","vct-native-note","本測試版本只開放四人木材戰場。"));
+  const main=el("section","vct-main"),heading=el("header","vct-heading");
+  heading.append(el("span","vct-kicker","新引擎入口"),el("h2","",({primary:"進入戰場",map_selector:"選擇戰區",civic_title:"戰場入口",busy:"處理中"})[s.state]));main.append(heading);
+  const list=el("div","vct-list");
+  for(const row of s.rows){const b=el("button","vct-button "+(row.action==="back"?"vct-back":"vct-primary"));b.type="button";b.disabled=!row.enabled||!!pending;b.dataset.actualEntryAction=row.action;b.dataset.actualEntryToken=row.token;b.append(el("span","",row.label));b.addEventListener("click",()=>request(row));list.append(b);}
+  if(s.state==="busy")list.append(el("div","vct-loading","等候遊戲確認"));main.append(list);
+  const note=el("p","vct-native-note",s.labels.SelectorDescription||s.labels.TitleStatus||s.labels.PocketSlotStatus||"");if(note.textContent)main.append(note);
+  if(s.state!=="busy"&&allowLegacy){
+   const other=el("button","vct-button vct-back","其他原生選單（舊版路線）");other.type="button";other.addEventListener("click",()=>{fallback=true;show(false);});main.append(other);
+  }
+  const status=el("p","vct-status",pending?"正在確認遊戲指令…":lastReply&&!lastReply.accepted?"指令未執行，請按實際選項":"");status.setAttribute("aria-live","polite");main.append(status);shell.append(brand,main);root.replaceChildren(shell);show(true);
+ }
+ const host=Object.freeze({protocol,enabled:true,attach(cb,l){
+  if(typeof cb!=="function"||typeof l!=="string"||!l.startsWith("entry:"))return;callback=cb;lease=l;snapshot=null;id=0;pending=null;fallback=false;lastReply=null;lastRender="";show(false);
+ },receive(raw,l){
+  if(l!==lease||typeof raw!=="string"||raw.length>32768)return;let q;try{q=JSON.parse(raw);}catch{return;}
+  if(!q||q.schema!==protocol||q.lease!==lease||!["snapshot","reply"].includes(q.type))return;
+  if(q.type==="reply"&&pos(q.request_id)&&typeof q.accepted==="boolean"&&typeof q.reason==="string"){retain(replies,{lease,request_id:q.request_id,accepted:q.accepted,reason:q.reason,generation:pending?.request_id===q.request_id?pending.generation:null,token:pending?.request_id===q.request_id?pending.token:null});if(pending?.request_id===q.request_id){pending=null;lastReply=q;lastRender="";}}
+  const s=q.snapshot;if(!valid(s)||snapshot&&(s.sequence<=snapshot.sequence||s.generation<snapshot.generation))return;
+  if(!snapshot||s.generation!==snapshot.generation){id=0;pending=null;fallback=false;}
+  snapshot=s;render();
+ },detach(l){if(l!==lease)return;callback=null;lease=null;snapshot=null;pending=null;show(false);}});
+ Object.defineProperty(window,"ValleyCrownEntryTitleBridge",{value:host,writable:false,configurable:false});
+ Object.defineProperty(window,"ValleyCrownEntryTitleStatus",{value:Object.freeze({read:()=>structuredClone({snapshot,visible,pending,expectedBackend,fallback,requests,replies})}),writable:false,configurable:false});
+ return Object.freeze({root,read:()=>window.ValleyCrownEntryTitleStatus.read()});
+}
+
+return installCrossroadsEntryTitle;})();
+const makeStaticCrossroadsTitle=(()=>{
+/** Opt-in new-engine title: current actual native controls only.
+ * No save reads/writes, no direct gameplay commands, no guessed maps.
+ * Install before exact official native loader; namespace must be vc-three-v1.
+ */
+const PROTOCOL="vc-crossroads-title/1",NS="vc-three-v1",STATES=new Set(["inactive","crossroads_title","new_variant","continue_variant","busy","orientation","unsupported_native_modal"]);
+const positive=n=>Number.isSafeInteger(n)&&n>=1&&n<=2147483647;
+const actions=new Set(["new","continue","back","new_variant","continue_variant","cancel"]),supported=s=>["crossroads_title","new_variant","continue_variant","busy"].includes(s);
+function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;}
+function glyph(name){const ns="http://www.w3.org/2000/svg",s=document.createElementNS(ns,"svg");s.setAttribute("viewBox","0 0 32 32");s.setAttribute("aria-hidden","true");s.classList.add("vct-glyph");const p=document.createElementNS(ns,"path");p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","1.6");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");
+const paths={crest:"M16 2 28 7v11c0 5-5 9-12 12C9 27 4 23 4 18V7z M9 20V11h3v3h2v-6h4v6h2v-3h3v9z M14 20v-4h4v4",new:"M16 5v22M5 16h22",continue:"M12 8 23 16 12 24z",back:"M20 8 12 16l8 8M12 16h14",count:"M6 10h5v5H6zM21 10h5v5h-5zM6 20h5v5H6zM21 20h5v5h-5zM16 5v22",standard:"M4 26h24M7 26v-8l6-6 6 6v8M19 26v-5l7-7v12M13 7v5",timber:"M8 27V8m0 2 5 6H3zm0 8 7 7H1zm14 9V4m0 3 6 6H16zm0 8 8 10H14z",slot:"M7 5h18v22H7zM11 5v9h10V5M11 23h10"};p.setAttribute("d",paths[name]||paths.count);s.append(p);return s;}
+function valid(s){
+ if(!s||s.schema!==PROTOCOL||typeof s.lease!=="string"||!s.lease.startsWith("title:")||!positive(s.generation)||!positive(s.sequence)||typeof s.active!=="boolean"||!STATES.has(s.state)||s.active!==(s.state!=="inactive")||!Array.isArray(s.rows)||s.rows.length>10||!Array.isArray(s.viewport)||s.viewport.length!==2||!s.viewport.every(Number.isFinite)||!s.labels||typeof s.labels!=="object"||!Number.isInteger(s.picker_count)||![0,2,4,6].includes(s.picker_count))return false;
+ const names=new Set(),tokens=new Set();
+ for(const r of s.rows){if(!r||typeof r.token!=="string"||!/^title_button:\d+$/.test(r.token)||tokens.has(r.token)||typeof r.name!=="string"||names.has(r.name)||!actions.has(r.action)||typeof r.label!=="string"||r.label.length>120||!r.label.trim()||typeof r.enabled!=="boolean"||![0,2,4,6].includes(r.count)||![0,1,2,3].includes(r.lineage)||!Array.isArray(r.rect)||r.rect.length!==4||!r.rect.every(Number.isFinite)||r.rect[2]<=0||r.rect[3]<=0)return false;
+ tokens.add(r.token);names.add(r.name);
+ if(s.state==="crossroads_title"){
+  if(r.action==="back"){if(r.name!=="RegionalBackToMaps"||r.count!==0||r.lineage!==0)return false;}
+  else if(!["new","continue"].includes(r.action)||!r.count||r.lineage!==0||r.name!==(r.action==="new"?"NewPockets":"ContinuePockets")+r.count)return false;
+ }else if(s.state==="new_variant"||s.state==="continue_variant"){
+  if(r.count!==s.picker_count||!r.count)return false;
+  if(r.action==="cancel"){if(r.name!=="CrossroadsCancelPicker"||r.lineage!==0)return false;}
+  else if(s.state==="new_variant"){if(r.action!=="new_variant"||![2,3].includes(r.lineage)||r.name!==(r.lineage===2?"CrossroadsNewStandard":"CrossroadsNewTimber"))return false;}
+  else if(r.action!=="continue_variant"||![1,2,3].includes(r.lineage)||r.name!=="CrossroadsContinueVersion"+r.lineage)return false;
+ }else return false;
+ }
+ return Object.values(s.labels).every(v=>typeof v==="string"&&v.length<=240);
+}
+function installCrossroadsTitle({enabled=false,saveNamespace="",expectedBackend="",parent=document.body,onVisible=()=>{},onEvidence=()=>{},qualifiedTimber4Only=false}={}){
+ if(enabled!==true||saveNamespace!==NS||window.ValleyCrownNewEngineSaveNamespace!==NS||!["webgpu","webgl2"].includes(expectedBackend)||!parent)throw Error("Exact explicit new-engine title namespace/host required");
+ if(Object.hasOwn(window,"ValleyCrownTitleBridge"))throw Error("Duplicate title bridge host");
+ let transport=null,lease=null,snapshot=null,nextId=0,pending=null,visible=false,lastRender="",lastReply=null;
+ const requests=[],replies=[];const retain=(a,v)=>{a.push(structuredClone(v));if(a.length>64)a.shift();};
+ const root=el("main","vct-root");root.hidden=true;root.setAttribute("aria-label","霧谷王旗");root.dataset.actualNewTitle="true";parent.append(root);
+ const setVisible=value=>{root.hidden=!value;if(visible!==value){visible=value;onVisible(value);}};
+ const routeQualified=r=>!qualifiedTimber4Only||["back","cancel"].includes(r.action)||r.count===4&&(["new","continue"].includes(r.action)||r.lineage===3&&["new_variant","continue_variant"].includes(r.action));
+ const request=row=>{
+  const s=snapshot,r=s?.rows.find(x=>x.token===row.token&&x.name===row.name&&x.enabled);
+  if(!transport||!s?.active||pending||!r||!routeQualified(r)||!supported(s.state))return;
+  const req={schema:PROTOCOL,lease,generation:s.generation,sequence:s.sequence,request_id:++nextId,type:"title_button",token:r.token};
+  retain(requests,req);pending={request_id:req.request_id,generation:req.generation,token:req.token};lastRender="";render();onEvidence({kind:"actual-title-ui-request",request:req});
+  try{transport(JSON.stringify(req));}catch(e){onEvidence({kind:"actual-title-transport-error",error:String(e)});}
+ };
+ function actionButton(row,style,icon){
+  const b=el("button","vct-button "+style);b.type="button";b.dataset.actualTitleAction=row.action;b.dataset.actualTitleToken=row.token;b.dataset.actualTitleCount=String(row.count);b.dataset.actualTitleLineage=String(row.lineage);b.setAttribute("aria-label",row.label);b.disabled=!row.enabled||!!pending||!routeQualified(row);if(!routeQualified(row)){b.title="本測試版本暫未開放";b.setAttribute("aria-label",row.label+"（未開放）");}b.append(glyph(icon),el("span","",row.label));b.addEventListener("click",()=>request(row));return b;
+ }
+ function render(){
+  const s=snapshot;if(!s?.active||!supported(s.state)){setVisible(false);lastRender="";return;}
+  // Claimed menu without actual visible named rows never replaces native.
+  if(s.state!=="busy"&&!s.rows.length){setVisible(false);lastRender="";return;}
+  const key=JSON.stringify([s.generation,s.state,s.labels,s.rows,pending?.request_id??null]);if(key===lastRender){setVisible(true);return;}lastRender=key;
+  const shell=el("div","vct-shell"),brand=el("section","vct-brand");brand.append(glyph("crest"),el("p","vct-eyebrow","VALLEY CROWN"),el("h1","",s.labels.PocketTitle||"霧谷王旗"),el("p","vct-subtitle",s.labels.PocketSubtitle||"實時戰略"));
+  const mode=s.labels.PocketMode;if(mode)brand.append(el("p","vct-mode",mode));
+  const note=s.labels.PocketSlotStatus;if(note)brand.append(el("p","vct-native-note",note));if(qualifiedTimber4Only)brand.append(el("p","vct-native-note","本測試版本僅四人木材戰場；其他地圖及存檔未開放。"));
+  const main=el("section","vct-main"),heading=el("header","vct-heading");
+  if(s.state==="crossroads_title"){
+   heading.append(el("span","vct-kicker","戰場選擇"),el("h2","","開始戰局"));
+   const list=el("div","vct-list");
+   const counts=[...new Set(s.rows.filter(r=>r.count&&["new","continue"].includes(r.action)).map(r=>r.count))].sort((a,b)=>a-b);
+   for(const n of counts){
+    const rows=s.rows.filter(r=>r.count===n),newRow=rows.find(r=>r.action==="new"),cont=rows.find(r=>r.action==="continue"),data=newRow||cont;
+    const card=el("article","vct-card"),info=el("div","vct-card-info");info.append(glyph("count"));const text=el("div","");text.append(el("strong","",data.mode_label||String(n)+" 人"));if(data.count_label)text.append(el("small","",data.count_label));info.append(text);card.append(info);
+    const controls=el("div","vct-card-actions");if(newRow)controls.append(actionButton(newRow,"vct-primary","new"));if(cont)controls.append(actionButton(cont,"vct-secondary","continue"));card.append(controls);list.append(card);
+   }
+   main.append(heading,list);const back=s.rows.find(r=>r.action==="back");if(back){const footer=el("footer","vct-footer");footer.append(actionButton(back,"vct-back","back"));main.append(footer);}
+  }else if(s.state==="new_variant"||s.state==="continue_variant"){
+   const isNew=s.state==="new_variant";heading.append(el("span","vct-kicker",String(s.picker_count)+" 人戰場"),el("h2","",isNew?(s.labels.NewVariantHeading||"選擇戰場"):(s.labels.SavePickerHeading||"選擇存檔")));
+   const list=el("div","vct-list vct-picker-list");
+   for(const row of s.rows.filter(r=>r.action!=="cancel")){
+    const card=el("article","vct-card vct-picker-card"),info=el("div","vct-card-info");info.append(glyph(isNew?(row.lineage===3?"timber":"standard"):"slot"));const text=el("div","");text.append(el("strong","",row.label));
+    const details=isNew?(row.lineage===2?s.labels.StandardVariantDetail:s.labels.TimberVariantDetail):null;if(details)text.append(el("small","",details));
+    info.append(text);card.append(info,actionButton(row,row.enabled?"vct-primary":"vct-secondary",isNew?"new":"continue"));list.append(card);
+   }
+   main.append(heading,list);const cancel=s.rows.find(r=>r.action==="cancel");if(cancel){const footer=el("footer","vct-footer");footer.append(actionButton(cancel,"vct-back","back"));main.append(footer);}
+  }else{
+   heading.append(el("span","vct-kicker","戰局載入"),el("h2","","處理中"));main.append(heading,el("div","vct-loading","等候遊戲確認"));
+  }
+  const status=el("div","vct-status",pending?"正在確認遊戲指令…":lastReply&&!lastReply.accepted?"指令未執行，請按實際可用選項":"");status.setAttribute("aria-live","polite");main.append(status);
+  shell.append(brand,main);root.replaceChildren(shell);setVisible(true);
+ }
+ function apply(s){
+  if(!valid(s)||s.lease!==lease||snapshot&&(s.sequence<=snapshot.sequence||s.generation<snapshot.generation))return false;
+  if(!snapshot||s.generation!==snapshot.generation){nextId=0;pending=null;}
+  snapshot=s;render();return true;
+ }
+ const host=Object.freeze({protocol:PROTOCOL,enabled:true,attach(cb,id){
+  if(typeof cb!=="function"||typeof id!=="string"||!id.startsWith("title:"))return;
+  transport=cb;lease=id;snapshot=null;pending=null;nextId=0;lastRender="";lastReply=null;setVisible(false);
+ },receive(raw,id){
+  if(id!==lease||typeof raw!=="string"||raw.length>32768)return;
+  let q;try{q=JSON.parse(raw);}catch{return;}
+  if(!q||q.schema!==PROTOCOL||q.lease!==lease||!["snapshot","reply"].includes(q.type))return;
+  if(q.type==="reply"){
+   if(!positive(q.request_id)||typeof q.accepted!=="boolean"||typeof q.reason!=="string")return;
+   const requestMatch=pending?.request_id===q.request_id?pending:null;if(requestMatch){pending=null;lastRender="";lastReply={accepted:q.accepted,reason:q.reason};}
+   retain(replies,{lease,request_id:q.request_id,accepted:q.accepted,reason:q.reason,generation:requestMatch?.generation??null,token:requestMatch?.token??null});onEvidence({kind:"actual-title-native-reply",request_id:q.request_id,accepted:q.accepted,reason:q.reason});
+  }
+  const applied=apply(q.snapshot);if(!applied&&q.type==="reply")render();
+ },detach(id){if(id!==lease)return;transport=null;lease=null;snapshot=null;pending=null;lastRender="";setVisible(false);}});
+ Object.defineProperty(window,"ValleyCrownTitleBridge",{value:host,writable:false,configurable:false});
+ // Sole read-only observation for private raw browser QA, no command hooks.
+ Object.defineProperty(window,"ValleyCrownTitleStatus",{value:Object.freeze({read:()=>structuredClone({snapshot,visible,pending,lastReply,expectedBackend,requests,replies})}),writable:false,configurable:false});
+ return Object.freeze({root,read:()=>window.ValleyCrownTitleStatus.read()});
+}
+
+return installCrossroadsTitle;})();
+/* Classic script tail. Exact verified bridge/lease and scoped title factories
+ * are prepended by the materializer, BEFORE the original native Engine loader.
+ * No synthetic simulator, no storage monkey-patching, no injected QA methods. */
+const cfg=window.ValleyCrownStaticConfig;
+if(!cfg||cfg.schema!=="vc-static-current-timber-private-candidate/1"||cfg.backend!=="webgpu"||cfg.namespace!=="vc-three-v1"||cfg.public!==false)throw Error("Invalid exact private static route config");
+const base=new URL("./",document.baseURI),assetBase=new URL("assets/",base),runtimeBase=new URL("runtime/",base);
+if(base.origin!==location.origin||!base.pathname.endsWith("/"))throw Error("Invalid static relative package route");
+const cover=document.createElement("section");cover.id="vc-static-loading";cover.setAttribute("role","status");cover.setAttribute("aria-live","polite");
+const box=document.createElement("div"),head=document.createElement("h2"),sub=document.createElement("p"),returnButton=document.createElement("button");head.textContent="霧谷王旗";sub.textContent="正在載入遊戲…";returnButton.type="button";returnButton.textContent="返回本版本主選單";returnButton.hidden=true;returnButton.addEventListener("click",()=>location.reload());box.append(head,sub,returnButton);cover.append(box);document.body.append(cover);const nativeMenuBadge=document.createElement("div");nativeMenuBadge.id="vc-native-menu-badge";nativeMenuBadge.textContent="新引擎已暫停 · 可儲存或返回主選單";nativeMenuBadge.hidden=true;document.body.append(nativeMenuBadge);
+let message="正在載入遊戲…",fatal=false,titleVisible=false,entryVisible=false,game=null,gameSession=0,startGeneration=0,loading=false,ownedPause=null,latestEvidence=null,latestRequest=null,started=false,nativeMenuPending=false,nativeMenuSawPaused=false;
+const errors=[],replies=[],requests=[],events=[],passive=[];const pending=new Map(),recentLifecycleReplies=new Map();const bounded=(a,x,n=128)=>{a.push(x);if(a.length>n)a.shift()};
+const log=(kind,data={})=>bounded(events,{kind,ms:Date.now(),...data});
+const overlay=(text,visible=true,canReturn=false)=>{message=text;sub.textContent=text;cover.hidden=!visible;returnButton.hidden=!canReturn;};
+const wait=async(pred,timeout=30000,ms=50)=>{const until=performance.now()+timeout;while(performance.now()<until){const v=pred();if(v)return v;await new Promise(r=>setTimeout(r,ms));}throw Error("Actual native/render acknowledgement timeout");};
+function error(e){const text=String(e?.message??e);bounded(errors,text);log("hold",{text});}
+function heldSafe(s){const n=s?.native_viewport_recovery;return s?.active===true&&s.paused===true&&!s.input_allowed&&n?.profile==="r268-viewport-safe-title-recovery-v1"&&n.hold===true&&n.actual_viewport_disable_3d===true&&n.actual_native_battle_attached===true&&n.actual_old_battle_fallback_forbidden===true&&n.actual_paused===true&&n.automatic_save===false&&n.automatic_return===false&&n.actual_hold_tick===n.actual_tick;}
+function revealSafe(s){if(!heldSafe(s))return false;const canvas=document.getElementById("canvas");if(!canvas)return false;canvas.style.visibility="visible";canvas.style.pointerEvents="auto";nativeMenuBadge.hidden=false;overlay("",false);if(!nativeMenuPending){nativeMenuPending=true;log("actual-static-safe-canvas-recovery",{session:s.session,tick:s.tick,model:s.native_viewport_recovery.actual_model_identity});}return true;}
+function fail(e){if(fatal){error(e);return;}error(e);fatal=true;nativeMenuBadge.hidden=true;loading=false;ownedPause=null;drawLease.native("failed");if(client.snapshot?.active){if(game){try{game.dispose()}catch(x){error(x)}game=null;gameSession=0;}if(!revealSafe(client.snapshot))overlay("新引擎畫面已停止。等候原生暫停及安全儲存選單…",true,false);}else overlay("新引擎未能完成載入。未有改動存檔；請返回主選單。",true,true);}
+
+const titleState=()=>{if(fatal||loading||game)return;if(titleVisible||entryVisible)overlay("",false);else overlay("正在等候原生選單確認…",true);};
+Object.defineProperty(window,"ValleyCrownNewEngineSaveNamespace",{value:cfg.namespace,writable:false,configurable:false});
+const client=installBridge(window,{artDelta:true,nonwoodArt:true,placementPreview:true,logisticsProbe:cfg.logisticsProbe===true,onSnapshot:s=>{void handleSnapshot(s);},onReply:p=>{recentLifecycleReplies.set(p.request_id,p);if(recentLifecycleReplies.size>32)recentLifecycleReplies.delete(recentLifecycleReplies.keys().next().value);bounded(replies,{request_id:p.request_id,session:p.session,accepted:p.accepted,reason:p.reason,selected:p.snapshot?.hud?.selected,tick:p.snapshot?.tick,sequence:p.snapshot?.sequence});if(pending.has(p.request_id)){const item=pending.get(p.request_id);pending.delete(p.request_id);clearTimeout(item.timer);if(p.accepted===true&&p.session===item.session)item.resolve(p);else item.reject(Error("Actual native lifecycle refused: "+p.reason));}try{game?.reply(p)}catch(e){error(e)}},onError:e=>{if(loading)fail(e);else error(e);}});
+const host=window.ValleyCrownRenderBridge;host.art_profile="r190-current-map-art";host.nonwood_stock_art="r211b-current-nonwood-v1";host.grand_slot_commands="r198-current-grand-v1";host.current_command_price_profile="r273-authorized-native-build-cost-v1";host.native_viewport_3d_profile="r268-viewport-safe-title-recovery-v1";Object.defineProperty(host,"save_namespace",{value:cfg.namespace,writable:false,configurable:false});
+const drawLease=createNativeDrawLease(host);host.native_draw_profile="";
+// These actual title factories are isolated closures built from exact verified
+// title sources with narrow qualified-route-only UI options, not a routing bypass.
+const entry=makeStaticEntryTitle({enabled:true,saveNamespace:cfg.namespace,expectedBackend:cfg.backend,parent:document.body,allowLegacy:false,onVisible:v=>{entryVisible=v;titleState();}});
+const title=makeStaticCrossroadsTitle({enabled:true,saveNamespace:cfg.namespace,expectedBackend:cfg.backend,parent:document.body,qualifiedTimber4Only:true,onVisible:v=>{titleVisible=v;titleState();},onEvidence:e=>log("title-evidence",{e})});
+const signature=s=>JSON.stringify([s.session,s.tick,s.view,s.hud.bank,s.hud.selected,s.actors.map(a=>[a.id,a.kind,a.world,a.cell,a.hp,a.mode]),s.stocks.map(a=>[a.id,a.left,a.cell]),s.sites.map(a=>[a.id,a.hp,a.done,a.cell]),s.terrain.current_b64,s.terrain.explored_b64]);
+const eligible=s=>!!(s?.active&&s.lineage===3&&s.terrain?.hex===false&&s.terrain.width===257&&s.terrain.radius===128&&s.settlement_authority?.schema==="vc-r183-settlement-authority/1"&&s.settlement_authority.eligible===true);
+function sendLifecycle(action,sid){const s=client.snapshot;if(!s?.active||s.session!==sid)throw Error("Actual current native lifecycle session unavailable");const rows=s.hud.lifecycle_commands.filter(r=>r.action===action&&typeof r.token==="string"&&r.token.length);if(rows.length!==1)throw Error("Actual current native lifecycle token unavailable: "+action);const seq=s.sequence,tick=s.tick,id=client.lifecycle(rows[0].token);bounded(requests,{request_id:id,session:sid,action,sequence:seq,tick,token:rows[0].token});log("owned-native-lifecycle-request",{request_id:id,session:sid,action,sequence:seq,tick});const immediate=recentLifecycleReplies.get(id);if(immediate&&immediate.session===sid&&immediate.snapshot?.sequence>=seq){if(!immediate.accepted)return Promise.reject(Error("Actual native lifecycle refused: "+immediate.reason));return Promise.resolve(immediate);}return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{pending.delete(id);reject(Error("Actual native lifecycle reply timeout"));},30000);pending.set(id,{session:sid,resolve,reject,timer});});}
+const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");
+async function exactJSON(rel){const p=cfg.assets[rel];if(!p||!Number.isSafeInteger(p.bytes)||!/^[a-f0-9]{64}$/.test(p.sha256))throw Error("Missing immutable runtime asset pin: "+rel);const url=new URL(rel,assetBase);if(url.origin!==location.origin||!url.pathname.startsWith(assetBase.pathname))throw Error("External asset path forbidden");const response=await fetch(url,{cache:"no-store",redirect:"error"});if(!response.ok)throw Error("Actual asset unavailable: "+rel);const raw=await response.arrayBuffer();if(raw.byteLength!==p.bytes||await hash(raw)!==p.sha256)throw Error("Actual asset digest mismatch: "+rel);return {json:JSON.parse(new TextDecoder().decode(raw)),bytes:raw.byteLength,sha256:p.sha256};}
+const local=(rel="")=>new URL(rel,assetBase).href;
+async function begin(s){const sid=s.session,generation=++startGeneration;loading=true;ownedPause=null;overlay("正在載入全新 3D 戰場…",true);log("actual-native-session",{session:sid,tick:s.tick,sequence:s.sequence,lineage:s.lineage});
+ if(!navigator.gpu)throw Error("WebGPU unsupported; this candidate has no admitted fallback");
+ if(s.hud.lifecycle_state==="battle"){
+  const beforeTick=s.tick,beforeSequence=s.sequence;const reply=await sendLifecycle("pause",sid);
+  const paused=await wait(()=>{const v=client.snapshot;return v?.active&&v.session===sid&&v.sequence>beforeSequence&&v.tick>=beforeTick&&v.hud.lifecycle_state==="paused"&&!v.input_allowed&&v;});
+  if(reply.accepted!==true||!reply.snapshot?.active||reply.snapshot.session!==sid||reply.snapshot.hud.lifecycle_state!=="paused")throw Error("Native Pause reply did not authorize owned loading pause");
+  ownedPause={session:sid,generation,request_id:reply.request_id,tick:paused.tick,signature:signature(paused)};log("actual-owned-pause",{session:sid,tick:paused.tick,request_id:reply.request_id});
+ }else if(s.hud.lifecycle_state!=="paused")throw Error("Actual native opening state not supported: "+s.hud.lifecycle_state);
+ const current=client.snapshot;if(current.session!==sid||current.hud.lifecycle_state!=="paused"||current.input_allowed)throw Error("Actual native scene is not paused for loading");
+ const frozenSignature=signature(current),frozenTick=current.tick;
+ const [c,b,a]=await Promise.all([exactJSON("assembled-catalog.json"),exactJSON("barracks/barracks-source.json"),exactJSON("barracks/independent-barracks-source-audit.json")]);
+ const module=await import(new URL("hosted-integrate.mjs",runtimeBase).href);const nativeCanvas=document.getElementById("canvas");
+ if(generation!==startGeneration||!eligible(client.snapshot)||client.snapshot.session!==sid||signature(client.snapshot)!==frozenSignature)throw Error("Actual paused native state changed during loading");
+ game=await module.openActualHostedGame({client,catalog:c.json,assetBase:local(),nativeCanvas,expectedBackend:cfg.backend,artProfile:"tevy-current-woods-layered-keep-canopy-barracks-envelope-webgpu",barracksBase:local("barracks/"),barracksManifestPin:{file:"barracks-source.json",bytes:b.bytes,sha256:b.sha256},barracksIndependentAudit:a.json,portraitBase:local("portraits/"),portraitManifestPin:{file:"command-portraits.json",bytes:cfg.assets["portraits/command-portraits.json"].bytes,sha256:cfg.assets["portraits/command-portraits.json"].sha256},tevyBase:local("tevy/"),decoderBase:local("tevy-decoders/"),terrainAssetBase:local("terrain-pbr/"),woodlandAssetBase:local("woodland/"),candidateKeepCourt:true,candidateFortifiedCourt:true,candidateMatureFortress:true,candidateMainKeepDetail:true,candidateArchitectureContact:true,drawLease,safeViewportRecovery:true,placementPreview:true,premiumCurrent:true,candidatePaidMass:true,candidateNonwood:true,nonwoodAssetBase:local("nonwood/"),onEvidence:e=>{if(e.kind==="scene-snapshot")latestEvidence=e;else if(e.kind==="ui-routed-request"){latestRequest=e;bounded(requests,e)}else log(e.kind,e);},onError:e=>fail(e)});gameSession=sid;
+ if(client.snapshot.native_viewport_recovery?.profile!=="r268-viewport-safe-title-recovery-v1"||client.snapshot.native_viewport_recovery?.actual_viewport_disable_3d!==true)throw Error("Actual safe native viewport profile absent");
+ const matched=await wait(()=>{const n=client.snapshot,d=game?.displayedSnapshot,e=game?.evidence;return n?.active&&n.session===sid&&n.tick===frozenTick&&n.hud.lifecycle_state==="paused"&&d?.session===sid&&d.sequence===n.sequence&&d.tick===n.tick&&e?.session===sid&&e.sequence===d.sequence&&e.status==="PRIVATE_PLAYABLE_RENDERER_RESEARCH"&&Array.isArray(e.missing)&&e.missing.length===0&&e.actual_backend===cfg.backend&&e;},150000);
+ const gpu=await game.firstFrameEvidence();if(generation!==startGeneration||signature(client.snapshot)!==frozenSignature||gpu.actual_backend!=="webgpu"||gpu.actual_gpu_queue_completed!==true||gpu.device_lost||gpu.uncaptured_errors?.length!==0||!eligible(client.snapshot))throw Error("Actual new GPU frame not admitted");
+ log("actual-matched-visible-frame",{session:sid,tick:frozenTick,sequence:matched.sequence,backend:gpu.actual_backend,actual_gpu_queue_completed:true});
+ if(ownedPause){if(ownedPause.session!==sid||ownedPause.generation!==generation||ownedPause.signature!==signature(client.snapshot))throw Error("Loading pause ownership no longer exact");const before=client.snapshot;const reply=await sendLifecycle("resume",sid);const resumed=await wait(()=>{const q=client.snapshot;return q?.active&&q.session===sid&&q.sequence>before.sequence&&q.hud.lifecycle_state==="battle"&&q.input_allowed&&q;});if(reply.accepted!==true)throw Error("Actual owned Resume refused");log("actual-owned-resume",{session:sid,tick:resumed.tick,request_id:reply.request_id});ownedPause=null;}
+ // Cold Continue or user-existing pause remains paused; visible console must
+ // expose the actual Resume token. No automatic resume unless we own pause.
+ loading=false;started=true;overlay("",false);log("actual-new-static-game-ready",{session:sid,ownedPause:false,scope:"Timber4",backend:cfg.backend});
+}
+async function handleSnapshot(s){if(!navigator.gpu)return;if(fatal&&s?.active){revealSafe(s);return;}if(!s?.active){if(game||loading||fatal){startGeneration++;ownedPause=null;loading=false;nativeMenuPending=false;nativeMenuSawPaused=false;nativeMenuBadge.hidden=true;try{game?.dispose()}catch(e){error(e)}game=null;gameSession=0;fatal=false;started=false;recentLifecycleReplies.clear();drawLease.preload(0);log("actual-native-inactive-return-title");}titleState();return;}
+ if(!eligible(s)){fail(Error("Only actual current Timber4 is admitted in this candidate"));return;}
+ if(loading)return;if(!game){try{await begin(s)}catch(e){fail(e)}return;}
+ if(gameSession!==s.session){fail(Error("Actual new session must reopen from admitted title"));return;}
+ // A safe held native CanvasLayer is permitted only after actual native
+ // pause acknowledgement. No restored legacy battlefield or automatic Resume.
+ if(game.nativeFallback&&game.nativeFallbackReady){if(!revealSafe(s)){overlay("等候安全暫停選單…",true,false);return;}}
+
+}
+// Passive, read-only actual input trace for the no-injection browser audit.
+// Never dispatch, prevent, or synthesize user events. Keep only current visible actors.
+function passivePointer(ev){const s=client.snapshot,d=game?.displayedSnapshot,c=game?.canvas;if(!ev.isTrusted||ev.pointerType!=="touch"||!s?.active||!d?.active||!c||ev.target!==c)return;const r=c.getBoundingClientRect(),at=cssToLogical(d.view,r,ev.clientX,ev.clientY),actors=d.actors.map(a=>({id:a.id,kind:a.kind,seat:a.seat,mode:a.mode,world:a.world,distance:Math.hypot(...worldToLogical(d.view,[a.world[0],a.world[1]+.52,a.world[2]]).map((v,i)=>v-at[i]))})).sort((a,b)=>a.distance-b.distance).slice(0,4);bounded(passive,{type:ev.type,trusted:ev.isTrusted,pointerType:ev.pointerType,point:[ev.clientX,ev.clientY],logical:at,session:s.session,sequence:s.sequence,shownSequence:d.sequence,tick:s.tick,actors,ms:Date.now()});}
+document.addEventListener("pointerdown",passivePointer,true);document.addEventListener("pointerup",passivePointer,true);
+Object.defineProperty(window,"ValleyCrownRenderStatus",{value:Object.freeze({read:()=>structuredClone({schema:"vc-static-current-readonly/1",started,loading,fatal,message,native:client.snapshot,displayed:game?.displayedSnapshot??null,evidence:game?.evidence??null,actualNativeFallback:game?.nativeFallback??false,safeRecoveryEvidence:game?.safeRecoveryEvidence??null,ownedPause,requests,replies,events,passive,errors,latestRequest})}),writable:false,configurable:false});
+if(!navigator.gpu){fatal=true;overlay("此瀏覽器未支援 WebGPU。此測試版不會將舊引擎當成新版顯示。",true,false);drawLease.native("failed");}
+
+})();

@@ -1,0 +1,52 @@
+{
+  "actual_browser": false,
+  "actual_package_materialized": false,
+  "candidate_bridge_client_source": {
+    "original_sha256": "f4bb17927499be334d68276024feb72423b2a5181ed8943cdd2e2ee1236df07c",
+    "sha256": "d764cfca62c63ed5acab8fc3330caa069ac635800830586228222b20c801958a"
+  },
+  "candidate_launch_source": {
+    "actual_only_existing_premium_mode_preserved": true,
+    "exact_prior_telemetry_source_sha256": "fc7d7050c1ee9e4264950ec6672c023fae0e3e764d8f9899e18cb15871a9c66b",
+    "original_sha256": "0eba9b2b3f2d881d34483f85a6e9f6bb06cac01d4f865c93f6a0e99d23c78a4e",
+    "sha256": "e3b410a0c560811371a3658995967ce13e770479f403c59730135ece128f40e6"
+  },
+  "exact_untouched_premium_and_intent_modules": {
+    "runtime/authoritative-placement-preview.mjs": {
+      "bytes": 6990,
+      "sha256": "fe56c93314edeafb9a77cc12f1c6a9f8436b1ca57704910f0c6d0c98836db862"
+    },
+    "runtime/battle-console-portraits.mjs": {
+      "bytes": 21556,
+      "sha256": "9afd2f3a457616d89825d9fe37d1545ca8db9582c00113ca2f98efc68b949d15"
+    },
+    "runtime/hosted-integrate.mjs": {
+      "bytes": 9759,
+      "sha256": "62bfc17d37362ecafc181e43dad682ab55edb55fe4185d58d6ca349957dd1c52"
+    },
+    "runtime/premium-current-console.css": {
+      "bytes": 10642,
+      "sha256": "859fe9bc20a78d47e74ebab473d3d6cd867aa3c1676482055642f45ea22a9bb3"
+    },
+    "runtime/verified-command-portraits.mjs": {
+      "bytes": 4896,
+      "sha256": "5198a397aa2e03e5e9cf0ca8ba6bcf63887e0969848626393c897ecaed71c724"
+    }
+  },
+  "expected_native_telemetry_official_activation": "0b923e384f5130fd5641a204d49d025c453b8d8d",
+  "gather_helper": {
+    "path": "recovery-r272-live-price-logistics-native-source/gather-static-current-telemetry.cjs",
+    "sha256": "c28456b126c79470843b73ae6c2d49559b2cd91276817c64fbc86f5a2f038812"
+  },
+  "one_native_authority": true,
+  "ordinary_timber4_only": true,
+  "prior_file_count": 684,
+  "prior_materialization": "recovery-current-safe-native-price-balanced-placement-premium-PROSPECTIVE-SOURCE/prospective-private-static-package-materialization.json",
+  "prior_materialization_sha256": "3561d49d5bb950c1aa637b7f2493733d459133755611b0aefaac7ed254de4c2c",
+  "prior_package": "recovery-current-safe-native-price-balanced-placement-premium-PROSPECTIVE-SOURCE/prospective-private-static-package",
+  "prior_price_pck_sha256": "e0ac7ef80c85e14e829d170f2879c6fbc510ecffdd0d3c30f57d13c20e46dce3",
+  "private_config_optin": "logisticsProbe=true",
+  "public": false,
+  "publish": false,
+  "schema": "vc-r272-price-premium-intent-logistics-prospective-source-binding/1"
+}

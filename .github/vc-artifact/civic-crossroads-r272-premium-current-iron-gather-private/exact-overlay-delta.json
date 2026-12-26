@@ -1,0 +1,151 @@
+{
+  "actual_telemetry_official_pin_sha256": "ae36bfc784873536e35e2929a8177e3bd00e6c5880b9af16dcc6d81b5cad96e0",
+  "actual_telemetry_pck_sha256": "b902f84a94ca1f6993ca6db53955fad9351784a388a986720e670b9948661286",
+  "all_other_old_bytes_exact": true,
+  "candidate_manifest_sha256": "6c98311df70cae8c6713baf716edf822deb8b81c2ec46c1cb3a000ac421c2a39",
+  "old_actual_base_source_path": ".github/vc-artifact/civic-crossroads-safe-verified-art-selected-static-direct-endpoint-private",
+  "old_source_checksum_manifest_sha256": "60ab8841b3ee9e7f5d56bf4a4328107b9b07f98b751fb648f124a3692ba0d3d7",
+  "one_native_authority": true,
+  "prior_manifest_sha256": "cfd8bf5d442246a7dcb4247cb4d83c6549253a264ebdd2e7d1ff63cfcf46346d",
+  "public": false,
+  "rows": {
+    "index.html": {
+      "new": {
+        "bytes": 6107,
+        "sha256": "f88ab978daeb7bbe7f7d1ce43be0dfcc9905f1c7c843adbb130b62adf0c07e1b"
+      },
+      "old": {
+        "bytes": 6107,
+        "sha256": "19e6f741e0163f759299e52cd7afc0955bb2c7e4943310c7cbfe609d067e4746"
+      }
+    },
+    "index.pck": {
+      "new": {
+        "bytes": 57943292,
+        "sha256": "b902f84a94ca1f6993ca6db53955fad9351784a388a986720e670b9948661286"
+      },
+      "old": {
+        "bytes": 57938828,
+        "sha256": "4b640fb6906ae729add63a7810a98f1c98f1e1125fedc46424d3dca71ef017c4"
+      }
+    },
+    "runtime/authoritative-placement-preview.mjs": {
+      "new": {
+        "bytes": 6990,
+        "sha256": "fe56c93314edeafb9a77cc12f1c6a9f8436b1ca57704910f0c6d0c98836db862"
+      },
+      "old": {
+        "bytes": 5584,
+        "sha256": "8479bba73bd0eacba3eca65711dcca11bcc7b9082d4fb945acb2577df4465b20"
+      }
+    },
+    "runtime/battle-console-portraits.mjs": {
+      "new": {
+        "bytes": 21556,
+        "sha256": "9afd2f3a457616d89825d9fe37d1545ca8db9582c00113ca2f98efc68b949d15"
+      },
+      "old": {
+        "bytes": 22249,
+        "sha256": "56d2fbce71b45385976ab9f9dae546ab525dc6d310cd5281d627b0a011052eaa"
+      }
+    },
+    "runtime/bridge-client.mjs": {
+      "new": {
+        "bytes": 12602,
+        "sha256": "d764cfca62c63ed5acab8fc3330caa069ac635800830586228222b20c801958a"
+      },
+      "old": {
+        "bytes": 10106,
+        "sha256": "f4bb17927499be334d68276024feb72423b2a5181ed8943cdd2e2ee1236df07c"
+      }
+    },
+    "runtime/dynamic-battle-scene.mjs": {
+      "new": {
+        "bytes": 27028,
+        "sha256": "d98e151e6965f4a7a9e330a88efdd4a0f38df4616971ce529c26c78931550907"
+      },
+      "old": {
+        "bytes": 26739,
+        "sha256": "61d829ce720b8eb48049fefdb059f07dcfb5f0b838dd3ea8391180c9f5a4f2f7"
+      }
+    },
+    "runtime/hosted-integrate.mjs": {
+      "new": {
+        "bytes": 9759,
+        "sha256": "62bfc17d37362ecafc181e43dad682ab55edb55fe4185d58d6ca349957dd1c52"
+      },
+      "old": {
+        "bytes": 9727,
+        "sha256": "e1b6f2a22424321c66f2a6bd5546939b7762566ed0f2aa92cde69391ca437ab1"
+      }
+    },
+    "runtime/main-keep-detail.mjs": {
+      "new": {
+        "bytes": 9935,
+        "sha256": "85625c154f939405187fadb990f95263f824d0461f11a1362467556daa8b3fe9"
+      },
+      "old": null
+    },
+    "runtime/mature-fortress-court.mjs": {
+      "new": {
+        "bytes": 12155,
+        "sha256": "97ef97bbfcfda2ca21ed360763fae96cf56431a980da05be78bbaf963ff6c3bb"
+      },
+      "old": {
+        "bytes": 11808,
+        "sha256": "b5fe22c333c1e5531c3a7a8c884d2ffd85099c5e1745a1471cb7474ff5728037"
+      }
+    },
+    "runtime/premium-current-console.css": {
+      "new": {
+        "bytes": 10642,
+        "sha256": "859fe9bc20a78d47e74ebab473d3d6cd867aa3c1676482055642f45ea22a9bb3"
+      },
+      "old": {
+        "bytes": 8231,
+        "sha256": "e53d53ec00a7a324dc936ee2e9eeecf51050096d6e4e71c89c420ce334af9f0f"
+      }
+    },
+    "runtime/tevy-pilot.mjs": {
+      "new": {
+        "bytes": 9959,
+        "sha256": "b5041e0c884806710a5346d21fc099e77d79a0ef79d9cab008ecedddca6c4df9"
+      },
+      "old": {
+        "bytes": 9715,
+        "sha256": "915b85539fa49f6b844c6749937f6b38240bc2cea3a9908f255d30b3aa6675ac"
+      }
+    },
+    "runtime/verified-command-portraits.mjs": {
+      "new": {
+        "bytes": 4896,
+        "sha256": "5198a397aa2e03e5e9cf0ca8ba6bcf63887e0969848626393c897ecaed71c724"
+      },
+      "old": {
+        "bytes": 4568,
+        "sha256": "c52d483031e7542471e4006b0c237f8a3e57540ec21fa500fd1754fbedde17a7"
+      }
+    },
+    "vc-launch.js": {
+      "new": {
+        "bytes": 49508,
+        "sha256": "e3b410a0c560811371a3658995967ce13e770479f403c59730135ece128f40e6"
+      },
+      "old": {
+        "bytes": 46880,
+        "sha256": "9938aad9c777bbc69cda9f48420fdec347a104ac72c71725713b5ae2cef59606"
+      }
+    },
+    "vc-static-config.js": {
+      "new": {
+        "bytes": 13386,
+        "sha256": "00d9735a936af6d0574c29c4f0c3bfeeacef0b970e754e3da152ce1bc546d059"
+      },
+      "old": {
+        "bytes": 13364,
+        "sha256": "29c3cd562627d3ff56cf288b3527123531946d24aff9ffd939e7a57975999e3b"
+      }
+    }
+  },
+  "schema": "vc-r272-current-premium-gather-exact-old-base-delta/1"
+}
