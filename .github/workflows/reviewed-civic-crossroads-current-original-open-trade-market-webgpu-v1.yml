@@ -1,0 +1,75 @@
+name: Private actual WebGPU open trade market before after
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-current-original-open-trade-market-webgpu-v1/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-actual-original-open-trade-market-webgpu-v1
+  cancel-in-progress: false
+jobs:
+  actual-open-market-replay:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 40
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private frozen market approval and candidate source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          Q=.github/vc-artifact/civic-crossroads-current-original-open-trade-market-webgpu-v1
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == "$Q/approved.json" ]]
+          cd "$Q"
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          a=json.load(open('approved.json'))
+          assert a['schema']=='vc-private-actual-original-open-trade-market-pair/1' and a['private'] is True and a['public'] is False and a['playable'] is False and a['live_gameplay'] is False
+          assert a['checksum_manifest_sha256']==hashlib.sha256(Path('SHA256SUMS').read_bytes()).hexdigest()
+          assert a['actual_native_packet_sha256']=='6d6f01054451eab8036815b7beb7a093fbbe61455c550f1bca2be1d1214c200c'
+          PY
+      - name: Immutable native paid market and exact original source materialization
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          OLD=.github/vc-artifact/civic-crossroads-current-mature-frontage-webgpu-v1
+          Q=.github/vc-artifact/civic-crossroads-current-original-open-trade-market-webgpu-v1
+          OUT="$RUNNER_TEMP/open-market-gpu-art"
+          bash "$OLD/run-hosted-windows-gpu-prep.sh" "$OUT"
+          python "$Q/prepare-open-market.py" "$OLD" "$Q" "$OUT" > "$OUT/actual-open-source-binding.json"
+      - name: Actual signed Chrome WebGPU original open trade market close matched camera pair
+        shell: pwsh
+        run: |
+          & (Join-Path $env:RUNNER_TEMP 'open-market-gpu-art/run-open-market-pair.ps1') -Source .github/vc-artifact/civic-crossroads-current-mature-frontage-webgpu-v1 -Out (Join-Path $env:RUNNER_TEMP 'open-market-gpu-art')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-actual-native-paid-open-trade-market-webgpu-before-after-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/open-market-gpu-art/*-meta.json
+            ${{ runner.temp }}/open-market-gpu-art/actual-open-source-binding.json
+            ${{ runner.temp }}/open-market-gpu-art/native-close/paid-market.json
+            ${{ runner.temp }}/open-market-gpu-art/native-close/paid-market.png
+            ${{ runner.temp }}/open-market-gpu-art/mature-pair/paid-market/old/
+            ${{ runner.temp }}/open-market-gpu-art/mature-pair/paid-market/new/
+            ${{ runner.temp }}/open-market-gpu-art/mature-pair/*.json
+            ${{ runner.temp }}/open-market-gpu-art/*.json
+            ${{ runner.temp }}/open-market-gpu-art/*.log
+            ${{ runner.temp }}/open-market-gpu-art/*.exit
+          if-no-files-found: warn
+          retention-days: 14
