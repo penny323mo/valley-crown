@@ -1,0 +1,56 @@
+/** Original late-medieval two-storey timber-and-stone house, authored from
+ * structural elements rather than toy primitives. Standalone presentation
+ * only; exact paid housing 9-cell square remains gameplay authority.
+ * Units metres, front positive Z. All surfaces have physical planar UVs. */
+export const HOUSE_FRONTAGE=Object.freeze({wall:[2.18,1.84],roof:[2.42,2.24],foundation:[2.36,2.14],ridge:3.14,lowerTop:1.24,upperTop:2.36,door:[-.42,.22,1.11],sourceMaterials:['stone','daub','oak','wood','shingle','dark']});
+const vsub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+export function matureHouseFrontageGeometry(){
+ const rows=Object.fromEntries(HOUSE_FRONTAGE.sourceMaterials.map(k=>[k,{positions:[],normals:[],uv:[],indices:[]}]));
+ const surface=(k,a,b,c,out,project=null)=>{let n=cross(vsub(b,a),vsub(c,a));if(n.reduce((s,x,i)=>s+x*out[i],0)<0){[b,c]=[c,b];n=cross(vsub(b,a),vsub(c,a));}const l=Math.hypot(...n);if(l<1e-8)throw Error('degenerate original frontage');n=n.map(x=>x/l);const row=rows[k],base=row.positions.length/3,axis=n.map(Math.abs).indexOf(Math.max(...n.map(Math.abs))),repeat=k==='stone'?.72:k==='shingle'?1.35:k==='oak'?1.1:k==='wood'?1.2:.88;
+ for(const p of [a,b,c]){row.positions.push(...p);row.normals.push(...n);row.uv.push(...(project?project(p):axis===1?[p[0]*repeat,p[2]*repeat]:axis===0?[p[2]*repeat,p[1]*repeat]:[p[0]*repeat,p[1]*repeat]));}row.indices.push(base,base+1,base+2);};
+ const quad=(k,a,b,c,d,n,project=null)=>{surface(k,a,b,c,n,project);surface(k,a,c,d,n,project);};
+ function box(k,x0,x1,y0,y1,z0,z1){if(!(x0<x1&&y0<y1&&z0<z1))throw Error('original house volume bounds');const [a,b,c,d,e,f,g,h]=[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]];quad(k,a,b,c,d,[0,-1,0]);quad(k,e,f,g,h,[0,1,0]);quad(k,a,d,h,e,[-1,0,0]);quad(k,b,c,g,f,[1,0,0]);quad(k,a,b,f,e,[0,0,-1]);quad(k,d,c,g,h,[0,0,1]);}
+ const W=1.09,D=.92,lower=1.24,upper=2.36;
+ // Continuous stone sill + two shallow entrance steps aligned to actual door.
+ box('stone',-1.18,1.18,0,.12,-1.07,1.07);box('stone',-.49,.29,0,.07,1.07,1.19);
+ // Each wall has explicit recessed openings and structural jambs, lintels.
+ // Segments around an opening form actual solid reveals (not black decals).
+ const frontWall=(k,x0,x1,y0,y1,z0,z1,op)=>{let x=x0;for(const [a,b,c,d] of op){if(a>x)box(k,x,a,y0,y1,z0,z1);if(c>y0)box(k,a,b,y0,c,z0,z1);if(d<y1)box(k,a,b,d,y1,z0,z1);x=b;}if(x<x1)box(k,x,x1,y0,y1,z0,z1);};
+ const sideWall=(k,z0,z1,y0,y1,x0,x1,op)=>{let z=z0;for(const [a,b,c,d]of op){if(a>z)box(k,x0,x1,y0,y1,z,a);if(c>y0)box(k,x0,x1,y0,c,a,b);if(d<y1)box(k,x0,x1,d,y1,a,b);z=b;}if(z<z1)box(k,x0,x1,y0,y1,z,z1);};
+ frontWall('stone',-W,W,.12,lower,.77,D,[[-.42,.22,.12,1.11],[.46,.87,.59,.99]]);
+ frontWall('stone',-W,W,.12,lower,-D,-.77,[[-.32,.32,.56,.99]]);
+ for(const x of[-W,W-.15])sideWall('stone',-.77,.77,.12,lower,x,x+.15,[[-.25,.25,.55,.98]]);
+ // Back of recess is real weathered door planking and an iron-dark interior.
+ box('wood',-.41,.21,.13,1.10,.768,.795);
+ // Wooden inset frame and threshold; continuous stone wall outside.
+ box('oak',-.47,-.42,.12,1.15,.81,.96);box('oak',.22,.27,.12,1.15,.81,.96);box('oak',-.47,.27,1.11,1.17,.81,.96);
+ for(const y of[.38,.84])box('oak',-.39,.19,y,y+.045,.792,.815);
+ box('stone',-.47,.27,.12,.16,.92,1.04);
+ // Window recesses: source dark material shadow cavity, oak frame and actual
+ // shutter relief. No invented glow. Front and back open only within wall.
+ function windowFront(a,b,c,d,sign){const z=sign===1?.92:-.92,back=sign===1?.767:-.767,lo=Math.min(back,back+sign*.022),hi=Math.max(back,back+sign*.022);box('dark',a,b,c,d,lo,hi);const f=.035,zz0=Math.min(z,z+sign*.055),zz1=Math.max(z,z+sign*.055);box('oak',a-f,a,c-f,d+f,zz0,zz1);box('oak',b,b+f,c-f,d+f,zz0,zz1);box('oak',a,b,c-f,c,zz0,zz1);box('oak',a,b,d,d+f,zz0,zz1);box('oak',(a+b)/2-f*.5,(a+b)/2+f*.5,c,d,zz0,zz1);box('oak',a,b,(c+d)/2-f*.4,(c+d)/2+f*.4,zz0,zz1);const q=.09;box('wood',a-q,a,c,d,zz0,zz1);box('wood',b,b+q,c,d,zz0,zz1);}
+ function windowSide(a,b,c,d,sign){const x=sign===1?W:-W,back=sign===1?W-.15:-W+.15,lo=Math.min(back,back+sign*.022),hi=Math.max(back,back+sign*.022);box('dark',lo,hi,c,d,a,b);const f=.035,x0=Math.min(x,x+sign*.055),x1=Math.max(x,x+sign*.055);box('oak',x0,x1,c-f,d+f,a-f,a);box('oak',x0,x1,c-f,d+f,b,b+f);box('oak',x0,x1,c-f,c,a,b);box('oak',x0,x1,d,d+f,a,b);box('oak',x0,x1,c,d,(a+b)/2-f*.5,(a+b)/2+f*.5);box('wood',x0,x1,c,d,a-.09,a);box('wood',x0,x1,c,d,b,b+.09);}
+ windowFront(.46,.87,.59,.99,1);windowFront(-.32,.32,.56,.99,-1);for(const sign of[-1,1])windowSide(-.25,.25,.55,.98,sign);
+ // Continuous horizontal timber sill and upper daub panels. Actual open
+ // upper windows replace opaque fill; heavy posts anchor structural corners.
+ box('oak',-1.13,1.13,lower-.07,lower+.055,-.955,.955);
+ for(const sign of[-1,1]){const z0=sign===1?.77:-.92,z1=sign===1?.92:-.77;frontWall('daub',-W,W,lower+.055,upper,z0,z1,[[-.76,-.28,1.56,2.12],[.28,.76,1.56,2.12]]);windowFront(-.76,-.28,1.56,2.12,sign);windowFront(.28,.76,1.56,2.12,sign);}
+ for(const sign of[-1,1]){const x=sign===1?W-.15:-W;sideWall('daub',-.77,.77,lower+.055,upper,x,x+.15,[[-.32,.32,1.56,2.13]]);windowSide(-.32,.32,1.56,2.13,sign);}
+ // Timber posts and upper rail at fachwerk joints, no arbitrary decoration.
+ for(const x of[-1.115,1.055])for(const z of[-.945,.885])box('oak',x,x+.06,lower,upper+.03,z,z+.06);
+ for(const z of[-.945,.885]){box('oak',-.045,.045,lower,upper,z,z+.06);box('oak',-1.12,1.12,2.29,2.36,z,z+.06);}
+ for(const x of[-1.115,1.055]){box('oak',x,x+.06,2.29,2.36,-.945,.945);}
+ // Diagonal structural braces, one on each outer bay, extruded solid oak.
+ function brace(k,a,b,width,depth,axis){const u=vsub(b,a),L=Math.hypot(u[0],u[1],u[2]);const p=axis==='front'?[-u[1]*width/L/2,u[0]*width/L/2,0]:[0,-u[2]*width/L/2,u[1]*width/L/2],n=axis==='front'?[0,0,depth/2]:[depth/2,0,0];const add=(v,p,n,sg,ns)=>v.map((x,i)=>x+sg*p[i]+ns*n[i]);const A=add(a,p,n,1,1),B=add(a,p,n,-1,1),C=add(b,p,n,-1,1),D=add(b,p,n,1,1),E=add(a,p,n,1,-1),F=add(a,p,n,-1,-1),G=add(b,p,n,-1,-1),H=add(b,p,n,1,-1);quad(k,A,B,C,D,n);quad(k,E,H,G,F,n.map(x=>-x));quad(k,A,E,F,B,u.map(x=>-x));quad(k,D,C,G,H,u);quad(k,A,D,H,E,p);quad(k,B,F,G,C,p.map(x=>-x));}
+ for(const z of[-.96,.96]){brace('oak',[-1.04,1.31,z],[-.80,1.55,z],.061,.06,'front');brace('oak',[1.04,1.31,z],[.80,1.55,z],.061,.06,'front');brace('oak',[-.23,2.18,z],[-.04,2.32,z],.061,.06,'front');brace('oak',[.23,2.18,z],[.04,2.32,z],.061,.06,'front');}
+ for(const x of[-1.13,1.13]){brace('oak',[x,1.31,-.73],[x,1.56,-.39],.063,.055,'side');brace('oak',[x,1.31,.73],[x,1.56,.39],.063,.055,'side');}
+ // True closed paired pitched slate-shingle roof with warm physical timber
+ // fascia and daub gables. No intersecting double faces at the ridge.
+ const R=3.14,E=2.36,X=1.21,Z=1.12,thick=.08;
+ for(const sign of[-1,1]){const z=sign*.92;surface('daub',[-W,E,z],[W,E,z],[0,R-.10,z],[0,0,sign]);brace('oak',[-W,E,z+sign*.035],[0,R-.10,z+sign*.035],.076,.055,'front');brace('oak',[W,E,z+sign*.035],[0,R-.10,z+sign*.035],.076,.055,'front');box('oak',-.035,.035,E,R-.12,z-.025,z+.025);}
+ function slope(side){const x=side*X;const a=[x,E,-Z],b=[0,R,-Z],c=[0,R,Z],d=[x,E,Z],n=[side*.64,1,0];const uv=p=>[p[2]*1.25,Math.hypot(p[0],p[1]-R)*1.25];quad('shingle',a,b,c,d,n,uv);const A=a.map((q,i)=>i===1?q-thick:q),B=b.map((q,i)=>i===1?q-thick:q),C=c.map((q,i)=>i===1?q-thick:q),D=d.map((q,i)=>i===1?q-thick:q);quad('oak',a,d,D,A,[side,0,0]);quad('oak',a,A,B,b,[0,0,-1]);quad('oak',d,c,C,D,[0,0,1]);quad('wood',A,D,C,B,[0,-1,0]);}
+ slope(-1);slope(1);
+ // Chimney integrated into roof slope, cap actual stone; no sky-floating prop.
+ box('stone',.55,.89,2.43,3.10,-.59,-.24);box('stone',.52,.92,3.10,3.18,-.62,-.21);
+ let tris=0;for(const [k,r]of Object.entries(rows)){r.triangles=r.indices.length/3;if(!r.triangles)throw Error('original material bucket missing '+k);tris+=r.triangles;}return {rows,triangles:tris};
+}
