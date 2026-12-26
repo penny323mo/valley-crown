@@ -1,0 +1,66 @@
+name: Private actual native 12m Ash WebGPU daylight source pair
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-native-12m-ash-daylight-source-pair-private/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-native-12m-ash-daylight-source-pair-private
+  cancel-in-progress: false
+jobs:
+  actual-detached-ash-webgpu:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 40
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact private detached source marker and checksum
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          Q=.github/vc-artifact/civic-crossroads-native-12m-ash-daylight-source-pair-private
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == "$Q/approved.json" ]]
+          cd "$Q"
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          a=json.loads(Path('approved.json').read_bytes())
+          assert a['schema']=='vc-private-actual-native-12m-ash-daylight-pair/1' and a['private'] is True and a['public'] is False and a['playable'] is False and a['live_gameplay'] is False
+          assert a['source_catalog_sha256']=='4e2e917dc4a26ea3270daa358e2e9e7488884922c49795c21eef8cc94ec00faa'
+          assert a['checksum_manifest_sha256']==hashlib.sha256(Path('SHA256SUMS').read_bytes()).hexdigest()
+          assert a['actual_native_v25_close_pin_sha256']==hashlib.sha256(Path('actual-native-v25-close-pin.json').read_bytes()).hexdigest()
+          PY
+      - name: Exact existing actual native source witnesses and prior admitted licensed terrain transfer
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-native-12m-ash-daylight-source-pair-private/run-prep.sh "$RUNNER_TEMP/detached-ash-gpu"
+      - name: Actual signed stock Chrome same native 12m source daylight before after
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-native-12m-ash-daylight-source-pair-private/run-gpu.ps1 -Source .github/vc-artifact/civic-crossroads-native-12m-ash-daylight-source-pair-private -Out (Join-Path $env:RUNNER_TEMP 'detached-ash-gpu')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vc-private-actual-native-12m-ash-daylight-pair-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/detached-ash-gpu/*-meta.json
+            ${{ runner.temp }}/detached-ash-gpu/actual-stock-chrome.json
+            ${{ runner.temp }}/detached-ash-gpu/*.log
+            ${{ runner.temp }}/detached-ash-gpu/*.exit
+            ${{ runner.temp }}/detached-ash-gpu/ash-source/actual-ash-source-catalog.json
+            ${{ runner.temp }}/detached-ash-gpu/detached-actual-ash/
+          if-no-files-found: warn
+          retention-days: 14
