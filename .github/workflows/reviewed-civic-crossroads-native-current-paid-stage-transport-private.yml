@@ -1,0 +1,56 @@
+name: Actual private native measured current paid construction stage typed transport
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-native-current-paid-stage-transport-private/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-native-current-paid-stage-transport-private
+  cancel-in-progress: false
+jobs:
+  actual-native-stage-transport:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact actual original native stage and R3 causal evidence, sole private candidate marker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-native-current-paid-stage-transport-private
+          P=.github/vc-artifact/civic-crossroads-direct-native-frozen-barracks-box-private
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          (cd "$P";sha256sum -c SHA256SUMS)
+          python3 - "$D" "$P" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys
+          d,p=map(Path,sys.argv[1:]);H=lambda x:hashlib.sha256(x.read_bytes()).hexdigest()
+          m=json.loads((d/'approved.json').read_bytes());a=json.loads((d/'prior-actual-native-stage-pin.json').read_bytes())
+          assert m['schema']=='vc-private-native-current-paid-stage-transport/1' and m['private'] and not m['public'] and not m['publish'] and m['checksum_manifest_sha256']==H(d/'SHA256SUMS')
+          assert m['prior_stage_audit_sha256']==H(d/'prior-actual-native-stage-pin.json') and a['actual_archive_id']==17921666817 and a['actual_archive_sha256']=='3f6b4dc2fb258369713cc18dcee6d036ca6257cf473ce0e4ac52a3f1b6cdada1'
+          assert a['actual_receipt_sha256']=='56e7f920ed24e70c0018517bac0a18e77a8f0efeb8347a006236cde7ffaa59ad' and a['actual_stage_tree_sha256']=='01498c87c0a3205b078f17f2d2090fdd6023e1fb6f5e7264d83d9f10f696cb22' and a['actual_geometry_sha256']=='fd620a7ed92234ed8de63cd9716f56e3f1cd5bdf6f13741dc2fc1043134e7019'
+          assert a['actual_current_r3_causal_audit_sha256']==H(d/'independent-actual-r3-causal-hold.json')=='b0f7132c77bde06d074c04abba9c77ab18b7d4da9d7cf2f26b9629ce680e16f9'
+          assert H(d/'frontier_v21_crossroads_webgpu_bridge.gd')=='c4f877b6f03582eca688381ce1ea4c5a98a24a90536e40744f3a258070e5e63b' and H(d/'qa-native-construction-stage-transport.gd')=='5b2e4d412b8b9fa623d09e6cc318712a854e777a8cbe6b7e896cb790217d1556'
+          assert H(p/'approved.json')=='923fc423be6194fc96293e8f451f1807ed06ccea0f6cba0f44dd4e64e9abb461'
+          PY
+      - name: Exact actual native paid stage byte transport and CPU geometry/current SAT contract
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          command -v xvfb-run
+          bash .github/vc-artifact/civic-crossroads-native-current-paid-stage-transport-private/run-native.sh "$RUNNER_TEMP/native-current-stage-transport"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-actual-native-current-paid-stage-transport-private-not-public
+          path: ${{ runner.temp }}/native-current-stage-transport/actual/
+          if-no-files-found: warn
+          retention-days: 14
