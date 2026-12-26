@@ -1,0 +1,97 @@
+name: R242d resume exact actual first title candidate with corrected layout cardinality
+on:
+  push:
+    branches: [main]
+    paths: [".github/vc-artifact/civic-crossroads-r242d-title-dual-resume/approved.json"]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-r242d-title-dual-resume
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Require sole marker and exact immutable original source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          Q="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r242d-title-dual-resume"
+          [[ "$(git diff --name-only HEAD^ HEAD)" == .github/vc-artifact/civic-crossroads-r242d-title-dual-resume/approved.json ]]
+          (cd "$Q";sha256sum -c SHA256SUMS)
+          P="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r242-title-r236-pre-admission-candidate"
+          (cd "$P";sha256sum -c SHA256SUMS)
+          python3 - "$Q" "$P" <<'PY'
+          import json,hashlib,sys
+          from pathlib import Path
+          q,p=map(Path,sys.argv[1:]);H=lambda f:hashlib.sha256(f.read_bytes()).hexdigest();a=json.loads((q/'approved.json').read_bytes());c=json.loads((q/'resume-contract.json').read_bytes())
+          assert a['schema']=='vc-r242d-private-title-dual-resume/1' and a['private'] and not a['publish'] and not a['public'] and not a['actual_final_dual_export'] and a['checksum_manifest_sha256']==H(q/'SHA256SUMS') and a['resume_contract_sha256']==H(q/'resume-contract.json')
+          assert c['actual_original_source_manifest_sha256']==H(p/'SHA256SUMS') and c['actual_original_pins_sha256']==H(p/'pins.json') and c['actual_original_contract_sha256']==H(p/'pack-contract.json') and c['actual_original_verifier_sha256']==H(p/'strict_crossroads_pack.py') and c['actual_original_runner_sha256']==H(p/'build-ci.sh')
+          old=(p/'strict_crossroads_pack.py').read_text();new=(q/'strict_crossroads_pack.RESUME.py').read_text();assert old.count('assert len(permitted)==46')==1 and new==old.replace('assert len(permitted)==46','assert len(permitted)==48') and c['corrected_verifier_sha256']==H(q/'strict_crossroads_pack.RESUME.py')
+          assert c['actual_first_pack_proof_sha256']==H(q/'actual-first-pack-proof.json') and c['resume_runner_sha256']==H(q/'build-ci.RESUME.sh') and c['actual_prior_first_pack_reused'] and c['prior_actual_279_exit0_verified'] and c['fresh_import_and_uid_required'] and c['fresh_first_export_required_for_actual_cache'] and c['fresh_first_prior_exact_non_scene_and_uid_canonical44_equivalence_required'] and c['actual_new_final_export_pending'] and not c['public']
+          PY
+          python3 -m venv "$RUNNER_TEMP/vc-r242d-verifier"
+          "$RUNNER_TEMP/vc-r242d-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-r242d-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 81e7595d70ea7cceb614c85f2fb94f62af877574
+          path: source-pin
+          persist-credentials: false
+      - name: Real prior first PCK plus fresh import UID, materialized first equivalence and actual final export
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r242-title-r236-pre-admission-candidate"
+          Q="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r242d-title-dual-resume"
+          W="$GITHUB_WORKSPACE/.github/vc-artifact/r242d-disposable-work"
+          test ! -e "$W";mkdir "$W";cp -a "$P"/. "$W/"
+          cp "$Q/strict_crossroads_pack.RESUME.py" "$W/strict_crossroads_pack.py"
+          cp "$Q/build-ci.RESUME.sh" "$W/build-ci.sh"
+          cmp "$Q/strict_crossroads_pack.RESUME.py" "$W/strict_crossroads_pack.py"
+          cmp "$Q/build-ci.RESUME.sh" "$W/build-ci.sh"
+          export VC_R242D_FIRST_PROOF="$Q/actual-first-pack-proof.json"
+          bash "$W/build-ci.sh" "$RUNNER_TEMP/r242d-actual-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-crossroads-r242d-resumed-title-r236-candidate-exact-CANDIDATE-PENDING-NATIVE-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/r242d-actual-reference/reference/reference.zip
+            ${{ runner.temp }}/r242d-actual-reference/reference/reference-audit.json
+            ${{ runner.temp }}/r242d-actual-reference/cache-application.json
+            ${{ runner.temp }}/r242d-actual-reference/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-civic-crossroads-r242d-resumed-title-r236-candidate-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/r242d-actual-reference/official/index.pck
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r242d-resumed-title-r236-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/r242d-actual-reference/*.log
+            ${{ runner.temp }}/r242d-actual-reference/*.exit
+            ${{ runner.temp }}/r242d-actual-reference/main-*.json
+            ${{ runner.temp }}/r242d-actual-reference/uid-roundtrip.json
+            ${{ runner.temp }}/r242d-actual-reference/prior-first-*-meta.json
+            ${{ runner.temp }}/r242d-actual-reference/resume-first-proof.json
+            ${{ runner.temp }}/r242d-actual-reference/resume-first-comparison.json
+          if-no-files-found: warn
+          retention-days: 14
