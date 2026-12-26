@@ -1,0 +1,33 @@
+{
+  "schema": "vc-private-actual-v281-829-two-finger-matched-source-capture-retry/1",
+  "checksum_manifest_sha256": "6e38812b1f4c22de44f594cd05b74c3863bca88c9eb6060a7ee7b8a03c44cef6",
+  "actual_expected_829_manifest_sha256": "a732bde5ec3c565d38181db9acb3a5424ed57c15cc57f42f72b3b7687ea9672d",
+  "prior_gesture_driver_sha256": "6db7ac611c9a61e05daff8eca7274e07167caf06576d8e8913706786b74faf0e",
+  "prior_gesture_marker_sha256": "c2e88ca9b5a6527e10cc56a6259f493f1e79a0ae09c81cd8e1f8a66123a073db",
+  "actual_prior_gesture": {
+    "run": 52012092200,
+    "job": 160816599780,
+    "artifact": 17937291857,
+    "outer_bytes": 1350158,
+    "outer_sha256": "dbfe96f8aa7def87f82fe91dc9dafc2e317cc969d9a0f4a53f3d1c124362aaac",
+    "receipt_sha256": "124e07d2e4836d7c696251194b396447bc5e7eb34170c05c1e9175a1b8f533f2",
+    "actual_two_trusted_down_up": true,
+    "actual_native_accepted_camera_requests": [
+      3,
+      4,
+      5
+    ],
+    "actual_before_ortho": 29,
+    "actual_after_ortho": 21.5979499816895,
+    "actual_focus_travel_m": 3.736464166835919,
+    "actual_after_native_displayed_sequence": 691,
+    "actual_after_native_rows": 0,
+    "actual_after_ridge_pending_hidden": true,
+    "actual_prior_after_png": false,
+    "actual_fixture_cause": "settled wait boolean then separate source read crossed native next generation; currentCells absent on safe pending zero"
+  },
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_same_profile_after_capture_pending": true
+}
