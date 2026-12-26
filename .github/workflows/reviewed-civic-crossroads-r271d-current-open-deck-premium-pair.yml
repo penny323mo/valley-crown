@@ -1,0 +1,87 @@
+name: R271d actual 844 open native deck same immutable current packet premium HUD pair private
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r271d-current-open-deck-premium-pair/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r271b-selected-current-hud-LF-retry
+  cancel-in-progress: false
+jobs:
+  actual-readonly-pair:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 35
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker and actual selected-worker immutable browser source artifacts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r271d-current-open-deck-premium-pair
+          N=.github/vc-artifact/civic-crossroads-r271d-current-open-deck-premium-pair
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$N/approved.json" ]]
+          (cd "$N";sha256sum -c SHA256SUMS)
+          python - "$D" <<'PY_DECK'
+          from pathlib import Path
+          import json,hashlib,sys
+          d=Path(sys.argv[1]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();p=json.loads((d/'approved.json').read_bytes());a=json.loads((d/'actual-open-deck-proof.json').read_bytes());assert p['schema']=='vc-r271d-private-open-deck-pair-activation/1' and p['private'] and not p['public'] and not p['playable'] and p['source_manifest_sha256']==H(d/'SHA256SUMS') and p['actual_deck_proof_sha256']==H(d/'actual-open-deck-proof.json') and a['actual_raw_deck_open'] and a['actual_no_paid_or_save'] and not a['actual_raw_paid_deck_open'] and a['worker_id']==5 and a['tick']==107 and a['sequence']==523 and a['packet_sha256']=='8f1751a69c38ba62ead4f41568df7332362e5eff02a75b9505d43488cb7d52dc'
+          PY_DECK
+          O="$RUNNER_TEMP/r271d-review";mkdir -p "$O"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17908731345" >"$O/transfer-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17910951639" >"$O/selected-meta.json"
+          python - "$O" <<'PY'
+          from pathlib import Path
+          import json,sys
+          p=Path(sys.argv[1]);t=json.loads((p/'transfer-meta.json').read_bytes());s=json.loads((p/'selected-meta.json').read_bytes());assert t['id']==17908731345 and t['digest']=='sha256:df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c' and t['size_in_bytes']==90220618 and t['workflow_run']['id']==51939379343 and t['workflow_run']['head_sha']=='931fd700c56384b311d9bab3784dcde6e34197ad' and not t['expired'];assert s['id']==17910951639 and s['digest']=='sha256:743357c0ab8d9ae3c39340db5b17dcd5c2c888037cc75a9d6a9755a320c0f9bb' and s['size_in_bytes']==3052743 and s['workflow_run']['id']==51943886696 and s['workflow_run']['head_sha']=='45fe9d925c0f4520dbb467b385f204eed843cab6' and not s['expired']
+          PY
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 90220618 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17908731345/zip" -o "$O/transfer.zip"
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 120 --max-filesize 3052743 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17910951639/zip" -o "$O/selected.zip"
+          python "$D/verify-transfer.py" "$O/transfer.zip" "$O/transfer" df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c 18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb
+          python "$D/prepare-open-deck-packet.py" "$O/selected.zip" "$O/selected-meta.json" "$O/actual-source"
+          cmp "$D/actual-open-deck-proof.json" "$O/actual-source/actual-proof.json"
+          python "$D/materialize-selected-review.py" "$O/transfer" "$O/actual-source" "$O/review"
+          (cd "$O/transfer"; npm ci --ignore-scripts --no-audit --no-fund)
+          python - "$O/transfer" <<'PY'
+          from pathlib import Path
+          import json,sys
+          p=Path(sys.argv[1]);a=json.loads((p/'runtime/npm-integrity-pins.json').read_bytes());q=json.loads((p/'package-lock.json').read_bytes());
+          for k,v in a.items():
+           x=q['packages']['node_modules/'+k];assert x['version']==v['version'] and x['integrity']==v['integrity']
+          PY
+      - name: Actual signed stock Chrome WebGPU one scene same selected current packet original baseline and premium PNGs, no input
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $o=Join-Path $env:RUNNER_TEMP 'r271d-review';$t=Join-Path $o 'transfer';$d=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-r271d-current-open-deck-premium-pair'
+          $gate=Get-Content (Join-Path $t 'actual-windows-webgpu-gate.json') -Raw|ConvertFrom-Json
+          $chrome=Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe';$sig=Get-AuthenticodeSignature -LiteralPath $chrome;$version=(Get-Item -LiteralPath $chrome).VersionInfo.ProductVersion;$sha=(Get-FileHash -LiteralPath $chrome -Algorithm SHA256).Hash.ToLowerInvariant()
+          @{actual_stock_chrome=$chrome;chrome_version=$version;chrome_sha256=$sha;signature_status=[string]$sig.Status;signature_subject=$sig.SignerCertificate.Subject;runner_os=$env:RUNNER_OS;actual_prior_same_tab_gate=$gate.actual_independent_scope_sha256;physical_hardware_claim=$false;public=$false}|ConvertTo-Json -Depth 5|Set-Content -Encoding utf8 (Join-Path $o 'actual-stock-chrome.json')
+          if($env:RUNNER_OS -ne 'Windows' -or $sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'CN=Google LLC' -or $version -ne $gate.chrome_version -or $sha -ne $gate.chrome_sha256){throw 'Exact admitted signed stock Chrome changed; no fallback GPU claim'}
+          node (Join-Path $d 'run-actual-review-pair.cjs') $t (Join-Path $o 'review') $chrome (Join-Path $o 'actual') 2>&1|Tee-Object -FilePath (Join-Path $o 'actual.log')
+          $rc=$LASTEXITCODE;"$rc"|Set-Content -Encoding ascii (Join-Path $o 'actual.exit');if($rc -ne 0){throw 'Actual private readonly HUD review HOLD; preserve true original evidence'}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r271d-actual-open-deck-premium-hud-pair-private
+          path: |
+            ${{ runner.temp }}/r271d-review/*-meta.json
+            ${{ runner.temp }}/r271d-review/actual-stock-chrome.json
+            ${{ runner.temp }}/r271d-review/actual.log
+            ${{ runner.temp }}/r271d-review/actual.exit
+            ${{ runner.temp }}/r271d-review/review/review-materialization.json
+            ${{ runner.temp }}/r271d-review/actual-source/actual-proof.json
+            ${{ runner.temp }}/r271d-review/actual/receipt.json
+            ${{ runner.temp }}/r271d-review/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14
