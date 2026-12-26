@@ -1,0 +1,57 @@
+{
+  "actual_283_exits_zero": true,
+  "actual_browser_qualified": false,
+  "actual_independent_artifact_pass": true,
+  "actual_inner": {
+    "bytes": 66727979,
+    "sha256": "6b1656e2ca1406f334a3017dad816c220a4d7a22785b1a5a8fd5cda794714fdb"
+  },
+  "actual_latest_source_single_visual_metadata_line": true,
+  "actual_log_artifact": 17914082880,
+  "actual_logs_outer": {
+    "bytes": 912399,
+    "id": 17914082880,
+    "sha256": "20a4f61171c9dd6259bad128d858455d2e7952bfb6ee492f3975604d4b16a588"
+  },
+  "actual_native_price_check_stdout": "{'barracks': {'checks': 32, 'receipt_sha256': '02cb3a6da12000a2eb78331746eda54a22e2fed6daf9fb311dffe45ea02dcd55', 'actual_open_priced_sha256': '71bdcd51214cf6b8dbe7d24d332d725758c687e0f511a04c9d990b6ee1fa0c10', 'actual_paid_sha256': '58c6ff3194e1876a4c311adbe6513dce68c6202456423f63db60952cdfee8059', 'bank_before': [115, 110, 24], 'bank_after': [115, 40, 24], 'fee': [0, 70, 0]}, 'stable': {'checks': 32, 'receipt_sha256': '1bf496429bb717cdf47ae715a684b0440725dbd513ffc518865ab7e36e5b1d26', 'actual_open_priced_sha256': 'c5b9de0328d42709e50539498caf66b9e094bbac9768384e0c4f1d98d098f81e', 'actual_paid_sha256': 'c4f96a6d7fc483cf4388224cc8cd2da70a3ff8772d2d0f911abcccf4e24ddf24', 'bank_before': [115, 110, 24], 'bank_after': [115, 26, 24], 'fee': [0, 84, 0]}}\n",
+  "actual_notice_bytes_exact": 22,
+  "actual_only_changed_gdc": "frontier_v21_crossroads_webgpu_bridge.gdc",
+  "actual_other_raw_entries_exact": 1756,
+  "actual_pack_audit_sha256": "cd60658dea808a0b348996a0ec8194599a431c0f983875b09523777ce14dbc99",
+  "actual_previous_native_telemetry_143_engine_pass_wrapper_hold": true,
+  "actual_previous_native_telemetry_engine_scope_audit_sha256": "a57985116ff246a555db1701ef4e1b1b2687da4cffaff75be2317080fbaa46d0",
+  "actual_price_receipts": {
+    "barracks": {
+      "path": "price-native/actual/barracks/receipt.json",
+      "sha256": "02cb3a6da12000a2eb78331746eda54a22e2fed6daf9fb311dffe45ea02dcd55"
+    },
+    "stable": {
+      "path": "price-native/actual/stable/receipt.json",
+      "sha256": "1bf496429bb717cdf47ae715a684b0440725dbd513ffc518865ab7e36e5b1d26"
+    }
+  },
+  "actual_prior_paid_mounted_native_replay_required": true,
+  "actual_raw_scenes_exact": 46,
+  "actual_reference_artifact": 17914248270,
+  "actual_reference_audit_sha256": "f0b3bbba53fdea8966cc14f5f425d52545b3e682bfc2ab2ddc2b1fd775c43e1e",
+  "actual_reference_outer": {
+    "bytes": 67454361,
+    "id": 17914248270,
+    "sha256": "aeb05efaec3e62259f39cf12fbfb93fa2c042dbb3b6ed75d156c2036324c50e5"
+  },
+  "actual_source_manifest_sha256": "538af04cee4f5e28707189c84ed0a5a5afa7b042d62597373108f96c1198ebec",
+  "actual_source_rows": 1764,
+  "actual_strict_no_script_errors": true,
+  "actual_uid_count": 847,
+  "actual_uid_roundtrip_sha256": "ff26b98d46b8685499787cea33e595b08d36ee49d6785583b165f0e179ce4404",
+  "pack": {
+    "bytes": 57943244,
+    "sha256": "ffc4b73191bd1a17f3cdf82a21dc7ab96c7a996538aee80e675e43cc14e286f3"
+  },
+  "prior_pack": {
+    "bytes": 57943292,
+    "sha256": "b902f84a94ca1f6993ca6db53955fad9351784a388a986720e670b9948661286"
+  },
+  "public": false,
+  "schema": "vc-current-price-logistics-mounted-rig-guard-independent-actual-official-export/1"
+}

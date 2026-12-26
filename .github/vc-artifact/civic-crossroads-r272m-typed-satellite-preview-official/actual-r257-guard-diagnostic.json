@@ -1,0 +1,162 @@
+{
+  "schema": "vc-r253-actual-guard-readonly-breakpoint-diagnostic/1",
+  "actualDiagnosticOnly": true,
+  "actualTitleQualified": false,
+  "public": false,
+  "expectedPck": "72a28bc54035c6f97244dd6b98c4a5314e38f2823c973d266701a103652733b7",
+  "sourceCommit": "81e7595d70ea7cceb614c85f2fb94f62af877574",
+  "trace": {
+    "records": [
+      {
+        "kind": "eval",
+        "location": {
+          "scriptId": "9",
+          "lineNumber": 0,
+          "columnNumber": 200105
+        },
+        "functionName": "_godot_js_eval",
+        "actual": {
+          "code": "(function(){try{var h=window[\"ValleyCrownEntryTitleBridge\"];return !!h&&h.enabled===true&&h.protocol===\"vc-crossroads-entry-title/1\";}catch(e){return false;}})()",
+          "result": true,
+          "resultType": "boolean",
+          "globalContext": 1,
+          "windowType": "object",
+          "hosts": [
+            {
+              "name": "ValleyCrownEntryTitleBridge",
+              "present": true,
+              "enabled": true,
+              "protocol": "vc-crossroads-entry-title/1"
+            },
+            {
+              "name": "ValleyCrownTitleBridge",
+              "present": true,
+              "enabled": true,
+              "protocol": "vc-crossroads-title/1"
+            },
+            {
+              "name": "ValleyCrownRenderBridge",
+              "present": false
+            }
+          ]
+        },
+        "hitBreakpoints": [
+          "1:0:200105:http://127.0.0.1:42921/after/index.js"
+        ]
+      }
+    ],
+    "errors": [],
+    "resolved": [
+      {
+        "breakpointId": "1:0:200105:http://127.0.0.1:42921/after/index.js",
+        "location": {
+          "scriptId": "9",
+          "lineNumber": 0,
+          "columnNumber": 200105
+        }
+      },
+      {
+        "breakpointId": "1:0:231151:http://127.0.0.1:42921/after/index.js",
+        "location": {
+          "scriptId": "9",
+          "lineNumber": 0,
+          "columnNumber": 231151
+        }
+      }
+    ],
+    "breakpoints": {
+      "eval": {
+        "breakpointId": "1:0:200105:http://127.0.0.1:42921/after/index.js",
+        "locations": []
+      },
+      "lookup": {
+        "breakpointId": "1:0:231151:http://127.0.0.1:42921/after/index.js",
+        "locations": []
+      }
+    },
+    "sourceSha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+    "sourceOffsets": {
+      "g": 200105,
+      "l": 231151
+    },
+    "url": "http://127.0.0.1:42921/after/index.js"
+  },
+  "status": {
+    "entryHost": true,
+    "entryEnabled": true,
+    "entryProtocol": "vc-crossroads-entry-title/1",
+    "entryStatus": {
+      "snapshot": null,
+      "visible": false,
+      "pending": null,
+      "expectedBackend": "webgpu",
+      "fallback": false,
+      "requests": [],
+      "replies": []
+    },
+    "titleHost": true,
+    "renderHost": false,
+    "namespace": "vc-three-v1"
+  },
+  "readback": {
+    "actualServedPckSha256": "72a28bc54035c6f97244dd6b98c4a5314e38f2823c973d266701a103652733b7",
+    "actualSourceCommit": "81e7595d70ea7cceb614c85f2fb94f62af877574",
+    "actualSourceManifestSha256": "ae3fbc5ca6125d1f2a7f19b5c9ffe5b50a9d1572fb851fc1cadde138aa226b13",
+    "titleHostExplicit": true,
+    "actualTitleOnly": true,
+    "actualRendererMounted": false,
+    "served": [
+      {
+        "name": "index-regional-royal.html",
+        "bytes": 29934,
+        "sha256": "7694c39bf9bef0606b309743e139a419d488e71b15bafe83c5cf15e102048cb9"
+      },
+      {
+        "name": "index.png",
+        "bytes": 21443,
+        "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+      },
+      {
+        "name": "index.js",
+        "bytes": 315759,
+        "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+      },
+      {
+        "name": "index.wasm",
+        "bytes": 37700666,
+        "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+      },
+      {
+        "name": "index.pck",
+        "bytes": 57928300,
+        "sha256": "72a28bc54035c6f97244dd6b98c4a5314e38f2823c973d266701a103652733b7"
+      },
+      {
+        "name": "index.icon.png",
+        "bytes": 5702,
+        "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+      },
+      {
+        "name": "index.audio.position.worklet.js",
+        "bytes": 2973,
+        "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+      },
+      {
+        "name": "index.audio.worklet.js",
+        "bytes": 7298,
+        "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+      }
+    ],
+    "host": {
+      "entry": true,
+      "title": true,
+      "namespace": "vc-three-v1",
+      "actualRenderer": false
+    },
+    "errors": []
+  },
+  "actualBrowserErrors": {
+    "before": [],
+    "after": []
+  }
+}

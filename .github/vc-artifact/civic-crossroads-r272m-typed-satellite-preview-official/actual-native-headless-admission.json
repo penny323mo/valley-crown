@@ -1,0 +1,2410 @@
+{
+  "actual_2_4_6_headless_model_and_cold_parity": true,
+  "actual_2p_clip_only_diff_sha256": "cd054888bad44433ab3d5cf469e22420177f19e978ea1f68e3afd067eff879d3",
+  "actual_2p_clip_only_differences": [
+    {
+      "a": "Idle",
+      "actor": 1,
+      "b": "Walk",
+      "cargo_amount": 0,
+      "cell": [
+        42,
+        -8
+      ],
+      "count": 2,
+      "has_cargo": false,
+      "label": "request:8:world_box_px",
+      "model_mode": "idle",
+      "ordinal": 10,
+      "pair_a": "candidate-native",
+      "pair_b": "candidate-external",
+      "phase": "save",
+      "tick": 41,
+      "world": [
+        35.7000007629395,
+        0.0,
+        -6.80000019073486
+      ]
+    },
+    {
+      "a": "gather_food",
+      "actor": 2,
+      "b": "Walk",
+      "cargo_amount": 0,
+      "cell": [
+        51,
+        -9
+      ],
+      "count": 2,
+      "has_cargo": false,
+      "label": "request:8:world_box_px",
+      "model_mode": "gather",
+      "ordinal": 10,
+      "pair_a": "candidate-native",
+      "pair_b": "candidate-external",
+      "phase": "save",
+      "tick": 41,
+      "world": [
+        43.3500022888184,
+        0.0,
+        -7.65000009536743
+      ]
+    },
+    {
+      "a": "gather_wood",
+      "actor": 3,
+      "b": "carry_walk",
+      "cargo_amount": 8,
+      "cell": [
+        50,
+        -4
+      ],
+      "count": 2,
+      "has_cargo": true,
+      "label": "request:8:world_box_px",
+      "model_mode": "gather",
+      "ordinal": 10,
+      "pair_a": "candidate-native",
+      "pair_b": "candidate-external",
+      "phase": "save",
+      "tick": 41,
+      "world": [
+        42.5,
+        0.0,
+        -3.40000009536743
+      ]
+    },
+    {
+      "a": "gather_wood",
+      "actor": 4,
+      "b": "Walk",
+      "cargo_amount": 0,
+      "cell": [
+        73,
+        7
+      ],
+      "count": 2,
+      "has_cargo": false,
+      "label": "request:8:world_box_px",
+      "model_mode": "gather",
+      "ordinal": 10,
+      "pair_a": "candidate-native",
+      "pair_b": "candidate-external",
+      "phase": "save",
+      "tick": 41,
+      "world": [
+        62.0500030517578,
+        0.0,
+        5.95000028610229
+      ]
+    },
+    {
+      "a": "gather_wood",
+      "actor": 5,
+      "b": "Walk",
+      "cargo_amount": 0,
+      "cell": [
+        49,
+        8
+      ],
+      "count": 2,
+      "has_cargo": false,
+      "label": "request:8:world_box_px",
+      "model_mode": "gather",
+      "ordinal": 10,
+      "pair_a": "candidate-native",
+      "pair_b": "candidate-external",
+      "phase": "save",
+      "tick": 41,
+      "world": [
+        41.6500015258789,
+        0.0,
+        6.80000019073486
+      ]
+    },
+    {
+      "a": "gather_food",
+      "actor": 6,
+      "b": "Walk",
+      "cargo_amount": 0,
+      "cell": [
+        68,
+        9
+      ],
+      "count": 2,
+      "has_cargo": false,
+      "label": "request:8:world_box_px",
+      "model_mode": "gather",
+      "ordinal": 10,
+      "pair_a": "candidate-native",
+      "pair_b": "candidate-external",
+      "phase": "save",
+      "tick": 41,
+      "world": [
+        57.8000030517578,
+        0.0,
+        7.65000009536743
+      ]
+    },
+    {
+      "a": "gather_wood",
+      "actor": 7,
+      "b": "Walk",
+      "cargo_amount": 0,
+      "cell": [
+        68,
+        -5
+      ],
+      "count": 2,
+      "has_cargo": false,
+      "label": "request:8:world_box_px",
+      "model_mode": "gather",
+      "ordinal": 10,
+      "pair_a": "candidate-native",
+      "pair_b": "candidate-external",
+      "phase": "save",
+      "tick": 41,
+      "world": [
+        57.8000030517578,
+        0.0,
+        -4.25
+      ]
+    },
+    {
+      "a": "Idle",
+      "actor": 1,
+      "b": "Walk",
+      "cargo_amount": 0,
+      "cell": [
+        42,
+        -8
+      ],
+      "count": 2,
+      "has_cargo": false,
+      "label": "actual-own-box-selected",
+      "model_mode": "idle",
+      "ordinal": 11,
+      "pair_a": "candidate-native",
+      "pair_b": "candidate-external",
+      "phase": "save",
+      "tick": 41,
+      "world": [
+        35.7000007629395,
+        0.0,
+        -6.80000019073486
+      ]
+    },
+    {
+      "a": "gather_food",
+      "actor": 2,
+      "b": "Walk",
+      "cargo_amount": 0,
+      "cell": [
+        51,
+        -9
+      ],
+      "count": 2,
+      "has_cargo": false,
+      "label": "actual-own-box-selected",
+      "model_mode": "gather",
+      "ordinal": 11,
+      "pair_a": "candidate-native",
+      "pair_b": "candidate-external",
+      "phase": "save",
+      "tick": 41,
+      "world": [
+        43.3500022888184,
+        0.0,
+        -7.65000009536743
+      ]
+    },
+    {
+      "a": "gather_wood",
+      "actor": 3,
+      "b": "carry_walk",
+      "cargo_amount": 8,
+      "cell": [
+        50,
+        -4
+      ],
+      "count": 2,
+      "has_cargo": true,
+      "label": "actual-own-box-selected",
+      "model_mode": "gather",
+      "ordinal": 11,
+      "pair_a": "candidate-native",
+      "pair_b": "candidate-external",
+      "phase": "save",
+      "tick": 41,
+      "world": [
+        42.5,
+        0.0,
+        -3.40000009536743
+      ]
+    },
+    {
+      "a": "gather_wood",
+      "actor": 4,
+      "b": "Walk",
+      "cargo_amount": 0,
+      "cell": [
+        73,
+        7
+      ],
+      "count": 2,
+      "has_cargo": false,
+      "label": "actual-own-box-selected",
+      "model_mode": "gather",
+      "ordinal": 11,
+      "pair_a": "candidate-native",
+      "pair_b": "candidate-external",
+      "phase": "save",
+      "tick": 41,
+      "world": [
+        62.0500030517578,
+        0.0,
+        5.95000028610229
+      ]
+    },
+    {
+      "a": "gather_wood",
+      "actor": 5,
+      "b": "Walk",
+      "cargo_amount": 0,
+      "cell": [
+        49,
+        8
+      ],
+      "count": 2,
+      "has_cargo": false,
+      "label": "actual-own-box-selected",
+      "model_mode": "gather",
+      "ordinal": 11,
+      "pair_a": "candidate-native",
+      "pair_b": "candidate-external",
+      "phase": "save",
+      "tick": 41,
+      "world": [
+        41.6500015258789,
+        0.0,
+        6.80000019073486
+      ]
+    },
+    {
+      "a": "gather_food",
+      "actor": 6,
+      "b": "Walk",
+      "cargo_amount": 0,
+      "cell": [
+        68,
+        9
+      ],
+      "count": 2,
+      "has_cargo": false,
+      "label": "actual-own-box-selected",
+      "model_mode": "gather",
+      "ordinal": 11,
+      "pair_a": "candidate-native",
+      "pair_b": "candidate-external",
+      "phase": "save",
+      "tick": 41,
+      "world": [
+        57.8000030517578,
+        0.0,
+        7.65000009536743
+      ]
+    },
+    {
+      "a": "gather_wood",
+      "actor": 7,
+      "b": "Walk",
+      "cargo_amount": 0,
+      "cell": [
+        68,
+        -5
+      ],
+      "count": 2,
+      "has_cargo": false,
+      "label": "actual-own-box-selected",
+      "model_mode": "gather",
+      "ordinal": 11,
+      "pair_a": "candidate-native",
+      "pair_b": "candidate-external",
+      "phase": "save",
+      "tick": 41,
+      "world": [
+        57.8000030517578,
+        0.0,
+        -4.25
+      ]
+    }
+  ],
+  "actual_authority_omit_only_local_clip_for_warm_comparison": true,
+  "actual_browser_shader_recovery_verified": false,
+  "actual_candidate_bridge_sha256": "39ffdbfa60a0df99b0b597abd5fc6b1913c246aeb3d8ff4cd0c085a3259425aa",
+  "actual_candidate_helper_sha256": "0ca958ca39811f60a234cdf0892c58039c26d182e1f622dba331bec2b220303e",
+  "actual_full_cold_trace_exact": true,
+  "actual_full_warm_visual_clip_parity": false,
+  "actual_headless_activation": "501e089c33aea9ff31a28253ac3d772ba24d23c2",
+  "actual_mobile_hardware_verified": false,
+  "actual_native_gl_draw_verified": false,
+  "actual_prior_donor_scope_sha256": "3155a4cc918e3b8f4f38c43bd9a64fd73483aa2883624eb10cc0dc7cae4b2045",
+  "actual_prior_pck_sha256": "6d491d5b2422890645323725954c2ab9085f8ec10892bcd2cdca4267d84a8a79",
+  "actual_prior_type_diagnostic_v2_sha256": "18972a30cb6d1dcbad7346c510393efb8fd38a85410c417576610e3db4fccf5d",
+  "actual_prior_warm_partial_sha256": "d568bf5e6e927d909942bec0c327c94a395259c9fcfebf2106aa440e9e5e76df",
+  "actual_r222_source_manifest_sha256": "6276d025bdbb3ad2cf700a702175e048d411f36331de9db10c1e609b38eb803f",
+  "actual_split_aggregate_sha256": "2775572b1051137c3f98caaf940827d6066e16b73eee873b9b12b5af284cfd2f",
+  "actual_strict_full_warm_visual_hold": true,
+  "actual_visual_source_sha256": "01cc4ca2651fcfb1eb7d8d6500cbcf980ca4440b2012a59e78d166bc7792082c",
+  "actual_visual_wall_motion_hold_ms": 100,
+  "public": false,
+  "rows": {
+    "2": {
+      "actual_cold_full_trace_exact": true,
+      "actual_original_warm_external_trace_exact": true,
+      "actual_separate_arms": [
+        {
+          "actual_artifact_id": 17902057521,
+          "actual_authority_presentation_audit_sha256": "04210d12e8b117182bcd7b2144f194850a4e10c64bf9d00580fcaa0b9e03dee1",
+          "actual_authority_trace_hashes": {
+            "continue": "38dc35094929b7e8fb9b0ee3b568bc3c07e88e8401e8bed53368ba81680a58f3",
+            "save": "8605ae445f819acd51c1793f0e8d74d284101e02f4ae8ffd6174e553dc98bc43"
+          },
+          "actual_outer_bytes": 881727,
+          "actual_outer_sha256": "d4c6846cca4f5b858e5fcd22d37cc05a41cdad9da09a97ffac5cb3e548a0a4e9",
+          "actual_overlay_receipt_sha256": "43404bd9ee9376b941a12b893b31bd3740a3b66a28d4eb23f7dba9a069861329",
+          "actual_receipts": {
+            "continue": {
+              "actual_checks": 26,
+              "actual_cold": {
+                "actual_distinct_process": true,
+                "actual_original_physical_path": "user://realm-session-civic-crossroads-timber-v1-2.json",
+                "actual_original_physical_raw_sha256": "173683ae05bf8632c0c8567a180f5c47ee90035d16d8e48be922b3fc70b1c867",
+                "actual_original_saved_sha256": "b98ea9cff6556740ab509dad889c14cf3c96566db31ec29fd94b67d504e2bfa0",
+                "actual_physical_raw_sha256_after_resume": "173683ae05bf8632c0c8567a180f5c47ee90035d16d8e48be922b3fc70b1c867",
+                "actual_resumed": true,
+                "actual_saved_bytes_unchanged": true
+              },
+              "actual_core_trace_rows": [
+                {
+                  "label": "request:1:lifecycle",
+                  "sha256": "a5b427ca812f08911c13e0d0a59aaf96f6035cdc78e77da732236a725d999bdf"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "2118bacd8638d9ae4e3933c62d0081fd45471bcaca7fd679e76100d31a431181"
+                },
+                {
+                  "label": "actual-cold-resumed",
+                  "sha256": "f827827b0cb474bd860f522f82d39d47c371b0e35c49f1dc21835fe89943c65d"
+                }
+              ],
+              "actual_core_trace_sha256": "a610fcaffac5a2d9515ccc4d95f8eb831466e5d48f4c329adc035b69488bc5be",
+              "actual_draw_mask_trace": [],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "9c47c256b13afcbddd246a44557bcabe5fc35041cd9f35f67994f7ccf93085fd",
+              "actual_saved_physical": {
+                "decoded_sha256": "b98ea9cff6556740ab509dad889c14cf3c96566db31ec29fd94b67d504e2bfa0",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-2.json": "173683ae05bf8632c0c8567a180f5c47ee90035d16d8e48be922b3fc70b1c867"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-2.json",
+                "raw_sha256": "173683ae05bf8632c0c8567a180f5c47ee90035d16d8e48be922b3fc70b1c867"
+              },
+              "actual_saved_transport_sha256": "b98ea9cff6556740ab509dad889c14cf3c96566db31ec29fd94b67d504e2bfa0"
+            },
+            "save": {
+              "actual_checks": 85,
+              "actual_cold": {},
+              "actual_core_trace_rows": [
+                {
+                  "label": "actual-open",
+                  "sha256": "bd58c2ff20e8bebe86e051ed5355becbc29e5620539f69c411e7ef85e39c8670"
+                },
+                {
+                  "label": "request:1:tap_px",
+                  "sha256": "d39d80c46a4f7e92b0f703874335c497dfbc65dadb5f13db8042902372c55a3f"
+                },
+                {
+                  "label": "request:2:tap_px",
+                  "sha256": "af366e40663474ebfc51aac46408cc1ba9c1ee2f20100593d9ec747a61f19941"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "9f2e1860f40ab4a4fa08761b51723c6f09cfa92cc520a747297eb4a7822ac689"
+                },
+                {
+                  "label": "request:3:camera",
+                  "sha256": "720e5413ac6d6d2e5f974a1b09fd3fc29a7942443deb5a030e1d4670820dd5a8"
+                },
+                {
+                  "label": "request:4:command",
+                  "sha256": "8438e4038bd48e39850a754ae9570947a76e9a2a91ae9c60efe60ccc97f61a26"
+                },
+                {
+                  "label": "request:5:world_tap_px",
+                  "sha256": "e1d462a9d93af71afa94c690d04f40f593f2862770fa98d12539149e7a9b9fec"
+                },
+                {
+                  "label": "request:6:world_tap_px",
+                  "sha256": "546ac63ecab464c83d31fe8ce8d5f4b5bca4c9d961780c611721413230afb9bb"
+                },
+                {
+                  "label": "request:7:world_tap_px",
+                  "sha256": "1bbb89ffeaeb5d395e8dd0a617baf1c0c95c7c239724950bd479c418ad889a2d"
+                },
+                {
+                  "label": "actual-direct-arrived",
+                  "sha256": "007cb1f584d1a5076cc28eced7ebab43a9dada0b94460d2c521a8b2e2f062d24"
+                },
+                {
+                  "label": "request:8:world_box_px",
+                  "sha256": "23d76fe481252d6c68b6668baa91f4cb14bbc90059e7aa262b90d7ed01e862d1"
+                },
+                {
+                  "label": "actual-own-box-selected",
+                  "sha256": "d0381fea624631bfa2e32cb28e3471ddde7c0943f299d818e9aed0118d15297e"
+                },
+                {
+                  "label": "request:9:lifecycle",
+                  "sha256": "dca619270c0c0e098c8297cb73015aab8505912206064e61a18ee6e3984d6976"
+                },
+                {
+                  "label": "request:10:lifecycle",
+                  "sha256": "4b99d19941cf3d5c4303ff1bb3f5787068f2f6a053b68424529192fc16a0211d"
+                },
+                {
+                  "label": "request:11:lifecycle",
+                  "sha256": "c6fe1caf731e99a2d131de71369b2e24f38436abd6ccad804e7b6183c637b620"
+                },
+                {
+                  "label": "request:12:lifecycle",
+                  "sha256": "ca0c79a25c0d8845eb52aeffa64f59e67041cbabef56ac896e520f2e9231b5ec"
+                },
+                {
+                  "label": "request:13:lifecycle",
+                  "sha256": "e5fc0f37c07287d4226f3b265bc7e8d533fae4bbd5f24078d44b49e5329419c4"
+                },
+                {
+                  "label": "request:14:lifecycle",
+                  "sha256": "f7790c5028fb59a40efb69057edad9a86d39f0336cda5a504775d3f87c11dbd9"
+                },
+                {
+                  "label": "actual-save-terminal",
+                  "sha256": "215bb8e32d31a729d3dc1471120ea0f8f9585e49fc284034d6bcc864a3d57d28"
+                },
+                {
+                  "label": "request:15:lifecycle",
+                  "sha256": "fd70bc53cdf69eb1ba4c0486e47f36e1e5332bb67838a8919e01fd536cf2301c"
+                },
+                {
+                  "label": "request:16:lifecycle",
+                  "sha256": "8b1fbb9666a6f495fa1ac5a127cc954bc042a93710134ffc23ae062d80b386a9"
+                },
+                {
+                  "label": "request:17:lifecycle",
+                  "sha256": "8c0cb9a6715a2b175b9e551689c51bc8ed2a174014d6cc19f11eaaa64ba8b080"
+                },
+                {
+                  "label": "actual-resumed",
+                  "sha256": "427288bb70d67a554fef1094eec80f099864d00cf79069b0b4b0193196e154f7"
+                }
+              ],
+              "actual_core_trace_sha256": "8848759e4e295c6c18475f05d07010312ad503c593e3d51e09c8a70b34219695",
+              "actual_draw_mask_trace": [],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "025c6149a27a24689ab7649a4905e4859072f7b68386ba08af2e3c868e6e7587",
+              "actual_saved_physical": {
+                "decoded_sha256": "b98ea9cff6556740ab509dad889c14cf3c96566db31ec29fd94b67d504e2bfa0",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-2.json": "173683ae05bf8632c0c8567a180f5c47ee90035d16d8e48be922b3fc70b1c867"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-2.json",
+                "raw_sha256": "173683ae05bf8632c0c8567a180f5c47ee90035d16d8e48be922b3fc70b1c867"
+              },
+              "actual_saved_transport_sha256": "b98ea9cff6556740ab509dad889c14cf3c96566db31ec29fd94b67d504e2bfa0"
+            }
+          },
+          "actual_stream_audit_sha256": "5854c0d43966508e598a9e3eb7de1066951cd998814922302cf909257ae633e3",
+          "actual_wire_summary": {
+            "actual_independent_recursive_json_wire_equal": true,
+            "actual_negative_probes": {
+              "actor_order_changed_rejected": true,
+              "boolean_actor_id_rejected": true,
+              "changed_camera_decimal_rejected": true,
+              "fog_wire_byte_changed_rejected": true,
+              "fractional_actor_id_rejected": true,
+              "missing_camera_field_rejected": true,
+              "unsafe_actor_id_rejected": true
+            },
+            "actual_physical_raw_sha256": "173683ae05bf8632c0c8567a180f5c47ee90035d16d8e48be922b3fc70b1c867",
+            "actual_post_resume_pre_camera_exact": {
+              "actual_live_stable_sha256": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+              "actual_normalized_prior_stable_sha256": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+              "actual_original_prior_stable_sha256": "5dbc5cbc2515cc7b6738d5ba7a7f0c85393405c5ac44be28b2af58d77e4fd605",
+              "actual_type_audit": {
+                "containers": 61,
+                "errors": [],
+                "exact_integer": 142,
+                "exact_other_scalar": 32,
+                "exact_wire_float": 48,
+                "float_binary_diff_but_wire_exact": 23,
+                "prior_float_normalized_to_live_int": 142
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_exact": {
+              "actual_live_stable_sha256": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+              "actual_normalized_prior_stable_sha256": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+              "actual_original_prior_stable_sha256": "5dbc5cbc2515cc7b6738d5ba7a7f0c85393405c5ac44be28b2af58d77e4fd605",
+              "actual_type_audit": {
+                "containers": 61,
+                "errors": [],
+                "exact_integer": 142,
+                "exact_other_scalar": 32,
+                "exact_wire_float": 48,
+                "float_binary_diff_but_wire_exact": 23,
+                "prior_float_normalized_to_live_int": 142
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_to_post_resume_exact_live_wire": true
+          },
+          "pair": "official-native"
+        },
+        {
+          "actual_artifact_id": 17902835269,
+          "actual_authority_presentation_audit_sha256": "a2ff6fa012ab1532e4ab981119d47872d71daf773bb417f7173d032b5c465f32",
+          "actual_authority_trace_hashes": {
+            "continue": "38dc35094929b7e8fb9b0ee3b568bc3c07e88e8401e8bed53368ba81680a58f3",
+            "save": "8605ae445f819acd51c1793f0e8d74d284101e02f4ae8ffd6174e553dc98bc43"
+          },
+          "actual_outer_bytes": 881746,
+          "actual_outer_sha256": "f4ddd246b7f74347a48799b82785a1502dd3a7163f200f50475d8e7b6edc5068",
+          "actual_overlay_receipt_sha256": "d8e8d5b99c1399a2fdb6538bbe722de4148d4c91dc3aca56a95847fabc28ea6d",
+          "actual_receipts": {
+            "continue": {
+              "actual_checks": 26,
+              "actual_cold": {
+                "actual_distinct_process": true,
+                "actual_original_physical_path": "user://realm-session-civic-crossroads-timber-v1-2.json",
+                "actual_original_physical_raw_sha256": "f8029b0d98e76cd34fcf0db9e95709f25fa7fa730b8f5a8b22e3251e0f3afeee",
+                "actual_original_saved_sha256": "2fc4022a89df11aae4447ff6bde53ecc2a63c89d45d3ece0b41dbff0fd3d87f4",
+                "actual_physical_raw_sha256_after_resume": "f8029b0d98e76cd34fcf0db9e95709f25fa7fa730b8f5a8b22e3251e0f3afeee",
+                "actual_resumed": true,
+                "actual_saved_bytes_unchanged": true
+              },
+              "actual_core_trace_rows": [
+                {
+                  "label": "request:1:lifecycle",
+                  "sha256": "a5b427ca812f08911c13e0d0a59aaf96f6035cdc78e77da732236a725d999bdf"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "2118bacd8638d9ae4e3933c62d0081fd45471bcaca7fd679e76100d31a431181"
+                },
+                {
+                  "label": "actual-cold-resumed",
+                  "sha256": "f827827b0cb474bd860f522f82d39d47c371b0e35c49f1dc21835fe89943c65d"
+                }
+              ],
+              "actual_core_trace_sha256": "a610fcaffac5a2d9515ccc4d95f8eb831466e5d48f4c329adc035b69488bc5be",
+              "actual_draw_mask_trace": [],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "172cc824ffcff13fa4df4031864ff750103167b6516bc49f9e1046fb0fe53294",
+              "actual_saved_physical": {
+                "decoded_sha256": "2fc4022a89df11aae4447ff6bde53ecc2a63c89d45d3ece0b41dbff0fd3d87f4",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-2.json": "f8029b0d98e76cd34fcf0db9e95709f25fa7fa730b8f5a8b22e3251e0f3afeee"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-2.json",
+                "raw_sha256": "f8029b0d98e76cd34fcf0db9e95709f25fa7fa730b8f5a8b22e3251e0f3afeee"
+              },
+              "actual_saved_transport_sha256": "2fc4022a89df11aae4447ff6bde53ecc2a63c89d45d3ece0b41dbff0fd3d87f4"
+            },
+            "save": {
+              "actual_checks": 85,
+              "actual_cold": {},
+              "actual_core_trace_rows": [
+                {
+                  "label": "actual-open",
+                  "sha256": "bd58c2ff20e8bebe86e051ed5355becbc29e5620539f69c411e7ef85e39c8670"
+                },
+                {
+                  "label": "request:1:tap_px",
+                  "sha256": "d39d80c46a4f7e92b0f703874335c497dfbc65dadb5f13db8042902372c55a3f"
+                },
+                {
+                  "label": "request:2:tap_px",
+                  "sha256": "af366e40663474ebfc51aac46408cc1ba9c1ee2f20100593d9ec747a61f19941"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "9f2e1860f40ab4a4fa08761b51723c6f09cfa92cc520a747297eb4a7822ac689"
+                },
+                {
+                  "label": "request:3:camera",
+                  "sha256": "720e5413ac6d6d2e5f974a1b09fd3fc29a7942443deb5a030e1d4670820dd5a8"
+                },
+                {
+                  "label": "request:4:command",
+                  "sha256": "8438e4038bd48e39850a754ae9570947a76e9a2a91ae9c60efe60ccc97f61a26"
+                },
+                {
+                  "label": "request:5:world_tap_px",
+                  "sha256": "e1d462a9d93af71afa94c690d04f40f593f2862770fa98d12539149e7a9b9fec"
+                },
+                {
+                  "label": "request:6:world_tap_px",
+                  "sha256": "546ac63ecab464c83d31fe8ce8d5f4b5bca4c9d961780c611721413230afb9bb"
+                },
+                {
+                  "label": "request:7:world_tap_px",
+                  "sha256": "1bbb89ffeaeb5d395e8dd0a617baf1c0c95c7c239724950bd479c418ad889a2d"
+                },
+                {
+                  "label": "actual-direct-arrived",
+                  "sha256": "007cb1f584d1a5076cc28eced7ebab43a9dada0b94460d2c521a8b2e2f062d24"
+                },
+                {
+                  "label": "request:8:world_box_px",
+                  "sha256": "23d76fe481252d6c68b6668baa91f4cb14bbc90059e7aa262b90d7ed01e862d1"
+                },
+                {
+                  "label": "actual-own-box-selected",
+                  "sha256": "d0381fea624631bfa2e32cb28e3471ddde7c0943f299d818e9aed0118d15297e"
+                },
+                {
+                  "label": "request:9:lifecycle",
+                  "sha256": "dca619270c0c0e098c8297cb73015aab8505912206064e61a18ee6e3984d6976"
+                },
+                {
+                  "label": "request:10:lifecycle",
+                  "sha256": "4b99d19941cf3d5c4303ff1bb3f5787068f2f6a053b68424529192fc16a0211d"
+                },
+                {
+                  "label": "request:11:lifecycle",
+                  "sha256": "c6fe1caf731e99a2d131de71369b2e24f38436abd6ccad804e7b6183c637b620"
+                },
+                {
+                  "label": "request:12:lifecycle",
+                  "sha256": "ca0c79a25c0d8845eb52aeffa64f59e67041cbabef56ac896e520f2e9231b5ec"
+                },
+                {
+                  "label": "request:13:lifecycle",
+                  "sha256": "e5fc0f37c07287d4226f3b265bc7e8d533fae4bbd5f24078d44b49e5329419c4"
+                },
+                {
+                  "label": "request:14:lifecycle",
+                  "sha256": "f7790c5028fb59a40efb69057edad9a86d39f0336cda5a504775d3f87c11dbd9"
+                },
+                {
+                  "label": "actual-save-terminal",
+                  "sha256": "215bb8e32d31a729d3dc1471120ea0f8f9585e49fc284034d6bcc864a3d57d28"
+                },
+                {
+                  "label": "request:15:lifecycle",
+                  "sha256": "fd70bc53cdf69eb1ba4c0486e47f36e1e5332bb67838a8919e01fd536cf2301c"
+                },
+                {
+                  "label": "request:16:lifecycle",
+                  "sha256": "8b1fbb9666a6f495fa1ac5a127cc954bc042a93710134ffc23ae062d80b386a9"
+                },
+                {
+                  "label": "request:17:lifecycle",
+                  "sha256": "8c0cb9a6715a2b175b9e551689c51bc8ed2a174014d6cc19f11eaaa64ba8b080"
+                },
+                {
+                  "label": "actual-resumed",
+                  "sha256": "427288bb70d67a554fef1094eec80f099864d00cf79069b0b4b0193196e154f7"
+                }
+              ],
+              "actual_core_trace_sha256": "8848759e4e295c6c18475f05d07010312ad503c593e3d51e09c8a70b34219695",
+              "actual_draw_mask_trace": [],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "373a7a53cc570dd113c420fb07efe9fb28aa3b77524eec07a24c99288042a39a",
+              "actual_saved_physical": {
+                "decoded_sha256": "2fc4022a89df11aae4447ff6bde53ecc2a63c89d45d3ece0b41dbff0fd3d87f4",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-2.json": "f8029b0d98e76cd34fcf0db9e95709f25fa7fa730b8f5a8b22e3251e0f3afeee"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-2.json",
+                "raw_sha256": "f8029b0d98e76cd34fcf0db9e95709f25fa7fa730b8f5a8b22e3251e0f3afeee"
+              },
+              "actual_saved_transport_sha256": "2fc4022a89df11aae4447ff6bde53ecc2a63c89d45d3ece0b41dbff0fd3d87f4"
+            }
+          },
+          "actual_stream_audit_sha256": "1753ef0f933e29bfc9445f43ac2627c23d304138cbac8c78d935f934aa65a00f",
+          "actual_wire_summary": {
+            "actual_independent_recursive_json_wire_equal": true,
+            "actual_negative_probes": {
+              "actor_order_changed_rejected": true,
+              "boolean_actor_id_rejected": true,
+              "changed_camera_decimal_rejected": true,
+              "fog_wire_byte_changed_rejected": true,
+              "fractional_actor_id_rejected": true,
+              "missing_camera_field_rejected": true,
+              "unsafe_actor_id_rejected": true
+            },
+            "actual_physical_raw_sha256": "f8029b0d98e76cd34fcf0db9e95709f25fa7fa730b8f5a8b22e3251e0f3afeee",
+            "actual_post_resume_pre_camera_exact": {
+              "actual_live_stable_sha256": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+              "actual_normalized_prior_stable_sha256": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+              "actual_original_prior_stable_sha256": "5dbc5cbc2515cc7b6738d5ba7a7f0c85393405c5ac44be28b2af58d77e4fd605",
+              "actual_type_audit": {
+                "containers": 61,
+                "errors": [],
+                "exact_integer": 142,
+                "exact_other_scalar": 32,
+                "exact_wire_float": 48,
+                "float_binary_diff_but_wire_exact": 23,
+                "prior_float_normalized_to_live_int": 142
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_exact": {
+              "actual_live_stable_sha256": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+              "actual_normalized_prior_stable_sha256": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+              "actual_original_prior_stable_sha256": "5dbc5cbc2515cc7b6738d5ba7a7f0c85393405c5ac44be28b2af58d77e4fd605",
+              "actual_type_audit": {
+                "containers": 61,
+                "errors": [],
+                "exact_integer": 142,
+                "exact_other_scalar": 32,
+                "exact_wire_float": 48,
+                "float_binary_diff_but_wire_exact": 23,
+                "prior_float_normalized_to_live_int": 142
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_to_post_resume_exact_live_wire": true
+          },
+          "pair": "candidate-native"
+        },
+        {
+          "actual_artifact_id": 17902835241,
+          "actual_authority_presentation_audit_sha256": "8a921060fa2e451dd6f3bd495bae26dd71cfd2f391c71504bcb25020e49cb440",
+          "actual_authority_trace_hashes": {
+            "continue": "38dc35094929b7e8fb9b0ee3b568bc3c07e88e8401e8bed53368ba81680a58f3",
+            "save": "8605ae445f819acd51c1793f0e8d74d284101e02f4ae8ffd6174e553dc98bc43"
+          },
+          "actual_outer_bytes": 883151,
+          "actual_outer_sha256": "3db7a42daa6290596c2c088866ff0a14278c55be8883c1e72cc61f34a59228e4",
+          "actual_overlay_receipt_sha256": "d8e8d5b99c1399a2fdb6538bbe722de4148d4c91dc3aca56a95847fabc28ea6d",
+          "actual_receipts": {
+            "continue": {
+              "actual_checks": 27,
+              "actual_cold": {
+                "actual_distinct_process": true,
+                "actual_original_physical_path": "user://realm-session-civic-crossroads-timber-v1-2.json",
+                "actual_original_physical_raw_sha256": "cfbe2e8c257875e62debd4e01e9d6cae35ac73644933dc9811322e8cb404920b",
+                "actual_original_saved_sha256": "acd8fb8bd872bb1f3a55e47f3df2583ce9ef559d15181df2d0062702880c7d73",
+                "actual_physical_raw_sha256_after_resume": "cfbe2e8c257875e62debd4e01e9d6cae35ac73644933dc9811322e8cb404920b",
+                "actual_resumed": true,
+                "actual_saved_bytes_unchanged": true
+              },
+              "actual_core_trace_rows": [
+                {
+                  "label": "request:1:lifecycle",
+                  "sha256": "a5b427ca812f08911c13e0d0a59aaf96f6035cdc78e77da732236a725d999bdf"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "2118bacd8638d9ae4e3933c62d0081fd45471bcaca7fd679e76100d31a431181"
+                },
+                {
+                  "label": "actual-cold-resumed",
+                  "sha256": "f827827b0cb474bd860f522f82d39d47c371b0e35c49f1dc21835fe89943c65d"
+                }
+              ],
+              "actual_core_trace_sha256": "a610fcaffac5a2d9515ccc4d95f8eb831466e5d48f4c329adc035b69488bc5be",
+              "actual_draw_mask_trace": [
+                0
+              ],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "f7b46b284fbcd93856e8c46ba2a5b4e6996a29d6018e40d1ac22b5cf5003d3ec",
+              "actual_saved_physical": {
+                "decoded_sha256": "acd8fb8bd872bb1f3a55e47f3df2583ce9ef559d15181df2d0062702880c7d73",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-2.json": "cfbe2e8c257875e62debd4e01e9d6cae35ac73644933dc9811322e8cb404920b"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-2.json",
+                "raw_sha256": "cfbe2e8c257875e62debd4e01e9d6cae35ac73644933dc9811322e8cb404920b"
+              },
+              "actual_saved_transport_sha256": "acd8fb8bd872bb1f3a55e47f3df2583ce9ef559d15181df2d0062702880c7d73"
+            },
+            "save": {
+              "actual_checks": 93,
+              "actual_cold": {},
+              "actual_core_trace_rows": [
+                {
+                  "label": "actual-open",
+                  "sha256": "bd58c2ff20e8bebe86e051ed5355becbc29e5620539f69c411e7ef85e39c8670"
+                },
+                {
+                  "label": "request:1:tap_px",
+                  "sha256": "d39d80c46a4f7e92b0f703874335c497dfbc65dadb5f13db8042902372c55a3f"
+                },
+                {
+                  "label": "request:2:tap_px",
+                  "sha256": "af366e40663474ebfc51aac46408cc1ba9c1ee2f20100593d9ec747a61f19941"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "9f2e1860f40ab4a4fa08761b51723c6f09cfa92cc520a747297eb4a7822ac689"
+                },
+                {
+                  "label": "request:3:camera",
+                  "sha256": "720e5413ac6d6d2e5f974a1b09fd3fc29a7942443deb5a030e1d4670820dd5a8"
+                },
+                {
+                  "label": "request:4:command",
+                  "sha256": "8438e4038bd48e39850a754ae9570947a76e9a2a91ae9c60efe60ccc97f61a26"
+                },
+                {
+                  "label": "request:5:world_tap_px",
+                  "sha256": "e1d462a9d93af71afa94c690d04f40f593f2862770fa98d12539149e7a9b9fec"
+                },
+                {
+                  "label": "request:6:world_tap_px",
+                  "sha256": "546ac63ecab464c83d31fe8ce8d5f4b5bca4c9d961780c611721413230afb9bb"
+                },
+                {
+                  "label": "request:7:world_tap_px",
+                  "sha256": "1bbb89ffeaeb5d395e8dd0a617baf1c0c95c7c239724950bd479c418ad889a2d"
+                },
+                {
+                  "label": "actual-direct-arrived",
+                  "sha256": "007cb1f584d1a5076cc28eced7ebab43a9dada0b94460d2c521a8b2e2f062d24"
+                },
+                {
+                  "label": "request:8:world_box_px",
+                  "sha256": "0d3d4652a134c3359b95af963aaf782a536fe4d061a527ca71e02be4a19e74a6"
+                },
+                {
+                  "label": "actual-own-box-selected",
+                  "sha256": "402bf5303d95cce839ae74c4098b1ee562aa47f9c3660c475b79f8042d3e2178"
+                },
+                {
+                  "label": "request:9:lifecycle",
+                  "sha256": "dca619270c0c0e098c8297cb73015aab8505912206064e61a18ee6e3984d6976"
+                },
+                {
+                  "label": "request:10:lifecycle",
+                  "sha256": "4b99d19941cf3d5c4303ff1bb3f5787068f2f6a053b68424529192fc16a0211d"
+                },
+                {
+                  "label": "request:11:lifecycle",
+                  "sha256": "c6fe1caf731e99a2d131de71369b2e24f38436abd6ccad804e7b6183c637b620"
+                },
+                {
+                  "label": "request:12:lifecycle",
+                  "sha256": "ca0c79a25c0d8845eb52aeffa64f59e67041cbabef56ac896e520f2e9231b5ec"
+                },
+                {
+                  "label": "request:13:lifecycle",
+                  "sha256": "e5fc0f37c07287d4226f3b265bc7e8d533fae4bbd5f24078d44b49e5329419c4"
+                },
+                {
+                  "label": "request:14:lifecycle",
+                  "sha256": "f7790c5028fb59a40efb69057edad9a86d39f0336cda5a504775d3f87c11dbd9"
+                },
+                {
+                  "label": "actual-save-terminal",
+                  "sha256": "215bb8e32d31a729d3dc1471120ea0f8f9585e49fc284034d6bcc864a3d57d28"
+                },
+                {
+                  "label": "request:15:lifecycle",
+                  "sha256": "fd70bc53cdf69eb1ba4c0486e47f36e1e5332bb67838a8919e01fd536cf2301c"
+                },
+                {
+                  "label": "request:16:lifecycle",
+                  "sha256": "8b1fbb9666a6f495fa1ac5a127cc954bc042a93710134ffc23ae062d80b386a9"
+                },
+                {
+                  "label": "request:17:lifecycle",
+                  "sha256": "8c0cb9a6715a2b175b9e551689c51bc8ed2a174014d6cc19f11eaaa64ba8b080"
+                },
+                {
+                  "label": "actual-resumed",
+                  "sha256": "427288bb70d67a554fef1094eec80f099864d00cf79069b0b4b0193196e154f7"
+                }
+              ],
+              "actual_core_trace_sha256": "2ece7ee085879797d334578e072682e638928817f6e8e15bf75a316ebd2ad88f",
+              "actual_draw_mask_trace": [
+                0,
+                0,
+                1048575,
+                0,
+                1048575,
+                0,
+                1048575,
+                0
+              ],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "dd4104cf0d3df0b789833abf50b3b9cd18e9495a2cdfc52f84d5917eff92f8b0",
+              "actual_saved_physical": {
+                "decoded_sha256": "acd8fb8bd872bb1f3a55e47f3df2583ce9ef559d15181df2d0062702880c7d73",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-2.json": "cfbe2e8c257875e62debd4e01e9d6cae35ac73644933dc9811322e8cb404920b"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-2.json",
+                "raw_sha256": "cfbe2e8c257875e62debd4e01e9d6cae35ac73644933dc9811322e8cb404920b"
+              },
+              "actual_saved_transport_sha256": "acd8fb8bd872bb1f3a55e47f3df2583ce9ef559d15181df2d0062702880c7d73"
+            }
+          },
+          "actual_stream_audit_sha256": "ebe566f04737560b1614d35dc59f3a31d6adcee5c0d51018111907d00fa468eb",
+          "actual_wire_summary": {
+            "actual_independent_recursive_json_wire_equal": true,
+            "actual_negative_probes": {
+              "actor_order_changed_rejected": true,
+              "boolean_actor_id_rejected": true,
+              "changed_camera_decimal_rejected": true,
+              "fog_wire_byte_changed_rejected": true,
+              "fractional_actor_id_rejected": true,
+              "missing_camera_field_rejected": true,
+              "unsafe_actor_id_rejected": true
+            },
+            "actual_physical_raw_sha256": "cfbe2e8c257875e62debd4e01e9d6cae35ac73644933dc9811322e8cb404920b",
+            "actual_post_resume_pre_camera_exact": {
+              "actual_live_stable_sha256": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+              "actual_normalized_prior_stable_sha256": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+              "actual_original_prior_stable_sha256": "5dbc5cbc2515cc7b6738d5ba7a7f0c85393405c5ac44be28b2af58d77e4fd605",
+              "actual_type_audit": {
+                "containers": 61,
+                "errors": [],
+                "exact_integer": 142,
+                "exact_other_scalar": 32,
+                "exact_wire_float": 48,
+                "float_binary_diff_but_wire_exact": 23,
+                "prior_float_normalized_to_live_int": 142
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_exact": {
+              "actual_live_stable_sha256": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+              "actual_normalized_prior_stable_sha256": "b3e63f3e0fabcf8fa68a8e5ba28c91d9cdd2095a133db1d4c732e841c337c3f0",
+              "actual_original_prior_stable_sha256": "5dbc5cbc2515cc7b6738d5ba7a7f0c85393405c5ac44be28b2af58d77e4fd605",
+              "actual_type_audit": {
+                "containers": 61,
+                "errors": [],
+                "exact_integer": 142,
+                "exact_other_scalar": 32,
+                "exact_wire_float": 48,
+                "float_binary_diff_but_wire_exact": 23,
+                "prior_float_normalized_to_live_int": 142
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_to_post_resume_exact_live_wire": true
+          },
+          "pair": "candidate-external"
+        }
+      ],
+      "actual_warm_and_cold_cross_arm_authority_exact": true,
+      "actual_warm_full_trace_exact": false
+    },
+    "4": {
+      "actual_cold_full_trace_exact": true,
+      "actual_original_warm_external_trace_exact": true,
+      "actual_separate_arms": [
+        {
+          "actual_artifact_id": 17903065000,
+          "actual_authority_presentation_audit_sha256": "9da9cebc028037504bea502ff4e7bc61b51196b68cdd71ad86ae7b85f8313342",
+          "actual_authority_trace_hashes": {
+            "continue": "1fb0cc6c94d4d3bb93ad66572e5b079f6e18dfa60baa4d5134f971360655b146",
+            "save": "aa1036471bc5b91ee3f2d76b0865a400e5c86f63302aa8b9be95a32358ac14d5"
+          },
+          "actual_outer_bytes": 1010798,
+          "actual_outer_sha256": "ad3ddc5c0bfb5ba2d4856062f786bee3861bf0738f0deca560d66d8ab2506a27",
+          "actual_overlay_receipt_sha256": "43404bd9ee9376b941a12b893b31bd3740a3b66a28d4eb23f7dba9a069861329",
+          "actual_receipts": {
+            "continue": {
+              "actual_checks": 26,
+              "actual_cold": {
+                "actual_distinct_process": true,
+                "actual_original_physical_path": "user://realm-session-civic-crossroads-timber-v1-4.json",
+                "actual_original_physical_raw_sha256": "e1e29818b85f827315117e3d319ead2e66e7ebcdc009a01dc69fa8e7f5528034",
+                "actual_original_saved_sha256": "c277a95c15f6ef068339d607b8fbc47715131d4c6d0445fab1ab739d808c066f",
+                "actual_physical_raw_sha256_after_resume": "e1e29818b85f827315117e3d319ead2e66e7ebcdc009a01dc69fa8e7f5528034",
+                "actual_resumed": true,
+                "actual_saved_bytes_unchanged": true
+              },
+              "actual_core_trace_rows": [
+                {
+                  "label": "request:1:lifecycle",
+                  "sha256": "32c8e7b5068f95c47bcd0b96421f230ff53c962c8b8b7873129086cfc85e52b2"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "ae00741ea438679764f78c83fc4c7c0a8fbd53d022b2486c3da0e74ce934ab12"
+                },
+                {
+                  "label": "actual-cold-resumed",
+                  "sha256": "b4dd016a5ede17e2e397a5982bda80dbd0dc6c42cc08cfca07968a27d6e3c168"
+                }
+              ],
+              "actual_core_trace_sha256": "bfab32e29e6bba324e8c2d1f118c0a1f04fa8f39019a87277510e3868e469f4d",
+              "actual_draw_mask_trace": [],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "2fa88d1e03ca2dc80555e0239f9abfe48c2f94264a7435005fcdfd7b89f06a21",
+              "actual_saved_physical": {
+                "decoded_sha256": "c277a95c15f6ef068339d607b8fbc47715131d4c6d0445fab1ab739d808c066f",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-4.json": "e1e29818b85f827315117e3d319ead2e66e7ebcdc009a01dc69fa8e7f5528034"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-4.json",
+                "raw_sha256": "e1e29818b85f827315117e3d319ead2e66e7ebcdc009a01dc69fa8e7f5528034"
+              },
+              "actual_saved_transport_sha256": "c277a95c15f6ef068339d607b8fbc47715131d4c6d0445fab1ab739d808c066f"
+            },
+            "save": {
+              "actual_checks": 103,
+              "actual_cold": {},
+              "actual_core_trace_rows": [
+                {
+                  "label": "actual-open",
+                  "sha256": "20cc275d22f8bf9cde67bd4e189119547dc458ce797903c9e55b6abc0100348d"
+                },
+                {
+                  "label": "request:1:tap_px",
+                  "sha256": "d4774a9e9cf73e7f9919f0a57d90a6ea690847be6f6a620185c5072aacee1347"
+                },
+                {
+                  "label": "request:2:tap_px",
+                  "sha256": "728e29bd37a56a05dd869ef8c377c3584eadda66215a197695092d2c6e248cc2"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "e92264b598188fd209c6629caec7983aba9ae5caa5946f870ea2b964e81fbf5c"
+                },
+                {
+                  "label": "request:3:camera",
+                  "sha256": "227845828156dd582e78e9642be0eabff52745e1674ae1d158d5edb5626da2ae"
+                },
+                {
+                  "label": "request:4:command",
+                  "sha256": "f1121b18b274760db22e3a465126d2bb5e555cbeab46c3831bb485073623338c"
+                },
+                {
+                  "label": "request:5:world_tap_px",
+                  "sha256": "1bbbf7d43562ee4a737cebe3e0c7f67217f81e7201bd93855b1caffe114219e5"
+                },
+                {
+                  "label": "request:6:world_tap_px",
+                  "sha256": "823d7756172f50bf98b879dc507ef6698d5469b75c12ae950d1ee868118a4a02"
+                },
+                {
+                  "label": "request:7:world_tap_px",
+                  "sha256": "c5dc7a6a9d287f15fa347f0ffa68ef72f26251435566fbe3f73d79757e727cc1"
+                },
+                {
+                  "label": "actual-direct-arrived",
+                  "sha256": "a420d3302e82ce9761d4b41248606d7688bb68a00f6e4c546bd65456d0f18b93"
+                },
+                {
+                  "label": "request:8:world_box_px",
+                  "sha256": "7459be566310ecb0b8b443c7b09f51ba30b1ba7d6718774864ae7e3cdadad23e"
+                },
+                {
+                  "label": "actual-own-box-selected",
+                  "sha256": "2d5537aece9b0f08589d9212b28cf07bf8743826c8defbf03b5296b7633290de"
+                },
+                {
+                  "label": "request:9:lifecycle",
+                  "sha256": "9c6ff318c357a2e908eb800156276c2b0aeb821042403474bcbae99335bc8612"
+                },
+                {
+                  "label": "request:10:lifecycle",
+                  "sha256": "cdcbb4e3dd3698ce0da6e6c99c2c64055fdb5570f4d8d04faa38782691179fba"
+                },
+                {
+                  "label": "request:11:lifecycle",
+                  "sha256": "ec9cd683d6d685970b621ece300feb50e2fca8803214758dc46e11153e708059"
+                },
+                {
+                  "label": "request:12:lifecycle",
+                  "sha256": "6db4c6b3115ef7541a3f9f910c37a6d3f4717a6aa0a83b164dfcc2255893fdac"
+                },
+                {
+                  "label": "request:13:lifecycle",
+                  "sha256": "76758ab91d5e4f563ed6d084a6578b1ed4f31649d20eaa2718c860031856fed0"
+                },
+                {
+                  "label": "request:14:lifecycle",
+                  "sha256": "0a227dbfac2b41e29cec415c5971be6a65b1089815835d2ec75dc6f70df91914"
+                },
+                {
+                  "label": "actual-save-terminal",
+                  "sha256": "66153494c2764bed08ad3fc16ab056b95901e0beca39ef138f3a1ae8ec382656"
+                },
+                {
+                  "label": "request:15:lifecycle",
+                  "sha256": "0e708145b2ace965f792214807af19ad7c4994203c86bec545c8708dae933442"
+                },
+                {
+                  "label": "request:16:lifecycle",
+                  "sha256": "b1e130f3d4c3bf6ffca1efa1bba3dd0d2fca77b139eb1563187fa71a1ccf3acf"
+                },
+                {
+                  "label": "request:17:lifecycle",
+                  "sha256": "8c6c89052b7101cdf49a89e286d642794ef7c8787a22ef824f2c9b761ef2e8a8"
+                },
+                {
+                  "label": "actual-resumed",
+                  "sha256": "c30a31297e8d50c0d606ed4d203a9c22360c29f484da82aaf48ad8e143f87151"
+                }
+              ],
+              "actual_core_trace_sha256": "450545ef3ed48333118dd697cc3d4a46c10a214ddfa7c78c30cf0eb6113748b5",
+              "actual_draw_mask_trace": [],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "17cfacaccc6c546ea46e6e853eac71f335eb6b0406316354839e7e48c32567ec",
+              "actual_saved_physical": {
+                "decoded_sha256": "c277a95c15f6ef068339d607b8fbc47715131d4c6d0445fab1ab739d808c066f",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-4.json": "e1e29818b85f827315117e3d319ead2e66e7ebcdc009a01dc69fa8e7f5528034"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-4.json",
+                "raw_sha256": "e1e29818b85f827315117e3d319ead2e66e7ebcdc009a01dc69fa8e7f5528034"
+              },
+              "actual_saved_transport_sha256": "c277a95c15f6ef068339d607b8fbc47715131d4c6d0445fab1ab739d808c066f"
+            }
+          },
+          "actual_stream_audit_sha256": "fd9919d931e0ee187f697fdaa630c259d89a851b2cd609e5c9979ceb0e69456c",
+          "actual_wire_summary": {
+            "actual_independent_recursive_json_wire_equal": true,
+            "actual_negative_probes": {
+              "actor_order_changed_rejected": true,
+              "boolean_actor_id_rejected": true,
+              "changed_camera_decimal_rejected": true,
+              "fog_wire_byte_changed_rejected": true,
+              "fractional_actor_id_rejected": true,
+              "missing_camera_field_rejected": true,
+              "unsafe_actor_id_rejected": true
+            },
+            "actual_physical_raw_sha256": "e1e29818b85f827315117e3d319ead2e66e7ebcdc009a01dc69fa8e7f5528034",
+            "actual_post_resume_pre_camera_exact": {
+              "actual_live_stable_sha256": "c999a2656c98c19c3d0b35abd7a3b63f4a42343cb19bd52e06993249cdfef7a4",
+              "actual_normalized_prior_stable_sha256": "c999a2656c98c19c3d0b35abd7a3b63f4a42343cb19bd52e06993249cdfef7a4",
+              "actual_original_prior_stable_sha256": "8b9e7c193bc0dc9244c361d5d08f5c70a6a6a7d1942592cd65561f424e64573f",
+              "actual_type_audit": {
+                "containers": 137,
+                "errors": [],
+                "exact_integer": 316,
+                "exact_other_scalar": 62,
+                "exact_wire_float": 94,
+                "float_binary_diff_but_wire_exact": 40,
+                "prior_float_normalized_to_live_int": 316
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_exact": {
+              "actual_live_stable_sha256": "c999a2656c98c19c3d0b35abd7a3b63f4a42343cb19bd52e06993249cdfef7a4",
+              "actual_normalized_prior_stable_sha256": "c999a2656c98c19c3d0b35abd7a3b63f4a42343cb19bd52e06993249cdfef7a4",
+              "actual_original_prior_stable_sha256": "8b9e7c193bc0dc9244c361d5d08f5c70a6a6a7d1942592cd65561f424e64573f",
+              "actual_type_audit": {
+                "containers": 137,
+                "errors": [],
+                "exact_integer": 316,
+                "exact_other_scalar": 62,
+                "exact_wire_float": 94,
+                "float_binary_diff_but_wire_exact": 40,
+                "prior_float_normalized_to_live_int": 316
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_to_post_resume_exact_live_wire": true
+          },
+          "pair": "official-native"
+        },
+        {
+          "actual_artifact_id": 17902162366,
+          "actual_authority_presentation_audit_sha256": "1cbac6e9034aa959cd3617796d54f44e727fc8938cd413f60e47e0410ab9a77b",
+          "actual_authority_trace_hashes": {
+            "continue": "1fb0cc6c94d4d3bb93ad66572e5b079f6e18dfa60baa4d5134f971360655b146",
+            "save": "aa1036471bc5b91ee3f2d76b0865a400e5c86f63302aa8b9be95a32358ac14d5"
+          },
+          "actual_outer_bytes": 1010805,
+          "actual_outer_sha256": "a4d52118b2b6a40a46d3124af8bd03f7ede69e697f35a1c549d5c41df14c1566",
+          "actual_overlay_receipt_sha256": "d8e8d5b99c1399a2fdb6538bbe722de4148d4c91dc3aca56a95847fabc28ea6d",
+          "actual_receipts": {
+            "continue": {
+              "actual_checks": 26,
+              "actual_cold": {
+                "actual_distinct_process": true,
+                "actual_original_physical_path": "user://realm-session-civic-crossroads-timber-v1-4.json",
+                "actual_original_physical_raw_sha256": "b87690187f0c91e6d624704f3a145c1f75f9c61ab0e22aeeacba360ae10f7569",
+                "actual_original_saved_sha256": "29ae302edaf9403cd11e55a92ecb7833f73cb430c3acd29b6cad4d24978a9664",
+                "actual_physical_raw_sha256_after_resume": "b87690187f0c91e6d624704f3a145c1f75f9c61ab0e22aeeacba360ae10f7569",
+                "actual_resumed": true,
+                "actual_saved_bytes_unchanged": true
+              },
+              "actual_core_trace_rows": [
+                {
+                  "label": "request:1:lifecycle",
+                  "sha256": "32c8e7b5068f95c47bcd0b96421f230ff53c962c8b8b7873129086cfc85e52b2"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "ae00741ea438679764f78c83fc4c7c0a8fbd53d022b2486c3da0e74ce934ab12"
+                },
+                {
+                  "label": "actual-cold-resumed",
+                  "sha256": "b4dd016a5ede17e2e397a5982bda80dbd0dc6c42cc08cfca07968a27d6e3c168"
+                }
+              ],
+              "actual_core_trace_sha256": "bfab32e29e6bba324e8c2d1f118c0a1f04fa8f39019a87277510e3868e469f4d",
+              "actual_draw_mask_trace": [],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "f16c82145a4bd0ff990941c0e6b7f9ccecd26bb1d4448264ff8c069048494f03",
+              "actual_saved_physical": {
+                "decoded_sha256": "29ae302edaf9403cd11e55a92ecb7833f73cb430c3acd29b6cad4d24978a9664",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-4.json": "b87690187f0c91e6d624704f3a145c1f75f9c61ab0e22aeeacba360ae10f7569"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-4.json",
+                "raw_sha256": "b87690187f0c91e6d624704f3a145c1f75f9c61ab0e22aeeacba360ae10f7569"
+              },
+              "actual_saved_transport_sha256": "29ae302edaf9403cd11e55a92ecb7833f73cb430c3acd29b6cad4d24978a9664"
+            },
+            "save": {
+              "actual_checks": 103,
+              "actual_cold": {},
+              "actual_core_trace_rows": [
+                {
+                  "label": "actual-open",
+                  "sha256": "20cc275d22f8bf9cde67bd4e189119547dc458ce797903c9e55b6abc0100348d"
+                },
+                {
+                  "label": "request:1:tap_px",
+                  "sha256": "d4774a9e9cf73e7f9919f0a57d90a6ea690847be6f6a620185c5072aacee1347"
+                },
+                {
+                  "label": "request:2:tap_px",
+                  "sha256": "728e29bd37a56a05dd869ef8c377c3584eadda66215a197695092d2c6e248cc2"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "e92264b598188fd209c6629caec7983aba9ae5caa5946f870ea2b964e81fbf5c"
+                },
+                {
+                  "label": "request:3:camera",
+                  "sha256": "227845828156dd582e78e9642be0eabff52745e1674ae1d158d5edb5626da2ae"
+                },
+                {
+                  "label": "request:4:command",
+                  "sha256": "f1121b18b274760db22e3a465126d2bb5e555cbeab46c3831bb485073623338c"
+                },
+                {
+                  "label": "request:5:world_tap_px",
+                  "sha256": "1bbbf7d43562ee4a737cebe3e0c7f67217f81e7201bd93855b1caffe114219e5"
+                },
+                {
+                  "label": "request:6:world_tap_px",
+                  "sha256": "823d7756172f50bf98b879dc507ef6698d5469b75c12ae950d1ee868118a4a02"
+                },
+                {
+                  "label": "request:7:world_tap_px",
+                  "sha256": "c5dc7a6a9d287f15fa347f0ffa68ef72f26251435566fbe3f73d79757e727cc1"
+                },
+                {
+                  "label": "actual-direct-arrived",
+                  "sha256": "a420d3302e82ce9761d4b41248606d7688bb68a00f6e4c546bd65456d0f18b93"
+                },
+                {
+                  "label": "request:8:world_box_px",
+                  "sha256": "7459be566310ecb0b8b443c7b09f51ba30b1ba7d6718774864ae7e3cdadad23e"
+                },
+                {
+                  "label": "actual-own-box-selected",
+                  "sha256": "2d5537aece9b0f08589d9212b28cf07bf8743826c8defbf03b5296b7633290de"
+                },
+                {
+                  "label": "request:9:lifecycle",
+                  "sha256": "9c6ff318c357a2e908eb800156276c2b0aeb821042403474bcbae99335bc8612"
+                },
+                {
+                  "label": "request:10:lifecycle",
+                  "sha256": "cdcbb4e3dd3698ce0da6e6c99c2c64055fdb5570f4d8d04faa38782691179fba"
+                },
+                {
+                  "label": "request:11:lifecycle",
+                  "sha256": "ec9cd683d6d685970b621ece300feb50e2fca8803214758dc46e11153e708059"
+                },
+                {
+                  "label": "request:12:lifecycle",
+                  "sha256": "6db4c6b3115ef7541a3f9f910c37a6d3f4717a6aa0a83b164dfcc2255893fdac"
+                },
+                {
+                  "label": "request:13:lifecycle",
+                  "sha256": "76758ab91d5e4f563ed6d084a6578b1ed4f31649d20eaa2718c860031856fed0"
+                },
+                {
+                  "label": "request:14:lifecycle",
+                  "sha256": "0a227dbfac2b41e29cec415c5971be6a65b1089815835d2ec75dc6f70df91914"
+                },
+                {
+                  "label": "actual-save-terminal",
+                  "sha256": "66153494c2764bed08ad3fc16ab056b95901e0beca39ef138f3a1ae8ec382656"
+                },
+                {
+                  "label": "request:15:lifecycle",
+                  "sha256": "0e708145b2ace965f792214807af19ad7c4994203c86bec545c8708dae933442"
+                },
+                {
+                  "label": "request:16:lifecycle",
+                  "sha256": "b1e130f3d4c3bf6ffca1efa1bba3dd0d2fca77b139eb1563187fa71a1ccf3acf"
+                },
+                {
+                  "label": "request:17:lifecycle",
+                  "sha256": "8c6c89052b7101cdf49a89e286d642794ef7c8787a22ef824f2c9b761ef2e8a8"
+                },
+                {
+                  "label": "actual-resumed",
+                  "sha256": "c30a31297e8d50c0d606ed4d203a9c22360c29f484da82aaf48ad8e143f87151"
+                }
+              ],
+              "actual_core_trace_sha256": "450545ef3ed48333118dd697cc3d4a46c10a214ddfa7c78c30cf0eb6113748b5",
+              "actual_draw_mask_trace": [],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "922eeda1072cf1d6aeacfc0ba59815ebd8e245bd328341f0a939ceb367bfffdb",
+              "actual_saved_physical": {
+                "decoded_sha256": "29ae302edaf9403cd11e55a92ecb7833f73cb430c3acd29b6cad4d24978a9664",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-4.json": "b87690187f0c91e6d624704f3a145c1f75f9c61ab0e22aeeacba360ae10f7569"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-4.json",
+                "raw_sha256": "b87690187f0c91e6d624704f3a145c1f75f9c61ab0e22aeeacba360ae10f7569"
+              },
+              "actual_saved_transport_sha256": "29ae302edaf9403cd11e55a92ecb7833f73cb430c3acd29b6cad4d24978a9664"
+            }
+          },
+          "actual_stream_audit_sha256": "ce78e691679aa6c54a01471f069375dbf35892b38e7540de738c078f306d914e",
+          "actual_wire_summary": {
+            "actual_independent_recursive_json_wire_equal": true,
+            "actual_negative_probes": {
+              "actor_order_changed_rejected": true,
+              "boolean_actor_id_rejected": true,
+              "changed_camera_decimal_rejected": true,
+              "fog_wire_byte_changed_rejected": true,
+              "fractional_actor_id_rejected": true,
+              "missing_camera_field_rejected": true,
+              "unsafe_actor_id_rejected": true
+            },
+            "actual_physical_raw_sha256": "b87690187f0c91e6d624704f3a145c1f75f9c61ab0e22aeeacba360ae10f7569",
+            "actual_post_resume_pre_camera_exact": {
+              "actual_live_stable_sha256": "c999a2656c98c19c3d0b35abd7a3b63f4a42343cb19bd52e06993249cdfef7a4",
+              "actual_normalized_prior_stable_sha256": "c999a2656c98c19c3d0b35abd7a3b63f4a42343cb19bd52e06993249cdfef7a4",
+              "actual_original_prior_stable_sha256": "8b9e7c193bc0dc9244c361d5d08f5c70a6a6a7d1942592cd65561f424e64573f",
+              "actual_type_audit": {
+                "containers": 137,
+                "errors": [],
+                "exact_integer": 316,
+                "exact_other_scalar": 62,
+                "exact_wire_float": 94,
+                "float_binary_diff_but_wire_exact": 40,
+                "prior_float_normalized_to_live_int": 316
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_exact": {
+              "actual_live_stable_sha256": "c999a2656c98c19c3d0b35abd7a3b63f4a42343cb19bd52e06993249cdfef7a4",
+              "actual_normalized_prior_stable_sha256": "c999a2656c98c19c3d0b35abd7a3b63f4a42343cb19bd52e06993249cdfef7a4",
+              "actual_original_prior_stable_sha256": "8b9e7c193bc0dc9244c361d5d08f5c70a6a6a7d1942592cd65561f424e64573f",
+              "actual_type_audit": {
+                "containers": 137,
+                "errors": [],
+                "exact_integer": 316,
+                "exact_other_scalar": 62,
+                "exact_wire_float": 94,
+                "float_binary_diff_but_wire_exact": 40,
+                "prior_float_normalized_to_live_int": 316
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_to_post_resume_exact_live_wire": true
+          },
+          "pair": "candidate-native"
+        },
+        {
+          "actual_artifact_id": 17902860526,
+          "actual_authority_presentation_audit_sha256": "298bdf87f0d9eb32c45089c8b6ff697582984572e072da7b6101a657e570c236",
+          "actual_authority_trace_hashes": {
+            "continue": "1fb0cc6c94d4d3bb93ad66572e5b079f6e18dfa60baa4d5134f971360655b146",
+            "save": "aa1036471bc5b91ee3f2d76b0865a400e5c86f63302aa8b9be95a32358ac14d5"
+          },
+          "actual_outer_bytes": 1012318,
+          "actual_outer_sha256": "718bee0f96c0c154ee11a7d44e2c52a50990faba832b4e66dd835266cb9bb656",
+          "actual_overlay_receipt_sha256": "d8e8d5b99c1399a2fdb6538bbe722de4148d4c91dc3aca56a95847fabc28ea6d",
+          "actual_receipts": {
+            "continue": {
+              "actual_checks": 27,
+              "actual_cold": {
+                "actual_distinct_process": true,
+                "actual_original_physical_path": "user://realm-session-civic-crossroads-timber-v1-4.json",
+                "actual_original_physical_raw_sha256": "8993319eca1e7270feed16af7f52f481d7f96674d7aab72b9aead5184c3cc66a",
+                "actual_original_saved_sha256": "9aa28272337ae45fae6b76ee138fe02294dc2d56d41ffc36ef45584a782a61a6",
+                "actual_physical_raw_sha256_after_resume": "8993319eca1e7270feed16af7f52f481d7f96674d7aab72b9aead5184c3cc66a",
+                "actual_resumed": true,
+                "actual_saved_bytes_unchanged": true
+              },
+              "actual_core_trace_rows": [
+                {
+                  "label": "request:1:lifecycle",
+                  "sha256": "32c8e7b5068f95c47bcd0b96421f230ff53c962c8b8b7873129086cfc85e52b2"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "ae00741ea438679764f78c83fc4c7c0a8fbd53d022b2486c3da0e74ce934ab12"
+                },
+                {
+                  "label": "actual-cold-resumed",
+                  "sha256": "b4dd016a5ede17e2e397a5982bda80dbd0dc6c42cc08cfca07968a27d6e3c168"
+                }
+              ],
+              "actual_core_trace_sha256": "bfab32e29e6bba324e8c2d1f118c0a1f04fa8f39019a87277510e3868e469f4d",
+              "actual_draw_mask_trace": [
+                0
+              ],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "542958bf0b291834ac02abc7fc744d5567d4bc5d85bdb27208223cf8a70568c2",
+              "actual_saved_physical": {
+                "decoded_sha256": "9aa28272337ae45fae6b76ee138fe02294dc2d56d41ffc36ef45584a782a61a6",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-4.json": "8993319eca1e7270feed16af7f52f481d7f96674d7aab72b9aead5184c3cc66a"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-4.json",
+                "raw_sha256": "8993319eca1e7270feed16af7f52f481d7f96674d7aab72b9aead5184c3cc66a"
+              },
+              "actual_saved_transport_sha256": "9aa28272337ae45fae6b76ee138fe02294dc2d56d41ffc36ef45584a782a61a6"
+            },
+            "save": {
+              "actual_checks": 111,
+              "actual_cold": {},
+              "actual_core_trace_rows": [
+                {
+                  "label": "actual-open",
+                  "sha256": "20cc275d22f8bf9cde67bd4e189119547dc458ce797903c9e55b6abc0100348d"
+                },
+                {
+                  "label": "request:1:tap_px",
+                  "sha256": "d4774a9e9cf73e7f9919f0a57d90a6ea690847be6f6a620185c5072aacee1347"
+                },
+                {
+                  "label": "request:2:tap_px",
+                  "sha256": "728e29bd37a56a05dd869ef8c377c3584eadda66215a197695092d2c6e248cc2"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "e92264b598188fd209c6629caec7983aba9ae5caa5946f870ea2b964e81fbf5c"
+                },
+                {
+                  "label": "request:3:camera",
+                  "sha256": "227845828156dd582e78e9642be0eabff52745e1674ae1d158d5edb5626da2ae"
+                },
+                {
+                  "label": "request:4:command",
+                  "sha256": "f1121b18b274760db22e3a465126d2bb5e555cbeab46c3831bb485073623338c"
+                },
+                {
+                  "label": "request:5:world_tap_px",
+                  "sha256": "1bbbf7d43562ee4a737cebe3e0c7f67217f81e7201bd93855b1caffe114219e5"
+                },
+                {
+                  "label": "request:6:world_tap_px",
+                  "sha256": "823d7756172f50bf98b879dc507ef6698d5469b75c12ae950d1ee868118a4a02"
+                },
+                {
+                  "label": "request:7:world_tap_px",
+                  "sha256": "c5dc7a6a9d287f15fa347f0ffa68ef72f26251435566fbe3f73d79757e727cc1"
+                },
+                {
+                  "label": "actual-direct-arrived",
+                  "sha256": "a420d3302e82ce9761d4b41248606d7688bb68a00f6e4c546bd65456d0f18b93"
+                },
+                {
+                  "label": "request:8:world_box_px",
+                  "sha256": "7459be566310ecb0b8b443c7b09f51ba30b1ba7d6718774864ae7e3cdadad23e"
+                },
+                {
+                  "label": "actual-own-box-selected",
+                  "sha256": "2d5537aece9b0f08589d9212b28cf07bf8743826c8defbf03b5296b7633290de"
+                },
+                {
+                  "label": "request:9:lifecycle",
+                  "sha256": "9c6ff318c357a2e908eb800156276c2b0aeb821042403474bcbae99335bc8612"
+                },
+                {
+                  "label": "request:10:lifecycle",
+                  "sha256": "cdcbb4e3dd3698ce0da6e6c99c2c64055fdb5570f4d8d04faa38782691179fba"
+                },
+                {
+                  "label": "request:11:lifecycle",
+                  "sha256": "ec9cd683d6d685970b621ece300feb50e2fca8803214758dc46e11153e708059"
+                },
+                {
+                  "label": "request:12:lifecycle",
+                  "sha256": "6db4c6b3115ef7541a3f9f910c37a6d3f4717a6aa0a83b164dfcc2255893fdac"
+                },
+                {
+                  "label": "request:13:lifecycle",
+                  "sha256": "76758ab91d5e4f563ed6d084a6578b1ed4f31649d20eaa2718c860031856fed0"
+                },
+                {
+                  "label": "request:14:lifecycle",
+                  "sha256": "0a227dbfac2b41e29cec415c5971be6a65b1089815835d2ec75dc6f70df91914"
+                },
+                {
+                  "label": "actual-save-terminal",
+                  "sha256": "66153494c2764bed08ad3fc16ab056b95901e0beca39ef138f3a1ae8ec382656"
+                },
+                {
+                  "label": "request:15:lifecycle",
+                  "sha256": "0e708145b2ace965f792214807af19ad7c4994203c86bec545c8708dae933442"
+                },
+                {
+                  "label": "request:16:lifecycle",
+                  "sha256": "b1e130f3d4c3bf6ffca1efa1bba3dd0d2fca77b139eb1563187fa71a1ccf3acf"
+                },
+                {
+                  "label": "request:17:lifecycle",
+                  "sha256": "8c6c89052b7101cdf49a89e286d642794ef7c8787a22ef824f2c9b761ef2e8a8"
+                },
+                {
+                  "label": "actual-resumed",
+                  "sha256": "c30a31297e8d50c0d606ed4d203a9c22360c29f484da82aaf48ad8e143f87151"
+                }
+              ],
+              "actual_core_trace_sha256": "450545ef3ed48333118dd697cc3d4a46c10a214ddfa7c78c30cf0eb6113748b5",
+              "actual_draw_mask_trace": [
+                0,
+                0,
+                1048575,
+                0,
+                1048575,
+                0,
+                1048575,
+                0
+              ],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "046c3becaa3b0afb3f631e8ff9fee8aeb0d00baad3bdbb4cfde827892175972e",
+              "actual_saved_physical": {
+                "decoded_sha256": "9aa28272337ae45fae6b76ee138fe02294dc2d56d41ffc36ef45584a782a61a6",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-4.json": "8993319eca1e7270feed16af7f52f481d7f96674d7aab72b9aead5184c3cc66a"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-4.json",
+                "raw_sha256": "8993319eca1e7270feed16af7f52f481d7f96674d7aab72b9aead5184c3cc66a"
+              },
+              "actual_saved_transport_sha256": "9aa28272337ae45fae6b76ee138fe02294dc2d56d41ffc36ef45584a782a61a6"
+            }
+          },
+          "actual_stream_audit_sha256": "6ce48ce64396c4af94f987b442415f14658ac9511e69342e52d9af6010ac7ca8",
+          "actual_wire_summary": {
+            "actual_independent_recursive_json_wire_equal": true,
+            "actual_negative_probes": {
+              "actor_order_changed_rejected": true,
+              "boolean_actor_id_rejected": true,
+              "changed_camera_decimal_rejected": true,
+              "fog_wire_byte_changed_rejected": true,
+              "fractional_actor_id_rejected": true,
+              "missing_camera_field_rejected": true,
+              "unsafe_actor_id_rejected": true
+            },
+            "actual_physical_raw_sha256": "8993319eca1e7270feed16af7f52f481d7f96674d7aab72b9aead5184c3cc66a",
+            "actual_post_resume_pre_camera_exact": {
+              "actual_live_stable_sha256": "c999a2656c98c19c3d0b35abd7a3b63f4a42343cb19bd52e06993249cdfef7a4",
+              "actual_normalized_prior_stable_sha256": "c999a2656c98c19c3d0b35abd7a3b63f4a42343cb19bd52e06993249cdfef7a4",
+              "actual_original_prior_stable_sha256": "8b9e7c193bc0dc9244c361d5d08f5c70a6a6a7d1942592cd65561f424e64573f",
+              "actual_type_audit": {
+                "containers": 137,
+                "errors": [],
+                "exact_integer": 316,
+                "exact_other_scalar": 62,
+                "exact_wire_float": 94,
+                "float_binary_diff_but_wire_exact": 40,
+                "prior_float_normalized_to_live_int": 316
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_exact": {
+              "actual_live_stable_sha256": "c999a2656c98c19c3d0b35abd7a3b63f4a42343cb19bd52e06993249cdfef7a4",
+              "actual_normalized_prior_stable_sha256": "c999a2656c98c19c3d0b35abd7a3b63f4a42343cb19bd52e06993249cdfef7a4",
+              "actual_original_prior_stable_sha256": "8b9e7c193bc0dc9244c361d5d08f5c70a6a6a7d1942592cd65561f424e64573f",
+              "actual_type_audit": {
+                "containers": 137,
+                "errors": [],
+                "exact_integer": 316,
+                "exact_other_scalar": 62,
+                "exact_wire_float": 94,
+                "float_binary_diff_but_wire_exact": 40,
+                "prior_float_normalized_to_live_int": 316
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_to_post_resume_exact_live_wire": true
+          },
+          "pair": "candidate-external"
+        }
+      ],
+      "actual_warm_and_cold_cross_arm_authority_exact": true,
+      "actual_warm_full_trace_exact": true
+    },
+    "6": {
+      "actual_cold_full_trace_exact": true,
+      "actual_original_warm_external_trace_exact": true,
+      "actual_separate_arms": [
+        {
+          "actual_artifact_id": 17902616047,
+          "actual_authority_presentation_audit_sha256": "ce0ba40105fd5d56c9c81075c752e0fc20db5b2853fb534a1dbf5b41d6f755a7",
+          "actual_authority_trace_hashes": {
+            "continue": "c5222c69b1dcecb426dcdaf0abeb1812d27ada38d7606b1b44c5f894df614285",
+            "save": "cebba60636eba263cc6da37fcacdf81fc87dfcc6eaf84125b9307531328729de"
+          },
+          "actual_outer_bytes": 718652,
+          "actual_outer_sha256": "946c44e04f20f52d461d7951b87b876a971001d304dbcf0261326df7bb1eee77",
+          "actual_overlay_receipt_sha256": "43404bd9ee9376b941a12b893b31bd3740a3b66a28d4eb23f7dba9a069861329",
+          "actual_receipts": {
+            "continue": {
+              "actual_checks": 26,
+              "actual_cold": {
+                "actual_distinct_process": true,
+                "actual_original_physical_path": "user://realm-session-civic-crossroads-timber-v1-6.json",
+                "actual_original_physical_raw_sha256": "5601cc869b3b1325e08b1043830247b6ac96957c937cddf6de9d74111c2ead8c",
+                "actual_original_saved_sha256": "34db7435000db05fd2c72c4a203c0f73c40687ce158afd08c17efa84dd451039",
+                "actual_physical_raw_sha256_after_resume": "5601cc869b3b1325e08b1043830247b6ac96957c937cddf6de9d74111c2ead8c",
+                "actual_resumed": true,
+                "actual_saved_bytes_unchanged": true
+              },
+              "actual_core_trace_rows": [
+                {
+                  "label": "request:1:lifecycle",
+                  "sha256": "80d3f04e6a94e518ca465c5eea641eb26160d36064ec49cd61952d0ce6663362"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "be635b0a7a619e66a7c669ddd772c22cfd83b2cc86f01c42f6ec44bc75ae1b29"
+                },
+                {
+                  "label": "actual-cold-resumed",
+                  "sha256": "1b17298c2f9ac8f74464e3d3027f1008b5a6fb81ec5db3e8648bd4ecd6e405ea"
+                }
+              ],
+              "actual_core_trace_sha256": "dec3338da731e0033120307f2eb05e2680be5c8a8bccb6cc2c086796b4139762",
+              "actual_draw_mask_trace": [],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "dfda70800cb6a6fd36a217e183570b7f8b8b02184142b09816c4ee29705d0ed1",
+              "actual_saved_physical": {
+                "decoded_sha256": "34db7435000db05fd2c72c4a203c0f73c40687ce158afd08c17efa84dd451039",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-6.json": "5601cc869b3b1325e08b1043830247b6ac96957c937cddf6de9d74111c2ead8c"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-6.json",
+                "raw_sha256": "5601cc869b3b1325e08b1043830247b6ac96957c937cddf6de9d74111c2ead8c"
+              },
+              "actual_saved_transport_sha256": "34db7435000db05fd2c72c4a203c0f73c40687ce158afd08c17efa84dd451039"
+            },
+            "save": {
+              "actual_checks": 121,
+              "actual_cold": {},
+              "actual_core_trace_rows": [
+                {
+                  "label": "actual-open",
+                  "sha256": "7e6857428997e1612988121566fa9875cf562b2bb152b09c5d679529830d9743"
+                },
+                {
+                  "label": "request:1:tap_px",
+                  "sha256": "22cfc4c00185188cb2a0ce2296b94a104ad5f7ae31ba7badbb84983b48e4fbe4"
+                },
+                {
+                  "label": "request:2:tap_px",
+                  "sha256": "7bc8bb3479c18951466fee5a8e6393ed0a074782f5946d135883119e4c8dccc4"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "ea93f5a4daeb78d05be97719c698be89b025a25553691d3852a511c9ba3b1883"
+                },
+                {
+                  "label": "request:3:camera",
+                  "sha256": "4d448faf736fe56b3ca254ff8272360dae6495299bf762f6d9bd9f2fddcd322b"
+                },
+                {
+                  "label": "request:4:command",
+                  "sha256": "da21425d08db87aeda96f0602dbafc761c1676fa9d7b68b6f2f1354cbbc72d93"
+                },
+                {
+                  "label": "request:5:world_tap_px",
+                  "sha256": "02c60786a14cfe642c3fdafbad4d0f5580ed0dc26dc81cd4edb2360988269d5c"
+                },
+                {
+                  "label": "request:6:world_tap_px",
+                  "sha256": "b1294058759d9cba069a6f5a6b6b5e36d5474902e9e48f1af3eec989e78e454f"
+                },
+                {
+                  "label": "request:7:world_tap_px",
+                  "sha256": "386fd2a9886bc512a7029028bef94213d8e294c831571b974c8de89d0ca82b61"
+                },
+                {
+                  "label": "actual-direct-arrived",
+                  "sha256": "821ddce2cc1a5147c08970f6d6fb88392648428b0febcfc9104a02c65c5bbb8b"
+                },
+                {
+                  "label": "request:8:world_box_px",
+                  "sha256": "beeb7c4f41751e152e318e06ded4963b62553cda7b1c08655f5f93aebe521c9e"
+                },
+                {
+                  "label": "actual-own-box-selected",
+                  "sha256": "060ff8ab4a2d7f25d39f185cbe23bf6c1e74fc98a5bf357f916ed444be718b76"
+                },
+                {
+                  "label": "request:9:lifecycle",
+                  "sha256": "64eac0fc6c4fc4a02b8cc77be5ea7bc11c20bbfc31efac1aa81e40df6b2ce262"
+                },
+                {
+                  "label": "request:10:lifecycle",
+                  "sha256": "93913c43100cde0270ac6209b8d29596ca188030e36f01817a2183d92afc8430"
+                },
+                {
+                  "label": "request:11:lifecycle",
+                  "sha256": "5b3b982d7b2eb15a9c46b66fb0d7ea652a7a0d1839ae693822c7a33bd1bdaf99"
+                },
+                {
+                  "label": "request:12:lifecycle",
+                  "sha256": "184933b093831fc0ca025e9a50aaa6f3e1d0341cc5721aa2c3ca009db9749d35"
+                },
+                {
+                  "label": "request:13:lifecycle",
+                  "sha256": "10cf359987be48c80be895ffdaa56c0a57e94f9febff270019bbf448d84cf44d"
+                },
+                {
+                  "label": "request:14:lifecycle",
+                  "sha256": "f3fb4c26893e4a5c8b4bc4d70d5756bf806dd40834879aa9913a2d21e0fd5780"
+                },
+                {
+                  "label": "actual-save-terminal",
+                  "sha256": "7ba4fb4caa9fb52634efa92f030a376d64f7ddd6727634e231e4db30df41aa19"
+                },
+                {
+                  "label": "request:15:lifecycle",
+                  "sha256": "fd4679daff04c75c007647f873f03e898a0c8fcf7ab5d74ad258de8cef0d933a"
+                },
+                {
+                  "label": "request:16:lifecycle",
+                  "sha256": "4033e624656541d87123c018281d63f19961161e835e28705819f46072acf797"
+                },
+                {
+                  "label": "request:17:lifecycle",
+                  "sha256": "fd1321cc05748bcce84fb01fd6eac1ab14208f0fbe992862d1875fba285cfa7b"
+                },
+                {
+                  "label": "actual-resumed",
+                  "sha256": "a8eba2669db4fa169b317658c867e9cf0e9b0612d6b424a3de450a86fa98fb35"
+                }
+              ],
+              "actual_core_trace_sha256": "f038dd5ea1f69271b5665e2493dbe65fb10e8ed468cb09278d7fced98da63d7d",
+              "actual_draw_mask_trace": [],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "0b85f7161c4036345c96f38bdb6d9d01b524716103c51f46d87f80f95929b3b5",
+              "actual_saved_physical": {
+                "decoded_sha256": "34db7435000db05fd2c72c4a203c0f73c40687ce158afd08c17efa84dd451039",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-6.json": "5601cc869b3b1325e08b1043830247b6ac96957c937cddf6de9d74111c2ead8c"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-6.json",
+                "raw_sha256": "5601cc869b3b1325e08b1043830247b6ac96957c937cddf6de9d74111c2ead8c"
+              },
+              "actual_saved_transport_sha256": "34db7435000db05fd2c72c4a203c0f73c40687ce158afd08c17efa84dd451039"
+            }
+          },
+          "actual_stream_audit_sha256": "de6db30b16f19fc3db5746d8ea4e97f2d5d721adfb5669208b05b4c561a2d479",
+          "actual_wire_summary": {
+            "actual_independent_recursive_json_wire_equal": true,
+            "actual_negative_probes": {
+              "actor_order_changed_rejected": true,
+              "boolean_actor_id_rejected": true,
+              "changed_camera_decimal_rejected": true,
+              "fog_wire_byte_changed_rejected": true,
+              "fractional_actor_id_rejected": true,
+              "missing_camera_field_rejected": true,
+              "unsafe_actor_id_rejected": true
+            },
+            "actual_physical_raw_sha256": "5601cc869b3b1325e08b1043830247b6ac96957c937cddf6de9d74111c2ead8c",
+            "actual_post_resume_pre_camera_exact": {
+              "actual_live_stable_sha256": "512dfaa7a97f36991c3315522e56429c20dda716d53ecc4af4f52c664683414e",
+              "actual_normalized_prior_stable_sha256": "512dfaa7a97f36991c3315522e56429c20dda716d53ecc4af4f52c664683414e",
+              "actual_original_prior_stable_sha256": "904db848f8c10f1a0d6caaee4edf0e7a53b7cc66262b54d3cb76b37a13eea8ed",
+              "actual_type_audit": {
+                "containers": 209,
+                "errors": [],
+                "exact_integer": 482,
+                "exact_other_scalar": 92,
+                "exact_wire_float": 140,
+                "float_binary_diff_but_wire_exact": 59,
+                "prior_float_normalized_to_live_int": 482
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_exact": {
+              "actual_live_stable_sha256": "512dfaa7a97f36991c3315522e56429c20dda716d53ecc4af4f52c664683414e",
+              "actual_normalized_prior_stable_sha256": "512dfaa7a97f36991c3315522e56429c20dda716d53ecc4af4f52c664683414e",
+              "actual_original_prior_stable_sha256": "904db848f8c10f1a0d6caaee4edf0e7a53b7cc66262b54d3cb76b37a13eea8ed",
+              "actual_type_audit": {
+                "containers": 209,
+                "errors": [],
+                "exact_integer": 482,
+                "exact_other_scalar": 92,
+                "exact_wire_float": 140,
+                "float_binary_diff_but_wire_exact": 59,
+                "prior_float_normalized_to_live_int": 482
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_to_post_resume_exact_live_wire": true
+          },
+          "pair": "official-native"
+        },
+        {
+          "actual_artifact_id": 17902700910,
+          "actual_authority_presentation_audit_sha256": "bc4c9cbafdef5654fff3b2fb5a155a658e472f3f06b3982bfdc4e99feb6724ab",
+          "actual_authority_trace_hashes": {
+            "continue": "c5222c69b1dcecb426dcdaf0abeb1812d27ada38d7606b1b44c5f894df614285",
+            "save": "cebba60636eba263cc6da37fcacdf81fc87dfcc6eaf84125b9307531328729de"
+          },
+          "actual_outer_bytes": 718670,
+          "actual_outer_sha256": "eb0903f52476818cbf4e2f42587bfd595527fbb0a8b126873f7cecdfb971399b",
+          "actual_overlay_receipt_sha256": "d8e8d5b99c1399a2fdb6538bbe722de4148d4c91dc3aca56a95847fabc28ea6d",
+          "actual_receipts": {
+            "continue": {
+              "actual_checks": 26,
+              "actual_cold": {
+                "actual_distinct_process": true,
+                "actual_original_physical_path": "user://realm-session-civic-crossroads-timber-v1-6.json",
+                "actual_original_physical_raw_sha256": "090e09ae868c0ce4fa831bfd7b3b9e60f0ab02a4c4c1801f8813d33c246414c3",
+                "actual_original_saved_sha256": "d7ad808cb92b17ce43a33702c741197bc26ea9a33f6a4d2ca1ad4287ee4e22da",
+                "actual_physical_raw_sha256_after_resume": "090e09ae868c0ce4fa831bfd7b3b9e60f0ab02a4c4c1801f8813d33c246414c3",
+                "actual_resumed": true,
+                "actual_saved_bytes_unchanged": true
+              },
+              "actual_core_trace_rows": [
+                {
+                  "label": "request:1:lifecycle",
+                  "sha256": "80d3f04e6a94e518ca465c5eea641eb26160d36064ec49cd61952d0ce6663362"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "be635b0a7a619e66a7c669ddd772c22cfd83b2cc86f01c42f6ec44bc75ae1b29"
+                },
+                {
+                  "label": "actual-cold-resumed",
+                  "sha256": "1b17298c2f9ac8f74464e3d3027f1008b5a6fb81ec5db3e8648bd4ecd6e405ea"
+                }
+              ],
+              "actual_core_trace_sha256": "dec3338da731e0033120307f2eb05e2680be5c8a8bccb6cc2c086796b4139762",
+              "actual_draw_mask_trace": [],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "f1ff29692061d10230b2dd6dedfe23068ed6073d44c62607e1f0b722833c4075",
+              "actual_saved_physical": {
+                "decoded_sha256": "d7ad808cb92b17ce43a33702c741197bc26ea9a33f6a4d2ca1ad4287ee4e22da",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-6.json": "090e09ae868c0ce4fa831bfd7b3b9e60f0ab02a4c4c1801f8813d33c246414c3"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-6.json",
+                "raw_sha256": "090e09ae868c0ce4fa831bfd7b3b9e60f0ab02a4c4c1801f8813d33c246414c3"
+              },
+              "actual_saved_transport_sha256": "d7ad808cb92b17ce43a33702c741197bc26ea9a33f6a4d2ca1ad4287ee4e22da"
+            },
+            "save": {
+              "actual_checks": 121,
+              "actual_cold": {},
+              "actual_core_trace_rows": [
+                {
+                  "label": "actual-open",
+                  "sha256": "7e6857428997e1612988121566fa9875cf562b2bb152b09c5d679529830d9743"
+                },
+                {
+                  "label": "request:1:tap_px",
+                  "sha256": "22cfc4c00185188cb2a0ce2296b94a104ad5f7ae31ba7badbb84983b48e4fbe4"
+                },
+                {
+                  "label": "request:2:tap_px",
+                  "sha256": "7bc8bb3479c18951466fee5a8e6393ed0a074782f5946d135883119e4c8dccc4"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "ea93f5a4daeb78d05be97719c698be89b025a25553691d3852a511c9ba3b1883"
+                },
+                {
+                  "label": "request:3:camera",
+                  "sha256": "4d448faf736fe56b3ca254ff8272360dae6495299bf762f6d9bd9f2fddcd322b"
+                },
+                {
+                  "label": "request:4:command",
+                  "sha256": "da21425d08db87aeda96f0602dbafc761c1676fa9d7b68b6f2f1354cbbc72d93"
+                },
+                {
+                  "label": "request:5:world_tap_px",
+                  "sha256": "02c60786a14cfe642c3fdafbad4d0f5580ed0dc26dc81cd4edb2360988269d5c"
+                },
+                {
+                  "label": "request:6:world_tap_px",
+                  "sha256": "b1294058759d9cba069a6f5a6b6b5e36d5474902e9e48f1af3eec989e78e454f"
+                },
+                {
+                  "label": "request:7:world_tap_px",
+                  "sha256": "386fd2a9886bc512a7029028bef94213d8e294c831571b974c8de89d0ca82b61"
+                },
+                {
+                  "label": "actual-direct-arrived",
+                  "sha256": "821ddce2cc1a5147c08970f6d6fb88392648428b0febcfc9104a02c65c5bbb8b"
+                },
+                {
+                  "label": "request:8:world_box_px",
+                  "sha256": "beeb7c4f41751e152e318e06ded4963b62553cda7b1c08655f5f93aebe521c9e"
+                },
+                {
+                  "label": "actual-own-box-selected",
+                  "sha256": "060ff8ab4a2d7f25d39f185cbe23bf6c1e74fc98a5bf357f916ed444be718b76"
+                },
+                {
+                  "label": "request:9:lifecycle",
+                  "sha256": "64eac0fc6c4fc4a02b8cc77be5ea7bc11c20bbfc31efac1aa81e40df6b2ce262"
+                },
+                {
+                  "label": "request:10:lifecycle",
+                  "sha256": "93913c43100cde0270ac6209b8d29596ca188030e36f01817a2183d92afc8430"
+                },
+                {
+                  "label": "request:11:lifecycle",
+                  "sha256": "5b3b982d7b2eb15a9c46b66fb0d7ea652a7a0d1839ae693822c7a33bd1bdaf99"
+                },
+                {
+                  "label": "request:12:lifecycle",
+                  "sha256": "184933b093831fc0ca025e9a50aaa6f3e1d0341cc5721aa2c3ca009db9749d35"
+                },
+                {
+                  "label": "request:13:lifecycle",
+                  "sha256": "10cf359987be48c80be895ffdaa56c0a57e94f9febff270019bbf448d84cf44d"
+                },
+                {
+                  "label": "request:14:lifecycle",
+                  "sha256": "f3fb4c26893e4a5c8b4bc4d70d5756bf806dd40834879aa9913a2d21e0fd5780"
+                },
+                {
+                  "label": "actual-save-terminal",
+                  "sha256": "7ba4fb4caa9fb52634efa92f030a376d64f7ddd6727634e231e4db30df41aa19"
+                },
+                {
+                  "label": "request:15:lifecycle",
+                  "sha256": "fd4679daff04c75c007647f873f03e898a0c8fcf7ab5d74ad258de8cef0d933a"
+                },
+                {
+                  "label": "request:16:lifecycle",
+                  "sha256": "4033e624656541d87123c018281d63f19961161e835e28705819f46072acf797"
+                },
+                {
+                  "label": "request:17:lifecycle",
+                  "sha256": "fd1321cc05748bcce84fb01fd6eac1ab14208f0fbe992862d1875fba285cfa7b"
+                },
+                {
+                  "label": "actual-resumed",
+                  "sha256": "a8eba2669db4fa169b317658c867e9cf0e9b0612d6b424a3de450a86fa98fb35"
+                }
+              ],
+              "actual_core_trace_sha256": "f038dd5ea1f69271b5665e2493dbe65fb10e8ed468cb09278d7fced98da63d7d",
+              "actual_draw_mask_trace": [],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "971fcd6e91cb67df0fda5ed6b8faf45907be3e8209e9b80cd582fea6416686ac",
+              "actual_saved_physical": {
+                "decoded_sha256": "d7ad808cb92b17ce43a33702c741197bc26ea9a33f6a4d2ca1ad4287ee4e22da",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-6.json": "090e09ae868c0ce4fa831bfd7b3b9e60f0ab02a4c4c1801f8813d33c246414c3"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-6.json",
+                "raw_sha256": "090e09ae868c0ce4fa831bfd7b3b9e60f0ab02a4c4c1801f8813d33c246414c3"
+              },
+              "actual_saved_transport_sha256": "d7ad808cb92b17ce43a33702c741197bc26ea9a33f6a4d2ca1ad4287ee4e22da"
+            }
+          },
+          "actual_stream_audit_sha256": "c2cb5a427643c6bcbb2330a70643c006ac8d5198064f3c63e46da5cf0c502938",
+          "actual_wire_summary": {
+            "actual_independent_recursive_json_wire_equal": true,
+            "actual_negative_probes": {
+              "actor_order_changed_rejected": true,
+              "boolean_actor_id_rejected": true,
+              "changed_camera_decimal_rejected": true,
+              "fog_wire_byte_changed_rejected": true,
+              "fractional_actor_id_rejected": true,
+              "missing_camera_field_rejected": true,
+              "unsafe_actor_id_rejected": true
+            },
+            "actual_physical_raw_sha256": "090e09ae868c0ce4fa831bfd7b3b9e60f0ab02a4c4c1801f8813d33c246414c3",
+            "actual_post_resume_pre_camera_exact": {
+              "actual_live_stable_sha256": "512dfaa7a97f36991c3315522e56429c20dda716d53ecc4af4f52c664683414e",
+              "actual_normalized_prior_stable_sha256": "512dfaa7a97f36991c3315522e56429c20dda716d53ecc4af4f52c664683414e",
+              "actual_original_prior_stable_sha256": "904db848f8c10f1a0d6caaee4edf0e7a53b7cc66262b54d3cb76b37a13eea8ed",
+              "actual_type_audit": {
+                "containers": 209,
+                "errors": [],
+                "exact_integer": 482,
+                "exact_other_scalar": 92,
+                "exact_wire_float": 140,
+                "float_binary_diff_but_wire_exact": 59,
+                "prior_float_normalized_to_live_int": 482
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_exact": {
+              "actual_live_stable_sha256": "512dfaa7a97f36991c3315522e56429c20dda716d53ecc4af4f52c664683414e",
+              "actual_normalized_prior_stable_sha256": "512dfaa7a97f36991c3315522e56429c20dda716d53ecc4af4f52c664683414e",
+              "actual_original_prior_stable_sha256": "904db848f8c10f1a0d6caaee4edf0e7a53b7cc66262b54d3cb76b37a13eea8ed",
+              "actual_type_audit": {
+                "containers": 209,
+                "errors": [],
+                "exact_integer": 482,
+                "exact_other_scalar": 92,
+                "exact_wire_float": 140,
+                "float_binary_diff_but_wire_exact": 59,
+                "prior_float_normalized_to_live_int": 482
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_to_post_resume_exact_live_wire": true
+          },
+          "pair": "candidate-native"
+        },
+        {
+          "actual_artifact_id": 17902477759,
+          "actual_authority_presentation_audit_sha256": "dd89204b0d3f35a8b1fdcfe106cbe4d65527fe5efb6724a1d3edf2e795d03456",
+          "actual_authority_trace_hashes": {
+            "continue": "c5222c69b1dcecb426dcdaf0abeb1812d27ada38d7606b1b44c5f894df614285",
+            "save": "cebba60636eba263cc6da37fcacdf81fc87dfcc6eaf84125b9307531328729de"
+          },
+          "actual_outer_bytes": 720066,
+          "actual_outer_sha256": "eef7b23c380633f27d70441423464f50ba2db6ae335d4745bed308a6d3b0e37d",
+          "actual_overlay_receipt_sha256": "d8e8d5b99c1399a2fdb6538bbe722de4148d4c91dc3aca56a95847fabc28ea6d",
+          "actual_receipts": {
+            "continue": {
+              "actual_checks": 27,
+              "actual_cold": {
+                "actual_distinct_process": true,
+                "actual_original_physical_path": "user://realm-session-civic-crossroads-timber-v1-6.json",
+                "actual_original_physical_raw_sha256": "6163c0d53d8e0cc2a29d68aaa1f65f51a19d1fc2363b54fbe1aef462fb9e30af",
+                "actual_original_saved_sha256": "5e12c49e594608f67137b4cf5d095bf180594450512084124b15d3b057cbab01",
+                "actual_physical_raw_sha256_after_resume": "6163c0d53d8e0cc2a29d68aaa1f65f51a19d1fc2363b54fbe1aef462fb9e30af",
+                "actual_resumed": true,
+                "actual_saved_bytes_unchanged": true
+              },
+              "actual_core_trace_rows": [
+                {
+                  "label": "request:1:lifecycle",
+                  "sha256": "80d3f04e6a94e518ca465c5eea641eb26160d36064ec49cd61952d0ce6663362"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "be635b0a7a619e66a7c669ddd772c22cfd83b2cc86f01c42f6ec44bc75ae1b29"
+                },
+                {
+                  "label": "actual-cold-resumed",
+                  "sha256": "1b17298c2f9ac8f74464e3d3027f1008b5a6fb81ec5db3e8648bd4ecd6e405ea"
+                }
+              ],
+              "actual_core_trace_sha256": "dec3338da731e0033120307f2eb05e2680be5c8a8bccb6cc2c086796b4139762",
+              "actual_draw_mask_trace": [
+                0
+              ],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "5d210c07c4e504cdf53f5722746406470569091d4a96a87932db75c396ea0cc4",
+              "actual_saved_physical": {
+                "decoded_sha256": "5e12c49e594608f67137b4cf5d095bf180594450512084124b15d3b057cbab01",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-6.json": "6163c0d53d8e0cc2a29d68aaa1f65f51a19d1fc2363b54fbe1aef462fb9e30af"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-6.json",
+                "raw_sha256": "6163c0d53d8e0cc2a29d68aaa1f65f51a19d1fc2363b54fbe1aef462fb9e30af"
+              },
+              "actual_saved_transport_sha256": "5e12c49e594608f67137b4cf5d095bf180594450512084124b15d3b057cbab01"
+            },
+            "save": {
+              "actual_checks": 129,
+              "actual_cold": {},
+              "actual_core_trace_rows": [
+                {
+                  "label": "actual-open",
+                  "sha256": "7e6857428997e1612988121566fa9875cf562b2bb152b09c5d679529830d9743"
+                },
+                {
+                  "label": "request:1:tap_px",
+                  "sha256": "22cfc4c00185188cb2a0ce2296b94a104ad5f7ae31ba7badbb84983b48e4fbe4"
+                },
+                {
+                  "label": "request:2:tap_px",
+                  "sha256": "7bc8bb3479c18951466fee5a8e6393ed0a074782f5946d135883119e4c8dccc4"
+                },
+                {
+                  "label": "request:2:camera",
+                  "sha256": "ea93f5a4daeb78d05be97719c698be89b025a25553691d3852a511c9ba3b1883"
+                },
+                {
+                  "label": "request:3:camera",
+                  "sha256": "4d448faf736fe56b3ca254ff8272360dae6495299bf762f6d9bd9f2fddcd322b"
+                },
+                {
+                  "label": "request:4:command",
+                  "sha256": "da21425d08db87aeda96f0602dbafc761c1676fa9d7b68b6f2f1354cbbc72d93"
+                },
+                {
+                  "label": "request:5:world_tap_px",
+                  "sha256": "02c60786a14cfe642c3fdafbad4d0f5580ed0dc26dc81cd4edb2360988269d5c"
+                },
+                {
+                  "label": "request:6:world_tap_px",
+                  "sha256": "b1294058759d9cba069a6f5a6b6b5e36d5474902e9e48f1af3eec989e78e454f"
+                },
+                {
+                  "label": "request:7:world_tap_px",
+                  "sha256": "386fd2a9886bc512a7029028bef94213d8e294c831571b974c8de89d0ca82b61"
+                },
+                {
+                  "label": "actual-direct-arrived",
+                  "sha256": "821ddce2cc1a5147c08970f6d6fb88392648428b0febcfc9104a02c65c5bbb8b"
+                },
+                {
+                  "label": "request:8:world_box_px",
+                  "sha256": "beeb7c4f41751e152e318e06ded4963b62553cda7b1c08655f5f93aebe521c9e"
+                },
+                {
+                  "label": "actual-own-box-selected",
+                  "sha256": "060ff8ab4a2d7f25d39f185cbe23bf6c1e74fc98a5bf357f916ed444be718b76"
+                },
+                {
+                  "label": "request:9:lifecycle",
+                  "sha256": "64eac0fc6c4fc4a02b8cc77be5ea7bc11c20bbfc31efac1aa81e40df6b2ce262"
+                },
+                {
+                  "label": "request:10:lifecycle",
+                  "sha256": "93913c43100cde0270ac6209b8d29596ca188030e36f01817a2183d92afc8430"
+                },
+                {
+                  "label": "request:11:lifecycle",
+                  "sha256": "5b3b982d7b2eb15a9c46b66fb0d7ea652a7a0d1839ae693822c7a33bd1bdaf99"
+                },
+                {
+                  "label": "request:12:lifecycle",
+                  "sha256": "184933b093831fc0ca025e9a50aaa6f3e1d0341cc5721aa2c3ca009db9749d35"
+                },
+                {
+                  "label": "request:13:lifecycle",
+                  "sha256": "10cf359987be48c80be895ffdaa56c0a57e94f9febff270019bbf448d84cf44d"
+                },
+                {
+                  "label": "request:14:lifecycle",
+                  "sha256": "f3fb4c26893e4a5c8b4bc4d70d5756bf806dd40834879aa9913a2d21e0fd5780"
+                },
+                {
+                  "label": "actual-save-terminal",
+                  "sha256": "7ba4fb4caa9fb52634efa92f030a376d64f7ddd6727634e231e4db30df41aa19"
+                },
+                {
+                  "label": "request:15:lifecycle",
+                  "sha256": "fd4679daff04c75c007647f873f03e898a0c8fcf7ab5d74ad258de8cef0d933a"
+                },
+                {
+                  "label": "request:16:lifecycle",
+                  "sha256": "4033e624656541d87123c018281d63f19961161e835e28705819f46072acf797"
+                },
+                {
+                  "label": "request:17:lifecycle",
+                  "sha256": "fd1321cc05748bcce84fb01fd6eac1ab14208f0fbe992862d1875fba285cfa7b"
+                },
+                {
+                  "label": "actual-resumed",
+                  "sha256": "a8eba2669db4fa169b317658c867e9cf0e9b0612d6b424a3de450a86fa98fb35"
+                }
+              ],
+              "actual_core_trace_sha256": "f038dd5ea1f69271b5665e2493dbe65fb10e8ed468cb09278d7fced98da63d7d",
+              "actual_draw_mask_trace": [
+                0,
+                0,
+                1048575,
+                0,
+                1048575,
+                0,
+                1048575,
+                0
+              ],
+              "actual_exit": "0",
+              "actual_failures": [],
+              "actual_final_mask": 1048575,
+              "actual_initial_mask": 1048575,
+              "actual_receipt_sha256": "5abe94e2bcdaff0c976a8e86613a26b0c02b5d39debc81827021c6d533530603",
+              "actual_saved_physical": {
+                "decoded_sha256": "5e12c49e594608f67137b4cf5d095bf180594450512084124b15d3b057cbab01",
+                "files": {
+                  "realm-session-civic-crossroads-timber-v1-6.json": "6163c0d53d8e0cc2a29d68aaa1f65f51a19d1fc2363b54fbe1aef462fb9e30af"
+                },
+                "path": "user://realm-session-civic-crossroads-timber-v1-6.json",
+                "raw_sha256": "6163c0d53d8e0cc2a29d68aaa1f65f51a19d1fc2363b54fbe1aef462fb9e30af"
+              },
+              "actual_saved_transport_sha256": "5e12c49e594608f67137b4cf5d095bf180594450512084124b15d3b057cbab01"
+            }
+          },
+          "actual_stream_audit_sha256": "860b21602b6dfd1f63ef3fb1cc69c3bfa0fbd6eeddf2b842d5ea1f1d7c720052",
+          "actual_wire_summary": {
+            "actual_independent_recursive_json_wire_equal": true,
+            "actual_negative_probes": {
+              "actor_order_changed_rejected": true,
+              "boolean_actor_id_rejected": true,
+              "changed_camera_decimal_rejected": true,
+              "fog_wire_byte_changed_rejected": true,
+              "fractional_actor_id_rejected": true,
+              "missing_camera_field_rejected": true,
+              "unsafe_actor_id_rejected": true
+            },
+            "actual_physical_raw_sha256": "6163c0d53d8e0cc2a29d68aaa1f65f51a19d1fc2363b54fbe1aef462fb9e30af",
+            "actual_post_resume_pre_camera_exact": {
+              "actual_live_stable_sha256": "512dfaa7a97f36991c3315522e56429c20dda716d53ecc4af4f52c664683414e",
+              "actual_normalized_prior_stable_sha256": "512dfaa7a97f36991c3315522e56429c20dda716d53ecc4af4f52c664683414e",
+              "actual_original_prior_stable_sha256": "904db848f8c10f1a0d6caaee4edf0e7a53b7cc66262b54d3cb76b37a13eea8ed",
+              "actual_type_audit": {
+                "containers": 209,
+                "errors": [],
+                "exact_integer": 482,
+                "exact_other_scalar": 92,
+                "exact_wire_float": 140,
+                "float_binary_diff_but_wire_exact": 59,
+                "prior_float_normalized_to_live_int": 482
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_exact": {
+              "actual_live_stable_sha256": "512dfaa7a97f36991c3315522e56429c20dda716d53ecc4af4f52c664683414e",
+              "actual_normalized_prior_stable_sha256": "512dfaa7a97f36991c3315522e56429c20dda716d53ecc4af4f52c664683414e",
+              "actual_original_prior_stable_sha256": "904db848f8c10f1a0d6caaee4edf0e7a53b7cc66262b54d3cb76b37a13eea8ed",
+              "actual_type_audit": {
+                "containers": 209,
+                "errors": [],
+                "exact_integer": 482,
+                "exact_other_scalar": 92,
+                "exact_wire_float": 140,
+                "float_binary_diff_but_wire_exact": 59,
+                "prior_float_normalized_to_live_int": 482
+              },
+              "exact_wire_equal": true,
+              "original_direct_variant_equal": false,
+              "original_unadapted_json_equal": false,
+              "scope": "native live scalar types validate prior archive; finite safe integral values exact, floats exact original serializer decimal, same arrays/keys/strings/bools; no tolerance/ignored fields"
+            },
+            "actual_pre_resume_to_post_resume_exact_live_wire": true
+          },
+          "pair": "candidate-external"
+        }
+      ],
+      "actual_warm_and_cold_cross_arm_authority_exact": true,
+      "actual_warm_full_trace_exact": true
+    }
+  },
+  "schema": "vc-r236-actual-r222h-authority-physical-cold-only-admission-v1"
+}

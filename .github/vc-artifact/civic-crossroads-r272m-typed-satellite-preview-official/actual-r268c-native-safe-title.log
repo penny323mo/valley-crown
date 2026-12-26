@@ -1,0 +1,51 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+R185_NATIVE PASS actual fresh isolated native profile
+R185_NATIVE PASS actual raw enabled TitleCompactV5
+R185_NATIVE PASS actual raw enabled CompactV5CivicProduct
+R185_NATIVE PASS actual ordinary Civic title
+R185_NATIVE PASS actual raw enabled OpenCrossroads
+R185_NATIVE PASS actual ordinary Crossroads title
+R185_NATIVE PASS exact intended title authority
+R185_NATIVE PASS actual raw enabled NewPockets4
+R185_NATIVE PASS actual raw enabled CrossroadsNewTimber
+R185_NATIVE PASS actual ordinary Timber4 ready
+R185_NATIVE PASS actual default native optout exact before controlled QA failure
+R185_NATIVE PASS actual tick0/1 native opening
+VC_SAFE_VIEWPORT_RECOVERY {"actual":{"actual_hold_tick":1,"actual_model_identity":"-9223371752799729962","actual_native_battle_attached":true,"actual_old_battle_fallback_forbidden":true,"actual_paused":true,"actual_tick":1,"actual_viewport_disable_3d":true,"automatic_return":false,"automatic_save":false,"hold":true,"profile":"r268-viewport-safe-title-recovery-v1","reason":"actual_native_qa_controlled_lease_failure","saved_viewport_disable_3d":false},"actual_ms":12307,"stage":"held_no_old_battle"}
+R185_NATIVE PASS actual native recovery pause freezes genuine model/fog/bank/camera and no save
+R185_NATIVE PASS actual original Resume unavailable only while held
+R185_NATIVE PASS actual attempted Resume cannot reactivate held game
+R185_NATIVE PASS actual held native visible lifecycle request_save
+R185_NATIVE PASS actual native raw button enabled request_save
+R185_NATIVE PASS actual held native state confirm
+R185_NATIVE PASS actual held native visible lifecycle cancel_save
+R185_NATIVE PASS actual native raw button enabled cancel_save
+R185_NATIVE PASS actual held native state paused
+R185_NATIVE PASS actual Save cancel no write
+R185_NATIVE PASS actual held native visible lifecycle request_save
+R185_NATIVE PASS actual native raw button enabled request_save
+R185_NATIVE PASS actual held native state confirm
+R185_NATIVE PASS actual held native visible lifecycle confirm_save
+R185_NATIVE PASS actual native raw button enabled confirm_save
+R185_NATIVE PASS actual held native state paused
+R185_NATIVE PASS actual physical only own Timber4 native slot created
+R185_NATIVE PASS actual own slot native strict decode
+R185_NATIVE PASS actual exact held model tick/bank saved and restored by original codec
+R185_NATIVE PASS actual held native visible lifecycle request_title
+R185_NATIVE PASS actual native raw button enabled request_title
+R185_NATIVE PASS actual held native state confirm
+R185_NATIVE PASS actual held native visible lifecycle cancel_title
+R185_NATIVE PASS actual native raw button enabled cancel_title
+R185_NATIVE PASS actual held native state paused
+R185_NATIVE PASS actual cancelled Return no rewrite
+R185_NATIVE PASS actual held native visible lifecycle request_title
+R185_NATIVE PASS actual native raw button enabled request_title
+R185_NATIVE PASS actual held native state confirm
+R185_NATIVE PASS actual held native visible lifecycle confirm_title
+R185_NATIVE PASS actual native raw button enabled confirm_title
+VC_SAFE_VIEWPORT_RECOVERY {"actual_model_identity":"-9223371752799729962","actual_ms":33203,"actual_old_battle_attached":false,"actual_title_active":true,"reason":"return_title","saved_disable_3d":false,"stage":"restore_after_battle_detached"}
+VC_VIEWPORT_3D_PROBE {"actual_disable_3d":false,"actual_ms":33204,"model_id":-9223371752799729962,"reason":"return_title","saved_disable_3d":false,"stage":"restore"}
+R185_NATIVE PASS actual original title reached
+R185_NATIVE PASS actual original battle detached first, viewport restored only title, saved bytes unchanged
+R198_NATIVE_RESULT {"actual_paid":false,"actual_readonly_preview":false,"arm":"new","checks":45,"failures":[],"lineage":3,"native_only":true,"public":false,"result":{"actual_native_model_frozen_tick":1,"actual_native_qa_internal_failure_only":true,"actual_native_save_only":true,"actual_saved_tick":1,"actual_title_world_detached":true,"actual_viewport_restore_title":true,"physical_saved_sha256":"9a1c295994dbd486dbd85dd10cc1dc25b547c65be3223b023f091a4097d19caf"},"schema":"vc-r268-actual-native-safe-title-recovery-v1","trace":[],"webgpu_rendered":false}

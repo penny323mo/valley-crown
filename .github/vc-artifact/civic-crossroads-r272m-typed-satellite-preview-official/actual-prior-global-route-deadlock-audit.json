@@ -1,0 +1,136 @@
+{
+  "actual_activation": "7ac9f3e8e4c514339e6ed59627ced795ec28a214",
+  "actual_archive": {
+    "bytes": 66651,
+    "id": 17913739826,
+    "sha256": "1331b418694f538555361ab72f9760e23e78128c6b67d0baabd8843cb5865f17"
+  },
+  "actual_baseline": {
+    "actual_current_geometric_candidates": 701,
+    "cpu_all_routes_survive_without_new_footprint": false,
+    "model_unchanged": true,
+    "native_all_routes_survive_without_new_footprint": false
+  },
+  "actual_browser": false,
+  "actual_checks": 321,
+  "actual_completed": false,
+  "actual_completed_paid_tick": null,
+  "actual_failures": [
+    "actual independently chosen current off-pad green barracks preview"
+  ],
+  "actual_green_count": 0,
+  "actual_hold_count": 1,
+  "actual_log_sha256": "a87abedc803124a6a1eb6d89d8dde29d10258b9750124aa21296d69af8c2c9ff",
+  "actual_native_exit": 1,
+  "actual_original_independent_deposit_exact": true,
+  "actual_paid": false,
+  "actual_paid_site": null,
+  "actual_pass_count": 320,
+  "actual_previous_first12_reproduced": true,
+  "actual_probe_count": 12,
+  "actual_probe_reason_counts": {
+    "all_routes_survive": 12
+  },
+  "actual_probes": [
+    {
+      "cell": [
+        55,
+        1
+      ],
+      "legal": false,
+      "stage": "all_routes_survive"
+    },
+    {
+      "cell": [
+        54,
+        -12
+      ],
+      "legal": false,
+      "stage": "all_routes_survive"
+    },
+    {
+      "cell": [
+        55,
+        -12
+      ],
+      "legal": false,
+      "stage": "all_routes_survive"
+    },
+    {
+      "cell": [
+        61,
+        -12
+      ],
+      "legal": false,
+      "stage": "all_routes_survive"
+    },
+    {
+      "cell": [
+        62,
+        -12
+      ],
+      "legal": false,
+      "stage": "all_routes_survive"
+    },
+    {
+      "cell": [
+        70,
+        -12
+      ],
+      "legal": false,
+      "stage": "all_routes_survive"
+    },
+    {
+      "cell": [
+        71,
+        -12
+      ],
+      "legal": false,
+      "stage": "all_routes_survive"
+    },
+    {
+      "cell": [
+        72,
+        -12
+      ],
+      "legal": false,
+      "stage": "all_routes_survive"
+    },
+    {
+      "cell": [
+        54,
+        -11
+      ],
+      "legal": false,
+      "stage": "all_routes_survive"
+    },
+    {
+      "cell": [
+        54,
+        -10
+      ],
+      "legal": false,
+      "stage": "all_routes_survive"
+    },
+    {
+      "cell": [
+        54,
+        -9
+      ],
+      "legal": false,
+      "stage": "all_routes_survive"
+    },
+    {
+      "cell": [
+        54,
+        -8
+      ],
+      "legal": false,
+      "stage": "all_routes_survive"
+    }
+  ],
+  "actual_readonly_model_scratch_storage_exact": true,
+  "actual_receipt_sha256": "d62863f8d379c9f27561173eee4f101294996f49b5b7e9e94af22e36dda70408",
+  "public": false,
+  "schema": "vc-r272j-independent-actual-preview-predicate-diagnostic/1"
+}

@@ -1,0 +1,245 @@
+{
+  "schema": "vc-r263b-guarded-native-paid-cavalry-actual-replay/1",
+  "actual_artifact_id": 17905833805,
+  "actual_archive_sha256": "910ae3a18b33f66da64961bac6ebfc95b6699f4dc383ce8924926422596471ab",
+  "actual_guarded_native_pck_sha256": "d9a0e0c48e3d3118d20ff1801c6d958a3098f911bd294b065c0dddbca77840aa",
+  "actual_native_checks": 75,
+  "actual_strict_zero_errors": true,
+  "actual_exact_prior_payment_movement": true,
+  "actual_native_log_sha256": "f461943e6e861cb84db781edcd8f797b14c91310c3ff206bfbe7077cd5c208c3",
+  "actual_paid_current_wire_stage_pairs": [
+    {
+      "stage": "idle",
+      "actual_same_semantics_exact": true,
+      "actual_animation_phase_only_differences": [
+        {
+          "actor_id": 8,
+          "from": 0.8,
+          "to": 0.783333333333332
+        },
+        {
+          "actor_id": 9,
+          "from": 0.8,
+          "to": 0.783333333333332
+        },
+        {
+          "actor_id": 17,
+          "from": 0.8,
+          "to": 0.783333333333332
+        },
+        {
+          "actor_id": 18,
+          "from": 0.8,
+          "to": 0.783333333333332
+        }
+      ],
+      "actual_process_local_lifecycle_token_ids": [
+        {
+          "action": "open_match_menu",
+          "prior_process_token": "lifecycle:298231794259",
+          "current_process_token": "lifecycle:298953214547"
+        },
+        {
+          "action": "open_map",
+          "prior_process_token": "lifecycle:311318023127",
+          "current_process_token": "lifecycle:312039443415"
+        },
+        {
+          "action": "pause",
+          "prior_process_token": "lifecycle:327927467495",
+          "current_process_token": "lifecycle:328648887783"
+        }
+      ],
+      "actual_native_packet_sha256": "204609f5379a32ff8e8b33f3ae278697d166d6bf52d3d10d13b7feb3a6fc83a9",
+      "actual_native_png_sha256": "fd53c47852e1e2bcc578400ad815b4426b4ae14b9fd06236eb9ad11ee8621569",
+      "actual_no_cavalry_fake_visual_field": true
+    },
+    {
+      "stage": "moving",
+      "actual_same_semantics_exact": true,
+      "actual_animation_phase_only_differences": [
+        {
+          "actor_id": 1,
+          "from": 0.659909000000002,
+          "to": 0.65
+        },
+        {
+          "actor_id": 2,
+          "from": 0.659909000000002,
+          "to": 0.65
+        },
+        {
+          "actor_id": 3,
+          "from": 0.659909000000002,
+          "to": 0.65
+        },
+        {
+          "actor_id": 4,
+          "from": 0.659909000000002,
+          "to": 0.65
+        },
+        {
+          "actor_id": 5,
+          "from": 0.659909000000002,
+          "to": 0.65
+        },
+        {
+          "actor_id": 6,
+          "from": 0.659909000000002,
+          "to": 0.65
+        },
+        {
+          "actor_id": 7,
+          "from": 0.659909000000002,
+          "to": 0.65
+        },
+        {
+          "actor_id": 8,
+          "from": 1.459909,
+          "to": 1.43333333333333
+        },
+        {
+          "actor_id": 9,
+          "from": 1.459909,
+          "to": 1.43333333333333
+        },
+        {
+          "actor_id": 10,
+          "from": 0.659909000000002,
+          "to": 0.65
+        },
+        {
+          "actor_id": 11,
+          "from": 0.659909000000002,
+          "to": 0.65
+        },
+        {
+          "actor_id": 12,
+          "from": 0.659909000000002,
+          "to": 0.65
+        },
+        {
+          "actor_id": 13,
+          "from": 0.659909000000002,
+          "to": 0.65
+        },
+        {
+          "actor_id": 14,
+          "from": 0.659909000000002,
+          "to": 0.65
+        },
+        {
+          "actor_id": 15,
+          "from": 0.659909000000002,
+          "to": 0.65
+        },
+        {
+          "actor_id": 16,
+          "from": 0.659909000000002,
+          "to": 0.65
+        },
+        {
+          "actor_id": 17,
+          "from": 1.459909,
+          "to": 1.43333333333333
+        },
+        {
+          "actor_id": 18,
+          "from": 1.459909,
+          "to": 1.43333333333333
+        }
+      ],
+      "actual_process_local_lifecycle_token_ids": [
+        {
+          "action": "open_match_menu",
+          "prior_process_token": "lifecycle:298231794259",
+          "current_process_token": "lifecycle:298953214547"
+        },
+        {
+          "action": "open_map",
+          "prior_process_token": "lifecycle:311318023127",
+          "current_process_token": "lifecycle:312039443415"
+        },
+        {
+          "action": "pause",
+          "prior_process_token": "lifecycle:327927467495",
+          "current_process_token": "lifecycle:328648887783"
+        }
+      ],
+      "actual_native_packet_sha256": "bf096699be568e54780a00b423c1f4661215f74836fcffd64324ce2de9a86987",
+      "actual_native_png_sha256": "b0ef41a1290dd384dadfdf02ff48fa0c5a2dc9645d9f54d0f7ac6c762e5cdccb",
+      "actual_no_cavalry_fake_visual_field": true
+    },
+    {
+      "stage": "arrived",
+      "actual_same_semantics_exact": true,
+      "actual_animation_phase_only_differences": [
+        {
+          "actor_id": 3,
+          "from": 1.300268,
+          "to": 1.29166666666667
+        },
+        {
+          "actor_id": 7,
+          "from": 1.300268,
+          "to": 1.29166666666667
+        },
+        {
+          "actor_id": 8,
+          "from": 2.100268,
+          "to": 2.075
+        },
+        {
+          "actor_id": 9,
+          "from": 2.100268,
+          "to": 2.075
+        },
+        {
+          "actor_id": 12,
+          "from": 1.300268,
+          "to": 1.29166666666667
+        },
+        {
+          "actor_id": 16,
+          "from": 1.300268,
+          "to": 1.29166666666667
+        },
+        {
+          "actor_id": 17,
+          "from": 2.100268,
+          "to": 2.075
+        },
+        {
+          "actor_id": 18,
+          "from": 2.100268,
+          "to": 2.075
+        }
+      ],
+      "actual_process_local_lifecycle_token_ids": [
+        {
+          "action": "open_match_menu",
+          "prior_process_token": "lifecycle:298231794259",
+          "current_process_token": "lifecycle:298953214547"
+        },
+        {
+          "action": "open_map",
+          "prior_process_token": "lifecycle:311318023127",
+          "current_process_token": "lifecycle:312039443415"
+        },
+        {
+          "action": "pause",
+          "prior_process_token": "lifecycle:327927467495",
+          "current_process_token": "lifecycle:328648887783"
+        }
+      ],
+      "actual_native_packet_sha256": "0d6b76fe65237b39a30c6ddb85fad5b8030ef0c5a803dfe064c59651050a1f4e",
+      "actual_native_png_sha256": "ba4f893b4457f6cd6f60d58e90702b89b8a49bfa64ce7c784b0ac9b892bb78a0",
+      "actual_no_cavalry_fake_visual_field": true
+    }
+  ],
+  "actual_native_receipt_sha256": "5a87b38b8fdf1f80f87c1d8a10f50ac8af7269442c3fc26ab72ba37dab54a524",
+  "actual_clean_cavalry_wire_verified": true,
+  "actual_browser_gameplay_verified": false,
+  "actual_new_licensed_horse_rendered": false,
+  "public": false
+}

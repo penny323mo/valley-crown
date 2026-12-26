@@ -1,0 +1,30 @@
+{
+  "actual_current_browser_pending": true,
+  "actual_current_native_authority_mutation": false,
+  "actual_price_logistics_source_unchanged_except_visual_static_meta_presence": true,
+  "exact_diff": [
+    "--- ",
+    "+++ ",
+    "@@ -219,6 +219,7 @@",
+    " func _visual_animation(model:Node3D)->Dictionary:",
+    " \t# Read only visible visual pose already rendered; never infer private",
+    " \t# path/attack target/destination. Original gameplay animation stays owner.",
+    "+\tif not model.has_meta(\"rig_anim\"):return {}",
+    " \tvar p=model.get_meta(\"rig_anim\",null)",
+    " \tif not is_instance_valid(p) or not p is AnimationPlayer:return {}",
+    " \tvar clip:String=String(p.current_animation)"
+  ],
+  "new_source": {
+    "bytes": 46017,
+    "sha256": "2989ea7fed3031fdacd981dc6b55c5353a5b34d8d48ae8cbc246a9e93f173f41"
+  },
+  "old_source": {
+    "bytes": 45972,
+    "sha256": "895a6c54b7c26455d8381c664faaa1250330fdcdfd9f4eb35fcc962096b71330"
+  },
+  "path": "frontier_v21_crossroads_webgpu_bridge.gd",
+  "prior_genuine_guard_source_sha256": "7d2ba9b82f7a9713b48b6f0dfa6b2334b21de64b3e09e533c8d17ebb84dacf5e",
+  "prior_genuine_native_paid_scope_sha256": "7c2136591dae663b3830c025b83b4d4f35a98dea585656fe2d640b7fd049bcb1",
+  "public": false,
+  "schema": "vc-current-price-logistics-rig-guard-one-line-source/1"
+}

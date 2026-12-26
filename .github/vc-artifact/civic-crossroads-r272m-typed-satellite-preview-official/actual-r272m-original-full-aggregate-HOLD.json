@@ -1,0 +1,84 @@
+{
+  "actual_activation": "568e17013f20735453d65a3f7e91e6a636913611",
+  "actual_archive": {
+    "bytes": 101103,
+    "id": 17917044779,
+    "sha256": "79390079cba3c58e69c1631ea6d03d8dbbac15e27fac4c224f4e4ed37f752fe1"
+  },
+  "actual_browser": false,
+  "actual_checks": 1140,
+  "actual_complete": false,
+  "actual_completion_tick": null,
+  "actual_failures": [
+    "actual completed paid current CPU scene and atlas exact"
+  ],
+  "actual_guarded_original_pck_sha256": "ffc4b73191bd1a17f3cdf82a21dc7ab96c7a996538aee80e675e43cc14e286f3",
+  "actual_hypothetical_route_choke_rejected": true,
+  "actual_invalid_current_no_debit": true,
+  "actual_isolated_subtype_source_sha256": "53fb55dc8bb6cc3c045f8c8352588646c30cdd0f5a818a704137c496e54d86e4",
+  "actual_log_sha256": "e2b652e1c102a0ca329b462c428825a9b01a0d0f8a417055865f740cf456435b",
+  "actual_native_exit": 1,
+  "actual_official_pck_export": false,
+  "actual_original_base_model_unchanged": true,
+  "actual_paid": true,
+  "actual_paid_site": {
+    "actual_model_compare": {
+      "canonical_exact": true,
+      "pass": true,
+      "same_bot_object": false,
+      "same_model_object": false,
+      "scratch_exact": true,
+      "source_sha256": "1b437d637fb531a53e02acf4ff63c475a8fa35f4ef0ad01f214d2c58ae847d03",
+      "source_tick": 56,
+      "twin_sha256": "1b437d637fb531a53e02acf4ff63c475a8fa35f4ef0ad01f214d2c58ae847d03",
+      "twin_tick": 56
+    },
+    "bank_after": [
+      115,
+      48,
+      32
+    ],
+    "bank_before": [
+      115,
+      118,
+      32
+    ],
+    "cell": [
+      55,
+      1
+    ],
+    "cpu_reply": {
+      "accepted": true,
+      "hold": false,
+      "kind": "paid_open_barracks",
+      "pending": "",
+      "selected": 1
+    },
+    "fee": [
+      0,
+      70,
+      0
+    ],
+    "id": 3,
+    "native_bridge_accepted": true,
+    "tick": 56,
+    "worker": 1
+  },
+  "actual_paid_ticks_exact": 209,
+  "actual_paid_virtual_original_typed_rule_retained": true,
+  "actual_passed": 1139,
+  "actual_postdeposit_obligation_counts": {
+    "all_nonsatellite_obligations_pass": true,
+    "old_base_preview": false,
+    "satellite_centres_unreachable": 2,
+    "satellite_perimeters_unreachable": 0,
+    "typed_paid": true,
+    "visible_satellite_centres_solid": 2,
+    "visible_satellite_fields": 2
+  },
+  "actual_postdeposit_old_preview_false_typed_preview_true": true,
+  "actual_readonly_green": true,
+  "actual_receipt_sha256": "9f8d624c01ca97cbe8e2d24ea4728ed766bf14871403ceb860a082f911c96584",
+  "public": false,
+  "schema": "vc-r272m-independent-actual-typed-satellite-preview-paid-native/1"
+}

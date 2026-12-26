@@ -1,0 +1,112 @@
+{
+  "activation": "f585771eb842d6757afdd15d63cc7321b2c7fb2a",
+  "actual_browser": false,
+  "actual_candidate_source_sha256": "895a6c54b7c26455d8381c664faaa1250330fdcdfd9f4eb35fcc962096b71330",
+  "actual_corrected_readonly_post_predicate_pass": true,
+  "actual_default_and_price_enabled_packet_exact": true,
+  "actual_deposit": {
+    "amount": 8,
+    "bank_after": [
+      115,
+      118,
+      32
+    ],
+    "crop_origin": -1,
+    "entry": [
+      66,
+      0
+    ],
+    "id": 1,
+    "iron_deposited_after": 8,
+    "kind": 2,
+    "session": 1,
+    "stock": 2,
+    "stock_cell": [
+      58,
+      -9
+    ],
+    "tick": 53,
+    "worker": 1
+  },
+  "actual_donor_price_pack_sha256": "e0ac7ef80c85e14e829d170f2879c6fbc510ecffdd0d3c30f57d13c20e46dce3",
+  "actual_fresh_session_no_carried_events_or_storage": true,
+  "actual_gather_order": {
+    "native": {
+      "events": [],
+      "schema": "vc-r272-current-own-iron-logistics/1",
+      "session": 1,
+      "tick": 1,
+      "workers": [
+        {
+          "cargo": 0,
+          "entry": [
+            66,
+            0
+          ],
+          "iron_deposited": 0,
+          "material": -1,
+          "phase": "seek",
+          "stock": 2,
+          "stock_cell": [
+            58,
+            -9
+          ],
+          "worker": 1
+        }
+      ]
+    },
+    "stock": 2,
+    "tick": 1,
+    "worker": 1
+  },
+  "actual_native_checks": 143,
+  "actual_native_engine_scope_pass": true,
+  "actual_native_errors": false,
+  "actual_native_exit": 0,
+  "actual_native_failures": [],
+  "actual_optin_selected_own_signal_only": true,
+  "actual_optout_listener_detached": true,
+  "actual_original_signal": {
+    "amount": 8,
+    "crop_origin": -1,
+    "kind": 2,
+    "tick": 53,
+    "worker": 1
+  },
+  "actual_positive_cargo": {
+    "cargo": 8,
+    "stock": 2,
+    "tick": 34,
+    "wire": {
+      "cargo": 8,
+      "entry": [
+        66,
+        0
+      ],
+      "iron_deposited": 0,
+      "material": 2,
+      "phase": "deliver",
+      "stock": 2,
+      "stock_cell": [
+        58,
+        -9
+      ],
+      "worker": 1
+    },
+    "worker": 1
+  },
+  "actual_receipt_schema": "vc-r272-live-logistics-native-probe-v1",
+  "actual_standalone_game": false,
+  "actual_workflow_terminal_failure": true,
+  "actual_wrapper_original_schema_expected": "vc-r272-live-price-logistics-native-probe-v1",
+  "actual_wrapper_schema_mismatch_only": true,
+  "archive_sha256": "86b2cb177d35d20d46abe5c2c2b753a72792913204bffc5651ee0fa642b69065",
+  "artifact": 17913445381,
+  "job": 160620172032,
+  "log_sha256": "3daf19cc742ae7127b2986a1a6df5e5f6c717fe186d768152b71972e45c9f6f4",
+  "public": false,
+  "receipt_sha256": "1d7cf67c7f3c5db7563dcbc02d24f6fdeb5435f752fc21eaf3a9f2f1320bcab9",
+  "run": 51950198151,
+  "schema": "vc-r272-live-price-logistics-native-engine-pass-wrapper-hold-v1",
+  "source_checksum_sha256": "a9e5f918bfd49a9a8818d8e24b48d06ea85c4a587eb1987970882a25b51567b6"
+}

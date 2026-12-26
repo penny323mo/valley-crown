@@ -1,0 +1,238 @@
+{
+  "actual_activation": "eae1e7f95e10b5d593c922b4211b49e183700b58",
+  "actual_archive": {
+    "bytes": 64565,
+    "id": 17915822652,
+    "sha256": "fc4a8d33f68f025c9e170b87e1c0b84cf8c3d50ec4326519435abc3ccebea56e"
+  },
+  "actual_browser": false,
+  "actual_checks": 323,
+  "actual_consecutive_first_transition": true,
+  "actual_deposit_exact_previous": true,
+  "actual_failures": [],
+  "actual_first_failure": {
+    "actual_first_false_transition": true,
+    "current": {
+      "actual_all_independent_private_obligations_exact": true,
+      "actual_obligation_class_counts": {
+        "farm_contact": {
+          "failed_count": 0,
+          "required_count": 0,
+          "total_contact_deficit": 0
+        },
+        "flag": {
+          "failed_count": 0,
+          "required_count": 5,
+          "total_contact_deficit": 0
+        },
+        "initial_live_stock_approaches": {
+          "failed_count": 0,
+          "required_count": 40,
+          "total_contact_deficit": 0
+        },
+        "known_allied_woodlot_site_contact": {
+          "failed_count": 0,
+          "required_count": 0,
+          "total_contact_deficit": 0
+        },
+        "known_allied_woodlot_stock_contact": {
+          "failed_count": 0,
+          "required_count": 0,
+          "total_contact_deficit": 0
+        },
+        "live_home": {
+          "failed_count": 0,
+          "required_count": 4,
+          "total_contact_deficit": 0
+        },
+        "visible_active_bounty": {
+          "failed_count": 1,
+          "required_count": 1,
+          "total_contact_deficit": 1
+        }
+      },
+      "actual_obligation_classifier_original_bool_exact": true,
+      "actual_original_native_cpu_exact": true,
+      "actual_private_keysets_equal": true,
+      "actual_readonly_model_scratch_storage_exact": true,
+      "aggregate_natural_transition": {
+        "blockers": {
+          "added": 0,
+          "count": 147,
+          "removed": 0
+        },
+        "flag_owner": {
+          "added": 0,
+          "count": 5,
+          "removed": 0
+        },
+        "live_home": {
+          "added": 0,
+          "count": 4,
+          "removed": 0
+        },
+        "site_alive": {
+          "added": 0,
+          "count": 3,
+          "removed": 0
+        },
+        "site_done": {
+          "added": 0,
+          "count": 0,
+          "removed": 0
+        },
+        "stock_live": {
+          "added": 0,
+          "count": 78,
+          "removed": 0
+        },
+        "visible_active_bounty": {
+          "added": 1,
+          "count": 1,
+          "removed": 0
+        }
+      },
+      "label": "gather_tick",
+      "original_all_routes_survive": false,
+      "tick": 43
+    },
+    "previous": {
+      "actual_original_native_cpu_exact": true,
+      "actual_private_keysets_equal": true,
+      "actual_readonly_model_scratch_storage_exact": true,
+      "aggregate_natural_transition": {
+        "blockers": {
+          "added": 0,
+          "count": 147,
+          "removed": 0
+        },
+        "flag_owner": {
+          "added": 0,
+          "count": 5,
+          "removed": 0
+        },
+        "live_home": {
+          "added": 0,
+          "count": 4,
+          "removed": 0
+        },
+        "site_alive": {
+          "added": 0,
+          "count": 3,
+          "removed": 0
+        },
+        "site_done": {
+          "added": 0,
+          "count": 0,
+          "removed": 0
+        },
+        "stock_live": {
+          "added": 0,
+          "count": 78,
+          "removed": 0
+        },
+        "visible_active_bounty": {
+          "added": 0,
+          "count": 0,
+          "removed": 0
+        }
+      },
+      "label": "gather_tick",
+      "original_all_routes_survive": true,
+      "tick": 42
+    }
+  },
+  "actual_first_failure_classes": {
+    "visible_active_bounty": {
+      "failed_count": 1,
+      "required_count": 1,
+      "total_contact_deficit": 1
+    }
+  },
+  "actual_first_failure_tick": 43,
+  "actual_log_sha256": "d6e28102cf5474064a5d9e9f127119f8a5ad734ec5e5243a777a33277ff09123",
+  "actual_measurement_count": 44,
+  "actual_native_exit": 0,
+  "actual_opening_class_counts": {
+    "farm_contact": {
+      "failed_count": 0,
+      "required_count": 0,
+      "total_contact_deficit": 0
+    },
+    "flag": {
+      "failed_count": 0,
+      "required_count": 5,
+      "total_contact_deficit": 0
+    },
+    "initial_live_stock_approaches": {
+      "failed_count": 0,
+      "required_count": 40,
+      "total_contact_deficit": 0
+    },
+    "known_allied_woodlot_site_contact": {
+      "failed_count": 0,
+      "required_count": 0,
+      "total_contact_deficit": 0
+    },
+    "known_allied_woodlot_stock_contact": {
+      "failed_count": 0,
+      "required_count": 0,
+      "total_contact_deficit": 0
+    },
+    "live_home": {
+      "failed_count": 0,
+      "required_count": 4,
+      "total_contact_deficit": 0
+    },
+    "visible_active_bounty": {
+      "failed_count": 0,
+      "required_count": 0,
+      "total_contact_deficit": 0
+    }
+  },
+  "actual_opening_global_routes_survive": true,
+  "actual_passed": 323,
+  "actual_payment": false,
+  "actual_postdeposit_class_counts": {
+    "farm_contact": {
+      "failed_count": 0,
+      "required_count": 0,
+      "total_contact_deficit": 0
+    },
+    "flag": {
+      "failed_count": 0,
+      "required_count": 5,
+      "total_contact_deficit": 0
+    },
+    "initial_live_stock_approaches": {
+      "failed_count": 0,
+      "required_count": 40,
+      "total_contact_deficit": 0
+    },
+    "known_allied_woodlot_site_contact": {
+      "failed_count": 0,
+      "required_count": 0,
+      "total_contact_deficit": 0
+    },
+    "known_allied_woodlot_stock_contact": {
+      "failed_count": 0,
+      "required_count": 0,
+      "total_contact_deficit": 0
+    },
+    "live_home": {
+      "failed_count": 0,
+      "required_count": 4,
+      "total_contact_deficit": 0
+    },
+    "visible_active_bounty": {
+      "failed_count": 2,
+      "required_count": 2,
+      "total_contact_deficit": 2
+    }
+  },
+  "actual_readonly_independent_model_scratch_exact": true,
+  "actual_receipt_sha256": "635c45b47bc59f095e81fd9e7f603ea3f97fa58e362aa23c87a4e990773ac7c2",
+  "actual_runtime_changed": false,
+  "public": false,
+  "schema": "vc-r272k-independent-actual-route-obligation-transition/1"
+}

@@ -1,0 +1,494 @@
+{
+  "actual_102_unique_local_scene_ids": true,
+  "actual_44_scene_canonical_exact": true,
+  "actual_847_prior_uid_bytes_exact": true,
+  "actual_exact_two_changed_gdc": {
+    "frontier_v15_civic_crossroads_product_landscape_view.gdc": {
+      "bytes": 27414,
+      "sha256": "b689bc2afec7972ca496f9ede1a8e06a47dab94964f9b5be30cfe8ab4f0d8120"
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gdc": {
+      "bytes": 30322,
+      "sha256": "e3fe48f905287e755eaefa974b0e2c604e045130044a0dcf2a7cc60ab2296e01"
+    }
+  },
+  "actual_final_dual_export": false,
+  "actual_first_pack": {
+    "bytes": 57938828,
+    "sha256": "e7fdfebea8d2bdaf25347c9f9a3e124758e254abe5eeee1c0732d89da26aeeb7"
+  },
+  "actual_notice_block": [
+    57521648,
+    57685008
+  ],
+  "actual_notice_layout_semantic_gate_pass": true,
+  "actual_notice_order": [
+    "art/REALM-THIRD-PARTY-NOTICES.txt",
+    "art/GODOT-LEGACY-NOTICES.txt",
+    "art/LANDSCAPE-CREDITS.md",
+    "art/ASSET-CREDITS.md",
+    "art/GODOT-COPYRIGHT.txt",
+    "art/GODOT-LICENSE.txt",
+    "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+    "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+    "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+    "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+    "art/frontier_donor/ASSET-CREDITS.txt",
+    "art/strongholds/stone-keep-ensemble-credits.txt",
+    "art/strongholds/forecourt/SOURCE-CREDITS.md",
+    "art/frontier_units/licenses/quaternius-ual2.txt",
+    "art/frontier_units/licenses/quaternius-outfits.txt",
+    "art/frontier_units/licenses/kaykit-animations.txt",
+    "art/frontier_units/licenses/quaternius-base.txt",
+    "art/frontier_units/licenses/quaternius-ual.txt",
+    "ui/WOODLOT-PORTRAIT-CREDITS.md",
+    "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+    "ui/fonts/ROYAL-FONT-CREDITS.md",
+    "ui/fonts/NOTO-LICENSE.txt"
+  ],
+  "actual_scene_proof": {
+    ".godot/exported/133200997/export-0b76a7a3ca7a887718c68074e6b99cf1-frontier_v9_pocket_architecture_preview.scn": {
+      "canonical": {
+        "bytes": 731,
+        "sha256": "87f1c21b59752d8d0f655dae47b9084b6e8ab52fe57c9354dc8ae61359b1d021"
+      },
+      "first_raw": {
+        "bytes": 731,
+        "sha256": "e85688b99032d178a00df6973c709066b1649106127e02a6a4ba36e1d3a71806"
+      }
+    },
+    ".godot/exported/133200997/export-1fdc9dba0c933dcb93a3121b707bb4a4-frontier_v13_high_marches_frontier_settlement_product_title.scn": {
+      "canonical": {
+        "bytes": 760,
+        "sha256": "6b39f83bf0e482a6c31d2c33d04b796a37a3aee792dac723a54f2eedd4041cd1"
+      },
+      "first_raw": {
+        "bytes": 760,
+        "sha256": "41b461808b1ee7b8e69d8515d39e78cd840513da27aeade757970fb65b134923"
+      }
+    },
+    ".godot/exported/133200997/export-236f20fec768f8b1332846396822352b-frontier_v10_regional_royal_product_title.scn": {
+      "canonical": {
+        "bytes": 747,
+        "sha256": "c1dba4a5a6787d5f83e496cca570cd385287a92d1201c05d7a45c8c9a67631f7"
+      },
+      "first_raw": {
+        "bytes": 747,
+        "sha256": "350c4590d8d55235abdf143d12af38621606ae986e7f3b5e733306623a0dea83"
+      }
+    },
+    ".godot/exported/133200997/export-24219016e02f0b2e186c730bf725fff8-frontier_realm_launch.scn": {
+      "canonical": {
+        "bytes": 697,
+        "sha256": "5b2302ca177116f83b6c3c6c926710e4f3c6485fb0cf8ad3ebe7d5bfc98da56c"
+      },
+      "first_raw": {
+        "bytes": 697,
+        "sha256": "06d54157ab2d37a7e8eef6dba83a70d635c21ef108bf3f0f271d8eaf8a5d6228"
+      }
+    },
+    ".godot/exported/133200997/export-3c1df6d4c7e0be1f0502209362f72b0f-frontier_v9_pocket_guarded_title.scn": {
+      "canonical": {
+        "bytes": 724,
+        "sha256": "8999b52074101aa499c83090d7f2d8fe0a3bc51515d11538b368003f263f7075"
+      },
+      "first_raw": {
+        "bytes": 724,
+        "sha256": "e25ec21edc012fb1042069e09504f1144c06f247f66ed4aa7278542346422934"
+      }
+    },
+    ".godot/exported/133200997/export-4bbec9e95140c1da44d6803c0374f9fe-frontier_outer_settlement_title.scn": {
+      "canonical": {
+        "bytes": 728,
+        "sha256": "e651a003c0f74339a2412c612f156ca6db56a3eb605908968e7dfcf16f5da3d6"
+      },
+      "first_raw": {
+        "bytes": 728,
+        "sha256": "f64b9434b0c403cad60e484252b08d5242ea88550cf48359634c782f54f0680f"
+      }
+    },
+    ".godot/exported/133200997/export-6e0590dd9665fcf524bf73934979030b-frontier_team_view.scn": {
+      "canonical": {
+        "bytes": 695,
+        "sha256": "6a0a16491b0f255449c42a43f69898283820419f757f1d8e87973148e0b4a0fb"
+      },
+      "first_raw": {
+        "bytes": 695,
+        "sha256": "c78023815c64f41a331a280ea29c34e8e063eeeeb5ee98dae580f5ce09e1272a"
+      }
+    },
+    ".godot/exported/133200997/export-6fa1ab435ad9a8d85e9e64c8631bcdcd-frontier_v14_civic_product_title.scn": {
+      "canonical": {
+        "bytes": 733,
+        "sha256": "987eb34d50c78666054a3478b25efedc7861497b49042929dcdb9b07ec20f3cb"
+      },
+      "first_raw": {
+        "bytes": 733,
+        "sha256": "1b08f91434e6f822095263299ace81979c72963342aa7913185c361d14fba5fd"
+      }
+    },
+    ".godot/exported/133200997/export-73041ca8194b7433627a100c73f44963-prototype.scn": {
+      "canonical": {
+        "bytes": 679,
+        "sha256": "ea95ffbb27cb5f4411e6c2bd24f578626d9a8b1b378030a14920c1d418b7d904"
+      },
+      "first_raw": {
+        "bytes": 679,
+        "sha256": "fa88d7820bcef6823c57b4ed410ec2695f3330633b2fa85e3189fb3d9345572c"
+      }
+    },
+    ".godot/exported/133200997/export-86f1955c5415d49ebf9c1f1a8e69e766-frontier_v10_regional_product_title.scn": {
+      "canonical": {
+        "bytes": 736,
+        "sha256": "b93a3702ca318c2e1161094339a215fc191bd0987d529e7a5b615d80b15e66cf"
+      },
+      "first_raw": {
+        "bytes": 736,
+        "sha256": "2a5e86581002a1f3b19223ed8fac3b0e80b571ae08c2da17d00ea7008d9fb9c4"
+      }
+    },
+    ".godot/exported/133200997/export-8aef3e4430806eb3d61a05d95fbaa240-frontier_v10_regional_title.scn": {
+      "canonical": {
+        "bytes": 721,
+        "sha256": "01d86f4f0333166f93b5587e7dfa66276f88f6781a9d1cd570423fd6c1849fa7"
+      },
+      "first_raw": {
+        "bytes": 721,
+        "sha256": "67ff0d4ba49d957952a41fa7baa603eeec84762c643dc1d69ab4712604cbbeb8"
+      }
+    },
+    ".godot/exported/133200997/export-9d11c315463ef1997d6730be089268d6-frontier_v15_civic_crossroads_product_title.scn": {
+      "canonical": {
+        "bytes": 744,
+        "sha256": "c978e8b51ab32fc3ac464561fbc0089d4f0367019fa729b0e71a2c622fdca9b1"
+      },
+      "first_raw": {
+        "bytes": 744,
+        "sha256": "5ae4670772a03c6fc3a529ecb6dfc5827b495340d859323348e6ffa52b04d996"
+      }
+    },
+    ".godot/exported/133200997/export-a77c324c0edc51f1b84d13c0a6e5fa5d-frontier_v9_pocket_title_hero_parent_exit_preview.scn": {
+      "canonical": {
+        "bytes": 729,
+        "sha256": "f37764485db0709ab7792382983f279c0822d028d66151666f9790bd72959c98"
+      },
+      "first_raw": {
+        "bytes": 729,
+        "sha256": "30f8e98f40d571d0b903aa4ff336e41437a8ad119fead3f8cd4a705fc477f46d"
+      }
+    },
+    ".godot/exported/133200997/export-b58f91cbe9599d0f6d723869fd14c4ee-frontier_v12_meandering_product_title.scn": {
+      "canonical": {
+        "bytes": 738,
+        "sha256": "d1bb6129618fca0ec0adc5e3d0c762f81f09867744dbc0f288a0cd8e9a2c1c0b"
+      },
+      "first_raw": {
+        "bytes": 738,
+        "sha256": "6eaa45b81f88e1ebbf229492f7a5a4404011aaa82d001d5542a165550bd56cd4"
+      }
+    },
+    ".godot/exported/133200997/export-ba95f405f45ab1eb0b395b36a8157cfd-frontier_v9_pocket_opening_ready_title.scn": {
+      "canonical": {
+        "bytes": 737,
+        "sha256": "ca4bb165df5aefed86029650b4346863920a37279cf0088e3f334c49be97068c"
+      },
+      "first_raw": {
+        "bytes": 737,
+        "sha256": "94788c7904924f2e37fc62927d850148088f6083c877082c8923fdfc5ad1b5a4"
+      }
+    },
+    ".godot/exported/133200997/export-cf54a717864252dfc1d388fcbe1dec7a-frontier_v9_pocket_bounded_haul_title.scn": {
+      "canonical": {
+        "bytes": 726,
+        "sha256": "7465bd4c7d3cee0e6fdcb8d8713bff4a314d1b787a6d3496265d0abe28e22880"
+      },
+      "first_raw": {
+        "bytes": 726,
+        "sha256": "3f3311b531958d772f07d84dafce4b3c9203ae48e63aa5b4f1b83fe1c51acc07"
+      }
+    },
+    ".godot/exported/133200997/export-d57c420fdbbf346471b1b21ce13d1270-frontier_v13_high_marches_product_title.scn": {
+      "canonical": {
+        "bytes": 740,
+        "sha256": "1fdda297faa36c16d0062fde8c96a69c10f9bc5b25716fd3818bed84256ead32"
+      },
+      "first_raw": {
+        "bytes": 740,
+        "sha256": "00f6d4ed4cb68108e533a23297250880acbb2fc8150d07cbcfd5102a296c9ec6"
+      }
+    },
+    ".godot/exported/133200997/export-fb39a2ce6053559ff8a4007b79005fb0-realm.scn": {
+      "canonical": {
+        "bytes": 671,
+        "sha256": "fe3da13544299748786f02453c71069d18729d06f5a4758200a01780e242ec2a"
+      },
+      "first_raw": {
+        "bytes": 671,
+        "sha256": "3ff97a55a56cdf5583bf0eda38b42e05d15a50b42ab9907779c9cbb202e0ccba"
+      }
+    },
+    ".godot/imported/archer-role-art.glb-44fb53841e3bc1c72edfd546afaf6bbd.scn": {
+      "canonical": {
+        "bytes": 462894,
+        "sha256": "9e3d83e2c33264687e706c3a7b14282874b20ff7c0ffe134554e3e8060419f67"
+      },
+      "first_raw": {
+        "bytes": 249487,
+        "sha256": "07d2260aace3cf82e141f84b4f417f9261753bb0fad75c0ea9eee159284f2427"
+      }
+    },
+    ".godot/imported/archer.glb-47460940c57d1d062d8630a351a4fec9.scn": {
+      "canonical": {
+        "bytes": 459003,
+        "sha256": "31b336ca543098ed9ba20a2c9ec936a7793f87ff53cc58ba62ad3f39abb1f002"
+      },
+      "first_raw": {
+        "bytes": 246016,
+        "sha256": "e6185970121fc9ba1a3cb33c835cb1b242032cfac04c5f21439c37722c29d2a4"
+      }
+    },
+    ".godot/imported/authentic-berry-shrub.glb-e653600b7f1ef4ece9ae45f5def2b5e1.scn": {
+      "canonical": {
+        "bytes": 22893,
+        "sha256": "2c6e55efe79c01107053e66d23c617347d561f8dae4cbcb5a1f6aef26cc8758b"
+      },
+      "first_raw": {
+        "bytes": 14512,
+        "sha256": "7770d4daf46211b22268075a88c802b73c47d0e2c65edfcca0f401a8be2375be"
+      }
+    },
+    ".godot/imported/barracks.glb-5a34e937a1ec2030e20702147b896df0.scn": {
+      "canonical": {
+        "bytes": 105330,
+        "sha256": "8fd012638effe9b1e93f6473d606c0019bac4432f14a43319cba15c4c1aa0973"
+      },
+      "first_raw": {
+        "bytes": 52038,
+        "sha256": "b5618d69842dcb2908aaa2b3a6125510d1ede1e93c8aa05898be2e0308f60724"
+      }
+    },
+    ".godot/imported/castle-keep-lod.glb-84e9ff826a7749439bfe5d850bdafda8.scn": {
+      "canonical": {
+        "bytes": 382832,
+        "sha256": "22d5ac34966ece637af82c73998735a5e8c4427f36e10e6ba621976dbff1f875"
+      },
+      "first_raw": {
+        "bytes": 212314,
+        "sha256": "36cbbc57c7b6f83ec21349c879a92bb2ac8376bc6496566a5447a5bb7c92507f"
+      }
+    },
+    ".godot/imported/cottage.glb-beb3b312a91eb07bc353f45dd765ab38.scn": {
+      "canonical": {
+        "bytes": 1159701,
+        "sha256": "c3759c79ee81fabcceaeecd3f7df1401790be654ab4560a2515a68abe547716e"
+      },
+      "first_raw": {
+        "bytes": 944620,
+        "sha256": "363e0e9b9b551b42be4312e4cd0ade68dd112f33bee67a9c536f48803f9986dc"
+      }
+    },
+    ".godot/imported/covered-ram-game.glb-2b3f293cdd6bfd45b417ed6e698b9c04.scn": {
+      "canonical": {
+        "bytes": 344403,
+        "sha256": "0fea4f511025c69203e1a2cf22b040eaed4c9caa83e16e392477118534ffd2ee"
+      },
+      "first_raw": {
+        "bytes": 174707,
+        "sha256": "54826f781046256b196ca3089ba77de9eada8e8af708dc201d933ecf4c9e8a7d"
+      }
+    },
+    ".godot/imported/desert-fortress-lod.glb-255dd23ad3b6236eb8c5cea18759a35e.scn": {
+      "canonical": {
+        "bytes": 482088,
+        "sha256": "48d7556e1f14cf4d3e852287c0c4521842e0e0f83cf5c5751745559a40dbaad8"
+      },
+      "first_raw": {
+        "bytes": 225003,
+        "sha256": "3c313f376f406855363ba2cb8993eb0d2a458623ff4cd0477d1f3c1fa1e27956"
+      }
+    },
+    ".godot/imported/fort.gltf-10b00b4f73055382be6b469ca63b1565.scn": {
+      "canonical": {
+        "bytes": 612460,
+        "sha256": "f3429dfcba841eec26716f8291d228f84825d29eb9dc9423d6a58f3683251c12"
+      },
+      "first_raw": {
+        "bytes": 410462,
+        "sha256": "e92efaf1db8ee29109148382426ab8ac9a73cb3b3aaa00c51b66320afb60a283"
+      }
+    },
+    ".godot/imported/fort_curtain.gltf-1e09bb48b6fc0b45091111b92ae75af8.scn": {
+      "canonical": {
+        "bytes": 64727,
+        "sha256": "9945bde00d44fdacaa1f697b5c356969130e96fa66962940656109d206aa9ca4"
+      },
+      "first_raw": {
+        "bytes": 38971,
+        "sha256": "3c6ac01bfa116af939dc9f4f026c672ae0477ca59e233e163290967bc16a062e"
+      }
+    },
+    ".godot/imported/fort_curtain_bastion.gltf-7eb37632ec59a2fd1e1979b50b2c66ff.scn": {
+      "canonical": {
+        "bytes": 87144,
+        "sha256": "8d78ad604105ea026826601ca5236be53954ab2ad9958f484beed0c1a56c448a"
+      },
+      "first_raw": {
+        "bytes": 53499,
+        "sha256": "ce4549998ef85e8fc4d641587b839a41305b2d25eae8ad7723ecd118924cc6a6"
+      }
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile.glb-26f7baff1941af9d018f3bf4920840a8.scn": {
+      "canonical": {
+        "bytes": 158259,
+        "sha256": "2bf5cc9136728d103b36bf2c17b32ab89bb4232ed060c2e5400063e46e13673c"
+      },
+      "first_raw": {
+        "bytes": 85563,
+        "sha256": "430d9f4bd6ca8ad49fd0ae9926570eb06703837331b07d98b952881ca5853dd3"
+      }
+    },
+    ".godot/imported/man-at-arms.glb-049aa2eb5a5d1412eb5face30847ff8c.scn": {
+      "canonical": {
+        "bytes": 673627,
+        "sha256": "32d80758c4859964dc49c1836849523f6d4f317fba9b762ab1457be93ba18276"
+      },
+      "first_raw": {
+        "bytes": 215156,
+        "sha256": "23f306e4ef3ecb91c6714e9eb9ea76e3235bb1706fc54bd3d0486aa406906555"
+      }
+    },
+    ".godot/imported/photo-ore-cluster.glb-733976632c326df52771f9f3041b22ea.scn": {
+      "canonical": {
+        "bytes": 93791,
+        "sha256": "38051e88f7f8a97bacc26400e82fa28f2392828df75e7933b1bec66857ddbbf1"
+      },
+      "first_raw": {
+        "bytes": 67031,
+        "sha256": "031989711e7ae677ebc2668bc36a688844132815f44a96ebb9c900c6ccdad038"
+      }
+    },
+    ".godot/imported/r133-authentic-shield.glb-32dfaf450aa6906d6ccf6cacd7bdd36d.scn": {
+      "canonical": {
+        "bytes": 148634,
+        "sha256": "5ef1396c9524644266e2d3a7dfe2c5e47fc9be92f6d1b1aa066f37ca4338e4b0"
+      },
+      "first_raw": {
+        "bytes": 98254,
+        "sha256": "07d5278b4e4dc3b60ef3b46273e1431f4a90d6c0cbb08151d8894847d83eb38c"
+      }
+    },
+    ".godot/imported/realm-drilled-wheat.glb-3e41b0dcbb1cd2fd2b8742eba3f408a6.scn": {
+      "canonical": {
+        "bytes": 21935,
+        "sha256": "02893a0d7044204f60bf1fd506a6a8e1d73c893d2dc8499ff0d569e49606fc49"
+      },
+      "first_raw": {
+        "bytes": 12998,
+        "sha256": "67fcffb8e9765603e038270ff3fa861f8668477056d0da58e6e2c48b9e1a08b7"
+      }
+    },
+    ".godot/imported/realm-lookout.glb-284a4075250fe657a8323d6d3c63cd57.scn": {
+      "canonical": {
+        "bytes": 105994,
+        "sha256": "f5f7a0c107e9163677eee7939568f79983d9387e1411818ccacda967006b01d6"
+      },
+      "first_raw": {
+        "bytes": 56533,
+        "sha256": "31bd4c4665ee932c71e4e27b4182b499cd918b834d5a1e08f847e83b1dce2c8d"
+      }
+    },
+    ".godot/imported/rider-cottage.glb-02729346c5dc175d021a206e0b8ff37f.scn": {
+      "canonical": {
+        "bytes": 230058,
+        "sha256": "1ee3fd2dae7a37ebba4f4c21aca2c8e1011d89eee6941af175e7009fd28a4309"
+      },
+      "first_raw": {
+        "bytes": 111856,
+        "sha256": "4aef592551f45bb4b8afc5012e34c8667dd8337a6c3f6b4e2932efd1618386db"
+      }
+    },
+    ".godot/imported/siege-workshop.glb-ceb2d1a267290e10bcc4c5b7457fbd09.scn": {
+      "canonical": {
+        "bytes": 115221,
+        "sha256": "0d4d47380f150a1f89492d60ff3cc1a3e3e93c23c3e0b6bb7bbca4873e889b54"
+      },
+      "first_raw": {
+        "bytes": 58660,
+        "sha256": "9f4aac428de25a8ab7532737990de87111b312263642191efb063b4eaed04fa8"
+      }
+    },
+    ".godot/imported/spearman-role-art.glb-c892f0ea3e918870b222a4336f54d992.scn": {
+      "canonical": {
+        "bytes": 363637,
+        "sha256": "27342bedc80322b160aa8bdd7a82dcc5617e5866118e1778348682e14d3c4536"
+      },
+      "first_raw": {
+        "bytes": 209666,
+        "sha256": "1ada7d115df4206be1196eabea70b2f321d30711f08bf95718477e795be8242e"
+      }
+    },
+    ".godot/imported/spearman.glb-6d8fc654d0604964fd63a219c57e5ca5.scn": {
+      "canonical": {
+        "bytes": 364114,
+        "sha256": "5c69de03baa8aabe2aae21f8e7cba99025a7d4a5b4ffe67d36b5e11eac926d7b"
+      },
+      "first_raw": {
+        "bytes": 210310,
+        "sha256": "35e11f0e33547f22a4f3a6097f2c131831a5cfb56e94f2412233da1ff3594155"
+      }
+    },
+    ".godot/imported/stable.glb-12d127896af236fac7563b8d5b669809.scn": {
+      "canonical": {
+        "bytes": 74670,
+        "sha256": "c9629507c01dde1c121fefe778ba0234334ca524b49cee535b14bb3d1663ea09"
+      },
+      "first_raw": {
+        "bytes": 34814,
+        "sha256": "2b63a061991313116f29cfc2e22f807a1215810076fa0956bbbab54a7143bffa"
+      }
+    },
+    ".godot/imported/stone-keep-compound.glb-c3d1bfa1f6552fd9e95f957aae086c24.scn": {
+      "canonical": {
+        "bytes": 467666,
+        "sha256": "d6344b86d8130ea0618a968b21c87866152e0f183c867c420b6ad795df2fb312"
+      },
+      "first_raw": {
+        "bytes": 252388,
+        "sha256": "44eeee9f5bf593deb3427603693cff0dada8de902cd5d0aa6646d93352bb643f"
+      }
+    },
+    ".godot/imported/stone-keep-ensemble.glb-792bccd7039ed87b4988b253008d0551.scn": {
+      "canonical": {
+        "bytes": 467690,
+        "sha256": "f8b009cdc2623139fdb4b8dd188234832f8e409b084436f72f0a7a19f4911834"
+      },
+      "first_raw": {
+        "bytes": 252346,
+        "sha256": "2ebe9a746e605dde0b20d4eb43ed296c11d8dfa81d95a456005ff96daf9935fb"
+      }
+    },
+    ".godot/imported/storehouse.glb-73e4583f8a5866193a2664366a98b2c1.scn": {
+      "canonical": {
+        "bytes": 123769,
+        "sha256": "3b8d318957d6f27457bc82365180ac09c8d8c5326cfb89fd6b8598fd6f874941"
+      },
+      "first_raw": {
+        "bytes": 60375,
+        "sha256": "347a9dda11167e9adda6fce7fcf3ea2b18ac8939162a39b93dd2165534aa123d"
+      }
+    },
+    ".godot/imported/villager.glb-ab52785762fe3ecdd7b0b80c0a08fcdd.scn": {
+      "canonical": {
+        "bytes": 463478,
+        "sha256": "80f58f20bd1c80ffabf64832ac67f0d98ad7577dd319deb641dbc52f71fd31aa"
+      },
+      "first_raw": {
+        "bytes": 265396,
+        "sha256": "451a764d7faf06f482192239c8a68f8cf2892d0d896eea1f9b77884683f5c061"
+      }
+    }
+  },
+  "original_actual_first_pack_hold_sha256": "1f334f6f2609c1d96fc7a9cf187c7995c3792b87d0d5c06b111a4f0dfdfff3f4",
+  "public": false,
+  "schema": "vc-r268c-actual-fresh-first-export-independent-exact-canonical-v1"
+}
