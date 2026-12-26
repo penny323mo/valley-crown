@@ -1,0 +1,60 @@
+{
+  "schema": "vc-r252d-recovered-real-packets-cpu/1",
+  "rows": [
+    {
+      "arm": "warm",
+      "name": "actual-riverwood-live-prior-paid-home-packet.json",
+      "packet_sha256": "65226b3ca2765ffa76160effe76bb4b02a9bca0cacf948dce37b3ecff020b122",
+      "tick": 145,
+      "current_water_cells": 0,
+      "known_cells": 5996,
+      "geometry_triangles": 11992,
+      "no_new_water_cells": true
+    },
+    {
+      "arm": "warm",
+      "name": "actual-riverwood-live-paid-village-packet.json",
+      "packet_sha256": "12bc2ea5001c982865c5ba0dc85dedd7c56654ce285783aa120149b379e47e7d",
+      "tick": 390,
+      "current_water_cells": 0,
+      "known_cells": 6574,
+      "geometry_triangles": 13148,
+      "no_new_water_cells": true
+    },
+    {
+      "arm": "warm",
+      "name": "actual-riverwood-live-village-river-corridor-packet.json",
+      "packet_sha256": "17e25d344c16514aafd7c77e838a158ba43a82ecb072f0d9a2191458ac4b97bb",
+      "tick": 479,
+      "current_water_cells": 66,
+      "known_cells": 7370,
+      "geometry_triangles": 16720,
+      "no_new_water_cells": true
+    },
+    {
+      "arm": "cold",
+      "name": "actual-riverwood-live-prior-paid-home-packet.json",
+      "packet_sha256": "066d88d764160bafce83a7a9d8b339194cbcf20cf0e6233514841dddda89eab9",
+      "tick": 485,
+      "current_water_cells": 66,
+      "known_cells": 7370,
+      "geometry_triangles": 16720,
+      "no_new_water_cells": true
+    },
+    {
+      "arm": "cold",
+      "name": "actual-riverwood-live-cold-corridor-resumed-packet.json",
+      "packet_sha256": "fd090f7c1af0ab076def0a43e1fc85e1c1a96fab2986232eb562daaba5de2e6a",
+      "tick": 485,
+      "current_water_cells": 66,
+      "known_cells": 7370,
+      "geometry_triangles": 16720,
+      "no_new_water_cells": true
+    }
+  ],
+  "source_only_actual_browser": false,
+  "source_data_actual_native": true,
+  "raw_copy_mixed_rejected": true,
+  "invalid_clears": true,
+  "not_public": true
+}
