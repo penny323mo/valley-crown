@@ -1,0 +1,58 @@
+{
+  "schema": "vc-private-actual-v281-829-four-first-unsupported-visible-source-diagnostic/1",
+  "checksum_manifest_sha256": "108f2aef06c64c74b2656c1c017000eed6859f2502b391e512de201c845038c4",
+  "actual_expected_829_manifest_sha256": "a732bde5ec3c565d38181db9acb3a5424ed57c15cc57f42f72b3b7687ea9672d",
+  "prior_helper_sha256": "d6ea3fb8427e081c8cad7501d8f5937e61fc28e34f5c03699d6dce45402de935",
+  "prior_marker_sha256": "26e606d4ded1f2cb8fc7d69f0597dd6a96ef598896bf89e180076b80be937347",
+  "actual_prior_hold": {
+    "run": 52015012258,
+    "job": 160825917616,
+    "artifact": 17939006618,
+    "outer_bytes": 906392,
+    "outer_sha256": "47da124a28d0787a010a54d4a07a56e93a08b532933d7ee8c96822c7372196e8",
+    "receipt_sha256": "28599dbe6e1b004b25b472c7678d0f55c46235340093d5c40c45daa9e04e0812",
+    "actual_selected_scout": 8,
+    "actual_accepted_minimap_requests": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "actual_accepted_ground_move_requests": [
+      5,
+      7,
+      9,
+      11
+    ],
+    "actual_arrivals": [
+      [
+        60,
+        14
+      ],
+      [
+        60,
+        23
+      ],
+      [
+        60,
+        31
+      ],
+      [
+        60,
+        39
+      ]
+    ],
+    "last_arrival_tick": 393,
+    "actual_safe_hold_tick": 419,
+    "actual_renderer_status": "HOLD_UNSUPPORTED_VISIBLE_ASSETS",
+    "actual_missing_role_not_recorded": true,
+    "actual_next_raw_not_dispatched": true,
+    "actual_ridge_rows": 0,
+    "actual_ridge_old_geometry_synchronously_revoked": true
+  },
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live_raw_pending": true,
+  "observer_only": true
+}
