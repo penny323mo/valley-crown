@@ -1,0 +1,45 @@
+{
+  "actual_activation": "fc1f85006cec9dc7b515d3496fd6aec76c5af8ed",
+  "actual_asset_materialization_passed": true,
+  "actual_denied_resource": "/favicon.ico",
+  "actual_device_error": "OperationError: A valid external Instance reference no longer exists",
+  "actual_game_rendered": false,
+  "actual_run": 51895169528,
+  "both_webgpu_arms_terminal_failure": true,
+  "public": false,
+  "rows": [
+    {
+      "actual_artifact_id": 17891690980,
+      "actual_asset_materialization_sha256": "88e6be07368cec0d58dc60fd7d4e49e7c4b852574b3722c399f49dad931cab98",
+      "actual_errors": [
+        "denied resource /favicon.ico",
+        "Error: page.evaluate: OperationError: A valid external Instance reference no longer exists."
+      ],
+      "actual_game_rendered": false,
+      "actual_job_id": 160445537841,
+      "actual_log_sha256": "b917f6a735602796f1c5b34db5955ea86a8ce723e2133665fe3c0a2692d7ef64",
+      "actual_no_real_game_screenshot": true,
+      "actual_outer_bytes": 8416,
+      "actual_outer_sha256": "981742ead2df8b0ee998f4ec481ea191068b4038ab393b3154672973f7ab102b",
+      "actual_receipt_sha256": "bedf85e9bb470f7a33bb9b9bb53f84965b263ef223802d264394a8a138e24d42",
+      "actual_viewport": "844x390"
+    },
+    {
+      "actual_artifact_id": 17890688496,
+      "actual_asset_materialization_sha256": "88e6be07368cec0d58dc60fd7d4e49e7c4b852574b3722c399f49dad931cab98",
+      "actual_errors": [
+        "denied resource /favicon.ico",
+        "Error: page.evaluate: OperationError: A valid external Instance reference no longer exists."
+      ],
+      "actual_game_rendered": false,
+      "actual_job_id": 160445537756,
+      "actual_log_sha256": "290f71161890755102ab120d5c32a15a8c2fc587ae8ccaab7b6ada703c0c51a0",
+      "actual_no_real_game_screenshot": true,
+      "actual_outer_bytes": 8432,
+      "actual_outer_sha256": "0f4ac8134164a0cd2824ed6d6f844a8c99503a7d64db3061e2fb90d2d4ed1f0d",
+      "actual_receipt_sha256": "2b71b51e391f31efe74fe0bb112be59c5bc65814d5f6bb5bf5faaf76ccb96c28",
+      "actual_viewport": "568x320"
+    }
+  ],
+  "schema": "vc-r187-r2-actual-device-canary-failure-proof-v1"
+}

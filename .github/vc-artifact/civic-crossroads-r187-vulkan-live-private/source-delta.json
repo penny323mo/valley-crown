@@ -1,0 +1,42 @@
+{
+  "actual_game_new_visible_canvas_gate_required": true,
+  "actual_known_favicon_fix": {
+    "alias_exact_official": "index.icon.png",
+    "bytes": 5702,
+    "observed_denied": "/favicon.ico",
+    "other_http_errors_strict": true,
+    "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+  },
+  "base_final_runner_sha256": "9ee81eb6dcd157eecdc1f1681592e7229258ad146e99f9af414bf7a56a84466a",
+  "base_shell_sha256": "f45baac538e655615b08abaabc1d637a70886303ec57aed45b1d1b023156835d",
+  "candidate_runner_sha256": "2a406a9a3da28a38f577c1b46037c06afe18cf3993867a01757ec9ff48fb722b",
+  "candidate_shell_sha256": "f40b51e3a12e4230ed1a38a234793bd93c897febde463a7266937603fce77e2f",
+  "device_canary_actual_screenshot_uniform_background": true,
+  "device_prior_actual_gpu_readback_artifact": 17890589410,
+  "device_prior_artifact_sha256": "a36d8f60075f6947554ee71cec3a18f0f8bcef8210c6fa412de0b7fd6662d3de",
+  "native_or_game_sources_changed": false,
+  "prior_actual_webgpu_failures": [
+    {
+      "artifactId": 17891690980,
+      "artifactSha256": "981742ead2df8b0ee998f4ec481ea191068b4038ab393b3154672973f7ab102b",
+      "logSha256": "2a269309450d72ff3aaa6a3eb191b351934ff43d6a0b96a8300f158859ea6919",
+      "receiptSha256": "bedf85e9bb470f7a33bb9b9bb53f84965b263ef223802d264394a8a138e24d42",
+      "viewport": [
+        844,
+        390
+      ]
+    },
+    {
+      "artifactId": 17890688496,
+      "artifactSha256": "0f4ac8134164a0cd2824ed6d6f844a8c99503a7d64db3061e2fb90d2d4ed1f0d",
+      "logSha256": "2a269309450d72ff3aaa6a3eb191b351934ff43d6a0b96a8300f158859ea6919",
+      "receiptSha256": "2b71b51e391f31efe74fe0bb112be59c5bc65814d5f6bb5bf5faaf76ccb96c28",
+      "viewport": [
+        568,
+        320
+      ]
+    }
+  ],
+  "scope": "source-only separate actual R187 live Three WebGPU Vulkan retry, exact previous real game source and interactions preserved; no public deploy",
+  "status": "SOURCE_ONLY_RUNTIME_NOT_YET"
+}
