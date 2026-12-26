@@ -1,0 +1,110 @@
+{
+  "actual_browser_pending": true,
+  "exact_prior_actual_webgpu_art_audit": "bac2e69498f20aeb2f4cfab579a8cc20799697d3014baa459e64ccfad14c6364",
+  "exact_prior_native_wire_audit": "97b630845b94a614e196ab9980f815f8a7553ab64cbaa936187446857f3b8219",
+  "public": false,
+  "schema": "vc-r218c-prospective-live-webgpu-whole-art-source-v1",
+  "source_files": {
+    "README.md": {
+      "bytes": 2284,
+      "sha256": "12d7eb7e7ce2018439a6d0936ad888e3a1beaecd8e0d08efe9d18cc54cffd24c"
+    },
+    "acquisition-receipt.json": {
+      "bytes": 1496,
+      "sha256": "b886fd74208c07dcfdcbffcb217a85d9b0da584b64ba1d30d60c065fe0c3cfef"
+    },
+    "actual-apple-zero-degeneracy-audit.json": {
+      "bytes": 5986,
+      "sha256": "09eeaf0430d5487cef95c44a1830482c9da1dd101622cfa3ac8c30a84bf91edf"
+    },
+    "actual-footprint-fit.mjs": {
+      "bytes": 3397,
+      "sha256": "fbfe938423ea927408632fbcb9ab83e534f054766ea6f9882f7b7d4ea7874eb3"
+    },
+    "actual-topology.mjs": {
+      "bytes": 6301,
+      "sha256": "6f1795f981d4b130f51a9c8605facb99c050403f7646ca92fc5f8d1ce626543a"
+    },
+    "actual-wire-validator-proof.json": {
+      "bytes": 1206,
+      "sha256": "600aa313dce7c6f2d082e050123526aaa07fdc1a9feb6fb544f460d35f0cd18a"
+    },
+    "apple-tree.metadata.json": {
+      "bytes": 2413,
+      "sha256": "c2258cfef6db961f1cc80b11a5a2fdd31684538d42dfdb2759adfdac4a4bacd0"
+    },
+    "assemble_existing_runtime_overlay.py": {
+      "bytes": 2456,
+      "sha256": "dfb1bd9eb3678cfed9749d2e335c6afede0588de6f490912a4de8db6cd764e3c"
+    },
+    "audit_materialized_whole_art.py": {
+      "bytes": 2127,
+      "sha256": "37735d37780b192b66cf1455ec87fa5026354d611709134a3b127478bdcef897"
+    },
+    "audit_real_native_wire_input.mjs": {
+      "bytes": 1770,
+      "sha256": "70cbbaf0592bf6f07d576e32a45046313ed936375ef1f55a7db51ae0944e7228"
+    },
+    "bridge-client.mjs": {
+      "bytes": 9914,
+      "sha256": "8763bbb15a83a4ecc6f18cdc60a760e3e37b3a96ea51829f3f25c5cb67e3dec0"
+    },
+    "complete-barracks-loader.mjs": {
+      "bytes": 15349,
+      "sha256": "ee6da4dd8244b49b3160b8bb01bf682fb1f1ab80e0c38ff2f438aef41ba60142"
+    },
+    "current-barracks-pilot.mjs": {
+      "bytes": 4119,
+      "sha256": "b86e211ba58613b50826a48f4850894297a833bdd2f43a7b2c7bb383471af2ea"
+    },
+    "current-nonwood-stock-pilot.mjs": {
+      "bytes": 11242,
+      "sha256": "afb1a7829475ebb1114bd963be73346452722602eeb12bcbc9ce7c629cc5ead3"
+    },
+    "dynamic-battle-scene.mjs": {
+      "bytes": 25273,
+      "sha256": "e30a7510268a5f43fe0b7914228dde43d80427a3d10d6cf63fc99d5da55620d0"
+    },
+    "hosted-integrate.mjs": {
+      "bytes": 4473,
+      "sha256": "b19940a1bb253bcbb6a32e4c12e8b9646fa5da875faa1fd62a0e82450b551d45"
+    },
+    "keep-court-architecture.mjs": {
+      "bytes": 5462,
+      "sha256": "cab880ddf95140cebccc499b006b75e9cb3df1746796a519b7b5f2073bc65a17"
+    },
+    "live-save-cycle.cjs": {
+      "bytes": 4139,
+      "sha256": "74c2dafeac00bf166a559431125711da0fc3e76b622a93564d73e827f9763994"
+    },
+    "materialize_apple_source.py": {
+      "bytes": 2650,
+      "sha256": "f846d0fd8521b505e0bd026f553470988c809fbbc06a6c0b2159d241a6f909d1"
+    },
+    "paid-build-train-save.cjs": {
+      "bytes": 14341,
+      "sha256": "c874ed8b1c8f28198dab523d6498b4457708e597de934bbb3aaae3de04662639"
+    },
+    "paid-settlement-architectural-mass.mjs": {
+      "bytes": 6525,
+      "sha256": "2a5090880ed9bfcdeedc812b380ee5408f5df9a1420ea6be4532b54f6ba86dce"
+    },
+    "prepare_live_runner.py": {
+      "bytes": 6406,
+      "sha256": "4dfe6be189ef90acc7e48cc3808b961a7fb27fb3dced8f5210dcd0a590289b64"
+    },
+    "run-live-whole-art.V3-PROVISIONAL.cjs": {
+      "bytes": 69200,
+      "sha256": "c128bb4f978956132d5cfc6c0ab6aab970f352d65bc2b2994527b6fdeb382fd7"
+    },
+    "tevy-catalog-loader.mjs": {
+      "bytes": 7581,
+      "sha256": "cbb674a642e15da531fcf215c34782278f94be213c5d1f8dfb30fe2fdb58cf28"
+    },
+    "tevy-pilot.mjs": {
+      "bytes": 8777,
+      "sha256": "b984c67f69d4464ea6001b926c5a3f93ff48fe006a697d678943bffa074e11a8"
+    }
+  },
+  "source_only": true
+}

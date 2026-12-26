@@ -1,0 +1,34 @@
+{
+  "schema": "vc-r218c-current-wire-source-validator-audit-v1",
+  "scope": "independent Node validation of exact R216 genuine native source packets; not browser/runtime art/gameplay",
+  "rows": [
+    {
+      "count": 2,
+      "actual_packet_sha256": "6bf1be709a1448f12df04b2168a07d103246f33decdd22995ce3c6209b561930",
+      "actual_tick": 20,
+      "actual_rows": 4,
+      "exact_actual_wire_survived_host": true,
+      "explicit_missing_field_negative_test_rejected": true,
+      "underlying_packet_unchanged": true
+    },
+    {
+      "count": 4,
+      "actual_packet_sha256": "efc8b1bd66db91a76d9b05fc46a4c7140cf9abe7d49dc92e5b67021cb0a143d9",
+      "actual_tick": 20,
+      "actual_rows": 8,
+      "exact_actual_wire_survived_host": true,
+      "explicit_missing_field_negative_test_rejected": true,
+      "underlying_packet_unchanged": true
+    },
+    {
+      "count": 6,
+      "actual_packet_sha256": "24e7a65269eaea4d17396bca5e031d7c9b34a486262af59089e98b5c5fb60f71",
+      "actual_tick": 20,
+      "actual_rows": 12,
+      "exact_actual_wire_survived_host": true,
+      "explicit_missing_field_negative_test_rejected": true,
+      "underlying_packet_unchanged": true
+    }
+  ],
+  "public": false
+}
