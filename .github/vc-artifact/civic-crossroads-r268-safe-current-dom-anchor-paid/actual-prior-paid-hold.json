@@ -1,0 +1,59 @@
+{
+  "actual_artifact_bytes": 4888106,
+  "actual_artifact_id": 17908848046,
+  "actual_artifact_sha256": "d2eb707b450de2395f949072241085398b2c124099c392476f1b00aa5438005e",
+  "actual_before_camera": true,
+  "actual_box": false,
+  "actual_clean_errors": false,
+  "actual_cold_three": false,
+  "actual_complete": false,
+  "actual_console_error_chronology": [],
+  "actual_direct_arrival": false,
+  "actual_direct_selection": true,
+  "actual_errors": [
+    "Error: HOLD all actual current 44px control freshness attempts stale/blocked native no-op; no accepted action"
+  ],
+  "actual_job_conclusion": "failure",
+  "actual_job_id": 160586295127,
+  "actual_namespace_cold": false,
+  "actual_new_renderer_opening": true,
+  "actual_original_compositor_png_sha256": {
+    "01-native-authority-only-preload.png": "81ee7566f12c184a29389bba8f304ccf12bb7a43d2e34258c2f0a6fe814c34e7",
+    "02-after-actual-three-opening.png": "1f3d112d21c4cab58eb5d090d32c0630504425b919231e3025aa4d57e0fa9b8a",
+    "03-actual-three-selected.png": "fd2fda0676aed13c4350c10fc678b018f6c5d8732cc21836fbe5d73c47b4843f",
+    "actual-native-paused-before-three.png": "71d470d9d896dfac57a2a982b324c33f75aae0bb009f342652b0563810c74a01",
+    "actual-terminal-failure.png": "00f14b4f3cf30d093dc0e7600fddc4078a4bbab3f644106e43463492e0d4e7bb"
+  },
+  "actual_paid": false,
+  "actual_paid_partial_controls": 0,
+  "actual_physical_camera": false,
+  "actual_queued_control_count": 0,
+  "actual_receipt_sha256": "94d0d98cd3fe6b8f92d40619e3e5f3d921ea50d520be0c9c78f8908e1ccd26b7",
+  "actual_run_id": 51939379343,
+  "actual_same_platform_queued_canary": true,
+  "actual_selected_actor": 5,
+  "actual_signed_stock_chrome_exact": true,
+  "actual_training": false,
+  "actual_transfer_sha256": "63508034846d75ec5a2c7a2a0839656e84ac8f31b2d5b1bb1e0856b93b5e36ac",
+  "actual_viewport_before_world": {
+    "atMs": 1798283686947,
+    "event": {
+      "actual_disable_3d": true,
+      "actual_ms": 119637,
+      "model_id": -9223371757933558000,
+      "native_tick": 0,
+      "saved_disable_3d": false,
+      "stage": "before_native_world_rebuild"
+    },
+    "raw": "VC_VIEWPORT_3D_PROBE {\"actual_disable_3d\":true,\"actual_ms\":119637,\"model_id\":-9223371757933557683,\"native_tick\":0,\"saved_disable_3d\":false,\"stage\":\"before_native_world_rebuild\"}",
+    "stage": "native_raw_variantTimber4"
+  },
+  "mode": "paid",
+  "physical_iphone": false,
+  "public": false,
+  "schema": "vc-r268-safe-current-independent-actual-paid-scope-v1",
+  "viewport": [
+    844,
+    390
+  ]
+}
