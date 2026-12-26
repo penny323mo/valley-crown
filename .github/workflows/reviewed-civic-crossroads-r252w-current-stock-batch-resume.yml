@@ -1,0 +1,72 @@
+name: R252w exact current stock batch same packet then genuine resumed draw cap actual private Riverwood v4 safe current paused then genuine resumed WebGPU renderer
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r252w-current-stock-batch-resume/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r252w-current-stock-batch-resume
+  cancel-in-progress: false
+jobs:
+  actual-v4-private:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 35
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private marker and actual prior native+official+browser scope
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r252w-current-stock-batch-resume/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r252w-current-stock-batch-resume
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();J=lambda p:json.load(open(p))
+          a=J('approved.json');hold=J('actual-prior-resume-draw-hold.json');p=J('actual-new-v4-official-pin.json');q=J('actual-prior-v4-two-gdc-comparison-proof.json');s=J('safe-runtime-source-pins.json')
+          assert a['schema']=='vc-r252w-private-v4-current-stock-batch-resume/1' and a['private'] and not a['public'] and not a['playable'] and a['resume_requested'] and a['manifest_sha256']==H('SHA256SUMS') and a['actual_official_pin_sha256']==H('actual-new-v4-official-pin.json')=='5b4aeea093fe0d3289892618d2122fb5041c0d3727db095420218b8e0f2077d6'
+          assert a['actual_prior_resume_hold_sha256']==H('actual-prior-resume-draw-hold.json')=='1243f0684e4789dfd0797e305b466ef11847b5878c562f921598d0acd8862e8a' and hold['actual_resume_accepted_same_signed_native_model'] and hold['actual_full_visual_hold'] and hold['actual_draw_paused']==280 and hold['actual_draw_resumed']==287 and hold['strict_cap']==284 and not hold['actual_browser_full_workflow_pass']
+          assert p['actual_independent_artifact_pass'] and p['actual_workflow_completed_success'] and p['actual_imported_uid_cache_sha256']=='7c35a95527dbf093c91920a8d71fcfa4fa5adf27496bd77255d804939ae78c82' and p['pack']['sha256']=='747b2ed350b454f82d110456549e4014f6278e442cab31d3f424077877fb85fb' and not p['actual_browser_qualified'] and not p['public']
+          assert q['actual_private_v4_native_and_import_proof'] and q['actual_title_and_save_source_unchanged'] and q['exact_other_prior_raw_entries']==1775 and q['actual_native_v4_controlled_recovery_proof_sha256']=='1ece2d1dc5aa00244d298d826da7e3255e84eb481e1d537e86a86a0713320701' and q['new_pack']==p['pack'] and not q['actual_browser_verified']
+          assert all(H(k)==v['sha256'] and Path(k).stat().st_size==v['bytes'] for k,v in s.items())
+          PY
+      - name: Exact four immutable artifact materialization of actual safe v4 PCK and prior seven disposable raw slots
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-r252w-current-stock-batch-resume/run-hosted.sh "$RUNNER_TEMP/r252w-private-v4"
+      - name: Actual signed stock Chrome exact strict raw five anchors then current paused new WebGPU only, actual Resume and stable selection only
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $env:NODE_PATH=(Resolve-Path (Join-Path $env:RUNNER_TEMP 'r252w-private-v4/materialized/transfer/node_modules')).Path
+          node -e "const a=require('node:assert/strict'),p=require('node:path');const q=require.resolve('pngjs/package.json');a.equal(p.dirname(p.dirname(q)),process.env.NODE_PATH);a.equal(require(q).version,'7.0.0');console.log('EXACT MATERIALIZED PNGJS RESOLUTION',q)"
+          if($LASTEXITCODE -ne 0){throw 'Exact installed prior transfer dependency resolution HOLD'}
+          & .github/vc-artifact/civic-crossroads-r252w-current-stock-batch-resume/run-safe-paused-render.ps1 -Source .github/vc-artifact/civic-crossroads-r252w-current-stock-batch-resume -Out (Join-Path $env:RUNNER_TEMP 'r252w-private-v4') -CountReviewed .github/vc-artifact/civic-crossroads-r252g-v4-count-reviewed-picker/reviewed-v4-anchors-844.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r252w-actual-v4-stock-batch-resume-private
+          path: |
+            ${{ runner.temp }}/r252w-private-v4/*-meta.json
+            ${{ runner.temp }}/r252w-private-v4/actual-materialization.json
+            ${{ runner.temp }}/r252w-private-v4/actual-stock-chrome.json
+            ${{ runner.temp }}/r252w-private-v4/actual-browser.log
+            ${{ runner.temp }}/r252w-private-v4/actual-browser.exit
+            ${{ runner.temp }}/r252w-private-v4/actual/receipt.json
+            ${{ runner.temp }}/r252w-private-v4/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14
