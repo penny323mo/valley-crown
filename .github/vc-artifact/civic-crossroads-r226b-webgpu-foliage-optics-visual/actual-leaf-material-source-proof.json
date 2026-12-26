@@ -1,0 +1,77 @@
+{
+  "actual_source_glbs": [
+    {
+      "actual_embedded_cc0": true,
+      "actual_leaf_primitive_count": 1,
+      "exact_base_color_texture": {
+        "actual_embedded_ktx2_bytes": 109331,
+        "actual_embedded_ktx2_sha256": "e188d6c701d8a19cac7bc4977611f14c7bdf7b4ca452aadcb242c458234ee998"
+      },
+      "exact_normal_texture": {
+        "actual_embedded_ktx2_bytes": 143560,
+        "actual_embedded_ktx2_sha256": "50496e25c3c9188227895f4ab10f7e2f1c711c1416af2a9561a642919e4b71fb"
+      },
+      "file": "european-beech-lod2.glb",
+      "source_alpha_cutoff": 0.5,
+      "source_alpha_mode": "MASK",
+      "source_double_sided": true,
+      "source_material": "beech_leaves_lod2",
+      "source_metalness": 0,
+      "source_roughness": 0.800000011920929,
+      "source_sha256": "f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00",
+      "source_specular_factor": 0.1599999964237213,
+      "species": "beech",
+      "total_decoded_triangles_prior_exact": 5708
+    },
+    {
+      "actual_embedded_cc0": true,
+      "actual_leaf_primitive_count": 1,
+      "exact_base_color_texture": {
+        "actual_embedded_ktx2_bytes": 84141,
+        "actual_embedded_ktx2_sha256": "ba237d6192d953d21ecf9e6b50d0b4963a6170005e918f12c058cf2e50cacb71"
+      },
+      "exact_normal_texture": {
+        "actual_embedded_ktx2_bytes": 106419,
+        "actual_embedded_ktx2_sha256": "5d1ec08a24c6d8e4110849337051099757ec125a35c6fae17e530bab0ec8cfdc"
+      },
+      "file": "scots-pine-lod2.glb",
+      "source_alpha_cutoff": 0.5,
+      "source_alpha_mode": "MASK",
+      "source_double_sided": true,
+      "source_material": "pine_needles_lod2",
+      "source_metalness": 0,
+      "source_roughness": 0.800000011920929,
+      "source_sha256": "56a64a57948d13d22ed859bcee0ce5e284159a069942d2ea0e3f0d2169a41a8b",
+      "source_specular_factor": 0.11999999731779099,
+      "species": "pine",
+      "total_decoded_triangles_prior_exact": 1942
+    },
+    {
+      "actual_embedded_cc0": true,
+      "actual_leaf_primitive_count": 1,
+      "exact_base_color_texture": {
+        "actual_embedded_ktx2_bytes": 173496,
+        "actual_embedded_ktx2_sha256": "481c526eb1fbbc272ae12d8f3550a841adefed9d771eed27e31af869d586f0ce"
+      },
+      "exact_normal_texture": {
+        "actual_embedded_ktx2_bytes": 208925,
+        "actual_embedded_ktx2_sha256": "d382cfa6185f7bf87947809e75f9d463816eb564297793a1f0a811ecf6bc3cf5"
+      },
+      "file": "norway-spruce-lod2.glb",
+      "source_alpha_cutoff": 0.5,
+      "source_alpha_mode": "MASK",
+      "source_double_sided": true,
+      "source_material": "spruce_needles_lod2",
+      "source_metalness": 0,
+      "source_roughness": 0.800000011920929,
+      "source_sha256": "2dbb026f880470e94924e9eb99acba144a7486ecc27908487235a1558b91285f",
+      "source_specular_factor": 0.11999999731779099,
+      "species": "spruce",
+      "total_decoded_triangles_prior_exact": 2520
+    }
+  ],
+  "public": false,
+  "renderer_api_reference": "https://raw.githubusercontent.com/mrdoob/three.js/r188/src/materials/nodes/MeshSSSNodeMaterial.js",
+  "schema": "vc-r226-exact-licensed-leaf-source-audit-v1",
+  "scope": "exact embedded original asset CPU material/texture source, no engine shader or visual qualification"
+}

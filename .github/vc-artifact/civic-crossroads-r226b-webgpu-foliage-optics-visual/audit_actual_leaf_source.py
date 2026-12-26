@@ -1,0 +1,14 @@
+from pathlib import Path
+import json,hashlib,struct,sys
+A,O=map(Path,sys.argv[1:]);H=lambda b:hashlib.sha256(b).hexdigest()
+pins={'beech':('european-beech-lod2.glb','f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00',5708,'beech_leaves_lod2',.16),'pine':('scots-pine-lod2.glb','56a64a57948d13d22ed859bcee0ce5e284159a069942d2ea0e3f0d2169a41a8b',1942,'pine_needles_lod2',.12),'spruce':('norway-spruce-lod2.glb','2dbb026f880470e94924e9eb99acba144a7486ecc27908487235a1558b91285f',2520,'spruce_needles_lod2',.12)}
+rows=[]
+for kind,(f,h,tri,name,spec) in pins.items():
+ b=(A/f).read_bytes();assert H(b)==h and b[:4]==b'glTF';n,typ=struct.unpack_from('<II',b,12);assert typ==0x4e4f534a;j=json.loads(b[20:20+n]);m,bt=struct.unpack_from('<II',b,20+n);assert bt==0x004e4942;dan=b[28+n:28+n+m]
+ assert 'CC0' in json.dumps(j['asset']);leaf=[(i,x) for i,x in enumerate(j['materials']) if x.get('alphaMode')=='MASK'];assert len(leaf)==1;i,l=leaf[0];p=l['pbrMetallicRoughness'];assert l['name']==name and l['alphaCutoff']==.5 and l['doubleSided'] is True and abs(p['roughnessFactor']-.8)<1e-6 and p['metallicFactor']==0 and abs(l['extensions']['KHR_materials_specular']['specularFactor']-spec)<1e-6 and set(l['extensions'])=={'KHR_materials_specular'}
+ assert set(l)=={'name','alphaMode','alphaCutoff','doubleSided','pbrMetallicRoughness','normalTexture','extensions'}
+ prims=[x for mesh in j['meshes']for x in mesh['primitives']if x.get('material')==i];assert len(prims)==1
+ def tx(t):
+  r=j['textures'][t]['extensions']['KHR_texture_basisu']['source'];q=j['bufferViews'][j['images'][r]['bufferView']];blob=dan[q.get('byteOffset',0):q.get('byteOffset',0)+q['byteLength']];assert blob[:12]==b'\xabKTX 20\xbb\r\n\x1a\n';return {'actual_embedded_ktx2_bytes':len(blob),'actual_embedded_ktx2_sha256':H(blob)}
+ rows.append({'species':kind,'file':f,'source_sha256':h,'total_decoded_triangles_prior_exact':tri,'source_material':name,'source_alpha_mode':'MASK','source_alpha_cutoff':l['alphaCutoff'],'source_double_sided':True,'source_roughness':p['roughnessFactor'],'source_metalness':p['metallicFactor'],'source_specular_factor':l['extensions']['KHR_materials_specular']['specularFactor'],'actual_leaf_primitive_count':len(prims),'actual_embedded_cc0':True,'exact_base_color_texture':tx(p['baseColorTexture']['index']),'exact_normal_texture':tx(l['normalTexture']['index'])})
+q={'schema':'vc-r226-exact-licensed-leaf-source-audit-v1','actual_source_glbs':rows,'scope':'exact embedded original asset CPU material/texture source, no engine shader or visual qualification','renderer_api_reference':'https://raw.githubusercontent.com/mrdoob/three.js/r188/src/materials/nodes/MeshSSSNodeMaterial.js','public':False};O.write_bytes((json.dumps(q,indent=2,sort_keys=True)+'\n').encode('utf-8'));print(H(O.read_bytes()))
