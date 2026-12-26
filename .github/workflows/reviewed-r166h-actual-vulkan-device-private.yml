@@ -1,0 +1,46 @@
+name: R166h actual isolated Mesa Vulkan WebGPU device canary (no deployment)
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/r166h-vulkan-device/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  actual-device-probe:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact sole private device-probe activation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          P=.github/vc-artifact/r166h-vulkan-device
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == "$P/approved.json" ]]
+          cd "$P"
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          a=json.loads(Path('approved.json').read_text());assert a['schema']=='vc-r166h-private-vulkan-device-v1' and a['publish'] is False and a['artifact_only'] is True
+          assert a['source_manifest_sha256']==hashlib.sha256(Path('SHA256SUMS').read_bytes()).hexdigest()
+          assert a['prior_actual_device_hold_artifact_id']==17890802826 and a['prior_actual_device_hold_artifact_sha256']=='95a5f1d5be954cbfc1c5445389d0e205bfeb1f71b85bd416639ebfcfa376f74b'
+          PY
+      - name: Direct actual Mesa ICD and Vulkan Chrome WebGPU triangle readback, no game or deployment
+        run: bash .github/vc-artifact/r166h-vulkan-device/ci/run-vulkan-probe.sh "$RUNNER_TEMP/r166h-vulkan"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r166h-actual-isolated-vulkan-probe-NOT-PUBLIC
+          path: ${{ runner.temp }}/r166h-vulkan/actual/**
+          if-no-files-found: warn
+          retention-days: 14
