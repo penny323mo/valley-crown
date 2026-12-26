@@ -1,0 +1,23 @@
+{
+  "schema": "vc-r284-natural-outpost-baseline-fixture-retry/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live": false,
+  "prior_r284_marker_sha256": "19c43dd46400d61e803eb3d1375d338bf4f4b2c10225d64b6fc30ca3d025a771",
+  "actual_prior_failed": {
+    "run": 52005960535,
+    "job": 160796884216,
+    "artifact": 17933424496,
+    "bytes": 522824,
+    "sha256": "242f6f47c1f92db7455de6197c2dab10dce00c7051a4f9580c220516e283a01b",
+    "receipt_sha256": "3d8f25c809af0c1236ce5d293d2a407a96573e2928c23ba949f1cf9b96e49fab",
+    "neutral_png_sha256": "bbe4c75ca24c0f1d834ab5c3ac010120719224e66fcdf59c8aec7f50b0d81020",
+    "actual_natural_candidate_attempted": false,
+    "cause": "fixture treated R283 mature baseline as original native single mesh"
+  },
+  "source_files": {
+    "natural-outpost/probe-baseline-retry.mjs": "b039d90a47139cefec3d8fa6e91cc703e6ddaa650fe9df93eda48f4e38bcef5f",
+    "natural-outpost/runner-baseline-retry.cjs": "b19bf005dac78087bc23dbc5d658882474930a00843bcadc2edd0bb09744b3fc"
+  }
+}
