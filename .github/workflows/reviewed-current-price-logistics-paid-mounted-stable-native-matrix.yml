@@ -1,0 +1,69 @@
+name: Exact guarded current price logistics paid mounted and stable sources
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-current-price-logistics-paid-mounted-stable-native-matrix/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-price-logistics-paid-mounted-stable-native-matrix
+  cancel-in-progress: false
+jobs:
+  native-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [paid75, stable-sources]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact additive fixture and actual guarded donor pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          Q=.github/vc-artifact/civic-crossroads-current-price-logistics-paid-mounted-stable-native-matrix
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$Q/approved.json" ]]
+          (cd "$Q"; sha256sum -c SHA256SUMS)
+          python - "$Q" <<'PY'
+          from pathlib import Path
+          import json,hashlib,sys
+          q=Path(sys.argv[1]);p=json.loads((q/'approved.json').read_bytes());h=lambda n:hashlib.sha256((q/n).read_bytes()).hexdigest()
+          assert p['schema']=='vc-current-price-logistics-guarded-paid-mounted-stable-native-matrix/1' and p['private'] and not p['public'] and not p['playable'] and p['checksum_manifest_sha256']==h('SHA256SUMS') and p['actual_guard_candidate_audit_sha256']==h('paid75/independent-actual-audit.json')==h('stable-sources/independent-actual-audit.json') and p['actual_guarded_native_official_pin_sha256']==h('paid75/actual-official-pin.json')==h('stable-sources/actual-official-pin.json')
+          assert h('paid75/qa_paid_village_native_visible.gd')=='ae9dc7e50042293c741eaaa11603eee493ac11dedff72cce51e3ed5c35c05669' and h('paid75/frontier_paid_village_opening.gd')=='fe9d777517fde247aad41276614de39f41753d60eb7c723b3656f72ddecd31d6'
+          PY
+      - name: Exact ordinary native paid fixture or actual current source acquisition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-current-price-logistics-paid-mounted-stable-native-matrix/${{ matrix.arm }}/run-hosted.sh "$RUNNER_TEMP/actual-native"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-price-logistics-guarded-paid-mounted-stable-native-${{ matrix.arm }}-private
+          path: |
+            ${{ runner.temp }}/actual-native/artifact-meta.json
+            ${{ runner.temp }}/actual-native/run-meta.json
+            ${{ runner.temp }}/actual-native/job-meta.json
+            ${{ runner.temp }}/actual-native/results/packer.log
+            ${{ runner.temp }}/actual-native/results/overlay.sha256
+            ${{ runner.temp }}/actual-native/results/actual-*/receipt.json
+            ${{ runner.temp }}/actual-native/results/actual-*/actual.log
+            ${{ runner.temp }}/actual-native/results/actual-*/actual.exit
+            ${{ runner.temp }}/actual-native/results/actual-*/actual-native-before-paid.png
+            ${{ runner.temp }}/actual-native/results/actual-*/horse-*.json
+            ${{ runner.temp }}/actual-native/results/actual-*/horse-*.png
+            ${{ runner.temp }}/actual-native/results/actual-*/stable-actual-*.json
+            ${{ runner.temp }}/actual-native/results/actual-*/stable-actual-*.png
+            ${{ runner.temp }}/actual-native/results/actual-*/stable-current-*.glb
+            ${{ runner.temp }}/actual-native/results/actual-*/stable-current-*-source.json
+            ${{ runner.temp }}/actual-native/results/actual-*/stable-current-*-source-shader-*.gdshader
+            ${{ runner.temp }}/actual-native/results/actual-*/stable-current-*-shader-*.png
+            ${{ runner.temp }}/actual-native/results/actual-*/actual-strict-cleanup-log.json
+          if-no-files-found: warn
+          retention-days: 14
