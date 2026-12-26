@@ -1,0 +1,60 @@
+name: R205 actual native 568 current 2P and 6P variant chooser discovery (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r205-native-568-variant-discovery/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-private-r205-native-568-variant-discovery
+  cancel-in-progress: false
+jobs:
+  native-variant-discovery:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    strategy:
+      fail-fast: false
+      matrix:
+        count: [2, 6]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker actual count menu source and official count-aware pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r205-native-568-variant-discovery/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r205-native-568-variant-discovery
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r205-native-568-actual-variant-discovery-activation-v1' and p['private'] and not p['public'] and p['root_actual_count_menu_reviewed'] and not p['variantTapAllowed']
+          assert p['checksum_manifest_sha256']==h('SHA256SUMS') and p['anchor_catalog_sha256']==h('actual-native-title-anchor-catalog.json') and p['actual_official_pin_sha256']==h('actual-official-pin.json')
+          PY
+      - name: Actual official original 568 noargs raw count menu and unreviewed variant capture only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r205-native-568-variant-discovery/run-hosted.sh "$RUNNER_TEMP/r205-actual" "${{ matrix.count }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r205-actual-native-568-${{ matrix.count }}p-variant-discovery-private-not-public
+          path: |
+            ${{ runner.temp }}/r205-actual/artifact-meta.json
+            ${{ runner.temp }}/r205-actual/run-meta.json
+            ${{ runner.temp }}/r205-actual/job-meta.json
+            ${{ runner.temp }}/r205-actual/actual.log
+            ${{ runner.temp }}/r205-actual/actual.exit
+            ${{ runner.temp }}/r205-actual/actual/receipt.json
+            ${{ runner.temp }}/r205-actual/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14
