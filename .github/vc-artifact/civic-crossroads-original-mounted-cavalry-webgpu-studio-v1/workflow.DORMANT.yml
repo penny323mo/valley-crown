@@ -1,0 +1,59 @@
+name: Actual original horse and licensed seated cavalry private WebGPU studio
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-original-mounted-cavalry-webgpu-studio-v1/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-private-mounted-cavalry-webgpu-studio-v1
+  cancel-in-progress: false
+jobs:
+  actual-mounted-studio:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 40
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify sole private marker and exact original native source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          Q=.github/vc-artifact/civic-crossroads-original-mounted-cavalry-webgpu-studio-v1
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == "$Q/approved.json" ]]
+          cd "$Q";sha256sum -c SHA256SUMS
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          H=lambda n:hashlib.sha256(Path(n).read_bytes()).hexdigest();p=json.loads(Path('approved.json').read_bytes());assert p['schema']=='vc-private-original-mounted-cavalry-studio/1' and p['private'] and not p['public'] and not p['playable'] and p['source_manifest_sha256']==H('SHA256SUMS') and p['actual_original_native_source_audit']==H('independent-actual-original-cavalry-source-audit.json')=='60b9e18269652dd9c6696eb3c9aeaa3b6a2ee458f17e76be090032d39dd5a2b1'
+          PY
+      - name: Exact native horse origin and licensed rig assets; authenticated runtime toolchain
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-original-mounted-cavalry-webgpu-studio-v1/prep.sh "$RUNNER_TEMP/mounted-studio"
+      - name: Actual GPU old and newly seated rider studio frames
+        shell: pwsh
+        run: '& .github/vc-artifact/civic-crossroads-original-mounted-cavalry-webgpu-studio-v1/run.ps1 -Source .github/vc-artifact/civic-crossroads-original-mounted-cavalry-webgpu-studio-v1 -Out (Join-Path $env:RUNNER_TEMP "mounted-studio")'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-actual-original-mounted-cavalry-webgpu-studio-v1-private
+          path: |
+            ${{ runner.temp }}/mounted-studio/actual-stock-chrome.json
+            ${{ runner.temp }}/mounted-studio/actual/*
+            ${{ runner.temp }}/mounted-studio/actual.log
+            ${{ runner.temp }}/mounted-studio/actual.exit
+            ${{ runner.temp }}/mounted-studio/role-assets/extended-role-source-derivatives.json
+          if-no-files-found: warn
+          retention-days: 14
