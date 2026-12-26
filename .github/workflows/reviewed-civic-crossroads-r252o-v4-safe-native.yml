@@ -1,0 +1,59 @@
+name: R252o actual native v4 cold recovery scope on exact R252k donor private
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r252o-v4-safe-native/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r252o-v4-safe-native
+  cancel-in-progress: false
+jobs:
+  actual-v4-native-safe:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact private sole marker, actual separate R252n v4 browser authority and R268d safe scope
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r252o-v4-safe-native/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r252o-v4-safe-native
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();J=lambda p:json.load(open(p))
+          p=J('approved.json');a=J('source-pins.json');s=J('actual-r268d-safe-browser-audit.json');v=J('actual-prior-v4-web-cold-authority.json');k=J('actual-official-v4-pin.json')
+          assert p['schema']=='vc-r252o-private-native-v4-safe-recovery-activation/1' and p['private'] and not p['public'] and not p['playable'] and p['sha256_manifest']==H('SHA256SUMS') and p['source_pins_sha256']==H('source-pins.json')
+          assert a['actual_prior_v4_web_authority_sha256']==H('actual-prior-v4-web-cold-authority.json')=='e1885561ee0567d017caaab15a8348b463a714d9b2d34737546c205244154d0c' and v['actual_independent_native_cold_authority'] and not v['renderer_loaded'] and not v['resume_touched'] and not v['public']
+          assert a['actual_safe_r268d_browser_sha256']==H('actual-r268d-safe-browser-audit.json') and s['actual_safe_browser_admitted'] and s['actual_independent_scope_audit_sha256']=='22f1b73540999408f97c7610fd88fe73be52e4d0819a716e9c3b0372fc52fe2d' and s['actual_paid_pending'] and not s['public']
+          assert k['pack']==a['actual_official_pck'] and k['pack']['sha256']=='2b8176dbdba5b251f87103d8898d44c69a1cd9d8abafcb05fec2e9c0d36763fe' and not k['public'] and a['native_web_not_tested']
+          PY
+      - name: Actual exact original v4 PCK, genuine four native seed slots, narrow actual local internal safe recovery controls
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-r252o-v4-safe-native/run-hosted.sh "$RUNNER_TEMP/r252o-native"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r252o-actual-native-v4-safe-recovery-private
+          path: |
+            ${{ runner.temp }}/r252o-native/*-meta.json
+            ${{ runner.temp }}/r252o-native/results/*/receipt.json
+            ${{ runner.temp }}/r252o-native/results/*/*.log
+            ${{ runner.temp }}/r252o-native/results/*/*.exit
+            ${{ runner.temp }}/r252o-native/results/*/overlay.sha256
+            ${{ runner.temp }}/r252o-native/results/*/disposable-slots/*.json
+            ${{ runner.temp }}/r252o-native/results/independent-native-safe-audit.json
+          if-no-files-found: warn
+          retention-days: 14
