@@ -1,0 +1,89 @@
+{
+  "schema": "vc-r239-actual-native-source-cpu-field/1",
+  "rows": [
+    {
+      "file": "recovery-r219e-riverwood-actual-forecourt-shader-source/actual-d30df63-first/results/actual-4/scouted-water-packet.json",
+      "source_sha256": "72949d990facdc1b5b7786c5f6662cb1aeeef7cf9b67cfb5d73bc9963620cbe4",
+      "tick": 125,
+      "actual_current_water_cells": 117,
+      "source_position_sha256": "a00e6d0b45b049257d00adbc5d9e82ea88c287302d33db65434e7157343d016d",
+      "candidate_position_sha256": "c2a88ec464221ce715b7ec103015f6b6c9ebecd15c8b0a18995b2ef1af3dc2ba",
+      "candidate_normal_sha256": "1666e75f3a1a20d7066359ae59c257519af7e28f86b6da54b836fb41ab5291ed",
+      "candidate_field_sha256": "fb4382f232fffc315f9252256f3beb968ac831bebc4569e666bc500c35901390",
+      "actualCurrentWetVertices": 2925,
+      "actualExactDryBoundaryVertices": 470,
+      "actualVisualShoulderVertices": 919,
+      "actualDeepVertices": 445,
+      "actualSharedDuplicateVertices": 848,
+      "maxSharedAttributeDelta": 0,
+      "unknownInfluencedVertices": 0,
+      "wetCellsUnchanged": true,
+      "stableSourceCoordinates": true,
+      "actualNativeTerrainUnchanged": true,
+      "visualHeightRange": [
+        -0.04,
+        0
+      ],
+      "noNewWetGeometry": true,
+      "principalCurrentWetDirection": true,
+      "gaussianSigma": 0.38
+    },
+    {
+      "file": "recovery-r237-riverwood-adaptive-shadow-resolution-source/actual-653d491-first/native/paid-home-packet.json",
+      "source_sha256": "418221480f5f975675bba3ce6c9666ba5ec7266f36df94ba1e5842c55ec6317e",
+      "tick": 327,
+      "actual_current_water_cells": 0,
+      "source_position_sha256": "f4ed457295b84cf15a86c894ad037fc155a86517958e0d77fc6a15659e3a520d",
+      "candidate_position_sha256": "f4ed457295b84cf15a86c894ad037fc155a86517958e0d77fc6a15659e3a520d",
+      "candidate_normal_sha256": "acfb4ff6c3cd5440252d48637b65499973751a9bfdddd0fa1ea3ce2a7cff0f29",
+      "candidate_field_sha256": "f22901d6cc2e5a217c88d9940961bff5d649dc489fa808828a9f25e1166a063d",
+      "actualCurrentWetVertices": 0,
+      "actualExactDryBoundaryVertices": 0,
+      "actualVisualShoulderVertices": 0,
+      "actualDeepVertices": 0,
+      "actualSharedDuplicateVertices": 0,
+      "maxSharedAttributeDelta": 0,
+      "unknownInfluencedVertices": 0,
+      "wetCellsUnchanged": true,
+      "stableSourceCoordinates": true,
+      "actualNativeTerrainUnchanged": true,
+      "visualHeightRange": [
+        -0.04,
+        0
+      ],
+      "noNewWetGeometry": true,
+      "principalCurrentWetDirection": true,
+      "gaussianSigma": 0.38
+    },
+    {
+      "file": "recovery-r237-riverwood-adaptive-shadow-resolution-source/actual-653d491-first/native/village-river-corridor-packet.json",
+      "source_sha256": "57f1d34dd97f2fef9e9c56212b12abeb60a677dbef56f9c084dddaa7a189efe9",
+      "tick": 416,
+      "actual_current_water_cells": 66,
+      "source_position_sha256": "05b71ed0b81ab000e4fa678b4546d6489f1665b5e424500859623459f456787d",
+      "candidate_position_sha256": "60ecb038c1e1bcb3d0ee9b98e222613c2829efc62efa6b8431a6948357129611",
+      "candidate_normal_sha256": "3503b1e0f4444541fa691ded6b4bffb095b98e685703fc97f23979ed385efcb9",
+      "candidate_field_sha256": "f863d03d1944fbb08af88276435435b29ebba6884a5cb67b8f48056aadcb32f7",
+      "actualCurrentWetVertices": 1650,
+      "actualExactDryBoundaryVertices": 292,
+      "actualVisualShoulderVertices": 575,
+      "actualDeepVertices": 184,
+      "actualSharedDuplicateVertices": 457,
+      "maxSharedAttributeDelta": 0,
+      "unknownInfluencedVertices": 0,
+      "wetCellsUnchanged": true,
+      "stableSourceCoordinates": true,
+      "actualNativeTerrainUnchanged": true,
+      "visualHeightRange": [
+        -0.04,
+        0
+      ],
+      "noNewWetGeometry": true,
+      "principalCurrentWetDirection": true,
+      "gaussianSigma": 0.38
+    }
+  ],
+  "actual_source_packets": true,
+  "actual_gpu_render": false,
+  "public": false
+}
