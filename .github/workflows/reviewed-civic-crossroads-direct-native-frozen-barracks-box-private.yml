@@ -1,0 +1,52 @@
+name: Private actual native frozen own paid barracks foundation geometry pair
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-direct-native-frozen-barracks-box-private/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-direct-native-frozen-barracks-box-private
+  cancel-in-progress: false
+jobs:
+  actual-native-frozen:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact private reviewed sole marker, immutable real official current PCK and native bridge delta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-direct-native-frozen-barracks-box-private
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          python3 - "$D" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);H=lambda f:hashlib.sha256((d/f).read_bytes()).hexdigest()
+          m=json.loads((d/'approved.json').read_bytes());p=json.loads((d/'actual-r2-independent-donor-pin.json').read_bytes())
+          assert m['schema']=='vc-private-direct-native-frozen-barracks-box-pair/1' and m['private'] and not m['public'] and not m['publish'] and not m['live_browser_qualified'] and m['checksum_manifest_sha256']==H('SHA256SUMS')
+          assert H('actual-r2-independent-donor-pin.json')=='edc4415ac2868ad5290a97c88d386f2168f245a3c63541b09a2fcf5eb91f936a' and p['actual_independent_artifact_pass'] and p['actual_workflow_completed_success'] and p['actual_other_raw_entries_exact']==1756 and p['actual_uid_count']==847 and p['pack']['sha256']=='8ed9bae2cdd6a20bebbfd9998f5ccd6c5307a507514f6b89115513bd5708140d'
+          assert m['candidate_bridge_sha256']==H('frontier_v21_crossroads_webgpu_bridge.gd')=='62ddbe91730c10725d14d4d6fb0e38e2ac2a2a7dcd4ece10cae99a097cd07ab6'
+          assert H('qa-native-frozen-construction.gd')=='d0bafd0bfbb075c92967457739da59932b68911d9e426c3d86dcbf4b237a1d7d'
+          PY
+      - name: Native real raw paid source both old and candidate exact physical foundation geometry, no save mutations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          command -v xvfb-run
+          bash .github/vc-artifact/civic-crossroads-direct-native-frozen-barracks-box-private/run-native.sh "$RUNNER_TEMP/native-frozen-paid-barracks-box"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-actual-native-frozen-paid-barracks-box-private-not-public
+          path: ${{ runner.temp }}/native-frozen-paid-barracks-box/actual/
+          if-no-files-found: warn
+          retention-days: 14
