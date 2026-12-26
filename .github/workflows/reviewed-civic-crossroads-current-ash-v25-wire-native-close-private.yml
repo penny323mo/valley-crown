@@ -1,0 +1,78 @@
+name: Private actual native Ash v25 wire and true close camera
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-current-ash-v25-wire-native-close-private/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-private-ash-v25-wire-native-close
+  cancel-in-progress: false
+jobs:
+  actual-native-ash-source:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        seat: [2, 3]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private source observation marker, no gameplay mutation
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          Q=.github/vc-artifact/civic-crossroads-current-ash-v25-wire-native-close-private
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$Q/approved.json" ]]
+          cd "$Q"
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());assert p['schema']=='vc-private-actual-ash-v25-wire-native-close/1' and p['private'] and not p['public'] and not p['playable'] and p['actual_official_pck_sha256']=='8822fc592f1f3cea03a2e4312684991fa334e8d05508c6876e8a9abf70bd8f9d' and p['actual_bridge_source_sha256']=='9adfa9e62731a7f2c573f4daf33db3ec4cc84d379a6a6515877406d4e0e69be6' and p['actual_native_close'] is True and p['checksum_manifest_sha256']==hashlib.sha256(Path('SHA256SUMS').read_bytes()).hexdigest()
+          PY
+      - name: Actual persistent default-off/current Ash wire, lawful paid scouts, native 12m sources and retreat
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          Q=.github/vc-artifact/civic-crossroads-current-ash-v25-wire-native-close-private
+          VC_ASH_CLOSE=1 bash "$Q/run-hosted.sh" "$RUNNER_TEMP/actual-ash-completed-source" "${{ matrix.seat }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vc-private-actual-native-ash-v25-wire-native-close-seat-${{ matrix.seat }}-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/actual-ash-completed-source/artifact-meta.json
+            ${{ runner.temp }}/actual-ash-completed-source/run-meta.json
+            ${{ runner.temp }}/actual-ash-completed-source/job-meta.json
+            ${{ runner.temp }}/actual-ash-completed-source/native-source/source-pins.json
+            ${{ runner.temp }}/actual-ash-completed-source/packer.log
+            ${{ runner.temp }}/actual-ash-completed-source/overlay.sha256
+            ${{ runner.temp }}/actual-ash-completed-source/parser.log
+            ${{ runner.temp }}/actual-ash-completed-source/parser.exit
+            ${{ runner.temp }}/actual-ash-completed-source/results/wire-*.json
+            ${{ runner.temp }}/actual-ash-completed-source/results/independent-actual-v25-wire-close-audit.json
+            ${{ runner.temp }}/actual-ash-completed-source/results/actual.log
+            ${{ runner.temp }}/actual-ash-completed-source/results/actual.exit
+            ${{ runner.temp }}/actual-ash-completed-source/results/actual-strict-cleanup-log.json
+            ${{ runner.temp }}/actual-ash-completed-source/results/receipt.json
+            ${{ runner.temp }}/actual-ash-completed-source/results/actual-native-before-paid.png
+            ${{ runner.temp }}/actual-ash-completed-source/results/ash-*.json
+            ${{ runner.temp }}/actual-ash-completed-source/results/ash-*.bin
+            ${{ runner.temp }}/actual-ash-completed-source/results/ash-*.png
+            ${{ runner.temp }}/actual-ash-completed-source/results/tex-*.png
+            ${{ runner.temp }}/actual-ash-completed-source/results/shader-*.gdshader
+            ${{ runner.temp }}/actual-ash-completed-source/results/actual-ash-source-matrix.json
+            ${{ runner.temp }}/actual-ash-completed-source/results/actual-ash-source-partial-HOLD.json
+            ${{ runner.temp }}/actual-ash-completed-source/results/independent-actual-ash-source-audit.json
+            ${{ runner.temp }}/actual-ash-completed-source/results/native-notices/
+          if-no-files-found: warn
+          retention-days: 14
