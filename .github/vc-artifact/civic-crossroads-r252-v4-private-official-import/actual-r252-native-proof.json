@@ -1,0 +1,101 @@
+{
+  "schema": "vc-r252-independent-actual-native-v4-draw-cold/1",
+  "actual_artifact_id": 17903137131,
+  "actual_outer_sha256": "4f180701a66a4cf9fe78cb85d15025286659d76ca001c01b24dd3fdde02d4589",
+  "actual_donor_R236_pin_sha256": "6a8ac196b71d90f9272010fb433b5d3d8a6f6a3e38b4021d975815566ad02abe",
+  "actual_engine_raw_uid_roundtrip_sha256": "0e321ad9e540a904dad946d837c6b4d54663bf9fa043637b9d038586c7e82921",
+  "actual_raw_uid_distinct": 857,
+  "actual_official_imported_uid_registry": false,
+  "old_R236_full_visual_clip_HOLD_preserved": true,
+  "actual_total_checks": 630,
+  "actual_native_product_scope_pass": true,
+  "actual_live_web_host_pass": false,
+  "actual_new_overlay_sha256": "d99f100078e618b84c596f409d2ad26291d60d3f02443e9f383b14d1a75802aa",
+  "rows": [
+    {
+      "width": 568,
+      "actual_warm_receipt_sha256": "0829bc4ea3bdcde21cf198c0438b22420ce7a618178564d8e1230cf724dd84db",
+      "actual_cold_receipt_sha256": "fbb3858653fe1efee7ab28ca5f4904d4c093fc81eb6e7bf208d1d8fba4557c45",
+      "new_raw_slot_sha256": "5293bcf5e1f4181aaaae03e87cec50e4f115158ae72add06b23422cef572c867",
+      "exact_old_three_slot_bytes_all_phases": true,
+      "actual_paid_house": {
+        "actual_completed_tick": 139,
+        "bank_before": [
+          115,
+          110,
+          24
+        ],
+        "cell": [
+          66,
+          9
+        ],
+        "fee": [
+          0,
+          45,
+          0
+        ],
+        "site": 0,
+        "worker": 1
+      },
+      "actual_visible_nonhuman_construction": [
+        {
+          "id": 1,
+          "kind": "barracks",
+          "owner": 1,
+          "done": false
+        }
+      ],
+      "source_new_save_payload_sha256": "a8237bbf4ab22828beee460e0198fbf4c30c4876a1144104c4b607115852ddf3",
+      "actual_cold_tick": 139,
+      "actual_resumed_tick": 145,
+      "actual_native_new_picker_sha256": "4e8383af7c9a524b568c149fafe0a2d53147304bbffc4e52d318662046a0a441",
+      "actual_native_four_lineage_picker_sha256": "958f862e93f6f6c07946606c111b515bb522e9c4d04c45fd6c0ae72245210ffc",
+      "actual_current_only_live_bridge_packets": true,
+      "actual_raw_trace_commands_checked": 5,
+      "nonerror_driver_vsync_warning_only": true
+    },
+    {
+      "width": 844,
+      "actual_warm_receipt_sha256": "e645bd0f64fecb54c535fec6152f44a97de0b60f0f5d1ce24a34002da708a92a",
+      "actual_cold_receipt_sha256": "4b44b30b1efd9213fe1632c278cd948685edea82a14f2de337f018ec258810c2",
+      "new_raw_slot_sha256": "7bd03c7993a866ae63498beac3a4668ca1e6185c68ac2494970e0108d65ebcb7",
+      "exact_old_three_slot_bytes_all_phases": true,
+      "actual_paid_house": {
+        "actual_completed_tick": 151,
+        "bank_before": [
+          115,
+          110,
+          24
+        ],
+        "cell": [
+          55,
+          -17
+        ],
+        "fee": [
+          0,
+          45,
+          0
+        ],
+        "site": 0,
+        "worker": 1
+      },
+      "actual_visible_nonhuman_construction": [
+        {
+          "id": 1,
+          "kind": "barracks",
+          "owner": 1,
+          "done": false
+        }
+      ],
+      "source_new_save_payload_sha256": "91551d5867605cbe3f08814491e7a65a944e83136070ae0d7ac7c3568d5dbf35",
+      "actual_cold_tick": 151,
+      "actual_resumed_tick": 157,
+      "actual_native_new_picker_sha256": "727468e690be9d891c3fed66ba58f3ea30fc83005561817e80cde1320521d626",
+      "actual_native_four_lineage_picker_sha256": "795affbf5574c14bd3d1355852d326d70527d656e64f908bacebc052d5b62e22",
+      "actual_current_only_live_bridge_packets": true,
+      "actual_raw_trace_commands_checked": 5,
+      "nonerror_driver_vsync_warning_only": true
+    }
+  ],
+  "actual_public": false
+}
