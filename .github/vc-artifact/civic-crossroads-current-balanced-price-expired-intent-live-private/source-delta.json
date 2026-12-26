@@ -1,0 +1,198 @@
+{
+  "actual_native_paid_cold_pending": true,
+  "actual_native_price_pck_sha256": "e0ac7ef80c85e14e829d170f2879c6fbc510ecffdd0d3c30f57d13c20e46dce3",
+  "actual_priced_browser_proof_sha256": "9e4a0d8510ddd7f991e85b8614819c51e2c8fd0e5e630cf397922cfafa68757f",
+  "actual_prior_ground_wall_block_sha256": "1595e49f58574a7fecfa262b0f41b97e81b110155aab8d6cdb1bc44306089819",
+  "actual_product_preview_source_sha256": "fe56c93314edeafb9a77cc12f1c6a9f8436b1ca57704910f0c6d0c98836db862",
+  "actual_queued_ground_current_neutral_reobservation": true,
+  "actual_static_manifest_sha256": "dce074a12166d3571beb35cf37a0785ce347e7864a478cb4daefbd4ce2d3da1f",
+  "actual_unchanged_transfer_assets": true,
+  "public": false,
+  "runtime_rows": {
+    "runtime-paid/authoritative-placement-preview.mjs": {
+      "candidate": {
+        "bytes": 6990,
+        "sha256": "fe56c93314edeafb9a77cc12f1c6a9f8436b1ca57704910f0c6d0c98836db862"
+      },
+      "prior": {
+        "bytes": 5584,
+        "sha256": "8479bba73bd0eacba3eca65711dcca11bcc7b9082d4fb945acb2577df4465b20"
+      },
+      "source": "runtime-overrides/authoritative-placement-preview.mjs"
+    },
+    "runtime-paid/battle-console-portraits.mjs": {
+      "candidate": {
+        "bytes": 22249,
+        "sha256": "56d2fbce71b45385976ab9f9dae546ab525dc6d310cd5281d627b0a011052eaa"
+      },
+      "prior": {
+        "bytes": 20164,
+        "sha256": "05e7dcc92d78771ec8c33a8713a1aeeb9377e8523a41bcb648efd556aae6fd3f"
+      },
+      "source": "runtime-overrides/battle-console-portraits.mjs"
+    },
+    "runtime-paid/current-nonwood-stock-pilot.mjs": {
+      "candidate": {
+        "bytes": 14371,
+        "sha256": "51e5ff3e290f0c9fac44a1e392506d13b1893ad5651ee65e886fc2ab8871fcd4"
+      },
+      "prior": {
+        "bytes": 11242,
+        "sha256": "afb1a7829475ebb1114bd963be73346452722602eeb12bcbc9ce7c629cc5ead3"
+      },
+      "source": "runtime-overrides/current-nonwood-stock-pilot.mjs"
+    },
+    "runtime-paid/current-terrain-pbr-r193.mjs": {
+      "candidate": {
+        "bytes": 13224,
+        "sha256": "ac418f06a334c9fa3fc917cd53b87e508024b7f0e46c74090368f694bfbe233b"
+      },
+      "prior": {
+        "bytes": 12469,
+        "sha256": "011a6ff172050ee190c91a84c7111ac13d73467d8401ade3169559a1fb92f158"
+      },
+      "source": "runtime-overrides/current-terrain-pbr-r193.mjs"
+    },
+    "runtime-paid/current-terrain-tufts.mjs": {
+      "candidate": {
+        "bytes": 5135,
+        "sha256": "00fd056868ce1d081e62dfb0ca5b8b6f1f541167cfac19b3418d37af2a0025c7"
+      },
+      "prior": {
+        "bytes": 5045,
+        "sha256": "ad29ea4618e1c494bda00291fcb08fefdfa942876c7b0c5dcfa54081a542ad31"
+      },
+      "source": "runtime-overrides/current-terrain-tufts.mjs"
+    },
+    "runtime-paid/current-woods-pilot.mjs": {
+      "candidate": {
+        "bytes": 13777,
+        "sha256": "a6eb11414012ce221f49e57cd210c91acb4d2b7fdb9059fb6e7c8ff312c99e81"
+      },
+      "prior": {
+        "bytes": 10206,
+        "sha256": "43d9bf8c478bf2004c7e6a0d43665adaae34fea33249a6f52acf1d8d343ec4c7"
+      },
+      "source": "runtime-overrides/current-woods-pilot.mjs"
+    },
+    "runtime-paid/dynamic-battle-scene.mjs": {
+      "candidate": {
+        "bytes": 27028,
+        "sha256": "d98e151e6965f4a7a9e330a88efdd4a0f38df4616971ce529c26c78931550907"
+      },
+      "prior": {
+        "bytes": 26338,
+        "sha256": "1e5e8534bb472153e8e2b4d831d82e46f05bb4240636ffdd003539bf94f00e44"
+      },
+      "source": "runtime-overrides/dynamic-battle-scene.mjs"
+    },
+    "runtime-paid/hosted-integrate.mjs": {
+      "candidate": {
+        "bytes": 9781,
+        "sha256": "18aa5f675e8859807185c2a50e12e9c6648666f3dc1fb19594531a2c1e2aed74"
+      },
+      "prior": {
+        "bytes": 9615,
+        "sha256": "9b4a75d0101e3fbd63a4521235b5672fc5a27ab09c1bec88ac79f74e01ff22ae"
+      },
+      "source": "runtime-overrides/hosted-integrate.mjs"
+    },
+    "runtime-paid/live-raw-input-proof.cjs": {
+      "candidate": {
+        "bytes": 35425,
+        "sha256": "e4c28c471a6f0b6cfa6c2f5fac9df3ba56952c06bf6f36758294df07ba6824ef"
+      },
+      "prior": {
+        "bytes": 32142,
+        "sha256": "3f3f769033d81349035450282008ed33b438612e84ccfa1651780cd204088b14"
+      },
+      "source": "runtime-overrides/live-raw-input-proof.cjs"
+    },
+    "runtime-paid/main-keep-detail.mjs": {
+      "candidate": {
+        "bytes": 9935,
+        "sha256": "85625c154f939405187fadb990f95263f824d0461f11a1362467556daa8b3fe9"
+      },
+      "prior": null,
+      "source": "runtime-overrides/main-keep-detail.mjs"
+    },
+    "runtime-paid/mature-fortress-court.mjs": {
+      "candidate": {
+        "bytes": 12155,
+        "sha256": "97ef97bbfcfda2ca21ed360763fae96cf56431a980da05be78bbaf963ff6c3bb"
+      },
+      "prior": null,
+      "source": "runtime-overrides/mature-fortress-court.mjs"
+    },
+    "runtime-paid/mature-fortress-geometry.mjs": {
+      "candidate": {
+        "bytes": 7038,
+        "sha256": "e0416970d845334baaf6460fe302634f5d78999ac58de278b61509953c2f8355"
+      },
+      "prior": null,
+      "source": "runtime-overrides/mature-fortress-geometry.mjs"
+    },
+    "runtime-paid/paid-build-train-save.cjs": {
+      "candidate": {
+        "bytes": 30232,
+        "sha256": "6900c8389ccd5843c002ac0bd60701c38a83188609363a2e7514129331d0fe95"
+      },
+      "prior": {
+        "bytes": 21591,
+        "sha256": "8b7ed20aa28eb7060f8a91883d12d532bd8dd99f4145255440473b289f889e9d"
+      },
+      "source": "runtime-overrides/paid-build-train-save.cjs"
+    },
+    "runtime-paid/premium-console-presentation.mjs": {
+      "candidate": {
+        "bytes": 2550,
+        "sha256": "d0a3dd35c7040bb20b88fbac1c31fc36d3cf7c1fb8388186dc462643e3e9f5f4"
+      },
+      "prior": null,
+      "source": "runtime-overrides/premium-console-presentation.mjs"
+    },
+    "runtime-paid/premium-current-console.css": {
+      "candidate": {
+        "bytes": 8231,
+        "sha256": "e53d53ec00a7a324dc936ee2e9eeecf51050096d6e4e71c89c420ce334af9f0f"
+      },
+      "prior": null,
+      "source": "runtime-overrides/premium-current-console.css"
+    },
+    "runtime-paid/run-actual-combined.cjs": {
+      "candidate": {
+        "bytes": 69411,
+        "sha256": "d954755cdfbb0e5a3a3f33516c8d6658cff0cf9ab8e9026093dac14224de21d5"
+      },
+      "prior": {
+        "bytes": 66935,
+        "sha256": "5fe54f0a342eefb1f2586a55f25c7aa3eec6678f54967a06b4fc8ab1153a0f64"
+      },
+      "source": "runtime-overrides/run-actual-combined.cjs"
+    },
+    "runtime-paid/tevy-pilot.mjs": {
+      "candidate": {
+        "bytes": 9959,
+        "sha256": "b5041e0c884806710a5346d21fc099e77d79a0ef79d9cab008ecedddca6c4df9"
+      },
+      "prior": {
+        "bytes": 9290,
+        "sha256": "1c20cd4211680f29ec7ab875a65aa41050401e22c21c543f187c574f8ee2be5a"
+      },
+      "source": "runtime-overrides/tevy-pilot.mjs"
+    },
+    "runtime-paid/verified-command-portraits.mjs": {
+      "candidate": {
+        "bytes": 4568,
+        "sha256": "c52d483031e7542471e4006b0c237f8a3e57540ec21fa500fd1754fbedde17a7"
+      },
+      "prior": {
+        "bytes": 4484,
+        "sha256": "dda735fe3ff95f11abb91e83f8bfa9ed38707e4ba3fed89ecc9b1de31476b177"
+      },
+      "source": "runtime-overrides/verified-command-portraits.mjs"
+    }
+  },
+  "schema": "vc-current-balanced-price-expired-intent-live-private-source-overlay/1",
+  "source_only": true
+}

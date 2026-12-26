@@ -1,0 +1,101 @@
+{
+  "actual_283_exits_zero": true,
+  "actual_browser_qualified": false,
+  "actual_cache_application_sha256": "05b27dd320f80d58fd77feb834e4578c3f6945f8c67808e42b693920ea7bc072",
+  "actual_independent_artifact_pass": true,
+  "actual_inner": {
+    "bytes": 66725670,
+    "sha256": "e0d470b0aa8871df3ffce27048f72c5fb959ff9c1a111c81147bb1303194edad"
+  },
+  "actual_log_artifact": 17912487120,
+  "actual_logs_outer": {
+    "bytes": 962704,
+    "sha256": "2d6a8017ac5417fc5512525d603cf9b7ce64cf18c7aaa33160700e4762bb6693"
+  },
+  "actual_native_price_checks": 64,
+  "actual_notice_bytes_exact": 22,
+  "actual_only_changed_gdc": "frontier_v21_crossroads_webgpu_bridge.gdc",
+  "actual_other_raw_entries_exact": 1756,
+  "actual_other_source_rows_exact": 1763,
+  "actual_pack_audit_sha256": "4eb1570456473ced5b746e25c792aba76856c9ac77fe39c741642cef2ceb1b33",
+  "actual_price": {
+    "barracks": {
+      "bank_after": [
+        115,
+        40,
+        24
+      ],
+      "bank_before": [
+        115,
+        110,
+        24
+      ],
+      "fee": [
+        0,
+        70,
+        0
+      ],
+      "raw_paid_request": {
+        "at": [
+          499.956695556641,
+          463.090454101562
+        ],
+        "request_id": 6,
+        "schema": "vc-crossroads-render/1",
+        "session": 1,
+        "type": "world_tap_px"
+      },
+      "receipt_sha256": "02cb3a6da12000a2eb78331746eda54a22e2fed6daf9fb311dffe45ea02dcd55"
+    },
+    "stable": {
+      "bank_after": [
+        115,
+        26,
+        24
+      ],
+      "bank_before": [
+        115,
+        110,
+        24
+      ],
+      "fee": [
+        0,
+        84,
+        0
+      ],
+      "raw_paid_request": {
+        "at": [
+          499.956695556641,
+          463.090454101562
+        ],
+        "request_id": 6,
+        "schema": "vc-crossroads-render/1",
+        "session": 1,
+        "type": "world_tap_px"
+      },
+      "receipt_sha256": "1bf496429bb717cdf47ae715a684b0440725dbd513ffc518865ab7e36e5b1d26"
+    }
+  },
+  "actual_raw_scenes_exact": 46,
+  "actual_reference_artifact": 17912915227,
+  "actual_reference_audit_sha256": "c41f28218dfdcdce04ca4b7026b9ec8b40b58fff113fbfa77fb219a25374d3e0",
+  "actual_reference_outer": {
+    "bytes": 67451404,
+    "sha256": "8d9a52164e4fd08f2300a667fa00e902f1e759ac0e55786b21ca26042a27655d"
+  },
+  "actual_source_manifest_sha256": "778525d23a991e2c7807bc9013638ada0f751a0803bce02ab0d199996cfd7ce2",
+  "actual_source_rows": 1764,
+  "actual_uid_count": 847,
+  "actual_uid_roundtrip_sha256": "ff26b98d46b8685499787cea33e595b08d36ee49d6785583b165f0e179ce4404",
+  "actual_workflow_completed_success": true,
+  "pack": {
+    "bytes": 57940492,
+    "sha256": "e0ac7ef80c85e14e829d170f2879c6fbc510ecffdd0d3c30f57d13c20e46dce3"
+  },
+  "prior_pack": {
+    "bytes": 57938828,
+    "sha256": "4b640fb6906ae729add63a7810a98f1c98f1e1125fedc46424d3dca71ef017c4"
+  },
+  "public": false,
+  "schema": "vc-r273b-independent-actual-native-price-official-export/1"
+}
