@@ -1,0 +1,154 @@
+{
+  "actual_creator_animation_tracks": [
+    {
+      "channels": 168,
+      "clip": "Idle",
+      "duration": 2.633333444595337,
+      "name": "idle",
+      "sha256": "ae3d45d7f1a5ff05bc12f446c0dd6892893f2a999380ec63ed474348a01ae3b0"
+    },
+    {
+      "channels": 168,
+      "clip": "Walk",
+      "duration": 0.9333333373069763,
+      "name": "walk",
+      "sha256": "f22c4f5c59af7e3627a6b2a36f7a006ae6b62a3968b7345c6bf64fa457b12287"
+    },
+    {
+      "channels": 168,
+      "clip": "Trot",
+      "duration": 0.6666666865348816,
+      "name": "trot",
+      "sha256": "0e92681cd48020f3e8ec9a088ca048f3d8044bb73635d587157ef6a5258cda7c"
+    },
+    {
+      "channels": 168,
+      "clip": "Run",
+      "duration": 0.4333333373069763,
+      "name": "run",
+      "sha256": "72a2a316ace776bf0c955a57b98587eb9d24b29027cbea79b485db52d822e9b8"
+    },
+    {
+      "channels": 168,
+      "clip": "Rear",
+      "duration": 2.9000000953674316,
+      "name": "rear",
+      "sha256": "b052846c446b4fe13129661a7cc4e63437efb76260d157d7499fe06805c640d6"
+    },
+    {
+      "channels": 168,
+      "clip": "Death",
+      "duration": 1.5,
+      "name": "death",
+      "sha256": "809de4ce00ab01166c1e5b4d0581956100a24189b75ef14598e4ee99d86e0c65"
+    }
+  ],
+  "actual_lods": [
+    {
+      "actual_embedded_pbr": {
+        "authored-coat-basecolor": {
+          "bytes": 707914,
+          "direct_original_match": true,
+          "sha256": "a21a240903f2a25ed1b8be174e8aa1085d47ea89ccb063c4734b188454f384e6"
+        },
+        "authored-coat-normal": {
+          "bytes": 1579631,
+          "direct_original_match": true,
+          "sha256": "de653298e8adc7d4e5cb7e2ad7280d8762ef0c152e6152686c030464c0143475"
+        },
+        "authored-coat-rough-metal": {
+          "bytes": 731052,
+          "direct_original_match": true,
+          "sha256": "1fc78c678f88e57479b71f75f080d00fe07e9d12852998f756954c75409f7e06"
+        }
+      },
+      "bones": 56,
+      "lod": 0,
+      "max_inverse_bind_error": 9.085983037948608e-06,
+      "max_local_rest_matrix_error": 6.312150068743527e-06,
+      "max_weights": 4,
+      "max_world_rest_matrix_error": 8.499764462821524e-06,
+      "socket_bone": "spine_2",
+      "socket_world": [
+        1.2281509437881751e-11,
+        1.5776013786525045,
+        0.015000297289530087
+      ],
+      "split_vertices": 14210,
+      "triangles": 22120,
+      "weight_sum_error": 1.7881393432617188e-07
+    },
+    {
+      "actual_embedded_pbr": {
+        "authored-coat-basecolor": {
+          "bytes": 707914,
+          "direct_original_match": true,
+          "sha256": "a21a240903f2a25ed1b8be174e8aa1085d47ea89ccb063c4734b188454f384e6"
+        },
+        "authored-coat-normal": {
+          "bytes": 1579631,
+          "direct_original_match": true,
+          "sha256": "de653298e8adc7d4e5cb7e2ad7280d8762ef0c152e6152686c030464c0143475"
+        },
+        "authored-coat-rough-metal": {
+          "bytes": 731052,
+          "direct_original_match": true,
+          "sha256": "1fc78c678f88e57479b71f75f080d00fe07e9d12852998f756954c75409f7e06"
+        }
+      },
+      "bones": 56,
+      "lod": 1,
+      "max_inverse_bind_error": 9.085983037948608e-06,
+      "max_local_rest_matrix_error": 6.312150068743527e-06,
+      "max_weights": 4,
+      "max_world_rest_matrix_error": 8.499764462821524e-06,
+      "socket_bone": "spine_2",
+      "socket_world": [
+        1.2281509437881751e-11,
+        1.5776013786525045,
+        0.015000297289530087
+      ],
+      "split_vertices": 7298,
+      "triangles": 10444,
+      "weight_sum_error": 1.7881393432617188e-07
+    },
+    {
+      "actual_embedded_pbr": {
+        "authored-coat-basecolor": {
+          "bytes": 707914,
+          "direct_original_match": true,
+          "sha256": "a21a240903f2a25ed1b8be174e8aa1085d47ea89ccb063c4734b188454f384e6"
+        },
+        "authored-coat-normal": {
+          "bytes": 1579631,
+          "direct_original_match": true,
+          "sha256": "de653298e8adc7d4e5cb7e2ad7280d8762ef0c152e6152686c030464c0143475"
+        },
+        "authored-coat-rough-metal": {
+          "bytes": 731052,
+          "direct_original_match": true,
+          "sha256": "1fc78c678f88e57479b71f75f080d00fe07e9d12852998f756954c75409f7e06"
+        }
+      },
+      "bones": 56,
+      "lod": 2,
+      "max_inverse_bind_error": 9.085983037948608e-06,
+      "max_local_rest_matrix_error": 6.312150068743527e-06,
+      "max_weights": 4,
+      "max_world_rest_matrix_error": 8.499764462821524e-06,
+      "socket_bone": "spine_2",
+      "socket_world": [
+        1.2281509437881751e-11,
+        1.5776013786525045,
+        0.015000297289530087
+      ],
+      "split_vertices": 4434,
+      "triangles": 5936,
+      "weight_sum_error": 1.1920928955078125e-07
+    }
+  ],
+  "actual_render_or_runtime_motion": false,
+  "actual_source_animations_rest_compatible": true,
+  "actual_source_file_sha": "7d783e721e611f3624bba5644907a7193c2c12266e328985ae1e4f5bab33af18",
+  "schema": "vc-public-safe-original-horse-export-independent/1"
+}

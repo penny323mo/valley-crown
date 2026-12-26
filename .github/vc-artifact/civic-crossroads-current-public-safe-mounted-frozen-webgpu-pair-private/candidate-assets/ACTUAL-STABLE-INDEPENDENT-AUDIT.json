@@ -1,0 +1,255 @@
+{
+  "actual_browser_renderer_tested": false,
+  "actual_exact_native_shader_or_brdf_render_equivalence": false,
+  "actual_full_native_current_footprint": true,
+  "actual_geometry_materials_qualified": true,
+  "actual_glb_meshes": 3,
+  "actual_glb_sha256": "5beea3d1d54f057e4713591ed72b6c7ed3c903604ee7ea6bbe14e0291778ecc0",
+  "actual_glb_texture_source_material_links_verified": true,
+  "actual_glb_triangles": 1411,
+  "actual_native_packet_sha256": "6f51fe29b15cef809bffbfab6fd47032fd2c1cf43d1e288a4d44592b5417718f",
+  "actual_native_receipt_sha256": "9b17876849a350421a91b3aa6606a19b4916deb2fdf36dbea7a9f91365f8bb2d",
+  "actual_native_source_surface_audits": [
+    {
+      "actual_exported_node": "StableSource_000",
+      "actual_source": "AuthenticShelteredStable",
+      "actual_surface_rows": [
+        {
+          "actual_source_material_type": "StandardMaterial3D",
+          "actual_texture_reference_proof": {
+            "albedo_texture": {
+              "actual_source_image_data_sha256": "cf691510e20c5597f958cb13bed37c2b1f8e0a12d94d260711e38af4388bfe34",
+              "actual_source_top_rgb_or_rgba_equal": true,
+              "file_sha256": "83f6812729bb9a414e7eddbf2df6c05616c117ed62964733746fc7fac1231f2e",
+              "height": 512,
+              "rgb_sha256": "cf691510e20c5597f958cb13bed37c2b1f8e0a12d94d260711e38af4388bfe34",
+              "rgba_sha256": "a1fb0faf035d673df566551bdb1bf572f2bb7320badd681fe9742f35877635b5",
+              "width": 512
+            },
+            "normal_texture": {
+              "actual_source_image_data_sha256": "30e53ccfe0574ba4a20fc51e94a10e1844bb61ff14b5b5886242fdc18c57e957",
+              "actual_source_top_rgb_or_rgba_equal": false,
+              "file_sha256": "a33745588082e0769247ab1d1c1d45d107989e0bd2b46a8a8d7002e6b3ccfe6f",
+              "height": 512,
+              "rgb_sha256": "c4111bf375aff4880cc47e40fff51aa3e44eca79c5440419089d2b4f70b46eea",
+              "rgba_sha256": "284f79b90e13578b5c922448ceba4bb534f21a3b1bb280be8e7f613fb2da8902",
+              "width": 512
+            }
+          },
+          "actual_triangle_count": 350
+        },
+        {
+          "actual_source_material_type": "StandardMaterial3D",
+          "actual_texture_reference_proof": {
+            "albedo_texture": {
+              "actual_source_image_data_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "actual_source_top_rgb_or_rgba_equal": true,
+              "file_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "height": 512,
+              "rgb_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "rgba_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "width": 512
+            },
+            "normal_texture": {
+              "actual_source_image_data_sha256": "7a2e997b3f3d7e8dfd2bfb69c0cd38d2e1835e52fc581f0e8da6da7bc93e0254",
+              "actual_source_top_rgb_or_rgba_equal": false,
+              "file_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "height": 512,
+              "rgb_sha256": "e96c55b748ec47c8021fbaa19c54c5b828dfaee2eb484c4d52535e89fde06df2",
+              "rgba_sha256": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "width": 512
+            }
+          },
+          "actual_triangle_count": 181
+        },
+        {
+          "actual_source_material_type": "StandardMaterial3D",
+          "actual_texture_reference_proof": {
+            "albedo_texture": {
+              "actual_source_image_data_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "actual_source_top_rgb_or_rgba_equal": true,
+              "file_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "height": 512,
+              "rgb_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "rgba_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "width": 512
+            },
+            "normal_texture": {
+              "actual_source_image_data_sha256": "7a2e997b3f3d7e8dfd2bfb69c0cd38d2e1835e52fc581f0e8da6da7bc93e0254",
+              "actual_source_top_rgb_or_rgba_equal": false,
+              "file_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "height": 512,
+              "rgb_sha256": "e96c55b748ec47c8021fbaa19c54c5b828dfaee2eb484c4d52535e89fde06df2",
+              "rgba_sha256": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "width": 512
+            }
+          },
+          "actual_triangle_count": 196
+        },
+        {
+          "actual_source_material_type": "StandardMaterial3D",
+          "actual_texture_reference_proof": {
+            "albedo_texture": {
+              "actual_source_image_data_sha256": "418637c6b0b31cedc9e39d22ba4634245d7557eb5bf2e1d313027360156a3a20",
+              "actual_source_top_rgb_or_rgba_equal": false,
+              "file_sha256": "46ce66a5bce8a90c853854f3d1ad2fb108c157d507c53f3e8e713ab681b8f448",
+              "height": 128,
+              "rgb_sha256": "e05bd6b317f165a241a2fa25578980ddb6d7acf5176f90d755cf5074ee253be1",
+              "rgba_sha256": "55e3483d5c66ca109700694f7b4b738010083014cd2e78ebe2deff6d0ab58869",
+              "width": 128
+            },
+            "normal_texture": {
+              "actual_source_image_data_sha256": "dc9a302946717a6bea113df9fc2d1e5e33c73be779d3940ab4c01f8c2b6ac1d7",
+              "actual_source_top_rgb_or_rgba_equal": false,
+              "file_sha256": "7a2554c18e95428988db99c9689d7a373a99a6d4cba52db12d4eb89cc7f4bd9f",
+              "height": 128,
+              "rgb_sha256": "8b018772fdaa603145da5947e2d9ad2d6f3a7b291b30734badaf4902b7532898",
+              "rgba_sha256": "30a3ef6a5dffd285631b44c4b9e4328e457d0e5bc3d6c249a7260be5e73e3bd7",
+              "width": 128
+            }
+          },
+          "actual_triangle_count": 62
+        },
+        {
+          "actual_source_material_type": "StandardMaterial3D",
+          "actual_texture_reference_proof": {},
+          "actual_triangle_count": 288
+        },
+        {
+          "actual_source_material_type": "StandardMaterial3D",
+          "actual_texture_reference_proof": {},
+          "actual_triangle_count": 132
+        },
+        {
+          "actual_source_material_type": "StandardMaterial3D",
+          "actual_texture_reference_proof": {},
+          "actual_triangle_count": 44
+        },
+        {
+          "actual_source_material_type": "StandardMaterial3D",
+          "actual_texture_reference_proof": {
+            "albedo_texture": {
+              "actual_source_image_data_sha256": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "actual_source_top_rgb_or_rgba_equal": true,
+              "file_sha256": "3a8be2bb7c283bfb24563a8fcb9fe6835fc168bab50a41073efcf82bd3244415",
+              "height": 256,
+              "rgb_sha256": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "rgba_sha256": "9ca1a2ad4eff507797579b17e5c793c61f1909716adb8ff3a80aa335f134c786",
+              "width": 256
+            },
+            "normal_texture": {
+              "actual_source_image_data_sha256": "d0c07966b6e378845398dca867d9190e5d7a1f7c641ac9304a48f873bcbfc6c3",
+              "actual_source_top_rgb_or_rgba_equal": false,
+              "file_sha256": "2c505fc865ec4b7640eeef994ef3a74660bdd922024815117756f1bb1c8dcd92",
+              "height": 256,
+              "rgb_sha256": "b410fd25f8c876ea9c1eaf2b9f6b52c7155cf76084e45f918d344ec336533a42",
+              "rgba_sha256": "5292fc79601f3534a1f24c45c6d8f95bebc76c4d5c371e0fa1fd124c585f7a2e",
+              "width": 256
+            }
+          },
+          "actual_triangle_count": 132
+        }
+      ],
+      "actual_triangle_count": 1385
+    },
+    {
+      "actual_exported_node": "StableSource_001",
+      "actual_source": "AuthenticShelteredStable/AuthenticThreeStallFrontPanels",
+      "actual_surface_rows": [
+        {
+          "actual_source_material_type": "StandardMaterial3D",
+          "actual_texture_reference_proof": {
+            "albedo_texture": {
+              "actual_source_image_data_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "actual_source_top_rgb_or_rgba_equal": true,
+              "file_sha256": "b9e180bf4859c50b40d437846804c9d983642bb58524a506870fdeb81dfa840d",
+              "height": 512,
+              "rgb_sha256": "8a481ecd096d73da7982fb5ee57407dbcd39b929e06502fb581a21ba74b2942e",
+              "rgba_sha256": "bb679e1699af59864c0fcbcbf45988e88e2a177c558d3035411e5680652edf2f",
+              "width": 512
+            },
+            "normal_texture": {
+              "actual_source_image_data_sha256": "7a2e997b3f3d7e8dfd2bfb69c0cd38d2e1835e52fc581f0e8da6da7bc93e0254",
+              "actual_source_top_rgb_or_rgba_equal": false,
+              "file_sha256": "bae813ef84f4a6bd80388c70d5e35f3caf4d806dfc6f13de90f3ceca87f5e111",
+              "height": 512,
+              "rgb_sha256": "e96c55b748ec47c8021fbaa19c54c5b828dfaee2eb484c4d52535e89fde06df2",
+              "rgba_sha256": "be4cbb0ebb2b5c5df1797f05562e3355968fc221253db3907ed35cb605a5523f",
+              "width": 512
+            }
+          },
+          "actual_triangle_count": 20
+        }
+      ],
+      "actual_triangle_count": 20
+    },
+    {
+      "actual_exported_node": "StableSource_002",
+      "actual_source": "AuthenticShelteredStable/AuthenticThreeStallStrawThresholds",
+      "actual_surface_rows": [
+        {
+          "actual_source_material_type": "StandardMaterial3D",
+          "actual_texture_reference_proof": {
+            "albedo_texture": {
+              "actual_source_image_data_sha256": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "actual_source_top_rgb_or_rgba_equal": true,
+              "file_sha256": "3a8be2bb7c283bfb24563a8fcb9fe6835fc168bab50a41073efcf82bd3244415",
+              "height": 256,
+              "rgb_sha256": "dfb4f54c90d42661ce283530ba188be3e5f1cde9c39554c7054f3d34e3fa5deb",
+              "rgba_sha256": "9ca1a2ad4eff507797579b17e5c793c61f1909716adb8ff3a80aa335f134c786",
+              "width": 256
+            },
+            "normal_texture": {
+              "actual_source_image_data_sha256": "d0c07966b6e378845398dca867d9190e5d7a1f7c641ac9304a48f873bcbfc6c3",
+              "actual_source_top_rgb_or_rgba_equal": false,
+              "file_sha256": "2c505fc865ec4b7640eeef994ef3a74660bdd922024815117756f1bb1c8dcd92",
+              "height": 256,
+              "rgb_sha256": "b410fd25f8c876ea9c1eaf2b9f6b52c7155cf76084e45f918d344ec336533a42",
+              "rgba_sha256": "5292fc79601f3534a1f24c45c6d8f95bebc76c4d5c371e0fa1fd124c585f7a2e",
+              "width": 256
+            }
+          },
+          "actual_triangle_count": 6
+        }
+      ],
+      "actual_triangle_count": 6
+    }
+  ],
+  "actual_only_nonhorse_visual_clock_phase_deltas": [
+    {
+      "id": 8,
+      "kind": "spear",
+      "new_actual_phase": 0.675843666666668,
+      "prior_actual_phase": 0.668402666666665,
+      "same_visual_clip": "idle"
+    },
+    {
+      "id": 9,
+      "kind": "bow",
+      "new_actual_phase": 0.675843666666668,
+      "prior_actual_phase": 0.668402666666665,
+      "same_visual_clip": "idle"
+    },
+    {
+      "id": 17,
+      "kind": "spear",
+      "new_actual_phase": 0.675843666666668,
+      "prior_actual_phase": 0.668402666666665,
+      "same_visual_clip": "idle"
+    },
+    {
+      "id": 18,
+      "kind": "bow",
+      "new_actual_phase": 0.675843666666668,
+      "prior_actual_phase": 0.668402666666665,
+      "same_visual_clip": "idle"
+    }
+  ],
+  "actual_prior_raw_packet_animation_phase_comparison_equal": false,
+  "actual_same_prior_native_paid_state": true,
+  "actual_source_qualified": true,
+  "actual_stable_source_receipt_sha256": "b4dbc9fe09d43a7812a09483d7eb17d5045452de68f801f3281ae48729e67819",
+  "actual_strict_engine_clean": true,
+  "public": false,
+  "schema": "vc-actual-independent-paid-stable-source-pass/1"
+}
