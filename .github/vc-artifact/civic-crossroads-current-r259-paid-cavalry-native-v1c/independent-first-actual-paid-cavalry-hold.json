@@ -1,0 +1,340 @@
+{
+  "actual_archive_sha256": "28a85f1e0512bdcc2515f0b9be16c274b2bf0fd79c9cbe35d42c935ed843b6da",
+  "actual_artifact": 17904457167,
+  "actual_exit": 1,
+  "actual_geometry_subtree_not_measured": true,
+  "actual_horse_motion_or_png": false,
+  "actual_job": 160553267341,
+  "actual_log_sha256": "dff160d368f805f76089e5ebdf35f51ae0af2c0521b3c055af21fe77571332ca",
+  "actual_paid_model": {
+    "actual_no_ai_in_controlled_research": true,
+    "fee": [
+      43,
+      96,
+      15
+    ],
+    "horse_ids": [
+      37,
+      38,
+      39,
+      40
+    ],
+    "native_tick_at_training": 704,
+    "paid_accounting": [
+      {
+        "bank": [
+          280,
+          119,
+          97
+        ],
+        "deposit": [
+          208,
+          220,
+          88
+        ],
+        "expected": [
+          280,
+          119,
+          97
+        ],
+        "seat": 0
+      },
+      {
+        "bank": [
+          280,
+          119,
+          97
+        ],
+        "deposit": [
+          208,
+          220,
+          88
+        ],
+        "expected": [
+          280,
+          119,
+          97
+        ],
+        "seat": 1
+      },
+      {
+        "bank": [
+          280,
+          119,
+          97
+        ],
+        "deposit": [
+          208,
+          220,
+          88
+        ],
+        "expected": [
+          280,
+          119,
+          97
+        ],
+        "seat": 2
+      },
+      {
+        "bank": [
+          280,
+          119,
+          97
+        ],
+        "deposit": [
+          208,
+          220,
+          88
+        ],
+        "expected": [
+          280,
+          119,
+          97
+        ],
+        "seat": 3
+      }
+    ],
+    "stable_and_training_orders": [
+      {
+        "accepted": true,
+        "cell": [
+          81,
+          -7
+        ],
+        "kind": "stable",
+        "post_bank": [
+          219,
+          31,
+          64
+        ],
+        "pre_bank": [
+          219,
+          115,
+          64
+        ],
+        "seat": 0,
+        "site": 8,
+        "tick": 350,
+        "worker": 7
+      },
+      {
+        "accepted": true,
+        "cell": [
+          -7,
+          81
+        ],
+        "kind": "stable",
+        "post_bank": [
+          219,
+          31,
+          64
+        ],
+        "pre_bank": [
+          219,
+          115,
+          64
+        ],
+        "seat": 1,
+        "site": 9,
+        "tick": 350,
+        "worker": 16
+      },
+      {
+        "accepted": true,
+        "cell": [
+          -81,
+          7
+        ],
+        "kind": "stable",
+        "post_bank": [
+          219,
+          31,
+          64
+        ],
+        "pre_bank": [
+          219,
+          115,
+          64
+        ],
+        "seat": 2,
+        "site": 10,
+        "tick": 350,
+        "worker": 25
+      },
+      {
+        "accepted": true,
+        "cell": [
+          7,
+          -81
+        ],
+        "kind": "stable",
+        "post_bank": [
+          219,
+          31,
+          64
+        ],
+        "pre_bank": [
+          219,
+          115,
+          64
+        ],
+        "seat": 3,
+        "site": 11,
+        "tick": 350,
+        "worker": 34
+      },
+      {
+        "cells": 21,
+        "hp": 190.0,
+        "kind": "stable_complete",
+        "seat": 0,
+        "site": 8,
+        "tick": 614
+      },
+      {
+        "cells": 21,
+        "hp": 190.0,
+        "kind": "stable_complete",
+        "seat": 1,
+        "site": 9,
+        "tick": 614
+      },
+      {
+        "cells": 21,
+        "hp": 190.0,
+        "kind": "stable_complete",
+        "seat": 2,
+        "site": 10,
+        "tick": 614
+      },
+      {
+        "cells": 21,
+        "hp": 190.0,
+        "kind": "stable_complete",
+        "seat": 3,
+        "site": 11,
+        "tick": 614
+      },
+      {
+        "accepted": true,
+        "facility": 8,
+        "kind": "train_horse",
+        "post_bank": [
+          256,
+          107,
+          81
+        ],
+        "pre_bank": [
+          299,
+          119,
+          96
+        ],
+        "seat": 0,
+        "tick": 614
+      },
+      {
+        "accepted": true,
+        "facility": 9,
+        "kind": "train_horse",
+        "post_bank": [
+          256,
+          107,
+          81
+        ],
+        "pre_bank": [
+          299,
+          119,
+          96
+        ],
+        "seat": 1,
+        "tick": 614
+      },
+      {
+        "accepted": true,
+        "facility": 10,
+        "kind": "train_horse",
+        "post_bank": [
+          256,
+          107,
+          81
+        ],
+        "pre_bank": [
+          299,
+          119,
+          96
+        ],
+        "seat": 2,
+        "tick": 614
+      },
+      {
+        "accepted": true,
+        "facility": 11,
+        "kind": "train_horse",
+        "post_bank": [
+          256,
+          107,
+          81
+        ],
+        "pre_bank": [
+          299,
+          119,
+          96
+        ],
+        "seat": 3,
+        "tick": 614
+      },
+      {
+        "actor": 37,
+        "cell": [
+          80,
+          -10
+        ],
+        "hp": 116.0,
+        "kind": "complete_horse",
+        "seat": 0,
+        "tick": 704
+      },
+      {
+        "actor": 38,
+        "cell": [
+          -4,
+          80
+        ],
+        "hp": 116.0,
+        "kind": "complete_horse",
+        "seat": 1,
+        "tick": 704
+      },
+      {
+        "actor": 39,
+        "cell": [
+          -80,
+          10
+        ],
+        "hp": 116.0,
+        "kind": "complete_horse",
+        "seat": 2,
+        "tick": 704
+      },
+      {
+        "actor": 40,
+        "cell": [
+          4,
+          -80
+        ],
+        "hp": 116.0,
+        "kind": "complete_horse",
+        "seat": 3,
+        "tick": 704
+      }
+    ]
+  },
+  "actual_receipt_sha256": "d3c058910bf7ad55055957134b60e1551cb2021ce4ece2b1c1148343851f54b1",
+  "actual_run": 51928937017,
+  "checks": 44,
+  "failures": [
+    "actual original native mount source geometry triangles"
+  ],
+  "public": false,
+  "schema": "vc-independent-actual-current-native-paid-cavalry-first-hold/1"
+}

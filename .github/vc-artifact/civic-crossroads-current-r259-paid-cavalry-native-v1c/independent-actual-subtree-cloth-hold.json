@@ -1,0 +1,599 @@
+{
+  "actual_archive_sha256": "b07d0833953b0af0df7cd9ea97fa94d37f913c1ee58330fc73ec6fd6b7ca5755",
+  "actual_artifact": 17905285090,
+  "actual_body_triangles": 4202,
+  "actual_exit": 1,
+  "actual_external_presentation": [
+    {
+      "inside_actual_mount_body": false,
+      "mesh_class": "TorusMesh",
+      "mesh_resource_path": "",
+      "path": "@MeshInstance3D@416",
+      "triangles": 160
+    },
+    {
+      "inside_actual_mount_body": false,
+      "mesh_class": "TorusMesh",
+      "mesh_resource_path": "",
+      "path": "Selection",
+      "triangles": 180
+    }
+  ],
+  "actual_horse_motion_or_png": false,
+  "actual_job": 160554397627,
+  "actual_log_sha256": "3f762c1de6e56eb9c17bc58de493bbf44b8cc340e9312d2da3c174542f64c4bd",
+  "actual_paid_model": {
+    "actual_no_ai_in_controlled_research": true,
+    "fee": [
+      43,
+      96,
+      15
+    ],
+    "horse_ids": [
+      37,
+      38,
+      39,
+      40
+    ],
+    "native_tick_at_training": 704,
+    "paid_accounting": [
+      {
+        "bank": [
+          280,
+          119,
+          97
+        ],
+        "deposit": [
+          208,
+          220,
+          88
+        ],
+        "expected": [
+          280,
+          119,
+          97
+        ],
+        "seat": 0
+      },
+      {
+        "bank": [
+          280,
+          119,
+          97
+        ],
+        "deposit": [
+          208,
+          220,
+          88
+        ],
+        "expected": [
+          280,
+          119,
+          97
+        ],
+        "seat": 1
+      },
+      {
+        "bank": [
+          280,
+          119,
+          97
+        ],
+        "deposit": [
+          208,
+          220,
+          88
+        ],
+        "expected": [
+          280,
+          119,
+          97
+        ],
+        "seat": 2
+      },
+      {
+        "bank": [
+          280,
+          119,
+          97
+        ],
+        "deposit": [
+          208,
+          220,
+          88
+        ],
+        "expected": [
+          280,
+          119,
+          97
+        ],
+        "seat": 3
+      }
+    ],
+    "stable_and_training_orders": [
+      {
+        "accepted": true,
+        "cell": [
+          81,
+          -7
+        ],
+        "kind": "stable",
+        "post_bank": [
+          219,
+          31,
+          64
+        ],
+        "pre_bank": [
+          219,
+          115,
+          64
+        ],
+        "seat": 0,
+        "site": 8,
+        "tick": 350,
+        "worker": 7
+      },
+      {
+        "accepted": true,
+        "cell": [
+          -7,
+          81
+        ],
+        "kind": "stable",
+        "post_bank": [
+          219,
+          31,
+          64
+        ],
+        "pre_bank": [
+          219,
+          115,
+          64
+        ],
+        "seat": 1,
+        "site": 9,
+        "tick": 350,
+        "worker": 16
+      },
+      {
+        "accepted": true,
+        "cell": [
+          -81,
+          7
+        ],
+        "kind": "stable",
+        "post_bank": [
+          219,
+          31,
+          64
+        ],
+        "pre_bank": [
+          219,
+          115,
+          64
+        ],
+        "seat": 2,
+        "site": 10,
+        "tick": 350,
+        "worker": 25
+      },
+      {
+        "accepted": true,
+        "cell": [
+          7,
+          -81
+        ],
+        "kind": "stable",
+        "post_bank": [
+          219,
+          31,
+          64
+        ],
+        "pre_bank": [
+          219,
+          115,
+          64
+        ],
+        "seat": 3,
+        "site": 11,
+        "tick": 350,
+        "worker": 34
+      },
+      {
+        "cells": 21,
+        "hp": 190.0,
+        "kind": "stable_complete",
+        "seat": 0,
+        "site": 8,
+        "tick": 614
+      },
+      {
+        "cells": 21,
+        "hp": 190.0,
+        "kind": "stable_complete",
+        "seat": 1,
+        "site": 9,
+        "tick": 614
+      },
+      {
+        "cells": 21,
+        "hp": 190.0,
+        "kind": "stable_complete",
+        "seat": 2,
+        "site": 10,
+        "tick": 614
+      },
+      {
+        "cells": 21,
+        "hp": 190.0,
+        "kind": "stable_complete",
+        "seat": 3,
+        "site": 11,
+        "tick": 614
+      },
+      {
+        "accepted": true,
+        "facility": 8,
+        "kind": "train_horse",
+        "post_bank": [
+          256,
+          107,
+          81
+        ],
+        "pre_bank": [
+          299,
+          119,
+          96
+        ],
+        "seat": 0,
+        "tick": 614
+      },
+      {
+        "accepted": true,
+        "facility": 9,
+        "kind": "train_horse",
+        "post_bank": [
+          256,
+          107,
+          81
+        ],
+        "pre_bank": [
+          299,
+          119,
+          96
+        ],
+        "seat": 1,
+        "tick": 614
+      },
+      {
+        "accepted": true,
+        "facility": 10,
+        "kind": "train_horse",
+        "post_bank": [
+          256,
+          107,
+          81
+        ],
+        "pre_bank": [
+          299,
+          119,
+          96
+        ],
+        "seat": 2,
+        "tick": 614
+      },
+      {
+        "accepted": true,
+        "facility": 11,
+        "kind": "train_horse",
+        "post_bank": [
+          256,
+          107,
+          81
+        ],
+        "pre_bank": [
+          299,
+          119,
+          96
+        ],
+        "seat": 3,
+        "tick": 614
+      },
+      {
+        "actor": 37,
+        "cell": [
+          80,
+          -10
+        ],
+        "hp": 116.0,
+        "kind": "complete_horse",
+        "seat": 0,
+        "tick": 704
+      },
+      {
+        "actor": 38,
+        "cell": [
+          -4,
+          80
+        ],
+        "hp": 116.0,
+        "kind": "complete_horse",
+        "seat": 1,
+        "tick": 704
+      },
+      {
+        "actor": 39,
+        "cell": [
+          -80,
+          10
+        ],
+        "hp": 116.0,
+        "kind": "complete_horse",
+        "seat": 2,
+        "tick": 704
+      },
+      {
+        "actor": 40,
+        "cell": [
+          4,
+          -80
+        ],
+        "hp": 116.0,
+        "kind": "complete_horse",
+        "seat": 3,
+        "tick": 704
+      }
+    ]
+  },
+  "actual_receipt_sha256": "3de22b521db6cdb8790942b61b92d8c5567c385637518ff4a044fdeddd6d3da6",
+  "actual_run": 51929292844,
+  "actual_source_cloth_triangles": 24,
+  "actual_source_compact_cloth": [
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/CompactFieldSaddleCloth",
+      "triangles": 24
+    }
+  ],
+  "actual_source_mesh_rows": [
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/SculptedHorse",
+      "triangles": 774
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@MeshInstance3D@385",
+      "triangles": 108
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@MeshInstance3D@386",
+      "triangles": 108
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@MeshInstance3D@387",
+      "triangles": 40
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@MeshInstance3D@388",
+      "triangles": 108
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@MeshInstance3D@389",
+      "triangles": 108
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@MeshInstance3D@390",
+      "triangles": 40
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@MeshInstance3D@391",
+      "triangles": 108
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@MeshInstance3D@392",
+      "triangles": 108
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@MeshInstance3D@393",
+      "triangles": 40
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@MeshInstance3D@394",
+      "triangles": 108
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@MeshInstance3D@395",
+      "triangles": 108
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@MeshInstance3D@396",
+      "triangles": 40
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@MeshInstance3D@397",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@MeshInstance3D@398",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/@MeshInstance3D@400",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/@MeshInstance3D@401",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/@MeshInstance3D@402",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/@MeshInstance3D@403",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/@MeshInstance3D@404",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/@MeshInstance3D@405",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/@MeshInstance3D@406",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/@MeshInstance3D@407",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/@MeshInstance3D@408",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/@MeshInstance3D@409",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/@MeshInstance3D@410",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/@MeshInstance3D@411",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/LanceGrip/RightGlove",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/LanceGrip/Lance/ContinuousShaft",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "SphereMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/@Node3D@399/LanceGrip/Lance/LanceHead",
+      "triangles": 140
+    },
+    {
+      "inside_actual_mount_body": true,
+      "mesh_class": "ArrayMesh",
+      "mesh_resource_path": "",
+      "path": "@Node3D@384/CompactFieldSaddleCloth",
+      "triangles": 24
+    },
+    {
+      "inside_actual_mount_body": false,
+      "mesh_class": "TorusMesh",
+      "mesh_resource_path": "",
+      "path": "@MeshInstance3D@416",
+      "triangles": 160
+    },
+    {
+      "inside_actual_mount_body": false,
+      "mesh_class": "TorusMesh",
+      "mesh_resource_path": "",
+      "path": "Selection",
+      "triangles": 180
+    }
+  ],
+  "actual_whole_actor_triangles": 4542,
+  "core_meshes": 30,
+  "core_triangles": 4178,
+  "external_triangles": 340,
+  "public": false,
+  "schema": "vc-independent-actual-current-native-paid-cavalry-source-subtree-hold/1"
+}
