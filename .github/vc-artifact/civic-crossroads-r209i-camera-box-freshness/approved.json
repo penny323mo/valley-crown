@@ -1,0 +1,15 @@
+{
+  "actual_atomic_box_source_receipt_sha256": "b028a04872e2a9f8f05bb3d60be9dd57ec99be069c6ce53d628a6fb747ddaab5",
+  "actual_camera_box_only_receipt_sha256": "a56347badad60a3fae8699fbc215413de8c9082899a1dcef6dc272f71beba5d2",
+  "actual_prior_webgl2_camera_scope_sha256": "939fb6984d6c77d618f790e09859b18daaafc11179d81abfe0e8aed516d0ced2",
+  "actual_prior_webgpu_direct_scope_sha256": "64dbbc987af6f818b08457f5a4b53515321926409a856d5fd4e43b6d2999e446",
+  "actual_source_receipt_sha256": "9a23b8647db88e05e44c173f65e1205bc0651d9cc70e371677c278214af7c2c4",
+  "checksum_manifest_sha256": "7a2b872d43d4c4f290b812e7c75ff93eecba0cb84a47cc05fd56607a4b9e37e3",
+  "gameplay_admitted": false,
+  "physical_hardware_claim": false,
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-r209i-private-camera-box-freshness-activation-v1",
+  "scope": "actual same signed Windows Chrome wall clock guard canary fresh/stale/missing, then actual WebGPU camera and separate box only; prior proven physical move not repeated, original strict camera and 10s freshness retained"
+}
