@@ -1,0 +1,57 @@
+name: R252j exact v4 string sentinel paired native optout private
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r252j-v4-string-guard-native/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r252j-v4-string-guard-native
+  cancel-in-progress: false
+jobs:
+  actual-v4-native-pair:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact private sole marker and prior actual v4 diagnostic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r252j-v4-string-guard-native/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r252j-v4-string-guard-native
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r252j-private-native-v4-string-sentinel-activation/1' and p['private'] and not p['public'] and not p['playable'] and p['sha256_manifest']==H('SHA256SUMS') and p['source_delta_sha256']==H('source-delta.json') and a['actual_old_diagnostic_audit']=='b8a733a15ba1d5d665802a1dda014750b25ab8d878adf7e519f1d29b77fc7a67' and a['typed_scope_unchanged'] and not a['native_draw_ported']
+          PY
+          node source-sentinel-test.cjs > /tmp/r252j-source-sentinel.json
+          cmp source-sentinel-test.json /tmp/r252j-source-sentinel.json
+      - name: Exact prior official v4 PCK and four genuine native slots, actual paired native baseline and candidate
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-r252j-v4-string-guard-native/run-hosted.sh "$RUNNER_TEMP/r252j-native"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r252j-actual-paired-native-v4-string-guard-optout-private
+          path: |
+            ${{ runner.temp }}/r252j-native/*-meta.json
+            ${{ runner.temp }}/r252j-native/results/*/receipt.json
+            ${{ runner.temp }}/r252j-native/results/*/*.log
+            ${{ runner.temp }}/r252j-native/results/*/*.exit
+            ${{ runner.temp }}/r252j-native/results/*/overlay.sha256
+            ${{ runner.temp }}/r252j-native/results/*/disposable-slots/*.json
+            ${{ runner.temp }}/r252j-native/results/paired-native-receipt.json
+          if-no-files-found: warn
+          retention-days: 14
