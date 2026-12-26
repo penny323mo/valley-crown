@@ -1,0 +1,59 @@
+name: R180 actual live JSBridge and Three WebGPU private proof (not renderer deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r180-hosted-live-bridge/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-private-webgpu
+  cancel-in-progress: false
+jobs:
+  proof:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker and source checksums, actual official artifact verified
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r180-hosted-live-bridge/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r180-hosted-live-bridge
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r180-hosted-bridge-private-proof-v1' and p['private'] and not p['publish'] and not p['game_render_replacement']
+          assert p['actual_official_pin_sha256']==h('actual-official-pin.json') and p['checksum_manifest_sha256']==h('SHA256SUMS')
+          PY
+      - name: Actual native Web shell 2P Standard and 4P Timber select/move/heading, WebGPU projection, stale and actual native Pause Save cold Continue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r180-hosted-live-bridge/run-hosted-proof.sh "$RUNNER_TEMP/r180-hosted-live-proof"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r180-hosted-live-bridge-actual-private-not-game-renderer
+          path: |
+            ${{ runner.temp }}/r180-hosted-live-proof/artifact-meta.json
+            ${{ runner.temp }}/r180-hosted-live-proof/run-meta.json
+            ${{ runner.temp }}/r180-hosted-live-proof/job-meta.json
+            ${{ runner.temp }}/r180-hosted-live-proof/actual-browser-candidate.json
+            ${{ runner.temp }}/r180-hosted-live-proof/actual-hosted-two-lineage-summary.json
+            ${{ runner.temp }}/r180-hosted-live-proof/lineage-*.log
+            ${{ runner.temp }}/r180-hosted-live-proof/lineage-*.exit
+            ${{ runner.temp }}/r180-hosted-live-proof/lineage-*/receipt.json
+            ${{ runner.temp }}/r180-hosted-live-proof/lineage-*/*.png
+            ${{ runner.temp }}/r180-hosted-live-proof/lineage-*/actual-confirmed-timber4-save.transport.json
+          if-no-files-found: warn
+          retention-days: 14
