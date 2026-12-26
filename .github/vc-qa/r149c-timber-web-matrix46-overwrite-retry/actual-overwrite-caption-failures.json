@@ -1,0 +1,153 @@
+[
+  {
+    "actual_last_capture": {
+      "attempt": 1,
+      "backend": "Playwright.page.screenshot",
+      "beganMs": 1798249913430,
+      "captureId": 25,
+      "endedMs": 1798249925832,
+      "error": "TimeoutError: page.screenshot: Timeout 10248ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+      "generation": 3,
+      "geometryBefore": {
+        "canvas": [
+          2532,
+          1170
+        ],
+        "dpr": 3,
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "viewport": [
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "geometryBeforeBeganMs": 1798249913433,
+      "geometryBeforeEndedMs": 1798249915574,
+      "id": "save4",
+      "parameters": {
+        "animations": "allow",
+        "scale": "css",
+        "timeout": 10248
+      },
+      "status": "timeout",
+      "timeoutMs": 10248
+    },
+    "actual_last_clicked_control": {
+      "captureId": 19,
+      "capturedAtMs": 1798249613672,
+      "currentActualScreenshot": "19-pause4.png",
+      "currentActualSha256": "8b7ffa12758bdb2bbd2a4c01ea705f22226a236494488f60df5ecfbf9f9294eb",
+      "id": "pause4",
+      "point": [
+        751,
+        39
+      ],
+      "rawTouchReturnedAtMs": 1798249623526,
+      "rect": [
+        724,
+        8,
+        778,
+        70
+      ],
+      "reference": "R157c genuine private 4P actual immutable R149c screenshot 06-fresh-v2-opening-pause.png, prior strict actual match validated; unchanged observed control label and region",
+      "referenceScreenshotSha256": "09baf53e6ae08db181d59a3afaf1848ae65acd19e4110e165880cbe673d099c9",
+      "tappedAtMs": 1798249614940
+    },
+    "all_eight_storage_observations_exact": true,
+    "artifact": 17885426037,
+    "artifact_sha256": "4cec3b76b97084daafc868e0b27e4174a8b3e2a2cfe99b3f56c6faa9bb0f4b7b",
+    "count": 4,
+    "failure": "TimeoutError: page.screenshot: Timeout 10248ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n",
+    "job": 160390945499,
+    "new_saves": false,
+    "raw_actions": 15,
+    "receipt_sha256": "f457828e8d9866d2969b6f58fc7ecbbe4c555f99a7c64f15d1c36286531b2b58",
+    "run": 51878155194,
+    "save_tap_never_taken": true,
+    "shots": 19,
+    "v1_actual_cold_continue_resume_no_rewrite": true,
+    "v2_actual_cold_continue_resume_no_rewrite": true,
+    "v3_reached": false
+  },
+  {
+    "actual_last_capture": {
+      "attempt": 2,
+      "backend": "CDP.Page.captureScreenshot-persistent-no-clip",
+      "beganMs": 1798250533890,
+      "captureId": 22,
+      "endedMs": 1798250543780,
+      "error": "CaptureTimeout: bounded direct CDP screenshot timeout",
+      "generation": 3,
+      "geometryBefore": {
+        "canvas": [
+          2532,
+          1170
+        ],
+        "dpr": 3,
+        "rect": [
+          0,
+          0,
+          844,
+          390
+        ],
+        "viewport": [
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "geometryBeforeBeganMs": 1798250533896,
+      "geometryBeforeEndedMs": 1798250538953,
+      "id": "save6",
+      "parameters": {
+        "captureBeyondViewport": false,
+        "format": "png",
+        "fromSurface": true,
+        "optimizeForSpeed": true
+      },
+      "status": "timeout",
+      "timeoutMs": 4814
+    },
+    "actual_last_clicked_control": {
+      "captureId": 19,
+      "capturedAtMs": 1798250223518,
+      "currentActualScreenshot": "19-pause6.png",
+      "currentActualSha256": "aa26a49743f72b3d89b6e900c242f23686e08a08f4313d3cf744ac597ac17551",
+      "id": "pause6",
+      "point": [
+        751,
+        39
+      ],
+      "rawTouchReturnedAtMs": 1798250238550,
+      "rect": [
+        724,
+        8,
+        778,
+        70
+      ],
+      "reference": "R157c genuine private 6P actual immutable R149c screenshot 06-fresh-v2-opening-pause.png, prior strict actual match validated; unchanged observed control label and region",
+      "referenceScreenshotSha256": "52befb4b7de60716701e758aa42a60fe54fde682f37c53f30474769018827014",
+      "tappedAtMs": 1798250223611
+    },
+    "all_eight_storage_observations_exact": true,
+    "artifact": 17886310366,
+    "artifact_sha256": "6563909c2568c88a5a399fa6edc0c0595256ececcd5a30998abb096fbdac8e7d",
+    "count": 6,
+    "failure": "CaptureTimeout: bounded direct CDP screenshot timeout",
+    "job": 160390945239,
+    "new_saves": false,
+    "raw_actions": 15,
+    "receipt_sha256": "14de059e7093c63663c77282f7f70be307cc5e53b3dbd70c84681af7ccda77a9",
+    "run": 51878155194,
+    "save_tap_never_taken": true,
+    "shots": 19,
+    "v1_actual_cold_continue_resume_no_rewrite": true,
+    "v2_actual_cold_continue_resume_no_rewrite": true,
+    "v3_reached": false
+  }
+]
