@@ -1,0 +1,50 @@
+{
+  "direct": {
+    "runtime/run-actual-combined.cjs": {
+      "candidate": {
+        "bytes": 85786,
+        "sha256": "02fcadb9ea5e80efc25af8e37e40e973ea9b4ee84b7ce24d80114c6e95c3923f"
+      },
+      "prior": {
+        "bytes": 78402,
+        "sha256": "51c3755bda09f4bd891040279e8d908e5f0338d2388e29d4be50e1486f2d7d09"
+      },
+      "source": "run-direct-current.cjs"
+    }
+  },
+  "shared_runtime_pins": {
+    "runtime/actual-native-whole-art-pre-admission.json": {
+      "candidate": {
+        "bytes": 759,
+        "sha256": "65bc97d8d0fa2f43824d24302ba2cdfd863a59ec1b4c69a5df4e312cbfc33207"
+      },
+      "prior": {
+        "bytes": 874,
+        "sha256": "f6a4a425d5966846548472a9043890a6c7577b8c2a82cb81213156b4692c59eb"
+      },
+      "source": "actual-native-whole-art-pre-admission.json"
+    },
+    "runtime/actual-private-candidate-pin.json": {
+      "candidate": {
+        "bytes": 28697,
+        "sha256": "5b5cd7e90991900fab807e62934027c9f38b418c9d396ee1fb7befbc6ab1ed64"
+      },
+      "prior": {
+        "bytes": 12943,
+        "sha256": "8ffabdba9e260d6c0ba810bdbbd1ec5ac751b82aa0349d7f25260df0ccc4e28a"
+      },
+      "source": "actual-private-candidate-pin.json"
+    },
+    "runtime/independent-actual-candidate-byte-audit.json": {
+      "candidate": {
+        "bytes": 32873,
+        "sha256": "b6d0b30734a3235604d34e557e22124499e767fb8e5c48bf5ca7cb0fffe8bb67"
+      },
+      "prior": {
+        "bytes": 20812,
+        "sha256": "58e06c35f2c811ccb65464315e47f99d6cfaaee09b33c6635dc2a0d95eb5f290"
+      },
+      "source": "independent-actual-candidate-byte-audit.json"
+    }
+  }
+}
