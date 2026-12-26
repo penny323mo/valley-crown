@@ -1,0 +1,48 @@
+name: R208 actual same-tab WebGL2 and WebGPU Three compositor diagnostic (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r208-dual-webgpu-backend-diagnostic/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-private-r208-dual-webgpu
+  cancel-in-progress: false
+jobs:
+  same-tab-backend-diagnostic:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker and prior actual backend failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r208-dual-webgpu-backend-diagnostic/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r208-dual-webgpu-backend-diagnostic
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          r=json.loads(Path('approved.json').read_bytes())
+          assert r['schema']=='vc-r208-dual-webgpu-backend-diagnostic-activation-v1' and r['private'] and not r['public'] and not r['gameplay'] and not r['physical_hardware_claim']
+          assert r['checksum_manifest_sha256']==hashlib.sha256(Path('SHA256SUMS').read_bytes()).hexdigest()
+          assert r['prior_evidence_sha256']==hashlib.sha256(Path('prior-actual-backend-evidence.json').read_bytes()).hexdigest()
+          PY
+      - name: Actual dual API context and visible compositor plus actual Three 0.188
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r208-dual-webgpu-backend-diagnostic/run-hosted.sh "$RUNNER_TEMP/r208-actual"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r208-actual-dual-webgpu-three-backend-private-not-game
+          path: ${{ runner.temp }}/r208-actual/actual/
+          if-no-files-found: warn
+          retention-days: 14
