@@ -1,0 +1,111 @@
+--- prior
++++ retry
+@@ -213,13 +213,18 @@
+   const d0=await deckTarget(),ds=await grab(),dAt=Date.now(),d1=await deckTarget(),before=await readDiag(),age=Date.now()-dAt;
+   const same=JSON.stringify(d0)===JSON.stringify(d1)&&before.sample.button?.token===d1.token&&JSON.stringify(before.sample.native?.selected)===JSON.stringify(d1.selected)&&JSON.stringify(before.sample.button?.rect)===JSON.stringify(d1.rect);
+   if(!same||age<0||age>10000){(rec.actualContextWitnessDiscards??=[]).push({ageMs:age,same,reason:"raw context passive pre-touch witness drift/stale; no touch"});save();await page.waitForTimeout(200);continue;}
++  // Persist full actual diagnostic witness in the SAME bounded pre-dispatch
++  // loop. A disk save is not an input; discard and reacquire if it consumed
++  // the 10s freshness lease, never dispatch or repeat a stale action.
++  const gate={name:"actual context opener exact current token/rect",ok:true};
++  rec.checks.push(gate);rec.actual568ContextDiagnostic={before,rawOnce:{point:d1.point,token:d1.token,selected:d1.selected,authorizedAtMs:Date.now(),startedAtMs:null,completedAtMs:null}};save();
++  const persistedAge=Date.now()-dAt;
++  if(persistedAge<0||persistedAge>10000){A(rec.checks.pop()===gate);delete rec.actual568ContextDiagnostic;(rec.actualContextWitnessDiscards??=[]).push({ageMs:persistedAge,same:true,reason:"actual diagnostic persistence consumed fresh screenshot lease; no touch"});save();await page.waitForTimeout(200);continue;}
+   witness={d0,ds,dAt,d1,before};
+  }
+  A(witness,"actual bounded fresh context diagnostic before one raw dispatch; no stale touch");
+- const {d0,ds,dAt,d1,before}=witness;check(JSON.stringify(d0)===JSON.stringify(d1),"actual context opener exact current token/rect");A(Date.now()-dAt<=10000);
+- rec.actual568ContextDiagnostic={before,rawOnce:{point:d1.point,token:d1.token,selected:d1.selected,startedAtMs:Date.now(),completedAtMs:null}};save();
+- // Guard against additional diagnostic latency, keep original <10s screenshot threshold.
+- if(Date.now()-dAt>10000)throw Error("actual context diagnostic stale before raw dispatch; no touch");
++ const {d0,ds,dAt,d1,before}=witness;A(JSON.stringify(d0)===JSON.stringify(d1)&&Date.now()-dAt>=0&&Date.now()-dAt<=10000,"actual context opener exact current token/rect and fresh persisted witness; no stale touch");
++ rec.actual568ContextDiagnostic.rawOnce.startedAtMs=Date.now();
+  await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:d1.point[0],y:d1.point[1],radiusX:1,radiusY:1,force:1,id:0}]});await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});rec.actual568ContextDiagnostic.rawOnce.completedAtMs=Date.now();capture("actual-context-open-witness",ds,"actual raw current native context opener");rec.actual568ContextDiagnostic.after=await readDiag();save();
+  try{await page.waitForFunction(()=>{const q=window.__NativeCountProbe,s=q.client.snapshot,g=q.game;return s.hud.commands.some(x=>x.action==="deck_close")&&g.displayedSnapshot.hud.commands.some(x=>x.action==="deck_close")&&!g.nativeFallback},null,{timeout:30000});}
+  finally{rec.actual568ContextDiagnostic.terminal=await readDiag();save();}
+@@ -251,10 +256,16 @@
+  },{kind,label});
+  async function exactExtraTap(kind,label,witnessName,expected){
+   let w=null;const deadline=Date.now()+120000;
+-  while(Date.now()<deadline&&!w){const a=await viewTarget(kind,label);if(!a){await page.waitForTimeout(200);continue}const shot=await grab(),at=Date.now(),b=await viewTarget(kind,label),age=Date.now()-at;if(b&&JSON.stringify(a)===JSON.stringify(b)&&age>=0&&age<=10000)w={a,b,shot,at};else{(rec.actualExtraContext.discards??=[]).push({kind,label,ageMs:age,reason:"stale/incoherent exact pre-touch evidence; no touch"});save();}}
+-  A(w,"actual fresh exact extra context button "+label);const before=await stableContext(),target=w.b;A(before.requests.length===target.requests&&before.selected.join()===target.selected.join()&&before.facility===target.facility&&Date.now()-w.at<=10000,"actual extra context fresh same authority before one touch");
+-  const action={kind,label,target,before,rawOnce:{point:target.point,startedAtMs:Date.now(),completedAtMs:null}};rec.actualExtraContext.actions.push(action);save();
+-  A(Date.now()-w.at>=0&&Date.now()-w.at<=10000,"actual extra context witness still fresh");
++  while(Date.now()<deadline&&!w){
++   const a=await viewTarget(kind,label);if(!a){await page.waitForTimeout(200);continue}
++   const shot=await grab(),at=Date.now(),b=await viewTarget(kind,label),before=await stableContext(),age=Date.now()-at;
++   if(!b||JSON.stringify(a)!==JSON.stringify(b)||age<0||age>10000||before.requests.length!==b.requests||before.selected.join()!==b.selected.join()||before.facility!==b.facility){(rec.actualExtraContext.discards??=[]).push({kind,label,ageMs:age,reason:"stale/incoherent exact pre-touch evidence; no touch"});save();await page.waitForTimeout(200);continue;}
++   const action={kind,label,target:b,before,rawOnce:{point:b.point,authorizedAtMs:Date.now(),startedAtMs:null,completedAtMs:null}};rec.actualExtraContext.actions.push(action);save();const persistedAge=Date.now()-at;
++   if(persistedAge<0||persistedAge>10000){A(rec.actualExtraContext.actions.pop()===action);(rec.actualExtraContext.discards??=[]).push({kind,label,ageMs:persistedAge,reason:"actual diagnostic receipt persistence consumed freshness; no touch"});save();await page.waitForTimeout(200);continue;}
++   w={a,b,shot,at,before,action};
++  }
++  A(w,"actual fresh exact persisted extra context button "+label);const {before,action}=w,target=w.b;
++  A(before.requests.length===target.requests&&before.selected.join()===target.selected.join()&&before.facility===target.facility&&Date.now()-w.at>=0&&Date.now()-w.at<=10000,"actual extra context persisted witness still fresh before one touch");action.rawOnce.startedAtMs=Date.now();
+   await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:target.point[0],y:target.point[1],radiusX:1,radiusY:1,force:1,id:0}]});await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});action.rawOnce.completedAtMs=Date.now();capture(witnessName,w.shot,"actual exact raw extra context target witness");
+   try{const after=await waitState(expected);action.after=after;const delta=after.requests.slice(before.requests.length);
+    if(kind==="pager"){check(delta.length===0,"actual local pager changes visible current native cards without bridge command "+label);}
+@@ -264,21 +275,45 @@
+  }
+  rec.actualExtraContext.initial=await stableContext();save();
+  let c=rec.actualExtraContext.initial;
+- if(W===568){check(c.page==="1/2"&&c.pager.length===2&&c.controls.length===3&&c.native.length===6,"actual 568 first page contains three large native command cards and two 44px page controls");const expected=c.native.filter(x=>x.label?.trim()).slice().sort((a,b)=>a.rect[1]-b.rect[1]||a.rect[0]-b.rect[0]||a.token.localeCompare(b.token)).slice(3,6).map(x=>x.token);c=await exactExtraTap("pager","下一頁指令","actual-context-next-page-witness",x=>x.page==="2/2"&&x.controls.map(y=>y.token).join()===expected.join());capture("actual-568-context-page-two",await page.screenshot({scale:"css",timeout:45000}),"actual current native second-page cards and real source portrait, no paid tap");}
++ if(W===568){check(c.page==="1/2"&&c.pager.length===2&&c.controls.length===3&&c.native.length===6,"actual 568 first page contains three large native command cards and two 44px page controls");const expected=c.native.filter(x=>x.label?.trim()).slice().sort((a,b)=>a.rect[1]-b.rect[1]||a.rect[0]-b.rect[0]||a.token.localeCompare(b.token)).slice(3,6).map(x=>x.token);c=await exactExtraTap("pager","下一頁指令","actual-context-next-page-witness",x=>x.page==="2/2"&&x.controls.map(y=>y.token).join()===expected.join());c=await waitState(x=>x.controls.some(q=>q.action==="barracks"&&q.portrait==="complete-barracks"&&q.portraitLoaded)&&x.controls.some(q=>q.action==="stable"));
++ const p2=c.controls.filter(q=>["barracks","stable"].includes(q.action));check(p2.length===2&&p2.every(q=>{const n=c.native.find(x=>x.action===q.action&&x.token===q.token),price=q.action==="barracks"?70:84;return n?.method==="command"&&JSON.stringify(n.display_cost)===JSON.stringify([0,price,0])&&q.prices.length===1&&q.prices[0].text===String(price)+(c.bank[1]<price?"!":"")&&q.prices[0].short===(c.bank[1]<price)}),"actual native 568 second-page barracks70W/stable84W exact price chips, no paid tap");rec.actualExtraContext.actualSecondPagePrices={rows:p2,bank:c.bank};save();capture("actual-568-context-page-two",await page.screenshot({scale:"css",timeout:45000}),"actual current native second-page cards and real source portrait, no paid tap");}
+  else check(c.controls.some(x=>x.action==="deck_close")&&c.page==="1/1","actual 844 all current native context cards directly visible");
+  c=await exactExtraTap("native","deck_close","actual-context-close-witness",x=>x.native.length===1&&x.native[0].action==="deck_open"&&x.shown.length===1&&x.shown[0].action==="deck_open");capture("actual-context-closed-current",await page.screenshot({scale:"css",timeout:45000}),"actual compact one-action context after real native close");
+  // Own worker raw selection only, not a move order or paid action. Stable exact
+  // current projected actor, unique margin and original native input exclusions.
+- const workerTarget=()=>page.evaluate(()=>{
+-  const q=window.__NativeCountProbe,s=q.client.snapshot,g=q.game,d=g.displayedSnapshot,r=g.canvas.getBoundingClientRect(),[vx,vy,vw,vh]=s.view.logical_rect;if(!s.input_allowed||s.paused||s.hud.pending||s.sequence!==d.sequence||g.evidence.sequence!==s.sequence||g.nativeFallback)return null;
++ const workerBoxWitness=previous=>page.evaluate(previous=>{
++  const q=window.__NativeCountProbe,s=q.client.snapshot,g=q.game,d=g.displayedSnapshot,r=g.canvas.getBoundingClientRect(),[vx,vy,vw,vh]=s.view.logical_rect;
++  const empty=(reason,details={})=>({plan:null,reason,details});
++  if(!s.input_allowed||s.paused||s.hud.pending||s.sequence!==d.sequence||g.evidence.sequence!==s.sequence||g.nativeFallback)return empty("actual current native/displayed authority not aligned");
+   const project=a=>{const p=[a.world[0],a.world[1]+.52,a.world[2]],v=s.view,delta=p.map((n,i)=>n-v.position[i]),dot=b=>b.reduce((n,x,i)=>n+x*delta[i],0),ratio=vw/vh,h=v.keep_aspect===1?v.orthographic_size:v.orthographic_size/ratio;return [vx+vw*(.5+dot(v.basis[0])/(h*ratio)),vy+vh*(.5-dot(v.basis[1])/h)]};
+-  const blocked=p=>[...s.hud.commands.map(c=>c.rect),...s.hud.world_input_exclusions].some(c=>p[0]>=c[0]&&p[0]<c[0]+c[2]&&p[1]>=c[1]&&p[1]<c[1]+c[3]);
+-  const rows=[];for(const a of s.actors){if(a.seat!==s.seat||a.kind!=="worker"||!g.evidence.actors.some(x=>x.id===a.id))continue;const native=project(a),p=[Math.round(r.x+(native[0]-vx)*r.width/vw),Math.round(r.y+(native[1]-vy)*r.height/vh)],at=[vx+(p[0]-r.x)*vw/r.width,vy+(p[1]-r.y)*vh/r.height],margin=Math.min(...s.actors.filter(x=>x.id!==a.id).map(x=>Math.hypot(...project(x).map((v,i)=>v-at[i]))));if(margin<12||Math.hypot(...native.map((v,i)=>v-at[i]))>2||blocked(at)||document.elementFromPoint(...p)!==g.canvas)continue;rows.push({id:a.id,kind:a.kind,mode:a.mode,world:a.world,point:p,native:at,margin,view:s.view,session:s.session});}rows.sort((a,b)=>b.margin-a.margin||a.id-b.id);return rows[0]??null;
+- });
+- let w=null;const workerDeadline=Date.now()+150000;while(Date.now()<workerDeadline&&!w){const a=await workerTarget();if(!a){await page.waitForTimeout(200);continue}const shot=await grab(),at=Date.now(),b=await workerTarget();if(b&&JSON.stringify(a)===JSON.stringify(b)&&Date.now()-at<=10000)w={a,shot,at};else await page.waitForTimeout(200);}
+- A(w,"actual fresh raw own current worker target");const beforeWorker=await stableContext();A(Date.now()-w.at<=10000,"actual own worker selection freshness");rec.actualExtraContext.worker={target:w.a,before:beforeWorker};save();
+- await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:w.a.point[0],y:w.a.point[1],radiusX:1,radiusY:1,force:1,id:0}]});await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});capture("actual-worker-selection-witness",w.shot,"actual exact visible current own worker raw world selection");
+- c=await waitState(x=>x.selected.length===1&&x.selected[0]===w.a.id&&x.portrait==="worker-team0");const wr=c.requests.slice(beforeWorker.requests.length);check(wr.length===1&&wr[0].type==="tap"&&c.replies.some(x=>x.request_id===wr[0].request_id&&x.accepted)&&c.bank.every((v,i)=>v>=beforeWorker.bank[i])&&!c.pending,"actual worker-only selection, native raw one accepted and correct source portrait");rec.actualExtraContext.worker.after=c;save();capture("actual-worker-dossier",await page.screenshot({scale:"css",timeout:45000}),"actual current worker portrait and context");
++  const css=p=>[r.x+(p[0]-vx)*r.width/vw,r.y+(p[1]-vy)*r.height/vh],logical=p=>[vx+(p[0]-r.x)*vw/r.width,vy+(p[1]-r.y)*vh/r.height];
++  const ex=[...s.hud.commands.map(c=>c.rect),...s.hud.world_input_exclusions],blocked=p=>ex.some(c=>p[0]>=c[0]&&p[0]<c[0]+c[2]&&p[1]>=c[1]&&p[1]<c[1]+c[3]);
++  const actors=s.actors.filter(a=>a.seat===s.seat&&g.evidence.actors.some(x=>x.id===a.id)).map(a=>({id:a.id,kind:a.kind,mode:a.mode,point:css(project(a))}));
++  const inside=(p,box,m=0)=>p[0]>=box[0]+m&&p[0]<=box[2]-m&&p[1]>=box[1]+m&&p[1]<=box[3]-m;
++  const check=(id,box)=>{
++   const actor=actors.find(a=>a.id===id&&a.kind==="worker");if(!actor||!inside(actor.point,box,9)||actors.some(a=>a.id!==id&&inside(a.point,box,-5)))return null;
++   const [x0,y0,x1,y1]=box,tl=[x0,y0],br=[x1,y1],tr=[x1,y0],bl=[x0,y1],mid=[(x0+x1)/2,(y0+y1)/2],corners=[tl,br,tr,bl,mid];
++   if(x0<r.x+4||y0<r.y+4||x1>r.right-4||y1>r.bottom-4||Math.hypot(x1-x0,y1-y0)<12||corners.some(p=>blocked(logical(p))||document.elementFromPoint(...p)!==g.canvas))return null;
++   const nr=[...logical(tl),...logical(br)];if(ex.some(c=>nr[0]<c[0]+c[2]&&nr[2]>c[0]&&nr[1]<c[1]+c[3]&&nr[3]>c[1]))return null;
++   return {id,box,tl,br,logicalA:logical(tl),logicalB:logical(br),target:actor,actors,view:s.view,session:s.session,model:s.native_viewport_recovery.actual_model_identity,selected:s.hud.selected,margin:Math.min(actor.point[0]-x0,x1-actor.point[0],actor.point[1]-y0,y1-actor.point[1])};
++  };
++  if(previous){if(previous.session!==s.session||previous.model!==s.native_viewport_recovery.actual_model_identity||JSON.stringify(previous.view)!==JSON.stringify(s.view)||previous.selected.join()!==s.hud.selected.join())return empty("actual fixed rectangle context drift");const plan=check(previous.id,previous.box);return plan?{plan}:{plan:null,reason:"current isolated worker left fixed safe selection rectangle",details:{actors}};}
++  const plans=[];for(const a of actors.filter(a=>a.kind==="worker"))for(const halfX of [18,22,26,30])for(const halfY of [18,22,26,30]){
++   const [x,y]=a.point,box=[Math.round(x-halfX),Math.round(y-halfY),Math.round(x+halfX),Math.round(y+halfY)],plan=check(a.id,box);if(plan)plans.push(plan);
++  }
++  plans.sort((a,b)=>b.margin-a.margin||a.id-b.id);return plans.length?{plan:plans[0]}:empty("no current isolated single worker rectangle outside native/world HUD regions",{actors});
++ },previous??null);
++ let w=null;const workerDeadline=Date.now()+150000;while(Date.now()<workerDeadline&&!w){
++  const a=await workerBoxWitness(null);if(!a.plan){(rec.actualExtraContext.workerDiscards??=[]).push({reason:a.reason,details:a.details});save();await page.waitForTimeout(200);continue}
++  const shot=await grab(),at=Date.now(),b=await workerBoxWitness(a.plan),before=await stableContext(),last=await workerBoxWitness(a.plan),age=Date.now()-at;
++  if(!b.plan||!last.plan||age<0||age>10000){(rec.actualExtraContext.workerDiscards??=[]).push({id:a.plan.id,age,reason:b.reason??last.reason??"actual current rectangle witness stale; no touch"});save();await page.waitForTimeout(200);continue;}
++  rec.actualExtraContext.worker={target:a.plan,before,afterFrame:b.plan,beforeDispatch:last.plan,rawOnce:{kind:"box",pointA:a.plan.tl,pointB:a.plan.br,authorizedAtMs:Date.now(),startedAtMs:null,completedAtMs:null}};save();const persistedAge=Date.now()-at;
++  if(persistedAge<0||persistedAge>10000){delete rec.actualExtraContext.worker;(rec.actualExtraContext.workerDiscards??=[]).push({id:a.plan.id,age:persistedAge,reason:"actual persisted worker box witness stale; no touch"});save();await page.waitForTimeout(200);continue;}
++  w={a:a.plan,shot,at,before};
++ }
++ A(w,"actual fresh persisted uniquely isolated raw own worker box");const beforeWorker=w.before;A(Date.now()-w.at>=0&&Date.now()-w.at<=10000,"actual persisted own worker box selection freshness");rec.actualExtraContext.worker.rawOnce.startedAtMs=Date.now();
++ const tp=p=>[{x:p[0],y:p[1],radiusX:1,radiusY:1,force:1,id:0}];await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:tp(w.a.tl)});await cdp.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:tp(w.a.br)});await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});rec.actualExtraContext.worker.rawOnce.completedAtMs=Date.now();capture("actual-worker-box-witness",w.shot,"actual fixed fresh one-finger rectangle selecting exactly one current own worker; no move or purchase");
++ c=await waitState(x=>x.selected.length===1&&x.selected[0]===w.a.id&&x.portrait==="worker-team0");const wr=c.requests.slice(beforeWorker.requests.length);check(wr.length===1&&wr[0].type==="box"&&c.replies.some(x=>x.request_id===wr[0].request_id&&x.accepted)&&c.bank.every((v,i)=>v>=beforeWorker.bank[i])&&!c.pending,"actual worker-only one-finger box selection, native raw one accepted and correct source portrait");rec.actualExtraContext.worker.after=c;save();capture("actual-worker-dossier",await page.screenshot({scale:"css",timeout:45000}),"actual current worker portrait and context");
+  if(c.native.length===1&&c.native[0].action==="deck_open")c=await exactExtraTap("native","deck_open","actual-worker-deck-open-witness",x=>x.native.some(q=>q.action==="deck_close")&&x.shown.some(q=>q.action==="deck_close"));
+  // First native training category, then back to build. No unit purchase.
+  if(!c.controls.some(x=>x.action==="train")&&c.pager.some(x=>x.label==="上一頁指令"&&!x.disabled))c=await exactExtraTap("pager","上一頁指令","actual-worker-first-page-witness",x=>x.page?.startsWith("1/"));
+@@ -289,7 +324,7 @@
+  c=await exactExtraTap("native","build","actual-worker-build-category-witness",x=>x.native.some(q=>q.action==="barracks"&&Array.isArray(q.display_cost))&&x.shown.some(q=>q.action==="barracks"&&Array.isArray(q.display_cost)));
+  if(!c.controls.some(x=>x.action==="barracks")&&c.pager.some(x=>x.label==="下一頁指令"&&!x.disabled))c=await exactExtraTap("pager","下一頁指令","actual-worker-build-cards-page-witness",x=>x.controls.some(q=>q.action==="barracks"));
+  c=await waitState(x=>x.controls.some(q=>q.action==="barracks"&&q.portrait==="complete-barracks"&&q.portraitLoaded&&q.prices.length>0));const br=c.controls.find(q=>q.action==="barracks"),row=c.native.find(q=>q.action==="barracks"&&q.token===br.token);check(row.method==="command"&&JSON.stringify(row.display_cost)==="[0,70,0]"&&br.prices.length===1&&br.prices[0].text===("70"+(c.bank[1]<70?"!":""))&&br.prices[0].short===(c.bank[1]<70),"actual native barracks command price70W and exact licensed portrait shown, never tapped paid row");capture("actual-worker-build-category-price",await page.screenshot({scale:"css",timeout:45000}),"actual native paid build price and verified barracks source icon, no purchase");
+- rec.actualExtraContext.terminal=c;save();check(c.sites.map(x=>x.id).join()===rec.actualExtraContext.initial.sites.map(x=>x.id).join()&&c.actors.map(x=>x.id).join()===rec.actualExtraContext.initial.actors.map(x=>x.id).join()&&!c.pending&&c.requests.every(x=>x.type==="tap"||x.type==="lifecycle"||["deck_open","deck_close","build","train"].includes(x.action))&&c.requests.every(x=>c.replies.some(y=>y.request_id===x.request_id&&y.accepted))&&!c.errors.length,"actual only presentation and own selection, no paid site/actor or rejected command");
++ rec.actualExtraContext.terminal=c;save();check(c.sites.map(x=>x.id).join()===rec.actualExtraContext.initial.sites.map(x=>x.id).join()&&c.actors.map(x=>x.id).join()===rec.actualExtraContext.initial.actors.map(x=>x.id).join()&&!c.pending&&c.requests.every(x=>x.type==="tap"||x.type==="box"||x.type==="lifecycle"||["deck_open","deck_close","build","train"].includes(x.action))&&c.requests.every(x=>c.replies.some(y=>y.request_id===x.request_id&&y.accepted))&&!c.errors.length,"actual only presentation and own selection, no paid site/actor or rejected command");
+  const finalExtraGpu=await page.evaluate(async()=>{const g=window.__NativeCountProbe.game;return {gpu:await g.firstFrameEvidence(),health:g.deviceHealth(),fallback:g.nativeFallback,missing:g.evidence.missing,session:g.displayedSnapshot.session};});rec.actualExtraContext.finalGpu=finalExtraGpu;check(finalExtraGpu.gpu.actual_backend==="webgpu"&&finalExtraGpu.gpu.actual_gpu_queue_completed&&!finalExtraGpu.gpu.device_lost&&!finalExtraGpu.gpu.uncaptured_errors.length&&!finalExtraGpu.health.lost&&!finalExtraGpu.health.uncaptured.length&&!finalExtraGpu.fallback&&!finalExtraGpu.missing.length&&finalExtraGpu.session===c.session,"actual combined live renderer healthy through extra command navigation");rec.actual_extra_context_price_qualified=true;save();
+  const after=await stores();check(JSON.stringify(after)===JSON.stringify(prior),"actual observed isolated web session/local storage and database catalogue unchanged, no save action");check(!rec.errors.length,"actual no network or browser error");
+  rec.complete=true;rec.actual_combined_count_art_live_pending=false;rec.actual_new_727_road_count_art_pending=false;rec.actual_combined_live_opening_resume_selected_context=true;rec.actual_three_renderer=true;rec.actual_webgpu_game=false;rec.actual_opening_render_and_raw_resume=true;rec.actual_published=false;save();

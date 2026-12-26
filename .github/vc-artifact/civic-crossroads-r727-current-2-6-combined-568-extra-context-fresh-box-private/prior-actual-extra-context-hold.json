@@ -1,0 +1,454 @@
+{
+  "actual_2p_pager_stale_no_input": true,
+  "actual_6p_pager_close_and_native_prices_passed": true,
+  "actual_6p_worker_target_no_input": true,
+  "actual_exact_diff_sha256": "464778a68d998b1a8e3adb2a96fc34d9cfba88231d4d7005f7f8ab9b930a91ba",
+  "actual_native_box_selection_only_pending": true,
+  "actual_no_paid": true,
+  "actual_prior_both_hold": true,
+  "actual_prior_driver_sha256": "a19a9b391f92e0a7017df5688583df2d0e92bedb61bd5065d101c103594f59f4",
+  "actual_prior_extra_activation": "48f45b8f3872e1f36c88efe7673669ca0a02a6f7",
+  "actual_prior_extra_run": 52001785624,
+  "actual_retry_driver_sha256": "7f4a35ce10017b853b68033731004704f489d509af2fdabeeb3a5557f505966e",
+  "actual_same_product": true,
+  "actual_signed_context_844": {
+    "archive_bytes": 7005314,
+    "archive_sha256": "6111d880c56ed98ad5771b8821a0860e0053dbd063184c5351cd728482097190",
+    "artifact_id": 17934095921,
+    "receipt_sha256": "e7676eb1aecfd4a95500012203f9c80cc538fdfbcb8247719400270ec7537502",
+    "screenshots": [
+      {
+        "bytes": 384600,
+        "file": "anchor-primary.png",
+        "kind": "actual exact prior visual witness before real raw touch",
+        "sha256": "4ff0ac8ae04734e20f86578e726b89b8cda1056ddad18a46fb32dbd944fbc8c9",
+        "unmodified": true
+      },
+      {
+        "bytes": 110266,
+        "file": "anchor-civic.png",
+        "kind": "actual exact prior visual witness before real raw touch",
+        "sha256": "b7ff2c9a7c75aeabbe0a09b9290f79903633d54f466e1eb83d09df535ac9724a",
+        "unmodified": true
+      },
+      {
+        "bytes": 383845,
+        "file": "anchor-crossroads.png",
+        "kind": "actual exact prior visual witness before real raw touch",
+        "sha256": "f881ae5932891c85d788758bf4f8597455532d0a4d617a904fe14e8e3914ca2d",
+        "unmodified": true
+      },
+      {
+        "bytes": 450767,
+        "file": "anchor-new2.png",
+        "kind": "actual exact prior visual witness before real raw touch",
+        "sha256": "a856d0d0fa119cce01d23a5609fbc6ab9f31904d9a5227ec374bc3ca9e1eb90a",
+        "unmodified": true
+      },
+      {
+        "bytes": 130896,
+        "file": "anchor-variantTimber2.png",
+        "kind": "actual exact prior visual witness before real raw touch",
+        "sha256": "1e111bc63438f70b3ba23dfd2c1c8836178791c84f062fedffa698fedaf0d56d",
+        "unmodified": true
+      },
+      {
+        "bytes": 34112,
+        "file": "actual-native-opening.png",
+        "kind": "actual native-only count viewport (may be blank 3D pre-load; no new-engine image claim)",
+        "sha256": "04e9dbd9de4deca79991ae4e89eafb7fcb8187177d20a2b40456b7cf20353eac",
+        "unmodified": true
+      },
+      {
+        "bytes": 43070,
+        "file": "actual-native-paused-pre-three.png",
+        "kind": "actual suppressed native pre-load, not battlefield comparator",
+        "sha256": "2be315a48259e76f394749033ecd68e4c4ceb60d8c2089670eb2398806ee6f96",
+        "unmodified": true
+      },
+      {
+        "bytes": 381281,
+        "file": "actual-three-count-paused-A0.png",
+        "kind": "actual same native frozen opening baseline count console",
+        "sha256": "8450bede3135389a3fe17b832d79c5b43be48a8db048ff21ca720492bdc645d9",
+        "unmodified": true
+      },
+      {
+        "bytes": 429821,
+        "file": "actual-three-count-paused-B.png",
+        "kind": "actual genuine frozen native same opening state, console B",
+        "sha256": "45bf8c3766d284d2a8e13efb8ae80e61acb890df4eaad8b99575bc55371e9cce",
+        "unmodified": true
+      },
+      {
+        "bytes": 381281,
+        "file": "actual-three-count-paused-A1.png",
+        "kind": "actual genuine frozen native same opening state, console A1",
+        "sha256": "8450bede3135389a3fe17b832d79c5b43be48a8db048ff21ca720492bdc645d9",
+        "unmodified": true
+      },
+      {
+        "bytes": 429821,
+        "file": "actual-three-count-paused-B2.png",
+        "kind": "actual genuine frozen native same opening state, console B2",
+        "sha256": "45bf8c3766d284d2a8e13efb8ae80e61acb890df4eaad8b99575bc55371e9cce",
+        "unmodified": true
+      },
+      {
+        "bytes": 429821,
+        "file": "actual-three-resume-button-witness.png",
+        "kind": "actual matched raw count Resume target",
+        "sha256": "45bf8c3766d284d2a8e13efb8ae80e61acb890df4eaad8b99575bc55371e9cce",
+        "unmodified": true
+      },
+      {
+        "bytes": 568992,
+        "file": "actual-three-count-live-opening.png",
+        "kind": "actual genuine live 727 count renderer CSS capture, not visual parity or public",
+        "sha256": "af258830e7c064532f9aaf1f37108d140c17892068a6f02f7594ab1b728797bf",
+        "unmodified": true
+      },
+      {
+        "bytes": 569009,
+        "file": "actual-count-selected-unit-witness.png",
+        "kind": "actual selected own unit raw target witness",
+        "sha256": "cbac856b5d2b7f194c40a62f51caa933e2de5fe3ee8f008d3f9c24488965bca5",
+        "unmodified": true
+      },
+      {
+        "bytes": 566133,
+        "file": "actual-count-compact-selected.png",
+        "kind": "actual current selected unit compact dossier",
+        "sha256": "8881deb97e8d9975a27d992cbcc59453e087d6638252b78d016a1c4066de6fec",
+        "unmodified": true
+      },
+      {
+        "bytes": 566240,
+        "file": "actual-context-open-witness.png",
+        "kind": "actual raw current native context opener",
+        "sha256": "a70b33112ce81adf0e42270089f2b958996101dcbc043947a20dc1f922c7ca34",
+        "unmodified": true
+      },
+      {
+        "bytes": 522517,
+        "file": "actual-count-compact-context.png",
+        "kind": "actual selected unit contextual command deck; no paid action",
+        "sha256": "b826f35c73efd06f14db7b4d7b58940f24e79006289beff4b9afbf8a8aabaacf",
+        "unmodified": true
+      }
+    ]
+  },
+  "actual_signed_persisted_driver_sha256": "3d5bbdf7040635f1f76b817d89b0f1e4b4df3c7cbf43113092d1d88dd142f7ea",
+  "actual_signed_persisted_precontext_activation": "fad7a0c2a892b2685de5aec9e0b10fd4a8888da1",
+  "actual_signed_persisted_precontext_run": 52002296376,
+  "arms": [
+    {
+      "actual_prior_checks": 33,
+      "actual_prior_errors": [
+        "AssertionError [ERR_ASSERTION]: actual extra context witness still fresh"
+      ],
+      "archive_bytes": 4093228,
+      "archive_sha256": "4a423db90649f6e09562d867e168d8c1f8825a2e091d60a8cc7bca8b9883eeb7",
+      "artifact_id": 17933269467,
+      "count": 2,
+      "receipt_sha256": "fea908870a3a65cc32905c0ed0cbd7d899ca023af79b0293e113de16944659bf",
+      "screenshots": [
+        {
+          "bytes": 207520,
+          "file": "anchor-primary.png",
+          "kind": "actual exact prior visual witness before real raw touch",
+          "sha256": "f193753916bf7e85992aeb780440efab5b690c2274f24658572010238c338710",
+          "unmodified": true
+        },
+        {
+          "bytes": 60068,
+          "file": "anchor-civic.png",
+          "kind": "actual exact prior visual witness before real raw touch",
+          "sha256": "3f5e614678ba70583318d8c5dcd3e4079d6a37a34233d4e28ff2b5963cdebe31",
+          "unmodified": true
+        },
+        {
+          "bytes": 192008,
+          "file": "anchor-crossroads.png",
+          "kind": "actual exact prior visual witness before real raw touch",
+          "sha256": "6a3168598db2c670e2a4788a766edc806371c5822ac15f18d0b39e788cdf6f17",
+          "unmodified": true
+        },
+        {
+          "bytes": 226409,
+          "file": "actual-native-568-bound-title-new2.png",
+          "kind": "actual native title canvas with passive verified current count row, no direct callback",
+          "sha256": "79276c4ce7477862d1f74d5af02eadc1b402f73a733c4cdaf456abead0f6d302",
+          "unmodified": true
+        },
+        {
+          "bytes": 67338,
+          "file": "actual-native-568-bound-title-variantTimber2.png",
+          "kind": "actual native title canvas with passive verified current count row, no direct callback",
+          "sha256": "eedfe76a613c03649089a2a8ad9fdce1d0ddcb2252cf6b2307fdf24d4798858f",
+          "unmodified": true
+        },
+        {
+          "bytes": 26692,
+          "file": "actual-native-opening.png",
+          "kind": "actual native-only count viewport (may be blank 3D pre-load; no new-engine image claim)",
+          "sha256": "fbf9d93789942338e5757368851a59451f08e634426d03a971cd3825488aaa24",
+          "unmodified": true
+        },
+        {
+          "bytes": 33310,
+          "file": "actual-native-paused-pre-three.png",
+          "kind": "actual suppressed native pre-load, not battlefield comparator",
+          "sha256": "62786d7a9285e40f528d9ac4553ba5790fb161ec02afe6e82bf9e9ecaeb71591",
+          "unmodified": true
+        },
+        {
+          "bytes": 178790,
+          "file": "actual-three-count-paused-A0.png",
+          "kind": "actual same native frozen opening baseline count console",
+          "sha256": "7ff9b176f063070d4e498deb9ce6e761f4d2482a04b87cf72d91ca27a34b6ab1",
+          "unmodified": true
+        },
+        {
+          "bytes": 197550,
+          "file": "actual-three-count-paused-B.png",
+          "kind": "actual genuine frozen native same opening state, console B",
+          "sha256": "47b8274658cc84c22b7aa00a9ee62da63001b9b60e3ab7813bfdd04c94d8a56d",
+          "unmodified": true
+        },
+        {
+          "bytes": 178790,
+          "file": "actual-three-count-paused-A1.png",
+          "kind": "actual genuine frozen native same opening state, console A1",
+          "sha256": "7ff9b176f063070d4e498deb9ce6e761f4d2482a04b87cf72d91ca27a34b6ab1",
+          "unmodified": true
+        },
+        {
+          "bytes": 197550,
+          "file": "actual-three-count-paused-B2.png",
+          "kind": "actual genuine frozen native same opening state, console B2",
+          "sha256": "47b8274658cc84c22b7aa00a9ee62da63001b9b60e3ab7813bfdd04c94d8a56d",
+          "unmodified": true
+        },
+        {
+          "bytes": 197550,
+          "file": "actual-three-resume-button-witness.png",
+          "kind": "actual matched raw count Resume target",
+          "sha256": "47b8274658cc84c22b7aa00a9ee62da63001b9b60e3ab7813bfdd04c94d8a56d",
+          "unmodified": true
+        },
+        {
+          "bytes": 289767,
+          "file": "actual-three-count-live-opening.png",
+          "kind": "actual genuine live 727 count renderer CSS capture, not visual parity or public",
+          "sha256": "cf2997e9924f94bd22aee6c2ac837721a8967e37c963d779b396d30f7f972208",
+          "unmodified": true
+        },
+        {
+          "bytes": 289790,
+          "file": "actual-count-selected-unit-witness.png",
+          "kind": "actual selected own unit raw target witness",
+          "sha256": "5a32b36711a9844dd7be9323893f48408fef17471172f60c4ca6d2d63bfce33a",
+          "unmodified": true
+        },
+        {
+          "bytes": 291507,
+          "file": "actual-count-compact-selected.png",
+          "kind": "actual current selected unit compact dossier",
+          "sha256": "04f10b5602d1c411fe5efca0dcd7f09c7a5d0b40bbdd11692361dd35ac92deeb",
+          "unmodified": true
+        },
+        {
+          "bytes": 291649,
+          "file": "actual-context-open-witness.png",
+          "kind": "actual raw current native context opener",
+          "sha256": "22d6f21365213a32ab5c387b44c88dfea78eb9b1016459a1635e3e25cc35821c",
+          "unmodified": true
+        },
+        {
+          "bytes": 268783,
+          "file": "actual-count-compact-context.png",
+          "kind": "actual selected unit contextual command deck; no paid action",
+          "sha256": "f5301ee3b966202fef2f51fa380e5a03f5a7ebc9ff3e4381f04ceeaeb0045d8a",
+          "unmodified": true
+        },
+        {
+          "bytes": 268690,
+          "file": "HOLD-terminal-actual.png",
+          "kind": "actual terminal diagnostic not count qualification",
+          "sha256": "58fb48cd052f3aaf0eca3f2331cfc4879c9b19a1c9a145fb67f408b70dfe250b",
+          "unmodified": true
+        }
+      ]
+    },
+    {
+      "actual_prior_checks": 37,
+      "actual_prior_errors": [
+        "AssertionError [ERR_ASSERTION]: actual fresh raw own current worker target"
+      ],
+      "archive_bytes": 5245324,
+      "archive_sha256": "38290c116f9182694ca69e044587de7c271157a9892257fac078489399ada5cb",
+      "artifact_id": 17933087988,
+      "count": 6,
+      "receipt_sha256": "070c9b510b62abb72f6d24c6700534f3051f882c1a7641a38c31e94c35e134ca",
+      "screenshots": [
+        {
+          "bytes": 207525,
+          "file": "anchor-primary.png",
+          "kind": "actual exact prior visual witness before real raw touch",
+          "sha256": "0650e8c9d6c03f5212be55c9a994df655d97090f8d4d4b7541a7d46a19648df3",
+          "unmodified": true
+        },
+        {
+          "bytes": 60068,
+          "file": "anchor-civic.png",
+          "kind": "actual exact prior visual witness before real raw touch",
+          "sha256": "3f5e614678ba70583318d8c5dcd3e4079d6a37a34233d4e28ff2b5963cdebe31",
+          "unmodified": true
+        },
+        {
+          "bytes": 192008,
+          "file": "anchor-crossroads.png",
+          "kind": "actual exact prior visual witness before real raw touch",
+          "sha256": "6a3168598db2c670e2a4788a766edc806371c5822ac15f18d0b39e788cdf6f17",
+          "unmodified": true
+        },
+        {
+          "bytes": 226409,
+          "file": "actual-native-568-bound-title-new6.png",
+          "kind": "actual native title canvas with passive verified current count row, no direct callback",
+          "sha256": "79276c4ce7477862d1f74d5af02eadc1b402f73a733c4cdaf456abead0f6d302",
+          "unmodified": true
+        },
+        {
+          "bytes": 67427,
+          "file": "actual-native-568-bound-title-variantTimber6.png",
+          "kind": "actual native title canvas with passive verified current count row, no direct callback",
+          "sha256": "1663b90be149e792e47de22791546f7da294b6d075a09438caeeb781104a2bf5",
+          "unmodified": true
+        },
+        {
+          "bytes": 28156,
+          "file": "actual-native-opening.png",
+          "kind": "actual native-only count viewport (may be blank 3D pre-load; no new-engine image claim)",
+          "sha256": "716a27885d420e7928f22770e56c715053c48836a269b0a568f06315a0a9f845",
+          "unmodified": true
+        },
+        {
+          "bytes": 34872,
+          "file": "actual-native-paused-pre-three.png",
+          "kind": "actual suppressed native pre-load, not battlefield comparator",
+          "sha256": "ea03987718bc5aa16394db5a89c0e4b6b1ad2ff552771d524438a5bb0e357d09",
+          "unmodified": true
+        },
+        {
+          "bytes": 176691,
+          "file": "actual-three-count-paused-A0.png",
+          "kind": "actual same native frozen opening baseline count console",
+          "sha256": "13db024dd89953cc0e253dfa587653d047fa6abaa91bf2b25325a95cb07f41c5",
+          "unmodified": true
+        },
+        {
+          "bytes": 196278,
+          "file": "actual-three-count-paused-B.png",
+          "kind": "actual genuine frozen native same opening state, console B",
+          "sha256": "642ce75e8d4d71896b97f8cef41ff47078caa4d65fb2f7e2f4d04e5134228850",
+          "unmodified": true
+        },
+        {
+          "bytes": 176691,
+          "file": "actual-three-count-paused-A1.png",
+          "kind": "actual genuine frozen native same opening state, console A1",
+          "sha256": "13db024dd89953cc0e253dfa587653d047fa6abaa91bf2b25325a95cb07f41c5",
+          "unmodified": true
+        },
+        {
+          "bytes": 196278,
+          "file": "actual-three-count-paused-B2.png",
+          "kind": "actual genuine frozen native same opening state, console B2",
+          "sha256": "642ce75e8d4d71896b97f8cef41ff47078caa4d65fb2f7e2f4d04e5134228850",
+          "unmodified": true
+        },
+        {
+          "bytes": 196278,
+          "file": "actual-three-resume-button-witness.png",
+          "kind": "actual matched raw count Resume target",
+          "sha256": "642ce75e8d4d71896b97f8cef41ff47078caa4d65fb2f7e2f4d04e5134228850",
+          "unmodified": true
+        },
+        {
+          "bytes": 289172,
+          "file": "actual-three-count-live-opening.png",
+          "kind": "actual genuine live 727 count renderer CSS capture, not visual parity or public",
+          "sha256": "7ca4ed8ef3384cbffbd8f972e01758c5f8fc60241ef0fd75475e2746f48750de",
+          "unmodified": true
+        },
+        {
+          "bytes": 289106,
+          "file": "actual-count-selected-unit-witness.png",
+          "kind": "actual selected own unit raw target witness",
+          "sha256": "1828475cf1cf266c29c0c04421d5be8fadfe9bf8080f909ae190f2ab73e30bc1",
+          "unmodified": true
+        },
+        {
+          "bytes": 291045,
+          "file": "actual-count-compact-selected.png",
+          "kind": "actual current selected unit compact dossier",
+          "sha256": "0c2acfe90a2d9e6d3d8b130d102939c9fa65f3c1f12b0cd4d2ce210eeb4fa9c6",
+          "unmodified": true
+        },
+        {
+          "bytes": 290975,
+          "file": "actual-context-open-witness.png",
+          "kind": "actual raw current native context opener",
+          "sha256": "a2855324285ac8df6475dcb81b3e5200177a346c667dde3d8215f6ae1f7a4509",
+          "unmodified": true
+        },
+        {
+          "bytes": 268893,
+          "file": "actual-count-compact-context.png",
+          "kind": "actual selected unit contextual command deck; no paid action",
+          "sha256": "a3d5d5457af75086444e0b1bbdd6ef7613bc656222cebd2d67992c5f5d144982",
+          "unmodified": true
+        },
+        {
+          "bytes": 268957,
+          "file": "actual-context-next-page-witness.png",
+          "kind": "actual exact raw extra context target witness",
+          "sha256": "0b55650cec852400478e3c4cdb9645d4664daa7195711387f6562169fc469981",
+          "unmodified": true
+        },
+        {
+          "bytes": 266326,
+          "file": "actual-568-context-page-two.png",
+          "kind": "actual current native second-page cards and real source portrait, no paid tap",
+          "sha256": "7938cdd30950344b78b7fd6738e7e8b7f2037f08dc6b33e53a63e4d5447494a8",
+          "unmodified": true
+        },
+        {
+          "bytes": 266342,
+          "file": "actual-context-close-witness.png",
+          "kind": "actual exact raw extra context target witness",
+          "sha256": "9305083b593e65ad7469db28b2bd035fc4d2d3a3358e7e4d7342e1431f3cd91a",
+          "unmodified": true
+        },
+        {
+          "bytes": 291023,
+          "file": "actual-context-closed-current.png",
+          "kind": "actual compact one-action context after real native close",
+          "sha256": "1f96bc20462e19a91c65653c5db109c8f2e8a91297fc2ec206fd45ab850cfb9c",
+          "unmodified": true
+        },
+        {
+          "bytes": 290856,
+          "file": "HOLD-terminal-actual.png",
+          "kind": "actual terminal diagnostic not count qualification",
+          "sha256": "037f2121a3dc5c969038361767617a2c2bc91c9f0076c1e7174d7d5222247941",
+          "unmodified": true
+        }
+      ]
+    }
+  ],
+  "public": false,
+  "schema": "vc-r727-extra-context-safe-box-prior/1"
+}
