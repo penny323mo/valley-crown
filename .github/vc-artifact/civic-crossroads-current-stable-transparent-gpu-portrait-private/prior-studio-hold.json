@@ -1,0 +1,4 @@
+{
+  "status": "HOLD_SOURCE_PORTRAIT_ONLY",
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(p.proof?.actual_source_render===true&&p.proof.actual_gpu_queue_completed&&p.proof.backend==='webgpu'&&p.proof.source_asset_sha256===config.stable.catalog_row.sha256)\n"
+}

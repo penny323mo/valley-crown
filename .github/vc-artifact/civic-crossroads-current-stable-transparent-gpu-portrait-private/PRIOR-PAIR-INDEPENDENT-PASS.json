@@ -1,0 +1,40 @@
+{
+  "actual_artifact": 17912962560,
+  "actual_body_meaningful_pixels": 1095,
+  "actual_body_roi_xyxy": [
+    380,
+    117,
+    462,
+    227
+  ],
+  "actual_common_original_resolution_crop_xyxy": [
+    367,
+    111,
+    477,
+    233
+  ],
+  "actual_current_native_authority_equal": true,
+  "actual_expected_caster_delta_meshes": -22,
+  "actual_expected_caster_delta_triangles": 12539,
+  "actual_gpu_queue_complete_both": true,
+  "actual_job": 160622634262,
+  "actual_live_game_stream": false,
+  "actual_native_camera_size": 12,
+  "actual_new_cc0_png_sha256": "9525b0364a93b0f63b90f999df97676f2571b459d9699edb3291f1b19c38b50b",
+  "actual_original_core_png_sha256": "22bb4f2ea9cc87731eef1b45655cf778ec265d5bf22bfba066be85a0e8c77547",
+  "actual_original_resolution_pair_sha256": "90cf456338bd87735a148f402c61968f78364b7b9053dfcaae1ad4883684387a",
+  "actual_outer_archive_sha256": "e19225f0522d0e0ea326074aedcc87fa8babfef548ab314edf72a41bc222c4cd",
+  "actual_outside_meaningful_pixels": 0,
+  "actual_public_admission": false,
+  "actual_receipt_sha256": "6b49d0067c7f21517a5999108db5ed308686bf88b16206410a0a0ffc1ed871ab",
+  "actual_run": 51950987783,
+  "actual_source_native_packet_sha256": "5e18d6a548a40de19fb023a7f828f13fd120653c1cc5c5058ab86ed321f5d7d6",
+  "actual_stable_portrait_scope": {
+    "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(p.proof?.actual_source_render===true&&p.proof.actual_gpu_queue_completed&&p.proof.backend==='webgpu'&&p.proof.source_asset_sha256===config.stable.catalog_row.sha256)\n",
+    "status": "HOLD_SOURCE_PORTRAIT_ONLY"
+  },
+  "actual_tick": 730,
+  "new_draw_calls": 280,
+  "old_draw_calls": 320,
+  "schema": "vc-actual-native-real-12m-frozen-webgpu-mounted-independent-pair/1"
+}

@@ -1,0 +1,116 @@
+name: Actual qualified stable transparent GPU source portrait
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-current-stable-transparent-gpu-portrait-private/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-stable-transparent-gpu-portrait-private
+  cancel-in-progress: false
+jobs:
+  actual-windows-live:
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {viewport: 844x390, mode: direct, runtime: runtime}
+    timeout-minutes: 90
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: "false"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify actual transfer archive and exact stock signed Chrome
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSFER_ID: "17908731345"
+          TRANSFER_SHA: "df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c"
+          MANIFEST_SHA: "18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb"
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-safe-verified-art-selected-static-direct-lf-private
+          Q=.github/vc-artifact/civic-crossroads-current-stable-transparent-gpu-portrait-private
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$Q/approved.json" ]]
+          (cd "$Q";sha256sum -c SHA256SUMS)
+          (cd "$D";sha256sum -c SHA256SUMS)
+          python - "$Q" <<'PYPAIR'
+          import json,sys,hashlib
+          from pathlib import Path
+          q=Path(sys.argv[1]);m=json.loads((q/'approved.json').read_bytes());h=lambda n:hashlib.sha256((q/n).read_bytes()).hexdigest()
+          assert m['schema']=='vc-current-stable-transparent-gpu-portrait-private/1' and m['private'] and not m['public'] and not m['gameplay_screenshot'] and m['checksum_manifest_sha256']==h('SHA256SUMS') and h('ACTUAL-STABLE-INDEPENDENT-AUDIT.json')=='37487b9a902012fd32e2cd488f807a2f7897667c40aec03c78cad38dd923917a' and m['prior_studio_hold_sha256']==h('prior-studio-hold.json')
+          PYPAIR
+          O="$RUNNER_TEMP/r265-windows";mkdir -p "$O"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$TRANSFER_ID" >"$O/transfer-meta.json"
+          python - "$O/transfer-meta.json" <<'PY'
+          import os,json,sys
+          p=json.load(open(sys.argv[1]));assert p['id']==int(os.environ['TRANSFER_ID']) and p['digest']=='sha256:'+os.environ['TRANSFER_SHA'] and p['name']=='civic-crossroads-r268c-actual-safe-device-recovery-exact-transfer-private' and p['workflow_run']['id']==51939379343 and p['workflow_run']['head_sha']=='931fd700c56384b311d9bab3784dcde6e34197ad' and not p['expired']
+          PY
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$TRANSFER_ID/zip" -o "$O/transfer.zip"
+          python "$D/verify-transfer.py" "$O/transfer.zip" "$O/transfer" "$TRANSFER_SHA" "$MANIFEST_SHA"
+          rm "$O/transfer.zip"
+          (cd "$O/transfer";npm ci --ignore-scripts --no-audit --no-fund)
+          python - "$O/transfer" <<'PY'
+          import sys,json
+          from pathlib import Path
+          p=Path(sys.argv[1]);a=json.loads((p/'runtime/npm-integrity-pins.json').read_bytes());q=json.loads((p/'package-lock.json').read_bytes())
+          for k,v in a.items():
+           x=q['packages']['node_modules/'+k];assert x['version']==v['version'] and x['integrity']==v['integrity']
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17912024047" > "$O/stable-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51948439691" > "$O/stable-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/160614639405" > "$O/stable-job.json"
+          python - "$O" <<'PYSTABLE'
+          from pathlib import Path
+          import sys,json
+          o=Path(sys.argv[1]);a=json.loads((o/'stable-meta.json').read_bytes());r=json.loads((o/'stable-run.json').read_bytes());j=json.loads((o/'stable-job.json').read_bytes());assert a['id']==17912024047 and a['size_in_bytes']==3437066 and a['digest']=='sha256:92b2cd54a953298754bc396708d38d8f0aedaebcd4846b4700d0cc36a1fc2bbb' and not a['expired'] and a['workflow_run']['id']==r['id']==j['run_id']==51948439691 and a['workflow_run']['head_sha']==r['head_sha']=='a85740f7a35c4b27b50e2dbde938d0c70cb3a47e' and j['id']==160614639405 and r['conclusion']==j['conclusion']=='success'
+          PYSTABLE
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 180 --max-filesize 3437066 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17912024047/zip" -o "$O/stable.zip"
+          echo "92b2cd54a953298754bc396708d38d8f0aedaebcd4846b4700d0cc36a1fc2bbb  $O/stable.zip"|sha256sum -c
+          python - "$O" <<'PYEXTRACT'
+          from pathlib import Path
+          import hashlib,sys,zipfile
+          o=Path(sys.argv[1]);z=zipfile.ZipFile(o/'stable.zip');assert z.testzip() is None;matches=[n for n in z.namelist() if n.endswith('/stable-current-site8.glb')];assert len(matches)==1;b=z.read(matches[0]);assert len(b)==1885264 and hashlib.sha256(b).hexdigest()=='5beea3d1d54f057e4713591ed72b6c7ed3c903604ee7ea6bbe14e0291778ecc0';(o/'stable.glb').write_bytes(b)
+          PYEXTRACT
+      - name: Actual stock Chrome signature and original plus offscreen stable transparency
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $o=Join-Path $env:RUNNER_TEMP 'r265-windows'
+          $t=Join-Path $o 'transfer'
+          $gate=Get-Content (Join-Path $t 'actual-windows-webgpu-gate.json') -Raw | ConvertFrom-Json
+          $chrome=Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'
+          $sig=Get-AuthenticodeSignature -LiteralPath $chrome
+          $version=(Get-Item -LiteralPath $chrome).VersionInfo.ProductVersion
+          $sha=(Get-FileHash -LiteralPath $chrome -Algorithm SHA256).Hash.ToLowerInvariant()
+          $proof=@{actual_stock_chrome=$chrome;chrome_version=$version;chrome_sha256=$sha;signature_status=[string]$sig.Status;signature_subject=$sig.SignerCertificate.Subject;runner_os=$env:RUNNER_OS;actual_same_tab_gate=$gate.actual_independent_scope_sha256;physical_hardware_claim=$false;public=$false}
+          $proof | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $o 'actual-stock-chrome.json')
+          if ($env:RUNNER_OS -ne 'Windows' -or $sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'CN=Google LLC' -or $version -ne $gate.chrome_version -or $sha -ne $gate.chrome_sha256) {throw 'Exact admitted signed stock Chrome drift; no GPU gameplay claim'}
+          $env:NODE_PATH=Join-Path $t 'node_modules'
+          $env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1'
+          $q=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-current-stable-transparent-gpu-portrait-private'
+          node (Join-Path $q 'run-studio.cjs') $t (Join-Path $o 'stable.glb') (Join-Path $t 'actual-windows-webgpu-gate.json') $chrome (Join-Path $o 'actual') 2>&1 | Tee-Object -FilePath (Join-Path $o 'actual.log')
+          $rc=$LASTEXITCODE
+          "$rc" | Set-Content -Encoding ascii (Join-Path $o 'actual.exit')
+          if ($rc -ne 0) {throw "Actual stable transparent portrait HOLD: $rc"}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-current-stable-transparent-gpu-portrait-private-not-public
+          path: |
+            ${{ runner.temp }}/r265-windows/transfer-meta.json
+            ${{ runner.temp }}/r265-windows/actual-stock-chrome.json
+            ${{ runner.temp }}/r265-windows/actual.log
+            ${{ runner.temp }}/r265-windows/actual.exit
+            ${{ runner.temp }}/r265-windows/actual/receipt.json
+            ${{ runner.temp }}/r265-windows/actual/*.png
+            ${{ runner.temp }}/r265-windows/stable-meta.json
+          if-no-files-found: warn
+          retention-days: 14
