@@ -1,0 +1,138 @@
+{
+  "actual_browser_renderer": false,
+  "actual_confirmed_parent": "8f1b3f6612dd676a440cd154fa04b6a1a873b357",
+  "actual_full_tree_readback_sha": "53a246b29b9c78e4202c7238e8250a73bbddba4c16df067763de73434aec2a68",
+  "actual_full_tree_reconstructed_exact": true,
+  "actual_native_arms": {
+    "2": {
+      "3": {
+        "actualFiniteStockCurrentMasks": true,
+        "actualNativeIndependentPass": true,
+        "actualNativeReceiptSha256": "a4c327ea259f643493cc261a98e0e669b4ffba5cadba4c8184876ccecf118cc0",
+        "actualSettlementFullCurrentMasks": true,
+        "actualTerrainFullAuthority": true,
+        "actual_checks": 153,
+        "actual_exit": 0,
+        "actual_log_sha256": "042791c588fa24e6033de8b991f828a6056783c50406616557b196ac22d06edd",
+        "actual_packet_witnesses": [
+          {
+            "actual_current_terrain": [
+              2813,
+              263,
+              231,
+              15
+            ],
+            "actual_current_timber_rows": 6,
+            "actual_hex_rejected3": 0,
+            "actual_keep_site_rows": 1,
+            "tick": 1
+          },
+          {
+            "actual_current_terrain": [
+              2783,
+              263,
+              252,
+              15
+            ],
+            "actual_current_timber_rows": 6,
+            "actual_hex_rejected3": 0,
+            "actual_keep_site_rows": 2,
+            "tick": 601
+          }
+        ],
+        "count": 2,
+        "fogHiddenPayloadZero": true,
+        "hex": false,
+        "nativeCamera45": true,
+        "nativePaidModelPreserved": true,
+        "noHiddenWorldGeometry": true,
+        "oldGameplayWirePreserved": true,
+        "radius": 98,
+        "version": 3,
+        "width": 197
+      }
+    },
+    "6": {
+      "3": {
+        "actualFiniteStockCurrentMasks": true,
+        "actualNativeIndependentPass": true,
+        "actualNativeReceiptSha256": "0c3966a86635a24cbd7fb7f1733cebb7182d9a363980fc56ad2512fcf0d58bac",
+        "actualSettlementFullCurrentMasks": true,
+        "actualTerrainFullAuthority": true,
+        "actual_checks": 171,
+        "actual_exit": 0,
+        "actual_log_sha256": "15c1d8924a4bb882acc28f06bbcd7a1e4d78cb0c157eab877d11308acc9d57f9",
+        "actual_packet_witnesses": [
+          {
+            "actual_current_terrain": [
+              3260,
+              240,
+              174,
+              12
+            ],
+            "actual_current_timber_rows": 18,
+            "actual_hex_rejected3": 6520,
+            "actual_keep_site_rows": 3,
+            "tick": 1
+          },
+          {
+            "actual_current_terrain": [
+              3220,
+              240,
+              186,
+              12
+            ],
+            "actual_current_timber_rows": 17,
+            "actual_hex_rejected3": 6440,
+            "actual_keep_site_rows": 4,
+            "tick": 601
+          }
+        ],
+        "count": 6,
+        "fogHiddenPayloadZero": true,
+        "hex": true,
+        "nativeCamera45": true,
+        "nativePaidModelPreserved": true,
+        "noHiddenWorldGeometry": true,
+        "oldGameplayWirePreserved": true,
+        "radius": 168,
+        "version": 3,
+        "width": 337
+      }
+    }
+  },
+  "actual_source_commit": "0938903fe68e64ba857ce2e1a07b500e2b916340",
+  "actual_source_tree": "335d7674c4159aabe785b096cdbcdc5f707e9f28",
+  "added": 0,
+  "current_main": "8f1b3f6612dd676a440cd154fa04b6a1a873b357",
+  "current_main_leaves": 5433,
+  "current_main_tree": "7875de49f5391f70a0540a120ebe623bea7056ca",
+  "default_host_absent_no_bridge": true,
+  "deleted": 0,
+  "exact_fresh_base_jsonl_sha": "1d53e6ba4decd15a2db924f1c605c2a190b9959677e8b307186fdc0526cd3b6c",
+  "native_count_audit_sha": "76494fb59ee8bab96221920c737cc6a6926665c853b144edafcc00a29d3871f3",
+  "natural_gate_revision_qualification": false,
+  "official_exact_46_prior_scene_bytes_required": true,
+  "official_expected_changed_existing_PCK_entries": [
+    "frontier_v21_crossroads_webgpu_bridge.gdc",
+    "frontier_v22_current_stock_art_authority.gdc",
+    "frontier_v22_current_terrain_authority.gdc",
+    "frontier_v22_tevy_settlement_authority.gdc"
+  ],
+  "official_expected_new_PCK_entries": [],
+  "official_expected_pck_entries": 1749,
+  "official_expected_uid_count": 843,
+  "official_expected_unchanged_other_old_PCK_entries": 1745,
+  "old_official_artifact_pin_sha": "d85b8cb3587fc1f3d4dde4cfcca4c08e9a4fffb47e5aabc4cf24fcbc793bcebe",
+  "preserved_old_leaves": 5429,
+  "publication": false,
+  "qa_excluded": true,
+  "replaced": 4,
+  "source_delta_sha": "3a42825d52cd113a09b0c8f031b32ef69193766be6c9b55257530035cd3e9acb",
+  "source_manifest_sha": "be36bbb5f0f212cf312616518f56b4b3f93aec0f5037ef2fa696c763766a6a67",
+  "status": "PROSPECTIVE_ONLY_ACTUAL_PRIVATE_NATIVE_2P_6P",
+  "target_leaves": 5433,
+  "target_rebuild_tree": "e34c04473188b7ab7e2d3df4829b9f5535160fb3",
+  "target_tree": "335d7674c4159aabe785b096cdbcdc5f707e9f28",
+  "tree_request_sha": "72292372b95e975798645c887a51d1eddfe74eeb297799227de096317fac8e81"
+}
