@@ -1,0 +1,161 @@
+{
+  "direct": {
+    "runtime/run-actual-combined.cjs": {
+      "candidate": {
+        "bytes": 84607,
+        "sha256": "75d85ac0fd3f8dd9f06097b6fd64e277fdad764fc2b283a7b51f127d284b65e3"
+      },
+      "prior": {
+        "bytes": 78402,
+        "sha256": "51c3755bda09f4bd891040279e8d908e5f0338d2388e29d4be50e1486f2d7d09"
+      },
+      "source": "run-direct-current.cjs"
+    }
+  },
+  "paid": {
+    "runtime-paid/authoritative-placement-preview.mjs": {
+      "candidate": {
+        "bytes": 5584,
+        "sha256": "8479bba73bd0eacba3eca65711dcca11bcc7b9082d4fb945acb2577df4465b20"
+      },
+      "prior": null,
+      "source": "authoritative-placement-preview.mjs"
+    },
+    "runtime-paid/battle-console-portraits.mjs": {
+      "candidate": {
+        "bytes": 20164,
+        "sha256": "05e7dcc92d78771ec8c33a8713a1aeeb9377e8523a41bcb648efd556aae6fd3f"
+      },
+      "prior": {
+        "bytes": 19710,
+        "sha256": "18da753d88e0f22abe41e63cce31d0c84c6f674a5f2eecc3fef6269647cc2b74"
+      },
+      "source": "battle-console-portraits.mjs"
+    },
+    "runtime-paid/bridge-client.mjs": {
+      "candidate": {
+        "bytes": 10106,
+        "sha256": "f4bb17927499be334d68276024feb72423b2a5181ed8943cdd2e2ee1236df07c"
+      },
+      "prior": {
+        "bytes": 9914,
+        "sha256": "8763bbb15a83a4ecc6f18cdc60a760e3e37b3a96ea51829f3f25c5cb67e3dec0"
+      },
+      "source": "bridge-client.mjs"
+    },
+    "runtime-paid/cold-native-verified-anchors.json": {
+      "candidate": {
+        "bytes": 33201,
+        "sha256": "8f83f8bfb603331ee85a7d5c89e1f311f3104a1f20ec40e1f473e759b2226d0c"
+      },
+      "prior": null,
+      "source": "cold-native-verified-anchors.json"
+    },
+    "runtime-paid/current-woods-pilot.mjs": {
+      "candidate": {
+        "bytes": 10206,
+        "sha256": "43d9bf8c478bf2004c7e6a0d43665adaae34fea33249a6f52acf1d8d343ec4c7"
+      },
+      "prior": {
+        "bytes": 10632,
+        "sha256": "b86c15bbd54232dca42e92582ed2759b8fba76ac2b3e4d76dae11952bda6ec1b"
+      },
+      "source": "current-woods-pilot.mjs"
+    },
+    "runtime-paid/hosted-integrate.mjs": {
+      "candidate": {
+        "bytes": 7065,
+        "sha256": "51bd793edd6126a2089207942e8f30edced1350671db39c0fff7577f5594e638"
+      },
+      "prior": {
+        "bytes": 7025,
+        "sha256": "332ef163e41ec1f88de7c72bd5a37a950c1711eae45ba61ef480cba0d8523ece"
+      },
+      "source": "hosted-integrate.mjs"
+    },
+    "runtime-paid/live-save-archive.cjs": {
+      "candidate": {
+        "bytes": 4097,
+        "sha256": "ec435b2503b0b2492aa3894b09bfdce2cf5b2150d5e92722ae3c2412d442c5ee"
+      },
+      "prior": null,
+      "source": "live-save-archive.cjs"
+    },
+    "runtime-paid/paid-build-train-save.cjs": {
+      "candidate": {
+        "bytes": 21591,
+        "sha256": "8b7ed20aa28eb7060f8a91883d12d532bd8dd99f4145255440473b289f889e9d"
+      },
+      "prior": {
+        "bytes": 14341,
+        "sha256": "c874ed8b1c8f28198dab523d6498b4457708e597de934bbb3aaae3de04662639"
+      },
+      "source": "paid-build-train-save.cjs"
+    },
+    "runtime-paid/run-actual-combined.cjs": {
+      "candidate": {
+        "bytes": 66101,
+        "sha256": "ce5cf2646c2c9e3591c4cedaf8b3facd1245d309d07645a5ca131cfbc1758cb6"
+      },
+      "prior": {
+        "bytes": 84607,
+        "sha256": "75d85ac0fd3f8dd9f06097b6fd64e277fdad764fc2b283a7b51f127d284b65e3"
+      },
+      "source": "run-paid-current.cjs"
+    },
+    "runtime-paid/tevy-catalog-loader.mjs": {
+      "candidate": {
+        "bytes": 6975,
+        "sha256": "26c56ed49c6c797eca9d87ff75341a28645800a08bfcd6a71014fdd032e538a4"
+      },
+      "prior": {
+        "bytes": 8669,
+        "sha256": "ffe286e8bd9811c094935b42eea29a30b156a628c1f09e14e97513af76fb6602"
+      },
+      "source": "tevy-catalog-loader.mjs"
+    },
+    "runtime-paid/verified-decoder-byte-pool.mjs": {
+      "candidate": {
+        "bytes": 2482,
+        "sha256": "bfa0a12a3340dff9868b5f41e39afa1b444644d23bd4422137b8f4d50a29f727"
+      },
+      "prior": null,
+      "source": "verified-decoder-byte-pool.mjs"
+    }
+  },
+  "shared_runtime_pins": {
+    "runtime/actual-native-whole-art-pre-admission.json": {
+      "candidate": {
+        "bytes": 807,
+        "sha256": "9c7a943323102846955794da946f28ebf566015711498c70c8f278e5d758b38c"
+      },
+      "prior": {
+        "bytes": 874,
+        "sha256": "f6a4a425d5966846548472a9043890a6c7577b8c2a82cb81213156b4692c59eb"
+      },
+      "source": "actual-native-whole-art-pre-admission.json"
+    },
+    "runtime/actual-private-candidate-pin.json": {
+      "candidate": {
+        "bytes": 28915,
+        "sha256": "974b9136ca6436e291adb965f468fd8f70f911bcc9e8a5cffce4a932b7428098"
+      },
+      "prior": {
+        "bytes": 12943,
+        "sha256": "8ffabdba9e260d6c0ba810bdbbd1ec5ac751b82aa0349d7f25260df0ccc4e28a"
+      },
+      "source": "actual-private-candidate-pin.json"
+    },
+    "runtime/independent-actual-candidate-byte-audit.json": {
+      "candidate": {
+        "bytes": 32987,
+        "sha256": "873f7b8e8e941897ea398498b43dd15b11df1c0313df876ce59e39dd696be329"
+      },
+      "prior": {
+        "bytes": 20812,
+        "sha256": "58e06c35f2c811ccb65464315e47f99d6cfaaee09b33c6635dc2a0d95eb5f290"
+      },
+      "source": "independent-actual-candidate-byte-audit.json"
+    }
+  }
+}
