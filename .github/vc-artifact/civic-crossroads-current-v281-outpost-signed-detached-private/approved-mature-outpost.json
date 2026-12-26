@@ -1,0 +1,35 @@
+{
+  "schema": "vc-r283-mature-outpost-frozen-source-visual-pair-activation/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live": false,
+  "actual_prior_matrix_fixed_visual_source_scope": {
+    "run": 52001621613,
+    "job": 160782972492,
+    "artifact": 17933016095,
+    "bytes": 2053912,
+    "sha256": "c4f30bbcf1da5b8e75f7f48f846d2ef480131a32814c34286e1e25be026c838a",
+    "receipt_sha256": "2ef45fb16350ebba22b5eb87bdba993e04f49ab4322edf4696756aa251f58a85",
+    "actual_original_owned_png_sha256": "1fe9c66ca63878cab87bf7289ed4f900188f9c01fca4346cd0ba76b8c5f33a8f",
+    "actual_original_neutral_png_sha256": "bbe4c75ca24c0f1d834ab5c3ac010120719224e66fcdf59c8aec7f50b0d81020",
+    "actual_source_pixels": [
+      1093,
+      759,
+      1341
+    ],
+    "actual_mature_art_admission": false
+  },
+  "prior_matrix_marker_sha256": "6f6173686d8fb5975230e5fcba1f383e25419c731c4fcf068c6280331bb6e33c",
+  "actual_cpu_source_full_current_triangle_fit": 14040,
+  "actual_cpu_static_six_source_shape_triangle_fit": 28080,
+  "actual_new_assets_downloaded": false,
+  "actual_same_native_root_scale_and_support": true,
+  "source_files": {
+    "mature-outpost/overlay/runtime/dynamic-battle-scene.mjs": "2420c0cb58ab729e83a60dd4b751fa9b761d908faa63fde538b1dd071b023a7c",
+    "mature-outpost/current-outpost-stock-pilot.mjs": "245645c244e20d1a2c447ae055a92bc71df4f719d936d9b1f35dc3fd4e727346",
+    "mature-outpost/mature-typed-outpost-art.mjs": "57f05e334dc984e17ea1afd8736e69564c05c84161aea1ab27662f3bf3c40c3f",
+    "mature-outpost/probe.mjs": "3a9fcc6d38a6bf5347105cffb7138eee78bc92a18f45c650227da92a7934d940",
+    "mature-outpost/runner.cjs": "e7f1a5e1054b5ba2c23510aef55cfb6e81155240e147468728910f92b23f6adf"
+  }
+}
