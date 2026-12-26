@@ -1,0 +1,49 @@
+{
+  "actual_browser_tally_pending": true,
+  "actual_existing4_primary_unchanged": true,
+  "base_manifest": "83ceebe45089b9147b2cf98f746ffe0f8d0543f2c3195a384d2e8abadb94029e",
+  "changes": {
+    "current-nonwood-stock-pilot-count-verified.mjs": {
+      "added": true,
+      "before": "51e5ff3e290f0c9fac44a1e392506d13b1893ad5651ee65e886fc2ab8871fcd4",
+      "bytes": 14028,
+      "prior_file": "current-nonwood-stock-pilot.mjs",
+      "sha256": "8a0efb6e66b8b3f571089fa95cbdca64ce87eb567a8b73d6b1a714a5e71d68a7"
+    },
+    "current-woods-pilot-count-mature.mjs": {
+      "added": false,
+      "before": "645861edcdbdd614ad573695d5db8f4ba48da8b4c861aaeadf74774686cda940",
+      "bytes": 16793,
+      "prior_file": "current-woods-pilot-count-mature.mjs",
+      "sha256": "91f627b6d67fc6ad02f1ba3399f238028102ff09afa8ccb96ad7db30a0566b02"
+    },
+    "current-woods-pilot-count.mjs": {
+      "added": false,
+      "before": "7d7f07d264eb7405dc07bb80d26cb15337561c3b5e0e2a8940674407eb7d5b6e",
+      "bytes": 9423,
+      "prior_file": "current-woods-pilot-count.mjs",
+      "sha256": "f02e8e88dcdf48f4f374db2b2ce0cf4ebf6c09341bf86d7d478b2298e5b89721"
+    },
+    "dynamic-battle-scene-count2-paid-v3.mjs": {
+      "added": false,
+      "before": "114fabfeac1419beaba68eb14e0206c78a39d2e494a6146960c8991d22355603",
+      "bytes": 29462,
+      "prior_file": "dynamic-battle-scene-count2-paid-v3.mjs",
+      "sha256": "13a76f65df119f74ad1061214ae86e75e0a01c631aab8119f2cee79fe5a48024"
+    },
+    "dynamic-battle-scene-count6-paid-v3.mjs": {
+      "added": false,
+      "before": "195a24d4e9bb2b01d16df3c8fea08c3b5c0fc4ddb4b19cbaacb74e3004206ec8",
+      "bytes": 29384,
+      "prior_file": "dynamic-battle-scene-count6-paid-v3.mjs",
+      "sha256": "c11aaa1c5b167696d7ad3e6614bcea8c9feb213fe7e4294479185f683a4c9453"
+    }
+  },
+  "exact_original_shared_nonwood_unchanged": "51e5ff3e290f0c9fac44a1e392506d13b1893ad5651ee65e886fc2ab8871fcd4",
+  "existing_pool_unchanged": "bfa0a12a3340dff9868b5f41e39afa1b444644d23bd4422137b8f4d50a29f727",
+  "no_assets_or_model_changes": true,
+  "private": true,
+  "public": false,
+  "schema": "vc-count2-6-verified-decoder-source-delta/1",
+  "source_only": true
+}

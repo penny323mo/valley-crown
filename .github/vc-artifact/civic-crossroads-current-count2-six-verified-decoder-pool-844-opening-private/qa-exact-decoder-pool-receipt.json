@@ -1,0 +1,19 @@
+{
+  "schema": "vc-count-decoder-pool-exact-http-cpu/1",
+  "checks": 15,
+  "failures": 0,
+  "prior_pool_source_sha256": "bfa0a12a3340dff9868b5f41e39afa1b444644d23bd4422137b8f4d50a29f727",
+  "real_source_asset_bytes": 613851,
+  "actual_concurrent_directory_calls": 3,
+  "actual_exact_unchanged_http_requests": 3,
+  "actual_same_buffer_map": true,
+  "actual_hash_redirect_external_rejected": true,
+  "actual_browser_or_gpu": false,
+  "prior_signed_both_counts_requests": {
+    "basis_transcoder.js": 5,
+    "basis_transcoder.wasm": 5,
+    "meshopt_decoder.module.js": 3
+  },
+  "projected_redundant_bytes_saved": 2397426,
+  "actual_browser_tally_pending": true
+}
