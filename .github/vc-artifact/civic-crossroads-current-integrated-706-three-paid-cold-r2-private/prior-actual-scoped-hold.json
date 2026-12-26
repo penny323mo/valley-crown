@@ -1,0 +1,133 @@
+{
+  "actual_archive": {
+    "bytes": 697057,
+    "id": 17918414864,
+    "sha256": "c10df04c9a49b5a5acf98322e949f24a08d40b78ec12cf28ab1abf34d5d5f205"
+  },
+  "actual_cold_not_tested": true,
+  "actual_complete": false,
+  "actual_first_hold": "fourth candidate raw current point null before dispatch; exact reason not captured",
+  "actual_full_release": false,
+  "actual_hosted_all_706_exact": true,
+  "actual_manifest_sha256": "9c925a91a084f51d3133f53328e5284e88f6f24cf9a120300600777aeb5365b5",
+  "actual_new_game": true,
+  "actual_no_paid_placement": true,
+  "actual_pck": {
+    "bytes": 57943500,
+    "sha256": "8ed9bae2cdd6a20bebbfd9998f5ccd6c5307a507514f6b89115513bd5708140d"
+  },
+  "actual_receipt_sha256": "e3e3e37dbc0e51348d016abbe5f7077c783961557ab3d031cf887760c89513fd",
+  "actual_selected_worker": 4,
+  "actual_strict_worker_endpoint": true,
+  "actual_three_native_red_preview_proofs": [
+    {
+      "actual_legal": false,
+      "actual_mutation": false,
+      "actual_payment": false,
+      "actual_preview_tick": 147,
+      "cell": [
+        67,
+        -12
+      ],
+      "physical_ages_ms": [
+        6956,
+        6960
+      ]
+    },
+    {
+      "actual_legal": false,
+      "actual_mutation": false,
+      "actual_payment": false,
+      "actual_preview_tick": 159,
+      "cell": [
+        66,
+        -12
+      ],
+      "physical_ages_ms": [
+        7147,
+        7155
+      ]
+    },
+    {
+      "actual_legal": false,
+      "actual_mutation": false,
+      "actual_payment": false,
+      "actual_preview_tick": 171,
+      "cell": [
+        68,
+        -12
+      ],
+      "physical_ages_ms": [
+        6858,
+        6861
+      ]
+    }
+  ],
+  "actual_webgpu_opening": true,
+  "initial_typed_save": {
+    "actual_own_sites": 0,
+    "actual_resume_no_rewrite": true,
+    "actual_tick": 80,
+    "bytes": 30464,
+    "sha256": "7e8f5f2fcc3d55c2d95f9e1c33b2c02e2207fd98737f1cf7b9515ceb466b03df",
+    "version": 3
+  },
+  "native_controls": [
+    {
+      "action": "pause",
+      "actual_native_accepted_once": true,
+      "actual_request_id": 4,
+      "physical_ages_ms": [
+        6857,
+        6890
+      ]
+    },
+    {
+      "action": "request_save",
+      "actual_native_accepted_once": true,
+      "actual_request_id": 5,
+      "physical_ages_ms": [
+        6476,
+        6483
+      ]
+    },
+    {
+      "action": "confirm_save",
+      "actual_native_accepted_once": true,
+      "actual_request_id": 6,
+      "physical_ages_ms": [
+        6565,
+        6573
+      ]
+    },
+    {
+      "action": "resume",
+      "actual_native_accepted_once": true,
+      "actual_request_id": 7,
+      "physical_ages_ms": [
+        6652,
+        6659
+      ]
+    },
+    {
+      "action": "deck_open",
+      "actual_native_accepted_once": true,
+      "actual_request_id": 8,
+      "physical_ages_ms": [
+        6858,
+        6879
+      ]
+    },
+    {
+      "action": "barracks",
+      "actual_native_accepted_once": true,
+      "actual_request_id": 9,
+      "physical_ages_ms": [
+        6990,
+        6998
+      ]
+    }
+  ],
+  "public": false,
+  "schema": "vc-independent-actual-final-integrated-706-first-scoped-hold/1"
+}
