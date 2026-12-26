@@ -1,0 +1,63 @@
+name: R222 actual native authority-only draw mode default parity and cold lifecycle private
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r222-native-draw-budget/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r222-native-draw-budget
+  cancel-in-progress: false
+jobs:
+  native-pair:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        count: [2, 4, 6]
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact private sole marker and actual R220 native donor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r222-native-draw-budget/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r222-native-draw-budget
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r222-private-native-draw-budget-v1' and p['private'] and not p['public'] and not p['publish'] and not p['browser_qualified']
+          assert p['checksum_manifest_sha256']==h('SHA256SUMS') and p['actual_official_pin_sha256']==h('actual-official-pin.json') and p['source_pins_sha256']==h('source-pins.json')
+          assert p['counts']==[2,4,6] and p['arms']==['official-native','candidate-native','candidate-external']
+          PY
+      - name: Actual native original and candidate raw direct box save cold parity and rendering draw counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r222-native-draw-budget/run-hosted.sh "$RUNNER_TEMP/r222-actual" "${{ matrix.count }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r222-actual-native-${{ matrix.count }}p-draw-budget-private-not-public
+          path: |
+            ${{ runner.temp }}/r222-actual/artifact-meta.json
+            ${{ runner.temp }}/r222-actual/run-meta.json
+            ${{ runner.temp }}/r222-actual/job-meta.json
+            ${{ runner.temp }}/r222-actual/results/packer-*.log
+            ${{ runner.temp }}/r222-actual/results/*-overlay.sha256
+            ${{ runner.temp }}/r222-actual/results/*/*.receipt.json
+            ${{ runner.temp }}/r222-actual/results/*/*.log
+            ${{ runner.temp }}/r222-actual/results/*/*.exit
+            ${{ runner.temp }}/r222-actual/results/actual-native-parity.json
+          if-no-files-found: warn
+          retention-days: 14

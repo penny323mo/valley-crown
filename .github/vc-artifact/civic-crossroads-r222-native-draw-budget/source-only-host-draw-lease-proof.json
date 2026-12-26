@@ -1,0 +1,21 @@
+{
+  "scope": "source-only pure host lease test with actual earlier archived native/displayed packet pairs and synthetic negative status/sequence/visible cases; not active browser or native GPU rendering",
+  "rows": [
+    {
+      "count": 2,
+      "actual_prior_receipt_sha256": "9b1e940ccb8ee33bc02b3e5933dfee5ad0e167b11e85b6aedf1d6c74c22b42e6",
+      "actual_previous_sample": 423,
+      "actual_previous_tick": 514,
+      "source_test_only": true
+    },
+    {
+      "count": 6,
+      "actual_prior_receipt_sha256": "c2d715b2e5bf5ed9cde675234dc9631575bd8f667702934453cd893f0b250e48",
+      "actual_previous_sample": 760,
+      "actual_previous_tick": 503,
+      "source_test_only": true
+    }
+  ],
+  "actual_gpu_draw_reduction": false,
+  "public": false
+}
