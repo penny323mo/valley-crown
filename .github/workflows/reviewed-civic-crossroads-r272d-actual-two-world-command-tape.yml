@@ -1,0 +1,50 @@
+name: R272d actual independent two-world raw command tape
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r272d-actual-two-world-command-tape/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r272d-actual-two-world-command-tape
+  cancel-in-progress: false
+jobs:
+  actual-native:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Actual sole reviewed marker and immutable donor source check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r272d-actual-two-world-command-tape
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          python3 - "$D" <<'PY'
+          import json,hashlib,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();x=json.loads((d/'approved.json').read_bytes());assert x['schema']=='vc-r272d-actual-two-world-command-tape-approved-private-v1' and x['private'] and not x['public'] and not x['publish'] and x['checksum_manifest_sha256']==H(d/'SHA256SUMS') and x['actual_reference_pack_sha256']=='476e9b00487934dcfa438fdf6e6a9fe640c182c81bfa04309042a30fb7465f13' and x['actual_cpu_parity_pending']
+          a=d/'actual-r270f-independent-qualified-current-cpu-slice.json';q=json.loads(a.read_bytes());assert x['actual_qualified_r270f_cpu_slice_sha256']==H(a)=='60eaa7bde73f6f37a9d00170c5d1c2ec59a775db98a7da185650e7e5563d2966' and q['actual_isolated_native_cpu_reference_pass'] and q['actual_native_checks']==247 and q['actual_current_sync_count']==199 and q['actual_total_queries_exact']==9192 and not q['public'] and H(d/'payload/frontier_r270_cpu_projection_actor_slice.gd')==q['actual_cpu_projection_actor_source_sha256']
+          PY
+      - name: Actual native immutable pack plus eighteen isolated CPU command and source files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r272d-actual-two-world-command-tape
+          command -v xvfb-run
+          bash "$D/run-native.sh" "$RUNNER_TEMP/r272d-cpu"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r272d-actual-two-world-command-tape-private-not-public
+          path: ${{ runner.temp }}/r272d-cpu/actual/
+          if-no-files-found: warn
+          retention-days: 14
