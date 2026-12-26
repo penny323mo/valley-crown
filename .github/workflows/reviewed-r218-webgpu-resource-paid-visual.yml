@@ -1,0 +1,76 @@
+name: R218 actual explicit WebGPU current food iron and paid architecture paired private visual
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r218-webgpu-resource-paid-visual/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r218-webgpu-resource-paid-visual
+  cancel-in-progress: false
+jobs:
+  actual-webgpu-source-pairs:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 55
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private activation marker and previous genuine native/visual evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r218-webgpu-resource-paid-visual/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r218-webgpu-resource-paid-visual
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          H=lambda n:hashlib.sha256(Path(n).read_bytes()).hexdigest();p=json.loads(Path('approved.json').read_bytes());a=json.loads(Path('native-artifact-pins.json').read_bytes());b=json.loads(Path('actual-native-paid-pin.json').read_bytes());assert p['schema']=='vc-r218-private-actual-webgpu-art-pairs-activation/1' and p['private'] and not p['public'] and not p['playable'] and p['checksum_manifest_sha256']==H('SHA256SUMS') and p['native_nonwood_pins_sha256']==H('native-artifact-pins.json') and p['native_paid_pins_sha256']==H('actual-native-paid-pin.json') and p['prior_r210_actual_audit_sha256']==H('prior-actual-r210-webgl2-audit.json')=='3f00e61c84e30cba1f707253f6db56f8c7ad0bd75385b239d52e42af238af801' and p['prior_r214_actual_audit_sha256']==H('prior-actual-r214-webgl2-audit.json')=='e9742152447d1158533775fb02baaf118ee368f653e3c97df8a8195632047b27' and a['actual_native_total_checks']==950 and b['actual_native_checks']==610
+          PY
+      - name: Verify prior actual materialized transfer and both immutable genuine native packets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r218-webgpu-resource-paid-visual/run-hosted-windows-gpu-prep.sh "$RUNNER_TEMP/r218-gpu-art"
+      - name: Exact admitted signed Chrome actual WebGPU resource and paid geometry pairs (four independent contexts)
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-r218-webgpu-resource-paid-visual/run-hosted-windows-gpu-pairs.ps1 -Source .github/vc-artifact/civic-crossroads-r218-webgpu-resource-paid-visual -Out (Join-Path $env:RUNNER_TEMP 'r218-gpu-art')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r218-actual-webgpu-resource-paid-pairs-private
+          path: |
+            ${{ runner.temp }}/r218-gpu-art/actual-stock-chrome.json
+            ${{ runner.temp }}/r218-gpu-art/actual-gpu-source-binding.json
+            ${{ runner.temp }}/r218-gpu-art/native/resource-packet.json
+            ${{ runner.temp }}/r218-gpu-art/native/resource-receipt.json
+            ${{ runner.temp }}/r218-gpu-art/native/actual-native-packet.json
+            ${{ runner.temp }}/r218-gpu-art/native/receipt.json
+            ${{ runner.temp }}/r218-gpu-art/resource-pair/old/receipt.json
+            ${{ runner.temp }}/r218-gpu-art/resource-pair/old/*.png
+            ${{ runner.temp }}/r218-gpu-art/resource-pair/new/receipt.json
+            ${{ runner.temp }}/r218-gpu-art/resource-pair/new/*.png
+            ${{ runner.temp }}/r218-gpu-art/resource-pair/*.log
+            ${{ runner.temp }}/r218-gpu-art/resource-pair/*.exit
+            ${{ runner.temp }}/r218-gpu-art/resource-pair/actual-pair-proof.json
+            ${{ runner.temp }}/r218-gpu-art/paid-pair/old/receipt.json
+            ${{ runner.temp }}/r218-gpu-art/paid-pair/old/*.png
+            ${{ runner.temp }}/r218-gpu-art/paid-pair/new/receipt.json
+            ${{ runner.temp }}/r218-gpu-art/paid-pair/new/*.png
+            ${{ runner.temp }}/r218-gpu-art/paid-pair/*.log
+            ${{ runner.temp }}/r218-gpu-art/paid-pair/*.exit
+            ${{ runner.temp }}/r218-gpu-art/paid-pair/actual-paid-mass-pair-proof.json
+          if-no-files-found: warn
+          retention-days: 14
