@@ -1,0 +1,552 @@
+{
+  "schema": "vc-independent-actual-native-advanced-role-economy-hold/1",
+  "run_id": 51917062975,
+  "job_id": 160515324989,
+  "artifact_id": 17899748112,
+  "outer_sha256": "bbec422ab17f6c90cd20a5df34561803d1071a895631b1130c76274e1d8a46a2",
+  "actual_terminal_failure": true,
+  "actual_crc_verified": true,
+  "receipt_sha256": "a3342d5086bbc2f08d320a04cb9bf487c606493dbe7ff7991850b7713f6ebf09",
+  "log_sha256": "07b67a994b25c606e6dad8d93ec7a87653300975a6ba012ca3475a81032ecf81",
+  "actual_source_advanced_orders": [
+    {
+      "accepted": true,
+      "facility": 4,
+      "kind": "train_armour",
+      "post_bank": [
+        204,
+        55,
+        41
+      ],
+      "pre_bank": [
+        259,
+        73,
+        73
+      ],
+      "seat": 0,
+      "tick": 751
+    },
+    {
+      "accepted": true,
+      "facility": 5,
+      "kind": "train_armour",
+      "post_bank": [
+        204,
+        55,
+        41
+      ],
+      "pre_bank": [
+        259,
+        73,
+        73
+      ],
+      "seat": 1,
+      "tick": 751
+    },
+    {
+      "accepted": true,
+      "facility": 6,
+      "kind": "train_armour",
+      "post_bank": [
+        204,
+        55,
+        41
+      ],
+      "pre_bank": [
+        259,
+        73,
+        73
+      ],
+      "seat": 2,
+      "tick": 751
+    },
+    {
+      "accepted": true,
+      "facility": 7,
+      "kind": "train_armour",
+      "post_bank": [
+        204,
+        55,
+        41
+      ],
+      "pre_bank": [
+        259,
+        73,
+        73
+      ],
+      "seat": 3,
+      "tick": 751
+    },
+    {
+      "actor": 37,
+      "cell": [
+        61,
+        -9
+      ],
+      "hp": 145.0,
+      "kind": "complete_armour",
+      "seat": 0,
+      "tick": 866
+    },
+    {
+      "actor": 38,
+      "cell": [
+        -9,
+        61
+      ],
+      "hp": 145.0,
+      "kind": "complete_armour",
+      "seat": 1,
+      "tick": 866
+    },
+    {
+      "actor": 39,
+      "cell": [
+        -61,
+        9
+      ],
+      "hp": 145.0,
+      "kind": "complete_armour",
+      "seat": 2,
+      "tick": 866
+    },
+    {
+      "actor": 40,
+      "cell": [
+        9,
+        -61
+      ],
+      "hp": 145.0,
+      "kind": "complete_armour",
+      "seat": 3,
+      "tick": 866
+    },
+    {
+      "accepted": true,
+      "cell": [
+        81,
+        -7
+      ],
+      "kind": "farm",
+      "post_bank": [
+        308,
+        3,
+        65
+      ],
+      "pre_bank": [
+        308,
+        103,
+        65
+      ],
+      "seat": 0,
+      "site": 12,
+      "tick": 1093,
+      "worker": 7
+    },
+    {
+      "accepted": true,
+      "cell": [
+        -7,
+        81
+      ],
+      "kind": "farm",
+      "post_bank": [
+        308,
+        3,
+        65
+      ],
+      "pre_bank": [
+        308,
+        103,
+        65
+      ],
+      "seat": 1,
+      "site": 13,
+      "tick": 1093,
+      "worker": 16
+    },
+    {
+      "accepted": true,
+      "cell": [
+        -81,
+        7
+      ],
+      "kind": "farm",
+      "post_bank": [
+        308,
+        3,
+        65
+      ],
+      "pre_bank": [
+        308,
+        103,
+        65
+      ],
+      "seat": 2,
+      "site": 14,
+      "tick": 1093,
+      "worker": 25
+    },
+    {
+      "accepted": true,
+      "cell": [
+        7,
+        -81
+      ],
+      "kind": "farm",
+      "post_bank": [
+        308,
+        3,
+        65
+      ],
+      "pre_bank": [
+        308,
+        103,
+        65
+      ],
+      "seat": 3,
+      "site": 15,
+      "tick": 1093,
+      "worker": 34
+    },
+    {
+      "cells": 25,
+      "hp": 160.0,
+      "kind": "farm_complete",
+      "seat": 0,
+      "site": 12,
+      "tick": 1291
+    },
+    {
+      "cells": 25,
+      "hp": 160.0,
+      "kind": "farm_complete",
+      "seat": 1,
+      "site": 13,
+      "tick": 1291
+    },
+    {
+      "cells": 25,
+      "hp": 160.0,
+      "kind": "farm_complete",
+      "seat": 2,
+      "site": 14,
+      "tick": 1291
+    },
+    {
+      "cells": 25,
+      "hp": 160.0,
+      "kind": "farm_complete",
+      "seat": 3,
+      "site": 15,
+      "tick": 1291
+    },
+    {
+      "accepted": true,
+      "actual_crop_delivered": 24,
+      "farm": 12,
+      "kind": "guild_age3",
+      "post_bank": [
+        478,
+        7,
+        25
+      ],
+      "pre_bank": [
+        478,
+        7,
+        65
+      ],
+      "ready_tick": 1907,
+      "seat": 0,
+      "tick": 1667
+    },
+    {
+      "accepted": true,
+      "actual_crop_delivered": 24,
+      "farm": 13,
+      "kind": "guild_age3",
+      "post_bank": [
+        446,
+        7,
+        25
+      ],
+      "pre_bank": [
+        446,
+        7,
+        65
+      ],
+      "ready_tick": 1907,
+      "seat": 1,
+      "tick": 1667
+    },
+    {
+      "accepted": true,
+      "actual_crop_delivered": 24,
+      "farm": 14,
+      "kind": "guild_age3",
+      "post_bank": [
+        446,
+        7,
+        25
+      ],
+      "pre_bank": [
+        446,
+        7,
+        65
+      ],
+      "ready_tick": 1907,
+      "seat": 2,
+      "tick": 1667
+    },
+    {
+      "accepted": true,
+      "actual_crop_delivered": 24,
+      "farm": 15,
+      "kind": "guild_age3",
+      "post_bank": [
+        446,
+        7,
+        25
+      ],
+      "pre_bank": [
+        446,
+        7,
+        65
+      ],
+      "ready_tick": 1907,
+      "seat": 3,
+      "tick": 1667
+    },
+    {
+      "kind": "ordinary_gather",
+      "resource_kind": 1,
+      "seat": 0,
+      "stock": 6,
+      "tick": 1907,
+      "worker": 3
+    },
+    {
+      "kind": "ordinary_gather",
+      "resource_kind": 1,
+      "seat": 1,
+      "stock": 16,
+      "tick": 1907,
+      "worker": 10
+    },
+    {
+      "kind": "ordinary_gather",
+      "resource_kind": 1,
+      "seat": 2,
+      "stock": 26,
+      "tick": 1907,
+      "worker": 19
+    },
+    {
+      "kind": "ordinary_gather",
+      "resource_kind": 1,
+      "seat": 3,
+      "stock": 36,
+      "tick": 1907,
+      "worker": 28
+    },
+    {
+      "kind": "ordinary_gather",
+      "resource_kind": 2,
+      "seat": 0,
+      "stock": 3,
+      "tick": 1907,
+      "worker": 4
+    },
+    {
+      "kind": "ordinary_gather",
+      "resource_kind": 2,
+      "seat": 1,
+      "stock": 13,
+      "tick": 1907,
+      "worker": 11
+    },
+    {
+      "kind": "ordinary_gather",
+      "resource_kind": 2,
+      "seat": 2,
+      "stock": 23,
+      "tick": 1907,
+      "worker": 20
+    },
+    {
+      "kind": "ordinary_gather",
+      "resource_kind": 2,
+      "seat": 3,
+      "stock": 33,
+      "tick": 1907,
+      "worker": 29
+    },
+    {
+      "accepted": true,
+      "cell": [
+        63,
+        13
+      ],
+      "kind": "siege_workshop",
+      "post_bank": [
+        800,
+        3,
+        99
+      ],
+      "pre_bank": [
+        800,
+        103,
+        129
+      ],
+      "seat": 0,
+      "site": 16,
+      "tick": 3755,
+      "worker": 6
+    },
+    {
+      "accepted": true,
+      "cell": [
+        13,
+        63
+      ],
+      "kind": "siege_workshop",
+      "post_bank": [
+        734,
+        3,
+        99
+      ],
+      "pre_bank": [
+        734,
+        103,
+        129
+      ],
+      "seat": 1,
+      "site": 17,
+      "tick": 3755,
+      "worker": 14
+    },
+    {
+      "accepted": true,
+      "cell": [
+        -63,
+        -13
+      ],
+      "kind": "siege_workshop",
+      "post_bank": [
+        734,
+        3,
+        99
+      ],
+      "pre_bank": [
+        734,
+        103,
+        129
+      ],
+      "seat": 2,
+      "site": 18,
+      "tick": 3755,
+      "worker": 23
+    },
+    {
+      "accepted": true,
+      "cell": [
+        -13,
+        -63
+      ],
+      "kind": "siege_workshop",
+      "post_bank": [
+        734,
+        3,
+        99
+      ],
+      "pre_bank": [
+        734,
+        103,
+        129
+      ],
+      "seat": 3,
+      "site": 19,
+      "tick": 3755,
+      "worker": 32
+    },
+    {
+      "cells": 21,
+      "hp": 210.0,
+      "kind": "siege_workshop_complete",
+      "seat": 0,
+      "site": 16,
+      "tick": 4093
+    },
+    {
+      "cells": 21,
+      "hp": 210.0,
+      "kind": "siege_workshop_complete",
+      "seat": 1,
+      "site": 17,
+      "tick": 4093
+    },
+    {
+      "cells": 21,
+      "hp": 210.0,
+      "kind": "siege_workshop_complete",
+      "seat": 2,
+      "site": 18,
+      "tick": 4093
+    },
+    {
+      "cells": 21,
+      "hp": 210.0,
+      "kind": "siege_workshop_complete",
+      "seat": 3,
+      "site": 19,
+      "tick": 4093
+    },
+    {
+      "kind": "ordinary_gather",
+      "resource_kind": 1,
+      "seat": 0,
+      "stock": 7,
+      "tick": 4614,
+      "worker": 1
+    },
+    {
+      "kind": "ordinary_gather",
+      "resource_kind": 1,
+      "seat": 1,
+      "stock": 17,
+      "tick": 4614,
+      "worker": 11
+    },
+    {
+      "kind": "ordinary_gather",
+      "resource_kind": 1,
+      "seat": 2,
+      "stock": 27,
+      "tick": 4614,
+      "worker": 20
+    },
+    {
+      "kind": "ordinary_gather",
+      "resource_kind": 1,
+      "seat": 3,
+      "stock": 37,
+      "tick": 4614,
+      "worker": 29
+    }
+  ],
+  "actual_role_completed": [
+    "armour"
+  ],
+  "actual_armour_ids": [
+    37,
+    38,
+    39,
+    40
+  ],
+  "actual_crop_and_age3": true,
+  "actual_siege_workshop_complete": true,
+  "actual_siege_crew_trained": false,
+  "terminal_tick": 4800,
+  "actual_blocker": "real wood income too slow, bounded fixture held without crew; no paid crew/order result and no final native screenshot",
+  "no_public": true
+}
