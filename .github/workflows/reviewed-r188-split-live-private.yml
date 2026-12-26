@@ -1,0 +1,85 @@
+name: R188 actual split-process live Tevy Three WebGPU research (not same-browser or publication)
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r188-split-live-private/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-private-webgpu-split-research
+  cancel-in-progress: false
+jobs:
+  real-live-webgpu:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport: [844x390]
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact immutable live-game source, prior actual device HOLD and isolated runner overlay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          P=.github/vc-artifact/civic-crossroads-r188-split-live-private
+          BASE=.github/vc-artifact/civic-crossroads-r187-tevy-current-game
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == "$P/approved.json" ]]
+          (cd "$P";sha256sum -c SHA256SUMS)
+          (cd "$BASE";sha256sum -c SHA256SUMS)
+          python3 - "$P" "$BASE" "$RUNNER_TEMP/r188-split-source" <<'PY'
+          import hashlib,json,sys,shutil
+          from pathlib import Path
+          p,b,o=map(Path,sys.argv[1:]);h=lambda x:hashlib.sha256(x.read_bytes()).hexdigest();m=json.loads((p/'approved.json').read_text());d=json.loads((p/'source-delta.json').read_text())
+          assert m['schema']=='vc-r188-split-private-live-webgpu-v1' and m['private'] and not m['public'] and not m['full_game_release']
+          assert m['checksum_manifest_sha256']==h(p/'SHA256SUMS') and m['prior_actual_mixed_backend_failure_proof_sha256']==h(p/'prior-actual-vulkan-mixed-backend-proof.json')=='41aa1890993e36bd7626ee28f19e7cc7bbfcbe22f7656e36a41a49769eb8b3c1' and m['actual_dual_process_private'] and not m['same_browser_product_qualified']
+          assert h(b/'SHA256SUMS')==h(p/'base-SHA256SUMS')==m['base_actual_source_manifest_sha256']=='aea0e4e2b02e511fd6a2c2983a0e43f6a2f56a44567016c332e3195641d7d7d9'
+          assert h(b/'actual-official-pin.json')==m['actual_official_pin_sha256']=='bf7d82c0b1607b15f2b8c37d2908ba2e45fbb54f9389e3e1d702d9349491e710'
+          assert h(b/'actual-catalog-admission.json')==m['actual_catalog_admission_sha256']=='7bd1516f0620f4e352b1e8efeab21d5465365c73c193de225055c8df72696814'
+          assert h(b/'run-hosted.sh')=='f45baac538e655615b08abaabc1d637a70886303ec57aed45b1d1b023156835d' and h(b/'run-actual-playable.cjs')=='9ee81eb6dcd157eecdc1f1681592e7229258ad146e99f9af414bf7a56a84466a'
+          assert h(p/'run-hosted.sh')==d['split_shell_sha256'] and h(p/'run-actual-playable.cjs')==d['split_runner_sha256'] and h(p/'split-live-renderer.mjs')==d['split_renderer_sha256'] and d['native_authority_source_unchanged'] and d['same_real_current_assets']
+          shutil.copytree(b,o)
+          for f in ('run-hosted.sh','run-actual-playable.cjs','split-live-renderer.mjs'):shutil.copyfile(p/f,o/f)
+          lines=[]
+          for line in (b/'SHA256SUMS').read_text().splitlines():
+           dig,f=line.split('  ',1)
+           if f in ('run-hosted.sh','run-actual-playable.cjs'):dig=h(o/f)
+           else:assert h(o/f)==dig
+           lines.append(dig+'  '+f)
+          lines.append(h(o/'split-live-renderer.mjs')+'  split-live-renderer.mjs');(o/'SHA256SUMS').write_text('\n'.join(lines)+'\n')
+          proof={'scope':'exact live Tevy source assets/native pack retained; two private runner files plus separate renderer relay module in ephemeral CI directory; not same-browser','original_manifest_sha256':h(b/'SHA256SUMS'),'ephemeral_derived_manifest_sha256':h(o/'SHA256SUMS'),'actual_source_files':len(lines),'runner_sha256':h(o/'run-actual-playable.cjs'),'shell_sha256':h(o/'run-hosted.sh'),'source_tree_unchanged_on_disk':True}
+          (o/'overlay-proof.json').write_text(json.dumps(proof,indent=2)+'\n')
+          PY
+          (cd "$RUNNER_TEMP/r188-split-source";sha256sum -c SHA256SUMS)
+      - name: Actual two-process Godot authority / Vulkan Three WebGPU live Tevy opening and authenticated touch receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash "$RUNNER_TEMP/r188-split-source/run-hosted.sh" "$RUNNER_TEMP/r188-split-actual" webgpu "${{ matrix.viewport }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r188-split-actual-tevy-game-webgpu-${{ matrix.viewport }}-private-not-public
+          path: |
+            ${{ runner.temp }}/r188-split-source/overlay-proof.json
+            ${{ runner.temp }}/r188-split-actual/mesa-package-versions.txt
+            ${{ runner.temp }}/r188-split-actual/installed-mesa-file-list.txt
+            ${{ runner.temp }}/r188-split-actual/actual-vulkan-icd-sha256.txt
+            ${{ runner.temp }}/r188-split-actual/actual-vulkan-icd.json
+            ${{ runner.temp }}/r188-split-actual/actual-vulkan-summary.log
+            ${{ runner.temp }}/r188-split-actual/artifact-meta.json
+            ${{ runner.temp }}/r188-split-actual/run-meta.json
+            ${{ runner.temp }}/r188-split-actual/job-meta.json
+            ${{ runner.temp }}/r188-split-actual/actual-assets/verified-assets.json
+            ${{ runner.temp }}/r188-split-actual/actual-first-open-direct-move-summary.json
+            ${{ runner.temp }}/r188-split-actual/actual.log
+            ${{ runner.temp }}/r188-split-actual/actual.exit
+            ${{ runner.temp }}/r188-split-actual/actual/receipt.json
+            ${{ runner.temp }}/r188-split-actual/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14
