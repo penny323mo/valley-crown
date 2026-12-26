@@ -8,6 +8,8 @@ const Workshop=preload("res://frontier_v9_r042b_workshop_query.gd")
 const DistrictForest=preload("res://frontier_v15_civic_crossroads_forest_canopy.gd")
 const FieldDossier=preload("res://frontier_v15_civic_crossroads_field_dossier.gd")
 const DistrictLandscape=preload("res://frontier_v15_civic_crossroads_product_district_contact.gd")
+const TimberForecourt=preload("res://frontier_v19_timber_gate_forecourt.gd")
+const TimberVisualModel=preload("res://frontier_v17_civic_crossroads_timber_match.gd")
 const VisibleCombat=preload("res://frontier_v9_bounded_visible_combat.gd")
 var civic_dossier:Control
 const CrossRidge=preload("res://frontier_v15_crossroads_ridge.gd")
@@ -162,7 +164,7 @@ func _update_product_landscape()->void:
 		return
 	if product_landscape==null and not product_landscape_attempted:
 		product_landscape_attempted=true
-		var candidate:=DistrictLandscape.new()
+		var candidate=TimberForecourt.new() if sim.get_script()==TimberVisualModel else DistrictLandscape.new()
 		if candidate.mount(self):product_landscape=candidate
 		else:push_warning("Bounded coherent landscape held: "+candidate.failure)
 	if product_landscape==null:return

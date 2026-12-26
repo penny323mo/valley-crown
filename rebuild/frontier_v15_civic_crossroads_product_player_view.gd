@@ -51,14 +51,18 @@ var architecture_count:int=0
 var architecture_failure:String=""
 func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->bool:
 	civic_guard_tower.retire()
-	civic_ready=false;gateway_art_ready=false;civic_faces.clear()
+	civic_ready=false;gateway_art_ready=false;ash_bastion_ready=false;civic_faces.clear()
 	if not super.rebuild_map_view(profile,dev_map,restored):return false
 	if not _lab_scope() or not lab_wide or staff_overview:return false
 	# Fresh R139 matches select the V2 controller only after rebuild;
 	# explicit validated restored envelopes carry their actual typed bot.
 	# Never change the historical V1 visual route or any other game mode.
 	var use_gateway:bool=restored.is_empty() or Versions.version(restored.get("bot")) in [Versions.NEW,Versions.TIMBER]
-	if not civic_mount(use_gateway):return false
+	# The actual fresh Timber model is installed before rebuild and before
+	# its controller exists; restored routes already passed their strict
+	# version-specific decoder. Preserve old V1/V2 Ash assets precisely.
+	var use_timber_ash:bool=sim.get_script()==Versions.TimberModel and (restored.is_empty() or Versions.version(restored.get("bot"))==Versions.TIMBER)
+	if not civic_mount(use_gateway,use_timber_ash):return false
 	refresh(0.)
 	return true
 
@@ -111,7 +115,7 @@ func release_pocket_title_art():
 
 func _show_lab_menu():
 	civic_guard_tower.retire()
-	civic_ready=false;gateway_art_ready=false;civic_faces.clear()
+	civic_ready=false;gateway_art_ready=false;ash_bastion_ready=false;civic_faces.clear()
 	super._show_lab_menu()
 	pocket_busy=false;pocket_title_diorama=null
 	pocket_save_token.clear();pocket_picker=null;pocket_picker_count=0;title_version_status.clear()
@@ -327,10 +331,12 @@ func _finish_regional_restore()->bool:
 const CivicWarden=preload("res://frontier_v14_civic_tall_warden_v2.gd")
 const CivicAsh=preload("res://frontier_v14_civic_tall_ash.gd")
 const GatewayArt=preload("res://frontier_v16_crossroads_warden_gatecourt.gd")
+const AshBastion=preload("res://frontier_v16_crossroads_ash_bastion.gd")
 const GuardTower=preload("res://frontier_v15_civic_crossroads_barracks_guard_tower.gd")
 var civic_guard_tower=GuardTower.new()
 var civic_ready:=false
 var gateway_art_ready:=false
+var ash_bastion_ready:=false
 var civic_faces:Dictionary={}
 func compact_town_court_enabled()->bool:return false
 func compact_curtain_art_enabled()->bool:return false
@@ -343,8 +349,12 @@ func civic_full(k:int)->bool:
 	for c:Vector2i in cells:
 		if not civic_current(c):return false
 	return true
-func civic_mount(use_gateway:bool=false)->bool:
-	if not _lab_scope() or not Versions.map_scope(sim) or staff_overview or not CivicAsh.prepare():return false
+func civic_mount(use_gateway:bool=false,use_timber_ash:bool=false)->bool:
+	if not _lab_scope() or not Versions.map_scope(sim) or staff_overview:return false
+	# Defence in depth: callers cannot choose new Ash in historical V1/V2.
+	ash_bastion_ready=use_timber_ash and sim.get_script()==Versions.TimberModel and AshBastion.prepare()
+	if use_timber_ash and not ash_bastion_ready:push_warning("Timber Ash matte bastion art closed: "+AshBastion.reason)
+	if not ash_bastion_ready and not CivicAsh.prepare():return false
 	# Same actual prior Warden fallback on missing art. A qualification
 	# run must prove gateway_art_ready, not confuse fallback with upgrade.
 	gateway_art_ready=use_gateway and GatewayArt.prepare()
@@ -357,7 +367,7 @@ func civic_mount(use_gateway:bool=false)->bool:
 		if old==null or old_paving==null:return false
 		var material:Material=old_paving.material_override
 		for i:int in old.mesh.get_surface_count():old.set_surface_override_material(i,null)
-		old.mesh=(GatewayArt.mesh if gateway_art_ready else CivicWarden.mesh) if p.team==0 else CivicAsh.mesh
+		old.mesh=(GatewayArt.mesh if gateway_art_ready else CivicWarden.mesh) if p.team==0 else (AshBastion.mesh if ash_bastion_ready else CivicAsh.mesh)
 		for i:int in old.mesh.get_surface_count():old.set_surface_override_material(i,null)
 		old.global_transform=CurtainCompound.seat_transform(sim.map,p.keep,p.entry,CELL)
 		old_paving.free()

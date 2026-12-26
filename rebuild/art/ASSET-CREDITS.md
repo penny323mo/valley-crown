@@ -46,3 +46,15 @@ The real paid Smithy reuses the exact already credited Vinish.dev CC BY 4.0 sour
 ## Crossroads V2 Warden gatecourt composition (R141 candidate)
 
 - Vinish.dev Castle Courtyard Keep / Gatehouse and Drawbridge / Curtain Wall and Tower, CC BY 4.0, https://vinish.dev/free-3d-models/fantasy-game-worlds/castle-courtyard-keep ; https://creativecommons.org/licenses/by/4.0/. Valley Crown reuses the exact already credited source compound, broadens the central hall and repositions and heightens the original towers as an integrated gatecourt. Rico Cilliers / Poly Haven Modular Fort 01, CC0 1.0, https://polyhaven.com/a/modular_fort_01 ; https://creativecommons.org/publicdomain/zero/1.0/. Existing real arch, curtain and return modules are normalized, scaled and fitted to the original stone/wood/roof composition. Existing licensed materials, UV/index topology, LOD and shadow-surface structure retained. No new source geometry, artist endorsement, or modification to historical Crossroads V1/Ash art. See frontier_v16_crossroads_warden_gatecourt.gd for the exact runtime derivative.
+
+## Crossroads Timber V3 Ash bastion, coping and matte exposed stone (R145d candidate)
+
+- Vinish.dev Desert Fortress, CC BY 4.0, https://vinish.dev/free-3d-models/castles ; https://creativecommons.org/licenses/by/4.0/. Existing licensed desert-fortress-lod.glb is the actual source. Valley Crown widens its original closed wooden gate and normalizes masonry roof-course heights, replaces 176 miniature two-tier merlons with 132 adapted single-course original lower source shapes (only supported adjacent spans joined), preserving authentic structure and imported lower structural LOD index streams. Rico Cilliers / Poly Haven Modular Fort 01 CC0 1.0, https://polyhaven.com/a/modular_fort_01 ; https://creativecommons.org/publicdomain/zero/1.0/. The existing licensed wall and trim albedo/normal maps remain; orientation-aware matte exposed-stone shading samples the real weathered lower trim photo patch and larger vertical stone courses. No new binary asset or artist endorsement. Existing Crossroads V1/V2 Ash appearance and all prior save formats are retained. See frontier_v16_crossroads_ash_bastion.gd, frontier_v16_crossroads_ash_coping_plan.gd, and frontier_v16_crossroads_ash_matte_cap.gdshader.
+
+Timber gate forecourt (ground-only presentation): uses the existing licensed
+Poly Haven Cobblestone Floor 001 by Rob Tuytel (CC0), already recorded in
+art/strongholds/forecourt/SOURCE-CREDITS.md, and the previously credited
+track photograph in art/civic/track_photo.jpg. No new image or donor mesh;
+a dedicated ground-mask derivative blends the existing paving and worn
+track into the actual currently visible, legal entry approach. Existing
+asset files and credits remain unchanged.
