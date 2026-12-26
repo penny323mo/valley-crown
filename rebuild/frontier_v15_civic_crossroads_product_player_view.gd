@@ -51,6 +51,7 @@ var architecture_count:int=0
 var architecture_failure:String=""
 func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->bool:
 	civic_guard_tower.retire()
+	civic_guard_tower=TimberGarrison.new() if sim!=null and sim.get_script()==Versions.TimberModel and (restored.is_empty() or Versions.version(restored.get("bot"))==Versions.TIMBER) else GuardTower.new()
 	civic_ready=false;gateway_art_ready=false;ash_bastion_ready=false;civic_faces.clear()
 	if not super.rebuild_map_view(profile,dev_map,restored):return false
 	if not _lab_scope() or not lab_wide or staff_overview:return false
@@ -333,6 +334,7 @@ const CivicAsh=preload("res://frontier_v14_civic_tall_ash.gd")
 const GatewayArt=preload("res://frontier_v16_crossroads_warden_gatecourt.gd")
 const AshBastion=preload("res://frontier_v16_crossroads_ash_bastion.gd")
 const GuardTower=preload("res://frontier_v15_civic_crossroads_barracks_guard_tower.gd")
+const TimberGarrison=preload("res://frontier_v20_timber_garrison_compound.gd")
 var civic_guard_tower=GuardTower.new()
 var civic_ready:=false
 var gateway_art_ready:=false

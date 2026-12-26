@@ -141,3 +141,52 @@ func refresh(view)->bool:
   bake_apron(next)
   apron_signature=next;apron_plans=next;apron_initialized=true
  return true
+
+## Distinct Timber V3 real garrison ground: existing paid current-only
+## authority and existing texture atlas, no new texture or world draw.
+func sources(view)->Array:
+ var items:Array=super.sources(view)
+ if view.sim.get_script()!=Timber:return items
+ var guard=view.civic_guard_tower
+ if guard==null or not guard.get_script().resource_path.ends_with("frontier_v20_timber_garrison_compound.gd"):return items
+ for item:Dictionary in items:
+  if item.kind!="barracks" or not str(item.id).begins_with("paid:"):continue
+  var id:int=int(str(item.id).get_slice(":",1))
+  if not guard.records.has(id):continue
+  var r:Dictionary=guard.records[id]
+  if not r.get("active",false) or not r.has("compound") or r.compound_facts.get("real_joint_witnesses",{}).size()!=5:continue
+  var holder:Node3D=r.holder
+  if not is_instance_valid(holder) or not holder.is_visible_in_tree():continue
+  item["garrison_court"]=true
+  item["garrison_scale"]=holder.scale.x
+ return items
+
+func source_sparse(item:Dictionary)->Dictionary:
+ var result:Dictionary=super.source_sparse(item)
+ if not item.get("garrison_court",false):return result
+ var size:int=layout.width*SUB
+ var mask:Dictionary={}
+ var low:Vector2i=item.cells[0];var high:Vector2i=low
+ for c:Vector2i in item.cells:mask[c]=true;low=low.min(c);high=high.max(c)
+ var start:Vector2i=(low+Vector2i.ONE*layout.radius-Vector2i.ONE)*SUB
+ var finish:Vector2i=(high+Vector2i.ONE*layout.radius+Vector2i.ONE*2)*SUB
+ var stone_count:=0
+ var bytes:Dictionary=result.bytes
+ for y:int in range(maxi(0,start.y),mini(size,finish.y)):
+  for x:int in range(maxi(0,start.x),mini(size,finish.x)):
+   var p:=_world(Vector2(x+.5,y+.5)/SUB-Vector2.ONE*(layout.radius+.5))
+   if not mask.has(_cell(p)):continue
+   var local:Vector3=item.inverse*Vector3(p.x,0.,p.y)*float(item.garrison_scale)
+   # Exact interior between left wing and right return; slightly widened
+   # front threshold through authenticated actual arch. No outside path.
+   var width:float=.48
+   var side:float=1.-smoothstep(.34,width,absf(local.x))
+   var forward:float=smoothstep(.10,.23,local.z)*(1.-smoothstep(1.20,1.37,local.z))
+   var coverage:float=side*forward
+   if coverage<=.005:continue
+   var at:int=(y*size+x)*4
+   bytes[at+1]=maxi(int(bytes.get(at+1,0)),roundi(coverage*210.))
+   bytes[at+3]=maxi(int(bytes.get(at+3,0)),roundi(coverage*255.))
+   stone_count+=1
+ result["garrison_courtyard_samples"]=stone_count
+ return result

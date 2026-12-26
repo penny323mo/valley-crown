@@ -58,3 +58,9 @@ track photograph in art/civic/track_photo.jpg. No new image or donor mesh;
 a dedicated ground-mask derivative blends the existing paving and worn
 track into the actual currently visible, legal entry approach. Existing
 asset files and credits remain unchanged.
+
+
+## Crossroads Timber V3 paid garrison enclosure (R164 candidate)
+
+- Tithe Barn by Vinish.dev, Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/), https://vinish.dev/free-3d-models/medieval-village; existing licensed guard-hall source art/settlement/barracks.glb. Vinish.dev Castle Courtyard Keep / Gatehouse and Drawbridge / Curtain Wall and Tower, CC BY 4.0, https://vinish.dev/free-3d-models/fantasy-game-worlds/castle-courtyard-keep; existing art/strongholds/stone-keep-compound.glb is the guard-tower source. Valley Crown repositions and scales these previously fitted original source meshes, retaining original topology, UV and fitted materials; real attached hall and tower form a coherent courtyard.
+- Rico Cilliers / Poly Haven Modular Fort 01, CC0 1.0, https://polyhaven.com/a/modular_fort_01 and https://creativecommons.org/publicdomain/zero/1.0/; existing thin-gate and thick-end stone modules are re-fitted as the same portal and joined courtyard returns. Rob Tuytel / Poly Haven Castle Wall Variation and Cobblestone Floor 001, CC0 1.0, https://polyhaven.com/a/castle_wall_varriation and https://polyhaven.com/a/cobblestone_floor_001; original source-photo-derived wall and paving materials reused through world-scaled stone and the existing legal current paid ground mask. Existing track photograph as already credited. Original fitted gable heraldry is Valley Crown-authored art. No added binary/source asset, artist endorsement, altered building footprint, or new gameplay authority. Exact visual derivatives frontier_v20_timber_garrison_compound.gd and frontier_v19_timber_gate_forecourt.gd; historical Crossroads V1/V2 retain original fitted guard-hall rendering.
