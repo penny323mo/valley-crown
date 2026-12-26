@@ -6,6 +6,7 @@ const Versions=preload("res://frontier_v19_civic_crossroads_product_versions.gd"
 const PROTOCOL="vc-crossroads-render/1"
 const TevySettlement=preload("res://frontier_v22_tevy_settlement_authority.gd")
 const CurrentTerrain=preload("res://frontier_v22_current_terrain_authority.gd")
+const CurrentStockArt=preload("res://frontier_v22_current_stock_art_authority.gd")
 const HOST="ValleyCrownRenderBridge"
 const PRODUCT="res://frontier_v15_civic_crossroads_product_landscape_view.gd"
 const MAX_REQUEST=4096
@@ -23,6 +24,7 @@ var applying:=false
 var disposed:=false
 var qa_native:=false
 var qa_r186_art:=false
+var qa_r188_stock_art:=false
 
 func _init(v=null,native_qa:bool=false):
 	if is_instance_valid(v):owner=weakref(v)
@@ -259,10 +261,14 @@ func snapshot()->Dictionary:
 	var packet:Dictionary={"schema":PROTOCOL,"session":sid,"sequence":seq,"active":true,"lineage":Versions.version(g.bots),"tick":int(g.sim.ticks),"seat":g.seat,"paused":bool(g.match_paused),"input_allowed":input_allowed(),"winner":int(g.sim.winner),"view":_projection(g),"terrain":_terrain(g),"actors":people,"sites":sites,"stocks":stocks,"keeps":keeps,"flags":flags,"hud":{"bank":g.sim.bank(g.seat),"age":int(g.sim.players[g.seat].age),"selected":selected_safe,"facility":facility_safe,"pending":String(g.pending),"rally":bool(g.rally_mode),"status":String(g.status),"commands":_button_rows(),"lifecycle_state":lifecycle_state(),"lifecycle_label":_lifecycle_label(),"lifecycle_commands":_lifecycle_rows(),"world_input_exclusions":_world_input_exclusions()}}
 	# Explicit private art-research host or native QA opt-in only. Baseline
 	# /1 packet remains byte-identical when absent; no model/input mutation.
-	if (qa_native and qa_r186_art) or (host!=null and str(host.art_profile)=="r186-current-tevy"):
+	# Existing R186 profile remains byte-identical. Explicit stock profile
+	# includes the same qualified R186 scope; its sole delta is current wood masks.
+	if (qa_native and (qa_r186_art or qa_r188_stock_art)) or (host!=null and str(host.art_profile) in ["r186-current-tevy","r188-current-stock"]):
 		if Versions.version(g.bots)==Versions.TIMBER and g.sim.players.size()==4 and not g.sim.map.hex:
 			packet["settlement_authority"]=TevySettlement.capture(g)
 			packet["terrain_art_current"]=CurrentTerrain.snapshot(g)
+			if (qa_native and qa_r188_stock_art) or (host!=null and str(host.art_profile)=="r188-current-stock"):
+				packet["stock_art_current"]=CurrentStockArt.capture(g,stocks)
 	return packet
 func _number(x)->bool:
 	return (x is int or x is float) and is_finite(float(x))
