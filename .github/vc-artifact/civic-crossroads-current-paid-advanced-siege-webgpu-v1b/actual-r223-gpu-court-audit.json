@@ -1,0 +1,49 @@
+{
+  "actual_backend": "WebGPU; software SwiftShader fallback adapter, not WebGL fallback",
+  "actual_draws": [
+    182,
+    184
+  ],
+  "actual_keep_rows_full_sat_81_cells": [
+    {
+      "authored_wall_triangles": 788,
+      "cells": 81,
+      "id": "keep:0",
+      "source_sha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+      "triangles": 19606
+    },
+    {
+      "authored_wall_triangles": 788,
+      "cells": 81,
+      "id": "keep:1",
+      "source_sha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+      "triangles": 19606
+    }
+  ],
+  "actual_new_receipt_sha256": "2c7ab3595a23714cc2ddd6cf1a814dfc5b50836d9e83898a09bb1dda8d4cb1a5",
+  "actual_old_receipt_sha256": "9c02397df18a5d2cddb1ac509c1c1959ce059c46f2cffc12be63bdd786e4426a",
+  "actual_original_images": {
+    "new": "51ffa129f48da1141f2f4549e6f964db9c612a545ed4982bca4dcf6d8e1275e6",
+    "old": "8117a4d5c542728dee95ff9953f181c8cf85a1f9887aa2aad68d9d9ab850858d"
+  },
+  "actual_original_pixel_diff_recomputed": {
+    "expected_shadow_only": 0,
+    "geometry_roi": 6117,
+    "outside": 0
+  },
+  "actual_packet_sha256": "005a067c0fb152644e20a18ccb46a9e43112dd0a0449256b29279ac1cd4cfec0",
+  "actual_pair_proof_sha256": "56fa8eec3abf36213ec7958012f9b910f5a41bd79f403cbb04a34a14d5dbdf8b",
+  "actual_queue_pass_both": true,
+  "actual_same_model_fog_camera_other_geometry": true,
+  "actual_shadow_fit_identical": true,
+  "actual_visual_human_review": "subagent reviewed both genuine originals, clear coherent low stone perimeter and taller central keep; product quality still limited by sparse terrain, camera and source art.",
+  "live_gameplay": false,
+  "outer_artifact": {
+    "bytes": 866079,
+    "id": 17897882846,
+    "sha256": "d2cae493f9b97504d826177db001a67a7e6505aec7b49634ca1e092a068df3e7"
+  },
+  "physical_iphone_verified": false,
+  "public": false,
+  "schema": "vc-r223-independent-actual-gpu-court-audit-v1"
+}

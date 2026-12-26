@@ -1,0 +1,69 @@
+{
+  "schema": "vc-independent-actual-paid-armour-webgpu-stage/1",
+  "run": 51918885872,
+  "job": 160521180180,
+  "artifact": 17900184234,
+  "archive_crc_verified": true,
+  "outer_sha256": "7a200bad20a4d19d8a0b639a3c0db1a10b33b5b2eb731fcc452c7b83572c27df",
+  "actual_terminal_success": true,
+  "actual_webgpu_queue_complete": true,
+  "actual_no_fallback": true,
+  "actual_native_armour_packet_sha256": "53bc0b591d9b100d9c45637dddf973acb920f25e86cda256fa6099debb27a3f5",
+  "actual_native_stage_sha256": "e0e63093f8b2e2aed448d0d498afbc5119611f53b38e4f80fdf57aa7b1fa6cfc",
+  "actual_native_original_png_sha256": "cc9f64cfc69fe413b708286a2d44806a03a1d9be43994e525f7ffcef14283214",
+  "actual_three_original_png_sha256": "cecf349771a530911aa8f72de0746b086b930c2dafc8035c201f4836f67123c4",
+  "actual_three_receipt_sha256": "00e7e338e4d84da7235dda1303e952c70005556344050ae7f57507f89989cf63",
+  "exact_source_derived_manifest_sha256": "b6624a4a37036a98bd15a0416df30eb527f3574ea9a68b3a6aa0c859771ac3fe",
+  "actual_paid_actor": {
+    "id": 37,
+    "kind": "armour",
+    "team": 0,
+    "position": [
+      51.8500022888184,
+      0,
+      -7.65000009536743
+    ],
+    "yaw": 0,
+    "pose": {
+      "name": "Idle",
+      "phase": 0.88822833333333,
+      "exact": true,
+      "actual_source_phase_applied": true,
+      "actual_effective_weight": 1,
+      "actual_effective_phase": 0.88822833333333
+    },
+    "actualExtendedRole": {
+      "actual_source_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+      "actual_asset_sha256": "2af196b0bd7775c2480ba8a768876b9707c07766a9638fa2649224ae64078c7a",
+      "actual_native_paid_role_stage_sha256": "e0e63093f8b2e2aed448d0d498afbc5119611f53b38e4f80fdf57aa7b1fa6cfc",
+      "actual_triangles": 6199,
+      "actual_skins": 1,
+      "actual_pose_world_bounds": [
+        [
+          51.62656933161667,
+          -0.00338609398670213,
+          -8.302464592977897
+        ],
+        [
+          52.15119189646381,
+          1.4835080855116878,
+          -7.245797215761202
+        ]
+      ],
+      "actual_extra_entities": 0
+    }
+  },
+  "actual_actor_projected_bbox_px": [
+    320,
+    222,
+    336,
+    248
+  ],
+  "actual_roi_unique_rgb": 401,
+  "actual_current_actor_count": 20,
+  "actual_draws": 308,
+  "actual_native_current_pose_applied": true,
+  "visual_review": "Genuine actual full game-state image; own new armoured source actor visible near left barracks but small at existing normal scale. Not a live browser or quality completion.",
+  "public": false,
+  "playable": false
+}

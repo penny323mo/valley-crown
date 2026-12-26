@@ -1,0 +1,289 @@
+{
+  "activation": "08d167bba09775ed2004719f18091dcf21116401",
+  "actual_advanced_sites_exact": [
+    {
+      "actual_current_mask_cells": 25,
+      "actual_full_triangle_sat": true,
+      "actual_native_paid_world": [
+        68.8499984741211,
+        0,
+        -5.95000028610229
+      ],
+      "actual_native_shader_equivalence": false,
+      "actual_native_yaw": 0,
+      "actual_selectable_entities_added": 0,
+      "crop_stock_proxy": false,
+      "id": "site:12",
+      "kind": "farm",
+      "source_sha256": "b2da39f0ccbd584bdb4f13a14d5b79f971808d14235efb521ada157fee65d96b",
+      "triangles": 256
+    },
+    {
+      "actual_current_mask_cells": 25,
+      "actual_full_triangle_sat": true,
+      "actual_native_paid_world": [
+        -5.95000028610229,
+        0,
+        68.8499984741211
+      ],
+      "actual_native_shader_equivalence": false,
+      "actual_native_yaw": 0,
+      "actual_selectable_entities_added": 0,
+      "crop_stock_proxy": false,
+      "id": "site:13",
+      "kind": "farm",
+      "source_sha256": "b2da39f0ccbd584bdb4f13a14d5b79f971808d14235efb521ada157fee65d96b",
+      "triangles": 256
+    },
+    {
+      "actual_current_mask_cells": 21,
+      "actual_full_triangle_sat": true,
+      "actual_native_paid_world": [
+        53.5500030517578,
+        0,
+        11.0500001907349
+      ],
+      "actual_native_shader_equivalence": false,
+      "actual_native_yaw": 0,
+      "actual_selectable_entities_added": 0,
+      "crop_stock_proxy": false,
+      "id": "site:16",
+      "kind": "siege_workshop",
+      "source_sha256": "ce1c27ae3ea7a893dd04b121a56a7589e614fe7bcf6a16d7f11d18ad0ccf08d3",
+      "triangles": 2053
+    },
+    {
+      "actual_current_mask_cells": 21,
+      "actual_full_triangle_sat": true,
+      "actual_native_paid_world": [
+        11.0500001907349,
+        0,
+        53.5500030517578
+      ],
+      "actual_native_shader_equivalence": false,
+      "actual_native_yaw": 0,
+      "actual_selectable_entities_added": 0,
+      "crop_stock_proxy": false,
+      "id": "site:17",
+      "kind": "siege_workshop",
+      "source_sha256": "ce1c27ae3ea7a893dd04b121a56a7589e614fe7bcf6a16d7f11d18ad0ccf08d3",
+      "triangles": 2053
+    }
+  ],
+  "actual_all_finite_stock_rows_exact_projected_coverage": true,
+  "actual_armour_rows_exact": [
+    {
+      "actualExtendedRole": {
+        "actual_asset_sha256": "2af196b0bd7775c2480ba8a768876b9707c07766a9638fa2649224ae64078c7a",
+        "actual_extra_entities": 0,
+        "actual_native_paid_role_stage_sha256": "e0e63093f8b2e2aed448d0d498afbc5119611f53b38e4f80fdf57aa7b1fa6cfc",
+        "actual_pose_world_bounds": [
+          [
+            55.67958263803125,
+            -0.0015867636470553448,
+            0.051304935060865864
+          ],
+          [
+            56.23058655083184,
+            1.4852148228191597,
+            1.10280934520043
+          ]
+        ],
+        "actual_skins": 1,
+        "actual_source_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+        "actual_triangles": 6199
+      },
+      "id": 37,
+      "kind": "armour",
+      "pose": {
+        "actual_effective_phase": 0,
+        "actual_effective_weight": 1,
+        "actual_source_phase_applied": true,
+        "exact": true,
+        "name": "Idle",
+        "phase": 0
+      },
+      "position": [
+        55.9397888183594,
+        0,
+        0.70194810628891
+      ],
+      "team": 0,
+      "yaw": 0
+    },
+    {
+      "actualExtendedRole": {
+        "actual_asset_sha256": "2af196b0bd7775c2480ba8a768876b9707c07766a9638fa2649224ae64078c7a",
+        "actual_extra_entities": 0,
+        "actual_native_paid_role_stage_sha256": "e0e63093f8b2e2aed448d0d498afbc5119611f53b38e4f80fdf57aa7b1fa6cfc",
+        "actual_pose_world_bounds": [
+          [
+            -0.9089037949979667,
+            -0.0015867636470553448,
+            55.76175612076417
+          ],
+          [
+            -0.35789988219738283,
+            1.4852148228191597,
+            56.81326053090373
+          ]
+        ],
+        "actual_skins": 1,
+        "actual_source_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+        "actual_triangles": 6199
+      },
+      "id": 38,
+      "kind": "armour",
+      "pose": {
+        "actual_effective_phase": 0,
+        "actual_effective_weight": 1,
+        "actual_source_phase_applied": true,
+        "exact": true,
+        "name": "Idle",
+        "phase": 0
+      },
+      "position": [
+        -0.6486976146698,
+        0,
+        56.4123992919922
+      ],
+      "team": 0,
+      "yaw": 0
+    }
+  ],
+  "actual_browser_workflow_status": "failure",
+  "actual_draws": 311,
+  "actual_finite_stock_projection_rows": [
+    {
+      "actual_camera_near_pad2": true,
+      "actual_camera_near_pad4": true,
+      "current_mask_cells": 9,
+      "exact_camera_basis_dot": [
+        24.93756566469371,
+        0.2553287495206247
+      ],
+      "id": 3,
+      "kind": 2,
+      "left": 56,
+      "owner": 0,
+      "world": [
+        78.2000045776367,
+        0.0,
+        11.0500001907349
+      ]
+    },
+    {
+      "actual_camera_near_pad2": false,
+      "actual_camera_near_pad4": false,
+      "current_mask_cells": 9,
+      "exact_camera_basis_dot": [
+        24.937565664693707,
+        -66.89467163492907
+      ],
+      "id": 13,
+      "kind": 2,
+      "left": 40,
+      "owner": 1,
+      "world": [
+        11.0500001907349,
+        0.0,
+        78.2000045776367
+      ]
+    },
+    {
+      "actual_camera_near_pad2": false,
+      "actual_camera_near_pad4": false,
+      "current_mask_cells": 9,
+      "exact_camera_basis_dot": [
+        5.1032156133330595,
+        -74.96966905553825
+      ],
+      "id": 15,
+      "kind": 0,
+      "left": 114,
+      "owner": 1,
+      "world": [
+        -11.0500001907349,
+        0.0,
+        72.25
+      ]
+    }
+  ],
+  "actual_full_runner_admission": false,
+  "actual_no_missing_or_unauthorized_finite_stock": true,
+  "actual_offcamera_source_ids": [
+    13,
+    15
+  ],
+  "actual_original_png_sha256": "21486ea5360a08bf292857f6ce62df73384bef924e7e3875d402b7723504ff99",
+  "actual_ram_rows_exact": [
+    {
+      "actualExtendedRole": {
+        "actual_asset_sha256": "b27bf8e13f853be9ea88c0bae5692649ef04357dd334a784f5c3c7d626cfe402",
+        "actual_extra_entities": 0,
+        "actual_native_static_no_clip": true,
+        "actual_skins": 0,
+        "actual_source_sha256": "a5cf618cf157aeccea1754d878b3afe8ca315d9edcf73039f02a08f223bfc4f4",
+        "actual_triangles": 7304
+      },
+      "id": 41,
+      "kind": "siege_crew",
+      "pose": {
+        "clip": null,
+        "exact": false
+      },
+      "position": [
+        56.5489158630371,
+        0,
+        -0.562918722629547
+      ],
+      "team": 0,
+      "yaw": 0
+    },
+    {
+      "actualExtendedRole": {
+        "actual_asset_sha256": "b27bf8e13f853be9ea88c0bae5692649ef04357dd334a784f5c3c7d626cfe402",
+        "actual_extra_entities": 0,
+        "actual_native_static_no_clip": true,
+        "actual_skins": 0,
+        "actual_source_sha256": "a5cf618cf157aeccea1754d878b3afe8ca315d9edcf73039f02a08f223bfc4f4",
+        "actual_triangles": 7304
+      },
+      "id": 42,
+      "kind": "siege_crew",
+      "pose": {
+        "clip": null,
+        "exact": false
+      },
+      "position": [
+        0.720000028610229,
+        0,
+        56.1000022888184
+      ],
+      "team": 0,
+      "yaw": 0
+    }
+  ],
+  "actual_real_webgpu_queue_and_nonblank": true,
+  "actual_receipt_sha256": "4b8c46b6bccc87979f138868b0ff4e05e0655e9aa7c1a400a685db003724d6d1",
+  "actual_rendered_current_source_verified": true,
+  "actual_rendered_source_ids": [
+    3
+  ],
+  "actual_runner_exit": 1,
+  "actual_same_model_fog_camera_packet": true,
+  "actual_source_native_packet_sha256": "d71c02bd295446424f8b7b726969d1994fde0461a5cfd184b9ed327124a0a5d6",
+  "actual_terminal_failed_predicate": "universal both finite resource types onscreen after real economy depletion; actual current source has only own ore near camera, allied food/ore off-camera",
+  "actual_virtual_crop_ids": [
+    "stock:78",
+    "stock:79"
+  ],
+  "artifact": 17901570831,
+  "job": 160526924705,
+  "live_gameplay": false,
+  "outer_bytes": 1270700,
+  "outer_sha256": "8535b761f8030aba68d7d0128fe4df391a94d037c3c0e21736ba72f573839f0f",
+  "public": false,
+  "run": 51920678180,
+  "schema": "vc-independent-actual-paid-siege-webgpu-finite-stock-HOLD/1"
+}

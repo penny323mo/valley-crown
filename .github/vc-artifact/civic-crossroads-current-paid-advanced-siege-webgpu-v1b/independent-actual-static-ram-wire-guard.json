@@ -1,0 +1,234 @@
+{
+  "actual_activation": "bbd92df7fa8a58435ce4da13124067bd1eff5fc0",
+  "actual_age": 3,
+  "actual_armour_geometry": {
+    "actual_cell": [
+      66,
+      0
+    ],
+    "clips": [
+      "Attack",
+      "Idle",
+      "Run",
+      "Walk"
+    ],
+    "id": 37,
+    "kind": "armour",
+    "meshes": 1,
+    "skins": 1,
+    "source_native_role": true,
+    "triangles": 6199
+  },
+  "actual_current_rig_meta_error_lines": 0,
+  "actual_files": {
+    "artifact-meta.json": {
+      "bytes": 759,
+      "sha256": "0e988c78178b2a4741f59fb64244ed6d72117eb9a0f6b06b65ca43f6ebcd76a5"
+    },
+    "job-meta.json": {
+      "bytes": 3367,
+      "sha256": "709d9a7f90b4af5bf57754c9c5359a7b822fd631c659cc9263e3be1b15ede377"
+    },
+    "results/actual-4/actual-armour-native.png": {
+      "bytes": 391727,
+      "sha256": "830a3d4368441076296f153c6d086784bba3a4b1bd6715da016e8c9fddc05dd9"
+    },
+    "results/actual-4/actual-armour-packet.json": {
+      "bytes": 1246868,
+      "sha256": "cbf9d96a59e83a6c40ebf1b97cea09675fdfaef7b89ad3a7f91d4d9e18aa7437"
+    },
+    "results/actual-4/actual-armour-stage.json": {
+      "bytes": 804,
+      "sha256": "cfc67609779738794b9d3a2d7fc7b39964031d1ccc1e9510609e29ca04b399e1"
+    },
+    "results/actual-4/actual-native-before-paid.png": {
+      "bytes": 389498,
+      "sha256": "1050d0f4b3beb0ead56390b69a87d6aa5b321be70462b437d22f72814fa1c284"
+    },
+    "results/actual-4/actual-native-packet.json": {
+      "bytes": 1246598,
+      "sha256": "d71c02bd295446424f8b7b726969d1994fde0461a5cfd184b9ed327124a0a5d6"
+    },
+    "results/actual-4/actual-native-same-state.png": {
+      "bytes": 391369,
+      "sha256": "1f44740931ce21b351fd5b42b32c97bf8c88bebb47534fcd9580bfed466751d9"
+    },
+    "results/actual-4/actual.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "results/actual-4/actual.log": {
+      "bytes": 116438,
+      "sha256": "f09e946fdf49fee392f2c16d4f1268813c0b1fa4aeb421250277f266d454ae68"
+    },
+    "results/actual-4/receipt.json": {
+      "bytes": 79821,
+      "sha256": "b793aba443568a81189544a4e7576d4373d697f73c04b53752b789419b85b7d6"
+    },
+    "results/actual-static-guard-parity.json": {
+      "bytes": 1001,
+      "sha256": "40efc18288de334a8f5f4673332b26644868e157b8c81cefc6875546abb396ba"
+    },
+    "results/overlay.sha256": {
+      "bytes": 165,
+      "sha256": "eee4e2e8ad2fa38c88edcfd342f66b4e6c4ac332e0dccebd85f40205293c50a9"
+    },
+    "results/packer.log": {
+      "bytes": 73,
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "run-meta.json": {
+      "bytes": 12807,
+      "sha256": "2cadbbc561831beee8f6501a7a636dec44bb4b90676d1cab106466e53b2c3f95"
+    }
+  },
+  "actual_final_tick": 3100,
+  "actual_hosted_pair_sha256": "40efc18288de334a8f5f4673332b26644868e157b8c81cefc6875546abb396ba",
+  "actual_model_facts_exact": true,
+  "actual_native_checks": 570,
+  "actual_packet_equal_normalized": true,
+  "actual_paid_armour_rows": [
+    {
+      "cargo_amount": 0,
+      "cargo_material": -1,
+      "cell": [
+        66,
+        0
+      ],
+      "has_cargo": false,
+      "hp": 145.0,
+      "id": 37,
+      "kind": "armour",
+      "mode": "idle",
+      "seat": 0,
+      "selected": false,
+      "team": 0,
+      "visual": {
+        "clip": "Idle",
+        "faction": "",
+        "native_farmer": false,
+        "phase": 0.0,
+        "playing": true,
+        "speed": 1.0
+      },
+      "world": [
+        55.9397888183594,
+        0.0,
+        0.70194810628891
+      ],
+      "yaw": 0.0
+    },
+    {
+      "cargo_amount": 0,
+      "cargo_material": -1,
+      "cell": [
+        0,
+        66
+      ],
+      "has_cargo": false,
+      "hp": 145.0,
+      "id": 38,
+      "kind": "armour",
+      "mode": "idle",
+      "seat": 1,
+      "selected": false,
+      "team": 0,
+      "visual": {
+        "clip": "Idle",
+        "faction": "",
+        "native_farmer": false,
+        "phase": 0.0,
+        "playing": true,
+        "speed": 1.0
+      },
+      "world": [
+        -0.6486976146698,
+        0.0,
+        56.4123992919922
+      ],
+      "yaw": 0.0
+    }
+  ],
+  "actual_paid_ram_rows": [
+    {
+      "cargo_amount": 0,
+      "cargo_material": -1,
+      "cell": [
+        66,
+        0
+      ],
+      "has_cargo": false,
+      "hp": 140.0,
+      "id": 41,
+      "kind": "siege_crew",
+      "mode": "idle",
+      "seat": 0,
+      "selected": false,
+      "team": 0,
+      "world": [
+        56.5489158630371,
+        0.0,
+        -0.562918722629547
+      ],
+      "yaw": 0.0
+    },
+    {
+      "cargo_amount": 0,
+      "cargo_material": -1,
+      "cell": [
+        0,
+        66
+      ],
+      "has_cargo": false,
+      "hp": 140.0,
+      "id": 42,
+      "kind": "siege_crew",
+      "mode": "idle",
+      "seat": 1,
+      "selected": false,
+      "team": 0,
+      "world": [
+        0.720000028610229,
+        0.0,
+        56.1000022888184
+      ],
+      "yaw": 0.0
+    }
+  ],
+  "actual_pass_lines": 570,
+  "actual_previous_rig_meta_error_lines": 13,
+  "actual_static_ram_geometry": {
+    "actual_cell": [
+      66,
+      0
+    ],
+    "clips": [],
+    "id": 41,
+    "kind": "siege_crew",
+    "meshes": 1,
+    "skins": 0,
+    "source_native_role": true,
+    "triangles": 7304
+  },
+  "actual_unchanged_current_fog_camera_cells": true,
+  "artifact": 17900702357,
+  "exact_candidate_bridge_sha256": "e569f4c6ed0d2cd1c13af5dbb78d58f401bfa3e1c599acfce89aad98d44881b0",
+  "job": 160523535182,
+  "outer_bytes": 1240324,
+  "outer_sha256": "f49f2f9997a312fb66f76b85d4bf0ffb062dfc117b6cd1be67fe2c15c5c012e7",
+  "prior_original_packet_sha256": "4d23c0945c12cbf75dea34be9fbc24c8908bcc9738de4020035a735824256bcd",
+  "prior_original_receipt_sha256": "283d9bc5c0cd00e0959ee5e87df41dc8cbfdd1f7c030ea1dbd2b1c4a6cbaa603",
+  "public": false,
+  "raw_browser_play": false,
+  "run": 51919622916,
+  "schema": "vc-independent-actual-static-ram-wire-guard/1",
+  "source_guard_manifest_sha256": "59047f238fe42bc4f10eaea8962d82bc28ec091d3013c68325e2797d33d46a07",
+  "source_normalization": [
+    "session",
+    "sequence",
+    "opaque hud button token",
+    "actual AnimationPlayer.phase only"
+  ],
+  "strict_no_errors": true,
+  "webgpu_rendered": false
+}

@@ -1,0 +1,75 @@
+name: Actual WebGPU genuine paid static siege and farm workshop private native-state visual
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-current-paid-advanced-siege-webgpu-v1b/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-current-paid-advanced-siege-webgpu-v1b
+  cancel-in-progress: false
+jobs:
+  actual-webgpu-armour:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 55
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private activation marker and previous genuine native/visual evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-current-paid-advanced-siege-webgpu-v1b/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-current-paid-advanced-siege-webgpu-v1b
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          H=lambda n:hashlib.sha256(Path(n).read_bytes()).hexdigest();p=json.loads(Path('approved.json').read_bytes());assert p['schema']=='vc-private-actual-webgpu-paid-siege-activation/1b' and p['private'] and not p['public'] and not p['playable'] and p['checksum_manifest_sha256']==H('SHA256SUMS') and p['actual_armour_native_pins']==H('independent-armour-native-stage-pin.json')=='5d8de37011a69a3a2647652589d359cc04c3648ec7cd763e2539e4035cdd8cae' and p['actual_market_visual_audit']==H('independent-actual-market-gpu-audit.json')=='c92c8dc978e4eab21de65e24d9b187e6634710d9852d3c75e2ddf80e19afffcc' and p['actual_prior_siege_stock_gate_hold']==H('independent-actual-siege-webgpu-finite-stock-HOLD.json')=='c9e6190bdfc1fb2ed13fde0652c0c62fc211fbbc824a98bec747e1f134367329' and p['actual_static_guard_native_proof']==H('independent-actual-static-ram-wire-guard.json')=='96a97f734ea6e99dd3b5cc6388af9f3451af4abb52124ccebd2117c32f448d87' and p['actual_prior_crlf_hold']==H('independent-actual-armour-prebrowser-hold.json')=='2a276e3572265363d78be8a15750b4b8c9171f56c40e1942601aca2036b0c66b'
+          PY
+      - name: Verify prior actual materialized transfer and immutable genuine native packet
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-current-paid-advanced-siege-webgpu-v1b/run-hosted-windows-gpu-prep.sh "$RUNNER_TEMP/paid-siege-gpu-art"
+      - name: Exact admitted signed Chrome actual WebGPU genuine native static ram and paid farm workshop exact source
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-current-paid-advanced-siege-webgpu-v1b/run-hosted-windows-gpu-pairs.ps1 -Source .github/vc-artifact/civic-crossroads-current-paid-advanced-siege-webgpu-v1b -Out (Join-Path $env:RUNNER_TEMP 'paid-siege-gpu-art')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-actual-webgpu-paid-siege-v1b-private
+          path: |
+            ${{ runner.temp }}/paid-siege-gpu-art/actual-stock-chrome.json
+            ${{ runner.temp }}/paid-siege-gpu-art/actual-gpu-source-binding.json
+            ${{ runner.temp }}/paid-siege-gpu-art/actual-native-input-binding.json
+            ${{ runner.temp }}/paid-siege-gpu-art/actual-asset-binding.json
+            ${{ runner.temp }}/paid-siege-gpu-art/native/actual-armour-packet.json
+            ${{ runner.temp }}/paid-siege-gpu-art/native/actual-armour-stage.json
+            ${{ runner.temp }}/paid-siege-gpu-art/native/actual-armour-native.png
+            ${{ runner.temp }}/paid-siege-gpu-art/siege-render/actual/receipt.json
+            ${{ runner.temp }}/paid-siege-gpu-art/siege-render/actual/*.png
+            ${{ runner.temp }}/paid-siege-gpu-art/siege-render/*.log
+            ${{ runner.temp }}/paid-siege-gpu-art/siege-render/*.exit
+            ${{ runner.temp }}/paid-siege-gpu-art/actual-armour-admission-pins.txt
+            ${{ runner.temp }}/paid-siege-gpu-art/role-assets/extended-role-source-derivatives.json
+            ${{ runner.temp }}/paid-siege-gpu-art/siege-native/actual-native-packet.json
+            ${{ runner.temp }}/paid-siege-gpu-art/siege-native/receipt.json
+            ${{ runner.temp }}/paid-siege-gpu-art/siege-native/actual-native-same-state.png
+            ${{ runner.temp }}/paid-siege-gpu-art/actual-siege-native-binding.json
+            ${{ runner.temp }}/paid-siege-gpu-art/actual-siege-catalog-pins.txt
+            ${{ runner.temp }}/paid-siege-gpu-art/transfer/assets/advanced-settlement/actual-current-farm-crops.json
+          if-no-files-found: warn
+          retention-days: 14

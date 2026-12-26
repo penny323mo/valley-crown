@@ -1,0 +1,70 @@
+{
+  "schema": "vc-current-advanced-paid-static-source-cpu-sat/1",
+  "actual_source_native_packet_sha256": "4d23c0945c12cbf75dea34be9fbc24c8908bcc9738de4020035a735824256bcd",
+  "actual_tick": 3100,
+  "actual_occupied_source_rows": [
+    {
+      "id": 12,
+      "kind": "farm",
+      "actual_current_cells": 25,
+      "actual_source_triangles": 252,
+      "actual_authored_ground_triangles": 4,
+      "actual_outside_triangles": 0,
+      "source_sha256": "b2da39f0ccbd584bdb4f13a14d5b79f971808d14235efb521ada157fee65d96b",
+      "exact_native_scale": 1,
+      "actual_native_position": [
+        68.8499984741211,
+        0,
+        -5.95000028610229
+      ]
+    },
+    {
+      "id": 13,
+      "kind": "farm",
+      "actual_current_cells": 25,
+      "actual_source_triangles": 252,
+      "actual_authored_ground_triangles": 4,
+      "actual_outside_triangles": 0,
+      "source_sha256": "b2da39f0ccbd584bdb4f13a14d5b79f971808d14235efb521ada157fee65d96b",
+      "exact_native_scale": 1,
+      "actual_native_position": [
+        -5.95000028610229,
+        0,
+        68.8499984741211
+      ]
+    },
+    {
+      "id": 16,
+      "kind": "siege_workshop",
+      "actual_current_cells": 21,
+      "actual_source_triangles": 2053,
+      "actual_authored_ground_triangles": 0,
+      "actual_outside_triangles": 0,
+      "source_sha256": "ce1c27ae3ea7a893dd04b121a56a7589e614fe7bcf6a16d7f11d18ad0ccf08d3",
+      "exact_native_scale": 0.36,
+      "actual_native_position": [
+        53.5500030517578,
+        0,
+        11.0500001907349
+      ]
+    },
+    {
+      "id": 17,
+      "kind": "siege_workshop",
+      "actual_current_cells": 21,
+      "actual_source_triangles": 2053,
+      "actual_authored_ground_triangles": 0,
+      "actual_outside_triangles": 0,
+      "source_sha256": "ce1c27ae3ea7a893dd04b121a56a7589e614fe7bcf6a16d7f11d18ad0ccf08d3",
+      "exact_native_scale": 0.36,
+      "actual_native_position": [
+        11.0500001907349,
+        0,
+        53.5500030517578
+      ]
+    }
+  ],
+  "actual_source_geometry_verified": true,
+  "native_render_or_gpu": false,
+  "public": false
+}
