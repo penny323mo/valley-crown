@@ -1,0 +1,46 @@
+{
+  "actual_artifact_id": 17906911026,
+  "actual_artifact_sha256": "883d4984cd340e0f7691dcca335ecf8d5f628ef401bfe06ed3183f42b3207d3e",
+  "actual_browser_terminal_hold": true,
+  "actual_console_shader_error_count": 0,
+  "actual_errors": [
+    "AssertionError [ERR_ASSERTION]: actual native viewport disabled before world reconstruction, no old camera mask/startup lease used"
+  ],
+  "actual_exact_raw_signed_model_id": "-9223371761926535091",
+  "actual_first_timber_bridge": {
+    "oldDraw": null,
+    "oldDrawProfile": "",
+    "oldStartupProfile": null,
+    "profile": "r264-viewport-3d-authority-probe-v1",
+    "sequence": 3,
+    "session": 1,
+    "tick": 1
+  },
+  "actual_integrated_three_not_reached": true,
+  "actual_job_id": 160567830756,
+  "actual_log_sha256": "1ed51fc412726b25bb6b64c7cab45cc3d438515141053eaf96006c0cf732a3d2",
+  "actual_model_identity_unsafe_for_js_number": true,
+  "actual_native_viewport_initial_shader_recovery_scope_only": true,
+  "actual_old_camera_mask_not_used": true,
+  "actual_prior_signed_model_identity_gate_hold": true,
+  "actual_raw_three_not_reached": true,
+  "actual_receipt_sha256": "5db34a079313ff259355dfdc5bcd4c1f758f73bb1ca54267f0fe48fd265aed3d",
+  "actual_restore_not_reached": true,
+  "actual_run_id": 51933495171,
+  "actual_terminal_ui_only_png_sha256": "418dd3b40ab14af4a1a755b18bec2339c83391d698b2a33fdde2704a86d80ff1",
+  "actual_valid_viewport_before_native_world": {
+    "atMs": 1798280369736,
+    "event": {
+      "actual_disable_3d": true,
+      "actual_ms": 57695,
+      "model_id": -9223371761926535000,
+      "native_tick": 0,
+      "saved_disable_3d": false,
+      "stage": "before_native_world_rebuild"
+    },
+    "raw": "VC_VIEWPORT_3D_PROBE {\"actual_disable_3d\":true,\"actual_ms\":57695,\"model_id\":-9223371761926535091,\"native_tick\":0,\"saved_disable_3d\":false,\"stage\":\"before_native_world_rebuild\"}",
+    "stage": "native_raw_variantTimber4"
+  },
+  "public": false,
+  "schema": "vc-r264-actual-signed-model-id-browser-hold-v1"
+}
