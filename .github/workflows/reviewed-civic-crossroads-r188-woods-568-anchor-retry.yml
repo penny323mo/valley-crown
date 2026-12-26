@@ -1,0 +1,71 @@
+name: R188 actual private current woods WebGL2 568 exact anchor-only retry (not deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r188-woods-568-anchor-retry/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-private-webgpu
+  cancel-in-progress: false
+jobs:
+  woods-568-anchor-retry:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker and narrow actual anchor identity proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r188-woods-568-anchor-retry/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r188-woods-568-anchor-retry
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          p=json.loads(Path('approved.json').read_bytes());q=json.loads(Path('source-delta.json').read_bytes())
+          assert p['schema']=='vc-r188-private-568-actual-anchor-retry-marker/1' and p['private'] and not p['public']
+          assert p['checksum_manifest_sha256']==h('SHA256SUMS') and p['source_delta_sha256']==h('source-delta.json')
+          assert q['failed_r188_artifact_id']==17892303176 and q['prior_r187_actual_fifth_crops_exact_pixel_match'] and q['runtime_only_changed_file']=='anchors-568-actual.json'
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 67f0527324661b18cdc4f0ccd0ec08219ae1b4b3
+          path: original-r188-pin
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9129f1e4b8564974316a47bd54687aaa7bab3a47
+          path: original-r187-pin
+          persist-credentials: false
+      - name: Original exact R188 art-only runtime; one actual 568 anchor identity correction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r188-woods-568-anchor-retry/run-retry.sh "$GITHUB_WORKSPACE/original-r188-pin/.github/vc-artifact/civic-crossroads-r188-woods-webgl2-art-only" "$GITHUB_WORKSPACE/original-r187-pin/.github/vc-artifact/civic-crossroads-r187-tevy-current-game" "$RUNNER_TEMP/r188-woods-retry-actual" "$RUNNER_TEMP/r188-woods-retry-runtime"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r188-actual-current-woods-webgl2-568-exact-anchor-retry-private-not-public
+          path: |
+            ${{ runner.temp }}/r188-woods-retry-runtime/source/retry-overlay-receipt.json
+            ${{ runner.temp }}/r188-woods-retry-actual/artifact-meta.json
+            ${{ runner.temp }}/r188-woods-retry-actual/run-meta.json
+            ${{ runner.temp }}/r188-woods-retry-actual/job-meta.json
+            ${{ runner.temp }}/r188-woods-retry-actual/actual-assets/verified-assets.json
+            ${{ runner.temp }}/r188-woods-retry-actual/actual-current-woods-art-only-summary.json
+            ${{ runner.temp }}/r188-woods-retry-actual/actual.log
+            ${{ runner.temp }}/r188-woods-retry-actual/actual.exit
+            ${{ runner.temp }}/r188-woods-retry-actual/actual/receipt.json
+            ${{ runner.temp }}/r188-woods-retry-actual/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14
