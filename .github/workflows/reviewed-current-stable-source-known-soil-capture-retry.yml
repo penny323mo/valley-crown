@@ -1,0 +1,64 @@
+name: Current guarded native stable all source capture known soil retry
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-current-stable-source-known-soil-capture-retry/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-stable-source-known-soil-capture-retry
+  cancel-in-progress: false
+jobs:
+  native-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact additive fixture and actual guarded donor pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          Q=.github/vc-artifact/civic-crossroads-current-stable-source-known-soil-capture-retry
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$Q/approved.json" ]]
+          (cd "$Q"; sha256sum -c SHA256SUMS)
+          python - "$Q" <<'PY'
+          from pathlib import Path
+          import json,hashlib,sys
+          q=Path(sys.argv[1]);p=json.loads((q/'approved.json').read_bytes());h=lambda n:hashlib.sha256((q/n).read_bytes()).hexdigest()
+          assert p['schema']=='vc-current-stable-source-known-soil-capture-retry/1' and p['private'] and not p['public'] and not p['playable'] and p['checksum_manifest_sha256']==h('SHA256SUMS') and p['actual_guard_candidate_audit_sha256']==h('independent-actual-audit.json') and p['prior_actual_known_soil_source_hold_sha256']==h('prior-actual-known-soil-source-hold.json') and p['actual_cpu_source_port_sha256']==h('actual-source-fit-cpu.json')
+          PY
+      - name: Exact ordinary native paid fixture or actual current source acquisition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-current-stable-source-known-soil-capture-retry/run-hosted.sh "$RUNNER_TEMP/actual-native"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-stable-source-known-soil-capture-retry-private
+          path: |
+            ${{ runner.temp }}/actual-native/artifact-meta.json
+            ${{ runner.temp }}/actual-native/run-meta.json
+            ${{ runner.temp }}/actual-native/job-meta.json
+            ${{ runner.temp }}/actual-native/results/packer.log
+            ${{ runner.temp }}/actual-native/results/overlay.sha256
+            ${{ runner.temp }}/actual-native/results/actual-*/receipt.json
+            ${{ runner.temp }}/actual-native/results/actual-*/actual.log
+            ${{ runner.temp }}/actual-native/results/actual-*/actual.exit
+            ${{ runner.temp }}/actual-native/results/actual-*/actual-native-before-paid.png
+            ${{ runner.temp }}/actual-native/results/actual-*/horse-*.json
+            ${{ runner.temp }}/actual-native/results/actual-*/horse-*.png
+            ${{ runner.temp }}/actual-native/results/actual-*/stable-actual-*.json
+            ${{ runner.temp }}/actual-native/results/actual-*/stable-actual-*.png
+            ${{ runner.temp }}/actual-native/results/actual-*/stable-current-*.glb
+            ${{ runner.temp }}/actual-native/results/actual-*/stable-current-*-source.json
+            ${{ runner.temp }}/actual-native/results/actual-*/stable-current-*-source-shader-*.gdshader
+            ${{ runner.temp }}/actual-native/results/actual-*/stable-current-*-shader-*.png
+            ${{ runner.temp }}/actual-native/results/actual-*/actual-strict-cleanup-log.json
+          if-no-files-found: warn
+          retention-days: 14

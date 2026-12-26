@@ -1,0 +1,32 @@
+{
+  "schema": "vc-actual-native-paid-construction-soil-cpu-source/1",
+  "actual_source_glb_triangles": 444,
+  "actual_shader_nodes_ported": 1,
+  "actual_source_mask_cells": 21,
+  "actual_source_geometry_rows": [
+    {
+      "name": "StableSource_000",
+      "triangles": 84,
+      "bad": 0,
+      "material": "VC_ACTUAL_NATIVE_CONSTRUCTION_SOIL_PORT"
+    },
+    {
+      "name": "StableSource_001",
+      "triangles": 288,
+      "bad": 0,
+      "material": ""
+    },
+    {
+      "name": "StableSource_002",
+      "triangles": 72,
+      "bad": 0,
+      "material": ""
+    }
+  ],
+  "actual_native_shader_sha256": "fb969da48d633b18d818f06f377b114d363ca98c2d6a3a72c2bfebfa498632eb",
+  "actual_native_earth_source_sha256": "25900218d94eaba1d7ab76b33ea9e342cebccf3c8a7d5f19c4737f7d2dc2eece",
+  "actual_halted": false,
+  "actual_gpu": false,
+  "actual_source_fit": true,
+  "public": false
+}
