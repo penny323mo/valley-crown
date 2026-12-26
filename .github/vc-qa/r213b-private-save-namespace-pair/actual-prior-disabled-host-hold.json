@@ -1,0 +1,12 @@
+{
+  "actual_original_error": [
+    "ERROR: No interface 'ValleyCrownRenderBridge' registered.",
+    "   at: get_interface (platform/web/javascript_bridge_singleton.cpp:301)"
+  ],
+  "actual_original_independent_audit_sha256": "e41ec14b62a359c99aa0dc5cc4c75b7254761dae08ee7c2161f7311b733967d0",
+  "actual_original_job": 160487942926,
+  "actual_original_run": 51908455264,
+  "native_actual_prior_parity_retained": true,
+  "only_fixture_change": "explicit disabled bridge interface exact protocol, no render callbacks; actual namespace descriptor modes unchanged",
+  "public": false
+}
