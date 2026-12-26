@@ -1,0 +1,271 @@
+{
+  "actual_r236_bridge_preimage_sha256": "39ffdbfa60a0df99b0b597abd5fc6b1913c246aeb3d8ff4cd0c085a3259425aa",
+  "actual_r238_bridge_source_sha256": "dab02f02ddd00c1507a7ec8fc043cd5b2b0c6d97b5a165e7ed7073aab511258a",
+  "actual_r238_native_independent_audit_sha256": "fd6e44d8ff13cbcb7e251c13ca0023d597c0b26afda298713b90a73c4d62a96e",
+  "actual_r238_native_overlay_sha256": "3797abe7c88ae277955cf75a0a4611b5885663f0184be0888fce2ff70ea7dd9d",
+  "actual_r242_title_integration_pending": true,
+  "candidate_manifest_sha256": "3a17e921b30800b9365db1fc6f8cbe548fa459850659696f4e9bb55700294724",
+  "candidate_uid_sha256": "3b1cb56588c725072bcc3d99374f0c2d2e5d9884200f36f4042527d410871b6c",
+  "combined_bridge_source_sha256": "2183a39ed4fe0c880de38c752dd45f466674a2e439ec09b7a76aad1080a40a27",
+  "expected_existing_uid_distinct": 845,
+  "expected_future_pck_count": 1777,
+  "expected_future_uid_count": 857,
+  "expected_new_runtime_pack_entries": [
+    "frontier_riverwood_geometry_2p_v1.gd.remap",
+    "frontier_riverwood_geometry_2p_v1.gdc",
+    "frontier_riverwood_geometry_4p_v1.gd.remap",
+    "frontier_riverwood_geometry_4p_v1.gdc",
+    "frontier_riverwood_geometry_6p_v1.gd.remap",
+    "frontier_riverwood_geometry_6p_v1.gdc",
+    "frontier_riverwood_geometry_v1.gd.remap",
+    "frontier_riverwood_geometry_v1.gdc",
+    "frontier_v23_crossroads_riverwood_ai.gd.remap",
+    "frontier_v23_crossroads_riverwood_ai.gdc",
+    "frontier_v23_crossroads_riverwood_initial.gd.remap",
+    "frontier_v23_crossroads_riverwood_initial.gdc",
+    "frontier_v23_crossroads_riverwood_match.gd.remap",
+    "frontier_v23_crossroads_riverwood_match.gdc",
+    "frontier_v23_crossroads_riverwood_match_checkpoint.gd.remap",
+    "frontier_v23_crossroads_riverwood_match_checkpoint.gdc",
+    "frontier_v23_crossroads_riverwood_product_save_scope.gd.remap",
+    "frontier_v23_crossroads_riverwood_product_save_scope.gdc",
+    "frontier_v23_crossroads_riverwood_product_slot.gd.remap",
+    "frontier_v23_crossroads_riverwood_product_slot.gdc",
+    "frontier_v23_crossroads_riverwood_product_view_checkpoint.gd.remap",
+    "frontier_v23_crossroads_riverwood_product_view_checkpoint.gdc",
+    "frontier_v23_crossroads_riverwood_session.gd.remap",
+    "frontier_v23_crossroads_riverwood_session.gdc"
+  ],
+  "expected_replacements": [
+    "frontier_v15_civic_crossroads_product_landscape_view.gd",
+    "frontier_v15_civic_crossroads_product_player_view.gd",
+    "frontier_v15_civic_crossroads_product_preview_view.gd",
+    "frontier_v15_civic_crossroads_product_title_view.gd",
+    "frontier_v15_crossroads_ridge.gd",
+    "frontier_v19_civic_crossroads_product_geometry_scope.gd",
+    "frontier_v19_civic_crossroads_product_versions.gd",
+    "frontier_v19_timber_gate_forecourt.gd",
+    "frontier_v21_crossroads_webgpu_bridge.gd"
+  ],
+  "expected_runtime_changed_gdc": [
+    "frontier_v15_civic_crossroads_product_landscape_view.gdc",
+    "frontier_v15_civic_crossroads_product_player_view.gdc",
+    "frontier_v15_civic_crossroads_product_preview_view.gdc",
+    "frontier_v15_civic_crossroads_product_title_view.gdc",
+    "frontier_v15_crossroads_ridge.gdc",
+    "frontier_v19_civic_crossroads_product_geometry_scope.gdc",
+    "frontier_v19_civic_crossroads_product_versions.gdc",
+    "frontier_v19_timber_gate_forecourt.gdc",
+    "frontier_v21_crossroads_webgpu_bridge.gdc"
+  ],
+  "expected_v4_source_additions": [
+    "frontier_riverwood_geometry_2p_v1.gd",
+    "frontier_riverwood_geometry_4p_v1.gd",
+    "frontier_riverwood_geometry_6p_v1.gd",
+    "frontier_riverwood_geometry_v1.gd",
+    "frontier_v23_crossroads_riverwood_ai.gd",
+    "frontier_v23_crossroads_riverwood_initial.gd",
+    "frontier_v23_crossroads_riverwood_match.gd",
+    "frontier_v23_crossroads_riverwood_match_checkpoint.gd",
+    "frontier_v23_crossroads_riverwood_product_save_scope.gd",
+    "frontier_v23_crossroads_riverwood_product_slot.gd",
+    "frontier_v23_crossroads_riverwood_product_view_checkpoint.gd",
+    "frontier_v23_crossroads_riverwood_session.gd"
+  ],
+  "future_combined_actual_native_pending": true,
+  "future_r236_actual_official_artifact_pending": true,
+  "future_r236_source_manifest_sha256": "c62e75c932d0cb1f55f8642f5826048d5ab5b4d8e89bcd4a4490d04e13b480ee",
+  "new_uid_engine_roundtrip_pending": true,
+  "old_controller_source_unchanged": true,
+  "old_namespace_storage_unchanged_R236": true,
+  "old_native_draw_bridge_reconstructs_exact_future_R236_without_R238_additions": true,
+  "public": false,
+  "runtime_rows": {
+    "frontier_riverwood_geometry_2p_v1.gd": {
+      "kind": "add",
+      "new_git_blob": "3f7e03187845acf6d8d3c6942e7467fb6664ec61",
+      "new_sha256": "f82c238aa387a026e022033618ec36342dabb71b367bd0549cefaf93941b9e42"
+    },
+    "frontier_riverwood_geometry_2p_v1.gd.uid": {
+      "kind": "add",
+      "new_git_blob": "246f6091ff8bc39562da42080795839bcb5ef2ee",
+      "new_sha256": "3a2e68a06eccb5c8220baa2cbc470901e21134221b003915e328980e1946b57e"
+    },
+    "frontier_riverwood_geometry_4p_v1.gd": {
+      "kind": "add",
+      "new_git_blob": "1aa9301b4798c1edff9bb7eda42a418157827ab3",
+      "new_sha256": "5bb72eddef9336d45244ee554289748fea6b581ce1507f6d542641a874774ab0"
+    },
+    "frontier_riverwood_geometry_4p_v1.gd.uid": {
+      "kind": "add",
+      "new_git_blob": "6cc1bd9be6db601e6b5b3309731d526d6d40a205",
+      "new_sha256": "1169990df2500dcddf834599e5cf612be2bf1a1594ab778cdee7dd6d793fa8dc"
+    },
+    "frontier_riverwood_geometry_6p_v1.gd": {
+      "kind": "add",
+      "new_git_blob": "0a0e87c83b858b33218d5cf8ee36bb2c1ffcad85",
+      "new_sha256": "1da281dffc29c12a3211d080a76a6b22a0858b43b78e03f3527bfa5540fe281c"
+    },
+    "frontier_riverwood_geometry_6p_v1.gd.uid": {
+      "kind": "add",
+      "new_git_blob": "93bc4cf3270758c0b28964502b16196983a6a59e",
+      "new_sha256": "d1bcae81695ae893b518249128332ef44d08273b7dc81f2e0d3aead96cab30f8"
+    },
+    "frontier_riverwood_geometry_v1.gd": {
+      "kind": "add",
+      "new_git_blob": "f3afc7379b667efe0076a877beabd151e60eed93",
+      "new_sha256": "636297e9c1367e3bf24bad1060d9cb0ad79f0d747232d7265b274926768ddc19"
+    },
+    "frontier_riverwood_geometry_v1.gd.uid": {
+      "kind": "add",
+      "new_git_blob": "91bdab9064cb4a50e417ff2cbd8706e6ce200227",
+      "new_sha256": "1ec81868b879ca44f2d43ec9f5909d62faa1a6b4fd354e7bd8114e5423f31547"
+    },
+    "frontier_v15_civic_crossroads_product_landscape_view.gd": {
+      "kind": "replace",
+      "new_git_blob": "ec53b79e0756e59ee125922e2be0979b51494dbc",
+      "new_sha256": "37953a2143f5cf50fdb1200036954bf9fc1d1a8b92d57ca714a2547ea0d84d26",
+      "preimage_git_blob": "e1408612faa2763d889beaa0d0969958bace1265",
+      "preimage_sha256": "ed9419d3c7a94e17e5336843bc8622b1b0bf4667635574636f6ede0b9e288c12"
+    },
+    "frontier_v15_civic_crossroads_product_player_view.gd": {
+      "kind": "replace",
+      "new_git_blob": "1256e99ff9687fcb5431fea7b0e4a7e0fde3fa24",
+      "new_sha256": "660fe562b0824f1dbddaea06bc1dabc900dc255c7b6fe1e86acff027e0b9cbff",
+      "preimage_git_blob": "647d634db2d4859c28a437eb329932441456c7fb",
+      "preimage_sha256": "41282d56c948118464daa51ab211b29095edbf05f2ce93f715e92aa1e5c4c5d9"
+    },
+    "frontier_v15_civic_crossroads_product_preview_view.gd": {
+      "kind": "replace",
+      "new_git_blob": "bc2d1e059c401e6decf230618db5156f619e3141",
+      "new_sha256": "406b31c1ee2b756f1da0da5cd5d4056633f1a1f13ff97c4112d25dc781acc2ac",
+      "preimage_git_blob": "32f8562d51581ae3464f5277d296825501a00f94",
+      "preimage_sha256": "42e5db3d64f4b0a484cdb6edc4aea9488118a3091b26c701241431ef2d561815"
+    },
+    "frontier_v15_civic_crossroads_product_title_view.gd": {
+      "kind": "replace",
+      "new_git_blob": "8dde8f56adeec9aa73fd2e09bac248e828854111",
+      "new_sha256": "3c49762bd7dda1624ceb5a738a5c6d0791bc5e8294d2726fc3f2de5fb800969d",
+      "preimage_git_blob": "15021f9745518b3e6709f0ddeb9fc884b0d57433",
+      "preimage_sha256": "743244389879c53990d9f0f76d2eeedc4c820cb0b2b3af1d6f0e2da74c2ee802"
+    },
+    "frontier_v15_crossroads_ridge.gd": {
+      "kind": "replace",
+      "new_git_blob": "d3c7d6322c35ad447cca27e8b0b5adf9357f6dd7",
+      "new_sha256": "7d3c1243383270681cf989a6237d225bac8017133f6122aefec0a4d5a7e734ac",
+      "preimage_git_blob": "f41b269830663f227b250f6c9965d1f6def80738",
+      "preimage_sha256": "793dd61c0d06d935af0bcea917424021ad8a188f871a6f3ec577a116262b86e1"
+    },
+    "frontier_v19_civic_crossroads_product_geometry_scope.gd": {
+      "kind": "replace",
+      "new_git_blob": "79b90bccc33d97107b6271f6523da3eca571dd47",
+      "new_sha256": "db9348fdf3f579dd8eeb3815c801124d2e9148f57867f5945b23f09641a961d8",
+      "preimage_git_blob": "e4d823fffb7f3ec6685326a99f445f8428cc5788",
+      "preimage_sha256": "75b4fd6b4f30bcd20b49b18d2394ef4521f2a0614317afe3b7bb9bef70d6e067"
+    },
+    "frontier_v19_civic_crossroads_product_versions.gd": {
+      "kind": "replace",
+      "new_git_blob": "b08923ea7cb8efd55342a6004fe893d6a359b9f6",
+      "new_sha256": "b70d0f95746336b1c683d59b4bd8ef8b1954659a18005e92a753d43fc4079a90",
+      "preimage_git_blob": "3b94e51b9013869dfb42fb7304798810ed77b567",
+      "preimage_sha256": "102005e794959ea4b2cc80b5634d0e88e91269d22fb86b11c8be0dadd827ec7d"
+    },
+    "frontier_v19_timber_gate_forecourt.gd": {
+      "kind": "replace",
+      "new_git_blob": "2adf2b70e5458a653a018b11c0f55110643e25e2",
+      "new_sha256": "3a34cdb3d7f1e5c51c41cc87c55a62c11f9b90ef3b9b6109b60e596b3a1b2c27",
+      "preimage_git_blob": "4849d4df0f4fd35d00626dd0c28bb64479e73a36",
+      "preimage_sha256": "49e8e3d6adcdfb037b930596fc527a2b1a1817f0aabe01e9501c1aa3fc35b5d2"
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "kind": "replace",
+      "new_git_blob": "44525b03dca98e1d8e47391c798954d8028e8df2",
+      "new_sha256": "2183a39ed4fe0c880de38c752dd45f466674a2e439ec09b7a76aad1080a40a27",
+      "preimage_git_blob": "784cdb05112e634542b2a23515c43d635ca02a91",
+      "preimage_sha256": "39ffdbfa60a0df99b0b597abd5fc6b1913c246aeb3d8ff4cd0c085a3259425aa"
+    },
+    "frontier_v23_crossroads_riverwood_ai.gd": {
+      "kind": "add",
+      "new_git_blob": "dc26731ab9a4685ded2e176b428878dbd2367b94",
+      "new_sha256": "95fee5a1e00be6d1041bf740c7b77bad3691c42640a20c3bfaf8b23fd1bb4d1a"
+    },
+    "frontier_v23_crossroads_riverwood_ai.gd.uid": {
+      "kind": "add",
+      "new_git_blob": "91be7cdfa7c384c556151133c387d26ca942b76f",
+      "new_sha256": "8e09faab8c4348fd98bfe16101d8970ccfc46557d1952652287dce4c7861db08"
+    },
+    "frontier_v23_crossroads_riverwood_initial.gd": {
+      "kind": "add",
+      "new_git_blob": "76385e13818c548f0f35c2779e89e78e80ab1fda",
+      "new_sha256": "7c3ebcb60ba7894229ca60054e17de4b3788d99001fbb646fecc966031e448fa"
+    },
+    "frontier_v23_crossroads_riverwood_initial.gd.uid": {
+      "kind": "add",
+      "new_git_blob": "efd66faf01e8ef8d0e48db82b319856de2f0af15",
+      "new_sha256": "7b41c004fb5cea1a6f4ceafc0f12ce2c15583c69a190076cd26d4921b0857a28"
+    },
+    "frontier_v23_crossroads_riverwood_match.gd": {
+      "kind": "add",
+      "new_git_blob": "002703d5bb4521e6280f443b69d5897dc64bb080",
+      "new_sha256": "38205873eae41ef0534412d11daa8e95fb760b60c640d94ccf7f696807dfbfe1"
+    },
+    "frontier_v23_crossroads_riverwood_match.gd.uid": {
+      "kind": "add",
+      "new_git_blob": "df8342a700c574e219ed2913d2f95221f076dc42",
+      "new_sha256": "b5d3d8b39cb6da52eabe1f730ce489cfe720caa16ca8e280897e1f88325c105c"
+    },
+    "frontier_v23_crossroads_riverwood_match_checkpoint.gd": {
+      "kind": "add",
+      "new_git_blob": "1a5ca4c3cf5786e96107938409bbe3f7e196cf72",
+      "new_sha256": "4dc6f5ba2d33e34fb38cf9a23c873a24687dd5aa8ed6db8e5c9bddb64bf96b1e"
+    },
+    "frontier_v23_crossroads_riverwood_match_checkpoint.gd.uid": {
+      "kind": "add",
+      "new_git_blob": "ed94be7bfcf979d8e5fa2e6ce4c23ffe8a47047f",
+      "new_sha256": "a68a7b732e11552527f7f85838c0b629dc2056e3720d8049b3a6a8495eda33a8"
+    },
+    "frontier_v23_crossroads_riverwood_product_save_scope.gd": {
+      "kind": "add",
+      "new_git_blob": "8e72dcfb08715158c1db4d6f5d38dc4c35309907",
+      "new_sha256": "c8661d85a594edcf737b6de3a88f824c452cc230468406767d0b07fb4c04b2cd"
+    },
+    "frontier_v23_crossroads_riverwood_product_save_scope.gd.uid": {
+      "kind": "add",
+      "new_git_blob": "9a654167b9ca92a2d50a4d0acc43659e70e9cf58",
+      "new_sha256": "e7be34488df68185baf8eb4dc3f3d5f4ed3d73d9c934b195a936792e8c866b24"
+    },
+    "frontier_v23_crossroads_riverwood_product_slot.gd": {
+      "kind": "add",
+      "new_git_blob": "4bb5620e06b5fe30b78e33575f886311be41a6f4",
+      "new_sha256": "a4bef2794fc5ece5839ecfdd5faba31bd9e6ec3ecd309ad035a3fbe9eb6cb3ba"
+    },
+    "frontier_v23_crossroads_riverwood_product_slot.gd.uid": {
+      "kind": "add",
+      "new_git_blob": "6a0312c6246457ad68b8896cd5544b6cafb52357",
+      "new_sha256": "e9a5bdc4980c9c1281d690e74cc4eec91b2fd051fed7364ca6183832c344b522"
+    },
+    "frontier_v23_crossroads_riverwood_product_view_checkpoint.gd": {
+      "kind": "add",
+      "new_git_blob": "bd60807c6fe489663216d3b8a01f6d8fe5d8e1ad",
+      "new_sha256": "4f20ec0d695901c89ef2740ec20d0c60b5d6cc6ae36747c727ceeedc1a3f6292"
+    },
+    "frontier_v23_crossroads_riverwood_product_view_checkpoint.gd.uid": {
+      "kind": "add",
+      "new_git_blob": "4f9a8bd3b1cc443b1d0e581c6c8b29c773ec34d7",
+      "new_sha256": "d408c087aaf0039fd228cde629be5e39e4dc7436169f506e53beba90eac531c4"
+    },
+    "frontier_v23_crossroads_riverwood_session.gd": {
+      "kind": "add",
+      "new_git_blob": "9f25fb434e8c6df6a2c0826ede1d7e0a062d0f80",
+      "new_sha256": "55c4f0c67d82e422e499c01d24514a640006d08835df49fc3d8cf141b4b87896"
+    },
+    "frontier_v23_crossroads_riverwood_session.gd.uid": {
+      "kind": "add",
+      "new_git_blob": "f4b36f6e75cd64c9987cd89b8a93e6c0bef8dd16",
+      "new_sha256": "25d1dde0b14ff1d85b564349bc1f07309f4395ca37084d6664522703f73fa52d"
+    }
+  },
+  "schema": "vc-r238-on-r236-future-official-source-candidate/1",
+  "source_count_after": 1784,
+  "source_count_before": 1760
+}
