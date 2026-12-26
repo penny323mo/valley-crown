@@ -1,0 +1,64 @@
+name: R252f exact hosted path retry actual private Riverwood v4 cold Web discovery
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r252f-v4-hosted-path-exact/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r252f-v4-hosted-path-exact
+  cancel-in-progress: false
+jobs:
+  actual-v4-private:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 35
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact separate private v4 activation only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r252f-v4-hosted-path-exact/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r252f-v4-hosted-path-exact
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          p=json.load(open('approved.json'));q=Path('../civic-crossroads-r252e-v4-private-live-cold');a=json.load(open(q/'actual-official-v4-pin.json'))
+          assert p['schema']=='vc-r252f-private-v4-host-path-exact-activation/1' and p['private'] and not p['public'] and not p['playable'] and p['sha256_manifest']==H('SHA256SUMS') and p['exact_prior_sha256_manifest']==H(q/'SHA256SUMS')=='a9c7f4e8fb627c8dd3bc4074bbbe9d5f2a55276666f0a4a3bb5d83f779790dc1' and p['actual_v4_pin_sha256']==H(q/'actual-official-v4-pin.json') and a['pack']['sha256']=='97e50e56c0c63f5d4a3e96639ad28487e7845742b784fc126b63b752ebc34c22'
+          PY
+      - name: Actual four artifact private v4 materialization including exact genuine prior disposable raw slots
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-r252f-v4-hosted-path-exact/run-hosted.sh "$RUNNER_TEMP/r252f-private-v4"
+      - name: Exact signed actual stock Chrome and genuine known raw anchors; HOLD when unreviewed
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-r252e-v4-private-live-cold/run-hosted.ps1 -Source .github/vc-artifact/civic-crossroads-r252e-v4-private-live-cold -Out (Join-Path $env:RUNNER_TEMP 'r252f-private-v4')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r252f-actual-private-v4-browser-discovery-HOLD-if-unreviewed
+          path: |
+            ${{ runner.temp }}/r252f-private-v4/*-meta.json
+            ${{ runner.temp }}/r252f-private-v4/actual-materialization.json
+            ${{ runner.temp }}/r252f-private-v4/actual-stock-chrome.json
+            ${{ runner.temp }}/r252f-private-v4/actual-browser.log
+            ${{ runner.temp }}/r252f-private-v4/actual-browser.exit
+            ${{ runner.temp }}/r252f-private-v4/actual/receipt.json
+            ${{ runner.temp }}/r252f-private-v4/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14
