@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "slug": "apple-tree",
+  "name": "Apple Tree",
+  "category": "trees",
+  "tags": [
+    "tree",
+    "apple",
+    "apple tree",
+    "fruit tree",
+    "orchard",
+    "broadleaf",
+    "deciduous",
+    "farm",
+    "garden",
+    "autumn",
+    "fruit",
+    "summer"
+  ],
+  "description": "Pruned orchard apple tree, about 5 m tall, in summer leaf and hung with ripe red apples. A short, gnarled trunk splits low into spreading limbs around an open centre, with a few windfalls on the ground below.",
+  "license": "CC0-1.0",
+  "version": 1,
+  "changes": "First release.",
+  "created": "2026-11-07",
+  "updated": "2026-11-07",
+  "units": "meters",
+  "up": "+Y",
+  "forward": "+Z",
+  "dimensions": {
+    "x": 5.88,
+    "y": 5.132,
+    "z": 5.707
+  },
+  "parts": [],
+  "animations": [],
+  "wind": true,
+  "preview": "/models/apple-tree/v1/preview.webp",
+  "files": [
+    {
+      "lod": 0,
+      "path": "/models/apple-tree/v1/lod0.glb",
+      "bytes": 3004044,
+      "sha256": "ff3495c993bdc682981760ad5cce0d3794c3d324015895553d60e1a405407adc",
+      "triangles": 42582
+    },
+    {
+      "lod": 1,
+      "path": "/models/apple-tree/v1/lod1.glb",
+      "bytes": 1200976,
+      "sha256": "876b9f6bd373dcbf7beb0bb9ce5aa28c6763908ecd012d1e9d495828c6ec67ec",
+      "triangles": 18156
+    },
+    {
+      "lod": 2,
+      "path": "/models/apple-tree/v1/lod2.glb",
+      "bytes": 482968,
+      "sha256": "d842a75ff1923e8558f028f36ff1bd48fe9209df06e5932aa30ec946e61ae100",
+      "triangles": 4398
+    }
+  ],
+  "versions": [
+    {
+      "version": 1,
+      "date": "2026-11-07",
+      "changes": "First release.",
+      "preview": "/models/apple-tree/v1/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/apple-tree/v1/lod0.glb",
+          "bytes": 3004044,
+          "sha256": "ff3495c993bdc682981760ad5cce0d3794c3d324015895553d60e1a405407adc",
+          "triangles": 42582
+        },
+        {
+          "lod": 1,
+          "path": "/models/apple-tree/v1/lod1.glb",
+          "bytes": 1200976,
+          "sha256": "876b9f6bd373dcbf7beb0bb9ce5aa28c6763908ecd012d1e9d495828c6ec67ec",
+          "triangles": 18156
+        },
+        {
+          "lod": 2,
+          "path": "/models/apple-tree/v1/lod2.glb",
+          "bytes": 482968,
+          "sha256": "d842a75ff1923e8558f028f36ff1bd48fe9209df06e5932aa30ec946e61ae100",
+          "triangles": 4398
+        }
+      ]
+    }
+  ]
+}
