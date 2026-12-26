@@ -1,0 +1,55 @@
+{
+  "actual_animation_fit_pass": false,
+  "actual_original_torso_core_source_vertices": 666,
+  "actual_torso_shell_core_vertices_inside": 666,
+  "actual_torso_shell_ellipse_max": 0.8688119849782805,
+  "actual_webgpu_visual_pass": false,
+  "candidate_bytes": 1515956,
+  "candidate_sha256": "5cef888219e05610f67e5ef029d81d6fbc5f4f5e39b17b844173ac5f9e969477",
+  "chest_local_bounds": [
+    [
+      -0.227,
+      -0.285,
+      -0.19
+    ],
+    [
+      0.227,
+      0.153,
+      0.179
+    ]
+  ],
+  "chest_vertices": 398,
+  "chest_weight_anchor_source_vertices": 871,
+  "extra_draws": 0,
+  "new_chest_triangles": 508,
+  "new_skin_weighted_garment_triangles": 700,
+  "new_skinned_skirt_triangles": 192,
+  "old_chest_triangles": 288,
+  "old_rigid_gear_binding_retired": true,
+  "original_binary_prefix_exact": true,
+  "original_clips": [
+    "attack",
+    "death",
+    "hit",
+    "idle",
+    "walk"
+  ],
+  "original_face_weapon_shield_geometry_and_body_skin_exact": true,
+  "original_helmet_candidate_exact": true,
+  "original_skin_joints": 25,
+  "public": false,
+  "schema": "vc-private-original-warden-articulated-gambeson-source/1",
+  "skirt_bind_bounds": [
+    [
+      -0.22706946730613708,
+      0.824999988079071,
+      -0.23223775625228882
+    ],
+    [
+      0.22706946730613708,
+      1.0920000076293945,
+      0.18098776042461395
+    ]
+  ],
+  "source_sha256": "6bf2b4d3dc0a4346f74b9b9a13031dd8cf4ab2cc8124e7a150b804a4938871bb"
+}
