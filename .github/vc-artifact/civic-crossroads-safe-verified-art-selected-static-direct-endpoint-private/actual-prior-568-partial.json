@@ -1,0 +1,39 @@
+{
+  "actual_artifact_id": 17911996554,
+  "actual_clean_errors": false,
+  "actual_combined_art_live_opening": true,
+  "actual_combined_static_materialization": true,
+  "actual_complete": false,
+  "actual_direct_arrival": true,
+  "actual_errors": [
+    "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(z&&z.mode===\"idle\"&&Math.hypot(...z.world.map((n,i)=>n-a.world[i]))<=.025)\n\n    at Object.fullRawStatic (D:\\a\\valley-crown\\valley-crown\\.github\\vc-artifact\\civic-crossroads-safe-verified-art-selected-static-direct-lf-private\\full-raw-static-controls.cjs:50:531)\n    at async D:\\a\\valley-crown\\valley-crown\\.github\\vc-artifact\\civic-crossroads-safe-verified-art-selected-static-direct-lf-private\\run-static-no-injection.cjs:41:247"
+  ],
+  "actual_full_paid_scope": false,
+  "actual_http_exact_allowed_count": 115,
+  "actual_job_conclusion": "failure",
+  "actual_job_id": 160609912043,
+  "actual_original_png_sha256": {
+    "01-actual-static-new-three-opening.png": "66c6f3c0b782e7d9bd7f047a58547dfed72202f865f1b0c393af33a888d5f203",
+    "02-actual-static-selected.png": "60e71a19a0e97b0aee8dce87f7c0bde7899630ea545fbcdafc8ff096156ede34",
+    "03-actual-static-direct-arrival.png": "a8f4587dfd968579374ffb2c65133fd9cc865bf4df75969d7ee3d967b584ca23",
+    "04-actual-static-camera.png": "fd0709bf055091c86a22f381b8d0ceb8ef202fac7e77fc5716c3c8e10175c633"
+  },
+  "actual_outer": {
+    "bytes": 1098228,
+    "sha256": "c33156cf7de4323a33e8b72f7823ae0f3dab2b7dac275569a18540df2af4a7fb"
+  },
+  "actual_physical_camera": true,
+  "actual_private_static_materialization": true,
+  "actual_receipt_sha256": "5abe5762ee14d214aa972da60f855a1031b298875766e6dd2dd98d01070f2e1b",
+  "actual_run_id": 51946937981,
+  "actual_stable_raw_selection": true,
+  "actual_title_raw": true,
+  "actual_webgpu_owned_pause_resume": true,
+  "physical_iphone": false,
+  "public": false,
+  "schema": "vc-safe-current-verified-art-selected-independent-actual-static-direct-v1",
+  "viewport": [
+    568,
+    320
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "actual_artifact_id": 17912620181,
+  "actual_clean_errors": false,
+  "actual_combined_art_live_opening": true,
+  "actual_combined_static_materialization": true,
+  "actual_complete": false,
+  "actual_direct_arrival": true,
+  "actual_errors": [
+    "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(group.passive.length===2&&group.passive[0].type===\"pointerdown\"&&group.passive[1].type===\"pointerup\"&&physical(group.passive[0],box.steps[0],box)&&physical(group.passive[1],box.steps[3],box))\n\n    at Object.fullRawStatic (D:\\a\\valley-crown\\valley-crown\\.github\\vc-artifact\\civic-crossroads-safe-verified-art-selected-static-direct-lf-private\\full-raw-static-controls.cjs:50:103)\n    at async D:\\a\\valley-crown\\valley-crown\\.github\\vc-artifact\\civic-crossroads-safe-verified-art-selected-static-direct-lf-private\\run-static-no-injection.cjs:41:247"
+  ],
+  "actual_full_paid_scope": false,
+  "actual_http_exact_allowed_count": 115,
+  "actual_job_conclusion": "failure",
+  "actual_job_id": 160609911797,
+  "actual_original_png_sha256": {
+    "01-actual-static-new-three-opening.png": "e47fa75149c96773a5ec2cafd79785fbeb2ffc872155bfa3ffc86245b70a95ec",
+    "02-actual-static-selected.png": "b2f9e28145f3d4622a793332ae3a357e2f7cb974a5977aa2d73eaffc2a621e14",
+    "03-actual-static-direct-arrival.png": "c788246a3c19b3ee4b4f3cd1e8a03c385859d3a66c8c5cb909e95b0bdaeb6368",
+    "04-actual-static-camera.png": "acfa859feea0f5d45335b9280db065001eabb5baa95d02ace09241d320ba93db"
+  },
+  "actual_outer": {
+    "bytes": 1769756,
+    "sha256": "1f02471d826be4c6124f3670f1c1e5c277df0cab3c6aa11f1b38492c8f541ba4"
+  },
+  "actual_physical_camera": true,
+  "actual_private_static_materialization": true,
+  "actual_receipt_sha256": "4bdd6d6fa8f85c8f6b76e04bc004524dfdaa1919207049fcef7450314710df3a",
+  "actual_run_id": 51946937981,
+  "actual_stable_raw_selection": true,
+  "actual_title_raw": true,
+  "actual_webgpu_owned_pause_resume": true,
+  "physical_iphone": false,
+  "public": false,
+  "schema": "vc-safe-current-verified-art-selected-independent-actual-static-direct-v1",
+  "viewport": [
+    844,
+    390
+  ]
+}

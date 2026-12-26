@@ -1,0 +1,111 @@
+{
+  "actual_art_independent_source_gate_sha256": "989adb87027dde87e2fb3eb919d98fa5219defcdbe5c518261bdf600f1330597",
+  "actual_art_pair_receipt_sha256": "2d15fb8032a1e92af5a85745c35cc87a815783e03a1e31e3db1c6489a850b75f",
+  "actual_new_combined_close_camera_qualified": false,
+  "actual_new_combined_deck_qualified": false,
+  "actual_new_combined_live_qualified": false,
+  "actual_new_combined_paid_cold_qualified": false,
+  "actual_prior_art_and_selected_ui_only": true,
+  "actual_safe_baseline_materialization_sha256": "43d2e7412c0772ce059d433dce1b799822ef7166093eb09c78812872fef526ca",
+  "actual_safe_pck_sha256": "4b640fb6906ae729add63a7810a98f1c98f1e1125fedc46424d3dca71ef017c4",
+  "actual_ui_selected_visual_pair_sha256": "b093173676173ece37bf95a4fd34a591386ea54055a4362c55854c0e14085a6b",
+  "base_files": 679,
+  "candidate_files": 683,
+  "namespace": "vc-three-v1",
+  "overlay": {
+    "index.html": {
+      "bytes": 6107,
+      "old_sha256": "10ec132763912c4621afb6c012fb145283d5930ea7d53991d59b01a7bb901c02",
+      "scope": "exact prior static shell with explicit premium selected stylesheet only",
+      "sha256": "19e6f741e0163f759299e52cd7afc0955bb2c7e4943310c7cbfe609d067e4746"
+    },
+    "runtime/battle-console-portraits.mjs": {
+      "bytes": 22249,
+      "old_sha256": "05e7dcc92d78771ec8c33a8713a1aeeb9377e8523a41bcb648efd556aae6fd3f",
+      "scope": "selected worker inspector/minimap only, explicit closed-deck visual scope; exact original command and lifecycle handlers",
+      "sha256": "56d2fbce71b45385976ab9f9dae546ab525dc6d310cd5281d627b0a011052eaa"
+    },
+    "runtime/current-nonwood-stock-pilot.mjs": {
+      "bytes": 14371,
+      "old_sha256": "afb1a7829475ebb1114bd963be73346452722602eeb12bcbc9ce7c629cc5ead3",
+      "scope": "exact actual combined art module",
+      "sha256": "51e5ff3e290f0c9fac44a1e392506d13b1893ad5651ee65e886fc2ab8871fcd4"
+    },
+    "runtime/current-terrain-pbr-r193.mjs": {
+      "bytes": 13224,
+      "old_sha256": "011a6ff172050ee190c91a84c7111ac13d73467d8401ade3169559a1fb92f158",
+      "scope": "exact actual combined art module",
+      "sha256": "ac418f06a334c9fa3fc917cd53b87e508024b7f0e46c74090368f694bfbe233b"
+    },
+    "runtime/current-terrain-tufts.mjs": {
+      "bytes": 5135,
+      "old_sha256": "ad29ea4618e1c494bda00291fcb08fefdfa942876c7b0c5dcfa54081a542ad31",
+      "scope": "exact actual combined art module",
+      "sha256": "00fd056868ce1d081e62dfb0ca5b8b6f1f541167cfac19b3418d37af2a0025c7"
+    },
+    "runtime/current-woods-pilot.mjs": {
+      "bytes": 13777,
+      "old_sha256": "43d9bf8c478bf2004c7e6a0d43665adaae34fea33249a6f52acf1d8d343ec4c7",
+      "scope": "exact leaf art with prior verified shared decoder preserved",
+      "sha256": "a6eb11414012ce221f49e57cd210c91acb4d2b7fdb9059fb6e7c8ff312c99e81"
+    },
+    "runtime/dynamic-battle-scene.mjs": {
+      "bytes": 26739,
+      "old_sha256": "1e5e8534bb472153e8e2b4d831d82e46f05bb4240636ffdd003539bf94f00e44",
+      "scope": "exact art candidate + sole exact safe deviceHealth addition",
+      "sha256": "61d829ce720b8eb48049fefdb059f07dcfb5f0b838dd3ea8391180c9f5a4f2f7"
+    },
+    "runtime/hosted-integrate.mjs": {
+      "bytes": 9727,
+      "old_sha256": "9b4a75d0101e3fbd63a4521235b5672fc5a27ab09c1bec88ac79f74e01ff22ae",
+      "scope": "two explicit visual flags forwarded; safe recovery and preview preserved",
+      "sha256": "e1b6f2a22424321c66f2a6bd5546939b7762566ed0f2aa92cde69391ca437ab1"
+    },
+    "runtime/mature-fortress-court.mjs": {
+      "bytes": 11808,
+      "old_sha256": null,
+      "scope": "exact actual combined art module",
+      "sha256": "b5fe22c333c1e5531c3a7a8c884d2ffd85099c5e1745a1471cb7474ff5728037"
+    },
+    "runtime/mature-fortress-geometry.mjs": {
+      "bytes": 7038,
+      "old_sha256": null,
+      "scope": "exact actual combined art module",
+      "sha256": "e0416970d845334baaf6460fe302634f5d78999ac58de278b61509953c2f8355"
+    },
+    "runtime/premium-console-presentation.mjs": {
+      "bytes": 2550,
+      "old_sha256": null,
+      "scope": "exact actual selected premium UI source; not active on payable deck",
+      "sha256": "d0a3dd35c7040bb20b88fbac1c31fc36d3cf7c1fb8388186dc462643e3e9f5f4"
+    },
+    "runtime/premium-current-console.css": {
+      "bytes": 8231,
+      "old_sha256": null,
+      "scope": "exact actual selected premium UI source; not active on payable deck",
+      "sha256": "e53d53ec00a7a324dc936ee2e9eeecf51050096d6e4e71c89c420ce334af9f0f"
+    },
+    "runtime/tevy-pilot.mjs": {
+      "bytes": 9715,
+      "old_sha256": "1c20cd4211680f29ec7ab875a65aa41050401e22c21c543f187c574f8ee2be5a",
+      "scope": "exact actual combined art module",
+      "sha256": "915b85539fa49f6b844c6749937f6b38240bc2cea3a9908f255d30b3aa6675ac"
+    },
+    "runtime/verified-command-portraits.mjs": {
+      "bytes": 4568,
+      "old_sha256": "dda735fe3ff95f11abb91e83f8bfa9ed38707e4ba3fed89ecc9b1de31476b177",
+      "scope": "exact actual selected premium UI source; not active on payable deck",
+      "sha256": "c52d483031e7542471e4006b0c237f8a3e57540ec21fa500fd1754fbedde17a7"
+    },
+    "vc-launch.js": {
+      "bytes": 46880,
+      "old_sha256": "578c950805645c0e4fba60f84b6c665d780ea7f4d875540e7cbe93ade4784555",
+      "scope": "exact static bootstrap with explicit visually reviewed candidate flags",
+      "sha256": "9938aad9c777bbc69cda9f48420fdec347a104ac72c71725713b5ae2cef59606"
+    }
+  },
+  "public": false,
+  "publish": false,
+  "schema": "vc-safe-current-combined-art-selected-ui-static-source-proposal/1",
+  "scope": "private 4P Timber3 WebGPU safe native authoritative, selected worker closed deck only"
+}

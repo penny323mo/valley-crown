@@ -1,0 +1,57 @@
+{
+  "all_actual_private_pairs_verified": true,
+  "candidate_sha256": {
+    "current-nonwood-stock-pilot.mjs": "51e5ff3e290f0c9fac44a1e392506d13b1893ad5651ee65e886fc2ab8871fcd4",
+    "current-terrain-pbr-r193.mjs": "ac418f06a334c9fa3fc917cd53b87e508024b7f0e46c74090368f694bfbe233b",
+    "current-terrain-tufts.mjs": "00fd056868ce1d081e62dfb0ca5b8b6f1f541167cfac19b3418d37af2a0025c7",
+    "current-woods-pilot.mjs": "e53469dfe0068ea297a4b0f42cec9c3baf07630bb5f61a35b6de578bd9d70c13",
+    "dynamic-battle-scene.mjs": "cbf757a9cef2947918075299691b0843d802155297d09beb4fd9e71d07eaeb6f",
+    "mature-fortress-court.mjs": "b5fe22c333c1e5531c3a7a8c884d2ffd85099c5e1745a1471cb7474ff5728037",
+    "mature-fortress-geometry.mjs": "e0416970d845334baaf6460fe302634f5d78999ac58de278b61509953c2f8355",
+    "tevy-pilot.mjs": "915b85539fa49f6b844c6749937f6b38240bc2cea3a9908f255d30b3aa6675ac"
+  },
+  "pairs": {
+    "fortress": {
+      "actual_pair_verified": true,
+      "artifact": 17910240373,
+      "originals": {
+        "baseline": "0f78b6e22e89ee068ccde1161b1069b31cb89f42a7d18a4dd4615a1423140dd1",
+        "candidate": "4af6a33d619e7140269a7cf44b8ae91227e625a3ff09b18f854c8a610c9fcc10"
+      },
+      "outer_sha256": "492fd1885b2b4396d14b5305394865ce183cb7a3c980b12f5a39d95a863f5cd8",
+      "receipt_sha256": "878d4601aedda04bf1cf7a6db73e529e93bbe73f21db5fbe5177a64cbfbad73b"
+    },
+    "resources": {
+      "actual_pair_verified": true,
+      "artifact": 17910410172,
+      "originals": {
+        "baseline": "2f1e7bc1582ed96b201d8127de9d601f923b6838fa2aeb754858fda15ae74c0b",
+        "candidate": "5fbff71fdc78fd15508f1db570a0cdeb87f333934f574b36291d2c73accb78e7"
+      },
+      "outer_sha256": "6ea25e45de1937561d081a00f593e602b371d5ea78786c017a5800566bc37c9e",
+      "receipt_sha256": "7b58275c68e47864430dd02498b73b35a91c8b2f14780a486e6e3b4ee4d4c904"
+    },
+    "terrain": {
+      "actual_pair_verified": true,
+      "artifact": 17908463742,
+      "originals": {
+        "baseline": "f6bf04cad1fcdd792366019f68018d5f897086c4ccca280c52c844c5408c51ff",
+        "candidate": "0f78b6e22e89ee068ccde1161b1069b31cb89f42a7d18a4dd4615a1423140dd1"
+      },
+      "outer_sha256": "bc4c1da4183f13599f9c2ba28451f2d6cced2bbfc0f899c76456d61f78af1729",
+      "receipt_sha256": "3ed1d144b7a576cec61910a2d44b61983a17107862b7daf8040f205961f58a1e"
+    },
+    "woods": {
+      "actual_pair_verified": true,
+      "artifact": 17908483567,
+      "originals": {
+        "baseline": "0f78b6e22e89ee068ccde1161b1069b31cb89f42a7d18a4dd4615a1423140dd1",
+        "candidate": "2f1e7bc1582ed96b201d8127de9d601f923b6838fa2aeb754858fda15ae74c0b"
+      },
+      "outer_sha256": "f5a77df6548f86f32abae172e13b2f0bffd4f3e5da2646b4083e0d13cbc9a04f",
+      "receipt_sha256": "5ba2a7913685ac527822a73e69fd845ff373291d8c327408c864881cd7fe29f9"
+    }
+  },
+  "public": false,
+  "schema": "vc-combined-current-art-exact-private-source-gates-v1"
+}
