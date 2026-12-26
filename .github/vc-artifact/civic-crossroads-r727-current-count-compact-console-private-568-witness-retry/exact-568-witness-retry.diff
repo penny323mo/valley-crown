@@ -1,0 +1,42 @@
+--- original
++++ retry
+@@ -75,7 +75,17 @@
+    await page.waitForFunction(w=>{const t=window.__NativeCountProbe.title,s=t.latest;return !t.errors.length&&s?.active&&s.state===w.state&&s.rows.filter(r=>r.name===w.name&&r.action===w.action&&r.count===w.count&&r.lineage===w.lineage&&r.enabled).length===1},wanted,{timeout:30000});
+    const select=()=>page.evaluate(w=>{const t=window.__NativeCountProbe.title,s=t.latest,c=document.querySelector("#canvas"),r=c.getBoundingClientRect(),rows=s.rows.filter(row=>row.name===w.name&&row.action===w.action&&row.count===w.count&&row.lineage===w.lineage&&row.enabled);
+     if(t.errors.length||t.replies||s.state!==w.state||rows.length!==1||!s.active||Date.now()-t.receivedAtMs>10000)throw Error("Actual passive native title row unavailable");const a=rows[0],[x,y,ww,hh]=a.rect,[vw,vh]=s.viewport,p=[Math.round(r.left+(x+ww/2)*r.width/vw),Math.round(r.top+(y+hh/2)*r.height/vh)];if(!a.label?.trim()||ww*r.width/vw<44||hh*r.height/vh<44||document.elementFromPoint(...p)!==c)throw Error("Actual native 568 count row not hittable");return {lease:s.lease,generation:s.generation,state:s.state,picker_count:s.picker_count,viewport:s.viewport,row:a,point:p};},wanted);
+-   const before=await select(),shot=await grab(),at=Date.now(),after=await select();check(JSON.stringify(before)===JSON.stringify(after)&&eq(await geom()),"actual 568 native title exact bound row and unchanged geometry "+id);
++   let witness=null;const expires=Date.now()+120000;
++   while(Date.now()<expires&&!witness){
++    let before,shot,at,after,geometry;
++    try{before=await select();shot=await grab();at=Date.now();after=await select();geometry=await geom();}
++    catch(e){if(!String(e).includes("Actual passive native title row unavailable"))throw e;(rec.actualRetriedTitleWitnesses??=[]).push({id,reason:"passive native current row stale/unavailable; no touch",recordedAtMs:Date.now()});save();await page.waitForTimeout(250);continue;}
++    const age=Date.now()-at,matched=JSON.stringify(before)===JSON.stringify(after)&&eq(geometry);
++    if(!matched||age<0||age>10000){(rec.actualRetriedTitleWitnesses??=[]).push({id,ageMs:age,matched,reason:"full passive row/geometry/freshness witness rejected; no touch"});save();await page.waitForTimeout(250);continue;}
++    witness={before,shot,at,after,geometry};
++   }
++   A(witness,"actual 568 bounded fresh native count row witness; no stale touch");const {before,shot,at,after,geometry}=witness;
++   check(JSON.stringify(before)===JSON.stringify(after)&&eq(geometry),"actual 568 native title exact bound row and unchanged geometry "+id);
+    const age=Date.now()-at;A(age>=0&&age<=10000,"actual 568 native count row freshness");const [x,y]=after.point,touch={id,point:[x,y],startedAtMs:Date.now(),completedAtMs:null};rec.lastActualRawTitleTouch=touch;
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,radiusX:1,radiusY:1,force:1,id:0}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});touch.completedAtMs=Date.now();
+    capture("actual-native-568-bound-title-"+id,shot,"actual native title canvas with passive verified current count row, no direct callback");(rec.actual568BoundRows??=[]).push({before,after,ageMs:age,touch});save();
+@@ -150,9 +160,18 @@
+  const native=project(a),p=[Math.round(r.x+(native[0]-vx)*r.width/vw),Math.round(r.y+(native[1]-vy)*r.height/vh)],at=[vx+(p[0]-r.x)*vw/r.width,vy+(p[1]-r.y)*vh/r.height];const margin=Math.min(...s.actors.filter(x=>x.id!==a.id).map(x=>Math.hypot(...project(x).map((v,i)=>v-at[i]))));
+  if(margin<12||Math.hypot(...native.map((v,i)=>v-at[i]))>2||blocked(at)||document.elementFromPoint(...p)!==g.canvas)continue;rows.push({id:a.id,kind:a.kind,world:a.world,point:p,native:at,margin,view:s.view,session:s.session});}
+  rows.sort((a,b)=>b.margin-a.margin||a.id-b.id);return rows[0]??null;});
+- let selectedTarget=null;for(let i=0;i<12&&!selectedTarget;i++){selectedTarget=await stable();if(!selectedTarget)await page.waitForTimeout(200);}
++ let selectionWitness=null;const selectDeadline=Date.now()+120000;
++ const sameEndpoint=(a,b)=>!!a&&!!b&&a.id===b.id&&JSON.stringify(a.world)===JSON.stringify(b.world)&&JSON.stringify(a.point)===JSON.stringify(b.point)&&JSON.stringify(a.view)===JSON.stringify(b.view);
++ while(Date.now()<selectDeadline&&!selectionWitness){
++  const selectedTarget=await stable();if(!selectedTarget){await page.waitForTimeout(200);continue;}
++  const selectShot=await grab(),selAt=Date.now(),again=await stable(),age=Date.now()-selAt,matched=sameEndpoint(selectedTarget,again);
++  if(!matched||age<0||age>10000){(rec.actualRetriedSelectionWitnesses??=[]).push({id:selectedTarget.id,againId:again?.id??null,ageMs:age,matched,reason:"current rendered native endpoint moved/stale; no touch"});save();await page.waitForTimeout(200);continue;}
++  selectionWitness={selectedTarget,selectShot,selAt,again};
++ }
++ A(selectionWitness,"actual bounded fresh stable selected endpoint witness; no stale touch");
++ const {selectedTarget,selectShot,selAt,again}=selectionWitness;
+  check(!!selectedTarget,"actual current own idle military actor has unblocked projected raw target");
+- const selectShot=await grab(),selAt=Date.now(),again=await stable();check(again&&again.id===selectedTarget.id&&JSON.stringify(again.world)===JSON.stringify(selectedTarget.world)&&JSON.stringify(again.point)===JSON.stringify(selectedTarget.point)&&JSON.stringify(again.view)===JSON.stringify(selectedTarget.view),"actual stable current selected unit endpoint verified on same genuine screenshot");A(Date.now()-selAt<=10000,"actual selected endpoint freshness");
++ check(sameEndpoint(selectedTarget,again),"actual stable current selected unit endpoint verified on same genuine screenshot");A(Date.now()-selAt>=0&&Date.now()-selAt<=10000,"actual selected endpoint freshness");
+  const [sx,sy]=again.point;await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:sx,y:sy,radiusX:1,radiusY:1,force:1,id:0}]});await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});capture("actual-count-selected-unit-witness",selectShot,"actual selected own unit raw target witness");
+  await page.waitForFunction(a=>{const q=window.__NativeCountProbe,s=q.client.snapshot,g=q.game;return s.hud.selected.join(",")===String(a.id)&&g.displayedSnapshot.hud.selected.join(",")===String(a.id)&&!g.nativeFallback},again,{timeout:30000});
+  await page.waitForFunction(()=>{const q=window.__NativeCountProbe,p=q.game.host.querySelector(".vc-count-dossier-portrait img");return !!p&&p.complete&&p.naturalWidth>0},null,{timeout:15000});
