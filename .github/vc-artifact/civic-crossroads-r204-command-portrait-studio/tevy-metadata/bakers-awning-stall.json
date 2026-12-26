@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "slug": "bakers-awning-stall",
+  "name": "Baker's Awning Stall",
+  "category": "props",
+  "tags": [
+    "medieval",
+    "fantasy",
+    "rpg",
+    "market",
+    "market day",
+    "town",
+    "village",
+    "town square",
+    "vendor",
+    "stall",
+    "market stall",
+    "awning",
+    "canopy",
+    "bakery",
+    "bread",
+    "loaves",
+    "baskets",
+    "counter",
+    "prop"
+  ],
+  "description": "A baker's market stall 2.5 m wide under a red and cream striped awning. Its plank counter holds baskets of loaves and round breads, with a sack beneath.",
+  "license": "CC0-1.0",
+  "version": 1,
+  "changes": "First release.",
+  "created": "2026-11-07",
+  "updated": "2026-11-07",
+  "units": "meters",
+  "up": "+Y",
+  "forward": "+Z",
+  "dimensions": {
+    "x": 2.52,
+    "y": 2.527,
+    "z": 1.357
+  },
+  "parts": [],
+  "animations": [],
+  "wind": false,
+  "preview": "/models/bakers-awning-stall/v1/preview.webp",
+  "files": [
+    {
+      "lod": 0,
+      "path": "/models/bakers-awning-stall/v1/lod0.glb",
+      "bytes": 246552,
+      "sha256": "1dbdcbc776118681e4d2ba5df0413b7228817d5fbeb0bd409996ec737fdefbad",
+      "triangles": 4546
+    },
+    {
+      "lod": 1,
+      "path": "/models/bakers-awning-stall/v1/lod1.glb",
+      "bytes": 92032,
+      "sha256": "3356ec1b33c2b2dc45aef050040de2610f4db5628009b7d46175a7ff324eeb82",
+      "triangles": 2182
+    },
+    {
+      "lod": 2,
+      "path": "/models/bakers-awning-stall/v1/lod2.glb",
+      "bytes": 38640,
+      "sha256": "dce7eeee518c16ecbe70eef40a49346df152d4c2a44f0653f1cbe234e61d303f",
+      "triangles": 1160
+    }
+  ],
+  "versions": [
+    {
+      "version": 1,
+      "date": "2026-11-07",
+      "changes": "First release.",
+      "preview": "/models/bakers-awning-stall/v1/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/bakers-awning-stall/v1/lod0.glb",
+          "bytes": 246552,
+          "sha256": "1dbdcbc776118681e4d2ba5df0413b7228817d5fbeb0bd409996ec737fdefbad",
+          "triangles": 4546
+        },
+        {
+          "lod": 1,
+          "path": "/models/bakers-awning-stall/v1/lod1.glb",
+          "bytes": 92032,
+          "sha256": "3356ec1b33c2b2dc45aef050040de2610f4db5628009b7d46175a7ff324eeb82",
+          "triangles": 2182
+        },
+        {
+          "lod": 2,
+          "path": "/models/bakers-awning-stall/v1/lod2.glb",
+          "bytes": 38640,
+          "sha256": "dce7eeee518c16ecbe70eef40a49346df152d4c2a44f0653f1cbe234e61d303f",
+          "triangles": 1160
+        }
+      ]
+    }
+  ]
+}

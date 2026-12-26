@@ -1,0 +1,423 @@
+{
+  "schema": "vc-r204-command-portraits-exact-sources-v1",
+  "public": false,
+  "role_catalog_sha256": "16fff950645979a1212f63bbbd2b2aa796066690d667cd691d1c2fb0f557c1b6",
+  "actual_role_skin_motion_audit_sha256": "2953700d1667579dd9581b5fce3e7614b879cf8e735a4d80619273455836ae7b",
+  "actual_tevy_acquisition_sha256": "c62eaa5cc3625acaca9b4cb4a8718bf881f70f59647a9426055400d7cbfb0b8e",
+  "actual_tevy_cpu_decode_sha256": "21a6741031fc66226c1fb1c44f703bd1a77d11d88a1866c6543a43579975def2",
+  "actual_tevy_loader_sha256": "373b9ebfbadda2140440463cefe5cd259b7e463450269d7129582a14d03c5e62",
+  "roles": {
+    "worker-team0": {
+      "catalog_key": "actor:worker:0",
+      "file": "roles/worker-team0.glb",
+      "bytes": 2170412,
+      "sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+      "actual_joint_count": 20,
+      "pose_clip": "Idle",
+      "pose_seconds": 0.8,
+      "actual_clip_duration": 4.0,
+      "license_refs": [
+        {
+          "bytes": 12752,
+          "file": "licenses/art/ASSET-CREDITS.md",
+          "sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e",
+          "source_path": "rebuild/art/ASSET-CREDITS.md"
+        },
+        {
+          "bytes": 1829,
+          "file": "licenses/art/LANDSCAPE-CREDITS.md",
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+          "source_path": "rebuild/art/LANDSCAPE-CREDITS.md"
+        },
+        {
+          "bytes": 7377,
+          "file": "licenses/art/frontier_donor/ASSET-CREDITS.txt",
+          "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+          "source_path": "rebuild/art/frontier_donor/ASSET-CREDITS.txt"
+        },
+        {
+          "bytes": 1548,
+          "file": "licenses/art/frontier_units/licenses/kaykit-animations.txt",
+          "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9",
+          "source_path": "rebuild/art/frontier_units/licenses/kaykit-animations.txt"
+        },
+        {
+          "bytes": 806,
+          "file": "licenses/art/frontier_units/licenses/quaternius-base.txt",
+          "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-base.txt"
+        },
+        {
+          "bytes": 728,
+          "file": "licenses/art/frontier_units/licenses/quaternius-outfits.txt",
+          "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-outfits.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual2.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual2.txt"
+        },
+        {
+          "bytes": 1553,
+          "file": "licenses/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+          "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f",
+          "source_path": "rebuild/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt"
+        },
+        {
+          "bytes": 1186,
+          "file": "licenses/art/settlement/REALM-LOOKOUT-CREDITS.txt",
+          "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee",
+          "source_path": "rebuild/art/settlement/REALM-LOOKOUT-CREDITS.txt"
+        },
+        {
+          "bytes": 709,
+          "file": "licenses/art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+          "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb",
+          "source_path": "rebuild/art/settlement/SIEGE-WORKSHOP-CREDITS.txt"
+        }
+      ],
+      "source_triangles": 5750
+    },
+    "spear-team0": {
+      "catalog_key": "actor:spear:0",
+      "file": "roles/spear-team0.glb",
+      "bytes": 1433152,
+      "sha256": "10dcae42c6db954836e04a70c06eaee579ff099d918fb42ed0cfa629f2eeb293",
+      "actual_joint_count": 25,
+      "pose_clip": "idle",
+      "pose_seconds": 0.55,
+      "actual_clip_duration": 2.4166667461395264,
+      "license_refs": [
+        {
+          "bytes": 12752,
+          "file": "licenses/art/ASSET-CREDITS.md",
+          "sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e",
+          "source_path": "rebuild/art/ASSET-CREDITS.md"
+        },
+        {
+          "bytes": 1829,
+          "file": "licenses/art/LANDSCAPE-CREDITS.md",
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+          "source_path": "rebuild/art/LANDSCAPE-CREDITS.md"
+        },
+        {
+          "bytes": 7377,
+          "file": "licenses/art/frontier_donor/ASSET-CREDITS.txt",
+          "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+          "source_path": "rebuild/art/frontier_donor/ASSET-CREDITS.txt"
+        },
+        {
+          "bytes": 1548,
+          "file": "licenses/art/frontier_units/licenses/kaykit-animations.txt",
+          "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9",
+          "source_path": "rebuild/art/frontier_units/licenses/kaykit-animations.txt"
+        },
+        {
+          "bytes": 806,
+          "file": "licenses/art/frontier_units/licenses/quaternius-base.txt",
+          "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-base.txt"
+        },
+        {
+          "bytes": 728,
+          "file": "licenses/art/frontier_units/licenses/quaternius-outfits.txt",
+          "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-outfits.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual2.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual2.txt"
+        },
+        {
+          "bytes": 1553,
+          "file": "licenses/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+          "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f",
+          "source_path": "rebuild/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt"
+        },
+        {
+          "bytes": 1186,
+          "file": "licenses/art/settlement/REALM-LOOKOUT-CREDITS.txt",
+          "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee",
+          "source_path": "rebuild/art/settlement/REALM-LOOKOUT-CREDITS.txt"
+        },
+        {
+          "bytes": 709,
+          "file": "licenses/art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+          "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb",
+          "source_path": "rebuild/art/settlement/SIEGE-WORKSHOP-CREDITS.txt"
+        }
+      ],
+      "source_triangles": 8545
+    },
+    "bow-team0": {
+      "catalog_key": "actor:bow:0",
+      "file": "roles/bow-team0.glb",
+      "bytes": 1202692,
+      "sha256": "4d73e8ddb4518c1b74ee39f389bd2481ddc43eb5bbe4c907a6bfa88998353075",
+      "actual_joint_count": 24,
+      "pose_clip": "idle",
+      "pose_seconds": 0.55,
+      "actual_clip_duration": 2.4166667461395264,
+      "license_refs": [
+        {
+          "bytes": 12752,
+          "file": "licenses/art/ASSET-CREDITS.md",
+          "sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e",
+          "source_path": "rebuild/art/ASSET-CREDITS.md"
+        },
+        {
+          "bytes": 1829,
+          "file": "licenses/art/LANDSCAPE-CREDITS.md",
+          "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+          "source_path": "rebuild/art/LANDSCAPE-CREDITS.md"
+        },
+        {
+          "bytes": 7377,
+          "file": "licenses/art/frontier_donor/ASSET-CREDITS.txt",
+          "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+          "source_path": "rebuild/art/frontier_donor/ASSET-CREDITS.txt"
+        },
+        {
+          "bytes": 1548,
+          "file": "licenses/art/frontier_units/licenses/kaykit-animations.txt",
+          "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9",
+          "source_path": "rebuild/art/frontier_units/licenses/kaykit-animations.txt"
+        },
+        {
+          "bytes": 806,
+          "file": "licenses/art/frontier_units/licenses/quaternius-base.txt",
+          "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-base.txt"
+        },
+        {
+          "bytes": 728,
+          "file": "licenses/art/frontier_units/licenses/quaternius-outfits.txt",
+          "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-outfits.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual.txt"
+        },
+        {
+          "bytes": 332,
+          "file": "licenses/art/frontier_units/licenses/quaternius-ual2.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+          "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual2.txt"
+        },
+        {
+          "bytes": 1553,
+          "file": "licenses/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+          "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f",
+          "source_path": "rebuild/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt"
+        },
+        {
+          "bytes": 1186,
+          "file": "licenses/art/settlement/REALM-LOOKOUT-CREDITS.txt",
+          "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee",
+          "source_path": "rebuild/art/settlement/REALM-LOOKOUT-CREDITS.txt"
+        },
+        {
+          "bytes": 709,
+          "file": "licenses/art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+          "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb",
+          "source_path": "rebuild/art/settlement/SIEGE-WORKSHOP-CREDITS.txt"
+        }
+      ],
+      "source_triangles": 5686
+    }
+  },
+  "tevy": {
+    "tevy-housing": {
+      "slug": "timber-frame-house",
+      "file": "tevy/timber-frame-house-lod1.glb",
+      "bytes": 751972,
+      "sha256": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+      "source_triangles": 10946,
+      "source_url": "https://tevy.dev/models/timber-frame-house/v1/lod1.glb",
+      "license": "CC0-1.0",
+      "license_refs": [
+        {
+          "file": "licenses/tevy/acquisition-receipt.json",
+          "sha256": "c62eaa5cc3625acaca9b4cb4a8718bf881f70f59647a9426055400d7cbfb0b8e",
+          "bytes": 2212,
+          "source_url": "https://tevy.dev/models/timber-frame-house/v1/lod1.glb",
+          "license": "CC0-1.0"
+        },
+        {
+          "file": "licenses/tevy/actual-decoder-audit.json",
+          "sha256": "21a6741031fc66226c1fb1c44f703bd1a77d11d88a1866c6543a43579975def2",
+          "bytes": 42141,
+          "source_url": "https://tevy.dev/models/timber-frame-house/v1/lod1.glb",
+          "embedded_notice": "CC0 1.0, https://tevy.dev"
+        },
+        {
+          "file": "licenses/tevy/timber-frame-house.json",
+          "sha256": "4322d0d43ba917ea30fa22909e045c37a492484635d7f658474810ab13706d53",
+          "bytes": 2749,
+          "source_url": "https://tevy.dev/models/timber-frame-house/v1/lod1.glb",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "tevy-market": {
+      "slug": "bakers-awning-stall",
+      "file": "tevy/bakers-awning-stall-lod1.glb",
+      "bytes": 92032,
+      "sha256": "3356ec1b33c2b2dc45aef050040de2610f4db5628009b7d46175a7ff324eeb82",
+      "source_triangles": 2182,
+      "source_url": "https://tevy.dev/models/bakers-awning-stall/v1/lod1.glb",
+      "license": "CC0-1.0",
+      "license_refs": [
+        {
+          "file": "licenses/tevy/acquisition-receipt.json",
+          "sha256": "c62eaa5cc3625acaca9b4cb4a8718bf881f70f59647a9426055400d7cbfb0b8e",
+          "bytes": 2212,
+          "source_url": "https://tevy.dev/models/bakers-awning-stall/v1/lod1.glb",
+          "license": "CC0-1.0"
+        },
+        {
+          "file": "licenses/tevy/actual-decoder-audit.json",
+          "sha256": "21a6741031fc66226c1fb1c44f703bd1a77d11d88a1866c6543a43579975def2",
+          "bytes": 42141,
+          "source_url": "https://tevy.dev/models/bakers-awning-stall/v1/lod1.glb",
+          "embedded_notice": "CC0 1.0, https://tevy.dev"
+        },
+        {
+          "file": "licenses/tevy/bakers-awning-stall.json",
+          "sha256": "c54983a4f59eb89b7369b77f16eca1bf487f191ca8549c7073fb2e61d8f1b080",
+          "bytes": 2538,
+          "source_url": "https://tevy.dev/models/bakers-awning-stall/v1/lod1.glb",
+          "license": "CC0-1.0"
+        }
+      ]
+    },
+    "tevy-keep": {
+      "slug": "castle-keep",
+      "file": "tevy/castle-keep-lod1.glb",
+      "bytes": 1209296,
+      "sha256": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+      "source_triangles": 15600,
+      "source_url": "https://tevy.dev/models/castle-keep/v2/lod1.glb",
+      "license": "CC0-1.0",
+      "license_refs": [
+        {
+          "file": "licenses/tevy/acquisition-receipt.json",
+          "sha256": "c62eaa5cc3625acaca9b4cb4a8718bf881f70f59647a9426055400d7cbfb0b8e",
+          "bytes": 2212,
+          "source_url": "https://tevy.dev/models/castle-keep/v2/lod1.glb",
+          "license": "CC0-1.0"
+        },
+        {
+          "file": "licenses/tevy/actual-decoder-audit.json",
+          "sha256": "21a6741031fc66226c1fb1c44f703bd1a77d11d88a1866c6543a43579975def2",
+          "bytes": 42141,
+          "source_url": "https://tevy.dev/models/castle-keep/v2/lod1.glb",
+          "embedded_notice": "CC0 1.0, https://tevy.dev"
+        },
+        {
+          "file": "licenses/tevy/castle-keep.json",
+          "sha256": "6ac4720ecec1f559d5fa2850605c149bf2d9d2855688a19d79453c2876a88cdc",
+          "bytes": 3498,
+          "source_url": "https://tevy.dev/models/castle-keep/v2/lod1.glb",
+          "license": "CC0-1.0"
+        }
+      ]
+    }
+  },
+  "barracks": {
+    "source_asset_sha256": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+    "source_geometry_sha256": "3f56d3aa5e81fdde86adeafff91af036bcefecd9c4f4d61db175970000a1f424",
+    "source_triangles": 4856,
+    "actual_paid_source_packet_sha256": "aecda9b6e0888d18508a549e569400aee3f3b647a1b1cca38e8a53b2b2bc9c31",
+    "site_id": 3,
+    "tick": 601,
+    "license_refs": [
+      {
+        "file": "licenses/art/ASSET-CREDITS.md",
+        "source_path": "rebuild/art/ASSET-CREDITS.md",
+        "sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e",
+        "bytes": 12752.0
+      },
+      {
+        "file": "licenses/art/LANDSCAPE-CREDITS.md",
+        "source_path": "rebuild/art/LANDSCAPE-CREDITS.md",
+        "sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+        "bytes": 1829.0
+      },
+      {
+        "file": "licenses/art/frontier_donor/ASSET-CREDITS.txt",
+        "source_path": "rebuild/art/frontier_donor/ASSET-CREDITS.txt",
+        "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+        "bytes": 7377.0
+      },
+      {
+        "file": "licenses/art/frontier_units/licenses/kaykit-animations.txt",
+        "source_path": "rebuild/art/frontier_units/licenses/kaykit-animations.txt",
+        "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9",
+        "bytes": 1548.0
+      },
+      {
+        "file": "licenses/art/frontier_units/licenses/quaternius-base.txt",
+        "source_path": "rebuild/art/frontier_units/licenses/quaternius-base.txt",
+        "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+        "bytes": 806.0
+      },
+      {
+        "file": "licenses/art/frontier_units/licenses/quaternius-outfits.txt",
+        "source_path": "rebuild/art/frontier_units/licenses/quaternius-outfits.txt",
+        "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb",
+        "bytes": 728.0
+      },
+      {
+        "file": "licenses/art/frontier_units/licenses/quaternius-ual.txt",
+        "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual.txt",
+        "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+        "bytes": 332.0
+      },
+      {
+        "file": "licenses/art/frontier_units/licenses/quaternius-ual2.txt",
+        "source_path": "rebuild/art/frontier_units/licenses/quaternius-ual2.txt",
+        "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+        "bytes": 332.0
+      },
+      {
+        "file": "licenses/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+        "source_path": "rebuild/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+        "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f",
+        "bytes": 1553.0
+      },
+      {
+        "file": "licenses/art/settlement/REALM-LOOKOUT-CREDITS.txt",
+        "source_path": "rebuild/art/settlement/REALM-LOOKOUT-CREDITS.txt",
+        "sha256": "5e04499cbf6fcf0e0f55b05494919a9fe578c907cc1d5a1d0c2ba19e7b4fdfee",
+        "bytes": 1186.0
+      },
+      {
+        "file": "licenses/art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+        "source_path": "rebuild/art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+        "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb",
+        "bytes": 709.0
+      }
+    ]
+  },
+  "actual_role_geometry_audit_sha256": "49840ab793e4bdac84679d047fdd4c9ab44c8e684fd558c961f0db1ed0f39101"
+}

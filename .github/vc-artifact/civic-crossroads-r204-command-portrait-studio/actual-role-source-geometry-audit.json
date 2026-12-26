@@ -1,0 +1,415 @@
+{
+  "status": "ACTUAL_REUSABLE_ROLE_SKINS_CLIPS_EXPORT_VERIFIED",
+  "roles": [
+    {
+      "actual_material_equivalence": false,
+      "actual_role_factory": true,
+      "animation_export_validation_pending": true,
+      "bytes": 2170412,
+      "file": "worker-team0.glb",
+      "role": "worker",
+      "sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+      "source_clips": {
+        "Idle": {
+          "length": 4.0,
+          "loop": 1,
+          "tracks": 54
+        },
+        "Run": {
+          "length": 0.699999988079071,
+          "loop": 0,
+          "tracks": 54
+        },
+        "Walk": {
+          "length": 1.10000002384186,
+          "loop": 0,
+          "tracks": 54
+        },
+        "build": {
+          "length": 1.08333337306976,
+          "loop": 0,
+          "tracks": 27
+        },
+        "carry_walk": {
+          "length": 1.0,
+          "loop": 0,
+          "tracks": 27
+        },
+        "gather_food": {
+          "length": 1.58333337306976,
+          "loop": 0,
+          "tracks": 27
+        },
+        "gather_wood": {
+          "length": 1.29166662693024,
+          "loop": 0,
+          "tracks": 27
+        },
+        "repair": {
+          "length": 1.41666662693024,
+          "loop": 0,
+          "tracks": 27
+        }
+      },
+      "source_geometry": {
+        "actual_normalized_triplanar_surfaces": [
+          {
+            "godot_internal_lod_metadata_not_exported": true,
+            "node": "farmer-mobile-work/Armature/Skeleton3D/NativeFarmerFittedWorkPack/RoundedWovenWorkPack",
+            "only_uv_and_tangent_changed": true,
+            "source_material": "",
+            "source_shader_blend_equivalence": false,
+            "source_texture": "res://art/frontier_donor/r133c-weathered-reed.png",
+            "surface": 0,
+            "vertices": 484,
+            "world_triplanar": false
+          }
+        ],
+        "family_surfaces": 0,
+        "meshes": 3,
+        "skinned_meshes": 1,
+        "triangles": 5750
+      },
+      "source_native_farmer": true,
+      "team": 0,
+      "whole_world_scene": false,
+      "animations": [
+        "Idle",
+        "Run",
+        "Walk",
+        "build",
+        "carry_walk",
+        "gather_food",
+        "gather_wood",
+        "repair"
+      ],
+      "skins": 1,
+      "exact_required_clip_channels_present": true,
+      "actual_family_RGBA_accessor_present": null,
+      "external_dependencies": [],
+      "whole_world_geometry": false
+    },
+    {
+      "actual_material_equivalence": false,
+      "actual_role_factory": true,
+      "animation_export_validation_pending": true,
+      "bytes": 1433152,
+      "file": "spear-team0.glb",
+      "role": "spear",
+      "sha256": "10dcae42c6db954836e04a70c06eaee579ff099d918fb42ed0cfa629f2eeb293",
+      "source_clips": {
+        "attack": {
+          "length": 1.0,
+          "loop": 0,
+          "tracks": 23
+        },
+        "death": {
+          "length": 1.5,
+          "loop": 0,
+          "tracks": 23
+        },
+        "hit": {
+          "length": 0.416666656732559,
+          "loop": 0,
+          "tracks": 23
+        },
+        "idle": {
+          "length": 2.41666674613953,
+          "loop": 1,
+          "tracks": 23
+        },
+        "walk": {
+          "length": 0.833333313465118,
+          "loop": 0,
+          "tracks": 23
+        }
+      },
+      "source_geometry": {
+        "actual_normalized_triplanar_surfaces": [],
+        "family_surfaces": 1,
+        "meshes": 7,
+        "skinned_meshes": 1,
+        "triangles": 8545
+      },
+      "source_native_farmer": false,
+      "team": 0,
+      "whole_world_scene": false,
+      "animations": [
+        "attack",
+        "death",
+        "hit",
+        "idle",
+        "walk"
+      ],
+      "skins": 1,
+      "exact_required_clip_channels_present": true,
+      "actual_family_RGBA_accessor_present": true,
+      "external_dependencies": [],
+      "whole_world_geometry": false
+    },
+    {
+      "actual_material_equivalence": false,
+      "actual_role_factory": true,
+      "animation_export_validation_pending": true,
+      "bytes": 1202692,
+      "file": "bow-team0.glb",
+      "role": "bow",
+      "sha256": "4d73e8ddb4518c1b74ee39f389bd2481ddc43eb5bbe4c907a6bfa88998353075",
+      "source_clips": {
+        "attack": {
+          "length": 1.0,
+          "loop": 0,
+          "tracks": 23
+        },
+        "death": {
+          "length": 1.5,
+          "loop": 0,
+          "tracks": 23
+        },
+        "hit": {
+          "length": 0.416666656732559,
+          "loop": 0,
+          "tracks": 23
+        },
+        "idle": {
+          "length": 2.41666674613953,
+          "loop": 1,
+          "tracks": 23
+        },
+        "walk": {
+          "length": 0.833333313465118,
+          "loop": 0,
+          "tracks": 23
+        }
+      },
+      "source_geometry": {
+        "actual_normalized_triplanar_surfaces": [],
+        "family_surfaces": 0,
+        "meshes": 2,
+        "skinned_meshes": 1,
+        "triangles": 5686
+      },
+      "source_native_farmer": false,
+      "team": 0,
+      "whole_world_scene": false,
+      "animations": [
+        "attack",
+        "death",
+        "hit",
+        "idle",
+        "walk"
+      ],
+      "skins": 1,
+      "exact_required_clip_channels_present": true,
+      "actual_family_RGBA_accessor_present": null,
+      "external_dependencies": [],
+      "whole_world_geometry": false
+    },
+    {
+      "actual_material_equivalence": false,
+      "actual_role_factory": true,
+      "animation_export_validation_pending": true,
+      "bytes": 2167464,
+      "file": "worker-team1.glb",
+      "role": "worker",
+      "sha256": "bf2948299c0248160a45cddf0e5e4ef70170e5b8cceda262a321cd9cc6c91f66",
+      "source_clips": {
+        "Idle": {
+          "length": 4.0,
+          "loop": 1,
+          "tracks": 54
+        },
+        "Run": {
+          "length": 0.699999988079071,
+          "loop": 0,
+          "tracks": 54
+        },
+        "Walk": {
+          "length": 1.10000002384186,
+          "loop": 0,
+          "tracks": 54
+        },
+        "build": {
+          "length": 1.08333337306976,
+          "loop": 0,
+          "tracks": 27
+        },
+        "carry_walk": {
+          "length": 1.0,
+          "loop": 0,
+          "tracks": 27
+        },
+        "gather_food": {
+          "length": 1.58333337306976,
+          "loop": 0,
+          "tracks": 27
+        },
+        "gather_wood": {
+          "length": 1.29166662693024,
+          "loop": 0,
+          "tracks": 27
+        },
+        "repair": {
+          "length": 1.41666662693024,
+          "loop": 0,
+          "tracks": 27
+        }
+      },
+      "source_geometry": {
+        "actual_normalized_triplanar_surfaces": [
+          {
+            "godot_internal_lod_metadata_not_exported": true,
+            "node": "farmer-mobile-work/Armature/Skeleton3D/NativeFarmerFittedWorkPack/RoundedWovenWorkPack",
+            "only_uv_and_tangent_changed": true,
+            "source_material": "",
+            "source_shader_blend_equivalence": false,
+            "source_texture": "res://art/frontier_donor/r133c-weathered-reed.png",
+            "surface": 0,
+            "vertices": 484,
+            "world_triplanar": false
+          }
+        ],
+        "family_surfaces": 0,
+        "meshes": 3,
+        "skinned_meshes": 1,
+        "triangles": 5750
+      },
+      "source_native_farmer": true,
+      "team": 1,
+      "whole_world_scene": false,
+      "animations": [
+        "Idle",
+        "Run",
+        "Walk",
+        "build",
+        "carry_walk",
+        "gather_food",
+        "gather_wood",
+        "repair"
+      ],
+      "skins": 1,
+      "exact_required_clip_channels_present": true,
+      "actual_family_RGBA_accessor_present": null,
+      "external_dependencies": [],
+      "whole_world_geometry": false
+    },
+    {
+      "actual_material_equivalence": false,
+      "actual_role_factory": true,
+      "animation_export_validation_pending": true,
+      "bytes": 1395932,
+      "file": "spear-team1.glb",
+      "role": "spear",
+      "sha256": "738b6ca113d568d7e7212f382b0fc00dbc575e3ec280445aaaa2de65c91954b1",
+      "source_clips": {
+        "attack": {
+          "length": 1.0,
+          "loop": 0,
+          "tracks": 23
+        },
+        "death": {
+          "length": 1.5,
+          "loop": 0,
+          "tracks": 23
+        },
+        "hit": {
+          "length": 0.416666656732559,
+          "loop": 0,
+          "tracks": 23
+        },
+        "idle": {
+          "length": 2.41666674613953,
+          "loop": 1,
+          "tracks": 23
+        },
+        "walk": {
+          "length": 0.833333313465118,
+          "loop": 0,
+          "tracks": 23
+        }
+      },
+      "source_geometry": {
+        "actual_normalized_triplanar_surfaces": [],
+        "family_surfaces": 0,
+        "meshes": 5,
+        "skinned_meshes": 1,
+        "triangles": 8221
+      },
+      "source_native_farmer": false,
+      "team": 1,
+      "whole_world_scene": false,
+      "animations": [
+        "attack",
+        "death",
+        "hit",
+        "idle",
+        "walk"
+      ],
+      "skins": 1,
+      "exact_required_clip_channels_present": true,
+      "actual_family_RGBA_accessor_present": null,
+      "external_dependencies": [],
+      "whole_world_geometry": false
+    },
+    {
+      "actual_material_equivalence": false,
+      "actual_role_factory": true,
+      "animation_export_validation_pending": true,
+      "bytes": 1202692,
+      "file": "bow-team1.glb",
+      "role": "bow",
+      "sha256": "886e9369c5a5adc71f3098fad2f17ad78218d3469c3707e4e7177b10f41c941f",
+      "source_clips": {
+        "attack": {
+          "length": 1.0,
+          "loop": 0,
+          "tracks": 23
+        },
+        "death": {
+          "length": 1.5,
+          "loop": 0,
+          "tracks": 23
+        },
+        "hit": {
+          "length": 0.416666656732559,
+          "loop": 0,
+          "tracks": 23
+        },
+        "idle": {
+          "length": 2.41666674613953,
+          "loop": 1,
+          "tracks": 23
+        },
+        "walk": {
+          "length": 0.833333313465118,
+          "loop": 0,
+          "tracks": 23
+        }
+      },
+      "source_geometry": {
+        "actual_normalized_triplanar_surfaces": [],
+        "family_surfaces": 0,
+        "meshes": 2,
+        "skinned_meshes": 1,
+        "triangles": 5686
+      },
+      "source_native_farmer": false,
+      "team": 1,
+      "whole_world_scene": false,
+      "animations": [
+        "attack",
+        "death",
+        "hit",
+        "idle",
+        "walk"
+      ],
+      "skins": 1,
+      "exact_required_clip_channels_present": true,
+      "actual_family_RGBA_accessor_present": null,
+      "external_dependencies": [],
+      "whole_world_geometry": false
+    }
+  ],
+  "public": false,
+  "runtime_animation_visual_still_pending": true
+}

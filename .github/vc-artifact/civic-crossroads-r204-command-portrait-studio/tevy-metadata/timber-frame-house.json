@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "slug": "timber-frame-house",
+  "name": "Timber-Framed House",
+  "category": "buildings",
+  "tags": [
+    "medieval",
+    "village",
+    "house",
+    "cottage",
+    "timber frame",
+    "half-timbered",
+    "tudor",
+    "thatch",
+    "thatched roof",
+    "wattle and daub",
+    "jetty",
+    "woodshed",
+    "interior",
+    "rural",
+    "fantasy",
+    "rpg",
+    "survival",
+    "strategy"
+  ],
+  "description": "Two-storey medieval timber-framed cottage about 9 x 6 m with a jettied upper floor and a steep thatched roof. Dark oak framing over lime-washed daub, a stone chimney, shuttered windows and a lean-to woodshed; the ground floor is one furnished room you can walk into.",
+  "license": "CC0-1.0",
+  "version": 1,
+  "changes": "First release.",
+  "created": "2026-10-30",
+  "updated": "2026-11-06",
+  "units": "meters",
+  "up": "+Y",
+  "forward": "+Z",
+  "dimensions": {
+    "x": 13.097,
+    "y": 10.44,
+    "z": 7.484
+  },
+  "parts": [
+    "door",
+    "shutter_1",
+    "shutter_2",
+    "shutter_3",
+    "shutter_4"
+  ],
+  "animations": [],
+  "wind": false,
+  "preview": "/models/timber-frame-house/v1/preview.webp",
+  "files": [
+    {
+      "lod": 0,
+      "path": "/models/timber-frame-house/v1/lod0.glb",
+      "bytes": 2064400,
+      "sha256": "0e78b4bda58e2cf55c8539ba32678c03f4c8115ce40fc00073db12afed2a53c1",
+      "triangles": 20308
+    },
+    {
+      "lod": 1,
+      "path": "/models/timber-frame-house/v1/lod1.glb",
+      "bytes": 751972,
+      "sha256": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+      "triangles": 10946
+    },
+    {
+      "lod": 2,
+      "path": "/models/timber-frame-house/v1/lod2.glb",
+      "bytes": 135500,
+      "sha256": "be0ed9e3f126adf698ac0a1eeecc067e55adc6bba2e4dedbd607c0bdd69c328f",
+      "triangles": 2054
+    }
+  ],
+  "versions": [
+    {
+      "version": 1,
+      "date": "2026-11-06",
+      "changes": "First release.",
+      "preview": "/models/timber-frame-house/v1/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/timber-frame-house/v1/lod0.glb",
+          "bytes": 2064400,
+          "sha256": "0e78b4bda58e2cf55c8539ba32678c03f4c8115ce40fc00073db12afed2a53c1",
+          "triangles": 20308
+        },
+        {
+          "lod": 1,
+          "path": "/models/timber-frame-house/v1/lod1.glb",
+          "bytes": 751972,
+          "sha256": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+          "triangles": 10946
+        },
+        {
+          "lod": 2,
+          "path": "/models/timber-frame-house/v1/lod2.glb",
+          "bytes": 135500,
+          "sha256": "be0ed9e3f126adf698ac0a1eeecc067e55adc6bba2e4dedbd607c0bdd69c328f",
+          "triangles": 2054
+        }
+      ]
+    }
+  ]
+}
