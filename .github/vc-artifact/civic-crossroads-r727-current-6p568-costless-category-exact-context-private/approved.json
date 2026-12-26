@@ -1,0 +1,32 @@
+{
+  "actual_candidate_module_sha256": "74cddb8ca46d6ab1d0e33f859656d80929e4a6196a4e0189d71ea2f6b6dbc4ce",
+  "actual_candidate_ui_receipt_sha256": "aa0574a72b135f5cad471387bb72983648f7bc1a719c64ce152ea662349e389e",
+  "actual_live_pending": true,
+  "actual_no_worker_or_paid_action": true,
+  "actual_paid_guard_unchanged": true,
+  "actual_prior_hold": {
+    "actual_current_fog_changed": true,
+    "actual_train_native_requests": 0,
+    "actual_trusted_down_up_same_button_and_core": true,
+    "artifact": 17937306074,
+    "bytes": 4441769,
+    "job": 160810168409,
+    "receipt_sha256": "dd624b757727f101aefccf4c83277b605cf5dc192801c795b4bd1c2406d181ea",
+    "run": 52010083764,
+    "sha256": "b7a402b4b0c8aaaf2e560a91da54b79af534da76c83b440ce8e7097ceb6333af"
+  },
+  "actual_ps_sha256": "50c6042ce9c2b8b23d557d901813d2e7d94ca8aeaa011273e678915666583ed7",
+  "actual_runner_sha256": "79d786db028a29f5634565cf9568b26cdef5ad453f592637490ff6a7f231115c",
+  "actual_scope": [
+    "build",
+    "train",
+    "economy"
+  ],
+  "prior_ps_sha256": "2331c7d4992844a477237ef06e59ddb510c182c556ce12b86f95e06f33cdfd09",
+  "prior_runner_sha256": "8307b1f090cf1ccf8d64910791b688fc32a80236ffded518084c650e70bd9580",
+  "prior_workflow_sha256": "0b955d2f467e94494c81d10e2e2e79383c417b8a535e2e0f01a210ed1a29c3a5",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-r727-6p568-exact-costless-category-context-product-retry/1"
+}
