@@ -1,0 +1,94 @@
+{
+  "actual_candidate_gameplay": false,
+  "actual_official_artifact_id": 17890829434,
+  "actual_official_pack_audit_sha256": "49024259aa791efd884557a4b9f3b2f050fd2c4cd4448938de26d584dacf77bb",
+  "actual_official_pck_sha256": "357fe13d04dcc01f3fec5bacffdacadb61b2cb4476686c298e0e988f939acc3e",
+  "actual_official_source_commit": "be8ec44b73ef6015795b833ac5c1f80fe25403ab",
+  "actual_packed_resources": {
+    "frontier_compact_satellite_match.gdc": {
+      "bytes": 6686,
+      "sha256": "74278e848f9103a0d4674f1d61d99b8337472f384ae9ed81fb6e561009aef890"
+    },
+    "frontier_map_layout.gdc": {
+      "bytes": 23168,
+      "sha256": "7e569b3f30a5cc1589b1ddc5a13c9891de689347bfec21e41b89f00c3b270046"
+    },
+    "frontier_realm_launch.tscn.remap": {
+      "bytes": 114,
+      "sha256": "06af76322762869af4896061a40b1555f0e67c2227dc0bd179e2a194cc045790"
+    },
+    "frontier_resource_variant_plan.gdc": {
+      "bytes": 794,
+      "sha256": "2226e983651f5de4c9809f99e2921f22a2fbe44d0f076f47435ab6e408b8fdd9"
+    },
+    "frontier_team_match.gdc": {
+      "bytes": 56246,
+      "sha256": "b9a658af87ee207652b9b3e3d2c0aed06682117a500fb412a66563ef0ed2f4a5"
+    },
+    "frontier_team_role_occupancy.gdc": {
+      "bytes": 2717,
+      "sha256": "132f4fdc5295cb47b0987f8dc833e892d8b568c8510939244301705dd3930f50"
+    },
+    "frontier_v14_civic_product_route_gate.gdc": {
+      "bytes": 1583,
+      "sha256": "84065b7b724f17a37d565173233226f0de236ac442ddac6d2d314e7dac1b89d5"
+    },
+    "frontier_v15_civic_crossroads_geometry.gdc": {
+      "bytes": 15589,
+      "sha256": "59872fe45db42ecb497e561ddafe3188ccbd2b339a32ee48936ed771a7b731c3"
+    },
+    "frontier_v15_civic_crossroads_pockets.gdc": {
+      "bytes": 1895,
+      "sha256": "26ea79e7f1d89c66b0186ab20e021692d7c70bc0d4133f7b49327ff9f3c58342"
+    },
+    "frontier_v15_civic_crossroads_product_route_gate.gdc": {
+      "bytes": 1539,
+      "sha256": "5f249a281fa951cfda7544fa9f73eee7068d15abde23f5acc1bfaefdffc3e3f9"
+    },
+    "frontier_v15_civic_crossroads_roster.gdc": {
+      "bytes": 5632,
+      "sha256": "41e6d2639548886464b5880fbc4d25bee9f4415f49e8f326f813f69527f69bec"
+    },
+    "frontier_v17_civic_crossroads_timber_initial.gdc": {
+      "bytes": 595,
+      "sha256": "f66aa4cc66e0b5e47575b6c6ba4dc9cbcc90ff4178f4ec6b8b7dbda6dcae5574"
+    },
+    "frontier_v17_civic_crossroads_timber_match.gdc": {
+      "bytes": 10641,
+      "sha256": "43533b3e120b41665af61ea8176679de5fea9cc0ca6c1c36554c7a521df059f3"
+    },
+    "frontier_v19_civic_crossroads_product_versions.gdc": {
+      "bytes": 3011,
+      "sha256": "abfb7c30a41a507edd2e78c998dd70375f6464b8760169d1585df442f7bae983"
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gdc": {
+      "bytes": 17689,
+      "sha256": "0374468ba878e2271b8e8f8bf414ced6a2afe08ef901d5873388ff3eb769210e"
+    },
+    "frontier_v22_current_stock_art_authority.gdc": {
+      "bytes": 1984,
+      "sha256": "952e2d4ab1dab91e6ef928ef16d849b56df7999cdca837ac221bcef4a648e4af"
+    },
+    "frontier_v22_current_terrain_authority.gdc": {
+      "bytes": 5072,
+      "sha256": "594b12f34f416e07970e545565e3a156726f365cd834fecb3a8190709846eafa"
+    },
+    "frontier_v22_tevy_settlement_authority.gdc": {
+      "bytes": 2961,
+      "sha256": "40840970f0545720d2e68a6b01b723951410725a2bab0841b8dbe5d11276dbc1"
+    }
+  },
+  "original_paid_actual_artifact": 17895506755,
+  "original_paid_four_receipt_sha256": "b5dac9eb68e91cf6257bca060d2f798c84a42802985faacf9f6bac356b64c5db",
+  "prior_actual_opening_hold_artifact": 17895965720,
+  "prior_actual_opening_hold_log_sha256": "d66e11290d65efa1247e101c176b75b98e4bf6c044585d7bce08176033b2d3a2",
+  "prior_actual_parse_failure_artifact": 17895233150,
+  "prior_actual_parse_log_sha256": "824c4c9874e39b993ae987a75663be660df1bdeeda1d40c5fcbd67fc5c43aa4a",
+  "public": false,
+  "research_sources": {
+    "frontier_paid_village_opening.gd": "08365bbdfc72b3af2a80758b015c7acf0ec1d871de3694355635f105d0ce6554",
+    "qa_paid_village_native_visible.gd": "fa12a59a4c7c9dc91028fc10318cf006e630147ea0b9ada4fa3364fe96758446"
+  },
+  "schema": "vc-r210-actual-paid-village-visible-native-exact-base/1",
+  "scope": "ordinary actual commands on separate disposable fresh models; old default and saved model unchanged"
+}
