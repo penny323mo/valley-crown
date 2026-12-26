@@ -1,0 +1,50 @@
+{
+  "actual_added_source_rows": {
+    "frontier_v26_current_outpost_stock_presentation.gd": {
+      "bytes": 4719,
+      "sha256": "cb73af2e8b205c2dee30074f91f806506081312762f530f9114aef6643b1b59f"
+    },
+    "frontier_v26_current_outpost_stock_presentation.gd.uid": {
+      "bytes": 20,
+      "sha256": "971681f78408d967d86063a9dc59a51047f9ff0c004e720f049ff69868f33e5b"
+    }
+  },
+  "actual_ash_helper_source_path": "frontier_v25_current_ash_settlement_authority.gd",
+  "actual_candidate_source_manifest_sha256": "4617a39d2c52d71cef8a3de7f3e02adbea8c4e46dd69a570ecdd4d179e58ceed",
+  "actual_candidate_source_overlay_sha256": "683398971e60c1d5ba60ca295506e3dbcd24a43d9c0a3ac3c09cca68272a6946",
+  "actual_changed_source_rows": {
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "candidate": {
+        "bytes": 62317,
+        "sha256": "1159604a499d6437b043a40c02bdc8524e2a58325a00d3434f7a376ef04ee38a"
+      },
+      "prior": {
+        "bytes": 61925,
+        "sha256": "84d58081b9a1119ec6098853e47e4710d9b919dbeb3abf1dfecd8a83ca597394"
+      }
+    }
+  },
+  "actual_independent_evidence_sha256": {
+    "actual-v281-independent-audit.json": "35e9355278eec01791e2a5b6406272343bb73e1fb0b4e1ee639f60a705a17890",
+    "audit-v281-packets.py": "2b7803dc1494f2612053b79f07aaa4b4f0211e73849cd589df2f3711f93834eb",
+    "bootstrap-r281-count.gd": "c40fb10091f0c9a8a90e046c39711c5ecbaca2ddaeaebb25b6d4013ef73220a9",
+    "bootstrap-r281.gd": "c1ee8ec65c91f24d787d1eaab1ceeeab26e7b15a89e80f96b7cf14cefa9e0309",
+    "pack-r281.gd": "4a30b899a621e78ca9de9d9c12b9882990d7b3c68a12c4070ac90e37f3146cc3",
+    "qa-r281-count.gd": "855fbe74bc25cf16f35afc43669328df983943872b9354882cde57a166105aa2",
+    "qa-r281-wire.gd": "48d3b77f4098e162b51874ec0ba86a1611884359989a84cc4176607a10b582cc",
+    "verify-v281-replay.sh": "ca973cfff1dc1e4d7a905499b6f352062c88cad2584386af7792e5a3d6f35e7c"
+  },
+  "actual_merged_native_ash_current_scope": true,
+  "actual_merged_native_count2_pass": true,
+  "actual_merged_native_count6_pass": true,
+  "actual_merged_native_default_timber4_parity": true,
+  "actual_merged_native_stage_wire_five_roles": true,
+  "actual_merged_native_v3_work_milestones": true,
+  "actual_prior_pck_sha256": "0185bfba02523538ef8a26d7c682bffba5dc43b62755b6456221e5b257994294",
+  "actual_v281_current_outpost_stock_scope": true,
+  "actual_v281_helper_source_path": "frontier_v26_current_outpost_stock_presentation.gd",
+  "actual_webgpu": false,
+  "native_only": true,
+  "public": false,
+  "schema": "vc-current-actual-v281-native-admission/1"
+}
