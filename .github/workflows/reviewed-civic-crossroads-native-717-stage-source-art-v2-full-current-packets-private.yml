@@ -1,0 +1,219 @@
+# Source-only private workflow template. Root must materialize generated QA files,
+# SHA256SUMS and sole approved.json marker separately. No activation done.
+name: Actual private native 717 stage source-art-v2 full current native packets
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-native-717-stage-source-art-v2-full-current-packets-private/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-native-717-stage-source-art-v2-full-current-packets-private
+  cancel-in-progress: false
+jobs:
+  actual-native:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [four, warehouse]
+    env:
+      VC_STAGE_ARM: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify sole marker and actual 717 source files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          Q=.github/vc-artifact/civic-crossroads-native-717-stage-source-art-v2-full-current-packets-private
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$Q/approved.json" ]]
+          (cd "$Q";sha256sum -c SHA256SUMS)
+          python3 - "$Q" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          q=Path(sys.argv[1]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          m=json.loads((q/'approved.json').read_bytes())
+          manifest={line.split('  ',1)[1]:line.split('  ',1)[0] for line in (q/'SHA256SUMS').read_text().splitlines()}
+          assert set(manifest)=={'frontier_paid_village_opening.gd','qa-stage-v2-four-full-packet.gd','qa-stage-v2-warehouse-full-packet.gd','frontier_v21_crossroads_webgpu_bridge.gd'} and all(H(q/k)==v for k,v in manifest.items())
+          assert H(q/'frontier_paid_village_opening.gd')=='fe9d777517fde247aad41276614de39f41753d60eb7c723b3656f72ddecd31d6'
+          assert H(q/'qa-stage-v2-four-full-packet.gd')=='72d9129bb6bf834603ede97360c0cf3baf27c4cbf21b84277b796f889bd03bea' and H(q/'qa-stage-v2-warehouse-full-packet.gd')=='14c8d7c0274e81965919079c11a58abde449962b75dd949a06fa792967ae55f3' and H(q/'frontier_v21_crossroads_webgpu_bridge.gd')=='545f7a28b012cb67b28e2fd6068bf0ca20b062c5a70e045640205d06d0dc6e5d'
+          assert m=={'schema':'vc-private-native-717-stage-source-art-v2-full-current-packets/1','private':True,'public':False,'publish':False,'actual_browser':False,'actual_count':4,'actual_lineage':3,'checksum_manifest_sha256':H(q/'SHA256SUMS'),'actual_reference_artifact':17922932720,'actual_outer_sha256':'3cf162d3022ba93388b3678d25a7476c02bf78550a0cefd90998d5ef9f87e5e0','actual_pck_sha256':'8822fc592f1f3cea03a2e4312684991fa334e8d05508c6876e8a9abf70bd8f9d'}
+          PY
+      - name: Stream exact actual 717 native donor and verified official engine
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          Q="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-native-717-stage-source-art-v2-full-current-packets-private"
+          O="$RUNNER_TEMP/native-717-stage-source-art-v2-full-current-packets"
+          test ! -e "$O";mkdir -p "$O/actual" "$O/packer" "$O/xdg"/{home,data,config,cache}
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17922932720" >"$O/actual/artifact-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51976130654" >"$O/actual/run-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/160701793193" >"$O/actual/job-meta.json"
+          python3 - "$O/actual" <<'PY'
+          from pathlib import Path
+          import json,sys
+          p=Path(sys.argv[1]);j=lambda n:json.loads((p/n).read_bytes());a=j('artifact-meta.json');r=j('run-meta.json');k=j('job-meta.json')
+          assert a['id']==17922932720 and a['name']=='civic-crossroads-current-native-paid-stage-transport-private-official-exact-reference-NOT-PUBLIC' and a['size_in_bytes']==67458543 and a['digest']=='sha256:3cf162d3022ba93388b3678d25a7476c02bf78550a0cefd90998d5ef9f87e5e0' and not a['expired']
+          assert a['workflow_run']['id']==r['id']==k['run_id']==51976130654 and k['id']==160701793193 and a['workflow_run']['head_sha']==r['head_sha']=='ea3567918c49fc71fdaf6c914d96cf9b43cbedcb' and k['conclusion']==r['conclusion']=='success'
+          PY
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 67458543 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17922932720/zip" -o "$O/official.zip"
+          python3 - "$Q" "$O" <<'PY'
+          from pathlib import Path
+          import hashlib,io,json,sys,zipfile
+          q,o=map(Path,sys.argv[1:]);h=lambda b:hashlib.sha256(b).hexdigest();r=lambda b:{'bytes':len(b),'sha256':h(b)}
+          b=(o/'official.zip').read_bytes();assert r(b)=={'bytes':67458543,'sha256':'3cf162d3022ba93388b3678d25a7476c02bf78550a0cefd90998d5ef9f87e5e0'}
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+           assert z.testzip() is None and sorted(z.namelist())==['cache-application.json','pack-audit.json','reference/reference-audit.json','reference/reference.zip']
+           pa=z.read('pack-audit.json');ra=z.read('reference/reference-audit.json');inner=z.read('reference/reference.zip')
+           assert h(pa)=='30d791323ecb9a2af82873c7b422623959666b009d0d7ad92c1731c5feda39c4' and h(ra)=='da63635631af4d9e9d3ceeb5c9822c73d4d2476e88cf0e566cd0d71469621e43'
+           assert r(inner)=={'bytes':66730368,'sha256':'790c47dad0b1af1625bc1d712f15e9e5230298e15b75a1eb3b9112b796752d47'}
+          p=json.loads(pa);a=json.loads(ra)
+          assert p['entry_count']==1757 and p['uid_count']==847 and p['scene_count']==46 and p['all_22_notice_bytes_unchanged'] and p['all_prior_46_scene_raw_exact'] and p['changed_old_non_scene']==['frontier_v21_crossroads_webgpu_bridge.gdc'] and p['exact_other_old_entries']==1756 and not p['publish']
+          assert p['pack']==a['pack']=={'bytes':57945516,'sha256':'8822fc592f1f3cea03a2e4312684991fa334e8d05508c6876e8a9abf70bd8f9d'} and p['prior_pack']['sha256']=='8ed9bae2cdd6a20bebbfd9998f5ccd6c5307a507514f6b89115513bd5708140d'
+          with zipfile.ZipFile(io.BytesIO(inner)) as z:
+           assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))==len(a['files'])==60 and set(z.namelist())==set(a['files'])
+           pack=z.read('index.pck');assert r(pack)==p['pack']==a['files']['index.pck']
+          (o/'official.pck').write_bytes(pack);(o/'actual/official-pack-audit.json').write_bytes(pa);(o/'actual/official-reference-audit.json').write_bytes(ra)
+          keys=['frontier_v21_crossroads_webgpu_bridge.gd.remap','frontier_v21_crossroads_webgpu_bridge.gdc','frontier_team_match.gdc','frontier_team_view.gdc','frontier_realm_construction_art.gdc','frontier_grand_farm_art.gdc','frontier_compact_storehouse_match.gdc','frontier_compact_satellite_match.gdc','frontier_team_role_occupancy.gdc','frontier_v15_civic_crossroads_product_landscape_view.gdc','frontier_v17_civic_crossroads_timber_match.gdc','frontier_v19_civic_crossroads_timber_secure_composition_ai.gdc','.godot/exported/133200997/export-24219016e02f0b2e186c730bf725fff8-frontier_realm_launch.scn']
+          assert all(k in p['entries'] and p['entries'][k]==a['entries'][k] for k in keys)
+          assert p['entries']['frontier_v21_crossroads_webgpu_bridge.gd.remap']=={'bytes':64,'sha256':'1bdcb2eb300c665d379990de453fcc8e6f91e20098139dd218eceab3f2821e34'}
+          assert p['entries']['frontier_v21_crossroads_webgpu_bridge.gdc']['sha256']=='d53e9597f333bef57036f0795225e1d3ff1bd5e212ee978b615a6f6dd7c92f70'
+          assert p['entries']['frontier_compact_satellite_match.gdc']['sha256']=='89bfa087dc8b7344f6cc1a997efc86f050e81a27a94a32b86ff597e09b070075'
+          sources={k:h((q/k).read_bytes()) for k in ['frontier_paid_village_opening.gd','qa-stage-v2-four-full-packet.gd','qa-stage-v2-warehouse-full-packet.gd','frontier_v21_crossroads_webgpu_bridge.gd']}
+          (o/'actual/source-pins.json').write_bytes((json.dumps({'schema':'vc-native-717-multi-role-source-pins/1','actual_packed_resources':{k:p['entries'][k] for k in keys},'research_sources':sources,'actual_pck_sha256':h(pack),'public':False},sort_keys=True,indent=2)+'\n').encode())
+          PY
+          rm "$O/official.zip"
+          curl -fsSL --proto '=https' --retry 2 --max-time 240 --max-filesize 200000000 https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip -o "$O/godot.zip"
+          echo "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3  $O/godot.zip"|sha256sum -c
+          G="$O/Godot_v4.6.3-stable_linux.x86_64"
+          unzip -p "$O/godot.zip" Godot_v4.6.3-stable_linux.x86_64 >"$G";chmod +x "$G"
+          echo "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3  $G"|sha256sum -c
+          command -v xvfb-run
+      - name: Exact isolated additive QA overlay and parser-only preflight
+        run: |
+          set -euo pipefail
+          Q="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-native-717-stage-source-art-v2-full-current-packets-private"
+          O="$RUNNER_TEMP/native-717-stage-source-art-v2-full-current-packets";G="$O/Godot_v4.6.3-stable_linux.x86_64"
+          cat >"$O/packer/project.godot" <<'GODOT'
+          config_version=5
+          [application]
+          config/name="Private exact source-art-v2 research pack"
+          [rendering]
+          renderer/rendering_method="gl_compatibility"
+          GODOT
+          cat >"$O/packer/pack.gd" <<'GD'
+          extends SceneTree
+          func _initialize()->void:
+           var a:=OS.get_cmdline_user_args()
+           if a.size()!=2:quit(2);return
+           var p:=PCKPacker.new()
+           if p.pck_start(a[1])!=OK:quit(3);return
+           for f:String in ["frontier_paid_village_opening.gd","qa-stage-v2-four-full-packet.gd","qa-stage-v2-warehouse-full-packet.gd","frontier_v21_crossroads_webgpu_bridge.gd"]:
+            if p.add_file("res://"+f,a[0].path_join(f))!=OK:quit(4);return
+           if p.add_file_removal('res://frontier_v21_crossroads_webgpu_bridge.gd.remap')!=OK:quit(5);return
+           if p.flush()!=OK:quit(5);return
+           quit(0)
+          GD
+          cat >"$O/bootstrap.gd" <<'GD'
+          extends SceneTree
+          func _initialize()->void:call_deferred("mount")
+          func mount()->void:
+           if not OS.get_cmdline_user_args().is_empty():quit(6);return
+           var p:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("VC_MULTI_PINS")))
+           for nm:String in p.actual_packed_resources:
+            if FileAccess.get_sha256("res://"+nm)!=p.actual_packed_resources[nm].sha256:push_error("immutable native source mismatch "+nm);quit(2);return
+           if FileAccess.file_exists("res://frontier_v21_crossroads_webgpu_bridge.gd") or not FileAccess.file_exists("res://frontier_v21_crossroads_webgpu_bridge.gd.remap"):quit(7);return
+           if not ProjectSettings.load_resource_pack(OS.get_environment("VC_MULTI_OVERLAY"),true):quit(3);return
+           if FileAccess.file_exists("res://frontier_v21_crossroads_webgpu_bridge.gd.remap"):quit(8);return
+           for nm:String in p.actual_packed_resources:
+            if nm.ends_with(".gd.remap"):continue
+            if FileAccess.get_sha256("res://"+nm)!=p.actual_packed_resources[nm].sha256:quit(9);return
+           for nm:String in p.research_sources:
+            if FileAccess.get_sha256("res://"+nm)!=p.research_sources[nm]:quit(4);return
+           var bridge:=load("res://frontier_v21_crossroads_webgpu_bridge.gd") as GDScript
+           if bridge==null or bridge.source_code!=FileAccess.get_file_as_string("res://frontier_v21_crossroads_webgpu_bridge.gd") or bridge.reload()!=OK or not bridge.can_instantiate():quit(10);return
+           var arm:String=OS.get_environment("VC_STAGE_ARM")
+           if arm not in ["four","warehouse"]:quit(11);return
+           var q:=load("res://qa-stage-v2-"+arm+"-full-packet.gd") as GDScript
+           if q==null or not q.can_instantiate():quit(5);return
+           if OS.get_environment("VC_MULTI_PARSE_ONLY")=="1":print("VC_MULTI_EXACT_PARSER_OK");quit(0);return
+           set_script(q);call_deferred("run")
+          GD
+          export HOME="$O/xdg/home" XDG_DATA_HOME="$O/xdg/data" XDG_CACHE_HOME="$O/xdg/cache" XDG_CONFIG_HOME="$O/xdg/config" GODOT_SILENCE_ROOT_WARNING=1
+          "$G" --headless --path "$O/packer" --script "$O/packer/pack.gd" -- "$Q" "$O/multi-overlay.pck" >"$O/actual/packer.log" 2>&1
+          sha256sum "$O/multi-overlay.pck" >"$O/actual/overlay.sha256"
+          export VC_MULTI_PINS="$O/actual/source-pins.json" VC_MULTI_OVERLAY="$O/multi-overlay.pck"
+          set +e
+          VC_MULTI_PARSE_ONLY=1 timeout --kill-after=15 180 "$G" --headless --main-pack "$O/official.pck" --script "$O/bootstrap.gd" >"$O/actual/parser.log" 2>&1
+          rc=$?;set -e;echo "$rc" >"$O/actual/parser.exit";cat "$O/actual/parser.log"
+          [[ "$rc" == 0 ]] && grep -Fq 'VC_MULTI_EXACT_PARSER_OK' "$O/actual/parser.log" && ! grep -Eiq '^(ERROR:|SCRIPT ERROR:|Parse Error:)' "$O/actual/parser.log"
+      - name: Actual native controlled legal five-kind actual native full current packet archive
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/native-717-stage-source-art-v2-full-current-packets";G="$O/Godot_v4.6.3-stable_linux.x86_64";D="$O/actual/native"
+          mkdir -p "$D" "$O/game-xdg"/{home,data,config,cache}
+          export HOME="$O/game-xdg/home" XDG_DATA_HOME="$O/game-xdg/data" XDG_CACHE_HOME="$O/game-xdg/cache" XDG_CONFIG_HOME="$O/game-xdg/config" GODOT_SILENCE_ROOT_WARNING=1 LP_NUM_THREADS=2 MESA_SHADER_CACHE_MAX_SIZE=8M LIBGL_ALWAYS_SOFTWARE=1
+          export VC_MULTI_PINS="$O/actual/source-pins.json" VC_MULTI_OVERLAY="$O/multi-overlay.pck" VC_MULTI_PARSE_ONLY=0 VC_R185_LINEAGE=3 VC_R185_RECEIPT="$D/receipt.json" VC_R198_OUT="$D"
+          set +e
+          timeout --kill-after=20 1800 xvfb-run -a -s "-screen 0 1280x720x24 -nolisten tcp" "$G" --main-pack "$O/official.pck" --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --resolution 844x390 --script "$O/bootstrap.gd" >"$D/actual.log" 2>&1
+          rc=$?;set -e;echo "$rc" >"$D/actual.exit";tail -25 "$D/actual.log"
+          python3 - "$D" "$VC_STAGE_ARM" <<'PY'
+          import pathlib,json,hashlib,re,sys
+          p=pathlib.Path(sys.argv[1]);arm=sys.argv[2];assert arm in ['four','warehouse'];H=lambda x:hashlib.sha256(x.read_bytes()).hexdigest();log=(p/'actual.log').read_text(errors='replace');errs=[x for x in log.splitlines() if re.match(r'(?i)^(?:ERROR:|SCRIPT ERROR:|Parse Error:|Shader compilation|R185_NATIVE HOLD|WARNING: ObjectDB instances leaked)',x)]
+          result={'actual_engine_exit':int((p/'actual.exit').read_text()),'actual_strict_log_errors':errs,'actual_complete':False,'public':False,'actual_webgpu':False}
+          if (p/'receipt.json').is_file():
+           j=json.loads((p/'receipt.json').read_bytes());result['receipt_sha256']=H(p/'receipt.json');result['actual_failures']=j['failures'];result['actual_scope_rows']=[]
+           seen=set()
+           for row in j['stage_rows']:
+            name=row['file'];assert pathlib.Path(name).name==name and name not in seen;seen.add(name)
+            f=p/name;assert H(f)==row['sha256'];d=json.loads(f.read_bytes());assert all(d[k]==row[k] for k in ['kind','role','id','done','tick']) and d['actual_full_current'] and d['actual_native_factory_diagnostic'] and d['site_wire']['footprint']==d['actual_occupied_cells'] and len(d['actual_occupied_cells'])==len(set(map(tuple,d['actual_occupied_cells'])))
+            if not d['done']:assert d['actual_visible_geometry_nodes'] and all(n['actual_geometry_complete'] and n['render_visible_mesh'] for n in d['actual_visible_geometry_nodes'])
+            result['actual_scope_rows'].append([row['kind'],row['role'],row['done'],row['id'],row['tick'],row['sha256']])
+           actual={(x[0],x[1],x[2]) for x in result['actual_scope_rows']}
+           kinds=['housing','barracks','stable','market'] if arm=='four' else ['barracks','storehouse']
+           expected={(k,r,d) for k in kinds for r in ['own','ally','enemy'] for d in [False,True]}
+           result['actual_covered_combinations']=len(actual);result['actual_missing_combinations']=sorted(expected-actual)
+           fees={'housing':[0,45,0],'barracks':[0,70,0],'stable':[0,84,0],'market':[0,90,25]} if arm=='four' else {'barracks':[0,70,0],'storehouse':[0,65,10]}
+           orders=[q for q in j['actual_controlled_orders'] if q['kind'] in fees]
+           for q in orders:assert q['accepted'] and [a-b for a,b in zip(q['pre_bank'],q['post_bank'])]==fees[q['kind']]
+           result['actual_paid_orders']=len(orders)
+           samples=j['actual_v2_wire_samples'];result['actual_v2_samples']=len(samples);result['actual_v2_max_bytes']=max((x['v2_bytes'] for x in samples),default=0);result['actual_v1_max_bytes']=max((x['old_bytes'] for x in samples),default=0)
+           assert j['actual_bridge_source_sha256']=='545f7a28b012cb67b28e2fd6068bf0ca20b062c5a70e045640205d06d0dc6e5d'
+           for x in samples:
+            assert x['native_v1_v2_v1_read_only'] and x['native_v1_before_sha256']==x['native_v1_after_sha256'] and x['native_v1_authority_sha256']==x['native_v2_authority_sha256'] and 0<x['old_bytes']<=2097152 and 0<x['v2_bytes']<=2097152
+           for row in j['stage_rows']:
+            d=json.loads((p/row['file']).read_bytes());r=d['site_wire']
+            assert 'construction_stage' not in r
+            if d['done']:assert 'construction_art_pose' not in r
+            else:
+             v=r['construction_art_pose'];assert v['schema']=='vc-current-native-site-construction-presentation/2' and v['site_id']==d['id'] and v['actual_kind']==d['kind'] and v['actual_owner']==d['owner'] and v['actual_team']==d['team'] and v['native_footprint_cells']==len(d['actual_occupied_cells']) and 'layers' not in v and 'status' not in v
+             assert v['native_layer_triangles']==[n['triangles'] for n in d['actual_visible_geometry_nodes']]
+           result['actual_v2_positive_rows']=j['actual_positive_v2_rows'];result['actual_default_v1_barracks_rows']=j['actual_default_v1_barracks_rows']
+           full=j['actual_full_current_packets'];assert len(full)==len(kinds) and {r['kind'] for r in full}==set(kinds)
+           for r in full:
+            name=r['file'];assert pathlib.Path(name).name==name and name=='actual-full-current-'+r['kind']+'.json' and r['actual_native_camera_unchanged'];f=p/name;assert f.stat().st_size==r['bytes'] and 0<r['bytes']<=2097152 and H(f)==r['sha256'];q=json.loads(f.read_bytes())
+            assert q['active'] and q['lineage']==3 and q['seat']==0 and q['session']==r['session'] and q['tick']==r['tick'] and q['sequence']==r['sequence'] and q['terrain']['radius']==128 and q['terrain']['width']==257 and q['terrain']['hex']==False
+            source=[x for x in j['stage_rows'] if not x['done'] and x['kind']==r['kind'] and x['role']=='own' and x['id']==r['id'] and x['tick']==r['tick']];assert len(source)==1
+            actual_site=json.loads((p/source[0]['file']).read_bytes())['site_wire'];assert [x for x in q['sites'] if x['id']==r['id']]==[actual_site] and actual_site['construction_art_pose']['native_halted']==False
+            import base64
+            t=q['terrain'];cur=base64.b64decode(t['current_b64']);exp=base64.b64decode(t['explored_b64']);known=base64.b64decode(t['known_terrain_b64']);assert len(cur)==len(exp)==len(known)==257*257
+            for x,z in actual_site['footprint']:
+             k=(z+128)*257+x+128;assert cur[k]>0 and exp[k]>0 and known[k] in [1,2,3]
+           result['actual_full_current_packets']=full
+           result['actual_complete']=result['actual_engine_exit']==0 and not errs and not j['failures'] and j['actual_storage_unchanged'] and j['native_only'] and not j['actual_webgpu'] and not j['public'] and j['schema']==('vc-actual-native-v2-compact-stage-wire/1' if arm=='four' else 'vc-actual-native-v2-compact-warehouse-wire/1') and samples and result['actual_v2_positive_rows']==3*len(kinds) and result['actual_default_v1_barracks_rows']==1 and actual==expected and len(orders)==4*len(kinds) and {(q['kind'],q['seat']) for q in orders}=={(k,s) for k in fees for s in range(4)}
+          (p/'independent-native-scope.json').write_bytes((json.dumps(result,sort_keys=True,indent=2)+'\n').encode());print(json.dumps(result));sys.exit(0 if result['actual_complete'] else 1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-actual-native-717-stage-source-art-v2-full-current-packets-${{ matrix.arm }}-private-not-public
+          path: ${{ runner.temp }}/native-717-stage-source-art-v2-full-current-packets/actual/
+          if-no-files-found: warn
+          retention-days: 14
