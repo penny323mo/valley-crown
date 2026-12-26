@@ -1,0 +1,77 @@
+name: R214 actual paid house and barracks architectural mass matched visual (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r214-paid-architectural-mass/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r214-paid-architectural-mass
+  cancel-in-progress: false
+jobs:
+  actual-paid-architectural-mass:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private marker, actual paid packet CPU architectural source fit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r214-paid-architectural-mass/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r214-paid-architectural-mass
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          h=lambda n:hashlib.sha256(Path(n).read_bytes()).hexdigest();p=json.loads(Path('approved.json').read_bytes());q=json.loads(Path('actual-paid-cpu-mass-proof.json').read_bytes())
+          assert p['schema']=='vc-r214-private-paid-mass-activation/1' and p['private'] and not p['public'] and p['not_playable']
+          assert p['sha256_manifest']==h('SHA256SUMS') and p['actual_paid_cpu_mass_proof_sha256']==h('actual-paid-cpu-mass-proof.json') and q['actual_packet_sha256']=='6c34455135581c6e7551e01480b3102779ab453c3d4d7905ed77fd5a235dad05' and len(q['actual_rows'])==4 and q['no_entity_or_rule_change']
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 41e59be4aa4de2a807737178e24998f8476f5996
+          path: r206-exact-source
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9129f1e4b8564974316a47bd54687aaa7bab3a47
+          path: r187-exact-source
+          persist-credentials: false
+      - name: Render exact original native paid village before and stronger architecture actual same packet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          S="$GITHUB_WORKSPACE/r206-exact-source/.github/vc-artifact/civic-crossroads-r206-combined-grand-wire-paid"
+          B="$GITHUB_WORKSPACE/r187-exact-source/.github/vc-artifact/civic-crossroads-r187-tevy-current-game"
+          (cd "$S";sha256sum -c SHA256SUMS)
+          python3 "$S/assemble_runtime.py" "$B" "$RUNNER_TEMP/r206-runtime"
+          bash .github/vc-artifact/civic-crossroads-r214-paid-architectural-mass/run-hosted-paid-mass.sh "$RUNNER_TEMP/r206-runtime" "$RUNNER_TEMP/r214-actual"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r214-actual-paid-mass-pair-private
+          path: |
+            ${{ runner.temp }}/r214-actual/native/receipt.json
+            ${{ runner.temp }}/r214-actual/native/actual-native-packet.json
+            ${{ runner.temp }}/r214-actual/actual-r212-old-original.png
+            ${{ runner.temp }}/r214-actual/actual-paid-mass-source-binding.json
+            ${{ runner.temp }}/r214-actual/actual-paid-mass-pair-proof.json
+            ${{ runner.temp }}/r214-actual/old/receipt.json
+            ${{ runner.temp }}/r214-actual/old/*.png
+            ${{ runner.temp }}/r214-actual/old.log
+            ${{ runner.temp }}/r214-actual/old.exit
+            ${{ runner.temp }}/r214-actual/new/receipt.json
+            ${{ runner.temp }}/r214-actual/new/*.png
+            ${{ runner.temp }}/r214-actual/new.log
+            ${{ runner.temp }}/r214-actual/new.exit
+          if-no-files-found: warn
+          retention-days: 14
