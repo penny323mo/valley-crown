@@ -1,0 +1,156 @@
+{
+  "actual_archive": {
+    "artifact_id": 17936301062,
+    "bytes": 4303980,
+    "job_id": 160793426220,
+    "run_id": 52004882987,
+    "sha256": "1cd2716411cbc4b19fd3407852d07cdd385e46c6993266f0ae3ec01e6866ed26"
+  },
+  "actual_cold_pause_tick": 432,
+  "actual_core_raw_playability": true,
+  "actual_deposit_adjusted_debit": [
+    0,
+    70,
+    0
+  ],
+  "actual_exact_all_route_files": true,
+  "actual_independent_receipt_sha256": "71d6323f073a1b4f88d91cd1d1caff2ff0974350970a399edb23bd1b18a1addc",
+  "actual_legacy_slot_scope": "Fresh disposable browser profile and only the new namespace observed; existing user storage not read or tested.",
+  "actual_legacy_slots_unchanged": true,
+  "actual_mature_tick": 410,
+  "actual_native_pck_sha256": "0185bfba02523538ef8a26d7c682bffba5dc43b62755b6456221e5b257994294",
+  "actual_no_product_injection": true,
+  "actual_no_unexpected_safe_hold": true,
+  "actual_original_pngs": [
+    {
+      "bytes": 413080,
+      "dimensions": [
+        844,
+        390
+      ],
+      "file": "01-actual-static-new-three-opening.png",
+      "sha256": "a2f362008ae502281fb662347af540dd1713dc638138b8aec29cc00f6321ba70"
+    },
+    {
+      "bytes": 399424,
+      "dimensions": [
+        844,
+        390
+      ],
+      "file": "actual-b-paid-phase-0.png",
+      "sha256": "3eaeea92e512f44b5acf9cbbe86e55c5b38b098f43136e0e7cb195b1174575d9"
+    },
+    {
+      "bytes": 401085,
+      "dimensions": [
+        844,
+        390
+      ],
+      "file": "actual-b-paid-phase-1.png",
+      "sha256": "db1a85ef5f283e72aee2ba55b5384a845300ec958e86e5f97607bd37a0604591"
+    },
+    {
+      "bytes": 402252,
+      "dimensions": [
+        844,
+        390
+      ],
+      "file": "actual-b-paid-phase-2.png",
+      "sha256": "f5903771ac1a49d7c7f33687b5fd39238906909298b1633c78be8eb87efaa509"
+    },
+    {
+      "bytes": 402830,
+      "dimensions": [
+        844,
+        390
+      ],
+      "file": "actual-b-paid-phase-3.png",
+      "sha256": "acba137cfb8eba03080dce0aadaa5c18ce7dc5018904eef6ddf3bd8227717858"
+    },
+    {
+      "bytes": 403564,
+      "dimensions": [
+        844,
+        390
+      ],
+      "file": "actual-b-paid-mature-completed.png",
+      "sha256": "237d97f11063046fc11936b4959224dc75c6b352f3e51e87f77f13371070c9a9"
+    },
+    {
+      "bytes": 366513,
+      "dimensions": [
+        844,
+        390
+      ],
+      "file": "actual-cold-single-paid-completed-resume.png",
+      "sha256": "d2961c7210d310f00041677b0660318ebed7c53353f503e194b75aecb9a9bf4e"
+    },
+    {
+      "bytes": 262947,
+      "dimensions": [
+        844,
+        390
+      ],
+      "file": "actual-cold-single-paid-paused-modal-original.png",
+      "sha256": "5723f87575f6f395e2a159a2ed1775d2cd7a6f5fa1aa5aa6dcb03de1d1c99c02"
+    }
+  ],
+  "actual_paid_site_id": 3,
+  "actual_phase_witnesses": [
+    {
+      "phase": 0,
+      "sequence": 926,
+      "tick": 228,
+      "triangles": 444
+    },
+    {
+      "phase": 1,
+      "sequence": 968,
+      "tick": 256,
+      "triangles": 1368
+    },
+    {
+      "phase": 2,
+      "sequence": 1036,
+      "tick": 302,
+      "triangles": 2236
+    },
+    {
+      "phase": 3,
+      "sequence": 1122,
+      "tick": 359,
+      "triangles": 2992
+    }
+  ],
+  "actual_physical_iphone": false,
+  "actual_preflight_route_manifest_sha256": "b6a916426316195a52abf369fbe81d8180c00257ba46d86c12fa608115414447",
+  "actual_private_public_mode_browser_pass": true,
+  "actual_qualified_scope": {
+    "ash_live_gameplay": false,
+    "count": 4,
+    "lineage": 3,
+    "mounted_live_gameplay": false,
+    "native_phase_0_1_2_3": true,
+    "one_paid_barracks": true,
+    "route_id": "civic-crossroads-timber",
+    "viewport": [
+      844,
+      390
+    ],
+    "warehouse_paid_warm": false,
+    "warm_save_physical_cold_continue_resume": true
+  },
+  "actual_real_title_new": true,
+  "actual_route_request_count": 430,
+  "actual_same_profile_physical_close_reopen_continue_resume": true,
+  "actual_signed_webgpu": true,
+  "actual_unique_route_requests": 201,
+  "actual_warm_cold_warden_triangles": 8292,
+  "actual_warm_save_tick": 432,
+  "actual_warm_saved_storage_sha256": "05205e6a7f0fc3e02dbb82d82636621df53a0f66cd99e98f500c978c4ec3c5c7",
+  "public_deployment_claim": false,
+  "route_map_sha256": "df152389231af8f0cb65010c35ebc90d0672b391d1bf237878eb5957a7a8261b",
+  "schema": "vc-actual-independent-public-mode-preflight-browser-scope/1",
+  "source_commit": "36b48034a423ac61144a375ce41a5225c18dfdac",
+  "source_tree": "76a95a0f49d4d65d579d9f0e7d1fbe38163eab0c"
+}
