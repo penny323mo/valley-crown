@@ -1,0 +1,64 @@
+{
+  "schema": "vc-r194-actual-native-dynamic-scene-authority-cpu-proof-v1",
+  "old_4p_source_path_retained": true,
+  "actual_browser_gpu_rendered": false,
+  "public": false,
+  "rows": [
+    {
+      "count": 2,
+      "tick": 1,
+      "packet_sha256": "2241fa44e583b9b6897991a34a85a915ad2098fc09d1ee4d30820948b3a6aa91",
+      "known": 2813,
+      "current": 2813,
+      "triangles": 5626,
+      "actual_keep_site_rows": 1,
+      "actual_wood_rows": 6,
+      "physical_support_cases": 15,
+      "wrong_count_rejected": true,
+      "wrong_lineage_rejected": true,
+      "fake_pilot_rows_rejected": true
+    },
+    {
+      "count": 2,
+      "tick": 601,
+      "packet_sha256": "2a26c76b6ae03aa9d84d54ac0b0d0f98e2f529feb1ee643d7c27aa41894e6212",
+      "known": 2813,
+      "current": 2813,
+      "triangles": 5626,
+      "actual_keep_site_rows": 2,
+      "actual_wood_rows": 6,
+      "physical_support_cases": 17,
+      "wrong_count_rejected": true,
+      "wrong_lineage_rejected": true,
+      "fake_pilot_rows_rejected": true
+    },
+    {
+      "count": 6,
+      "tick": 1,
+      "packet_sha256": "3de48f6dd9427c66db10900221c2a7b54fb0a7a22c64e80cc0b17fed7d77d3ff",
+      "known": 9837,
+      "current": 9837,
+      "triangles": 59022,
+      "actual_keep_site_rows": 3,
+      "actual_wood_rows": 18,
+      "physical_support_cases": 43,
+      "wrong_count_rejected": true,
+      "wrong_lineage_rejected": true,
+      "fake_pilot_rows_rejected": true
+    },
+    {
+      "count": 6,
+      "tick": 601,
+      "packet_sha256": "88c01b3cd05bd2853c75f0486399baf11afbf19fbe0afb4fffd7d0b8032b7ac5",
+      "known": 10915,
+      "current": 10653,
+      "triangles": 65490,
+      "actual_keep_site_rows": 4,
+      "actual_wood_rows": 17,
+      "physical_support_cases": 43,
+      "wrong_count_rejected": true,
+      "wrong_lineage_rejected": true,
+      "fake_pilot_rows_rejected": true
+    }
+  ]
+}
