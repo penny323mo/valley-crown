@@ -1,0 +1,29 @@
+{
+  "schema": "vc-r208-matched-real-pasture/1",
+  "actual_same_native_packet": true,
+  "source_packet_sha": "cf0f3d33b36b4e84869755deae0458a5707a8ace9f879aa837e441b55f38cbf2",
+  "actual_same_actors_terrain_woods_keep_fog_hud_camera": true,
+  "only_changed_module": "current-terrain-pbr-r193.mjs",
+  "actual_render_backend": "webgl2",
+  "same_authoritative_cell_mask": true,
+  "pairs": [
+    {
+      "before": "7f17792570592860d549d13b81ca5f4865733fa406382d46ebd2cab809cc2ae3",
+      "after": "85359035307d7521ef167c328d1ff09eff1326c7ccb888243cec297cac931fdb",
+      "actual_pixels_change_gt12": 65441,
+      "total": 329160,
+      "mean_max_channel_delta": 6.5241493498602505
+    },
+    {
+      "before": "ce89d9073c840cf5dbac581927f1d3222004787419647a544b2504c25f744eea",
+      "after": "8225c17b8a6cf74ddb15675640c884d25725984476b33472815fbbda6736d3cd",
+      "actual_pixels_change_gt12": 62805,
+      "total": 329160,
+      "mean_max_channel_delta": 6.324924049094665
+    }
+  ],
+  "private": true,
+  "public": false,
+  "live_gameplay": false,
+  "visual_quality_pending_human_review": true
+}
