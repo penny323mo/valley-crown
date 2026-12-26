@@ -1,0 +1,32 @@
+{
+  "actual_added_source_rows": {},
+  "actual_ash_helper_source_path": "frontier_v25_current_ash_settlement_authority.gd",
+  "actual_candidate_source_manifest_sha256": "ef5b56f18ab91ec51674f71a168a9ea36559083858519746d839ec016b87b052",
+  "actual_candidate_source_overlay_sha256": "a48900454846219a9dd7a95900b033fec41855d1424b613c9591abc0c9a5e306",
+  "actual_changed_source_rows": {
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "candidate": {
+        "bytes": 61925,
+        "sha256": "84d58081b9a1119ec6098853e47e4710d9b919dbeb3abf1dfecd8a83ca597394"
+      },
+      "prior": {
+        "bytes": 60124,
+        "sha256": "9adfa9e62731a7f2c573f4daf33db3ec4cc84d379a6a6515877406d4e0e69be6"
+      }
+    }
+  },
+  "actual_independent_evidence_sha256": {
+    "actual-count-stage-v3-ash-independent-audit.json": "fd2bf11df9b22eba6037e08c7c629f21d3515c209027fb7bbb1c8b5fa7138229"
+  },
+  "actual_merged_native_ash_current_scope": true,
+  "actual_merged_native_count2_pass": true,
+  "actual_merged_native_count6_pass": true,
+  "actual_merged_native_default_timber4_parity": true,
+  "actual_merged_native_stage_wire_five_roles": true,
+  "actual_merged_native_v3_work_milestones": true,
+  "actual_prior_pck_sha256": "57c18ac7a89fdcc224d2fdd560c1cce9cab49d3311ebd4b977de49adf65984a7",
+  "actual_webgpu": false,
+  "native_only": true,
+  "public": false,
+  "schema": "vc-current-actual-count-stage-v3-ash-native-admission/1"
+}
