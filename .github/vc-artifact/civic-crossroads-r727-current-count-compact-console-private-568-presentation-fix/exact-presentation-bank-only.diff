@@ -1,0 +1,18 @@
+--- old/runtime/battle-console-count-v2.mjs
++++ new/runtime/battle-console-count-v2.mjs
+@@ -89,7 +89,14 @@
+    const rows=(life?h.lifecycle_commands:h.commands)?.filter(x=>x.token===token&&x.action===action&&x.label===b.getAttribute("aria-label"));
+    if(rows?.length!==1)return null;const row=rows[0];if(!Array.isArray(row.rect)||row.rect.length!==4||!row.rect.every(Number.isFinite))return null;
+    if(life)return JSON.stringify([s.session,h.lifecycle_state,action,token,row.label,row.method??null,row.rect,rect]);
+-   return JSON.stringify([s.session,h.lifecycle_state,action,token,row.label,row.method??null,row.rect,rect,row.display_cost??null,h.selected,h.pending,h.facility,h.bank,h.deck_category??null,s.view,s.terrain?.current_b64,s.terrain?.explored_b64]);
++   // These exact native presentation-only actions open/close/page an existing deck.
++   // Their native token owns selection/pending/category/page/rect; unrelated
++   // bank and ordinary current-fog changes across a costless presentation touch
++   // cannot authorize any paid or world action. Require live/rendered coherence
++   // of BOTH at each event; never accept stale displayed authority.
++   const presentationOnly=row.method==="presentation_control"&&["deck_open","deck_close","deck_next","deck_prev"].includes(action)&&row.display_cost==null;
++   if(presentationOnly&&(JSON.stringify(now.hud.bank)!==JSON.stringify(shown.hud.bank)||now.terrain?.current_b64!==shown.terrain?.current_b64))return null;
++   return JSON.stringify([s.session,h.lifecycle_state,action,token,row.label,row.method??null,row.rect,rect,row.display_cost??null,h.selected,h.pending,h.facility,presentationOnly?null:h.bank,h.deck_category??null,s.view,presentationOnly?null:s.terrain?.current_b64,s.terrain?.explored_b64]);
+   }
+   const a=signature(now),d=signature(shown);return a!==null&&a===d?a:null;
+  }

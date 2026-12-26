@@ -1,0 +1,82 @@
+{
+  "actual_727_manifest_sha256": "aaec578a6686e8f315be0d592ec5f08e241364216651fe92e817ca31f1ab9796",
+  "actual_844_and_568_browser_pending": true,
+  "actual_active_B_raw_resume_pending": true,
+  "actual_count_scope": [
+    2,
+    6
+  ],
+  "actual_current_727_native_and_scene_unchanged": true,
+  "actual_existing_count_overlay_sha256": "89f261421257ee36ba8115bb155a1e29c8b5d0ceee944a4a2dfb3fd0b97e7be7",
+  "actual_no_new_native_commands_or_save_fields": true,
+  "actual_original_console_module_sha256": "698a9f876e09a5ea05c8c9932fc4976a78fc3f273b3ffaeeaa4b9869d1ea247a",
+  "actual_original_console_source_sha256": "78ef63df11d479617593149c73c34036f12af942e40fffacace735cbd369dc6f",
+  "actual_pair_frozen_native_pause_only": true,
+  "actual_portraits_existing_source_count": 7,
+  "actual_presentation_bank_current_fog_only_diff_sha256": "4ff6b45ec0a67373dff9739f009e3f6fdf69d2e60ce7dfea7166d3ede304b170",
+  "actual_presentation_bank_fix_private_pending": true,
+  "added": {
+    "runtime/battle-console-count-v2.mjs": {
+      "bytes": 28096,
+      "sha256": "e3088166f43dac13776773f54d89e644e35cdc293b2cb82359edaa069a791c8f"
+    },
+    "runtime/count-console-v2.css": {
+      "bytes": 9697,
+      "sha256": "05fedb99595aa93308dc80f600d0f19bbe6fde7ba2f633cf6da1894020da1da5"
+    },
+    "runtime/hosted-integrate-count-console-v2.mjs": {
+      "bytes": 10717,
+      "sha256": "aee163730be8b67c5a26c998b33f2fe31ecc09b7f720aed19aea20228eee805c"
+    }
+  },
+  "changed": {},
+  "exact_existing_ui_assets": {
+    "assets/portraits/command-portraits.json": {
+      "bytes": 18225,
+      "sha256": "6485da903d2b2c13a94eca144fd1dbb9b4736d907189725757e388539aab31ff"
+    },
+    "assets/portraits/icons/bow-team0.png": {
+      "bytes": 24319,
+      "sha256": "b730c6db259197ea30390ac74f49575a75e0379b444d4ae50f15342957b3356c"
+    },
+    "assets/portraits/icons/complete-barracks.png": {
+      "bytes": 60776,
+      "sha256": "04c839e3324946c4e0eb51a5390af256dd25f4638b6b817a92b96c6ca5f0dabd"
+    },
+    "assets/portraits/icons/spear-team0.png": {
+      "bytes": 19721,
+      "sha256": "b2f039ed1035e0c02fbe9f84a5c7123a348a88cb0d71a4908ed388885d3e58b9"
+    },
+    "assets/portraits/icons/tevy-housing.png": {
+      "bytes": 52417,
+      "sha256": "b28304653f813fe789ea4692d08efb6292860ef37937f56a55147de6c7ac5062"
+    },
+    "assets/portraits/icons/tevy-keep.png": {
+      "bytes": 50703,
+      "sha256": "9be3d32549abcb0bd32d1e4556803f643eb382a30da55897a043cd8da8a828ca"
+    },
+    "assets/portraits/icons/tevy-market.png": {
+      "bytes": 55730,
+      "sha256": "565ce06f8e6f5492cee86a3e18f5b382895eea5addbc78878ade2d236f130f4b"
+    },
+    "assets/portraits/icons/worker-team0.png": {
+      "bytes": 25670,
+      "sha256": "d467d5a875e2d1f1ab441f9c848e815b51dbc89870b506e4c96b642a500ff91d"
+    },
+    "runtime/battle-console.css": {
+      "bytes": 11423,
+      "sha256": "0c87d1eccf2ee271c30775ac7b62397e61734f26c42fa201ca40050bc6a11811"
+    },
+    "runtime/premium-console-presentation.mjs": {
+      "bytes": 2550,
+      "sha256": "d0a3dd35c7040bb20b88fbac1c31fc36d3cf7c1fb8388186dc462643e3e9f5f4"
+    },
+    "runtime/verified-command-portraits.mjs": {
+      "bytes": 4896,
+      "sha256": "5198a397aa2e03e5e9cf0ca8ba6bcf63887e0969848626393c897ecaed71c724"
+    }
+  },
+  "playable": false,
+  "public": false,
+  "schema": "vc-r727-private-count-compact-console-source/1"
+}

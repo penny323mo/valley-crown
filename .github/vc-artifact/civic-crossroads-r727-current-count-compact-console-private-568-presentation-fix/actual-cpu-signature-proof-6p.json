@@ -1,0 +1,154 @@
+{
+  "actual_source_cpu_only": true,
+  "actual_observed_receipt_sha256": "589222c9791366caf4b17752e5a29792eb9032a63d5da255f2dbf309714a99c4",
+  "actual_old_module_sha256": "698a9f876e09a5ea05c8c9932fc4976a78fc3f273b3ffaeeaa4b9869d1ea247a",
+  "actual_candidate_module_sha256": "e3088166f43dac13776773f54d89e644e35cdc293b2cb82359edaa069a791c8f",
+  "actual_down_tick": 81,
+  "actual_up_tick": 85,
+  "actual_down_bank": [
+    115,
+    134,
+    32
+  ],
+  "actual_up_bank": [
+    115,
+    134,
+    40
+  ],
+  "actual_trusted_delta_ms": 10448,
+  "actual_signature_changed_fields": [
+    "sequence",
+    "tick",
+    "bank",
+    "current"
+  ],
+  "actual_no_bridge_command_sent": true,
+  "synthetic_negative_tests_only": true,
+  "public": false,
+  "checks": [
+    {
+      "name": "actual original signature rejects resource-only delivery during trusted tap",
+      "ok": true
+    },
+    {
+      "name": "actual fixed exact presentation-only bank/current-fog drift stays equal with actual coherent authority at each event",
+      "ok": true
+    },
+    {
+      "name": "bank-only source test with current fog held exact allows presentation",
+      "ok": true
+    },
+    {
+      "name": "presentation changed selected rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation changed pending rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation changed facility rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation changed deck_category rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation changed lifecycle_state rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation changed view rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation changed session rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation changed input_allowed rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation cross-event current fog change accepted only with coherent snapshot",
+      "ok": true
+    },
+    {
+      "name": "presentation current fog native/displayed mismatch at same event rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation bank native/displayed mismatch at same event rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation changed explored fog rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation changed native token rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation changed native rect rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation changed native label rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation changed native method rejects",
+      "ok": true
+    },
+    {
+      "name": "presentation changed native display_cost rejects",
+      "ok": true
+    },
+    {
+      "name": "synthetic negative/positive exact action deck_close",
+      "ok": true
+    },
+    {
+      "name": "synthetic negative/positive exact action deck_next",
+      "ok": true
+    },
+    {
+      "name": "synthetic negative/positive exact action deck_prev",
+      "ok": true
+    },
+    {
+      "name": "synthetic negative/positive exact action train_spear",
+      "ok": true
+    },
+    {
+      "name": "synthetic negative/positive exact action build_barracks",
+      "ok": true
+    },
+    {
+      "name": "synthetic negative/positive exact action attack",
+      "ok": true
+    },
+    {
+      "name": "synthetic negative/positive exact action other_presentation",
+      "ok": true
+    },
+    {
+      "name": "synthetic paid display_cost even with exact deck_open method remains bank strict",
+      "ok": true
+    },
+    {
+      "name": "synthetic changed paid cost remains strict",
+      "ok": true
+    },
+    {
+      "name": "synthetic paid exact current fog remains strict",
+      "ok": true
+    },
+    {
+      "name": "synthetic paid explored fog remains strict",
+      "ok": true
+    }
+  ]
+}
