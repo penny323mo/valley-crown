@@ -1,0 +1,85 @@
+{
+  "actual_model_sha": "e1ddbb81dccfbf84318557a6466fea0d7b50d0753c57ff8fa015b5700500e533",
+  "actual_source_triangles": 99265,
+  "artifact_bytes": 19859862,
+  "artifact_id": 17889836174,
+  "artifact_name": "r166d-actual-broad-webgpu-pbr-NOT-PUBLIC",
+  "artifact_sha256": "f69399022f26ef6dfe87f1d9dd70b8b5768fb7b0ffd804a06f2ab13e80da9d26",
+  "head_sha": "7bd669b2d1a82b14409b42bce41489f45d375073",
+  "job_id": 160431684042,
+  "native_glb_sha": "c8d75a0de3f69ba3691152bc8dd3e47793d3d93548164574ce28ee36e9df0aa4",
+  "native_scene_manifest_sha": "60c1364923360b8dd2b6d4f1c8c961a485e07a85fc2f03ad4ae96ae035902718",
+  "prior_native_pass_browser_hold": "TypeError: Cannot read properties of undefined (reading 'launch')",
+  "run_id": 51890848485,
+  "selected_members": {
+    "actual/VCMat_000.gdshader": {
+      "bytes": 37174,
+      "sha256": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978"
+    },
+    "actual/VCMat_001.gdshader": {
+      "bytes": 30101,
+      "sha256": "bc5ba52e0414ef0aec780670fbf87161fb2057ec30ccfd6e2858d539019b23bc"
+    },
+    "actual/VCMat_029.gdshader": {
+      "bytes": 1041,
+      "sha256": "2de8218694f55c225a4ad75d25edbabadda3b2cd19f0055833156b8dce2342b4"
+    },
+    "actual/actual-world-audit.json": {
+      "bytes": 1996,
+      "sha256": "f0b14d7871603e3bfcf390df4837caf4ecce7e974e002649514dc3e8895ca7d6"
+    },
+    "actual/actual.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "actual/actual.log": {
+      "bytes": 21213,
+      "sha256": "839212d0d07678422488df2003f45c6851a1ac5593257ae5f5a8878b37bdb216"
+    },
+    "actual/opening.png": {
+      "bytes": 379737,
+      "sha256": "c71a2fc6f24a413660bfbc08848f0f46b137a47363eadb2f123136cf968b3105"
+    },
+    "actual/paver-source-audit.json": {
+      "bytes": 890,
+      "sha256": "9507f3cf90b5961831af3a45c4bf8fdacf1ebd8b6fa5d207f28ae17bc62b2836"
+    },
+    "actual/receipt.json": {
+      "bytes": 13296,
+      "sha256": "723c49372658f9bd98ed4c5997565e5151d8a25ccae1a195509e55cb6cb68090"
+    },
+    "actual/scene.glb": {
+      "bytes": 17377857,
+      "sha256": "c8d75a0de3f69ba3691152bc8dd3e47793d3d93548164574ce28ee36e9df0aa4"
+    },
+    "actual/scene.json": {
+      "bytes": 177855,
+      "sha256": "60c1364923360b8dd2b6d4f1c8c961a485e07a85fc2f03ad4ae96ae035902718"
+    },
+    "actual/terrain/basecolor.png": {
+      "bytes": 793261,
+      "sha256": "4eb88662cd4ed089507bf8dae0e5ea24a532c5cccee013dd771d9a7137f6edc5"
+    },
+    "actual/terrain/current_authority.png": {
+      "bytes": 1971,
+      "sha256": "c200b50d07dc4a14ce628fa0cd0d34bffb824727070c182cc393ed5351b228d7"
+    },
+    "actual/terrain/normal.png": {
+      "bytes": 7230,
+      "sha256": "2660cd85ecf58d502e9e0511f528da17951877953c73314a2df6f99ae007c677"
+    },
+    "actual/terrain/orm.png": {
+      "bytes": 22594,
+      "sha256": "28ab46f4921fb1e606936f04a8cf672ff85169450037410be99a3ce1894efa39"
+    },
+    "actual/terrain/terrain-pbr.json": {
+      "bytes": 7755,
+      "sha256": "b2458a48a708c526ca02f22898ba30bff28f63418839709f1fc8fab3d46aeb43"
+    },
+    "actual/world.png": {
+      "bytes": 379737,
+      "sha256": "c71a2fc6f24a413660bfbc08848f0f46b137a47363eadb2f123136cf968b3105"
+    }
+  },
+  "terrain_pbr_sha": "b2458a48a708c526ca02f22898ba30bff28f63418839709f1fc8fab3d46aeb43"
+}
