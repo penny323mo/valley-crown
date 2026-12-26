@@ -1,0 +1,175 @@
+{
+  "actual_prior_transfer_sha256": "16ef58e5fc9b2a81920bdd173b97a938fde2ba2268b0fb02cffc4a38ea7b3194",
+  "changes": {
+    "runtime/actual-native-whole-art-pre-admission.json": {
+      "actual_prior": null,
+      "candidate": {
+        "bytes": 874,
+        "sha256": "f6a4a425d5966846548472a9043890a6c7577b8c2a82cb81213156b4692c59eb"
+      },
+      "source": "actual-native-whole-art-pre-admission.json"
+    },
+    "runtime/actual-private-candidate-pin.json": {
+      "actual_prior": null,
+      "candidate": {
+        "bytes": 12943,
+        "sha256": "8ffabdba9e260d6c0ba810bdbbd1ec5ac751b82aa0349d7f25260df0ccc4e28a"
+      },
+      "source": "actual-private-candidate-pin.json"
+    },
+    "runtime/current-architecture-contact.mjs": {
+      "actual_prior": null,
+      "candidate": {
+        "bytes": 3942,
+        "sha256": "aa57b0d6851ef815448c39409b723ed6942835d2af369ea03605cb4d61ecac39"
+      },
+      "source": "current-architecture-contact.mjs"
+    },
+    "runtime/current-barracks-pilot.mjs": {
+      "actual_prior": {
+        "bytes": 4119,
+        "sha256": "b86e211ba58613b50826a48f4850894297a833bdd2f43a7b2c7bb383471af2ea"
+      },
+      "candidate": {
+        "bytes": 4167,
+        "sha256": "e5d4690515ea42ace188fe83d6f80c9e2fee57f520fd043f4c36f3d0698bbcb9"
+      },
+      "source": "current-barracks-pilot.mjs"
+    },
+    "runtime/current-terrain-pbr-r193.mjs": {
+      "actual_prior": {
+        "bytes": 11611,
+        "sha256": "80320143418d296be4c05d1f5a31685bd30a958d161e58a8513fd4bb87f7bd8c"
+      },
+      "candidate": {
+        "bytes": 12469,
+        "sha256": "011a6ff172050ee190c91a84c7111ac13d73467d8401ade3169559a1fb92f158"
+      },
+      "source": "current-terrain-pbr-r193.mjs"
+    },
+    "runtime/dynamic-battle-scene.mjs": {
+      "actual_prior": {
+        "bytes": 25273,
+        "sha256": "e30a7510268a5f43fe0b7914228dde43d80427a3d10d6cf63fc99d5da55620d0"
+      },
+      "candidate": {
+        "bytes": 26262,
+        "sha256": "16e47bcd161eb7e4b1e22ec1d0cd198abdd479f5f27afcc6d40082275935dc06"
+      },
+      "source": "dynamic-battle-scene.mjs"
+    },
+    "runtime/fortified-keep-court.mjs": {
+      "actual_prior": null,
+      "candidate": {
+        "bytes": 5011,
+        "sha256": "3486930425b32b73fcc585af7286b4e013d700ca595e940f59f4f60cd03f5878"
+      },
+      "source": "fortified-keep-court.mjs"
+    },
+    "runtime/ground-contact-raster.mjs": {
+      "actual_prior": null,
+      "candidate": {
+        "bytes": 2897,
+        "sha256": "df684ad3be34d89105fc7d350bcd9053e562db84d158082df2cc1944ae18cada"
+      },
+      "source": "ground-contact-raster.mjs"
+    },
+    "runtime/host-external-draw-lease.mjs": {
+      "actual_prior": null,
+      "candidate": {
+        "bytes": 1964,
+        "sha256": "b3220fe720e78aede0e0ae71e258ad0dda87309bb5e97a5edb233bfe22893951"
+      },
+      "source": "host-external-draw-lease.mjs"
+    },
+    "runtime/hosted-integrate.mjs": {
+      "actual_prior": {
+        "bytes": 4473,
+        "sha256": "b19940a1bb253bcbb6a32e4c12e8b9646fa5da875faa1fd62a0e82450b551d45"
+      },
+      "candidate": {
+        "bytes": 7025,
+        "sha256": "332ef163e41ec1f88de7c72bd5a37a950c1711eae45ba61ef480cba0d8523ece"
+      },
+      "source": "hosted-integrate.mjs"
+    },
+    "runtime/independent-actual-candidate-byte-audit.json": {
+      "actual_prior": null,
+      "candidate": {
+        "bytes": 20812,
+        "sha256": "58e06c35f2c811ccb65464315e47f99d6cfaaee09b33c6635dc2a0d95eb5f290"
+      },
+      "source": "independent-actual-candidate-byte-audit.json"
+    },
+    "runtime/live-raw-input-proof.cjs": {
+      "actual_prior": {
+        "bytes": 14489,
+        "sha256": "288e5aeda247d4381c050e1140b4327bce89279348f0ba7fd4dee260f0299ad6"
+      },
+      "candidate": {
+        "bytes": 25197,
+        "sha256": "fe72d575efcd8c0d387b3d8d507364ad278c20e4659bc77a21a0966f1bfbcffb"
+      },
+      "source": "live-raw-input-proof.cjs"
+    },
+    "runtime/masonry-court-geometry.mjs": {
+      "actual_prior": null,
+      "candidate": {
+        "bytes": 3598,
+        "sha256": "c07e5022e1260ef80af876729396612404e8655a0a66a4dc2f20606cb48dc123"
+      },
+      "source": "masonry-court-geometry.mjs"
+    },
+    "runtime/physical-camera-basis.mjs": {
+      "actual_prior": null,
+      "candidate": {
+        "bytes": 1575,
+        "sha256": "e0ffc8eb3559a814a94ca80233533899636ecab797344bdd4e2ed2fcc6d17005"
+      },
+      "source": "physical-camera-basis.mjs"
+    },
+    "runtime/run-actual-box-clock-canary.cjs": {
+      "actual_prior": null,
+      "candidate": {
+        "bytes": 5530,
+        "sha256": "916ba74afcf71345c17695abfadeb99c78be04f1bc3c3fb0f2a9a25739762f52"
+      },
+      "source": "run-actual-box-clock-canary.cjs"
+    },
+    "runtime/run-actual-combined.cjs": {
+      "actual_prior": {
+        "bytes": 71602,
+        "sha256": "e6263e99a7c1b62c7b66ee41d3ba106eca4f66bf434895bf7c3831073da8b898"
+      },
+      "candidate": {
+        "bytes": 76537,
+        "sha256": "6778be47064fa9cb1f530782a12b29eed4af018bbdc7c859b55430d692d9462e"
+      },
+      "source": "run-actual-combined.cjs"
+    },
+    "runtime/tevy-catalog-loader.mjs": {
+      "actual_prior": {
+        "bytes": 7581,
+        "sha256": "cbb674a642e15da531fcf215c34782278f94be213c5d1f8dfb30fe2fdb58cf28"
+      },
+      "candidate": {
+        "bytes": 8669,
+        "sha256": "ffe286e8bd9811c094935b42eea29a30b156a628c1f09e14e97513af76fb6602"
+      },
+      "source": "tevy-catalog-loader.mjs"
+    },
+    "runtime/tevy-pilot.mjs": {
+      "actual_prior": {
+        "bytes": 8777,
+        "sha256": "b984c67f69d4464ea6001b926c5a3f93ff48fe006a697d678943bffa074e11a8"
+      },
+      "candidate": {
+        "bytes": 9290,
+        "sha256": "1c20cd4211680f29ec7ab875a65aa41050401e22c21c543f187c574f8ee2be5a"
+      },
+      "source": "tevy-pilot.mjs"
+    }
+  },
+  "public": false,
+  "schema": "vc-r229-exact-current-runtime-replacements-v1"
+}
