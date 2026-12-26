@@ -1,0 +1,57 @@
+# DORMANT: install only after actual public-mode preflight and root public release authorization.
+name: Exact independently qualified standalone WebGPU source release
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/webgpu-public-release/approved-release.json]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: valley-crown-immutable-public-webgpu-source-release
+  cancel-in-progress: false
+jobs:
+  release_exact:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact sole approval and immutable actual preflight artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/webgpu-public-release
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved-release.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          python3 "$D/verify-public-release-marker.py" "$D" "$RUNNER_TEMP"
+          # The exact actual marker verifier derives approved unexpired successful Actions artifact ID and expected outer SHA/bytes.
+          aid="$(cat "$RUNNER_TEMP/approved-artifact-id")"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" > "$RUNNER_TEMP/actual-release-meta.json"
+          rid="$(python3 -c 'import json;print(json.load(open(".github/vc-artifact/webgpu-public-release/approved-release.json"))["private_preflight_run_id"])')"
+          jid="$(python3 -c 'import json;print(json.load(open(".github/vc-artifact/webgpu-public-release/approved-release.json"))["private_preflight_job_id"])')"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$rid" > "$RUNNER_TEMP/actual-release-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$jid" > "$RUNNER_TEMP/actual-release-job.json"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" -o "$RUNNER_TEMP/actual-release.zip"
+          python3 "$D/verify-public-release-artifact.py" "$D" "$RUNNER_TEMP"
+          # Exact actual preflight artifact verifier extracts only content-addressed ZIP (not QA/private/raw evidence).
+          tag="$(cat "$RUNNER_TEMP/approved-tag")"
+          asset="$(cat "$RUNNER_TEMP/approved-asset-name")"
+          source="$(cat "$RUNNER_TEMP/approved-source-commit")"
+          # No overwrite/deletion. Existing tag/release is HOLD requiring independent readback, not force push.
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1;then echo "Existing release HOLD; independent readback required";exit 1;fi
+          if git ls-remote origin "refs/tags/$tag" | grep -q .;then echo "Existing immutable tag HOLD";exit 1;fi
+          gh release create "$tag" "$RUNNER_TEMP/$asset" --target "$source" --title "Valley Crown WebGPU immutable qualified trial" --notes "Exact scoped 4-player Timber WebGPU browser trial. Physical iPhone qualification separate." --repo "$GITHUB_REPOSITORY"
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,targetCommitish,assets >"$RUNNER_TEMP/actual-release-readback.json"
+          gh api "repos/$GITHUB_REPOSITORY/commits/$tag" >"$RUNNER_TEMP/actual-tag-commit.json"
+          python3 "$D/verify-public-release-readback.py" "$D" "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-new-webgpu-source-release-readback
+          path: ${{ runner.temp }}/actual-release-readback.json
+          retention-days: 14
+          if-no-files-found: error
