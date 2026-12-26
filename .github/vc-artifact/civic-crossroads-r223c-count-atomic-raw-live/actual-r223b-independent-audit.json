@@ -1,0 +1,176 @@
+{
+  "actual_cases": [
+    {
+      "actual_anchor_exact": true,
+      "actual_blocked": false,
+      "actual_clicks": 1,
+      "actual_delivery_anchor_age_ms": 2303,
+      "actual_pointer_down_trusted": true,
+      "actual_pointer_type": "touch",
+      "events": [
+        {
+          "actualDelivered": 1798268392696,
+          "age": 2303,
+          "anchor": 1798268390393,
+          "epoch": 1798268392694.2,
+          "isTrusted": true,
+          "ok": true,
+          "pointerType": "touch",
+          "type": "pointerdown"
+        },
+        {
+          "actualDelivered": 1798268392704,
+          "age": 2311,
+          "anchor": 1798268390393,
+          "epoch": 1798268392697.1,
+          "isTrusted": true,
+          "ok": true,
+          "pointerType": "touch",
+          "type": "pointerup"
+        },
+        {
+          "actualDelivered": 1798268392705,
+          "age": 2312,
+          "anchor": 1798268390393,
+          "epoch": 1798268392697.1,
+          "isTrusted": true,
+          "ok": true,
+          "pointerType": "touch",
+          "type": "click"
+        }
+      ],
+      "expected_clicks": 1,
+      "label": "actual explicit fresh anchor"
+    },
+    {
+      "actual_anchor_exact": true,
+      "actual_blocked": true,
+      "actual_clicks": 0,
+      "actual_delivery_anchor_age_ms": 11010,
+      "actual_pointer_down_trusted": true,
+      "actual_pointer_type": "touch",
+      "events": [
+        {
+          "actualDelivered": 1798268392721,
+          "age": 11010,
+          "anchor": 1798268381711,
+          "epoch": 1798268392711.9001,
+          "isTrusted": true,
+          "ok": false,
+          "pointerType": "touch",
+          "type": "pointerdown"
+        },
+        {
+          "actualDelivered": 1798268392738,
+          "age": 11027,
+          "anchor": 1798268381711,
+          "epoch": 1798268392723.5,
+          "isTrusted": true,
+          "ok": false,
+          "pointerType": "touch",
+          "type": "pointerup"
+        },
+        {
+          "actualDelivered": 1798268392739,
+          "age": 11028,
+          "anchor": 1798268381711,
+          "epoch": 1798268392723.5,
+          "isTrusted": true,
+          "ok": false,
+          "pointerType": "touch",
+          "type": "click"
+        }
+      ],
+      "expected_clicks": 0,
+      "label": "actual explicit stale anchor"
+    },
+    {
+      "actual_anchor_exact": true,
+      "actual_blocked": true,
+      "actual_clicks": 0,
+      "actual_delivery_anchor_age_ms": null,
+      "actual_pointer_down_trusted": true,
+      "actual_pointer_type": "touch",
+      "events": [
+        {
+          "actualDelivered": 1798268392754,
+          "age": 1798268392754,
+          "anchor": null,
+          "epoch": 1798268392744.7,
+          "isTrusted": true,
+          "ok": false,
+          "pointerType": "touch",
+          "type": "pointerdown"
+        },
+        {
+          "actualDelivered": 1798268392771,
+          "age": 1798268392771,
+          "anchor": null,
+          "epoch": 1798268392756.8,
+          "isTrusted": true,
+          "ok": false,
+          "pointerType": "touch",
+          "type": "pointerup"
+        },
+        {
+          "actualDelivered": 1798268392771,
+          "age": 1798268392771,
+          "anchor": null,
+          "epoch": 1798268392756.8,
+          "isTrusted": true,
+          "ok": false,
+          "pointerType": "touch",
+          "type": "click"
+        }
+      ],
+      "expected_clicks": 0,
+      "label": "actual missing anchor"
+    }
+  ],
+  "actual_complete": true,
+  "actual_game": false,
+  "artifact_bytes": 3763,
+  "artifact_sha256": "3a40349a17b6425303565a66a7c8ab4df792308dab39fc36b141a6ceb120d3a3",
+  "errors": [],
+  "head": "2c55cb57b47151137b7aa3c17b87eb7702efd41b",
+  "members": {
+    "actual.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canary/receipt.json": {
+      "bytes": 3957,
+      "sha256": "d2fc3cb64283e1bff7ea8663b1fd92ea13b268d357ac3f4ab072771213b780dd"
+    },
+    "launch/actual-cjk-font.txt": {
+      "bytes": 46,
+      "sha256": "dd70daea9d45e5aa25fd981ec3287b06fc6765ae17da8d68ba83400dea4f0272"
+    },
+    "launch/actual-install-only-mapped.txt": {
+      "bytes": 17,
+      "sha256": "d31055fa3806c3a9c790079ffb248a752efa53d7ee08b48904a70f7d7359fd93"
+    },
+    "launch/actual-launch-preflight.json": {
+      "bytes": 225,
+      "sha256": "d3a00e9d53d3639c1a7274329a8f07d6afe80dd4544b9a719cb091da9f978f1d"
+    },
+    "launch/actual-ldd.txt": {
+      "bytes": 8737,
+      "sha256": "76f8b54def1e670bbfe3f4f4023a75ab654ce65bfde9ac3294d394a7155dd644"
+    },
+    "launch/chromium.sha256": {
+      "bytes": 140,
+      "sha256": "ac6f0f0af879847e50be4c6a7a0fe729ee808a417b9f24b1e72ab281792c8b65"
+    },
+    "launch/initial-missing-so.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "launch/missing-so.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "public": false,
+  "scope": "independent actual hosted browser trusted timestamp canary; no gameplay"
+}

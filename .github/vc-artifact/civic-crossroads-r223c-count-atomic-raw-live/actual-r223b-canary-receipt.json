@@ -1,0 +1,147 @@
+{
+  "schema": "vc-r223b-actual-browser-anchor-order-canary-v1",
+  "actual_game": false,
+  "public": false,
+  "complete": true,
+  "hosted_chromium_sha256": "481fea1516a1f2b76454664272f12cd9dd1f20117b21e1f1498e08bc7f872c00",
+  "cases": [
+    {
+      "label": "actual explicit fresh anchor",
+      "anchor": 1798268390393,
+      "actualDispatch": 1798268392693,
+      "state": {
+        "trace": [
+          {
+            "type": "pointerdown",
+            "epoch": 1798268392694.2,
+            "anchor": 1798268390393,
+            "actualDelivered": 1798268392696,
+            "age": 2303,
+            "isTrusted": true,
+            "pointerType": "touch",
+            "ok": true
+          },
+          {
+            "type": "pointerup",
+            "epoch": 1798268392697.1,
+            "anchor": 1798268390393,
+            "actualDelivered": 1798268392704,
+            "age": 2311,
+            "isTrusted": true,
+            "pointerType": "touch",
+            "ok": true
+          },
+          {
+            "type": "click",
+            "epoch": 1798268392697.1,
+            "anchor": 1798268390393,
+            "actualDelivered": 1798268392705,
+            "age": 2312,
+            "isTrusted": true,
+            "pointerType": "touch",
+            "ok": true
+          }
+        ],
+        "clicks": 1,
+        "anchor": 1798268390393,
+        "down": true,
+        "up": true,
+        "blocked": false
+      },
+      "expected": 1
+    },
+    {
+      "label": "actual explicit stale anchor",
+      "anchor": 1798268381711,
+      "actualDispatch": 1798268392711,
+      "state": {
+        "trace": [
+          {
+            "type": "pointerdown",
+            "epoch": 1798268392711.9001,
+            "anchor": 1798268381711,
+            "actualDelivered": 1798268392721,
+            "age": 11010,
+            "isTrusted": true,
+            "pointerType": "touch",
+            "ok": false
+          },
+          {
+            "type": "pointerup",
+            "epoch": 1798268392723.5,
+            "anchor": 1798268381711,
+            "actualDelivered": 1798268392738,
+            "age": 11027,
+            "isTrusted": true,
+            "pointerType": "touch",
+            "ok": false
+          },
+          {
+            "type": "click",
+            "epoch": 1798268392723.5,
+            "anchor": 1798268381711,
+            "actualDelivered": 1798268392739,
+            "age": 11028,
+            "isTrusted": true,
+            "pointerType": "touch",
+            "ok": false
+          }
+        ],
+        "clicks": 0,
+        "anchor": 1798268381711,
+        "down": false,
+        "up": false,
+        "blocked": true
+      },
+      "expected": 0
+    },
+    {
+      "label": "actual missing anchor",
+      "anchor": null,
+      "actualDispatch": 1798268392744,
+      "state": {
+        "trace": [
+          {
+            "type": "pointerdown",
+            "epoch": 1798268392744.7,
+            "anchor": null,
+            "actualDelivered": 1798268392754,
+            "age": 1798268392754,
+            "isTrusted": true,
+            "pointerType": "touch",
+            "ok": false
+          },
+          {
+            "type": "pointerup",
+            "epoch": 1798268392756.8,
+            "anchor": null,
+            "actualDelivered": 1798268392771,
+            "age": 1798268392771,
+            "isTrusted": true,
+            "pointerType": "touch",
+            "ok": false
+          },
+          {
+            "type": "click",
+            "epoch": 1798268392756.8,
+            "anchor": null,
+            "actualDelivered": 1798268392771,
+            "age": 1798268392771,
+            "isTrusted": true,
+            "pointerType": "touch",
+            "ok": false
+          }
+        ],
+        "clicks": 0,
+        "anchor": null,
+        "down": false,
+        "up": false,
+        "blocked": true
+      },
+      "expected": 0
+    }
+  ],
+  "errors": [],
+  "actual_anchor_order_validated": true,
+  "actual_stale_and_missing_click_prevented": true
+}
