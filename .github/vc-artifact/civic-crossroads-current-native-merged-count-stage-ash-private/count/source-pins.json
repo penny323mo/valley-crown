@@ -1,0 +1,61 @@
+{
+  "actual_packed_resources": {
+    ".godot/uid_cache.bin": {
+      "bytes": 49135,
+      "sha256": "d9e674c782804223a81c0fe1afd8efd99223906dc1bd87650d56f47621baed23"
+    },
+    "frontier_team_match.gdc": {
+      "bytes": 58783,
+      "sha256": "c0fcd1a843d628f3bc4269b3bcb1b58d2f59b0ca61d9c7ac80dad98bfb5732ea"
+    },
+    "frontier_team_view.gdc": {
+      "bytes": 182734,
+      "sha256": "6d4b5edafab764310a6c736aebed58404a9843d6dc3cefc7607d104726150ffb"
+    },
+    "frontier_v15_civic_crossroads_geometry.gdc": {
+      "bytes": 15589,
+      "sha256": "59872fe45db42ecb497e561ddafe3188ccbd2b339a32ee48936ed771a7b731c3"
+    },
+    "frontier_v15_civic_crossroads_product_landscape_view.gd.remap": {
+      "bytes": 79,
+      "sha256": "f17622c57f5930b8564b09d80a929eb2cc33c17d24bd106033268b20aeb6a1f4"
+    },
+    "frontier_v15_civic_crossroads_product_landscape_view.gdc": {
+      "bytes": 27414,
+      "sha256": "b689bc2afec7972ca496f9ede1a8e06a47dab94964f9b5be30cfe8ab4f0d8120"
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gd.remap": {
+      "bytes": 64,
+      "sha256": "1bdcb2eb300c665d379990de453fcc8e6f91e20098139dd218eceab3f2821e34"
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gdc": {
+      "bytes": 36764,
+      "sha256": "d53e9597f333bef57036f0795225e1d3ff1bd5e212ee978b615a6f6dd7c92f70"
+    }
+  },
+  "actual_qa_pending": true,
+  "artifact": {
+    "activation": "ea3567918c49fc71fdaf6c914d96cf9b43cbedcb",
+    "id": 17922932720,
+    "innerBytes": 66730368,
+    "innerSha256": "790c47dad0b1af1625bc1d712f15e9e5230298e15b75a1eb3b9112b796752d47",
+    "jobId": 160701793193,
+    "name": "civic-crossroads-current-native-paid-stage-transport-private-official-exact-reference-NOT-PUBLIC",
+    "outerBytes": 67458543,
+    "outerSha256": "3cf162d3022ba93388b3678d25a7476c02bf78550a0cefd90998d5ef9f87e5e0",
+    "packAuditSha256": "30d791323ecb9a2af82873c7b422623959666b009d0d7ad92c1731c5feda39c4",
+    "pckBytes": 57945516,
+    "pckSha256": "8822fc592f1f3cea03a2e4312684991fa334e8d05508c6876e8a9abf70bd8f9d",
+    "referenceAuditSha256": "da63635631af4d9e9d3ceeb5c9822c73d4d2476e88cf0e566cd0d71469621e43",
+    "runId": 51976130654
+  },
+  "candidate_source": {
+    "frontier_v15_civic_crossroads_product_landscape_view.gd": "adbed294e78e6dc6e03bb688add930e99dc81fe6f73da5021a9182002da56c75",
+    "frontier_v21_crossroads_webgpu_bridge.gd": "9adfa9e62731a7f2c573f4daf33db3ec4cc84d379a6a6515877406d4e0e69be6",
+    "frontier_v25_current_ash_settlement_authority.gd": "926c914c6b6138a559412cf6c586f63fc935821b151d0843662e4c37708de62d",
+    "qa-native-count-rebase-parity.gd": "e99b8bb8a1bfa97043e29c91ebf32953543905d2b1e5f167d199f1c2798bcb2c"
+  },
+  "private": true,
+  "public": false,
+  "schema": "vc-r724-native-count-parity-source-only/1"
+}

@@ -1,0 +1,41 @@
+{
+  "actual_native_merged_pending": true,
+  "additions": {
+    "frontier_v25_current_ash_settlement_authority.gd": {
+      "bytes": 2636,
+      "sha256": "926c914c6b6138a559412cf6c586f63fc935821b151d0843662e4c37708de62d"
+    }
+  },
+  "all_other_source_rows_exact": true,
+  "ash_scope_pending": true,
+  "changed": {
+    "frontier_v15_civic_crossroads_product_landscape_view.gd": {
+      "candidate": {
+        "bytes": 42563,
+        "sha256": "adbed294e78e6dc6e03bb688add930e99dc81fe6f73da5021a9182002da56c75"
+      },
+      "prior": {
+        "bytes": 41063,
+        "sha256": "7111a7a4164352b8004e45c9a9a742adde2080cb2118fbe8d969ce5fa18a9fcf"
+      }
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "candidate": {
+        "bytes": 60124,
+        "sha256": "9adfa9e62731a7f2c573f4daf33db3ec4cc84d379a6a6515877406d4e0e69be6"
+      },
+      "prior": {
+        "bytes": 52379,
+        "sha256": "c4f877b6f03582eca688381ce1ea4c5a98a24a90536e40744f3a258070e5e63b"
+      }
+    }
+  },
+  "deletions": [],
+  "native_only": true,
+  "official_full_source_manifest_pending": true,
+  "prior_merged_source_receipt_sha256": "f44f22ab3e9ec67c9f456537416330779916da220fed03f04da0482c5178a8b4",
+  "prior_pck_sha256": "8822fc592f1f3cea03a2e4312684991fa334e8d05508c6876e8a9abf70bd8f9d",
+  "prior_source_count": 1764,
+  "public": false,
+  "schema": "vc-private-native-merged-count-stage-ash-qa-source/1"
+}
