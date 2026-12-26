@@ -1,0 +1,53 @@
+{
+  "schema": "vc-private-r285-current-native-compiled-market-pair/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live": false,
+  "actual_current_811_manifest_sha256": "74855b8599d49c28931d5240d4a18914ffed17c3792897760b5955e8ca77b873",
+  "actual_native_tick": 751,
+  "actual_native_compiled_pck_sha256": "391e98def1b00b24b50e896b5ded461d1e1a13d81460683f1869fe6739c2d4b0",
+  "actual_local_native_receipt_sha256": "a65b0a1b1f652ab6d55dce1f4cba4b99ce165a926deb6d21af87fa4e912f446d",
+  "actual_local_qa_pck_sha256": "6d531b9e084dacc2a9b080e2fdb368c042ed451317a434345c119c815428f1cc",
+  "actual_source_native_artifact": 17934212451,
+  "actual_source_native_official_job": 160794200038,
+  "actual_source_native_run": 52005127563,
+  "actual_source_native_artifact_sha256": "9c451855c8952b8f23cc9d0206b36954bb0c5bc0d85b7a338ce666adbd7f2397",
+  "actual_prior_unsupported_historical_actor_hold": {
+    "artifact": 17937291512,
+    "archive_sha256": "75fe3ee3a39abeace845534cbb298c1b7b89c1b60b7880104c1bc8a6c1edc402",
+    "receipt_sha256": "68f32942072012b29d0835be78cef546960398527f89386e5a922e0b51fffdd1",
+    "actual_no_market_render": true
+  },
+  "actual_native_camera_packets": {
+    "normal": {
+      "bytes": 1255975,
+      "sha256": "6b112c1db3dd1a94da9a9db18d81bff44d31637c5e32f27c59eba7cec97d7e14",
+      "camera": 29,
+      "sequence": 3
+    },
+    "close": {
+      "bytes": 535042,
+      "sha256": "4be3337467fadf968a2d411e3e126e99854f243a7eae8756a227b977a4fd613e",
+      "camera": 12,
+      "sequence": 6
+    }
+  },
+  "actual_cpu_full_current_physical_triangles": 10004,
+  "actual_market_render_triangles": 5002,
+  "actual_market_material_buckets": 7,
+  "source_files": {
+    "overlay/runtime/dynamic-battle-scene.mjs": "ceb78bcdfb5eef1fe2014e07900a631821ed1f6b91a634006aaf38fc1c76dec1",
+    "overlay/runtime/tevy-pilot.mjs": "1e9bc7db423aa3b945b6a2c22881efaa592ef9c2852a1ce86d163ae6bad83778",
+    "overlay/runtime/r285-market-geometry.mjs": "35cd60709e58778e9a38bf836ba3d4b78efcd6e3a3a96604472356dbe7a8a5d5",
+    "overlay/runtime/r285-market-exchange.mjs": "35e83eea21f52de300e419f4678f698e470c23adb074eff54a7aaeb1d62fda11",
+    "runner.cjs": "3ba3010ba489c0cffad5840c26be1c407d50759201f4121c7e31e207e67cb66e",
+    "native/bootstrap.gd": "26d9710228dfe15365499121f38b7800c3bcac22c434dc935ef3ac5a02bfb55a",
+    "native/packer.gd": "e543cd2ab5dd405959d99839e009cd9af434ecd4915d4da25b76dc9280df39e3",
+    "native/overlay/frontier_paid_village_opening.gd": "fe9d777517fde247aad41276614de39f41753d60eb7c723b3656f72ddecd31d6",
+    "native/overlay/qa-r285-paid-market.gd": "a8a0d4938c02106ceb4d89c710dcc8540a9eb91d4f16de73ed59465478106858",
+    "native/prepare.sh": "3f95167316e7d533393f5172be098d943f4d68076274246f7874f863ac250d66",
+    "native/verify.py": "e1c564789d79878cac42c4079c8942206d4d980024602f2cd5f59684ee22c399"
+  },
+  "actual_visual_approval_pending": true
+}
