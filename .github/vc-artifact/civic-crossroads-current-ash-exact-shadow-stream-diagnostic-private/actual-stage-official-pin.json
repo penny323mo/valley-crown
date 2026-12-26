@@ -1,0 +1,59 @@
+{
+  "actual_283_exits_zero": true,
+  "actual_base_model_and_other_assets_exact": true,
+  "actual_browser_qualified": false,
+  "actual_candidate_bridge_sha256": "c4f877b6f03582eca688381ce1ea4c5a98a24a90536e40744f3a258070e5e63b",
+  "actual_exact_commit_scoped_run_result_sha256": "1ac3091506a65f6e6d493d7f70d0f8ea49380ad7f2c66fb1b8e66c942616eb6c",
+  "actual_independent_artifact_pass": true,
+  "actual_inner": {
+    "bytes": 66730368,
+    "sha256": "790c47dad0b1af1625bc1d712f15e9e5230298e15b75a1eb3b9112b796752d47"
+  },
+  "actual_log_artifact": 17923615404,
+  "actual_logs_outer": {
+    "bytes": 940282,
+    "id": 17923615404,
+    "sha256": "51abf99cb427c0200eb17a60144fa0e93909c6a3a83387542c459f331872e920"
+  },
+  "actual_native_price_check_stdout": "{'barracks': {'checks': 32, 'receipt_sha256': 'cbe2818b423df9a6046876cb986fba6813b2356e1c316ef4281b8f6215ec0dc9', 'actual_open_priced_sha256': 'a665eb39fb6809217bcb257fb802830b5e0a458a75c69d11482c096481f9ef89', 'actual_paid_sha256': 'c691308b531046af176f5c9f870dc821d6dcef6d57a86a71b2261fde6d867684', 'bank_before': [115, 110, 24], 'bank_after': [115, 40, 24], 'fee': [0, 70, 0]}, 'stable': {'checks': 32, 'receipt_sha256': 'cbd5878faa3f31ed9d0637f7632285d0a102622a59b6a0946659324e00b55025', 'actual_open_priced_sha256': '05c699c21e1c80c53bd9894f8d4eb238459d8331b73f5214d6c297233ac7be12', 'actual_paid_sha256': 'd41fb7437779ca5edcef10ccbc4994f19ee65ca983efeae3a36498df7c6c7d12', 'bank_before': [115, 110, 24], 'bank_after': [115, 26, 24], 'fee': [0, 84, 0]}}\n",
+  "actual_native_stage_transport_admission_sha256": "43957e1f339c64b0b696b8eb6f36cbd7fd0c15180a571cc4cf3961e80e5ad8ea",
+  "actual_notice_bytes_exact": 22,
+  "actual_only_changed_gdc": "frontier_v21_crossroads_webgpu_bridge.gdc",
+  "actual_other_raw_entries_exact": 1756,
+  "actual_pack_audit_sha256": "30d791323ecb9a2af82873c7b422623959666b009d0d7ad92c1731c5feda39c4",
+  "actual_price_receipts": {
+    "barracks": {
+      "path": "price-native/actual/barracks/receipt.json",
+      "sha256": "cbe2818b423df9a6046876cb986fba6813b2356e1c316ef4281b8f6215ec0dc9"
+    },
+    "stable": {
+      "path": "price-native/actual/stable/receipt.json",
+      "sha256": "cbd5878faa3f31ed9d0637f7632285d0a102622a59b6a0946659324e00b55025"
+    }
+  },
+  "actual_prior_subtype_gdc_exact": true,
+  "actual_raw_scenes_exact": 46,
+  "actual_reference_artifact": 17922932720,
+  "actual_reference_audit_sha256": "da63635631af4d9e9d3ceeb5c9822c73d4d2476e88cf0e566cd0d71469621e43",
+  "actual_reference_outer": {
+    "bytes": 67458543,
+    "id": 17922932720,
+    "sha256": "3cf162d3022ba93388b3678d25a7476c02bf78550a0cefd90998d5ef9f87e5e0"
+  },
+  "actual_source_manifest_sha256": "f7fe281a6fb47a314d6983ec9dd83d2500c2ce8be17367e43d6e1d57d6e3adcc",
+  "actual_source_rows": 1764,
+  "actual_strict_log_count": 283,
+  "actual_strict_no_script_errors": true,
+  "actual_uid_count": 847,
+  "actual_uid_roundtrip_sha256": "ff26b98d46b8685499787cea33e595b08d36ee49d6785583b165f0e179ce4404",
+  "pack": {
+    "bytes": 57945516,
+    "sha256": "8822fc592f1f3cea03a2e4312684991fa334e8d05508c6876e8a9abf70bd8f9d"
+  },
+  "prior_pack": {
+    "bytes": 57943500,
+    "sha256": "8ed9bae2cdd6a20bebbfd9998f5ccd6c5307a507514f6b89115513bd5708140d"
+  },
+  "public": false,
+  "schema": "vc-current-native-paid-stage-transport-independent-official-export/1"
+}
