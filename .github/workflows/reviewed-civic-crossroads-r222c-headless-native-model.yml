@@ -1,0 +1,83 @@
+name: R222c actual headless native authority raw model cold isolated private
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r222c-headless-native-model/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r222c-headless-native-model
+  cancel-in-progress: false
+jobs:
+  verified-scope:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.scope.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact private marker and distinct actual headless authority scope
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == .github/vc-artifact/civic-crossroads-r222c-headless-native-model/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r222c-headless-native-model
+          sha256sum -c SHA256SUMS
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51911415313/jobs" >"$RUNNER_TEMP/r222-old-jobs.json"
+          python3 - "$RUNNER_TEMP/r222-old-jobs.json" <<'PY'
+          import json,hashlib,sys,os
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r222c-private-headless-native-model-v1' and p['private'] and not p['public'] and not p['publish'] and not p['browser_qualified'] and not p['actual_gl_draw_qualified'] and p['distinct_headless_only'] and p['checksum_manifest_sha256']==h('SHA256SUMS')
+          jobs=json.load(open(sys.argv[1]))['jobs'];ids={2:160497341568,4:160497341910,6:160497341757};assert {j['id'] for j in jobs}==set(ids.values())
+          counts=[n for n in p['counts'] if next(j for j in jobs if j['id']==ids[n])['conclusion']!='success']
+          assert p['old_run']==51911415313 and p['counts']==[2,4,6] and counts
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('matrix='+json.dumps({'include':[{'count':n}for n in counts]},separators=(',',':'))+'\n')
+          PY
+  model:
+    needs: verified-scope
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.verified-scope.outputs.matrix) }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact original R222 actual native source and distinct headless model lane
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          old="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r222-native-draw-budget"
+          patch="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r222c-headless-native-model"
+          [[ "$(sha256sum "$old/SHA256SUMS"|cut -d' ' -f1)" == 6276d025bdbb3ad2cf700a702175e048d411f36331de9db10c1e609b38eb803f ]]
+          (cd "$old";sha256sum -c SHA256SUMS);(cd "$patch";sha256sum -c SHA256SUMS)
+          work="$RUNNER_TEMP/r222c-exact-overlaid-source";mkdir "$work";cp -a "$old"/. "$work/"
+          for f in run-hosted.SPLIT.sh run-readonly-native.SPLIT.sh audit-headless-model.py;do cp "$patch/$f" "$work/$f";cmp "$patch/$f" "$work/$f";done
+          (cd "$work";sha256sum -c SHA256SUMS)
+          bash "$work/run-hosted.SPLIT.sh" "$RUNNER_TEMP/r222c-actual" "${{ matrix.count }}" headless-model
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r222c-actual-${{ matrix.count }}p-headless-native-model-private
+          path: |
+            ${{ runner.temp }}/r222c-actual/artifact-meta.json
+            ${{ runner.temp }}/r222c-actual/run-meta.json
+            ${{ runner.temp }}/r222c-actual/job-meta.json
+            ${{ runner.temp }}/r222c-actual/results/packer-*.log
+            ${{ runner.temp }}/r222c-actual/results/*-overlay.sha256
+            ${{ runner.temp }}/r222c-actual/results/*/*.receipt.json
+            ${{ runner.temp }}/r222c-actual/results/*/*.log
+            ${{ runner.temp }}/r222c-actual/results/*/*.exit
+            ${{ runner.temp }}/r222c-actual/results/actual-native-parity.json
+            ${{ runner.temp }}/r222c-actual/results/actual-headless-model-only.json
+          if-no-files-found: warn
+          retention-days: 14
