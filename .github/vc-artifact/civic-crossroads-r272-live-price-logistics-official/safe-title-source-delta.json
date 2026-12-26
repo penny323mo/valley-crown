@@ -1,0 +1,24 @@
+{
+  "actual_browser": false,
+  "actual_browser_helper_sha256": "0af2d35374746ff259cdc33dd0680952f6634bda47de859c005923dcf30ae9fb",
+  "actual_compiled": false,
+  "actual_live_r264b_scope_pin_sha256": "0244768466bdb440edf6fc7ceb1409c2507d7ad935561117539fdcc6b75309eb",
+  "actual_native_fixture_sha256": "a3204badc2e9922b81ed493d1704a8c74164c5036ba243a608222c346bc3b771",
+  "actual_r265_official_pin_sha256": "974b9136ca6436e291adb965f468fd8f70f911bcc9e8a5cffce4a932b7428098",
+  "actual_signed_original_primary_preserved": true,
+  "base_r265_actual_pck_sha256": "48c1acde3dfd6444925c66e0ce86e99e00169324789af866772645d10bd03026",
+  "public": false,
+  "runtime_rows": {
+    "frontier_v15_civic_crossroads_product_landscape_view.gd": {
+      "base_r265_sha256": "ba326000d3b0ff82f191e2a1e02dfdefb065539df3c2fe2ba77bdc8d8ec74229",
+      "candidate_sha256": "7111a7a4164352b8004e45c9a9a742adde2080cb2118fbe8d969ce5fa18a9fcf",
+      "exact_nonoverlap_patch_sha256": "a288dea08fd2c7038cbcf244c9bb5c1b0bd0ad513373747f8764ccbf0fa86b8a"
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "base_r265_sha256": "0ec44381d5b76d527bc814ecde2167950f74823f55d2bd6808b7b8b75fa21f04",
+      "candidate_sha256": "35f190641326a40119270acae9f030712af5b926748c41503bb0eea912298497",
+      "exact_nonoverlap_patch_sha256": "3eb95cf580dc63635218c04828125ae40f1e5d61a34447537ffdc73fb05b661f"
+    }
+  },
+  "scope": "R265 signed primary preserved exactly, separate explicit viewport-safe title profile only"
+}
