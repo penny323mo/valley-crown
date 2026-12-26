@@ -1,0 +1,30 @@
+{
+  "schema": "vc-r281-signed-detached-windows-transfer-retry/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live": false,
+  "actual_prior_successful_linux": {
+    "run": 51998745911,
+    "job": 160773718931,
+    "artifact": 17931683374,
+    "bytes": 147484,
+    "sha256": "59276a89ff8bd0859df330047495df2e6171ae83c4350679cc15b493760421f0",
+    "head": "0f1ff4fec512a646433b6180035785cb5dfed464",
+    "compiled_native_wire_checks": 120,
+    "compiled_native_camera_checks": 131,
+    "actual_native_wire_receipt_sha256": "6a6223f96fe123a47f0ba5e1965518fe1cc072bfd8141ee129dd00c3359b61f9",
+    "actual_native_camera_receipt_sha256": "c032747adf0c14e76a38a0137a9932cfabc908f6ff2b89c9e3c19dea5548aaed"
+  },
+  "actual_prior_failed_windows": {
+    "run": 51998745911,
+    "job": 160774161906,
+    "artifact": 17932295386,
+    "bytes": 18596,
+    "sha256": "67816c834ba3efd3c2a8d5bab8b0a3b29a657f4d1a461d5fa0f89422f951ef8a",
+    "actual_browser_attempted": false,
+    "cause": "Windows Git Bash Python stdout checksum line retained carriage return"
+  },
+  "prior_retry_marker_sha256": "cb9de744e34387bfdd0eed537e95a6552f0bbb55281b3b4190773e5e2c0416be",
+  "actual_official_v281_pin_sha256": "f58e279a624d39ba68e187a996685434597b6d81f128b8a8cfb4b5106f62a4c9"
+}
