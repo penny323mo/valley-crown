@@ -1,0 +1,506 @@
+{
+  "actual_flag_source_factory_audit": true,
+  "actual_neutral_source_palette_exact": true,
+  "actual_prior_observed_donor_geometry_exact": true,
+  "actual_prior_team_material_exact": true,
+  "actual_reusable_audit": true,
+  "actual_source_factory_only": true,
+  "public_admission": false,
+  "rows": [
+    {
+      "actual_existing_same_shape_all_accessor_bytes_exact": true,
+      "actual_flag_source_factory_audit": true,
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "actual_source_team_material_exact": true,
+      "actual_world_geometry": false,
+      "bytes": 82996,
+      "category": "static",
+      "dynamic_pose_required": true,
+      "file": "flag-central-team-neutral.glb",
+      "flag_owner_team": -1,
+      "flag_shape": "central",
+      "flag_tint_hex": "#d3bd87",
+      "key": "flag:central:team:neutral",
+      "public_admission": false,
+      "sha256": "b356665dbe47d2d39f91f23fe57e715578bf3c129c875527cdca97adfe37bcc6",
+      "source_geometry": [
+        {
+          "arrays_sha256": "8539e59715e662bc5b47c6bc1845529326d80291fcf7e5e282a247d0d4c47c3a",
+          "source_node": "MasonryAndTimber",
+          "triangles": 708
+        },
+        {
+          "arrays_sha256": "b81a0847e1c504694cddee16c40c76328c8f39a33a04f0c294425694a29ed084",
+          "source_node": "Pennant",
+          "triangles": 40
+        }
+      ],
+      "source_license_pins": [
+        {
+          "bytes": 9094,
+          "path": "rebuild/frontier_team_landmark.gd",
+          "scope": "actual authored presentation source no third-party mesh",
+          "sha256": "bf98686dfbfecc850610823c9a91368f162b7b64725f4ca8e7ae129efb279ca2"
+        }
+      ],
+      "source_materials": [
+        {
+          "albedo_linear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "albedo_srgb": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "cull_mode": 0,
+          "metallic": 0.0,
+          "roughness": 0.970000028610229,
+          "source_node": "MasonryAndTimber",
+          "vertex_color_is_srgb": true,
+          "vertex_color_use_as_albedo": true
+        },
+        {
+          "albedo_linear": [
+            0.651405692100525,
+            0.508881330490112,
+            0.242281138896942,
+            1.0
+          ],
+          "albedo_srgb": [
+            0.82745099067688,
+            0.74117648601532,
+            0.529411792755127,
+            1.0
+          ],
+          "cull_mode": 2,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "source_node": "Pennant",
+          "vertex_color_is_srgb": true,
+          "vertex_color_use_as_albedo": true
+        }
+      ],
+      "triangles": 748,
+      "world_geometry": false
+    },
+    {
+      "actual_existing_same_shape_all_accessor_bytes_exact": true,
+      "actual_flag_source_factory_audit": true,
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "actual_source_team_material_exact": true,
+      "actual_world_geometry": false,
+      "bytes": 82996,
+      "category": "static",
+      "dynamic_pose_required": true,
+      "file": "flag-central-team-0.glb",
+      "flag_owner_team": 0,
+      "flag_shape": "central",
+      "flag_tint_hex": "#71a8bb",
+      "key": "flag:central:team:0",
+      "public_admission": false,
+      "sha256": "0768e03a5669646d23d46c854c6273ad7ad72b1c6f00c5b7d5e19acc4ec65bc2",
+      "source_geometry": [
+        {
+          "arrays_sha256": "8539e59715e662bc5b47c6bc1845529326d80291fcf7e5e282a247d0d4c47c3a",
+          "source_node": "MasonryAndTimber",
+          "triangles": 708
+        },
+        {
+          "arrays_sha256": "b81a0847e1c504694cddee16c40c76328c8f39a33a04f0c294425694a29ed084",
+          "source_node": "Pennant",
+          "triangles": 40
+        }
+      ],
+      "source_license_pins": [
+        {
+          "bytes": 9094,
+          "path": "rebuild/frontier_team_landmark.gd",
+          "scope": "actual authored presentation source no third-party mesh",
+          "sha256": "bf98686dfbfecc850610823c9a91368f162b7b64725f4ca8e7ae129efb279ca2"
+        }
+      ],
+      "source_materials": [
+        {
+          "albedo_linear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "albedo_srgb": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "cull_mode": 0,
+          "metallic": 0.0,
+          "roughness": 0.970000028610229,
+          "source_node": "MasonryAndTimber",
+          "vertex_color_is_srgb": true,
+          "vertex_color_use_as_albedo": true
+        },
+        {
+          "albedo_linear": [
+            0.165132194757462,
+            0.39157247543335,
+            0.496933043003082,
+            1.0
+          ],
+          "albedo_srgb": [
+            0.443137258291245,
+            0.658823549747467,
+            0.733333349227905,
+            1.0
+          ],
+          "cull_mode": 2,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "source_node": "Pennant",
+          "vertex_color_is_srgb": true,
+          "vertex_color_use_as_albedo": true
+        }
+      ],
+      "triangles": 748,
+      "world_geometry": false
+    },
+    {
+      "actual_existing_same_shape_all_accessor_bytes_exact": true,
+      "actual_flag_source_factory_audit": true,
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "actual_source_team_material_exact": true,
+      "actual_world_geometry": false,
+      "bytes": 83000,
+      "category": "static",
+      "dynamic_pose_required": true,
+      "file": "flag-central-team-1.glb",
+      "flag_owner_team": 1,
+      "flag_shape": "central",
+      "flag_tint_hex": "#ca7266",
+      "key": "flag:central:team:1",
+      "public_admission": false,
+      "sha256": "72fdb421d9569a0d99bc8b608c8c6ede3997016c40d84a1be71bf14056b85b78",
+      "source_geometry": [
+        {
+          "arrays_sha256": "8539e59715e662bc5b47c6bc1845529326d80291fcf7e5e282a247d0d4c47c3a",
+          "source_node": "MasonryAndTimber",
+          "triangles": 708
+        },
+        {
+          "arrays_sha256": "b81a0847e1c504694cddee16c40c76328c8f39a33a04f0c294425694a29ed084",
+          "source_node": "Pennant",
+          "triangles": 40
+        }
+      ],
+      "source_license_pins": [
+        {
+          "bytes": 9094,
+          "path": "rebuild/frontier_team_landmark.gd",
+          "scope": "actual authored presentation source no third-party mesh",
+          "sha256": "bf98686dfbfecc850610823c9a91368f162b7b64725f4ca8e7ae129efb279ca2"
+        }
+      ],
+      "source_materials": [
+        {
+          "albedo_linear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "albedo_srgb": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "cull_mode": 0,
+          "metallic": 0.0,
+          "roughness": 0.970000028610229,
+          "source_node": "MasonryAndTimber",
+          "vertex_color_is_srgb": true,
+          "vertex_color_use_as_albedo": true
+        },
+        {
+          "albedo_linear": [
+            0.590618848800659,
+            0.168269395828247,
+            0.132868319749832,
+            1.0
+          ],
+          "albedo_srgb": [
+            0.792156875133514,
+            0.447058826684952,
+            0.400000005960464,
+            1.0
+          ],
+          "cull_mode": 2,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "source_node": "Pennant",
+          "vertex_color_is_srgb": true,
+          "vertex_color_use_as_albedo": true
+        }
+      ],
+      "triangles": 748,
+      "world_geometry": false
+    },
+    {
+      "actual_existing_same_shape_all_accessor_bytes_exact": true,
+      "actual_flag_source_factory_audit": true,
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "actual_source_team_material_exact": true,
+      "actual_world_geometry": false,
+      "bytes": 21230,
+      "category": "static",
+      "dynamic_pose_required": true,
+      "file": "flag-outer-team-neutral.glb",
+      "flag_owner_team": -1,
+      "flag_shape": "outer",
+      "flag_tint_hex": "#d3bd87",
+      "key": "flag:outer:team:neutral",
+      "public_admission": false,
+      "sha256": "e278937cc5f5cafece8f54e7ae8c9736c27e9002448a87daa5a66e0a3d9f00a9",
+      "source_geometry": [
+        {
+          "arrays_sha256": "d57759aa71b08902379ce1820980bb65a03b9d1e026d2930a936b0ca7ddc7d12",
+          "source_node": "MasonryAndTimber",
+          "triangles": 168
+        },
+        {
+          "arrays_sha256": "cb996f290ae4a0db818c053393c4fda106ea9c70dc5bb2fe0f5779fc684b8477",
+          "source_node": "Pennant",
+          "triangles": 6
+        }
+      ],
+      "source_license_pins": [
+        {
+          "bytes": 9094,
+          "path": "rebuild/frontier_team_landmark.gd",
+          "scope": "actual authored presentation source no third-party mesh",
+          "sha256": "bf98686dfbfecc850610823c9a91368f162b7b64725f4ca8e7ae129efb279ca2"
+        }
+      ],
+      "source_materials": [
+        {
+          "albedo_linear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "albedo_srgb": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "cull_mode": 0,
+          "metallic": 0.0,
+          "roughness": 0.970000028610229,
+          "source_node": "MasonryAndTimber",
+          "vertex_color_is_srgb": true,
+          "vertex_color_use_as_albedo": true
+        },
+        {
+          "albedo_linear": [
+            0.651405692100525,
+            0.508881330490112,
+            0.242281138896942,
+            1.0
+          ],
+          "albedo_srgb": [
+            0.82745099067688,
+            0.74117648601532,
+            0.529411792755127,
+            1.0
+          ],
+          "cull_mode": 2,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "source_node": "Pennant",
+          "vertex_color_is_srgb": true,
+          "vertex_color_use_as_albedo": true
+        }
+      ],
+      "triangles": 174,
+      "world_geometry": false
+    },
+    {
+      "actual_existing_same_shape_all_accessor_bytes_exact": true,
+      "actual_flag_source_factory_audit": true,
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "actual_source_team_material_exact": true,
+      "actual_world_geometry": false,
+      "bytes": 21230,
+      "category": "static",
+      "dynamic_pose_required": true,
+      "file": "flag-outer-team-0.glb",
+      "flag_owner_team": 0,
+      "flag_shape": "outer",
+      "flag_tint_hex": "#71a8bb",
+      "key": "flag:outer:team:0",
+      "public_admission": false,
+      "sha256": "81b1c35edcbd4fafc8268d3758f6fe76abb490e8ebdc0ec93299db7c487e0ebf",
+      "source_geometry": [
+        {
+          "arrays_sha256": "d57759aa71b08902379ce1820980bb65a03b9d1e026d2930a936b0ca7ddc7d12",
+          "source_node": "MasonryAndTimber",
+          "triangles": 168
+        },
+        {
+          "arrays_sha256": "cb996f290ae4a0db818c053393c4fda106ea9c70dc5bb2fe0f5779fc684b8477",
+          "source_node": "Pennant",
+          "triangles": 6
+        }
+      ],
+      "source_license_pins": [
+        {
+          "bytes": 9094,
+          "path": "rebuild/frontier_team_landmark.gd",
+          "scope": "actual authored presentation source no third-party mesh",
+          "sha256": "bf98686dfbfecc850610823c9a91368f162b7b64725f4ca8e7ae129efb279ca2"
+        }
+      ],
+      "source_materials": [
+        {
+          "albedo_linear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "albedo_srgb": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "cull_mode": 0,
+          "metallic": 0.0,
+          "roughness": 0.970000028610229,
+          "source_node": "MasonryAndTimber",
+          "vertex_color_is_srgb": true,
+          "vertex_color_use_as_albedo": true
+        },
+        {
+          "albedo_linear": [
+            0.165132194757462,
+            0.39157247543335,
+            0.496933043003082,
+            1.0
+          ],
+          "albedo_srgb": [
+            0.443137258291245,
+            0.658823549747467,
+            0.733333349227905,
+            1.0
+          ],
+          "cull_mode": 2,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "source_node": "Pennant",
+          "vertex_color_is_srgb": true,
+          "vertex_color_use_as_albedo": true
+        }
+      ],
+      "triangles": 174,
+      "world_geometry": false
+    },
+    {
+      "actual_existing_same_shape_all_accessor_bytes_exact": true,
+      "actual_flag_source_factory_audit": true,
+      "actual_local_reusable_geometry_audited": true,
+      "actual_reusable_audit": true,
+      "actual_source_team_material_exact": true,
+      "actual_world_geometry": false,
+      "bytes": 21230,
+      "category": "static",
+      "dynamic_pose_required": true,
+      "file": "flag-outer-team-1.glb",
+      "flag_owner_team": 1,
+      "flag_shape": "outer",
+      "flag_tint_hex": "#ca7266",
+      "key": "flag:outer:team:1",
+      "public_admission": false,
+      "sha256": "24a9ab7214c6f80dd66e1a442e386b839a4c91a56dc4fd4a92fa219a1a597f39",
+      "source_geometry": [
+        {
+          "arrays_sha256": "d57759aa71b08902379ce1820980bb65a03b9d1e026d2930a936b0ca7ddc7d12",
+          "source_node": "MasonryAndTimber",
+          "triangles": 168
+        },
+        {
+          "arrays_sha256": "cb996f290ae4a0db818c053393c4fda106ea9c70dc5bb2fe0f5779fc684b8477",
+          "source_node": "Pennant",
+          "triangles": 6
+        }
+      ],
+      "source_license_pins": [
+        {
+          "bytes": 9094,
+          "path": "rebuild/frontier_team_landmark.gd",
+          "scope": "actual authored presentation source no third-party mesh",
+          "sha256": "bf98686dfbfecc850610823c9a91368f162b7b64725f4ca8e7ae129efb279ca2"
+        }
+      ],
+      "source_materials": [
+        {
+          "albedo_linear": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "albedo_srgb": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "cull_mode": 0,
+          "metallic": 0.0,
+          "roughness": 0.970000028610229,
+          "source_node": "MasonryAndTimber",
+          "vertex_color_is_srgb": true,
+          "vertex_color_use_as_albedo": true
+        },
+        {
+          "albedo_linear": [
+            0.590618848800659,
+            0.168269395828247,
+            0.132868319749832,
+            1.0
+          ],
+          "albedo_srgb": [
+            0.792156875133514,
+            0.447058826684952,
+            0.400000005960464,
+            1.0
+          ],
+          "cull_mode": 2,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "source_node": "Pennant",
+          "vertex_color_is_srgb": true,
+          "vertex_color_use_as_albedo": true
+        }
+      ],
+      "triangles": 174,
+      "world_geometry": false
+    }
+  ],
+  "schema": "vc-r213-independent-six-authored-flag-prototypes/1",
+  "source_native_receipt_sha256": "0ab36477444e9fea87db2b7de11eef019c608fe49a0e1ebbceae7d9a5440f080",
+  "world_geometry": false
+}
