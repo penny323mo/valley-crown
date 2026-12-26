@@ -1,0 +1,76 @@
+name: Build exact Civic Crossroads R159b lifetime fixed semantic notice proof only (no deployment)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r159b-lifetime-notice-semantic/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-exact-artifact
+  cancel-in-progress: false
+jobs:
+  reference:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require exact one-file approved reference pin and reviewed source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r159b-lifetime-notice-semantic/approved.json ]]
+          test -s .github/vc-artifact/civic-crossroads-r159b-lifetime-notice-semantic/approved.json
+          cd .github/vc-artifact/civic-crossroads-r159b-lifetime-notice-semantic
+          sha256sum -c SHA256SUMS
+          python3 -m venv "$RUNNER_TEMP/vc-civic-crossroads-r159b-lifetime-notice-semantic-verifier"
+          "$RUNNER_TEMP/vc-civic-crossroads-r159b-lifetime-notice-semantic-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-civic-crossroads-r159b-lifetime-notice-semantic-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 50ac3de6cc1485c355633e787e4d1943082251fa
+          path: source-pin
+          persist-credentials: false
+      - name: Exact source import and dual official export, all46 prior raw scenes exact, three changed GDC only, entire UID833 raw exact, only exact 22 notice semantic bytes within anchored contiguous block, all other offsets exact aligned expected size delta, both exports, no deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r159b-lifetime-notice-semantic/build-ci.sh "$RUNNER_TEMP/vc-civic-crossroads-r159b-lifetime-notice-semantic-reference" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: civic-crossroads-r159b-lifetime-notice-semantic-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-r159b-lifetime-notice-semantic-reference/reference/reference.zip
+            ${{ runner.temp }}/vc-civic-crossroads-r159b-lifetime-notice-semantic-reference/reference/reference-audit.json
+            ${{ runner.temp }}/vc-civic-crossroads-r159b-lifetime-notice-semantic-reference/cache-application.json
+            ${{ runner.temp }}/vc-civic-crossroads-r159b-lifetime-notice-semantic-reference/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: FAILED-civic-crossroads-r159b-lifetime-notice-semantic-reference-do-not-publish
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-r159b-lifetime-notice-semantic-reference/official/index.pck
+            ${{ runner.temp }}/vc-civic-crossroads-r159b-lifetime-notice-semantic-reference/fresh-official/index.pck
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r159b-lifetime-notice-semantic-reference-actual-logs
+          path: |
+            ${{ runner.temp }}/vc-civic-crossroads-r159b-lifetime-notice-semantic-reference/*.log
+            ${{ runner.temp }}/vc-civic-crossroads-r159b-lifetime-notice-semantic-reference/*.exit
+            ${{ runner.temp }}/vc-civic-crossroads-r159b-lifetime-notice-semantic-reference/main-*.json
+            ${{ runner.temp }}/vc-civic-crossroads-r159b-lifetime-notice-semantic-reference/uid-roundtrip.json
+          if-no-files-found: warn
+          retention-days: 14
