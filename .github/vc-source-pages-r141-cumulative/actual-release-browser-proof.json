@@ -1,0 +1,34 @@
+{
+  "actual_official_pin_sha256": "e7dfaa95a71dd106948c6fc79ee45c5dc5c0882203dd3146a0070ec61c1274d2",
+  "actual_private_stage_a_2_4_6_pass": true,
+  "actual_private_stage_b_same_v2_2p_pass": true,
+  "actual_stage_ab_sha256": "6c807eae504c2c34db0a12e59d1472373620f35fb195d83514586e33cb9d0477",
+  "artifact_id": 17873843198,
+  "full_natural_match_claim": false,
+  "official_actual_log_exit0_count": 254,
+  "ordinary_primary_user_args": [],
+  "paid_ui_claim": false,
+  "physical_iphone_claim": false,
+  "private_stage_a_counts": [
+    2,
+    4,
+    6
+  ],
+  "private_stage_b_same_v2_counts": [
+    2
+  ],
+  "public_claim": false,
+  "r139_strict_actual_artifact": 17881596492,
+  "r139_strict_actual_job": 160345328308,
+  "r139_strict_actual_run": 51864010319,
+  "r139_strict_independent_scope_sha256": "741abeb0bb6f62e168ea54d017bfdc0de6439e1d704b65ac34ad34eb5ff796d3",
+  "r139_strict_old_new_compatibility_actual_pass": true,
+  "r139_strict_root_gate_sha256": "c05517ef5cb1d7a22cc240e1a513de95459fb122cc35e910fd605a1cbb68ee23",
+  "r139_strict_root_visual_review_pass": true,
+  "r139_to_r141_actual_compatibility_chain_scope": "Actual R137\u2192R139 strict old V1/new V2 picker 2P; separate exact R139\u2192R141 same V2 2P acceptance. No direct R137 V1\u2192R141 picker claim.",
+  "raw_pck_sha256": "1ea09ecef0fbd397298a4b0e0ed08d7b6d86567c0bf24cb64d576555014377af",
+  "root_actual_visual_all_pass": true,
+  "schema": "vc-r141-reviewed-direct-release-proof-v1",
+  "source_commit": "0726033238ef70154e9f68d140899e781f719eba",
+  "source_tree": "409f8101a595249993c86535ecbb126102bfd9f5"
+}
