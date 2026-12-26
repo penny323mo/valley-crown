@@ -1,0 +1,22 @@
+{
+  "actual_prior_prebrowser_hold": {
+    "actual_browser_attempted": false,
+    "actual_cause": "UnicodeDecodeError Windows default charmap codec reading UTF-8 runtime overlay source; exact generate-runtime.py read_text",
+    "actual_evidence_transfers_pass": true,
+    "artifact": 17932307051,
+    "bytes": 363695,
+    "job": 160776075079,
+    "run": 51999482334,
+    "sha256": "aef56c753c302876dd4d47368cafa3c5aa7ac8f09b66facb09bc757e499742bd"
+  },
+  "actual_strict_no_repeat_helper_sha256": "07f6557f035ba3b519224dc6f97cb626a924794d6b78fe0f37cde343ba8cb65c",
+  "actual_warehouse_driver_sha256": "77e2210edc21c12b8b091ee6201c610277a5c377cb0d63c889bc2218f6d1680f",
+  "actual_warehouse_live_pending": true,
+  "prior_helper_sha256": "e078eff68dc3e3fbc5f43926513d4bb19f2f8cf1d991572d449cc1109d93c9e0",
+  "prior_warehouse_approved_sha256": "9f1a717044bc13f05541b803f7e6f389923863f8663e5cc761b10a95d5f188cd",
+  "prior_workflow_sha256": "ef2066272c395e04fdc5e67e32e816f789c1af7cb48ca56dc5398311d61a1e3c",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-private-current-811-warehouse-age2-utf8-no-repeat-retry/1"
+}
