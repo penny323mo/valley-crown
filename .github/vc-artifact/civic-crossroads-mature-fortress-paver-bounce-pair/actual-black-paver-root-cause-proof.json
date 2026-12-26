@@ -1,0 +1,63 @@
+{
+  "actual_nearblack_ground_paver_pixels": {
+    "other_ground": 13,
+    "paver": 133
+  },
+  "actual_nearblack_hit_visible_roof_or_stone_or_donor_pixels": 0,
+  "actual_nearblack_pixels": 146,
+  "actual_nearblack_sun_occluder_faces": {
+    "roof:authored-connected-gatehouse-shingle-roof": 11,
+    "stone:actual-connected-segmental-vault-spandrel": 99,
+    "ward:daub_l2": 5,
+    "ward:oak_l2": 1,
+    "ward:thatch_l2": 30
+  },
+  "actual_prior_candidate_png_sha256": "1baa666b9b860bc9d821c8aaa6c41642edcaf93e252e7dfd45f1c78b3fe0e6d3",
+  "actual_prior_pair_receipt_sha256": "09f4121d4b3ad5b0d4a87e01d9c853b21c6e18250b1d287be9eaa3918fc4c8b7",
+  "actual_prior_paver_AO_intensity": 1,
+  "actual_projection_center": [
+    490.6656183212887,
+    231.57489430177833,
+    -0.7246493568843966
+  ],
+  "actual_projection_cpu_map_sha256": "163769b1b110d173d6fc178dde3b2999a7f210d98981cf19e1005ff25f1e5ea3",
+  "actual_render_causality_pending": true,
+  "actual_roi_xywh": [
+    438,
+    213,
+    39,
+    33
+  ],
+  "actual_source_arm_ao_red_le8_fraction": 0.9830398559570312,
+  "actual_source_arm_ao_red_mean": 1.73419189453125,
+  "actual_source_arm_ao_red_quantiles_0_25_50_75_95_100": [
+    0.0,
+    0.0,
+    1.0,
+    3.0,
+    6.0,
+    30.0
+  ],
+  "actual_source_arm_mean_RGB": [
+    1.73419189453125,
+    171.86807250976562,
+    1.8182945251464844
+  ],
+  "actual_source_arm_sha256": "775e83ff4dd188fa5ef6cbeeb3718ef09c954e9b9d6a4b18b55bb16b9f822e7b",
+  "actual_source_diffuse_mean_RGB": [
+    121.61124801635742,
+    117.59450149536133,
+    106.04366302490234
+  ],
+  "actual_source_diffuse_sha256": "37f59cb579c4f9bc991a4be85c607cc261c8a541523ad073926fdd91edbfcede",
+  "actual_sun_direction": [
+    -0.6149343399471349,
+    0.6691306063588582,
+    0.41727687353555576
+  ],
+  "no_geometry_visibility_camera_or_global_lighting_changes": true,
+  "prospective_minimum_sky_indirect_factor": 0.55,
+  "prospective_scoped_paver_AO_intensity": 0.45,
+  "public": false,
+  "schema": "vc-actual-black-fortress-court-paver-occlusion-root-cause/1"
+}

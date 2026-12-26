@@ -1,0 +1,61 @@
+{
+  "schema": "vc-original-mature-gatehouse-current-licensed-material-source/1",
+  "actual_tevy_cc0_house_lod1_sha256": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+  "actual_tevy_shingle_material": {
+    "name": "shingle_l1",
+    "doubleSided": true,
+    "pbrMetallicRoughness": {
+      "baseColorTexture": {
+        "index": 24
+      },
+      "metallicRoughnessTexture": {
+        "index": 26
+      }
+    },
+    "normalTexture": {
+      "index": 25
+    }
+  },
+  "actual_embedded_unchanged_texture_source_pins": {
+    "normalTexture": {
+      "texture_index": 25,
+      "image": 24,
+      "mime": "image/ktx2",
+      "embedded_sha256": "02715753e8293a7630b1943d1f5086414689bfaf1c723e926b21edec36058076",
+      "bytes": 19073
+    },
+    "baseColorTexture": {
+      "texture_index": 24,
+      "image": 25,
+      "mime": "image/ktx2",
+      "embedded_sha256": "d17d3aeb5f0337740eeaefea154751dffee43da2c1b3c774cdf99c80c629d521",
+      "bytes": 17180
+    },
+    "metallicRoughnessTexture": {
+      "texture_index": 26,
+      "image": 26,
+      "mime": "image/ktx2",
+      "embedded_sha256": "720cfae251bb87901eb8815c36ef2a6883888b69efd3927d691579537baf2024",
+      "bytes": 4273
+    }
+  },
+  "actual_creator_shingle_ao_absent": true,
+  "actual_existing_polyhaven_stone_maps": {
+    "texture-512x512-d76b47bdbc1cebdab9f3d4e0a2702e605aca74cb95fe6d3dad813354b76c0604.png": {
+      "sha256": "0703c22d1e912c7bb7a53b055fffd40c8873421a88e35b934ca9a5fcf887b19d",
+      "bytes": 618075
+    },
+    "texture-512x512-c9b06df201760153718e835cc8dae7bbd66089b81cd752309b386cbcd70756b9.png": {
+      "sha256": "eee3a3da616b0e712e02466ce07e016fc7b0057d13ee7465988a03a37fbeceb5",
+      "bytes": 639457
+    },
+    "texture-512x512-eb2cd73e6842f6fb832abb31c9e1c50c8a3498824d026e07ffab791eb8f65749.png": {
+      "sha256": "3fd9b799b7ed6e719924b75d301a277541280a121064b521f67015e4c90d20d3",
+      "bytes": 534288
+    }
+  },
+  "actual_current_barracks_source_manifest_sha256": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+  "no_new_external_or_unlicensed_texture": true,
+  "actual_material_source_only_no_renderer": true,
+  "public": false
+}
