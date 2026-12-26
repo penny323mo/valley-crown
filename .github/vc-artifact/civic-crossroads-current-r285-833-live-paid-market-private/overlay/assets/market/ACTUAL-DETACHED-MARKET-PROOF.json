@@ -1,0 +1,144 @@
+{
+  "actual_candidate_triangles": 5002,
+  "actual_detached_signed_webgpu_pass": true,
+  "actual_distinct_material_buckets": 7,
+  "actual_licence": "original authored structure with existing verified CC0 Tevy stall and house and Poly Haven stone material source; existing notices unchanged",
+  "actual_live_pending": true,
+  "actual_localized_pixels": [
+    {
+      "actualBaselineDraws": 234,
+      "actualBothMarketHiddenPixelEquality": true,
+      "actualCandidateDraws": 246,
+      "actualChangedSourcePixels": {
+        "changed": 3051,
+        "outside": 0,
+        "significant": 2879,
+        "significantOutside": 0
+      },
+      "actualNativeMarket21Each": true,
+      "actualSameNativeSource": true,
+      "actualSameOtherScene": true,
+      "actualTargetRectBaseline": [
+        402.2361994082371,
+        155.28500091687425,
+        441.7635680651856,
+        206.68179898522254
+      ],
+      "actualTargetRectCandidate": [
+        390.8402980993326,
+        149.90215243355914,
+        451.30416533772734,
+        215.71060390867353
+      ],
+      "camera": "normal"
+    },
+    {
+      "actualBaselineDraws": 169,
+      "actualBothMarketHiddenPixelEquality": true,
+      "actualCandidateDraws": 181,
+      "actualChangedSourcePixels": {
+        "changed": 17121,
+        "outside": 0,
+        "significant": 16532,
+        "significantOutside": 0
+      },
+      "actualNativeMarket21Each": true,
+      "actualSameNativeSource": true,
+      "actualSameOtherScene": true,
+      "actualTargetRectBaseline": [
+        374.23748190323965,
+        99.02208554911276,
+        469.761956157532,
+        223.23101421428788
+      ],
+      "actualTargetRectCandidate": [
+        346.6973870733871,
+        86.01353504776795,
+        492.8183995661743,
+        245.05062611262773
+      ],
+      "camera": "close"
+    }
+  ],
+  "actual_native_compiled_pck_sha256": "391e98def1b00b24b50e896b5ded461d1e1a13d81460683f1869fe6739c2d4b0",
+  "actual_native_tick": 751,
+  "actual_original_zero_area_triangles_removed_only": 268,
+  "actual_pngs": [
+    {
+      "bytes": 367912,
+      "label": "normal-baseline-show",
+      "sha256": "24033a599cb3dc1ce4a095619785e0cd1963dcd1240cbae754d6ad4eb6dc2c42"
+    },
+    {
+      "bytes": 366126,
+      "label": "normal-baseline-hide",
+      "sha256": "bfaeecbea718037fa27900e94a8702cf279dfe7a2877fcf4ba348a564a25749f"
+    },
+    {
+      "bytes": 367912,
+      "label": "normal-baseline-restore",
+      "sha256": "24033a599cb3dc1ce4a095619785e0cd1963dcd1240cbae754d6ad4eb6dc2c42"
+    },
+    {
+      "bytes": 368952,
+      "label": "normal-candidate-show",
+      "sha256": "4640f0305656533ae1392e83bc098d5f3acb26f43cf256c73d15b1b073ce3096"
+    },
+    {
+      "bytes": 366126,
+      "label": "normal-candidate-hide",
+      "sha256": "bfaeecbea718037fa27900e94a8702cf279dfe7a2877fcf4ba348a564a25749f"
+    },
+    {
+      "bytes": 368952,
+      "label": "normal-candidate-restore",
+      "sha256": "4640f0305656533ae1392e83bc098d5f3acb26f43cf256c73d15b1b073ce3096"
+    },
+    {
+      "bytes": 482248,
+      "label": "close-baseline-show",
+      "sha256": "f90ac3fef4b326c8d766c6cbf428a972321fb3a2004f5dc8f2a2a29a59d664e5"
+    },
+    {
+      "bytes": 475084,
+      "label": "close-baseline-hide",
+      "sha256": "959c85114d461e0bc5ad6bcc1778aae46ac0e1cdb7c0c96b591f82fcc947ba4d"
+    },
+    {
+      "bytes": 482248,
+      "label": "close-baseline-restore",
+      "sha256": "f90ac3fef4b326c8d766c6cbf428a972321fb3a2004f5dc8f2a2a29a59d664e5"
+    },
+    {
+      "bytes": 490258,
+      "label": "close-candidate-show",
+      "sha256": "066835c727a0694dcd70cd6b6165d46218b94b4352b0797c3035de9dfdf05ab5"
+    },
+    {
+      "bytes": 475084,
+      "label": "close-candidate-hide",
+      "sha256": "959c85114d461e0bc5ad6bcc1778aae46ac0e1cdb7c0c96b591f82fcc947ba4d"
+    },
+    {
+      "bytes": 490258,
+      "label": "close-candidate-restore",
+      "sha256": "066835c727a0694dcd70cd6b6165d46218b94b4352b0797c3035de9dfdf05ab5"
+    }
+  ],
+  "actual_same_native_same_camera": true,
+  "actual_scope": "Warden4 square .85 genuine complete paid 21-cell market; no native mutation; actual source group and full-current triangle SAT",
+  "actual_source_archive": {
+    "artifact": 17938041430,
+    "bytes": 5718385,
+    "job": 160824906632,
+    "receipt_sha256": "19572cea66f546a1856b0559b701013a4290ab13312f053699d87c64af75f330",
+    "run": 52014686998,
+    "sha256": "d72b23d985ac04331a61c98194f3f7bcf99c0e72626864122dab3df185d097ba"
+  },
+  "actual_source_factory_sha256": "35e83eea21f52de300e419f4678f698e470c23adb074eff54a7aaeb1d62fda11",
+  "actual_source_geometry_sha256": "35cd60709e58778e9a38bf836ba3d4b78efcd6e3a3a96604472356dbe7a8a5d5",
+  "physical_iphone": false,
+  "private": true,
+  "public": false,
+  "schema": "vc-private-r285-actual-current-market-detached-proof/1"
+}
