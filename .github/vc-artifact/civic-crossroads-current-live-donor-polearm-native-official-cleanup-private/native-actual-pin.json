@@ -1,0 +1,54 @@
+{
+  "schema": "vc-private-current-live-donor-polearm-native-actual/1",
+  "actual_run": 52020792717,
+  "actual_job": 160844435691,
+  "actual_activation": "2a8e4b8cb458a08b238619e671086339a38b0a0d",
+  "actual_artifact": 17940885117,
+  "actual_artifact_bytes": 520326,
+  "actual_artifact_sha256": "25c188562c6daea4baaa73f6c6d5a5b688caa046b24318c3603d23378e349733",
+  "actual_native_receipt_sha256": "c43f90c68bfa87e2eeecddccc4fc08912b08a33d9ed27c3fdf9537386d33b614",
+  "actual_native_checks": 65,
+  "actual_failures": [],
+  "actual_exit": 0,
+  "actual_prior_pck_sha256": "391e98def1b00b24b50e896b5ded461d1e1a13d81460683f1869fe6739c2d4b0",
+  "actual_candidate_bridge_sha256": "47b4d093facbdcbc8e01e58ba7a5c8f7212761d2bcba2041578cfb70af572cb6",
+  "actual_prior_bridge_sha256": "43dd36587685885ac3b25860c5e6f01bc5f94851a4778ef386b2ad4b4322ceea",
+  "actual_paid_fee": [
+    55,
+    18,
+    32
+  ],
+  "actual_opening_tick": 866,
+  "actual_contact_tick": 1007,
+  "actual_paid_initial_packet": {
+    "bytes": 277251,
+    "sha256": "953fb0bd98b4e10656032b272b734bcd25bef1fa01e8756acbedc54529007c66",
+    "source_ids": [
+      37,
+      38
+    ]
+  },
+  "actual_contact_packet": {
+    "bytes": 278251,
+    "sha256": "83e218a3daca5e1c65b97ec62f3b64c0bc6ba64617c3862947bde1d497e65caa",
+    "source_ids": [
+      37,
+      38,
+      39
+    ]
+  },
+  "actual_native_current_fog_bytes_each": [
+    255,
+    128,
+    1
+  ],
+  "actual_team0_warden_texture_exact": true,
+  "actual_team1_original_texture_exact": true,
+  "actual_enemy_private_fields_absent": true,
+  "actual_native_profile_optout_parity": true,
+  "actual_storage_unchanged": true,
+  "actual_native_only": true,
+  "actual_webgpu": false,
+  "public": false,
+  "publish": false
+}
