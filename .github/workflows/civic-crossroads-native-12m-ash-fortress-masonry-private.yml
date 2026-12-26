@@ -1,0 +1,115 @@
+name: Private actual native 12m Ash fortress localized masonry cavity WebGPU
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-native-12m-ash-fortress-masonry-private/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-native-12m-ash-fortress-masonry-private
+  cancel-in-progress: false
+jobs:
+  actual-detached-ash-masonry-webgpu:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 40
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact private candidate and actual prior daylight source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-native-12m-ash-daylight-identity-retry-private
+          Q=.github/vc-artifact/civic-crossroads-native-12m-ash-fortress-masonry-private
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == "$Q/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          (cd "$Q";sha256sum -c SHA256SUMS)
+          python - "$D" "$Q" <<'PYMARK'
+          from pathlib import Path
+          import json,hashlib,sys
+          d,q=map(Path,sys.argv[1:]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();a=json.loads((q/'approved.json').read_bytes())
+          assert a['schema']=='vc-private-actual-native-12m-ash-fortress-masonry-pair/1' and a['private'] is True and a['public'] is False and a['playable'] is False and a['live_gameplay'] is False and a['actual_human_aesthetic_review_pending'] is True
+          assert H(d/'approved.json')=='bd79ecc0491b70920427c273344e632465e8b8c5985aef663945db669f249f0d' and H(d/'SHA256SUMS')=='0465e25aba3d925c7d1f97a20c1a196bfccb64fbc901108d4bb504ca95f95851'
+          assert a['checksum_manifest_sha256']==H(q/'SHA256SUMS') and a['actual_prior_daylight_artifact_sha256']=='9c9d68bd0c25fbe8a3ac54d0874d5f7aa9339310b6cdfb3b8827992787848ffd' and a['actual_prior_daylight_png_sha256']=='a4f255612f78edd0d418ed4c12c450816f5db7559525c79da4ae69e4f0c87a57'
+          assert a['actual_source_catalog_sha256']=='4e2e917dc4a26ea3270daa358e2e9e7488884922c49795c21eef8cc94ec00faa' and a['actual_native_close_pin_sha256']==H(d/'actual-native-v25-close-pin.json')=='6db8a7d010e70b9b6ff9091cf6188da37558b01b234173fe1b6a138c0f97e932'
+          assert H(q/'ash-fortress-local-cavity-ao.py')=='cf2b6d3648c26a3d8ab645068bda9d2d37659824d1de588e81e2103f28d2930a' and H(q/'ash-fortress-local-masonry.mjs')=='be8fa6abb4469b34222bf528c7de905926d81c2ea4548bbf3ae219debb8e411a'
+          assert H(q/'actual-ash-completed-loader.mjs')=='9107135a160d01001c29f74187af279c958763a57338d1b362ef0a2c04d0dff7' and H(q/'ash-detached-runtime.mjs')=='d04b23414e08c59527f57c337e8706fc0e304cea44e4bee76b572aff8f9ed756' and H(q/'render-detached-ash.cjs')=='00e966dcd1cc98fd868ae5fd115874e9d52d59dfbc7963e6a4284406e866cb8c'
+          assert a['actual_cavity_ao_sha256']=='28daf08fac18938fbdbc1ee0acc3b0fad23d861ce6060eecfbaf7d25534789f4' and H(q/'ash-fortress-cavity-ao.json')=='4749a049bde9972d822c41e6f3b9d26df33dafe42c4766e65686046501bb19de'
+          PYMARK
+      - name: Actual immutable source materials and prior proven 12m daylight witness
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-native-12m-ash-daylight-identity-retry-private
+          Q=.github/vc-artifact/civic-crossroads-native-12m-ash-fortress-masonry-private
+          O="$RUNNER_TEMP/detached-ash-masonry-gpu"
+          bash "$D/run-prep.sh" "$O"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17926831434" >"$O/prior-daylight-artifact-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/160732768952" >"$O/prior-daylight-job-meta.json"
+          python - "$O" <<'PYMETA'
+          from pathlib import Path
+          import json,sys
+          o=Path(sys.argv[1]);x=json.loads((o/'prior-daylight-artifact-meta.json').read_bytes());j=json.loads((o/'prior-daylight-job-meta.json').read_bytes())
+          assert x['id']==17926831434 and x['size_in_bytes']==9177339 and x['digest']=='sha256:9c9d68bd0c25fbe8a3ac54d0874d5f7aa9339310b6cdfb3b8827992787848ffd' and x['workflow_run']['id']==j['run_id']==51985897513 and x['workflow_run']['head_sha']=='a4042e5e07d4de04830aee2981fa1638aff8f0b2' and j['id']==160732768952 and j['conclusion']=='success' and not x['expired']
+          PYMETA
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 120 --max-filesize 9177339 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17926831434/zip" -o "$O/prior-daylight.zip"
+          python - "$D" "$Q" "$O" <<'PYPREP'
+          from pathlib import Path
+          import base64,hashlib,json,shutil,sys,zipfile
+          d,q,o=map(Path,sys.argv[1:]);H=lambda b:hashlib.sha256(b).hexdigest();p=o/'prior-daylight.zip';assert H(p.read_bytes())=='9c9d68bd0c25fbe8a3ac54d0874d5f7aa9339310b6cdfb3b8827992787848ffd'
+          with zipfile.ZipFile(p) as z:
+           assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+           r=z.read('detached-actual-ash/final-receipt.json');assert H(r)=='de173be7b70c25fae5f7ea648ebc7bd9894de0b622702ef165752142632abd89';j=json.loads(r);assert not j['public'] and not j['playable'] and not j['errors'] and not j['denied'] and len(j['roles'])==4
+           r=z.read('detached-actual-ash/town_center/pair-proof.json');assert H(r)=='a1dbef38fa92f1271a669d3c13b77ec958fe58c51fd87f00ab5a156365c27296';j=json.loads(r);assert j['actual_light_readability_gate'] and j['actual_same_source_geometry_materials_camera_terrain_casters'] and not j['public']
+           b=z.read('detached-actual-ash/town_center/daylight/actual-three-native-camera.png');assert H(b)=='a4f255612f78edd0d418ed4c12c450816f5db7559525c79da4ae69e4f0c87a57';(o/'prior-actual-daylight-fortress.png').write_bytes(b)
+          # Compact actual CPU-derived data, previously measured twice from exact native geometry.
+          aoText=(q/'ash-fortress-cavity-ao.base64').read_bytes();b=base64.b64decode(aoText.rstrip(b'\n'),validate=True)
+          assert base64.b64encode(b)+b'\n'==aoText and len(b)==43416 and H(b)=='28daf08fac18938fbdbc1ee0acc3b0fad23d861ce6060eecfbaf7d25534789f4'
+          m=(q/'ash-fortress-cavity-ao.json').read_bytes();assert H(m)=='4749a049bde9972d822c41e6f3b9d26df33dafe42c4766e65686046501bb19de'
+          a=json.loads(m);assert a['actual_geometry_source_sha256']=='bce8372e808f7ff56e60843bc85970480c63d061c98331f144b5d23319367a81' and a['rays_tested']==173616 and a['source_degenerate_occluders_ignored']==0
+          assert H((o/'ash-source/assets/ash-town_center-2-geometry.bin').read_bytes())==a['actual_geometry_source_sha256']
+          ao=o/'masonry-assets';ao.mkdir();(ao/'ash-fortress-cavity-ao.bin').write_bytes(b);(ao/'ash-fortress-cavity-ao.json').write_bytes(m)
+          # Immutable prior runtime copy with exactly three module derivatives and the private runner.
+          stage=o/'candidate-source';stage.mkdir();shutil.copytree(d/'runtime',stage/'runtime')
+          for name in ['actual-windows-webgpu-gate.json','actual-native-v25-close-pin.json']:shutil.copyfile(d/name,stage/name)
+          for name in ['ash-fortress-local-masonry.mjs','actual-ash-completed-loader.mjs','ash-detached-runtime.mjs']:shutil.copyfile(q/name,stage/'runtime'/name)
+          shutil.copyfile(q/'render-detached-ash.cjs',stage/'render-detached-ash.cjs')
+          print(json.dumps({'actual_same_native_geometry':True,'actual_two_source_materials_only':True,'actual_prior_a4042e5_png_sha256':H((o/'prior-actual-daylight-fortress.png').read_bytes()),'ao_sha256':H(b),'ao_manifest_sha256':H(m),'public':False},sort_keys=True))
+          PYPREP
+      - name: Actual signed stock Chrome same native 12m fortress baseline and material candidate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $o=Join-Path $env:RUNNER_TEMP 'detached-ash-masonry-gpu'
+          $d=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-native-12m-ash-daylight-identity-retry-private'
+          $s=Join-Path $o 'candidate-source'
+          foreach($name in @('ash-fortress-local-masonry.mjs','actual-ash-completed-loader.mjs','ash-detached-runtime.mjs')) {node --check (Join-Path $s "runtime/$name");if ($LASTEXITCODE -ne 0) {throw "Actual masonry source syntax HOLD $name"}}
+          node --check (Join-Path $s 'render-detached-ash.cjs');if ($LASTEXITCODE -ne 0) {throw 'Actual masonry runner syntax HOLD'}
+          & (Join-Path $d 'run-gpu.ps1') -Source $s -Out $o
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vc-private-actual-native-12m-ash-fortress-masonry-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/detached-ash-masonry-gpu/*-meta.json
+            ${{ runner.temp }}/detached-ash-masonry-gpu/actual-stock-chrome.json
+            ${{ runner.temp }}/detached-ash-masonry-gpu/*.log
+            ${{ runner.temp }}/detached-ash-masonry-gpu/*.exit
+            ${{ runner.temp }}/detached-ash-masonry-gpu/ash-source/actual-ash-source-catalog.json
+            ${{ runner.temp }}/detached-ash-masonry-gpu/masonry-assets/
+            ${{ runner.temp }}/detached-ash-masonry-gpu/prior-actual-daylight-fortress.png
+            ${{ runner.temp }}/detached-ash-masonry-gpu/detached-actual-ash-masonry/
+          if-no-files-found: warn
+          retention-days: 14

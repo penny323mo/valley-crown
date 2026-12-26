@@ -1,0 +1,77 @@
+{
+  "actual_body_triangles": 5360,
+  "actual_geometry_source_sha256": "bce8372e808f7ff56e60843bc85970480c63d061c98331f144b5d23319367a81",
+  "actual_geometry_unchanged": true,
+  "actual_grid_cells": 1516,
+  "actual_local_vertex_attribute_only": true,
+  "actual_no_new_occluder": true,
+  "bytes": 43416,
+  "candidate_triangles_sum": 2331013,
+  "min_hit_m": 0.014,
+  "origin_normal_offset_m": 0.007,
+  "private": true,
+  "public": false,
+  "radius_m": 0.58,
+  "ray_samples_per_vertex": 16,
+  "rays_tested": 173616,
+  "rows": [
+    {
+      "bytes": 37108,
+      "occluded_vertices": 7231,
+      "offset": 0,
+      "quantiles": [
+        0.2871761381626129,
+        0.5877472758293152,
+        0.7791554927825928,
+        0.9658143520355225,
+        1.0
+      ],
+      "range": [
+        0.2800000011920929,
+        1.0
+      ],
+      "sha256": "4fb02fdca6faf57bac26c7faf9ae680ef19d410eb2ab9c1df7bd5984e17ae9db",
+      "source_index_sha256": "5591a3c6315ca35960bd4db1ec42712b114ca675e729115eca653f05542664bb",
+      "source_name": "Sandstone",
+      "source_normal_sha256": "a06ada488886cbecbd3edd57fb4ddc2314df8f5e3d787d2c011aa87308476456",
+      "source_position_sha256": "daf2801971c95174f79d17c4aa545decc9b684b20af9ff5de515e4c344d96ff0",
+      "strong_contact_vertices": 4248,
+      "surface": 0,
+      "triangles": 2266,
+      "vertices": 9277
+    },
+    {
+      "bytes": 6308,
+      "occluded_vertices": 1212,
+      "offset": 37108,
+      "quantiles": [
+        0.40348470807075504,
+        0.6825394034385681,
+        0.8774162530899048,
+        0.9884459972381592,
+        1.0
+      ],
+      "range": [
+        0.2800000011920929,
+        1.0
+      ],
+      "sha256": "6a271ad654268c292c98dca9c687f2a0f4203b8d664da15719c1ff7d69a391a6",
+      "source_index_sha256": "0463180a610d0266146f06d461b2f5b04ac88019eb13659b481c229d92232cf8",
+      "source_name": "Sand_Trim",
+      "source_normal_sha256": "0f863f8de272b0a03ecd1ccaa5041e3a849cafaf2a65402c832509d7b7815e9c",
+      "source_position_sha256": "dbfa407788e4cea4294f5b4c792aed7ce128a0965cb66bf8fb986bf5fe765a1a",
+      "strong_contact_vertices": 488,
+      "surface": 1,
+      "triangles": 923,
+      "vertices": 1577
+    }
+  ],
+  "schema": "vc-ash-fortress-source-cavity-ao/1",
+  "sha256": "28daf08fac18938fbdbc1ee0acc3b0fad23d861ce6060eecfbaf7d25534789f4",
+  "source_degenerate_occluders_ignored": 0,
+  "source_seat_descriptor_sha256": [
+    "a6860350b3a0955b6d2d083d25012627517d1846235df35697999f9c63915957",
+    "f7b6f0f2b55c19c4b8b2f6d182c8e66893fac6c9d817f8c113ca428e22051a09"
+  ],
+  "unique_vertex_normal_pairs": 10851
+}
