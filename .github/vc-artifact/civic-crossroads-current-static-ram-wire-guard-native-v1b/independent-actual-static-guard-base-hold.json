@@ -1,0 +1,17 @@
+{
+  "schema": "vc-actual-static-ram-guard-wrong-base-source-hold/1",
+  "actual_run": 51918680648,
+  "actual_job": 160520534117,
+  "actual_artifact": 17899903397,
+  "actual_outer_sha256": "fd4f9a4f01d008ad4530ded16ff7dea6c4dd0954bc2dd200a232547c96e6c68e",
+  "archive_crc_verified": true,
+  "actual_log_sha256": "399ee2ff2b5df02eb00786a8c26abd6bf5ea429933be2a2e32886deee23a445a",
+  "actual_receipt_sha256": "c363ce49e9c1dc2415d100572c622be9ff10d1911140f58e0d543f707c8b00f9",
+  "actual_source_wrong_base_sha256": "6542720581350a70ed8d02d9d45320f8450586638a327ad918d00e499a2de1db",
+  "actual_official_overlay_base_sha256": "559b054da1b25cb254072dad4f96094dd95c9f2bc796e0cf71c1b2bd2f90b08f",
+  "actual_failure": "Wrong raw Main source lacks R216 nonwood property; actual official combined overlay had that property. No final role packet or clean bridge claim.",
+  "actual_fixture_process_exit": 0,
+  "actual_terminal_job_failure": true,
+  "actual_no_sprite_or_renderer_result": true,
+  "public": false
+}
