@@ -1,0 +1,55 @@
+{
+  "schema": "vc-r239-actual-native-source-cpu-relief/1",
+  "rows": [
+    {
+      "file": "recovery-r219e-riverwood-actual-forecourt-shader-source/actual-d30df63-first/results/actual-4/scouted-relief-packet.json",
+      "actual_packet_sha256": "c77ffdf4d8ac3c97d707dffec2ab44b015682d5a37ce4ac9f328255d4472dd79",
+      "tick": 265,
+      "current_obstacle_cells": 163,
+      "triangles": 2934,
+      "identical_triangle_indices": true,
+      "identical_horizontal_coords": true,
+      "actual_boundary_vertices": 192,
+      "actual_unique_vertices": 1564,
+      "actual_visual_height_before": 0.7044599056243896,
+      "actual_visual_height_after": 1.2923156023025513,
+      "actual_changed_height_vertices": 1372,
+      "source_logical_height_unchanged": true,
+      "no_unknown_geometry": true
+    },
+    {
+      "file": "recovery-r237-riverwood-adaptive-shadow-resolution-source/actual-653d491-first/native/paid-home-packet.json",
+      "actual_packet_sha256": "418221480f5f975675bba3ce6c9666ba5ec7266f36df94ba1e5842c55ec6317e",
+      "tick": 327,
+      "current_obstacle_cells": 0,
+      "triangles": 0,
+      "identical_triangle_indices": true,
+      "identical_horizontal_coords": true,
+      "actual_boundary_vertices": 0,
+      "actual_unique_vertices": 0,
+      "actual_visual_height_before": 0.006,
+      "actual_visual_height_after": 0.006,
+      "actual_changed_height_vertices": 0,
+      "source_logical_height_unchanged": true,
+      "no_unknown_geometry": true
+    },
+    {
+      "file": "recovery-r237-riverwood-adaptive-shadow-resolution-source/actual-653d491-first/native/village-river-corridor-packet.json",
+      "actual_packet_sha256": "57f1d34dd97f2fef9e9c56212b12abeb60a677dbef56f9c084dddaa7a189efe9",
+      "tick": 416,
+      "current_obstacle_cells": 0,
+      "triangles": 0,
+      "identical_triangle_indices": true,
+      "identical_horizontal_coords": true,
+      "actual_boundary_vertices": 0,
+      "actual_unique_vertices": 0,
+      "actual_visual_height_before": 0.006,
+      "actual_visual_height_after": 0.006,
+      "actual_changed_height_vertices": 0,
+      "source_logical_height_unchanged": true,
+      "no_unknown_geometry": true
+    }
+  ],
+  "actual_gpu_render": false,
+  "public": false
+}
