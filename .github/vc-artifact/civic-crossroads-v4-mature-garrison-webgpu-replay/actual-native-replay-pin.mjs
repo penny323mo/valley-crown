@@ -1,0 +1,1 @@
+export const ACTUAL_NATIVE_REPLAY_PIN=Object.freeze({"actual_native_full_packet_bytes":533149,"actual_native_full_packet_sha256":"3233f7e45dd8a4638e5fb9a78d7f347cb4f20b93bb7d4005a37f8d979784844d","actual_native_only":true,"independent_native_audit_sha256":"e3ab0ad5bd68b9d08ac6e16b9e7142c00127d054d18a875a80a40997fe8327ec","private":true,"public":false});
