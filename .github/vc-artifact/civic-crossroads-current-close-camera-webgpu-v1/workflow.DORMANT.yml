@@ -1,0 +1,74 @@
+name: Actual WebGPU genuine native close camera paid armour and market visual research
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-current-close-camera-webgpu-v1/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-current-close-camera-webgpu-v1
+  cancel-in-progress: false
+jobs:
+  actual-webgpu-armour:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 55
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private activation marker and previous genuine native/visual evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-current-close-camera-webgpu-v1/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-current-close-camera-webgpu-v1
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          H=lambda n:hashlib.sha256(Path(n).read_bytes()).hexdigest();p=json.loads(Path('approved.json').read_bytes());assert p['schema']=='vc-private-actual-webgpu-close-camera-activation/1' and p['private'] and not p['public'] and not p['playable'] and p['checksum_manifest_sha256']==H('SHA256SUMS') and p['actual_armour_native_pins']==H('independent-armour-native-stage-pin.json')=='5d8de37011a69a3a2647652589d359cc04c3648ec7cd763e2539e4035cdd8cae' and p['actual_market_visual_audit']==H('independent-actual-market-gpu-audit.json')=='c92c8dc978e4eab21de65e24d9b187e6634710d9852d3c75e2ddf80e19afffcc' and p['actual_close_native_cleanup_hold']==H('independent-actual-native-close-camera-HOLD.json')=='289cdf47b7339dc5c50ec58e95af6d7ddbe5e5dfdaaf89d6459a0ca4225f44ce' and p['actual_prior_crlf_hold']==H('independent-actual-armour-prebrowser-hold.json')=='2a276e3572265363d78be8a15750b4b8c9171f56c40e1942601aca2036b0c66b'
+          PY
+      - name: Verify prior actual materialized transfer and immutable genuine native packet
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-current-close-camera-webgpu-v1/run-hosted-windows-gpu-prep.sh "$RUNNER_TEMP/close-camera-gpu-art"
+      - name: Exact admitted signed Chrome actual WebGPU genuine native 12m close camera exact source scene, native exit cleanup HOLD retained
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-current-close-camera-webgpu-v1/run-hosted-windows-gpu-pairs.ps1 -Source .github/vc-artifact/civic-crossroads-current-close-camera-webgpu-v1 -Out (Join-Path $env:RUNNER_TEMP 'close-camera-gpu-art')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-actual-webgpu-close-camera-v1-private
+          path: |
+            ${{ runner.temp }}/close-camera-gpu-art/actual-stock-chrome.json
+            ${{ runner.temp }}/close-camera-gpu-art/actual-gpu-source-binding.json
+            ${{ runner.temp }}/close-camera-gpu-art/actual-native-input-binding.json
+            ${{ runner.temp }}/close-camera-gpu-art/actual-asset-binding.json
+            ${{ runner.temp }}/close-camera-gpu-art/native/actual-armour-packet.json
+            ${{ runner.temp }}/close-camera-gpu-art/native/actual-armour-stage.json
+            ${{ runner.temp }}/close-camera-gpu-art/native/actual-armour-native.png
+            ${{ runner.temp }}/close-camera-gpu-art/close-render/*/receipt.json
+            ${{ runner.temp }}/close-camera-gpu-art/close-render/*/*.png
+            ${{ runner.temp }}/close-camera-gpu-art/close-render/*.log
+            ${{ runner.temp }}/close-camera-gpu-art/close-render/*.exit
+            ${{ runner.temp }}/close-camera-gpu-art/actual-armour-admission-pins.txt
+            ${{ runner.temp }}/close-camera-gpu-art/role-assets/extended-role-source-derivatives.json
+            ${{ runner.temp }}/close-camera-gpu-art/native-close/paid-armour.json
+            ${{ runner.temp }}/close-camera-gpu-art/native-close/paid-armour.png
+            ${{ runner.temp }}/close-camera-gpu-art/native-close/paid-market.json
+            ${{ runner.temp }}/close-camera-gpu-art/native-close/paid-market.png
+            ${{ runner.temp }}/close-camera-gpu-art/actual-close-native-binding.json
+          if-no-files-found: warn
+          retention-days: 14
