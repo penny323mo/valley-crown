@@ -1,0 +1,79 @@
+name: Actual WebGPU mature house close exact zero-near-woodland coverage retry
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-current-mature-house-close-woodland-webgpu-v1b/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-current-mature-house-close-woodland-webgpu-v1b
+  cancel-in-progress: false
+jobs:
+  actual-webgpu-armour:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 55
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private activation marker and previous genuine native/visual evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-current-mature-house-close-woodland-webgpu-v1b/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-current-mature-house-close-woodland-webgpu-v1b
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          H=lambda n:hashlib.sha256(Path(n).read_bytes()).hexdigest();p=json.loads(Path('approved.json').read_bytes());assert p['schema']=='vc-private-actual-webgpu-mature-house-woodland-activation/1b' and p['private'] and not p['public'] and not p['playable'] and p['checksum_manifest_sha256']==H('SHA256SUMS') and p['actual_armour_native_pins']==H('independent-armour-native-stage-pin.json')=='5d8de37011a69a3a2647652589d359cc04c3648ec7cd763e2539e4035cdd8cae' and p['actual_market_visual_audit']==H('independent-actual-market-gpu-audit.json')=='c92c8dc978e4eab21de65e24d9b187e6634710d9852d3c75e2ddf80e19afffcc' and p['actual_prior_house_woodland_hold']==H('independent-actual-mature-house-close-woodland-HOLD.json')=='5c7ad2f9e81b9b7bab53c8e30b772362fdc58db8cf4a6aa46d9f55a56dcc39b4' and p['actual_architecture_close_native_cleanup_hold']==H('independent-actual-native-close-architecture-HOLD.json')=='9bd0161a278917bbaa83cc1c101af6c1689604bed08938ffdaba86062b4cbc0a' and p['actual_mature_geometry_cpu_sat']==H('actual-paid-mature-frontage-hierarchy-cpu-sat.json')=='144af45ba7257c272557ae65220d00e35694f1caa60018370b6270e4d6e10726' and p['actual_prior_close_visual_proof']==H('independent-actual-webgpu-close-visual-audit.json')=='591c109b13e7ad053058e61534b9aeda8ed89d4fb6c2d5b1c93bb7eff679e40e' and p['actual_close_native_cleanup_hold']==H('independent-actual-native-close-camera-HOLD.json')=='289cdf47b7339dc5c50ec58e95af6d7ddbe5e5dfdaaf89d6459a0ca4225f44ce' and p['actual_prior_crlf_hold']==H('independent-actual-armour-prebrowser-hold.json')=='2a276e3572265363d78be8a15750b4b8c9171f56c40e1942601aca2036b0c66b'
+          PY
+      - name: Verify prior actual materialized transfer and immutable genuine native packet
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-current-mature-house-close-woodland-webgpu-v1b/run-hosted-windows-gpu-prep.sh "$RUNNER_TEMP/mature-frontage-gpu-art"
+      - name: Exact admitted signed Chrome actual WebGPU genuine native 12m close camera exact source scene, native exit cleanup HOLD retained
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-current-mature-house-close-woodland-webgpu-v1b/run-hosted-windows-gpu-pairs.ps1 -Source .github/vc-artifact/civic-crossroads-current-mature-house-close-woodland-webgpu-v1b -Out (Join-Path $env:RUNNER_TEMP 'mature-frontage-gpu-art')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-actual-webgpu-mature-house-close-woodland-v1b-private
+          path: |
+            ${{ runner.temp }}/mature-frontage-gpu-art/actual-stock-chrome.json
+            ${{ runner.temp }}/mature-frontage-gpu-art/actual-gpu-source-binding.json
+            ${{ runner.temp }}/mature-frontage-gpu-art/actual-native-input-binding.json
+            ${{ runner.temp }}/mature-frontage-gpu-art/actual-asset-binding.json
+            ${{ runner.temp }}/mature-frontage-gpu-art/native/actual-armour-packet.json
+            ${{ runner.temp }}/mature-frontage-gpu-art/native/actual-armour-stage.json
+            ${{ runner.temp }}/mature-frontage-gpu-art/native/actual-armour-native.png
+            ${{ runner.temp }}/mature-frontage-gpu-art/mature-pair/*/*/receipt.json
+            ${{ runner.temp }}/mature-frontage-gpu-art/mature-pair/*/*/*.png
+            ${{ runner.temp }}/mature-frontage-gpu-art/mature-pair/*/*.log
+            ${{ runner.temp }}/mature-frontage-gpu-art/mature-pair/*/*.exit
+            ${{ runner.temp }}/mature-frontage-gpu-art/actual-armour-admission-pins.txt
+            ${{ runner.temp }}/mature-frontage-gpu-art/role-assets/extended-role-source-derivatives.json
+            ${{ runner.temp }}/mature-frontage-gpu-art/native-close/paid-armour.json
+            ${{ runner.temp }}/mature-frontage-gpu-art/native-close/paid-armour.png
+            ${{ runner.temp }}/mature-frontage-gpu-art/native-close/paid-market.json
+            ${{ runner.temp }}/mature-frontage-gpu-art/native-close/paid-market.png
+            ${{ runner.temp }}/mature-frontage-gpu-art/actual-close-native-binding.json
+            ${{ runner.temp }}/mature-frontage-gpu-art/native-close/paid-house.json
+            ${{ runner.temp }}/mature-frontage-gpu-art/native-close/paid-house.png
+            ${{ runner.temp }}/mature-frontage-gpu-art/native-close/paid-barracks.json
+            ${{ runner.temp }}/mature-frontage-gpu-art/native-close/paid-barracks.png
+            ${{ runner.temp }}/mature-frontage-gpu-art/mature-pair/*/actual-mature-frontage-pair-proof.json
+          if-no-files-found: warn
+          retention-days: 14

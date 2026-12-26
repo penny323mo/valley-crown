@@ -1,0 +1,95 @@
+{
+  "actual_arms": [
+    {
+      "actual_armour_geometry_projected_bounds": [
+        401.6988490720738,
+        145.37261515323306,
+        438.1301749677468,
+        205.2730246209905
+      ],
+      "actual_backend": "webgpu",
+      "actual_current_finite_culled_ids": [
+        3,
+        5,
+        10,
+        12,
+        13,
+        15
+      ],
+      "actual_current_finite_rendered_ids": [
+        0,
+        2
+      ],
+      "actual_current_model_and_fog_exact": true,
+      "actual_draws": 249,
+      "actual_exit": 0,
+      "actual_market_fixture_stock_kind_gate_HOLD": false,
+      "actual_native_cleanup_HOLD": true,
+      "actual_no_crop_or_upscale": true,
+      "actual_no_gpu_errors": true,
+      "actual_original_png_sha256": "52c6b76fd2e955d3b34a2ef449e86ad7162ff0e1ece373bc5c0b03a12eddae5a",
+      "actual_private_visual_only": true,
+      "actual_projected_target_css": [
+        422.00003974434156,
+        194.99971429180349
+      ],
+      "actual_receipt_sha256": "75eb7b070dabf38cba12b284ae1d77c8c8964a3bdf18b790c901eeaf30bfe7e5",
+      "actual_renderer_frame_size": [
+        844,
+        390
+      ],
+      "actual_source_packet_sha256": "84789c29fba0597edff659337381ae104af2716eea0a47ce0dbfccc2cdca858f",
+      "actual_stock_quantities_exact": true,
+      "name": "paid-armour"
+    },
+    {
+      "actual_armour_geometry_projected_bounds": null,
+      "actual_backend": "webgpu",
+      "actual_current_finite_culled_ids": [
+        0,
+        2,
+        5,
+        10,
+        12,
+        13,
+        15
+      ],
+      "actual_current_finite_rendered_ids": [
+        3
+      ],
+      "actual_current_model_and_fog_exact": true,
+      "actual_draws": 237,
+      "actual_exit": 1,
+      "actual_market_fixture_stock_kind_gate_HOLD": true,
+      "actual_native_cleanup_HOLD": true,
+      "actual_no_crop_or_upscale": true,
+      "actual_no_gpu_errors": true,
+      "actual_original_png_sha256": "7abbac6440707a0ceb502ef78233596117ea98266478c3f03cd50327927e7c58",
+      "actual_private_visual_only": true,
+      "actual_projected_target_css": [
+        421.9994600252984,
+        195.00039371513878
+      ],
+      "actual_receipt_sha256": "21ca564f041fc4bb370b2c7cf749cbe523fe1b6ac5d1044d3a6f4b78faecc5e4",
+      "actual_renderer_frame_size": [
+        844,
+        390
+      ],
+      "actual_source_packet_sha256": "b851c22ca00b442e9f6c679a130a8d518fff8ba286584fafec32e5a949fca251",
+      "actual_stock_quantities_exact": true,
+      "name": "paid-market"
+    }
+  ],
+  "actual_full_workflow_admission": false,
+  "actual_native_strict_admission": false,
+  "actual_real_webgpu_close_renderer_images_verified": true,
+  "actual_source_native_cleanup_HOLD_sha256": "289cdf47b7339dc5c50ec58e95af6d7ddbe5e5dfdaaf89d6459a0ca4225f44ce",
+  "artifact": 17900969840,
+  "job": 160528312113,
+  "outer_bytes": 2667744,
+  "outer_sha256": "d22c67c0ea482ba19d2e3588d7ce85931f2e6a9751602f3bad94091003a29a14",
+  "playable": false,
+  "public": false,
+  "run": 51921114765,
+  "schema": "vc-independent-actual-webgpu-native-close-camera-visual-audit/1"
+}

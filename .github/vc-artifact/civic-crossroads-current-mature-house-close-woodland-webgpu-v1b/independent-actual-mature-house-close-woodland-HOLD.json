@@ -1,0 +1,149 @@
+{
+  "actual_all_current_woodland_rows_offcamera_pad5": true,
+  "actual_both_genuine_gpu_rendered": true,
+  "actual_cause": "combined renderer universal woodland.rendered.length>0 contradicted exact genuine close camera (all ten current stock rows correctly culled); both same geometry-independent HOLD",
+  "actual_draws": [
+    224,
+    161
+  ],
+  "actual_house_old_and_new_runner_exit": [
+    1,
+    1
+  ],
+  "actual_no_hidden_or_missing_woodland": true,
+  "actual_original_png_sha256": [
+    "653864a7565ba9cc256ef69805c8fb5367a5910c20cf1ef1f00446a6eb38efbb",
+    "957235370cabe1e00bc0ea1ad301a161dcb31bce15b4b0a1917eb92171b125bc"
+  ],
+  "actual_paid_geometry_sat": true,
+  "actual_receipts_sha256": [
+    "62f1464643ded1411931365b5efb160eb770caa3092713f5e718d29824920f86",
+    "a8a127610bfe6a9f74ec98f84b658a55cb9a721e6f852567fc0bb6483ec55e17"
+  ],
+  "actual_source_model_fog_exact": true,
+  "actual_source_native_packet_sha256": "9cb45ccd12b8ab7f03d188f9cb0a92dfbd8feb80cb9d1402517557bccc25384f",
+  "actual_target_crop_box": [
+    335,
+    80,
+    510,
+    250
+  ],
+  "actual_target_meaningful_changed_pixels": 10858,
+  "actual_woodland_module_sha256": "b86c15bbd54232dca42e92582ed2759b8fba76ac2b3e4d76dae11952bda6ec1b",
+  "actual_woodland_stock_rows": [
+    {
+      "actual_basis_coordinates": [
+        -4.20728577251079,
+        11.475008779100158
+      ],
+      "actual_current_mask_cells": 25,
+      "actual_excess_m": 0.4750087791001576,
+      "actual_left": 36,
+      "actual_outside_camera_pad5": true,
+      "id": 4
+    },
+    {
+      "actual_basis_coordinates": [
+        21.637471005448543,
+        7.650009103945672
+      ],
+      "actual_current_mask_cells": 25,
+      "actual_excess_m": 3.6596932276707648,
+      "actual_left": 140,
+      "actual_outside_camera_pad5": true,
+      "id": 6
+    },
+    {
+      "actual_basis_coordinates": [
+        14.424982095652148,
+        12.750010224512991
+      ],
+      "actual_current_mask_cells": 25,
+      "actual_excess_m": 1.750010224512991,
+      "actual_left": 140,
+      "actual_outside_camera_pad5": true,
+      "id": 7
+    },
+    {
+      "actual_basis_coordinates": [
+        7.212492511506202,
+        17.850011821917573
+      ],
+      "actual_current_mask_cells": 25,
+      "actual_excess_m": 6.8500118219175725,
+      "actual_left": 140,
+      "actual_outside_camera_pad5": true,
+      "id": 8
+    },
+    {
+      "actual_basis_coordinates": [
+        3.6017098068441555e-06,
+        22.95001294248489
+      ],
+      "actual_current_mask_cells": 25,
+      "actual_excess_m": 11.95001294248489,
+      "actual_left": 140,
+      "actual_outside_camera_pad5": true,
+      "id": 9
+    },
+    {
+      "actual_basis_coordinates": [
+        -4.207290028282365,
+        -59.925002653070514
+      ],
+      "actual_current_mask_cells": 25,
+      "actual_excess_m": 48.925002653070514,
+      "actual_left": 36,
+      "actual_outside_camera_pad5": true,
+      "id": 14
+    },
+    {
+      "actual_basis_coordinates": [
+        21.63746720565225,
+        -56.100005156466096
+      ],
+      "actual_current_mask_cells": 25,
+      "actual_excess_m": 45.100005156466096,
+      "actual_left": 140,
+      "actual_outside_camera_pad5": true,
+      "id": 16
+    },
+    {
+      "actual_basis_coordinates": [
+        14.424977687888486,
+        -61.20000566906605
+      ],
+      "actual_current_mask_cells": 25,
+      "actual_excess_m": 50.20000566906605,
+      "actual_left": 140,
+      "actual_outside_camera_pad5": true,
+      "id": 17
+    },
+    {
+      "actual_basis_coordinates": [
+        7.212487495775118,
+        -66.30000665850321
+      ],
+      "actual_current_mask_cells": 25,
+      "actual_excess_m": 55.30000665850321,
+      "actual_left": 140,
+      "actual_outside_camera_pad5": true,
+      "id": 18
+    },
+    {
+      "actual_basis_coordinates": [
+        -2.02198864585057e-06,
+        -71.40000717110316
+      ],
+      "actual_current_mask_cells": 25,
+      "actual_excess_m": 60.400007171103155,
+      "actual_left": 140,
+      "actual_outside_camera_pad5": true,
+      "id": 19
+    }
+  ],
+  "actual_zero_near_woodland_expected": true,
+  "other_current_renderer_gates_valid": true,
+  "public": false,
+  "schema": "vc-independent-actual-mature-house-close-woodland-gate-HOLD/1"
+}
