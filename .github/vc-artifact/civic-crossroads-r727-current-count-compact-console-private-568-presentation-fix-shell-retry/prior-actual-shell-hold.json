@@ -1,0 +1,20 @@
+{
+  "actual_both_failure": "Bash line 43: $3: unbound variable",
+  "actual_correct_interpolation": "${n}p",
+  "actual_cpu_proofs_unchanged": true,
+  "actual_exact_shell_diff_sha256": "b5a465ff0574d1ef18a6c2d8f88cc1523e945eea548a7339e82273042b4c5b99",
+  "actual_failed_activation": "17706c8159e546a8d6a3f4f5173974360083f76b",
+  "actual_failed_job_ids": [
+    160767346524,
+    160767346789
+  ],
+  "actual_failed_run": 51996771153,
+  "actual_old_interpolation": "$3574245p",
+  "actual_original_workflow_sha256": "ffc73aa3bd3329253c8e3056fca4015badd64fa6bab09fe14dc7bae402de7f0f",
+  "actual_previous_before_browser": true,
+  "actual_product_bytes_unchanged": true,
+  "actual_product_marker_sha256": "4f27de6a32b6032be03aa71863cf05e89494be0eb30ed7ac520dfb375c0e7df6",
+  "actual_product_module_sha256": "e3088166f43dac13776773f54d89e644e35cdc293b2cb82359edaa069a791c8f",
+  "actual_product_source_manifest_sha256": "9caa2b45a19837090e77d1e70b9b7980f23f558d8ca88d3b084ef4da99fc4535",
+  "public": false
+}

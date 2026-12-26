@@ -1,0 +1,13 @@
+--- old
++++ corrected
+@@ -75,8 +75,8 @@
+              b=f.read('actual/'+shot['file']);assert shot['unmodified'] and h(b)==shot['sha256'] and len(b)==shot['bytes']
+           PYORIGINALCTX
+           for n in 2 6;do
+-            node "$K/test-signature.cjs" "$U/delta/runtime/battle-console-count-v2.mjs" "$K/delta/runtime/battle-console-count-v2.mjs" "$O/original-context-$3574245p-receipt.json" "$O/actual-cpu-signature-proof-$3574245p.json"
+-            cmp "$O/actual-cpu-signature-proof-$3574245p.json" "$K/actual-cpu-signature-proof-$3574245p.json"
++            node "$K/test-signature.cjs" "$U/delta/runtime/battle-console-count-v2.mjs" "$K/delta/runtime/battle-console-count-v2.mjs" "$O/original-context-${n}p-receipt.json" "$O/actual-cpu-signature-proof-${n}p.json"
++            cmp "$O/actual-cpu-signature-proof-${n}p.json" "$K/actual-cpu-signature-proof-${n}p.json"
+           done
+       - name: Verify all activation markers and immutable source lineage
+         shell: bash
