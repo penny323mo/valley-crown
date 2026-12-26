@@ -1,0 +1,55 @@
+name: R272m typed satellite exact preview paid natural completion
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r272m-typed-satellite-preview-paid-native/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r272m-typed-satellite-preview-paid-native
+  cancel-in-progress: false
+jobs:
+  actual-native:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Actual sole reviewed marker and immutable donor source check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r272m-typed-satellite-preview-paid-native
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          python3 - "$D" <<'PY'
+          import json,hashlib,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();x=json.loads((d/'approved.json').read_bytes())
+          assert x['schema']=='vc-r272m-typed-satellite-preview-paid-native-approved-private-v1' and x['private'] and not x['public'] and not x['publish'] and x['checksum_manifest_sha256']==H(d/'SHA256SUMS') and x['actual_guarded_donor_pck_sha256']=='ffc4b73191bd1a17f3cdf82a21dc7ab96c7a996538aee80e675e43cc14e286f3'
+          a=d/'actual-guard-donor-independent-pin.json';q=json.loads(a.read_bytes());assert x['actual_guarded_donor_independent_audit_sha256']==H(a)=='105ca302edd3fadc8507f89755d990c124851a6f1ac3b72007f55522c66e769a' and q['actual_independent_artifact_pass'] and q['actual_uid_count']==847 and q['actual_other_raw_entries_exact']==1756 and not q['public']
+          a=d/'actual-r272j-independent-global-route-deadlock.json';q=json.loads(a.read_bytes());assert x['actual_r272j_route_deadlock_sha256']==H(a)=='3f21cb8e2ac5ac8d6a6a4e7cfa7f67733c261c8d7fe395a25d55ab94fca9bb20' and q['actual_native_exit']==1 and q['actual_pass_count']==320 and not q['actual_baseline']['native_all_routes_survive_without_new_footprint'] and q['actual_probe_reason_counts']=={'all_routes_survive':12} and not q['actual_paid']
+          a=d/'typed-satellite-preview-source-delta.json';q=json.loads(a.read_bytes());assert x['actual_typed_satellite_preview_source_delta_sha256']==H(a) and q['actual_original_git_blob']=='8f94b9e46a355ca0464c01b7a469d4419f1041f4' and q['actual_original_source_sha256']==H(d/'actual-original-frontier_compact_satellite_match.gd') and q['candidate_source_sha256']==H(d/'frontier_compact_satellite_match.gd')=='53fb55dc8bb6cc3c045f8c8352588646c30cdd0f5a818a704137c496e54d86e4' and q['actual_paid_virtual_original_body_exact_for_empty_extra'] and q['typed_preview_uses_shared_original_paid_perimeter_obligation'] and q['no_generic_nonregression_fallback']
+          a=d/'actual-r270f-independent-qualified-current-cpu-slice.json';q=json.loads(a.read_bytes());assert H(a)=='60eaa7bde73f6f37a9d00170c5d1c2ec59a775db98a7da185650e7e5563d2966' and q['actual_isolated_native_cpu_reference_pass'] and q['actual_native_checks']==247
+          a=d/'actual-r272h-independent-gather-deposit-pass.json';q=json.loads(a.read_bytes());assert H(a)=='4570a08b4a5ad448f1e6dffe988e600081e670c866581597c7891e1de996a0ee' and q['actual_native_exit']==0 and q['actual_native_checks']==275 and q['actual_deposit']['event']['amount']==8 and q['actual_deposit']['event']['tick']==56 and not q['actual_paid']
+          PY
+      - name: Actual immutable guarded PCK plus typed satellite source and exact eighteen CPU source files, real paid native
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r272m-typed-satellite-preview-paid-native
+          command -v xvfb-run
+          bash "$D/run-native.sh" "$RUNNER_TEMP/r272m-cpu"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r272m-typed-satellite-preview-paid-native-private-not-public
+          path: ${{ runner.temp }}/r272m-cpu/actual/
+          if-no-files-found: warn
+          retention-days: 14
