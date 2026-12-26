@@ -1,0 +1,45 @@
+{
+  "schema": "vc-private-actual-v281-829-four-exact-final-strict-plan-boundary/1",
+  "checksum_manifest_sha256": "407f907248f2348dde6314531ed8b6cf820a2d1f60809b60f0c266dcca1e79a6",
+  "actual_expected_829_manifest_sha256": "a732bde5ec3c565d38181db9acb3a5424ed57c15cc57f42f72b3b7687ea9672d",
+  "prior_helper_sha256": "02c56e5350d33b4d45990a0757d189f9df02db7bfa9a44b33b2bc89f41dc2430",
+  "prior_marker_sha256": "9f3c25ca8a29929141533818e4212b89f72bf251bd4bf7a0ab70e29c0b6b5597",
+  "actual_prior_hold": {
+    "run": 52018384557,
+    "job": 160838057514,
+    "artifact": 17940316585,
+    "outer_bytes": 901560,
+    "outer_sha256": "74ca0b5f3ed38ffe37679dc020466acda6c008725566ef0164ef024847d3b951",
+    "receipt_sha256": "d16983cf431f1304100404efcfa639196ea56dc6ea1dba269563ca8211d92ace",
+    "actual_selected_scout": 8,
+    "actual_accepted_selection_request": 3,
+    "actual_final_strict_plan": {
+      "session": 1,
+      "sequence": 736,
+      "tick": 123,
+      "css": [
+        80,
+        322
+      ],
+      "mapCell": [
+        60,
+        5
+      ],
+      "expectedPan": [
+        16.682824113835522,
+        185.17662424440522
+      ],
+      "selected": [
+        8
+      ]
+    },
+    "actual_no_minimap_dispatched": true,
+    "actual_no_safe_hold": true,
+    "actual_first_unsupported_observer_not_triggered": true
+  },
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live_raw_pending": true,
+  "observer_only": true
+}
