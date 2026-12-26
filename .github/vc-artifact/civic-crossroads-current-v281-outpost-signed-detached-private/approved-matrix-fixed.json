@@ -1,0 +1,32 @@
+{
+  "schema": "vc-r281-signed-native-attachment-matrix-fixed-actual-proof/1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live": false,
+  "actual_prior_same_packet_pixel_hold": {
+    "run": 52000814849,
+    "job": 160780421455,
+    "artifact": 17931434386,
+    "bytes": 1817237,
+    "sha256": "9e0722f772123a01643b67657edb0f469f7b4928b3448af7173d386d2f2a8a67",
+    "receipt_sha256": "f5b116bc3e2a2381182481454e7be9794fd9ba33e3979ec21430dbf6b21b4f3f",
+    "actual_all_seven_png_sha256": "8d106160b8c9e376404fb6bb2b912baa13c56befac942d847bfe22036a03dd4c",
+    "actual_main_camera_callbacks_shown": 1,
+    "actual_main_camera_callbacks_hidden": 0,
+    "actual_mesh_world_finite_components": 0,
+    "actual_root_matrices_finite": true,
+    "actual_fixture_reference_typo": true,
+    "actual_cause": "Matrix4.fromArray(Matrix4) instead of Matrix4.copy(Matrix4)"
+  },
+  "prior_pixel_diagnostic_marker_sha256": "1a0aca9581620ee4c897b12fd70e5705e0b713b7b0b27b3f86c2620c15d8341f",
+  "actual_cpu_corrected_source_vertices_exact": 3718,
+  "actual_cpu_corrected_source_count": 6,
+  "actual_native_geometry_and_material_unchanged": true,
+  "source_files": {
+    "matrix-fixed/overlay/runtime/dynamic-battle-scene.mjs": "4e76d6be8a295c7d685d22a5ab36c5c4edb81e5e706bae78b121f9cec2eaf98d",
+    "matrix-fixed/probe.mjs": "30708164889072aa67cae6aa375f3db7c450f90937c71edb58bae313495a4e96",
+    "matrix-fixed/runner.cjs": "8a40b93d52bf21c92d9c1e8f0c3219219517429e30c69c8dca40df53626ef2f5",
+    "matrix-fixed/current-outpost-stock-pilot.mjs": "c571dbca3a624927a5f349e7a8655031fe449b78f7c6fa68e1b9b31aa6848ca1"
+  }
+}
