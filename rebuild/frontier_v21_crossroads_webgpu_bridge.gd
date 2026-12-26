@@ -1,0 +1,262 @@
+extends RefCounted
+## Opt-in presentation-only bridge for exact R164 Crossroads Standard v2 /
+## Timber v3. The Godot model, AI, saves and raw native context rules remain
+## authoritative. No renderer replacement or backend performance claim.
+const Versions=preload("res://frontier_v19_civic_crossroads_product_versions.gd")
+const PROTOCOL="vc-crossroads-render/1"
+const HOST="ValleyCrownRenderBridge"
+const PRODUCT="res://frontier_v15_civic_crossroads_product_landscape_view.gd"
+const MAX_REQUEST=4096
+const MAX_SNAPSHOT_BYTES=2*1024*1024
+var owner:WeakRef
+var host
+var request_callback
+var last_model_id:=0
+var epoch:=0
+var seq:=0
+var last_publish_ms:=-10000
+var last_request_id:=0
+var busy:=false
+var applying:=false
+var disposed:=false
+var qa_native:=false
+
+func _init(v=null,native_qa:bool=false):
+	if is_instance_valid(v):owner=weakref(v)
+	qa_native=native_qa
+func v():
+	return owner.get_ref() if owner!=null else null
+func scope()->bool:
+	var g=v()
+	if disposed or not is_instance_valid(g) or g.get_script()==null or g.get_script().resource_path!=PRODUCT:return false
+	if not g._lab_scope() or g.staff_overview or g.title_active or g.transition_pending or not g.lab_wide or g.seat!=0:return false
+	if not is_instance_valid(g.camera) or g.sim==null or g.bots==null:return false
+	var version:=Versions.version(g.bots)
+	return version in [Versions.NEW,Versions.TIMBER] and Versions.map_scope(g.sim) and Versions.controller(g.sim,g.bots)
+func input_allowed()->bool:
+	var g=v()
+	return scope() and not g.orientation_suspended and not g.match_paused and g.debrief==null and not g.match_menu_open() and not g.expanded_map_open() and not is_instance_valid(g.realm_lobby.layer) and g.sim.winner<0 and g.sim._live(g.seat) and g.touch.positions.is_empty()
+func session()->int:
+	var g=v()
+	if not scope():return 0
+	var id:int=g.sim.get_instance_id()
+	if id!=last_model_id:
+		last_model_id=id;epoch+=1;last_request_id=0;seq=0
+	return epoch
+func _vec2(q:Vector2)->Array:
+	return [q.x,q.y]
+func _cell(q:Vector2i)->Array:
+	return [q.x,q.y]
+func _vec3(q:Vector3)->Array:
+	return [q.x,q.y,q.z]
+func _visible(g,p:Vector2i)->bool:
+	# Conservative intersection of actual human view and model authorization;
+	# never export enemy entries outside current sight or staff overview.
+	return g.visible_now(p) and g.sim._visible(g.seat,p)
+func _terrain(g)->Dictionary:
+	var width:int=g.sim.map.width
+	assert(g.sight_now.size()==width*width and g.sight_then.size()==width*width)
+	var data:=PackedByteArray()
+	data.resize(width*width);data.fill(0)
+	for i:int in data.size():
+		var q:Vector2i=g.sim.map.decode(i)
+		if g.sim.map.distance(q)>=g.sim.map.radius:
+			data[i]=255
+		elif g.sight_then[i]>0:
+			data[i]=2 if g.sim.map.pond_cells.has(q) else (3 if g.sim.map.highland_cells.has(q) else 1)
+	return {"width":width,"radius":g.sim.map.radius,"hex":g.sim.map.hex,"cell_m":g.CELL,"current_b64":Marshalls.raw_to_base64(g.sight_now),"explored_b64":Marshalls.raw_to_base64(g.sight_then),"known_terrain_b64":Marshalls.raw_to_base64(data),"terrain_codes":{"unknown":0,"grass":1,"water":2,"highland":3,"off_map":255}}
+func _authorized_buttons()->Dictionary:
+	var g=v()
+	var out:Dictionary={}
+	if not input_allowed():return out
+	# Only the existing currently enabled & visible button with its live
+	# pressed signal. Never call model mutation methods or fabricate commands.
+	var rect:Rect2=g.get_viewport().get_visible_rect()
+	for node:Node in g.find_children("*","Button",true,false):
+		var b:=node as Button
+		if b==null or b.disabled or not b.is_visible_in_tree():continue
+		var box:Rect2=b.get_global_rect()
+		if box.size.x<1.0 or box.size.y<1.0 or not rect.encloses(box):continue
+		for connection:Dictionary in b.pressed.get_connections():
+			var c:Callable=connection.get("callable",Callable())
+			if not c.is_valid() or not is_same(c.get_object(),g):continue
+			var method:String=String(c.get_method())
+			if method not in ["command","set_deck_category"]:continue
+			var args:Array=c.get_bound_arguments()
+			if args.size()!=1 or not args[0] is String:continue
+			var action:String=args[0]
+			# Exclude title, transitions, save, rematch and app settings.
+			if action in ["open_match_menu","close_match_menu","home","two","four","six","rematch","debrief_title","grand_toggle","grand_forestry_toggle"]:continue
+			var token:String="button:"+str(b.get_instance_id())
+			out[token]={"button":b,"action":action,"method":method,"rect":box}
+			break
+	return out
+func _button_rows()->Array:
+	var rows:Array=[]
+	var buttons:=_authorized_buttons()
+	var keys:Array=buttons.keys();keys.sort()
+	for token:String in keys:
+		var a:Dictionary=buttons[token]
+		var b:Button=a.button
+		rows.append({"token":token,"action":a.action,"label":b.text,"method":a.method,"rect":[a.rect.position.x,a.rect.position.y,a.rect.size.x,a.rect.size.y]})
+	return rows
+func _projection(g)->Dictionary:
+	var c:Camera3D=g.camera
+	var rect:Rect2=g.get_viewport().get_visible_rect()
+	var basis:=c.global_transform.basis
+	return {"logical_rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"position":_vec3(c.global_position),"basis":[_vec3(basis.x),_vec3(basis.y),_vec3(basis.z)],"focus":_vec3(g.focus),"orthographic_size":c.size,"keep_aspect":int(c.keep_aspect),"near":c.near,"far":c.far}
+func snapshot()->Dictionary:
+	var sid:=session()
+	seq+=1
+	var g=v()
+	if sid==0:return {"schema":PROTOCOL,"session":0,"sequence":seq,"active":false}
+	var people:Array=[]
+	var ids:Array=g.sim.people.keys();ids.sort()
+	var selected_safe:Array=[]
+	for id:int in ids:
+		var a:Dictionary=g.sim.people[id]
+		if a.hp<=0.0 or not g.units.has(id):continue
+		var allied:bool=g.sim.allied(g.seat,a.seat)
+		if not allied and not _visible(g,a.pos):continue
+		var model:Node3D=g.units[id]
+		if not is_instance_valid(model) or not model.visible:continue
+		var own:bool=a.seat==g.seat
+		var selected:bool=own and id in g.picked_units()
+		if selected:selected_safe.append(id)
+		# Current visual transform + exact current sim cell, never hidden goal/path.
+		var row:Dictionary={"id":id,"kind":a.kind,"seat":a.seat,"team":g.sim.players[a.seat].team,"cell":_cell(a.pos),"world":_vec3(model.global_position),"yaw":model.rotation.y,"selected":selected,"has_cargo":a.cargo>0,"cargo_material":a.material if a.cargo>0 else -1}
+		if allied:row.merge({"hp":float(a.hp),"mode":String(a.mode),"cargo_amount":int(a.cargo)})
+		people.append(row)
+	var sites:Array=[]
+	for id:int in g.sim.sites.size():
+		var s:Dictionary=g.sim.sites[id]
+		if float(s.get("hp",1.0))<=0.0:continue
+		var allied:bool=g.sim.allied(g.seat,s.owner)
+		if not allied and not _visible(g,s.pos):continue
+		# All current site footprint locations are from the actual typed model.
+		var footprint:Array=[]
+		for q:Vector2i in g.sim.site_footprint(s.kind,s.pos):footprint.append(_cell(q))
+		sites.append({"id":id,"kind":s.kind,"owner":s.owner,"team":g.sim.players[s.owner].team,"cell":_cell(s.pos),"world":_vec3(g.where(s.pos)),"done":bool(s.done),"footprint":footprint,"selected":id==g.selected_facility and s.owner==g.seat})
+	var stocks:Array=[]
+	for s:Dictionary in g.sim.stock:
+		if not _visible(g,s.pos) or int(s.left)<=0:continue
+		stocks.append({"id":int(s.id),"kind":int(s.kind),"owner":int(s.owner),"cell":_cell(s.pos),"world":_vec3(g.where(s.pos)),"left":int(s.left)})
+	var keeps:Array=[]
+	for p:Dictionary in g.sim.players:
+		if not g.sim.allied(g.seat,p.seat) and not _visible(g,p.keep):continue
+		keeps.append({"id":p.seat,"team":p.team,"cell":_cell(p.keep),"world":_vec3(g.where(p.keep)),"alive":p.hp>0.0})
+	var flags:Array=[]
+	for id:int in g.sim.outposts.size():
+		var flag:Dictionary=g.sim.outposts[id]
+		if not _visible(g,flag.pos):continue
+		# Owner discovery information is not recomputed outside sight.
+		if not g.seen_flags.has(id):continue
+		flags.append({"id":id,"owner":int(g.seen_flags[id]),"cell":_cell(flag.pos),"world":_vec3(g.where(flag.pos))})
+	var facility_safe:int=-1
+	for s:Dictionary in sites:
+		if s.selected:facility_safe=s.id
+	return {"schema":PROTOCOL,"session":sid,"sequence":seq,"active":true,"lineage":Versions.version(g.bots),"tick":int(g.sim.ticks),"seat":g.seat,"paused":bool(g.match_paused),"input_allowed":input_allowed(),"winner":int(g.sim.winner),"view":_projection(g),"terrain":_terrain(g),"actors":people,"sites":sites,"stocks":stocks,"keeps":keeps,"flags":flags,"hud":{"bank":g.sim.bank(g.seat),"age":int(g.sim.players[g.seat].age),"selected":selected_safe,"facility":facility_safe,"pending":String(g.pending),"rally":bool(g.rally_mode),"status":String(g.status),"commands":_button_rows()}}
+func _number(x)->bool:
+	return (x is int or x is float) and is_finite(float(x))
+func _xy(x)->bool:
+	return x is Array and x.size()==2 and _number(x[0]) and _number(x[1])
+func _integer(x)->bool:
+	return _number(x) and absf(float(x))<9007199254740991.0 and float(x)==floorf(float(x))
+func _inside(g,p:Vector2)->bool:
+	return g.get_viewport().get_visible_rect().has_point(p)
+# Use the actual viewport raw touch dispatch; it applies the same GUI
+# occlusion, selection thresholds, context priority and native gesture
+# classifier. Coordinates are Godot logical viewport pixels, not CSS px.
+func _touch(g,p:Vector2,pressed:bool):
+	var e:=InputEventScreenTouch.new()
+	e.index=0;e.position=p;e.pressed=pressed
+	g.get_viewport().push_input(e,true)
+func _drag(g,a:Vector2,b:Vector2):
+	var e:=InputEventScreenDrag.new()
+	e.index=0;e.position=b;e.relative=b-a
+	g.get_viewport().push_input(e,true)
+func _reply(ok:bool,reason:String,id:int=0)->Dictionary:
+	return {"schema":PROTOCOL,"session":session(),"request_id":id,"accepted":ok,"reason":reason,"snapshot":snapshot()}
+func dispatch(raw:String)->Dictionary:
+	if disposed or busy or applying or raw.length()>MAX_REQUEST:return _reply(false,"busy_or_bad_size")
+	var q=JSON.parse_string(raw)
+	if not q is Dictionary or q.get("schema","")!=PROTOCOL:return _reply(false,"bad_schema")
+	if q.get("type","")=="snapshot":return _reply(true,"snapshot")
+	if not input_allowed():return _reply(false,"not_live_input")
+	var sid:=session()
+	if not _integer(q.get("session")) or int(q.session)!=sid or not _integer(q.get("request_id")):return _reply(false,"stale_session_or_sequence")
+	var request_id:int=int(q.request_id)
+	if request_id<=last_request_id:return _reply(false,"stale_request",request_id)
+	last_request_id=request_id
+	var g=v()
+	var t:String=String(q.get("type",""))
+	if t=="tap_px":
+		if not _xy(q.get("at")):return _reply(false,"bad_point",request_id)
+		var p:=Vector2(q.at[0],q.at[1])
+		if not _inside(g,p):return _reply(false,"outside_viewport",request_id)
+		applying=true
+		_touch(g,p,true);_touch(g,p,false)
+	elif t=="box_px":
+		if not _xy(q.get("a")) or not _xy(q.get("b")) or not g.pending.is_empty():return _reply(false,"bad_box_or_pending",request_id)
+		var a:=Vector2(q.a[0],q.a[1]);var b:=Vector2(q.b[0],q.b[1])
+		if not _inside(g,a) or not _inside(g,b):return _reply(false,"outside_viewport",request_id)
+		applying=true
+		_touch(g,a,true);_drag(g,a,b);_touch(g,b,false)
+	elif t=="camera":
+		if not _xy(q.get("pan")) or not _number(q.get("zoom")):return _reply(false,"bad_camera",request_id)
+		var d:=Vector2(q.pan[0],q.pan[1]);var zoom:float=float(q.zoom)
+		var size:Vector2=g.get_viewport().get_visible_rect().size
+		if absf(d.x)>size.x or absf(d.y)>size.y or zoom<.5 or zoom>2.:return _reply(false,"camera_bounds",request_id)
+		applying=true
+		g.camera.size=clampf(g.camera.size*zoom,12.0,145.0)
+		g.pan_pixels(d)
+	elif t=="command":
+		var token=q.get("token","")
+		if not token is String:return _reply(false,"bad_button",request_id)
+		var buttons:=_authorized_buttons()
+		if not buttons.has(token):return _reply(false,"button_not_visible_enabled",request_id)
+		var b:Button=buttons[token].button
+		applying=true
+		b.pressed.emit()
+	else:return _reply(false,"unknown_action",request_id)
+	# Do not call advance_one, save, create actor, AI or mutate sim directly.
+	# Explicitly refresh presentation after routed input only; native
+	# authoritative charge/order status remains the source of truth.
+	g.refresh(0.0)
+	applying=false
+	return _reply(true,"routed_native_input",request_id)
+func _on_request(args:Array):
+	if busy or disposed or args.size()!=1 or not args[0] is String:return
+	var payload:=dispatch(args[0])
+	_send(payload)
+func _send(payload:Dictionary):
+	if host==null or disposed:return
+	var encoded:=JSON.stringify(payload)
+	if encoded.to_utf8_buffer().size()>MAX_SNAPSHOT_BYTES:return
+	busy=true
+	host.receive(encoded)
+	busy=false
+func mount_web()->bool:
+	if disposed or not OS.has_feature("web"):return false
+	host=JavaScriptBridge.get_interface(HOST)
+	if host==null or str(host.protocol)!=PROTOCOL or host.enabled!=true:
+		host=null
+		return false
+	request_callback=JavaScriptBridge.create_callback(_on_request)
+	host.attach(request_callback)
+	v().get_tree().process_frame.connect(publish)
+	return true
+func publish():
+	if host==null or disposed or busy or applying:return
+	var now:=Time.get_ticks_msec()
+	if now-last_publish_ms<100:return
+	last_publish_ms=now
+	_send({"schema":PROTOCOL,"type":"snapshot","snapshot":snapshot()})
+func dispose():
+	if disposed:return
+	disposed=true
+	if host!=null:
+		var g=v()
+		if is_instance_valid(g) and g.is_inside_tree() and g.get_tree().process_frame.is_connected(publish):g.get_tree().process_frame.disconnect(publish)
+		host.detach()
+	host=null;request_callback=null;owner=null

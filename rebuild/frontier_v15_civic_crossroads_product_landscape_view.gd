@@ -1,4 +1,17 @@
 extends "res://frontier_v15_civic_crossroads_product_district_view.gd"
+# Explicit developer WebGPU presentation host; ordinary no-args game
+# remains unchanged when the private host is absent.
+const WebRenderBridge=preload("res://frontier_v21_crossroads_webgpu_bridge.gd")
+var _web_render_bridge
+var _web_render_host_checked:=false
+func _refresh_web_render_bridge():
+	if not OS.has_feature("web"):return
+	if not _web_render_host_checked and _lab_scope() and not title_active and not transition_pending:
+		_web_render_host_checked=true
+		var candidate=WebRenderBridge.new(self)
+		if candidate.mount_web():_web_render_bridge=candidate
+	if _web_render_bridge!=null:_web_render_bridge.publish()
+
 ## Bounded production route integration draft. Inherit current role selection,
 ## direct touch, feedback, district lens, save/Continue lifecycle verbatim.
 ## Exact typed Civic route: contact only extends to 2P; existing 4/6 art/query remain unchanged. No old route changes.
@@ -192,6 +205,7 @@ func refresh(delta:float):
 	if SaveScope.ordinary_active_for(self) and _lab_scope():crossroads_ridge.refresh(self)
 	else:crossroads_ridge.retire()
 	_refresh_battle_console_clock()
+	_refresh_web_render_bridge()
 func facility_at(ground:Vector3,ray:Vector3)->int:
 	# Check the footprint and the roof projection. Security still comes
 	# from the same seat-owned, finished-site gate used by sim.train.
@@ -481,5 +495,7 @@ func refresh_paid_workcourt():
 	if not _lab_scope():super.refresh_paid_workcourt()
 
 func _exit_tree():
+	if _web_render_bridge!=null:_web_render_bridge.dispose()
+	_web_render_bridge=null
 	crossroads_ridge.retire()
 	super._exit_tree()
