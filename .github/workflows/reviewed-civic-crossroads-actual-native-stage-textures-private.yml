@@ -1,0 +1,51 @@
+name: Actual private native construction texture source and pixel audit
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-actual-native-stage-textures-private/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-actual-native-stage-textures-private
+  cancel-in-progress: false
+jobs:
+  actual-native-textures:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact native stage source donor, measured material paths and sole private marker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-actual-native-stage-textures-private
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          python3 - "$D" <<'PY'
+          from pathlib import Path
+          import hashlib,json,sys
+          d=Path(sys.argv[1]);H=lambda n:hashlib.sha256((d/n).read_bytes()).hexdigest()
+          a=json.loads((d/'approved.json').read_bytes());p=json.loads((d/'actual-r2-independent-donor-pin.json').read_bytes())
+          assert a['schema']=='vc-private-actual-native-stage-textures-only/1' and a['private'] and not a['public'] and not a['publish'] and a['actual_resource_only'] and a['checksum_manifest_sha256']==H('SHA256SUMS')
+          assert H('actual-r2-independent-donor-pin.json')=='edc4415ac2868ad5290a97c88d386f2168f245a3c63541b09a2fcf5eb91f936a' and p['actual_independent_artifact_pass'] and p['pack']['sha256']=='8ed9bae2cdd6a20bebbfd9998f5ccd6c5307a507514f6b89115513bd5708140d'
+          assert H('actual-stage-tree-audit.json')=='447dbd77ad1420d75abb42ed65ed69a5c656d133b5b32ef6f719e6c9251d1cfa' and H('export-native-stage-textures.gd')=='8b47164cacc9149cf1643153296ce1bbb531d08bc708de0f863a3f5184947321' and H('audit-native-stage-textures.py')=='5e359912168f695d641ce2ff505d6fd1c0de64e4ba1a3de27e4d20a1f44d9e64'
+          PY
+      - name: Decode actual native compressed stage textures, preserve shader and independently compare PNG pixels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          command -v xvfb-run
+          bash .github/vc-artifact/civic-crossroads-actual-native-stage-textures-private/run-native.sh "$RUNNER_TEMP/native-stage-textures"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-actual-native-stage-textures-private-not-public
+          path: ${{ runner.temp }}/native-stage-textures/actual/
+          if-no-files-found: warn
+          retention-days: 14

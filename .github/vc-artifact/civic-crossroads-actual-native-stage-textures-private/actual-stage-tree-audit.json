@@ -1,0 +1,178 @@
+{
+  "actual_files_sha256": {
+    "actual-before-paid-packet.json": "a294be40ba87b727b491c227ac66a7bfa8c82e217062ec43439574416983ffbc",
+    "actual-native-construction-stage-tree.json": "01498c87c0a3205b078f17f2d2090fdd6023e1fb6f5e7264d83d9f10f696cb22",
+    "actual-paid-packet.json": "c750edd29bfac4b2eea56605b95f345a3f253f9df4d482953379bc48a578f628",
+    "actual.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "actual.log": "204042ec443e54b60ead88131f618ed660cb125dc7100832a5b5d5fa413def05",
+    "receipt.json": "56e7f920ed24e70c0018517bac0a18e77a8f0efeb8347a006236cde7ffaa59ad"
+  },
+  "actual_foundation_class": "null",
+  "actual_live_webgpu": false,
+  "actual_material_render_equivalence": false,
+  "actual_native_model_guard": "2af61ada3b7302eca5eef1222fba221e9fa8eb6b964959cf51db2f6d05707c76",
+  "actual_native_only": true,
+  "actual_native_profile": "grand_estates_realm",
+  "actual_native_settlement_profile": "valley_compact_hall_combat",
+  "actual_old_missing_yaw": true,
+  "actual_paid_once": true,
+  "actual_stage_enabled": true,
+  "actual_stage_exists": true,
+  "actual_visible_meshes": [
+    {
+      "class": "ArrayMesh",
+      "materials": [
+        {
+          "class": "ShaderMaterial",
+          "path": "",
+          "shader_code_sha256": "fb969da48d633b18d818f06f377b114d363ca98c2d6a3a72c2bfebfa498632eb",
+          "shader_parameters": {
+            "earth_albedo": {
+              "class": "CompressedTexture2D",
+              "path": "res://art/civic/civic_earth.png"
+            },
+            "halted": false
+          },
+          "shader_path": "res://frontier_realm_construction_soil.gdshader"
+        }
+      ],
+      "native_global_aabb": {
+        "position": [
+          44.626277923584,
+          0.0469999983906746,
+          -1.27372491359711
+        ],
+        "size": [
+          4.2474479675293,
+          9.99867916107178e-06,
+          4.24744987487793
+        ]
+      },
+      "path": "PaidConstructionScene/WeatheredOccupiedEarth",
+      "surfaces": 1,
+      "triangles": 84
+    },
+    {
+      "class": "ArrayMesh",
+      "materials": [
+        {
+          "albedo_color": [
+            0.662745118141174,
+            0.603921592235565,
+            0.501960813999176,
+            1.0
+          ],
+          "albedo_texture": {
+            "class": "CompressedTexture2D",
+            "path": "res://art/settlement/barracks_boards.jpg"
+          },
+          "ao_enabled": false,
+          "ao_texture": "<Object#null>",
+          "class": "StandardMaterial3D",
+          "cull_mode": 0,
+          "metallic": 0.0,
+          "metallic_texture": "<Object#null>",
+          "normal_enabled": false,
+          "normal_scale": 1.0,
+          "normal_texture": "<Object#null>",
+          "path": "",
+          "roughness": 0.959999978542328,
+          "roughness_texture": "<Object#null>",
+          "shading_mode": 1,
+          "texture_filter": 3,
+          "transparency": 0,
+          "uv1_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv1_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv1_triplanar": false,
+          "uv1_world_triplanar": false,
+          "vertex_color_use_as_albedo": false
+        }
+      ],
+      "native_global_aabb": {
+        "position": [
+          45.7000007629395,
+          0.0399999916553497,
+          -1.13499999046326
+        ],
+        "size": [
+          2.10000228881836,
+          0.300000011920929,
+          3.78400015830994
+        ]
+      },
+      "path": "PaidConstructionScene/StakesAndCarpentry",
+      "surfaces": 1,
+      "triangles": 288
+    },
+    {
+      "class": "ArrayMesh",
+      "materials": [
+        {
+          "albedo_color": [
+            0.772549033164978,
+            0.733333349227905,
+            0.650980412960052,
+            1.0
+          ],
+          "albedo_texture": {
+            "class": "CompressedTexture2D",
+            "path": "res://art/settlement/barracks_ashlar.jpg"
+          },
+          "ao_enabled": false,
+          "ao_texture": "<Object#null>",
+          "class": "StandardMaterial3D",
+          "cull_mode": 0,
+          "metallic": 0.0,
+          "metallic_texture": "<Object#null>",
+          "normal_enabled": false,
+          "normal_scale": 1.0,
+          "normal_texture": "<Object#null>",
+          "path": "",
+          "roughness": 0.959999978542328,
+          "roughness_texture": "<Object#null>",
+          "shading_mode": 1,
+          "texture_filter": 3,
+          "transparency": 0,
+          "uv1_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv1_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv1_triplanar": false,
+          "uv1_world_triplanar": false,
+          "vertex_color_use_as_albedo": false
+        }
+      ],
+      "native_global_aabb": {
+        "position": [
+          45.7000007629395,
+          0.0440000034868717,
+          -1.09500002861023
+        ],
+        "size": [
+          2.10000228881836,
+          0.20100000500679,
+          3.64000034332275
+        ]
+      },
+      "path": "PaidConstructionScene/DressedStoneStock",
+      "surfaces": 1,
+      "triangles": 72
+    }
+  ],
+  "public": false,
+  "schema": "vc-actual-native-stage-tree-diagnostic-audit/1"
+}
