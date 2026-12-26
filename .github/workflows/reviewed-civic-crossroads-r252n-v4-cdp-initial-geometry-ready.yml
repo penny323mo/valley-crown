@@ -1,0 +1,66 @@
+name: R252n actual initial canvas readiness then strict queued CDP v4 diagnostic
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r252n-v4-cdp-initial-geometry-ready/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r252n-v4-cdp-initial-geometry-ready
+  cancel-in-progress: false
+jobs:
+  actual-v4-private:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact separate private v4 activation only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r252n-v4-cdp-initial-geometry-ready/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r252n-v4-cdp-initial-geometry-ready
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          p=json.load(open('approved.json'));old=Path('../civic-crossroads-r252m-v4-cdp-queued-anchor');base=Path('../civic-crossroads-r252l-v4-string-guard-actual-browser-diagnostic');a=json.load(open(base/'actual-new-v4-official-pin.json'));k=json.load(open('actual-prior-initial-canvas-hold.json'))
+          assert p['schema']=='vc-r252n-private-v4-initial-geometry-ready-activation/1' and p['private'] and not p['public'] and not p['playable'] and p['sha256_manifest']==H('SHA256SUMS') and p['prior_initial_canvas_hold_sha256']==H('actual-prior-initial-canvas-hold.json') and H(old/'SHA256SUMS')=='ed51a4a3ee994f6044830540da44850b8049395c05e8036d3469577d18f2f234' and H(base/'SHA256SUMS')=='69cc2af691362e0db74ccccf74e491617868b9c4c48fb398abc81545b8905da9' and k['actual_prior_no_touch'] and a['pack']['sha256']=='2b8176dbdba5b251f87103d8898d44c69a1cd9d8abafcb05fec2e9c0d36763fe'
+          PY
+          node source-geometry-test.cjs > /tmp/r252n-geometry-source.json
+          cmp source-geometry-test.json /tmp/r252n-geometry-source.json
+      - name: Actual four artifact private v4 materialization including exact genuine prior disposable raw slots
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-r252l-v4-string-guard-actual-browser-diagnostic/run-hosted.sh "$RUNNER_TEMP/r252n-private-v4"
+      - name: Exact signed actual stock Chrome and genuine known raw anchors; HOLD when unreviewed
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-r252n-v4-cdp-initial-geometry-ready/run-native-diagnostic.ps1 -Source .github/vc-artifact/civic-crossroads-r252n-v4-cdp-initial-geometry-ready -Out (Join-Path $env:RUNNER_TEMP 'r252n-private-v4') -CountReviewed .github/vc-artifact/civic-crossroads-r252g-v4-count-reviewed-picker/reviewed-v4-anchors-844.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r252n-actual-string-sentinel-v4-cdp-native-diagnostic
+          path: |
+            ${{ runner.temp }}/r252n-private-v4/*-meta.json
+            ${{ runner.temp }}/r252n-private-v4/actual-materialization.json
+            ${{ runner.temp }}/r252n-private-v4/actual-stock-chrome.json
+            ${{ runner.temp }}/r252n-private-v4/actual-browser.log
+            ${{ runner.temp }}/r252n-private-v4/actual-browser.exit
+            ${{ runner.temp }}/r252n-private-v4/actual/receipt.json
+            ${{ runner.temp }}/r252n-private-v4/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14

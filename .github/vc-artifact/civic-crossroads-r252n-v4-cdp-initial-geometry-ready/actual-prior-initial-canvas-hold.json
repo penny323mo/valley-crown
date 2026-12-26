@@ -1,0 +1,56 @@
+{
+  "actual_activation": "e89494cbed2aa90dfdcfe61fd72c08b5643982e7",
+  "actual_artifact": 17908280247,
+  "actual_artifact_outer_sha256": "a14450780d7c69a124ae3990941a464083c20323b877b3a03e070af61fb3940e",
+  "actual_independent_audit_sha256": "3dde9c4d500de9dfdc8796918fbdfe597802b624b4a94fc459dc2b1165974590",
+  "actual_job": 160578146805,
+  "actual_prior_initial_geometry": [
+    {
+      "anchor": "primary",
+      "at": 1798282129508,
+      "before": {
+        "canvas": [
+          300,
+          150
+        ],
+        "dpr": 3,
+        "rect": [
+          0,
+          0,
+          300,
+          150
+        ],
+        "viewport": [
+          844,
+          390
+        ],
+        "visible": "visible"
+      },
+      "noTap": true
+    }
+  ],
+  "actual_prior_no_sentinel_result": true,
+  "actual_prior_no_touch": true,
+  "actual_run": 51936814643,
+  "expected_exact_geometry": {
+    "canvas": [
+      2532,
+      1170
+    ],
+    "dpr": 3,
+    "rect": [
+      0,
+      0,
+      844,
+      390
+    ],
+    "viewport": [
+      844,
+      390
+    ],
+    "visible": "visible"
+  },
+  "initial_readiness_only_no_relaxed_geometry": true,
+  "public": false,
+  "schema": "vc-r252n-prior-initial-canvas-hold/1"
+}
