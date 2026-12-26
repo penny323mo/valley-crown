@@ -1,0 +1,55 @@
+{
+  "activation_commit": "0f82713b4f6b28b1e231d5c99e53e02d89d0b776",
+  "actual_all_prior_857_uid_cache_raw_exact": true,
+  "actual_browser_qualified": false,
+  "actual_imported_uid_cache_sha256": "7c35a95527dbf093c91920a8d71fcfa4fa5adf27496bd77255d804939ae78c82",
+  "actual_independent_artifact_pass": true,
+  "actual_native_authority_only_qualified": true,
+  "actual_native_internal_safe_recovery_only": true,
+  "actual_notice_count_raw_exact": 22,
+  "actual_original_r252o_post_audit_HOLD_preserved": true,
+  "actual_previous_full_visual_phase_HOLD_preserved": true,
+  "actual_prior_v4_comparison_sha256": "b79e73a6c5f436e197c4236926655de6a558c5072495555959ee6e1dd98f2158",
+  "actual_r252o_native_audit_sha256": "1ece2d1dc5aa00244d298d826da7e3255e84eb481e1d537e86a86a0713320701",
+  "actual_r268d_safe_browser_scope_only_sha256": "22f1b73540999408f97c7610fd88fe73be52e4d0819a716e9c3b0372fc52fe2d",
+  "actual_scene_count_raw_exact": 46,
+  "actual_shell_configs_size_only": 14,
+  "actual_workflow_completed_success": true,
+  "actual_zero_exit_logs": 301,
+  "artifact_id": 17908799351,
+  "artifact_name": "civic-crossroads-r252p-v4-safe-private-official-exact-NATIVE-QUALIFIED-BROWSER-PENDING-NOT-PUBLIC",
+  "cache_application_sha256": "bc741ffe3b317feccb638b62518821f9f0baf422989226c5425bb62729ceccbb",
+  "entry_count": 1777,
+  "inner": {
+    "bytes": 66767137,
+    "sha256": "a38b13b4795efeccdca636bb7087d62215276cd4cb0d38010f41b1717c85dff9"
+  },
+  "log_artifact_id": 17910195466,
+  "log_artifact_sha256": "beca26eec190aca277e3a2a06c0e1bfbb235aa2e1a1f7747929a0a2133d3fb9a",
+  "outer": {
+    "bytes": 67506962,
+    "sha256": "af26935f0b95ab165221e1b087cda6ebf31d8b16f8f4c7dc2c5cc9944dee16b2"
+  },
+  "pack": {
+    "bytes": 57985104,
+    "sha256": "747b2ed350b454f82d110456549e4014f6278e442cab31d3f424077877fb85fb"
+  },
+  "pack_audit_sha256": "84a3db21144bdd772ace51ce88b3a99dc8f750ed53decfa928605243b423d87a",
+  "previous_v4_changed_only": [
+    "frontier_v15_civic_crossroads_product_landscape_view.gdc",
+    "frontier_v21_crossroads_webgpu_bridge.gdc"
+  ],
+  "previous_v4_exact_other_raw_entries": 1775,
+  "previous_v4_pack": {
+    "bytes": 57979168,
+    "sha256": "2b8176dbdba5b251f87103d8898d44c69a1cd9d8abafcb05fec2e9c0d36763fe"
+  },
+  "public": false,
+  "reference_audit_sha256": "de1b22a8abc314648fa6b4f8f1d1c2423304b0718c2969852630d0bb80bc3156",
+  "run_id": 51941728910,
+  "schema": "vc-r252p-independent-actual-v4-safe-official/1",
+  "source_commit": "81e7595d70ea7cceb614c85f2fb94f62af877574",
+  "source_manifest_sha256": "93b94cd9f5cd20edfedb0e17ae122bbd2c9350863ab784dbe91c52a81be233c3",
+  "source_tree": "2e2eb403d8d4384622a8deeea2aef27bd009d8ff",
+  "uid_count": 857
+}
