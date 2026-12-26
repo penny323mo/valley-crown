@@ -1,0 +1,29 @@
+{
+  "actual_expected_age2_fee": [
+    80,
+    60,
+    30
+  ],
+  "actual_expected_prior_barracks_fee": [
+    0,
+    70,
+    0
+  ],
+  "actual_expected_warehouse_fee": [
+    0,
+    65,
+    10
+  ],
+  "actual_manifest_sha256": "74855b8599d49c28931d5240d4a18914ffed17c3792897760b5955e8ca77b873",
+  "actual_physical_cold_claim": false,
+  "actual_previous_811_physical_cold_pending_separate": true,
+  "actual_warehouse_driver_sha256": "77e2210edc21c12b8b091ee6201c610277a5c377cb0d63c889bc2218f6d1680f",
+  "actual_warehouse_helper_sha256": "e078eff68dc3e3fbc5f43926513d4bb19f2f8cf1d991572d449cc1109d93c9e0",
+  "actual_warehouse_live_pending": true,
+  "prior_download_retry_marker_sha256": "c7a3069eeb5486fbf9fbd2eed33bb33a9a927970dd8c7e38c82c601c5873f321",
+  "prior_workflow_sha256": "ad3eccbc13743299f785bc22a5f5ae48ba30d3f8b43b7b5818cfbc5b38f7ee39",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-private-current-811-actual-age2-warehouse-warm-activation/1"
+}
