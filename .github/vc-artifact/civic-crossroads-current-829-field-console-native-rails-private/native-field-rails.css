@@ -1,0 +1,29 @@
+/* Native field rails: every eligible native category/navigation row is represented
+   once. The original close element is physically moved, never cloned.
+   Local fallback pager applies only to other previously handled inventories. */
+.vc-battle.vc-premium-current.vc-field-grouped.vc-has-native-deck-toggle .vc-bottom{right:max(8px,env(safe-area-inset-right))}
+.vc-premium-current .vc-deck.vc-field-grouped{grid-template-columns:minmax(0,1fr);min-height:0;padding:5px;gap:3px}
+.vc-premium-current .vc-deck.vc-field-grouped .vc-cmds{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5px;grid-auto-rows:auto;align-items:start;min-width:0}
+.vc-premium-current .vc-field-nav-rail,.vc-premium-current .vc-field-action-rail{min-width:0;display:grid;gap:3px;align-content:start}
+.vc-premium-current .vc-field-nav-rail{padding-right:4px;border-right:1px solid #ab97604d}
+.vc-premium-current .vc-field-rail-caption{font-size:10px;font-weight:800;letter-spacing:.035em;color:#e9d2a1;line-height:1.05;pointer-events:none}
+.vc-premium-current .vc-field-nav-buttons{display:flex;flex-wrap:wrap;gap:3px;align-items:center;min-width:0}
+.vc-premium-current .vc-field-action-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:4px;min-width:0}
+.vc-premium-current .vc-deck.vc-field-grouped .vc-field-nav-buttons .vc-cmd,.vc-premium-current .vc-deck.vc-field-grouped .vc-field-nav-buttons .vc-native-deck-toggle{flex:1 1 44px;min-width:44px;min-height:44px;height:44px;width:auto;margin:0;padding:2px;gap:1px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;border-radius:5px!important;white-space:normal}
+.vc-premium-current .vc-deck.vc-field-grouped .vc-field-nav-buttons .vc-native-deck-toggle{position:static;right:auto;bottom:auto;z-index:auto;max-width:none}
+.vc-premium-current .vc-field-nav-buttons .vc-cmd .vc-label{font-size:10px;line-height:1;white-space:normal;overflow-wrap:normal;max-width:100%}
+.vc-premium-current .vc-deck.vc-field-grouped .vc-field-nav-buttons .vc-cmd svg,.vc-premium-current .vc-field-nav-buttons .vc-cmd .vc-real-command-portrait{width:17px;height:17px;flex:none}
+.vc-premium-current .vc-deck.vc-field-grouped .vc-field-nav-buttons .vc-native-page{background:linear-gradient(180deg,#374248,#1a2529)!important}
+.vc-premium-current .vc-deck.vc-field-grouped .vc-field-nav-buttons .vc-field-category-current{background:linear-gradient(180deg,#74613c,#382e20)!important;border-color:#eed28d!important;box-shadow:inset 0 0 0 1px #edcf7c77,0 1px 3px #0009!important}
+.vc-premium-current .vc-deck.vc-field-grouped .vc-field-action-buttons .vc-cmd{min-width:76px;min-height:78px;height:auto;padding:3px;gap:2px}
+.vc-premium-current .vc-deck.vc-field-grouped .vc-field-action-buttons .vc-cmd .vc-real-command-portrait{width:48px;height:45px;object-fit:contain}
+.vc-premium-current .vc-deck.vc-field-grouped .vc-field-action-buttons .vc-cmd .vc-label{font-size:12px;line-height:1.12}
+.vc-premium-current .vc-field-empty-actions{font-size:11px;line-height:1.2;padding:6px 4px;color:#b8c9c5;pointer-events:none}
+@media(max-width:760px){
+ .vc-premium-current .vc-deck.vc-field-grouped .vc-cmds{grid-template-columns:minmax(0,1fr);gap:4px}
+ .vc-premium-current .vc-field-nav-rail{padding-right:0;padding-bottom:3px;border-right:0;border-bottom:1px solid #ab97604d}
+ .vc-premium-current .vc-field-rail-caption{font-size:9px}
+ .vc-premium-current .vc-deck.vc-field-grouped .vc-field-action-buttons .vc-cmd{min-height:68px;padding:2px;gap:2px}
+ .vc-premium-current .vc-deck.vc-field-grouped .vc-field-action-buttons .vc-cmd .vc-real-command-portrait{width:39px;height:37px}
+ .vc-premium-current .vc-deck.vc-field-grouped .vc-field-action-buttons .vc-cmd .vc-label{font-size:11px}
+}
