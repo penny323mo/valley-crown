@@ -1,0 +1,37 @@
+from pathlib import Path
+import sys,hashlib
+p,o=map(Path,sys.argv[1:3]);H=lambda b:hashlib.sha256(b).hexdigest();b=p.read_bytes();assert H(b)=='6eadf6253e1f8ecc8a186e4c8ae03fd752d5d1e9aac81e2866fd07a331b3cbb5';s=b.decode()
+def R(a,b):
+ global s
+ assert s.count(a)==1,a
+ s=s.replace(a,b)
+R('understoryFile,packetFile,gateFile','ridgeFile,packetFile,nativeReceiptFile,nativeLogFile,assetDir,gateFile')
+R('understory=R(understoryFile)','ridge=R(ridgeFile),native=J(nativeReceiptFile),nativeLog=R(nativeLogFile)')
+R("A.equal(H(understory),'994b717f4103b5b7d647d4daa8f092839d060ddff261a31da3bf1392e387e93d');A.equal(H(packet),{2:'26d8daf51a00b68d07d2a304739fba83de195231ba65cb3c5958d2a80de025f3',6:'0faed0c10520fa89c3c779c4741057c61410cdac5e1b9328dd3e42ebca67c891'}[count]);","""A.equal(H(ridge),'c7601e060e4a978728127c68c2ca0e5fb32ec57a851be9c78315ffa1f06ac4bf');
+A(native.schema==='vc-current-native-civic-ridge-scout-v1'&&native.native_only&&!native.webgpu_rendered&&!native.public&&native.failures.length===0&&native.result.actual_count===count&&native.result.actual_ridge_private_native_wire);
+A(!/SCRIPT ERROR|^ERROR:|SHADER ERROR/m.test(nativeLog.toString())&&nativeLog.toString().includes('RIDGE_ACTUAL_727_SOURCE_OVERLAY_MOUNT_PASS'));A.equal(H(packet),native.result['ridge-revealed'].packet_sha);A(native.result['ridge-revealed'].cells>=16&&native.result['ridge-revealed'].headless_mesh_and_packet_only&&native.result['ridge-revealed'].native_image_captured===false&&native.result['ridge-home'].cells===0&&native.result.ridge_retreat.newly_hidden>0);
+const ridgePins={'photo-ore-cluster_boulder_01_diff_1k.jpg':[57554,'46fe73926a2cdd7f386e142c40cea3e7a6a064dccc53d4018e9b1cc238378cb4'],'photo-ore-cluster_boulder_01_nor_gl_1k.jpg':[65066,'ffca4388e2fa119f68ab54016132ddc123bd72847f9075eb3d0a91245572c539'],'photo-ore-cluster_boulder_01_arm_1k.jpg':[33394,'145704e511e01c93c8762dd0291f4c6e553afa42ed21cc5b2f3e6274cf8b72fc'],'meadow_photo.jpg':[176486,'2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2']};for(const [f,p] of Object.entries(ridgePins)){const b=R(path.join(assetDir,f));A.equal(b.length,p[0]);A.equal(H(b),p[1]);}""")
+R("schema:'vc-count-current-native-understory-frozen-ab/1'","schema:'vc-current-native-ridge-scouted-frozen-webgpu-ab/1'")
+R('candidate_sha256:H(understory),','candidate_sha256:H(ridge),actual_native_receipt_sha256:H(R(nativeReceiptFile)),actual_native_log_sha256:H(nativeLog),actual_native_source_mesh_only:true,')
+R("const understory=countAwarePilots?.createUnderstory?.({renderer,scene,mapCount})??null;let understoryArt=null;","const ridge=countAwarePilots?.createRidge?await countAwarePilots.createRidge({renderer,scene,mapCount}):null;let ridgeArt=null;")
+R("function holdCountAware(reason){understory?.hide();","function holdCountAware(reason){ridge?.hide();")
+R('understoryArt=understory?.update(s,terrainArt)??null;if(understory&&understoryArt.status!=="PRIVATE_ACTUAL_CURRENT_COUNT_UNDERSTORY")return holdCountAware(understoryArt.error??understoryArt.status);','ridgeArt=ridge?.mountPrepared(s)??null;if(ridge&&ridgeArt.status!=="PRIVATE_ACTUAL_CURRENT_NATIVE_RIDGE")return holdCountAware(ridgeArt.error??ridgeArt.status);')
+R('currentUnderstoryArt:understoryArt','currentRidgeArt:ridgeArt')
+R('dispose(){understory?.dispose();','dispose(){ridge?.dispose();')
+R("else if(f==='runtime/current-count-understory.mjs')b=understory;","else if(f==='runtime/current-native-ridge.mjs')b=ridge;else if(f.startsWith('assets/native-ridge/')){const k=f.slice('assets/native-ridge/'.length),p=ridgePins[k];A(p);b=R(path.join(assetDir,k));A.equal(b.length,p[0]);A.equal(H(b),p[1]);}")
+R("u=await import('/runtime/current-count-understory.mjs');","u=await import('/runtime/current-native-ridge.mjs');")
+R('createUnderstory:arm==="new"?u.createCountUnderstory:null','createRidge:arm==="new"?(o=>u.createActualNativeRidge({...o,assetBase:base+"native-ridge/",preparedSnapshot:q})):null')
+# Actual scouted packet changed camera and surroundings, no assumed initial six groves.
+R("A(ee[0].currentWoodsArt.matureFiveCanopy&&!ee[0].currentWoodsArt.budgetFallback&&ee[0].currentWoodsArt.rendered.length===6);","A(ee[0].currentWoodsArt.matureFiveCanopy&&!ee[0].currentWoodsArt.budgetFallback);")
+R("A.equal(old.independentlyRebuiltRoadBoundary.sha256,{2:'1717e8770997924d8e6f73d0be5d4be90858622c18477930518f1468bf23b7ff',6:'b7b5e106bff43fd99d1cd5729155d780e66d9e34cc9334456585a45866e602ff'}[count]);","A.equal(old.independentlyRebuiltRoadBoundary.receipt.actual_max_edge_byte_delta,0);")
+a=s.index('A.equal(ee[0].currentUnderstoryArt');b=s.index('const im=',a)
+s=s[:a]+"""A.equal(ee[0].currentRidgeArt,null);const u=ee[1].currentRidgeArt,q=JSON.parse(packet),wire=q.native_ridge_art_current,corners=count===6?6:4;A.equal(u.status,'PRIVATE_ACTUAL_CURRENT_NATIVE_RIDGE');same([u.currentCells.length,u.triangles,u.vertices,u.sourceRowSHA],[wire.current_cells,wire.current_cells*corners,wire.current_cells*(corners+1),wire.row_sha256]);A(u.allGeometryWithinOwnCurrentPhysicalNativeCell&&!u.castShadow&&u.sourceNoGeometryOrCollisionChanges&&u.actualPeak>=1&&u.actualPeak<=4.1);
+rec.geometry={oldDraws:ee[0].draws,newDraws:ee[1].draws,exact_terrain_triangles:ee[0].terrain.triangles,actualRidgeTriangles:u.triangles,actualRidgePeak:u.actualPeak};A.equal(ee[1].draws,ee[0].draws+1);
+"""+s[b:]
+a=s.index('const actual=JSON.parse(packet.toString())');b=s.index('A(!rec.errors.length);rec.complete=true;',a)
+s=s[:a]+"""const actual=JSON.parse(packet.toString()),t=actual.terrain,c=Buffer.from(t.current_b64,'base64'),ex=Buffer.from(t.explored_b64,'base64'),r=Buffer.from(wire.data_b64,'base64'),bitmap=new Uint8Array(844*390),ids=new Set();A.equal(H(r),wire.row_sha256);
+function hit(p,poly){let sign=0,ok=true,near=false;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],dx=b[0]-a[0],dy=b[1]-a[1],x=p[0]-a[0],y=p[1]-a[1],cross=dx*y-dy*x;if(Math.abs(cross)>1e-8){const k=Math.sign(cross);if(sign&&k!==sign)ok=false;sign=k;}const v=Math.min(1,Math.max(0,(x*dx+y*dy)/(dx*dx+dy*dy)));if((x-v*dx)**2+(y-v*dy)**2<=2.5**2)near=true;}return ok||near;}
+for(let i=0;i<r.length;i+=wire.stride){const k=r.readUInt32LE(i);A(c[k]>0&&ex[k]>0&&!ids.has(k));ids.add(k);const v=[];for(let j=0;j<corners+1;j++){const at=i+4+j*32;v.push(project([r.readFloatLE(at),r.readFloatLE(at+4),r.readFloatLE(at+8)]));}for(let j=0;j<corners;j++){const poly=[v[0],v[1+j],v[1+(j+1)%corners]],l=Math.max(0,Math.floor(Math.min(...poly.map(p=>p[0])))-3),rr=Math.min(844,Math.ceil(Math.max(...poly.map(p=>p[0])))+3),t=Math.max(0,Math.floor(Math.min(...poly.map(p=>p[1])))-3),bb=Math.min(390,Math.ceil(Math.max(...poly.map(p=>p[1])))+3);for(let y=t;y<bb;y++)for(let x=l;x<rr;x++)if(hit([x+.5,y+.5],poly))bitmap[y*844+x]=1;}}A.equal(ids.size,wire.current_cells);
+let changed=0,inside=0,outside=0,nonblank=[new Set(),new Set()];for(let i=0;i<im[0].data.length;i+=4){for(let j=0;j<2;j++){const a=im[j].data;nonblank[j].add((a[i]>>4)*256+(a[i+1]>>4)*16+(a[i+2]>>4));}if([0,1,2].some(k=>Math.abs(im[0].data[i+k]-im[1].data[i+k])>12)){changed++;if(bitmap[i/4])inside++;else outside++;}}rec.pixel={changedOver12:changed,inside,outside,palette:nonblank.map(s=>s.size),exact_current_cells:ids.size,roi_mask_sha256:H(Buffer.from(bitmap)),roiPixels:bitmap.reduce((a,b)=>a+b,0)};A(inside>=1000&&outside<=Math.max(30,Math.ceil(changed*.02))&&changed<844*390*.45&&nonblank.every(x=>x.size>40));
+"""+s[b:]
+o.write_bytes(s.encode());print(len(s.encode()),H(s.encode()))

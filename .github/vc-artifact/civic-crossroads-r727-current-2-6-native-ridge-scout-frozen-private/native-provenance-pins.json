@@ -1,0 +1,60 @@
+{
+  "actual_native_headless_no_png": true,
+  "native_checks": {
+    "2": 528,
+    "6": 656
+  },
+  "official_pck_sha256": "0c770e83a76771b2a86d6c932cc982b9468904ccf11fc5eb14a6bad5f056b910",
+  "overlay_pck_sha256": "0f047d3dbd9b8160d6d9905af9b121178493f62099419333119ec5c07311ef03",
+  "parts": {
+    "2": {
+      "actual.log": {
+        "bytes": 35875,
+        "parts": [
+          "actual-native-2-actual.log.part-00"
+        ],
+        "sha256": "af9f54ff12e8c451ba40cb4712d0cb109d45cd57b5ec07aa212fa9b25a6ac181"
+      },
+      "receipt.json": {
+        "bytes": 3245,
+        "parts": [
+          "actual-native-2-receipt.json.part-00"
+        ],
+        "sha256": "09e305a02b09ec4cbbbebb496ac5dfca9ae418624b5d6e9e546c1495c5824f81"
+      },
+      "ridge-revealed-native-packet.json": {
+        "bytes": 833896,
+        "parts": [
+          "actual-native-2-ridge-revealed-native-packet.json.part-00"
+        ],
+        "sha256": "9f90ca014e5ebff39f86fb2a87c70554da3ad74c7b55bf0205a785ea27f5e7c2"
+      }
+    },
+    "6": {
+      "actual.log": {
+        "bytes": 45475,
+        "parts": [
+          "actual-native-6-actual.log.part-00"
+        ],
+        "sha256": "0622949fe3d59ad85d7511c56273a84f28834643736eb142beefa93acf4c4d0f"
+      },
+      "receipt.json": {
+        "bytes": 4927,
+        "parts": [
+          "actual-native-6-receipt.json.part-00"
+        ],
+        "sha256": "407a9e25d350b56dcebfd47ca0a3b54b0c9220606d7cc3990c714d48035fbab8"
+      },
+      "ridge-revealed-native-packet.json": {
+        "bytes": 1658773,
+        "parts": [
+          "actual-native-6-ridge-revealed-native-packet.json.part-00"
+        ],
+        "sha256": "afbf52de56b6522accc8922f7d239f934c317d47e451ae4bc06b23d677c9d608"
+      }
+    }
+  },
+  "public": false,
+  "schema": "vc-actual-local-native-727-ridge-scout-R3-source-pins/1",
+  "source_bridge_sha256": "4cf58998d385d8e02d8b8fcef7be333b2e6adf660e66546ea9171a79e57b16cc"
+}
