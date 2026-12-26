@@ -1,0 +1,60 @@
+{
+  "actual_barracks_manifest_sha256": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+  "actual_packet_sha256": "6c34455135581c6e7551e01480b3102779ab453c3d4d7905ed77fd5a235dad05",
+  "actual_rows": [
+    {
+      "actual_full_runtime_sat_pending": true,
+      "actual_source_bound_corners": 32,
+      "authored_triangles": 36,
+      "cells": 9,
+      "id": "site:0",
+      "kind": "housing",
+      "min_edge_margin_m": 0.05499990463256843,
+      "new_y_height": 2.5549323272833977,
+      "source_triangles": 10946,
+      "source_y_height": 1.7537366115783315
+    },
+    {
+      "actual_full_runtime_sat_pending": true,
+      "actual_source_bound_corners": 32,
+      "authored_triangles": 36,
+      "cells": 9,
+      "id": "site:1",
+      "kind": "housing",
+      "min_edge_margin_m": 0.05499771118159913,
+      "new_y_height": 2.5549323272833977,
+      "source_triangles": 10946,
+      "source_y_height": 1.7537366115783315
+    },
+    {
+      "actual_full_runtime_sat_pending": true,
+      "actual_source_all_triangle_xz_exact": true,
+      "cells": 21,
+      "cpu_paid_sat_complete": true,
+      "id": "site:4",
+      "kind": "barracks",
+      "new_height_m": 3.820847471120453,
+      "old_height_m": 2.8290000438690184,
+      "source_vertices": 6662,
+      "triangles": 4856,
+      "zero_new_degenerate_triangles": true
+    },
+    {
+      "actual_full_runtime_sat_pending": true,
+      "actual_source_all_triangle_xz_exact": true,
+      "cells": 21,
+      "cpu_paid_sat_complete": true,
+      "id": "site:5",
+      "kind": "barracks",
+      "new_height_m": 3.820847471120453,
+      "old_height_m": 2.8290000438690184,
+      "source_vertices": 6662,
+      "triangles": 4856,
+      "zero_new_degenerate_triangles": true
+    }
+  ],
+  "actual_source_decoder_sha256": "21a6741031fc66226c1fb1c44f703bd1a77d11d88a1866c6543a43579975def2",
+  "no_entity_or_rule_change": true,
+  "public": false,
+  "scope": "actual paid native R212 packet source CPU bound/geometry; not actual render"
+}
