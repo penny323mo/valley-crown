@@ -1,0 +1,284 @@
+extends SceneTree
+## Actual R190 official PCK, one private optional bridge source overlay, no game args.
+const Launch=preload("res://frontier_realm_launch.tscn")
+const OldRoute=preload("res://frontier_v14_civic_product_route_gate.gd")
+const NewRoute=preload("res://frontier_v15_civic_crossroads_product_route_gate.gd")
+const Versions=preload("res://frontier_v19_civic_crossroads_product_versions.gd")
+const Bridge=preload("res://frontier_v21_crossroads_webgpu_bridge.gd")
+const Twin=preload("res://frontier_r272_typed_twin.gd")
+var twin=Twin.new()
+const SceneRef=preload("res://frontier_r270_reference_authorized_scene.gd")
+const Context=preload("res://frontier_r272_cpu_context_subset.gd")
+var geometry_ref=SceneRef.new()
+var context=Context.new()
+var failures:Array=[]
+var checks:=0
+var h
+var v
+var lineage:int=0
+var trace:Array=[]
+var result:Dictionary={}
+var arm:String=""
+var rid:int=0
+func _initialize():run.call_deferred()
+func ck(ok:bool,msg:String)->bool:
+ checks+=1;print("R185_NATIVE ", "PASS " if ok else "HOLD ",msg)
+ if not ok:failures.append(msg)
+ return ok
+func frames(n:int=4):
+ for i:int in n:await process_frame
+func wait_for(p:Callable,n:int=1200)->bool:
+ for i:int in n:
+  if p.call():return true
+  await process_frame
+ return false
+func raw(name_:String)->bool:
+ var b:=v.find_child(name_,true,false) as Button
+ if not ck(is_instance_valid(b) and b.is_visible_in_tree() and not b.disabled,"actual raw enabled "+name_):return false
+ var r:Rect2=root.get_stretch_transform()*b.get_global_rect()
+ for down:bool in [true,false]:
+  var e:=InputEventScreenTouch.new();e.index=0;e.position=r.get_center();e.pressed=down
+  Input.parse_input_event(e);Input.flush_buffered_events();await process_frame
+ await frames()
+ return true
+func enter()->bool:
+ await frames(6)
+ if not is_instance_valid(v.find_child("CompactV5Selector",true,false)):
+  if not await raw("TitleCompactV5"):return false
+ var id:int=v.get_instance_id()
+ if not await raw("CompactV5CivicProduct"):return false
+ if not ck(await wait_for(func():return OldRoute.ordinary_active() and is_instance_valid(h.match_view) and h.match_view.get_instance_id()!=id),"actual ordinary Civic title"):return false
+ v=h.match_view;await frames(7);id=v.get_instance_id()
+ if not await raw("OpenCrossroads"):return false
+ if not ck(await wait_for(func():return NewRoute.ordinary_active() and is_instance_valid(h.match_view) and h.match_view.get_instance_id()!=id),"actual ordinary Crossroads title"):return false
+ v=h.match_view;await frames(7)
+ return ck(v.title_active and NewRoute.ordinary_active_for(v) and not OldRoute.ordinary_active(),"exact intended title authority")
+func ready()->bool:
+ return not v.title_active and not v.transition_pending and not v.opening_frame_pending and not v.pocket_busy and v.hero_route_pending.is_empty() and v._lab_scope()
+func files()->Dictionary:
+ var a:Dictionary={}
+ var d:=DirAccess.open("user://")
+ if d==null:return {"PROFILE_UNREADABLE":true}
+ for f:String in d.get_files():
+  if f.ends_with(".json") or f.ends_with(".tmp"):a[f]=FileAccess.get_sha256("user://"+f)
+ return a
+func finish():
+ var payload:Dictionary={"schema":"vc-r272e-allied-current-site-context-v1","arm":arm,"checks":checks,"failures":failures,"lineage":lineage,"native_only":true,"webgpu_rendered":false,"actual_paid":result.get("actual_paid",false),"actual_readonly_preview":result.get("actual_readonly_preview",false),"public":false,"result":result,"trace":trace}
+ var f:=FileAccess.open(OS.get_environment("VC_R185_RECEIPT"),FileAccess.WRITE)
+ if f!=null:f.store_string(JSON.stringify(payload));f.close()
+ else:failures.append("actual receipt write failed")
+ print("R198_NATIVE_RESULT ",JSON.stringify(payload));quit(0 if failures.is_empty() else 1)
+func xy(p:Vector2)->Array:return [p.x,p.y]
+func bank()->Array:return v.sim.bank(0).duplicate()
+func request(b,typ:String,extra:Dictionary={},explicit_id:int=-1)->Dictionary:
+ if explicit_id<0:rid+=1
+ var id:int=rid if explicit_id<0 else explicit_id
+ var q:Dictionary={"schema":Bridge.PROTOCOL,"type":typ,"session":b.session(),"request_id":id}
+ q.merge(extra,true)
+ var before:Array=bank();var tick:int=v.sim.ticks;var sites:int=v.sim.sites.size()
+ var r:Dictionary=b.dispatch(JSON.stringify(q))
+ trace.append({"type":typ,"request":q,"accepted":r.get("accepted",false),"reason":r.get("reason",""),"tick_before":tick,"tick_after":v.sim.ticks,"bank_before":before,"bank_after":bank(),"site_count_before":sites,"site_count_after":v.sim.sites.size(),"pending":v.pending,"selected":v.picked_units().duplicate()})
+ ck(v.sim.ticks==tick,"routed actual command did not advance native tick")
+ return r
+func rows(s:Dictionary,action:String)->Array:
+ return s.hud.commands.filter(func(c):return c.action==action and c.method=="grand_slot")
+func capture(b,path:String)->bool:
+ var s:Dictionary=b.snapshot()
+ var f:=FileAccess.open(OS.get_environment("VC_R198_OUT").path_join(path),FileAccess.WRITE)
+ if f==null:return ck(false,"actual snapshot write "+path)
+ f.store_string(JSON.stringify(s));f.close();return true
+func normalized(s:Dictionary)->Dictionary:
+ var x:Dictionary=s.duplicate(true);x.erase("sequence")
+ for a:Dictionary in x.actors:
+  if a.has("visual"):a.visual.erase("phase")
+ for row:Dictionary in x.hud.commands:row.erase("token")
+ for row:Dictionary in x.hud.lifecycle_commands:row.erase("token")
+ x.hud.commands.sort_custom(func(a,b):return JSON.stringify(a)<JSON.stringify(b))
+ x.hud.lifecycle_commands.sort_custom(func(a,b):return JSON.stringify(a)<JSON.stringify(b))
+ return x
+func actual_house_button()->Button:
+ var node:=v.find_child("GrandAction0",true,false) as Button
+ if node==null or not node.is_visible_in_tree() or node.disabled:return null
+ var controls:Variant=v.get("grand_controls")
+ if not is_instance_valid(controls) or not is_same(controls.buttons[0],node) or controls.actions[0]!="grand_house" or not controls._actions_open():return null
+ return node
+func select_worker(b)->int:
+ var g=v.sim
+ var ids:Array=g.players[0].worker_ids.duplicate();ids.sort()
+ for id:int in ids:
+  var a:Dictionary=g.people[id]
+  if a.hp<=0. or not v.visible_now(a.pos) or not g._visible(0,a.pos) or not v.units.has(id):continue
+  var p:Vector2=v.camera.unproject_position(v.units[id].global_position+Vector3.UP*.52)
+  if not b._world_point(v,p):continue
+  var r:Dictionary=request(b,"world_tap_px",{"at":xy(p)})
+  if r.accepted and v.picked_units()==[id]:return id
+ return -1
+
+func model_guard()->String:
+ var g=v.sim
+ return Marshalls.raw_to_base64(var_to_bytes({"tick":g.ticks,"people":g.people,"sites":g.sites,"stock":g.stock,"players":g.players,"blockers":g.blockers,"bfs_epoch":g._bfs_epoch,"bfs_seen":g._bfs_seen,"bfs_target":g._bfs_target,"bfs_parent":g._bfs_parent,"files":files()})).sha256_text()
+
+func actual_ordinary_tick_scope()->bool:
+ return not v.orientation_suspended and not v.title_active and not v.match_paused and v.debrief==null and not v.match_menu_open() and not v.compact_v9_slot_active() and not v.compact_v8_slot_active() and not v.compact_v7_slot_active() and not v.compact_v6_slot_active()
+func open_real_ordinary(label:String)->bool:
+ h=Launch.instantiate();root.add_child(h);await frames(8);v=h.match_view
+ if not await enter() or not await raw("NewPockets4") or not await raw("CrossroadsNewTimber") or not ck(await wait_for(ready),"actual ordinary Timber4 ready "+label):return false
+ v.set_process(false)
+ if not ck(not OS.has_feature("web") and v._web_render_bridge==null and v.camera.cull_mask==1048575 and v.sim.ticks in [0,1],"actual default native optout and frozen opening "+label):return false
+ var before:int=v.sim.ticks
+ if v.sim.ticks==0:v.advance_one()
+ v.refresh(0.)
+ if not ck(v.sim.ticks==1 and Versions.version(v.bots)==3 and Versions.controller(v.sim,v.bots) and actual_ordinary_tick_scope(),"actual original ordinary tick1 model/AI scope "+label):return false
+ if not result.has("actual_two_openings"):result.actual_two_openings=[]
+ result.actual_two_openings.append({"label":label,"initial_tick_before_manual":before,"tick":v.sim.ticks,"actual_model_id":str(v.sim.get_instance_id()),"actual_bot_id":str(v.bots.get_instance_id()),"actual_view_id":str(v.get_instance_id()),"actual_native_optout":true})
+ return true
+func run():
+ arm=OS.get_environment("VC_R198_ARM");lineage=3
+ if arm!="new" or not OS.get_cmdline_user_args().is_empty():quit(2);return
+ root.size=Vector2i(844,390);await frames(3)
+ var initial:Dictionary=files()
+ if not ck(initial.is_empty(),"actual fresh isolated storage"):finish();return
+ if not await open_real_ordinary("detached_cpu_model_source"):finish();return
+ # Keep only model+AI references. Explicit private fixture teardown is not
+ # a claimed actual user Return/Save; first world/renderer must be freed.
+ var candidate=v.sim;var candidate_bot=v.bots
+ var candidate_id:int=v.get_instance_id();var world_id:int=v.world.get_instance_id()
+ var first_guard:=model_guard()
+ var first_scratch:Dictionary=Twin.scratch(candidate)
+ var first_canonical:Dictionary=Twin.canonical(candidate,candidate_bot)
+ var first_payload:Dictionary=Twin.detached_payload(candidate,candidate_bot)
+ if not ck(not first_canonical.is_empty() and not first_payload.is_empty() and first_guard==model_guard(),"actual first ordinary fresh canonical capture read-only"):finish();return
+ root.remove_child(h);h.queue_free();h=null;v=null
+ await frames(8)
+ if not ck(not is_instance_id_valid(candidate_id) and not is_instance_id_valid(world_id) and is_instance_valid(candidate) and is_instance_valid(candidate_bot),"actual first native view/world destroyed, independent model and AI retained"):finish();return
+ var after_teardown:Dictionary=Twin.canonical(candidate,candidate_bot)
+ var after_payload:Dictionary=Twin.detached_payload(candidate,candidate_bot)
+ var scratch_exact:bool=Twin.scratch(candidate)==first_scratch
+ var storage_exact:bool=files()==initial
+ var original_composite:bool=after_teardown==first_canonical and scratch_exact and storage_exact
+ var native_route:bool=NewRoute.ordinary_active()
+ var controller:bool=Versions.controller(candidate,candidate_bot)
+ var payload_exact:bool=not after_payload.is_empty() and after_payload==first_payload
+ result["actual_detached_route_diagnostic"]={"original_composite_exact":original_composite,"native_route_active":native_route,"controller_scope":controller,"canonical_available":not after_teardown.is_empty(),"raw_original_model_ai_payload_exact":payload_exact,"scratch_exact":scratch_exact,"storage_exact":storage_exact,"before_model_sha256":first_payload.model_text.sha256_text(),"after_model_sha256":str(after_payload.get("model_text","")).sha256_text(),"before_ai_sha256":first_payload.ai_text.sha256_text(),"after_ai_sha256":str(after_payload.get("ai_text","")).sha256_text()}
+ # Require actual original HOLD reproduction and exact read-only original
+ # payload. The ordinary route must stay inactive; no scope override.
+ if not ck(not original_composite and not native_route and not controller and after_teardown.is_empty() and payload_exact and scratch_exact and storage_exact,"actual inactive-route canonical guard reproduced; raw model+AI payload and scratch storage exact"):finish();return
+ if not await open_real_ordinary("native_reference"):finish();return
+ if not ck(NewRoute.ordinary_active() and Versions.controller(candidate,candidate_bot) and Twin.canonical(candidate,candidate_bot)==first_canonical and Twin.scratch(candidate)==first_scratch,"actual second ordinary route restores canonical availability, first actual canonical and scratch unchanged"):finish();return
+ var before:=model_guard()
+ var adopted:bool=twin.adopt_fresh(candidate,candidate_bot,v.sim,v.bots)
+ result["actual_initial_twin"]=twin.initial_record;result["actual_twin_creation_failure"]=twin.failure
+ if not ck(model_guard()==before and files()==initial and Twin.canonical(candidate,candidate_bot)==first_canonical and Twin.scratch(candidate)==first_scratch,"actual independent second opening comparison does not mutate either model or storage"):finish();return
+ if not ck(adopted and twin.initial_record.get("canonical_exact",false) and twin.initial_record.get("scratch_exact",false),"actual two independent ordinary fresh worlds exact canonical and scratch"):finish();return
+ # Genuine independently fresh baseline admitted. Candidate CPU scene
+ # owns detached actual model, local-only source geometry from reference.
+ if not ck(geometry_ref.open(v,root,twin.model) and not is_same(geometry_ref.view.sim,v.sim),"actual CPU scene uses detached independent model, not shared native authority"):finish();return
+ var g0:=model_guard()
+ var opening:Dictionary=geometry_ref.compare(v)
+ result["actual_opening_cpu_scene"]=opening
+ if not ck(opening.get("pass",false) and g0==model_guard(),"actual native/CPU opening current geometry and atlas exact"):finish();return
+ var state:Dictionary={"title":v.title_active,"paused":v.match_paused,"debrief":v.debrief!=null,"rally":v.rally_mode,"retreat":v.construction_retreat_actor>=0,"forward_depot":v.pending in ["forward_depot","forward_depot_assign"],"staff":v.staff_overview,"expanded_map":v.expanded_map_open(),"normal_difficulty":v.realm_difficulty=="normal","placement_ui":v.placement_ui_active()}
+ if not ck(context.configure(state) and v.pending.is_empty() and v.picked_units().is_empty(),"actual original normal current command context"):finish();return
+ var bridge=Bridge.new(v,true)
+ var cpu_view=geometry_ref.view;var pick=geometry_ref.scene.picker
+ # Read only currently observed sites; actual independent native and CPU
+ # site rows must independently reproduce the precise allied site case.
+ var native_sites:Dictionary={}
+ for i:int in v.sim.sites.size():
+  var ns:Dictionary=v.sim.sites[i]
+  if v.visible_now(ns.pos):
+   native_sites[i]={"id":i,"kind":ns.kind,"owner":ns.owner,"team":v.sim.players[ns.owner].team,"done":ns.done,"allied":v.sim.allied(v.seat,ns.owner),"cell":[ns.pos.x,ns.pos.y]}
+ var cpu_sites:Dictionary={}
+ for i:int in cpu_view.sim.sites.size():
+  var cs:Dictionary=cpu_view.sim.sites[i]
+  if cpu_view.civic_current(cs.pos):
+   cpu_sites[i]={"id":i,"kind":cs.kind,"owner":cs.owner,"team":cpu_view.sim.players[cs.owner].team,"done":cs.done,"allied":cpu_view.sim.allied(cpu_view.seat,cs.owner),"cell":[cs.pos.x,cs.pos.y]}
+ result["actual_current_site_scope"]={"native":native_sites,"cpu":cpu_sites,"exact":native_sites==cpu_sites}
+ var expected_site:Dictionary={"id":0,"kind":"barracks","owner":1,"team":0,"done":false,"allied":true,"cell":[10,64]}
+ if not ck(native_sites==cpu_sites and native_sites=={0:expected_site},"actual original sole visible allied non-own unfinished site independently exact"):bridge.dispose();finish();return
+ result["actual_command_comparisons"]=[]
+ # Choose real authorized own worker by independently assembled CPU actor
+ # pose and exact projected direct picker, not native selected ID reply.
+ var worker:=-1;var screen:=Vector2.ZERO
+ for id:int in twin.model.players[0].worker_ids:
+  if not cpu_view.actors.has(id):continue
+  var p:Vector2=cpu_view.camera.unproject_position(cpu_view.actors[id].position+Vector3.UP*.52)
+  if not bridge._inside(v,p) or not bridge._world_point(v,p) or pick.direct_actor(cpu_view,p)!=id:continue
+  worker=id;screen=p;break
+ if not ck(worker>=0,"actual independent current own worker direct CPU target"):bridge.dispose();finish();return
+ var prior:Dictionary=twin.compare(v.sim,v.bots)
+ var cpu_reply:Dictionary=context.tap(cpu_view,pick,screen,bridge._world_point(v,screen))
+ var native_reply:Dictionary=request(bridge,"world_tap_px",{"at":xy(screen)})
+ var after:Dictionary=twin.compare(v.sim,v.bots)
+ result.actual_command_comparisons.append({"kind":"direct_own_selection","worker":worker,"cpu_reply":cpu_reply,"native_bridge_accepted":native_reply.accepted,"native_selected":v.picked_units().duplicate(),"screen":xy(screen),"actual_model_compare":after})
+ if not ck(cpu_reply.accepted and not cpu_reply.hold and cpu_reply.kind=="direct_own_selection" and cpu_reply.selected==worker and native_reply.accepted and v.picked_units()==[worker] and prior.pass and after.pass and prior.source_sha256==after.source_sha256,"actual raw native vs independent CPU selection, model unchanged"):bridge.dispose();finish();return
+ var possible:=find_clear_move(bridge,cpu_view,pick,worker)
+ if not ck(not possible.is_empty(),"actual independent current clear-ground contextual target exists"):bridge.dispose();finish();return
+ screen=possible.screen
+ cpu_reply=context.tap(cpu_view,pick,screen,bridge._world_point(v,screen))
+ native_reply=request(bridge,"world_tap_px",{"at":xy(screen)})
+ after=twin.compare(v.sim,v.bots)
+ result.actual_command_comparisons.append({"kind":"direct_single_worker_move","worker":worker,"cpu_reply":cpu_reply,"native_bridge_accepted":native_reply.accepted,"native_selected":v.picked_units().duplicate(),"cell":[possible.cell.x,possible.cell.y],"screen":xy(screen),"actual_model_compare":after})
+ if not ck(cpu_reply.accepted and not cpu_reply.hold and cpu_reply.kind=="direct_single_worker_move" and native_reply.accepted and after.pass and v.sim.people[worker].mode=="move" and v.sim.people[worker].goal==possible.cell and twin.model.people[worker].goal==possible.cell,"actual raw native vs CPU real direct worker move accepted and exact authority"):bridge.dispose();finish();return
+ result["actual_move_ticks"]=[]
+ for i:int in 80:
+  if v.sim.people[worker].pos==possible.cell and v.sim.people[worker].mode!="move":break
+  if not ck(actual_ordinary_tick_scope(),"actual ordinary movement tick scope"):bridge.dispose();finish();return
+  v.advance_one();v.refresh(.05)
+  if not ck(twin.advance_one(),"actual CPU detached model movement tick"):bridge.dispose();finish();return
+  var synced:bool=geometry_ref.sync(v,.05)
+  if not synced:result["actual_failed_sync_diagnostic"]=geometry_ref.last_sync
+  if not ck(synced,"actual independent current visual sync while moving"):bridge.dispose();finish();return
+  after=twin.compare(v.sim,v.bots)
+  result.actual_move_ticks.append(after)
+  if not ck(after.pass,"actual native/CPU canonical and scratch exact movement tick"):bridge.dispose();finish();return
+ if not ck(v.sim.people[worker].pos==possible.cell and twin.model.people[worker].pos==possible.cell and v.sim.people[worker].mode!="move","actual real worker arrived exact current cell in both independent worlds"):bridge.dispose();finish();return
+ g0=model_guard()
+ var after_move:Dictionary=geometry_ref.compare(v)
+ result["actual_postmove_cpu_scene"]=after_move
+ if not ck(after_move.get("pass",false) and g0==model_guard(),"actual postmovement current CPU geometry/atlas exact"):bridge.dispose();finish();return
+ pick=geometry_ref.scene.picker
+ var gather:=find_gather(bridge,cpu_view,pick)
+ if not ck(not gather.is_empty(),"actual independent current finite owned stock target exists"):bridge.dispose();finish();return
+ screen=gather.screen
+ cpu_reply=context.tap(cpu_view,pick,screen,bridge._world_point(v,screen))
+ native_reply=request(bridge,"world_tap_px",{"at":xy(screen)})
+ after=twin.compare(v.sim,v.bots)
+ result.actual_command_comparisons.append({"kind":"nearest_initial_stock_gather","worker":worker,"stock":gather.id,"cpu_reply":cpu_reply,"native_bridge_accepted":native_reply.accepted,"native_selected":v.picked_units().duplicate(),"screen":xy(screen),"actual_model_compare":after})
+ if not ck(cpu_reply.accepted and not cpu_reply.hold and cpu_reply.kind=="nearest_initial_stock_gather" and native_reply.accepted and after.pass and v.sim.people[worker].mode=="gather" and v.sim.people[worker].job==gather.id and twin.model.people[worker].job==gather.id,"actual real raw native vs CPU finite gather order accepted and exact authority"):bridge.dispose();finish();return
+ ck(files()==initial and v.camera.cull_mask==1048575 and v._web_render_bridge==null and not is_instance_id_valid(candidate_id) and not is_instance_id_valid(world_id),"actual no saves, old native presentation unchanged and first renderer still absent")
+ bridge.dispose();finish()
+
+func clear_context(bridge,cpu,pick,c:Vector2i,screen:Vector2)->bool:
+ if not cpu.civic_current(c) or not bridge._inside(v,screen) or not bridge._world_point(v,screen) or cpu.cell_at(cpu.ground_on_screen(screen))!=c:return false
+ var at:Vector3=cpu.ground_on_screen(screen);var ray:Vector3=-cpu.camera.global_transform.basis.z
+ if pick.stronghold_at(cpu,c,at,ray)>=0 or pick.facility_at(cpu,at,ray)>=0 or pick.direct_actor(cpu,screen)>=0:return false
+ if not context._all_visible_flags_clear(cpu,screen,c) or cpu.sim.map.distance(c-cpu.sim.players[0].keep)<=2:return false
+ for row:Dictionary in pick.actor_rows:
+  if row.seat!=0 and row.alive and row.visible and cpu.camera.unproject_position(row.position+Vector3.UP*.52).distance_to(screen)<22.:return false
+ return true
+func find_clear_move(bridge,cpu,pick,worker:int)->Dictionary:
+ var origin:Vector2i=cpu.sim.people[worker].pos
+ var candidates:Array=cpu.sim.map.area(origin,12)
+ candidates.sort_custom(func(a,b):
+  var da:int=cpu.sim.map.distance(a-origin);var db:int=cpu.sim.map.distance(b-origin)
+  return da<db if da!=db else (a.y<b.y if a.y!=b.y else a.x<b.x))
+ for c:Vector2i in candidates:
+  var distance:int=cpu.sim.map.distance(c-origin)
+  if distance<4 or distance>9 or not cpu.civic_current(c) or not cpu.sim._free(c):continue
+  if cpu.sim.people.values().any(func(a):return a.hp>0. and a.pos==c and (cpu.sim.allied(0,a.seat) or cpu.civic_current(c))):continue
+  var screen:Vector2=cpu.camera.unproject_position(cpu.where(c))
+  if not clear_context(bridge,cpu,pick,c,screen):continue
+  var stock:Dictionary=context._stock_precedence(cpu,c)
+  if stock.hold or not stock.stock.is_empty() or not context._canopy_clear(cpu,c):continue
+  return {"cell":c,"screen":screen}
+ return {}
+func find_gather(bridge,cpu,pick)->Dictionary:
+ for kind:int in [2,0,1]:
+  for stock:Dictionary in cpu.sim.stock:
+   if stock.owner!=0 or not cpu.civic_current(stock.pos) or stock.kind!=kind or stock.left<=0 or stock.source>=0 or stock.has("farm_site") or stock.has("woodlot_site"):continue
+   var screen:Vector2=cpu.camera.unproject_position(cpu.where(stock.pos))
+   if not clear_context(bridge,cpu,pick,stock.pos,screen):continue
+   var target:Dictionary=context._stock_precedence(cpu,stock.pos)
+   if not target.hold and not target.stock.is_empty() and target.stock.id==stock.id:return {"id":stock.id,"screen":screen}
+ return {}
