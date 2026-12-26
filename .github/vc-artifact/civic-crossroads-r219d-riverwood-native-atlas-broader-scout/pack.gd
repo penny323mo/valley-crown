@@ -1,0 +1,14 @@
+extends SceneTree
+func _initialize()->void:
+ var a:=OS.get_cmdline_user_args()
+ if a.size()!=2:quit(2);return
+ var root:String=a[0];var out:String=a[1]
+ var p:=PCKPacker.new()
+ if p.pck_start(out)!=OK:quit(3);return
+ if p.add_file_removal("res://frontier_v19_civic_crossroads_product_versions.gd.remap")!=OK or p.add_file_removal("res://frontier_v19_civic_crossroads_product_versions.gdc")!=OK:quit(6);return
+ if p.add_file_removal("res://frontier_v15_crossroads_ridge.gd.remap")!=OK or p.add_file_removal("res://frontier_v15_crossroads_ridge.gdc")!=OK:quit(7);return
+ if p.add_file_removal("res://frontier_v19_civic_crossroads_product_geometry_scope.gd.remap")!=OK or p.add_file_removal("res://frontier_v19_civic_crossroads_product_geometry_scope.gdc")!=OK:quit(8);return
+ for f:String in ["frontier_v19_civic_crossroads_product_geometry_scope.gd","frontier_v15_crossroads_ridge.gd","frontier_riverwood_geometry_2p_v1.gd", "frontier_riverwood_geometry_4p_v1.gd", "frontier_riverwood_geometry_6p_v1.gd", "frontier_riverwood_geometry_v1.gd", "frontier_v23_crossroads_riverwood_initial.gd", "frontier_v23_crossroads_riverwood_match.gd", "frontier_v23_crossroads_riverwood_ai.gd", "frontier_v19_civic_crossroads_product_versions.gd", "frontier_v23_riverwood_native_capture_bridge.gd", "qa_riverwood_native_current_visible.gd"]:
+  if p.add_file("res://"+f,root.path_join(f))!=OK:quit(4);return
+ if p.flush()!=OK:quit(5);return
+ quit(0)
