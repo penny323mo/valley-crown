@@ -1,0 +1,64 @@
+{
+  "approved_only_count_specific_actual_labels": true,
+  "geometry_only_allowed": false,
+  "prior_source_pck": "bb0909263f1fe497677a009c4fdffa18100b2394e73e6d7f9375c87ffc8ac814",
+  "source_run": 51871577073,
+  "sources": [
+    {
+      "actual_continues_not_tapped": true,
+      "artifact": 17883997741,
+      "artifact_sha256": "b1b9ca4729562c6b6ae64bf4b8756deebc9fa38228d94edddede5cff4be058e8",
+      "continue_screenshot_sha256": "bf8c5a22f23c2016e394f4115e6aa9ecd469e4c7312874c9335f695ede255e81",
+      "count": 4,
+      "prior_actual_save_bytes": [
+        {
+          "bytes": 29756,
+          "file": "actual-browser-4-p-v2-save.transport.json",
+          "layoutVariant": "crossroads_standard",
+          "sha256": "bee276e18b853e10f25ddbb3c6f3b85fb4183fa08b9bdacd4d3f050b121ee5a4",
+          "source": "R157c actual 4P browser Confirm Save, genuine exact archived transport imported into disposable fixture only",
+          "ticks": 31,
+          "version": 2
+        },
+        {
+          "bytes": 30284,
+          "file": "actual-browser-4-p-v3-save.transport.json",
+          "layoutVariant": "crossroads_timber_frontier",
+          "sha256": "c3798c5be9c57bde5a54a1572891feb5f7f642fe89fc48cbcbe3d2e5e8c9431c",
+          "source": "R157c actual 4P browser Confirm Save, genuine exact archived transport imported into disposable fixture only",
+          "ticks": 32,
+          "version": 3
+        }
+      ],
+      "receipt_sha256": "fc2b04ea62099333fa0661ad639f29fdc02e30c58e5ca3a02003d4b6586b997d"
+    },
+    {
+      "actual_continues_not_tapped": true,
+      "artifact": 17883752863,
+      "artifact_sha256": "b5441702dbeba8996327e34db1a2d8fcffd498edc5acbdee085fd86ea9be0b95",
+      "continue_screenshot_sha256": "95bfb42a87971483f6854882ec832881cbe469b07cadb65987f88b34d8f14a78",
+      "count": 6,
+      "prior_actual_save_bytes": [
+        {
+          "bytes": 40844,
+          "file": "actual-browser-6-p-v2-save.transport.json",
+          "layoutVariant": "crossroads_standard",
+          "sha256": "5dd2bff267f404044de59016ddb0ac78775d5cf5fc0777d2ae9a8cc9361e41fa",
+          "source": "R157c actual 6P browser Confirm Save, genuine exact archived transport imported into disposable fixture only",
+          "ticks": 31,
+          "version": 2
+        },
+        {
+          "bytes": 41056,
+          "file": "actual-browser-6-p-v3-save.transport.json",
+          "layoutVariant": "crossroads_timber_frontier",
+          "sha256": "b08437aef5621bdac5dfc451249deb24ab92fc3fba6f7c84f4efa6fd09e84ad2",
+          "source": "R157c actual 6P browser Confirm Save, genuine exact archived transport imported into disposable fixture only",
+          "ticks": 21,
+          "version": 3
+        }
+      ],
+      "receipt_sha256": "29332a1e1049d3011d09468dd39d4875a11ac84e742fe96dd161b9d89cefa898"
+    }
+  ]
+}
