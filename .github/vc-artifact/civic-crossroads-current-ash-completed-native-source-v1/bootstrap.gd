@@ -1,0 +1,21 @@
+extends SceneTree
+func _initialize()->void:call_deferred("mount")
+func mount()->void:
+ var p:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("VC_R210_PINS")))
+ for nm:String in p.actual_packed_resources:
+  if FileAccess.get_sha256("res://"+nm)!=p.actual_packed_resources[nm].sha256:push_error("ASH immutable actual native source mismatch "+nm);quit(2);return
+ var out:String=OS.get_environment("VC_ACTUAL_CLOSE_DIR").path_join("native-notices")
+ if DirAccess.make_dir_recursive_absolute(out)!=OK:quit(3);return
+ for nm:String in p.actual_notice_paths:
+  var name_:String=nm.replace("/","__")
+  var bytes:=FileAccess.get_file_as_bytes("res://"+nm)
+  var f:=FileAccess.open(out.path_join(name_),FileAccess.WRITE)
+  if f==null or bytes.size()!=p.actual_packed_resources[nm].bytes:quit(4);return
+  f.store_buffer(bytes);f.close()
+  if FileAccess.get_sha256(out.path_join(name_))!=p.actual_packed_resources[nm].sha256:quit(5);return
+ if not ProjectSettings.load_resource_pack(OS.get_environment("VC_R210_OVERLAY"),true):quit(6);return
+ for nm:String in p.research_sources:
+  if FileAccess.get_sha256("res://"+nm)!=p.research_sources[nm]:quit(7);return
+ var q:=load("res://qa_paid_village_native_visible.gd") as GDScript
+ if q==null or not q.can_instantiate():quit(8);return
+ set_script(q);call_deferred("run")
