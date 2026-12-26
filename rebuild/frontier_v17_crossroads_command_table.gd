@@ -176,7 +176,11 @@ static func restore_prepared_hitbox(b:Button):
 	b.remove_meta(PREPARED_STYLE_META)
 	for state:String in original:b.add_theme_stylebox_override(state,original[state])
 static func restore_prepared_buttons(v):
-	for b:Button in v.console_commands:restore_prepared_hitbox(b)
+	# A typed iterator assigns a potentially freed Godot instance before
+	# restore_prepared_hitbox() can check it. Validate the raw Variant first.
+	for raw:Variant in v.console_commands:
+		if not is_instance_valid(raw) or not raw is Button:continue
+		restore_prepared_hitbox(raw as Button)
 static func prepare_overlay_hitbox(v,b:Button,dimensions:Vector2,scale:Vector2)->bool:
 	if not REVIEW_CANDIDATE or not active(v) or v.command_table_hold or not v.console_plan.get("command_table_v3",false):return true
 	var d:=descriptor(v,b)

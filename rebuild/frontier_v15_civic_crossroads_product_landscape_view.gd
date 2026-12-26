@@ -35,7 +35,7 @@ func _queue_command_table_settle():
 	command_table_settle_queued=true
 	_settle_command_table.call_deferred(console_root.get_instance_id())
 func _command_table_valid_settle(identity:int)->bool:
-	return is_inside_tree() and is_instance_valid(console_root) and console_root.get_instance_id()==identity and CommandTable.active(self) and console_active and not command_table_hold and console_plan.get("command_table_v3",false) and compact_action_grid.visible
+	return console_scene_identity(identity) and CommandTable.active(self) and console_active and not command_table_hold and console_plan.get("command_table_v3",false) and compact_action_grid.visible
 func _hold_command_table():
 	command_table_hold=true
 	_restore_command_table_now()
@@ -47,8 +47,11 @@ func _settle_command_table(identity:int):
 	# Wait for combined minimum and container sort, then request the exact
 	# supported grid extent again. Godot may retain a former larger size
 	# even after its minimum falls. Never size below actual new minimum.
+	if not console_scene_identity(identity):return
 	await get_tree().process_frame
+	if not console_scene_identity(identity):return
 	await get_tree().process_frame
+	if not console_scene_identity(identity):return
 	if not _command_table_valid_settle(identity):
 		command_table_settle_queued=false
 		_restore_command_table_now()
@@ -60,6 +63,7 @@ func _settle_command_table(identity:int):
 		_hold_command_table()
 		return
 	await get_tree().process_frame
+	if not console_scene_identity(identity):return
 	command_table_settle_queued=false
 	if not _command_table_valid_settle(identity):
 		_restore_command_table_now()
@@ -135,6 +139,7 @@ func _show_lab_menu():
 	# another refresh. Release scoped materials while that world is live.
 	_release_landscape_art()
 	product_landscape_attempted=false
+	discard_console_scene_lifetime()
 	super._show_lab_menu()
 func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->bool:
 	_retire_command_table()
@@ -143,6 +148,7 @@ func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->boo
 	_retire_civic_dossier()
 	_release_landscape_art()
 	product_landscape_attempted=false
+	discard_console_scene_lifetime()
 	if not super.rebuild_map_view(profile,dev_map,restored):return false
 	_update_product_landscape()
 	if not SaveScope.ordinary_active_for(self) or not _lab_scope() or not crossroads_ridge.mount(self):
@@ -327,6 +333,7 @@ func _battle_inspector():
 	realm_card_title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	realm_card_title.max_lines_visible=2
 func apply_console(identity:int):
+	if not console_scene_identity(identity):return
 	super.apply_console(identity)
 	if CommandTable.REVIEW_CANDIDATE:
 		if not CommandTable.active(self) or not console_plan.get("command_table_v3",false):

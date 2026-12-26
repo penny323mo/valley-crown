@@ -84,8 +84,9 @@ func restore_css_console(identity:int):
 		css_console_restore_queued=false
 		return
 	await get_tree().process_frame
+	if not console_scene_identity(identity):return
 	css_console_restore_queued=false
-	if not is_inside_tree() or not css_console_waiting or console_active or not _css_battle_scope() or not is_instance_valid(console_root) or console_root.get_instance_id()!=identity or _css_portrait_blocked():return
+	if not css_console_waiting or console_active or not _css_battle_scope() or _css_portrait_blocked():return
 	if not pending.is_empty() or rally_mode or construction_retreat_actor>=0:return
 	var next:=_crossroads_console_plan()
 	if next.is_empty():return
@@ -107,6 +108,25 @@ func reflow_guarded_pause():
 func movement_feedback_enabled()->bool:
 	return SaveScope.enabled() and _lab_scope() and not staff_overview and not title_active and not match_paused and debrief==null
 
+# Explicit scene disposal only, not compact-grid fallback or rotation.
+# Parent removes the entire CanvasLayer on title or rebuilt match. Do
+# not call the live fallback retirement here: that reparents controls
+# and refreshes the currently bound sim, which may already be the new
+# model by the time rebuild_map_view starts.
+func discard_console_scene_lifetime():
+	if is_instance_valid(console_root) and console_root.resized.is_connected(queue_console):
+		console_root.resized.disconnect(queue_console)
+	if is_inside_tree() and get_tree().process_frame.is_connected(settle_console_fold):
+		get_tree().process_frame.disconnect(settle_console_fold)
+	console_active=false;console_queued=false;console_styled=false;console_paged=false
+	css_console_waiting=false;css_console_restore_queued=false
+	fold_identity=0
+	console_commands.clear();console_signature.clear();console_context.clear()
+	console_base.clear();console_restore_visuals.clear();console_layout_key.clear();console_plan.clear()
+	console_root=null;console_header=null;console_rail=null;console_context_frame=null
+	console_parking=null;console_page_label=null;console_prev=null;console_next=null
+func console_scene_identity(identity:int)->bool:
+	return is_inside_tree() and is_instance_valid(console_root) and not console_root.is_queued_for_deletion() and console_root.is_inside_tree() and console_root.get_instance_id()==identity
 func make_ui():
 	css_battle_metrics_key.clear();css_battle_metrics_cache.clear();css_battle_metrics_last_ms=-1000
 	css_console_waiting=false;css_console_restore_queued=false
@@ -256,6 +276,7 @@ func _r102_reflow():
 		super._r102_reflow()
 		if css_console_waiting:queue_console()
 func queue_console():
+	if not is_instance_valid(console_root) or console_root.is_queued_for_deletion() or not console_root.is_inside_tree():return
 	if not console_active:
 		if css_console_waiting and _css_battle_scope() and not css_console_restore_queued and is_instance_valid(console_root):
 			css_console_restore_queued=true
@@ -265,8 +286,10 @@ func queue_console():
 	console_queued=true
 	apply_console.call_deferred(console_root.get_instance_id())
 func apply_console(identity:int):
+	# Old deferred callbacks must not clear a newly mounted scene's latch.
+	if not console_scene_identity(identity):return
 	console_queued=false
-	if not console_active or not is_inside_tree() or not is_instance_valid(console_root) or console_root.get_instance_id()!=identity or title_active:return
+	if not console_active or title_active:return
 	# Existing real portrait guard already blocks touch and pauses a
 	# running match. Keep the mounted battle nodes under that guard so
 	# rotation back can reflow, rather than destroy pages/callbacks.
