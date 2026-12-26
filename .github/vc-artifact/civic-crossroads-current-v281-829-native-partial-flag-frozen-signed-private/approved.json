@@ -1,0 +1,51 @@
+{
+  "schema": "vc-private-829-actual-native-partial-flag-frozen-signed-ab/1",
+  "checksum_manifest_sha256": "01a3557b2291585aceffbcb5be020393b05323223f89974adbac895aeaf4086e",
+  "actual_expected_829_manifest_sha256": "a732bde5ec3c565d38181db9acb3a5424ed57c15cc57f42f72b3b7687ea9672d",
+  "actual_native_packet_sha256": "220679e1f419a89a9f2e5fceaf5e680f486271a087cbb556ff6080231254f0a4",
+  "actual_native_receipt_sha256": "7d6537570a6d40e68385e83be176a3c15b73a8ab279cc816acbe022195697973",
+  "actual_native_headless_checks": 178,
+  "actual_native_tick": 418,
+  "actual_native_sequence": 46,
+  "actual_prior_R7": {
+    "run": 52020404769,
+    "job": 160843235138,
+    "artifact": 17941585314,
+    "outer_sha256": "0ef6e540ded8d02238d4cd3f5f5988ee0ddc883590589006075d9aaa9f13a716",
+    "receipt_sha256": "447e2ee7d44e8b88da661ea93898ce7eeaea53084f88f34014869a792e1e8356",
+    "actual_missing_only": "flag:1 actual full geometry footprint not currently visible"
+  },
+  "actual_cpu_source": {
+    "source_triangles": 174,
+    "whole_original": 150,
+    "clipped_source": 16,
+    "withheld_source": 8,
+    "rendered": 196,
+    "actual_current_support": [
+      [
+        35,
+        36
+      ],
+      [
+        35,
+        37
+      ],
+      [
+        36,
+        36
+      ],
+      [
+        36,
+        37
+      ],
+      [
+        37,
+        36
+      ]
+    ]
+  },
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live": false
+}
