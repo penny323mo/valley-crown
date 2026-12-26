@@ -1,0 +1,40 @@
+{
+  "actual_added_source_rows": {
+    "frontier_v25_current_ash_settlement_authority.gd": {
+      "bytes": 2636,
+      "sha256": "926c914c6b6138a559412cf6c586f63fc935821b151d0843662e4c37708de62d"
+    },
+    "frontier_v25_current_ash_settlement_authority.gd.uid": {
+      "bytes": 20,
+      "sha256": "15380663b3c2bb7dc058bec6657bc56e640ff4b5b5c3de7ff0afc63d854ebfac"
+    }
+  },
+  "actual_ash_helper_source_path": "frontier_v25_current_ash_settlement_authority.gd",
+  "actual_candidate_source_manifest_sha256": "0b637cbe78bc87b851f965a42a9dd8bf83b1d94892c0f234549b5ffc93be4b14",
+  "actual_candidate_source_overlay_sha256": "8ed5da597e2ca53b5c1d672f38d4157005d13e83cf4c7ac718c2e686d6ad1778",
+  "actual_changed_source_rows": {
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "candidate": {
+        "bytes": 60124,
+        "sha256": "9adfa9e62731a7f2c573f4daf33db3ec4cc84d379a6a6515877406d4e0e69be6"
+      },
+      "prior": {
+        "bytes": 59620,
+        "sha256": "545f7a28b012cb67b28e2fd6068bf0ca20b062c5a70e045640205d06d0dc6e5d"
+      }
+    }
+  },
+  "actual_independent_evidence_sha256": {
+    "actual-count-stage-ash-independent-audit.json": "07dc94b4e3068bdfdc84100c8f5d131508f0b6d9563b092a30983f0267d4f0f8"
+  },
+  "actual_merged_native_ash_current_scope": true,
+  "actual_merged_native_count2_pass": true,
+  "actual_merged_native_count6_pass": true,
+  "actual_merged_native_default_timber4_parity": true,
+  "actual_merged_native_stage_wire_five_roles": true,
+  "actual_prior_pck_sha256": "0c770e83a76771b2a86d6c932cc982b9468904ccf11fc5eb14a6bad5f056b910",
+  "actual_webgpu": false,
+  "native_only": true,
+  "public": false,
+  "schema": "vc-current-actual-count-stage-ash-native-admission/1"
+}
