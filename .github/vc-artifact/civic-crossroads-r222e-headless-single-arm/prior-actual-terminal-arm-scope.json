@@ -1,0 +1,77 @@
+{
+  "actual_artifact_list_empty": true,
+  "actual_gl_already_qualified_separate": true,
+  "actual_model_success_or_failure_observed": false,
+  "actual_prior_head": "6619c56914471b4cb20d47e7b73bee1fe5e6894d",
+  "actual_prior_jobs": [
+    {
+      "artifact_upload": "pending",
+      "conclusion": "cancelled",
+      "count": 2,
+      "job": 160515765238,
+      "log_endpoint": "404 BlobNotFound",
+      "status": "completed",
+      "substantive_step": "in_progress"
+    },
+    {
+      "artifact_upload": "pending",
+      "conclusion": "cancelled",
+      "count": 4,
+      "job": 160515765196,
+      "log_endpoint": "404 BlobNotFound",
+      "status": "completed",
+      "substantive_step": "in_progress"
+    },
+    {
+      "artifact_upload": "pending",
+      "conclusion": "cancelled",
+      "count": 6,
+      "job": 160515765129,
+      "log_endpoint": "transport closed",
+      "status": "completed",
+      "substantive_step": "in_progress"
+    }
+  ],
+  "actual_prior_run": 51917184141,
+  "missing_arms": [
+    {
+      "count": 2,
+      "pair": "official-native"
+    },
+    {
+      "count": 2,
+      "pair": "candidate-native"
+    },
+    {
+      "count": 2,
+      "pair": "candidate-external"
+    },
+    {
+      "count": 4,
+      "pair": "official-native"
+    },
+    {
+      "count": 4,
+      "pair": "candidate-native"
+    },
+    {
+      "count": 4,
+      "pair": "candidate-external"
+    },
+    {
+      "count": 6,
+      "pair": "official-native"
+    },
+    {
+      "count": 6,
+      "pair": "candidate-native"
+    },
+    {
+      "count": 6,
+      "pair": "candidate-external"
+    }
+  ],
+  "proven_arms": [],
+  "public": false,
+  "scope": "actual terminal R222c job observations only, no retained native receipts and no model success/failure claim"
+}

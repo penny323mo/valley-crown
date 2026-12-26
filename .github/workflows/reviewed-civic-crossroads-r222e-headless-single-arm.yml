@@ -1,0 +1,84 @@
+name: R222e missing actual single native headless raw save cold arms private
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r222e-headless-single-arm/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r222e-headless-single-arm
+  cancel-in-progress: false
+jobs:
+  verified-missing:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.scope.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require actual prior terminal and exact missing-only arms
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == .github/vc-artifact/civic-crossroads-r222e-headless-single-arm/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r222e-headless-single-arm
+          sha256sum -c SHA256SUMS
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51917184141/jobs" >"$RUNNER_TEMP/r222c-old-jobs.json"
+          python3 - "$RUNNER_TEMP/r222c-old-jobs.json" <<'PY'
+          import json,hashlib,sys,os
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r222e-private-headless-missing-single-arm-v1' and p['private'] and not p['public'] and not p['publish'] and not p['gl_draw_claim'] and not p['browser_qualified'] and p['checksum_manifest_sha256']==h('SHA256SUMS')
+          jobs=json.load(open(sys.argv[1]))['jobs'];ids={2:160515765238,4:160515765196,6:160515765129}
+          for n,id in ids.items():assert next(j for j in jobs if j['id']==id)['status']=='completed'
+          allowed={(n,q)for n,id in ids.items()if next(j for j in jobs if j['id']==id)['conclusion']!='success'for q in ('official-native','candidate-native','candidate-external')}
+          rows=p['missing_arms'];pairs={(q['count'],q['pair'])for q in rows};assert p['prior_run']==51917184141 and pairs and len(pairs)==len(rows) and pairs<=allowed and p['prior_actual_terminal_audit_sha256']==h('prior-actual-terminal-arm-scope.json')
+          prior=json.loads(Path('prior-actual-terminal-arm-scope.json').read_bytes());assert prior['actual_prior_run']==51917184141 and {(x['count'],x['pair'])for x in prior['missing_arms']}==pairs and not prior['public']
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('matrix='+json.dumps({'include':rows},separators=(',',':'))+'\n')
+          PY
+  arm:
+    needs: verified-missing
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.verified-missing.outputs.matrix) }}
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Actual exact original QA one native headless warm save and distinct cold
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          old="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r222-native-draw-budget"
+          patch="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r222e-headless-single-arm"
+          [[ "$(sha256sum "$old/SHA256SUMS"|cut -d' ' -f1)" == 6276d025bdbb3ad2cf700a702175e048d411f36331de9db10c1e609b38eb803f ]]
+          (cd "$old";sha256sum -c SHA256SUMS);(cd "$patch";sha256sum -c SHA256SUMS)
+          work="$RUNNER_TEMP/r222e-exact-overlaid-source";mkdir "$work";cp -a "$old"/. "$work/"
+          for f in run-hosted.SINGLE.sh run-readonly-native.SINGLE.sh audit-single-headless-arm.py;do cp "$patch/$f" "$work/$f";cmp "$patch/$f" "$work/$f";done
+          (cd "$work";sha256sum -c SHA256SUMS)
+          bash "$work/run-hosted.SINGLE.sh" "$RUNNER_TEMP/r222e-actual" "${{ matrix.count }}" "${{ matrix.pair }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r222e-actual-${{ matrix.count }}p-${{ matrix.pair }}-headless-native-private
+          path: |
+            ${{ runner.temp }}/r222e-actual/artifact-meta.json
+            ${{ runner.temp }}/r222e-actual/run-meta.json
+            ${{ runner.temp }}/r222e-actual/job-meta.json
+            ${{ runner.temp }}/r222e-actual/results/packer-*.log
+            ${{ runner.temp }}/r222e-actual/results/*-overlay.sha256
+            ${{ runner.temp }}/r222e-actual/results/*/*.receipt.json
+            ${{ runner.temp }}/r222e-actual/results/*/*.log
+            ${{ runner.temp }}/r222e-actual/results/*/*.exit
+            ${{ runner.temp }}/r222e-actual/results/actual-single-headless-arm.json
+          if-no-files-found: warn
+          retention-days: 14
