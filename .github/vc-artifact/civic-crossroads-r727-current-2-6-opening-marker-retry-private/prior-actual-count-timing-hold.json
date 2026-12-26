@@ -1,0 +1,130 @@
+{
+  "actual_activation": "8130e1531f044ef385e889a9604fe2a20757f80b",
+  "actual_both_source_native_leases_present": true,
+  "actual_exact_timing_diff_sha256": "d74462808edac550bdc38f3616696cd1bafd3c9000f833fb8479c45748fd4d73",
+  "actual_new_source_sha256": "e0045baa7124e15f0c705c4c025964779fbdcad6838046ab486fc06cc5437e9a",
+  "actual_pck_sha256": "0c770e83a76771b2a86d6c932cc982b9468904ccf11fc5eb14a6bad5f056b910",
+  "actual_previous_marker_asynchronous_attribution_only": true,
+  "actual_previous_source_sha256": "c20b6141b7e666a08cda3152700dab1941223e486e7288e269b72313259a27c7",
+  "actual_renderer_pending": true,
+  "arms": [
+    {
+      "actual_authority": {
+        "artCounts": [
+          2813,
+          263,
+          231,
+          15
+        ],
+        "count": 2,
+        "current": 2813,
+        "hex_rejected3": 0,
+        "hex_rejected6": 0,
+        "inside": 38025,
+        "known": 2813,
+        "noncurrent": 2812,
+        "shader": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+        "triangles": 5626
+      },
+      "actual_checked_title_taps": 6,
+      "actual_model_identity": "-9223371763268712371",
+      "actual_native_gate_failure_only": true,
+      "actual_nonwood": {
+        "cells": 100,
+        "kinds": [
+          0,
+          2
+        ],
+        "rows": 4
+      },
+      "actual_screenshot_hashes_verified": 7,
+      "actual_three_renderer_started": false,
+      "actual_tick": 0,
+      "artifact_id": 17927741822,
+      "count": 2,
+      "job": 160737744292,
+      "marker_stage_received_by_fixture": "first-active-snapshot",
+      "native_marker": "VC_VIEWPORT_3D_PROBE {\"actual_disable_3d\":true,\"actual_ms\":100966,\"model_id\":-9223371763268712371,\"native_tick\":0,\"saved_disable_3d\":false,\"stage\":\"before_native_world_rebuild\"}",
+      "native_recovery": {
+        "actual_hold_tick": -1,
+        "actual_model_identity": "-9223371763268712371",
+        "actual_native_battle_attached": true,
+        "actual_old_battle_fallback_forbidden": true,
+        "actual_paused": false,
+        "actual_tick": 0,
+        "actual_viewport_disable_3d": true,
+        "automatic_return": false,
+        "automatic_save": false,
+        "hold": false,
+        "profile": "r274-viewport-safe-count-two-six-v1",
+        "reason": "",
+        "saved_viewport_disable_3d": false
+      },
+      "outer_bytes": 1792597,
+      "outer_sha256": "be39f93378658b5ee9d59c781612d5d2a59a568ff786409da5db2fcf9d7cea1a",
+      "receipt_sha256": "eee0961c4aede3e9a4b0588139883a0c4cbab0067d4f73e6bd8dde58c1851dcb",
+      "run": 51987464899,
+      "snapshot_sha256": "47acf4bdfd071bc6f1ecc384f97cce2c3f20cfd8264a4f72dd6006e9d00880bd"
+    },
+    {
+      "actual_authority": {
+        "artCounts": [
+          3260,
+          240,
+          174,
+          12
+        ],
+        "count": 6,
+        "current": 9837,
+        "hex_rejected3": 6520,
+        "hex_rejected6": 0,
+        "inside": 84169,
+        "known": 9837,
+        "noncurrent": 6175,
+        "shader": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+        "triangles": 59022
+      },
+      "actual_checked_title_taps": 6,
+      "actual_model_identity": "-9223371766640932787",
+      "actual_native_gate_failure_only": true,
+      "actual_nonwood": {
+        "cells": 120,
+        "kinds": [
+          0,
+          2
+        ],
+        "rows": 12
+      },
+      "actual_screenshot_hashes_verified": 7,
+      "actual_three_renderer_started": false,
+      "actual_tick": 1,
+      "artifact_id": 17926304355,
+      "count": 6,
+      "job": 160737743949,
+      "marker_stage_received_by_fixture": "first-active-snapshot",
+      "native_marker": "VC_VIEWPORT_3D_PROBE {\"actual_disable_3d\":true,\"actual_ms\":101416,\"model_id\":-9223371766640932787,\"native_tick\":0,\"saved_disable_3d\":false,\"stage\":\"before_native_world_rebuild\"}",
+      "native_recovery": {
+        "actual_hold_tick": -1,
+        "actual_model_identity": "-9223371766640932787",
+        "actual_native_battle_attached": true,
+        "actual_old_battle_fallback_forbidden": true,
+        "actual_paused": false,
+        "actual_tick": 1,
+        "actual_viewport_disable_3d": true,
+        "automatic_return": false,
+        "automatic_save": false,
+        "hold": false,
+        "profile": "r274-viewport-safe-count-two-six-v1",
+        "reason": "",
+        "saved_viewport_disable_3d": false
+      },
+      "outer_bytes": 1800107,
+      "outer_sha256": "35f1ebb32cb16be1d6b0c7c96b0cb29c0ff0997f0c29083c27ff2304ee2c94fb",
+      "receipt_sha256": "98650e12d878f5323ff78cfc28b4079bce5c326fdad82c906366793a77bfb1e4",
+      "run": 51987464899,
+      "snapshot_sha256": "991c2c632bef0a6d197df9ac2d43e158702c9d72738e33e77ca31bbd7955ef0b"
+    }
+  ],
+  "public": false,
+  "schema": "vc-r727-actual-count-native-marker-timing-hold/1"
+}

@@ -1,0 +1,31 @@
+--- prior
++++ retry
+@@ -47,7 +47,7 @@
+  page.on('pageerror',e=>{rec.errors.push('page '+String(e));save()});
+  page.on('request',r=>{if(!r.url().startsWith(origin+'/')&&!/^(blob|data):/.test(r.url())){rec.errors.push('external '+r.url());save()}});
+  page.on('requestfailed',r=>{rec.errors.push('request '+r.url()+' '+r.failure()?.errorText);save()});
+- page.on('console',e=>{const x=e.text();if(x.startsWith('VC_VIEWPORT_3D_PROBE ')||x.startsWith('VC_SAFE_VIEWPORT_RECOVERY ')||x.startsWith('VC_NATIVE_PRE_CAMERA_')){rec.markers.push({stage:rec.stage,raw:x});save()}if(e.type()==='error'){rec.errors.push('console '+x);save()}});
++ page.on('console',e=>{const x=e.text();if(x.startsWith('VC_VIEWPORT_3D_PROBE ')||x.startsWith('VC_SAFE_VIEWPORT_RECOVERY ')||x.startsWith('VC_NATIVE_PRE_CAMERA_')){rec.markers.push({stage:rec.stage,raw:x,receivedAtMs:Date.now()});save()}if(e.type()==='error'){rec.errors.push('console '+x);save()}});
+  await page.goto(origin+'/index.html',{waitUntil:'domcontentloaded'});
+  const stores=()=>page.evaluate(async()=>({ls:Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])),ss:Object.fromEntries(Object.keys(sessionStorage).sort().map(k=>[k,sessionStorage.getItem(k)])),db:typeof indexedDB.databases==='function'?(await indexedDB.databases()).map(x=>({name:x.name,version:x.version})).sort((a,b)=>a.name.localeCompare(b.name)):null}));
+  let prior=null;
+@@ -60,7 +60,7 @@
+   const deadline=Date.now()+120000;while(Date.now()<deadline&&!did){const before=await geom();if(!eq(before)){await page.waitForTimeout(500);continue}const raw=await grab(),at=Date.now(),after=await geom();last=raw;if(!eq(after)||!matches(cssPng(raw),a)){await page.waitForTimeout(450);continue}
+    if(id==='primary'&&prior===null){prior=await stores();rec.initialStorage=prior;check(Object.keys(prior.ls).length===0&&Object.keys(prior.ss).length===0,'actual fresh disposable origin no save opened');continue}
+    const age=Date.now()-at;if(age<0||age>10000){await page.waitForTimeout(300);continue}
+-   const [x,y]=a.point;await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,radiusX:1,radiusY:1,force:1,id:0}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});capture('anchor-'+id,raw,'actual exact prior visual witness before real raw touch');rec.checks.push({name:'actual matched anchor '+id,ok:true,age_ms:age,point:[x,y]});save();did=true;
++   const [x,y]=a.point;const touchWitness={id,point:[x,y],startedAtMs:Date.now(),completedAtMs:null};rec.lastActualRawTitleTouch=touchWitness;await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,radiusX:1,radiusY:1,force:1,id:0}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});touchWitness.completedAtMs=Date.now();capture('anchor-'+id,raw,'actual exact prior visual witness before real raw touch');rec.checks.push({name:'actual matched anchor '+id,ok:true,age_ms:age,point:[x,y],actualRawTouch:{...touchWitness}});save();did=true;
+   }if(!did){if(last)capture('HOLD-anchor-'+id,last,'genuine unresolved label; no tap');throw Error('HOLD exact old visual anchor '+id)}
+  }
+  rec.stage='first-active-snapshot';save();
+@@ -79,8 +79,8 @@
+  check(s.settlement_authority?.eligible&&s.nonwood_stock_art_current?.schema==='vc-r210-current-nonwood-stock-art/1'&&Array.isArray(s.nonwood_stock_art_current.rows)&&s.nonwood_stock_art_current.rows.length>0&&s.nonwood_stock_art_current.rows.every(r=>r.cells.every(current)),'actual native nonwood sprite-source rows and current masks (no sprite render claim)');
+  rec.nonwood={rows:s.nonwood_stock_art_current.rows.length,kinds:[...new Set(s.nonwood_stock_art_current.rows.map(r=>r.kind))],cells:s.nonwood_stock_art_current.rows.reduce((n,r)=>n+r.cells.length,0)};save();
+  const n=s.native_viewport_recovery, markers=rec.markers.filter(x=>x.raw.startsWith('VC_VIEWPORT_3D_PROBE ')).map(x=>({...x,event:JSON.parse(x.raw.slice('VC_VIEWPORT_3D_PROBE '.length))})).filter(x=>x.event.stage==='before_native_world_rebuild');
+- const m=markers[0], identity=m?.raw.match(/"model_id":(-?(?:0|[1-9][0-9]*))(?=[,}])/g);
+- check(markers.length===1&&m.stage==='variantTimber'+count&&m.event.actual_disable_3d===true&&m.event.saved_disable_3d===false&&identity?.length===1&&n?.profile===raw.hostProfile&&n.profile===rec.native_profile&&n.actual_viewport_disable_3d===true&&n.hold===false&&n.actual_model_identity===identity[0].split(':')[1]&&!s.native_draw_budget,'actual native count safe pre-world viewport lease and exact signed model, no late cull');
++ rec.nativeCountLeaseCheckAtMs=Date.now();const trigger=rec.lastActualRawTitleTouch;const m=markers[0], identity=m?.raw.match(/"model_id":(-?(?:0|[1-9][0-9]*))(?=[,}])/g);
++ check(markers.length===1&&trigger?.id==='variantTimber'+count&&Number.isFinite(trigger.startedAtMs)&&Number.isFinite(trigger.completedAtMs)&&trigger.completedAtMs>=trigger.startedAtMs&&['variantTimber'+count,'first-active-snapshot'].includes(m.stage)&&m.receivedAtMs>=trigger.startedAtMs&&m.receivedAtMs<=rec.nativeCountLeaseCheckAtMs&&m.event.native_tick===0&&m.event.actual_disable_3d===true&&m.event.saved_disable_3d===false&&identity?.length===1&&n?.profile===raw.hostProfile&&n.profile===rec.native_profile&&n.actual_viewport_disable_3d===true&&n.actual_native_battle_attached===true&&n.actual_old_battle_fallback_forbidden===true&&n.automatic_save===false&&n.automatic_return===false&&n.hold===false&&n.actual_tick===s.tick&&n.actual_model_identity===identity[0].split(':')[1]&&!s.native_draw_budget,'actual native count safe pre-world viewport lease and exact signed model, no late cull');
+  check(rec.actual_saves_unmodified&&prior.db!==null,'actual observed isolated web storage keys/values and IndexedDB catalogue unchanged; no save action (not full IDB byte audit)');check(!rec.errors.length,'no browser or network errors');
+  rec.qualified_count=true;rec.stage="native_raw_pause";save();
+  // Actual native visible button and exact physical canvas. No model/state injection.
