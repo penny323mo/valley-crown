@@ -1,0 +1,99 @@
+{
+  "actual_activation": "c307019185d2957d2a2e124b1da4bf2945027919",
+  "actual_run_id": 51895612598,
+  "both_actual_gpu_canaries_pass": true,
+  "both_actual_no_game_render": true,
+  "both_native_godot_webgl2_missing": true,
+  "original_source_anchors_not_weakened": true,
+  "rows": [
+    {
+      "actual_errors": [
+        "console error: Error\nThe following features required to run Godot projects on the Web are missing:\nWebGL2 - Check web browser configuration and hardware support",
+        "AssertionError [ERR_ASSERTION]: genuine original native raw anchor primary"
+      ],
+      "actual_gpu_canary": {
+        "actual_render_readback": true,
+        "adapter": {
+          "architecture": "swiftshader",
+          "description": "",
+          "device": "",
+          "vendor": "google"
+        },
+        "center": [
+          51,
+          230,
+          89,
+          255
+        ],
+        "compositor_visible_game_frame_unverified": true,
+        "corner": [
+          18,
+          51,
+          77,
+          255
+        ],
+        "device_lost": null,
+        "format": "rgba8unorm",
+        "ok": true,
+        "timestamps_requested": false,
+        "uncaptured": [],
+        "validation_error": null
+      },
+      "actual_log_sha256": "4305288d02f97525afd8bc8e1e5e90f9a27442e4d80bb09551d7fd2887c80396",
+      "actual_receipt_sha256": "0aa29d9689e4a3eeeb18414feb98ec7ec9432a6562199776c17d19e675bd885e",
+      "actual_terminal_png_sha256": "443da3dc347862a0d72fccbe2179d9ee6c073f2a347bafe1b40145db0a5abe89",
+      "artifact_id": 17891092847,
+      "artifact_outer_bytes": 31039,
+      "artifact_outer_sha256": "182dc80c61f754b790a5b1c757aa5a93624a3d04de388ebee560b24413b3e304",
+      "viewport": [
+        568,
+        320
+      ]
+    },
+    {
+      "actual_errors": [
+        "console error: Error\nThe following features required to run Godot projects on the Web are missing:\nWebGL2 - Check web browser configuration and hardware support",
+        "AssertionError [ERR_ASSERTION]: genuine original native raw anchor primary"
+      ],
+      "actual_gpu_canary": {
+        "actual_render_readback": true,
+        "adapter": {
+          "architecture": "swiftshader",
+          "description": "",
+          "device": "",
+          "vendor": "google"
+        },
+        "center": [
+          51,
+          230,
+          89,
+          255
+        ],
+        "compositor_visible_game_frame_unverified": true,
+        "corner": [
+          18,
+          51,
+          77,
+          255
+        ],
+        "device_lost": null,
+        "format": "rgba8unorm",
+        "ok": true,
+        "timestamps_requested": false,
+        "uncaptured": [],
+        "validation_error": null
+      },
+      "actual_log_sha256": "4305288d02f97525afd8bc8e1e5e90f9a27442e4d80bb09551d7fd2887c80396",
+      "actual_receipt_sha256": "0905dc1fb5bc59e8f5a075d0c7870a3dcb5a4bdc3892f5edba4e3af05568d1ef",
+      "actual_terminal_png_sha256": "301f2657f2de19baf8b17cd94dff2c4181863edcc80bbb349125e1977c6e1027",
+      "artifact_id": 17890919984,
+      "artifact_outer_bytes": 36096,
+      "artifact_outer_sha256": "e6be9a4d6d2a72ae5bae82ccd313065cadbc2a3338e39cabb6f07430e6e9ae86",
+      "viewport": [
+        844,
+        390
+      ]
+    }
+  ],
+  "schema": "vc-r187-actual-vulkan-mixed-backend-hold-v1"
+}
