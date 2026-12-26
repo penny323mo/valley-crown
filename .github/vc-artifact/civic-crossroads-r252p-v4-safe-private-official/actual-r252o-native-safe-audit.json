@@ -1,0 +1,65 @@
+{
+  "actual_all_four_raw_unchanged": true,
+  "actual_base_pck": {
+    "bytes": 57979168,
+    "sha256": "2b8176dbdba5b251f87103d8898d44c69a1cd9d8abafcb05fec2e9c0d36763fe"
+  },
+  "actual_decoded_slot_hashes_exact": {
+    "1": {
+      "decoded_bytes": 955494,
+      "decoded_sha256": "e03a24f01e2db23c79d1d884eb8885c421e92b77ca07b3846f730fdb60d009b8",
+      "packed_sha256": "49834181ad0a63d016c29c9c9cc23731b361891551eb0c007db3173cf8ea5a2a",
+      "raw_binary_packed_sha256": "22b011686f449bdcb18fd9df3773b4ad4f1ba01b29f7c8a5724e22485ad7cfcc",
+      "raw_transport_sha256": "ac19cc11ae0b4df11076de2c96411dee85e477c4ee883b8d5bcf5b70522ac19f"
+    },
+    "2": {
+      "decoded_bytes": 975067,
+      "decoded_sha256": "16b5ad9565fd1c5361c82f1e1bc6a13015c2cd3ebf39284a421e8aa5e7d95a9e",
+      "packed_sha256": "3813915fc3b6fcff02120d4ca5342824a0ac4f8742da389df2347ef155384853",
+      "raw_binary_packed_sha256": "815ad0c238f4ab5d7c1ed25c3b0b6a643a70b0708e868d322504e5b0b63bd899",
+      "raw_transport_sha256": "990b32cbf1a62059e93a7c45e6ddcffb5f1ce638bf941901e709dee6c02b155d"
+    },
+    "3": {
+      "decoded_bytes": 976056,
+      "decoded_sha256": "00ac808023bd9c8910fa7b18521eaf00c0cb4c2458a0f57e5856f2c37b6f0b82",
+      "packed_sha256": "92a808eabed4e71782b32a67a44549b3afc332f10e8be614fbddff01e50e2bd7",
+      "raw_binary_packed_sha256": "f784f44d3a49f46b11bc06f3499cf1368d6ed8bfaa96814d5efa224cd41ba3ed",
+      "raw_transport_sha256": "f90e5b4fdb16f66aee21369082a8d7eb79b962c124c40529e08246929e1756eb"
+    },
+    "4": {
+      "decoded_bytes": 1117478,
+      "decoded_sha256": "080fe3b6e408e5878f40681b37d0d030d7844d0b0923453d30cc68c1ed27bc28",
+      "packed_sha256": "4683c8bf8243158b2e242dff1cd5ee83efc69e203d31ef3b3dac95ba73aac58c",
+      "raw_binary_packed_sha256": "9aee0525ba1be81a6f21a1523c26d8ff67d77174d73642f42840f84b7bb5d3ce",
+      "raw_transport_sha256": "9333c27a772e7c3b3ba453398f26b8c537396a157dfdcfe35f0f20308ceed3f2"
+    }
+  },
+  "actual_full_authority_except_local_animation_phase_exact": true,
+  "actual_log_sha256": "8fc845acfb907cd1bd7a9fcc9cb2af915986e1ec711576d690e9e4ceadc2829b",
+  "actual_native_checks": 218,
+  "actual_native_held_tick": 479,
+  "actual_native_internal_controlled_failure_only": true,
+  "actual_native_return_cancel_no_write": true,
+  "actual_native_save_cancel_no_write": true,
+  "actual_native_title_detached_before_viewport_restore": true,
+  "actual_old_v4_prior_authority_fields_exact": {
+    "bank": true,
+    "camera": true,
+    "flags": true,
+    "keeps": true,
+    "settlement": true,
+    "sites": true,
+    "stock": true,
+    "stocks": true,
+    "terrain": true
+  },
+  "actual_overlay_sha256": "e7f3dc9305b727daf27f4f38a217569651aa12ebe5b7edf0734bcb9518985f0e",
+  "actual_receipt_sha256": "dfa6ee7dfd6a6a262643e0cf64facaf094d25034857f6a04d07ade36cdd45e36",
+  "actual_source_pins_sha256": "de2dffe4f1ea76b9cd9da83e6fbdcbd4dfaaf04bb4580d6fafdc3eb1c1c0fa17",
+  "actual_web_host_tested": false,
+  "actual_webgpu_rendered": false,
+  "original_workflow_post_audit_HOLD_preserved": true,
+  "post_audit_miscompared_decoded_vs_raw_transport": true,
+  "public": false,
+  "schema": "vc-r252o-independent-actual-native-safe-recovery/1"
+}
