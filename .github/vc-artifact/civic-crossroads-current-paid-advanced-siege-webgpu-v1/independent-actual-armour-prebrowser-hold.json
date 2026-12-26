@@ -1,0 +1,144 @@
+{
+  "schema": "vc-actual-paid-armour-webgpu-prebrowser-crlf-hold/1",
+  "run": 51918534118,
+  "job": 160520049943,
+  "artifact": 17900482931,
+  "outer_sha256": "e368c2b7ce66faac63a417d4daa78ef8e836a23565e6f106a9778fa11253f5a3",
+  "actual_crc_verified": true,
+  "actual_terminal_failure_step": 4,
+  "actual_renderer_step_skipped": true,
+  "actual_generated_manifest_sha256": "70082be80195e5d79a7f8ff891fdcc2e70ac326476965275332d1a44310a5682",
+  "expected_lf_manifest_sha256": "b6624a4a37036a98bd15a0416df30eb527f3574ea9a68b3a6aa0c859771ac3fe",
+  "windows_crlf_count": 132,
+  "lf_normalization_exact": true,
+  "actual_role_source_asset_rows": [
+    {
+      "key": "actor:armour:0",
+      "category": "actor",
+      "file": "armour-team0.glb",
+      "bytes": 1492360,
+      "sha256": "2af196b0bd7775c2480ba8a768876b9707c07766a9638fa2649224ae64078c7a",
+      "source_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+      "source_git_blob": "10edac939d2c9e774ff12bc8bade1dd3d35c1166",
+      "source_triangles": 6199,
+      "triangles": 6199,
+      "exact_source_mesh_accessors_skin_animation": true,
+      "source_binary_prefix_exact": true,
+      "native_root_scale": 0.78,
+      "source_native_material_override": {
+        "metallicFactor": 0.48,
+        "warden_exact_atlas_sha256": "ae3f92e6e47b3c67f3d3dc0a9fcbc6587552f0c31872195771ecc10325d0d441"
+      },
+      "source_animations": [
+        "Attack",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "source_skin_count": 1,
+      "static_native_role": false,
+      "license_refs": [
+        "Vinish.Dev CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+        "ASSET-CREDITS.txt"
+      ],
+      "actual_native_runtime_mesh_export_pending": true,
+      "actual_reusable_audit": false,
+      "actual_kind_paid_proof_pending": true,
+      "world_geometry": false,
+      "public": false
+    },
+    {
+      "key": "actor:armour:1",
+      "category": "actor",
+      "file": "armour-team1.glb",
+      "bytes": 1255272,
+      "sha256": "26d9cf1dd0ae3024d9fcf727d8a97cc1df4560c9560ca6ea8b515a2b9577e758",
+      "source_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+      "source_git_blob": "10edac939d2c9e774ff12bc8bade1dd3d35c1166",
+      "source_triangles": 6199,
+      "triangles": 6199,
+      "exact_source_mesh_accessors_skin_animation": true,
+      "source_binary_prefix_exact": true,
+      "native_root_scale": 0.78,
+      "source_native_material_override": {
+        "metallicFactor": 0.48,
+        "warden_exact_atlas_sha256": null
+      },
+      "source_animations": [
+        "Attack",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "source_skin_count": 1,
+      "static_native_role": false,
+      "license_refs": [
+        "Vinish.Dev CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+        "ASSET-CREDITS.txt"
+      ],
+      "actual_native_runtime_mesh_export_pending": true,
+      "actual_reusable_audit": false,
+      "actual_kind_paid_proof_pending": true,
+      "world_geometry": false,
+      "public": false
+    },
+    {
+      "key": "actor:siege_crew:0",
+      "category": "actor",
+      "file": "siege_crew-team0.glb",
+      "bytes": 616036,
+      "sha256": "b27bf8e13f853be9ea88c0bae5692649ef04357dd334a784f5c3c7d626cfe402",
+      "source_sha256": "a5cf618cf157aeccea1754d878b3afe8ca315d9edcf73039f02a08f223bfc4f4",
+      "source_git_blob": "8084da8bfa281038671feacea5e17e6b019eb0ee",
+      "source_triangles": 7304,
+      "triangles": 7304,
+      "exact_source_mesh_accessors_skin_animation": true,
+      "source_binary_prefix_exact": true,
+      "native_root_scale": 0.145,
+      "source_native_material_override": null,
+      "source_animations": [],
+      "source_skin_count": 0,
+      "static_native_role": true,
+      "license_refs": [
+        "Vinish.Dev CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+        "SIEGE-WORKSHOP-CREDITS.txt"
+      ],
+      "actual_native_runtime_mesh_export_pending": true,
+      "actual_reusable_audit": false,
+      "actual_kind_paid_proof_pending": true,
+      "world_geometry": false,
+      "public": false
+    },
+    {
+      "key": "actor:siege_crew:1",
+      "category": "actor",
+      "file": "siege_crew-team1.glb",
+      "bytes": 616036,
+      "sha256": "b27bf8e13f853be9ea88c0bae5692649ef04357dd334a784f5c3c7d626cfe402",
+      "source_sha256": "a5cf618cf157aeccea1754d878b3afe8ca315d9edcf73039f02a08f223bfc4f4",
+      "source_git_blob": "8084da8bfa281038671feacea5e17e6b019eb0ee",
+      "source_triangles": 7304,
+      "triangles": 7304,
+      "exact_source_mesh_accessors_skin_animation": true,
+      "source_binary_prefix_exact": true,
+      "native_root_scale": 0.145,
+      "source_native_material_override": null,
+      "source_animations": [],
+      "source_skin_count": 0,
+      "static_native_role": true,
+      "license_refs": [
+        "Vinish.Dev CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+        "SIEGE-WORKSHOP-CREDITS.txt"
+      ],
+      "actual_native_runtime_mesh_export_pending": true,
+      "actual_reusable_audit": false,
+      "actual_kind_paid_proof_pending": true,
+      "world_geometry": false,
+      "public": false
+    }
+  ],
+  "actual_native_stage_unchanged": true,
+  "actual_failure_excerpt_sha256": "cafc910de76090e0cfcce20840babe9a273a61c27ee68ca8a98dc2e47c3ce443",
+  "no_game_renderer_screenshot": true,
+  "public": false
+}

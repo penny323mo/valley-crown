@@ -1,0 +1,52 @@
+{
+  "schema": "vc-actual-native-paid-farm-workshop-source/1",
+  "actual_existing_source_pins": [
+    {
+      "file": "siege-workshop.glb",
+      "source_path": "rebuild/art/settlement/siege-workshop.glb",
+      "sha256": "ce1c27ae3ea7a893dd04b121a56a7589e614fe7bcf6a16d7f11d18ad0ccf08d3",
+      "bytes": 460472,
+      "git_blob": "a31df859a6768bc9d08da01abf0f5107a06617be",
+      "triangles": 2053
+    },
+    {
+      "file": "realm-drilled-wheat.glb",
+      "source_path": "rebuild/art/settlement/realm-drilled-wheat.glb",
+      "sha256": "b2da39f0ccbd584bdb4f13a14d5b79f971808d14235efb521ada157fee65d96b",
+      "bytes": 97748,
+      "git_blob": "6147281b1ff6a1f6a2da721b8eea71ea9e4fe5f6",
+      "triangles": 252
+    },
+    {
+      "file": "realm-furrows-diffuse.jpg",
+      "source_path": "rebuild/art/settlement/realm-furrows-diffuse.jpg",
+      "sha256": "86d3f3fe1d2475966890d7a2c827ed627430f081ca08f2d2b84bcdf3d82d06be",
+      "bytes": 80141,
+      "git_blob": "d9d4536426ba466b3027f3da1b55c441ae3d438d"
+    },
+    {
+      "file": "realm-furrows-normal.jpg",
+      "source_path": "rebuild/art/settlement/realm-furrows-normal.jpg",
+      "sha256": "7f2df6139063e8f718547763ca73978e7e6c2799562340e1f4f31706d9a49255",
+      "bytes": 192978,
+      "git_blob": "1335a9de590b042098e4da983dbde60e278ed0e3"
+    },
+    {
+      "file": "REALM-DRILLED-WHEAT-CREDITS.txt",
+      "source_path": "rebuild/art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+      "sha256": "613fbf1a472476ee74f36cb2404bd2233497c500e072d0ec911725265106408f",
+      "bytes": 1553,
+      "git_blob": "802b1d87ee3d6cdac9c168ed9b5870d190742b8a"
+    },
+    {
+      "file": "SIEGE-WORKSHOP-CREDITS.txt",
+      "source_path": "rebuild/art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+      "sha256": "cd2336ba88f0bbb83b3b6b482c1c916c6d0881a7bb077ba25f5eda8400f6c6cb",
+      "bytes": 709,
+      "git_blob": "7a68d845e855bb7adda5c54440ab21e7cd1502a5"
+    }
+  ],
+  "actual_native_source_main": "bbed7549360d67beb929601ad6988beedfad2b9c",
+  "source_current_role": "native current licensed farm wheat/soil and smithy workshop; paid authority actual site footprint, no model changes",
+  "public": false
+}
