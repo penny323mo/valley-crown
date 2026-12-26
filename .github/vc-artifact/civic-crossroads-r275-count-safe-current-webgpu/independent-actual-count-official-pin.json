@@ -1,0 +1,591 @@
+{
+  "actual_283_exits_zero": true,
+  "actual_browser_qualified": false,
+  "actual_cache_application_sha256": "bd3738bedeb6f2c7455822d51ec9cfce8f26db42e52457ae9420e156438afb0e",
+  "actual_counts": {
+    "2": {
+      "actual_deck_sha256": "87fe1feacd7a9aa961d57d1ecd1210fc4a591fe25c1f19a6549a45fed8747b82",
+      "actual_fog": {
+        "actors": 9,
+        "current": 2813,
+        "explored": 2813,
+        "flags": 0,
+        "keeps": 1,
+        "sites": 0,
+        "stocks": 10,
+        "unknown": 35212
+      },
+      "actual_opening_sha256": "8e2bd0467c52844b01ee3688df5a3b4174f99292fd7f5760ac684ddfaf153e9a",
+      "checks": 31,
+      "map_metrics": {
+        "actual_snapshot_private_aggregate_no_hidden_positions": true,
+        "homes": [
+          {
+            "allied_keep_distances": [],
+            "district_cell_count": 2813,
+            "enemy_keep_distances": [
+              128
+            ],
+            "keep_separation_sorted": [
+              128
+            ],
+            "route_lengths_sorted": [
+              65,
+              82,
+              82
+            ],
+            "route_width_reserved": true,
+            "seat": 0,
+            "stock_access_sorted": [
+              [
+                16,
+                19
+              ],
+              [
+                9,
+                22,
+                26,
+                26,
+                35,
+                35
+              ],
+              [
+                15,
+                17
+              ]
+            ],
+            "stock_amount_by_kind": [
+              660,
+              840,
+              240
+            ],
+            "stock_count_by_kind": [
+              2,
+              6,
+              2
+            ],
+            "team": 0,
+            "yard_count": 6,
+            "yard_distances_sorted": [
+              8,
+              9,
+              9,
+              9,
+              12,
+              14
+            ]
+          },
+          {
+            "allied_keep_distances": [],
+            "district_cell_count": 2813,
+            "enemy_keep_distances": [
+              128
+            ],
+            "keep_separation_sorted": [
+              128
+            ],
+            "route_lengths_sorted": [
+              65,
+              82,
+              82
+            ],
+            "route_width_reserved": true,
+            "seat": 1,
+            "stock_access_sorted": [
+              [
+                16,
+                19
+              ],
+              [
+                9,
+                22,
+                26,
+                26,
+                35,
+                35
+              ],
+              [
+                15,
+                17
+              ]
+            ],
+            "stock_amount_by_kind": [
+              660,
+              840,
+              240
+            ],
+            "stock_count_by_kind": [
+              2,
+              6,
+              2
+            ],
+            "team": 1,
+            "yard_count": 6,
+            "yard_distances_sorted": [
+              8,
+              9,
+              9,
+              9,
+              12,
+              14
+            ]
+          }
+        ],
+        "routes": 6,
+        "team_counts": [
+          1,
+          1
+        ]
+      },
+      "receipt_sha256": "c4b50d21005b8d1b148e23f6dbf895bedd8e62cef2a170d26658621126c9c0f6"
+    },
+    "6": {
+      "actual_deck_sha256": "5f640bbbcdc98561280839eebc6c0297256a1a90362c9cdf76c66a7a83b12488",
+      "actual_fog": {
+        "actors": 27,
+        "current": 9837,
+        "explored": 9837,
+        "flags": 0,
+        "keeps": 3,
+        "sites": 2,
+        "stocks": 30,
+        "unknown": 74332
+      },
+      "actual_opening_sha256": "b516d43efd27f762c0c1ad5444287ff779a6dd61fa59aac9b1e77475798d72fc",
+      "checks": 39,
+      "map_metrics": {
+        "actual_snapshot_private_aggregate_no_hidden_positions": true,
+        "homes": [
+          {
+            "allied_keep_distances": [
+              90,
+              180
+            ],
+            "district_cell_count": 3279,
+            "enemy_keep_distances": [
+              90,
+              180,
+              180
+            ],
+            "keep_separation_sorted": [
+              90,
+              90,
+              180,
+              180,
+              180
+            ],
+            "route_lengths_sorted": [
+              46,
+              46,
+              88
+            ],
+            "route_width_reserved": true,
+            "seat": 0,
+            "stock_access_sorted": [
+              [
+                20,
+                29
+              ],
+              [
+                3,
+                13,
+                33,
+                33,
+                36,
+                36
+              ],
+              [
+                15,
+                18
+              ]
+            ],
+            "stock_amount_by_kind": [
+              660,
+              840,
+              240
+            ],
+            "stock_count_by_kind": [
+              2,
+              6,
+              2
+            ],
+            "team": 0,
+            "yard_count": 6,
+            "yard_distances_sorted": [
+              11,
+              12,
+              14,
+              16,
+              18,
+              18
+            ]
+          },
+          {
+            "allied_keep_distances": [
+              90,
+              90
+            ],
+            "district_cell_count": 3279,
+            "enemy_keep_distances": [
+              180,
+              180,
+              180
+            ],
+            "keep_separation_sorted": [
+              90,
+              90,
+              180,
+              180,
+              180
+            ],
+            "route_lengths_sorted": [
+              46,
+              46,
+              88
+            ],
+            "route_width_reserved": true,
+            "seat": 1,
+            "stock_access_sorted": [
+              [
+                20,
+                29
+              ],
+              [
+                3,
+                13,
+                33,
+                33,
+                36,
+                36
+              ],
+              [
+                15,
+                18
+              ]
+            ],
+            "stock_amount_by_kind": [
+              660,
+              840,
+              240
+            ],
+            "stock_count_by_kind": [
+              2,
+              6,
+              2
+            ],
+            "team": 0,
+            "yard_count": 6,
+            "yard_distances_sorted": [
+              11,
+              12,
+              14,
+              16,
+              18,
+              18
+            ]
+          },
+          {
+            "allied_keep_distances": [
+              90,
+              180
+            ],
+            "district_cell_count": 3279,
+            "enemy_keep_distances": [
+              90,
+              180,
+              180
+            ],
+            "keep_separation_sorted": [
+              90,
+              90,
+              180,
+              180,
+              180
+            ],
+            "route_lengths_sorted": [
+              46,
+              46,
+              88
+            ],
+            "route_width_reserved": true,
+            "seat": 2,
+            "stock_access_sorted": [
+              [
+                20,
+                29
+              ],
+              [
+                3,
+                13,
+                33,
+                33,
+                36,
+                36
+              ],
+              [
+                15,
+                18
+              ]
+            ],
+            "stock_amount_by_kind": [
+              660,
+              840,
+              240
+            ],
+            "stock_count_by_kind": [
+              2,
+              6,
+              2
+            ],
+            "team": 0,
+            "yard_count": 6,
+            "yard_distances_sorted": [
+              11,
+              12,
+              14,
+              16,
+              18,
+              18
+            ]
+          },
+          {
+            "allied_keep_distances": [
+              90,
+              180
+            ],
+            "district_cell_count": 3279,
+            "enemy_keep_distances": [
+              90,
+              180,
+              180
+            ],
+            "keep_separation_sorted": [
+              90,
+              90,
+              180,
+              180,
+              180
+            ],
+            "route_lengths_sorted": [
+              46,
+              46,
+              88
+            ],
+            "route_width_reserved": true,
+            "seat": 3,
+            "stock_access_sorted": [
+              [
+                20,
+                29
+              ],
+              [
+                3,
+                13,
+                33,
+                33,
+                36,
+                36
+              ],
+              [
+                15,
+                18
+              ]
+            ],
+            "stock_amount_by_kind": [
+              660,
+              840,
+              240
+            ],
+            "stock_count_by_kind": [
+              2,
+              6,
+              2
+            ],
+            "team": 1,
+            "yard_count": 6,
+            "yard_distances_sorted": [
+              11,
+              12,
+              14,
+              16,
+              18,
+              18
+            ]
+          },
+          {
+            "allied_keep_distances": [
+              90,
+              90
+            ],
+            "district_cell_count": 3279,
+            "enemy_keep_distances": [
+              180,
+              180,
+              180
+            ],
+            "keep_separation_sorted": [
+              90,
+              90,
+              180,
+              180,
+              180
+            ],
+            "route_lengths_sorted": [
+              46,
+              46,
+              88
+            ],
+            "route_width_reserved": true,
+            "seat": 4,
+            "stock_access_sorted": [
+              [
+                20,
+                29
+              ],
+              [
+                3,
+                13,
+                33,
+                33,
+                36,
+                36
+              ],
+              [
+                15,
+                18
+              ]
+            ],
+            "stock_amount_by_kind": [
+              660,
+              840,
+              240
+            ],
+            "stock_count_by_kind": [
+              2,
+              6,
+              2
+            ],
+            "team": 1,
+            "yard_count": 6,
+            "yard_distances_sorted": [
+              11,
+              12,
+              14,
+              16,
+              18,
+              18
+            ]
+          },
+          {
+            "allied_keep_distances": [
+              90,
+              180
+            ],
+            "district_cell_count": 3279,
+            "enemy_keep_distances": [
+              90,
+              180,
+              180
+            ],
+            "keep_separation_sorted": [
+              90,
+              90,
+              180,
+              180,
+              180
+            ],
+            "route_lengths_sorted": [
+              46,
+              46,
+              88
+            ],
+            "route_width_reserved": true,
+            "seat": 5,
+            "stock_access_sorted": [
+              [
+                20,
+                29
+              ],
+              [
+                3,
+                13,
+                33,
+                33,
+                36,
+                36
+              ],
+              [
+                15,
+                18
+              ]
+            ],
+            "stock_amount_by_kind": [
+              660,
+              840,
+              240
+            ],
+            "stock_count_by_kind": [
+              2,
+              6,
+              2
+            ],
+            "team": 1,
+            "yard_count": 6,
+            "yard_distances_sorted": [
+              11,
+              12,
+              14,
+              16,
+              18,
+              18
+            ]
+          }
+        ],
+        "routes": 18,
+        "team_counts": [
+          3,
+          3
+        ]
+      },
+      "receipt_sha256": "6b07fd4eef70bc87daf053c74e6ec6d19cce5b65241643f019819c3ad1bde96a"
+    }
+  },
+  "actual_independent_artifact_pass": true,
+  "actual_inner": {
+    "bytes": 66725102,
+    "sha256": "74b14074d272f42398eeb4641ad4a071ec076a25d7677b4e73c10a41f22ebab6"
+  },
+  "actual_log_artifact": 17911774358,
+  "actual_logs_outer": {
+    "bytes": 1016330,
+    "sha256": "25819f4d75fb091f8d79c8565d40c8439bb18e0fabf0f7c78ef5c7aaecea8285"
+  },
+  "actual_native_count_checks": 70,
+  "actual_notice_bytes_exact": 22,
+  "actual_only_changed_gdc": "frontier_v15_civic_crossroads_product_landscape_view.gdc",
+  "actual_other_raw_entries_exact": 1756,
+  "actual_other_source_rows_exact": 1763,
+  "actual_pack_audit_sha256": "cb1bf0b05d636969e239ad033d562f9766ea1bfc0f287cdd1537e821600cc9df",
+  "actual_raw_scenes_exact": 46,
+  "actual_reference_artifact": 17913050635,
+  "actual_reference_audit_sha256": "f83bc3f544e3e47d9f17ecdc5479e22e1164a12665d60638fc504d97d2adb942",
+  "actual_reference_outer": {
+    "bytes": 67450844,
+    "sha256": "a5ab7af1bf733a19d5bc3c61c251214b954d6c93afaf517a37282d95634296d1"
+  },
+  "actual_source_manifest_sha256": "6efa31e99a36baf65cf74f0caf59d05935f455aeb82b098d50acaee1603c394c",
+  "actual_source_rows": 1764,
+  "actual_uid_count": 847,
+  "actual_uid_roundtrip_sha256": "ff26b98d46b8685499787cea33e595b08d36ee49d6785583b165f0e179ce4404",
+  "actual_workflow_completed_success": true,
+  "pack": {
+    "bytes": 57939788,
+    "sha256": "bd791219455edaa49feb7de83d14c5f849d09be5f5d4dee3b538fb49c3cfea3b"
+  },
+  "prior_pack": {
+    "bytes": 57938828,
+    "sha256": "4b640fb6906ae729add63a7810a98f1c98f1e1125fedc46424d3dca71ef017c4"
+  },
+  "public": false,
+  "schema": "vc-r274b-independent-actual-native-count-official-export/1"
+}
