@@ -1,0 +1,674 @@
+{
+  "schema": "vc-independent-811-actual-warm-age2-warehouse-scoped-native-threshold-correction/1",
+  "original_aggregate_hold_preserved": true,
+  "actual_scoped_paid_warm_gameplay_pass": true,
+  "actual_native_same_source_completed_residue_threshold": 1e-05,
+  "actual_completed_remaining_residue": 1.3461454173580023e-14,
+  "actual_original_strict_comparator_remaining_zero_false": true,
+  "actual_native_completion_source": {
+    "official_source_commit": "0400f260578bd11171502e052b471f9810d44ad5",
+    "base_git_blob": "40a887ad9ab22a8c8d07cb3d4196792787a307f6",
+    "storehouse_subclass_git_blob": "226411910c731de62eabc1013a459a9c7171fd66",
+    "native_threshold": "site.remaining<=0.00001; site.done=true; a.mode=idle",
+    "native_storehouse_subclass": "super._work_build(a)",
+    "official_artifact_id": 17929090350,
+    "official_artifact_sha256": "381057c1ca8d1dc764ae777f4c0985a195c1f7a1c450fa5a7de7c1652d06cede",
+    "actual_base_gdc": "c0fcd1a843d628f3bc4269b3bcb1b58d2f59b0ca61d9c7ac80dad98bfb5732ea",
+    "actual_storehouse_gdc": "63143b905e89dd4520edd4c9d8be9be0fa8b75ccd75f810bb53b8cac0685e128"
+  },
+  "artifact": 17938776860,
+  "artifact_sha256": "e8047771b3a98b5431f5488927045eecc99cc8059c3e511ac5d59248779c2597",
+  "receipt_sha256": "3705a6fffdc6cb9f01cfe6a1ee0fcc154fd79f48d27e439f005177056e6ba270",
+  "actual_fresh_new_no_seed": true,
+  "actual_barracks_accrued": [
+    0,
+    70,
+    0
+  ],
+  "actual_age2_accrued": [
+    80,
+    60,
+    30
+  ],
+  "actual_warehouse_accrued": [
+    0,
+    65,
+    10
+  ],
+  "actual_paid_same_tick_warehouse": {
+    "request_id": 29,
+    "tick": 847,
+    "before_bank": [
+      283,
+      128,
+      146
+    ],
+    "after_bank": [
+      283,
+      63,
+      136
+    ],
+    "site": {
+      "id": 6,
+      "owner": 0,
+      "kind": "storehouse",
+      "cell": [
+        51,
+        -14
+      ],
+      "footprint": [
+        [
+          49,
+          -16
+        ],
+        [
+          50,
+          -16
+        ],
+        [
+          51,
+          -16
+        ],
+        [
+          52,
+          -16
+        ],
+        [
+          53,
+          -16
+        ],
+        [
+          49,
+          -15
+        ],
+        [
+          50,
+          -15
+        ],
+        [
+          51,
+          -15
+        ],
+        [
+          52,
+          -15
+        ],
+        [
+          53,
+          -15
+        ],
+        [
+          49,
+          -14
+        ],
+        [
+          50,
+          -14
+        ],
+        [
+          51,
+          -14
+        ],
+        [
+          52,
+          -14
+        ],
+        [
+          53,
+          -14
+        ],
+        [
+          49,
+          -13
+        ],
+        [
+          50,
+          -13
+        ],
+        [
+          51,
+          -13
+        ],
+        [
+          52,
+          -13
+        ],
+        [
+          53,
+          -13
+        ],
+        [
+          49,
+          -12
+        ],
+        [
+          50,
+          -12
+        ],
+        [
+          51,
+          -12
+        ],
+        [
+          52,
+          -12
+        ],
+        [
+          53,
+          -12
+        ]
+      ],
+      "done": false
+    },
+    "physical_ages": [
+      8468,
+      8483
+    ]
+  },
+  "actual_archives": [
+    {
+      "file": "actual-three-build-before-v3-4p.transport.json",
+      "sha256": "c50b24daeeaec8395140fac7d7375875df7748ede6d52b10aae051ee43459e3e",
+      "bytes": 30444,
+      "age": 1,
+      "tick": 83,
+      "bank": [
+        131,
+        134,
+        32
+      ],
+      "deposited": [
+        16,
+        24,
+        8
+      ],
+      "sites": []
+    },
+    {
+      "file": "actual-three-build-b-complete-v3-4p.transport.json",
+      "sha256": "3a8c8e5c52d3d0637d009888beab374177a34a9a4a5c5770a8c1e0a15303c482",
+      "bytes": 32888,
+      "age": 1,
+      "tick": 431,
+      "bank": [
+        235,
+        144,
+        96
+      ],
+      "deposited": [
+        120,
+        104,
+        72
+      ],
+      "sites": [
+        {
+          "index": 3,
+          "kind": "barracks",
+          "pos": [
+            56,
+            -13
+          ],
+          "exit": [
+            54,
+            -15
+          ],
+          "owner": 0,
+          "builder": 4,
+          "legacy_pad": false,
+          "paid_pad": -1,
+          "done": true,
+          "hp": 220,
+          "remaining": 0,
+          "ruined": false
+        }
+      ]
+    },
+    {
+      "file": "actual-warehouse-age2-before-v3-4p.transport.json",
+      "sha256": "c4e8d9a160b5bd3e4580ee72bbb3fff735b94ea6cbd203b86193df7a5ee7ada7",
+      "bytes": 36460,
+      "age": 2,
+      "tick": 699,
+      "bank": [
+        243,
+        128,
+        122
+      ],
+      "deposited": [
+        208,
+        148,
+        128
+      ],
+      "sites": [
+        {
+          "index": 3,
+          "kind": "barracks",
+          "pos": [
+            56,
+            -13
+          ],
+          "exit": [
+            54,
+            -15
+          ],
+          "owner": 0,
+          "builder": 4,
+          "legacy_pad": false,
+          "paid_pad": -1,
+          "done": true,
+          "hp": 220,
+          "remaining": 0,
+          "ruined": false
+        }
+      ]
+    },
+    {
+      "file": "actual-warehouse-complete-v3-4p.transport.json",
+      "sha256": "796ff2b1487ed7fa4e2b25c86a78281256c4c6cb2be29b78050901bbad53fe4c",
+      "bytes": 40912,
+      "age": 2,
+      "tick": 1049,
+      "bank": [
+        347,
+        63,
+        160
+      ],
+      "deposited": [
+        312,
+        148,
+        176
+      ],
+      "sites": [
+        {
+          "index": 3,
+          "kind": "barracks",
+          "pos": [
+            56,
+            -13
+          ],
+          "exit": [
+            54,
+            -15
+          ],
+          "owner": 0,
+          "builder": 4,
+          "legacy_pad": false,
+          "paid_pad": -1,
+          "done": true,
+          "hp": 220,
+          "remaining": 0,
+          "ruined": false
+        },
+        {
+          "index": 6,
+          "kind": "storehouse",
+          "pos": [
+            51,
+            -14
+          ],
+          "exit": [
+            54,
+            -15
+          ],
+          "owner": 0,
+          "builder": 4,
+          "legacy_pad": false,
+          "done": true,
+          "hp": 170,
+          "remaining": 1.3461454173580023e-14
+        }
+      ]
+    }
+  ],
+  "actual_phases": [
+    {
+      "phase": 0,
+      "tick": 856,
+      "sequence": 1988,
+      "actual_render_row": {
+        "id": "site:6",
+        "kind": "actual-native-construction-source-art-v2",
+        "actual_cached_triangle_support_reused": false,
+        "actual_native_role": "storehouse",
+        "actual_native_owner": 0,
+        "actual_native_team": 0,
+        "actual_native_form": "own_native_stage",
+        "actual_native_footprint_cells": 25,
+        "actual_native_halted": false,
+        "actual_reusable_source_geometry_sha256": "b334225df077064cc11008b9b079331a3e82af3d954b589dbf6710e2549c430e",
+        "actual_reusable_source_row_sha256": "dac90779711adcc6e472699d9f468333d33edfee63eb02b17394844103fd0d4a",
+        "actual_source_triangles": 460,
+        "source_art_not_native_box_equivalent": true,
+        "actual_render_pending": true,
+        "material_render_equivalence": false,
+        "actual_three_instantiated_source_triangles": 460,
+        "actual_three_mesh_count": 3,
+        "actual_source_geometry_shared_per_kind": true,
+        "actual_material_source_manifest_sha256": "f3d2d938c504f608dec4a46fe5ceadb49063b487186837983dabefec7eab723c",
+        "actual_geometry_source_manifest_sha256": "2753c2cc050604490c541916c08ea2d233190e072a63e7f7771bbe4c45417c80",
+        "actual_progress_art_v3": {
+          "phase": 0,
+          "kind": "storehouse",
+          "new_authored_progress_art": true,
+          "native_model_equivalence": false,
+          "actual_native_milestone": 0,
+          "actual_source_material_families": [],
+          "actual_new_authored_triangles": 0,
+          "actual_new_authored_members": 0,
+          "actual_new_mesh_count": 0,
+          "actual_current_occupied_cells": 25,
+          "layout_reference": "actual 25-cell LicensedPaidStorehouse granary footprint cap2.90m bccb24e8; authored temporary granary framing, final height not qualified",
+          "actual_full_current_triangle_support": true,
+          "no_model_change": true,
+          "actual_final_roof_only_on_native_done": true
+        },
+        "actual_total_stage_triangles": 460,
+        "actual_progress_new_geometry_shared_per_kind_phase": true,
+        "actual_progress_cast_shadow": false,
+        "actual_not_final_complete_art": true
+      }
+    },
+    {
+      "phase": 1,
+      "tick": 880,
+      "sequence": 2024,
+      "actual_render_row": {
+        "id": "site:6",
+        "kind": "actual-native-construction-source-art-v2",
+        "actual_cached_triangle_support_reused": false,
+        "actual_native_role": "storehouse",
+        "actual_native_owner": 0,
+        "actual_native_team": 0,
+        "actual_native_form": "own_native_stage",
+        "actual_native_footprint_cells": 25,
+        "actual_native_halted": false,
+        "actual_reusable_source_geometry_sha256": "b334225df077064cc11008b9b079331a3e82af3d954b589dbf6710e2549c430e",
+        "actual_reusable_source_row_sha256": "dac90779711adcc6e472699d9f468333d33edfee63eb02b17394844103fd0d4a",
+        "actual_source_triangles": 460,
+        "source_art_not_native_box_equivalent": true,
+        "actual_render_pending": true,
+        "material_render_equivalence": false,
+        "actual_three_instantiated_source_triangles": 460,
+        "actual_three_mesh_count": 5,
+        "actual_source_geometry_shared_per_kind": true,
+        "actual_material_source_manifest_sha256": "f3d2d938c504f608dec4a46fe5ceadb49063b487186837983dabefec7eab723c",
+        "actual_geometry_source_manifest_sha256": "2753c2cc050604490c541916c08ea2d233190e072a63e7f7771bbe4c45417c80",
+        "actual_progress_art_v3": {
+          "phase": 1,
+          "kind": "storehouse",
+          "new_authored_progress_art": true,
+          "native_model_equivalence": false,
+          "actual_native_milestone": 1,
+          "actual_source_material_families": [
+            "boards",
+            "ashlar"
+          ],
+          "actual_new_authored_triangles": 1008,
+          "actual_new_authored_members": 36,
+          "actual_new_mesh_count": 2,
+          "actual_current_occupied_cells": 25,
+          "layout_reference": "actual 25-cell LicensedPaidStorehouse granary footprint cap2.90m bccb24e8; authored temporary granary framing, final height not qualified",
+          "actual_full_current_triangle_support": true,
+          "no_model_change": true,
+          "actual_final_roof_only_on_native_done": true
+        },
+        "actual_total_stage_triangles": 1468,
+        "actual_progress_new_geometry_shared_per_kind_phase": true,
+        "actual_progress_cast_shadow": true,
+        "actual_not_final_complete_art": true
+      }
+    },
+    {
+      "phase": 2,
+      "tick": 923,
+      "sequence": 2088,
+      "actual_render_row": {
+        "id": "site:6",
+        "kind": "actual-native-construction-source-art-v2",
+        "actual_cached_triangle_support_reused": false,
+        "actual_native_role": "storehouse",
+        "actual_native_owner": 0,
+        "actual_native_team": 0,
+        "actual_native_form": "own_native_stage",
+        "actual_native_footprint_cells": 25,
+        "actual_native_halted": false,
+        "actual_reusable_source_geometry_sha256": "b334225df077064cc11008b9b079331a3e82af3d954b589dbf6710e2549c430e",
+        "actual_reusable_source_row_sha256": "dac90779711adcc6e472699d9f468333d33edfee63eb02b17394844103fd0d4a",
+        "actual_source_triangles": 460,
+        "source_art_not_native_box_equivalent": true,
+        "actual_render_pending": true,
+        "material_render_equivalence": false,
+        "actual_three_instantiated_source_triangles": 460,
+        "actual_three_mesh_count": 5,
+        "actual_source_geometry_shared_per_kind": true,
+        "actual_material_source_manifest_sha256": "f3d2d938c504f608dec4a46fe5ceadb49063b487186837983dabefec7eab723c",
+        "actual_geometry_source_manifest_sha256": "2753c2cc050604490c541916c08ea2d233190e072a63e7f7771bbe4c45417c80",
+        "actual_progress_art_v3": {
+          "phase": 2,
+          "kind": "storehouse",
+          "new_authored_progress_art": true,
+          "native_model_equivalence": false,
+          "actual_native_milestone": 2,
+          "actual_source_material_families": [
+            "boards",
+            "ashlar"
+          ],
+          "actual_new_authored_triangles": 1624,
+          "actual_new_authored_members": 58,
+          "actual_new_mesh_count": 2,
+          "actual_current_occupied_cells": 25,
+          "layout_reference": "actual 25-cell LicensedPaidStorehouse granary footprint cap2.90m bccb24e8; authored temporary granary framing, final height not qualified",
+          "actual_full_current_triangle_support": true,
+          "no_model_change": true,
+          "actual_final_roof_only_on_native_done": true
+        },
+        "actual_total_stage_triangles": 2084,
+        "actual_progress_new_geometry_shared_per_kind_phase": true,
+        "actual_progress_cast_shadow": true,
+        "actual_not_final_complete_art": true
+      }
+    },
+    {
+      "phase": 3,
+      "tick": 977,
+      "sequence": 2170,
+      "actual_render_row": {
+        "id": "site:6",
+        "kind": "actual-native-construction-source-art-v2",
+        "actual_cached_triangle_support_reused": false,
+        "actual_native_role": "storehouse",
+        "actual_native_owner": 0,
+        "actual_native_team": 0,
+        "actual_native_form": "own_native_stage",
+        "actual_native_footprint_cells": 25,
+        "actual_native_halted": false,
+        "actual_reusable_source_geometry_sha256": "b334225df077064cc11008b9b079331a3e82af3d954b589dbf6710e2549c430e",
+        "actual_reusable_source_row_sha256": "dac90779711adcc6e472699d9f468333d33edfee63eb02b17394844103fd0d4a",
+        "actual_source_triangles": 460,
+        "source_art_not_native_box_equivalent": true,
+        "actual_render_pending": true,
+        "material_render_equivalence": false,
+        "actual_three_instantiated_source_triangles": 460,
+        "actual_three_mesh_count": 5,
+        "actual_source_geometry_shared_per_kind": true,
+        "actual_material_source_manifest_sha256": "f3d2d938c504f608dec4a46fe5ceadb49063b487186837983dabefec7eab723c",
+        "actual_geometry_source_manifest_sha256": "2753c2cc050604490c541916c08ea2d233190e072a63e7f7771bbe4c45417c80",
+        "actual_progress_art_v3": {
+          "phase": 3,
+          "kind": "storehouse",
+          "new_authored_progress_art": true,
+          "native_model_equivalence": false,
+          "actual_native_milestone": 3,
+          "actual_source_material_families": [
+            "boards",
+            "ashlar"
+          ],
+          "actual_new_authored_triangles": 2268,
+          "actual_new_authored_members": 81,
+          "actual_new_mesh_count": 2,
+          "actual_current_occupied_cells": 25,
+          "layout_reference": "actual 25-cell LicensedPaidStorehouse granary footprint cap2.90m bccb24e8; authored temporary granary framing, final height not qualified",
+          "actual_full_current_triangle_support": true,
+          "no_model_change": true,
+          "actual_final_roof_only_on_native_done": true
+        },
+        "actual_total_stage_triangles": 2728,
+        "actual_progress_new_geometry_shared_per_kind_phase": true,
+        "actual_progress_cast_shadow": true,
+        "actual_not_final_complete_art": true
+      }
+    }
+  ],
+  "actual_mature": {
+    "native_tick": 1027,
+    "native_sequence": 2244,
+    "render_row": {
+      "id": "site:6",
+      "kind": "actual-native-current-completed-storehouse",
+      "actual_completed_storehouse_source": true,
+      "actual_source_team": 0,
+      "actual_source_sha256": "29b720dfce7542e8d8e388b81b796e715513b41ebfaa3c859f1c5f99debb197c",
+      "actual_source_manifest_sha256": "d3b582a69d489f29d6953fab6d5fccc22093f1b6f3a28b594819065e2866144c",
+      "actual_independent_source_audit_sha256": "9c91ce9572297f08aa746e80bafb2db0ee34789a9e1599af8446a28b700dfd22",
+      "actual_source_triangles": 2428,
+      "actual_current_occupied_cells": 25,
+      "actual_full_triangle_support": true,
+      "actual_native_source_factory_sha": "bccb24e83c8ac74b9c88d2b35b96c2aef9935d96",
+      "actual_source_materials": [
+        "Stone_Trim",
+        "Timber",
+        "Boards",
+        "Door_Wood",
+        "Tile_Red",
+        "Iron"
+      ],
+      "actual_native_albedo_pixels_exact": true,
+      "actual_native_normal_texture_conversion_equivalence": false,
+      "actual_native_render_equivalence": false,
+      "actual_source_geometry_preserved": true,
+      "actual_model_mutation": false,
+      "public": false
+    }
+  },
+  "actual_local_pagers": [
+    {
+      "action": "grand_age",
+      "page_before": "實際情境指令1/2",
+      "page_after": "實際情境指令2/2",
+      "actual_checks": {
+        "two": true,
+        "order": true,
+        "sameId": true,
+        "touch": true,
+        "fresh": true,
+        "hit": true,
+        "noCancel": true,
+        "trustedClick": true,
+        "noNativeRequest": true,
+        "sameTarget": true,
+        "pageChanged": true
+      },
+      "actual_down_up_ages": [
+        8798,
+        8798
+      ]
+    },
+    {
+      "action": "storehouse_build",
+      "page_before": "實際情境指令1/2",
+      "page_after": "實際情境指令2/2",
+      "actual_checks": {
+        "two": true,
+        "order": true,
+        "sameId": true,
+        "touch": true,
+        "fresh": true,
+        "hit": true,
+        "noCancel": true,
+        "trustedClick": true,
+        "noNativeRequest": true,
+        "sameTarget": true,
+        "pageChanged": true
+      },
+      "actual_down_up_ages": [
+        8703,
+        8704
+      ]
+    }
+  ],
+  "actual_native_confirm_save_req": 32,
+  "screens": [
+    {
+      "file": "actual-warehouse-phase-0.png",
+      "sha256": "e3d6bf7c64e55a1552c5bd32033bc3005fd52d26a10d425857f80dab605555a0",
+      "bytes": 401454,
+      "actualOriginalPng": true,
+      "exactSamePacket": false,
+      "after": {
+        "session": 1,
+        "sequence": 2008,
+        "nativeSequence": 2008,
+        "tick": 869,
+        "backend": "webgpu"
+      }
+    },
+    {
+      "file": "actual-warehouse-phase-1.png",
+      "sha256": "543b0a1684c7095b2d4e3dd708c58a00fd9120849d8ffc746a35e378e64ade60",
+      "bytes": 403039,
+      "actualOriginalPng": true,
+      "exactSamePacket": false,
+      "after": {
+        "session": 1,
+        "sequence": 2042,
+        "nativeSequence": 2042,
+        "tick": 892,
+        "backend": "webgpu"
+      }
+    },
+    {
+      "file": "actual-warehouse-phase-2.png",
+      "sha256": "16c861819e6a16002bb1088ae0837522dbd41595ac778fca78258dd3f5645c9c",
+      "bytes": 403047,
+      "actualOriginalPng": true,
+      "exactSamePacket": false,
+      "after": {
+        "session": 1,
+        "sequence": 2108,
+        "nativeSequence": 2108,
+        "tick": 936,
+        "backend": "webgpu"
+      }
+    },
+    {
+      "file": "actual-warehouse-phase-3.png",
+      "sha256": "3701a14f5ddd9f7276a84b96b23d96130e5b795981e78e27f735085e69e7335d",
+      "bytes": 402932,
+      "actualOriginalPng": true,
+      "exactSamePacket": false,
+      "after": {
+        "session": 1,
+        "sequence": 2190,
+        "nativeSequence": 2190,
+        "tick": 991,
+        "backend": "webgpu"
+      }
+    },
+    {
+      "file": "actual-warehouse-completed.png",
+      "sha256": "c670a24a955db28da66e5d7725b96463ee8cf44cca7a065eaef0d5d8790408fd",
+      "bytes": 402773,
+      "actualOriginalPng": true,
+      "exactSamePacket": false,
+      "after": {
+        "session": 1,
+        "sequence": 2260,
+        "nativeSequence": 2260,
+        "tick": 1037,
+        "backend": "webgpu"
+      }
+    }
+  ],
+  "actual_warehouse_cold_not_tested": true,
+  "public": false
+}
