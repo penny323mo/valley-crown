@@ -1,0 +1,36 @@
+{
+  "actual_artifact": {
+    "bytes": 509212,
+    "id": 17913694481,
+    "sha256": "391c263df0d7c884d72d5e2877a52bbe8caa1d641ee3d08fcb8f76052e4d1437"
+  },
+  "actual_browser_receipt_present": true,
+  "actual_complete": false,
+  "actual_errors": [
+    "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(e.trusted&&e.pointerType===\"touch\"&&e.session===plan.session&&e.sequence===e.shownSequence&&e.ms>=plan.anchor&&e.ms-plan.anchor<=10000&&e.actors[0]?.id===plan.id&&e.actors[0]?.kind===plan.kind&&e.actors[0]?.seat===0&&e.actors[0]?.mode===plan.mode&&e.actors[0]?.distance<=2&&(e.actors[1]?.distance??Infinity)>=12)\n\n    at D:\\a\\valley-crown\\valley-crown\\.github\\vc-artifact\\civic-crossroads-r272-premium-current-iron-gather-private\\run-static-current-gather.cjs:40:202"
+  ],
+  "actual_exit": 1,
+  "actual_manifest_sha256": "6c98311df70cae8c6713baf716edf822deb8b81c2ec46c1cb3a000ac421c2a39",
+  "actual_opening": true,
+  "actual_original_screens": [
+    {
+      "bytes": 401255,
+      "exact_same_native_displayed_packet": false,
+      "file": "01-actual-static-new-three-opening.png",
+      "post_tick": 17,
+      "pre_tick": 5,
+      "session": 1,
+      "sha256": "759a46d9117300964d1d8583e4ca9105dbe0b521a67b610820130625a8f76181"
+    }
+  ],
+  "actual_raw_owned_iron_order": false,
+  "actual_raw_owned_worker_selected": false,
+  "actual_receipt_sha256": "925dc843131d836067eb6d570f1a316f381f91787144affde4d9148215644f0b",
+  "actual_selected_worker_native_deposit_event": null,
+  "actual_selected_worker_positive_cargo": false,
+  "actual_visible_cargo_prop": false,
+  "native_pck_sha256": "b902f84a94ca1f6993ca6db53955fad9351784a388a986720e670b9948661286",
+  "physical_iphone": false,
+  "public": false,
+  "schema": "vc-r272-independent-actual-current-gather-audit/1"
+}
