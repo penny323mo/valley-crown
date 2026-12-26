@@ -1,0 +1,64 @@
+name: R252h genuine current v4 cold WebGPU and raw Resume private
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-r252h-v4-live-cold-render/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r252h-v4-live-cold-render
+  cancel-in-progress: false
+jobs:
+  actual-v4-private:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 45
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact separate private v4 activation only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r252h-v4-live-cold-render/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r252h-v4-live-cold-render
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          p=json.load(open('approved.json'));q=Path('../civic-crossroads-r252e-v4-private-live-cold');r=Path('../civic-crossroads-r252f-v4-hosted-path-exact');g=Path('../civic-crossroads-r252g-v4-count-reviewed-picker');a=json.load(open(q/'actual-official-v4-pin.json'));k=json.load(open('actual-reviewed-picker-proof.json'))
+          assert p['schema']=='vc-r252h-private-v4-live-cold-render-activation/1' and p['private'] and not p['public'] and not p['playable'] and p['sha256_manifest']==H('SHA256SUMS') and p['reviewed_picker_sha256']==H('reviewed-riverwood-picker-844.json') and p['actual_picker_proof_sha256']==H('actual-reviewed-picker-proof.json') and H(q/'SHA256SUMS')=='a9c7f4e8fb627c8dd3bc4074bbbe9d5f2a55276666f0a4a3bb5d83f779790dc1' and H(r/'SHA256SUMS')=='a97de6fdb0572c2e824d592d29f12741bf0bf17c4c15b2fbb3b0d5a1ae2e26b0' and H(g/'SHA256SUMS')=='0e3e291c393ce17ad5b948a8b69ec92b510396156f67e796ab956d97cae7f40f' and k['actual_original_png_sha256']=='8ec8f2ca4a84d6bfe86347c6d9f1ad041ca37158750249ca504cde8c50e9bced' and a['pack']['sha256']=='97e50e56c0c63f5d4a3e96639ad28487e7845742b784fc126b63b752ebc34c22'
+          PY
+      - name: Actual four artifact private v4 materialization including exact genuine prior disposable raw slots
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-r252f-v4-hosted-path-exact/run-hosted.sh "$RUNNER_TEMP/r252h-private-v4"
+      - name: Exact signed actual stock Chrome and genuine known raw anchors; HOLD when unreviewed
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-r252h-v4-live-cold-render/run-live.ps1 -Source .github/vc-artifact/civic-crossroads-r252h-v4-live-cold-render -Out (Join-Path $env:RUNNER_TEMP 'r252h-private-v4') -CountReviewed .github/vc-artifact/civic-crossroads-r252g-v4-count-reviewed-picker/reviewed-v4-anchors-844.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r252h-actual-private-v4-cold-webgpu-resume
+          path: |
+            ${{ runner.temp }}/r252h-private-v4/*-meta.json
+            ${{ runner.temp }}/r252h-private-v4/actual-materialization.json
+            ${{ runner.temp }}/r252h-private-v4/actual-stock-chrome.json
+            ${{ runner.temp }}/r252h-private-v4/actual-browser.log
+            ${{ runner.temp }}/r252h-private-v4/actual-browser.exit
+            ${{ runner.temp }}/r252h-private-v4/actual/receipt.json
+            ${{ runner.temp }}/r252h-private-v4/actual/*.png
+          if-no-files-found: warn
+          retention-days: 14
