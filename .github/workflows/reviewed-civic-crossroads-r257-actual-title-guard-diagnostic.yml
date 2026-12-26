@@ -1,0 +1,57 @@
+name: R257 actual title guard debugger read-only diagnostic private
+on:
+  push:
+    branches: [main]
+    paths: [".github/vc-artifact/civic-crossroads-r257-native-title-guard-diagnostic/approved.json"]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-r257-title-guard-diagnostic
+  cancel-in-progress: false
+jobs:
+  actual-guard-diagnostic:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Exact immutable original title candidate and read-only actual guard probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          OLD="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r253-actual-current-title-clean-pair"
+          D="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r257-native-title-guard-diagnostic"
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/vc-artifact/civic-crossroads-r257-native-title-guard-diagnostic/approved.json"
+          [[ "$(sha256sum "$OLD/SHA256SUMS"|cut -d' ' -f1)" == 570dae395fc4289a38ef284bf229dc5a4c43712f83b9a9f7bee267b3f7e035a7 ]]
+          (cd "$OLD";sha256sum -c SHA256SUMS);(cd "$D";sha256sum -c SHA256SUMS)
+          W="$RUNNER_TEMP/r257-exact-title-source";mkdir "$W";cp -a "$OLD/." "$W/"
+          python3 - "$D" "$W" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          d,w=map(Path,sys.argv[1:]);H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();g=json.loads((d/'diagnostic-source-pins.json').read_bytes());a=json.loads((d/'approved.json').read_bytes())
+          assert a['schema']=='vc-r257-private-actual-title-guard-diagnostic/1' and a['private'] and not a['public'] and not a['publish'] and not a['actual_title_qualified'] and a['checksum_manifest_sha256']==H(d/'SHA256SUMS') and g['actual_diagnostic_only'] and g['no_monkeypatch'] and not g['public']
+          assert H(w/'SHA256SUMS')==g['original_source_manifest_sha256'];assert H(w/'run-actual-localized-title-pair.cjs')==g['original_runner_sha256'] and H(w/'run-hosted-title-pair.sh')==g['original_shell_sha256']
+          rows={f:h for h,f in (line.split('  ',1) for line in (w/'SHA256SUMS').read_text().splitlines())};assert set(g['candidate_patch'])=={'run-actual-localized-title-pair.cjs','run-hosted-title-pair.sh'}
+          for f,p in g['candidate_patch'].items():
+           b=(d/f).read_bytes();assert hashlib.sha256(b).hexdigest()==p['sha256'];assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==p['git_blob'];(w/f).write_bytes(b);rows[f]=p['sha256']
+          (w/'SHA256SUMS').write_text(''.join(h+'  '+f+'\n' for f,h in rows.items()));assert json.loads((w/'actual-private-candidate-pin.json').read_bytes())['pack']['sha256']=='72a28bc54035c6f97244dd6b98c4a5314e38f2823c973d266701a103652733b7'
+          PY
+          (cd "$W";sha256sum -c SHA256SUMS)
+          node --check "$W/run-actual-localized-title-pair.cjs"
+          bash "$W/run-hosted-title-pair.sh" "$RUNNER_TEMP/r257-title-guard" 844x390
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r257-actual-title-guard-readonly-breakpoint-private-diagnostic
+          path: |
+            ${{ runner.temp }}/r257-title-guard/*-meta.json
+            ${{ runner.temp }}/r257-title-guard/actual.log
+            ${{ runner.temp }}/r257-title-guard/actual.exit
+            ${{ runner.temp }}/r257-title-guard/title-result/actual-title-*.json
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,0 +1,19 @@
+{
+  "schema": "vc-r253-actual-title-guard-diagnostic-source/1",
+  "original_runner_sha256": "b2858a6ef3b2a569262ec5f83338601a1517501626d5915da04609965a12adfa",
+  "original_shell_sha256": "ff52eaef068ef7f7110c5177c58c07bb242c2f7a814fb39648a167fc0a27d4fe",
+  "original_source_manifest_sha256": "570dae395fc4289a38ef284bf229dc5a4c43712f83b9a9f7bee267b3f7e035a7",
+  "candidate_patch": {
+    "run-actual-localized-title-pair.cjs": {
+      "sha256": "032f27e4f39aca885e68c4a1320843e74691bf2d1348437635efd8d50747ed9f",
+      "git_blob": "2ff2819aaf40efbde64c968b10e95b1e29b21602"
+    },
+    "run-hosted-title-pair.sh": {
+      "sha256": "26cabf375bb1deadba3c95544f869be077a891475eb63f6f46ef832d85bac572",
+      "git_blob": "15eb2b2515266527e05fd0ace5fc999ca42a6122"
+    }
+  },
+  "actual_diagnostic_only": true,
+  "public": false,
+  "no_monkeypatch": true
+}
