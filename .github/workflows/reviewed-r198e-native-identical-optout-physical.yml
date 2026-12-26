@@ -1,0 +1,50 @@
+name: R198e actual identical opt-out physical paid and settled opt-in wire (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r198e-native-identical-optout-physical/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r198e-native-identical-optout-physical
+  cancel-in-progress: false
+jobs:
+  native:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker and real R190 official PCK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r198e-native-identical-optout-physical/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r198e-native-identical-optout-physical
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r198e-actual-native-grand-wire-private-v1' and p['private'] and not p['public']
+          assert p['checksum_manifest_sha256']==h('SHA256SUMS') and p['actual_official_pin_sha256']==h('actual-official-pin.json') and p['actual_packed_input_pins_sha256']==h('actual-packed-input-pins.json')
+          PY
+      - name: Real native ordinary old and new GrandAction wire and paid housing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r198e-native-identical-optout-physical/run-hosted-grand.sh "$RUNNER_TEMP/r198c-grand"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r198e-actual-native-identical-optout-physical-private-not-public
+          path: |
+            ${{ runner.temp }}/r198c-grand/actual/
+          if-no-files-found: warn
+          retention-days: 14
