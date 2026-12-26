@@ -1,0 +1,58 @@
+name: Actual current paid DonorPolearm two faction native full close current scene private
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-current-live-donor-polearm-native-close-private/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-live-donor-polearm-native-close-private
+  cancel-in-progress: false
+jobs:
+  actual-native-role:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private source marker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-current-live-donor-polearm-native-close-private
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          python3 - "$D" <<'PY'
+          from pathlib import Path
+          import json,hashlib,sys
+          d=Path(sys.argv[1]);p=json.loads((d/'approved.json').read_bytes())
+          assert p=={'schema':'vc-private-current-live-donor-polearm-native-close/1','private':True,'public':False,'publish':False,'actual_native_identity_pending':True,'actual_browser_pending':True,'exact_source_manifest_sha256':hashlib.sha256((d/'SHA256SUMS').read_bytes()).hexdigest(),'actual_donor_pck_sha256':'391e98def1b00b24b50e896b5ded461d1e1a13d81460683f1869fe6739c2d4b0'}
+          PY
+      - name: Actual native paid source identity, exact current own and opposing source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-current-live-donor-polearm-native-close-private/run-hosted.sh "$RUNNER_TEMP/current-live-donor-polearm"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-current-live-donor-polearm-native-close-private-not-public
+          path: |
+            ${{ runner.temp }}/current-live-donor-polearm/artifact-meta.json
+            ${{ runner.temp }}/current-live-donor-polearm/run-meta.json
+            ${{ runner.temp }}/current-live-donor-polearm/job-meta.json
+            ${{ runner.temp }}/current-live-donor-polearm/reference-audit.json
+            ${{ runner.temp }}/current-live-donor-polearm/results/packer.log
+            ${{ runner.temp }}/current-live-donor-polearm/results/overlay.sha256
+            ${{ runner.temp }}/current-live-donor-polearm/results/actual-4/*.json
+            ${{ runner.temp }}/current-live-donor-polearm/results/actual-4/actual.log
+            ${{ runner.temp }}/current-live-donor-polearm/results/actual-4/actual.exit
+            ${{ runner.temp }}/current-live-donor-polearm/results/actual-4/*.png
+          if-no-files-found: warn
+          retention-days: 14
