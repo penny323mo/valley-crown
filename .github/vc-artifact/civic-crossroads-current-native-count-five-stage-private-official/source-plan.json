@@ -1,0 +1,41 @@
+{
+  "actual_added_source_rows": {},
+  "actual_ash_helper_source_path": null,
+  "actual_candidate_source_manifest_sha256": "84770aecd287b974e979a1af6599439cd1071736ad3ae187e1ef6fbcebbb868b",
+  "actual_candidate_source_overlay_sha256": "0c387d07e34e50610cad61d4d07a5722d9bd9a109eca829181eb69c7260d8da2",
+  "actual_changed_source_rows": {
+    "frontier_v15_civic_crossroads_product_landscape_view.gd": {
+      "candidate": {
+        "bytes": 42563,
+        "sha256": "adbed294e78e6dc6e03bb688add930e99dc81fe6f73da5021a9182002da56c75"
+      },
+      "prior": {
+        "bytes": 41063,
+        "sha256": "7111a7a4164352b8004e45c9a9a742adde2080cb2118fbe8d969ce5fa18a9fcf"
+      }
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "candidate": {
+        "bytes": 59620,
+        "sha256": "545f7a28b012cb67b28e2fd6068bf0ca20b062c5a70e045640205d06d0dc6e5d"
+      },
+      "prior": {
+        "bytes": 52379,
+        "sha256": "c4f877b6f03582eca688381ce1ea4c5a98a24a90536e40744f3a258070e5e63b"
+      }
+    }
+  },
+  "actual_independent_evidence_sha256": {
+    "actual-two-source-independent-audit.json": "95c6e40707f1e3322cca0c31637c194a7dae7904616c480d879ec85c63c51b15"
+  },
+  "actual_merged_native_ash_current_scope": false,
+  "actual_merged_native_count2_pass": true,
+  "actual_merged_native_count6_pass": true,
+  "actual_merged_native_default_timber4_parity": true,
+  "actual_merged_native_stage_wire_five_roles": true,
+  "actual_prior_pck_sha256": "8822fc592f1f3cea03a2e4312684991fa334e8d05508c6876e8a9abf70bd8f9d",
+  "actual_webgpu": false,
+  "native_only": true,
+  "public": false,
+  "schema": "vc-current-actual-two-source-native-admission/1"
+}
