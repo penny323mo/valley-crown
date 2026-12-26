@@ -1,0 +1,71 @@
+name: R219e actual native Riverwood visible terrain private capture
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r219e-riverwood-native-forecourt-shader-scope/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r219e-riverwood-native-forecourt-shader-scope
+  cancel-in-progress: false
+jobs:
+  actual-riverwood-native-current-view:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole approval marker, private research source pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r219e-riverwood-native-forecourt-shader-scope/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r219e-riverwood-native-forecourt-shader-scope
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r219e-private-native-riverwood-forecourt-shader-scope-activation/1' and p['private'] and not p['public'] and not p['actual_candidate_gameplay']
+          assert p['sha256_manifest']==h('SHA256SUMS') and p['exact_native_source_manifest']==h('native-SHA256SUMS') and p['assembled_manifest_sha256']==h('assembled-SHA256SUMS')
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 17859c8221ad5be54de75505256c1aad3e34e689
+          path: r211-exact-source
+          persist-credentials: false
+      - name: Actual native view and ordinary real scout water/relief current capture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-r219e-riverwood-native-forecourt-shader-scope
+          python3 .github/vc-artifact/civic-crossroads-r211d-riverwood-original-gather-repath/assemble_diagnostic.py "$GITHUB_WORKSPACE/r211-exact-source/.github/vc-artifact/civic-crossroads-r211-riverwood-typed" "$RUNNER_TEMP/r211d-assembled"
+          python3 .github/vc-artifact/civic-crossroads-r219b-riverwood-native-current-view/assemble_view.py "$RUNNER_TEMP/r211d-assembled" "$RUNNER_TEMP/r219-assembled"
+          python3 .github/vc-artifact/civic-crossroads-r219c-riverwood-native-ridge-scope/assemble_ridge.py "$RUNNER_TEMP/r219-assembled" "$RUNNER_TEMP/r219c-assembled"
+          python3 .github/vc-artifact/civic-crossroads-r219d-riverwood-native-atlas-broader-scout/assemble_atlas.py "$RUNNER_TEMP/r219c-assembled" "$RUNNER_TEMP/r219d-assembled"
+          python3 "$D/assemble_forecourt.py" "$RUNNER_TEMP/r219d-assembled" "$RUNNER_TEMP/r219e-assembled"
+          bash "$RUNNER_TEMP/r219e-assembled/run-hosted.sh" "$RUNNER_TEMP/r219-riverwood-native-view"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r219e-actual-native-riverwood-current-view-private-not-public
+          path: |
+            ${{ runner.temp }}/r219-riverwood-native-view/artifact-meta.json
+            ${{ runner.temp }}/r219-riverwood-native-view/run-meta.json
+            ${{ runner.temp }}/r219-riverwood-native-view/job-meta.json
+            ${{ runner.temp }}/r219-riverwood-native-view/results/packer.log
+            ${{ runner.temp }}/r219-riverwood-native-view/results/overlay.sha256
+            ${{ runner.temp }}/r219-riverwood-native-view/results/actual-*/receipt.json
+            ${{ runner.temp }}/r219-riverwood-native-view/results/actual-*/actual.log
+            ${{ runner.temp }}/r219-riverwood-native-view/results/actual-*/actual.exit
+            ${{ runner.temp }}/r219-riverwood-native-view/results/actual-*/*.png
+            ${{ runner.temp }}/r219-riverwood-native-view/results/actual-*/*-packet.json
+          if-no-files-found: warn
+          retention-days: 14
