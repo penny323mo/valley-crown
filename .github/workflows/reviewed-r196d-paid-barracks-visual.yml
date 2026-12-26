@@ -1,0 +1,60 @@
+name: R196d actual paid barracks same current native state Three WebGL2 diagnostic (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r196d-paid-barracks-visual/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-paid-barracks-visual-r196d
+  cancel-in-progress: false
+jobs:
+  visual:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole marker and real R186 native source and R187 art pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r196d-paid-barracks-visual/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r196d-paid-barracks-visual
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r196d-actual-paid-barracks-three-visual-private-v1' and p['private'] and not p['public'] and not p['playable']
+          assert p['checksum_manifest_sha256']==h('SHA256SUMS') and p['native_packet_source_pins_sha256']==h('native-packet-source-pins.json')
+          PY
+      - name: Real native 4P current packet and actual same-state native PNG, actual standalone Three WebGL2 Tevy/PBR render
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r196d-paid-barracks-visual/run-actual-barracks-render.sh "$RUNNER_TEMP/r196d-paid-barracks-visual"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r196d-actual-paid-barracks-three-private-not-playable
+          path: |
+            ${{ runner.temp }}/r196d-paid-barracks-visual/native/actual-native-packet.json
+            ${{ runner.temp }}/r196d-paid-barracks-visual/native/actual-native-same-state.png
+            ${{ runner.temp }}/r196d-paid-barracks-visual/native/receipt.json
+            ${{ runner.temp }}/r196d-paid-barracks-visual/native/actual-native-proof.json
+            ${{ runner.temp }}/r196d-paid-barracks-visual/native/actual.log
+            ${{ runner.temp }}/r196d-paid-barracks-visual/native/actual.exit
+            ${{ runner.temp }}/r196d-paid-barracks-visual/actual-assets/verified-assets.json
+            ${{ runner.temp }}/r196d-paid-barracks-visual/actual/receipt.json
+            ${{ runner.temp }}/r196d-paid-barracks-visual/actual/*.png
+            ${{ runner.temp }}/r196d-paid-barracks-visual/actual.log
+            ${{ runner.temp }}/r196d-paid-barracks-visual/actual.exit
+          if-no-files-found: warn
+          retention-days: 14
