@@ -1,0 +1,52 @@
+{
+  "actual_accepted": 8,
+  "actual_action_count": 10,
+  "actual_activation": "e9d0d3bd6a926656a7d4b3403f32617acdbcb4b9",
+  "actual_checks": 40,
+  "actual_exact_raw_ray_origin_count": 55,
+  "actual_exact_sample_count": 55,
+  "actual_independent_camera_proof_pass": true,
+  "actual_native_only": true,
+  "actual_preoversample_geometry": {
+    "actual_stretch_origin": [
+      0.0,
+      0.0
+    ],
+    "actual_stretch_x": [
+      0.722602725028992,
+      0.0
+    ],
+    "actual_stretch_y": [
+      0.0,
+      0.722222208976746
+    ],
+    "native_stretch_matches_integer_window": true,
+    "native_texture_size": [
+      610,
+      282
+    ],
+    "native_visible_logical": [
+      1168,
+      540
+    ],
+    "native_window_size": [
+      844,
+      390
+    ],
+    "stretch_times_logical_exact": true
+  },
+  "actual_rejected_no_change": 2,
+  "actual_zoom_max": 145.0,
+  "actual_zoom_min": 12.0,
+  "all_actual_model_unchanged": true,
+  "artifact": 17907254942,
+  "artifact_sha256": "83ad4934371f55fbcb2e9046e9ea46fff70dcab5b08d390fc9665128003fded3",
+  "job": 160584107718,
+  "log_sha256": "52b0a05dd280a7cc176b74602afa464ecf3e26c415d321da6c0c589948ddf74d",
+  "old_original_four_ray_hold_retained": true,
+  "old_texture_four_ray_hold_retained": true,
+  "public": false,
+  "receipt_sha256": "99396570d77fee248f1e9c0bfb10fdda4f471b6d5dcfa1f4c151ab8bf7a8694a",
+  "run": 51938717066,
+  "scope": "actual ordinary native Timber4 tick1, real independent camera actions only; opening seed actual native solver, no full CPU game or browser claim"
+}
