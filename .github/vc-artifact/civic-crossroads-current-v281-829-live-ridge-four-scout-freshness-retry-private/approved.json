@@ -1,0 +1,25 @@
+{
+  "schema": "vc-private-actual-v281-829-four-native-ridge-raw-freshness-retry/1",
+  "checksum_manifest_sha256": "588e0d619f8e703226dcfc68751947e07f970e2da913741fd25127791f85341c",
+  "actual_expected_829_manifest_sha256": "a732bde5ec3c565d38181db9acb3a5424ed57c15cc57f42f72b3b7687ea9672d",
+  "prior_829_marker_sha256": "b3a4dc68abc37a1f90989e9b5d6f70fdb1b49bc520d1ddcfff3508eaeba89a08",
+  "prior_829_source_checksums_sha256": "bcced4c8bd7cc6088020ceb10db4af0fc75ab39c5ac368d38fb3aa42b9c56ee0",
+  "actual_prior_hold": {
+    "run": 52007387376,
+    "job": 160801431904,
+    "artifact": 17935492734,
+    "outer_bytes": 941649,
+    "outer_sha256": "f0cbccd786a413a8461fdf0fe509bb268e5b5c8c78291af8a214f16d5bd06b8c",
+    "receipt_sha256": "20eed1f3e8e464105d8d0df13b0bfeecf4be01aae7026d390d1051ce2c0969c6",
+    "actual_opening_sha256": "77cfed1bdd9f3353d9e74053b8bec15adda807fd30896426793fe2f22f9c1cb7",
+    "actual_native_home_rows": 0,
+    "actual_raw_scout_plan": true,
+    "actual_queued_refresh_null": true,
+    "actual_raw_ack_uncertain": true,
+    "actual_no_duplicate_same_session": true
+  },
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live_raw_pending": true
+}
