@@ -1,0 +1,82 @@
+name: R222d actual native graphical opening draw same tick private
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r222d-gl-opening-draw/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r222d-gl-opening-draw
+  cancel-in-progress: false
+jobs:
+  opening-gl:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        count: [2,4,6]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact private marker, original GL unmet and actual source pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == .github/vc-artifact/civic-crossroads-r222d-gl-opening-draw/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r222d-gl-opening-draw
+          sha256sum -c SHA256SUMS
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51911415313/jobs" >"$RUNNER_TEMP/r222-old-jobs.json"
+          python3 - "$RUNNER_TEMP/r222-old-jobs.json" "${{ matrix.count }}" <<'PY'
+          import json,hashlib,sys
+          from pathlib import Path
+          p=json.loads(Path('approved.json').read_bytes());h=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          assert p['schema']=='vc-r222d-private-gl-opening-draw-v1' and p['private'] and not p['public'] and not p['publish'] and not p['raw_cold_claim'] and not p['browser_qualified'] and p['checksum_manifest_sha256']==h('SHA256SUMS')
+          jobs=json.load(open(sys.argv[1]))['jobs'];ids={2:160497341568,4:160497341910,6:160497341757};assert {j['id'] for j in jobs}==set(ids.values())
+          row=next(j for j in jobs if j['id']==ids[int(sys.argv[2])]);assert row['status']=='completed' and row['conclusion']=='cancelled'
+          PY
+      - name: Actual single native graphical opening baseline mask zero restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          old="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r222-native-draw-budget"
+          patch="$GITHUB_WORKSPACE/.github/vc-artifact/civic-crossroads-r222d-gl-opening-draw"
+          [[ "$(sha256sum "$old/SHA256SUMS"|cut -d' ' -f1)" == 6276d025bdbb3ad2cf700a702175e048d411f36331de9db10c1e609b38eb803f ]]
+          (cd "$old";sha256sum -c SHA256SUMS);(cd "$patch";sha256sum -c SHA256SUMS)
+          work="$RUNNER_TEMP/r222d-exact-overlaid-source";mkdir "$work";cp -a "$old"/. "$work/"
+          for f in run-hosted.GL.sh run-readonly-native.GL.sh audit-opening-gl.py;do cp "$patch/$f" "$work/$f";cmp "$patch/$f" "$work/$f";done
+          cp "$patch/qa_native_draw_budget_parity.GL.gd" "$work/qa_native_draw_budget_parity.CANDIDATE.gd"
+          cp "$patch/source-pins.GL.json" "$work/source-pins.json"
+          python3 - "$old" "$work" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          old,w=map(Path,sys.argv[1:]);p=w/'SHA256SUMS';rows=[l.split('  ')for l in p.read_text().splitlines()];h=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+          prior=json.loads((old/'source-pins.json').read_bytes());q=json.loads((w/'source-pins.json').read_bytes());assert prior['candidate_sources']==q['candidate_sources']
+          assert {k:v for k,v in prior.items()if k!='research_sources'}=={k:v for k,v in q.items()if k!='research_sources'} and q['research_sources']=={'qa_native_draw_budget_parity.gd':h(w/'qa_native_draw_budget_parity.CANDIDATE.gd')}
+          changed={'source-pins.json','qa_native_draw_budget_parity.CANDIDATE.gd'};assert changed<={n for _,n in rows} and all(h(w/n)==s for s,n in rows if n not in changed)
+          p.write_text(''.join((h(w/n)if n in changed else s)+'  '+n+'\n' for s,n in rows))
+          PY
+          (cd "$work";sha256sum -c SHA256SUMS)
+          bash "$work/run-hosted.GL.sh" "$RUNNER_TEMP/r222d-actual" "${{ matrix.count }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r222d-actual-${{ matrix.count }}p-gl-opening-only-private
+          path: |
+            ${{ runner.temp }}/r222d-actual/artifact-meta.json
+            ${{ runner.temp }}/r222d-actual/run-meta.json
+            ${{ runner.temp }}/r222d-actual/job-meta.json
+            ${{ runner.temp }}/r222d-actual/results/packer-*.log
+            ${{ runner.temp }}/r222d-actual/results/*-overlay.sha256
+            ${{ runner.temp }}/r222d-actual/results/*/*.receipt.json
+            ${{ runner.temp }}/r222d-actual/results/*/*.log
+            ${{ runner.temp }}/r222d-actual/results/*/*.exit
+            ${{ runner.temp }}/r222d-actual/results/actual-gl-opening-only.json
+          if-no-files-found: warn
+          retention-days: 14
