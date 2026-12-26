@@ -1,0 +1,54 @@
+name: R215 real count-aware 2 and 6 pasture parity (private)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-r215-count-pasture/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-reviewed-r215-count-pasture
+  cancel-in-progress: false
+jobs:
+  actual-count-pasture:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole private marker and pasture source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-r215-count-pasture/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-r215-count-pasture
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import pathlib,json,hashlib
+          p=json.loads(pathlib.Path('approved.json').read_bytes())
+          assert p['private'] and not p['public'] and p['manifest_sha256']==hashlib.sha256(pathlib.Path('SHA256SUMS').read_bytes()).hexdigest()
+          PY
+      - name: Actual same two and six map packets and new resource geometry, one terrain shader delta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/civic-crossroads-r215-count-pasture/run-hosted.sh "$RUNNER_TEMP/r215-actual-count-pasture"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-r215-actual-count-pasture-private-not-public
+          path: |
+            ${{ runner.temp }}/r215-actual-count-pasture/baseline-meta.json
+            ${{ runner.temp }}/r215-actual-count-pasture/baseline-job.json
+            ${{ runner.temp }}/r215-actual-count-pasture/baseline/*/new/*
+            ${{ runner.temp }}/r215-actual-count-pasture/candidate/*p/new/*
+            ${{ runner.temp }}/r215-actual-count-pasture/candidate/*p/new.log
+            ${{ runner.temp }}/r215-actual-count-pasture/candidate/*p/new.exit
+            ${{ runner.temp }}/r215-actual-count-pasture/actual-count-pasture-pairs.json
+          if-no-files-found: warn
+          retention-days: 14
