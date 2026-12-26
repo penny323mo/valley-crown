@@ -1,0 +1,83 @@
+{
+  "actual_artifact_id": 17908776310,
+  "actual_artifact_sha256": "d9832ab9bb5f5ad6cc8f0704d23215d2039970b71dd140bf722d40194fcafe49",
+  "actual_exit": 1,
+  "actual_job_id": 160585284202,
+  "actual_log_sha256": "d03986b3c4638ce35d0e2c528021f586824036a5aab638def758b4bd70f572d7",
+  "actual_opening_partial": {
+    "actual_actor_count": 18,
+    "actual_actor_pose_exact": true,
+    "actual_arrays": [
+      {
+        "cpu": "8cab60492513e3696b1c025dd2be94b4f397f786f465396ffb510d65f44e1d6a",
+        "exact": true,
+        "key": "civic_atlas",
+        "native": "8cab60492513e3696b1c025dd2be94b4f397f786f465396ffb510d65f44e1d6a"
+      },
+      {
+        "cpu": "d16e458a3e7b3239043f8d76e5541d23bfefc8beab0faa59251649b988a198fc",
+        "exact": true,
+        "key": "civic_legal",
+        "native": "d16e458a3e7b3239043f8d76e5541d23bfefc8beab0faa59251649b988a198fc"
+      },
+      {
+        "cpu": "33092bf7253fa95294657a17d45dfc9c6cff75a9fe7c38698023e80358ecd80b",
+        "exact": true,
+        "key": "mature_road_atlas",
+        "native": "33092bf7253fa95294657a17d45dfc9c6cff75a9fe7c38698023e80358ecd80b"
+      },
+      {
+        "cpu": "c81e0fcdaed93eba00e61cb0222fd8be5ec9448fed18339c5809a9179a790a1b",
+        "exact": true,
+        "key": "projected_wheel_atlas",
+        "native": "c81e0fcdaed93eba00e61cb0222fd8be5ec9448fed18339c5809a9179a790a1b"
+      },
+      {
+        "cpu": "79bc496ca6c41c3132f6a308e11c9a0678c4f3a5bf965cd8b16a0f4c33d597b2",
+        "exact": true,
+        "key": "paid_court_authority",
+        "native": "79bc496ca6c41c3132f6a308e11c9a0678c4f3a5bf965cd8b16a0f4c33d597b2"
+      },
+      {
+        "cpu": "d91e640d40e5c445565cc872c26244c2ac4c60b8fe64343355c8d2b74d51e7a3",
+        "exact": true,
+        "key": "paid_court_atlas",
+        "native": "d91e640d40e5c445565cc872c26244c2ac4c60b8fe64343355c8d2b74d51e7a3"
+      },
+      {
+        "cpu": "3241151e9882ec8dbe2091049ed221f3e426f97b81f04d7748573a4f3ae09818",
+        "exact": true,
+        "key": "timber_gate_authority",
+        "native": "3241151e9882ec8dbe2091049ed221f3e426f97b81f04d7748573a4f3ae09818"
+      },
+      {
+        "cpu": "207b85452ade48a2dff1116c808332f497186ad82301e3e44dc4d3e67f22c1e2",
+        "exact": true,
+        "key": "timber_gate_mask",
+        "native": "207b85452ade48a2dff1116c808332f497186ad82301e3e44dc4d3e67f22c1e2"
+      }
+    ],
+    "actual_camera_exact": true,
+    "actual_candidate_camera_only": true,
+    "actual_candidate_viewport_3d_disabled": true,
+    "actual_contact_rows": 14,
+    "actual_contact_rows_exact": false,
+    "actual_crop_exact": true,
+    "actual_gate_count": 2,
+    "actual_gate_plans_exact": true,
+    "actual_model_unchanged": true,
+    "actual_reference_rows": 14,
+    "actual_tick": 1,
+    "label": "actual_opening_tick1",
+    "pass": false,
+    "public": false,
+    "queries": {
+      "pass": false
+    },
+    "scope": "isolated current reference compared; not standalone game"
+  },
+  "actual_previous_activation": "aad81bb38e91047280ec2d43331c96b06eca72bd",
+  "actual_previous_strict_hold": true,
+  "actual_receipt_sha256": "7aedfce780d65b941f6d77b99558d1a06c25fc70762daa4a435053b83ce23127",
+  "actual_run_id": 51939086519
+}
