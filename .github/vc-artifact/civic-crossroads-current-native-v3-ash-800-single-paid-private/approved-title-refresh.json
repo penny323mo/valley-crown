@@ -1,0 +1,21 @@
+{
+  "actual_live_pending": true,
+  "actual_prior_browser_hold": {
+    "actual_new_game": false,
+    "actual_title_accepted_actions": 4,
+    "artifact": 17929641120,
+    "bytes": 346438,
+    "cause": "Actual title observation stale; no physical tap",
+    "job": 160753402410,
+    "receipt_sha256": "ff60226e880d306b69859230d9f2d8f7c0c9e88f395fb8367bcf82f7018cbc34",
+    "run": 51992388113,
+    "sha256": "83fe737daa1bf45bd9b546e64fc46546d1166673446639f80473f11e06b82ea1"
+  },
+  "actual_title_refresh_driver_sha256": "b12e8f84a2c729f3e8c8dfda024caef689e4a7ee34c238f1f4c1b04442ff5da2",
+  "prior_driver_sha256": "96939b9eb65a6d221f03806ebe69c603ff86cc3762aae700f5cb011d74aede4b",
+  "prior_quote_retry_sha256": "c0e72de4b5aed29acba431e6f7d813b4eb934393387bcd8779b77cc42aa472f4",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-private-v3-ash-800-single-paid-title-refresh-retry/1"
+}
