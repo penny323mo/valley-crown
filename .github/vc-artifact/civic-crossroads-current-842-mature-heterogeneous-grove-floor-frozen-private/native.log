@@ -1,0 +1,46 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+R185_NATIVE PASS actual fresh isolated native profile
+R185_NATIVE PASS actual raw enabled TitleCompactV5
+R185_NATIVE PASS actual raw enabled CompactV5CivicProduct
+R185_NATIVE PASS actual ordinary Civic title
+R185_NATIVE PASS actual raw enabled OpenCrossroads
+R185_NATIVE PASS actual ordinary Crossroads title
+R185_NATIVE PASS exact intended title authority
+R185_NATIVE PASS actual raw enabled NewPockets4
+R185_NATIVE PASS actual raw enabled CrossroadsNewTimber
+R185_NATIVE PASS actual ordinary fresh typed Timber count ready
+R185_NATIVE PASS actual initial tick0/1 only
+R185_NATIVE PASS actual typed model/controller and V3 private flags preserved
+R185_NATIVE PASS actual each seat three resource routes and six expansion pads
+R185_NATIVE PASS actual each seat three resource routes and six expansion pads
+R185_NATIVE PASS actual per-seat symmetric stock/path/expansion metrics
+R185_NATIVE PASS actual each seat three resource routes and six expansion pads
+R185_NATIVE PASS actual per-seat symmetric stock/path/expansion metrics
+R185_NATIVE PASS actual each seat three resource routes and six expansion pads
+R185_NATIVE PASS actual per-seat symmetric stock/path/expansion metrics
+R185_NATIVE PASS actual mirrored team role access ally/enemy distances
+R185_NATIVE PASS actual equal team roster
+R185_NATIVE PASS actual full native fog arrays exact dimensions
+R185_NATIVE PASS actual current/explored and unknown coexist
+R185_NATIVE PASS actual current visible finite stock/flag and no hidden enemy
+R185_NATIVE PASS actual current count geometry/stock/fog authority
+R185_NATIVE PASS actual default off/on/off pure native model/view/fog and V281/V3/Ash unrelated current fields exact
+R185_NATIVE PASS actual exact native mounted ridge source wire
+R185_NATIVE PASS actual exact current camera ridge source cell set
+R185_NATIVE PASS actual opening wide native packet
+R185_NATIVE PASS routed actual command did not advance native tick
+R185_NATIVE PASS ordinary authorized native close zoom
+R185_NATIVE PASS routed actual command did not advance native tick
+R185_NATIVE PASS ordinary authorized native close zoom
+R185_NATIVE PASS actual native clamped 12m orthographic close
+R185_NATIVE PASS routed actual command did not advance native tick
+R185_NATIVE PASS ordinary authorized native keep center pan
+R185_NATIVE PASS native close actual current model/fog/save/terrain unchanged
+R185_NATIVE PASS actual default off/on/off pure native model/view/fog and V281/V3/Ash unrelated current fields exact
+R185_NATIVE PASS actual exact native mounted ridge source wire
+R185_NATIVE PASS actual exact current camera ridge source cell set
+R185_NATIVE PASS same actual native authority and current close camera
+R185_NATIVE PASS actual Warden complete native occupied81-cell source
+R185_NATIVE PASS actual native close camera did not write persistent save
+R198_NATIVE_RESULT {"actual_paid":false,"actual_readonly_preview":false,"arm":"4","checks":43,"failures":[],"lineage":3,"native_only":true,"public":false,"result":{"actual_count":4,"actual_fog":{"actors":18,"current":5626,"explored":5626,"flags":0,"keeps":2,"sites":1,"stocks":20,"unknown":59399},"actual_native_authorized_camera_route":true,"actual_native_close_camera_only":true,"actual_renderer_or_webgpu":false,"actual_same_native_model_fog_save":true,"actual_v281_source_preserved":true,"map_metrics":{"actual_snapshot_private_aggregate_no_hidden_positions":true,"homes":[{"allied_keep_distances":[72],"district_cell_count":2813,"enemy_keep_distances":[72,144],"keep_separation_sorted":[72,72,144],"route_lengths_sorted":[67,67,73],"route_width_reserved":true,"seat":0,"stock_access_sorted":[[13,26],[3,12,29,29,39,39],[11,33]],"stock_amount_by_kind":[660,840,240],"stock_count_by_kind":[2,6,2],"team":0,"yard_count":6,"yard_distances_sorted":[8,9,9,10,14,14]},{"allied_keep_distances":[72],"district_cell_count":2813,"enemy_keep_distances":[72,144],"keep_separation_sorted":[72,72,144],"route_lengths_sorted":[67,67,73],"route_width_reserved":true,"seat":1,"stock_access_sorted":[[13,26],[3,12,29,29,39,39],[11,33]],"stock_amount_by_kind":[660,840,240],"stock_count_by_kind":[2,6,2],"team":0,"yard_count":6,"yard_distances_sorted":[8,9,9,10,14,14]},{"allied_keep_distances":[72],"district_cell_count":2813,"enemy_keep_distances":[72,144],"keep_separation_sorted":[72,72,144],"route_lengths_sorted":[67,67,73],"route_width_reserved":true,"seat":2,"stock_access_sorted":[[13,26],[3,12,29,29,39,39],[11,33]],"stock_amount_by_kind":[660,840,240],"stock_count_by_kind":[2,6,2],"team":1,"yard_count":6,"yard_distances_sorted":[8,9,9,10,14,14]},{"allied_keep_distances":[72],"district_cell_count":2813,"enemy_keep_distances":[72,144],"keep_separation_sorted":[72,72,144],"route_lengths_sorted":[67,67,73],"route_width_reserved":true,"seat":3,"stock_access_sorted":[[13,26],[3,12,29,29,39,39],[11,33]],"stock_amount_by_kind":[660,840,240],"stock_count_by_kind":[2,6,2],"team":1,"yard_count":6,"yard_distances_sorted":[8,9,9,10,14,14]}],"routes":12,"team_counts":[2,2]},"warden-close":{"camera_size":12.0,"cells":0,"headless_mesh_and_packet_only":true,"ids":[],"native_image_captured":false,"packet_sha":"73b7339062376d994ba798a66bd83da90379446d338356b070f38a2abd3e1ca1","rows_sha":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","tick":1},"warden-close-source-classification":{"masked_current":[],"unmasked_attachment_rows":[]},"warden-home-wide":{"camera_size":29.0,"cells":0,"headless_mesh_and_packet_only":true,"ids":[],"native_image_captured":false,"packet_sha":"685b12d24f744af4f7b762d0df8828a5fe9cba98300b4592f9941f34e8286cc8","rows_sha":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","tick":1},"warden-home-wide-source-classification":{"masked_current":[],"unmasked_attachment_rows":[]}},"schema":"vc-current-native-warden-actual-authorized-close-camera-v1","trace":[{"accepted":true,"bank_after":[115,110,24],"bank_before":[115,110,24],"pending":"","reason":"routed_native_input","request":{"pan":[0.0,0.0],"request_id":1,"schema":"vc-crossroads-render/1","session":1,"type":"camera","zoom":0.5},"selected":[],"site_count_after":3,"site_count_before":3,"tick_after":1,"tick_before":1,"type":"camera"},{"accepted":true,"bank_after":[115,110,24],"bank_before":[115,110,24],"pending":"","reason":"routed_native_input","request":{"pan":[0.0,0.0],"request_id":2,"schema":"vc-crossroads-render/1","session":1,"type":"camera","zoom":0.827586206896552},"selected":[],"site_count_after":3,"site_count_before":3,"tick_after":1,"tick_before":1,"type":"camera"},{"accepted":true,"bank_after":[115,110,24],"bank_before":[115,110,24],"pending":"","reason":"routed_native_input","request":{"pan":[229.644714355469,122.385284423828],"request_id":3,"schema":"vc-crossroads-render/1","session":1,"type":"camera","zoom":1.0},"selected":[],"site_count_after":3,"site_count_before":3,"tick_after":1,"tick_before":1,"type":"camera"}],"webgpu_rendered":false}
