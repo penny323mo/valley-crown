@@ -1,0 +1,43 @@
+{
+  "schema": "vc-private-current-842-paid-coherent-cluster-two-camera-exact-market-admission-r2/1",
+  "checksum_manifest_sha256": "0fc6feb7ee459ef9081d6c3183f28544b6e99ca8f16fc7b998b8bf37e41f4c09",
+  "actual_prior_842_manifest_sha256": "b0e1a3f7e03548c8e6601094220b850c490cd0ae2b20a2943f8ec02f0735bd2d",
+  "actual_native_pck_sha256": "b1ce164dbc5a5e663c3208198994bd54cac12729c57f7a1ba281dc2e7e776db0",
+  "actual_native_receipt_sha256": "00d5134bc9b5bb63d8439a87a6fe39aab54f82ae2df3050a543d5b625dbceeeb",
+  "actual_native_checks": 392,
+  "actual_native_tick": 752,
+  "actual_native_packets": {
+    "cluster22m": "78941d17b461afa67f35526d4b52932245c23ea26f1e7e78fc5089010b4ca5d5",
+    "market12m": "3b1b4ae6ecec7b664ab4db9af9df8a0b75388bce4211f0a73a50fb85cd851ce7"
+  },
+  "actual_native_complete_own_sites": [
+    3,
+    4,
+    5
+  ],
+  "actual_paid_fees": [
+    80,
+    265,
+    55
+  ],
+  "actual_finite_conservation_verified": true,
+  "actual_same_native_model_fog_save_unchanged": true,
+  "actual_live": false,
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_prior_market_admission_hold": {
+    "run": 52047852510,
+    "source_old_dynamic_sha256": "edee5062a11ae4432b476527e8cca990b8ca91b0ed6d1bb77f1b0956b5dd329c",
+    "source_only_corrected_dynamic_sha256": "17300e228fbd16c72cf7afed68b24fb2714f17094aeb647805ad5c32659042bc",
+    "cluster_artifact": 17951635149,
+    "cluster_artifact_sha256": "e4fd7a23419227e18a3d99c00eadcb68fdb3f14e95d102965a5c3dc7b11cf90a",
+    "cluster_receipt_sha256": "580efd5c786827d394497f2218cc7012245df498834d703cbc6bcae0c2670d7d",
+    "market_artifact": 17950623146,
+    "market_artifact_sha256": "11295bdd42e7bcab3e104723ffdedd7b358023450fadafbd17c9e5fc53ab7e09",
+    "market_receipt_sha256": "9f9cb7d3d6fa6ed0ee1e5e7050406b542c1203d8e5ba0bda2950085ebed562d9",
+    "actual_prior_pngs_must_equal_r2": true,
+    "actual_native_authority_no_relaxation": true,
+    "actual_no_candidate_geometry_change": true
+  }
+}
