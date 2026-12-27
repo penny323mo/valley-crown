@@ -1,0 +1,85 @@
+name: Actual exact 2P archived QA slot cold passive diagnostic
+'on':
+  push:
+    branches:
+    - main
+    paths:
+    - .github/vc-artifact/civic-crossroads-current-count2-immutable-cold-passive-private/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-count2-private-cold-passive
+  cancel-in-progress: false
+jobs:
+  actual-windows-live:
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+        - count: 2
+          viewport: 844x390
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+      VC_COUNT: ${{ matrix.count }}
+      VC_VIEWPORT: ${{ matrix.viewport }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - name: Exact immutable source and signed admission
+      shell: bash
+      run: 'set -euo pipefail
+
+        echo "475e813486a3efc0cad65022d62975809b4d9204be3fd6508522d1896f2d0dc5  .github/vc-artifact/civic-crossroads-current-count2-immutable-cold-passive-private/stage1.sh"
+        | sha256sum -c -
+
+        bash ".github/vc-artifact/civic-crossroads-current-count2-immutable-cold-passive-private/stage1.sh"
+
+        '
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Actual signed physical raw proof
+      shell: pwsh
+      run: '$ErrorActionPreference=''Stop''
+
+        $f=Join-Path $env:GITHUB_WORKSPACE ''.github/vc-artifact/civic-crossroads-current-count2-immutable-cold-passive-private/stage2.ps1''
+
+        if ((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLowerInvariant() -ne ''1a1e58b18c321fb4fd043885a498c349f9105a6152c6bbabb928f30e31c20cfa'') {throw
+        ''Exact cold passive script mismatch''}
+
+        & $f
+
+        if ($LASTEXITCODE -ne 0) {throw ''Actual archived cold diagnostic HOLD''}
+
+        '
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: civic-crossroads-exact-immutable-count2-cold-passive-private
+        path: '${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stock-chrome.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-clock-canary/receipt.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-844-stable-compact-decoder/manifest.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.transport.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.log
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.exit
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/receipt.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.png
+
+          '
+        if-no-files-found: warn
+        retention-days: 7
+        compression-level: 3
