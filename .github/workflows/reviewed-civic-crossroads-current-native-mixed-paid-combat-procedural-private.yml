@@ -1,0 +1,79 @@
+name: Actual current 831 native mixed paid formation procedural combat private
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-current-native-mixed-paid-combat-procedural-private/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-native-mixed-paid-combat-procedural-private
+  cancel-in-progress: false
+jobs:
+  actual-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify source marker, exact native donor and controlled proof
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          S=.github/vc-artifact/civic-crossroads-current-native-mixed-paid-combat-procedural-private
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$S/approved.json" ]]
+          (cd "$S";printf '%s\n' '55e42e6d747c9aeabc20793be9e022014708b06c6cf09fd0bb67ef2d8eb24d48  SHA256SUMS' '37a0938c78b8bc40ae6b32cfd3c8da0f11cb881165628bd88e4e40b27fc0ea00  approved.json' | sha256sum -c -;sha256sum -c SHA256SUMS)
+          O="$RUNNER_TEMP/native-mixed-inputs";mkdir "$O"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17941966018" >"$O/reference-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17941781435" >"$O/proof-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/160852828063" >"$O/official-job.json"
+          python3 - "$O" <<'PY'
+          import json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);J=lambda n:json.loads((d/n).read_bytes());j=J('official-job.json')
+          assert j['status']=='completed' and j['conclusion']=='success' and j['id']==160852828063 and j['run_id']==52023421691
+          for n,id,size,sha in [('reference',17941966018,67485192,'bc543c07b08ae8c45a9c424e099d8ca300b9097630578807bd4754535f11413c'),('proof',17941781435,183718,'018a5c25065215d56e96bab4847ddfaf4ea6dd8f6fd82b64bf11e04afc0ad2de')]:
+           a=J(n+'-meta.json');assert a['id']==id and a['size_in_bytes']==size and a['digest']=='sha256:'+sha and not a['expired'] and a['workflow_run']['id']==j['run_id'] and a['workflow_run']['head_sha']=='7eaffb57ef875e217e53c2b84da8f4706f25c39c'
+          PY
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 67485192 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17941966018/zip" -o "$O/reference.zip"
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 180 --max-filesize 183718 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17941781435/zip" -o "$O/proof.zip"
+          curl -fSL --proto '=https' --retry 2 --max-time 300 --max-filesize 200000000 https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip -o "$O/godot.zip"
+          echo "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3  $O/godot.zip"|sha256sum -c -
+          unzip -p "$O/godot.zip" Godot_v4.6.3-stable_linux.x86_64 >"$O/godot";chmod +x "$O/godot"
+          echo "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3  $O/godot"|sha256sum -c -
+      - name: Ensure real hosted Xvfb native render
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v xvfb-run >/dev/null || ! command -v xauth >/dev/null;then
+            sudo apt-get update
+            sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+          fi
+          command -v xvfb-run
+          command -v Xvfb
+          command -v xauth
+      - name: Actual native paid mixed formation and natural AI combat
+        shell: bash
+        run: |
+          set -euo pipefail
+          S=.github/vc-artifact/civic-crossroads-current-native-mixed-paid-combat-procedural-private
+          O="$RUNNER_TEMP/native-mixed-inputs"
+          bash "$S/run-hosted.sh" "$O/godot" "$O/reference.zip" "$O/proof.zip" "$S" "$RUNNER_TEMP/native-mixed-run"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-current-native-831-mixed-paid-combat-procedural-private-not-public
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/native-mixed-inputs/*-meta.json
+            ${{ runner.temp }}/native-mixed-inputs/*-job.json
+            ${{ runner.temp }}/native-mixed-run/packer.log
+            ${{ runner.temp }}/native-mixed-run/actual/*.json
+            ${{ runner.temp }}/native-mixed-run/actual/*.png
+            ${{ runner.temp }}/native-mixed-run/actual/actual.log
+            ${{ runner.temp }}/native-mixed-run/actual/actual.exit
