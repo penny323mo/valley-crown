@@ -1,0 +1,55 @@
+{
+  "actual_native_pck_from_separate_exact_reference": {
+    "bytes": 57977876,
+    "sha256": "910c24722ce0fb20f65b5bce683b820192e600705584140d829745fae61185d8"
+  },
+  "actual_native_reference_artifact": 17948842696,
+  "actual_overlay_raw": {
+    "bytes": 142878,
+    "sha256": "1da1314201f47252b3cb6c58c6cfce5653b0416069ef1b03e648c167d002abda"
+  },
+  "actual_pck_not_transferred": true,
+  "added": [
+    "assets/current-armour/ACTUAL-NATIVE-AND-DETACHED-PROOF.json",
+    "assets/current-mounted-native/ACTUAL-COMPILED-UNION-PROOF.json",
+    "runtime/current-live-armour-authority.mjs",
+    "runtime/current-mounted-arm-source-authority.mjs",
+    "runtime/current-mounted-native-arm-retarget.mjs"
+  ],
+  "base_manifest_sha256": "b0e1a3f7e03548c8e6601094220b850c490cd0ae2b20a2943f8ec02f0735bd2d",
+  "changed": [
+    "assets/verified-assets.json",
+    "index.html",
+    "index.pck",
+    "runtime/current-public-safe-mounted-role.mjs",
+    "runtime/dynamic-battle-scene.mjs",
+    "runtime/hosted-integrate.mjs",
+    "vc-launch.js",
+    "vc-static-config.js"
+  ],
+  "chunks": {
+    "overlay-000.b64": {
+      "bytes": 48001,
+      "sha256": "2c1f1e8e26aa0fe21023f8ab7a87e926a0c18f1b7bd3739948a79f01ca7fe974"
+    },
+    "overlay-001.b64": {
+      "bytes": 48001,
+      "sha256": "d6efa541964377f54d87e68641a78eb9d284b61c3f5c1dd5258280738fa8dd9c"
+    },
+    "overlay-002.b64": {
+      "bytes": 48001,
+      "sha256": "6e0193527d11647e941646cf8a5ea54b391e961f83c1f5ed2d7f22f534286d80"
+    },
+    "overlay-003.b64": {
+      "bytes": 46505,
+      "sha256": "db434125aa62755d62409816e0ffca183fe26bc5df3ce92b886a473ea67e6028"
+    }
+  },
+  "final_file_count": 847,
+  "final_manifest_sha256": "055bbd666824b14afa93ec560bf26857ebfcd887bf81e2f70db9902d242e843d",
+  "final_payload_bytes": 163273444,
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-current-842-to-847b-source-only-union-overlay/1"
+}
