@@ -1,0 +1,100 @@
+name: Current exact 829 native CPU terrain, outpost cache and signed cold gate union
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/current-829-native-cpu-outpost-cache-cold-union-official-private/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-829-native-cpu-outpost-cache-cold-union-official-private
+  cancel-in-progress: false
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact private marker and original official source closure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/current-829-native-cpu-outpost-cache-cold-union-official-private
+          P=.github/vc-artifact/civic-crossroads-current-native-v281-ridge-classifier-private-official
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          test "$(sha256sum "$P/SHA256SUMS"|cut -d' ' -f1)" = aa380d7039d038dda6d8a213c5d178da9f448332228b46b5b46b6abd47e80679
+          python3 "$D/inherit-ridge.py"
+          (cd "$P";sha256sum -c SHA256SUMS)
+          python3 - "$D" <<'PY'
+          from pathlib import Path
+          import json,hashlib,sys
+          d=Path(sys.argv[1]);p=json.loads((d/'approved.json').read_bytes())
+          H=lambda f:hashlib.sha256((d/f).read_bytes()).hexdigest()
+          assert p=={'schema':'vc-current-829-native-cpu-outpost-cache-cold-union-official-private/1','actual_4p_native_parity_qualified':True,'actual_browser_pending':True,'public':False,'publish':False,'checksum_manifest_sha256':H('SHA256SUMS'),'actual_paid_scope_sha256':H('actual-native-paid-cpu-scoped-independent.json'),'actual_apron_scope_sha256':H('actual-native-scout-apron-independent.json'),'actual_outpost_cache_scope_sha256':H('independent-actual-native-gl-outpost-cache-parity.json')}
+          PY
+          python3 -m venv "$RUNNER_TEMP/vc-native-cpu-terrain-official-verifier"
+          "$RUNNER_TEMP/vc-native-cpu-terrain-official-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-native-cpu-terrain-official-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 81e7595d70ea7cceb614c85f2fb94f62af877574
+          path: source-pin
+          persist-credentials: false
+      - name: Actual official dual source export, exact five CPU backing, outpost cache and cold gate GDC and compiled prior native authority
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/current-829-native-cpu-outpost-cache-cold-union-official-private/build.sh "$RUNNER_TEMP/current-native-cpu-outpost-cache-cold-union-official" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: current-829-native-cpu-outpost-cache-cold-union-official-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/reference/reference.zip
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/reference/reference-audit.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/cache-application.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-829-native-cpu-outpost-cache-cold-union-official-proof-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/*.log
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/*.exit
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-paid-meta.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-paid-job.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-scout-meta.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-scout-job.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-outpost-cache-meta.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-outpost-cache-job.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-cpu-prior-meta.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-cpu-prior-job.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-cold-prior-meta.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-cold-prior-job.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-cold-browser-meta.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-cold-browser-job.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-cpu-browser-meta.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-cpu-browser-job.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-cold-gate-compiled/**/receipt.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-cold-gate-compiled/**/packet.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-cold-gate-compiled/**/actual.exit
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-cold-gate-compiled/**/actual.log
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-cold-gate-compiled/compiled-cold-gate-audit.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/donor-meta.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/donor-job.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/uid-roundtrip.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-ridge-compiled-replay/**/receipt.json
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-ridge-compiled-replay/**/actual.exit
+            ${{ runner.temp }}/current-native-cpu-outpost-cache-cold-union-official/actual-ridge-compiled-replay/actual-replay-independent-audit.json
+          if-no-files-found: warn
+          retention-days: 14

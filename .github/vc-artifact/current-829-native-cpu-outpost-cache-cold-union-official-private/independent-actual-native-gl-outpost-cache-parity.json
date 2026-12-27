@@ -1,0 +1,281 @@
+{
+  "actual_all_role_authority": true,
+  "actual_all_twelve_current_packet_cache_off_on_repeat_independent_exact": true,
+  "actual_archive": {
+    "bytes": 157738,
+    "sha256": "1cd49f9e3ee27aa3c3d6c05e7ed39ba93875cf116b863936e9f9344362e332ff"
+  },
+  "actual_artifact": 17946884326,
+  "actual_bridge_cache_counts": {
+    "hits": 7,
+    "invalidations": 0,
+    "local_array_bytes_upper_bound": 113472,
+    "mesh_count": 5,
+    "misses": 5,
+    "resets": 1,
+    "surface_count": 5
+  },
+  "actual_bridge_cache_reset": {
+    "hits": 7,
+    "invalidations": 0,
+    "local_array_bytes_upper_bound": 0,
+    "mesh_count": 0,
+    "misses": 5,
+    "resets": 2,
+    "surface_count": 0
+  },
+  "actual_browser": false,
+  "actual_capture_cache_final_reset": {
+    "hits": 91,
+    "invalidations": 0,
+    "local_array_bytes_upper_bound": 0,
+    "mesh_count": 0,
+    "misses": 5,
+    "resets": 2,
+    "surface_count": 0
+  },
+  "actual_checks": 134,
+  "actual_failures": [],
+  "actual_files": {
+    "actual-donor-artifact-meta.json": {
+      "bytes": 869,
+      "sha256": "eb2b4a9b022357c5f0b65b3b56c94129d5d40f598866e5c87f9cb1ef35b8928b"
+    },
+    "actual-donor-job-meta.json": {
+      "bytes": 4041,
+      "sha256": "8428b7f14f7c74ae1a4baaa7e3c735d564b55ac75e6de8709bce7455edb969a3"
+    },
+    "actual-donor-packed-path-pins.json": {
+      "bytes": 1193,
+      "sha256": "17a85e87977a07d104ae53824162baef99f15640e13450cb4caa29ecf9a2abb0"
+    },
+    "actual-r281-wire-tick175-on.json": {
+      "bytes": 1255283,
+      "sha256": "4f0712fe7aa4b1ccb3ae26598b3020e51858770ca3a5aedc04ec6d3d201d65e9"
+    },
+    "actual-r281-wire-tick181-on.json": {
+      "bytes": 1256529,
+      "sha256": "75efede43d42c43d99cd4b64dc0fa45bcc2c05dc0563cd664efe2c792b150bea"
+    },
+    "actual-r281-wire-tick183-on.json": {
+      "bytes": 1256685,
+      "sha256": "2a9674514bb5a2f4874a38bda9bf5547e51deffb47a3eecb6a934f03706fea42"
+    },
+    "actual-r281-wire-tick186-on.json": {
+      "bytes": 1257073,
+      "sha256": "ae1e9e580f2e2e0fc5275fb8ca7c630fcb5290e24a9fddb82e07528e04a31add"
+    },
+    "actual-stock43-tick186-native-wire.json": {
+      "bytes": 1254827,
+      "sha256": "15461b913064182d3c1010be655d79f3a8289ba9cf8734ee35e75ed57206263e"
+    },
+    "actual.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "actual.log": {
+      "bytes": 54096,
+      "sha256": "ef457312f1f870fa7eaf8b99addbd32f31c2922409756a9a096bfe598bc15258"
+    },
+    "overlay.sha256": {
+      "bytes": 151,
+      "sha256": "5eae5f3dba13d8a5db70ff073c4c39830d71ece16249eb1bafe70c0ebc99eaaf"
+    },
+    "pack.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "pack.log": {
+      "bytes": 73,
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "receipt.json": {
+      "bytes": 44641,
+      "sha256": "ae300cc53c95719e78a3e7e254ac3e86255f91af8ca7bff610fd21cc10c0b602"
+    }
+  },
+  "actual_full_normalized_native_bridge_cache_off_on_repeat_exact": true,
+  "actual_gl": true,
+  "actual_local_clone_adversarial": {
+    "after_signal_counts": {
+      "hits": 3,
+      "invalidations": 1,
+      "local_array_bytes_upper_bound": 118800,
+      "mesh_count": 3,
+      "misses": 4,
+      "resets": 1,
+      "surface_count": 3
+    },
+    "before": 5,
+    "changed": 6,
+    "changed_counts": {
+      "hits": 3,
+      "invalidations": 0,
+      "local_array_bytes_upper_bound": 118800,
+      "mesh_count": 3,
+      "misses": 3,
+      "resets": 1,
+      "surface_count": 3
+    },
+    "first_counts": {
+      "hits": 0,
+      "invalidations": 0,
+      "local_array_bytes_upper_bound": 39600,
+      "mesh_count": 1,
+      "misses": 1,
+      "resets": 1,
+      "surface_count": 1
+    },
+    "hidden_after": {
+      "hits": 2,
+      "invalidations": 0,
+      "local_array_bytes_upper_bound": 39600,
+      "mesh_count": 1,
+      "misses": 1,
+      "resets": 1,
+      "surface_count": 1
+    },
+    "hidden_before": {
+      "hits": 2,
+      "invalidations": 0,
+      "local_array_bytes_upper_bound": 39600,
+      "mesh_count": 1,
+      "misses": 1,
+      "resets": 1,
+      "surface_count": 1
+    },
+    "invalidated_counts": {
+      "hits": 3,
+      "invalidations": 1,
+      "local_array_bytes_upper_bound": 79200,
+      "mesh_count": 2,
+      "misses": 3,
+      "resets": 1,
+      "surface_count": 2
+    },
+    "repeat_counts": {
+      "hits": 1,
+      "invalidations": 0,
+      "local_array_bytes_upper_bound": 39600,
+      "mesh_count": 1,
+      "misses": 1,
+      "resets": 1,
+      "surface_count": 1
+    },
+    "replaced_counts": {
+      "hits": 3,
+      "invalidations": 0,
+      "local_array_bytes_upper_bound": 79200,
+      "mesh_count": 2,
+      "misses": 2,
+      "resets": 1,
+      "surface_count": 2
+    },
+    "reset_counts": {
+      "hits": 3,
+      "invalidations": 1,
+      "local_array_bytes_upper_bound": 0,
+      "mesh_count": 0,
+      "misses": 4,
+      "resets": 2,
+      "surface_count": 0
+    },
+    "reveal_counts": {
+      "hits": 3,
+      "invalidations": 0,
+      "local_array_bytes_upper_bound": 39600,
+      "mesh_count": 1,
+      "misses": 1,
+      "resets": 1,
+      "surface_count": 1
+    },
+    "scope": "isolated local presentation clone, no native gameplay state or fog export mutation",
+    "translated": 5,
+    "translated_counts": {
+      "hits": 2,
+      "invalidations": 0,
+      "local_array_bytes_upper_bound": 39600,
+      "mesh_count": 1,
+      "misses": 1,
+      "resets": 1,
+      "surface_count": 1
+    },
+    "valid": true
+  },
+  "actual_native_only": true,
+  "actual_no_gameplay_storage_claim": true,
+  "actual_no_script_shader_errors": true,
+  "actual_qa_source_sha256": "8826ecced9b983f73aca217a950d2bd09d2d2b97e038cddd158e8071f1a4bd86",
+  "actual_raw_route": [
+    {
+      "accepted": true,
+      "from": [
+        60,
+        4
+      ],
+      "target": [
+        49,
+        4
+      ],
+      "tick": 44
+    },
+    {
+      "accepted": true,
+      "from": [
+        49,
+        4
+      ],
+      "target": [
+        43,
+        -2
+      ],
+      "tick": 71
+    },
+    {
+      "accepted": true,
+      "from": [
+        43,
+        -2
+      ],
+      "target": [
+        35,
+        0
+      ],
+      "tick": 116
+    },
+    {
+      "accepted": true,
+      "from": [
+        35,
+        0
+      ],
+      "target": [
+        27,
+        0
+      ],
+      "tick": 141
+    },
+    {
+      "accepted": true,
+      "from": [
+        27,
+        0
+      ],
+      "target": [
+        19,
+        0
+      ],
+      "tick": 163
+    }
+  ],
+  "actual_run": 52038813638,
+  "actual_source_hashes": {
+    "frontier_spacious_civic_atlas.gd": "3d5a06a72606c8ec20cc45575dee7181c2c0411ba1efda5da4e0a2e90aa07033",
+    "frontier_v21_crossroads_webgpu_bridge.gd": "a33f6e424d45b817ebb81af1db5ef9dc1a96fb394a18f392b7ac6f08c2c3134f",
+    "frontier_v22_current_terrain_authority.gd": "fef61365bb50fe1948a26be03ebc90f1a0c10611e23a104e5eca4e287ba25c29",
+    "frontier_v26_current_outpost_stock_presentation.gd": "18f7bac9376c141ca5c7ab5ead470aa7ef9553ef7ab372ff173f8ceb7bc75518"
+  },
+  "actual_stock43_hidden_then_visible_support_cell_scope": true,
+  "public": false,
+  "schema": "vc-current-829-private-native-outpost-cache-independent-actual/1"
+}

@@ -1,0 +1,298 @@
+{
+  "schema": "vc-independent-actual-current-829-GL-direct-CPU-paid-crop-scoped-pass-apron-revision-hold/1",
+  "actual_run": 52033211985,
+  "actual_job": 160884378094,
+  "actual_commit": "20d2d1d7f9fb80b032d25dcd78927276bfb734f3",
+  "actual_artifact": 17944294002,
+  "actual_artifact_bytes": 26625,
+  "actual_artifact_sha256": "df82a8ae3af5e02ae32e032ac707e211f90b4a946265e21def80a526215775b4",
+  "actual_receipt_bytes": 10408,
+  "actual_receipt_sha256": "245aa0c36e7b04ab69b3531fa38611cba71b5a4e6125a162366958e2fae23d01",
+  "actual_log_sha256": "2594c48abd976a83a9c7723c2a615d63fc15f5aca30903f2e822eae712655c84",
+  "actual_pack_exit": 0,
+  "actual_aggregate_exit": 1,
+  "actual_native_gl_llvmpipe": true,
+  "actual_checks": 46,
+  "actual_passed": 45,
+  "actual_full_gate_pass": false,
+  "actual_failures": [
+    "actual apron revision changed at one measured current crop"
+  ],
+  "actual_scoped_all_24_full_source_arrays_equal": true,
+  "actual_scoped_all_three_native_current_crop_packets_equal": true,
+  "actual_apron_revision_changed": false,
+  "actual_original_native_model_unchanged_per_comparison": true,
+  "actual_raw_paid": true,
+  "actual_paid_fee": [
+    0,
+    70,
+    0
+  ],
+  "actual_native_paid_tick": 1,
+  "actual_native_completed_tick": 200,
+  "actual_paid_cell": [
+    55,
+    1
+  ],
+  "actual_site": 3,
+  "actual_worker": 1,
+  "actual_bank_before": [
+    115,
+    110,
+    24
+  ],
+  "actual_bank_after": [
+    115,
+    40,
+    24
+  ],
+  "actual_paid_trace": {
+    "accepted": true,
+    "bank_after": [
+      115,
+      40,
+      24
+    ],
+    "bank_before": [
+      115,
+      110,
+      24
+    ],
+    "pending": "",
+    "reason": "routed_native_input",
+    "request": {
+      "at": [
+        499.956695556641,
+        463.090454101562
+      ],
+      "request_id": 7,
+      "schema": "vc-crossroads-render/1",
+      "session": 1,
+      "type": "world_tap_px"
+    },
+    "selected": [
+      1
+    ],
+    "site_count_after": 4,
+    "site_count_before": 3,
+    "tick_after": 1,
+    "tick_before": 1,
+    "type": "world_tap_px"
+  },
+  "actual_hidden_negative": true,
+  "actual_road_negative": true,
+  "actual_all_cpu_comparisons": [
+    {
+      "actual_model_unchanged": true,
+      "all_eight_exact": true,
+      "apron_uploads": 1,
+      "arrays": [
+        {
+          "bytes": 264196,
+          "cpu_sha256": "8cab60492513e3696b1c025dd2be94b4f397f786f465396ffb510d65f44e1d6a",
+          "exact": true,
+          "gpu_sha256": "8cab60492513e3696b1c025dd2be94b4f397f786f465396ffb510d65f44e1d6a",
+          "key": "civic_atlas"
+        },
+        {
+          "bytes": 66049,
+          "cpu_sha256": "d16e458a3e7b3239043f8d76e5541d23bfefc8beab0faa59251649b988a198fc",
+          "exact": true,
+          "gpu_sha256": "d16e458a3e7b3239043f8d76e5541d23bfefc8beab0faa59251649b988a198fc",
+          "key": "civic_legal"
+        },
+        {
+          "bytes": 2377764,
+          "cpu_sha256": "33092bf7253fa95294657a17d45dfc9c6cff75a9fe7c38698023e80358ecd80b",
+          "exact": true,
+          "gpu_sha256": "33092bf7253fa95294657a17d45dfc9c6cff75a9fe7c38698023e80358ecd80b",
+          "key": "mature_road_atlas"
+        },
+        {
+          "bytes": 594441,
+          "cpu_sha256": "c81e0fcdaed93eba00e61cb0222fd8be5ec9448fed18339c5809a9179a790a1b",
+          "exact": true,
+          "gpu_sha256": "c81e0fcdaed93eba00e61cb0222fd8be5ec9448fed18339c5809a9179a790a1b",
+          "key": "projected_wheel_atlas"
+        },
+        {
+          "bytes": 132098,
+          "cpu_sha256": "79bc496ca6c41c3132f6a308e11c9a0678c4f3a5bf965cd8b16a0f4c33d597b2",
+          "exact": true,
+          "gpu_sha256": "79bc496ca6c41c3132f6a308e11c9a0678c4f3a5bf965cd8b16a0f4c33d597b2",
+          "key": "paid_court_authority"
+        },
+        {
+          "bytes": 2377764,
+          "cpu_sha256": "d91e640d40e5c445565cc872c26244c2ac4c60b8fe64343355c8d2b74d51e7a3",
+          "exact": true,
+          "gpu_sha256": "d91e640d40e5c445565cc872c26244c2ac4c60b8fe64343355c8d2b74d51e7a3",
+          "key": "paid_court_atlas"
+        },
+        {
+          "bytes": 66049,
+          "cpu_sha256": "3241151e9882ec8dbe2091049ed221f3e426f97b81f04d7748573a4f3ae09818",
+          "exact": true,
+          "gpu_sha256": "3241151e9882ec8dbe2091049ed221f3e426f97b81f04d7748573a4f3ae09818",
+          "key": "timber_gate_authority"
+        },
+        {
+          "bytes": 4755528,
+          "cpu_sha256": "207b85452ade48a2dff1116c808332f497186ad82301e3e44dc4d3e67f22c1e2",
+          "exact": true,
+          "gpu_sha256": "207b85452ade48a2dff1116c808332f497186ad82301e3e44dc4d3e67f22c1e2",
+          "key": "timber_gate_mask"
+        }
+      ],
+      "authority_uploads": 1,
+      "cpu_crop_sha256": "c33a0cceb7f888688a08e19681a76bb53c4a46f50c81a15e124cbf881c7c8c40",
+      "current_crop_exact": true,
+      "gpu_crop_sha256": "c33a0cceb7f888688a08e19681a76bb53c4a46f50c81a15e124cbf881c7c8c40",
+      "label": "actual_opening_tick1",
+      "paid_uploads": 1,
+      "tick": 1
+    },
+    {
+      "actual_model_unchanged": true,
+      "all_eight_exact": true,
+      "apron_uploads": 1,
+      "arrays": [
+        {
+          "bytes": 264196,
+          "cpu_sha256": "8cab60492513e3696b1c025dd2be94b4f397f786f465396ffb510d65f44e1d6a",
+          "exact": true,
+          "gpu_sha256": "8cab60492513e3696b1c025dd2be94b4f397f786f465396ffb510d65f44e1d6a",
+          "key": "civic_atlas"
+        },
+        {
+          "bytes": 66049,
+          "cpu_sha256": "d16e458a3e7b3239043f8d76e5541d23bfefc8beab0faa59251649b988a198fc",
+          "exact": true,
+          "gpu_sha256": "d16e458a3e7b3239043f8d76e5541d23bfefc8beab0faa59251649b988a198fc",
+          "key": "civic_legal"
+        },
+        {
+          "bytes": 2377764,
+          "cpu_sha256": "33092bf7253fa95294657a17d45dfc9c6cff75a9fe7c38698023e80358ecd80b",
+          "exact": true,
+          "gpu_sha256": "33092bf7253fa95294657a17d45dfc9c6cff75a9fe7c38698023e80358ecd80b",
+          "key": "mature_road_atlas"
+        },
+        {
+          "bytes": 594441,
+          "cpu_sha256": "c81e0fcdaed93eba00e61cb0222fd8be5ec9448fed18339c5809a9179a790a1b",
+          "exact": true,
+          "gpu_sha256": "c81e0fcdaed93eba00e61cb0222fd8be5ec9448fed18339c5809a9179a790a1b",
+          "key": "projected_wheel_atlas"
+        },
+        {
+          "bytes": 132098,
+          "cpu_sha256": "79bc496ca6c41c3132f6a308e11c9a0678c4f3a5bf965cd8b16a0f4c33d597b2",
+          "exact": true,
+          "gpu_sha256": "79bc496ca6c41c3132f6a308e11c9a0678c4f3a5bf965cd8b16a0f4c33d597b2",
+          "key": "paid_court_authority"
+        },
+        {
+          "bytes": 2377764,
+          "cpu_sha256": "d91e640d40e5c445565cc872c26244c2ac4c60b8fe64343355c8d2b74d51e7a3",
+          "exact": true,
+          "gpu_sha256": "d91e640d40e5c445565cc872c26244c2ac4c60b8fe64343355c8d2b74d51e7a3",
+          "key": "paid_court_atlas"
+        },
+        {
+          "bytes": 66049,
+          "cpu_sha256": "3241151e9882ec8dbe2091049ed221f3e426f97b81f04d7748573a4f3ae09818",
+          "exact": true,
+          "gpu_sha256": "3241151e9882ec8dbe2091049ed221f3e426f97b81f04d7748573a4f3ae09818",
+          "key": "timber_gate_authority"
+        },
+        {
+          "bytes": 4755528,
+          "cpu_sha256": "207b85452ade48a2dff1116c808332f497186ad82301e3e44dc4d3e67f22c1e2",
+          "exact": true,
+          "gpu_sha256": "207b85452ade48a2dff1116c808332f497186ad82301e3e44dc4d3e67f22c1e2",
+          "key": "timber_gate_mask"
+        }
+      ],
+      "authority_uploads": 1,
+      "cpu_crop_sha256": "c33a0cceb7f888688a08e19681a76bb53c4a46f50c81a15e124cbf881c7c8c40",
+      "current_crop_exact": true,
+      "gpu_crop_sha256": "c33a0cceb7f888688a08e19681a76bb53c4a46f50c81a15e124cbf881c7c8c40",
+      "label": "actual_paid_foundation",
+      "paid_uploads": 1,
+      "tick": 1
+    },
+    {
+      "actual_model_unchanged": true,
+      "all_eight_exact": true,
+      "apron_uploads": 1,
+      "arrays": [
+        {
+          "bytes": 264196,
+          "cpu_sha256": "8cab60492513e3696b1c025dd2be94b4f397f786f465396ffb510d65f44e1d6a",
+          "exact": true,
+          "gpu_sha256": "8cab60492513e3696b1c025dd2be94b4f397f786f465396ffb510d65f44e1d6a",
+          "key": "civic_atlas"
+        },
+        {
+          "bytes": 66049,
+          "cpu_sha256": "d16e458a3e7b3239043f8d76e5541d23bfefc8beab0faa59251649b988a198fc",
+          "exact": true,
+          "gpu_sha256": "d16e458a3e7b3239043f8d76e5541d23bfefc8beab0faa59251649b988a198fc",
+          "key": "civic_legal"
+        },
+        {
+          "bytes": 2377764,
+          "cpu_sha256": "33092bf7253fa95294657a17d45dfc9c6cff75a9fe7c38698023e80358ecd80b",
+          "exact": true,
+          "gpu_sha256": "33092bf7253fa95294657a17d45dfc9c6cff75a9fe7c38698023e80358ecd80b",
+          "key": "mature_road_atlas"
+        },
+        {
+          "bytes": 594441,
+          "cpu_sha256": "c81e0fcdaed93eba00e61cb0222fd8be5ec9448fed18339c5809a9179a790a1b",
+          "exact": true,
+          "gpu_sha256": "c81e0fcdaed93eba00e61cb0222fd8be5ec9448fed18339c5809a9179a790a1b",
+          "key": "projected_wheel_atlas"
+        },
+        {
+          "bytes": 132098,
+          "cpu_sha256": "9e0211bce7cd0425feba94657b4145da90faf535e4f6112262237c53b1c9c6ab",
+          "exact": true,
+          "gpu_sha256": "9e0211bce7cd0425feba94657b4145da90faf535e4f6112262237c53b1c9c6ab",
+          "key": "paid_court_authority"
+        },
+        {
+          "bytes": 2377764,
+          "cpu_sha256": "da439a7768cb83e4eaf5964239db25afc4c91d6aeedf85611bc76d47c8b289e6",
+          "exact": true,
+          "gpu_sha256": "da439a7768cb83e4eaf5964239db25afc4c91d6aeedf85611bc76d47c8b289e6",
+          "key": "paid_court_atlas"
+        },
+        {
+          "bytes": 66049,
+          "cpu_sha256": "3241151e9882ec8dbe2091049ed221f3e426f97b81f04d7748573a4f3ae09818",
+          "exact": true,
+          "gpu_sha256": "3241151e9882ec8dbe2091049ed221f3e426f97b81f04d7748573a4f3ae09818",
+          "key": "timber_gate_authority"
+        },
+        {
+          "bytes": 4755528,
+          "cpu_sha256": "207b85452ade48a2dff1116c808332f497186ad82301e3e44dc4d3e67f22c1e2",
+          "exact": true,
+          "gpu_sha256": "207b85452ade48a2dff1116c808332f497186ad82301e3e44dc4d3e67f22c1e2",
+          "key": "timber_gate_mask"
+        }
+      ],
+      "authority_uploads": 121,
+      "cpu_crop_sha256": "b487f39a806ff29e20246b83b1eaa094f4a040bfeaf14c4571c51f14fb0b0d61",
+      "current_crop_exact": true,
+      "gpu_crop_sha256": "b487f39a806ff29e20246b83b1eaa094f4a040bfeaf14c4571c51f14fb0b0d61",
+      "label": "actual_completed_paid_site",
+      "paid_uploads": 2,
+      "tick": 200
+    }
+  ],
+  "actual_browser": false,
+  "public": false
+}
