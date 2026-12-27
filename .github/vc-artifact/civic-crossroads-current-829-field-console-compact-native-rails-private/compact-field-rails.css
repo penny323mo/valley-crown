@@ -1,0 +1,14 @@
+/* Actual compact 568 field rail: presentation only, keep all native tokens and price chips.
+   More than two action cards retain the admitted full layout. */
+@media (max-width:760px) and (orientation:landscape){
+ .vc-premium-current .vc-deck.vc-field-grouped:not(:has(.vc-field-action-buttons>.vc-cmd:nth-child(3))){justify-self:end;width:min(100%,306px);box-sizing:border-box;padding:4px;gap:2px}
+ .vc-premium-current .vc-deck.vc-field-grouped:not(:has(.vc-field-action-buttons>.vc-cmd:nth-child(3))) .vc-cmds{gap:2px}
+ .vc-premium-current .vc-deck.vc-field-grouped:not(:has(.vc-field-action-buttons>.vc-cmd:nth-child(3))) .vc-field-nav-rail{gap:2px;padding-bottom:2px}
+ .vc-premium-current .vc-deck.vc-field-grouped:not(:has(.vc-field-action-buttons>.vc-cmd:nth-child(3))) .vc-field-action-rail{gap:2px}
+ .vc-premium-current .vc-deck.vc-field-grouped:not(:has(.vc-field-action-buttons>.vc-cmd:nth-child(3))) .vc-field-action-buttons>.vc-cmd{display:grid;grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;justify-items:center;column-gap:5px;row-gap:2px;min-height:54px;height:auto;padding:3px 4px;white-space:normal}
+ .vc-premium-current .vc-deck.vc-field-grouped:not(:has(.vc-field-action-buttons>.vc-cmd:nth-child(3))) .vc-field-action-buttons>.vc-cmd>.vc-real-command-portrait,.vc-premium-current .vc-deck.vc-field-grouped:not(:has(.vc-field-action-buttons>.vc-cmd:nth-child(3))) .vc-field-action-buttons>.vc-cmd>svg{grid-column:1;grid-row:1/3;width:36px;height:36px;object-fit:contain}
+ .vc-premium-current .vc-deck.vc-field-grouped:not(:has(.vc-field-action-buttons>.vc-cmd:nth-child(3))) .vc-field-action-buttons>.vc-cmd>.vc-label{grid-column:2;grid-row:1;font-size:11px;line-height:1.12;max-width:100%;overflow-wrap:anywhere}
+ .vc-premium-current .vc-deck.vc-field-grouped:not(:has(.vc-field-action-buttons>.vc-cmd:nth-child(3))) .vc-field-action-buttons>.vc-cmd>.vc-command-price{grid-column:2;grid-row:2;min-width:0;max-width:100%;font-size:10px;line-height:1.1;gap:2px;flex-wrap:wrap}
+ .vc-premium-current .vc-deck.vc-field-grouped:not(:has(.vc-field-action-buttons>.vc-cmd:nth-child(3))) .vc-field-action-buttons>.vc-cmd:not(:has(>.vc-command-price))>.vc-label{grid-row:1/3;white-space:pre-line}
+ .vc-premium-current .vc-deck.vc-field-grouped:not(:has(.vc-field-action-buttons>.vc-cmd:nth-child(3)))>.vc-deck-caption{display:none}
+}
