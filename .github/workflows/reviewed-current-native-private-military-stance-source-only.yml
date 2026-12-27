@@ -1,0 +1,44 @@
+name: Actual private current native military STOP and DEFEND source prototype
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/current-native-private-military-stance-source-only/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-native-private-military-stance-source-only
+  cancel-in-progress: false
+jobs:
+  actual-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact marker, actual model source only and real controlled native stance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/current-native-private-military-stance-source-only
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";printf '%s\n' '5dce583a9ddbb43cecd09eff51a55184234f81fb7a6c743badfc540e8a6a1419  SHA256SUMS' '589b507f3fd9e25a7709260ff1f6851d36a33541b4bdb879b5aa6b3bb83e4e0d  approved.json'|sha256sum -c -;sha256sum -c SHA256SUMS)
+          bash "$D/run-hosted.sh" "$D" "$RUNNER_TEMP/native-military-stance"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-native-military-stance-actual-source-private-not-public
+          path: |
+            ${{ runner.temp }}/native-military-stance/*-meta.json
+            ${{ runner.temp }}/native-military-stance/*-job.json
+            ${{ runner.temp }}/native-military-stance/packer.log
+            ${{ runner.temp }}/native-military-stance/parse.log
+            ${{ runner.temp }}/native-military-stance/actual/receipt.json
+            ${{ runner.temp }}/native-military-stance/actual/actual.log
+            ${{ runner.temp }}/native-military-stance/actual/actual.exit
+          if-no-files-found: error
+          retention-days: 14
