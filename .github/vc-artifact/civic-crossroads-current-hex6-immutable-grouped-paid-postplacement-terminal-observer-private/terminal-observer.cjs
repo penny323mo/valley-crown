@@ -1,0 +1,19 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
+const H=b=>crypto.createHash("sha256").update(b).digest("hex");
+exports.createPassiveTerminalObserver=({page,out,siteId,session,receipt,save})=>{
+ const ring=[],seen=new Set();
+ const summarize=(q,ms=Date.now())=>{const n=q?.native,d=q?.displayed,e=q?.evidence,ns=n?.sites?.find(x=>x.id===siteId&&x.owner===0),ds=d?.sites?.find(x=>x.id===siteId&&x.owner===0),rs=e?.staticRows?.find(x=>x.id==="site:"+siteId);
+ return {ms,started:q?.started,loading:q?.loading,fatal:q?.fatal,message:q?.message,actualNativeFallback:q?.actualNativeFallback,native:n&&{session:n.session,sequence:n.sequence,tick:n.tick,paused:n.paused,input_allowed:n.input_allowed,actual_count:n.terrain_art_current?.actual_map_count,bank:n.hud?.bank,selected:n.hud?.selected,pending:n.hud?.pending,site:ns,drawBudget:n.native_draw_budget,recovery:n.native_viewport_recovery},displayed:d&&{session:d.session,sequence:d.sequence,tick:d.tick,site:ds},renderer:e&&{session:e.session,sequence:e.sequence,tick:e.tick,status:e.status,reason:e.reason,error:e.error,missing:e.missing,site:rs,barracks:e.actualCurrentBarracks,terrain:e.currentTerrainArt?.status,woods:e.currentWoodsArt?.status,nonwood:e.currentNonwoodArt?.status,physicalFog:e.currentPhysicalFog?.status},safeRecoveryEvidence:q?.safeRecoveryEvidence,latestRequest:q?.latestRequest,currentEvents:(q?.events??[]).filter(x=>/fault|hold|fallback|recovery|error/i.test(String(x.kind))).slice(-16),currentErrors:(q?.errors??[]).slice(-16)};};
+ function observe(q){const x=summarize(q),k=JSON.stringify([x.native?.sequence,x.displayed?.sequence,x.renderer?.sequence,x.renderer?.status,x.renderer?.reason,x.actualNativeFallback,x.fatal,x.native?.recovery?.hold]);if(seen.has(k))return;seen.add(k);ring.push(x);if(ring.length>64){ring.shift();if(seen.size>256){seen.clear();for(const p of ring)seen.add(JSON.stringify([p.native?.sequence,p.displayed?.sequence,p.renderer?.sequence,p.renderer?.status,p.renderer?.reason,p.actualNativeFallback,p.fatal,p.native?.recovery?.hold]));}}}
+ const write=(name,x)=>{const b=Buffer.from(JSON.stringify(x,null,2)+"\n");fs.writeFileSync(path.join(out,name),b,{flag:"wx"});return {file:name,bytes:b.length,sha256:H(b)}};
+ async function fault(q){observe(q);const files=[];for(const [name,value] of Object.entries({native:q.native,displayed:q.displayed,evidence:q.evidence,events:q.events,errors:q.errors,requests:q.requests,replies:q.replies,status:{started:q.started,loading:q.loading,fatal:q.fatal,message:q.message,actualNativeFallback:q.actualNativeFallback,safeRecoveryEvidence:q.safeRecoveryEvidence}}))files.push(write("actual-terminal-first-"+name+".json",value??null));
+ const before=Date.now(),recovery=[];
+ let final=q;while(Date.now()-before<30000){const n=final.native,r=n?.native_viewport_recovery;if(n?.session===session&&n.paused&&r?.actual_native_battle_attached===true&&r.hold===true&&r.actual_hold_tick===n.tick&&final.safeRecoveryEvidence)break;
+ await page.waitForTimeout(250);try{final=await page.evaluate(()=>window.ValleyCrownRenderStatus.read());observe(final);if(recovery.length<64)recovery.push(summarize(final));}catch(e){recovery.push({readError:String(e)});break;}}
+ files.push(write("actual-terminal-observer-summary.json",{schema:"vc-actual-count6-paid-terminal-readonly-diagnostic/1",actualNoPhysicalOrBridgeAction:true,siteId,session,first:summarize(q),final:summarize(final),sequenceRing:ring,recovery,public:false}));
+ files.push(write("actual-terminal-final-native.json",final.native??null));files.push(write("actual-terminal-final-renderer.json",final.evidence??null));
+ receipt.actualTerminalPassiveDiagnostic={actualNoPhysicalOrBridgeAction:true,first:summarize(q),final:summarize(final),files};save();
+ }
+ return {observe,fault};
+};

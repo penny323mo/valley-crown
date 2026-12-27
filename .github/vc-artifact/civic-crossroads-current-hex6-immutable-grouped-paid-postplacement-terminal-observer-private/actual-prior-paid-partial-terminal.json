@@ -1,0 +1,73 @@
+{
+  "actual_21_checks": true,
+  "actual_after_bank": [
+    139,
+    96,
+    56
+  ],
+  "actual_before_bank": [
+    139,
+    166,
+    56
+  ],
+  "actual_cell": [
+    84,
+    -8
+  ],
+  "actual_cold": false,
+  "actual_footprint_cells": 19,
+  "actual_full_paid_complete": false,
+  "actual_native_request_id": 10,
+  "actual_no_old_profile_reuse": true,
+  "actual_no_postpayment_save": true,
+  "actual_one_native_purchase": true,
+  "actual_owner": 0,
+  "actual_phases": [
+    {
+      "phase": 0,
+      "png_sha256": "a9ddc88eca7c7f083359935fa131bd14aebf8c4ad8dcbbdb93e68da19881b9f2",
+      "same_phase": true,
+      "tick": 185,
+      "triangles": 474
+    },
+    {
+      "phase": 1,
+      "png_sha256": "c59abd694c3ac46c8bf3ce343ad82224f6329c6b0cc4ca63550640f9ef82abdb",
+      "same_phase": true,
+      "tick": 230,
+      "triangles": 1258
+    },
+    {
+      "phase": 2,
+      "png_sha256": "c26daa8ad3cbb74e4063663c89f5c0023d6069d5a93d624dab8c5567671b51f0",
+      "same_phase": true,
+      "tick": 276,
+      "triangles": 2126
+    },
+    {
+      "phase": 3,
+      "png_sha256": "f14d48b56b110747729601d5e60bd2f8627b1ff7315cd20c552a268d785e20da",
+      "same_phase": true,
+      "tick": 332,
+      "triangles": 2882
+    }
+  ],
+  "actual_previous_disposable_profile_closed": true,
+  "actual_purchase_fee": [
+    0,
+    70,
+    0
+  ],
+  "actual_reply_tick": 177,
+  "actual_safe_hold_tick": 340,
+  "actual_site": 5,
+  "actual_terminal_root_cause_unknown": true,
+  "actual_trained": false,
+  "artifact": 17952660451,
+  "bytes": 5511373,
+  "head": "95dc820ff8fba66901c35fa8d4f69de57818c7d6",
+  "job": 160933646813,
+  "receipt_sha256": "f23357112751a8e0dfc54ba0be2724f985880e3a2099f8cf676cbd70b5decee8",
+  "run": 52048488300,
+  "sha256": "836f3229f179d2952c3e03c334908b2c2ccf2feaaa9081b2a08fe677817b8b46"
+}
