@@ -1,0 +1,76 @@
+{
+  "actual_gameplay_screenshot": false,
+  "actual_gpu_source_studio_pass": true,
+  "actual_human_card_silhouette_admitted": true,
+  "actual_live_hud": false,
+  "actual_visual_choice": "R1 horse head and side silhouette; R2 heavy armour polearm and frontal silhouette. No major art-quality claim.",
+  "private": true,
+  "public": false,
+  "schema": "vc-independent-current-two-role-selected-studio-admission/1",
+  "selection": {
+    "armour-team0": "R2",
+    "cavalry-team0": "R1"
+  },
+  "source_bundles": {
+    "R1": {
+      "artifact_id": 17946897795,
+      "head_sha": "ff7e8cdea8fe2a842f57be763e4a2ce27398ca26",
+      "images": {
+        "armour-team0": {
+          "bytes": 27742,
+          "sha256": "1d1cb933bd9a21e9e068cf83f7ea38c837ff67894af98f83bae62e47c1f98083"
+        },
+        "cavalry-team0": {
+          "bytes": 31251,
+          "sha256": "f27f96c1371610344a6bc037128c71b2b232c5ff07a330195cc4c43a5a2c5956"
+        }
+      },
+      "job_id": 160899957824,
+      "manifest": {
+        "bytes": 5419,
+        "sha256": "3db6b7bdbde6a5ea2403a7a2fda0ae889f5a74b2f1475be75cfe8eb5d0241689"
+      },
+      "outer_bytes": 70613,
+      "outer_sha256": "0062d92f067e2fd7be6998ee32d84860b76608cb48fd13066a91569af9602ec8",
+      "receipt": {
+        "bytes": 11927,
+        "sha256": "2b949f08c7a12e981272577952bcd5b2362341ec23de41fabb4f8eaffd9ae387"
+      },
+      "run_id": 52038021086,
+      "witness": {
+        "bytes": 5847,
+        "sha256": "69bad40bb7650822d602df3b956b2a49eaaeb244e7fa05d1a00ea189a5116df1"
+      }
+    },
+    "R2": {
+      "artifact_id": 17947750949,
+      "head_sha": "4e78607d2ced022abc895f409b2172610159a9bc",
+      "images": {
+        "armour-team0": {
+          "bytes": 22353,
+          "sha256": "8a157a602709dcba8b45c7b0acd2f0385cedf699ca8636b377153f0a2071f68c"
+        },
+        "cavalry-team0": {
+          "bytes": 29651,
+          "sha256": "7ed30041bebd5f4166db129ca58796cedff39e7c53ac8702014074f982eb101d"
+        }
+      },
+      "job_id": 160901081752,
+      "manifest": {
+        "bytes": 5616,
+        "sha256": "c23faa6ef188f01e2b1258ec6fdb8e0dc178ee65240341a46726fd9762b70640"
+      },
+      "outer_bytes": 63800,
+      "outer_sha256": "998262ee71843e091836a63ffbbe328aeea428a839387e2e1bc648b36dadaaa4",
+      "receipt": {
+        "bytes": 12124,
+        "sha256": "738f4b8206e6719f3e1f157b463896797cfd4a47db2d6d42b811040d1f284b03"
+      },
+      "run_id": 52038373027,
+      "witness": {
+        "bytes": 5847,
+        "sha256": "69bad40bb7650822d602df3b956b2a49eaaeb244e7fa05d1a00ea189a5116df1"
+      }
+    }
+  }
+}
