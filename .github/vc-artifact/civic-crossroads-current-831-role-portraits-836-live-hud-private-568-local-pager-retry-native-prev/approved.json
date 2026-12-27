@@ -1,0 +1,40 @@
+{
+  "actual_cause": "both 568 arms selected native second production page grand_armour + grand_keep + deck_prev; seek spear only tried missing deck_next, never actual deck_prev",
+  "actual_current_hud_raw_pending": true,
+  "actual_no_cold_claim": true,
+  "actual_no_role_claim": true,
+  "actual_prior_hold": [
+    {
+      "arm": "baseline",
+      "artifact": 17951848043,
+      "bytes": 3095795,
+      "job": 160919604552,
+      "receipt_sha256": "3f1ac2c6949cd70045be3aa799899a84e1efe374eb553a99c6d19845576aef10",
+      "sha256": "837d9427258eea87abc782a413661e0965276bd2509dd68aae5d9e1bea9989b7"
+    },
+    {
+      "arm": "candidate",
+      "artifact": 17952317477,
+      "bytes": 3146396,
+      "job": 160919604287,
+      "receipt_sha256": "b20f06f5213eae4ca480c9eaafbf004ac60c0f74de205cb3b5b072c32a4e7b88",
+      "sha256": "799973da5edfc8fd4d52b3562f41ec5b1bfd4ab9b8c7900ca4ce8be95a3f856f"
+    }
+  ],
+  "actual_prior_local_pager_four_strict_no_native_per_arm": true,
+  "actual_prior_paid_age_and_owned_barracks_selection": true,
+  "actual_retry_helper_sha256": "34e1bc5eb7c905a8eb97104b40a8d92072214d16237970df54649081f29e8a75",
+  "base_manifest_sha256": "a600883e7f710fb9d7e4576edd850fc4be34ba25e0c006c24d49f78d2fe51ea2",
+  "candidate_manifest_sha256": "9a33284de4e3711c986899a9c262ac4794d245989345d6430b4931a6019fa89e",
+  "checksum_manifest_sha256": "1fc11c08df76e127326fe61fff4a71db1ca51fc20151bb695b89c19e605bbbe2",
+  "prior_activation": "96df6d3ee10ee4de7fcc33971864a74cd3f3658a",
+  "prior_actual_568_run": 52044135991,
+  "prior_actual_844_pair_qualified_not_repeated": true,
+  "prior_checksum_manifest_sha256": "f941070d1474d0fc8dbf448e26fde583a905dda23843a4ea05f673c5520dcca7",
+  "prior_marker_sha256": "9181475f361836ca876cd70ca75ab14e358560aec33059976d54c7130ca020d3",
+  "prior_workflow_sha256": "8c72d3562b1936aec3b955a6b9cbc91230a93dcec2577538470a4537bb5c78c9",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-private-current-831-role-portrait-hud-568-native-prev-retry/2"
+}
