@@ -1,0 +1,97 @@
+{
+  "actual_local_candidate_native": {
+    "cold": {
+      "checks": 27,
+      "packet_sha256": "e5460ad5a6746ffb69a1a337d35b3d1c0957655c540f7099abeef87b2e8035b4",
+      "receipt_sha256": "ed49b2f3402780261bc1bff720b3bc1e47c0d12fac8ae230f7090c4b385b2936"
+    },
+    "new": {
+      "checks": 19,
+      "packet_sha256": "d4c3200e5d06f3c8417c87ddeb586d469043c077648406ae0501ce64fbb2a35a",
+      "receipt_sha256": "e8c61c897a0d62d0c672604e6fd72a0146a55282499b76b52d7c022dc1f4505e"
+    }
+  },
+  "actual_prior_pck_sha256": "391e98def1b00b24b50e896b5ded461d1e1a13d81460683f1869fe6739c2d4b0",
+  "actual_web_browser_repair_pending": true,
+  "candidate_landscape_source_sha256": "84bd00035b80e38339ef92d0e1e86469082274bb2ff819f9456c5803da125f09",
+  "prior_actual_native_postmount_receipt_sha256": "ff8a4572b272665d90b0b8ab3ec42bf8bdb5e4d3c0ae95337bca613b393cad64",
+  "prior_actual_web_observer": {
+    "archive_bytes": 677768,
+    "archive_sha256": "5be664da8cc76530d14289aad80b47eb2e5b30399fce0cbcdff5803eef1e27d1",
+    "artifact": 17946173744,
+    "job": 160895049476,
+    "raw_failed_wires": [
+      {
+        "current_cells": null,
+        "data_b64_length": null,
+        "eligible": false,
+        "map_count": null,
+        "native_cast_shadow": null,
+        "native_hex": null,
+        "paused": false,
+        "present": true,
+        "reason": "exact mounted original source",
+        "ridgeKeys": [
+          "eligible",
+          "reason",
+          "schema"
+        ],
+        "schema": "vc-current-native-civic-ridge/1",
+        "sequence": 1,
+        "session": 1,
+        "source_current_only": null,
+        "stride": null,
+        "tick": 1052
+      },
+      {
+        "current_cells": null,
+        "data_b64_length": null,
+        "eligible": false,
+        "map_count": null,
+        "native_cast_shadow": null,
+        "native_hex": null,
+        "paused": true,
+        "present": true,
+        "reason": "exact mounted original source",
+        "ridgeKeys": [
+          "eligible",
+          "reason",
+          "schema"
+        ],
+        "schema": "vc-current-native-civic-ridge/1",
+        "sequence": 2,
+        "session": 1,
+        "source_current_only": null,
+        "stride": null,
+        "tick": 1052
+      },
+      {
+        "current_cells": null,
+        "data_b64_length": null,
+        "eligible": false,
+        "map_count": null,
+        "native_cast_shadow": null,
+        "native_hex": null,
+        "paused": true,
+        "present": true,
+        "reason": "exact mounted original source",
+        "ridgeKeys": [
+          "eligible",
+          "reason",
+          "schema"
+        ],
+        "schema": "vc-current-native-civic-ridge/1",
+        "sequence": 3,
+        "session": 1,
+        "source_current_only": null,
+        "stride": null,
+        "tick": 1052
+      }
+    ],
+    "receipt_sha256": "3f79f8e8eb9d08a8176d24cb49e2911ee2e37e602ac7dfc17ff4854843a8edd0",
+    "run": 52036492168
+  },
+  "public": false,
+  "schema": "vc-private-native-ridge-cold-gate-local-admission/1",
+  "source_manifest_sha256": "240365441317ca81b2b3cbce926b176679775f46be553d74e7a7884e084e67b6"
+}

@@ -1,0 +1,84 @@
+name: Current exact 833 private native ridge cold gate
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/current-833-native-ridge-cold-gate-official-private/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-833-native-ridge-cold-gate-official-private
+  cancel-in-progress: false
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact private marker and original official source closure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/current-833-native-ridge-cold-gate-official-private
+          P=.github/vc-artifact/civic-crossroads-current-native-v281-ridge-classifier-private-official
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          test "$(sha256sum "$P/SHA256SUMS"|cut -d' ' -f1)" = aa380d7039d038dda6d8a213c5d178da9f448332228b46b5b46b6abd47e80679
+          python3 "$D/inherit-ridge.py"
+          (cd "$P";sha256sum -c SHA256SUMS)
+          python3 - "$D" <<'PY'
+          from pathlib import Path
+          import json,hashlib,sys
+          d=Path(sys.argv[1]);p=json.loads((d/'approved.json').read_bytes())
+          H=lambda f:hashlib.sha256((d/f).read_bytes()).hexdigest()
+          assert p=={'schema':'vc-private-833-native-ridge-cold-gate-official/1','actual_local_admission_sha256':H('actual-cold-gate-local-admission.json'),'actual_candidate_source_manifest_sha256':'240365441317ca81b2b3cbce926b176679775f46be553d74e7a7884e084e67b6','actual_browser_pending':True,'public':False,'publish':False,'checksum_manifest_sha256':H('SHA256SUMS')}
+          PY
+          python3 -m venv "$RUNNER_TEMP/vc-native-ridge-cold-official-verifier"
+          "$RUNNER_TEMP/vc-native-ridge-cold-official-verifier/bin/pip" install zstandard==0.25.0
+          echo "$RUNNER_TEMP/vc-native-ridge-cold-official-verifier/bin" >>"$GITHUB_PATH"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 81e7595d70ea7cceb614c85f2fb94f62af877574
+          path: source-pin
+          persist-credentials: false
+      - name: Actual official dual source export, exact one landscape GDC and compiled native cold gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/vc-artifact/current-833-native-ridge-cold-gate-official-private/build.sh "$RUNNER_TEMP/current-native-ridge-cold-gate-official" "$GITHUB_WORKSPACE/source-pin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: current-833-native-ridge-cold-gate-exact-reference-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/reference/reference.zip
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/reference/reference-audit.json
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/cache-application.json
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/pack-audit.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-833-native-ridge-cold-gate-proof-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/*.log
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/*.exit
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/actual-prior-ridge-observer-meta.json
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/actual-prior-ridge-observer-job.json
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/donor-meta.json
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/donor-job.json
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/uid-roundtrip.json
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/actual-ridge-compiled-replay/**/receipt.json
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/actual-ridge-compiled-replay/**/actual.exit
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/actual-ridge-compiled-replay/actual-replay-independent-audit.json
+            ${{ runner.temp }}/current-native-ridge-cold-gate-official/actual-cold-gate-compiled/
+          if-no-files-found: warn
+          retention-days: 14
