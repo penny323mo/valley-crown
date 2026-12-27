@@ -1,0 +1,150 @@
+name: Actual signed count2 and count6 original orchard same native frozen pair
+'on':
+  push:
+    branches:
+    - main
+    paths:
+    - .github/vc-artifact/civic-crossroads-current-count2-six-original-orchard-frozen-private/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-count-original-orchard-frozen
+  cancel-in-progress: false
+jobs:
+  actual-windows-live:
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+        - count: 2
+          viewport: 844x390
+        - count: 6
+          viewport: 844x390
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+      VC_COUNT: ${{ matrix.count }}
+      VC_VIEWPORT: ${{ matrix.viewport }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - name: Exact prior official source reconstruction stage 1
+      shell: bash
+      run: |
+        set -euo pipefail
+        C=.github/vc-artifact/civic-crossroads-current-count2-six-original-orchard-frozen-private
+        V=.github/vc-artifact/civic-crossroads-current-count2-six-verified-decoder-pool-844-opening-private/prior-official-step-1-decoder-pool.sh
+        vv=orchard-frozen-exact-prior-gates.sh
+        python - "$C" "$V" "$vv" <<'PY'
+        import hashlib,sys
+        from pathlib import Path
+        c,p,q=map(Path,sys.argv[1:]);H=lambda b:hashlib.sha256(b).hexdigest()
+        for f,h in [(c/'approved.json','d1f21bfbac1dbd3363dfc4cc0f9738fd7b172d26c75a16c047eb85d128822967'),(c/'SHA256SUMS','8ba320ca7c2be7618da397c8dd35b5fdab7203a79bc51232046423d9322208fa'),(p,'21a242b714d6bd94b4eb6a63e018fa7830b13439df25d0fc26f53bb2ce4b0697')]:
+         a=H(f.read_bytes());assert a==h,(str(f),a,h);print('PASS exact',f.name,a,flush=True)
+        old=p.read_bytes();a=b'.github/vc-artifact/civic-crossroads-current-count2-six-verified-decoder-pool-844-opening-private/approved.json';b=b'.github/vc-artifact/civic-crossroads-current-count2-six-original-orchard-frozen-private/approved.json';assert old.count(a)==1 and not q.exists();out=old.replace(a,b,1);assert out.replace(b,a,1)==old and H(out)=='784c877afea7026d0d16dbafc7d111491e3f58794f016715ef6b48e999644273';q.write_bytes(out);assert H(q.read_bytes())==H(out)
+        PY
+        (cd "$C";sha256sum -c SHA256SUMS)
+        files="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+        printf 'Actual activation changed paths: %s\n' "$files"
+        [[ "$files" == "$C/approved.json" ]]
+        bash -n "$vv";bash "$vv";rm -- "$vv"
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TRANSFER_ID: '17908731345'
+        TRANSFER_SHA: df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c
+        MANIFEST_SHA: 18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb
+    - name: Exact prior official source reconstruction stage 2
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "6008c18827f83bbdb75032eb7ff5e52581ddd84dcb665d6bb3dee84853d3b7ef  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-2.sh" | sha256sum -c -
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-2.sh"
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TRANSFER_ID: '17908731345'
+        TRANSFER_SHA: df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c
+        MANIFEST_SHA: 18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb
+    - name: Exact prior official source reconstruction stage 3
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "08ff30b837e7143d3ade4ba79f65f672f574ff8478f0bfdd668fc1e682794473  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-3.sh" | sha256sum -c -
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-3.sh"
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Exact prior official source reconstruction stage 4
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "d8cefa565bfc80f42285b61856d8c3120c94373b0eeb4c27350db087be98219d  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-4.sh" | sha256sum -c -
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-4.sh"
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Exact prior official source reconstruction stage 5
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "ae8e0435a579d8424191226941d9d27f1a502a7c140970026b9a61cbf076d740  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-5.sh" | sha256sum -c -
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-5.sh"
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Verify actual signed decoder opening and exact immutable native count packet
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        C=.github/vc-artifact/civic-crossroads-current-count2-six-original-orchard-frozen-private
+        O="$RUNNER_TEMP/integrated-727-source-art-single-windows/orchard-native-proof";mkdir "$O"
+        case "${{ matrix.count }}" in
+          2) actual=17943441304; aj=160868321505; asize=1666378; native=17928112288; nj=160740164874; nsize=3101753 ;;
+          6) actual=17942794419; aj=160868321156; asize=1559781; native=17928385411; nj=160740164568; nsize=2825151 ;;
+          *) exit 1 ;;
+        esac
+        for tuple in "actual:$actual:$aj:$asize" "native:$native:$nj:$nsize";do
+          IFS=: read -r label aid jid size <<<"$tuple"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" >"$O/$label-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$jid" >"$O/$label-job.json"
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 120 --max-filesize "$size" -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" -o "$O/$label.zip"
+        done
+        python "$C/verify-orchard-native-packets.py" "$O" "${{ matrix.count }}"
+    - name: Actual exact current 844 package and native same-state orchard frozen WebGPU comparator
+      shell: pwsh
+      run: |
+        $ErrorActionPreference='Stop'
+        $f=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-current-count2-six-original-orchard-frozen-private/prior-official-step-6-orchard-frozen.ps1'
+        if ((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLowerInvariant() -ne '29620b21a0d27e8232e76ded53a087771921aa673d7f570899d1e56baca986c7') {throw 'Exact reconstruction script checksum HOLD'}
+        & $f
+        if ($LASTEXITCODE -ne 0) {throw 'Exact actual count static runner HOLD'}
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: civic-crossroads-count2-six-original-orchard-frozen-${{ matrix.count }}-${{
+          matrix.viewport }}-not-public
+        path: |
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stock-chrome.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-clock-canary/receipt.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-final-811/actual-v3-ash-811-candidate-manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/count-product-832/manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-837-paid/manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-843-hex6-paid/manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-844-decoder-pool/manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.transport.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.log
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.exit
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/receipt.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/orchard-native-proof/*-meta.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/orchard-native-proof/*-job.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/orchard-native-proof/*-receipt.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/orchard-native-proof/actual-frozen-count-packet.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.png
+        if-no-files-found: warn
+        retention-days: 7
+        compression-level: 3
