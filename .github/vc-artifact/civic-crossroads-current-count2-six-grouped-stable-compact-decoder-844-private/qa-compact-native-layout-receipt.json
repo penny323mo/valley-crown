@@ -1,0 +1,47 @@
+{
+  "schema": "vc-count-stable-compact-native-layout-source-audit/1",
+  "checks": 8,
+  "failures": 0,
+  "actual_new_browser_pending": true,
+  "actual_prior_true_layout_comparator": [
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "actualOldDeckRect": [
+        321,
+        181.203125,
+        242,
+        133.796875
+      ],
+      "oldArea": 32378.84375,
+      "projectedNewWidth": 289,
+      "projectedNewHeight": 103,
+      "projectedArea": 29767,
+      "actualOldScreenshot": "1b580a05c89bf06d48adc09f76c59e6027dcf28e861e4034ccfd29b071a490e1",
+      "actualNewScreenshotPending": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "actualOldDeckRect": [
+        429,
+        298.125,
+        407,
+        84.875
+      ],
+      "oldArea": 34544.125,
+      "projectedNewWidth": 407,
+      "projectedNewHeight": 84.875,
+      "projectedArea": 34544.125,
+      "actualOldScreenshot": "36d14be72acd8913df2d15cfd291926f46adfb63531f542510377072ffdda776",
+      "actualNewScreenshotPending": true
+    }
+  ],
+  "actual_source_native_touch_guard_unchanged": true,
+  "actual_844_geometry_projection_same": true,
+  "actual_568_projection_only": true
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "vc-count-presentation-only-predispatch-reground-actual-replay/1",
+  "checks": 42,
+  "failures": 0,
+  "actual_product_unchanged": true,
+  "actual_no_new_browser": true,
+  "actual_6p_prior_samples": [
+    {
+      "viewport": 844,
+      "actual_prior_receipt_sha256": "cb5bcb24fba5dc2f527c381fe7123c04abcb50929ad14b6bdd5dda3fe1f0c02f",
+      "actual_prior_requests": 0,
+      "actual_refresh_current_explored_changed": true,
+      "actual_down_plan_strict": true,
+      "actual_up_plan_strict": true
+    },
+    {
+      "viewport": 568,
+      "actual_prior_receipt_sha256": "85cd22e57d4f18074ef693d27fc8374b1a217bbffaea540299ead5538297f061",
+      "actual_prior_requests": 0,
+      "actual_refresh_current_explored_changed": true,
+      "actual_down_plan_strict": true,
+      "actual_up_plan_strict": false
+    }
+  ],
+  "actual_568_down_up_explored_change_still_rejected": true,
+  "paid_and_physical_guard_unchanged": true,
+  "new_helper_6p_sha256": "6cd6f89728c07bacd22ba90a1cba2ae0abd8cffb55825aa035d32108806bcd90"
+}

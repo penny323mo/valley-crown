@@ -1,0 +1,100 @@
+{
+  "actual_568_height_projection_only": 103,
+  "actual_568_layout_pending": true,
+  "actual_844_geometry_unchanged_by_branch": true,
+  "actual_grouped_stable_browser_pending": true,
+  "actual_license": [
+    "Vinish.dev CC BY 4.0",
+    "ASSET-CREDITS.md"
+  ],
+  "actual_new_568_compact_side_width_projection": 289,
+  "actual_offscreen_source_not_gameplay_screenshot": true,
+  "actual_png_alpha_bounds": [
+    41,
+    49,
+    232,
+    225
+  ],
+  "actual_png_dimensions": [
+    256,
+    256
+  ],
+  "actual_prior_count2_568_hold_receipt_sha256": "4fb17292795c665aa541bdfad33066b3e97f8d2f282e1cc785343b002c25a92a",
+  "actual_prior_count2_568_real_deck_rect": [
+    321,
+    181.203125,
+    242,
+    133.796875
+  ],
+  "actual_prior_count2_hold_receipt_sha256": "87fc1b1c3217f06565452cbe41868e05b8902141c95fa6fab2ce16ef0c34ffff",
+  "actual_prior_dom_stable": {
+    "action": "stable",
+    "enabled": true,
+    "hit": true,
+    "label": "\u99ac\u5ec4",
+    "portrait": false,
+    "price": [
+      "84"
+    ],
+    "rail": "action",
+    "rect": [
+      756,
+      304.125,
+      76,
+      72.875
+    ],
+    "token": "button:280615717304"
+  },
+  "actual_prior_native_stable_row": {
+    "action": "stable",
+    "display_cost": [
+      0,
+      84,
+      0
+    ],
+    "label": "\u99ac\u5ec4",
+    "method": "command",
+    "rect": [
+      742.947814941406,
+      397.384582519531,
+      200.663497924805,
+      127.384605407715
+    ],
+    "token": "button:280615717304"
+  },
+  "base_manifest": "6640da68b83a78b140c4943122016d1de20d5947f82f7ac65a24c9eebe820da9",
+  "changed": {
+    "battle-console-count-v2.mjs": {
+      "after": "459b7bacca118a1b47a4c4e8d26cffe75523a0866e322afe83bbec48894c3d8c",
+      "before": "224d4054c655567ca24e61baa3bdf4dfaf78c67eb78cd90bb2c624f5b2b81673",
+      "bytes": 32668
+    },
+    "count-console-v2.css": {
+      "after": "276aada72257e97d32abf1828d58ae676f54382b5fc2c185e3f679b5ff85808c",
+      "before": "7384336a39d2e967a0d3a87a407197af44887226d69d1204e00807664cda71d2",
+      "bytes": 12338
+    },
+    "hosted-integrate-count2-paid-v3.mjs": {
+      "after": "bd70d7ff66b34aa27c9ac1d57a81d483da62c580a9c4fee60178e30e6983eaa9",
+      "before": "30d51c850a82a11cafeef0cac4166896f6b3ed468822d9ab379f40d66a887498",
+      "bytes": 11752
+    },
+    "hosted-integrate-count6-paid-v3.mjs": {
+      "after": "c8842270ca650d294edf6dab21b1e013a9ae8f219fa528e90a963c18148f38a0",
+      "before": "68bb285ee4048987c435fa6bd6d27856e47c2f943b9e6f5eee71b97c60e0e7b0",
+      "bytes": 11713
+    }
+  },
+  "existing_actual_principal4_import_exact": true,
+  "existing_assets_exact": {
+    "assets/mounted-current/stable-current-site8.glb": "5beea3d1d54f057e4713591ed72b6c7ed3c903604ee7ea6bbe14e0291778ecc0",
+    "assets/portraits/actual-stable-portrait-source-proof.json": "e770a77c91ddbe1764b720d555b05b380e18ad1c78f3a2bf8dd467ab35448135",
+    "assets/portraits/icons/stable-current-webgpu.png": "0beac8f9631a6cd39b398c496b002d3291b6bac66908f9bbdd3739cc81c62ba1",
+    "runtime/verified-command-portraits-stable.mjs": "a44cadbd29bd2f99384210afb1882292c492de3611f0b94a22c14a41505a93b7"
+  },
+  "native_price_touch_scope_unchanged": true,
+  "private": true,
+  "public": false,
+  "schema": "vc-count-grouped-existing-stable-studio-portrait-and-compact-native-rails-source-port/1",
+  "source_only": true
+}

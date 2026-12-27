@@ -1,0 +1,83 @@
+{
+  "actual_all_four_prior_arms_terminal": true,
+  "actual_arms": [
+    {
+      "actual_before_grouped_screenshot_sha256": "36d14be72acd8913df2d15cfd291926f46adfb63531f542510377072ffdda776",
+      "actual_checks_pass": 19,
+      "actual_cold": false,
+      "actual_grouped_hit_tokens": 7,
+      "actual_hold": "stable_portrait_missing",
+      "actual_paid": false,
+      "actual_raw_worker_accepted": true,
+      "artifact": 17943772910,
+      "count": 2,
+      "job": 160871546493,
+      "outer_sha256": "1a9803b5b6034d43f66a06f73564acca2adaab768e90653c30117a776205a7d6",
+      "real_deck": [
+        429,
+        298.125,
+        407,
+        84.875
+      ],
+      "receipt_sha256": "87fc1b1c3217f06565452cbe41868e05b8902141c95fa6fab2ce16ef0c34ffff",
+      "viewport": 844
+    },
+    {
+      "actual_before_grouped_screenshot_sha256": "1b580a05c89bf06d48adc09f76c59e6027dcf28e861e4034ccfd29b071a490e1",
+      "actual_checks_pass": 19,
+      "actual_cold": false,
+      "actual_grouped_hit_tokens": 7,
+      "actual_hold": "stable_portrait_missing",
+      "actual_paid": false,
+      "actual_raw_worker_accepted": true,
+      "artifact": 17942979585,
+      "count": 2,
+      "job": 160871546487,
+      "outer_sha256": "fe4dbb55d6d0d68d1eb60b1626146b0bc7fb9544bf13180dc7841b5e18abef3f",
+      "real_deck": [
+        321,
+        181.203125,
+        242,
+        133.796875
+      ],
+      "receipt_sha256": "4fb17292795c665aa541bdfad33066b3e97f8d2f282e1cc785343b002c25a92a",
+      "viewport": 568
+    },
+    {
+      "actual_checks_pass": 15,
+      "actual_cold": false,
+      "actual_deck_native_requests": 0,
+      "actual_down_up_explored_same": true,
+      "actual_hold": "predispatch_explored_drift",
+      "actual_paid": false,
+      "actual_raw_worker_accepted": true,
+      "artifact": 17944790445,
+      "count": 6,
+      "job": 160871546240,
+      "outer_sha256": "409fe5178ae4060f8b9a19b411fcf9e20be87e6a50475e77b8daa787395080f3",
+      "receipt_sha256": "cb5bcb24fba5dc2f527c381fe7123c04abcb50929ad14b6bdd5dda3fe1f0c02f",
+      "viewport": 844
+    },
+    {
+      "actual_checks_pass": 15,
+      "actual_cold": false,
+      "actual_deck_native_requests": 0,
+      "actual_down_up_explored_same": false,
+      "actual_hold": "predispatch_and_physical_explored_drift",
+      "actual_paid": false,
+      "actual_raw_worker_accepted": true,
+      "artifact": 17944408373,
+      "count": 6,
+      "job": 160871546698,
+      "outer_sha256": "f31cb0e6203da56ce46ad4725ed1b82a3e6b38270a7d6a4e59f1cb210859ff1a",
+      "receipt_sha256": "85cd22e57d4f18074ef693d27fc8374b1a217bbffaea540299ead5538297f061",
+      "viewport": 568
+    }
+  ],
+  "actual_head": "e38ae3ca773fa8cf0bf5f56dfa6ce2c2a69b3f05",
+  "actual_new_scope_pending": true,
+  "actual_no_paid_or_cold": true,
+  "actual_prior_product_manifest": "6640da68b83a78b140c4943122016d1de20d5947f82f7ac65a24c9eebe820da9",
+  "actual_run": 52029280282,
+  "schema": "vc-prior-actual-count-grouped-matrix-holds/1"
+}
