@@ -1,0 +1,22 @@
+{
+  "actual_browser_pending": true,
+  "actual_integrated_manifest_sha256": "725e82eb669e1f0390ca1060a57ee4b25b959395eb8c2e0f48624aad5f8a447f",
+  "actual_only_runner_pin_changed": true,
+  "actual_prior_hold": {
+    "actual_browser_attempted": false,
+    "actual_materialized_integrated_source": true,
+    "artifact": 17944870994,
+    "bytes": 581727,
+    "cause": "stale category-only module fixture SHA versus exact grouped final module",
+    "job": 160880177698,
+    "run": 52031560704,
+    "sha256": "fa76096c2a8908ce90dfa2c39ad5ce5e6c021453780fda641eb9d09bb15e6b68"
+  },
+  "actual_prior_marker_sha256": "0cd779af67b7fdb79eb21669f0dd4e0ead220f468e7afe2301fd732b3da1cb21",
+  "actual_prior_sums_sha256": "07167f8c28616bfa6b09e7d9426d38fa66d75f749bc6fe0705ff2f981fc66ee8",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-private-current-833-integrated-cold-actual-grouped-module-pin-retry/1",
+  "source_checksums_sha256": "c8e92b60f88730515d65bf60a934ad4998e59cf0ce53e27325dc2cf06bb03be8"
+}
