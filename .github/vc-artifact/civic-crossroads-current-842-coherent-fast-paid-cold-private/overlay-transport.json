@@ -1,0 +1,59 @@
+{
+  "actual_overlay_raw": {
+    "bytes": 140735,
+    "sha256": "4af4974e0b09ec1ed025760cdb25d2b833f7e31a9652f8bbfd7fa0fda6a077b0"
+  },
+  "actual_prior_atlas_paths_no_retransfer": [
+    "assets/nonwood/r286b-ironstone/albedo.png",
+    "assets/nonwood/r286b-ironstone/arm.png",
+    "assets/nonwood/r286b-ironstone/normal.png"
+  ],
+  "added": [
+    "assets/nonwood/r286b-ironstone/ACTUAL-DETACHED-MINERAL-PROOF.json",
+    "assets/nonwood/r286b-ironstone/SOURCE-ATLAS-RECEIPT.json",
+    "assets/nonwood/r286b-ironstone/SOURCE-CREDITS.md",
+    "assets/nonwood/r286b-ironstone/albedo.png",
+    "assets/nonwood/r286b-ironstone/arm.png",
+    "assets/nonwood/r286b-ironstone/normal.png",
+    "runtime/current-explored-terrain-memory.mjs",
+    "runtime/r286b-ironstone-exposed-cap-geometry.mjs",
+    "runtime/r286b-ironstone-mineral-atlas-factory.mjs"
+  ],
+  "base_manifest_sha256": "52b1961eb33c6db2c9279b2eb99f4fb3bf64db163c7066c547da58c33f72d9a2",
+  "changed": [
+    "runtime/current-native-ridge-live.mjs",
+    "runtime/current-nonwood-stock-pilot.mjs",
+    "runtime/current-terrain-pbr-r193.mjs",
+    "runtime/dynamic-battle-scene.mjs",
+    "runtime/hosted-integrate.mjs",
+    "runtime/premium-current-console.css",
+    "vc-launch.js",
+    "vc-static-config.js"
+  ],
+  "chunks": {
+    "overlay-000.b64": {
+      "bytes": 48001,
+      "sha256": "e06497aadeb5aa7ade28fe2e0b8cbc76362f6c00f7a2188ee71827fba55fc9fb"
+    },
+    "overlay-001.b64": {
+      "bytes": 48001,
+      "sha256": "f36c5d23c01f73aa6ba415ed9295488271cf1f8aa0ee3a3a162c1959babc25e5"
+    },
+    "overlay-002.b64": {
+      "bytes": 48001,
+      "sha256": "8f3df995ef22f4b91c66a08ebea97b5e3d0c4dc2faec3d1bd7e2c734d26e8f0f"
+    },
+    "overlay-003.b64": {
+      "bytes": 43649,
+      "sha256": "265d2be39e3b10ade2ee8155f8810d1b986ae0027c6d4a7f70680b8406aa2416"
+    }
+  },
+  "final_file_count": 842,
+  "final_manifest_sha256": "b0e1a3f7e03548c8e6601094220b850c490cd0ae2b20a2943f8ec02f0735bd2d",
+  "final_payload_bytes": 163211348,
+  "pck_sha256": "b1ce164dbc5a5e663c3208198994bd54cac12729c57f7a1ba281dc2e7e776db0",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-current-833-fast-coherent-private-exact-overlay/1"
+}
