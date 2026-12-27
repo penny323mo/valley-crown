@@ -1,0 +1,31 @@
+{
+  "actual_integrated_browser_pending": true,
+  "actual_prior_approved_sha256": "d2dc1f20d5570e92490db01aa2e6aec74205b37d18254882bc0b865e92746a48",
+  "actual_prior_checksum_sha256": "ee7d915158582c895a455edbb72cc58ffdc8497997be7eb3d08670fa4486a96f",
+  "actual_prior_gate_sha256": "b3cd8be9e9ec20b36c3ef1acc56362f1038cdea993b2b475e19e64d31a7534c1",
+  "actual_prior_prebrowser_hold": {
+    "actual_browser_attempted": false,
+    "cause": "Exact inherited old grouped sole marker check did not accept new compact marker path; actual prior grouped artifact and first source gates passed.",
+    "compact": {
+      "artifact_id": 17943184196,
+      "bytes": 110642,
+      "job_id": 160870015035,
+      "sha256": "3e08854c02753217a276e7097da3b89049089820c0cde397c36da48dad06dadc"
+    },
+    "failed_step": "Verify exact prior private activation and source checksum gates",
+    "grouped": {
+      "artifact_id": 17943518722,
+      "bytes": 110642,
+      "job_id": 160870015466,
+      "sha256": "f10ab75876850b8f8b8719ed51cec7c2118c6376d6ec81517fecd575c982b55f"
+    },
+    "head_sha": "93bd82fc4de64c0cce9d4f83442f852de786db05",
+    "run_id": 52028810678
+  },
+  "actual_prior_workflow_sha256": "2cfbfe555e2809f152f8b17713219ad03173d48e2698d84a248d1218e0b5cd0b",
+  "actual_retry_gate_sha256": "85acad5ed0d154e2d7decf7809007f4f6294ba24be62aaedecfa95976da9a4d8",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-current-exact-829-compact-native-rails-private-activation-gate-retry/1"
+}
