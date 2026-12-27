@@ -1,0 +1,49 @@
+name: Actual private current native stance title UI slot exact geometry retry
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/current-native-private-typed-military-stance-title-ui-slot-geometry-retry-source-only/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-native-private-typed-military-stance-title-ui-slot-geometry-retry-source-only
+  cancel-in-progress: false
+jobs:
+  actual-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact marker, actual model source only and real controlled native stance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/current-native-private-typed-military-stance-title-ui-slot-geometry-retry-source-only
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";printf '%s\n' '1eb4cca49c88c85715182b05bca9bc3439506047ca5ba4da5329a61b5c1bbcca  SHA256SUMS' '7246d5a03503d1ac060b4e8d36dd115e2ab525030c182d87196c99fc3d09fc93  approved.json'|sha256sum -c -;sha256sum -c SHA256SUMS)
+          bash "$D/run-hosted.sh" "$D" "$RUNNER_TEMP/native-typed-military-stance-title-ui-slot-geometry-retry"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-native-typed-military-stance-title-ui-slot-geometry-retry-actual-source-private-not-public
+          path: |
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot-geometry-retry/*-meta.json
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot-geometry-retry/*-job.json
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot-geometry-retry/packer.log
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot-geometry-retry/parse.log
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot-geometry-retry/actual/write/receipt.json
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot-geometry-retry/actual/write/actual.log
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot-geometry-retry/actual/write/actual.exit
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot-geometry-retry/actual/write/*.png
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot-geometry-retry/actual/cold/receipt.json
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot-geometry-retry/actual/cold/actual.log
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot-geometry-retry/actual/cold/actual.exit
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot-geometry-retry/actual/cold/*.png
+          if-no-files-found: error
+          retention-days: 14
