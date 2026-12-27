@@ -1,0 +1,114 @@
+name: Private exact count source immutable package reference
+'on':
+  push:
+    branches:
+    - main
+    paths:
+    - .github/vc-artifact/civic-crossroads-current-count-stable-compact-844-immutable-source-reference-private/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-844-immutable-source-package-private
+  cancel-in-progress: false
+jobs:
+  actual-windows-live:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - name: Exact prior official source reconstruction stage 1
+      shell: bash
+      run: 'set -euo pipefail
+
+        echo "fbc446f0254778d07491cdb93868fb0dee62418623876dec0129bdaf1b4ed3b2  .github/vc-artifact/civic-crossroads-current-count-stable-compact-844-immutable-source-reference-private/reconstruct-step1.sh"
+        | sha256sum -c -
+
+        bash ".github/vc-artifact/civic-crossroads-current-count-stable-compact-844-immutable-source-reference-private/reconstruct-step1.sh"
+
+        '
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TRANSFER_ID: '17908731345'
+        TRANSFER_SHA: df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c
+        MANIFEST_SHA: 18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb
+    - name: Exact prior official source reconstruction stage 2
+      shell: bash
+      run: 'set -euo pipefail
+
+        echo "6008c18827f83bbdb75032eb7ff5e52581ddd84dcb665d6bb3dee84853d3b7ef  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-2.sh"
+        | sha256sum -c -
+
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-2.sh"
+
+        '
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TRANSFER_ID: '17908731345'
+        TRANSFER_SHA: df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c
+        MANIFEST_SHA: 18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb
+    - name: Exact prior official source reconstruction stage 3
+      shell: bash
+      run: 'set -euo pipefail
+
+        echo "08ff30b837e7143d3ade4ba79f65f672f574ff8478f0bfdd668fc1e682794473  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-3.sh"
+        | sha256sum -c -
+
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-3.sh"
+
+        '
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Exact prior official source reconstruction stage 4
+      shell: bash
+      run: 'set -euo pipefail
+
+        echo "d8cefa565bfc80f42285b61856d8c3120c94373b0eeb4c27350db087be98219d  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-4.sh"
+        | sha256sum -c -
+
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-4.sh"
+
+        '
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Exact prior official source reconstruction stage 5
+      shell: bash
+      run: 'set -euo pipefail
+
+        echo "ae8e0435a579d8424191226941d9d27f1a502a7c140970026b9a61cbf076d740  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-5.sh"
+        | sha256sum -c -
+
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-5.sh"
+
+        '
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Exact prior official source reconstruction stage 6
+      shell: pwsh
+      run: '$ErrorActionPreference=''Stop''
+
+        $f=Join-Path $env:GITHUB_WORKSPACE ''.github/vc-artifact/civic-crossroads-current-count-stable-compact-844-immutable-source-reference-private/reconstruct-step6.ps1''
+
+        if ((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLowerInvariant() -ne ''06f78198ead811d63b69176c6ffc7774809f8e6911f8c212d1ff89c7ada373a5'') {throw
+        ''Exact immutable reconstruction checksum HOLD''}
+
+        & $f
+
+        if ($LASTEXITCODE -ne 0) {throw ''Exact immutable reference HOLD''}
+
+        '
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: success()
+      with:
+        name: civic-crossroads-count-844-immutable-source-reference-not-public
+        path: ${{ runner.temp }}/integrated-727-source-art-single-windows/immutable-count-reference/
+        if-no-files-found: error
+        retention-days: 30
+        compression-level: 3
