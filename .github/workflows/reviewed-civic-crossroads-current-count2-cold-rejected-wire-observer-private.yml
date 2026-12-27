@@ -1,0 +1,88 @@
+name: Actual exact 2P cold rejected wire observer diagnostic
+'on':
+  push:
+    branches:
+    - main
+    paths:
+    - .github/vc-artifact/civic-crossroads-current-count2-cold-rejected-wire-observer-private/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-count2-private-cold-passive
+  cancel-in-progress: false
+jobs:
+  actual-windows-live:
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+        - count: 2
+          viewport: 844x390
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+      VC_COUNT: ${{ matrix.count }}
+      VC_VIEWPORT: ${{ matrix.viewport }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - name: Exact immutable source and signed admission
+      shell: bash
+      run: 'set -euo pipefail
+
+        echo "3e89d281df8b0285ec309181b438f31736e458adb2ac84157e9b5b572512c441  .github/vc-artifact/civic-crossroads-current-count2-cold-rejected-wire-observer-private/stage1.sh"
+        | sha256sum -c -
+
+        bash ".github/vc-artifact/civic-crossroads-current-count2-cold-rejected-wire-observer-private/stage1.sh"
+
+        '
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Actual signed physical raw proof
+      shell: pwsh
+      run: '$ErrorActionPreference=''Stop''
+
+        $f=Join-Path $env:GITHUB_WORKSPACE ''.github/vc-artifact/civic-crossroads-current-count2-cold-rejected-wire-observer-private/stage2.ps1''
+
+        if ((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLowerInvariant() -ne ''a9009f213bd2a5915d0b07132b6692b92aced429782c329e0f982c6db7cd0455'') {throw
+        ''Exact cold observer script mismatch''}
+
+        & $f
+
+        if ($LASTEXITCODE -ne 0) {throw ''Actual archived cold diagnostic HOLD''}
+
+        '
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: civic-crossroads-exact-immutable-count2-cold-rejected-wire-observer-private
+        path: '${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stock-chrome.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-clock-canary/receipt.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-844-stable-compact-decoder/manifest.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.transport.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.log
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.exit
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/receipt.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.png
+
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-wire-observer/manifest.json
+
+          '
+        if-no-files-found: warn
+        retention-days: 7
+        compression-level: 3
