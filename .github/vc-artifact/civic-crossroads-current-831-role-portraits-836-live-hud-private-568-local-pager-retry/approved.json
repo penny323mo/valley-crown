@@ -1,0 +1,37 @@
+{
+  "actual_568_run": 52039153359,
+  "actual_cause": "current native deck_next exists but page1/4 hides it; fixture failed to physically navigate local pager to reveal it before seeking native grand_age",
+  "actual_current_hud_raw_pending": true,
+  "actual_no_cold_claim": true,
+  "actual_no_role_claim": true,
+  "actual_prior_hold": [
+    {
+      "arm": "baseline",
+      "artifact": 17948483909,
+      "bytes": 2882307,
+      "job": 160903562468,
+      "receipt_sha256": "9e75018cc23807f3699a32d673758f5f27588cc9bc285801ccc92e31dc8b51b8",
+      "sha256": "e940e0a0d8b18771990e41e0e25c9bf8277cfa09044920dea44dbe711c2815ec"
+    },
+    {
+      "arm": "candidate",
+      "artifact": 17948617040,
+      "bytes": 2887896,
+      "job": 160903562277,
+      "receipt_sha256": "232d946fecabc9409b2adeb6dbe463fcc9530d9c27f6cf5b109950bebe3a448a",
+      "sha256": "02d1dd81fb4872ece5cbe9b8573ae0f9f1e6b2b1d1dfdc4530fe9f977a04ae02"
+    }
+  ],
+  "actual_retry_helper_sha256": "7a84c7c15a4c981a060af0fe533949fb47c0da57369f5b8fa12fb84751f0e306",
+  "base_manifest_sha256": "a600883e7f710fb9d7e4576edd850fc4be34ba25e0c006c24d49f78d2fe51ea2",
+  "candidate_manifest_sha256": "9a33284de4e3711c986899a9c262ac4794d245989345d6430b4931a6019fa89e",
+  "checksum_manifest_sha256": "f941070d1474d0fc8dbf448e26fde583a905dda23843a4ea05f673c5520dcca7",
+  "prior_activation": "10ea392c877db1ce2bfce95ed8289246eb041324",
+  "prior_checksum_manifest_sha256": "e7d9355d753de336f587f2b23ef044f82d584166123c3a36fe3ea9b3c06aa328",
+  "prior_marker_sha256": "cdf32185d5b8a1e5e825df1944e63c16bcbf4ccc961916f1f7f5ed05febace78",
+  "prior_workflow_sha256": "f72653604d54ac8f7674a87f6bad64d65f9e933645cbbe26255940c67defc442",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-private-current-831-role-portrait-hud-568-local-pager-retry/1"
+}
