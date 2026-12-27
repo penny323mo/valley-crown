@@ -1,0 +1,71 @@
+name: Actual private original weathered house A0 B A1 WebGPU
+on:
+  push:
+    branches: [main]
+    paths: [.github/vc-artifact/civic-crossroads-v4-weathered-house-aba/approved.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-v4-weathered-house-aba
+  cancel-in-progress: false
+jobs:
+  actual-native-replay-pair:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: windows-2025
+    timeout-minutes: 45
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify sole private weathered house marker
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          changes="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')"
+          [[ "$changes" == .github/vc-artifact/civic-crossroads-v4-weathered-house-aba/approved.json ]]
+          cd .github/vc-artifact/civic-crossroads-v4-weathered-house-aba
+          sha256sum -c SHA256SUMS
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          a=json.load(open('approved.json'))
+          assert a['schema']=='vc-private-weathered-house-genuine-native-aba/1' and a['private'] and not a['public'] and not a['playable'] and not a['live_gameplay'] and a['checksum_manifest_sha256']==hashlib.sha256(Path('SHA256SUMS').read_bytes()).hexdigest() and a['actual_native_packet_sha256']=='a68a3bd8c1dfb2ea90b0fbe4c8be63845327f1c7b270360f0a2c3beb2ab35aca' and a['prior_signed_house_artifact']==17913189964
+          PY
+      - name: Actual immutable native paid house and exact signed art baseline
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/vc-artifact/civic-crossroads-v4-weathered-house-aba/run-hosted.sh "$RUNNER_TEMP/v4-weathered-house"
+      - name: Actual signed Chrome same native camera A0 B A1 original pixels
+        shell: pwsh
+        run: |
+          & .github/vc-artifact/civic-crossroads-v4-weathered-house-aba/run-browser.ps1 -Source .github/vc-artifact/civic-crossroads-v4-weathered-house-aba -Out (Join-Path $env:RUNNER_TEMP 'v4-weathered-house')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-crossroads-v4-weathered-paid-house-native-aba-webgpu-NOT-PUBLIC
+          path: |
+            ${{ runner.temp }}/v4-weathered-house/*-meta.json
+            ${{ runner.temp }}/v4-weathered-house/actual-materialization.json
+            ${{ runner.temp }}/v4-weathered-house/materialized/pair-runtime-manifest.json
+            ${{ runner.temp }}/v4-weathered-house/materialized/actual-native-close/independent-native-close-audit.json
+            ${{ runner.temp }}/v4-weathered-house/actual-stock-chrome.json
+            ${{ runner.temp }}/v4-weathered-house/actual-*-browser.log
+            ${{ runner.temp }}/v4-weathered-house/actual-*-browser.exit
+            ${{ runner.temp }}/v4-weathered-house/actual/A0/receipt.json
+            ${{ runner.temp }}/v4-weathered-house/actual/B/receipt.json
+            ${{ runner.temp }}/v4-weathered-house/actual/A1/receipt.json
+            ${{ runner.temp }}/v4-weathered-house/actual/A0/*.png
+            ${{ runner.temp }}/v4-weathered-house/actual/B/*.png
+            ${{ runner.temp }}/v4-weathered-house/actual/A1/*.png
+            ${{ runner.temp }}/v4-weathered-house/actual/independent-actual-pair.json
+          if-no-files-found: warn
+          retention-days: 14
