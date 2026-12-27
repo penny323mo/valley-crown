@@ -1,0 +1,25 @@
+{
+  "actual_idle_phase_delta": 0.0017310000000010095,
+  "actual_idle_phase_pair": [
+    0.145662666666667,
+    0.147393666666668
+  ],
+  "actual_native_tick": 0,
+  "actual_old4_canonical_packet_exact": true,
+  "actual_product_source_changed_only_two_files": true,
+  "canonical_sha256": "487b3d607124fef75849a7574c7b17ae4ef0326cba80518ab9f371b0ff6dbbb2",
+  "checks": {
+    "base4": 21,
+    "new4": 21
+  },
+  "normalized_only": [
+    "hud.commands/lifecycle_commands process-local instance numeric token",
+    "actors.visual.phase idle realtime animation clock"
+  ],
+  "old4_terrain_count_absent_both": true,
+  "public": false,
+  "raw_packet_sha256": {
+    "base4": "9a24d0265eeb8fe2534b4974261e70cd4f05157c33fea813dffa0619066752b2",
+    "new4": "871899a8ada8ad31ceee011b7502e871a38142ce7db18eef40e2b96a84512bdb"
+  }
+}

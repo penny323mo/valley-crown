@@ -1,0 +1,40 @@
+{
+  "actual_earned_qa_seed_sha256": "5d4b593622f6de46ce779a84cabd2f1fe4444278285d818902a17d91a0227695",
+  "actual_local_receipts": {
+    "actual-local-base4-receipt.json": "c39e27b7b600d4275fdda0fca5241d34aea5007708d19f32346038dff849e897",
+    "actual-local-cold2-receipt.json": "9f6106a45b237cd79a0569bb82fa3cb81c900a20a04d60204d24e771757eec45",
+    "actual-local-new2-receipt.json": "4ecef39802174c084b5ec747b2f0905bf718c5b87effef984130b7325b569657",
+    "actual-local-new4-receipt.json": "6e661c9e7c2dccfb78a6ad55b42066a7793f044c2c981b4a1fd0eaf327637015",
+    "actual-local-new6-receipt.json": "04c73206af6d5d20aaec0781b1cd411e15d68fe91c2504572b29a7c22134c5fe",
+    "actual-local-old4-parity.json": "1b18d2d0f9bf6a70c5fef11ba8edfa44af4717d17773c2a616a91a2b66bafbbf"
+  },
+  "actual_raw_rejected_attached_false": true,
+  "actual_source_changed_rows": {
+    "frontier_v15_civic_crossroads_product_landscape_view.gd": {
+      "after": {
+        "bytes": 46266,
+        "sha256": "788503b795ed0327a94d143efe357706f0b76fddd9c5f1deb83f64e41f64f56c"
+      },
+      "before": {
+        "bytes": 42563,
+        "sha256": "adbed294e78e6dc6e03bb688add930e99dc81fe6f73da5021a9182002da56c75"
+      }
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "after": {
+        "bytes": 64398,
+        "sha256": "71d2ba508b4e15856336d9f06477728bd9874274172823b4264c48624bed51b3"
+      },
+      "before": {
+        "bytes": 64096,
+        "sha256": "66d928354089653f8cb447ab68781afb5ec4a62c261af0fc359f4ddb43bb770d"
+      }
+    }
+  },
+  "actual_web_browser_repair_pending": true,
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-count-native-cold-publication-source-local/1",
+  "source_manifest_sha256": "ace39b5e5cced8acfa8607060796d2066af3e77d3afbf4b425554759540cc2fc"
+}
