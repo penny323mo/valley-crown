@@ -1,0 +1,72 @@
+{
+  "schema": "vc-private-830-native-ridge-physical-flag-exact-final-ready-boundary/1",
+  "checksum_manifest_sha256": "630beb9498138ec9b408c25a6b4d9a54f1ac02df730d30868c7e83713674ba3c",
+  "actual_prior_829_manifest_sha256": "a732bde5ec3c565d38181db9acb3a5424ed57c15cc57f42f72b3b7687ea9672d",
+  "actual_expected_830_manifest_sha256": "aa419941aa90c8e2b99c661f9a90a54272ccad641f82aa49eefdab689476dc5a",
+  "actual_frozen_flag": {
+    "run": 52024183482,
+    "job": 160873493944,
+    "artifact": 17943847434,
+    "bytes": 1294665,
+    "outer_sha256": "e7838c645ac827ec712ad495f2ba78ca00a1ec1fc46060d12852c4770ebf1884",
+    "receipt_sha256": "ace1a8882ea38bed3dc08533599d7a478aabfebb6a0cb5ef58c9d4555d5f48dd",
+    "actual_native_tick": 418,
+    "source_triangles": 174,
+    "rendered_triangles": 196,
+    "current_support_cells": 5,
+    "noncurrent_support_cells": 2,
+    "changed_pixels": 248,
+    "outside_pixels": 0
+  },
+  "actual_prior_raw_R7": {
+    "run": 52020404769,
+    "job": 160843235138,
+    "artifact": 17941585314,
+    "receipt_sha256": "447e2ee7d44e8b88da661ea93898ce7eeaea53084f88f34014869a792e1e8356",
+    "accepted_minimap_requests": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "accepted_move_requests": [
+      5,
+      7,
+      9,
+      11
+    ],
+    "last_arrival": [
+      60,
+      39
+    ]
+  },
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live_raw_pending": true,
+  "actual_prior_830_live_marker_sha256": "5a2b355c38242a62f9c71d0e326ba662dddfb60744bf67487ce88fd641d4be9d",
+  "actual_prior_830_live_hold": {
+    "run": 52030893623,
+    "job": 160876836789,
+    "artifact": 17943494735,
+    "outer_bytes": 993254,
+    "outer_sha256": "f7119fa5990f831a44a02af0135c8eb365e1201752c8773b520cce30afa8394a",
+    "receipt_sha256": "f1f28e12bc3e08ec11bf119806a59ccba934f9bb4f028c8c6f444acf8b43a3a4",
+    "actual_scout_selected": 8,
+    "actual_selected_request": 3,
+    "actual_selected_tick": 39,
+    "actual_final_ready_session": 1,
+    "actual_final_ready_sequence": 646,
+    "actual_final_ready_tick": 87,
+    "actual_native_displayed_evidence_exact": true,
+    "actual_native_renderer_webgpu_ready": true,
+    "actual_missing": [],
+    "actual_ridge_source_sequence": 646,
+    "actual_current_ridge_rows": 0,
+    "actual_no_hidden_geometry": true,
+    "actual_no_minimap_physical": true,
+    "actual_safe_hold": false
+  },
+  "actual_last_fixture_only_retry": true,
+  "actual_830_product_bytes_unchanged": true
+}
