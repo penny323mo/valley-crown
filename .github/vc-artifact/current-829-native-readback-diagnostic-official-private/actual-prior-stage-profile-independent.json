@@ -1,0 +1,101 @@
+{
+  "schema": "vc-independent-actual-current-829-webgpu-native-readback-profile/1",
+  "actual": {
+    "run": 52030459613,
+    "job": 160875403215,
+    "artifact": 17943918877,
+    "archive_bytes": 1296906,
+    "archive_sha256": "c25e011aa753eabed7276909c6c813c7e20da26585e696e705ba7e91189d253e",
+    "receipt_bytes": 549711,
+    "receipt_sha256": "cf916a942c46937fd97521eb0b5a0ad2acccf1e0cb1c1b2359e0943efde816c5",
+    "analysis_bytes": 57335,
+    "analysis_sha256": "71b2e2304bb4d33d245c74a8f3bd026e2e4a23cacf2c3cac22f9afcdd3d2af1b",
+    "manifest_sha256": "a499b4d9635d024799834819f1bb96b9812bda3f2d3f0b0f2ef2b1341fc41347",
+    "native_pck_sha256": "391e98def1b00b24b50e896b5ded461d1e1a13d81460683f1869fe6739c2d4b0",
+    "signed_windows_warp": true,
+    "actual_selected_move_and_arrival": true
+  },
+  "stable": {
+    "interval_wall_ms": 41037.7,
+    "native_ticks": 23,
+    "stage_records": 429,
+    "terrain_pbr_update_median_ms": 8.3,
+    "three_render_wall_median_ms": 5.3,
+    "three_render_samples": 17,
+    "shadow_fit_median_ms": 0.7,
+    "shadow_casters": 175,
+    "shadow_triangles": 190997,
+    "queue_checkpoint_median_ms": 4849.6,
+    "queue_checkpoints": 4,
+    "cpu_sampled_ms": 41183.131,
+    "cpu_samples": 3966,
+    "native_wasm_self_ms": 23290.935,
+    "native_mainloop_inclusive_ms": 37625.791,
+    "native_webgl_readPixels_self_ms": 6533.575,
+    "native_webgl_getBufferSubData_self_ms": 4315.276,
+    "native_webgl_getParameter_self_ms": 2534.333,
+    "raw_cpu_profile_sha256": "9de715379eea7a68de3b2a6d661f85c559701292bd324d8af35f180cfb103984",
+    "raw_stage_rows_sha256": "d1d5a37e7ab1d43109758d08cafc8dee646f903ad1290a07642d8b186c9a2798"
+  },
+  "moving": {
+    "interval_wall_ms": 87123.2,
+    "native_ticks": 45,
+    "stage_records": 561,
+    "terrain_pbr_update_median_ms": 7.75,
+    "three_render_wall_median_ms": 4.95,
+    "three_render_samples": 22,
+    "shadow_fit_median_ms": 0.6,
+    "queue_checkpoint_median_ms": 5166,
+    "queue_checkpoints": 5,
+    "cpu_sampled_ms": 87371.151,
+    "cpu_samples": 12477,
+    "native_webgl_getBufferSubData_self_ms": 71979.972,
+    "native_webgl_getBufferSubData_fraction": 0.8238414073313512,
+    "native_mainloop_inclusive_ms": 82382.71,
+    "raw_cpu_profile_sha256": "eef76172c1cbacf3b82733317191870a532237ac14d7304c2348c9fa3f497a84",
+    "raw_stage_rows_sha256": "8edd2c4f0646093d93b8687b86ec72276177fe18aad2a16fde88a71f337fb856"
+  },
+  "actual_stacks": {
+    "getBufferSubData": [
+      "WebGL getBufferSubData",
+      "_godot_webgl2_glGetBufferSubData @ index.js col235594",
+      "wasm-to-js",
+      "wasm-function[15430]",
+      "wasm-function[15146]",
+      "wasm-function[48754]",
+      "wasm-function[47800]",
+      "wasm-function[39409]",
+      "wasm-function[5195]",
+      "native MainLoop"
+    ],
+    "readPixels": [
+      "WebGL readPixels",
+      "_emscripten_glReadPixels @ index.js col131912",
+      "wasm-function[15350]",
+      "wasm-function[48694]",
+      "wasm-function[38866]",
+      "wasm-function[3269]"
+    ],
+    "getParameter": [
+      "WebGL getParameter",
+      "blitOffscreenFramebuffer @ index.js col98303",
+      "_emscripten_webgl_do_commit_frame @ index.js col103198",
+      "wasm-function[48638]",
+      "wasm-function[48670]",
+      "native MainLoop"
+    ],
+    "unlabelled_wasm_symbols_not_guessed": true
+  },
+  "scope": {
+    "source_visual_options_unchanged": true,
+    "queue_checkpoint_not_per_frame_gpu_timestamp": true,
+    "observational_instrumentation_overhead_in_wall_times": true,
+    "native_gl_calls_not_three_webgpu_submission": true,
+    "dominant_moving_native_readback_observed": true,
+    "exact_callsite_attribution_per_gdscript_getter_pending": true,
+    "no_device_fps_claim": true,
+    "no_iPhone_performance_claim": true,
+    "do_not_reduce_three_art": true,
+    "public": false
+  }
+}
