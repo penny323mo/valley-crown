@@ -1,0 +1,87 @@
+name: Actual count cold native repaired private 2 cold and 6 New
+'on':
+  push:
+    branches:
+    - main
+    paths:
+    - .github/vc-artifact/civic-crossroads-current-count-cold-native-repaired-private/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-count-native-cold-repaired
+  cancel-in-progress: false
+jobs:
+  actual-windows-live:
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+        - count: 2
+          viewport: 844x390
+        - count: 6
+          viewport: 844x390
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+      VC_COUNT: ${{ matrix.count }}
+      VC_VIEWPORT: ${{ matrix.viewport }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - name: Exact immutable source and signed admission
+      shell: bash
+      run: 'set -euo pipefail
+
+        echo "be2aed5527167ce9e881bd6aad1d12fa88a7fdc5e7f8d40a22f1b827da0cf3cc  .github/vc-artifact/civic-crossroads-current-count-cold-native-repaired-private/stage1.sh"
+        | sha256sum -c -
+
+        bash ".github/vc-artifact/civic-crossroads-current-count-cold-native-repaired-private/stage1.sh"
+
+        '
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Actual signed physical raw proof
+      shell: pwsh
+      run: '$ErrorActionPreference=''Stop''
+
+        $f=Join-Path $env:GITHUB_WORKSPACE ''.github/vc-artifact/civic-crossroads-current-count-cold-native-repaired-private/stage2.ps1''
+
+        if ((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLowerInvariant() -ne ''85758af58cbaaa3cee6b29540d1f3b514351c3edc61358681ed49f4724869696'') {throw
+        ''Exact script mismatch''}
+
+        & $f
+
+        if ($LASTEXITCODE -ne 0) {throw ''Actual count cold native repair HOLD''}
+
+        '
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: civic-crossroads-count-native-cold-repaired-${{ matrix.count }}
+        path: '${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stock-chrome.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-clock-canary/receipt.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-844-stable-compact-decoder/manifest.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.transport.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.log
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.exit
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/receipt.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.png
+
+          '
+        if-no-files-found: warn
+        retention-days: 7
+        compression-level: 3
