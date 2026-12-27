@@ -1,0 +1,41 @@
+{
+  "actual_prior_paid_pin": {
+    "all_34_actual_checks": true,
+    "artifact": 17948177088,
+    "bytes": 9326192,
+    "cold": false,
+    "head": "93d21084d0af92215afb5cb50e627be11778e023",
+    "job": 160891816102,
+    "paid": true,
+    "receipt_sha256": "d16c7c6dc1f6bda09fbd8c72cd0971dfa1f31b78d713fa3131330e72804bf958",
+    "run": 52035496551,
+    "seed_bytes": 19971,
+    "seed_sha256": "5d4b593622f6de46ce779a84cabd2f1fe4444278285d818902a17d91a0227695",
+    "sha256": "ad49da17df083c9050cd8bc88a5030d431c128043ffde33b71872d3daf8932df"
+  },
+  "actual_raw_pending": true,
+  "actual_source_pin": {
+    "artifact": 17947837961,
+    "bytes": 111191882,
+    "conclusion": "success",
+    "head": "4b093b785d1db5ce0486e566146f244242ccf81d",
+    "independent_all_844_verified": true,
+    "inner_sha256": "12c320c62ce108b23ee7a562f3c09adf54f50780cac5a13b9025316c2ae3aa30",
+    "job": 160907461509,
+    "manifest_sha256": "37cc42e943a7936cdb831d1864f284ac5974ec54b12ef7eda6063401cba725b1",
+    "pck": {
+      "bytes": 57960340,
+      "sha256": "35b171843fdbb5cf117702e9bc93ffd74fe3f53349ed105594b0391ed646a422"
+    },
+    "receipt_sha256": "78397d4d36ddbca75f6222ba63c766d0d0fdb32cc42eb083096666ce0c5edc75",
+    "run": 52040376956,
+    "sha256": "29d871e60403fbdeed8b104fe7b7da761c32160c8263edd3e03d768faf821614"
+  },
+  "checksum_manifest_sha256": "d9e82111dd8820995687c3ac936b72d6222a40107e056d5467c4643fd79c731a",
+  "count": 2,
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-exact-immutable-count2-cold-passive-private/1",
+  "workflow_sha256": "dea766c30289d9071a56a547a8fd85f299914b735e3e9331ef1e9b161c8e5e28"
+}
