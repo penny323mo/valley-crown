@@ -1,0 +1,95 @@
+{
+  "actual_artifact": 17948491077,
+  "actual_browser": false,
+  "actual_commit": "13ec7a88744ce48f54d334d27137632b8932cbbf",
+  "actual_current_compiled_native_new_and_seeded_cold": {
+    "cold": {
+      "checks": 27,
+      "packet": {
+        "bytes": 1247487,
+        "sha256": "a656c81879dc0fc9515f57869b315f462594c38b93ad80e15ca8c86aba7f3c9b"
+      },
+      "receipt": {
+        "bytes": 3326,
+        "sha256": "02d7138702d1ae30a3a36b7aa60ceb4af3e12b1d780f5a69c4e321dc74470bf7"
+      }
+    },
+    "new": {
+      "checks": 19,
+      "packet": {
+        "bytes": 1244487,
+        "sha256": "30f9017d0897800f7b3576c3272d06ce6f6a32a3830886eb63783313bcbdfd8f"
+      },
+      "receipt": {
+        "bytes": 1945,
+        "sha256": "e351c5961dc044fe46e3552de20b741b492fe95679d998de0308018c157476f9"
+      }
+    }
+  },
+  "actual_current_compiled_native_replay": {
+    "bytes": 7204,
+    "sha256": "6cf083f5f853bb8de954b1db330db47c6cb68d8167c9a57849a734d37835c7f6"
+  },
+  "actual_expected_changed_gdc": [
+    "frontier_spacious_civic_atlas.gdc",
+    "frontier_v15_civic_crossroads_product_landscape_view.gdc",
+    "frontier_v21_crossroads_webgpu_bridge.gdc",
+    "frontier_v22_current_terrain_authority.gdc",
+    "frontier_v26_current_outpost_stock_presentation.gdc"
+  ],
+  "actual_job": 160905810333,
+  "actual_native_compiled": true,
+  "actual_native_compiled_all_exits_zero": true,
+  "actual_native_compiled_exit_count": 289,
+  "actual_notice_count": 22,
+  "actual_prior_cold_gdc_changes": [
+    "frontier_spacious_civic_atlas.gdc",
+    "frontier_v21_crossroads_webgpu_bridge.gdc",
+    "frontier_v22_current_terrain_authority.gdc",
+    "frontier_v26_current_outpost_stock_presentation.gdc"
+  ],
+  "actual_prior_cold_other_rows_exact": 1757,
+  "actual_prior_cpu_gdc_changes": [
+    "frontier_v15_civic_crossroads_product_landscape_view.gdc",
+    "frontier_v21_crossroads_webgpu_bridge.gdc",
+    "frontier_v26_current_outpost_stock_presentation.gdc"
+  ],
+  "actual_prior_cpu_other_rows_exact": 1758,
+  "actual_proof_artifact": 17948730480,
+  "actual_run": 52039856836,
+  "actual_scene_count": 46,
+  "actual_source_manifest_sha256": "cbc55d7a1cf023432bc121b120aef5cfb7bbebbc592729a8b3946cbd3c63c64b",
+  "actual_uid_count": 849,
+  "actual_unchanged_pck_rows": 1756,
+  "cache_application": {
+    "bytes": 10331,
+    "sha256": "e126ef466112b52a96ec83bfeb8a0ea58c1e610c67e485bbdd8f16ad1a7a6410"
+  },
+  "inner": {
+    "bytes": 66757257,
+    "sha256": "4ab4a181039e8d33821a673445ba4c9447bf7717aab1193d2e749bc033cdccfe"
+  },
+  "outer": {
+    "bytes": 67493141,
+    "sha256": "c0066a4963bb2b1b106061e03b5252f48c384c6390c80566a454c2c627171674"
+  },
+  "pack": {
+    "bytes": 57971396,
+    "sha256": "4ed384218cf529d44fe04b14faec26df8f4759f1d427e3653c631ac26df22c86"
+  },
+  "pack_audit": {
+    "bytes": 340175,
+    "sha256": "8abb3607480decff04c766596f3c30369e0d54f0b900de464676d8beed471f0e"
+  },
+  "proof_outer": {
+    "bytes": 215594,
+    "sha256": "b01a7127187ed62afbfe545f8f6f8b936d1012a79c4550568dc4bd134e1a081b"
+  },
+  "public": false,
+  "publish": false,
+  "reference_audit": {
+    "bytes": 384808,
+    "sha256": "f3330ab7e3a3a030e8b81a174f45495a2760e0b04580017ef0434606840c8db0"
+  },
+  "schema": "vc-private-current-native-cpu-outpost-cache-cold-union-official-actual/1"
+}
