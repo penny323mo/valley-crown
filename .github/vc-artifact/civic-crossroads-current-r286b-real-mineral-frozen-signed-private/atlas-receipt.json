@@ -1,0 +1,71 @@
+{
+  "actual_core_pixels_exact_host_normal_arm": true,
+  "actual_mineral_normal_roughness_reused_original_CC0_not_scanned_mineral_pbr": true,
+  "actual_mineral_photo_albedo_crop_lanczos": true,
+  "atlas_dimensions": [
+    1632,
+    544
+  ],
+  "files": {
+    "albedo.png": {
+      "bytes": 1595490,
+      "sha256": "6301181fd2adeb72602e16a65b0651ef122724d05a9b7528aafb2478bdbe992c"
+    },
+    "arm.png": {
+      "bytes": 262773,
+      "sha256": "ac2d8e3c03f8900947d2fb582ddba0c626a41d7f876096b37c4be7390cad4788"
+    },
+    "normal.png": {
+      "bytes": 544851,
+      "sha256": "7d80b814139222b876b4d62a7cda86f95d456c420a42273cd03fef51d0f979d3"
+    }
+  },
+  "gutter_pixels": 16,
+  "original_arm_image_sha256": "2769f6545d2747cd266684b4c27c19beba8519dedfed3cd78d80e8c3917aa043",
+  "original_host_image_sha256": "6c4e210a98d69b4ce5aa1d683e750cb4a08a71cf0a442c58c3ff880f1a94a150",
+  "original_normal_image_sha256": "f8d9695c22adbc12179e1c7b2589f6d77612d00dc6d4f46e3330a61fded3c3a0",
+  "original_ore_glb_sha256": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+  "private": true,
+  "public": false,
+  "schema": "vc-r286b-authored-ironstone-photo-atlas/1",
+  "source_credits": [
+    {
+      "author": "USGS Office of Communications",
+      "crop_pixels": [
+        2300,
+        1140,
+        3196,
+        2450
+      ],
+      "license": "Public domain (USGS)",
+      "source_page": "https://www.usgs.gov/media/images/iron-ore-hematite",
+      "source_sha256": "c07ddc45f9ffa98678c7503d90edf93787ea0a6e23039f0b2066bbba85be53f8"
+    },
+    {
+      "author": "USGS Geology, Energy, and Minerals Mission Area",
+      "crop_pixels": [
+        2100,
+        1200,
+        3124,
+        2224
+      ],
+      "license": "Public domain (USGS)",
+      "source_page": "https://www.usgs.gov/media/images/specularite",
+      "source_sha256": "a089854a1749d662c5d5a4816e2b28822bd2073b9eb143a201a684cf2f822aa9"
+    },
+    {
+      "author": "Rico Cilliers",
+      "license": "CC0",
+      "source_page": "https://polyhaven.com/a/boulder_01"
+    }
+  ],
+  "tile_core": [
+    512,
+    512
+  ],
+  "tile_order": [
+    "host",
+    "actual_banded_hematite",
+    "actual_specularite"
+  ]
+}
