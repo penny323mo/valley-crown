@@ -1,0 +1,83 @@
+name: Actual exact count6 paid warm trusted-down authority fixture
+'on':
+  push:
+    branches:
+    - main
+    paths:
+    - .github/vc-artifact/civic-crossroads-current-hex6-immutable-grouped-paid-warm-private-current-trusted-down/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-count6-paid-current-trusted-down
+  cancel-in-progress: false
+jobs:
+  actual-windows-live:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+      VC_COUNT: '6'
+      VC_VIEWPORT: 844x390
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - name: Exact immutable source and signed admission
+      shell: bash
+      run: 'set -euo pipefail
+
+        echo "6b908a85faddfd2dbe41df90133fac18249507f955331117a13d5adb51d588ec  .github/vc-artifact/civic-crossroads-current-hex6-immutable-grouped-paid-warm-private-current-trusted-down/stage1.sh"
+        | sha256sum -c -
+
+        bash ".github/vc-artifact/civic-crossroads-current-hex6-immutable-grouped-paid-warm-private-current-trusted-down/stage1.sh"
+
+        '
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Actual signed physical raw proof
+      shell: pwsh
+      run: '$ErrorActionPreference=''Stop''
+
+        $f=Join-Path $env:GITHUB_WORKSPACE ''.github/vc-artifact/civic-crossroads-current-hex6-immutable-grouped-paid-warm-private-current-trusted-down/stage2.ps1''
+
+        if ((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLowerInvariant() -ne ''a114eb142b07fb7bb7ad58016dd495c8a11df0c49340e72b0e1716530e2873ed'') {throw
+        ''Exact trusted-down fixture mismatch''}
+
+        & $f
+
+        if ($LASTEXITCODE -ne 0) {throw ''Actual strict physical proof HOLD''}
+
+        '
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: actual-count6-paid-warm-current-trusted-down
+        path: '${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stock-chrome.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-clock-canary/receipt.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-844-stable-compact-decoder/manifest.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-845-count6-explored/manifest.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.transport.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.log
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.exit
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/receipt.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.png
+
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-845-count6-explored/manifest.json
+
+          '
+        if-no-files-found: warn
+        retention-days: 7
+        compression-level: 3
