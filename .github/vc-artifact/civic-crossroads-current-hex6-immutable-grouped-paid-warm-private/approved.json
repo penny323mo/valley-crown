@@ -1,0 +1,58 @@
+{
+  "actual_568_unqualified": true,
+  "actual_cold_unqualified": true,
+  "actual_paid_warm_pending": true,
+  "actual_prior_568_hold": {
+    "actual_568_grouped_hold": true,
+    "actual_cold": false,
+    "actual_paid": false,
+    "artifact": 17948881432,
+    "checks": 31,
+    "job": 160908895864,
+    "receipt_sha256": "ad8e2b0875bec904ef3cd7deb803fc1b546c7709a475a5e303de558a6be81af6",
+    "run": 52035838492,
+    "sha256": "962355c3016113d42bdf1acc5124628cbaa1fa515fad38f3fcd92cd71ee4523c"
+  },
+  "actual_prior_grouped": [
+    {
+      "actualCostlessPhysicalExploredDriftObserved": false,
+      "actualNativeIntentOnly": true,
+      "artifact": 17948309591,
+      "bytes": 4749112,
+      "checks": 37,
+      "conclusion": "success",
+      "head": "cf94160a094af2e7c2ef5984d23398c2ff260613",
+      "job": 160908896064,
+      "receipt_sha256": "8a1d4f9dbc0650e62c5a8a1329ea4c0f555ed485651f54228ddb83755cf35a53",
+      "run": 52035838492,
+      "sha256": "f0425dc6a346f5dafb7753d299e72973fb2ee97c57de5a05417f3d6dd48a5ca1",
+      "viewport": 844
+    }
+  ],
+  "actual_raw_pending": true,
+  "actual_source_pin": {
+    "artifact": 17947837961,
+    "bytes": 111191882,
+    "conclusion": "success",
+    "head": "4b093b785d1db5ce0486e566146f244242ccf81d",
+    "independent_all_844_verified": true,
+    "inner_sha256": "12c320c62ce108b23ee7a562f3c09adf54f50780cac5a13b9025316c2ae3aa30",
+    "job": 160907461509,
+    "manifest_sha256": "37cc42e943a7936cdb831d1864f284ac5974ec54b12ef7eda6063401cba725b1",
+    "pck": {
+      "bytes": 57960340,
+      "sha256": "35b171843fdbb5cf117702e9bc93ffd74fe3f53349ed105594b0391ed646a422"
+    },
+    "receipt_sha256": "78397d4d36ddbca75f6222ba63c766d0d0fdb32cc42eb083096666ce0c5edc75",
+    "run": 52040376956,
+    "sha256": "29d871e60403fbdeed8b104fe7b7da761c32160c8263edd3e03d768faf821614"
+  },
+  "checksum_manifest_sha256": "18bcbb5f3010eb02293ad3bfce414b817b5cb4c8b93502a87f2b19b14aafc88f",
+  "count": 6,
+  "prior_grouped_proof_sha256": "720280ddd314ad444b19809d7b5415907099786cf801670277b98169e5cc444b",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-exact-hex6-immutable-grouped-paid-warm-private/1",
+  "workflow_sha256": "180e1e4126edb3bd946fc3e8341c76cc54e518f20ca59a9a207b72be6d30a57f"
+}
