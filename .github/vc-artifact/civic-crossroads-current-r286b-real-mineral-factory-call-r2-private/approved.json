@@ -1,0 +1,22 @@
+{
+  "actual_live": false,
+  "actual_only_candidate_factory_call_changed": true,
+  "actual_original_atlas_55_chunks_preserved": true,
+  "actual_prior_hold": {
+    "actual_baseline_normal_show_sha256": "4d36353d92e2da7eaf64dcb67758f31e33faa92a39c8f5813c2f26f54f4b8c3c",
+    "actual_candidate_rendered": false,
+    "artifact": 17945675387,
+    "bytes": 1575448,
+    "cause": "old synchronous function name persisted after new async factory import",
+    "job": 160883803038,
+    "receipt_sha256": "d8ea85a28ee2a4fee3488fb09dd2f896b74f6b6ca37753309973f57d47cf9e31",
+    "run": 52033033830,
+    "sha256": "ee99ac93f1b2b9212fe1f33e5576f040591e2cbf1e98d3b9c92c9d4502228fce"
+  },
+  "actual_signed_pending": true,
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-private-r286b-real-mineral-one-factory-call-only-retry/1",
+  "source_checksums_sha256": "c8d99e6e6183fd37f0526ffc8d5834137503ff7259f26ce8e175ceae4a9bed0c"
+}
