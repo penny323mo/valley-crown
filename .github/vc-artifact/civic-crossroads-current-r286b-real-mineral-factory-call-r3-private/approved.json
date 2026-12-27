@@ -1,0 +1,19 @@
+{
+  "actual_no_product_source_change": true,
+  "actual_original_r286b_factory_call_only_marker_sha256": "583fdf5a8e7eede7230610bd39c231fc05b7143645ae31d316a7570ec7bf6f82",
+  "actual_original_r286b_factory_call_only_sums_sha256": "c8d99e6e6183fd37f0526ffc8d5834137503ff7259f26ce8e175ceae4a9bed0c",
+  "actual_prior_prebrowser_hold": {
+    "actual_browser_attempted": false,
+    "artifact": 17944189852,
+    "bytes": 108771,
+    "cause": "new Bash marker path variable X overwrote existing 706 retry gate variable; exact missing prior-actual-scoped-hold.json in new directory",
+    "job": 160885879540,
+    "run": 52033676222,
+    "sha256": "dbdb0bc0d32a4f3ac58d5962ba4139e17927841b65bb6fad1a31b59bd733081e"
+  },
+  "actual_signed_pending": true,
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-private-r286b-real-mineral-async-call-bash-variable-collision-only-r3/1"
+}
