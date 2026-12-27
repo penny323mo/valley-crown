@@ -1,0 +1,542 @@
+{
+  "actual_archive": {
+    "bytes": 2382976,
+    "sha256": "ecefec862d01716d69a914e54e17303e32bf049d56f1160913ab7efc96f4b180"
+  },
+  "actual_artifact": 17949413513,
+  "actual_cpu_texture_readback_remains_zero": true,
+  "actual_foreground_wall_gap_scope": "Actual signed Windows WARP software-rendered callback wall, not per-frame GPU or iPhone device FPS. Stable tails slightly worse; moving median and P99/worst reduced; separate natural tick schedules retained.",
+  "actual_independent_raw_windows": {
+    "baseline": {
+      "actual_native_arrival": [
+        44,
+        -1
+      ],
+      "actual_native_move": [
+        44,
+        -1
+      ],
+      "actual_opening_png": {
+        "bytes": 413067,
+        "sha256": "159a7504f9a92d6f32b7ba86ed4e05461f45285914bcfd15fc6dbe65cb38986b"
+      },
+      "manifest": {
+        "bytes": 159043,
+        "sha256": "753a8c030424c93dbe7065a72be8e74600dcd8b67d8b9e504975fd47599449ac"
+      },
+      "receipt": {
+        "bytes": 2763741,
+        "sha256": "c10fb11a715a60c84f2464f3877357badf60531803af7559a989beaf99349a7a"
+      },
+      "windows": {
+        "moving": {
+          "actualRingCoverage": {
+            "actualDropped": 0,
+            "actualFifoCompletionOrder": true,
+            "actualFullMeasuredWindowRetained": true,
+            "actualInstrumentationOverheadIncluded": true,
+            "actualNewestRetainedEnd": 503635.20000000007,
+            "actualOldestRetainedEnd": 58228.40000000002,
+            "actualRetainedCount": 4054,
+            "actualSchema": "vc-private-source-stage-wall-clock-profile/1",
+            "observedReadClock": 503675.5,
+            "phase": "moving",
+            "windowEnd": 495303,
+            "windowStart": 391951.6
+          },
+          "actualVerifiedForegroundSampleCount": 24,
+          "actualVerifiedGetterCalls": {
+            "getBufferSubData": 459,
+            "getParameter": 50
+          },
+          "actualVerifiedRawCpuProfileSha256": "a630726ae63259e1d6d8ec0572c335f66096b0aab4ed52e1d75f3c04164bcb06",
+          "actualVerifiedRawStageRowsSha256": "54ba766240d5ca16469310548af368a40692bd388455ef76c2e9633ae6cda75b"
+        },
+        "stable": {
+          "actualRingCoverage": {
+            "actualDropped": 0,
+            "actualFifoCompletionOrder": true,
+            "actualFullMeasuredWindowRetained": true,
+            "actualInstrumentationOverheadIncluded": true,
+            "actualNewestRetainedEnd": 384305.9,
+            "actualOldestRetainedEnd": 58228.40000000002,
+            "actualRetainedCount": 3320,
+            "actualSchema": "vc-private-source-stage-wall-clock-profile/1",
+            "observedReadClock": 384313.30000000005,
+            "phase": "stable",
+            "windowEnd": 376364.80000000005,
+            "windowStart": 331366.1
+          },
+          "actualVerifiedForegroundSampleCount": 11,
+          "actualVerifiedGetterCalls": {
+            "getBufferSubData": 27,
+            "getParameter": 24
+          },
+          "actualVerifiedRawCpuProfileSha256": "1d623333d10d640af7882ce265553c1eb57fb57db3cddd47b299fa1493333d46",
+          "actualVerifiedRawStageRowsSha256": "723421db00ee87fd1eed8a9c5a97e22887005cd8cc393ae70aecbfe4f6db5fec"
+        }
+      }
+    },
+    "candidate": {
+      "actual_native_arrival": [
+        44,
+        -1
+      ],
+      "actual_native_move": [
+        44,
+        -1
+      ],
+      "actual_opening_png": {
+        "bytes": 413067,
+        "sha256": "159a7504f9a92d6f32b7ba86ed4e05461f45285914bcfd15fc6dbe65cb38986b"
+      },
+      "manifest": {
+        "bytes": 159043,
+        "sha256": "78b0dafe93190d1cdc607b2e05e1f2c55b3bba950dcf1acbcd4678bc37826976"
+      },
+      "receipt": {
+        "bytes": 2432348,
+        "sha256": "99f185c58a4a7f9751e4d9abb801075643c084c87d3cdbc7a5a50e43b7e0cc73"
+      },
+      "windows": {
+        "moving": {
+          "actualRingCoverage": {
+            "actualDropped": 8,
+            "actualFifoCompletionOrder": true,
+            "actualFullMeasuredWindowRetained": true,
+            "actualInstrumentationOverheadIncluded": true,
+            "actualNewestRetainedEnd": 531519.2000000001,
+            "actualOldestRetainedEnd": 90631.5,
+            "actualRetainedCount": 4096,
+            "actualSchema": "vc-private-source-stage-wall-clock-profile/1",
+            "observedReadClock": 531562.5000000001,
+            "phase": "moving",
+            "windowEnd": 523917.5000000001,
+            "windowStart": 423527.29999999993
+          },
+          "actualVerifiedForegroundSampleCount": 26,
+          "actualVerifiedGetterCalls": {
+            "getParameter": 54
+          },
+          "actualVerifiedRawCpuProfileSha256": "1a2d1ca7ae9f1609114188cb91b5a829f7a443e7d89c9109d320fe82a2e96518",
+          "actualVerifiedRawStageRowsSha256": "377e97fa2394a011b83f0dcea472ebbe9e1f8ea7017682ff64e94aabe72a155c"
+        },
+        "stable": {
+          "actualRingCoverage": {
+            "actualDropped": 0,
+            "actualFifoCompletionOrder": true,
+            "actualFullMeasuredWindowRetained": true,
+            "actualInstrumentationOverheadIncluded": true,
+            "actualNewestRetainedEnd": 412434.0000000001,
+            "actualOldestRetainedEnd": 89532.5,
+            "actualRetainedCount": 3294,
+            "actualSchema": "vc-private-source-stage-wall-clock-profile/1",
+            "observedReadClock": 412475.4,
+            "phase": "stable",
+            "windowEnd": 404750.5000000001,
+            "windowStart": 359986.79999999993
+          },
+          "actualVerifiedForegroundSampleCount": 11,
+          "actualVerifiedGetterCalls": {
+            "getParameter": 24
+          },
+          "actualVerifiedRawCpuProfileSha256": "b4a8f420cc78273c7be56449c1a89e351b91775d07494cb2a3fc73c1720674b3",
+          "actualVerifiedRawStageRowsSha256": "6b9170384ad3a91f49b80fa397f607797ed3b522771f896ca17f6ac20bee7fd5"
+        }
+      }
+    }
+  },
+  "actual_job": 160914579656,
+  "actual_native_outpost_buffer_readback_removed_measured_windows": true,
+  "actual_native_raw_input_parity_same_route": true,
+  "actual_pair": {
+    "actualCpuBackingEnabledBothArms": true,
+    "actualIndependentNaturalTickSchedules": true,
+    "actualMatchedWireEvidence": [
+      {
+        "actualCrossArmWireParityAdmittedOnlyAtMatchedTick": false,
+        "baselineFields": [
+          {
+            "bytes": 66049,
+            "name": "terrain.current_b64",
+            "sha256": "08e6007499ff609587e26efe54f5b0811125bb2e5b0b89393d943f89cf043386"
+          },
+          {
+            "bytes": 66049,
+            "name": "terrain.explored_b64",
+            "sha256": "e709314da1b4fa2c6c1caae46994bef1b1c0fb8abb8f316abed12f92cb46f708"
+          },
+          {
+            "bytes": 66049,
+            "name": "terrain.known_terrain_b64",
+            "sha256": "8e6c2fa9217cbbf0835464083a08cde391d34b82a118c57f61eb1d4c242052ab"
+          },
+          {
+            "bytes": 32760,
+            "name": "terrain_art_current.design_b64",
+            "sha256": "4dfb93d95881f685a29427a6162c221a8220f82f3da597c2961f4e3eb72bee10"
+          },
+          {
+            "bytes": 32760,
+            "name": "terrain_art_current.authority_b64",
+            "sha256": "5eae9f60877de0aa5443dd376af6d4ff3fa99fd70033ecd3b8c4940a1cdfc774"
+          },
+          {
+            "bytes": 294840,
+            "name": "terrain_art_current.road_b64",
+            "sha256": "6cc6996fd59545f903518062a1747e1cfd550321fcf33d98c2316c0ff5421db4"
+          },
+          {
+            "bytes": 294840,
+            "name": "terrain_art_current.court_b64",
+            "sha256": "80fc1e6e79758847d3d46d170da81b46a3a1e62690773d4c8e558fbcd24ee18c"
+          },
+          {
+            "bytes": 0,
+            "name": "native_ridge_art_current.data_b64",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 111,
+            "name": "outpost_stock_presentation",
+            "sha256": "ed082a2c482ab41f8a2b3393349308c7bbd8e9d6bc71cb78bf54afeb94cade92"
+          }
+        ],
+        "baselineTick": 59,
+        "candidateFields": [
+          {
+            "bytes": 66049,
+            "name": "terrain.current_b64",
+            "sha256": "ae738044280bf26cb19d5760da55e1a634021f342f0c6b905d5ca8b8ac83a7dd"
+          },
+          {
+            "bytes": 66049,
+            "name": "terrain.explored_b64",
+            "sha256": "2f847cf16d29c8e56cdcc210b1dfc322f3c4b287f33bcdabe6045a8a9d3e7e71"
+          },
+          {
+            "bytes": 66049,
+            "name": "terrain.known_terrain_b64",
+            "sha256": "3979356f0265bb58dcfab290ca4b41d8f0b7c859f7e45111d565fc7a62b01610"
+          },
+          {
+            "bytes": 32760,
+            "name": "terrain_art_current.design_b64",
+            "sha256": "4dfb93d95881f685a29427a6162c221a8220f82f3da597c2961f4e3eb72bee10"
+          },
+          {
+            "bytes": 32760,
+            "name": "terrain_art_current.authority_b64",
+            "sha256": "5eae9f60877de0aa5443dd376af6d4ff3fa99fd70033ecd3b8c4940a1cdfc774"
+          },
+          {
+            "bytes": 294840,
+            "name": "terrain_art_current.road_b64",
+            "sha256": "6cc6996fd59545f903518062a1747e1cfd550321fcf33d98c2316c0ff5421db4"
+          },
+          {
+            "bytes": 294840,
+            "name": "terrain_art_current.court_b64",
+            "sha256": "80fc1e6e79758847d3d46d170da81b46a3a1e62690773d4c8e558fbcd24ee18c"
+          },
+          {
+            "bytes": 0,
+            "name": "native_ridge_art_current.data_b64",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 111,
+            "name": "outpost_stock_presentation",
+            "sha256": "ed082a2c482ab41f8a2b3393349308c7bbd8e9d6bc71cb78bf54afeb94cade92"
+          }
+        ],
+        "candidateTick": 57,
+        "sameActorCell": true,
+        "sameActualTick": false,
+        "sameBank": true,
+        "sameNativeCameraView": true,
+        "sameNineWireDigests": false,
+        "stage": "actualInitialWireWitness"
+      },
+      {
+        "actualCrossArmWireParityAdmittedOnlyAtMatchedTick": false,
+        "baselineFields": [
+          {
+            "bytes": 66049,
+            "name": "terrain.current_b64",
+            "sha256": "1de10068196597c72551c685732f7d3f306820c43dc83f01f3e0f36254586cd9"
+          },
+          {
+            "bytes": 66049,
+            "name": "terrain.explored_b64",
+            "sha256": "098be2dd5d9b1b05b29cbf87eee852d20beda0d850ef8a770a5af254a8131b5c"
+          },
+          {
+            "bytes": 66049,
+            "name": "terrain.known_terrain_b64",
+            "sha256": "7efb339d41480f8dd12ac8285762e2e628b429999b51df504f8762eaa2514229"
+          },
+          {
+            "bytes": 32760,
+            "name": "terrain_art_current.design_b64",
+            "sha256": "de48c14b450d0444052f310d2bf3e5a29174fcc8974cc0c612b83759d2b1600a"
+          },
+          {
+            "bytes": 32760,
+            "name": "terrain_art_current.authority_b64",
+            "sha256": "ff77fd43ecf9fb4257fa62f6a7d15a769a669d169f4c6433a16778f041fa51c8"
+          },
+          {
+            "bytes": 294840,
+            "name": "terrain_art_current.road_b64",
+            "sha256": "00a0a4fab1e7ffca82c42e8e67369db72e07c798d67d4cde90ada332c485b9a2"
+          },
+          {
+            "bytes": 294840,
+            "name": "terrain_art_current.court_b64",
+            "sha256": "80fc1e6e79758847d3d46d170da81b46a3a1e62690773d4c8e558fbcd24ee18c"
+          },
+          {
+            "bytes": 0,
+            "name": "native_ridge_art_current.data_b64",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 1148,
+            "name": "outpost_stock_presentation",
+            "sha256": "a2ed13cdccabd92f144f9d3bd86ba7e83cd83555d1cb86580486daedc6a66ced"
+          }
+        ],
+        "baselineTick": 128,
+        "candidateFields": [
+          {
+            "bytes": 66049,
+            "name": "terrain.current_b64",
+            "sha256": "0f51089d3ef02cecb51198bdd6c9826993e1d4a0687b239e9463436eb077fc1e"
+          },
+          {
+            "bytes": 66049,
+            "name": "terrain.explored_b64",
+            "sha256": "74069a31858a899a3728a7b78dfd9181783f244384dc0a3b00426a02e1cbac87"
+          },
+          {
+            "bytes": 66049,
+            "name": "terrain.known_terrain_b64",
+            "sha256": "69eda94f62f7866a6f9dd22d4d59ef033edb693faecc1b3cfe5de342f1bd418f"
+          },
+          {
+            "bytes": 32760,
+            "name": "terrain_art_current.design_b64",
+            "sha256": "de48c14b450d0444052f310d2bf3e5a29174fcc8974cc0c612b83759d2b1600a"
+          },
+          {
+            "bytes": 32760,
+            "name": "terrain_art_current.authority_b64",
+            "sha256": "ff77fd43ecf9fb4257fa62f6a7d15a769a669d169f4c6433a16778f041fa51c8"
+          },
+          {
+            "bytes": 294840,
+            "name": "terrain_art_current.road_b64",
+            "sha256": "00a0a4fab1e7ffca82c42e8e67369db72e07c798d67d4cde90ada332c485b9a2"
+          },
+          {
+            "bytes": 294840,
+            "name": "terrain_art_current.court_b64",
+            "sha256": "80fc1e6e79758847d3d46d170da81b46a3a1e62690773d4c8e558fbcd24ee18c"
+          },
+          {
+            "bytes": 0,
+            "name": "native_ridge_art_current.data_b64",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 1148,
+            "name": "outpost_stock_presentation",
+            "sha256": "a2ed13cdccabd92f144f9d3bd86ba7e83cd83555d1cb86580486daedc6a66ced"
+          }
+        ],
+        "candidateTick": 131,
+        "sameActorCell": true,
+        "sameActualTick": false,
+        "sameBank": true,
+        "sameNativeCameraView": true,
+        "sameNineWireDigests": false,
+        "stage": "actualFinalWireWitness"
+      }
+    ],
+    "actualNoIPhoneOrGPUFrameTimeClaim": true,
+    "actualNoPaidNoStorageInThisScope": true,
+    "actualNoUniversalSpeedClaim": true,
+    "actualOnlyArmFileChanged": "vc-launch.js",
+    "actualOutpostCacheRawMovingBufferCalls": {
+      "actualPerNativeTickReductionMeasured": true,
+      "baseline": {
+        "calls": 459,
+        "callsPerNativeTick": 13.5,
+        "callsPerSecond": 4.441158997362395,
+        "throws": 0,
+        "wallMs": 79638.49999999953,
+        "wallMsPerNativeTick": 2342.308823529398
+      },
+      "candidate": {
+        "calls": 0,
+        "callsPerNativeTick": 0
+      }
+    },
+    "actualPriorNativeReadPixelsRemainZeroBothArms": true,
+    "actualSameCameraViewportRawMoveOriginAndDestination": true,
+    "actualSameOfficialPck": {
+      "bytes": 57971396,
+      "sha256": "4ed384218cf529d44fe04b14faec26df8f4759f1d427e3653c631ac26df22c86"
+    },
+    "actualWholeModelAcrossDifferentTicksNotClaimed": true,
+    "baseline": {
+      "actualReceiptSha256": "c10fb11a715a60c84f2464f3877357badf60531803af7559a989beaf99349a7a",
+      "moving": {
+        "actualCpuSampleCount": 11829,
+        "actualForegroundSampleCount": 24,
+        "actualFullStageRingWindowRetained": true,
+        "actualGLGetterCpuSelfSampledMs": {
+          "getBufferSubData": 80156.55700000016,
+          "getParameter": 57.327
+        },
+        "actualGLMethods": {
+          "getBufferSubData": {
+            "calls": 459,
+            "callsPerNativeTick": 13.5,
+            "callsPerSecond": 4.441158997362395,
+            "throws": 0,
+            "wallMs": 79638.49999999953,
+            "wallMsPerNativeTick": 2342.308823529398
+          },
+          "getParameter": {
+            "calls": 50,
+            "callsPerNativeTick": 1.4705882352941178,
+            "callsPerSecond": 0.48378638315494504,
+            "throws": 0,
+            "wallMs": 205.79999999981374,
+            "wallMsPerNativeTick": 6.05294117646511
+          }
+        },
+        "actualIntervalWallMs": 103351.40000000002,
+        "actualNoGPUFrameTimeClaim": true,
+        "actualPriorRingDroppedCount": 0,
+        "actualStageRingBoundarySha256": "4bb94a3ac1ceb4ef5c40db689aff921d52f64ac485c72fd50f6c7f9bb0985360",
+        "medianWallGapMs": 4199.350000000035,
+        "nativeTicks": 34,
+        "p99WallGapMs": 7629.79999999993,
+        "rawCpuProfileSha256": "a630726ae63259e1d6d8ec0572c335f66096b0aab4ed52e1d75f3c04164bcb06",
+        "rawStageRowsSha256": "54ba766240d5ca16469310548af368a40692bd388455ef76c2e9633ae6cda75b",
+        "worstWallGapMs": 7629.79999999993
+      },
+      "stable": {
+        "actualCpuSampleCount": 3010,
+        "actualForegroundSampleCount": 11,
+        "actualFullStageRingWindowRetained": true,
+        "actualGLGetterCpuSelfSampledMs": {
+          "getBufferSubData": 6784.002000000003,
+          "getParameter": 3730.949999999996
+        },
+        "actualGLMethods": {
+          "getBufferSubData": {
+            "calls": 27,
+            "callsPerNativeTick": 1.6875,
+            "callsPerSecond": 0.6000173338340876,
+            "throws": 0,
+            "wallMs": 3460.1000000002095,
+            "wallMsPerNativeTick": 216.2562500000131
+          },
+          "getParameter": {
+            "calls": 24,
+            "callsPerNativeTick": 1.5,
+            "callsPerSecond": 0.5333487411858556,
+            "throws": 0,
+            "wallMs": 3852.4000000000233,
+            "wallMsPerNativeTick": 240.77500000000146
+          }
+        },
+        "actualIntervalWallMs": 44998.70000000007,
+        "actualNoGPUFrameTimeClaim": true,
+        "actualPriorRingDroppedCount": 0,
+        "actualStageRingBoundarySha256": "6dcfdb6451c267968e9a7e64bac820f1451e879054b326a9f5dff778544243db",
+        "medianWallGapMs": 3721.0999999999767,
+        "nativeTicks": 16,
+        "p99WallGapMs": 6858.5,
+        "rawCpuProfileSha256": "1d623333d10d640af7882ce265553c1eb57fb57db3cddd47b299fa1493333d46",
+        "rawStageRowsSha256": "723421db00ee87fd1eed8a9c5a97e22887005cd8cc393ae70aecbfe4f6db5fec",
+        "worstWallGapMs": 6858.5
+      }
+    },
+    "candidate": {
+      "actualReceiptSha256": "99f185c58a4a7f9751e4d9abb801075643c084c87d3cdbc7a5a50e43b7e0cc73",
+      "moving": {
+        "actualCpuSampleCount": 5117,
+        "actualForegroundSampleCount": 26,
+        "actualFullStageRingWindowRetained": true,
+        "actualGLGetterCpuSelfSampledMs": {
+          "getParameter": 8058.740999999997
+        },
+        "actualGLMethods": {
+          "getParameter": {
+            "calls": 54,
+            "callsPerNativeTick": 1.5,
+            "callsPerSecond": 0.537901109869289,
+            "throws": 0,
+            "wallMs": 8075.300000000279,
+            "wallMsPerNativeTick": 224.31388888889666
+          }
+        },
+        "actualIntervalWallMs": 100390.20000000019,
+        "actualNoGPUFrameTimeClaim": true,
+        "actualPriorRingDroppedCount": 8,
+        "actualStageRingBoundarySha256": "806bcce9c1a01035429f623f2b49c30141268ff6a276c66b6e53f4a308152b57",
+        "medianWallGapMs": 3739.9000000000233,
+        "nativeTicks": 36,
+        "p99WallGapMs": 5433.300000000047,
+        "rawCpuProfileSha256": "1a2d1ca7ae9f1609114188cb91b5a829f7a443e7d89c9109d320fe82a2e96518",
+        "rawStageRowsSha256": "377e97fa2394a011b83f0dcea472ebbe9e1f8ea7017682ff64e94aabe72a155c",
+        "worstWallGapMs": 5433.300000000047
+      },
+      "stable": {
+        "actualCpuSampleCount": 2378,
+        "actualForegroundSampleCount": 11,
+        "actualFullStageRingWindowRetained": true,
+        "actualGLGetterCpuSelfSampledMs": {
+          "getBufferSubData": 153.12099999999998,
+          "getParameter": 4530.9240000000045
+        },
+        "actualGLMethods": {
+          "getParameter": {
+            "calls": 24,
+            "callsPerNativeTick": 1.6,
+            "callsPerSecond": 0.5361487097804672,
+            "throws": 0,
+            "wallMs": 4374.900000000605,
+            "wallMsPerNativeTick": 291.6600000000404
+          }
+        },
+        "actualIntervalWallMs": 44763.700000000186,
+        "actualNoGPUFrameTimeClaim": true,
+        "actualPriorRingDroppedCount": 0,
+        "actualStageRingBoundarySha256": "0145900f9d0d3a10853626990293cb8eb93f861eeae39813d3e579b57441fd5d",
+        "medianWallGapMs": 3756.399999999907,
+        "nativeTicks": 15,
+        "p99WallGapMs": 6970.90000000014,
+        "rawCpuProfileSha256": "b4a8f420cc78273c7be56449c1a89e351b91775d07494cb2a3fc73c1720674b3",
+        "rawStageRowsSha256": "6b9170384ad3a91f49b80fa397f607797ed3b522771f896ca17f6ac20bee7fd5",
+        "worstWallGapMs": 6970.90000000014
+      }
+    },
+    "public": false,
+    "schema": "vc-current-actual-native-outpost-cache-cold-union-same-pack-foreground-profile-pair/1"
+  },
+  "actual_pair_receipt": {
+    "bytes": 13869,
+    "sha256": "ae230b22fe3bdac484e1563b286131a0b447e9f9162fa557710f67d72c632d6d"
+  },
+  "actual_product_paid_and_cold_not_in_this_profile_pair": true,
+  "actual_run": 52042596107,
+  "actual_same_pck_only_cache_flag": true,
+  "public": false,
+  "schema": "vc-independent-actual-829-native-outpost-cache-cold-union-signed-browser-pair-R2/1"
+}
