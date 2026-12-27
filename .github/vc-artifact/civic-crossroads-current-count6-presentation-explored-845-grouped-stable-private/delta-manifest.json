@@ -1,0 +1,33 @@
+{
+  "actual_grouped_2p_primary_unchanged": true,
+  "actual_native_authority_and_assets_unchanged": true,
+  "actual_prior_6p844_receipt_sha256": "f8f4119084c3f3b7dd01d79f95de1c2a096a6e550e5578497bfa4c46072f16ff",
+  "actual_prior_native_requests": 0,
+  "actual_prior_transport_ages": [
+    4316,
+    9077
+  ],
+  "actual_product_world_paid_lifecycle_guard_unchanged": true,
+  "actual_signed_browser_pending": true,
+  "base_manifest": "37cc42e943a7936cdb831d1864f284ac5974ec54b12ef7eda6063401cba725b1",
+  "changes": {
+    "battle-console-count6-presentation-explored.mjs": {
+      "added": true,
+      "after": "1c0370f8945381be1e76c91f18865bc378771c4cee639870fa15f2195ca4d84f",
+      "before": "459b7bacca118a1b47a4c4e8d26cffe75523a0866e322afe83bbec48894c3d8c",
+      "bytes": 33463,
+      "prior_file": "battle-console-count-v2.mjs"
+    },
+    "hosted-integrate-count6-paid-v3.mjs": {
+      "added": false,
+      "after": "93e98b05ca2a03f808839d02a6dca776c33f9264b7a38eea8db32966e941c360",
+      "before": "c8842270ca650d294edf6dab21b1e013a9ae8f219fa528e90a963c18148f38a0",
+      "bytes": 11733,
+      "prior_file": "hosted-integrate-count6-paid-v3.mjs"
+    }
+  },
+  "private": true,
+  "public": false,
+  "schema": "vc-count6-costless-presentation-physical-explored-source/1",
+  "source_only": true
+}

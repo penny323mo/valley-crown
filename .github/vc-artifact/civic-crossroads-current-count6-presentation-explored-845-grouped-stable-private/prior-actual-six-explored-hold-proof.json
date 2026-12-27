@@ -1,0 +1,44 @@
+{
+  "actual_2_ui_independently_passed": true,
+  "actual_arms": [
+    {
+      "actual_ages": [
+        4316,
+        9077
+      ],
+      "actual_native_requests": 0,
+      "actual_physical_explored_drift": true,
+      "actual_plan_regrounded": true,
+      "actual_plan_to_down_explored_drift": false,
+      "actual_prior_checks_passed": 15,
+      "artifact": 17944783749,
+      "job": 160880044545,
+      "outer_sha256": "332847f5e63a713b4748ff47ddb3e314c8b96a93e8e335316a2790697502141c",
+      "receipt_sha256": "f8f4119084c3f3b7dd01d79f95de1c2a096a6e550e5578497bfa4c46072f16ff",
+      "viewport": 844
+    },
+    {
+      "actual_ages": [
+        9280,
+        9288
+      ],
+      "actual_native_requests": 0,
+      "actual_physical_explored_drift": false,
+      "actual_plan_regrounded": true,
+      "actual_plan_to_down_explored_drift": true,
+      "actual_prior_checks_passed": 15,
+      "artifact": 17945103899,
+      "job": 160880044269,
+      "outer_sha256": "59a460607ad0f01a7053cfc515dacfd688a3c2ddaa8a19df1f4b5f0f594398dd",
+      "receipt_sha256": "8967c7cc8b62d2e7c1a70d7f6378519a6952bf3144ad5df3163d1df8e7814392",
+      "viewport": 568
+    }
+  ],
+  "actual_both_6_arms_terminal": true,
+  "actual_head": "f9d9a7b93ac66930e0dce41b655564d34993fe74",
+  "actual_manifest": "37cc42e943a7936cdb831d1864f284ac5974ec54b12ef7eda6063401cba725b1",
+  "actual_prior_cold": false,
+  "actual_prior_paid": false,
+  "actual_run": 52031874429,
+  "schema": "vc-count6-prior-real-presentation-explored-hold/1"
+}

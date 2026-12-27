@@ -1,0 +1,115 @@
+name: Actual signed count6 costless physical explored native grouped rails
+'on':
+  push:
+    branches:
+    - main
+    paths:
+    - .github/vc-artifact/civic-crossroads-current-count6-presentation-explored-845-grouped-stable-private/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-811-count-private-static
+  cancel-in-progress: false
+jobs:
+  actual-windows-live:
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+        - count: 6
+          viewport: 844x390
+        - count: 6
+          viewport: 568x320
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+      VC_COUNT: ${{ matrix.count }}
+      VC_VIEWPORT: ${{ matrix.viewport }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - name: Exact prior official source reconstruction stage 1
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "a8b88b3bd5e481581d725de75044ab710c34bbe04c863c68a523a6c7bc91d68f  .github/vc-artifact/civic-crossroads-current-count6-presentation-explored-845-grouped-stable-private/prior-official-step-1-count6-explored.sh" | sha256sum -c -
+        bash ".github/vc-artifact/civic-crossroads-current-count6-presentation-explored-845-grouped-stable-private/prior-official-step-1-count6-explored.sh"
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TRANSFER_ID: '17908731345'
+        TRANSFER_SHA: df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c
+        MANIFEST_SHA: 18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb
+    - name: Exact prior official source reconstruction stage 2
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "6008c18827f83bbdb75032eb7ff5e52581ddd84dcb665d6bb3dee84853d3b7ef  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-2.sh" | sha256sum -c -
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-2.sh"
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TRANSFER_ID: '17908731345'
+        TRANSFER_SHA: df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c
+        MANIFEST_SHA: 18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb
+    - name: Exact prior official source reconstruction stage 3
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "08ff30b837e7143d3ade4ba79f65f672f574ff8478f0bfdd668fc1e682794473  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-3.sh" | sha256sum -c -
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-3.sh"
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Exact prior official source reconstruction stage 4
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "d8cefa565bfc80f42285b61856d8c3120c94373b0eeb4c27350db087be98219d  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-4.sh" | sha256sum -c -
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-4.sh"
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Exact prior official source reconstruction stage 5
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "ae8e0435a579d8424191226941d9d27f1a502a7c140970026b9a61cbf076d740  .github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-5.sh" | sha256sum -c -
+        bash ".github/vc-artifact/civic-crossroads-current-native-v3-ash-811-count-product-opening-private/prior-official-step-5.sh"
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Exact prior official source reconstruction stage 6
+      shell: pwsh
+      run: |
+        $ErrorActionPreference='Stop'
+        $f=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-current-count6-presentation-explored-845-grouped-stable-private/prior-official-step-6-count6-explored.ps1'
+        if ((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'db5795cc0d522cd2e97a398d8406a070eaa41cf7c9324c36988afa17131cc246') {throw 'Exact reconstruction script checksum HOLD'}
+        & $f
+        if ($LASTEXITCODE -ne 0) {throw 'Exact actual count static runner HOLD'}
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: civic-crossroads-count6-physical-explored-grouped-rails-${{ matrix.count }}-${{
+          matrix.viewport }}-not-public
+        path: |
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stock-chrome.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-clock-canary/receipt.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-final-811/actual-v3-ash-811-candidate-manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/count-product-832/manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-837-paid/manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-843-hex6-paid/manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-844-decoder-pool/manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-844-grouped-decoder/manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-844-stable-compact-decoder/manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-845-count6-explored/manifest.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.transport.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.log
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.exit
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/receipt.json
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.png
+        if-no-files-found: warn
+        retention-days: 7
+        compression-level: 3
