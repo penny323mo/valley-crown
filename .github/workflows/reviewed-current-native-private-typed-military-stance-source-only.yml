@@ -1,0 +1,44 @@
+name: Actual private current native typed military stance model and codec
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/current-native-private-typed-military-stance-source-only/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-native-private-typed-military-stance-source-only
+  cancel-in-progress: false
+jobs:
+  actual-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact marker, actual model source only and real controlled native stance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/current-native-private-typed-military-stance-source-only
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";printf '%s\n' '18c18c6ec7417c464ed675b3d893dfbe2469574e6383cfc7dd7861443910f60a  SHA256SUMS' 'fa184128ce7b013d6c44ba9cc3f1eaa58ab7e78154fa924c6c10cb8edc54ebf5  approved.json'|sha256sum -c -;sha256sum -c SHA256SUMS)
+          bash "$D/run-hosted.sh" "$D" "$RUNNER_TEMP/native-typed-military-stance"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-native-typed-military-stance-actual-source-private-not-public
+          path: |
+            ${{ runner.temp }}/native-typed-military-stance/*-meta.json
+            ${{ runner.temp }}/native-typed-military-stance/*-job.json
+            ${{ runner.temp }}/native-typed-military-stance/packer.log
+            ${{ runner.temp }}/native-typed-military-stance/parse.log
+            ${{ runner.temp }}/native-typed-military-stance/actual/receipt.json
+            ${{ runner.temp }}/native-typed-military-stance/actual/actual.log
+            ${{ runner.temp }}/native-typed-military-stance/actual/actual.exit
+          if-no-files-found: error
+          retention-days: 14
