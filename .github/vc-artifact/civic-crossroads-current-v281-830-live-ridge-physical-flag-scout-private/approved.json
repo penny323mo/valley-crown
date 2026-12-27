@@ -1,0 +1,47 @@
+{
+  "schema": "vc-private-830-actual-native-ridge-flag-physical-live-raw-scout-retreat/1",
+  "checksum_manifest_sha256": "2b146bdb4512a6d35408c6ff34eed7c102e1b58d5a87e0bc234370f5a524469b",
+  "actual_prior_829_manifest_sha256": "a732bde5ec3c565d38181db9acb3a5424ed57c15cc57f42f72b3b7687ea9672d",
+  "actual_expected_830_manifest_sha256": "aa419941aa90c8e2b99c661f9a90a54272ccad641f82aa49eefdab689476dc5a",
+  "actual_frozen_flag": {
+    "run": 52024183482,
+    "job": 160873493944,
+    "artifact": 17943847434,
+    "bytes": 1294665,
+    "outer_sha256": "e7838c645ac827ec712ad495f2ba78ca00a1ec1fc46060d12852c4770ebf1884",
+    "receipt_sha256": "ace1a8882ea38bed3dc08533599d7a478aabfebb6a0cb5ef58c9d4555d5f48dd",
+    "actual_native_tick": 418,
+    "source_triangles": 174,
+    "rendered_triangles": 196,
+    "current_support_cells": 5,
+    "noncurrent_support_cells": 2,
+    "changed_pixels": 248,
+    "outside_pixels": 0
+  },
+  "actual_prior_raw_R7": {
+    "run": 52020404769,
+    "job": 160843235138,
+    "artifact": 17941585314,
+    "receipt_sha256": "447e2ee7d44e8b88da661ea93898ce7eeaea53084f88f34014869a792e1e8356",
+    "accepted_minimap_requests": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "accepted_move_requests": [
+      5,
+      7,
+      9,
+      11
+    ],
+    "last_arrival": [
+      60,
+      39
+    ]
+  },
+  "private": true,
+  "public": false,
+  "publish": false,
+  "actual_live_raw_pending": true
+}
