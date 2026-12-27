@@ -1,0 +1,39 @@
+{
+  "actual_extra_gpu_contact_texture_bytes": 602112,
+  "actual_native_gameplay_unchanged": true,
+  "actual_new_geometry": false,
+  "actual_new_texture_source_bytes": 0,
+  "actual_runtime_candidate_pending": true,
+  "actual_source_manifest_sha256": "b0e1a3f7e03548c8e6601094220b850c490cd0ae2b20a2943f8ec02f0735bd2d",
+  "actual_visual_claim": false,
+  "private": true,
+  "public": false,
+  "schema": "vc-private-current-842-r287-settled-precinct-coherent-paid-cluster-source/1",
+  "source_files": {
+    "current-architecture-contact-r287.mjs": {
+      "bytes": 5620,
+      "prior_sha256": "aa57b0d6851ef815448c39409b723ed6942835d2af369ea03605cb4d61ecac39",
+      "sha256": "1e77d098b162fe061757e69927237dbd691bee39b66356c9d41f452b2526518c"
+    },
+    "current-terrain-pbr-r193-precinct-mature-grove.mjs": {
+      "bytes": 28355,
+      "prior_sha256": "f9e0b2079931f71ef39c7fcbf1cbc682c1ad0f5918ce25bcb3efad8c41a834c4",
+      "sha256": "7028ae261f51ccbe609fe0aecd306b46e96e61319da9ca09110004788df0a812"
+    },
+    "dynamic-battle-scene-cluster-precinct-observed.mjs": {
+      "bytes": 49113,
+      "prior_sha256": "17300e228fbd16c72cf7afed68b24fb2714f17094aeb647805ad5c32659042bc",
+      "sha256": "2db39e647d487c5961e57d606fefe6e62f10554d912d2aedd7551308853560d5"
+    },
+    "ground-precinct-raster.mjs": {
+      "bytes": 5899,
+      "prior_sha256": null,
+      "sha256": "2da0f1c173eaf752b1b6d7eeb820ad9188dafba8c86bf0e30c33c97d04c85a9f"
+    },
+    "live-directed-daylight-precinct-proof.mjs": {
+      "bytes": 8105,
+      "prior_sha256": "f286ed362d19fc020f3ed5c6b67b8fc31e70684b161cded13cfbfa7e149c460f",
+      "sha256": "ff3fecaac15e4dc81aee73de30c5b1b6c82b014b05b33fb6937bcd78b10f4e79"
+    }
+  }
+}
