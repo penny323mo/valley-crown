@@ -1,0 +1,57 @@
+{
+  "actual_artifact": 17945354552,
+  "actual_browser": false,
+  "actual_commit": "3838216e97b63b849720a68276392e11b0b01ee5",
+  "actual_current_compiled_native_replay": {
+    "bytes": 7204,
+    "sha256": "75fa4211dea0099cddbec947b20ed55d9cf2ba5cf4a123c6a195423c31a137d0"
+  },
+  "actual_expected_changed_gdc": [
+    "frontier_v15_civic_crossroads_product_district_contact.gdc",
+    "frontier_v21_crossroads_webgpu_bridge.gdc",
+    "frontier_v22_current_terrain_authority.gdc",
+    "frontier_v26_current_outpost_stock_presentation.gdc"
+  ],
+  "actual_job": 160891215006,
+  "actual_native_compiled": true,
+  "actual_native_compiled_all_exits_zero": true,
+  "actual_native_compiled_exit_count": 287,
+  "actual_notice_count": 22,
+  "actual_proof_artifact": 17946472633,
+  "actual_run": 52035312459,
+  "actual_scene_count": 46,
+  "actual_source_manifest_sha256": "c36f33d491b552267162f469e36588d3d5c411b176e06a8a807a03f2afcc8d00",
+  "actual_uid_count": 849,
+  "actual_unchanged_pck_rows": 1757,
+  "cache_application": {
+    "bytes": 10178,
+    "sha256": "ef966006ef7cef79f2c5f83cf67dfec93c6f715b8b9a6120ca807e5842240a44"
+  },
+  "inner": {
+    "bytes": 66751036,
+    "sha256": "352e7eac92555be3f9b19f1d184e15e1ecc0b882b5d8f82335f22a78735ee650"
+  },
+  "outer": {
+    "bytes": 67485359,
+    "sha256": "33635bb7f6388cb8e8307ad654185cf34c0b9d1c872388db0b0bbacc5c46df28"
+  },
+  "pack": {
+    "bytes": 57966084,
+    "sha256": "122768d8a6d22dbe4e3db09b32bc93d886a07d54961d679a7574b0d578b368fc"
+  },
+  "pack_audit": {
+    "bytes": 340109,
+    "sha256": "caf71423eb8d85bfaf503f2c0c6ec52510f8e47940349ed0d4af74fd50cb0460"
+  },
+  "proof_outer": {
+    "bytes": 161970,
+    "sha256": "06ce5afb3624f0c6eb1e1d4136e775b4d56c760c8f051758599bb45e0ad6b971"
+  },
+  "public": false,
+  "publish": false,
+  "reference_audit": {
+    "bytes": 383466,
+    "sha256": "481a43a83db2a313c76c7d81f0ec0e180dfac059be913c9952a548d25f59a892"
+  },
+  "schema": "vc-private-current-native-readback-observer-official-actual/1"
+}
