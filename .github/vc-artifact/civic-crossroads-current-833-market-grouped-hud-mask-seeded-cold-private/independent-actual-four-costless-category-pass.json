@@ -1,0 +1,616 @@
+{
+  "schema": "vc-independent-actual-four-costless-category-only/1",
+  "run": 52020298685,
+  "job": 160842853423,
+  "artifact": 17940057631,
+  "commit": "a7bf1420a5052b76181a6dd3f94fd4a8292ffc5e",
+  "actual_scope": "Four-player 844x390 Windows signed Chrome WebGPU exact one costless train category; no paid or public scope. Current fog and bank did not drift in this actual gesture; six-player drift proof remains distinct.",
+  "base_manifest_file_keys": [
+    "actual_5_role_source_art_v2_native_and_frozen_gpu_qualified",
+    "actual_ash_current_scope",
+    "actual_ash_detached_daylight_proof_sha256",
+    "actual_ash_live_browser_pending",
+    "actual_ash_source_catalog_sha256",
+    "actual_changed",
+    "actual_cold_startup_seeded_receipt_sha256",
+    "actual_cold_startup_seeded_repair_qualified",
+    "actual_complete_storehouse_detached_gpu_proof_sha256",
+    "actual_complete_storehouse_detached_gpu_receipt_sha256",
+    "actual_complete_storehouse_gpu_qualified",
+    "actual_complete_storehouse_integrated_browser_pending",
+    "actual_complete_storehouse_live_gameplay",
+    "actual_complete_storehouse_native_source_qualified",
+    "actual_completed_storehouse_overlay_sha256",
+    "actual_constructor_gpu_pending",
+    "actual_current_2_6_three_browser_pending",
+    "actual_current_integrated_art_live_pending",
+    "actual_current_live_native_independent_pin_sha256",
+    "actual_current_live_native_official_pack",
+    "actual_current_live_native_pck_sha256",
+    "actual_current_live_scope",
+    "actual_current_native_outpost_stock_live_pending",
+    "actual_current_native_ridge_frozen_proof_sha256",
+    "actual_current_native_ridge_live_pending",
+    "actual_current_native_ridge_native_reference_sha256",
+    "actual_current_native_ridge_official_audit_sha256",
+    "actual_current_native_ridge_official_pack",
+    "actual_current_own_visible_build_reply_source_only",
+    "actual_flag_changed",
+    "actual_flag_factory_native_claim_pending",
+    "actual_flag_factory_source_verified",
+    "actual_flag_family_browser_pending",
+    "actual_flag_new",
+    "actual_garrison_detail_frozen_visual_admitted",
+    "actual_integrated_browser_pending",
+    "actual_integrated_touch_v3_live_pending",
+    "actual_live_gpu_pending",
+    "actual_merged_integrated_browser_pending",
+    "actual_narrow_native_independent_pin_sha256",
+    "actual_native_construction_progress_art_opt_in",
+    "actual_native_guard_pck_sha256",
+    "actual_native_paid_route_audit_sha256",
+    "actual_native_stage_frozen_artifact_id",
+    "actual_native_stage_frozen_artifact_outer_sha256",
+    "actual_native_stage_frozen_receipt_sha256",
+    "actual_native_stage_frozen_webgpu_verified",
+    "actual_native_stage_integrated_browser_pending",
+    "actual_native_stage_official_independent_pin_sha256",
+    "actual_native_stage_texture_manifest_sha256",
+    "actual_native_stage_transport_pck_sha256",
+    "actual_native_subtype_pck_sha256",
+    "actual_native_v3_frozen_gpu_receipts",
+    "actual_new",
+    "actual_new_source_added",
+    "actual_new_source_changed",
+    "actual_original_warden_hall_detached_proof_sha256",
+    "actual_original_warden_hall_frozen_pair_qualified",
+    "actual_original_warden_hall_live_pending",
+    "actual_original_warden_hall_market_quality_admitted",
+    "actual_original_warden_hall_v2_detached_proof_sha256",
+    "actual_original_warden_hall_v2_frozen_pair_qualified",
+    "actual_original_warden_hall_v2_live_pending",
+    "actual_prior_706_source_closure_sha256",
+    "actual_prior_717_manifest_sha256",
+    "actual_prior_807_manifest_sha256",
+    "actual_prior_810_manifest_sha256",
+    "actual_prior_811_manifest_sha256",
+    "actual_prior_touch_v3_build_evidence_closure_sha256",
+    "actual_prior_v25_800_manifest_sha256",
+    "actual_prior_v3_ash_800_manifest_sha256",
+    "actual_qualified_touch_v3_lifecycle_isolated",
+    "actual_route_subtype_donor_pending",
+    "actual_same_profile_cold_persistence_pending",
+    "actual_stage_changed",
+    "actual_stage_native_transport_audit_sha256",
+    "actual_stage_new",
+    "actual_terrain_ecotone_frozen_visual_admitted",
+    "actual_two_source_native_close_independent_pin_sha256",
+    "actual_two_source_native_pck_sha256",
+    "actual_two_source_official_reference_pack",
+    "actual_v3_merged_integrated_browser_pending",
+    "actual_v3_native_independent_pin_sha256",
+    "actual_v3_native_official_pack",
+    "file_count",
+    "files",
+    "payload_bytes",
+    "public",
+    "publish",
+    "schema"
+  ],
+  "new_manifest_file_keys": [
+    "actual_5_role_source_art_v2_native_and_frozen_gpu_qualified",
+    "actual_6p568_prior_exact_module_live_artifact",
+    "actual_ash_current_scope",
+    "actual_ash_detached_daylight_proof_sha256",
+    "actual_ash_live_browser_pending",
+    "actual_ash_source_catalog_sha256",
+    "actual_category_four_port_source_only_pending",
+    "actual_category_same_module_actual_6p568_qualified",
+    "actual_category_scope",
+    "actual_changed",
+    "actual_cold_startup_seeded_receipt_sha256",
+    "actual_cold_startup_seeded_repair_qualified",
+    "actual_complete_storehouse_detached_gpu_proof_sha256",
+    "actual_complete_storehouse_detached_gpu_receipt_sha256",
+    "actual_complete_storehouse_gpu_qualified",
+    "actual_complete_storehouse_integrated_browser_pending",
+    "actual_complete_storehouse_live_gameplay",
+    "actual_complete_storehouse_native_source_qualified",
+    "actual_completed_storehouse_overlay_sha256",
+    "actual_constructor_gpu_pending",
+    "actual_current_2_6_three_browser_pending",
+    "actual_current_integrated_art_live_pending",
+    "actual_current_live_native_independent_pin_sha256",
+    "actual_current_live_native_official_pack",
+    "actual_current_live_native_pck_sha256",
+    "actual_current_live_scope",
+    "actual_current_native_outpost_stock_live_pending",
+    "actual_current_native_ridge_frozen_proof_sha256",
+    "actual_current_native_ridge_live_pending",
+    "actual_current_native_ridge_native_reference_sha256",
+    "actual_current_native_ridge_official_audit_sha256",
+    "actual_current_native_ridge_official_pack",
+    "actual_current_own_visible_build_reply_source_only",
+    "actual_flag_changed",
+    "actual_flag_factory_native_claim_pending",
+    "actual_flag_factory_source_verified",
+    "actual_flag_family_browser_pending",
+    "actual_flag_new",
+    "actual_garrison_detail_frozen_visual_admitted",
+    "actual_integrated_browser_pending",
+    "actual_integrated_category_browser_pending",
+    "actual_integrated_touch_v3_live_pending",
+    "actual_live_gpu_pending",
+    "actual_merged_integrated_browser_pending",
+    "actual_narrow_native_independent_pin_sha256",
+    "actual_native_construction_progress_art_opt_in",
+    "actual_native_guard_pck_sha256",
+    "actual_native_paid_route_audit_sha256",
+    "actual_native_stage_frozen_artifact_id",
+    "actual_native_stage_frozen_artifact_outer_sha256",
+    "actual_native_stage_frozen_receipt_sha256",
+    "actual_native_stage_frozen_webgpu_verified",
+    "actual_native_stage_integrated_browser_pending",
+    "actual_native_stage_official_independent_pin_sha256",
+    "actual_native_stage_texture_manifest_sha256",
+    "actual_native_stage_transport_pck_sha256",
+    "actual_native_subtype_pck_sha256",
+    "actual_native_v3_frozen_gpu_receipts",
+    "actual_new",
+    "actual_new_source_added",
+    "actual_new_source_changed",
+    "actual_no_native_or_paid_guard_change",
+    "actual_original_warden_hall_detached_proof_sha256",
+    "actual_original_warden_hall_frozen_pair_qualified",
+    "actual_original_warden_hall_live_pending",
+    "actual_original_warden_hall_market_quality_admitted",
+    "actual_original_warden_hall_v2_detached_proof_sha256",
+    "actual_original_warden_hall_v2_frozen_pair_qualified",
+    "actual_original_warden_hall_v2_live_pending",
+    "actual_prior_706_source_closure_sha256",
+    "actual_prior_717_manifest_sha256",
+    "actual_prior_807_manifest_sha256",
+    "actual_prior_810_manifest_sha256",
+    "actual_prior_811_manifest_sha256",
+    "actual_prior_touch_v3_build_evidence_closure_sha256",
+    "actual_prior_v25_800_manifest_sha256",
+    "actual_prior_v3_ash_800_manifest_sha256",
+    "actual_qualified_touch_v3_lifecycle_isolated",
+    "actual_route_subtype_donor_pending",
+    "actual_same_profile_cold_persistence_pending",
+    "actual_single_category_changed",
+    "actual_stage_changed",
+    "actual_stage_native_transport_audit_sha256",
+    "actual_stage_new",
+    "actual_terrain_ecotone_frozen_visual_admitted",
+    "actual_two_source_native_close_independent_pin_sha256",
+    "actual_two_source_native_pck_sha256",
+    "actual_two_source_official_reference_pack",
+    "actual_v3_merged_integrated_browser_pending",
+    "actual_v3_native_independent_pin_sha256",
+    "actual_v3_native_official_pack",
+    "file_count",
+    "files",
+    "payload_bytes",
+    "prior_exact_manifest",
+    "public",
+    "publish",
+    "schema"
+  ],
+  "base_sha": "a732bde5ec3c565d38181db9acb3a5424ed57c15cc57f42f72b3b7687ea9672d",
+  "new_sha": "3b42c49e29dc7ec43f038dbbc5fa453d7b7c39233d80f3b314e7e5fb17f9bb25",
+  "module_sha": "8b1494357a6acb3040da1864078e30f48d5445ec15241959d4c80934ccd48756",
+  "proof": {
+    "archive": {
+      "bytes": 2175404,
+      "sha256": "f1169995e23e0ada330743f1e87a9bf322954a64defd68df3100a26303463af1"
+    },
+    "receipt": {
+      "bytes": 4979367,
+      "sha256": "3b09a7b6f98c4f31d523e7b1b2c39a1589656d99d56c94642f0448da54146aa6"
+    },
+    "flags": {
+      "waitError": null,
+      "actualPhysicalAcceptedOnce": true,
+      "actualCurrentFogChangedBetweenEndpoints": false,
+      "actualBankChangedBetweenEndpoints": false,
+      "actualExploredUnchanged": true,
+      "actualNoPaidNoStorageMutation": true,
+      "actualNoRepeat": true
+    },
+    "source": "3b42c49e29dc7ec43f038dbbc5fa453d7b7c39233d80f3b314e7e5fb17f9bb25",
+    "pck": "391e98def1b00b24b50e896b5ded461d1e1a13d81460683f1869fe6739c2d4b0",
+    "terminal": {
+      "events": [
+        {
+          "type": "pointerdown",
+          "trusted": true,
+          "pointerType": "touch",
+          "pointerId": 9,
+          "primary": true,
+          "point": [
+            455,
+            319
+          ],
+          "ms": 1798325688844,
+          "age": 6038,
+          "sameButton": true,
+          "coreSame": true,
+          "currentPairCoherent": true,
+          "nativeBank": [
+            131,
+            134,
+            32
+          ],
+          "nativeFog": "214463d9e98117877d92b897acdc0efa3e0f751a6b7d9a1c8ec13be7c2cf3574",
+          "nativeExplored": "e262eb6e54e3abc8bee3491db2f78001e607dd790026a851d126dc0571ae7629",
+          "sequence": 694,
+          "tick": 92,
+          "requestCount": 4
+        },
+        {
+          "type": "pointerup",
+          "trusted": true,
+          "pointerType": "touch",
+          "pointerId": 9,
+          "primary": true,
+          "point": [
+            455,
+            319
+          ],
+          "ms": 1798325688862,
+          "age": 6056,
+          "sameButton": true,
+          "coreSame": true,
+          "currentPairCoherent": true,
+          "nativeBank": [
+            131,
+            134,
+            32
+          ],
+          "nativeFog": "214463d9e98117877d92b897acdc0efa3e0f751a6b7d9a1c8ec13be7c2cf3574",
+          "nativeExplored": "e262eb6e54e3abc8bee3491db2f78001e607dd790026a851d126dc0571ae7629",
+          "sequence": 694,
+          "tick": 92,
+          "requestCount": 4
+        },
+        {
+          "type": "click",
+          "trusted": true,
+          "pointerType": "touch",
+          "pointerId": 9,
+          "primary": false,
+          "point": [
+            455,
+            319
+          ],
+          "ms": 1798325691887,
+          "age": 9081,
+          "sameButton": false,
+          "coreSame": false,
+          "currentPairCoherent": true,
+          "nativeBank": [
+            131,
+            134,
+            32
+          ],
+          "nativeFog": "214463d9e98117877d92b897acdc0efa3e0f751a6b7d9a1c8ec13be7c2cf3574",
+          "nativeExplored": "e262eb6e54e3abc8bee3491db2f78001e607dd790026a851d126dc0571ae7629",
+          "sequence": 697,
+          "tick": 93,
+          "requestCount": 5
+        }
+      ],
+      "requests": [
+        {
+          "kind": "ui-routed-request",
+          "type": "command",
+          "request_id": 5,
+          "token": "button:281672681978",
+          "action": "train"
+        }
+      ],
+      "replies": [
+        {
+          "request_id": 5,
+          "session": 1,
+          "accepted": true,
+          "reason": "routed_native_input",
+          "selected": [
+            8
+          ],
+          "tick": 92,
+          "sequence": 695,
+          "currentBuildEvidence": {
+            "schema": "vc-current-own-visible-build-reply/1",
+            "session": 1,
+            "tick": 92,
+            "sequence": 695,
+            "bank": [
+              131,
+              134,
+              32
+            ],
+            "ownVisibleSites": [],
+            "currentPlacementPreview": null
+          }
+        }
+      ],
+      "nativeRows": [
+        {
+          "action": "build",
+          "label": "建造",
+          "method": "set_deck_category",
+          "rect": [
+            536.947814941406,
+            346.153839111328,
+            148.075820922852,
+            60.9230728149414
+          ],
+          "token": "button:281555241459"
+        },
+        {
+          "action": "train",
+          "label": "訓練",
+          "method": "set_deck_category",
+          "rect": [
+            690.947814941406,
+            346.153839111328,
+            148.075820922852,
+            60.9230728149414
+          ],
+          "token": "button:281672681978"
+        },
+        {
+          "action": "economy",
+          "label": "資源",
+          "method": "set_deck_category",
+          "rect": [
+            844.947814941406,
+            346.153839111328,
+            148.075820922852,
+            60.9230728149414
+          ],
+          "token": "button:281790122497"
+        },
+        {
+          "action": "deck_close",
+          "label": "指令 -",
+          "method": "presentation_control",
+          "rect": [
+            998.947814941406,
+            346.153839111328,
+            148.075820922852,
+            60.9230728149414
+          ],
+          "token": "button:281924340233:presentation:a35e5954356762123b4fcc153b022292311f765a2e9a8df984c49cdd8a07a8c0"
+        },
+        {
+          "action": "spear",
+          "label": "長槍兵",
+          "method": "command",
+          "rect": [
+            536.947814941406,
+            409.846160888672,
+            200.663497924805,
+            110.769226074219
+          ],
+          "token": "button:288551340689"
+        },
+        {
+          "action": "bow",
+          "label": "弓兵",
+          "method": "command",
+          "rect": [
+            742.947814941406,
+            409.846160888672,
+            200.663497924805,
+            110.769226074219
+          ],
+          "token": "button:289541196463"
+        },
+        {
+          "action": "horse",
+          "label": "騎兵",
+          "method": "command",
+          "rect": [
+            948.947814941406,
+            409.846160888672,
+            200.663497924805,
+            110.769226074219
+          ],
+          "token": "button:290531052235"
+        }
+      ],
+      "shownRows": [
+        {
+          "action": "build",
+          "label": "建造",
+          "method": "set_deck_category",
+          "rect": [
+            536.947814941406,
+            346.153839111328,
+            148.075820922852,
+            60.9230728149414
+          ],
+          "token": "button:281555241459"
+        },
+        {
+          "action": "train",
+          "label": "訓練",
+          "method": "set_deck_category",
+          "rect": [
+            690.947814941406,
+            346.153839111328,
+            148.075820922852,
+            60.9230728149414
+          ],
+          "token": "button:281672681978"
+        },
+        {
+          "action": "economy",
+          "label": "資源",
+          "method": "set_deck_category",
+          "rect": [
+            844.947814941406,
+            346.153839111328,
+            148.075820922852,
+            60.9230728149414
+          ],
+          "token": "button:281790122497"
+        },
+        {
+          "action": "deck_close",
+          "label": "指令 -",
+          "method": "presentation_control",
+          "rect": [
+            998.947814941406,
+            346.153839111328,
+            148.075820922852,
+            60.9230728149414
+          ],
+          "token": "button:281924340233:presentation:a35e5954356762123b4fcc153b022292311f765a2e9a8df984c49cdd8a07a8c0"
+        },
+        {
+          "action": "spear",
+          "label": "長槍兵",
+          "method": "command",
+          "rect": [
+            536.947814941406,
+            409.846160888672,
+            200.663497924805,
+            110.769226074219
+          ],
+          "token": "button:288551340689"
+        },
+        {
+          "action": "bow",
+          "label": "弓兵",
+          "method": "command",
+          "rect": [
+            742.947814941406,
+            409.846160888672,
+            200.663497924805,
+            110.769226074219
+          ],
+          "token": "button:289541196463"
+        },
+        {
+          "action": "horse",
+          "label": "騎兵",
+          "method": "command",
+          "rect": [
+            948.947814941406,
+            409.846160888672,
+            200.663497924805,
+            110.769226074219
+          ],
+          "token": "button:290531052235"
+        }
+      ],
+      "bank": [
+        131,
+        134,
+        32
+      ],
+      "selected": [
+        8
+      ],
+      "facility": -1,
+      "pending": "",
+      "session": 1,
+      "sequence": 703,
+      "shownSequence": 703,
+      "actorIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "siteIds": [],
+      "backend": "webgpu",
+      "missing": [],
+      "fallback": false,
+      "fatal": false
+    },
+    "screens": [
+      {
+        "file": "03-actual-costless-category-before.png",
+        "sha256": "09df88cff572fffbe0e5a822e07b04ee7222e2b4ae10b3af1dd8d8ec7c6b1ed3",
+        "bytes": 348181,
+        "actualOriginalPng": true,
+        "actualCanvasPixels": {
+          "colors": 134,
+          "dark_fraction": 0,
+          "light_fraction": 0,
+          "sample_count": 5957
+        },
+        "after": {
+          "session": 1,
+          "sequence": 686,
+          "nativeSequence": 686,
+          "tick": 87,
+          "backend": "webgpu"
+        },
+        "exactSamePacket": false
+      },
+      {
+        "file": "04-actual-costless-category-after.png",
+        "sha256": "b67cb7d27cda720e2f66870f6ac3092580891e0c515d87207966d50cfccad377",
+        "bytes": 349904,
+        "actualOriginalPng": true,
+        "actualCanvasPixels": {
+          "colors": 133,
+          "dark_fraction": 0,
+          "light_fraction": 0,
+          "sample_count": 5957
+        },
+        "after": {
+          "session": 1,
+          "sequence": 725,
+          "nativeSequence": 725,
+          "tick": 112,
+          "backend": "webgpu"
+        },
+        "exactSamePacket": false
+      }
+    ],
+    "selection": {
+      "plan": {
+        "id": 8,
+        "kind": "spear",
+        "mode": "idle",
+        "world": [
+          51,
+          0,
+          3.40000009536743
+        ],
+        "css": [
+          426,
+          318
+        ],
+        "logical": [
+          589.5355450236967,
+          440.3076923076923
+        ],
+        "session": 1,
+        "sequence": 614,
+        "tick": 40,
+        "priorCount": 2,
+        "passiveCount": 0,
+        "priorSelected": [],
+        "priorFacility": -1,
+        "anchor": 1798325571760
+      },
+      "selected": [
+        8
+      ]
+    },
+    "served_count": 233
+  }
+}
