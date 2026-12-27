@@ -1,0 +1,49 @@
+name: Actual private current native typed military stance title UI slot cold
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/current-native-private-typed-military-stance-title-ui-slot-source-only/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-native-private-typed-military-stance-title-ui-slot-source-only
+  cancel-in-progress: false
+jobs:
+  actual-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact marker, actual model source only and real controlled native stance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/current-native-private-typed-military-stance-title-ui-slot-source-only
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";printf '%s\n' '78823fb10324d257ff39432020cb4b1200fd05a1b7b5f1d4dfcff5b94190d4b9  SHA256SUMS' '6fed5a925357ec15c02066cb3060e4034e6fe6f6a382c992c28bd47615a5943d  approved.json'|sha256sum -c -;sha256sum -c SHA256SUMS)
+          bash "$D/run-hosted.sh" "$D" "$RUNNER_TEMP/native-typed-military-stance-title-ui-slot"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-native-typed-military-stance-title-ui-slot-actual-source-private-not-public
+          path: |
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot/*-meta.json
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot/*-job.json
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot/packer.log
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot/parse.log
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot/actual/write/receipt.json
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot/actual/write/actual.log
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot/actual/write/actual.exit
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot/actual/write/*.png
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot/actual/cold/receipt.json
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot/actual/cold/actual.log
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot/actual/cold/actual.exit
+            ${{ runner.temp }}/native-typed-military-stance-title-ui-slot/actual/cold/*.png
+          if-no-files-found: error
+          retention-days: 14
