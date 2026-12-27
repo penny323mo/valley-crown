@@ -1,0 +1,122 @@
+{
+  "actual_568_unqualified": true,
+  "actual_cold_unqualified": true,
+  "actual_current_trusted_down_only": true,
+  "actual_paid_warm_pending": true,
+  "actual_predispatch_only_retry": true,
+  "actual_prior_568_hold": {
+    "actual_568_grouped_hold": true,
+    "actual_cold": false,
+    "actual_paid": false,
+    "artifact": 17948881432,
+    "checks": 31,
+    "job": 160908895864,
+    "receipt_sha256": "ad8e2b0875bec904ef3cd7deb803fc1b546c7709a475a5e303de558a6be81af6",
+    "run": 52035838492,
+    "sha256": "962355c3016113d42bdf1acc5124628cbaa1fa515fad38f3fcd92cd71ee4523c"
+  },
+  "actual_prior_grouped": [
+    {
+      "actualCostlessPhysicalExploredDriftObserved": false,
+      "actualNativeIntentOnly": true,
+      "artifact": 17948309591,
+      "bytes": 4749112,
+      "checks": 37,
+      "conclusion": "success",
+      "head": "cf94160a094af2e7c2ef5984d23398c2ff260613",
+      "job": 160908896064,
+      "receipt_sha256": "8a1d4f9dbc0650e62c5a8a1329ea4c0f555ed485651f54228ddb83755cf35a53",
+      "run": 52035838492,
+      "sha256": "f0425dc6a346f5dafb7753d299e72973fb2ee97c57de5a05417f3d6dd48a5ca1",
+      "viewport": 844
+    }
+  ],
+  "actual_prior_predispatch_hold": {
+    "actual_bank_before": [
+      139,
+      158,
+      56
+    ],
+    "actual_bank_refresh": [
+      139,
+      166,
+      56
+    ],
+    "actual_cell": [
+      84,
+      -8
+    ],
+    "actual_cold": false,
+    "actual_earlier_checks": 18,
+    "actual_paid": false,
+    "actual_paid_pending_armed": true,
+    "actual_prior_native_replies": 0,
+    "actual_prior_native_requests": 0,
+    "actual_prior_physical_blocked": true,
+    "actual_worker": 7,
+    "artifact": 17949274059,
+    "bytes": 4012237,
+    "job": 160914983064,
+    "receipt_sha256": "eecb7a5fab8d7746858da82c56beb2061e01287ebfd68b2a71ba08ba4c78e752",
+    "run": 52042721674,
+    "sha256": "0c217f5d1c296af8437f417a76fcc0b3572a9b937d4e41a61c713ac129cc9990"
+  },
+  "actual_prior_predispatch_hold_sha256": "269e247508266e0ecb12aa7f7e2a0a37997f7cebfe539d843fb7c1bd870eb9e2",
+  "actual_prior_trusted_down_hold": {
+    "actual_artifact": 17950728159,
+    "actual_at_down_bank": [
+      139,
+      166,
+      56
+    ],
+    "actual_before_bank": [
+      139,
+      158,
+      56
+    ],
+    "actual_center": [
+      84,
+      -8
+    ],
+    "actual_cold": false,
+    "actual_down_age_ms": 14334,
+    "actual_down_up_exact_bank": true,
+    "actual_job": 160923673333,
+    "actual_outer_sha256": "b7b1b6d66c8b7a4998fd530119410dea2b6cec16f79dd3ddd2bb73f4025d8bdc",
+    "actual_paid": false,
+    "actual_prior_native_replies": 0,
+    "actual_prior_native_requests": 0,
+    "actual_prior_physical_occurred": true,
+    "actual_receipt_sha256": "3e362475c4c23c426da58775bf03452e6d27917002e713e29e47416ffad6a40b",
+    "actual_run": 52045400118,
+    "actual_up_age_ms": 14337,
+    "actual_worker": 7
+  },
+  "actual_prior_trusted_down_hold_sha256": "b6a64d2dba0f3c92baa9cb4193b38302e1af841b69f90b6ebe67926a9b5d7616",
+  "actual_raw_pending": true,
+  "actual_source_pin": {
+    "artifact": 17947837961,
+    "bytes": 111191882,
+    "conclusion": "success",
+    "head": "4b093b785d1db5ce0486e566146f244242ccf81d",
+    "independent_all_844_verified": true,
+    "inner_sha256": "12c320c62ce108b23ee7a562f3c09adf54f50780cac5a13b9025316c2ae3aa30",
+    "job": 160907461509,
+    "manifest_sha256": "37cc42e943a7936cdb831d1864f284ac5974ec54b12ef7eda6063401cba725b1",
+    "pck": {
+      "bytes": 57960340,
+      "sha256": "35b171843fdbb5cf117702e9bc93ffd74fe3f53349ed105594b0391ed646a422"
+    },
+    "receipt_sha256": "78397d4d36ddbca75f6222ba63c766d0d0fdb32cc42eb083096666ce0c5edc75",
+    "run": 52040376956,
+    "sha256": "29d871e60403fbdeed8b104fe7b7da761c32160c8263edd3e03d768faf821614"
+  },
+  "checksum_manifest_sha256": "b5a3fc7d0e8915a99cbdb99511d5c5c3ed6bac4c0687a962eb4689d33fccb22e",
+  "count": 6,
+  "prior_grouped_proof_sha256": "720280ddd314ad444b19809d7b5415907099786cf801670277b98169e5cc444b",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-exact-hex6-immutable-grouped-paid-warm-private/1",
+  "workflow_sha256": "3ce140b66194d028d369b5e0873c915b0fa95e2e34c23094faa7aab9b1898a51"
+}
