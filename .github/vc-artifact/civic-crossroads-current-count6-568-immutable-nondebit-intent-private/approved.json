@@ -1,0 +1,55 @@
+{
+  "actual_no_paid": true,
+  "actual_prior_hold": {
+    "actual_exact_down_up_context": true,
+    "actual_paid": false,
+    "actual_zero_native_request": true,
+    "ages": [
+      7782,
+      7791
+    ],
+    "artifact": 17948881432,
+    "checks": 31,
+    "down_bank": [
+      147,
+      166,
+      56
+    ],
+    "job": 160908895864,
+    "plan_bank": [
+      139,
+      166,
+      56
+    ],
+    "receipt_sha256": "ad8e2b0875bec904ef3cd7deb803fc1b546c7709a475a5e303de558a6be81af6",
+    "run": 52035838492,
+    "sha256": "962355c3016113d42bdf1acc5124628cbaa1fa515fad38f3fcd92cd71ee4523c"
+  },
+  "actual_prior_hold_sha256": "63b3a9f9e81bbfe13d424ddecbe54cfc67cffac633d6f62695d8629f8f63be06",
+  "actual_product_unchanged": true,
+  "actual_raw_pending": true,
+  "actual_source_pin": {
+    "artifact": 17947837961,
+    "bytes": 111191882,
+    "conclusion": "success",
+    "head": "4b093b785d1db5ce0486e566146f244242ccf81d",
+    "independent_all_844_verified": true,
+    "inner_sha256": "12c320c62ce108b23ee7a562f3c09adf54f50780cac5a13b9025316c2ae3aa30",
+    "job": 160907461509,
+    "manifest_sha256": "37cc42e943a7936cdb831d1864f284ac5974ec54b12ef7eda6063401cba725b1",
+    "pck": {
+      "bytes": 57960340,
+      "sha256": "35b171843fdbb5cf117702e9bc93ffd74fe3f53349ed105594b0391ed646a422"
+    },
+    "receipt_sha256": "78397d4d36ddbca75f6222ba63c766d0d0fdb32cc42eb083096666ce0c5edc75",
+    "run": 52040376956,
+    "sha256": "29d871e60403fbdeed8b104fe7b7da761c32160c8263edd3e03d768faf821614"
+  },
+  "checksum_manifest_sha256": "d8d73702be40a759dbaef1ba1efc0d5446d54dab757eae97518bd1c858e6ffe6",
+  "count": 6,
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-count6-568-immutable-nondebit-intent-private/1",
+  "workflow_sha256": "61a567b779a72e52b01d46654ead0419f86ce10d76c474aaa50c15649948ce9f"
+}
