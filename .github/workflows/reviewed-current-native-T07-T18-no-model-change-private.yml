@@ -1,0 +1,44 @@
+name: Actual native paid damaged housing completion and MOVE no auto-acquisition private
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/current-native-T07-T18-no-model-change-private/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-native-T07-T18-no-model-change-private
+  cancel-in-progress: false
+jobs:
+  actual-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact marker and actual native paid damage/MOVE source only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/current-native-T07-T18-no-model-change-private
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";printf '%s\n' 'ce75ab3e4d1375204d6243839e3bfe57c04da4f45968fe2f2141fc5a6423584f  SHA256SUMS' 'ef06b975a3b5f13206b05bca3afb9389f41c2237ec5ef4d3222be99b830fdb3b  approved.json'|sha256sum -c -;sha256sum -c SHA256SUMS)
+          bash "$D/run-hosted.sh" "$RUNNER_TEMP/native-T07-T18"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-native-T07-T18-actual-private-not-public
+          path: |
+            ${{ runner.temp }}/native-T07-T18/*-meta.json
+            ${{ runner.temp }}/native-T07-T18/*-job.json
+            ${{ runner.temp }}/native-T07-T18/packer.log
+            ${{ runner.temp }}/native-T07-T18/parse.log
+            ${{ runner.temp }}/native-T07-T18/actual/receipt.json
+            ${{ runner.temp }}/native-T07-T18/actual/actual.log
+            ${{ runner.temp }}/native-T07-T18/actual/actual.exit
+          if-no-files-found: error
+          retention-days: 14
