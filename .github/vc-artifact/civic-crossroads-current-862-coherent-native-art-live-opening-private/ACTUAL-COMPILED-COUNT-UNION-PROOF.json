@@ -1,0 +1,112 @@
+{
+  "actual_all_exit_files_zero": true,
+  "actual_all_notice_raw_exact": true,
+  "actual_all_scene_raw_exact": true,
+  "actual_binary_exact_other_entries": 1759,
+  "actual_browser": false,
+  "actual_changed_gdcs": [
+    "frontier_v15_civic_crossroads_product_landscape_view.gdc",
+    "frontier_v21_crossroads_webgpu_bridge.gdc"
+  ],
+  "actual_exit_files": 306,
+  "actual_job": 160932303010,
+  "actual_native_compiled": true,
+  "actual_native_compiled_armour": {
+    "bytes": 46462,
+    "checks": 65,
+    "independent_sha256": "a3b0f233e193e0d812762f94746d21e021bb6c1ce3840272929c0a8a9a72b03d",
+    "sha256": "baa6a81a7d26e2413ea0b5fc1920fc7321cac167aa09593ce0eb249030f516e5"
+  },
+  "actual_native_compiled_cold2": {
+    "bytes": 2861,
+    "checks": 30,
+    "sha256": "22672ba6b3cf6acca36289a7409e36726f2f805ea44b37d81fd622ff9fff3101"
+  },
+  "actual_native_compiled_cold4": {
+    "bytes": 3326,
+    "checks": 27,
+    "sha256": "b5fc720dfe99da57220624dedb035567c2a747baba396bff20b160d13d0d796f"
+  },
+  "actual_native_compiled_mounted": {
+    "actual_current_horse_rows": 8,
+    "actual_exact_JS_source_wire_validator_pass": true,
+    "actual_no_replay_after_optout_reset": true,
+    "actual_packets": 7,
+    "actual_same_frame_default_off_all_other_fields_exact": true,
+    "bytes": 89516,
+    "checks": 73,
+    "sha256": "2dc47d6347d4107b081ecf6c6b99647d2284fcf73c36332556f418a6d0b0d9bb"
+  },
+  "actual_native_compiled_new2": {
+    "bytes": 1485,
+    "checks": 22,
+    "sha256": "62e5a860b366b30d3547677303697b432d903c18d18799521e3b2e0634fb5eb9"
+  },
+  "actual_native_compiled_new4": {
+    "bytes": 1493,
+    "checks": 21,
+    "sha256": "219b99441da4a44a43be9fe3dfe799751ccbc2ea46dce19e11cf2589bcad2e95"
+  },
+  "actual_native_compiled_new6": {
+    "bytes": 1485,
+    "checks": 22,
+    "sha256": "80049b2f82c4765d4affda6227856dee286cb42a194b2515a7878ca46cc21e2f"
+  },
+  "actual_native_compiled_paid_2_4_6": {
+    "actual_all_15_packets_semantic_exact": true,
+    "audit_sha256": "9ec00766cfbd1e3db47a141d4e825ea5da79c247a16d11c8574c16d53137f72f",
+    "checks": 728
+  },
+  "actual_native_compiled_ridge_audit": {
+    "bytes": 7204,
+    "sha256": "fc50a2f05d6446b8d99909b8b6bf89f8132433830ec0ddb296fb0ea18f05ea16"
+  },
+  "actual_notice_count": 22,
+  "actual_old4_cold_canonical_packet_exact": true,
+  "actual_old4_cold_normalized_only": "numeric lifecycle process-local instance tokens",
+  "actual_old4_cold_raw_packet_sha256": "31b9277a45cd4740a6e2d32797ae0db9834e3b54a1f2322bb27b547ee43b0ca5",
+  "actual_pack_audit": {
+    "bytes": 340031,
+    "sha256": "43fc6748a273abe5ac65b3bc83906efa6f15c8ddf5c3eef0c219fcb39ffc6803"
+  },
+  "actual_pack_entry_count": 1761,
+  "actual_pck": {
+    "bytes": 57980276,
+    "sha256": "0616db4e0882823b6ba0ee48b5330f28af03edc60d1f8c1f2cf00d5dfdc5c344"
+  },
+  "actual_prior4_cold_raw_packet_sha256": "a656c81879dc0fc9515f57869b315f462594c38b93ad80e15ca8c86aba7f3c9b",
+  "actual_prior_pck": {
+    "bytes": 57977876,
+    "sha256": "910c24722ce0fb20f65b5bce683b820192e600705584140d829745fae61185d8"
+  },
+  "actual_prior_seven_proof_sha256": "64dabf2620b84ee640eee2b80434f1299d14c25286a4f271a985d308022964dc",
+  "actual_proof_artifact": 17952057098,
+  "actual_proof_zip": {
+    "bytes": 3378762,
+    "sha256": "eddf8d4d2eb4cd2f01c8a2528cb2716072402a6721b6532b3a8ae186e1e873e0"
+  },
+  "actual_reference_artifact": 17952400313,
+  "actual_reference_audit": {
+    "bytes": 385536,
+    "sha256": "d24bd2477aff4bff524bef8b4f01fa1f1389a09b3bf40fef8bd0827f156e2926"
+  },
+  "actual_reference_inner": {
+    "bytes": 66764819,
+    "sha256": "0856f9166f70704c6b8746635530405d34653863c7a7b3fe92782fbb743a94c3"
+  },
+  "actual_reference_zip": {
+    "bytes": 67500797,
+    "sha256": "7133b161b6076cd256c2812a2ada7af489e47ac1fe762720d8d69e376a79c6c3"
+  },
+  "actual_run": 52048071824,
+  "actual_scene_count": 46,
+  "actual_source_count": 1768,
+  "actual_source_manifest_sha256": "2ef4e5a0ec97c5e1bc5930ce63edcdc27c0c1bec4e0fa55f7cf6269beebb5260",
+  "actual_uid_count": 849,
+  "actual_uid_raw_exact": true,
+  "actual_webgpu": false,
+  "public": false,
+  "publish": false,
+  "release_ready": false,
+  "schema": "vc-current-nine-source-native-union-independent-pin/1"
+}
