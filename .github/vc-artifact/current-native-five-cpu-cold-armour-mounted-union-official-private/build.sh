@@ -1,0 +1,142 @@
+#!/usr/bin/env bash
+set -euo pipefail
+D="$(cd "$(dirname "$0")" && pwd -P)";R="$1";SOURCE="$2";P="$(cd "$D/../civic-crossroads-current-native-v281-ridge-classifier-private-official" && pwd -P)"
+P5="$D/../current-829-native-cpu-outpost-cache-cold-union-official-private";A="$D/../civic-crossroads-current-live-donor-polearm-native-official-cleanup-private";N="$D/../civic-crossroads-current-live-donor-polearm-native-private";M="$D/../civic-crossroads-current-native-mounted-arm-pose-event-source-private"
+(cd "$P5";sha256sum -c SHA256SUMS);(cd "$A";sha256sum -c SHA256SUMS);(cd "$N";sha256sum -c SHA256SUMS);(cd "$M";sha256sum -c SHA256SUMS;sha256sum -c SHA256SUMS.TABS)
+[[ "${GITHUB_ACTIONS:-}" == true && ! -e "$R" ]]
+mkdir -p "$R"/{downloads,data/godot/export_templates/4.6.3.stable,config,cache,official,fresh-official}
+export XDG_DATA_HOME="$R/data" XDG_CONFIG_HOME="$R/config" XDG_CACHE_HOME="$R/cache" PYTHONDONTWRITEBYTECODE=1
+(cd "$D";sha256sum -c SHA256SUMS);(cd "$P";sha256sum -c SHA256SUMS)
+test "$(sha256sum "$P/build-ci.sh"|cut -d' ' -f1)" = c1b4f69574cf8147527cfd4ef123f1d7de698abf15c63b73a1473c236f7dbaf2
+# Bind actual already approved five-source official donor and mounted current actual source.
+gh api repos/penny323mo/valley-crown/actions/artifacts/17948491077 >"$R/donor-meta.json"
+gh api repos/penny323mo/valley-crown/actions/jobs/160905810333 >"$R/donor-job.json"
+gh api repos/penny323mo/valley-crown/actions/artifacts/17948442344 >"$R/mounted-meta.json"
+gh api repos/penny323mo/valley-crown/actions/jobs/160907965161 >"$R/mounted-job.json"
+python3 - "$R" <<'PY'
+import pathlib,json,sys
+p=pathlib.Path(sys.argv[1]);j=lambda n:json.loads((p/n).read_bytes())
+for prefix,aid,size,sha,run,job,commit in [
+('donor',17948491077,67493141,'c0066a4963bb2b1b106061e03b5252f48c384c6390c80566a454c2c627171674',52039856836,160905810333,'13ec7a88744ce48f54d334d27137632b8932cbbf'),
+('mounted',17948442344,2633275,'424b21baa1e1f69fafaa386d64244cb1fdb54226059a3bbbe3fc3f4411784c30',52040537262,160907965161,'f6275b5c7482080db930399cc55d28a3963869c1')]:
+ a,b=j(prefix+'-meta.json'),j(prefix+'-job.json');assert a['id']==aid and a['size_in_bytes']==size and a['digest']=='sha256:'+sha and not a['expired'] and a['workflow_run']['head_sha']==commit and a['workflow_run']['id']==b['run_id']==run and b['id']==job and b['conclusion']=='success'
+PY
+curl -fsSL --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 67493141 -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/penny323mo/valley-crown/actions/artifacts/17948491077/zip -o "$R/donor.zip"
+curl -fsSL --proto '=https' --proto-redir '=https' --max-time 120 --max-filesize 2633275 -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/penny323mo/valley-crown/actions/artifacts/17948442344/zip -o "$R/mounted.zip"
+python3 - "$R/mounted.zip" <<'PY'
+from pathlib import Path
+import sys,hashlib,zipfile,json
+p=Path(sys.argv[1]);H=lambda b:hashlib.sha256(b).hexdigest()
+assert p.stat().st_size==2633275 and H(p.read_bytes())=='424b21baa1e1f69fafaa386d64244cb1fdb54226059a3bbbe3fc3f4411784c30'
+with zipfile.ZipFile(p) as z:
+ assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+ r=z.read('native-mixed-run/actual/receipt.json');assert H(r)=='a3148c2313d709c28d4a473f5ec8f16bdd235ccebea58941c5502343b35007aa';q=json.loads(r);m=q['actual_mixed_formation']
+ assert q['checks']==73 and not q['failures'] and q['native_only'] and not q['webgpu_rendered'] and m['actual_all_paid_roles_hit_and_native_pose_observed'] and m['actual_mounted_wire_same_frame_optout_reset_no_event_replay'] and m['actual_no_opponent_orders'] and m['actual_no_model_injection'] and set(m['actual_hit_roles'])=={'spear','bow','horse'}
+PY
+python3 "$D/official-guard.py" donor-proof "$R/donor.zip"
+python3 "$D/official-guard.py" stage "$SOURCE" "$R/project"
+curl -fSL --proto '=https' --retry 2 --max-time 300 --max-filesize 200000000 https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip -o "$R/downloads/godot.zip"
+curl -fSL --proto '=https' --retry 2 --max-time 600 --max-filesize 2500000000 https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_export_templates.tpz -o "$R/downloads/templates.tpz"
+echo "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3  $R/downloads/godot.zip"|sha256sum -c
+echo "3fbe2c0e2dec9d537ab9ec97bcf8da91dcf23357fc51f67092dd068d839290a8  $R/downloads/templates.tpz"|sha256sum -c
+G="$R/downloads/Godot_v4.6.3-stable_linux.x86_64";T="$XDG_DATA_HOME/godot/export_templates/4.6.3.stable/web_nothreads_release.zip"
+unzip -p "$R/downloads/godot.zip" Godot_v4.6.3-stable_linux.x86_64 >"$G";unzip -p "$R/downloads/templates.tpz" templates/web_nothreads_release.zip >"$T";chmod +x "$G"
+echo "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3  $G"|sha256sum -c
+echo "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9  $T"|sha256sum -c
+function exact_run() {
+ local name="$1";shift;set +e
+ timeout --kill-after=20 1000 "$G" "$@" >"$R/$name.log" 2>&1;local rc=$?;set -e;echo "$rc">"$R/$name.exit"
+ if [[ "$rc" != 0 ]]||grep -Eq '(^|[[:space:]])(ERROR:|SCRIPT ERROR|SHADER ERROR|Parse Error)' "$R/$name.log";then tail -60 "$R/$name.log";return 1;fi
+}
+export VC_R159B_UID_CONTRACT="$P/pack-contract.json" VC_R159B_UID_RECEIPT="$R/uid-roundtrip.json"
+exact_run exact-uid-roundtrip --headless --path "$R/project" --script "$P/verify_uid_roundtrip.gd"
+exact_run import --headless --path "$R/project" --editor --import --quit
+python3 "$D/official-guard.py" source-proof "$R/project"
+# Exact prior native parser/regression suite, unchanged, on candidate source.
+python3 - "$P" "$R" <<'PY'
+import sys,hashlib
+from pathlib import Path
+p,r=map(Path,sys.argv[1:]);b=(p/'build-ci.sh').read_bytes();assert hashlib.sha256(b).hexdigest()=='c1b4f69574cf8147527cfd4ef123f1d7de698abf15c63b73a1473c236f7dbaf2'
+s=b.decode();a=s.index('exact_run check-launch ');z=s.index('exact_run fresh-export ',a);(r/'prior-exact-regression-suite.sh').write_text(s[a:z])
+PY
+(
+ D="$P";source "$R/prior-exact-regression-suite.sh"
+)
+exact_run fresh-export --headless --path "$R/project" --export-release Web "$R/fresh-official/index.html"
+python3 "$D/official-guard.py" cache "$R/project" "$R/fresh-official/index.pck" "$R/donor.zip" "$R/cache-application.json"
+exact_run export --headless --path "$R/project" --export-release Web "$R/official/index.html"
+python3 "$D/official-guard.py" audit "$R/project" "$R/fresh-official/index.pck" "$R/official/index.pck" "$R/donor.zip" "$R/cache-application.json" "$R/pack-audit.json"
+# Prior ridge/current outpost scope replay genuine compiled candidate; no source overlay here.
+bash "$P/verify-ridge-classifier-replay.sh" "$P" "$R" "$G" compiled
+# Exact compiled candidate native ordinary New and same actual prior paid seed Continue.
+O="$R/actual-cold-gate-compiled";mkdir "$O"
+for mode in new cold; do
+ dst="$O/$mode";mkdir -p "$dst" "$O/home-$mode"/{data,config,cache}
+ export VC_RIDGE_COLD_MODE="$mode" VC_RIDGE_COLD_SEED="$P5/actual-warm-market.transport.json" VC_RIDGE_COLD_RECEIPT="$dst/receipt.json" VC_RIDGE_COLD_PACKET="$dst/packet.json"
+ set +e
+ XDG_DATA_HOME="$O/home-$mode/data" XDG_CONFIG_HOME="$O/home-$mode/config" XDG_CACHE_HOME="$O/home-$mode/cache" timeout --kill-after=15 900 "$G" --headless --main-pack "$R/official/index.pck" --audio-driver Dummy --resolution 844x390 --script "$P5/qa-ridge-cold-seed-observe.gd" >"$dst/actual.log" 2>&1
+ rc="$?";set -e;echo "$rc">"$dst/actual.exit";[[ "$rc" == 0 ]] || { tail -80 "$dst/actual.log";exit 1; }
+ if grep -Eq '(^|[[:space:]])(ERROR:|SCRIPT ERROR|SHADER ERROR|Parse Error)' "$dst/actual.log";then tail -80 "$dst/actual.log";exit 1;fi
+done
+python3 - "$O" <<'PY_NATIVE'
+import sys,json,hashlib
+from pathlib import Path
+d=Path(sys.argv[1]);H=lambda b:hashlib.sha256(b).hexdigest();out={}
+for mode in ['new','cold']:
+ p=d/mode;b=(p/'receipt.json').read_bytes();x=json.loads(b);assert not x['failures'] and x['native_only'] and not x['webgpu_rendered'] and x['actual_first_ridge_eligible'] and x['actual_second_ridge_eligible'] and x['actual_private_native_latch_id']==0
+ if mode=='cold':assert x['actual_pure_ready_before_mount'] is False and x['actual_pure_ready_at_mount'] is False and x['actual_pure_publish_ready_after_mount'] is True and x['actual_seed_sha256']=='b648216dfc6d5844850dc2582af94eb4b529b644d354577d7dc856f6af97eaf6'
+ else:assert x['actual_pure_publish_ready_after_mount'] is False
+ assert H((p/'packet.json').read_bytes())==x['actual_first_packet_sha256']
+ out[mode]={'receipt_sha256':H(b),'packet_sha256':x['actual_first_packet_sha256'],'checks':x['checks']}
+(d/'compiled-cold-gate-audit.json').write_text(json.dumps(out,sort_keys=True,indent=2)+'\n')
+PY_NATIVE
+# Exact current native direct CPU actual scopes verified; compiled native default route source parity unchanged, actual browser opt-in pending.
+command -v xvfb-run || { sudo apt-get update;sudo apt-get install -y xvfb xauth; }
+# Actual independent paid both variants against compiled bridge; overlay ONLY test/controller.
+mkdir -p "$R/armour-compiled/packer" "$R/armour-compiled/qa" "$R/armour-compiled/actual/"{data,config,cache}
+cp "$A/pack-qa-only.gd" "$R/armour-compiled/packer/pack.gd"
+cp "$N/project.godot" "$R/armour-compiled/packer/project.godot"
+cp "$N/frontier_paid_village_opening.gd" "$R/armour-compiled/qa/"
+cp "$A/qa-cleanup.gd" "$R/armour-compiled/qa/qa_paid_village_native_visible.gd"
+test "$(sha256sum "$R/armour-compiled/qa/qa_paid_village_native_visible.gd"|cut -d' ' -f1)" = 50bc034b31b49e02b732fb2c3977d7856b236effaf3a28fb7f49229242c22733
+exact_run armour-qa-pack --headless --path "$R/armour-compiled/packer" --script "$R/armour-compiled/packer/pack.gd" -- "$R/armour-compiled/qa" "$R/armour-compiled/qa-only.pck"
+d="$R/armour-compiled/actual";gdc="$(python3 - "$R/pack-audit.json" <<'PY'
+import json,sys
+print(json.load(open(sys.argv[1]))['entries']['frontier_v21_crossroads_webgpu_bridge.gdc']['sha256'])
+PY
+)"
+set +e
+env HOME="$d" XDG_DATA_HOME="$d/data" XDG_CONFIG_HOME="$d/config" XDG_CACHE_HOME="$d/cache" GODOT_SILENCE_ROOT_WARNING=1 VC_COMPILED_ARMOUR_GDC_SHA="$gdc" VC_ROLE_OVERLAY="$R/armour-compiled/qa-only.pck" VC_ROLE_NATIVE_IDENTITY_DIR="$d" VC_R185_LINEAGE=3 VC_R185_RECEIPT="$d/receipt.json" VC_R210_PRELUDE_PNG="$d/actual-native-before-paid.png" LP_NUM_THREADS=2 timeout --kill-after=20 800 xvfb-run -a -s "-screen 0 1280x720x24 -nolisten tcp" "$G" --main-pack "$R/official/index.pck" --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --resolution 844x390 --script "$A/bootstrap-compiled.gd" >"$d/actual.log" 2>&1
+rc=$?;set -e;echo "$rc">"$d/actual.exit";[[ "$rc" = 0 ]] || { tail -50 "$d/actual.log";exit 1; }
+if grep -Eq '(^|[[:space:]])(ERROR:|SCRIPT ERROR|SHADER ERROR|Parse Error)' "$d/actual.log";then tail -60 "$d/actual.log";exit 1;fi
+python3 "$A/audit-compiled-native.py" "$d" >"$R/armour-compiled/compiled-independent.json"
+# Mounted source proof on genuinely compiled official model and bridge; overlay only test/controller.
+mkdir -p "$R/mounted-compiled/packer" "$R/mounted-compiled/qa" "$R/mounted-compiled/actual/"{data,config,cache}
+cp "$A/pack-qa-only.gd" "$R/mounted-compiled/packer/pack.gd"
+cp "$M/project.godot" "$R/mounted-compiled/packer/project.godot"
+cp "$M/frontier_paid_village_opening.gd" "$M/qa_paid_village_native_visible.gd" "$R/mounted-compiled/qa/"
+test "$(sha256sum "$R/mounted-compiled/qa/qa_paid_village_native_visible.gd"|cut -d' ' -f1)" = 70027a6d18716ee77db0710900068f18ca03d24c2afed286ae26f22c6841d654
+exact_run mounted-qa-pack --headless --path "$R/mounted-compiled/packer" --script "$R/mounted-compiled/packer/pack.gd" -- "$R/mounted-compiled/qa" "$R/mounted-compiled/qa-only.pck"
+d="$R/mounted-compiled/actual";read -r bridge model < <(python3 - "$R/pack-audit.json" <<'PY'
+import json,sys
+e=json.load(open(sys.argv[1]))['entries'];print(e['frontier_v21_crossroads_webgpu_bridge.gdc']['sha256'],e['frontier_team_match.gdc']['sha256'])
+PY
+)
+set +e
+env HOME="$d" XDG_DATA_HOME="$d/data" XDG_CONFIG_HOME="$d/config" XDG_CACHE_HOME="$d/cache" GODOT_SILENCE_ROOT_WARNING=1 VC_COMPILED_MOUNTED_BRIDGE_GDC_SHA="$bridge" VC_COMPILED_MOUNTED_MODEL_GDC_SHA="$model" VC_ROLE_OVERLAY="$R/mounted-compiled/qa-only.pck" VC_ROLE_NATIVE_IDENTITY_DIR="$d" VC_R185_LINEAGE=3 VC_R185_RECEIPT="$d/receipt.json" VC_R210_PRELUDE_PNG="$d/actual-native-before-paid.png" LP_NUM_THREADS=2 timeout --kill-after=20 2200 xvfb-run -a -s "-screen 0 1280x720x24 -nolisten tcp" "$G" --main-pack "$R/official/index.pck" --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --resolution 844x390 --script "$D/bootstrap-compiled-mounted.gd" >"$d/actual.log" 2>&1
+rc=$?;set -e;echo "$rc">"$d/actual.exit";[[ "$rc" == 0 ]] || { tail -60 "$d/actual.log";exit 1; }
+if grep -Eq '(^|[[:space:]])(ERROR:|SCRIPT ERROR|SHADER ERROR|Parse Error)' "$d/actual.log";then tail -60 "$d/actual.log";exit 1;fi
+python3 - "$d" <<'PY'
+from pathlib import Path
+import json,sys,hashlib,struct
+d=Path(sys.argv[1]);H=lambda v:hashlib.sha256(v).hexdigest();q=json.loads((d/'receipt.json').read_bytes());m=q['actual_mixed_formation']
+assert q['checks']>=73 and not q['failures'] and q['native_only'] and not q['webgpu_rendered'] and m['actual_all_paid_roles_hit_and_native_pose_observed'] and m['actual_native_mount_committed_impact_pose_sampled'] and m['actual_native_mount_wire_clip_not_inferred'] and m['actual_mounted_wire_same_frame_optout_reset_no_event_replay'] and m['actual_no_opponent_orders'] and m['actual_no_model_injection'] and set(m['actual_hit_roles'])=={'spear','bow','horse'}
+p=m['actual_mounted_wire_proofs'];assert p and all(x['actual_default_off_all_other_fields_exact'] for x in p)
+h=[x for x in p if x['label'].startswith('mixed-actual-native-mounted-commit-')];assert h and any(r.get('mounted_visual_event',{}).get('tick')==x['tick'] for x in h for r in x['rows'] if r['id']==m['actual_own_paid_ids'][2])
+for w in m['packets']:
+ raw=(d/(w['label']+'.json')).read_bytes();png=(d/(w['label']+'.png')).read_bytes();assert H(raw)==w['packet_sha256'] and H(png)==w['png_sha256'] and struct.unpack('>II',png[16:24])==(844,390)
+ for a in json.loads(raw)['actors']:
+  if a['team']==1:assert not set(a)&{'hp','mode','cargo_amount','cool','target','goal','path'}
+print('ACTUAL_COMPILED_CURRENT_MOUNTED_SOURCE_MIXED_NATIVE_NOT_WEBGPU')
+PY
+python3 "$D/official-guard.py" site "$R/official" "$R/donor.zip" "$R/pack-audit.json" "$R/reference"
