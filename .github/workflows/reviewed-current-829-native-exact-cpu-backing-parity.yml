@@ -1,0 +1,50 @@
+name: Current native 829 exact producer CPU texture backing vs actual GL
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/current-829-native-exact-cpu-backing-parity/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-current-829-native-cpu-backing-parity
+  cancel-in-progress: false
+jobs:
+  actual-native:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole reviewed marker and immutable source bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/current-829-native-exact-cpu-backing-parity
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == "$D/approved.json" ]]
+          (cd "$D";sha256sum -c SHA256SUMS)
+          python3 - "$D" <<'PY'
+          import json,hashlib,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);x=json.loads((d/'approved.json').read_bytes());H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          assert x=={'schema':'vc-current-829-private-native-cpu-backing-actual-approval/1','approved_actual_native_x11_gl':True,'actual_browser':False,'publish':False,'source_checksum_file_sha256':H(d/'SHA256SUMS')}
+          PY
+      - name: Exact actual official 829 PCK and isolated private X11 source overlay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          command -v xvfb-run
+          D=.github/vc-artifact/current-829-native-exact-cpu-backing-parity
+          bash "$D/run-native.sh" "$RUNNER_TEMP/current-829-cpu-backing"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-829-native-exact-cpu-backing-actual-x11-private-not-public
+          path: ${{ runner.temp }}/current-829-cpu-backing/actual/
+          if-no-files-found: warn
+          retention-days: 14
