@@ -1,0 +1,83 @@
+name: Actual 6P 568 exact nondebit barracks intent fixture retry exact predispatch-only retry
+'on':
+  push:
+    branches:
+    - main
+    paths:
+    - .github/vc-artifact/civic-crossroads-current-count6-568-immutable-nondebit-intent-private-predispatch-r2/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: valley-crown-6p-private-intent-only
+  cancel-in-progress: false
+jobs:
+  actual-windows-live:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+      VC_COUNT: '6'
+      VC_VIEWPORT: 568x320
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - name: Exact immutable source and signed admission
+      shell: bash
+      run: 'set -euo pipefail
+
+        echo "6227a59e861d6ce1fe884d12a3cbf757ccac67b2a04e69ea8609e55bec0392f8  .github/vc-artifact/civic-crossroads-current-count6-568-immutable-nondebit-intent-private-predispatch-r2/stage1.sh"
+        | sha256sum -c -
+
+        bash ".github/vc-artifact/civic-crossroads-current-count6-568-immutable-nondebit-intent-private-predispatch-r2/stage1.sh"
+
+        '
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Actual signed physical raw proof
+      shell: pwsh
+      run: '$ErrorActionPreference=''Stop''
+
+        $f=Join-Path $env:GITHUB_WORKSPACE ''.github/vc-artifact/civic-crossroads-current-count6-568-immutable-nondebit-intent-private-predispatch-r2/stage2.ps1''
+
+        if ((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLowerInvariant() -ne ''b276be921dcf2fb0518661059af92c7aa5764aff38cf59bee5d994a227bd8fa1'') {throw
+        ''Exact predispatch retry script mismatch''}
+
+        & $f
+
+        if ($LASTEXITCODE -ne 0) {throw ''Actual strict physical proof HOLD''}
+
+        '
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: civic-crossroads-exact-immutable-count6-568-nondebit-intent-private-predispatch-r2
+        path: '${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stock-chrome.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-clock-canary/receipt.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-844-stable-compact-decoder/manifest.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-845-count6-explored/manifest.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.transport.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.log
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.exit
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/receipt.json
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.png
+
+
+          ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-845-count6-explored/manifest.json
+
+          '
+        if-no-files-found: warn
+        retention-days: 7
+        compression-level: 3
