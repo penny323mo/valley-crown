@@ -1,0 +1,67 @@
+{
+  "actual_count_new_grouped_pending": true,
+  "actual_decoder_full_two_count_success": true,
+  "actual_decoder_manifest": "b0804d858b5e6b8504937851ec33d467b0b07e15c4a9e7b93b83269afc88a447",
+  "actual_four_grouped_full_pair_success": true,
+  "actual_four_grouped_manifest": "a89380ce6903569f193c4b91525c85b1a2efc023f4f1db47f78654cacafc361f",
+  "actual_four_predicate_sha256": "4cbb98eb218381a90f33e394d72fed098db3cc23f0afb554cfda80d953483841",
+  "actual_iphone_unverified": true,
+  "actual_paid_cold_pending": true,
+  "decoder_arms": [
+    {
+      "actual_decoder_requests": [
+        1,
+        1,
+        1
+      ],
+      "actual_exact_decoder_bytes": 613851,
+      "actual_opening_16_checks": true,
+      "actual_screen_sha256": "5591ec178b0fcfba9368609b38d1b56cc33de4a2ff5500d98e16f4c522fe875e",
+      "artifact": 17943441304,
+      "count": 2,
+      "job": 160868321505,
+      "outer_sha256": "971f20a7da65edc77bca7e2a5e7284510a51f8dc6efc3bc943cced5198e98cb2",
+      "receipt_sha256": "c85e1914a995b0f88a0d1c835b48ee148fdb7222918e6967947e8b2d12289261"
+    },
+    {
+      "actual_decoder_requests": [
+        1,
+        1,
+        1
+      ],
+      "actual_exact_decoder_bytes": 613851,
+      "actual_opening_16_checks": true,
+      "actual_screen_sha256": "63e5ea7af95388ccb4b0b30baae3602c3445ad2babd73ba8e0988711b0f4c2be",
+      "artifact": 17942794419,
+      "count": 6,
+      "job": 160868321156,
+      "outer_sha256": "f1d6b16a04a8bbe61e710d6306a44a5b97d02795ba5b7d10bafa673dc97b1dfa",
+      "receipt_sha256": "a019a40d84cb740fd6876be581c61bb1d2c6767375f55cc1a5633bc417e12af1"
+    }
+  ],
+  "decoder_head": "eb63f36a4c56e2b0c1311a6eaf593bb4a8055c83",
+  "decoder_run": 52026914049,
+  "four_candidate_arms": [
+    {
+      "actual_layout_measured": true,
+      "actual_native_intent_only": true,
+      "artifact": 17942533449,
+      "job": 160862005848,
+      "outer_sha256": "2c1f5633fb7952d3c3f459f86bd502b3642c7ce4d96d9b369ba9db99b2a93e2c",
+      "receipt_sha256": "63d1a77f481e8774cf5c8e11c55624749319fba57c614cfbe3a082d6e9c2e222",
+      "viewport": "844"
+    },
+    {
+      "actual_layout_measured": true,
+      "actual_native_intent_only": true,
+      "artifact": 17942996807,
+      "job": 160862006266,
+      "outer_sha256": "b93b8a27bd42a1d3099945cf588013f5d663c263091994f9274b1d454f3168e2",
+      "receipt_sha256": "fa3758ddb36933f2742553cc501b154c868ab68733c6c36e45e399f826a821a4",
+      "viewport": "568"
+    }
+  ],
+  "four_head": "120a35d5ecec2557fed10a65a9c2f090bc66a033",
+  "four_run": 52026308936,
+  "schema": "vc-qualified-prior-decoder-and-four-native-rails-independent-actual/1"
+}

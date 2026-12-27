@@ -1,0 +1,273 @@
+{
+  "schema": "vc-count-grouped-native-inventory-source-cpu/1",
+  "checks": 77,
+  "failures": 0,
+  "actual_new_browser_pending": true,
+  "actual_decoder_browser_tally_pending": true,
+  "actual_native_inventory_receipts": [
+    "f15a9362b9f2dc176a17fad288c956311de7dc2dbcdec1db0e956e554f386300",
+    "16105c7798c7696fcea983282ab8b7c89c4833ef3549234e1e946c9a5139e9e8"
+  ],
+  "actual_grouped_layout_arithmetic_only": [
+    {
+      "count": "2",
+      "phase": "deck_open",
+      "nativePage": 0,
+      "rows": 7,
+      "actions": [
+        "barracks",
+        "stable"
+      ],
+      "W": 568,
+      "budget": 344,
+      "nav": 232,
+      "action": 132,
+      "stacked": true,
+      "width": 242,
+      "qualifies": true
+    },
+    {
+      "count": "2",
+      "phase": "deck_open",
+      "nativePage": 0,
+      "rows": 7,
+      "actions": [
+        "barracks",
+        "stable"
+      ],
+      "W": 844,
+      "budget": 526,
+      "nav": 232,
+      "action": 156,
+      "stacked": false,
+      "width": 407,
+      "qualifies": true
+    },
+    {
+      "count": "2",
+      "phase": "build",
+      "nativePage": 0,
+      "rows": 7,
+      "actions": [
+        "barracks",
+        "stable"
+      ],
+      "W": 568,
+      "budget": 344,
+      "nav": 232,
+      "action": 132,
+      "stacked": true,
+      "width": 242,
+      "qualifies": true
+    },
+    {
+      "count": "2",
+      "phase": "build",
+      "nativePage": 0,
+      "rows": 7,
+      "actions": [
+        "barracks",
+        "stable"
+      ],
+      "W": 844,
+      "budget": 526,
+      "nav": 232,
+      "action": 156,
+      "stacked": false,
+      "width": 407,
+      "qualifies": true
+    },
+    {
+      "count": "2",
+      "phase": "deck_next",
+      "nativePage": 1,
+      "rows": 7,
+      "actions": [
+        "grand_house"
+      ],
+      "W": 568,
+      "budget": 344,
+      "nav": 279,
+      "action": 64,
+      "stacked": true,
+      "width": 289,
+      "qualifies": true
+    },
+    {
+      "count": "2",
+      "phase": "deck_next",
+      "nativePage": 1,
+      "rows": 7,
+      "actions": [
+        "grand_house"
+      ],
+      "W": 844,
+      "budget": 526,
+      "nav": 279,
+      "action": 76,
+      "stacked": false,
+      "width": 374,
+      "qualifies": true
+    },
+    {
+      "count": "2",
+      "phase": "deck_next",
+      "nativePage": 2,
+      "rows": 5,
+      "actions": [],
+      "W": 568,
+      "budget": 344,
+      "nav": 232,
+      "action": 96,
+      "stacked": true,
+      "width": 242,
+      "qualifies": true
+    },
+    {
+      "count": "2",
+      "phase": "deck_next",
+      "nativePage": 2,
+      "rows": 5,
+      "actions": [],
+      "W": 844,
+      "budget": 526,
+      "nav": 232,
+      "action": 96,
+      "stacked": false,
+      "width": 347,
+      "qualifies": true
+    },
+    {
+      "count": "6",
+      "phase": "deck_open",
+      "nativePage": 0,
+      "rows": 7,
+      "actions": [
+        "barracks",
+        "stable"
+      ],
+      "W": 568,
+      "budget": 344,
+      "nav": 232,
+      "action": 132,
+      "stacked": true,
+      "width": 242,
+      "qualifies": true
+    },
+    {
+      "count": "6",
+      "phase": "deck_open",
+      "nativePage": 0,
+      "rows": 7,
+      "actions": [
+        "barracks",
+        "stable"
+      ],
+      "W": 844,
+      "budget": 526,
+      "nav": 232,
+      "action": 156,
+      "stacked": false,
+      "width": 407,
+      "qualifies": true
+    },
+    {
+      "count": "6",
+      "phase": "build",
+      "nativePage": 0,
+      "rows": 7,
+      "actions": [
+        "barracks",
+        "stable"
+      ],
+      "W": 568,
+      "budget": 344,
+      "nav": 232,
+      "action": 132,
+      "stacked": true,
+      "width": 242,
+      "qualifies": true
+    },
+    {
+      "count": "6",
+      "phase": "build",
+      "nativePage": 0,
+      "rows": 7,
+      "actions": [
+        "barracks",
+        "stable"
+      ],
+      "W": 844,
+      "budget": 526,
+      "nav": 232,
+      "action": 156,
+      "stacked": false,
+      "width": 407,
+      "qualifies": true
+    },
+    {
+      "count": "6",
+      "phase": "deck_next",
+      "nativePage": 1,
+      "rows": 7,
+      "actions": [
+        "grand_house"
+      ],
+      "W": 568,
+      "budget": 344,
+      "nav": 279,
+      "action": 64,
+      "stacked": true,
+      "width": 289,
+      "qualifies": true
+    },
+    {
+      "count": "6",
+      "phase": "deck_next",
+      "nativePage": 1,
+      "rows": 7,
+      "actions": [
+        "grand_house"
+      ],
+      "W": 844,
+      "budget": 526,
+      "nav": 279,
+      "action": 76,
+      "stacked": false,
+      "width": 374,
+      "qualifies": true
+    },
+    {
+      "count": "6",
+      "phase": "deck_next",
+      "nativePage": 2,
+      "rows": 5,
+      "actions": [],
+      "W": 568,
+      "budget": 344,
+      "nav": 232,
+      "action": 96,
+      "stacked": true,
+      "width": 242,
+      "qualifies": true
+    },
+    {
+      "count": "6",
+      "phase": "deck_next",
+      "nativePage": 2,
+      "rows": 5,
+      "actions": [],
+      "W": 844,
+      "budget": 526,
+      "nav": 232,
+      "action": 96,
+      "stacked": false,
+      "width": 347,
+      "qualifies": true
+    }
+  ],
+  "actual_native_control_context_unchanged": true,
+  "actual_native_tokens_unchanged": true,
+  "actual_cost_markup_unchanged": true,
+  "source_sha256": "224d4054c655567ca24e61baa3bdf4dfaf78c67eb78cd90bb2c624f5b2b81673"
+}
