@@ -1,0 +1,27 @@
+{
+  "actual_driver_sha256": "4b7464a8795f4d9bdc07e0890a4406fd318d3ff195d86115b879fc377e9eb7ef",
+  "actual_gate_sha256": "97d5c417d5cc4d503c4fda5e210cba8fe05cf0f4aefa629620fc855384133b94",
+  "actual_gpu_queue_checkpoints_not_frame_time": true,
+  "actual_live_pending": true,
+  "actual_nested_timings_not_additive": true,
+  "actual_no_phone_fps_claim": true,
+  "actual_no_visual_or_input_rule_changes": true,
+  "actual_pck_unchanged_sha256": "391e98def1b00b24b50e896b5ded461d1e1a13d81460683f1869fe6739c2d4b0",
+  "actual_prior_signed_mask_pair": {
+    "actual_pair_comparator_sha256": "55b14344d0f50875bbce93b4449b2e553d7c0aa2a8927fb25b3a0487b6422ce7",
+    "artifact": 17942664192,
+    "job": 160865002427,
+    "run": 52027247632,
+    "sha256": "7f8b580f9ad388a84f15ac1b3287fb70b315b6fe2639e8e36dfb82242f3763aa"
+  },
+  "actual_profile_analyzer_sha256": "e891a2c09fda387db6d39db50b0f41119a80e073c3f5c6ed51acd68aefd1d3f0",
+  "actual_profile_base_manifest_sha256": "272635ee096afa03e600752035c30e3cfdb12191c75cfc43cb723c88e959427f",
+  "actual_profile_diagnostic_manifest_sha256": "a499b4d9635d024799834819f1bb96b9812bda3f2d3f0b0f2ef2b1341fc41347",
+  "actual_profile_only_three_modules": true,
+  "actual_profile_source_binder_sha256": "16a807f67b80884eaa7d49509eea89371fb336f2ad0f846335b7837dafa7724e",
+  "prior_workflow_sha256": "588a315dd961afea9133fbc1187a8e65c13fa9c9d084952c3f16b6b8817138a1",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-private-current-829-optimized-stage-and-cpu-profile/1"
+}
