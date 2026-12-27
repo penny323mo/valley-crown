@@ -1,0 +1,29 @@
+{
+  "actual_integrated_browser_pending": true,
+  "actual_prior_prebrowser_hold": {
+    "actual_browser_attempted": false,
+    "cause": "Silent exit 1 before inherited gate output, exact sole retry marker verified independently; Windows temporary path hashing is suspected, not established. Exact byte guards re-expressed through named Python reads and relative ephemeral path.",
+    "compact": {
+      "artifact_id": 17943786191,
+      "bytes": 110642,
+      "job_id": 160871176422,
+      "sha256": "7d4c9e1085510babd03bd7c9813ca68dbf5d00ce003239c7943b8fbf7524ebb9"
+    },
+    "failed_step": "Verify exact prior private activation and source checksum gates",
+    "grouped": {
+      "artifact_id": 17943461685,
+      "bytes": 110642,
+      "job_id": 160871176095,
+      "sha256": "e9f5fb15636d27b275eb1a70c543ef80a5f0511a80aa573de6aceef444bc6802"
+    },
+    "head_sha": "ce54be4b5460b1d5901090abb08d6487ca54b9b5",
+    "run_id": 52029165925
+  },
+  "actual_prior_retry_marker_sha256": "b90b37f4cc914d4e04852f3cf9452bfeb385a950b16c737cf67afc42bda5710f",
+  "actual_prior_retry_workflow_sha256": "ccf6a911088ca3851c8009e30e7117375fc39fc611404a1f1e575b6a7123bf97",
+  "actual_retry2_gate_sha256": "e2e3d2954ed12c1327729b221de3268f038cffbaffbcb1f5b937529e0b67f064",
+  "private": true,
+  "public": false,
+  "publish": false,
+  "schema": "vc-current-exact-829-compact-native-rails-private-activation-gate-retry2/1"
+}
