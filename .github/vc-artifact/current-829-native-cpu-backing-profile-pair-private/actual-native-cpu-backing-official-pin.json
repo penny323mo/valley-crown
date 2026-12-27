@@ -1,0 +1,56 @@
+{
+  "actual_artifact": 17945354603,
+  "actual_browser": false,
+  "actual_commit": "db37be1abe401a28d770a38067809531acb5d534",
+  "actual_current_compiled_native_replay": {
+    "bytes": 7204,
+    "sha256": "569501810b1cd274a2513f89aa2151925f82a8954012d03165318f0f3f0271a4"
+  },
+  "actual_expected_changed_gdc": [
+    "frontier_spacious_civic_atlas.gdc",
+    "frontier_v21_crossroads_webgpu_bridge.gdc",
+    "frontier_v22_current_terrain_authority.gdc"
+  ],
+  "actual_job": 160892292415,
+  "actual_native_compiled": true,
+  "actual_native_compiled_all_exits_zero": true,
+  "actual_native_compiled_exit_count": 287,
+  "actual_notice_count": 22,
+  "actual_proof_artifact": 17946830191,
+  "actual_run": 52035643059,
+  "actual_scene_count": 46,
+  "actual_source_manifest_sha256": "956adda488b97b93437a9f2c48ab66df06ea1b9d6653c3dfa89f4d93b8d7956d",
+  "actual_uid_count": 849,
+  "actual_unchanged_pck_rows": 1758,
+  "cache_application": {
+    "bytes": 9981,
+    "sha256": "dcc03a148ae1af85a7d7b744ef5ded8f26bee2bdeae11d4a1ec2050693c24637"
+  },
+  "inner": {
+    "bytes": 66751956,
+    "sha256": "4203eb0181633fe1cf47bc2d0ff7a31ffa396962b7face6a9d478f3232d2d65a"
+  },
+  "outer": {
+    "bytes": 67486072,
+    "sha256": "b0d53eb8de22b2a0b9436346936308dcd6885538cfc83cdc1e18576d819dcd45"
+  },
+  "pack": {
+    "bytes": 57966916,
+    "sha256": "0227d2ced4f2ab70d8b9a8f3d9a4f37d37372efeda0ccf6796fd0f0e6bad9583"
+  },
+  "pack_audit": {
+    "bytes": 340027,
+    "sha256": "ddbecfefcd9e2b250e9268f4becfbf78ebd64c526248fe3fd2c2389e92169c97"
+  },
+  "proof_outer": {
+    "bytes": 163034,
+    "sha256": "0012b8466644f36ef43cb8b5a7ef002677a63e3eb5d187c95a4fd029b76e2c6d"
+  },
+  "public": false,
+  "publish": false,
+  "reference_audit": {
+    "bytes": 383538,
+    "sha256": "b5770bdb86bf538bd6e25ce3d8294d0173ff8180ce1f503c80fb2753d773f92d"
+  },
+  "schema": "vc-private-current-native-cpu-backing-official-actual/1"
+}
