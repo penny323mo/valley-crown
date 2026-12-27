@@ -1,0 +1,130 @@
+name: Actual coherent 842 native 12m paid house dormer frozen WebGPU A B private
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/vc-artifact/civic-crossroads-current-842-paid-house-dormer-frozen-private/approved.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: vc-current-842-paid-house-dormer-frozen-private
+  cancel-in-progress: false
+jobs:
+  actual-windows-live:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: "1"
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: "false"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact sole approval and immutable 833 plus actual coherent 842 overlay
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-current-842-coherent-fast-paid-cold-private
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename')" == ".github/vc-artifact/civic-crossroads-current-842-paid-house-dormer-frozen-private/approved.json" ]]
+          (cd ".github/vc-artifact/civic-crossroads-current-842-paid-house-dormer-frozen-private";echo "5ec1800ba143c7f85074ef044253fc0b00907a8a708648881206ebccab15ec18  approved.json" | sha256sum -c -;echo "051e6b4f512273eab0eca618652571bbdcf21e706d9178582a4d56692c171f42  SHA256SUMS" | sha256sum -c -;sha256sum -c SHA256SUMS)
+          (cd "$D";echo "d246ca841848e2fefc29bbbb5ee0b6538cf3bd54379e11a17b9f270060105f62  approved.json" | sha256sum -c -;echo "9d9403a9853e9f6bed953ba7eccf86650e9c2979cd950cfb0541881d61c7e876  SHA256SUMS" | sha256sum -c -;sha256sum -c SHA256SUMS)
+          O="$RUNNER_TEMP/integrated-727-source-art-single-windows";mkdir "$O"
+          python "$D/immutable-fetch.py" "$D/actual-closure-pin.json" "daaaabf9da6250348a83a15e9948ae3b17ebf7b469300308dde4dc0ea5c3d89e" "$D/package-closure.py" "$O/immutable"
+          python "$D/overlay-transport.py" apply "$O/immutable/verified/package" "$O/immutable/verified/manifest.json" "$D" "237c72211d60209133cae846778c663e6bc1bcb556fb466878bfd9e8377f35a3" "$GITHUB_WORKSPACE" "$O/coherent-842"
+          echo "b0e1a3f7e03548c8e6601094220b850c490cd0ae2b20a2943f8ec02f0735bd2d  $O/coherent-842/manifest.json" | sha256sum -c -
+      - name: Exact actual signed Chrome transfer and current QA runtime
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSFER_ID: "17908731345"
+          TRANSFER_SHA: "df595c519d595c039d40287681174ebd63914a11282451ad84124c02302a5e1c"
+          MANIFEST_SHA: "18e2ba210589fdbc2a9e3b71536a65e72b2c0f581683e9465ff6e027a02757cb"
+        run: |
+          set -euo pipefail
+          D=.github/vc-artifact/civic-crossroads-current-842-coherent-fast-paid-cold-private
+          O="$RUNNER_TEMP/integrated-727-source-art-single-windows"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$TRANSFER_ID" >"$O/transfer-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/160586181761" >"$O/transfer-job.json"
+          python - "$O/transfer-meta.json" "$O/transfer-job.json" <<'PY'
+          import os,json,sys
+          p=json.load(open(sys.argv[1]));j=json.load(open(sys.argv[2]));assert p['id']==int(os.environ['TRANSFER_ID']) and p['size_in_bytes']==90220618 and p['digest']=='sha256:'+os.environ['TRANSFER_SHA'] and p['name']=='civic-crossroads-r268c-actual-safe-device-recovery-exact-transfer-private' and p['workflow_run']['id']==j['run_id']==51939379343 and p['workflow_run']['head_sha']=='931fd700c56384b311d9bab3784dcde6e34197ad' and not p['expired'] and j['id']==160586181761 and j['status']=='completed' and j['conclusion']=='success'
+          PY
+          python - "$D/admission" "$O/transfer" <<'PY'
+          import base64,zlib,hashlib,json,sys,os
+          from pathlib import Path
+          a,o=map(Path,sys.argv[1:]);H=lambda b:hashlib.sha256(b).hexdigest()
+          b=zlib.decompress(base64.b64decode((a/'transfer-manifest.zlib.b64').read_bytes().strip(),validate=True));assert H(b)==os.environ['MANIFEST_SHA'];m=json.loads(b)
+          subset={'package.json','package-lock.json','actual-windows-webgpu-gate.json','runtime/npm-integrity-pins.json','runtime/run-actual-box-clock-canary.cjs','runtime/crossroads-slot-inspect.cjs'}
+          assert {x.relative_to(a).as_posix()for x in a.rglob('*')if x.is_file()}==subset|{'transfer-manifest.zlib.b64'}
+          for n in sorted(subset):
+           p=(a/n).read_bytes();assert m['files'][n]=={'bytes':len(p),'sha256':H(p)},n
+           f=o/n;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(p)
+          PY
+          (cd "$O/transfer";npm ci --ignore-scripts --no-audit --no-fund)
+          python - "$O/transfer" <<'PY'
+          import sys,json
+          from pathlib import Path
+          p=Path(sys.argv[1]);a=json.loads((p/'runtime/npm-integrity-pins.json').read_bytes());q=json.loads((p/'package-lock.json').read_bytes())
+          for k,v in a.items():
+           x=q['packages']['node_modules/'+k];assert x['version']==v['version'] and x['integrity']==v['integrity']
+          PY
+      - name: Actual signed WebGPU current native 12m paid house dormer frozen A B
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $o=Join-Path $env:RUNNER_TEMP 'integrated-727-source-art-single-windows'
+          $t=Join-Path $o 'transfer'
+          $d=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-current-842-coherent-fast-paid-cold-private'
+          $gate=Get-Content (Join-Path $t 'actual-windows-webgpu-gate.json') -Raw | ConvertFrom-Json
+          $chrome=Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'
+          $sig=Get-AuthenticodeSignature -LiteralPath $chrome
+          $version=(Get-Item -LiteralPath $chrome).VersionInfo.ProductVersion
+          $sha=(Get-FileHash -LiteralPath $chrome -Algorithm SHA256).Hash.ToLowerInvariant()
+          $proof=@{actual_stock_chrome=$chrome;chrome_version=$version;chrome_sha256=$sha;signature_status=[string]$sig.Status;signature_subject=$sig.SignerCertificate.Subject;runner_os=$env:RUNNER_OS;actual_same_tab_gate=$gate.actual_independent_scope_sha256;physical_hardware_claim=$false;public=$false}
+          $proof | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $o 'actual-stock-chrome.json')
+          if ($env:RUNNER_OS -ne 'Windows' -or $sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'CN=Google LLC' -or $version -ne $gate.chrome_version -or $sha -ne $gate.chrome_sha256) {throw 'Exact admitted signed stock Chrome drift; no GPU gameplay claim'}
+          $env:VC_R206_MODE='paid-warm'
+          $env:VC_R208_ACTUAL_ADMISSION_FILE=Join-Path $t 'actual-windows-webgpu-gate.json'
+          $env:VC_ACTUAL_CHROME_VERSION=$version
+          $env:NODE_PATH=Join-Path $t 'node_modules'
+          $env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1'
+          node (Join-Path $t 'runtime/run-actual-box-clock-canary.cjs') $chrome $env:VC_R208_ACTUAL_ADMISSION_FILE (Join-Path $o 'actual-clock-canary')
+          if ($LASTEXITCODE -ne 0) {throw 'Actual same signed Chrome freshness guard canary HOLD; no gameplay attempt'}
+          $canary=Get-Content (Join-Path $o 'actual-clock-canary/receipt.json') -Raw | ConvertFrom-Json
+          if (-not $canary.complete -or $canary.arms.Count -ne 3 -or -not $canary.arms[0].delivery.ok -or $canary.arms[1].delivery.ok -or $canary.arms[2].delivery.ok) {throw 'Actual freshness canary incomplete; no gameplay attempt'}
+          $candidate=Join-Path $env:GITHUB_WORKSPACE '.github/vc-artifact/civic-crossroads-current-842-paid-house-dormer-frozen-private'
+          $packet=Join-Path $o 'actual-warden-house-close-native-packet.json'
+          python (Join-Path $candidate 'materialize-native.py') $candidate $packet
+          if($LASTEXITCODE -ne 0){throw 'Exact actual native authorized close HOLD'}
+          node --check (Join-Path $candidate 'runner.cjs')
+          if($LASTEXITCODE -ne 0){throw 'Exact frozen paid house dormer runner syntax HOLD'}
+          node (Join-Path $candidate 'runner.cjs') (Join-Path $o 'coherent-842/package') (Join-Path $o 'coherent-842/manifest.json') (Join-Path $candidate 'overlay') $packet $chrome $env:VC_R208_ACTUAL_ADMISSION_FILE (Join-Path $o 'actual') 2>&1 | Tee-Object -FilePath (Join-Path $o 'actual.log')
+          $rc=$LASTEXITCODE
+          "$rc" | Set-Content -Encoding ascii (Join-Path $o 'actual.exit')
+          if($rc -ne 0){throw "Actual coherent 842 native paid house dormer frozen HOLD: $rc"}
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: civic-rts-current-842-paid-house-dormer-frozen-private-not-public
+          path: |
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/receipt.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.png
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual/*.transport.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.log
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual.exit
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-stock-chrome.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/actual-clock-canary/
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/coherent-842/manifest.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/immutable/actual-artifact-meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/immutable/actual-job-meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/immutable/verified/closure-receipt.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/transfer-meta.json
+            ${{ runner.temp }}/integrated-727-source-art-single-windows/transfer-job.json
+          if-no-files-found: warn
+          retention-days: 14
