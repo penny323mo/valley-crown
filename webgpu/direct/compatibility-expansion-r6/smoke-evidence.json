@@ -1,0 +1,467 @@
+{
+  "host": {
+    "origin": "https://vc-host.test:18443",
+    "secure": true,
+    "isolation": false,
+    "sharedArrayBuffer": "undefined",
+    "crypto": true,
+    "qualification": {
+      "schema": "vc-r6-host-qualification/1",
+      "admitted": true,
+      "reasons": [],
+      "origin": "https://vc-host.test:18443",
+      "path": "/compatibility-expansion-r6.html",
+      "profile": "local-https-host-equivalent",
+      "secure_context": true,
+      "crypto_subtle": true,
+      "cross_origin_isolated": false,
+      "shared_array_buffer": false,
+      "actual_export_threads": false,
+      "service_worker_controlled": false,
+      "expected_backend": "webgl2",
+      "actual_backend_verified": false,
+      "public_rollout": false
+    }
+  },
+  "errors": [],
+  "opening_pass": true,
+  "failure": "{'request_id': 3, 'session': 1, 'accepted': True, 'reason': 'routed_native_input', 'selected': [], 'tick': 24, 'sequence': 350, 'currentBuildEvidence': {'schema': 'vc-current-own-visible-build-reply/1', 'session': 1, 'tick': 24, 'sequence': 350, 'bank': [115, 110, 24], 'ownVisibleSites': [], 'currentPlacementPreview': None}}",
+  "pass": false,
+  "manifest": {
+    "bytes": 170050,
+    "sha256": "c0af5940b3b03f40b8a9a451e50a83eae5072637fd79c2d005dd427e0d871ac2"
+  },
+  "additions": 26,
+  "result": {
+    "started": true,
+    "fatal": false,
+    "message": "",
+    "errors": [],
+    "native": {
+      "tick": 1,
+      "session": 1,
+      "sequence": 315,
+      "actors": 18,
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "state": "battle"
+    },
+    "evidence": {
+      "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+      "backend": "webgl2",
+      "sequence": 312,
+      "draws": 243,
+      "missing": []
+    }
+  },
+  "opening": {
+    "tick": 3,
+    "camera": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.499999970197678,
+          0.707106828689575,
+          -0.499999970197678
+        ],
+        [
+          -0.5,
+          0.70710676908493,
+          0.5
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        60.3111534118652,
+        0,
+        -6.3281888961792
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 29,
+      "position": [
+        34.1482009887695,
+        37,
+        19.8347625732422
+      ]
+    },
+    "bank": [
+      115,
+      110,
+      24
+    ],
+    "backend": "webgl2",
+    "terrain": {
+      "status": "PRIVATE_LIVE_CURRENT_PBR_TERRAIN",
+      "current": 2813,
+      "reserved": 234,
+      "paid": 231,
+      "gate": 15,
+      "unknown_or_noncurrent_zero": 5377,
+      "source_shader_sha": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+      "actualR3NativeRoadMaterial": {
+        "photoGranularity": true,
+        "nativeReservedUnusedMarginBlending": true,
+        "nativeBedRutVergeWheelOnly": true,
+        "preserveNativeAuthorityAndCollision": true,
+        "noAddedSampler": true
+      },
+      "art_revalidated": false,
+      "art_gpu_uploaded": false,
+      "crop": [
+        26,
+        -52,
+        91,
+        90
+      ],
+      "all_hidden_payload_zero": true,
+      "visual_admission": false,
+      "actualNaturalCurrentMeadow": {
+        "schema": "vc-current-natural-pasture-erosion/1",
+        "actualExistingExactPhotoAndPbrNormals": true,
+        "actualNoAddedSampler": true,
+        "actualExactCurrentNonRoadNonCourtNonContactOnly": true,
+        "actualSourceNativeWetFallowPreserved": true,
+        "noGeometryOrCollisionOrResourceChanges": true,
+        "actualPhotoDetailRefinement": {
+          "actualSameLicensedMeadowPhoto": true,
+          "actualSourceMidAndFineVariation": true,
+          "actualPhotoDerivedFieldEdgeBreakup": true,
+          "actualR4LandscapeContrast": true,
+          "actualPhotoWeight": 0.46,
+          "actualR6Landscape": {
+            "actualPBRGroundChroma": true,
+            "actualPhotoDrivenThatchAndHummocks": true,
+            "actualCartRutShoulderBlend": true,
+            "actualTerrainAuthorityUnchanged": true,
+            "noAddedSampler": true
+          },
+          "actualExistingNormalAndRoughnessCurrentOpenMeadowOnly": true,
+          "actualNoAddedSampler": true
+        },
+        "public": false
+      }
+    },
+    "tufts": {
+      "status": "PRIVATE_ACTUAL_CURRENT_TUFTS",
+      "eligibleCells": 2037,
+      "actualTufts": 463,
+      "actualShoulderTufts": 49,
+      "actualRoadsideMixedClumps": 54,
+      "actualTriangles": 18396,
+      "drawBatches": 2,
+      "actualR6MixedMeadowGeometry": true,
+      "actualR6RoadsideActualPaintOnly": true,
+      "actualMaxInstances": 830,
+      "allGeometryWithinOwnCurrentCell": true,
+      "authoritativeTerrainUnchanged": true,
+      "noGameplayObjects": true,
+      "noHiddenData": true,
+      "reused": true
+    },
+    "storehouse": {
+      "loaded": true,
+      "error": null,
+      "scope": "4P Timber complete/current only",
+      "fallback": null
+    },
+    "missing": [],
+    "draws": 243
+  },
+  "prior_opening": {
+    "tick": 3,
+    "camera": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.499999970197678,
+          0.707106828689575,
+          -0.499999970197678
+        ],
+        [
+          -0.5,
+          0.70710676908493,
+          0.5
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        60.3111534118652,
+        0,
+        -6.3281888961792
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 29,
+      "position": [
+        34.1482009887695,
+        37,
+        19.8347625732422
+      ]
+    },
+    "draws": 242,
+    "tufts": {
+      "status": "PRIVATE_ACTUAL_CURRENT_TUFTS",
+      "eligibleCells": 2037,
+      "actualTufts": 501,
+      "actualShoulderTufts": 87,
+      "actualTriangles": 15030,
+      "drawBatches": 1,
+      "actualR4OrganicMeadowGeometry": true,
+      "actualMaxInstances": 720,
+      "allGeometryWithinOwnCurrentCell": true,
+      "authoritativeTerrainUnchanged": true,
+      "noGameplayObjects": true,
+      "noHiddenData": true,
+      "reused": true
+    }
+  },
+  "actual_worker_touch": {
+    "target": {
+      "tick": 17,
+      "priorRequest": 2,
+      "session": 1,
+      "id": 7,
+      "point": [
+        523.0145186304005,
+        260.92313115592555
+      ],
+      "mode": "gather"
+    },
+    "request": {
+      "kind": "ui-routed-request",
+      "type": "tap",
+      "request_id": 3,
+      "session": 1,
+      "at": [
+        723.7926146882405,
+        361.27817476712744
+      ]
+    },
+    "reply": {
+      "request_id": 3,
+      "session": 1,
+      "accepted": true,
+      "reason": "routed_native_input",
+      "selected": [],
+      "tick": 24,
+      "sequence": 350,
+      "currentBuildEvidence": {
+        "schema": "vc-current-own-visible-build-reply/1",
+        "session": 1,
+        "tick": 24,
+        "sequence": 350,
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "ownVisibleSites": [],
+        "currentPlacementPreview": null
+      }
+    },
+    "pointer_receipt": [
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "pointerType": "touch",
+        "point": [
+          523.0145263671875,
+          260.9231262207031
+        ],
+        "logical": [
+          723.7926146882405,
+          361.2781747671274
+        ],
+        "session": 1,
+        "sequence": 349,
+        "shownSequence": 349,
+        "tick": 24,
+        "actors": [
+          {
+            "id": 7,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              63.75,
+              0,
+              4.25
+            ],
+            "distance": 54.828318712445835
+          },
+          {
+            "id": 3,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              53.5500030517578,
+              0,
+              3.40000009536743
+            ],
+            "distance": 114.95448898174874
+          },
+          {
+            "id": 6,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              63.75,
+              0,
+              -4.25
+            ],
+            "distance": 129.5543704238137
+          },
+          {
+            "id": 1,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              51,
+              0,
+              5.95000028610229
+            ],
+            "distance": 143.97889447541615
+          }
+        ],
+        "ms": 1798466884922
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "pointerType": "touch",
+        "point": [
+          523.0145263671875,
+          260.9231262207031
+        ],
+        "logical": [
+          723.7926146882405,
+          361.2781747671274
+        ],
+        "session": 1,
+        "sequence": 349,
+        "shownSequence": 349,
+        "tick": 24,
+        "actors": [
+          {
+            "id": 7,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              63.75,
+              0,
+              4.25
+            ],
+            "distance": 54.828318712445835
+          },
+          {
+            "id": 3,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              53.5500030517578,
+              0,
+              3.40000009536743
+            ],
+            "distance": 114.95448898174874
+          },
+          {
+            "id": 6,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              63.75,
+              0,
+              -4.25
+            ],
+            "distance": 129.5543704238137
+          },
+          {
+            "id": 1,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              51,
+              0,
+              5.95000028610229
+            ],
+            "distance": 143.97889447541615
+          }
+        ],
+        "ms": 1798466884924
+      }
+    ],
+    "worker_after": {
+      "cargo_amount": 0,
+      "cargo_material": -1,
+      "cell": [
+        79,
+        5
+      ],
+      "has_cargo": false,
+      "hp": 30,
+      "id": 7,
+      "kind": "worker",
+      "mode": "gather",
+      "seat": 0,
+      "selected": false,
+      "team": 0,
+      "visual": {
+        "clip": "Walk",
+        "faction": "wardens",
+        "native_farmer": true,
+        "phase": 0.1275,
+        "playing": true,
+        "speed": 1
+      },
+      "world": [
+        67.1500015258789,
+        0,
+        4.25
+      ],
+      "yaw": 1.57079637050629
+    }
+  },
+  "confirmed_scope": "local named HTTPS, single-thread export, software WebGL2 actual, no deployment; opening verified, paid build not reached; pointer target advanced 7 ticks from read to physical dispatch, native returned selected empty, no command failure inferred.",
+  "screenshots": {
+    "actual-r5-r6-detail.png": {
+      "sha256": "2154949f4b7f454b60661384d609c3aad59bdac02c6de3f49a828fdf62c9b470",
+      "bytes": 569414
+    },
+    "actual-opening.png": {
+      "sha256": "388cdebb05b80a884a5d74054e3e7af87e799aeee59b1c395abd18f090cc2fec",
+      "bytes": 483915
+    }
+  },
+  "transport_first_attempt": "Initial named TLS page request failed ERR_EMPTY_RESPONSE before game start; corrected by proxy-free browser environment plus ignore_https_errors for self-signed local cert after tiny transport-only diagnostic. No remote deployment."
+}
