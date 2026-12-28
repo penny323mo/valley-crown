@@ -1,0 +1,513 @@
+{
+  "manifest_sha256": "b3fcefc28f265eab8da2ad44822e48ddcc1a559941551a759cc2cc1c1fcf8af8",
+  "actual_opening": {
+    "pass": true,
+    "tick": 3,
+    "comparison_tick": 2,
+    "camera_matches_R4": true,
+    "native_title_actions": [
+      {
+        "action": "open_maps",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "open_civic",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "open_crossroads",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "new",
+        "reason": "routed_existing_native_title_button"
+      },
+      {
+        "action": "new_variant",
+        "reason": "routed_existing_native_title_button"
+      }
+    ],
+    "backend": "webgl2",
+    "actors": 18,
+    "draws": 242,
+    "missing": [],
+    "roster_badges": "2",
+    "fog": {
+      "status": "PRIVATE_ACTUAL_NEUTRAL_FOG",
+      "knownCount": 5626,
+      "currentCount": 5626,
+      "unknownCount": 60423,
+      "unknown_alpha_exact_one": true,
+      "neutral_unknown_veil_rendered": true,
+      "unknown_geography_rendered": false,
+      "source_visibility_unchanged": true,
+      "opacity_fades_inward_only": true,
+      "changed": false,
+      "ground_only": true,
+      "actualR5Atmosphere": {
+        "cloudLayers": 3,
+        "disclosedMaskOnly": true,
+        "unknownColorBankUsesOnlyActualKnownMask": true,
+        "unknownOpaque": true,
+        "knownGroundHazeCap": 0.091,
+        "worldAnchoredNoise": true,
+        "drawBatchesUnchanged": true,
+        "samplersUnchanged": true,
+        "cameraUnchanged": true
+      }
+    },
+    "lighting": {
+      "quality": "tevy-current-canopy",
+      "source_material_unchanged": true,
+      "scope": "private actual Tevy current-authorized live art direction; no visual admission",
+      "actual_backend": "webgl2",
+      "actual_source_session": 1,
+      "actual_source_sequence": 294,
+      "actual_source_tick": 3,
+      "actual_current_visibility_unchanged": true,
+      "actual_camera_unchanged": true,
+      "actual_entities_unchanged": true,
+      "actual_caster_meshes": 194,
+      "actual_caster_triangles": 199725,
+      "tevy_named_casters": 0,
+      "actual_shadow_fit": [
+        -36.259927186941376,
+        36.259927186941376,
+        -35.23303471777995,
+        37.2868196561028,
+        37.04949374198569,
+        78.95050484201523
+      ],
+      "shadow_world_units_per_texel": 0.03541008514349744,
+      "target_world_units_per_texel": 0.04,
+      "within_target_texel": true,
+      "physical_hardware_perf_unverified": true,
+      "lighting": {
+        "sun_intensity": 2.95,
+        "hemisphere_intensity": 1.43,
+        "exposure": 1.045,
+        "solar_altitude_deg": 42,
+        "actualR5SunSkyContrast": true,
+        "actualShadowFitPreserved": true
+      }
+    },
+    "woodland": [
+      {
+        "id": "stock:1",
+        "trees": 5,
+        "native_mask_fit": true,
+        "vertical_morphs": [
+          1.28,
+          1.12,
+          1.12,
+          1.48,
+          1.08
+        ]
+      },
+      {
+        "id": "stock:4",
+        "trees": 5,
+        "native_mask_fit": true,
+        "vertical_morphs": [
+          1.28,
+          1.12,
+          1.12,
+          1.48,
+          1.08
+        ]
+      },
+      {
+        "id": "stock:6",
+        "trees": 5,
+        "native_mask_fit": true,
+        "vertical_morphs": [
+          1.12,
+          1.28,
+          1.48,
+          1.04,
+          1.08
+        ]
+      },
+      {
+        "id": "stock:7",
+        "trees": 5,
+        "native_mask_fit": true,
+        "vertical_morphs": [
+          1.28,
+          1.12,
+          1.12,
+          1.48,
+          1.08
+        ]
+      },
+      {
+        "id": "stock:8",
+        "trees": 5,
+        "native_mask_fit": true,
+        "vertical_morphs": [
+          1.48,
+          1.12,
+          1.28,
+          1.04,
+          1.08
+        ]
+      },
+      {
+        "id": "stock:9",
+        "trees": 5,
+        "native_mask_fit": true,
+        "vertical_morphs": [
+          1.12,
+          1.28,
+          1.48,
+          1.04,
+          1.08
+        ]
+      }
+    ],
+    "finite_resources": [
+      {
+        "id": "stock:0",
+        "stock": 0,
+        "kind": 0,
+        "current_cells": 9,
+        "full_sat": true,
+        "triangles": 6982,
+        "parts": [
+          {
+            "name": "orchard-apple",
+            "x": 0,
+            "z": -0.1,
+            "yaw": 0,
+            "scale": 0.36,
+            "ys": 0.36,
+            "source_sha256": "d842a75ff1923e8558f028f36ff1bd48fe9209df06e5932aa30ec946e61ae100",
+            "triangles": 4086,
+            "actual_source_zero_face_repair": {
+              "source_triangles": 4398,
+              "exact_zero_removed": 1032,
+              "nonzero_triangles_retained": 3366,
+              "parts": [
+                {
+                  "material": "apple_bark_lod2",
+                  "source": 544,
+                  "zero": 0,
+                  "kept": 544
+                },
+                {
+                  "material": "apple_lod2",
+                  "source": 3096,
+                  "zero": 1032,
+                  "kept": 2064
+                },
+                {
+                  "material": "apple_leaves_lod2",
+                  "source": 590,
+                  "zero": 0,
+                  "kept": 590
+                },
+                {
+                  "material": "apple_bark_lod2",
+                  "source": 168,
+                  "zero": 0,
+                  "kept": 168
+                }
+              ],
+              "source_materials_unchanged": true
+            },
+            "actualR5AuthoredFruit": {
+              "source_triangles": 3366,
+              "authored_triangles": 720,
+              "source_surface_anchors": 20,
+              "fruit_models": 20,
+              "merged_material_draws": 1,
+              "source_geometry_unchanged": true,
+              "native_quantity_unchanged": true
+            }
+          },
+          {
+            "name": "berry-perimeter-a",
+            "x": 0.53,
+            "z": 0.48,
+            "yaw": 0.32,
+            "scale": 0.7,
+            "ys": 0.9729999999999999,
+            "source_sha256": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+            "triangles": 1448,
+            "actualR5AuthoredFruit": {
+              "source_triangles": 584,
+              "authored_triangles": 864,
+              "source_surface_anchors": 8,
+              "fruit_models": 24,
+              "merged_material_draws": 1,
+              "source_geometry_unchanged": true,
+              "native_quantity_unchanged": true
+            }
+          },
+          {
+            "name": "berry-perimeter-b",
+            "x": -0.53,
+            "z": 0.42,
+            "yaw": -1.13,
+            "scale": 0.623,
+            "ys": 0.8889999999999999,
+            "source_sha256": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+            "triangles": 1448,
+            "actualR5AuthoredFruit": {
+              "source_triangles": 584,
+              "authored_triangles": 864,
+              "source_surface_anchors": 8,
+              "fruit_models": 24,
+              "merged_material_draws": 1,
+              "source_geometry_unchanged": true,
+              "native_quantity_unchanged": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "stock:2",
+        "stock": 2,
+        "kind": 2,
+        "current_cells": 9,
+        "full_sat": true,
+        "triangles": 4860,
+        "parts": [
+          {
+            "name": "authored-stratified-mineral-atlas",
+            "triangles": 780,
+            "actualLodeSurfaceTriangles": 223,
+            "tileTriangles": [
+              557,
+              86,
+              137
+            ],
+            "actualOriginalGeometry": true
+          },
+          {
+            "name": "two-merged-local-scanned-rubble-clusters",
+            "triangles": 4080,
+            "source_sha256": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+            "actualSourceGeometryUnchanged": true,
+            "actualOriginalScannedMaterialRestored": true
+          }
+        ]
+      },
+      {
+        "id": "stock:3",
+        "stock": 3,
+        "kind": 2,
+        "current_cells": 9,
+        "full_sat": true,
+        "triangles": 4860,
+        "parts": [
+          {
+            "name": "authored-stratified-mineral-atlas",
+            "triangles": 780,
+            "actualLodeSurfaceTriangles": 223,
+            "tileTriangles": [
+              557,
+              86,
+              137
+            ],
+            "actualOriginalGeometry": true
+          },
+          {
+            "name": "two-merged-local-scanned-rubble-clusters",
+            "triangles": 4080,
+            "source_sha256": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+            "actualSourceGeometryUnchanged": true,
+            "actualOriginalScannedMaterialRestored": true
+          }
+        ]
+      },
+      {
+        "id": "stock:5",
+        "stock": 5,
+        "kind": 0,
+        "current_cells": 9,
+        "full_sat": true,
+        "triangles": 6982,
+        "parts": [
+          {
+            "name": "orchard-apple",
+            "x": -0.1,
+            "z": -6.123233995736766e-18,
+            "yaw": 1.5707963267948966,
+            "scale": 0.36,
+            "ys": 0.36,
+            "source_sha256": "d842a75ff1923e8558f028f36ff1bd48fe9209df06e5932aa30ec946e61ae100",
+            "triangles": 4086,
+            "actual_source_zero_face_repair": {
+              "source_triangles": 4398,
+              "exact_zero_removed": 1032,
+              "nonzero_triangles_retained": 3366,
+              "parts": [
+                {
+                  "material": "apple_bark_lod2",
+                  "source": 544,
+                  "zero": 0,
+                  "kept": 544
+                },
+                {
+                  "material": "apple_lod2",
+                  "source": 3096,
+                  "zero": 1032,
+                  "kept": 2064
+                },
+                {
+                  "material": "apple_leaves_lod2",
+                  "source": 590,
+                  "zero": 0,
+                  "kept": 590
+                },
+                {
+                  "material": "apple_bark_lod2",
+                  "source": 168,
+                  "zero": 0,
+                  "kept": 168
+                }
+              ],
+              "source_materials_unchanged": true
+            },
+            "actualR5AuthoredFruit": {
+              "source_triangles": 3366,
+              "authored_triangles": 720,
+              "source_surface_anchors": 20,
+              "fruit_models": 20,
+              "merged_material_draws": 1,
+              "source_geometry_unchanged": true,
+              "native_quantity_unchanged": true
+            }
+          },
+          {
+            "name": "berry-perimeter-a",
+            "x": 0.48000000000000004,
+            "z": -0.53,
+            "yaw": 1.8907963267948966,
+            "scale": 0.7,
+            "ys": 0.9729999999999999,
+            "source_sha256": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+            "triangles": 1448,
+            "actualR5AuthoredFruit": {
+              "source_triangles": 584,
+              "authored_triangles": 864,
+              "source_surface_anchors": 8,
+              "fruit_models": 24,
+              "merged_material_draws": 1,
+              "source_geometry_unchanged": true,
+              "native_quantity_unchanged": true
+            }
+          },
+          {
+            "name": "berry-perimeter-b",
+            "x": 0.41999999999999993,
+            "z": 0.53,
+            "yaw": 0.44079632679489666,
+            "scale": 0.623,
+            "ys": 0.8889999999999999,
+            "source_sha256": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+            "triangles": 1448,
+            "actualR5AuthoredFruit": {
+              "source_triangles": 584,
+              "authored_triangles": 864,
+              "source_surface_anchors": 8,
+              "fruit_models": 24,
+              "merged_material_draws": 1,
+              "source_geometry_unchanged": true,
+              "native_quantity_unchanged": true
+            }
+          }
+        ]
+      }
+    ],
+    "local_market_source": {
+      "eligible": true,
+      "loaded": true,
+      "error": null,
+      "actualCompletedCurrentMask21Only": true
+    },
+    "storehouse_source": {
+      "loaded": true,
+      "error": null,
+      "scope": "4P Timber complete/current only",
+      "fallback": null
+    }
+  },
+  "trusted_selection": {
+    "pass": true,
+    "target_and_fresh_reply": {
+      "target": {
+        "id": 9,
+        "kind": "bow",
+        "point": [
+          417.88062740543484,
+          232.34555627134174
+        ],
+        "prior": 2
+      },
+      "request": {
+        "kind": "ui-routed-request",
+        "type": "tap",
+        "request_id": 3,
+        "session": 1,
+        "at": [
+          578.2992568833506,
+          321.7092317603193
+        ],
+        "original_at": [
+          578.2992400399881,
+          321.709223820613
+        ],
+        "touch_actor_intent": {
+          "actor_id": 9,
+          "coordinate_corrected": false,
+          "from_sequence": 328,
+          "to_sequence": 328
+        }
+      },
+      "reply": {
+        "request_id": 3,
+        "session": 1,
+        "accepted": true,
+        "reason": "routed_native_input",
+        "selected": [
+          9
+        ],
+        "tick": 25,
+        "sequence": 329,
+        "currentBuildEvidence": {
+          "schema": "vc-current-own-visible-build-reply/1",
+          "session": 1,
+          "tick": 25,
+          "sequence": 329,
+          "bank": [
+            115,
+            110,
+            24
+          ],
+          "ownVisibleSites": [],
+          "currentPlacementPreview": null
+        }
+      }
+    },
+    "note": "Actual ID 9 selected at tick25 with new request3, same session 1. Subsequent deck tap locator timeout separate from selection."
+  },
+  "deck": {
+    "pass": false,
+    "hold": "Locator.tap: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator(\"button[data-actual-action=\\\"deck_open\\\"]\")\n    - locator resolved to <button title=\"指令 +\" type=\"button\" aria-label=\"指令 +\" class=\"vc-native-deck-toggle\" data-actual-action=\"deck_open\" data-actual-token=\"button:281437800941:presentation:dbb4a7efde5c2f2d768ff9fda51dc44c868b32875d2803425f78f79346892d33\">指令 +</button>\n  - attempting tap action\n    - waiting for element to be visible, enabled and stable\n"
+  },
+  "economy_focus": {
+    "pass": false,
+    "hold": "Locator.tap: Timeout 4000ms exceeded.\nCall log:\n  - waiting for locator(\".vc-economy-toggle\")\n    - locator resolved to <button type=\"button\" aria-expanded=\"false\" class=\"vc-economy-toggle\">…</button>\n  - attempting tap action\n    - waiting for element to be visible, enabled and stable\n"
+  },
+  "page_errors": [],
+  "private_local_build": true,
+  "webgpu_admission": false,
+  "iphone_admission": false,
+  "screenshot_sha256": {
+    "actual-r4-r5-detail.png": "089cbc7f99544eddd8fda9e5365c9fea83037f59833d7f67153cd2c21e17ffe3",
+    "actual-opening.png": "486a28077b7b07998e8d35bdab70f6c4f3343e8064f17b6093924eb3014b8be4",
+    "actual-title.png": "2351530f863c32ae383965aa5854e4b9ae77550b94a164c72d09640c94842fa3"
+  }
+}
