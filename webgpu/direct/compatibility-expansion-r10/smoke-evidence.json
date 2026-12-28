@@ -1,0 +1,3401 @@
+{
+  "candidate": {
+    "manifest": {
+      "bytes": 182561,
+      "sha256": "2a517b1e778274f713b61b72dc0a84a3877832a85ea0a8d98d2a01bd720c87f8"
+    },
+    "added": {
+      "compatibility-expansion-r10.html": {
+        "bytes": 6920,
+        "sha256": "2968356f67d895ca0cd3c9db8ee3f3ee5be97b2a7757665db113e7e010a3e77c"
+      },
+      "vc-compat-expansion-r10-launch.js": {
+        "bytes": 92265,
+        "sha256": "890fb1bab64f4efbba6347e0432a702d0252f224c51f3dae3ac3e3d6c3444f11"
+      },
+      "vc-compatibility-r10-host.js": {
+        "bytes": 2794,
+        "sha256": "ed3179ea7e5d5696191ba4cf77c25d29c803e38da54ad582b3ed955f5d42eef7"
+      },
+      "runtime/compatibility-expansion-r10-integrate.mjs": {
+        "bytes": 11971,
+        "sha256": "0b9a928bca884713e6134f9fa883adf32264d5d7693612ced0056f906fd49557"
+      },
+      "runtime/compatibility-expansion-r10-scene.mjs": {
+        "bytes": 81567,
+        "sha256": "6ea559184c57cc4fccc10480496fb2fb51bf829d42f0c27b4fa304c814f3c086"
+      },
+      "runtime/compatibility-expansion-r10-console.mjs": {
+        "bytes": 41182,
+        "sha256": "18d94dfc3241be3d902b48fc6744ccbe5ed5e9b069d8a1a85d4abbba9604ec64"
+      },
+      "runtime/compatibility-expansion-r10-terrain.mjs": {
+        "bytes": 32766,
+        "sha256": "d880366e612672e03be57f3dfb62c625ec85840e5bda15664beecfdd1491fe28"
+      },
+      "runtime/compatibility-terrain-meadow-r10.mjs": {
+        "bytes": 11023,
+        "sha256": "64e791c4bf98fd52bd9f913d9be2436d9bf3cfdf31fe8b43c4b96a5e17c63968"
+      },
+      "runtime/compatibility-r10-town-pilot.mjs": {
+        "bytes": 17484,
+        "sha256": "4f0d358ac93cabd2bb4945dc4b298f582cb332dbfe6c8608c1b604ca71edf31d"
+      },
+      "runtime/compatibility-r10-armoury.mjs": {
+        "bytes": 11606,
+        "sha256": "0533bb88b0431e561a635a55d95f3a1fedb6b6f6a1d7559616fa48c10534e1f8"
+      },
+      "runtime/compatibility-r10-resource-pilot.mjs": {
+        "bytes": 29587,
+        "sha256": "afedca66a447f093a9e7d0463e1ab1db26b4e1508408de0a7956f3e3b15b9531"
+      },
+      "runtime/current-placement-advice-r10.mjs": {
+        "bytes": 13222,
+        "sha256": "8f3a1ca55a2d01a116517a7c1d27c1ce0c8012e2b8116cb6e7cd50bf6b5bcbf3"
+      },
+      "runtime/authoritative-placement-receipt-r10.mjs": {
+        "bytes": 11620,
+        "sha256": "fb0bc3d991af3b24fbf0c9fbdcac8f5d0efb9deb15769995ececce59fb999bf8"
+      },
+      "runtime/compatibility-construction-tracker-r10.mjs": {
+        "bytes": 13469,
+        "sha256": "40dde7d1d6c174020870a366c90fa373a075005d4ead764b9af9e28ef4965d94"
+      },
+      "runtime/verified-command-portraits-r10.mjs": {
+        "bytes": 5480,
+        "sha256": "828f41f4f8ce0ef4002774dd8c37e0aba2d83b1c6822dd11bfe4ced7609f12e1"
+      },
+      "runtime/verified-command-portraits-stable-r10.mjs": {
+        "bytes": 3313,
+        "sha256": "43663d23de4c240ae3955995d7a151d07ae60a0ecb92c526fd453687697f6085"
+      }
+    }
+  },
+  "actual_smoke_script_sha256": "e9951b1ca5bcdacd4353571a58ec75c7efebe2cb85da53bc4d8a283181287432",
+  "host": {
+    "origin": "https://vc-host.test:18443",
+    "secure": true,
+    "isolation": false,
+    "sharedArrayBuffer": "undefined",
+    "crypto": true,
+    "qualification": {
+      "schema": "vc-r10-host-qualification/1",
+      "admitted": true,
+      "reasons": [],
+      "origin": "https://vc-host.test:18443",
+      "path": "/compatibility-expansion-r10.html",
+      "profile": "local-https-host-equivalent",
+      "secure_context": true,
+      "crypto_subtle": true,
+      "cross_origin_isolated": false,
+      "shared_array_buffer": false,
+      "actual_export_threads": false,
+      "service_worker_controlled": false,
+      "expected_backend": "webgl2",
+      "actual_backend_verified": false,
+      "public_rollout": false
+    }
+  },
+  "result": {
+    "started": true,
+    "fatal": false,
+    "message": "",
+    "errors": [],
+    "actualStartupStages": [
+      {
+        "session": 1,
+        "stage": "pinned_catalog_and_module_parallel",
+        "duration_ms": 1575,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "verified_command_portraits",
+        "duration_ms": 2763,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "mount_battle_console",
+        "duration_ms": 7,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "renderer_initialize",
+        "duration_ms": 21,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "pinned_role_static_templates",
+        "duration_ms": 6852,
+        "decode_wait_ms": 5404,
+        "material_adaptation_ms": 1440,
+        "source_count": 18,
+        "parallel_width": 3,
+        "rolling_decode": true,
+        "verified_identical_byte_reuses": 2,
+        "decode_wait_is_critical_path": true,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "pinned_ground_base_textures_parallel",
+        "duration_ms": 874,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "nonwood_stock_pilot",
+        "duration_ms": 3156,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "woodland_pilot",
+        "duration_ms": 2698,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "settlement_pilot",
+        "duration_ms": 4834,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "barracks_pilot",
+        "duration_ms": 343,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "construction_stage_pilot",
+        "duration_ms": 2125,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "completed_storehouse_pilot",
+        "duration_ms": 2734,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "native_terrain_pbr_pilot",
+        "duration_ms": 1043,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "scene_initialization_total",
+        "duration_ms": 24689,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "first_sync_cpu_and_submit",
+        "duration_ms": 3216,
+        "cpu_prepare_ms": 1300,
+        "render_call_ms": 1915,
+        "native_sequence": 221,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "wait_actual_matched_snapshot",
+        "duration_ms": 3511,
+        "ok": true
+      },
+      {
+        "session": 1,
+        "stage": "actual_first_frame_completion",
+        "duration_ms": 0,
+        "ok": true
+      }
+    ],
+    "events": [
+      {
+        "kind": "new",
+        "ms": 1798481206696,
+        "action": "new_variant",
+        "count": 4,
+        "lineage": 3,
+        "lease": "title:255500224611:20728000",
+        "generation": 2,
+        "request_id": 1,
+        "token": "title_button:260768269671",
+        "accepted": true,
+        "consumed": false
+      },
+      {
+        "kind": "actual-native-session",
+        "ms": 1798481226134,
+        "session": 1,
+        "tick": 0,
+        "sequence": 1,
+        "lineage": 3
+      },
+      {
+        "kind": "actual-owned-pause",
+        "ms": 1798481226309,
+        "session": 1,
+        "tick": 0,
+        "request_id": 1
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481227884,
+        "session": 1,
+        "stage": "pinned_catalog_and_module_parallel",
+        "duration_ms": 1575,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481230648,
+        "session": 1,
+        "stage": "verified_command_portraits",
+        "duration_ms": 2763,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481230656,
+        "session": 1,
+        "stage": "mount_battle_console",
+        "duration_ms": 7,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481230682,
+        "session": 1,
+        "stage": "renderer_initialize",
+        "duration_ms": 21,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481237535,
+        "session": 1,
+        "stage": "pinned_role_static_templates",
+        "duration_ms": 6852,
+        "decode_wait_ms": 5404,
+        "material_adaptation_ms": 1440,
+        "source_count": 18,
+        "parallel_width": 3,
+        "rolling_decode": true,
+        "verified_identical_byte_reuses": 2,
+        "decode_wait_is_critical_path": true,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481238408,
+        "session": 1,
+        "stage": "pinned_ground_base_textures_parallel",
+        "duration_ms": 874,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481241566,
+        "session": 1,
+        "stage": "nonwood_stock_pilot",
+        "duration_ms": 3156,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481244264,
+        "session": 1,
+        "stage": "woodland_pilot",
+        "duration_ms": 2698,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481249097,
+        "session": 1,
+        "stage": "settlement_pilot",
+        "duration_ms": 4834,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481249441,
+        "session": 1,
+        "stage": "barracks_pilot",
+        "duration_ms": 343,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481251566,
+        "session": 1,
+        "stage": "construction_stage_pilot",
+        "duration_ms": 2125,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481254299,
+        "session": 1,
+        "stage": "completed_storehouse_pilot",
+        "duration_ms": 2734,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481255342,
+        "session": 1,
+        "stage": "native_terrain_pbr_pilot",
+        "duration_ms": 1043,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481255345,
+        "session": 1,
+        "stage": "scene_initialization_total",
+        "duration_ms": 24689,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481258659,
+        "session": 1,
+        "stage": "first_sync_cpu_and_submit",
+        "duration_ms": 3216,
+        "cpu_prepare_ms": 1300,
+        "render_call_ms": 1915,
+        "native_sequence": 221,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481258856,
+        "session": 1,
+        "stage": "wait_actual_matched_snapshot",
+        "duration_ms": 3511,
+        "ok": true
+      },
+      {
+        "kind": "actual-r10-startup-stage",
+        "ms": 1798481258856,
+        "session": 1,
+        "stage": "actual_first_frame_completion",
+        "duration_ms": 0,
+        "ok": true
+      },
+      {
+        "kind": "actual-matched-compatibility-visible-frame",
+        "ms": 1798481258856,
+        "session": 1,
+        "tick": 0,
+        "sequence": 222,
+        "backend": "webgl2",
+        "webgl2_context_confirmed": true,
+        "public": false
+      },
+      {
+        "kind": "actual-owned-resume",
+        "ms": 1798481259064,
+        "session": 1,
+        "tick": 0,
+        "request_id": 2
+      },
+      {
+        "kind": "actual-new-static-game-ready",
+        "ms": 1798481259064,
+        "session": 1,
+        "ownedPause": false,
+        "scope": "Timber4 compatibility",
+        "backend": "webgl2"
+      }
+    ],
+    "native": {
+      "tick": 1,
+      "session": 1,
+      "sequence": 225,
+      "actors": 18,
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "state": "battle"
+    },
+    "evidence": {
+      "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+      "backend": "webgl2",
+      "sequence": 222,
+      "draws": 253,
+      "missing": []
+    }
+  },
+  "tap_to_battle": {
+    "title_to_native_seconds": 19.438,
+    "native_to_first_frame_seconds": 32.722,
+    "title_to_ready_seconds": 52.368,
+    "cloud_swiftshader_only": true
+  },
+  "observed_previous_startup_seconds": {
+    "R7": 62.775,
+    "R8": 72.405,
+    "R9": 57.625
+  },
+  "timing_not_controlled_benchmark": true,
+  "opening": {
+    "tick": 2,
+    "camera": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.499999970197678,
+          0.707106828689575,
+          -0.499999970197678
+        ],
+        [
+          -0.5,
+          0.70710676908493,
+          0.5
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        60.3111534118652,
+        0,
+        -6.3281888961792
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 29,
+      "position": [
+        34.1482009887695,
+        37,
+        19.8347625732422
+      ]
+    },
+    "bank": [
+      115,
+      110,
+      24
+    ],
+    "backend": "webgl2",
+    "topology": {
+      "knownCells": 5626,
+      "triangles": 11252,
+      "unknownRendered": false,
+      "flatLogicalGround": true,
+      "nativeMapGeometry": {
+        "actualMapCount": 4,
+        "coordinateSpace": "square_xz",
+        "nativeCurrentCells": 5626,
+        "nativeKnownCells": 5626,
+        "nativeExactCellAttribute": true,
+        "actualRendererQualified": true,
+        "unknownGeometry": false,
+        "public": false
+      }
+    },
+    "terrain": {
+      "status": "PRIVATE_LIVE_CURRENT_PBR_TERRAIN",
+      "current": 2813,
+      "reserved": 234,
+      "paid": 231,
+      "gate": 15,
+      "unknown_or_noncurrent_zero": 5377,
+      "source_shader_sha": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+      "actualR3NativeRoadMaterial": {
+        "photoGranularity": true,
+        "nativeReservedUnusedMarginBlending": true,
+        "nativeBedRutVergeWheelOnly": true,
+        "preserveNativeAuthorityAndCollision": true,
+        "noAddedSampler": true
+      },
+      "art_revalidated": false,
+      "art_gpu_uploaded": false,
+      "crop": [
+        26,
+        -52,
+        91,
+        90
+      ],
+      "all_hidden_payload_zero": true,
+      "visual_admission": false,
+      "actualNaturalCurrentMeadow": {
+        "schema": "vc-current-natural-pasture-erosion/1",
+        "actualExistingExactPhotoAndPbrNormals": true,
+        "actualNoAddedSampler": true,
+        "actualExactCurrentNonRoadNonCourtNonContactOnly": true,
+        "actualSourceNativeWetFallowPreserved": true,
+        "noGeometryOrCollisionOrResourceChanges": true,
+        "actualPhotoDetailRefinement": {
+          "actualSameLicensedMeadowPhoto": true,
+          "actualSourceMidAndFineVariation": true,
+          "actualPhotoDerivedFieldEdgeBreakup": true,
+          "actualR4LandscapeContrast": true,
+          "actualPhotoWeight": 0.38,
+          "actualR10Landscape": {
+            "actualPinnedPhotoTactileRootAndStraw": true,
+            "actualFineInterlockingSwards": true,
+            "actualReducedSolidOchreFields": true,
+            "actualMutedRoadRimsAndEarthPhotoDetail": true,
+            "actualExistingSixNoiseEvaluationsAndFourMeadowReads": true,
+            "actualCurrentMasksRetained": true,
+            "actualNoExtraSampler": true,
+            "noWorldDisplacement": true
+          },
+          "actualR9Landscape": {
+            "actualThreeCoherentUplandMaterials": true,
+            "actualAmberHeathAndPatchyGrazing": true,
+            "actualContrastNativeLimestoneAndClayCartTracks": true,
+            "actualShelteredWoodlandLitter": true,
+            "actualSixValueNoiseCallsInNaturalMeadow": true,
+            "actualNoExtraSampler": true,
+            "actualNativeCurrentMasksRetained": true,
+            "noWorldDisplacement": true
+          },
+          "actualR8Landscape": {
+            "actualNativeWeatheredClayRuts": true,
+            "actualNativePavingStoneChroma": true,
+            "actualPastureRootsAndNap": true,
+            "actualWoodlandHumusLeafLitter": true,
+            "actualCurrentOnlyMaterialCoverage": true,
+            "noAddedSampler": true,
+            "noWorldDisplacement": true
+          },
+          "actualR7Landscape": {
+            "actualThreeCoherentPastureMaterials": true,
+            "actualMutedPaleMineralCartCrown": true,
+            "actualPairedDarkRutsExistingPaint": true,
+            "actualDeeperWoodlandHumus": true,
+            "actualPbrMaterialReliefOnly": true,
+            "actualExactNativeVisibilityAndCollision": true,
+            "noAddedSampler": true
+          },
+          "actualR6Landscape": {
+            "actualPBRGroundChroma": true,
+            "actualPhotoDrivenThatchAndHummocks": true,
+            "actualCartRutShoulderBlend": true,
+            "actualTerrainAuthorityUnchanged": true,
+            "noAddedSampler": true
+          },
+          "actualExistingNormalAndRoughnessCurrentOpenMeadowOnly": true,
+          "actualNoAddedSampler": true
+        },
+        "public": false
+      }
+    },
+    "tufts": {
+      "status": "PRIVATE_ACTUAL_CURRENT_TUFTS",
+      "eligibleCells": 2037,
+      "actualTufts": 460,
+      "actualShoulderTufts": 39,
+      "actualRoadsideMixedClumps": 72,
+      "actualTriangles": 24188,
+      "drawBatches": 2,
+      "actualR6MixedMeadowGeometry": true,
+      "actualR6RoadsideActualPaintOnly": true,
+      "actualR10FinerMixedSwardAndVariableBladeWind": true,
+      "actualR10SameMeshAndInstanceCeilings": true,
+      "actualR9DecorativeRoadsideBlossoms": true,
+      "actualR9ClusteredMeadowHeight": true,
+      "actualR8FernAndOpenMeadowBroadleaf": true,
+      "actualR7BroadleafAndGravelVerge": true,
+      "actualR7VergeVegetationTriangles": 74,
+      "actualMaxInstances": 830,
+      "allGeometryWithinOwnCurrentCell": true,
+      "authoritativeTerrainUnchanged": true,
+      "noGameplayObjects": true,
+      "noHiddenData": true,
+      "reused": true
+    },
+    "missing": [],
+    "draws": 253
+  },
+  "actual_keep_rows": [
+    {
+      "id": "keep:0",
+      "triangles": 17661,
+      "occupied": 81,
+      "r10": {
+        "actualRaisedRoofSlates": 216,
+        "actualWallOpenings": 3,
+        "actualTimberJointBraces": 4,
+        "actualMasonryChimneys": 1,
+        "actualForgeHood": 1,
+        "actualGableVolumeCount": 2,
+        "actualOldWardTriangles": 2054,
+        "actualReplacementWardTriangles": 1869,
+        "actualNetAddedTriangles": -185,
+        "actualOldWardMaterialDraws": 14,
+        "actualNewWardMaterialDraws": 7,
+        "actualExactWardLocalEnvelope": [
+          [
+            -3.054000000000001,
+            1.1102230246251565e-16,
+            1.9233363536019397
+          ],
+          [
+            -1.0960112534328856,
+            1.6485124148836314,
+            3.0811953028074015
+          ]
+        ],
+        "actualExistingLicensedPBRDonorObjects": true,
+        "actualNativeFootprintCollisionModelUnchanged": true,
+        "actualNoSeparateArmouryGameplayEntity": true
+      },
+      "r10_total": 17661
+    },
+    {
+      "id": "keep:1",
+      "triangles": 20516,
+      "occupied": 81,
+      "r10": null,
+      "r10_total": null
+    }
+  ],
+  "actual_orchard_rows": [
+    {
+      "id": "stock:0",
+      "r10": {
+        "status": "ACTUAL_R10_SOURCE_ORCHARD_DETAIL",
+        "source_attached_fruit_triangles": 3056,
+        "merged_prior_fruit_draws": 3,
+        "actual_decoration_draws": 1,
+        "fallen_leaf_earth_triangles": 113,
+        "earth_nominal_radius": 1.16,
+        "source_fruit_shape": "dimpled asymmetrical apples with stalk/leaves and crimson berry clusters",
+        "actual_finite_stock_mask": true,
+        "native_quantity_unchanged": true,
+        "source_geometry_materials_unchanged": true
+      }
+    },
+    {
+      "id": "stock:5",
+      "r10": {
+        "status": "ACTUAL_R10_SOURCE_ORCHARD_DETAIL",
+        "source_attached_fruit_triangles": 3056,
+        "merged_prior_fruit_draws": 3,
+        "actual_decoration_draws": 1,
+        "fallen_leaf_earth_triangles": 113,
+        "earth_nominal_radius": 1.16,
+        "source_fruit_shape": "dimpled asymmetrical apples with stalk/leaves and crimson berry clusters",
+        "actual_finite_stock_mask": true,
+        "native_quantity_unchanged": true,
+        "source_geometry_materials_unchanged": true
+      }
+    }
+  ],
+  "actual_settlement_startup": {
+    "source_count": 3,
+    "parallel_width": 2,
+    "duration_ms": 2310,
+    "unchanged_exact_source_validation": true
+  },
+  "roles": [
+    {
+      "id": 1,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+        "extent": [
+          [
+            -0.1550000011920929,
+            0.1047334298491478,
+            -0.13234199583530426
+          ],
+          [
+            0.1550000011920929,
+            0.2919999957084656,
+            0.14434199035167694
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "layered dyed working cap and natural linen undercap",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 2,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+        "extent": [
+          [
+            -0.1550000011920929,
+            0.1047334298491478,
+            -0.13234199583530426
+          ],
+          [
+            0.1550000011920929,
+            0.2919999957084656,
+            0.14434199035167694
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "layered dyed working cap and natural linen undercap",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 3,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+        "extent": [
+          [
+            -0.1550000011920929,
+            0.1047334298491478,
+            -0.13234199583530426
+          ],
+          [
+            0.1550000011920929,
+            0.2919999957084656,
+            0.14434199035167694
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "layered dyed working cap and natural linen undercap",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 4,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+        "extent": [
+          [
+            -0.1550000011920929,
+            0.1047334298491478,
+            -0.13234199583530426
+          ],
+          [
+            0.1550000011920929,
+            0.2919999957084656,
+            0.14434199035167694
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "layered dyed working cap and natural linen undercap",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 5,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+        "extent": [
+          [
+            -0.1550000011920929,
+            0.1047334298491478,
+            -0.13234199583530426
+          ],
+          [
+            0.1550000011920929,
+            0.2919999957084656,
+            0.14434199035167694
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "layered dyed working cap and natural linen undercap",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 6,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+        "extent": [
+          [
+            -0.1550000011920929,
+            0.1047334298491478,
+            -0.13234199583530426
+          ],
+          [
+            0.1550000011920929,
+            0.2919999957084656,
+            0.14434199035167694
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "layered dyed working cap and natural linen undercap",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 7,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+        "extent": [
+          [
+            -0.1550000011920929,
+            0.1047334298491478,
+            -0.13234199583530426
+          ],
+          [
+            0.1550000011920929,
+            0.2919999957084656,
+            0.14434199035167694
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "layered dyed working cap and natural linen undercap",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 8,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "10dcae42c6db954836e04a70c06eaee579ff099d918fb42ed0cfa629f2eeb293",
+        "extent": [
+          [
+            -0.2460000067949295,
+            -0.1169610396027565,
+            -0.22388173639774323
+          ],
+          [
+            0.2460000067949295,
+            0.2793446481227875,
+            0.1329323947429657
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "short faction mantle and four cambered steel shoulder plates per side",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 9,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "4d73e8ddb4518c1b74ee39f389bd2481ddc43eb5bbe4c907a6bfa88998353075",
+        "extent": [
+          [
+            -0.23759829998016357,
+            -0.28000783920288086,
+            -0.27029237151145935
+          ],
+          [
+            0.24174782633781433,
+            0.2793446481227875,
+            0.06954242289066315
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "long asymmetrical field wool mantle with broad faction hem",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 10,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+        "extent": [
+          [
+            -0.1550000011920929,
+            0.1047334298491478,
+            -0.13234199583530426
+          ],
+          [
+            0.1550000011920929,
+            0.2919999957084656,
+            0.14434199035167694
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "layered dyed working cap and natural linen undercap",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 11,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+        "extent": [
+          [
+            -0.1550000011920929,
+            0.1047334298491478,
+            -0.13234199583530426
+          ],
+          [
+            0.1550000011920929,
+            0.2919999957084656,
+            0.14434199035167694
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "layered dyed working cap and natural linen undercap",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 12,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+        "extent": [
+          [
+            -0.1550000011920929,
+            0.1047334298491478,
+            -0.13234199583530426
+          ],
+          [
+            0.1550000011920929,
+            0.2919999957084656,
+            0.14434199035167694
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "layered dyed working cap and natural linen undercap",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 13,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+        "extent": [
+          [
+            -0.1550000011920929,
+            0.1047334298491478,
+            -0.13234199583530426
+          ],
+          [
+            0.1550000011920929,
+            0.2919999957084656,
+            0.14434199035167694
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "layered dyed working cap and natural linen undercap",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 14,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+        "extent": [
+          [
+            -0.1550000011920929,
+            0.1047334298491478,
+            -0.13234199583530426
+          ],
+          [
+            0.1550000011920929,
+            0.2919999957084656,
+            0.14434199035167694
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "layered dyed working cap and natural linen undercap",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 15,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+        "extent": [
+          [
+            -0.1550000011920929,
+            0.1047334298491478,
+            -0.13234199583530426
+          ],
+          [
+            0.1550000011920929,
+            0.2919999957084656,
+            0.14434199035167694
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "layered dyed working cap and natural linen undercap",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 16,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+        "extent": [
+          [
+            -0.1550000011920929,
+            0.1047334298491478,
+            -0.13234199583530426
+          ],
+          [
+            0.1550000011920929,
+            0.2919999957084656,
+            0.14434199035167694
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "layered dyed working cap and natural linen undercap",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 17,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "10dcae42c6db954836e04a70c06eaee579ff099d918fb42ed0cfa629f2eeb293",
+        "extent": [
+          [
+            -0.2460000067949295,
+            -0.1169610396027565,
+            -0.22388173639774323
+          ],
+          [
+            0.2460000067949295,
+            0.2793446481227875,
+            0.1329323947429657
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "short faction mantle and four cambered steel shoulder plates per side",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    },
+    {
+      "id": 18,
+      "gear": {
+        "status": "ACTUAL_R9_SOURCE_ATELIER",
+        "source_sha256": "4d73e8ddb4518c1b74ee39f389bd2481ddc43eb5bbe4c907a6bfa88998353075",
+        "extent": [
+          [
+            -0.23759829998016357,
+            -0.28000783920288086,
+            -0.27029237151145935
+          ],
+          [
+            0.24174782633781433,
+            0.2793446481227875,
+            0.06954242289066315
+          ]
+        ],
+        "pbr_atlas": [
+          128,
+          128
+        ],
+        "cloth_hide_metal_bands": true,
+        "atelier": "long asymmetrical field wool mantle with broad faction hem",
+        "same_draw_count_as_r8": true,
+        "source_animation_unchanged": true
+      }
+    }
+  ],
+  "actual_steps": [
+    {
+      "action": "open_maps",
+      "reason": "routed_existing_native_entry_button"
+    },
+    {
+      "action": "open_civic",
+      "reason": "routed_existing_native_entry_button"
+    },
+    {
+      "action": "open_crossroads",
+      "reason": "routed_existing_native_entry_button"
+    },
+    {
+      "action": "new",
+      "reason": "routed_existing_native_title_button"
+    },
+    {
+      "action": "new_variant",
+      "reason": "routed_existing_native_title_button"
+    },
+    {
+      "target": {
+        "id": 5
+      },
+      "reply": {
+        "request_id": 3,
+        "accepted": true,
+        "reason": "routed_native_input",
+        "tick": 26,
+        "sequence": 264,
+        "selected": [
+          5
+        ]
+      }
+    },
+    {
+      "target": {
+        "type": "command",
+        "row": {
+          "action": "deck_open",
+          "label": "指令 +",
+          "method": "presentation_control",
+          "rect": [
+            1035.14685058594,
+            456.923065185547,
+            116.246444702148,
+            66.461540222168
+          ],
+          "token": "button:281437800941:presentation:441c5c5e4f7ce09e4d1892740272d2a1239b4e529dcfa7041bfbbbfea8dd7158"
+        }
+      },
+      "reply": {
+        "request_id": 4,
+        "accepted": true,
+        "reason": "routed_native_input",
+        "tick": 54,
+        "sequence": 307,
+        "selected": [
+          5
+        ]
+      }
+    },
+    {
+      "target": {
+        "type": "command",
+        "row": {
+          "action": "barracks",
+          "display_cost": [
+            0,
+            70,
+            0
+          ],
+          "label": "兵營",
+          "method": "command",
+          "rect": [
+            536.947875976562,
+            397.384552001953,
+            199.27961730957,
+            127.384620666504
+          ],
+          "token": "button:282041780753"
+        }
+      },
+      "reply": {
+        "request_id": 5,
+        "accepted": true,
+        "reason": "routed_native_input",
+        "tick": 66,
+        "sequence": 326,
+        "selected": [
+          5
+        ]
+      }
+    },
+    {
+      "target": {
+        "cell": [
+          62,
+          -10
+        ],
+        "type": "placement-preview",
+        "rankEvidence": {
+          "mapCount": 4,
+          "topology": "square_xz",
+          "currentBoth": true,
+          "actualReservedRoadIntersection": 0,
+          "visibleExactOccupiedIntersection": 0,
+          "pavedOrGatePaintHints": 0,
+          "clearPerimeterCells": 11,
+          "visibleBothWorkContacts": 14,
+          "visibleApproachSteps": 1,
+          "visibleWorkerRouteAdvisoryOnly": true,
+          "cargoDeliveryNotModelled": false,
+          "nativePreviewProtocolAvailable": true,
+          "nativeLegalUnverified": true
+        }
+      },
+      "reply": {
+        "request_id": 6,
+        "accepted": true,
+        "reason": "read_only_current_barracks_preview",
+        "tick": 86,
+        "sequence": 357,
+        "selected": [
+          5
+        ]
+      }
+    }
+  ],
+  "fresh_confirmation_preview": {
+    "request_id": 7,
+    "session": 1,
+    "accepted": true,
+    "reason": "read_only_current_barracks_preview",
+    "selected": [
+      5
+    ],
+    "tick": 110,
+    "sequence": 394,
+    "currentBuildEvidence": {
+      "schema": "vc-current-own-visible-build-reply/1",
+      "session": 1,
+      "tick": 110,
+      "sequence": 394,
+      "bank": [
+        131,
+        142,
+        32
+      ],
+      "ownVisibleSites": [],
+      "currentPlacementPreview": {
+        "schema": "vc-current-barracks-preview/1",
+        "session": 1,
+        "tick": 110,
+        "worker": 5,
+        "kind": "barracks",
+        "cell": [
+          62,
+          -10
+        ],
+        "footprint": [
+          [
+            61,
+            -12
+          ],
+          [
+            62,
+            -12
+          ],
+          [
+            63,
+            -12
+          ],
+          [
+            60,
+            -11
+          ],
+          [
+            61,
+            -11
+          ],
+          [
+            62,
+            -11
+          ],
+          [
+            63,
+            -11
+          ],
+          [
+            64,
+            -11
+          ],
+          [
+            60,
+            -10
+          ],
+          [
+            61,
+            -10
+          ],
+          [
+            62,
+            -10
+          ],
+          [
+            63,
+            -10
+          ],
+          [
+            64,
+            -10
+          ],
+          [
+            60,
+            -9
+          ],
+          [
+            61,
+            -9
+          ],
+          [
+            62,
+            -9
+          ],
+          [
+            63,
+            -9
+          ],
+          [
+            64,
+            -9
+          ],
+          [
+            61,
+            -8
+          ],
+          [
+            62,
+            -8
+          ],
+          [
+            63,
+            -8
+          ]
+        ],
+        "legal": true,
+        "payment": false,
+        "model_mutated": false
+      }
+    }
+  },
+  "placement_reply": {
+    "request_id": 8,
+    "session": 1,
+    "accepted": true,
+    "reason": "routed_native_input",
+    "selected": [
+      5
+    ],
+    "tick": 110,
+    "sequence": 395,
+    "currentBuildEvidence": {
+      "schema": "vc-current-own-visible-build-reply/1",
+      "session": 1,
+      "tick": 110,
+      "sequence": 395,
+      "bank": [
+        131,
+        72,
+        32
+      ],
+      "ownVisibleSites": [
+        {
+          "id": 3,
+          "owner": 0,
+          "kind": "barracks",
+          "cell": [
+            62,
+            -10
+          ],
+          "footprint": [
+            [
+              61,
+              -12
+            ],
+            [
+              62,
+              -12
+            ],
+            [
+              63,
+              -12
+            ],
+            [
+              60,
+              -11
+            ],
+            [
+              61,
+              -11
+            ],
+            [
+              62,
+              -11
+            ],
+            [
+              63,
+              -11
+            ],
+            [
+              64,
+              -11
+            ],
+            [
+              60,
+              -10
+            ],
+            [
+              61,
+              -10
+            ],
+            [
+              62,
+              -10
+            ],
+            [
+              63,
+              -10
+            ],
+            [
+              64,
+              -10
+            ],
+            [
+              60,
+              -9
+            ],
+            [
+              61,
+              -9
+            ],
+            [
+              62,
+              -9
+            ],
+            [
+              63,
+              -9
+            ],
+            [
+              64,
+              -9
+            ],
+            [
+              61,
+              -8
+            ],
+            [
+              62,
+              -8
+            ],
+            [
+              63,
+              -8
+            ]
+          ],
+          "done": false
+        }
+      ],
+      "currentPlacementPreview": null
+    }
+  },
+  "payment": {
+    "before": [
+      131,
+      142,
+      32
+    ],
+    "after": [
+      131,
+      72,
+      32
+    ],
+    "expected_wood": 70,
+    "observed_wood_delta": 70,
+    "site": {
+      "id": 3,
+      "owner": 0,
+      "kind": "barracks",
+      "cell": [
+        62,
+        -10
+      ],
+      "footprint": [
+        [
+          61,
+          -12
+        ],
+        [
+          62,
+          -12
+        ],
+        [
+          63,
+          -12
+        ],
+        [
+          60,
+          -11
+        ],
+        [
+          61,
+          -11
+        ],
+        [
+          62,
+          -11
+        ],
+        [
+          63,
+          -11
+        ],
+        [
+          64,
+          -11
+        ],
+        [
+          60,
+          -10
+        ],
+        [
+          61,
+          -10
+        ],
+        [
+          62,
+          -10
+        ],
+        [
+          63,
+          -10
+        ],
+        [
+          64,
+          -10
+        ],
+        [
+          60,
+          -9
+        ],
+        [
+          61,
+          -9
+        ],
+        [
+          62,
+          -9
+        ],
+        [
+          63,
+          -9
+        ],
+        [
+          64,
+          -9
+        ],
+        [
+          61,
+          -8
+        ],
+        [
+          62,
+          -8
+        ],
+        [
+          63,
+          -8
+        ]
+      ],
+      "done": false
+    }
+  },
+  "construction_site_pass": true,
+  "exact_debit_pass": true,
+  "failure": "native completion not observed within bound",
+  "errors": [],
+  "construction_observation": {
+    "budget_seconds": 95,
+    "site_id": 3,
+    "builder_id": 5,
+    "outcome": "native completion not observed within bound",
+    "samples": [
+      {
+        "elapsed_seconds": 1.034,
+        "fatal": false,
+        "errors": [],
+        "native": {
+          "session": 1,
+          "tick": 116,
+          "sequence": 403,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            139,
+            72,
+            32
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 0,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              66,
+              -5
+            ],
+            "world": [
+              56.1000022888184,
+              0,
+              -4.25
+            ],
+            "mode": "build",
+            "cargo_amount": 8,
+            "has_cargo": true,
+            "hp": 30,
+            "visual": {
+              "clip": "carry_walk",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "displayed": {
+          "session": 1,
+          "tick": 116,
+          "sequence": 403,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            139,
+            72,
+            32
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 0,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              66,
+              -5
+            ],
+            "world": [
+              56.1000022888184,
+              0,
+              -4.25
+            ],
+            "mode": "build",
+            "cargo_amount": 8,
+            "has_cargo": true,
+            "hp": 30,
+            "visual": {
+              "clip": "carry_walk",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "render": {
+          "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+          "backend": "webgl2",
+          "sequence": 403,
+          "missing": [],
+          "draws": 271,
+          "stageRows": [
+            {
+              "id": "site:3",
+              "kind": "actual-native-construction-source-art-v2",
+              "actual_three_instantiated_source_triangles": 444,
+              "actual_progress_art_v3": {
+                "phase": 0,
+                "kind": "barracks",
+                "new_authored_progress_art": true,
+                "native_model_equivalence": false,
+                "actual_native_milestone": 0,
+                "actual_source_material_families": [],
+                "actual_new_authored_triangles": 0,
+                "actual_new_authored_members": 0,
+                "actual_new_mesh_count": 0,
+                "actual_current_occupied_cells": 21,
+                "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+                "actual_full_current_triangle_support": true,
+                "no_model_change": true,
+                "actual_final_roof_only_on_native_done": true
+              },
+              "actual_total_stage_triangles": 444,
+              "actual_not_final_complete_art": true
+            }
+          ]
+        }
+      },
+      {
+        "elapsed_seconds": 11.779,
+        "fatal": false,
+        "errors": [],
+        "native": {
+          "session": 1,
+          "tick": 133,
+          "sequence": 429,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            139,
+            80,
+            40
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 0,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -2
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -1.70000004768372
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "Walk",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "displayed": {
+          "session": 1,
+          "tick": 133,
+          "sequence": 429,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            139,
+            80,
+            40
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 0,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -2
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -1.70000004768372
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "Walk",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "render": {
+          "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+          "backend": "webgl2",
+          "sequence": 429,
+          "missing": [],
+          "draws": 260,
+          "stageRows": [
+            {
+              "id": "site:3",
+              "kind": "actual-native-construction-source-art-v2",
+              "actual_three_instantiated_source_triangles": 444,
+              "actual_progress_art_v3": {
+                "phase": 0,
+                "kind": "barracks",
+                "new_authored_progress_art": true,
+                "native_model_equivalence": false,
+                "actual_native_milestone": 0,
+                "actual_source_material_families": [],
+                "actual_new_authored_triangles": 0,
+                "actual_new_authored_members": 0,
+                "actual_new_mesh_count": 0,
+                "actual_current_occupied_cells": 21,
+                "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+                "actual_full_current_triangle_support": true,
+                "no_model_change": true,
+                "actual_final_roof_only_on_native_done": true
+              },
+              "actual_total_stage_triangles": 444,
+              "actual_not_final_complete_art": true
+            }
+          ]
+        }
+      },
+      {
+        "elapsed_seconds": 23.289,
+        "fatal": false,
+        "errors": [],
+        "native": {
+          "session": 1,
+          "tick": 150,
+          "sequence": 455,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            155,
+            88,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 0,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.794933333333333,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "displayed": {
+          "session": 1,
+          "tick": 150,
+          "sequence": 455,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            155,
+            88,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 0,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.794933333333333,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "render": {
+          "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+          "backend": "webgl2",
+          "sequence": 455,
+          "missing": [],
+          "draws": 260,
+          "stageRows": [
+            {
+              "id": "site:3",
+              "kind": "actual-native-construction-source-art-v2",
+              "actual_three_instantiated_source_triangles": 444,
+              "actual_progress_art_v3": {
+                "phase": 0,
+                "kind": "barracks",
+                "new_authored_progress_art": true,
+                "native_model_equivalence": false,
+                "actual_native_milestone": 0,
+                "actual_source_material_families": [],
+                "actual_new_authored_triangles": 0,
+                "actual_new_authored_members": 0,
+                "actual_new_mesh_count": 0,
+                "actual_current_occupied_cells": 21,
+                "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+                "actual_full_current_triangle_support": true,
+                "no_model_change": true,
+                "actual_final_roof_only_on_native_done": true
+              },
+              "actual_total_stage_triangles": 444,
+              "actual_not_final_complete_art": true
+            }
+          ]
+        }
+      },
+      {
+        "elapsed_seconds": 34.491,
+        "fatal": false,
+        "errors": [],
+        "native": {
+          "session": 1,
+          "tick": 166,
+          "sequence": 479,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            155,
+            88,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 0,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.228266587193807,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "displayed": {
+          "session": 1,
+          "tick": 166,
+          "sequence": 479,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            155,
+            88,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 0,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.228266587193807,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "render": {
+          "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+          "backend": "webgl2",
+          "sequence": 479,
+          "missing": [],
+          "draws": 260,
+          "stageRows": [
+            {
+              "id": "site:3",
+              "kind": "actual-native-construction-source-art-v2",
+              "actual_three_instantiated_source_triangles": 444,
+              "actual_progress_art_v3": {
+                "phase": 0,
+                "kind": "barracks",
+                "new_authored_progress_art": true,
+                "native_model_equivalence": false,
+                "actual_native_milestone": 0,
+                "actual_source_material_families": [],
+                "actual_new_authored_triangles": 0,
+                "actual_new_authored_members": 0,
+                "actual_new_mesh_count": 0,
+                "actual_current_occupied_cells": 21,
+                "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+                "actual_full_current_triangle_support": true,
+                "no_model_change": true,
+                "actual_final_roof_only_on_native_done": true
+              },
+              "actual_total_stage_triangles": 444,
+              "actual_not_final_complete_art": true
+            }
+          ]
+        }
+      },
+      {
+        "elapsed_seconds": 46.055,
+        "fatal": false,
+        "errors": [],
+        "native": {
+          "session": 1,
+          "tick": 181,
+          "sequence": 501,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            155,
+            96,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 1,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.620899880790711,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "displayed": {
+          "session": 1,
+          "tick": 181,
+          "sequence": 501,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            155,
+            96,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 1,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.620899880790711,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "render": {
+          "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+          "backend": "webgl2",
+          "sequence": 501,
+          "missing": [],
+          "draws": 264,
+          "stageRows": [
+            {
+              "id": "site:3",
+              "kind": "actual-native-construction-source-art-v2",
+              "actual_three_instantiated_source_triangles": 444,
+              "actual_progress_art_v3": {
+                "phase": 1,
+                "kind": "barracks",
+                "new_authored_progress_art": true,
+                "native_model_equivalence": false,
+                "actual_native_milestone": 1,
+                "actual_source_material_families": [
+                  "boards",
+                  "ashlar"
+                ],
+                "actual_new_authored_triangles": 924,
+                "actual_new_authored_members": 33,
+                "actual_new_mesh_count": 2,
+                "actual_current_occupied_cells": 21,
+                "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+                "actual_full_current_triangle_support": true,
+                "no_model_change": true,
+                "actual_final_roof_only_on_native_done": true
+              },
+              "actual_total_stage_triangles": 1368,
+              "actual_not_final_complete_art": true
+            }
+          ]
+        }
+      },
+      {
+        "elapsed_seconds": 57.671,
+        "fatal": false,
+        "errors": [],
+        "native": {
+          "session": 1,
+          "tick": 198,
+          "sequence": 527,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            155,
+            104,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 1,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.190099801317851,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "displayed": {
+          "session": 1,
+          "tick": 198,
+          "sequence": 527,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            155,
+            104,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 1,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.190099801317851,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "render": {
+          "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+          "backend": "webgl2",
+          "sequence": 527,
+          "missing": [],
+          "draws": 264,
+          "stageRows": [
+            {
+              "id": "site:3",
+              "kind": "actual-native-construction-source-art-v2",
+              "actual_three_instantiated_source_triangles": 444,
+              "actual_progress_art_v3": {
+                "phase": 1,
+                "kind": "barracks",
+                "new_authored_progress_art": true,
+                "native_model_equivalence": false,
+                "actual_native_milestone": 1,
+                "actual_source_material_families": [
+                  "boards",
+                  "ashlar"
+                ],
+                "actual_new_authored_triangles": 924,
+                "actual_new_authored_members": 33,
+                "actual_new_mesh_count": 2,
+                "actual_current_occupied_cells": 21,
+                "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+                "actual_full_current_triangle_support": true,
+                "no_model_change": true,
+                "actual_final_roof_only_on_native_done": true
+              },
+              "actual_total_stage_triangles": 1368,
+              "actual_not_final_complete_art": true
+            }
+          ]
+        }
+      },
+      {
+        "elapsed_seconds": 68.784,
+        "fatal": false,
+        "errors": [],
+        "native": {
+          "session": 1,
+          "tick": 214,
+          "sequence": 551,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            171,
+            112,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 1,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.702399761581421,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "displayed": {
+          "session": 1,
+          "tick": 214,
+          "sequence": 551,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            171,
+            112,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 1,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.702399761581421,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "render": {
+          "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+          "backend": "webgl2",
+          "sequence": 551,
+          "missing": [],
+          "draws": 273,
+          "stageRows": [
+            {
+              "id": "site:3",
+              "kind": "actual-native-construction-source-art-v2",
+              "actual_three_instantiated_source_triangles": 444,
+              "actual_progress_art_v3": {
+                "phase": 1,
+                "kind": "barracks",
+                "new_authored_progress_art": true,
+                "native_model_equivalence": false,
+                "actual_native_milestone": 1,
+                "actual_source_material_families": [
+                  "boards",
+                  "ashlar"
+                ],
+                "actual_new_authored_triangles": 924,
+                "actual_new_authored_members": 33,
+                "actual_new_mesh_count": 2,
+                "actual_current_occupied_cells": 21,
+                "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+                "actual_full_current_triangle_support": true,
+                "no_model_change": true,
+                "actual_final_roof_only_on_native_done": true
+              },
+              "actual_total_stage_triangles": 1368,
+              "actual_not_final_complete_art": true
+            }
+          ]
+        }
+      },
+      {
+        "elapsed_seconds": 80.442,
+        "fatal": false,
+        "errors": [],
+        "native": {
+          "session": 1,
+          "tick": 230,
+          "sequence": 575,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            179,
+            112,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 2,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.129299682108561,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "displayed": {
+          "session": 1,
+          "tick": 230,
+          "sequence": 575,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            179,
+            112,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 2,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.129299682108561,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "render": {
+          "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+          "backend": "webgl2",
+          "sequence": 575,
+          "missing": [],
+          "draws": 277,
+          "stageRows": [
+            {
+              "id": "site:3",
+              "kind": "actual-native-construction-source-art-v2",
+              "actual_three_instantiated_source_triangles": 444,
+              "actual_progress_art_v3": {
+                "phase": 2,
+                "kind": "barracks",
+                "new_authored_progress_art": true,
+                "native_model_equivalence": false,
+                "actual_native_milestone": 2,
+                "actual_source_material_families": [
+                  "boards",
+                  "ashlar"
+                ],
+                "actual_new_authored_triangles": 2016,
+                "actual_new_authored_members": 72,
+                "actual_new_mesh_count": 2,
+                "actual_current_occupied_cells": 21,
+                "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+                "actual_full_current_triangle_support": true,
+                "no_model_change": true,
+                "actual_final_roof_only_on_native_done": true
+              },
+              "actual_total_stage_triangles": 2460,
+              "actual_not_final_complete_art": true
+            }
+          ]
+        }
+      },
+      {
+        "elapsed_seconds": 91.327,
+        "fatal": false,
+        "errors": [],
+        "native": {
+          "session": 1,
+          "tick": 246,
+          "sequence": 599,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            179,
+            120,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 2,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.645866309038798,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "displayed": {
+          "session": 1,
+          "tick": 246,
+          "sequence": 599,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            179,
+            120,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 2,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.645866309038798,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "render": {
+          "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+          "backend": "webgl2",
+          "sequence": 599,
+          "missing": [],
+          "draws": 277,
+          "stageRows": [
+            {
+              "id": "site:3",
+              "kind": "actual-native-construction-source-art-v2",
+              "actual_three_instantiated_source_triangles": 444,
+              "actual_progress_art_v3": {
+                "phase": 2,
+                "kind": "barracks",
+                "new_authored_progress_art": true,
+                "native_model_equivalence": false,
+                "actual_native_milestone": 2,
+                "actual_source_material_families": [
+                  "boards",
+                  "ashlar"
+                ],
+                "actual_new_authored_triangles": 2016,
+                "actual_new_authored_members": 72,
+                "actual_new_mesh_count": 2,
+                "actual_current_occupied_cells": 21,
+                "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+                "actual_full_current_triangle_support": true,
+                "no_model_change": true,
+                "actual_final_roof_only_on_native_done": true
+              },
+              "actual_total_stage_triangles": 2460,
+              "actual_not_final_complete_art": true
+            }
+          ]
+        }
+      },
+      {
+        "elapsed_seconds": 96.102,
+        "fatal": false,
+        "errors": [],
+        "native": {
+          "session": 1,
+          "tick": 254,
+          "sequence": 611,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            179,
+            120,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 2,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.375566269302368,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "displayed": {
+          "session": 1,
+          "tick": 254,
+          "sequence": 611,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            179,
+            120,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 2,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.375566269302368,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "render": {
+          "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+          "backend": "webgl2",
+          "sequence": 611,
+          "missing": [],
+          "draws": 277,
+          "stageRows": [
+            {
+              "id": "site:3",
+              "kind": "actual-native-construction-source-art-v2",
+              "actual_three_instantiated_source_triangles": 444,
+              "actual_progress_art_v3": {
+                "phase": 2,
+                "kind": "barracks",
+                "new_authored_progress_art": true,
+                "native_model_equivalence": false,
+                "actual_native_milestone": 2,
+                "actual_source_material_families": [
+                  "boards",
+                  "ashlar"
+                ],
+                "actual_new_authored_triangles": 2016,
+                "actual_new_authored_members": 72,
+                "actual_new_mesh_count": 2,
+                "actual_current_occupied_cells": 21,
+                "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+                "actual_full_current_triangle_support": true,
+                "no_model_change": true,
+                "actual_final_roof_only_on_native_done": true
+              },
+              "actual_total_stage_triangles": 2460,
+              "actual_not_final_complete_art": true
+            }
+          ]
+        }
+      },
+      {
+        "elapsed_seconds": 96.927,
+        "fatal": false,
+        "errors": [],
+        "native": {
+          "session": 1,
+          "tick": 256,
+          "sequence": 613,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            179,
+            120,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 2,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.494932935969035,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "displayed": {
+          "session": 1,
+          "tick": 256,
+          "sequence": 613,
+          "active": true,
+          "input_allowed": true,
+          "lifecycle": "battle",
+          "bank": [
+            179,
+            120,
+            48
+          ],
+          "site": {
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "done": false,
+            "cell": [
+              62,
+              -10
+            ],
+            "native_pose": {
+              "construction_progress": {
+                "basis": "actual_paid_work_milestone",
+                "phase": 2,
+                "phase_count": 4,
+                "schema": "vc-current-native-construction-progress/1"
+              },
+              "native_halted": false,
+              "native_footprint_cells": 21
+            }
+          },
+          "builder": {
+            "id": 5,
+            "cell": [
+              63,
+              -7
+            ],
+            "world": [
+              53.5500030517578,
+              0,
+              -5.95000028610229
+            ],
+            "mode": "build",
+            "cargo_amount": 0,
+            "has_cargo": false,
+            "hp": 30,
+            "visual": {
+              "clip": "build",
+              "faction": "wardens",
+              "native_farmer": true,
+              "phase": 0.494932935969035,
+              "playing": true,
+              "speed": 1
+            }
+          }
+        },
+        "render": {
+          "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+          "backend": "webgl2",
+          "sequence": 613,
+          "missing": [],
+          "draws": 277,
+          "stageRows": [
+            {
+              "id": "site:3",
+              "kind": "actual-native-construction-source-art-v2",
+              "actual_three_instantiated_source_triangles": 444,
+              "actual_progress_art_v3": {
+                "phase": 2,
+                "kind": "barracks",
+                "new_authored_progress_art": true,
+                "native_model_equivalence": false,
+                "actual_native_milestone": 2,
+                "actual_source_material_families": [
+                  "boards",
+                  "ashlar"
+                ],
+                "actual_new_authored_triangles": 2016,
+                "actual_new_authored_members": 72,
+                "actual_new_mesh_count": 2,
+                "actual_current_occupied_cells": 21,
+                "layout_reference": "actual Warden GARRISON_FRONTAGE hall/court/gate dimensions",
+                "actual_full_current_triangle_support": true,
+                "no_model_change": true,
+                "actual_final_roof_only_on_native_done": true
+              },
+              "actual_total_stage_triangles": 2460,
+              "actual_not_final_complete_art": true
+            }
+          ]
+        }
+      }
+    ],
+    "raw_observation_sha256": "0a021a45aa6d8a6c75543140f57bc9038328738a3ec0cae7a1225d82bb86fcd6"
+  },
+  "actual_same_camera": true,
+  "previous_tick": 2,
+  "source_only_not_deployed": true,
+  "new_build_verified": false,
+  "full_actual_receipt_sha256": "46bac8adb5d757b3aaa3bec9a88f27acc1139b88d6f2ee5037dd33ec5e5e0ef9",
+  "images": {
+    "actual-construction-last-observed.png": "fda548420e208a32b2f3ae5a959e5d997b54e01e89f405f10d54ff0430f47a02",
+    "actual-legal-preview.png": "4db86c1c5843626868766a5ffa5c4148fce403ea6f1d1e6c22d72476ac86700a",
+    "actual-opening.png": "c1d9417a0a09b2083cb003cd7949447a3758b095e500ba784f8f0b40ba8a7af8",
+    "actual-r9-r10-detail.png": "ca4223426fe505759a0cb4e35869c918151905b88473f0057c437848bdf24fbe",
+    "actual-selected.png": "62a615c45f476bcce69466995a30284e8dfa8c8584972d2be8c29170b3b92e49"
+  },
+  "native_completed_pass": false,
+  "displayed_completed_pass": false,
+  "completed_pass": false,
+  "agent_source_checks": {
+    "building": "Python/JS syntax and one geometry/material-batch fixture; actual keep 17661 triangles confirmed",
+    "terrain": "Python/JS syntax and exact source transforms; actual R10 texture render observed",
+    "roles_stock": "Python/JS syntax and source-mesh fixture; two actual orchard detail receipts",
+    "placement": "35 topology/reachability/authority source assertions; 4P actual preview/placement qualified only",
+    "ui": "14 receipt-contract assertions; actual battlefield III/IV badge and status screenshot",
+    "startup": "Python/5 JS generated source syntax; actual timing telemetry in result"
+  }
+}
