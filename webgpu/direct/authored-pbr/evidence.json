@@ -1,0 +1,161 @@
+{
+  "models": {
+    "house": {
+      "triangles": 3980,
+      "materials": 6,
+      "byMaterial": {
+        "stone": {
+          "action": "not-required",
+          "vertices": 936,
+          "triangles": 312
+        },
+        "daub": {
+          "action": "neutral-added",
+          "vertices": 1134,
+          "triangles": 378
+        },
+        "oak": {
+          "action": "neutral-added",
+          "vertices": 4782,
+          "triangles": 1594
+        },
+        "wood": {
+          "action": "neutral-added",
+          "vertices": 882,
+          "triangles": 294
+        },
+        "shingle": {
+          "action": "neutral-added",
+          "vertices": 3738,
+          "triangles": 1246
+        },
+        "dark": {
+          "action": "neutral-added",
+          "vertices": 468,
+          "triangles": 156
+        }
+      },
+      "render_stats": {
+        "old": {
+          "draws": 13,
+          "triangles": 7962
+        },
+        "new": {
+          "draws": 13,
+          "triangles": 7962
+        }
+      },
+      "changed_pixels_gt2": 79515
+    },
+    "barracks": {
+      "triangles": 4080,
+      "materials": 8,
+      "byMaterial": {
+        "stone": {
+          "action": "not-required",
+          "vertices": 2856,
+          "triangles": 952
+        },
+        "daub": {
+          "action": "neutral-added",
+          "vertices": 876,
+          "triangles": 292
+        },
+        "oak": {
+          "action": "neutral-added",
+          "vertices": 4836,
+          "triangles": 1612
+        },
+        "wood": {
+          "action": "neutral-added",
+          "vertices": 144,
+          "triangles": 48
+        },
+        "shingle": {
+          "action": "neutral-added",
+          "vertices": 1236,
+          "triangles": 412
+        },
+        "dark": {
+          "action": "neutral-added",
+          "vertices": 612,
+          "triangles": 204
+        },
+        "ashlar": {
+          "action": "not-required",
+          "vertices": 1584,
+          "triangles": 528
+        },
+        "wardenCloth": {
+          "action": "preserved",
+          "vertices": 96,
+          "triangles": 32
+        }
+      },
+      "render_stats": {
+        "old": {
+          "draws": 17,
+          "triangles": 8162
+        },
+        "new": {
+          "draws": 17,
+          "triangles": 8162
+        }
+      },
+      "changed_pixels_gt2": 86112
+    },
+    "market": {
+      "triangles": 6210,
+      "materials": 7,
+      "byMaterial": {
+        "stone": {
+          "action": "not-required",
+          "vertices": 420,
+          "triangles": 156
+        },
+        "oak": {
+          "action": "neutral-added",
+          "vertices": 6276,
+          "triangles": 2168
+        },
+        "wood": {
+          "action": "neutral-added",
+          "vertices": 588,
+          "triangles": 200
+        },
+        "daub": {
+          "action": "neutral-added",
+          "vertices": 1818,
+          "triangles": 606
+        },
+        "shingle": {
+          "action": "neutral-added",
+          "vertices": 3696,
+          "triangles": 1232
+        },
+        "dark": {
+          "action": "neutral-added",
+          "vertices": 504,
+          "triangles": 168
+        }
+      },
+      "render_stats": {
+        "old": {
+          "draws": 15,
+          "triangles": 12422
+        },
+        "new": {
+          "draws": 15,
+          "triangles": 12422
+        }
+      },
+      "changed_pixels_gt2": 96787
+    }
+  },
+  "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "invalidColorRejections": 6,
+  "topologyIdentityPreserved": true,
+  "retainedSourceColorsUnmodified": true,
+  "package_manifest_sha256": "c14898ce7504ebd527a98dc7d48853fcf9b20bcf5fc0f6076e374931f0a8a75c",
+  "scope": "Detached actual geometry with exact donor textures using patched runtime helper exports; not WebGPU gameplay"
+}
