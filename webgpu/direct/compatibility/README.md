@@ -25,3 +25,17 @@ matched WebGL2 frame with no missing visible assets, accepted native pause/resum
 The extended touch test reached the opening but timed out waiting for the
 selected worker; selection and movement are NOT admitted. Record accepted
 native tap and coordinate/debug receipts next, rather than replaying blindly.
+
+## Native touch follow-up
+Two distinct fresh-origin arms exposed the earlier test miss: a moving worker
+had moved 41.12 native logical pixels by the actual trusted pointer event
+(native input was routed but selection stayed empty). A stationary archer
+was selected through a real touchscreen down/up at the exact current
+projection (native selection [9], tick 25). Tapping current unoccupied
+ground directly, without a Move command button, was accepted at tick 58;
+native coordinates reached the target [60.35, 0, -6.8] at observed tick 74
+from [56.95, 0, -3.4], a 4.81 m displacement. Current WebGL2 screen and native
+selection proved; no new visual assets, no phone, no multi-touch, no moving
+worker selection, and no new deployment admitted. See touch-evidence.json.
+The browser harness preserves actual native requests and read-only event
+receipts even when selection fails before subsequent assertions.
