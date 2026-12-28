@@ -1,0 +1,2605 @@
+{
+  "schema": "vc-cloud-local-webgl2-castle-ab/1",
+  "private": true,
+  "public": false,
+  "webgpu_admission": false,
+  "mobile_emulation_not_iphone": true,
+  "baseline_manifest": {
+    "sha256": "bcaedf50a24e9b5972a257cc86c5f35d662db4203296d4af76e040ed459e2e9a",
+    "bytes": 147704
+  },
+  "castle_manifest": {
+    "sha256": "3855b7f34fe92aed91c74b3174dda7fad7527971d7e4d0168319518b03b17717",
+    "bytes": 149087
+  },
+  "original_files_unchanged": 866,
+  "added_files": [
+    "compatibility-castle.html",
+    "runtime/compatibility-castle-contact.mjs",
+    "runtime/compatibility-castle-integrate.mjs",
+    "runtime/compatibility-castle-pilot.mjs",
+    "runtime/compatibility-castle-scene.mjs",
+    "runtime/compatibility-castle-terrain.mjs",
+    "vc-compat-castle-launch.js"
+  ],
+  "same_camera_native_keep_bank_tick": true,
+  "before": {
+    "pass": true,
+    "title_taps": [
+      {
+        "action": "open_maps",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "open_civic",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "open_crossroads",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "new",
+        "reason": "routed_existing_native_title_button"
+      },
+      {
+        "action": "new_variant",
+        "reason": "routed_existing_native_title_button"
+      }
+    ],
+    "opening": {
+      "started": true,
+      "fatal": false,
+      "message": "",
+      "errors": [],
+      "events": [
+        {
+          "kind": "title-evidence",
+          "ms": 1798445079898,
+          "e": {
+            "kind": "actual-title-ui-request",
+            "request": {
+              "schema": "vc-crossroads-title/1",
+              "lease": "title:255500224611:26666390",
+              "generation": 1,
+              "sequence": 2,
+              "request_id": 1,
+              "type": "title_button",
+              "token": "title_button:259610642135"
+            },
+            "actualNativeRoute": {
+              "action": "new",
+              "count": 4,
+              "lineage": 0,
+              "token": "title_button:259610642135"
+            }
+          }
+        },
+        {
+          "kind": "title-evidence",
+          "ms": 1798445079903,
+          "e": {
+            "kind": "actual-title-native-reply",
+            "request_id": 1,
+            "accepted": true,
+            "reason": "routed_existing_native_title_button",
+            "lease": "title:255500224611:26666390",
+            "generation": 1,
+            "token": "title_button:259610642135"
+          }
+        },
+        {
+          "kind": "title-evidence",
+          "ms": 1798445082170,
+          "e": {
+            "kind": "actual-title-ui-request",
+            "request": {
+              "schema": "vc-crossroads-title/1",
+              "lease": "title:255500224611:26666390",
+              "generation": 2,
+              "sequence": 14,
+              "request_id": 1,
+              "type": "title_button",
+              "token": "title_button:260768269671"
+            },
+            "actualNativeRoute": {
+              "action": "new_variant",
+              "count": 4,
+              "lineage": 3,
+              "token": "title_button:260768269671"
+            }
+          }
+        },
+        {
+          "kind": "title-evidence",
+          "ms": 1798445082171,
+          "e": {
+            "kind": "actual-title-native-reply",
+            "request_id": 1,
+            "accepted": true,
+            "reason": "routed_existing_native_title_button",
+            "lease": "title:255500224611:26666390",
+            "generation": 2,
+            "token": "title_button:260768269671"
+          }
+        },
+        {
+          "kind": "new",
+          "ms": 1798445082171,
+          "action": "new_variant",
+          "count": 4,
+          "lineage": 3,
+          "lease": "title:255500224611:26666390",
+          "generation": 2,
+          "request_id": 1,
+          "token": "title_button:260768269671",
+          "accepted": true,
+          "consumed": false
+        },
+        {
+          "kind": "actual-native-session",
+          "ms": 1798445100504,
+          "session": 1,
+          "tick": 0,
+          "sequence": 1,
+          "lineage": 3
+        },
+        {
+          "kind": "actual-coherent-native-opening-lifecycle",
+          "ms": 1798445100514,
+          "session": 1,
+          "initial_sequence": 1,
+          "initial_tick": 0,
+          "initial_lifecycle": "battle",
+          "initial_paused": false,
+          "initial_input_allowed": true,
+          "initial_tokens": [
+            "open_match_menu",
+            "open_map",
+            "pause"
+          ],
+          "sequence": 1,
+          "tick": 0,
+          "lifecycle": "battle",
+          "paused": false,
+          "input_allowed": true,
+          "actual_title_intent": {
+            "kind": "new",
+            "action": "new_variant",
+            "count": 4,
+            "lineage": 3,
+            "lease": "title:255500224611:26666390",
+            "generation": 2,
+            "request_id": 1,
+            "token": "title_button:260768269671",
+            "accepted": true,
+            "consumed": true
+          }
+        },
+        {
+          "kind": "owned-native-lifecycle-request",
+          "ms": 1798445100663,
+          "request_id": 1,
+          "session": 1,
+          "action": "pause",
+          "sequence": 1,
+          "tick": 0
+        },
+        {
+          "kind": "actual-owned-pause",
+          "ms": 1798445100664,
+          "session": 1,
+          "tick": 0,
+          "request_id": 1
+        },
+        {
+          "kind": "actual-matched-compatibility-visible-frame",
+          "ms": 1798445134657,
+          "session": 1,
+          "tick": 0,
+          "sequence": 246,
+          "backend": "webgl2",
+          "webgl2_context_confirmed": true,
+          "public": false
+        },
+        {
+          "kind": "owned-native-lifecycle-request",
+          "ms": 1798445134819,
+          "request_id": 2,
+          "session": 1,
+          "action": "resume",
+          "sequence": 246,
+          "tick": 0
+        },
+        {
+          "kind": "actual-owned-resume",
+          "ms": 1798445134819,
+          "session": 1,
+          "tick": 0,
+          "request_id": 2
+        },
+        {
+          "kind": "actual-new-static-game-ready",
+          "ms": 1798445134819,
+          "session": 1,
+          "ownedPause": false,
+          "scope": "Timber4 compatibility",
+          "backend": "webgl2"
+        }
+      ],
+      "native": {
+        "tick": 1,
+        "session": 1,
+        "sequence": 249,
+        "actors": 18,
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "state": "battle"
+      },
+      "evidence": {
+        "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+        "backend": "webgl2",
+        "sequence": 246,
+        "draws": 135,
+        "missing": []
+      }
+    },
+    "snapshot_tick": 2,
+    "camera": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.499999970197678,
+          0.707106828689575,
+          -0.499999970197678
+        ],
+        [
+          -0.5,
+          0.70710676908493,
+          0.5
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        60.3111534118652,
+        0,
+        -6.3281888961792
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 29,
+      "position": [
+        34.1482009887695,
+        37,
+        19.8347625732422
+      ]
+    },
+    "bank": [
+      115,
+      110,
+      24
+    ],
+    "native_keep_row": {
+      "cell": [
+        72,
+        0
+      ],
+      "cells": [
+        [
+          68,
+          -4
+        ],
+        [
+          69,
+          -4
+        ],
+        [
+          70,
+          -4
+        ],
+        [
+          71,
+          -4
+        ],
+        [
+          72,
+          -4
+        ],
+        [
+          73,
+          -4
+        ],
+        [
+          74,
+          -4
+        ],
+        [
+          75,
+          -4
+        ],
+        [
+          76,
+          -4
+        ],
+        [
+          68,
+          -3
+        ],
+        [
+          69,
+          -3
+        ],
+        [
+          70,
+          -3
+        ],
+        [
+          71,
+          -3
+        ],
+        [
+          72,
+          -3
+        ],
+        [
+          73,
+          -3
+        ],
+        [
+          74,
+          -3
+        ],
+        [
+          75,
+          -3
+        ],
+        [
+          76,
+          -3
+        ],
+        [
+          68,
+          -2
+        ],
+        [
+          69,
+          -2
+        ],
+        [
+          70,
+          -2
+        ],
+        [
+          71,
+          -2
+        ],
+        [
+          72,
+          -2
+        ],
+        [
+          73,
+          -2
+        ],
+        [
+          74,
+          -2
+        ],
+        [
+          75,
+          -2
+        ],
+        [
+          76,
+          -2
+        ],
+        [
+          68,
+          -1
+        ],
+        [
+          69,
+          -1
+        ],
+        [
+          70,
+          -1
+        ],
+        [
+          71,
+          -1
+        ],
+        [
+          72,
+          -1
+        ],
+        [
+          73,
+          -1
+        ],
+        [
+          74,
+          -1
+        ],
+        [
+          75,
+          -1
+        ],
+        [
+          76,
+          -1
+        ],
+        [
+          68,
+          0
+        ],
+        [
+          69,
+          0
+        ],
+        [
+          70,
+          0
+        ],
+        [
+          71,
+          0
+        ],
+        [
+          72,
+          0
+        ],
+        [
+          73,
+          0
+        ],
+        [
+          74,
+          0
+        ],
+        [
+          75,
+          0
+        ],
+        [
+          76,
+          0
+        ],
+        [
+          68,
+          1
+        ],
+        [
+          69,
+          1
+        ],
+        [
+          70,
+          1
+        ],
+        [
+          71,
+          1
+        ],
+        [
+          72,
+          1
+        ],
+        [
+          73,
+          1
+        ],
+        [
+          74,
+          1
+        ],
+        [
+          75,
+          1
+        ],
+        [
+          76,
+          1
+        ],
+        [
+          68,
+          2
+        ],
+        [
+          69,
+          2
+        ],
+        [
+          70,
+          2
+        ],
+        [
+          71,
+          2
+        ],
+        [
+          72,
+          2
+        ],
+        [
+          73,
+          2
+        ],
+        [
+          74,
+          2
+        ],
+        [
+          75,
+          2
+        ],
+        [
+          76,
+          2
+        ],
+        [
+          68,
+          3
+        ],
+        [
+          69,
+          3
+        ],
+        [
+          70,
+          3
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          72,
+          3
+        ],
+        [
+          73,
+          3
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          75,
+          3
+        ],
+        [
+          76,
+          3
+        ],
+        [
+          68,
+          4
+        ],
+        [
+          69,
+          4
+        ],
+        [
+          70,
+          4
+        ],
+        [
+          71,
+          4
+        ],
+        [
+          72,
+          4
+        ],
+        [
+          73,
+          4
+        ],
+        [
+          74,
+          4
+        ],
+        [
+          75,
+          4
+        ],
+        [
+          76,
+          4
+        ]
+      ],
+      "complete": true,
+      "id": 0,
+      "key": "keep:0",
+      "kind": "town_center",
+      "pose": {
+        "world": [
+          61.2000007629395,
+          0,
+          0
+        ],
+        "yaw": -1.57079637050629
+      },
+      "team": 0
+    },
+    "keep_presentation": {
+      "id": "keep:0",
+      "kind": "town_center",
+      "triangles": 15600,
+      "actual_asset_sha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+      "actual_source_degenerate_cpu": 68,
+      "actual_loader_degenerate": 68,
+      "actual_current_occupied_cells": 81,
+      "world": [
+        61.2000007629395,
+        0,
+        0
+      ],
+      "yaw": -1.57079637050629,
+      "lod": 1,
+      "candidate_keep_envelope": {
+        "scale": 1.24,
+        "changed": true,
+        "footprintAuthorityUnchanged": true,
+        "requiresOriginalFullTriangleSAT": true
+      },
+      "actual_geometry_scale": [
+        1.24,
+        1.24,
+        1.24
+      ],
+      "actual_full_triangle_sat": true
+    },
+    "tevy_held": [],
+    "missing": [],
+    "backend": "webgl2",
+    "draws": 135,
+    "contact": null,
+    "errors": []
+  },
+  "after": {
+    "pass": true,
+    "title_taps": [
+      {
+        "action": "open_maps",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "open_civic",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "open_crossroads",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "new",
+        "reason": "routed_existing_native_title_button"
+      },
+      {
+        "action": "new_variant",
+        "reason": "routed_existing_native_title_button"
+      }
+    ],
+    "opening": {
+      "started": true,
+      "fatal": false,
+      "message": "",
+      "errors": [],
+      "events": [
+        {
+          "kind": "title-evidence",
+          "ms": 1798444977087,
+          "e": {
+            "kind": "actual-title-ui-request",
+            "request": {
+              "schema": "vc-crossroads-title/1",
+              "lease": "title:255500224611:22037530",
+              "generation": 1,
+              "sequence": 2,
+              "request_id": 1,
+              "type": "title_button",
+              "token": "title_button:259610642135"
+            },
+            "actualNativeRoute": {
+              "action": "new",
+              "count": 4,
+              "lineage": 0,
+              "token": "title_button:259610642135"
+            }
+          }
+        },
+        {
+          "kind": "title-evidence",
+          "ms": 1798444977095,
+          "e": {
+            "kind": "actual-title-native-reply",
+            "request_id": 1,
+            "accepted": true,
+            "reason": "routed_existing_native_title_button",
+            "lease": "title:255500224611:22037530",
+            "generation": 1,
+            "token": "title_button:259610642135"
+          }
+        },
+        {
+          "kind": "title-evidence",
+          "ms": 1798444978499,
+          "e": {
+            "kind": "actual-title-ui-request",
+            "request": {
+              "schema": "vc-crossroads-title/1",
+              "lease": "title:255500224611:22037530",
+              "generation": 2,
+              "sequence": 9,
+              "request_id": 1,
+              "type": "title_button",
+              "token": "title_button:260768269671"
+            },
+            "actualNativeRoute": {
+              "action": "new_variant",
+              "count": 4,
+              "lineage": 3,
+              "token": "title_button:260768269671"
+            }
+          }
+        },
+        {
+          "kind": "title-evidence",
+          "ms": 1798444978501,
+          "e": {
+            "kind": "actual-title-native-reply",
+            "request_id": 1,
+            "accepted": true,
+            "reason": "routed_existing_native_title_button",
+            "lease": "title:255500224611:22037530",
+            "generation": 2,
+            "token": "title_button:260768269671"
+          }
+        },
+        {
+          "kind": "new",
+          "ms": 1798444978501,
+          "action": "new_variant",
+          "count": 4,
+          "lineage": 3,
+          "lease": "title:255500224611:22037530",
+          "generation": 2,
+          "request_id": 1,
+          "token": "title_button:260768269671",
+          "accepted": true,
+          "consumed": false
+        },
+        {
+          "kind": "actual-native-session",
+          "ms": 1798444996044,
+          "session": 1,
+          "tick": 0,
+          "sequence": 1,
+          "lineage": 3
+        },
+        {
+          "kind": "actual-coherent-native-opening-lifecycle",
+          "ms": 1798444996053,
+          "session": 1,
+          "initial_sequence": 1,
+          "initial_tick": 0,
+          "initial_lifecycle": "battle",
+          "initial_paused": false,
+          "initial_input_allowed": true,
+          "initial_tokens": [
+            "open_match_menu",
+            "open_map",
+            "pause"
+          ],
+          "sequence": 1,
+          "tick": 0,
+          "lifecycle": "battle",
+          "paused": false,
+          "input_allowed": true,
+          "actual_title_intent": {
+            "kind": "new",
+            "action": "new_variant",
+            "count": 4,
+            "lineage": 3,
+            "lease": "title:255500224611:22037530",
+            "generation": 2,
+            "request_id": 1,
+            "token": "title_button:260768269671",
+            "accepted": true,
+            "consumed": true
+          }
+        },
+        {
+          "kind": "owned-native-lifecycle-request",
+          "ms": 1798444996177,
+          "request_id": 1,
+          "session": 1,
+          "action": "pause",
+          "sequence": 1,
+          "tick": 0
+        },
+        {
+          "kind": "actual-owned-pause",
+          "ms": 1798444996178,
+          "session": 1,
+          "tick": 0,
+          "request_id": 1
+        },
+        {
+          "kind": "actual-matched-compatibility-visible-frame",
+          "ms": 1798445030060,
+          "session": 1,
+          "tick": 0,
+          "sequence": 235,
+          "backend": "webgl2",
+          "webgl2_context_confirmed": true,
+          "public": false
+        },
+        {
+          "kind": "owned-native-lifecycle-request",
+          "ms": 1798445030212,
+          "request_id": 2,
+          "session": 1,
+          "action": "resume",
+          "sequence": 235,
+          "tick": 0
+        },
+        {
+          "kind": "actual-owned-resume",
+          "ms": 1798445030212,
+          "session": 1,
+          "tick": 0,
+          "request_id": 2
+        },
+        {
+          "kind": "actual-new-static-game-ready",
+          "ms": 1798445030212,
+          "session": 1,
+          "ownedPause": false,
+          "scope": "Timber4 compatibility",
+          "backend": "webgl2"
+        }
+      ],
+      "native": {
+        "tick": 1,
+        "session": 1,
+        "sequence": 238,
+        "actors": 18,
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "state": "battle"
+      },
+      "evidence": {
+        "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+        "backend": "webgl2",
+        "sequence": 235,
+        "draws": 168,
+        "missing": []
+      }
+    },
+    "snapshot_tick": 2,
+    "camera": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.499999970197678,
+          0.707106828689575,
+          -0.499999970197678
+        ],
+        [
+          -0.5,
+          0.70710676908493,
+          0.5
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        60.3111534118652,
+        0,
+        -6.3281888961792
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 29,
+      "position": [
+        34.1482009887695,
+        37,
+        19.8347625732422
+      ]
+    },
+    "bank": [
+      115,
+      110,
+      24
+    ],
+    "native_keep_row": {
+      "cell": [
+        72,
+        0
+      ],
+      "cells": [
+        [
+          68,
+          -4
+        ],
+        [
+          69,
+          -4
+        ],
+        [
+          70,
+          -4
+        ],
+        [
+          71,
+          -4
+        ],
+        [
+          72,
+          -4
+        ],
+        [
+          73,
+          -4
+        ],
+        [
+          74,
+          -4
+        ],
+        [
+          75,
+          -4
+        ],
+        [
+          76,
+          -4
+        ],
+        [
+          68,
+          -3
+        ],
+        [
+          69,
+          -3
+        ],
+        [
+          70,
+          -3
+        ],
+        [
+          71,
+          -3
+        ],
+        [
+          72,
+          -3
+        ],
+        [
+          73,
+          -3
+        ],
+        [
+          74,
+          -3
+        ],
+        [
+          75,
+          -3
+        ],
+        [
+          76,
+          -3
+        ],
+        [
+          68,
+          -2
+        ],
+        [
+          69,
+          -2
+        ],
+        [
+          70,
+          -2
+        ],
+        [
+          71,
+          -2
+        ],
+        [
+          72,
+          -2
+        ],
+        [
+          73,
+          -2
+        ],
+        [
+          74,
+          -2
+        ],
+        [
+          75,
+          -2
+        ],
+        [
+          76,
+          -2
+        ],
+        [
+          68,
+          -1
+        ],
+        [
+          69,
+          -1
+        ],
+        [
+          70,
+          -1
+        ],
+        [
+          71,
+          -1
+        ],
+        [
+          72,
+          -1
+        ],
+        [
+          73,
+          -1
+        ],
+        [
+          74,
+          -1
+        ],
+        [
+          75,
+          -1
+        ],
+        [
+          76,
+          -1
+        ],
+        [
+          68,
+          0
+        ],
+        [
+          69,
+          0
+        ],
+        [
+          70,
+          0
+        ],
+        [
+          71,
+          0
+        ],
+        [
+          72,
+          0
+        ],
+        [
+          73,
+          0
+        ],
+        [
+          74,
+          0
+        ],
+        [
+          75,
+          0
+        ],
+        [
+          76,
+          0
+        ],
+        [
+          68,
+          1
+        ],
+        [
+          69,
+          1
+        ],
+        [
+          70,
+          1
+        ],
+        [
+          71,
+          1
+        ],
+        [
+          72,
+          1
+        ],
+        [
+          73,
+          1
+        ],
+        [
+          74,
+          1
+        ],
+        [
+          75,
+          1
+        ],
+        [
+          76,
+          1
+        ],
+        [
+          68,
+          2
+        ],
+        [
+          69,
+          2
+        ],
+        [
+          70,
+          2
+        ],
+        [
+          71,
+          2
+        ],
+        [
+          72,
+          2
+        ],
+        [
+          73,
+          2
+        ],
+        [
+          74,
+          2
+        ],
+        [
+          75,
+          2
+        ],
+        [
+          76,
+          2
+        ],
+        [
+          68,
+          3
+        ],
+        [
+          69,
+          3
+        ],
+        [
+          70,
+          3
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          72,
+          3
+        ],
+        [
+          73,
+          3
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          75,
+          3
+        ],
+        [
+          76,
+          3
+        ],
+        [
+          68,
+          4
+        ],
+        [
+          69,
+          4
+        ],
+        [
+          70,
+          4
+        ],
+        [
+          71,
+          4
+        ],
+        [
+          72,
+          4
+        ],
+        [
+          73,
+          4
+        ],
+        [
+          74,
+          4
+        ],
+        [
+          75,
+          4
+        ],
+        [
+          76,
+          4
+        ]
+      ],
+      "complete": true,
+      "id": 0,
+      "key": "keep:0",
+      "kind": "town_center",
+      "pose": {
+        "world": [
+          61.2000007629395,
+          0,
+          0
+        ],
+        "yaw": -1.57079637050629
+      },
+      "team": 0
+    },
+    "keep_presentation": {
+      "id": "keep:0",
+      "kind": "town_center",
+      "triangles": 8824,
+      "actual_asset_sha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+      "actual_source_degenerate_cpu": 68,
+      "actual_loader_degenerate": 68,
+      "actual_current_occupied_cells": 81,
+      "world": [
+        61.2000007629395,
+        0,
+        0
+      ],
+      "yaw": -1.57079637050629,
+      "lod": 1,
+      "actual_keep_court": {
+        "scope": "single real occupied keep visual compound, no extra entity/command",
+        "source_sha256": {
+          "keep": [
+            "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+            15600
+          ],
+          "ward": [
+            "be0ed9e3f126adf698ac0a1eeecc067e55adc6bba2e4dedbd607c0bdd69c328f",
+            2054
+          ],
+          "service": [
+            "dce7eeee518c16ecbe70eef40a49346df152d4c2a44f0653f1cbe234e61d303f",
+            1160
+          ]
+        },
+        "paver_sha256": {
+          "court_diff": [
+            "37f59cb579c4f9bc991a4be85c607cc261c8a541523ad073926fdd91edbfcede",
+            516456,
+            true
+          ],
+          "court_normal": [
+            "4fb4c8b4df1e34fefe35865e12ffa4c8173238d5ce2196077466cddc56d833ae",
+            534293,
+            false
+          ],
+          "court_arm": [
+            "775e83ff4dd188fa5ef6cbeeb3718ef09c954e9b9d6a4b18b55bb16b9f822e7b",
+            373002,
+            false
+          ]
+        },
+        "layout": {
+          "keep": {
+            "scale": 1.12,
+            "x": 0,
+            "z": -0.78
+          },
+          "ward": {
+            "scale": 0.94,
+            "x": -2.02,
+            "z": 2.52
+          },
+          "service": {
+            "scale": 0.76,
+            "x": 2.04,
+            "z": 2.51
+          },
+          "paving": {
+            "width": 5.75,
+            "depth": 2.77,
+            "z": 2.03,
+            "y": 0.011
+          }
+        },
+        "actual_annex_clearance_m": 2.1100112534328854,
+        "actual_parts": 3,
+        "actual_source_triangles": 3214,
+        "actual_ward_material_contract": [
+          {
+            "name": "dark_l2",
+            "basecolor": false,
+            "normal": false,
+            "metallicRoughness": false,
+            "occlusion": false
+          },
+          {
+            "name": "daub_l2",
+            "basecolor": true,
+            "normal": false,
+            "metallicRoughness": true,
+            "occlusion": false
+          },
+          {
+            "name": "dressed_l2",
+            "basecolor": true,
+            "normal": false,
+            "metallicRoughness": true,
+            "occlusion": false
+          },
+          {
+            "name": "oak_l2",
+            "basecolor": true,
+            "normal": false,
+            "metallicRoughness": true,
+            "occlusion": false
+          },
+          {
+            "name": "plank_l2",
+            "basecolor": true,
+            "normal": false,
+            "metallicRoughness": true,
+            "occlusion": false
+          },
+          {
+            "name": "shingle_l2",
+            "basecolor": true,
+            "normal": false,
+            "metallicRoughness": true,
+            "occlusion": false
+          },
+          {
+            "name": "stone_l2",
+            "basecolor": true,
+            "normal": false,
+            "metallicRoughness": true,
+            "occlusion": false
+          },
+          {
+            "name": "thatch_l2",
+            "basecolor": true,
+            "normal": false,
+            "metallicRoughness": true,
+            "occlusion": false
+          },
+          {
+            "name": "wood_l2",
+            "basecolor": true,
+            "normal": false,
+            "metallicRoughness": true,
+            "occlusion": false
+          }
+        ],
+        "actual_ward_source_normal_ao_omitted_by_creator": true,
+        "authored_paving_triangles": 4,
+        "requiresSameFullTriangleSAT": true,
+        "keep_authority_unchanged": true,
+        "selectable_entities_added": 0,
+        "public": false,
+        "actual_original_warden_hall": {
+          "actual_original_warden_great_hall_and_donjon": true,
+          "actual_replaced_old_central_keep_triangles": 15600,
+          "actual_replaced_old_roof_seam_triangles": 250,
+          "actual_original_authored_triangles": 4158,
+          "actual_distinct_material_batches": 7,
+          "actual_arched_aperture_count": 27,
+          "actual_supported_merlons": 18,
+          "actual_supported_roof_planes": 29,
+          "actual_bartizan_watch_towers": {
+            "schema": "vc-original-warden-attached-corbelled-bartizans/1",
+            "actual_prior_original_central_triangles": 3626,
+            "actual_added_triangles": 532,
+            "actual_two_attached_watch_turrets": [
+              {
+                "tag": "donjon-north-corbelled-watch-turret",
+                "actualAttachedAtX": 2.43,
+                "actualCentreZ": -2.46,
+                "actualLowestCorbelY": 2.64,
+                "actualRoofPeakY": 5.985,
+                "actualRealArchedAperture": true,
+                "actualSameOriginalStoneLeadSources": true,
+                "triangles": 266
+              },
+              {
+                "tag": "donjon-south-corbelled-watch-turret",
+                "actualAttachedAtX": 2.43,
+                "actualCentreZ": 0.29,
+                "actualLowestCorbelY": 2.64,
+                "actualRoofPeakY": 5.985,
+                "actualRealArchedAperture": true,
+                "actualSameOriginalStoneLeadSources": true,
+                "triangles": 266
+              }
+            ],
+            "actual_arch_cutouts": 2,
+            "actual_added_jambs": 4,
+            "actual_corbel_tiers": 8,
+            "actual_added_lead_roof_faces": 16,
+            "actual_raised_lead_seams": 16,
+            "actual_exact_prior_original_stone_and_lead_donor_objects": true,
+            "actual_same_seven_material_batches": true,
+            "actual_all_prior_central_source_geometry_byte_exact": true,
+            "actual_no_new_model_entities_or_collision": true,
+            "public": false
+          },
+          "actual_timber_truss_and_brace_count": 40,
+          "actual_volumetric_timber_beam_count": 40,
+          "actual_deep_window_jamb_count": 50,
+          "actual_attached_octagonal_stair_turret_faces": 6,
+          "actual_rooftop_hipped_pavilion_peak_m": 6.43,
+          "actual_warm_timber_material_from_exact_house_oak_source": true,
+          "actual_arch_apertures": [
+            {
+              "tag": "hall-front-ground",
+              "side": 0,
+              "u": -1.66,
+              "rad": 0.32,
+              "bottom": 0.26,
+              "spring": 1.02,
+              "depth": 0.24,
+              "door": true,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "hall-front-ground",
+              "side": 0,
+              "u": -0.7,
+              "rad": 0.24,
+              "bottom": 0.58,
+              "spring": 1.16,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "hall-rear-ground",
+              "side": 1,
+              "u": -1.75,
+              "rad": 0.21,
+              "bottom": 0.65,
+              "spring": 1.15,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "hall-rear-ground",
+              "side": 1,
+              "u": -0.72,
+              "rad": 0.21,
+              "bottom": 0.65,
+              "spring": 1.15,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "hall-side-ground",
+              "side": 3,
+              "u": -1.94,
+              "rad": 0.25,
+              "bottom": 0.57,
+              "spring": 1.15,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "hall-side-ground",
+              "side": 3,
+              "u": -0.72,
+              "rad": 0.25,
+              "bottom": 0.57,
+              "spring": 1.15,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "hall-side-ground",
+              "side": 3,
+              "u": 0.31,
+              "rad": 0.19,
+              "bottom": 0.66,
+              "spring": 1.16,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "hall-timber-upper",
+              "side": 0,
+              "u": -1.75,
+              "rad": 0.235,
+              "bottom": 1.98,
+              "spring": 2.48,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "hall-timber-upper",
+              "side": 0,
+              "u": -0.7,
+              "rad": 0.235,
+              "bottom": 1.98,
+              "spring": 2.48,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "hall-timber-upper",
+              "side": 1,
+              "u": -1.75,
+              "rad": 0.235,
+              "bottom": 1.98,
+              "spring": 2.48,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "hall-timber-upper",
+              "side": 1,
+              "u": -0.7,
+              "rad": 0.235,
+              "bottom": 1.98,
+              "spring": 2.48,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "hall-timber-upper",
+              "side": 3,
+              "u": -1.88,
+              "rad": 0.235,
+              "bottom": 1.98,
+              "spring": 2.48,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "hall-timber-upper",
+              "side": 3,
+              "u": -0.68,
+              "rad": 0.235,
+              "bottom": 1.98,
+              "spring": 2.48,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "hall-timber-upper",
+              "side": 3,
+              "u": 0.29,
+              "rad": 0.235,
+              "bottom": 1.98,
+              "spring": 2.48,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "donjon-lower",
+              "side": 0,
+              "u": 1.34,
+              "rad": 0.29,
+              "bottom": 0.3,
+              "spring": 1.08,
+              "depth": 0.24,
+              "door": true,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "donjon-early-lancets",
+              "side": 0,
+              "u": 1.34,
+              "rad": 0.155,
+              "bottom": 1.94,
+              "spring": 2.54,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "donjon-upper-lancets",
+              "side": 0,
+              "u": 1.34,
+              "rad": 0.22,
+              "bottom": 3.23,
+              "spring": 3.95,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "donjon-early-lancets",
+              "side": 1,
+              "u": 1.34,
+              "rad": 0.155,
+              "bottom": 1.94,
+              "spring": 2.54,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "donjon-upper-lancets",
+              "side": 1,
+              "u": 1.34,
+              "rad": 0.22,
+              "bottom": 3.23,
+              "spring": 3.95,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "donjon-early-lancets",
+              "side": 2,
+              "u": -1.67,
+              "rad": 0.155,
+              "bottom": 1.94,
+              "spring": 2.54,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "donjon-early-lancets",
+              "side": 2,
+              "u": -0.35,
+              "rad": 0.155,
+              "bottom": 1.94,
+              "spring": 2.54,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "donjon-upper-lancets",
+              "side": 2,
+              "u": -1.67,
+              "rad": 0.22,
+              "bottom": 3.23,
+              "spring": 3.95,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "donjon-upper-lancets",
+              "side": 2,
+              "u": -0.35,
+              "rad": 0.22,
+              "bottom": 3.23,
+              "spring": 3.95,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "donjon-upper-lancets",
+              "side": 3,
+              "u": -1.67,
+              "rad": 0.22,
+              "bottom": 3.23,
+              "spring": 3.95,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "donjon-upper-lancets",
+              "side": 3,
+              "u": -0.35,
+              "rad": 0.22,
+              "bottom": 3.23,
+              "spring": 3.95,
+              "depth": 0.24,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 8
+            },
+            {
+              "tag": "donjon-north-corbelled-watch-turret",
+              "side": 2,
+              "u": -2.46,
+              "rad": 0.063,
+              "bottom": 3.64,
+              "spring": 4.04,
+              "depth": 0.13,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 6,
+              "actualBartizan": true
+            },
+            {
+              "tag": "donjon-south-corbelled-watch-turret",
+              "side": 2,
+              "u": 0.29,
+              "rad": 0.063,
+              "bottom": 3.64,
+              "spring": 4.04,
+              "depth": 0.13,
+              "door": false,
+              "actualCutout": true,
+              "archSegments": 6,
+              "actualBartizan": true
+            }
+          ],
+          "actual_material_provenance": {
+            "stone": {
+              "name": "VC_MAIN_KEEP_BALANCED_LARGE_REAL_MASONRY",
+              "sourceAssetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+              "baseMap": true,
+              "normalMap": true,
+              "roughnessMap": true,
+              "metalnessMap": false,
+              "aoMap": false,
+              "actualOriginalTextureObjects": true,
+              "actualOriginalAuthoredVertexAO": true,
+              "actualNativeSourceAOEquivalence": false,
+              "actualNonemissive": true
+            },
+            "dressed": {
+              "name": "dressed_l1",
+              "sourceAssetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+              "baseMap": true,
+              "normalMap": true,
+              "roughnessMap": true,
+              "metalnessMap": true,
+              "aoMap": false,
+              "actualOriginalTextureObjects": true,
+              "actualOriginalAuthoredVertexAO": true,
+              "actualNativeSourceAOEquivalence": false,
+              "actualNonemissive": true
+            },
+            "timber": {
+              "name": "oak_l1",
+              "sourceAssetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+              "baseMap": true,
+              "normalMap": true,
+              "roughnessMap": true,
+              "metalnessMap": true,
+              "aoMap": false,
+              "actualOriginalTextureObjects": true,
+              "actualOriginalAuthoredVertexAO": true,
+              "actualNativeSourceAOEquivalence": false,
+              "actualNonemissive": true
+            },
+            "daub": {
+              "name": "daub_l1",
+              "sourceAssetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+              "baseMap": true,
+              "normalMap": true,
+              "roughnessMap": true,
+              "metalnessMap": true,
+              "aoMap": false,
+              "actualOriginalTextureObjects": true,
+              "actualOriginalAuthoredVertexAO": true,
+              "actualNativeSourceAOEquivalence": false,
+              "actualNonemissive": true
+            },
+            "roof": {
+              "name": "VC_R270_ORIGINAL_MATURE_GATEHOUSE_EXACT_SOURCE_SHINGLE",
+              "sourceAssetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+              "baseMap": true,
+              "normalMap": true,
+              "roughnessMap": true,
+              "metalnessMap": true,
+              "aoMap": false,
+              "actualOriginalTextureObjects": true,
+              "actualOriginalAuthoredVertexAO": true,
+              "actualNativeSourceAOEquivalence": false,
+              "actualNonemissive": true
+            },
+            "lead": {
+              "name": "lead_l1",
+              "sourceAssetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+              "baseMap": true,
+              "normalMap": true,
+              "roughnessMap": true,
+              "metalnessMap": true,
+              "aoMap": false,
+              "actualOriginalTextureObjects": true,
+              "actualOriginalAuthoredVertexAO": true,
+              "actualNativeSourceAOEquivalence": false,
+              "actualNonemissive": true
+            },
+            "recess": {
+              "name": "dark_l1",
+              "sourceAssetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+              "baseMap": false,
+              "normalMap": false,
+              "roughnessMap": false,
+              "metalnessMap": false,
+              "aoMap": false,
+              "actualOriginalTextureObjects": true,
+              "actualOriginalAuthoredVertexAO": true,
+              "actualNativeSourceAOEquivalence": false,
+              "actualNonemissive": true
+            }
+          },
+          "actual_original_root_local_bounds": [
+            [
+              -2.660000085830689,
+              0,
+              -2.930000066757202
+            ],
+            [
+              3.153667688369751,
+              6.429999828338623,
+              1.0499999523162842
+            ]
+          ],
+          "actual_exact_outer_gate_and_annexes_retained": true,
+          "actual_occupied_entity_count_unchanged": true,
+          "actual_model_collision_input_visibility_unchanged": true,
+          "actual_original_geometry_not_native_equivalence": true,
+          "requiresActualFullCurrent81CellTriangleSAT": true,
+          "public": false
+        },
+        "actual_original_old_keep_used_as_material_donor_only": true,
+        "original_layout": {
+          "keep": {
+            "scale": 1.12,
+            "x": 0,
+            "z": -0.78
+          },
+          "ward": {
+            "scale": 0.94,
+            "x": -2.02,
+            "z": 2.68
+          },
+          "service": {
+            "scale": 0.76,
+            "x": 2.04,
+            "z": 2.67
+          },
+          "paving": {
+            "width": 5.75,
+            "depth": 2.77,
+            "z": 2.03,
+            "y": 0.011
+          }
+        },
+        "fortified_court": {
+          "profile": "r270-original-connected-vaulted-gatehouse-crenellated-curtain",
+          "actual_original_keep_source_unchanged": false,
+          "actual_keep_y_scale_factor": null,
+          "actual_annex_shift_z": -0.16,
+          "actual_stone_source_manifest": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+          "exact_stone_maps": {
+            "diff": [
+              "texture-512x512-d76b47bdbc1cebdab9f3d4e0a2702e605aca74cb95fe6d3dad813354b76c0604.png",
+              618075,
+              "0703c22d1e912c7bb7a53b055fffd40c8873421a88e35b934ca9a5fcf887b19d",
+              true
+            ],
+            "normal": [
+              "texture-512x512-c9b06df201760153718e835cc8dae7bbd66089b81cd752309b386cbcd70756b9.png",
+              639457,
+              "eee3a3da616b0e712e02466ce07e016fc7b0057d13ee7465988a03a37fbeceb5",
+              false
+            ],
+            "arm": [
+              "texture-512x512-eb2cd73e6842f6fb832abb31c9e1c50c8a3498824d026e07ffab791eb8f65749.png",
+              534288,
+              "3fd9b799b7ed6e719924b75d301a277541280a121064b521f67015e4c90d20d3",
+              false
+            ]
+          },
+          "actual_roof_source_asset_sha256": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+          "actual_roof_source_material": "shingle_l1",
+          "actual_roof_source_creator_ao_absent": true,
+          "actual_mature_paver_indirect_diffuse": {
+            "source_ao_map_sha256": "775e83ff4dd188fa5ef6cbeeb3718ef09c954e9b9d6a4b18b55bb16b9f822e7b",
+            "original_ao_intensity": 1,
+            "actual_candidate_ao_intensity": 0.45,
+            "minimum_sky_indirect_factor": 0.55,
+            "actual_source_map_objects_unchanged": true,
+            "actual_receives_real_directional_shadow": true,
+            "actual_emissive": false,
+            "global_light_or_terrain_unchanged": true
+          },
+          "actual_roof_source_vertex_color_contract": {
+            "source_count": 32,
+            "source_min": 0.27058823529411763,
+            "source_max": 0.8117647058823529,
+            "source_mean": 0.6015931372549022,
+            "authored_color_count": 78,
+            "authored_source_bound_min": 0.5803921568627451,
+            "authored_source_bound_max": 0.8117647058823526,
+            "source_reconstruction": "actual source top-face six-sample bilinear neutral AO, side mean",
+            "actual_emissive": false
+          },
+          "actual_authored_stone_triangles": 1422,
+          "actual_authored_roof_triangles": 26,
+          "actual_authored_geometry_parts": [
+            {
+              "name": "connected-rear-ashlar-curtain",
+              "triangles": 118,
+              "bounds": [
+                -3.232,
+                0,
+                -3.67,
+                3.232,
+                1.88,
+                -3.29
+              ]
+            },
+            {
+              "name": "connected-left-ashlar-curtain",
+              "triangles": 118,
+              "bounds": [
+                -3.67,
+                0,
+                -3.232,
+                -3.29,
+                1.88,
+                3.232
+              ]
+            },
+            {
+              "name": "connected-right-ashlar-curtain",
+              "triangles": 118,
+              "bounds": [
+                3.29,
+                0,
+                -3.232,
+                3.67,
+                1.88,
+                3.232
+              ]
+            },
+            {
+              "name": "gate-left-attached-curtain",
+              "triangles": 48,
+              "bounds": [
+                -3.232,
+                0,
+                3.29,
+                -1.425,
+                1.88,
+                3.67
+              ]
+            },
+            {
+              "name": "gate-right-attached-curtain",
+              "triangles": 48,
+              "bounds": [
+                1.425,
+                0,
+                3.29,
+                3.232,
+                1.88,
+                3.67
+              ]
+            },
+            {
+              "name": "attached-corner-turret--3.48:-3.48",
+              "triangles": 196,
+              "bounds": [
+                -3.755,
+                0,
+                -3.755,
+                -3.205,
+                2.65,
+                -3.205
+              ]
+            },
+            {
+              "name": "attached-corner-turret--3.48:3.48",
+              "triangles": 196,
+              "bounds": [
+                -3.755,
+                0,
+                3.205,
+                -3.205,
+                2.65,
+                3.755
+              ]
+            },
+            {
+              "name": "attached-corner-turret-3.48:-3.48",
+              "triangles": 196,
+              "bounds": [
+                3.205,
+                0,
+                -3.755,
+                3.755,
+                2.65,
+                -3.205
+              ]
+            },
+            {
+              "name": "attached-corner-turret-3.48:3.48",
+              "triangles": 196,
+              "bounds": [
+                3.205,
+                0,
+                3.205,
+                3.755,
+                2.65,
+                3.755
+              ]
+            },
+            {
+              "name": "continuous-gate-pier--1.22",
+              "triangles": 26,
+              "bounds": [
+                -1.45,
+                0,
+                3.21,
+                -0.99,
+                1.18,
+                3.75
+              ]
+            },
+            {
+              "name": "continuous-gate-pier-1.22",
+              "triangles": 26,
+              "bounds": [
+                0.99,
+                0,
+                3.21,
+                1.45,
+                1.18,
+                3.75
+              ]
+            },
+            {
+              "name": "actual-connected-segmental-vault-spandrel",
+              "triangles": 136,
+              "bounds": [
+                -1.45,
+                1.18,
+                3.2,
+                1.45,
+                2.83,
+                3.75
+              ]
+            },
+            {
+              "name": "authored-connected-gatehouse-shingle-roof",
+              "triangles": 26,
+              "bounds": [
+                -1.49,
+                2.432,
+                3.17,
+                1.49,
+                2.858,
+                3.78
+              ]
+            }
+          ],
+          "actual_mature_total_triangles": 8824,
+          "actual_original_court_total_triangles": 19606,
+          "actual_native_gate_clear_m": 1.98,
+          "actual_added_draws_vs_existing_fortified_court": 1,
+          "actual_current_geometry_no_native_collision_or_entities_changed": true,
+          "requires_actual_complete_footprint_sat": true,
+          "public": false
+        }
+      },
+      "actual_full_triangle_sat": true
+    },
+    "tevy_held": [],
+    "missing": [],
+    "backend": "webgl2",
+    "draws": 168,
+    "contact": {
+      "status": "PRIVATE_ACTUAL_ARCHITECTURE_CONTACT",
+      "actual_scene_roots": [
+        {
+          "id": "keep:0",
+          "complete_geometry_triangles": 8824,
+          "source_ground_polygons": 1566
+        },
+        {
+          "id": "keep:1",
+          "complete_geometry_triangles": 20516,
+          "source_ground_polygons": 2538
+        }
+      ],
+      "actual_current_samples": 1341,
+      "noncurrent_changed": 0,
+      "actual_raster_visits": 64160,
+      "actual_texture_reused": true,
+      "physical_near_ground_height": 0.4,
+      "physical_contact_radius": 0.47,
+      "actual_model_or_camera_mutation": false,
+      "public": false
+    },
+    "errors": []
+  },
+  "screenshots": {
+    "before": {
+      "sha256": "290a57f3b7d46f4f07ca50634ad11129fbaf8b5259499b28982debc2bbdda247",
+      "bytes": 385418
+    },
+    "after": {
+      "sha256": "fa760cd3dcf4dae2199f9c8fe6ddf6d8a7bf21d43e85aa751355d234141ccf90",
+      "bytes": 391271
+    },
+    "comparison": {
+      "sha256": "601ce68a2cc9cff802e70c4d835c267522eb4072ded3d9cb692f7e6b485cb58a",
+      "bytes": 489324
+    },
+    "castle-actual-after-touch.png": {
+      "bytes": 377561,
+      "sha256": "6410b3626105ba7f0844f7fe77448fb4a9c69267fcbd3f3311364de5544760cc"
+    },
+    "castle-actual-after-move.png": {
+      "bytes": 377549,
+      "sha256": "d73bd088d3bc9a27118e1e6cfb6572ffa60f6ff17a12ed84f94ec8b74e14cba5"
+    }
+  },
+  "castle_touch_regression": {
+    "pass": true,
+    "selection": {
+      "actor": 9,
+      "selected": [
+        9
+      ],
+      "tick": 36
+    },
+    "target": {
+      "id": 9,
+      "kind": "bow",
+      "mode": "idle",
+      "seat": 0,
+      "point": [
+        417.88062740543484,
+        232.34555627134174
+      ],
+      "spacing": 37.48743732488235
+    },
+    "selection_receipt": {
+      "request_id": 3,
+      "session": 1,
+      "accepted": true,
+      "reason": "routed_native_input",
+      "selected": [
+        9
+      ],
+      "tick": 25,
+      "sequence": 328,
+      "currentBuildEvidence": {
+        "schema": "vc-current-own-visible-build-reply/1",
+        "session": 1,
+        "tick": 25,
+        "sequence": 328,
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "ownVisibleSites": [],
+        "currentPlacementPreview": null
+      }
+    },
+    "trusted_selection": [
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "pointerType": "touch",
+        "point": [
+          417.880615234375,
+          232.34555053710938
+        ],
+        "logical": [
+          578.2992400399881,
+          321.709223820613
+        ],
+        "session": 1,
+        "sequence": 327,
+        "shownSequence": 327,
+        "tick": 25,
+        "actors": [
+          {
+            "id": 9,
+            "kind": "bow",
+            "seat": 0,
+            "mode": "idle",
+            "world": [
+              56.9500007629395,
+              0,
+              -3.40000009536743
+            ],
+            "distance": 1.8620896746428217e-05
+          },
+          {
+            "id": 4,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              62.0500030517578,
+              0,
+              -6.80000019073486
+            ],
+            "distance": 82.24257244909684
+          },
+          {
+            "id": 5,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              51.8500022888184,
+              0,
+              -5.10000038146973
+            ],
+            "distance": 94.96548803609126
+          },
+          {
+            "id": 3,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              53.5500030517578,
+              0,
+              3.40000009536743
+            ],
+            "distance": 104.98833634872524
+          }
+        ],
+        "ms": 1798445260574
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "pointerType": "touch",
+        "point": [
+          417.880615234375,
+          232.34555053710938
+        ],
+        "logical": [
+          578.2992400399881,
+          321.709223820613
+        ],
+        "session": 1,
+        "sequence": 327,
+        "shownSequence": 327,
+        "tick": 25,
+        "actors": [
+          {
+            "id": 9,
+            "kind": "bow",
+            "seat": 0,
+            "mode": "idle",
+            "world": [
+              56.9500007629395,
+              0,
+              -3.40000009536743
+            ],
+            "distance": 1.8620896746428217e-05
+          },
+          {
+            "id": 4,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              62.0500030517578,
+              0,
+              -6.80000019073486
+            ],
+            "distance": 82.24257244909684
+          },
+          {
+            "id": 5,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              51.8500022888184,
+              0,
+              -5.10000038146973
+            ],
+            "distance": 94.96548803609126
+          },
+          {
+            "id": 3,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              53.5500030517578,
+              0,
+              3.40000009536743
+            ],
+            "distance": 104.98833634872524
+          }
+        ],
+        "ms": 1798445260575
+      }
+    ],
+    "move_target": {
+      "cell": [
+        63,
+        -8
+      ],
+      "point": [
+        353.1828576824716,
+        237.29042747335026
+      ],
+      "world": [
+        56.9500007629395,
+        0,
+        -3.40000009536743
+      ],
+      "tick": 50,
+      "priorRequest": 3
+    },
+    "movement": {
+      "actor": 9,
+      "from": [
+        56.9500007629395,
+        0,
+        -3.40000009536743
+      ],
+      "to": [
+        53.5500030517578,
+        0,
+        -6.80000019073486
+      ],
+      "tick": 70,
+      "reply": {
+        "request_id": 4,
+        "session": 1,
+        "accepted": true,
+        "reason": "routed_native_input",
+        "selected": [
+          9
+        ],
+        "tick": 56,
+        "sequence": 375,
+        "currentBuildEvidence": {
+          "schema": "vc-current-own-visible-build-reply/1",
+          "session": 1,
+          "tick": 56,
+          "sequence": 375,
+          "bank": [
+            115,
+            118,
+            24
+          ],
+          "ownVisibleSites": [],
+          "currentPlacementPreview": null
+        }
+      }
+    },
+    "trusted_move": [
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "pointerType": "touch",
+        "point": [
+          353.182861328125,
+          237.29042053222656
+        ],
+        "logical": [
+          488.76490761996445,
+          328.55596689077527
+        ],
+        "session": 1,
+        "sequence": 374,
+        "shownSequence": 374,
+        "tick": 56,
+        "actors": [
+          {
+            "id": 4,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              56.1000022888184,
+              0,
+              -6.80000019073486
+            ],
+            "distance": 45.41960856816468
+          },
+          {
+            "id": 5,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              56.1000022888184,
+              0,
+              -3.40000009536743
+            ],
+            "distance": 78.34984141229106
+          },
+          {
+            "id": 9,
+            "kind": "bow",
+            "seat": 0,
+            "mode": "idle",
+            "world": [
+              56.9500007629395,
+              0,
+              -3.40000009536743
+            ],
+            "distance": 89.79575424241749
+          },
+          {
+            "id": 3,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              53.5500030517578,
+              0,
+              0
+            ],
+            "distance": 105.85150828912313
+          }
+        ],
+        "ms": 1798445283396
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "pointerType": "touch",
+        "point": [
+          353.182861328125,
+          237.29042053222656
+        ],
+        "logical": [
+          488.76490761996445,
+          328.55596689077527
+        ],
+        "session": 1,
+        "sequence": 374,
+        "shownSequence": 374,
+        "tick": 56,
+        "actors": [
+          {
+            "id": 4,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              56.1000022888184,
+              0,
+              -6.80000019073486
+            ],
+            "distance": 45.41960856816468
+          },
+          {
+            "id": 5,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              56.1000022888184,
+              0,
+              -3.40000009536743
+            ],
+            "distance": 78.34984141229106
+          },
+          {
+            "id": 9,
+            "kind": "bow",
+            "seat": 0,
+            "mode": "idle",
+            "world": [
+              56.9500007629395,
+              0,
+              -3.40000009536743
+            ],
+            "distance": 89.79575424241749
+          },
+          {
+            "id": 3,
+            "kind": "worker",
+            "seat": 0,
+            "mode": "gather",
+            "world": [
+              53.5500030517578,
+              0,
+              0
+            ],
+            "distance": 105.85150828912313
+          }
+        ],
+        "ms": 1798445283397
+      }
+    ],
+    "native_displacement_m": 4.808324561064837,
+    "final_evidence": {
+      "sequence": 397,
+      "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+      "backend": "webgl2"
+    },
+    "errors": []
+  }
+}
