@@ -1,5 +1,5 @@
 # Valley & Crown icon kit
-An original generated Valley & Crown emblem: gold crown, stone gate, misty valley.
+An original generated Valley & Crown emblem: gold crown, dark green heraldic banners, stone gate, misty sunrise valley.
 RGB square PNGs with full-bleed backgrounds; the OS masks the corner shape.
 128px favicon, 180px iOS Apple touch icon. Larger source raster is retained separately.
 Apply to a disposable copy of the pinned current command-table candidate:

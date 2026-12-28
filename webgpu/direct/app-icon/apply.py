@@ -3,7 +3,8 @@
 from pathlib import Path
 from html.parser import HTMLParser
 import argparse, hashlib, json
-BASE = '03b505cfc7055b7475d0757342237b27c3be1cac6da2a3c762b8700e24d0914a'
+BASES = {'03b505cfc7055b7475d0757342237b27c3be1cac6da2a3c762b8700e24d0914a':862,
+         '7b0555170d6ae3b12be4de5b8bd1e05f5927fb51d4a2e67147ba7e634848002c':904}
 FILES = {'index.icon.png':'icon-128.png','index.apple-touch-icon.png':'icon-180.png'}
 HERE = Path(__file__).resolve().parent
 def record(data):
@@ -17,11 +18,12 @@ class Icons(HTMLParser):
 def apply(root):
     manifest=root/'manifest.json'; package=root/'package'
     raw=manifest.read_bytes()
-    if record(raw)['sha256'] != BASE:
+    base=record(raw)['sha256']
+    if base not in BASES:
         raise ValueError('candidate manifest changed; review before applying')
     m=json.loads(raw)
     actual={p.relative_to(package).as_posix() for p in package.rglob('*') if p.is_file()}
-    if actual!=set(m['files']) or len(actual)!=862:
+    if actual!=set(m['files']) or len(actual)!=BASES[base]:
         raise ValueError('package closure mismatch')
     for name, expected in m['files'].items():
         if record((package/name).read_bytes()) != expected:
@@ -35,8 +37,8 @@ def apply(root):
         temp.write_bytes(data); temp.replace(package/name)
         m['files'][name]=record(data)
     m['payload_bytes']=sum(r['bytes'] for r in m['files'].values())
-    m['source_candidate']='VC-cloud-direct-command-table-and-icon-v1'
-    m['candidate_provenance']={'base_manifest_sha256':BASE,'changed_files':sorted(FILES),'no_native_change':True,'no_battlefield_render_claim':True}
+    m['source_candidate']='VC-cloud-direct-candidate-icon-v2'
+    m['candidate_provenance']={'base_manifest_sha256':base,'changed_files':sorted(FILES),'no_native_change':True,'no_battlefield_render_claim':True}
     m.update(private=True,public=False,publish=False)
     temp=manifest.with_suffix('.candidate'); temp.write_text(json.dumps(m,sort_keys=True,separators=(',',':'))+'\n'); temp.replace(manifest)
     return {'candidate_manifest_sha256':record(manifest.read_bytes())['sha256'],'changed':{name:m['files'][name] for name in FILES}}
