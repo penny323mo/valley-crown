@@ -1,0 +1,2024 @@
+{
+  "schema": "vc-parallel-expansion-local-1",
+  "private": true,
+  "public": false,
+  "webgpu_admission": false,
+  "file_manifest": {
+    "bytes": 153028,
+    "sha256": "bd8155672b776b60aa2ffaacaa60cdf048dc96eaa09c113e84a19450584096bf"
+  },
+  "unchanged_base_files": 873,
+  "total_files": 892,
+  "new_files": [
+    "compatibility-expansion.html",
+    "compatibility-garrison.html",
+    "compatibility-house.html",
+    "runtime/compatibility-expansion-integrate.mjs",
+    "runtime/compatibility-expansion-scene.mjs",
+    "runtime/compatibility-expansion-terrain.mjs",
+    "runtime/compatibility-garrison-frontage-precinct.mjs",
+    "runtime/compatibility-garrison-integrate.mjs",
+    "runtime/compatibility-garrison-pilot.mjs",
+    "runtime/compatibility-garrison-scene.mjs",
+    "runtime/compatibility-house-frontage.mjs",
+    "runtime/compatibility-house-integrate.mjs",
+    "runtime/compatibility-house-pilot.mjs",
+    "runtime/compatibility-house-scene.mjs",
+    "runtime/compatibility-resource-console.mjs",
+    "runtime/compatibility-stock-markers.mjs",
+    "vc-compat-expansion-launch.js",
+    "vc-compat-garrison-launch.js",
+    "vc-compat-house-launch.js"
+  ],
+  "lightweight_checks": {
+    "node_syntax": "pass",
+    "house_static_geometry": "3980 triangles, 6 material rows, four cardinal yaws within 9-cell convex footprint",
+    "map_symbol_contract": "pass",
+    "map_source_only_audit": "static; no native 2P/6P test",
+    "paid_touch_harness": "compiled, not executed"
+  },
+  "smoke": {
+    "steps": [
+      {
+        "action": "open_maps",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "open_civic",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "open_crossroads",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "new",
+        "reason": "routed_existing_native_title_button"
+      },
+      {
+        "action": "new_variant",
+        "reason": "routed_existing_native_title_button"
+      }
+    ],
+    "errors": [],
+    "private": true,
+    "webgpu_admission": false,
+    "result": {
+      "started": true,
+      "fatal": false,
+      "message": "",
+      "errors": [],
+      "events": [
+        {
+          "kind": "title-evidence",
+          "ms": 1798448222041,
+          "e": {
+            "kind": "actual-title-ui-request",
+            "request": {
+              "schema": "vc-crossroads-title/1",
+              "lease": "title:255500224611:24011370",
+              "generation": 1,
+              "sequence": 2,
+              "request_id": 1,
+              "type": "title_button",
+              "token": "title_button:259610642135"
+            },
+            "actualNativeRoute": {
+              "action": "new",
+              "count": 4,
+              "lineage": 0,
+              "token": "title_button:259610642135"
+            }
+          }
+        },
+        {
+          "kind": "title-evidence",
+          "ms": 1798448222048,
+          "e": {
+            "kind": "actual-title-native-reply",
+            "request_id": 1,
+            "accepted": true,
+            "reason": "routed_existing_native_title_button",
+            "lease": "title:255500224611:24011370",
+            "generation": 1,
+            "token": "title_button:259610642135"
+          }
+        },
+        {
+          "kind": "title-evidence",
+          "ms": 1798448224814,
+          "e": {
+            "kind": "actual-title-ui-request",
+            "request": {
+              "schema": "vc-crossroads-title/1",
+              "lease": "title:255500224611:24011370",
+              "generation": 2,
+              "sequence": 15,
+              "request_id": 1,
+              "type": "title_button",
+              "token": "title_button:260768269671"
+            },
+            "actualNativeRoute": {
+              "action": "new_variant",
+              "count": 4,
+              "lineage": 3,
+              "token": "title_button:260768269671"
+            }
+          }
+        },
+        {
+          "kind": "title-evidence",
+          "ms": 1798448224816,
+          "e": {
+            "kind": "actual-title-native-reply",
+            "request_id": 1,
+            "accepted": true,
+            "reason": "routed_existing_native_title_button",
+            "lease": "title:255500224611:24011370",
+            "generation": 2,
+            "token": "title_button:260768269671"
+          }
+        },
+        {
+          "kind": "new",
+          "ms": 1798448224816,
+          "action": "new_variant",
+          "count": 4,
+          "lineage": 3,
+          "lease": "title:255500224611:24011370",
+          "generation": 2,
+          "request_id": 1,
+          "token": "title_button:260768269671",
+          "accepted": true,
+          "consumed": false
+        },
+        {
+          "kind": "actual-native-session",
+          "ms": 1798448245148,
+          "session": 1,
+          "tick": 0,
+          "sequence": 1,
+          "lineage": 3
+        },
+        {
+          "kind": "actual-coherent-native-opening-lifecycle",
+          "ms": 1798448245161,
+          "session": 1,
+          "initial_sequence": 1,
+          "initial_tick": 0,
+          "initial_lifecycle": "battle",
+          "initial_paused": false,
+          "initial_input_allowed": true,
+          "initial_tokens": [
+            "open_match_menu",
+            "open_map",
+            "pause"
+          ],
+          "sequence": 1,
+          "tick": 0,
+          "lifecycle": "battle",
+          "paused": false,
+          "input_allowed": true,
+          "actual_title_intent": {
+            "kind": "new",
+            "action": "new_variant",
+            "count": 4,
+            "lineage": 3,
+            "lease": "title:255500224611:24011370",
+            "generation": 2,
+            "request_id": 1,
+            "token": "title_button:260768269671",
+            "accepted": true,
+            "consumed": true
+          }
+        },
+        {
+          "kind": "owned-native-lifecycle-request",
+          "ms": 1798448245332,
+          "request_id": 1,
+          "session": 1,
+          "action": "pause",
+          "sequence": 1,
+          "tick": 0
+        },
+        {
+          "kind": "actual-owned-pause",
+          "ms": 1798448245333,
+          "session": 1,
+          "tick": 0,
+          "request_id": 1
+        },
+        {
+          "kind": "actual-matched-compatibility-visible-frame",
+          "ms": 1798448273613,
+          "session": 1,
+          "tick": 0,
+          "sequence": 218,
+          "backend": "webgl2",
+          "webgl2_context_confirmed": true,
+          "public": false
+        },
+        {
+          "kind": "owned-native-lifecycle-request",
+          "ms": 1798448273834,
+          "request_id": 2,
+          "session": 1,
+          "action": "resume",
+          "sequence": 218,
+          "tick": 0
+        },
+        {
+          "kind": "actual-owned-resume",
+          "ms": 1798448273835,
+          "session": 1,
+          "tick": 0,
+          "request_id": 2
+        },
+        {
+          "kind": "actual-new-static-game-ready",
+          "ms": 1798448273835,
+          "session": 1,
+          "ownedPause": false,
+          "scope": "Timber4 compatibility",
+          "backend": "webgl2"
+        }
+      ],
+      "native": {
+        "tick": 1,
+        "session": 1,
+        "sequence": 221,
+        "actors": 18,
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "state": "battle"
+      },
+      "evidence": {
+        "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+        "backend": "webgl2",
+        "sequence": 218,
+        "draws": 168,
+        "missing": []
+      }
+    },
+    "actual": {
+      "fatal": false,
+      "message": "",
+      "errors": [],
+      "events": [
+        {
+          "kind": "title-evidence",
+          "ms": 1798448222041,
+          "e": {
+            "kind": "actual-title-ui-request",
+            "request": {
+              "schema": "vc-crossroads-title/1",
+              "lease": "title:255500224611:24011370",
+              "generation": 1,
+              "sequence": 2,
+              "request_id": 1,
+              "type": "title_button",
+              "token": "title_button:259610642135"
+            },
+            "actualNativeRoute": {
+              "action": "new",
+              "count": 4,
+              "lineage": 0,
+              "token": "title_button:259610642135"
+            }
+          }
+        },
+        {
+          "kind": "title-evidence",
+          "ms": 1798448222048,
+          "e": {
+            "kind": "actual-title-native-reply",
+            "request_id": 1,
+            "accepted": true,
+            "reason": "routed_existing_native_title_button",
+            "lease": "title:255500224611:24011370",
+            "generation": 1,
+            "token": "title_button:259610642135"
+          }
+        },
+        {
+          "kind": "title-evidence",
+          "ms": 1798448224814,
+          "e": {
+            "kind": "actual-title-ui-request",
+            "request": {
+              "schema": "vc-crossroads-title/1",
+              "lease": "title:255500224611:24011370",
+              "generation": 2,
+              "sequence": 15,
+              "request_id": 1,
+              "type": "title_button",
+              "token": "title_button:260768269671"
+            },
+            "actualNativeRoute": {
+              "action": "new_variant",
+              "count": 4,
+              "lineage": 3,
+              "token": "title_button:260768269671"
+            }
+          }
+        },
+        {
+          "kind": "title-evidence",
+          "ms": 1798448224816,
+          "e": {
+            "kind": "actual-title-native-reply",
+            "request_id": 1,
+            "accepted": true,
+            "reason": "routed_existing_native_title_button",
+            "lease": "title:255500224611:24011370",
+            "generation": 2,
+            "token": "title_button:260768269671"
+          }
+        },
+        {
+          "kind": "new",
+          "ms": 1798448224816,
+          "action": "new_variant",
+          "count": 4,
+          "lineage": 3,
+          "lease": "title:255500224611:24011370",
+          "generation": 2,
+          "request_id": 1,
+          "token": "title_button:260768269671",
+          "accepted": true,
+          "consumed": false
+        },
+        {
+          "kind": "actual-native-session",
+          "ms": 1798448245148,
+          "session": 1,
+          "tick": 0,
+          "sequence": 1,
+          "lineage": 3
+        },
+        {
+          "kind": "actual-coherent-native-opening-lifecycle",
+          "ms": 1798448245161,
+          "session": 1,
+          "initial_sequence": 1,
+          "initial_tick": 0,
+          "initial_lifecycle": "battle",
+          "initial_paused": false,
+          "initial_input_allowed": true,
+          "initial_tokens": [
+            "open_match_menu",
+            "open_map",
+            "pause"
+          ],
+          "sequence": 1,
+          "tick": 0,
+          "lifecycle": "battle",
+          "paused": false,
+          "input_allowed": true,
+          "actual_title_intent": {
+            "kind": "new",
+            "action": "new_variant",
+            "count": 4,
+            "lineage": 3,
+            "lease": "title:255500224611:24011370",
+            "generation": 2,
+            "request_id": 1,
+            "token": "title_button:260768269671",
+            "accepted": true,
+            "consumed": true
+          }
+        },
+        {
+          "kind": "owned-native-lifecycle-request",
+          "ms": 1798448245332,
+          "request_id": 1,
+          "session": 1,
+          "action": "pause",
+          "sequence": 1,
+          "tick": 0
+        },
+        {
+          "kind": "actual-owned-pause",
+          "ms": 1798448245333,
+          "session": 1,
+          "tick": 0,
+          "request_id": 1
+        },
+        {
+          "kind": "actual-matched-compatibility-visible-frame",
+          "ms": 1798448273613,
+          "session": 1,
+          "tick": 0,
+          "sequence": 218,
+          "backend": "webgl2",
+          "webgl2_context_confirmed": true,
+          "public": false
+        },
+        {
+          "kind": "owned-native-lifecycle-request",
+          "ms": 1798448273834,
+          "request_id": 2,
+          "session": 1,
+          "action": "resume",
+          "sequence": 218,
+          "tick": 0
+        },
+        {
+          "kind": "actual-owned-resume",
+          "ms": 1798448273835,
+          "session": 1,
+          "tick": 0,
+          "request_id": 2
+        },
+        {
+          "kind": "actual-new-static-game-ready",
+          "ms": 1798448273835,
+          "session": 1,
+          "ownedPause": false,
+          "scope": "Timber4 compatibility",
+          "backend": "webgl2"
+        }
+      ],
+      "native": {
+        "tick": 3,
+        "view": {
+          "basis": [
+            [
+              0.707106828689575,
+              0,
+              0.707106828689575
+            ],
+            [
+              0.499999970197678,
+              0.707106828689575,
+              -0.499999970197678
+            ],
+            [
+              -0.5,
+              0.70710676908493,
+              0.5
+            ]
+          ],
+          "far": 360,
+          "focus": [
+            60.3111534118652,
+            0,
+            -6.3281888961792
+          ],
+          "keep_aspect": 1,
+          "logical_rect": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "near": 0.0500000007450581,
+          "orthographic_size": 29,
+          "position": [
+            34.1482009887695,
+            37,
+            19.8347625732422
+          ]
+        },
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "keeps": [
+          {
+            "alive": true,
+            "cell": [
+              72,
+              0
+            ],
+            "id": 0,
+            "team": 0,
+            "world": [
+              61.2000007629395,
+              0,
+              0
+            ],
+            "yaw": -1.57079637050629
+          },
+          {
+            "alive": true,
+            "cell": [
+              0,
+              72
+            ],
+            "id": 1,
+            "team": 0,
+            "world": [
+              0,
+              0,
+              61.2000007629395
+            ],
+            "yaw": -3.14159250259399
+          }
+        ],
+        "authority": {
+          "own_keep": {
+            "cell": [
+              72,
+              0
+            ],
+            "cells": [
+              [
+                68,
+                -4
+              ],
+              [
+                69,
+                -4
+              ],
+              [
+                70,
+                -4
+              ],
+              [
+                71,
+                -4
+              ],
+              [
+                72,
+                -4
+              ],
+              [
+                73,
+                -4
+              ],
+              [
+                74,
+                -4
+              ],
+              [
+                75,
+                -4
+              ],
+              [
+                76,
+                -4
+              ],
+              [
+                68,
+                -3
+              ],
+              [
+                69,
+                -3
+              ],
+              [
+                70,
+                -3
+              ],
+              [
+                71,
+                -3
+              ],
+              [
+                72,
+                -3
+              ],
+              [
+                73,
+                -3
+              ],
+              [
+                74,
+                -3
+              ],
+              [
+                75,
+                -3
+              ],
+              [
+                76,
+                -3
+              ],
+              [
+                68,
+                -2
+              ],
+              [
+                69,
+                -2
+              ],
+              [
+                70,
+                -2
+              ],
+              [
+                71,
+                -2
+              ],
+              [
+                72,
+                -2
+              ],
+              [
+                73,
+                -2
+              ],
+              [
+                74,
+                -2
+              ],
+              [
+                75,
+                -2
+              ],
+              [
+                76,
+                -2
+              ],
+              [
+                68,
+                -1
+              ],
+              [
+                69,
+                -1
+              ],
+              [
+                70,
+                -1
+              ],
+              [
+                71,
+                -1
+              ],
+              [
+                72,
+                -1
+              ],
+              [
+                73,
+                -1
+              ],
+              [
+                74,
+                -1
+              ],
+              [
+                75,
+                -1
+              ],
+              [
+                76,
+                -1
+              ],
+              [
+                68,
+                0
+              ],
+              [
+                69,
+                0
+              ],
+              [
+                70,
+                0
+              ],
+              [
+                71,
+                0
+              ],
+              [
+                72,
+                0
+              ],
+              [
+                73,
+                0
+              ],
+              [
+                74,
+                0
+              ],
+              [
+                75,
+                0
+              ],
+              [
+                76,
+                0
+              ],
+              [
+                68,
+                1
+              ],
+              [
+                69,
+                1
+              ],
+              [
+                70,
+                1
+              ],
+              [
+                71,
+                1
+              ],
+              [
+                72,
+                1
+              ],
+              [
+                73,
+                1
+              ],
+              [
+                74,
+                1
+              ],
+              [
+                75,
+                1
+              ],
+              [
+                76,
+                1
+              ],
+              [
+                68,
+                2
+              ],
+              [
+                69,
+                2
+              ],
+              [
+                70,
+                2
+              ],
+              [
+                71,
+                2
+              ],
+              [
+                72,
+                2
+              ],
+              [
+                73,
+                2
+              ],
+              [
+                74,
+                2
+              ],
+              [
+                75,
+                2
+              ],
+              [
+                76,
+                2
+              ],
+              [
+                68,
+                3
+              ],
+              [
+                69,
+                3
+              ],
+              [
+                70,
+                3
+              ],
+              [
+                71,
+                3
+              ],
+              [
+                72,
+                3
+              ],
+              [
+                73,
+                3
+              ],
+              [
+                74,
+                3
+              ],
+              [
+                75,
+                3
+              ],
+              [
+                76,
+                3
+              ],
+              [
+                68,
+                4
+              ],
+              [
+                69,
+                4
+              ],
+              [
+                70,
+                4
+              ],
+              [
+                71,
+                4
+              ],
+              [
+                72,
+                4
+              ],
+              [
+                73,
+                4
+              ],
+              [
+                74,
+                4
+              ],
+              [
+                75,
+                4
+              ],
+              [
+                76,
+                4
+              ]
+            ],
+            "complete": true,
+            "id": 0,
+            "key": "keep:0",
+            "kind": "town_center",
+            "pose": {
+              "world": [
+                61.2000007629395,
+                0,
+                0
+              ],
+              "yaw": -1.57079637050629
+            },
+            "team": 0
+          },
+          "eligible": true,
+          "row_count": 2
+        }
+      },
+      "displayed": {
+        "tick": 3,
+        "view": {
+          "basis": [
+            [
+              0.707106828689575,
+              0,
+              0.707106828689575
+            ],
+            [
+              0.499999970197678,
+              0.707106828689575,
+              -0.499999970197678
+            ],
+            [
+              -0.5,
+              0.70710676908493,
+              0.5
+            ]
+          ],
+          "far": 360,
+          "focus": [
+            60.3111534118652,
+            0,
+            -6.3281888961792
+          ],
+          "keep_aspect": 1,
+          "logical_rect": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "near": 0.0500000007450581,
+          "orthographic_size": 29,
+          "position": [
+            34.1482009887695,
+            37,
+            19.8347625732422
+          ]
+        },
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "keeps": [
+          {
+            "alive": true,
+            "cell": [
+              72,
+              0
+            ],
+            "id": 0,
+            "team": 0,
+            "world": [
+              61.2000007629395,
+              0,
+              0
+            ],
+            "yaw": -1.57079637050629
+          },
+          {
+            "alive": true,
+            "cell": [
+              0,
+              72
+            ],
+            "id": 1,
+            "team": 0,
+            "world": [
+              0,
+              0,
+              61.2000007629395
+            ],
+            "yaw": -3.14159250259399
+          }
+        ],
+        "authority": {
+          "own_keep": {
+            "cell": [
+              72,
+              0
+            ],
+            "cells": [
+              [
+                68,
+                -4
+              ],
+              [
+                69,
+                -4
+              ],
+              [
+                70,
+                -4
+              ],
+              [
+                71,
+                -4
+              ],
+              [
+                72,
+                -4
+              ],
+              [
+                73,
+                -4
+              ],
+              [
+                74,
+                -4
+              ],
+              [
+                75,
+                -4
+              ],
+              [
+                76,
+                -4
+              ],
+              [
+                68,
+                -3
+              ],
+              [
+                69,
+                -3
+              ],
+              [
+                70,
+                -3
+              ],
+              [
+                71,
+                -3
+              ],
+              [
+                72,
+                -3
+              ],
+              [
+                73,
+                -3
+              ],
+              [
+                74,
+                -3
+              ],
+              [
+                75,
+                -3
+              ],
+              [
+                76,
+                -3
+              ],
+              [
+                68,
+                -2
+              ],
+              [
+                69,
+                -2
+              ],
+              [
+                70,
+                -2
+              ],
+              [
+                71,
+                -2
+              ],
+              [
+                72,
+                -2
+              ],
+              [
+                73,
+                -2
+              ],
+              [
+                74,
+                -2
+              ],
+              [
+                75,
+                -2
+              ],
+              [
+                76,
+                -2
+              ],
+              [
+                68,
+                -1
+              ],
+              [
+                69,
+                -1
+              ],
+              [
+                70,
+                -1
+              ],
+              [
+                71,
+                -1
+              ],
+              [
+                72,
+                -1
+              ],
+              [
+                73,
+                -1
+              ],
+              [
+                74,
+                -1
+              ],
+              [
+                75,
+                -1
+              ],
+              [
+                76,
+                -1
+              ],
+              [
+                68,
+                0
+              ],
+              [
+                69,
+                0
+              ],
+              [
+                70,
+                0
+              ],
+              [
+                71,
+                0
+              ],
+              [
+                72,
+                0
+              ],
+              [
+                73,
+                0
+              ],
+              [
+                74,
+                0
+              ],
+              [
+                75,
+                0
+              ],
+              [
+                76,
+                0
+              ],
+              [
+                68,
+                1
+              ],
+              [
+                69,
+                1
+              ],
+              [
+                70,
+                1
+              ],
+              [
+                71,
+                1
+              ],
+              [
+                72,
+                1
+              ],
+              [
+                73,
+                1
+              ],
+              [
+                74,
+                1
+              ],
+              [
+                75,
+                1
+              ],
+              [
+                76,
+                1
+              ],
+              [
+                68,
+                2
+              ],
+              [
+                69,
+                2
+              ],
+              [
+                70,
+                2
+              ],
+              [
+                71,
+                2
+              ],
+              [
+                72,
+                2
+              ],
+              [
+                73,
+                2
+              ],
+              [
+                74,
+                2
+              ],
+              [
+                75,
+                2
+              ],
+              [
+                76,
+                2
+              ],
+              [
+                68,
+                3
+              ],
+              [
+                69,
+                3
+              ],
+              [
+                70,
+                3
+              ],
+              [
+                71,
+                3
+              ],
+              [
+                72,
+                3
+              ],
+              [
+                73,
+                3
+              ],
+              [
+                74,
+                3
+              ],
+              [
+                75,
+                3
+              ],
+              [
+                76,
+                3
+              ],
+              [
+                68,
+                4
+              ],
+              [
+                69,
+                4
+              ],
+              [
+                70,
+                4
+              ],
+              [
+                71,
+                4
+              ],
+              [
+                72,
+                4
+              ],
+              [
+                73,
+                4
+              ],
+              [
+                74,
+                4
+              ],
+              [
+                75,
+                4
+              ],
+              [
+                76,
+                4
+              ]
+            ],
+            "complete": true,
+            "id": 0,
+            "key": "keep:0",
+            "kind": "town_center",
+            "pose": {
+              "world": [
+                61.2000007629395,
+                0,
+                0
+              ],
+              "yaw": -1.57079637050629
+            },
+            "team": 0
+          },
+          "eligible": true,
+          "row_count": 2
+        }
+      },
+      "evidence": {
+        "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+        "backend": "webgl2",
+        "sequence": 223,
+        "draws": 168,
+        "missing": [],
+        "tevy": {
+          "status": "PRIVATE_TEVY_PREFABS_PRESENTED",
+          "rendered": [
+            {
+              "id": "keep:0",
+              "kind": "town_center",
+              "triangles": 8824,
+              "actual_current_occupied_cells": 81,
+              "actual_full_triangle_sat": true,
+              "actual_keep_court": true
+            },
+            {
+              "id": "keep:1",
+              "kind": "town_center",
+              "triangles": 20516,
+              "actual_current_occupied_cells": 81,
+              "actual_full_triangle_sat": true,
+              "actual_keep_court": true
+            }
+          ],
+          "held": [],
+          "model_mutation": false,
+          "no_static_world": true,
+          "visual_admission": false,
+          "public": false
+        },
+        "contact": {
+          "status": "PRIVATE_ACTUAL_ARCHITECTURE_CONTACT",
+          "actual_scene_roots": [
+            {
+              "id": "keep:0",
+              "complete_geometry_triangles": 8824,
+              "source_ground_polygons": 1566
+            },
+            {
+              "id": "keep:1",
+              "complete_geometry_triangles": 20516,
+              "source_ground_polygons": 2538
+            }
+          ],
+          "actual_current_samples": 1341,
+          "noncurrent_changed": 0,
+          "actual_raster_visits": 64160,
+          "actual_texture_reused": true,
+          "physical_near_ground_height": 0.4,
+          "physical_contact_radius": 0.47,
+          "actual_model_or_camera_mutation": false,
+          "public": false
+        },
+        "artProfile": "tevy-current-woods-layered-keep-canopy-barracks-envelope-webgl2",
+        "actualExplicitWebGL2MatureFortressCandidate": true,
+        "terrain": {
+          "status": "PRIVATE_LIVE_CURRENT_PBR_TERRAIN",
+          "current": 2813,
+          "reserved": 234,
+          "paid": 231,
+          "gate": 15,
+          "unknown_or_noncurrent_zero": 5377,
+          "source_shader_sha": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+          "art_revalidated": false,
+          "art_gpu_uploaded": false,
+          "crop": [
+            26,
+            -52,
+            91,
+            90
+          ],
+          "all_hidden_payload_zero": true,
+          "visual_admission": false,
+          "actualNaturalCurrentMeadow": {
+            "schema": "vc-current-natural-pasture-erosion/1",
+            "actualExistingExactPhotoAndPbrNormals": true,
+            "actualNoAddedSampler": true,
+            "actualExactCurrentNonRoadNonCourtNonContactOnly": true,
+            "actualSourceNativeWetFallowPreserved": true,
+            "noGeometryOrCollisionOrResourceChanges": true,
+            "actualPhotoDetailRefinement": {
+              "actualSameLicensedMeadowPhoto": true,
+              "actualSourceMidAndFineVariation": true,
+              "actualPhotoDerivedFieldEdgeBreakup": true,
+              "actualOriginalR1BroadPhotoWeightRestored": true,
+              "actualExistingNormalAndRoughnessCurrentOpenMeadowOnly": true,
+              "actualNoAddedSampler": true
+            },
+            "public": false
+          }
+        },
+        "actors": [
+          {
+            "id": 1,
+            "kind": "worker",
+            "team": 0,
+            "position": [
+              53.5500030517578,
+              0,
+              -1.70000004768372
+            ],
+            "yaw": 1.57079637050629,
+            "pose": {
+              "name": "Walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 4,
+                "source_maps_anisotropy_4": 6,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 2,
+            "kind": "worker",
+            "team": 0,
+            "position": [
+              54.4000015258789,
+              0,
+              -1.70000004768372
+            ],
+            "yaw": -1.57079637050629,
+            "pose": {
+              "name": "Walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 4,
+                "source_maps_anisotropy_4": 6,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 3,
+            "kind": "worker",
+            "team": 0,
+            "position": [
+              55.25,
+              0,
+              3.40000009536743
+            ],
+            "yaw": -1.57079637050629,
+            "pose": {
+              "name": "Walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 4,
+                "source_maps_anisotropy_4": 6,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 4,
+            "kind": "worker",
+            "team": 0,
+            "position": [
+              52.7000007629395,
+              0,
+              -6.80000019073486
+            ],
+            "yaw": 1.57079637050629,
+            "pose": {
+              "name": "Walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 4,
+                "source_maps_anisotropy_4": 6,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 5,
+            "kind": "worker",
+            "team": 0,
+            "position": [
+              53.5500030517578,
+              0,
+              1.70000004768372
+            ],
+            "yaw": -3.14159274101257,
+            "pose": {
+              "name": "Walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 4,
+                "source_maps_anisotropy_4": 6,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 6,
+            "kind": "worker",
+            "team": 0,
+            "position": [
+              52.7000007629395,
+              0,
+              -4.25
+            ],
+            "yaw": 1.57079637050629,
+            "pose": {
+              "name": "Walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 4,
+                "source_maps_anisotropy_4": 6,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 7,
+            "kind": "worker",
+            "team": 0,
+            "position": [
+              56.1000022888184,
+              0,
+              0.850000023841858
+            ],
+            "yaw": 1.57079637050629,
+            "pose": {
+              "name": "Walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 4,
+                "source_maps_anisotropy_4": 6,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 8,
+            "kind": "spear",
+            "team": 0,
+            "position": [
+              51,
+              0,
+              3.40000009536743
+            ],
+            "yaw": 0,
+            "pose": {
+              "name": "idle",
+              "phase": 1.5534742052714,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 1.5534742052714,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 10,
+                "source_maps_anisotropy_4": 4,
+                "plate_surfaces": 1,
+                "shield_surfaces": 2,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 9,
+            "kind": "bow",
+            "team": 0,
+            "position": [
+              56.9500007629395,
+              0,
+              -3.40000009536743
+            ],
+            "yaw": 0,
+            "pose": {
+              "name": "idle",
+              "phase": 1.5534742052714,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 1.5534742052714,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 3,
+                "source_maps_anisotropy_4": 1,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 10,
+            "kind": "worker",
+            "team": 0,
+            "position": [
+              -1.70000004768372,
+              0,
+              53.5500030517578
+            ],
+            "yaw": 0,
+            "pose": {
+              "name": "Walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 4,
+                "source_maps_anisotropy_4": 6,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 11,
+            "kind": "worker",
+            "team": 0,
+            "position": [
+              -1.70000004768372,
+              0,
+              54.4000015258789
+            ],
+            "yaw": -3.14159274101257,
+            "pose": {
+              "name": "Walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 4,
+                "source_maps_anisotropy_4": 6,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 12,
+            "kind": "worker",
+            "team": 0,
+            "position": [
+              3.40000009536743,
+              0,
+              55.25
+            ],
+            "yaw": -3.14159274101257,
+            "pose": {
+              "name": "Walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 4,
+                "source_maps_anisotropy_4": 6,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 13,
+            "kind": "worker",
+            "team": 0,
+            "position": [
+              -6.80000019073486,
+              0,
+              52.7000007629395
+            ],
+            "yaw": 0,
+            "pose": {
+              "name": "Walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 4,
+                "source_maps_anisotropy_4": 6,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 14,
+            "kind": "worker",
+            "team": 0,
+            "position": [
+              1.70000004768372,
+              0,
+              53.5500030517578
+            ],
+            "yaw": -1.57079637050629,
+            "pose": {
+              "name": "Walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 4,
+                "source_maps_anisotropy_4": 6,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 15,
+            "kind": "worker",
+            "team": 0,
+            "position": [
+              -4.25,
+              0,
+              52.7000007629395
+            ],
+            "yaw": 0,
+            "pose": {
+              "name": "Walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 4,
+                "source_maps_anisotropy_4": 6,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 16,
+            "kind": "worker",
+            "team": 0,
+            "position": [
+              0.850000023841858,
+              0,
+              56.1000022888184
+            ],
+            "yaw": 0,
+            "pose": {
+              "name": "Walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 4,
+                "source_maps_anisotropy_4": 6,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 17,
+            "kind": "spear",
+            "team": 0,
+            "position": [
+              4.25,
+              0,
+              51
+            ],
+            "yaw": 1.57079637050629,
+            "pose": {
+              "name": "walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 10,
+                "source_maps_anisotropy_4": 4,
+                "plate_surfaces": 1,
+                "shield_surfaces": 2,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          },
+          {
+            "id": 18,
+            "kind": "bow",
+            "team": 0,
+            "position": [
+              -2.55000019073486,
+              0,
+              56.9500007629395
+            ],
+            "yaw": 1.57079637050629,
+            "pose": {
+              "name": "walk",
+              "phase": 0,
+              "exact": true,
+              "actual_source_phase_applied": true,
+              "actual_effective_phase": 0,
+              "actual_source_playing": true,
+              "actual_source_speed": 1,
+              "actual_native_snapshot_sample": true,
+              "actual_renderer_time_advance": false,
+              "actual_full_native_blend_equivalence": false,
+              "unit_surface_detail": {
+                "source_materials": 3,
+                "source_maps_anisotropy_4": 1,
+                "plate_surfaces": 0,
+                "shield_surfaces": 0,
+                "source_color_unchanged": true,
+                "added_draws": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  "before_camera": {
+    "basis": [
+      [
+        0.707106828689575,
+        0,
+        0.707106828689575
+      ],
+      [
+        0.499999970197678,
+        0.707106828689575,
+        -0.499999970197678
+      ],
+      [
+        -0.5,
+        0.70710676908493,
+        0.5
+      ]
+    ],
+    "far": 360,
+    "focus": [
+      60.3111534118652,
+      0,
+      -6.3281888961792
+    ],
+    "keep_aspect": 1,
+    "logical_rect": [
+      0,
+      0,
+      1168,
+      540
+    ],
+    "near": 0.0500000007450581,
+    "orthographic_size": 29,
+    "position": [
+      34.1482009887695,
+      37,
+      19.8347625732422
+    ]
+  },
+  "same_camera": true,
+  "actor_exact_native_sample_count": 18,
+  "screenshots": {
+    "before": {
+      "bytes": 391271,
+      "sha256": "fa760cd3dcf4dae2199f9c8fe6ddf6d8a7bf21d43e85aa751355d234141ccf90"
+    },
+    "after": {
+      "bytes": 404387,
+      "sha256": "17602776984d0d27c5371d10142a68489addb654a3d4255eefc661178cf61227"
+    },
+    "comparison": {
+      "bytes": 365063,
+      "sha256": "6660a7fb0d471563b9e8f4baae33437046bfd8a9290221e2a7d693aadedc8c49"
+    }
+  },
+  "not_verified": [
+    "paid house in live battle",
+    "paid garrison in live battle",
+    "manual resource tap",
+    "map large legend resizing",
+    "iPhone performance",
+    "2/6-player renderer",
+    "public deployment"
+  ],
+  "full_local_receipt_sha256": "dff9097347f42642a6d8c6de0c9662c1c44b953fcc09630a62179c773b2c0509",
+  "full_local_receipt_bytes": 284523
+}

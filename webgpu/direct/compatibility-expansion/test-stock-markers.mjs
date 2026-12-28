@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {RESOURCE_MARKERS,stockSymbolMap,drawResourceStock} from './stock-markers.mjs';
+const s={terrain:{},stocks:[{id:1,kind:0,left:2,cell:[1,1]},{id:2,kind:1,left:3,cell:[1,2]},{id:3,kind:2,left:4,cell:[1,3]},{id:4,kind:1,left:0,cell:[1,4]},{id:5,kind:2,left:10,cell:[9,9]},{id:6,kind:4,left:9,cell:[1,5]}]};
+const m=stockSymbolMap(s,(_,c)=>c[0]===1);
+assert.deepEqual([...m.keys()],[1,2,3]);
+assert.equal(new Set([...m.values()].map(x=>x.shape)).size,3);
+const ops=[];const c=new Proxy({},{get(_,k){return (...args)=>ops.push([k,...args]);},set(){return true;}});
+for(const marker of RESOURCE_MARKERS)drawResourceStock(c,10,20,marker);
+assert.equal(ops.filter(a=>a[0]==='fill').length,3);
+assert.equal(ops.filter(a=>a[0]==='save').length,ops.filter(a=>a[0]==='restore').length);
+console.log('PASS resource kind, depletion and current fog exclusion, three shapes, canvas state preservation');

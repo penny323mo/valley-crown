@@ -1,0 +1,50 @@
+[
+  {
+    "players": 2,
+    "lattice": "square",
+    "board_array_width_cells": 197,
+    "physical_map_nominal_diameter_m": 166.6,
+    "keep_ring_radius_m": 54.4,
+    "equal_nearest_spawn_center_distance_m": 108.8,
+    "home_stock_per_seat": {
+      "food": 660,
+      "wood": 840,
+      "iron": 240
+    },
+    "home_stock_nodes_per_seat": 10,
+    "outer_pocket_count_expected_per_seat": 5,
+    "source_only": true
+  },
+  {
+    "players": 4,
+    "lattice": "square",
+    "board_array_width_cells": 257,
+    "physical_map_nominal_diameter_m": 217.6,
+    "keep_ring_radius_m": 61.2,
+    "equal_nearest_spawn_center_distance_m": 86.55,
+    "home_stock_per_seat": {
+      "food": 660,
+      "wood": 840,
+      "iron": 240
+    },
+    "home_stock_nodes_per_seat": 10,
+    "outer_pocket_count_expected_per_seat": 5,
+    "source_only": true
+  },
+  {
+    "players": 6,
+    "lattice": "hex",
+    "board_array_width_cells": 337,
+    "physical_map_nominal_diameter_m": 285.6,
+    "keep_ring_radius_m": 76.5,
+    "equal_nearest_spawn_center_distance_m": 76.5,
+    "home_stock_per_seat": {
+      "food": 660,
+      "wood": 840,
+      "iron": 240
+    },
+    "home_stock_nodes_per_seat": 10,
+    "outer_pocket_count_expected_per_seat": 5,
+    "source_only": true
+  }
+]
