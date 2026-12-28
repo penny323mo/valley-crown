@@ -1,0 +1,84 @@
+{
+  "manifest_sha256": "42e4cd99c15816afb1302acc17a1f3738bb2c33879c8631a54076e0f94883934",
+  "base_manifest_sha256": "7b0555170d6ae3b12be4de5b8bd1e05f5927fb51d4a2e67147ba7e634848002c",
+  "actual_local_browser": true,
+  "webgpu_admission": false,
+  "native_title_actions": [
+    {
+      "action": "open_maps",
+      "reason": "routed_existing_native_entry_button"
+    },
+    {
+      "action": "open_civic",
+      "reason": "routed_existing_native_entry_button"
+    },
+    {
+      "action": "open_crossroads",
+      "reason": "routed_existing_native_entry_button"
+    },
+    {
+      "action": "new",
+      "reason": "routed_existing_native_title_button"
+    },
+    {
+      "action": "new_variant",
+      "reason": "routed_existing_native_title_button"
+    }
+  ],
+  "opening": {
+    "tick": 2,
+    "camera_matches_R2": true,
+    "draws": 200,
+    "actor_count": 18,
+    "missing": [],
+    "backend": "webgl2",
+    "native_terrain": {
+      "photoGranularity": true,
+      "nativeReservedUnusedMarginBlending": true,
+      "nativeBedRutVergeWheelOnly": true,
+      "preserveNativeAuthorityAndCollision": true,
+      "noAddedSampler": true
+    },
+    "shields": [
+      {
+        "id": 8,
+        "team": 0,
+        "evidence": {
+          "status": "ACTUAL_AUTHORED_HERALDIC_SHIELD",
+          "team": 0,
+          "source_face_vertices": 552,
+          "source_rim_vertices": 1408,
+          "source_back_vertices": 1295,
+          "maps": "256x256 faction enamel, oak plank grain, metal fillets, hammered rivets, PBR normal and packed roughness/metalness",
+          "source_sun_emblem_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_skinning_unchanged": true,
+          "added_draws": 0
+        }
+      },
+      {
+        "id": 17,
+        "team": 0,
+        "evidence": {
+          "status": "ACTUAL_AUTHORED_HERALDIC_SHIELD",
+          "team": 0,
+          "source_face_vertices": 552,
+          "source_rim_vertices": 1408,
+          "source_back_vertices": 1295,
+          "maps": "256x256 faction enamel, oak plank grain, metal fillets, hammered rivets, PBR normal and packed roughness/metalness",
+          "source_sun_emblem_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_skinning_unchanged": true,
+          "added_draws": 0
+        }
+      }
+    ]
+  },
+  "page_errors": [],
+  "paid_build_touch_2p_6p_iphone_unverified": true,
+  "screenshot_sha256": {
+    "actual-r2-r3-detail.png": "313c11a8cd2ff8d1a277f11ec3c5c07162e19e8eb30b4b72f8e53d8e75be82c0",
+    "actual-opening.png": "6702c66c19c2fa696e798dc8d79f3a6ac0e2436f9090c71835bee0f274f6553c",
+    "actual-title.png": "2351530f863c32ae383965aa5854e4b9ae77550b94a164c72d09640c94842fa3"
+  }
+}
