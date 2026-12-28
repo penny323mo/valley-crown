@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Cloud-only host-equivalent HTTPS qualification: trusted touch, read-only native receipts. No injected inputs or live deployment."""
+import argparse, threading,json,time,ssl,subprocess,tempfile,os
+from pathlib import Path
+from functools import partial
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from playwright.sync_api import sync_playwright
+p=argparse.ArgumentParser();p.add_argument('package',type=Path);p.add_argument('out',type=Path);p.add_argument('--entry',default='compatibility-expansion-r8.html');p.add_argument('--kind',choices=['housing','barracks'],default='barracks');p.add_argument('--resource',action='store_true');p.add_argument('--loopback',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+class H(SimpleHTTPRequestHandler):
+ def end_headers(self):
+  if a.loopback:self.send_header('Cross-Origin-Opener-Policy','same-origin');self.send_header('Cross-Origin-Embedder-Policy','require-corp')
+  self.send_header('Cache-Control','no-store');super().end_headers()
+ def log_message(self,*a):pass
+srv=ThreadingHTTPServer(('127.0.0.1',0 if a.loopback else 18443),partial(H,directory=a.package))
+cert_dir=tempfile.TemporaryDirectory(prefix='vc-r6-tls-')
+if a.loopback:origin=f'http://127.0.0.1:{srv.server_port}'
+else:
+ origin='https://vc-host.test:18443'
+ crt=Path(cert_dir.name)/'cert.pem';key=Path(cert_dir.name)/'key.pem'
+ subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-days','1','-subj','/CN=vc-host.test','-addext','subjectAltName=DNS:vc-host.test','-keyout',str(key),'-out',str(crt)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+ tls=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);tls.load_cert_chain(crt,key);srv.socket=tls.wrap_socket(srv.socket,server_side=True)
+threading.Thread(target=srv.serve_forever,daemon=True).start()
+data={'steps':[],'errors':[],'private':True,'webgpu_admission':False};page=None
+try:
+ with sync_playwright() as p:
+  env={k:v for k,v in os.environ.items() if k.lower() not in ['http_proxy','https_proxy','all_proxy','no_proxy']}
+  b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,env=env,args=['--no-sandbox','--ignore-gpu-blocklist','--enable-unsafe-swiftshader','--use-angle=swiftshader','--use-gl=angle','--disable-dev-shm-usage','--no-proxy-server','--host-resolver-rules=MAP vc-host.test 127.0.0.1','--ignore-certificate-errors'])
+  page=b.new_page(viewport={'width':844,'height':390},device_scale_factor=1,has_touch=True,is_mobile=True,ignore_https_errors=not a.loopback)
+  page.on('pageerror',lambda e:data['errors'].append(str(e)))
+  page.goto(f'{origin}/{a.entry}',wait_until='domcontentloaded',timeout=60000)
+  data['host']=page.evaluate('()=>({origin:location.origin,secure:isSecureContext,isolation:crossOriginIsolated,sharedArrayBuffer:typeof SharedArrayBuffer,crypto:!!crypto.subtle,qualification:window.ValleyCrownR6HostStatus})')
+  assert data['host']['qualification']['admitted'],data['host']
+  def step(domain,action,count=None,lineage=None):
+   spec={'domain':domain,'action':action,'count':count,'lineage':lineage}
+   q=page.wait_for_function("""({domain,action,count,lineage})=>{const h=domain==='entry'?window.ValleyCrownEntryTitleStatus:window.ValleyCrownTitleStatus,q=h?.read(),s=q?.snapshot;if(!q?.visible||q.pending||!s?.active)return false;const rows=s.rows.filter(r=>r.enabled&&r.action===action&&(count===null||r.count===count)&&(lineage===null||r.lineage===lineage));if(rows.length!==1)return false;return {token:rows[0].token,generation:s.generation}}""",arg=spec,timeout=60000).json_value()
+   attr='data-actual-entry-token' if domain=='entry' else 'data-actual-title-token'
+   loc=page.locator(f'button[{attr}="{q["token"]}"]');assert loc.count()==1 and loc.is_enabled();loc.tap(timeout=30000)
+   ack=page.wait_for_function("""({domain,token,generation})=>{const h=domain==='entry'?window.ValleyCrownEntryTitleStatus:window.ValleyCrownTitleStatus,q=h?.read();return q?.replies.find(r=>r.token===token&&r.generation===generation&&r.accepted===true)||false}""",arg={'domain':domain,**q},timeout=60000).json_value()
+   data['steps'].append({'action':action,'reason':ack['reason']});print(action,ack['accepted'],flush=True)
+  for act in ['open_maps','open_civic','open_crossroads']:step('entry',act)
+  step('title','new',4,0);step('title','new_variant',4,3)
+  result=page.wait_for_function("""()=>{let s=window.ValleyCrownRenderStatus?.read();return s?.started||s?.fatal?{started:s.started,fatal:s.fatal,message:s.message,errors:s.errors,events:s.events.slice(-14),native:s.native&&{tick:s.native.tick,session:s.native.session,sequence:s.native.sequence,actors:s.native.actors?.length,bank:s.native.hud?.bank,state:s.native.hud?.lifecycle_state},evidence:s.evidence&&{status:s.evidence.status,backend:s.evidence.actual_backend,sequence:s.evidence.sequence,draws:s.evidence.draws,missing:s.evidence.missing}}:false}""",timeout=160000).json_value()
+  data['result']=result;print(json.dumps(result,ensure_ascii=False),flush=True)
+  assert result['started'] and not result['fatal'] and result['evidence']['backend']=='webgl2',result
+  data['opening']=page.evaluate("""()=>{const s=ValleyCrownRenderStatus.read(),n=s.native,e=s.evidence;return {tick:n.tick,camera:n.view,bank:n.hud.bank,backend:e.actual_backend,terrain:e.currentTerrainArt,woodland:e.actualCurrentWoodlandFloor,tufts:e.currentTufts,storehouse:e.actualR3StorehouseSource,settlement:e.tevy,topology:e.terrain,staticRows:e.staticRows,woods:e.currentWoodsArt,nonwood:e.currentNonwoodArt,fog:e.currentFogVeil,lighting:e.lighting,actors:e.actors,missing:e.missing,draws:e.draws}}""")
+  page.screenshot(path=str(a.out/'actual-opening.png'),timeout=30000)
+  data['opening_pass']=True
+  def status():
+   return page.evaluate("""()=>{const s=ValleyCrownRenderStatus.read(),n=s.native,d=s.displayed;return {native:{tick:n.tick,sequence:n.sequence,bank:n.hud.bank,selected:n.hud.selected,pending:n.hud.pending,commands:n.hud.commands,sites:n.sites.filter(q=>q.owner===n.seat),actors:n.actors.filter(q=>q.seat===n.seat)},shown:{tick:d.tick,sequence:d.sequence},request:s.latestRequest,passive:s.passive.slice(-2),replies:s.replies.slice(-12),errors:s.errors}}""")
+  # Positions are read only from *actual displayed* native snapshot.
+  # No synthetic model state or direct bridge calls.
+  def pick(typ,worker=None,kind=None,exclude=None):
+   return page.wait_for_function("""({typ,worker,kind,exclude})=>{
+    const st=ValleyCrownRenderStatus.read(),s=st.displayed,n=st.native,c=document.querySelector('canvas.vc-world');
+    if(!s?.active||!n?.input_allowed||!c||st.fatal||st.evidence?.missing?.length||st.evidence?.actual_backend!=='webgl2')return false;
+    const v=s.view,t=s.terrain,r=c.getBoundingClientRect(),[x,y,w,h]=v.logical_rect,ratio=w/h,wh=v.keep_aspect===1?v.orthographic_size:v.orthographic_size/ratio,ww=wh*ratio;
+    const project=pos=>{const d=pos.map((z,i)=>z-v.position[i]),dot=a=>a.reduce((q,z,i)=>q+z*d[i],0);return [r.left+r.width*(.5+dot(v.basis[0])/ww),r.top+r.height*(.5-dot(v.basis[1])/wh)]};
+    const hit=pt=>{const [px,py]=pt,at=[x+(px-r.left)*w/r.width,y+(py-r.top)*h/r.height];return document.elementFromPoint(px,py)===c&&![...n.hud.world_input_exclusions,...n.hud.commands.map(q=>q.rect)].some(([x,y,w,h])=>at[0]>=x&&at[0]<x+w&&at[1]>=y&&at[1]<y+h)};
+    const rows=s.actors.map(q=>({...q,point:project([q.world[0],q.world[1]+.52,q.world[2]])})),near=(pt,skip)=>Math.min(...rows.filter(q=>q.id!==skip).map(q=>Math.hypot(q.point[0]-pt[0],q.point[1]-pt[1])));
+    const common={tick:s.tick,priorRequest:Math.max(0,...st.requests.map(q=>q.request_id??0),...st.replies.map(q=>q.request_id??0)),session:n.session};
+    if(typ==='worker'){
+      const cand=rows.filter(q=>q.kind==='worker'&&q.seat===s.seat&&q.visual?.clip!=='Walk'&&['idle','gather'].includes(q.mode)&&hit(q.point)&&n.actors.some(a=>a.id===q.id&&a.visual?.clip!=='Walk'&&a.world.every((v,i)=>Math.abs(v-q.world[i])<.02))).map(q=>({...q,spacing:near(q.point,q.id)})).filter(q=>q.spacing>15).sort((a,b)=>(b.mode==='idle')-(a.mode==='idle')||((b.id===5)-(a.id===5))||((b.id===4)-(a.id===4))||b.spacing-a.spacing);
+      return cand.length?{...common,id:cand[0].id,point:cand[0].point,mode:cand[0].mode,clip:cand[0].visual?.clip,world:cand[0].world}:false;
+    }
+    if(!n.hud.selected.includes(worker)||!s.hud.selected.includes(worker))return false;
+    const row=rows.find(q=>q.id===worker);
+    if(!row)return false;
+    if(typ==='resource'){
+      const stocks=s.stocks.filter(q=>q.left>0).map(q=>({...q,point:project(q.world)})).filter(q=>hit(q.point)&&near(q.point)>18).sort((a,b)=>Math.hypot(a.world[0]-row.world[0],a.world[2]-row.world[2])-Math.hypot(b.world[0]-row.world[0],b.world[2]-row.world[2]));
+      return stocks.length?{...common,id:stocks[0].id,kind:stocks[0].kind,cell:stocks[0].cell,point:stocks[0].point}:false;
+    }
+    const taken=[...s.actors,...s.stocks,...s.keeps,...s.sites,...s.flags].flatMap(q=>[q.cell,...(q.footprint??[]),...(q.cells??[])]).filter(a=>Array.isArray(a)&&a.length===2);
+    const rad=typ==='ground'?0:kind==='housing'?1:2;
+    for(let dist=4;dist<=14;dist++)for(const [dx,dz] of [[dist,0],[0,dist],[-dist,0],[0,-dist],[dist,dist],[-dist,dist],[dist,-dist],[-dist,-dist]]){
+      const cell=[row.cell[0]+dx,row.cell[1]+dz];
+      if(exclude?.some(q=>String(q)===String(cell)))continue;
+      const pts=[];for(let y=-rad;y<=rad;y++)for(let x=-rad;x<=rad;x++)if(rad!==2||Math.abs(x)+Math.abs(y)<=3)pts.push([cell[0]+x,cell[1]+y]);
+      if(pts.some(q=>{const i=(q[1]+t.radius)*t.width+q[0]+t.radius;return !t.current[i]||!t.explored[i]||![1,2,3].includes(t.known[i])||taken.some(a=>Math.hypot(a[0]-q[0],a[1]-q[1])<2)}))continue;
+      const point=project([cell[0]*t.cell_m,0,cell[1]*t.cell_m]);if(!hit(point)||near(point)<18)continue;
+      return {...common,cell,point,from:row.world};
+    }return false;
+   }""",arg={"typ":typ,"worker":worker,"kind":kind,"exclude":exclude or []},timeout=15000).json_value()
+  def wait_reply(prior,typ='tap'):
+   return page.wait_for_function("""({prior,typ})=>{const s=ValleyCrownRenderStatus.read(),r=s.requests.find(q=>q.request_id>prior&&q.type===typ);if(!r)return false;return s.replies.find(q=>q.request_id===r.request_id&&q.session===s.native.session)||false}""",arg={"prior":prior,"typ":typ},timeout=12000).json_value()
+  def tap(p):
+   page.touchscreen.tap(*p['point'])
+   q=wait_reply(p['priorRequest'],p.get('type','tap'))
+   data['steps'].append({'target':p,'reply':q,'observed':status()});print('TOUCH',p.get('row',{}).get('action',p.get('cell',p.get('id'))),q.get('accepted'),flush=True)
+   assert q['accepted'],q
+   return q
+  chosen=pick('worker');data['worker_stationary_aim']=chosen;start=tap(chosen)
+  worker=chosen['id'];assert worker in start['selected'],start
+  page.wait_for_function("id=>ValleyCrownRenderStatus.read().displayed?.hud.selected.includes(id)",arg=worker,timeout=8000)
+  data['selection_pass']=True
+  page.screenshot(path=str(a.out/'actual-selected.png'),timeout=30000)
+  # Native command deck is the sole authority for a button and its cost.
+  # Navigation is bounded; never click a hidden/unbound command.
+  actions=['grand_house','housing'] if a.kind=='housing' else ['barracks','grand_barracks']
+  def cmd(actions):
+   return page.evaluate("""actions=>{const s=ValleyCrownRenderStatus.read(),rows=s.native.hud.commands;for(const a of actions){for(const b of document.querySelectorAll('button[data-actual-action]')){const r=b.getBoundingClientRect();if(b.dataset.actualAction===a&&!b.disabled&&r.width>=44&&r.height>=44&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===b){const row=rows.find(q=>q.token===b.dataset.actualToken&&q.action===a&&s.displayed?.hud?.commands?.some(z=>z.token===q.token&&z.action===q.action));if(row)return {row,point:[r.x+r.width/2,r.y+r.height/2],priorRequest:Math.max(0,...s.requests.map(q=>q.request_id??0),...s.replies.map(q=>q.request_id??0)),type:'command'}}}}return null}""",actions)
+  target=None
+  visited=set()
+  for _ in range(5):
+   target=cmd(actions)
+   if target:break
+   opts=[q for q in ['deck_open','build','deck_next','deck_prev'] if q not in visited]
+   nav=cmd(opts)
+   if not nav:
+    data['button_diagnostic']=page.evaluate("()=>Array.from(document.querySelectorAll('button[data-actual-action]')).map(b=>{const r=b.getBoundingClientRect(),p=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {action:b.dataset.actualAction,disabled:b.disabled,hidden:b.hidden,rect:r.toJSON(),hit:p?.closest('button')?.dataset.actualAction??p?.className}})");break
+   visited.add(nav['row']['action']);tap(nav);data['deck_pass']=True
+   page.wait_for_timeout(250)
+  assert target,{'missing_command':actions,'visible_native_commands':status()['native']['commands']}
+  data['arm_command']=target
+  reply=tap(target)
+  page.wait_for_function("kind=>{const s=ValleyCrownRenderStatus.read();return s.native?.hud.pending===kind&&s.displayed?.hud.pending===kind}",arg=a.kind,timeout=8000)
+  before=status();data['before_placement']=before
+  point=pick('build',worker,a.kind)
+  if a.kind=='barracks':
+   rejected=[]
+   for _ in range(3):
+    point['type']='placement-preview';preview=tap(point);v=preview['currentBuildEvidence']['currentPlacementPreview']
+    assert v and not v['payment'] and not v['model_mutated'],preview
+    if v['legal']:break
+    rejected.append(point['cell']);point=pick('build',worker,a.kind,rejected)
+   else:raise AssertionError('No legal native preview in three bounded candidates')
+   # Repeat trusted same-cell tap, then read actual subsequent native commit receipt.
+   data['preview_pass']=True;page.screenshot(path=str(a.out/'actual-legal-preview.png'),timeout=20000)
+   point['priorRequest']=preview['request_id'];page.touchscreen.tap(*point['point'])
+   confirmation=page.wait_for_function("""prior=>{const s=ValleyCrownRenderStatus.read(),r=s.requests.find(q=>q.request_id>prior&&q.type==='placement-preview'&&q.confirmIntent===true);if(!r)return false;const fresh=s.replies.find(q=>q.request_id===r.request_id&&q.session===s.native.session&&q.accepted&&q.currentBuildEvidence?.currentPlacementPreview?.legal===true);if(!fresh)return false;const a=s.requests.find(q=>q.request_id>r.request_id&&q.type==='tap'&&q.actualPreviewConfirmation?.request_id===r.request_id);const ack=a&&s.replies.find(q=>q.request_id===a.request_id&&q.session===fresh.session&&q.accepted&&q.currentBuildEvidence?.ownVisibleSites?.some(v=>v.kind==='barracks'));return ack?{fresh,ack}:false}""",arg=preview['request_id'],timeout=12000).json_value()
+   data['fresh_confirmation_preview']=confirmation['fresh']
+   ack=confirmation['ack'];cost_before=confirmation['fresh']['currentBuildEvidence']['bank']
+  else:
+   ack=tap(point);cost_before=before['native']['bank']
+  data['placement_reply']=ack
+  fresh=ack['currentBuildEvidence'];existing={q['id'] for q in before['native']['sites']}
+  sites=[q for q in fresh['ownVisibleSites'] if q['kind']==a.kind and q['id'] not in existing]
+  assert len(sites)==1,{'site_receipt':fresh,'existing':sorted(existing)}
+  expected=70 if a.kind=='barracks' else 45
+  delta=cost_before[1]-fresh['bank'][1]
+  data['payment']={'before':cost_before,'after':fresh['bank'],'expected_wood':expected,'observed_wood_delta':delta,'site':sites[0]}
+  data['construction_site_pass']=True
+  data['exact_debit_pass']=delta==expected
+  data['paid_pass']=data['exact_debit_pass']
+  site_id=sites[0]['id']
+  done=page.wait_for_function("""id=>{const s=ValleyCrownRenderStatus.read(),q=s.native.sites.find(x=>x.id===id);return q?.done?{site:q,tick:s.native.tick,bank:s.native.hud.bank}:false}""",arg=site_id,timeout=95000).json_value()
+  data['completed']=done;data['native_completed_pass']=True;page.wait_for_function('id=>ValleyCrownRenderStatus.read().displayed?.sites?.some(q=>q.id===id&&q.done===true)',arg=site_id,timeout=10000);data['final']=status();data['displayed_completed_pass']=True;data['completed_render_evidence']=page.evaluate("""()=>{const s=ValleyCrownRenderStatus.read(),e=s.evidence;return {tick:s.displayed.tick,camera:s.displayed.view,status:e.status,missing:e.missing,draws:e.draws,staticRows:e.staticRows,barracks:e.actualCurrentBarracks,settlement:e.tevy}}""");page.screenshot(path=str(a.out/'actual-completed.png'),timeout=30000);data['completed_pass']=True
+  data['pass']=bool(data.get('construction_site_pass') and data.get('exact_debit_pass') and data.get('completed_pass'))
+  b.close()
+except Exception as e:
+ data['failure']=str(e);data['pass']=False;print('HOLD',repr(e),flush=True)
+ if page:
+  try:
+   data['diagnostic']=page.evaluate("()=>{const s=window.ValleyCrownRenderStatus?.read();return {started:s?.started,fatal:s?.fatal,errors:s?.errors,events:s?.events.slice(-8),requests:s?.requests.slice(-8),replies:s?.replies.slice(-8),hud:s?.native?.hud&&{pending:s.native.hud.pending,selected:s.native.hud.selected,bank:s.native.hud.bank,commands:s.native.hud.commands},buttons:[...document.querySelectorAll('button[data-actual-action]')].map(b=>{const r=b.getBoundingClientRect(),p=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {action:b.dataset.actualAction,disabled:b.disabled,rect:r.toJSON(),hit:p?.closest('button')?.dataset.actualAction??String(p?.className)}})}}");page.screenshot(path=str(a.out/'diagnostic.png'),timeout=20000)
+  except Exception:pass
+finally:
+ srv.shutdown();(a.out/'receipt.json').write_text(json.dumps(data,indent=2,ensure_ascii=False))
+if not data.get('pass'):raise SystemExit(1)
