@@ -1,0 +1,71 @@
+name: Publish current Valley Crown Home Screen icon
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages-home-icon-20261228.yml']
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Restore exact current published game (no build, no old-version copies)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/web_release_archive.py restore --artifact 14100074005 --destination candidate
+      - name: Stage current game unchanged and the two new root icons
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,pathlib,shutil
+          root=pathlib.Path('candidate')
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          assert not any(p.is_symlink() for p in root.rglob('*'))
+          meta=root/'candidate-metadata.json'
+          assert sha(meta)=='8e8ae8e5920b68824821e32a2fb9104e4ba51ad09e938c23cee5a142ad03cf1c'
+          m=json.loads(meta.read_text())
+          assert m['build']=='vc-e34dd7caadc3' and m['source_commit']=='ae066c0f9e53b9e9be6a00a3f2bc149d07d70afa'
+          assert m['side']=='product' and m['diagnostic_only'] is False
+          assert {p.relative_to(root).as_posix():sha(p) for p in root.rglob('*') if p.is_file() and p!=meta}==m['files_sha256']
+          for name,h in m['export_files_sha256'].items():
+              assert sha(root/'artifacts/clean-a'/name)==h and sha(root/'artifacts/clean-b'/name)==h
+          site=pathlib.Path('site'); target=site/'builds/vc-e34dd7caadc3'
+          shutil.copytree(root/'artifacts/clean-a',target)
+          shutil.copytree(root/'notices',target,dirs_exist_ok=True)
+          manifest=pathlib.Path('release-history/vc-e34dd7caadc3/WEB_EXPORT_MANIFEST.json')
+          for name,h in json.loads(manifest.read_text())['files_sha256'].items(): assert sha(target/name)==h,name
+          shutil.copyfile(manifest,target/manifest.name)
+          (target/'.nojekyll').touch()
+          (site/'.nojekyll').touch()
+          (site/'play').mkdir()
+          (site/'play/index.html').write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../builds/vc-e34dd7caadc3/"><a href="../builds/vc-e34dd7caadc3/">進入遊戲</a>')
+          shutil.copyfile('landing.html',site/'index.html')
+          for file,dest in [('icon-180.png','apple-touch-icon.png'),('icon-128.png','favicon.png')]:
+              src=pathlib.Path('webgpu/direct/app-icon')/file
+              shutil.copyfile(src,site/dest)
+              assert sha(src)==sha(site/dest)
+          assert 'href="apple-touch-icon.png"' in (site/'index.html').read_text()
+          print('Current game verified unchanged; root icon assets staged. No historical archives, branches or deployments deleted.')
+          PY
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: site
+      - name: Publish only the current game plus root icon
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
