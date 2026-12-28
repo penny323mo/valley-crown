@@ -1,0 +1,120 @@
+/* Command table visual candidate. Actual native action tokens are unchanged.
+   All map silhouettes below are roster diagrams, never battlefield thumbnails. */
+[data-actual-new-title="true"] {
+  background: radial-gradient(ellipse at 23% 38%,#44382a 0%,#26261f 43%,#151a1a 76%);
+  color:#f5ead1;
+}
+[data-actual-new-title="true"]::before {opacity:.13;background-size:420px 280px}
+[data-actual-new-title="true"] .vct-shell {
+  grid-template-columns:minmax(145px,25%) minmax(0,1fr);
+  gap:clamp(10px,2.2vw,23px);
+  max-width:1080px;
+}
+[data-actual-new-title="true"] .vct-brand {
+  border-left:2px solid #b69762;
+  padding:9px 3px 9px 13px;
+  background:linear-gradient(90deg,#e4c5910b,transparent 88%);
+}
+[data-actual-new-title="true"] .vct-brand h1 {color:#f9e4b9;letter-spacing:.025em}
+[data-actual-new-title="true"] .vct-brand>.vct-glyph {color:#e2bd78;margin-bottom:5px}
+[data-actual-new-title="true"] .vct-native-note {color:#d8c9ae;border-color:#a68b5f65}
+[data-actual-new-title="true"] .vct-main {
+  align-self:center; padding:12px; gap:8px;
+  background:linear-gradient(158deg,#302b24 0%,#1c211f 60%,#151b18 100%);
+  border:1px solid #bd9b64;border-radius:8px;
+  box-shadow:0 16px 45px #080a097e,inset 0 0 0 3px #1c201c,inset 0 0 0 4px #bd9b6436;
+}
+[data-actual-new-title="true"] .vct-heading {gap:9px;padding:0 0 7px;border-color:#b9965955}
+[data-actual-new-title="true"] .vct-kicker {color:#e0bc79}
+[data-actual-new-title="true"] .vct-command-list {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+[data-actual-new-title="true"] .vct-variant-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-actual-new-title="true"] .vct-command-card {
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  position:relative;min-width:0;gap:6px;padding:8px;
+  background:linear-gradient(160deg,#37372d,#272f27 55%,#202922);
+  border:1px solid #8c825b;border-radius:6px;box-shadow:inset 0 1px 0 #f5dca231;
+}
+[data-actual-new-title="true"] .vct-command-card[data-available="true"]{
+  border:1px solid #edc781;background:linear-gradient(150deg,#4a4931,#2e3c2d 62%,#243226);
+  box-shadow:inset 0 0 0 1px #b38b4b53,0 0 18px #c39f5220;
+}
+[data-actual-new-title="true"] .vct-command-card[data-available="false"]{
+  border-color:#787767;background:linear-gradient(145deg,#30342d,#222923);
+}
+[data-actual-new-title="true"] .vct-card-info {gap:5px;justify-content:space-between;align-items:baseline}
+[data-actual-new-title="true"] .vct-card-info strong {font-size:clamp(17px,2.7vw,23px);color:#fae3b5}
+[data-actual-new-title="true"] .vct-card-info small {color:#e3caa0;font-size:11px;line-height:1.2}
+[data-actual-new-title="true"] .vct-route-badge{
+  flex:0 0 auto;font-size:10px;letter-spacing:.025em;white-space:nowrap;color:#d3d0bf;
+  padding:3px 5px;border:1px solid #717b6d;border-radius:2px;background:#29302a;
+}
+[data-actual-new-title="true"] .vct-command-card[data-available="true"] .vct-route-badge{
+  color:#1e261c;background:#d9bd79;border-color:#f0d493;font-weight:800;
+}
+[data-actual-new-title="true"] .vct-roster-diagram{
+  position:relative;display:grid;grid-template-columns:1fr 18px 1fr;align-items:center;
+  height:63px;overflow:hidden;border-radius:3px;border:1px solid #9c885d;
+  background:repeating-linear-gradient(135deg,#b79b6438 0 1px,transparent 1px 14px),radial-gradient(ellipse,#baab7a,#7f8058 80%);
+}
+[data-actual-new-title="true"] .vct-roster-diagram[data-grid="hex"]{clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%)}
+[data-actual-new-title="true"] .vct-roster-side {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;min-width:0;padding:4px}
+[data-actual-new-title="true"] .vct-roster-mark{
+  display:inline-grid;place-items:center;width:16px;height:20px;border:1px solid #f0dba3;
+  clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);
+  box-shadow:0 2px 3px #1817108a;background:linear-gradient(#7cbecc,#315969);
+}
+[data-actual-new-title="true"] .vct-roster-side[data-team="opponent"] .vct-roster-mark{background:linear-gradient(#ca857a,#813f35)}
+[data-actual-new-title="true"] .vct-roster-mark::after{content:"";width:5px;height:9px;background:#f4e3b2;clip-path:polygon(35% 0,65% 0,65% 75%,100% 75%,50% 100%,0 75%,35% 75%)}
+[data-actual-new-title="true"] .vct-roster-versus{color:#302f22;font:800 13px/1 Georgia,serif;text-align:center}
+[data-actual-new-title="true"] .vct-command-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:3px;color:#bdb8a0;font-size:10px;line-height:1.2}
+[data-actual-new-title="true"] .vct-command-meta span:last-child{text-align:right}
+[data-actual-new-title="true"] .vct-card-actions{display:grid;grid-template-columns:1fr;gap:4px;margin-top:auto}
+[data-actual-new-title="true"] .vct-button{min-height:44px;padding:6px 4px;border-radius:4px;gap:4px;white-space:normal;font-size:13px}
+[data-actual-new-title="true"] .vct-primary:not(:disabled){
+  color:#241d12;border-color:#f5da99;background:linear-gradient(#f1d699,#bd9558);
+  text-shadow:0 1px 0 #fff8d488;box-shadow:inset 0 1px 0 #fff6d2,0 2px 8px #0005;
+}
+[data-actual-new-title="true"] .vct-button:disabled{background:#222a24;border-color:#686c5d;color:#a0a39a;opacity:1}
+[data-actual-new-title="true"] .vct-button .vct-glyph{width:16px;height:16px}
+[data-actual-new-title="true"] .vct-footer {margin-top:0}
+[data-actual-new-title="true"] .vct-back{padding:5px 12px}
+[data-actual-new-title="true"] .vct-variant-banner{height:70px;border:1px solid #b7a57b;border-radius:3px;display:grid;place-items:center;background:radial-gradient(ellipse,#a29b6c,#545c3d)}
+[data-actual-new-title="true"] .vct-variant-banner>.vct-glyph{width:51px;height:51px;color:#e9d5a3;filter:drop-shadow(0 2px 2px #322c20)}
+[data-actual-new-title="true"] .vct-variant-banner[data-lineage="3"]{background:radial-gradient(ellipse,#8b9a58,#415f36 74%);border-color:#dac58b}
+[data-actual-new-title="true"] .vct-variant-card .vct-card-info {display:flex;align-items:flex-start;gap:6px}
+[data-actual-new-title="true"] .vct-variant-card .vct-card-info strong{font-size:clamp(14px,2.2vw,19px)}
+[data-actual-new-title="true"] .vct-variant-card .vct-card-info small{color:#e1d8bf;font-size:11px;line-height:1.35}
+@media(max-width:650px) and (orientation:landscape){
+  [data-actual-new-title="true"] .vct-shell{grid-template-columns:minmax(117px,23%) minmax(0,1fr);gap:7px;padding:max(6px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left))}
+  [data-actual-new-title="true"] .vct-brand{padding:3px 2px 3px 7px}
+  [data-actual-new-title="true"] .vct-brand h1{font-size:23px}
+  [data-actual-new-title="true"] .vct-brand .vct-native-note{font-size:10px}
+  [data-actual-new-title="true"] .vct-main{padding:7px;gap:4px}
+  [data-actual-new-title="true"] .vct-heading{padding-bottom:4px}
+  [data-actual-new-title="true"] .vct-command-list{gap:5px}
+  [data-actual-new-title="true"] .vct-command-card{padding:4px;gap:3px}
+  [data-actual-new-title="true"] .vct-card-info{display:block}
+  [data-actual-new-title="true"] .vct-card-info strong{font-size:16px}
+  [data-actual-new-title="true"] .vct-card-info small{margin-top:2px;font-size:10px}
+  [data-actual-new-title="true"] .vct-route-badge{display:inline-block;font-size:9px;padding:2px 4px;margin-top:2px}
+  [data-actual-new-title="true"] .vct-roster-diagram{height:36px;grid-template-columns:1fr 12px 1fr}
+  [data-actual-new-title="true"] .vct-roster-side{gap:2px;padding:2px}
+  [data-actual-new-title="true"] .vct-roster-mark{width:10px;height:14px}
+  [data-actual-new-title="true"] .vct-roster-mark::after{width:3px;height:6px}
+  [data-actual-new-title="true"] .vct-roster-versus{font-size:9px}
+  [data-actual-new-title="true"] .vct-command-meta{font-size:9px;line-height:1.1}
+  [data-actual-new-title="true"] .vct-button{font-size:11px;gap:2px;padding:4px 3px}
+  [data-actual-new-title="true"] .vct-button .vct-glyph{width:12px;height:12px}
+  [data-actual-new-title="true"] .vct-variant-banner{height:49px}
+  [data-actual-new-title="true"] .vct-variant-banner>.vct-glyph{width:36px;height:36px}
+}
+@media(orientation:portrait){
+  [data-actual-new-title="true"] .vct-shell{grid-template-columns:1fr;gap:12px}
+  [data-actual-new-title="true"] .vct-brand{padding:8px 8px 8px 12px}
+  [data-actual-new-title="true"] .vct-command-list{grid-template-columns:1fr}
+  [data-actual-new-title="true"] .vct-variant-list{grid-template-columns:1fr}
+  [data-actual-new-title="true"] .vct-command-card{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  [data-actual-new-title="true"] .vct-card-info,[data-actual-new-title="true"] .vct-command-meta{grid-column:1/-1}
+  [data-actual-new-title="true"] .vct-card-actions{grid-column:2;margin-top:0}
+  [data-actual-new-title="true"] .vct-command-card>.vct-button{grid-column:2}
+}

@@ -1,0 +1,234 @@
+{
+  "scope": "actual native title and variant selection, local Chromium 158 SwiftShader; no battle, no iPhone claim, no release",
+  "base_manifest_sha256": "2bc77687f26f678eef14dbf8657cc977610c0e93b0a8741dd95bcc9c2beaa844",
+  "candidate_manifest_sha256": "03b505cfc7055b7475d0757342237b27c3be1cac6da2a3c762b8700e24d0914a",
+  "unchanged_native_pck_sha256": "0616db4e0882823b6ba0ee48b5330f28af03edc60d1f8c1f2cf00d5dfdc5c344",
+  "runs": [
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "native_touch_count": 5,
+      "accepted_native_actions": [
+        "open_maps",
+        "open_civic",
+        "open_crossroads",
+        "new",
+        "cancel"
+      ],
+      "cancel_native_reply_accepted": true,
+      "errors": [],
+      "pages": {
+        "modes": {
+          "actual_enabled_buttons": [
+            {
+              "action": "new",
+              "count": 4,
+              "lineage": 0,
+              "enabled": true,
+              "rect": [
+                290.59375,
+                160.671875,
+                121.203125,
+                44
+              ],
+              "hit": true
+            },
+            {
+              "action": "back",
+              "count": 0,
+              "lineage": 0,
+              "enabled": true,
+              "rect": [
+                465,
+                261.671875,
+                88,
+                44
+              ],
+              "hit": true
+            }
+          ],
+          "minimum_enabled_size_px": [
+            88,
+            44
+          ],
+          "horizontal_scroll": 0,
+          "actual_roster_diagrams": [
+            {
+              "marks": 2,
+              "aria": "1 對 1 隊伍編制示意，非戰場地圖",
+              "grid": "square"
+            },
+            {
+              "marks": 4,
+              "aria": "2 對 2 隊伍編制示意，非戰場地圖",
+              "grid": "square"
+            },
+            {
+              "marks": 6,
+              "aria": "3 對 3 隊伍編制示意，非戰場地圖",
+              "grid": "hex"
+            }
+          ],
+          "actual_before_png_sha256": "581817c4db1c68a986cfb7d1513eda9ed36fb395083b64a4b583fde5227e25b5",
+          "actual_after_png_sha256": "3abdb11924698579f5515c0cf3a953646c0563a189ceb9741c2316ca30f281e2"
+        },
+        "variant": {
+          "actual_enabled_buttons": [
+            {
+              "action": "new_variant",
+              "count": 4,
+              "lineage": 3,
+              "enabled": true,
+              "rect": [
+                358.703125,
+                174.9375,
+                189.296875,
+                44
+              ],
+              "hit": true
+            },
+            {
+              "action": "cancel",
+              "count": 4,
+              "lineage": 0,
+              "enabled": true,
+              "rect": [
+                509,
+                227.9375,
+                44,
+                44
+              ],
+              "hit": true
+            }
+          ],
+          "minimum_enabled_size_px": [
+            44,
+            44
+          ],
+          "horizontal_scroll": 0,
+          "actual_roster_diagrams": [],
+          "actual_before_png_sha256": "9d34379ea4f5e6263afd1a49a98490f2f68d8823a8abe66bf56ae9e09c33ae47",
+          "actual_after_png_sha256": "29b7273d4772d456ede950f589c48900f50a774b7c301d5ccc865552ca905ecc"
+        }
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "native_touch_count": 5,
+      "accepted_native_actions": [
+        "open_maps",
+        "open_civic",
+        "open_crossroads",
+        "new",
+        "cancel"
+      ],
+      "cancel_native_reply_accepted": true,
+      "errors": [],
+      "pages": {
+        "modes": {
+          "actual_enabled_buttons": [
+            {
+              "action": "new",
+              "count": 4,
+              "lineage": 0,
+              "enabled": true,
+              "rect": [
+                450.375,
+                216.984375,
+                165.8125,
+                44
+              ],
+              "hit": true
+            },
+            {
+              "action": "back",
+              "count": 0,
+              "lineage": 0,
+              "enabled": true,
+              "rect": [
+                693,
+                325.984375,
+                124,
+                44
+              ],
+              "hit": true
+            }
+          ],
+          "minimum_enabled_size_px": [
+            124,
+            44
+          ],
+          "horizontal_scroll": 0,
+          "actual_roster_diagrams": [
+            {
+              "marks": 2,
+              "aria": "1 對 1 隊伍編制示意，非戰場地圖",
+              "grid": "square"
+            },
+            {
+              "marks": 4,
+              "aria": "2 對 2 隊伍編制示意，非戰場地圖",
+              "grid": "square"
+            },
+            {
+              "marks": 6,
+              "aria": "3 對 3 隊伍編制示意，非戰場地圖",
+              "grid": "hex"
+            }
+          ],
+          "actual_before_png_sha256": "d9153d0da39afffb5f05facde267d9152e2a8b29af0c71e6da0580fddb42affc",
+          "actual_after_png_sha256": "aa9f3ef7505b5ab26cce77ec650f476691c1da542935ed65d8eecab0dcdb021e"
+        },
+        "variant": {
+          "actual_enabled_buttons": [
+            {
+              "action": "new_variant",
+              "count": 4,
+              "lineage": 3,
+              "enabled": true,
+              "rect": [
+                546.28125,
+                231.390625,
+                261.71875,
+                44
+              ],
+              "hit": true
+            },
+            {
+              "action": "cancel",
+              "count": 4,
+              "lineage": 0,
+              "enabled": true,
+              "rect": [
+                745,
+                292.390625,
+                72,
+                44
+              ],
+              "hit": true
+            }
+          ],
+          "minimum_enabled_size_px": [
+            72,
+            44
+          ],
+          "horizontal_scroll": 0,
+          "actual_roster_diagrams": [],
+          "actual_before_png_sha256": "6b7dd018cc38f3eccb95b396c49ca660c199d05575ea43883c7a55b45e6380b6",
+          "actual_after_png_sha256": "dcce09ddec05fb45ec73cee2dcfa31a670b44b5032daab1d74a93b552b62d01e"
+        }
+      }
+    }
+  ],
+  "known_initial_tests": {
+    "baseline_and_old_candidate_reply_observer_timeout": "cancel observer not native failure; corrected candidate direct tap proves accepted response and actual transition",
+    "initial_568_candidate_back_bottom_overflow_px": 0.359375,
+    "fixed_by_r2_compact_layout": true,
+    "candidate_local_battlefield": "not tested during this menu change; prior SwiftShader instance failure remains"
+  }
+}
