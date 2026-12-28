@@ -1,0 +1,144 @@
+{
+  "actualOpening": true,
+  "cloudDesktopMobileEmulation": true,
+  "backend": "webgl2",
+  "publicDeployment": false,
+  "nativePckUnchanged": true,
+  "candidate_manifest": {
+    "bytes": 155463,
+    "sha256": "7b0555170d6ae3b12be4de5b8bd1e05f5927fb51d4a2e67147ba7e634848002c"
+  },
+  "originalFiles": 892,
+  "additions": 12,
+  "launch": {
+    "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+    "backend": "webgl2",
+    "sequence": 239,
+    "draws": 200,
+    "missing": []
+  },
+  "openingTick": 2,
+  "beforeTick": 3,
+  "sameCamera": true,
+  "actors": 18,
+  "actualFactionTextile": [
+    {
+      "id": 8,
+      "detail": {
+        "panels": 1,
+        "vertices": 192,
+        "original_faction_hue": true,
+        "texture": "64x128 procedural wool, woven bands",
+        "added_draws": 0,
+        "positions_unchanged": true,
+        "skin_weights_unchanged": true
+      }
+    },
+    {
+      "id": 9,
+      "detail": {
+        "panels": 1,
+        "vertices": 96,
+        "original_faction_hue": true,
+        "texture": "64x128 procedural wool, woven bands",
+        "added_draws": 0,
+        "positions_unchanged": true,
+        "skin_weights_unchanged": true
+      }
+    },
+    {
+      "id": 17,
+      "detail": {
+        "panels": 1,
+        "vertices": 192,
+        "original_faction_hue": true,
+        "texture": "64x128 procedural wool, woven bands",
+        "added_draws": 0,
+        "positions_unchanged": true,
+        "skin_weights_unchanged": true
+      }
+    },
+    {
+      "id": 18,
+      "detail": {
+        "panels": 1,
+        "vertices": 96,
+        "original_faction_hue": true,
+        "texture": "64x128 procedural wool, woven bands",
+        "added_draws": 0,
+        "positions_unchanged": true,
+        "skin_weights_unchanged": true
+      }
+    }
+  ],
+  "terrain": {
+    "status": "PRIVATE_LIVE_CURRENT_PBR_TERRAIN",
+    "current": 2813,
+    "reserved": 234,
+    "paid": 231,
+    "gate": 15,
+    "unknown_or_noncurrent_zero": 5377,
+    "source_shader_sha": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+    "art_revalidated": false,
+    "art_gpu_uploaded": false,
+    "crop": [
+      26,
+      -52,
+      91,
+      90
+    ],
+    "all_hidden_payload_zero": true,
+    "visual_admission": false,
+    "actualNaturalCurrentMeadow": {
+      "schema": "vc-current-natural-pasture-erosion/1",
+      "actualExistingExactPhotoAndPbrNormals": true,
+      "actualNoAddedSampler": true,
+      "actualExactCurrentNonRoadNonCourtNonContactOnly": true,
+      "actualSourceNativeWetFallowPreserved": true,
+      "noGeometryOrCollisionOrResourceChanges": true,
+      "actualPhotoDetailRefinement": {
+        "actualSameLicensedMeadowPhoto": true,
+        "actualSourceMidAndFineVariation": true,
+        "actualPhotoDerivedFieldEdgeBreakup": true,
+        "actualOriginalR1BroadPhotoWeightRestored": true,
+        "actualExistingNormalAndRoughnessCurrentOpenMeadowOnly": true,
+        "actualNoAddedSampler": true
+      },
+      "public": false
+    }
+  },
+  "errors": [],
+  "paidHouseCompleted": false,
+  "paidHouseFailure": "{'request_id': 3, 'session': 1, 'accepted': True, 'reason': 'routed_native_input', 'selected': [], 'tick': 24, 'sequence': 276, 'currentBuildEvidence': {'schema': 'vc-current-own-visible-build-reply/1', 'session': 1, 'tick': 24, 'sequence': 276, 'bank': [115, 110, 24], 'ownVisibleSites': [], 'currentPlacementPreview': None}}",
+  "selectionTarget": {
+    "tick": 17,
+    "priorRequest": 0,
+    "id": 7,
+    "point": [
+      523.0145186304005,
+      260.92313115592555
+    ],
+    "mode": "gather"
+  },
+  "actualRequest": {
+    "kind": "ui-routed-request",
+    "type": "tap",
+    "request_id": 3,
+    "at": [
+      723.7926146882405,
+      361.27817476712744
+    ]
+  },
+  "fullReceipt": {
+    "bytes": 42298,
+    "sha256": "ab324e35afce520e6d463ded6515857b9d4f2735c058d06277e3eed09a0566bf"
+  },
+  "openingScreenshot": {
+    "bytes": 414590,
+    "sha256": "2c63c09138c117963f1e0188d221338b81b52295e2eb853ca1d6587965fb8af3"
+  },
+  "comparisonScreenshot": {
+    "bytes": 76522,
+    "sha256": "0bf0d2d50c4df69980ebd1db9770d0237549b5ecf2f6e6510f2a8d45ad5f5cc5"
+  }
+}

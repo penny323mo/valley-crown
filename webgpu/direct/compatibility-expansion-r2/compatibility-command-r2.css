@@ -1,0 +1,55 @@
+/* Campaign desk: iron, dark walnut and engraved brass, no external image.
+   Scoped to explicit research route. Native buttons, token handlers and
+   existing hit testing are unchanged. */
+.vc-command-r2.vc-premium-current{--campaign-gold:#d5b370;--campaign-dark:#172024;--campaign-ivory:#f8e9c9;--campaign-wood:#30241a}
+.vc-command-r2.vc-premium-current :is(.vc-resources,.vc-phase,.vc-inspector,.vc-map,.vc-deck){
+ background:repeating-linear-gradient(104deg,#a77c4910 0px,#34241b00 4px,#0002 8px,#0000 14px),linear-gradient(180deg,#463a29,#29291f 7%,#1a2426 10%,#142023 87%,#28261e)!important;
+ border:1px solid #ae8c51!important;border-radius:3px!important;
+ box-shadow:0 3px 6px #0009,inset 0 0 0 2px #101715,inset 0 0 0 3px #88704055!important
+}
+.vc-command-r2.vc-premium-current :is(.vc-deck,.vc-map,.vc-inspector){padding:7px}
+.vc-command-r2.vc-premium-current .vc-top{gap:5px}
+.vc-command-r2.vc-premium-current .vc-resource{min-width:70px;grid-template-columns:24px minmax(0,1fr);column-gap:5px}
+.vc-command-r2.vc-premium-current .vc-resource svg{border-radius:2px;box-shadow:inset 0 0 0 1px #e3c89066;background-image:linear-gradient(150deg,#ffffff17,transparent 55%,#0003)}
+.vc-command-r2.vc-premium-current .vc-resource strong{font-family:Georgia,system-ui,serif;font-size:22px;letter-spacing:0;color:#ffefcf;line-height:1}
+.vc-command-r2.vc-premium-current .vc-resource small{font-size:10px;color:#d8cbb2}
+.vc-command-r2.vc-premium-current .vc-phase{padding:3px 9px;min-height:46px;text-align:left}
+.vc-command-r2.vc-premium-current .vc-phase strong{color:#e9c784;font:800 13px/1.15 system-ui,sans-serif}
+.vc-command-r2.vc-premium-current .vc-phase small{color:#c3cec7;font-variant-numeric:tabular-nums}
+.vc-command-r2.vc-premium-current .vc-map{position:relative}
+.vc-command-r2.vc-premium-current .vc-map canvas{background:#12201b;border-color:#ad945d!important}
+.vc-command-r2.vc-premium-current .vc-map::after{content:"";position:absolute;inset:2px;pointer-events:none;border:1px solid #c9a45d26}
+.vc-command-r2.vc-premium-current .vc-inspector{min-width:0;align-items:center;gap:6px}
+.vc-command-r2.vc-premium-current .vc-selection-portrait{border-radius:2px;background:radial-gradient(ellipse at 50% 30%,#8e7961,#3c3830 51%,#151d20)}
+.vc-command-r2.vc-premium-current .vc-inspect-text h2{font-size:10px;color:#dbc089;letter-spacing:.09em}
+.vc-command-r2.vc-premium-current .vc-inspect-text strong{line-height:1.12;font-weight:760;color:#fff0d0}
+.vc-command-r2.vc-premium-current .vc-squad-register{display:flex;flex-wrap:wrap;gap:2px;pointer-events:none}
+.vc-command-r2.vc-premium-current .vc-squad-chip{display:inline-flex;align-items:center;gap:3px;padding:2px 4px;min-width:24px;background:#233638;border:1px solid #9b865a;color:#fff0ce;border-radius:2px}
+.vc-command-r2.vc-premium-current .vc-squad-chip svg{width:17px;height:17px;fill:none;stroke:#e9d5a1;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.vc-command-r2.vc-premium-current .vc-squad-chip b{font-size:11px;font-variant-numeric:tabular-nums}
+/* Keep exact title/detail in DOM for assistive technology; visually use count chips. */
+.vc-command-r2.vc-premium-current .vc-squad-summary{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vc-command-r2.vc-premium-current .vc-deck .vc-cmd{border-radius:3px!important;border:1px solid #b1965d!important;position:relative;background:linear-gradient(155deg,#405250,#263a3d 47%,#142125 48%,#131e21)!important;box-shadow:inset 0 0 0 1px #141919,inset 0 2px #e0c48a30,0 1px 3px #0008}
+.vc-command-r2.vc-premium-current .vc-cmd.vc-native-category,.vc-command-r2.vc-premium-current .vc-cmd.vc-native-page{background:linear-gradient(180deg,#374746,#1c2c30)!important;border-color:#82754f!important}
+.vc-command-r2.vc-premium-current .vc-cmd.vc-field-category-current{background:linear-gradient(180deg,#98763e,#57472d 42%,#393028)!important;border-color:#f3d597!important;color:#fff1d0;box-shadow:inset 0 0 0 1px #dfb76780!important}
+.vc-command-r2.vc-premium-current .vc-deck .vc-native-action-card{background:radial-gradient(ellipse at 35% 5%,#94856b,#41534b 42%,#24383c 69%,#17282d)!important}
+.vc-command-r2.vc-premium-current .vc-cmd .vc-label{font-size:11px;line-height:1.12;letter-spacing:.012em}
+.vc-command-r2.vc-premium-current .vc-command-price{background:#0c1b20a0;border:1px solid #bca47044;padding:2px 4px;border-radius:2px;gap:4px;font-weight:750}
+.vc-command-r2.vc-premium-current .vc-resource-short{border-color:#b67b61!important}
+.vc-command-r2.vc-premium-current .vc-resource-ready{border-color:#c9ab6e!important}
+.vc-command-r2.vc-premium-current .vc-cost-chip:nth-child(1){color:#f7d39b}
+.vc-command-r2.vc-premium-current .vc-observed-short{color:#ffe5d6!important}
+.vc-command-r2.vc-premium-current .vc-field-rail-caption{color:#e2c58a;letter-spacing:.05em;font-weight:760}
+.vc-command-r2.vc-premium-current .vc-field-action-rail{background:#101b1e50;border-radius:2px}
+.vc-command-r2.vc-premium-current .vc-deck-caption{font-size:10px;color:#d1ba8e}
+.vc-command-r2.vc-premium-current .vc-targeting .vc-message,.vc-command-r2.vc-premium-current.vc-targeting .vc-message{border-color:#e5bf71;color:#fff1cb;background:#372e1deb}
+.vc-command-r2.vc-premium-current .vc-cmd:active{background:#6b5431!important;border-color:#ffe4a1!important}
+@media(max-width:760px){
+ .vc-command-r2.vc-premium-current :is(.vc-map,.vc-inspector,.vc-deck){padding:5px}
+ .vc-command-r2.vc-premium-current .vc-resource{min-width:54px;grid-template-columns:17px 1fr;column-gap:3px}
+ .vc-command-r2.vc-premium-current .vc-resource strong{font-size:17px}
+ .vc-command-r2.vc-premium-current .vc-resource svg{width:17px;height:17px}
+ .vc-command-r2.vc-premium-current .vc-command-price{padding:1px 2px;gap:2px;font-size:10px}
+ .vc-command-r2.vc-premium-current .vc-squad-chip{padding:1px 3px}
+ .vc-command-r2.vc-premium-current .vc-squad-chip svg{width:14px;height:14px}
+}
