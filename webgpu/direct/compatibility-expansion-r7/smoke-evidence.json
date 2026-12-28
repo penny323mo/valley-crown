@@ -1,0 +1,2482 @@
+{
+  "host": {
+    "origin": "https://vc-host.test:18443",
+    "secure": true,
+    "isolation": false,
+    "sharedArrayBuffer": "undefined",
+    "crypto": true,
+    "qualification": {
+      "schema": "vc-r7-host-qualification/1",
+      "admitted": true,
+      "reasons": [],
+      "origin": "https://vc-host.test:18443",
+      "path": "/compatibility-expansion-r7.html",
+      "profile": "local-https-host-equivalent",
+      "secure_context": true,
+      "crypto_subtle": true,
+      "cross_origin_isolated": false,
+      "shared_array_buffer": false,
+      "actual_export_threads": false,
+      "service_worker_controlled": false,
+      "expected_backend": "webgl2",
+      "actual_backend_verified": false,
+      "public_rollout": false
+    }
+  },
+  "errors": [],
+  "opening_pass": true,
+  "worker_stationary_aim": {
+    "tick": 18,
+    "priorRequest": 2,
+    "session": 1,
+    "id": 5,
+    "point": [
+      361.2700761757566,
+      249.49210504967436
+    ],
+    "mode": "gather",
+    "clip": "Idle",
+    "world": [
+      52.7000007629395,
+      0,
+      -5.10000038146973
+    ]
+  },
+  "selection_pass": true,
+  "deck_pass": true,
+  "arm_command": {
+    "row": {
+      "action": "barracks",
+      "display_cost": [
+        0,
+        70,
+        0
+      ],
+      "label": "兵營",
+      "method": "command",
+      "rect": [
+        536.947875976562,
+        397.384552001953,
+        199.27961730957,
+        127.384620666504
+      ],
+      "token": "button:282041780753"
+    },
+    "point": [
+      413.2109375,
+      326.125
+    ],
+    "priorRequest": 4,
+    "type": "command"
+  },
+  "preview_pass": true,
+  "placement_reply": {
+    "request_id": 10,
+    "session": 1,
+    "accepted": true,
+    "reason": "routed_native_input",
+    "selected": [
+      5
+    ],
+    "tick": 140,
+    "sequence": 521,
+    "currentBuildEvidence": {
+      "schema": "vc-current-own-visible-build-reply/1",
+      "session": 1,
+      "tick": 140,
+      "sequence": 521,
+      "bank": [
+        155,
+        80,
+        48
+      ],
+      "ownVisibleSites": [
+        {
+          "id": 3,
+          "owner": 0,
+          "kind": "barracks",
+          "cell": [
+            62,
+            -10
+          ],
+          "footprint": [
+            [
+              61,
+              -12
+            ],
+            [
+              62,
+              -12
+            ],
+            [
+              63,
+              -12
+            ],
+            [
+              60,
+              -11
+            ],
+            [
+              61,
+              -11
+            ],
+            [
+              62,
+              -11
+            ],
+            [
+              63,
+              -11
+            ],
+            [
+              64,
+              -11
+            ],
+            [
+              60,
+              -10
+            ],
+            [
+              61,
+              -10
+            ],
+            [
+              62,
+              -10
+            ],
+            [
+              63,
+              -10
+            ],
+            [
+              64,
+              -10
+            ],
+            [
+              60,
+              -9
+            ],
+            [
+              61,
+              -9
+            ],
+            [
+              62,
+              -9
+            ],
+            [
+              63,
+              -9
+            ],
+            [
+              64,
+              -9
+            ],
+            [
+              61,
+              -8
+            ],
+            [
+              62,
+              -8
+            ],
+            [
+              63,
+              -8
+            ]
+          ],
+          "done": false
+        }
+      ],
+      "currentPlacementPreview": null
+    }
+  },
+  "payment": {
+    "before": [
+      139,
+      142,
+      32
+    ],
+    "after": [
+      155,
+      80,
+      48
+    ],
+    "expected_wood": 70,
+    "observed_wood_delta": 62,
+    "site": {
+      "id": 3,
+      "owner": 0,
+      "kind": "barracks",
+      "cell": [
+        62,
+        -10
+      ],
+      "footprint": [
+        [
+          61,
+          -12
+        ],
+        [
+          62,
+          -12
+        ],
+        [
+          63,
+          -12
+        ],
+        [
+          60,
+          -11
+        ],
+        [
+          61,
+          -11
+        ],
+        [
+          62,
+          -11
+        ],
+        [
+          63,
+          -11
+        ],
+        [
+          64,
+          -11
+        ],
+        [
+          60,
+          -10
+        ],
+        [
+          61,
+          -10
+        ],
+        [
+          62,
+          -10
+        ],
+        [
+          63,
+          -10
+        ],
+        [
+          64,
+          -10
+        ],
+        [
+          60,
+          -9
+        ],
+        [
+          61,
+          -9
+        ],
+        [
+          62,
+          -9
+        ],
+        [
+          63,
+          -9
+        ],
+        [
+          64,
+          -9
+        ],
+        [
+          61,
+          -8
+        ],
+        [
+          62,
+          -8
+        ],
+        [
+          63,
+          -8
+        ]
+      ],
+      "done": false
+    }
+  },
+  "failure": "Exact debit not proven (concurrent gather may affect observed bank): {'before': [139, 142, 32], 'after': [155, 80, 48], 'expected_wood': 70, 'observed_wood_delta': 62, 'site': {'id': 3, 'owner': 0, 'kind': 'barracks', 'cell': [62, -10], 'footprint': [[61, -12], [62, -12], [63, -12], [60, -11], [61, -11], [62, -11], [63, -11], [64, -11], [60, -10], [61, -10], [62, -10], [63, -10], [64, -10], [60, -9], [61, -9], [62, -9], [63, -9], [64, -9], [61, -8], [62, -8], [63, -8]], 'done': False}}",
+  "pass": false,
+  "tested_smoke_sha256": "d7d80521489d83ee1bfa1fe36fd7e4b35b6e7be31d9eb076175372d9e44398d8",
+  "smoke_source_changed_after_run": "Capture second fresh preview request/reply and continue observation to completion even when debit proof ambiguous. Syntax checked, not rerun.",
+  "manifest": {
+    "bytes": 173190,
+    "sha256": "b5bd4477da9945041aa06d26fa23e576ae5830ee70bc1d8b86c5e58cda4486f0"
+  },
+  "additions": 16,
+  "result": {
+    "started": true,
+    "fatal": false,
+    "message": "",
+    "errors": [],
+    "native": {
+      "tick": 1,
+      "session": 1,
+      "sequence": 305,
+      "actors": 18,
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "state": "battle"
+    },
+    "evidence": {
+      "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+      "backend": "webgl2",
+      "sequence": 302,
+      "draws": 255,
+      "missing": []
+    }
+  },
+  "opening": {
+    "tick": 2,
+    "camera": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.499999970197678,
+          0.707106828689575,
+          -0.499999970197678
+        ],
+        [
+          -0.5,
+          0.70710676908493,
+          0.5
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        60.3111534118652,
+        0,
+        -6.3281888961792
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 29,
+      "position": [
+        34.1482009887695,
+        37,
+        19.8347625732422
+      ]
+    },
+    "bank": [
+      115,
+      110,
+      24
+    ],
+    "backend": "webgl2",
+    "terrain": {
+      "status": "PRIVATE_LIVE_CURRENT_PBR_TERRAIN",
+      "current": 2813,
+      "reserved": 234,
+      "paid": 231,
+      "gate": 15,
+      "unknown_or_noncurrent_zero": 5377,
+      "source_shader_sha": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+      "actualR3NativeRoadMaterial": {
+        "photoGranularity": true,
+        "nativeReservedUnusedMarginBlending": true,
+        "nativeBedRutVergeWheelOnly": true,
+        "preserveNativeAuthorityAndCollision": true,
+        "noAddedSampler": true
+      },
+      "art_revalidated": false,
+      "art_gpu_uploaded": false,
+      "crop": [
+        26,
+        -52,
+        91,
+        90
+      ],
+      "all_hidden_payload_zero": true,
+      "visual_admission": false,
+      "actualNaturalCurrentMeadow": {
+        "schema": "vc-current-natural-pasture-erosion/1",
+        "actualExistingExactPhotoAndPbrNormals": true,
+        "actualNoAddedSampler": true,
+        "actualExactCurrentNonRoadNonCourtNonContactOnly": true,
+        "actualSourceNativeWetFallowPreserved": true,
+        "noGeometryOrCollisionOrResourceChanges": true,
+        "actualPhotoDetailRefinement": {
+          "actualSameLicensedMeadowPhoto": true,
+          "actualSourceMidAndFineVariation": true,
+          "actualPhotoDerivedFieldEdgeBreakup": true,
+          "actualR4LandscapeContrast": true,
+          "actualPhotoWeight": 0.31,
+          "actualR7Landscape": {
+            "actualThreeCoherentPastureMaterials": true,
+            "actualMutedPaleMineralCartCrown": true,
+            "actualPairedDarkRutsExistingPaint": true,
+            "actualDeeperWoodlandHumus": true,
+            "actualPbrMaterialReliefOnly": true,
+            "actualExactNativeVisibilityAndCollision": true,
+            "noAddedSampler": true
+          },
+          "actualR6Landscape": {
+            "actualPBRGroundChroma": true,
+            "actualPhotoDrivenThatchAndHummocks": true,
+            "actualCartRutShoulderBlend": true,
+            "actualTerrainAuthorityUnchanged": true,
+            "noAddedSampler": true
+          },
+          "actualExistingNormalAndRoughnessCurrentOpenMeadowOnly": true,
+          "actualNoAddedSampler": true
+        },
+        "public": false
+      }
+    },
+    "tufts": {
+      "status": "PRIVATE_ACTUAL_CURRENT_TUFTS",
+      "eligibleCells": 2037,
+      "actualTufts": 410,
+      "actualShoulderTufts": 39,
+      "actualRoadsideMixedClumps": 72,
+      "actualTriangles": 18072,
+      "drawBatches": 2,
+      "actualR6MixedMeadowGeometry": true,
+      "actualR6RoadsideActualPaintOnly": true,
+      "actualR7BroadleafAndGravelVerge": true,
+      "actualR7VergeVegetationTriangles": 46,
+      "actualMaxInstances": 830,
+      "allGeometryWithinOwnCurrentCell": true,
+      "authoritativeTerrainUnchanged": true,
+      "noGameplayObjects": true,
+      "noHiddenData": true,
+      "reused": true
+    },
+    "topology": {
+      "knownCells": 5626,
+      "triangles": 11252,
+      "unknownRendered": false,
+      "flatLogicalGround": true,
+      "nativeMapGeometry": {
+        "actualMapCount": 4,
+        "coordinateSpace": "square_xz",
+        "nativeCurrentCells": 5626,
+        "nativeKnownCells": 5626,
+        "nativeExactCellAttribute": true,
+        "actualRendererQualified": true,
+        "unknownGeometry": false,
+        "public": false
+      }
+    },
+    "storehouse": {
+      "loaded": true,
+      "error": null,
+      "scope": "4P Timber complete/current only",
+      "fallback": null
+    },
+    "missing": [],
+    "draws": 255,
+    "unit_materials": [
+      {
+        "id": 1,
+        "kind": "worker",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "worker",
+          "team": 0,
+          "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+          "source_vertices": 9240,
+          "changed_pixels": 16384,
+          "atlas_size": [
+            512,
+            512
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": true,
+          "new_localised_body_normal": false,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 2,
+        "kind": "worker",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "worker",
+          "team": 0,
+          "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+          "source_vertices": 9240,
+          "changed_pixels": 16384,
+          "atlas_size": [
+            512,
+            512
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": true,
+          "new_localised_body_normal": false,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 3,
+        "kind": "worker",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "worker",
+          "team": 0,
+          "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+          "source_vertices": 9240,
+          "changed_pixels": 16384,
+          "atlas_size": [
+            512,
+            512
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": true,
+          "new_localised_body_normal": false,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 4,
+        "kind": "worker",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "worker",
+          "team": 0,
+          "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+          "source_vertices": 9240,
+          "changed_pixels": 16384,
+          "atlas_size": [
+            512,
+            512
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": true,
+          "new_localised_body_normal": false,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 5,
+        "kind": "worker",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "worker",
+          "team": 0,
+          "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+          "source_vertices": 9240,
+          "changed_pixels": 16384,
+          "atlas_size": [
+            512,
+            512
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": true,
+          "new_localised_body_normal": false,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 6,
+        "kind": "worker",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "worker",
+          "team": 0,
+          "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+          "source_vertices": 9240,
+          "changed_pixels": 16384,
+          "atlas_size": [
+            512,
+            512
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": true,
+          "new_localised_body_normal": false,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 7,
+        "kind": "worker",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "worker",
+          "team": 0,
+          "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+          "source_vertices": 9240,
+          "changed_pixels": 16384,
+          "atlas_size": [
+            512,
+            512
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": true,
+          "new_localised_body_normal": false,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 8,
+        "kind": "spear",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "spear",
+          "team": 0,
+          "source_sha256": "10dcae42c6db954836e04a70c06eaee579ff099d918fb42ed0cfa629f2eeb293",
+          "source_vertices": 4102,
+          "changed_pixels": 254161,
+          "atlas_size": [
+            1024,
+            1024
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": false,
+          "new_localised_body_normal": true,
+          "original_field_attire_weave": false,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 9,
+        "kind": "bow",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "bow",
+          "team": 0,
+          "source_sha256": "4d73e8ddb4518c1b74ee39f389bd2481ddc43eb5bbe4c907a6bfa88998353075",
+          "source_vertices": 6170,
+          "changed_pixels": 131602,
+          "atlas_size": [
+            1024,
+            1024
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": false,
+          "new_localised_body_normal": true,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 10,
+        "kind": "worker",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "worker",
+          "team": 0,
+          "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+          "source_vertices": 9240,
+          "changed_pixels": 16384,
+          "atlas_size": [
+            512,
+            512
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": true,
+          "new_localised_body_normal": false,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 11,
+        "kind": "worker",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "worker",
+          "team": 0,
+          "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+          "source_vertices": 9240,
+          "changed_pixels": 16384,
+          "atlas_size": [
+            512,
+            512
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": true,
+          "new_localised_body_normal": false,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 12,
+        "kind": "worker",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "worker",
+          "team": 0,
+          "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+          "source_vertices": 9240,
+          "changed_pixels": 16384,
+          "atlas_size": [
+            512,
+            512
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": true,
+          "new_localised_body_normal": false,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 13,
+        "kind": "worker",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "worker",
+          "team": 0,
+          "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+          "source_vertices": 9240,
+          "changed_pixels": 16384,
+          "atlas_size": [
+            512,
+            512
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": true,
+          "new_localised_body_normal": false,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 14,
+        "kind": "worker",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "worker",
+          "team": 0,
+          "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+          "source_vertices": 9240,
+          "changed_pixels": 16384,
+          "atlas_size": [
+            512,
+            512
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": true,
+          "new_localised_body_normal": false,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 15,
+        "kind": "worker",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "worker",
+          "team": 0,
+          "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+          "source_vertices": 9240,
+          "changed_pixels": 16384,
+          "atlas_size": [
+            512,
+            512
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": true,
+          "new_localised_body_normal": false,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 16,
+        "kind": "worker",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "worker",
+          "team": 0,
+          "source_sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+          "source_vertices": 9240,
+          "changed_pixels": 16384,
+          "atlas_size": [
+            512,
+            512
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": true,
+          "new_localised_body_normal": false,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 17,
+        "kind": "spear",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "spear",
+          "team": 0,
+          "source_sha256": "10dcae42c6db954836e04a70c06eaee579ff099d918fb42ed0cfa629f2eeb293",
+          "source_vertices": 4102,
+          "changed_pixels": 254161,
+          "atlas_size": [
+            1024,
+            1024
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": false,
+          "new_localised_body_normal": true,
+          "original_field_attire_weave": false,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      },
+      {
+        "id": 18,
+        "kind": "bow",
+        "team": 0,
+        "detail": {
+          "status": "ACTUAL_R7_SOURCE_MATERIAL_ART",
+          "role": "bow",
+          "team": 0,
+          "source_sha256": "4d73e8ddb4518c1b74ee39f389bd2481ddc43eb5bbe4c907a6bfa88998353075",
+          "source_vertices": 6170,
+          "changed_pixels": 131602,
+          "atlas_size": [
+            1024,
+            1024
+          ],
+          "source_skin_weapon_uv_preserved": true,
+          "source_geometry_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "source_normal_preserved": false,
+          "new_localised_body_normal": true,
+          "original_field_attire_weave": true,
+          "added_draws": 0,
+          "extra_actors": 0
+        }
+      }
+    ]
+  },
+  "prior_opening": {
+    "tick": 3,
+    "camera": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.499999970197678,
+          0.707106828689575,
+          -0.499999970197678
+        ],
+        [
+          -0.5,
+          0.70710676908493,
+          0.5
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        60.3111534118652,
+        0,
+        -6.3281888961792
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 29,
+      "position": [
+        34.1482009887695,
+        37,
+        19.8347625732422
+      ]
+    },
+    "draws": 243,
+    "tufts": {
+      "status": "PRIVATE_ACTUAL_CURRENT_TUFTS",
+      "eligibleCells": 2037,
+      "actualTufts": 463,
+      "actualShoulderTufts": 49,
+      "actualRoadsideMixedClumps": 54,
+      "actualTriangles": 18396,
+      "drawBatches": 2,
+      "actualR6MixedMeadowGeometry": true,
+      "actualR6RoadsideActualPaintOnly": true,
+      "actualMaxInstances": 830,
+      "allGeometryWithinOwnCurrentCell": true,
+      "authoritativeTerrainUnchanged": true,
+      "noGameplayObjects": true,
+      "noHiddenData": true,
+      "reused": true
+    }
+  },
+  "trusted_steps": [
+    {
+      "target": {
+        "tick": 18,
+        "priorRequest": 2,
+        "session": 1,
+        "id": 5,
+        "point": [
+          361.2700761757566,
+          249.49210504967436
+        ],
+        "mode": "gather",
+        "clip": "Idle",
+        "world": [
+          52.7000007629395,
+          0,
+          -5.10000038146973
+        ]
+      },
+      "request": {
+        "kind": "ui-routed-request",
+        "type": "tap",
+        "request_id": 3,
+        "session": 1,
+        "at": [
+          499.9566991724674,
+          345.45061551607574
+        ]
+      },
+      "reply": {
+        "request_id": 3,
+        "session": 1,
+        "accepted": true,
+        "reason": "routed_native_input",
+        "selected": [
+          5
+        ],
+        "tick": 25,
+        "sequence": 342,
+        "currentBuildEvidence": {
+          "schema": "vc-current-own-visible-build-reply/1",
+          "session": 1,
+          "tick": 25,
+          "sequence": 342,
+          "bank": [
+            115,
+            110,
+            24
+          ],
+          "ownVisibleSites": [],
+          "currentPlacementPreview": null
+        }
+      },
+      "pointer_receipt": [
+        {
+          "type": "pointerdown",
+          "trusted": true,
+          "pointerType": "touch",
+          "point": [
+            361.27008056640625,
+            249.4921112060547
+          ],
+          "logical": [
+            499.95669917246744,
+            345.45061551607574
+          ],
+          "session": 1,
+          "sequence": 341,
+          "shownSequence": 341,
+          "tick": 25,
+          "actors": [
+            {
+              "id": 5,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                51.8500022888184,
+                0,
+                -5.10000038146973
+              ],
+              "distance": 13.707067510714191
+            },
+            {
+              "id": 9,
+              "kind": "bow",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                56.9500007629395,
+                0,
+                -3.40000009536743
+              ],
+              "distance": 81.86091650672594
+            },
+            {
+              "id": 8,
+              "kind": "spear",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                51,
+                0,
+                3.40000009536743
+              ],
+              "distance": 130.51761491074683
+            },
+            {
+              "id": 3,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                53.5500030517578,
+                0,
+                3.40000009536743
+              ],
+              "distance": 142.22829697004698
+            }
+          ],
+          "ms": 1798470136418
+        },
+        {
+          "type": "pointerup",
+          "trusted": true,
+          "pointerType": "touch",
+          "point": [
+            361.27008056640625,
+            249.4921112060547
+          ],
+          "logical": [
+            499.95669917246744,
+            345.45061551607574
+          ],
+          "session": 1,
+          "sequence": 341,
+          "shownSequence": 341,
+          "tick": 25,
+          "actors": [
+            {
+              "id": 5,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                51.8500022888184,
+                0,
+                -5.10000038146973
+              ],
+              "distance": 13.707067510714191
+            },
+            {
+              "id": 9,
+              "kind": "bow",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                56.9500007629395,
+                0,
+                -3.40000009536743
+              ],
+              "distance": 81.86091650672594
+            },
+            {
+              "id": 8,
+              "kind": "spear",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                51,
+                0,
+                3.40000009536743
+              ],
+              "distance": 130.51761491074683
+            },
+            {
+              "id": 3,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                53.5500030517578,
+                0,
+                3.40000009536743
+              ],
+              "distance": 142.22829697004698
+            }
+          ],
+          "ms": 1798470136420
+        }
+      ]
+    },
+    {
+      "target": {
+        "row": {
+          "action": "deck_open",
+          "label": "指令 +",
+          "method": "presentation_control",
+          "rect": [
+            1035.14685058594,
+            456.923065185547,
+            116.246444702148,
+            66.461540222168
+          ],
+          "token": "button:281437800941:presentation:441c5c5e4f7ce09e4d1892740272d2a1239b4e529dcfa7041bfbbbfea8dd7158"
+        },
+        "point": [
+          808,
+          361
+        ],
+        "priorRequest": 3,
+        "type": "command"
+      },
+      "request": {
+        "kind": "ui-routed-request",
+        "type": "command",
+        "request_id": 4,
+        "token": "button:281437800941:presentation:441c5c5e4f7ce09e4d1892740272d2a1239b4e529dcfa7041bfbbbfea8dd7158",
+        "action": "deck_open"
+      },
+      "reply": {
+        "request_id": 4,
+        "session": 1,
+        "accepted": true,
+        "reason": "routed_native_input",
+        "selected": [
+          5
+        ],
+        "tick": 54,
+        "sequence": 387,
+        "currentBuildEvidence": {
+          "schema": "vc-current-own-visible-build-reply/1",
+          "session": 1,
+          "tick": 54,
+          "sequence": 387,
+          "bank": [
+            115,
+            118,
+            24
+          ],
+          "ownVisibleSites": [],
+          "currentPlacementPreview": null
+        }
+      },
+      "pointer_receipt": [
+        {
+          "type": "pointerdown",
+          "trusted": true,
+          "pointerType": "touch",
+          "point": [
+            361.27008056640625,
+            249.4921112060547
+          ],
+          "logical": [
+            499.95669917246744,
+            345.45061551607574
+          ],
+          "session": 1,
+          "sequence": 341,
+          "shownSequence": 341,
+          "tick": 25,
+          "actors": [
+            {
+              "id": 5,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                51.8500022888184,
+                0,
+                -5.10000038146973
+              ],
+              "distance": 13.707067510714191
+            },
+            {
+              "id": 9,
+              "kind": "bow",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                56.9500007629395,
+                0,
+                -3.40000009536743
+              ],
+              "distance": 81.86091650672594
+            },
+            {
+              "id": 8,
+              "kind": "spear",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                51,
+                0,
+                3.40000009536743
+              ],
+              "distance": 130.51761491074683
+            },
+            {
+              "id": 3,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                53.5500030517578,
+                0,
+                3.40000009536743
+              ],
+              "distance": 142.22829697004698
+            }
+          ],
+          "ms": 1798470136418
+        },
+        {
+          "type": "pointerup",
+          "trusted": true,
+          "pointerType": "touch",
+          "point": [
+            361.27008056640625,
+            249.4921112060547
+          ],
+          "logical": [
+            499.95669917246744,
+            345.45061551607574
+          ],
+          "session": 1,
+          "sequence": 341,
+          "shownSequence": 341,
+          "tick": 25,
+          "actors": [
+            {
+              "id": 5,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                51.8500022888184,
+                0,
+                -5.10000038146973
+              ],
+              "distance": 13.707067510714191
+            },
+            {
+              "id": 9,
+              "kind": "bow",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                56.9500007629395,
+                0,
+                -3.40000009536743
+              ],
+              "distance": 81.86091650672594
+            },
+            {
+              "id": 8,
+              "kind": "spear",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                51,
+                0,
+                3.40000009536743
+              ],
+              "distance": 130.51761491074683
+            },
+            {
+              "id": 3,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                53.5500030517578,
+                0,
+                3.40000009536743
+              ],
+              "distance": 142.22829697004698
+            }
+          ],
+          "ms": 1798470136420
+        }
+      ]
+    },
+    {
+      "target": {
+        "row": {
+          "action": "barracks",
+          "display_cost": [
+            0,
+            70,
+            0
+          ],
+          "label": "兵營",
+          "method": "command",
+          "rect": [
+            536.947875976562,
+            397.384552001953,
+            199.27961730957,
+            127.384620666504
+          ],
+          "token": "button:282041780753"
+        },
+        "point": [
+          413.2109375,
+          326.125
+        ],
+        "priorRequest": 4,
+        "type": "command"
+      },
+      "request": {
+        "kind": "ui-routed-request",
+        "type": "command",
+        "request_id": 5,
+        "token": "button:282041780753",
+        "action": "barracks"
+      },
+      "reply": {
+        "request_id": 5,
+        "session": 1,
+        "accepted": true,
+        "reason": "routed_native_input",
+        "selected": [
+          5
+        ],
+        "tick": 66,
+        "sequence": 406,
+        "currentBuildEvidence": {
+          "schema": "vc-current-own-visible-build-reply/1",
+          "session": 1,
+          "tick": 66,
+          "sequence": 406,
+          "bank": [
+            115,
+            118,
+            32
+          ],
+          "ownVisibleSites": [],
+          "currentPlacementPreview": null
+        }
+      },
+      "pointer_receipt": [
+        {
+          "type": "pointerdown",
+          "trusted": true,
+          "pointerType": "touch",
+          "point": [
+            361.27008056640625,
+            249.4921112060547
+          ],
+          "logical": [
+            499.95669917246744,
+            345.45061551607574
+          ],
+          "session": 1,
+          "sequence": 341,
+          "shownSequence": 341,
+          "tick": 25,
+          "actors": [
+            {
+              "id": 5,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                51.8500022888184,
+                0,
+                -5.10000038146973
+              ],
+              "distance": 13.707067510714191
+            },
+            {
+              "id": 9,
+              "kind": "bow",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                56.9500007629395,
+                0,
+                -3.40000009536743
+              ],
+              "distance": 81.86091650672594
+            },
+            {
+              "id": 8,
+              "kind": "spear",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                51,
+                0,
+                3.40000009536743
+              ],
+              "distance": 130.51761491074683
+            },
+            {
+              "id": 3,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                53.5500030517578,
+                0,
+                3.40000009536743
+              ],
+              "distance": 142.22829697004698
+            }
+          ],
+          "ms": 1798470136418
+        },
+        {
+          "type": "pointerup",
+          "trusted": true,
+          "pointerType": "touch",
+          "point": [
+            361.27008056640625,
+            249.4921112060547
+          ],
+          "logical": [
+            499.95669917246744,
+            345.45061551607574
+          ],
+          "session": 1,
+          "sequence": 341,
+          "shownSequence": 341,
+          "tick": 25,
+          "actors": [
+            {
+              "id": 5,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                51.8500022888184,
+                0,
+                -5.10000038146973
+              ],
+              "distance": 13.707067510714191
+            },
+            {
+              "id": 9,
+              "kind": "bow",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                56.9500007629395,
+                0,
+                -3.40000009536743
+              ],
+              "distance": 81.86091650672594
+            },
+            {
+              "id": 8,
+              "kind": "spear",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                51,
+                0,
+                3.40000009536743
+              ],
+              "distance": 130.51761491074683
+            },
+            {
+              "id": 3,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                53.5500030517578,
+                0,
+                3.40000009536743
+              ],
+              "distance": 142.22829697004698
+            }
+          ],
+          "ms": 1798470136420
+        }
+      ]
+    },
+    {
+      "target": {
+        "tick": 78,
+        "priorRequest": 5,
+        "session": 1,
+        "cell": [
+          63,
+          -10
+        ],
+        "point": [
+          337.0084089001977,
+          225.85939944330826
+        ],
+        "from": [
+          53.5500030517578,
+          0,
+          -5.10000038146973
+        ],
+        "type": "placement-preview"
+      },
+      "request": {
+        "kind": "ui-routed-request",
+        "type": "placement-preview",
+        "request_id": 6,
+        "at": [
+          466.3813245149585,
+          312.7284076397235
+        ],
+        "confirmIntent": false,
+        "expiredIntentRecheck": false
+      },
+      "reply": {
+        "request_id": 6,
+        "session": 1,
+        "accepted": true,
+        "reason": "read_only_current_barracks_preview",
+        "selected": [
+          5
+        ],
+        "tick": 85,
+        "sequence": 435,
+        "currentBuildEvidence": {
+          "schema": "vc-current-own-visible-build-reply/1",
+          "session": 1,
+          "tick": 85,
+          "sequence": 435,
+          "bank": [
+            131,
+            134,
+            32
+          ],
+          "ownVisibleSites": [],
+          "currentPlacementPreview": {
+            "schema": "vc-current-barracks-preview/1",
+            "session": 1,
+            "tick": 85,
+            "worker": 5,
+            "kind": "barracks",
+            "cell": [
+              63,
+              -10
+            ],
+            "footprint": [
+              [
+                62,
+                -12
+              ],
+              [
+                63,
+                -12
+              ],
+              [
+                64,
+                -12
+              ],
+              [
+                61,
+                -11
+              ],
+              [
+                62,
+                -11
+              ],
+              [
+                63,
+                -11
+              ],
+              [
+                64,
+                -11
+              ],
+              [
+                65,
+                -11
+              ],
+              [
+                61,
+                -10
+              ],
+              [
+                62,
+                -10
+              ],
+              [
+                63,
+                -10
+              ],
+              [
+                64,
+                -10
+              ],
+              [
+                65,
+                -10
+              ],
+              [
+                61,
+                -9
+              ],
+              [
+                62,
+                -9
+              ],
+              [
+                63,
+                -9
+              ],
+              [
+                64,
+                -9
+              ],
+              [
+                65,
+                -9
+              ],
+              [
+                62,
+                -8
+              ],
+              [
+                63,
+                -8
+              ],
+              [
+                64,
+                -8
+              ]
+            ],
+            "legal": false,
+            "payment": false,
+            "model_mutated": false
+          }
+        }
+      },
+      "pointer_receipt": [
+        {
+          "type": "pointerdown",
+          "trusted": true,
+          "pointerType": "touch",
+          "point": [
+            337.0084228515625,
+            225.85940551757812
+          ],
+          "logical": [
+            466.3813245149585,
+            312.72840763972357
+          ],
+          "session": 1,
+          "sequence": 434,
+          "shownSequence": 434,
+          "tick": 85,
+          "actors": [
+            {
+              "id": 5,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                51.8500022888184,
+                0,
+                -5.10000038146973
+              ],
+              "distance": 46.3929734708124
+            },
+            {
+              "id": 9,
+              "kind": "bow",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                56.9500007629395,
+                0,
+                -3.40000009536743
+              ],
+              "distance": 112.27768606228514
+            },
+            {
+              "id": 3,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                53.5500030517578,
+                0,
+                0
+              ],
+              "distance": 133.23528144592404
+            },
+            {
+              "id": 4,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                59.5,
+                0,
+                -4.25
+              ],
+              "distance": 136.2021357757885
+            }
+          ],
+          "ms": 1798470185934
+        },
+        {
+          "type": "pointerup",
+          "trusted": true,
+          "pointerType": "touch",
+          "point": [
+            337.0084228515625,
+            225.85940551757812
+          ],
+          "logical": [
+            466.3813245149585,
+            312.72840763972357
+          ],
+          "session": 1,
+          "sequence": 434,
+          "shownSequence": 434,
+          "tick": 85,
+          "actors": [
+            {
+              "id": 5,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                51.8500022888184,
+                0,
+                -5.10000038146973
+              ],
+              "distance": 46.3929734708124
+            },
+            {
+              "id": 9,
+              "kind": "bow",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                56.9500007629395,
+                0,
+                -3.40000009536743
+              ],
+              "distance": 112.27768606228514
+            },
+            {
+              "id": 3,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                53.5500030517578,
+                0,
+                0
+              ],
+              "distance": 133.23528144592404
+            },
+            {
+              "id": 4,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                59.5,
+                0,
+                -4.25
+              ],
+              "distance": 136.2021357757885
+            }
+          ],
+          "ms": 1798470185934
+        }
+      ]
+    },
+    {
+      "target": {
+        "tick": 93,
+        "priorRequest": 6,
+        "session": 1,
+        "cell": [
+          65,
+          -10
+        ],
+        "point": [
+          353.1828513309386,
+          214.42836564189236
+        ],
+        "from": [
+          51.8500022888184,
+          0,
+          -5.10000038146973
+        ],
+        "type": "placement-preview"
+      },
+      "request": {
+        "kind": "ui-routed-request",
+        "type": "placement-preview",
+        "request_id": 7,
+        "at": [
+          488.76490761996445,
+          296.9008061335637
+        ],
+        "confirmIntent": false,
+        "expiredIntentRecheck": false
+      },
+      "reply": {
+        "request_id": 7,
+        "session": 1,
+        "accepted": true,
+        "reason": "read_only_current_barracks_preview",
+        "selected": [
+          5
+        ],
+        "tick": 100,
+        "sequence": 458,
+        "currentBuildEvidence": {
+          "schema": "vc-current-own-visible-build-reply/1",
+          "session": 1,
+          "tick": 100,
+          "sequence": 458,
+          "bank": [
+            131,
+            134,
+            32
+          ],
+          "ownVisibleSites": [],
+          "currentPlacementPreview": {
+            "schema": "vc-current-barracks-preview/1",
+            "session": 1,
+            "tick": 100,
+            "worker": 5,
+            "kind": "barracks",
+            "cell": [
+              65,
+              -10
+            ],
+            "footprint": [
+              [
+                64,
+                -12
+              ],
+              [
+                65,
+                -12
+              ],
+              [
+                66,
+                -12
+              ],
+              [
+                63,
+                -11
+              ],
+              [
+                64,
+                -11
+              ],
+              [
+                65,
+                -11
+              ],
+              [
+                66,
+                -11
+              ],
+              [
+                67,
+                -11
+              ],
+              [
+                63,
+                -10
+              ],
+              [
+                64,
+                -10
+              ],
+              [
+                65,
+                -10
+              ],
+              [
+                66,
+                -10
+              ],
+              [
+                67,
+                -10
+              ],
+              [
+                63,
+                -9
+              ],
+              [
+                64,
+                -9
+              ],
+              [
+                65,
+                -9
+              ],
+              [
+                66,
+                -9
+              ],
+              [
+                67,
+                -9
+              ],
+              [
+                64,
+                -8
+              ],
+              [
+                65,
+                -8
+              ],
+              [
+                66,
+                -8
+              ]
+            ],
+            "legal": false,
+            "payment": false,
+            "model_mutated": false
+          }
+        }
+      },
+      "pointer_receipt": [
+        {
+          "type": "pointerdown",
+          "trusted": true,
+          "pointerType": "touch",
+          "point": [
+            353.182861328125,
+            214.42835998535156
+          ],
+          "logical": [
+            488.76490761996445,
+            296.9008061335637
+          ],
+          "session": 1,
+          "sequence": 457,
+          "shownSequence": 457,
+          "tick": 100,
+          "actors": [
+            {
+              "id": 5,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                51.8500022888184,
+                0,
+                -5.10000038146973
+              ],
+              "distance": 56.46357928358582
+            },
+            {
+              "id": 6,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                57.8000030517578,
+                0,
+                -4.25
+              ],
+              "distance": 89.98366766357799
+            },
+            {
+              "id": 9,
+              "kind": "bow",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                56.9500007629395,
+                0,
+                -3.40000009536743
+              ],
+              "distance": 92.90779127767638
+            },
+            {
+              "id": 3,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                53.5500030517578,
+                0,
+                0
+              ],
+              "distance": 125.62371894519191
+            }
+          ],
+          "ms": 1798470197285
+        },
+        {
+          "type": "pointerup",
+          "trusted": true,
+          "pointerType": "touch",
+          "point": [
+            353.182861328125,
+            214.42835998535156
+          ],
+          "logical": [
+            488.76490761996445,
+            296.9008061335637
+          ],
+          "session": 1,
+          "sequence": 457,
+          "shownSequence": 457,
+          "tick": 100,
+          "actors": [
+            {
+              "id": 5,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                51.8500022888184,
+                0,
+                -5.10000038146973
+              ],
+              "distance": 56.46357928358582
+            },
+            {
+              "id": 6,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                57.8000030517578,
+                0,
+                -4.25
+              ],
+              "distance": 89.98366766357799
+            },
+            {
+              "id": 9,
+              "kind": "bow",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                56.9500007629395,
+                0,
+                -3.40000009536743
+              ],
+              "distance": 92.90779127767638
+            },
+            {
+              "id": 3,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                53.5500030517578,
+                0,
+                0
+              ],
+              "distance": 125.62371894519191
+            }
+          ],
+          "ms": 1798470197285
+        }
+      ]
+    },
+    {
+      "target": {
+        "tick": 108,
+        "priorRequest": 8,
+        "session": 1,
+        "cell": [
+          62,
+          -10
+        ],
+        "point": [
+          328.9211876848273,
+          231.57491634401617
+        ],
+        "from": [
+          52.7000007629395,
+          0,
+          -5.10000038146973
+        ],
+        "type": "placement-preview"
+      },
+      "request": {
+        "kind": "ui-routed-request",
+        "type": "placement-preview",
+        "request_id": 8,
+        "at": [
+          455.1894907295987,
+          320.64219782902643
+        ],
+        "confirmIntent": false,
+        "expiredIntentRecheck": false
+      },
+      "reply": {
+        "request_id": 8,
+        "session": 1,
+        "accepted": true,
+        "reason": "read_only_current_barracks_preview",
+        "selected": [
+          5
+        ],
+        "tick": 114,
+        "sequence": 481,
+        "currentBuildEvidence": {
+          "schema": "vc-current-own-visible-build-reply/1",
+          "session": 1,
+          "tick": 114,
+          "sequence": 481,
+          "bank": [
+            139,
+            142,
+            32
+          ],
+          "ownVisibleSites": [],
+          "currentPlacementPreview": {
+            "schema": "vc-current-barracks-preview/1",
+            "session": 1,
+            "tick": 114,
+            "worker": 5,
+            "kind": "barracks",
+            "cell": [
+              62,
+              -10
+            ],
+            "footprint": [
+              [
+                61,
+                -12
+              ],
+              [
+                62,
+                -12
+              ],
+              [
+                63,
+                -12
+              ],
+              [
+                60,
+                -11
+              ],
+              [
+                61,
+                -11
+              ],
+              [
+                62,
+                -11
+              ],
+              [
+                63,
+                -11
+              ],
+              [
+                64,
+                -11
+              ],
+              [
+                60,
+                -10
+              ],
+              [
+                61,
+                -10
+              ],
+              [
+                62,
+                -10
+              ],
+              [
+                63,
+                -10
+              ],
+              [
+                64,
+                -10
+              ],
+              [
+                60,
+                -9
+              ],
+              [
+                61,
+                -9
+              ],
+              [
+                62,
+                -9
+              ],
+              [
+                63,
+                -9
+              ],
+              [
+                64,
+                -9
+              ],
+              [
+                61,
+                -8
+              ],
+              [
+                62,
+                -8
+              ],
+              [
+                63,
+                -8
+              ]
+            ],
+            "legal": true,
+            "payment": false,
+            "model_mutated": false
+          }
+        }
+      },
+      "pointer_receipt": [
+        {
+          "type": "pointerdown",
+          "trusted": true,
+          "pointerType": "touch",
+          "point": [
+            328.9211730957031,
+            231.57492065429688
+          ],
+          "logical": [
+            455.1894907295986,
+            320.64219782902643
+          ],
+          "session": 1,
+          "sequence": 480,
+          "shownSequence": 480,
+          "tick": 114,
+          "actors": [
+            {
+              "id": 5,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                56.1000022888184,
+                0,
+                -5.10000038146973
+              ],
+              "distance": 89.79580752790048
+            },
+            {
+              "id": 9,
+              "kind": "bow",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                56.9500007629395,
+                0,
+                -3.40000009536743
+              ],
+              "distance": 123.11439023868017
+            },
+            {
+              "id": 3,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                53.5500030517578,
+                0,
+                0
+              ],
+              "distance": 138.92611717162853
+            },
+            {
+              "id": 6,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                56.9500007629395,
+                0,
+                0
+              ],
+              "distance": 171.0362863218425
+            }
+          ],
+          "ms": 1798470207771
+        },
+        {
+          "type": "pointerup",
+          "trusted": true,
+          "pointerType": "touch",
+          "point": [
+            328.9211730957031,
+            231.57492065429688
+          ],
+          "logical": [
+            455.1894907295986,
+            320.64219782902643
+          ],
+          "session": 1,
+          "sequence": 480,
+          "shownSequence": 480,
+          "tick": 114,
+          "actors": [
+            {
+              "id": 5,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                56.1000022888184,
+                0,
+                -5.10000038146973
+              ],
+              "distance": 89.79580752790048
+            },
+            {
+              "id": 9,
+              "kind": "bow",
+              "seat": 0,
+              "mode": "idle",
+              "world": [
+                56.9500007629395,
+                0,
+                -3.40000009536743
+              ],
+              "distance": 123.11439023868017
+            },
+            {
+              "id": 3,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                53.5500030517578,
+                0,
+                0
+              ],
+              "distance": 138.92611717162853
+            },
+            {
+              "id": 6,
+              "kind": "worker",
+              "seat": 0,
+              "mode": "gather",
+              "world": [
+                56.9500007629395,
+                0,
+                0
+              ],
+              "distance": 171.0362863218425
+            }
+          ],
+          "ms": 1798470207772
+        }
+      ]
+    }
+  ],
+  "construction_site_pass": true,
+  "exact_debit_pass": false,
+  "completed_pass": false,
+  "confirmed_scope": "local named HTTPS, single-thread export, software WebGL2 actual 4P. Fresh stationary worker selected, deck opened and barracks arm accepted, two illegal cells rejected, one native green preview, accepted request 10 created new own site 3 with 21 exact cells. Bank 142 earlier preview to 80 after = net62, expected 70; concurrent deposits possible but exact debit unproven. Script halted before watching completion; no completed building screenshot.",
+  "screenshots": {
+    "actual-r6-r7-detail.png": {
+      "sha256": "137a9a04857dc2f24d9e8c5f3367de72a869ebe2af0fd1e0dcf17641d3e8cb38",
+      "bytes": 813854
+    },
+    "actual-legal-preview.png": {
+      "sha256": "02c6a00d6c6e2d57f85ef9a533a6122cbb059e11961a096ec4dacc3d05e9e08f",
+      "bytes": 391476
+    },
+    "actual-selected.png": {
+      "sha256": "107cfa389a59facdd7c4f36fe5ea66a1252820d0716859d074fae0ee49ded19b",
+      "bytes": 474319
+    },
+    "actual-opening.png": {
+      "sha256": "c6e0200b4c29ba1e22213f9091e647f52761f26fd28a6a8c1a844b45034995db",
+      "bytes": 491240
+    }
+  }
+}
