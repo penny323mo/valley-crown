@@ -1,0 +1,479 @@
+{
+  "manifest_sha256": "ca10851e55e0d9cbd8c75c557e1d6f04db334ae8b6cc10bebe70722dcff893ca",
+  "base_manifest_sha256": "42e4cd99c15816afb1302acc17a1f3738bb2c33879c8631a54076e0f94883934",
+  "native_title_actions": [
+    {
+      "action": "open_maps",
+      "reason": "routed_existing_native_entry_button"
+    },
+    {
+      "action": "open_civic",
+      "reason": "routed_existing_native_entry_button"
+    },
+    {
+      "action": "open_crossroads",
+      "reason": "routed_existing_native_entry_button"
+    },
+    {
+      "action": "new",
+      "reason": "routed_existing_native_title_button"
+    },
+    {
+      "action": "new_variant",
+      "reason": "routed_existing_native_title_button"
+    }
+  ],
+  "actual_opening": {
+    "tick": 2,
+    "camera_matches_R3": true,
+    "backend": "webgl2",
+    "actors": 18,
+    "draws": 230,
+    "missing": [],
+    "keep": {
+      "triangles": 12008,
+      "occupied_cells": 81,
+      "actual_full_triangle_sat": true,
+      "detail": {
+        "slateTiles": 196,
+        "ridgeCaps": 13,
+        "chimneys": 1,
+        "wallPilasters": 8,
+        "wallBanners": 4,
+        "roofPennants": 1,
+        "actualAddedTriangles": 3184,
+        "actualMaterialBatches": 6,
+        "actualLicensedDonorTextureObjectsUnchanged": true,
+        "actualNoNativeModelOrFootprintChange": true,
+        "actualGateClearM": 1.98,
+        "includesOriginalProceduralGeometryOnly": true
+      }
+    },
+    "tufts": {
+      "status": "PRIVATE_ACTUAL_CURRENT_TUFTS",
+      "eligibleCells": 2037,
+      "actualTufts": 501,
+      "actualShoulderTufts": 87,
+      "actualTriangles": 15030,
+      "drawBatches": 1,
+      "actualR4OrganicMeadowGeometry": true,
+      "actualMaxInstances": 720,
+      "allGeometryWithinOwnCurrentCell": true,
+      "authoritativeTerrainUnchanged": true,
+      "noGameplayObjects": true,
+      "noHiddenData": true,
+      "reused": true
+    },
+    "woodland": {
+      "status": "PRIVATE_CURRENT_WOODLAND_FLOOR",
+      "actualSupportCells": 224,
+      "actualSourceStockCells": 150,
+      "actualCosmeticOuterCurrentSurfaceCells": 74,
+      "actualSubpixels": 2016,
+      "actualNonzeroSubpixels": 1539,
+      "actualMaxCoverage": 228,
+      "roadCourtWithheld": 0,
+      "actualNativeStockAndPathsUnchanged": true,
+      "noHiddenOrOutsideSupport": true,
+      "noNewGeometry": true,
+      "actualForestFloorPhoto": "forest.jpg",
+      "actualContinuousWorldCanopyDrift": true,
+      "actualHarvestFootprintUnchanged": true,
+      "public": false,
+      "actualPackedNearestSupport": true,
+      "actualSingleCoverageBinding": true
+    },
+    "attire": [
+      {
+        "id": 1,
+        "kind": "worker",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "worker",
+          "team": 0,
+          "bone": "Head",
+          "triangles": 308,
+          "vertices": 169,
+          "added_draws": 1,
+          "attire": "linen cap and preserved source woven work pack",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": true,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 2,
+        "kind": "worker",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "worker",
+          "team": 0,
+          "bone": "Head",
+          "triangles": 308,
+          "vertices": 169,
+          "added_draws": 1,
+          "attire": "linen cap and preserved source woven work pack",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": true,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 3,
+        "kind": "worker",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "worker",
+          "team": 0,
+          "bone": "Head",
+          "triangles": 308,
+          "vertices": 169,
+          "added_draws": 1,
+          "attire": "linen cap and preserved source woven work pack",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": true,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 4,
+        "kind": "worker",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "worker",
+          "team": 0,
+          "bone": "Head",
+          "triangles": 308,
+          "vertices": 169,
+          "added_draws": 1,
+          "attire": "linen cap and preserved source woven work pack",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": true,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 5,
+        "kind": "worker",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "worker",
+          "team": 0,
+          "bone": "Head",
+          "triangles": 308,
+          "vertices": 169,
+          "added_draws": 1,
+          "attire": "linen cap and preserved source woven work pack",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": true,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 6,
+        "kind": "worker",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "worker",
+          "team": 0,
+          "bone": "Head",
+          "triangles": 308,
+          "vertices": 169,
+          "added_draws": 1,
+          "attire": "linen cap and preserved source woven work pack",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": true,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 7,
+        "kind": "worker",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "worker",
+          "team": 0,
+          "bone": "Head",
+          "triangles": 308,
+          "vertices": 169,
+          "added_draws": 1,
+          "attire": "linen cap and preserved source woven work pack",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": true,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 8,
+        "kind": "spear",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "spear",
+          "team": 0,
+          "bone": "spine_03",
+          "triangles": 300,
+          "vertices": 246,
+          "added_draws": 1,
+          "attire": "curved shoulder lamellae over faction wool mantle",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": false,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 9,
+        "kind": "bow",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "bow",
+          "team": 0,
+          "bone": "spine_03",
+          "triangles": 180,
+          "vertices": 114,
+          "added_draws": 1,
+          "attire": "layered faction wool shoulder cloak",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": false,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 10,
+        "kind": "worker",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "worker",
+          "team": 0,
+          "bone": "Head",
+          "triangles": 308,
+          "vertices": 169,
+          "added_draws": 1,
+          "attire": "linen cap and preserved source woven work pack",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": true,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 11,
+        "kind": "worker",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "worker",
+          "team": 0,
+          "bone": "Head",
+          "triangles": 308,
+          "vertices": 169,
+          "added_draws": 1,
+          "attire": "linen cap and preserved source woven work pack",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": true,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 12,
+        "kind": "worker",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "worker",
+          "team": 0,
+          "bone": "Head",
+          "triangles": 308,
+          "vertices": 169,
+          "added_draws": 1,
+          "attire": "linen cap and preserved source woven work pack",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": true,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 13,
+        "kind": "worker",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "worker",
+          "team": 0,
+          "bone": "Head",
+          "triangles": 308,
+          "vertices": 169,
+          "added_draws": 1,
+          "attire": "linen cap and preserved source woven work pack",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": true,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 14,
+        "kind": "worker",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "worker",
+          "team": 0,
+          "bone": "Head",
+          "triangles": 308,
+          "vertices": 169,
+          "added_draws": 1,
+          "attire": "linen cap and preserved source woven work pack",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": true,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 15,
+        "kind": "worker",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "worker",
+          "team": 0,
+          "bone": "Head",
+          "triangles": 308,
+          "vertices": 169,
+          "added_draws": 1,
+          "attire": "linen cap and preserved source woven work pack",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": true,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 16,
+        "kind": "worker",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "worker",
+          "team": 0,
+          "bone": "Head",
+          "triangles": 308,
+          "vertices": 169,
+          "added_draws": 1,
+          "attire": "linen cap and preserved source woven work pack",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": true,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 17,
+        "kind": "spear",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "spear",
+          "team": 0,
+          "bone": "spine_03",
+          "triangles": 300,
+          "vertices": 246,
+          "added_draws": 1,
+          "attire": "curved shoulder lamellae over faction wool mantle",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": false,
+          "simulation_mutated": false
+        }
+      },
+      {
+        "id": 18,
+        "kind": "bow",
+        "detail": {
+          "status": "ACTUAL_R4_ORIGINAL_FIELD_ATTIRE",
+          "role": "bow",
+          "team": 0,
+          "bone": "spine_03",
+          "triangles": 180,
+          "vertices": 114,
+          "added_draws": 1,
+          "attire": "layered faction wool shoulder cloak",
+          "source_rig_unchanged": true,
+          "source_skin_unchanged": true,
+          "source_native_animation_unchanged": true,
+          "pack_restyle": false,
+          "simulation_mutated": false
+        }
+      }
+    ],
+    "storehouse_source": {
+      "loaded": true,
+      "error": null,
+      "scope": "4P Timber complete/current only",
+      "fallback": null
+    }
+  },
+  "touch_selection": "HOLD capture observed wrong earlier request_id from pause; no verified selected command deck; corrected future smoke prior watermark; no repeated test",
+  "selection_attempt": {
+    "target": {
+      "id": 9,
+      "kind": "bow",
+      "point": [
+        417.88062740543484,
+        232.34555627134174
+      ],
+      "prior": 0
+    },
+    "reply": {
+      "request_id": 1,
+      "session": 1,
+      "accepted": true,
+      "reason": "routed_native_input",
+      "selected": [],
+      "tick": 0,
+      "sequence": 2,
+      "currentBuildEvidence": {
+        "schema": "vc-current-own-visible-build-reply/1",
+        "session": 1,
+        "tick": 0,
+        "sequence": 2,
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "ownVisibleSites": [],
+        "currentPlacementPreview": null
+      }
+    }
+  },
+  "page_errors": [],
+  "private": true,
+  "webgpu_admission": false,
+  "screenshot_sha256": {
+    "actual-r3-r4-detail.png": "b3978cbbfbc260204cca02421d724481e30b18e6b852908464d772cdc72199cd",
+    "actual-opening.png": "1def2ffe6d5d9d9f64031d699cc51211e8ec05bcc7dce60a6041519f51480d9c",
+    "actual-title.png": "2351530f863c32ae383965aa5854e4b9ae77550b94a164c72d09640c94842fa3"
+  }
+}
