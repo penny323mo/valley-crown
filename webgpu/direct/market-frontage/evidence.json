@@ -1,0 +1,133 @@
+{
+  "donor": {
+    "dark": {
+      "color": [
+        0.0043914420530200005,
+        0.004024717025458813,
+        0.0036765073891729116
+      ],
+      "roughness": 0.800000011920929,
+      "metalness": 0,
+      "map": false,
+      "metalnessMap": false,
+      "aoMap": false,
+      "uv": null,
+      "vertexColors": true
+    },
+    "daub": {
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "map": true,
+      "metalnessMap": true,
+      "aoMap": false,
+      "uv": 0,
+      "vertexColors": true
+    },
+    "oak": {
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "map": true,
+      "metalnessMap": true,
+      "aoMap": false,
+      "uv": 0,
+      "vertexColors": true
+    },
+    "shingle": {
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "map": true,
+      "metalnessMap": true,
+      "aoMap": false,
+      "uv": 0,
+      "vertexColors": true
+    },
+    "wood": {
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "map": true,
+      "metalnessMap": true,
+      "aoMap": false,
+      "uv": 0,
+      "vertexColors": true
+    },
+    "stone": {
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 0,
+      "map": true,
+      "metalnessMap": false,
+      "aoMap": true,
+      "uv": 0,
+      "vertexColors": false
+    }
+  },
+  "prior": {
+    "triangles": 6210,
+    "lo": [
+      -1.2,
+      0,
+      -2.1149999999999998
+    ],
+    "hi": [
+      1.2,
+      3.7796399999999997,
+      2.06
+    ],
+    "materials": 7
+  },
+  "candidate": {
+    "triangles": 7326,
+    "lo": [
+      -1.2,
+      0,
+      -2.1149999999999998
+    ],
+    "hi": [
+      1.2,
+      3.7796399999999997,
+      2.06
+    ],
+    "materials": 7
+  },
+  "retainedTriangles": 1680,
+  "details": {
+    "stoneSteps": 14,
+    "crates": 2,
+    "signs": 1,
+    "braces": 4
+  },
+  "delta": 1116,
+  "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "old": {
+    "draws": 15,
+    "triangles": 12422
+  },
+  "new": {
+    "draws": 15,
+    "triangles": 14654
+  }
+}
