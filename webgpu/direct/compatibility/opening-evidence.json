@@ -1,0 +1,191 @@
+{
+  "initial": {
+    "steps": [
+      {
+        "action": "open_maps",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "open_civic",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "open_crossroads",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "new",
+        "reason": "routed_existing_native_title_button"
+      },
+      {
+        "action": "new_variant",
+        "reason": "routed_existing_native_title_button"
+      }
+    ],
+    "started": false,
+    "fatal": true,
+    "errors": [
+      "Actual explicit premium WebGPU authority menu host required"
+    ],
+    "native": {
+      "tick": 0,
+      "session": 1,
+      "sequence": 60,
+      "actors": 18,
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "state": "paused"
+    },
+    "evidence": null,
+    "matched_frame": [],
+    "actual_resume": [],
+    "safe_recovery": [
+      "actual-static-safe-canvas-recovery"
+    ],
+    "pass": false
+  },
+  "corrected": {
+    "steps": [
+      {
+        "action": "open_maps",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "open_civic",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "open_crossroads",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "new",
+        "reason": "routed_existing_native_title_button"
+      },
+      {
+        "action": "new_variant",
+        "reason": "routed_existing_native_title_button"
+      }
+    ],
+    "started": true,
+    "fatal": false,
+    "errors": [],
+    "native": {
+      "tick": 1,
+      "session": 1,
+      "sequence": 261,
+      "actors": 18,
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "state": "battle"
+    },
+    "evidence": {
+      "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+      "backend": "webgl2",
+      "sequence": 258,
+      "draws": 135,
+      "missing": []
+    },
+    "matched_frame": [
+      {
+        "kind": "actual-matched-compatibility-visible-frame",
+        "ms": 1798437601770,
+        "session": 1,
+        "tick": 0,
+        "sequence": 258,
+        "backend": "webgl2",
+        "webgl2_context_confirmed": true,
+        "public": false
+      }
+    ],
+    "actual_resume": [
+      {
+        "kind": "actual-owned-resume",
+        "ms": 1798437601931,
+        "session": 1,
+        "tick": 0,
+        "request_id": 2
+      }
+    ],
+    "safe_recovery": [],
+    "pass": true
+  },
+  "candidate_manifest": "bcaedf50a24e9b5972a257cc86c5f35d662db4203296d4af76e040ed459e2e9a",
+  "source": "real private native/browser; no release",
+  "repeat_opening_and_touch_attempt": {
+    "steps": [
+      {
+        "action": "open_maps",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "open_civic",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "open_crossroads",
+        "reason": "routed_existing_native_entry_button"
+      },
+      {
+        "action": "new",
+        "reason": "routed_existing_native_title_button"
+      },
+      {
+        "action": "new_variant",
+        "reason": "routed_existing_native_title_button"
+      }
+    ],
+    "started": true,
+    "fatal": false,
+    "native": {
+      "tick": 1,
+      "session": 1,
+      "sequence": 260,
+      "actors": 18,
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "state": "battle"
+    },
+    "evidence": {
+      "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+      "backend": "webgl2",
+      "sequence": 257,
+      "draws": 135,
+      "missing": []
+    },
+    "matched_frame": [
+      {
+        "kind": "actual-matched-compatibility-visible-frame",
+        "ms": 1798437733318,
+        "session": 1,
+        "tick": 0,
+        "sequence": 257,
+        "backend": "webgl2",
+        "webgl2_context_confirmed": true,
+        "public": false
+      }
+    ],
+    "actual_resume": [
+      {
+        "kind": "actual-owned-resume",
+        "ms": 1798437733449,
+        "session": 1,
+        "tick": 0,
+        "request_id": 2
+      }
+    ],
+    "touch_verified": false,
+    "movement_verified": false,
+    "failure": "Page.wait_for_function: Timeout 40000ms exceeded.",
+    "pass": false
+  }
+}
