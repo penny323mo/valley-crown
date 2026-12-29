@@ -1,0 +1,17 @@
+# Valley & Crown R25 — cloud-only additive source candidate
+
+Exact base R24 manifest 00ad35bc1a72749d704622a349d342c2b2c78c98ca9344c93c27adb9123bddc9. R25 candidate manifest 348a5ac638ef79234855d1f87f9657f9870189cfbf1dc4daa55478d65d2223db, 16 additive files, all JS syntax verified. Native PCK/WASM, existing routes, save namespace and game authority unchanged.
+
+- Main keep: 122 staggered, beveled ashlar block faces and 39 projecting stone gallery stringcourse segments across five outer walls. +1,610 tris to 34,319, original licensed PBR maps/batches/prefix, 81 native cells, gate and 34 arrowlights retained. 19,320 source geometry rotation checks.
+- Terrain/lighting: broad physically motivated curved shelf/cross-ridge material relief with exact native moisture/fallow masks; no geometry displacement, collision or new sampler. Sun altitude 42 to 36 degrees, shadow filter zoom-scaled 2.4–3.25 with same 2048 map. 12,321 scalar derivative checks, 3 zoom cases.
+- Units: stronger military mantle/steel/leather palette using original native rig, geometry and draws; one batched soft contact shadow pass beneath admitted current native actors, no fake entity/selection/hit. 79 source checks.
+- Quick worker: real minimap 44px button when no current selection/facility/pending/rally. Existing R24 safe exact worker target; idle prioritized, pointerup revalidation, one native worldTap, honest stale indication, no automatic resource action. 14 source checks, retains R24 roster.
+- UI: native full-height title command table with royal crest, genuine route rows and campaign roster diagrams, connected battle HUD and resources; same native tokens and touch targets. CSS-only, actual existing icon/safe-area preserved.
+- Cooperative renderer pacing: only after costly admitted active battle draw (>=45ms), bounded 12–72ms task interval before next RAF, exact newest snapshot sync and existing fallback retained. No native timing, resolution/quality, input or game logic changes. Timing/lifecycle source fixture PASS; actual latency/frame-rate not inferred from timer gaps.
+
+Reconstruct: python apply.py /path/to/exact-r24-candidate
+Single actual integrated smoke: python smoke_paid.py /path/to/r25-candidate/package /path/to/evidence --kind barracks
+
+## Actual cloud smoke
+Actual menu screenshot captured before the real five accepted native title commands. Named nonisolated HTTPS 4P Timber WebGL2 SwiftShader opened without page errors or missing meshes. Native tick 3 vs R24 tick 2, exact same camera, 18 actors, 259 draws (two additional observed on this scene; the contact shadow is one batch). Actual 34,319-triangle keep and 122 blocks/39 stringcourses; real 36-degree sun + 0.112m world PCF radius (same 2048 shadow map), nine admitted actor contact ellipses in one batch. Real new full-width HUD and visible 44px quick worker button. Actual total title ready 42.156s vs R24 44.858s, uncontrolled software render timing. Opening pacer tracked two costly draws, zero eligible task windows observed at that sample; no responsiveness gain asserted.
+HOLD: actual visible Quick Worker button provided target id4 and accepted physical tap invocation at a hit-tested point, but no native tap receipt returned within 12 seconds. No verified native selection, new paid construction, or market. User-visible feedback after press was not captured. Distinguish source contract from actual unverified routing. No repeat test, no CI or public deployment.
