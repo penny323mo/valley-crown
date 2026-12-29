@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Stage one authorized Valley & Crown R15 Pages playtest, not a source rebuild.
+
+Inputs are the byte-identical R15 candidate root and a new output directory.
+Only the R15 host adapter and HTML presentation are changed for Pages.
+The original candidate, native binary, static config, source evidence, assets and
+save namespace are not modified. The delivered site is publicly reachable and
+is explicitly a development trial, not a commercial release or iPhone proof.
+"""
+from pathlib import Path, PurePosixPath
+import argparse
+import hashlib
+import json
+import re
+import shutil
+
+SOURCE = "5502b220969d11926d607afc4ca0e46620d29bb6ea8a4825c59b10e795f74aaf"
+PCK = "0616db4e0882823b6ba0ee48b5330f28af03edc60d1f8c1f2cf00d5dfdc5c344"
+WASM = "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+ROOT = "https://penny323mo.github.io/valley-crown/"
+ENTRY = "compatibility-expansion-r15.html"
+HOST = "vc-compatibility-r15-host.js"
+LAUNCH = "vc-compat-expansion-r15-launch.js"
+ICON_180 = "ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964"
+ICON_128 = "9ce1676861e3ff1a2f2d86c2239583f377e57890a0e6ce2c112ca55405ce8448"
+
+def ck(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+def H(b):
+    return hashlib.sha256(b).hexdigest()
+
+def row(path):
+    b = path.read_bytes()
+    return {"bytes": len(b), "sha256": H(b)}
+
+def exactly(s, old, new):
+    ck(s.count(old) == 1, "unexpected host/entry source: " + old)
+    return s.replace(old, new, 1)
+
+def write(p, s):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(s, encoding="utf-8")
+
+def patch_host(s):
+    s = exactly(s, "/* R6 private host qualification. No public rollout or storage mutation.",
+        "/* R15: owner-authorized GitHub Pages development playtest. The source candidate remains private-provenance. No storage mutation.")
+    s = exactly(s,
+        ' const hosted=here.origin==="https://vc-host.test:18443"&&here.pathname==="/"+entry;',
+        ' const hosted=here.origin==="https://vc-host.test:18443"&&here.pathname==="/"+entry;\n'
+        ' const pagesHosted=here.origin==="https://penny323mo.github.io"&&here.pathname==="/valley-crown/play/"+entry;')
+    s = exactly(s, 'if(!loopback&&!hosted)reasons.push("unnamed host (separate release qualification required)")',
+        'if(!loopback&&!hosted&&!pagesHosted)reasons.push("unnamed host (separate release qualification required)")')
+    s = exactly(s, 'hosted?"local-https-host-equivalent":"unqualified-host"',
+        'hosted?"local-https-host-equivalent":pagesHosted?"github-pages-authorized-playtest":"unqualified-host"')
+    # Actual public host exposure is not a hardware qualification. The original
+    # static cfg and its private source/proof flags are intentionally unchanged.
+    s = exactly(s, 'public_rollout:false',
+        'public_rollout:pagesHosted&&reasons.length===0,source_candidate_public:false,commercial_release:false')
+    return s
+
+def patch_entry(s):
+    s = exactly(s, '<html lang="en">', '<html lang="zh-Hant">')
+    s = exactly(s, '<title>Valley & Crown | Local WebGL2 compatibility research</title>',
+        '<title>霧谷王旗 · Valley &amp; Crown | R15 開發試玩</title>')
+    s = exactly(s, '<link rel="apple-touch-icon" href="vc-r3-icon-180.png"/>',
+        '<link rel="apple-touch-icon" sizes="180x180" href="vc-r3-icon-180.png"/>\n'
+        '<link rel="manifest" href="../manifest.webmanifest"/>\n'
+        '<meta name="theme-color" content="#182523"/>\n'
+        '<meta name="apple-mobile-web-app-title" content="霧谷王旗"/>\n'
+        '<meta name="apple-mobile-web-app-capable" content="yes"/>\n'
+        '<meta name="robots" content="noindex"/>')
+    return s
+
+BASE_STYLE = """
+:root{color-scheme:dark;--paper:#ede7d7;--ink:#131e1d;--gold:#d8b982;--muted:#b6bcaf}
+*{box-sizing:border-box}html{min-height:100%;background:#101917}
+body{min-height:100vh;min-height:100svh;margin:0;color:var(--paper);font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;background:radial-gradient(ellipse at 50% 14%,#304537 0%,#162724 43%,#0d1716 82%);}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(133deg,transparent 0 72px,#b29e6810 73px,#b29e6810 74px,transparent 75px);opacity:.36}
+main{position:relative;max-width:720px;margin:auto;padding:calc(32px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:650}
+header::after{content:"";height:1px;width:22%;background:linear-gradient(90deg,transparent,#ac9964)}
+.hero{text-align:center;margin:clamp(27px,5vh,56px) auto 28px;}
+.emblem{display:block;width:clamp(94px,25vw,146px);height:auto;aspect-ratio:1;margin:0 auto 20px;border-radius:24%;border:1px solid #a88b4d;box-shadow:0 16px 45px #0006,0 0 0 4px #d5bb7721}
+.kicker{color:#e9c88e;font-size:12px;letter-spacing:3px;font-family:Georgia,serif}
+h1{font:700 clamp(44px,10vw,76px)/1.12 system-ui,sans-serif;letter-spacing:.035em;margin:10px 0 5px;text-shadow:0 3px 0 #0004}
+.sub{font:italic clamp(20px,5vw,29px)/1.3 Georgia,serif;letter-spacing:.07em;color:#d5c9aa;margin:0 0 18px}
+.hero p{max-width:490px;margin:0 auto;color:var(--muted);font-size:clamp(14px,4vw,17px);line-height:1.7}
+.rule{background:linear-gradient(90deg,transparent,#97805166,transparent);height:1px;margin:0 0 22px}
+.panel{border:1px solid #a68a552b;background:#1a2725cc;padding:18px;border-radius:16px;box-shadow:0 10px 32px #0003}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.badge{border:1px solid #65715f;color:#d1dbcf;background:#293b33;border-radius:7px;padding:5px 8px;font-size:12px;font-weight:650}
+.badge:first-child{border-color:#ad8e51;color:#f4dcad;background:#473b25}
+.play{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;border-radius:11px;color:#1d261e;background:linear-gradient(180deg,#e7cf9c,#bc995b);box-shadow:inset 0 1px #fff6,0 5px 13px #0307057f;font-weight:800;font-size:20px;text-decoration:none;transition:filter .2s}
+.play:active{filter:brightness(.88)}.play:focus-visible{outline:3px solid #f7e5ba;outline-offset:3px}
+.notes{font-size:13px;line-height:1.7;color:var(--muted);margin:13px 2px 0}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;color:#b7bea9;font-size:12px;gap:10px;margin-top:20px}footer a,a{color:#dfc48f}
+@media(max-height:500px) and (orientation:landscape){main{padding-top:18px}.hero{margin:18px auto}.emblem{width:72px;margin-bottom:9px}h1{font-size:38px}.sub{font-size:19px;margin-bottom:5px}.hero p{font-size:13px}.rule{margin-bottom:12px}}
+"""
+
+ROOT_HTML = """<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>霧谷王旗 · Valley &amp; Crown</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="128x128" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="霧谷王旗"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#182523"><meta name="robots" content="noindex">
+<style>""" + BASE_STYLE + """</style></head>
+<body><main><header>VALLEY &amp; CROWN / 開發試玩</header>
+<section class="hero"><img class="emblem" src="apple-touch-icon.png" alt="霧谷王旗徽章" width="180" height="180">
+<div class="kicker">BUILD R15</div><h1>霧谷王旗</h1><div class="sub">Valley &amp; Crown</div>
+<p>建立村落、集結軍隊，在霧幕掩映的王國爭奪疆土。</p>
+</section><div class="rule"></div>
+<section class="panel" aria-label="試玩入口"><div class="badges"><span class="badge">R15 新引擎試玩</span><span class="badge">4 人戰局 · Timber</span><span class="badge">WebGL 2</span></div>
+<a class="play" href="play/compatibility-expansion-r15.html">進入遊戲 <span aria-hidden="true">→</span></a>
+<p class="notes">首次載入需下載遊戲核心及美術資源，建議使用 Wi-Fi。此版本尚在開發中，其他戰局、實體 iPhone 效能及舊版存檔相容性未驗證。</p></section>
+<footer><span>開發試玩 · 非正式發售版本</span><a href="play/credits.html">素材及授權</a><a href="release-receipt.json">版本資料</a></footer></main></body></html>
+"""
+
+def redirect(path):
+    # The static link serves users who have disabled refresh; no asset copies.
+    ck(not any(c in path for c in '<>"&\''), "invalid redirect route")
+    return ('<!doctype html><html lang="zh-Hant"><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+            '<title>霧谷王旗 · Valley &amp; Crown</title>'
+            '<meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0; url={path}">'
+            '<body style="background:#15231e;color:#efe4cf;font-family:system-ui;padding:2rem">'
+            f'<p>正在進入最新版本……</p><a style="color:#dcbf80" href="{path}">進入遊戲</a></body></html>')
+
+def credits():
+    links = [
+        ("遊戲及第三方完整素材出處 · Valley & Crown", "licenses/art/REALM-THIRD-PARTY-NOTICES.txt"),
+        ("Godot Engine MIT", "licenses/art/GODOT-LICENSE.txt"),
+        ("Godot 完整第三方版權", "licenses/art/GODOT-COPYRIGHT.txt"),
+        ("Three.js", "vendor/three/LICENSE"),
+        ("地形及照片材質完整來源", "assets/terrain-pbr/SOURCE-CREDITS.md"),
+        ("自然岩礦材質", "assets/nonwood/r286b-ironstone/SOURCE-CREDITS.md"),
+        ("騎兵素材", "assets/mounted-current/ASSET-CREDITS.md"),
+        ("角色及動畫素材", "licenses/art/ASSET-CREDITS.md"),
+        ("皇家字體及 Noto 字體", "licenses/ui/fonts/ROYAL-FONT-CREDITS.md"),
+        ("SIL Open Font License", "licenses/ui/fonts/NOTO-LICENSE.txt"),
+    ]
+    return ('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" '
+            'content="width=device-width,initial-scale=1,viewport-fit=cover"><title>素材及授權</title>'
+            '<style>' + BASE_STYLE + '</style><main><header>霧谷王旗 / 素材及授權</header>'
+            '<h2>原創設計與第三方素材</h2><p class="notes">包含原作者、連結、授權及改編紀錄；'
+            '素材作者並不代表為本遊戲背書。</p><ul>' + ''.join(
+             f'<li style="margin:12px 0"><a href="{path}">{name}</a></li>' for name, path in links)
+            + '</ul><a href="../">返回遊戲入口</a></main></html>')
+
+def stage(source, site):
+    source = Path(source)
+    site = Path(site)
+    p = source / "package"
+    raw = (source / "manifest.json").read_bytes()
+    ck(H(raw) == SOURCE, "exact R15 source manifest required")
+    m = json.loads(raw)
+    files = m["files"]
+    ck(len(files) == 1133 and m["private"] is True and m["public"] is False and m["publish"] is False,
+       "unexpected candidate scope")
+    ck(not any(f.is_symlink() for f in p.rglob("*")), "candidate symlink prohibited")
+    legal = lambda n: isinstance(n, str) and not n.startswith("/") and ".." not in PurePosixPath(n).parts
+    ck(all(legal(n) for n in files), "unsafe source path")
+    ck(set(files) == {x.relative_to(p).as_posix() for x in p.rglob("*") if x.is_file()}, "source closure mismatch")
+    for n, rec in files.items():
+        ck(row(p / n) == rec, "source byte mismatch: " + n)
+    ck(files["index.pck"]["sha256"] == PCK and files["index.wasm"]["sha256"] == WASM,
+       "wrong native binary")
+    ck(files["vc-r3-icon-180.png"]["sha256"] == ICON_180 and files["vc-r3-icon-128.png"]["sha256"] == ICON_128,
+       "wrong authorized emblem")
+    ck(not site.exists(), "require new site directory; never erase existing deployments")
+
+    # Current game package only. Old front doors are excluded; shared runtime
+    # modules and all licenses are kept, since the active R15 route imports
+    # earlier-named shared modules.
+    game = site / "play"
+    game.mkdir(parents=True)
+    excluded = []
+    allowed_launch = {HOST, LAUNCH}
+    for n in sorted(files):
+        top = "/" not in n
+        if top and ((n.endswith(".html") and n != ENTRY) or
+                ((re.match(r"^vc-compat(?:ibility)?[-].*\.js$", n) or n == "vc-launch.js") and n not in allowed_launch)):
+            excluded.append(n)
+            continue
+        dst = game / n
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if n == HOST:
+            write(dst, patch_host((p / n).read_text(encoding="utf-8")))
+        elif n == ENTRY:
+            write(dst, patch_entry((p / n).read_text(encoding="utf-8")))
+        else:
+            shutil.copyfile(p / n, dst)
+        if n not in {HOST, ENTRY}:
+            ck(row(dst) == files[n], "staged asset mismatch: " + n)
+    ck((game / LAUNCH).is_file() and (game / HOST).is_file() and (game / ENTRY).is_file(),
+       "missing current entry closure")
+
+    # Stable root and play alias; prior released game URL now links to current
+    # playtest instead of shipping its old large game archive. Historical
+    # deployments/branches are not deleted.
+    write(site / "index.html", ROOT_HTML)
+    write(game / "index.html", redirect(ENTRY))
+    write(site / "builds" / "vc-e34dd7caadc3" / "index.html", redirect("../../play/" + ENTRY))
+    write(game / "credits.html", credits())
+    (site / ".nojekyll").touch()
+    shutil.copyfile(game / "vc-r3-icon-180.png", site / "apple-touch-icon.png")
+    shutil.copyfile(game / "vc-r3-icon-128.png", site / "favicon.png")
+    ck(H((site / "apple-touch-icon.png").read_bytes()) == ICON_180 and H((site / "favicon.png").read_bytes()) == ICON_128,
+       "root emblem byte mismatch")
+    write(site / "manifest.webmanifest", json.dumps({
+        "id": "./", "name": "霧谷王旗 · Valley & Crown", "short_name": "霧谷王旗",
+        "start_url": "./", "scope": "./", "display": "standalone",
+        "background_color": "#15231e", "theme_color": "#182523", "lang": "zh-Hant",
+        "icons": [
+            {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any"},
+            {"src": "favicon.png", "sizes": "128x128", "type": "image/png", "purpose": "any"},
+        ]
+    }, ensure_ascii=False, indent=2) + "\n")
+    # An exact staged receipt, separately labeled from the historical source
+    # evidence. Do not fabricate public WebGL/WebGPU/phone verification.
+    staged = {f.relative_to(site).as_posix(): row(f) for f in sorted(site.rglob("*")) if f.is_file()}
+    receipt = {
+        "schema": "valley-crown-r15-pages-playtest-stage/1",
+        "source_manifest_sha256": SOURCE,
+        "source_commit": "3b8d98276d704d066c95d6f74ebb57ef59945d1b",
+        "source_provenance": "private R15 cloud candidate; historical evidence unchanged",
+        "public_access": True, "commercial_release": False, "host": ROOT,
+        "entry": ROOT + "play/" + ENTRY, "scope": "4P Timber / WebGL2 compatibility only",
+        "evidence": "Prior cloud WebGL2 SwiftShader real 4P opening, selection, save and cold restore; not this GitHub Pages host or iPhone qualification",
+        "physical_iphone": "UNVERIFIED", "webgpu": "UNVERIFIED",
+        "source_file_count": len(files), "source_payload_bytes": sum(r["bytes"] for r in files.values()),
+        "native_pck_sha256": PCK, "native_wasm_sha256": WASM, "save_namespace": "vc-three-v1",
+        "changed_candidate_files": {n: {"source": files[n], "staged": staged["play/" + n]} for n in (HOST, ENTRY)},
+        "omitted_old_entry_shells": excluded,
+        "staged_file_count_excluding_receipt": len(staged),
+        "staged_payload_bytes_excluding_receipt": sum(r["bytes"] for r in staged.values()),
+        "staged_files": staged,
+    }
+    write(site / "release-receipt.json", json.dumps(receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
+    ck(not any(f.is_symlink() for f in site.rglob("*")), "staged symlink prohibited")
+    print("Verified exact source", SOURCE, "files", len(files), "staged", len(staged)+1,
+          "bytes", receipt["staged_payload_bytes_excluding_receipt"], "entry", receipt["entry"])
+    return receipt
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("candidate_root", type=Path)
+    ap.add_argument("site", type=Path)
+    a = ap.parse_args()
+    stage(a.candidate_root, a.site)

@@ -1,0 +1,67 @@
+name: Publish Valley Crown R15 playable alpha once
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages-r15-playable-20261229.yml'
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.run_attempt == 1 && github.event.before == '3b8d98276d704d066c95d6f74ebb57ef59945d1b'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Check dedicated one-shot push
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "3b8d98276d704d066c95d6f74ebb57ef59945d1b"
+          python3 - <<'PY'
+          import subprocess
+          names = set(subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'], text=True).splitlines())
+          expected = {
+              '.github/workflows/pages-r15-playable-20261229.yml',
+              'webgpu/direct/r15-pages-release/reconstruct.sh',
+              'webgpu/direct/r15-pages-release/stage.py',
+          }
+          assert names == expected, f'Unexpected release paths: {sorted(names ^ expected)}'
+          PY
+      - name: Reconstruct byte-pinned R15 package without rebuilding native game
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash webgpu/direct/r15-pages-release/reconstruct.sh "$RUNNER_TEMP/vc-r15-release"
+          printf '%s  %s\n' '5502b220969d11926d607afc4ca0e46620d29bb6ea8a4825c59b10e795f74aaf' "$RUNNER_TEMP/vc-r15-release/manifest.json" | sha256sum -c -
+      - name: Stage only the R15 playable GitHub Pages release and root icon
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 webgpu/direct/r15-pages-release/stage.py "$RUNNER_TEMP/vc-r15-release" site
+          test -f site/index.html
+          test -f site/apple-touch-icon.png
+          test -f site/favicon.png
+          test -f site/.nojekyll
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: site
+      - name: Publish current playable alpha to existing Pages site
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
