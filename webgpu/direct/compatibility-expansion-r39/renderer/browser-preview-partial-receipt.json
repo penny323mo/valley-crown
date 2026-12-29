@@ -1,0 +1,309 @@
+{
+  "schema": "vc-r39-native-six-three-browser-preview/1",
+  "scope": "private local Godot native 6P canvas plus independent live read-only Three.js WebGL2 preview; desktop Chromium SwiftShader; not playable renderer or phone performance",
+  "origin": "http://127.0.0.1:40201",
+  "pass": false,
+  "errors": [],
+  "console_error": [],
+  "legacy_keys": [
+    "valley-crown.realm.session.forestry.v1",
+    "valley-crown.three.v1.realm.session.forestry.v1"
+  ],
+  "storage_key": "valley-crown.realm.session.food-access-6p-private.v1",
+  "legacy_before": [
+    "legacy-r39-disposable-sentinel-0",
+    "legacy-r39-disposable-sentinel-1"
+  ],
+  "storage_before": null,
+  "landscape": {
+    "viewport": [
+      844,
+      390
+    ],
+    "native": [
+      1168,
+      540
+    ],
+    "canvas": [
+      0,
+      0,
+      844,
+      390
+    ],
+    "buttons": [
+      {
+        "clip": [
+          235,
+          253,
+          340,
+          100
+        ],
+        "enabled": true,
+        "name": "NewFoodAccessSix",
+        "rect": [
+          235,
+          253,
+          340,
+          100
+        ],
+        "touch_css": [
+          245.68493150684932,
+          72.22222222222221
+        ],
+        "point": [
+          292.65410958904107,
+          218.83333333333334
+        ],
+        "unclipped": true,
+        "hit": true
+      },
+      {
+        "clip": [
+          593,
+          253,
+          340,
+          100
+        ],
+        "enabled": false,
+        "name": "ContinueFoodAccessSix",
+        "rect": [
+          593,
+          253,
+          340,
+          100
+        ],
+        "touch_css": [
+          245.68493150684932,
+          72.22222222222221
+        ],
+        "point": [
+          551.3458904109589,
+          218.83333333333334
+        ],
+        "unclipped": true,
+        "hit": true
+      }
+    ],
+    "state": {
+      "active": false,
+      "buttons": [
+        {
+          "clip": [
+            235,
+            253,
+            340,
+            100
+          ],
+          "enabled": true,
+          "name": "NewFoodAccessSix",
+          "rect": [
+            235,
+            253,
+            340,
+            100
+          ]
+        },
+        {
+          "clip": [
+            593,
+            253,
+            340,
+            100
+          ],
+          "enabled": false,
+          "name": "ContinueFoodAccessSix",
+          "rect": [
+            593,
+            253,
+            340,
+            100
+          ]
+        }
+      ],
+      "fog_size": 0,
+      "keep_nodes": 0,
+      "load": {},
+      "model_bound": false,
+      "mount": {},
+      "paused": false,
+      "save": {},
+      "save_busy": false,
+      "schema": "vc-r38-direct-native-six-readback/1",
+      "seats": 0,
+      "tick": -1,
+      "title": true,
+      "transition": false,
+      "viewport": [
+        1168,
+        540
+      ]
+    }
+  },
+  "touch_sent": true,
+  "opening_seconds": 29.15763982200224,
+  "opening": {
+    "active": true,
+    "buttons": [
+      {
+        "clip": [
+          856,
+          92,
+          76,
+          76
+        ],
+        "enabled": true,
+        "name": "PauseMatch",
+        "rect": [
+          856,
+          92,
+          76,
+          76
+        ]
+      }
+    ],
+    "fog_size": 113569,
+    "keep_nodes": 6,
+    "load": {},
+    "model_bound": true,
+    "mount": {
+      "bound_controller": true,
+      "controller": true,
+      "entry": true,
+      "entry_error": "",
+      "grand_controls": true,
+      "pause_mount": true,
+      "precinct": true,
+      "rebuild": true,
+      "restored": false,
+      "storehouse": true,
+      "view_scope": true
+    },
+    "paused": false,
+    "save": {},
+    "save_busy": false,
+    "schema": "vc-r38-direct-native-six-readback/1",
+    "seats": 6,
+    "tick": 12,
+    "title": false,
+    "transition": false,
+    "viewport": [
+      1168,
+      540
+    ]
+  },
+  "trusted_canvas_touches": [
+    {
+      "id": "canvas",
+      "trusted": true,
+      "type": "touch",
+      "x": 292.65411376953125,
+      "y": 218.8333282470703
+    }
+  ],
+  "later": {
+    "active": true,
+    "buttons": [
+      {
+        "clip": [
+          856,
+          92,
+          76,
+          76
+        ],
+        "enabled": true,
+        "name": "PauseMatch",
+        "rect": [
+          856,
+          92,
+          76,
+          76
+        ]
+      }
+    ],
+    "fog_size": 113569,
+    "keep_nodes": 6,
+    "load": {},
+    "model_bound": true,
+    "mount": {
+      "bound_controller": true,
+      "controller": true,
+      "entry": true,
+      "entry_error": "",
+      "grand_controls": true,
+      "pause_mount": true,
+      "precinct": true,
+      "rebuild": true,
+      "restored": false,
+      "storehouse": true,
+      "view_scope": true
+    },
+    "paused": false,
+    "save": {},
+    "save_busy": false,
+    "schema": "vc-r38-direct-native-six-readback/1",
+    "seats": 6,
+    "tick": 16,
+    "title": false,
+    "transition": false,
+    "viewport": [
+      1168,
+      540
+    ]
+  },
+  "legacy_after": [
+    "legacy-r39-disposable-sentinel-0",
+    "legacy-r39-disposable-sentinel-1"
+  ],
+  "storage_after": null,
+  "bridge_before": {
+    "profile": "vc-r39-food-access-six/1",
+    "nativeAttached": true,
+    "acceptedPackets": 23,
+    "rejectedPackets": 0,
+    "hostFault": null,
+    "active": true,
+    "session": 1,
+    "sequence": 19,
+    "tick": 24,
+    "authority": {
+      "profile": "vc-r39-food-access-six/1",
+      "geometry": "v35_civic_crossroads_6p_food_access_geometry_v1",
+      "actualMapCount": 6,
+      "exactFogBytes": 113569,
+      "currentCells": 9837,
+      "knownCells": 9837,
+      "physicalCellBasis": [
+        [
+          0.85,
+          0
+        ],
+        [
+          0.425,
+          0.7361215932167728
+        ]
+      ],
+      "unknownGeometry": false,
+      "currentOnlyEntities": true,
+      "sourceArtNotInvented": true,
+      "nativeMutation": false,
+      "public": false
+    },
+    "nativeRows": {
+      "actors": 27,
+      "sites": 2,
+      "stocks": 30,
+      "keeps": 3,
+      "flags": 0
+    },
+    "exactMasks": 33,
+    "previewOpen": false,
+    "renderer": null,
+    "readOnly": true,
+    "playable": false,
+    "nativeDrawLease": false,
+    "public": false
+  },
+  "preview_touch_sent": true,
+  "failure": "TimeoutError('Page.wait_for_function: Timeout 45000ms exceeded.')",
+  "elapsed_seconds": 98.49171924999973
+}

@@ -1,0 +1,69 @@
+{
+  "scope": "detached validation on actual Godot headless native R39 opening packet; no renderer/browser or device test",
+  "packet": {
+    "bytes": 629601,
+    "sha256": "9f59e47da49fe636f460ee922427a606f72e733ae857e64df3a2c9de74a5b875"
+  },
+  "proof": {
+    "profile": "vc-r39-food-access-six/1",
+    "geometry": "v35_civic_crossroads_6p_food_access_geometry_v1",
+    "actualMapCount": 6,
+    "exactFogBytes": 113569,
+    "currentCells": 9837,
+    "knownCells": 9837,
+    "physicalCellBasis": [
+      [
+        0.85,
+        0
+      ],
+      [
+        0.425,
+        0.7361215932167728
+      ]
+    ],
+    "unknownGeometry": false,
+    "currentOnlyEntities": true,
+    "sourceArtNotInvented": true,
+    "nativeMutation": false,
+    "public": false
+  },
+  "rows": {
+    "actors": 27,
+    "sites": 0,
+    "stocks": 30,
+    "keeps": 3,
+    "flags": 0
+  },
+  "exactMasks": 33,
+  "unknownGeometry": false,
+  "actualKnownFanTriangles": 59022,
+  "groups": [
+    {
+      "start": 0,
+      "count": 177066,
+      "materialIndex": 0
+    }
+  ],
+  "checks": {
+    "exact_native_opening_scope": true,
+    "actual_known_fan_exact": true,
+    "legacy_four_rejected": true,
+    "wrong_geometry_identity": true,
+    "missing_native_shape_provenance": true,
+    "fake_native_draw_lease_rejected": true,
+    "bad_basis_rejected": true,
+    "off_map_data_rejected": true,
+    "wrong_fog_length_rejected": true,
+    "hidden_entity_rejected": true,
+    "hidden_target_field_rejected": true,
+    "unowned_selection_rejected": true,
+    "wrong_camera_rejected": true,
+    "static_wrong_world_rejected": true,
+    "stale_native_sequence_rejected": true,
+    "wrong_stock_mask_is_not_renderable": true,
+    "site_source_cannot_be_placed_from_center": true,
+    "full_native_hex_support_geometry": true
+  },
+  "passCount": 18,
+  "pass": true
+}

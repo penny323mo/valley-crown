@@ -1,0 +1,70 @@
+{
+  "browser_rendered": false,
+  "checks": 17,
+  "earlier_native_probe_rejected": "Missing legacy pocket_busy and console_page properties; replaced with private save_busy getter and scoped actual deck callback; distinct fixed proof pass.",
+  "end_tick": 1,
+  "failures": [],
+  "first_packet_bytes": 629601,
+  "map_hidden_violations": 0,
+  "native_only": true,
+  "opening": {
+    "camera_size_before": 31.0,
+    "fog_current_bytes": 113569,
+    "food_ore_rows": 12,
+    "keeps": 3,
+    "lineage": 39,
+    "native_pause_resume": true,
+    "owner_actors": 27,
+    "session": 1,
+    "settlements": 3,
+    "six_authority": {
+      "cell_basis_world_xz": [
+        [
+          0.85,
+          0.0
+        ],
+        [
+          0.425,
+          0.736121593216773
+        ]
+      ],
+      "coordinate_space": "axial_qr",
+      "count": 6,
+      "geometry": "v35_civic_crossroads_6p_food_access_geometry_v1",
+      "host_native_draw_lease": false,
+      "native_current_only_art": true,
+      "native_direct_scene": true,
+      "profile": "vc-r39-food-access-six/1"
+    },
+    "stocks": 30,
+    "tick": 0,
+    "wood_rows": 18
+  },
+  "opening_packet": {
+    "bytes": 629601,
+    "sha256": "9f59e47da49fe636f460ee922427a606f72e733ae857e64df3a2c9de74a5b875"
+  },
+  "pass": true,
+  "source_pins": {
+    "frontier_r39_six_render_bridge.gd": {
+      "bytes": 4809,
+      "sha256": "55f17801928bf59f90c64f608647385baf2814e2d79afdbd9c3a56854b6cd9b7"
+    },
+    "frontier_r39_six_settlement_authority.gd": {
+      "bytes": 3922,
+      "sha256": "1f577cb18d5d217b84e57921018d63fd57e213b243689eff8eb83296211d0ddc"
+    },
+    "frontier_r39_six_stock_authority.gd": {
+      "bytes": 2779,
+      "sha256": "5c35fc17b183f36ec878ff46771f58b69028f6acfd21004c4c641a6e2f75f294"
+    },
+    "frontier_v37_food_access_view.gd": {
+      "bytes": 16175,
+      "sha256": "fc7e54b386a365da7862d1bfed83bcf89e722ac3ea28a57bcae1514716a680e0"
+    },
+    "r39_six_bridge_proof.gd": {
+      "bytes": 4509,
+      "sha256": "4d6b45790aec9c6ce29e71bef86599093c45f511388d19e2cd082b1e6aa50d02"
+    }
+  }
+}

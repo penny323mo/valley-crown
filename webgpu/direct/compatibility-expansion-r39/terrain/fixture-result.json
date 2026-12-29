@@ -1,0 +1,41 @@
+{
+  "scope": "Detached procedural geometry and visible native current-only source gate checks; no browser/phone claim",
+  "triangles": {
+    "prior": 63,
+    "next": 63,
+    "triangleAreaChecks": 63,
+    "priorHeight": 0.3400000035762787,
+    "nextHeight": 0.31299999356269836,
+    "priorHorizontalBounds": [
+      -0.22606664896011353,
+      0.1811361163854599,
+      -0.23453637957572937,
+      0.14172936975955963
+    ],
+    "nextHorizontalBounds": [
+      -0.20777730643749237,
+      0.24518626928329468,
+      -0.2242857962846756,
+      0.18814361095428467
+    ],
+    "fitChecks": 2430,
+    "scaleAdjust": 643
+  },
+  "habitat": {
+    "sampleCount": 49923,
+    "nativeMoistureMonotonicChecks": 16641,
+    "familyGreen": 33282,
+    "familyDry": 16641,
+    "oldAdjacentPatchMeanChange": 0.06078134877529843,
+    "newAdjacentPatchMeanChange": 0.0575374061426911
+  },
+  "source": {
+    "sameNativeCropValidation": true,
+    "sameNativeWaterDistanceAndGeometry": true,
+    "sameTextureReadCount": true,
+    "sameNativePaintAndFogGate": true,
+    "sameCurrentCellAndInstanceCap": true
+  },
+  "addedDrawBatches": 0,
+  "addedSamplers": 0
+}

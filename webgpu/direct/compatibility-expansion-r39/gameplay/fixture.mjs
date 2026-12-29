@@ -1,0 +1,42 @@
+/** Synthetic contract fixture only, no browser. */
+import assert from 'node:assert/strict';
+import {mkdtemp,symlink,copyFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,dirname,resolve} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+const here=dirname(fileURLToPath(import.meta.url)),pkg=resolve(process.argv[2]??'/tmp/vc-r38-candidate/package'),tmp=await mkdtemp(join(tmpdir(),'vc-r39-lens-'));
+let checks=0;const ck=(v,m)=>{assert.ok(v,m);checks++;};
+try{
+ const name='compatibility-building-lens-r39.mjs';await copyFile(join(here,name),join(tmp,name));
+ for(const f of ['console-contract.mjs','compatibility-native-map-topology-r6.mjs','actual-topology.mjs'])await symlink(join(pkg,'runtime',f),join(tmp,f));
+ const {buildingLensTarget,lensReceipt}=await import(pathToFileURL(join(tmp,name)));
+ const m=new Uint8Array(257*257).fill(1),terrain={width:257,radius:128,hex:false,cell_m:.85,current:m,explored:m,known:m};
+ const view={logical_rect:[0,0,1200,554],position:[0,50,0],basis:[[1,0,0],[0,0,-1],[0,1,0]],orthographic_size:29,keep_aspect:1};
+ const keep={id:0,alive:true,cell:[4,0],world:[3.4,0,0]};
+ const site={id:3,owner:0,kind:"barracks",selected:true,done:true,cell:[-3,0],world:[-2.55,0,0],footprint:[[-3,0],[-3,1],[-4,0]]};
+ const s=(hud={},patch={})=>({active:true,input_allowed:true,paused:false,lineage:3,seat:0,session:1,sequence:10,tick:11,view,terrain,settlement_authority:{schema:"vc-r183-settlement-authority/1",eligible:true},keeps:[keep],sites:[site],hud:{lifecycle_state:"battle",selected:[1,2],facility:-1,pending:"",rally:false,...hud},...patch});
+ const ev=(a,patch={})=>({actual_backend:"webgl2",status:"PRIVATE_PLAYABLE_RENDERER_RESEARCH",session:a.session,sequence:a.sequence,missing:[],staticRows:[{id:"keep:0"},{id:"site:3"}],tevy:{rendered:[{id:"keep:0",kind:"town_center",actual_full_triangle_sat:true,actual_current_occupied_cells:81,world:keep.world}]},...patch});
+ const t=(a,b=a,e=ev(a))=>buildingLensTarget(a,b,e);
+ const a=s(),q=t(a);ck(q?.type==="keep"&&q.id===0,"current keep camera-only");ck(Math.abs(q.zoom-17/29)<1e-8&&q.pan[0]>0,"native pan after zoom");ck(Math.abs(q.pan[0]-3.4*554/17)<1e-8,"zoom compensated exact ground center");
+ const zs=s({}, {view:{...view,orthographic_size:17}});ck(t(zs)?.wide&&Math.abs(t(zs).targetSize-29)<1e-8,"return wide tactical view");
+ const x=s({selected:[],facility:3});ck(t(x)?.type==="site"&&t(x).id===3&&t(x).pan[0]<0,"selected completed site camera");
+ ck(t(s({facility:3},{sites:[{...site,done:false}]}))===null,"unfinished site refused");
+ ck(t(s({facility:3},{sites:[{...site,owner:1}]}))===null,"foreign site refused");
+ ck(t(s({pending:"barracks"}))===null,"placement refused");
+ ck(t(s({rally:true}))===null,"rally refused");
+ ck(t(s({}, {paused:true}))===null,"paused refused");
+ ck(t(s({}, {input_allowed:false}))===null,"inactive input refused");
+ ck(t(a,s({selected:[2]}))===null,"selection change refused");
+ ck(t(a,s({}, {view:{...view,position:[1,50,0]}}))===null,"changed camera refused");
+ ck(t(a,s({}, {tick:21}))===null,"stale native view refused");
+ ck(t(a,a,ev(a,{missing:["keep"]}))===null,"missing current renderer refused");
+ ck(t(a,a,ev(a,{sequence:9}))===null,"stale render refused");
+ ck(t(a,a,ev(a,{tevy:{rendered:[{id:"keep:0",kind:"town_center",actual_full_triangle_sat:true,actual_current_occupied_cells:81,world:[0,0,0]}]}}))===null,"different keep renderer refused");
+ const hidden=new Uint8Array(m);hidden[(128)*257+132]=0;ck(t(s({}, {terrain:{...terrain,current:hidden}}))===null,"hidden keep refused");
+ const reply={request_id:22,accepted:true,session:1,snapshot:s({}, {view:{...view,orthographic_size:17,position:[3.4,50,0]}})},pending={...q,request_id:22};
+ ck(lensReceipt(reply,pending)?.zoom_confirmed===true&&lensReceipt(reply,pending)?.centered===true,"actual camera readback example");
+ ck(lensReceipt({...reply,request_id:23},pending)===null,"wrong request refused");
+ ck(lensReceipt({...reply,accepted:false},pending)?.zoom_confirmed===false,"rejection cannot confirm");
+ ck(lensReceipt({...reply,snapshot:s({selected:[3]},{view:{...view,orthographic_size:17}})},pending)?.zoom_confirmed===false,"selection mutated cannot confirm");
+ console.log(JSON.stringify({result:"PASS",checks,scope:"synthetic native 4P current contract and camera math only; actual browser not exercised"},null,2));
+}finally{await rm(tmp,{recursive:true,force:true});}

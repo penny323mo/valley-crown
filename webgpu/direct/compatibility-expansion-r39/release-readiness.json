@@ -1,0 +1,38 @@
+{
+  "R38_exact_candidate_payload_bytes": 296374547,
+  "R38_payload_is_not_a_staged_or_live_pages_measure": true,
+  "R39_exact_4p_candidate_payload_bytes": 296907636,
+  "actual_pages_month_to_date_bandwidth": null,
+  "actual_pages_remaining_bandwidth": null,
+  "checked_utc": "2026-12-29T23:03:00Z",
+  "constraint": "The source candidate is below the published site size cap before staging; actual monthly traffic could not be verified via available connector. This is not host quota admission or publication authorization. Preserve existing routes, no deployment without separate approval and quota evidence.",
+  "custom_actions_build_hour_limit_exception": true,
+  "latest_known_actual_pages_payload_bytes_excluding_receipt": 168151599,
+  "latest_known_actual_pages_receipt_sha256": "d584975103066d4f25461af00eebbefded7784caee9bbab046dba80d4d0b020c",
+  "latest_known_actual_pages_release": "R15",
+  "live_readback": {
+    "bytes_read": 4798,
+    "cache_control": "max-age=600",
+    "checked_utc": "2026-12-29T23:08:00Z",
+    "http_status": 200,
+    "latest_json_status": 404,
+    "markers": [
+      "BUILD R15",
+      "compatibility-expansion-r15.html"
+    ],
+    "no_full_game_asset_fetch": true,
+    "sha256": "ea1297dfc93ebe6b40f0869de2aab0b543b30def168bef8e35778435c5e779e0",
+    "url": "https://penny323mo.github.io/valley-crown/"
+  },
+  "monthly_soft_bandwidth_bytes_decimal": 100000000000,
+  "official_limits_source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+  "published_site_max_bytes_decimal": 1000000000,
+  "repo_metadata_source": "https://api.github.com/repos/penny323mo/valley-crown",
+  "repo_size_reported_kb": 187661,
+  "repo_visibility": "public",
+  "scope": "read-only host capacity check, no deployment or production settings",
+  "separate_6p_route_additions_bytes": 96364707,
+  "source_package_bytes_combined_conservative": 393272343,
+  "source_package_size_is_not_final_staged_or_live_measure": true,
+  "vercel_usage_this_run": 0
+}

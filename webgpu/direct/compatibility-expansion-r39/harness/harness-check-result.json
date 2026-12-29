@@ -1,0 +1,30 @@
+{
+  "pass": true,
+  "scope": "detached Python syntax/name, embedded JS parse, and synthetic positive/negative evidence gates only; NO browser or game claim",
+  "python_files": 2,
+  "unknown_globals": [],
+  "embedded_js_parse_checks": 18,
+  "synthetic_gates": {
+    "matched exact current keep receipt": true,
+    "stale sequence": true,
+    "not live": true,
+    "wrong map": true,
+    "unknown cell": true,
+    "different occupied cells": true,
+    "wrong authored marker": true,
+    "wrong triangle count": true,
+    "wrong keep": true,
+    "missing render row": true,
+    "native/displayed camera differ": true,
+    "same camera actual capture bracket": true,
+    "changed scale disallows same-camera capture bracket": true,
+    "actual zoom requires accepted camera request and native pose": true,
+    "no acknowledgement rejects": true,
+    "accepted unchanged camera rejects": true,
+    "other world input rejects": true,
+    "same-camera archived comparison": true,
+    "unequal camera archived comparison declines": true
+  },
+  "smoke_sha256": "c08b26ed975a109eec992ab1223a353de4cf95eac08aa0cbc23cb1d0ba6e270b",
+  "proof_sha256": "590aeed7040b862fa605f983b0b77a5260f91987984d5c57053ad3984e8ada5f"
+}

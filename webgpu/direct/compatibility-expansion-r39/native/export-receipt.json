@@ -1,0 +1,89 @@
+{
+  "actual_web_export_exit": 0,
+  "browser_rendered": false,
+  "export_log": {
+    "bytes": 211581,
+    "sha256": "b5e3476efc28d48533ddb22a290b2c95b15b5bfd1f6967d938438133b6ddfd51"
+  },
+  "full_export_replay_run": false,
+  "godot": {
+    "bytes": 138981968,
+    "sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+  },
+  "main_scene": "res://frontier_v37_food_access_view.tscn",
+  "native_proof": {
+    "bytes": 757,
+    "sha256": "60d5684d2e8f919606ddf9e47eb3af6a8be06a4685fdc4715aa03866a4a608d8"
+  },
+  "outputs": {
+    "frontier-six-r39.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-six-r39.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-six-r39.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-six-r39.html": {
+      "bytes": 5529,
+      "sha256": "c0f9a7ef7e73d71098e1e092c8dfcc6cb601cb39730eeb6f97e3ef34c6c7f3a3"
+    },
+    "frontier-six-r39.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-six-r39.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-six-r39.pck": {
+      "bytes": 58262604,
+      "sha256": "64faffd16ea5d4c3ea97d3c3db4e61ce1e70eebca3d251a3f63f0c750421c4e1"
+    },
+    "frontier-six-r39.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-six-r39.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  },
+  "private": true,
+  "schema": "vc-r39-private-six-render-bridge-export/1",
+  "source_pins": {
+    "frontier_r39_six_render_bridge.gd": {
+      "bytes": 4809,
+      "sha256": "55f17801928bf59f90c64f608647385baf2814e2d79afdbd9c3a56854b6cd9b7"
+    },
+    "frontier_r39_six_settlement_authority.gd": {
+      "bytes": 3922,
+      "sha256": "1f577cb18d5d217b84e57921018d63fd57e213b243689eff8eb83296211d0ddc"
+    },
+    "frontier_r39_six_stock_authority.gd": {
+      "bytes": 2779,
+      "sha256": "5c35fc17b183f36ec878ff46771f58b69028f6acfd21004c4c641a6e2f75f294"
+    },
+    "frontier_v37_food_access_view.gd": {
+      "bytes": 16175,
+      "sha256": "fc7e54b386a365da7862d1bfed83bcf89e722ac3ea28a57bcae1514716a680e0"
+    },
+    "r39_six_bridge_proof.gd": {
+      "bytes": 4509,
+      "sha256": "4d6b45790aec9c6ce29e71bef86599093c45f511388d19e2cd082b1e6aa50d02"
+    }
+  },
+  "source_replay_exact": true,
+  "template": {
+    "bytes": 9574223,
+    "sha256": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9"
+  },
+  "unchanged_active_4P": {
+    "bytes": 57983572,
+    "sha256": "76da90a818d737acc245372431afaefec2603c7ebba2c14532daf239c594effe"
+  }
+}
