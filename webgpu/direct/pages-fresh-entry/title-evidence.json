@@ -1,0 +1,90 @@
+{
+  "steps": [
+    {
+      "action": "open_maps",
+      "reason": "routed_existing_native_entry_button"
+    }
+  ],
+  "errors": [],
+  "private": true,
+  "webgpu_admission": false,
+  "host": {
+    "origin": "https://vc-host.test:18443",
+    "secure": true,
+    "isolation": false,
+    "sharedArrayBuffer": "undefined",
+    "crypto": true,
+    "qualification": {
+      "schema": "vc-r21-host-qualification/1",
+      "admitted": true,
+      "reasons": [],
+      "origin": "https://vc-host.test:18443",
+      "path": "/compatibility-expansion-r21.html",
+      "profile": "local-https-host-equivalent",
+      "secure_context": true,
+      "crypto_subtle": true,
+      "cross_origin_isolated": false,
+      "shared_array_buffer": false,
+      "actual_export_threads": false,
+      "service_worker_controlled": false,
+      "expected_backend": "webgl2",
+      "actual_backend_verified": false,
+      "public_rollout": false
+    }
+  },
+  "actual-main-menu": {
+    "visible": true,
+    "rows": [
+      {
+        "action": "open_maps",
+        "enabled": true,
+        "label": "城區攻防"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "城區攻防",
+        "disabled": false,
+        "width": 535.8125,
+        "height": 46,
+        "screen": true,
+        "hit": true
+      }
+    ]
+  },
+  "actual-map-menu": {
+    "visible": true,
+    "rows": [
+      {
+        "action": "open_civic",
+        "enabled": true,
+        "label": "大型城區\n2/4/6 人"
+      },
+      {
+        "action": "back",
+        "enabled": true,
+        "label": "返回"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "大型城區 2/4/6 人",
+        "disabled": false,
+        "width": 535.8125,
+        "height": 46,
+        "screen": true,
+        "hit": true
+      },
+      {
+        "text": "返回",
+        "disabled": false,
+        "width": 535.8125,
+        "height": 44,
+        "screen": true,
+        "hit": true
+      }
+    ]
+  },
+  "failure": "Page.wait_for_function: Timeout 60000ms exceeded.",
+  "pass": false
+}

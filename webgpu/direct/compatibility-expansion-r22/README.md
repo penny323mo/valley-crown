@@ -1,0 +1,22 @@
+# Valley & Crown R22 — cloud-only source candidate
+
+Exact R21 base manifest `06ce6c717e37f774f7912186ecef9903fe6573ff2abb307bc60c3d2aa61cfc8e`; R22 candidate manifest `6c02b019d6af863161f21a3bfc0f9e7669acb47ebc1c95b6614534c34ff88751`, 21 additive package files all JavaScript syntax checked. Native binary, save namespace, prior routes/settings unchanged. No public release in this source batch.
+
+- Native town centre heraldry: physical shields/upper tower arms, gilded ridge finials and crest, graded existing stone patina. 28,709 triangles (+640), original maps/masks/draws; market 8,072 (+360) raised wheat and scale carved guild signs, strict existing 21-cell footprint. R21 actual market admission bug corrected old 6,210 to exact R22 8,072 with R21/R17 nested provenance and strict fit checks. Four orientation geometry fixture PASS.
+- Ground relief uses normal detail only on actual admitted ground material; no changed native elevation/collision/fog. Irregular native woodland root transforms preserve full cell fit, 29/30 prior actual source transforms accepted in fixture; 3,456 new asymmetric iron-cleft geometry triangles verified strict native masks across four orientations; source rubble preserved.
+- Native worker woven roll and ties, braided-rush hat, folded field garments and axe/hammer/sickle appearance, leather cloak binding and brooches; exact pinned native original geometry/pose, joints, material/UV and existing draw. 8 source fixtures both factions. No new native action or hitbox.
+- Optional spatial 50×44px touch aid for actual rendered own main keep: only clear current inner cell and actual selected living own workers, one trusted physical pointerup native worldTap, no synthetic selection/repair authority. Acknowledges exact native status and cleared selection only, genuine repair remains native. 12 native-contract fixtures.
+- Tactical HUD brass/iron style, real native Roman Age I/II/III and visible research signal; three compact dispatch tabs 進階/軍備/民生. No invented queue or progress and original native controls preserved. 18 contract fixtures.
+- Digest-keyed HTTP cache only exact native pinned asset bytes (length and SHA validated every retrieval); source 20 reads 13,440,325 bytes, 18 unique URLs, no measured network savings. Static fallback bounds exact current mask checked every snapshot with cached geometry-only bounds, 120 fixtures 114 cache reuse. Actor retirement releases uniquely cloned bones/textures/mixers when actors disappear without disposing shared geometry/materials. 30 source clone cycles, no GPU transfer or phone measurement.
+
+Repro:
+`python apply.py /path/to/exact-r21-candidate`
+`python smoke_paid.py /path/to/r22-candidate/package /path/to/evidence --kind barracks`
+
+Separate additive Pages launcher tooling under ../pages-fresh-entry prepares the owner's fixed root and real native main-menu cinematic skin; local source/stage only.
+
+### Actual integrated R22 result
+
+One local named nonisolated HTTPS 4P Timber native PCK/WebGL2 SwiftShader run, true 18 visible native actors, 257 draws, missing=[] and no page errors. Opening native tick 2 exact same camera as R21 tick 3 (localized crop). Keep 28,709 triangles, exact regalia and existing geometry; two visible angular irregular mineral surfaces, 29 of 30 fit-checked root offsets actually rendered. 14 native worker field kits and 2 spear/2 bow physical costume refinements confirmed. Actual economy panel displayed three dispatch tabs and native Age I/Iron 24 / research reference budget 30 (shortfall 6). Actual digest-pinned asset path 18/18 verified 13,336,095 bytes, zero failures; no inferred HTTP/cache/GPU savings. Title-to-ready cloud 46.816s vs R21 37.606s uncontrolled; no acceleration claim.
+
+HOLD: the selected moving candidate worker4 was mode gather and actual clip carry_walk at tick56. A trusted tap at sampled position reached native tick62, accepted routed input but no unit selected. No paid construction or age/trade was sent. Root stopped this integrated run honestly. Next actual harness will require idle empty-handed actor, exclude all walk/run/carry clips and exact second fresh sample. The latest keep aid stricter underlying hit-test was integrated after the browser smoke; only runtime/compatibility-direct-own-keep-r22.mjs differs between smoked candidate 0dd39bd30b114440eafedd0ece2d2ac064b8c14689d64c025477e2c6736569e3 and final manifest. Final guard 12 source fixtures PASS; actual badge, new market and paid Age II remain unverified. No repeat browser or public deployment.

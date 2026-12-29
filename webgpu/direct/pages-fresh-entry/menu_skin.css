@@ -1,0 +1,68 @@
+/* Real native title controls, never fabricated options or hidden availability. */
+#vc-static-loading {
+  background:
+    linear-gradient(90deg,#07150eea 0%,#112118c2 37%,#101a122b 80%),
+    linear-gradient(0deg,#06120df5,#091a1422 65%),
+    #1b2b23 url("../vc-splash-keyart-5749d0bb507d.webp") 62% center/cover no-repeat !important;
+  text-align:left;justify-items:start;align-items:end;
+  padding: max(20px,env(safe-area-inset-top)) max(32px,env(safe-area-inset-right)) max(42px,env(safe-area-inset-bottom)) max(clamp(24px,7vw,92px),env(safe-area-inset-left));
+}
+#vc-static-loading>div {
+  width:min(535px,100%);max-width:100%;box-sizing:border-box;padding:10px 0 18px;background:none;border:0;border-radius:0;box-shadow:none;
+}
+#vc-static-loading h2 {font:750 clamp(30px,8vw,75px)/1.08 "Songti TC","Noto Serif TC",serif;text-shadow:0 3px 14px #000b;letter-spacing:.11em;color:#f1dfae;margin-bottom:18px}
+#vc-static-loading p {font:600 clamp(13px,1.7vw,18px)/1.5 system-ui;color:#dfd2ad;border-top:1px solid #bb9e5e88;padding-top:12px}
+.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) {
+  background:linear-gradient(90deg,#08150ee7 0%,#0e1e17b0 35%,#0a1b104a 75%),
+    linear-gradient(0deg,#08150ee9,#08150e16 65%),#122019 url("../vc-splash-keyart-5749d0bb507d.webp") 62% 48%/cover no-repeat;
+}
+.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"])::before {
+  background-image:none;opacity:1;background:radial-gradient(ellipse at 65% 42%,transparent 30%,#08120d5d 100%);
+}
+.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-shell {
+  max-width:1350px;grid-template-columns:minmax(155px,31%) minmax(0,1fr);
+  gap:clamp(15px,4vw,52px);padding-left:max(clamp(22px,6vw,78px),env(safe-area-inset-left));
+  padding-right:max(clamp(22px,5vw,70px),env(safe-area-inset-right));min-height:100%;
+}
+.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-brand{
+  background:none;border:0;padding:0 8px 0 0;box-shadow:none;text-align:left;align-self:center;
+}
+.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-brand>.vct-glyph,.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-brand>.vct-entry-medallion{
+  width:clamp(42px,7vw,75px);height:auto;aspect-ratio:1;margin:0 0 8px;border-radius:7px;box-shadow:0 2px 10px #0008;
+}
+.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-brand h1{
+  font-family:"Songti TC","Noto Serif TC",serif;font-size:clamp(26px,4.7vw,54px);line-height:1.13;letter-spacing:.065em;text-shadow:0 3px 0 #2a2518,0 5px 16px #000c;
+}
+.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-main{
+  border:none;border-left:1px solid #c8a4697c;border-radius:0;background:linear-gradient(90deg,#0b1914d9,#0b1914a0 85%,#0b191466);box-shadow:none;padding:clamp(10px,1.6vw,22px);
+}
+.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-heading{border-bottom:1px solid #b99d6275}
+.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-kicker{
+  border:0;background:none;padding:0;color:#ccba87;
+}
+.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-command-card{
+  background:linear-gradient(90deg,#1b2f24cb,#15291f9e);border:1px solid #a9956455;border-left:2px solid #a99564aa;border-radius:1px;box-shadow:0 2px 7px #0003;
+}
+.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-command-card[data-available="true"]{
+  background:linear-gradient(90deg,#4a583cda,#18352cd1);border-color:#cfb8797c;border-left-color:#edc881;
+}
+.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-command-card[data-available="false"]{
+  background:#16231ecf;border-left-color:#788175;
+}
+.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-primary:not(:disabled){
+  background:linear-gradient(#d7bc80,#a57c42);color:#221b0e;border:1px solid #f4d28c;border-radius:1px;
+}
+.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-native-note{color:#d4d0bb;line-height:1.4}
+@media(orientation:portrait){
+  .vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]){background:linear-gradient(0deg,#07150cf6,#101d16aa 56%,#0c1b1260),#15261a url("../vc-splash-keyart-5749d0bb507d.webp") 57% 38%/cover no-repeat}
+  .vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-shell{grid-template-columns:1fr;align-content:start;gap:14px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-brand{padding:5px 0;display:block}
+  .vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-brand>.vct-glyph,.vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-brand>.vct-entry-medallion{width:50px;float:left;margin:0 13px 4px 0}
+  .vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-brand::after{content:"";display:block;clear:both}
+  .vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-main{padding:10px 9px}
+}
+@media(max-height:460px) and (orientation:landscape){
+ .vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-shell{gap:13px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ .vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-main{padding:7px 8px}
+ .vct-root:is([data-actual-new-title="true"],[data-actual-new-entry="true"]) .vct-brand h1{font-size:clamp(23px,4.2vw,40px)}
+}

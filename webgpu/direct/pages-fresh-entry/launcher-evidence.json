@@ -1,0 +1,50 @@
+{
+  "scope": "cloud-local mock publish endpoint and real native title-only browser; no Pages deployment or device claims",
+  "launcher_fixture": {
+    "checks": [
+      "stage-pointer-asset-closed-shared-byte-change",
+      "cached-root-auto-new-version",
+      "historical-alias-auto-new-version",
+      "503-no-stale-fallback",
+      "invalid-foreign-pointer-no-navigation",
+      "retry-recovers"
+    ],
+    "passed": 6,
+    "failed": 0
+  },
+  "art": {
+    "original_illustration": true,
+    "bytes": 196308,
+    "sha256": "5749d0bb507dba4dabae093115ba412deca5db65339a1c26618ed02c4d96a4f5"
+  },
+  "actual_native_title_receipt_sha256": "c8976e35bd0d9df41358eef7bfe186f777c4e6ae9acd580bd399fc6d97bdb567",
+  "images": {
+    "actual-splash-portrait.png": "e01cb372086927b2f59d5086fb92ef54dcc069aa20da33ec766186c26895450d",
+    "actual-splash-landscape.png": "60f3cab8194688fc786b07e5a86f0eb4dee13e5109210c48f546279ac9362cd3",
+    "actual-main-menu.png": "0921e8606cf5e936349a3da2cfe7526fa0ca74b927885abe2a9c6335bd950d50",
+    "actual-map-menu.png": "4c391ccad26985f2d2d184d0e7f5e35e862d849d030d491376838146985d87c7"
+  },
+  "r21_exact_source_staging": {
+    "source_manifest_sha256": "06ce6c717e37f774f7912186ecef9903fe6573ff2abb307bc60c3d2aa61cfc8e",
+    "source_commit": "8ecb82a27df7ccc8638fba5e0400f4b51606f693",
+    "latest_pointer": {
+      "entry": "play/compatibility-expansion-r21.html",
+      "entry_sha256": "eb844367c86f5d8f1cc71dea23e57e2947ed85ceb065ff47af109ed587ecea24",
+      "release": "r21",
+      "schema": "valley-crown-latest/1",
+      "source_manifest_sha256": "06ce6c717e37f774f7912186ecef9903fe6573ff2abb307bc60c3d2aa61cfc8e"
+    },
+    "historical_aliases": [
+      "builds/vc-e34dd7caadc3/index.html",
+      "play/compatibility-expansion-r15.html"
+    ],
+    "native_pck_sha256": "0616db4e0882823b6ba0ee48b5330f28af03edc60d1f8c1f2cf00d5dfdc5c344",
+    "native_wasm_sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6",
+    "save_namespace": "vc-three-v1",
+    "staged_file_count_excluding_receipt": 1192,
+    "staged_payload_bytes_excluding_receipt": 170394504,
+    "receipt_sha256": "f6ea26b32d739a9b2a0e6b3a1274ff109e22ac78688a98e1a157d722875ad5b5",
+    "prior_published_shared_resource_checks_pass": true,
+    "public_deploy": false
+  }
+}
