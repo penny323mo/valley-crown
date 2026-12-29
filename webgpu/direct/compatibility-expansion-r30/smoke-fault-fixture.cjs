@@ -1,0 +1,17 @@
+
+const assert=require("node:assert/strict"),vm=require("node:vm");
+let id=0, callbacks=new Map(), t=0, ext=0, other=0, native=0;
+const W={requestAnimationFrame:cb=>{callbacks.set(++id,cb);return id},cancelAnimationFrame:x=>callbacks.delete(x)};
+const ctx=vm.createContext({window:W,performance:{now:()=>t},console, native:()=>native++, other:()=>other++, external:()=>ext++});
+function frame(){const work=[...callbacks];callbacks.clear();t+=16;work.forEach(([id,cb])=>cb.call(W,t))}
+vm.runInContext("(()=>{\n 'use strict';\n const realRAF=window.requestAnimationFrame.bind(window),realCancel=window.cancelAnimationFrame.bind(window);\n const deferred=new Map(), admittedCallbacks=new WeakSet(), deniedCallbacks=new WeakSet();let blocked=false,starts=0,stops=0,matched=0,invoked=0,withheld=0;\n let pausedAt=null,releasedAt=null;\n const counters=()=>({blocked,starts,stops,matched,invoked,withheld,pausedAt,releasedAt,\n                        externalOnly:true,actualClock:true,nativeModelMutation:false,leaseMutation:false});\n window.requestAnimationFrame=function(fn){\n   if(typeof fn!=='function'||fn.name!=='render'||deniedCallbacks.has(fn))return realRAF(fn);\n   if(!admittedCallbacks.has(fn)){\n      if(!(new Error().stack||'').includes('compatibility-expansion-r30-integrate.mjs')){deniedCallbacks.add(fn);return realRAF(fn)}\n      admittedCallbacks.add(fn);\n   }\n   matched++;\n   let firstId;\n   const deliver=function(ts){\n      if(blocked){withheld++;deferred.set(firstId,realRAF(deliver));return;}\n      deferred.delete(firstId);invoked++;return fn.call(this,ts);\n   };\n   firstId=realRAF(deliver);deferred.set(firstId,firstId);return firstId;\n };\n window.cancelAnimationFrame=function(id){\n   if(deferred.has(id)){const pending=deferred.get(id);deferred.delete(id);realCancel(pending);return;}\n   return realCancel(id);\n };\n Object.defineProperty(window,'__vcR30ControlledRAF',{configurable:false,writable:false,value:Object.freeze({\n   pause(){if(blocked||starts||matched<1||invoked<1)throw Error('R30 exact external render callback not eligible');blocked=true;starts++;pausedAt=performance.now();return counters()},\n   release(){if(blocked){blocked=false;stops++;releasedAt=performance.now()}return counters()},\n   read:counters\n })});\n})()",ctx,{filename:"r30-browser-init.js"});
+vm.runInContext("window.addExt=()=>window.requestAnimationFrame(function render(){external()});",ctx,{filename:"compatibility-expansion-r30-integrate.mjs"});
+vm.runInContext("window.addOther=()=>window.requestAnimationFrame(function render(){other()}); window.addNative=()=>window.requestAnimationFrame(function nativeFrame(){native()});",ctx,{filename:"native.js"});
+W.addExt();W.addOther();W.addNative();frame();
+assert.equal(ext,1);assert.equal(other,1);assert.equal(native,1);
+assert.equal(W.__vcR30ControlledRAF.read().matched,1);assert.equal(W.__vcR30ControlledRAF.read().invoked,1);
+W.__vcR30ControlledRAF.pause();W.addExt();W.addOther();W.addNative();
+frame();frame();assert.equal(ext,1);assert.equal(other,2);assert.equal(native,2);
+assert.equal(W.__vcR30ControlledRAF.read().withheld,2);W.__vcR30ControlledRAF.release();
+frame();assert.equal(ext,2);assert.equal(W.__vcR30ControlledRAF.read().starts,1);assert.equal(W.__vcR30ControlledRAF.read().stops,1);
+assert.throws(()=>W.__vcR30ControlledRAF.pause());console.log("R30 scheduler shim fixture PASS, external-only delay; native/other callbacks unaffected; not real GPU/hold proof");

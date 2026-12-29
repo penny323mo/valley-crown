@@ -1,0 +1,60 @@
+{
+  "manifest": {
+    "bytes": 250803,
+    "sha256": "ff9c99c18465f1b7c4f2ce364caadc697f34cf9038a6e70b2c3d5b6db494a66e"
+  },
+  "added": {
+    "assets/current-native-recovery-r30/QUALIFICATION.json": {
+      "bytes": 2694,
+      "sha256": "789ea72dbcb166a04e3e407803f312b11f80b0c1df82d77c8c83204bf66b4f16"
+    },
+    "compatibility-expansion-r30.html": {
+      "bytes": 9044,
+      "sha256": "0db88af2bfa986a7d0d085cdb1bb18559c499028850cc75c7c3b8e6984d4a333"
+    },
+    "recovery-r30-3f245f13a5e0fa75.pck": {
+      "bytes": 57983476,
+      "sha256": "3f245f13a5e0fa7530b8b5924828d136c39cde83421ad3d51607852c3395c14c"
+    },
+    "runtime/compatibility-expansion-r30-console.mjs": {
+      "bytes": 58910,
+      "sha256": "1887e0be5ad59da2717712f4a4c33d49906f5d3ef5f40f20bdfacbcc6ac1812d"
+    },
+    "runtime/compatibility-expansion-r30-integrate.mjs": {
+      "bytes": 27312,
+      "sha256": "aab931fde66c376b4c23b45d60a7a077b55762bcb79aaaf55417cac9ccf2c065"
+    },
+    "runtime/compatibility-expansion-r30-scene.mjs": {
+      "bytes": 92343,
+      "sha256": "eab23d0da779e5d828b0591cb24a7897f01b41ae8f503c04331bfe41528ccbdc"
+    },
+    "runtime/compatibility-native-recovery-host-r30.mjs": {
+      "bytes": 3979,
+      "sha256": "a8f645fc68fa46c37f07f4694ab42a76c111093082ff755847e43169fb4e5b3d"
+    },
+    "runtime/compatibility-software-frame-gate-r30.mjs": {
+      "bytes": 2861,
+      "sha256": "1c4aac9f2ce54bdb1b446fe89a701bac8cd735a7e52d958e22d60e0822bbe1ff"
+    },
+    "runtime/contextual-command-r30.css": {
+      "bytes": 4135,
+      "sha256": "38c8a4170ce63801840f282478d0c8859b70935f9fb1f7612886803f6562ea7d"
+    },
+    "runtime/contextual-command-r30.mjs": {
+      "bytes": 4452,
+      "sha256": "fa572d1acd285ff3cc151590d33fbfdeedd855d2ec062065463697e832f3b729"
+    },
+    "vc-compat-expansion-r30-launch.js": {
+      "bytes": 138088,
+      "sha256": "b4a2a76b21365b2d99750827ad499ff89e170af3256a3c76d239cda685ba7e78"
+    },
+    "vc-compatibility-r30-host.js": {
+      "bytes": 3132,
+      "sha256": "1d8de7328b3d201333bb6efe8fac35f17ec6927529cab740fcb559f3d7b4be14"
+    },
+    "vc-static-config-r30.js": {
+      "bytes": 34131,
+      "sha256": "b7e7c1ca6a848f9f12af7d58610e419073c4ebcdaaaf38dff819af10429b4d14"
+    }
+  }
+}

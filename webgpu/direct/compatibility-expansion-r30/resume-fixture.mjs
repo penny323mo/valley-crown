@@ -1,0 +1,37 @@
+/** Narrow R30 actual transformed host source contract fixture; mocked GPU/DOM/native authority, no live-renderer or browser admission claim. */
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const q=readFileSync(process.argv[2]||'/tmp/vc-r30-work/resume-launch-test.js','utf8');
+const slice=(a,b)=>{const x=q.indexOf(a),y=q.indexOf(b,x);assert(x>=0&&y>x);return q.slice(x,y)};
+const code=slice("const DRAW_PROFILE=", "const makeStaticEntryTitle=");
+const doc={visibilityState:"visible"};let wall=100;
+const {createNativeDrawLease,verifier}=new Function("document","performance",code+"\nreturn {createNativeDrawLease,verifier:r30RecoveryVerifier};")(doc,{now:()=>wall});
+const PROFILE="r29-viewport-safe-resume-v1";
+const makeHeld=(sequence=20,generation=1,ready=true)=>({active:true,paused:true,input_allowed:false,session:1,tick:12,sequence,hud:{lifecycle_state:"paused",lifecycle_commands:[{action:"resume_external_renderer",token:"lifecycle:1:generation:"+generation}]},native_viewport_recovery:{profile:PROFILE,hold:true,actual_paused:true,actual_tick:12,actual_hold_tick:12,actual_native_battle_attached:true,actual_viewport_disable_3d:true,actual_old_battle_fallback_forbidden:true,automatic_save:false,automatic_return:false,actual_model_identity:"-123",generation,challenge_sequence:10,resume_ready:ready}});
+const h=makeHeld(),evidence={status:"PRIVATE_PLAYABLE_RENDERER_RESEARCH",session:1,sequence:20,missing:[],actual_backend:"webgl2"};
+let current=h;const host={protocol:"vc-crossroads-render/1",enabled:true,native_viewport_3d_profile:PROFILE};
+const lease=createNativeDrawLease(host,{readCurrent:()=>current});lease.preload(1);
+const completion=(submission_id=1,other={})=>({actualGpuComplete:true,session:1,sequence:20,generation:1,visible:true,submission_id,...other});
+const input=(x={})=>({heldAtStart:h,currentHeld:current,renderedHeld:h,evidence,frameCompletion:completion(),visible:true,...x});
+let n=0;function check(x,label){assert(x,label);n++;}
+check(!lease.presentRecovery(input({visible:false})),"invisible rejected");
+check(!lease.presentRecovery(input({frameCompletion:completion(1,{actualGpuComplete:false})})),"uncompleted rejected");
+check(!lease.presentRecovery(input({frameCompletion:completion(1,{generation:2})})),"generation mismatch rejected");
+check(!lease.presentRecovery(input({currentHeld:makeHeld()})),"stale snapshot reference rejected");
+doc.visibilityState="hidden";check(!lease.presentRecovery(input()),"hidden page rejected");doc.visibilityState="visible";
+const r=lease.presentRecovery(input());
+check(r?.heartbeat===1&&r.generation===1&&host.native_draw_state==="presented"&&host.native_recovery_frame===r,"atomic exact visible lease");
+check(!lease.presentRecovery(input())&&host.native_draw_heartbeat===1,"duplicate GPU submission cannot renew");
+check(!verifier.explicitRecoveryResumeToken(h,r,{isTrusted:false}),"untrusted gesture rejected");
+check(verifier.readyToken(h,r)==="lifecycle:1:generation:1","current exact token projected");
+check(!verifier.readyToken(makeHeld(21,2),r),"new hold challenge invalidates token");
+check(!verifier.readyToken(makeHeld(21,1,false),r),"native readiness required");
+check(verifier.explicitRecoveryResumeToken(h,r,{isTrusted:true})==="lifecycle:1:generation:1","trusted exact token path");
+wall+=2801;check(lease.recoveryReceipt()===null,"stale visible receipt not usable");
+const r2=lease.presentRecovery(input({frameCompletion:completion(2)}));check(r2?.heartbeat===2,"new completed frame, same held sequence, actual new lease");
+lease.native("failed");check(lease.recoveryReceipt()===null&&host.native_draw_heartbeat===2&&!host.native_recovery_frame,"static hold preserves heartbeat floor, clears receipt");
+const r3=lease.presentRecovery(input({frameCompletion:completion(3)}));check(r3?.heartbeat===3,"fresh unique completion after native hold");
+const normal={...h,paused:false,input_allowed:true};check(lease.present(normal,evidence,true)&&lease.recoveryReceipt()===null&&host.native_draw_heartbeat===4,"ordinary real frame clears held wire receipt");
+check(!lease.presentRecovery(input({frameCompletion:completion(3)})),"completed frame cannot replay after ordinary draw");
+const wrong={protocol:"vc-crossroads-render/1",enabled:true,native_viewport_3d_profile:"r268-viewport-safe-title-recovery-v1"};const l2=createNativeDrawLease(wrong,{readCurrent:()=>current});check(!l2.presentRecovery(input()),"legacy profile cannot recover");
+console.log(JSON.stringify({checks:n,failures:0,fixture:"R30 lease and native token contract; mocks only, no actual GPU or browser claim"}));

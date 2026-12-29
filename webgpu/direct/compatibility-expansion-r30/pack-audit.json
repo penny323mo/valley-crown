@@ -1,0 +1,84 @@
+{
+  "actual_browser_recovery_pending": true,
+  "added_entries": [],
+  "all_22_notice_payloads_exact": true,
+  "all_46_scene_payloads_exact": true,
+  "all_other_1759_payloads_exact": true,
+  "cache_application": {
+    "bytes": 53339,
+    "sha256": "585aad1a92ea611030f17234c93d24513e8ed3e275e932afbeac74553bb7ffc0"
+  },
+  "changed_entries": {
+    "frontier_v15_civic_crossroads_product_landscape_view.gdc": {
+      "new": {
+        "bytes": 33617,
+        "sha256": "6466da8f17d411dbe7a9ab090efbdefac0687b44877b5859d9e8b39394a996ba"
+      },
+      "old": {
+        "bytes": 30878,
+        "sha256": "edeedd4c313a905e193231c32a3956db9ce01fe09e4a04253ea4e0e33d85da59"
+      }
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gdc": {
+      "new": {
+        "bytes": 54599,
+        "sha256": "fc26311fc5396ad3f532ed5bd97a1c93fac93b0c1e4bd1b66143178e8c6f86dd"
+      },
+      "old": {
+        "bytes": 54146,
+        "sha256": "a9f191b168d808094c05caf61a10d162b3a3db92753fb52d3ab9c6fc274e6ad7"
+      }
+    }
+  },
+  "compiler_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "compiler_version": "4.6.3.stable.official.7d41c59c4",
+  "container_exact_delta_offsets": true,
+  "entry_count": 1761,
+  "export_command": "godot --headless --path <exact current project> --export-pack Web <out>/index.pck",
+  "export_exit": 0,
+  "export_log": {
+    "bytes": 200057,
+    "sha256": "6f470161e96fd220a7f1c1b357cbfe8070b26c91d10a052fb0e10237919fae3a"
+  },
+  "missing_entries": [],
+  "no_export_script_or_parse_error": true,
+  "notice_block_final": [
+    57565616,
+    57728976
+  ],
+  "notice_block_old": [
+    57562416,
+    57725776
+  ],
+  "notice_order_may_differ": true,
+  "old_pack": {
+    "bytes": 57980276,
+    "sha256": "0616db4e0882823b6ba0ee48b5330f28af03edc60d1f8c1f2cf00d5dfdc5c344"
+  },
+  "pack": {
+    "bytes": 57983476,
+    "sha256": "3f245f13a5e0fa7530b8b5924828d136c39cde83421ad3d51607852c3395c14c"
+  },
+  "pack_qualification_tool": {
+    "bytes": 9794,
+    "sha256": "04152e5e8c2c11bf077325abd44648e0c48a14bb7c2bf0cf826d52065d85466a"
+  },
+  "publish": false,
+  "source_manifest_sha256": "1b024fdee80f0c8b02f6cbdae8140f218b031750c535118f44af178b315d824e",
+  "source_rows": 1768,
+  "status": "PASS_EXACT_CURRENT_PCK_TWO_GDC_ONLY_PRIVATE_RESEARCH",
+  "typed_mesh_diff_fixture": {
+    "bytes": 2340,
+    "sha256": "03b2d9388bb48d0d4a4af47eb6b1d81e5e4d13b81ba320a17da36005c0a87c99"
+  },
+  "typed_mesh_diff_log": {
+    "bytes": 1715,
+    "sha256": "908f2835b07cedd23df604f7285cd512e97476b210b2ba972f915d7b272366d4"
+  },
+  "uid_bytes_and_mapping_exact": true,
+  "uid_count": 849,
+  "web_template_exact_member": {
+    "bytes": 9574223,
+    "sha256": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9"
+  }
+}
