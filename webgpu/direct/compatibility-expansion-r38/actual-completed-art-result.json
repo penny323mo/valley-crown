@@ -1,0 +1,3351 @@
+{
+  "actual_capture_checkpoints": {
+    "actual-r38-completed-barracks.png": {
+      "active_after": true,
+      "actual_screenshot": true,
+      "after": {
+        "canvas": {
+          "bottom": 390,
+          "height": 390,
+          "left": 0,
+          "right": 844,
+          "top": 0,
+          "width": 844,
+          "x": 0,
+          "y": 0
+        },
+        "displayed": {
+          "active": true,
+          "bank": [
+            195,
+            88,
+            72
+          ],
+          "camera": {
+            "basis": [
+              [
+                0.707106828689575,
+                0,
+                0.707106828689575
+              ],
+              [
+                0.499999970197678,
+                0.707106828689575,
+                -0.499999970197678
+              ],
+              [
+                -0.5,
+                0.70710676908493,
+                0.5
+              ]
+            ],
+            "far": 360,
+            "focus": [
+              60.3111534118652,
+              0,
+              -6.3281888961792
+            ],
+            "keep_aspect": 1,
+            "logical_rect": [
+              0,
+              0,
+              1168,
+              540
+            ],
+            "near": 0.0500000007450581,
+            "orthographic_size": 29,
+            "position": [
+              34.1482009887695,
+              37,
+              19.8347625732422
+            ]
+          },
+          "hold": false,
+          "inputAllowed": true,
+          "paused": false,
+          "seat": 0,
+          "sequence": 626,
+          "session": 1,
+          "site": {
+            "cell": [
+              62,
+              -10
+            ],
+            "done": true,
+            "footprint": [
+              [
+                61,
+                -12
+              ],
+              [
+                62,
+                -12
+              ],
+              [
+                63,
+                -12
+              ],
+              [
+                60,
+                -11
+              ],
+              [
+                61,
+                -11
+              ],
+              [
+                62,
+                -11
+              ],
+              [
+                63,
+                -11
+              ],
+              [
+                64,
+                -11
+              ],
+              [
+                60,
+                -10
+              ],
+              [
+                61,
+                -10
+              ],
+              [
+                62,
+                -10
+              ],
+              [
+                63,
+                -10
+              ],
+              [
+                64,
+                -10
+              ],
+              [
+                60,
+                -9
+              ],
+              [
+                61,
+                -9
+              ],
+              [
+                62,
+                -9
+              ],
+              [
+                63,
+                -9
+              ],
+              [
+                64,
+                -9
+              ],
+              [
+                61,
+                -8
+              ],
+              [
+                62,
+                -8
+              ],
+              [
+                63,
+                -8
+              ]
+            ],
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "selected": false,
+            "team": 0,
+            "world": [
+              52.7000007629395,
+              0,
+              -8.5
+            ],
+            "yaw": -1.57079637050629
+          },
+          "tick": 302
+        },
+        "fatal": false,
+        "native": {
+          "active": true,
+          "bank": [
+            195,
+            88,
+            72
+          ],
+          "camera": {
+            "basis": [
+              [
+                0.707106828689575,
+                0,
+                0.707106828689575
+              ],
+              [
+                0.499999970197678,
+                0.707106828689575,
+                -0.499999970197678
+              ],
+              [
+                -0.5,
+                0.70710676908493,
+                0.5
+              ]
+            ],
+            "far": 360,
+            "focus": [
+              60.3111534118652,
+              0,
+              -6.3281888961792
+            ],
+            "keep_aspect": 1,
+            "logical_rect": [
+              0,
+              0,
+              1168,
+              540
+            ],
+            "near": 0.0500000007450581,
+            "orthographic_size": 29,
+            "position": [
+              34.1482009887695,
+              37,
+              19.8347625732422
+            ]
+          },
+          "hold": false,
+          "inputAllowed": true,
+          "paused": false,
+          "seat": 0,
+          "sequence": 628,
+          "session": 1,
+          "site": {
+            "cell": [
+              62,
+              -10
+            ],
+            "done": true,
+            "footprint": [
+              [
+                61,
+                -12
+              ],
+              [
+                62,
+                -12
+              ],
+              [
+                63,
+                -12
+              ],
+              [
+                60,
+                -11
+              ],
+              [
+                61,
+                -11
+              ],
+              [
+                62,
+                -11
+              ],
+              [
+                63,
+                -11
+              ],
+              [
+                64,
+                -11
+              ],
+              [
+                60,
+                -10
+              ],
+              [
+                61,
+                -10
+              ],
+              [
+                62,
+                -10
+              ],
+              [
+                63,
+                -10
+              ],
+              [
+                64,
+                -10
+              ],
+              [
+                60,
+                -9
+              ],
+              [
+                61,
+                -9
+              ],
+              [
+                62,
+                -9
+              ],
+              [
+                63,
+                -9
+              ],
+              [
+                64,
+                -9
+              ],
+              [
+                61,
+                -8
+              ],
+              [
+                62,
+                -8
+              ],
+              [
+                63,
+                -8
+              ]
+            ],
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "selected": false,
+            "team": 0,
+            "world": [
+              52.7000007629395,
+              0,
+              -8.5
+            ],
+            "yaw": -1.57079637050629
+          },
+          "tick": 304
+        },
+        "nativeFallback": false,
+        "render": {
+          "backend": "webgl2",
+          "missing": [],
+          "row": {
+            "actual_candidate_full_current_triangle_sat": true,
+            "actual_candidate_uniform_scale": 1,
+            "actual_current_occupied_cells": 21,
+            "actual_full_triangle_sat": true,
+            "actual_materials": [
+              "dark",
+              "daub",
+              "oak",
+              "shingle",
+              "wood",
+              "stone",
+              "ashlar",
+              "wardenCloth"
+            ],
+            "actual_paid_barracks_mass": {
+              "actual_original_mature_garrison": {
+                "actual_arch_segments": 12,
+                "actual_connected_court_joins": 4,
+                "actual_current_full_triangle_sat": true,
+                "actual_distinct_draw_materials": 8,
+                "actual_legacy_native_source_geometry_reused": false,
+                "actual_materials": {
+                  "ashlar": {
+                    "actual_shared_licensed_stone_diffuse_normal_arm": true,
+                    "existing_texture_ownership_unchanged": true,
+                    "normal_strength": 0.37,
+                    "original_normal_map_shared": true,
+                    "original_stone_map_shared": true,
+                    "physical_attached_trim": true
+                  },
+                  "dark": {
+                    "actual_source_material": "dark_l1",
+                    "basecolor": false,
+                    "metalness_map": false,
+                    "normal": false,
+                    "roughness": false,
+                    "source_pbr_material_not_edited": true
+                  },
+                  "daub": {
+                    "actual_source_material": "daub_l1",
+                    "basecolor": true,
+                    "metalness_map": true,
+                    "normal": true,
+                    "roughness": true,
+                    "source_pbr_material_not_edited": true
+                  },
+                  "oak": {
+                    "actual_source_material": "oak_l1",
+                    "basecolor": true,
+                    "metalness_map": true,
+                    "normal": true,
+                    "roughness": true,
+                    "source_pbr_material_not_edited": true
+                  },
+                  "shingle": {
+                    "actual_source_material": "shingle_l1",
+                    "basecolor": true,
+                    "metalness_map": true,
+                    "normal": true,
+                    "roughness": true,
+                    "source_pbr_material_not_edited": true
+                  },
+                  "stone": {
+                    "actual_scanned_diffuse_normal_arm": true,
+                    "actual_source_manifest_sha256": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+                    "pins": {
+                      "arm": [
+                        "texture-512x512-eb2cd73e6842f6fb832abb31c9e1c50c8a3498824d026e07ffab791eb8f65749.png",
+                        534288,
+                        "3fd9b799b7ed6e719924b75d301a277541280a121064b521f67015e4c90d20d3",
+                        false
+                      ],
+                      "diff": [
+                        "texture-512x512-d76b47bdbc1cebdab9f3d4e0a2702e605aca74cb95fe6d3dad813354b76c0604.png",
+                        618075,
+                        "0703c22d1e912c7bb7a53b055fffd40c8873421a88e35b934ca9a5fcf887b19d",
+                        true
+                      ],
+                      "normal": [
+                        "texture-512x512-c9b06df201760153718e835cc8dae7bbd66089b81cd752309b386cbcd70756b9.png",
+                        639457,
+                        "eee3a3da616b0e712e02466ce07e016fc7b0057d13ee7465988a03a37fbeceb5",
+                        false
+                      ]
+                    }
+                  },
+                  "wardenCloth": {
+                    "copied_heraldry": false,
+                    "external_texture": false,
+                    "gameplay_flag": false,
+                    "original_authored_vertex_pigment": true,
+                    "original_fabric_geometry": true
+                  },
+                  "wood": {
+                    "actual_source_material": "wood_l1",
+                    "basecolor": true,
+                    "metalness_map": true,
+                    "normal": true,
+                    "roughness": true,
+                    "source_pbr_material_not_edited": true
+                  }
+                },
+                "actual_max_world_y": 4.460000038146973,
+                "actual_original_gatehouse_precinct": {
+                  "actualCentralClearGalleryLane": 1.08,
+                  "actualConnectedUpperGuardRoom": true,
+                  "actualCoveredSideGalleries": 2,
+                  "actualExistingGateAndCourtGroundSourcePreserved": true,
+                  "actualGateRoofPlanes": 2,
+                  "actualGateRoofTiles": 76,
+                  "actualNoNewModelEntitiesOrCapacity": true,
+                  "actualOriginalDrillHallRoofRetained": false,
+                  "actualOriginalGateOpening": 0.84,
+                  "actualPreservedArchSegments": 12,
+                  "actualR12OakGutters": 8,
+                  "actualR12OriginalFoldedGateStandards": 2,
+                  "actualR12OverlappingGalleryTiles": 36,
+                  "actualR12SourceTextureAndTerrainFootprintPreserved": true,
+                  "actualR12StoneCourtPavers": 15,
+                  "actualR12StructuralButtresses": 6,
+                  "actualR21GarrisonMasonry": {
+                    "actualAddedTriangles": 320,
+                    "actualAttachedMasonryChimneys": 1,
+                    "actualCommercialTerracottaVersusMilitarySlate": true,
+                    "actualHollowClayFluePots": 2,
+                    "actualNativeFootprintUnchanged": true,
+                    "actualNoNewMaterialDraws": true,
+                    "actualOriginalClearLane": 1.08,
+                    "actualOriginalGateOpening": 0.84,
+                    "actualStoneGateCorniceCorbels": 5
+                  },
+                  "actualR24FunctionalMilitary": {
+                    "actualCentralClearGalleryLane": 1.08,
+                    "actualGalleryStorageBenches": 4,
+                    "actualNativeTwentyOneCellsUnchanged": true,
+                    "actualNoNewMaterialDraws": true,
+                    "actualOriginalGateOpening": 0.84,
+                    "actualSlopedStoneDripSills": 4,
+                    "actualUpperTimberPosts": 8
+                  },
+                  "actualR31MilitaryEmblems": {
+                    "actualAddedTriangles": 75,
+                    "actualAttachedPaintedShieldSigns": 3,
+                    "actualDistinctMaterialBuckets": 8,
+                    "actualGradedVertices": 19110,
+                    "actualNativeFootprintAndGameplayUnchanged": true,
+                    "actualNoAdditionalTextureFetches": true,
+                    "actualNoNewMaterialDraws": true,
+                    "actualOriginalGateAndWindowOpeningsUnchanged": true,
+                    "actualRoofPalette": "weathered clay-tile warm ochre contrasted with civic blue-gray slate",
+                    "actualSourceGeometryAndMaterialTextureObjectsPreserved": true,
+                    "actualSpearInsigniaArtOnly": true
+                  },
+                  "actualR37ArmouryCraft": {
+                    "actualAddedTriangles": 148,
+                    "actualAttachedUpperBraces": 6,
+                    "actualMaterialBuckets": 8,
+                    "actualNative21CellsUnchanged": true,
+                    "actualNoGameplayCapacity": true,
+                    "actualNoNewTextureFetches": true,
+                    "actualOriginalAttachedHallDripMoulds": 4,
+                    "actualWarmFiredRoofGradedVertices": 4128
+                  },
+                  "actualR38GarrisonEntrance": {
+                    "actualAddedTriangles": 372,
+                    "actualDressedArchVoussoirs": 12,
+                    "actualDressedJambBlocks": 10,
+                    "actualNativeTwentyOneCellsUnchanged": true,
+                    "actualNoNewDraws": 0,
+                    "actualNoNewTextureFetches": 0,
+                    "actualPreservedGateOpeningMetres": 0.84,
+                    "actualR37GeometryRetained": true,
+                    "actualSculptedStoneWindowHoods": 2,
+                    "actualTowerCornerQuoins": 14
+                  },
+                  "actualR8MonitorPeak": 4.136,
+                  "actualR8OriginalFootprintAndGatePreserved": true,
+                  "actualR8PhysicalMainSlatePieces": 168,
+                  "actualR8PhysicalMonitorSlatePieces": 54,
+                  "actualR8RebuiltDrillHallRoof": true,
+                  "actualR8RidgeMonitorOpenings": 6,
+                  "actualRetiredIndependentPyramidRoofs": 2,
+                  "actualUpperRoomOpenings": 10
+                },
+                "actual_selectable_entities_added": 0,
+                "actual_source_material_donor_sha256": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+                "actual_source_stone_manifest_sha256": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+                "actual_structural_detail": {
+                  "actualR12AddedDrawMaterialBuckets": 0,
+                  "actualR12NewTextureFetches": 0,
+                  "actualR12WeatheredSourceMaterialBuckets": 5,
+                  "actual_folded_cloth_signs": 2,
+                  "actual_prior_toy_roofs_retired": 2,
+                  "actual_rafter_tails": 12,
+                  "actual_segmented_ridge_caps": 8,
+                  "actual_tower_finials": 0,
+                  "ashlar_uv_repeats_per_m": 0.56,
+                  "gable_structural_braces_per_face": 7,
+                  "new_material_families": 8,
+                  "new_triangles": 7273,
+                  "old_material_families": 6,
+                  "old_stone_uv_repeats_per_m": 0.76,
+                  "old_triangles": 1330,
+                  "source_photo_and_geometry_authority_unchanged": true,
+                  "stone_uv_repeats_per_m": 0.39
+                },
+                "footprint_authority_unchanged": true,
+                "gameplay_capacity_added": 0,
+                "layout": {
+                  "court": {
+                    "front": 1.98,
+                    "height": 1.15,
+                    "rear": 0.22,
+                    "sideWalls": [
+                      -1.16,
+                      1.16
+                    ]
+                  },
+                  "galleries": {
+                    "depth": [
+                      0.28,
+                      1.27
+                    ],
+                    "innerEdge": 0.54,
+                    "outerEdge": 1.2
+                  },
+                  "gate": {
+                    "archBase": 1.12,
+                    "archRise": 0.42,
+                    "archSegments": 12,
+                    "depth": 0.24,
+                    "opening": 0.84
+                  },
+                  "gatehouse": {
+                    "bridgeFloor": 1.82,
+                    "clearOriginalGate": 0.84,
+                    "depth": 0.94,
+                    "roofRidge": 3.25,
+                    "upperEave": 2.62,
+                    "width": 2.42
+                  },
+                  "hall": {
+                    "bounds": [
+                      -1.08,
+                      1.08,
+                      -1.99,
+                      0.22
+                    ],
+                    "eave": 2.48,
+                    "ridge": 3.48
+                  },
+                  "materialFamilies": [
+                    "stone",
+                    "daub",
+                    "oak",
+                    "wood",
+                    "shingle",
+                    "dark",
+                    "ashlar",
+                    "wardenCloth"
+                  ],
+                  "towers": {
+                    "centers": [
+                      -0.84,
+                      0.84
+                    ],
+                    "depth": [
+                      1.22,
+                      1.98
+                    ],
+                    "height": 2.28
+                  }
+                },
+                "original_authored_geometry": true,
+                "original_authored_triangles": 7273,
+                "previous_original_complete_barracks_triangles": 4856,
+                "profile": "original Warden connected upper gatehouse, covered muster galleries and fortified training hall, broad physical masonry courses, dressed block trim, timber gable joinery, thick fascia/rafter ends, segmented ridge cap, and restrained original folded cloth sign, warm fired roof, masonry drip moulds, upper hall joinery, sculpted arch ring and exterior tower quoins",
+                "public": false
+              },
+              "original_authored_mature_geometry": true
+            },
+            "actual_source_sha": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+            "actual_unique_textures": null,
+            "id": "site:3",
+            "kind": "barracks",
+            "model_mutation": false,
+            "public": false,
+            "triangles": 7273,
+            "world": [
+              52.7000007629395,
+              0,
+              -8.5
+            ],
+            "yaw": -1.57079637050629
+          },
+          "sequence": 626,
+          "session": 1,
+          "staticRow": {
+            "id": "site:3",
+            "kind": "actual-r196:barracks"
+          },
+          "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+          "tick": 302
+        },
+        "viewport": [
+          844,
+          390
+        ]
+      },
+      "before": {
+        "canvas": {
+          "bottom": 390,
+          "height": 390,
+          "left": 0,
+          "right": 844,
+          "top": 0,
+          "width": 844,
+          "x": 0,
+          "y": 0
+        },
+        "displayed": {
+          "active": true,
+          "bank": [
+            195,
+            88,
+            72
+          ],
+          "camera": {
+            "basis": [
+              [
+                0.707106828689575,
+                0,
+                0.707106828689575
+              ],
+              [
+                0.499999970197678,
+                0.707106828689575,
+                -0.499999970197678
+              ],
+              [
+                -0.5,
+                0.70710676908493,
+                0.5
+              ]
+            ],
+            "far": 360,
+            "focus": [
+              60.3111534118652,
+              0,
+              -6.3281888961792
+            ],
+            "keep_aspect": 1,
+            "logical_rect": [
+              0,
+              0,
+              1168,
+              540
+            ],
+            "near": 0.0500000007450581,
+            "orthographic_size": 29,
+            "position": [
+              34.1482009887695,
+              37,
+              19.8347625732422
+            ]
+          },
+          "hold": false,
+          "inputAllowed": true,
+          "paused": false,
+          "seat": 0,
+          "sequence": 618,
+          "session": 1,
+          "site": {
+            "cell": [
+              62,
+              -10
+            ],
+            "done": true,
+            "footprint": [
+              [
+                61,
+                -12
+              ],
+              [
+                62,
+                -12
+              ],
+              [
+                63,
+                -12
+              ],
+              [
+                60,
+                -11
+              ],
+              [
+                61,
+                -11
+              ],
+              [
+                62,
+                -11
+              ],
+              [
+                63,
+                -11
+              ],
+              [
+                64,
+                -11
+              ],
+              [
+                60,
+                -10
+              ],
+              [
+                61,
+                -10
+              ],
+              [
+                62,
+                -10
+              ],
+              [
+                63,
+                -10
+              ],
+              [
+                64,
+                -10
+              ],
+              [
+                60,
+                -9
+              ],
+              [
+                61,
+                -9
+              ],
+              [
+                62,
+                -9
+              ],
+              [
+                63,
+                -9
+              ],
+              [
+                64,
+                -9
+              ],
+              [
+                61,
+                -8
+              ],
+              [
+                62,
+                -8
+              ],
+              [
+                63,
+                -8
+              ]
+            ],
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "selected": false,
+            "team": 0,
+            "world": [
+              52.7000007629395,
+              0,
+              -8.5
+            ],
+            "yaw": -1.57079637050629
+          },
+          "tick": 297
+        },
+        "fatal": false,
+        "native": {
+          "active": true,
+          "bank": [
+            195,
+            88,
+            72
+          ],
+          "camera": {
+            "basis": [
+              [
+                0.707106828689575,
+                0,
+                0.707106828689575
+              ],
+              [
+                0.499999970197678,
+                0.707106828689575,
+                -0.499999970197678
+              ],
+              [
+                -0.5,
+                0.70710676908493,
+                0.5
+              ]
+            ],
+            "far": 360,
+            "focus": [
+              60.3111534118652,
+              0,
+              -6.3281888961792
+            ],
+            "keep_aspect": 1,
+            "logical_rect": [
+              0,
+              0,
+              1168,
+              540
+            ],
+            "near": 0.0500000007450581,
+            "orthographic_size": 29,
+            "position": [
+              34.1482009887695,
+              37,
+              19.8347625732422
+            ]
+          },
+          "hold": false,
+          "inputAllowed": true,
+          "paused": false,
+          "seat": 0,
+          "sequence": 620,
+          "session": 1,
+          "site": {
+            "cell": [
+              62,
+              -10
+            ],
+            "done": true,
+            "footprint": [
+              [
+                61,
+                -12
+              ],
+              [
+                62,
+                -12
+              ],
+              [
+                63,
+                -12
+              ],
+              [
+                60,
+                -11
+              ],
+              [
+                61,
+                -11
+              ],
+              [
+                62,
+                -11
+              ],
+              [
+                63,
+                -11
+              ],
+              [
+                64,
+                -11
+              ],
+              [
+                60,
+                -10
+              ],
+              [
+                61,
+                -10
+              ],
+              [
+                62,
+                -10
+              ],
+              [
+                63,
+                -10
+              ],
+              [
+                64,
+                -10
+              ],
+              [
+                60,
+                -9
+              ],
+              [
+                61,
+                -9
+              ],
+              [
+                62,
+                -9
+              ],
+              [
+                63,
+                -9
+              ],
+              [
+                64,
+                -9
+              ],
+              [
+                61,
+                -8
+              ],
+              [
+                62,
+                -8
+              ],
+              [
+                63,
+                -8
+              ]
+            ],
+            "id": 3,
+            "kind": "barracks",
+            "owner": 0,
+            "selected": false,
+            "team": 0,
+            "world": [
+              52.7000007629395,
+              0,
+              -8.5
+            ],
+            "yaw": -1.57079637050629
+          },
+          "tick": 298
+        },
+        "nativeFallback": false,
+        "render": {
+          "backend": "webgl2",
+          "missing": [],
+          "row": {
+            "actual_candidate_full_current_triangle_sat": true,
+            "actual_candidate_uniform_scale": 1,
+            "actual_current_occupied_cells": 21,
+            "actual_full_triangle_sat": true,
+            "actual_materials": [
+              "dark",
+              "daub",
+              "oak",
+              "shingle",
+              "wood",
+              "stone",
+              "ashlar",
+              "wardenCloth"
+            ],
+            "actual_paid_barracks_mass": {
+              "actual_original_mature_garrison": {
+                "actual_arch_segments": 12,
+                "actual_connected_court_joins": 4,
+                "actual_current_full_triangle_sat": true,
+                "actual_distinct_draw_materials": 8,
+                "actual_legacy_native_source_geometry_reused": false,
+                "actual_materials": {
+                  "ashlar": {
+                    "actual_shared_licensed_stone_diffuse_normal_arm": true,
+                    "existing_texture_ownership_unchanged": true,
+                    "normal_strength": 0.37,
+                    "original_normal_map_shared": true,
+                    "original_stone_map_shared": true,
+                    "physical_attached_trim": true
+                  },
+                  "dark": {
+                    "actual_source_material": "dark_l1",
+                    "basecolor": false,
+                    "metalness_map": false,
+                    "normal": false,
+                    "roughness": false,
+                    "source_pbr_material_not_edited": true
+                  },
+                  "daub": {
+                    "actual_source_material": "daub_l1",
+                    "basecolor": true,
+                    "metalness_map": true,
+                    "normal": true,
+                    "roughness": true,
+                    "source_pbr_material_not_edited": true
+                  },
+                  "oak": {
+                    "actual_source_material": "oak_l1",
+                    "basecolor": true,
+                    "metalness_map": true,
+                    "normal": true,
+                    "roughness": true,
+                    "source_pbr_material_not_edited": true
+                  },
+                  "shingle": {
+                    "actual_source_material": "shingle_l1",
+                    "basecolor": true,
+                    "metalness_map": true,
+                    "normal": true,
+                    "roughness": true,
+                    "source_pbr_material_not_edited": true
+                  },
+                  "stone": {
+                    "actual_scanned_diffuse_normal_arm": true,
+                    "actual_source_manifest_sha256": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+                    "pins": {
+                      "arm": [
+                        "texture-512x512-eb2cd73e6842f6fb832abb31c9e1c50c8a3498824d026e07ffab791eb8f65749.png",
+                        534288,
+                        "3fd9b799b7ed6e719924b75d301a277541280a121064b521f67015e4c90d20d3",
+                        false
+                      ],
+                      "diff": [
+                        "texture-512x512-d76b47bdbc1cebdab9f3d4e0a2702e605aca74cb95fe6d3dad813354b76c0604.png",
+                        618075,
+                        "0703c22d1e912c7bb7a53b055fffd40c8873421a88e35b934ca9a5fcf887b19d",
+                        true
+                      ],
+                      "normal": [
+                        "texture-512x512-c9b06df201760153718e835cc8dae7bbd66089b81cd752309b386cbcd70756b9.png",
+                        639457,
+                        "eee3a3da616b0e712e02466ce07e016fc7b0057d13ee7465988a03a37fbeceb5",
+                        false
+                      ]
+                    }
+                  },
+                  "wardenCloth": {
+                    "copied_heraldry": false,
+                    "external_texture": false,
+                    "gameplay_flag": false,
+                    "original_authored_vertex_pigment": true,
+                    "original_fabric_geometry": true
+                  },
+                  "wood": {
+                    "actual_source_material": "wood_l1",
+                    "basecolor": true,
+                    "metalness_map": true,
+                    "normal": true,
+                    "roughness": true,
+                    "source_pbr_material_not_edited": true
+                  }
+                },
+                "actual_max_world_y": 4.460000038146973,
+                "actual_original_gatehouse_precinct": {
+                  "actualCentralClearGalleryLane": 1.08,
+                  "actualConnectedUpperGuardRoom": true,
+                  "actualCoveredSideGalleries": 2,
+                  "actualExistingGateAndCourtGroundSourcePreserved": true,
+                  "actualGateRoofPlanes": 2,
+                  "actualGateRoofTiles": 76,
+                  "actualNoNewModelEntitiesOrCapacity": true,
+                  "actualOriginalDrillHallRoofRetained": false,
+                  "actualOriginalGateOpening": 0.84,
+                  "actualPreservedArchSegments": 12,
+                  "actualR12OakGutters": 8,
+                  "actualR12OriginalFoldedGateStandards": 2,
+                  "actualR12OverlappingGalleryTiles": 36,
+                  "actualR12SourceTextureAndTerrainFootprintPreserved": true,
+                  "actualR12StoneCourtPavers": 15,
+                  "actualR12StructuralButtresses": 6,
+                  "actualR21GarrisonMasonry": {
+                    "actualAddedTriangles": 320,
+                    "actualAttachedMasonryChimneys": 1,
+                    "actualCommercialTerracottaVersusMilitarySlate": true,
+                    "actualHollowClayFluePots": 2,
+                    "actualNativeFootprintUnchanged": true,
+                    "actualNoNewMaterialDraws": true,
+                    "actualOriginalClearLane": 1.08,
+                    "actualOriginalGateOpening": 0.84,
+                    "actualStoneGateCorniceCorbels": 5
+                  },
+                  "actualR24FunctionalMilitary": {
+                    "actualCentralClearGalleryLane": 1.08,
+                    "actualGalleryStorageBenches": 4,
+                    "actualNativeTwentyOneCellsUnchanged": true,
+                    "actualNoNewMaterialDraws": true,
+                    "actualOriginalGateOpening": 0.84,
+                    "actualSlopedStoneDripSills": 4,
+                    "actualUpperTimberPosts": 8
+                  },
+                  "actualR31MilitaryEmblems": {
+                    "actualAddedTriangles": 75,
+                    "actualAttachedPaintedShieldSigns": 3,
+                    "actualDistinctMaterialBuckets": 8,
+                    "actualGradedVertices": 19110,
+                    "actualNativeFootprintAndGameplayUnchanged": true,
+                    "actualNoAdditionalTextureFetches": true,
+                    "actualNoNewMaterialDraws": true,
+                    "actualOriginalGateAndWindowOpeningsUnchanged": true,
+                    "actualRoofPalette": "weathered clay-tile warm ochre contrasted with civic blue-gray slate",
+                    "actualSourceGeometryAndMaterialTextureObjectsPreserved": true,
+                    "actualSpearInsigniaArtOnly": true
+                  },
+                  "actualR37ArmouryCraft": {
+                    "actualAddedTriangles": 148,
+                    "actualAttachedUpperBraces": 6,
+                    "actualMaterialBuckets": 8,
+                    "actualNative21CellsUnchanged": true,
+                    "actualNoGameplayCapacity": true,
+                    "actualNoNewTextureFetches": true,
+                    "actualOriginalAttachedHallDripMoulds": 4,
+                    "actualWarmFiredRoofGradedVertices": 4128
+                  },
+                  "actualR38GarrisonEntrance": {
+                    "actualAddedTriangles": 372,
+                    "actualDressedArchVoussoirs": 12,
+                    "actualDressedJambBlocks": 10,
+                    "actualNativeTwentyOneCellsUnchanged": true,
+                    "actualNoNewDraws": 0,
+                    "actualNoNewTextureFetches": 0,
+                    "actualPreservedGateOpeningMetres": 0.84,
+                    "actualR37GeometryRetained": true,
+                    "actualSculptedStoneWindowHoods": 2,
+                    "actualTowerCornerQuoins": 14
+                  },
+                  "actualR8MonitorPeak": 4.136,
+                  "actualR8OriginalFootprintAndGatePreserved": true,
+                  "actualR8PhysicalMainSlatePieces": 168,
+                  "actualR8PhysicalMonitorSlatePieces": 54,
+                  "actualR8RebuiltDrillHallRoof": true,
+                  "actualR8RidgeMonitorOpenings": 6,
+                  "actualRetiredIndependentPyramidRoofs": 2,
+                  "actualUpperRoomOpenings": 10
+                },
+                "actual_selectable_entities_added": 0,
+                "actual_source_material_donor_sha256": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+                "actual_source_stone_manifest_sha256": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+                "actual_structural_detail": {
+                  "actualR12AddedDrawMaterialBuckets": 0,
+                  "actualR12NewTextureFetches": 0,
+                  "actualR12WeatheredSourceMaterialBuckets": 5,
+                  "actual_folded_cloth_signs": 2,
+                  "actual_prior_toy_roofs_retired": 2,
+                  "actual_rafter_tails": 12,
+                  "actual_segmented_ridge_caps": 8,
+                  "actual_tower_finials": 0,
+                  "ashlar_uv_repeats_per_m": 0.56,
+                  "gable_structural_braces_per_face": 7,
+                  "new_material_families": 8,
+                  "new_triangles": 7273,
+                  "old_material_families": 6,
+                  "old_stone_uv_repeats_per_m": 0.76,
+                  "old_triangles": 1330,
+                  "source_photo_and_geometry_authority_unchanged": true,
+                  "stone_uv_repeats_per_m": 0.39
+                },
+                "footprint_authority_unchanged": true,
+                "gameplay_capacity_added": 0,
+                "layout": {
+                  "court": {
+                    "front": 1.98,
+                    "height": 1.15,
+                    "rear": 0.22,
+                    "sideWalls": [
+                      -1.16,
+                      1.16
+                    ]
+                  },
+                  "galleries": {
+                    "depth": [
+                      0.28,
+                      1.27
+                    ],
+                    "innerEdge": 0.54,
+                    "outerEdge": 1.2
+                  },
+                  "gate": {
+                    "archBase": 1.12,
+                    "archRise": 0.42,
+                    "archSegments": 12,
+                    "depth": 0.24,
+                    "opening": 0.84
+                  },
+                  "gatehouse": {
+                    "bridgeFloor": 1.82,
+                    "clearOriginalGate": 0.84,
+                    "depth": 0.94,
+                    "roofRidge": 3.25,
+                    "upperEave": 2.62,
+                    "width": 2.42
+                  },
+                  "hall": {
+                    "bounds": [
+                      -1.08,
+                      1.08,
+                      -1.99,
+                      0.22
+                    ],
+                    "eave": 2.48,
+                    "ridge": 3.48
+                  },
+                  "materialFamilies": [
+                    "stone",
+                    "daub",
+                    "oak",
+                    "wood",
+                    "shingle",
+                    "dark",
+                    "ashlar",
+                    "wardenCloth"
+                  ],
+                  "towers": {
+                    "centers": [
+                      -0.84,
+                      0.84
+                    ],
+                    "depth": [
+                      1.22,
+                      1.98
+                    ],
+                    "height": 2.28
+                  }
+                },
+                "original_authored_geometry": true,
+                "original_authored_triangles": 7273,
+                "previous_original_complete_barracks_triangles": 4856,
+                "profile": "original Warden connected upper gatehouse, covered muster galleries and fortified training hall, broad physical masonry courses, dressed block trim, timber gable joinery, thick fascia/rafter ends, segmented ridge cap, and restrained original folded cloth sign, warm fired roof, masonry drip moulds, upper hall joinery, sculpted arch ring and exterior tower quoins",
+                "public": false
+              },
+              "original_authored_mature_geometry": true
+            },
+            "actual_source_sha": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+            "actual_unique_textures": null,
+            "id": "site:3",
+            "kind": "barracks",
+            "model_mutation": false,
+            "public": false,
+            "triangles": 7273,
+            "world": [
+              52.7000007629395,
+              0,
+              -8.5
+            ],
+            "yaw": -1.57079637050629
+          },
+          "sequence": 618,
+          "session": 1,
+          "staticRow": {
+            "id": "site:3",
+            "kind": "actual-r196:barracks"
+          },
+          "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+          "tick": 297
+        },
+        "viewport": [
+          844,
+          390
+        ]
+      },
+      "capture": {
+        "bounded_seconds": 12,
+        "bytes": 395176,
+        "method": "Page.captureScreenshot",
+        "pixel_size": [
+          844,
+          390
+        ],
+        "sha256": "9604b8d07d6da38642042ac7ac727d22a0c22268ccb21f1f6a5a0afeb75dad9c"
+      },
+      "same_completed_live_model_bracket": {
+        "after_gate": {
+          "displayed_tick": 302,
+          "footprint_count": 21,
+          "gates": {
+            "exact_native_and_displayed_completed_footprint": true,
+            "r37_marker_exact": true,
+            "r38_marker_delta_matches_triangles": true,
+            "same_session_current_render_sequence": true,
+            "same_site_full_live_mesh_row": true
+          },
+          "kind": "barracks",
+          "native_tick": 304,
+          "pass": true,
+          "r37": {
+            "actualAddedTriangles": 148,
+            "actualAttachedUpperBraces": 6,
+            "actualMaterialBuckets": 8,
+            "actualNative21CellsUnchanged": true,
+            "actualNoGameplayCapacity": true,
+            "actualNoNewTextureFetches": true,
+            "actualOriginalAttachedHallDripMoulds": 4,
+            "actualWarmFiredRoofGradedVertices": 4128
+          },
+          "r38": {
+            "actualAddedTriangles": 372,
+            "actualDressedArchVoussoirs": 12,
+            "actualDressedJambBlocks": 10,
+            "actualNativeTwentyOneCellsUnchanged": true,
+            "actualNoNewDraws": 0,
+            "actualNoNewTextureFetches": 0,
+            "actualPreservedGateOpeningMetres": 0.84,
+            "actualR37GeometryRetained": true,
+            "actualSculptedStoneWindowHoods": 2,
+            "actualTowerCornerQuoins": 14
+          },
+          "render_sequence": 626,
+          "site_id": 3,
+          "triangles": 7273
+        },
+        "before_gate": {
+          "displayed_tick": 297,
+          "footprint_count": 21,
+          "gates": {
+            "exact_native_and_displayed_completed_footprint": true,
+            "r37_marker_exact": true,
+            "r38_marker_delta_matches_triangles": true,
+            "same_session_current_render_sequence": true,
+            "same_site_full_live_mesh_row": true
+          },
+          "kind": "barracks",
+          "native_tick": 298,
+          "pass": true,
+          "r37": {
+            "actualAddedTriangles": 148,
+            "actualAttachedUpperBraces": 6,
+            "actualMaterialBuckets": 8,
+            "actualNative21CellsUnchanged": true,
+            "actualNoGameplayCapacity": true,
+            "actualNoNewTextureFetches": true,
+            "actualOriginalAttachedHallDripMoulds": 4,
+            "actualWarmFiredRoofGradedVertices": 4128
+          },
+          "r38": {
+            "actualAddedTriangles": 372,
+            "actualDressedArchVoussoirs": 12,
+            "actualDressedJambBlocks": 10,
+            "actualNativeTwentyOneCellsUnchanged": true,
+            "actualNoNewDraws": 0,
+            "actualNoNewTextureFetches": 0,
+            "actualPreservedGateOpeningMetres": 0.84,
+            "actualR37GeometryRetained": true,
+            "actualSculptedStoneWindowHoods": 2,
+            "actualTowerCornerQuoins": 14
+          },
+          "render_sequence": 618,
+          "site_id": 3,
+          "triangles": 7273
+        },
+        "no_claim_exact_presented_pixel_sequence": true,
+        "pass": true,
+        "same_completed_model_camera": true
+      },
+      "suggested_crop_xyxy": [
+        288,
+        158,
+        370,
+        263
+      ]
+    }
+  },
+  "actual_completed_art_capture_pass": true,
+  "actual_opening": {
+    "actualR38GroundViewSubset": {
+      "actualAdmittedSourceTriangles": 11252,
+      "actualCameraCacheHits": 4,
+      "actualCameraClassificationReused": true,
+      "actualClassificationPasses": 1,
+      "actualClassifiedSourceCells": 5626,
+      "actualDrawGroups": 1,
+      "actualIndexUploads": 1,
+      "actualOutsidePaddedClipTriangles": 6300,
+      "actualPasses": 5,
+      "actualSourceGroups": 1,
+      "actualSourceRestoreUploads": 0,
+      "actualSubmittedGroundTriangles": 4952,
+      "allSourcePositionsAndMaterialsUnchanged": true,
+      "enabled": true,
+      "nativeInputUnchanged": true,
+      "noResolutionChange": true,
+      "noShadowCasterCulled": true,
+      "paddedSideClipFraction": 0.015,
+      "reason": "exact camera and admitted native source unchanged",
+      "schema": "vc-r38-exact-ground-view-subset/1",
+      "sourceAuthorityUnchanged": true,
+      "sourceGroupsRestoredBeforeNativeRebuild": true
+    },
+    "actualR38LayeredMeadowDrifts": {
+      "actualMaximumLiveGrassHeight": 0.3400000035762787,
+      "actualNoNewGameplayObjects": true,
+      "actualSameFiveMeshCeiling": true,
+      "actualSixLowSkirtBladesAndFifteenTallArchedBlades": true,
+      "actualTemplateTriangles": 63,
+      "actualThreeConnectedFans": true,
+      "actualUnchangedNativeCurrentInteriorAndInstanceFit": true
+    },
+    "actualR38ProjectedGroveContact": {
+      "actualExpandedOnlyCurrentSurfaceClip": true,
+      "actualHeightCap": 3.25,
+      "actualHeightFractions": [
+        0.31,
+        0.81
+      ],
+      "actualNoRealShadowClaim": true,
+      "actualSunHorizontalOverVertical": [
+        0.6222222222222222,
+        -0.4222222222222222
+      ],
+      "actualTwoMergedSoftSourceCrownLobes": true
+    },
+    "backend": "webgl2",
+    "camera": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.499999970197678,
+          0.707106828689575,
+          -0.499999970197678
+        ],
+        [
+          -0.5,
+          0.70710676908493,
+          0.5
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        60.3111534118652,
+        0,
+        -6.3281888961792
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 29,
+      "position": [
+        34.1482009887695,
+        37,
+        19.8347625732422
+      ]
+    },
+    "draws": 136,
+    "missing": [],
+    "tick": 13
+  },
+  "baseline_comparison": {
+    "baseline_camera": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.499999970197678,
+          0.707106828689575,
+          -0.499999970197678
+        ],
+        [
+          -0.5,
+          0.70710676908493,
+          0.5
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        60.3111534118652,
+        0,
+        -6.3281888961792
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 29,
+      "position": [
+        34.1482009887695,
+        37,
+        19.8347625732422
+      ]
+    },
+    "baseline_capture": "actual-r33-completed-barracks.png",
+    "baseline_native_site": 3,
+    "baseline_world": [
+      52.7000007629395,
+      0,
+      -8.5
+    ],
+    "baseline_yaw": -1.57079637050629,
+    "current_camera": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.499999970197678,
+          0.707106828689575,
+          -0.499999970197678
+        ],
+        [
+          -0.5,
+          0.70710676908493,
+          0.5
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        60.3111534118652,
+        0,
+        -6.3281888961792
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 29,
+      "position": [
+        34.1482009887695,
+        37,
+        19.8347625732422
+      ]
+    },
+    "current_native_site": 3,
+    "current_world": [
+      52.7000007629395,
+      0,
+      -8.5
+    ],
+    "current_yaw": -1.57079637050629,
+    "eligible_for_same_camera_completed_stage_comparison": true,
+    "lighting_resources_units_and_time_may_differ": true,
+    "same_kind_cell_footprint": true
+  },
+  "completed": {
+    "bank": [
+      195,
+      88,
+      72
+    ],
+    "site": {
+      "cell": [
+        62,
+        -10
+      ],
+      "done": true,
+      "footprint": [
+        [
+          61,
+          -12
+        ],
+        [
+          62,
+          -12
+        ],
+        [
+          63,
+          -12
+        ],
+        [
+          60,
+          -11
+        ],
+        [
+          61,
+          -11
+        ],
+        [
+          62,
+          -11
+        ],
+        [
+          63,
+          -11
+        ],
+        [
+          64,
+          -11
+        ],
+        [
+          60,
+          -10
+        ],
+        [
+          61,
+          -10
+        ],
+        [
+          62,
+          -10
+        ],
+        [
+          63,
+          -10
+        ],
+        [
+          64,
+          -10
+        ],
+        [
+          60,
+          -9
+        ],
+        [
+          61,
+          -9
+        ],
+        [
+          62,
+          -9
+        ],
+        [
+          63,
+          -9
+        ],
+        [
+          64,
+          -9
+        ],
+        [
+          61,
+          -8
+        ],
+        [
+          62,
+          -8
+        ],
+        [
+          63,
+          -8
+        ]
+      ],
+      "id": 3,
+      "kind": "barracks",
+      "owner": 0,
+      "selected": false,
+      "team": 0,
+      "world": [
+        52.7000007629395,
+        0,
+        -8.5
+      ],
+      "yaw": -1.57079637050629
+    },
+    "tick": 292
+  },
+  "completed_mesh_pass": true,
+  "completed_pass": true,
+  "completed_render_evidence": {
+    "canvas": {
+      "bottom": 390,
+      "height": 390,
+      "left": 0,
+      "right": 844,
+      "top": 0,
+      "width": 844,
+      "x": 0,
+      "y": 0
+    },
+    "displayed": {
+      "active": true,
+      "bank": [
+        195,
+        88,
+        72
+      ],
+      "camera": {
+        "basis": [
+          [
+            0.707106828689575,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.499999970197678,
+            0.707106828689575,
+            -0.499999970197678
+          ],
+          [
+            -0.5,
+            0.70710676908493,
+            0.5
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          60.3111534118652,
+          0,
+          -6.3281888961792
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 29,
+        "position": [
+          34.1482009887695,
+          37,
+          19.8347625732422
+        ]
+      },
+      "hold": false,
+      "inputAllowed": true,
+      "paused": false,
+      "seat": 0,
+      "sequence": 612,
+      "session": 1,
+      "site": {
+        "cell": [
+          62,
+          -10
+        ],
+        "done": true,
+        "footprint": [
+          [
+            61,
+            -12
+          ],
+          [
+            62,
+            -12
+          ],
+          [
+            63,
+            -12
+          ],
+          [
+            60,
+            -11
+          ],
+          [
+            61,
+            -11
+          ],
+          [
+            62,
+            -11
+          ],
+          [
+            63,
+            -11
+          ],
+          [
+            64,
+            -11
+          ],
+          [
+            60,
+            -10
+          ],
+          [
+            61,
+            -10
+          ],
+          [
+            62,
+            -10
+          ],
+          [
+            63,
+            -10
+          ],
+          [
+            64,
+            -10
+          ],
+          [
+            60,
+            -9
+          ],
+          [
+            61,
+            -9
+          ],
+          [
+            62,
+            -9
+          ],
+          [
+            63,
+            -9
+          ],
+          [
+            64,
+            -9
+          ],
+          [
+            61,
+            -8
+          ],
+          [
+            62,
+            -8
+          ],
+          [
+            63,
+            -8
+          ]
+        ],
+        "id": 3,
+        "kind": "barracks",
+        "owner": 0,
+        "selected": false,
+        "team": 0,
+        "world": [
+          52.7000007629395,
+          0,
+          -8.5
+        ],
+        "yaw": -1.57079637050629
+      },
+      "tick": 293
+    },
+    "fatal": false,
+    "native": {
+      "active": true,
+      "bank": [
+        195,
+        88,
+        72
+      ],
+      "camera": {
+        "basis": [
+          [
+            0.707106828689575,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.499999970197678,
+            0.707106828689575,
+            -0.499999970197678
+          ],
+          [
+            -0.5,
+            0.70710676908493,
+            0.5
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          60.3111534118652,
+          0,
+          -6.3281888961792
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 29,
+        "position": [
+          34.1482009887695,
+          37,
+          19.8347625732422
+        ]
+      },
+      "hold": false,
+      "inputAllowed": true,
+      "paused": false,
+      "seat": 0,
+      "sequence": 616,
+      "session": 1,
+      "site": {
+        "cell": [
+          62,
+          -10
+        ],
+        "done": true,
+        "footprint": [
+          [
+            61,
+            -12
+          ],
+          [
+            62,
+            -12
+          ],
+          [
+            63,
+            -12
+          ],
+          [
+            60,
+            -11
+          ],
+          [
+            61,
+            -11
+          ],
+          [
+            62,
+            -11
+          ],
+          [
+            63,
+            -11
+          ],
+          [
+            64,
+            -11
+          ],
+          [
+            60,
+            -10
+          ],
+          [
+            61,
+            -10
+          ],
+          [
+            62,
+            -10
+          ],
+          [
+            63,
+            -10
+          ],
+          [
+            64,
+            -10
+          ],
+          [
+            60,
+            -9
+          ],
+          [
+            61,
+            -9
+          ],
+          [
+            62,
+            -9
+          ],
+          [
+            63,
+            -9
+          ],
+          [
+            64,
+            -9
+          ],
+          [
+            61,
+            -8
+          ],
+          [
+            62,
+            -8
+          ],
+          [
+            63,
+            -8
+          ]
+        ],
+        "id": 3,
+        "kind": "barracks",
+        "owner": 0,
+        "selected": false,
+        "team": 0,
+        "world": [
+          52.7000007629395,
+          0,
+          -8.5
+        ],
+        "yaw": -1.57079637050629
+      },
+      "tick": 296
+    },
+    "nativeFallback": false,
+    "render": {
+      "backend": "webgl2",
+      "missing": [],
+      "row": {
+        "actual_candidate_full_current_triangle_sat": true,
+        "actual_candidate_uniform_scale": 1,
+        "actual_current_occupied_cells": 21,
+        "actual_full_triangle_sat": true,
+        "actual_materials": [
+          "dark",
+          "daub",
+          "oak",
+          "shingle",
+          "wood",
+          "stone",
+          "ashlar",
+          "wardenCloth"
+        ],
+        "actual_paid_barracks_mass": {
+          "actual_original_mature_garrison": {
+            "actual_arch_segments": 12,
+            "actual_connected_court_joins": 4,
+            "actual_current_full_triangle_sat": true,
+            "actual_distinct_draw_materials": 8,
+            "actual_legacy_native_source_geometry_reused": false,
+            "actual_materials": {
+              "ashlar": {
+                "actual_shared_licensed_stone_diffuse_normal_arm": true,
+                "existing_texture_ownership_unchanged": true,
+                "normal_strength": 0.37,
+                "original_normal_map_shared": true,
+                "original_stone_map_shared": true,
+                "physical_attached_trim": true
+              },
+              "dark": {
+                "actual_source_material": "dark_l1",
+                "basecolor": false,
+                "metalness_map": false,
+                "normal": false,
+                "roughness": false,
+                "source_pbr_material_not_edited": true
+              },
+              "daub": {
+                "actual_source_material": "daub_l1",
+                "basecolor": true,
+                "metalness_map": true,
+                "normal": true,
+                "roughness": true,
+                "source_pbr_material_not_edited": true
+              },
+              "oak": {
+                "actual_source_material": "oak_l1",
+                "basecolor": true,
+                "metalness_map": true,
+                "normal": true,
+                "roughness": true,
+                "source_pbr_material_not_edited": true
+              },
+              "shingle": {
+                "actual_source_material": "shingle_l1",
+                "basecolor": true,
+                "metalness_map": true,
+                "normal": true,
+                "roughness": true,
+                "source_pbr_material_not_edited": true
+              },
+              "stone": {
+                "actual_scanned_diffuse_normal_arm": true,
+                "actual_source_manifest_sha256": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+                "pins": {
+                  "arm": [
+                    "texture-512x512-eb2cd73e6842f6fb832abb31c9e1c50c8a3498824d026e07ffab791eb8f65749.png",
+                    534288,
+                    "3fd9b799b7ed6e719924b75d301a277541280a121064b521f67015e4c90d20d3",
+                    false
+                  ],
+                  "diff": [
+                    "texture-512x512-d76b47bdbc1cebdab9f3d4e0a2702e605aca74cb95fe6d3dad813354b76c0604.png",
+                    618075,
+                    "0703c22d1e912c7bb7a53b055fffd40c8873421a88e35b934ca9a5fcf887b19d",
+                    true
+                  ],
+                  "normal": [
+                    "texture-512x512-c9b06df201760153718e835cc8dae7bbd66089b81cd752309b386cbcd70756b9.png",
+                    639457,
+                    "eee3a3da616b0e712e02466ce07e016fc7b0057d13ee7465988a03a37fbeceb5",
+                    false
+                  ]
+                }
+              },
+              "wardenCloth": {
+                "copied_heraldry": false,
+                "external_texture": false,
+                "gameplay_flag": false,
+                "original_authored_vertex_pigment": true,
+                "original_fabric_geometry": true
+              },
+              "wood": {
+                "actual_source_material": "wood_l1",
+                "basecolor": true,
+                "metalness_map": true,
+                "normal": true,
+                "roughness": true,
+                "source_pbr_material_not_edited": true
+              }
+            },
+            "actual_max_world_y": 4.460000038146973,
+            "actual_original_gatehouse_precinct": {
+              "actualCentralClearGalleryLane": 1.08,
+              "actualConnectedUpperGuardRoom": true,
+              "actualCoveredSideGalleries": 2,
+              "actualExistingGateAndCourtGroundSourcePreserved": true,
+              "actualGateRoofPlanes": 2,
+              "actualGateRoofTiles": 76,
+              "actualNoNewModelEntitiesOrCapacity": true,
+              "actualOriginalDrillHallRoofRetained": false,
+              "actualOriginalGateOpening": 0.84,
+              "actualPreservedArchSegments": 12,
+              "actualR12OakGutters": 8,
+              "actualR12OriginalFoldedGateStandards": 2,
+              "actualR12OverlappingGalleryTiles": 36,
+              "actualR12SourceTextureAndTerrainFootprintPreserved": true,
+              "actualR12StoneCourtPavers": 15,
+              "actualR12StructuralButtresses": 6,
+              "actualR21GarrisonMasonry": {
+                "actualAddedTriangles": 320,
+                "actualAttachedMasonryChimneys": 1,
+                "actualCommercialTerracottaVersusMilitarySlate": true,
+                "actualHollowClayFluePots": 2,
+                "actualNativeFootprintUnchanged": true,
+                "actualNoNewMaterialDraws": true,
+                "actualOriginalClearLane": 1.08,
+                "actualOriginalGateOpening": 0.84,
+                "actualStoneGateCorniceCorbels": 5
+              },
+              "actualR24FunctionalMilitary": {
+                "actualCentralClearGalleryLane": 1.08,
+                "actualGalleryStorageBenches": 4,
+                "actualNativeTwentyOneCellsUnchanged": true,
+                "actualNoNewMaterialDraws": true,
+                "actualOriginalGateOpening": 0.84,
+                "actualSlopedStoneDripSills": 4,
+                "actualUpperTimberPosts": 8
+              },
+              "actualR31MilitaryEmblems": {
+                "actualAddedTriangles": 75,
+                "actualAttachedPaintedShieldSigns": 3,
+                "actualDistinctMaterialBuckets": 8,
+                "actualGradedVertices": 19110,
+                "actualNativeFootprintAndGameplayUnchanged": true,
+                "actualNoAdditionalTextureFetches": true,
+                "actualNoNewMaterialDraws": true,
+                "actualOriginalGateAndWindowOpeningsUnchanged": true,
+                "actualRoofPalette": "weathered clay-tile warm ochre contrasted with civic blue-gray slate",
+                "actualSourceGeometryAndMaterialTextureObjectsPreserved": true,
+                "actualSpearInsigniaArtOnly": true
+              },
+              "actualR37ArmouryCraft": {
+                "actualAddedTriangles": 148,
+                "actualAttachedUpperBraces": 6,
+                "actualMaterialBuckets": 8,
+                "actualNative21CellsUnchanged": true,
+                "actualNoGameplayCapacity": true,
+                "actualNoNewTextureFetches": true,
+                "actualOriginalAttachedHallDripMoulds": 4,
+                "actualWarmFiredRoofGradedVertices": 4128
+              },
+              "actualR38GarrisonEntrance": {
+                "actualAddedTriangles": 372,
+                "actualDressedArchVoussoirs": 12,
+                "actualDressedJambBlocks": 10,
+                "actualNativeTwentyOneCellsUnchanged": true,
+                "actualNoNewDraws": 0,
+                "actualNoNewTextureFetches": 0,
+                "actualPreservedGateOpeningMetres": 0.84,
+                "actualR37GeometryRetained": true,
+                "actualSculptedStoneWindowHoods": 2,
+                "actualTowerCornerQuoins": 14
+              },
+              "actualR8MonitorPeak": 4.136,
+              "actualR8OriginalFootprintAndGatePreserved": true,
+              "actualR8PhysicalMainSlatePieces": 168,
+              "actualR8PhysicalMonitorSlatePieces": 54,
+              "actualR8RebuiltDrillHallRoof": true,
+              "actualR8RidgeMonitorOpenings": 6,
+              "actualRetiredIndependentPyramidRoofs": 2,
+              "actualUpperRoomOpenings": 10
+            },
+            "actual_selectable_entities_added": 0,
+            "actual_source_material_donor_sha256": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+            "actual_source_stone_manifest_sha256": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+            "actual_structural_detail": {
+              "actualR12AddedDrawMaterialBuckets": 0,
+              "actualR12NewTextureFetches": 0,
+              "actualR12WeatheredSourceMaterialBuckets": 5,
+              "actual_folded_cloth_signs": 2,
+              "actual_prior_toy_roofs_retired": 2,
+              "actual_rafter_tails": 12,
+              "actual_segmented_ridge_caps": 8,
+              "actual_tower_finials": 0,
+              "ashlar_uv_repeats_per_m": 0.56,
+              "gable_structural_braces_per_face": 7,
+              "new_material_families": 8,
+              "new_triangles": 7273,
+              "old_material_families": 6,
+              "old_stone_uv_repeats_per_m": 0.76,
+              "old_triangles": 1330,
+              "source_photo_and_geometry_authority_unchanged": true,
+              "stone_uv_repeats_per_m": 0.39
+            },
+            "footprint_authority_unchanged": true,
+            "gameplay_capacity_added": 0,
+            "layout": {
+              "court": {
+                "front": 1.98,
+                "height": 1.15,
+                "rear": 0.22,
+                "sideWalls": [
+                  -1.16,
+                  1.16
+                ]
+              },
+              "galleries": {
+                "depth": [
+                  0.28,
+                  1.27
+                ],
+                "innerEdge": 0.54,
+                "outerEdge": 1.2
+              },
+              "gate": {
+                "archBase": 1.12,
+                "archRise": 0.42,
+                "archSegments": 12,
+                "depth": 0.24,
+                "opening": 0.84
+              },
+              "gatehouse": {
+                "bridgeFloor": 1.82,
+                "clearOriginalGate": 0.84,
+                "depth": 0.94,
+                "roofRidge": 3.25,
+                "upperEave": 2.62,
+                "width": 2.42
+              },
+              "hall": {
+                "bounds": [
+                  -1.08,
+                  1.08,
+                  -1.99,
+                  0.22
+                ],
+                "eave": 2.48,
+                "ridge": 3.48
+              },
+              "materialFamilies": [
+                "stone",
+                "daub",
+                "oak",
+                "wood",
+                "shingle",
+                "dark",
+                "ashlar",
+                "wardenCloth"
+              ],
+              "towers": {
+                "centers": [
+                  -0.84,
+                  0.84
+                ],
+                "depth": [
+                  1.22,
+                  1.98
+                ],
+                "height": 2.28
+              }
+            },
+            "original_authored_geometry": true,
+            "original_authored_triangles": 7273,
+            "previous_original_complete_barracks_triangles": 4856,
+            "profile": "original Warden connected upper gatehouse, covered muster galleries and fortified training hall, broad physical masonry courses, dressed block trim, timber gable joinery, thick fascia/rafter ends, segmented ridge cap, and restrained original folded cloth sign, warm fired roof, masonry drip moulds, upper hall joinery, sculpted arch ring and exterior tower quoins",
+            "public": false
+          },
+          "original_authored_mature_geometry": true
+        },
+        "actual_source_sha": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+        "actual_unique_textures": null,
+        "id": "site:3",
+        "kind": "barracks",
+        "model_mutation": false,
+        "public": false,
+        "triangles": 7273,
+        "world": [
+          52.7000007629395,
+          0,
+          -8.5
+        ],
+        "yaw": -1.57079637050629
+      },
+      "sequence": 612,
+      "session": 1,
+      "staticRow": {
+        "id": "site:3",
+        "kind": "actual-r196:barracks"
+      },
+      "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+      "tick": 293
+    },
+    "viewport": [
+      844,
+      390
+    ]
+  },
+  "completed_same_site_mesh": {
+    "displayed_tick": 293,
+    "footprint_count": 21,
+    "gates": {
+      "exact_native_and_displayed_completed_footprint": true,
+      "r37_marker_exact": true,
+      "r38_marker_delta_matches_triangles": true,
+      "same_session_current_render_sequence": true,
+      "same_site_full_live_mesh_row": true
+    },
+    "kind": "barracks",
+    "native_tick": 296,
+    "pass": true,
+    "r37": {
+      "actualAddedTriangles": 148,
+      "actualAttachedUpperBraces": 6,
+      "actualMaterialBuckets": 8,
+      "actualNative21CellsUnchanged": true,
+      "actualNoGameplayCapacity": true,
+      "actualNoNewTextureFetches": true,
+      "actualOriginalAttachedHallDripMoulds": 4,
+      "actualWarmFiredRoofGradedVertices": 4128
+    },
+    "r38": {
+      "actualAddedTriangles": 372,
+      "actualDressedArchVoussoirs": 12,
+      "actualDressedJambBlocks": 10,
+      "actualNativeTwentyOneCellsUnchanged": true,
+      "actualNoNewDraws": 0,
+      "actualNoNewTextureFetches": 0,
+      "actualPreservedGateOpeningMetres": 0.84,
+      "actualR37GeometryRetained": true,
+      "actualSculptedStoneWindowHoods": 2,
+      "actualTowerCornerQuoins": 14
+    },
+    "render_sequence": 612,
+    "site_id": 3,
+    "triangles": 7273
+  },
+  "construction_observation_summary": {
+    "budget_seconds": 163.5618797740026,
+    "builder_id": 3,
+    "first_sample": {
+      "displayed": {
+        "active": true,
+        "bank": [
+          131,
+          64,
+          32
+        ],
+        "builder": {
+          "cargo_amount": 0,
+          "cargo_material": -1,
+          "cell": [
+            63,
+            -4
+          ],
+          "has_cargo": false,
+          "hp": 30,
+          "id": 3,
+          "kind": "worker",
+          "mode": "build",
+          "seat": 0,
+          "selected": true,
+          "team": 0,
+          "visual": {
+            "clip": "Walk",
+            "faction": "wardens",
+            "native_farmer": true,
+            "phase": 0.1355,
+            "playing": true,
+            "speed": 1
+          },
+          "world": [
+            53.5500030517578,
+            0,
+            -3.40000009536743
+          ],
+          "yaw": -3.14159274101257
+        },
+        "hold": false,
+        "inputAllowed": true,
+        "paused": false,
+        "sequence": 312,
+        "session": 1,
+        "site": {
+          "cell": [
+            62,
+            -10
+          ],
+          "construction_art_pose": {
+            "actual_kind": "barracks",
+            "actual_owner": 0,
+            "actual_team": 0,
+            "basis": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "construction_progress": {
+              "basis": "actual_paid_work_milestone",
+              "phase": 0,
+              "phase_count": 4,
+              "schema": "vc-current-native-construction-progress/1"
+            },
+            "form": "own_native_stage",
+            "legacy_pad": false,
+            "native_footprint_cells": 21,
+            "native_halted": false,
+            "native_layer_triangles": [
+              84,
+              288,
+              72
+            ],
+            "native_mesh_class": "null",
+            "origin": [
+              52.7000007629395,
+              0.0949999988079071,
+              -8.5
+            ],
+            "schema": "vc-current-native-site-construction-presentation/2",
+            "site_id": 3,
+            "source_factory_git_blob": "e33037c8eeeb2a118b55edbd38b82c8418884d0d"
+          },
+          "done": false,
+          "footprint": [
+            [
+              61,
+              -12
+            ],
+            [
+              62,
+              -12
+            ],
+            [
+              63,
+              -12
+            ],
+            [
+              60,
+              -11
+            ],
+            [
+              61,
+              -11
+            ],
+            [
+              62,
+              -11
+            ],
+            [
+              63,
+              -11
+            ],
+            [
+              64,
+              -11
+            ],
+            [
+              60,
+              -10
+            ],
+            [
+              61,
+              -10
+            ],
+            [
+              62,
+              -10
+            ],
+            [
+              63,
+              -10
+            ],
+            [
+              64,
+              -10
+            ],
+            [
+              60,
+              -9
+            ],
+            [
+              61,
+              -9
+            ],
+            [
+              62,
+              -9
+            ],
+            [
+              63,
+              -9
+            ],
+            [
+              64,
+              -9
+            ],
+            [
+              61,
+              -8
+            ],
+            [
+              62,
+              -8
+            ],
+            [
+              63,
+              -8
+            ]
+          ],
+          "id": 3,
+          "kind": "barracks",
+          "owner": 0,
+          "selected": false,
+          "team": 0,
+          "world": [
+            52.7000007629395,
+            0,
+            -8.5
+          ]
+        },
+        "tick": 93
+      },
+      "elapsed_seconds": 0.432,
+      "fatal": false,
+      "native": {
+        "active": true,
+        "bank": [
+          131,
+          64,
+          32
+        ],
+        "builder": {
+          "cargo_amount": 0,
+          "cargo_material": -1,
+          "cell": [
+            63,
+            -4
+          ],
+          "has_cargo": false,
+          "hp": 30,
+          "id": 3,
+          "kind": "worker",
+          "mode": "build",
+          "seat": 0,
+          "selected": true,
+          "team": 0,
+          "visual": {
+            "clip": "Walk",
+            "faction": "wardens",
+            "native_farmer": true,
+            "phase": 0.1355,
+            "playing": true,
+            "speed": 1
+          },
+          "world": [
+            53.5500030517578,
+            0,
+            -3.40000009536743
+          ],
+          "yaw": -3.14159274101257
+        },
+        "hold": false,
+        "inputAllowed": true,
+        "paused": false,
+        "sequence": 312,
+        "session": 1,
+        "site": {
+          "cell": [
+            62,
+            -10
+          ],
+          "construction_art_pose": {
+            "actual_kind": "barracks",
+            "actual_owner": 0,
+            "actual_team": 0,
+            "basis": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "construction_progress": {
+              "basis": "actual_paid_work_milestone",
+              "phase": 0,
+              "phase_count": 4,
+              "schema": "vc-current-native-construction-progress/1"
+            },
+            "form": "own_native_stage",
+            "legacy_pad": false,
+            "native_footprint_cells": 21,
+            "native_halted": false,
+            "native_layer_triangles": [
+              84,
+              288,
+              72
+            ],
+            "native_mesh_class": "null",
+            "origin": [
+              52.7000007629395,
+              0.0949999988079071,
+              -8.5
+            ],
+            "schema": "vc-current-native-site-construction-presentation/2",
+            "site_id": 3,
+            "source_factory_git_blob": "e33037c8eeeb2a118b55edbd38b82c8418884d0d"
+          },
+          "done": false,
+          "footprint": [
+            [
+              61,
+              -12
+            ],
+            [
+              62,
+              -12
+            ],
+            [
+              63,
+              -12
+            ],
+            [
+              60,
+              -11
+            ],
+            [
+              61,
+              -11
+            ],
+            [
+              62,
+              -11
+            ],
+            [
+              63,
+              -11
+            ],
+            [
+              64,
+              -11
+            ],
+            [
+              60,
+              -10
+            ],
+            [
+              61,
+              -10
+            ],
+            [
+              62,
+              -10
+            ],
+            [
+              63,
+              -10
+            ],
+            [
+              64,
+              -10
+            ],
+            [
+              60,
+              -9
+            ],
+            [
+              61,
+              -9
+            ],
+            [
+              62,
+              -9
+            ],
+            [
+              63,
+              -9
+            ],
+            [
+              64,
+              -9
+            ],
+            [
+              61,
+              -8
+            ],
+            [
+              62,
+              -8
+            ],
+            [
+              63,
+              -8
+            ]
+          ],
+          "id": 3,
+          "kind": "barracks",
+          "owner": 0,
+          "selected": false,
+          "team": 0,
+          "world": [
+            52.7000007629395,
+            0,
+            -8.5
+          ]
+        },
+        "tick": 93
+      },
+      "nativeFallback": false,
+      "render": {
+        "backend": "webgl2",
+        "missing": [],
+        "sequence": 312,
+        "session": 1,
+        "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH"
+      }
+    },
+    "last_sample": {
+      "displayed": {
+        "active": true,
+        "bank": [
+          195,
+          88,
+          72
+        ],
+        "builder": {
+          "cargo_amount": 0,
+          "cargo_material": -1,
+          "cell": [
+            63,
+            -7
+          ],
+          "has_cargo": false,
+          "hp": 30,
+          "id": 3,
+          "kind": "worker",
+          "mode": "idle",
+          "seat": 0,
+          "selected": true,
+          "team": 0,
+          "visual": {
+            "clip": "gather_food",
+            "faction": "wardens",
+            "native_farmer": true,
+            "phase": 0,
+            "playing": true,
+            "speed": 1
+          },
+          "world": [
+            53.5500030517578,
+            0,
+            -5.95000028610229
+          ],
+          "yaw": -3.14159274101257
+        },
+        "hold": false,
+        "inputAllowed": true,
+        "paused": false,
+        "sequence": 608,
+        "session": 1,
+        "site": {
+          "cell": [
+            62,
+            -10
+          ],
+          "done": true,
+          "footprint": [
+            [
+              61,
+              -12
+            ],
+            [
+              62,
+              -12
+            ],
+            [
+              63,
+              -12
+            ],
+            [
+              60,
+              -11
+            ],
+            [
+              61,
+              -11
+            ],
+            [
+              62,
+              -11
+            ],
+            [
+              63,
+              -11
+            ],
+            [
+              64,
+              -11
+            ],
+            [
+              60,
+              -10
+            ],
+            [
+              61,
+              -10
+            ],
+            [
+              62,
+              -10
+            ],
+            [
+              63,
+              -10
+            ],
+            [
+              64,
+              -10
+            ],
+            [
+              60,
+              -9
+            ],
+            [
+              61,
+              -9
+            ],
+            [
+              62,
+              -9
+            ],
+            [
+              63,
+              -9
+            ],
+            [
+              64,
+              -9
+            ],
+            [
+              61,
+              -8
+            ],
+            [
+              62,
+              -8
+            ],
+            [
+              63,
+              -8
+            ]
+          ],
+          "id": 3,
+          "kind": "barracks",
+          "owner": 0,
+          "selected": false,
+          "team": 0,
+          "world": [
+            52.7000007629395,
+            0,
+            -8.5
+          ],
+          "yaw": -1.57079637050629
+        },
+        "tick": 290
+      },
+      "elapsed_seconds": 88.96,
+      "fatal": false,
+      "native": {
+        "active": true,
+        "bank": [
+          195,
+          88,
+          72
+        ],
+        "builder": {
+          "cargo_amount": 0,
+          "cargo_material": -1,
+          "cell": [
+            63,
+            -7
+          ],
+          "has_cargo": false,
+          "hp": 30,
+          "id": 3,
+          "kind": "worker",
+          "mode": "idle",
+          "seat": 0,
+          "selected": true,
+          "team": 0,
+          "visual": {
+            "clip": "gather_food",
+            "faction": "wardens",
+            "native_farmer": true,
+            "phase": 0.124033333333333,
+            "playing": true,
+            "speed": 1
+          },
+          "world": [
+            53.5500030517578,
+            0,
+            -5.95000028610229
+          ],
+          "yaw": -3.14159274101257
+        },
+        "hold": false,
+        "inputAllowed": true,
+        "paused": false,
+        "sequence": 610,
+        "session": 1,
+        "site": {
+          "cell": [
+            62,
+            -10
+          ],
+          "done": true,
+          "footprint": [
+            [
+              61,
+              -12
+            ],
+            [
+              62,
+              -12
+            ],
+            [
+              63,
+              -12
+            ],
+            [
+              60,
+              -11
+            ],
+            [
+              61,
+              -11
+            ],
+            [
+              62,
+              -11
+            ],
+            [
+              63,
+              -11
+            ],
+            [
+              64,
+              -11
+            ],
+            [
+              60,
+              -10
+            ],
+            [
+              61,
+              -10
+            ],
+            [
+              62,
+              -10
+            ],
+            [
+              63,
+              -10
+            ],
+            [
+              64,
+              -10
+            ],
+            [
+              60,
+              -9
+            ],
+            [
+              61,
+              -9
+            ],
+            [
+              62,
+              -9
+            ],
+            [
+              63,
+              -9
+            ],
+            [
+              64,
+              -9
+            ],
+            [
+              61,
+              -8
+            ],
+            [
+              62,
+              -8
+            ],
+            [
+              63,
+              -8
+            ]
+          ],
+          "id": 3,
+          "kind": "barracks",
+          "owner": 0,
+          "selected": false,
+          "team": 0,
+          "world": [
+            52.7000007629395,
+            0,
+            -8.5
+          ],
+          "yaw": -1.57079637050629
+        },
+        "tick": 292
+      },
+      "nativeFallback": false,
+      "render": {
+        "backend": "webgl2",
+        "missing": [],
+        "sequence": 608,
+        "session": 1,
+        "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH"
+      }
+    },
+    "no_native_speed_or_rules_mutated": true,
+    "outcome": "native completed, same-site model proof passed",
+    "samples_count": 27,
+    "site_id": 3
+  },
+  "construction_site_pass": true,
+  "displayed_completed_pass": true,
+  "errors": [],
+  "exact_debit_pass": true,
+  "final_runtime": {
+    "displayed": {
+      "paused": false,
+      "sequence": 630,
+      "tick": 305
+    },
+    "native": {
+      "active": true,
+      "drawBudget": null,
+      "input_allowed": true,
+      "lifecycle": "battle",
+      "paused": false,
+      "recovery": {
+        "actual_hold_tick": -1,
+        "actual_model_identity": "-9223371774123571121",
+        "actual_native_battle_attached": true,
+        "actual_old_battle_fallback_forbidden": true,
+        "actual_paused": false,
+        "actual_tick": 305,
+        "actual_viewport_disable_3d": true,
+        "automatic_return": false,
+        "automatic_save": false,
+        "challenge_sequence": -1,
+        "generation": 0,
+        "hold": false,
+        "profile": "r29-viewport-safe-resume-v1",
+        "reason": "",
+        "resume_ready": false,
+        "saved_viewport_disable_3d": false
+      },
+      "sequence": 630,
+      "session": 1,
+      "tick": 305
+    }
+  },
+  "host": {
+    "crypto": true,
+    "isolation": false,
+    "origin": "https://vc-host.test:18443",
+    "qualification": {
+      "actual_backend_verified": false,
+      "actual_export_threads": false,
+      "admitted": true,
+      "cross_origin_isolated": false,
+      "crypto_subtle": true,
+      "expected_backend": "webgl2",
+      "origin": "https://vc-host.test:18443",
+      "path": "/compatibility-expansion-r38.html",
+      "profile": "local-https-host-equivalent",
+      "public_rollout": false,
+      "reasons": [],
+      "schema": "vc-r38-host-qualification/1",
+      "secure_context": true,
+      "service_worker_controlled": false,
+      "shared_array_buffer": false
+    },
+    "secure": true,
+    "sharedArrayBuffer": "undefined"
+  },
+  "native_completed_pass": true,
+  "opening_pass": true,
+  "paid_pass": true,
+  "pass": true,
+  "payment": {
+    "after": [
+      131,
+      64,
+      32
+    ],
+    "before": [
+      131,
+      134,
+      32
+    ],
+    "expected_wood": 70,
+    "observed_wood_delta": 70,
+    "site": {
+      "cell": [
+        62,
+        -10
+      ],
+      "done": false,
+      "footprint": [
+        [
+          61,
+          -12
+        ],
+        [
+          62,
+          -12
+        ],
+        [
+          63,
+          -12
+        ],
+        [
+          60,
+          -11
+        ],
+        [
+          61,
+          -11
+        ],
+        [
+          62,
+          -11
+        ],
+        [
+          63,
+          -11
+        ],
+        [
+          64,
+          -11
+        ],
+        [
+          60,
+          -10
+        ],
+        [
+          61,
+          -10
+        ],
+        [
+          62,
+          -10
+        ],
+        [
+          63,
+          -10
+        ],
+        [
+          64,
+          -10
+        ],
+        [
+          60,
+          -9
+        ],
+        [
+          61,
+          -9
+        ],
+        [
+          62,
+          -9
+        ],
+        [
+          63,
+          -9
+        ],
+        [
+          64,
+          -9
+        ],
+        [
+          61,
+          -8
+        ],
+        [
+          62,
+          -8
+        ],
+        [
+          63,
+          -8
+        ]
+      ],
+      "id": 3,
+      "kind": "barracks",
+      "owner": 0
+    }
+  },
+  "preview_pass": true,
+  "private": true,
+  "quick_start": {
+    "hold": null,
+    "ok": true,
+    "steps": [
+      {
+        "accepted": true,
+        "action": "open_maps",
+        "domain": "entry",
+        "generation": 1,
+        "kind": "actual-r28-quick-title-step",
+        "ms": 1798581946840,
+        "request_id": 1
+      },
+      {
+        "accepted": true,
+        "action": "open_civic",
+        "domain": "entry",
+        "generation": 2,
+        "kind": "actual-r28-quick-title-step",
+        "ms": 1798581946841,
+        "request_id": 1
+      },
+      {
+        "accepted": true,
+        "action": "open_crossroads",
+        "domain": "entry",
+        "generation": 4,
+        "kind": "actual-r28-quick-title-step",
+        "ms": 1798581950669,
+        "request_id": 1
+      },
+      {
+        "accepted": true,
+        "action": "new",
+        "domain": "title",
+        "generation": 1,
+        "kind": "actual-r28-quick-title-step",
+        "ms": 1798581952578,
+        "request_id": 1
+      },
+      {
+        "accepted": true,
+        "action": "new_variant",
+        "domain": "title",
+        "generation": 2,
+        "kind": "actual-r28-quick-title-step",
+        "ms": 1798581952582,
+        "request_id": 1
+      }
+    ]
+  },
+  "raw_pins": {
+    "actual-r38-completed-barracks.png": {
+      "bytes": 395176,
+      "sha256": "9604b8d07d6da38642042ac7ac727d22a0c22268ccb21f1f6a5a0afeb75dad9c"
+    },
+    "completed-art-receipt.json": {
+      "bytes": 6100,
+      "sha256": "222e7358dc61a400ac2f3b2df7a416823f47c0e45ff05bcf45cd28e7d64fadf4"
+    },
+    "construction-observation.json": {
+      "bytes": 221844,
+      "sha256": "814054f5787e8d084d55be3c941a11ce18aafdb03cfe74db8e13c3928fb4de48"
+    },
+    "receipt.json": {
+      "bytes": 1231792,
+      "sha256": "3b1887857e46d0d3d221a6c81079f3465436f8f2486f8d9292cce45304752d1b"
+    },
+    "run.log": {
+      "bytes": 73699,
+      "sha256": "e7ffba0926ff92b10042394e439f08fd639df52ed3a44f0a8a8cfdc3cd29522c"
+    }
+  },
+  "scope": "R38 single actual Timber4 match: native paid construction through completed same-site R37/R38 art and genuine captured current frame; no additional gameplay scenario or full-match claim",
+  "selection_pass": true,
+  "tap_to_battle": {
+    "cloud_swiftshader_only": true,
+    "native_to_first_frame_seconds": 31.515,
+    "title_to_native_seconds": 18.425,
+    "title_to_ready_seconds": 50.171
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "checks": 24,
+  "scope": "synthetic native contract shape, no actual browser",
+  "result": "PASS",
+  "target": {
+    "id": 2,
+    "kind": "spear",
+    "session": 1,
+    "sequence": 10,
+    "tick": 11,
+    "displayed_sequence": 10,
+    "group_before": [
+      1,
+      2,
+      3
+    ],
+    "a": [
+      621.3225581395347,
+      266.92922480620155
+    ],
+    "b": [
+      672.857441860465,
+      318.46410852713177
+    ],
+    "xy": [
+      455.11996666666664,
+      206.04999999999998
+    ],
+    "css_diagonal_lower_bound": 50.91168824543143
+  }
+}

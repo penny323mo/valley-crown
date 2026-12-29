@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Single direct-native 6P real browser opening; no CI or hosted traffic."""
+import argparse, base64, hashlib, json, os, ssl, struct, subprocess, tempfile, threading, time
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+p=argparse.ArgumentParser()
+p.add_argument("web_dir",type=Path)
+p.add_argument("output",type=Path)
+p.add_argument("--chromium",default="/tmp/chromium")
+a=p.parse_args()
+a.output.mkdir(parents=True,exist_ok=True)
+class Handler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        self.send_header("Cache-Control","no-store")
+        super().end_headers()
+    def log_message(self,*_):pass
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=a.web_dir))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+origin=f"http://127.0.0.1:{server.server_port}"
+res={"schema":"vc-r38-direct-native-six-browser-opening/1","scope":"private local WebGL2 direct Godot native canvas, no Three.js, real mobile viewport geometry, desktop Chromium SwiftShader, no phone performance claim","origin":origin,"pass":False,"errors":[],"console_error":[],"legacy_keys":["valley-crown.realm.session.forestry.v1","valley-crown.three.v1.realm.session.forestry.v1"],"storage_key":"valley-crown.realm.session.food-access-6p-private.v1"}
+started=time.monotonic()
+def persist():a.output.joinpath("receipt.json").write_text(json.dumps(res,ensure_ascii=False,indent=2))
+def snap(page):return page.evaluate("()=>window.ValleyCrownSixPrivateReadback")
+def layout(page):
+    return page.evaluate("""()=>{const s=window.ValleyCrownSixPrivateReadback,c=document.querySelector('#canvas'),r=c.getBoundingClientRect();const buttons=s.buttons.map(b=>{const [x,y,w,h]=b.rect,[cx,cy,cw,ch]=b.clip,scale=[r.width/s.viewport[0],r.height/s.viewport[1]],point=[r.x+(x+w/2)*scale[0],r.y+(y+h/2)*scale[1]];return {...b,touch_css:[w*scale[0],h*scale[1]],point,unclipped:[x,y,w,h].every((q,i)=>q===[cx,cy,cw,ch][i]),hit:document.elementFromPoint(...point)===c}});return {viewport:[innerWidth,innerHeight],native:s.viewport,canvas:[r.x,r.y,r.width,r.height],buttons,state:s}}""")
+def validate_title(d):
+    assert d["state"]["title"] and not d["state"]["active"] and not d["state"]["transition"],d
+    b=d["buttons"];assert len(b)==2 and {q["name"] for q in b}=={"NewFoodAccessSix","ContinueFoodAccessSix"},d
+    assert all(q["unclipped"] and q["hit"] and min(q["touch_css"])>=44 for q in b),d
+    assert next(q for q in b if q["name"]=="NewFoodAccessSix")["enabled"],d
+    assert not next(q for q in b if q["name"]=="ContinueFoodAccessSix")["enabled"],d
+def screenshot(page,name):
+    session=page.context.new_cdp_session(page)
+    raw=session.send("Page.captureScreenshot",{"format":"png","fromSurface":True,"captureBeyondViewport":False})
+    png=base64.b64decode(raw["data"],validate=True)
+    assert png[:8]==b"\x89PNG\r\n\x1a\n"
+    width,height=struct.unpack(">II",png[16:24]);assert (width,height)==(844,390)
+    path=a.output/name;path.write_bytes(png)
+    return {"path":name,"sha256":hashlib.sha256(png).hexdigest(),"bytes":len(png),"size":[width,height]}
+try:
+  with sync_playwright() as pw, tempfile.TemporaryDirectory(prefix="r38-six-browser-profile-") as profile:
+    env={k:v for k,v in os.environ.items() if k.lower() not in ("http_proxy","https_proxy","all_proxy","no_proxy")}
+    ctx=pw.chromium.launch_persistent_context(profile,executable_path=a.chromium,headless=True,env=env,args=["--no-sandbox","--ignore-gpu-blocklist","--enable-unsafe-swiftshader","--use-angle=swiftshader","--use-gl=angle","--disable-dev-shm-usage","--no-proxy-server"],viewport={"width":390,"height":844},device_scale_factor=1,has_touch=True,is_mobile=True)
+    page=ctx.pages[0] if ctx.pages else ctx.new_page()
+    page.on("pageerror",lambda e:res["errors"].append(str(e)))
+    page.on("console",lambda e:res["console_error"].append(e.text[:500]) if e.type=="error" and len(res["console_error"])<40 else None)
+    page.add_init_script("""window.__stageTouch=[];addEventListener('pointerdown',e=>{if(e.target.id==='canvas')window.__stageTouch.push({trusted:e.isTrusted,type:e.pointerType,x:e.clientX,y:e.clientY})},true);""")
+    page.goto(f"{origin}/frontier-six-r38.html",wait_until="domcontentloaded",timeout=60000)
+    page.wait_for_function("()=>{const s=window.ValleyCrownSixPrivateReadback;return s?.title&&s.buttons.length===2}",timeout=90000,polling=500)
+    # Actual storage backend is explicit localStorage in Godot native slot.
+    # Disposable profile: seed only exact known legacy keys to verify no
+    # collision through New. No pre-existing user data is touched.
+    page.evaluate("(keys)=>keys.forEach((k,i)=>localStorage.setItem(k,'legacy-r38-disposable-sentinel-'+i))",res["legacy_keys"])
+    res["legacy_before"]=page.evaluate("(keys)=>keys.map(k=>localStorage.getItem(k))",res["legacy_keys"])
+    res["storage_before"]=page.evaluate("(k)=>localStorage.getItem(k)",res["storage_key"])
+    res["portrait"]=layout(page);validate_title(res["portrait"]);persist()
+    page.set_viewport_size({"width":844,"height":390})
+    page.wait_for_function("()=>{const r=window.ValleyCrownSixPrivateReadback;return innerWidth===844&&r?.viewport?.[0]>r?.viewport?.[1]&&r?.buttons?.[0]?.rect[3]<=110}",timeout=15000,polling=250)
+    res["landscape"]=layout(page);validate_title(res["landscape"]);persist()
+    button=next(q for q in res["landscape"]["buttons"] if q["name"]=="NewFoodAccessSix")
+    t=time.monotonic()
+    page.touchscreen.tap(*button["point"])
+    res["touch_sent"]=True;persist()
+    page.wait_for_function("()=>{const s=window.ValleyCrownSixPrivateReadback;return s?.active&&s.model_bound&&s.seats===6&&s.keep_nodes===6&&s.fog_size===337*337&&s.tick>=4}",timeout=120000,polling=500)
+    res["opening_seconds"]=time.monotonic()-t
+    res["opening"]=snap(page)
+    res["trusted_canvas_touches"]=page.evaluate("()=>window.__stageTouch")
+    assert any(q["trusted"] and q["type"]=="touch" for q in res["trusted_canvas_touches"])
+    assert res["opening"]["mount"]["rebuild"] and res["opening"]["mount"]["pause_mount"],res["opening"]
+    tick=res["opening"]["tick"]
+    page.wait_for_function("(tick)=>window.ValleyCrownSixPrivateReadback?.tick>=tick+2",arg=tick,timeout=15000,polling=500)
+    res["later"]=snap(page)
+    res["legacy_after"]=page.evaluate("(keys)=>keys.map(k=>localStorage.getItem(k))",res["legacy_keys"])
+    res["storage_after"]=page.evaluate("(k)=>localStorage.getItem(k)",res["storage_key"])
+    assert res["legacy_before"]==res["legacy_after"] and res["storage_before"]==res["storage_after"]==None
+    res["pass"]=True;persist()
+    # actual compositor still; not a mock-up or source-only estimate.
+    res["battle_screenshot"]=screenshot(page,"actual-six-player-web-opening.png")
+    persist()
+    ctx.close()
+except Exception as exc:
+    res["failure"]=repr(exc)
+finally:
+    res["elapsed_seconds"]=time.monotonic()-started;persist()
+    server.shutdown()
+print(json.dumps(res,ensure_ascii=False,indent=2))
+raise SystemExit(0 if res["pass"] else 1)

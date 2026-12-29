@@ -1,0 +1,169 @@
+{
+  "scope": "literal actual screenshot crops with identical completed native site identity/footprint, displayed camera and viewport; different timestamps, no upscale, not device or deployment proof",
+  "site": {
+    "cell": [
+      62,
+      -10
+    ],
+    "done": true,
+    "footprint": [
+      [
+        61,
+        -12
+      ],
+      [
+        62,
+        -12
+      ],
+      [
+        63,
+        -12
+      ],
+      [
+        60,
+        -11
+      ],
+      [
+        61,
+        -11
+      ],
+      [
+        62,
+        -11
+      ],
+      [
+        63,
+        -11
+      ],
+      [
+        64,
+        -11
+      ],
+      [
+        60,
+        -10
+      ],
+      [
+        61,
+        -10
+      ],
+      [
+        62,
+        -10
+      ],
+      [
+        63,
+        -10
+      ],
+      [
+        64,
+        -10
+      ],
+      [
+        60,
+        -9
+      ],
+      [
+        61,
+        -9
+      ],
+      [
+        62,
+        -9
+      ],
+      [
+        63,
+        -9
+      ],
+      [
+        64,
+        -9
+      ],
+      [
+        61,
+        -8
+      ],
+      [
+        62,
+        -8
+      ],
+      [
+        63,
+        -8
+      ]
+    ],
+    "id": 3,
+    "kind": "barracks",
+    "owner": 0,
+    "selected": false,
+    "team": 0,
+    "world": [
+      52.7000007629395,
+      0,
+      -8.5
+    ],
+    "yaw": -1.57079637050629
+  },
+  "camera": {
+    "basis": [
+      [
+        0.707106828689575,
+        0,
+        0.707106828689575
+      ],
+      [
+        0.499999970197678,
+        0.707106828689575,
+        -0.499999970197678
+      ],
+      [
+        -0.5,
+        0.70710676908493,
+        0.5
+      ]
+    ],
+    "far": 360,
+    "focus": [
+      60.3111534118652,
+      0,
+      -6.3281888961792
+    ],
+    "keep_aspect": 1,
+    "logical_rect": [
+      0,
+      0,
+      1168,
+      540
+    ],
+    "near": 0.0500000007450581,
+    "orthographic_size": 29,
+    "position": [
+      34.1482009887695,
+      37,
+      19.8347625732422
+    ]
+  },
+  "box": [
+    260,
+    110,
+    590,
+    315
+  ],
+  "frames": [
+    {
+      "file": "actual-r33-completed-barracks.png",
+      "sha256": "7e3461311c7d90e9dfa78f26f78bb06eb93ffab85aab0e0629edbd89aaacab0e",
+      "displayed_before": 304,
+      "sequence_before": 643,
+      "native_after": 317
+    },
+    {
+      "file": "actual-r38-completed-barracks.png",
+      "sha256": "9604b8d07d6da38642042ac7ac727d22a0c22268ccb21f1f6a5a0afeb75dad9c",
+      "displayed_before": 297,
+      "sequence_before": 618,
+      "native_after": 304
+    }
+  ],
+  "comparison_sha256": "afda7132269e92541c30b2d11b54b111e4c20ad8dd9ced98137f615225bda1dd"
+}

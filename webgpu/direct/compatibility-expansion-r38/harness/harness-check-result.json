@@ -1,0 +1,33 @@
+{
+  "pass": true,
+  "scope": "syntax, symbol table unresolved global name scan, embedded arrow JS parsing, synthetic evidence reducer only; NO browser or game claim",
+  "python_files": 2,
+  "unresolved_global_names": [],
+  "embedded_js_parse_checks": 32,
+  "synthetic_gates": {
+    "complete exact receipt": true,
+    "stale renderer sequence": true,
+    "different native site": true,
+    "not completed": true,
+    "missing static row": true,
+    "wrong geometry marker": true,
+    "wrong triangles": true,
+    "paused": true,
+    "unmatched rendered footprint": true,
+    "wrong renderer session": true,
+    "missing actual assets": true,
+    "capture both sides same site": true,
+    "capture changed zoom rejected": true,
+    "same stage baseline comparison": true,
+    "different stage baseline rejected": true,
+    "nonempty bounded actual crop aid": true
+  },
+  "synthetic_crop_example": [
+    288,
+    158,
+    370,
+    263
+  ],
+  "smoke_sha256": "6e8122daa01caa824406b9c5b8aa282aeff10a5bae486249b4999efde62b7f3e",
+  "proof_sha256": "26e1d99b0a146a8acf32c87a72a06c2ee92d5040e8f699ee16a6cab30e65a48b"
+}

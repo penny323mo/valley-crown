@@ -1,0 +1,47 @@
+{
+  "scope": "synthetic authored mesh and existing exact native-shaped cell union; not actual gameplay, source model only",
+  "results": [
+    {
+      "role": "housing",
+      "beforeTriangles": 5936,
+      "afterTriangles": 6986,
+      "addedTriangles": 1050,
+      "materialBatches": 6,
+      "addedTriangleSupportChecks": 4200,
+      "deterministicDataSha256": "045911050fbf9a3b421e0ffdee90faca91d6a42815165e25b2bce8a9755961b2",
+      "authored": {
+        "actualBevelledFoundationAshlar": 57,
+        "actualDeepCarvedGableMembers": 14,
+        "actualLeadedWindowDiamondFrames": 2,
+        "actualRoundedRidgeCaps": 9,
+        "actualAddedTriangles": 1050,
+        "actualNativeNineCellsUnchanged": true,
+        "actualAdditionalDraws": 0,
+        "actualNewTextureFetches": 0,
+        "actualR37GeometryRetained": true,
+        "actualDoorAndWindowsRetained": true
+      }
+    },
+    {
+      "role": "barracks",
+      "beforeTriangles": 6901,
+      "afterTriangles": 7273,
+      "addedTriangles": 372,
+      "materialBatches": 8,
+      "addedTriangleSupportChecks": 1488,
+      "deterministicDataSha256": "0a59744764d2ae44f5469f3f96f846175f95246f2f5f942ab60fe4bb151f58c1",
+      "authored": {
+        "actualDressedArchVoussoirs": 12,
+        "actualDressedJambBlocks": 10,
+        "actualTowerCornerQuoins": 14,
+        "actualSculptedStoneWindowHoods": 2,
+        "actualPreservedGateOpeningMetres": 0.84,
+        "actualAddedTriangles": 372,
+        "actualNoNewDraws": 0,
+        "actualNoNewTextureFetches": 0,
+        "actualNativeTwentyOneCellsUnchanged": true,
+        "actualR37GeometryRetained": true
+      }
+    }
+  ]
+}
