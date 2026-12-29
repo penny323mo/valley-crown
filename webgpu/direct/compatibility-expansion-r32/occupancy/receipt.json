@@ -1,0 +1,81 @@
+{
+  "ref": "4213b789f6cb2ca35733846b159a060d28da0bf5",
+  "authoritativeSource": ".github/vc-artifact/current-native-five-cpu-cold-armour-mounted-union-official-private/frontier_team_match.gd",
+  "sourceBlob": "a471fab78361dd963ddb7f75f711c4a0bccabca9",
+  "patchedSha256": "805bd2aeb7d4c8fb9006958a02633180d51d436ea380552487103ea89ea7ac5f",
+  "engine": "4.8.stable.official.6b1d9928d",
+  "checks": 52,
+  "failures": 0,
+  "geometry": [
+    {
+      "players": 4,
+      "grid": "square",
+      "preferred": [
+        37,
+        -3
+      ],
+      "alternate": [
+        38,
+        -3
+      ],
+      "retry": [
+        32,
+        -11
+      ],
+      "simultaneous": [
+        [
+          37,
+          -3
+        ],
+        [
+          38,
+          -3
+        ]
+      ]
+    },
+    {
+      "players": 6,
+      "grid": "hex",
+      "preferred": [
+        51,
+        -7
+      ],
+      "alternate": [
+        50,
+        -6
+      ],
+      "retry": [
+        47,
+        -13
+      ],
+      "simultaneous": [
+        [
+          51,
+          -7
+        ],
+        [
+          50,
+          -6
+        ]
+      ]
+    }
+  ],
+  "scope": "Isolated native fixture: actual paid build, training, exact debit, builder unchanged, rally, occupied-contact retry and simulated same-tick contention. Fixture intentionally seeds only bank, positions and synthetic contention. Web/PCK 4.6.3, native match replay, iPhone not tested.",
+  "dependencyBlobs": {
+    "rebuild/frontier_map_layout.gd": "d3e2d9825f565e8d07c0fb8dd5c4e920698feaba",
+    "rebuild/frontier_team_role_occupancy.gd": "271d21726c1cfc31fe3d8529af3a8b32133a57d4",
+    "rebuild/frontier_valley_estate_gate.gd": "7a5862a92e0227e2b286ceb692709a136d854784"
+  },
+  "source_format_only_after_test": {
+    "apply_occupancy.py": {
+      "tested_or_original_sha256": "d642d0760df4ae240fea2c6649887c149fde90bc892ccec0d869146812e34e33",
+      "tracked_sha256": "480d70b91d4c472bde0c53a4019fdedcf804d09023fa7e0eb97c4e21da947e6e",
+      "only_extra_blank_line_at_eof_removed": true
+    },
+    "test_occupied_deployment.gd": {
+      "tested_or_original_sha256": "c092f481d201e73e2c08f759bc8d9852298c79839ef3b145c7c0e9d22e3a050a",
+      "tracked_sha256": "c3e9ded19a386dfdccee8f027638ee719410e9b0958754bc2deb49ba61875cc5",
+      "only_extra_blank_line_at_eof_removed": true
+    }
+  }
+}

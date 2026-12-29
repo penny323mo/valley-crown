@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import * as T from 'three/webgpu';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const generated=process.argv[2]?pathToFileURL(resolve(process.argv[2])).href:'./generated-actor-contact.mjs';
+const {contactRows,contactAlpha,directionalContactAlpha,createR25ActorContact}=await import(generated);
+const radius=4,width=9,m=.85,terrain={radius,width,cell_m:m,known:Array(width*width).fill(1),current:Array(width*width).fill(1),explored:Array(width*width).fill(1)};
+const a={id:10,kind:'spear',team:0,hp:30,cell:[0,0],yaw:.5,world:[0,0,0]};
+const s={active:true,lineage:3,terrain,actors:[a],view:{focus:[0,0,0]}};
+const drawn=[{id:10,kind:'spear',team:0,position:[0,0,0]}],visible=()=>true;
+const h=contactRows(s,drawn,visible),soft=contactRows(s,drawn,visible,256,true);
+assert.equal(h.length,1);assert.equal(soft.length,1);assert.deepEqual(h[0].centre,[0,0,0]);assert.deepEqual(soft[0].world,[0,0,0]);assert.ok(soft[0].centre[0]>0&&soft[0].centre[2]<0);
+assert.equal(soft[0].rz,.79);assert.equal(h[0].rz,.47);
+assert.notDeepEqual(contactAlpha(48),directionalContactAlpha(48));
+const g=new T.Group(),c=createR25ActorContact(g,true);const receipt=c.update(s,drawn,visible);
+assert.equal(receipt.actualVisibleBatchCount,1);assert.equal(receipt.actualGroundContactTriangles,2);assert.equal(receipt.actualR32SoftwareDirectionalContactApproximation,true);
+assert.equal(g.children[0].material.map.image.width,48);assert.equal(g.children[0].count,1);
+const n=new T.Matrix4();g.children[0].getMatrixAt(0,n);const pos=new T.Vector3().setFromMatrixPosition(n);assert.ok(pos.x>0&&pos.z<0);
+// Mask an actual required current cell; never leak shadow art into unknown land.
+terrain.current[(radius)*width+radius+1]=0;
+assert.equal(contactRows(s,drawn,visible,256,true).length,0);assert.equal(c.update(s,drawn,visible).actualVisibleBatchCount,0);c.dispose();
+console.log('R32 directional contact fixture: 16 real Three CPU material/geometry and current fog assertions passed; no GPU screenshot.');

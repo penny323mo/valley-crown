@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {auditRibbon} from './field-action-ribbon-r32.mjs';
+const R=(x,y,w,h)=>({left:x,top:y,right:x+w,bottom:y+h,width:w,height:h});
+const B=(r)=>({getBoundingClientRect:()=>r,scrollWidth:r.width,clientWidth:r.width,scrollHeight:r.height,clientHeight:r.height,contains(o){return o?.parent===this}});
+const a=B(R(0,0,44,44)),b=B(R(48,0,44,44)),c=B(R(13,0,44,44)),short=B(R(0,0,43,44)),clipped=B(R(80,0,44,44)),overflow=B(R(0,0,44,44));
+overflow.scrollHeight=48;
+const outer=R(0,0,100,100);
+assert.equal(auditRibbon([a,b],outer,(x)=>x<44?a:b),true);
+assert.equal(auditRibbon([a],outer,()=>({parent:a})),true);
+assert.equal(auditRibbon([a,c],outer,()=>a),false);
+assert.equal(auditRibbon([short],outer,()=>short),false);
+assert.equal(auditRibbon([clipped],outer,()=>clipped),false);
+assert.equal(auditRibbon([overflow],outer,()=>overflow),false);
+assert.equal(auditRibbon([a],outer,()=>null),false);
+assert.equal(auditRibbon([a],outer,()=>({})),false);
+assert.equal(auditRibbon([B(R(NaN,0,44,44))],outer,()=>a),false);
+console.log('9/9 layout guard predicates passed; mock rectangles, not actual game/browser');

@@ -1,0 +1,118 @@
+{
+  "all_generated_scene_raw_exact": true,
+  "all_notice_raw_exact": true,
+  "changed": [
+    "frontier_team_match.gdc"
+  ],
+  "changed_payloads": {
+    "frontier_team_match.gdc": {
+      "new": {
+        "bytes": 59099,
+        "sha256": "5352e39bbc470abae84af12d66d06dba60ca2b3b05b27efa540fd7408d37bd4d"
+      },
+      "old": {
+        "bytes": 58998,
+        "sha256": "fd9a36d450612e8eed6603b7b93425f126520589efcbade5d25fee6128f2a8bc"
+      }
+    }
+  },
+  "compiler_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "compiler_version": "4.6.3.stable.official.7d41c59c4",
+  "container_exact_delta_offsets": true,
+  "entry_count": 1761,
+  "export_exit": 0,
+  "export_log": {
+    "bytes": 200057,
+    "sha256": "6f470161e96fd220a7f1c1b357cbfe8070b26c91d10a052fb0e10237919fae3a"
+  },
+  "historical_previous": {
+    "bytes": 57983476,
+    "sha256": "3f245f13a5e0fa7530b8b5924828d136c39cde83421ad3d51607852c3395c14c"
+  },
+  "new_notice_order": [
+    "ui/WOODLOT-PORTRAIT-CREDITS.md",
+    "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+    "ui/fonts/ROYAL-FONT-CREDITS.md",
+    "ui/fonts/NOTO-LICENSE.txt",
+    "art/REALM-THIRD-PARTY-NOTICES.txt",
+    "art/LANDSCAPE-CREDITS.md",
+    "art/GODOT-LICENSE.txt",
+    "art/GODOT-LEGACY-NOTICES.txt",
+    "art/GODOT-COPYRIGHT.txt",
+    "art/ASSET-CREDITS.md",
+    "art/strongholds/stone-keep-ensemble-credits.txt",
+    "art/strongholds/forecourt/SOURCE-CREDITS.md",
+    "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+    "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+    "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+    "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+    "art/frontier_units/licenses/quaternius-ual2.txt",
+    "art/frontier_units/licenses/quaternius-ual.txt",
+    "art/frontier_units/licenses/quaternius-outfits.txt",
+    "art/frontier_units/licenses/quaternius-base.txt",
+    "art/frontier_units/licenses/kaykit-animations.txt",
+    "art/frontier_donor/ASSET-CREDITS.txt"
+  ],
+  "notice_count": 22,
+  "old_notice_order": [
+    "ui/WOODLOT-PORTRAIT-CREDITS.md",
+    "ui/REALM-COMMAND-PORTRAIT-CREDITS.md",
+    "ui/fonts/ROYAL-FONT-CREDITS.md",
+    "ui/fonts/NOTO-LICENSE.txt",
+    "art/REALM-THIRD-PARTY-NOTICES.txt",
+    "art/LANDSCAPE-CREDITS.md",
+    "art/GODOT-LICENSE.txt",
+    "art/GODOT-LEGACY-NOTICES.txt",
+    "art/GODOT-COPYRIGHT.txt",
+    "art/ASSET-CREDITS.md",
+    "art/strongholds/stone-keep-ensemble-credits.txt",
+    "art/strongholds/forecourt/SOURCE-CREDITS.md",
+    "art/settlement/SIEGE-WORKSHOP-CREDITS.txt",
+    "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+    "art/settlement/REALM-DRILLED-WHEAT-CREDITS.txt",
+    "art/settlement/GUARDED-HALF-TIMBERED-CREDITS.txt",
+    "art/frontier_units/licenses/quaternius-ual2.txt",
+    "art/frontier_units/licenses/quaternius-ual.txt",
+    "art/frontier_units/licenses/quaternius-outfits.txt",
+    "art/frontier_units/licenses/quaternius-base.txt",
+    "art/frontier_units/licenses/kaykit-animations.txt",
+    "art/frontier_donor/ASSET-CREDITS.txt"
+  ],
+  "original_source_manifest_sha256": "1b024fdee80f0c8b02f6cbdae8140f218b031750c535118f44af178b315d824e",
+  "pack": {
+    "bytes": 57983572,
+    "sha256": "76da90a818d737acc245372431afaefec2603c7ebba2c14532daf239c594effe"
+  },
+  "previous": {
+    "bytes": 57983476,
+    "sha256": "3f245f13a5e0fa7530b8b5924828d136c39cde83421ad3d51607852c3395c14c"
+  },
+  "previous_pack_sha_exact": true,
+  "public": false,
+  "scene_count": 46,
+  "schema": "vc-r32-local-qualified-native-occupancy-pack/1",
+  "source_changed": 1,
+  "source_delta": {
+    "frontier_team_match.gd": {
+      "new": {
+        "bytes": 94465,
+        "sha256": "805bd2aeb7d4c8fb9006958a02633180d51d436ea380552487103ea89ea7ac5f"
+      },
+      "old": {
+        "bytes": 93963,
+        "sha256": "99d5308d622873ec554fba8ec2a5ecba9ac896e86f7474a0d84fdaa7e1483751"
+      }
+    }
+  },
+  "source_manifest_sha256": "0ea5e5a86ed3523430e69a0140544cc8f713756d22e1d6d96a8713c4e5567488",
+  "source_rows": 1768,
+  "status": "PASS_ONE_GDC_ONLY_PRIVATE_RESEARCH",
+  "uid_count": 849,
+  "uid_raw_exact": true,
+  "unchanged_payloads": 1760,
+  "web_browser_verified": false,
+  "web_template": {
+    "bytes": 9574223,
+    "sha256": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9"
+  }
+}

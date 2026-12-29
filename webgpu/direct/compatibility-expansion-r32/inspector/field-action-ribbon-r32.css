@@ -1,0 +1,76 @@
+/* Actual native command ribbon, not a new web action surface. No buttons,
+   listeners or native rectangles changed. Native exclusion and DOM hit
+   ownership remain in the console. Compact form is measured and reversible. */
+@media(orientation:landscape) and (min-width:720px) and (max-height:560px){
+ .vc-battle.vc-command-r2.vc-premium-current.vc-r30-contextual-command.vc-r26-command-dais.vc-r23-instrument[data-r32-ribbon=compact]:not(.vc-no-commands) .vc-bottom[data-r23-instrument]:not([data-r23-instrument=none]){
+  grid-template-columns:clamp(76px,12vw,112px) clamp(155px,21vw,184px) minmax(0,1fr)!important;
+  align-items:end!important;gap:4px!important;padding:0!important;
+  border:0!important;background:none!important;box-shadow:none!important;
+ }
+ .vc-battle.vc-command-r2.vc-premium-current.vc-r26-command-dais.vc-r23-instrument[data-r32-ribbon=compact] .vc-inspector:is([data-r24-plate=facility],[data-r24-plate=single]){
+  min-height:44px!important;height:auto!important;max-height:92px!important;align-self:end!important;align-items:center!important;gap:5px!important;padding:4px 6px!important;
+ }
+ .vc-battle[data-r32-ribbon=compact] .vc-inspector:is([data-r24-plate=facility],[data-r24-plate=single]) .vc-selection-portrait{
+  width:34px!important;height:37px!important;flex-basis:34px!important;flex-shrink:0!important;
+ }
+ .vc-battle[data-r32-ribbon=compact] .vc-inspector:is([data-r24-plate=facility],[data-r24-plate=single]) .vc-inspect-text{
+  display:flex!important;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:2px!important;min-width:0!important;min-height:0!important;max-height:82px!important;overflow:auto!important;overscroll-behavior:contain;
+ }
+ .vc-battle[data-r32-ribbon=compact] .vc-inspector:is([data-r24-plate=facility],[data-r24-plate=single]) .vc-r24-selection-seal{display:none!important}
+ .vc-battle[data-r32-ribbon=compact] .vc-inspector:is([data-r24-plate=facility],[data-r24-plate=single]) .vc-inspect-text>h2{
+  margin:0!important;font-size:10px!important;line-height:1.1!important;letter-spacing:.06em!important;
+ }
+ .vc-battle[data-r32-ribbon=compact] .vc-inspector:is([data-r24-plate=facility],[data-r24-plate=single]) .vc-inspect-text>strong{
+  margin:0!important;padding:0!important;border:0!important;white-space:normal!important;overflow-wrap:anywhere;font-size:13px!important;line-height:1.15!important;
+ }
+ .vc-battle[data-r32-ribbon=compact] .vc-inspector:is([data-r24-plate=facility],[data-r24-plate=single]) .vc-r24-selection-plate:not([hidden]){
+  display:flex!important;flex-wrap:wrap!important;gap:2px 4px!important;margin:0!important;padding:0!important;pointer-events:none;
+ }
+ .vc-battle[data-r32-ribbon=compact] .vc-inspector:is([data-r24-plate=facility],[data-r24-plate=single]) .vc-r24-stat{
+  flex:0 1 auto;gap:3px!important;min-height:14px!important;min-width:0!important;max-width:100%;padding:1px 2px!important;white-space:normal!important;
+  background:#223023cf!important;border:0!important;border-left:1px solid #bca66b70!important;
+ }
+ .vc-battle[data-r32-ribbon=compact] .vc-inspector:is([data-r24-plate=facility],[data-r24-plate=single]) .vc-r24-stat small{font-size:10px!important;line-height:1.12!important;overflow:visible!important;white-space:normal!important}
+ .vc-battle[data-r32-ribbon=compact] .vc-inspector:is([data-r24-plate=facility],[data-r24-plate=single]) .vc-r24-stat b{font-size:11px!important;line-height:1.1!important;overflow:visible!important;max-width:none!important;white-space:normal!important}
+ .vc-battle.vc-command-r2.vc-premium-current.vc-r30-contextual-command.vc-r26-command-dais.vc-r23-instrument[data-r32-ribbon=compact] .vc-deck.vc-field-grouped{
+  max-width:540px!important;min-height:0!important;padding:3px 4px!important;gap:2px!important;align-self:end!important;
+ }
+ .vc-battle.vc-command-r2.vc-premium-current[data-r32-ribbon=compact] .vc-deck.vc-field-grouped .vc-cmds:has(.vc-field-nav-buttons>button):has(.vc-field-action-buttons>button){
+  display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:4px!important;align-items:end!important;
+ }
+ .vc-battle.vc-command-r2.vc-premium-current[data-r32-ribbon=compact] .vc-deck.vc-field-grouped .vc-field-nav-rail{
+  border:0!important;border-right:1px solid #c6aa734f!important;padding:0 4px 0 0!important;min-width:0!important;max-width:102px!important;
+ }
+ .vc-battle.vc-command-r2.vc-premium-current[data-r32-ribbon=compact] .vc-deck.vc-field-grouped .vc-field-nav-buttons{
+  display:grid!important;grid-template-columns:repeat(2,minmax(44px,1fr))!important;gap:3px!important;
+ }
+ .vc-battle.vc-command-r2.vc-premium-current[data-r32-ribbon=compact] .vc-deck.vc-field-grouped .vc-field-nav-buttons:not(:has(>button:nth-child(2))){grid-template-columns:minmax(44px,1fr)!important}
+ .vc-battle.vc-command-r2.vc-premium-current[data-r32-ribbon=compact] .vc-field-nav-buttons>button{
+  box-sizing:border-box!important;width:100%!important;min-width:44px!important;min-height:44px!important;height:auto!important;padding:2px!important;overflow:visible!important;
+ }
+ .vc-battle.vc-command-r2.vc-premium-current[data-r32-ribbon=compact] .vc-deck.vc-field-grouped .vc-field-action-rail{padding:0!important;min-width:0!important}
+ .vc-battle.vc-command-r2.vc-premium-current[data-r32-ribbon=compact] .vc-deck.vc-field-grouped .vc-field-action-buttons{
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(88px,1fr))!important;gap:3px!important;
+ }
+ .vc-battle.vc-command-r2.vc-premium-current[data-r32-ribbon=compact] .vc-deck.vc-field-grouped .vc-field-action-buttons>.vc-cmd{
+  display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;grid-template-rows:auto auto auto auto!important;min-width:44px!important;min-height:50px!important;height:auto!important;max-height:none!important;padding:3px!important;gap:1px 3px!important;align-content:center!important;align-items:center!important;box-sizing:border-box!important;overflow:visible!important;
+ }
+ .vc-battle.vc-command-r2.vc-premium-current[data-r32-ribbon=compact] .vc-deck.vc-field-grouped .vc-field-action-buttons>.vc-cmd>:is(.vc-real-command-portrait,svg){
+  grid-column:1!important;grid-row:1/5!important;width:27px!important;height:31px!important;object-fit:contain!important;justify-self:center!important;
+ }
+ .vc-battle.vc-command-r2.vc-premium-current[data-r32-ribbon=compact] .vc-deck.vc-field-grouped .vc-field-action-buttons>.vc-cmd>.vc-label{
+  grid-column:2!important;grid-row:1!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.12!important;font-size:11px!important;text-align:start!important;justify-self:stretch!important;background:none!important;
+ }
+ .vc-battle.vc-command-r2.vc-premium-current[data-r32-ribbon=compact] .vc-deck.vc-field-grouped .vc-field-action-buttons>.vc-cmd>.vc-command-price:not([hidden]){
+  grid-column:2!important;grid-row:2!important;display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;min-width:0!important;max-width:100%!important;gap:1px 3px!important;
+ }
+ .vc-battle.vc-command-r2.vc-premium-current[data-r32-ribbon=compact] .vc-deck.vc-field-grouped .vc-field-action-buttons>.vc-cmd>.vc-native-budget-r8{
+  grid-column:2!important;grid-row:4!important;position:static!important;max-width:100%!important;min-width:0!important;font-size:9px!important;white-space:normal!important;line-height:1.1!important;overflow-wrap:anywhere!important;text-align:start!important;
+ }
+ .vc-battle.vc-command-r2.vc-premium-current[data-r32-ribbon=compact] .vc-deck.vc-field-grouped .vc-field-action-buttons>.vc-cmd>.vc-production-role-r12{
+  grid-column:2!important;grid-row:3!important;min-width:0!important;font-size:9px!important;line-height:1.1!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:start!important;
+ }
+ .vc-battle[data-r32-ribbon=compact] .vc-deck .vc-r24-funding-readback{padding:1px 3px!important;line-height:1.1!important;min-height:0!important}
+ .vc-battle[data-r32-ribbon=compact] .vc-deck .vc-field-rail-caption{padding:1px 2px!important;line-height:1.15!important;font-size:10px!important;letter-spacing:0!important}
+ .vc-battle[data-r32-ribbon=compact] .vc-deck button:focus-visible{outline:2px solid #fff0be!important;outline-offset:-3px!important}
+}
