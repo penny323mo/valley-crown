@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:0;background:#211}.vc-battle{position:absolute;inset:0}.vc-minimap-box{position:absolute;left:8px;bottom:8px;width:100px}</style><div class="vc-battle"><div class="vc-minimap-box"><canvas id="map" width="256" height="256"></canvas><div class="vc-minimap-caption"></div></div></div>
+<script type=module>
+import {mountStrategicAtlas} from './runtime/compatibility-strategic-atlas-r35.mjs';
+import {MAPS,domain,cellIndex} from './runtime/actual-topology.mjs';
+const {radius,width,hex}=MAPS[4],t={radius,width,hex,cell_m:.85,current:new Uint8Array(width*width),explored:new Uint8Array(width*width),known:new Uint8Array(width*width).fill(255)};
+for(let r=1-radius;r<radius;r++)for(let q=1-radius;q<radius;q++)if(domain(t,q,r))t.known[cellIndex(t,q,r)]=0;
+const authority={eligible:true,actual_map_count:4,actual_map_radius:radius,actual_map_width:width,hex,coordinate_space:"square_xz",cell_basis_world_xz:[[.85,0],[0,.85]],hex_subcell_strict_interior:hex};
+for(const c of [[0,0],[2,0],[20,0],[-20,0]]){let i=cellIndex(t,...c);t.current[i]=t.explored[i]=t.known[i]=1;}
+let s={session:1,active:true,input_allowed:true,lineage:3,seat:0,hud:{selected:[],lifecycle_state:'battle',pending:null},actors:[],stocks:[],sites:[],keeps:[{id:0,alive:true,cell:[0,0],team:0}],flags:[],view:{focus:[4,0,4],position:[-10,30,10],basis:[[.707,0,.707],[.5,.707,-.5],[-.5,.707,.5]],logical_rect:[0,0,1168,540],orthographic_size:29,keep_aspect:1},terrain:t,terrain_art_current:authority,settlement_authority:{schema:'vc-r183-settlement-authority/1',eligible:true}};
+const host=document.querySelector('.vc-battle'),mapbox=document.querySelector('.vc-minimap-box'),map=document.querySelector('#map');
+map.getContext('2d').fillRect(0,0,256,256);
+map.style.display='none';
+const requests=[],events=[],client={snapshot:s,camera(pan,n){requests.push({pan,n});return requests.length;}};
+const a=mountStrategicAtlas({host,mapbox,map,client,available:()=>true,sameVisibleCamera:()=>true,onGesture:a=>events.push(a),onHold:console.error,resetGesture:()=>{}});
+a.sync(s);
+window.mock={requests,events,fresh(){s={...s};client.snapshot=s;a.sync(s)}};
+</script>

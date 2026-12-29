@@ -1,0 +1,63 @@
+{
+  "scope": "literal pixel crops of actual cloud compositor, no upscale; same native camera, different ticks; not phone or hosted release",
+  "box": [
+    350,
+    92,
+    593,
+    339
+  ],
+  "camera": {
+    "basis": [
+      [
+        0.707106828689575,
+        0,
+        0.707106828689575
+      ],
+      [
+        0.499999970197678,
+        0.707106828689575,
+        -0.499999970197678
+      ],
+      [
+        -0.5,
+        0.70710676908493,
+        0.5
+      ]
+    ],
+    "far": 360,
+    "focus": [
+      60.3111534118652,
+      0,
+      -6.3281888961792
+    ],
+    "keep_aspect": 1,
+    "logical_rect": [
+      0,
+      0,
+      1168,
+      540
+    ],
+    "near": 0.0500000007450581,
+    "orthographic_size": 29,
+    "position": [
+      34.1482009887695,
+      37,
+      19.8347625732422
+    ]
+  },
+  "images": [
+    {
+      "path": "actual-r34-opening.png",
+      "sha256": "616aa90b0696cecbf36139407313049e1802c9ba90ec6f29940495cdb12dbbac",
+      "before_tick": 23,
+      "after_tick": 32
+    },
+    {
+      "path": "actual-r35-opening.png",
+      "sha256": "2f8f8e74fdf3c694149c1f87fded21b2e63ddcf9acb878c924664828a8c89f46",
+      "before_tick": 18,
+      "after_tick": 28
+    }
+  ],
+  "comparison_sha": "f22c4405944eee92d98d8d02cf57776ca6316d147eeb8f4f74ab1dc66ee63fc1"
+}

@@ -1,0 +1,23 @@
+{
+  "actual_smoke_manifest": {
+    "bytes": 267859,
+    "sha256": "81d21707ddc01cb0042bf1f3dd9a56b36dea1e5144fe97e94f7da5eaf7ca3432"
+  },
+  "final_manifest": {
+    "bytes": 267859,
+    "sha256": "f51b2d4fc4ee12165874d5dae86368db96489699b071ad4749a07ed5559470f3"
+  },
+  "changed": {
+    "runtime/compatibility-native-worker-cargo-motion-r35.mjs": {
+      "actual_smoke": {
+        "bytes": 11600,
+        "sha256": "ebd4e9a2c85b308179e04bf40bf56ac8f1e5c693502ebee1b8a1c838b83416d2"
+      },
+      "final": {
+        "bytes": 11648,
+        "sha256": "084fa7c79897fbe12e17958fb83a4b19a0f554297d8ca10c8095da171e824f09"
+      }
+    }
+  },
+  "scope": "Final negative key validation prior to identical valid native-role path; final guard fixture passes; actual single browser smoke on pre-guard candidate, not rerun"
+}

@@ -1,0 +1,75 @@
+{
+  "scope": "actual browser readbacks only, no invented ack",
+  "exact_target": [
+    59.5,
+    0,
+    -19.55
+  ],
+  "trusted_tap": true,
+  "before": {
+    "native_focus": [
+      60.3111534118652,
+      0,
+      -6.3281888961792
+    ],
+    "request_max": 3,
+    "session": 1,
+    "tick": 71,
+    "sequence": 303,
+    "selected": [],
+    "facility": -1
+  },
+  "after": {
+    "native": {
+      "session": 1,
+      "tick": 83,
+      "sequence": 326,
+      "active": true,
+      "inputAllowed": false,
+      "paused": true,
+      "focus": [
+        59.4999809265137,
+        0,
+        -19.549991607666
+      ],
+      "selected": [],
+      "facility": -1,
+      "pending": ""
+    },
+    "displayed": {
+      "session": 1,
+      "tick": 83,
+      "sequence": 324,
+      "active": true,
+      "inputAllowed": false,
+      "paused": true,
+      "focus": [
+        59.4999809265137,
+        0,
+        -19.549991607666
+      ],
+      "selected": [],
+      "facility": -1,
+      "pending": ""
+    },
+    "render_sequence": 324,
+    "atlas_visible": false,
+    "request_count": 4,
+    "reply_count": 4
+  },
+  "actual_native_focus_delta_m": 13.24666251334543,
+  "actual_target_residual_m": 2.0838165696162302e-05,
+  "exact_ack_payload_observed": false,
+  "camera_only_ack_pass": false,
+  "native_paused": true,
+  "native_hold_reason": "heartbeat_expired",
+  "scout_timing_actual": {
+    "samples": 10,
+    "totalMs": 81.2,
+    "maxMs": 25.2
+  },
+  "actual_scout_filter_pass": true,
+  "actual_scout_pan_full_pass": false,
+  "errors": [],
+  "next": "Do not redo identical test. Capture exact last requests/replies separately before watchdog guard, then observe actual renderer frame and active input after camera movement. Optimize actual slow render; do not bypass watchdog."
+}

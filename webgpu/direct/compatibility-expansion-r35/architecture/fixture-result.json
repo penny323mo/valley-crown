@@ -1,0 +1,482 @@
+{
+  "sameResourceObjectsAcrossIndependentKeeps": true,
+  "noOriginalSharedResourceDisposed": true,
+  "scope": "actual R34 keep receipt and original authored source geometry subset (hall, R4, gatehouse, armoury at actual native bounds and curtain); reconstructed material fixture, not browser raster",
+  "actualR34PriorFullKeepTriangles": 36413,
+  "actualR34PriorFullNativeSAT": true,
+  "subsetTriangles": 15599,
+  "meshCount": 28,
+  "checkedVertices": 41118,
+  "noncolorGeometryUnchanged": true,
+  "deterministicMaps": {
+    "slate": {
+      "sha256": "eea26218ee3c9187c96913f3f4790b7af698974db2a960b7bd050aa6ae952c39",
+      "min": [
+        58,
+        90,
+        109
+      ],
+      "max": [
+        129,
+        150,
+        171
+      ],
+      "mean": [
+        87.39044189453125,
+        118.11820983886719,
+        141.2011260986328
+      ]
+    },
+    "clay": {
+      "sha256": "e718ee70f1ca9e1ed0e37f8c26e29a6c3ceb472b184e6ffaca72ab7ee70724c4",
+      "min": [
+        126,
+        59,
+        24
+      ],
+      "max": [
+        197,
+        118,
+        81
+      ],
+      "mean": [
+        155.5690155029297,
+        87.49151611328125,
+        51.833892822265625
+      ]
+    },
+    "normal": {
+      "sha256": "5ee8bf751e5d49e87184ef06e046ad9c09ca4d34e2ddbfa754d2256d0e41b978",
+      "min": [
+        82,
+        78,
+        243
+      ],
+      "max": [
+        170,
+        175,
+        255
+      ],
+      "mean": [
+        127.50393676757812,
+        127.51712036132812,
+        253.8447265625
+      ]
+    },
+    "rough": {
+      "sha256": "f0bfa87436cb41b95e1d23f66473d3cdae67dfa71d1c7a935e021d3fb0ca68f4",
+      "min": [
+        190,
+        190,
+        190
+      ],
+      "max": [
+        223,
+        223,
+        223
+      ],
+      "mean": [
+        206.3164520263672,
+        206.3164520263672,
+        206.3164520263672
+      ]
+    }
+  },
+  "stats": {
+    "actualAuthoredProceduralRoofTextureMaps": 4,
+    "actualRoofTextureDimension": [
+      256,
+      256
+    ],
+    "actualNewRawTextureBytes": 1048576,
+    "actualNoTextureFetch": true,
+    "actualRoofProfiles": [
+      "slate",
+      "clay"
+    ],
+    "actualRoofBatches": 4,
+    "actualAdmittedMineralAndOakBatches": 18,
+    "actualGradedVertices": 41118,
+    "actualAddedTriangles": 0,
+    "actualAddedDraws": 0,
+    "actualGeometryPositionNormalUvIndexByteExact": true,
+    "actualNativeFootprintAndEconomyUnchanged": true,
+    "actualLicensedNonRoofMapsRetained": true,
+    "actualFinishes": [
+      {
+        "name": "actual-original-warden-roof",
+        "profile": "slate",
+        "vertices": 1206,
+        "priorMeanVertexRGB": [
+          0.41078208868776167,
+          0.5775162592456112,
+          0.7442504256518938
+        ],
+        "finishedMeanVertexRGB": [
+          0.7005466589255123,
+          0.7005466589255123,
+          0.7005466589255123
+        ],
+        "newMaterial": true,
+        "newRoofPbr": true
+      },
+      {
+        "name": "r4-warden-slate",
+        "profile": "slate",
+        "vertices": 2820,
+        "priorMeanVertexRGB": [
+          0.6258885925754579,
+          0.6258885925754579,
+          0.6449165140060754
+        ],
+        "finishedMeanVertexRGB": [
+          0.7389971872481028,
+          0.7389971872481028,
+          0.7389971872481028
+        ],
+        "newMaterial": true,
+        "newRoofPbr": true
+      },
+      {
+        "name": "r9-warden-gateway-slate",
+        "profile": "slate",
+        "vertices": 1260,
+        "priorMeanVertexRGB": [
+          0.6103740609827515,
+          0.6296319865045125,
+          0.6649699307623415
+        ],
+        "finishedMeanVertexRGB": [
+          0.7343682026234929,
+          0.7343682026234929,
+          0.7343682026234929
+        ],
+        "newMaterial": true,
+        "newRoofPbr": true
+      },
+      {
+        "name": "r10-armoury-slate",
+        "profile": "clay",
+        "vertices": 2616,
+        "priorMeanVertexRGB": [
+          0.6836862356290799,
+          0.5886197051870715,
+          0.44560706287349244
+        ],
+        "finishedMeanVertexRGB": [
+          0.6841783595127834,
+          0.6841783595127834,
+          0.6841783595127834
+        ],
+        "newMaterial": true,
+        "newRoofPbr": true
+      },
+      {
+        "name": "actual-original-warden-lead",
+        "profile": "lead",
+        "vertices": 462,
+        "priorMeanVertexRGB": [
+          0.8834025960463977,
+          0.885506488286054,
+          0.8869090862088361
+        ],
+        "finishedMeanVertexRGB": [
+          0.7116624863865465,
+          0.8402761887455632,
+          0.8745731760413008
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "r9-warden-gateway-lead",
+        "profile": "lead",
+        "vertices": 276,
+        "priorMeanVertexRGB": [
+          0.6593895761863052,
+          0.678755646166593,
+          0.707804778347845
+        ],
+        "finishedMeanVertexRGB": [
+          0.5632317898889359,
+          0.6650206675797082,
+          0.6921643682972471
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "r10-armoury-lead",
+        "profile": "lead",
+        "vertices": 648,
+        "priorMeanVertexRGB": [
+          0.7400000095367386,
+          0.7300000190734887,
+          0.6700000166892894
+        ],
+        "finishedMeanVertexRGB": [
+          0.5749717160650675,
+          0.6788822671611616,
+          0.706591747453453
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "actual-original-warden-stone",
+        "profile": "stone",
+        "vertices": 2646,
+        "priorMeanVertexRGB": [
+          0.9064807152531734,
+          0.9046997625270837,
+          0.9021555451579012
+        ],
+        "finishedMeanVertexRGB": [
+          0.9011596631058251,
+          0.8942959637117541,
+          0.8182164236966202
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "actual-original-warden-dressed",
+        "profile": "dressed",
+        "vertices": 6942,
+        "priorMeanVertexRGB": [
+          0.8782084699632813,
+          0.8751343125501274,
+          0.8684736384640488
+        ],
+        "finishedMeanVertexRGB": [
+          0.9211172274263656,
+          0.9047991035596343,
+          0.8306749102100979
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "actual-original-warden-timber",
+        "profile": "oak",
+        "vertices": 2658,
+        "priorMeanVertexRGB": [
+          0.7717155820898396,
+          0.7015124166523352,
+          0.6383295746743161
+        ],
+        "finishedMeanVertexRGB": [
+          0.5094406060582631,
+          0.38610235406520854,
+          0.30030183093960783
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "actual-original-warden-daub",
+        "profile": "daub",
+        "vertices": 450,
+        "priorMeanVertexRGB": [
+          0.9010666433970067,
+          0.9003999765713948,
+          0.8985333100954627
+        ],
+        "finishedMeanVertexRGB": [
+          0.9306839442833702,
+          0.8946072751535183,
+          0.8200566688907247
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "r4-warden-stone",
+        "profile": "dressed",
+        "vertices": 1272,
+        "priorMeanVertexRGB": [
+          0.9326415056327674,
+          0.9115094503141703,
+          0.8549056711061978
+        ],
+        "finishedMeanVertexRGB": [
+          0.8974978090680341,
+          0.8975460749620165,
+          0.8200575823874129
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "r4-warden-wood",
+        "profile": "oak",
+        "vertices": 756,
+        "priorMeanVertexRGB": [
+          0.7077777915530663,
+          0.6466666824287807,
+          0.5366666681236647
+        ],
+        "finishedMeanVertexRGB": [
+          0.47628949124986886,
+          0.3609772986314798,
+          0.28076012115781807
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "r9-warden-gateway-stone",
+        "profile": "stone",
+        "vertices": 360,
+        "priorMeanVertexRGB": [
+          0.8799999952316248,
+          0.8600000143051155,
+          0.8100000023841915
+        ],
+        "finishedMeanVertexRGB": [
+          0.9459208935434191,
+          0.927849835078577,
+          0.852152934927881
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "r9-warden-gateway-dressed",
+        "profile": "dressed",
+        "vertices": 720,
+        "priorMeanVertexRGB": [
+          0.9100000262260329,
+          0.8899999856948794,
+          0.8500000238418611
+        ],
+        "finishedMeanVertexRGB": [
+          0.932493320907572,
+          0.9145079198406091,
+          0.8399260072739985
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "r9-warden-gateway-oak",
+        "profile": "oak",
+        "vertices": 1008,
+        "priorMeanVertexRGB": [
+          0.7500000000000161,
+          0.6999999880790694,
+          0.6100000143051092
+        ],
+        "finishedMeanVertexRGB": [
+          0.5055135564905711,
+          0.38312606386653697,
+          0.2979869385628634
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "r9-warden-gateway-daub",
+        "profile": "daub",
+        "vertices": 150,
+        "priorMeanVertexRGB": [
+          0.8528000235557539,
+          0.8427999758720374,
+          0.7924000215530377
+        ],
+        "finishedMeanVertexRGB": [
+          0.9312760050952366,
+          0.8950374224851991,
+          0.8204509706114331
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "r10-armoury-stone",
+        "profile": "stone",
+        "vertices": 594,
+        "priorMeanVertexRGB": [
+          0.7772727446122681,
+          0.7572727094997009,
+          0.7063636617227034
+        ],
+        "finishedMeanVertexRGB": [
+          0.6981278526265232,
+          0.7187429069375789,
+          0.6496188089622859
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "r10-armoury-trim",
+        "profile": "dressed",
+        "vertices": 246,
+        "priorMeanVertexRGB": [
+          0.9499999880790668,
+          0.9200000166892964,
+          0.8299999833106981
+        ],
+        "finishedMeanVertexRGB": [
+          0.8279771206785697,
+          0.8346703166195927,
+          0.7595057402983776
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "r10-armoury-oak",
+        "profile": "oak",
+        "vertices": 1224,
+        "priorMeanVertexRGB": [
+          0.850000023841854,
+          0.6999999880790694,
+          0.5199999809265201
+        ],
+        "finishedMeanVertexRGB": [
+          0.49546568416248543,
+          0.3755108343126205,
+          0.29206398224315017
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "r10-armoury-daub",
+        "profile": "daub",
+        "vertices": 132,
+        "priorMeanVertexRGB": [
+          0.9800000190734856,
+          0.8899999856948839,
+          0.6899999976158149
+        ],
+        "finishedMeanVertexRGB": [
+          0.911429842316091,
+          0.8749958992577673,
+          0.80207957431962
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false
+      },
+      {
+        "name": "actual-r270-connected-crenellated-curtain-and-arched-gatehouse",
+        "profile": "curtain",
+        "vertices": 12672,
+        "priorMeanVertexRGB": [
+          1.0000000000000273,
+          1.0000000000000273,
+          1.0000000000000273
+        ],
+        "finishedMeanVertexRGB": [
+          0.910384668578395,
+          0.9028718769993778,
+          0.8266167192987431
+        ],
+        "newMaterial": true,
+        "newRoofPbr": false
+      }
+    ]
+  }
+}

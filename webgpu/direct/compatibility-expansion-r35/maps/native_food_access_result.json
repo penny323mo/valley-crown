@@ -1,0 +1,1723 @@
+{
+  "active_pck_changed": false,
+  "after": {
+    "flags": [
+      {
+        "cell": [
+          0,
+          0
+        ],
+        "stock": [
+          50,
+          50,
+          20
+        ]
+      },
+      {
+        "cell": [
+          45,
+          45
+        ],
+        "stock": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "cell": [
+          -45,
+          90
+        ],
+        "stock": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "cell": [
+          -90,
+          45
+        ],
+        "stock": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "cell": [
+          -45,
+          -45
+        ],
+        "stock": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "cell": [
+          45,
+          -90
+        ],
+        "stock": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "cell": [
+          90,
+          -45
+        ],
+        "stock": [
+          230,
+          260,
+          85
+        ]
+      }
+    ],
+    "geometry": "v35_civic_crossroads_6p_food_access_geometry_v1",
+    "identity": "v35_civic_crossroads_food_access_model_6p_v1",
+    "neutral_count": 7,
+    "rows": [
+      {
+        "ally_keep_contact_steps": [
+          85,
+          170
+        ],
+        "army": [
+          7,
+          2
+        ],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "enemy_keep_contact_steps": [
+          85,
+          170,
+          171
+        ],
+        "entry": [
+          85,
+          0
+        ],
+        "first_food_workers_path_steps": [
+          15,
+          15
+        ],
+        "food_steps": [
+          15,
+          29
+        ],
+        "home_open": 3065,
+        "iron_steps": [
+          15,
+          18
+        ],
+        "keep": [
+          90,
+          0
+        ],
+        "other_stock_locations": [
+          [
+            82,
+            -3,
+            1,
+            140
+          ],
+          [
+            75,
+            -8,
+            2,
+            120
+          ],
+          [
+            94,
+            12,
+            2,
+            120
+          ],
+          [
+            82,
+            -13,
+            1,
+            140
+          ],
+          [
+            117,
+            -8,
+            0,
+            330
+          ],
+          [
+            108,
+            16,
+            1,
+            140
+          ],
+          [
+            116,
+            5,
+            1,
+            140
+          ],
+          [
+            121,
+            -5,
+            1,
+            140
+          ],
+          [
+            124,
+            -16,
+            1,
+            140
+          ]
+        ],
+        "role": "flank_ccw",
+        "route_width_three": [
+          true,
+          true,
+          true
+        ],
+        "seat": 0,
+        "sorted_neutral_flag_steps": [
+          45,
+          45,
+          85,
+          130,
+          130,
+          175,
+          175
+        ],
+        "stocks": [
+          660,
+          840,
+          240
+        ],
+        "team": 0,
+        "wood_steps": [
+          3,
+          13,
+          33,
+          33,
+          36,
+          36
+        ]
+      },
+      {
+        "ally_keep_contact_steps": [
+          85,
+          85
+        ],
+        "army": [
+          7,
+          2
+        ],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "enemy_keep_contact_steps": [
+          170,
+          170,
+          171
+        ],
+        "entry": [
+          0,
+          85
+        ],
+        "first_food_workers_path_steps": [
+          15,
+          15
+        ],
+        "food_steps": [
+          15,
+          29
+        ],
+        "home_open": 3065,
+        "iron_steps": [
+          15,
+          18
+        ],
+        "keep": [
+          0,
+          90
+        ],
+        "other_stock_locations": [
+          [
+            -3,
+            82,
+            1,
+            140
+          ],
+          [
+            -8,
+            75,
+            2,
+            120
+          ],
+          [
+            12,
+            94,
+            2,
+            120
+          ],
+          [
+            -13,
+            82,
+            1,
+            140
+          ],
+          [
+            -8,
+            117,
+            0,
+            330
+          ],
+          [
+            16,
+            108,
+            1,
+            140
+          ],
+          [
+            5,
+            116,
+            1,
+            140
+          ],
+          [
+            -5,
+            121,
+            1,
+            140
+          ],
+          [
+            -16,
+            124,
+            1,
+            140
+          ]
+        ],
+        "role": "support",
+        "route_width_three": [
+          true,
+          true,
+          true
+        ],
+        "seat": 1,
+        "sorted_neutral_flag_steps": [
+          45,
+          45,
+          85,
+          130,
+          130,
+          175,
+          175
+        ],
+        "stocks": [
+          660,
+          840,
+          240
+        ],
+        "team": 0,
+        "wood_steps": [
+          3,
+          13,
+          33,
+          33,
+          36,
+          36
+        ]
+      },
+      {
+        "ally_keep_contact_steps": [
+          85,
+          170
+        ],
+        "army": [
+          7,
+          2
+        ],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "enemy_keep_contact_steps": [
+          85,
+          170,
+          171
+        ],
+        "entry": [
+          -85,
+          85
+        ],
+        "first_food_workers_path_steps": [
+          15,
+          15
+        ],
+        "food_steps": [
+          15,
+          29
+        ],
+        "home_open": 3065,
+        "iron_steps": [
+          15,
+          18
+        ],
+        "keep": [
+          -90,
+          90
+        ],
+        "other_stock_locations": [
+          [
+            -82,
+            79,
+            1,
+            140
+          ],
+          [
+            -75,
+            67,
+            2,
+            120
+          ],
+          [
+            -94,
+            106,
+            2,
+            120
+          ],
+          [
+            -82,
+            69,
+            1,
+            140
+          ],
+          [
+            -117,
+            109,
+            0,
+            330
+          ],
+          [
+            -108,
+            124,
+            1,
+            140
+          ],
+          [
+            -116,
+            121,
+            1,
+            140
+          ],
+          [
+            -121,
+            116,
+            1,
+            140
+          ],
+          [
+            -124,
+            108,
+            1,
+            140
+          ]
+        ],
+        "role": "flank_cw",
+        "route_width_three": [
+          true,
+          true,
+          true
+        ],
+        "seat": 2,
+        "sorted_neutral_flag_steps": [
+          45,
+          45,
+          85,
+          130,
+          130,
+          175,
+          175
+        ],
+        "stocks": [
+          660,
+          840,
+          240
+        ],
+        "team": 0,
+        "wood_steps": [
+          3,
+          13,
+          33,
+          33,
+          36,
+          36
+        ]
+      },
+      {
+        "ally_keep_contact_steps": [
+          85,
+          170
+        ],
+        "army": [
+          7,
+          2
+        ],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "enemy_keep_contact_steps": [
+          85,
+          170,
+          171
+        ],
+        "entry": [
+          -85,
+          0
+        ],
+        "first_food_workers_path_steps": [
+          15,
+          15
+        ],
+        "food_steps": [
+          15,
+          29
+        ],
+        "home_open": 3065,
+        "iron_steps": [
+          15,
+          18
+        ],
+        "keep": [
+          -90,
+          0
+        ],
+        "other_stock_locations": [
+          [
+            -82,
+            3,
+            1,
+            140
+          ],
+          [
+            -75,
+            8,
+            2,
+            120
+          ],
+          [
+            -94,
+            -12,
+            2,
+            120
+          ],
+          [
+            -82,
+            13,
+            1,
+            140
+          ],
+          [
+            -117,
+            8,
+            0,
+            330
+          ],
+          [
+            -108,
+            -16,
+            1,
+            140
+          ],
+          [
+            -116,
+            -5,
+            1,
+            140
+          ],
+          [
+            -121,
+            5,
+            1,
+            140
+          ],
+          [
+            -124,
+            16,
+            1,
+            140
+          ]
+        ],
+        "role": "flank_ccw",
+        "route_width_three": [
+          true,
+          true,
+          true
+        ],
+        "seat": 3,
+        "sorted_neutral_flag_steps": [
+          45,
+          45,
+          85,
+          130,
+          130,
+          175,
+          175
+        ],
+        "stocks": [
+          660,
+          840,
+          240
+        ],
+        "team": 1,
+        "wood_steps": [
+          3,
+          13,
+          33,
+          33,
+          36,
+          36
+        ]
+      },
+      {
+        "ally_keep_contact_steps": [
+          85,
+          85
+        ],
+        "army": [
+          7,
+          2
+        ],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "enemy_keep_contact_steps": [
+          170,
+          170,
+          171
+        ],
+        "entry": [
+          0,
+          -85
+        ],
+        "first_food_workers_path_steps": [
+          15,
+          15
+        ],
+        "food_steps": [
+          15,
+          29
+        ],
+        "home_open": 3065,
+        "iron_steps": [
+          15,
+          18
+        ],
+        "keep": [
+          0,
+          -90
+        ],
+        "other_stock_locations": [
+          [
+            -3,
+            -79,
+            1,
+            140
+          ],
+          [
+            -8,
+            -67,
+            2,
+            120
+          ],
+          [
+            12,
+            -106,
+            2,
+            120
+          ],
+          [
+            -13,
+            -69,
+            1,
+            140
+          ],
+          [
+            -8,
+            -109,
+            0,
+            330
+          ],
+          [
+            16,
+            -124,
+            1,
+            140
+          ],
+          [
+            5,
+            -121,
+            1,
+            140
+          ],
+          [
+            -5,
+            -116,
+            1,
+            140
+          ],
+          [
+            -16,
+            -108,
+            1,
+            140
+          ]
+        ],
+        "role": "support",
+        "route_width_three": [
+          true,
+          true,
+          true
+        ],
+        "seat": 4,
+        "sorted_neutral_flag_steps": [
+          45,
+          45,
+          85,
+          130,
+          130,
+          175,
+          175
+        ],
+        "stocks": [
+          660,
+          840,
+          240
+        ],
+        "team": 1,
+        "wood_steps": [
+          3,
+          13,
+          33,
+          33,
+          36,
+          36
+        ]
+      },
+      {
+        "ally_keep_contact_steps": [
+          85,
+          170
+        ],
+        "army": [
+          7,
+          2
+        ],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "enemy_keep_contact_steps": [
+          85,
+          170,
+          171
+        ],
+        "entry": [
+          85,
+          -85
+        ],
+        "first_food_workers_path_steps": [
+          15,
+          15
+        ],
+        "food_steps": [
+          15,
+          29
+        ],
+        "home_open": 3065,
+        "iron_steps": [
+          15,
+          18
+        ],
+        "keep": [
+          90,
+          -90
+        ],
+        "other_stock_locations": [
+          [
+            82,
+            -79,
+            1,
+            140
+          ],
+          [
+            75,
+            -67,
+            2,
+            120
+          ],
+          [
+            94,
+            -106,
+            2,
+            120
+          ],
+          [
+            82,
+            -69,
+            1,
+            140
+          ],
+          [
+            117,
+            -109,
+            0,
+            330
+          ],
+          [
+            108,
+            -124,
+            1,
+            140
+          ],
+          [
+            116,
+            -121,
+            1,
+            140
+          ],
+          [
+            121,
+            -116,
+            1,
+            140
+          ],
+          [
+            124,
+            -108,
+            1,
+            140
+          ]
+        ],
+        "role": "flank_cw",
+        "route_width_three": [
+          true,
+          true,
+          true
+        ],
+        "seat": 5,
+        "sorted_neutral_flag_steps": [
+          45,
+          45,
+          85,
+          130,
+          130,
+          175,
+          175
+        ],
+        "stocks": [
+          660,
+          840,
+          240
+        ],
+        "team": 1,
+        "wood_steps": [
+          3,
+          13,
+          33,
+          33,
+          36,
+          36
+        ]
+      }
+    ],
+    "satellites": 30,
+    "width": 337
+  },
+  "before": {
+    "flags": [
+      {
+        "cell": [
+          0,
+          0
+        ],
+        "stock": [
+          50,
+          50,
+          20
+        ]
+      },
+      {
+        "cell": [
+          45,
+          45
+        ],
+        "stock": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "cell": [
+          -45,
+          90
+        ],
+        "stock": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "cell": [
+          -90,
+          45
+        ],
+        "stock": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "cell": [
+          -45,
+          -45
+        ],
+        "stock": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "cell": [
+          45,
+          -90
+        ],
+        "stock": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "cell": [
+          90,
+          -45
+        ],
+        "stock": [
+          230,
+          260,
+          85
+        ]
+      }
+    ],
+    "geometry": "v15_civic_crossroads_6p_geometry_v1",
+    "identity": "v17_civic_crossroads_timber_model_6p_v1",
+    "neutral_count": 7,
+    "rows": [
+      {
+        "ally_keep_contact_steps": [
+          85,
+          170
+        ],
+        "army": [
+          7,
+          2
+        ],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "enemy_keep_contact_steps": [
+          85,
+          170,
+          171
+        ],
+        "entry": [
+          85,
+          0
+        ],
+        "first_food_workers_path_steps": [
+          20,
+          19
+        ],
+        "food_steps": [
+          20,
+          29
+        ],
+        "home_open": 3065,
+        "iron_steps": [
+          15,
+          18
+        ],
+        "keep": [
+          90,
+          0
+        ],
+        "other_stock_locations": [
+          [
+            82,
+            -3,
+            1,
+            140
+          ],
+          [
+            75,
+            -8,
+            2,
+            120
+          ],
+          [
+            94,
+            12,
+            2,
+            120
+          ],
+          [
+            82,
+            -13,
+            1,
+            140
+          ],
+          [
+            117,
+            -8,
+            0,
+            330
+          ],
+          [
+            108,
+            16,
+            1,
+            140
+          ],
+          [
+            116,
+            5,
+            1,
+            140
+          ],
+          [
+            121,
+            -5,
+            1,
+            140
+          ],
+          [
+            124,
+            -16,
+            1,
+            140
+          ]
+        ],
+        "role": "flank_ccw",
+        "route_width_three": [
+          true,
+          true,
+          true
+        ],
+        "seat": 0,
+        "sorted_neutral_flag_steps": [
+          45,
+          45,
+          85,
+          130,
+          130,
+          175,
+          175
+        ],
+        "stocks": [
+          660,
+          840,
+          240
+        ],
+        "team": 0,
+        "wood_steps": [
+          3,
+          13,
+          33,
+          33,
+          36,
+          36
+        ]
+      },
+      {
+        "ally_keep_contact_steps": [
+          85,
+          85
+        ],
+        "army": [
+          7,
+          2
+        ],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "enemy_keep_contact_steps": [
+          170,
+          170,
+          171
+        ],
+        "entry": [
+          0,
+          85
+        ],
+        "first_food_workers_path_steps": [
+          20,
+          19
+        ],
+        "food_steps": [
+          20,
+          29
+        ],
+        "home_open": 3065,
+        "iron_steps": [
+          15,
+          18
+        ],
+        "keep": [
+          0,
+          90
+        ],
+        "other_stock_locations": [
+          [
+            -3,
+            82,
+            1,
+            140
+          ],
+          [
+            -8,
+            75,
+            2,
+            120
+          ],
+          [
+            12,
+            94,
+            2,
+            120
+          ],
+          [
+            -13,
+            82,
+            1,
+            140
+          ],
+          [
+            -8,
+            117,
+            0,
+            330
+          ],
+          [
+            16,
+            108,
+            1,
+            140
+          ],
+          [
+            5,
+            116,
+            1,
+            140
+          ],
+          [
+            -5,
+            121,
+            1,
+            140
+          ],
+          [
+            -16,
+            124,
+            1,
+            140
+          ]
+        ],
+        "role": "support",
+        "route_width_three": [
+          true,
+          true,
+          true
+        ],
+        "seat": 1,
+        "sorted_neutral_flag_steps": [
+          45,
+          45,
+          85,
+          130,
+          130,
+          175,
+          175
+        ],
+        "stocks": [
+          660,
+          840,
+          240
+        ],
+        "team": 0,
+        "wood_steps": [
+          3,
+          13,
+          33,
+          33,
+          36,
+          36
+        ]
+      },
+      {
+        "ally_keep_contact_steps": [
+          85,
+          170
+        ],
+        "army": [
+          7,
+          2
+        ],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "enemy_keep_contact_steps": [
+          85,
+          170,
+          171
+        ],
+        "entry": [
+          -85,
+          85
+        ],
+        "first_food_workers_path_steps": [
+          20,
+          19
+        ],
+        "food_steps": [
+          20,
+          29
+        ],
+        "home_open": 3065,
+        "iron_steps": [
+          15,
+          18
+        ],
+        "keep": [
+          -90,
+          90
+        ],
+        "other_stock_locations": [
+          [
+            -82,
+            79,
+            1,
+            140
+          ],
+          [
+            -75,
+            67,
+            2,
+            120
+          ],
+          [
+            -94,
+            106,
+            2,
+            120
+          ],
+          [
+            -82,
+            69,
+            1,
+            140
+          ],
+          [
+            -117,
+            109,
+            0,
+            330
+          ],
+          [
+            -108,
+            124,
+            1,
+            140
+          ],
+          [
+            -116,
+            121,
+            1,
+            140
+          ],
+          [
+            -121,
+            116,
+            1,
+            140
+          ],
+          [
+            -124,
+            108,
+            1,
+            140
+          ]
+        ],
+        "role": "flank_cw",
+        "route_width_three": [
+          true,
+          true,
+          true
+        ],
+        "seat": 2,
+        "sorted_neutral_flag_steps": [
+          45,
+          45,
+          85,
+          130,
+          130,
+          175,
+          175
+        ],
+        "stocks": [
+          660,
+          840,
+          240
+        ],
+        "team": 0,
+        "wood_steps": [
+          3,
+          13,
+          33,
+          33,
+          36,
+          36
+        ]
+      },
+      {
+        "ally_keep_contact_steps": [
+          85,
+          170
+        ],
+        "army": [
+          7,
+          2
+        ],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "enemy_keep_contact_steps": [
+          85,
+          170,
+          171
+        ],
+        "entry": [
+          -85,
+          0
+        ],
+        "first_food_workers_path_steps": [
+          20,
+          19
+        ],
+        "food_steps": [
+          20,
+          29
+        ],
+        "home_open": 3065,
+        "iron_steps": [
+          15,
+          18
+        ],
+        "keep": [
+          -90,
+          0
+        ],
+        "other_stock_locations": [
+          [
+            -82,
+            3,
+            1,
+            140
+          ],
+          [
+            -75,
+            8,
+            2,
+            120
+          ],
+          [
+            -94,
+            -12,
+            2,
+            120
+          ],
+          [
+            -82,
+            13,
+            1,
+            140
+          ],
+          [
+            -117,
+            8,
+            0,
+            330
+          ],
+          [
+            -108,
+            -16,
+            1,
+            140
+          ],
+          [
+            -116,
+            -5,
+            1,
+            140
+          ],
+          [
+            -121,
+            5,
+            1,
+            140
+          ],
+          [
+            -124,
+            16,
+            1,
+            140
+          ]
+        ],
+        "role": "flank_ccw",
+        "route_width_three": [
+          true,
+          true,
+          true
+        ],
+        "seat": 3,
+        "sorted_neutral_flag_steps": [
+          45,
+          45,
+          85,
+          130,
+          130,
+          175,
+          175
+        ],
+        "stocks": [
+          660,
+          840,
+          240
+        ],
+        "team": 1,
+        "wood_steps": [
+          3,
+          13,
+          33,
+          33,
+          36,
+          36
+        ]
+      },
+      {
+        "ally_keep_contact_steps": [
+          85,
+          85
+        ],
+        "army": [
+          7,
+          2
+        ],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "enemy_keep_contact_steps": [
+          170,
+          170,
+          171
+        ],
+        "entry": [
+          0,
+          -85
+        ],
+        "first_food_workers_path_steps": [
+          20,
+          19
+        ],
+        "food_steps": [
+          20,
+          29
+        ],
+        "home_open": 3065,
+        "iron_steps": [
+          15,
+          18
+        ],
+        "keep": [
+          0,
+          -90
+        ],
+        "other_stock_locations": [
+          [
+            -3,
+            -79,
+            1,
+            140
+          ],
+          [
+            -8,
+            -67,
+            2,
+            120
+          ],
+          [
+            12,
+            -106,
+            2,
+            120
+          ],
+          [
+            -13,
+            -69,
+            1,
+            140
+          ],
+          [
+            -8,
+            -109,
+            0,
+            330
+          ],
+          [
+            16,
+            -124,
+            1,
+            140
+          ],
+          [
+            5,
+            -121,
+            1,
+            140
+          ],
+          [
+            -5,
+            -116,
+            1,
+            140
+          ],
+          [
+            -16,
+            -108,
+            1,
+            140
+          ]
+        ],
+        "role": "support",
+        "route_width_three": [
+          true,
+          true,
+          true
+        ],
+        "seat": 4,
+        "sorted_neutral_flag_steps": [
+          45,
+          45,
+          85,
+          130,
+          130,
+          175,
+          175
+        ],
+        "stocks": [
+          660,
+          840,
+          240
+        ],
+        "team": 1,
+        "wood_steps": [
+          3,
+          13,
+          33,
+          33,
+          36,
+          36
+        ]
+      },
+      {
+        "ally_keep_contact_steps": [
+          85,
+          170
+        ],
+        "army": [
+          7,
+          2
+        ],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "enemy_keep_contact_steps": [
+          85,
+          170,
+          171
+        ],
+        "entry": [
+          85,
+          -85
+        ],
+        "first_food_workers_path_steps": [
+          20,
+          19
+        ],
+        "food_steps": [
+          20,
+          29
+        ],
+        "home_open": 3065,
+        "iron_steps": [
+          15,
+          18
+        ],
+        "keep": [
+          90,
+          -90
+        ],
+        "other_stock_locations": [
+          [
+            82,
+            -79,
+            1,
+            140
+          ],
+          [
+            75,
+            -67,
+            2,
+            120
+          ],
+          [
+            94,
+            -106,
+            2,
+            120
+          ],
+          [
+            82,
+            -69,
+            1,
+            140
+          ],
+          [
+            117,
+            -109,
+            0,
+            330
+          ],
+          [
+            108,
+            -124,
+            1,
+            140
+          ],
+          [
+            116,
+            -121,
+            1,
+            140
+          ],
+          [
+            121,
+            -116,
+            1,
+            140
+          ],
+          [
+            124,
+            -108,
+            1,
+            140
+          ]
+        ],
+        "role": "flank_cw",
+        "route_width_three": [
+          true,
+          true,
+          true
+        ],
+        "seat": 5,
+        "sorted_neutral_flag_steps": [
+          45,
+          45,
+          85,
+          130,
+          130,
+          175,
+          175
+        ],
+        "stocks": [
+          660,
+          840,
+          240
+        ],
+        "team": 1,
+        "wood_steps": [
+          3,
+          13,
+          33,
+          33,
+          36,
+          36
+        ]
+      }
+    ],
+    "satellites": 30,
+    "width": 337
+  },
+  "candidate_web_playable": false,
+  "checks": 128,
+  "failures": [],
+  "first_food_deposit_tick_after": [
+    74,
+    74,
+    74,
+    74,
+    74,
+    74
+  ],
+  "first_food_deposit_tick_before": [
+    90,
+    90,
+    90,
+    90,
+    90,
+    90
+  ],
+  "schema": "vc-r35-private-native-food-access/1"
+}

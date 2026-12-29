@@ -1,0 +1,55 @@
+{
+  "test": "detached CPU material scalar + actual source geometry",
+  "admittedScalarCases": 750,
+  "noReservedOrCurrentCases": 750,
+  "negativeInvalidScalarCases": 3,
+  "meanAbsoluteLinearChannelDeltaAdmitted": 0.05538392092154052,
+  "realGeometryTriangleCount": 72,
+  "priorGeometryTriangleCount": 72,
+  "oldBounds": [
+    0.5399999916553497,
+    0.30499999318271875,
+    0.2812438905239105
+  ],
+  "newBounds": [
+    0.5400418639183044,
+    0.13100000517442822,
+    0.3124460428953171
+  ],
+  "geometryTrianglesNonDegenerate": true,
+  "vergeTransformsFit": 1500,
+  "adapted": 0,
+  "sourceClassRulesChanged": false,
+  "exampleSwatches": [
+    {
+      "worn": false,
+      "oldRGB": [
+        0.2742449054998116,
+        0.22336533155655802,
+        0.14174917239142137
+      ],
+      "newRGB": [
+        0.18997318559998777,
+        0.158386412023244,
+        0.11212391722359956
+      ],
+      "oldAlpha": 0.9751833402748855,
+      "newAlpha": 0.9723015669421488
+    },
+    {
+      "worn": true,
+      "oldRGB": [
+        0.10434722668029503,
+        0.08484477290000272,
+        0.060601787988531844
+      ],
+      "newRGB": [
+        0.14029144827676593,
+        0.11656859538464667,
+        0.08433323207098348
+      ],
+      "oldAlpha": 0.9751833402748855,
+      "newAlpha": 0.9723015669421488
+    }
+  ]
+}
