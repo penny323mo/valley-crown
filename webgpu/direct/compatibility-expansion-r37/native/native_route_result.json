@@ -1,0 +1,142 @@
+{
+  "active_4p_pck_changed": false,
+  "checks": 30,
+  "continue_reply": {
+    "accepted": true,
+    "reason": "routed_current_native_title_button",
+    "request_id": 1,
+    "schema": "vc-food-access-private-title/1",
+    "snapshot": {
+      "generation": 2,
+      "lease": "food-access:259996517852:63711830",
+      "rows": [],
+      "schema": "vc-food-access-private-title/1",
+      "sequence": 3,
+      "state": "busy"
+    }
+  },
+  "entry_reply": {
+    "accepted": true,
+    "reason": "routed_current_native_title_button",
+    "request_id": 2,
+    "schema": "vc-food-access-private-title/1",
+    "snapshot": {
+      "generation": 2,
+      "lease": "food-access:163460416957:4029899",
+      "rows": [],
+      "schema": "vc-food-access-private-title/1",
+      "sequence": 7,
+      "state": "busy"
+    }
+  },
+  "failures": [],
+  "opening": {
+    "ai_orders": 28,
+    "camera": [
+      72.25,
+      0.0,
+      31.0
+    ],
+    "deposit": [
+      [
+        16,
+        24,
+        16
+      ],
+      [
+        8,
+        24,
+        16
+      ],
+      [
+        8,
+        24,
+        16
+      ],
+      [
+        8,
+        24,
+        16
+      ],
+      [
+        8,
+        24,
+        16
+      ],
+      [
+        8,
+        24,
+        16
+      ]
+    ],
+    "fog_current_sha": "3cac73a7afe7fbf1a07815e18fcf30d206e83326669eab8734fb41c90f4fcae9",
+    "fog_explored_sha": "320839e5144457f0fe592c4ef86b5dd497db27e779984ca417aba97297e30d73",
+    "keeps": 6,
+    "map_width": 337,
+    "people": 54,
+    "players": 6,
+    "tick": 90
+  },
+  "resumed": {
+    "bot_id": -9223371773905467469,
+    "model_id": -9223371773955799145,
+    "old_slot_unchanged": true,
+    "players": 6,
+    "tick": 100
+  },
+  "save": {
+    "bytes": 1521353,
+    "sha": "c1af5c5ac7c73e70d1e7acacba4ab005c04c815c88c1c5bc175dded357c53ac1",
+    "stored_file_bytes": 42428
+  },
+  "schema": "vc-r37-native-private-6p-route/1",
+  "start_diagnostic": {
+    "bound_controller": true,
+    "controller": true,
+    "entry": true,
+    "entry_error": "",
+    "grand_controls": true,
+    "pause_mount": true,
+    "precinct": true,
+    "rebuild": true,
+    "restored": false,
+    "storehouse": true,
+    "view_scope": true
+  },
+  "title": {
+    "generation": 1,
+    "lease": "food-access:163460416957:4029899",
+    "rows": [
+      {
+        "action": "new",
+        "count": 6,
+        "enabled": true,
+        "label": "開始六人戰場",
+        "rect": [
+          193.0,
+          428.0,
+          280.0,
+          70.0
+        ],
+        "token": "food-access:165356242486"
+      },
+      {
+        "action": "continue",
+        "count": 6,
+        "enabled": false,
+        "label": "繼續上次六人戰局",
+        "rect": [
+          487.0,
+          428.0,
+          280.0,
+          70.0
+        ],
+        "token": "food-access:165423351356"
+      }
+    ],
+    "schema": "vc-food-access-private-title/1",
+    "sequence": 1,
+    "state": "private_title"
+  },
+  "web_playable": false
+}

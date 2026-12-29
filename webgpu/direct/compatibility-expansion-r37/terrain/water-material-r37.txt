@@ -1,0 +1,39 @@
+export function createR12CurrentWaterMaterial(){
+ // Elongated wave fronts rather than independent round blobs. These are
+ // surface reflections and fine ripple normals, not a guessed flow path.
+ // The unchanged native vcShoreDepth exactly excludes hidden banks.
+ const P=positionWorld.xz,depth=attribute('vcShoreDepth','float');
+ const u=dot(P,vec2(.85,.27)),v=dot(P,vec2(-.27,.85));
+ const w1=v.mul(4.70).add(sin(u.mul(.64)).mul(.85)).add(time.mul(.72));
+ const w2=v.mul(9.12).sub(u.mul(.36)).add(sin(u.mul(1.61)).mul(.61)).sub(time.mul(1.03));
+ const w3=u.mul(1.63).add(v.mul(6.11)).add(time.mul(.43));
+ const swell=sin(w1).mul(.56).add(sin(w2).mul(.28)).add(sin(w3).mul(.16));
+ const cloud=sin(u.mul(.34).add(sin(v.mul(.24)).mul(.73))).mul(.5).add(.5);
+ // Cold sky and dark blue-green depths; warm ochre shallows visible
+ // only where the native current land-distance attribute actually admits.
+ const deep=color(new T.Color().setRGB(.07,.19,.22,T.SRGBColorSpace));
+ const reflected=color(new T.Color().setRGB(.268,.426,.467,T.SRGBColorSpace));
+ const shoalGreen=color(new T.Color().setRGB(.32,.455,.37,T.SRGBColorSpace));
+ const sediment=color(new T.Color().setRGB(.53,.451,.282,T.SRGBColorSpace));
+ const fineLight=color(new T.Color().setRGB(.82,.866,.786,T.SRGBColorSpace));
+ const shoal=float(1).sub(smoothstep(.12,1.6,depth));
+ const silt=float(1).sub(smoothstep(.025,.55,depth));
+ // Sharp thin crest streaks on open water; keep foam tiny and bound it
+ // to actual native current shores. No artificial white line at fog.
+ const crest=smoothstep(.48,.92,swell),trough=smoothstep(.24,.89,float(0).sub(swell));
+ const shoalRipple=smoothstep(.70,.98,sin(depth.mul(10.6).sub(time.mul(.85)).add(sin(u.mul(1.43)).mul(.91))).mul(.5).add(.5));
+ const sky=mix(deep,reflected,cloud.mul(.64));
+ let tone=mix(sky,shoalGreen,shoal.mul(.81));
+ tone=mix(tone,sediment,silt.mul(float(.68).add(cloud.mul(.18))));
+ tone=tone.mul(float(1).sub(trough.mul(.16)));
+ const openGlint=crest.mul(smoothstep(.26,.83,cloud)).mul(float(1).sub(shoal.mul(.47)));
+ const edgeGlint=shoalRipple.mul(silt).mul(crest.mul(.48).add(.52));
+ tone=mix(tone,fineLight,openGlint.mul(.18).add(edgeGlint.mul(.29)));
+ const m=new T.MeshStandardNodeMaterial({name:'VC_R37_CURRENT_NATIVE_RIVER',side:T.DoubleSide});
+ m.colorNode=tone;m.roughnessNode=mix(mix(float(.31),float(.59),shoal),float(.19),crest.mul(.68));m.metalness=.025;
+ const dx=cos(w1).mul(.112).add(cos(w3).mul(.049));
+ const dy=cos(w2).mul(.105).add(cos(w3).mul(.028));
+ m.normalNode=normalMap(vec3(dx.add(.5),dy.add(.5),1),vec2(.45,.45));
+ m.userData.actualR37RiverSurface={sameCurrentShoreDepthMetres:1.7,siltNearMetres:.55,elongatedSpecularRippleAndDepthReflection:true,foliageAndNavigabilityUnchanged:true,noAddedSamplerDrawOrGeometry:true,phonePerformanceUnmeasured:true};
+ return m;
+}

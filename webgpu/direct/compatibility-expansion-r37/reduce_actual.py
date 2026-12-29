@@ -1,0 +1,23 @@
+"""Offline evaluation of exact atomically recorded R37 actual input receipts.
+No game replay, no inferred command or cargo. Preserve original NameError.
+"""
+import hashlib,json,math,sys
+from pathlib import Path
+root=Path(sys.argv[1]); out=Path(sys.argv[2])
+def pin(p):
+ b=p.read_bytes();return {'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+d=json.loads((root/'receipt.json').read_text()); g=json.loads((root/'gather-action.json').read_text())
+assert d['gather_observation']==g, 'raw group and full receipt disagree'
+assert d['failure']=="NameError(\"name 'math' is not defined\")",d['failure']
+sel=g['selection_raw_reply'];sreq=g['selection_raw_request']; aim=g['target_aim']; req=g['gather_raw_request']; ack=g['gather_raw_reply']; obs=g['actual_resource_ack']; group=obs['groupReceipt']
+ids=sorted(g['actual_selected_ids']); worker_ids=sorted(g['selected_worker_ids']); k=aim['stock']['kind']
+residual=math.hypot(*[q-z for q,z in zip(req.get('at',[-1,-1]),aim['logicalPoint'])])
+labels=['村民已出發採集糧食。','村民已出發採集木材。','村民已出發採集鐵礦。']
+native_gather=bool(ack['accepted'] is True and req['request_id']==ack['request_id'] and req['session']==ack['session']==aim['session'] and residual<3 and not any(req.get(x) for x in ('touch_actor_intent','military_ground_intent','hostile_contact_r28')) and sorted(ack.get('selected') or [])==ids and ack.get('native_status')==labels[k] and any(q.get('mode')=='gather' for q in ack.get('own_selected_workers') or []))
+group_receipt=bool(g['group_task_expected'] and group.get('type')=='r36-group-gather-receipt' and group.get('request_id')==req['request_id'] and group.get('session')==ack['session'] and group.get('actualAccepted') is True and group.get('native_status')==ack.get('native_status') and group.get('reported_resource')==['糧食','木材','鐵礦'][k] and sorted(group.get('selected_ids') or [])==ids and sorted(group.get('worker_ids') or [])==worker_ids and group.get('tick')==ack['tick'] and group.get('sequence')==ack['sequence'])
+stop=d['runtime_stop']; native=stop.get('native',{}); display=stop.get('displayed',{}); ev=stop.get('evidence',{}); after=d['failure_action_observation']; later_native=after['native']; later_displayed=after['displayed']; later_render=after['render']; later_footer=after['footer']; assert after['reply']==ack and after['groupReceipt']==group; assert later_native['session']==later_displayed['session']==later_render['session']==ack['session'] and later_native['sequence']==later_displayed['sequence']==later_render['sequence']>ack['sequence'] and later_native['input_allowed'] and not later_native['paused'] and later_native['hud']['selected']==ids and later_displayed['hud']['selected']==ids and later_render['missingCount']==0 and later_footer[0]['mode']['receipt']['request_id']==ack['request_id'] and later_footer[0]['visible']
+opening=d['opening']; trace=d.get('frame_trace',{})
+result={'scope':'offline exact R37 real browser input evidence, no rerun or cargo inference', 'harness_original_error':d['failure'],'actual_selected_ids':ids,'selection_request':sreq,'selection_reply':sel,'target':aim['stock'],'pre_order_matched_workers':g['pre_order_matched_workers'],'logical_target_residual_px':residual,'native_gather_ack_pass':native_gather,'r36_group_receipt_pass':group_receipt,'native_request':req,'native_reply':ack,'group_receipt':group,'observed_footer':obs['footer'],'new_matching_cargo_observed':False,'visible_matching_cargo_observed':False,'group_individual_assignment_or_deposit_proven':False,'later_native_checkpoint':{x:native.get(x) for x in ('session','tick','sequence','active','paused','input_allowed')},'later_displayed_checkpoint':{x:display.get(x) for x in ('session','tick','sequence')},'later_exact_matched_input_ready_render':{'native':later_native,'displayed':later_displayed,'render':later_render,'visible_footer':later_footer},'later_render_evidence':later_render,'actual_native_fallback':stop.get('actualNativeFallback'),'page_errors':d.get('errors'),'hold_dump_count':trace.get('holdDumpCount'),'opening_capture':d['actual_capture_checkpoints']['actual-r37-opening.png']['actual_screenshot'],'startup_seconds':d.get('tap_to_battle'),'raw_pins':{p.name:pin(p) for p in (root/'receipt.json',root/'gather-action.json',root/'harness-executed.py',root/'actual-r37-opening.png')}}
+out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({k:result[k] for k in ('actual_selected_ids','logical_target_residual_px','native_gather_ack_pass','r36_group_receipt_pass','later_native_checkpoint','later_displayed_checkpoint','later_render_evidence','hold_dump_count','startup_seconds')},ensure_ascii=False,indent=2))
+assert native_gather and group_receipt

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://frontier_v37_food_access_view.gd" id="1"]
+
+[node name="SixPlayerFoodAccess" type="Node3D"]
+script = ExtResource("1")

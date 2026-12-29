@@ -1,0 +1,60 @@
+{
+  "scope": "Detached actual source material-node creation/authority scalar; no live/browser/phone proof",
+  "oldFields": {
+    "samples": 50784,
+    "mean": 0.4941495588095157,
+    "sd": 0.2595972150400962,
+    "wet": 8255,
+    "dry": 8775,
+    "maxDelta": 0.009383518809913005
+  },
+  "newFields": {
+    "samples": 50784,
+    "mean": 0.5135577649449232,
+    "sd": 0.3092056484324113,
+    "wet": 14689,
+    "dry": 13155,
+    "maxDelta": 0.00908679929818923
+  },
+  "oldRoad": {
+    "crownLinear": [
+      0.1859406870409323,
+      0.1689460298061402,
+      0.09393145310194338
+    ],
+    "treadLinear": [
+      0.14877186298304734,
+      0.13925183598008833,
+      0.07583549562352933
+    ],
+    "crownLum": 0.1661034890667647,
+    "treadLum": 0.1357339715586786,
+    "luminanceContrast": 1.2237429374484718,
+    "supportChecks": 200
+  },
+  "newRoad": {
+    "crownLinear": [
+      0.21199999420286159,
+      0.16706675760040404,
+      0.07895105678340356
+    ],
+    "treadLinear": [
+      0.12513999337728723,
+      0.11067535814197475,
+      0.05186233332971771
+    ],
+    "crownLum": 0.16947098894543924,
+    "treadLum": 0.10870905201299351,
+    "luminanceContrast": 1.5589409143700668,
+    "supportChecks": 200
+  },
+  "shoreAuthorityChecks": 150,
+  "actualCurrentSourceWaterDistanceUnchanged": true,
+  "exactGroundAuthorityAnchors": 5,
+  "textureSourceCallCount": [
+    24,
+    24
+  ],
+  "drawAndGeometryUnchanged": true,
+  "live": false
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "synthetic native/real pinned Three geometry/instance contract only; no live browser or phone claim",
+  "checks": 35,
+  "pass": true,
+  "triangle_count_per_mark": 80,
+  "extra_draws_per_duty": 0,
+  "duty_labels": [
+    "idle",
+    "move",
+    "gather",
+    "carry",
+    "engineer",
+    "attack",
+    "other"
+  ],
+  "native_readback_only": true
+}

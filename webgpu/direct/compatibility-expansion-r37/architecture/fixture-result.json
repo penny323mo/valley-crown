@@ -1,0 +1,45 @@
+{
+  "scope": "synthetic authored mesh and existing exact native-shaped cell union; not actual gameplay, source model only",
+  "results": [
+    {
+      "role": "housing",
+      "beforeTriangles": 5570,
+      "afterTriangles": 5936,
+      "addedTriangles": 366,
+      "materialBatches": 6,
+      "addedTriangleSupportChecks": 1464,
+      "deterministicDataSha256": "e3f7e8d2ace02eed2ef8e7462fb7c9b9aad9d21b0fe8ac5970bc34cc6e0a427b",
+      "authored": {
+        "actualAttachedCrossDormers": 2,
+        "actualRecessedDormerWindows": 2,
+        "actualOverlappingDormerShingles": 48,
+        "actualMasonryEntrySteps": 3,
+        "actualAddedTriangles": 366,
+        "actualNativeNineCellsUnchanged": true,
+        "actualOriginalDonorMapsUnchanged": true,
+        "actualNewMaterialBuckets": 0,
+        "actualNewTextureFetches": 0,
+        "actualGeometryIsOriginal": true
+      }
+    },
+    {
+      "role": "barracks",
+      "beforeTriangles": 6753,
+      "afterTriangles": 6901,
+      "addedTriangles": 148,
+      "materialBatches": 8,
+      "addedTriangleSupportChecks": 592,
+      "deterministicDataSha256": "04dccf00ebb6703754193871f607ac1246252543c6bb8bff5cf9e9873829afd0",
+      "authored": {
+        "actualOriginalAttachedHallDripMoulds": 4,
+        "actualAttachedUpperBraces": 6,
+        "actualWarmFiredRoofGradedVertices": 4128,
+        "actualAddedTriangles": 148,
+        "actualMaterialBuckets": 8,
+        "actualNoNewTextureFetches": true,
+        "actualNative21CellsUnchanged": true,
+        "actualNoGameplayCapacity": true
+      }
+    }
+  ]
+}

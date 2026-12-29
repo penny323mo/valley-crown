@@ -1,0 +1,717 @@
+{
+  "scope": "offline exact R37 real browser input evidence, no rerun or cargo inference",
+  "harness_original_error": "NameError(\"name 'math' is not defined\")",
+  "actual_selected_ids": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "selection_request": {
+    "kind": "ui-routed-request",
+    "type": "box",
+    "request_id": 3,
+    "session": 1,
+    "a": [
+      599.5403821321461,
+      226.94665057842548
+    ],
+    "b": [
+      680.1678894910767,
+      487.6959510216346
+    ],
+    "preview_r17": {
+      "ready": true,
+      "displayed_sequence": 213,
+      "prospective_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "authoritative": false
+    }
+  },
+  "selection_reply": {
+    "request_id": 3,
+    "session": 1,
+    "accepted": true,
+    "reason": "routed_native_input",
+    "selected": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tick": 37,
+    "sequence": 214,
+    "native_status": "已選 4 個單位。",
+    "own_selected_workers": [
+      {
+        "id": 1,
+        "mode": "gather",
+        "cargo_amount": 0,
+        "cargo_material": -1,
+        "has_cargo": false,
+        "cell": [
+          60,
+          7
+        ],
+        "world": [
+          51,
+          0,
+          5.95000028610229
+        ]
+      },
+      {
+        "id": 2,
+        "mode": "gather",
+        "cargo_amount": 0,
+        "cargo_material": -1,
+        "has_cargo": false,
+        "cell": [
+          60,
+          7
+        ],
+        "world": [
+          51,
+          0,
+          5.95000028610229
+        ]
+      },
+      {
+        "id": 3,
+        "mode": "gather",
+        "cargo_amount": 8,
+        "cargo_material": 1,
+        "has_cargo": true,
+        "cell": [
+          66,
+          3
+        ],
+        "world": [
+          56.1000022888184,
+          0,
+          2.55000019073486
+        ]
+      },
+      {
+        "id": 4,
+        "mode": "gather",
+        "cargo_amount": 0,
+        "cargo_material": -1,
+        "has_cargo": false,
+        "cell": [
+          73,
+          -8
+        ],
+        "world": [
+          62.0500030517578,
+          0,
+          -6.80000019073486
+        ]
+      }
+    ],
+    "currentBuildEvidence": {
+      "schema": "vc-current-own-visible-build-reply/1",
+      "session": 1,
+      "tick": 37,
+      "sequence": 214,
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "ownVisibleSites": [],
+      "currentPlacementPreview": null
+    }
+  },
+  "target": {
+    "id": 2,
+    "kind": 2,
+    "owner": 0,
+    "cell": [
+      58,
+      -9
+    ],
+    "world": [
+      49.3000030517578,
+      0,
+      -7.65000009536743
+    ],
+    "left": 112,
+    "nativeLeft": 112
+  },
+  "pre_order_matched_workers": [
+    {
+      "displayed": {
+        "id": 1,
+        "seat": 0,
+        "team": 0,
+        "kind": "worker",
+        "mode": "gather",
+        "has_cargo": false,
+        "cargo_amount": 0,
+        "cargo_material": -1,
+        "selected": true,
+        "cell": [
+          60,
+          7
+        ],
+        "world": [
+          51,
+          0,
+          5.95000028610229
+        ],
+        "clip": "gather_food",
+        "point": [
+          450.22950863746877,
+          335.22486817924965
+        ]
+      },
+      "native": {
+        "id": 1,
+        "seat": 0,
+        "team": 0,
+        "kind": "worker",
+        "mode": "gather",
+        "has_cargo": false,
+        "cargo_amount": 0,
+        "cargo_material": -1,
+        "selected": true,
+        "cell": [
+          60,
+          7
+        ],
+        "world": [
+          51,
+          0,
+          5.95000028610229
+        ],
+        "clip": "gather_food",
+        "point": [
+          450.22950863746877,
+          335.22486817924965
+        ]
+      }
+    },
+    {
+      "displayed": {
+        "id": 2,
+        "seat": 0,
+        "team": 0,
+        "kind": "worker",
+        "mode": "gather",
+        "has_cargo": false,
+        "cargo_amount": 0,
+        "cargo_material": -1,
+        "selected": true,
+        "cell": [
+          60,
+          7
+        ],
+        "world": [
+          51,
+          0,
+          5.95000028610229
+        ],
+        "clip": "gather_food",
+        "point": [
+          450.22950863746877,
+          335.22486817924965
+        ]
+      },
+      "native": {
+        "id": 2,
+        "seat": 0,
+        "team": 0,
+        "kind": "worker",
+        "mode": "gather",
+        "has_cargo": false,
+        "cargo_amount": 0,
+        "cargo_material": -1,
+        "selected": true,
+        "cell": [
+          60,
+          7
+        ],
+        "world": [
+          51,
+          0,
+          5.95000028610229
+        ],
+        "clip": "gather_food",
+        "point": [
+          450.22950863746877,
+          335.22486817924965
+        ]
+      }
+    },
+    {
+      "displayed": {
+        "id": 3,
+        "seat": 0,
+        "team": 0,
+        "kind": "worker",
+        "mode": "gather",
+        "has_cargo": false,
+        "cargo_amount": 0,
+        "cargo_material": -1,
+        "selected": true,
+        "cell": [
+          65,
+          0
+        ],
+        "world": [
+          55.25,
+          0,
+          0
+        ],
+        "clip": "Walk",
+        "point": [
+          434.0550634846427,
+          266.6386634469632
+        ]
+      },
+      "native": {
+        "id": 3,
+        "seat": 0,
+        "team": 0,
+        "kind": "worker",
+        "mode": "gather",
+        "has_cargo": false,
+        "cargo_amount": 0,
+        "cargo_material": -1,
+        "selected": true,
+        "cell": [
+          65,
+          0
+        ],
+        "world": [
+          55.25,
+          0,
+          0
+        ],
+        "clip": "Walk",
+        "point": [
+          434.0550634846427,
+          266.6386634469632
+        ]
+      }
+    },
+    {
+      "displayed": {
+        "id": 4,
+        "seat": 0,
+        "team": 0,
+        "kind": "worker",
+        "mode": "gather",
+        "has_cargo": true,
+        "cargo_amount": 8,
+        "cargo_material": 1,
+        "selected": true,
+        "cell": [
+          73,
+          -8
+        ],
+        "world": [
+          62.0500030517578,
+          0,
+          -6.80000019073486
+        ],
+        "clip": "gather_wood",
+        "point": [
+          434.0550907054961,
+          175.19037123266963
+        ]
+      },
+      "native": {
+        "id": 4,
+        "seat": 0,
+        "team": 0,
+        "kind": "worker",
+        "mode": "gather",
+        "has_cargo": true,
+        "cargo_amount": 8,
+        "cargo_material": 1,
+        "selected": true,
+        "cell": [
+          73,
+          -8
+        ],
+        "world": [
+          62.0500030517578,
+          0,
+          -6.80000019073486
+        ],
+        "clip": "gather_wood",
+        "point": [
+          434.0550907054961,
+          175.19037123266963
+        ]
+      }
+    }
+  ],
+  "logical_target_residual_px": 2.1067361217210108e-05,
+  "native_gather_ack_pass": true,
+  "r36_group_receipt_pass": true,
+  "native_request": {
+    "kind": "ui-routed-request",
+    "type": "tap",
+    "request_id": 5,
+    "session": 1,
+    "at": [
+      421.61415830494667,
+      360.21110652043274
+    ]
+  },
+  "native_reply": {
+    "request_id": 5,
+    "session": 1,
+    "accepted": true,
+    "reason": "routed_native_input",
+    "selected": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tick": 48,
+    "sequence": 232,
+    "native_status": "村民已出發採集鐵礦。",
+    "own_selected_workers": [
+      {
+        "id": 1,
+        "mode": "gather",
+        "cargo_amount": 8,
+        "cargo_material": 0,
+        "has_cargo": true,
+        "cell": [
+          61,
+          7
+        ],
+        "world": [
+          51.8500022888184,
+          0,
+          5.95000028610229
+        ]
+      },
+      {
+        "id": 2,
+        "mode": "gather",
+        "cargo_amount": 8,
+        "cargo_material": 0,
+        "has_cargo": true,
+        "cell": [
+          60,
+          7
+        ],
+        "world": [
+          51,
+          0,
+          5.95000028610229
+        ]
+      },
+      {
+        "id": 3,
+        "mode": "gather",
+        "cargo_amount": 0,
+        "cargo_material": -1,
+        "has_cargo": false,
+        "cell": [
+          63,
+          0
+        ],
+        "world": [
+          53.5500030517578,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 4,
+        "mode": "gather",
+        "cargo_amount": 8,
+        "cargo_material": 1,
+        "has_cargo": true,
+        "cell": [
+          71,
+          -8
+        ],
+        "world": [
+          60.3500022888184,
+          0,
+          -6.80000019073486
+        ]
+      }
+    ],
+    "currentBuildEvidence": {
+      "schema": "vc-current-own-visible-build-reply/1",
+      "session": 1,
+      "tick": 48,
+      "sequence": 232,
+      "bank": [
+        115,
+        118,
+        24
+      ],
+      "ownVisibleSites": [],
+      "currentPlacementPreview": null
+    }
+  },
+  "group_receipt": {
+    "kind": "ui-routed-request",
+    "type": "r36-group-gather-receipt",
+    "request_id": 5,
+    "session": 1,
+    "sequence": 232,
+    "tick": 48,
+    "selected_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "worker_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "native_status": "村民已出發採集鐵礦。",
+    "reported_resource": "鐵礦",
+    "native_reported_farm_assignment_count": null,
+    "actualAccepted": true,
+    "new_gather_mode_ids": [],
+    "observed_gather_mode_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "target_verified": false,
+    "individual_assignment_verified": false,
+    "arrival_verified": false,
+    "deposit_verified": false,
+    "signature": "1:worker:0:0|2:worker:0:0|3:worker:0:0|4:worker:0:0"
+  },
+  "observed_footer": [
+    {
+      "hidden": false,
+      "text": "村民 4 · 採集 4 · 待命 0 ｜ 載貨 糧8 / 木8（2人） ｜ 點資源採集 · 點地移動",
+      "mode": {
+        "total": 4,
+        "workers": 4,
+        "soldiers": 0,
+        "attacking": 0,
+        "modes": {
+          "idle": 0,
+          "gather": 4,
+          "move": 0,
+          "build": 0,
+          "repair": 0,
+          "other": 0
+        },
+        "cargo": [
+          8,
+          8,
+          0
+        ],
+        "carrying": 2,
+        "empty_non_build": 2,
+        "receipt": null,
+        "text": "村民 4 · 採集 4 · 待命 0 ｜ 載貨 糧8 / 木8（2人） ｜ 點資源採集 · 點地移動",
+        "authority_text": "原生可見己方所選單位；載貨是目前背負的貨，不是已入庫資源；採集回覆不證明個別目標或送達。"
+      },
+      "visible": true
+    }
+  ],
+  "new_matching_cargo_observed": false,
+  "visible_matching_cargo_observed": false,
+  "group_individual_assignment_or_deposit_proven": false,
+  "later_native_checkpoint": {
+    "session": 1,
+    "tick": 52,
+    "sequence": 238,
+    "active": true,
+    "paused": false,
+    "input_allowed": true
+  },
+  "later_displayed_checkpoint": {
+    "session": null,
+    "tick": 50,
+    "sequence": 236
+  },
+  "later_exact_matched_input_ready_render": {
+    "native": {
+      "session": 1,
+      "tick": 50,
+      "sequence": 236,
+      "active": true,
+      "input_allowed": true,
+      "paused": false,
+      "view": {
+        "focus": [
+          60.3111534118652,
+          0,
+          -6.3281888961792
+        ]
+      },
+      "hud": {
+        "selected": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "facility": -1,
+        "lifecycle_state": "battle",
+        "pending": ""
+      },
+      "native_viewport_recovery": {
+        "actual_hold_tick": -1,
+        "actual_model_identity": "-9223371774123571121",
+        "actual_native_battle_attached": true,
+        "actual_old_battle_fallback_forbidden": true,
+        "actual_paused": false,
+        "actual_tick": 50,
+        "actual_viewport_disable_3d": true,
+        "automatic_return": false,
+        "automatic_save": false,
+        "challenge_sequence": -1,
+        "generation": 0,
+        "hold": false,
+        "profile": "r29-viewport-safe-resume-v1",
+        "reason": "",
+        "resume_ready": false,
+        "saved_viewport_disable_3d": false
+      },
+      "native_draw_budget": null
+    },
+    "displayed": {
+      "session": 1,
+      "tick": 50,
+      "sequence": 236,
+      "active": true,
+      "input_allowed": true,
+      "paused": false,
+      "view": {
+        "focus": [
+          60.3111534118652,
+          0,
+          -6.3281888961792
+        ]
+      },
+      "hud": {
+        "selected": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "facility": -1,
+        "lifecycle_state": "battle",
+        "pending": ""
+      },
+      "native_viewport_recovery": {
+        "actual_hold_tick": -1,
+        "actual_model_identity": "-9223371774123571121",
+        "actual_native_battle_attached": true,
+        "actual_old_battle_fallback_forbidden": true,
+        "actual_paused": false,
+        "actual_tick": 50,
+        "actual_viewport_disable_3d": true,
+        "automatic_return": false,
+        "automatic_save": false,
+        "challenge_sequence": -1,
+        "generation": 0,
+        "hold": false,
+        "profile": "r29-viewport-safe-resume-v1",
+        "reason": "",
+        "resume_ready": false,
+        "saved_viewport_disable_3d": false
+      },
+      "native_draw_budget": null
+    },
+    "render": {
+      "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+      "session": 1,
+      "sequence": 236,
+      "actual_backend": "webgl2",
+      "draws": 141,
+      "missingCount": 0
+    },
+    "visible_footer": [
+      {
+        "hidden": false,
+        "text": "村民 4 · 採集 4 · 待命 0 ｜ 載貨 糧16 / 木8（3人） ｜ 原生回覆 鐵礦 · 新轉採集 0 人",
+        "mode": {
+          "total": 4,
+          "workers": 4,
+          "soldiers": 0,
+          "attacking": 0,
+          "modes": {
+            "idle": 0,
+            "gather": 4,
+            "move": 0,
+            "build": 0,
+            "repair": 0,
+            "other": 0
+          },
+          "cargo": [
+            16,
+            8,
+            0
+          ],
+          "carrying": 3,
+          "empty_non_build": 1,
+          "receipt": {
+            "request_id": 5,
+            "resource": "鐵礦",
+            "new_gather_mode_count": 0,
+            "native_farm_assigned_count": null
+          },
+          "text": "村民 4 · 採集 4 · 待命 0 ｜ 載貨 糧16 / 木8（3人） ｜ 原生回覆 鐵礦 · 新轉採集 0 人",
+          "authority_text": "原生可見己方所選單位；載貨是目前背負的貨，不是已入庫資源；採集回覆不證明個別目標或送達。"
+        },
+        "visible": true
+      }
+    ]
+  },
+  "later_render_evidence": {
+    "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+    "session": 1,
+    "sequence": 236,
+    "actual_backend": "webgl2",
+    "draws": 141,
+    "missingCount": 0
+  },
+  "actual_native_fallback": false,
+  "page_errors": [],
+  "hold_dump_count": 0,
+  "opening_capture": true,
+  "startup_seconds": {
+    "title_to_native_seconds": 19.379,
+    "native_to_first_frame_seconds": 30.823,
+    "title_to_ready_seconds": 50.373,
+    "cloud_swiftshader_only": true
+  },
+  "raw_pins": {
+    "receipt.json": {
+      "bytes": 911693,
+      "sha256": "ca8d08a45d3efbfd9b43062c1e604701124883888f5bd675b229ef4e7e75c70a"
+    },
+    "gather-action.json": {
+      "bytes": 40770,
+      "sha256": "3dc7eca7981834addbd31d98001532228d30b2dfb47e944cca5d82dfde6cc8ea"
+    },
+    "harness-executed.py": {
+      "bytes": 64491,
+      "sha256": "3aca951931a35c3beb63178460a43a652d41b872c4534d26056911a7002d7881"
+    },
+    "actual-r37-opening.png": {
+      "bytes": 398433,
+      "sha256": "3a3edda7ecf7fcfdc48992c6d76f3d8ff47905d782af8e299dfc7874e817487c"
+    }
+  }
+}
