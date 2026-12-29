@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><style>
+html,body{margin:0}
+.vc-battle{position:relative;width:100vw;height:100vh}
+.vc-top{height:44px;width:100%;background:#272c26}
+.vc-message{position:absolute;left:50%;top:56px;transform:translateX(-50%);width:max-content;text-align:center;background:#121212}
+.vc-world-feedback-label{position:absolute;top:80px;left:50%;display:flex;background:#123;z-index:6}
+.vc-world-feedback-label[hidden]{display:none!important}
+button{width:44px;height:44px}
+.vc-resource svg{width:20px;height:20px;fill:none;stroke:#e3cf85}
+</style></head><body>
+<section class="vc-battle vc-command-r2 vc-premium-current vc-citadel-r22 vc-r23-instrument vc-r24-selection-instrument">
+  <header class="vc-top"><div class="vc-resource"></div><div class="vc-resource"></div><div class="vc-resource"></div></header>
+  <div class="vc-message"><span class="status"></span><small class="site" hidden>建造中</small><span class="vc-command-receipt-r8" role="status" hidden>兵營付款確認</span></div>
+  <canvas></canvas><button>指令+</button>
+  <div class="vc-world-feedback-label" hidden role="status" aria-live="polite"><b>✓</b><span class="vc-world-feedback-copy"></span></div>
+</section>
+<script type="module">
+ import{makeResourceRelief,mountFieldCommandHUD,sameReceipt}from "./field-command-hud-r31.mjs";
+ const host=document.querySelector(".vc-battle"),top=host.querySelector(".vc-top"), msg=host.querySelector(".vc-message"),nativeText=msg.querySelector(".status");
+ const feedback=host.querySelector(".vc-world-feedback-label"),control=host.querySelector("button"),b0=control.getBoundingClientRect().toJSON();
+ const tests=[];
+ const ck=(name,v)=>{if(!v)throw Error(name);tests.push(name)};
+ const icons=[...host.querySelectorAll(".vc-resource")],keys=["food","wood","iron"];
+ icons.forEach((slot,i)=>slot.append(makeResourceRelief(keys[i])));
+ ck("3 unique bounded multitone resource-relief icons",icons.every((slot,i)=>slot.querySelector("svg").dataset.r31ResourceArt===keys[i]&&slot.querySelectorAll("path").length>=8&&slot.querySelector("svg").getAttribute("aria-hidden")==="true"));
+ ck("unknown art absent",makeResourceRelief("bogus")===null);
+ const hud=mountFieldCommandHUD({host,top,msg,nativeText});
+ await new Promise(r=>setTimeout(r,40));
+ const wait=()=>new Promise(r=>setTimeout(r,20));
+ ck("actual feedback node moved, accessibility role intact",feedback.parentNode===msg&&feedback.getAttribute("aria-live")==="polite");
+ const show=(tone,copy)=>{feedback.dataset.tone=tone;feedback.querySelector(".vc-world-feedback-copy").textContent=copy;feedback.hidden=false};
+ hud.sync("已選主城。","");
+ show("neutral","已選主城。");await wait();
+ ck("exact duplicate collapse one row",getComputedStyle(nativeText).display==="none"&&getComputedStyle(feedback).display!=="none");
+ ck("rail receives no world input",getComputedStyle(msg).pointerEvents==="none"&&getComputedStyle(feedback).pointerEvents==="none");
+ ck("only scoped keep copy allowed",sameReceipt("已選主城。","已選取主城")&&!sameReceipt("已選主城","已選取村民"));
+ hud.sync("已選主城。","點候選格預覽；綠色後再點同格確認");await wait();
+ ck("construction hint preserved alongside dedup",getComputedStyle(msg.querySelector(".vc-r31-native-hint")).display!=="none");
+ show("error","已選主城。");await wait();ck("error never suppressed",getComputedStyle(nativeText).display!=="none");
+ show("waiting","已選主城。");await wait();ck("waiting never suppressed",getComputedStyle(nativeText).display!=="none");
+ show("neutral","已送達原生戰場指令");await wait();ck("distinct status retained",getComputedStyle(nativeText).display!=="none");
+ feedback.hidden=true;await wait();ck("native status restored when receipt times out",getComputedStyle(nativeText).display!=="none"&&getComputedStyle(feedback).display==="none");
+ top.style.height="82px";await wait();ck("rail follows real header height",msg.getBoundingClientRect().top>=top.getBoundingClientRect().bottom);
+ ck("command geometry unchanged",JSON.stringify(control.getBoundingClientRect().toJSON())===JSON.stringify({...b0,y:b0.y+38,top:b0.top+38,bottom:b0.bottom+38})); // flow mock header height change moves it by 38 only
+ hud.dispose();ck("HUD disposed",!host.classList.contains("vc-r31-field-hud"));
+ window.fixtureResult={tests};
+</script></body></html>

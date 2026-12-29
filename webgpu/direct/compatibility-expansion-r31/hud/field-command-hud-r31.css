@@ -1,0 +1,85 @@
+/* One medieval field command instrument, with no new interactive regions.
+   This stylesheet never changes command-button layout, hitboxes, pointer
+   ownership or world canvas geometry. Existing source facts remain visible. */
+.vc-battle.vc-r31-field-hud.vc-command-r2.vc-premium-current.vc-citadel-r22.vc-r23-instrument :is(.vc-top .vc-resources,.vc-top .vc-phase,.vc-top .vc-economy-toggle,.vc-top .vc-r9-field-launch,.vc-map,.vc-inspector:not(.vc-empty-inspector),.vc-top .vc-lifetop>.vc-life-action){
+  border-color:#b09a72!important;
+  background:linear-gradient(115deg,#ffffff09,transparent 35%),repeating-linear-gradient(98deg,#c6b09908 0 1px,transparent 2px 5px),linear-gradient(160deg,#51473a,#272e29 43%,#171f1e 86%)!important;
+  box-shadow:inset 0 0 0 1px #191b18,inset 0 0 0 2px #927a5355,inset 0 2px #e1cda348,0 2px 5px #111614b5!important;
+}
+.vc-battle.vc-r31-field-hud.vc-command-r2.vc-premium-current .vc-resource .vc-r31-resource-relief{
+  background:radial-gradient(ellipse at 46% 35%,#8b745633,transparent 66%),linear-gradient(135deg,#322c22,#171e1a)!important;
+  border-radius:1px!important;box-shadow:inset 0 0 0 1px #b69b6a80,inset 0 -2px #141916;
+  filter:drop-shadow(0 1px 1px #0009);pointer-events:none;
+}
+.vc-battle.vc-r31-field-hud.vc-command-r2.vc-premium-current .vc-resource .vc-r31-resource-relief path{
+  /* The resource art carries its own explicit fills, shading and stroke. */
+  vector-effect:non-scaling-stroke;
+}
+.vc-battle.vc-r31-field-hud.vc-command-r2.vc-premium-current .vc-resource strong{
+  color:#fff1d4!important;font-variant-numeric:tabular-nums lining-nums;
+  text-shadow:0 1px 1px #090d0b,0 0 4px #181b13;
+}
+.vc-battle.vc-r31-field-hud .vc-resource small{
+  color:#ddd0b2!important;letter-spacing:.035em;
+}
+.vc-battle.vc-r31-field-hud .vc-r9-cargo{
+  color:#c2d0bd!important;text-shadow:0 1px #151b17;
+}
+.vc-battle.vc-r31-field-hud .vc-inspect-text>strong{
+  color:#f7e4bc!important;
+  text-shadow:0 1px 2px #111715;
+}
+.vc-battle.vc-r31-field-hud .vc-r24-stat[data-tone=hp] b{
+  color:#d7ecb5!important;font-variant-numeric:tabular-nums;
+  text-shadow:0 1px #102617;
+}
+.vc-battle.vc-r31-field-hud .vc-r24-stat[data-tone=hp] svg{
+  color:#d6e8b1;
+}
+.vc-battle.vc-r31-field-hud .vc-r24-stat[data-tone=work] b{
+  color:#f0d29b!important;
+}
+.vc-battle.vc-r31-field-hud .vc-r24-stat[data-tone=normal] b{
+  color:#d8e3e0!important;
+}
+.vc-battle.vc-r31-field-hud.vc-r24-selection-instrument .vc-inspector[data-r24-plate] .vc-selection-portrait{
+  border-color:#c0a67b!important;box-shadow:inset 0 0 0 2px #191d18,0 2px 4px #13191590!important;
+}
+.vc-battle.vc-r31-field-hud.vc-r23-instrument .vc-message.vc-r31-status-rail{
+  top:var(--vc-r31-status-top,max(64px,calc(env(safe-area-inset-top) + 60px)))!important;
+  max-width:min(66%,430px);min-width:0;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  pointer-events:none;z-index:6;padding:2px 5px;
+  box-shadow:none!important;border:none!important;background:none!important;
+  font:650 11px/1.25 system-ui,-apple-system,"PingFang TC",sans-serif;
+  letter-spacing:0;color:#f7e9ca;
+}
+.vc-battle.vc-r31-field-hud .vc-r31-status-rail>*{max-width:100%;box-sizing:border-box;pointer-events:none}
+.vc-battle.vc-r31-field-hud .vc-r31-native-status:not([hidden]),
+.vc-battle.vc-r31-field-hud .vc-r31-native-hint:not([hidden]){
+  display:block;background:linear-gradient(90deg,transparent,#171f1ee8 8%,#171f1ee8 92%,transparent);
+  padding:3px 11px;color:#f4e5c0;text-wrap:balance;
+}
+.vc-battle.vc-r31-field-hud .vc-r31-native-hint:not([hidden]){
+  color:#fff0b5;background:linear-gradient(90deg,transparent,#392c1de8 8%,#392c1de8 92%,transparent);
+}
+.vc-battle.vc-r31-field-hud .vc-r31-status-rail[data-r31-duplicate=true] .vc-r31-native-status,
+.vc-battle.vc-r31-field-hud .vc-r31-status-rail>[hidden]{display:none!important}
+.vc-battle.vc-r31-field-hud .vc-r31-status-rail>.vc-world-feedback-label:not([hidden]){
+  position:static;inset:auto;transform:none;max-width:100%;font:700 12px/1.25 system-ui,-apple-system,"PingFang TC",sans-serif;
+  padding:4px 8px;border-radius:1px;border:1px solid #c1ab76;border-left-width:3px;
+  box-shadow:0 1px 4px #0e1513a0,inset 0 1px #ffffff13;
+  background:linear-gradient(150deg,#394136f5,#192622f5);text-wrap:balance;
+}
+.vc-battle.vc-r31-field-hud .vc-r31-status-rail>.vc-world-feedback-label[data-tone=success]{border-color:#b4d398;color:#e9f5cf}
+.vc-battle.vc-r31-field-hud .vc-r31-status-rail>.vc-world-feedback-label[data-tone=error]{background:linear-gradient(160deg,#58342bf5,#281b18f5);border-color:#e3a487;color:#ffdcc5}
+.vc-battle.vc-r31-field-hud .vc-r31-status-rail>.vc-world-feedback-label[data-tone=waiting]{border-color:#d4b66d;color:#fbe5a9}
+.vc-battle.vc-r31-field-hud .vc-r31-status-rail>.vc-command-receipt-r8:not([hidden]){
+  margin:0;padding:3px 7px;border-top:0;border-left:2px solid currentColor;
+  background:#17211ee8;color:#f8db9e;text-wrap:balance;
+}
+.vc-battle.vc-r31-field-hud .vc-r31-status-rail>.vc-command-receipt-r8[data-tone=success]{color:#d7edb9}
+.vc-battle.vc-r31-field-hud .vc-r31-status-rail>.vc-command-receipt-r8[data-tone=error]{color:#ffc0a4;background:#34201de8}
+@media(orientation:portrait){
+ .vc-battle.vc-r31-field-hud.vc-r23-instrument .vc-message.vc-r31-status-rail{top:var(--vc-r31-status-top,max(100px,calc(env(safe-area-inset-top) + 96px)))!important;max-width:88%}
+}

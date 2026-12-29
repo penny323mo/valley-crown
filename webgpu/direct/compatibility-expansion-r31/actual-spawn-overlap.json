@@ -1,0 +1,315 @@
+{
+  "schema": "vc-r31-actual-spawn-occupancy/1",
+  "candidate_manifest_sha256": "f8bf81474c083efd82a589e43749a89b4cf8e8122b151f1cb5ca0439a6469d89",
+  "source_only_not_deployed": true,
+  "full_receipt": {
+    "bytes": 1372090,
+    "sha256": "5f8b13994ec2fe3c07f0ad6ed694f486ee435d4eaeec10a722f43f2e075ab97c"
+  },
+  "native_train_request": 11,
+  "paid_delta": [
+    30,
+    20,
+    0
+  ],
+  "queue_confirmed": true,
+  "spawn_id": 41,
+  "spawn_tick": 441,
+  "auto_deck_collapse_request": {
+    "request_id": 12,
+    "type": "command",
+    "action": "deck_close",
+    "origin": "r31-native-training-deck-collapse",
+    "token": "button:281857231370:presentation:4857707b4bed8537b88e88d3ad1d915d4b155d9da10b680f72627fd6812e4807"
+  },
+  "actual_recent_matching_replies": [
+    {
+      "request_id": 12,
+      "tick": 381,
+      "sequence": 759,
+      "accepted": true,
+      "selected": []
+    }
+  ],
+  "capture_before_native": {
+    "session": 1,
+    "tick": 444,
+    "sequence": 853,
+    "selection": [],
+    "facility": 3
+  },
+  "capture_before_displayed_tick": 443,
+  "actual_same_cell_actors": [
+    {
+      "id": 5,
+      "kind": "worker",
+      "cell": [
+        61,
+        -7
+      ],
+      "world": [
+        51.8500022888184,
+        0,
+        -5.95000028610229
+      ],
+      "mode": "idle",
+      "selected": false
+    },
+    {
+      "id": 41,
+      "kind": "spear",
+      "cell": [
+        61,
+        -7
+      ],
+      "world": [
+        51.8500022888184,
+        0,
+        -5.95000028610229
+      ],
+      "mode": "idle",
+      "selected": false
+    }
+  ],
+  "actual_probe": {
+    "tick": 456,
+    "centre": [
+      477.57312586582225,
+      345.45059367330265
+    ],
+    "candidate": {
+      "logical": [
+        477.57312586582225,
+        345.45059367330265
+      ],
+      "point": [
+        345.09564917016604,
+        249.49209543071856
+      ],
+      "named": [],
+      "excluded": [],
+      "displayedExclusions": [],
+      "dom": {
+        "tag": "CANVAS",
+        "id": "",
+        "classes": "vc-world",
+        "action": null,
+        "text": null
+      },
+      "canvasHit": true,
+      "inside": true,
+      "distance": 0,
+      "nearestOther": 0,
+      "free": false
+    },
+    "actual_commands": [
+      {
+        "action": "deck_open",
+        "token": "button:281370692077:presentation:ef492f5ec74e8c405b6a3e07de4e0ef143ffd230e46ce8681c5e89c8ab77fcd9",
+        "method": "presentation_control",
+        "label": "指令 +",
+        "rect": [
+          1035.14685058594,
+          456.923065185547,
+          116.246444702148,
+          66.461540222168
+        ]
+      }
+    ],
+    "native_exclusions": [
+      {
+        "index": 0,
+        "rect": [
+          11.0710906982422,
+          11.0769233703613,
+          480.208557128906,
+          85.8461608886719
+        ]
+      },
+      {
+        "index": 1,
+        "rect": [
+          840.018981933594,
+          11.0769233703613,
+          154.995300292969,
+          85.8461608886719
+        ]
+      },
+      {
+        "index": 2,
+        "rect": [
+          840.018981933594,
+          11.0769233703613,
+          74.7298583984375,
+          85.8461608886719
+        ]
+      },
+      {
+        "index": 3,
+        "rect": [
+          920.018981933594,
+          11.0769233703613,
+          74.7298583984375,
+          85.8461608886719
+        ]
+      },
+      {
+        "index": 4,
+        "rect": [
+          1035.14685058594,
+          456.923065185547,
+          116.246459960938,
+          66.4615173339844
+        ]
+      },
+      {
+        "index": 5,
+        "rect": [
+          11.0710906982422,
+          372.461547851562,
+          199.27961730957,
+          155.076904296875
+        ]
+      },
+      {
+        "index": 6,
+        "rect": [
+          608.018981933594,
+          11.0769233703613,
+          228,
+          85.8461608886719
+        ]
+      },
+      {
+        "index": 7,
+        "rect": [
+          1080.81518554688,
+          11.0769233703613,
+          74.7298583984375,
+          85.8461608886719
+        ]
+      },
+      {
+        "index": 8,
+        "rect": [
+          1000.5498046875,
+          11.0769233703613,
+          74.7298583984375,
+          85.8461608886719
+        ]
+      }
+    ],
+    "sameActor": true
+  },
+  "native_terminal": {
+    "tick": 523,
+    "sequence": 975,
+    "session": 1,
+    "paused": false,
+    "active": true,
+    "input_allowed": true,
+    "lifecycle": "battle",
+    "recovery": {
+      "actual_hold_tick": -1,
+      "actual_model_identity": "-9223371774123571121",
+      "actual_native_battle_attached": true,
+      "actual_old_battle_fallback_forbidden": true,
+      "actual_paused": false,
+      "actual_tick": 523,
+      "actual_viewport_disable_3d": true,
+      "automatic_return": false,
+      "automatic_save": false,
+      "challenge_sequence": -1,
+      "generation": 0,
+      "hold": false,
+      "profile": "r29-viewport-safe-resume-v1",
+      "reason": "",
+      "resume_ready": false,
+      "saved_viewport_disable_3d": false
+    },
+    "drawBudget": null
+  },
+  "selection_or_movement_not_proven": true,
+  "no_ambiguous_world_tap_sent": true,
+  "native_source_root_cause": "facility_deployment ranks reachable terrain/building-free contacts, but _free ignores actor occupancy and _train_tick directly spawns at chosen cell; verified in exact current source",
+  "recommendation": "R32 add live actor occupancy filtering at paid training deployment only; preserve existing queue retry and charge, rank order and rally. Test blocked exit alternatives and all blocked.",
+  "actual_comparison": {
+    "earlier_r26": {
+      "bytes": 450595,
+      "sha256": "b253349f259e5214ad404b030cf388d4f5f936677693a2ef06fc7911e1b842ad"
+    },
+    "current_r31": {
+      "bytes": 388663,
+      "sha256": "4f70e1c9ba55b6dc54d49ba2710f0b6a652a67b2fd76d2f3873a389268373007"
+    },
+    "same_camera": true,
+    "camera": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.499999970197678,
+          0.707106828689575,
+          -0.499999970197678
+        ],
+        [
+          -0.5,
+          0.70710676908493,
+          0.5
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        60.3111534118652,
+        0,
+        -6.3281888961792
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 29,
+      "position": [
+        34.1482009887695,
+        37,
+        19.8347625732422
+      ]
+    },
+    "same_viewport_pixels": [
+      844,
+      390
+    ],
+    "different_capture_ticks": true,
+    "different_graphics_profile": true,
+    "R31_software_shadows": {
+      "enabled": false,
+      "softwareOnly": true,
+      "actualSunCastsShadow": false
+    },
+    "actual_crop_pair": {
+      "bytes": 311819,
+      "sha256": "612cae8f0e08c31449b6457b61183b404bdc6cda1c6dc4132a3940689a779206"
+    }
+  },
+  "actual_images": {
+    "actual-r31-spawned-spear.png": {
+      "bytes": 375014,
+      "sha256": "df84c7ab26a165dd6b5131856a0c1a167aaabe1b9afb492199c6fc0701eb7494"
+    },
+    "actual-r31-completed-barracks.png": {
+      "bytes": 373170,
+      "sha256": "2daa4ceedbdbcab1ca2ed3121a86155c03e8df997ebc35b9156cfe3f47e9b61b"
+    },
+    "actual-r31-opening.png": {
+      "bytes": 388663,
+      "sha256": "4f70e1c9ba55b6dc54d49ba2710f0b6a652a67b2fd76d2f3873a389268373007"
+    }
+  }
+}
