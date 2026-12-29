@@ -1,0 +1,74 @@
+{
+  "scope": "offline synthetic native-authority crop using real Three.js geometry and native TSL node construction, not game screenshot/pixel or device performance",
+  "status": "PASS",
+  "before": {
+    "triangles": 74,
+    "actualLocalBounds": [
+      [
+        -0.18700000643730164,
+        0.0020000000949949026,
+        -0.16355939209461212
+      ],
+      [
+        0.20600000023841858,
+        0.4860000014305115,
+        0.18340528011322021
+      ]
+    ],
+    "actualVergeClumps": 52,
+    "actualTriangles": 44862
+  },
+  "after": {
+    "actualRoadsideTemplateTriangles": 72,
+    "actualLocalBounds": [
+      [
+        -0.2750000059604645,
+        0.00800000037997961,
+        -0.1369474232196808
+      ],
+      [
+        0.26499998569488525,
+        0.31299999356269836,
+        0.14429646730422974
+      ]
+    ],
+    "actualNativeGuard": {
+      "actualTangentAligned": true,
+      "actualBroadLeavesAndShale": true,
+      "actualSameOrLowerVergeTemplateTriangles": true,
+      "actualVergeTriangles": 72,
+      "actualVergeClumps": 57,
+      "actualSameCurrentCellBounds": true,
+      "actualNoNewDrawOrEntity": true
+    }
+  },
+  "road": {
+    "nativeTSLNodeGraph": true,
+    "existingPhotoReadsOnly": true,
+    "crownLuminance": 0.23255445763480295,
+    "wetTreadLuminance": 0.1081437029225171,
+    "crownToTreadRatio": 2.1504207027331383,
+    "softNativeEdgeAlpha": 0.03505488979591837,
+    "nonreservedUnchanged": true,
+    "noncurrentUnchanged": true,
+    "sampledScalarCases": 100
+  },
+  "actualNewTemplateTriangleBudgetDelta": -2,
+  "actualLocalLongAxisMBefore": 0.3930000066757202,
+  "actualLocalLongAxisMAfter": 0.5399999916553497,
+  "authority_checks": {
+    "all_instances_inside_own_current_cell": true,
+    "finite_wood_removal": true,
+    "all_hidden_zero": true,
+    "same_five_batches": true,
+    "same_original_stock_and_collision_unchanged": true
+  },
+  "syntax_modules": 4,
+  "files": {
+    "apply.py": "f4c67b419b5fd3919b61889adde6ed6ed2b127c2315e71f188122f9cb322e7ff",
+    "compatibility-cartway-mineral-r33.mjs": "e407a7067d2645c3562b9a58e5bb337f7bf4d9623a42eb01227c650c3f01c8b8",
+    "compatibility-verge-bank-r33.mjs": "3681ddfe67888e3086e13e0ca0878bbf5240eff192b58a9a6a71b1a5a9726ccd",
+    "fixture.mjs": "a42824e86da95b764cf4c5da1e08c5673482140a14c8e47709853e7c628a0419",
+    "cartway-fixture.mjs": "7fa591a499d6447c93b3e9af92a459ce3d7a203245d8b649d9173fd69c6a511c"
+  }
+}

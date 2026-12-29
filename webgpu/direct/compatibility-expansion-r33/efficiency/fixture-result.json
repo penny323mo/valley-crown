@@ -1,0 +1,66 @@
+{
+  "schema": "vc-r33-opening-authority-sat-efficiency-fixture/1",
+  "scope": "detached Node CPU real authored model geometry and synthetic current masks only; not a live browser, not an iPhone timing",
+  "exact_same_resource_accepted": 7656,
+  "old_new_parity": {
+    "checks": 7215,
+    "accepted": 296,
+    "rejected": 3316,
+    "aabbAccepted": 691,
+    "aabbRejected": 2912,
+    "includes_2_4_square_6_axial": true,
+    "explicit_hole_negative": true,
+    "explicit_off_map_negative": true
+  },
+  "real_hall_triangles": 4158,
+  "resourceBench": {
+    "counts": [
+      7656,
+      7656
+    ],
+    "times_ms": [
+      [
+        218.218484,
+        280.8213089999999,
+        208.67774699999995
+      ],
+      [
+        92.46789399999989,
+        94.06286099999988,
+        104.02680700000019
+      ]
+    ],
+    "median_ms": [
+      218.218484,
+      94.06286099999988
+    ],
+    "ratio": 2.319921823343224
+  },
+  "townBench": {
+    "counts": [
+      4158,
+      4158
+    ],
+    "times_ms": [
+      [
+        20.17267300000003,
+        21.444114000000354,
+        39.01245699999981
+      ],
+      [
+        4.513726000000133,
+        3.5786889999999403,
+        5.966738999999961
+      ]
+    ],
+    "median_ms": [
+      21.444114000000354,
+      4.513726000000133
+    ],
+    "ratio": 4.750867465149573
+  },
+  "all_assertions_passed": true,
+  "actual_geometry_mutation": false,
+  "authority_vertex_boundary_checks_unchanged": true,
+  "uncovered_overlap_checks_unchanged": true
+}

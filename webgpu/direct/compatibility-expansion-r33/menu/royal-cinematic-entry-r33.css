@@ -1,0 +1,180 @@
+/* R33 campaign title: original title mural, NOT a battlefield screenshot.
+ * Overrides the production candidate's native-bridge title presentation only.
+ * Existing validated actions, native tokens and update/continue controls remain.
+ */
+body .vct-root[data-vc-r33-state].vct-root {
+ --vc33-ink:#0a110d;--vc33-brass:#c9a967;--vc33-ivory:#f3e3b7;
+ color:var(--vc33-ivory);
+ background:linear-gradient(90deg,#07100dee,#0a130dc7 34%,#0d18133b 64%,transparent),linear-gradient(0deg,#0a120ee8 0%,transparent 38%),#15221a url("vc-loading-keyart-5749d0bb507d.webp") center/cover no-repeat;
+ overscroll-behavior:contain;
+}
+body .vct-root[data-vc-r33-state].vct-root::before {display:none}
+body .vct-root[data-vc-r33-state].vct-root::after {
+ inset:0;border:0;border-radius:0;box-shadow:inset 0 0 52px #0006;
+ background:none;
+}
+body .vct-root[data-vc-r33-state].vct-root .vct-shell {
+ --vc33-edge:clamp(18px,5vw,84px);
+ padding:max(12px,env(safe-area-inset-top)) max(var(--vc33-edge),env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(var(--vc33-edge),env(safe-area-inset-left));
+ min-height:100%;min-height:100dvh;grid-template-columns:minmax(0,min(42vw,580px)) 1fr;
+ grid-template-rows:auto;align-content:center;align-items:center;gap:0;
+}
+body .vct-root[data-vc-r33-state].vct-root .vct-brand {
+ grid-column:1;align-self:start;justify-content:flex-start;display:flex;flex-direction:column;
+ background:none;border:0;box-shadow:none;padding:0;min-width:0;
+}
+body .vct-root[data-vc-r33-state].vct-root .vct-brand::after {display:none}
+body .vct-root[data-vc-r33-state].vct-root .vct-brand>.vct-entry-medallion,
+body .vct-root[data-vc-r33-state].vct-root .vct-brand>.vct-glyph {
+ width:clamp(44px,6vw,78px);height:auto;aspect-ratio:1;margin:0 0 clamp(8px,1.3vh,14px);
+ border:0;box-shadow:0 6px 18px #0007;color:#e8c987;
+}
+body .vct-root[data-vc-r33-state].vct-root .vct-brand .vct-eyebrow {
+ font:650 clamp(10px,1.25vw,16px)/1.25 Georgia,serif;letter-spacing:.24em;
+ color:#e4ca91;border:0;padding:0;margin:0 0 6px;
+}
+body .vct-root[data-vc-r33-state].vct-root .vct-brand h1 {
+ font:800 clamp(32px,5.4vw,83px)/1.12 "Songti TC","Noto Serif TC","PingFang TC",serif;
+ color:#f2dfac;letter-spacing:.07em;margin:0 0 7px;text-shadow:0 3px #362b18,0 6px 18px #0009;
+}
+body .vct-root[data-vc-r33-state].vct-root .vct-brand .vct-subtitle {
+ font:500 clamp(11px,1.45vw,16px)/1.5 system-ui,-apple-system,"PingFang TC",sans-serif;
+ color:#e0d1ad;margin:0;letter-spacing:.11em;text-shadow:0 1px 5px #000;
+}
+body .vct-root[data-vc-r33-state].vct-root .vct-main {
+ grid-column:2;min-width:0;width:100%;align-self:center;padding:clamp(12px,2.5vw,28px);gap:10px;box-sizing:border-box;
+ background:linear-gradient(100deg,#0d1712e8,#101a14d9);border:1px solid #b59b656b;border-radius:0;box-shadow:0 12px 30px #0005;
+}
+body .vct-root[data-vc-r33-state].vct-root .vct-heading {border-color:#b59b657d}
+body .vct-root[data-vc-r33-state].vct-root .vct-main .vct-card {border-radius:0}
+body .vct-root[data-vc-r33-state].vct-root .vct-list {max-width:100%}
+/* Primary entry: no sidebar or website card. Both title and command rail sit
+ * over the dark foreground, leaving the illustrated keep and valley exposed. */
+body .vct-root[data-vc-r33-state="primary"].vct-root .vct-shell {
+ grid-template-columns:minmax(0,min(45vw,600px)) 1fr;grid-template-rows:auto auto;
+ align-content:center;align-items:start;row-gap:clamp(12px,2.7dvh,35px);
+}
+body .vct-root[data-vc-r33-state="primary"].vct-root .vct-brand {
+ grid-row:1;grid-column:1;
+}
+body .vct-root[data-vc-r33-state="primary"].vct-root .vct-main {
+ grid-row:2;grid-column:1;align-self:start;gap:7px;padding:0;
+ background:none;border:0;box-shadow:none;
+}
+body .vct-root[data-vc-r33-state="primary"].vct-root .vct-heading {display:none}
+body .vct-root[data-vc-r33-state="primary"].vct-root .vct-list {
+ display:grid;grid-template-columns:1fr;gap:8px;width:min(100%,425px);
+}
+body .vct-root[data-vc-r33-state="primary"].vct-root .vct-button {
+ position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;
+ min-height:44px;width:100%;max-width:none;white-space:normal;
+ text-align:left;padding:8px 14px;gap:10px;
+ border-radius:0;letter-spacing:.045em;
+}
+body .vct-root[data-vc-r33-state="primary"].vct-root button[data-vc-r28-start] {
+ min-height:clamp(48px,8.5dvh,70px);font:750 clamp(17px,2.4vw,27px)/1.25 "Songti TC","Noto Serif TC","PingFang TC",serif;
+ border:1px solid #e3ca90;border-left:4px solid #ebd49b;color:#fff1c7;
+ background:linear-gradient(100deg,#806134,#4b3d27 48%,#272b21);
+ box-shadow:inset 0 0 0 2px #171a17aa,0 6px 20px #0006;text-shadow:0 2px 4px #0007;
+}
+body .vct-root[data-vc-r33-state="primary"].vct-root button[data-vc-r28-start]:not(:disabled)::before {
+ width:20px;height:22px;flex:0 0 20px;transform:none;box-shadow:none;
+ background:#f4dda2;
+ clip-path:polygon(50% 0,94% 17%,87% 64%,50% 100%,13% 64%,6% 17%,50% 0,50% 20%,23% 31%,28% 57%,50% 79%,72% 57%,77% 31%,50% 20%);
+}
+body .vct-root[data-vc-r33-state="primary"].vct-root button[data-vc-r28-start]:disabled {
+ background:#252a24;border-color:#82785d;color:#aaa58f;opacity:.78;
+}
+body .vct-root[data-vc-r33-state="primary"].vct-root button[data-vc-r28-start]:not(:disabled):hover {
+ background:linear-gradient(100deg,#a07a3e,#62472b 56%,#343d2c);
+}
+body .vct-root[data-vc-r33-state="primary"].vct-root button[data-actual-entry-action="open_maps"] {
+ min-height:44px;background:linear-gradient(90deg,#122119c4,#1221193b);border:0;border-bottom:1px solid #a68e5566;
+ color:#e0d3b0;font:650 clamp(13px,1.6vw,17px)/1.25 system-ui,-apple-system,"PingFang TC",sans-serif;
+}
+body .vct-root[data-vc-r33-state="primary"].vct-root button[data-actual-entry-action="open_maps"]::before {
+ width:8px;height:8px;flex:0 0 8px;background:#b49a68;box-shadow:none;
+}
+body .vct-root[data-vc-r33-state="primary"].vct-root .vc-r28-mode-copy {
+ font:500 clamp(11px,1.4vw,15px)/1.4 system-ui,-apple-system,"PingFang TC",sans-serif;margin:0 0 3px;
+ color:#d7c8a7;letter-spacing:.02em;text-shadow:0 2px 5px #000;
+}
+body .vct-root[data-vc-r33-state].vct-root .vc-r29-release {
+ display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;
+ margin:8px 0 0;padding-top:5px;border-top:1px solid #a9905966;
+ font:500 10px/1.4 system-ui,-apple-system,"PingFang TC",sans-serif;color:#d5c9ac;
+}
+body .vct-root[data-vc-r33-state].vct-root .vc-r29-release-message:empty {display:none}
+body .vct-root[data-vc-r33-state].vct-root .vc-r29-release button {
+ font:inherit;color:#f0ddb1;border:1px solid #9684586b;background:#16231b99;border-radius:0;
+ padding:4px 9px;min-height:44px;min-width:44px;
+}
+body .vct-root[data-vc-r33-state].vct-root .vc-r29-release button[hidden] {display:none!important}
+body .vct-root[data-vc-r33-state].vct-root .vct-button:focus-visible,
+body .vct-root[data-vc-r33-state].vct-root .vc-r29-release button:focus-visible {outline:2px solid #ffe4a0;outline-offset:2px}
+/* Acknowledged native title transition: same mural and visual language.
+ * Progress counts exact accepted replies, not an animation pretending to load. */
+body .vc-r28-quick-opening {
+ display:grid;grid-template-columns:minmax(0,min(45vw,640px)) 1fr;grid-auto-rows:min-content;
+ align-content:end;justify-items:start;gap:10px;text-align:left;
+ padding:max(16px,env(safe-area-inset-top)) max(24px,6vw,env(safe-area-inset-right)) max(19px,6vh,env(safe-area-inset-bottom)) max(24px,6vw,env(safe-area-inset-left));
+ background:linear-gradient(90deg,#09120deb,#0b160ec4 36%,#12231819 75%),linear-gradient(0deg,#07100ee5 0%,transparent 42%),url(vc-loading-keyart-5749d0bb507d.webp) center/cover;
+}
+body .vc-r28-quick-opening>* {grid-column:1;max-width:100%;box-sizing:border-box}
+body .vc-r28-quick-opening h2 {font:800 clamp(32px,5.5vw,72px)/1.12 "Songti TC","PingFang TC",serif;letter-spacing:.08em;text-align:left}
+body .vc-r28-quick-opening p {
+ background:none;border-top:1px solid #b4965a99;padding:9px 0 0;width:100%;
+ font-size:clamp(14px,2vw,19px);color:#e6d6a7;text-align:left;
+}
+body .vc-r28-quick-opening .vc-r33-native-progress {
+ width:100%;height:9px;appearance:none;background:#131e18;border:1px solid #91754c;border-radius:0;overflow:hidden;
+}
+body .vc-r28-quick-opening .vc-r33-native-progress::-webkit-progress-bar {background:#131e18}
+body .vc-r28-quick-opening .vc-r33-native-progress::-webkit-progress-value {
+ background:linear-gradient(90deg,#92713e,#e6c783);
+}
+body .vc-r28-quick-opening .vc-r33-native-progress::-moz-progress-bar {
+ background:linear-gradient(90deg,#92713e,#e6c783);
+}
+body .vc-r28-quick-opening .vc-r33-native-count {font:600 12px/1.4 system-ui,sans-serif;color:#e1d0a6;letter-spacing:.05em}
+body .vc-r28-quick-opening button {min-height:44px;min-width:44px;font:650 15px/1.25 system-ui,sans-serif}
+@media(orientation:portrait) {
+ body .vct-root[data-vc-r33-state].vct-root {
+ background:linear-gradient(0deg,#09120e 0%,#0a140df2 25%,#0b170fc9 45%,#111e151c 83%),#142219 url("vc-loading-keyart-5749d0bb507d.webp") 72% center/cover no-repeat;
+ }
+ body .vct-root[data-vc-r33-state].vct-root .vct-shell {
+ --vc33-edge:clamp(16px,5.5vw,30px);
+ grid-template-columns:1fr;grid-template-rows:auto auto;align-content:end;gap:12px;
+ padding-top:max(18px,env(safe-area-inset-top));
+ padding-bottom:max(18px,env(safe-area-inset-bottom));
+ }
+ body .vct-root[data-vc-r33-state].vct-root .vct-brand,
+ body .vct-root[data-vc-r33-state].vct-root .vct-main {grid-column:1}
+ body .vct-root[data-vc-r33-state].vct-root .vct-brand {display:flex;gap:0}
+ body .vct-root[data-vc-r33-state].vct-root .vct-brand h1 {font-size:clamp(36px,10vw,62px)}
+ body .vct-root[data-vc-r33-state].vct-root .vct-brand>.vct-entry-medallion,
+ body .vct-root[data-vc-r33-state].vct-root .vct-brand>.vct-glyph {width:46px;margin:0 0 8px}
+ body .vct-root[data-vc-r33-state="primary"].vct-root .vct-shell {
+ grid-template-columns:1fr;grid-template-rows:auto auto;row-gap:16px;align-content:end;
+ }
+ body .vct-root[data-vc-r33-state="primary"].vct-root .vct-list {width:100%}
+ body .vct-root[data-vc-r33-state="primary"].vct-root button[data-vc-r28-start] {min-height:54px}
+ body .vct-root[data-vc-r33-state].vct-root .vct-main {padding:10px}
+ body .vct-root[data-vc-r33-state="primary"].vct-root .vct-main {padding:0}
+ body .vc-r28-quick-opening {
+ grid-template-columns:1fr;align-content:end;background:linear-gradient(0deg,#09120e,#0a140df0 25%,#0b170fb0 56%,transparent 84%),url(vc-loading-keyart-5749d0bb507d.webp) 72% center/cover;
+ }
+}
+@media(orientation:landscape) and (max-height:400px) {
+ body .vct-root[data-vc-r33-state].vct-root .vct-shell {--vc33-edge:clamp(20px,4vw,38px);padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ body .vct-root[data-vc-r33-state="primary"].vct-root .vct-shell {row-gap:7px}
+ body .vct-root[data-vc-r33-state].vct-root .vct-brand>.vct-entry-medallion,
+ body .vct-root[data-vc-r33-state].vct-root .vct-brand>.vct-glyph {width:42px;margin:0 0 5px}
+ body .vct-root[data-vc-r33-state].vct-root .vct-brand h1 {font-size:clamp(30px,4.9vw,45px)}
+ body .vct-root[data-vc-r33-state].vct-root .vct-brand .vct-eyebrow {margin-bottom:3px}
+ body .vct-root[data-vc-r33-state].vct-root .vct-brand .vct-subtitle {font-size:11px}
+ body .vct-root[data-vc-r33-state="primary"].vct-root .vct-list {gap:5px}
+ body .vct-root[data-vc-r33-state="primary"].vct-root .vc-r28-mode-copy {font-size:11px}
+ body .vct-root[data-vc-r33-state].vct-root .vc-r29-release {margin:2px 0 0;padding-top:2px}
+ body .vct-root[data-vc-r33-state].vct-root .vc-r29-release button {min-height:44px}
+}
