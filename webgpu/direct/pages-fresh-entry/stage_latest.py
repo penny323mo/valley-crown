@@ -5,6 +5,7 @@ Only use after separate owner-authorized Pages release, not automatic CI.
 from pathlib import Path,PurePosixPath
 import argparse,hashlib,json,re,shutil,sys
 from fresh_entry import stage_fresh_entry,ROOT
+from native_identity import verify_native
 PCK="0616db4e0882823b6ba0ee48b5330f28af03edc60d1f8c1f2cf00d5dfdc5c344"
 WASM="26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
 ICON_180="ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964"
@@ -95,13 +96,26 @@ def credits():
              f'<li style="margin:12px 0"><a href="{path}">{name}</a></li>' for name, path in links)
             + '</ul><a href="../">返回遊戲入口</a></main></html>')
 
-def stage(source,site,release,source_sha,source_commit,prior):
+def verify_prior_receipt(prior,prior_live_receipt_sha256=None):
+    # Legacy release receipts were read back from the actual Pages host and used public_access:true.
+    # Schema 3 stage output deliberately does not claim live access: a future caller must
+    # independently read it back from Pages, pin its exact canonical SHA and pass that evidence.
+    legacy_prior=prior.get("public_access") is True and prior.get("schema") in ("valley-crown-r15-pages-playtest-stage/1","valley-crown-pages-playtest-stage/2")
+    canonical=(json.dumps(prior,ensure_ascii=False,sort_keys=True,separators=(",", ":"))+"\n").encode()
+    current_prior=(prior.get("schema")=="valley-crown-pages-playtest-stage/3"
+                   and prior.get("target_public_access") is True
+                   and prior.get("public_access") is None and prior.get("live_access_verified") is False
+                   and prior_live_receipt_sha256==H(canonical))
+    ck(prior.get("host")==ROOT and (legacy_prior or current_prior)
+       and isinstance(prior.get("staged_files"),dict),"previous actual Pages receipt required; schema 3 also needs separate live receipt SHA")
+
+def stage(source,site,release,source_sha,source_commit,prior,prior_live_receipt_sha256=None):
     ck(re.fullmatch(r"r[1-9][0-9]*",release) and re.fullmatch(r"[0-9a-f]{64}",source_sha) and re.fullmatch(r"[0-9a-f]{40}",source_commit),"exact stage selectors required")
     SOURCE=source_sha
     ENTRY=f"compatibility-expansion-{release}.html"
     HOST=f"vc-compatibility-{release}-host.js"
     LAUNCH=f"vc-compat-expansion-{release}-launch.js"
-    ck(prior.get("host")==ROOT and prior.get("public_access") is True and isinstance(prior.get("staged_files"),dict),"previous actual Pages receipt required")
+    verify_prior_receipt(prior,prior_live_receipt_sha256)
     source = Path(source)
     site = Path(site)
     p = source / "package"
@@ -118,7 +132,8 @@ def stage(source,site,release,source_sha,source_commit,prior):
     for n, rec in files.items():
         ck(row(p / n) == rec, "source byte mismatch: " + n)
     ck(files["index.pck"]["sha256"] == PCK and files["index.wasm"]["sha256"] == WASM,
-       "wrong native binary")
+       "wrong historical native binary")
+    native=verify_native(p,files,(p/ENTRY).read_text(encoding="utf-8"),release)
     ck(files["vc-r3-icon-180.png"]["sha256"] == ICON_180 and files["vc-r3-icon-128.png"]["sha256"] == ICON_128,
        "wrong authorized emblem")
     ck(not site.exists(), "require new site directory; never erase existing deployments")
@@ -172,19 +187,28 @@ def stage(source,site,release,source_sha,source_commit,prior):
     aliases=[n for n in prior["staged_files"] if re.fullmatch(r"play/compatibility-expansion-r[1-9][0-9]*\.html",n) or re.fullmatch(r"builds/vc-[0-9a-f]+/index\.html",n)]
     ck("play/"+ENTRY not in aliases,"new release must use a fresh entry path")
     pointer=stage_fresh_entry(site,release,SOURCE,prior,aliases)
+    # Re-parse the final entry after any skin addition, re-read exact named
+    # active pack/config/WASM/proofs from staged bytes (not just the legacy file).
+    native_staged=verify_native(game,files,(game/ENTRY).read_text(encoding="utf-8"),release)
+    ck(native_staged==native,"staged native boot identity changed")
     staged = {f.relative_to(site).as_posix(): row(f) for f in sorted(site.rglob("*")) if f.is_file()}
+    ck(pointer["entry_sha256"]==staged["play/"+ENTRY]["sha256"],"pointer does not identify final entry markup")
     receipt = {
-        "schema": "valley-crown-pages-playtest-stage/2",
+        "schema": "valley-crown-pages-playtest-stage/3",
         "source_manifest_sha256": SOURCE,
         "source_commit": source_commit,
         "source_provenance": "private cloud candidate; historical evidence unchanged",
-        "public_access": True, "commercial_release": False, "host": ROOT,
+        "target_public_access": True, "public_access": None, "live_access_verified": False,
+        "staging_only": True, "commercial_release": False, "host": ROOT,
         "latest_pointer":pointer, "historical_aliases":aliases,
         "entry": ROOT + "play/" + ENTRY, "scope": "4P Timber / WebGL2 compatibility only",
         "evidence": "Exact source evidence retained in repository; staging is not live host or iPhone qualification",
         "physical_iphone": "UNVERIFIED", "webgpu": "UNVERIFIED",
         "source_file_count": len(files), "source_payload_bytes": sum(r["bytes"] for r in files.values()),
-        "native_pck_sha256": PCK, "native_wasm_sha256": WASM, "save_namespace": "vc-three-v1",
+        "native_pck_sha256": native["active"]["sha256"], "native_pck_path": native["active"]["path"],
+        "legacy_compatibility_pck_sha256": native["legacy"]["sha256"],
+        "native_wasm_sha256": native["wasm"]["sha256"], "save_namespace": "vc-three-v1",
+        "native_boot_identity": native_staged,
         "changed_candidate_files": {n: {"source": files[n], "staged": staged["play/" + n]} for n in (HOST, ENTRY)},
         "omitted_old_entry_shells": excluded,
         "staged_file_count_excluding_receipt": len(staged),
@@ -207,5 +231,8 @@ if __name__=="__main__":
  ap.add_argument("--manifest-sha",required=True)
  ap.add_argument("--source-commit",required=True)
  ap.add_argument("--prior-receipt",type=Path,required=True)
+ ap.add_argument("--prior-live-receipt-sha",help="Schema 3+ only: independently obtained live Pages receipt SHA; not a local staging assertion")
  a=ap.parse_args()
- stage(a.candidate_root,a.site,a.release,a.manifest_sha,a.source_commit,json.loads(a.prior_receipt.read_text()))
+ raw_prior=a.prior_receipt.read_bytes()
+ if a.prior_live_receipt_sha: ck(H(raw_prior)==a.prior_live_receipt_sha,"prior live receipt bytes do not match supplied SHA")
+ stage(a.candidate_root,a.site,a.release,a.manifest_sha,a.source_commit,json.loads(raw_prior),a.prior_live_receipt_sha)

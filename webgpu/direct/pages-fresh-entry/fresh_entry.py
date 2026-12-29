@@ -9,12 +9,27 @@ import base64
 import json
 import re
 from html import escape
+from html.parser import HTMLParser
 from urllib.parse import urlparse
 
 SCHEMA="valley-crown-latest/1"
 ROOT="https://penny323mo.github.io/valley-crown/"
 ART_FILE="vc-splash-keyart-5749d0bb507d.webp"
 ART_SHA="5749d0bb507dba4dabae093115ba412deca5db65339a1c26618ed02c4d96a4f5"
+CINEMATIC_SHEET="runtime/royal-cinematic-entry-r33.css"
+CINEMATIC_SHA="08312ea4f27b0dda7f9306646aa3c987311e1f73443b305467d9ec4887d3154b"
+
+class TitleSheets(HTMLParser):
+    def __init__(self,source):
+        super().__init__(convert_charrefs=True);self.sheets=[];self.in_head=False
+        self.feed(source);self.close()
+    def handle_starttag(self,tag,attrs):
+        if tag=="head": self.in_head=True
+        if tag=="link" and self.in_head:
+            m=dict(attrs)
+            if m.get("rel")=="stylesheet": self.sheets.append(m.get("href"))
+    def handle_endtag(self,tag):
+        if tag=="head": self.in_head=False
 def require(q,m):
     if not q: raise ValueError(m)
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -152,9 +167,21 @@ def stage_fresh_entry(site, release_id, manifest_sha, prior_receipt, previous_en
     # Never change action tokens, access gating, native state or save settings.
     original=entry.read_text(encoding="utf-8")
     require(original.count("</head>")==1 and "vc-launch-menu-skin" not in original,"unexpected entry markup")
-    css=(Path(__file__).parent/"menu_skin.css").read_text(encoding="utf-8")
-    require("</style>" not in css,"invalid menu skin")
-    entry.write_text(original.replace("</head>",'<style id="vc-launch-menu-skin">'+css+'</style>\n</head>',1),encoding="utf-8")
+    sheets=TitleSheets(original).sheets
+    cinematic=CINEMATIC_SHEET in sheets
+    if int(release_id[1:])>=33:
+        # >= R33 cannot silently revert to legacy/title website styling.
+        require(sheets.count(CINEMATIC_SHEET)==1,"missing/duplicate exact R33 cinematic title sheet")
+    if cinematic:
+        actual=entry.parent/CINEMATIC_SHEET
+        require(sheets.count(CINEMATIC_SHEET)==1 and actual.is_file() and sha(actual)==CINEMATIC_SHA,
+                "cinematic title sheet bytes mismatch")
+        # Preserve the qualified candidate title layout exactly; the legacy
+        # inline !important styles would otherwise change the tested look.
+    else:
+        css=(Path(__file__).parent/"menu_skin.css").read_text(encoding="utf-8")
+        require("</style>" not in css,"invalid menu skin")
+        entry.write_text(original.replace("</head>",'<style id="vc-launch-menu-skin">'+css+'</style>\n</head>',1),encoding="utf-8")
     old=prior_receipt["staged_files"]
     mutable={"index.html","play/index.html","play/credits.html","manifest.webmanifest","latest.json","release-receipt.json"}
     aliases=list(previous_entry_aliases)

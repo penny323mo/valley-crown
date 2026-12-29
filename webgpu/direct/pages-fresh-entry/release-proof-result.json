@@ -1,0 +1,167 @@
+{
+  "status": "PASS",
+  "scope": "actual source and staged bytes; CPU/file-only negative regression, no browser or hosted test",
+  "checks": [
+    {
+      "name": "actual source named pack/config/lineage",
+      "pass": true
+    },
+    {
+      "name": "actual final named pack byte readback and stage access labels",
+      "pass": true
+    },
+    {
+      "name": "exact cinematic entry, stable latest digest, historical aliases and immutable common URLs",
+      "pass": true
+    },
+    {
+      "name": "legacy published receipt shape accepted",
+      "pass": true
+    },
+    {
+      "name": "staged receipt cannot impersonate live readback",
+      "pass": true,
+      "rejected": "separate live receipt SHA"
+    },
+    {
+      "name": "wrong live receipt SHA",
+      "pass": true,
+      "rejected": "separate live receipt SHA"
+    },
+    {
+      "name": "explicit separate pinned schema3 readback contract",
+      "pass": true
+    },
+    {
+      "name": "legacy fallback pack substituted",
+      "pass": true,
+      "rejected": "qualified release profile"
+    },
+    {
+      "name": "mainPack omitted would silently choose legacy",
+      "pass": true,
+      "rejected": "qualified release profile"
+    },
+    {
+      "name": "duplicate mainPack rejected",
+      "pass": true,
+      "rejected": "nonliteral or duplicate"
+    },
+    {
+      "name": "Engine fileSizes wrong active byte count",
+      "pass": true,
+      "rejected": "Engine fileSizes"
+    },
+    {
+      "name": "wrong versioned static config script",
+      "pass": true,
+      "rejected": "wrong release static config"
+    },
+    {
+      "name": "manifest active SHA cannot use legacy",
+      "pass": true,
+      "rejected": "unexpected manifest pin"
+    },
+    {
+      "name": "self-consistently repinned static config wrong active SHA",
+      "pass": true,
+      "rejected": "static config active PCK SHA"
+    },
+    {
+      "name": "static config wrong named pack",
+      "pass": true,
+      "rejected": "named active PCK"
+    },
+    {
+      "name": "static asset pin mismatch",
+      "pass": true,
+      "rejected": "static config asset pin mismatch"
+    },
+    {
+      "name": "repinned wrong occupancy qualification",
+      "pass": true,
+      "rejected": "exact proof pin mismatch"
+    },
+    {
+      "name": "named active PCK readback mismatch",
+      "pass": true,
+      "rejected": "named file bytes mismatch"
+    },
+    {
+      "name": "cinematic release missing qualified stylesheet",
+      "pass": true,
+      "rejected": "missing/duplicate exact R33"
+    },
+    {
+      "name": "cinematic stylesheet changed",
+      "pass": true,
+      "rejected": "cinematic title sheet bytes mismatch"
+    },
+    {
+      "name": "shared URL bytes changed",
+      "pass": true,
+      "rejected": "shared resource URL changed bytes"
+    },
+    {
+      "name": "legacy R21 retains original menu skin",
+      "pass": true
+    }
+  ],
+  "passed": 22,
+  "source_manifest_sha256": "ac591ccd8c56cbf8334e3b755101f70564de9415cae835443eef72eea36db420",
+  "prior_actual_receipt_sha256": "d584975103066d4f25461af00eebbefded7784caee9bbab046dba80d4d0b020c",
+  "stage": {
+    "schema": "valley-crown-pages-playtest-stage/3",
+    "source_commit": "5800653e2165292328fcd66f1f1574986421bd20",
+    "public_access": null,
+    "target_public_access": true,
+    "live_access_verified": false,
+    "staged_file_count_excluding_receipt": 1349,
+    "staged_payload_bytes_excluding_receipt": 290114705,
+    "latest_pointer": {
+      "entry": "play/compatibility-expansion-r33.html",
+      "entry_sha256": "db37d2d85299b1631cef2ea1e1d23f2c8d8c9f60c6b4125e8454bc0fee5b94ba",
+      "release": "r33",
+      "schema": "valley-crown-latest/1",
+      "source_manifest_sha256": "ac591ccd8c56cbf8334e3b755101f70564de9415cae835443eef72eea36db420"
+    },
+    "native_boot_identity": {
+      "active": {
+        "bytes": 57983572,
+        "path": "deployment-r32-76da90a818d737ac.pck",
+        "sha256": "76da90a818d737acc245372431afaefec2603c7ebba2c14532daf239c594effe"
+      },
+      "legacy": {
+        "bytes": 57980276,
+        "path": "index.pck",
+        "sha256": "0616db4e0882823b6ba0ee48b5330f28af03edc60d1f8c1f2cf00d5dfdc5c344"
+      },
+      "qualified_proofs": {
+        "current-native-deployment-r32/QUALIFICATION.json": {
+          "bytes": 4244,
+          "sha256": "aab7200b4db3d9bbb1273f3a7067c632ded8ca6fddeebac4456268a833671f7f"
+        },
+        "current-native-recovery-r30/QUALIFICATION.json": {
+          "bytes": 2694,
+          "sha256": "789ea72dbcb166a04e3e407803f312b11f80b0c1df82d77c8c83204bf66b4f16"
+        }
+      },
+      "static_asset_pin_count": 228,
+      "static_config": {
+        "bytes": 34480,
+        "path": "vc-static-config-r33.js",
+        "sha256": "456f2062caac1fd54bbb2f7d0e8b71252eb5470ddfd207e4ecbedbf75267c746"
+      },
+      "wasm": {
+        "bytes": 37700666,
+        "path": "index.wasm",
+        "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+      }
+    },
+    "historical_aliases": [
+      "builds/vc-e34dd7caadc3/index.html",
+      "play/compatibility-expansion-r15.html"
+    ]
+  },
+  "stage_receipt_sha256": "7cc61d15019d026c990ba2966e43b3111429c9630129765b06369c0caf89d632"
+}

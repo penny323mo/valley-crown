@@ -1,0 +1,537 @@
+{
+  "checks": 261,
+  "failures": [
+    "equal nearest rival distance 6"
+  ],
+  "maps": [
+    {
+      "count": 2,
+      "domain_cells": 38025,
+      "hex": false,
+      "home_bank_per_seat": [
+        [
+          115,
+          110,
+          24
+        ],
+        [
+          115,
+          110,
+          24
+        ]
+      ],
+      "home_connected_open_cells_per_seat": [
+        2482,
+        2482
+      ],
+      "home_stock_count_per_seat": [
+        [
+          2,
+          6,
+          2
+        ],
+        [
+          2,
+          6,
+          2
+        ]
+      ],
+      "home_stock_per_seat": [
+        [
+          660,
+          840,
+          240
+        ],
+        [
+          660,
+          840,
+          240
+        ]
+      ],
+      "map_identity": "v15_civic_crossroads_2p_geometry_v1",
+      "model_identity": "v17_civic_crossroads_timber_model_2p_v1",
+      "nearest_allied_keep_m_per_seat": [
+        null,
+        null
+      ],
+      "nearest_local_stock_m_per_seat": [
+        [
+          13.28,
+          10.24,
+          12.97
+        ],
+        [
+          13.28,
+          10.24,
+          12.97
+        ]
+      ],
+      "nearest_rival_keep_m_per_seat": [
+        108.8,
+        108.8
+      ],
+      "neutral_sites": 3,
+      "neutral_stock_per_site": [
+        [
+          50,
+          50,
+          20
+        ],
+        [
+          230,
+          260,
+          85
+        ],
+        [
+          230,
+          260,
+          85
+        ]
+      ],
+      "neutral_stock_total": [
+        510,
+        570,
+        190
+      ],
+      "radius": 98,
+      "renderer_verified": false,
+      "reserved_routes_per_seat": [
+        3,
+        3
+      ],
+      "roster_per_seat": [
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "satellite_fields": 10,
+      "walkable_cells": 35705,
+      "width": 197
+    },
+    {
+      "count": 4,
+      "domain_cells": 65025,
+      "hex": false,
+      "home_bank_per_seat": [
+        [
+          115,
+          110,
+          24
+        ],
+        [
+          115,
+          110,
+          24
+        ],
+        [
+          115,
+          110,
+          24
+        ],
+        [
+          115,
+          110,
+          24
+        ]
+      ],
+      "home_connected_open_cells_per_seat": [
+        2546,
+        2546,
+        2546,
+        2546
+      ],
+      "home_stock_count_per_seat": [
+        [
+          2,
+          6,
+          2
+        ],
+        [
+          2,
+          6,
+          2
+        ],
+        [
+          2,
+          6,
+          2
+        ],
+        [
+          2,
+          6,
+          2
+        ]
+      ],
+      "home_stock_per_seat": [
+        [
+          660,
+          840,
+          240
+        ],
+        [
+          660,
+          840,
+          240
+        ],
+        [
+          660,
+          840,
+          240
+        ],
+        [
+          660,
+          840,
+          240
+        ]
+      ],
+      "map_identity": "v15_civic_crossroads_4p_geometry_v1",
+      "model_identity": "v17_civic_crossroads_timber_model_4p_v1",
+      "nearest_allied_keep_m_per_seat": [
+        86.55,
+        86.55,
+        86.55,
+        86.55
+      ],
+      "nearest_local_stock_m_per_seat": [
+        [
+          11.44,
+          5.17,
+          10.24
+        ],
+        [
+          11.44,
+          5.17,
+          10.24
+        ],
+        [
+          11.44,
+          5.17,
+          10.24
+        ],
+        [
+          11.44,
+          5.17,
+          10.24
+        ]
+      ],
+      "nearest_rival_keep_m_per_seat": [
+        86.55,
+        86.55,
+        86.55,
+        86.55
+      ],
+      "neutral_sites": 5,
+      "neutral_stock_per_site": [
+        [
+          50,
+          50,
+          20
+        ],
+        [
+          230,
+          260,
+          85
+        ],
+        [
+          230,
+          260,
+          85
+        ],
+        [
+          230,
+          260,
+          85
+        ],
+        [
+          230,
+          260,
+          85
+        ]
+      ],
+      "neutral_stock_total": [
+        970,
+        1090,
+        360
+      ],
+      "radius": 128,
+      "renderer_verified": false,
+      "reserved_routes_per_seat": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "roster_per_seat": [
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "satellite_fields": 20,
+      "walkable_cells": 61437,
+      "width": 257
+    },
+    {
+      "count": 6,
+      "domain_cells": 84169,
+      "hex": true,
+      "home_bank_per_seat": [
+        [
+          115,
+          110,
+          24
+        ],
+        [
+          115,
+          110,
+          24
+        ],
+        [
+          115,
+          110,
+          24
+        ],
+        [
+          115,
+          110,
+          24
+        ],
+        [
+          115,
+          110,
+          24
+        ],
+        [
+          115,
+          110,
+          24
+        ]
+      ],
+      "home_connected_open_cells_per_seat": [
+        3065,
+        3065,
+        3065,
+        3065,
+        3065,
+        3065
+      ],
+      "home_stock_count_per_seat": [
+        [
+          2,
+          6,
+          2
+        ],
+        [
+          2,
+          6,
+          2
+        ],
+        [
+          2,
+          6,
+          2
+        ],
+        [
+          2,
+          6,
+          2
+        ],
+        [
+          2,
+          6,
+          2
+        ],
+        [
+          2,
+          6,
+          2
+        ]
+      ],
+      "home_stock_per_seat": [
+        [
+          660,
+          840,
+          240
+        ],
+        [
+          660,
+          840,
+          240
+        ],
+        [
+          660,
+          840,
+          240
+        ],
+        [
+          660,
+          840,
+          240
+        ],
+        [
+          660,
+          840,
+          240
+        ],
+        [
+          660,
+          840,
+          240
+        ]
+      ],
+      "map_identity": "v15_civic_crossroads_6p_geometry_v1",
+      "model_identity": "v17_civic_crossroads_timber_model_6p_v1",
+      "nearest_allied_keep_m_per_seat": [
+        76.5,
+        76.5,
+        76.5,
+        76.5,
+        76.5,
+        76.5
+      ],
+      "nearest_local_stock_m_per_seat": [
+        [
+          16.94,
+          4.42,
+          13.28
+        ],
+        [
+          16.94,
+          4.42,
+          13.28
+        ],
+        [
+          16.94,
+          4.42,
+          13.28
+        ],
+        [
+          16.94,
+          4.42,
+          13.28
+        ],
+        [
+          16.94,
+          4.42,
+          13.28
+        ],
+        [
+          16.94,
+          4.42,
+          13.28
+        ]
+      ],
+      "nearest_rival_keep_m_per_seat": [
+        76.5,
+        132.5,
+        76.5,
+        76.5,
+        132.5,
+        76.5
+      ],
+      "neutral_sites": 7,
+      "neutral_stock_per_site": [
+        [
+          50,
+          50,
+          20
+        ],
+        [
+          230,
+          260,
+          85
+        ],
+        [
+          230,
+          260,
+          85
+        ],
+        [
+          230,
+          260,
+          85
+        ],
+        [
+          230,
+          260,
+          85
+        ],
+        [
+          230,
+          260,
+          85
+        ],
+        [
+          230,
+          260,
+          85
+        ]
+      ],
+      "neutral_stock_total": [
+        1430,
+        1610,
+        530
+      ],
+      "radius": 168,
+      "renderer_verified": false,
+      "reserved_routes_per_seat": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "roster_per_seat": [
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "satellite_fields": 30,
+      "walkable_cells": 78781,
+      "width": 337
+    }
+  ],
+  "native_model_only": true,
+  "schema": "vc-r34-native-timber-opening-census/1",
+  "strict_all_seats_equal_probe_preserved": true,
+  "finding": "6P contiguous-team support seats nearest enemy keeps are 132.5m away vs 76.5m flank seats; no all-seat equal-distance claim. Home stocks/bank/roster/open cells match within each count. Actual native model setup only; WebGL2 only 4P qualified."
+}
