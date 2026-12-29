@@ -1,0 +1,18 @@
+# Valley & Crown R24 — additive cloud-only source candidate
+
+Exact R23 base manifest 6b913ee040c1f6d2564b018615d3bafe5f048d791985d96463578e15da34a101. R24 candidate manifest 00ad35bc1a72749d704622a349d342c2b2c78c98ca9344c93c27adb9123bddc9, 20 additive package files, JS syntax PASS. All existing URLs, native binaries, authority and save namespace retained.
+
+- Housing vernacular craftsmanship: 8 actual open shutters, 16 rafter brackets, 2 hollow oak rain channels, 2 street benches, true open clay chimney, 5,570 triangles (+1,068) within native 9 cells. Actual barracks: 4 dressed-stone drip sills, 8 timber posts, 4 covered storage benches; 6,678 triangles (+504), same native 21 cells and original gate/central lane. Original PBR maps/material draws unchanged. Source-only 48,992 geometry assertions across four orientations.
+- Forest: dominant native tree + understory, source-specific canopy shadows and original root offsets/yaw by existing authoritative stock masks. Six native prior masks (30 tree transforms, 29 shifts, 20 yaw variants, max .396 m), all source bounds fit. Protected terrain test 3,141 road/fog samples all zero. No resource or fog change.
+- Infantry: pinned source spear shaft width x 1.14 only, exact blade/length/rig; richer warm ash timber, forged metal facets. Bow geometry and string exact, waxed limb/flax contrast. Four original verified GLBs, both factions, no added draw or gameplay.
+- Battle field desk: explicit roster selection of existing unique live current-visible own worker, prioritizes idle. Revalidates on pointerup and one native worldTap; no auto task/pick/injected state or retry. 13 source fixtures.
+- Selected-entity command plate: exact native health, role, status, cargo, group min HP/idle, facility paid milestone/footprint; valid known command cost availability counts displayed as actual current tokens and bank agree. No fake queue/max HP. 14 source fixtures.
+- Accepted final native title choice begins exact digest-pinned catalog and command portrait preparation during the native opening window. One owned packet, no passive title prefetch or duplicate fetch; stale routes disposed. Source-only exact ownership fixture; actual speed not assumed.
+
+Reproduction: python apply.py /path/to/exact-r23-candidate
+Single actual integrated named HTTPS cloud smoke: python smoke_paid.py /path/to/r24-candidate/package /path/to/evidence --kind barracks
+
+## Actual integrated cloud result
+One real named nonisolated HTTPS 4-player Timber match via WebGL2/SwiftShader. Same camera, same native tick 2 as R23; 18 actual actors, 257 draws, missing=[], no page errors. Actual current trees show new species/height/root/yaw composition and current woodland contact shading. Four actual infantry actors expose R24 verified source weapon material/geometry receipts; 0 new draws. Existing keep remains same. Captured actual full-screen loading milestone stage, not a mockup; also actual before/after tree crop.
+Verified native title preparation accepted and used exactly once: 19,779ms overlap before native claim, 24,801ms total, residual 5,022ms; exact portrait stage 0ms after handoff. Actual total title to ready 44.858s vs R23 44.352s, uncontrolled software-rendered timing, no faster-total or device claim.
+HOLD: native field desk launch existed and was visible/enabled/stable, but Playwright Locator.tap timed out while performing tap (12s). No verified open or new worker roster selection, selected HUD, construction or market action. New housing/barracks models and selected HUD remain source-tested only. Next single smoke will use current safe center hit and one actual touchscreen tap, not a scroll/stability wrapper. No repeated browser attempt or public deploy in this run.
