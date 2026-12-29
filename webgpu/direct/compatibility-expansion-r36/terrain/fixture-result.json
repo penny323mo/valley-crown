@@ -1,0 +1,194 @@
+{
+  "scope": "Detached exact Three shader node/GLSL bias API, scalar and instanced geometry; synthetic current crop only, no actual render/FPS",
+  "samples": 50784,
+  "invalid": 3,
+  "edgeMax": {
+    "broadWet": 0.0007567729576329896,
+    "midWet": 0.0018840129780444137,
+    "smallWet": 0.006306515419204239,
+    "grazeScuff": 0.009383518809913005
+  },
+  "bounds": {
+    "broadWet": [
+      0.00006273829393194097,
+      0.9999571442843611
+    ],
+    "midWet": [
+      0.00001988846393946586,
+      0.9999971626948245
+    ],
+    "smallWet": [
+      0.000016353802585911126,
+      0.9999812602247208
+    ],
+    "grazeScuff": [
+      0.000004122726271982291,
+      0.9999779936085949
+    ]
+  },
+  "authAnchorsIdentical": true,
+  "actualLowPassSourceReads": [
+    10,
+    3
+  ],
+  "decorativeHashTrigBefore": 24,
+  "sharedPhaseTrigAfter": 10,
+  "fitChecks": 2127,
+  "before": {
+    "instances": {
+      "unnamed-0": {
+        "count": 492,
+        "templateTriangles": 63,
+        "bounds": [
+          0.41927753388881683,
+          0.18399999337270856,
+          0.36754609644412994
+        ]
+      },
+      "actual-current-fallow-golden-seedheads": {
+        "count": 0,
+        "templateTriangles": 98,
+        "bounds": [
+          0.21084675937891006,
+          0.5280000050552189,
+          0.23965053260326385
+        ]
+      },
+      "unnamed-2": {
+        "count": 77,
+        "templateTriangles": 72,
+        "bounds": [
+          0.5400418639183044,
+          0.13100000517442822,
+          0.3124460428953171
+        ]
+      },
+      "actual-current-shore-reeds": {
+        "count": 50,
+        "templateTriangles": 129,
+        "bounds": [
+          0.28073543310165405,
+          0.5789999915286899,
+          0.29630738496780396
+        ]
+      },
+      "actual-current-woodland-skirt-fern": {
+        "count": 99,
+        "templateTriangles": 132,
+        "bounds": [
+          0.5058336853981018,
+          0.4297730065882206,
+          0.48825934529304504
+        ]
+      }
+    },
+    "triangles": 56058,
+    "batches": 4
+  },
+  "after": {
+    "instances": {
+      "unnamed-0": {
+        "count": 492,
+        "templateTriangles": 63,
+        "bounds": [
+          0.41927753388881683,
+          0.18399999337270856,
+          0.36754609644412994
+        ]
+      },
+      "actual-current-fallow-golden-seedheads": {
+        "count": 0,
+        "templateTriangles": 98,
+        "bounds": [
+          0.21084675937891006,
+          0.5280000050552189,
+          0.23965053260326385
+        ]
+      },
+      "unnamed-2": {
+        "count": 77,
+        "templateTriangles": 72,
+        "bounds": [
+          0.5400418639183044,
+          0.13100000517442822,
+          0.3124460428953171
+        ]
+      },
+      "actual-current-shore-reeds": {
+        "count": 50,
+        "templateTriangles": 93,
+        "bounds": [
+          0.3044770061969757,
+          0.5809999913908541,
+          0.32574231922626495
+        ]
+      },
+      "actual-current-woodland-skirt-fern": {
+        "count": 99,
+        "templateTriangles": 100,
+        "bounds": [
+          0.499250665307045,
+          0.3717386038042605,
+          0.5121860951185226
+        ]
+      }
+    },
+    "triangles": 51090,
+    "batches": 4
+  },
+  "fog": {
+    "instances": {
+      "unnamed-0": {
+        "count": 492,
+        "templateTriangles": 63,
+        "bounds": [
+          0.41927753388881683,
+          0.18399999337270856,
+          0.36754609644412994
+        ]
+      },
+      "actual-current-fallow-golden-seedheads": {
+        "count": 0,
+        "templateTriangles": 98,
+        "bounds": [
+          0.21084675937891006,
+          0.5280000050552189,
+          0.23965053260326385
+        ]
+      },
+      "unnamed-2": {
+        "count": 77,
+        "templateTriangles": 72,
+        "bounds": [
+          0.5400418639183044,
+          0.13100000517442822,
+          0.3124460428953171
+        ]
+      },
+      "actual-current-shore-reeds": {
+        "count": 23,
+        "templateTriangles": 93,
+        "bounds": [
+          0.3044770061969757,
+          0.5809999913908541,
+          0.32574231922626495
+        ]
+      },
+      "actual-current-woodland-skirt-fern": {
+        "count": 99,
+        "templateTriangles": 100,
+        "bounds": [
+          0.499250665307045,
+          0.3717386038042605,
+          0.5121860951185226
+        ]
+      }
+    },
+    "triangles": 48579,
+    "batches": 4
+  },
+  "actualGeometryTotalReduction": 4968,
+  "allCellsCurrent": true,
+  "sameBatches": true,
+  "live": false
+}

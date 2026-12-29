@@ -1,0 +1,55 @@
+{
+  "scope": "detached exact Three camera/culling fixture with R35 actual camera and pan delta, synthetic representative geometry transforms and packet lengths; no live GPU FPS claim",
+  "proof": [
+    {
+      "label": "first",
+      "full": 899,
+      "submitted": 596,
+      "skipped": 303,
+      "triangleReduction": 3636,
+      "classified": 1,
+      "reuse": 0,
+      "fixtureWallMs": 8.695
+    },
+    {
+      "label": "same-camera",
+      "full": 899,
+      "submitted": 596,
+      "skipped": 303,
+      "triangleReduction": 3636,
+      "classified": 0,
+      "reuse": 1,
+      "fixtureWallMs": 0.148
+    },
+    {
+      "label": "actual R35 pan delta",
+      "full": 899,
+      "submitted": 555,
+      "skipped": 344,
+      "triangleReduction": 4128,
+      "classified": 1,
+      "reuse": 0,
+      "fixtureWallMs": 1.683
+    },
+    {
+      "label": "pan-back",
+      "full": 899,
+      "submitted": 596,
+      "skipped": 303,
+      "triangleReduction": 3636,
+      "classified": 1,
+      "reuse": 0,
+      "fixtureWallMs": 2.33
+    }
+  ],
+  "checkedCameraRestorationAndFreshCurrentAndHold": true,
+  "hardwareAndShadowGuard": true,
+  "narrowProbe": {
+    "fullBytes": 3139665,
+    "compactBytes": 880,
+    "meanFullCloneMs": 1.2591279500000008,
+    "meanNarrowCloneMs": 0.014928820000000087,
+    "exactRequestReplyRetained": true,
+    "independentClone": true
+  }
+}

@@ -1,0 +1,575 @@
+{
+  "sameResourceObjectsAcrossIndependentKeeps": true,
+  "noOriginalSharedResourceDisposed": true,
+  "scope": "actual R35 keep receipt and original admitted source geometry subset (hall, R4, gatehouse, armoury at actual native bounds and curtain); reconstructed material fixture, not browser raster",
+  "actualR34PriorFullKeepTriangles": 36413,
+  "actualR34PriorFullNativeSAT": true,
+  "subsetTriangles": 15599,
+  "meshCount": 28,
+  "checkedVertices": 41118,
+  "positionsNormalsIndicesUnchanged": true,
+  "physicalStoneOnlyUVProjected": true,
+  "deterministicMaps": {
+    "roof.slate": {
+      "sha256": "3f02226933bac74013d9e0165dceb3f542eb2c8873f7d29626426e014bb9c132",
+      "min": [
+        49,
+        52,
+        51
+      ],
+      "max": [
+        128,
+        124,
+        112
+      ],
+      "mean": [
+        83.59222412109375,
+        84.97918701171875,
+        81.40167236328125
+      ]
+    },
+    "roof.clay": {
+      "sha256": "0b2d4dadc2910e6f1df9a2d5133e2e417a6d9d0b9f8262858d1f97f856a7da5c",
+      "min": [
+        106,
+        59,
+        30
+      ],
+      "max": [
+        182,
+        126,
+        92
+      ],
+      "mean": [
+        140.1328125,
+        91.31390380859375,
+        60.5048828125
+      ]
+    },
+    "roof.normal": {
+      "sha256": "daa39d788393af6147e42b8d999fbd8f49b08c3e00ad68ffa36efb958e5a5d9e",
+      "min": [
+        81,
+        74,
+        243
+      ],
+      "max": [
+        175,
+        174,
+        255
+      ],
+      "mean": [
+        127.51190185546875,
+        127.5352783203125,
+        253.59735107421875
+      ]
+    },
+    "roof.rough": {
+      "sha256": "2b54bf7887d99c56acebe9d68d63cd5a698231f8696641a5ce02d7e7e38901ee",
+      "min": [
+        191,
+        191,
+        191
+      ],
+      "max": [
+        224,
+        224,
+        224
+      ],
+      "mean": [
+        206.24224853515625,
+        206.24224853515625,
+        206.24224853515625
+      ]
+    },
+    "wall.mineral": {
+      "sha256": "644da1708581ec0b92ffa4ad7b632dda8992925f91140dfd2ca5073014c10d6e",
+      "min": [
+        60,
+        58,
+        48
+      ],
+      "max": [
+        182,
+        175,
+        154
+      ],
+      "mean": [
+        128.40931701660156,
+        121.61759948730469,
+        103.03144836425781
+      ]
+    },
+    "wall.normal": {
+      "sha256": "ed6c6805d20e9f074b2dd3233046544aa8a23df470163815386f594edee7c411",
+      "min": [
+        84,
+        87,
+        247
+      ],
+      "max": [
+        170,
+        168,
+        255
+      ],
+      "mean": [
+        127.53564453125,
+        127.52688598632812,
+        254.30238342285156
+      ]
+    },
+    "wall.rough": {
+      "sha256": "ce31519020398b7f370eb0b4e2bdfa8a2cd9b34e02bf3d390122b4d0b2f65e32",
+      "min": [
+        198,
+        198,
+        198
+      ],
+      "max": [
+        236,
+        236,
+        236
+      ],
+      "mean": [
+        215.4265594482422,
+        215.4265594482422,
+        215.4265594482422
+      ]
+    }
+  },
+  "stats": {
+    "actualAuthoredProceduralRoofTextureMaps": 4,
+    "actualRoofTextureDimension": [
+      128,
+      128
+    ],
+    "actualOriginalMasonryMaps": 3,
+    "actualMasonryDimension": [
+      256,
+      256
+    ],
+    "actualMasonryTileMetres": [
+      2.2,
+      1.65
+    ],
+    "actualMasonryCourses": 6,
+    "actualNewRawTextureBytes": 1048576,
+    "actualPriorR35RawTextureBytes": 1048576,
+    "actualMasonryBatches": 3,
+    "actualMasonryVertices": 3600,
+    "actualNoTextureFetch": true,
+    "actualRoofProfiles": [
+      "slate",
+      "clay"
+    ],
+    "actualRoofBatches": 4,
+    "actualAdmittedMineralAndOakBatches": 18,
+    "actualGradedVertices": 41118,
+    "actualAddedTriangles": 0,
+    "actualAddedDraws": 0,
+    "actualGeometryPositionNormalIndexByteExact": true,
+    "actualStoneOnlyPhysicalUVReprojection": true,
+    "actualRetainedDonorUVsOnOtherSurfaces": true,
+    "actualNativeFootprintAndEconomyUnchanged": true,
+    "actualLicensedNonStoneDonorMapsRetained": true,
+    "actualAddedTextureSamplesPerDraw": 0,
+    "actualFinishes": [
+      {
+        "name": "actual-original-warden-roof",
+        "profile": "slate",
+        "vertices": 1206,
+        "priorMeanVertexRGB": [
+          0.41078208868776167,
+          0.5775162592456112,
+          0.7442504256518938
+        ],
+        "finishedMeanVertexRGB": [
+          0.557721521787515,
+          0.557721521787515,
+          0.557721521787515
+        ],
+        "newMaterial": true,
+        "newRoofPbr": true,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "r4-warden-slate",
+        "profile": "slate",
+        "vertices": 2820,
+        "priorMeanVertexRGB": [
+          0.6258885925754579,
+          0.6258885925754579,
+          0.6449165140060754
+        ],
+        "finishedMeanVertexRGB": [
+          0.5838029595682062,
+          0.5838029595682062,
+          0.5838029595682062
+        ],
+        "newMaterial": true,
+        "newRoofPbr": true,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "r9-warden-gateway-slate",
+        "profile": "slate",
+        "vertices": 1260,
+        "priorMeanVertexRGB": [
+          0.6103740609827515,
+          0.6296319865045125,
+          0.6649699307623415
+        ],
+        "finishedMeanVertexRGB": [
+          0.5825396419433514,
+          0.5825396419433514,
+          0.5825396419433514
+        ],
+        "newMaterial": true,
+        "newRoofPbr": true,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "r10-armoury-slate",
+        "profile": "clay",
+        "vertices": 2616,
+        "priorMeanVertexRGB": [
+          0.6836862356290799,
+          0.5886197051870715,
+          0.44560706287349244
+        ],
+        "finishedMeanVertexRGB": [
+          0.5411189385711755,
+          0.5411189385711755,
+          0.5411189385711755
+        ],
+        "newMaterial": true,
+        "newRoofPbr": true,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "actual-original-warden-lead",
+        "profile": "lead",
+        "vertices": 462,
+        "priorMeanVertexRGB": [
+          0.8834025960463977,
+          0.885506488286054,
+          0.8869090862088361
+        ],
+        "finishedMeanVertexRGB": [
+          0.6747967858857532,
+          0.7118735323629959,
+          0.7118735323629959
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "r9-warden-gateway-lead",
+        "profile": "lead",
+        "vertices": 276,
+        "priorMeanVertexRGB": [
+          0.6593895761863052,
+          0.678755646166593,
+          0.707804778347845
+        ],
+        "finishedMeanVertexRGB": [
+          0.5360524384652483,
+          0.5655058691501524,
+          0.5655058691501524
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "r10-armoury-lead",
+        "profile": "lead",
+        "vertices": 648,
+        "priorMeanVertexRGB": [
+          0.7400000095367386,
+          0.7300000190734887,
+          0.6700000166892894
+        ],
+        "finishedMeanVertexRGB": [
+          0.5454029863279575,
+          0.5753701833789417,
+          0.5753701833789417
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "actual-original-warden-stone",
+        "profile": "stone",
+        "vertices": 2646,
+        "priorMeanVertexRGB": [
+          0.9064807152531734,
+          0.9046997625270837,
+          0.9021555451579012
+        ],
+        "finishedMeanVertexRGB": [
+          0.7174687600612791,
+          0.7258638234161747,
+          0.7044132174186923
+        ],
+        "newMaterial": true,
+        "newRoofPbr": false,
+        "newMasonryPbr": true
+      },
+      {
+        "name": "actual-original-warden-dressed",
+        "profile": "dressed",
+        "vertices": 6942,
+        "priorMeanVertexRGB": [
+          0.8782084699632813,
+          0.8751343125501274,
+          0.8684736384640488
+        ],
+        "finishedMeanVertexRGB": [
+          0.8033605339150562,
+          0.7962091181894002,
+          0.7401389093573683
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "actual-original-warden-timber",
+        "profile": "oak",
+        "vertices": 2658,
+        "priorMeanVertexRGB": [
+          0.7717155820898396,
+          0.7015124166523352,
+          0.6383295746743161
+        ],
+        "finishedMeanVertexRGB": [
+          0.3922110278606892,
+          0.2941582708955175,
+          0.22284717492084563
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "actual-original-warden-daub",
+        "profile": "daub",
+        "vertices": 450,
+        "priorMeanVertexRGB": [
+          0.9010666433970067,
+          0.9003999765713948,
+          0.8985333100954627
+        ],
+        "finishedMeanVertexRGB": [
+          0.8385215969080646,
+          0.8049807330317411,
+          0.7378990052790965
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "r4-warden-stone",
+        "profile": "dressed",
+        "vertices": 1272,
+        "priorMeanVertexRGB": [
+          0.9326415056327674,
+          0.9115094503141703,
+          0.8549056711061978
+        ],
+        "finishedMeanVertexRGB": [
+          0.8151829709663747,
+          0.8167922068803988,
+          0.7615553719278066
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "r4-warden-wood",
+        "profile": "oak",
+        "vertices": 756,
+        "priorMeanVertexRGB": [
+          0.7077777915530663,
+          0.6466666824287807,
+          0.5366666681236647
+        ],
+        "finishedMeanVertexRGB": [
+          0.36652652269534897,
+          0.2748948920215125,
+          0.2082537060769035
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "r9-warden-gateway-stone",
+        "profile": "stone",
+        "vertices": 360,
+        "priorMeanVertexRGB": [
+          0.8799999952316248,
+          0.8600000143051155,
+          0.8100000023841915
+        ],
+        "finishedMeanVertexRGB": [
+          0.6803129221025289,
+          0.6803129221025289,
+          0.6599035344394516
+        ],
+        "newMaterial": true,
+        "newRoofPbr": false,
+        "newMasonryPbr": true
+      },
+      {
+        "name": "r9-warden-gateway-dressed",
+        "profile": "dressed",
+        "vertices": 720,
+        "priorMeanVertexRGB": [
+          0.9100000262260329,
+          0.8899999856948794,
+          0.8500000238418611
+        ],
+        "finishedMeanVertexRGB": [
+          0.8207601901376013,
+          0.8125525882362293,
+          0.7550993749265941
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "r9-warden-gateway-oak",
+        "profile": "oak",
+        "vertices": 1008,
+        "priorMeanVertexRGB": [
+          0.7500000000000161,
+          0.6999999880790694,
+          0.6100000143051092
+        ],
+        "finishedMeanVertexRGB": [
+          0.38947239797905553,
+          0.292104298484292,
+          0.22129113521537233
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "r9-warden-gateway-daub",
+        "profile": "daub",
+        "vertices": 150,
+        "priorMeanVertexRGB": [
+          0.8528000235557539,
+          0.8427999758720374,
+          0.7924000215530377
+        ],
+        "finishedMeanVertexRGB": [
+          0.7957511575457483,
+          0.7639211112439187,
+          0.7002610186402587
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "r10-armoury-stone",
+        "profile": "stone",
+        "vertices": 594,
+        "priorMeanVertexRGB": [
+          0.7772727446122681,
+          0.7572727094997009,
+          0.7063636617227034
+        ],
+        "finishedMeanVertexRGB": [
+          0.49166286919876867,
+          0.5170300488730912,
+          0.5025021256192794
+        ],
+        "newMaterial": true,
+        "newRoofPbr": false,
+        "newMasonryPbr": true
+      },
+      {
+        "name": "r10-armoury-trim",
+        "profile": "dressed",
+        "vertices": 246,
+        "priorMeanVertexRGB": [
+          0.9499999880790668,
+          0.9200000166892964,
+          0.8299999833106981
+        ],
+        "finishedMeanVertexRGB": [
+          0.7430659937561723,
+          0.7520746872547699,
+          0.703135327803451
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "r10-armoury-oak",
+        "profile": "oak",
+        "vertices": 1224,
+        "priorMeanVertexRGB": [
+          0.850000023841854,
+          0.6999999880790694,
+          0.5199999809265201
+        ],
+        "finishedMeanVertexRGB": [
+          0.3803291436647913,
+          0.285246857748593,
+          0.21609610435499532
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "r10-armoury-daub",
+        "profile": "daub",
+        "vertices": 132,
+        "priorMeanVertexRGB": [
+          0.9800000190734856,
+          0.8899999856948839,
+          0.6899999976158149
+        ],
+        "finishedMeanVertexRGB": [
+          0.7591685852082057,
+          0.7288018417998776,
+          0.6680683549832225
+        ],
+        "newMaterial": false,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      },
+      {
+        "name": "actual-r270-connected-crenellated-curtain-and-arched-gatehouse",
+        "profile": "curtain",
+        "vertices": 12672,
+        "priorMeanVertexRGB": [
+          1.0000000000000273,
+          1.0000000000000273,
+          1.0000000000000273
+        ],
+        "finishedMeanVertexRGB": [
+          0.8685271052319468,
+          0.8688869953141682,
+          0.8097821488761033
+        ],
+        "newMaterial": true,
+        "newRoofPbr": false,
+        "newMasonryPbr": false
+      }
+    ]
+  }
+}

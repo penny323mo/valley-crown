@@ -1,0 +1,294 @@
+{
+  "scope": "actual R36 private cloud software WebGL2, exact manifest from apply-result, one bounded match, not hardware benchmark",
+  "actual_match_pass": true,
+  "native_camera_ack_pass": true,
+  "active_post_pan_pass": true,
+  "native_camera_only_no_unit_order": true,
+  "target_aim": {
+    "id": 27183,
+    "cell": [
+      70,
+      -23
+    ],
+    "focus": [
+      60.3111534118652,
+      0,
+      -6.3281888961792
+    ],
+    "targetWorld": [
+      59.5,
+      -19.55
+    ],
+    "session": 1,
+    "tick": 44,
+    "sequence": 236,
+    "priorRequest": 2
+  },
+  "raw_request": {
+    "kind": "ui-routed-request",
+    "type": "strategic-atlas-camera",
+    "request_id": 3,
+    "source": "survey-scout-27183",
+    "cell": [
+      70,
+      -23
+    ],
+    "pan": [
+      -184.76947308041503,
+      -115.54749576207405
+    ]
+  },
+  "raw_reply": {
+    "request_id": 3,
+    "session": 1,
+    "accepted": true,
+    "reason": "routed_native_input",
+    "selected": [],
+    "tick": 54,
+    "sequence": 253,
+    "currentBuildEvidence": {
+      "schema": "vc-current-own-visible-build-reply/1",
+      "session": 1,
+      "tick": 54,
+      "sequence": 253,
+      "bank": [
+        115,
+        118,
+        24
+      ],
+      "ownVisibleSites": [],
+      "currentPlacementPreview": null
+    }
+  },
+  "actual_post_pan": {
+    "observer": "readActionProbe",
+    "wall": 97102,
+    "native": {
+      "session": 1,
+      "tick": 57,
+      "sequence": 257,
+      "active": true,
+      "paused": false,
+      "inputAllowed": true,
+      "focus": [
+        59.4999809265137,
+        0,
+        -19.549991607666
+      ],
+      "selected": [],
+      "facility": -1,
+      "pending": "",
+      "hold": false
+    },
+    "displayed": {
+      "session": 1,
+      "tick": 57,
+      "sequence": 257,
+      "active": true,
+      "paused": false,
+      "inputAllowed": true,
+      "focus": [
+        59.4999809265137,
+        0,
+        -19.549991607666
+      ],
+      "selected": [],
+      "facility": -1,
+      "pending": "",
+      "hold": false
+    },
+    "render": {
+      "sequence": 257,
+      "session": 1,
+      "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH"
+    },
+    "fatal": false,
+    "actualNativeFallback": false,
+    "atlasVisible": false,
+    "requests": [
+      {
+        "kind": "ui-routed-request",
+        "type": "strategic-atlas-camera",
+        "request_id": 3,
+        "source": "survey-scout-27183",
+        "cell": [
+          70,
+          -23
+        ],
+        "pan": [
+          -184.76947308041503,
+          -115.54749576207405
+        ]
+      }
+    ],
+    "replies": [
+      {
+        "request_id": 3,
+        "session": 1,
+        "accepted": true,
+        "reason": "routed_native_input",
+        "selected": [],
+        "tick": 54,
+        "sequence": 253,
+        "currentBuildEvidence": {
+          "schema": "vc-current-own-visible-build-reply/1",
+          "session": 1,
+          "tick": 54,
+          "sequence": 253,
+          "bank": [
+            115,
+            118,
+            24
+          ],
+          "ownVisibleSites": [],
+          "currentPlacementPreview": null
+        }
+      }
+    ],
+    "request": {
+      "kind": "ui-routed-request",
+      "type": "strategic-atlas-camera",
+      "request_id": 3,
+      "source": "survey-scout-27183",
+      "cell": [
+        70,
+        -23
+      ],
+      "pan": [
+        -184.76947308041503,
+        -115.54749576207405
+      ]
+    },
+    "reply": {
+      "request_id": 3,
+      "session": 1,
+      "accepted": true,
+      "reason": "routed_native_input",
+      "selected": [],
+      "tick": 54,
+      "sequence": 253,
+      "currentBuildEvidence": {
+        "schema": "vc-current-own-visible-build-reply/1",
+        "session": 1,
+        "tick": 54,
+        "sequence": 253,
+        "bank": [
+          115,
+          118,
+          24
+        ],
+        "ownVisibleSites": [],
+        "currentPlacementPreview": null
+      }
+    },
+    "otherRequests": [],
+    "observed_focus_change_m": 13.24666251334543,
+    "target_residual_m": 2.0838165696162302e-05,
+    "same_native_displayed_focus": true
+  },
+  "final_native": {
+    "tick": 58,
+    "sequence": 259,
+    "session": 1,
+    "paused": false,
+    "active": true,
+    "input_allowed": true,
+    "lifecycle": "battle",
+    "recovery": {
+      "actual_hold_tick": -1,
+      "actual_model_identity": "-9223371774123571121",
+      "actual_native_battle_attached": true,
+      "actual_old_battle_fallback_forbidden": true,
+      "actual_paused": false,
+      "actual_tick": 58,
+      "actual_viewport_disable_3d": true,
+      "automatic_return": false,
+      "automatic_save": false,
+      "challenge_sequence": -1,
+      "generation": 0,
+      "hold": false,
+      "profile": "r29-viewport-safe-resume-v1",
+      "reason": "",
+      "resume_ready": false,
+      "saved_viewport_disable_3d": false
+    },
+    "drawBudget": null
+  },
+  "actual_hold_dump_count": 0,
+  "observed_tail_lease_gaps_ms": [
+    1230.9,
+    792.4,
+    915.0,
+    1065.0,
+    1066.0,
+    2471.0,
+    1931.8,
+    2279.6,
+    1614.4,
+    1669.2,
+    1520.9,
+    1489.2,
+    2440.3
+  ],
+  "actual_tail_lease_max_ms": 2471.0,
+  "actual_tail_lease_median_ms": 1520.9,
+  "actual_culling": {
+    "schema": "vc-r36-current-vegetation-view-cull/1",
+    "enabled": true,
+    "eligibleBatches": 5,
+    "actualFullSourceInstances": 695,
+    "actualDrawInstances": 613,
+    "actualOffFrustumInstances": 82,
+    "actualFullSourceTriangles": 48195,
+    "actualDrawTriangles": 42818,
+    "actualOffFrustumTriangles": 5377,
+    "actualClassificationBatches": 0,
+    "actualReusedClassificationBatches": 5,
+    "cumulativeClassifications": 10,
+    "cumulativeReusedClassifications": 20,
+    "cumulativeOffFrustumTriangles": 32262,
+    "actualSnapshotPasses": 6,
+    "onlyCompletelyOutsidePaddedClipBox": true,
+    "sourceCurrentAuthorityUnchanged": true,
+    "wholeCameraVolumePreserved": true,
+    "noCameraOrNativeMutation": true,
+    "noResolutionOrMaterialChange": true,
+    "noShadowCastersCulled": true
+  },
+  "actual_opening_raster": {
+    "schema": "vc-r32-real-raster-budget/1",
+    "softwareConfirmed": true,
+    "pixelRatio": 0.5,
+    "requestedRatio": 1,
+    "ladder": [
+      0.5,
+      0.625,
+      0.75
+    ],
+    "actualFramebuffer": [
+      584,
+      270
+    ],
+    "actualFenceObservations": 5,
+    "actualConsecutiveLowLatencyFrames": 0,
+    "actualPromotions": 0,
+    "actualReductions": 0,
+    "actualRatioChanges": 0,
+    "lastObservedFenceLatencyMs": 1569.4000000003725,
+    "lastObservedDrawCadenceMs": 1577.199999999255,
+    "lastReason": "baseline",
+    "heldNeverPromotes": true,
+    "hardwareProfileUnchanged": true,
+    "sourceCameraAndInputUnchanged": true,
+    "nativeLeaseUnchanged": true,
+    "realDrawOnly": true
+  },
+  "actual_startup": {
+    "title_to_native_seconds": 19.418,
+    "native_to_first_frame_seconds": 32.645,
+    "title_to_ready_seconds": 52.25,
+    "cloud_swiftshader_only": true
+  },
+  "errors": [],
+  "public_release": false
+}
