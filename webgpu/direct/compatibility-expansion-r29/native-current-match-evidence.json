@@ -1,0 +1,229 @@
+{
+  "exact_current_native_source": true,
+  "compiler": "Godot 4.6.3 stable official 7d41c59c4",
+  "exit": 0,
+  "raw_log_sha256": "bb79e4730e125693af2d74c8c40ab84d44d7a3af4efbf20d1d8ccf6e2c842c70",
+  "events": [
+    {
+      "ai": "v19, seed 1",
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "entry": "(66, 0)",
+      "event": "start",
+      "keep": "(72, 0)",
+      "model": "v17_civic_crossroads_timber_model_4p_v1",
+      "tick": 0,
+      "troops": 2,
+      "victory": "conquest",
+      "width": 257,
+      "workers": 7
+    },
+    {
+      "after": [
+        131,
+        64,
+        32
+      ],
+      "before": [
+        131,
+        134,
+        32
+      ],
+      "center": "(62, -10)",
+      "deposits": [
+        16,
+        24,
+        8
+      ],
+      "event": "paid_barracks",
+      "site": 3,
+      "tick": 101,
+      "worker": 5
+    },
+    {
+      "bank": [
+        195,
+        136,
+        48
+      ],
+      "event": "barracks_finished",
+      "hp": 220.0,
+      "site": 3,
+      "tick": 292
+    },
+    {
+      "after": [
+        165,
+        116,
+        48
+      ],
+      "before": [
+        195,
+        136,
+        48
+      ],
+      "event": "paid_training",
+      "kind": "spear",
+      "queue": [
+        {
+          "kind": "spear",
+          "left": 6.0
+        }
+      ],
+      "tick": 292
+    },
+    {
+      "bank": [
+        189,
+        140,
+        48
+      ],
+      "deposits": [
+        104,
+        120,
+        24
+      ],
+      "event": "trained_spawn",
+      "kind": "spear",
+      "pos": "(61, -7)",
+      "tick": 352,
+      "unit": 41
+    },
+    {
+      "actor_count": 132,
+      "actor_damage_events": 519,
+      "built": 3,
+      "completed": true,
+      "deposits": [
+        1440,
+        936,
+        280
+      ],
+      "elapsed_ms": 89301,
+      "event": "end",
+      "keeps": [
+        466.399999999999,
+        820.0,
+        0.0,
+        0.0
+      ],
+      "last_orders": [
+        [
+          7151,
+          1,
+          "campaign_attack_unit",
+          29
+        ],
+        [
+          7151,
+          1,
+          "campaign_attack_unit",
+          29
+        ],
+        [
+          7151,
+          1,
+          "campaign_attack_unit",
+          29
+        ],
+        [
+          7164,
+          1,
+          "campaign_attack_keep",
+          3
+        ],
+        [
+          7164,
+          1,
+          "campaign_attack_keep",
+          3
+        ],
+        [
+          7164,
+          1,
+          "campaign_attack_keep",
+          3
+        ],
+        [
+          7164,
+          1,
+          "campaign_attack_keep",
+          3
+        ],
+        [
+          7333,
+          1,
+          "castle_balance",
+          70
+        ],
+        [
+          7346,
+          0,
+          "compact_woodlot_reseed",
+          11
+        ],
+        [
+          7359,
+          0,
+          "train",
+          3
+        ],
+        [
+          7437,
+          0,
+          "campaign_attack_keep",
+          3
+        ],
+        [
+          7437,
+          0,
+          "campaign_attack_keep",
+          3
+        ],
+        [
+          7437,
+          0,
+          "campaign_attack_keep",
+          3
+        ],
+        [
+          7437,
+          0,
+          "campaign_attack_keep",
+          3
+        ],
+        [
+          7437,
+          0,
+          "campaign_attack_keep",
+          3
+        ]
+      ],
+      "reason": "keeps",
+      "spawn": true,
+      "stop": "",
+      "tick": 7440,
+      "training": true,
+      "winner": 0
+    }
+  ],
+  "keep_destroyed": [
+    {
+      "after": 0.0,
+      "before": 0.399999999998406,
+      "event": "observed_keep_damage",
+      "seat": 2,
+      "tick": 3654
+    },
+    {
+      "after": 0.0,
+      "before": 7.99999999999907,
+      "event": "observed_keep_damage",
+      "seat": 3,
+      "tick": 7440
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "prototype": {
+    "bytes": 57942988,
+    "sha256": "4a8bc2af1e3edf5c1026c2f781d3cd9bfd54f7b4d1fccbd7fb2c6f578282162c"
+  },
+  "previous_official": {
+    "bytes": 57980276,
+    "sha256": "0616db4e0882823b6ba0ee48b5330f28af03edc60d1f8c1f2cf00d5dfdc5c344"
+  },
+  "old_count": 1761,
+  "new_count": 1757,
+  "added": [],
+  "removed": [
+    "frontier_v25_current_ash_settlement_authority.gd.remap",
+    "frontier_v25_current_ash_settlement_authority.gdc",
+    "frontier_v26_current_outpost_stock_presentation.gd.remap",
+    "frontier_v26_current_outpost_stock_presentation.gdc"
+  ],
+  "changed": [
+    ".godot/exported/133200997/export-0b76a7a3ca7a887718c68074e6b99cf1-frontier_v9_pocket_architecture_preview.scn",
+    ".godot/exported/133200997/export-1fdc9dba0c933dcb93a3121b707bb4a4-frontier_v13_high_marches_frontier_settlement_product_title.scn",
+    ".godot/exported/133200997/export-236f20fec768f8b1332846396822352b-frontier_v10_regional_royal_product_title.scn",
+    ".godot/exported/133200997/export-24219016e02f0b2e186c730bf725fff8-frontier_realm_launch.scn",
+    ".godot/exported/133200997/export-3c1df6d4c7e0be1f0502209362f72b0f-frontier_v9_pocket_guarded_title.scn",
+    ".godot/exported/133200997/export-4bbec9e95140c1da44d6803c0374f9fe-frontier_outer_settlement_title.scn",
+    ".godot/exported/133200997/export-6e0590dd9665fcf524bf73934979030b-frontier_team_view.scn",
+    ".godot/exported/133200997/export-6fa1ab435ad9a8d85e9e64c8631bcdcd-frontier_v14_civic_product_title.scn",
+    ".godot/exported/133200997/export-73041ca8194b7433627a100c73f44963-prototype.scn",
+    ".godot/exported/133200997/export-86f1955c5415d49ebf9c1f1a8e69e766-frontier_v10_regional_product_title.scn",
+    ".godot/exported/133200997/export-8aef3e4430806eb3d61a05d95fbaa240-frontier_v10_regional_title.scn",
+    ".godot/exported/133200997/export-9d11c315463ef1997d6730be089268d6-frontier_v15_civic_crossroads_product_title.scn",
+    ".godot/exported/133200997/export-a77c324c0edc51f1b84d13c0a6e5fa5d-frontier_v9_pocket_title_hero_parent_exit_preview.scn",
+    ".godot/exported/133200997/export-b58f91cbe9599d0f6d723869fd14c4ee-frontier_v12_meandering_product_title.scn",
+    ".godot/exported/133200997/export-ba95f405f45ab1eb0b395b36a8157cfd-frontier_v9_pocket_opening_ready_title.scn",
+    ".godot/exported/133200997/export-cf54a717864252dfc1d388fcbe1dec7a-frontier_v9_pocket_bounded_haul_title.scn",
+    ".godot/exported/133200997/export-d57c420fdbbf346471b1b21ce13d1270-frontier_v13_high_marches_product_title.scn",
+    ".godot/exported/133200997/export-fb39a2ce6053559ff8a4007b79005fb0-realm.scn",
+    ".godot/imported/archer-role-art.glb-44fb53841e3bc1c72edfd546afaf6bbd.scn",
+    ".godot/imported/archer.glb-47460940c57d1d062d8630a351a4fec9.scn",
+    ".godot/imported/authentic-berry-shrub.glb-e653600b7f1ef4ece9ae45f5def2b5e1.scn",
+    ".godot/imported/barracks.glb-5a34e937a1ec2030e20702147b896df0.scn",
+    ".godot/imported/castle-keep-lod.glb-84e9ff826a7749439bfe5d850bdafda8.scn",
+    ".godot/imported/cottage.glb-beb3b312a91eb07bc353f45dd765ab38.scn",
+    ".godot/imported/covered-ram-game.glb-2b3f293cdd6bfd45b417ed6e698b9c04.scn",
+    ".godot/imported/desert-fortress-lod.glb-255dd23ad3b6236eb8c5cea18759a35e.scn",
+    ".godot/imported/fort.gltf-10b00b4f73055382be6b469ca63b1565.scn",
+    ".godot/imported/fort_curtain.gltf-1e09bb48b6fc0b45091111b92ae75af8.scn",
+    ".godot/imported/fort_curtain_bastion.gltf-7eb37632ec59a2fd1e1979b50b2c66ff.scn",
+    ".godot/imported/guarded-half-timbered-house-mobile.glb-26f7baff1941af9d018f3bf4920840a8.scn",
+    ".godot/imported/man-at-arms.glb-049aa2eb5a5d1412eb5face30847ff8c.scn",
+    ".godot/imported/photo-ore-cluster.glb-733976632c326df52771f9f3041b22ea.scn",
+    ".godot/imported/r133-authentic-shield.glb-32dfaf450aa6906d6ccf6cacd7bdd36d.scn",
+    ".godot/imported/realm-drilled-wheat.glb-3e41b0dcbb1cd2fd2b8742eba3f408a6.scn",
+    ".godot/imported/realm-lookout.glb-284a4075250fe657a8323d6d3c63cd57.scn",
+    ".godot/imported/rider-cottage.glb-02729346c5dc175d021a206e0b8ff37f.scn",
+    ".godot/imported/siege-workshop.glb-ceb2d1a267290e10bcc4c5b7457fbd09.scn",
+    ".godot/imported/spearman-role-art.glb-c892f0ea3e918870b222a4336f54d992.scn",
+    ".godot/imported/spearman.glb-6d8fc654d0604964fd63a219c57e5ca5.scn",
+    ".godot/imported/stable.glb-12d127896af236fac7563b8d5b669809.scn",
+    ".godot/imported/stone-keep-compound.glb-c3d1bfa1f6552fd9e95f957aae086c24.scn",
+    ".godot/imported/stone-keep-ensemble.glb-792bccd7039ed87b4988b253008d0551.scn",
+    ".godot/imported/storehouse.glb-73e4583f8a5866193a2664366a98b2c1.scn",
+    ".godot/imported/villager.glb-ab52785762fe3ecdd7b0b80c0a08fcdd.scn",
+    ".godot/uid_cache.bin",
+    "frontier_compact_satellite_match.gdc",
+    "frontier_spacious_civic_atlas.gdc",
+    "frontier_team_match.gdc",
+    "frontier_v15_civic_crossroads_product_landscape_view.gdc",
+    "frontier_v21_crossroads_webgpu_bridge.gdc",
+    "frontier_v22_current_terrain_authority.gdc"
+  ],
+  "target_compiled_bytes": {
+    "frontier_v15_civic_crossroads_product_landscape_view.gdc": {
+      "old": {
+        "bytes": 30878,
+        "sha256": "edeedd4c313a905e193231c32a3956db9ce01fe09e4a04253ea4e0e33d85da59"
+      },
+      "new": {
+        "bytes": 31104,
+        "sha256": "1d662d3dcc736497c30c1ee1695244f1d32150e351f594f9af50284d3eb2e727"
+      }
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gdc": {
+      "old": {
+        "bytes": 54146,
+        "sha256": "a9f191b168d808094c05caf61a10d162b3a3db92753fb52d3ab9c6fc274e6ad7"
+      },
+      "new": {
+        "bytes": 30826,
+        "sha256": "7bdb140722e014a9f50144dede76ae0c97d81c4b07f8901ab3b4a9aae7b4775c"
+      }
+    }
+  },
+  "known_legal_notices": 22,
+  "unchanged_legal_notices": 22,
+  "fixture_not_exported": true,
+  "full_official_equivalence": false,
+  "compiled_prototype_only": true
+}

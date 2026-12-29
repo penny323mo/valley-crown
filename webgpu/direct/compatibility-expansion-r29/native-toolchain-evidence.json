@@ -1,0 +1,52 @@
+{
+  "compiler": "4.6.3.stable.official.7d41c59c4",
+  "editor_archive": {
+    "bytes": 71806687,
+    "sha256": "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3"
+  },
+  "editor_binary": {
+    "bytes": 138981968,
+    "sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+  },
+  "template_member": {
+    "bytes": 9574223,
+    "sha256": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9"
+  },
+  "official_template_archive_full_hash_rechecked": false,
+  "member_matches_existing_official_pin": true,
+  "template_range_transferred_bytes": 9617182,
+  "native_source_staging": {
+    "source_manifest": "6efa31e99a36baf65cf74f0caf59d05935f455aeb82b098d50acaee1603c394c",
+    "source_entries": 1764,
+    "source_bytes": 51073147,
+    "compiler": "4.6.3.stable.official.7d41c59c4",
+    "isolated": true
+  },
+  "native_patch_sha256": "9c3549f7aa6dc61ccd27fcf2a2726c649da99f34393a5191e2da8e88fcd4cd48",
+  "exact_editor_import_exit": 0,
+  "exact_editor_check_only": {
+    "landscape": {
+      "exit_code": 0,
+      "stdout_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "bridge": {
+      "exit_code": 0,
+      "stdout_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    }
+  },
+  "native_exported": false,
+  "fixture_variant": {
+    "source_delta_sha256": "0d5306e62b5bb3c9c8172774d7a9da51d1002c37643fef4acc0abe9d3decb897",
+    "landscape_sha256": "4226bbd2828d9f27c65ebf8042d0b90707e35ce4d1c463f2f1bcbd8d2610e9fc",
+    "bridge_sha256": "d360663bc72f5851645cbb3d0e2ea1d3ff458fa4c2c77748b832d55c58e947aa",
+    "fixture_sha256": "8f7a133264349e2061a42265cf5cf6ebb02eb3a923e6eddee8c5cd28efedf338",
+    "fixture_native_compiler": "4.6.3.stable.official.7d41c59c4",
+    "exact_variant_check_exit": 0,
+    "fixture_exit": 0,
+    "checks": 44,
+    "failures": 0,
+    "native_actual_same_session_with_mock_host_frame": true,
+    "real_browser_gpu_admission": false,
+    "raw_fixture_log_sha256": "97290923fcd45862ee878265567e674a583531d77be35cb1287c7a9b207b2b62"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "actual_native_mock_frame_fixture_checks": 44,
+  "actual_native_mock_frame_fixture_exit": 0,
+  "actual_native_mock_frame_fixture_failures": [],
+  "candidate_source_manifest_sha256": "1b024fdee80f0c8b02f6cbdae8140f218b031750c535118f44af178b315d824e",
+  "changed_only": {
+    "frontier_v15_civic_crossroads_product_landscape_view.gd": {
+      "base": {
+        "bytes": 49127,
+        "sha256": "0841158f7d6164da838d5a509ccaa818a274fde793adbe65a1b5a17c8c384987"
+      },
+      "candidate": {
+        "bytes": 54328,
+        "sha256": "56a5d4edd2dfd3514b65c50cd53fdeec76004217b36ab3c44b1b5abebcef2f4f"
+      }
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "base": {
+        "bytes": 83185,
+        "sha256": "033b2e306319319b0984d10164a13c7ae5d155cc73a2d828d2eb34241decc912"
+      },
+      "candidate": {
+        "bytes": 83916,
+        "sha256": "6a681ab5b95933798e414f7fc2e0cc111c83b106a14832aac9f203948c42065b"
+      }
+    }
+  },
+  "compilation_pending": false,
+  "evidence_sha256": {
+    "check-bridge.log": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+    "check-landscape.log": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+    "fixture/receipt.json": "c7b4dd24006d841b625836a5d8d0c250e849561f69372508aa35d8f09e851e25",
+    "fixture/run.log": "a9f19c5edca581d5123b69ff19727aabb99552fa6f32c28695e56984472883f1",
+    "import.log": "67c380b71231ba6850fcc0e86e6d6e8ad2f011f279a002ab6474468f587225c3"
+  },
+  "exact_base_source_manifest_sha256": "2ef4e5a0ec97c5e1bc5930ce63edcdc27c0c1bec4e0fa55f7cf6269beebb5260",
+  "exact_godot_bridge_check_exit": 0,
+  "exact_godot_import_exit": 0,
+  "exact_godot_landscape_check_exit": 0,
+  "export_pending": true,
+  "real_browser_verified": false,
+  "ridge_cold_gate_preserved_for_r29_exact_four_profile": true,
+  "source_base_exact": true,
+  "source_count": 1768
+}
