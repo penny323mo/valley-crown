@@ -1,0 +1,525 @@
+{
+  "schema": "vc-r58-six-native-context-ground-local-browser-smoke/1",
+  "scope": "one unchanged private R57 stage; physical touch selection and raw native ground action, exact ACK and same selected actor native movement; neither whole game nor phone performance",
+  "runner_sha256": "04cfb7fa4e1fd2c1ef7f9361a746d672a51f7477737a44a0730393d6577fa40e",
+  "pass": false,
+  "native_pass": true,
+  "visual_pass": false,
+  "localized_pass": false,
+  "whole_scope_qualified": false,
+  "selection_pass": null,
+  "ground_ack_pass": null,
+  "actual_movement_pass": null,
+  "opening_seconds": 24.465762810999877,
+  "elapsed_seconds": 235.669,
+  "stage": {
+    "stage_receipt_sha256": "2d9f43a2bfe246ce9941d5b0c20b205cd0535bb20ff47e0c9b89bfbb2cac27d2",
+    "manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+    "pack": {
+      "bytes": 58390640,
+      "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+      "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+    },
+    "profile": "vc-r46-parallel-fronts-six/1",
+    "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+    "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+    "save_mode": "fresh_only_codec_unqualified",
+    "target_native_proof_sha256": "c34df2b4d426beef6891296dcde611f25e5336ab09fefd0768b8d29797328f5a",
+    "export_receipt_sha256": "58793548fb4569f61f2cf41948a10a93186a16c3a80148f057a53b3232fd1f59",
+    "packed_resource_proof_sha256": "1f1ea0aece2d0766b180bbce0c0aa8a7ccf2ca863ea5f331af09e952a91cba7e",
+    "prior_stage_receipt_sha256": "37b7e5171f283ee1f4c57187070e1c2fb79d6728e6d6cb4d911eeee3c9125fc4",
+    "compose_sha256": "97f45ca46e52add799ea493dc1f288976d2ee9f5bf881d8d35a9e8e422064d0f",
+    "route": "frontier-six-r57-parallel-corrected-visual-pilot.html",
+    "art_additions": 11,
+    "ore_donor_sha256": "26c8a07cc5ff2f9d9bbb9776df04a0324a8dde9a4fa6f53f25a768f1135a0d74",
+    "helm_donor_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+    "source_credits_verified": true,
+    "full_additions": 9,
+    "exact_hd_originals": 7,
+    "new_visual_asset_transfer_bytes": 0
+  },
+  "failure": "ValueError('no exact current R57 preview interaction scope')",
+  "outer_failure": null,
+  "pack_single_request_exact": true,
+  "preview_touch": {
+    "id": "vc-r46-parallel-preview",
+    "point": [
+      584,
+      508
+    ],
+    "rect": {
+      "x": 527.9921875,
+      "y": 486,
+      "width": 112.015625,
+      "height": 44
+    }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "nonlocal_requests": [],
+  "raw_receipt_sha256": "30b754a6269444ffb2e0d73ff96dc34b6edfdbd3224811bc47c1fd0f64a405ee",
+  "last_polls": [
+    {
+      "elapsed_seconds": 208.656,
+      "native_tick": 135,
+      "native_active": true,
+      "profile": "vc-r46-parallel-fronts-six/1",
+      "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+      "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+      "session": 1,
+      "sequence": 103,
+      "tick": 136,
+      "renderer_sequence": 103,
+      "renderer_tick": 136,
+      "actual_frame": true,
+      "preview_open": true,
+      "phase": "rendered",
+      "packet_fault": null,
+      "preview_fault": null,
+      "rows": {
+        "actors": 27,
+        "sites": 2,
+        "stocks": 30,
+        "keeps": 3,
+        "flags": 2
+      },
+      "rendered_count": 20,
+      "missing_count": 0,
+      "hall_ids": [],
+      "hd_ground": true,
+      "framebuffer": [
+        1168,
+        540
+      ],
+      "linen_ids": [
+        "actor:1",
+        "actor:2",
+        "actor:3",
+        "actor:4",
+        "actor:5",
+        "actor:6",
+        "actor:7"
+      ],
+      "woodland_ids": [],
+      "static_shadow_ids": [
+        "keep:0",
+        "stock:0",
+        "stock:1",
+        "stock:2",
+        "stock:3",
+        "stock:4",
+        "stock:5",
+        "stock:6",
+        "stock:7",
+        "stock:8",
+        "stock:9"
+      ],
+      "hud_mounted": true,
+      "pending_pool": {
+        "limit": 3,
+        "active": 3,
+        "queued": 0,
+        "requests": 1793,
+        "deduplicated": 1781,
+        "started": 12,
+        "ready": 9,
+        "failed": 0,
+        "peakActive": 3,
+        "rows": [
+          {
+            "key": "settlement:town_center",
+            "state": "ready",
+            "elapsedMs": 44636.30000000447,
+            "error": null
+          },
+          {
+            "key": "actor:worker:0",
+            "state": "ready",
+            "elapsedMs": 51730.90000000596,
+            "error": null
+          },
+          {
+            "key": "actor:spear:0",
+            "state": "ready",
+            "elapsedMs": 26575.29999999702,
+            "error": null
+          },
+          {
+            "key": "actor:bow:0",
+            "state": "ready",
+            "elapsedMs": 13709.60000000149,
+            "error": null
+          },
+          {
+            "key": "stock:0",
+            "state": "ready",
+            "elapsedMs": 12452.09999999404,
+            "error": null
+          },
+          {
+            "key": "stock:1",
+            "state": "ready",
+            "elapsedMs": 21313.59999999404,
+            "error": null
+          },
+          {
+            "key": "stock:2",
+            "state": "ready",
+            "elapsedMs": 25555.70000000298,
+            "error": null
+          },
+          {
+            "key": "actor:stone-helm-r47",
+            "state": "ready",
+            "elapsedMs": 25045.10000000149,
+            "error": null
+          },
+          {
+            "key": "settlement:keep-court-r48",
+            "state": "ready",
+            "elapsedMs": 39004.79999999702,
+            "error": null
+          },
+          {
+            "key": "settlement:warden-hall-r53",
+            "state": "loading",
+            "elapsedMs": null,
+            "error": null
+          },
+          {
+            "key": "stock:woodland-hq-r55",
+            "state": "loading",
+            "elapsedMs": null,
+            "error": null
+          },
+          {
+            "key": "stock:ore-outcrop-r46",
+            "state": "loading",
+            "elapsedMs": null,
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "elapsed_seconds": 214.931,
+      "native_tick": 139,
+      "native_active": true,
+      "profile": "vc-r46-parallel-fronts-six/1",
+      "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+      "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+      "session": 1,
+      "sequence": 106,
+      "tick": 140,
+      "renderer_sequence": 106,
+      "renderer_tick": 140,
+      "actual_frame": true,
+      "preview_open": true,
+      "phase": "rendered",
+      "packet_fault": null,
+      "preview_fault": null,
+      "rows": {
+        "actors": 27,
+        "sites": 2,
+        "stocks": 30,
+        "keeps": 3,
+        "flags": 2
+      },
+      "rendered_count": 20,
+      "missing_count": 0,
+      "hall_ids": [],
+      "hd_ground": true,
+      "framebuffer": [
+        1168,
+        540
+      ],
+      "linen_ids": [
+        "actor:1",
+        "actor:2",
+        "actor:3",
+        "actor:4",
+        "actor:5",
+        "actor:6",
+        "actor:7"
+      ],
+      "woodland_ids": [],
+      "static_shadow_ids": [
+        "keep:0",
+        "stock:0",
+        "stock:1",
+        "stock:2",
+        "stock:3",
+        "stock:4",
+        "stock:5",
+        "stock:6",
+        "stock:7",
+        "stock:8",
+        "stock:9"
+      ],
+      "hud_mounted": true,
+      "pending_pool": {
+        "limit": 3,
+        "active": 3,
+        "queued": 0,
+        "requests": 1886,
+        "deduplicated": 1874,
+        "started": 12,
+        "ready": 9,
+        "failed": 0,
+        "peakActive": 3,
+        "rows": [
+          {
+            "key": "settlement:town_center",
+            "state": "ready",
+            "elapsedMs": 44636.30000000447,
+            "error": null
+          },
+          {
+            "key": "actor:worker:0",
+            "state": "ready",
+            "elapsedMs": 51730.90000000596,
+            "error": null
+          },
+          {
+            "key": "actor:spear:0",
+            "state": "ready",
+            "elapsedMs": 26575.29999999702,
+            "error": null
+          },
+          {
+            "key": "actor:bow:0",
+            "state": "ready",
+            "elapsedMs": 13709.60000000149,
+            "error": null
+          },
+          {
+            "key": "stock:0",
+            "state": "ready",
+            "elapsedMs": 12452.09999999404,
+            "error": null
+          },
+          {
+            "key": "stock:1",
+            "state": "ready",
+            "elapsedMs": 21313.59999999404,
+            "error": null
+          },
+          {
+            "key": "stock:2",
+            "state": "ready",
+            "elapsedMs": 25555.70000000298,
+            "error": null
+          },
+          {
+            "key": "actor:stone-helm-r47",
+            "state": "ready",
+            "elapsedMs": 25045.10000000149,
+            "error": null
+          },
+          {
+            "key": "settlement:keep-court-r48",
+            "state": "ready",
+            "elapsedMs": 39004.79999999702,
+            "error": null
+          },
+          {
+            "key": "settlement:warden-hall-r53",
+            "state": "loading",
+            "elapsedMs": null,
+            "error": null
+          },
+          {
+            "key": "stock:woodland-hq-r55",
+            "state": "loading",
+            "elapsedMs": null,
+            "error": null
+          },
+          {
+            "key": "stock:ore-outcrop-r46",
+            "state": "loading",
+            "elapsedMs": null,
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "elapsed_seconds": 227.302,
+      "native_tick": 144,
+      "native_active": true,
+      "profile": "vc-r46-parallel-fronts-six/1",
+      "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+      "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+      "session": 1,
+      "sequence": 110,
+      "tick": 146,
+      "renderer_sequence": 110,
+      "renderer_tick": 146,
+      "actual_frame": true,
+      "preview_open": true,
+      "phase": "rendered",
+      "packet_fault": null,
+      "preview_fault": null,
+      "rows": {
+        "actors": 25,
+        "sites": 2,
+        "stocks": 30,
+        "keeps": 3,
+        "flags": 2
+      },
+      "rendered_count": 20,
+      "missing_count": 0,
+      "hall_ids": [],
+      "hd_ground": true,
+      "framebuffer": [
+        1168,
+        540
+      ],
+      "linen_ids": [
+        "actor:1",
+        "actor:2",
+        "actor:3",
+        "actor:4",
+        "actor:5",
+        "actor:6",
+        "actor:7"
+      ],
+      "woodland_ids": [
+        "stock:1",
+        "stock:4",
+        "stock:6",
+        "stock:7",
+        "stock:8",
+        "stock:9"
+      ],
+      "static_shadow_ids": [
+        "keep:0",
+        "stock:0",
+        "stock:2",
+        "stock:3",
+        "stock:5",
+        "stock:6",
+        "stock:7",
+        "stock:8",
+        "stock:9"
+      ],
+      "hud_mounted": true,
+      "pending_pool": {
+        "limit": 3,
+        "active": 1,
+        "queued": 0,
+        "requests": 2072,
+        "deduplicated": 2060,
+        "started": 12,
+        "ready": 11,
+        "failed": 0,
+        "peakActive": 3,
+        "rows": [
+          {
+            "key": "settlement:town_center",
+            "state": "ready",
+            "elapsedMs": 44636.30000000447,
+            "error": null
+          },
+          {
+            "key": "actor:worker:0",
+            "state": "ready",
+            "elapsedMs": 51730.90000000596,
+            "error": null
+          },
+          {
+            "key": "actor:spear:0",
+            "state": "ready",
+            "elapsedMs": 26575.29999999702,
+            "error": null
+          },
+          {
+            "key": "actor:bow:0",
+            "state": "ready",
+            "elapsedMs": 13709.60000000149,
+            "error": null
+          },
+          {
+            "key": "stock:0",
+            "state": "ready",
+            "elapsedMs": 12452.09999999404,
+            "error": null
+          },
+          {
+            "key": "stock:1",
+            "state": "ready",
+            "elapsedMs": 21313.59999999404,
+            "error": null
+          },
+          {
+            "key": "stock:2",
+            "state": "ready",
+            "elapsedMs": 25555.70000000298,
+            "error": null
+          },
+          {
+            "key": "actor:stone-helm-r47",
+            "state": "ready",
+            "elapsedMs": 25045.10000000149,
+            "error": null
+          },
+          {
+            "key": "settlement:keep-court-r48",
+            "state": "ready",
+            "elapsedMs": 39004.79999999702,
+            "error": null
+          },
+          {
+            "key": "settlement:warden-hall-r53",
+            "state": "loading",
+            "elapsedMs": null,
+            "error": null
+          },
+          {
+            "key": "stock:woodland-hq-r55",
+            "state": "ready",
+            "elapsedMs": 52344.5,
+            "error": null
+          },
+          {
+            "key": "stock:ore-outcrop-r46",
+            "state": "ready",
+            "elapsedMs": 26171.79999999702,
+            "error": null
+          }
+        ]
+      }
+    }
+  ],
+  "terminal": {
+    "native": {
+      "active": true,
+      "seats": 6,
+      "keep_nodes": 6,
+      "tick": 149,
+      "paused": false
+    },
+    "presentation": {
+      "profile": "vc-r46-parallel-fronts-six/1",
+      "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+      "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+      "session": 1,
+      "sequence": 112,
+      "tick": 148,
+      "active": true,
+      "nativeRows": {
+        "actors": 25,
+        "sites": 2,
+        "stocks": 30,
+        "keeps": 3,
+        "flags": 2
+      },
+      "previewOpen": true,
+      "previewPhase": "rendered"
+    },
+    "rendered_count": 20,
+    "missing_count": 0
+  },
+  "interpretation": "Actual native opening and Three preview were real; optional exact higher-detail scope still loading at deadline; hold before physical worker or ground action; no native select/ACK/movement, no actual gameplay screenshot. No retry. New progressive readiness source work, no relaxation of original whole art proof."
+}

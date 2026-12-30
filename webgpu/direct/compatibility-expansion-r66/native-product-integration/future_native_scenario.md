@@ -1,0 +1,8 @@
+# Single later native product scenario
+Start from another independent copy of the composed candidate; keep the product source frozen. Copy proof_r66_spacing_squad_formation.gd into that proof-only copy and run once with pinned Godot 4.6.3:
+```sh
+godot --headless --path /path/to/independent-proof-project -s res://proof_r66_spacing_squad_formation.gd
+```
+Expected result marker R66_SQUAD_FORMATION_PROOF. Real model scene start and controller, fixture-only 12 native soldiers, read-only formation planning, 12 distinct legal goals in appropriate role ranks, rejection of foreign actor and occupied-anchor preserving an existing native movement order, real live view ground command, slowest native pace, arrival through fixed native ticks. Test fixture directly spawns soldiers only to set a deterministic squad scale; it is not proof of paid training or touchscreen.
+
+In the same future manual/instrumented native product session, inspect existing live HUD original command controls after selecting villager/keep/barracks and genuine group selection (accepted command remains same native callback/price/queue, only mouse-ignore face changes). Check visible-field AI retreat using two or more actually visible stronger enemy soldiers versus an exposed weak AI military group outside home-defence doctrine; observe genuine native safe-slot movement, then quiet release, no hidden contact response/no bank change. Existing lease expiry/pause restore proof applies to unchanged base code but must be requalified for this integrated product before web export. Do not use direct screenshots, headless evidence, or synthetic input as a physical phone or GPU claim.

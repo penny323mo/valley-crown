@@ -1,0 +1,244 @@
+{
+  "added": {
+    "frontier-six-r63-parallel-progressive-pilot.html": {
+      "bytes": 6192,
+      "sha256": "bcb90ba1c50e241bd3d43eb9e7676ba6290e46a3e70bcb6208c97b2498fa095b"
+    },
+    "runtime/boot_verified_parallel_r63_progressive.mjs": {
+      "bytes": 3284,
+      "sha256": "d6b329bebb29a68d2c7fce387c94d42cb82da758317190fe5ce558be65536e4b"
+    },
+    "runtime/compatibility-parallel-host-r63-progressive.mjs": {
+      "bytes": 18638,
+      "sha256": "56045a01ca2c465fc21ddf87577fbd96f3af98b925e3df4ad8c1ded4b66043a8"
+    },
+    "runtime/compatibility-parallel-scene-r63-progressive.mjs": {
+      "bytes": 41702,
+      "sha256": "d88182a9dd0b6142a0196bdf78a06c6fc8bf092f5c9a0da5fcaf54caf40f1786"
+    },
+    "runtime/parallel-progressive-r63.mjs": {
+      "bytes": 2166,
+      "sha256": "1c49995617f752bf338f6776bf111d33a464e5008cdda12426596fc911b4e343"
+    }
+  },
+  "browser": false,
+  "export": false,
+  "inherited_2k_source_ledger": {
+    "inherited_r54_hd_assets": [
+      {
+        "bytes": 3768092,
+        "color": true,
+        "creator": "Rico Cilliers",
+        "derived": false,
+        "encoding": "image/jpeg",
+        "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+        "height": 2048,
+        "license": "CC0 1.0",
+        "license_url": "https://polyhaven.com/license",
+        "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg",
+        "role": "fort_wall_diff",
+        "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "sourceDimensions": [
+          2048,
+          2048
+        ],
+        "source_asset": "modular_fort_01",
+        "width": 2048
+      },
+      {
+        "bytes": 4606374,
+        "color": false,
+        "creator": "Rico Cilliers",
+        "derived": false,
+        "encoding": "image/jpeg",
+        "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+        "height": 2048,
+        "license": "CC0 1.0",
+        "license_url": "https://polyhaven.com/license",
+        "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg",
+        "role": "fort_wall_normal",
+        "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+        "sourceDimensions": [
+          2048,
+          2048
+        ],
+        "source_asset": "modular_fort_01",
+        "width": 2048
+      },
+      {
+        "bytes": 3485850,
+        "color": false,
+        "creator": "Rico Cilliers",
+        "derived": false,
+        "encoding": "image/jpeg",
+        "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+        "height": 2048,
+        "license": "CC0 1.0",
+        "license_url": "https://polyhaven.com/license",
+        "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg",
+        "role": "fort_wall_arm",
+        "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+        "sourceDimensions": [
+          2048,
+          2048
+        ],
+        "source_asset": "modular_fort_01",
+        "width": 2048
+      },
+      {
+        "bytes": 4766204,
+        "color": true,
+        "creator": "Charlotte Baglioni",
+        "derived": false,
+        "encoding": "image/jpeg",
+        "file": "hd-material-r54/leafy_grass_diff_2k.jpg",
+        "height": 2048,
+        "license": "CC0 1.0",
+        "license_url": "https://polyhaven.com/license",
+        "officialSha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+        "official_asset": "https://polyhaven.com/a/leafy_grass",
+        "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_diff_2k.jpg",
+        "role": "meadow_diff",
+        "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+        "sourceDimensions": [
+          2048,
+          2048
+        ],
+        "source_asset": "leafy_grass",
+        "width": 2048
+      },
+      {
+        "bytes": 2788295,
+        "color": true,
+        "creator": "Rob Tuytel",
+        "derived": false,
+        "encoding": "image/jpeg",
+        "file": "hd-material-r54/grass_path_2_diff_2k.jpg",
+        "height": 2048,
+        "license": "CC0 1.0",
+        "license_url": "https://polyhaven.com/license",
+        "officialSha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+        "official_asset": "https://polyhaven.com/a/grass_path_2",
+        "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_diff_2k.jpg",
+        "role": "earth_diff",
+        "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+        "sourceDimensions": [
+          2048,
+          2048
+        ],
+        "source_asset": "grass_path_2",
+        "width": 2048
+      },
+      {
+        "bytes": 6047262,
+        "color": false,
+        "creator": "Charlotte Baglioni",
+        "derived": false,
+        "encoding": "image/jpeg",
+        "file": "hd-material-r54/leafy_grass_nor_gl_2k.jpg",
+        "height": 2048,
+        "license": "CC0 1.0",
+        "license_url": "https://polyhaven.com/license",
+        "officialSha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "official_asset": "https://polyhaven.com/a/leafy_grass",
+        "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_nor_gl_2k.jpg",
+        "role": "meadow_normal",
+        "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "sourceDimensions": [
+          2048,
+          2048
+        ],
+        "source_asset": "leafy_grass",
+        "width": 2048
+      },
+      {
+        "bytes": 2506245,
+        "color": false,
+        "creator": "Rob Tuytel",
+        "derived": false,
+        "encoding": "image/jpeg",
+        "file": "hd-material-r54/grass_path_2_nor_gl_2k.jpg",
+        "height": 2048,
+        "license": "CC0 1.0",
+        "license_url": "https://polyhaven.com/license",
+        "officialSha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+        "official_asset": "https://polyhaven.com/a/grass_path_2",
+        "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_nor_gl_2k.jpg",
+        "role": "earth_normal",
+        "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+        "sourceDimensions": [
+          2048,
+          2048
+        ],
+        "source_asset": "grass_path_2",
+        "width": 2048
+      }
+    ],
+    "inherited_r54_hd_source_manifest_sha256": "5316db5698127896b72240f0705269b80ef534e1e53d68b6c2a30c414a1d3261",
+    "inherited_r54_hd_transfer_bytes": 27968322,
+    "inherited_r55_visual_asset_transfer_bytes": 10546422,
+    "inherited_r55_visual_assets": [
+      {
+        "bytes": 2957222,
+        "derived": true,
+        "destination": "assets/character-r55/rough_linen_neutral_diff_r55_2k.png",
+        "dimensions": [
+          2048,
+          2052
+        ],
+        "role": "diffuse",
+        "sha256": "7f7ef6ab8144fee8d45e507308a2a135441158b7aeca7e0ccfb34d7bbc58c682"
+      },
+      {
+        "bytes": 3849356,
+        "derived": false,
+        "destination": "assets/character-r55/rough_linen_nor_gl_2k.jpg",
+        "dimensions": [
+          2048,
+          2052
+        ],
+        "role": "normal",
+        "sha256": "c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6"
+      },
+      {
+        "bytes": 1901988,
+        "destination": "assets/woodland-hd-r55/scots-pine-lod1.glb",
+        "embedded_material_dimensions_verified_offline": true,
+        "sha256": "9b6b04bd8c42f94abb5f6553106642eec808439ae2309846583b915c9b1c8d90",
+        "source_manifest": "source-manifest.json",
+        "source_model": "pine-mature"
+      },
+      {
+        "bytes": 1837856,
+        "destination": "assets/woodland-hd-r55/norway-spruce-lod1.glb",
+        "embedded_material_dimensions_verified_offline": true,
+        "sha256": "1a99b9b1d8c5307337c204e4db26cecaf6493e4c2e11f51f6254d822dd1e6d07",
+        "source_manifest": "source-manifest.json",
+        "source_model": "spruce-mature"
+      }
+    ]
+  },
+  "inherited_files": 1660,
+  "native_manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+  "native_pack": {
+    "bytes": 58390640,
+    "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+    "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+  },
+  "new_visual_asset_transfer_bytes": 0,
+  "prior_stage_sha256": "2d9f43a2bfe246ce9941d5b0c20b205cd0535bb20ff47e0c9b89bfbb2cac27d2",
+  "private": true,
+  "public": false,
+  "push": false,
+  "route": "frontier-six-r63-parallel-progressive-pilot.html",
+  "schema": "vc-r63-private-progressive-stage/1",
+  "scope": "native gameplay readiness only; strict R57 art gate unchanged and independently reported",
+  "source_authority_unchanged": true,
+  "stage_manifest_sha256": "695823eb8e1e8ec7ca4fd29d213742f658749e2d10ca409dff0a2419001f2032"
+}

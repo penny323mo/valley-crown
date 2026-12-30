@@ -1,0 +1,25 @@
+# R60 corrected native 4P + genuine Three/HUD one-shot browser witness
+
+Source only until root executes. Exact private stage **1048** admitted files rehashed, receipt `0b94ea6abac3d1359447097d1b08c3fd70a79feb123b924e3df668f84ad935a0`, manifest `34796e6de344e50dba98b495493de079186e6bc7e79fbb0ba6bac2c78d5ba8fd`. Newly admitted existing PCK `aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41` 58,338,500 B; original export hold preserved; separate post-export closure/native admission receipt `d9206d8513ab794d146a710cf7a274cea893d864afb6c7c8aed533d017eda106`, actual post-import native proof `dd061034f891ea5ab8220a6593234d644025feec0fdd4342fb2d03655e677a3a`. Distinct R53 source digest `d70e9adf6be29b23d0d9af288e41eba974be1dcc0c90eb86eb30724d9dd630b0`, true new protocol `vc-r53-spacing-three-render/1`, no old lineage/draw lease, 257-square exact native model.
+
+Run only once:
+
+```sh
+cd /tmp/vc-r60-prep/four-hd-harness
+sha256sum -c SHA256SUMS
+timeout 450s python -B smoke_four.py /tmp/vc-r60-prep/four-hd-progressive-stage/candidate /tmp/vc-r60-four-hd-gameplay-smoke --stage-sha256 0b94ea6abac3d1359447097d1b08c3fd70a79feb123b924e3df668f84ad935a0 --preview-timeout 180
+```
+
+Future runner verifies actual complete stage bytes, serves only exact stage paths at temporary loopback, blocks third-party network/service workers, requires actual exact single PCK/retained WASM/engine/boot/manifest transfers. One trusted native `NewSpacingFour` tap via actual visible canvas button readback, no callback injection, sample four distinct current visible native actor ticks and record any same-seat overlap. One trusted opt-in tap `#r56-three-toggle` only in exact fresh admitted native source. Actual first WebGL2 frame completion and subsequent increasing current exact Three display, no missing source, positive draw call receipt, displayed real sequence and camera, native canvas retained below overlay; old lease not used. If native renderer/source holds, do not rerun or force overlay. Native-only evidence remains separate.
+
+If a uniquely current isolated owned idle actor is witnessed across two real native ticks and actual displayed source mesh pose, no native HUD exclusion or nearby other actor/structure/stock, a single physical touchscreen selection is allowed. Require actual event-time pointer pair plus exact sent native world-tap request and matching accepted native reply/selected actor. No retry. No guessed open-ground movement: actual R60 readback does not expose terrain arrays. Optional subsequent single raw visible owned food or wood stock centre only when a proven selected idle empty worker, exact same stock row in native + displayed, admitted stock art, no competing actor or stock/structure/exclusion, appropriate physical hit; explicit native gather status/mode/accepted matching request only. No arrival, delivery, payment or route claim. Skip either action if no safe exact candidate; no optional action counted pass.
+
+One actual 1168×540 CSS viewport PNG at the end, either qualified actual Three screenshot (same session, camera, native/Three source stamps, measured actual framebuffer and same raster from both capture edges, bounded tick difference) or diagnostic unqualified native/Three real capture. The backing framebuffer may be much smaller than 1168×540 due **actual SwiftShader** software quality adaptation; never label this HD, R54 stone or phone GPU. R48 art is unchanged. No equivalent full world/historical image proof and no user control of viewport. Receipt separates native, renderer, trusted selection, raw stock order, visual pass; overall true only all independently proven. Exit 1 may contain meaningful independent pass/diagnostic evidence.
+
+Actual immutable stage rehash and 20/20 detached source/synthetic tests passed before browser. No browser, screenshot, native engine/export or release was executed by this lane.
+
+R57 distinct correction, not retry: preserved R56 failure receipt 62fc19fa45f2350d9202e6a9211d16fbc13c637d8dead0d593c035b7fe662594 and explicit corrected integrator SHA 57d1cb173e5e9cc0581eaff13d6467bb2c8e8670e9c2fbceced09c6e2941274c. All seven source fences verified against the actual staged assets. R56 JS API/DOM IDs intentionally unchanged, as exact new R57 host still implements that protocol.
+
+R58 adds exactly the missing CSS dependency closure and fixes the harness's HTTP server digest query handling rather than changing game asset names or weakening integrity. All seven observed failed R57 URLs (five versioned assets, two missing styles) pass actual loopback GET with SHA-verified payload and HEAD; reject wrong digest, arbitrary/duplicate queries and aliases, traversal/encoded paths and fragments. Correct URL audit 005435a3f59c716d8d8dfaa1cd5441a16ac5e05b5368618a47385c67241b70af, preserves R57 failed browser evidence.
+
+R60 explicit full-2k native-backed progressive first frame; verifies seven exact original 2048x2048 ground and structural Warden stone bindings, not all scene art. Strict proof also retains deferred noncurrent paid art lanes, not paid-art transitions. Actual low software raster remains distinct. No lower-tier fallback.

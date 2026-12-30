@@ -1,0 +1,63 @@
+{
+  "base_imports": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "base_receipt_sha256": "41c3c317b8335469a3d7b9064d9df7c6d4b4bb79a4aa0f78db33f23fae9cf37e",
+  "base_source": [
+    1884,
+    "546546750cc4ab3b006f29d362b418ac2b2525e5525bf60a266b856615aac800"
+  ],
+  "base_source_imports_all_unchanged": true,
+  "browser": false,
+  "candidate_imports": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "candidate_source": [
+    1887,
+    "3d3ab79b43458ee809909d4097aa2a389ee00402baadfca1b9d00a9342be7900"
+  ],
+  "deploy": false,
+  "exact_source_differences": {
+    "frontier_r51_spacing_ai.gd": {
+      "after": "9e8e15dc0b29b371f2f4fd8a8374b0c76f59fc12e5177706c7aed927b423059b",
+      "before": "4a3197e460f857b6d2f8d9156a6e4176cfa285f7b737a452467f6f1914f86742"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "8613635a6a60b1170d3cbe4a8ed8da930db29cd396600756fc1435ce14922604",
+      "before": "0ae8fedb3d3b83ce3018b7f517982315f0ab396c3e3b3ed2cdcdc8d4c999ff4f"
+    },
+    "frontier_r66_command_art_hud.gd": {
+      "after": "e0d31730837711884fb4962136428478ced781f88d54ce89c66d33e72be407d2",
+      "before": null
+    },
+    "frontier_r66_spacing_squad_formation.gd": {
+      "after": "4758d752319a28cf1c14f711bdcbf42edc5bda0ea0b4d2b401eec7b6602829b8",
+      "before": null
+    },
+    "frontier_r66_tactical_regroup.gd": {
+      "after": "ff3be3ec35e76ccbca178839535fe6537101b781ea851b43f1b7b4abd425fde7",
+      "before": null
+    },
+    "frontier_team_view.gd": {
+      "after": "97e978e52e30360456791d9bb1d77091008b278276b25146ad71e6c2cc9c19de",
+      "before": "3723c14bb6423e8b6d372ef840f8cbeddbacd7ba0347e15a71e22b3c74789ea3"
+    }
+  },
+  "export": false,
+  "export_presets_unchanged": true,
+  "godot_check_only": {
+    "actual_process_exit": 0,
+    "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+    "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+    "script": "res://frontier_r51_spacing_view.gd",
+    "source_and_imports_unchanged_after_check": true
+  },
+  "independent_no_hardlinks": true,
+  "native_lease_and_model_pins_unchanged": true,
+  "native_runtime_tested": false,
+  "push": false,
+  "schema": "vc-r66-native-composed-product-source/1"
+}

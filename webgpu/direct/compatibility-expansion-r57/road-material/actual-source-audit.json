@@ -1,0 +1,49 @@
+{
+  "scope": "existing actual R55 diagnostic + pinned source audit only; not R57 rendered proof",
+  "actualR55ScreenshotSha": "0fabd87d7f032eaf9e568f849db5e149bb3a43829611e2acdc3953813e92725d",
+  "actualR55ReceiptSha": "827a3da2ac1c465df3cc1588c497306ed295fb5783883293c1e374ac4d2d5b19",
+  "actualR55CurrentRoadCells": 868,
+  "oldSourceRoadTint": [
+    0.79,
+    0.56,
+    0.39
+  ],
+  "newSourceRoadTint": [
+    0.94,
+    0.93,
+    0.91
+  ],
+  "oldR55ApproximateImageRoadROI": {
+    "pixelRect": [
+      400,
+      313,
+      445,
+      340
+    ],
+    "meanRGB": [
+      147.5,
+      120.8,
+      66.8
+    ],
+    "manualDiagnosticOnly": true
+  },
+  "genuinePhotoMeanRGBDownsampled256": {
+    "leafyGrassDiffuse": [
+      151,
+      131.3,
+      89.1
+    ],
+    "grassPath2Diffuse": [
+      141.4,
+      128.8,
+      99
+    ]
+  },
+  "baseSceneSha": "a5615ec8f77f47b12b101acacc09b8f177c390318c346d41edaa23f3150586f6",
+  "baseGroundSha": "ac3d4ab1fd4045fa680bf8bdcc489b40324bc106cf7be877d6fadc2f88644533",
+  "threeR188PinnedSource": {
+    "three.webgpu.js": "cf1021e078851e348be9d23a128a6bdf39a1691fa21f37ebd0a0fb762d89bbaa",
+    "three.nodes.js": "b263a84f0545951c07f7d22929f6e1ddedaecefd9b683ba45353441bb8fdde18",
+    "three.tsl.js": "7239bf3ed3aa6d7ca720cb7fb7d518457f53633057e578b4b001114b5e4259f9"
+  }
+}

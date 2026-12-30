@@ -1,0 +1,3555 @@
+{
+  "schema": "vc-r60-four-hd-progressive-browser-smoke/1",
+  "scope": "one real fresh private 4P R50 corrected native route and optional R53 Three/HUD; Chromium SwiftShader, no iPhone/performance/release claim",
+  "runner_sha256": "0e1c96d383cd381db8d3587d16ce99d5595df25801fb370d84da43a6d4c0271a",
+  "pass": false,
+  "native_pass": true,
+  "renderer_pass": false,
+  "selection_pass": false,
+  "raw_stock_order_pass": false,
+  "visual_pass": false,
+  "opening_seconds": 32.64,
+  "elapsed_seconds": 230.833,
+  "stage": {
+    "receipt_sha256": "0b94ea6abac3d1359447097d1b08c3fd70a79feb123b924e3df668f84ad935a0",
+    "manifest_sha256": "34796e6de344e50dba98b495493de079186e6bc7e79fbb0ba6bac2c78d5ba8fd",
+    "pack": {
+      "bytes": 58338500,
+      "path": "frontier-spacing-three-r55-aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41.pck",
+      "sha256": "aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41"
+    },
+    "native_proof": "dd061034f891ea5ab8220a6593234d644025feec0fdd4342fb2d03655e677a3a",
+    "admission": "d9206d8513ab794d146a710cf7a274cea893d864afb6c7c8aed533d017eda106",
+    "source": "d70e9adf6be29b23d0d9af288e41eba974be1dcc0c90eb86eb30724d9dd630b0",
+    "file_count": 1048
+  },
+  "renderer_hold": "Error: R53 native lost before visible",
+  "capture_or_readback_hold": "TimeoutError('Page.screenshot: Timeout 16000ms exceeded.\\nCall log:\\n  - taking page screenshot\\n  - waiting for fonts to load...\\n  - fonts loaded\\n')",
+  "failure": null,
+  "hd_full_sources_bound": null,
+  "overlap_samples": [
+    {
+      "tick": 6,
+      "sequence": 4,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 7,
+      "sequence": 5,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 9,
+      "sequence": 6,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 10,
+      "sequence": 7,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 11,
+      "sequence": 8,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 13,
+      "sequence": 9,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    }
+  ],
+  "console_errors": [
+    "Error: R53 native lost before visible\n    at Module.openSpacingThreeGame (http://127.0.0.1:42819/runtime/r58-four-hd-integrate.mjs:101:91)\n    at async openThree (http://127.0.0.1:42819/runtime/boot-verified-r56-four.mjs:48:14)"
+  ],
+  "page_errors": [],
+  "failed_requests": [],
+  "nonlocal_requests": [],
+  "raw_receipt_sha256": "61b07fa5e740c5ac766aeb716e31fae6be45d9bfe8757ef26c3ada0a14dc2044",
+  "native_after_hold": {
+    "native": {
+      "active": true,
+      "buttons": [],
+      "fog_size": 66049,
+      "keep_nodes": 4,
+      "model_bound": true,
+      "mount": {
+        "bound_controller": true,
+        "controller": true,
+        "entry": true,
+        "error": "",
+        "grand_controls": true,
+        "no_legacy_save_button": true,
+        "pause_mount": true,
+        "precinct": true,
+        "rebuild": true,
+        "storehouse": true,
+        "view_scope": true
+      },
+      "paused": false,
+      "save_mode": "fresh_only_codec_unqualified",
+      "schema": "vc-r51-spacing-four-readback/1",
+      "seats": 4,
+      "tick": 200,
+      "title": false,
+      "transition": false,
+      "viewport": [
+        1168,
+        540
+      ]
+    },
+    "host": {
+      "protocol": "vc-r53-spacing-three-render/1",
+      "profile": "vc-r51-spacing-four/1",
+      "geometry": "v15_civic_crossroads_4p_geometry_v1",
+      "model": "vc-r50-timber-reserved-contacts/1",
+      "enabled": true,
+      "nativeCanvasRequired": true
+    },
+    "nativeCanvas": {
+      "connected": true,
+      "hidden": false,
+      "display": "block",
+      "visibility": "visible",
+      "pointerEvents": "auto",
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "backing": [
+        1168,
+        540
+      ],
+      "disabled": false,
+      "hitCenter": true
+    },
+    "threeCanvas": null,
+    "overlay": null,
+    "note": "3D 未達標 · 保留原生戰場",
+    "renderEvidence": {
+      "status": null,
+      "actual_backend": null,
+      "session": null,
+      "sequence": null,
+      "tick": null,
+      "missing": null,
+      "draws": null,
+      "actualR32RasterBudget": null,
+      "actualR28bGraphicsQuality": null,
+      "actualR29SoftwareGpuQueue": null,
+      "actors": null,
+      "staticRows": null,
+      "tevy": null,
+      "currentTerrainArt": null,
+      "actualProgressivePaidSources": null
+    }
+  },
+  "actual_startup_events": [
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "catalog_and_portraits",
+      "phase": "started",
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "catalog_and_portraits",
+      "phase": "settled",
+      "ok": true,
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "renderer_initialize",
+      "phase": "started",
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "renderer_initialize",
+      "duration_ms": 622,
+      "ok": true,
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "pinned_ground_base_textures_parallel",
+      "phase": "started",
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "pinned_ground_base_textures_parallel",
+      "duration_ms": 6956,
+      "ok": true,
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "duration_ms": 6956,
+          "ok": true
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "pinned_role_static_templates",
+      "duration_ms": 48400,
+      "decode_wait_ms": 139195,
+      "material_adaptation_ms": 4168,
+      "source_count": 18,
+      "parallel_width": 3,
+      "rolling_decode": true,
+      "verified_identical_byte_reuses": 2,
+      "actualR18ExactStaticFlagDecodeReuses": 2,
+      "decode_wait_is_critical_path": false,
+      "decode_wait_is_sum_of_overlapping_role_tasks": true,
+      "actualPeakRoleTasks": 3,
+      "actualStartedRoleTasks": 18,
+      "actualAllStartedSettled": true,
+      "actualR19CompletionDriven": true,
+      "actualRoleTaskTimings": [
+        {
+          "key": "actor:spear:0",
+          "start_ms": 2,
+          "decode_ms": 9190,
+          "adapt_ms": 1077,
+          "ok": true
+        },
+        {
+          "key": "actor:bow:0",
+          "start_ms": 3,
+          "decode_ms": 24079,
+          "adapt_ms": 741,
+          "ok": true
+        },
+        {
+          "key": "actor:worker:0",
+          "start_ms": 0,
+          "decode_ms": 25580,
+          "adapt_ms": 305,
+          "ok": true
+        },
+        {
+          "key": "actor:bow:1",
+          "start_ms": 25886,
+          "decode_ms": 2768,
+          "adapt_ms": 751,
+          "ok": true
+        },
+        {
+          "key": "actor:spear:1",
+          "start_ms": 24822,
+          "decode_ms": 6490,
+          "adapt_ms": 1105,
+          "ok": true
+        },
+        {
+          "key": "actor:worker:1",
+          "start_ms": 10268,
+          "decode_ms": 24635,
+          "adapt_ms": 189,
+          "ok": true
+        },
+        {
+          "key": "stock:0",
+          "start_ms": 29405,
+          "decode_ms": 8275,
+          "adapt_ms": 0,
+          "ok": true
+        },
+        {
+          "key": "site:barracks:0:construction",
+          "start_ms": 37679,
+          "decode_ms": 3302,
+          "adapt_ms": 0,
+          "ok": true
+        },
+        {
+          "key": "stock:1",
+          "start_ms": 32416,
+          "decode_ms": 10703,
+          "adapt_ms": 0,
+          "ok": true
+        },
+        {
+          "key": "flag:central:owner:2",
+          "start_ms": 40981,
+          "decode_ms": 3083,
+          "adapt_ms": 0,
+          "ok": true
+        },
+        {
+          "key": "stock:2",
+          "start_ms": 35092,
+          "decode_ms": 9790,
+          "adapt_ms": 0,
+          "ok": true
+        },
+        {
+          "key": "flag:outer:owner:1",
+          "start_ms": 43120,
+          "decode_ms": 1779,
+          "adapt_ms": 0,
+          "ok": true
+        },
+        {
+          "key": "flag:central:team:1",
+          "start_ms": 44898,
+          "decode_ms": 1,
+          "adapt_ms": 0,
+          "ok": true
+        },
+        {
+          "key": "flag:central:team:neutral",
+          "start_ms": 44064,
+          "decode_ms": 1751,
+          "adapt_ms": 0,
+          "ok": true
+        },
+        {
+          "key": "flag:outer:team:0",
+          "start_ms": 45815,
+          "decode_ms": 0,
+          "adapt_ms": 0,
+          "ok": true
+        },
+        {
+          "key": "flag:central:team:0",
+          "start_ms": 44883,
+          "decode_ms": 2599,
+          "adapt_ms": 0,
+          "ok": true
+        },
+        {
+          "key": "flag:outer:team:neutral",
+          "start_ms": 44899,
+          "decode_ms": 2585,
+          "adapt_ms": 0,
+          "ok": true
+        },
+        {
+          "key": "flag:outer:team:1",
+          "start_ms": 45815,
+          "decode_ms": 2585,
+          "adapt_ms": 0,
+          "ok": true
+        }
+      ],
+      "actualR19RoleImageDecodeStarts": 8,
+      "actualR19RoleImageDecodeReuses": 10,
+      "actualR19RoleDuplicateCompressedImageBytes": 2557592,
+      "actualR19RoleImageSourceRows": 6,
+      "actualR19RoleDecodedImageShaCount": 8,
+      "actualR19OriginalDecoderBypassRows": 0,
+      "decodedBitmapOnly": true,
+      "independentTextureAndSource": true,
+      "preservedWholeRolePin": true,
+      "ok": true,
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "duration_ms": 6956,
+          "ok": true
+        },
+        {
+          "stage": "pinned_role_static_templates",
+          "duration_ms": 48400,
+          "decode_wait_ms": 139195,
+          "material_adaptation_ms": 4168,
+          "source_count": 18,
+          "parallel_width": 3,
+          "rolling_decode": true,
+          "verified_identical_byte_reuses": 2,
+          "actualR18ExactStaticFlagDecodeReuses": 2,
+          "decode_wait_is_critical_path": false,
+          "decode_wait_is_sum_of_overlapping_role_tasks": true,
+          "actualPeakRoleTasks": 3,
+          "actualStartedRoleTasks": 18,
+          "actualAllStartedSettled": true,
+          "actualR19CompletionDriven": true,
+          "actualRoleTaskTimings": [
+            {
+              "key": "actor:spear:0",
+              "start_ms": 2,
+              "decode_ms": 9190,
+              "adapt_ms": 1077,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:0",
+              "start_ms": 3,
+              "decode_ms": 24079,
+              "adapt_ms": 741,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:0",
+              "start_ms": 0,
+              "decode_ms": 25580,
+              "adapt_ms": 305,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:1",
+              "start_ms": 25886,
+              "decode_ms": 2768,
+              "adapt_ms": 751,
+              "ok": true
+            },
+            {
+              "key": "actor:spear:1",
+              "start_ms": 24822,
+              "decode_ms": 6490,
+              "adapt_ms": 1105,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:1",
+              "start_ms": 10268,
+              "decode_ms": 24635,
+              "adapt_ms": 189,
+              "ok": true
+            },
+            {
+              "key": "stock:0",
+              "start_ms": 29405,
+              "decode_ms": 8275,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "site:barracks:0:construction",
+              "start_ms": 37679,
+              "decode_ms": 3302,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:1",
+              "start_ms": 32416,
+              "decode_ms": 10703,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:owner:2",
+              "start_ms": 40981,
+              "decode_ms": 3083,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:2",
+              "start_ms": 35092,
+              "decode_ms": 9790,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:owner:1",
+              "start_ms": 43120,
+              "decode_ms": 1779,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:1",
+              "start_ms": 44898,
+              "decode_ms": 1,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:neutral",
+              "start_ms": 44064,
+              "decode_ms": 1751,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:0",
+              "start_ms": 45815,
+              "decode_ms": 0,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:0",
+              "start_ms": 44883,
+              "decode_ms": 2599,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:neutral",
+              "start_ms": 44899,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:1",
+              "start_ms": 45815,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            }
+          ],
+          "actualR19RoleImageDecodeStarts": 8,
+          "actualR19RoleImageDecodeReuses": 10,
+          "actualR19RoleDuplicateCompressedImageBytes": 2557592,
+          "actualR19RoleImageSourceRows": 6,
+          "actualR19RoleDecodedImageShaCount": 8,
+          "actualR19OriginalDecoderBypassRows": 0,
+          "decodedBitmapOnly": true,
+          "independentTextureAndSource": true,
+          "preservedWholeRolePin": true,
+          "ok": true
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "r16_roles_and_base_textures_overlap",
+      "duration_ms": 48403,
+      "source_factories_settled": true,
+      "parallel_width": 2,
+      "ok": true,
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "duration_ms": 6956,
+          "ok": true
+        },
+        {
+          "stage": "pinned_role_static_templates",
+          "duration_ms": 48400,
+          "decode_wait_ms": 139195,
+          "material_adaptation_ms": 4168,
+          "source_count": 18,
+          "parallel_width": 3,
+          "rolling_decode": true,
+          "verified_identical_byte_reuses": 2,
+          "actualR18ExactStaticFlagDecodeReuses": 2,
+          "decode_wait_is_critical_path": false,
+          "decode_wait_is_sum_of_overlapping_role_tasks": true,
+          "actualPeakRoleTasks": 3,
+          "actualStartedRoleTasks": 18,
+          "actualAllStartedSettled": true,
+          "actualR19CompletionDriven": true,
+          "actualRoleTaskTimings": [
+            {
+              "key": "actor:spear:0",
+              "start_ms": 2,
+              "decode_ms": 9190,
+              "adapt_ms": 1077,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:0",
+              "start_ms": 3,
+              "decode_ms": 24079,
+              "adapt_ms": 741,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:0",
+              "start_ms": 0,
+              "decode_ms": 25580,
+              "adapt_ms": 305,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:1",
+              "start_ms": 25886,
+              "decode_ms": 2768,
+              "adapt_ms": 751,
+              "ok": true
+            },
+            {
+              "key": "actor:spear:1",
+              "start_ms": 24822,
+              "decode_ms": 6490,
+              "adapt_ms": 1105,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:1",
+              "start_ms": 10268,
+              "decode_ms": 24635,
+              "adapt_ms": 189,
+              "ok": true
+            },
+            {
+              "key": "stock:0",
+              "start_ms": 29405,
+              "decode_ms": 8275,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "site:barracks:0:construction",
+              "start_ms": 37679,
+              "decode_ms": 3302,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:1",
+              "start_ms": 32416,
+              "decode_ms": 10703,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:owner:2",
+              "start_ms": 40981,
+              "decode_ms": 3083,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:2",
+              "start_ms": 35092,
+              "decode_ms": 9790,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:owner:1",
+              "start_ms": 43120,
+              "decode_ms": 1779,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:1",
+              "start_ms": 44898,
+              "decode_ms": 1,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:neutral",
+              "start_ms": 44064,
+              "decode_ms": 1751,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:0",
+              "start_ms": 45815,
+              "decode_ms": 0,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:0",
+              "start_ms": 44883,
+              "decode_ms": 2599,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:neutral",
+              "start_ms": 44899,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:1",
+              "start_ms": 45815,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            }
+          ],
+          "actualR19RoleImageDecodeStarts": 8,
+          "actualR19RoleImageDecodeReuses": 10,
+          "actualR19RoleDuplicateCompressedImageBytes": 2557592,
+          "actualR19RoleImageSourceRows": 6,
+          "actualR19RoleDecodedImageShaCount": 8,
+          "actualR19OriginalDecoderBypassRows": 0,
+          "decodedBitmapOnly": true,
+          "independentTextureAndSource": true,
+          "preservedWholeRolePin": true,
+          "ok": true
+        },
+        {
+          "stage": "r16_roles_and_base_textures_overlap",
+          "duration_ms": 48403,
+          "source_factories_settled": true,
+          "parallel_width": 2,
+          "ok": true
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "settlement_pilot",
+      "phase": "started",
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "duration_ms": 6956,
+          "ok": true
+        },
+        {
+          "stage": "pinned_role_static_templates",
+          "duration_ms": 48400,
+          "decode_wait_ms": 139195,
+          "material_adaptation_ms": 4168,
+          "source_count": 18,
+          "parallel_width": 3,
+          "rolling_decode": true,
+          "verified_identical_byte_reuses": 2,
+          "actualR18ExactStaticFlagDecodeReuses": 2,
+          "decode_wait_is_critical_path": false,
+          "decode_wait_is_sum_of_overlapping_role_tasks": true,
+          "actualPeakRoleTasks": 3,
+          "actualStartedRoleTasks": 18,
+          "actualAllStartedSettled": true,
+          "actualR19CompletionDriven": true,
+          "actualRoleTaskTimings": [
+            {
+              "key": "actor:spear:0",
+              "start_ms": 2,
+              "decode_ms": 9190,
+              "adapt_ms": 1077,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:0",
+              "start_ms": 3,
+              "decode_ms": 24079,
+              "adapt_ms": 741,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:0",
+              "start_ms": 0,
+              "decode_ms": 25580,
+              "adapt_ms": 305,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:1",
+              "start_ms": 25886,
+              "decode_ms": 2768,
+              "adapt_ms": 751,
+              "ok": true
+            },
+            {
+              "key": "actor:spear:1",
+              "start_ms": 24822,
+              "decode_ms": 6490,
+              "adapt_ms": 1105,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:1",
+              "start_ms": 10268,
+              "decode_ms": 24635,
+              "adapt_ms": 189,
+              "ok": true
+            },
+            {
+              "key": "stock:0",
+              "start_ms": 29405,
+              "decode_ms": 8275,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "site:barracks:0:construction",
+              "start_ms": 37679,
+              "decode_ms": 3302,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:1",
+              "start_ms": 32416,
+              "decode_ms": 10703,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:owner:2",
+              "start_ms": 40981,
+              "decode_ms": 3083,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:2",
+              "start_ms": 35092,
+              "decode_ms": 9790,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:owner:1",
+              "start_ms": 43120,
+              "decode_ms": 1779,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:1",
+              "start_ms": 44898,
+              "decode_ms": 1,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:neutral",
+              "start_ms": 44064,
+              "decode_ms": 1751,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:0",
+              "start_ms": 45815,
+              "decode_ms": 0,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:0",
+              "start_ms": 44883,
+              "decode_ms": 2599,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:neutral",
+              "start_ms": 44899,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:1",
+              "start_ms": 45815,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            }
+          ],
+          "actualR19RoleImageDecodeStarts": 8,
+          "actualR19RoleImageDecodeReuses": 10,
+          "actualR19RoleDuplicateCompressedImageBytes": 2557592,
+          "actualR19RoleImageSourceRows": 6,
+          "actualR19RoleDecodedImageShaCount": 8,
+          "actualR19OriginalDecoderBypassRows": 0,
+          "decodedBitmapOnly": true,
+          "independentTextureAndSource": true,
+          "preservedWholeRolePin": true,
+          "ok": true
+        },
+        {
+          "stage": "r16_roles_and_base_textures_overlap",
+          "duration_ms": 48403,
+          "source_factories_settled": true,
+          "parallel_width": 2,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "phase": "started"
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "nonwood_stock_pilot",
+      "phase": "started",
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "duration_ms": 6956,
+          "ok": true
+        },
+        {
+          "stage": "pinned_role_static_templates",
+          "duration_ms": 48400,
+          "decode_wait_ms": 139195,
+          "material_adaptation_ms": 4168,
+          "source_count": 18,
+          "parallel_width": 3,
+          "rolling_decode": true,
+          "verified_identical_byte_reuses": 2,
+          "actualR18ExactStaticFlagDecodeReuses": 2,
+          "decode_wait_is_critical_path": false,
+          "decode_wait_is_sum_of_overlapping_role_tasks": true,
+          "actualPeakRoleTasks": 3,
+          "actualStartedRoleTasks": 18,
+          "actualAllStartedSettled": true,
+          "actualR19CompletionDriven": true,
+          "actualRoleTaskTimings": [
+            {
+              "key": "actor:spear:0",
+              "start_ms": 2,
+              "decode_ms": 9190,
+              "adapt_ms": 1077,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:0",
+              "start_ms": 3,
+              "decode_ms": 24079,
+              "adapt_ms": 741,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:0",
+              "start_ms": 0,
+              "decode_ms": 25580,
+              "adapt_ms": 305,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:1",
+              "start_ms": 25886,
+              "decode_ms": 2768,
+              "adapt_ms": 751,
+              "ok": true
+            },
+            {
+              "key": "actor:spear:1",
+              "start_ms": 24822,
+              "decode_ms": 6490,
+              "adapt_ms": 1105,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:1",
+              "start_ms": 10268,
+              "decode_ms": 24635,
+              "adapt_ms": 189,
+              "ok": true
+            },
+            {
+              "key": "stock:0",
+              "start_ms": 29405,
+              "decode_ms": 8275,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "site:barracks:0:construction",
+              "start_ms": 37679,
+              "decode_ms": 3302,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:1",
+              "start_ms": 32416,
+              "decode_ms": 10703,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:owner:2",
+              "start_ms": 40981,
+              "decode_ms": 3083,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:2",
+              "start_ms": 35092,
+              "decode_ms": 9790,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:owner:1",
+              "start_ms": 43120,
+              "decode_ms": 1779,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:1",
+              "start_ms": 44898,
+              "decode_ms": 1,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:neutral",
+              "start_ms": 44064,
+              "decode_ms": 1751,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:0",
+              "start_ms": 45815,
+              "decode_ms": 0,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:0",
+              "start_ms": 44883,
+              "decode_ms": 2599,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:neutral",
+              "start_ms": 44899,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:1",
+              "start_ms": 45815,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            }
+          ],
+          "actualR19RoleImageDecodeStarts": 8,
+          "actualR19RoleImageDecodeReuses": 10,
+          "actualR19RoleDuplicateCompressedImageBytes": 2557592,
+          "actualR19RoleImageSourceRows": 6,
+          "actualR19RoleDecodedImageShaCount": 8,
+          "actualR19OriginalDecoderBypassRows": 0,
+          "decodedBitmapOnly": true,
+          "independentTextureAndSource": true,
+          "preservedWholeRolePin": true,
+          "ok": true
+        },
+        {
+          "stage": "r16_roles_and_base_textures_overlap",
+          "duration_ms": 48403,
+          "source_factories_settled": true,
+          "parallel_width": 2,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "phase": "started"
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "nonwood_stock_pilot",
+      "duration_ms": 21200,
+      "ok": true,
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "duration_ms": 6956,
+          "ok": true
+        },
+        {
+          "stage": "pinned_role_static_templates",
+          "duration_ms": 48400,
+          "decode_wait_ms": 139195,
+          "material_adaptation_ms": 4168,
+          "source_count": 18,
+          "parallel_width": 3,
+          "rolling_decode": true,
+          "verified_identical_byte_reuses": 2,
+          "actualR18ExactStaticFlagDecodeReuses": 2,
+          "decode_wait_is_critical_path": false,
+          "decode_wait_is_sum_of_overlapping_role_tasks": true,
+          "actualPeakRoleTasks": 3,
+          "actualStartedRoleTasks": 18,
+          "actualAllStartedSettled": true,
+          "actualR19CompletionDriven": true,
+          "actualRoleTaskTimings": [
+            {
+              "key": "actor:spear:0",
+              "start_ms": 2,
+              "decode_ms": 9190,
+              "adapt_ms": 1077,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:0",
+              "start_ms": 3,
+              "decode_ms": 24079,
+              "adapt_ms": 741,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:0",
+              "start_ms": 0,
+              "decode_ms": 25580,
+              "adapt_ms": 305,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:1",
+              "start_ms": 25886,
+              "decode_ms": 2768,
+              "adapt_ms": 751,
+              "ok": true
+            },
+            {
+              "key": "actor:spear:1",
+              "start_ms": 24822,
+              "decode_ms": 6490,
+              "adapt_ms": 1105,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:1",
+              "start_ms": 10268,
+              "decode_ms": 24635,
+              "adapt_ms": 189,
+              "ok": true
+            },
+            {
+              "key": "stock:0",
+              "start_ms": 29405,
+              "decode_ms": 8275,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "site:barracks:0:construction",
+              "start_ms": 37679,
+              "decode_ms": 3302,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:1",
+              "start_ms": 32416,
+              "decode_ms": 10703,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:owner:2",
+              "start_ms": 40981,
+              "decode_ms": 3083,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:2",
+              "start_ms": 35092,
+              "decode_ms": 9790,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:owner:1",
+              "start_ms": 43120,
+              "decode_ms": 1779,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:1",
+              "start_ms": 44898,
+              "decode_ms": 1,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:neutral",
+              "start_ms": 44064,
+              "decode_ms": 1751,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:0",
+              "start_ms": 45815,
+              "decode_ms": 0,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:0",
+              "start_ms": 44883,
+              "decode_ms": 2599,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:neutral",
+              "start_ms": 44899,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:1",
+              "start_ms": 45815,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            }
+          ],
+          "actualR19RoleImageDecodeStarts": 8,
+          "actualR19RoleImageDecodeReuses": 10,
+          "actualR19RoleDuplicateCompressedImageBytes": 2557592,
+          "actualR19RoleImageSourceRows": 6,
+          "actualR19RoleDecodedImageShaCount": 8,
+          "actualR19OriginalDecoderBypassRows": 0,
+          "decodedBitmapOnly": true,
+          "independentTextureAndSource": true,
+          "preservedWholeRolePin": true,
+          "ok": true
+        },
+        {
+          "stage": "r16_roles_and_base_textures_overlap",
+          "duration_ms": 48403,
+          "source_factories_settled": true,
+          "parallel_width": 2,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "duration_ms": 21200,
+          "ok": true
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "woodland_pilot",
+      "phase": "started",
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "duration_ms": 6956,
+          "ok": true
+        },
+        {
+          "stage": "pinned_role_static_templates",
+          "duration_ms": 48400,
+          "decode_wait_ms": 139195,
+          "material_adaptation_ms": 4168,
+          "source_count": 18,
+          "parallel_width": 3,
+          "rolling_decode": true,
+          "verified_identical_byte_reuses": 2,
+          "actualR18ExactStaticFlagDecodeReuses": 2,
+          "decode_wait_is_critical_path": false,
+          "decode_wait_is_sum_of_overlapping_role_tasks": true,
+          "actualPeakRoleTasks": 3,
+          "actualStartedRoleTasks": 18,
+          "actualAllStartedSettled": true,
+          "actualR19CompletionDriven": true,
+          "actualRoleTaskTimings": [
+            {
+              "key": "actor:spear:0",
+              "start_ms": 2,
+              "decode_ms": 9190,
+              "adapt_ms": 1077,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:0",
+              "start_ms": 3,
+              "decode_ms": 24079,
+              "adapt_ms": 741,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:0",
+              "start_ms": 0,
+              "decode_ms": 25580,
+              "adapt_ms": 305,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:1",
+              "start_ms": 25886,
+              "decode_ms": 2768,
+              "adapt_ms": 751,
+              "ok": true
+            },
+            {
+              "key": "actor:spear:1",
+              "start_ms": 24822,
+              "decode_ms": 6490,
+              "adapt_ms": 1105,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:1",
+              "start_ms": 10268,
+              "decode_ms": 24635,
+              "adapt_ms": 189,
+              "ok": true
+            },
+            {
+              "key": "stock:0",
+              "start_ms": 29405,
+              "decode_ms": 8275,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "site:barracks:0:construction",
+              "start_ms": 37679,
+              "decode_ms": 3302,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:1",
+              "start_ms": 32416,
+              "decode_ms": 10703,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:owner:2",
+              "start_ms": 40981,
+              "decode_ms": 3083,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:2",
+              "start_ms": 35092,
+              "decode_ms": 9790,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:owner:1",
+              "start_ms": 43120,
+              "decode_ms": 1779,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:1",
+              "start_ms": 44898,
+              "decode_ms": 1,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:neutral",
+              "start_ms": 44064,
+              "decode_ms": 1751,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:0",
+              "start_ms": 45815,
+              "decode_ms": 0,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:0",
+              "start_ms": 44883,
+              "decode_ms": 2599,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:neutral",
+              "start_ms": 44899,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:1",
+              "start_ms": 45815,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            }
+          ],
+          "actualR19RoleImageDecodeStarts": 8,
+          "actualR19RoleImageDecodeReuses": 10,
+          "actualR19RoleDuplicateCompressedImageBytes": 2557592,
+          "actualR19RoleImageSourceRows": 6,
+          "actualR19RoleDecodedImageShaCount": 8,
+          "actualR19OriginalDecoderBypassRows": 0,
+          "decodedBitmapOnly": true,
+          "independentTextureAndSource": true,
+          "preservedWholeRolePin": true,
+          "ok": true
+        },
+        {
+          "stage": "r16_roles_and_base_textures_overlap",
+          "duration_ms": 48403,
+          "source_factories_settled": true,
+          "parallel_width": 2,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "duration_ms": 21200,
+          "ok": true
+        },
+        {
+          "stage": "woodland_pilot",
+          "phase": "started"
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "woodland_pilot",
+      "duration_ms": 11851,
+      "ok": true,
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "duration_ms": 6956,
+          "ok": true
+        },
+        {
+          "stage": "pinned_role_static_templates",
+          "duration_ms": 48400,
+          "decode_wait_ms": 139195,
+          "material_adaptation_ms": 4168,
+          "source_count": 18,
+          "parallel_width": 3,
+          "rolling_decode": true,
+          "verified_identical_byte_reuses": 2,
+          "actualR18ExactStaticFlagDecodeReuses": 2,
+          "decode_wait_is_critical_path": false,
+          "decode_wait_is_sum_of_overlapping_role_tasks": true,
+          "actualPeakRoleTasks": 3,
+          "actualStartedRoleTasks": 18,
+          "actualAllStartedSettled": true,
+          "actualR19CompletionDriven": true,
+          "actualRoleTaskTimings": [
+            {
+              "key": "actor:spear:0",
+              "start_ms": 2,
+              "decode_ms": 9190,
+              "adapt_ms": 1077,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:0",
+              "start_ms": 3,
+              "decode_ms": 24079,
+              "adapt_ms": 741,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:0",
+              "start_ms": 0,
+              "decode_ms": 25580,
+              "adapt_ms": 305,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:1",
+              "start_ms": 25886,
+              "decode_ms": 2768,
+              "adapt_ms": 751,
+              "ok": true
+            },
+            {
+              "key": "actor:spear:1",
+              "start_ms": 24822,
+              "decode_ms": 6490,
+              "adapt_ms": 1105,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:1",
+              "start_ms": 10268,
+              "decode_ms": 24635,
+              "adapt_ms": 189,
+              "ok": true
+            },
+            {
+              "key": "stock:0",
+              "start_ms": 29405,
+              "decode_ms": 8275,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "site:barracks:0:construction",
+              "start_ms": 37679,
+              "decode_ms": 3302,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:1",
+              "start_ms": 32416,
+              "decode_ms": 10703,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:owner:2",
+              "start_ms": 40981,
+              "decode_ms": 3083,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:2",
+              "start_ms": 35092,
+              "decode_ms": 9790,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:owner:1",
+              "start_ms": 43120,
+              "decode_ms": 1779,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:1",
+              "start_ms": 44898,
+              "decode_ms": 1,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:neutral",
+              "start_ms": 44064,
+              "decode_ms": 1751,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:0",
+              "start_ms": 45815,
+              "decode_ms": 0,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:0",
+              "start_ms": 44883,
+              "decode_ms": 2599,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:neutral",
+              "start_ms": 44899,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:1",
+              "start_ms": 45815,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            }
+          ],
+          "actualR19RoleImageDecodeStarts": 8,
+          "actualR19RoleImageDecodeReuses": 10,
+          "actualR19RoleDuplicateCompressedImageBytes": 2557592,
+          "actualR19RoleImageSourceRows": 6,
+          "actualR19RoleDecodedImageShaCount": 8,
+          "actualR19OriginalDecoderBypassRows": 0,
+          "decodedBitmapOnly": true,
+          "independentTextureAndSource": true,
+          "preservedWholeRolePin": true,
+          "ok": true
+        },
+        {
+          "stage": "r16_roles_and_base_textures_overlap",
+          "duration_ms": 48403,
+          "source_factories_settled": true,
+          "parallel_width": 2,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "duration_ms": 21200,
+          "ok": true
+        },
+        {
+          "stage": "woodland_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "woodland_pilot",
+          "duration_ms": 11851,
+          "ok": true
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "native_terrain_pbr_pilot",
+      "phase": "started",
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "duration_ms": 6956,
+          "ok": true
+        },
+        {
+          "stage": "pinned_role_static_templates",
+          "duration_ms": 48400,
+          "decode_wait_ms": 139195,
+          "material_adaptation_ms": 4168,
+          "source_count": 18,
+          "parallel_width": 3,
+          "rolling_decode": true,
+          "verified_identical_byte_reuses": 2,
+          "actualR18ExactStaticFlagDecodeReuses": 2,
+          "decode_wait_is_critical_path": false,
+          "decode_wait_is_sum_of_overlapping_role_tasks": true,
+          "actualPeakRoleTasks": 3,
+          "actualStartedRoleTasks": 18,
+          "actualAllStartedSettled": true,
+          "actualR19CompletionDriven": true,
+          "actualRoleTaskTimings": [
+            {
+              "key": "actor:spear:0",
+              "start_ms": 2,
+              "decode_ms": 9190,
+              "adapt_ms": 1077,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:0",
+              "start_ms": 3,
+              "decode_ms": 24079,
+              "adapt_ms": 741,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:0",
+              "start_ms": 0,
+              "decode_ms": 25580,
+              "adapt_ms": 305,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:1",
+              "start_ms": 25886,
+              "decode_ms": 2768,
+              "adapt_ms": 751,
+              "ok": true
+            },
+            {
+              "key": "actor:spear:1",
+              "start_ms": 24822,
+              "decode_ms": 6490,
+              "adapt_ms": 1105,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:1",
+              "start_ms": 10268,
+              "decode_ms": 24635,
+              "adapt_ms": 189,
+              "ok": true
+            },
+            {
+              "key": "stock:0",
+              "start_ms": 29405,
+              "decode_ms": 8275,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "site:barracks:0:construction",
+              "start_ms": 37679,
+              "decode_ms": 3302,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:1",
+              "start_ms": 32416,
+              "decode_ms": 10703,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:owner:2",
+              "start_ms": 40981,
+              "decode_ms": 3083,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:2",
+              "start_ms": 35092,
+              "decode_ms": 9790,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:owner:1",
+              "start_ms": 43120,
+              "decode_ms": 1779,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:1",
+              "start_ms": 44898,
+              "decode_ms": 1,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:neutral",
+              "start_ms": 44064,
+              "decode_ms": 1751,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:0",
+              "start_ms": 45815,
+              "decode_ms": 0,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:0",
+              "start_ms": 44883,
+              "decode_ms": 2599,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:neutral",
+              "start_ms": 44899,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:1",
+              "start_ms": 45815,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            }
+          ],
+          "actualR19RoleImageDecodeStarts": 8,
+          "actualR19RoleImageDecodeReuses": 10,
+          "actualR19RoleDuplicateCompressedImageBytes": 2557592,
+          "actualR19RoleImageSourceRows": 6,
+          "actualR19RoleDecodedImageShaCount": 8,
+          "actualR19OriginalDecoderBypassRows": 0,
+          "decodedBitmapOnly": true,
+          "independentTextureAndSource": true,
+          "preservedWholeRolePin": true,
+          "ok": true
+        },
+        {
+          "stage": "r16_roles_and_base_textures_overlap",
+          "duration_ms": 48403,
+          "source_factories_settled": true,
+          "parallel_width": 2,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "duration_ms": 21200,
+          "ok": true
+        },
+        {
+          "stage": "woodland_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "woodland_pilot",
+          "duration_ms": 11851,
+          "ok": true
+        },
+        {
+          "stage": "native_terrain_pbr_pilot",
+          "phase": "started"
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "native_terrain_pbr_pilot",
+      "duration_ms": 13549,
+      "ok": true,
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "duration_ms": 6956,
+          "ok": true
+        },
+        {
+          "stage": "pinned_role_static_templates",
+          "duration_ms": 48400,
+          "decode_wait_ms": 139195,
+          "material_adaptation_ms": 4168,
+          "source_count": 18,
+          "parallel_width": 3,
+          "rolling_decode": true,
+          "verified_identical_byte_reuses": 2,
+          "actualR18ExactStaticFlagDecodeReuses": 2,
+          "decode_wait_is_critical_path": false,
+          "decode_wait_is_sum_of_overlapping_role_tasks": true,
+          "actualPeakRoleTasks": 3,
+          "actualStartedRoleTasks": 18,
+          "actualAllStartedSettled": true,
+          "actualR19CompletionDriven": true,
+          "actualRoleTaskTimings": [
+            {
+              "key": "actor:spear:0",
+              "start_ms": 2,
+              "decode_ms": 9190,
+              "adapt_ms": 1077,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:0",
+              "start_ms": 3,
+              "decode_ms": 24079,
+              "adapt_ms": 741,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:0",
+              "start_ms": 0,
+              "decode_ms": 25580,
+              "adapt_ms": 305,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:1",
+              "start_ms": 25886,
+              "decode_ms": 2768,
+              "adapt_ms": 751,
+              "ok": true
+            },
+            {
+              "key": "actor:spear:1",
+              "start_ms": 24822,
+              "decode_ms": 6490,
+              "adapt_ms": 1105,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:1",
+              "start_ms": 10268,
+              "decode_ms": 24635,
+              "adapt_ms": 189,
+              "ok": true
+            },
+            {
+              "key": "stock:0",
+              "start_ms": 29405,
+              "decode_ms": 8275,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "site:barracks:0:construction",
+              "start_ms": 37679,
+              "decode_ms": 3302,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:1",
+              "start_ms": 32416,
+              "decode_ms": 10703,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:owner:2",
+              "start_ms": 40981,
+              "decode_ms": 3083,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:2",
+              "start_ms": 35092,
+              "decode_ms": 9790,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:owner:1",
+              "start_ms": 43120,
+              "decode_ms": 1779,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:1",
+              "start_ms": 44898,
+              "decode_ms": 1,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:neutral",
+              "start_ms": 44064,
+              "decode_ms": 1751,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:0",
+              "start_ms": 45815,
+              "decode_ms": 0,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:0",
+              "start_ms": 44883,
+              "decode_ms": 2599,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:neutral",
+              "start_ms": 44899,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:1",
+              "start_ms": 45815,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            }
+          ],
+          "actualR19RoleImageDecodeStarts": 8,
+          "actualR19RoleImageDecodeReuses": 10,
+          "actualR19RoleDuplicateCompressedImageBytes": 2557592,
+          "actualR19RoleImageSourceRows": 6,
+          "actualR19RoleDecodedImageShaCount": 8,
+          "actualR19OriginalDecoderBypassRows": 0,
+          "decodedBitmapOnly": true,
+          "independentTextureAndSource": true,
+          "preservedWholeRolePin": true,
+          "ok": true
+        },
+        {
+          "stage": "r16_roles_and_base_textures_overlap",
+          "duration_ms": 48403,
+          "source_factories_settled": true,
+          "parallel_width": 2,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "duration_ms": 21200,
+          "ok": true
+        },
+        {
+          "stage": "woodland_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "woodland_pilot",
+          "duration_ms": 11851,
+          "ok": true
+        },
+        {
+          "stage": "native_terrain_pbr_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "native_terrain_pbr_pilot",
+          "duration_ms": 13549,
+          "ok": true
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "settlement_pilot",
+      "duration_ms": 64642,
+      "ok": true,
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "duration_ms": 6956,
+          "ok": true
+        },
+        {
+          "stage": "pinned_role_static_templates",
+          "duration_ms": 48400,
+          "decode_wait_ms": 139195,
+          "material_adaptation_ms": 4168,
+          "source_count": 18,
+          "parallel_width": 3,
+          "rolling_decode": true,
+          "verified_identical_byte_reuses": 2,
+          "actualR18ExactStaticFlagDecodeReuses": 2,
+          "decode_wait_is_critical_path": false,
+          "decode_wait_is_sum_of_overlapping_role_tasks": true,
+          "actualPeakRoleTasks": 3,
+          "actualStartedRoleTasks": 18,
+          "actualAllStartedSettled": true,
+          "actualR19CompletionDriven": true,
+          "actualRoleTaskTimings": [
+            {
+              "key": "actor:spear:0",
+              "start_ms": 2,
+              "decode_ms": 9190,
+              "adapt_ms": 1077,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:0",
+              "start_ms": 3,
+              "decode_ms": 24079,
+              "adapt_ms": 741,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:0",
+              "start_ms": 0,
+              "decode_ms": 25580,
+              "adapt_ms": 305,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:1",
+              "start_ms": 25886,
+              "decode_ms": 2768,
+              "adapt_ms": 751,
+              "ok": true
+            },
+            {
+              "key": "actor:spear:1",
+              "start_ms": 24822,
+              "decode_ms": 6490,
+              "adapt_ms": 1105,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:1",
+              "start_ms": 10268,
+              "decode_ms": 24635,
+              "adapt_ms": 189,
+              "ok": true
+            },
+            {
+              "key": "stock:0",
+              "start_ms": 29405,
+              "decode_ms": 8275,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "site:barracks:0:construction",
+              "start_ms": 37679,
+              "decode_ms": 3302,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:1",
+              "start_ms": 32416,
+              "decode_ms": 10703,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:owner:2",
+              "start_ms": 40981,
+              "decode_ms": 3083,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:2",
+              "start_ms": 35092,
+              "decode_ms": 9790,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:owner:1",
+              "start_ms": 43120,
+              "decode_ms": 1779,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:1",
+              "start_ms": 44898,
+              "decode_ms": 1,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:neutral",
+              "start_ms": 44064,
+              "decode_ms": 1751,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:0",
+              "start_ms": 45815,
+              "decode_ms": 0,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:0",
+              "start_ms": 44883,
+              "decode_ms": 2599,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:neutral",
+              "start_ms": 44899,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:1",
+              "start_ms": 45815,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            }
+          ],
+          "actualR19RoleImageDecodeStarts": 8,
+          "actualR19RoleImageDecodeReuses": 10,
+          "actualR19RoleDuplicateCompressedImageBytes": 2557592,
+          "actualR19RoleImageSourceRows": 6,
+          "actualR19RoleDecodedImageShaCount": 8,
+          "actualR19OriginalDecoderBypassRows": 0,
+          "decodedBitmapOnly": true,
+          "independentTextureAndSource": true,
+          "preservedWholeRolePin": true,
+          "ok": true
+        },
+        {
+          "stage": "r16_roles_and_base_textures_overlap",
+          "duration_ms": 48403,
+          "source_factories_settled": true,
+          "parallel_width": 2,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "duration_ms": 21200,
+          "ok": true
+        },
+        {
+          "stage": "woodland_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "woodland_pilot",
+          "duration_ms": 11851,
+          "ok": true
+        },
+        {
+          "stage": "native_terrain_pbr_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "native_terrain_pbr_pilot",
+          "duration_ms": 13549,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "duration_ms": 64642,
+          "ok": true
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "r18_resource_settlement_pipeline",
+      "duration_ms": 64642,
+      "parallel_width": 2,
+      "actual_peak_parallel_factories": 2,
+      "source_factories_settled": true,
+      "actual_started_sources": 4,
+      "source_lanes": [
+        {
+          "name": "settlement",
+          "start_ms": 0,
+          "duration_ms": 64642,
+          "ok": true
+        },
+        {
+          "name": "nonwood",
+          "start_ms": 3,
+          "duration_ms": 21200,
+          "ok": true
+        },
+        {
+          "name": "woodland",
+          "start_ms": 21203,
+          "duration_ms": 11851,
+          "ok": true
+        },
+        {
+          "name": "terrain",
+          "start_ms": 33054,
+          "duration_ms": 13549,
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "duration_ms": 6956,
+          "ok": true
+        },
+        {
+          "stage": "pinned_role_static_templates",
+          "duration_ms": 48400,
+          "decode_wait_ms": 139195,
+          "material_adaptation_ms": 4168,
+          "source_count": 18,
+          "parallel_width": 3,
+          "rolling_decode": true,
+          "verified_identical_byte_reuses": 2,
+          "actualR18ExactStaticFlagDecodeReuses": 2,
+          "decode_wait_is_critical_path": false,
+          "decode_wait_is_sum_of_overlapping_role_tasks": true,
+          "actualPeakRoleTasks": 3,
+          "actualStartedRoleTasks": 18,
+          "actualAllStartedSettled": true,
+          "actualR19CompletionDriven": true,
+          "actualRoleTaskTimings": [
+            {
+              "key": "actor:spear:0",
+              "start_ms": 2,
+              "decode_ms": 9190,
+              "adapt_ms": 1077,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:0",
+              "start_ms": 3,
+              "decode_ms": 24079,
+              "adapt_ms": 741,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:0",
+              "start_ms": 0,
+              "decode_ms": 25580,
+              "adapt_ms": 305,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:1",
+              "start_ms": 25886,
+              "decode_ms": 2768,
+              "adapt_ms": 751,
+              "ok": true
+            },
+            {
+              "key": "actor:spear:1",
+              "start_ms": 24822,
+              "decode_ms": 6490,
+              "adapt_ms": 1105,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:1",
+              "start_ms": 10268,
+              "decode_ms": 24635,
+              "adapt_ms": 189,
+              "ok": true
+            },
+            {
+              "key": "stock:0",
+              "start_ms": 29405,
+              "decode_ms": 8275,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "site:barracks:0:construction",
+              "start_ms": 37679,
+              "decode_ms": 3302,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:1",
+              "start_ms": 32416,
+              "decode_ms": 10703,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:owner:2",
+              "start_ms": 40981,
+              "decode_ms": 3083,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:2",
+              "start_ms": 35092,
+              "decode_ms": 9790,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:owner:1",
+              "start_ms": 43120,
+              "decode_ms": 1779,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:1",
+              "start_ms": 44898,
+              "decode_ms": 1,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:neutral",
+              "start_ms": 44064,
+              "decode_ms": 1751,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:0",
+              "start_ms": 45815,
+              "decode_ms": 0,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:0",
+              "start_ms": 44883,
+              "decode_ms": 2599,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:neutral",
+              "start_ms": 44899,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:1",
+              "start_ms": 45815,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            }
+          ],
+          "actualR19RoleImageDecodeStarts": 8,
+          "actualR19RoleImageDecodeReuses": 10,
+          "actualR19RoleDuplicateCompressedImageBytes": 2557592,
+          "actualR19RoleImageSourceRows": 6,
+          "actualR19RoleDecodedImageShaCount": 8,
+          "actualR19OriginalDecoderBypassRows": 0,
+          "decodedBitmapOnly": true,
+          "independentTextureAndSource": true,
+          "preservedWholeRolePin": true,
+          "ok": true
+        },
+        {
+          "stage": "r16_roles_and_base_textures_overlap",
+          "duration_ms": 48403,
+          "source_factories_settled": true,
+          "parallel_width": 2,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "duration_ms": 21200,
+          "ok": true
+        },
+        {
+          "stage": "woodland_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "woodland_pilot",
+          "duration_ms": 11851,
+          "ok": true
+        },
+        {
+          "stage": "native_terrain_pbr_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "native_terrain_pbr_pilot",
+          "duration_ms": 13549,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "duration_ms": 64642,
+          "ok": true
+        },
+        {
+          "stage": "r18_resource_settlement_pipeline",
+          "duration_ms": 64642,
+          "parallel_width": 2,
+          "actual_peak_parallel_factories": 2,
+          "source_factories_settled": true,
+          "actual_started_sources": 4,
+          "source_lanes": [
+            {
+              "name": "settlement",
+              "start_ms": 0,
+              "duration_ms": 64642,
+              "ok": true
+            },
+            {
+              "name": "nonwood",
+              "start_ms": 3,
+              "duration_ms": 21200,
+              "ok": true
+            },
+            {
+              "name": "woodland",
+              "start_ms": 21203,
+              "duration_ms": 11851,
+              "ok": true
+            },
+            {
+              "name": "terrain",
+              "start_ms": 33054,
+              "duration_ms": 13549,
+              "ok": true
+            }
+          ],
+          "ok": true
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "paid_sources_initial_gate",
+      "phase": "settled",
+      "ok": true,
+      "progressivePaidAssets": true,
+      "lanes": {
+        "barracks": {
+          "state": "deferred",
+          "error": null
+        },
+        "construction": {
+          "state": "deferred",
+          "error": null
+        },
+        "storehouse": {
+          "state": "deferred",
+          "error": null
+        }
+      },
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "duration_ms": 6956,
+          "ok": true
+        },
+        {
+          "stage": "pinned_role_static_templates",
+          "duration_ms": 48400,
+          "decode_wait_ms": 139195,
+          "material_adaptation_ms": 4168,
+          "source_count": 18,
+          "parallel_width": 3,
+          "rolling_decode": true,
+          "verified_identical_byte_reuses": 2,
+          "actualR18ExactStaticFlagDecodeReuses": 2,
+          "decode_wait_is_critical_path": false,
+          "decode_wait_is_sum_of_overlapping_role_tasks": true,
+          "actualPeakRoleTasks": 3,
+          "actualStartedRoleTasks": 18,
+          "actualAllStartedSettled": true,
+          "actualR19CompletionDriven": true,
+          "actualRoleTaskTimings": [
+            {
+              "key": "actor:spear:0",
+              "start_ms": 2,
+              "decode_ms": 9190,
+              "adapt_ms": 1077,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:0",
+              "start_ms": 3,
+              "decode_ms": 24079,
+              "adapt_ms": 741,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:0",
+              "start_ms": 0,
+              "decode_ms": 25580,
+              "adapt_ms": 305,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:1",
+              "start_ms": 25886,
+              "decode_ms": 2768,
+              "adapt_ms": 751,
+              "ok": true
+            },
+            {
+              "key": "actor:spear:1",
+              "start_ms": 24822,
+              "decode_ms": 6490,
+              "adapt_ms": 1105,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:1",
+              "start_ms": 10268,
+              "decode_ms": 24635,
+              "adapt_ms": 189,
+              "ok": true
+            },
+            {
+              "key": "stock:0",
+              "start_ms": 29405,
+              "decode_ms": 8275,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "site:barracks:0:construction",
+              "start_ms": 37679,
+              "decode_ms": 3302,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:1",
+              "start_ms": 32416,
+              "decode_ms": 10703,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:owner:2",
+              "start_ms": 40981,
+              "decode_ms": 3083,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:2",
+              "start_ms": 35092,
+              "decode_ms": 9790,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:owner:1",
+              "start_ms": 43120,
+              "decode_ms": 1779,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:1",
+              "start_ms": 44898,
+              "decode_ms": 1,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:neutral",
+              "start_ms": 44064,
+              "decode_ms": 1751,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:0",
+              "start_ms": 45815,
+              "decode_ms": 0,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:0",
+              "start_ms": 44883,
+              "decode_ms": 2599,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:neutral",
+              "start_ms": 44899,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:1",
+              "start_ms": 45815,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            }
+          ],
+          "actualR19RoleImageDecodeStarts": 8,
+          "actualR19RoleImageDecodeReuses": 10,
+          "actualR19RoleDuplicateCompressedImageBytes": 2557592,
+          "actualR19RoleImageSourceRows": 6,
+          "actualR19RoleDecodedImageShaCount": 8,
+          "actualR19OriginalDecoderBypassRows": 0,
+          "decodedBitmapOnly": true,
+          "independentTextureAndSource": true,
+          "preservedWholeRolePin": true,
+          "ok": true
+        },
+        {
+          "stage": "r16_roles_and_base_textures_overlap",
+          "duration_ms": 48403,
+          "source_factories_settled": true,
+          "parallel_width": 2,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "duration_ms": 21200,
+          "ok": true
+        },
+        {
+          "stage": "woodland_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "woodland_pilot",
+          "duration_ms": 11851,
+          "ok": true
+        },
+        {
+          "stage": "native_terrain_pbr_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "native_terrain_pbr_pilot",
+          "duration_ms": 13549,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "duration_ms": 64642,
+          "ok": true
+        },
+        {
+          "stage": "r18_resource_settlement_pipeline",
+          "duration_ms": 64642,
+          "parallel_width": 2,
+          "actual_peak_parallel_factories": 2,
+          "source_factories_settled": true,
+          "actual_started_sources": 4,
+          "source_lanes": [
+            {
+              "name": "settlement",
+              "start_ms": 0,
+              "duration_ms": 64642,
+              "ok": true
+            },
+            {
+              "name": "nonwood",
+              "start_ms": 3,
+              "duration_ms": 21200,
+              "ok": true
+            },
+            {
+              "name": "woodland",
+              "start_ms": 21203,
+              "duration_ms": 11851,
+              "ok": true
+            },
+            {
+              "name": "terrain",
+              "start_ms": 33054,
+              "duration_ms": 13549,
+              "ok": true
+            }
+          ],
+          "ok": true
+        },
+        {
+          "stage": "paid_sources_initial_gate",
+          "phase": "settled",
+          "ok": true,
+          "progressivePaidAssets": true,
+          "lanes": {
+            "barracks": {
+              "state": "deferred",
+              "error": null
+            },
+            "construction": {
+              "state": "deferred",
+              "error": null
+            },
+            "storehouse": {
+              "state": "deferred",
+              "error": null
+            }
+          }
+        }
+      ],
+      "nativeRetained": true
+    },
+    {
+      "kind": "r59-current-paid-source-gate",
+      "ready": true,
+      "required": [],
+      "lanes": {
+        "barracks": {
+          "state": "deferred",
+          "error": null
+        },
+        "construction": {
+          "state": "deferred",
+          "error": null
+        },
+        "storehouse": {
+          "state": "deferred",
+          "error": null
+        }
+      },
+      "session": 1,
+      "sequence": 138,
+      "nativeRetained": true,
+      "nativeDrawLease": false
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "first_sync_cpu_and_submit",
+      "duration_ms": 10661,
+      "cpu_prepare_ms": 3299,
+      "render_call_ms": 7362,
+      "native_sequence": 138,
+      "ok": true,
+      "actualStartupStages": [
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "started"
+        },
+        {
+          "stage": "catalog_and_portraits",
+          "phase": "settled",
+          "ok": true
+        },
+        {
+          "stage": "renderer_initialize",
+          "phase": "started"
+        },
+        {
+          "stage": "renderer_initialize",
+          "duration_ms": 622,
+          "ok": true
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "phase": "started"
+        },
+        {
+          "stage": "pinned_ground_base_textures_parallel",
+          "duration_ms": 6956,
+          "ok": true
+        },
+        {
+          "stage": "pinned_role_static_templates",
+          "duration_ms": 48400,
+          "decode_wait_ms": 139195,
+          "material_adaptation_ms": 4168,
+          "source_count": 18,
+          "parallel_width": 3,
+          "rolling_decode": true,
+          "verified_identical_byte_reuses": 2,
+          "actualR18ExactStaticFlagDecodeReuses": 2,
+          "decode_wait_is_critical_path": false,
+          "decode_wait_is_sum_of_overlapping_role_tasks": true,
+          "actualPeakRoleTasks": 3,
+          "actualStartedRoleTasks": 18,
+          "actualAllStartedSettled": true,
+          "actualR19CompletionDriven": true,
+          "actualRoleTaskTimings": [
+            {
+              "key": "actor:spear:0",
+              "start_ms": 2,
+              "decode_ms": 9190,
+              "adapt_ms": 1077,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:0",
+              "start_ms": 3,
+              "decode_ms": 24079,
+              "adapt_ms": 741,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:0",
+              "start_ms": 0,
+              "decode_ms": 25580,
+              "adapt_ms": 305,
+              "ok": true
+            },
+            {
+              "key": "actor:bow:1",
+              "start_ms": 25886,
+              "decode_ms": 2768,
+              "adapt_ms": 751,
+              "ok": true
+            },
+            {
+              "key": "actor:spear:1",
+              "start_ms": 24822,
+              "decode_ms": 6490,
+              "adapt_ms": 1105,
+              "ok": true
+            },
+            {
+              "key": "actor:worker:1",
+              "start_ms": 10268,
+              "decode_ms": 24635,
+              "adapt_ms": 189,
+              "ok": true
+            },
+            {
+              "key": "stock:0",
+              "start_ms": 29405,
+              "decode_ms": 8275,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "site:barracks:0:construction",
+              "start_ms": 37679,
+              "decode_ms": 3302,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:1",
+              "start_ms": 32416,
+              "decode_ms": 10703,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:owner:2",
+              "start_ms": 40981,
+              "decode_ms": 3083,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "stock:2",
+              "start_ms": 35092,
+              "decode_ms": 9790,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:owner:1",
+              "start_ms": 43120,
+              "decode_ms": 1779,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:1",
+              "start_ms": 44898,
+              "decode_ms": 1,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:neutral",
+              "start_ms": 44064,
+              "decode_ms": 1751,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:0",
+              "start_ms": 45815,
+              "decode_ms": 0,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:central:team:0",
+              "start_ms": 44883,
+              "decode_ms": 2599,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:neutral",
+              "start_ms": 44899,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            },
+            {
+              "key": "flag:outer:team:1",
+              "start_ms": 45815,
+              "decode_ms": 2585,
+              "adapt_ms": 0,
+              "ok": true
+            }
+          ],
+          "actualR19RoleImageDecodeStarts": 8,
+          "actualR19RoleImageDecodeReuses": 10,
+          "actualR19RoleDuplicateCompressedImageBytes": 2557592,
+          "actualR19RoleImageSourceRows": 6,
+          "actualR19RoleDecodedImageShaCount": 8,
+          "actualR19OriginalDecoderBypassRows": 0,
+          "decodedBitmapOnly": true,
+          "independentTextureAndSource": true,
+          "preservedWholeRolePin": true,
+          "ok": true
+        },
+        {
+          "stage": "r16_roles_and_base_textures_overlap",
+          "duration_ms": 48403,
+          "source_factories_settled": true,
+          "parallel_width": 2,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "nonwood_stock_pilot",
+          "duration_ms": 21200,
+          "ok": true
+        },
+        {
+          "stage": "woodland_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "woodland_pilot",
+          "duration_ms": 11851,
+          "ok": true
+        },
+        {
+          "stage": "native_terrain_pbr_pilot",
+          "phase": "started"
+        },
+        {
+          "stage": "native_terrain_pbr_pilot",
+          "duration_ms": 13549,
+          "ok": true
+        },
+        {
+          "stage": "settlement_pilot",
+          "duration_ms": 64642,
+          "ok": true
+        },
+        {
+          "stage": "r18_resource_settlement_pipeline",
+          "duration_ms": 64642,
+          "parallel_width": 2,
+          "actual_peak_parallel_factories": 2,
+          "source_factories_settled": true,
+          "actual_started_sources": 4,
+          "source_lanes": [
+            {
+              "name": "settlement",
+              "start_ms": 0,
+              "duration_ms": 64642,
+              "ok": true
+            },
+            {
+              "name": "nonwood",
+              "start_ms": 3,
+              "duration_ms": 21200,
+              "ok": true
+            },
+            {
+              "name": "woodland",
+              "start_ms": 21203,
+              "duration_ms": 11851,
+              "ok": true
+            },
+            {
+              "name": "terrain",
+              "start_ms": 33054,
+              "duration_ms": 13549,
+              "ok": true
+            }
+          ],
+          "ok": true
+        },
+        {
+          "stage": "paid_sources_initial_gate",
+          "phase": "settled",
+          "ok": true,
+          "progressivePaidAssets": true,
+          "lanes": {
+            "barracks": {
+              "state": "deferred",
+              "error": null
+            },
+            "construction": {
+              "state": "deferred",
+              "error": null
+            },
+            "storehouse": {
+              "state": "deferred",
+              "error": null
+            }
+          }
+        },
+        {
+          "stage": "first_sync_cpu_and_submit",
+          "duration_ms": 10661,
+          "cpu_prepare_ms": 3299,
+          "render_call_ms": 7362,
+          "native_sequence": 138,
+          "ok": true
+        }
+      ],
+      "nativeRetained": true
+    }
+  ],
+  "last_three_polls": [
+    {
+      "elapsed": 128.55,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 190,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 130.84,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 192,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 136.49,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 194,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 137.64,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 195,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 150.88,
+      "state": "native-three-hold",
+      "reason": "Error: R53 native lost before visible",
+      "native_tick": 198,
+      "displayed_tick": null,
+      "actual_render": false
+    }
+  ],
+  "interpretation": "Actual native opening and zero claimed visible renderer; actual progressive startup stage events show required assets settled, initial sync actual 10661ms, freshness guard then refused before visible. Actual user viewport stayed native; screenshot timeout. No claim HD visible or physical phone quality. Distinct future fresh-current-frame handshake prepared. No retry."
+}

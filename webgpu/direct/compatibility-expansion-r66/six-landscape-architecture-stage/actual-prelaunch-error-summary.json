@@ -1,0 +1,10 @@
+{
+  "scope": "actual Python prelaunch failure before stage admission or HTTP/browser; original receipt folder empty; no page opened, no user gesture sent",
+  "actual_error": "AttributeError: 'str' object has no attribute 'open'",
+  "raw_log_sha256": "e75369acc5428640d32abd68ff84e263d9f7751ca291a018658303729fef05d8",
+  "original_runner_sha256": "8c81fd960397472401e17fe1d903e0aa51b4c41fb8e11807e646e202d974b415",
+  "corrected_runner_sha256": "e296eec216149f3c34c57fe0118b74749d26aee944209e789e07b2c853570606",
+  "exact_fix": "Path(__file__) instead of __file__ for stage.sha",
+  "browser_started": false,
+  "action_attempted": false
+}

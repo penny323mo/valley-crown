@@ -1,0 +1,46 @@
+{
+  "schema": "vc-r57-local-encoder-tool-audit/1",
+  "actualCheckedCLI": {
+    "basisu": null,
+    "toktx": null,
+    "ktx": null,
+    "compressonatorcli": null,
+    "gltfpack": null,
+    "astcenc": null
+  },
+  "actualBundledRuntimeDecoderFiles": [
+    {
+      "baseRelative": "vendor/three/examples/jsm/loaders/KTX2Loader.js",
+      "bytes": 37526,
+      "sha256": "984261d9911b456fdeb299c2a1a0e0afc056638b9bd0aefe97a43c0cc08f65e7"
+    },
+    {
+      "baseRelative": "vendor/three/examples/jsm/libs/ktx-parse.module.js",
+      "bytes": 19932,
+      "sha256": "f40c491f6c44dde511268121f778a0050e73b1a15fd844c1ae2c78c73213eafc"
+    },
+    {
+      "baseRelative": "assets/tevy-decoders/basis_transcoder.js",
+      "bytes": 57529,
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+    },
+    {
+      "baseRelative": "assets/tevy-decoders/basis_transcoder.wasm",
+      "bytes": 527333,
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+    }
+  ],
+  "actualBundledDecoderScope": "Three KTX2Loader imports a Basis transcoder; no encoder admission. KTX2Exporter is not a Basis encoder.",
+  "metadataReadOnly": {
+    "npm_basisu": "1.16.3 third-party ISC wrapper: declared unpackedSize 22,204,245 B, not installed or fetched",
+    "npm_basis_universal": "1.16.4-1 MIT package declared unpackedSize 4,271,814 B, no repository field; not a verified official executable; not installed/fetched",
+    "official_basis_release_latest": "GitHub API tag v2_50_final_snapshot returned no asset whose name contained linux; no binary downloaded",
+    "Khronos KTX release API": "timeout; no further fetch"
+  },
+  "encoderAvailableVerified": false,
+  "compressedArtifactsProduced": 0,
+  "pythonVersion": "3.12.16",
+  "platform": "x86_64",
+  "networkArtifactBytesDownloaded": 0,
+  "futureRequired": "use exact trusted official encoder version; record release/source SHA and executable SHA; compare capability/format and actual texture source before runtime; current fallback uncompressed original full/explicit balanced"
+}

@@ -1,0 +1,61 @@
+{
+  "added": {
+    "assets/fort-masonry-r48/modular_fort_01_wall_arm_1k.jpg": {
+      "bytes": 70614,
+      "sha256": "4cfe98a10168a9dc121314606226bc040fd6e2b307c28d0913f209fa62604a9d"
+    },
+    "assets/fort-masonry-r48/modular_fort_01_wall_diff_1k.jpg": {
+      "bytes": 89095,
+      "sha256": "1f23f1c2579db66f7ab6fe2761a386088d6d08a3be14658291c16bbd3e2674d1"
+    },
+    "assets/fort-masonry-r48/modular_fort_01_wall_nor_gl_1k.jpg": {
+      "bytes": 97986,
+      "sha256": "116100efedc8f990668d3cfae1a333f1abe7ec6db320ffa9ac480572a03d156f"
+    },
+    "frontier-six-r48-parallel-full-pilot.html": {
+      "bytes": 6177,
+      "sha256": "76149d8e4a13e852d808d430398bd2fdbc4600cbe98ef9b28f48c80ce790dd3b"
+    },
+    "runtime/boot_verified_parallel_r48_full.mjs": {
+      "bytes": 3277,
+      "sha256": "4ea89fde045c1fb9754fb09dc57b1fe47df02c1fc6c85edb346072952ca93fbf"
+    },
+    "runtime/compatibility-parallel-command-hud-r48.mjs": {
+      "bytes": 13109,
+      "sha256": "738a0a58c26de7ac8f214d63f15425078e5270cb78df94679a4ab0097fb037b4"
+    },
+    "runtime/compatibility-parallel-host-r48-full.mjs": {
+      "bytes": 15906,
+      "sha256": "901c188962dbcc149e28587d880683589832f9f252065883e53a269555e502f8"
+    },
+    "runtime/compatibility-parallel-interaction-r48.mjs": {
+      "bytes": 20566,
+      "sha256": "4d60a26eaff1b1de97f16b005d6c246898607abf94758084b6dc792430b9a3d2"
+    },
+    "runtime/compatibility-parallel-keep-masonry-r48.mjs": {
+      "bytes": 9664,
+      "sha256": "30481d72bd7b3b1d8ece1aa81aaa0556bab4a5dc000655bd9158ab8b1903ce95"
+    },
+    "runtime/compatibility-parallel-scene-r48-masonry.mjs": {
+      "bytes": 28542,
+      "sha256": "5f71de5a97185a7c4f34c21bf2608cc046d110fd5c43e3e7209e01153114e04a"
+    }
+  },
+  "browser": false,
+  "hud_compose_sha256": "045f5184412a805cdeaa0df57f6b72312ca395e0c9740dcd93ff75a4823b11b8",
+  "inherited_file_count": 1597,
+  "masonry_compose_sha256": "e773da1e0a4c76458d8a813a345c38c6e63bdb16f5748bc4e45a71a14a817ed1",
+  "native_identity_unchanged": true,
+  "native_manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+  "native_pack": {
+    "bytes": 58390640,
+    "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+    "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+  },
+  "new_native_export": false,
+  "prior_stage_sha256": "511499e2ca2de2eb30d677e19ac1ab152e503f29b40c3e0b98572f9b929fe92f",
+  "private": true,
+  "public": false,
+  "route": "frontier-six-r48-parallel-full-pilot.html",
+  "schema": "vc-r48-private-parallel-integrated-stage/1"
+}

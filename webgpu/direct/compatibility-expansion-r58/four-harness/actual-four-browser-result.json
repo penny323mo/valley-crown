@@ -1,0 +1,1116 @@
+{
+  "schema": "vc-r58-four-spacing-three-browser-smoke/1",
+  "scope": "one real fresh private 4P R50 corrected native route and optional R53 Three/HUD; Chromium SwiftShader, no iPhone/performance/release claim",
+  "runner_sha256": "2dd76cb1a7ec6c1223d08632ad318a50d0967b2edc746caa33cae84ceda793f6",
+  "pass": false,
+  "native_pass": true,
+  "renderer_pass": false,
+  "selection_pass": false,
+  "raw_stock_order_pass": false,
+  "visual_pass": false,
+  "opening_seconds": 28.93,
+  "elapsed_seconds": 257.834,
+  "stage": {
+    "receipt_sha256": "b545d24da9e81c509b41bd32e549ae16c03c7051d30cc87e15e3b5faf35308f8",
+    "manifest_sha256": "283707391c6d9a32bc4550b9c5da7b09a361c3c2ef2141ed4576b6056c773e34",
+    "pack": {
+      "bytes": 58338500,
+      "path": "frontier-spacing-three-r55-aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41.pck",
+      "sha256": "aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41"
+    },
+    "native_proof": "dd061034f891ea5ab8220a6593234d644025feec0fdd4342fb2d03655e677a3a",
+    "admission": "d9206d8513ab794d146a710cf7a274cea893d864afb6c7c8aed533d017eda106",
+    "source": "c652f13a5a741807df87eae15397013adefcdcdea94074f12991d45b95774f73",
+    "file_count": 1025
+  },
+  "overlap_samples": [
+    {
+      "tick": 4,
+      "sequence": 3,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 8,
+      "sequence": 4,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 10,
+      "sequence": 6,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 12,
+      "sequence": 7,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    }
+  ],
+  "three_polls": [
+    {
+      "elapsed": 1.45,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 21,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 2.65,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 22,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 3.67,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 23,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 4.51,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 25,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 5.65,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 26,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 7.17,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 27,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 8.61,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 29,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 9.75,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 30,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 10.93,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 31,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 12.11,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 33,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 13.0,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 34,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 14.09,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 36,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 15.65,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 37,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 17.07,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 38,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 18.61,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 40,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 19.67,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 41,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 20.5,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 42,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 21.3,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 43,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 22.1,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 45,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 23.03,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 46,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 24.03,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 47,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 24.98,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 49,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 25.76,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 50,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 26.96,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 51,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 27.76,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 53,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 28.63,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 54,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 29.86,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 57,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 32.13,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 59,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 32.9,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 61,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 33.69,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 62,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 34.95,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 63,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 36.19,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 65,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 37.17,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 66,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 39.63,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 69,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 40.49,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 70,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 42.2,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 73,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 43.14,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 74,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 44.83,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 77,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 46.39,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 79,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 58.25,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 83,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 59.44,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 85,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 61.89,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 88,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 63.46,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 90,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 64.35,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 91,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 65.5,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 93,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 69.23,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 96,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 72.17,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 98,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 73.58,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 100,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 75.26,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 101,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 76.93,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 102,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 78.45,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 104,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 79.9,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 105,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 80.76,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 106,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 81.65,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 107,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 82.75,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 109,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 83.81,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 110,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 85.77,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 111,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 88.01,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 113,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 89.98,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 114,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 91.43,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 115,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 93.02,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 118,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 94.31,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 122,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 95.04,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 123,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 96.37,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 126,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 98.19,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 128,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 99.16,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 130,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 100.25,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 131,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 102.29,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 132,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 105.51,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 135,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 106.38,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 136,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 108.09,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 138,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 110.11,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 140,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 111.58,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 142,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 112.54,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 143,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 113.76,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 144,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 115.53,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 146,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 116.96,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 148,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 117.93,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 150,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 119.03,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 151,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 120.0,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 152,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 121.3,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 154,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 122.88,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 155,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 123.85,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 156,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 125.03,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 158,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 127.16,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 160,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 128.47,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 162,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 129.8,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 163,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 131.29,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 164,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 133.17,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 166,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 134.99,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 167,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 136.56,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 168,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 138.64,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 171,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 140.1,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 172,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 141.74,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 174,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 143.02,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 175,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 144.88,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 176,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 148.25,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 179,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 150.96,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 182,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 152.5,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 184,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 153.65,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 185,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 154.54,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 187,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 156.29,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 190,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 157.49,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 191,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 159.54,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 192,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 161.02,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 194,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 162.49,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 195,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 163.67,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 197,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 165.13,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 202,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 166.16,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 203,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 167.4,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 204,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 168.86,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 207,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 170.33,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 208,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 172.66,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 210,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 174.74,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 211,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 178.79,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 213,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 180.52,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 215,
+      "displayed_tick": null,
+      "actual_render": false
+    }
+  ],
+  "renderer_hold": "no two distinct current real 3D overlay readbacks before limit",
+  "capture_or_readback_hold": "TimeoutError('Page.screenshot: Timeout 16000ms exceeded.\\nCall log:\\n  - taking page screenshot\\n  - waiting for fonts to load...\\n  - fonts loaded\\n')",
+  "exact_transfers_final": true,
+  "failure": null,
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "nonlocal_requests": [],
+  "raw_receipt_sha256": "167385b2564d276b62a0c302920e0a4fcd644e41267a733d9e9e509c75f9ad21",
+  "actual_request_response_counts": [
+    342,
+    342
+  ],
+  "native_after_renderer_hold": {
+    "native": {
+      "active": true,
+      "buttons": [],
+      "fog_size": 66049,
+      "keep_nodes": 4,
+      "model_bound": true,
+      "mount": {
+        "bound_controller": true,
+        "controller": true,
+        "entry": true,
+        "error": "",
+        "grand_controls": true,
+        "no_legacy_save_button": true,
+        "pause_mount": true,
+        "precinct": true,
+        "rebuild": true,
+        "storehouse": true,
+        "view_scope": true
+      },
+      "paused": false,
+      "save_mode": "fresh_only_codec_unqualified",
+      "schema": "vc-r51-spacing-four-readback/1",
+      "seats": 4,
+      "tick": 216,
+      "title": false,
+      "transition": false,
+      "viewport": [
+        1168,
+        540
+      ]
+    },
+    "host": {
+      "protocol": "vc-r53-spacing-three-render/1",
+      "profile": "vc-r51-spacing-four/1",
+      "geometry": "v15_civic_crossroads_4p_geometry_v1",
+      "model": "vc-r50-timber-reserved-contacts/1",
+      "enabled": true,
+      "nativeCanvasRequired": true
+    },
+    "nativeCanvas": {
+      "connected": true,
+      "hidden": false,
+      "display": "block",
+      "visibility": "visible",
+      "pointerEvents": "auto",
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "backing": [
+        1168,
+        540
+      ],
+      "disabled": false,
+      "hitCenter": true
+    },
+    "threeCanvas": {
+      "connected": true,
+      "hidden": false,
+      "display": "block",
+      "visibility": "visible",
+      "pointerEvents": "none",
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "backing": [
+        150,
+        75
+      ],
+      "disabled": false,
+      "hitCenter": false
+    },
+    "overlay": {
+      "connected": true,
+      "hidden": false,
+      "display": "block",
+      "visibility": "visible",
+      "pointerEvents": "none",
+      "opacity": "0",
+      "rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "backing": [
+        0,
+        0
+      ],
+      "disabled": false,
+      "hitCenter": false
+    },
+    "note": "載入實際 3D 視圖…",
+    "renderEvidence": {
+      "status": null,
+      "actual_backend": null,
+      "session": null,
+      "sequence": null,
+      "tick": null,
+      "missing": null,
+      "draws": null,
+      "actualR32RasterBudget": null,
+      "actualR28bGraphicsQuality": null,
+      "actualR29SoftwareGpuQueue": null,
+      "actors": null,
+      "staticRows": null
+    }
+  },
+  "interpretation": "Actual corrected query and CSS transport resolved prior 404. Actual native opening and continued native tick216. Three opening state remained without real current frame for 180s; 342 requests and responses, no console errors, 150x75 backing uninitialized; no selection/stock action or qualified visual. Actual Page.screenshot timed out. No fabricated screenshot or repeated exact candidate. Source startup bottleneck investigation underway."
+}

@@ -1,0 +1,26 @@
+{
+  "audit_pass": true,
+  "base_import_manifest": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "base_source_manifest": [
+    1880,
+    "1ab67c2b29ff0a9b4ee2e5e01871b415d040e0b94c9c1cb37d580b80da4a5a79"
+  ],
+  "changed_files": {
+    "export_presets.cfg": "c4d53a65b57f02d628efbf67194be2b4b835628cd74428bca4e17ce1362152c9",
+    "frontier_r51_spacing_view.gd": "0ae8fedb3d3b83ce3018b7f517982315f0ab396c3e3b3ed2cdcdc8d4c999ff4f",
+    "frontier_r61_native_presentation_bridge.gd": "0f1ff13a8f2423399fe09383b9ab42f4ed09145fc4909fcd851796cfd4dbf4fa",
+    "proof_r62_native_lease.gd": "d4d3275d94924ce0d795f0e3b06ff81bb0cd65fa58920a996c97d78feaa61e05"
+  },
+  "expected_overlay_preimport_source_manifest": [
+    1882,
+    "84100eb29352c195497c31b416cafffc614f12984b756bef6b5745a44717f840"
+  ],
+  "export": false,
+  "gpu": false,
+  "materialized": false,
+  "native_run": false,
+  "schema": "vc-r62-native-lease-overlay-recipe/1"
+}

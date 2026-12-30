@@ -1,0 +1,614 @@
+{
+  "schema": "vc-r58-parallel-activation-local-browser-smoke/1",
+  "scope": "one private local unchanged R46 parallel native title and current R57 local native target/asset identity; retained R54 HD, moving native fog elsewhere allowed, no whole-map equivalence; actual 1168×540 SwiftShader screenshot only; no gameplay or phone FPS",
+  "runner_sha256": "38030a56e91bf1daf1cb54b66f46bf48dca081ee8e6c85dfd7420aa7dc979421",
+  "stage": {
+    "stage_receipt_sha256": "2d9f43a2bfe246ce9941d5b0c20b205cd0535bb20ff47e0c9b89bfbb2cac27d2",
+    "manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+    "pack": {
+      "bytes": 58390640,
+      "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+      "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+    },
+    "profile": "vc-r46-parallel-fronts-six/1",
+    "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+    "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+    "save_mode": "fresh_only_codec_unqualified",
+    "target_native_proof_sha256": "c34df2b4d426beef6891296dcde611f25e5336ab09fefd0768b8d29797328f5a",
+    "export_receipt_sha256": "58793548fb4569f61f2cf41948a10a93186a16c3a80148f057a53b3232fd1f59",
+    "packed_resource_proof_sha256": "1f1ea0aece2d0766b180bbce0c0aa8a7ccf2ca863ea5f331af09e952a91cba7e",
+    "prior_stage_receipt_sha256": "37b7e5171f283ee1f4c57187070e1c2fb79d6728e6d6cb4d911eeee3c9125fc4",
+    "compose_sha256": "97f45ca46e52add799ea493dc1f288976d2ee9f5bf881d8d35a9e8e422064d0f",
+    "route": "frontier-six-r57-parallel-corrected-visual-pilot.html",
+    "art_additions": 11,
+    "ore_donor_sha256": "26c8a07cc5ff2f9d9bbb9776df04a0324a8dde9a4fa6f53f25a768f1135a0d74",
+    "helm_donor_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+    "source_credits_verified": true,
+    "full_additions": 9,
+    "exact_hd_originals": 7,
+    "new_visual_asset_transfer_bytes": 0
+  },
+  "native_pass": true,
+  "localized_pass": true,
+  "visual_pass": false,
+  "whole_scope_qualified": false,
+  "local_smoke_completed": true,
+  "actual_preview_contact_sent": true,
+  "opening_seconds": 27.495092675002525,
+  "elapsed_seconds": 222.847,
+  "native_fallback_after_close": true,
+  "actual_localized_diagnostic_screenshot": {
+    "path": "actual-r57-localized-diagnostic.png",
+    "bytes": 823123,
+    "sha256": "5daa2a19b2ae2c3c53cd4f1e6056c54e11a0a6b67e43dca3be006906d2d66f37",
+    "size": [
+      1168,
+      540
+    ]
+  },
+  "historical_parallel_comparison": {
+    "eligible": true,
+    "matched_ids": {
+      "woodland": [
+        "stock:1",
+        "stock:4",
+        "stock:8",
+        "stock:9"
+      ]
+    },
+    "sameNativeCamera": true,
+    "sameRaster": true,
+    "sameNativeWorldYawAndStaticMaskWhereApplicable": true,
+    "priorImageClassification": "actual R55 local diagnostic; dark/sparse woodland visually unacceptable, whole map not qualified",
+    "road_crop_eligible": false,
+    "road_crop_hold": "R55 historical receipt lacks per-cell current-road set; aggregate counts insufficient. No claim of exact same road cell crop."
+  },
+  "localized_actual_crops": {
+    "woodland": {
+      "id": "stock:1",
+      "normalized_view_rect": [
+        0.39795150823197956,
+        0.4573123101865805,
+        0.5679515082319796,
+        0.6673123101865805
+      ],
+      "oldDiagnosticBefore": {
+        "path": "r55-diagnostic-woodland-before-crop.png",
+        "sha256": "34dbf1867bccda6534592e44caf837967d23b69fdb47aeb07973ae5c93470d03",
+        "bytes": 42206,
+        "crop_box": [
+          464,
+          246,
+          664,
+          361
+        ],
+        "crop_raster": [
+          200,
+          115
+        ],
+        "source_sha256": "0fabd87d7f032eaf9e568f849db5e149bb3a43829611e2acdc3953813e92725d",
+        "resampling": false
+      },
+      "currentLocalDiagnosticAfter": {
+        "path": "r57-local-woodland-after-crop.png",
+        "sha256": "b0c8a46fa931fad0c0e7b0a037ba23fc45139a66fa676a6ecd6e8a29158d341d",
+        "bytes": 45000,
+        "crop_box": [
+          464,
+          246,
+          664,
+          361
+        ],
+        "crop_raster": [
+          200,
+          115
+        ],
+        "source_sha256": "5daa2a19b2ae2c3c53cd4f1e6056c54e11a0a6b67e43dca3be006906d2d66f37",
+        "resampling": false
+      }
+    }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "nonlocal_requests": [],
+  "raw_receipt_sha256": "179782ef3e25f48bb50b122dfe97e87bedcf3771e9e7a96d0a958e77596a5271",
+  "raw_receipt_bytes": 8903899,
+  "original_full_reduced_sha256": "eae08cad117c9644e4e6fcff6b083ff818dc5628b0c9c26a968c9853259139ce",
+  "actual_bracket": {
+    "pass": false,
+    "whole_scope_qualified": false,
+    "partial": true,
+    "local_all_classes": true,
+    "same_native_camera_current_readbacks": true,
+    "retained_hd_hall_fabric_shadow_both": true,
+    "road_source_bound_both": true,
+    "road_cell_crop_eligible": false,
+    "scope": "actual localized source and native fit witness only; visual quality human judgement required. Road exact current native fans bound but no per-cell historical mask was recorded, so no road crop claim."
+  },
+  "actual_local_readback": {
+    "preview_before": {
+      "tick": 148,
+      "session": 1,
+      "actualCamera": {
+        "basis": [
+          [
+            0.707106828689575,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.500000059604645,
+            0.70710676908493,
+            -0.500000059604645
+          ],
+          [
+            -0.499999970197678,
+            0.70710688829422,
+            0.499999970197678
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          -10.625,
+          0,
+          -84.6539840698242
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 31,
+        "position": [
+          -36.7879486083984,
+          37,
+          -58.4910354614258
+        ]
+      },
+      "framebuffer": [
+        1168,
+        540
+      ],
+      "rendered_count": 20,
+      "missing_count": 0,
+      "road": {
+        "profile": "r57-hd-path-photographic-feather/1",
+        "actualMaterialObjectBound": true,
+        "actualRoadGroupIndexCount": 15840,
+        "actualRoadFans": 880,
+        "actualSourcePins": [
+          {
+            "role": "meadow_diff",
+            "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+            "bytes": 4766204,
+            "width": 2048,
+            "height": 2048
+          },
+          {
+            "role": "earth_diff",
+            "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+            "bytes": 2788295,
+            "width": 2048,
+            "height": 2048
+          },
+          {
+            "role": "meadow_normal",
+            "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+            "bytes": 6047262,
+            "width": 2048,
+            "height": 2048
+          },
+          {
+            "role": "earth_normal",
+            "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+            "bytes": 2506245,
+            "width": 2048,
+            "height": 2048
+          }
+        ],
+        "actualDecodedDimensions": [
+          [
+            2048,
+            2048
+          ],
+          [
+            2048,
+            2048
+          ],
+          [
+            2048,
+            2048
+          ],
+          [
+            2048,
+            2048
+          ]
+        ],
+        "actualPathPhotoAndNormalNodeInputs": true,
+        "actualGroundScope": {
+          "profile": "r57-hd-path-photographic-feather/1",
+          "actualNativeCurrentRoadFans": 880,
+          "actualRoadTriangles": 5280,
+          "exactFanIndexTripletsAndWinding": true,
+          "nativeUnknownOrFogRoadFaces": 0,
+          "originalTotalTriangles": 63894,
+          "addedTriangles": 0,
+          "addedDrawGroups": 1,
+          "extraWeightBytes": 298172,
+          "actualRoadUVExistingR53WorldWarp": true,
+          "resourceStockAndCollisionMutation": false
+        },
+        "onlyNativeCurrentRoadFaces": true,
+        "addedDrawGroups": 1,
+        "addedTriangles": 0,
+        "newTextureBytes": 0,
+        "extraSamplesPerRoadFragment": 2,
+        "physicalGPUFrameNotYetQualified": true
+      },
+      "woodland": {
+        "profile": "r56-authentic-leaf-source-coverage-and-daylight/1",
+        "actualCorrectedStockIds": [
+          "stock:1",
+          "stock:4",
+          "stock:6",
+          "stock:7",
+          "stock:8",
+          "stock:9"
+        ],
+        "actualFallbackGreenStockIds": [],
+        "actualNativeGeometryUnchanged": true,
+        "actualVisualImprovementUnverified": true
+      },
+      "woodland_visible_rows": [
+        {
+          "id": "stock:1",
+          "assetSha": "f65b34263e22597f496a7af23771e496835c5a6d00e80ae66b35ce1a8f9a2290",
+          "actualWorld": [
+            -14.4500007629395,
+            0,
+            -82.4456176757812
+          ],
+          "actualYaw": 0,
+          "source_scope": {
+            "profile": "r56-authentic-leaf-source-coverage-and-daylight/1",
+            "actualAllLeafMaterialCorrectionsExact": true,
+            "originalGeometryAndSourceMapsRetained": true,
+            "actualRenderedImprovementUnverified": true,
+            "nativeMutation": false
+          }
+        },
+        {
+          "id": "stock:4",
+          "assetSha": "58fffa8edd3258ef3b0a16d0dac800db65a749114d71381c7835f8e5838f1615",
+          "actualWorld": [
+            -18.7000007629395,
+            0,
+            -75.0844039916992
+          ],
+          "actualYaw": 0,
+          "source_scope": {
+            "profile": "r56-authentic-leaf-source-coverage-and-daylight/1",
+            "actualAllLeafMaterialCorrectionsExact": true,
+            "originalGeometryAndSourceMapsRetained": true,
+            "actualRenderedImprovementUnverified": true,
+            "nativeMutation": false
+          }
+        },
+        {
+          "id": "stock:6",
+          "assetSha": "86f27ebc6d4a97573c9b1ab387bf1e569130f49e4fa60df8985c3ab684017abd",
+          "actualWorld": [
+            15.7250003814697,
+            0,
+            -96.4319305419922
+          ],
+          "actualYaw": 0,
+          "source_scope": {
+            "profile": "r56-authentic-leaf-source-coverage-and-daylight/1",
+            "actualAllLeafMaterialCorrectionsExact": true,
+            "originalGeometryAndSourceMapsRetained": true,
+            "actualRenderedImprovementUnverified": true,
+            "nativeMutation": false
+          }
+        },
+        {
+          "id": "stock:7",
+          "assetSha": "2465580028c83768852e579b011e566b6ed9f862d255849b1be97dda9e23cbe9",
+          "actualWorld": [
+            17.8500003814697,
+            0,
+            -88.3345947265625
+          ],
+          "actualYaw": 0,
+          "source_scope": {
+            "profile": "r56-authentic-leaf-source-coverage-and-daylight/1",
+            "actualAllLeafMaterialCorrectionsExact": true,
+            "originalGeometryAndSourceMapsRetained": true,
+            "actualRenderedImprovementUnverified": true,
+            "nativeMutation": false
+          }
+        },
+        {
+          "id": "stock:8",
+          "assetSha": "86f27ebc6d4a97573c9b1ab387bf1e569130f49e4fa60df8985c3ab684017abd",
+          "actualWorld": [
+            17.8500003814697,
+            0,
+            -80.9733810424805
+          ],
+          "actualYaw": 0,
+          "source_scope": {
+            "profile": "r56-authentic-leaf-source-coverage-and-daylight/1",
+            "actualAllLeafMaterialCorrectionsExact": true,
+            "originalGeometryAndSourceMapsRetained": true,
+            "actualRenderedImprovementUnverified": true,
+            "nativeMutation": false
+          }
+        },
+        {
+          "id": "stock:9",
+          "assetSha": "2465580028c83768852e579b011e566b6ed9f862d255849b1be97dda9e23cbe9",
+          "actualWorld": [
+            15.7250003814697,
+            0,
+            -72.8760375976562
+          ],
+          "actualYaw": 0,
+          "source_scope": {
+            "profile": "r56-authentic-leaf-source-coverage-and-daylight/1",
+            "actualAllLeafMaterialCorrectionsExact": true,
+            "originalGeometryAndSourceMapsRetained": true,
+            "actualRenderedImprovementUnverified": true,
+            "nativeMutation": false
+          }
+        }
+      ]
+    },
+    "preview_after": {
+      "tick": 160,
+      "session": 1,
+      "actualCamera": {
+        "basis": [
+          [
+            0.707106828689575,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.500000059604645,
+            0.70710676908493,
+            -0.500000059604645
+          ],
+          [
+            -0.499999970197678,
+            0.70710688829422,
+            0.499999970197678
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          -10.625,
+          0,
+          -84.6539840698242
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 31,
+        "position": [
+          -36.7879486083984,
+          37,
+          -58.4910354614258
+        ]
+      },
+      "framebuffer": [
+        1168,
+        540
+      ],
+      "rendered_count": 20,
+      "missing_count": 0,
+      "road": {
+        "profile": "r57-hd-path-photographic-feather/1",
+        "actualMaterialObjectBound": true,
+        "actualRoadGroupIndexCount": 14580,
+        "actualRoadFans": 810,
+        "actualSourcePins": [
+          {
+            "role": "meadow_diff",
+            "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+            "bytes": 4766204,
+            "width": 2048,
+            "height": 2048
+          },
+          {
+            "role": "earth_diff",
+            "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+            "bytes": 2788295,
+            "width": 2048,
+            "height": 2048
+          },
+          {
+            "role": "meadow_normal",
+            "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+            "bytes": 6047262,
+            "width": 2048,
+            "height": 2048
+          },
+          {
+            "role": "earth_normal",
+            "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+            "bytes": 2506245,
+            "width": 2048,
+            "height": 2048
+          }
+        ],
+        "actualDecodedDimensions": [
+          [
+            2048,
+            2048
+          ],
+          [
+            2048,
+            2048
+          ],
+          [
+            2048,
+            2048
+          ],
+          [
+            2048,
+            2048
+          ]
+        ],
+        "actualPathPhotoAndNormalNodeInputs": true,
+        "actualGroundScope": {
+          "profile": "r57-hd-path-photographic-feather/1",
+          "actualNativeCurrentRoadFans": 810,
+          "actualRoadTriangles": 4860,
+          "exactFanIndexTripletsAndWinding": true,
+          "nativeUnknownOrFogRoadFaces": 0,
+          "originalTotalTriangles": 63894,
+          "addedTriangles": 0,
+          "addedDrawGroups": 1,
+          "extraWeightBytes": 298172,
+          "actualRoadUVExistingR53WorldWarp": true,
+          "resourceStockAndCollisionMutation": false
+        },
+        "onlyNativeCurrentRoadFaces": true,
+        "addedDrawGroups": 1,
+        "addedTriangles": 0,
+        "newTextureBytes": 0,
+        "extraSamplesPerRoadFragment": 2,
+        "physicalGPUFrameNotYetQualified": true
+      },
+      "woodland": {
+        "profile": "r56-authentic-leaf-source-coverage-and-daylight/1",
+        "actualCorrectedStockIds": [
+          "stock:1",
+          "stock:4",
+          "stock:6",
+          "stock:7",
+          "stock:8",
+          "stock:9"
+        ],
+        "actualFallbackGreenStockIds": [],
+        "actualNativeGeometryUnchanged": true,
+        "actualVisualImprovementUnverified": true
+      },
+      "woodland_visible_rows": [
+        {
+          "id": "stock:1",
+          "assetSha": "f65b34263e22597f496a7af23771e496835c5a6d00e80ae66b35ce1a8f9a2290",
+          "actualWorld": [
+            -14.4500007629395,
+            0,
+            -82.4456176757812
+          ],
+          "actualYaw": 0,
+          "source_scope": {
+            "profile": "r56-authentic-leaf-source-coverage-and-daylight/1",
+            "actualAllLeafMaterialCorrectionsExact": true,
+            "originalGeometryAndSourceMapsRetained": true,
+            "actualRenderedImprovementUnverified": true,
+            "nativeMutation": false
+          }
+        },
+        {
+          "id": "stock:4",
+          "assetSha": "58fffa8edd3258ef3b0a16d0dac800db65a749114d71381c7835f8e5838f1615",
+          "actualWorld": [
+            -18.7000007629395,
+            0,
+            -75.0844039916992
+          ],
+          "actualYaw": 0,
+          "source_scope": {
+            "profile": "r56-authentic-leaf-source-coverage-and-daylight/1",
+            "actualAllLeafMaterialCorrectionsExact": true,
+            "originalGeometryAndSourceMapsRetained": true,
+            "actualRenderedImprovementUnverified": true,
+            "nativeMutation": false
+          }
+        },
+        {
+          "id": "stock:6",
+          "assetSha": "86f27ebc6d4a97573c9b1ab387bf1e569130f49e4fa60df8985c3ab684017abd",
+          "actualWorld": [
+            15.7250003814697,
+            0,
+            -96.4319305419922
+          ],
+          "actualYaw": 0,
+          "source_scope": {
+            "profile": "r56-authentic-leaf-source-coverage-and-daylight/1",
+            "actualAllLeafMaterialCorrectionsExact": true,
+            "originalGeometryAndSourceMapsRetained": true,
+            "actualRenderedImprovementUnverified": true,
+            "nativeMutation": false
+          }
+        },
+        {
+          "id": "stock:7",
+          "assetSha": "2465580028c83768852e579b011e566b6ed9f862d255849b1be97dda9e23cbe9",
+          "actualWorld": [
+            17.8500003814697,
+            0,
+            -88.3345947265625
+          ],
+          "actualYaw": 0,
+          "source_scope": {
+            "profile": "r56-authentic-leaf-source-coverage-and-daylight/1",
+            "actualAllLeafMaterialCorrectionsExact": true,
+            "originalGeometryAndSourceMapsRetained": true,
+            "actualRenderedImprovementUnverified": true,
+            "nativeMutation": false
+          }
+        },
+        {
+          "id": "stock:8",
+          "assetSha": "86f27ebc6d4a97573c9b1ab387bf1e569130f49e4fa60df8985c3ab684017abd",
+          "actualWorld": [
+            17.8500003814697,
+            0,
+            -80.9733810424805
+          ],
+          "actualYaw": 0,
+          "source_scope": {
+            "profile": "r56-authentic-leaf-source-coverage-and-daylight/1",
+            "actualAllLeafMaterialCorrectionsExact": true,
+            "originalGeometryAndSourceMapsRetained": true,
+            "actualRenderedImprovementUnverified": true,
+            "nativeMutation": false
+          }
+        },
+        {
+          "id": "stock:9",
+          "assetSha": "2465580028c83768852e579b011e566b6ed9f862d255849b1be97dda9e23cbe9",
+          "actualWorld": [
+            15.7250003814697,
+            0,
+            -72.8760375976562
+          ],
+          "actualYaw": 0,
+          "source_scope": {
+            "profile": "r56-authentic-leaf-source-coverage-and-daylight/1",
+            "actualAllLeafMaterialCorrectionsExact": true,
+            "originalGeometryAndSourceMapsRetained": true,
+            "actualRenderedImprovementUnverified": true,
+            "nativeMutation": false
+          }
+        }
+      ]
+    }
+  },
+  "interpretation": "R57 source rendered during distinct verified activation. Actual road source node binding true, exact native current only, six corrected wood stocks no fallback, 20 actual models/0 missing, full 1168×540. Visual green instead of black, actual muddy roads instead of orange, still sparse. Local stable woodland crop only; no exact historical road cell crop, whole scope false, no phone/gameplay proof. Native retained and continued."
+}

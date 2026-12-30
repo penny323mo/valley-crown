@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "checks": [
+    "full-2k exact seven real files, byte totals, mocked dimensions/sampling/disposal",
+    "mobile-balanced-2k-diffuse exact seven real files, byte totals, mocked dimensions/sampling/disposal",
+    "diffuse exact same bytes in both modes",
+    "unknown, implicit and external source modes reject",
+    "tainted actual bytes hold, no fallback, partial disposal",
+    "wrong mocked decoded size holds; no fallback"
+  ],
+  "scope": "Actual files SHA verified; fake browser decode/Texture only. No rendering, capture, export, deployment or phone claim."
+}

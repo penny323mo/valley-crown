@@ -1,0 +1,24 @@
+{
+  "activated": false,
+  "actual_new_pack": false,
+  "base_manifest_sha256": "34796e6de344e50dba98b495493de079186e6bc7e79fbb0ba6bac2c78d5ba8fd",
+  "base_stage_receipt_sha256": "0b94ea6abac3d1359447097d1b08c3fd70a79feb123b924e3df668f84ad935a0",
+  "boot_template": {
+    "bytes": 11091,
+    "sha256": "61dcd3245fb976f160c8940cf22213ef4ab95d064a66ba93c53aab867c8766c3"
+  },
+  "browser": false,
+  "deployment": false,
+  "entry_template": {
+    "bytes": 5622,
+    "sha256": "c65547e8ee98646056b1fae094535071dfa257c362f564ae898295972dd8cb25"
+  },
+  "old_modules_excluded": [
+    "runtime/r53-spacing-integrate.mjs",
+    "runtime/r53-spacing-render-admission.mjs"
+  ],
+  "r64_fence_source_sha256": "51d8edfd3f9dd40907131f78143df112fa02a27b4ef107717963e031d791093b",
+  "schema": "vc-r65-native-lease-web-source-overlay/1",
+  "source_only": true
+}
+changed files 31 retained 1002

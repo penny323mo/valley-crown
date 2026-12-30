@@ -1,0 +1,18 @@
+--- a/frontier_team_view.gd
++++ b/frontier_team_view.gd
+@@ -834,6 +834,7 @@
+ var match_menu:Control
+ var match_nav:Array=[]
+ var match_menu_root:Control
++const R66CommandArtHUD=preload("res://frontier_r66_command_art_hud.gd")
+ var command_prices:Dictionary={}
+ var price_symbols:Dictionary={}
+ var rally_mode:=false
+@@ -4660,6 +4661,7 @@
+ 	if is_instance_valid(tower_fx):tower_fx.advance(delta,func(p):var cell:=cell_at(p);return visible_now(cell) and sim._visible(seat,cell))
+ 	update_map_marks()
+ 	refresh_result()
++	R66CommandArtHUD.refresh(self)
+ 
+ func sync_realm_card_hint():
+ 	if not is_instance_valid(realm_card_hint):return

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Valley Crown Rebuild</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="frontier-spacing-three-r55.icon.png" />
+<link rel="apple-touch-icon" href="frontier-spacing-three-r55.apple-touch-icon.png"/>
+
+	
+<link rel="stylesheet" href="runtime/battle-console.css">
+<link rel="stylesheet" href="runtime/portrait-command-deck.css">
+<link rel="stylesheet" href="runtime/premium-current-console.css">
+<link rel="stylesheet" href="runtime/compatibility-command-r2.css">
+<link rel="stylesheet" href="runtime/crossroads-title.css">
+<link rel="stylesheet" href="runtime/static-loading.css">
+<link rel="stylesheet" href="runtime/royal-campaign-ui-r3.css">
+<link rel="stylesheet" href="runtime/royal-action-cards-r4.css">
+<link rel="stylesheet" href="runtime/compatibility-expansion-campaign-r28.css">
+<link rel="stylesheet" href="runtime/compatibility-economy-ledger-r6.css">
+<link rel="stylesheet" href="runtime/compatibility-inspector-r7.css">
+<link rel="stylesheet" href="runtime/compatibility-compact-deck-r14.css">
+<link rel="stylesheet" href="runtime/compatibility-lifecycle-r15.css">
+<link rel="stylesheet" href="runtime/compatibility-direct-ground-r16.css">
+<link rel="stylesheet" href="runtime/compatibility-group-touch-r17.css">
+<link rel="stylesheet" href="runtime/compatibility-field-instrument-r23.css">
+<link rel="stylesheet" href="runtime/compatibility-selection-plate-r24.css">
+<link rel="stylesheet" href="runtime/compatibility-war-table-r25.css">
+<link rel="stylesheet" href="runtime/compatibility-command-dais-r26.css">
+<link rel="stylesheet" href="runtime/compatibility-regiment-hud-r28.css">
+<link rel="stylesheet" href="runtime/compatibility-loading-r26.css">
+<link rel="stylesheet" href="runtime/compatibility-quick-opening-r28.css">
+<link rel="stylesheet" href="runtime/royal-cinematic-entry-r33.css">
+<link rel="stylesheet" href="runtime/opening-plan-r34.css">
+<link rel="stylesheet" href="runtime/compatibility-recovery-guide-r29.css">
+<link rel="stylesheet" href="runtime/field-action-ribbon-r32.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/webgpu":"./vendor/three/build/three.webgpu.js","three/tsl":"./vendor/three/build/three.tsl.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+<link id="r56-host-module" rel="modulepreload" href="runtime/r53-spacing-render-admission.mjs" integrity="sha256-IUz40zOdlq27zoi5WjIK3ZgX/KDBoeVLdTkkgMDh9jw=" crossorigin="anonymous">
+<style>
+#r56-three-toggle,#r59-balanced-toggle,#r56-three-note,#r64-cancel-prewarm{position:fixed;z-index:2147483500;right:max(8px,env(safe-area-inset-right));font:600 13px/1.25 system-ui;color:#eee3bf;background:#23332c;border:1px solid #b69b62;border-radius:5px;padding:8px 10px}
+#r56-three-toggle{top:max(64px,calc(env(safe-area-inset-top) + 52px));min-width:44px;min-height:44px;touch-action:manipulation}
+#r59-balanced-toggle{top:max(116px,calc(env(safe-area-inset-top) + 104px));min-width:44px;min-height:44px;touch-action:manipulation} #r56-three-note{bottom:max(64px,calc(env(safe-area-inset-bottom) + 52px));pointer-events:none}
+#r64-cancel-prewarm{top:max(64px,calc(env(safe-area-inset-top) + 52px));min-height:44px;touch-action:manipulation} #r64-cancel-prewarm[hidden],#r56-three-toggle[hidden],#r59-balanced-toggle[hidden],#r56-three-note[hidden]{display:none!important}
+</style>
+</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+<button id="r56-three-toggle" type="button" hidden disabled>試用 3D 戰場 · 完整 2K</button>
+<button id="r59-balanced-toggle" type="button" hidden disabled>省資源 · 2K 色圖／1K 細節</button>
+<button id="r64-cancel-prewarm" type="button" hidden disabled>取消預載</button>
+<div id="r56-three-note" role="status" aria-live="polite" hidden></div>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="frontier-spacing-three-r55.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script id="r56-native-engine" src="frontier-spacing-three-r55.js" integrity="sha256-4/Vu5A5vhDcQU9sGaSz6wV4shllUexHGst+hmW2r2YE=" crossorigin="anonymous"></script>
+		<script type="application/json" id="r56-native-config">{"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"frontier-spacing-three-r55","experimentalVK":false,"fileSizes":{"frontier-spacing-three-r55.wasm":37700666,"frontier-spacing-three-r55-aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41.pck":58338500},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"frontier-spacing-three-r55-aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41.pck","persistentPaths":[]}</script>
+<script type="module" src="runtime/boot-verified-r56-four.mjs" integrity="sha256-QYJ3Zzji9rVjPVNJ7bmcUxrB9a3F7AM6xHFsbFje6Zs=" crossorigin="anonymous"></script>
+	</body>
+</html>
+

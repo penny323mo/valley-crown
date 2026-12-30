@@ -1,0 +1,51 @@
+{
+  "actual": {
+    "active_actual_viewport_disable_3d": true,
+    "active_tick": 1,
+    "actual_browser_overlay": false,
+    "actual_expiry_reason": "lease_expired",
+    "actual_gpu": false,
+    "actual_model_instance": "-9223371866498922883",
+    "actual_paused_tick": 24,
+    "actual_pixels": false,
+    "actual_session": 1,
+    "actual_user_pause": true,
+    "deployment": false,
+    "expired_actual_viewport_disable_3d": false,
+    "expired_tick": 24,
+    "export": false,
+    "failures": [],
+    "headless": true,
+    "last_tick": 25,
+    "opening_tick": 1,
+    "pass": true,
+    "paused_actual_viewport_disable_3d": false,
+    "schema": "vc-r62-native-presentation-state-machine-proof/1",
+    "screenshot": false,
+    "synthetic_host_attestation_for_native_state_only": true
+  },
+  "actual_browser_overlay": false,
+  "actual_gpu": false,
+  "actual_native_run": true,
+  "actual_pixels": false,
+  "exit": 0,
+  "export_receipt_sha256": "50f7f2235aaa98770086816c9569a80bd03c93368924978e867f4f588586675b",
+  "imports": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "native_log_bytes": 735,
+  "native_log_sha256": "e54e74ef9411b3a028d7803be23bab49d8fa592da173b3c5439d705374cc7235",
+  "pack_sha256": "782a915b7a6f27f255d9a88a1615441b52d1870b3b0572a004089eaf0a058250",
+  "pass": true,
+  "result_line": [
+    "R62_NATIVE_LEASE_STATE_MACHINE {\"active_actual_viewport_disable_3d\":true,\"active_tick\":1,\"actual_browser_overlay\":false,\"actual_expiry_reason\":\"lease_expired\",\"actual_gpu\":false,\"actual_model_instance\":\"-9223371866498922883\",\"actual_paused_tick\":24,\"actual_pixels\":false,\"actual_session\":1,\"actual_user_pause\":true,\"deployment\":false,\"expired_actual_viewport_disable_3d\":false,\"expired_tick\":24,\"export\":false,\"failures\":[],\"headless\":true,\"last_tick\":25,\"opening_tick\":1,\"pass\":true,\"paused_actual_viewport_disable_3d\":false,\"schema\":\"vc-r62-native-presentation-state-machine-proof/1\",\"screenshot\":false,\"synthetic_host_attestation_for_native_state_only\":true}"
+  ],
+  "schema": "vc-r65-actual-post-export-native-state/1",
+  "source": [
+    1884,
+    "546546750cc4ab3b006f29d362b418ac2b2525e5525bf60a266b856615aac800"
+  ],
+  "source_unchanged": true,
+  "synthetic_host_attestation_for_native_state_only": true
+}

@@ -1,0 +1,127 @@
+/** R53 source candidate: actual R51/R50 native authority, isolated R48
+ * Three scene+HUD. No old renderer host, native draw suppression, save or
+ * fallback fabricated. Native still renders underneath; performance HOLD
+ * must remain visible until independently qualified. */
+import {isAdmittedSpacingFrame,isSpacingRendererHostAdmitted} from './r53-spacing-render-admission.mjs';
+import {createDynamicBattle} from './r58-four-hd-scene.mjs';
+import {mountBattleConsole} from './compatibility-expansion-r48-console.mjs';
+import {loadVerifiedCommandPortraitsWithStable as loadVerifiedCommandPortraits} from './verified-command-portraits-stable-r10.mjs';
+const pins=Object.freeze({
+ catalog:{file:'assembled-catalog.json',bytes:51688,sha256:'766c125e6e9556399f575bb2c96a98ae4920805e838bbc37acba3875df8ac381'},
+ barracks:{file:'barracks-source.json',bytes:46898,sha256:'ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9'},
+ barracksAudit:{file:'independent-barracks-source-audit.json',bytes:6747,sha256:'12444aa29a709307e187590bebd3534296f8dd86154ff99740f35235fb510ab6'},
+ portraits:{file:'command-portraits.json',bytes:18225,sha256:'6485da903d2b2c13a94eca144fd1dbb9b4736d907189725757e388539aab31ff'},
+ storehouse:{file:'storehouse-source-manifest.json',bytes:2033,sha256:'d3b582a69d489f29d6953fab6d5fccc22093f1b6f3a28b594819065e2866144c'},
+ stage:{file:'manifest.json',bytes:2200,sha256:'f3d2d938c504f608dec4a46fe5ceadb49063b487186837983dabefec7eab723c'},
+ prototypes:{file:'actual-stage-prototypes-v2.json',bytes:368205,sha256:'2753c2cc050604490c541916c08ea2d233190e072a63e7f7771bbe4c45417c80'}
+});
+async function actualJSON(base,pin){
+ const url=new URL(pin.file,base);
+ if(url.origin!==location.origin)throw Error('R53 only actual same-origin assets');
+ const r=await fetch(url,{cache:'no-store',redirect:'error'});
+ if(!r.ok)throw Error('R53 verified asset unavailable '+pin.file);
+ const bytes=await r.arrayBuffer();
+ const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+ if(bytes.byteLength!==pin.bytes||sha!==pin.sha256)throw Error('R53 asset bytes differ '+pin.file);
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+function layer(nativeCanvas){
+ const root=document.createElement('main');root.dataset.actualR53SpacingThree='true';
+ Object.assign(root.style,{position:'fixed',zIndex:2147483000,margin:0,padding:0,overflow:'hidden',opacity:'0',pointerEvents:'none'});
+ function fit(){const q=nativeCanvas.getBoundingClientRect();Object.assign(root.style,{left:q.left+'px',top:q.top+'px',width:q.width+'px',height:q.height+'px'});}
+ fit();document.body.append(root);return {root,fit};
+}
+function exactLiveEvidence(s,e,scene,mode,opening=false){
+ const ground=e?.currentTerrainArt?.actualR58FourHDGround;
+ const hall=e?.tevy?.rendered?.find(r=>r.id==='keep:0')?.actual_keep_court?.actual_original_warden_hall?.actual_material_provenance?.stone?.actualR58FourHDStone;
+ if(ground?.mode!==mode||ground.actualBoundNativeCurrentTSLTextures!==true||ground.actualRuntimeDecoded!==true)return false;
+ if(opening&&hall?.mode!==mode)return false;
+ if(hall&&(hall.actualRuntimeDecoded!==true||hall.actualMapBound!==true||hall.actualBoundMaps?.length!==5))return false;
+ return isAdmittedSpacingFrame(s)&&scene?.backend==='webgl2'&&e?.actual_backend==='webgl2'&&e.status==='PRIVATE_PLAYABLE_RENDERER_RESEARCH'&&e.session===s.session&&e.sequence===s.sequence&&Array.isArray(e.missing)&&e.missing.length===0;
+}
+// Explicit after native title has genuinely started. Caller must pass actual
+// host-installed client and prequalified new source graph, not R48 old boot.
+export async function openSpacingThreeGame({client,nativeCanvas,assetBase,r58HDMode,onEvidence=()=>{},onHold=()=>{}}){
+ if(!["full-2k","mobile-balanced-2k-diffuse"].includes(r58HDMode))throw Error("R58 explicit four HD mode required");
+ if(!isSpacingRendererHostAdmitted(window)||!isAdmittedSpacingFrame(client?.snapshot)||!client.isFresh?.()||!(nativeCanvas instanceof HTMLCanvasElement)||document.hidden)throw Error('R53 native current artist host not admitted');
+ const base=new URL(assetBase,location.href);
+ if(base.origin!==location.origin||!base.pathname.endsWith('/'))throw Error('R53 same-origin immutable staged asset directory');
+ const local=(p='')=>new URL(p,base).href;
+ const rootLayer=layer(nativeCanvas),root=rootLayer.root,oldPointer=nativeCanvas.style.pointerEvents;
+ root.dataset.actualR58FourHDMode=r58HDMode;
+ const hdBadge=document.createElement('span');
+ hdBadge.textContent=r58HDMode==='full-2k'?'HD 2K 來源':'HD 2K 色圖／1K 細節';
+ Object.assign(hdBadge.style,{position:'absolute',top:'max(76px, env(safe-area-inset-top))',right:'max(8px,env(safe-area-inset-right))',fontSize:'10px',color:'#e6d7b3',background:'#17201ddd',padding:'3px 6px',borderRadius:'3px',pointerEvents:'none',zIndex:'30'});
+
+ let scene=null,view=null,portraits=null,closed=false,raf=0,displayed=null,lastEvidence=null,visible=false,lastAnimation=0;
+ const session=client.snapshot.session;
+ let lastPaidGate='',startupStages=[];
+ function startupStage(stage){startupStages.push(stage);onEvidence({kind:'r59-progressive-startup-stage',...stage,actualStartupStages:startupStages.slice(),nativeRetained:true});}
+ function showNative(){root.style.opacity='0';root.style.pointerEvents='none';nativeCanvas.style.pointerEvents=oldPointer;visible=false;}
+ function showThree(){root.style.opacity='1';root.style.pointerEvents='auto';nativeCanvas.style.pointerEvents='none';visible=true;}
+ function paidReady(s){const gate=scene.prepareCurrentPaidAssets(s);const sig=JSON.stringify(gate);if(sig!==lastPaidGate){lastPaidGate=sig;onEvidence({kind:'r59-current-paid-source-gate',...gate,session:s.session,sequence:s.sequence,nativeRetained:true,nativeDrawLease:false});}return gate.ready;}
+ function latestCurrent(){const s=client.snapshot;if(closed||!isAdmittedSpacingFrame(s)||!client.isFresh?.()||s.session!==session||document.hidden)throw Error('R59 native session lost during progressive startup');return s;}
+ 
+ const resize=()=>rootLayer.fit();
+ function close(reason){
+  if(closed)return;closed=true;cancelAnimationFrame(raf);
+  // The true original native canvas was never hidden or given a lease.
+  // Remove only the new DOM overlay. Native game remains the same session.
+  nativeCanvas.style.pointerEvents=oldPointer;
+  window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',onVisibility);
+  try{view?.dispose();}finally{try{portraits?.dispose();}finally{try{scene?.dispose();}finally{root.remove();}}}
+  if(reason)onHold(reason);
+ }
+ const onVisibility=()=>{if(document.hidden)close('R53 hidden document; native battle retained');};
+ try{
+  startupStage({stage:"catalog_and_portraits",phase:"started"});
+  const [catalog,barracks,barracksAudit,icons]=await Promise.all([
+   actualJSON(local(),pins.catalog),
+   actualJSON(local('barracks/'),pins.barracks),
+   actualJSON(local('barracks/'),pins.barracksAudit),
+   loadVerifiedCommandPortraits({assetBase:local('portraits/'),manifestPin:pins.portraits})
+  ]);
+  portraits=icons;startupStage({stage:"catalog_and_portraits",phase:"settled",ok:true});
+  if(!isAdmittedSpacingFrame(client.snapshot)||document.hidden)throw Error('R53 actual native current frame changed during preparation');
+  view=mountBattleConsole({parent:root,client,verifiedPortraits:portraits,expectedBackend:'webgl2',premiumCurrent:true,placementPreview:false,onNativeMenu:()=>close('R53 user returned to real native canvas'),onHold:close,onGesture:q=>onEvidence({kind:'r53-native-command-observation',...q}),probeDirectIron:(shown,at)=>visible&&shown===displayed?scene?.probeDirectIron(shown,at)??null:null});
+  scene=await createDynamicBattle({canvas:view.canvas,catalog,assetBase:local(),progressivePaidAssets:true,onStartupStage:startupStage,r58HDMode,pixelRatio:Math.min(devicePixelRatio||1,2),expectedBackend:'webgl2',artProfile:'tevy-current-woods-layered-keep-canopy-barracks-envelope-webgl2',
+   tevyBase:local('tevy/'),decoderBase:local('tevy-decoders/'),terrainAssetBase:local('terrain-pbr/'),woodlandAssetBase:local('woodland/'),
+   barracksBase:local('barracks/'),barracksManifestPin:pins.barracks,barracksIndependentAudit:barracksAudit,
+   candidateKeepCourt:true,candidateFortifiedCourt:true,candidateArchitectureContact:true,candidateMatureFortress:true,candidateMainKeepDetail:true,candidateOriginalWardenHall:true,candidatePaidMass:true,candidateNonwood:true,candidateIronstoneLedge:true,nonwoodAssetBase:local('nonwood/'),candidateMatureHouse:true,candidateMatureGarrison:true,candidateGarrisonPrecinct:true,
+   candidateNativeConstructionSourceArt:true,candidateNativeConstructionProgressArt:true,candidateCompletedStorehouse:true,completedStorehouseBase:local('completed-storehouse/'),completedStorehouseManifestPin:pins.storehouse,nativeConstructionStageBase:local('construction-stage/'),nativeConstructionStageManifestPin:pins.stage,nativeConstructionStagePrototypePin:pins.prototypes});
+  if(scene.backend!=='webgl2'||!isAdmittedSpacingFrame(client.snapshot))throw Error('R53 actual renderer/native host changed');
+  let initial=latestCurrent();
+  while(!paidReady(initial)){showNative();await new Promise(resolve=>setTimeout(resolve,100));initial=latestCurrent();}
+  const e=scene.sync(initial,performance.now());
+  if(!exactLiveEvidence(initial,e,scene,r58HDMode,true))throw Error('R53 first real complete source frame HOLD');
+  // One actual first-frame backend completion; never mistake submitted GL
+  // commands or hidden layer for iPhone physical presentation evidence.
+  const gpu=await scene.firstFrameEvidence();
+  if(gpu?.actual_backend!=='webgl2'||!gpu.webgl2_context_confirmed||gpu.device_lost||gpu.uncaptured_errors?.length||client.snapshot?.session!==initial.session)throw Error('R53 first actual WebGL2 proof HOLD');
+  if(!isAdmittedSpacingFrame(client.snapshot)||!client.isFresh?.()||document.hidden)throw Error('R53 native lost before visible');
+  displayed=initial;lastEvidence=e;view.sync(initial,e);root.append(hdBadge);
+  showThree();
+  onEvidence({kind:'actual-r58-four-hd-three-first-frame',r58HDMode,groundHD:e.currentTerrainArt.actualR58FourHDGround,session:initial.session,sequence:initial.sequence,tick:initial.tick,nativeRetained:true,nativeDrawLease:false,sourceReady:true,actualStartupStages:startupStages.slice(),actualProgressivePaidSources:e.actualProgressivePaidSources,public:false,physicalPhonePresentation:false,gpu});
+ }catch(e){close(String(e));throw e;}
+ function frame(now){
+  if(closed)return;
+  try{
+   const s=client.snapshot;
+   if(!isAdmittedSpacingFrame(s)||!client.isFresh?.()||s.session!==displayed.session||document.hidden)throw Error('R53 native source/scene changed');
+   if(!paidReady(s)){showNative();raf=requestAnimationFrame(frame);return;}
+   const g=scene.deviceHealth();
+   if(g.lost||g.uncaptured.length)throw Error('R53 renderer fault');
+   const state=scene.gpuFrameState();
+   if(state==='fault')throw Error('R53 actual GPU queue fault');
+   if(state==='pending'){raf=requestAnimationFrame(frame);return;}
+   if(s.sequence!==displayed.sequence){
+    const e=scene.sync(s,now);if(!exactLiveEvidence(s,e,scene,r58HDMode))throw Error('R53 current source no longer fully renders');
+    displayed=s;lastEvidence=e;view.sync(s,e);showThree();onEvidence({kind:'actual-r53-three-native-frame',session:s.session,sequence:s.sequence,tick:s.tick,missing:e.missing.length,nativeDrawLease:false});
+   }else if(!visible){showThree();}else if(now-lastAnimation>=100){scene.frame(now);lastAnimation=now;} // conservative 10Hz additional interpolation; native still renders
+   raf=requestAnimationFrame(frame);
+  }catch(e){close(String(e));}
+ }
+ window.addEventListener('resize',resize);document.addEventListener('visibilitychange',onVisibility);
+ raf=requestAnimationFrame(frame);
+ return {get displayedSnapshot(){return displayed;},get evidence(){return lastEvidence;},get retainedNative(){return true;},reply(p){if(!closed)view.reply(p);},dispose:()=>close(null)};
+}

@@ -1,0 +1,174 @@
+{
+  "schema": "vc-r61-four-hd-handoff-browser-smoke/1",
+  "scope": "one real fresh private 4P R50 corrected native route and optional R53 Three/HUD; Chromium SwiftShader, no iPhone/performance/release claim",
+  "runner_sha256": "867e13f66606732e6075419a98b6ad9c2f74e9305caec42520050de4cbe269a9",
+  "pass": false,
+  "native_pass": true,
+  "renderer_pass": false,
+  "selection_pass": false,
+  "raw_stock_order_pass": false,
+  "visual_pass": false,
+  "opening_seconds": 30.16,
+  "elapsed_seconds": 214.787,
+  "stage": {
+    "receipt_sha256": "259af0820d147c875a815a17dd4136e3cc87f382ef74cb7e55cada0e093fe861",
+    "manifest_sha256": "66d3f288b2e449fd6be9b54d191ce27c735f7f054022771f28beeb78ac433f1d",
+    "pack": {
+      "bytes": 58338500,
+      "path": "frontier-spacing-three-r55-aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41.pck",
+      "sha256": "aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41"
+    },
+    "native_proof": "dd061034f891ea5ab8220a6593234d644025feec0fdd4342fb2d03655e677a3a",
+    "admission": "d9206d8513ab794d146a710cf7a274cea893d864afb6c7c8aed533d017eda106",
+    "source": "c9119706ff43527258eac39a112a68bf02997f7090721f3b146500196de975b2",
+    "file_count": 1049
+  },
+  "renderer_hold": "Error: HOLD in-flight GPU frame gate",
+  "failure": null,
+  "diagnostic_unqualified_screenshot": {
+    "path": "actual-four-candidate.png",
+    "bytes": 696213,
+    "sha256": "ab23e7f0d50820eebabb4b2ee1d8f7e8536b600b98ebf7ea0079891a80f51b19",
+    "size": [
+      1168,
+      540
+    ],
+    "sample_unique_colors": 2637
+  },
+  "overlap_samples": [
+    {
+      "tick": 4,
+      "sequence": 3,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 7,
+      "sequence": 4,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 10,
+      "sequence": 5,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 11,
+      "sequence": 6,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 12,
+      "sequence": 7,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 13,
+      "sequence": 8,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 15,
+      "sequence": 9,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    }
+  ],
+  "console_errors": [
+    "Error: HOLD in-flight GPU frame gate\n    at Object.submittedFrame (http://127.0.0.1:41497/runtime/compatibility-software-frame-gate-r30.mjs:24:25)\n    at Object.sync (http://127.0.0.1:41497/runtime/r58-four-hd-scene.mjs:864:238)\n    at firstCurrentFrame (http://127.0.0.1:41497/runtime/r58-four-hd-integrate.mjs:105:48)\n    at async Module.openSpacingThreeGame (http://127.0.0.1:41497/runtime/r58-four-hd-integrate.mjs:153:33)\n    at async openThree (http://127.0.0.1:41497/runtime/boot-verified-r56-four.mjs:48:14)"
+  ],
+  "page_errors": [],
+  "failed_requests": [],
+  "nonlocal_requests": [],
+  "raw_receipt_sha256": "6edc283e69f385d07dcbcfc40cdce0c826a8caff3e951bef8f32e64621468e21",
+  "actual_first_frame_handoff_events": [
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "first_frame_fresh_native_handoff",
+      "phase": "draw_started",
+      "attempt": 1,
+      "actualNativeSession": 1,
+      "actualNativeSequence": 149,
+      "actualNativeTick": 210,
+      "actualNativePacketAgeBandMs": {
+        "gt": null,
+        "lte": 100
+      },
+      "actualHostFresh1500ms": true,
+      "admitted": true,
+      "documentHidden": false,
+      "closed": false,
+      "nativeRetained": true,
+      "nativeDrawLease": false
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "first_frame_fresh_native_handoff",
+      "phase": "held_for_new_packet",
+      "attempt": 1,
+      "submittedSequence": 149,
+      "submittedTick": 210,
+      "actualSceneSyncMs": 4564,
+      "actualGpuCompletionMs": 0,
+      "actualHandoffWallMs": 4565,
+      "actualNativeSession": 1,
+      "actualNativeSequence": 149,
+      "actualNativeTick": 210,
+      "actualNativePacketAgeBandMs": {
+        "gt": 2500,
+        "lte": 5000
+      },
+      "actualHostFresh1500ms": false,
+      "admitted": true,
+      "documentHidden": false,
+      "closed": false,
+      "proved": false,
+      "reason": "native_packet_stale_after_gpu",
+      "nativeRetained": true,
+      "nativeDrawLease": false
+    },
+    {
+      "kind": "r59-progressive-startup-stage",
+      "stage": "first_frame_fresh_native_handoff",
+      "phase": "draw_started",
+      "attempt": 2,
+      "actualNativeSession": 1,
+      "actualNativeSequence": 150,
+      "actualNativeTick": 211,
+      "actualNativePacketAgeBandMs": {
+        "gt": null,
+        "lte": 100
+      },
+      "actualHostFresh1500ms": true,
+      "admitted": true,
+      "documentHidden": false,
+      "closed": false,
+      "nativeRetained": true,
+      "nativeDrawLease": false
+    }
+  ],
+  "current_native_after_hold": {
+    "state": "native-three-hold",
+    "reason": "Error: HOLD in-flight GPU frame gate",
+    "nativeFresh": false,
+    "actualFrameAdmitted": true,
+    "displayed": {
+      "active": false,
+      "session": 0,
+      "sequence": 0
+    }
+  },
+  "interpretation": "Actual native start. First current draw seq149 tick210 true host fresh, actual sync4564ms; actual first GPU proof then native packet stale. New genuinely fresh same session seq150 tick211 before retry, new draw refused actual in-flight software GPU fence; no visible 3D, no actual HD source binding/selection/gameplay proof. Native canvas diagnostic only. Distinct source correction polls actual GPU gate before re-submitting; no fake fence retire. No identical retry."
+}

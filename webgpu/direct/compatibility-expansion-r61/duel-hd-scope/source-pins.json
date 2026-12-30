@@ -1,0 +1,82 @@
+{
+  "r48": {
+    "duel-pilot-manifest-r48.json": {
+      "sha256": "f3b6f63bfd1fb8aeb87321df2e6ad7848df57b41713734c99646935825a9cf1d",
+      "bytes": 896
+    },
+    "runtime/duel-authority-r48.mjs": {
+      "sha256": "1cc554af30c69b8b9b23a8e6dd6d0579ad88591a80e38b1fb7b9aad3e8f13881",
+      "bytes": 10903
+    }
+  },
+  "r53_duel": {
+    "frontier_r47_duel_view.gd": {
+      "sha256": "5e8c531f18c26ce3dca6019d47995b42368d08f654ca8bb9c7e5aa8573a18849",
+      "bytes": 11383
+    },
+    "frontier_r53_duel_orders.gd": {
+      "sha256": "8344f0fc4577e550a9fbe11d39a86afe18e4e0cc528396e6e57128b500ae9340",
+      "bytes": 15252
+    },
+    "route-overlay/frontier_r47_duel_scope.gd": {
+      "sha256": "100b689f450a654fd08cce41af0745872f9dd9bd219edba816910107fe90813d",
+      "bytes": 2080
+    },
+    "route-overlay/frontier_r47_duel_render_bridge.gd": {
+      "sha256": "524dacc3e8544f9a788fdecd5fc74e77d4315aa754efabf930da5e38d9da5e64",
+      "bytes": 5185
+    },
+    "static-result.json": {
+      "sha256": "c26e5df8fd9f2ee0792043167e7346c0bdf619adb85c0fea7037f2698dbad769",
+      "bytes": 2430
+    }
+  },
+  "r53_four": {
+    "native/frontier_r53_spacing_current_terrain.gd": {
+      "sha256": "f6efa600f7d705d2b1ffa58376b82bd59afb56c7eea0f5c06e64f01577c4dea9",
+      "bytes": 10975
+    },
+    "native/frontier_r53_spacing_artist_bridge.gd": {
+      "sha256": "846180787aa12245b2f06be1d02de8d1e4bdee30062a35fcb1082d2312a794de",
+      "bytes": 12846
+    }
+  },
+  "r60": {
+    "runtime/r58-four-hd-scene.mjs": {
+      "sha256": "15786df4656279caad03a134e4add047e0bcb04b03e44c89da54c1485141fc4a",
+      "bytes": 102957
+    },
+    "runtime/r58-four-hd-settlement.mjs": {
+      "sha256": "bb4e55b326aa58e726b6eed68cbc9008d6ac1bc0db7251f49be7d64db23971d3",
+      "bytes": 25567
+    },
+    "runtime/r58-four-hd-hall.mjs": {
+      "sha256": "7276be6a5cc4455183f4a046a6bc59c0d00a13e334a0c8949086ab30d2970602",
+      "bytes": 9668
+    },
+    "runtime/r58-four-hd-terrain.mjs": {
+      "sha256": "1a4674d4f5b9a3209083f5906f636b2fb5e230a9554cfc855e030adcc5091cf2",
+      "bytes": 47106
+    },
+    "runtime/r58-four-hd-loader.mjs": {
+      "sha256": "3192db3ae9e4067aa14bb4bfd9ad41c99c8a84948989bce524cd907d1cd3f40a",
+      "bytes": 1373
+    },
+    "runtime/r58-four-hd-integrate.mjs": {
+      "sha256": "6576c18bdc95e2eab79429ca909959cd621315f42836db6a6194d335d5b6f421",
+      "bytes": 12050
+    },
+    "runtime/hd-material-sources-r54.mjs": {
+      "sha256": "1b3772ee8833f5132721dc46cede0bacfaec18f33929bdbe477b4dc29be21bed",
+      "bytes": 4631
+    },
+    "runtime/hd-runtime-pins-r54.mjs": {
+      "sha256": "2ee1ffd530c7517bed6371b976de736735335acd4077340d7bc61e8920de8910",
+      "bytes": 9887
+    },
+    "r60-hd-progressive-source-receipt.json": {
+      "sha256": "11b370e084d6175322dc838a973e2e9f89254186fd4d62b5c5100faed14e65ce",
+      "bytes": 8021
+    }
+  }
+}

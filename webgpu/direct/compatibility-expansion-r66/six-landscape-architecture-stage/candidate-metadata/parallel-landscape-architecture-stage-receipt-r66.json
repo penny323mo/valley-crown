@@ -1,0 +1,139 @@
+{
+  "actual_binding_unverified": true,
+  "added": {
+    "assets/architecture-r66/SOURCE-CREDITS.json": {
+      "bytes": 5932,
+      "sha256": "f124f66ceb63aab20564dee3eaef477983d6eabb0bef1e2a7fcbe3113cca7a8a"
+    },
+    "assets/architecture-r66/medieval_wood_arm_r66_1k.jpg": {
+      "bytes": 569729,
+      "sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095"
+    },
+    "assets/architecture-r66/medieval_wood_diff_2k.jpg": {
+      "bytes": 3034644,
+      "sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413"
+    },
+    "assets/architecture-r66/medieval_wood_nor_gl_r66_1k.jpg": {
+      "bytes": 911787,
+      "sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99"
+    },
+    "assets/architecture-r66/roof_slates_02_arm_r66_1k.jpg": {
+      "bytes": 681275,
+      "sha256": "057f0be2136690ea9cc141829a56f144021f004337662bd877a636e1434d0568"
+    },
+    "assets/architecture-r66/roof_slates_02_diff_2k.jpg": {
+      "bytes": 1838933,
+      "sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4"
+    },
+    "assets/architecture-r66/roof_slates_02_nor_gl_r66_1k.jpg": {
+      "bytes": 1021304,
+      "sha256": "aa776f439d73918958eb7e33700fb8423232d56272edfe14508b97ceb3a23b5b"
+    },
+    "frontier-six-r66-landscape-architecture-pilot.html": {
+      "bytes": 6203,
+      "sha256": "90f8834466ae49afe554b5a5097b61c34304edb7bf486bc909002cd34b385251"
+    },
+    "runtime/architecture-pbr-r66.mjs": {
+      "bytes": 5643,
+      "sha256": "ca1a87579b25ec461bc61d0e2e1880e5f9d2830b6f9b1b07a1e5194dadebdcab"
+    },
+    "runtime/architecture-pins-r66.mjs": {
+      "bytes": 7816,
+      "sha256": "f661c099cfd52bd90f1882228524aaeb6b2cd1732c7e0802e9f02f2f7a3fa018"
+    },
+    "runtime/boot_verified_parallel_r66_landscape_architecture.mjs": {
+      "bytes": 3295,
+      "sha256": "4a034a97f6d458359fcfb6813be9da54fb74caa1e1b2a10e7611ff083a9269a2"
+    },
+    "runtime/compatibility-parallel-host-r66-landscape-architecture.mjs": {
+      "bytes": 18639,
+      "sha256": "86398fe30f193d859eeb8ae774f50c5f1726eeb84fc117f2a913094834beb143"
+    },
+    "runtime/compatibility-parallel-scene-r66-architecture.mjs": {
+      "bytes": 42326,
+      "sha256": "322bc66b9dad8ff4b7657a91b5c51e40a0ab2d432be64d0e42fb7abe931459a0"
+    },
+    "runtime/parallel-landscape-r66.mjs": {
+      "bytes": 5609,
+      "sha256": "49af2b43dba6dfb94f2a492bd8b1c8d0f138b87374a86c21a331ac5d7dde5f52"
+    }
+  },
+  "architecture_full_profile_installed": false,
+  "architecture_preset": "balanced",
+  "architecture_source_ledger_sha256": "614834c5aad5484aebb4bd4dbe804979f494843eafa1044dbc13d0268737bad8",
+  "architecture_transfer_bytes": 8057672,
+  "browser": false,
+  "deployment": false,
+  "export": false,
+  "inherited_files": 1666,
+  "inherited_hardlink_verified": true,
+  "landscape_source_ledger_sha256": "cb5db11d7b7bf5d403c301c930bd973e98202fee3bd5792e26ffbe137a7fba86",
+  "native_authority_unchanged": true,
+  "native_manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+  "native_pack": {
+    "bytes": 58390640,
+    "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+    "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+  },
+  "native_pack_hardlinked": true,
+  "prior_stage_sha256": "726a7dc87afa287efd4fe3fcf35f16dff427f125699982a765aff845210b5641",
+  "private": true,
+  "progressive_fallback_unchanged": true,
+  "public": false,
+  "push": false,
+  "relative_local_import_edges": {
+    "frontier-six-r66-landscape-architecture-pilot.html": [
+      "./runtime/boot_verified_parallel_r66_landscape_architecture.mjs"
+    ],
+    "runtime/architecture-pbr-r66.mjs": [
+      "./architecture-pins-r66.mjs"
+    ],
+    "runtime/architecture-pins-r66.mjs": [],
+    "runtime/boot_verified_parallel_r66_landscape_architecture.mjs": [
+      "./compatibility-parallel-host-r66-landscape-architecture.mjs",
+      "./parallel-pack-admission-r46.mjs"
+    ],
+    "runtime/compatibility-parallel-host-r66-landscape-architecture.mjs": [
+      "./compatibility-parallel-authority-r46.mjs",
+      "./compatibility-parallel-context-r53.mjs",
+      "./compatibility-parallel-interaction-r53.mjs",
+      "./compatibility-parallel-mobile-hud-r55.mjs",
+      "./compatibility-parallel-scene-r66-architecture.mjs",
+      "./compatibility-six-gesture-feedback-r44.mjs",
+      "./parallel-pack-admission-r46.mjs"
+    ],
+    "runtime/compatibility-parallel-scene-r66-architecture.mjs": [
+      "./architecture-pbr-r66.mjs",
+      "./compatibility-parallel-authority-r46.mjs",
+      "./compatibility-parallel-contact-r55.mjs",
+      "./compatibility-parallel-keep-masonry-r48.mjs",
+      "./compatibility-parallel-mature-house-r55.mjs",
+      "./compatibility-parallel-ore-outcrop-r47-art.mjs",
+      "./compatibility-parallel-stock-fit-r47-art.mjs",
+      "./compatibility-parallel-stone-helm-r47-art.mjs",
+      "./compatibility-parallel-warden-hall-r53.mjs",
+      "./compatibility-parallel-woodland-corrected-r56.mjs",
+      "./compatibility-parallel-worker-linen-r55.mjs",
+      "./compatibility-six-art-r41.mjs",
+      "./compatibility-six-keep-court-r45.mjs",
+      "./compatibility-six-keep-finish-r43.mjs",
+      "./compatibility-six-work-pump-r40.mjs",
+      "./hd-material-sources-r54.mjs",
+      "./parallel-ground-r57-photo.mjs",
+      "./parallel-hardware-lighting-r54.mjs",
+      "./parallel-landscape-r66.mjs",
+      "./parallel-progressive-r63.mjs",
+      "./parallel-road-photo-r57.mjs",
+      "./tevy-catalog-loader.mjs",
+      "./verified-decoder-byte-pool.mjs"
+    ],
+    "runtime/parallel-landscape-r66.mjs": [
+      "./actual-topology.mjs"
+    ]
+  },
+  "route": "frontier-six-r66-landscape-architecture-pilot.html",
+  "schema": "vc-r66-private-six-landscape-architecture-stage/1",
+  "source_compositions_byte_exact": true,
+  "source_only_syntax_checked": true,
+  "stage_manifest_sha256": "1fe5bb55b823bed2f409f0acbc42d901121778afda628e17fb2f7d753067bb14"
+}

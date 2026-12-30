@@ -1,0 +1,32 @@
+{
+  "schema": "vc-r62-actual-native-lease-state-machine/1",
+  "actual_native_test": true,
+  "pass": true,
+  "raw_log_sha256": "f4ee2add278da17ae37050631e6e9d70168fd117033b5e5dc85ade662ec3bbde",
+  "actual": {
+    "active_actual_viewport_disable_3d": true,
+    "active_tick": 1,
+    "actual_browser_overlay": false,
+    "actual_expiry_reason": "lease_expired",
+    "actual_gpu": false,
+    "actual_model_instance": "-9223371866498922883",
+    "actual_paused_tick": 23,
+    "actual_pixels": false,
+    "actual_session": 1,
+    "actual_user_pause": true,
+    "deployment": false,
+    "expired_actual_viewport_disable_3d": false,
+    "expired_tick": 23,
+    "export": false,
+    "failures": [],
+    "headless": true,
+    "last_tick": 25,
+    "opening_tick": 1,
+    "pass": true,
+    "paused_actual_viewport_disable_3d": false,
+    "schema": "vc-r62-native-presentation-state-machine-proof/1",
+    "screenshot": false,
+    "synthetic_host_attestation_for_native_state_only": true
+  },
+  "interpretation": "Real headless Godot 4.6.3 native state-machine proof using explicitly synthetic host attestation only. Actual viewport disabled after native activation, native model/session stayed and tick advanced; expiration and actual user pause restored viewport. No real GPU/browser/pixels, no actual Web export/deploy. Do not treat synthetic attestation as actual visual proof."
+}

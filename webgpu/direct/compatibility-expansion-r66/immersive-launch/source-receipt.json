@@ -1,0 +1,67 @@
+{
+  "schema": "vc-r66-immersive-launch-source/1",
+  "route_pins": [
+    {
+      "id": "duel",
+      "entry": "frontier-two-r48-duel-pilot.html",
+      "sha256": "0dd7c2695ff73a3b3c1416a6ec436907ccc9c40a1dac93f55ae4fb6fdb145b69",
+      "admission": "held"
+    },
+    {
+      "id": "crossroads",
+      "entry": "frontier-four-r64-HD-fence-handoff-private.html",
+      "sha256": "3d274efd58ceea89f682514fb58f9b583d15441e27e780b71ec6a76dac528f75",
+      "admission": "held"
+    },
+    {
+      "id": "parallel",
+      "entry": "frontier-six-r63-parallel-progressive-pilot.html",
+      "sha256": "bcb90ba1c50e241bd3d43eb9e7676ba6290e46a3e70bcb6208c97b2498fa095b",
+      "admission": "held"
+    }
+  ],
+  "source_art": {
+    "crossroads": {
+      "file": "art-0918a31cded9b267028be2817e0f096645bf2e8aed23ae5a99c290371ed3eea0.png",
+      "bytes": 472434,
+      "sha256": "0918a31cded9b267028be2817e0f096645bf2e8aed23ae5a99c290371ed3eea0",
+      "credit": "R39 \u5be6\u969b\u56db\u4eba\u57ce\u5821\u756b\u9762\uff08\u6b77\u53f2\u756b\u9762\uff09"
+    },
+    "parallel": {
+      "file": "art-5daa2a19b2ae2c3c53cd4f1e6056c54e11a0a6b67e43dca3be006906d2d66f37.png",
+      "bytes": 823123,
+      "sha256": "5daa2a19b2ae2c3c53cd4f1e6056c54e11a0a6b67e43dca3be006906d2d66f37",
+      "credit": "R57 \u5be6\u969b\u516d\u4eba\u9810\u89bd\uff08\u6b77\u53f2\u7d00\u9304\uff09"
+    }
+  },
+  "files": {
+    "compatibility-expansion-r66.html": {
+      "sha256": "61f7bc1290d776de144764ffe259183737ec9c3740413f34be9174d31d4a088a",
+      "bytes": 2837
+    },
+    "game-menu.css": {
+      "sha256": "366c9afc86af4c8a27cf33eb7998b3a21678ab38cbe91cf40903ef17fd7f2561",
+      "bytes": 9133
+    },
+    "launcher.mjs": {
+      "sha256": "792262402a2da5c5653077b47c2655e31ac43c234b9428cc51403c27c1e2bc14",
+      "bytes": 13669
+    },
+    "manifest-r66-unified.json": {
+      "sha256": "19b0e29c32a8355c18c5eecb6b4fdebacd5a42008d29c6f3c01e57920f1af7a9",
+      "bytes": 61264
+    },
+    "art-5daa2a19b2ae2c3c53cd4f1e6056c54e11a0a6b67e43dca3be006906d2d66f37.png": {
+      "sha256": "5daa2a19b2ae2c3c53cd4f1e6056c54e11a0a6b67e43dca3be006906d2d66f37",
+      "bytes": 823123
+    },
+    "art-0918a31cded9b267028be2817e0f096645bf2e8aed23ae5a99c290371ed3eea0.png": {
+      "sha256": "0918a31cded9b267028be2817e0f096645bf2e8aed23ae5a99c290371ed3eea0",
+      "bytes": 472434
+    }
+  },
+  "browser": false,
+  "export": false,
+  "deployed": false,
+  "gameplay": false
+}

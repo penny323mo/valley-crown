@@ -1,0 +1,85 @@
+--- a/proof_r58_six_native_economy.gd
++++ b/proof_r61_six_native_economy.gd
+@@ -2,11 +2,58 @@
+ ## Real native-only proof. Run once on a fresh exact 6P closure, not old save.
+ const Entry=preload("res://frontier_r56_parallel_civic_haul_fresh_entry.gd")
+ const MatchState=preload("res://frontier_team_match.gd")
+-var receipt:Dictionary={"schema":"vc-r58-six-native-economy/1","pass":false,"scope":"real native fresh economy for exact 6P; bounded controlled calls, not a complete autonomous match or web/iPhone proof"}
++# Keep the proof-owned references in one place. The collector is a named
++# callback, never a lambda that closes over its own signal emitter.
++var proof_model
++var proof_bot
++var proof_deposit_seat:=-1
++var proof_deposit_worker:=-1
++var deposits:Array=[]
++var finished:=false
++var receipt:Dictionary={"schema":"vc-r61-six-native-economy-cleanup/1","pass":false,"scope":"real native fresh economy for exact 6P; bounded controlled calls, not a complete autonomous match or web/iPhone proof"}
+ func _initialize():call_deferred("run")
+ func finish(why:String):
+-	receipt["hold"]=why;receipt["pass"]=why.is_empty()
+-	print("R58_SIX_ECONOMY_ACTUAL "+JSON.stringify(receipt))
++	if finished:return
++	finished=true
++	receipt["hold"]=why;receipt["gameplay_pass"]=why.is_empty()
++	# Run only after the scenario function has returned; its stack-local
++	# Dictionary and RefCounted variables must not outlive proof cleanup.
++	call_deferred("_release_and_quit")
++
++func _observe_deposit(owner:int,id:int,kind:int,amount:int,_crop:int):
++	if proof_model!=null and owner==proof_deposit_seat and id==proof_deposit_worker and kind==1 and amount>0:
++		deposits.append({"tick":proof_model.ticks,"worker":id,"amount":amount,"bank":proof_model.bank(proof_deposit_seat)})
++
++func _release_and_quit():
++	var weak_model:WeakRef=weakref(proof_model) if proof_model!=null else null
++	var weak_bot:WeakRef=weakref(proof_bot) if proof_bot!=null else null
++	var detached_own:=true
++	var detached_bots:=true
++	if proof_model!=null:
++		if proof_model.resource_deposited.is_connected(_observe_deposit):
++			proof_model.resource_deposited.disconnect(_observe_deposit)
++		detached_own=not proof_model.resource_deposited.is_connected(_observe_deposit)
++		# The exact inherited roster AI attaches one method in its constructor.
++		# Explicitly release that subscription on every exit path.
++		if proof_bot!=null:
++			var observer:=Callable(proof_bot,"_observe_satellite_delivery")
++			if proof_model.satellite_delivered.is_connected(observer):
++				proof_model.satellite_delivered.disconnect(observer)
++			detached_bots=not proof_model.satellite_delivered.is_connected(observer)
++	proof_model=null
++	proof_bot=null
++	# Verify after leaving this frame too: no Callable or local references
++	# should remain. WeakRefs are observation-only and do not retain targets.
++	call_deferred("_verify_cleanup",weak_model,weak_bot,detached_own,detached_bots)
++
++func _verify_cleanup(weak_model:WeakRef,weak_bot:WeakRef,detached_own:bool,detached_bots:bool):
++	var model_gone:bool=weak_model==null or weak_model.get_ref()==null
++	var bot_gone:bool=weak_bot==null or weak_bot.get_ref()==null
++	var ok:bool=detached_own and detached_bots and model_gone and bot_gone
++	receipt["cleanup_observed"]={"proof_signal_detached":detached_own,"ai_signal_detached":detached_bots,"model_released":model_gone,"bot_released":bot_gone}
++	if not ok:receipt["hold"]="proof cleanup retained reference: "+str(receipt.hold)
++	receipt["pass"]=receipt.gameplay_pass and ok
++	print("R61_SIX_ECONOMY_ACTUAL "+JSON.stringify(receipt))
+ 	quit(0 if receipt.pass else 1)
+ func paid(g,seat:int,before:Array,cost:Array)->bool:
+ 	return g.bank(seat)==[before[0]-cost[0],before[1]-cost[1],before[2]-cost[2]]
+@@ -38,6 +85,7 @@
+ 	var r:Dictionary=Entry.start(Entry.PRESET,6,1)
+ 	if not r.get("ok",false):finish("fresh entry "+str(r));return
+ 	var g=r.model;var bot=r.bot
++	proof_model=g;proof_bot=bot
+ 	if not Entry.controller(g,bot) or Entry.Scope.controller(g,bot) or Entry.resume(Entry.PRESET,6,"{}").ok:
+ 		finish("controller/save scope fence");return
+ 	var baseline:Array=[]
+@@ -104,10 +152,8 @@
+ 	var n:int=bot.civic_haul.receipts.size()
+ 	bot._balance(seat,p,MatchState.AGE2_COST)
+ 	if n!=bot.civic_haul.receipts.size():finish("duplicate same-tick balance");return
+-	var deposits:Array=[]
+-	g.resource_deposited.connect(func(owner:int,id:int,kind:int,amount:int,_crop:int):
+-		if owner==seat and id==worker and kind==1 and amount>0:deposits.append({"tick":g.ticks,"worker":id,"amount":amount,"bank":g.bank(seat)})
+-	)
++	proof_deposit_seat=seat;proof_deposit_worker=worker
++	g.resource_deposited.connect(_observe_deposit)
+ 	for i:int in range(540):
+ 		g.advance_ticks(1)
+ 		var funds:Array=g.bank(seat)

@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {createProgressiveAdmission,currentProgressiveScope} from './parallel-progressive-r63.mjs';
+let rows=[],starts=[];
+const pool={read:()=>({rows}),request(k){starts.push(k);let r=rows.find(r=>r.key===k);if(!r){r={key:k,state:'loading'};rows.push(r);}return r;}};
+const p=createProgressiveAdmission(pool);
+assert.equal(p.optional('hall').state,'deferred-for-current-baseline');
+p.baseline('worker');p.baseline('keep');
+assert.equal(p.optional('hall').state,'deferred-for-current-baseline');
+rows.forEach(r=>r.state='ready');
+const worker={key:'actor:worker:0',id:'actor:1',centerOnScreen:true,actualNativePose:true,assetSha:'exact'};
+const stock={key:'stock:1',id:'stock:1',centerOnScreen:true,fullRigidPieceBounds:true,assetSha:'exact'};
+assert.equal(currentProgressiveScope({actualFrame:true,rendered:[worker,stock],missing:[{}]}).complete,false);
+assert.equal(currentProgressiveScope({actualFrame:true,rendered:[{...worker,actualNativePose:false},stock],missing:[]}).complete,false);
+const scope=currentProgressiveScope({actualFrame:true,rendered:[worker,stock],missing:[]});
+assert.equal(scope.complete,true);assert.deepEqual(scope.input.map(r=>r.id),['actor:1','stock:1']);
+p.commit(scope);assert.equal(p.optional('hall').state,'loading');
+assert.equal(p.optional('woods').state,'deferred-for-current-baseline');
+p.baseline('new actor'); // base never waits for optional idle
+rows[2].state='ready';assert.equal(p.optional('woods').state,'deferred-for-current-baseline');
+rows[3].state='ready';assert.equal(p.optional('woods').state,'loading');
+assert.equal(p.read().allArtQualified,false);assert.equal(p.read().optionalPending,1);
+p.reset();assert.equal(p.optional('ore').state,'deferred-for-current-baseline');
+assert.deepEqual(starts,['worker','keep','hall','new actor','woods']);
+console.log('PASS detached source admission policy; no browser/gameplay/quality proof');

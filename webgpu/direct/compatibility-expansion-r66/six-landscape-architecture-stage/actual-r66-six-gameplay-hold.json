@@ -1,0 +1,422 @@
+{
+  "schema": "vc-r66-six-progressive-native-context-ground-architecture-local-browser-smoke/1",
+  "scope": "one exact private R66 progressive landscape/architecture stage; physical touch selection and raw native ground action, exact ACK and same selected actor native movement; neither whole game nor phone performance",
+  "runner_sha256": "e296eec216149f3c34c57fe0118b74749d26aee944209e789e07b2c853570606",
+  "stage": {
+    "stage_receipt_sha256": "92c8bbf13785f6837de83ceb080c5bf2817ac2bbb5fad37fcd988b88b232c499",
+    "manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+    "pack": {
+      "bytes": 58390640,
+      "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+      "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+    },
+    "profile": "vc-r46-parallel-fronts-six/1",
+    "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+    "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+    "save_mode": "fresh_only_codec_unqualified",
+    "target_native_proof_sha256": "c34df2b4d426beef6891296dcde611f25e5336ab09fefd0768b8d29797328f5a",
+    "export_receipt_sha256": "58793548fb4569f61f2cf41948a10a93186a16c3a80148f057a53b3232fd1f59",
+    "packed_resource_proof_sha256": "1f1ea0aece2d0766b180bbce0c0aa8a7ccf2ca863ea5f331af09e952a91cba7e",
+    "prior_stage_receipt_sha256": "726a7dc87afa287efd4fe3fcf35f16dff427f125699982a765aff845210b5641",
+    "compose_sha256": "97f45ca46e52add799ea493dc1f288976d2ee9f5bf881d8d35a9e8e422064d0f",
+    "route": "frontier-six-r66-landscape-architecture-pilot.html",
+    "art_additions": 11,
+    "ore_donor_sha256": "26c8a07cc5ff2f9d9bbb9776df04a0324a8dde9a4fa6f53f25a768f1135a0d74",
+    "helm_donor_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+    "source_credits_verified": true,
+    "full_additions": 9,
+    "exact_hd_originals": 7,
+    "new_visual_asset_transfer_bytes": 8057672,
+    "stage_manifest_sha256": "1fe5bb55b823bed2f409f0acbc42d901121778afda628e17fb2f7d753067bb14",
+    "architecture_preset": "balanced"
+  },
+  "native_pass": true,
+  "pass": false,
+  "opening_seconds": 22.456869345995074,
+  "elapsed_seconds": 132.05,
+  "pack_single_request_exact": true,
+  "pack_requests": [
+    {
+      "url": "http://127.0.0.1:38279/frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+      "method": "GET",
+      "resource_type": "fetch"
+    }
+  ],
+  "pack_responses": [
+    {
+      "url": "http://127.0.0.1:38279/frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+      "status": 200,
+      "content_length": "58390640"
+    }
+  ],
+  "preview_touch": {
+    "id": "vc-r46-parallel-preview",
+    "point": [
+      584,
+      508
+    ],
+    "rect": {
+      "x": 527.9921875,
+      "y": 486,
+      "width": 112.015625,
+      "height": 44
+    }
+  },
+  "input_toggle": {
+    "id": "vc-r46-parallel-input-mode",
+    "point": [
+      1016,
+      29
+    ],
+    "rect": {
+      "x": 970,
+      "y": 7,
+      "width": 92,
+      "height": 44
+    }
+  },
+  "selection_attempted": null,
+  "selection_pass": null,
+  "ground_attempted": null,
+  "ground_ack_pass": null,
+  "actual_movement_pass": null,
+  "capture_count": 0,
+  "failure": "ValueError('no safe physical aim for select')",
+  "aim_select_last": {
+    "candidate": null,
+    "reason": "current exact renderer/HUD not ready"
+  },
+  "strict_whole_art_gate_at_start": false,
+  "progressive_at_start": {
+    "profile": "vc-r63-progressive-native-first/1",
+    "baselineCommitted": true,
+    "optionalStarted": 1,
+    "optionalPending": 1,
+    "optionalRows": [
+      {
+        "key": "settlement:keep-court-r48",
+        "state": "loading",
+        "elapsedMs": null,
+        "error": null
+      }
+    ],
+    "allArtQualified": false,
+    "nativeMutation": false
+  },
+  "optional_pool_at_start": {
+    "limit": 3,
+    "active": 1,
+    "queued": 0,
+    "requests": 941,
+    "deduplicated": 933,
+    "started": 8,
+    "ready": 7,
+    "failed": 0,
+    "peakActive": 3,
+    "rows": [
+      {
+        "key": "settlement:town_center",
+        "state": "ready",
+        "elapsedMs": 20990.10000000149,
+        "error": null
+      },
+      {
+        "key": "actor:worker:0",
+        "state": "ready",
+        "elapsedMs": 25472.69999999553,
+        "error": null
+      },
+      {
+        "key": "actor:spear:0",
+        "state": "ready",
+        "elapsedMs": 11351.80000000447,
+        "error": null
+      },
+      {
+        "key": "actor:bow:0",
+        "state": "ready",
+        "elapsedMs": 6457.29999999702,
+        "error": null
+      },
+      {
+        "key": "stock:0",
+        "state": "ready",
+        "elapsedMs": 10569.60000000149,
+        "error": null
+      },
+      {
+        "key": "stock:1",
+        "state": "ready",
+        "elapsedMs": 10937.5,
+        "error": null
+      },
+      {
+        "key": "stock:2",
+        "state": "ready",
+        "elapsedMs": 13594.20000000298,
+        "error": null
+      },
+      {
+        "key": "settlement:keep-court-r48",
+        "state": "loading",
+        "elapsedMs": null,
+        "error": null
+      }
+    ]
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "nonlocal_requests": [],
+  "raw_receipt_sha256": "54f0bc1852fd5ba385dd2c5db8844646366808aa8599661bbc7b1bb3dab6e4f2",
+  "raw_receipt_bytes": 882716,
+  "last_poll": {
+    "elapsed_seconds": 101.135,
+    "native_tick": 101,
+    "native_active": true,
+    "profile": "vc-r46-parallel-fronts-six/1",
+    "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+    "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+    "session": 1,
+    "sequence": 76,
+    "tick": 100,
+    "renderer_sequence": 76,
+    "renderer_tick": 100,
+    "actual_frame": true,
+    "preview_open": true,
+    "phase": "rendered",
+    "packet_fault": null,
+    "preview_fault": null,
+    "rows": {
+      "actors": 27,
+      "sites": 2,
+      "stocks": 30,
+      "keeps": 3,
+      "flags": 2
+    },
+    "rendered_count": 20,
+    "missing_count": 0,
+    "hall_ids": [],
+    "hd_ground": true,
+    "framebuffer": [
+      1168,
+      540
+    ],
+    "linen_ids": [
+      "actor:1",
+      "actor:2",
+      "actor:3",
+      "actor:4",
+      "actor:5",
+      "actor:6",
+      "actor:7"
+    ],
+    "woodland_ids": [],
+    "static_shadow_ids": [
+      "stock:0",
+      "stock:1",
+      "stock:2",
+      "stock:3",
+      "stock:4",
+      "stock:5",
+      "stock:6",
+      "stock:7",
+      "stock:8",
+      "stock:9"
+    ],
+    "hud_mounted": true,
+    "pending_pool": {
+      "limit": 3,
+      "active": 1,
+      "queued": 0,
+      "requests": 941,
+      "deduplicated": 933,
+      "started": 8,
+      "ready": 7,
+      "failed": 0,
+      "peakActive": 3,
+      "rows": [
+        {
+          "key": "settlement:town_center",
+          "state": "ready",
+          "elapsedMs": 20990.10000000149,
+          "error": null
+        },
+        {
+          "key": "actor:worker:0",
+          "state": "ready",
+          "elapsedMs": 25472.69999999553,
+          "error": null
+        },
+        {
+          "key": "actor:spear:0",
+          "state": "ready",
+          "elapsedMs": 11351.80000000447,
+          "error": null
+        },
+        {
+          "key": "actor:bow:0",
+          "state": "ready",
+          "elapsedMs": 6457.29999999702,
+          "error": null
+        },
+        {
+          "key": "stock:0",
+          "state": "ready",
+          "elapsedMs": 10569.60000000149,
+          "error": null
+        },
+        {
+          "key": "stock:1",
+          "state": "ready",
+          "elapsedMs": 10937.5,
+          "error": null
+        },
+        {
+          "key": "stock:2",
+          "state": "ready",
+          "elapsedMs": 13594.20000000298,
+          "error": null
+        },
+        {
+          "key": "settlement:keep-court-r48",
+          "state": "loading",
+          "elapsedMs": null,
+          "error": null
+        }
+      ]
+    }
+  },
+  "actual_final_native_tick": 137,
+  "actual_final_interaction": {
+    "enabled": false,
+    "available": false,
+    "ready": false,
+    "armedEpoch": null,
+    "pending": null,
+    "reason": "unbound",
+    "sent": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "blocked": 0,
+    "unknown": 0,
+    "lastRequest": null,
+    "lastReply": null,
+    "pointerTrace": [],
+    "motionTiming": [],
+    "cameraTiming": [],
+    "cameraTimingScope": "exact matching committed frame while canvas visible, not compositor scanout or hardware latency",
+    "cueActive": false,
+    "gestureTimingLimits": {
+      "maxAgeMs": 700,
+      "maxGestureMs": 2500,
+      "ackMs": 2000
+    },
+    "nativeDrawLease": false,
+    "fullGameControls": false
+  },
+  "actual_final_progressive": {
+    "profile": "vc-r63-progressive-native-first/1",
+    "baselineCommitted": true,
+    "optionalStarted": 2,
+    "optionalPending": 1,
+    "optionalRows": [
+      {
+        "key": "settlement:keep-court-r48",
+        "state": "ready",
+        "elapsedMs": 20247.60000000149,
+        "error": null
+      },
+      {
+        "key": "settlement:warden-hall-r53",
+        "state": "loading",
+        "elapsedMs": null,
+        "error": null
+      }
+    ],
+    "allArtQualified": false,
+    "nativeMutation": false
+  },
+  "actual_final_preview_elements": {
+    "preview": {
+      "id": "vc-r46-parallel-preview",
+      "hidden": true,
+      "visibility": "visible",
+      "display": "none",
+      "connected": true,
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": null,
+      "height": null
+    },
+    "canvas": {
+      "id": "vc-r46-parallel-render",
+      "hidden": false,
+      "visibility": "hidden",
+      "display": "block",
+      "connected": true,
+      "rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "width": 1168,
+      "height": 540
+    },
+    "arena": {
+      "id": "vc-r46-parallel-readonly",
+      "hidden": false,
+      "visibility": "visible",
+      "display": "block",
+      "connected": true,
+      "rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "width": null,
+      "height": null
+    },
+    "close": {
+      "id": "vc-r46-parallel-preview-close",
+      "hidden": false,
+      "visibility": "visible",
+      "display": "block",
+      "connected": true,
+      "rect": [
+        1068,
+        7,
+        92,
+        44
+      ],
+      "width": null,
+      "height": null
+    },
+    "nativeCanvas": {
+      "id": "canvas",
+      "hidden": false,
+      "visibility": "visible",
+      "display": "block",
+      "connected": true,
+      "rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "width": 1168,
+      "height": 540
+    }
+  },
+  "actual_final_rendered_count": 20,
+  "actual_final_missing_count": 0,
+  "actual_new_architecture_render_verified": false,
+  "actual_screenshot": false,
+  "interpretation": "Exact full native route started, real preview baseline 20 models/no missing and one trusted toggle contact. No safe physical actor aim eventually (renderer/HUD input scope unavailable; final native fallback canvas visible but interaction unbound), no actual actor select, ground command, material proof, movement or screenshot. This is a localized interaction HOLD, no repeated action or same-runtime retry."
+}

@@ -1,0 +1,15 @@
+{
+  "full-2k": {
+    "sourceTransferBytes": 34774900,
+    "requestedRGBA8MipPayloadEstimateBytes": 201412596,
+    "maxTextureDimension": 2052,
+    "normalArmResolution": "all original 2K"
+  },
+  "mobile-balanced-2k-diffuse": {
+    "sourceTransferBytes": 24636540,
+    "requestedRGBA8MipPayloadEstimateBytes": 117493748,
+    "maxTextureDimension": 2052,
+    "normalArmResolution": "explicit vector-normalized/linear 2x2 1K derivatives; never automatic silent fallback"
+  }
+}
+future hypothetical blocks {'astc_rgba_4x4': 50360560, 'etc2_rgba8': 50360560, 'etc2_rgb8_opaque': 25180280} linen derivative 466009321070e01c4cceb64a38d65ce40d1fc4b2eab39d9dcb8f0b383dbe6af1 1887685

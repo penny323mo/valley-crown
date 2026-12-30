@@ -1,0 +1,19 @@
+# R64 optional 4P title prewarming (source candidate ONLY)
+
+Baseline: R61 staged private 4P HD handoff source + frozen R64 actual software GL fence retirement correction (third script argument; defaults to current frozen correction). The prewarm transform preserves corrected firstCurrentFrame verbatim. Apply script accepts exact candidate directory and writes only patched source files into an output directory. Existing source pins intentionally remain inherited/unqualified until assembly.
+
+## Preserved authority
+- Real native title and Start remain authoritative, no synthetic state, no hidden match creation, no direct New call, no viewport lease.
+- Full 2K / balanced 2K diffuse mode choice must be explicit trusted user click. Original post-Start opt-in still works.
+- Before native Start, verified source catalog, portraits and reusable GLTF/material/actual terrain and settlement HD templates may be initialized in one off-DOM 1x1 canvas/renderer, using unchanged R61 scene construction options, without any scene sync/frame/render, constructed world geometry based on fake packet, paid-source loading or command console.
+- The displayed title and native canvas are unchanged except small opt-in, visible progress, cancel; progress labels are stage names, not fabricated percentages.
+- A real freshly admitted active 4P packet after user Start owns actual handoff. Transfer consumes single-use handle, reparent its exact canvas, mount actual battle console, then run corrected R64 fresh-native GPU/fence retirement proof. It does NOT bypass first-current-frame requirements. Native retained on failure.
+- One attempt per page, five minute lifetime, pagehide/hidden cancellation, no retry. Explicit cancellation aborts outer integrity fetches and blocks admission; existing decode/factory promises do not support cancellation mid-operation and may finish before disposal. No overlapping retries; release prepared renderer/portraits and own context. No direct request to exit native context. No full GPU/CPU byte cap has been measured; conservative bounded ownership only.
+- Current code retains R61 exact source fetch policy. R56 persistent verified immutable cache is not integrated; no unsupported cache savings claimed.
+
+## Evidence / unresolved
+- Source syntax checks (Node), detached instrumentation of exact prewarm function with import factories replaced: explicit unsupported mode and active entry rejected, two constructions cleaned up, zero sync calls including cancelled in-flight factory. NOT actual browser, real source decode, iPhone, rendered gameplay, time-to-playable or visual evidence.
+- R61 native bridge must actually emit inactive title packet accessible to boot. Local title availability and WebGL detached canvas initialize/reparent are unverified. If inactive packet is missing this candidate safely falls back to original post-Start opt-in rather than fabricate title state.
+- Concurrent native Start during ongoing title preloading remains possible (user controls real native canvas). It does not duplicate New or cancel native session. Best speedup when resources complete before Start. First current render remains expensive and may still miss R61 freshness; coordinate independently with genuine native lease lane.
+- R61 exported native pack unchanged. Assembly must recompute finalRendererFiles, source closure, manifest schema/pins, exact route HTML boot module integrity and admission linkage. Do not reuse old R61 integrity hashes or label this route R61. Stage/qualification must be independent, no new CI/browser/export/push by this lane.
+- Actual validation: real title opt-in -> confirmed inactive packet, no draw or native command/transfer before opt-in; source stages measured and cancel path observed; single real native New; current same-session first-frame GPU proof; real canvas/fallback + title vs post-start timing, scoped RSS/transfer and iPhone validation. No claims until those receipts.

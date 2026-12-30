@@ -1,0 +1,47 @@
+{
+  "scope": "synthetic detached axial fixture + exact actual local source-byte rehash + bundled actual Three r188 TSL graph construction; no renderer/browser/GPU/ actual visual qualification",
+  "passed": 8,
+  "checks": {
+    "exact_four_original_2k_asset_bytes": true,
+    "actual_bundled_r188_tsl_node_graph_constructed_no_gpu": true,
+    "source_pin_or_dimensions_rejection_keeps_prior_fallback": true,
+    "exact_index_multiset_and_source_unchanged": true,
+    "shared_road_boundary_preserves_existing_meadow_and_no_hidden_weight": true,
+    "neutral_track_gain_replaces_orange_not_meadow": true,
+    "stale_hidden_road_and_nonroad_weight_held": true,
+    "live_object_readback_is_scoped_not_gpu_claim": true
+  },
+  "syntheticRoadFans": 19,
+  "edgeVertices": 42,
+  "interiorVertices": 72,
+  "sourcePins": [
+    {
+      "file": "hd-material-r54/leafy_grass_diff_2k.jpg",
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "bytes": 4766204,
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "file": "hd-material-r54/grass_path_2_diff_2k.jpg",
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "bytes": 2788295,
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "file": "hd-material-r54/leafy_grass_nor_gl_2k.jpg",
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "bytes": 6047262,
+      "width": 2048,
+      "height": 2048
+    },
+    {
+      "file": "hd-material-r54/grass_path_2_nor_gl_2k.jpg",
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "bytes": 2506245,
+      "width": 2048,
+      "height": 2048
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "vc-r65-actual-native-lease-browser-proof/1",
+  "stage_sha256": "79ba012b3a16b17550ca06718c6b0a1316d08e2b7bd8d1de1e8a3253ad38f5c5",
+  "pack_sha256": "782a915b7a6f27f255d9a88a1615441b52d1870b3b0572a004089eaf0a058250",
+  "actual_browser_run": true,
+  "phone_performance_verified": false,
+  "public": false,
+  "deployment": false,
+  "native_pass": true,
+  "lease_pass": false,
+  "renewal_pass": false,
+  "trusted_input_pass": false,
+  "restoration_pass": false,
+  "pass": false,
+  "screenshots": [
+    {
+      "path": "actual-native-before.png",
+      "sha256": "8d2a521135645db02a8f74fab27238e9d99a3f13548969f7e4abec1b21056246",
+      "bytes": 599013,
+      "actual_browser_pixels": true,
+      "qualified": true,
+      "before_state": "native-ready",
+      "after_state": "native-ready"
+    }
+  ],
+  "failure": "ValueError('actual renderer HOLD: Error: R61 no fresh completed actual frame within bounded startup handoff {\"priorSequence\":154,\"maxDraws\":3,\"elapsedMs\":27125,\"actualNativeSession\":1,\"actualNativeSequence\":163,\"actualNativeTick\":240,\"actualNativePacketAgeBandMs\":{\"gt\":null,\"lte\":100},\"actualHostFresh1500ms\":true,\"admitted\":true,\"documentHidden\":false,\"closed\":false}')",
+  "exact_pack_transfer": true,
+  "elapsed_seconds": 169.87,
+  "native_identity": [
+    1,
+    "-9223371884635093596"
+  ],
+  "native_opening_tick": 1,
+  "page_errors": [],
+  "raw_receipt_sha256": "778db7f288b2ec4aaf19bb684af000eef083ee3671e32df743c0e1aab88b272c",
+  "raw_receipt_bytes": 91233,
+  "actual_request_count": 340,
+  "actual_response_count": 340,
+  "actual_http_statuses": [
+    200
+  ],
+  "interpretation": "Native new pack and true native prior battle screenshot passed. Actual fresh authoritative packet remained <=100ms at failure, but no actual fully current completed GPU frame within three bounded draws over 27.125s. No lease ARM/ACTIVATE/renewal, trusted input, restoration, or new Three pixels. Native remains fallback; no rerun or visual success claim."
+}

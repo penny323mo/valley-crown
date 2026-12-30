@@ -1,0 +1,125 @@
+{
+  "evidence_kind": "actual native runtime log reduction; not formal proof receipt",
+  "overall": "HOLD_CLEANUP_FAILURE",
+  "gameplay_line_pass": true,
+  "cleanup_pass": false,
+  "godot": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+  "source_log_sha256": "2c709ae0e5cbdf5ed1f82348a9706e9850131bec6932f74fb632943216f0d4d0",
+  "import_log_sha256": "706a6548360271a48c65489161abef7a177c11a354871b15fc108f647b8204b6",
+  "formal_receipt_emitted": false,
+  "cleanup_errors": [
+    "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+    "ERROR: 10 resources still in use at exit (run with --verbose for details)."
+  ],
+  "actual_openings": {
+    "count": 6,
+    "per_seat_stocks": [
+      660,
+      840,
+      240
+    ],
+    "per_seat_bank": [
+      115,
+      110,
+      24
+    ],
+    "per_seat_workers": 7,
+    "per_seat_troops": 2
+  },
+  "actual_paid_hire": {
+    "after": [
+      80,
+      95,
+      24
+    ],
+    "before": [
+      115,
+      110,
+      24
+    ],
+    "ready_tick": 120
+  },
+  "actual_paid_barracks": {
+    "after": [
+      80,
+      25,
+      24
+    ],
+    "before": [
+      80,
+      95,
+      24
+    ],
+    "builder": 12,
+    "site": 0,
+    "xy": [
+      33,
+      -22
+    ]
+  },
+  "actual_alternate": {
+    "worker": 10,
+    "old_food_node": 10,
+    "new_wood_node": 11,
+    "native_path_steps": 5,
+    "bank_before_after": [
+      80,
+      25,
+      24
+    ],
+    "wood_deficit": 35
+  },
+  "actual_wood_deposits": {
+    "count": 15,
+    "total": 120,
+    "before_age_payment": 40,
+    "first_tick": 39,
+    "last_tick": 515
+  },
+  "actual_paid_age2": {
+    "after": [
+      24,
+      29,
+      26
+    ],
+    "before": [
+      104,
+      89,
+      56
+    ],
+    "ready_tick": 384
+  },
+  "actual_age": 2,
+  "actual_paid_house": {
+    "after": [
+      64,
+      48,
+      66
+    ],
+    "before": [
+      64,
+      93,
+      66
+    ],
+    "cap_before": [
+      12,
+      14
+    ],
+    "radial_steps": 20,
+    "reserved_cells": 13,
+    "site": 1,
+    "xy": [
+      25,
+      -21
+    ]
+  },
+  "actual_house_completed": {
+    "actual_cap_after": [
+      15,
+      20
+    ],
+    "tick": 515,
+    "worker_population": 8
+  },
+  "scope": "controlled seat-1 proof; not autonomous full-match, balancing beyond equal opening stock, rendering, web, iPhone, deployment or screenshot"
+}

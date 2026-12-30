@@ -1,0 +1,21 @@
+--- a/frontier_r51_spacing_view.gd
++++ b/frontier_r51_spacing_view.gd
+@@ -196,3 +196,18 @@
+ 	if product_landscape.refresh(self):return true
+ 	product_landscape.restore();product_landscape=null
+ 	return false
++
++# Actual R50-only military squad dispatch: takes effect after existing point()
++# contextual attack/gather/build/selection branches have already declined.
++# Mixed workers, unknown exploration, single units, gestures and all other
++# route identities continue through the existing native implementation.
++const R66SquadFormation=preload("res://frontier_r66_spacing_squad_formation.gd")
++func group_move(cell:Vector2i)->bool:
++	if not SpacingScope.active_view(self) or not pending.is_empty() or rally_mode or match_paused or selected_group.size()<2:
++		return super.group_move(cell)
++	var result:=R66SquadFormation.issue(sim,seat,picked_units(),cell,visible_now)
++	if result.is_empty():return super.group_move(cell)
++	if result.ordered.is_empty():
++		status="未能完整排列部隊；保留原有指令。請選另一片空地。"
++		return false
++	return true
