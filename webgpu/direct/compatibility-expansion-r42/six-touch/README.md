@@ -1,0 +1,20 @@
+# R42 six-player current-frame touch handoff
+
+## Compose
+Use the already-composed R42 art/fit scene as SCENE_R42 (do **not** substitute the candidate R41-base scene). R41 host and interaction are unchanged input baselines. Run:
+```
+python /tmp/vc-r42-prep/six-touch/apply.py SCENE_R42 HOST_R41 INTERACTION_R41 OUT_DIR
+```
+Outputs three exact modules named compatibility-six-{scene,host,interaction}-r42.mjs. Apply fails on missing/duplicate anchor. The scene patch is limited to projection state, invalidate, pump phase and reader; art and fit lane logic outside those anchors is retained. HTML imports the new host. The host retains prior DOM IDs and all native ownership and authority. Candidate modules here use R41 art/fit imports only as source verification, not final R42. The fixture executes the candidate source's scene projection helper verbatim with the actual R41 work pump, authority, host, interaction modules, saved native R39 opening packet, and a deterministic detached DOM/draw/callback. Run `node fixture.mjs` here; the exact result is fixture-result.json, 16/16. Source syntax checks all pass.
+
+## Concrete fix
+The pump invalidates the projection synchronously on newer packets, asset redraw, inactive/clear/dispose and faults. Only the exact `presented` phase following synchronous draw and the pump's post-draw latest-packet check commits a small frozen projection of session/seq/tick, exact camera geometry, admitted model IDs and timing. Host consumes this projection directly for pointer handling, rather than cached full diagnostic receipt. Scene phase presented refreshes UI immediately so toggle need not wait for RAF/debug. Explicit debug read and archival alone use full receipt; ordinary native sync/RAF no longer clones every asset/fit receipt. UI state also avoids cloning trace and request objects. WebGL context loss refuses projection.
+
+MAX_AGE 700 ms, MAX_GESTURE 2500 ms, ACK_MS 2000 ms unchanged, native packet receipt clock unchanged, and all existing geometry/ownership, fog, UI exclusion, native input state, camera consistency and ACK constraints remain. Fresh request and exact selection logic unchanged except added telemetry and named denial. No native state, drawing lease or public admission changes.
+
+## Actual verification fields
+Keep `#vc-r41-six-input-mode` and `#vc-r39-six-render`. Debug read .interaction.pointerTrace bounded 24, trusted down/up each has event, pointerId, at, epoch, enabled, pending, predicate, native/projection/hostCached stamps, packetReceivedAt, packetAgeMs, drawBeganAt, drawCommittedAt, projectionFrame, projectionInvalidated, cameraMatches, inputAllowed, nativePaused, nativePending, nativeRally, canvasVisible. Predicate exact-current indicates freshness gates passed, not native acceptance. Final up's seq/tick should match lastRequest.projection. lastRequest includes exact pre-command full camera view, projection stamp and timing; lastReply camera/sequence/accepted is actual ACK. HostCached is diagnostic only and may be old/null.
+
+Detached proof: actual saved 6P opening authority with real pump + modified host/interactions and verbatim frozen projection helper. A committed frame enables toggle and routes exact trusted-equivalent select before any RAF or full debug read; new native packet immediately blocks until fresh commit; after fresh commit another request routes with zero full reads; stale packet >700ms remains blocked despite committed frame; explicit debug only reads full receipt; fault no forward. This is not real GPU/native browser acceptance or actual iPhone proof. No browser used, no R41 mutation, no git push or deploy. Actual six touch/ACK remains to be qualified by root's integrated runner.
+
+Additional existing detached guard regression, 24/24 pass: `node legacy-guard-fixture.mjs /tmp/vc-r41-six-preview/runtime`. Retains previous native input, UI exclusion, old frame/camera/age, ACK timeout and reopen constraints. Result legacy-guard-result.json SHA 06d41d84800ed2f070c087da6ff344c5a50f54d01d55e9d256fd06a45b4aaa61.

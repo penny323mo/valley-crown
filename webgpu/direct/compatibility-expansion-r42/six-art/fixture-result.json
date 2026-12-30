@@ -1,0 +1,57 @@
+{
+  "schema": "vc-r42-six-contact-detached/1",
+  "scope": "actual inherited Three CPU classes and native axial geometry function on synthetic current/explored fixture; source bounds box fixtures; not browser, real visual proof or hardware FPS",
+  "checks": {
+    "admitted_static_only_and_visible_shading": true,
+    "actual_ground_buffers_unchanged": true,
+    "explored_only_and_water_exact_pigments": true,
+    "directional_cast_and_base_retention": true,
+    "cache_hit_reuses_source_bounds_and_color_upload": true,
+    "removed_model_restores_without_compounding": true,
+    "ineligible_current_mask_refuses_shadow": true,
+    "new_geometry_and_reset_reuse_safe": true
+  },
+  "pass": true,
+  "passCount": 8,
+  "first": {
+    "profile": "r42-native-current-static-contact-pigment",
+    "admittedCasterIds": [
+      "keep:0",
+      "stock:1"
+    ],
+    "actualShadedVertices": 333,
+    "actualLocalEvaluationCount": 568,
+    "deepestLinearPigmentAttenuation": 0.32,
+    "cacheHit": false,
+    "applyCalls": 1,
+    "actualTintRebuilds": 1,
+    "actualSourceBoundsScans": 2,
+    "onlyCurrentLand": true,
+    "actualSourceGeometryUntouched": true,
+    "approximateContactPigment": true,
+    "addedTriangles": 0,
+    "addedDrawCalls": 0,
+    "addedSamplers": 0
+  },
+  "cache": {
+    "profile": "r42-native-current-static-contact-pigment",
+    "admittedCasterIds": [
+      "keep:0",
+      "stock:1"
+    ],
+    "actualShadedVertices": 333,
+    "actualLocalEvaluationCount": 568,
+    "deepestLinearPigmentAttenuation": 0.32,
+    "cacheHit": true,
+    "applyCalls": 2,
+    "actualTintRebuilds": 1,
+    "actualSourceBoundsScans": 2,
+    "onlyCurrentLand": true,
+    "actualSourceGeometryUntouched": true,
+    "approximateContactPigment": true,
+    "addedTriangles": 0,
+    "addedDrawCalls": 0,
+    "addedSamplers": 0
+  },
+  "geometryVertices": 18207
+}

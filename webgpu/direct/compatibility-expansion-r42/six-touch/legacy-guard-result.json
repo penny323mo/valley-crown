@@ -1,0 +1,31 @@
+{
+  "scope": "detached exact R39 saved opening packet plus mock DOM/callback; no real browser/native acceptance claimed",
+  "checks": {
+    "exact_saved_native_packet_authority": true,
+    "current_orthographic_ground_roundtrip": true,
+    "only_native_battle_surface": true,
+    "malformed_native_UI_blocked": true,
+    "disabled_default": true,
+    "untrusted_toggle_denied": true,
+    "trusted_current_activation": true,
+    "native_GUI_excluded": true,
+    "real_opening_has_unambiguous_own_actor": true,
+    "untrusted_canvas_does_not_forward": true,
+    "trusted_select_uses_native_raw_tap_once": true,
+    "pending_request_no_duplicate": true,
+    "exact_ack_receipt": true,
+    "first_up_does_not_route": true,
+    "two_pointer_camera_one_native_request": true,
+    "release_has_no_pointer_capture": true,
+    "native_rejection_not_claimed": true,
+    "old_render_sequence_blocked": true,
+    "camera_mismatch_blocked": true,
+    "freshness_deadline_blocked": true,
+    "old_attempt_pointer_never_routes": true,
+    "request_id_monotonic_on_reopen": true,
+    "ack_timeout_releases_no_retry": true,
+    "unbind_removes_all_listeners": true
+  },
+  "passCount": 24,
+  "pass": true
+}

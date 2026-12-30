@@ -1,0 +1,20 @@
+# R42 preparation only: exact woodland support without resizing
+
+**Not R41, not staged, not pushed, not rendered.** Keep R41 exact batch intact.
+
+## Exact geometry discriminator
+R41 original full component bounds reject six components for each woodland. A second-level conservative geometric discriminator uses the unchanged source triangle projections. For each failed component only, compute the convex hull of each actual projected triangle plus a 10 μm XZ square (Minkowski superset). It includes all faces, projected zero-width edges/points and unreferenced vertices, clips against the same exact current native hex union, local-coordinate area with relative tolerance, and denies any uncovered piece. No vertex-only test, transparency exception, or loosened fog.
+
+On the exact native R39 opening packet plus exact R40 GLB woodland source SHA 67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0, original yaw 0 has 504 components and six failed AABBs. Five are merely empty-box gaps: 24 padded triangle checks reveal exactly one genuine out-of-mask triangle in piece 357. All 18 woodland IDs have this same outcome. They remain rejected at yaw 0.
+
+The native stock rows have **no authoritative yaw**. For this single source pin and kind 1 only, one fixed art-local −20° orientation (not per-ID selection) has a detached geometry proof at every exact opening mask: all 18 woods, original 2,562 triangles each, 504 components, seven failed component boxes, 152 exact padded projected triangle fallback checks per stock, zero failures. No native entity position, mask, resource quantity, gameplay, mesh vertex, scale, geometry deletion, asset identity or scene topology changed. Explicit native yaw (even zero) means no art-local override; any other source SHA/kind also receives no override. Cache binds native yaw presence, explicit source-local orientation, rendered root pose, session, source SHA, full same current mask, geometry and algorithm revision; full current eligibility still checked before hitting.
+
+## Evidence
+16/16 detached checks including L-shaped component gaps, cross-edge triangle, vertical degenerate projected piece, invalid current mask, mismatched actual root pose, source pin and explicit-native-yaw exclusion, original true overflow, and single fixed local art yaw all 18 exact masks. All nonwood opening stocks still qualify, including the R41 whole-gap iron IDs 3, 13, 23. Exact native R39 opening packet SHA 9f59e47da49fe636f460ee922427a606f72e733ae857e64df3a2c9de74a5b875; opening evidence is geometry-only, no late R41 packet, texture decode, actual browser GLTFLoader, screenshot, real iPhone or publication proof. Fixed yaw was selected from a detached degree sweep on stock:1, then applied identically to all 18. The candidate can be withheld if live current exact source/masks differ.
+
+## Integration after R41 cycle
+- Use fresh exact remote Main and staged source. Apply this candidate transform to the composed R41 scene, or merge its exact changes into the next R42 scene composition. `python apply.py <composed-r41-scene> <distinct-r42-output>` requires one match per anchor.
+- Replace module import with `compatibility-six-stock-fit-r42.mjs` in new scene, stage alongside R39 authority/topology, bump R42 route/receipt version centrally.
+- `r42-scene-candidate.mjs` is a syntax-checked output from actual composed R41 scene, not the final future merged R42 package. Do not publish it independently.
+- Render receipt distinguishes original full AABB, complete rigid component boxes, and exact padded triangles. Exact stock placement marks native yaw absent, art-local yaw, rendered yaw separately. Harness should require intended keep and named woodland stock ID(s) present on-screen with source/pose/mask exact in actual compositor brackets; no screenshot from receipt alone.
+- Replay fixture by copying module + fixture to scratch and symlinking inherited authority/topology from exact package runtime; `node fixture.mjs <exact-r40-six-package> <exact-r39-native-opening-packet-json> <result-json>`.

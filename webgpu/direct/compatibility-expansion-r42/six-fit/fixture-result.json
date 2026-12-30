@@ -1,0 +1,2356 @@
+{
+  "scope": "R42 candidate, detached exact native R39 opening packet (not R41 late actual browser state), pinned GLB positions/index/TRS only, native yaw absent for woods, fixed local art yaw -20 degrees; no texture or browser rendering proof",
+  "nativePacketSha": "9f59e47da49fe636f460ee922427a606f72e733ae857e64df3a2c9de74a5b875",
+  "catalogSha": "766c125e6e9556399f575bb2c96a98ae4920805e838bbc37acba3875df8ac381",
+  "checks": {
+    "whole_empty_corner_rejected_pieces_admitted": true,
+    "disconnected_components_inside_one_primitive": true,
+    "edge_crossing_connected_triangle_rejected": true,
+    "vertical_degenerate_outside_rejected": true,
+    "transformed_piece_exact_world_bounds": true,
+    "negative_cache_prevents_repeat_evaluation": true,
+    "cache_requires_current_full_mask_even_when_negative_cached": true,
+    "cache_exact_mask_set_order_independent": true,
+    "cache_session_pose_and_source_changes_miss": true,
+    "cache_bounded_and_clear": true,
+    "unsupported_dynamic_is_withheld": true,
+    "fixed_local_wood_yaw_only_exact_pinned_source_absent_native_yaw": true,
+    "cache_binds_actual_rendered_root_pose_and_native_yaw_absence": true,
+    "all_18_pinned_wood_baseline_genuine_triangle_overflow": true,
+    "single_canonical_wood_yaw_all_18_exact_opening_masks": true,
+    "exact_opening_packet_source_masks_and_triangles": true
+  },
+  "passCount": 16,
+  "pass": true,
+  "comparison": {
+    "admitted": [
+      "stock:0",
+      "stock:2",
+      "stock:3",
+      "stock:5",
+      "stock:10",
+      "stock:12",
+      "stock:13",
+      "stock:15",
+      "stock:20",
+      "stock:22",
+      "stock:23",
+      "stock:25"
+    ],
+    "wholeGapAdmitted": [
+      "stock:3",
+      "stock:13",
+      "stock:23"
+    ],
+    "withheld": [
+      "stock:1",
+      "stock:4",
+      "stock:6",
+      "stock:7",
+      "stock:8",
+      "stock:9",
+      "stock:11",
+      "stock:14",
+      "stock:16",
+      "stock:17",
+      "stock:18",
+      "stock:19",
+      "stock:21",
+      "stock:24",
+      "stock:26",
+      "stock:27",
+      "stock:28",
+      "stock:29"
+    ]
+  },
+  "yawTrials": [
+    {
+      "deg": -30,
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "componentBoundsRejectedCount": 11,
+      "triangleFallbackChecks": 44,
+      "failedPieceCount": 1,
+      "triangleFallbackFailed": 2
+    },
+    {
+      "deg": -25,
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "componentBoundsRejectedCount": 9,
+      "triangleFallbackChecks": 36,
+      "failedPieceCount": 2,
+      "triangleFallbackFailed": 4
+    },
+    {
+      "deg": -20,
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "failedPieceCount": 0,
+      "triangleFallbackFailed": 0
+    },
+    {
+      "deg": -15,
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "failedPieceCount": 3,
+      "triangleFallbackFailed": 5
+    },
+    {
+      "deg": -10,
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "componentBoundsRejectedCount": 10,
+      "triangleFallbackChecks": 164,
+      "failedPieceCount": 2,
+      "triangleFallbackFailed": 2
+    },
+    {
+      "deg": -5,
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "componentBoundsRejectedCount": 9,
+      "triangleFallbackChecks": 160,
+      "failedPieceCount": 1,
+      "triangleFallbackFailed": 2
+    },
+    {
+      "deg": 0,
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "failedPieceCount": 1,
+      "triangleFallbackFailed": 1
+    },
+    {
+      "deg": 5,
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "componentBoundsRejectedCount": 4,
+      "triangleFallbackChecks": 16,
+      "failedPieceCount": 1,
+      "triangleFallbackFailed": 2
+    },
+    {
+      "deg": 10,
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "failedPieceCount": 2,
+      "triangleFallbackFailed": 4
+    },
+    {
+      "deg": 15,
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "componentBoundsRejectedCount": 8,
+      "triangleFallbackChecks": 32,
+      "failedPieceCount": 1,
+      "triangleFallbackFailed": 2
+    },
+    {
+      "deg": 20,
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "componentBoundsRejectedCount": 9,
+      "triangleFallbackChecks": 160,
+      "failedPieceCount": 3,
+      "triangleFallbackFailed": 5
+    },
+    {
+      "deg": 25,
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "componentBoundsRejectedCount": 10,
+      "triangleFallbackChecks": 164,
+      "failedPieceCount": 1,
+      "triangleFallbackFailed": 2
+    },
+    {
+      "deg": 30,
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "componentBoundsRejectedCount": 12,
+      "triangleFallbackChecks": 172,
+      "failedPieceCount": 1,
+      "triangleFallbackFailed": 2
+    }
+  ],
+  "rotatedWood": [
+    {
+      "id": "stock:1",
+      "nativeWorld": [
+        68.4250030517578,
+        0,
+        -2.20836472511292
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "80,-1;80,-2;80,-3;81,-1;81,-2;81,-3;81,-4;82,-1;82,-2;82,-3;82,-4;82,-5;83,-2;83,-3;83,-4;83,-5;84,-3;84,-4;84,-5",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        66.651425449137,
+        -4.026866445591051,
+        70.11816524438947,
+        -0.49636300220275187
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          68.4250030517578,
+          0,
+          -2.20836472511292
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:4",
+      "nativeWorld": [
+        64.1750030517578,
+        0,
+        -9.56958103179932
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "80,-11;80,-12;80,-13;81,-11;81,-12;81,-13;81,-14;82,-11;82,-12;82,-13;82,-14;82,-15;83,-12;83,-13;83,-14;83,-15;84,-13;84,-14;84,-15",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        62.401425449136994,
+        -11.388082752277452,
+        65.86816524438947,
+        -7.857579308889152
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          64.1750030517578,
+          0,
+          -9.56958103179932
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:6",
+      "nativeWorld": [
+        98.6000061035156,
+        0,
+        11.7779455184937
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "106,16;106,17;106,18;107,15;107,16;107,17;107,18;108,14;108,15;108,16;108,17;108,18;109,14;109,15;109,16;109,17;110,14;110,15;110,16",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        96.82642850089479,
+        9.959443798015569,
+        100.29316829614727,
+        13.489947241403868
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          98.6000061035156,
+          0,
+          11.7779455184937
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:7",
+      "nativeWorld": [
+        100.725006103516,
+        0,
+        3.68060827255249
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "114,5;114,6;114,7;115,4;115,5;115,6;115,7;116,3;116,4;116,5;116,6;116,7;117,3;117,4;117,5;117,6;118,3;118,4;118,5",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        98.95142850089519,
+        1.8621065520743585,
+        102.41816829614767,
+        5.392609995462658
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          100.725006103516,
+          0,
+          3.68060827255249
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:8",
+      "nativeWorld": [
+        100.725006103516,
+        0,
+        -3.68060827255249
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "119,-3;119,-4;119,-5;120,-3;120,-4;120,-5;120,-6;121,-3;121,-4;121,-5;121,-6;121,-7;122,-4;122,-5;122,-6;122,-7;123,-5;123,-6;123,-7",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        98.95142850089519,
+        -5.499109993030621,
+        102.41816829614767,
+        -1.9686065496423217
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          100.725006103516,
+          0,
+          -3.68060827255249
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:9",
+      "nativeWorld": [
+        98.6000061035156,
+        0,
+        -11.7779455184937
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "122,-14;122,-15;122,-16;123,-14;123,-15;123,-16;123,-17;124,-14;124,-15;124,-16;124,-17;124,-18;125,-15;125,-16;125,-17;125,-18;126,-16;126,-17;126,-18",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        96.82642850089479,
+        -13.596447238971832,
+        100.29316829614727,
+        -10.065943795583532
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          98.6000061035156,
+          0,
+          -11.7779455184937
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:11",
+      "nativeWorld": [
+        32.2999992370605,
+        0,
+        60.3619728088379
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "-1,80;-1,81;-1,82;-2,80;-2,81;-2,82;-2,83;-3,80;-3,81;-3,82;-3,83;-3,84;-4,81;-4,82;-4,83;-4,84;-5,82;-5,83;-5,84",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        30.526421634439693,
+        58.543471088359766,
+        33.993161429692165,
+        62.073974531748064
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          32.2999992370605,
+          0,
+          60.3619728088379
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:14",
+      "nativeWorld": [
+        23.8000011444092,
+        0,
+        60.3619728088379
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "-11,80;-11,81;-11,82;-12,80;-12,81;-12,82;-12,83;-13,80;-13,81;-13,82;-13,83;-13,84;-14,81;-14,82;-14,83;-14,84;-15,82;-15,83;-15,84",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        22.026423541788397,
+        58.543471088359766,
+        25.49316333704087,
+        62.073974531748064
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          23.8000011444092,
+          0,
+          60.3619728088379
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:16",
+      "nativeWorld": [
+        59.5,
+        0,
+        79.5011367797852
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "14,108;14,109;14,110;15,107;15,108;15,109;15,110;16,106;16,107;16,108;16,109;16,110;17,106;17,107;17,108;17,109;18,106;18,107;18,108",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        57.726422397379196,
+        77.68263505930707,
+        61.19316219263167,
+        81.21313850269537
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          59.5,
+          0,
+          79.5011367797852
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:17",
+      "nativeWorld": [
+        53.5500030517578,
+        0,
+        85.3901062011719
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "3,116;3,117;3,118;4,115;4,116;4,117;4,118;5,114;5,115;5,116;5,117;5,118;6,114;6,115;6,116;6,117;7,114;7,115;7,116",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        51.776425449136994,
+        83.57160448069378,
+        55.243165244389466,
+        87.10210792408208
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          53.5500030517578,
+          0,
+          85.3901062011719
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:18",
+      "nativeWorld": [
+        47.1750030517578,
+        0,
+        89.0707092285156
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "-3,119;-3,120;-3,121;-4,119;-4,120;-4,121;-4,122;-5,119;-5,120;-5,121;-5,122;-5,123;-6,120;-6,121;-6,122;-6,123;-7,121;-7,122;-7,123",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        45.401425449136994,
+        87.25220750803747,
+        48.868165244389466,
+        90.78271095142577
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          47.1750030517578,
+          0,
+          89.0707092285156
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:19",
+      "nativeWorld": [
+        39.1000022888184,
+        0,
+        91.2790832519531
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "-14,122;-14,123;-14,124;-15,122;-15,123;-15,124;-15,125;-16,122;-16,123;-16,124;-16,125;-16,126;-17,123;-17,124;-17,125;-17,126;-18,124;-18,125;-18,126",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        37.3264246861976,
+        89.46058153147497,
+        40.79316448145007,
+        92.99108497486327
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          39.1000022888184,
+          0,
+          91.2790832519531
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:21",
+      "nativeWorld": [
+        -36.125,
+        0,
+        58.1536102294922
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "-80,77;-80,78;-80,79;-81,77;-81,78;-81,79;-81,80;-82,77;-82,78;-82,79;-82,80;-82,81;-83,78;-83,79;-83,80;-83,81;-84,79;-84,80;-84,81",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -37.898577602620804,
+        56.33510850901407,
+        -34.43183780736833,
+        59.86561195240237
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          -36.125,
+          0,
+          58.1536102294922
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:24",
+      "nativeWorld": [
+        -40.375,
+        0,
+        50.7923927307129
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "-80,67;-80,68;-80,69;-81,67;-81,68;-81,69;-81,70;-82,67;-82,68;-82,69;-82,70;-82,71;-83,68;-83,69;-83,70;-83,71;-84,69;-84,70;-84,71",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -42.148577602620804,
+        48.973891010234766,
+        -38.68183780736833,
+        52.504394453623064
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          -40.375,
+          0,
+          50.7923927307129
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:26",
+      "nativeWorld": [
+        -39.1000022888184,
+        0,
+        91.2790832519531
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "-106,122;-106,123;-106,124;-107,122;-107,123;-107,124;-107,125;-108,122;-108,123;-108,124;-108,125;-108,126;-109,123;-109,124;-109,125;-109,126;-110,124;-110,125;-110,126",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -40.873579891439206,
+        89.46058153147497,
+        -37.406840096186734,
+        92.99108497486327
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          -39.1000022888184,
+          0,
+          91.2790832519531
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:27",
+      "nativeWorld": [
+        -47.1750030517578,
+        0,
+        89.0707092285156
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "-114,119;-114,120;-114,121;-115,119;-115,120;-115,121;-115,122;-116,119;-116,120;-116,121;-116,122;-116,123;-117,120;-117,121;-117,122;-117,123;-118,121;-118,122;-118,123",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -48.9485806543786,
+        87.25220750803747,
+        -45.48184085912613,
+        90.78271095142577
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          -47.1750030517578,
+          0,
+          89.0707092285156
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:28",
+      "nativeWorld": [
+        -53.5500030517578,
+        0,
+        85.3901062011719
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "-119,114;-119,115;-119,116;-120,114;-120,115;-120,116;-120,117;-121,114;-121,115;-121,116;-121,117;-121,118;-122,115;-122,116;-122,117;-122,118;-123,116;-123,117;-123,118",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -55.3235806543786,
+        83.57160448069378,
+        -51.85684085912613,
+        87.10210792408208
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          -53.5500030517578,
+          0,
+          85.3901062011719
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    },
+    {
+      "id": "stock:29",
+      "nativeWorld": [
+        -59.5,
+        0,
+        79.5011367797852
+      ],
+      "nativeYawAbsent": true,
+      "artLocalYawDegrees": -20,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "maskSignature": "-122,106;-122,107;-122,108;-123,106;-123,107;-123,108;-123,109;-124,106;-124,107;-124,108;-124,109;-124,110;-125,107;-125,108;-125,109;-125,110;-126,108;-126,109;-126,110",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 7,
+      "triangleFallbackChecks": 152,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 7,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -61.273577602620804,
+        77.68263505930707,
+        -57.80683780736833,
+        81.21313850269537
+      ],
+      "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+      "session": 1,
+      "pose": {
+        "world": [
+          -59.5,
+          0,
+          79.5011367797852
+        ],
+        "yaw": 0
+      },
+      "placement": {
+        "nativeYawAbsent": true,
+        "nativeYaw": null,
+        "artLocalYaw": -0.3490658503988659,
+        "renderedYaw": -0.3490658503988659,
+        "placementRevision": "r42-pinned-wood-fixed-minus20/1"
+      },
+      "maskCells": 19
+    }
+  ],
+  "detachedGeometryAndExactMaskMs": 284.344281,
+  "observed": [
+    {
+      "id": "stock:0",
+      "kind": 0,
+      "sourceSha": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "triangles": 584,
+      "pose": {
+        "world": [
+          60.3500022888184,
+          0,
+          5.88897275924683
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "66,8;66,9;67,7;67,8;67,9;68,7;68,8",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 73,
+      "pieceChecks": 73,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 0,
+      "triangleFallbackChecks": 0,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 0,
+      "meshCount": 3,
+      "vertexCount": 757,
+      "wholeBounds": [
+        59.634401706531406,
+        5.31597386253665,
+        60.95474317424586,
+        6.507389785115117
+      ]
+    },
+    {
+      "id": "stock:1",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          68.4250030517578,
+          0,
+          -2.20836472511292
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "80,-1;80,-2;80,-3;81,-1;81,-2;81,-3;81,-4;82,-1;82,-2;82,-3;82,-4;82,-5;83,-2;83,-3;83,-4;83,-5;84,-3;84,-4;84,-5",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            68.9479758279228,
+            -3.7741700275039722,
+            69.73214028907775,
+            -2.9668320553207446
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        66.64628958702086,
+        -3.9312009811401416,
+        70.1383831501007,
+        -0.45980405807495606
+      ]
+    },
+    {
+      "id": "stock:2",
+      "kind": 2,
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "pose": {
+        "world": [
+          60.3500022888184,
+          0,
+          -5.88897275924683
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "73,-6;73,-7;73,-8;74,-6;74,-7;74,-8;74,-9;75,-10;75,-6;75,-7;75,-8;75,-9;76,-10;76,-7;76,-8;76,-9;77,-10;77,-8;77,-9",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 3,
+      "pieceChecks": 3,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 0,
+      "triangleFallbackChecks": 0,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 0,
+      "meshCount": 1,
+      "vertexCount": 2520,
+      "wholeBounds": [
+        59.460734588781655,
+        -6.812442036751826,
+        60.90242950135754,
+        -5.163893541592481
+      ]
+    },
+    {
+      "id": "stock:3",
+      "kind": 2,
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "pose": {
+        "world": [
+          85,
+          0,
+          8.83345890045166
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "93,12;93,13;94,11;94,12;94,13;95,11;95,12",
+      "ok": true,
+      "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+      "wholeBoundsFits": false,
+      "pieceCount": 3,
+      "pieceChecks": 3,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 0,
+      "triangleFallbackChecks": 0,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 0,
+      "meshCount": 1,
+      "vertexCount": 2520,
+      "wholeBounds": [
+        84.11073229996325,
+        7.9099896229466635,
+        85.55242721253913,
+        9.558538118106009
+      ]
+    },
+    {
+      "id": "stock:4",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          64.1750030517578,
+          0,
+          -9.56958103179932
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "80,-11;80,-12;80,-13;81,-11;81,-12;81,-13;81,-14;82,-11;82,-12;82,-13;82,-14;82,-15;83,-12;83,-13;83,-14;83,-15;84,-13;84,-14;84,-15",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            64.6979758279228,
+            -11.135386334190372,
+            65.48214028907775,
+            -10.328048362007145
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        62.39628958702086,
+        -11.292417287826542,
+        65.8883831501007,
+        -7.821020364761356
+      ]
+    },
+    {
+      "id": "stock:5",
+      "kind": 0,
+      "sourceSha": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "triangles": 584,
+      "pose": {
+        "world": [
+          96.0500030517578,
+          0,
+          -5.88897275924683
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "116,-7;116,-8;117,-7;117,-8;117,-9;118,-8;118,-9",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 73,
+      "pieceChecks": 73,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 0,
+      "triangleFallbackChecks": 0,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 0,
+      "meshCount": 3,
+      "vertexCount": 757,
+      "wholeBounds": [
+        95.3344024694708,
+        -6.46197165595701,
+        96.65474393718526,
+        -5.270555733378543
+      ]
+    },
+    {
+      "id": "stock:6",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          98.6000061035156,
+          0,
+          11.7779455184937
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "106,16;106,17;106,18;107,15;107,16;107,17;107,18;108,14;108,15;108,16;108,17;108,18;109,14;109,15;109,16;109,17;110,14;110,15;110,16",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            99.1229788796806,
+            10.212140216102648,
+            99.90714334083555,
+            11.019478188285875
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        96.82129263877866,
+        10.055109262466479,
+        100.31338620185849,
+        13.526506185531664
+      ]
+    },
+    {
+      "id": "stock:7",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          100.725006103516,
+          0,
+          3.68060827255249
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "114,5;114,6;114,7;115,4;115,5;115,6;115,7;116,3;116,4;116,5;116,6;116,7;117,3;117,4;117,5;117,6;118,3;118,4;118,5",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            101.247978879681,
+            2.1148029701614375,
+            102.03214334083594,
+            2.922140942344665
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        98.94629263877906,
+        1.957772016525268,
+        102.43838620185889,
+        5.429168939590454
+      ]
+    },
+    {
+      "id": "stock:8",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          100.725006103516,
+          0,
+          -3.68060827255249
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "119,-3;119,-4;119,-5;120,-3;120,-4;120,-5;120,-6;121,-3;121,-4;121,-5;121,-6;121,-7;122,-4;122,-5;122,-6;122,-7;123,-5;123,-6;123,-7",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            101.247978879681,
+            -5.246413574943542,
+            102.03214334083594,
+            -4.439075602760315
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        98.94629263877906,
+        -5.403444528579712,
+        102.43838620185889,
+        -1.932047605514526
+      ]
+    },
+    {
+      "id": "stock:9",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          98.6000061035156,
+          0,
+          -11.7779455184937
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "122,-14;122,-15;122,-16;123,-14;123,-15;123,-16;123,-17;124,-14;124,-15;124,-16;124,-17;124,-18;125,-15;125,-16;125,-17;125,-18;126,-16;126,-17;126,-18",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            99.1229788796806,
+            -13.343750820884752,
+            99.90714334083555,
+            -12.536412848701525
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        96.82129263877866,
+        -13.500781774520922,
+        100.31338620185849,
+        -10.029384851455736
+      ]
+    },
+    {
+      "id": "stock:10",
+      "kind": 0,
+      "sourceSha": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "triangles": 584,
+      "pose": {
+        "world": [
+          35.2750015258789,
+          0,
+          49.3201484680176
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "7,67;7,68;8,66;8,67;8,68;9,66;9,67",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 73,
+      "pieceChecks": 73,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 0,
+      "triangleFallbackChecks": 0,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 0,
+      "meshCount": 3,
+      "vertexCount": 757,
+      "wholeBounds": [
+        34.5594009435919,
+        48.74714957130742,
+        35.87974241130635,
+        49.93856549388589
+      ]
+    },
+    {
+      "id": "stock:11",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          32.2999992370605,
+          0,
+          60.3619728088379
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-1,80;-1,81;-1,82;-2,80;-2,81;-2,82;-2,83;-3,80;-3,81;-3,82;-3,83;-3,84;-4,81;-4,82;-4,83;-4,84;-5,82;-5,83;-5,84",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            32.8229720132255,
+            58.79616750644684,
+            33.60713647438045,
+            59.603505478630076
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        30.52128577232356,
+        58.639136552810676,
+        34.01337933540339,
+        62.11053347587586
+      ]
+    },
+    {
+      "id": "stock:12",
+      "kind": 2,
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "pose": {
+        "world": [
+          25.0750007629395,
+          0,
+          55.2091217041016
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-10,75;-10,76;-10,77;-6,73;-6,74;-6,75;-7,73;-7,74;-7,75;-7,76;-8,73;-8,74;-8,75;-8,76;-8,77;-9,74;-9,75;-9,76;-9,77",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 3,
+      "pieceChecks": 3,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 0,
+      "triangleFallbackChecks": 0,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 0,
+      "meshCount": 1,
+      "vertexCount": 2520,
+      "wholeBounds": [
+        24.18573306290275,
+        54.2856524265966,
+        25.627427975478632,
+        55.934200921755945
+      ]
+    },
+    {
+      "id": "stock:13",
+      "kind": 2,
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "pose": {
+        "world": [
+          50.1500015258789,
+          0,
+          69.1954345703125
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "11,94;11,95;12,93;12,94;12,95;13,93;13,94",
+      "ok": true,
+      "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+      "wholeBoundsFits": false,
+      "pieceCount": 3,
+      "pieceChecks": 3,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 0,
+      "triangleFallbackChecks": 0,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 0,
+      "meshCount": 1,
+      "vertexCount": 2520,
+      "wholeBounds": [
+        49.26073382584215,
+        68.27196529280751,
+        50.702428738418035,
+        69.92051378796685
+      ]
+    },
+    {
+      "id": "stock:14",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          23.8000011444092,
+          0,
+          60.3619728088379
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-11,80;-11,81;-11,82;-12,80;-12,81;-12,82;-12,83;-13,80;-13,81;-13,82;-13,83;-13,84;-14,81;-14,82;-14,83;-14,84;-15,82;-15,83;-15,84",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            24.32297392057421,
+            58.79616750644684,
+            25.107138381729147,
+            59.603505478630076
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        22.021287679672263,
+        58.639136552810676,
+        25.513381242752097,
+        62.11053347587586
+      ]
+    },
+    {
+      "id": "stock:15",
+      "kind": 0,
+      "sourceSha": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "triangles": 584,
+      "pose": {
+        "world": [
+          42.9250030517578,
+          0,
+          86.1262283325195
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "-7,116;-7,117;-8,116;-8,117;-8,118;-9,117;-9,118",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 73,
+      "pieceChecks": 73,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 0,
+      "triangleFallbackChecks": 0,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 0,
+      "meshCount": 3,
+      "vertexCount": 757,
+      "wholeBounds": [
+        42.2094024694708,
+        85.55322943580933,
+        43.52974393718526,
+        86.74464535838779
+      ]
+    },
+    {
+      "id": "stock:16",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          59.5,
+          0,
+          79.5011367797852
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "14,108;14,109;14,110;15,107;15,108;15,109;15,110;16,106;16,107;16,108;16,109;16,110;17,106;17,107;17,108;17,109;18,106;18,107;18,108",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            60.022972776165005,
+            77.93533147739414,
+            60.80713723731995,
+            78.74266944957738
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        57.72128653526306,
+        77.77830052375798,
+        61.213380098342896,
+        81.24969744682316
+      ]
+    },
+    {
+      "id": "stock:17",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          53.5500030517578,
+          0,
+          85.3901062011719
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "3,116;3,117;3,118;4,115;4,116;4,117;4,118;5,114;5,115;5,116;5,117;5,118;6,114;6,115;6,116;6,117;7,114;7,115;7,116",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            54.072975827922804,
+            83.82430089878085,
+            54.85714028907775,
+            84.63163887096408
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        51.77128958702086,
+        83.66726994514468,
+        55.263383150100694,
+        87.13866686820987
+      ]
+    },
+    {
+      "id": "stock:18",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          47.1750030517578,
+          0,
+          89.0707092285156
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-3,119;-3,120;-3,121;-4,119;-4,120;-4,121;-4,122;-5,119;-5,120;-5,121;-5,122;-5,123;-6,120;-6,121;-6,122;-6,123;-7,121;-7,122;-7,123",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            47.697975827922804,
+            87.50490392612454,
+            48.48214028907775,
+            88.31224189830778
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        45.39628958702086,
+        87.34787297248837,
+        48.888383150100694,
+        90.81926989555356
+      ]
+    },
+    {
+      "id": "stock:19",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          39.1000022888184,
+          0,
+          91.2790832519531
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-14,122;-14,123;-14,124;-15,122;-15,123;-15,124;-15,125;-16,122;-16,123;-16,124;-16,125;-16,126;-17,123;-17,124;-17,125;-17,126;-18,124;-18,125;-18,126",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            39.62297506498341,
+            89.71327794956204,
+            40.40713952613835,
+            90.52061592174528
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        37.32128882408146,
+        89.55624699592587,
+        40.8133823871613,
+        93.02764391899106
+      ]
+    },
+    {
+      "id": "stock:20",
+      "kind": 0,
+      "sourceSha": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "triangles": 584,
+      "pose": {
+        "world": [
+          -25.0750007629395,
+          0,
+          55.2091217041016
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "-66,74;-66,75;-67,74;-67,75;-67,76;-68,75;-68,76",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 73,
+      "pieceChecks": 73,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 0,
+      "triangleFallbackChecks": 0,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 0,
+      "meshCount": 3,
+      "vertexCount": 757,
+      "wholeBounds": [
+        -25.790601345226495,
+        54.636122807391416,
+        -24.470259877512042,
+        55.82753872996989
+      ]
+    },
+    {
+      "id": "stock:21",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          -36.125,
+          0,
+          58.1536102294922
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-80,77;-80,78;-80,79;-81,77;-81,78;-81,79;-81,80;-82,77;-82,78;-82,79;-82,80;-82,81;-83,78;-83,79;-83,80;-83,81;-84,79;-84,80;-84,81",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            -35.602027223834995,
+            56.587804927101146,
+            -34.81786276268005,
+            57.39514289928438
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -37.90371346473694,
+        56.43077397346498,
+        -34.411619901657104,
+        59.902170896530166
+      ]
+    },
+    {
+      "id": "stock:22",
+      "kind": 2,
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "pose": {
+        "world": [
+          -35.2750015258789,
+          0,
+          49.3201484680176
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-73,65;-73,66;-73,67;-74,65;-74,66;-74,67;-74,68;-75,65;-75,66;-75,67;-75,68;-75,69;-76,66;-76,67;-76,68;-76,69;-77,67;-77,68;-77,69",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 3,
+      "pieceChecks": 3,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 0,
+      "triangleFallbackChecks": 0,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 0,
+      "meshCount": 1,
+      "vertexCount": 2520,
+      "wholeBounds": [
+        -36.164269225915646,
+        48.3966791905126,
+        -34.72257431333976,
+        50.04522768567195
+      ]
+    },
+    {
+      "id": "stock:23",
+      "kind": 2,
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "pose": {
+        "world": [
+          -34.8500022888184,
+          0,
+          78.0288925170898
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "-93,105;-93,106;-94,105;-94,106;-94,107;-95,106;-95,107",
+      "ok": true,
+      "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+      "wholeBoundsFits": false,
+      "pieceCount": 3,
+      "pieceChecks": 3,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 0,
+      "triangleFallbackChecks": 0,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 0,
+      "meshCount": 1,
+      "vertexCount": 2520,
+      "wholeBounds": [
+        -35.73926998885515,
+        77.10542323958481,
+        -34.297575076279266,
+        78.75397173474416
+      ]
+    },
+    {
+      "id": "stock:24",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          -40.375,
+          0,
+          50.7923927307129
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-80,67;-80,68;-80,69;-81,67;-81,68;-81,69;-81,70;-82,67;-82,68;-82,69;-82,70;-82,71;-83,68;-83,69;-83,70;-83,71;-84,69;-84,70;-84,71",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            -39.852027223834995,
+            49.22658742832184,
+            -39.06786276268005,
+            50.033925400505076
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -42.15371346473694,
+        49.069556474685676,
+        -38.661619901657104,
+        52.54095339775086
+      ]
+    },
+    {
+      "id": "stock:25",
+      "kind": 0,
+      "sourceSha": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "triangles": 584,
+      "pose": {
+        "world": [
+          -53.125,
+          0,
+          80.2372512817383
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "-116,108;-116,109;-117,108;-117,109;-117,110;-118,109;-118,110",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 73,
+      "pieceChecks": 73,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "componentBoundsRejectedCount": 0,
+      "triangleFallbackChecks": 0,
+      "triangleFallbackFailed": 0,
+      "triangleFallbackRescuedPieces": 0,
+      "meshCount": 3,
+      "vertexCount": 757,
+      "wholeBounds": [
+        -53.840600582286996,
+        79.66425238502812,
+        -52.52025911457254,
+        80.85566830760658
+      ]
+    },
+    {
+      "id": "stock:26",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          -39.1000022888184,
+          0,
+          91.2790832519531
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-106,122;-106,123;-106,124;-107,122;-107,123;-107,124;-107,125;-108,122;-108,123;-108,124;-108,125;-108,126;-109,123;-109,124;-109,125;-109,126;-110,124;-110,125;-110,126",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            -38.5770295126534,
+            89.71327794956204,
+            -37.79286505149845,
+            90.52061592174528
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -40.87871575355534,
+        89.55624699592587,
+        -37.38662219047551,
+        93.02764391899106
+      ]
+    },
+    {
+      "id": "stock:27",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          -47.1750030517578,
+          0,
+          89.0707092285156
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-114,119;-114,120;-114,121;-115,119;-115,120;-115,121;-115,122;-116,119;-116,120;-116,121;-116,122;-116,123;-117,120;-117,121;-117,122;-117,123;-118,121;-118,122;-118,123",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            -46.65203027559279,
+            87.50490392612454,
+            -45.86786581443785,
+            88.31224189830778
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -48.95371651649474,
+        87.34787297248837,
+        -45.4616229534149,
+        90.81926989555356
+      ]
+    },
+    {
+      "id": "stock:28",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          -53.5500030517578,
+          0,
+          85.3901062011719
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-119,114;-119,115;-119,116;-120,114;-120,115;-120,116;-120,117;-121,114;-121,115;-121,116;-121,117;-121,118;-122,115;-122,116;-122,117;-122,118;-123,116;-123,117;-123,118",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            -53.02703027559279,
+            83.82430089878085,
+            -52.24286581443785,
+            84.63163887096408
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -55.32871651649474,
+        83.66726994514468,
+        -51.8366229534149,
+        87.13866686820987
+      ]
+    },
+    {
+      "id": "stock:29",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          -59.5,
+          0,
+          79.5011367797852
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-122,106;-122,107;-122,108;-123,106;-123,107;-123,108;-123,109;-124,106;-124,107;-124,108;-124,109;-124,110;-125,107;-125,108;-125,109;-125,110;-126,108;-126,109;-126,110",
+      "ok": false,
+      "classification": "PADDED_TRIANGLES_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 1,
+      "failedPieces": [
+        {
+          "piece": 357,
+          "bounds": [
+            -58.977027223834995,
+            77.93533147739414,
+            -58.19286276268005,
+            78.74266944957738
+          ],
+          "triangleChecks": 4,
+          "triangleFailures": 1
+        }
+      ],
+      "componentBoundsRejectedCount": 6,
+      "triangleFallbackChecks": 24,
+      "triangleFallbackFailed": 1,
+      "triangleFallbackRescuedPieces": 5,
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -61.27871346473694,
+        77.77830052375798,
+        -57.786619901657104,
+        81.24969744682316
+      ]
+    }
+  ]
+}

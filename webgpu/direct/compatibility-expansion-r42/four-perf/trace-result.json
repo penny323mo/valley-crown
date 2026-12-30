@@ -1,0 +1,51 @@
+{
+  "scope": "Retained actual R41 cloud SwiftShader trace; no new actual browser; no cause attribution to terrain cache",
+  "receipt_sha256": "be93d06f392368ba25c4fe940360097e1a545c7472c757bd1ee1a8271928de2f",
+  "scene_cpu_prepare": {
+    "samples": 14,
+    "min_ms": 6.8,
+    "median_ms": 49.7,
+    "max_ms": 107.9,
+    "total_ms": 808.4
+  },
+  "render_call_cpu_wall": {
+    "samples": 14,
+    "min_ms": 7.3,
+    "median_ms": 9.55,
+    "max_ms": 21.4,
+    "total_ms": 170.4
+  },
+  "parse_packet": {
+    "samples": 72,
+    "min_ms": 0.2,
+    "median_ms": 0.4,
+    "max_ms": 8.9,
+    "total_ms": 49.0
+  },
+  "validate_packet": {
+    "samples": 72,
+    "min_ms": 0.6,
+    "median_ms": 1.2,
+    "max_ms": 7.6,
+    "total_ms": 142.9
+  },
+  "actual_4p_native_packet_length_range": [
+    371491,
+    1246423
+  ],
+  "actual_pending_polls": 5,
+  "actual_ready_polls": 14,
+  "actual_raster": {
+    "pixelRatio": 0.375,
+    "actualFramebuffer": [
+      438,
+      202
+    ],
+    "lastObservedFenceLatencyMs": 2225.800000000745,
+    "lastObservedDrawCadenceMs": 2292.300000000745
+  },
+  "actual_total_submissions_at_stop": 16,
+  "actual_total_pending_deferrals_at_stop": 23,
+  "actual_hold_count": 0,
+  "limitation": "Scene preparation is measured but individual terrain, actor, texture, and scene-art slots were not measured. New regroup optimization is source-derived and separately parity-tested, not proven cause of GPU wait or speed gain. Exact real stage per-pass counter is required in R42."
+}

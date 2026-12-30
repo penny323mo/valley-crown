@@ -1,0 +1,27 @@
+{
+  "scope": "detached positive/negative gate fixtures only, plus R41 archived actual negative; no new browser or screenshot",
+  "checks": {
+    "archived_r41_actual_does_not_qualify_r42_new_wood": true,
+    "archived_r41_actual_does_not_qualify_touch": true,
+    "fixture_matched_wood_brackets_pass": true,
+    "later_only_wood_rejected": true,
+    "changed_camera_rejected": true,
+    "changed_exact_native_mask_rejected": true,
+    "explicit_native_yaw_override_rejected": true,
+    "touch_fixture_current_event_and_native_ack": true,
+    "stale_pointer_rejected": true,
+    "fixture_stale_projection_rejected": true,
+    "untrusted_toggle_rejected": true,
+    "r41_material_ack_without_click_event_rejected": true,
+    "click_target_independent_of_earlier_poll": true,
+    "wrong_click_dataset_rejected": true,
+    "nonempty_worker_rejected": true,
+    "material_ack_without_logistics_does_not_prove_assignment": true,
+    "fixture_exact_native_loaded_source": true,
+    "cargo_no_deposit_event_not_deposited": true,
+    "fixture_native_deposit_event": true,
+    "other_worker_event_rejected": true
+  },
+  "pass_count": 20,
+  "pass": true
+}

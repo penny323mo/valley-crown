@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "checks": 21,
+  "cases": [
+    "exact current native iron job (not generic clip material)",
+    "generic wood clip alone cannot identify material",
+    "no exact renderer clip cannot claim active gathering movement",
+    "native own current cargo only",
+    "fresh render required",
+    "render not ready",
+    "stale tick denied",
+    "foreign selection denied",
+    "duplicate worker denied",
+    "position mismatch denied",
+    "ambiguous multi selection denied",
+    "hidden selected worker denied",
+    "hidden stock no job disclosure",
+    "paired native stock change does not identify job",
+    "actual matched native iron deliver phase and cargo",
+    "paired exact per-worker native deposit event",
+    "player aggregate is not a worker deposit",
+    "stale displayed event without paired current event denied",
+    "wrong worker event denied",
+    "event display bounded to 16 ticks",
+    "logistics tick mismatch"
+  ],
+  "scope": "Detached exact authority fixture; no live native input, screenshot, deployment, device or gameplay proof."
+}

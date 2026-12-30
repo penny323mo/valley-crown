@@ -1,0 +1,1154 @@
+{
+  "actual_preview_screenshot": {
+    "bytes": 388999,
+    "path": "actual-r42-six-keep-and-new-woodlands.png",
+    "sha256": "1432b6e809875f6c194bf486c4e588d0bf69a8b294b3b950889686272e909806",
+    "size": [
+      844,
+      390
+    ]
+  },
+  "actual_visual_bracket": {
+    "after_scope": {
+      "art": true,
+      "fixed": [
+        "stock:1",
+        "stock:4",
+        "stock:6",
+        "stock:7"
+      ],
+      "keep": true,
+      "stocks": [
+        "stock:0",
+        "stock:1",
+        "stock:2",
+        "stock:3",
+        "stock:4",
+        "stock:5",
+        "stock:6",
+        "stock:7"
+      ]
+    },
+    "art_marker_both": true,
+    "before_scope": {
+      "art": true,
+      "fixed": [
+        "stock:1",
+        "stock:4",
+        "stock:6",
+        "stock:7"
+      ],
+      "keep": true,
+      "stocks": [
+        "stock:0",
+        "stock:1",
+        "stock:4",
+        "stock:5",
+        "stock:6",
+        "stock:7"
+      ]
+    },
+    "keep_matched": true,
+    "live": true,
+    "newly_admitted_woodland_ids": [
+      "stock:1",
+      "stock:4",
+      "stock:6",
+      "stock:7"
+    ],
+    "partial": true,
+    "pass": true,
+    "same_camera": true,
+    "stock_ids_matched": [
+      "stock:0",
+      "stock:1",
+      "stock:4",
+      "stock:5",
+      "stock:6",
+      "stock:7"
+    ]
+  },
+  "capture_brackets": {
+    "before_close": {
+      "camera": {
+        "basis": [
+          [
+            0.707106709480286,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.5,
+            0.707106828689575,
+            -0.499999910593033
+          ],
+          [
+            -0.500000059604645,
+            0.70710676908493,
+            0.499999970197678
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          72.25,
+          0,
+          0
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 31,
+        "position": [
+          46.0870513916016,
+          37,
+          26.1629505157471
+        ]
+      },
+      "contact": {
+        "actualLocalEvaluationCount": 3261,
+        "actualShadedVertices": 2128,
+        "actualSourceBoundsScans": 11,
+        "actualSourceGeometryUntouched": true,
+        "actualTintRebuilds": 70,
+        "addedDrawCalls": 0,
+        "addedSamplers": 0,
+        "addedTriangles": 0,
+        "admittedCasterIds": [
+          "keep:0",
+          "stock:0",
+          "stock:1",
+          "stock:2",
+          "stock:3",
+          "stock:4",
+          "stock:5",
+          "stock:6",
+          "stock:7",
+          "stock:8",
+          "stock:9"
+        ],
+        "applyCalls": 87,
+        "approximateContactPigment": true,
+        "cacheHit": false,
+        "deepestLinearPigmentAttenuation": 0.3199999999999999,
+        "onlyCurrentLand": true,
+        "profile": "r42-native-current-static-contact-pigment"
+      },
+      "missing_count": 0,
+      "missing_ids": [],
+      "qualified_woods": [
+        {
+          "fit": {
+            "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+            "componentBoundsRejectedCount": 7,
+            "failedPieceCount": 0,
+            "failedPieces": [],
+            "id": "stock:1",
+            "maskCells": 19,
+            "maskSignature": "80,-1;80,-2;80,-3;81,-1;81,-2;81,-3;81,-4;82,-1;82,-2;82,-3;82,-4;82,-5;83,-2;83,-3;83,-4;83,-5;84,-3;84,-4;84,-5",
+            "meshCount": 3,
+            "ok": true,
+            "pieceChecks": 504,
+            "pieceCount": 504,
+            "placement": {
+              "artLocalYaw": -0.3490658503988659,
+              "nativeYaw": null,
+              "nativeYawAbsent": true,
+              "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+              "renderedYaw": -0.3490658503988659
+            },
+            "pose": {
+              "world": [
+                68.4250030517578,
+                0,
+                -2.20836472511292
+              ],
+              "yaw": 0
+            },
+            "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+            "session": 1,
+            "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+            "triangleFallbackChecks": 152,
+            "triangleFallbackFailed": 0,
+            "triangleFallbackRescuedPieces": 7,
+            "vertexCount": 6846,
+            "wholeBounds": [
+              66.651425449137,
+              -4.026866445591051,
+              70.11816524438947,
+              -0.49636300220275187
+            ],
+            "wholeBoundsFits": false
+          },
+          "id": "stock:1",
+          "pose": [
+            68.4250030517578,
+            0,
+            -2.20836472511292
+          ],
+          "triangles": 2562,
+          "yaw": {
+            "artLocalYaw": -0.3490658503988659,
+            "nativeYaw": null,
+            "nativeYawAbsent": true,
+            "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+            "renderedYaw": -0.3490658503988659
+          }
+        },
+        {
+          "fit": {
+            "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+            "componentBoundsRejectedCount": 7,
+            "failedPieceCount": 0,
+            "failedPieces": [],
+            "id": "stock:4",
+            "maskCells": 19,
+            "maskSignature": "80,-11;80,-12;80,-13;81,-11;81,-12;81,-13;81,-14;82,-11;82,-12;82,-13;82,-14;82,-15;83,-12;83,-13;83,-14;83,-15;84,-13;84,-14;84,-15",
+            "meshCount": 3,
+            "ok": true,
+            "pieceChecks": 504,
+            "pieceCount": 504,
+            "placement": {
+              "artLocalYaw": -0.3490658503988659,
+              "nativeYaw": null,
+              "nativeYawAbsent": true,
+              "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+              "renderedYaw": -0.3490658503988659
+            },
+            "pose": {
+              "world": [
+                64.1750030517578,
+                0,
+                -9.56958103179932
+              ],
+              "yaw": 0
+            },
+            "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+            "session": 1,
+            "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+            "triangleFallbackChecks": 152,
+            "triangleFallbackFailed": 0,
+            "triangleFallbackRescuedPieces": 7,
+            "vertexCount": 6846,
+            "wholeBounds": [
+              62.401425449136994,
+              -11.388082752277452,
+              65.86816524438947,
+              -7.857579308889152
+            ],
+            "wholeBoundsFits": false
+          },
+          "id": "stock:4",
+          "pose": [
+            64.1750030517578,
+            0,
+            -9.56958103179932
+          ],
+          "triangles": 2562,
+          "yaw": {
+            "artLocalYaw": -0.3490658503988659,
+            "nativeYaw": null,
+            "nativeYawAbsent": true,
+            "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+            "renderedYaw": -0.3490658503988659
+          }
+        },
+        {
+          "fit": {
+            "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+            "componentBoundsRejectedCount": 7,
+            "failedPieceCount": 0,
+            "failedPieces": [],
+            "id": "stock:6",
+            "maskCells": 19,
+            "maskSignature": "106,16;106,17;106,18;107,15;107,16;107,17;107,18;108,14;108,15;108,16;108,17;108,18;109,14;109,15;109,16;109,17;110,14;110,15;110,16",
+            "meshCount": 3,
+            "ok": true,
+            "pieceChecks": 504,
+            "pieceCount": 504,
+            "placement": {
+              "artLocalYaw": -0.3490658503988659,
+              "nativeYaw": null,
+              "nativeYawAbsent": true,
+              "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+              "renderedYaw": -0.3490658503988659
+            },
+            "pose": {
+              "world": [
+                98.6000061035156,
+                0,
+                11.7779455184937
+              ],
+              "yaw": 0
+            },
+            "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+            "session": 1,
+            "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+            "triangleFallbackChecks": 152,
+            "triangleFallbackFailed": 0,
+            "triangleFallbackRescuedPieces": 7,
+            "vertexCount": 6846,
+            "wholeBounds": [
+              96.82642850089479,
+              9.959443798015569,
+              100.29316829614727,
+              13.489947241403868
+            ],
+            "wholeBoundsFits": false
+          },
+          "id": "stock:6",
+          "pose": [
+            98.6000061035156,
+            0,
+            11.7779455184937
+          ],
+          "triangles": 2562,
+          "yaw": {
+            "artLocalYaw": -0.3490658503988659,
+            "nativeYaw": null,
+            "nativeYawAbsent": true,
+            "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+            "renderedYaw": -0.3490658503988659
+          }
+        },
+        {
+          "fit": {
+            "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+            "componentBoundsRejectedCount": 7,
+            "failedPieceCount": 0,
+            "failedPieces": [],
+            "id": "stock:7",
+            "maskCells": 19,
+            "maskSignature": "114,5;114,6;114,7;115,4;115,5;115,6;115,7;116,3;116,4;116,5;116,6;116,7;117,3;117,4;117,5;117,6;118,3;118,4;118,5",
+            "meshCount": 3,
+            "ok": true,
+            "pieceChecks": 504,
+            "pieceCount": 504,
+            "placement": {
+              "artLocalYaw": -0.3490658503988659,
+              "nativeYaw": null,
+              "nativeYawAbsent": true,
+              "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+              "renderedYaw": -0.3490658503988659
+            },
+            "pose": {
+              "world": [
+                100.725006103516,
+                0,
+                3.68060827255249
+              ],
+              "yaw": 0
+            },
+            "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+            "session": 1,
+            "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+            "triangleFallbackChecks": 152,
+            "triangleFallbackFailed": 0,
+            "triangleFallbackRescuedPieces": 7,
+            "vertexCount": 6846,
+            "wholeBounds": [
+              98.95142850089519,
+              1.8621065520743585,
+              102.41816829614767,
+              5.392609995462658
+            ],
+            "wholeBoundsFits": false
+          },
+          "id": "stock:7",
+          "pose": [
+            100.725006103516,
+            0,
+            3.68060827255249
+          ],
+          "triangles": 2562,
+          "yaw": {
+            "artLocalYaw": -0.3490658503988659,
+            "nativeYaw": null,
+            "nativeYawAbsent": true,
+            "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+            "renderedYaw": -0.3490658503988659
+          }
+        }
+      ],
+      "rendered_count": 22,
+      "sequence": 131,
+      "session": 1,
+      "tick": 173
+    },
+    "preview_after": {
+      "camera": {
+        "basis": [
+          [
+            0.707106709480286,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.5,
+            0.707106828689575,
+            -0.499999910593033
+          ],
+          [
+            -0.500000059604645,
+            0.70710676908493,
+            0.499999970197678
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          72.25,
+          0,
+          0
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 31,
+        "position": [
+          46.0870513916016,
+          37,
+          26.1629505157471
+        ]
+      },
+      "contact": {
+        "actualLocalEvaluationCount": 3261,
+        "actualShadedVertices": 2128,
+        "actualSourceBoundsScans": 11,
+        "actualSourceGeometryUntouched": true,
+        "actualTintRebuilds": 36,
+        "addedDrawCalls": 0,
+        "addedSamplers": 0,
+        "addedTriangles": 0,
+        "admittedCasterIds": [
+          "keep:0",
+          "stock:0",
+          "stock:1",
+          "stock:2",
+          "stock:3",
+          "stock:4",
+          "stock:5",
+          "stock:6",
+          "stock:7",
+          "stock:8",
+          "stock:9"
+        ],
+        "applyCalls": 49,
+        "approximateContactPigment": true,
+        "cacheHit": false,
+        "deepestLinearPigmentAttenuation": 0.3199999999999999,
+        "onlyCurrentLand": true,
+        "profile": "r42-native-current-static-contact-pigment"
+      },
+      "missing_count": 0,
+      "missing_ids": [],
+      "qualified_woods": [
+        {
+          "fit": {
+            "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+            "componentBoundsRejectedCount": 7,
+            "failedPieceCount": 0,
+            "failedPieces": [],
+            "id": "stock:1",
+            "maskCells": 19,
+            "maskSignature": "80,-1;80,-2;80,-3;81,-1;81,-2;81,-3;81,-4;82,-1;82,-2;82,-3;82,-4;82,-5;83,-2;83,-3;83,-4;83,-5;84,-3;84,-4;84,-5",
+            "meshCount": 3,
+            "ok": true,
+            "pieceChecks": 504,
+            "pieceCount": 504,
+            "placement": {
+              "artLocalYaw": -0.3490658503988659,
+              "nativeYaw": null,
+              "nativeYawAbsent": true,
+              "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+              "renderedYaw": -0.3490658503988659
+            },
+            "pose": {
+              "world": [
+                68.4250030517578,
+                0,
+                -2.20836472511292
+              ],
+              "yaw": 0
+            },
+            "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+            "session": 1,
+            "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+            "triangleFallbackChecks": 152,
+            "triangleFallbackFailed": 0,
+            "triangleFallbackRescuedPieces": 7,
+            "vertexCount": 6846,
+            "wholeBounds": [
+              66.651425449137,
+              -4.026866445591051,
+              70.11816524438947,
+              -0.49636300220275187
+            ],
+            "wholeBoundsFits": false
+          },
+          "id": "stock:1",
+          "pose": [
+            68.4250030517578,
+            0,
+            -2.20836472511292
+          ],
+          "triangles": 2562,
+          "yaw": {
+            "artLocalYaw": -0.3490658503988659,
+            "nativeYaw": null,
+            "nativeYawAbsent": true,
+            "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+            "renderedYaw": -0.3490658503988659
+          }
+        },
+        {
+          "fit": {
+            "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+            "componentBoundsRejectedCount": 7,
+            "failedPieceCount": 0,
+            "failedPieces": [],
+            "id": "stock:4",
+            "maskCells": 19,
+            "maskSignature": "80,-11;80,-12;80,-13;81,-11;81,-12;81,-13;81,-14;82,-11;82,-12;82,-13;82,-14;82,-15;83,-12;83,-13;83,-14;83,-15;84,-13;84,-14;84,-15",
+            "meshCount": 3,
+            "ok": true,
+            "pieceChecks": 504,
+            "pieceCount": 504,
+            "placement": {
+              "artLocalYaw": -0.3490658503988659,
+              "nativeYaw": null,
+              "nativeYawAbsent": true,
+              "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+              "renderedYaw": -0.3490658503988659
+            },
+            "pose": {
+              "world": [
+                64.1750030517578,
+                0,
+                -9.56958103179932
+              ],
+              "yaw": 0
+            },
+            "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+            "session": 1,
+            "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+            "triangleFallbackChecks": 152,
+            "triangleFallbackFailed": 0,
+            "triangleFallbackRescuedPieces": 7,
+            "vertexCount": 6846,
+            "wholeBounds": [
+              62.401425449136994,
+              -11.388082752277452,
+              65.86816524438947,
+              -7.857579308889152
+            ],
+            "wholeBoundsFits": false
+          },
+          "id": "stock:4",
+          "pose": [
+            64.1750030517578,
+            0,
+            -9.56958103179932
+          ],
+          "triangles": 2562,
+          "yaw": {
+            "artLocalYaw": -0.3490658503988659,
+            "nativeYaw": null,
+            "nativeYawAbsent": true,
+            "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+            "renderedYaw": -0.3490658503988659
+          }
+        },
+        {
+          "fit": {
+            "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+            "componentBoundsRejectedCount": 7,
+            "failedPieceCount": 0,
+            "failedPieces": [],
+            "id": "stock:6",
+            "maskCells": 19,
+            "maskSignature": "106,16;106,17;106,18;107,15;107,16;107,17;107,18;108,14;108,15;108,16;108,17;108,18;109,14;109,15;109,16;109,17;110,14;110,15;110,16",
+            "meshCount": 3,
+            "ok": true,
+            "pieceChecks": 504,
+            "pieceCount": 504,
+            "placement": {
+              "artLocalYaw": -0.3490658503988659,
+              "nativeYaw": null,
+              "nativeYawAbsent": true,
+              "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+              "renderedYaw": -0.3490658503988659
+            },
+            "pose": {
+              "world": [
+                98.6000061035156,
+                0,
+                11.7779455184937
+              ],
+              "yaw": 0
+            },
+            "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+            "session": 1,
+            "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+            "triangleFallbackChecks": 152,
+            "triangleFallbackFailed": 0,
+            "triangleFallbackRescuedPieces": 7,
+            "vertexCount": 6846,
+            "wholeBounds": [
+              96.82642850089479,
+              9.959443798015569,
+              100.29316829614727,
+              13.489947241403868
+            ],
+            "wholeBoundsFits": false
+          },
+          "id": "stock:6",
+          "pose": [
+            98.6000061035156,
+            0,
+            11.7779455184937
+          ],
+          "triangles": 2562,
+          "yaw": {
+            "artLocalYaw": -0.3490658503988659,
+            "nativeYaw": null,
+            "nativeYawAbsent": true,
+            "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+            "renderedYaw": -0.3490658503988659
+          }
+        },
+        {
+          "fit": {
+            "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+            "componentBoundsRejectedCount": 7,
+            "failedPieceCount": 0,
+            "failedPieces": [],
+            "id": "stock:7",
+            "maskCells": 19,
+            "maskSignature": "114,5;114,6;114,7;115,4;115,5;115,6;115,7;116,3;116,4;116,5;116,6;116,7;117,3;117,4;117,5;117,6;118,3;118,4;118,5",
+            "meshCount": 3,
+            "ok": true,
+            "pieceChecks": 504,
+            "pieceCount": 504,
+            "placement": {
+              "artLocalYaw": -0.3490658503988659,
+              "nativeYaw": null,
+              "nativeYawAbsent": true,
+              "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+              "renderedYaw": -0.3490658503988659
+            },
+            "pose": {
+              "world": [
+                100.725006103516,
+                0,
+                3.68060827255249
+              ],
+              "yaw": 0
+            },
+            "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+            "session": 1,
+            "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+            "triangleFallbackChecks": 152,
+            "triangleFallbackFailed": 0,
+            "triangleFallbackRescuedPieces": 7,
+            "vertexCount": 6846,
+            "wholeBounds": [
+              98.95142850089519,
+              1.8621065520743585,
+              102.41816829614767,
+              5.392609995462658
+            ],
+            "wholeBoundsFits": false
+          },
+          "id": "stock:7",
+          "pose": [
+            100.725006103516,
+            0,
+            3.68060827255249
+          ],
+          "triangles": 2562,
+          "yaw": {
+            "artLocalYaw": -0.3490658503988659,
+            "nativeYaw": null,
+            "nativeYawAbsent": true,
+            "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+            "renderedYaw": -0.3490658503988659
+          }
+        }
+      ],
+      "rendered_count": 22,
+      "sequence": 93,
+      "session": 1,
+      "tick": 122
+    },
+    "preview_before": {
+      "camera": {
+        "basis": [
+          [
+            0.707106709480286,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.5,
+            0.707106828689575,
+            -0.499999910593033
+          ],
+          [
+            -0.500000059604645,
+            0.70710676908493,
+            0.499999970197678
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          72.25,
+          0,
+          0
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 31,
+        "position": [
+          46.0870513916016,
+          37,
+          26.1629505157471
+        ]
+      },
+      "contact": {
+        "actualLocalEvaluationCount": 3065,
+        "actualShadedVertices": 2016,
+        "actualSourceBoundsScans": 9,
+        "actualSourceGeometryUntouched": true,
+        "actualTintRebuilds": 27,
+        "addedDrawCalls": 0,
+        "addedSamplers": 0,
+        "addedTriangles": 0,
+        "admittedCasterIds": [
+          "keep:0",
+          "stock:0",
+          "stock:1",
+          "stock:4",
+          "stock:5",
+          "stock:6",
+          "stock:7",
+          "stock:8",
+          "stock:9"
+        ],
+        "applyCalls": 38,
+        "approximateContactPigment": true,
+        "cacheHit": false,
+        "deepestLinearPigmentAttenuation": 0.3199999999999999,
+        "onlyCurrentLand": true,
+        "profile": "r42-native-current-static-contact-pigment"
+      },
+      "missing_count": 4,
+      "missing_ids": [
+        "actor:53",
+        "actor:54",
+        "stock:2",
+        "stock:3"
+      ],
+      "qualified_woods": [
+        {
+          "fit": {
+            "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+            "componentBoundsRejectedCount": 7,
+            "failedPieceCount": 0,
+            "failedPieces": [],
+            "id": "stock:1",
+            "maskCells": 19,
+            "maskSignature": "80,-1;80,-2;80,-3;81,-1;81,-2;81,-3;81,-4;82,-1;82,-2;82,-3;82,-4;82,-5;83,-2;83,-3;83,-4;83,-5;84,-3;84,-4;84,-5",
+            "meshCount": 3,
+            "ok": true,
+            "pieceChecks": 504,
+            "pieceCount": 504,
+            "placement": {
+              "artLocalYaw": -0.3490658503988659,
+              "nativeYaw": null,
+              "nativeYawAbsent": true,
+              "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+              "renderedYaw": -0.3490658503988659
+            },
+            "pose": {
+              "world": [
+                68.4250030517578,
+                0,
+                -2.20836472511292
+              ],
+              "yaw": 0
+            },
+            "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+            "session": 1,
+            "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+            "triangleFallbackChecks": 152,
+            "triangleFallbackFailed": 0,
+            "triangleFallbackRescuedPieces": 7,
+            "vertexCount": 6846,
+            "wholeBounds": [
+              66.651425449137,
+              -4.026866445591051,
+              70.11816524438947,
+              -0.49636300220275187
+            ],
+            "wholeBoundsFits": false
+          },
+          "id": "stock:1",
+          "pose": [
+            68.4250030517578,
+            0,
+            -2.20836472511292
+          ],
+          "triangles": 2562,
+          "yaw": {
+            "artLocalYaw": -0.3490658503988659,
+            "nativeYaw": null,
+            "nativeYawAbsent": true,
+            "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+            "renderedYaw": -0.3490658503988659
+          }
+        },
+        {
+          "fit": {
+            "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+            "componentBoundsRejectedCount": 7,
+            "failedPieceCount": 0,
+            "failedPieces": [],
+            "id": "stock:4",
+            "maskCells": 19,
+            "maskSignature": "80,-11;80,-12;80,-13;81,-11;81,-12;81,-13;81,-14;82,-11;82,-12;82,-13;82,-14;82,-15;83,-12;83,-13;83,-14;83,-15;84,-13;84,-14;84,-15",
+            "meshCount": 3,
+            "ok": true,
+            "pieceChecks": 504,
+            "pieceCount": 504,
+            "placement": {
+              "artLocalYaw": -0.3490658503988659,
+              "nativeYaw": null,
+              "nativeYawAbsent": true,
+              "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+              "renderedYaw": -0.3490658503988659
+            },
+            "pose": {
+              "world": [
+                64.1750030517578,
+                0,
+                -9.56958103179932
+              ],
+              "yaw": 0
+            },
+            "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+            "session": 1,
+            "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+            "triangleFallbackChecks": 152,
+            "triangleFallbackFailed": 0,
+            "triangleFallbackRescuedPieces": 7,
+            "vertexCount": 6846,
+            "wholeBounds": [
+              62.401425449136994,
+              -11.388082752277452,
+              65.86816524438947,
+              -7.857579308889152
+            ],
+            "wholeBoundsFits": false
+          },
+          "id": "stock:4",
+          "pose": [
+            64.1750030517578,
+            0,
+            -9.56958103179932
+          ],
+          "triangles": 2562,
+          "yaw": {
+            "artLocalYaw": -0.3490658503988659,
+            "nativeYaw": null,
+            "nativeYawAbsent": true,
+            "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+            "renderedYaw": -0.3490658503988659
+          }
+        },
+        {
+          "fit": {
+            "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+            "componentBoundsRejectedCount": 7,
+            "failedPieceCount": 0,
+            "failedPieces": [],
+            "id": "stock:6",
+            "maskCells": 19,
+            "maskSignature": "106,16;106,17;106,18;107,15;107,16;107,17;107,18;108,14;108,15;108,16;108,17;108,18;109,14;109,15;109,16;109,17;110,14;110,15;110,16",
+            "meshCount": 3,
+            "ok": true,
+            "pieceChecks": 504,
+            "pieceCount": 504,
+            "placement": {
+              "artLocalYaw": -0.3490658503988659,
+              "nativeYaw": null,
+              "nativeYawAbsent": true,
+              "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+              "renderedYaw": -0.3490658503988659
+            },
+            "pose": {
+              "world": [
+                98.6000061035156,
+                0,
+                11.7779455184937
+              ],
+              "yaw": 0
+            },
+            "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+            "session": 1,
+            "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+            "triangleFallbackChecks": 152,
+            "triangleFallbackFailed": 0,
+            "triangleFallbackRescuedPieces": 7,
+            "vertexCount": 6846,
+            "wholeBounds": [
+              96.82642850089479,
+              9.959443798015569,
+              100.29316829614727,
+              13.489947241403868
+            ],
+            "wholeBoundsFits": false
+          },
+          "id": "stock:6",
+          "pose": [
+            98.6000061035156,
+            0,
+            11.7779455184937
+          ],
+          "triangles": 2562,
+          "yaw": {
+            "artLocalYaw": -0.3490658503988659,
+            "nativeYaw": null,
+            "nativeYawAbsent": true,
+            "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+            "renderedYaw": -0.3490658503988659
+          }
+        },
+        {
+          "fit": {
+            "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+            "componentBoundsRejectedCount": 7,
+            "failedPieceCount": 0,
+            "failedPieces": [],
+            "id": "stock:7",
+            "maskCells": 19,
+            "maskSignature": "114,5;114,6;114,7;115,4;115,5;115,6;115,7;116,3;116,4;116,5;116,6;116,7;117,3;117,4;117,5;117,6;118,3;118,4;118,5",
+            "meshCount": 3,
+            "ok": true,
+            "pieceChecks": 504,
+            "pieceCount": 504,
+            "placement": {
+              "artLocalYaw": -0.3490658503988659,
+              "nativeYaw": null,
+              "nativeYawAbsent": true,
+              "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+              "renderedYaw": -0.3490658503988659
+            },
+            "pose": {
+              "world": [
+                100.725006103516,
+                0,
+                3.68060827255249
+              ],
+              "yaw": 0
+            },
+            "revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+            "session": 1,
+            "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+            "triangleFallbackChecks": 152,
+            "triangleFallbackFailed": 0,
+            "triangleFallbackRescuedPieces": 7,
+            "vertexCount": 6846,
+            "wholeBounds": [
+              98.95142850089519,
+              1.8621065520743585,
+              102.41816829614767,
+              5.392609995462658
+            ],
+            "wholeBoundsFits": false
+          },
+          "id": "stock:7",
+          "pose": [
+            100.725006103516,
+            0,
+            3.68060827255249
+          ],
+          "triangles": 2562,
+          "yaw": {
+            "artLocalYaw": -0.3490658503988659,
+            "nativeYaw": null,
+            "nativeYawAbsent": true,
+            "placementRevision": "r42-pinned-wood-fixed-minus20/1",
+            "renderedYaw": -0.3490658503988659
+          }
+        }
+      ],
+      "rendered_count": 18,
+      "sequence": 85,
+      "session": 1,
+      "tick": 112
+    }
+  },
+  "console_error": [],
+  "errors": [],
+  "interaction_counts": {
+    "accepted": 0,
+    "blocked": 1,
+    "ready": true,
+    "reason": "gesture-expired",
+    "rejected": 0,
+    "sent": 0,
+    "unknown": 0
+  },
+  "interaction_pass": false,
+  "interaction_result": {
+    "camera_changed": false,
+    "event_projection_gate": false,
+    "exact_native_camera_ack": false,
+    "harness_pre_gesture_debug_poll": false,
+    "newer_scene": true,
+    "pointer_trace": [
+      {
+        "at": 105350.89999999851,
+        "cameraMatches": true,
+        "canvasVisible": true,
+        "drawBeganAt": 105301.39999999851,
+        "drawCommittedAt": 105342.10000000149,
+        "enabled": true,
+        "epoch": 1,
+        "event": "pointerdown",
+        "hostCached": {
+          "sequence": 93,
+          "session": 1,
+          "tick": 122
+        },
+        "hostCachedFrame": true,
+        "inputAllowed": true,
+        "native": {
+          "sequence": 115,
+          "session": 1,
+          "tick": 152
+        },
+        "nativePaused": false,
+        "nativePending": false,
+        "nativeRally": false,
+        "packetAgeMs": 147.19999999552965,
+        "packetReceivedAt": 105203.70000000298,
+        "pending": false,
+        "pointerId": 5,
+        "predicate": "exact-current",
+        "projection": {
+          "sequence": 115,
+          "session": 1,
+          "tick": 152
+        },
+        "projectionFrame": true,
+        "projectionInvalidated": null
+      },
+      {
+        "at": 105353.5,
+        "cameraMatches": true,
+        "canvasVisible": true,
+        "drawBeganAt": 105301.39999999851,
+        "drawCommittedAt": 105342.10000000149,
+        "enabled": true,
+        "epoch": 1,
+        "event": "pointerdown",
+        "hostCached": {
+          "sequence": 93,
+          "session": 1,
+          "tick": 122
+        },
+        "hostCachedFrame": true,
+        "inputAllowed": true,
+        "native": {
+          "sequence": 115,
+          "session": 1,
+          "tick": 152
+        },
+        "nativePaused": false,
+        "nativePending": false,
+        "nativeRally": false,
+        "packetAgeMs": 149.79999999701977,
+        "packetReceivedAt": 105203.70000000298,
+        "pending": false,
+        "pointerId": 6,
+        "predicate": "exact-current",
+        "projection": {
+          "sequence": 115,
+          "session": 1,
+          "tick": 152
+        },
+        "projectionFrame": true,
+        "projectionInvalidated": null
+      },
+      {
+        "at": 109782.80000000447,
+        "cameraMatches": true,
+        "canvasVisible": true,
+        "drawBeganAt": 109774.89999999851,
+        "drawCommittedAt": 109779.60000000149,
+        "enabled": true,
+        "epoch": 1,
+        "event": "pointerup",
+        "hostCached": {
+          "sequence": 93,
+          "session": 1,
+          "tick": 122
+        },
+        "hostCachedFrame": true,
+        "inputAllowed": true,
+        "native": {
+          "sequence": 121,
+          "session": 1,
+          "tick": 160
+        },
+        "nativePaused": false,
+        "nativePending": false,
+        "nativeRally": false,
+        "packetAgeMs": 423.40000000596046,
+        "packetReceivedAt": 109359.39999999851,
+        "pending": false,
+        "pointerId": 5,
+        "predicate": "gesture-expired",
+        "projection": {
+          "sequence": 121,
+          "session": 1,
+          "tick": 160
+        },
+        "projectionFrame": true,
+        "projectionInvalidated": null
+      }
+    ],
+    "reply": {},
+    "request": {}
+  },
+  "legacy_unchanged": true,
+  "native_continued_after_close": true,
+  "opening_seconds": 29.017861833999632,
+  "pass": false,
+  "private_storage_unchanged": true,
+  "raw_receipt": {
+    "bytes": 1421329,
+    "sha256": "56cacdadbdd703b8e52666b4b4965290e0f6cf194573b822d5362613efa5139e"
+  },
+  "requests_failed": [],
+  "runner_sha256": "7118d1d3f7d9212b2b57b09fe5200f0bd0f0a99afdfad823dbe1645b40e831eb",
+  "schema": "vc-r42-native-six-three-browser-preview/1",
+  "scope": "private local Godot native 6P canvas plus independent live Three.js WebGL2 preview + one opt-in touch attempt; desktop Chromium SwiftShader; not full playable renderer or phone performance",
+  "visual_pass": true
+}

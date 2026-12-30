@@ -1,0 +1,41 @@
+{
+  "added": {
+    "frontier-six-r42.html": {
+      "bytes": 5894,
+      "sha256": "93d3169ea30d5bd5892e7929d6d966a54fd1619d8e571e68b6423284fd301e8d"
+    },
+    "runtime/compatibility-six-contact-r42.mjs": {
+      "bytes": 5948,
+      "sha256": "ffe53043acf76dab0499fec7535220e774f0c6e329d976948e408555d44e5a89"
+    },
+    "runtime/compatibility-six-host-r42.mjs": {
+      "bytes": 13458,
+      "sha256": "8b8cf8f30f92f5841bb9f5fcc6f281a6787281bd758b7cf64aae7e76e847f896"
+    },
+    "runtime/compatibility-six-interaction-r42.mjs": {
+      "bytes": 14609,
+      "sha256": "6a24144495265fbdeda23719b1a8383fef4cb140fb1cc49256a3b68c02d42c6d"
+    },
+    "runtime/compatibility-six-scene-r42.mjs": {
+      "bytes": 19157,
+      "sha256": "4c7b7d8fe7f9360491f9f3e378f4104a19e05866fc46a2dabb4d0c27680d30b9"
+    },
+    "runtime/compatibility-six-stock-fit-r42.mjs": {
+      "bytes": 13270,
+      "sha256": "5a8460e0835077277bf90bbdb5e63a942fbbf2890491bcd36807688b76c916aa"
+    }
+  },
+  "base_manifest_sha256": "93bf3b58d5bb594ec6b3f5a7f44014028d86b7d586adcab6f93087154f24cb5e",
+  "exact_old_routes": true,
+  "inherited_file_count": 1543,
+  "nativeMutationByStage": false,
+  "native_export_pck": "64faffd16ea5d4c3ea97d3c3db4e61ce1e70eebca3d251a3f63f0c750421c4e1",
+  "new_entry": "frontier-six-r42.html",
+  "new_file_count": 6,
+  "prior_stage_receipt_sha256": "0dc818d9b07c282091f5ed196835ec0be823cc55bbcb842fc3a15ece36018b90",
+  "private": true,
+  "public": false,
+  "r40_stage_receipt_sha256": "1156d5e83bfb3c04b22c7e3394844855e7a848c4ad2a1f5a1e17418ecec0d679",
+  "r41_stage_receipt_sha256": "d790865fbb542a6f5ef6f5f0b2ae74e008843d6fd3927f18891c40c104aba19a",
+  "schema": "vc-r42-private-six-route-stage/1"
+}
