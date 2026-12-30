@@ -1,0 +1,61 @@
+{
+  "schema": "vc-r243-actual-native-loaded-waypoint-delivery-proof/1",
+  "actual": {
+    "actual_fixture_actor_position": false,
+    "actual_fixture_fog": false,
+    "actual_fixture_grants": false,
+    "actual_physical_input": false,
+    "arrival": {
+      "cargo": 8,
+      "cell": [
+        43,
+        -10
+      ],
+      "mode": "gather",
+      "phase": "deliver",
+      "tick": 59
+    },
+    "deposit": {
+      "amount": 8,
+      "cell": [
+        58,
+        0
+      ],
+      "crop": -1,
+      "id": 3,
+      "kind": 1,
+      "seat": 0,
+      "tick": 101
+    },
+    "failures": [],
+    "original": {
+      "cargo": 8,
+      "cell": [
+        49,
+        -4
+      ],
+      "id": 3,
+      "job": 1,
+      "material": 1,
+      "origin_crop": -1,
+      "origin_satellite": -1,
+      "origin_woodlot": -1,
+      "target": [
+        43,
+        -10
+      ],
+      "tick": 39
+    },
+    "pass": true,
+    "schema": "vc-r242-native-loaded-waypoint-delivery/1"
+  },
+  "actual_native_exit": 0,
+  "actual_native_log_sha256": "157aaa07c344d76d8ebe8ba2fd01bdd210af035df711cb362ab68024e8f85a32",
+  "actual_native_check_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "source_receipt_sha256": "b0881ebb1c7577e43c6cde7322fb9e18f0fca5d21207f9b381f4472200fc2d2c",
+  "import_receipt_sha256": "607bdf399e71eb0049ceb07370759fbd82777ca36fcf244188c376ca3e4450c5",
+  "fixture_sha256": "3dcfcd564d45f8525603e1ca1a9097796b9fa3ef651ead7e0e91aadcbdd7b319",
+  "actual_browser": false,
+  "actual_raster": false,
+  "public": false
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "vc-r205-authentic-managed-woodlot-stump-source-recipe/1",
+  "status": "source-only HOLD original exact raw not retrieved/converted; not imported/rendered",
+  "canonical_input": "/workspace/scratch/539b1a9434de/vc-r196-integrated-field-roof-wool-helmet-private-source/project/frontier_grand_woodlot_art.gd",
+  "canonical_sha256": "d625f1ace0465e4ed45a8c86b0257cc9ee0124950abc949158a576104749139b",
+  "replacement_source": "/workspace/scratch/539b1a9434de/vc-r205-authentic-managed-stump-prep/frontier_grand_woodlot_art.gd",
+  "replacement_sha256": "1df41cd1d521b9290164794639256405381c7cdd46ffaa46c842d7b059392d37",
+  "publisher_catalogue": "/workspace/scratch/539b1a9434de/vc-r102-prep/native-mature-civic-donor/tevy-models.json",
+  "publisher_catalogue_sha256": "0155e23379bd690e3556eb0c1b57eac0b3984300d85d15e1fa1376b5f256447c",
+  "source_credit_sha256": "4d8242994d36f62b8ea25a7cc6a58e34549e6b1ef78794ab9534a5f36a75574e",
+  "official_source_url": "https://tevy.dev/models/tree-stump-fresh/v1/lod1.glb",
+  "official_source_bytes": 309612,
+  "official_source_sha256": "ded677cdd1b969d5dcb195ec838d26de808796e895f700cfe797ef5889b65b7f",
+  "official_source_triangles": 2500,
+  "official_source_dimensions_m": [
+    1.147,
+    0.63,
+    1.208
+  ],
+  "license": "CC0-1.0 Tevy.dev",
+  "converter_sha256": "21e2459d561119048d37bc3f9a38f8601590cd3f5558f38eccd0703245fc2af7",
+  "converter_base_sha256": "43cce27cf3baae04420b8c192c9c69642e0ca431217e72833920c54839ec1f54",
+  "scope": "only existing depletion-state cylinder prop, preserves actual tree stock-count ceil(left/8), existing tree/cell/query/inventory/ownership/fog and paid site. Four per woodlot, max one live lot/seat existing source; at most 60000 triangles across6 all depleted, no new simulation or collider. Model geometry/source textures require future exact conversion and runtime native import before use; inspect actual source image sizes no claims high res. Old cylinder retained if model unavailable/mismatch. Fit at most .36 x .20 x .36, unchanged floor2.60 x 2.35 and centers \u00b1.62 \u00b1.55, one static pack resource shared. No source download or engine work performed.",
+  "caveat": "small local forestry detail not whole scene or opening screenshot quality. Source material may have LOD texture reduction; never present as true2K without decoded evidence."
+}

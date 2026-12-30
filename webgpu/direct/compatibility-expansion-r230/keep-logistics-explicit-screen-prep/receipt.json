@@ -1,0 +1,23 @@
+{
+  "schema": "vc-r230-keep-logistics-explicit-screen-correction/1",
+  "stage": "actual isolated Godot 4.6.3 syntax check PASS; no game or full import",
+  "base_project": "/workspace/scratch/539b1a9434de/vc-r228-integrated-private-source/project",
+  "failed_import_log": {
+    "path": "/workspace/scratch/539b1a9434de/vc-r228-integrated-private-source/actual-import.log",
+    "sha256": "98a6667037d992d66bbe3e67a1b713443afc7a5dbac4ecf53b5209dbc510574d",
+    "actual_error": "Cannot infer type of screen, frontier_r212_native_keep_logistics.gd:151"
+  },
+  "overlay": {
+    "path": "frontier_r212_native_keep_logistics.gd",
+    "before_sha256": "a855709e96e216c33c898e0f143c1ad16d80331840bb708f27e5ff57ddda2517",
+    "after_sha256": "75220b540504ccb43214ebdb665b366f08b27942e647d43b76cf199a027177eb",
+    "old": "var screen:=v.get_viewport().get_visible_rect().grow(-4.)",
+    "new": "var screen:Rect2=v.get_viewport().get_visible_rect().grow(-4.)"
+  },
+  "check": {
+    "command": "Godot 4.6.3 --headless --path exact R228 project --check-only --script external R230 corrected helper",
+    "exit": 0,
+    "raw_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+  },
+  "scope": "Single explicit Rect2 type annotation; identical native safety/query/mesh/visibility semantics; original failed source untouched; no actual gameplay, screenshot, export, remote mutation."
+}

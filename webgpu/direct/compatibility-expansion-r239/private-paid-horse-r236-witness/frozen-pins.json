@@ -1,0 +1,42 @@
+{
+  "actual_browser": false,
+  "actual_export_receipt_path": "vc-r236-split-native-only-export/export-receipt.json",
+  "actual_export_receipt_sha256": "9a03b44f6c73508ccf995bcb2f78cd3051e9d4501a24c4d896f71e0f5fd89268",
+  "actual_import_files_sha256": "2e6a722732b51de61a348b2972ee34eafbb72f9c2dd57dfa1eaafcd63627532c",
+  "actual_native_art_proof_sha256": "48844e07513f7bc0991aafc7861dec9cf9afa73ab3be8c990c97d013b325e775",
+  "actual_observer_source_pins": {
+    "art/native-r219-mounted/original-author-horse-lod1.glb": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+    "frontier_r115_paid_market_witness.gd": "2c2ce60271e563c46990d727568e81045e52f2eac310076b7a1efe5f96b7364f",
+    "frontier_r219_native_horse_detail.gd": "7229895ab98ab16600bc77b98b89c95c1860bce69025077c1abfff3379b8c35b",
+    "frontier_r51_spacing_view.gd": "2d5d8268ab4c875de99da224f6b3baa014028ca489aa478630efc12f5b400b3a"
+  },
+  "actual_original_stage_path": "/tmp/vc-r236-native-only-stage",
+  "actual_original_stage_sha256": "1da3b8b7d47825e844ec2304ad9d28b892f4ec8051c5a96ca428a26941927734",
+  "actual_pack_sha256": "f9a424d76d925d3d93a296ce11429f25d794a4d770e0346bde3668047f1fb754",
+  "actual_source_files_sha256": "305ebf7bb47d4f58a0956e8c299a3fc9accef99fe4f8b0c2fee60d79ae0a1ac9",
+  "actual_stage_path": "/tmp/vc-r238-native-adoption-stage",
+  "actual_stage_sha256": "2f02aba4f16420a257d1155d65755e7012963864f4fac6ff91c988e6cb807818",
+  "import_receipt_path": "vc-r236-integrated-private-source/actual-import-receipt.json",
+  "import_receipt_sha256": "8c14a6afaeab5b4800aff1c400a301c456cea3d843e969360376bc982c1b128b",
+  "native_art_scope": "prior R229 actual paid horse native source only; not Web/current R236 proof",
+  "private_user_args": [
+    "--r126-native-quality-private",
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot",
+    "--r140-armored-chainmail-pilot",
+    "--r145-armored-woven-pilot",
+    "--r148-native-continue-private",
+    "--r159-archer-wool-private",
+    "--r161-native-clarity-private",
+    "--r170-armored-helmet-pilot",
+    "--r193-worker-wool-pilot",
+    "--r199-armored-stitched-garment-pilot",
+    "--r219-native-authored-horse-pilot",
+    "--r235-private-paid-horse-observer"
+  ],
+  "public": false,
+  "readback_version": "R238",
+  "schema": "vc-r239-actual-r238-stage-pin-freeze/1",
+  "source_receipt_path": "vc-r236-integrated-private-source/source-receipt.json",
+  "source_receipt_sha256": "391dfcc26ca32cc83c458a726b2e9812792553be469eca9d0ec5938477a13352"
+}

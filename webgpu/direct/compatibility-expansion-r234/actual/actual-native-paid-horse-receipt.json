@@ -1,0 +1,201 @@
+{
+  "schema": "vc-r234-actual-native-paid-authored-horse-proof/1",
+  "actual": {
+    "actual_bind_readback": {
+      "actual_current_rows": [
+        {
+          "actual_coat_maps_pixels": [
+            2048,
+            2048,
+            2048
+          ],
+          "actual_current_imported_horse_bind_count": 56,
+          "actual_native_gait_pose_equivalence": false,
+          "actual_native_gameplay_mutation": false,
+          "actual_observed_native_motion": false,
+          "actual_same_existing_native_rider_body_lance_grip_selection_objects": true,
+          "actual_source_clip": "Idle",
+          "actual_source_phase": 0.0,
+          "actual_source_socket_native_rider_distance": 0.0,
+          "actual_source_triangles": 10444,
+          "human_rider_art_upgraded": false,
+          "id": 37,
+          "offline_source_ground_estimate_only": 0.0065792101168457
+        }
+      ],
+      "actual_native_raw_source_verified": true,
+      "actual_phone_verified": false,
+      "actual_raster_verified": false,
+      "actual_web_original_bytes_may_be_remapped": false,
+      "current_cap": 2,
+      "enabled": true,
+      "error": "",
+      "expected_source_sha256": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+      "schema": "vc-r219-native-authored-mounted-horse/1"
+    },
+    "actual_browser": false,
+    "actual_materials": [
+      {
+        "actual_path": "res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-basecolor.png",
+        "height": 2048,
+        "role": "basecolor",
+        "source_resource_exact": true,
+        "width": 2048
+      },
+      {
+        "actual_path": "res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-normal.png",
+        "height": 2048,
+        "role": "normal",
+        "source_resource_exact": true,
+        "width": 2048
+      },
+      {
+        "actual_path": "res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-rough-metal.png",
+        "height": 2048,
+        "role": "rough-metal",
+        "source_resource_exact": true,
+        "width": 2048
+      }
+    ],
+    "actual_native_move_clip": {
+      "actual": [
+        67,
+        4
+      ],
+      "current_rows": [
+        {
+          "actual_coat_maps_pixels": [
+            2048,
+            2048,
+            2048
+          ],
+          "actual_current_imported_horse_bind_count": 56,
+          "actual_native_gait_pose_equivalence": false,
+          "actual_native_gameplay_mutation": false,
+          "actual_observed_native_motion": true,
+          "actual_same_existing_native_rider_body_lance_grip_selection_objects": true,
+          "actual_source_clip": "Walk",
+          "actual_source_phase": 0.0,
+          "actual_source_socket_native_rider_distance": 0.0,
+          "actual_source_triangles": 10444,
+          "human_rider_art_upgraded": false,
+          "id": 37,
+          "offline_source_ground_estimate_only": 0.0223897408449829
+        }
+      ],
+      "from": [
+        67,
+        5
+      ],
+      "goal": [
+        67,
+        0
+      ],
+      "native_tick": 342
+    },
+    "actual_raster": false,
+    "actual_training": {
+      "native_new_owned_horse_ids": [
+        37
+      ],
+      "queue": [],
+      "tick": 341,
+      "ticks": 90
+    },
+    "bots_advanced": false,
+    "failures": [],
+    "fixture_fog": false,
+    "fixture_grants": false,
+    "fixture_positions": false,
+    "fixture_spawn": false,
+    "horse_payment": {
+      "accepted": true,
+      "after": [
+        112,
+        86,
+        41
+      ],
+      "before": [
+        155,
+        98,
+        56
+      ],
+      "fee": [
+        43,
+        12,
+        15
+      ],
+      "native_seconds": 9.0,
+      "tick": 251
+    },
+    "opening_bank": [
+      115,
+      110,
+      24
+    ],
+    "original_visual_restored": true,
+    "pass": true,
+    "phone": false,
+    "plot_preflight_examined": 1,
+    "public": false,
+    "schema": "vc-r234-native-real-paid-horse-art/1",
+    "source_before_mount": {
+      "eligible": true,
+      "helper": {
+        "actual_current_rows": [],
+        "actual_native_raw_source_verified": true,
+        "actual_phone_verified": false,
+        "actual_raster_verified": false,
+        "actual_web_original_bytes_may_be_remapped": false,
+        "current_cap": 2,
+        "enabled": true,
+        "error": "",
+        "expected_source_sha256": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+        "schema": "vc-r219-native-authored-mounted-horse/1"
+      },
+      "native_query": 37
+    },
+    "stable_completed": {
+      "done": true,
+      "footprint_cells": 21,
+      "remaining": 0.0,
+      "tick": 251,
+      "ticks": 251
+    },
+    "stable_payment": {
+      "accepted": true,
+      "after": [
+        115,
+        26,
+        24
+      ],
+      "before": [
+        115,
+        110,
+        24
+      ],
+      "count_after": 1,
+      "count_before": 0,
+      "fee": [
+        0,
+        84,
+        0
+      ],
+      "plot": [
+        67,
+        8
+      ],
+      "tick": 0
+    },
+    "uses_fixed_native_ticks": true
+  },
+  "actual_native_log_sha256": "86d09c0637051d0f0beaa746973b0269558d72f9bd9ed747cb09ecc5e0afa6e2",
+  "actual_native_check_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_native_exit": 0,
+  "fixture_sha256": "fa65b61284cd877f97d2b1cb38a455fa2d3893377e0acd848685dbeb1a57f652",
+  "source_receipt_sha256": "8b9350b06e513c8625b7e4b0c1c20433354fc9335a7c1d54ed1f7ea5891ce9d5",
+  "import_receipt_sha256": "f5b73ac23a28eed047a2d5b5a24826562950397de98718867d21cbdfec1f11cd",
+  "public": false,
+  "actual_browser": false,
+  "actual_raster": false
+}

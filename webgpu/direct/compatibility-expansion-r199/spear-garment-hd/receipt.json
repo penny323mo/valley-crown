@@ -1,0 +1,128 @@
+{
+  "schema": "vc-r199-native-stitched-padded-garment-source-overlay/1",
+  "base_actual_r196_source": "/workspace/scratch/539b1a9434de/vc-r196-integrated-field-roof-wool-helmet-private-source/project",
+  "base_actual_source_receipt_sha256": "9961d981822f0ae88fd7bad8c4c51b1eb529bb1e75acd2dea204372da7e0daf4",
+  "base_actual_import_receipt_sha256": "78d5403ae96a3ab5956ba9174b8d4c1b283b7f3af8394dca3753c55e2fa11e44",
+  "source_geometry_proof_sha256": "75b001a27f6ef9057f4867d4cd2b04fcab1ff40e6c476cf459b0650e58a26188",
+  "original_atlas_pins": {
+    "art/frontier_donor/man-at-arms_base.png": "1e7d0e33fee32b16c630f9528c965acc6ac003e43d8830c310ce5969ed13697d",
+    "art/frontier_donor/man-at-arms_normal.png": "f40cd1b72bac836317c8b48711601b0ba0458e987c083395da8ae0d477893e4f",
+    "art/frontier_donor/man-at-arms_metal-rough.png": "a3c3d0b01b5e8cf57c74bd54b96d754885674232bed616ec63462496007cd792"
+  },
+  "raw_source_map_pins": {
+    "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f",
+    "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666",
+    "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f"
+  },
+  "old_source_body_role_triangles": [
+    1474,
+    544,
+    349,
+    672,
+    454,
+    1840
+  ],
+  "new_expected_current_seven_role_triangles": [
+    747,
+    544,
+    349,
+    672,
+    454,
+    1840,
+    727
+  ],
+  "selected_exact_authored_geometry": {
+    "triangles": 727,
+    "indices_sha256": "3c0dc8e74b9ea4815d25e008912cb6a5009aca2650f8736a3b044c12f994fc81",
+    "bounds": [
+      [
+        -0.6129743456840515,
+        0.6764087080955505,
+        -0.2488238662481308
+      ],
+      [
+        0.6129726767539978,
+        1.5517984628677368,
+        0.12730303406715393
+      ]
+    ],
+    "uv_pixels": [
+      [
+        4.0,
+        260.0
+      ],
+      [
+        124.0,
+        380.0
+      ]
+    ],
+    "degenerate_uv_faces": 0,
+    "source_median_tile_uv_per_native_world_m": 1.6104941368103027,
+    "design_scale_0p16m_tile": 3.8807964941608333,
+    "source_tangent_present": true,
+    "welded_positions": 496,
+    "welded_positions_multiple_authored_chart_uv": 6,
+    "color_rgb_percentiles": [
+      [
+        26.0,
+        18.0,
+        9.0
+      ],
+      [
+        92.0,
+        70.0,
+        46.0
+      ],
+      [
+        140.0,
+        108.0,
+        74.0
+      ],
+      [
+        147.0,
+        114.0,
+        78.0
+      ],
+      [
+        151.0,
+        117.0,
+        81.0
+      ]
+    ],
+    "metal_rough_rgb_unique": [
+      [
+        255,
+        242,
+        0
+      ]
+    ]
+  },
+  "source_licensed_material": "ambientCG Fabric019 genuine original procedural 2K color/normalGL/roughness, CC0; original material stitched padded cloth interpretation (original nonmetal rough242/255 and authored stripe/stitch pattern, fiber not certified). No original atlas upscale or weave pattern reconstruction. Existing actual R145 map objects reused exactly, no new decode/upload or new raw. Original source 512 atlas dye, original normal stripe, dark stitch color preserved, no generic substitution. Source UV2 uniform positive physical design tile .16m (unknown official), original chart seams retained, all original 727 source geometry/skin/UV0/tangent unchanged.",
+  "holds": "Red355 brigandine is original red/gold fabric or leather cover with studs, exact source fiber unverified and source rough153/255; leave untouched. Shield current face256 and backing256 has authentic painted design and original wood, no exact equivalent original HD same pattern available; leave untouched. Only 727 verified source tile faces, earlier rough 871 estimate not repeated. Other original atlas faces unchanged, no whole-body HD claim.",
+  "prior_direct_material_rules": "All six previous current material objects remain directly exact on actual seven-role mesh, prior source helper receipts admitted only through strict exact downstream mesh witness; source actor/rig/selection/animation untouched. R195 distinct actual process-frame source pacing retained; one seventh role build step, no new texture upload.",
+  "private_flag": "--r199-armored-stitched-garment-pilot",
+  "actual_runtime": false,
+  "actual_raster": false,
+  "actual_query_tested": false,
+  "new_raw_asset_count": 0,
+  "overlay_files": [
+    {
+      "path": "frontier_r130_native_armored_spear.gd",
+      "base_sha256": "66530b7823c8d39c2156bb5e84f4baceaf2b0cf97c2324fa9819c67f07d09adb",
+      "sha256": "4895f414a5b8e37c48430742b84631ce98a9a3b7e443320ef1bc25c81aa192d3",
+      "bytes": 21658
+    },
+    {
+      "path": "frontier_r199_native_stitched_garment.gd",
+      "base_sha256": null,
+      "sha256": "a127c8b544d0418583e1441f11a49928ce08536c3da0d876002ead56e2f9e1c7",
+      "bytes": 7420
+    },
+    {
+      "path": "frontier_r199_stitched_garment.gdshader",
+      "base_sha256": null,
+      "sha256": "72eb0354317640a92c53745e2d853e9a69247274f359f4494523521bbded51bc",
+      "bytes": 1691
+    }
+  ]
+}

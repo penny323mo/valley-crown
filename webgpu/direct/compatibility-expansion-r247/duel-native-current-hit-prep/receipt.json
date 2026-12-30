@@ -1,0 +1,45 @@
+{
+  "actual_base_import_sha256": "607bdf399e71eb0049ceb07370759fbd82777ca36fcf244188c376ca3e4450c5",
+  "actual_base_source_sha256": "b0881ebb1c7577e43c6cde7322fb9e18f0fca5d21207f9b381f4472200fc2d2c",
+  "actual_body_anchor_radius_logical_px": [
+    10,
+    22
+  ],
+  "actual_body_padding_logical_px": [
+    3,
+    7
+  ],
+  "actual_forgiving_body_rest_projection_only": true,
+  "actual_no_gameplay_model_changes": true,
+  "actual_phone_device_latency_verified": false,
+  "actual_prior_at_event_compact_candidate_actor": 3,
+  "actual_prior_native_current_direct_actor": -1,
+  "actual_prior_native_picked": [],
+  "actual_prior_native_tick": 19,
+  "actual_prior_pre_compact_candidate_actor": 1,
+  "actual_prior_trusted_down_compact_age_ms": 611.7,
+  "actual_prior_trusted_down_heavy_age_ms": 2643.9,
+  "actual_prior_trusted_down_route_age_ms": 2039.8,
+  "actual_runtime": false,
+  "changed_source": {
+    "frontier_r235_duel_move_aim.gd": {
+      "after": "61ad4a052ae29755f711176d1aa3dd8ea8d4db1d86c5f6bdfca68986eca88009",
+      "before": "322d88995ae6aede6e524fe5704830b8a87d0bf844025ac9104cedfed3fd3e26"
+    },
+    "frontier_r62_duel_art_view.gd": {
+      "after": "8a14535659337a2721b48d7956cc5ca6c8daad2d3540c1704cffb7c0e92663ed",
+      "before": "7a737510c381a2e603e1d0aff1dbca719ea09c80d759e5b66fc9100d7b2d79f3"
+    }
+  },
+  "diagnosis": "Prior observed screen point actor1 while event compact candidate actor3; native event actual no direct hit. Actor current displacement not quantified; no stale candidate actor is authority. R247 freezes current aim identity until invalid, then full <=1500ms retirement window; exact current live body bounded hit plus actual direct source priority and ambiguity guards. Existing direct click semantics unchanged; inexact first tap cannot retarget different actor on release.",
+  "first_selection_min_actual_stable_pose_ms": 900,
+  "native_age_limit_ms": 1500,
+  "new_expected_uid_sidecars": [],
+  "prior_actual_r246_partial_hold_sha256": "c54cbfbf0a171b4f92c56c7d409bba2f92abe159f3ff4cd5e936c00263d29f4a",
+  "public": false,
+  "readback_global": "ValleyCrownR247DuelAim",
+  "readback_schema": "vc-r247-duel-current-selection-loaded-move-aim/1",
+  "retired_candidate_no_replacement_ms": 1500,
+  "schema": "vc-r247-duel-native-current-body-hit-source-only/1",
+  "source_only": true
+}

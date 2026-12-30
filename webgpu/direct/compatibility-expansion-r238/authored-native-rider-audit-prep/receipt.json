@@ -1,0 +1,89 @@
+{
+  "schema": "vc-r238-native-authored-rider-source-and-offline-fit-prep/1",
+  "actual_original_source_audited": true,
+  "actual_index_only_derivative": true,
+  "actual_engine_import": false,
+  "actual_native_runtime": false,
+  "actual_native_seated_pose": false,
+  "actual_native_hand_mesh_contact": false,
+  "actual_raster": false,
+  "public": false,
+  "base_actual_import_receipt_sha256": "f5b73ac23a28eed047a2d5b5a24826562950397de98718867d21cbdfec1f11cd",
+  "guard_pins": {
+    "frontier_mount.gd": "b67cee7b1581b8c610448e770109f111f52cdcbe6ea969328cf47154ede1410d",
+    "frontier_horse_sculpt.gd": "c37bafd042c592e167c852cd325d810f4c477e16655a075af9b792cff74d1d87",
+    "frontier_r219_native_horse_detail.gd": "7229895ab98ab16600bc77b98b89c95c1860bce69025077c1abfff3379b8c35b",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "art/native-r219-mounted/original-author-horse-lod1.glb": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70"
+  },
+  "source_fit_audit_sha256": "c6c8cda72ff27bbef1c6205fca95b503067c1d0f7bd928654dd0721115e5c4f4",
+  "source_derivative_script_sha256": "0b311b6bbfff2337fb9cbe1dce5caea9092a5155e1d6a33e2f0ad9f0424f5a5d",
+  "source_derived_asset_files": [
+    {
+      "from": "/workspace/scratch/539b1a9434de/vc-r238-authored-native-rider-audit-prep/art/native-r238-rider/MOUNTED-SOURCE-LICENSE-CLOSURE.json",
+      "to": "art/native-r238-rider/MOUNTED-SOURCE-LICENSE-CLOSURE.json",
+      "sha256": "afbc5969d40a3c6da1a78c46342961919b5e3f6ace8b218d92af625f751dea47",
+      "bytes": 5288
+    },
+    {
+      "from": "/workspace/scratch/539b1a9434de/vc-r238-authored-native-rider-audit-prep/art/native-r238-rider/ORIGINAL-NATIVE-RIDER-CREDITS.txt",
+      "to": "art/native-r238-rider/ORIGINAL-NATIVE-RIDER-CREDITS.txt",
+      "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+      "bytes": 7377
+    },
+    {
+      "from": "/workspace/scratch/539b1a9434de/vc-r238-authored-native-rider-audit-prep/art/native-r238-rider/R238-RIDER-BODY-SOURCE-PROVENANCE.json",
+      "to": "art/native-r238-rider/R238-RIDER-BODY-SOURCE-PROVENANCE.json",
+      "sha256": "bf49dad930f8dfd6be20687443b6d71b6daba676910e415a816855664617a073",
+      "bytes": 2166
+    },
+    {
+      "from": "/workspace/scratch/539b1a9434de/vc-r238-authored-native-rider-audit-prep/art/native-r238-rider/warden-rider-body-only.glb",
+      "to": "art/native-r238-rider/warden-rider-body-only.glb",
+      "sha256": "ccc9a788d52d7df647839b5eade88b84899f850ad123cb2727b16779ae84bf96",
+      "bytes": 1528392
+    }
+  ],
+  "import_closure_plan_sha256": "bf73f60c8cfe3400937f19b0a532c7f4cf5c2a45c1ed34fcf8d4bfb62a9bc3cc",
+  "selected_offline_fit": {
+    "net_scale": 0.589,
+    "wrapper_scale_relative_to_original_78_scene_root": 0.7551282051282051,
+    "native_pelvis_target": [
+      0.0,
+      0.04,
+      -0.012
+    ],
+    "source_target_samples": 11,
+    "all_analytically_reachable_fixed_bone_lengths": true,
+    "lean_degrees_by_native_thrust_envelope": [
+      1,
+      6,
+      10,
+      15,
+      19,
+      24,
+      28,
+      33,
+      37,
+      42,
+      47
+    ],
+    "max_offline_hand_joint_error": 2.830524433501838e-16,
+    "max_offline_foot_joint_error": 1.1175700191704682e-16,
+    "max_offline_weighted_sole_height_error": 1.6653345369377348e-16,
+    "maximum_source_mesh_bounds": [
+      -0.28044146662265057,
+      -0.4398065365942672,
+      -0.5447678941730337,
+      0.28253271631865695,
+      0.5460021797535998,
+      0.15252684287941126
+    ]
+  },
+  "source_only_flags_proposed": [
+    "--r219-native-authored-horse-pilot",
+    "--r238-native-authored-rider-pilot"
+  ],
+  "scope": "Actual previous licensed Vinish.dev CC-BY4 continuous Warden role model only, 5993 retained source body triangles17 bone skin, exact 206 disconnected source weapon triangles removed. Source original active color/normal/rough 512; no source HD claim, no authored seated clip. Offline mathematical native local grip envelope trial 11/11 reaches exact grip joint without bone stretch, max47deg additional source spine retarget; actual source weapon former line radial .008157m below existing lance radius .017; actual native imported rig, contact/helmet/stance/look and animated stirrup ground fit unverified. Native actual lance, right grip/root and query remain original. Separate exact future source helper will gate and restore originals.",
+  "prior_web_retarg_not_reused_blindly": true
+}

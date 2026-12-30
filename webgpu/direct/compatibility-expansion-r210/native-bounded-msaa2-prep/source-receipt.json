@@ -1,0 +1,28 @@
+{
+  "actual_base_import_sha256": "a0616314a576d7d46ceb9771904287d5084f08450c3c0f4707f03d4103e1f6ef",
+  "actual_base_source_receipt_sha256": "a4f0f17a16a4ffd9dfb938aaee45aaf1312ee091ea3722f0952a87e2f19e0a0e",
+  "actual_browser": false,
+  "actual_gpu_samples": false,
+  "actual_r197_receipt_sha256": "0eeadcbc5f5032232fc3883a206994c9d1ee1fbd31ebfa83b00546efa28bd65d",
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base_view_sha256": "4671b9bf1e092a36d64df4ca1b77954dff964afc328031942e891efaa1d269c0",
+  "changed_source_paths": [
+    "frontier_r51_spacing_view.gd"
+  ],
+  "default_off": true,
+  "engine_docs": [
+    "https://docs.godotengine.org/en/4.6/tutorials/rendering/renderers.html",
+    "https://docs.godotengine.org/en/4.6/tutorials/export/exporting_for_web.html",
+    "https://docs.godotengine.org/en/4.6/tutorials/3d/3d_antialiasing.html",
+    "https://docs.godotengine.org/en/4.6/classes/class_viewport.html",
+    "https://github.com/godotengine/godot/blob/4.6.3-stable/drivers/gles3/storage/render_scene_buffers_gles3.cpp"
+  ],
+  "max_attachment_payload_bytes": 8400000,
+  "max_coverage_slots": 1050000,
+  "new_view_sha256": "0f2e2e267774021983abbf392dff9354359408afb4754f4a38d8d14482ca97cd",
+  "private_opt_in": "--r210-native-msaa2-private",
+  "public": false,
+  "same_original_R202_SSAA_no_combine": true,
+  "schema": "vc-r210-exclusive-bounded-native-msaa2-source/1"
+}

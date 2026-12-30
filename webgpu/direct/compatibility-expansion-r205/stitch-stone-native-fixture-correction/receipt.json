@@ -1,0 +1,17 @@
+{
+  "schema": "vc-r205-fixture-only-reserved-name-correction/1",
+  "prior_fixture_sha256": "a9be33bb0723e7fccf03baccd89e24a38af27c43490cb21f2c94b7b86199298d",
+  "prior_failed_actual_check_log_sha256": "9aa2c909ca647b433348cec7d811a35468d751bb796e35445aed41fc7622b795",
+  "actual_product_import_receipt_sha256": "a0616314a576d7d46ceb9771904287d5084f08450c3c0f4707f03d4103e1f6ef",
+  "actual_product_source_ledger_sha256": "5ca3a48792aec4bd1e423b66d69f79552544ffb3771611bd05be1b05fa0c9138",
+  "new_fixture_sha256": "f77f735267a7ad5cd9b5e5d2c08056584344e4f94dfcd4a09a16b808496a6d70",
+  "exact_change": "rename local reserved match identifier to dressed_binding, same expression/gates and exact reverse byte equality; no product source change",
+  "exact_source_pins_unchanged": 24,
+  "actual_check_only_engine": "4.6.3.stable.official.7d41c59c4",
+  "actual_check_only_exit": 0,
+  "actual_check_only_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_check_only_exit_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "actual_native_runtime": false,
+  "actual_raster": false,
+  "marker": "R204_NATIVE_CURRENT_STITCH_STONE_PROOF"
+}

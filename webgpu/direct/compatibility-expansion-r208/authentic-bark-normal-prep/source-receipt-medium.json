@@ -1,0 +1,34 @@
+{
+  "schema": "vc-r208-authentic-original-bark-normal-source-overlay/1",
+  "status": "ACTUAL OFFLINE EXACT SOURCE DECODE AND UV/ORIENTATION AUDIT PASS; SOURCE ONLY native hold",
+  "base": "/workspace/scratch/539b1a9434de/vc-r204-integrated-private-source/project/frontier_r82_native_environment.gd",
+  "base_sha256": "4c68bf1027c8482e02aebb85bda748149f056bb6809243f582c8e8c76d906ecf",
+  "replacement": "/workspace/scratch/539b1a9434de/vc-r208-authentic-bark-normal-prep/frontier_r82_native_environment.medium-receipt.gd",
+  "replacement_sha256": "1b2296308a02a3995d2ac9bd2dbc6513de3558fe7ef2427c35eae37cee4f1c70",
+  "add_assets": [
+    {
+      "from": "/workspace/scratch/539b1a9434de/vc-r208-authentic-bark-normal-prep/art/native-r96-forest/R208-BARK-NORMAL-ORIGINAL-CC0.json",
+      "to": "art/native-r96-forest/R208-BARK-NORMAL-ORIGINAL-CC0.json",
+      "sha256": "4859a12bbedeb6be19100945570f85e219f0134cd511eebfe56f2e214eea4d91",
+      "bytes": 15202
+    },
+    {
+      "from": "/workspace/scratch/539b1a9434de/vc-r208-authentic-bark-normal-prep/art/native-r96-forest/beech-bark-normal-original-mips.bin",
+      "to": "art/native-r96-forest/beech-bark-normal-original-mips.bin",
+      "sha256": "11963f45e633f98dbbe413ef0e8c5ccf61d76bb32b96a7e4105fb6c82c8b723c",
+      "bytes": 708001
+    },
+    {
+      "from": "/workspace/scratch/539b1a9434de/vc-r208-authentic-bark-normal-prep/art/native-r96-forest/spruce-bark-normal-original-mips.bin",
+      "to": "art/native-r96-forest/spruce-bark-normal-original-mips.bin",
+      "sha256": "ff2e23902c9ee8c16d9b79ed625f7bbdc2d5b6555dc4c95531d2c3af148616dc",
+      "bytes": 712013
+    }
+  ],
+  "actual_source_evidence_sha256": "4859a12bbedeb6be19100945570f85e219f0134cd511eebfe56f2e214eea4d91",
+  "native_scope": "Exact R204/R200 current native authored woodland helper. One shared texture per species, loaded using existing actual per-process frame staged raw/mip/hash logic; no geometry, UV, scalar normal strength, terrain, source diffuse, alpha, fog or stock/query changes. Optional failed exact normal retains prior admitted lower map. R200 medium also shares same materials. Existing export filter already covers new *.bin *.json; no export/engine/Git.",
+  "unknown": "Actual native binding/renderer and pixel benefit unverified. No claim 2K normal; genuine source is 512x1024 and 256x1024. Source RG direct no inversion matches old imported map at normalized UV; actual GPU tangent raster not measured.",
+  "actual_transfer_added_compressed_bytes": 1420014,
+  "supersedes_source_overlay_receipt_sha256": "f55e3ba1572cc1af0d9b2601ad8113e6c169b62948e2ad6c2f0f74ecd06a7bcb",
+  "receipt_refinement": "Explicit actual medium current beech normal row and one-role check; near all normal row gate also requires old actual six-group identity and all three opaque bark slots. No loader/material/gameplay changes versus R208 initial source."
+}

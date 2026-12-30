@@ -1,0 +1,68 @@
+{
+  "actual_R206_raster_sha256": "451aab585bdb4f08754ac3c08fcef582e33e767c17441c022ccd225737230b75",
+  "actual_R206_receipt_sha256": "d11359d57f7b53daf9cb75dd84e6e7b621f7803358b6167496fa96b15bd72525",
+  "actual_R206_scope": "Actual four current high detail workers projected32.65 logical px had actual R115 original2K diffuse/1K normal+rough leather and actual R193 wool both. R224 is full original2K maps with authored dye restored, not a false 256\u21922K existing color claim.",
+  "actual_public": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base_actual_import_receipt_sha256": "cdd21ca22b9761ffb5c901fa7e27b838a8bcdbade00423b80d964d08d4f92600",
+  "base_actual_source_files_sha256": "7b23ca673b3bbf1a75f3c99db0e84c22b4b06598f322060f53ec03eeb956b008",
+  "changed_source": {
+    "frontier_r224_native_worker_leather.gd": {
+      "after": "e586b8befae18cb33d3b8c27aefaf512fd8216694f64681bce64c053a7e561aa",
+      "before": null
+    },
+    "frontier_r224_worker_leather.gdshader": {
+      "after": "f1a25dd88b66f95bc7d30a1a8ac84512dbc5fa45f606596e75fed1027010ebc3",
+      "before": null
+    },
+    "frontier_r83_native_worker_detail.gd": {
+      "after": "791120b0fc23d87a1fcf0ebf35cdc0f21eed9d5c57db97fbf09840fe897caf61",
+      "before": "c614d2239193b5c7d78a63519e7f765ce08be9488f053d0333642c535f28d131"
+    }
+  },
+  "guard_pins": {
+    "art/native-r115-worker-clothing/brown_leather_albedo_2k.jpg.bin": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+    "art/native-r133-actor-leather/SOURCE-CREDITS.md": "3d7458ff39569fe553aebc1909ff8b6e57c03ae27a7ea61e59bbd02eb3f46835",
+    "art/native-r133-actor-leather/SOURCE-RECEIPT.json": "cf11bef3fafb678c788c8621217dfaf2b758c88514400adf04a1db3c9ae258e1",
+    "art/native-r133-actor-leather/brown_leather_nor_gl_2k.jpg.bin": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+    "art/native-r133-actor-leather/brown_leather_rough_2k.jpg.bin": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+    "art/native-r83-workers/vinish-farmer-detail-body.glb": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+    "art/native-r83-workers/vinish-farmer-detail-body_leather.jpg": "9886a3bf8eb5f7b6b03d5ce9cd9c90886289a45a2e1d4df7822860d1d5bfa3d5",
+    "art/native-r83-workers/vinish-farmer-detail-body_leather_normal.jpg": "d6f44ea07f46a0aff449d730b86209ae90b66d186ea0f6df09e2a9972dd80832",
+    "frontier_r130_native_armored_spear.gd": "4895f414a5b8e37c48430742b84631ce98a9a3b7e443320ef1bc25c81aa192d3",
+    "frontier_r133_armored_leather.gd": "90cbbed729cd4312aff8ff21fa616d1b972d2d13602bde657c706200b08c4086",
+    "frontier_r193_native_worker_wool.gd": "be562656c793ecb32b4dbf7dc14f300dab7794cbd4546c2e02329482c2fa3eb3",
+    "frontier_r193_worker_wool.gdshader": "2f895b6d2e7d46565d05f3bfedb3dd21f7723eaa3b1cdd93c037551783500868"
+  },
+  "new_raw_assets": [],
+  "private_flag": "--r224-worker-leather-2k-pilot",
+  "schema": "vc-r224-native-worker-original-leather-full-2k-private-source/1",
+  "scope": "Exact single original authored worker leather role only; full original licensed matching 2K brown leather color/normal/rough from existing R133 source. Restore original native 256 grayscale base/tint and original authored normal pattern; modulate with neutral full2K grain, blend genuine normal/roughness physically repeat .4m on same original UV; gate eight UV-degenerate original faces, no UV/skin/geometry/pose/tool/material race. Preserve native cap4 and existing R193 wool source/role and R115 trousers; R115 leather fallback on explicit R224 Hold. Shared exact existing R133 texture identity/frame lock when enabled, standalone original sources only if provider disabled. One actual source/mount per worker process frame, no new raw assets; R219 independent. No genuine new raster/phone claim.",
+  "source_audit": {
+    "actual_original_uv_degenerate_faces": 8,
+    "actual_source_color_normal_rough_2k": [
+      2048,
+      2048,
+      2048
+    ],
+    "genuine_2k_leather_photo_median_linear_luma": 0.03611304,
+    "native_uv_scale": 0.29443177074073046,
+    "original_color_texture_median_linear": [
+      0.4735315,
+      0.4735315,
+      0.4735315
+    ],
+    "original_material_source_linear_color_factor": [
+      0.25415209433082675,
+      0.12743768043564743,
+      0.06124605423161761,
+      1.0
+    ],
+    "original_roughness": 0.55,
+    "original_texture_wrap": "repeatS/repeatT 10497",
+    "role": "Leather_Brown",
+    "source_actual_rest_uv_repeats": 8.490931510925293,
+    "triangles": 1128
+  }
+}

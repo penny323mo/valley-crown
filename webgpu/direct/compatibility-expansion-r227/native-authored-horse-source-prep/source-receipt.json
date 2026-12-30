@@ -1,0 +1,76 @@
+{
+  "base_expected_preimport_full_sha256": "4407498779b58ebdea3a7f24647ea49e995a712e0b486b6730c2735eec7dd2fe",
+  "base_expected_preimport_import_sha256": "692fa62942367b391ceb8af7af24e3d8e1ee5ffbd8f79b031861dc77a01558fa",
+  "base_expected_preimport_source_sha256": "d6e6495476ec882639322c4cdf4ef8e1b7042ea9c1f516c8d399bd0a6ba9fe17",
+  "base_expected_r223_recipe_sha256": "c50d910f65ef2e56242e9d94b662207977061b16fcc08cb052323c8fa24ebfa3",
+  "base_r223_actual_import_admitted": false,
+  "changes": {
+    "art/native-r219-mounted/LICENSE-MESH2MOTION-CC0.MD": {
+      "after": "52fec1c484df708c16b4c27b2bf0d7f0d3994105c57adc4b9e6f95bcfd9de65f",
+      "before": null,
+      "bytes": 294,
+      "from": "vc-r219-prep/native-mounted-art/overlay/art/native-r219-mounted/LICENSE-MESH2MOTION-CC0.MD"
+    },
+    "art/native-r219-mounted/MOUNTED-SOURCE-LICENSE-CLOSURE.json": {
+      "after": "afbc5969d40a3c6da1a78c46342961919b5e3f6ace8b218d92af625f751dea47",
+      "before": null,
+      "bytes": 5288,
+      "from": "vc-r219-prep/native-mounted-art/overlay/art/native-r219-mounted/MOUNTED-SOURCE-LICENSE-CLOSURE.json"
+    },
+    "art/native-r219-mounted/SOURCE-CREDITS.md": {
+      "after": "21a7e303473579536ae921c40bac4c70b591ddd4d00b8bf99ea0495c4522b92a",
+      "before": null,
+      "bytes": 749,
+      "from": "vc-r219-prep/native-mounted-art/overlay/art/native-r219-mounted/SOURCE-CREDITS.md"
+    },
+    "art/native-r219-mounted/original-author-horse-lod1.glb": {
+      "after": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+      "before": null,
+      "bytes": 3813704,
+      "from": "vc-r219-prep/native-mounted-art/overlay/art/native-r219-mounted/original-author-horse-lod1.glb"
+    },
+    "export_presets.cfg": {
+      "after": "586967cfa147051fa298ca3db4e604d48200596b07868b8f52e26bb45666140f",
+      "before": "f35bbe1cb44cbaae0cb41e3e42bbfbcaec62f04cb07b0afa922260265f11e1ee",
+      "bytes": 4604,
+      "from": "vc-r227-native-authored-horse-source-prep/overlay/export_presets.cfg"
+    },
+    "frontier_r219_native_horse_detail.gd": {
+      "after": "7229895ab98ab16600bc77b98b89c95c1860bce69025077c1abfff3379b8c35b",
+      "before": null,
+      "bytes": 17543,
+      "from": "vc-r219-prep/native-mounted-art/overlay/frontier_r219_native_horse_detail.gd"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "9ea1a18fe76d21279b66509f05d955c40713533a300f39bf81ad7c05a28de0ea",
+      "before": "9bcd7e12b1c10c250d2801ed2bd75e5be0c2b8ddc1d881e4cc89407a5e26fb96",
+      "bytes": 74775,
+      "from": "vc-r227-native-authored-horse-source-prep/overlay/frontier_r51_spacing_view.gd"
+    }
+  },
+  "expected_provisional_full_files_sha256": "d9fa0e79b64700d687e1c9e77442c8abfa03a2516318ed83f8e070eceab5fe54",
+  "expected_provisional_source_count": 2595,
+  "expected_provisional_source_files_sha256": "cbb4593959b17ee385e662aea7f49bd7c83d529c0e667d04718d93a845daa39b",
+  "explicit_private_horse_opt_in": "--r219-native-authored-horse-pilot",
+  "flags_ordinary_unchanged": [
+    "--r126-native-quality-private",
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot",
+    "--r140-armored-chainmail-pilot",
+    "--r145-armored-woven-pilot",
+    "--r148-native-continue-private",
+    "--r159-archer-wool-private",
+    "--r161-native-clarity-private",
+    "--r170-armored-helmet-pilot",
+    "--r193-worker-wool-pilot",
+    "--r199-armored-stitched-garment-pilot"
+  ],
+  "import_closure_plan_sha256": "61baabd52244e668def8e849a51331d7e2caa44296dc2c0548a16d4184928f55",
+  "observed_r223_actual_import_log_held": "frontier_r51_spacing_view.gd:1 unresolved parent class despite exit0; require exact clean successor receipt",
+  "observed_r223_actual_import_log_sha256": "4f4c58ec5d609867b7218b4e27e80e6d0df358d0f120c014a6e299d6c15d3638",
+  "post_import_count_claim": null,
+  "prior_imports_count_preserved": 796,
+  "schema": "vc-r227-native-horse-source-only-prep/1",
+  "source_import_runtime_raster_public": false,
+  "source_overlay_r219_sha256": "e29fa09c119f7df2038bbf15714603b5395a77db8f578f963ed3ab29e52f9315"
+}

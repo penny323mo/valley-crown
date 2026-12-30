@@ -1,0 +1,26 @@
+{
+  "actual_browser": false,
+  "actual_output_requested": [
+    1280,
+    720
+  ],
+  "actual_prior_r197_receipt_sha256": "0eeadcbc5f5032232fc3883a206994c9d1ee1fbd31ebfa83b00546efa28bd65d",
+  "actual_prior_r206_receipt_sha256": "d11359d57f7b53daf9cb75dd84e6e7b621f7803358b6167496fa96b15bd72525",
+  "actual_runtime": false,
+  "exact_r228_helper_present": true,
+  "frozen_current_pins_pending": true,
+  "native_r220_source_receipt_sha256": "2ef0091fff55fa1367d41faafb260faa3e8856575f75a70f0d27a65129b60fad",
+  "no_shader_pixel_contribution_claim": true,
+  "one_capture_and_one_title_touch_only": true,
+  "public": false,
+  "schema": "vc-r230-private-ibl-visual-witness-source/1",
+  "source_files": {
+    "README.md": "05429e3c650ed4796e44fcb5223924bb5d74e08092d48361a6c2f1e2c66b161f",
+    "build_capture.py": "6f19a5da0165297ca793ee4adba1208bb6a5a1eeaac19b7d975f37e96b00c2a6",
+    "capture_once.py": "85a3c21a816ecb73595ecdc11a6d51d5d30e784d142ddbf95f0cea95f3166ac3",
+    "compare_real_crops.py": "074e7c1e1e29be3623e52eb7d2da4d88b0864a699006f8fbd7feb6657dd397cc",
+    "ibl-gate.js": "9be7c71b0fc96966fbdd3e431ce097b642c733ab5ce08dc92de494efeea3d98c",
+    "webgl-actual-cubemap-use-witness.js": "c540add59396b786504399531a096d844adeaf6918d0d54bd2ab28ca589ef7b5",
+    "webgl-actual-target-witness.js": "e230a750545d50f804c0c08c48dae18e63f53ac679df7dd263bbbf246b6337fe"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "vc-r205-authored-fresh-stump-conversion/1",
+  "inputs": {
+    "tevy-tree-stump-fresh-v1-lod1.glb": {
+      "sha256": "ded677cdd1b969d5dcb195ec838d26de808796e895f700cfe797ef5889b65b7f",
+      "bytes": 309612
+    },
+    "tevy-decoders/meshopt_decoder.module.js": {
+      "sha256": "09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47",
+      "bytes": 28989
+    },
+    "tevy-decoders/basis_transcoder.js": {
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "bytes": 57529
+    },
+    "tevy-decoders/basis_transcoder.wasm": {
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "bytes": 527333
+    },
+    "tevy-decoders/LICENSE": {
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "bytes": 1081
+    }
+  },
+  "sourceTriangles": 2500,
+  "sourceMeshCount": 1,
+  "sourceNodeCount": 1,
+  "compressedViewsDecoded": 4,
+  "normalizedPositionNormalAccessorsConverted": [
+    {
+      "accessor": 1,
+      "role": "NORMAL",
+      "count": 1578,
+      "sourceType": 5120,
+      "floatSha256": "d1effe224d468bad1e66eed7a98228b04c5fbe5d21e5313d7979a9027ae50d33",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 2,
+      "role": "POSITION",
+      "count": 1578,
+      "sourceType": 5122,
+      "floatSha256": "20ea33030940f857e5505d2f66e5d1d1738751ca21c539328b8a93674f549049",
+      "min": [
+        -0.9450666904449463,
+        -0.4996795654296875,
+        -1
+      ],
+      "max": [
+        0.9450666904449463,
+        0.4996795654296875,
+        1
+      ]
+    }
+  ],
+  "textureTopMipDecode": [
+    {
+      "name": "tree_stump_fresh_lod1_normal",
+      "width": 320,
+      "height": 320,
+      "decodedRgbaSha256": "16d52dcd4eee619589e8590bacae2474ef9586aef169414ca23b3c024f22ca51",
+      "pngSha256": "65f970a6bee6bbf7613c2be29b5c739f9e17dfe286f175e0ff438ea385b12729",
+      "pngBytes": 156319
+    },
+    {
+      "name": "tree_stump_fresh_lod1_orm",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "2e33c34df65bc0f18dbba67c5d87008dd7e0e5151d177297d4653790525b1c52",
+      "pngSha256": "1084c3f7f3782bae052aa940fdff07d7b47a459eab7e9c6e5b6274d24610b0b0",
+      "pngBytes": 21304
+    },
+    {
+      "name": "tree_stump_fresh_lod1_color",
+      "width": 1024,
+      "height": 1024,
+      "decodedRgbaSha256": "221653e9d784c50b05b64d573e336317da0e3a4a14781c6bfc68fd028ec7f8f8",
+      "pngSha256": "6a314cda1462a138e772578d1040e929e6556d160f73cc9192bdcdd29f1382e0",
+      "pngBytes": 431528
+    }
+  ],
+  "noGeometryOrTopologyGeneration": true,
+  "nodeMeshMaterialSceneArraysUnchanged": true,
+  "noUpscaling": true,
+  "standardGlbNoMeshoptBasisOrQuantization": true,
+  "remainingExtensions": [
+    "KHR_materials_specular"
+  ],
+  "output": {
+    "file": "tevy-tree-stump-fresh-lod1-standard.glb",
+    "sha256": "3fa89ceb832344ff145f659416b501a4b5c94e0f2bb37f1ec16bea35e7353c97",
+    "bytes": 689644
+  },
+  "browser": false,
+  "gameRuntime": false,
+  "gameExport": false
+}

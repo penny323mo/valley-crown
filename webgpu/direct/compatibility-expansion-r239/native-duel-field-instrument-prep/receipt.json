@@ -1,0 +1,53 @@
+{
+  "schema": "vc-r239-native-duel-field-instrument-source/1",
+  "status": "source-only, no native runtime/import/raster/remote",
+  "actual_base": "/workspace/scratch/539b1a9434de/vc-r229-integrated-private-source/project",
+  "actual_prior_screenshot": {
+    "path": "vc-r233-native-duel-physical-browser-proof/actual-r233-native-two-player-play.png",
+    "sha256": "3a3c020fcac2caac1f1a986b4dc8d0ca1d1c94df2a45c49ddecf1757ed24b941",
+    "raster": [
+      1168,
+      540
+    ],
+    "observed": "selected deck x246\u20131148, y300\u2013533; 76px category tabs and \u2248148px action cards, \u224843% field height; right-top map/buttons; no claim current physical input success"
+  },
+  "changes": [
+    {
+      "path": "frontier_r62_duel_art_view.gd",
+      "before_sha256": "c49876cfe13a9785f3dc3932fdeee96ff17201c279d48fa60bdaeccefcccc9f9",
+      "after_sha256": "77ba883d7f5fe0dba2edfafb3c7b4d78afb62ecfe83668ab419e275d269d08e1",
+      "anchors": [
+        {
+          "before": "var title_new:Button",
+          "after": "const R239DuelFieldHUD=preload(\"res://frontier_r239_duel_field_hud.gd\")\nvar r239_duel_hud\nfunc _r102_reflow():\n\tif r239_duel_hud!=null and r239_duel_hud.active(self):r239_duel_hud.reflow(self)\n\telse:super._r102_reflow()\n\nvar title_new:Button"
+        },
+        {
+          "before": "func _show_lab_menu():\n",
+          "after": "func _show_lab_menu():\n\tr239_duel_hud=null\n"
+        },
+        {
+          "before": "\tduel_detailed_keep.refresh(self)\n\tlast_start[\"duel_art_mounted\"]",
+          "after": "\tr239_duel_hud=R239DuelFieldHUD.new()\n\tif not r239_duel_hud.mount(self):r239_duel_hud=null\n\tlast_start[\"r239_duel_field_hud\"]=r239_duel_hud!=null\n\tduel_detailed_keep.refresh(self)\n\tlast_start[\"duel_art_mounted\"]"
+        },
+        {
+          "before": "\t\tresult[\"native_deck\"]=",
+          "after": "\t\tif r239_duel_hud!=null and r239_duel_hud.active(self):result[\"r239_duel_field_hud\"]=r239_duel_hud.receipt(self)\n\t\tresult[\"native_deck\"]="
+        }
+      ]
+    },
+    {
+      "path": "frontier_r239_duel_field_hud.gd",
+      "before_sha256": null,
+      "after_sha256": "6f5b41e60efb03997e6ecec1a8e068e3b511fcfb049e2f1ec8938368e6c3ca4d"
+    }
+  ],
+  "reuse": {
+    "frontier_r70_native_battle_hud_layout.gd": "b4b813151848f222586f3ad8ee34fca07f50007fb4c55f26bb9f83568749b207",
+    "frontier_r126_native_field_skin.gd": "fdd19b8dbd01d762395afb4d1e24fc19049027da8cc5d17461ab932e1aa2b833",
+    "ui/portraits/r104/barracks.png": "bcf6ef672dfc29720e538027de8d15d8d030a37fb1eaf65a3c02728cb7abbd30",
+    "ui/portraits/r104/stable.png": "4049070117a066b0984ab0c7bad5e93be7f6c77fd9e66d65cced2ebef0b20aec",
+    "ui/portraits/r104/storehouse.png": "b4e55a9b8a33b03e694c0e9b50afbdbcc5960adca3fd0d9cc346eaf21fc05691",
+    "ui/portraits/r104/SOURCE-CREDITS.md": "92dc76b71de3bcaab8dd15bb4937f43cf044f7ca4e9e56c2f020a42edb7fe5a6"
+  },
+  "scope": "Fresh exact current 2P DuelScope; preserve old controller and actual real buttons/price/disabled state; native 4P shared rail/safe measurement/minimap placement, no extra worker control, same native selection and pending cancel; existing genuine studio role art only, not exact duel material appearance. New responsive category/action sizes computed from actual CSS scale, min44 CSS when measured; dynamic captions can grow, existing geometry HOLD preserved. No claim actual raster, fit or performance before proof."
+}

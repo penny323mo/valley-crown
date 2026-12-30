@@ -1,0 +1,27 @@
+{
+  "schema": "vc-r242-duel-loaded-manual-move-source/1",
+  "base": "vc-r236-integrated-private-source/project",
+  "base_import_receipt": "8c14a6afaeab5b4800aff1c400a301c456cea3d843e969360376bc982c1b128b",
+  "files": {
+    "frontier_team_match.gd": {
+      "before": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+      "after": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500"
+    },
+    "frontier_v17_civic_crossroads_timber_match.gd": {
+      "before": "0067e929f598c4965dbc77e09d9e6863789622821b675683e93a796165016691",
+      "after": "84f2bd517375793bc643a687a68b4e4aeaac9eee8a45d21ec001051f02dda045"
+    },
+    "frontier_team_view.gd": {
+      "before": "061edb123de1ce803ae6a8407a4f79d98833a71ed389b158b650c07649ece7af",
+      "after": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c"
+    },
+    "frontier_r62_duel_art_view.gd": {
+      "before": "3c47fd1a2890c85e9a7404190e72265dbc885d7c1f30256ab802eae36c40257c",
+      "after": "187232e2fdf0b577f750ffe7becdca31fcb1e47dfbc910a1a22f37b7fc78aecc"
+    }
+  },
+  "source_only": true,
+  "actual_runtime": false,
+  "scope": "single explicit human selected loaded worker in current fresh-only 2P duel; normal native move to current visible legal waypoint; then original dynamic native deposit and gather resumption. No bot, other route, multi-select, build, save, bank or fog change.",
+  "r241_observer_merge": "separate; replay exact additive view hook before func point, preserve observer, use model read-only r242_loaded_worker_eligible; actual context dispatch unchanged until final blank branch."
+}

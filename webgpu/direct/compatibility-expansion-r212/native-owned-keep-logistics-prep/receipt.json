@@ -1,0 +1,93 @@
+{
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base_actual_import_receipt_sha256": "a0616314a576d7d46ceb9771904287d5084f08450c3c0f4707f03d4103e1f6ef",
+  "base_actual_source_files_sha256": "5ca3a48792aec4bd1e423b66d69f79552544ffb3771611bd05be1b05fa0c9138",
+  "changed_source": {
+    "frontier_r212_native_keep_logistics.gd": {
+      "after": "a855709e96e216c33c898e0f143c1ad16d80331840bb708f27e5ff57ddda2517",
+      "before": null
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "00f4b88f69728ff67488fd6c584e77ee014dc195c9ae33a5e7337f8f96e709e9",
+      "before": "4671b9bf1e092a36d64df4ca1b77954dff964afc328031942e891efaa1d269c0"
+    }
+  },
+  "guard_pins": {
+    "art/native-r102-civic/medieval-tavern-CC0.json": "34b864dcb3aaf5cc8327ae18697393e7cba49dfad2a748962e613e6e0444cd46",
+    "art/native-r102-civic/tevy-medieval-tavern-lod0-standard.glb": "de6b1816a8d3fef08d70024cc4421477087337203a67b8be4fc842ff8730d17b",
+    "art/native-r121-forge/blacksmith-forge-CC0.json": "d0f45462b4de43cca427a52e03fe66b481e774246e0cfc525ee7ff91b0568658",
+    "art/native-r121-forge/tevy-blacksmith-forge-lod0-standard.glb": "0ee382e9f4f25b083440605708fd15ea5e203861858d9e046f1ac9389a5bb533",
+    "art/native-r80-paid-halls/medieval_wood_arm_r66_1k.jpg.bin": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+    "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+    "art/native-r80-paid-halls/medieval_wood_nor_gl_r66_1k.jpg.bin": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+    "art/native-r83-workers/rough_linen_neutral_diff_r55_2k.png.bin": "7f7ef6ab8144fee8d45e507308a2a135441158b7aeca7e0ccfb34d7bbc58c682",
+    "art/native-r83-workers/rough_linen_nor_gl_r83_1k.jpg.bin": "90d3f590a8a132c78537c8a44b8288a442a351997d2d14266b1dae3fe61fc661",
+    "frontier_map_layout.gd": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r53_spacing_gate_forecourt.gd": "051762f1ba07e934eece50489df5a242d724a5fb703ffac7b7165bbf6316c26e",
+    "frontier_r78_native_detailed_keep.gd": "e198961cd29539f7af1b3a02f89727d01c6182ce9bd5a3dd8cbe7bb88f4dd606",
+    "frontier_r82_native_architecture.gd": "ef9326f697fde9830495cf6b6c5d3b0693a8823ad3eb094b371cce74c1c4ec39",
+    "frontier_r83_native_worker_detail.gd": "c614d2239193b5c7d78a63519e7f765ce08be9488f053d0333642c535f28d131",
+    "frontier_realm_curtain_compound.gd": "e84936c316bb5439a903b860dcc5d12c2833bee01fb3d2a73b142954371dfc28",
+    "frontier_v15_civic_crossroads_geometry.gd": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1"
+  },
+  "new_raw_assets": [],
+  "prior_actual_R197_raster_sha256": "d347056eaaf8f9cc584735be2a8bb2e38afc46b0e8b62fb659cf4ff859943716",
+  "public": false,
+  "schema": "vc-r212-native-owned-keep-logistics-source-overlay/1",
+  "scope": "Actual R197 own Warden tower isolated in grass; exact actual native keep source fitted local bounds3.660\u00d72.756, native square radius4 keep mask81 occupied cells. Two standalone licensed Tevy authored logistics props only (sack cluster + actual complete grindstone), total608 triangles, no available exact cart/crate donor claim. Genuine shared original coarse linen 2K/1K normal and medieval timber 2K/1K normal+ARM from already loaded current native resources; no new texture uploads or lower-res replacement if unavailable. Retain original small grindstone stone/iron materials. All placements hold unless actual current own complete occupied keep mask, original native query unchanged, actual donor and curtain/existing geometry AABB not intersected, current gate apron and road/stock/actor clearance exact, actual projected full pose support inside native footprint; no model state, colliders, query targets, fake buildings/resource, saved fields. Native sibling noninteractive mesh-only decoration, one source step per real frame after native tick60, revalidate or retire each refresh, hide during placement/rally. R198/R205/R207 other sources untouched. No actual prop placement/geometry import/raster confirmed.",
+  "source_roles": {
+    "forge_grindstone": {
+      "dressed_and_iron_original_retained": true,
+      "matched_normal_arm": [
+        1024,
+        1024
+      ],
+      "new_shared_actual_wood_color": [
+        2048,
+        2048
+      ],
+      "original_subroles": {
+        "dressed": 108,
+        "iron": 32,
+        "wood": 76
+      },
+      "triangles": 216
+    },
+    "tavern_body_sack": {
+      "matched_normal": [
+        1024,
+        1026
+      ],
+      "new_shared_actual_coarse_linen_color": [
+        2048,
+        2052
+      ],
+      "original_color_normal": [
+        256,
+        256
+      ],
+      "source_native_material": "sack",
+      "triangles": 392
+    }
+  },
+  "view_additive_anchors": [
+    {
+      "new": "var r78_detailed_keep=R78DetailedKeep.new()\nconst R212KeepLogistics=preload(\"res://frontier_r212_native_keep_logistics.gd\")\nvar r212_keep_logistics=R212KeepLogistics.new()\n",
+      "old": "var r78_detailed_keep=R78DetailedKeep.new()\n"
+    },
+    {
+      "new": "\t\tresult[\"native_detailed_keep\"]=r78_detailed_keep_receipt()\n\t\tresult[\"native_keep_logistics\"]=r212_keep_logistics.receipt(self)\n",
+      "old": "\t\tresult[\"native_detailed_keep\"]=r78_detailed_keep_receipt()\n"
+    },
+    {
+      "new": "\tr168_parallel.refresh(self)\n\tr212_keep_logistics.tick(self)\n",
+      "old": "\tr168_parallel.refresh(self)\n"
+    },
+    {
+      "new": "\tr212_keep_logistics.reset()\n\tr78_detailed_keep.reset()\n",
+      "old": "\tr78_detailed_keep.reset()\n"
+    }
+  ]
+}

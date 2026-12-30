@@ -1,0 +1,7 @@
+{
+  "base_r214_preset_sha256": "f35bbe1cb44cbaae0cb41e3e42bbfbcaec62f04cb07b0afa922260265f11e1ee",
+  "expected_r214_plus_r219_preset_sha256": "586967cfa147051fa298ca3db4e604d48200596b07868b8f52e26bb45666140f",
+  "anchor": "include_filter=\"art/native-r170-helmet/",
+  "replacement": "include_filter=\"art/native-r219-mounted/*.md,art/native-r219-mounted/*.MD,art/native-r219-mounted/*.json,art/native-r170-helmet/",
+  "original_glb_export_policy": "all_resources includes imported source resource; no duplicate raw GLB explicitly added to exported package. Native exact source raw SHA verified; expected Web remap allowed only exact imported actual source mesh/rig/material check."
+}

@@ -1,0 +1,495 @@
+{
+  "actual_godot_runtime": false,
+  "all_18_authored_roads_unchanged": true,
+  "all_282_unchanged_stock_service_distances_equal": true,
+  "all_42_flag_shortest_steps_unchanged": true,
+  "all_homes_and_spawn_positions_unchanged": true,
+  "all_prior_dry_ground_except_new_masks_connected": true,
+  "changed_stocks": [
+    {
+      "after": [
+        0,
+        -116
+      ],
+      "amount": 65,
+      "before": [
+        0,
+        -156
+      ],
+      "flag": 1,
+      "kind": 2,
+      "radius": 1
+    },
+    {
+      "after": [
+        0,
+        154
+      ],
+      "amount": 65,
+      "before": [
+        0,
+        144
+      ],
+      "flag": 6,
+      "kind": 2,
+      "radius": 1
+    }
+  ],
+  "each_home_totals": [
+    660,
+    840,
+    240
+  ],
+  "each_neutral_totals": [
+    230,
+    260,
+    85
+  ],
+  "new_manifest_sha256": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+  "new_masks_blocked": [
+    [
+      -1,
+      -116
+    ],
+    [
+      -1,
+      -115
+    ],
+    [
+      -1,
+      154
+    ],
+    [
+      -1,
+      155
+    ],
+    [
+      0,
+      -117
+    ],
+    [
+      0,
+      -116
+    ],
+    [
+      0,
+      -115
+    ],
+    [
+      0,
+      153
+    ],
+    [
+      0,
+      154
+    ],
+    [
+      0,
+      155
+    ],
+    [
+      1,
+      -117
+    ],
+    [
+      1,
+      -116
+    ],
+    [
+      1,
+      153
+    ],
+    [
+      1,
+      154
+    ]
+  ],
+  "old_manifest_sha256": "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2",
+  "old_masks_released": [
+    [
+      -1,
+      -156
+    ],
+    [
+      -1,
+      -155
+    ],
+    [
+      -1,
+      144
+    ],
+    [
+      -1,
+      145
+    ],
+    [
+      0,
+      -157
+    ],
+    [
+      0,
+      -156
+    ],
+    [
+      0,
+      -155
+    ],
+    [
+      0,
+      143
+    ],
+    [
+      0,
+      144
+    ],
+    [
+      0,
+      145
+    ],
+    [
+      1,
+      -157
+    ],
+    [
+      1,
+      -156
+    ],
+    [
+      1,
+      143
+    ],
+    [
+      1,
+      144
+    ]
+  ],
+  "old_new_stock_count": 49,
+  "rows": [
+    {
+      "actual_manifest_entry": [
+        45,
+        -115
+      ],
+      "ally_keep_direct_axial_steps": [
+        90,
+        180
+      ],
+      "authored_route_steps": [
+        46,
+        65,
+        70
+      ],
+      "home_after_all_yards": 2699,
+      "home_reached": 3065,
+      "new_flag_shortest_steps": [
+        115,
+        65,
+        45,
+        70,
+        160,
+        205,
+        250
+      ],
+      "new_iron_contact_steps_by_own_lanes": [
+        43,
+        44,
+        87
+      ],
+      "old_flag_shortest_steps": [
+        115,
+        65,
+        45,
+        70,
+        160,
+        205,
+        250
+      ],
+      "old_iron_contact_steps_by_own_lanes": [
+        43,
+        84,
+        87
+      ],
+      "opposing_counterpart_entry_direct_axial_steps": 90,
+      "own_lane_ids": [
+        2,
+        1,
+        3
+      ],
+      "reachable_dry_count": 80378,
+      "seat": 0,
+      "team": 0
+    },
+    {
+      "actual_manifest_entry": [
+        45,
+        -25
+      ],
+      "ally_keep_direct_axial_steps": [
+        90,
+        90
+      ],
+      "authored_route_steps": [
+        46,
+        65,
+        70
+      ],
+      "home_after_all_yards": 2699,
+      "home_reached": 3065,
+      "new_flag_shortest_steps": [
+        45,
+        155,
+        110,
+        65,
+        70,
+        115,
+        160
+      ],
+      "new_iron_contact_steps_by_own_lanes": [
+        43,
+        44,
+        87
+      ],
+      "old_flag_shortest_steps": [
+        45,
+        155,
+        110,
+        65,
+        70,
+        115,
+        160
+      ],
+      "old_iron_contact_steps_by_own_lanes": [
+        43,
+        44,
+        87
+      ],
+      "opposing_counterpart_entry_direct_axial_steps": 90,
+      "own_lane_ids": [
+        0,
+        3,
+        4
+      ],
+      "reachable_dry_count": 80378,
+      "seat": 1,
+      "team": 0
+    },
+    {
+      "actual_manifest_entry": [
+        45,
+        65
+      ],
+      "ally_keep_direct_axial_steps": [
+        180,
+        90
+      ],
+      "authored_route_steps": [
+        46,
+        65,
+        70
+      ],
+      "home_after_all_yards": 2699,
+      "home_reached": 3065,
+      "new_flag_shortest_steps": [
+        110,
+        245,
+        200,
+        155,
+        65,
+        45,
+        70
+      ],
+      "new_iron_contact_steps_by_own_lanes": [
+        43,
+        44,
+        87
+      ],
+      "old_flag_shortest_steps": [
+        110,
+        245,
+        200,
+        155,
+        65,
+        45,
+        70
+      ],
+      "old_iron_contact_steps_by_own_lanes": [
+        43,
+        44,
+        77
+      ],
+      "opposing_counterpart_entry_direct_axial_steps": 90,
+      "own_lane_ids": [
+        5,
+        4,
+        6
+      ],
+      "reachable_dry_count": 80378,
+      "seat": 2,
+      "team": 0
+    },
+    {
+      "actual_manifest_entry": [
+        -45,
+        -70
+      ],
+      "ally_keep_direct_axial_steps": [
+        90,
+        180
+      ],
+      "authored_route_steps": [
+        46,
+        65,
+        70
+      ],
+      "home_after_all_yards": 2699,
+      "home_reached": 3065,
+      "new_flag_shortest_steps": [
+        115,
+        65,
+        45,
+        70,
+        160,
+        205,
+        250
+      ],
+      "new_iron_contact_steps_by_own_lanes": [
+        43,
+        44,
+        87
+      ],
+      "old_flag_shortest_steps": [
+        115,
+        65,
+        45,
+        70,
+        160,
+        205,
+        250
+      ],
+      "old_iron_contact_steps_by_own_lanes": [
+        43,
+        84,
+        87
+      ],
+      "opposing_counterpart_entry_direct_axial_steps": 90,
+      "own_lane_ids": [
+        2,
+        1,
+        3
+      ],
+      "reachable_dry_count": 80378,
+      "seat": 3,
+      "team": 1
+    },
+    {
+      "actual_manifest_entry": [
+        -45,
+        20
+      ],
+      "ally_keep_direct_axial_steps": [
+        90,
+        90
+      ],
+      "authored_route_steps": [
+        46,
+        65,
+        70
+      ],
+      "home_after_all_yards": 2699,
+      "home_reached": 3065,
+      "new_flag_shortest_steps": [
+        45,
+        155,
+        110,
+        65,
+        70,
+        115,
+        160
+      ],
+      "new_iron_contact_steps_by_own_lanes": [
+        43,
+        44,
+        87
+      ],
+      "old_flag_shortest_steps": [
+        45,
+        155,
+        110,
+        65,
+        70,
+        115,
+        160
+      ],
+      "old_iron_contact_steps_by_own_lanes": [
+        43,
+        44,
+        87
+      ],
+      "opposing_counterpart_entry_direct_axial_steps": 90,
+      "own_lane_ids": [
+        0,
+        3,
+        4
+      ],
+      "reachable_dry_count": 80378,
+      "seat": 4,
+      "team": 1
+    },
+    {
+      "actual_manifest_entry": [
+        -45,
+        110
+      ],
+      "ally_keep_direct_axial_steps": [
+        180,
+        90
+      ],
+      "authored_route_steps": [
+        46,
+        65,
+        70
+      ],
+      "home_after_all_yards": 2699,
+      "home_reached": 3065,
+      "new_flag_shortest_steps": [
+        110,
+        245,
+        200,
+        155,
+        65,
+        45,
+        70
+      ],
+      "new_iron_contact_steps_by_own_lanes": [
+        43,
+        44,
+        87
+      ],
+      "old_flag_shortest_steps": [
+        110,
+        245,
+        200,
+        155,
+        65,
+        45,
+        70
+      ],
+      "old_iron_contact_steps_by_own_lanes": [
+        43,
+        44,
+        77
+      ],
+      "opposing_counterpart_entry_direct_axial_steps": 90,
+      "own_lane_ids": [
+        5,
+        4,
+        6
+      ],
+      "reachable_dry_count": 80378,
+      "seat": 5,
+      "team": 1
+    }
+  ],
+  "schema": "vc-r218-static-axial-geometry-fairness/1",
+  "source_only": true
+}

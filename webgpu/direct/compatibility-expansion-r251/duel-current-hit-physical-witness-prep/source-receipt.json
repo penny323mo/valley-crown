@@ -1,0 +1,21 @@
+{
+  "actual_aim_source_sha256": "61ad4a052ae29755f711176d1aa3dd8ea8d4db1d86c5f6bdfca68986eca88009",
+  "actual_browser": false,
+  "actual_duel_view_sha256": "8a14535659337a2721b48d7956cc5ca6c8daad2d3540c1704cffb7c0e92663ed",
+  "actual_export": false,
+  "actual_physical_phone": false,
+  "actual_runtime": false,
+  "actual_stage_pending": true,
+  "actual_static_js_parse": true,
+  "actual_static_python_compile": true,
+  "expected_r248_source_overlay_sha256": "6c2f0f58ca6eb78c9a1eaf2c44538ecbb97f6ebaaea056e028397749a512cacc",
+  "prior_actual_r243_native_loaded_proof_sha256": "87363c42222eed05288c82ba90a5258e4b4fdb1b71bacabc58b7197318ef518a",
+  "prior_actual_r246_hold_sha256": "c54cbfbf0a171b4f92c56c7d409bba2f92abe159f3ff4cd5e936c00263d29f4a",
+  "proof_policy": "Exactly one trusted current compact actor touch and one actual loaded waypoint touch, native pre/post event match <=1500ms, initial stationary current pose >=900ms, actual live direct or unique bounded projected body hit and same actor both down/up; actual native accepted selected ID and paid cargo/deposit unchanged. Independent full-route/camera/HUD screenshot capture uses original strict fresh full witnesses. Compact input uses native current exact model/epoch and actual event match, independent route publication ages logged not extra event gate; native current route identity still required.",
+  "schema": "vc-r251-duel-current-hit-physical-witness-source/1",
+  "source_files": {
+    "capture_once.py": "b2fcc337099d13fd66d064057d16ff5773c71766f47d95c6d4f99862be437d60",
+    "webgl-actual-target-witness.js": "e230a750545d50f804c0c08c48dae18e63f53ac679df7dd263bbbf246b6337fe"
+  },
+  "unchanged_loaded_model_sha256": "d2c4c6708c9ee0785a666ae00412c008ae29798a8cebe0b243dcfee0a68797bf"
+}

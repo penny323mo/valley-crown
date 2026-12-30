@@ -1,0 +1,25 @@
+{
+  "actual_base_import_receipt_sha256": "cdd21ca22b9761ffb5c901fa7e27b838a8bcdbade00423b80d964d08d4f92600",
+  "actual_base_source_receipt_sha256": "ab203b958ab66d1485d193233d5d798d5866baf173156669d01d2628a225b48e",
+  "actual_expected_concrete_script": "res://frontier_r122_cinematic_direct_title.gd",
+  "actual_r216_hold_sha256": "6d7bc079588290df726ab841aeb21457200685cc00e08965a5c98f8b079aa80d",
+  "exact_actual_base_title_script_only_previous_r209_wrong": "res://frontier_r118_spacing_records_title.gd",
+  "exact_concrete_title_script_sha256": "75bc30165b7d5bda6548f5578d6892cf8ec684a0eeea727583031726e8f59034",
+  "exact_source_title_view_sha256": "0f2e2e267774021983abbf392dff9354359408afb4754f4a38d8d14482ca97cd",
+  "fixture_sha256": "d0701b00aba6e9bfe2c15f28e253bd1366efcb1c8fca6790911727df7334001a",
+  "no_gameplay_or_route_dispatch_changes": true,
+  "prior_actual_r216_reason": "native route state hub, actual real source observation buttons empty and title_modes missing; no physical touch attempted",
+  "public": false,
+  "readback_global": "ValleyCrownR222NativeRoute",
+  "readback_schema": "vc-r222-private-native-duel-route/1",
+  "runtime": false,
+  "schema": "vc-r222-real-concrete-title-observer-source-only/1",
+  "source_delta": {
+    "frontier_r121_native_match_router.gd": {
+      "after": "cb65e4b95f4d6c32bb17767033dd96958e4853bed95138378a53b8195832629e",
+      "before": "56c5965c18506fba8e812ebb010bc5f54c61357c436006ea99dfbf0d264b2fa1"
+    }
+  },
+  "source_only": true,
+  "title_diagnostic_schema": "vc-r222-live-concrete-native-title/1"
+}

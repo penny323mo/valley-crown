@@ -1,0 +1,44 @@
+{
+  "base_actual_import_receipt_sha256": "78d5403ae96a3ab5956ba9174b8d4c1b283b7f3af8394dca3753c55e2fa11e44",
+  "base_actual_source_sha256": "8c3f6295a751aa6d083c48b28b4c1f48a8ff11501a739c7f282e15c93610a1a5",
+  "changed_source": {
+    "frontier_r82_native_environment.gd": {
+      "after": "95078e243f233e98a69c84ef2bb07a3158bf6d0521afcf8aa0cde4c33bdf0d5e",
+      "before": "6b0bc8b5c971cdc6a7c7a78d081edfd1199db767ddd3c3cbe69389081399f17c"
+    }
+  },
+  "guard_pins": {
+    "art/native-r96-forest/R107-OFFICIAL-2K-ATLAS-PROVENANCE.json": "12e1706861e12b6704cd93666804ebb90635fe90054a90569a72b7c3cf8b3e55",
+    "art/native-r96-forest/TEVY-CC0-SOURCE-CREDITS.json": "eae07c883f5d578a6fc044a70e4e5191693a0961b92cbf3bd9ff4c590d6bc71a",
+    "art/native-r96-forest/beech-bark-high-source-mips.bin": "f2ac7d7c8bf88037e5fc9d4a83cba48cba9a13abb52a854d7b3e00b5af9e90f6",
+    "art/native-r96-forest/beech-leaf-rgba8-full-mips.bin": "e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4",
+    "art/native-r96-forest/tevy-european-beech-lod2-standard.glb": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+    "frontier_r178_native_meadow_understory.gd": "93e551c2a4eb654665ef0123a3e348265381e217352962905cd9e232f7b3ac18",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r51_spacing_view.gd": "20b408f38dc22585a8191395430e80b81c0254f4655e8c13dff3d93de76c5c79",
+    "frontier_r89_native_courtyard.gd": "e52137d8d35fb6276d08f7399f3323ad86d1adb4cb1d08a7eec162cab1b3f292"
+  },
+  "medium_examples": {
+    "one_near_two_medium": 71362,
+    "two_near_zero_medium": 74228,
+    "zero_near_three_medium": 51372
+  },
+  "medium_three_tree_triangles": 17124,
+  "new_combined_near_medium_max_triangles": 74228,
+  "old_near_two_grove_max_triangles": 74228,
+  "original_normal_source_dimensions": {
+    "bark": [
+      128,
+      256
+    ],
+    "leaf": [
+      512,
+      512
+    ]
+  },
+  "prior_actual_R188_raster_sha256": "64b3ba1d1e19f36f029990b00ffdfe9d6585fb2d73d8f1f6ecfec42a7907bd87",
+  "prior_actual_R188_receipt_sha256": "d4135d65854e6bd432154af9bfd7e9daf5ce7917dc6d717b382ce4db17cdf697",
+  "schema": "vc-r200-native-medium-authored-woodland-private-source/1",
+  "scope": "Same original currently owned complete visible wood stock resource MeshInstance3D and exact original photo fallback. New separate medium tier enters 22\u201342 logical projected height, retains 18\u201346; existing near 2 original 37,114 triangles unchanged, medium 3 authored beech LOD2 trees17,124, max3 medium with exact combined old authored geometry cap. Source still existing true 2K leaf color and 1024\u00d72048 bark from same exact authored GLB UV and existing leaf512\u00d7512 and bark128\u00d7256 normal maps, no pretend universal 2K material. One native staged operation per actual process frame and no extra copies/textures. Never new stock/query/fog/blockers or actor geometry, full exact native current AABB mask guard on every install/retain. Original gameplay fallback kept; actual visual/pixels/phone not verified. No new source UID, runtime/export/Git.",
+  "source_asset_triangles": 5708
+}

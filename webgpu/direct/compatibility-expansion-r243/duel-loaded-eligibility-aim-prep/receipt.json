@@ -1,0 +1,22 @@
+{
+  "actual_arrival_only_exact_accepted_target_cell_and_cargo_provenance": true,
+  "actual_no_model_dispatch_or_hidden_data": true,
+  "actual_runtime": false,
+  "base_r241_receipt_sha256": "6621bc0cb032f28bbcb3be5761ff3b6115b0e92c901f54918db5d6eb3b3c98ea",
+  "changed_source": {
+    "frontier_r235_duel_move_aim.gd": {
+      "after": "322d88995ae6aede6e524fe5704830b8a87d0bf844025ac9104cedfed3fd3e26",
+      "before": "ab409caf2ceda3686c48234481733e198b518fc9d99a5ffa7ac56ba4c2039989"
+    }
+  },
+  "existing_resource_deposited_signal": true,
+  "native_age_limit_ms": 1500,
+  "native_selection_and_move_scope": "exact R242 human2P native eligible method only; empty normal preserved; cargo/mat/job identity compared before/after without exposing raw job; current visible/free projected target; selected loaded shown even if native ineligible",
+  "new_model_passive_loaded_stop_signal_required_for_precise_arrival": "r243_loaded_waypoint_stopped(actor_id:int,cell:Vector2i,cargo:int,material:int,job:int,native_tick:int)",
+  "public": false,
+  "readback_schema": "vc-r243-duel-current-selection-loaded-move-aim/1",
+  "requested_readback_global": "ValleyCrownR243DuelAim",
+  "schema": "vc-r243-duel-loaded-eligibility-native-observer-source-only/1",
+  "source_only": true,
+  "source_r242_loaded_manual_receipt_sha256": "753b7d4b38c2b51fa17a00a633c976e9e4fb4f7b2e8d0f409d96b97e536a0e7f"
+}

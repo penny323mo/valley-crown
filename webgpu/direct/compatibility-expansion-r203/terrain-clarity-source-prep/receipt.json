@@ -1,0 +1,89 @@
+{
+  "actual_new_asset_bytes": 0,
+  "actual_new_shader_samples": 0,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "actual_selected_gpu_mip_measured": false,
+  "actual_source_only": true,
+  "base_actual_import_receipt_sha256": "78d5403ae96a3ab5956ba9174b8d4c1b283b7f3af8394dca3753c55e2fa11e44",
+  "base_source_receipt_sha256": "9961d981822f0ae88fd7bad8c4c51b1eb529bb1e75acd2dea204372da7e0daf4",
+  "changed_source": {
+    "frontier_r106_native_cobblestone.gd": {
+      "after": "f5941dc24466290d7fe4d6a325951948a6463bf82384ac32619b593fcf7d33ad",
+      "before": "1f3096c971cb501d03a3a0e19ad35d282f5fca596e8831fc0a46e6e102c78f96",
+      "exact_shader_pin_replacements": 1,
+      "r203_ground_receipt_additive": false
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "after": "2f55a1d5095ae2a6230ef30c91638f5e980fd86220694fd6e0fbe37d22984038",
+      "before": "a2da3b614d214cfe2f166defbd1b50562be42bcb48576b030d73216439829442",
+      "exact_shader_pin_replacements": 2,
+      "r203_ground_receipt_additive": false
+    },
+    "frontier_r82_native_environment.gd": {
+      "after": "4a5f32093192aa64b647b3803528361ddb28bdbdd1a7d9aa97fb38f52b85befc",
+      "before": "6b0bc8b5c971cdc6a7c7a78d081edfd1199db767ddd3c3cbe69389081399f17c",
+      "exact_shader_pin_replacements": 3,
+      "r203_ground_receipt_additive": true
+    },
+    "frontier_r89_native_courtyard.gd": {
+      "after": "3914a473ab5599d940324f0ac470a2492acdeb0756569308c93bf4fc7992d7f9",
+      "before": "e52137d8d35fb6276d08f7399f3323ad86d1adb4cb1d08a7eec162cab1b3f292",
+      "exact_shader_pin_replacements": 1,
+      "r203_ground_receipt_additive": false
+    },
+    "frontier_v14_civic_product_district_ground.gdshader": {
+      "after": "8b909bf9b27d2d09ca765b6d9f5981b7785c70c39b26ee6508675261f2586c09",
+      "before": "d19079e3a8405a2a3ef9c983d766bab2113340ef291894b03da0fe850b3024af",
+      "exact_anchor_count": 5
+    },
+    "frontier_v14_civic_product_ground.gdshader": {
+      "after": "51d515c373a1611d0a3faeed94d26e6fbd682d1d2202b0a3dc94573dd588ec85",
+      "before": "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5",
+      "exact_anchor_count": 5
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "after": "664a7ff1c66b3c80eca830113f7f06531066c35afdb839a21c684b7face5f5d2",
+      "before": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237",
+      "exact_anchor_count": 5
+    }
+  },
+  "derivative_footprint_ratio": 0.7151515151515152,
+  "exact_shader_anchors": [
+    {
+      "after": "surface_dx*.32*1.18,surface_dy*.32*1.18",
+      "before": "surface_dx*.32*1.65,surface_dy*.32*1.65"
+    },
+    {
+      "after": "r130_dx*.41*1.18,r130_dy*.41*1.18",
+      "before": "r130_dx*.41*1.65,r130_dy*.41*1.65"
+    },
+    {
+      "after": "float road_footprint=r130_photo_filter?1.18:1.;",
+      "before": "float road_footprint=r130_photo_filter?1.65:1.;"
+    },
+    {
+      "after": "float road_footprint=r98_natural_landscape?1.18:1.;",
+      "before": "float road_footprint=r98_natural_landscape?1.65:1.;"
+    },
+    {
+      "after": "float leaf_footprint=r98_natural_landscape?1.18:1.;",
+      "before": "float leaf_footprint=r98_natural_landscape?1.65:1.;"
+    }
+  ],
+  "flags_added": [],
+  "nominal_lod_delta_log2": -0.48367916488397444,
+  "prior_actual_mature_frame_receipt_sha256": "d4135d65854e6bd432154af9bfd7e9daf5ce7917dc6d717b382ce4db17cdf697",
+  "r82_merge_anchor": {
+    "after": "\"r203_current_local_photo_footprint\":{\"schema\":\"vc-r203-native-local-source-detail-footprint/1\",\"actual_current_exact_shader_bound\":current_ground,\"local_photo_derivative_multiplier\":1.18 if current_ground else null,\"prior_multiplier\":1.65,\"broad_macro_multiplier_unchanged\":6.0,\"actual_gpu_mip_measured\":false,\"actual_raster_verified\":false},\"normal_source_pixels\":[2048,2048] if current_ground else []",
+    "before": "\"normal_source_pixels\":[2048,2048] if current_ground else []"
+  },
+  "schema": "vc-r203-native-terrain-clarity-source/1",
+  "scope": "R130 current exact visible square 4P local material sampling: reduce 1.65 expanded derivative footprint to1.18 while broad macro six unchanged; existing role/photo/normal sources exact, no sharpening postprocess, no geometry, legal/road/sight/fog/paid-court masks or simulation. Other branches unchanged. Ground receipt explicit current actual bound shader, no selected mip/raster claim.",
+  "shader_hash_substitutions": {
+    "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237": "664a7ff1c66b3c80eca830113f7f06531066c35afdb839a21c684b7face5f5d2",
+    "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5": "51d515c373a1611d0a3faeed94d26e6fbd682d1d2202b0a3dc94573dd588ec85",
+    "d19079e3a8405a2a3ef9c983d766bab2113340ef291894b03da0fe850b3024af": "8b909bf9b27d2d09ca765b6d9f5981b7785c70c39b26ee6508675261f2586c09"
+  },
+  "source_patch_sha256": "305856dd35db0df0e4900b1f13fab64c495e3080a8076bacccb784020b890dde"
+}

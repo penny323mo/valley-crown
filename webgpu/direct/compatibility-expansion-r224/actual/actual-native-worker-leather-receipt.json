@@ -1,0 +1,111 @@
+{
+  "schema": "vc-r224-actual-native-worker-leather-proof/1",
+  "actual": {
+    "actual_current_worker_detail": {
+      "authored_detail_body_triangles": 16816,
+      "cloth_normal_dimensions": [
+        1024,
+        1026
+      ],
+      "exact_native_anatomy_binds": 17,
+      "existing_native_total_binds": 20,
+      "id": 3,
+      "native_clip": "Walk",
+      "native_phase": 0.705688666666667,
+      "native_tool_triangles": 264,
+      "old_body_triangles": 5150,
+      "photographed_cloth_source_dimensions": [
+        2048,
+        2052
+      ],
+      "projected_height": 33.1653442382812,
+      "r102_actual_dye_roles": {
+        "Wool_Cream": "526e7c",
+        "Wool_Green": "b19870"
+      },
+      "r115_actual_current_optional_clothing": [],
+      "r193_actual_current_wool": [],
+      "r224_actual_current_original_leather": {
+        "actual_cache_mode": "shared_exact_R133",
+        "actual_native_physical_uv_scale": 0.29443177074073,
+        "actual_original_2k_photo_color_normal_rough": [
+          2048,
+          2048,
+          2048
+        ],
+        "actual_original_color_normal_dimensions": [
+          256,
+          256
+        ],
+        "actual_original_role_tint": "8a6446",
+        "actual_original_uv_degenerate_normal_gated": 8,
+        "actual_projected_height": 33.1653442382812,
+        "actual_same_native_body_skin_animation_tools": true,
+        "actual_source_rest_repeats": 8.49093126781848,
+        "actual_source_sha256": [
+          "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+          "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+          "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83"
+        ],
+        "actual_source_triangles": 1128,
+        "actual_source_uv_same": true,
+        "role": "Leather_Brown"
+      },
+      "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+      "same_native_skin_animation_and_body_transform": true,
+      "team": 0
+    },
+    "actual_native_raster": false,
+    "actual_native_tick": 26,
+    "actual_phone": false,
+    "actual_prebind_current_worker_candidates": [
+      {
+        "height": 33.1653442382812,
+        "id": 1
+      },
+      {
+        "height": 33.1653442382812,
+        "id": 2
+      },
+      {
+        "height": 33.1653442382812,
+        "id": 3
+      },
+      {
+        "height": 33.1653594970703,
+        "id": 4
+      },
+      {
+        "height": 33.1653747558594,
+        "id": 5
+      },
+      {
+        "height": 33.1653747558594,
+        "id": 6
+      },
+      {
+        "height": 33.1653747558594,
+        "id": 7
+      }
+    ],
+    "actual_process_frames": 11,
+    "actual_projected_height": 33.1653442382812,
+    "actual_r224_source_error": "",
+    "actual_texture_cache_mode": "shared_exact_R133",
+    "actual_worker_source_error": "",
+    "failures": [],
+    "fixture_actor": false,
+    "pass": true,
+    "public": false,
+    "schema": "vc-r224-actual-current-native-worker-leather/1",
+    "visual_quality_admitted": false
+  },
+  "actual_native_exit": 0,
+  "actual_native_log_sha256": "7d290b1dd49f69b0b45e9bab9067b3e2faa71a9cc567e7eeae6141a9f79bd679",
+  "actual_native_check_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "source_receipt_sha256": "8b9350b06e513c8625b7e4b0c1c20433354fc9335a7c1d54ed1f7ea5891ce9d5",
+  "import_receipt_sha256": "f5b73ac23a28eed047a2d5b5a24826562950397de98718867d21cbdfec1f11cd",
+  "public": false,
+  "actual_browser": false,
+  "actual_raster": false
+}

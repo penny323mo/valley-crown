@@ -1,0 +1,28 @@
+{
+  "schema": "vc-r201-four-visible-resource-frontier-source/1",
+  "base_source_receipt_sha256": "78d5403ae96a3ab5956ba9174b8d4c1b283b7f3af8394dca3753c55e2fa11e44",
+  "source_only": true,
+  "runtime": false,
+  "public": false,
+  "patches": {
+    "frontier_r51_spacing_ai.gd": {
+      "before": "85d2ded37a4bc3b85e5020dde1234f34f342439d56aa1fe9792d9a8b64767996",
+      "after": "18c93ede3ee85015eff4e40f8ea0bc3a183c11695fb57826e6dc19d089e5e257"
+    }
+  },
+  "source_ledger": {
+    "base_sha256": "8c3f6295a751aa6d083c48b28b4c1f48a8ff11501a739c7f282e15c93610a1a5",
+    "expected_sha256": "1dfec96e2fc85081ee1e39b93256ea71d567937ef84dbdd44b5be4c05418073e",
+    "count": 2565
+  },
+  "full_ledger": {
+    "base_sha256": "7923a3e565e746c9b59c35a2d41b95e2010351ec49cc05b66d00a383c2e9aae7",
+    "expected_sha256": "78a93196dc210b5ad0f60972edbe7271d202c58958b63dfe6e45cb20c6075d23",
+    "count": 3440
+  },
+  "import_ledger": {
+    "base_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+    "expected_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+    "count": 788
+  }
+}

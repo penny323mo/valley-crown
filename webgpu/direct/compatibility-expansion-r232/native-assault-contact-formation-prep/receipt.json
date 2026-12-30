@@ -1,0 +1,38 @@
+{
+  "schema": "vc-r232-native-group-assault-contact/1",
+  "status": "source only; no actual import/runtime/browser/remote",
+  "base": "/workspace/scratch/539b1a9434de/vc-r231-integrated-private-source/project",
+  "actual_audit": "R214/R231 known-ground R66 formation already assigns distinct reachable slots with role ranks and shared slowest pace. Group structure attack instead loops native attack independently; old R49 courtesy retarget excludes attack, so identical approach cells may cause hard occupancy HOLD. R232 only ordinary human 4P pure military selected group structure tap, after normal native attack accepted.",
+  "changes": [
+    {
+      "path": "frontier_r50_timber_reserved_contacts_candidate.gd",
+      "before_sha256": "cc6b3048d8598f78ed547999f611940ebe029a08773f38f1b3a6d587940249d6",
+      "after_sha256": "1bb77bce9dbfdb5a6bb682d78ee6fbb38cc28f6db8d7112f493e95a40845c027",
+      "anchor": "func _traffic_note(a:Dictionary,event:String,to:Vector2i,blocker:int=-1,detail:Dictionary={}):",
+      "addition": "# Exact 4P human group assault: ordinary native target admission first.\n# Spread approach contacts only if the same target's ordinary goal competes\n# with a current own position/goal. Real attacks, damage and range unchanged.\nfunc r232_assault_contact(seat:int,id:int,kind:String,target_id:int,shown:Callable)->bool:\n\tif not attack(seat,id,kind,target_id):return false\n\tif not r76_research_scope() or seat!=0 or kind not in [\"keep\",\"facility\",\"outpost\"]:return true\n\tvar a:Dictionary=_actor(seat,id)\n\tif a.is_empty() or a.kind==\"worker\" or a.mode!=\"attack\" or a.attack!={\"kind\":kind,\"id\":target_id}:return true\n\tvar target:Dictionary=_target(kind,target_id)\n\tif target.is_empty() or not _visible(seat,target.pos) or not bool(shown.call(target.pos)):return true\n\tvar spec:Dictionary=unit_spec(a.kind)\n\t# An actor already within its native range needs no repositioning or\n\t# loss of attack time; its current occupied cell is reserved for peers.\n\tif _attack_in_range(kind,target,spec,a.pos):return true\n\tvar reserved:Dictionary=_owned_traffic_cells(a,true)\n\tif not reserved.has(a.goal):return true\n\tvar steps:int=a.path.size()-a.cursor\n\tif steps<0 or steps>50:return true\n\tvar bound:int=mini(56,steps+6)\n\tvar limits:Dictionary={}\n\tfor p:Vector2i in _attack_land(kind,target,spec):\n\t\tif p==a.goal or reserved.has(p) or not _visible(seat,p) or not bool(shown.call(p)):continue\n\t\tif _free(p) and _attack_in_range(kind,target,spec,p):limits[p]=bound\n\tif limits.is_empty():return true\n\tvar found:Dictionary=_traffic_find(a,reserved,limits,bound)\n\t# Native pathfinder checks the model fog; also require presentation\n\t# current sight on every chosen cell before installing the courtesy path.\n\tif found.is_empty() or not limits.has(found.goal):return true\n\tif not found.cells.all(func(p):return bool(shown.call(p)) and _visible(seat,p)):return true\n\tvar before:Vector2i=a.goal\n\tvar pace:float=a.pace\n\tif _keep_path(a,found,false):\n\t\ta.pace=pace\n\t\t_traffic_note(a,\"same_assault_contact\",a.goal,-1,{\"kind\":kind,\"target\":target_id,\"previous_goal\":_traffic_cell_json(before),\"new_path_steps\":found.cells.size(),\"bounded_path_limit\":bound})\n\treturn true\n\n"
+    },
+    {
+      "path": "frontier_r51_spacing_view.gd",
+      "before_sha256": "9bcd7e12b1c10c250d2801ed2bd75e5be0c2b8ddc1d881e4cc89407a5e26fb96",
+      "after_sha256": "e034cf223d97fe18b53747c9c585939b2e2316f25d7376dfdad7710a15ed6d0a",
+      "anchor": "const R66SquadFormation=preload(\"res://frontier_r66_spacing_squad_formation.gd\")",
+      "addition": "# The ordinary contextual structure tap now spreads actual selected\n# military approaches when safe. No extra button, mode or action target.\nfunc group_attack(kind:String,target:int)->bool:\n\tif not SpacingScope.active_view(self) or match_paused or orientation_suspended or not pending.is_empty() or rally_mode or selected_group.size()<2 or selected_group.size()>64 or kind not in [\"keep\",\"facility\",\"outpost\"]:\n\t\treturn super.group_attack(kind,target)\n\tvar ids:Array=picked_units()\n\tvar chosen:Dictionary={}\n\tfor id:int in ids:\n\t\tvar a:Dictionary=sim._actor(seat,id)\n\t\tif chosen.has(id) or a.is_empty() or a.kind not in [\"spear\",\"armour\",\"horse\",\"bow\",\"siege_crew\"] or not visible_now(a.pos) or not sim._visible(seat,a.pos):\n\t\t\treturn super.group_attack(kind,target)\n\t\tchosen[id]=true\n\t# Stable ordering; earlier accepted troop goals will be seen by later\n\t# troops. Enemy actors and mixed selections retain the inherited path.\n\tids=ids.duplicate()\n\tids.sort()\n\tvar accepted:=false\n\tfor id:int in ids:\n\t\tif sim.r232_assault_contact(seat,id,kind,target,visible_now):accepted=true\n\tif accepted:\n\t\tvar cell:Vector2i\n\t\tmatch kind:\n\t\t\t\"keep\":cell=sim.players[target].keep\n\t\t\t\"facility\":cell=sim.sites[target].pos\n\t\t\t\"outpost\":cell=sim.outposts[target].pos\n\t\tshow_order_feedback(\"attack\",cell)\n\treturn accepted\n\n"
+    }
+  ],
+  "preserved": [
+    "native damage, cooldown, target, range and attack tick",
+    "ordinary worker/gather/mixed and single actor, unknown movement, enemy unit tap",
+    "existing hard occupancy, paid rules, fog and save; no new persisted fields",
+    "actual role movement and ordinary order maintained when no permitted alternative"
+  ],
+  "bounds": {
+    "group_max": 64,
+    "base_steps_max": 50,
+    "extra_steps": 6,
+    "bfs_max_steps": 56,
+    "max_extra_BFS_per_actor": 1,
+    "same_native_target": true,
+    "dual_current_visibility": true
+  },
+  "future_native_proof": "Use real paid troops and actual current hostile structure, compare ordinary duplicate goal and R232 real same-target distinct contact in legal native attack range; assert actual damage only from normal ticks, ordinary worker selection untouched. No claim all contacts can fit or actual combat success."
+}

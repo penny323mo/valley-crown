@@ -1,0 +1,55 @@
+{
+  "schema": "vc-r219-native-mounted-authored-source-overlay/1",
+  "base_exact_r214_project": "/workspace/scratch/539b1a9434de/vc-r214-integrated-private-source/project",
+  "base_actual_source_receipt_sha256": "ab203b958ab66d1485d193233d5d798d5866baf173156669d01d2628a225b48e",
+  "base_actual_import_receipt_sha256": "cdd21ca22b9761ffb5c901fa7e27b838a8bcdbade00423b80d964d08d4f92600",
+  "actual_native_current_source_pins": {
+    "frontier_mount.gd": "b67cee7b1581b8c610448e770109f111f52cdcbe6ea969328cf47154ede1410d",
+    "frontier_horse_sculpt.gd": "c37bafd042c592e167c852cd325d810f4c477e16655a075af9b792cff74d1d87",
+    "frontier_units.gd": "01cc4ca2651fcfb1eb7d8d6500cbcf980ca4440b2012a59e78d166bc7792082c",
+    "frontier_realm_unit_role_art.gd": "b765665982ff4baaf754640d97b1244a1bff078ece4dad9173e88c116fe5abf8"
+  },
+  "source_motion_audit_sha256": "ee40a2c4c4f266b42749553faaf1c924e3262c397e95976a80733c5b1c226bfe",
+  "existing_exact_source_license_closure_sha256": "afbc5969d40a3c6da1a78c46342961919b5e3f6ace8b218d92af625f751dea47",
+  "existing_source_raw_origin": "/workspace/scratch/539b1a9434de/vc-r69-startup-private-stage/assets/mounted-current/horse.glb",
+  "existing_source_original_model_sha256": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+  "source_byte_count": 3813704,
+  "source_reused_immutable_hardlink": true,
+  "source_scope": "Existing genuine original continuous authored horse body and saddle/tack mesh 10,444 tris five authored materials, one 56-bone actual creator Mesh2Motion CC0 rig and six original creator clips; embedded three actual authored 2048\u00b2 maps (not photographed or upscaled). Existing previous native cavalry is procedural ring coat and separate limb pieces + sphere rider and actual native movement/contact/weapon pose. R219 replaces only exact horse visual coat/legs/saddle old meshes when current own visible source eligibility and actual source model/rig/material/saddle gate pass; retains same actual actor/body/rider native pose and original lance/grip/selection/query/authority. Source Idle/Walk from actual observed native displacement metadata, paused source animation holds. New .62 source fit aligns rest socket to original native .99 rider with bounded actual saddle error<=.055, based on actual authored source pose audit 159 Idle/57 Walk samples. Ground support estimate from exact sampled source (not native foot contact proof). Old human rider remains native procedural, no rider upgrade or clip-equivalence claim. Source-authored saddle cloth only gets existing team hue. No borrowed protected horse source. Source-only and no runtime/import/render claim.",
+  "new_asset_bytes": 3813704,
+  "raw_source_not_duplicated_in_export": true,
+  "view_hooks_sha256": "542a6570753e72f10e3893e1f2c211533d25be4e898eb1db8cac856ac5b29c8c",
+  "preset_hooks_sha256": "2654c1f748ee0f8bfa53657927bed33384de346c527ff6cd4882904daff00e16",
+  "private_flag": "--r219-native-authored-horse-pilot",
+  "actual_runtime": false,
+  "actual_raster": false,
+  "actual_import": false,
+  "actual_phone": false,
+  "overlay_files": [
+    {
+      "path": "art/native-r219-mounted/LICENSE-MESH2MOTION-CC0.MD",
+      "sha256": "52fec1c484df708c16b4c27b2bf0d7f0d3994105c57adc4b9e6f95bcfd9de65f",
+      "bytes": 294
+    },
+    {
+      "path": "art/native-r219-mounted/MOUNTED-SOURCE-LICENSE-CLOSURE.json",
+      "sha256": "afbc5969d40a3c6da1a78c46342961919b5e3f6ace8b218d92af625f751dea47",
+      "bytes": 5288
+    },
+    {
+      "path": "art/native-r219-mounted/SOURCE-CREDITS.md",
+      "sha256": "21a7e303473579536ae921c40bac4c70b591ddd4d00b8bf99ea0495c4522b92a",
+      "bytes": 749
+    },
+    {
+      "path": "art/native-r219-mounted/original-author-horse-lod1.glb",
+      "sha256": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+      "bytes": 3813704
+    },
+    {
+      "path": "frontier_r219_native_horse_detail.gd",
+      "sha256": "7229895ab98ab16600bc77b98b89c95c1860bce69025077c1abfff3379b8c35b",
+      "bytes": 17543
+    }
+  ]
+}

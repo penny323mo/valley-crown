@@ -1,0 +1,85 @@
+{
+  "schema": "vc-r205-authentic-managed-woodlot-stump-source-recipe/1",
+  "status": "actual exact original downloaded and offline converted, source-only native import/runtime HOLD",
+  "canonical_input": "/workspace/scratch/539b1a9434de/vc-r196-integrated-field-roof-wool-helmet-private-source/project/frontier_grand_woodlot_art.gd",
+  "canonical_sha256": "d625f1ace0465e4ed45a8c86b0257cc9ee0124950abc949158a576104749139b",
+  "replacement_source": "/workspace/scratch/539b1a9434de/vc-r205-authentic-managed-stump-prep/frontier_grand_woodlot.converted.gd",
+  "replacement_sha256": "7177fddafd5b3f28c576a45ab5d0208410ca93282a4309dbe8ecb326284a9b0f",
+  "publisher_catalogue": "/workspace/scratch/539b1a9434de/vc-r102-prep/native-mature-civic-donor/tevy-models.json",
+  "publisher_catalogue_sha256": "0155e23379bd690e3556eb0c1b57eac0b3984300d85d15e1fa1376b5f256447c",
+  "source_credit_sha256": "4d8242994d36f62b8ea25a7cc6a58e34549e6b1ef78794ab9534a5f36a75574e",
+  "official_source_url": "https://tevy.dev/models/tree-stump-fresh/v1/lod1.glb",
+  "official_source_bytes": 309612,
+  "official_source_sha256": "ded677cdd1b969d5dcb195ec838d26de808796e895f700cfe797ef5889b65b7f",
+  "official_source_triangles": 2500,
+  "official_source_dimensions_m": [
+    1.147,
+    0.63,
+    1.208
+  ],
+  "license": "CC0-1.0 Tevy.dev",
+  "converter_sha256": "21e2459d561119048d37bc3f9a38f8601590cd3f5558f38eccd0703245fc2af7",
+  "converter_base_sha256": "43cce27cf3baae04420b8c192c9c69642e0ca431217e72833920c54839ec1f54",
+  "scope": "only existing depletion-state cylinder prop, preserves actual tree stock-count ceil(left/8), existing tree/cell/query/inventory/ownership/fog and paid site. Four per woodlot, max one live lot/seat existing source; at most 60000 triangles across6 all depleted, no new simulation or collider. Actual original conversion exact; actual native import and native runtime still pending. Source image sizes verified decoded. Old cylinder retained if model unavailable/mismatch. Fit at most .36 x .20 x .36, unchanged floor2.60 x 2.35 and centers \u00b1.62 \u00b1.55, one static pack resource shared. One exact 309612-byte authorized public asset download and known local offline conversion; no engine work performed.",
+  "caveat": "Actual original source map dimensions are 1024 color,320 normal,128 ORM; no 2K/whole-map quality claim. This is an exact authored 2500-triangle stump instead of 8-sided cylinder. Preserves authored root transforms using separate wrapper. Prior native import/render HOLD remains.",
+  "prior_overlay_receipt_sha256": "19b9eead25da82e26241456d197b32c51094cc163221591957e7ec7882e332ef",
+  "prior_helper_sha256": "1df41cd1d521b9290164794639256405381c7cdd46ffaa46c842d7b059392d37",
+  "actual_original": {
+    "path": "/workspace/scratch/539b1a9434de/vc-r205-authentic-managed-stump-prep/tevy-tree-stump-fresh-v1-lod1.glb",
+    "sha256": "ded677cdd1b969d5dcb195ec838d26de808796e895f700cfe797ef5889b65b7f",
+    "bytes": 309612
+  },
+  "actual_converted_asset_files": [
+    {
+      "path": "/workspace/scratch/539b1a9434de/vc-r205-authentic-managed-stump-prep/art/native-r205-woodlot/R205-ORIGINAL-SOURCE-ACQUISITION.json",
+      "destination": "art/native-r205-woodlot/R205-ORIGINAL-SOURCE-ACQUISITION.json",
+      "sha256": "07115e13c670c9adc9c695d05cab74da6172439833491f7d8e00cb5950f4ff3c",
+      "bytes": 1618
+    },
+    {
+      "path": "/workspace/scratch/539b1a9434de/vc-r205-authentic-managed-stump-prep/art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard.glb",
+      "destination": "art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard.glb",
+      "sha256": "3fa89ceb832344ff145f659416b501a4b5c94e0f2bb37f1ec16bea35e7353c97",
+      "bytes": 689644
+    },
+    {
+      "path": "/workspace/scratch/539b1a9434de/vc-r205-authentic-managed-stump-prep/art/native-r205-woodlot/tree-stump-fresh-ASSET-CONVERSION-RECEIPT.json",
+      "destination": "art/native-r205-woodlot/tree-stump-fresh-ASSET-CONVERSION-RECEIPT.json",
+      "sha256": "14d1378c2ca34561e4c3291909b4e5538585c6ebdfc0c5503fd9c3f6281ea4fe",
+      "bytes": 3113
+    },
+    {
+      "path": "/workspace/scratch/539b1a9434de/vc-r205-authentic-managed-stump-prep/art/native-r205-woodlot/tree-stump-fresh-CC0.json",
+      "destination": "art/native-r205-woodlot/tree-stump-fresh-CC0.json",
+      "sha256": "4d8242994d36f62b8ea25a7cc6a58e34549e6b1ef78794ab9534a5f36a75574e",
+      "bytes": 1679
+    }
+  ],
+  "actual_source_maps": [
+    {
+      "name": "tree_stump_fresh_lod1_normal",
+      "width": 320,
+      "height": 320,
+      "decodedRgbaSha256": "16d52dcd4eee619589e8590bacae2474ef9586aef169414ca23b3c024f22ca51",
+      "pngSha256": "65f970a6bee6bbf7613c2be29b5c739f9e17dfe286f175e0ff438ea385b12729",
+      "pngBytes": 156319
+    },
+    {
+      "name": "tree_stump_fresh_lod1_orm",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "2e33c34df65bc0f18dbba67c5d87008dd7e0e5151d177297d4653790525b1c52",
+      "pngSha256": "1084c3f7f3782bae052aa940fdff07d7b47a459eab7e9c6e5b6274d24610b0b0",
+      "pngBytes": 21304
+    },
+    {
+      "name": "tree_stump_fresh_lod1_color",
+      "width": 1024,
+      "height": 1024,
+      "decodedRgbaSha256": "221653e9d784c50b05b64d573e336317da0e3a4a14781c6bfc68fd028ec7f8f8",
+      "pngSha256": "6a314cda1462a138e772578d1040e929e6556d160f73cc9192bdcdd29f1382e0",
+      "pngBytes": 431528
+    }
+  ],
+  "actual_conversion_receipt_sha256": "14d1378c2ca34561e4c3291909b4e5538585c6ebdfc0c5503fd9c3f6281ea4fe"
+}

@@ -1,0 +1,48 @@
+--- frontier_r220_native_sky_ibl.gd
++++ frontier_r220_native_sky_ibl.gd
+@@ -4,6 +4,7 @@
+ const Scope=preload("res://frontier_r51_spacing_scope.gd")
+ const SkyShader=preload("res://frontier_r220_native_sky_ibl.gdshader")
+ const ARG="--r220-native-static-sky-ibl-private"
++const LOADING_ARG="--r252-native-sky-loading-private"
+ const AA_ARG="--r210-native-msaa2-private"
+ const PROFILE="vc-r220-native-static-hemisphere-radiance-ibl/1"
+ const MIX:=.25
+@@ -46,11 +47,35 @@
+ 	_restore("awaiting_real_native_stability" if requested() else "not_requested")
+ 	attempted=false;model_id=0
+ 
++static func loading_requested()->bool:
++	return requested() and LOADING_ARG in OS.get_cmdline_user_args()
++
++func try_loading(v,backing:Vector2i,canvas_ok:bool)->bool:
++	# Only the exact original fresh Start call, after native real model,
++	# controller, fog, camera and original light mount, before process enable.
++	# This is not active-battle instability bypass. One attempt, no fallback
++	# to R220 active-bind or rerender if the initial loading gate holds.
++	if not loading_requested() or attempted:return false
++	attempted=true
++	if not Scope.active_view(v) or v.is_processing() or v.sim.ticks!=0 or v.match_paused or v.transition_pending or v.orientation_suspended or not v.touch.positions.is_empty() or not canvas_ok:
++		reason="r252_exact_fresh_loading_scope_held";return false
++	model_id=v.sim.get_instance_id()
++	var vp:Viewport=v.get_viewport()
++	if backing.x<=0 or backing.y<=0 or backing.x*backing.y>MAX_OUTPUT_PIXELS or vp.msaa_3d!=Viewport.MSAA_DISABLED or not is_equal_approx(vp.scaling_3d_scale,1.) or vp.use_hdr_2d or vp.use_xr or vp.gui_disable_input or vp.disable_3d:
++		reason="r252_fresh_loading_budget_or_viewport_held";return false
++	queued=true;reason="r252_one_fresh_native_loading_request"
++	return commit(v)
++
++func loading_hold(reason_text:String)->void:
++	if not loading_requested():return
++	retire(reason_text)
++	attempted=true
++
+ func should_wait(v)->bool:
+-	return requested() and not attempted and Scope.active_view(v) and v.sim.ticks<MIN_NATIVE_TICK
++	return requested() and not loading_requested() and not attempted and Scope.active_view(v) and v.sim.ticks<MIN_NATIVE_TICK
+ 
+ func try_queue(v,backing:Vector2i)->bool:
+-	if not requested() or attempted or not Scope.active_view(v) or v.sim.ticks<MIN_NATIVE_TICK:return false
++	if not requested() or loading_requested() or attempted or not Scope.active_view(v) or v.sim.ticks<MIN_NATIVE_TICK:return false
+ 	attempted=true;model_id=v.sim.get_instance_id()
+ 	var viewport:Viewport=v.get_viewport()
+ 	if backing.x<=0 or backing.y<=0 or backing.x*backing.y>MAX_OUTPUT_PIXELS or viewport.msaa_3d!=Viewport.MSAA_DISABLED or not is_equal_approx(viewport.scaling_3d_scale,1.) or viewport.use_hdr_2d or viewport.use_xr:

@@ -1,0 +1,126 @@
+--- a/frontier_r51_spacing_view.gd
++++ b/frontier_r51_spacing_view.gd
+@@ -66,6 +66,14 @@
+ const R174_STARTUP_MIN_MS:=2000
+ const R174_STEADY_MAX_GAP_MS:=500
+ const R174_STAGE_DEADLINE_MS:=45000
++# R202: smaller real 3D target allocation steps. Same R161 axis/pixel cap,
++# same original post-draw stability, same native camera/input coordinates.
++const R202_QUALITY_STEPS:Array[float]=[1.05,1.15,1.25,1.30,1.40]
++var r202_late_reassessment_used:=false
++var r202_quality_prior_cap:=1.0
++var r202_late_steady_frames:int=0
++var r202_late_steady_start_ms:int=0
++var r202_late_last_frame_ms:int=0
+ var r174_quality_model:int=0
+ var r174_quality_backing:=Vector2i.ZERO
+ var r174_stage_cap:=1.0
+@@ -79,36 +87,58 @@
+ 	r174_quality_model=0;r174_quality_backing=Vector2i.ZERO;r174_stage_cap=1.0
+ 	r174_stage_started_ms=0;r174_last_frame_ms=0;r174_steady_start_ms=0;r174_steady_frames=0;r174_total_frames=0
+ 	r174_quality_reason="title_or_unmounted"
++	r202_late_reassessment_used=false;r202_quality_prior_cap=1.0
++	r202_late_steady_frames=0;r202_late_steady_start_ms=0;r202_late_last_frame_ms=0
+ func _r174_begin_stage(reason:String)->void:
+ 	r174_stage_started_ms=Time.get_ticks_msec();r174_last_frame_ms=0;r174_steady_start_ms=0;r174_steady_frames=0
+ 	r174_quality_reason=reason
+ func _r174_quality_post_draw()->void:
+ 	if not R161NativeQuality.enabled() or not _r126_quality_enabled() or r174_quality_model==0:return
+-	if not r161_high_requested or r174_stage_cap>=1.4 or r174_quality_reason in ["held_stage_deadline","target_budget_limit","promotion_deferred"]:return
++	if not r161_high_requested or r174_stage_cap>=1.4 or r174_quality_reason in ["target_budget_limit","promotion_deferred"]:return
+ 	if not SpacingScope.active_view(self) or sim.get_instance_id()!=r174_quality_model:return
+ 	var now:=Time.get_ticks_msec()
+-	if now-r174_stage_started_ms>R174_STAGE_DEADLINE_MS:
+-		r174_quality_reason="held_stage_deadline"
+-		if is_instance_valid(pause_ui) and is_instance_valid(pause_ui.quality_button):
+-			pause_ui.quality_button.text="畫質：維持目前（未達穩定）"
+-		return
+-	if r174_last_frame_ms==0 or now-r174_last_frame_ms>R174_STEADY_MAX_GAP_MS:
+-		r174_steady_start_ms=now;r174_steady_frames=0
+-	r174_last_frame_ms=now;r174_steady_frames+=1;r174_total_frames+=1
+-	if r174_steady_frames<R174_STARTUP_MIN_FRAMES or now-r174_steady_start_ms<R174_STARTUP_MIN_MS:return
+-	# Recheck exact genuine budget and input state only at a possible promotion.
+-	# A fixed-size cap retains the original canvas and official Godot mapping.
++	var late_base_reassessment:bool=r174_quality_reason=="held_stage_deadline"
++	if late_base_reassessment:
++		# Initial boot can be busy while real native art is loaded. A held base
++		# is not an allocation failure. Permit one later opportunity, ONLY if
++		# still at 1x and the SAME genuine stability gate actually becomes true.
++		# No timer retry, no forced action, no late promotion after a raised stage.
++		if r202_late_reassessment_used or not is_equal_approx(r174_stage_cap,1.0):return
++		if r202_late_last_frame_ms==0 or now-r202_late_last_frame_ms>R174_STEADY_MAX_GAP_MS:
++			r202_late_steady_start_ms=now;r202_late_steady_frames=0
++		r202_late_last_frame_ms=now;r202_late_steady_frames+=1
++		if r202_late_steady_frames<R174_STARTUP_MIN_FRAMES or now-r202_late_steady_start_ms<R174_STARTUP_MIN_MS:return
++	else:
++		if now-r174_stage_started_ms>R174_STAGE_DEADLINE_MS:
++			r174_quality_reason="held_stage_deadline"
++			r202_late_steady_frames=0;r202_late_steady_start_ms=0;r202_late_last_frame_ms=0
++			if is_instance_valid(pause_ui) and is_instance_valid(pause_ui.quality_button):
++				pause_ui.quality_button.text="畫質：維持目前（未達穩定）"
++			return
++		if r174_last_frame_ms==0 or now-r174_last_frame_ms>R174_STEADY_MAX_GAP_MS:
++			r174_steady_start_ms=now;r174_steady_frames=0
++		r174_last_frame_ms=now;r174_steady_frames+=1;r174_total_frames+=1
++		if r174_steady_frames<R174_STARTUP_MIN_FRAMES or now-r174_steady_start_ms<R174_STARTUP_MIN_MS:return
++	# Existing actual canvas and native input safety gate. No active-pointer
++	# resize, no logical viewport, light, texture LOD, or command changes.
+ 	var b:Dictionary=R161NativeQuality.read_canvas()
+ 	if b.get("schema","")!="vc-r161-native-canvas-budget/1" or int(b.get("activePointerCount",-1))!=0 or b.get("pendingResize",true):return
+ 	if _r126_actual_canvas_backing()!=r174_quality_backing:
+ 		_r126_apply_default_render_quality();return
+ 	if not bool(r126_quality_receipt.get("actual_canvas_budget_admitted",false)):return
+-	var next_cap:=1.25 if r174_stage_cap<1.25 else 1.4
+-	var next_scale:float=R161NativeQuality.select(r174_quality_backing,true,next_cap)
+-	if next_scale<=get_viewport().scaling_3d_scale and next_cap>=1.4:
++	# Choose the smallest strictly larger real scale that fits the existing
++	# exact budget. Never spend a stage on a same-size or unsupported target.
++	var next_cap:=0.0
++	var live_scale:float=get_viewport().scaling_3d_scale
++	for step:float in R202_QUALITY_STEPS:
++		if step<=r174_stage_cap+0.0001:continue
++		var selected:float=R161NativeQuality.select(r174_quality_backing,true,step)
++		if selected>live_scale+0.0001:
++			next_cap=step;break
++	if next_cap<=0.0:
+ 		r174_quality_reason="target_budget_limit";return
+-	# Defer viewport change until after the post-draw callback returns; no
+-	# underlying fence or canvas reconfiguration is forced.
++	if late_base_reassessment:r202_late_reassessment_used=true
++	r202_quality_prior_cap=r174_stage_cap
+ 	r174_stage_cap=next_cap
+ 	_r174_begin_stage("promotion_deferred")
+ 	call_deferred("_r174_promote_quality",r174_quality_model,r174_quality_backing,next_cap)
+@@ -116,11 +146,13 @@
+ 	if not SpacingScope.active_view(self) or sim.get_instance_id()!=model_id or r174_quality_model!=model_id or r174_quality_backing!=backing or r174_stage_cap!=cap or not r161_high_requested:return
+ 	var b:Dictionary=R161NativeQuality.read_canvas()
+ 	if b.get("schema","")!="vc-r161-native-canvas-budget/1" or int(b.get("activePointerCount",-1))!=0 or b.get("pendingResize",true):
+-		r174_stage_cap=1.0 if cap==1.25 else 1.25
++		r174_stage_cap=r202_quality_prior_cap
+ 		_r174_begin_stage("promotion_deferred_for_touch");return
+ 	_r126_apply_default_render_quality()
+ 	if r174_quality_model!=model_id or r174_quality_backing!=backing or r174_stage_cap!=cap:return
+ 	# A higher stage must earn its own fresh observations before the next one.
++	if get_viewport().scaling_3d_scale<=r202_quality_prior_cap+0.0001:
++		r174_quality_reason="target_budget_limit";return
+ 	_r174_begin_stage("high_target_selected" if cap>=1.4 else "intermediate_stage_selected")
+ 
+ var r126_quality_manual:bool=false
+@@ -168,6 +200,8 @@
+ 		# Deliberate native quality toggle always remains available. Re-request
+ 		# high starts a fresh bounded steady-draw admission, never a forced spike.
+ 		r174_stage_cap=1.0
++		r202_quality_prior_cap=1.0;r202_late_reassessment_used=false
++		r202_late_steady_frames=0;r202_late_steady_start_ms=0;r202_late_last_frame_ms=0
+ 		_r174_begin_stage("manual_high_requested" if r161_high_requested else "manual_standard_requested")
+ 		_r126_apply_default_render_quality()
+ 		return
+@@ -186,6 +220,8 @@
+ 	row["actual_gpu_allocation_verified"]=false
+ 	if R161NativeQuality.enabled():
+ 		row["r174_progressive_startup"]={"schema":"vc-r174-native-staged-quality/1","actual_current_model_id":str(r174_quality_model),"actual_stage_cap":r174_stage_cap,"actual_observed_native_post_draw_count":r174_total_frames,"actual_steady_post_draw_count":r174_steady_frames,"actual_stage_elapsed_ms":maxi(0,Time.get_ticks_msec()-r174_stage_started_ms) if r174_stage_started_ms>0 else 0,"actual_stage_reason":r174_quality_reason,"actual_gpu_completion_verified":false,"physical_phone_verified":false}
++	if R161NativeQuality.enabled():
++		row["r202_incremental_clarity"]={"schema":"vc-r202-native-small-step-clarity/1","actual_stage_steps":R202_QUALITY_STEPS.duplicate(),"actual_previous_stage_cap":r202_quality_prior_cap,"actual_late_reassessment_used":r202_late_reassessment_used,"actual_late_steady_post_draw_count":r202_late_steady_frames,"actual_late_steady_window_ms":maxi(0,r202_late_last_frame_ms-r202_late_steady_start_ms) if r202_late_steady_start_ms>0 else 0,"actual_original_stability_gate_preserved":true,"actual_render_target_setting":get_viewport().scaling_3d_scale,"actual_gpu_completion_verified":false,"physical_phone_verified":false}
+ 	return row
+ # R130 private native light rig. Change only the existing physical
+ # directional sun/environment after exact fresh native battle mount.

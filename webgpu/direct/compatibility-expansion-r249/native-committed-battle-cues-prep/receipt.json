@@ -1,0 +1,46 @@
+{
+  "schema": "vc-r249-native-committed-battle-cues-source/1",
+  "status": "source-only; no actual run/import/raster/remote",
+  "base": "/workspace/scratch/539b1a9434de/vc-r243-integrated-private-source/project",
+  "changes": [
+    {
+      "path": "frontier_r50_timber_reserved_contacts_candidate.gd",
+      "before_sha256": "1bb77bce9dbfdb5a6bb682d78ee6fbb38cc28f6db8d7112f493e95a40845c027",
+      "after_sha256": "154d435ea477d05673ae6603c241440e98cda83e5f9db66f409f1349a78db9d8",
+      "anchors": [
+        {
+          "before": "func _traffic_note(a:Dictionary,event:String,to:Vector2i,blocker:int=-1,detail:Dictionary={}):",
+          "after": "# Passive source for actual damage-committed unit-contact presentation.\n# Existing native simulation and target HP mechanics remain in super.\nsignal r249_unit_strike_committed(actor_id:int,target_id:int,source_tick:int,source_cell:Vector2i,target_cell:Vector2i,role:String)\nfunc _attack_tick(a:Dictionary):\n\tif not r249_unit_strike_committed.has_connections() or not r76_research_scope() or a.kind not in [\"bow\",\"spear\",\"horse\",\"armour\"] or a.attack.get(\"kind\",\"\")!=\"unit\":\n\t\tsuper._attack_tick(a);return\n\tvar target_id:int=int(a.attack.get(\"id\",-1))\n\tvar t:Dictionary=people.get(target_id,{})\n\tif t.is_empty() or t.hp<=0.:\n\t\tsuper._attack_tick(a);return\n\tvar prior_hp:float=t.hp\n\tvar source_cell:Vector2i=a.pos\n\tvar target_cell:Vector2i=t.pos\n\tvar role:String=a.kind\n\t# Native may chase, reject, cool down or deal a hit. Only a genuine\n\t# synchronous HP decrease on this exact target emits anything.\n\tsuper._attack_tick(a)\n\tif float(t.hp)<prior_hp:\n\t\tr249_unit_strike_committed.emit(int(a.id),target_id,ticks,source_cell,target_cell,role)\n\nfunc _traffic_note(a:Dictionary,event:String,to:Vector2i,blocker:int=-1,detail:Dictionary={}):"
+        }
+      ]
+    },
+    {
+      "path": "frontier_r51_spacing_view.gd",
+      "before_sha256": "2d5d8268ab4c875de99da224f6b3baa014028ca489aa478630efc12f5b400b3a",
+      "after_sha256": "3777b131aa29857cd3428849e285669e8c83c319ffeb938cbea6790c84dbc01e",
+      "anchors": [
+        {
+          "before": "func refresh(delta:float):\n\tsuper.refresh(delta)",
+          "after": "const R249BattleCues=preload(\"res://frontier_r249_native_battle_cues.gd\")\nvar r249_battle_cues=R249BattleCues.new()\nfunc refresh(delta:float):\n\tsuper.refresh(delta)\n\tr249_battle_cues.tick(self,delta)"
+        },
+        {
+          "before": "func _r53_release_landscape():\n",
+          "after": "func _r53_release_landscape():\n\tr249_battle_cues.reset()\n"
+        },
+        {
+          "before": "\t\tresult[\"native_worker_detail\"]=r83_worker_detail.receipt(self)",
+          "after": "\t\tresult[\"native_worker_detail\"]=r83_worker_detail.receipt(self)\n\t\tresult[\"r249_native_battle_cues\"]=r249_battle_cues.receipt(self)"
+        }
+      ]
+    },
+    {
+      "path": "frontier_r249_native_battle_cues.gd",
+      "before_sha256": null,
+      "after_sha256": "6a84033b6933edc701f8772aa3e9f4051c37026f405b975e84e4d3a804e8c9ae"
+    }
+  ],
+  "source_audit": "Native team battle has R67 committed infantry attack/recoil animations, mounted commit, and only watchtower projectile/contact cue; existing frontier_battle_fx.gd also used in older realm. Current R50 player unit group fight lacks actual projectile/contact cue. R249 reuses real exact native battle FX, not a new art model.",
+  "exact_existing_fx_sha256": "f69b118d92fc47aa1987533f29fdb5e7552957ecb4a89c78a031a3c7c81393bb",
+  "feature": "private opt-in --r249-native-battle-cues; current visible actual unit-v-unit damage committed only, bow post-hit tracer and spear/horse/armour contact accent. Existing 24 strikes, 0.28sec life; no structure hit cue until actual visual facade support. No direct model authority changes, no damage on approach or misses, no fake projectile collision, no hidden actor or target history. Current dual fog entire short segment revalidated every visual frame; reset on route/title and pause hides/clears. Actual visual and functional proof pending.",
+  "future_uid": "frontier_r249_native_battle_cues.gd.uid"
+}

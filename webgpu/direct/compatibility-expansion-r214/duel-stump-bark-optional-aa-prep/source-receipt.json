@@ -1,0 +1,225 @@
+{
+  "actual_base_import": true,
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_native": false,
+  "actual_new_import": false,
+  "actual_new_raw_bytes": 2109658,
+  "actual_new_source_asset_and_credit_bytes": 2131270,
+  "base": "/workspace/scratch/539b1a9434de/vc-r204-integrated-private-source/project",
+  "base_actual_import_receipt_sha256": "a0616314a576d7d46ceb9771904287d5084f08450c3c0f4707f03d4103e1f6ef",
+  "base_full_files_sha256": "8a7a1a0425a0dcfcdfec4168b62e27c2b4b8f388e4efb1e37e8cfd86208161cc",
+  "base_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "base_source_files_sha256": "5ca3a48792aec4bd1e423b66d69f79552544ffb3771611bd05be1b05fa0c9138",
+  "base_source_receipt_sha256": "a4f0f17a16a4ffd9dfb938aaee45aaf1312ee091ea3722f0952a87e2f19e0a0e",
+  "changed_source": {
+    "art/native-r205-woodlot/R205-ORIGINAL-SOURCE-ACQUISITION.json": {
+      "after": "07115e13c670c9adc9c695d05cab74da6172439833491f7d8e00cb5950f4ff3c",
+      "before": null,
+      "bytes": 1618,
+      "from": "vc-r205-authentic-managed-stump-prep/art/native-r205-woodlot/R205-ORIGINAL-SOURCE-ACQUISITION.json"
+    },
+    "art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard.glb": {
+      "after": "3fa89ceb832344ff145f659416b501a4b5c94e0f2bb37f1ec16bea35e7353c97",
+      "before": null,
+      "bytes": 689644,
+      "from": "vc-r205-authentic-managed-stump-prep/art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard.glb"
+    },
+    "art/native-r205-woodlot/tree-stump-fresh-ASSET-CONVERSION-RECEIPT.json": {
+      "after": "14d1378c2ca34561e4c3291909b4e5538585c6ebdfc0c5503fd9c3f6281ea4fe",
+      "before": null,
+      "bytes": 3113,
+      "from": "vc-r205-authentic-managed-stump-prep/art/native-r205-woodlot/tree-stump-fresh-ASSET-CONVERSION-RECEIPT.json"
+    },
+    "art/native-r205-woodlot/tree-stump-fresh-CC0.json": {
+      "after": "4d8242994d36f62b8ea25a7cc6a58e34549e6b1ef78794ab9534a5f36a75574e",
+      "before": null,
+      "bytes": 1679,
+      "from": "vc-r205-authentic-managed-stump-prep/art/native-r205-woodlot/tree-stump-fresh-CC0.json"
+    },
+    "art/native-r96-forest/R208-BARK-NORMAL-ORIGINAL-CC0.json": {
+      "after": "4859a12bbedeb6be19100945570f85e219f0134cd511eebfe56f2e214eea4d91",
+      "before": null,
+      "bytes": 15202,
+      "from": "vc-r208-authentic-bark-normal-prep/art/native-r96-forest/R208-BARK-NORMAL-ORIGINAL-CC0.json"
+    },
+    "art/native-r96-forest/beech-bark-normal-original-mips.bin": {
+      "after": "11963f45e633f98dbbe413ef0e8c5ccf61d76bb32b96a7e4105fb6c82c8b723c",
+      "before": null,
+      "bytes": 708001,
+      "from": "vc-r208-authentic-bark-normal-prep/art/native-r96-forest/beech-bark-normal-original-mips.bin"
+    },
+    "art/native-r96-forest/spruce-bark-normal-original-mips.bin": {
+      "after": "ff2e23902c9ee8c16d9b79ed625f7bbdc2d5b6555dc4c95531d2c3af148616dc",
+      "before": null,
+      "bytes": 712013,
+      "from": "vc-r208-authentic-bark-normal-prep/art/native-r96-forest/spruce-bark-normal-original-mips.bin"
+    },
+    "export_presets.cfg": {
+      "after": "f35bbe1cb44cbaae0cb41e3e42bbfbcaec62f04cb07b0afa922260265f11e1ee",
+      "before": "a09249de55139eeee5dbccbbbd2ef66d99ef281fdd238632e6fe11ace7e340f3",
+      "bytes": 4515,
+      "from": "vc-r211-authentic-stump-bark-verge-integration-prep/export_presets.cfg"
+    },
+    "frontier_grand_woodlot_art.gd": {
+      "after": "7177fddafd5b3f28c576a45ab5d0208410ca93282a4309dbe8ecb326284a9b0f",
+      "before": "d625f1ace0465e4ed45a8c86b0257cc9ee0124950abc949158a576104749139b",
+      "bytes": 6284,
+      "from": "vc-r205-authentic-managed-stump-prep/frontier_grand_woodlot.converted.gd"
+    },
+    "frontier_r121_native_match_router.gd": {
+      "after": "56c5965c18506fba8e812ebb010bc5f54c61357c436006ea99dfbf0d264b2fa1",
+      "before": "b1663f57f9c48bd73df7baffbfd30ad292ea755d2894d7720b0354b65335eb42",
+      "bytes": 13439,
+      "from": "vc-r209-private-duel-web-route-prep/overlay/frontier_r121_native_match_router.gd"
+    },
+    "frontier_r178_native_meadow_understory.gd": {
+      "after": "83718aa790604670e7b435bf90442584bade77605b609840a2d85c4726f7f178",
+      "before": "93e551c2a4eb654665ef0123a3e348265381e217352962905cd9e232f7b3ac18",
+      "bytes": 18491,
+      "from": "vc-r207-native-opening-woodland-verges-prep/frontier_r178_native_meadow_understory.gd"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "0f2e2e267774021983abbf392dff9354359408afb4754f4a38d8d14482ca97cd",
+      "before": "4671b9bf1e092a36d64df4ca1b77954dff964afc328031942e891efaa1d269c0",
+      "bytes": 71916,
+      "from": "vc-r210-native-bounded-msaa2-prep/frontier_r51_spacing_view.gd"
+    },
+    "frontier_r53_spacing_district_contact.gd": {
+      "after": "d355590c690fd4b34d3e330b0362c64d30512b828c25d247688c61e4e570df39",
+      "before": "8f45fb89090f84487786e7f6e994415c732c088b6f1dae463608c1e23d7a9c8b",
+      "bytes": 19561,
+      "from": "vc-r207-native-opening-woodland-verges-prep/frontier_r53_spacing_district_contact.gd"
+    },
+    "frontier_r82_native_environment.gd": {
+      "after": "1b2296308a02a3995d2ac9bd2dbc6513de3558fe7ef2427c35eae37cee4f1c70",
+      "before": "4c68bf1027c8482e02aebb85bda748149f056bb6809243f582c8e8c76d906ecf",
+      "bytes": 53288,
+      "from": "vc-r208-authentic-bark-normal-prep/frontier_r82_native_environment.medium-receipt.gd"
+    }
+  },
+  "expected_extracted_png_decoded_rgba": {
+    "art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_color.png": {
+      "decodedRgbaSha256": "221653e9d784c50b05b64d573e336317da0e3a4a14781c6bfc68fd028ec7f8f8",
+      "height": 1024,
+      "name": "tree_stump_fresh_lod1_color",
+      "pngBytes": 431528,
+      "pngSha256": "6a314cda1462a138e772578d1040e929e6556d160f73cc9192bdcdd29f1382e0",
+      "width": 1024
+    },
+    "art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_normal.png": {
+      "decodedRgbaSha256": "16d52dcd4eee619589e8590bacae2474ef9586aef169414ca23b3c024f22ca51",
+      "height": 320,
+      "name": "tree_stump_fresh_lod1_normal",
+      "pngBytes": 156319,
+      "pngSha256": "65f970a6bee6bbf7613c2be29b5c739f9e17dfe286f175e0ff438ea385b12729",
+      "width": 320
+    },
+    "art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_orm.png": {
+      "decodedRgbaSha256": "2e33c34df65bc0f18dbba67c5d87008dd7e0e5151d177297d4653790525b1c52",
+      "height": 128,
+      "name": "tree_stump_fresh_lod1_orm",
+      "pngBytes": 21304,
+      "pngSha256": "1084c3f7f3782bae052aa940fdff07d7b47a459eab7e9c6e5b6274d24610b0b0",
+      "width": 128
+    }
+  },
+  "expected_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_new_import_uid_records": 4,
+  "expected_new_uid_sidecars": [],
+  "expected_postimport_import_additions": [
+    ".godot/imported/tevy-tree-stump-fresh-lod1-standard.glb-33b329ba86ea79e65b779948dfc22002.md5",
+    ".godot/imported/tevy-tree-stump-fresh-lod1-standard.glb-33b329ba86ea79e65b779948dfc22002.scn",
+    ".godot/imported/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_color.png-e2747186bdf101e3a12c661bd8df47d7.ctex",
+    ".godot/imported/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_color.png-e2747186bdf101e3a12c661bd8df47d7.md5",
+    ".godot/imported/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_normal.png-c5ae6ca5f754d8627d919fba048c5ea1.ctex",
+    ".godot/imported/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_normal.png-c5ae6ca5f754d8627d919fba048c5ea1.md5",
+    ".godot/imported/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_orm.png-a3838eadbfc054b2d14956031b37ccb4.ctex",
+    ".godot/imported/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_orm.png-a3838eadbfc054b2d14956031b37ccb4.md5"
+  ],
+  "expected_postimport_import_count": 796,
+  "expected_postimport_source_additions": [
+    "art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard.glb.import",
+    "art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_color.png",
+    "art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_color.png.import",
+    "art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_normal.png",
+    "art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_normal.png.import",
+    "art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_orm.png",
+    "art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard_tree_stump_fresh_lod1_orm.png.import"
+  ],
+  "expected_postimport_source_count": 2586,
+  "expected_pre_import_full_count": 3454,
+  "expected_pre_import_full_files_sha256": "75d556e179973275bb3b38e2869a5775d4da495df1eb424a2b418885c8647603",
+  "expected_pre_import_import_count": 788,
+  "expected_pre_import_source_count": 2579,
+  "expected_source_files_sha256": "f6373b80157bf53d814b58bcd75b58a581f3642119ea5628ec9aa8089c6ffd14",
+  "future_import_note": "Exact 4.6.3 importer names and 7 source sidecars /8 cache entries predicted by existing importer naming; actual output required, no invented UID. All 788 old imports/source retained, new extracted pixels must match actual conversion receipt. Actual imported resource dimensions and path identity still need native runtime. R207 exact two disjoint helper changes included; all original guard pins verified against R204, R208 forwarded R82 guard only after exact ground shader-pin, native binding function and current/fog/near geometry code equality checks.",
+  "native_admitted": [
+    2,
+    4,
+    6
+  ],
+  "new_immutable_raw": {
+    "art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard.glb": {
+      "after": "3fa89ceb832344ff145f659416b501a4b5c94e0f2bb37f1ec16bea35e7353c97",
+      "before": null,
+      "bytes": 689644,
+      "from": "vc-r205-authentic-managed-stump-prep/art/native-r205-woodlot/tevy-tree-stump-fresh-lod1-standard.glb"
+    },
+    "art/native-r96-forest/beech-bark-normal-original-mips.bin": {
+      "after": "11963f45e633f98dbbe413ef0e8c5ccf61d76bb32b96a7e4105fb6c82c8b723c",
+      "before": null,
+      "bytes": 708001,
+      "from": "vc-r208-authentic-bark-normal-prep/art/native-r96-forest/beech-bark-normal-original-mips.bin"
+    },
+    "art/native-r96-forest/spruce-bark-normal-original-mips.bin": {
+      "after": "ff2e23902c9ee8c16d9b79ed625f7bbdc2d5b6555dc4c95531d2c3af148616dc",
+      "before": null,
+      "bytes": 712013,
+      "from": "vc-r208-authentic-bark-normal-prep/art/native-r96-forest/spruce-bark-normal-original-mips.bin"
+    }
+  },
+  "new_runtime": false,
+  "ordinary_four_and_private_duel_launch_flags": [
+    "--r126-native-quality-private",
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot",
+    "--r140-armored-chainmail-pilot",
+    "--r145-armored-woven-pilot",
+    "--r148-native-continue-private",
+    "--r159-archer-wool-private",
+    "--r161-native-clarity-private",
+    "--r170-armored-helmet-pilot",
+    "--r193-worker-wool-pilot",
+    "--r199-armored-stitched-garment-pilot"
+  ],
+  "original_public_web_admitted": [
+    4
+  ],
+  "private_default_four": true,
+  "private_web_admitted": [
+    2,
+    4
+  ],
+  "public": false,
+  "r209_dedicated_fallback_receipt_sha256": "97fe0ba9f7735b28c4821aef6472d85344effa070b715535c68824d2f3bebd3d",
+  "r209_dedicated_fallback_unchanged": true,
+  "r210_default_off": true,
+  "r210_optional_explicit_private_flag": "--r210-native-msaa2-private",
+  "r210_scope": "exact native 4P only; optional separate genuine GPU witness; no 2P AA admission, no automatic flag, no simultaneous SSAA",
+  "r210_separate_observation_witness": {
+    "path": "vc-r210-native-bounded-msaa2-prep/webgl-msaa2-actual-target-witness.js",
+    "sha256": "16760bf9ed587947e4adc1a594217eb384a0d587ceaf36a10afc6167f3357186"
+  },
+  "schema": "vc-r214-source-only-duel-authentic-art-optional-aa-integration/1",
+  "scope": "R211 actual authored art/provenance + exact R209 distinct private native 2P route + R210 optional native 4P 2x edge AA source; default current R204 11 flags, no public admission or new runtime proof; R209 fallback remains separate. No new model, save, native authority or Web command host.",
+  "source_component_receipt_pins": {
+    "vc-r204-integrated-2k-woodland-strategy-prep/source-receipt.json": "b761cc826de6e0f6af47324d0c24c81948fa67a09b9d18e45e627370cb84fe26",
+    "vc-r205-authentic-managed-stump-prep/actual-converted-source-receipt.json": "3d439cc4384c17249b79aee72d6aca81a77897500b6adcb72ba2a20f6b2ef427",
+    "vc-r207-native-opening-woodland-verges-prep/receipt.json": "889fda0f0df2b21631629db28a5d9334624be636508d3cc931e079e4e6f63caa",
+    "vc-r208-authentic-bark-normal-prep/source-receipt-medium.json": "bf72e943d9802eb2a61ce59ef84568abadeb34072333e5073d130669e3f0f164",
+    "vc-r209-private-duel-web-route-prep/source-receipt.json": "97fe0ba9f7735b28c4821aef6472d85344effa070b715535c68824d2f3bebd3d",
+    "vc-r210-native-bounded-msaa2-prep/source-receipt.json": "943071c3008b98e7e1a3201a7a6b01989531c1f793d453698565fc9617ec9243",
+    "vc-r211-authentic-stump-bark-verge-integration-prep/source-receipt.json": "1349f9a2fdb1dc156a838d6728fd44fbee411128fcbad4f6d1382f17c5e23932"
+  }
+}

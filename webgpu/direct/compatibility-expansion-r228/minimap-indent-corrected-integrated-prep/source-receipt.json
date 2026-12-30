@@ -1,0 +1,200 @@
+{
+  "R219_scope": {
+    "raw_source_bytes": 3813704,
+    "reason": "exact GLB embedded texture extraction/import cache/UID expectations require separate qualification; no source/art/flag silently included",
+    "separate_next_cycle": "R227 after actual R223 source",
+    "source_receipt_sha256": "e29fa09c119f7df2038bbf15714603b5395a77db8f578f963ed3ab29e52f9315"
+  },
+  "aa_and_ibl_default_off": true,
+  "actual_base_import": true,
+  "actual_browser": false,
+  "actual_corrected_targeted_parser_exit": 0,
+  "actual_corrected_targeted_parser_pass_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_expected_new_source_sidecars": [
+    "frontier_r212_native_keep_logistics.gd.uid",
+    "frontier_r220_native_sky_ibl.gd.uid",
+    "frontier_r220_native_sky_ibl.gdshader.uid"
+  ],
+  "actual_export": false,
+  "actual_native": false,
+  "actual_new_import": false,
+  "actual_raster": false,
+  "actual_targeted_parser_fail_sha256": "f548e37d93023e28795f19d1c2bcfdf7fdc051dc1d8a109f4e43333697939c36",
+  "base": "/workspace/scratch/539b1a9434de/vc-r214-integrated-private-source/project",
+  "base_actual_import_receipt_sha256": "cdd21ca22b9761ffb5c901fa7e27b838a8bcdbade00423b80d964d08d4f92600",
+  "base_full_files_sha256": "7ece37d57633174de35c719da29dc4b25d4fbfb5580b53edc55486869d1c0dfc",
+  "base_import_files_sha256": "692fa62942367b391ceb8af7af24e3d8e1ee5ffbd8f79b031861dc77a01558fa",
+  "base_source_files_sha256": "7b23ca673b3bbf1a75f3c99db0e84c22b4b06598f322060f53ec03eeb956b008",
+  "base_source_receipt_sha256": "ab203b958ab66d1485d193233d5d798d5866baf173156669d01d2628a225b48e",
+  "changed_source": {
+    "candidate-layout-balanced-r218.json": {
+      "after": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+      "before": null,
+      "bytes": 84914,
+      "from": "vc-r218-six-fair-frontier-access-prep/candidate-layout-balanced-r218.json"
+    },
+    "frontier_r121_native_match_router.gd": {
+      "after": "cb65e4b95f4d6c32bb17767033dd96958e4853bed95138378a53b8195832629e",
+      "before": "56c5965c18506fba8e812ebb010bc5f54c61357c436006ea99dfbf0d264b2fa1",
+      "bytes": 17156,
+      "from": "vc-r222-native-real-title-route-observer-prep/overlay/frontier_r121_native_match_router.gd"
+    },
+    "frontier_r134_existing_r50_ridges.gd": {
+      "after": "0affd7b93ea07d3151fc777b7d0e3e9006af7d002e64d39386cb57132ec5d327",
+      "before": "5ad7b86b011cd074d93dfc55697f2235c0447f9de2f66a86d50dd299abeefbe7",
+      "bytes": 22083,
+      "from": "vc-r213-native-ridge-authentic-outcrop-prep/frontier_r134_existing_r50_ridges.final.gd"
+    },
+    "frontier_r135_parallel_growth.gd": {
+      "after": "22b89c7387c972846322f8386251f5ab5d9b815cc9a6fc54d50e5c864db6a259",
+      "before": "b36c788f6a747b90477012e908a567620cffa52d843d1c9900c63575e0fbc1a4",
+      "bytes": 2593,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_r135_parallel_growth.gd"
+    },
+    "frontier_r212_native_keep_logistics.gd": {
+      "after": "a855709e96e216c33c898e0f143c1ad16d80331840bb708f27e5ff57ddda2517",
+      "before": null,
+      "bytes": 14840,
+      "from": "vc-r212-native-owned-keep-logistics-prep/frontier_r212_native_keep_logistics.gd"
+    },
+    "frontier_r220_native_sky_ibl.gd": {
+      "after": "0f7214e8d2c89fdfb3adf403740f4ab89e4c34f25a48a77275956134f3fbea89",
+      "before": null,
+      "bytes": 8225,
+      "from": "vc-r220-native-static-sky-ibl-prep/frontier_r220_native_sky_ibl.gd"
+    },
+    "frontier_r220_native_sky_ibl.gdshader": {
+      "after": "b6a2989fee107b1f0b232a02019058d33136f716d509d854b9ead555e9a2b4b6",
+      "before": null,
+      "bytes": 777,
+      "from": "vc-r220-native-static-sky-ibl-prep/frontier_r220_native_sky_ibl.gdshader"
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "after": "2f3dec8ea9f135d4f46b65251349ec3954684b8bd787a96cc8450509d007b135",
+      "before": "795698f4750166820fff2c4ee7bd4824a4e6ef84894aab4978a0c5dbc3d5a8ec",
+      "bytes": 35284,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_r46_parallel_fronts_ai.gd"
+    },
+    "frontier_r46_parallel_fronts_private.gd": {
+      "after": "75d6b4d79eb794ad40f92e3d5e2e04e6c5d03f95092c6d3a12d0a3a559a590cc",
+      "before": "863f4bf68457012371e11bdae9156d36991ad8234584c3724b506a2fa4e93fa8",
+      "bytes": 1320,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_r46_parallel_fronts_private.gd"
+    },
+    "frontier_r46_parallel_fronts_scope.gd": {
+      "after": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+      "before": "9cb48b328d3ead91e56aabe8dc83e94e8093ccbd21fddcc9f24dbf591813fa1a",
+      "bytes": 2300,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_r46_parallel_fronts_scope.gd"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "90c18a33b498bb24265f107f9bc5b3a5b3f442e6d016779b60d58f621f3230ef",
+      "before": "e5d69dee8979db69ab69d7b3e343082c76dc50ca446b89895143cfa3d05e6789",
+      "bytes": 22827,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_r46_parallel_fronts_view.gd"
+    },
+    "frontier_r46_parallel_render_bridge.gd": {
+      "after": "5f87c7616b81fcde694a60a6da2b422f7ddfce8cf2567f7df5ddda58380e971c",
+      "before": "cfc3f4db2458e7a379bc38cc0750a0ec8cb6f7eed8f6388d710544af5ee5ffae",
+      "bytes": 4542,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_r46_parallel_render_bridge.gd"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "9bcd7e12b1c10c250d2801ed2bd75e5be0c2b8ddc1d881e4cc89407a5e26fb96",
+      "before": "0f2e2e267774021983abbf392dff9354359408afb4754f4a38d8d14482ca97cd",
+      "bytes": 74524,
+      "composition": {
+        "R217_after": "9cd6e5b65bef6b804048abe1b370d069f2f3deff66169f2d42e985f1dce9b4f6",
+        "R220_exact_forward": "9bcd7e12b1c10c250d2801ed2bd75e5be0c2b8ddc1d881e4cc89407a5e26fb96"
+      },
+      "from": "vc-r220-native-static-sky-ibl-prep/r217-forward-view.gd"
+    },
+    "frontier_team_minimap.gd": {
+      "after": "b8ef2b13e2001d795f6eeab7b1f343d8707e998e5c8658b0ac1f692a6d09613d",
+      "before": "84e0fb0acc37185e2a6e26a9091cad1edd5c45a3065b8253f37936641e9dac2d",
+      "bytes": 18893,
+      "correction_of_R223_after": "e0dc6b1200a63d8e5fd1da2f474642d7538229a72b2293c1687912ac60c4226b",
+      "from": "vc-r226-minimap-parse-correction-prep/frontier_team_minimap.gd",
+      "only_five_indentation_lines": [
+        199,
+        200,
+        201,
+        202,
+        203
+      ]
+    },
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": {
+      "after": "fd05f957fd6c5b715d0abb098571b118232dcb4ca1bcb5b21c19558baa3894bd",
+      "before": "d4ff2b68423886fb778464993f87bf66067058110038f37bfec0d12e66f0523a",
+      "bytes": 10617,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_v45_civic_parallel_fronts_geometry_candidate.gd"
+    },
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": {
+      "after": "ddb7eae015f427b13baeab450c44f5803439dc02976aeb124a85bc6f36b7d840",
+      "before": "7334a44ed8910cfa17f01a56d9756eb743392e71befc0ec2404043b8cad70fcc",
+      "bytes": 13216,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_v45_civic_parallel_fronts_match_candidate.gd"
+    }
+  },
+  "exact_only_correction": "five leading indentation lines in existing R221 minimap read-only receipt, content/semantics unchanged",
+  "expected_import_files_sha256": "692fa62942367b391ceb8af7af24e3d8e1ee5ffbd8f79b031861dc77a01558fa",
+  "expected_postimport_import_count": 796,
+  "expected_postimport_source_count": 2593,
+  "expected_pre_import_full_count": 3474,
+  "expected_pre_import_full_files_sha256": "cf0491490cb57b34291fa8c6f3cc38b58ff4926c8839118f5cf899bdfeaba0a7",
+  "expected_pre_import_import_count": 796,
+  "expected_pre_import_source_count": 2590,
+  "expected_source_files_sha256": "886cc6257d539e40827b143f0ad13f19a5f13420e1d26c7f7b6c8658e2bba552",
+  "native_default_admitted": [
+    2,
+    4,
+    6
+  ],
+  "new_immutable_raw": {},
+  "no_new_web_admission": true,
+  "optional_aa_and_ibl_mutually_exclusive": true,
+  "optional_four_aa_flag": "--r210-native-msaa2-private",
+  "optional_four_ibl_flag": "--r220-native-static-sky-ibl-private",
+  "ordinary_private_launch_flags": [
+    "--r126-native-quality-private",
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot",
+    "--r140-armored-chainmail-pilot",
+    "--r145-armored-woven-pilot",
+    "--r148-native-continue-private",
+    "--r159-archer-wool-private",
+    "--r161-native-clarity-private",
+    "--r170-armored-helmet-pilot",
+    "--r193-worker-wool-pilot",
+    "--r199-armored-stitched-garment-pilot"
+  ],
+  "original_public_web_admitted": [
+    4
+  ],
+  "prior_R223_hold_receipt_sha256": "5c563ca998256a5e640d8059bcfcc0f9e0a478e4fd466141c21b9a29317ecdf8",
+  "prior_R223_raw_import_sha256": "4f4c58ec5d609867b7218b4e27e80e6d0df358d0f120c014a6e299d6c15d3638",
+  "private_native_direct_six_variant_flag": "--r218-native-six-balanced-ore",
+  "private_web_admitted": [
+    2,
+    4
+  ],
+  "public": false,
+  "schema": "vc-r228-five-line-minimap-indent-corrected-source/1",
+  "scope": "Distinct R228 exact R223 correction, all original 16 overlay paths except five-line tab indentation identical, new actual full import required. R219 remains separate.",
+  "source_component_receipt_pins": {
+    "vc-r102-fair-six-native-proof/actual-native-receipt.json": "b9194a81f5edbbdd1d4780292af54d51f941afa314bf56f9f5925b47c3596a92",
+    "vc-r212-native-owned-keep-logistics-prep/receipt.json": "4b43b9602b0eba97ccc44488da9e0980024482333dc14a83332b5c42a60c85b1",
+    "vc-r213-native-ridge-authentic-outcrop-prep/final-receipt.json": "b6929f03d781b3bf86d106a1901af1f32fc21b02cdf9a53922f6fc69e3db479d",
+    "vc-r214-duel-stump-bark-optional-aa-prep/source-receipt.json": "7cccddcd6954cba25a98eae75a6e909d6b83ad71dbd8c8179f42038a7f7082b4",
+    "vc-r216-native-duel-physical-browser-proof/receipt.json": "6d7bc079588290df726ab841aeb21457200685cc00e08965a5c98f8b079aa80d",
+    "vc-r217-keep-logistics-ridge-source-prep/source-receipt.json": "98da633ead5845df3beaa039b26deb2cc6129eef7e61813f4d7ccc826102fcef",
+    "vc-r218-six-fair-frontier-access-prep/source-receipt.json": "69f5abe64513d2380255dd1a1694930f5f586323e11f346ea621606d33742055",
+    "vc-r218-six-fair-frontier-access-prep/static-audit.json": "986fce8aea8a24ca2f09c0ae73ec097ac57cd6ba7c87748db732b87305d1a05e",
+    "vc-r220-native-static-sky-ibl-prep/source-receipt.json": "2ef0091fff55fa1367d41faafb260faa3e8856575f75a70f0d27a65129b60fad",
+    "vc-r221-native-strategic-atlas-readability-prep/receipt.json": "0db3e8839f61f0e0b10ed41a5658122cfa8f890b528d3e665ed8de0301e1b4d7",
+    "vc-r222-native-real-title-route-observer-prep/receipt.json": "df8ff86742dbdb7146d2355b1dcbadc2a8097226386dd5f8b57411794d548a17",
+    "vc-r223-integrated-private-source/actual-import-HOLD-receipt.json": "5c563ca998256a5e640d8059bcfcc0f9e0a478e4fd466141c21b9a29317ecdf8",
+    "vc-r223-private-integrated-native-prep/source-receipt.json": "c50d910f65ef2e56242e9d94b662207977061b16fcc08cb052323c8fa24ebfa3",
+    "vc-r226-minimap-parse-correction-prep/receipt.json": "188543e7537cd247b3198e21f41a211ebee811d22db5d30a38f887443082ce43"
+  }
+}

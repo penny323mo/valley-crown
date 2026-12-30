@@ -1,0 +1,25 @@
+{
+  "actual_browser_by_source_agent": false,
+  "actual_current_import_receipt_sha256": "607bdf399e71eb0049ceb07370759fbd82777ca36fcf244188c376ca3e4450c5",
+  "actual_current_pack_sha256": "fc48896b217386af213138d194b388e2408b62ebc1551fa61023f5ef72c358ac",
+  "actual_current_source_receipt_sha256": "b0881ebb1c7577e43c6cde7322fb9e18f0fca5d21207f9b381f4472200fc2d2c",
+  "actual_export_reused": true,
+  "actual_gpu_sample_contribution_claimed": false,
+  "actual_previous_stage_sha256": "aa235c9614e6f339afe74af5b75b58a487ea6af3e1fd510902556dd21834131c",
+  "actual_runtime_by_source_agent": false,
+  "actual_stage_receipt_sha256": "faae5be19d541c2b7a42b5961fe30120d5e2ad423588a7298028539ed2c45624",
+  "one_actual_title_tap_then_one_raster_if_IBL_qualified": true,
+  "private": true,
+  "public": false,
+  "schema": "vc-r250-private-native-ibl-optin-and-raster-witness-source/1",
+  "source_files": {
+    "build_capture.py": "7c5ac5a28c6ead08893355a2c7c2bc90b4458126d6d5d5d3484dfcb6ddde18b8",
+    "capture_once.py": "0e2f0b3c9f093ffb0bfd8c76e4231575f480d0185028f3b427185c6b1c1f5b4b",
+    "frozen-pins.json": "fc21a761b038d162b1bd12767510fb7241e67eaf74625db511a32d8e4185dbeb",
+    "ibl-gate.js": "9be7c71b0fc96966fbdd3e431ce097b642c733ab5ce08dc92de494efeea3d98c",
+    "seal_witness_pins.py": "d180569313951e1f475fb8b3c4578c0c0e88e210f6f67f5138e167e9d8485ee3",
+    "stage_once.py": "3c8636e17f6b27c50b99a34881264e0945143e1b6d672705030ad865db145f85",
+    "webgl-actual-cubemap-use-witness.js": "c540add59396b786504399531a096d844adeaf6918d0d54bd2ab28ca589ef7b5",
+    "webgl-actual-target-witness.js": "e230a750545d50f804c0c08c48dae18e63f53ac679df7dd263bbbf246b6337fe"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "R203_R207_R208_preserved": true,
+  "actual_road_shape_no_changes": true,
+  "atomic_shader_pin_replacement_all_four": true,
+  "base_actual_import_receipt_sha256": "cdd21ca22b9761ffb5c901fa7e27b838a8bcdbade00423b80d964d08d4f92600",
+  "changed_source": {
+    "frontier_r106_native_cobblestone.gd": {
+      "after": "07dbc8cf69965dd979db75d7d8b47cfed503f28da9db8562a4001899fe7ee51b",
+      "before": "f5941dc24466290d7fe4d6a325951948a6463bf82384ac32619b593fcf7d33ad"
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "after": "6909bcb6ba0190017ac2c345cf731393e9dd0ac40585eb4584d5ed0830e62feb",
+      "before": "2f55a1d5095ae2a6230ef30c91638f5e980fd86220694fd6e0fbe37d22984038"
+    },
+    "frontier_r82_native_environment.gd": {
+      "after": "6586a1cb42bb30531c8cc13b84af24953a991a5ca0759cb9e47ee534a783eee8",
+      "before": "1b2296308a02a3995d2ac9bd2dbc6513de3558fe7ef2427c35eae37cee4f1c70"
+    },
+    "frontier_r89_native_courtyard.gd": {
+      "after": "dcc75ce49c4cd283eefc2b578dcf8cd16645e7c674d39bf570ad5ae477cdb94d",
+      "before": "3914a473ab5599d940324f0ac470a2492acdeb0756569308c93bf4fc7992d7f9"
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "after": "3ad12d57b6aed5e136c60e33656bccdbff37f87fe543f8983021aa01eaeaa53e",
+      "before": "664a7ff1c66b3c80eca830113f7f06531066c35afdb839a21c684b7face5f5d2"
+    }
+  },
+  "exact_actual_old_shader_sha256": "664a7ff1c66b3c80eca830113f7f06531066c35afdb839a21c684b7face5f5d2",
+  "exact_new_shader_sha256": "3ad12d57b6aed5e136c60e33656bccdbff37f87fe543f8983021aa01eaeaa53e",
+  "guard_pins": {
+    "art/native-r106-cobblestone/SOURCE-CREDITS.md": "83911ce85a30288113664ec352f92a7778441d49794eeaaa768697ec212d7a44",
+    "art/native-r106-cobblestone/cobblestone_floor_001_arm_2k.jpg.bin": "933b01765a5eb4851ce00eec7d657e005a89a0e5d45ab562cac999f36b16875a",
+    "art/native-r106-cobblestone/cobblestone_floor_001_diff_2k.jpg.bin": "cb290db525b86cb9ce398fc42b5547ee79943b68fa2e35c9cf2c4ad3abd3f3bc",
+    "art/native-r106-cobblestone/cobblestone_floor_001_nor_gl_2k.jpg.bin": "f4a33714608a5ebf0895084a3821d64619f3e565f8840716177cd5be9655f50b",
+    "art/native-r70-hd/SOURCE-CREDITS.json": "9ef426a8817fcd53980d5a03050fa433b03b3b3d57352e3a449466a57593f08a",
+    "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+    "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+    "frontier_r178_native_meadow_understory.gd": "83718aa790604670e7b435bf90442584bade77605b609840a2d85c4726f7f178",
+    "frontier_r53_spacing_district_contact.gd": "d355590c690fd4b34d3e330b0362c64d30512b828c25d247688c61e4e570df39",
+    "frontier_r53_spacing_gate_forecourt.gd": "051762f1ba07e934eece50489df5a242d724a5fb703ffac7b7165bbf6316c26e",
+    "frontier_spacious_civic_atlas.gd": "3d5a06a72606c8ec20cc45575dee7181c2c0411ba1efda5da4e0a2e90aa07033",
+    "frontier_v14_civic_product_district_ground.gdshader": "8b909bf9b27d2d09ca765b6d9f5981b7785c70c39b26ee6508675261f2586c09",
+    "frontier_v14_civic_product_ground.gdshader": "51d515c373a1611d0a3faeed94d26e6fbd682d1d2202b0a3dc94573dd588ec85"
+  },
+  "new_raw_bytes": 0,
+  "performance_scope": "No new texture fetch on existing main roadway. Gate authorized pixels only: +1 diffuse and up to1 exact normal sample (old earth read still source shader compiler may not optimize); no all-field extra draws. No actual performance/raster result.",
+  "prior_actual_R206_raster_sha256": "451aab585bdb4f08754ac3c08fcef582e33e767c17441c022ccd225737230b75",
+  "prior_actual_R206_receipt_sha256": "d11359d57f7b53daf9cb75dd84e6e7b621f7803358b6167496fa96b15bd72525",
+  "public": false,
+  "schema": "vc-r225-native-current-coherent-cartway-depth-source-overlay/1",
+  "shader_scope": "only actual current native R51 gate/district shader, paid gate original exact masks/cell and real original source assets. Base/district shader and R2031.18 local photo derivative unchanged. No new paths/width/reservations/neighborhood sampling, no terrain/displacement, route visibility, gameplay changes. Exact current 2K Grass Path2 diffuse+matched GL normal and exact 2K Cobblestone Floor001 diffuse+normal+ARM, both CC0. Existing native Earth source sampled in same world orientation/footprint for artery and gate joins, real broad existing bed weight .48+.23 inner bed (prior .4), original lower median .58 source atlas and original perpendicular wheel wear retain shape; broaden matching actual road normal support (.53 bed+.47 wear vs .20+.85), strength .52 vs .46 only admitted road. Earthen gate which previously excluded terrain normal uses matching original 2K road normal under same actual gate cells and mask. Existing paver stone coverage gently attenuated at shallow apron edge, original 2.4m UV/normal/ARM retained, strong normal .30\u2192max .43 only gate stone.",
+  "status": "source-only native shader parse/runtime/raster not performed"
+}

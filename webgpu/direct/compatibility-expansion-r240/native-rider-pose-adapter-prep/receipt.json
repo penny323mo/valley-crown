@@ -1,0 +1,50 @@
+{
+  "schema": "vc-r240-hidden-native-rider-retarget-source-probe/1",
+  "actual_R243_import_receipt_sha256": "607bdf399e71eb0049ceb07370759fbd82777ca36fcf244188c376ca3e4450c5",
+  "actual_R243_source_files_sha256": "ce52e36c8ee34e2847c46d92dc0efcdb1074df9e983d50a9570614618764af15",
+  "guard_pins": {
+    "frontier_r51_spacing_view.gd": "2d5d8268ab4c875de99da224f6b3baa014028ca489aa478630efc12f5b400b3a",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_mount.gd": "b67cee7b1581b8c610448e770109f111f52cdcbe6ea969328cf47154ede1410d",
+    "frontier_r219_native_horse_detail.gd": "7229895ab98ab16600bc77b98b89c95c1860bce69025077c1abfff3379b8c35b",
+    "art/native-r219-mounted/original-author-horse-lod1.glb": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70"
+  },
+  "source_probe_sha256": "1553347007e4238d46426c8f92f603427db82079513142837d222db7935156a7",
+  "exact_R238_source_receipt_sha256": "5e4fe21ae06ced98b6fa7b48052d23769d69fe28156eb13cbeef83ab526a1858",
+  "exact_rider_asset_files": [
+    {
+      "from": "/workspace/scratch/539b1a9434de/vc-r238-authored-native-rider-audit-prep/art/native-r238-rider/MOUNTED-SOURCE-LICENSE-CLOSURE.json",
+      "to": "art/native-r238-rider/MOUNTED-SOURCE-LICENSE-CLOSURE.json",
+      "sha256": "afbc5969d40a3c6da1a78c46342961919b5e3f6ace8b218d92af625f751dea47",
+      "bytes": 5288
+    },
+    {
+      "from": "/workspace/scratch/539b1a9434de/vc-r238-authored-native-rider-audit-prep/art/native-r238-rider/ORIGINAL-NATIVE-RIDER-CREDITS.txt",
+      "to": "art/native-r238-rider/ORIGINAL-NATIVE-RIDER-CREDITS.txt",
+      "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+      "bytes": 7377
+    },
+    {
+      "from": "/workspace/scratch/539b1a9434de/vc-r238-authored-native-rider-audit-prep/art/native-r238-rider/R238-RIDER-BODY-SOURCE-PROVENANCE.json",
+      "to": "art/native-r238-rider/R238-RIDER-BODY-SOURCE-PROVENANCE.json",
+      "sha256": "bf49dad930f8dfd6be20687443b6d71b6daba676910e415a816855664617a073",
+      "bytes": 2166
+    },
+    {
+      "from": "/workspace/scratch/539b1a9434de/vc-r238-authored-native-rider-audit-prep/art/native-r238-rider/warden-rider-body-only.glb",
+      "to": "art/native-r238-rider/warden-rider-body-only.glb",
+      "sha256": "ccc9a788d52d7df647839b5eade88b84899f850ad123cb2727b16779ae84bf96",
+      "bytes": 1528392
+    }
+  ],
+  "existing_true_2k_donor_audit_sha256": "82b32aefdf62c32002c773cdc891a92e6d31ddd9f9fa56d7faf47040bcc97416",
+  "source_only": true,
+  "candidate_imported": false,
+  "candidate_native_actual": false,
+  "view_hooks": false,
+  "actual_native_rider_hide": false,
+  "current_native_rider_retained": true,
+  "actual_native_held_reason": "Unverified Godot imported rest/skin registration, actual skinned contacting hand to original shaft and actual mounted body/horse surface intersection; private probe intentionally cannot grant visible admission. Actual source rider original 512 atlas, no semantic face partition or rider HD claim.",
+  "next_fixture": "After separate targeted import and check-only, on actual paid Warden horse current visible bound, explicitly invoke evaluate_hidden_current(v,id) once for rest+idle; then actual native current movement/committed action samples only if real hand/boot and horse geometry validation possible. No runtime or import authorized now. Do not integrate into normal view or hide old rider.",
+  "public": false
+}

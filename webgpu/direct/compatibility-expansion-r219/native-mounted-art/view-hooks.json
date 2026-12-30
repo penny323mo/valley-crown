@@ -1,0 +1,23 @@
+{
+  "base_r214_view_sha256": "0f2e2e267774021983abbf392dff9354359408afb4754f4a38d8d14482ca97cd",
+  "expected_r214_plus_r219_view_sha256": "3da4f0e05282a503b6dadd495dfa31c051e9dd930a0d940779a08f4c1ed95ae2",
+  "hooks": [
+    {
+      "anchor": "var r159_archer_wool=R159ArcherWool.new()",
+      "replacement": "var r159_archer_wool=R159ArcherWool.new()\nconst R219HorseDetail=preload(\"res://frontier_r219_native_horse_detail.gd\")\nvar r219_horse_detail=R219HorseDetail.new()"
+    },
+    {
+      "anchor": "\t\tresult[\"native_archer_wool_private\"]=r159_archer_wool.receipt(self)",
+      "replacement": "\t\tresult[\"native_archer_wool_private\"]=r159_archer_wool.receipt(self)\n\t\tresult[\"native_authored_horse_private\"]=r219_horse_detail.receipt(self)"
+    },
+    {
+      "anchor": "\tr159_archer_wool.tick(self)",
+      "replacement": "\tr159_archer_wool.tick(self)\n\tr219_horse_detail.tick(self)"
+    },
+    {
+      "anchor": "\tr159_archer_wool.reset()",
+      "replacement": "\tr219_horse_detail.reset()\n\tr159_archer_wool.reset()"
+    }
+  ],
+  "reverse_equality": true
+}

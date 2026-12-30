@@ -1,0 +1,60 @@
+{
+  "slug": "tree-stump-fresh",
+  "name": "Fresh Spruce Stump",
+  "category": "props",
+  "tags": [
+    "stump",
+    "spruce",
+    "wood",
+    "roots",
+    "forestry",
+    "logging",
+    "forest",
+    "nature",
+    "roadside"
+  ],
+  "description": "Freshly felled spruce stump, about 0.5 m high and 0.45 m across the cut. Pale fresh wood with growth rings, sawdust and beads of resin, a felling notch and torn hinge fibres. Intact scaly bark with fresh tears, resin runs and a little moss.",
+  "license": "CC0-1.0",
+  "version": 1,
+  "changes": "First release.",
+  "created": "2026-10-26",
+  "updated": "2026-10-26",
+  "units": "meters",
+  "up": "+Y",
+  "forward": "+Z",
+  "dimensions": {
+    "x": 1.147,
+    "y": 0.63,
+    "z": 1.208
+  },
+  "parts": [],
+  "animations": [],
+  "wind": false,
+  "preview": "/models/tree-stump-fresh/v1/preview.webp",
+  "files": [
+    {
+      "lod": 0,
+      "path": "/models/tree-stump-fresh/v1/lod0.glb",
+      "bytes": 938912,
+      "sha256": "2b820724a7e5a6f09c4e845b9468f3cca345825f0cf53a152c2e43c57519f5ef",
+      "triangles": 9999
+    },
+    {
+      "lod": 1,
+      "path": "/models/tree-stump-fresh/v1/lod1.glb",
+      "bytes": 309612,
+      "sha256": "ded677cdd1b969d5dcb195ec838d26de808796e895f700cfe797ef5889b65b7f",
+      "triangles": 2500
+    },
+    {
+      "lod": 2,
+      "path": "/models/tree-stump-fresh/v1/lod2.glb",
+      "bytes": 108936,
+      "sha256": "9c5cd0261da03c757ba599b10cc8d0af30bcd55f56db3bf69ff471960c3d9904",
+      "triangles": 400
+    }
+  ],
+  "publisher_page": "https://tevy.dev/models/tree-stump-fresh",
+  "license_page": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "actual_binary_retrieved": false
+}

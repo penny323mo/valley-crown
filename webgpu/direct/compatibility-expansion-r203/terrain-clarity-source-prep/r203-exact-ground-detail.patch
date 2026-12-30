@@ -1,0 +1,181 @@
+--- a/frontier_v14_civic_product_ground.gdshader
++++ b/frontier_v14_civic_product_ground.gdshader
+@@ -374,7 +374,7 @@
+ 	vec3 photo;
+ 	vec3 broad;
+ 	if(r130_photo_filter){
+-		photo=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32*1.65,surface_dy*.32*1.65).rgb);
++		photo=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32*1.18,surface_dy*.32*1.18).rgb);
+ 		broad=palette_photo(textureGrad(meadow_photo,rp*.123+vec2(.37,.64),r130_dx*.123*6.,r130_dy*.123*6.).rgb);
+ 	}else{
+ 		// Same unbiased original derivatives in the non-current
+@@ -428,7 +428,7 @@
+   field+=source_chroma*.13;
+  }
+ 	vec3 grit;
+-	if(r130_photo_filter)grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41*1.65,r130_dy*.41*1.65).rgb);
++	if(r130_photo_filter)grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41*1.18,r130_dy*.41*1.18).rgb);
+ 	else grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41,r130_dy*.41).rgb);
+ 	float grit_lum=dot(grit,vec3(.22,.70,.08));
+  // R98 replaces competing layers of high-frequency contrast with a
+@@ -530,7 +530,7 @@
+ 			// so the actual gravel grain remains visible at gameplay scale.
+ 			vec2 route_dx=vec2(.9063*surface_dx.x-.4226*surface_dx.y,.4226*surface_dx.x+.9063*surface_dx.y)*.27;
+ 			vec2 route_dy=vec2(.9063*surface_dy.x-.4226*surface_dy.y,.4226*surface_dy.x+.9063*surface_dy.y)*.27;
+-			float road_footprint=r130_photo_filter?1.65:1.;
++			float road_footprint=r130_photo_filter?1.18:1.;
+ 			vec3 worn_photo=palette_photo(textureGrad(track_photo,rp*.27+vec2(.29,.71),route_dx*road_footprint,route_dy*road_footprint).rgb);
+ 			vec3 compacted=mix(vec3(.36,.323,.265),worn_photo*vec3(.72,.76,.77),.72);
+ 			if(r82_native_detail){
+@@ -744,11 +744,11 @@
+ 						vec2 rp=vec2(.9063*p.x-.4226*p.y,.4226*p.x+.9063*p.y);
+ 						vec2 ndx=vec2(.9063*surface_dx.x-.4226*surface_dx.y,.4226*surface_dx.x+.9063*surface_dx.y)*.27;
+ 						vec2 ndy=vec2(.9063*surface_dy.x-.4226*surface_dy.y,.4226*surface_dy.x+.9063*surface_dy.y)*.27;
+-						float road_footprint=r98_natural_landscape?1.65:1.;
++						float road_footprint=r98_natural_landscape?1.18:1.;
+ 						source_n=textureGrad(r82_track_normal,rp*.27+vec2(.29,.71),ndx*road_footprint,ndy*road_footprint).rgb*2.-1.;
+ 						source_n.xy=vec2(.9063*source_n.x+.4226*source_n.y,-.4226*source_n.x+.9063*source_n.y);
+ 					}else{
+-						float leaf_footprint=r98_natural_landscape?1.65:1.;
++						float leaf_footprint=r98_natural_landscape?1.18:1.;
+ 						source_n=textureGrad(r82_leaf_normal,p*.32,surface_dx*.32*leaf_footprint,surface_dy*.32*leaf_footprint).rgb*2.-1.;
+ 					}
+ 					// Original source normal slope, visibly legible at native
+--- a/frontier_v14_civic_product_district_ground.gdshader
++++ b/frontier_v14_civic_product_district_ground.gdshader
+@@ -420,7 +420,7 @@
+ 	vec3 photo;
+ 	vec3 broad;
+ 	if(r130_photo_filter){
+-		photo=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32*1.65,surface_dy*.32*1.65).rgb);
++		photo=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32*1.18,surface_dy*.32*1.18).rgb);
+ 		broad=palette_photo(textureGrad(meadow_photo,rp*.123+vec2(.37,.64),r130_dx*.123*6.,r130_dy*.123*6.).rgb);
+ 	}else{
+ 		// Same unbiased original derivatives in the non-current
+@@ -465,7 +465,7 @@
+ 		field=mix(field,cover,.85);
+ 	}
+ 	vec3 grit;
+-	if(r130_photo_filter)grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41*1.65,r130_dy*.41*1.65).rgb);
++	if(r130_photo_filter)grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41*1.18,r130_dy*.41*1.18).rgb);
+ 	else grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41,r130_dy*.41).rgb);
+ 	float grit_lum=dot(grit,vec3(.22,.70,.08));
+ 	// Larger coherent world fields, not high-frequency screen speckle.
+@@ -612,7 +612,7 @@
+ 			// so the actual gravel grain remains visible at gameplay scale.
+ 			vec2 route_dx=vec2(.9063*surface_dx.x-.4226*surface_dx.y,.4226*surface_dx.x+.9063*surface_dx.y)*.27;
+ 			vec2 route_dy=vec2(.9063*surface_dy.x-.4226*surface_dy.y,.4226*surface_dy.x+.9063*surface_dy.y)*.27;
+-			float road_footprint=r130_photo_filter?1.65:1.;
++			float road_footprint=r130_photo_filter?1.18:1.;
+ 			vec3 worn_photo=palette_photo(textureGrad(track_photo,rp*.27+vec2(.29,.71),route_dx*road_footprint,route_dy*road_footprint).rgb);
+ 			vec3 compacted=mix(vec3(.36,.323,.265),worn_photo*vec3(.72,.76,.77),.72);
+ 			if(r82_native_detail){
+@@ -836,11 +836,11 @@
+ 						vec2 rp=vec2(.9063*p.x-.4226*p.y,.4226*p.x+.9063*p.y);
+ 						vec2 ndx=vec2(.9063*surface_dx.x-.4226*surface_dx.y,.4226*surface_dx.x+.9063*surface_dx.y)*.27;
+ 						vec2 ndy=vec2(.9063*surface_dy.x-.4226*surface_dy.y,.4226*surface_dy.x+.9063*surface_dy.y)*.27;
+-						float road_footprint=r98_natural_landscape?1.65:1.;
++						float road_footprint=r98_natural_landscape?1.18:1.;
+ 						source_n=textureGrad(r82_track_normal,rp*.27+vec2(.29,.71),ndx*road_footprint,ndy*road_footprint).rgb*2.-1.;
+ 						source_n.xy=vec2(.9063*source_n.x+.4226*source_n.y,-.4226*source_n.x+.9063*source_n.y);
+ 					}else{
+-						float leaf_footprint=r98_natural_landscape?1.65:1.;
++						float leaf_footprint=r98_natural_landscape?1.18:1.;
+ 						source_n=textureGrad(r82_leaf_normal,p*.32,surface_dx*.32*leaf_footprint,surface_dy*.32*leaf_footprint).rgb*2.-1.;
+ 					}
+ 					// Original source normal slope, visibly legible at native
+--- a/frontier_v19_timber_gate_forecourt_ground.gdshader
++++ b/frontier_v19_timber_gate_forecourt_ground.gdshader
+@@ -426,7 +426,7 @@
+ 	vec3 photo;
+ 	vec3 broad;
+ 	if(r130_photo_filter){
+-		photo=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32*1.65,surface_dy*.32*1.65).rgb);
++		photo=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32*1.18,surface_dy*.32*1.18).rgb);
+ 		broad=palette_photo(textureGrad(meadow_photo,rp*.123+vec2(.37,.64),r130_dx*.123*6.,r130_dy*.123*6.).rgb);
+ 	}else{
+ 		// Same unbiased original derivatives in the non-current
+@@ -471,7 +471,7 @@
+ 		field=mix(field,cover,.85);
+ 	}
+ 	vec3 grit;
+-	if(r130_photo_filter)grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41*1.65,r130_dy*.41*1.65).rgb);
++	if(r130_photo_filter)grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41*1.18,r130_dy*.41*1.18).rgb);
+ 	else grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41,r130_dy*.41).rgb);
+ 	float grit_lum=dot(grit,vec3(.22,.70,.08));
+ 	// Larger coherent world fields, not high-frequency screen speckle.
+@@ -619,7 +619,7 @@
+ 			// so the actual gravel grain remains visible at gameplay scale.
+ 			vec2 route_dx=vec2(.9063*surface_dx.x-.4226*surface_dx.y,.4226*surface_dx.x+.9063*surface_dx.y)*.27;
+ 			vec2 route_dy=vec2(.9063*surface_dy.x-.4226*surface_dy.y,.4226*surface_dy.x+.9063*surface_dy.y)*.27;
+-			float road_footprint=r130_photo_filter?1.65:1.;
++			float road_footprint=r130_photo_filter?1.18:1.;
+ 			vec3 worn_photo=palette_photo(textureGrad(track_photo,rp*.27+vec2(.29,.71),route_dx*road_footprint,route_dy*road_footprint).rgb);
+ 			vec3 compacted=mix(vec3(.36,.323,.265),worn_photo*vec3(.72,.76,.77),.72);
+ 			if(r82_native_detail){
+@@ -846,11 +846,11 @@
+ 						vec2 rp=vec2(.9063*p.x-.4226*p.y,.4226*p.x+.9063*p.y);
+ 						vec2 ndx=vec2(.9063*surface_dx.x-.4226*surface_dx.y,.4226*surface_dx.x+.9063*surface_dx.y)*.27;
+ 						vec2 ndy=vec2(.9063*surface_dy.x-.4226*surface_dy.y,.4226*surface_dy.x+.9063*surface_dy.y)*.27;
+-						float road_footprint=r98_natural_landscape?1.65:1.;
++						float road_footprint=r98_natural_landscape?1.18:1.;
+ 						source_n=textureGrad(r82_track_normal,rp*.27+vec2(.29,.71),ndx*road_footprint,ndy*road_footprint).rgb*2.-1.;
+ 						source_n.xy=vec2(.9063*source_n.x+.4226*source_n.y,-.4226*source_n.x+.9063*source_n.y);
+ 					}else{
+-						float leaf_footprint=r98_natural_landscape?1.65:1.;
++						float leaf_footprint=r98_natural_landscape?1.18:1.;
+ 						source_n=textureGrad(r82_leaf_normal,p*.32,surface_dx*.32*leaf_footprint,surface_dy*.32*leaf_footprint).rgb*2.-1.;
+ 					}
+ 					// Original source normal slope, visibly legible at native
+--- a/frontier_r82_native_environment.gd
++++ b/frontier_r82_native_environment.gd
+@@ -30,7 +30,7 @@
+ const R149_GROVE_HEIGHTS=[.99,.66,.87,.72,1.0]
+ const R149_GROVE_WIDTHS=[1.25,1.18,1.20,1.18,.99]
+ const LEAF_CUTOFF=.36 # Authored alpha unchanged; threshold-only coverage adjustment.
+-const GROUND_SHAS=["8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5","d19079e3a8405a2a3ef9c983d766bab2113340ef291894b03da0fe850b3024af","39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237"]
++const GROUND_SHAS=["51d515c373a1611d0a3faeed94d26e6fbd682d1d2202b0a3dc94573dd588ec85","8b909bf9b27d2d09ca765b6d9f5981b7785c70c39b26ee6508675261f2586c09","664a7ff1c66b3c80eca830113f7f06531066c35afdb839a21c684b7face5f5d2"]
+ const NORMALS={"r82_leaf_normal":{"file":"leafy_grass_nor_gl_2k.jpg.bin","bytes":6047262,"sha":"df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"},"r82_track_normal":{"file":"grass_path_2_nor_gl_2k.jpg.bin","bytes":2506245,"sha":"e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"}}
+ const TREES={"spruce":{"path":FOREST_ROOT+"tevy-norway-spruce-lod1-standard.glb","triangles":14282,"surfaces":3,"sha":"2db9348a0eedf550fe8ed60bda8eeb54f40a048a13cff61ae682fed63fb2fbcd","leaf_role":"spruce_needles_lod1","leaf_mips":"spruce-leaf-rgba8-full-mips.bin","mip_sha":"c36d432be380836a5e84e6e557a28d5a6e95021fbc31f1b8642a4a195880a2b1","mip_bytes":3823568,"pixels":2048,"mip_count":11,"prior_pixels":1024,"raw_bytes":22369620,"raw_sha":"d3a8500e97aea0759fd5308581ee2d80627d33f020375695bcd73ad78ef35c08","width":2048,"height":2048},"beech":{"path":FOREST_ROOT+"tevy-european-beech-lod2-standard.glb","triangles":5708,"surfaces":3,"sha":"3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f","leaf_role":"beech_leaves_lod2","leaf_mips":"beech-leaf-rgba8-full-mips.bin","mip_sha":"e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4","mip_bytes":1747971,"pixels":2048,"mip_count":11,"prior_pixels":512,"raw_bytes":22369620,"raw_sha":"293363f686fec3b36a948723cd9dbede098cfd79f3582c1fbfc15bd58e6cec66","width":2048,"height":2048}}
+ const BARKS={"spruce":{"file":"spruce-bark-high-source-mips.bin","mip_sha":"6fa312dea908b5765ad1326e065f50cd7b88ed84ac46eb57aee2262a4852d687","mip_bytes":1893179,"raw_bytes":5592412,"raw_sha":"986b90be7acb61ab4fa5a3490943cc2b1557f6083388a5be0ffbd24791937e41","width":512,"height":2048,"mip_count":11,"old_width":128,"old_height":512,"roles":["spruce_branch_lod1","spruce_bark_lod1"]},"beech":{"file":"beech-bark-high-source-mips.bin","mip_sha":"f2ac7d7c8bf88037e5fc9d4a83cba48cba9a13abb52a854d7b3e00b5af9e90f6","mip_bytes":2695592,"raw_bytes":11184812,"raw_sha":"54d6ffabadfff82bc6bb0dc4834b07f9ac5931b2ddc5ab2e305bd75eee6e799a","width":1024,"height":2048,"mip_count":11,"old_width":128,"old_height":256,"roles":["beech_bark_lod2"]}}
+@@ -543,4 +543,4 @@
+ 				var base:Vector3=v.where(pile.pos)
+ 				var actual_projected_height:float=v.camera.unproject_position(base).distance_to(v.camera.unproject_position(base+Vector3.UP*bounds.end.y))
+ 				rows.append({"id":id,"actual_native_grove_aabb":[bounds.position.x,bounds.position.y,bounds.position.z,bounds.size.x,bounds.size.y,bounds.size.z],"actual_native_fitted_source_height":floorf(minf(prior_mesh.get_aabb().end.y,3.35)*10.)/10.,"actual_native_grove_variant_rotation_key":posmod(hash(pile.pos),4),"actual_native_projected_height_logical_px":actual_projected_height,"actual_r149_mature_composition_bound":true,"triangles":GROVE_TRIANGLES,"surface_count":GROVE_SURFACES,"trees":GROVE_SPECIES.size(),"species":GROVE_SPECIES,"source_color_grade_alpha_preserved":not R114_COVERAGE_PILOT,"actual_top_source_alpha_preserved":not R114_COVERAGE_PILOT or forest_coverage_verified.size()==2,"actual_tiny_mip_coverage_derivative_bound":R114_COVERAGE_PILOT and forest_coverage_verified.size()==2,"actual_2k_surface_texture_groups":_r107_actual_surface_texture_groups(r.mesh)})
+-	return {"schema":"vc-r82-native-environment/1","actual_normal_maps_bound":current_ground,"ground_material_profile":"vc-r95-original-photo-relief-2k/1" if current_ground else "","ground_composition_profile":"vc-r98-coherent-native-landscape/1" if current_ground and material.get_shader_parameter("r98_natural_landscape")==true else "","ground_boundary_profile":"vc-r101-continuous-broad-legal-decor/1" if current_ground and material.get_shader_parameter("r98_natural_landscape")==true else "","ground_photo_response_profile":"vc-r130-authentic-biome-material-footprint/1" if current_ground and material.get_shader_parameter("r98_natural_landscape")==true else "","normal_source_pixels":[2048,2048] if current_ground else [],"normal_source_sha256":[NORMALS.r82_leaf_normal.sha,NORMALS.r82_track_normal.sha] if current_ground else [],"actual_current_groves":rows,"actual_active_grove_count":rows.size(),"native_authored_forest_admitted":NATIVE_AUTHORED_FOREST_ADMITTED,"native_authored_forest_pilot_enabled":NATIVE_AUTHORED_FOREST_PILOT_ENABLED,"authored_forest_profile":FOREST_PROFILE,"r149_woodland_composition":{"schema":"vc-r149-native-authored-mature-crown-composition-private/1","configured_root_offsets":R149_GROVE_ROOTS,"configured_relative_heights":R149_GROVE_HEIGHTS,"configured_horizontal_scales":R149_GROVE_WIDTHS,"projected_enter_logical_px":MIN_PROJECTED_HEIGHT,"projected_retain_logical_px":R149_RETAIN_PROJECTED_HEIGHT,"actual_current_complete_groves":rows.size(),"actual_added_triangles_per_grove":0,"new_texture_bytes":0,"actual_gpu_lod_measured":false,"actual_raster_verified":false},"r126_leaf_lighting_profile":R126_LEAF_WRAP_PROFILE,"actual_r126_current_wrap_bound":not rows.is_empty() and rows.all(func(x):return x.actual_2k_surface_texture_groups.actual_r126_leaf_wrap_materials_bound),"r126_alpha_to_coverage_claimed":false,"actual_leaf_source_dimensions":{"spruce":2048,"beech":2048} if not rows.is_empty() and rows.all(func(x):return x.actual_2k_surface_texture_groups.actual_all_bound) else {}, "actual_leaf_mip_textures_bound":leaf_textures.size()==2 and beech_shade!=null and not rows.is_empty() and rows.all(func(x):return x.actual_2k_surface_texture_groups.actual_all_bound),"actual_bark_source_dimensions":{"spruce":[512,2048],"beech":[1024,2048]} if not rows.is_empty() and rows.all(func(x):return x.actual_2k_surface_texture_groups.actual_all_bound) else {},"actual_hd_bark_mip_textures_bound":bark_textures.size()==2 and not rows.is_empty() and rows.all(func(x):return x.actual_2k_surface_texture_groups.actual_all_bound),"leaf_alpha_cutoff":LEAF_CUTOFF if not rows.is_empty() else null,"forest_staged_work":{"schema":"vc-r113-native-forest-staged-work/1","phase":forest_load_phase,"texture_index":forest_load_index,"actual_current_work_frame":forest_work_frame,"current_compressed_bytes":forest_load_compressed.size(),"current_raw_bytes":forest_load_raw.size(),"current_private_grove_phase":forest_grove_job.get("phase","none"),"actual_trace":forest_work_trace.duplicate(true),"actual_source_loaded_only":forest_load_phase=="ready","partial_mesh_mount_allowed":false},"forest_tiny_mip_coverage_derivative":{"schema":"vc-r114-tiny-mip-coverage-private/1","private_pilot_configured":R114_COVERAGE_PILOT,"actual_verified_leaf_raw_sha_pairs":forest_coverage_verified.duplicate(true),"actual_current_complete_derivative_groves_bound":R114_COVERAGE_PILOT and forest_coverage_verified.size()==2 and not rows.is_empty() and rows.all(func(x):return x.actual_2k_surface_texture_groups.actual_all_bound),"original_archive_unchanged":true,"claimed_all_original_mip_alpha_preserved":not R114_COVERAGE_PILOT,"actual_gpu_selected_mip_measured":false,"actual_raster_qualified":false},"forest_quality_hold":FOREST_QUALITY_HOLD if not NATIVE_AUTHORED_FOREST_ADMITTED else "", "actual_prior_native_photo_groves":_actual_prior_photo_groves(v) if active else [],"max_current_installed_groves":MAX_FOREST_GROVES,"ground_error":ground_error,"forest_error":forest_error,"actual_raster_verified":false,"phone_verified":false}
++	return {"schema":"vc-r82-native-environment/1","actual_normal_maps_bound":current_ground,"ground_material_profile":"vc-r95-original-photo-relief-2k/1" if current_ground else "","ground_composition_profile":"vc-r98-coherent-native-landscape/1" if current_ground and material.get_shader_parameter("r98_natural_landscape")==true else "","ground_boundary_profile":"vc-r101-continuous-broad-legal-decor/1" if current_ground and material.get_shader_parameter("r98_natural_landscape")==true else "","ground_photo_response_profile":"vc-r130-authentic-biome-material-footprint/1" if current_ground and material.get_shader_parameter("r98_natural_landscape")==true else "","r203_current_local_photo_footprint":{"schema":"vc-r203-native-local-source-detail-footprint/1","actual_current_exact_shader_bound":current_ground,"local_photo_derivative_multiplier":1.18 if current_ground else null,"prior_multiplier":1.65,"broad_macro_multiplier_unchanged":6.0,"actual_gpu_mip_measured":false,"actual_raster_verified":false},"normal_source_pixels":[2048,2048] if current_ground else [],"normal_source_sha256":[NORMALS.r82_leaf_normal.sha,NORMALS.r82_track_normal.sha] if current_ground else [],"actual_current_groves":rows,"actual_active_grove_count":rows.size(),"native_authored_forest_admitted":NATIVE_AUTHORED_FOREST_ADMITTED,"native_authored_forest_pilot_enabled":NATIVE_AUTHORED_FOREST_PILOT_ENABLED,"authored_forest_profile":FOREST_PROFILE,"r149_woodland_composition":{"schema":"vc-r149-native-authored-mature-crown-composition-private/1","configured_root_offsets":R149_GROVE_ROOTS,"configured_relative_heights":R149_GROVE_HEIGHTS,"configured_horizontal_scales":R149_GROVE_WIDTHS,"projected_enter_logical_px":MIN_PROJECTED_HEIGHT,"projected_retain_logical_px":R149_RETAIN_PROJECTED_HEIGHT,"actual_current_complete_groves":rows.size(),"actual_added_triangles_per_grove":0,"new_texture_bytes":0,"actual_gpu_lod_measured":false,"actual_raster_verified":false},"r126_leaf_lighting_profile":R126_LEAF_WRAP_PROFILE,"actual_r126_current_wrap_bound":not rows.is_empty() and rows.all(func(x):return x.actual_2k_surface_texture_groups.actual_r126_leaf_wrap_materials_bound),"r126_alpha_to_coverage_claimed":false,"actual_leaf_source_dimensions":{"spruce":2048,"beech":2048} if not rows.is_empty() and rows.all(func(x):return x.actual_2k_surface_texture_groups.actual_all_bound) else {}, "actual_leaf_mip_textures_bound":leaf_textures.size()==2 and beech_shade!=null and not rows.is_empty() and rows.all(func(x):return x.actual_2k_surface_texture_groups.actual_all_bound),"actual_bark_source_dimensions":{"spruce":[512,2048],"beech":[1024,2048]} if not rows.is_empty() and rows.all(func(x):return x.actual_2k_surface_texture_groups.actual_all_bound) else {},"actual_hd_bark_mip_textures_bound":bark_textures.size()==2 and not rows.is_empty() and rows.all(func(x):return x.actual_2k_surface_texture_groups.actual_all_bound),"leaf_alpha_cutoff":LEAF_CUTOFF if not rows.is_empty() else null,"forest_staged_work":{"schema":"vc-r113-native-forest-staged-work/1","phase":forest_load_phase,"texture_index":forest_load_index,"actual_current_work_frame":forest_work_frame,"current_compressed_bytes":forest_load_compressed.size(),"current_raw_bytes":forest_load_raw.size(),"current_private_grove_phase":forest_grove_job.get("phase","none"),"actual_trace":forest_work_trace.duplicate(true),"actual_source_loaded_only":forest_load_phase=="ready","partial_mesh_mount_allowed":false},"forest_tiny_mip_coverage_derivative":{"schema":"vc-r114-tiny-mip-coverage-private/1","private_pilot_configured":R114_COVERAGE_PILOT,"actual_verified_leaf_raw_sha_pairs":forest_coverage_verified.duplicate(true),"actual_current_complete_derivative_groves_bound":R114_COVERAGE_PILOT and forest_coverage_verified.size()==2 and not rows.is_empty() and rows.all(func(x):return x.actual_2k_surface_texture_groups.actual_all_bound),"original_archive_unchanged":true,"claimed_all_original_mip_alpha_preserved":not R114_COVERAGE_PILOT,"actual_gpu_selected_mip_measured":false,"actual_raster_qualified":false},"forest_quality_hold":FOREST_QUALITY_HOLD if not NATIVE_AUTHORED_FOREST_ADMITTED else "", "actual_prior_native_photo_groves":_actual_prior_photo_groves(v) if active else [],"max_current_installed_groves":MAX_FOREST_GROVES,"ground_error":ground_error,"forest_error":forest_error,"actual_raster_verified":false,"phone_verified":false}
+--- a/frontier_r106_native_cobblestone.gd
++++ b/frontier_r106_native_cobblestone.gd
+@@ -4,7 +4,7 @@
+ const Scope=preload("res://frontier_r51_spacing_scope.gd")
+ const TownStone=preload("res://frontier_realm_stone_forecourt.gd")
+ const ROOT="res://art/native-r106-cobblestone/"
+-const PBR_SHADER_SHA="39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237"
++const PBR_SHADER_SHA="664a7ff1c66b3c80eca830113f7f06531066c35afdb839a21c684b7face5f5d2"
+ const PBR_FLAG="r109_cobble_full_pbr"
+ const PINS={
+  "diff":{"file":"cobblestone_floor_001_diff_2k.jpg.bin","bytes":2394580,"sha":"cb290db525b86cb9ce398fc42b5547ee79943b68fa2e35c9cf2c4ad3abd3f3bc"},
+--- a/frontier_r70_native_four_hd.gd
++++ b/frontier_r70_native_four_hd.gd
+@@ -5,8 +5,8 @@
+ const StoneForecourt=preload("res://frontier_realm_stone_forecourt.gd")
+ const FOLDER="res://art/native-r70-hd/"
+ const TERRAIN="res://frontier_v15_civic_crossroads_product_terrain.gd"
+-const BASE_SHADER="8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5"
+-const FORECOURT_SHADER="39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237"
++const BASE_SHADER="51d515c373a1611d0a3faeed94d26e6fbd682d1d2202b0a3dc94573dd588ec85"
++const FORECOURT_SHADER="664a7ff1c66b3c80eca830113f7f06531066c35afdb839a21c684b7face5f5d2"
+ const OLD_MEADOW="res://art/civic/meadow_photo.jpg"
+ const OLD_TRACK="res://art/civic/track_photo.jpg"
+ const PINS:Dictionary={"meadow_diff":{"file":"leafy_grass_diff_2k.jpg.bin","bytes":4766204,"sha":"8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113","size":2048,"png":false},"earth_diff":{"file":"grass_path_2_diff_2k.jpg.bin","bytes":2788295,"sha":"e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79","size":2048,"png":false},"fort_wall_diff":{"file":"modular_fort_01_wall_diff_2k.jpg.bin","bytes":3768092,"sha":"de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041","size":2048,"png":false},"fort_wall_normal":{"file":"modular_fort_01_wall_nor_gl_derived_1k.png.bin","bytes":2132786,"sha":"080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2","size":1024,"png":true},"fort_wall_arm":{"file":"modular_fort_01_wall_arm_derived_1k.png.bin","bytes":1711038,"sha":"b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe","size":1024,"png":true}}
+--- a/frontier_r89_native_courtyard.gd
++++ b/frontier_r89_native_courtyard.gd
+@@ -5,7 +5,7 @@
+ ## current ground apron atlas is actually mounted and authoritative.
+ const ROUTES={
+  "res://frontier_r62_duel_art_view.gd":{"count":2,"width":197,"shader":"3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978"},
+- "res://frontier_r51_spacing_view.gd":{"count":4,"width":257,"shader":"39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237"}
++ "res://frontier_r51_spacing_view.gd":{"count":4,"width":257,"shader":"664a7ff1c66b3c80eca830113f7f06531066c35afdb839a21c684b7face5f5d2"}
+ }
+ var retired:Dictionary={}
+ var failure:=""

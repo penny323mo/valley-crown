@@ -1,0 +1,18 @@
+# R214 exact source-only private duel + authentic stump/bark/verges + optional AA
+One deterministic integration from frozen actual R204 source/import receipt a0616314…: R211 final 12 changed paths including authentic managed stump geometry and original bark maps, R207 bounded visible verges; R209 exact private 2/4 Web router (real native duel, 6 remains closed); R210 exact optional native 4P edge AA source. Total14 disjoint changed paths. R209 base guards intentionally forwarded only across two verified changes: R210 view suffix from _ready onwards byte-identical (all title/route/input/lifecycle methods untouched), R211 Godot export config only inserts exact R205 licensed provenance filter. The original R204 source and separate exact R209 dedicated route fallback remain untouched.
+
+Normal private launch flag list exactly existing R204 eleven flags from source receipt; no new flag automatically enabled. R210 default off; if independently requested in future, use only explicit --r210-native-msaa2-private as separate native 4P AA candidate with actual current native capability/coverage cap and matching genuine WebGL2 renderbuffer/attachment witness, not as 2P AA or simultaneous SSAA. The 2P entry remains a native 197² duel with current native routes and no saves, default common title four. No public Web mode admission/route change, no old PCK substitute, no Git/CI/Vercel.
+
+Future one independent root materialization/import (not executed here):
+    D=/workspace/scratch/539b1a9434de/vc-r214-duel-stump-bark-optional-aa-prep
+    C=/workspace/scratch/539b1a9434de/vc-r214-integrated-private-source
+    PIN=7cccddcd6954cba25a98eae75a6e909d6b83ad71dbd8c8179f42038a7f7082b4
+    python "$D/materialize.py" prepare "$C" "$PIN"
+    mkdir -p "$C"/{home,config,cache,data,tmp}
+    HOME="$C/home" XDG_CONFIG_HOME="$C/config" XDG_CACHE_HOME="$C/cache" XDG_DATA_HOME="$C/data" TMPDIR="$C/tmp" GODOT_SILENCE_ROOT_WARNING=1 timeout 120 /tmp/vc-r32-work/pack/godot --headless --editor --path "$C/project" --import >"$C/actual-import.log" 2>&1
+    echo $? >"$C/actual-import.exit"
+    python "$D/materialize.py" post-import "$C" "$PIN"
+
+Predicted pre-import source2579 / imported788 / full3454 entries; current actual original 788 import bytes unchanged. Stump GLB actual 4.6.3 must generate only expected seven new source files (three extracted PNGs, three matching import records, original GLB import record), eight cache entries, four actual distinct UID remaps and exact source/dest MD5 pairs. Decoded actual PNG RGBA must match exact conversion receipt 1024/320/128 original dimensions; no upscale/new raster claim. Post-import source expected2586 / imported796; no added .gd/.gdshader sidecar. Actual file hashes (new imports/UIDs) not invented, freeze only after actual engine run. All immutable raw source files hardlinked only after hash verify, every .godot/cache/import/config/script copied independently. Current disk may require waiting for separate export resources; if insufficient headroom, HOLD without deleting historical evidence.
+
+Future actual native art/current source proof, then one actual private Web candidate from this exact source (no old pack). Keep same R197 exclusive verified mainPack adoption and passive 4P host; current 2P uses native only, old 4P host detached after actual native scene change. R209 recipe current route witness and real physical touch scope retained; if 2P quality route HOLD, dedicated R209 source remains separate. Ordinary 4P screenshot compare and genuine 2P opening/playability are separate outcomes. Optional AA only on a separately and explicitly flagged actual future 4P test, no implied GPU sample or iPhone proof.

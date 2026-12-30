@@ -1,0 +1,29 @@
+{
+  "actual_input_unchanged": true,
+  "actual_producer_unchanged": true,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base_actual_import_receipt_sha256": "cdd21ca22b9761ffb5c901fa7e27b838a8bcdbade00423b80d964d08d4f92600",
+  "base_actual_source_files_sha256": "7b23ca673b3bbf1a75f3c99db0e84c22b4b06598f322060f53ec03eeb956b008",
+  "changed_source": {
+    "frontier_team_minimap.gd": {
+      "after": "e0dc6b1200a63d8e5fd1da2f474642d7538229a72b2293c1687912ac60c4226b",
+      "before": "84e0fb0acc37185e2a6e26a9091cad1edd5c45a3065b8253f37936641e9dac2d"
+    }
+  },
+  "guard_pins": {
+    "frontier_r126_native_field_skin.gd": "fdd19b8dbd01d762395afb4d1e24fc19049027da8cc5d17461ab932e1aa2b833",
+    "frontier_r51_spacing_view.gd": "0f2e2e267774021983abbf392dff9354359408afb4754f4a38d8d14482ca97cd",
+    "frontier_r70_native_battle_hud_layout.gd": "b4b813151848f222586f3ad8ee34fca07f50007fb4c55f26bb9f83568749b207",
+    "frontier_realm_expanded_map.gd": "1e4fe90ecf793977f22dac6c3647fc99fddcaa9779dd06cdf8aeb9c51d9b04bf",
+    "frontier_realm_tactical_palette.gd": "1b186c79cf4f36425006c85bf82a14f7f1a0bc4586b7283709ffb6f0b9d24d21",
+    "frontier_team_view.gd": "061edb123de1ce803ae6a8407a4f79d98833a71ed389b158b650c07649ece7af"
+  },
+  "optional_native_readback": "r221_receipt(): actual source palette admission, actual raster dimensions, actual known/inside source pixel counts, actual producer mark counts; no hidden coordinates. No view/bridge changes.",
+  "prior_actual_R206_observation": "Actual screenshot minimap with tiny near-uniform team-colored points, faint explored terrain and broad legitimate unknown region; no fake exploration or change to fair positions.",
+  "prior_actual_R206_raster_sha256": "451aab585bdb4f08754ac3c08fcef582e33e767c17441c022ccd225737230b75",
+  "prior_actual_R206_receipt_sha256": "d11359d57f7b53daf9cb75dd84e6e7b621f7803358b6167496fa96b15bd72525",
+  "public": false,
+  "schema": "vc-r221-native-strategic-atlas-readability-private-source/1",
+  "scope": "Exact native map producer unchanged. Realm raster 96\u00b2\u2192128\u00b2 current/explored sample mapping through original map_pixels setup, exact source palette RGB lookup (unknown/outside still uniform, fail closed on unknown class, no interpolation/hidden terrain), exact percentage of explored raster samples only. Distinct true known food/wood/iron glyphs based exact already-authorized marks/tints, actual team legend derives real known home marker (else blue/red), collapsed true same-team/selection centroid+count grouping and no invented units; expanded map shows each original authorized unit position and existing known facilities/resource marks. Real current camera frame/aim, existing destination_requested camera-only tap, exact world/area mappings unchanged, expanded legend explains current/explored/unknown/resource and camera-only interaction. No new map option, hidden source lookup, actor query, fairness claim, resource/AI/movement economy change, no new UID/assets. 128 raster samples 16384 vs 9216, +77.8% presentation sampling only; native runtime/GPU/phone impact unverified."
+}

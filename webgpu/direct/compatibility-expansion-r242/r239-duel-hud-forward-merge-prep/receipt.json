@@ -1,0 +1,53 @@
+{
+  "schema": "vc-r242-r239-duel-hud-forward-merge/1",
+  "status": "source-only forward/inverse exact overlay; no actual materialization/import/runtime",
+  "actual_r236_base": "/workspace/scratch/539b1a9434de/vc-r236-integrated-private-source/project",
+  "actual_r236_source_ledger_sha256": "305ebf7bb47d4f58a0956e8c299a3fc9accef99fe4f8b0c2fee60d79ae0a1ac9",
+  "actual_r236_import_receipt_sha256": "8c14a6afaeab5b4800aff1c400a301c456cea3d843e969360376bc982c1b128b",
+  "original_r239_receipt_sha256": "0d27f87b37668134c6b7991b477ea3efa1cc60f40cddf7e834a9fa9d6af181f3",
+  "changes": [
+    {
+      "path": "frontier_r62_duel_art_view.gd",
+      "before": "3c47fd1a2890c85e9a7404190e72265dbc885d7c1f30256ab802eae36c40257c",
+      "after": "b4a7df08a3ef65e57bfbb7d3cc172ddbe091837528dd6dd02eb93da5e3957dc2",
+      "anchors": [
+        {
+          "before": "var title_new:Button",
+          "after": "const R239DuelFieldHUD=preload(\"res://frontier_r239_duel_field_hud.gd\")\nvar r239_duel_hud\nfunc _r102_reflow():\n\tif r239_duel_hud!=null and r239_duel_hud.active(self):r239_duel_hud.reflow(self)\n\telse:super._r102_reflow()\n\nvar title_new:Button"
+        },
+        {
+          "before": "func _show_lab_menu():\n",
+          "after": "func _show_lab_menu():\n\tr239_duel_hud=null\n"
+        },
+        {
+          "before": "\tduel_detailed_keep.refresh(self)\n\tlast_start[\"duel_art_mounted\"]",
+          "after": "\tr239_duel_hud=R239DuelFieldHUD.new()\n\tif not r239_duel_hud.mount(self):r239_duel_hud=null\n\tlast_start[\"r239_duel_field_hud\"]=r239_duel_hud!=null\n\tduel_detailed_keep.refresh(self)\n\tlast_start[\"duel_art_mounted\"]"
+        },
+        {
+          "before": "\t\tresult[\"native_deck\"]=",
+          "after": "\t\tif r239_duel_hud!=null and r239_duel_hud.active(self):result[\"r239_duel_field_hud\"]=r239_duel_hud.receipt(self)\n\t\tresult[\"native_deck\"]="
+        }
+      ]
+    },
+    {
+      "path": "frontier_r239_duel_field_hud.gd",
+      "before": null,
+      "after": "6f5b41e60efb03997e6ecec1a8e068e3b511fcfb049e2f1ec8938368e6c3ca4d"
+    }
+  ],
+  "preserved": {
+    "r235_helper_sha256": "d92eb8360ee119cc1f3c7f40c64291d4337356cfe420ba5724567fa36ad855ec",
+    "all_actual_r236_duel_view_bytes_restored_by_inverse": true,
+    "all_existing_shared_assets_and_native_HUD_helpers_verified_exact": {
+      "frontier_r70_native_battle_hud_layout.gd": "b4b813151848f222586f3ad8ee34fca07f50007fb4c55f26bb9f83568749b207",
+      "frontier_r126_native_field_skin.gd": "fdd19b8dbd01d762395afb4d1e24fc19049027da8cc5d17461ab932e1aa2b833",
+      "ui/portraits/r104/barracks.png": "bcf6ef672dfc29720e538027de8d15d8d030a37fb1eaf65a3c02728cb7abbd30",
+      "ui/portraits/r104/stable.png": "4049070117a066b0984ab0c7bad5e93be7f6c77fd9e66d65cced2ebef0b20aec",
+      "ui/portraits/r104/storehouse.png": "b4e55a9b8a33b03e694c0e9b50afbdbcc5960adca3fd0d9cc346eaf21fc05691",
+      "ui/portraits/r104/SOURCE-CREDITS.md": "92dc76b71de3bcaab8dd15bb4937f43cf044f7ca4e9e56c2f020a42edb7fe5a6"
+    }
+  },
+  "future_expected_uid": "frontier_r239_duel_field_hud.gd.uid",
+  "future_imports": "Original imported assets unchanged; one new GDScript UID expected, no new raw art or imported textures. Actual later native check/layout/raster necessary.",
+  "r241_coordination": "If separate new source also edits R62, replay these four exact anchors and verify inverse against its newly frozen source; reject shared conflict."
+}

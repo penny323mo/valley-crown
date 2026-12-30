@@ -1,0 +1,155 @@
+{
+  "schema": "vc-r206-immutable-exact-wasm-dedup/1",
+  "anchor": "vc-r108-native-only-export/output/frontier-r108-native-playable-private.wasm",
+  "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6",
+  "original_distinct_inodes": 6,
+  "paths_preserved": 68,
+  "actual_free_delta_bytes": 188530688,
+  "relinked": [
+    {
+      "path": "vc-r204-native-only-stage/frontier-r204-native-playable-private.wasm",
+      "old_inode": 656563,
+      "same_new_inode": true
+    },
+    {
+      "path": "vc-r187-native-only-stage/frontier-r187-native-playable-private.wasm",
+      "old_inode": 439373,
+      "same_new_inode": true
+    },
+    {
+      "path": "vc-r196-native-only-export/output/frontier-r196-native-playable-private.wasm",
+      "old_inode": 454771,
+      "same_new_inode": true
+    },
+    {
+      "path": "vc-r197-native-adoption-stage/frontier-r196-native-playable-private.wasm",
+      "old_inode": 454771,
+      "same_new_inode": true
+    },
+    {
+      "path": "vc-r204-native-only-export/output/frontier-r204-native-playable-private.wasm",
+      "old_inode": 656563,
+      "same_new_inode": true
+    },
+    {
+      "path": "vc-r189-native-only-export/output/frontier-r189-native-playable-private.wasm",
+      "old_inode": 447064,
+      "same_new_inode": true
+    },
+    {
+      "path": "vc-r206-native-adoption-stage/frontier-r204-native-playable-private.wasm",
+      "old_inode": 656563,
+      "same_new_inode": true
+    },
+    {
+      "path": "vc-r180-native-only-stage/frontier-r177-native-playable-private.wasm",
+      "old_inode": 303083,
+      "same_new_inode": true
+    },
+    {
+      "path": "vc-r188-native-adoption-stage/frontier-r187-native-playable-private.wasm",
+      "old_inode": 439373,
+      "same_new_inode": true
+    },
+    {
+      "path": "vc-r187-native-only-export/output/frontier-r187-native-playable-private.wasm",
+      "old_inode": 439373,
+      "same_new_inode": true
+    },
+    {
+      "path": "vc-r189-native-only-stage/frontier-r189-native-playable-private.wasm",
+      "old_inode": 447064,
+      "same_new_inode": true
+    },
+    {
+      "path": "vc-r177-native-only-stage/frontier-r177-native-playable-private.wasm",
+      "old_inode": 303083,
+      "same_new_inode": true
+    },
+    {
+      "path": "vc-r196-native-only-stage/frontier-r196-native-playable-private.wasm",
+      "old_inode": 454771,
+      "same_new_inode": true
+    },
+    {
+      "path": "vc-r190-native-adoption-stage/frontier-r189-native-playable-private.wasm",
+      "old_inode": 447064,
+      "same_new_inode": true
+    },
+    {
+      "path": "vc-r177-native-only-export/output/frontier-r177-native-playable-private.wasm",
+      "old_inode": 303083,
+      "same_new_inode": true
+    }
+  ],
+  "checked": [
+    "vc-r108-native-only-export/output/frontier-r108-native-playable-private.wasm",
+    "vc-r96-native-only-stage/frontier-r96-native-playable-private.wasm",
+    "vc-r124-native-only-boot-schema-corrected-stage/frontier-r124-native-playable-private.wasm",
+    "vc-r80-duel-web-export/frontier-duel-r80-native.wasm",
+    "vc-r72-duel-web-stage/frontier-duel-r72-native.wasm",
+    "vc-r102-native-only-export/output/frontier-r102-native-playable-private.wasm",
+    "vc-r204-native-only-stage/frontier-r204-native-playable-private.wasm",
+    "vc-r187-native-only-stage/frontier-r187-native-playable-private.wasm",
+    "vc-r113-native-only-export/output/frontier-r113-native-playable-private.wasm",
+    "vc-r111-native-only-stage/frontier-r111-native-playable-private.wasm",
+    "vc-r142-native-only-stage/frontier-r142-native-playable-private.wasm",
+    "vc-r88-native-only-stage/frontier-r88-native-forest-private.wasm",
+    "vc-r196-native-only-export/output/frontier-r196-native-playable-private.wasm",
+    "vc-r117-native-only-export/output/frontier-r117-native-playable-private.wasm",
+    "vc-r90-duel-lightweight-web-export/frontier-duel-r90-native.wasm",
+    "vc-r197-native-adoption-stage/frontier-r196-native-playable-private.wasm",
+    "vc-r142-native-only-export/output/frontier-r142-native-playable-private.wasm",
+    "vc-r69-startup-private-stage/frontier-r69-startup-lease.wasm",
+    "vc-r117-native-only-stage/frontier-r117-native-playable-private.wasm",
+    "vc-r166-native-only-stage/frontier-r166-native-playable-private.wasm",
+    "vc-r127-native-only-stage/frontier-r127-native-playable-private.wasm",
+    "vc-r112-native-only-export/output/frontier-r112-native-playable-private.wasm",
+    "vc-r92-native-only-stage/frontier-r92-native-playable-private.wasm",
+    "vc-r74-four-native-product-private-stage/frontier-r74-native-product-lease.wasm",
+    "vc-r87-duel-camera-web-stage/frontier-duel-r87-native.wasm",
+    "vc-r125-native-only-export/output/frontier-r125-native-playable-private.wasm",
+    "vc-r150-native-only-export/output/frontier-r150-native-playable-private.wasm",
+    "vc-r113-native-only-stage/frontier-r113-native-playable-private.wasm",
+    "vc-r100-native-only-stage/frontier-r100-native-playable-private.wasm",
+    "vc-r204-native-only-export/output/frontier-r204-native-playable-private.wasm",
+    "vc-r83-four-watchdog-product-private-stage/frontier-r83-native-pulse-product.wasm",
+    "vc-r131-native-only-export/output/frontier-r131-native-playable-private.wasm",
+    "vc-r90-duel-lightweight-web-stage/frontier-duel-r90-native.wasm",
+    "vc-r166-native-only-export/output/frontier-r166-native-playable-private.wasm",
+    "vc-r115-native-only-stage/frontier-r115-native-playable-private.wasm",
+    "vc-r65-native-lease-private-stage/frontier-r61-native-presentation-lease.wasm",
+    "vc-r139-native-only-export/output/frontier-r139-native-playable-private.wasm",
+    "vc-r189-native-only-export/output/frontier-r189-native-playable-private.wasm",
+    "vc-r112-native-only-stage/frontier-r112-native-playable-private.wasm",
+    "vc-r102-native-only-stage/frontier-r102-native-playable-private.wasm",
+    "vc-r115-native-only-export/output/frontier-r115-native-playable-private.wasm",
+    "vc-r124-native-only-export/output/frontier-r124-native-playable-private.wasm",
+    "vc-r81-four-combined-private-stage/frontier-r79-native-product-lease.wasm",
+    "vc-r105-native-only-stage/frontier-r105-native-playable-private.wasm",
+    "vc-r100-native-only-export/output/frontier-r100-native-playable-private.wasm",
+    "vc-r111-native-only-export/output/frontier-r111-native-playable-private.wasm",
+    "vc-r94-native-only-stage/frontier-r94-native-playable-private.wasm",
+    "vc-r139-native-only-stage/frontier-r139-native-playable-private.wasm",
+    "vc-r206-native-adoption-stage/frontier-r204-native-playable-private.wasm",
+    "vc-r180-native-only-stage/frontier-r177-native-playable-private.wasm",
+    "vc-r188-native-adoption-stage/frontier-r187-native-playable-private.wasm",
+    "vc-r120-native-only-export/output/frontier-r120-native-playable-private.wasm",
+    "vc-r87-four-combined-product-private-stage/frontier-r86-native-combined-product.wasm",
+    "vc-r127-native-only-export/output/frontier-r127-native-playable-private.wasm",
+    "vc-r187-native-only-export/output/frontier-r187-native-playable-private.wasm",
+    "vc-r80-duel-web-stage/frontier-duel-r80-native.wasm",
+    "vc-r131-native-only-stage/frontier-r131-native-playable-private.wasm",
+    "vc-r108-native-only-stage/frontier-r108-native-playable-private.wasm",
+    "vc-r150-native-only-stage/frontier-r150-native-playable-private.wasm",
+    "vc-r125-native-only-stage/frontier-r125-native-playable-private.wasm",
+    "vc-r189-native-only-stage/frontier-r189-native-playable-private.wasm",
+    "vc-r105-native-only-export/output/frontier-r105-native-playable-private.wasm",
+    "vc-r177-native-only-stage/frontier-r177-native-playable-private.wasm",
+    "vc-r196-native-only-stage/frontier-r196-native-playable-private.wasm",
+    "vc-r120-native-only-stage/frontier-r120-native-playable-private.wasm",
+    "vc-r190-native-adoption-stage/frontier-r189-native-playable-private.wasm",
+    "vc-r177-native-only-export/output/frontier-r177-native-playable-private.wasm",
+    "vc-r124-native-only-stage/frontier-r124-native-playable-private.wasm"
+  ]
+}

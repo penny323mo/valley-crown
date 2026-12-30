@@ -1,0 +1,83 @@
+{
+  "actual_godot_runtime": false,
+  "actual_source_only": true,
+  "base_actual_import_receipt_sha256": "cdd21ca22b9761ffb5c901fa7e27b838a8bcdbade00423b80d964d08d4f92600",
+  "base_full_sha256": "7ece37d57633174de35c719da29dc4b25d4fbfb5580b53edc55486869d1c0dfc",
+  "base_import_sha256": "692fa62942367b391ceb8af7af24e3d8e1ee5ffbd8f79b031861dc77a01558fa",
+  "base_source_sha256": "7b23ca673b3bbf1a75f3c99db0e84c22b4b06598f322060f53ec03eeb956b008",
+  "changed_source": {
+    "candidate-layout-balanced-r218.json": {
+      "after": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+      "before": null,
+      "bytes": 84914,
+      "from": "vc-r218-six-fair-frontier-access-prep/candidate-layout-balanced-r218.json"
+    },
+    "frontier_r135_parallel_growth.gd": {
+      "after": "22b89c7387c972846322f8386251f5ab5d9b815cc9a6fc54d50e5c864db6a259",
+      "before": "b36c788f6a747b90477012e908a567620cffa52d843d1c9900c63575e0fbc1a4",
+      "bytes": 2593,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_r135_parallel_growth.gd"
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "after": "2f3dec8ea9f135d4f46b65251349ec3954684b8bd787a96cc8450509d007b135",
+      "before": "795698f4750166820fff2c4ee7bd4824a4e6ef84894aab4978a0c5dbc3d5a8ec",
+      "bytes": 35284,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_r46_parallel_fronts_ai.gd"
+    },
+    "frontier_r46_parallel_fronts_private.gd": {
+      "after": "75d6b4d79eb794ad40f92e3d5e2e04e6c5d03f95092c6d3a12d0a3a559a590cc",
+      "before": "863f4bf68457012371e11bdae9156d36991ad8234584c3724b506a2fa4e93fa8",
+      "bytes": 1320,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_r46_parallel_fronts_private.gd"
+    },
+    "frontier_r46_parallel_fronts_scope.gd": {
+      "after": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+      "before": "9cb48b328d3ead91e56aabe8dc83e94e8093ccbd21fddcc9f24dbf591813fa1a",
+      "bytes": 2300,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_r46_parallel_fronts_scope.gd"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "90c18a33b498bb24265f107f9bc5b3a5b3f442e6d016779b60d58f621f3230ef",
+      "before": "e5d69dee8979db69ab69d7b3e343082c76dc50ca446b89895143cfa3d05e6789",
+      "bytes": 22827,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_r46_parallel_fronts_view.gd"
+    },
+    "frontier_r46_parallel_render_bridge.gd": {
+      "after": "5f87c7616b81fcde694a60a6da2b422f7ddfce8cf2567f7df5ddda58380e971c",
+      "before": "cfc3f4db2458e7a379bc38cc0750a0ec8cb6f7eed8f6388d710544af5ee5ffae",
+      "bytes": 4542,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_r46_parallel_render_bridge.gd"
+    },
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": {
+      "after": "fd05f957fd6c5b715d0abb098571b118232dcb4ca1bcb5b21c19558baa3894bd",
+      "before": "d4ff2b68423886fb778464993f87bf66067058110038f37bfec0d12e66f0523a",
+      "bytes": 10617,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_v45_civic_parallel_fronts_geometry_candidate.gd"
+    },
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": {
+      "after": "ddb7eae015f427b13baeab450c44f5803439dc02976aeb124a85bc6f36b7d840",
+      "before": "7334a44ed8910cfa17f01a56d9756eb743392e71befc0ec2404043b8cad70fcc",
+      "bytes": 13216,
+      "from": "vc-r218-six-fair-frontier-access-prep/overlay/frontier_v45_civic_parallel_fronts_match_candidate.gd"
+    }
+  },
+  "expected_import_sha256": "692fa62942367b391ceb8af7af24e3d8e1ee5ffbd8f79b031861dc77a01558fa",
+  "expected_pre_import_full_sha256": "b3eacc5e001a0d6957515c40aae0239906b1167e883f49fdcf343203bd3d93e3",
+  "expected_source_sha256": "0e640148c9ac563f90a977fc3f9a3ffd5c0a03704bf9ea4d1fe62d9e3d6f896b",
+  "full_count": 3471,
+  "import_count": 796,
+  "native_direct_only_flag": "--r218-native-six-balanced-ore",
+  "new_geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+  "new_model": "v218_parallel_fronts_equal_service_model_v1",
+  "new_uid_sidecars_expected": [],
+  "new_web_export_inclusion": false,
+  "old_authority_bridge_scope_preserved": true,
+  "old_model_preserved": true,
+  "prior_actual_r102_native_sha256": "b9194a81f5edbbdd1d4780292af54d51f941afa314bf56f9f5925b47c3596a92",
+  "public": false,
+  "schema": "vc-r218-six-native-iron-service-fairness-source/1",
+  "scope": "Actual stock masks relocated on existing axis, exact same all material amounts; source-derived static BFS equal nearest three bonus iron service lengths, future actual native model setup gate verifies actual same; no change to starting units/home/spawn/roads/rules/fees/save or public route. All global ally pair distances need not be equal in parallel teams; not a new radial map.",
+  "source_count": 2587,
+  "source_static_audit_sha256": "986fce8aea8a24ca2f09c0ae73ec097ac57cd6ba7c87748db732b87305d1a05e",
+  "web_admission_changed": false
+}

@@ -1,0 +1,54 @@
+{
+  "actual_existing_2k_ground_assets_untouched": true,
+  "actual_phone": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "authored_triangles_per_cluster": 384,
+  "base_actual_import_receipt_sha256": "a0616314a576d7d46ceb9771904287d5084f08450c3c0f4707f03d4103e1f6ef",
+  "base_actual_source_files_sha256": "5ca3a48792aec4bd1e423b66d69f79552544ffb3771611bd05be1b05fa0c9138",
+  "changed_source": {
+    "frontier_r178_native_meadow_understory.gd": {
+      "after": "83718aa790604670e7b435bf90442584bade77605b609840a2d85c4726f7f178",
+      "before": "93e551c2a4eb654665ef0123a3e348265381e217352962905cd9e232f7b3ac18"
+    },
+    "frontier_r53_spacing_district_contact.gd": {
+      "after": "d355590c690fd4b34d3e330b0362c64d30512b828c25d247688c61e4e570df39",
+      "before": "8f45fb89090f84487786e7f6e994415c732c088b6f1dae463608c1e23d7a9c8b"
+    }
+  },
+  "guard_pins": {
+    "art/LANDSCAPE-CREDITS.md": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+    "art/landscape/authentic-berry-shrub.glb": "c25bee09daf2fc5750118519026ae720fa4c1dfa9e06bb96ece86d8ef176ba76",
+    "art/landscape/authentic-berry-shrub_branch-01.png": "e47b7aaab2f1dea22b54647cf393238a6570d67fb556e00bd295edd39be071c1",
+    "art/landscape/authentic-berry-shrub_branch-02.png": "679389a72b5897c5c444d3afb87442c465632c2e52866ef07406c09a31d396a1",
+    "art/landscape/forest.jpg": "31180ca68182b7c367536e0f5fd42b4a5049c8525f73ccc433f232a610f8f94d",
+    "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+    "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+    "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+    "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r51_spacing_view.gd": "4671b9bf1e092a36d64df4ca1b77954dff964afc328031942e891efaa1d269c0",
+    "frontier_r53_spacing_gate_forecourt.gd": "051762f1ba07e934eece50489df5a242d724a5fb703ffac7b7165bbf6316c26e",
+    "frontier_r70_native_four_hd.gd": "2f55a1d5095ae2a6230ef30c91638f5e980fd86220694fd6e0fbe37d22984038",
+    "frontier_r82_native_environment.gd": "4c68bf1027c8482e02aebb85bda748149f056bb6809243f582c8e8c76d906ecf",
+    "frontier_r89_native_courtyard.gd": "3914a473ab5599d940324f0ac470a2492acdeb0756569308c93bf4fc7992d7f9",
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": "664a7ff1c66b3c80eca830113f7f06531066c35afdb839a21c684b7face5f5d2"
+  },
+  "max_drift_groups": 8,
+  "max_total_clusters": 24,
+  "max_total_understory_triangles": 9216,
+  "original_forest_floor_source_dimensions": [
+    512,
+    512
+  ],
+  "original_two_genuine_foliage_source_dimensions": [
+    512,
+    512
+  ],
+  "prior_actual_R197_image_sha256": "d347056eaaf8f9cc584735be2a8bb2e38afc46b0e8b62fb659cf4ff859943716",
+  "prior_actual_R197_receipt_sha256": "0eeadcbc5f5032232fc3883a206994c9d1ee1fbd31ebfa83b00546efa28bd65d",
+  "prior_actual_observation": "Actual1280x720 R197 mature raster broad barren lawn, 24 true current R178 foliage instances bound but extremely small and scattered on uniform 3-cell lattice. Existing actual 2K ground/wood stock resources remain; no proof higher backing alone resolves composition.",
+  "public": false,
+  "schema": "vc-r207-native-opening-woodland-verge-composition/1",
+  "scope": "Eight maximum natural low verge and woodland-edge drifts, two/three existing genuine authored shrub specimens per group, <=24/9216 triangles total unchanged. Anchors only actual current reserved road atlas/real current visible wood stock mask, all placements outside true routes, occupied cells, stock, construction reserves, actors, both current fog, and actual projected geometry support. No berries/new resource/trees, no blockers, hide during placement and current ancestor retirement. Current actual woodland ground contact sparse cache gets one organic carpet confined exact current occupied wood mask and ACTUAL current mesh canopy AABB, no new ground authority or shader/texture bytes; original 2K grass/path diffuse/normal remain. Actual 512 foliage and forest-floor textures retained, physically small and no fake upscale or universal HD claim. Existing R200 forest scene unchanged. No game/remote."
+}

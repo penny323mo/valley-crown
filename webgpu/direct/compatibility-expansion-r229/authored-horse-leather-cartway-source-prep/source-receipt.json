@@ -1,0 +1,301 @@
+{
+  "actual_base_import": false,
+  "actual_native": false,
+  "actual_new_import": false,
+  "actual_new_raw_bytes": 3813704,
+  "actual_original_horse_source_sha256": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+  "actual_public": false,
+  "actual_raster": false,
+  "anticipated_new_import_cache": [
+    ".godot/imported/original-author-horse-lod1.glb-6c79d06d4920e38f125c67b92b67f281.scn",
+    ".godot/imported/original-author-horse-lod1.glb-6c79d06d4920e38f125c67b92b67f281.md5",
+    ".godot/imported/original-author-horse-lod1_authored-coat-normal.png-e5b87fab3aa2ceca17199dded9093ee1.ctex",
+    ".godot/imported/original-author-horse-lod1_authored-coat-normal.png-e5b87fab3aa2ceca17199dded9093ee1.md5",
+    ".godot/imported/original-author-horse-lod1_authored-coat-basecolor.png-04ead86a8eb3426a51a1f00097cfa8e2.ctex",
+    ".godot/imported/original-author-horse-lod1_authored-coat-basecolor.png-04ead86a8eb3426a51a1f00097cfa8e2.md5",
+    ".godot/imported/original-author-horse-lod1_authored-coat-rough-metal.png-e680ef6e950c474481c296ec255d8104.ctex",
+    ".godot/imported/original-author-horse-lod1_authored-coat-rough-metal.png-e680ef6e950c474481c296ec255d8104.md5"
+  ],
+  "anticipated_new_source_extraction": [
+    "art/native-r219-mounted/original-author-horse-lod1.glb.import",
+    "art/native-r219-mounted/original-author-horse-lod1_authored-coat-normal.png",
+    "art/native-r219-mounted/original-author-horse-lod1_authored-coat-normal.png.import",
+    "art/native-r219-mounted/original-author-horse-lod1_authored-coat-basecolor.png",
+    "art/native-r219-mounted/original-author-horse-lod1_authored-coat-basecolor.png.import",
+    "art/native-r219-mounted/original-author-horse-lod1_authored-coat-rough-metal.png",
+    "art/native-r219-mounted/original-author-horse-lod1_authored-coat-rough-metal.png.import"
+  ],
+  "anticipated_new_uids": [
+    "frontier_r219_native_horse_detail.gd.uid",
+    "frontier_r224_native_worker_leather.gd.uid",
+    "frontier_r224_worker_leather.gdshader.uid"
+  ],
+  "base_expected_predicted_uid_sidecars": [
+    "frontier_r212_native_keep_logistics.gd.uid",
+    "frontier_r220_native_sky_ibl.gd.uid",
+    "frontier_r220_native_sky_ibl.gdshader.uid"
+  ],
+  "base_expected_preimport_full_files_sha256": "cf0491490cb57b34291fa8c6f3cc38b58ff4926c8839118f5cf899bdfeaba0a7",
+  "base_expected_preimport_import_files_sha256": "692fa62942367b391ceb8af7af24e3d8e1ee5ffbd8f79b031861dc77a01558fa",
+  "base_expected_preimport_source_files_sha256": "886cc6257d539e40827b143f0ad13f19a5f13420e1d26c7f7b6c8658e2bba552",
+  "base_expected_recipe": "vc-r228-minimap-indent-corrected-integrated-prep/source-receipt.json",
+  "base_expected_recipe_sha256": "38f31112c689c3c7b3e330eab5663b898b56870e1c483a596778c49de6666c8a",
+  "changed_source": {
+    "art/native-r219-mounted/LICENSE-MESH2MOTION-CC0.MD": {
+      "after": "52fec1c484df708c16b4c27b2bf0d7f0d3994105c57adc4b9e6f95bcfd9de65f",
+      "before": null,
+      "bytes": 294,
+      "from": "vc-r219-prep/native-mounted-art/overlay/art/native-r219-mounted/LICENSE-MESH2MOTION-CC0.MD"
+    },
+    "art/native-r219-mounted/MOUNTED-SOURCE-LICENSE-CLOSURE.json": {
+      "after": "afbc5969d40a3c6da1a78c46342961919b5e3f6ace8b218d92af625f751dea47",
+      "before": null,
+      "bytes": 5288,
+      "from": "vc-r219-prep/native-mounted-art/overlay/art/native-r219-mounted/MOUNTED-SOURCE-LICENSE-CLOSURE.json"
+    },
+    "art/native-r219-mounted/SOURCE-CREDITS.md": {
+      "after": "21a7e303473579536ae921c40bac4c70b591ddd4d00b8bf99ea0495c4522b92a",
+      "before": null,
+      "bytes": 749,
+      "from": "vc-r219-prep/native-mounted-art/overlay/art/native-r219-mounted/SOURCE-CREDITS.md"
+    },
+    "art/native-r219-mounted/original-author-horse-lod1.glb": {
+      "after": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+      "before": null,
+      "bytes": 3813704,
+      "from": "vc-r219-prep/native-mounted-art/overlay/art/native-r219-mounted/original-author-horse-lod1.glb"
+    },
+    "export_presets.cfg": {
+      "after": "586967cfa147051fa298ca3db4e604d48200596b07868b8f52e26bb45666140f",
+      "before": "f35bbe1cb44cbaae0cb41e3e42bbfbcaec62f04cb07b0afa922260265f11e1ee",
+      "bytes": 4604,
+      "from": "vc-r229-authored-horse-leather-cartway-source-prep/export_presets.cfg"
+    },
+    "frontier_r106_native_cobblestone.gd": {
+      "after": "07dbc8cf69965dd979db75d7d8b47cfed503f28da9db8562a4001899fe7ee51b",
+      "before": "f5941dc24466290d7fe4d6a325951948a6463bf82384ac32619b593fcf7d33ad",
+      "bytes": 9915,
+      "from": "vc-r225-native-coherent-cartway-depth-prep/frontier_r106_native_cobblestone.gd"
+    },
+    "frontier_r219_native_horse_detail.gd": {
+      "after": "7229895ab98ab16600bc77b98b89c95c1860bce69025077c1abfff3379b8c35b",
+      "before": null,
+      "bytes": 17543,
+      "from": "vc-r219-prep/native-mounted-art/overlay/frontier_r219_native_horse_detail.gd"
+    },
+    "frontier_r224_native_worker_leather.gd": {
+      "after": "e586b8befae18cb33d3b8c27aefaf512fd8216694f64681bce64c053a7e561aa",
+      "before": null,
+      "bytes": 9271,
+      "from": "vc-r224-native-worker-original-leather-2k-prep/frontier_r224_native_worker_leather.gd"
+    },
+    "frontier_r224_worker_leather.gdshader": {
+      "after": "f1a25dd88b66f95bc7d30a1a8ac84512dbc5fa45f606596e75fed1027010ebc3",
+      "before": null,
+      "bytes": 2020,
+      "from": "vc-r224-native-worker-original-leather-2k-prep/frontier_r224_worker_leather.gdshader"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "9ea1a18fe76d21279b66509f05d955c40713533a300f39bf81ad7c05a28de0ea",
+      "before": "9bcd7e12b1c10c250d2801ed2bd75e5be0c2b8ddc1d881e4cc89407a5e26fb96",
+      "bytes": 74775,
+      "from": "vc-r229-authored-horse-leather-cartway-source-prep/frontier_r51_spacing_view.gd"
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "after": "6909bcb6ba0190017ac2c345cf731393e9dd0ac40585eb4584d5ed0830e62feb",
+      "before": "2f55a1d5095ae2a6230ef30c91638f5e980fd86220694fd6e0fbe37d22984038",
+      "bytes": 11178,
+      "from": "vc-r225-native-coherent-cartway-depth-prep/frontier_r70_native_four_hd.gd"
+    },
+    "frontier_r82_native_environment.gd": {
+      "after": "6586a1cb42bb30531c8cc13b84af24953a991a5ca0759cb9e47ee534a783eee8",
+      "before": "1b2296308a02a3995d2ac9bd2dbc6513de3558fe7ef2427c35eae37cee4f1c70",
+      "bytes": 54059,
+      "from": "vc-r225-native-coherent-cartway-depth-prep/frontier_r82_native_environment.gd"
+    },
+    "frontier_r83_native_worker_detail.gd": {
+      "after": "791120b0fc23d87a1fcf0ebf35cdc0f21eed9d5c57db97fbf09840fe897caf61",
+      "before": "c614d2239193b5c7d78a63519e7f765ce08be9488f053d0333642c535f28d131",
+      "bytes": 28187,
+      "from": "vc-r224-native-worker-original-leather-2k-prep/frontier_r83_native_worker_detail.gd"
+    },
+    "frontier_r89_native_courtyard.gd": {
+      "after": "dcc75ce49c4cd283eefc2b578dcf8cd16645e7c674d39bf570ad5ae477cdb94d",
+      "before": "3914a473ab5599d940324f0ac470a2492acdeb0756569308c93bf4fc7992d7f9",
+      "bytes": 7589,
+      "from": "vc-r225-native-coherent-cartway-depth-prep/frontier_r89_native_courtyard.gd"
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "after": "3ad12d57b6aed5e136c60e33656bccdbff37f87fe543f8983021aa01eaeaa53e",
+      "before": "664a7ff1c66b3c80eca830113f7f06531066c35afdb839a21c684b7face5f5d2",
+      "bytes": 54610,
+      "from": "vc-r225-native-coherent-cartway-depth-prep/frontier_v19_timber_gate_forecourt_ground.gdshader"
+    }
+  },
+  "expected_provisional_full_count": 3481,
+  "expected_provisional_full_files_sha256": "9bec9ca8e4828385a99157493bb65fe8c8fe9f1802b23fd6c2d3c0fb4c73c352",
+  "expected_provisional_import_count": 796,
+  "expected_provisional_import_files_sha256": "692fa62942367b391ceb8af7af24e3d8e1ee5ffbd8f79b031861dc77a01558fa",
+  "expected_provisional_source_count": 2597,
+  "expected_provisional_source_files_sha256": "f0409440cd02b075a64663f836283e6ba49fdeacfcd05f09adfbfaac76d883ca",
+  "explicit_private_opt_ins_only": [
+    "--r219-native-authored-horse-pilot",
+    "--r224-worker-leather-2k-pilot"
+  ],
+  "future_import_scope": "No exact UID values or postimport count asserted yet. New source predicted horse GLB .import and three embedded original PNG plus 3 .png.import, 3 new script/shader .uid, and 8 new import cache paths. Exact actual imported source pixels/hash/old closure unchanged required; no fake UID. Nova base R228 currently HOLD; must rebase on actual clean successor receipt with explicit exact corrected source guards before candidate. No new materialization or actual runtime.",
+  "guard_pins": {
+    "art/native-r106-cobblestone/SOURCE-CREDITS.md": "83911ce85a30288113664ec352f92a7778441d49794eeaaa768697ec212d7a44",
+    "art/native-r106-cobblestone/cobblestone_floor_001_arm_2k.jpg.bin": "933b01765a5eb4851ce00eec7d657e005a89a0e5d45ab562cac999f36b16875a",
+    "art/native-r106-cobblestone/cobblestone_floor_001_diff_2k.jpg.bin": "cb290db525b86cb9ce398fc42b5547ee79943b68fa2e35c9cf2c4ad3abd3f3bc",
+    "art/native-r106-cobblestone/cobblestone_floor_001_nor_gl_2k.jpg.bin": "f4a33714608a5ebf0895084a3821d64619f3e565f8840716177cd5be9655f50b",
+    "art/native-r115-worker-clothing/brown_leather_albedo_2k.jpg.bin": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+    "art/native-r133-actor-leather/SOURCE-CREDITS.md": "3d7458ff39569fe553aebc1909ff8b6e57c03ae27a7ea61e59bbd02eb3f46835",
+    "art/native-r133-actor-leather/SOURCE-RECEIPT.json": "cf11bef3fafb678c788c8621217dfaf2b758c88514400adf04a1db3c9ae258e1",
+    "art/native-r133-actor-leather/brown_leather_nor_gl_2k.jpg.bin": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+    "art/native-r133-actor-leather/brown_leather_rough_2k.jpg.bin": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+    "art/native-r70-hd/SOURCE-CREDITS.json": "9ef426a8817fcd53980d5a03050fa433b03b3b3d57352e3a449466a57593f08a",
+    "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+    "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+    "art/native-r83-workers/vinish-farmer-detail-body.glb": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+    "art/native-r83-workers/vinish-farmer-detail-body_leather.jpg": "9886a3bf8eb5f7b6b03d5ce9cd9c90886289a45a2e1d4df7822860d1d5bfa3d5",
+    "art/native-r83-workers/vinish-farmer-detail-body_leather_normal.jpg": "d6f44ea07f46a0aff449d730b86209ae90b66d186ea0f6df09e2a9972dd80832",
+    "frontier_horse_sculpt.gd": "c37bafd042c592e167c852cd325d810f4c477e16655a075af9b792cff74d1d87",
+    "frontier_mount.gd": "b67cee7b1581b8c610448e770109f111f52cdcbe6ea969328cf47154ede1410d",
+    "frontier_r130_native_armored_spear.gd": "4895f414a5b8e37c48430742b84631ce98a9a3b7e443320ef1bc25c81aa192d3",
+    "frontier_r133_armored_leather.gd": "90cbbed729cd4312aff8ff21fa616d1b972d2d13602bde657c706200b08c4086",
+    "frontier_r178_native_meadow_understory.gd": "83718aa790604670e7b435bf90442584bade77605b609840a2d85c4726f7f178",
+    "frontier_r193_native_worker_wool.gd": "be562656c793ecb32b4dbf7dc14f300dab7794cbd4546c2e02329482c2fa3eb3",
+    "frontier_r193_worker_wool.gdshader": "2f895b6d2e7d46565d05f3bfedb3dd21f7723eaa3b1cdd93c037551783500868",
+    "frontier_r53_spacing_district_contact.gd": "d355590c690fd4b34d3e330b0362c64d30512b828c25d247688c61e4e570df39",
+    "frontier_r53_spacing_gate_forecourt.gd": "051762f1ba07e934eece50489df5a242d724a5fb703ffac7b7165bbf6316c26e",
+    "frontier_realm_unit_role_art.gd": "b765665982ff4baaf754640d97b1244a1bff078ece4dad9173e88c116fe5abf8",
+    "frontier_spacious_civic_atlas.gd": "3d5a06a72606c8ec20cc45575dee7181c2c0411ba1efda5da4e0a2e90aa07033",
+    "frontier_units.gd": "01cc4ca2651fcfb1eb7d8d6500cbcf980ca4440b2012a59e78d166bc7792082c",
+    "frontier_v14_civic_product_district_ground.gdshader": "8b909bf9b27d2d09ca765b6d9f5981b7785c70c39b26ee6508675261f2586c09",
+    "frontier_v14_civic_product_ground.gdshader": "51d515c373a1611d0a3faeed94d26e6fbd682d1d2202b0a3dc94573dd588ec85"
+  },
+  "horse_import_plan_sha256": "61baabd52244e668def8e849a51331d7e2caa44296dc2c0548a16d4184928f55",
+  "new_immutable_raw": {
+    "art/native-r219-mounted/original-author-horse-lod1.glb": {
+      "after": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+      "before": null,
+      "bytes": 3813704,
+      "from": "vc-r219-prep/native-mounted-art/overlay/art/native-r219-mounted/original-author-horse-lod1.glb"
+    }
+  },
+  "observed_base_R228_import_HOLD": "actual import log reports R212 Cannot infer type of screen at line151; no admitted actual base. Require exact clean actual successor with explicit correction and UID proof.",
+  "observed_base_R228_import_HOLD_log_sha256": "98a6667037d992d66bbe3e67a1b713443afc7a5dbac4ecf53b5209dbc510574d",
+  "ordinary_R225_current_gate_shader_guarded": true,
+  "ordinary_launch_flags_unchanged": [
+    "--r126-native-quality-private",
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot",
+    "--r140-armored-chainmail-pilot",
+    "--r145-armored-woven-pilot",
+    "--r148-native-continue-private",
+    "--r159-archer-wool-private",
+    "--r161-native-clarity-private",
+    "--r170-armored-helmet-pilot",
+    "--r193-worker-wool-pilot",
+    "--r199-armored-stitched-garment-pilot"
+  ],
+  "schema": "vc-r229-provisional-authored-horse-leather-cartway-source-integration/1",
+  "source_component_receipt_pins": {
+    "vc-r219-prep/native-mounted-art/preset-hooks.json": "2654c1f748ee0f8bfa53657927bed33384de346c527ff6cd4882904daff00e16",
+    "vc-r219-prep/native-mounted-art/receipt.json": "e29fa09c119f7df2038bbf15714603b5395a77db8f578f963ed3ab29e52f9315",
+    "vc-r219-prep/native-mounted-art/view-hooks.json": "542a6570753e72f10e3893e1f2c211533d25be4e898eb1db8cac856ac5b29c8c",
+    "vc-r224-native-worker-original-leather-2k-prep/receipt.json": "0999c92c0386b250c56824877895be2cb48f3595856096e2c3a2aa13fd5ec650",
+    "vc-r225-native-coherent-cartway-depth-prep/receipt.json": "9ab307ded1002b93d49b27834b477608f0f6edde79005b6ae5da7ce1bcf54693",
+    "vc-r227-native-authored-horse-source-prep/import-closure-plan.json": "61baabd52244e668def8e849a51331d7e2caa44296dc2c0548a16d4184928f55",
+    "vc-r227-native-authored-horse-source-prep/source-receipt.json": "f0e01c6bc3fd89625eafb21dcf9b60ec37cfde459f5aad520c2850dd9ccfbda9"
+  },
+  "source_texture_rows": [
+    {
+      "anticipated_ctex": ".godot/imported/original-author-horse-lod1_authored-coat-normal.png-e5b87fab3aa2ceca17199dded9093ee1.ctex",
+      "anticipated_extracted_path": "art/native-r219-mounted/original-author-horse-lod1_authored-coat-normal.png",
+      "anticipated_md5": ".godot/imported/original-author-horse-lod1_authored-coat-normal.png-e5b87fab3aa2ceca17199dded9093ee1.md5",
+      "anticipated_texture_import_sidecar": "art/native-r219-mounted/original-author-horse-lod1_authored-coat-normal.png.import",
+      "decoded_dimensions": [
+        2048,
+        2048
+      ],
+      "decoded_extrema": [
+        [
+          107,
+          148
+        ],
+        [
+          107,
+          147
+        ],
+        [
+          252,
+          255
+        ]
+      ],
+      "decoded_mode": "RGB",
+      "decoded_pixel_sha256": "37879ab3e6552d28146c5abf29524d5428e3188c2cac43f7aa8b835ccdf03b4a",
+      "embedded_name": "authored-coat-normal",
+      "encoded_bytes": 1579631,
+      "encoded_sha256": "de653298e8adc7d4e5cb7e2ad7280d8762ef0c152e6152686c030464c0143475"
+    },
+    {
+      "anticipated_ctex": ".godot/imported/original-author-horse-lod1_authored-coat-basecolor.png-04ead86a8eb3426a51a1f00097cfa8e2.ctex",
+      "anticipated_extracted_path": "art/native-r219-mounted/original-author-horse-lod1_authored-coat-basecolor.png",
+      "anticipated_md5": ".godot/imported/original-author-horse-lod1_authored-coat-basecolor.png-04ead86a8eb3426a51a1f00097cfa8e2.md5",
+      "anticipated_texture_import_sidecar": "art/native-r219-mounted/original-author-horse-lod1_authored-coat-basecolor.png.import",
+      "decoded_dimensions": [
+        2048,
+        2048
+      ],
+      "decoded_extrema": [
+        [
+          20,
+          123
+        ],
+        [
+          12,
+          75
+        ],
+        [
+          6,
+          52
+        ]
+      ],
+      "decoded_mode": "RGB",
+      "decoded_pixel_sha256": "5d239aaf2cc1642811d24dd4ec9c30e58be4210e1917b58d5f6667f3a64699b4",
+      "embedded_name": "authored-coat-basecolor",
+      "encoded_bytes": 707914,
+      "encoded_sha256": "a21a240903f2a25ed1b8be174e8aa1085d47ea89ccb063c4734b188454f384e6"
+    },
+    {
+      "anticipated_ctex": ".godot/imported/original-author-horse-lod1_authored-coat-rough-metal.png-e680ef6e950c474481c296ec255d8104.ctex",
+      "anticipated_extracted_path": "art/native-r219-mounted/original-author-horse-lod1_authored-coat-rough-metal.png",
+      "anticipated_md5": ".godot/imported/original-author-horse-lod1_authored-coat-rough-metal.png-e680ef6e950c474481c296ec255d8104.md5",
+      "anticipated_texture_import_sidecar": "art/native-r219-mounted/original-author-horse-lod1_authored-coat-rough-metal.png.import",
+      "decoded_dimensions": [
+        2048,
+        2048
+      ],
+      "decoded_extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          71,
+          217
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "decoded_mode": "RGB",
+      "decoded_pixel_sha256": "a9ec39b7a578b8acc50d42b669dfa7b1ffe12cb4b834ae5e922a3368e7a67266",
+      "embedded_name": "authored-coat-rough-metal",
+      "encoded_bytes": 731052,
+      "encoded_sha256": "1fc78c678f88e57479b71f75f080d00fe07e9d12852998f756954c75409f7e06"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""Parent run after actual R250 stage; no browser/export here."""
+from pathlib import Path
+import hashlib,json,argparse
+D=Path(__file__).resolve().parent;W=D.parent
+p=argparse.ArgumentParser();p.add_argument('--stage-sha',required=True);p.add_argument('--stage',type=Path,default=Path('/tmp/vc-r250-native-ibl-optin-stage'));a=p.parse_args()
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();rpath=a.stage/'stage-receipt.json';r=json.loads(rpath.read_text());m=json.loads((a.stage/'native-only-manifest.json').read_text());assert sha(rpath)==a.stage_sha and r['schema']=='vc-r250-native-only-stage-receipt/1' and r['actual_ibl_optin_prior_stage_sha256']=='aa235c9614e6f339afe74af5b75b58a487ea6af3e1fd510902556dd21834131c' and r['actual_ibl_optin_only_added_user_arg']=='--r220-native-static-sky-ibl-private' and sha(a.stage/'native-only-manifest.json')==r['manifest_sha256']
+old=json.loads((W/'vc-r197-high-output-diagnostic-observation-prep/frozen-pins.json').read_text());src=json.loads((W/'vc-r243-split-native-private-web-prep/frozen-pins.json').read_text());out={**old,**src,'readback_version':'R250','actual_export_directory':'vc-r243-split-native-only-export','actual_export_sha256':r['actual_export_sha256'],'actual_stage_sha256':a.stage_sha,'stage_schema':r['schema'],'manifest_schema':m['schema'],'private_user_args':m['private_user_args'],'actual_native_proof_sha256':r['actual_native_art_proof_sha256'],'prior_stage_sha256':r['actual_prior_stage_sha256'],'native_export_reused':True,'actual_pack_sha256':r['pack_sha256'],'adopted_engine_js_sha256':r['actual_private_engine_glue_sha256'],'transport_patch_sha256':r['transport_patch_sha256']};assert len(out['private_user_args'])==15 and out['private_user_args'][-1]=='--r220-native-static-sky-ibl-private'
+f=D/'frozen-pins.json';assert not f.exists();f.write_text(json.dumps(out,indent=2,sort_keys=True)+'\n');print(sha(f))

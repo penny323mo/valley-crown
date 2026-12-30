@@ -1,0 +1,46 @@
+{
+  "actual_base_import_sha256": "8c14a6afaeab5b4800aff1c400a301c456cea3d843e969360376bc982c1b128b",
+  "actual_base_source_sha256": "391dfcc26ca32cc83c458a726b2e9812792553be469eca9d0ec5938477a13352",
+  "actual_heavy_readback_unchanged": true,
+  "actual_original_native_order_authority_untouched": true,
+  "actual_prior_compact_aim_age_ms": 749.9,
+  "actual_prior_later_worker_cargo": {
+    "cargo": 8,
+    "id": 3,
+    "tick": 48
+  },
+  "actual_prior_native_move_candidate": {
+    "cell": [
+      55,
+      -10
+    ],
+    "current_visible_free_path_steps": 12,
+    "tick": 35
+  },
+  "actual_prior_native_worker_selection": {
+    "id": 3,
+    "tick": 24
+  },
+  "actual_prior_old_heavy_duel_age_ms": 3035.1,
+  "actual_prior_route_worker_down_age_ms": 764,
+  "actual_runtime": false,
+  "changed_source": {
+    "frontier_r235_duel_move_aim.gd": {
+      "after": "ab409caf2ceda3686c48234481733e198b518fc9d99a5ffa7ac56ba4c2039989",
+      "before": "d92eb8360ee119cc1f3c7f40c64291d4337356cfe420ba5724567fa36ad855ec"
+    },
+    "frontier_r62_duel_art_view.gd": {
+      "after": "f1b1d525fbbcc84d183768b7a7c1735ea3dc9e3bc6d81e9bd7942b8db285e137",
+      "before": "3c47fd1a2890c85e9a7404190e72265dbc885d7c1f30256ab802eae36c40257c"
+    }
+  },
+  "diagnosis": "R238 physical selection reached actual native view, old heavy publication stale at physical down; new current compact held before move because actual selected worker later carried cargo8, native order_move forbids cargo>0. R241 separate selection ownership and eligible empty-handed movement, preserve selected loaded state and explicitly hold until natural deposit. Publish current native first-selection candidate and independently recompute live exact native event; old heavy readback remains for other features.",
+  "native_age_limit_ms": 1500,
+  "new_expected_uid_sidecars": [],
+  "prior_actual_r238_partial_hold_sha256": "3d17f1c8766d6abb17bf0f27b212e771c66708afc2440c7b4ce1171770d7c925",
+  "public": false,
+  "readback_global": "ValleyCrownR241DuelAim",
+  "readback_schema": "vc-r241-duel-current-selection-move-aim/1",
+  "schema": "vc-r241-duel-native-current-selection-move-aim-source-only/1",
+  "source_only": true
+}

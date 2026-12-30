@@ -1,0 +1,294 @@
+{
+  "actual_current_source_receipt_sha256": "9961d981822f0ae88fd7bad8c4c51b1eb529bb1e75acd2dea204372da7e0daf4",
+  "actual_reference_image_sha256": "64b3ba1d1e19f36f029990b00ffdfe9d6585fb2d73d8f1f6ecfec42a7907bd87",
+  "actual_reference_native_camera": {
+    "basis": [
+      [
+        0.707106828689575,
+        0,
+        0.707106828689575
+      ],
+      [
+        0.499999970197678,
+        0.707106828689575,
+        -0.499999970197678
+      ],
+      [
+        -0.5,
+        0.70710676908493,
+        0.5
+      ]
+    ],
+    "far": 360,
+    "focus": [
+      57.6051139831543,
+      0,
+      -1.31414103507996
+    ],
+    "keep_aspect": 1,
+    "logical_rect": [
+      0,
+      0,
+      960,
+      540
+    ],
+    "near": 0.0500000007450581,
+    "orthographic_size": 19.5,
+    "position": [
+      31.4421634674072,
+      37,
+      24.8488101959229
+    ]
+  },
+  "actual_reference_receipt_sha256": "d4135d65854e6bd432154af9bfd7e9daf5ce7917dc6d717b382ce4db17cdf697",
+  "actual_reference_tick_bracket": [
+    133,
+    149
+  ],
+  "current_R196_web_visual_not_inferred": true,
+  "excluded": [
+    "R198 caste dressed stone",
+    "R199 striped soldier",
+    "R194 roof source correction already in R196; R188 actual old roof not qualified, current Web roof unverified"
+  ],
+  "ranked": [
+    {
+      "action": "R203 source patch uses same genuine original maps at local1.18 (nominal -0.483 mip versus1.65), same broad/fog/masks and no additional fetch/sample/normal strength; actual desired raster must verify.",
+      "actual_bound_source_dimensions": {
+        "meadow_color": [
+          2048,
+          2048
+        ],
+        "meadow_normal": [
+          2048,
+          2048
+        ],
+        "track_color": [
+          2048,
+          2048
+        ],
+        "track_normal": [
+          2048,
+          2048
+        ]
+      },
+      "actual_cause_evidence": "R130 current locals explicitly inflated textureGrad derivative1.65 while broad macro6. Current raster visually softened; actual selected GPU mip unknown.",
+      "local_originals": [
+        "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin",
+        "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin",
+        "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin",
+        "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin"
+      ],
+      "rank": 1,
+      "role": "terrain grass and travel-road field photometric clarity",
+      "screen_area": "dominant image background; actual screenshot visually most of non-HUD raster, no pixel segmentation",
+      "source_license": "Poly Haven Leafy Grass and Grass Path 2 CC0-1.0, existing official original2K maps"
+    },
+    {
+      "action": "Acquire no new model: use already present official same-species LOD0 normal source only after exact KTX2 decode, prior normalized atlas/UV and GL normal handedness audit; stage two shared maps, not per tree. Retain original geometry and leaf alphas. No higher leaf normal exists in these exact original LOD0 files (beech512/spruce1024), do not upscale.",
+      "actual_projected_groves": [
+        {
+          "actual_2k_diffuse_source": true,
+          "actual_bound_height_px": 64.6186828613281,
+          "id": 1,
+          "projected_aabb_estimated_from_actual_world_and_identity_mesh": [
+            337.40408658697396,
+            287.8807177453662,
+            110.47338876135802,
+            142.73516174038042
+          ],
+          "projected_bbox_area_px2": 15768.437012860362,
+          "scope": "actual stock world position + current fitted model local AABB projected using actual camera basis; rectangle not exact silhouette/visible unoccluded pixels"
+        },
+        {
+          "actual_2k_diffuse_source": true,
+          "actual_bound_height_px": 64.6186752319336,
+          "id": 4,
+          "projected_aabb_estimated_from_actual_world_and_identity_mesh": [
+            449.5107177108935,
+            -9.2318734182698,
+            114.63016126882547,
+            145.67444339560643
+          ],
+          "projected_bbox_area_px2": 16698.684939184754,
+          "scope": "actual stock world position + current fitted model local AABB projected using actual camera basis; rectangle not exact silhouette/visible unoccluded pixels"
+        }
+      ],
+      "current_bound_diffuse_dimensions": {
+        "beech": [
+          1024,
+          2048
+        ],
+        "spruce": [
+          512,
+          2048
+        ]
+      },
+      "current_leaf_normal_dimensions": {
+        "beech": [
+          512,
+          512
+        ],
+        "spruce": [
+          1024,
+          1024
+        ]
+      },
+      "original_bark_normal_candidates": [
+        {
+          "actual_source_dimensions": [
+            128,
+            256
+          ],
+          "binding_status": "not applied: current low normal path inherited by duplicated material; normalized UV/tangent orientation not requalified; local source-only decoder attempt exited nonzero; no decoded image or game run.",
+          "candidate_ktx2_dimensions": [
+            512,
+            1024
+          ],
+          "candidate_ktx2_sha256": "b2880306372846d338910d7c7e27ea4a787dbb52ab1fc7034ea726d1c590a30c",
+          "candidate_original_pixel_count_ratio": 16.0,
+          "current_original_normal_path": "art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_normal_128.png",
+          "license": "Tevy CC0-1.0, existing project source credits",
+          "official_glb_sha256": "f0dc876f2eaebc9ee71777e3f459f9e0d4e5b70996e402db4b435d99d09fc526",
+          "official_original_candidate_glb": "vc-r107-official-tree-sources/european-beech-v1-lod0.glb",
+          "original_embedded_normal_role": "beech_bark_normal",
+          "source_sha256": "7e7ed1a99b871a2fa8f9e286f70e9e84875f917904eb45740792a8a1b48cf754",
+          "species": "beech"
+        },
+        {
+          "actual_source_dimensions": [
+            128,
+            512
+          ],
+          "binding_status": "not applied: current low normal path inherited by duplicated material; normalized UV/tangent orientation not requalified; local source-only decoder attempt exited nonzero; no decoded image or game run.",
+          "candidate_ktx2_dimensions": [
+            256,
+            1024
+          ],
+          "candidate_ktx2_sha256": "1771fb4ae445b9bb721afa4185ed617380f9ce3100b2f21d4860600876dee24d",
+          "candidate_original_pixel_count_ratio": 4.0,
+          "current_original_normal_path": "art/native-r96-forest/tevy-norway-spruce-lod1-standard_spruce_bark_normal_128.png",
+          "license": "Tevy CC0-1.0, existing project source credits",
+          "official_glb_sha256": "63d364cdec9bbcef366c25ed0397d17f3cff57d3e62cf8aff2ce06fc987fbbf7",
+          "official_original_candidate_glb": "vc-r107-official-tree-sources/norway-spruce-v1-lod0.glb",
+          "original_embedded_normal_role": "spruce_bark_normal",
+          "source_sha256": "f9892fb7ce0b59001f79530b392341dd31f4f6122adf1079c052f6ad4735d96b",
+          "species": "spruce"
+        }
+      ],
+      "rank": 2,
+      "role": "current visible genuine woodlot trunk/branch normals"
+    },
+    {
+      "action": "Current R115 optional brown leather/wool only≥24px while actual R188 workers≈20.09px. R196 new worker green/cream wool now exact source roles; next staged brown leather/brown wool use existing higher sources only with source UV/role tint/shared texture registry and bounded current visible worker policy. Face/hair/skin need exact licensed donor, no unrelated face texture. No patch here due R196 cadence and worker load pressure.",
+      "actual_current_reference_workers": [
+        {
+          "actual_optional_clothing_rows": [],
+          "height_logical_px": 20.090576171875,
+          "id": 3
+        },
+        {
+          "actual_optional_clothing_rows": [],
+          "height_logical_px": 20.0905456542969,
+          "id": 4
+        },
+        {
+          "actual_optional_clothing_rows": [],
+          "height_logical_px": 20.090576171875,
+          "id": 2
+        },
+        {
+          "actual_optional_clothing_rows": [],
+          "height_logical_px": 20.0905456542969,
+          "id": 5
+        }
+      ],
+      "current_donor_source_dimensions": {
+        "Face_G": [
+          1024,
+          512
+        ],
+        "Hair_Brown_diff_normal": [
+          256,
+          256
+        ],
+        "Leather_Brown_diff_normal": [
+          256,
+          256
+        ],
+        "Wool_Brown_diff_normal": [
+          256,
+          256
+        ],
+        "Wrap_Wool_diff_normal": [
+          256,
+          256
+        ]
+      },
+      "exact_source_semantic_triangles": {
+        "Face_G": 3072,
+        "Hair_Brown": 2240,
+        "Leather_Brown": 1128,
+        "Wool_Brown": 1476,
+        "Wrap_Wool": 1260
+      },
+      "existing_candidate_sources": [
+        "art/native-r115-worker-clothing/brown_leather_albedo_2k.jpg.bin",
+        "art/native-r133-actor-leather/brown_leather_nor_gl_2k.jpg.bin",
+        "art/native-r133-actor-leather/brown_leather_rough_2k.jpg.bin",
+        "art/native-r115-worker-clothing/caban-neutral-derived-2k.png.bin",
+        "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin",
+        "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin",
+        "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin"
+      ],
+      "rank": 3,
+      "role": "worker clothing boot/leather and base brown wool source",
+      "source_license": "Vinish.Dev Viking Farmer CC BY4.0; existing genuine Poly Haven Brown Leather/Caban CC0"
+    },
+    {
+      "action": "No compatible higher-resolution branch atlas found in current authorized source. Existing Tevy 2K leaf textures are different UV layout; do not swap blindly. Need licensed higher-res authored foliage with matching silhouette/UV or a distinct decorative geometry candidate qualified against current legal/fog masks; small projected sizes reduce priority.",
+      "actual_current_cluster_count": 24,
+      "actual_source_dimensions": [
+        512,
+        512
+      ],
+      "existing_originals": [
+        "art/landscape/authentic-berry-shrub.glb",
+        "art/landscape/authentic-berry-shrub_branch-01.png",
+        "art/landscape/authentic-berry-shrub_branch-02.png"
+      ],
+      "rank": 4,
+      "role": "current visible meadow understory genuine source cards",
+      "source_license": "Shapespark Bush-01 CC0 exact two original 512² cards",
+      "source_projected_estimates": "individual ~5.10–7.28 logical px tall / canopy width ~15.82–22.60 logical px from existing source evidence (not exact current silhouette pixel count)"
+    },
+    {
+      "action": "Currently genuine source color 2K, auxiliaries1K already adequate for ~51×59px projected. No local genuine 2K matching normal/ARM found in inspected source; prioritize material coherence over upscaling or unnecessary bandwidth. Keep resource identity/query.",
+      "actual_current_dims": {
+        "ARM": 1024,
+        "color": 2048,
+        "normal": 1024
+      },
+      "actual_projected_bbox_area_px2": 3029.314582784657,
+      "actual_projected_rect": [
+        167.769470214844,
+        256.922088623047,
+        51.0791320800781,
+        59.3063049316406
+      ],
+      "existing_genuine_sources": [
+        "art/native-r122-ore/boulder_01_diff_2k.jpg.bin",
+        "art/native-r122-ore/boulder_01_nor_gl_1k.jpg.bin",
+        "art/native-r122-ore/boulder_01_arm_1k.jpg.bin"
+      ],
+      "rank": 5,
+      "role": "visible ore rock photo normal/ARM refinement",
+      "source_license": "Poly Haven Boulder 01 CC0 original source, exact same 2040 triangles and UV."
+    }
+  ],
+  "reference_raster": [
+    960,
+    540
+  ],
+  "schema": "vc-r203-ranked-current-low-resolution-source-asset-audit/1"
+}

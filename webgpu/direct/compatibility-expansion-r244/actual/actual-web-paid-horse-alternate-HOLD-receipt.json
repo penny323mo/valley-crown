@@ -1,0 +1,5999 @@
+{
+  "_started": 89059.843007247,
+  "actual_base_import_receipt_sha256": "8c14a6afaeab5b4800aff1c400a301c456cea3d843e969360376bc982c1b128b",
+  "actual_base_source_receipt_sha256": "391dfcc26ca32cc83c458a726b2e9812792553be469eca9d0ec5938477a13352",
+  "actual_browser_run": true,
+  "actual_capture_backing": [
+    960,
+    540
+  ],
+  "actual_direct_worker_current_event": {
+    "candidate": {
+      "ageMs": 107.5,
+      "id": 3,
+      "logical": [
+        492.904724121094,
+        381.238189697266
+      ],
+      "observedBrowserMs": 48566.29999999702,
+      "point": [
+        492.904724121094,
+        381.238189697266
+      ],
+      "roundedAimModel": -9223371852859046000,
+      "scope": {
+        "active": true,
+        "actualAgeMs": 24.200000002980232,
+        "actualHostReceivedAtMs": 48542.09999999404,
+        "fresh": true,
+        "lease": "native",
+        "model": "-9223371852859046309",
+        "session": 1,
+        "transition": "native"
+      },
+      "sequence": 15,
+      "stableMs": 9613,
+      "tick": 16
+    },
+    "counts": {},
+    "elapsedMs": 1,
+    "last": {
+      "age": 107.5,
+      "publication": {
+        "model": -9223371852859046000,
+        "ready": true,
+        "sequence": 15,
+        "tick": 16,
+        "workers": [
+          {
+            "cargo": 0,
+            "id": 1,
+            "mode": "gather",
+            "stable_ms": 0
+          },
+          {
+            "cargo": 0,
+            "id": 2,
+            "mode": "gather",
+            "stable_ms": 0
+          },
+          {
+            "cargo": 0,
+            "id": 3,
+            "mode": "gather",
+            "stable_ms": 9613
+          },
+          {
+            "cargo": 0,
+            "id": 4,
+            "mode": "gather",
+            "stable_ms": 0
+          },
+          {
+            "cargo": 0,
+            "id": 5,
+            "mode": "gather",
+            "stable_ms": 0
+          },
+          {
+            "cargo": 0,
+            "id": 6,
+            "mode": "gather",
+            "stable_ms": 0
+          },
+          {
+            "cargo": 0,
+            "id": 7,
+            "mode": "gather",
+            "stable_ms": 0
+          }
+        ]
+      },
+      "scope": {
+        "active": true,
+        "actualAgeMs": 24.200000002980232,
+        "actualHostReceivedAtMs": 48542.09999999404,
+        "fresh": true,
+        "lease": "native",
+        "model": "-9223371852859046309",
+        "session": 1,
+        "transition": "native"
+      }
+    },
+    "readOnly": true,
+    "reason": "actual native current direct stable worker point"
+  },
+  "actual_direct_worker_pre_touch_recheck": {
+    "age": 230.20000000298023,
+    "ok": false,
+    "reason": "current worker freshness/identity/position held",
+    "scope": {
+      "active": true,
+      "actualAgeMs": 282.6000000089407,
+      "actualHostReceivedAtMs": 48542.09999999404,
+      "fresh": true,
+      "lease": "native",
+      "model": "-9223371852859046309",
+      "session": 1,
+      "transition": "native"
+    }
+  },
+  "actual_input_receipts": {
+    "title": [
+      {
+        "actualCurrentCompact": null,
+        "actualCurrentNativeScope": {
+          "active": false,
+          "actualAgeMs": null,
+          "actualHostReceivedAtMs": null,
+          "fresh": false,
+          "lease": null,
+          "model": null,
+          "session": 0,
+          "transition": null
+        },
+        "actualDomHit": true,
+        "browserMs": 11109.29999999702,
+        "pointerType": "touch",
+        "points": [
+          {
+            "id": 2,
+            "x": 186.9384002685547,
+            "y": 386.02276611328125
+          }
+        ],
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerdown",
+        "x": 186.9384002685547,
+        "y": 386.02276611328125
+      },
+      {
+        "actualCurrentCompact": null,
+        "actualCurrentNativeScope": {
+          "active": false,
+          "actualAgeMs": null,
+          "actualHostReceivedAtMs": null,
+          "fresh": false,
+          "lease": null,
+          "model": null,
+          "session": 0,
+          "transition": null
+        },
+        "actualDomHit": true,
+        "browserMs": 11167,
+        "pointerType": "touch",
+        "points": [
+          {
+            "id": 2,
+            "x": 186.9384002685547,
+            "y": 386.02276611328125
+          }
+        ],
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerup",
+        "x": 186.9384002685547,
+        "y": 386.02276611328125
+      }
+    ]
+  },
+  "actual_pack_sha256": "f9a424d76d925d3d93a296ce11429f25d794a4d770e0346bde3668047f1fb754",
+  "actual_paid_horse": false,
+  "actual_paid_stable": false,
+  "actual_prior_r239_hold_sha256": "bf337298138e20b6d2fab7cdc8a52fb65c8d5b09be17da2c1144034195e15158",
+  "actual_raster": false,
+  "actual_transport_receipts": {
+    "title": {
+      "actual_observed_events": {
+        "all": [
+          {
+            "actualCurrentCompact": null,
+            "actualCurrentNativeScope": {
+              "active": false,
+              "actualAgeMs": null,
+              "actualHostReceivedAtMs": null,
+              "fresh": false,
+              "lease": null,
+              "model": null,
+              "session": 0,
+              "transition": null
+            },
+            "actualDomHit": true,
+            "browserMs": 11109.29999999702,
+            "pointerType": "touch",
+            "points": [
+              {
+                "id": 2,
+                "x": 186.9384002685547,
+                "y": 386.02276611328125
+              }
+            ],
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 186.9384002685547,
+            "y": 386.02276611328125
+          },
+          {
+            "actualCurrentCompact": null,
+            "actualCurrentNativeScope": {
+              "active": false,
+              "actualAgeMs": null,
+              "actualHostReceivedAtMs": null,
+              "fresh": false,
+              "lease": null,
+              "model": null,
+              "session": 0,
+              "transition": null
+            },
+            "actualDomHit": true,
+            "browserMs": 11109.70000000298,
+            "pointerType": "touch",
+            "points": [
+              {
+                "id": 0,
+                "x": 186.9384002685547,
+                "y": 386.02276611328125
+              }
+            ],
+            "target": "canvas",
+            "trusted": true,
+            "type": "touchstart",
+            "x": 186.9384002685547,
+            "y": 386.02276611328125
+          },
+          {
+            "actualCurrentCompact": null,
+            "actualCurrentNativeScope": {
+              "active": false,
+              "actualAgeMs": null,
+              "actualHostReceivedAtMs": null,
+              "fresh": false,
+              "lease": null,
+              "model": null,
+              "session": 0,
+              "transition": null
+            },
+            "actualDomHit": true,
+            "browserMs": 11167,
+            "pointerType": "touch",
+            "points": [
+              {
+                "id": 2,
+                "x": 186.9384002685547,
+                "y": 386.02276611328125
+              }
+            ],
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 186.9384002685547,
+            "y": 386.02276611328125
+          },
+          {
+            "actualCurrentCompact": null,
+            "actualCurrentNativeScope": {
+              "active": false,
+              "actualAgeMs": null,
+              "actualHostReceivedAtMs": null,
+              "fresh": false,
+              "lease": null,
+              "model": null,
+              "session": 0,
+              "transition": null
+            },
+            "actualDomHit": true,
+            "browserMs": 11167.5,
+            "pointerType": "touch",
+            "points": [
+              {
+                "id": 0,
+                "x": 186.9384002685547,
+                "y": 386.02276611328125
+              }
+            ],
+            "target": "canvas",
+            "trusted": true,
+            "type": "touchend",
+            "x": 186.9384002685547,
+            "y": 386.02276611328125
+          }
+        ],
+        "pointer": [
+          {
+            "actualCurrentCompact": null,
+            "actualCurrentNativeScope": {
+              "active": false,
+              "actualAgeMs": null,
+              "actualHostReceivedAtMs": null,
+              "fresh": false,
+              "lease": null,
+              "model": null,
+              "session": 0,
+              "transition": null
+            },
+            "actualDomHit": true,
+            "browserMs": 11109.29999999702,
+            "pointerType": "touch",
+            "points": [
+              {
+                "id": 2,
+                "x": 186.9384002685547,
+                "y": 386.02276611328125
+              }
+            ],
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 186.9384002685547,
+            "y": 386.02276611328125
+          },
+          {
+            "actualCurrentCompact": null,
+            "actualCurrentNativeScope": {
+              "active": false,
+              "actualAgeMs": null,
+              "actualHostReceivedAtMs": null,
+              "fresh": false,
+              "lease": null,
+              "model": null,
+              "session": 0,
+              "transition": null
+            },
+            "actualDomHit": true,
+            "browserMs": 11167,
+            "pointerType": "touch",
+            "points": [
+              {
+                "id": 2,
+                "x": 186.9384002685547,
+                "y": 386.02276611328125
+              }
+            ],
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 186.9384002685547,
+            "y": 386.02276611328125
+          }
+        ]
+      },
+      "attempted": true,
+      "before_pointer_events": 0,
+      "cdp_acks": [
+        {
+          "elapsed_ms": 120.253363,
+          "type": "touchStart"
+        },
+        {
+          "elapsed_ms": 170.340436,
+          "type": "touchEnd"
+        }
+      ],
+      "delivery_observed": true,
+      "delivery_wait_error": "TimeoutError('Page.wait_for_function: Timeout 15000ms exceeded.')",
+      "point": [
+        186.9384040832522,
+        386.0227508544927
+      ]
+    }
+  },
+  "actual_visual_capture_pass": false,
+  "blocked_phase": null,
+  "cdp_capture_attempted": false,
+  "checkpoints": [
+    {
+      "elapsed_ms": 40629.644930013455,
+      "hud": {
+        "age": 1,
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "commands": [
+          {
+            "action": "deck_open",
+            "label": "\u6307\u4ee4",
+            "method": "presentation_control",
+            "rect": [
+              830,
+              469,
+              112,
+              54
+            ],
+            "token": "button:217164286382:presentation:79c9a239279155ec9bad066af4d7402d3392c8da4ac1f78dff11ea82e0e2c639"
+          }
+        ],
+        "facility": -1,
+        "lifecycle_commands": [
+          {
+            "action": "open_match_menu",
+            "label": "\u6230\u5c40",
+            "rect": [
+              828,
+              16,
+              54,
+              54
+            ],
+            "token": "lifecycle:216157653367"
+          },
+          {
+            "action": "open_map",
+            "label": "\u5927\u5716",
+            "rect": [
+              205,
+              472,
+              54,
+              54
+            ],
+            "token": "lifecycle:228790897403"
+          },
+          {
+            "action": "pause",
+            "label": "\u66ab\u505c",
+            "rect": [
+              892,
+              14,
+              54,
+              54
+            ],
+            "token": "lifecycle:240417508553"
+          }
+        ],
+        "lifecycle_label": "",
+        "lifecycle_state": "battle",
+        "pending": "",
+        "rally": false,
+        "selected": [],
+        "status": "\u653b\u9677\u6575\u65b9\u6240\u6709\u4e3b\u57ce\u52dd\u5229\u3002\u9ede\u55ae\u4f4d\u518d\u9ede\u5730\u9762\u79fb\u52d5\u3002",
+        "world_input_exclusions": [
+          [
+            14,
+            14,
+            390,
+            75
+          ],
+          [
+            411,
+            14,
+            176,
+            75
+          ],
+          [
+            527,
+            16,
+            54,
+            71
+          ],
+          [
+            767,
+            14,
+            118,
+            58
+          ],
+          [
+            770,
+            16,
+            54,
+            54
+          ],
+          [
+            828,
+            16,
+            54,
+            54
+          ],
+          [
+            830,
+            469,
+            112,
+            54
+          ],
+          [
+            14,
+            327,
+            184,
+            199
+          ],
+          [
+            205,
+            472,
+            54,
+            54
+          ],
+          [
+            892,
+            14,
+            54,
+            54
+          ]
+        ]
+      },
+      "market_witness": {
+        "actual_callback_trace": [],
+        "actual_current_market_screen_points": [],
+        "actual_keep_select_point": {
+          "actual_direct_actor_absent": true,
+          "actual_native_keep": 0,
+          "actual_owner_keep_no_repair_context": true,
+          "point": [
+            576.125732421875,
+            238.420532226562
+          ]
+        },
+        "actual_tick": 4,
+        "actual_visible_plot": {},
+        "model_instance": "-9223371852859046309",
+        "observation_only": true,
+        "r235_paid_horse_observer": {
+          "actual_current_horse_mesh_rects": [],
+          "actual_current_source_witness": {
+            "actual_current_rows": [],
+            "actual_native_raw_source_verified": false,
+            "actual_phone_verified": false,
+            "actual_raster_verified": false,
+            "actual_web_original_bytes_may_be_remapped": true,
+            "current_cap": 2,
+            "enabled": true,
+            "error": "",
+            "expected_source_sha256": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+            "schema": "vc-r219-native-authored-mounted-horse/1"
+          },
+          "actual_current_stables": [],
+          "actual_observation_only": true,
+          "actual_owned_horse_ids": [],
+          "schema": "vc-r235-private-native-paid-horse-passive/1"
+        },
+        "schema": "vc-r115-paid-market-passive-native-witness/1"
+      },
+      "native_session": [
+        1,
+        "-9223371852859046309"
+      ],
+      "phase": "actual_native_four_opening",
+      "tick": 4,
+      "witness": {
+        "actualArtModel": "-9223371852859046309",
+        "actualArtSession": 1,
+        "actualArtTick": 4,
+        "actualCloneMs": 0.5,
+        "actualHostReason": "",
+        "actualNativeModel": "-9223371852859046309",
+        "actualNativeSequence": 3,
+        "actualNativeSession": 1,
+        "actualNativeTick": 4,
+        "actualPollCount": 2,
+        "actualSameTaskReadAndGate": true,
+        "actualSampleElapsedMs": 2.2000000029802322,
+        "all": true,
+        "artAgeMs": 406.29999999701977,
+        "artReady": true,
+        "failedGateCounts": {
+          "artActualFresh": 1,
+          "artGate": 1,
+          "artSameModel": 1,
+          "artSameSession": 1,
+          "artTickMeasured": 1,
+          "nativeModelBound": 1,
+          "nativeSeats": 1,
+          "titleActive": 1
+        },
+        "gates": {
+          "active": true,
+          "artActualFresh": true,
+          "artSameModel": true,
+          "artSameSession": true,
+          "artTickMeasured": true,
+          "backingExact": true,
+          "booted": true,
+          "canvasConnected": true,
+          "canvasDisplayed": true,
+          "canvasVisible": true,
+          "cssExact": true,
+          "currentHostSchema": true,
+          "dprOne": true,
+          "fresh": true,
+          "hostCloneFresh": true,
+          "hostIdentityExact": true,
+          "hostSameSnapshot": true,
+          "hostSnapshotAvailable": true,
+          "hostStrictAge": true,
+          "leaseNative": true,
+          "nativeModelBound": true,
+          "nativeProcessNotChanged": true,
+          "nativeSeats": true,
+          "nativeViewportEnabled": true,
+          "noOverlay": true,
+          "noServiceWorker": true,
+          "titleActive": true,
+          "transitionNative": true,
+          "wire": true
+        },
+        "hostAgeMs": 344.5,
+        "sampledBrowserMs": 38874.20000000298
+      }
+    },
+    {
+      "elapsed_ms": 49713.25616700051,
+      "hud": {
+        "age": 1,
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "commands": [
+          {
+            "action": "deck_open",
+            "label": "\u6307\u4ee4",
+            "method": "presentation_control",
+            "rect": [
+              830,
+              469,
+              112,
+              54
+            ],
+            "token": "button:217164286382:presentation:79c9a239279155ec9bad066af4d7402d3392c8da4ac1f78dff11ea82e0e2c639"
+          }
+        ],
+        "facility": -1,
+        "lifecycle_commands": [
+          {
+            "action": "open_match_menu",
+            "label": "\u6230\u5c40",
+            "rect": [
+              828,
+              16,
+              54,
+              54
+            ],
+            "token": "lifecycle:216157653367"
+          },
+          {
+            "action": "open_map",
+            "label": "\u5927\u5716",
+            "rect": [
+              205,
+              472,
+              54,
+              54
+            ],
+            "token": "lifecycle:228790897403"
+          },
+          {
+            "action": "pause",
+            "label": "\u66ab\u505c",
+            "rect": [
+              892,
+              14,
+              54,
+              54
+            ],
+            "token": "lifecycle:240417508553"
+          }
+        ],
+        "lifecycle_label": "",
+        "lifecycle_state": "battle",
+        "pending": "",
+        "rally": false,
+        "selected": [],
+        "status": "\u653b\u9677\u6575\u65b9\u6240\u6709\u4e3b\u57ce\u52dd\u5229\u3002\u9ede\u55ae\u4f4d\u518d\u9ede\u5730\u9762\u79fb\u52d5\u3002",
+        "world_input_exclusions": [
+          [
+            14,
+            14,
+            390,
+            75
+          ],
+          [
+            411,
+            14,
+            176,
+            75
+          ],
+          [
+            527,
+            16,
+            54,
+            71
+          ],
+          [
+            767,
+            14,
+            118,
+            58
+          ],
+          [
+            770,
+            16,
+            54,
+            54
+          ],
+          [
+            828,
+            16,
+            54,
+            54
+          ],
+          [
+            830,
+            469,
+            112,
+            54
+          ],
+          [
+            14,
+            327,
+            184,
+            199
+          ],
+          [
+            205,
+            472,
+            54,
+            54
+          ],
+          [
+            892,
+            14,
+            54,
+            54
+          ]
+        ]
+      },
+      "market_witness": {
+        "actual_callback_trace": [],
+        "actual_current_market_screen_points": [],
+        "actual_keep_select_point": {
+          "actual_direct_actor_absent": true,
+          "actual_native_keep": 0,
+          "actual_owner_keep_no_repair_context": true,
+          "point": [
+            576.125732421875,
+            238.420532226562
+          ]
+        },
+        "actual_tick": 13,
+        "actual_visible_plot": {},
+        "model_instance": "-9223371852859046309",
+        "observation_only": true,
+        "r235_paid_horse_observer": {
+          "actual_current_horse_mesh_rects": [],
+          "actual_current_source_witness": {
+            "actual_current_rows": [],
+            "actual_native_raw_source_verified": false,
+            "actual_phone_verified": false,
+            "actual_raster_verified": false,
+            "actual_web_original_bytes_may_be_remapped": true,
+            "current_cap": 2,
+            "enabled": true,
+            "error": "",
+            "expected_source_sha256": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+            "schema": "vc-r219-native-authored-mounted-horse/1"
+          },
+          "actual_current_stables": [],
+          "actual_observation_only": true,
+          "actual_owned_horse_ids": [],
+          "schema": "vc-r235-private-native-paid-horse-passive/1"
+        },
+        "schema": "vc-r115-paid-market-passive-native-witness/1"
+      },
+      "native_session": [
+        1,
+        "-9223371852859046309"
+      ],
+      "phase": "direct_stable_worker_clear_context",
+      "tick": 13,
+      "witness": {
+        "actualArtModel": "-9223371852859046309",
+        "actualArtSession": 1,
+        "actualArtTick": 13,
+        "actualCloneMs": 0.4000000059604645,
+        "actualHostReason": "",
+        "actualNativeModel": "-9223371852859046309",
+        "actualNativeSequence": 6,
+        "actualNativeSession": 1,
+        "actualNativeTick": 13,
+        "actualPollCount": 2,
+        "actualSameTaskReadAndGate": true,
+        "actualSampleElapsedMs": 2.0999999940395355,
+        "all": true,
+        "artAgeMs": 135.20000000298023,
+        "artReady": true,
+        "failedGateCounts": {
+          "artActualFresh": 1,
+          "artGate": 1,
+          "fresh": 1,
+          "hostCloneFresh": 1,
+          "hostStrictAge": 1
+        },
+        "gates": {
+          "active": true,
+          "artActualFresh": true,
+          "artSameModel": true,
+          "artSameSession": true,
+          "artTickMeasured": true,
+          "backingExact": true,
+          "booted": true,
+          "canvasConnected": true,
+          "canvasDisplayed": true,
+          "canvasVisible": true,
+          "cssExact": true,
+          "currentHostSchema": true,
+          "dprOne": true,
+          "fresh": true,
+          "hostCloneFresh": true,
+          "hostIdentityExact": true,
+          "hostSameSnapshot": true,
+          "hostSnapshotAvailable": true,
+          "hostStrictAge": true,
+          "leaseNative": true,
+          "nativeModelBound": true,
+          "nativeProcessNotChanged": true,
+          "nativeSeats": true,
+          "nativeViewportEnabled": true,
+          "noOverlay": true,
+          "noServiceWorker": true,
+          "titleActive": true,
+          "transitionNative": true,
+          "wire": true
+        },
+        "hostAgeMs": 19.700000002980232,
+        "sampledBrowserMs": 47815
+      }
+    }
+  ],
+  "console_errors": [],
+  "direct_world_worker_only": true,
+  "failure": "ValueError('candidate not current; no touch')",
+  "fixed_worker_shortcut_not_retried": true,
+  "last_atomic_witness": {
+    "actualWitness": {
+      "actualArtModel": "-9223371852859046309",
+      "actualArtSession": 1,
+      "actualArtTick": 13,
+      "actualCloneMs": 0.4000000059604645,
+      "actualHostReason": "",
+      "actualNativeModel": "-9223371852859046309",
+      "actualNativeSequence": 6,
+      "actualNativeSession": 1,
+      "actualNativeTick": 13,
+      "actualPollCount": 2,
+      "actualSameTaskReadAndGate": true,
+      "actualSampleElapsedMs": 2.0999999940395355,
+      "all": true,
+      "artAgeMs": 135.20000000298023,
+      "artReady": true,
+      "failedGateCounts": {
+        "artActualFresh": 1,
+        "artGate": 1,
+        "fresh": 1,
+        "hostCloneFresh": 1,
+        "hostStrictAge": 1
+      },
+      "gates": {
+        "active": true,
+        "artActualFresh": true,
+        "artSameModel": true,
+        "artSameSession": true,
+        "artTickMeasured": true,
+        "backingExact": true,
+        "booted": true,
+        "canvasConnected": true,
+        "canvasDisplayed": true,
+        "canvasVisible": true,
+        "cssExact": true,
+        "currentHostSchema": true,
+        "dprOne": true,
+        "fresh": true,
+        "hostCloneFresh": true,
+        "hostIdentityExact": true,
+        "hostSameSnapshot": true,
+        "hostSnapshotAvailable": true,
+        "hostStrictAge": true,
+        "leaseNative": true,
+        "nativeModelBound": true,
+        "nativeProcessNotChanged": true,
+        "nativeSeats": true,
+        "nativeViewportEnabled": true,
+        "noOverlay": true,
+        "noServiceWorker": true,
+        "titleActive": true,
+        "transitionNative": true,
+        "wire": true
+      },
+      "hostAgeMs": 19.700000002980232,
+      "sampledBrowserMs": 47815
+    },
+    "q": {
+      "actualGLTargetWitness": {
+        "actualAllocations": [],
+        "actualAnyDrawCount": 5465,
+        "actualAnyLastDrawBrowserMs": 47804.40000000596,
+        "actualAnyLastDrawFramebufferDefault": false,
+        "actualAnyLastDrawKnownDimensions": null,
+        "actualAnyLastDrawMethod": "drawArrays",
+        "actualDrawTarget": null,
+        "actualDrawTargetObserved": false,
+        "actualFramebufferAttachments": [],
+        "actualLastTargetDrawBrowserMs": null,
+        "actualLatestByDimensions": {},
+        "actualObservationsOnly": true,
+        "probeErrors": [],
+        "requestedDimensions": [
+          [
+            1280,
+            720
+          ],
+          [
+            1344,
+            756
+          ]
+        ]
+      },
+      "aim": {
+        "active": true,
+        "model_instance": -9223371852859046000,
+        "native_ms": 43874,
+        "observation_only": true,
+        "picked": [],
+        "private": true,
+        "public": false,
+        "published_browser_ms": 47628.90000000596,
+        "ready": true,
+        "schema": "vc-r90-four-native-light-current-aim/1",
+        "sequence": 13,
+        "tick": 13,
+        "viewport": [
+          960,
+          540
+        ],
+        "workers": [
+          {
+            "actual_native_direct_id": 1,
+            "actual_tick": 13,
+            "cargo": 0,
+            "id": 1,
+            "mode": "gather",
+            "point": [
+              326.462646484375,
+              404.776672363281
+            ],
+            "stable_ms": 141
+          },
+          {
+            "actual_native_direct_id": 2,
+            "actual_tick": 13,
+            "cargo": 0,
+            "id": 2,
+            "mode": "gather",
+            "point": [
+              509.548919677734,
+              369.468963623047
+            ],
+            "stable_ms": 141
+          },
+          {
+            "actual_native_direct_id": 3,
+            "actual_tick": 13,
+            "cargo": 0,
+            "id": 3,
+            "mode": "gather",
+            "point": [
+              492.904724121094,
+              381.238189697266
+            ],
+            "stable_ms": 8785
+          },
+          {
+            "actual_native_direct_id": 4,
+            "actual_tick": 13,
+            "cargo": 0,
+            "id": 4,
+            "mode": "gather",
+            "point": [
+              376.395233154297,
+              181.161239624023
+            ],
+            "stable_ms": 141
+          },
+          {
+            "actual_native_direct_id": 5,
+            "actual_tick": 13,
+            "cargo": 0,
+            "id": 5,
+            "mode": "gather",
+            "point": [
+              359.751098632812,
+              287.084350585938
+            ],
+            "stable_ms": 141
+          },
+          {
+            "actual_native_direct_id": 6,
+            "actual_tick": 13,
+            "cargo": 0,
+            "id": 6,
+            "mode": "gather",
+            "point": [
+              426.327880859375,
+              216.468963623047
+            ],
+            "stable_ms": 141
+          },
+          {
+            "actual_native_direct_id": 7,
+            "actual_tick": 13,
+            "cargo": 0,
+            "id": 7,
+            "mode": "gather",
+            "point": [
+              592.769958496094,
+              334.161254882812
+            ],
+            "stable_ms": 141
+          }
+        ]
+      },
+      "nativeCanvas": {
+        "actualWebGLContext": {
+          "configuredNoAAIsSourceSettingNotGPUMeasurement": true,
+          "defaultContextAntialias": false,
+          "drawingBuffer": [
+            960,
+            540
+          ],
+          "internalMSAARenderbufferObserved": false,
+          "observed": true
+        },
+        "connected": true,
+        "display": "block",
+        "effectiveBackingDpr": [
+          1,
+          1
+        ],
+        "height": 540,
+        "logicalViewport": [
+          960,
+          540
+        ],
+        "opacity": "1",
+        "physicalPhoneVerified": false,
+        "pointerEvents": "auto",
+        "rect": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "reportedDevicePixelRatio": 1,
+        "visibility": "visible",
+        "width": 960
+      },
+      "overlay": false,
+      "readback": {
+        "actualPackAdoption": {
+          "actualBytes": 265263436,
+          "actualExternalRefDropped": true,
+          "actualHeapOrRSSMeasured": false,
+          "actualPackPreloadQueueUsed": false,
+          "actualPath": "frontier-r236-native-playable-private-f9a424d76d925d3d93a296ce11429f25d794a4d770e0346bde3668047f1fb754.pck",
+          "actualSameBackingBuffer": true,
+          "actualWasmVerifiedBeforePack": true,
+          "schema": "vc-r179-exclusive-verified-mainpack/1"
+        },
+        "booted": true,
+        "freshness": {
+          "actualAgeAfterCloneMs": 18.100000008940697,
+          "actualAgeBeforeCloneMs": 17.700000002980232,
+          "actualCloneDurationMs": 0.4000000059604645,
+          "actualHostFrameSequence": 6,
+          "actualHostFrameSession": 1,
+          "actualHostFrameTick": 13,
+          "actualHostReceivedAtMs": 47795.29999999702,
+          "actualReadCompletedMs": 47813.40000000596,
+          "actualReadStartedMs": 47813,
+          "callbackCopySameSnapshot": true,
+          "hostSnapshotAvailable": true,
+          "lastHostHoldReason": "",
+          "sameHostSnapshot": true,
+          "schema": "vc-r110-current-host-readback-age/1",
+          "thresholdMs": 1500
+        },
+        "native": {
+          "active": true,
+          "actors": [
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                57,
+                0
+              ],
+              "cell_world": [
+                48.4500007629395,
+                0,
+                0
+              ],
+              "has_cargo": false,
+              "hp": 30,
+              "id": 1,
+              "kind": "worker",
+              "mode": "gather",
+              "seat": 0,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "Idle",
+                "faction": "wardens",
+                "native_farmer": true,
+                "phase": 0,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                48.4500007629395,
+                0,
+                0
+              ],
+              "yaw": 0
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                64,
+                4
+              ],
+              "cell_world": [
+                54.4000015258789,
+                0,
+                3.40000009536743
+              ],
+              "has_cargo": false,
+              "hp": 30,
+              "id": 2,
+              "kind": "worker",
+              "mode": "gather",
+              "seat": 0,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "Idle",
+                "faction": "wardens",
+                "native_farmer": true,
+                "phase": 0,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                54.4000015258789,
+                0,
+                3.40000009536743
+              ],
+              "yaw": 0
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                63,
+                4
+              ],
+              "cell_world": [
+                53.5500030517578,
+                0,
+                3.40000009536743
+              ],
+              "has_cargo": false,
+              "hp": 30,
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "seat": 0,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "gather_wood",
+                "faction": "wardens",
+                "native_farmer": true,
+                "phase": 0.663299999999999,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                53.5500030517578,
+                0,
+                3.40000009536743
+              ],
+              "yaw": -1.57079637050629
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                68,
+                -8
+              ],
+              "cell_world": [
+                57.8000030517578,
+                0,
+                -6.80000019073486
+              ],
+              "has_cargo": false,
+              "hp": 30,
+              "id": 4,
+              "kind": "worker",
+              "mode": "gather",
+              "seat": 0,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "Idle",
+                "faction": "wardens",
+                "native_farmer": true,
+                "phase": 0,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                57.8000030517578,
+                0,
+                -6.80000019073486
+              ],
+              "yaw": 1.57079637050629
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                63,
+                -4
+              ],
+              "cell_world": [
+                53.5500030517578,
+                0,
+                -3.40000009536743
+              ],
+              "has_cargo": false,
+              "hp": 30,
+              "id": 5,
+              "kind": "worker",
+              "mode": "gather",
+              "seat": 0,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "Idle",
+                "faction": "wardens",
+                "native_farmer": true,
+                "phase": 0,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                53.5500030517578,
+                0,
+                -3.40000009536743
+              ],
+              "yaw": -3.14159274101257
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                68,
+                -5
+              ],
+              "cell_world": [
+                57.8000030517578,
+                0,
+                -4.25
+              ],
+              "has_cargo": false,
+              "hp": 30,
+              "id": 6,
+              "kind": "worker",
+              "mode": "gather",
+              "seat": 0,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "Idle",
+                "faction": "wardens",
+                "native_farmer": true,
+                "phase": 0,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                57.8000030517578,
+                0,
+                -4.25
+              ],
+              "yaw": 1.57079637050629
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                68,
+                5
+              ],
+              "cell_world": [
+                57.8000030517578,
+                0,
+                4.25
+              ],
+              "has_cargo": false,
+              "hp": 30,
+              "id": 7,
+              "kind": "worker",
+              "mode": "gather",
+              "seat": 0,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "Idle",
+                "faction": "wardens",
+                "native_farmer": true,
+                "phase": 0,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                57.8000030517578,
+                0,
+                4.25
+              ],
+              "yaw": 1.57079637050629
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                60,
+                4
+              ],
+              "cell_world": [
+                51,
+                0,
+                3.40000009536743
+              ],
+              "has_cargo": false,
+              "hp": 95,
+              "id": 8,
+              "kind": "spear",
+              "mode": "idle",
+              "seat": 0,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "idle",
+                "faction": "wardens",
+                "native_farmer": false,
+                "phase": 1.32723333333333,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                51,
+                0,
+                3.40000009536743
+              ],
+              "yaw": 0
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                67,
+                -4
+              ],
+              "cell_world": [
+                56.9500007629395,
+                0,
+                -3.40000009536743
+              ],
+              "has_cargo": false,
+              "hp": 66,
+              "id": 9,
+              "kind": "bow",
+              "mode": "idle",
+              "seat": 0,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "idle",
+                "faction": "wardens",
+                "native_farmer": false,
+                "phase": 1.32723333333333,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                56.9500007629395,
+                0,
+                -3.40000009536743
+              ],
+              "yaw": 0
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                1,
+                64
+              ],
+              "cell_world": [
+                0.850000023841858,
+                0,
+                54.4000015258789
+              ],
+              "has_cargo": false,
+              "hp": 30,
+              "id": 10,
+              "kind": "worker",
+              "mode": "build",
+              "seat": 1,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "Walk",
+                "faction": "wardens",
+                "native_farmer": true,
+                "phase": 0.259166666666667,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                0.850000023841858,
+                0,
+                54.4000015258789
+              ],
+              "yaw": 3.14159274101257
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                4,
+                64
+              ],
+              "cell_world": [
+                3.40000009536743,
+                0,
+                54.4000015258789
+              ],
+              "has_cargo": false,
+              "hp": 30,
+              "id": 11,
+              "kind": "worker",
+              "mode": "gather",
+              "seat": 1,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "Idle",
+                "faction": "wardens",
+                "native_farmer": true,
+                "phase": 0,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                3.40000009536743,
+                0,
+                54.4000015258789
+              ],
+              "yaw": -4.71238899230957
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                4,
+                63
+              ],
+              "cell_world": [
+                3.40000009536743,
+                0,
+                53.5500030517578
+              ],
+              "has_cargo": false,
+              "hp": 30,
+              "id": 12,
+              "kind": "worker",
+              "mode": "gather",
+              "seat": 1,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "gather_wood",
+                "faction": "wardens",
+                "native_farmer": true,
+                "phase": 0.663299999999999,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                3.40000009536743,
+                0,
+                53.5500030517578
+              ],
+              "yaw": -3.14159274101257
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                -8,
+                68
+              ],
+              "cell_world": [
+                -6.80000019073486,
+                0,
+                57.8000030517578
+              ],
+              "has_cargo": false,
+              "hp": 30,
+              "id": 13,
+              "kind": "worker",
+              "mode": "gather",
+              "seat": 1,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "Idle",
+                "faction": "wardens",
+                "native_farmer": true,
+                "phase": 0,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                -6.80000019073486,
+                0,
+                57.8000030517578
+              ],
+              "yaw": 0
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                -4,
+                63
+              ],
+              "cell_world": [
+                -3.40000009536743,
+                0,
+                53.5500030517578
+              ],
+              "has_cargo": false,
+              "hp": 30,
+              "id": 14,
+              "kind": "worker",
+              "mode": "gather",
+              "seat": 1,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "Idle",
+                "faction": "wardens",
+                "native_farmer": true,
+                "phase": 0,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                -3.40000009536743,
+                0,
+                53.5500030517578
+              ],
+              "yaw": -1.57079637050629
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                -5,
+                68
+              ],
+              "cell_world": [
+                -4.25,
+                0,
+                57.8000030517578
+              ],
+              "has_cargo": false,
+              "hp": 30,
+              "id": 15,
+              "kind": "worker",
+              "mode": "gather",
+              "seat": 1,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "Idle",
+                "faction": "wardens",
+                "native_farmer": true,
+                "phase": 0,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                -4.25,
+                0,
+                57.8000030517578
+              ],
+              "yaw": 0
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                5,
+                68
+              ],
+              "cell_world": [
+                4.25,
+                0,
+                57.8000030517578
+              ],
+              "has_cargo": false,
+              "hp": 30,
+              "id": 16,
+              "kind": "worker",
+              "mode": "gather",
+              "seat": 1,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "Idle",
+                "faction": "wardens",
+                "native_farmer": true,
+                "phase": 0,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                4.25,
+                0,
+                57.8000030517578
+              ],
+              "yaw": 0
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                12,
+                60
+              ],
+              "cell_world": [
+                10.2000007629395,
+                0,
+                51
+              ],
+              "has_cargo": false,
+              "hp": 95,
+              "id": 17,
+              "kind": "spear",
+              "mode": "move",
+              "seat": 1,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "walk",
+                "faction": "wardens",
+                "native_farmer": false,
+                "phase": 0.663299999999999,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                10.2000007629395,
+                0,
+                51
+              ],
+              "yaw": 1.57079637050629
+            },
+            {
+              "cargo_amount": 0,
+              "cargo_material": -1,
+              "cell": [
+                3,
+                67
+              ],
+              "cell_world": [
+                2.55000019073486,
+                0,
+                56.9500007629395
+              ],
+              "has_cargo": false,
+              "hp": 66,
+              "id": 18,
+              "kind": "bow",
+              "mode": "move",
+              "seat": 1,
+              "selected": false,
+              "team": 0,
+              "visual": {
+                "clip": "walk",
+                "faction": "wardens",
+                "native_farmer": false,
+                "phase": 0.259166666666667,
+                "playing": true,
+                "speed": 1
+              },
+              "world": [
+                2.55000019073486,
+                0,
+                56.9500007629395
+              ],
+              "yaw": 1.57079637050629
+            }
+          ],
+          "flags": [],
+          "hud": {
+            "age": 1,
+            "bank": [
+              115,
+              110,
+              24
+            ],
+            "commands": [
+              {
+                "action": "deck_open",
+                "label": "\u6307\u4ee4",
+                "method": "presentation_control",
+                "rect": [
+                  830,
+                  469,
+                  112,
+                  54
+                ],
+                "token": "button:217164286382:presentation:79c9a239279155ec9bad066af4d7402d3392c8da4ac1f78dff11ea82e0e2c639"
+              }
+            ],
+            "facility": -1,
+            "lifecycle_commands": [
+              {
+                "action": "open_match_menu",
+                "label": "\u6230\u5c40",
+                "rect": [
+                  828,
+                  16,
+                  54,
+                  54
+                ],
+                "token": "lifecycle:216157653367"
+              },
+              {
+                "action": "open_map",
+                "label": "\u5927\u5716",
+                "rect": [
+                  205,
+                  472,
+                  54,
+                  54
+                ],
+                "token": "lifecycle:228790897403"
+              },
+              {
+                "action": "pause",
+                "label": "\u66ab\u505c",
+                "rect": [
+                  892,
+                  14,
+                  54,
+                  54
+                ],
+                "token": "lifecycle:240417508553"
+              }
+            ],
+            "lifecycle_label": "",
+            "lifecycle_state": "battle",
+            "pending": "",
+            "rally": false,
+            "selected": [],
+            "status": "\u653b\u9677\u6575\u65b9\u6240\u6709\u4e3b\u57ce\u52dd\u5229\u3002\u9ede\u55ae\u4f4d\u518d\u9ede\u5730\u9762\u79fb\u52d5\u3002",
+            "world_input_exclusions": [
+              [
+                14,
+                14,
+                390,
+                75
+              ],
+              [
+                411,
+                14,
+                176,
+                75
+              ],
+              [
+                527,
+                16,
+                54,
+                71
+              ],
+              [
+                767,
+                14,
+                118,
+                58
+              ],
+              [
+                770,
+                16,
+                54,
+                54
+              ],
+              [
+                828,
+                16,
+                54,
+                54
+              ],
+              [
+                830,
+                469,
+                112,
+                54
+              ],
+              [
+                14,
+                327,
+                184,
+                199
+              ],
+              [
+                205,
+                472,
+                54,
+                54
+              ],
+              [
+                892,
+                14,
+                54,
+                54
+              ]
+            ]
+          },
+          "input_allowed": true,
+          "keeps": [
+            {
+              "alive": true,
+              "cell": [
+                72,
+                0
+              ],
+              "id": 0,
+              "team": 0,
+              "world": [
+                61.2000007629395,
+                0,
+                0
+              ],
+              "yaw": -1.57079637050629
+            },
+            {
+              "alive": true,
+              "cell": [
+                0,
+                72
+              ],
+              "id": 1,
+              "team": 0,
+              "world": [
+                0,
+                0,
+                61.2000007629395
+              ],
+              "yaw": -3.14159250259399
+            }
+          ],
+          "lineage": 51,
+          "paused": false,
+          "presentation_lease": {
+            "ack_frame_sequence": 0,
+            "actual_viewport_disable_3d": false,
+            "gpu_evidence": "same_page_host_attestation_not_native_pixel_verification",
+            "lease_id": "",
+            "lease_model_instance": "",
+            "lease_session": 0,
+            "native_canvas_retained": true,
+            "native_changed_3d": false,
+            "native_simulation_mutation": false,
+            "offer": {
+              "issued_ms": 44010,
+              "model_instance": "-9223371852859046309",
+              "sequence": 6,
+              "session": 1,
+              "tick": 13,
+              "token": "97b9a7476f35c9a892130eb664714a4ac952b5d21d0bbad1527418f4e6b44d17"
+            },
+            "reason": "initial",
+            "remaining_ms": 0,
+            "schema": "vc-r61-native-3d-lease/1",
+            "state": "native"
+          },
+          "r53_render_authority": {
+            "actual_native_landscape_refreshed": true,
+            "actual_terrain_eligible": false,
+            "base_scope": "vc-r51-spacing-four/1",
+            "geometry": "v15_civic_crossroads_4p_geometry_v1",
+            "model": "vc-r50-timber-reserved-contacts/1",
+            "native_canvas_required": true,
+            "native_draw_lease": false,
+            "native_readback_only": "vc-r120-native-only-passive-observer/1",
+            "native_simulation_mutation": false,
+            "public": false,
+            "schema": "vc-r53-current-spacing-art/1",
+            "source_view_script": "res://frontier_r51_spacing_view.gd"
+          },
+          "schema": "vc-r83-four-watchdog-pulse-transition/1",
+          "sequence": 6,
+          "session": 1,
+          "sites": [
+            {
+              "cell": [
+                10,
+                64
+              ],
+              "done": false,
+              "footprint": [
+                [
+                  7,
+                  61
+                ],
+                [
+                  8,
+                  61
+                ],
+                [
+                  9,
+                  61
+                ],
+                [
+                  10,
+                  61
+                ],
+                [
+                  11,
+                  61
+                ],
+                [
+                  12,
+                  61
+                ],
+                [
+                  13,
+                  61
+                ],
+                [
+                  7,
+                  62
+                ],
+                [
+                  8,
+                  62
+                ],
+                [
+                  9,
+                  62
+                ],
+                [
+                  10,
+                  62
+                ],
+                [
+                  11,
+                  62
+                ],
+                [
+                  12,
+                  62
+                ],
+                [
+                  13,
+                  62
+                ],
+                [
+                  7,
+                  63
+                ],
+                [
+                  8,
+                  63
+                ],
+                [
+                  9,
+                  63
+                ],
+                [
+                  10,
+                  63
+                ],
+                [
+                  11,
+                  63
+                ],
+                [
+                  12,
+                  63
+                ],
+                [
+                  13,
+                  63
+                ],
+                [
+                  7,
+                  64
+                ],
+                [
+                  8,
+                  64
+                ],
+                [
+                  9,
+                  64
+                ],
+                [
+                  10,
+                  64
+                ],
+                [
+                  11,
+                  64
+                ],
+                [
+                  12,
+                  64
+                ],
+                [
+                  13,
+                  64
+                ],
+                [
+                  7,
+                  65
+                ],
+                [
+                  8,
+                  65
+                ],
+                [
+                  9,
+                  65
+                ],
+                [
+                  10,
+                  65
+                ],
+                [
+                  11,
+                  65
+                ],
+                [
+                  12,
+                  65
+                ],
+                [
+                  13,
+                  65
+                ],
+                [
+                  7,
+                  66
+                ],
+                [
+                  8,
+                  66
+                ],
+                [
+                  9,
+                  66
+                ],
+                [
+                  10,
+                  66
+                ],
+                [
+                  11,
+                  66
+                ],
+                [
+                  12,
+                  66
+                ],
+                [
+                  13,
+                  66
+                ],
+                [
+                  7,
+                  67
+                ],
+                [
+                  8,
+                  67
+                ],
+                [
+                  9,
+                  67
+                ],
+                [
+                  10,
+                  67
+                ],
+                [
+                  11,
+                  67
+                ],
+                [
+                  12,
+                  67
+                ],
+                [
+                  13,
+                  67
+                ]
+              ],
+              "id": 0,
+              "kind": "barracks",
+              "owner": 1,
+              "selected": false,
+              "team": 0,
+              "world": [
+                8.5,
+                0,
+                54.4000015258789
+              ]
+            }
+          ],
+          "spacing_authority": {
+            "cell_basis_world_xz": [
+              [
+                0.85,
+                0
+              ],
+              [
+                0,
+                0.85
+              ]
+            ],
+            "coordinate_space": "square_xy",
+            "count": 4,
+            "geometry": "v15_civic_crossroads_4p_geometry_v1",
+            "host_native_draw_lease": false,
+            "model": "vc-r50-timber-reserved-contacts/1",
+            "native_canvas_required": true,
+            "native_direct_scene": true,
+            "native_model_identity": "v17_civic_crossroads_timber_model_4p_v1",
+            "profile": "vc-r51-spacing-four/1",
+            "save_mode": "fresh_only_codec_unqualified"
+          },
+          "startup_transition": {
+            "actual_match_paused": false,
+            "actual_native_process_disabled": false,
+            "actual_watchdog_always_mode": true,
+            "actual_watchdog_last_pulse_ms": 43931,
+            "actual_watchdog_outside_frozen_subtree": true,
+            "actual_watchdog_process_live": true,
+            "actual_watchdog_pulses": 17,
+            "digest": "",
+            "frozen_model_instance": "",
+            "frozen_sequence": 0,
+            "frozen_session": 0,
+            "frozen_tick": -1,
+            "native_3d_enabled": true,
+            "native_canvas_retained": true,
+            "native_changed_process": false,
+            "native_simulation_ticks_frozen": false,
+            "nonce": "",
+            "reason": "initial",
+            "remaining_ms": 0,
+            "schema": "vc-r83-pulse-ack-frozen-visible-scene/1",
+            "state": "native"
+          },
+          "stock_art_current": {
+            "rows": [
+              {
+                "cell": [
+                  60,
+                  1
+                ],
+                "cells": [
+                  [
+                    58,
+                    -1
+                  ],
+                  [
+                    58,
+                    0
+                  ],
+                  [
+                    58,
+                    1
+                  ],
+                  [
+                    58,
+                    2
+                  ],
+                  [
+                    58,
+                    3
+                  ],
+                  [
+                    59,
+                    -1
+                  ],
+                  [
+                    59,
+                    0
+                  ],
+                  [
+                    59,
+                    1
+                  ],
+                  [
+                    59,
+                    2
+                  ],
+                  [
+                    59,
+                    3
+                  ],
+                  [
+                    60,
+                    -1
+                  ],
+                  [
+                    60,
+                    0
+                  ],
+                  [
+                    60,
+                    1
+                  ],
+                  [
+                    60,
+                    2
+                  ],
+                  [
+                    60,
+                    3
+                  ],
+                  [
+                    61,
+                    -1
+                  ],
+                  [
+                    61,
+                    0
+                  ],
+                  [
+                    61,
+                    1
+                  ],
+                  [
+                    61,
+                    2
+                  ],
+                  [
+                    61,
+                    3
+                  ],
+                  [
+                    62,
+                    -1
+                  ],
+                  [
+                    62,
+                    0
+                  ],
+                  [
+                    62,
+                    1
+                  ],
+                  [
+                    62,
+                    2
+                  ],
+                  [
+                    62,
+                    3
+                  ]
+                ],
+                "id": 1,
+                "kind": 1,
+                "left": 140,
+                "owner": 0,
+                "world": [
+                  51,
+                  0,
+                  0.850000023841858
+                ]
+              },
+              {
+                "cell": [
+                  76,
+                  -8
+                ],
+                "cells": [
+                  [
+                    74,
+                    -10
+                  ],
+                  [
+                    74,
+                    -9
+                  ],
+                  [
+                    74,
+                    -8
+                  ],
+                  [
+                    74,
+                    -7
+                  ],
+                  [
+                    74,
+                    -6
+                  ],
+                  [
+                    75,
+                    -10
+                  ],
+                  [
+                    75,
+                    -9
+                  ],
+                  [
+                    75,
+                    -8
+                  ],
+                  [
+                    75,
+                    -7
+                  ],
+                  [
+                    75,
+                    -6
+                  ],
+                  [
+                    76,
+                    -10
+                  ],
+                  [
+                    76,
+                    -9
+                  ],
+                  [
+                    76,
+                    -8
+                  ],
+                  [
+                    76,
+                    -7
+                  ],
+                  [
+                    76,
+                    -6
+                  ],
+                  [
+                    77,
+                    -10
+                  ],
+                  [
+                    77,
+                    -9
+                  ],
+                  [
+                    77,
+                    -8
+                  ],
+                  [
+                    77,
+                    -7
+                  ],
+                  [
+                    77,
+                    -6
+                  ],
+                  [
+                    78,
+                    -10
+                  ],
+                  [
+                    78,
+                    -9
+                  ],
+                  [
+                    78,
+                    -8
+                  ],
+                  [
+                    78,
+                    -7
+                  ],
+                  [
+                    78,
+                    -6
+                  ]
+                ],
+                "id": 4,
+                "kind": 1,
+                "left": 140,
+                "owner": 0,
+                "world": [
+                  64.5999984741211,
+                  0,
+                  -6.80000019073486
+                ]
+              },
+              {
+                "cell": [
+                  93,
+                  18
+                ],
+                "cells": [
+                  [
+                    91,
+                    16
+                  ],
+                  [
+                    91,
+                    17
+                  ],
+                  [
+                    91,
+                    18
+                  ],
+                  [
+                    91,
+                    19
+                  ],
+                  [
+                    91,
+                    20
+                  ],
+                  [
+                    92,
+                    16
+                  ],
+                  [
+                    92,
+                    17
+                  ],
+                  [
+                    92,
+                    18
+                  ],
+                  [
+                    92,
+                    19
+                  ],
+                  [
+                    92,
+                    20
+                  ],
+                  [
+                    93,
+                    16
+                  ],
+                  [
+                    93,
+                    17
+                  ],
+                  [
+                    93,
+                    18
+                  ],
+                  [
+                    93,
+                    19
+                  ],
+                  [
+                    93,
+                    20
+                  ],
+                  [
+                    94,
+                    16
+                  ],
+                  [
+                    94,
+                    17
+                  ],
+                  [
+                    94,
+                    18
+                  ],
+                  [
+                    94,
+                    19
+                  ],
+                  [
+                    94,
+                    20
+                  ],
+                  [
+                    95,
+                    16
+                  ],
+                  [
+                    95,
+                    17
+                  ],
+                  [
+                    95,
+                    18
+                  ],
+                  [
+                    95,
+                    19
+                  ],
+                  [
+                    95,
+                    20
+                  ]
+                ],
+                "id": 6,
+                "kind": 1,
+                "left": 140,
+                "owner": 0,
+                "world": [
+                  79.0500030517578,
+                  0,
+                  15.3000001907349
+                ]
+              },
+              {
+                "cell": [
+                  93,
+                  6
+                ],
+                "cells": [
+                  [
+                    91,
+                    4
+                  ],
+                  [
+                    91,
+                    5
+                  ],
+                  [
+                    91,
+                    6
+                  ],
+                  [
+                    91,
+                    7
+                  ],
+                  [
+                    91,
+                    8
+                  ],
+                  [
+                    92,
+                    4
+                  ],
+                  [
+                    92,
+                    5
+                  ],
+                  [
+                    92,
+                    6
+                  ],
+                  [
+                    92,
+                    7
+                  ],
+                  [
+                    92,
+                    8
+                  ],
+                  [
+                    93,
+                    4
+                  ],
+                  [
+                    93,
+                    5
+                  ],
+                  [
+                    93,
+                    6
+                  ],
+                  [
+                    93,
+                    7
+                  ],
+                  [
+                    93,
+                    8
+                  ],
+                  [
+                    94,
+                    4
+                  ],
+                  [
+                    94,
+                    5
+                  ],
+                  [
+                    94,
+                    6
+                  ],
+                  [
+                    94,
+                    7
+                  ],
+                  [
+                    94,
+                    8
+                  ],
+                  [
+                    95,
+                    4
+                  ],
+                  [
+                    95,
+                    5
+                  ],
+                  [
+                    95,
+                    6
+                  ],
+                  [
+                    95,
+                    7
+                  ],
+                  [
+                    95,
+                    8
+                  ]
+                ],
+                "id": 7,
+                "kind": 1,
+                "left": 140,
+                "owner": 0,
+                "world": [
+                  79.0500030517578,
+                  0,
+                  5.10000038146973
+                ]
+              },
+              {
+                "cell": [
+                  93,
+                  -6
+                ],
+                "cells": [
+                  [
+                    91,
+                    -8
+                  ],
+                  [
+                    91,
+                    -7
+                  ],
+                  [
+                    91,
+                    -6
+                  ],
+                  [
+                    91,
+                    -5
+                  ],
+                  [
+                    91,
+                    -4
+                  ],
+                  [
+                    92,
+                    -8
+                  ],
+                  [
+                    92,
+                    -7
+                  ],
+                  [
+                    92,
+                    -6
+                  ],
+                  [
+                    92,
+                    -5
+                  ],
+                  [
+                    92,
+                    -4
+                  ],
+                  [
+                    93,
+                    -8
+                  ],
+                  [
+                    93,
+                    -7
+                  ],
+                  [
+                    93,
+                    -6
+                  ],
+                  [
+                    93,
+                    -5
+                  ],
+                  [
+                    93,
+                    -4
+                  ],
+                  [
+                    94,
+                    -8
+                  ],
+                  [
+                    94,
+                    -7
+                  ],
+                  [
+                    94,
+                    -6
+                  ],
+                  [
+                    94,
+                    -5
+                  ],
+                  [
+                    94,
+                    -4
+                  ],
+                  [
+                    95,
+                    -8
+                  ],
+                  [
+                    95,
+                    -7
+                  ],
+                  [
+                    95,
+                    -6
+                  ],
+                  [
+                    95,
+                    -5
+                  ],
+                  [
+                    95,
+                    -4
+                  ]
+                ],
+                "id": 8,
+                "kind": 1,
+                "left": 140,
+                "owner": 0,
+                "world": [
+                  79.0500030517578,
+                  0,
+                  -5.10000038146973
+                ]
+              },
+              {
+                "cell": [
+                  93,
+                  -18
+                ],
+                "cells": [
+                  [
+                    91,
+                    -20
+                  ],
+                  [
+                    91,
+                    -19
+                  ],
+                  [
+                    91,
+                    -18
+                  ],
+                  [
+                    91,
+                    -17
+                  ],
+                  [
+                    91,
+                    -16
+                  ],
+                  [
+                    92,
+                    -20
+                  ],
+                  [
+                    92,
+                    -19
+                  ],
+                  [
+                    92,
+                    -18
+                  ],
+                  [
+                    92,
+                    -17
+                  ],
+                  [
+                    92,
+                    -16
+                  ],
+                  [
+                    93,
+                    -20
+                  ],
+                  [
+                    93,
+                    -19
+                  ],
+                  [
+                    93,
+                    -18
+                  ],
+                  [
+                    93,
+                    -17
+                  ],
+                  [
+                    93,
+                    -16
+                  ],
+                  [
+                    94,
+                    -20
+                  ],
+                  [
+                    94,
+                    -19
+                  ],
+                  [
+                    94,
+                    -18
+                  ],
+                  [
+                    94,
+                    -17
+                  ],
+                  [
+                    94,
+                    -16
+                  ],
+                  [
+                    95,
+                    -20
+                  ],
+                  [
+                    95,
+                    -19
+                  ],
+                  [
+                    95,
+                    -18
+                  ],
+                  [
+                    95,
+                    -17
+                  ],
+                  [
+                    95,
+                    -16
+                  ]
+                ],
+                "id": 9,
+                "kind": 1,
+                "left": 140,
+                "owner": 0,
+                "world": [
+                  79.0500030517578,
+                  0,
+                  -15.3000001907349
+                ]
+              },
+              {
+                "cell": [
+                  1,
+                  60
+                ],
+                "cells": [
+                  [
+                    -1,
+                    58
+                  ],
+                  [
+                    -1,
+                    59
+                  ],
+                  [
+                    -1,
+                    60
+                  ],
+                  [
+                    -1,
+                    61
+                  ],
+                  [
+                    -1,
+                    62
+                  ],
+                  [
+                    0,
+                    58
+                  ],
+                  [
+                    0,
+                    59
+                  ],
+                  [
+                    0,
+                    60
+                  ],
+                  [
+                    0,
+                    61
+                  ],
+                  [
+                    0,
+                    62
+                  ],
+                  [
+                    1,
+                    58
+                  ],
+                  [
+                    1,
+                    59
+                  ],
+                  [
+                    1,
+                    60
+                  ],
+                  [
+                    1,
+                    61
+                  ],
+                  [
+                    1,
+                    62
+                  ],
+                  [
+                    2,
+                    58
+                  ],
+                  [
+                    2,
+                    59
+                  ],
+                  [
+                    2,
+                    60
+                  ],
+                  [
+                    2,
+                    61
+                  ],
+                  [
+                    2,
+                    62
+                  ],
+                  [
+                    3,
+                    58
+                  ],
+                  [
+                    3,
+                    59
+                  ],
+                  [
+                    3,
+                    60
+                  ],
+                  [
+                    3,
+                    61
+                  ],
+                  [
+                    3,
+                    62
+                  ]
+                ],
+                "id": 11,
+                "kind": 1,
+                "left": 140,
+                "owner": 1,
+                "world": [
+                  0.850000023841858,
+                  0,
+                  51
+                ]
+              },
+              {
+                "cell": [
+                  -8,
+                  76
+                ],
+                "cells": [
+                  [
+                    -10,
+                    74
+                  ],
+                  [
+                    -10,
+                    75
+                  ],
+                  [
+                    -10,
+                    76
+                  ],
+                  [
+                    -10,
+                    77
+                  ],
+                  [
+                    -10,
+                    78
+                  ],
+                  [
+                    -9,
+                    74
+                  ],
+                  [
+                    -9,
+                    75
+                  ],
+                  [
+                    -9,
+                    76
+                  ],
+                  [
+                    -9,
+                    77
+                  ],
+                  [
+                    -9,
+                    78
+                  ],
+                  [
+                    -8,
+                    74
+                  ],
+                  [
+                    -8,
+                    75
+                  ],
+                  [
+                    -8,
+                    76
+                  ],
+                  [
+                    -8,
+                    77
+                  ],
+                  [
+                    -8,
+                    78
+                  ],
+                  [
+                    -7,
+                    74
+                  ],
+                  [
+                    -7,
+                    75
+                  ],
+                  [
+                    -7,
+                    76
+                  ],
+                  [
+                    -7,
+                    77
+                  ],
+                  [
+                    -7,
+                    78
+                  ],
+                  [
+                    -6,
+                    74
+                  ],
+                  [
+                    -6,
+                    75
+                  ],
+                  [
+                    -6,
+                    76
+                  ],
+                  [
+                    -6,
+                    77
+                  ],
+                  [
+                    -6,
+                    78
+                  ]
+                ],
+                "id": 14,
+                "kind": 1,
+                "left": 140,
+                "owner": 1,
+                "world": [
+                  -6.80000019073486,
+                  0,
+                  64.5999984741211
+                ]
+              },
+              {
+                "cell": [
+                  18,
+                  93
+                ],
+                "cells": [
+                  [
+                    16,
+                    91
+                  ],
+                  [
+                    16,
+                    92
+                  ],
+                  [
+                    16,
+                    93
+                  ],
+                  [
+                    16,
+                    94
+                  ],
+                  [
+                    16,
+                    95
+                  ],
+                  [
+                    17,
+                    91
+                  ],
+                  [
+                    17,
+                    92
+                  ],
+                  [
+                    17,
+                    93
+                  ],
+                  [
+                    17,
+                    94
+                  ],
+                  [
+                    17,
+                    95
+                  ],
+                  [
+                    18,
+                    91
+                  ],
+                  [
+                    18,
+                    92
+                  ],
+                  [
+                    18,
+                    93
+                  ],
+                  [
+                    18,
+                    94
+                  ],
+                  [
+                    18,
+                    95
+                  ],
+                  [
+                    19,
+                    91
+                  ],
+                  [
+                    19,
+                    92
+                  ],
+                  [
+                    19,
+                    93
+                  ],
+                  [
+                    19,
+                    94
+                  ],
+                  [
+                    19,
+                    95
+                  ],
+                  [
+                    20,
+                    91
+                  ],
+                  [
+                    20,
+                    92
+                  ],
+                  [
+                    20,
+                    93
+                  ],
+                  [
+                    20,
+                    94
+                  ],
+                  [
+                    20,
+                    95
+                  ]
+                ],
+                "id": 16,
+                "kind": 1,
+                "left": 140,
+                "owner": 1,
+                "world": [
+                  15.3000001907349,
+                  0,
+                  79.0500030517578
+                ]
+              },
+              {
+                "cell": [
+                  6,
+                  93
+                ],
+                "cells": [
+                  [
+                    4,
+                    91
+                  ],
+                  [
+                    4,
+                    92
+                  ],
+                  [
+                    4,
+                    93
+                  ],
+                  [
+                    4,
+                    94
+                  ],
+                  [
+                    4,
+                    95
+                  ],
+                  [
+                    5,
+                    91
+                  ],
+                  [
+                    5,
+                    92
+                  ],
+                  [
+                    5,
+                    93
+                  ],
+                  [
+                    5,
+                    94
+                  ],
+                  [
+                    5,
+                    95
+                  ],
+                  [
+                    6,
+                    91
+                  ],
+                  [
+                    6,
+                    92
+                  ],
+                  [
+                    6,
+                    93
+                  ],
+                  [
+                    6,
+                    94
+                  ],
+                  [
+                    6,
+                    95
+                  ],
+                  [
+                    7,
+                    91
+                  ],
+                  [
+                    7,
+                    92
+                  ],
+                  [
+                    7,
+                    93
+                  ],
+                  [
+                    7,
+                    94
+                  ],
+                  [
+                    7,
+                    95
+                  ],
+                  [
+                    8,
+                    91
+                  ],
+                  [
+                    8,
+                    92
+                  ],
+                  [
+                    8,
+                    93
+                  ],
+                  [
+                    8,
+                    94
+                  ],
+                  [
+                    8,
+                    95
+                  ]
+                ],
+                "id": 17,
+                "kind": 1,
+                "left": 140,
+                "owner": 1,
+                "world": [
+                  5.10000038146973,
+                  0,
+                  79.0500030517578
+                ]
+              },
+              {
+                "cell": [
+                  -6,
+                  93
+                ],
+                "cells": [
+                  [
+                    -8,
+                    91
+                  ],
+                  [
+                    -8,
+                    92
+                  ],
+                  [
+                    -8,
+                    93
+                  ],
+                  [
+                    -8,
+                    94
+                  ],
+                  [
+                    -8,
+                    95
+                  ],
+                  [
+                    -7,
+                    91
+                  ],
+                  [
+                    -7,
+                    92
+                  ],
+                  [
+                    -7,
+                    93
+                  ],
+                  [
+                    -7,
+                    94
+                  ],
+                  [
+                    -7,
+                    95
+                  ],
+                  [
+                    -6,
+                    91
+                  ],
+                  [
+                    -6,
+                    92
+                  ],
+                  [
+                    -6,
+                    93
+                  ],
+                  [
+                    -6,
+                    94
+                  ],
+                  [
+                    -6,
+                    95
+                  ],
+                  [
+                    -5,
+                    91
+                  ],
+                  [
+                    -5,
+                    92
+                  ],
+                  [
+                    -5,
+                    93
+                  ],
+                  [
+                    -5,
+                    94
+                  ],
+                  [
+                    -5,
+                    95
+                  ],
+                  [
+                    -4,
+                    91
+                  ],
+                  [
+                    -4,
+                    92
+                  ],
+                  [
+                    -4,
+                    93
+                  ],
+                  [
+                    -4,
+                    94
+                  ],
+                  [
+                    -4,
+                    95
+                  ]
+                ],
+                "id": 18,
+                "kind": 1,
+                "left": 140,
+                "owner": 1,
+                "world": [
+                  -5.10000038146973,
+                  0,
+                  79.0500030517578
+                ]
+              },
+              {
+                "cell": [
+                  -18,
+                  93
+                ],
+                "cells": [
+                  [
+                    -20,
+                    91
+                  ],
+                  [
+                    -20,
+                    92
+                  ],
+                  [
+                    -20,
+                    93
+                  ],
+                  [
+                    -20,
+                    94
+                  ],
+                  [
+                    -20,
+                    95
+                  ],
+                  [
+                    -19,
+                    91
+                  ],
+                  [
+                    -19,
+                    92
+                  ],
+                  [
+                    -19,
+                    93
+                  ],
+                  [
+                    -19,
+                    94
+                  ],
+                  [
+                    -19,
+                    95
+                  ],
+                  [
+                    -18,
+                    91
+                  ],
+                  [
+                    -18,
+                    92
+                  ],
+                  [
+                    -18,
+                    93
+                  ],
+                  [
+                    -18,
+                    94
+                  ],
+                  [
+                    -18,
+                    95
+                  ],
+                  [
+                    -17,
+                    91
+                  ],
+                  [
+                    -17,
+                    92
+                  ],
+                  [
+                    -17,
+                    93
+                  ],
+                  [
+                    -17,
+                    94
+                  ],
+                  [
+                    -17,
+                    95
+                  ],
+                  [
+                    -16,
+                    91
+                  ],
+                  [
+                    -16,
+                    92
+                  ],
+                  [
+                    -16,
+                    93
+                  ],
+                  [
+                    -16,
+                    94
+                  ],
+                  [
+                    -16,
+                    95
+                  ]
+                ],
+                "id": 19,
+                "kind": 1,
+                "left": 140,
+                "owner": 1,
+                "world": [
+                  -15.3000001907349,
+                  0,
+                  79.0500030517578
+                ]
+              }
+            ],
+            "schema": "vc-r188-current-stock-art/1"
+          },
+          "stocks": [
+            {
+              "cell": [
+                57,
+                10
+              ],
+              "id": 0,
+              "kind": 0,
+              "left": 330,
+              "owner": 0,
+              "world": [
+                48.4500007629395,
+                0,
+                8.5
+              ]
+            },
+            {
+              "cell": [
+                60,
+                1
+              ],
+              "id": 1,
+              "kind": 1,
+              "left": 140,
+              "owner": 0,
+              "world": [
+                51,
+                0,
+                0.850000023841858
+              ]
+            },
+            {
+              "cell": [
+                58,
+                -9
+              ],
+              "id": 2,
+              "kind": 2,
+              "left": 120,
+              "owner": 0,
+              "world": [
+                49.3000030517578,
+                0,
+                -7.65000009536743
+              ]
+            },
+            {
+              "cell": [
+                92,
+                13
+              ],
+              "id": 3,
+              "kind": 2,
+              "left": 120,
+              "owner": 0,
+              "world": [
+                78.2000045776367,
+                0,
+                11.0500001907349
+              ]
+            },
+            {
+              "cell": [
+                76,
+                -8
+              ],
+              "id": 4,
+              "kind": 1,
+              "left": 140,
+              "owner": 0,
+              "world": [
+                64.5999984741211,
+                0,
+                -6.80000019073486
+              ]
+            },
+            {
+              "cell": [
+                85,
+                -13
+              ],
+              "id": 5,
+              "kind": 0,
+              "left": 330,
+              "owner": 0,
+              "world": [
+                72.25,
+                0,
+                -11.0500001907349
+              ]
+            },
+            {
+              "cell": [
+                93,
+                18
+              ],
+              "id": 6,
+              "kind": 1,
+              "left": 140,
+              "owner": 0,
+              "world": [
+                79.0500030517578,
+                0,
+                15.3000001907349
+              ]
+            },
+            {
+              "cell": [
+                93,
+                6
+              ],
+              "id": 7,
+              "kind": 1,
+              "left": 140,
+              "owner": 0,
+              "world": [
+                79.0500030517578,
+                0,
+                5.10000038146973
+              ]
+            },
+            {
+              "cell": [
+                93,
+                -6
+              ],
+              "id": 8,
+              "kind": 1,
+              "left": 140,
+              "owner": 0,
+              "world": [
+                79.0500030517578,
+                0,
+                -5.10000038146973
+              ]
+            },
+            {
+              "cell": [
+                93,
+                -18
+              ],
+              "id": 9,
+              "kind": 1,
+              "left": 140,
+              "owner": 0,
+              "world": [
+                79.0500030517578,
+                0,
+                -15.3000001907349
+              ]
+            },
+            {
+              "cell": [
+                10,
+                57
+              ],
+              "id": 10,
+              "kind": 0,
+              "left": 330,
+              "owner": 1,
+              "world": [
+                8.5,
+                0,
+                48.4500007629395
+              ]
+            },
+            {
+              "cell": [
+                1,
+                60
+              ],
+              "id": 11,
+              "kind": 1,
+              "left": 140,
+              "owner": 1,
+              "world": [
+                0.850000023841858,
+                0,
+                51
+              ]
+            },
+            {
+              "cell": [
+                -9,
+                58
+              ],
+              "id": 12,
+              "kind": 2,
+              "left": 120,
+              "owner": 1,
+              "world": [
+                -7.65000009536743,
+                0,
+                49.3000030517578
+              ]
+            },
+            {
+              "cell": [
+                13,
+                92
+              ],
+              "id": 13,
+              "kind": 2,
+              "left": 120,
+              "owner": 1,
+              "world": [
+                11.0500001907349,
+                0,
+                78.2000045776367
+              ]
+            },
+            {
+              "cell": [
+                -8,
+                76
+              ],
+              "id": 14,
+              "kind": 1,
+              "left": 140,
+              "owner": 1,
+              "world": [
+                -6.80000019073486,
+                0,
+                64.5999984741211
+              ]
+            },
+            {
+              "cell": [
+                -13,
+                85
+              ],
+              "id": 15,
+              "kind": 0,
+              "left": 330,
+              "owner": 1,
+              "world": [
+                -11.0500001907349,
+                0,
+                72.25
+              ]
+            },
+            {
+              "cell": [
+                18,
+                93
+              ],
+              "id": 16,
+              "kind": 1,
+              "left": 140,
+              "owner": 1,
+              "world": [
+                15.3000001907349,
+                0,
+                79.0500030517578
+              ]
+            },
+            {
+              "cell": [
+                6,
+                93
+              ],
+              "id": 17,
+              "kind": 1,
+              "left": 140,
+              "owner": 1,
+              "world": [
+                5.10000038146973,
+                0,
+                79.0500030517578
+              ]
+            },
+            {
+              "cell": [
+                -6,
+                93
+              ],
+              "id": 18,
+              "kind": 1,
+              "left": 140,
+              "owner": 1,
+              "world": [
+                -5.10000038146973,
+                0,
+                79.0500030517578
+              ]
+            },
+            {
+              "cell": [
+                -18,
+                93
+              ],
+              "id": 19,
+              "kind": 1,
+              "left": 140,
+              "owner": 1,
+              "world": [
+                -15.3000001907349,
+                0,
+                79.0500030517578
+              ]
+            }
+          ],
+          "tick": 13,
+          "view": {
+            "basis": [
+              [
+                0.707106828689575,
+                0,
+                0.707106828689575
+              ],
+              [
+                0.499999970197678,
+                0.707106828689575,
+                -0.499999970197678
+              ],
+              [
+                -0.5,
+                0.70710676908493,
+                0.5
+              ]
+            ],
+            "far": 360,
+            "focus": [
+              57.6051139831543,
+              0,
+              -1.31414103507996
+            ],
+            "keep_aspect": 1,
+            "logical_rect": [
+              0,
+              0,
+              960,
+              540
+            ],
+            "near": 0.0500000007450581,
+            "orthographic_size": 19.5,
+            "position": [
+              31.4421634674072,
+              37,
+              24.8488101959229
+            ]
+          }
+        },
+        "nativeFresh": true,
+        "private": true,
+        "public": false,
+        "reason": "",
+        "renderer": "native_webgl2_only",
+        "schema": "vc-r238-native-only-private-visual-readback/1",
+        "state": "native-ready"
+      },
+      "serviceWorker": false,
+      "title": {
+        "active": true,
+        "actual_art_browser_published_ms": 47679.79999999702,
+        "actual_art_model_instance": "-9223371852859046309",
+        "actual_art_session": 1,
+        "actual_art_tick": 13,
+        "actual_native_direct_touch_trace": [],
+        "buttons": [],
+        "fog_size": 66049,
+        "keep_nodes": 4,
+        "model_bound": true,
+        "mount": {
+          "bound_controller": true,
+          "controller": true,
+          "entry": true,
+          "error": "",
+          "grand_controls": true,
+          "no_legacy_save_button": true,
+          "pause_mount": true,
+          "precinct": true,
+          "rebuild": true,
+          "storehouse": true,
+          "view_scope": true
+        },
+        "native_archer_wool_private": {
+          "actual_current_rows": [],
+          "actual_raster": false,
+          "error": "",
+          "phone_verified": false,
+          "private_enabled": true,
+          "schema": "vc-r159-native-archer-wool/1"
+        },
+        "native_architecture_hd": {
+          "actual_raster_verified": false,
+          "current_onscreen_castle_roles": [],
+          "current_onscreen_errors": [],
+          "current_onscreen_paid_halls": [],
+          "loaded_exact_maps": [],
+          "phone_verified": false,
+          "schema": "vc-r82-native-architecture-material/1",
+          "source_errors": {}
+        },
+        "native_armored_spear_private": {
+          "actual_raster_verified": false,
+          "actual_runtime_visual_qualified": false,
+          "current_rows": [],
+          "error": "",
+          "native_chainmail_semantic_source": {
+            "actual_bound_original_color_normal_and_packed_rmo_pixels": [],
+            "actual_current_bound": false,
+            "actual_current_rows": 0,
+            "actual_opaque_existing_backing": false,
+            "actual_original_skin_and_uv0_retained": false,
+            "actual_raster_qualified": false,
+            "actual_source_chainmail_triangles": 0,
+            "actual_source_texture_sha256": [],
+            "calibrated_tile_m": 0.08700494,
+            "enabled": true,
+            "error": "",
+            "full_body_hd_claim": false,
+            "official_physical_tile_m": null,
+            "prepared_exact_mesh": false,
+            "schema": "vc-r140-private-authored-chainmail/1",
+            "source_archive_sha256": "8af19064c4a59409ebd044463b37a5ebf3f53fe57e4cc9af3a10f5eee9e5cf92",
+            "source_scalar_channels": "R roughness, G metalness, B opacity, exact original 2K decoded scalar channel pack"
+          },
+          "native_helmet_semantic_source": {
+            "actual_2k_original_color_normal_rough_metal_pixels": [],
+            "actual_current_bound": false,
+            "actual_current_prior_four_other_role_materials_direct_identity": false,
+            "actual_current_rows": 0,
+            "actual_geometric_uv2_tangent_source": "",
+            "actual_original_uv0_unchanged": false,
+            "actual_raster_qualified": false,
+            "actual_role_triangles": 0,
+            "actual_source_texture_sha256": [],
+            "design_tile_m": 0.19,
+            "enabled": true,
+            "error": "",
+            "full_body_hd_claim": false,
+            "physical_official_tile_m": null,
+            "prior_material_receipt_basis": "same exact previous source material objects admitted on actual six-role mesh; prior source identity witness; not a separate current actor",
+            "schema": "vc-r170-private-authored-helmet/1"
+          },
+          "native_leather_semantic_source": {
+            "actual_current_bound": false,
+            "actual_current_rows": 0,
+            "actual_leather_triangles": 0,
+            "actual_original_photo_detail_pixels": [],
+            "actual_original_source_sha256": [],
+            "actual_raster_qualified": false,
+            "enabled": true,
+            "error": "",
+            "exact_downstream_chainmail_mesh": false,
+            "full_hd_atlas_claim": false,
+            "held_source_roles": {
+              "chainmail_triangles": 672,
+              "constant_steel_helmet_triangles": 1840,
+              "red_brigandine_triangles": 355,
+              "striped_armor_triangles": 871,
+              "woven_leg_triangles": 454
+            },
+            "original_atlas_pixels": 0,
+            "physical_tile_m": 0.4,
+            "prepared_exact_mesh": false,
+            "schema": "vc-r133-private-armored-leather/1",
+            "source_dye_stitch_preserved": false
+          },
+          "native_stitched_garment_semantic_source": {
+            "actual_current_bound": false,
+            "actual_current_rows": 0,
+            "actual_original_2k_shared_weave_color_normal_rough_pixels": [],
+            "actual_original_atlas_pixels": 0,
+            "actual_original_skin_uv0": false,
+            "actual_original_source_sha256": {},
+            "actual_prior_six_role_material_direct_identity": false,
+            "actual_raster_qualified": false,
+            "actual_same_tan_dye_dark_stitch_and_original_stripe_normal": false,
+            "actual_stitched_padded_garment_triangles": 0,
+            "enabled": true,
+            "error": "",
+            "official_physical_tile_m": null,
+            "physical_tile_design_m": 0.16,
+            "red_gold_brigandine_source_retained": true,
+            "schema": "vc-r199-native-authored-stitched-garment/1",
+            "shield_source_retained": true,
+            "source_2k_full_atlas_claim": false
+          },
+          "native_woven_semantic_source": {
+            "actual_2k_detail_pixels": [],
+            "actual_current_bound": false,
+            "actual_current_rows": 0,
+            "actual_original_dye_pattern_skin_retained": false,
+            "actual_original_source_sha256": [],
+            "actual_raster_qualified": false,
+            "actual_source_woven_leg_triangles": 0,
+            "design_tile_m": 0.16,
+            "enabled": true,
+            "error": "",
+            "full_body_hd_claim": false,
+            "official_tile_m": null,
+            "original_atlas_pixels": 0,
+            "prepared_exact_mesh": false,
+            "schema": "vc-r145-private-woven-leg/1"
+          },
+          "private_enabled": true,
+          "r195_native_stage_cadence": {
+            "actual_distinct_process_frame_action": -1,
+            "actual_gpu_completion_verified": false,
+            "decoded_exact_source_texture_objects": {
+              "helmet": 0,
+              "leather": 0,
+              "mail": 0,
+              "woven": 0
+            },
+            "last_native_candidate_scan_tick": -1,
+            "last_native_eligible_actor_count": 0,
+            "last_stage_reason": "not_started",
+            "pending_exact_source": true,
+            "same_current_model": true,
+            "schema": "vc-r195-native-source-stage-cadence/1"
+          },
+          "schema": "vc-r130-private-authored-body-retarget/1"
+        },
+        "native_authored_horse_private": {
+          "actual_current_rows": [],
+          "actual_native_raw_source_verified": false,
+          "actual_phone_verified": false,
+          "actual_raster_verified": false,
+          "actual_web_original_bytes_may_be_remapped": true,
+          "current_cap": 2,
+          "enabled": true,
+          "error": "",
+          "expected_source_sha256": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+          "schema": "vc-r219-native-authored-mounted-horse/1"
+        },
+        "native_authored_market": {
+          "actual_markets": [],
+          "actual_merchant_geometry": false,
+          "actual_raster": false,
+          "hd_quality_ready": false,
+          "physical_phone": false,
+          "quality_hold": "mixed original 1K atlases with no separate source material mask; retained existing rear/roof not newly 2K; no fabricated 2K maps",
+          "reason": "",
+          "schema": "vc-r114-authored-market/1"
+        },
+        "native_barracks_entry_portal": {
+          "actual_current_barracks_portals": [],
+          "actual_raster_verified": false,
+          "actual_shared_existing_native_texture_cache": false,
+          "held_current_candidates": 0,
+          "max_current": 2,
+          "new_geometry_or_query": false,
+          "phone_verified": false,
+          "schema": "vc-r184-native-barracks-entry-ashlar-private/1"
+        },
+        "native_command_route_trace": {
+          "actual_layout_hold": false,
+          "actual_observer_can_process": true,
+          "actual_ordinary_build_button_count": 2,
+          "actual_registered_command_actions": [
+            "barracks",
+            "stable"
+          ],
+          "actual_root_events": 0,
+          "actual_root_input_registered": true,
+          "actual_scope_skipped_raw": 0,
+          "actual_trace_profile": "vc-r137-root-passive-all-pointer/1",
+          "model_instance": "-9223371852859046309",
+          "native_command_dispatch_unchanged": true,
+          "observation_only": true,
+          "rows": [],
+          "schema": "vc-r123-native-command-routing-trace/1",
+          "serial": 0,
+          "synthetic_input": false
+        },
+        "native_contextual_direct_rally": {
+          "actual_available": false,
+          "actual_current_selected_site": -1,
+          "actual_model_save_rules_unchanged": true,
+          "actual_original_explicit_rally_retained": true,
+          "actual_raster_verified": false,
+          "actual_selected_actor_attack_gather_untouched": true,
+          "last_native_action": {},
+          "schema": "vc-r173-native-contextual-direct-production-rally/1"
+        },
+        "native_current_meadow_understory": {
+          "actual_current_cluster_centers": [
+            [
+              57,
+              -5
+            ],
+            [
+              57,
+              -6
+            ],
+            [
+              56,
+              -6
+            ],
+            [
+              71,
+              -9
+            ],
+            [
+              72,
+              -8
+            ],
+            [
+              72,
+              -9
+            ],
+            [
+              55,
+              1
+            ],
+            [
+              77,
+              -13
+            ],
+            [
+              77,
+              -12
+            ],
+            [
+              78,
+              -12
+            ],
+            [
+              89,
+              -1
+            ],
+            [
+              89,
+              -2
+            ],
+            [
+              88,
+              -2
+            ],
+            [
+              69,
+              -19
+            ],
+            [
+              69,
+              -20
+            ],
+            [
+              63,
+              -19
+            ],
+            [
+              63,
+              -20
+            ]
+          ],
+          "actual_current_cluster_count": 17,
+          "actual_current_only_legal_authority": true,
+          "actual_gpu_raster_verified": false,
+          "actual_original_source_no_upscale": true,
+          "actual_source_maps_bound": true,
+          "authored_triangles_per_cluster": 384,
+          "error": "",
+          "max_clusters": 24,
+          "max_triangles": 9216,
+          "new_stock_or_navigation_geometry": false,
+          "phone_verified": false,
+          "r207_actual_opening_composition": {
+            "actual_current_drift_count": 7,
+            "actual_current_wood_floor_rows": [
+              {
+                "actual_current_wood_source": "wood:1",
+                "actual_floor_samples": 64
+              },
+              {
+                "actual_current_wood_source": "wood:11",
+                "actual_floor_samples": 63
+              },
+              {
+                "actual_current_wood_source": "wood:14",
+                "actual_floor_samples": 65
+              },
+              {
+                "actual_current_wood_source": "wood:16",
+                "actual_floor_samples": 67
+              },
+              {
+                "actual_current_wood_source": "wood:17",
+                "actual_floor_samples": 64
+              },
+              {
+                "actual_current_wood_source": "wood:18",
+                "actual_floor_samples": 59
+              },
+              {
+                "actual_current_wood_source": "wood:19",
+                "actual_floor_samples": 51
+              },
+              {
+                "actual_current_wood_source": "wood:4",
+                "actual_floor_samples": 51
+              },
+              {
+                "actual_current_wood_source": "wood:6",
+                "actual_floor_samples": 54
+              },
+              {
+                "actual_current_wood_source": "wood:7",
+                "actual_floor_samples": 60
+              },
+              {
+                "actual_current_wood_source": "wood:8",
+                "actual_floor_samples": 59
+              },
+              {
+                "actual_current_wood_source": "wood:9",
+                "actual_floor_samples": 57
+              }
+            ],
+            "actual_genuine_existing_2k_ground_bound": true,
+            "actual_group_cap": 8,
+            "actual_raster_verified": false,
+            "actual_road_verge_drifts": 3,
+            "actual_wood_edge_drifts": 4,
+            "schema": "vc-r207-native-woodland-verge-drifts/1"
+          },
+          "schema": "vc-r178-native-authored-meadow-understory-private/1",
+          "source_maps_dimensions": [
+            512,
+            512
+          ]
+        },
+        "native_current_paid_work_cues": {
+          "actual_current_native_tick": -1,
+          "actual_model_instance": 0,
+          "actual_mounted": false,
+          "actual_mouse_ignore": false,
+          "actual_raster_verified": false,
+          "actual_rows": [],
+          "max_cards": 3,
+          "native_model_command_price_placement_signals_unchanged": true,
+          "original_pending_cancel_retained": true,
+          "reason": "no actual own current paid work in viewport",
+          "schema": "vc-r147-native-current-paid-work-cues/1"
+        },
+        "native_current_portrait_art": {
+          "active": true,
+          "actual_raster_verified": false,
+          "actual_visible_command_art": [],
+          "physical_phone_verified": false,
+          "schema": "vc-r97-native-current-portrait-readback/1",
+          "selected_card": {}
+        },
+        "native_current_satellite_berry": {
+          "actual_current_satellite_berry_rows": [],
+          "actual_raster_verified": false,
+          "error": "",
+          "max_current": 2,
+          "physical_phone_verified": false,
+          "schema": "vc-r171-native-current-satellite-berry-private/1"
+        },
+        "native_detailed_keep": {
+          "actual_curtain_masonry": [
+            {
+              "arm_pixels": 1024,
+              "diffuse_pixels": 2048,
+              "mesh_triangles": 2534,
+              "normal_pixels": 1024,
+              "normal_scale": 0.270000010728836,
+              "role": "wall",
+              "slot": 0,
+              "tint": [
+                0.779999971389771,
+                0.810000002384186,
+                0.800000011920929
+              ],
+              "world_uv_scale": 0.680000007152557
+            },
+            {
+              "arm_pixels": 1024,
+              "diffuse_pixels": 2048,
+              "mesh_triangles": 2534,
+              "normal_pixels": 1024,
+              "normal_scale": 0.180000007152557,
+              "role": "cap",
+              "slot": 1,
+              "tint": [
+                0.910000026226044,
+                0.920000016689301,
+                0.879999995231628
+              ],
+              "world_uv_scale": 0.680000007152557
+            }
+          ],
+          "actual_mesh_roles": {
+            "dark_l1": 1260,
+            "dressed_l1": 6702,
+            "iron_l1": 84,
+            "lead_l1": 94,
+            "stone_l1": 7232,
+            "wood_l1": 228
+          },
+          "actual_native_local_bounds": [
+            -1.83013010025024,
+            0,
+            -1.22880256175995,
+            3.66026020050049,
+            3.14644479751587,
+            2.75643658638
+          ],
+          "actual_raster_verified": false,
+          "actual_visible_detail": true,
+          "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+          "binding_error": "",
+          "curtain_binding_error": "",
+          "native_2k_structural_slots": [
+            {
+              "arm_pixels": 1024,
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "normal_pixels": 1024,
+              "role": "stone_l1"
+            }
+          ],
+          "old_query_triangles": 8570,
+          "original_visible_query_body_retained": true,
+          "own_seat": 0,
+          "phone_verified": false,
+          "schema": "vc-r78-native-detailed-keep-bindings/1",
+          "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+          "source_triangles": 15600,
+          "uniform_fit_scale": 0.112970984769351
+        },
+        "native_environment": {
+          "actual_active_grove_count": 0,
+          "actual_bark_source_dimensions": {},
+          "actual_current_groves": [],
+          "actual_hd_bark_mip_textures_bound": false,
+          "actual_leaf_mip_textures_bound": false,
+          "actual_leaf_source_dimensions": {},
+          "actual_normal_maps_bound": true,
+          "actual_prior_native_photo_groves": [
+            {
+              "actual_existing_native_photo_mesh": true,
+              "id": 1
+            },
+            {
+              "actual_existing_native_photo_mesh": true,
+              "id": 4
+            }
+          ],
+          "actual_r126_current_wrap_bound": false,
+          "actual_raster_verified": false,
+          "authored_forest_profile": "vc-r149-native-authored-mature-crown-composition-private/1",
+          "forest_error": "",
+          "forest_quality_hold": "r149_authored_mature_crown_composition_pending_matched_real_raster_and_pan",
+          "forest_staged_work": {
+            "actual_current_work_frame": 40,
+            "actual_source_loaded_only": false,
+            "actual_trace": [
+              {
+                "actual_duration_usec": 20800,
+                "actual_native_process_frame": 30,
+                "actual_native_tick": 0,
+                "completed": true,
+                "generation": 1,
+                "operation": "spruce_leaf:compressed"
+              },
+              {
+                "actual_duration_usec": 37700,
+                "actual_native_process_frame": 31,
+                "actual_native_tick": 1,
+                "completed": true,
+                "generation": 1,
+                "operation": "spruce_leaf:decompress"
+              },
+              {
+                "actual_duration_usec": 106300,
+                "actual_native_process_frame": 32,
+                "actual_native_tick": 2,
+                "completed": true,
+                "generation": 1,
+                "operation": "spruce_leaf:raw_sha"
+              },
+              {
+                "actual_duration_usec": 104300,
+                "actual_native_process_frame": 33,
+                "actual_native_tick": 4,
+                "completed": true,
+                "generation": 1,
+                "operation": "spruce_leaf:coverage_sha"
+              },
+              {
+                "actual_duration_usec": 15600,
+                "actual_native_process_frame": 34,
+                "actual_native_tick": 5,
+                "completed": true,
+                "generation": 1,
+                "operation": "spruce_leaf:upload"
+              },
+              {
+                "actual_duration_usec": 13100,
+                "actual_native_process_frame": 35,
+                "actual_native_tick": 6,
+                "completed": true,
+                "generation": 1,
+                "operation": "spruce_bark:compressed"
+              },
+              {
+                "actual_duration_usec": 22100,
+                "actual_native_process_frame": 36,
+                "actual_native_tick": 8,
+                "completed": true,
+                "generation": 1,
+                "operation": "spruce_bark:decompress"
+              },
+              {
+                "actual_duration_usec": 52200,
+                "actual_native_process_frame": 37,
+                "actual_native_tick": 9,
+                "completed": true,
+                "generation": 1,
+                "operation": "spruce_bark:raw_sha"
+              },
+              {
+                "actual_duration_usec": 5300,
+                "actual_native_process_frame": 38,
+                "actual_native_tick": 10,
+                "completed": true,
+                "generation": 1,
+                "operation": "spruce_bark:upload"
+              },
+              {
+                "actual_duration_usec": 22800,
+                "actual_native_process_frame": 39,
+                "actual_native_tick": 12,
+                "completed": true,
+                "generation": 1,
+                "operation": "beech_leaf:compressed"
+              },
+              {
+                "actual_duration_usec": 52600,
+                "actual_native_process_frame": 40,
+                "actual_native_tick": 13,
+                "completed": true,
+                "generation": 1,
+                "operation": "beech_leaf:decompress"
+              }
+            ],
+            "current_compressed_bytes": 0,
+            "current_private_grove_phase": "none",
+            "current_raw_bytes": 22369620,
+            "partial_mesh_mount_allowed": false,
+            "phase": "raw_sha",
+            "schema": "vc-r113-native-forest-staged-work/1",
+            "texture_index": 2
+          },
+          "forest_tiny_mip_coverage_derivative": {
+            "actual_current_complete_derivative_groves_bound": false,
+            "actual_gpu_selected_mip_measured": false,
+            "actual_raster_qualified": false,
+            "actual_verified_leaf_raw_sha_pairs": {
+              "spruce": {
+                "actual_corrected_alpha_bytes": 2,
+                "actual_derived_raw_sha_verified": "222222ac66577b13d311259abed3725daca008de9dd0be19d85cd091870f4742",
+                "actual_original_raw_sha_verified": "d3a8500e97aea0759fd5308581ee2d80627d33f020375695bcd73ad78ef35c08"
+              }
+            },
+            "claimed_all_original_mip_alpha_preserved": false,
+            "original_archive_unchanged": true,
+            "private_pilot_configured": true,
+            "schema": "vc-r114-tiny-mip-coverage-private/1"
+          },
+          "ground_boundary_profile": "vc-r101-continuous-broad-legal-decor/1",
+          "ground_composition_profile": "vc-r98-coherent-native-landscape/1",
+          "ground_error": "",
+          "ground_material_profile": "vc-r95-original-photo-relief-2k/1",
+          "ground_photo_response_profile": "vc-r130-authentic-biome-material-footprint/1",
+          "leaf_alpha_cutoff": null,
+          "max_current_installed_groves": 2,
+          "native_authored_forest_admitted": false,
+          "native_authored_forest_pilot_enabled": true,
+          "normal_source_pixels": [
+            2048,
+            2048
+          ],
+          "normal_source_sha256": [
+            "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+            "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+          ],
+          "phone_verified": false,
+          "r126_alpha_to_coverage_claimed": false,
+          "r126_leaf_lighting_profile": "vc-r126-original-leaf-material-lighting/1",
+          "r149_woodland_composition": {
+            "actual_added_triangles_per_grove": 0,
+            "actual_current_complete_groves": 0,
+            "actual_gpu_lod_measured": false,
+            "actual_raster_verified": false,
+            "configured_horizontal_scales": [
+              1.25,
+              1.18,
+              1.2,
+              1.18,
+              0.99
+            ],
+            "configured_relative_heights": [
+              0.99,
+              0.66,
+              0.87,
+              0.72,
+              1
+            ],
+            "configured_root_offsets": [
+              "(-0.3, -0.32)",
+              "(0.46, -0.42)",
+              "(0.38, 0.39)",
+              "(-0.45, 0.47)",
+              "(0.08, -0.05)"
+            ],
+            "new_texture_bytes": 0,
+            "projected_enter_logical_px": 42,
+            "projected_retain_logical_px": 34,
+            "schema": "vc-r149-native-authored-mature-crown-composition-private/1"
+          },
+          "r200_medium_authored_woodland": {
+            "actual_budget_respected": true,
+            "actual_current_medium_rows": [],
+            "actual_gpu_raster_verified": false,
+            "actual_medium_cap": 3,
+            "actual_medium_phase": "none",
+            "actual_mounted_geometry_triangles": 0,
+            "actual_near_tier_unchanged": true,
+            "actual_total_authored_triangle_budget": 74228,
+            "native_fog_geometry_query_unchanged": true,
+            "new_source_texture_bytes": 0,
+            "phone_verified": false,
+            "schema": "vc-r200-medium-authored-woodland-private/1"
+          },
+          "r203_current_local_photo_footprint": {
+            "actual_current_exact_shader_bound": true,
+            "actual_gpu_mip_measured": false,
+            "actual_raster_verified": false,
+            "broad_macro_multiplier_unchanged": 6,
+            "local_photo_derivative_multiplier": 1.18,
+            "prior_multiplier": 1.65,
+            "schema": "vc-r203-native-local-source-detail-footprint/1"
+          },
+          "r208_original_bark_normal": {
+            "actual_current_near_all_bound": false,
+            "actual_gpu_mip_measured": false,
+            "actual_loaded_species": [],
+            "actual_optional_errors": {},
+            "actual_raster_verified": false,
+            "schema": "vc-r208-native-original-bark-normal/1"
+          },
+          "r225_coherent_cartway": {
+            "actual_exact_current_gate_shader": true,
+            "actual_original_2k_track_normal_bound": true,
+            "actual_original_photo_footprint": 1.18,
+            "actual_raster_verified": false,
+            "actual_same_native_legal_mask": true,
+            "actual_same_native_wear_mask": true,
+            "native_road_geometry_and_masks_unchanged": true,
+            "schema": "vc-r225-native-coherent-cartway-private/1"
+          },
+          "schema": "vc-r82-native-environment/1"
+        },
+        "native_existing_authoritative_ridges": {
+          "actual_current_cells": 0,
+          "actual_current_ridge_bound": false,
+          "actual_geometry": {},
+          "actual_query_projection": {},
+          "actual_raster_verified": false,
+          "actual_source_2k_shared": false,
+          "actual_source_dimensions": [],
+          "actual_source_sha256": [],
+          "current_only_fog_no_shadow": true,
+          "private_seed": 1,
+          "public_quality_admitted": false,
+          "r167_current_bank_presentation": {
+            "actual_existing_authority_texture_reused": false,
+            "actual_gpu_fragment_gate_verified": false,
+            "actual_projection_ratio": [],
+            "actual_raster_verified": false,
+            "actual_shader_uniforms_bound": false,
+            "actual_source_geometry_unchanged": false,
+            "actual_visual_boundary_taper_configured": false,
+            "schema": "vc-r167-current-native-ridge-banks-private/1",
+            "source_cell_and_projected_current_gate_configured": false
+          },
+          "r213_authentic_rock_outcrops": {
+            "actual_current_outcrops": [],
+            "actual_mesh_triangle_cap": 4080,
+            "actual_no_resource_or_query_node": true,
+            "actual_raster_verified": false,
+            "actual_terrain_source_unchanged": true,
+            "reason": "waiting for exact current blocked ridge and shared photo source",
+            "schema": "vc-r213-current-native-authentic-ridge-bedrock-private/1"
+          },
+          "reason": "waiting for current native ridge sight",
+          "schema": "vc-r134-private-existing-authoritative-native-ridges/1",
+          "source_model_map_unchanged": true
+        },
+        "native_fixed_worker_selection": {
+          "actual_current_eligible_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "actual_enabled": true,
+          "actual_last_native_selection": {},
+          "actual_name": "R119SelectVisibleWorker",
+          "actual_per_worker_eligibility": [
+            {
+              "eligible": true,
+              "id": 1,
+              "reason": "eligible"
+            },
+            {
+              "eligible": true,
+              "id": 2,
+              "reason": "eligible"
+            },
+            {
+              "eligible": true,
+              "id": 3,
+              "reason": "eligible"
+            },
+            {
+              "eligible": true,
+              "id": 4,
+              "reason": "eligible"
+            },
+            {
+              "eligible": true,
+              "id": 5,
+              "reason": "eligible"
+            },
+            {
+              "eligible": true,
+              "id": 6,
+              "reason": "eligible"
+            },
+            {
+              "eligible": true,
+              "id": 7,
+              "reason": "eligible"
+            }
+          ],
+          "actual_pressed_connections": 1,
+          "actual_rect": [
+            527,
+            16,
+            54,
+            71
+          ],
+          "actual_scope_diagnostic": {
+            "actual_native_3d": true,
+            "actual_native_local_no_external_bridge_required": false,
+            "actual_native_surface_web": true,
+            "eligible_scope": true,
+            "exact_active_native_model": true,
+            "match_active": true,
+            "mounted_visible_button": true,
+            "native_local": false,
+            "native_local_bridge_not_external": true,
+            "no_construction_retreat": true,
+            "no_debrief": true,
+            "no_expanded_map": true,
+            "no_match_menu": true,
+            "no_pending": true,
+            "no_rally": true,
+            "no_realm_lobby": true,
+            "no_world_gesture": true,
+            "orientation_current": true,
+            "transition_clear": true,
+            "unpaused": true,
+            "web_runtime": true
+          },
+          "actual_visible": true,
+          "bridge_action_added": false,
+          "native_world_tap_box_pan_unchanged": true,
+          "schema": "vc-r119-native-current-fixed-worker-selection/1"
+        },
+        "native_hd": {
+          "actual_own_warden_structural_slots": [],
+          "actual_raster_verified": false,
+          "ground_error": "",
+          "ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "ground_source_sha256": [
+            "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+            "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+          ],
+          "keep_error": "",
+          "native_ground_actual_bound": true,
+          "old_query_structural_slots_not_rendered": [
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "normal_pixels": 1024,
+              "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+              "role": "Stone",
+              "slot": 0
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "normal_pixels": 1024,
+              "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+              "role": "Castle_Stone",
+              "slot": 8
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "normal_pixels": 1024,
+              "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+              "role": "Castle_Stone",
+              "slot": 12
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "normal_pixels": 1024,
+              "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+              "role": "Castle_Stone",
+              "slot": 15
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "normal_pixels": 1024,
+              "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+              "role": "Castle_Stone",
+              "slot": 18
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "normal_pixels": 1024,
+              "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+              "role": "Castle_Stone",
+              "slot": 21
+            }
+          ],
+          "phone_verified": false,
+          "schema": "vc-r70-native-four-hd-bindings/1"
+        },
+        "native_hud": {
+          "actual_controls": {
+            "commands": {
+              "name": "CommandDeck",
+              "rect": [
+                826,
+                466,
+                120,
+                60
+              ],
+              "visible": true
+            },
+            "expand": {
+              "enabled": true,
+              "name": "ExpandTacticalMap",
+              "rect": [
+                205,
+                472,
+                54,
+                54
+              ],
+              "visible": true
+            },
+            "feedback": {
+              "name": "FieldFeedbackTray",
+              "rect": [
+                266,
+                471,
+                229,
+                55
+              ],
+              "visible": true
+            },
+            "header": {
+              "name": "TeamHeader",
+              "rect": [
+                14,
+                14,
+                390,
+                75
+              ],
+              "visible": true
+            },
+            "home": {
+              "enabled": true,
+              "name": "TeamHome",
+              "rect": [
+                770,
+                16,
+                54,
+                54
+              ],
+              "visible": true
+            },
+            "ledger": {
+              "name": "RealmResourceLedger",
+              "rect": [
+                21,
+                16,
+                376,
+                71
+              ],
+              "visible": true
+            },
+            "menu": {
+              "enabled": true,
+              "name": "RealmMatchMenu",
+              "rect": [
+                828,
+                16,
+                54,
+                54
+              ],
+              "visible": true
+            },
+            "minimap": {
+              "name": "TacticalMap",
+              "rect": [
+                14,
+                327,
+                184,
+                199
+              ],
+              "visible": true
+            },
+            "navigation": {
+              "name": "RealmNavigationDock",
+              "rect": [
+                767,
+                14,
+                118,
+                58
+              ],
+              "visible": true
+            },
+            "pause": {
+              "enabled": true,
+              "name": "PauseMatch",
+              "rect": [
+                892,
+                14,
+                54,
+                54
+              ],
+              "visible": true
+            },
+            "select_worker": {
+              "enabled": true,
+              "name": "R119SelectVisibleWorker",
+              "rect": [
+                527,
+                16,
+                54,
+                71
+              ],
+              "visible": true
+            },
+            "status": {
+              "name": "R70ActualMatchStatusDock",
+              "rect": [
+                411,
+                14,
+                176,
+                75
+              ],
+              "visible": true
+            }
+          },
+          "actual_css_scale": 1,
+          "actual_css_scale_measured": true,
+          "actual_geometry_hold": false,
+          "actual_layout": "bottom_corner_side",
+          "actual_layout_scale": 1,
+          "actual_layout_scale_source": "actual_web_canvas_css",
+          "actual_mounted": true,
+          "actual_native_command_identity_retained": true,
+          "actual_safe_rect": [
+            14,
+            14,
+            932,
+            512
+          ],
+          "actual_touch_min_logical": 54,
+          "actual_touch_reference_hold": false,
+          "actual_web_css_viewport": [
+            960,
+            540
+          ],
+          "schema": "vc-r72-native-hud-geometry/1"
+        },
+        "native_keep_logistics": {
+          "actual_current_keep_query_unchanged": true,
+          "actual_current_props": [],
+          "actual_genuine_source_only": true,
+          "actual_gpu_raster_verified": false,
+          "actual_source_holds": {},
+          "max_authored_triangles": 608,
+          "max_props": 2,
+          "new_collision_resource_or_target": false,
+          "phone_verified": false,
+          "schema": "vc-r212-native-owned-keep-logistics-private/1"
+        },
+        "native_lead_roof": {
+          "actual_bound": false,
+          "actual_diffuse_normal_arm_dims": [],
+          "actual_exact_surface_positions_normals_colors_retained": false,
+          "actual_native_source_scale": null,
+          "actual_original_compressed_format": null,
+          "actual_original_mesh_retained_for_restore": false,
+          "actual_original_query_retained": false,
+          "actual_projected_uv_shader_bound": false,
+          "actual_raster": false,
+          "actual_render_mesh_rebuilt": false,
+          "actual_role": "",
+          "actual_same_original_imported_mesh": false,
+          "actual_same_original_shadow_mesh": false,
+          "actual_slope_fraction_20_40_deg": null,
+          "actual_surface_finish": "",
+          "actual_uv_repeats_after": null,
+          "actual_uv_repeats_before": null,
+          "actual_uv_vertex_count": null,
+          "aux_license": "CC0-1.0",
+          "error": "",
+          "old_map_dimensions": [],
+          "phone_verified": false,
+          "photo_license": "CC0-1.0",
+          "same_original_metal_roughness": false,
+          "schema": "vc-r194-native-pitched-slate-original-mesh-private/1",
+          "source_photo_sha256": "",
+          "triangles": 0
+        },
+        "native_market_semantic_hd": {
+          "actual_fabric_2k_weave_detail_bound": false,
+          "actual_markets": [],
+          "actual_merchant_geometry": false,
+          "actual_raster": false,
+          "actual_structural_wood_2k_bound": false,
+          "fabric_original_1k_pattern_and_256_arm_retained": true,
+          "hd_quality_ready": false,
+          "loaded_packs": [],
+          "loaded_shared_maps": [],
+          "market_holds": {},
+          "physical_phone": false,
+          "quality_hold": "native source binding alone not raster/phone acceptance; 1K original cloth pattern + genuine 2K weave detail, original props/rail 1K, rear/roof unchanged",
+          "retained_props_original_atlas": true,
+          "schema": "vc-r116-market-semantic-hd/1",
+          "source_hold": ""
+        },
+        "native_organic_courtyard": {
+          "actual_current_retired_paving": [
+            {
+              "actual_earth_atlas_samples": 342,
+              "actual_existing_gate_stone_pixels": 2048,
+              "actual_ground_source_pixels": [
+                2048,
+                2048
+              ],
+              "actual_legacy_square_hidden": true,
+              "actual_occupied_cells": 81,
+              "actual_original_paving_mesh_retained": true,
+              "actual_original_query_body_retained": true,
+              "actual_stone_atlas_samples": 35,
+              "seat": 0
+            },
+            {
+              "actual_earth_atlas_samples": 334,
+              "actual_existing_gate_stone_pixels": 2048,
+              "actual_ground_source_pixels": [
+                2048,
+                2048
+              ],
+              "actual_legacy_square_hidden": true,
+              "actual_occupied_cells": 81,
+              "actual_original_paving_mesh_retained": true,
+              "actual_original_query_body_retained": true,
+              "actual_stone_atlas_samples": 35,
+              "seat": 1
+            }
+          ],
+          "actual_raster_verified": false,
+          "error": "",
+          "native_model_changed": false,
+          "phone_verified": false,
+          "schema": "vc-r89-native-organic-courtyard/1"
+        },
+        "native_original_cobblestone": {
+          "actual_authorized_aux_shader_enabled": true,
+          "actual_aux_bound": true,
+          "actual_bound": true,
+          "actual_effective_current_district_material": "original 2K diffuse/GL normal/ARM, matching aux sampling enabled only for existing current authorized stone pixels; raster unverified",
+          "actual_prior_route": {
+            "active_district_contact": true,
+            "actual_paid_court_enabled": true,
+            "actual_shader_sha256": "3ad12d57b6aed5e136c60e33656bccdbff37f87fe543f8983021aa01eaeaa53e",
+            "actual_town_court_disabled": true,
+            "exact_paid_only": true,
+            "native_base_aux_null": true,
+            "prior_pbr_flag": null,
+            "prior_pbr_flag_type": 0,
+            "prior_town_court_flag": null,
+            "prior_town_court_flag_type": 0,
+            "source": "res://frontier_v15_civic_crossroads_product_terrain.gd"
+          },
+          "actual_prior_uniforms": {
+            "arm": {
+              "actual_native_base_identity": true,
+              "actual_prior_dims": [],
+              "actual_prior_null": true,
+              "actual_prior_path": "",
+              "uniform": "town_pavers_arm",
+              "verified_exact_paid_only_missing_aux": true,
+              "verified_original_512": false
+            },
+            "diff": {
+              "actual_native_base_identity": true,
+              "actual_prior_dims": [
+                512,
+                512
+              ],
+              "actual_prior_null": false,
+              "actual_prior_path": "res://art/strongholds/forecourt/court_diff_512.res",
+              "uniform": "town_pavers",
+              "verified_exact_paid_only_missing_aux": false,
+              "verified_original_512": true
+            },
+            "normal": {
+              "actual_native_base_identity": true,
+              "actual_prior_dims": [],
+              "actual_prior_null": true,
+              "actual_prior_path": "",
+              "uniform": "town_pavers_normal",
+              "verified_exact_paid_only_missing_aux": true,
+              "verified_original_512": false
+            }
+          },
+          "actual_raster": false,
+          "actual_rows": {
+            "arm": {
+              "actual_pixels": [
+                2048,
+                2048
+              ],
+              "actual_prior": {
+                "actual_native_base_identity": true,
+                "actual_prior_dims": [],
+                "actual_prior_null": true,
+                "actual_prior_path": "",
+                "uniform": "town_pavers_arm",
+                "verified_exact_paid_only_missing_aux": true,
+                "verified_original_512": false
+              },
+              "actual_uniform": "town_pavers_arm",
+              "original_512_path": null,
+              "source_sha256": "933b01765a5eb4851ce00eec7d657e005a89a0e5d45ab562cac999f36b16875a"
+            },
+            "diff": {
+              "actual_pixels": [
+                2048,
+                2048
+              ],
+              "actual_prior": {
+                "actual_native_base_identity": true,
+                "actual_prior_dims": [
+                  512,
+                  512
+                ],
+                "actual_prior_null": false,
+                "actual_prior_path": "res://art/strongholds/forecourt/court_diff_512.res",
+                "uniform": "town_pavers",
+                "verified_exact_paid_only_missing_aux": false,
+                "verified_original_512": true
+              },
+              "actual_uniform": "town_pavers",
+              "original_512_path": "res://art/strongholds/forecourt/court_diff_512.res",
+              "source_sha256": "cb290db525b86cb9ce398fc42b5547ee79943b68fa2e35c9cf2c4ad3abd3f3bc"
+            },
+            "normal": {
+              "actual_pixels": [
+                2048,
+                2048
+              ],
+              "actual_prior": {
+                "actual_native_base_identity": true,
+                "actual_prior_dims": [],
+                "actual_prior_null": true,
+                "actual_prior_path": "",
+                "uniform": "town_pavers_normal",
+                "verified_exact_paid_only_missing_aux": true,
+                "verified_original_512": false
+              },
+              "actual_uniform": "town_pavers_normal",
+              "original_512_path": null,
+              "source_sha256": "f4a33714608a5ebf0895084a3821d64619f3e565f8840716177cd5be9655f50b"
+            }
+          },
+          "loading_keys": [
+            "diff",
+            "normal",
+            "arm"
+          ],
+          "old_512_source_preserved": true,
+          "physical_phone": false,
+          "reason": "",
+          "same_material_shader_and_legal_masks": true,
+          "schema": "vc-r111-original-native-cobblestone-authorized-pbr/1",
+          "shader_source_sha256": "3ad12d57b6aed5e136c60e33656bccdbff37f87fe543f8983021aa01eaeaa53e",
+          "source": "Poly Haven Cobblestone Floor 001 CC0-1.0"
+        },
+        "native_original_ore_detail": {
+          "actual_current_ore_rows": [],
+          "actual_raster_verified": false,
+          "bound_max": 2,
+          "error": "",
+          "public_quality_admitted": false,
+          "schema": "vc-r122-native-ore-detail/1",
+          "shared_map_count": 0
+        },
+        "native_paid_forge_authored": {
+          "actual_authored_forge_current": false,
+          "actual_forges": [],
+          "actual_raster": false,
+          "actual_seven_broad_2k_materials": false,
+          "hd_quality_ready": false,
+          "loaded_maps": [],
+          "physical_phone": false,
+          "quality_hold": "actual source bind not raster/phone; accents/earth original source, no extra gameplay",
+          "schema": "vc-r121-paid-forge-authored/1",
+          "site_holds": {},
+          "source_hold": ""
+        },
+        "native_paid_market_witness": {
+          "actual_callback_trace": [],
+          "actual_current_market_screen_points": [],
+          "actual_keep_select_point": {
+            "actual_direct_actor_absent": true,
+            "actual_native_keep": 0,
+            "actual_owner_keep_no_repair_context": true,
+            "point": [
+              576.125732421875,
+              238.420532226562
+            ]
+          },
+          "actual_tick": 13,
+          "actual_visible_plot": {},
+          "model_instance": "-9223371852859046309",
+          "observation_only": true,
+          "r235_paid_horse_observer": {
+            "actual_current_horse_mesh_rects": [],
+            "actual_current_source_witness": {
+              "actual_current_rows": [],
+              "actual_native_raw_source_verified": false,
+              "actual_phone_verified": false,
+              "actual_raster_verified": false,
+              "actual_web_original_bytes_may_be_remapped": true,
+              "current_cap": 2,
+              "enabled": true,
+              "error": "",
+              "expected_source_sha256": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+              "schema": "vc-r219-native-authored-mounted-horse/1"
+            },
+            "actual_current_stables": [],
+            "actual_observation_only": true,
+            "actual_owned_horse_ids": [],
+            "schema": "vc-r235-private-native-paid-horse-passive/1"
+          },
+          "schema": "vc-r115-paid-market-passive-native-witness/1"
+        },
+        "native_parallel_paid_production": {
+          "actual_affordable_planned_count": 0,
+          "actual_button_exists": false,
+          "actual_current_button": false,
+          "actual_eligible_count": 0,
+          "actual_offer_reason": "scope_not_eligible",
+          "actual_presentation_reason": "no_current_offer",
+          "actual_raster_verified": false,
+          "actual_scope_diagnostic": {
+            "actual_bridge_not_external": true,
+            "actual_exact_native_route": true,
+            "actual_hud": true,
+            "actual_native_3d": true,
+            "actual_native_surface_web": true,
+            "actual_open_grid": false,
+            "actual_scoped_view": true,
+            "eligible_scope": false,
+            "native_can_order": true,
+            "no_construction_retreat": true,
+            "no_debrief": true,
+            "no_expanded_map": true,
+            "no_match_menu": true,
+            "no_pending": true,
+            "no_rally": true,
+            "orientation_current": true,
+            "train_category": false,
+            "transition_clear": true,
+            "unpaused": true,
+            "web_runtime": true
+          },
+          "last_order": {},
+          "max_additional_halls": 4,
+          "native_model_save_economy_unchanged": true,
+          "native_train_only": true,
+          "offer": {},
+          "schema": "vc-r168-native-parallel-paid-production/1"
+        },
+        "native_private_civic": {
+          "actual_group_triangles": 0,
+          "actual_material_rows": [],
+          "actual_raster_verified": false,
+          "actual_view_active": false,
+          "current_group_bounds": [],
+          "native_query_retained": false,
+          "normal_match_replacement_allowed": false,
+          "old_castle_art_hidden_only": false,
+          "physical_phone_verified": false,
+          "private_preview_only": true,
+          "reason": "R105 actual native Web raster rejected: disconnected low hall/tower silhouette lost town-centre hierarchy. Archived alternate only; current 4P preserves authored R78 keep. Paid building integration and matched shingle PBR not yet qualified.",
+          "release_hold": "R105 actual native Web raster rejected: disconnected low hall/tower silhouette lost town-centre hierarchy. Archived alternate only; current 4P preserves authored R78 keep. Paid building integration and matched shingle PBR not yet qualified.",
+          "release_qualified": false,
+          "schema": "vc-r102-private-native-civic-preview/1",
+          "source_asset_shas": {}
+        },
+        "native_tactical_camera": {
+          "applied": true,
+          "basis_unchanged": true,
+          "input_projection_unchanged": true,
+          "new_castle_body": [
+            505.530792236328,
+            128.781127929688,
+            135.338226318359,
+            159.557556152344
+          ],
+          "new_focus": [
+            57.6051139831543,
+            -1.31414103507996
+          ],
+          "new_size": 19.5,
+          "old_castle_body": [
+            498.411987304688,
+            156.613998413086,
+            85.1321411132812,
+            100.36686706543
+          ],
+          "old_focus": [
+            56.1000022888184,
+            0
+          ],
+          "old_size": 31,
+          "opening": true,
+          "scope": "native actual projected rectangles, not raster or phone quality claim",
+          "stock_types": [
+            1,
+            2
+          ],
+          "visible_actor_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "visible_stock_ids": [
+            1,
+            2,
+            4
+          ]
+        },
+        "native_worker_detail": {
+          "actual_phone_verified": false,
+          "actual_raster_verified": false,
+          "bounded_detail": 4,
+          "current_onscreen_worker_rows": [],
+          "error": "",
+          "r115_min_projected_height": 24,
+          "r115_optional_source_errors": {},
+          "r193_enabled": true,
+          "r193_min_projected_height": 18,
+          "r193_source_error": "",
+          "r224_enabled": false,
+          "r224_min_projected_height": 18,
+          "r224_original_source_error": "",
+          "schema": "vc-r83-native-worker-detail/1"
+        },
+        "paused": false,
+        "r118_manual_save": {
+          "actual_last_error": "",
+          "actual_last_ok": false,
+          "actual_last_tick": -1,
+          "busy": false,
+          "continue_enabled": true
+        },
+        "r121_save_controls": {
+          "actual_active": true,
+          "actual_continue_available": false,
+          "actual_error": "",
+          "actual_last_ok": false,
+          "actual_last_tick": -1,
+          "actual_legacy_save_present": false,
+          "actual_modal": false,
+          "actual_model_instance": "-9223371852859046309",
+          "actual_paused": false,
+          "actual_save_busy": false,
+          "actual_tick": 13,
+          "actual_title": false,
+          "actual_verified_record": {},
+          "continue_enabled": true,
+          "controls": {
+            "pause": {
+              "actual_pressed_connections": 1,
+              "clip": [
+                892,
+                14,
+                54,
+                54
+              ],
+              "enabled": true,
+              "instance": "240417508553",
+              "rect": [
+                892,
+                14,
+                54,
+                54
+              ],
+              "role": "pause"
+            }
+          },
+          "native_observation_only": true,
+          "record_rows": [],
+          "schema": "vc-r121-four-native-save-readonly/1"
+        },
+        "r126_native_field_skin": {
+          "actual_commands_original": true,
+          "actual_layout_held_for_button": false,
+          "actual_map_area": [
+            9,
+            24,
+            166,
+            166
+          ],
+          "actual_map_original": true,
+          "actual_map_skin": true,
+          "actual_map_square": true,
+          "actual_mounted": true,
+          "actual_native_icons": {
+            "command_close": {
+              "actual_icon": true,
+              "actual_pressed_connections": 1,
+              "actual_rect": [
+                830,
+                469,
+                110,
+                54
+              ],
+              "actual_visible": false
+            },
+            "command_open": {
+              "actual_icon": true,
+              "actual_pressed_connections": 1,
+              "actual_rect": [
+                830,
+                469,
+                112,
+                54
+              ],
+              "actual_visible": true
+            },
+            "expand": {
+              "actual_icon": true,
+              "actual_pressed_connections": 1,
+              "actual_rect": [
+                205,
+                472,
+                54,
+                54
+              ],
+              "actual_visible": true
+            },
+            "home": {
+              "actual_icon": true,
+              "actual_pressed_connections": 1,
+              "actual_rect": [
+                770,
+                16,
+                54,
+                54
+              ],
+              "actual_visible": true
+            },
+            "menu": {
+              "actual_icon": true,
+              "actual_pressed_connections": 1,
+              "actual_rect": [
+                828,
+                16,
+                54,
+                54
+              ],
+              "actual_visible": true
+            },
+            "pause": {
+              "actual_icon": true,
+              "actual_pressed_connections": 1,
+              "actual_rect": [
+                892,
+                14,
+                54,
+                54
+              ],
+              "actual_visible": true
+            },
+            "worker": {
+              "actual_icon": true,
+              "actual_pressed_connections": 1,
+              "actual_rect": [
+                527,
+                16,
+                54,
+                71
+              ],
+              "actual_visible": true
+            }
+          },
+          "actual_raster_verified": false,
+          "r191_native_instrument_strip": {
+            "actual_group_rects": [
+              [
+                14,
+                14,
+                573,
+                75
+              ],
+              [
+                767,
+                14,
+                118,
+                58
+              ],
+              [
+                892,
+                14,
+                54,
+                54
+              ]
+            ],
+            "actual_rail_noninteractive": true,
+            "actual_raster_verified": false,
+            "actual_roster": {
+              "actual_idle_worker_count": 0,
+              "actual_living_troops": 2,
+              "actual_native_troop_cap": 14,
+              "actual_paid_queued_troops": 0,
+              "actual_used_troop_capacity": 2,
+              "actual_worker_count": 7
+            },
+            "actual_roster_text": "\u67517\u00b7\u95920  \u8ecd2/14",
+            "actual_roster_visible": true,
+            "actual_worker_portrait_dimensions": [
+              512,
+              512
+            ],
+            "actual_worker_portrait_source": "res://ui/portraits/r93/villager.png",
+            "schema": "vc-r191-native-tactical-instrument-rail/1"
+          },
+          "schema": "vc-r126-tactical-field-console/1"
+        },
+        "r126_native_render_quality": {
+          "actual_canvas_backing": [
+            960,
+            540
+          ],
+          "actual_canvas_budget_admitted": true,
+          "actual_canvas_budget_readback": {
+            "activePointerCount": 0,
+            "actualCanvas": [
+              960,
+              540
+            ],
+            "actualCssRect": [
+              960,
+              540
+            ],
+            "cap": {
+              "height": 1440,
+              "maxDeviceRatio": 2,
+              "pixels": 1000000,
+              "width": 1440
+            },
+            "devicePixelRatio": 1,
+            "engineCanvasResizePolicy": 0,
+            "pendingResize": false,
+            "physicalPhoneVerified": false,
+            "requested": {
+              "cssHeight": 540,
+              "cssWidth": 960,
+              "effectiveRatioX": 1,
+              "effectiveRatioY": 1,
+              "height": 540,
+              "width": 960
+            },
+            "revision": 1,
+            "schema": "vc-r161-native-canvas-budget/1"
+          },
+          "actual_gpu_allocation_verified": false,
+          "actual_high_quality_requested": true,
+          "actual_logical_viewport": [
+            960,
+            540
+          ],
+          "actual_manual_override": false,
+          "actual_mode_property": 0,
+          "actual_msaa_property": 0,
+          "actual_raster_verified": false,
+          "actual_scale_property": 1,
+          "auto_budget_axis": 1440,
+          "auto_budget_pixels": 1050000,
+          "auto_selected_scale": 1,
+          "candidate_scale": 1.4,
+          "explicit_private_mode": true,
+          "native_input_projection_changed": false,
+          "physical_phone_verified": false,
+          "r174_progressive_startup": {
+            "actual_current_model_id": "-9223371852859046309",
+            "actual_gpu_completion_verified": false,
+            "actual_observed_native_post_draw_count": 10,
+            "actual_stage_cap": 1,
+            "actual_stage_elapsed_ms": 19464,
+            "actual_stage_reason": "standard_opening",
+            "actual_steady_post_draw_count": 4,
+            "physical_phone_verified": false,
+            "schema": "vc-r174-native-staged-quality/1"
+          },
+          "r202_incremental_clarity": {
+            "actual_gpu_completion_verified": false,
+            "actual_late_reassessment_used": false,
+            "actual_late_steady_post_draw_count": 0,
+            "actual_late_steady_window_ms": 0,
+            "actual_original_stability_gate_preserved": true,
+            "actual_previous_stage_cap": 1,
+            "actual_render_target_setting": 1,
+            "actual_stage_steps": [
+              1.05,
+              1.15,
+              1.25,
+              1.3,
+              1.4
+            ],
+            "physical_phone_verified": false,
+            "schema": "vc-r202-native-small-step-clarity/1"
+          },
+          "reason": "",
+          "requested_internal_pixel_dimensions": [
+            960,
+            540
+          ],
+          "requested_internal_pixels": 518400,
+          "schema": "vc-r161-native-adaptive-clarity/1",
+          "startup_stage_cap": 1
+        },
+        "r130_native_lighting": {
+          "actual_current_light_properties_bound": true,
+          "actual_ground_shadow_projection_per_world_height_logical_px": [
+            -25.725341796875,
+            -1.5914306640625
+          ],
+          "actual_live_light": {
+            "actual_shadow_enabled": true,
+            "ambient_color": [
+              0.721568644046783,
+              0.756862759590149,
+              0.776470601558685
+            ],
+            "ambient_energy": 0.490000009536743,
+            "ambient_source": 2,
+            "light_cull_mask": 4294967295,
+            "shadow_bias": 0.0700000002980232,
+            "shadow_blend_splits": false,
+            "shadow_blur": 1,
+            "shadow_fade_start": 0.800000011920929,
+            "shadow_max_distance": 100,
+            "shadow_mode": 1,
+            "shadow_normal_bias": 1.25,
+            "shadow_opacity": 1,
+            "shadow_split_1": 0.360000014305115,
+            "sun_color": [
+              1,
+              0.898039221763611,
+              0.788235306739807
+            ],
+            "sun_energy": 1.14999997615814,
+            "sun_rotation_degrees": [
+              -46.9999961853027,
+              39.9999961853027,
+              0
+            ]
+          },
+          "actual_model_instance": "-9223371852859046309",
+          "actual_prior_light": {
+            "actual_shadow_enabled": true,
+            "ambient_color": [
+              0.737254917621613,
+              0.721568644046783,
+              0.650980412960052
+            ],
+            "ambient_energy": 0.639999985694885,
+            "ambient_source": 2,
+            "light_cull_mask": 4294967295,
+            "shadow_bias": 0.100000001490116,
+            "shadow_blend_splits": false,
+            "shadow_blur": 1,
+            "shadow_fade_start": 0.800000011920929,
+            "shadow_max_distance": 100,
+            "shadow_mode": 2,
+            "shadow_normal_bias": 2,
+            "shadow_opacity": 1,
+            "shadow_split_1": 0.100000001490116,
+            "sun_color": [
+              1,
+              1,
+              1
+            ],
+            "sun_energy": 1.02999997138977,
+            "sun_rotation_degrees": [
+              -54.9999961853027,
+              -33,
+              0
+            ]
+          },
+          "actual_projection_only_not_raster": true,
+          "actual_raster_verified": false,
+          "added_light_count": 0,
+          "changed_native_visibility_or_caster_set": false,
+          "physical_phone_verified": false,
+          "reason": "",
+          "schema": "vc-r130-native-directional-depth/1"
+        },
+        "r137_command_grid_commit": {
+          "actual_visible": false,
+          "actual_writes_this_reflow": 0,
+          "changed_columns": false,
+          "final_columns": 2,
+          "previous_columns": 2,
+          "schema": "vc-r137-native-single-grid-commit/1",
+          "trial_grid_writes": 0
+        },
+        "r148_continue": {
+          "actual_busy": false,
+          "actual_current_paused": false,
+          "actual_current_tick": 13,
+          "actual_enabled": true,
+          "last_restore": {},
+          "schema": "vc-r148-native-verified-continue-readback/1"
+        },
+        "route_epoch": 0,
+        "save_mode": "manual_create_and_explicit_verified_continue_private",
+        "schema": "vc-r51-spacing-four-readback/1",
+        "seats": 4,
+        "tick": 13,
+        "title": false,
+        "transition": false,
+        "viewport": [
+          960,
+          540
+        ]
+      },
+      "touches": [
+        {
+          "actualCurrentCompact": null,
+          "actualCurrentNativeScope": {
+            "active": false,
+            "actualAgeMs": null,
+            "actualHostReceivedAtMs": null,
+            "fresh": false,
+            "lease": null,
+            "model": null,
+            "session": 0,
+            "transition": null
+          },
+          "actualDomHit": true,
+          "browserMs": 11109.29999999702,
+          "pointerType": "touch",
+          "points": [
+            {
+              "id": 2,
+              "x": 186.9384002685547,
+              "y": 386.02276611328125
+            }
+          ],
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown",
+          "x": 186.9384002685547,
+          "y": 386.02276611328125
+        },
+        {
+          "actualCurrentCompact": null,
+          "actualCurrentNativeScope": {
+            "active": false,
+            "actualAgeMs": null,
+            "actualHostReceivedAtMs": null,
+            "fresh": false,
+            "lease": null,
+            "model": null,
+            "session": 0,
+            "transition": null
+          },
+          "actualDomHit": true,
+          "browserMs": 11167,
+          "pointerType": "touch",
+          "points": [
+            {
+              "id": 2,
+              "x": 186.9384002685547,
+              "y": 386.02276611328125
+            }
+          ],
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup",
+          "x": 186.9384002685547,
+          "y": 386.02276611328125
+        }
+      ]
+    }
+  },
+  "page_errors": [],
+  "pass": false,
+  "phone_verified": false,
+  "prior_native_horse_proof_not_current_web": true,
+  "prior_native_horse_proof_sha256": "48844e07513f7bc0991aafc7861dec9cf9afa73ab3be8c990c97d013b325e775",
+  "private": true,
+  "public": false,
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43291/frontier-four-r238-native-playable-private.html"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43291/frontier-r236-native-playable-private.png"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43291/frontier-r236-native-playable-private.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43291/runtime/native-only-boot.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43291/runtime/r161-canvas-budget.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43291/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43291/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43291/native-only-manifest.json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43291/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43291/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43291/runtime/wait-current-four-native-aim-r90.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43291/runtime/r161-canvas-budget.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43291/frontier-r236-native-playable-private.wasm"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43291/frontier-r236-native-playable-private-f9a424d76d925d3d93a296ce11429f25d794a4d770e0346bde3668047f1fb754.pck"
+    }
+  ],
+  "responses": [
+    {
+      "bytes": "2995",
+      "status": 200,
+      "url": "http://127.0.0.1:43291/frontier-four-r238-native-playable-private.html"
+    },
+    {
+      "bytes": "21443",
+      "status": 200,
+      "url": "http://127.0.0.1:43291/frontier-r236-native-playable-private.png"
+    },
+    {
+      "bytes": "8750",
+      "status": 200,
+      "url": "http://127.0.0.1:43291/runtime/native-only-boot.mjs"
+    },
+    {
+      "bytes": "317036",
+      "status": 200,
+      "url": "http://127.0.0.1:43291/frontier-r236-native-playable-private.js"
+    },
+    {
+      "bytes": "3994",
+      "status": 200,
+      "url": "http://127.0.0.1:43291/runtime/r161-canvas-budget.mjs"
+    },
+    {
+      "bytes": "26113",
+      "status": 200,
+      "url": "http://127.0.0.1:43291/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:43291/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "4332",
+      "status": 200,
+      "url": "http://127.0.0.1:43291/native-only-manifest.json"
+    },
+    {
+      "bytes": "26113",
+      "status": 200,
+      "url": "http://127.0.0.1:43291/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:43291/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "3612",
+      "status": 200,
+      "url": "http://127.0.0.1:43291/runtime/wait-current-four-native-aim-r90.mjs"
+    },
+    {
+      "bytes": "3994",
+      "status": 200,
+      "url": "http://127.0.0.1:43291/runtime/r161-canvas-budget.mjs"
+    },
+    {
+      "bytes": "37700666",
+      "status": 200,
+      "url": "http://127.0.0.1:43291/frontier-r236-native-playable-private.wasm"
+    },
+    {
+      "bytes": "265263436",
+      "status": 200,
+      "url": "http://127.0.0.1:43291/frontier-r236-native-playable-private-f9a424d76d925d3d93a296ce11429f25d794a4d770e0346bde3668047f1fb754.pck"
+    }
+  ],
+  "schema": "vc-r244-native-web-direct-paid-horse-raster/1",
+  "source_errors": [],
+  "stage_sha256": "2f02aba4f16420a257d1155d65755e7012963864f4fac6ff91c988e6cb807818"
+}

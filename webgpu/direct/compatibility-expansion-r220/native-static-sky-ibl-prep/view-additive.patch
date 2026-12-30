@@ -1,0 +1,89 @@
+--- a/frontier_r51_spacing_view.gd
++++ b/frontier_r51_spacing_view.gd
+@@ -209,9 +209,14 @@
+ 	r174_quality_reason=reason
+ func _r174_quality_post_draw()->void:
+ 	if not R161NativeQuality.enabled() or not _r126_quality_enabled() or r174_quality_model==0:return
+-	if not r161_high_requested or r174_stage_cap>=1.4 or r174_quality_reason in ["target_budget_limit","promotion_deferred","r210_msaa_deferred"]:return
+ 	if not SpacingScope.active_view(self) or sim.get_instance_id()!=r174_quality_model:return
+ 	var now:=Time.get_ticks_msec()
++	# Passive monitor only if our explicit real radiance resource is bound.
++	# Keep monitoring even after the existing real quality ramp is complete.
++	if r220_ibl.sky!=null and r220_ibl.monitor(now):
++		call_deferred("_r220_retire_ibl",r174_quality_model,"slow_native_postdraw_gaps")
++		return
++	if not r161_high_requested or r174_stage_cap>=1.4 or r174_quality_reason in ["target_budget_limit","promotion_deferred","r210_msaa_deferred","r220_ibl_deferred"]:return
+ 	if r210_owned:_r210_monitor(now);return
+ 	var late_base_reassessment:bool=r174_quality_reason=="held_stage_deadline"
+ 	if late_base_reassessment:
+@@ -242,6 +247,14 @@
+ 	if _r126_actual_canvas_backing()!=r174_quality_backing:
+ 		_r126_apply_default_render_quality();return
+ 	if not bool(r126_quality_receipt.get("actual_canvas_budget_admitted",false)):return
++	# Explicit IBL candidate waits for actual native tick40 and the same
++	# original steady-frame/actual pointer gate. Never concurrent with R210.
++	if r220_ibl.should_wait(self):return
++	if r220_ibl.try_queue(self,r174_quality_backing):
++		if late_base_reassessment:r202_late_reassessment_used=true
++		r174_quality_reason="r220_ibl_deferred"
++		call_deferred("_r220_commit_ibl",r174_quality_model,r174_quality_backing)
++		return
+ 	if _r210_try_request(r174_quality_backing,late_base_reassessment):return
+ 	# Choose the smallest strictly larger real scale that fits the existing
+ 	# exact budget. Never spend a stage on a same-size or unsupported target.
+@@ -321,6 +334,7 @@
+ 			_r210_queue_retire("manual_quality_changed");return
+ 		r161_high_requested=true if r174_quality_reason=="held_stage_deadline" else not r161_high_requested
+ 		r126_quality_manual=true
++		if not r161_high_requested and r220_ibl.sky!=null:r220_ibl.retire("manual_quality_changed")
+ 		# Deliberate native quality toggle always remains available. Re-request
+ 		# high starts a fresh bounded steady-draw admission, never a forced spike.
+ 		r174_stage_cap=1.0
+@@ -352,6 +366,23 @@
+ # R130 private native light rig. Change only the existing physical
+ # directional sun/environment after exact fresh native battle mount.
+ # No light, caster, contact geometry, postprocess or terrain shader added.
++# R220 genuine native static hemispherical radiance. Default off.
++const R220SkyIBL=preload("res://frontier_r220_native_sky_ibl.gd")
++var r220_ibl=R220SkyIBL.new()
++func _r220_commit_ibl(model_id:int,backing:Vector2i)->void:
++	if not SpacingScope.active_view(self) or sim.get_instance_id()!=model_id or r174_quality_model!=model_id or r174_quality_backing!=backing or r174_quality_reason!="r220_ibl_deferred":
++		r220_ibl.cancel_queue("native_model_or_backing_changed");return
++	var b:Dictionary=R161NativeQuality.read_canvas()
++	if not r161_high_requested or b.get("schema","")!="vc-r161-native-canvas-budget/1" or int(b.get("activePointerCount",-1))!=0 or b.get("pendingResize",true) or _r126_actual_canvas_backing()!=backing or get_viewport().msaa_3d!=Viewport.MSAA_DISABLED or not is_equal_approx(get_viewport().scaling_3d_scale,1.):
++		r220_ibl.cancel_queue("deferred_native_input_or_quality_held")
++		_r174_begin_stage("r220_base_released");return
++	var ok:bool=r220_ibl.commit(self)
++	# This one-time native radiance request is never combined with an
++	# immediate SSAA allocation. Existing ramp earns a fresh steady gate.
++	_r174_begin_stage("r220_native_ibl_bound_new_quality_window" if ok else "r220_base_released")
++func _r220_retire_ibl(model_id:int,reason:String)->void:
++	if not SpacingScope.active_view(self) or sim.get_instance_id()!=model_id or r220_ibl.model_id!=model_id:return
++	r220_ibl.retire(reason)
+ const R130_LIGHTING_PROFILE="vc-r130-native-directional-depth/1"
+ var r130_sun:DirectionalLight3D
+ var r130_environment:WorldEnvironment
+@@ -359,6 +390,7 @@
+ var r130_light_model:int=0
+ var r130_light_reason:="not_attempted"
+ func _r130_reset_lighting():
++	r220_ibl.reset()
+ 	r130_sun=null;r130_environment=null;r130_light_prior.clear();r130_light_model=0;r130_light_reason="not_attempted"
+ func _r130_sample_lighting(sun:DirectionalLight3D,holder:WorldEnvironment)->Dictionary:
+ 	if not is_instance_valid(sun) or not is_instance_valid(holder) or holder.environment==null:return {}
+@@ -795,6 +827,7 @@
+ 		result["native_tactical_camera"]=r86_tactical_camera_receipt.duplicate(true)
+ 		result["r126_native_render_quality"]=_r126_current_quality_receipt()
+ 		result["r130_native_lighting"]=_r130_current_lighting_receipt()
++		if R220SkyIBL.requested():result["r220_native_static_ibl"]=r220_ibl.receipt(self)
+ 		result["native_organic_courtyard"]=r89_courtyard.receipt(self,SpacingScope.active_view(self))
+ 		result["native_original_cobblestone"]=r106_cobblestone.receipt(self)
+ 		result["native_authored_market"]=r114_authored_market.receipt(self)
+@@ -891,6 +924,7 @@
+ func external_viewport_resume_from_bridge()->bool:return false
+ func _exit_tree():
+ 	if RenderingServer.frame_post_draw.is_connected(_r174_quality_post_draw):RenderingServer.frame_post_draw.disconnect(_r174_quality_post_draw)
++	r220_ibl.reset()
+ 	_r174_reset_quality()
+ 	_r53_release_landscape()
+ 	if spacing_render_bridge!=null:

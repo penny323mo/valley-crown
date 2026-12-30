@@ -1,0 +1,195 @@
+{
+  "actual_expected_new_source_sidecars": [
+    "frontier_r199_native_stitched_garment.gd.uid",
+    "frontier_r199_stitched_garment.gdshader.uid"
+  ],
+  "actual_runtime": false,
+  "base": "/workspace/scratch/539b1a9434de/vc-r196-integrated-field-roof-wool-helmet-private-source/project",
+  "base_actual_import_receipt_sha256": "78d5403ae96a3ab5956ba9174b8d4c1b283b7f3af8394dca3753c55e2fa11e44",
+  "base_full_files_sha256": "7923a3e565e746c9b59c35a2d41b95e2010351ec49cc05b66d00a383c2e9aae7",
+  "base_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "base_source_files_sha256": "8c3f6295a751aa6d083c48b28b4c1f48a8ff11501a739c7f282e15c93610a1a5",
+  "base_source_receipt_sha256": "9961d981822f0ae88fd7bad8c4c51b1eb529bb1e75acd2dea204372da7e0daf4",
+  "changed_source": {
+    "art/native-r82-architecture/R198-ORIGINAL-DRESSED-STONE-CC0.json": {
+      "after": "dd8cb3c5f563b3601e8ce968e4265da53a67bf1430d40cffab59d7131c290bfd",
+      "before": null,
+      "bytes": 1691,
+      "from": "vc-r198-native-dressed-stone-original-2k-prep/R198-ORIGINAL-DRESSED-STONE-CC0.json",
+      "kind": "source"
+    },
+    "art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin": {
+      "after": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c",
+      "before": null,
+      "bytes": 2286192,
+      "from": "vc-r82-prep/clay-roof-castle-materials/official-2k/medieval_blocks_03_arm_2k.jpg",
+      "kind": "new_immutable_raw"
+    },
+    "art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin": {
+      "after": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe",
+      "before": null,
+      "bytes": 5073770,
+      "from": "vc-r82-prep/clay-roof-castle-materials/official-2k/medieval_blocks_03_nor_gl_2k.jpg",
+      "kind": "new_immutable_raw"
+    },
+    "export_presets.cfg": {
+      "after": "a09249de55139eeee5dbccbbbd2ef66d99ef281fdd238632e6fe11ace7e340f3",
+      "before": "34677135e861f151e1ac49ae640452b428de85a483f50d04f4bd408050a4a718",
+      "bytes": 4484,
+      "from": "vc-r204-integrated-2k-woodland-strategy-prep/generated/export_presets.cfg",
+      "kind": "source"
+    },
+    "frontier_r106_native_cobblestone.gd": {
+      "after": "f5941dc24466290d7fe4d6a325951948a6463bf82384ac32619b593fcf7d33ad",
+      "before": "1f3096c971cb501d03a3a0e19ad35d282f5fca596e8831fc0a46e6e102c78f96",
+      "bytes": 9915,
+      "from": "vc-r203-terrain-clarity-source-prep/frontier_r106_native_cobblestone.gd",
+      "kind": "source"
+    },
+    "frontier_r130_native_armored_spear.gd": {
+      "after": "4895f414a5b8e37c48430742b84631ce98a9a3b7e443320ef1bc25c81aa192d3",
+      "before": "66530b7823c8d39c2156bb5e84f4baceaf2b0cf97c2324fa9819c67f07d09adb",
+      "bytes": 21658,
+      "from": "vc-r199-prep/spear-garment-hd/overlay/frontier_r130_native_armored_spear.gd",
+      "kind": "source"
+    },
+    "frontier_r199_native_stitched_garment.gd": {
+      "after": "a127c8b544d0418583e1441f11a49928ce08536c3da0d876002ead56e2f9e1c7",
+      "before": null,
+      "bytes": 7420,
+      "from": "vc-r199-prep/spear-garment-hd/overlay/frontier_r199_native_stitched_garment.gd",
+      "kind": "source"
+    },
+    "frontier_r199_stitched_garment.gdshader": {
+      "after": "72eb0354317640a92c53745e2d853e9a69247274f359f4494523521bbded51bc",
+      "before": null,
+      "bytes": 1691,
+      "from": "vc-r199-prep/spear-garment-hd/overlay/frontier_r199_stitched_garment.gdshader",
+      "kind": "source"
+    },
+    "frontier_r51_spacing_ai.gd": {
+      "after": "18c93ede3ee85015eff4e40f8ea0bc3a183c11695fb57826e6dc19d089e5e257",
+      "before": "85d2ded37a4bc3b85e5020dde1234f34f342439d56aa1fe9792d9a8b64767996",
+      "bytes": 10606,
+      "from": "vc-r201-four-visible-resource-frontier-prep/overlay/frontier_r51_spacing_ai.gd",
+      "kind": "source"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "4671b9bf1e092a36d64df4ca1b77954dff964afc328031942e891efaa1d269c0",
+      "before": "20b408f38dc22585a8191395430e80b81c0254f4655e8c13dff3d93de76c5c79",
+      "bytes": 63079,
+      "from": "vc-r202-native-bounded-clarity-ramp-prep/frontier_r51_spacing_view.gd",
+      "kind": "source"
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "after": "2f55a1d5095ae2a6230ef30c91638f5e980fd86220694fd6e0fbe37d22984038",
+      "before": "a2da3b614d214cfe2f166defbd1b50562be42bcb48576b030d73216439829442",
+      "bytes": 11178,
+      "from": "vc-r203-terrain-clarity-source-prep/frontier_r70_native_four_hd.gd",
+      "kind": "source"
+    },
+    "frontier_r82_native_architecture.gd": {
+      "after": "ef9326f697fde9830495cf6b6c5d3b0693a8823ad3eb094b371cce74c1c4ec39",
+      "before": "b1b81ad2664ae33ffe080dbf31dfb7ce29202d55ff046911257304e3ec045bf5",
+      "bytes": 39441,
+      "from": "vc-r198-native-dressed-stone-original-2k-prep/frontier_r82_native_architecture.gd",
+      "kind": "source"
+    },
+    "frontier_r82_native_environment.gd": {
+      "after": "4c68bf1027c8482e02aebb85bda748149f056bb6809243f582c8e8c76d906ecf",
+      "before": "6b0bc8b5c971cdc6a7c7a78d081edfd1199db767ddd3c3cbe69389081399f17c",
+      "bytes": 49120,
+      "composition": {
+        "exact_additive_receipt_anchor": {
+          "after": "\"r203_current_local_photo_footprint\":{\"schema\":\"vc-r203-native-local-source-detail-footprint/1\",\"actual_current_exact_shader_bound\":current_ground,\"local_photo_derivative_multiplier\":1.18 if current_ground else null,\"prior_multiplier\":1.65,\"broad_macro_multiplier_unchanged\":6.0,\"actual_gpu_mip_measured\":false,\"actual_raster_verified\":false},\"normal_source_pixels\":[2048,2048] if current_ground else []",
+          "before": "\"normal_source_pixels\":[2048,2048] if current_ground else []"
+        },
+        "exact_replayed_hashes": {
+          "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237": "664a7ff1c66b3c80eca830113f7f06531066c35afdb839a21c684b7face5f5d2",
+          "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5": "51d515c373a1611d0a3faeed94d26e6fbd682d1d2202b0a3dc94573dd588ec85",
+          "d19079e3a8405a2a3ef9c983d766bab2113340ef291894b03da0fe850b3024af": "8b909bf9b27d2d09ca765b6d9f5981b7785c70c39b26ee6508675261f2586c09"
+        },
+        "r200_before_r203_sha256": "95078e243f233e98a69c84ef2bb07a3158bf6d0521afcf8aa0cde4c33bdf0d5e",
+        "r203_original_overlay_sha256": "4a5f32093192aa64b647b3803528361ddb28bdbdd1a7d9aa97fb38f52b85befc"
+      },
+      "from": "vc-r204-integrated-2k-woodland-strategy-prep/generated/frontier_r82_native_environment.gd",
+      "kind": "source"
+    },
+    "frontier_r89_native_courtyard.gd": {
+      "after": "3914a473ab5599d940324f0ac470a2492acdeb0756569308c93bf4fc7992d7f9",
+      "before": "e52137d8d35fb6276d08f7399f3323ad86d1adb4cb1d08a7eec162cab1b3f292",
+      "bytes": 7589,
+      "from": "vc-r203-terrain-clarity-source-prep/frontier_r89_native_courtyard.gd",
+      "kind": "source"
+    },
+    "frontier_v14_civic_product_district_ground.gdshader": {
+      "after": "8b909bf9b27d2d09ca765b6d9f5981b7785c70c39b26ee6508675261f2586c09",
+      "before": "d19079e3a8405a2a3ef9c983d766bab2113340ef291894b03da0fe850b3024af",
+      "bytes": 47733,
+      "from": "vc-r203-terrain-clarity-source-prep/frontier_v14_civic_product_district_ground.gdshader",
+      "kind": "source"
+    },
+    "frontier_v14_civic_product_ground.gdshader": {
+      "after": "51d515c373a1611d0a3faeed94d26e6fbd682d1d2202b0a3dc94573dd588ec85",
+      "before": "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5",
+      "bytes": 41637,
+      "from": "vc-r203-terrain-clarity-source-prep/frontier_v14_civic_product_ground.gdshader",
+      "kind": "source"
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "after": "664a7ff1c66b3c80eca830113f7f06531066c35afdb839a21c684b7face5f5d2",
+      "before": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237",
+      "bytes": 50651,
+      "from": "vc-r203-terrain-clarity-source-prep/frontier_v19_timber_gate_forecourt_ground.gdshader",
+      "kind": "source"
+    }
+  },
+  "expected_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_pre_import_full_files_sha256": "f91bc88128f2066b7a8613848047b57c33aee185cb577676eff7960381485a2d",
+  "expected_source_files_sha256": "388b7ceb2c828486a4875c5258e24a4ff8eba1d93aee67abc363291046aeddb7",
+  "new_immutable_raw": {
+    "art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin": {
+      "after": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c",
+      "before": null,
+      "bytes": 2286192,
+      "from": "vc-r82-prep/clay-roof-castle-materials/official-2k/medieval_blocks_03_arm_2k.jpg",
+      "kind": "new_immutable_raw"
+    },
+    "art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin": {
+      "after": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe",
+      "before": null,
+      "bytes": 5073770,
+      "from": "vc-r82-prep/clay-roof-castle-materials/official-2k/medieval_blocks_03_nor_gl_2k.jpg",
+      "kind": "new_immutable_raw"
+    }
+  },
+  "pre_import_counts": {
+    "full": 3445,
+    "import": 788,
+    "source": 2570
+  },
+  "private_existing_and_new_flags": [
+    "--r126-native-quality-private",
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot",
+    "--r140-armored-chainmail-pilot",
+    "--r145-armored-woven-pilot",
+    "--r148-native-continue-private",
+    "--r159-archer-wool-private",
+    "--r161-native-clarity-private",
+    "--r170-armored-helmet-pilot",
+    "--r193-worker-wool-pilot",
+    "--r199-armored-stitched-garment-pilot"
+  ],
+  "public": false,
+  "schema": "vc-r204-integrated-source-overlay/1",
+  "source_component_receipt_pins": {
+    "vc-r198-native-dressed-stone-original-2k-prep/source-receipt.json": "b56b7ec67a4fc82bd562a7322790d6c84dba745a8d7bbc05964d86b82b39bcb3",
+    "vc-r199-prep/spear-garment-hd/receipt.json": "2a041906e176a8417098a4c7f51fed3da813dc406b0dcd21a2220a89fa9e093b",
+    "vc-r200-medium-authored-woodland-prep/receipt.json": "c159699577040e3404082503be114fcaa73bfbed992e9d144b9f93d66bb16dac",
+    "vc-r201-four-visible-resource-frontier-prep/source-receipt.json": "e8df4aa482d86384ba0cf38929d6677549dd7dfe3c1afe464f7d37f36a82aa43",
+    "vc-r202-native-bounded-clarity-ramp-prep/source-receipt.json": "9239b07cc1551b92b73bb3875f2be437743bc939301053f304bb9a925b7350d2",
+    "vc-r203-terrain-clarity-source-prep/receipt.json": "6da09cae1319e012851753e32f3088546a6ebf8f5ce092ea6b163155081233b9"
+  },
+  "source_only": true
+}

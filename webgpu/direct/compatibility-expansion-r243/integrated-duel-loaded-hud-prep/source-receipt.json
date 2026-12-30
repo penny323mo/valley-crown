@@ -1,0 +1,153 @@
+{
+  "actual_base_import": true,
+  "actual_browser": false,
+  "actual_expected_new_source_sidecars": [
+    "frontier_r239_duel_field_hud.gd.uid"
+  ],
+  "actual_export": false,
+  "actual_native": false,
+  "actual_new_import": false,
+  "actual_raster": false,
+  "base": "/workspace/scratch/539b1a9434de/vc-r236-integrated-private-source/project",
+  "base_actual_import_receipt_sha256": "8c14a6afaeab5b4800aff1c400a301c456cea3d843e969360376bc982c1b128b",
+  "base_full_files_sha256": "f12a0d195facec59f6fd9dd9bd1b59187580f93a40328b8f19cdfef4389a94bf",
+  "base_import_files_sha256": "2e6a722732b51de61a348b2972ee34eafbb72f9c2dd57dfa1eaafcd63627532c",
+  "base_source_files_sha256": "305ebf7bb47d4f58a0956e8c299a3fc9accef99fe4f8b0c2fee60d79ae0a1ac9",
+  "base_source_receipt_sha256": "391dfcc26ca32cc83c458a726b2e9812792553be469eca9d0ec5938477a13352",
+  "changed_source": {
+    "frontier_r235_duel_move_aim.gd": {
+      "after": "322d88995ae6aede6e524fe5704830b8a87d0bf844025ac9104cedfed3fd3e26",
+      "before": "d92eb8360ee119cc1f3c7f40c64291d4337356cfe420ba5724567fa36ad855ec",
+      "bytes": 23518,
+      "from": "vc-r243-duel-loaded-eligibility-aim-prep/overlay/frontier_r235_duel_move_aim.gd"
+    },
+    "frontier_r239_duel_field_hud.gd": {
+      "after": "6f5b41e60efb03997e6ecec1a8e068e3b511fcfb049e2f1ec8938368e6c3ca4d",
+      "before": null,
+      "bytes": 8491,
+      "from": "vc-r242-r239-duel-hud-forward-merge-prep/frontier_r239_duel_field_hud.gd"
+    },
+    "frontier_r62_duel_art_view.gd": {
+      "after": "7a737510c381a2e603e1d0aff1dbca719ea09c80d759e5b66fc9100d7b2d79f3",
+      "before": "3c47fd1a2890c85e9a7404190e72265dbc885d7c1f30256ab802eae36c40257c",
+      "bytes": 36306,
+      "exact_r242_view": "187232e2fdf0b577f750ffe7becdca31fcb1e47dfbc910a1a22f37b7fc78aecc",
+      "exact_standalone_r239_view": "b4a7df08a3ef65e57bfbb7d3cc172ddbe091837528dd6dd02eb93da5e3957dc2",
+      "exact_standalone_r241_view": "f1b1d525fbbcc84d183768b7a7c1735ea3dc9e3bc6d81e9bd7942b8db285e137",
+      "from": "vc-r243-integrated-duel-loaded-hud-prep/generated/frontier_r62_duel_art_view.gd",
+      "inverse_preserves_r242": true
+    },
+    "frontier_team_match.gd": {
+      "after": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+      "before": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+      "bytes": 95339,
+      "from": "vc-r242-duel-loaded-ground-motion-prep/overlay/frontier_team_match.gd"
+    },
+    "frontier_team_view.gd": {
+      "after": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+      "before": "061edb123de1ce803ae6a8407a4f79d98833a71ed389b158b650c07649ece7af",
+      "bytes": 298536,
+      "from": "vc-r242-duel-loaded-ground-motion-prep/overlay/frontier_team_view.gd"
+    },
+    "frontier_v17_civic_crossroads_timber_match.gd": {
+      "after": "d2c4c6708c9ee0785a666ae00412c008ae29798a8cebe0b243dcfee0a68797bf",
+      "before": "0067e929f598c4965dbc77e09d9e6863789622821b675683e93a796165016691",
+      "bytes": 16948,
+      "from": "vc-r243-integrated-duel-loaded-hud-prep/generated/frontier_v17_civic_crossroads_timber_match.gd",
+      "passive_signal_only_after_r242": true,
+      "r242_forward": "84f2bd517375793bc643a687a68b4e4aeaac9eee8a45d21ec001051f02dda045"
+    }
+  },
+  "expected_import_files_sha256": "2e6a722732b51de61a348b2972ee34eafbb72f9c2dd57dfa1eaafcd63627532c",
+  "expected_postimport_import_count": 804,
+  "expected_postimport_source_count": 2614,
+  "expected_pre_import_full_count": 3506,
+  "expected_pre_import_full_files_sha256": "535d37e8200674ff588c3b0eacc4067ea2e728e303860dad63d6e567b5667792",
+  "expected_pre_import_import_count": 804,
+  "expected_pre_import_source_count": 2613,
+  "expected_source_files_sha256": "36215f551bd881f9fc085301449c6dabe30fe97edd775e40b7c0dc9b974318c6",
+  "explicit_optional_four_flags": [
+    "--r210-native-msaa2-private",
+    "--r220-native-static-sky-ibl-private",
+    "--r219-native-authored-horse-pilot",
+    "--r224-worker-leather-2k-pilot",
+    "--r235-private-paid-horse-observer"
+  ],
+  "horse_observer_requires_horse_flag": true,
+  "native_fixture_path": "vc-r242-duel-loaded-ground-motion-prep/proof_r242_native_loaded_motion.gd",
+  "native_fixture_sha256": "3dcfcd564d45f8525603e1ca1a9097796b9fa3ef651ead7e0e91aadcbdd7b319",
+  "new_immutable_raw": {},
+  "optional_aa_and_ibl_mutually_exclusive": true,
+  "optional_flags_default_off": true,
+  "ordinary_private_launch_flags": [
+    "--r126-native-quality-private",
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot",
+    "--r140-armored-chainmail-pilot",
+    "--r145-armored-woven-pilot",
+    "--r148-native-continue-private",
+    "--r159-archer-wool-private",
+    "--r161-native-clarity-private",
+    "--r170-armored-helmet-pilot",
+    "--r193-worker-wool-pilot",
+    "--r199-armored-stitched-garment-pilot"
+  ],
+  "original_public_web_admitted": [
+    4
+  ],
+  "private_native_direct_six_variant_flag": "--r218-native-six-balanced-ore",
+  "private_web_admitted": [
+    2,
+    4
+  ],
+  "public": false,
+  "r243_native_age_limit_ms": 1500,
+  "r243_readback_global": "ValleyCrownR243DuelAim",
+  "r243_readback_schema": "vc-r243-duel-current-selection-loaded-move-aim/1",
+  "schema": "vc-r243-integrated-duel-hud-manual-loaded-native-source/1",
+  "scope": "R239 duel HUD; R241 fresh exact compact readback with R242 human single loaded ground eligibility and passive R243 actual native waypoint stopped (only compare actual position to exact accepted waypoint); native original cargo and paid physical deposit unchanged. All other route/AI/ordinary order_move, current paid horse, saves and public defaults preserved. No actual new proof yet.",
+  "source_component_receipt_pins": {
+    "vc-r236-native-duel-aim-assault-contact-prep/source-receipt.json": "7c602c771de289c13b855cd49a981d64cd3976cdd0553b556053a3b2d0dfdc91",
+    "vc-r241-duel-native-current-selection-aim-prep/receipt.json": "6621bc0cb032f28bbcb3be5761ff3b6115b0e92c901f54918db5d6eb3b3c98ea",
+    "vc-r242-duel-loaded-ground-motion-prep/source-receipt.json": "753b7d4b38c2b51fa17a00a633c976e9e4fb4f7b2e8d0f409d96b97e536a0e7f",
+    "vc-r242-r239-duel-hud-forward-merge-prep/receipt.json": "b6d646450a8efe578ff6fc4eb0e321fca67d5eb97de6b6ef5c617e95caf21d4a",
+    "vc-r243-duel-loaded-eligibility-aim-prep/receipt.json": "6cd8bad91a2fa771295eec4e062900a6a9ccb41fe59ebb310a16003ec660d1ae"
+  },
+  "specialized_private_paid_horse_web_flags": [
+    "--r126-native-quality-private",
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot",
+    "--r140-armored-chainmail-pilot",
+    "--r145-armored-woven-pilot",
+    "--r148-native-continue-private",
+    "--r159-archer-wool-private",
+    "--r161-native-clarity-private",
+    "--r170-armored-helmet-pilot",
+    "--r193-worker-wool-pilot",
+    "--r199-armored-stitched-garment-pilot",
+    "--r219-native-authored-horse-pilot",
+    "--r224-worker-leather-2k-pilot",
+    "--r235-private-paid-horse-observer"
+  ],
+  "unchanged_critical_source_pins": {
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+    "export_presets.cfg": "586967cfa147051fa298ca3db4e604d48200596b07868b8f52e26bb45666140f",
+    "frontier_r115_paid_market_witness.gd": "2c2ce60271e563c46990d727568e81045e52f2eac310076b7a1efe5f96b7364f",
+    "frontier_r121_native_match_router.gd": "cb65e4b95f4d6c32bb17767033dd96958e4853bed95138378a53b8195832629e",
+    "frontier_r122_cinematic_direct_title.gd": "75bc30165b7d5bda6548f5578d6892cf8ec684a0eeea727583031726e8f59034",
+    "frontier_r130_native_armored_spear.gd": "4895f414a5b8e37c48430742b84631ce98a9a3b7e443320ef1bc25c81aa192d3",
+    "frontier_r158_native_title_modes.gd": "d9ffce8dc5da76eb7d01b7809e88314b76b2fb3d8025e090dbc0f08ec81d77b0",
+    "frontier_r219_native_horse_detail.gd": "7229895ab98ab16600bc77b98b89c95c1860bce69025077c1abfff3379b8c35b",
+    "frontier_r220_native_sky_ibl.gd": "0f7214e8d2c89fdfb3adf403740f4ab89e4c34f25a48a77275956134f3fbea89",
+    "frontier_r220_native_sky_ibl.gdshader": "b6a2989fee107b1f0b232a02019058d33136f716d509d854b9ead555e9a2b4b6",
+    "frontier_r224_native_worker_leather.gd": "e586b8befae18cb33d3b8c27aefaf512fd8216694f64681bce64c053a7e561aa",
+    "frontier_r47_duel_private.gd": "b50d78aec12b71aa3f823d58334c081e9c8e208e8e333b441b3db44a3a6e7832",
+    "frontier_r47_duel_slot_fence.gd": "fa4ce3473936af6cab89fc11e780b6f950584c1c29b2b1053e3769c8e2ff2ec8",
+    "frontier_r49_timber_native_traffic_candidate.gd": "5aacb7eb49b4c88c3bd7bebbbb5756077e69ecdf18eda968d533d50c706faa50",
+    "frontier_r51_spacing_view.gd": "2d5d8268ab4c875de99da224f6b3baa014028ca489aa478630efc12f5b400b3a",
+    "frontier_r62_duel_art_bridge.gd": "2ea8417a5aff49bdac36b174a3eeab68ac2f28d7c96e008b063d59c4c207dfcb",
+    "frontier_r62_duel_art_scope.gd": "1453a10075d9995df3777854bc7178b5f264f7dbf389b28e6f2c95db32d2f011",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "fd05f957fd6c5b715d0abb098571b118232dcb4ca1bcb5b21c19558baa3894bd",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "ddb7eae015f427b13baeab450c44f5803439dc02976aeb124a85bc6f36b7d840"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "actual_active_battle_stability_gate_preserved": true,
+  "actual_base_r243_source_receipt_sha256": "b0881ebb1c7577e43c6cde7322fb9e18f0fca5d21207f9b381f4472200fc2d2c",
+  "actual_browser": false,
+  "actual_import": false,
+  "actual_r250_hold_receipt_sha256": "43dd904f25acee45ce931585ea78e99d580807fc3a9e16e2e33f98b523753b08",
+  "actual_runtime": false,
+  "base_helper_sha256": "0f7214e8d2c89fdfb3adf403740f4ab89e4c34f25a48a77275956134f3fbea89",
+  "base_view_sha256": "2d5d8268ab4c875de99da224f6b3baa014028ca489aa478630efc12f5b400b3a",
+  "default_off": true,
+  "explicit_dual_flags": [
+    "--r220-native-static-sky-ibl-private",
+    "--r252-native-sky-loading-private"
+  ],
+  "gpu_completion_claimed": false,
+  "new_resources": [],
+  "new_uid_expectations": 0,
+  "one_native_postdraw_or_timeout": true,
+  "public": false,
+  "schema": "vc-r252-native-ibl-fresh-loading-source/1",
+  "shader_sample_contribution_claimed": false,
+  "soft_loading_limit_ms": 1500,
+  "source_files": {
+    "README.md": "8098a3a0fd73c167b24f8da04faff99e42cc440a9def794812583a2496c4db30",
+    "compose.py": "deedef2c3ba7c59c5fe1ddf132fe959c7573215e7f058030e6dc684c80f38e8f",
+    "frontier_r220_native_sky_ibl.gd": "e71b3b07f19d2e5d17ee70011c285b3860d60829f6a2dd1ff6bdc48d859351c8",
+    "frontier_r220_native_sky_ibl.patch": "b898ae28f52924f17c62f81b084e91ef3fc2a1f2324a61ea6560a8cbffbcdd41",
+    "frontier_r51_spacing_view.gd": "2b03f2c169cb727bef9800cb38e9c0ce1035384e96a1e5c99865f9317bbbd898",
+    "frontier_r51_spacing_view.patch": "15d892d0838c522989a69b26d33e689df0988399566ab650e0fa1b9f801bc22e"
+  }
+}

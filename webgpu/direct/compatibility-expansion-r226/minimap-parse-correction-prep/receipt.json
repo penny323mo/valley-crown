@@ -1,0 +1,28 @@
+{
+  "actual_R223_HOLD_receipt_sha256": "5c563ca998256a5e640d8059bcfcc0f9e0a478e4fd466141c21b9a29317ecdf8",
+  "actual_R223_import_HOLD_log_sha256": "4f4c58ec5d609867b7218b4e27e80e6d0df358d0f120c014a6e299d6c15d3638",
+  "actual_corrected_check_exit": 0,
+  "actual_corrected_check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_engine": "4.6.3.stable.official.7d41c59c4",
+  "actual_import": false,
+  "actual_normalized_lines_one_based": [
+    199,
+    200,
+    201,
+    202,
+    203
+  ],
+  "actual_original_check_exit": 1,
+  "actual_original_check_log_sha256": "f548e37d93023e28795f19d1c2bcfdf7fdc051dc1d8a109f4e43333697939c36",
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base_R221_receipt_sha256": "0db3e8839f61f0e0b10ed41a5658122cfa8f890b528d3e665ed8de0301e1b4d7",
+  "changed_source": {
+    "frontier_team_minimap.gd": {
+      "after": "b8ef2b13e2001d795f6eeab7b1f343d8707e998e5c8658b0ac1f692a6d09613d",
+      "before": "e0dc6b1200a63d8e5fd1da2f474642d7538229a72b2293c1687912ac60c4226b"
+    }
+  },
+  "schema": "vc-r226-minimap-tab-only-correction/1",
+  "scope": "Exact five leading whitespace-only lines normalized; original R223 direct parser confirmed indent failure, corrected same exact dependency environment external script check-only PASS. No game runtime, full import or source mutation; existing R221 all behavior preserved."
+}

@@ -1,0 +1,26 @@
+{
+  "actual_base_import_sha256": "2c4b88d7bf88262a4651a880bb56ec133a3ae5056807586457062b6e98c5a0d9",
+  "actual_base_source_sha256": "c6b4173c4defe191827e580a515f0a60fc866806fa01be997d0c68f3d3e1dfd5",
+  "actual_original_native_order_authority_untouched": true,
+  "actual_runtime": false,
+  "changed_source": {
+    "frontier_r235_duel_move_aim.gd": {
+      "after": "d92eb8360ee119cc1f3c7f40c64291d4337356cfe420ba5724567fa36ad855ec",
+      "before": null
+    },
+    "frontier_r62_duel_art_view.gd": {
+      "after": "3c47fd1a2890c85e9a7404190e72265dbc885d7c1f30256ab802eae36c40257c",
+      "before": "c49876cfe13a9785f3dc3932fdeee96ff17201c279d48fa60bdaeccefcccc9f9"
+    }
+  },
+  "diagnosis": "Old R84 clear_ground false because first_pick_eligible requires empty selection; not actual selected ground classifier. Visibility-only target did not test native stock/canopy/actor/flag/build contact, actual interception not uniquely evidenced. Real native same model selected worker remained gather, route read age2035ms. New independent native blank aim and event observation, no command change.",
+  "fixture_sha256": "ea6eeb21f186f6f4cac331123b4c2751dff3d44fe4922891648d58d766c0a725",
+  "native_age_limit_ms": 1500,
+  "new_expected_uid_sidecar": "frontier_r235_duel_move_aim.gd.uid",
+  "prior_actual_r233_partial_sha256": "8a7302ca685bb1549d8c3ae49710b45698a8b75984cf2f59caaeb5be985a7c90",
+  "public": false,
+  "readback_global": "ValleyCrownR235DuelAim",
+  "readback_schema": "vc-r235-duel-current-blank-move-aim/1",
+  "schema": "vc-r235-duel-native-blank-move-observer-source-only/1",
+  "source_only": true
+}

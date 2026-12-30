@@ -1,0 +1,171 @@
+{
+  "actual_browser_run": true,
+  "actual_elapsed_seconds": 102.03592581598787,
+  "actual_input_receipts": {},
+  "actual_movement_arrival_pass": false,
+  "actual_movement_order_pass": false,
+  "actual_native_route_pass": false,
+  "actual_screenshot_pass": false,
+  "actual_worker_selection_pass": false,
+  "blocked_phase": "actual_private_hub",
+  "errors": [],
+  "failure": "RuntimeError('HOLD actual_private_hub')",
+  "last_observation": {
+    "boot": {
+      "actualPackAdoption": {
+        "actualBytes": 261162804,
+        "actualExternalRefDropped": true,
+        "actualHeapOrRSSMeasured": false,
+        "actualPackPreloadQueueUsed": false,
+        "actualPath": "frontier-r214-native-playable-private-b8dbaf33b4758a25ec0308c776a0a2d1825cbd09a3444a0375ad414464a7d1d5.pck",
+        "actualSameBackingBuffer": true,
+        "actualWasmVerifiedBeforePack": true,
+        "schema": "vc-r179-exclusive-verified-mainpack/1"
+      },
+      "booted": true,
+      "schema": "vc-r216-native-only-private-visual-readback/1"
+    },
+    "canvas": {
+      "actualGL": {
+        "drawingBuffer": [
+          1168,
+          540
+        ],
+        "notLost": true
+      },
+      "backing": [
+        1168,
+        540
+      ],
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "visible": true
+    },
+    "draw": {
+      "age": 55.400000005960464,
+      "count": 62784,
+      "method": "drawArrays"
+    },
+    "duel": null,
+    "duelAge": null,
+    "events": [],
+    "oldFour": true,
+    "oldParallel": false,
+    "oldSix": false,
+    "route": {
+      "buttons": [],
+      "current_count": 4,
+      "epoch": 0,
+      "native_canvas_only": true,
+      "native_duel_command_host": false,
+      "native_observed_ms": 96032,
+      "pending": false,
+      "private": true,
+      "public": false,
+      "published_browser_ms": 99715.29999999702,
+      "scene_instance": "177368728855",
+      "schema": "vc-r209-private-native-duel-route/1",
+      "sequence": 178,
+      "state": "hub",
+      "view_script": "res://frontier_r51_spacing_view.gd",
+      "viewport": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "web_admission": [
+        2,
+        4
+      ]
+    },
+    "routeAge": 302.90000000596046,
+    "sw": false
+  },
+  "pack_sha256": "b8dbaf33b4758a25ec0308c776a0a2d1825cbd09a3444a0375ad414464a7d1d5",
+  "pass": false,
+  "physical_phone": false,
+  "private": true,
+  "public": false,
+  "receipts": {},
+  "requests": [],
+  "responses": [
+    {
+      "bytes": "2995",
+      "status": 200,
+      "url": "http://127.0.0.1:33135/frontier-four-r216-native-playable-private.html"
+    },
+    {
+      "bytes": "21443",
+      "status": 200,
+      "url": "http://127.0.0.1:33135/frontier-r214-native-playable-private.png"
+    },
+    {
+      "bytes": "8676",
+      "status": 200,
+      "url": "http://127.0.0.1:33135/runtime/native-only-boot.mjs"
+    },
+    {
+      "bytes": "317036",
+      "status": 200,
+      "url": "http://127.0.0.1:33135/frontier-r214-native-playable-private.js"
+    },
+    {
+      "bytes": "3994",
+      "status": 200,
+      "url": "http://127.0.0.1:33135/runtime/r161-canvas-budget.mjs"
+    },
+    {
+      "bytes": "26113",
+      "status": 200,
+      "url": "http://127.0.0.1:33135/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:33135/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "3818",
+      "status": 200,
+      "url": "http://127.0.0.1:33135/native-only-manifest.json"
+    },
+    {
+      "bytes": "26113",
+      "status": 200,
+      "url": "http://127.0.0.1:33135/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:33135/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "3612",
+      "status": 200,
+      "url": "http://127.0.0.1:33135/runtime/wait-current-four-native-aim-r90.mjs"
+    },
+    {
+      "bytes": "3994",
+      "status": 200,
+      "url": "http://127.0.0.1:33135/runtime/r161-canvas-budget.mjs"
+    },
+    {
+      "bytes": "37700666",
+      "status": 200,
+      "url": "http://127.0.0.1:33135/frontier-r214-native-playable-private.wasm"
+    },
+    {
+      "bytes": "261162804",
+      "status": 200,
+      "url": "http://127.0.0.1:33135/frontier-r214-native-playable-private-b8dbaf33b4758a25ec0308c776a0a2d1825cbd09a3444a0375ad414464a7d1d5.pck"
+    }
+  ],
+  "schema": "vc-r216-actual-private-two-player-native-touch-play/1",
+  "stage_sha256": "273e3ac4cfe8512388eac43b9befe428544a0a3247fe1d61d0fe8b174f535e07"
+}

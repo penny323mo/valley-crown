@@ -1,0 +1,60 @@
+{
+  "schema": "vc-r198-native-original-dressed-stone-source-overlay/1",
+  "status": "SOURCE_ONLY_NOT_IMPORTED_OR_RUNTIME",
+  "base_file": "/workspace/scratch/539b1a9434de/vc-r196-integrated-field-roof-wool-helmet-private-source/project/frontier_r82_native_architecture.gd",
+  "base_sha256": "b1b81ad2664ae33ffe080dbf31dfb7ce29202d55ff046911257304e3ec045bf5",
+  "replace_file": "/workspace/scratch/539b1a9434de/vc-r198-native-dressed-stone-original-2k-prep/frontier_r82_native_architecture.gd",
+  "replace_sha256": "ef9326f697fde9830495cf6b6c5d3b0693a8823ad3eb094b371cce74c1c4ec39",
+  "add_assets": [
+    {
+      "key": "r198_dressed_normal",
+      "from": "/workspace/scratch/539b1a9434de/vc-r82-prep/clay-roof-castle-materials/official-2k/medieval_blocks_03_nor_gl_2k.jpg",
+      "to": "art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin",
+      "sha256": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe",
+      "bytes": 5073770,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "license": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_03/medieval_blocks_03_nor_gl_2k.jpg",
+      "no_upscale_or_derivation": true,
+      "prior_derived_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5"
+    },
+    {
+      "key": "r198_dressed_arm",
+      "from": "/workspace/scratch/539b1a9434de/vc-r82-prep/clay-roof-castle-materials/official-2k/medieval_blocks_03_arm_2k.jpg",
+      "to": "art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin",
+      "sha256": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c",
+      "bytes": 2286192,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "license": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_03/medieval_blocks_03_arm_2k.jpg",
+      "no_upscale_or_derivation": true,
+      "prior_derived_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a"
+    }
+  ],
+  "add_credit": {
+    "from": "/workspace/scratch/539b1a9434de/vc-r198-native-dressed-stone-original-2k-prep/R198-ORIGINAL-DRESSED-STONE-CC0.json",
+    "to": "art/native-r82-architecture/R198-ORIGINAL-DRESSED-STONE-CC0.json",
+    "sha256": "dd8cb3c5f563b3601e8ce968e4265da53a67bf1430d40cffab59d7131c290bfd"
+  },
+  "native_current_prior_actual_r188_receipt_sha256": "d4135d65854e6bd432154af9bfd7e9daf5ce7917dc6d717b382ce4db17cdf697",
+  "actual_prior_role": {
+    "node": "body_dressed",
+    "triangles": 6702,
+    "diffuse": 2048,
+    "normal": 1024,
+    "arm": 1024,
+    "native_repeats_after": 0.884376309275783,
+    "estimated_logical_photo_tile_pixels_after": 31.3128103974031
+  },
+  "source_2k_diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+  "new_raw_bytes": 7359962,
+  "scope": "only actual current visible own R78 dressed role; no geometry/UV/shadow/gameplay change; staged once actual frame; original source unavailable means explicit prior exact derivative fallback, not fabricated texture. Other roles/paid consumers unchanged. Actual diffuse already 2K; improvement is 4x texel count in two auxiliary maps, not a 2K diffuse upgrade. At 31 logical px per tile actual visible improvement remains unverified."
+}

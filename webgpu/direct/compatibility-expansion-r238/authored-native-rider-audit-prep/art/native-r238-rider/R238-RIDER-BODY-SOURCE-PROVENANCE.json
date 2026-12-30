@@ -1,0 +1,46 @@
+{
+  "schema": "vc-r238-exact-original-rider-body-only-source/1",
+  "original_current_role_sha256": "2af196b0bd7775c2480ba8a768876b9707c07766a9638fa2649224ae64078c7a",
+  "original_source_artist": "Vinish.dev",
+  "original_model": "https://vinish-models.pages.dev/knights/man-at-arms.glb",
+  "creator_page": "https://vinish.dev/free-3d-models/knights",
+  "license": "CC BY4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "original_authorized_role_license_closure_sha256": "afbc5969d40a3c6da1a78c46342961919b5e3f6ace8b218d92af625f751dea47",
+  "original_native_rider_credits_sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+  "modification": "Remove exactly 206 disconnected rigid right-hand weapon triangles from rendered index stream for use with original native lance. All other source vertices, normals, UV, weights, skin, animation clips, material and original texture arrays unchanged. No new mesh anatomy or authored seated clip. Original unused index bytes retained as archive in glTF bin.",
+  "original_triangles": 6199,
+  "rendered_body_triangles": 5993,
+  "removed_triangle_ranges_inclusive": [
+    [
+      3265,
+      3422
+    ],
+    [
+      6151,
+      6198
+    ]
+  ],
+  "retained_vertex_count": 12346,
+  "removed_weapon_vertex_count": 618,
+  "weapon_body_vertices_disjoint": true,
+  "all_removed_weapon_vertices_rigid_right_hand": true,
+  "skin_joint_count": 17,
+  "all_original_nonindex_buffer_bytes_unchanged": true,
+  "source_old_index_bytes_retained": true,
+  "source_original_former_weapon_axis_in_source_hand_rest": [
+    0.5853846073150635,
+    0.8060118556022644,
+    0.0875774547457695
+  ],
+  "source_original_former_weapon_axis_distance_to_joint": 0.013848529923597228,
+  "native_scale_589_radial_offset": 0.008156784124998767,
+  "native_lance_shaft_radius_from_original_source": 0.017,
+  "original_former_weapon_axis_align_still_requires_actual_native_hand_visual_contact": true,
+  "output_sha256": "ccc9a788d52d7df647839b5eade88b84899f850ad123cb2727b16779ae84bf96",
+  "output_bytes": 1528392,
+  "actual_import": false,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "public": false
+}

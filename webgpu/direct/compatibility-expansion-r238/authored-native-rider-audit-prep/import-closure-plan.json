@@ -1,0 +1,70 @@
+{
+  "schema": "vc-r238-rider-import-closure-plan-not-executed/1",
+  "source_sha256": "ccc9a788d52d7df647839b5eade88b84899f850ad123cb2727b16779ae84bf96",
+  "source_maps": [
+    {
+      "source_name": "normal",
+      "encoded_sha256": "f40cd1b72bac836317c8b48711601b0ba0458e987c083395da8ae0d477893e4f",
+      "encoded_bytes": 251493,
+      "decoded_mode": "RGB",
+      "decoded_dimensions": [
+        512,
+        512
+      ],
+      "decoded_pixel_sha256": "63fb9f446edda7381f8d253704b9de4d46636cae88a206ff77d88c3f264d4038",
+      "predicted_source_png": "art/native-r238-rider/warden-rider-body-only_normal.png",
+      "predicted_import_sidecar": "art/native-r238-rider/warden-rider-body-only_normal.png.import",
+      "predicted_cache_ctex": ".godot/imported/warden-rider-body-only_normal.png-2f6759bd6308a5faa5e777161bef703f.ctex",
+      "predicted_cache_md5": ".godot/imported/warden-rider-body-only_normal.png-2f6759bd6308a5faa5e777161bef703f.md5"
+    },
+    {
+      "source_name": "base",
+      "encoded_sha256": "1e7d0e33fee32b16c630f9528c965acc6ac003e43d8830c310ce5969ed13697d",
+      "encoded_bytes": 241485,
+      "decoded_mode": "RGBA",
+      "decoded_dimensions": [
+        512,
+        512
+      ],
+      "decoded_pixel_sha256": "cd5dc2f5aca25b366daf6518091f0033e0acbe1fb64e305c139a16829698ad65",
+      "predicted_source_png": "art/native-r238-rider/warden-rider-body-only_base.png",
+      "predicted_import_sidecar": "art/native-r238-rider/warden-rider-body-only_base.png.import",
+      "predicted_cache_ctex": ".godot/imported/warden-rider-body-only_base.png-92bc3a1894ab1692583119e71afa4882.ctex",
+      "predicted_cache_md5": ".godot/imported/warden-rider-body-only_base.png-92bc3a1894ab1692583119e71afa4882.md5"
+    },
+    {
+      "source_name": "metal-rough",
+      "encoded_sha256": "a3c3d0b01b5e8cf57c74bd54b96d754885674232bed616ec63462496007cd792",
+      "encoded_bytes": 1541,
+      "decoded_mode": "RGB",
+      "decoded_dimensions": [
+        512,
+        512
+      ],
+      "decoded_pixel_sha256": "f555fe144a375ac480a3bc56b8edb3248d6fc7df8d4ce4baee0a083e7d85e009",
+      "predicted_source_png": "art/native-r238-rider/warden-rider-body-only_metal-rough.png",
+      "predicted_import_sidecar": "art/native-r238-rider/warden-rider-body-only_metal-rough.png.import",
+      "predicted_cache_ctex": ".godot/imported/warden-rider-body-only_metal-rough.png-4acc628c3d00f7eb557762cdc4589dd3.ctex",
+      "predicted_cache_md5": ".godot/imported/warden-rider-body-only_metal-rough.png-4acc628c3d00f7eb557762cdc4589dd3.md5"
+    },
+    {
+      "source_name": "ExactNativeWardenAtlas",
+      "encoded_sha256": "ae3f92e6e47b3c67f3d3dc0a9fcbc6587552f0c31872195771ecc10325d0d441",
+      "encoded_bytes": 236935,
+      "decoded_mode": "RGBA",
+      "decoded_dimensions": [
+        512,
+        512
+      ],
+      "decoded_pixel_sha256": "68e5ff55ea10f0a4f999915cf71f4e93d29b38cd383a9e53e30e22b26a1e0a6f",
+      "predicted_source_png": "art/native-r238-rider/warden-rider-body-only_ExactNativeWardenAtlas.png",
+      "predicted_import_sidecar": "art/native-r238-rider/warden-rider-body-only_ExactNativeWardenAtlas.png.import",
+      "predicted_cache_ctex": ".godot/imported/warden-rider-body-only_ExactNativeWardenAtlas.png-fcccedd9917938e6685e7ba6864113dd.ctex",
+      "predicted_cache_md5": ".godot/imported/warden-rider-body-only_ExactNativeWardenAtlas.png-fcccedd9917938e6685e7ba6864113dd.md5"
+    }
+  ],
+  "predicted_glb_sidecar": "art/native-r238-rider/warden-rider-body-only.glb.import",
+  "predicted_glb_scene": ".godot/imported/warden-rider-body-only.glb-0c58a238e3f64ea01bd293cfce50b340.scn",
+  "predicted_glb_md5": ".godot/imported/warden-rider-body-only.glb-0c58a238e3f64ea01bd293cfce50b340.md5",
+  "expected_importer_note": "Godot may not extract unreferenced original base image. Actual importer output must enumerate exact embedded source images, remaps, UID and validate old cache unchanged; do not require fabricated count or accept wrong path/texture. Actual native skeleton/mesh material and skin pose required before use."
+}

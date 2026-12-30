@@ -1,0 +1,33 @@
+{
+  "actual_browser": false,
+  "actual_engine_version": "4.6.3.stable.official.7d41c59c4",
+  "actual_exit": 0,
+  "actual_import_pass": false,
+  "actual_native": false,
+  "actual_new_files": {
+    "frontier_r212_native_keep_logistics.gd.uid": "680cd71cfc1954b4871d97e95ac87d174a54aeddf53edf2e0935875dab60d499",
+    "frontier_r220_native_sky_ibl.gd.uid": "172bbc21a2e4d762205e0bd8359d0dc9fd9cc4a691c4c1ab48f64c491178a84a",
+    "frontier_r220_native_sky_ibl.gdshader.uid": "ccaf2d68a6b8c8def854a1234feda26c16beff5d90e8102933ef5372f092adf0"
+  },
+  "actual_source_receipt_sha256": "ba02053e263d65d9cb94017ad9603bdecdbe7e67118afd4bf5b420e5578fd681",
+  "candidate_overlay_receipt_sha256": "38f31112c689c3c7b3e330eab5663b898b56870e1c483a596778c49de6666c8a",
+  "changed_existing": {
+    ".godot/editor/filesystem_cache10": {
+      "after": "01e336cc23f0dee9f22861a7acc9e1e72d74dd90fd7d00c6d66b4191c3528e7a",
+      "before": "c762f758bef7d02b159ff4c6223b52cc23e7b253203b13f34b1b67cffd4bd14d"
+    },
+    ".godot/uid_cache.bin": {
+      "after": "94d04ac11e52a54c02371e0edadac15fb142443eb1a8e7352066b65d5b5fb44a",
+      "before": "7ffbdd4d9d000a3087de7fc2a71215328f0d4f6dc1a96bd978d553849ae2272f"
+    }
+  },
+  "full_files_sha256": "b8a1b208a52b7e6fdf99e5e6a65cd7bca0856cd00450f897846f4e6d24fd74c1",
+  "import_files_sha256": "692fa62942367b391ceb8af7af24e3d8e1ee5ffbd8f79b031861dc77a01558fa",
+  "original_R214_unchanged": true,
+  "prior_R223_hold_preserved": "5c563ca998256a5e640d8059bcfcc0f9e0a478e4fd466141c21b9a29317ecdf8",
+  "public": false,
+  "raw_sha256": "98a6667037d992d66bbe3e67a1b713443afc7a5dbac4ecf53b5209dbc510574d",
+  "reason": "Godot parse error: Cannot infer the type of \"screen\" variable because the value does not have a set type. frontier_r212_native_keep_logistics.gd:151, dependent r51 compile failure",
+  "schema": "vc-r228-native-import-actual-hold/1",
+  "source_files_sha256": "e620c63661180a4f415d6a8d328395202e062a2fd76c9fd561d0f90dcff0a512"
+}

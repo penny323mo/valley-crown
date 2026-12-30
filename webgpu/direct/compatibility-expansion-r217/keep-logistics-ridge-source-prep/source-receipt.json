@@ -1,0 +1,54 @@
+{
+  "R214_router_other_paths_untouched": true,
+  "actual_base_import": true,
+  "actual_expected_new_source_sidecars": [
+    "frontier_r212_native_keep_logistics.gd.uid"
+  ],
+  "actual_native": false,
+  "actual_new_import": false,
+  "actual_new_raw_bytes": 0,
+  "actual_raster": false,
+  "base": "/workspace/scratch/539b1a9434de/vc-r214-integrated-private-source/project",
+  "base_actual_import_receipt_sha256": "cdd21ca22b9761ffb5c901fa7e27b838a8bcdbade00423b80d964d08d4f92600",
+  "base_full_files_sha256": "7ece37d57633174de35c719da29dc4b25d4fbfb5580b53edc55486869d1c0dfc",
+  "base_import_files_sha256": "692fa62942367b391ceb8af7af24e3d8e1ee5ffbd8f79b031861dc77a01558fa",
+  "base_source_files_sha256": "7b23ca673b3bbf1a75f3c99db0e84c22b4b06598f322060f53ec03eeb956b008",
+  "base_source_receipt_sha256": "ab203b958ab66d1485d193233d5d798d5866baf173156669d01d2628a225b48e",
+  "changed_source": {
+    "frontier_r134_existing_r50_ridges.gd": {
+      "after": "0affd7b93ea07d3151fc777b7d0e3e9006af7d002e64d39386cb57132ec5d327",
+      "before": "5ad7b86b011cd074d93dfc55697f2235c0447f9de2f66a86d50dd299abeefbe7",
+      "bytes": 22083,
+      "from": "vc-r213-native-ridge-authentic-outcrop-prep/frontier_r134_existing_r50_ridges.final.gd"
+    },
+    "frontier_r212_native_keep_logistics.gd": {
+      "after": "a855709e96e216c33c898e0f143c1ad16d80331840bb708f27e5ff57ddda2517",
+      "before": null,
+      "bytes": 14840,
+      "from": "vc-r212-native-owned-keep-logistics-prep/frontier_r212_native_keep_logistics.gd"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "9cd6e5b65bef6b804048abe1b370d069f2f3deff66169f2d42e985f1dce9b4f6",
+      "before": "0f2e2e267774021983abbf392dff9354359408afb4754f4a38d8d14482ca97cd",
+      "bytes": 72173,
+      "from": "vc-r217-keep-logistics-ridge-source-prep/frontier_r51_spacing_view.gd"
+    }
+  },
+  "expected_import_files_sha256": "692fa62942367b391ceb8af7af24e3d8e1ee5ffbd8f79b031861dc77a01558fa",
+  "expected_postimport_import_count": 796,
+  "expected_postimport_source_count": 2588,
+  "expected_pre_import_full_count": 3471,
+  "expected_pre_import_full_files_sha256": "6ef5c44a2febdb0d8fa71fc1636ffb6c585923a263d0cd72c65f8e4e76b84db4",
+  "expected_pre_import_import_count": 796,
+  "expected_pre_import_source_count": 2587,
+  "expected_source_files_sha256": "c75360e87dce222e201d313ab329153422dce45ce53920803e003f3b15cd4802",
+  "new_immutable_raw": {},
+  "public": false,
+  "schema": "vc-r217-native-keep-logistics-ridge-source-only-integration/1",
+  "scope": "R212 actual owned keep logistics props and R213 currently explored existing blocked ridge natural rocks. No new binary assets/import textures or native game/query/placement/fog changes. Two source triangles caps608 props /4080 ridge. Previously imported R205/R208/R207 retained. Future actual new R212 .gd UID predicted only; no fake UID or native/raster claims. Exact R214 base source remains untouched.",
+  "source_component_receipt_pins": {
+    "vc-r212-native-owned-keep-logistics-prep/receipt.json": "4b43b9602b0eba97ccc44488da9e0980024482333dc14a83332b5c42a60c85b1",
+    "vc-r213-native-ridge-authentic-outcrop-prep/final-receipt.json": "b6929f03d781b3bf86d106a1901af1f32fc21b02cdf9a53922f6fc69e3db479d"
+  },
+  "view_anchors_exact_inverse_verifies_R214_R210_view_unchanged": true
+}

@@ -1,0 +1,175 @@
+{
+  "schema": "vc-r251-actual-physical-native-loaded-order-independent-post-audit/1",
+  "raw_original_receipt_sha256": "48c42487a38f546b8ec1922fab8fbdbbf1f40c1f47ff376fc4fa018cb2e1cb29",
+  "original_harness_status": "HOLD exact arrival polling predicate; retained original false aggregate",
+  "actual_independent_physical_order_progress_verified": true,
+  "actual_same_model": "-9223371816922249866",
+  "actual_route_epoch": 1,
+  "actual_selected_actor": 3,
+  "actual_trusted_touch": [
+    {
+      "actualDomHit": true,
+      "aimAge": 650,
+      "aimCell": [
+        55,
+        -4
+      ],
+      "aimEpoch": 1,
+      "aimModel": "-9223371816922249866",
+      "aimMoveKind": "loaded_manual",
+      "aimSelectionActor": null,
+      "aimSequence": 26,
+      "duelAge": 2053.5999999940395,
+      "model": "-9223371816922249866",
+      "point": [
+        484.55096435546875,
+        297.2667541503906
+      ],
+      "pointerType": "touch",
+      "routeAge": 670,
+      "routeEpoch": 1,
+      "routeSequence": 12,
+      "target": "canvas",
+      "trusted": true,
+      "type": "pointerdown"
+    },
+    {
+      "actualDomHit": true,
+      "aimAge": 0.5,
+      "aimCell": [
+        55,
+        -4
+      ],
+      "aimEpoch": 1,
+      "aimModel": "-9223371816922249866",
+      "aimMoveKind": "loaded_manual",
+      "aimSelectionActor": null,
+      "aimSequence": 27,
+      "duelAge": 2065.2000000029802,
+      "model": "-9223371816922249866",
+      "point": [
+        484.55096435546875,
+        297.2667541503906
+      ],
+      "pointerType": "touch",
+      "routeAge": 681.6000000089407,
+      "routeEpoch": 1,
+      "routeSequence": 12,
+      "target": "canvas",
+      "trusted": true,
+      "type": "pointerup"
+    }
+  ],
+  "actual_native_order_acceptance": {
+    "actual_candidate_matched": true,
+    "actual_cell": [
+      55,
+      -4
+    ],
+    "actual_current_context_clear": true,
+    "actual_loaded_cargo_provenance_preserved": true,
+    "actual_model_instance": "-9223371816922249866",
+    "actual_native_move_kind": "loaded_manual",
+    "actual_native_order_accepted": true,
+    "actual_same_down_candidate": true,
+    "actual_screen": [
+      484.550964355469,
+      297.266754150391
+    ],
+    "after": {
+      "cargo": 8,
+      "cargo_material": 1,
+      "cell": [
+        51,
+        -4
+      ],
+      "goal": [
+        55,
+        -4
+      ],
+      "id": 3,
+      "mode": "move"
+    },
+    "before": {
+      "cargo": 8,
+      "cargo_material": 1,
+      "cell": [
+        51,
+        -4
+      ],
+      "goal": [
+        58,
+        0
+      ],
+      "id": 3,
+      "mode": "gather"
+    },
+    "canceled": false,
+    "candidate_sequence": 27,
+    "down": false,
+    "hold_reason": "",
+    "index": 0,
+    "kind": "ground_move",
+    "native_candidate_age_ms": 8,
+    "native_event_ms": 46187,
+    "native_tick": 43,
+    "route_epoch": 1
+  },
+  "actual_cell_changed": {
+    "cargo": 8,
+    "cargo_material": 1,
+    "cell": [
+      52,
+      -4
+    ],
+    "mode": "move",
+    "tick": 45
+  },
+  "actual_native_target_arrival_signal": {
+    "actor": 3,
+    "actual_exact_accepted_target_cell": true,
+    "actual_loaded_cargo_provenance_preserved": true,
+    "actual_mode_transition_to_delivery_not_arrival_assumption": true,
+    "actual_native_waypoint_stopped_signal": true,
+    "cargo": 8,
+    "cargo_material": 1,
+    "cell": [
+      55,
+      -4
+    ],
+    "native_tick": 50
+  },
+  "actual_same_cargo_native_deposit_signal": {
+    "actor": 3,
+    "actual_current_visible_cell": [
+      58,
+      0
+    ],
+    "actual_native_resource_deposited_signal": true,
+    "actual_target_arrival_inferred": false,
+    "amount": 8,
+    "kind": 1,
+    "native_tick": 62,
+    "owner": 0
+  },
+  "actual_post_capture_repeated_same_signals": true,
+  "actual_screenshot": {
+    "actual_browser_pixels": true,
+    "exact_image_tick_not_observed": true,
+    "native_tick_bracket": [
+      158,
+      178
+    ],
+    "path": "actual-r251-native-two-player-play.png",
+    "qualified": true,
+    "raster": [
+      1168,
+      540
+    ],
+    "sha256": "5b708943cb54db3e6b38a670f96de178d7f22743b9d43e71f7d6b4d751d6afab"
+  },
+  "actual_independent_current_hud": true,
+  "actual_native_phone": false,
+  "public": false,
+  "scope": "actual already recorded physical browser current native input/order/cell/waypoint/direct deposit signals exact; independent receipt audit, original automated aggregate timeout unchanged; not device-hardware performance proof; no new run"
+}

@@ -1,0 +1,110 @@
+{
+  "actual_artifact_transfer_mode": "same_filesystem_hardlink",
+  "actual_export_sha256": "3112b11f6c06a8d9b271a70660dd4d51107ce45e9978036d1e19b40f22764309",
+  "actual_native_art_proof_kind": "prior actual R229 native paid horse and worker leather source proof only; prior R204 material lineage; no current R243 native/Web/raster proof",
+  "actual_native_art_proof_sha256": "48844e07513f7bc0991aafc7861dec9cf9afa73ab3be8c990c97d013b325e775",
+  "actual_split_output_location_sha256": "2f1355a4a0ff85b62ada8f3c2d3c6766f40a5579e897cccfaf3135b979cbb1b9",
+  "browser": false,
+  "entry": "frontier-four-r243-native-playable-private.html",
+  "files": {
+    "frontier-four-r243-native-playable-private.html": {
+      "bytes": 2995,
+      "sha256": "286e7810bd26a2359f363938227db10dc6f656676f14c073a619a4c5a4c79452"
+    },
+    "frontier-r243-native-playable-private-fc48896b217386af213138d194b388e2408b62ebc1551fa61023f5ef72c358ac.pck": {
+      "bytes": 265279748,
+      "sha256": "fc48896b217386af213138d194b388e2408b62ebc1551fa61023f5ef72c358ac"
+    },
+    "frontier-r243-native-playable-private.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-r243-native-playable-private.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-r243-native-playable-private.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-r243-native-playable-private.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-r243-native-playable-private.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-r243-native-playable-private.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-r243-native-playable-private.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "native-only-manifest.json": {
+      "bytes": 4269,
+      "sha256": "495b5e3610e558843f9d665cc96181431f8fc5ae3c79bca00c91fffc8f72e252"
+    },
+    "passive-host-source.json": {
+      "bytes": 353,
+      "sha256": "94a94ce0b048f254f63b77026c1d2de071e9609e3b51d69445e7b6e64024710b"
+    },
+    "runtime/native-only-boot.mjs": {
+      "bytes": 7483,
+      "sha256": "a58ef3c9c713f9e52b55fc693000360facd05c3e7d5330b71521f2af26a78d83"
+    },
+    "runtime/r161-canvas-budget.mjs": {
+      "bytes": 3994,
+      "sha256": "99d2f6d1af1efbf50d8b9b44ef03fbc3064f16e54a4e545aab963c001c3ba454"
+    },
+    "runtime/r65-frame-attest.mjs": {
+      "bytes": 2736,
+      "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf"
+    },
+    "runtime/r83-startup-admission.mjs": {
+      "bytes": 26113,
+      "sha256": "fbb89349d933b6ec37f9c0fe51b45850fd7f8c5636c5cd9922a5a592a7d835fd"
+    },
+    "runtime/wait-current-four-native-aim-r90.mjs": {
+      "bytes": 3612,
+      "sha256": "fedeed74bf14d92be6f9be7fe1df1c41576665faef60706d165fd5263a5f950f"
+    }
+  },
+  "manifest_sha256": "495b5e3610e558843f9d665cc96181431f8fc5ae3c79bca00c91fffc8f72e252",
+  "native_observation_pair": {
+    "actual_R243_current_horse_source_verified": false,
+    "actual_R243_current_worker_leather_verified": false,
+    "actual_current_ground_shaders_packed": {
+      "frontier_v14_civic_product_district_ground.gdshader": {
+        "bytes": 47733,
+        "sha256": "8b909bf9b27d2d09ca765b6d9f5981b7785c70c39b26ee6508675261f2586c09"
+      },
+      "frontier_v14_civic_product_ground.gdshader": {
+        "bytes": 41637,
+        "sha256": "51d515c373a1611d0a3faeed94d26e6fbd682d1d2202b0a3dc94573dd588ec85"
+      },
+      "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+        "bytes": 54610,
+        "sha256": "3ad12d57b6aed5e136c60e33656bccdbff37f87fe543f8983021aa01eaeaa53e"
+      }
+    },
+    "actual_current_r243_web_raster_verified": false,
+    "actual_current_raster_verified": false,
+    "actual_current_web_verified": false,
+    "actual_prior_R229_paid_horse_native_proof_sha256": "48844e07513f7bc0991aafc7861dec9cf9afa73ab3be8c990c97d013b325e775",
+    "actual_prior_R229_worker_leather_native_proof_sha256": "e2300b0ff4ba36eb6f29a34ea096dec7ef91abf01a42c87f246e77cb0dc2bd71",
+    "prior_R150_actual_opening_receipt_sha256": "c49ff6fc66a40c6e773951d065df8a2f16207a294c1aa00041fc522cef0061b3",
+    "prior_R150_practical_close_scout_order": true,
+    "prior_R150_ridge_raster_pass": false,
+    "prior_R160_native_five_role_log_sha256": "55e9d7466102b614724019f5ba3a10c0097b53863b0b7e2c0a4167bc71bb66b4",
+    "prior_R204_native_material_proof_sha256": "22e6cd0c66f829a4d85d96a9706c8ebd9d289162ada38fb48310085cef76692a",
+    "quality_admitted": false
+  },
+  "native_only_private": true,
+  "pack_sha256": "fc48896b217386af213138d194b388e2408b62ebc1551fa61023f5ef72c358ac",
+  "private": true,
+  "public": false,
+  "schema": "vc-r243-native-only-stage-receipt/1"
+}

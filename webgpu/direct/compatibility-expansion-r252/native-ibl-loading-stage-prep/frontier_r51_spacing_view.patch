@@ -1,0 +1,138 @@
+--- frontier_r51_spacing_view.gd
++++ frontier_r51_spacing_view.gd
+@@ -373,6 +373,79 @@
+ # R220 genuine native static hemispherical radiance. Default off.
+ const R220SkyIBL=preload("res://frontier_r220_native_sky_ibl.gd")
+ var r220_ibl=R220SkyIBL.new()
++# R252 optional bounded genuine first loading frame. No additional 3D world,
++# renderer, gameplay model or synthetic GPU work. Original title stays 2D.
++const R252_LOAD_LIMIT_MS:=1500
++var r252_loading:=false
++var r252_load_model:int=0
++var r252_load_world:int=0
++var r252_load_started:int=0
++var r252_load_backing:=Vector2i.ZERO
++var r252_load_layer:CanvasLayer
++var r252_load_receipt:Dictionary={}
++func _r252_prepare_fresh_loading()->bool:
++	if not R220SkyIBL.loading_requested():return false
++	var backing:Vector2i=_r126_actual_canvas_backing()
++	var b:Dictionary=R161NativeQuality.read_canvas()
++	var ok:bool=_r126_quality_enabled() and R161NativeQuality.enabled() and r161_high_requested and bool(r126_quality_receipt.get("actual_canvas_budget_admitted",false)) and b.get("schema","")=="vc-r161-native-canvas-budget/1" and int(b.get("activePointerCount",-1))==0 and not b.get("pendingResize",true) and r174_quality_model==sim.get_instance_id() and r174_quality_backing==backing and is_equal_approx(r174_stage_cap,1.)
++	# Source bridge stays native-only: current transition flag will fence all
++	# existing native scope/JS input while actual fresh draw is awaited.
++	if is_instance_valid(spacing_render_bridge) and (spacing_render_bridge.transition_state!="native" or spacing_render_bridge.transition_changed_process):ok=false
++	r252_load_receipt={"schema":"vc-r252-native-fresh-loading-ibl/1","actual_requested":true,"actual_loading_mount_attempted":true,"actual_process_off_before_mount":not is_processing(),"actual_tick_before_mount":sim.ticks,"actual_backing":[backing.x,backing.y],"actual_same_native_environment_requested":false,"actual_native_postdraw_seen":false,"actual_gpu_completion_verified":false,"actual_raster_verified":false,"actual_phone_verified":false,"actual_original_active_battle_stability_unchanged":true,"actual_no_new_3d_viewport":true}
++	if not r220_ibl.try_loading(self,backing,ok):
++		r252_load_receipt["actual_reason"]=r220_ibl.reason;return false
++	r252_load_model=sim.get_instance_id();r252_load_world=world.get_instance_id();r252_load_backing=backing;r252_load_started=Time.get_ticks_msec();r252_loading=true
++	r252_load_receipt["actual_same_native_environment_requested"]=true
++	r252_load_receipt["actual_model_instance"]=str(r252_load_model)
++	# Keep the already disabled original simulator off for exactly this
++	# bounded first genuine render. No active game/clicks until completion.
++	transition_pending=true
++	get_viewport().gui_disable_input=true
++	r252_load_layer=CanvasLayer.new();r252_load_layer.name="R252NativeLightLoading";r252_load_layer.layer=127;add_child(r252_load_layer)
++	var panel:=ColorRect.new();panel.color=Color(0.035,0.06,0.05,.72);panel.mouse_filter=Control.MOUSE_FILTER_STOP;r252_load_layer.add_child(panel);panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
++	var text:=Label.new();text.text="正在載入戰場光影…";text.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;text.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;text.add_theme_font_size_override("font_size",24);text.mouse_filter=Control.MOUSE_FILTER_IGNORE;panel.add_child(text);text.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
++	RenderingServer.frame_post_draw.connect(_r252_first_actual_draw,CONNECT_ONE_SHOT)
++	get_tree().create_timer(float(R252_LOAD_LIMIT_MS)/1000.,true,false,true).timeout.connect(_r252_loading_deadline.bind(r252_load_model,r252_load_world),CONNECT_ONE_SHOT)
++	return true
++func _r252_first_actual_draw()->void:
++	if r252_loading:call_deferred("_r252_finish_loading",r252_load_model,r252_load_world,true)
++func _r252_loading_deadline(model_id:int,world_id:int)->void:
++	if r252_loading and r252_load_model==model_id and r252_load_world==world_id:_r252_finish_loading(model_id,world_id,false)
++func _r252_clear_loading()->void:
++	if RenderingServer.frame_post_draw.is_connected(_r252_first_actual_draw):RenderingServer.frame_post_draw.disconnect(_r252_first_actual_draw)
++	if is_instance_valid(r252_load_layer):
++		if r252_load_layer.get_parent()==self:remove_child(r252_load_layer)
++		r252_load_layer.queue_free()
++	r252_load_layer=null
++	if r252_loading:
++		get_viewport().gui_disable_input=false
++		transition_pending=false
++	r252_loading=false;r252_load_model=0;r252_load_world=0;r252_load_backing=Vector2i.ZERO
++func _r252_finish_loading(model_id:int,world_id:int,actual_postdraw:bool)->void:
++	if not r252_loading or model_id!=r252_load_model or world_id!=r252_load_world:return
++	var elapsed:int=Time.get_ticks_msec()-r252_load_started
++	var backing:Vector2i=r252_load_backing
++	var same_scene_model:bool=not title_active and lab_ready and sim!=null and sim.get_instance_id()==model_id and is_instance_valid(world) and world.get_instance_id()==world_id
++	var exact:bool=same_scene_model and not is_processing() and not match_paused and sim.ticks==0
++	var b:Dictionary=R161NativeQuality.read_canvas()
++	var canvas_ok:bool=b.get("schema","")=="vc-r161-native-canvas-budget/1" and int(b.get("activePointerCount",-1))==0 and not b.get("pendingResize",true) and _r126_actual_canvas_backing()==backing
++	_r252_clear_loading()
++	var current:bool=exact and SpacingScope.active_view(self)
++	var bound:bool=current and bool(r220_ibl.receipt(self).get("actual_native_environment_bound",false))
++	var accepted:bool=bound and canvas_ok and actual_postdraw and elapsed>=0 and elapsed<=R252_LOAD_LIMIT_MS
++	r252_load_receipt["actual_native_postdraw_seen"]=actual_postdraw
++	r252_load_receipt["actual_loading_elapsed_ms"]=elapsed
++	r252_load_receipt["actual_same_current_native_tick_zero"]=current
++	r252_load_receipt["actual_current_environment_kept"]=accepted
++	r252_load_receipt["actual_gpu_completion_verified"]=false
++	r252_load_receipt["actual_reason"]="actual_loading_postdraw_with_environment_bound_gpu_unverified" if accepted else "loading_hold_restore_original_environment_no_retry"
++	if not accepted:r220_ibl.loading_hold("r252_loading_postdraw_or_current_scope_held")
++	if same_scene_model:
++		# Resume original process lifecycle even if a real background/pause/
++		# resize changed eligibility during the hold; _process itself respects
++		# its original pause/orientation controls. Never start a replacement.
++		_r174_begin_stage("r252_loading_completed_standard_base" if accepted else "r252_loading_fallback_standard_base")
++		set_process(true)
+ func _r220_commit_ibl(model_id:int,backing:Vector2i)->void:
+ 	if not SpacingScope.active_view(self) or sim.get_instance_id()!=model_id or r174_quality_model!=model_id or r174_quality_backing!=backing or r174_quality_reason!="r220_ibl_deferred":
+ 		r220_ibl.cancel_queue("native_model_or_backing_changed");return
+@@ -567,6 +640,8 @@
+ 	set_process(true)
+ 
+ func _show_lab_menu():
++	_r252_clear_loading()
++	r252_load_receipt.clear()
+ 	r148_continue_busy=false;r148_last_restore.clear()
+ 	_r130_reset_lighting()
+ 	# Reset only the explicit automatic quality candidate on the fresh title.
+@@ -630,7 +705,7 @@
+ 	r86_tactical_camera_receipt=R86TacticalCamera.apply(self,true)
+ 	_r130_apply_lighting()
+ 	_r126_apply_default_render_quality()
+-	set_process(true)
++	if not _r252_prepare_fresh_loading():set_process(true)
+ 	return true
+ 
+ # Preserve existing real pause-button geometry; mount actual no-save
+@@ -795,6 +870,7 @@
+ 	var active:=SpacingScope.active_view(self)
+ 	var result:Dictionary={"schema":"vc-r51-spacing-four-readback/1","viewport":[vp.size.x,vp.size.y],"title":title_active,"transition":transition_pending or lab_new_pending,"buttons":buttons,"active":active,"paused":match_paused if active else false,"tick":sim.ticks if active else -1,"seats":sim.players.size() if active else 0,"keep_nodes":keep_views.size() if active else 0,"fog_size":sight_now.size() if active else 0,"model_bound":active,"mount":last_start,"save_mode":"manual_create_only_candidate_continue_disabled"}
+ 	# Independent manual save candidate receipt: no local key/payload/IDs.
++	if R220SkyIBL.loading_requested():result["r252_native_ibl_loading"]=r252_load_receipt.duplicate(true)
+ 	result["r118_manual_save"]={"busy":save_busy,"actual_last_ok":r118_last_manual.get("ok",false),"actual_last_tick":r118_last_manual.get("tick",-1),"actual_last_error":r118_last_manual.get("error",""),"continue_enabled":false}
+ 	result["r121_save_controls"]=r121_save_observer.snapshot(self)
+ 	if r148_continue_enabled():
+@@ -867,6 +943,7 @@
+ 	if paused and match_paused and spacing_render_bridge!=null:spacing_render_bridge._restore("native_pause_or_background")
+ 	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="手動新增存檔｜可從已核驗紀錄恢復" if r148_continue_enabled() else "手動新增存檔｜暫未開放續玩"
+ func command(action:String):
++	if r252_loading:return
+ 	if action=="r76_military_research":
+ 		r76_issue_research();return
+ 	if action=="rematch":
+@@ -929,6 +1006,7 @@
+ func external_viewport_recovery_snapshot()->Dictionary:return {}
+ func external_viewport_resume_from_bridge()->bool:return false
+ func _exit_tree():
++	_r252_clear_loading()
+ 	if RenderingServer.frame_post_draw.is_connected(_r174_quality_post_draw):RenderingServer.frame_post_draw.disconnect(_r174_quality_post_draw)
+ 	r220_ibl.reset()
+ 	_r174_reset_quality()
+@@ -978,9 +1056,13 @@
+ # One passive observation from the actual exact native root, before GUI
+ # dispatch. No event consumed, emitted or forwarded to fabricated controls.
+ func _input(event:InputEvent):
++	if r252_loading:
++		get_viewport().set_input_as_handled();return
+ 	if is_instance_valid(r123_command_trace):r123_command_trace.raw_root_input(self,event)
+ 
+ func _unhandled_input(event:InputEvent):
++	if r252_loading:
++		get_viewport().set_input_as_handled();return
+ 	if is_instance_valid(r123_command_trace):r123_command_trace.world_unhandled(self,event)
+ 	var row:Dictionary=r90_compact_aim.before_touch(self,event)
+ 	super._unhandled_input(event)

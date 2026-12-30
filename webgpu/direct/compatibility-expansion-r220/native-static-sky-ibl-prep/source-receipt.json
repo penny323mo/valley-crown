@@ -1,0 +1,34 @@
+{
+  "R217_forward_overlay_view_sha256": "9bcd7e12b1c10c250d2801ed2bd75e5be0c2b8ddc1d881e4cc89407a5e26fb96",
+  "R217_forward_source_sha256": "9cd6e5b65bef6b804048abe1b370d069f2f3deff66169f2d42e985f1dce9b4f6",
+  "actual_R197_genuine_raster_receipt_sha256": "0eeadcbc5f5032232fc3883a206994c9d1ee1fbd31ebfa83b00546efa28bd65d",
+  "actual_base_import_sha256": "cdd21ca22b9761ffb5c901fa7e27b838a8bcdbade00423b80d964d08d4f92600",
+  "actual_base_source_receipt_sha256": "ab203b958ab66d1485d193233d5d798d5866baf173156669d01d2628a225b48e",
+  "actual_base_view_sha256": "0f2e2e267774021983abbf392dff9354359408afb4754f4a38d8d14482ca97cd",
+  "actual_browser": false,
+  "actual_current_R130_original_ambient_color_energy_background_direct_sun_retained": true,
+  "actual_gpu_cubemap": false,
+  "actual_pbr_raster": false,
+  "actual_runtime": false,
+  "changed_ambient_source_to_sky_mix_025_explicit_optional": true,
+  "default_off": true,
+  "native_authority_camera_fog_material_nodes_unchanged": true,
+  "native_sky_radiance_pixels_each_face": 64,
+  "new_resource_files": {
+    "frontier_r220_native_sky_ibl.gd": "0f7214e8d2c89fdfb3adf403740f4ab89e4c34f25a48a77275956134f3fbea89",
+    "frontier_r220_native_sky_ibl.gdshader": "b6a2989fee107b1f0b232a02019058d33136f716d509d854b9ead555e9a2b4b6"
+  },
+  "new_view_sha256": "b1924000944535c2d10159ca7908e0749ac313e4a46360532e1e540e1b59d055",
+  "no_simultaneous_R210_option": true,
+  "nominal_two_cubemap_full_mip_payload_upper_bytes": 262144,
+  "official_engine_sources": [
+    "https://raw.githubusercontent.com/godotengine/godot/4.6.3-stable/drivers/gles3/rasterizer_scene_gles3.cpp",
+    "https://raw.githubusercontent.com/godotengine/godot/4.6.3-stable/drivers/gles3/shaders/scene.glsl",
+    "https://docs.godotengine.org/en/4.6/classes/class_environment.html",
+    "https://docs.godotengine.org/en/4.6/classes/class_sky.html",
+    "https://docs.godotengine.org/en/4.6/tutorials/shaders/shader_reference/sky_shader.html"
+  ],
+  "private_opt_in": "--r220-native-static-sky-ibl-private",
+  "public": false,
+  "schema": "vc-r220-native-static-hemisphere-radiance-ibl-source/1"
+}
