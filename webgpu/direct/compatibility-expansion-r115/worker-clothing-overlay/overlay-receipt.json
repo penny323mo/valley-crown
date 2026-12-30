@@ -1,0 +1,160 @@
+{
+  "schema": "vc-r115-optional-native-worker-clothing-overlay/1",
+  "source_only": true,
+  "quality_hold": true,
+  "source_plan_sha256": "1fea6170f540b9ea110100a9ae86a8155e8047263dde76581c24397bc116e5ac",
+  "replacements": [
+    {
+      "source": "vc-r115-worker-clothing-overlay/frontier_r83_native_worker_detail.gd",
+      "target": "frontier_r83_native_worker_detail.gd",
+      "old": "b5f3769cd68b741921555e06d3b23bb4c49db5e474c668047c034159ba1fe31a",
+      "new": "7493088cd430bfc91f40f56220a53fddc2a07f319ce62baafb288a7faea400c3"
+    },
+    {
+      "source": "vc-r115-worker-clothing-overlay/export_presets.cfg",
+      "target": "export_presets.cfg",
+      "old": "6f4e6342c72858212a6158516239cf76e0c4f71441675fc53f6e0c6d2c1903ae",
+      "new": "b79590a95daf493de91b04f28173ce64be1825db74e977f520b6eeea53545728"
+    }
+  ],
+  "additions": [
+    {
+      "source": "vc-r98-character-art-audit/brown_leather_albedo_2k.jpg",
+      "target": "art/native-r115-worker-clothing/brown_leather_albedo_2k.jpg.bin",
+      "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+      "bytes": 2137518
+    },
+    {
+      "source": "vc-r113-worker-clothing-source/brown-leather-normal-derived-1k.png",
+      "target": "art/native-r115-worker-clothing/brown-leather-normal-derived-1k.png.bin",
+      "sha256": "d6952c93e58ca2b5e226f34e6bee61351bf93cf0a47ec2f8d07c45f35202d3b1",
+      "bytes": 1925295
+    },
+    {
+      "source": "vc-r113-worker-clothing-source/brown-leather-rough-derived-1k.png",
+      "target": "art/native-r115-worker-clothing/brown-leather-rough-derived-1k.png.bin",
+      "sha256": "76974f412228745d78e23aff2ef62a979df2d38ebc5a9d0c66143bf1a5f99a9f",
+      "bytes": 1716924
+    },
+    {
+      "source": "vc-r113-worker-clothing-source/caban-neutral-derived-2k.png",
+      "target": "art/native-r115-worker-clothing/caban-neutral-derived-2k.png.bin",
+      "sha256": "b9ce3f2be3b03f401da6d4eb59a6c7addbb618a34fb5b5bbb28b54e1bd9b0937",
+      "bytes": 3125374
+    },
+    {
+      "source": "vc-r113-worker-clothing-source/caban_nor_gl_1k.jpg",
+      "target": "art/native-r115-worker-clothing/caban_nor_gl_1k.jpg.bin",
+      "sha256": "27cd0f98d833648c43d2c85db2e23a151b1ec2b74feaf56964a16b6c0c892f84",
+      "bytes": 616486
+    },
+    {
+      "source": "vc-r113-worker-clothing-source/caban_arm_1k.jpg",
+      "target": "art/native-r115-worker-clothing/caban_arm_1k.jpg.bin",
+      "sha256": "3b224cc489ae7ed5a5e3c2e4e3c3310ffb974e872b852f9acc12f6ad3ef17add",
+      "bytes": 1197680
+    },
+    {
+      "source": "vc-r115-worker-clothing-overlay/SOURCE-CREDITS.md",
+      "target": "art/native-r115-worker-clothing/SOURCE-CREDITS.md",
+      "sha256": "4a874239e66746c34d8325c6c5a4aa819c91950a0f2b10eb421ce1e9de1a64ab",
+      "bytes": 817
+    },
+    {
+      "source": "vc-r113-worker-clothing-source/clothing-source-plan.json",
+      "target": "art/native-r115-worker-clothing/SOURCE-RECEIPT.json",
+      "sha256": "1fea6170f540b9ea110100a9ae86a8155e8047263dde76581c24397bc116e5ac",
+      "bytes": 7292
+    }
+  ],
+  "expected": {
+    "roles": {
+      "Leather_Brown": {
+        "triangles": 1128,
+        "band": "leather",
+        "repeat": 8.490931510925293,
+        "target_repeat": 2.5,
+        "aux": "rough",
+        "scale": 0.29443177074073046
+      },
+      "Wool_Brown": {
+        "triangles": 1476,
+        "band": "wool",
+        "repeat": 15.88361930847168,
+        "target_repeat": 3.6543554650449845,
+        "aux": "arm",
+        "scale": 0.2300707032871217
+      }
+    },
+    "pins": {
+      "leather_diff": {
+        "file": "brown_leather_albedo_2k.jpg.bin",
+        "sha": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+        "bytes": 2137518,
+        "size": [
+          2048,
+          2048
+        ],
+        "png": false
+      },
+      "leather_normal": {
+        "file": "brown-leather-normal-derived-1k.png.bin",
+        "sha": "d6952c93e58ca2b5e226f34e6bee61351bf93cf0a47ec2f8d07c45f35202d3b1",
+        "bytes": 1925295,
+        "size": [
+          1024,
+          1024
+        ],
+        "png": true
+      },
+      "leather_rough": {
+        "file": "brown-leather-rough-derived-1k.png.bin",
+        "sha": "76974f412228745d78e23aff2ef62a979df2d38ebc5a9d0c66143bf1a5f99a9f",
+        "bytes": 1716924,
+        "size": [
+          1024,
+          1024
+        ],
+        "png": true
+      },
+      "wool_diff": {
+        "file": "caban-neutral-derived-2k.png.bin",
+        "sha": "b9ce3f2be3b03f401da6d4eb59a6c7addbb618a34fb5b5bbb28b54e1bd9b0937",
+        "bytes": 3125374,
+        "size": [
+          2048,
+          2043
+        ],
+        "png": true
+      },
+      "wool_normal": {
+        "file": "caban_nor_gl_1k.jpg.bin",
+        "sha": "27cd0f98d833648c43d2c85db2e23a151b1ec2b74feaf56964a16b6c0c892f84",
+        "bytes": 616486,
+        "size": [
+          1024,
+          1021
+        ],
+        "png": false
+      },
+      "wool_arm": {
+        "file": "caban_arm_1k.jpg.bin",
+        "sha": "3b224cc489ae7ed5a5e3c2e4e3c3310ffb974e872b852f9acc12f6ad3ef17add",
+        "bytes": 1197680,
+        "size": [
+          1024,
+          1021
+        ],
+        "png": false
+      }
+    },
+    "min_projected_height": 24,
+    "bounded_max_detail": 4,
+    "optional_shared_maps": 6,
+    "one_map_per_process_frame": true,
+    "only_post_native_detail": true,
+    "actual_readback": "current_onscreen_worker_rows[].r115_actual_current_optional_clothing[]",
+    "fallback": "original role on individual source/assignment error; old donor and cap/tunic unaffected",
+    "no_claim": "actual runtime, raster, phone/public not tested"
+  }
+}

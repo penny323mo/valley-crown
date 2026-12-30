@@ -1,0 +1,564 @@
+extends "res://frontier_v15_civic_crossroads_product_preview_view.gd"
+## Standalone native 4P spacing private scene, fresh-only.
+## Existing authoritative battlefield, camera, touch, selection, paid
+## command buttons, fog, simulation and AI; no old PCK default changes.
+const SpacingEntry=preload("res://frontier_r51_spacing_entry.gd")
+const SpacingScope=preload("res://frontier_r51_spacing_scope.gd")
+const SpacingSlotFence=preload("res://frontier_r51_spacing_slot_fence.gd")
+const SpacingPause=preload("res://frontier_r51_spacing_pause.gd")
+const R118Pause=preload("res://frontier_r118_spacing_manual_pause.gd")
+const R118RecordsTitle=preload("res://frontier_r118_spacing_records_title.gd")
+const R118Slot=preload("res://frontier_r118_four_manual_slot.gd")
+const R123CommandTrace=preload("res://frontier_r123_native_command_trace.gd")
+var r123_command_trace
+var r118_last_manual:Dictionary={}
+var r118_title_records:Button
+const SpacingBridge=preload("res://frontier_r83_startup_transition_bridge.gd")
+const R53Forecourt=preload("res://frontier_r53_spacing_gate_forecourt.gd")
+const R53RegionalTerrain=preload("res://frontier_v15_civic_crossroads_product_terrain.gd")
+const R67Title=preload("res://frontier_r67_native_immersive_title.gd")
+const R70BattleHUD=preload("res://frontier_r70_native_battle_hud_layout.gd")
+var r70_battle_hud
+const R70NativeHD=preload("res://frontier_r70_native_four_hd.gd")
+var r70_native_hd=R70NativeHD.new()
+const R82NativeArchitecture=preload("res://frontier_r82_native_architecture.gd")
+var r82_native_architecture=R82NativeArchitecture.new()
+const R95LeadRoof=preload("res://frontier_r95_native_lead_roof.gd")
+var r95_lead_roof=R95LeadRoof.new()
+const R83WorkerDetail=preload("res://frontier_r83_native_worker_detail.gd")
+var r83_worker_detail=R83WorkerDetail.new()
+const R78DetailedKeep=preload("res://frontier_r78_native_detailed_keep.gd")
+var r78_detailed_keep=R78DetailedKeep.new()
+const R102PrivateCivic=preload("res://frontier_r102_private_civic_precinct.gd")
+var r102_private_civic=R102PrivateCivic.new()
+const R82Environment=preload("res://frontier_r82_native_environment.gd")
+var r82_environment=R82Environment.new()
+var product_landscape
+var r53_landscape_attempted:=false
+const R86TacticalCamera=preload("res://frontier_r86_tactical_camera.gd")
+var r86_tactical_camera_receipt:Dictionary={}
+const R89Court=preload("res://frontier_r89_native_courtyard.gd")
+var r89_courtyard=R89Court.new()
+const R106Cobble=preload("res://frontier_r106_native_cobblestone.gd")
+var r106_cobblestone=R106Cobble.new()
+const R114AuthoredMarket=preload("res://frontier_r114_authored_market.gd")
+var r114_authored_market=R114AuthoredMarket.new()
+const R116MarketHD=preload("res://frontier_r116_market_hd.gd")
+var r116_market_hd=R116MarketHD.new()
+const R115MarketWitness=preload("res://frontier_r115_paid_market_witness.gd")
+var r115_paid_market_witness=R115MarketWitness.new()
+const R90CompactAim=preload("res://frontier_r90_native_compact_aim.gd")
+var r90_compact_aim=R90CompactAim.new()
+var title_new:Button
+var session_seed:=1
+var spacing_render_bridge
+var web_readback_timer:Timer
+var last_start:Dictionary={}
+var save_busy:bool=false
+var pocket_busy:bool:
+	get:return false
+
+func _ready():
+	realm_save_flow=SpacingSlotFence.new()
+	super._ready()
+	r123_command_trace=R123CommandTrace.new()
+	r123_command_trace.mount(self)
+	# No old JS API, no private storage access. Host mount has exact explicit
+	# profile AND geometry gates; absent host leaves native canvas visible.
+	if OS.has_feature("web"):
+		web_readback_timer=Timer.new()
+		web_readback_timer.process_mode=Node.PROCESS_MODE_ALWAYS
+		web_readback_timer.wait_time=.5
+		web_readback_timer.timeout.connect(_publish_web_readback)
+		add_child(web_readback_timer)
+		web_readback_timer.start()
+
+func _lab_scope()->bool:
+	return lab_ready and lab_wide and lab_count==4 and SpacingScope.model(sim) and realm_difficulty=="normal"
+
+func exact_open_pad_fallback_active()->bool:return _lab_scope() and not staff_overview
+func preview_worker_tap_scope()->bool:return exact_open_pad_fallback_active()
+# Exact actual native 4P lane only. Other modes, Three ownership, mouse,
+# context commands and multi-finger/box gesture paths retain their rules.
+func r98_native_first_touch_strict_actor()->bool:
+	return r90_compact_aim.native_surface(self) and preview_first_worker_tap_active()
+
+func _show_lab_menu():
+	r118_last_manual.clear()
+	r90_compact_aim.reset()
+	r86_tactical_camera_receipt.clear()
+	if spacing_render_bridge!=null:spacing_render_bridge._restore("native_title_requested")
+	_r53_release_landscape()
+	set_process(false)
+	lab_ready=false;title_active=true;lab_count=0;lab_wide=false;lab_new_pending=false;transition_pending=false
+	if sim!=null and sim.watchtower_fired.is_connected(on_tower_fired):sim.watchtower_fired.disconnect(on_tower_fired)
+	if is_instance_valid(world):
+		remove_child(world);world.queue_free()
+	for level in get_children():
+		if level is CanvasLayer:
+			remove_child(level);level.queue_free()
+	world=null;pause_ui=null;debrief=null;bots=null;title_screen=null
+	lab_menu=CanvasLayer.new();lab_menu.name="SpacingPrivateTitle";add_child(lab_menu)
+	# One actual native title only: licensed castle presentation, real New.
+	var title_art=R118RecordsTitle.new()
+	var controls:Dictionary=title_art.mount(lab_menu,self,locale)
+	title_new=controls.new_button
+	r118_title_records=title_art.records_button
+	lab_status=controls.status
+	title_new.pressed.connect(request_lab_new.bind(4,true))
+
+func start_lab(count:int,wide:bool)->bool:
+	if count!=4 or not wide or not title_active or transition_pending:return false
+	r118_last_manual.clear()
+	var r:=SpacingEntry.start(SpacingScope.PRESET,count,session_seed)
+	last_start={"entry":r.get("ok",false),"error":r.get("error",""),"controller":SpacingScope.controller(r.get("model"),r.get("bot")),"precinct":Precinct.ready(),"grand_controls":GrandControls.assets_ready(),"storehouse":StorehouseArt.prepare()}
+	if not last_start.entry or not last_start.controller or not last_start.precinct or not last_start.grand_controls or not last_start.storehouse:
+		if is_instance_valid(lab_status):lab_status.text="四人地圖未能建立｜未修改存檔"
+		return false
+	set_process(false)
+	if sim!=null and sim.watchtower_fired.is_connected(on_tower_fired):sim.watchtower_fired.disconnect(on_tower_fired)
+	sim=r.model;session_seed=r.seed;lab_count=4;lab_wide=true;lab_ready=true;lab_error="";realm_difficulty="normal"
+	# Build real view with old controller selection and old save UI disabled.
+	enable_bots=false
+	var ok:=rebuild_map_view("grand_estates_realm","stronghold")
+	last_start["rebuild"]=ok
+	if not ok:
+		_show_lab_menu();lab_status.text="未能重建四人戰場";return false
+	bots=r.bot;enable_bots=true
+	last_start["pause_mount"]=_mount_spacing_pause()
+	last_start["bound_controller"]=SpacingScope.controller(sim,bots)
+	last_start["view_scope"]=SpacingScope.active_view(self)
+	last_start["no_legacy_save_button"]=is_instance_valid(pause_ui) and not is_instance_valid(pause_ui.save_button)
+	if not last_start.pause_mount or not last_start.bound_controller or not last_start.view_scope or not last_start.no_legacy_save_button:
+		_show_lab_menu();lab_status.text="未能建立獨立四人控制器";return false
+	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="手動新增存檔｜暫未開放續玩"
+	# Install only after native scene + real pause controls are bound. Unknown
+	# hierarchy retains the old native layout; no actual order is replaced.
+	r70_battle_hud=R70BattleHUD.new()
+	if not r70_battle_hud.mount(self):r70_battle_hud=null
+	# New fresh camera composition uses current actual own model and HUD.
+	r86_tactical_camera_receipt=R86TacticalCamera.apply(self,true)
+	set_process(true)
+	return true
+
+# Preserve existing real pause-button geometry; mount actual no-save
+# lifecycle with visible confirmation. No hidden or fabricated commands.
+func _mount_spacing_pause()->bool:
+	if not is_instance_valid(pause_ui):return false
+	var old=pause_ui
+	var parent:=old.get_parent() as Control
+	if parent==null:return false
+	var anchors:Array=[old.open_button.anchor_left,old.open_button.anchor_top,old.open_button.anchor_right,old.open_button.anchor_bottom]
+	var offsets:Array=[old.open_button.offset_left,old.open_button.offset_top,old.open_button.offset_right,old.open_button.offset_bottom]
+	parent.remove_child(old);old.queue_free()
+	pause_ui=R118Pause.new()
+	pause_ui.mount_fresh(parent,locale,map_panel.back(false),realm_high_quality)
+	pause_ui.open_button.anchor_left=anchors[0];pause_ui.open_button.anchor_top=anchors[1];pause_ui.open_button.anchor_right=anchors[2];pause_ui.open_button.anchor_bottom=anchors[3]
+	pause_ui.open_button.offset_left=offsets[0];pause_ui.open_button.offset_top=offsets[1];pause_ui.open_button.offset_right=offsets[2];pause_ui.open_button.offset_bottom=offsets[3]
+	pause_ui.toggle_requested.connect(toggle_match_pause)
+	pause_ui.quality_requested.connect(toggle_realm_render_quality)
+	pause_ui.return_requested.connect(_request_spacing_title)
+	pause_ui.confirm_requested.connect(_confirm_spacing_title)
+	pause_ui.manual_save_requested.connect(r118_request_manual_save)
+	pause_ui.set_paused(match_paused,false)
+	return not is_instance_valid(pause_ui.save_button) and is_instance_valid(pause_ui.find_child("ReturnPocketTitle",true,false))
+
+func _request_spacing_title():
+	if SpacingScope.active_view(self) and match_paused and not save_busy and pause_ui is SpacingPause:
+		pause_ui.ask("title","返回主選單？未儲存進度不保留；已新增嘅本機存檔會保留，暫未開放續玩。")
+func _confirm_spacing_title(action:String):
+	if action=="title" and SpacingScope.active_view(self) and match_paused and not save_busy and pause_ui is SpacingPause:
+		_finish_spacing_title.call_deferred(sim.get_instance_id())
+func r118_request_manual_save():
+	if save_busy or not SpacingScope.active_view(self) or not match_paused or not pause_ui is R118Pause:return
+	save_busy=true
+	pause_ui.set_manual_busy(true)
+	r118_finish_manual_save.call_deferred(sim.get_instance_id(),sim.ticks)
+
+func r118_finish_manual_save(model_id:int,tick:int):
+	if not save_busy:return
+	var result:Dictionary={"ok":false,"error":"save_changed_boundary"}
+	if SpacingScope.active_view(self) and match_paused and sim.get_instance_id()==model_id and sim.ticks==tick and pause_ui is R118Pause:
+		result=R118Slot.new().save_explicit(self)
+	save_busy=false
+	r118_last_manual=result
+	if is_instance_valid(pause_ui) and pause_ui is R118Pause:
+		pause_ui.set_manual_busy(false)
+		pause_ui.report_saved(result)
+
+func toggle_match_pause():
+	if save_busy:return
+	super.toggle_match_pause()
+
+func _finish_spacing_title(model_id:int):
+	if SpacingScope.active_view(self) and match_paused and sim.get_instance_id()==model_id:
+		_show_lab_menu()
+
+# Existing current native HUD texture identity only; no drawing, texture
+# loading, model/authority/input changes or GPU raster quality claim.
+func r97_art_control_clip(c:Control)->Rect2:
+	if not is_instance_valid(c) or not c.is_inside_tree() or not c.is_visible_in_tree() or c.self_modulate.a<=.01:return Rect2()
+	var clip:Rect2=get_viewport().get_visible_rect().intersection(c.get_global_rect())
+	var node:Node=c
+	while is_instance_valid(node):
+		var ci:=node as CanvasItem
+		if ci!=null and ci.modulate.a<=.01:return Rect2()
+		var parent_control:=node as Control
+		if node!=c and parent_control!=null and parent_control.clip_contents:
+			clip=clip.intersection(parent_control.get_global_rect())
+		if not clip.has_area():return Rect2()
+		node=node.get_parent()
+	return clip
+
+func r97_art_rect(r:Rect2)->Array:
+	return [r.position.x,r.position.y,r.size.x,r.size.y]
+
+func r97_art_texture(tex:Texture2D,source_region:Rect2=Rect2())->Dictionary:
+	if tex==null:return {}
+	var source:Texture2D=tex
+	var region:Rect2=source_region
+	if tex is AtlasTexture:
+		var atlas:=tex as AtlasTexture
+		source=atlas.atlas
+		if not region.has_area():region=atlas.region
+	if source==null or source.get_width()<=0 or source.get_height()<=0:return {}
+	return {"texture_path":tex.resource_path,"texture_instance":str(tex.get_instance_id()),"source_texture_path":source.resource_path,"source_texture_instance":str(source.get_instance_id()),"actual_source_pixels":[source.get_width(),source.get_height()],"actual_effective_texture_pixels":[tex.get_width(),tex.get_height()],"actual_source_region":r97_art_rect(region) if region.has_area() else [],"actual_source_region_pixels":[region.size.x,region.size.y] if region.has_area() else []}
+
+func r97_visible_native_portrait_receipt()->Dictionary:
+	var result:Dictionary={"schema":"vc-r97-native-current-portrait-readback/1","active":false,"selected_card":{},"actual_visible_command_art":[],"actual_raster_verified":false,"physical_phone_verified":false}
+	if not SpacingScope.active_view(self) or not R66CommandArtHUD.scope(self):return result
+	result.active=true
+	# The actual selected-card icon is the existing RolePortrait TextureRect,
+	# never a load of what ought to be present. Verify current own context.
+	var icon:=realm_card_icon
+	var card_clip:=r97_art_control_clip(icon)
+	if is_instance_valid(realm_card) and realm_card.is_visible_in_tree() and card_clip.has_area() and icon.texture!=null and resource_inspection_info.is_empty():
+		var role:=""
+		var current_ids:Array[int]=[]
+		var card_site:=-1
+		if selected_facility>=0 and selected_facility<sim.sites.size():
+			var site:Dictionary=sim.sites[selected_facility]
+			if site.owner==seat and site.hp>0. and visible_now(site.pos) and sim._visible(seat,site.pos):
+				role="house" if site.kind=="housing" else String(site.kind)
+				card_site=selected_facility
+		else:
+			for id:int in picked_units():
+				var actor:Dictionary=sim._actor(seat,id,true)
+				if actor.is_empty() or not units.has(id) or not is_instance_valid(units[id]) or not units[id].visible or not visible_now(actor.pos) or not sim._visible(seat,actor.pos):continue
+				if current_ids.is_empty():role=String({"worker":"villager","spear":"spearman","bow":"archer","horse":"cavalry","armour":"armour","siege_crew":"siege_crew"}.get(actor.kind,""))
+				current_ids.append(id)
+		if not role.is_empty():
+			var t:=r97_art_texture(icon.texture)
+			if not t.is_empty():
+				var exact_r93:bool=icon.texture.resource_path=="res://ui/portraits/r93/%s.png"%role and portrait_textures.get("r93:"+role)==icon.texture and icon.texture.get_size()==Vector2(512.,512.)
+				result.selected_card={"native_role":role,"native_actor_ids":current_ids,"native_facility_id":card_site,"native_control_rect":r97_art_rect(icon.get_global_rect()),"native_visible_clip":r97_art_rect(card_clip),"native_control_instance":str(icon.get_instance_id()),"actual_source":t,"actual_r93_texture_identity":exact_r93}
+	# Actual drawn art, not descriptor() (which may load other assets). A
+	# visible R66 face covers the native tile; its crop draws the folio ATLAS,
+	# not the nominal pic. Otherwise use the existing visible TextureRect.
+	var visited:Dictionary={}
+	for grid in [compact_action_grid,compact_grid_target_row]:
+		if not is_instance_valid(grid) or not grid.is_visible_in_tree():continue
+		for candidate in grid.get_children():
+			var button:=candidate as Button
+			if button==null or visited.has(button):continue
+			visited[button]=true
+			var button_clip:=r97_art_control_clip(button)
+			if not button_clip.has_area():continue
+			var actual:Dictionary={}
+			var draw_kind:=""
+			var art_clip:=Rect2()
+			var face:=button.get_node_or_null(R66CommandArtHUD.FACE) as R66CommandArtHUD
+			if face!=null and r97_art_control_clip(face).has_area() and not face.data.is_empty() and not face.data.has("badge"):
+				var pic:Texture2D=face.data.get("pic")
+				if pic==null:continue # visible custom glyph, no image texture
+				var crop:Rect2=face.data.get("crop",Rect2())
+				actual=r97_art_texture(R66CommandArtHUD.ATLAS,crop) if crop.has_area() else r97_art_texture(pic)
+				draw_kind="actual_folio_atlas_region" if crop.has_area() else "actual_r66_direct_texture"
+				art_clip=r97_art_control_clip(face)
+			else:
+				var tile:=button.get_node_or_null("ArtPortrait") as TextureRect
+				var tile_clip:=r97_art_control_clip(tile)
+				if not tile_clip.has_area() or tile.texture==null:continue
+				actual=r97_art_texture(tile.texture)
+				draw_kind="actual_native_texture_rect"
+				art_clip=tile_clip
+			if actual.is_empty():continue
+			result.actual_visible_command_art.append({"native_button_name":String(button.name),"native_button_instance":str(button.get_instance_id()),"native_button_rect":r97_art_rect(button.get_global_rect()),"native_button_visible_clip":r97_art_rect(button_clip),"actual_art_control_clip":r97_art_rect(art_clip),"native_button_disabled":button.disabled,"actual_draw_kind":draw_kind,"actual_source":actual})
+	return result
+
+func _publish_web_readback():
+	if spacing_render_bridge==null:
+		var candidate=SpacingBridge.new(self)
+		if candidate.mount_web():spacing_render_bridge=candidate
+		else:candidate.dispose()
+	var vp:=get_viewport().get_visible_rect()
+	var buttons:Array=[]
+	if title_active and is_instance_valid(title_new) and title_new.is_inside_tree() and title_new.is_visible_in_tree():
+		var rect:=title_new.get_global_rect()
+		var clip:=rect.intersection(vp)
+		if clip.size.x>0. and clip.size.y>0.:
+			buttons.append({"name":String(title_new.name),"enabled":not title_new.disabled,"rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"clip":[clip.position.x,clip.position.y,clip.size.x,clip.size.y]})
+	var active:=SpacingScope.active_view(self)
+	var result:Dictionary={"schema":"vc-r51-spacing-four-readback/1","viewport":[vp.size.x,vp.size.y],"title":title_active,"transition":transition_pending or lab_new_pending,"buttons":buttons,"active":active,"paused":match_paused if active else false,"tick":sim.ticks if active else -1,"seats":sim.players.size() if active else 0,"keep_nodes":keep_views.size() if active else 0,"fog_size":sight_now.size() if active else 0,"model_bound":active,"mount":last_start,"save_mode":"manual_create_only_candidate_continue_disabled"}
+	# Independent manual save candidate receipt: no local key/payload/IDs.
+	result["r118_manual_save"]={"busy":save_busy,"actual_last_ok":r118_last_manual.get("ok",false),"actual_last_tick":r118_last_manual.get("tick",-1),"actual_last_error":r118_last_manual.get("error",""),"continue_enabled":false}
+	# Genuine native current material and HUD geometry readback, read-only.
+	if active:
+		result["native_hd"]=r70_native_hd_receipt()
+		result["native_architecture_hd"]=r82_native_architecture.receipt(self)
+		result["native_lead_roof"]=r95_lead_roof.receipt(self)
+		result["native_worker_detail"]=r83_worker_detail.receipt(self)
+		result["actual_native_direct_touch_trace"]=r90_compact_aim.receipt()
+		if r70_battle_hud!=null and r70_battle_hud.active(self):result["native_fixed_worker_selection"]=r70_battle_hud.worker_selection_receipt()
+		result["native_hud"]=r70_native_hud_receipt()
+		result["native_current_portrait_art"]=r97_visible_native_portrait_receipt()
+		result["native_detailed_keep"]=r78_detailed_keep_receipt()
+		result["native_private_civic"]=r102_private_civic.receipt(self)
+		if result["native_private_civic"].actual_view_active:
+			result["retained_inactive_castle_provenance"]=result["native_detailed_keep"]
+			result["native_detailed_keep"]={"actual_visible_detail":false,"retained_query_and_art_provenance":true}
+			result["native_architecture_hd"]["retained_inactive_castle_roles"]=result["native_architecture_hd"].get("current_onscreen_castle_roles",[])
+			result["native_architecture_hd"]["current_onscreen_castle_roles"]=[]
+			result["retained_inactive_lead_provenance"]=result["native_lead_roof"]
+			result["native_lead_roof"]={"actual_bound":false,"retained_castle_material_provenance":true}
+		result["native_environment"]=r82_native_environment_receipt()
+		result["native_tactical_camera"]=r86_tactical_camera_receipt.duplicate(true)
+		result["native_organic_courtyard"]=r89_courtyard.receipt(self,SpacingScope.active_view(self))
+		result["native_original_cobblestone"]=r106_cobblestone.receipt(self)
+		result["native_authored_market"]=r114_authored_market.receipt(self)
+		result["native_market_semantic_hd"]=r116_market_hd.receipt(self)
+		result["native_paid_market_witness"]=r115_paid_market_witness.receipt(self)
+		if is_instance_valid(r123_command_trace):result["native_command_route_trace"]=r123_command_trace.receipt(self)
+	# Actual same native model/bridge session/tick, no session side effects.
+	if active:
+		var model_id:int=sim.get_instance_id()
+		result["actual_art_model_instance"]=str(model_id)
+		result["actual_art_session"]=int(spacing_render_bridge.epoch) if is_instance_valid(spacing_render_bridge) and spacing_render_bridge.last_model_id==model_id else 0
+		result["actual_art_tick"]=sim.ticks
+	JavaScriptBridge.eval("window.ValleyCrownSpacingReadback="+JSON.stringify(result)+";window.ValleyCrownSpacingReadback.actual_art_browser_published_ms=performance.now();",true)
+
+func set_match_paused(paused:bool,background:bool=false):
+	super.set_match_paused(paused,background)
+	if paused and match_paused and spacing_render_bridge!=null:spacing_render_bridge._restore("native_pause_or_background")
+	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="手動新增存檔｜暫未開放續玩"
+func command(action:String):
+	if action=="r76_military_research":
+		r76_issue_research();return
+	if action=="rematch":
+		if _lab_scope() and sim.winner>=0:_show_lab_menu()
+		return
+	if action in ["two","four","six","grand_toggle","grand_forestry_toggle"]:return
+	var before_event:Dictionary=r115_paid_market_witness.before(self,action) if action=="grand_age" else {}
+	var r123_before:Dictionary=r123_command_trace.before_command(self,action) if is_instance_valid(r123_command_trace) else {}
+	super.command(action)
+	if is_instance_valid(r123_command_trace):r123_command_trace.after_command(self,action,r123_before)
+	r115_paid_market_witness.after(self,before_event)
+func point(screen:Vector2):
+	var before_event:Dictionary=r115_paid_market_witness.before(self,pending,screen)
+	super.point(screen)
+	r115_paid_market_witness.after(self,before_event)
+func return_to_launch_title():
+	if _lab_scope() and sim.winner>=0:_show_lab_menu()
+# Block all inherited view save/restore entry points, even direct invocation.
+func restore_lab_text(_text:String)->bool:return false
+func restore_lab_witness(_w,_count:int,_sha:String)->bool:return false
+func capture_realm_session()->Dictionary:return {"ok":false,"error":"spacing_codec_not_qualified"}
+func _capture_realm_session_for_save(_tx)->Dictionary:return {"ok":false,"error":"spacing_codec_not_qualified"}
+func restore_realm_session(_text:String)->bool:return false
+func _apply_realm_session(_r:Dictionary)->bool:return false
+func title_save_descriptor(_kind:String)->Dictionary:return {}
+func title_mirror_save_descriptor()->Dictionary:return {}
+func title_valley_save_descriptor(_count:int)->Dictionary:return {}
+func combat_title_payload()->String:return ""
+func load_depot_saved_slot()->bool:return false
+func request_realm_save_slot():return
+func finish_realm_save_slot():return
+func queue_realm_saved_slot(_resume_process:bool,_variant:bool=false,_combat:bool=false,_highlands:bool=false,_depot:bool=false,_recovery:bool=false):return
+# No native renderer-disable/recovery lease. Existing native view survives.
+func external_viewport_recovery_active()->bool:return false
+func external_viewport_resume_ready()->bool:return false
+func external_viewport_recovery_snapshot()->Dictionary:return {}
+func external_viewport_resume_from_bridge()->bool:return false
+func _exit_tree():
+	_r53_release_landscape()
+	if spacing_render_bridge!=null:
+		spacing_render_bridge.dispose();spacing_render_bridge=null
+	super._exit_tree()
+
+
+# R53 region art port: exact R50 model and existing real RegionalTerrain,
+# not old landscape/SaveScope or new simulation. R51 plain map only.
+func draw_ground(town_court:bool=false):
+	if not SpacingScope.model(sim) or staff_overview:
+		super.draw_ground(town_court);return
+	terrain_art=R53RegionalTerrain.new()
+	world.add_child(terrain_art.build(sim.map,CELL,sight_texture,true,true,true,true,true,false,true,true))
+	r70_native_hd.bind_ground(self)
+	r82_environment.bind_ground(self)
+
+func refresh(delta:float):
+	super.refresh(delta)
+	if not r70_native_hd.keep_attempted and SpacingScope.active_view(self):r70_native_hd.bind_own_keep(self)
+	if not r78_detailed_keep.attempted and SpacingScope.active_view(self):r78_detailed_keep.bind(self)
+	r82_environment.refresh(self)
+	r82_native_architecture.tick(self)
+	r95_lead_roof.tick(self)
+	r83_worker_detail.tick(self)
+	r89_courtyard.sync(self,SpacingScope.active_view(self))
+	r106_cobblestone.tick(self)
+	r102_private_civic.tick(self)
+	r90_compact_aim.tick(self)
+	r114_authored_market.tick(self)
+	r116_market_hd.tick(self)
+
+func _unhandled_input(event:InputEvent):
+	if is_instance_valid(r123_command_trace):r123_command_trace.world_unhandled(self,event)
+	var row:Dictionary=r90_compact_aim.before_touch(self,event)
+	super._unhandled_input(event)
+	r90_compact_aim.after_touch(self,row)
+
+func r78_detailed_keep_receipt()->Dictionary:return r78_detailed_keep.receipt(self)
+func r82_native_environment_receipt()->Dictionary:return r82_environment.receipt(self)
+func r114_authored_market_receipt()->Dictionary:return r114_authored_market.receipt(self)
+func r116_market_hd_receipt()->Dictionary:return r116_market_hd.receipt(self)
+
+func r70_native_hd_receipt()->Dictionary:
+	var r:Dictionary=r70_native_hd.receipt(self)
+	if r78_detailed_keep_receipt().actual_visible_detail:
+		r["old_query_structural_slots_not_rendered"]=r.get("actual_own_warden_structural_slots",[])
+		r["actual_own_warden_structural_slots"]=[]
+	return r
+
+func r70_native_hud_receipt()->Dictionary:
+	if r70_battle_hud==null or not r70_battle_hud.active(self):
+		return {"schema":"vc-r72-native-hud-geometry/1","actual_mounted":false}
+	var h=r70_battle_hud
+	var safe:Rect2=h.root.get_meta("r70_hud_safe_rect",Rect2())
+	var controls:Dictionary={"header":h.header,"ledger":h.ledger,"status":h.status_dock,"navigation":h.nav,"home":h.home,"menu":h.menu,"pause":h.pause,"minimap":h.map,"expand":h.expand,"commands":h.commands,"feedback":h.feedback,"select_worker":h.worker_button}
+	var rows:Dictionary={}
+	for name:String in controls:
+		var c:Control=controls[name] as Control
+		if not is_instance_valid(c) or not c.is_inside_tree():continue
+		var rect:=c.get_global_rect()
+		var row:Dictionary={"rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"visible":c.is_visible_in_tree(),"name":String(c.name)}
+		if c is Button:row["enabled"]=not c.disabled
+		rows[name]=row
+	return {"schema":"vc-r72-native-hud-geometry/1","actual_mounted":true,"actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"actual_geometry_hold":bool(h.root.get_meta("r70_hud_geometry_hold",true)),"actual_layout":String(h.root.get_meta("r70_hud_layout","")),"actual_css_scale":float(h.cached_css_scale) if h.cached_css_measured else null,"actual_css_scale_measured":h.cached_css_measured,"actual_layout_scale":float(h.cached_css_scale),"actual_layout_scale_source":h.cached_scale_source,"actual_web_css_viewport":[h.cached_css_viewport.x,h.cached_css_viewport.y] if h.cached_css_measured else [],"actual_touch_min_logical":h.touch_min,"actual_touch_reference_hold":h.touch_reference_hold,"actual_controls":rows,"actual_native_command_identity_retained":h.commands==r102_command and h.map==map_panel and h.pause==pause_ui.open_button}
+
+
+func _r53_release_landscape():
+	r115_paid_market_witness.reset()
+	r116_market_hd.reset()
+	r114_authored_market.reset()
+	r106_cobblestone.reset()
+	r102_private_civic.reset()
+	r89_courtyard.reset()
+	if is_instance_valid(product_landscape):product_landscape.restore()
+	product_landscape=null;r53_landscape_attempted=false
+	r83_worker_detail.reset()
+	r95_lead_roof.reset()
+	r82_native_architecture.reset()
+	r82_environment.reset()
+	r78_detailed_keep.reset()
+	r70_native_hd.reset()
+
+func r53_refresh_actual_landscape()->bool:
+	if not SpacingScope.active_view(self) or terrain_art==null or not terrain_art.paid_court_enabled:return false
+	if not is_instance_valid(product_landscape):
+		if r53_landscape_attempted:return false
+		r53_landscape_attempted=true
+		var candidate=R53Forecourt.new()
+		if not candidate.mount(self):return false
+		product_landscape=candidate
+	if product_landscape.refresh(self):
+		r89_courtyard.sync(self,SpacingScope.active_view(self))
+		return true
+	product_landscape.restore();product_landscape=null
+	return false
+
+# Actual R50-only military squad dispatch: takes effect after existing point()
+# contextual attack/gather/build/selection branches have already declined.
+# Mixed workers, unknown exploration, single units, gestures and all other
+# route identities continue through the existing native implementation.
+const R66SquadFormation=preload("res://frontier_r66_spacing_squad_formation.gd")
+func group_move(cell:Vector2i)->bool:
+	if not SpacingScope.active_view(self) or not pending.is_empty() or rally_mode or match_paused or selected_group.size()<2:
+		return super.group_move(cell)
+	var result:=R66SquadFormation.issue(sim,seat,picked_units(),cell,visible_now)
+	if result.is_empty():return super.group_move(cell)
+	if result.ordered.is_empty():
+		status="未能完整排列部隊；保留原有指令。請選另一片空地。"
+		return false
+	return true
+
+
+func _r102_reflow():
+	if r70_battle_hud!=null and r70_battle_hud.active(self):
+		r70_battle_hud.reflow(self)
+	else:
+		super._r102_reflow()
+
+
+# Native contextual research tile: only actual selected production hall.
+# Every new context/tier gets a new real Button identity; a stale token
+# cannot pay for another hall or research stage after selection changes.
+var r76_research_button:Button
+var r76_research_button_key:=""
+func r76_offer()->Dictionary:
+	if not SpacingScope.active_view(self) or match_paused or orientation_suspended or match_menu_open() or expanded_map_open() or debrief!=null or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or selected_facility<0 or deck_category!="train":return {}
+	var row:Dictionary=sim.r76_research_offer(seat,selected_facility)
+	if row.is_empty():return {}
+	var site:Dictionary=sim.sites[selected_facility]
+	if not visible_now(site.pos):return {}
+	return row
+func refresh_deck():
+	super.refresh_deck()
+	r76_refresh_research_tile()
+func r76_refresh_research_tile():
+	var row:=r76_offer()
+	if row.is_empty() or not is_instance_valid(compact_action_grid):
+		if is_instance_valid(r76_research_button):r76_research_button.hide()
+		return
+	var key:String="%d/%s/%d"%[row.facility,row.branch,row.level]
+	if not is_instance_valid(r76_research_button) or r76_research_button.get_parent()!=compact_action_grid or r76_research_button_key!=key:
+		if is_instance_valid(r76_research_button):
+			r76_research_button.hide();r76_research_button.queue_free()
+		var icon:String="res://ui/spearman.svg" if row.branch=="infantry" else "res://ui/cavalry.svg"
+		r76_research_button=order_button("兵種研究","r76_military_research",icon)
+		r76_research_button.name="R76MilitaryResearch"
+		r76_research_button.custom_minimum_size=Vector2(150,116)
+		compact_grid_add(r76_research_button,compact_action_grid)
+		r76_research_button.add_theme_font_size_override("font_size",17)
+		r76_research_button_key=key
+	var title:String="步兵操練" if row.branch=="infantry" else "騎兵操練"
+	var job:Dictionary=row.pending
+	r76_research_button.show()
+	if row.complete:
+		r76_research_button.text=title+" II\n研發完成"
+		r76_research_button.tooltip_text="本兵種已完成兩級研究；只加快新訓練，不修改既有隊列。"
+	elif not job.is_empty():
+		var left:int=ceili(float(maxi(0,int(job.ready_tick)-sim.ticks))*sim.DT)
+		r76_research_button.text=title+("\n研究中 %d秒"%left if job.branch==row.branch else "\n另一兵種研究中")
+		r76_research_button.tooltip_text="每人同時最多一項軍事研究；原生計時，原有訓練隊列不變。"
+	elif not row.age_ok:
+		r76_research_button.text=title+(" I" if row.next==1 else " II")+"\n需時代"+("II" if row.required_age==2 else "III")
+		r76_research_button.tooltip_text="先完成真正時代升級。"
+	else:
+		r76_research_button.text=title+(" I" if row.next==1 else " II")+"\n%d糧 %d木 %d鐵\n新訓練 -%d%%"%[row.cost[0],row.cost[1],row.cost[2],roundi((1.-float(row.factor))*100.)]
+		r76_research_button.tooltip_text="%d秒研究；該兵種新訓練時間×%.2f；與全局軍事章程疊加時最低原時間65%%。"%[roundi(float(row.ticks)*sim.DT),row.factor]
+	r76_research_button.disabled=not row.get("available",false)
+
+func r76_issue_research():
+	var row:=r76_offer()
+	if row.is_empty() or not is_instance_valid(r76_research_button) or not r76_research_button.is_visible_in_tree() or r76_research_button.disabled or not row.get("available",false):return
+	if not sim.r76_begin_research(seat,row.facility):status="研究條件已改變，未付款。";return
+	status="已付款開始%s級研究。"%("一" if row.next==1 else "二")
+	refresh(0.0)
+
+# Existing actual Home native callback; only explicit distant Home asks
+# for tactical framing. Manual pinch, wheel and minimap remain native.
+func focus_home():
+	super.focus_home()
+	if _lab_scope() and not title_active and not transition_pending and not match_paused and not orientation_suspended and pending.is_empty() and touch.positions.is_empty() and camera.size>=31.:
+		var framed:Dictionary=R86TacticalCamera.apply(self,false)
+		if framed.get("applied",false):r86_tactical_camera_receipt=framed

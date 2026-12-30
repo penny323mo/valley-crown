@@ -1,0 +1,55 @@
+{
+  "schema": "vc-r114-exact-r113-market-overlay/1",
+  "base": "vc-r113-four-hd-staged-forest-private-source/project",
+  "source_scope": "source only, no actual import/runtime/browser/export/push",
+  "source_receipt": "e830081b5cdf35fc6fa51276c88565ee090e92b339baa2384223b110d2abe6c4",
+  "unchanged_cobble": {
+    "path": "frontier_r106_native_cobblestone.gd",
+    "sha256": "107edc445332ce1af079f424dd3a4be540b2de36e555c9113089427d47447748"
+  },
+  "exact_replacements": {
+    "frontier_r51_spacing_view.gd": {
+      "before": "4adf6d4948b437b31c892ab04ae66f9037e4ed5a6274f2725e6f3a1a9bd3fc65",
+      "after": "8dab616cb0b664c571c4596c0444aff5a739e84f3b2b6d6d8af5a6672eb63b95"
+    },
+    "export_presets.cfg": {
+      "before": "d78be23797085c0e74eea9fc89d828c78db44eddcab281cf7337edbf70ba99e2",
+      "after": "9408be2dff267576b2f40e1f7fae5a6b32c2f28a3257dea52dd3fc7e98d8dcb3"
+    },
+    "frontier_market.gd": {
+      "before": "00df468d820da5759c1b2b07a25bcb03834ae72e6fbf5fd24b4a30dcf684322f",
+      "after": "944f4ebd1d3e041cdb3af5d9868ae8d6c2005f80dbe41033414e1c0fcf8b9376"
+    }
+  },
+  "new_file": {
+    "path": "frontier_r114_authored_market.gd",
+    "sha256": "55d137e5a536e85cd1c59c427ec051c8c729b196345c2d00f887886862f04a67"
+  },
+  "old_include_count": 61,
+  "new_include_count": 63,
+  "readback_appends_only_market": true,
+  "asset_policy": "copy exact source assets enumerated in original receipt from assets/ into art/native-r114-market; all_resources includes GLBs and new filters include receipts/credits",
+  "native_model_untouched": true,
+  "hooks": [
+    {
+      "anchor": "const R90CompactAim=preload(\"res://frontier_r90_native_compact_aim.gd\")",
+      "before": "const R114AuthoredMarket=preload(\"res://frontier_r114_authored_market.gd\")\nvar r114_authored_market=R114AuthoredMarket.new()\n"
+    },
+    {
+      "anchor": "\tr90_compact_aim.tick(self)",
+      "after": "\n\tr114_authored_market.tick(self)"
+    },
+    {
+      "anchor": "func r82_native_environment_receipt()->Dictionary:return r82_environment.receipt(self)",
+      "after": "\nfunc r114_authored_market_receipt()->Dictionary:return r114_authored_market.receipt(self)"
+    },
+    {
+      "anchor": "func _r53_release_landscape():",
+      "after": "\n\tr114_authored_market.reset()"
+    },
+    {
+      "anchor": "\t\tresult[\"native_original_cobblestone\"]=r106_cobblestone.receipt(self)",
+      "after": "\n\t\tresult[\"native_authored_market\"]=r114_authored_market.receipt(self)"
+    }
+  ]
+}

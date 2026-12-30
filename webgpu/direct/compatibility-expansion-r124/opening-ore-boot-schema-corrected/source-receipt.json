@@ -1,0 +1,20 @@
+{
+  "actual_browser": false,
+  "actual_export_reused_sha256": "f0559ce510fe37578dcc43afadbbd1a032b18ea91e9113c0af1e109bde729164",
+  "actual_passive_profile_preserved": "vc-r120-native-only-passive-observer/1 (native contract, not build route)",
+  "actual_prior_browser_hold_sha256": "bc1108892c6d9aeaf4201b8cb6bcfcfbf8631393687f3482c1841052c25a6ad5",
+  "actual_prior_stage_sha256": "f336df935f3ff3942f9331afd8b8f69bfb85bc3f41ccd0a59d532cd53ef20fc3",
+  "actual_route_revision": "R124",
+  "capture_sha256": "4b2d72c4b78ae6513559b7c3afc3a1fe797745c2df5bb24948c9ec66ce7179eb",
+  "new_boot_sha256": "ab76aada773190aa1f1cbc79c08d5195b86e29aa883698757d3d97e3fb81d869",
+  "new_recipe_sha256": "384624ac66819c64762e967fd5194665474134ead31aeee54dea82fed3d1ffed",
+  "old_boot_sha256": "a97581ceb6f4176d7b5325caeeadc7f31e64452db8353aade1424662eb6a7208",
+  "old_recipe_sha256": "a5519569ed55077bd161518d47731685d9f4c1e95c3e0379d9269e502a9c7a5b",
+  "only_boot_change": {
+    "after": "m.schema==='vc-r124-private-native-only-stage/1'",
+    "before": "m.schema==='vc-r120-private-native-only-stage/1'"
+  },
+  "only_recipe_change": "BOOT source SHA pin; original exact pack/source/native/donor gates unchanged",
+  "schema": "vc-r124-private-boot-manifest-schema-correction-source/1",
+  "source_only": true
+}

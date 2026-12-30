@@ -1,0 +1,1716 @@
+{
+  "schema": "vc-r116-native-paid-market-hd-actual/1",
+  "source_receipt_sha256": "a00f65594f57486682c39e2b795114b18a8a6728d1f58e45ada2c95828b7e35b",
+  "import_receipt_sha256": "1e3c691903ab9a5e458608cb79295c77028fad38442d9ed6f1d1543f200d7244",
+  "fixture_sha256": "2c217a2c0d9d61f80f6a461b361a68165894eb199e5e586540d4f703d7e6b7bb",
+  "actual_check_exit": 0,
+  "actual_native_exit": 0,
+  "actual_engine": "Godot4.6.3.stable.official.7d41c59c4",
+  "actual_project_bytes_unchanged": true,
+  "raw_native_log_sha256": "02e45b8f9bea09eb4b5cc4a832b71895ab06012540898360caf2a8d4f533f671",
+  "actual": {
+    "actual_art_before_reset": {
+      "actual_markets": [
+        {
+          "actual_merchant_rows": [
+            {
+              "actual_local_bounds": [
+                [
+                  -0.936183631420135,
+                  0.0,
+                  0.221000075340271
+                ],
+                [
+                  0.932364821434021,
+                  0.934989988803864,
+                  0.502264261245728
+                ]
+              ],
+              "converted_source_sha256": "b57853d577b3cef1a48f156a9587b6a55520136fd1c04114bf64a49abe6c02f1",
+              "diffuse_pixels": [
+                1024,
+                1024
+              ],
+              "normal_pixels": [
+                512,
+                512
+              ],
+              "orm_pixels": [
+                256,
+                256
+              ],
+              "role": "awning_stall_0",
+              "triangles": 4546
+            },
+            {
+              "actual_local_bounds": [
+                [
+                  0.0937097668647766,
+                  0.0,
+                  0.220999374985695
+                ],
+                [
+                  0.732578635215759,
+                  0.75110000371933,
+                  0.396604299545288
+                ]
+              ],
+              "converted_source_sha256": "57cfbc763c3215f3fbaebc9f45f338aa42b590970d9aab490a22d4289ab7f942",
+              "diffuse_pixels": [
+                1024,
+                1024
+              ],
+              "normal_pixels": [
+                512,
+                512
+              ],
+              "orm_pixels": [
+                256,
+                256
+              ],
+              "role": "cloth_stall_0",
+              "triangles": 4584
+            }
+          ],
+          "actual_native_cells": 21,
+          "actual_query_mesh_preserved": true,
+          "owner": 0,
+          "site": 1
+        }
+      ],
+      "actual_merchant_geometry": true,
+      "actual_raster": false,
+      "hd_quality_ready": false,
+      "physical_phone": false,
+      "quality_hold": "mixed original 1K atlases with no separate source material mask; retained existing rear/roof not newly 2K; no fabricated 2K maps",
+      "reason": "",
+      "schema": "vc-r114-authored-market/1"
+    },
+    "actual_raster": false,
+    "actual_semantic_direct_roles": [
+      {
+        "actual_exact_old_material": true,
+        "actual_uv2_max_delta": null,
+        "kind": "retained",
+        "material_id": "-9223371765432971620",
+        "old_material_id": "-9223371765432971620",
+        "role": "R115_retained_bread_basket_sack",
+        "source_sha256": "62e7a54a897d0133d9691620f52a412a192a095051aa7c6554e9024a174a17a2",
+        "triangles": 3608
+      },
+      {
+        "actual_exact_old_material": false,
+        "actual_uv2_max_delta": 2.13949042517925e-05,
+        "kind": "wood",
+        "material_id": "-9223371754829773075",
+        "old_material_id": "-9223371765432971620",
+        "role": "R115_wood_frame_counter",
+        "source_sha256": "62e7a54a897d0133d9691620f52a412a192a095051aa7c6554e9024a174a17a2",
+        "triangles": 234
+      },
+      {
+        "actual_exact_old_material": false,
+        "actual_uv2_max_delta": 1.33280039449346e-07,
+        "kind": "fabric",
+        "material_id": "-9223371754812995849",
+        "old_material_id": "-9223371765432971620",
+        "role": "R115_striped_awning",
+        "source_sha256": "62e7a54a897d0133d9691620f52a412a192a095051aa7c6554e9024a174a17a2",
+        "triangles": 704
+      },
+      {
+        "actual_exact_old_material": true,
+        "actual_uv2_max_delta": null,
+        "kind": "retained",
+        "material_id": "-9223371762933168379",
+        "old_material_id": "-9223371762933168379",
+        "role": "R115_retained_rail_degenerate_original_uv",
+        "source_sha256": "560285e13f0abc1c40ec19442092ff9e13f90888851a291edfe09bb91d92324a",
+        "triangles": 40
+      },
+      {
+        "actual_exact_old_material": false,
+        "actual_uv2_max_delta": 3.2275915145874e-05,
+        "kind": "wood",
+        "material_id": "-9223371754745886791",
+        "old_material_id": "-9223371762933168379",
+        "role": "R115_wood_frame_counter",
+        "source_sha256": "560285e13f0abc1c40ec19442092ff9e13f90888851a291edfe09bb91d92324a",
+        "triangles": 212
+      },
+      {
+        "actual_exact_old_material": false,
+        "actual_uv2_max_delta": 1.2287812012346e-07,
+        "kind": "fabric",
+        "material_id": "-9223371754729107794",
+        "old_material_id": "-9223371762933168379",
+        "role": "R115_dyed_merchant_fabric",
+        "source_sha256": "560285e13f0abc1c40ec19442092ff9e13f90888851a291edfe09bb91d92324a",
+        "triangles": 4332
+      }
+    ],
+    "actual_semantic_hd_before_reset": {
+      "actual_fabric_2k_weave_detail_bound": true,
+      "actual_markets": [
+        {
+          "actual_native_cells": 21,
+          "actual_original_query_and_roof_preserved": true,
+          "actual_stalls": [
+            {
+              "actual_local_bounds": [
+                [
+                  -0.936183631420135,
+                  0.0,
+                  0.221000075340271
+                ],
+                [
+                  0.932364821434021,
+                  0.934989988803864,
+                  0.502264261245728
+                ]
+              ],
+              "actual_roles": [
+                {
+                  "actual_detail": {},
+                  "actual_exact_original_atlas_identity": true,
+                  "actual_exact_original_atlas_pixels": [
+                    [
+                      1024,
+                      1024
+                    ],
+                    [
+                      512,
+                      512
+                    ],
+                    [
+                      256,
+                      256
+                    ]
+                  ],
+                  "actual_material_bound": true,
+                  "actual_retained_original_material_identity": true,
+                  "actual_triangles": 3608,
+                  "kind": "retained",
+                  "role": "R115_retained_bread_basket_sack"
+                },
+                {
+                  "actual_detail": {
+                    "arm_pixels": [
+                      1024,
+                      1024
+                    ],
+                    "arm_source_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+                    "diffuse_pixels": [
+                      2048,
+                      2048
+                    ],
+                    "diffuse_source_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+                    "exact_original_pattern_retained": false,
+                    "normal_pixels": [
+                      1024,
+                      1024
+                    ],
+                    "normal_source_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+                    "uv2_formula": "original decoded atlas pixel/700"
+                  },
+                  "actual_exact_original_atlas_identity": true,
+                  "actual_exact_original_atlas_pixels": [
+                    [
+                      1024,
+                      1024
+                    ],
+                    [
+                      512,
+                      512
+                    ],
+                    [
+                      256,
+                      256
+                    ]
+                  ],
+                  "actual_material_bound": true,
+                  "actual_retained_original_material_identity": false,
+                  "actual_triangles": 234,
+                  "kind": "wood",
+                  "role": "R115_wood_frame_counter"
+                },
+                {
+                  "actual_detail": {
+                    "arm_pixels": [
+                      256,
+                      256
+                    ],
+                    "arm_source_sha256": null,
+                    "diffuse_pixels": [
+                      2048,
+                      2052
+                    ],
+                    "diffuse_source_sha256": "7f7ef6ab8144fee8d45e507308a2a135441158b7aeca7e0ccfb34d7bbc58c682",
+                    "exact_original_pattern_retained": true,
+                    "normal_pixels": [
+                      1024,
+                      1026
+                    ],
+                    "normal_source_sha256": "90d3f590a8a132c78537c8a44b8288a442a351997d2d14266b1dae3fe61fc661",
+                    "uv2_formula": "original decoded atlas pixel/700"
+                  },
+                  "actual_exact_original_atlas_identity": true,
+                  "actual_exact_original_atlas_pixels": [
+                    [
+                      1024,
+                      1024
+                    ],
+                    [
+                      512,
+                      512
+                    ],
+                    [
+                      256,
+                      256
+                    ]
+                  ],
+                  "actual_material_bound": true,
+                  "actual_retained_original_material_identity": false,
+                  "actual_triangles": 704,
+                  "kind": "fabric",
+                  "role": "R115_striped_awning"
+                }
+              ],
+              "actual_source_geometry_sha256": "62e7a54a897d0133d9691620f52a412a192a095051aa7c6554e9024a174a17a2"
+            },
+            {
+              "actual_local_bounds": [
+                [
+                  0.0937097668647766,
+                  0.0,
+                  0.220999374985695
+                ],
+                [
+                  0.732578635215759,
+                  0.75110000371933,
+                  0.396604299545288
+                ]
+              ],
+              "actual_roles": [
+                {
+                  "actual_detail": {},
+                  "actual_exact_original_atlas_identity": true,
+                  "actual_exact_original_atlas_pixels": [
+                    [
+                      1024,
+                      1024
+                    ],
+                    [
+                      512,
+                      512
+                    ],
+                    [
+                      256,
+                      256
+                    ]
+                  ],
+                  "actual_material_bound": true,
+                  "actual_retained_original_material_identity": true,
+                  "actual_triangles": 40,
+                  "kind": "retained",
+                  "role": "R115_retained_rail_degenerate_original_uv"
+                },
+                {
+                  "actual_detail": {
+                    "arm_pixels": [
+                      1024,
+                      1024
+                    ],
+                    "arm_source_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+                    "diffuse_pixels": [
+                      2048,
+                      2048
+                    ],
+                    "diffuse_source_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+                    "exact_original_pattern_retained": false,
+                    "normal_pixels": [
+                      1024,
+                      1024
+                    ],
+                    "normal_source_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+                    "uv2_formula": "original decoded atlas pixel/700"
+                  },
+                  "actual_exact_original_atlas_identity": true,
+                  "actual_exact_original_atlas_pixels": [
+                    [
+                      1024,
+                      1024
+                    ],
+                    [
+                      512,
+                      512
+                    ],
+                    [
+                      256,
+                      256
+                    ]
+                  ],
+                  "actual_material_bound": true,
+                  "actual_retained_original_material_identity": false,
+                  "actual_triangles": 212,
+                  "kind": "wood",
+                  "role": "R115_wood_frame_counter"
+                },
+                {
+                  "actual_detail": {
+                    "arm_pixels": [
+                      256,
+                      256
+                    ],
+                    "arm_source_sha256": null,
+                    "diffuse_pixels": [
+                      2048,
+                      2052
+                    ],
+                    "diffuse_source_sha256": "7f7ef6ab8144fee8d45e507308a2a135441158b7aeca7e0ccfb34d7bbc58c682",
+                    "exact_original_pattern_retained": true,
+                    "normal_pixels": [
+                      1024,
+                      1026
+                    ],
+                    "normal_source_sha256": "90d3f590a8a132c78537c8a44b8288a442a351997d2d14266b1dae3fe61fc661",
+                    "uv2_formula": "original decoded atlas pixel/700"
+                  },
+                  "actual_exact_original_atlas_identity": true,
+                  "actual_exact_original_atlas_pixels": [
+                    [
+                      1024,
+                      1024
+                    ],
+                    [
+                      512,
+                      512
+                    ],
+                    [
+                      256,
+                      256
+                    ]
+                  ],
+                  "actual_material_bound": true,
+                  "actual_retained_original_material_identity": false,
+                  "actual_triangles": 4332,
+                  "kind": "fabric",
+                  "role": "R115_dyed_merchant_fabric"
+                }
+              ],
+              "actual_source_geometry_sha256": "560285e13f0abc1c40ec19442092ff9e13f90888851a291edfe09bb91d92324a"
+            }
+          ],
+          "owner": 0,
+          "site": 1
+        }
+      ],
+      "actual_merchant_geometry": true,
+      "actual_raster": false,
+      "actual_structural_wood_2k_bound": true,
+      "fabric_original_1k_pattern_and_256_arm_retained": true,
+      "hd_quality_ready": false,
+      "loaded_packs": [
+        "baker",
+        "cloth"
+      ],
+      "loaded_shared_maps": [
+        "wood_diff",
+        "wood_normal",
+        "wood_arm",
+        "linen_diff",
+        "linen_normal"
+      ],
+      "market_holds": {},
+      "physical_phone": false,
+      "quality_hold": "native source binding alone not raster/phone acceptance; 1K original cloth pattern + genuine 2K weave detail, original props/rail 1K, rear/roof unchanged",
+      "retained_props_original_atlas": true,
+      "schema": "vc-r116-market-semantic-hd/1",
+      "source_hold": ""
+    },
+    "actual_semantic_reset": true,
+    "actual_visual_reset": true,
+    "age2_payment": {
+      "after": [
+        67,
+        44,
+        26
+      ],
+      "before": [
+        147,
+        104,
+        56
+      ],
+      "cost": [
+        80,
+        60,
+        30
+      ],
+      "tick": 211
+    },
+    "construction": {
+      "bank": [
+        147,
+        98,
+        73
+      ],
+      "done": true,
+      "exit": [
+        64,
+        7
+      ],
+      "hp": 185.0,
+      "remaining": 0.0,
+      "ticks": 226,
+      "violations": []
+    },
+    "failures": [],
+    "final_market_semantic_hd": {
+      "actual_fabric_2k_weave_detail_bound": false,
+      "actual_markets": [],
+      "actual_merchant_geometry": false,
+      "actual_raster": false,
+      "actual_structural_wood_2k_bound": false,
+      "fabric_original_1k_pattern_and_256_arm_retained": true,
+      "hd_quality_ready": false,
+      "loaded_packs": [],
+      "loaded_shared_maps": [],
+      "market_holds": {},
+      "physical_phone": false,
+      "quality_hold": "native source binding alone not raster/phone acceptance; 1K original cloth pattern + genuine 2K weave detail, original props/rail 1K, rear/roof unchanged",
+      "retained_props_original_atlas": true,
+      "schema": "vc-r116-market-semantic-hd/1",
+      "source_hold": ""
+    },
+    "final_market_visual": {
+      "actual_markets": [],
+      "actual_merchant_geometry": false,
+      "actual_raster": false,
+      "hd_quality_ready": false,
+      "physical_phone": false,
+      "quality_hold": "mixed original 1K atlases with no separate source material mask; retained existing rear/roof not newly 2K; no fabricated 2K maps",
+      "reason": "",
+      "schema": "vc-r114-authored-market/1"
+    },
+    "fixture_age": false,
+    "fixture_bank": false,
+    "fixture_positions": false,
+    "fixture_site": false,
+    "flyover_after": [
+      {
+        "camera": [
+          26.5370502471924,
+          37.0,
+          33.8129501342773
+        ],
+        "focus": [
+          52.7000007629395,
+          0.0,
+          7.65000009536743
+        ],
+        "queries": [
+          {
+            "ground": [
+              52.7000007629395,
+              0.0,
+              7.65000009536743
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              480.0,
+              480.000183105469
+            ],
+            "target": [
+              52.7000007629395,
+              0.0,
+              7.65000009536743
+            ]
+          },
+          {
+            "ground": [
+              53.5082244873047,
+              0.0,
+              6.55527782440186
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              470.738952636719,
+              436.504241943359
+            ],
+            "target": [
+              52.7000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              54.0082244873047,
+              0.0,
+              6.55527782440186
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              486.901336669922,
+              425.07568359375
+            ],
+            "target": [
+              53.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              53.0082244873047,
+              0.0,
+              6.55527782440186
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              454.576507568359,
+              447.932830810547
+            ],
+            "target": [
+              52.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          }
+        ]
+      },
+      {
+        "camera": [
+          28.9370517730713,
+          37.0,
+          31.4129505157471
+        ],
+        "focus": [
+          55.1000022888184,
+          0.0,
+          5.25
+        ],
+        "queries": [
+          {
+            "ground": [
+              52.7000007629395,
+              0.0,
+              7.64999723434448
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              480.0,
+              589.714477539062
+            ],
+            "target": [
+              52.7000007629395,
+              0.0,
+              7.65000009536743
+            ]
+          },
+          {
+            "ground": [
+              53.5082244873047,
+              0.0,
+              6.55527591705322
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              470.738952636719,
+              546.218566894531
+            ],
+            "target": [
+              52.7000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              54.0082244873047,
+              0.0,
+              6.55527496337891
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              486.901336669922,
+              534.789978027344
+            ],
+            "target": [
+              53.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              53.0082244873047,
+              0.0,
+              6.55527544021606
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              454.576507568359,
+              557.647155761719
+            ],
+            "target": [
+              52.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          }
+        ]
+      },
+      {
+        "camera": [
+          24.1370487213135,
+          37.0,
+          36.2129516601562
+        ],
+        "focus": [
+          50.2999992370605,
+          0.0,
+          10.0500001907349
+        ],
+        "queries": [
+          {
+            "ground": [
+              52.7000045776367,
+              0.0,
+              7.65000247955322
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              480.000091552734,
+              370.285858154297
+            ],
+            "target": [
+              52.7000007629395,
+              0.0,
+              7.65000009536743
+            ]
+          },
+          {
+            "ground": [
+              53.5082321166992,
+              0.0,
+              6.5552806854248
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              470.739044189453,
+              326.789947509766
+            ],
+            "target": [
+              52.7000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              54.0082359313965,
+              0.0,
+              6.5552806854248
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              486.901519775391,
+              315.361358642578
+            ],
+            "target": [
+              53.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              53.0082321166992,
+              0.0,
+              6.55528163909912
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              454.576690673828,
+              338.218505859375
+            ],
+            "target": [
+              52.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          }
+        ]
+      }
+    ],
+    "flyover_before": [
+      {
+        "camera": [
+          26.5370502471924,
+          37.0,
+          33.8129501342773
+        ],
+        "focus": [
+          52.7000007629395,
+          0.0,
+          7.65000009536743
+        ],
+        "queries": [
+          {
+            "ground": [
+              52.7000007629395,
+              0.0,
+              7.65000009536743
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              480.0,
+              480.000183105469
+            ],
+            "target": [
+              52.7000007629395,
+              0.0,
+              7.65000009536743
+            ]
+          },
+          {
+            "ground": [
+              53.5082244873047,
+              0.0,
+              6.55527782440186
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              470.738952636719,
+              436.504241943359
+            ],
+            "target": [
+              52.7000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              54.0082244873047,
+              0.0,
+              6.55527782440186
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              486.901336669922,
+              425.07568359375
+            ],
+            "target": [
+              53.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              53.0082244873047,
+              0.0,
+              6.55527782440186
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              454.576507568359,
+              447.932830810547
+            ],
+            "target": [
+              52.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          }
+        ]
+      },
+      {
+        "camera": [
+          28.9370517730713,
+          37.0,
+          31.4129505157471
+        ],
+        "focus": [
+          55.1000022888184,
+          0.0,
+          5.25
+        ],
+        "queries": [
+          {
+            "ground": [
+              52.7000007629395,
+              0.0,
+              7.64999723434448
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              480.0,
+              589.714477539062
+            ],
+            "target": [
+              52.7000007629395,
+              0.0,
+              7.65000009536743
+            ]
+          },
+          {
+            "ground": [
+              53.5082244873047,
+              0.0,
+              6.55527591705322
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              470.738952636719,
+              546.218566894531
+            ],
+            "target": [
+              52.7000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              54.0082244873047,
+              0.0,
+              6.55527496337891
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              486.901336669922,
+              534.789978027344
+            ],
+            "target": [
+              53.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              53.0082244873047,
+              0.0,
+              6.55527544021606
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              454.576507568359,
+              557.647155761719
+            ],
+            "target": [
+              52.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          }
+        ]
+      },
+      {
+        "camera": [
+          24.1370487213135,
+          37.0,
+          36.2129516601562
+        ],
+        "focus": [
+          50.2999992370605,
+          0.0,
+          10.0500001907349
+        ],
+        "queries": [
+          {
+            "ground": [
+              52.7000045776367,
+              0.0,
+              7.65000247955322
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              480.000091552734,
+              370.285858154297
+            ],
+            "target": [
+              52.7000007629395,
+              0.0,
+              7.65000009536743
+            ]
+          },
+          {
+            "ground": [
+              53.5082321166992,
+              0.0,
+              6.5552806854248
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              470.739044189453,
+              326.789947509766
+            ],
+            "target": [
+              52.7000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              54.0082359313965,
+              0.0,
+              6.5552806854248
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              486.901519775391,
+              315.361358642578
+            ],
+            "target": [
+              53.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              53.0082321166992,
+              0.0,
+              6.55528163909912
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              454.576690673828,
+              338.218505859375
+            ],
+            "target": [
+              52.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          }
+        ]
+      }
+    ],
+    "flyover_semantic_hd": [
+      {
+        "camera": [
+          26.5370502471924,
+          37.0,
+          33.8129501342773
+        ],
+        "focus": [
+          52.7000007629395,
+          0.0,
+          7.65000009536743
+        ],
+        "queries": [
+          {
+            "ground": [
+              52.7000007629395,
+              0.0,
+              7.65000009536743
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              480.0,
+              480.000183105469
+            ],
+            "target": [
+              52.7000007629395,
+              0.0,
+              7.65000009536743
+            ]
+          },
+          {
+            "ground": [
+              53.5082244873047,
+              0.0,
+              6.55527782440186
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              470.738952636719,
+              436.504241943359
+            ],
+            "target": [
+              52.7000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              54.0082244873047,
+              0.0,
+              6.55527782440186
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              486.901336669922,
+              425.07568359375
+            ],
+            "target": [
+              53.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              53.0082244873047,
+              0.0,
+              6.55527782440186
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              454.576507568359,
+              447.932830810547
+            ],
+            "target": [
+              52.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          }
+        ]
+      },
+      {
+        "camera": [
+          28.9370517730713,
+          37.0,
+          31.4129505157471
+        ],
+        "focus": [
+          55.1000022888184,
+          0.0,
+          5.25
+        ],
+        "queries": [
+          {
+            "ground": [
+              52.7000007629395,
+              0.0,
+              7.64999723434448
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              480.0,
+              589.714477539062
+            ],
+            "target": [
+              52.7000007629395,
+              0.0,
+              7.65000009536743
+            ]
+          },
+          {
+            "ground": [
+              53.5082244873047,
+              0.0,
+              6.55527591705322
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              470.738952636719,
+              546.218566894531
+            ],
+            "target": [
+              52.7000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              54.0082244873047,
+              0.0,
+              6.55527496337891
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              486.901336669922,
+              534.789978027344
+            ],
+            "target": [
+              53.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              53.0082244873047,
+              0.0,
+              6.55527544021606
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              454.576507568359,
+              557.647155761719
+            ],
+            "target": [
+              52.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          }
+        ]
+      },
+      {
+        "camera": [
+          24.1370487213135,
+          37.0,
+          36.2129516601562
+        ],
+        "focus": [
+          50.2999992370605,
+          0.0,
+          10.0500001907349
+        ],
+        "queries": [
+          {
+            "ground": [
+              52.7000045776367,
+              0.0,
+              7.65000247955322
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              480.000091552734,
+              370.285858154297
+            ],
+            "target": [
+              52.7000007629395,
+              0.0,
+              7.65000009536743
+            ]
+          },
+          {
+            "ground": [
+              53.5082321166992,
+              0.0,
+              6.5552806854248
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              470.739044189453,
+              326.789947509766
+            ],
+            "target": [
+              52.7000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              54.0082359313965,
+              0.0,
+              6.5552806854248
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              486.901519775391,
+              315.361358642578
+            ],
+            "target": [
+              53.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          },
+          {
+            "ground": [
+              53.0082321166992,
+              0.0,
+              6.55528163909912
+            ],
+            "native_facility": 1,
+            "native_query_hit": true,
+            "screen": [
+              454.576690673828,
+              338.218505859375
+            ],
+            "target": [
+              52.2000007629395,
+              1.14299988746643,
+              7.36350011825562
+            ]
+          }
+        ]
+      }
+    ],
+    "hd_quality_ready": false,
+    "income_before_market": [
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 41,
+        "worker": 3
+      },
+      {
+        "amount": 8,
+        "kind": 2,
+        "origin": -1,
+        "tick": 62,
+        "worker": 5
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 69,
+        "worker": 4
+      },
+      {
+        "amount": 8,
+        "kind": 0,
+        "origin": -1,
+        "tick": 72,
+        "worker": 2
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 79,
+        "worker": 3
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 113,
+        "worker": 3
+      },
+      {
+        "amount": 8,
+        "kind": 2,
+        "origin": -1,
+        "tick": 127,
+        "worker": 5
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 133,
+        "worker": 4
+      },
+      {
+        "amount": 8,
+        "kind": 0,
+        "origin": -1,
+        "tick": 135,
+        "worker": 6
+      },
+      {
+        "amount": 8,
+        "kind": 2,
+        "origin": -1,
+        "tick": 137,
+        "worker": 7
+      },
+      {
+        "amount": 8,
+        "kind": 0,
+        "origin": -1,
+        "tick": 140,
+        "worker": 2
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 151,
+        "worker": 3
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 185,
+        "worker": 3
+      },
+      {
+        "amount": 8,
+        "kind": 2,
+        "origin": -1,
+        "tick": 192,
+        "worker": 5
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 202,
+        "worker": 4
+      },
+      {
+        "amount": 8,
+        "kind": 0,
+        "origin": -1,
+        "tick": 208,
+        "worker": 2
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 219,
+        "worker": 3
+      },
+      {
+        "amount": 8,
+        "kind": 0,
+        "origin": -1,
+        "tick": 249,
+        "worker": 6
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 253,
+        "worker": 3
+      },
+      {
+        "amount": 8,
+        "kind": 2,
+        "origin": -1,
+        "tick": 257,
+        "worker": 5
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 270,
+        "worker": 4
+      },
+      {
+        "amount": 8,
+        "kind": 2,
+        "origin": -1,
+        "tick": 272,
+        "worker": 7
+      },
+      {
+        "amount": 8,
+        "kind": 0,
+        "origin": -1,
+        "tick": 276,
+        "worker": 2
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 287,
+        "worker": 3
+      },
+      {
+        "amount": 8,
+        "kind": 2,
+        "origin": -1,
+        "tick": 319,
+        "worker": 5
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 322,
+        "worker": 3
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 338,
+        "worker": 4
+      },
+      {
+        "amount": 8,
+        "kind": 0,
+        "origin": -1,
+        "tick": 344,
+        "worker": 2
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 356,
+        "worker": 3
+      },
+      {
+        "amount": 8,
+        "kind": 0,
+        "origin": -1,
+        "tick": 364,
+        "worker": 6
+      },
+      {
+        "amount": 8,
+        "kind": 2,
+        "origin": -1,
+        "tick": 381,
+        "worker": 5
+      },
+      {
+        "amount": 8,
+        "kind": 1,
+        "origin": -1,
+        "tick": 390,
+        "worker": 3
+      }
+    ],
+    "market_payment": {
+      "accepted": true,
+      "after": [
+        99,
+        18,
+        33
+      ],
+      "before": [
+        99,
+        108,
+        58
+      ],
+      "cells": [
+        [
+          61,
+          7
+        ],
+        [
+          62,
+          7
+        ],
+        [
+          63,
+          7
+        ],
+        [
+          60,
+          8
+        ],
+        [
+          61,
+          8
+        ],
+        [
+          62,
+          8
+        ],
+        [
+          63,
+          8
+        ],
+        [
+          64,
+          8
+        ],
+        [
+          60,
+          9
+        ],
+        [
+          61,
+          9
+        ],
+        [
+          62,
+          9
+        ],
+        [
+          63,
+          9
+        ],
+        [
+          64,
+          9
+        ],
+        [
+          60,
+          10
+        ],
+        [
+          61,
+          10
+        ],
+        [
+          62,
+          10
+        ],
+        [
+          63,
+          10
+        ],
+        [
+          64,
+          10
+        ],
+        [
+          61,
+          11
+        ],
+        [
+          62,
+          11
+        ],
+        [
+          63,
+          11
+        ]
+      ],
+      "delta": [
+        0,
+        90,
+        25
+      ],
+      "expected_native_contact": [
+        64,
+        7
+      ],
+      "fee": [
+        0,
+        90,
+        25
+      ],
+      "plot": [
+        62,
+        9
+      ],
+      "sites_after": 2,
+      "sites_before": 1,
+      "tick": 391
+    },
+    "model_ticks_only": true,
+    "opening": {
+      "age": 1,
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "tick": 0
+    },
+    "pass": true,
+    "physical_phone": false,
+    "preflight": {
+      "rejections": {
+        "solid_stock_artery": 8
+      },
+      "tested": 9
+    },
+    "public": false,
+    "r114_native_material_baseline": [
+      {
+        "atlas_ids": [
+          "-9223371766959698339",
+          "-9223371765885956458",
+          "-9223371766389272946"
+        ],
+        "material_id": "-9223371765432971620",
+        "source_sha256": "b57853d577b3cef1a48f156a9587b6a55520136fd1c04114bf64a49abe6c02f1"
+      },
+      {
+        "atlas_ids": [
+          "-9223371764459893745",
+          "-9223371763386151907",
+          "-9223371763889468400"
+        ],
+        "material_id": "-9223371762933168379",
+        "source_sha256": "57cfbc763c3215f3fbaebc9f45f338aa42b590970d9aab490a22d4289ab7f942"
+      }
+    ],
+    "schema": "vc-r116-native-paid-market-semantic-hd/1",
+    "semantic_load_progress": [
+      {
+        "frame": 1,
+        "state": "{\"actual\":false,\"hold\":\"\",\"maps\":[],\"market_holds\":{},\"packs\":[]}"
+      },
+      {
+        "frame": 20,
+        "state": "{\"actual\":false,\"hold\":\"\",\"maps\":[],\"market_holds\":{},\"packs\":[\"baker\"]}"
+      },
+      {
+        "frame": 21,
+        "state": "{\"actual\":false,\"hold\":\"\",\"maps\":[],\"market_holds\":{},\"packs\":[\"baker\",\"cloth\"]}"
+      },
+      {
+        "frame": 22,
+        "state": "{\"actual\":false,\"hold\":\"\",\"maps\":[\"wood_diff\"],\"market_holds\":{},\"packs\":[\"baker\",\"cloth\"]}"
+      },
+      {
+        "frame": 23,
+        "state": "{\"actual\":false,\"hold\":\"\",\"maps\":[\"wood_diff\",\"wood_normal\"],\"market_holds\":{},\"packs\":[\"baker\",\"cloth\"]}"
+      },
+      {
+        "frame": 24,
+        "state": "{\"actual\":false,\"hold\":\"\",\"maps\":[\"wood_diff\",\"wood_normal\",\"wood_arm\"],\"market_holds\":{},\"packs\":[\"baker\",\"cloth\"]}"
+      },
+      {
+        "frame": 25,
+        "state": "{\"actual\":false,\"hold\":\"\",\"maps\":[\"wood_diff\",\"wood_normal\",\"wood_arm\",\"linen_diff\"],\"market_holds\":{},\"packs\":[\"baker\",\"cloth\"]}"
+      },
+      {
+        "frame": 26,
+        "state": "{\"actual\":false,\"hold\":\"\",\"maps\":[\"wood_diff\",\"wood_normal\",\"wood_arm\",\"linen_diff\",\"linen_normal\"],\"market_holds\":{},\"packs\":[\"baker\",\"cloth\"]}"
+      },
+      {
+        "frame": 28,
+        "state": "{\"actual\":true,\"hold\":\"\",\"maps\":[\"wood_diff\",\"wood_normal\",\"wood_arm\",\"linen_diff\",\"linen_normal\"],\"market_holds\":{},\"packs\":[\"baker\",\"cloth\"]}"
+      }
+    ],
+    "semantic_totals": {
+      "fabric": 5036,
+      "retained": 3648,
+      "wood": 446
+    }
+  },
+  "shutdown_diagnostics": [
+    "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+    "ERROR: 11 resources still in use at exit (run with --verbose for details)."
+  ],
+  "actual_raster": false,
+  "public": false
+}

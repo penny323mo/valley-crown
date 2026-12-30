@@ -1,0 +1,32 @@
+{
+  "actual_browser": false,
+  "actual_raster": false,
+  "actual_routes_unchanged": [
+    "NewSpacingFour native request_lab_new.bind(4,true)",
+    "R118SavedRecords actual existing read-only records"
+  ],
+  "actual_runtime": false,
+  "approved_existing_keyart": {
+    "not_battle_screenshot": true,
+    "path": "art/native-r76-title/valley-title-artwork.webp",
+    "pixels": [
+      1599,
+      900
+    ],
+    "sha256": "5749d0bb507dba4dabae093115ba412deca5db65339a1c26618ed02c4d96a4f5"
+  },
+  "base_source_sha256": "fe54713b3b1c7e7f1af2f16bd5cf3ca08b7e9dcb0620bec83592982d6ecc73bb",
+  "existing_crest_sha256": "ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964",
+  "new_assets": false,
+  "no_extra_title_viewport": true,
+  "public": false,
+  "schema": "vc-r122-native-cinematic-direct-title-source/1",
+  "source_files": {
+    "frontier_r122_cinematic_direct_title.gd": "7160fb94ea24513139b1dc6a22a8594ebcd49758fbc824cdcb0a3273cbe1938c",
+    "frontier_r51_spacing_view.gd": "506358b0547d2a4429e9d4c0c007622908d2ce665b215c466a9366f790433cd8"
+  },
+  "view_anchor": {
+    "after": "const R118RecordsTitle=preload(\"res://frontier_r122_cinematic_direct_title.gd\")",
+    "before": "const R118RecordsTitle=preload(\"res://frontier_r118_spacing_records_title.gd\")"
+  }
+}

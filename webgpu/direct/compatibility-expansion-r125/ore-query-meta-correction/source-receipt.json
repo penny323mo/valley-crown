@@ -1,0 +1,15 @@
+{
+  "schema": "vc-r125-native-ore-query-metadata-existence/1",
+  "source_only": true,
+  "actual_prior_log_sha256": "a1972aa42106445fdd99b86662857f610c7044ffbaea9fa24207e39932f9750d",
+  "actual_prior_error": "The object does not have any meta values with the key r122_original_ore_inspection_pose at pre-mount baseline query",
+  "target": "frontier_realm_resource_inspection.gd",
+  "before": "ae3eaefd80d7c9b6e82e8e75002b26e916d8c5e119ffda8fbac34bea0e222437",
+  "after": "8bf116a7968cb58ba84a51bbe7371c0cc2529a725d1c9399bccd5392ceb9a041",
+  "only_change": {
+    "line": 27,
+    "before": "and node.get_meta(\"r122_original_ore_inspection_pose\",null) is Transform3D",
+    "after": "and node.has_meta(\"r122_original_ore_inspection_pose\") and node.get_meta(\"r122_original_ore_inspection_pose\",null) is Transform3D"
+  },
+  "preserve": "Short-circuit check before metadata read, actual original non-mounted pose remains default, mounted exact old query pose unchanged. No source/runtime mutation."
+}

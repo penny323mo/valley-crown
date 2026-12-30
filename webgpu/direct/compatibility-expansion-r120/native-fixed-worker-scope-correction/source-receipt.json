@@ -1,0 +1,15 @@
+{
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base_r119_source_receipt_sha256": "53cf3303f153df16e060c011b52e6abf610f990744fd953ea02ffab4a414046f",
+  "changed_source": {
+    "frontier_r70_native_battle_hud_layout.gd": {
+      "after": "7b96f92cbace77e09a44d751492fbbca7055eca3c569749e8e50a479436a16b4",
+      "base": "3951a3c743f792bec18b21120456a2ad55f9b382c469b22986d99051763c69e4"
+    }
+  },
+  "native_scope": "actual local native route/viewport/menu/gesture; no test bridge; exact existing Web native surface remains required",
+  "public": false,
+  "schema": "vc-r120-native-fixed-worker-scope-correction-source/1",
+  "source_fix": "mutable BoxContainer; native actual local GUI geometry exclusions; per-scope/per-worker diagnostics"
+}

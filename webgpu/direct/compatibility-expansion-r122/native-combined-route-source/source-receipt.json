@@ -1,0 +1,555 @@
+{
+  "actual_runtime": false,
+  "avoided_duplicate_raw_bytes": 28236082,
+  "base": "vc-r120-four-fixed-worker-native-scope-private-source/project",
+  "currently_admitted_modes": [
+    4
+  ],
+  "exact_shared_raw_aliases": {
+    "grass_path_2_diff_2k.jpg.bin": {
+      "bytes": 2788295,
+      "path": "res://art/native-r70-hd/grass_path_2_diff_2k.jpg.bin",
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+    },
+    "grass_path_2_nor_gl_2k.jpg.bin": {
+      "bytes": 2506245,
+      "path": "res://art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin",
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+    },
+    "leafy_grass_diff_2k.jpg.bin": {
+      "bytes": 4766204,
+      "path": "res://art/native-r70-hd/leafy_grass_diff_2k.jpg.bin",
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+    },
+    "leafy_grass_nor_gl_2k.jpg.bin": {
+      "bytes": 6047262,
+      "path": "res://art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin",
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"
+    },
+    "medieval_wood_arm_r66_1k.jpg.bin": {
+      "bytes": 569729,
+      "path": "res://art/native-r80-paid-halls/medieval_wood_arm_r66_1k.jpg.bin",
+      "sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095"
+    },
+    "medieval_wood_diff_2k.jpg.bin": {
+      "bytes": 3034644,
+      "path": "res://art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin",
+      "sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413"
+    },
+    "medieval_wood_nor_gl_r66_1k.jpg.bin": {
+      "bytes": 911787,
+      "path": "res://art/native-r80-paid-halls/medieval_wood_nor_gl_r66_1k.jpg.bin",
+      "sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99"
+    },
+    "modular_fort_01_wall_arm_derived_1k.png.bin": {
+      "bytes": 1711038,
+      "path": "res://art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin",
+      "sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe"
+    },
+    "modular_fort_01_wall_diff_2k.jpg.bin": {
+      "bytes": 3768092,
+      "path": "res://art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin",
+      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041"
+    },
+    "modular_fort_01_wall_nor_gl_derived_1k.png.bin": {
+      "bytes": 2132786,
+      "path": "res://art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin",
+      "sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2"
+    }
+  },
+  "files": {
+    "art/duel-r67-hd/R122-RAW-ALIAS-RECEIPT.json": {
+      "new_bytes": 2519,
+      "new_sha256": "1a4b72e46da39d72e60b1fa246a01ac4e0fb992e9b450a8f75c17174f636c0ae",
+      "old_sha256": null,
+      "source": null
+    },
+    "art/duel-r67-hd/R93-NORMAL-SOURCE-CREDITS.json": {
+      "new_bytes": 1723,
+      "new_sha256": "d163a1287cd3891d3ad352b701b82920c4cf4c72f3bea060b5c0f094778fa9a3",
+      "old_sha256": null,
+      "source": {
+        "sha256": "d163a1287cd3891d3ad352b701b82920c4cf4c72f3bea060b5c0f094778fa9a3",
+        "source": "vc-r94-duel-ground-relief-web-source/art/duel-r67-hd/R93-NORMAL-SOURCE-CREDITS.json"
+      }
+    },
+    "art/duel-r67-hd/SOURCE-CREDITS.json": {
+      "new_bytes": 3311,
+      "new_sha256": "4be93a2a723aebcb8d48ca40fd6c9c3f79f085f25562f7e679525dca8885e69d",
+      "old_sha256": null,
+      "source": {
+        "sha256": "4be93a2a723aebcb8d48ca40fd6c9c3f79f085f25562f7e679525dca8885e69d",
+        "source": "vc-r94-duel-ground-relief-web-source/art/duel-r67-hd/SOURCE-CREDITS.json"
+      }
+    },
+    "candidate-layout-balanced-r102.json": {
+      "new_bytes": 84867,
+      "new_sha256": "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2",
+      "old_sha256": null,
+      "source": {
+        "sha256": "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2",
+        "source": "vc-r102-fair-six-native-proof/project/candidate-layout-balanced-r102.json"
+      }
+    },
+    "export_presets.cfg": {
+      "new_bytes": 3752,
+      "new_sha256": "c367e17d02622b7e71038ba7e9c1d44ce8207b7e7d9666ca7187e183005ad063",
+      "old_sha256": "207bae55cdf8b57b4f3bdfd47755673ac11a25bef6946889bc2f3ab28418e3ff",
+      "source": {
+        "sha256": "207bae55cdf8b57b4f3bdfd47755673ac11a25bef6946889bc2f3ab28418e3ff",
+        "source": "vc-r120-four-fixed-worker-native-scope-private-source/project/export_presets.cfg"
+      }
+    },
+    "frontier_r121_native_match_router.gd": {
+      "new_bytes": 7421,
+      "new_sha256": "7f7a6f760d1980ffbfd2bcd5e07e601feef613e02400d8a3d6ae2c5f3ea64631",
+      "old_sha256": null,
+      "source": {
+        "sha256": "e0541cf06903a8fdb7157f2d7ace199537c60dadd45ed6366fd870844d8e4015",
+        "source": "frontier_r121_native_match_router.gd"
+      }
+    },
+    "frontier_r121_native_match_selector.gd": {
+      "new_bytes": 3706,
+      "new_sha256": "ca17b73f9c910760b744c7d3774c64d31af2aab0f2bc182e1b099e6161e3d133",
+      "old_sha256": null,
+      "source": {
+        "sha256": "ca17b73f9c910760b744c7d3774c64d31af2aab0f2bc182e1b099e6161e3d133",
+        "source": "frontier_r121_native_match_selector.gd"
+      }
+    },
+    "frontier_r122_duel_base_ground.gdshader": {
+      "new_bytes": 30101,
+      "new_sha256": "bc5ba52e0414ef0aec780670fbf87161fb2057ec30ccfd6e2858d539019b23bc",
+      "old_sha256": null,
+      "source": {
+        "sha256": "bc5ba52e0414ef0aec780670fbf87161fb2057ec30ccfd6e2858d539019b23bc",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_v14_civic_product_ground.gdshader"
+      }
+    },
+    "frontier_r122_duel_district_ground.gdshader": {
+      "new_bytes": 35919,
+      "new_sha256": "47832c2b3042b082d7373b5c9da715f3aa8761ecfb5ff6c8fc61d2f6ab5a268d",
+      "old_sha256": null,
+      "source": {
+        "sha256": "47832c2b3042b082d7373b5c9da715f3aa8761ecfb5ff6c8fc61d2f6ab5a268d",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_v14_civic_product_district_ground.gdshader"
+      }
+    },
+    "frontier_r122_duel_forecourt_ground.gdshader": {
+      "new_bytes": 40061,
+      "new_sha256": "9587b1a3e817fedb4e0620794a950ed9bd70180b27c6e15b2c562a7b18b78930",
+      "old_sha256": null,
+      "source": {
+        "sha256": "9587b1a3e817fedb4e0620794a950ed9bd70180b27c6e15b2c562a7b18b78930",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_v19_timber_gate_forecourt_ground.gdshader"
+      }
+    },
+    "frontier_r122_duel_product_terrain.gd": {
+      "new_bytes": 7697,
+      "new_sha256": "186739d5f9d54fb35a1e507dafe72b4f9f2e5434bae05d1330bee903c13571e1",
+      "old_sha256": null,
+      "source": {
+        "sha256": "4c9fec03390e15736adb4b60ed403641303ef9da4a38361a94fc952c937f47e1",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_v15_civic_crossroads_product_terrain.gd"
+      }
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "new_bytes": 536,
+      "new_sha256": "b38621824b443088bfee2f6dfca6ff3af0f4668840e7f6ba935f775c5525aee7",
+      "old_sha256": null,
+      "source": {
+        "sha256": "b38621824b443088bfee2f6dfca6ff3af0f4668840e7f6ba935f775c5525aee7",
+        "source": "vc-r102-fair-six-native-proof/project/frontier_r46_parallel_fronts_ai.gd"
+      }
+    },
+    "frontier_r46_parallel_fronts_pause.gd": {
+      "new_bytes": 2574,
+      "new_sha256": "b21dc52280575a3a598dd3dc3855aa072d8abb9a9f7e39cf65bb8e754db1733a",
+      "old_sha256": null,
+      "source": {
+        "sha256": "b21dc52280575a3a598dd3dc3855aa072d8abb9a9f7e39cf65bb8e754db1733a",
+        "source": "vc-r102-fair-six-native-proof/project/frontier_r46_parallel_fronts_pause.gd"
+      }
+    },
+    "frontier_r46_parallel_fronts_private.gd": {
+      "new_bytes": 1176,
+      "new_sha256": "863f4bf68457012371e11bdae9156d36991ad8234584c3724b506a2fa4e93fa8",
+      "old_sha256": null,
+      "source": {
+        "sha256": "863f4bf68457012371e11bdae9156d36991ad8234584c3724b506a2fa4e93fa8",
+        "source": "vc-r102-fair-six-native-proof/project/frontier_r46_parallel_fronts_private.gd"
+      }
+    },
+    "frontier_r46_parallel_fronts_scope.gd": {
+      "new_bytes": 2246,
+      "new_sha256": "9cb48b328d3ead91e56aabe8dc83e94e8093ccbd21fddcc9f24dbf591813fa1a",
+      "old_sha256": null,
+      "source": {
+        "sha256": "9cb48b328d3ead91e56aabe8dc83e94e8093ccbd21fddcc9f24dbf591813fa1a",
+        "source": "vc-r102-fair-six-native-proof/project/frontier_r46_parallel_fronts_scope.gd"
+      }
+    },
+    "frontier_r46_parallel_fronts_slot_fence.gd": {
+      "new_bytes": 1346,
+      "new_sha256": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+      "old_sha256": null,
+      "source": {
+        "sha256": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+        "source": "vc-r102-fair-six-native-proof/project/frontier_r46_parallel_fronts_slot_fence.gd"
+      }
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "new_bytes": 14930,
+      "new_sha256": "4f0e3d6ba6629192b04c19c02533df4372446383f6af1c17ead405e100d9e505",
+      "old_sha256": null,
+      "source": {
+        "sha256": "93af6e312b87213b312edae8da25b20b0a9147a320216c5d3f73c1647a78ced7",
+        "source": "vc-r102-fair-six-native-proof/project/frontier_r46_parallel_fronts_view.gd"
+      }
+    },
+    "frontier_r46_parallel_fronts_view.tscn": {
+      "new_bytes": 199,
+      "new_sha256": "dbc038f15beeac5cf139c8894a5035f877b14f55206778bf9c3688bc570f0a98",
+      "old_sha256": null,
+      "source": {
+        "sha256": "dbc038f15beeac5cf139c8894a5035f877b14f55206778bf9c3688bc570f0a98",
+        "source": "vc-r102-fair-six-native-proof/project/frontier_r46_parallel_fronts_view.tscn"
+      }
+    },
+    "frontier_r46_parallel_render_bridge.gd": {
+      "new_bytes": 4482,
+      "new_sha256": "cfc3f4db2458e7a379bc38cc0750a0ec8cb6f7eed8f6388d710544af5ee5ffae",
+      "old_sha256": null,
+      "source": {
+        "sha256": "cfc3f4db2458e7a379bc38cc0750a0ec8cb6f7eed8f6388d710544af5ee5ffae",
+        "source": "vc-r102-fair-six-native-proof/project/frontier_r46_parallel_render_bridge.gd"
+      }
+    },
+    "frontier_r46_parallel_settlement_authority.gd": {
+      "new_bytes": 6393,
+      "new_sha256": "dd1ec5bc021d39f5debb3b421d92b7dbb76f5e2f330adf1de33db63807af0f52",
+      "old_sha256": null,
+      "source": {
+        "sha256": "dd1ec5bc021d39f5debb3b421d92b7dbb76f5e2f330adf1de33db63807af0f52",
+        "source": "vc-r102-fair-six-native-proof/project/frontier_r46_parallel_settlement_authority.gd"
+      }
+    },
+    "frontier_r46_parallel_stock_authority.gd": {
+      "new_bytes": 2322,
+      "new_sha256": "1f31fc981aedf10083bc1610de5b70f8849219a9a0cae74b561577fc7a720b94",
+      "old_sha256": null,
+      "source": {
+        "sha256": "1f31fc981aedf10083bc1610de5b70f8849219a9a0cae74b561577fc7a720b94",
+        "source": "vc-r102-fair-six-native-proof/project/frontier_r46_parallel_stock_authority.gd"
+      }
+    },
+    "frontier_r47_duel_pause.gd": {
+      "new_bytes": 2580,
+      "new_sha256": "c4ffd99efe8eb8a7b5051b5f78c2d0105942ad8504cb6be839a895fc231de134",
+      "old_sha256": null,
+      "source": {
+        "sha256": "c4ffd99efe8eb8a7b5051b5f78c2d0105942ad8504cb6be839a895fc231de134",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r47_duel_pause.gd"
+      }
+    },
+    "frontier_r47_duel_private.gd": {
+      "new_bytes": 971,
+      "new_sha256": "b50d78aec12b71aa3f823d58334c081e9c8e208e8e333b441b3db44a3a6e7832",
+      "old_sha256": null,
+      "source": {
+        "sha256": "b50d78aec12b71aa3f823d58334c081e9c8e208e8e333b441b3db44a3a6e7832",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r47_duel_private.gd"
+      }
+    },
+    "frontier_r47_duel_scope.gd": {
+      "new_bytes": 2080,
+      "new_sha256": "100b689f450a654fd08cce41af0745872f9dd9bd219edba816910107fe90813d",
+      "old_sha256": null,
+      "source": {
+        "sha256": "100b689f450a654fd08cce41af0745872f9dd9bd219edba816910107fe90813d",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r47_duel_scope.gd"
+      }
+    },
+    "frontier_r47_duel_slot_fence.gd": {
+      "new_bytes": 1307,
+      "new_sha256": "fa4ce3473936af6cab89fc11e780b6f950584c1c29b2b1053e3769c8e2ff2ec8",
+      "old_sha256": null,
+      "source": {
+        "sha256": "fa4ce3473936af6cab89fc11e780b6f950584c1c29b2b1053e3769c8e2ff2ec8",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r47_duel_slot_fence.gd"
+      }
+    },
+    "frontier_r51_spacing_view.gd": {
+      "new_bytes": 33862,
+      "new_sha256": "d44500b81a98057ef368afde1571b1fcb0f6cf6cd29f627da15719104de5c35f",
+      "old_sha256": "70acb1743ade2ebfdd0ad712dee9d133c205de7d3c9b82497605be919ef2f67f",
+      "source": {
+        "sha256": "70acb1743ade2ebfdd0ad712dee9d133c205de7d3c9b82497605be919ef2f67f",
+        "source": "vc-r120-four-fixed-worker-native-scope-private-source/project/frontier_r51_spacing_view.gd"
+      }
+    },
+    "frontier_r62_duel_art_bridge.gd": {
+      "new_bytes": 12821,
+      "new_sha256": "2ea8417a5aff49bdac36b174a3eeab68ac2f28d7c96e008b063d59c4c207dfcb",
+      "old_sha256": null,
+      "source": {
+        "sha256": "2ea8417a5aff49bdac36b174a3eeab68ac2f28d7c96e008b063d59c4c207dfcb",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r62_duel_art_bridge.gd"
+      }
+    },
+    "frontier_r62_duel_art_scope.gd": {
+      "new_bytes": 2091,
+      "new_sha256": "1453a10075d9995df3777854bc7178b5f264f7dbf389b28e6f2c95db32d2f011",
+      "old_sha256": null,
+      "source": {
+        "sha256": "1453a10075d9995df3777854bc7178b5f264f7dbf389b28e6f2c95db32d2f011",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r62_duel_art_scope.gd"
+      }
+    },
+    "frontier_r62_duel_art_view.gd": {
+      "new_bytes": 26876,
+      "new_sha256": "2999a30c33fba36bf1882968f3d53d7c57c975d5c9c63e053c7e743632604032",
+      "old_sha256": null,
+      "source": {
+        "sha256": "c17092fc28b4b3fb9173d4b0b027f5142b58a6337164aa986b4e50c4e27517d8",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r62_duel_art_view.gd"
+      }
+    },
+    "frontier_r62_duel_art_view.tscn": {
+      "new_bytes": 189,
+      "new_sha256": "d4235f0e093c14c5c237fccb515b251703930a3daf68edbc5e18831134e1b9ca",
+      "old_sha256": null,
+      "source": {
+        "sha256": "d4235f0e093c14c5c237fccb515b251703930a3daf68edbc5e18831134e1b9ca",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r62_duel_art_view.tscn"
+      }
+    },
+    "frontier_r62_duel_current_terrain.gd": {
+      "new_bytes": 10982,
+      "new_sha256": "319ad06a7ed01794f7ea22e01d9b2dc95ac20510aa1db546444f11a4c8017c51",
+      "old_sha256": null,
+      "source": {
+        "sha256": "319ad06a7ed01794f7ea22e01d9b2dc95ac20510aa1db546444f11a4c8017c51",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r62_duel_current_terrain.gd"
+      }
+    },
+    "frontier_r62_duel_district_contact.gd": {
+      "new_bytes": 15978,
+      "new_sha256": "1241e0ecb99be35e0286a6e7c05d5b742a540058bf8e67926b2bb8875b5784ed",
+      "old_sha256": null,
+      "source": {
+        "sha256": "3c223174415d3216f0c66d8bf89ddc91ad78ef6c2d9f9eba0b37a9571c0f60ff",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r62_duel_district_contact.gd"
+      }
+    },
+    "frontier_r62_duel_gate_forecourt.gd": {
+      "new_bytes": 9308,
+      "new_sha256": "3d6c62dd0f95f02fd4948b91debba6b6e646821afd18a3dbb577b9269f6e9fa1",
+      "old_sha256": null,
+      "source": {
+        "sha256": "c0fe658e3b0dc735d8b7fc9693af31f9f09ef0a060dde31cdaa94641a402087b",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r62_duel_gate_forecourt.gd"
+      }
+    },
+    "frontier_r67_duel_product_materials.gd": {
+      "new_bytes": 15303,
+      "new_sha256": "2865f9e917494536f53ba8c93999c03b919d8fdcbb625cd18be99528c4d8bc6e",
+      "old_sha256": null,
+      "source": {
+        "sha256": "7302d86d771b4f43ef049618a18d36fd5eed885f30e4b8770a17df680d8b115d",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r67_duel_product_materials.gd"
+      }
+    },
+    "frontier_r72_duel_house_placement.gd": {
+      "new_bytes": 5114,
+      "new_sha256": "77276a6f950be0d67601111e4bf95f38255efbb498339861bf690ab979fd39ac",
+      "old_sha256": null,
+      "source": {
+        "sha256": "77276a6f950be0d67601111e4bf95f38255efbb498339861bf690ab979fd39ac",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r72_duel_house_placement.gd"
+      }
+    },
+    "frontier_r75_six_semantic_context_bridge.gd": {
+      "new_bytes": 29471,
+      "new_sha256": "be296e721623ff9121f2f37c0be4fe42f36e4a0d8731f66b863aec9ee0a0ca4d",
+      "old_sha256": null,
+      "source": {
+        "sha256": "be296e721623ff9121f2f37c0be4fe42f36e4a0d8731f66b863aec9ee0a0ca4d",
+        "source": "vc-r102-fair-six-native-proof/project/frontier_r75_six_semantic_context_bridge.gd"
+      }
+    },
+    "frontier_r83_duel_detailed_keep.gd": {
+      "new_bytes": 14020,
+      "new_sha256": "70e273600966c7d22ee7b56a4785723a4cdca4b71b280684de3d8a3537bbccd6",
+      "old_sha256": null,
+      "source": {
+        "sha256": "70e273600966c7d22ee7b56a4785723a4cdca4b71b280684de3d8a3537bbccd6",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r83_duel_detailed_keep.gd"
+      }
+    },
+    "frontier_r87_duel_tactical_camera.gd": {
+      "new_bytes": 10562,
+      "new_sha256": "37aaf77f8d170043cf1e97a1f59da493fc20dc0d7b88e1fbc1a55d8d927aa81b",
+      "old_sha256": null,
+      "source": {
+        "sha256": "37aaf77f8d170043cf1e97a1f59da493fc20dc0d7b88e1fbc1a55d8d927aa81b",
+        "source": "vc-r94-duel-ground-relief-web-source/frontier_r87_duel_tactical_camera.gd"
+      }
+    },
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": {
+      "new_bytes": 10058,
+      "new_sha256": "d4ff2b68423886fb778464993f87bf66067058110038f37bfec0d12e66f0523a",
+      "old_sha256": null,
+      "source": {
+        "sha256": "d4ff2b68423886fb778464993f87bf66067058110038f37bfec0d12e66f0523a",
+        "source": "vc-r102-fair-six-native-proof/project/frontier_v45_civic_parallel_fronts_geometry_candidate.gd"
+      }
+    },
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": {
+      "new_bytes": 10616,
+      "new_sha256": "7334a44ed8910cfa17f01a56d9756eb743392e71befc0ec2404043b8cad70fcc",
+      "old_sha256": null,
+      "source": {
+        "sha256": "7334a44ed8910cfa17f01a56d9756eb743392e71befc0ec2404043b8cad70fcc",
+        "source": "vc-r102-fair-six-native-proof/project/frontier_v45_civic_parallel_fronts_match_candidate.gd"
+      }
+    },
+    "project.godot": {
+      "new_bytes": 678,
+      "new_sha256": "8ae82bc2604a6ce2832f5b551b71e27b8c18274efa9613806aff8b96aad474ca",
+      "old_sha256": "2ffbdb43878d530ebecd59cd1e59020f5ea2ddacf4c6cb01d5b8720f7d534d42",
+      "source": {
+        "sha256": "2ffbdb43878d530ebecd59cd1e59020f5ea2ddacf4c6cb01d5b8720f7d534d42",
+        "source": "vc-r120-four-fixed-worker-native-scope-private-source/project/project.godot"
+      }
+    }
+  },
+  "four_shared_base_17_unchanged": true,
+  "four_title_modification_and_conditional_observation_only": true,
+  "literal_unresolved_or_dynamic": {
+    "frontier_r47_duel_scope.gd": [
+      "frontier_r47_duel_view.gd"
+    ],
+    "frontier_r51_spacing_view.gd": [
+      "ui/portraits/r93/%s.png"
+    ],
+    "frontier_r67_duel_product_materials.gd": [
+      "art/civic/"
+    ],
+    "frontier_r83_duel_detailed_keep.gd": [
+      "art/native-r82-architecture/"
+    ]
+  },
+  "new_binary_bytes": 0,
+  "new_source_overlay_bytes": 472148,
+  "no_old_optional_renderer_mount_two_six": true,
+  "public": false,
+  "schema": "vc-r122-native-combined-route-overlay/1",
+  "shared_mismatches_resolved": {
+    "frontier_compact_fortified_match.gd": {
+      "base_r120_sha256": "840df4cf9bbc8869066a327c3aa454d1f26babdffa10951e6860c4e27153804b",
+      "duel_donor_sha256": "b58cfb22a877e5b1a7aae05f04f5d28e878aada26645ac7347d9ffef0a08fff4",
+      "resolution": "keep_r120_shared_current",
+      "six_donor_sha256": "b58cfb22a877e5b1a7aae05f04f5d28e878aada26645ac7347d9ffef0a08fff4"
+    },
+    "frontier_flora.gd": {
+      "base_r120_sha256": "88f588e7957964f7982998b05626f834ca27f950e6642ec2f87c06200a4963ba",
+      "duel_donor_sha256": "b345c5e6e0051029bad089ecaaa9af91474854f862e080f28d9af6509ed1e4ba",
+      "resolution": "keep_r120_shared_current",
+      "six_donor_sha256": "b345c5e6e0051029bad089ecaaa9af91474854f862e080f28d9af6509ed1e4ba"
+    },
+    "frontier_market.gd": {
+      "base_r120_sha256": "944f4ebd1d3e041cdb3af5d9868ae8d6c2005f80dbe41033414e1c0fcf8b9376",
+      "duel_donor_sha256": "00df468d820da5759c1b2b07a25bcb03834ae72e6fbf5fd24b4a30dcf684322f",
+      "resolution": "keep_r120_shared_current",
+      "six_donor_sha256": "00df468d820da5759c1b2b07a25bcb03834ae72e6fbf5fd24b4a30dcf684322f"
+    },
+    "frontier_recovery_pine_grove.gd": {
+      "base_r120_sha256": "b404e09f4eb38e59c36c6a8d2240097ff3e71fc73a7a358ea127b5c7d8d9f8d2",
+      "duel_donor_sha256": "85841f922dcc255a94271775fc3967802dd1d078bdddfd6b3ae2398872922b2e",
+      "resolution": "keep_r120_shared_current",
+      "six_donor_sha256": "85841f922dcc255a94271775fc3967802dd1d078bdddfd6b3ae2398872922b2e"
+    },
+    "frontier_team_match.gd": {
+      "base_r120_sha256": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+      "duel_donor_sha256": "805bd2aeb7d4c8fb9006958a02633180d51d436ea380552487103ea89ea7ac5f",
+      "resolution": "keep_r120_shared_current",
+      "six_donor_sha256": "805bd2aeb7d4c8fb9006958a02633180d51d436ea380552487103ea89ea7ac5f"
+    },
+    "frontier_team_view.gd": {
+      "base_r120_sha256": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+      "duel_donor_sha256": "3723c14bb6423e8b6d372ef840f8cbeddbacd7ba0347e15a71e22b3c74789ea3",
+      "resolution": "keep_r120_shared_current",
+      "six_donor_sha256": "3723c14bb6423e8b6d372ef840f8cbeddbacd7ba0347e15a71e22b3c74789ea3"
+    },
+    "frontier_v10_regional_command_folio.gd": {
+      "base_r120_sha256": "2419bd3dcb857f3821cb7472a2a9b46ff7e108b3b250ad5af301f7102fe60a78",
+      "duel_donor_sha256": "9b8a96ad3dff57e511ac2072dd42da0c66d58ef7befe112f64a0f835b1075051",
+      "resolution": "keep_r120_shared_current",
+      "six_donor_sha256": "9b8a96ad3dff57e511ac2072dd42da0c66d58ef7befe112f64a0f835b1075051"
+    },
+    "frontier_v14_civic_field_dossier.gd": {
+      "base_r120_sha256": "c033a7ff2cd544dcaf22116e1ea6c5e772a9627fe567b730918c39ff51955129",
+      "duel_donor_sha256": "f14d9bd8d9a171bfc767499cb150359abfe75c4f51c4cec11f53fc01ccb6539e",
+      "resolution": "keep_r120_shared_current",
+      "six_donor_sha256": "f14d9bd8d9a171bfc767499cb150359abfe75c4f51c4cec11f53fc01ccb6539e"
+    },
+    "frontier_v14_civic_forest_dense_shell.gd": {
+      "base_r120_sha256": "def6f6dd4a558ae2e723f00cf4da412c30f9aa2e2b353f889d040ac2bcf102ee",
+      "duel_donor_sha256": "4ab4a4f3e366bd90f29e35e0885ffc192bc4baf65e9b400c7b9dece9d4c6114c",
+      "resolution": "keep_r120_shared_current",
+      "six_donor_sha256": "4ab4a4f3e366bd90f29e35e0885ffc192bc4baf65e9b400c7b9dece9d4c6114c"
+    },
+    "frontier_v14_civic_product_district_ground.gdshader": {
+      "base_r120_sha256": "4771296b0bede9ca9403de4d00097dc6f29516bd75da5a3774213cad4bdb51db",
+      "duel_donor_sha256": "47832c2b3042b082d7373b5c9da715f3aa8761ecfb5ff6c8fc61d2f6ab5a268d",
+      "resolution": "keep_r120_namespaced_duel_shader",
+      "six_donor_sha256": "47832c2b3042b082d7373b5c9da715f3aa8761ecfb5ff6c8fc61d2f6ab5a268d"
+    },
+    "frontier_v14_civic_product_ground.gdshader": {
+      "base_r120_sha256": "092bda6edb18c5c6dca9c77e6a90fe3539934a875c5f29e80734f236141aa3d5",
+      "duel_donor_sha256": "bc5ba52e0414ef0aec780670fbf87161fb2057ec30ccfd6e2858d539019b23bc",
+      "resolution": "keep_r120_namespaced_duel_shader",
+      "six_donor_sha256": "bc5ba52e0414ef0aec780670fbf87161fb2057ec30ccfd6e2858d539019b23bc"
+    },
+    "frontier_v15_civic_crossroads_field_dossier.gd": {
+      "base_r120_sha256": "80990e6a27e2fc1534246a3cd7c3e45c3b725351d2c549f66afbba9fdb75602f",
+      "duel_donor_sha256": "c72c29e83031c481546bef4b787b34bfbede9a75b5db307e1cf7239ccd5db1ad",
+      "resolution": "keep_r120_shared_current",
+      "six_donor_sha256": "c72c29e83031c481546bef4b787b34bfbede9a75b5db307e1cf7239ccd5db1ad"
+    },
+    "frontier_v15_civic_crossroads_forest_dense_shell.gd": {
+      "base_r120_sha256": "def6f6dd4a558ae2e723f00cf4da412c30f9aa2e2b353f889d040ac2bcf102ee",
+      "duel_donor_sha256": "4ab4a4f3e366bd90f29e35e0885ffc192bc4baf65e9b400c7b9dece9d4c6114c",
+      "resolution": "keep_r120_shared_current",
+      "six_donor_sha256": "4ab4a4f3e366bd90f29e35e0885ffc192bc4baf65e9b400c7b9dece9d4c6114c"
+    },
+    "frontier_v17_crossroads_command_table.gd": {
+      "base_r120_sha256": "26a2999538ecfb91845fc8b13af617547111f6952e5bc3366806a491c97cfce2",
+      "duel_donor_sha256": "cd3a987950b8341b8ac6226255694937527c5240ba3543490bcf11197ddadd58",
+      "resolution": "keep_r120_shared_current",
+      "six_donor_sha256": "cd3a987950b8341b8ac6226255694937527c5240ba3543490bcf11197ddadd58"
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "base_r120_sha256": "d7de2efd0233b43754741c7c28cde36613cac5831e4e9b6caaef9e65d91416e0",
+      "duel_donor_sha256": "9587b1a3e817fedb4e0620794a950ed9bd70180b27c6e15b2c562a7b18b78930",
+      "resolution": "keep_r120_namespaced_duel_shader",
+      "six_donor_sha256": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978"
+    },
+    "frontier_v22_current_terrain_authority.gd": {
+      "base_r120_sha256": "2311fd8ee4201df2bbda99bdf7a074aaa7b712492234c6ac30b36c130e069194",
+      "duel_donor_sha256": "fef61365bb50fe1948a26be03ebc90f1a0c10611e23a104e5eca4e287ba25c29",
+      "resolution": "keep_r120_observational_sha_profile",
+      "six_donor_sha256": "fef61365bb50fe1948a26be03ebc90f1a0c10611e23a104e5eca4e287ba25c29"
+    },
+    "frontier_v9_r043_woodland_shell.gd": {
+      "base_r120_sha256": "d8d42cf6fbca8fca19e4c9acecd0184779a0705c267d5319ff9e490f4834fc8d",
+      "duel_donor_sha256": "2627a53b27ed7f91006fad22208476573db562878d3e0bbaa2e901f84c0549f3",
+      "resolution": "keep_r120_shared_current",
+      "six_donor_sha256": "2627a53b27ed7f91006fad22208476573db562878d3e0bbaa2e901f84c0549f3"
+    }
+  },
+  "source_audit_sha256": "60e36e1aaeecc0148b1666a714e3166b69f8bd175022deea31dfa4d4562534cb",
+  "two_six_fresh_only": true
+}

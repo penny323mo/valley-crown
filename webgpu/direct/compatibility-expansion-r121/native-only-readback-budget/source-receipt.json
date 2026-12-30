@@ -1,0 +1,36 @@
+{
+  "actual_browser": false,
+  "actual_runtime": false,
+  "entries": {
+    "frontier_r53_spacing_artist_bridge.gd": {
+      "after": "d475b98e3a5a1825e594b07318d8f744b64fae23b245bca8184cacec6522abc2",
+      "before": "846180787aa12245b2f06be1d02de8d1e4bdee30062a35fcb1082d2312a794de",
+      "bytes_after": 14116,
+      "bytes_before": 12846
+    },
+    "frontier_r83_startup_transition_bridge.gd": {
+      "after": "c1ed1275212f19e47047e3d220dd7407b20fd3146b263c79775125190130b25d",
+      "before": "eec6993789558849a6d9efbc9cbb9a5af7abb80f201efcaf13a3ec4f49bfaef4",
+      "bytes_after": 18692,
+      "bytes_before": 18164
+    },
+    "host.template.mjs": {
+      "after": "280dd5f88a24cc8e8428b99bb9a90feec3f7acd5bd290632720ff99fccb70709",
+      "before": "926bc86366a4335261fa6961b9d4f4a53b2313d3cf111551e9ce1476c308be54",
+      "bytes_after": 25864,
+      "bytes_before": 24207
+    },
+    "native-only-boot.template.mjs": {
+      "after": "9c41bc7820e28f3f08f48deb0a7763fea636e52041d233e2d1a676dbf7992170",
+      "before": "e1cfa9bc7e58bacff269a21350e251b209d89e6f2e60a363e726c989f2f9ad92",
+      "bytes_after": 6452,
+      "bytes_before": 6428
+    }
+  },
+  "exact_base_source_receipt": "53cf3303f153df16e060c011b52e6abf610f990744fd953ea02ffab4a414046f",
+  "freshness_threshold_unchanged": 1500,
+  "no_model_or_visual_source_change": true,
+  "physical_input_unchanged": true,
+  "schema": "vc-r120-native-only-passive-observer-source/1",
+  "source_only": true
+}

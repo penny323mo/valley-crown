@@ -1,0 +1,23 @@
+{
+  "schema": "vc-r125-native-ore-helper-meta-existence/1",
+  "source_only": true,
+  "actual_prior_log_sha256": "a1972aa42106445fdd99b86662857f610c7044ffbaea9fa24207e39932f9750d",
+  "target": "frontier_r122_native_ore_detail.gd",
+  "before": "71c275dab0918b807e4da51434f9d4f62b351f310d0a478117b20cb5c91ae6b5",
+  "after": "ae241f66f64a929548243dc00436614cfcf14d920ecdd23b3985e237f8e5bcdf",
+  "only_changes": [
+    {
+      "before": "and n.get_meta(QUERY_META,null)==row.old_pose",
+      "after": "and n.has_meta(QUERY_META) and n.get_meta(QUERY_META,null)==row.old_pose"
+    },
+    {
+      "before": "or n.get_meta(QUERY_META,null)!=previous.old_pose",
+      "after": "or not n.has_meta(QUERY_META) or n.get_meta(QUERY_META,null)!=previous.old_pose"
+    },
+    {
+      "before": "or n.get_meta(QUERY_META,null)!=old.old_pose",
+      "after": "or not n.has_meta(QUERY_META) or n.get_meta(QUERY_META,null)!=old.old_pose"
+    }
+  ],
+  "preserve": "Only short-circuit existence guard for already-bound restore/eligible/receipt metadata comparison, original successful R124 pose/material and fit unchanged. Missing metadata is a hold, not widened acceptance."
+}

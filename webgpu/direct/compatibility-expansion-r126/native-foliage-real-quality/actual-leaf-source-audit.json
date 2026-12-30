@@ -1,0 +1,53 @@
+{
+  "actual_runtime_or_raster": false,
+  "assets": {
+    "beech": {
+      "actual_2048_top_sha256": "66ce524b3b619dfcbf2e43c599a40a20cc35eddc2c6fa6d408234fbf2cfeec74",
+      "actual_archive_sha256": "e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4",
+      "actual_decoded_sha256": "293363f686fec3b36a948723cd9dbede098cfd79f3582c1fbfc15bd58e6cec66",
+      "actual_top_visible_fraction": 0.14544057846069336,
+      "actual_visible_rgb_quantiles": [
+        [
+          74.0,
+          100.0,
+          38.0
+        ],
+        [
+          87.0,
+          114.0,
+          41.0
+        ],
+        [
+          111.0,
+          136.0,
+          47.0
+        ]
+      ]
+    },
+    "spruce": {
+      "actual_2048_top_sha256": "513e146ce87c39571e0fdd2aa10c7dc83f081cfaacdb99e9dd30815c29a39761",
+      "actual_archive_sha256": "c36d432be380836a5e84e6e557a28d5a6e95021fbc31f1b8642a4a195880a2b1",
+      "actual_decoded_sha256": "d3a8500e97aea0759fd5308581ee2d80627d33f020375695bcd73ad78ef35c08",
+      "actual_top_visible_fraction": 0.1936323642730713,
+      "actual_visible_rgb_quantiles": [
+        [
+          51.0,
+          73.0,
+          47.0
+        ],
+        [
+          56.0,
+          80.0,
+          49.0
+        ],
+        [
+          99.0,
+          98.0,
+          59.0
+        ]
+      ]
+    }
+  },
+  "current_source_color_grade_provenance": "R107; actual archived source before R114 exact six tiny lower mip bytes applied at runtime",
+  "schema": "vc-r126-original-2k-leaf-source-audit/1"
+}

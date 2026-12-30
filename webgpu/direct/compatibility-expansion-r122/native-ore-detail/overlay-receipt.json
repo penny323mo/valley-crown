@@ -1,0 +1,68 @@
+{
+  "schema": "vc-r122-native-ore-detail-overlay/1",
+  "source_only": true,
+  "current_r120_exact": true,
+  "old_source": "a15878c1dd08b758508a58e0131a6f319e644697507244d01fa5c0049c26f326",
+  "new_helper": "b7b0e101803ceeeb8fd0548febc85893a8017bdb56ffb963ce232a0a76452964",
+  "replacements": [
+    {
+      "source": "vc-r122-native-ore-detail/frontier_r51_spacing_view.gd",
+      "target": "frontier_r51_spacing_view.gd",
+      "old": "70acb1743ade2ebfdd0ad712dee9d133c205de7d3c9b82497605be919ef2f67f",
+      "new": "92d3483d3f38fc4a4121193f21852dd6e915b6295d63f7dae0ba3d2c070ffcf4"
+    },
+    {
+      "source": "vc-r122-native-ore-detail/frontier_realm_resource_inspection.gd",
+      "target": "frontier_realm_resource_inspection.gd",
+      "old": "7fcce0fd8f57d1b665ba5a4a878e6e8ec71b47f3be68347a5464fbe449937116",
+      "new": "ae3eaefd80d7c9b6e82e8e75002b26e916d8c5e119ffda8fbac34bea0e222437"
+    },
+    {
+      "source": "vc-r122-native-ore-detail/export_presets.cfg",
+      "target": "export_presets.cfg",
+      "old": "207bae55cdf8b57b4f3bdfd47755673ac11a25bef6946889bc2f3ab28418e3ff",
+      "new": "c5a8ebc65481a0c005135b546fddece6a4304187c2ba86a7c0a699a1aaa973f9"
+    }
+  ],
+  "additions": [
+    {
+      "source": "vc-r122-native-ore-detail/boulder_01_diff_2k.jpg",
+      "target": "art/native-r122-ore/boulder_01_diff_2k.jpg.bin",
+      "sha256": "90bbaa17c1fe0254d2b0b6e5148264fa834953a72724d566f14af029eebe3ca3",
+      "bytes": 3672483
+    },
+    {
+      "source": "vc-r122-native-ore-detail/boulder_01_nor_gl_1k.jpg",
+      "target": "art/native-r122-ore/boulder_01_nor_gl_1k.jpg.bin",
+      "sha256": "0810cf6e89d89bb6eb065b4d2e2855288f5dcbd2c15c6e40ab90d462021b50aa",
+      "bytes": 1183552
+    },
+    {
+      "source": "vc-r122-native-ore-detail/boulder_01_arm_1k.jpg",
+      "target": "art/native-r122-ore/boulder_01_arm_1k.jpg.bin",
+      "sha256": "c57187c5746b6be913fa53846cb44ff78743e7ca5000f131c9627b99563c2b87",
+      "bytes": 659386
+    },
+    {
+      "source": "vc-r122-native-ore-detail/SOURCE-CREDITS.md",
+      "target": "art/native-r122-ore/SOURCE-CREDITS.md",
+      "sha256": "2768dcfaf00e30192f2e8eb6ea76d08d0296da99d53e82f45430643955682410",
+      "bytes": 685
+    },
+    {
+      "source": "vc-r122-native-ore-detail/SOURCE-RECEIPT.json",
+      "target": "art/native-r122-ore/SOURCE-RECEIPT.json",
+      "sha256": "a514c0ba99a1336853ff9f7c15e04f80854b2869ff46d9e6126b1c81eb7d1038",
+      "bytes": 2137
+    },
+    {
+      "source": "vc-r122-native-ore-detail/frontier_r122_native_ore_detail.gd",
+      "target": "frontier_r122_native_ore_detail.gd",
+      "sha256": "b7b0e101803ceeeb8fd0548febc85893a8017bdb56ffb963ce232a0a76452964",
+      "bytes": 11016
+    }
+  ],
+  "genuine_map_bytes": 5515421,
+  "native_readback": "native_original_ore_detail.actual_current_ore_rows",
+  "quality_hold": "actual pixel quality/phone/public not qualified; 2K source and native mesh identity source-only; preserve original fallback; no game/export/import/push"
+}

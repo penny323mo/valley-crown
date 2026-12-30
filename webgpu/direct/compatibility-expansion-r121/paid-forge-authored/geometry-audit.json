@@ -1,0 +1,521 @@
+{
+  "schema": "vc-r121-forge-authored-geometry-audit/1",
+  "source_sha256": "0ee382e9f4f25b083440605708fd15ea5e203861858d9e046f1ac9389a5bb533",
+  "source_triangles": 9334,
+  "source_meshes": 21,
+  "source_bounds": [
+    [
+      -4.610000133514404,
+      -0.08001120610875034,
+      -3.5126221134734834
+    ],
+    [
+      4.780099868774414,
+      7.261205726564949,
+      3.515839095361301
+    ]
+  ],
+  "uniform_scale": 0.25,
+  "native_translation": [
+    -0.02126246690750122,
+    0.020002801527187586,
+    -0.00040212273597717285
+  ],
+  "native_bounds": [
+    [
+      -1.1737625002861023,
+      0.0,
+      -0.878557651104348
+    ],
+    [
+      1.1737625002861023,
+      1.8353042331684248,
+      0.878557651104348
+    ]
+  ],
+  "old_smithy_sha256": "ce1c27ae3ea7a893dd04b121a56a7589e614fe7bcf6a16d7f11d18ad0ccf08d3",
+  "old_smithy_native_bounds": [
+    [
+      -1.628999991416931,
+      0.0,
+      -0.9720000171661377
+    ],
+    [
+      1.628999991416931,
+      1.9034675065800546,
+      0.9720000171661377
+    ]
+  ],
+  "old_smithy_triangles": 2053,
+  "native_legal_half_rect": [
+    1.84,
+    1.21
+  ],
+  "native_query_height": 1.65,
+  "source_query_diagonal_lattice": {
+    "(1, 1)": {
+      "samples": 196014,
+      "inside_native_ground_or_roof_rect": 196014,
+      "misses": 0
+    },
+    "(1, -1)": {
+      "samples": 196014,
+      "inside_native_ground_or_roof_rect": 196014,
+      "misses": 0
+    },
+    "(-1, 1)": {
+      "samples": 196014,
+      "inside_native_ground_or_roof_rect": 196014,
+      "misses": 0
+    },
+    "(-1, -1)": {
+      "samples": 196014,
+      "inside_native_ground_or_roof_rect": 196014,
+      "misses": 0
+    }
+  },
+  "actual_runtime_query_proven": false,
+  "roles": [
+    {
+      "name": "bellows_iron",
+      "role": "iron",
+      "triangles": 64,
+      "vertices": 96,
+      "bounds": [
+        [
+          -3.755962371826172,
+          1.0387028455734253,
+          -1.9599979016205182
+        ],
+        [
+          -3.63596248626709,
+          1.1587027311325073,
+          -1.9400021937469134
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 1.8101952739581764
+    },
+    {
+      "name": "bellows_leather",
+      "role": "leather",
+      "triangles": 32,
+      "vertices": 60,
+      "bounds": [
+        [
+          -3.8880068350794215,
+          0.6900094448970986,
+          -2.4749999046325684
+        ],
+        [
+          -3.4335847805974584,
+          0.9986934364391136,
+          -1.4250000715255737
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 1.8073016126067738
+    },
+    {
+      "name": "bellows_plank",
+      "role": "plank",
+      "triangles": 40,
+      "vertices": 52,
+      "bounds": [
+        [
+          -3.7759623527526855,
+          0.7699833637007032,
+          -2.3750227099277765
+        ],
+        [
+          -2.700000047683716,
+          1.0387194627992358,
+          -1.524977385439655
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 0.8217025210562916
+    },
+    {
+      "name": "body_coal",
+      "role": "coal",
+      "triangles": 712,
+      "vertices": 1309,
+      "bounds": [
+        [
+          -3.7827425164491615,
+          -0.020569607633643017,
+          -2.25
+        ],
+        [
+          -0.6000329094617882,
+          0.8046923857363986,
+          2.3772006034851074
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 1.933805185654526
+    },
+    {
+      "name": "body_dark",
+      "role": "dark",
+      "triangles": 12,
+      "vertices": 24,
+      "bounds": [
+        [
+          -1.5499999523162842,
+          7.201218551694328,
+          -2.4499993105730624
+        ],
+        [
+          -0.9500000476837158,
+          7.261205726564949,
+          -2.100000880161801
+        ]
+      ],
+      "uv_present": false,
+      "uv_repeats_per_source_m": null
+    },
+    {
+      "name": "body_daub",
+      "role": "daub",
+      "triangles": 280,
+      "vertices": 318,
+      "bounds": [
+        [
+          -3.9800000190734863,
+          0.3549213666709363,
+          -2.990314005638794
+        ],
+        [
+          3.9800000190734863,
+          5.786290590068489,
+          2.990314244057373
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 0.4988896659581816,
+      "uv_repeats_per_native_unit": 1.9955586638327265,
+      "target_repeats_per_native_unit": 1.0,
+      "uv_scale": 0.5011128052128379
+    },
+    {
+      "name": "body_dressed",
+      "role": "dressed",
+      "triangles": 96,
+      "vertices": 152,
+      "bounds": [
+        [
+          -2.300149259667286,
+          0.699999988079071,
+          -2.699749789131119
+        ],
+        [
+          -0.19985074033271388,
+          7.251212120056152,
+          -1.200250544654892
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 0.5000385162924116,
+      "uv_repeats_per_native_unit": 2.0001540651696463,
+      "target_repeats_per_native_unit": 0.95,
+      "uv_scale": 0.4749634123406509
+    },
+    {
+      "name": "body_earth",
+      "role": "earth",
+      "triangles": 320,
+      "vertices": 234,
+      "bounds": [
+        [
+          -4.300000190734863,
+          -0.029920347989577323,
+          -3.1000306341550754
+        ],
+        [
+          4.300000190734863,
+          0.029920347989577323,
+          3.500030729522507
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 0.5000081858275846
+    },
+    {
+      "name": "body_ember",
+      "role": "ember",
+      "triangles": 168,
+      "vertices": 336,
+      "bounds": [
+        [
+          -1.600000023841858,
+          0.733567440835678,
+          -2.0906288935821493
+        ],
+        [
+          -0.8999999761581421,
+          0.8114995118697053,
+          -1.6995585844833414
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 1.9943994541023424
+    },
+    {
+      "name": "body_iron",
+      "role": "iron",
+      "triangles": 764,
+      "vertices": 1416,
+      "bounds": [
+        [
+          -3.6999998092651367,
+          0.029028899550283427,
+          -2.680211110297364
+        ],
+        [
+          3.819997787475586,
+          1.9304291107209082,
+          2.660233540717286
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 1.9894793191974693
+    },
+    {
+      "name": "body_oak",
+      "role": "oak",
+      "triangles": 4708,
+      "vertices": 7920,
+      "bounds": [
+        [
+          -4.610000133514404,
+          -0.08001120610875034,
+          -3.5126221134734834
+        ],
+        [
+          4.780099868774414,
+          6.061223747569741,
+          3.515839095361301
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 0.8178393679374314,
+      "uv_repeats_per_native_unit": 3.2713574717497256,
+      "target_repeats_per_native_unit": 1.2,
+      "uv_scale": 0.3668201993706806
+    },
+    {
+      "name": "body_plank",
+      "role": "plank",
+      "triangles": 356,
+      "vertices": 628,
+      "bounds": [
+        [
+          -3.799999952316284,
+          -0.010368973862561859,
+          -2.8001665599673515
+        ],
+        [
+          3.9200000762939453,
+          1.1497397040093276,
+          2.7501663692324883
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 0.8806526724194194,
+      "uv_repeats_per_native_unit": 3.5226106896776774,
+      "target_repeats_per_native_unit": 1.2,
+      "uv_scale": 0.34065643515940197
+    },
+    {
+      "name": "body_rope",
+      "role": "rope",
+      "triangles": 24,
+      "vertices": 48,
+      "bounds": [
+        [
+          -3.7619586881117417,
+          1.0999863410302506,
+          -1.9610939025878906
+        ],
+        [
+          -3.0180286470933364,
+          2.2345881199530258,
+          -0.5680000185966492
+        ]
+      ],
+      "uv_present": false,
+      "uv_repeats_per_source_m": null
+    },
+    {
+      "name": "body_sack",
+      "role": "sack",
+      "triangles": 392,
+      "vertices": 495,
+      "bounds": [
+        [
+          -3.6765005588531494,
+          -0.0114163458624148,
+          0.3020547125551616
+        ],
+        [
+          -2.4900448322296143,
+          0.7252891324737334,
+          1.0110966172006215
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 1.9379161453727227
+    },
+    {
+      "name": "body_shingle",
+      "role": "shingle",
+      "triangles": 352,
+      "vertices": 292,
+      "bounds": [
+        [
+          -4.449999809265137,
+          2.959947177472884,
+          -3.499891593052382
+        ],
+        [
+          4.449999809265137,
+          6.005562952455705,
+          3.499891593052382
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 0.991684448608498,
+      "uv_repeats_per_native_unit": 3.966737794433992,
+      "target_repeats_per_native_unit": 1.8,
+      "uv_scale": 0.45377337582678295
+    },
+    {
+      "name": "body_stone",
+      "role": "stone",
+      "triangles": 254,
+      "vertices": 373,
+      "bounds": [
+        [
+          -4.099999904632568,
+          -0.019851404312447585,
+          -3.049843430522742
+        ],
+        [
+          4.099999904632568,
+          7.101062948885755,
+          3.0998436212576053
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 0.33154961204079986,
+      "uv_repeats_per_native_unit": 1.3261984481631994,
+      "target_repeats_per_native_unit": 0.9,
+      "uv_scale": 0.6786314681988286
+    },
+    {
+      "name": "body_water",
+      "role": "water",
+      "triangles": 24,
+      "vertices": 48,
+      "bounds": [
+        [
+          0.12996157294254473,
+          0.1300736798219737,
+          -1.9450000524520874
+        ],
+        [
+          2.620038546266745,
+          0.5199262963361684,
+          1.7300000190734863
+        ]
+      ],
+      "uv_present": false,
+      "uv_repeats_per_source_m": null
+    },
+    {
+      "name": "body_wood",
+      "role": "wood",
+      "triangles": 520,
+      "vertices": 728,
+      "bounds": [
+        [
+          -3.8312346935272217,
+          -0.00020564203014927784,
+          -2.7129970862112742
+        ],
+        [
+          3.75,
+          2.2877923310255106,
+          1.9925650431357127
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 0.7580322053453994,
+      "uv_repeats_per_native_unit": 3.0321288213815976,
+      "target_repeats_per_native_unit": 1.2,
+      "uv_scale": 0.39576154929104124
+    },
+    {
+      "name": "grindstone_dressed",
+      "role": "dressed",
+      "triangles": 108,
+      "vertices": 120,
+      "bounds": [
+        [
+          2.33501398569879,
+          0.40000006556510925,
+          0.9500000178813934
+        ],
+        [
+          2.464986205036073,
+          1.2999999821186066,
+          1.8499999344348907
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 0.49413968238429073
+    },
+    {
+      "name": "grindstone_iron",
+      "role": "iron",
+      "triangles": 32,
+      "vertices": 60,
+      "bounds": [
+        [
+          1.9500000476837158,
+          0.5699942105589173,
+          1.3749897460125275
+        ],
+        [
+          2.8350002765655518,
+          0.8716564780893066,
+          1.4250102063037566
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 1.929637524372833
+    },
+    {
+      "name": "grindstone_wood",
+      "role": "wood",
+      "triangles": 76,
+      "vertices": 132,
+      "bounds": [
+        [
+          2.2950000762939453,
+          0.5509337871939266,
+          1.2999791212297644
+        ],
+        [
+          2.9800002574920654,
+          0.9500137478440678,
+          1.5000208310865197
+        ]
+      ],
+      "uv_present": true,
+      "uv_repeats_per_source_m": 0.9847641830580406
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+--- vc-r123-combined-native-actual/proof_r123_combined_native_routes.gd	2026-12-30 08:48:55.499909219 -0500
++++ /tmp/vc-r126-prep/combined-route-layout-witness/proof_r126_combined_native_layout_routes.gd	2026-12-30 08:50:48.929762907 -0500
+@@ -10,8 +10,9 @@
+ const Six=preload("res://frontier_r46_parallel_fronts_scope.gd")
+ const Footprint=preload("res://frontier_team_role_occupancy.gd")
+ const FRAME_BOUND:=160
++const LAYOUT_READY_FRAME_BOUND:=12
+ var failures:Array[String]=[]
+-var evidence:Dictionary={"schema":"vc-r123-r122-combined-native-routes-proof/1","actual_native_method_scope":true,"physical_touch":false,"synthetic_input_events":false,"browser":false,"phone":false,"public":false,"routes":[]}
++var evidence:Dictionary={"schema":"vc-r126-r122-combined-native-layout-routes-proof/1","title_readiness":[],"modal_readiness":[],"prior_title_hold_receipt_sha256":"62ea94a747d146b02b30401624a0e1447883feba380cf2e96b9e1543c060c764","actual_native_method_scope":true,"physical_touch":false,"synthetic_input_events":false,"browser":false,"phone":false,"public":false,"routes":[]}
+ var deposit_events:Array=[]
+ 
+ func _initialize():call_deferred("run")
+@@ -22,7 +23,7 @@
+ 	evidence["failures"]=failures
+ 	evidence["duel_exact_hd_binding_qualified"]=evidence.routes.any(func(r):return r.count==2 and r.get("duel_exact_hd_binding_qualified",false))
+ 	evidence["pass"]=failures.is_empty() and evidence.routes.size()==2 and evidence.routes.all(func(r):return r.get("returned_to_shared_title",false))
+-	print("R123_COMBINED_NATIVE_ROUTES "+JSON.stringify(evidence))
++	print("R126_COMBINED_NATIVE_LAYOUT_ROUTES "+JSON.stringify(evidence))
+ 	quit(0 if evidence.pass else 1)
+ func xy(q:Vector2i)->Array:return [q.x,q.y]
+ func current(v,q:Vector2i)->bool:
+@@ -46,6 +47,95 @@
+ 		if parent is Control and parent.clip_contents:r=r.intersection(parent.get_global_rect())
+ 		parent=parent.get_parent()
+ 	return r.size.x>=44. and r.size.y>=44.
++# Preserve original button_live criterion exactly. Record actual geometry
++# before the first bounded wait and after engine's own deferred layout,
++# not fake input, forced layout, resize or an arbitrary fixed delay.
++func _rect_tuple(r:Rect2)->Array:return [r.position.x,r.position.y,r.size.x,r.size.y]
++
++func _layout_button_observation(v,b)->Dictionary:
++	var row:Dictionary={"exists":is_instance_valid(b),"viewport":_rect_tuple(v.get_viewport().get_visible_rect()) if is_instance_valid(v) else [],"root_window_size":[root.size.x,root.size.y],"live":false}
++	if not is_instance_valid(v) or not is_instance_valid(b):return row
++	var vp:Rect2=v.get_viewport().get_visible_rect()
++	var r:Rect2=b.get_global_rect().intersection(vp)
++	var parent:Node=b.get_parent()
++	var clip_chain:Array=[]
++	while is_instance_valid(parent):
++		if parent is Control and parent.clip_contents:
++			var prior:Rect2=r
++			r=r.intersection(parent.get_global_rect())
++			clip_chain.append({"name":String(parent.name),"before":_rect_tuple(prior),"after":_rect_tuple(r)})
++		parent=parent.get_parent()
++	var methods:Array=[]
++	for conn:Dictionary in b.pressed.get_connections():
++		var callback:Callable=conn.callable
++		methods.append(String(callback.get_method()))
++	var scale:Vector2=v.get_viewport().get_stretch_transform().get_scale().abs()
++	row.merge({"name":String(b.name),"in_tree":b.is_inside_tree(),"visible":b.is_visible_in_tree(),"disabled":b.disabled,"pressed_connection_count":methods.size(),"pressed_methods":methods,"rect":_rect_tuple(b.get_global_rect()),"clip":_rect_tuple(r),"clip_chain":clip_chain,"logical_clip_meets_original_44_each":r.size.x>=44. and r.size.y>=44.,"viewport_stretch_scale":[scale.x,scale.y],"physical_clip_observation":[r.size.x*scale.x,r.size.y*scale.y],"live":button_live(v,b)},true)
++	return row
++
++func _hub_observation(router:Node,expected_view_id:int)->Dictionary:
++	var h:Node=current_scene
++	var row:Dictionary={"scene_present":is_instance_valid(h),"expected_view_id":expected_view_id,"current_count":router.current_count,"router_pending":router.pending,"route_epoch":router.r122_route_epoch,"exact_view":false,"title_active":false,"transition_pending":true,"lab_new_pending":true,"menu_valid":false,"records_modal_present":true,"router_current_hub":false,"layout_waiting":true,"button":{"exists":false,"live":false},"gate":false}
++	if not is_instance_valid(h):return row
++	row["current_view_id"]=h.get_instance_id()
++	row["actual_script_path"]=h.get_script().resource_path if h.get_script()!=null else ""
++	row["exact_view"]=router._exact_view(h,Router.MODES[4])
++	if not row.exact_view:return row
++	row["title_active"]=h.title_active
++	row["transition_pending"]=h.transition_pending
++	row["lab_new_pending"]=h.lab_new_pending
++	row["menu_valid"]=is_instance_valid(h.lab_menu)
++	row["records_modal_present"]=row.menu_valid and h.lab_menu.find_child("R118ReadOnlyRecordsModal",true,false)!=null
++	row["router_current_hub"]=router._current_hub(h)
++	row["button"]=_layout_button_observation(h,h.title_new)
++	if is_instance_valid(h.title_new):
++		var title:Node=h.title_new.get_parent()
++		if is_instance_valid(title):
++			row["layout_waiting"]=bool(title.get("layout_waiting"))
++			if title is Control:row["title_root_rect"]=_rect_tuple(title.get_global_rect())
++	# Same original gate. Stability is an additional settle condition, never
++	# replacing/shrinking any current actionable button geometry requirement.
++	row["gate"]=row.current_view_id==expected_view_id and row.router_current_hub and router.current_count==4 and not router.pending and row.button.live
++	return row
++
++func await_actual_hub_layout(router:Node,next_count:int)->bool:
++	var h:Node=current_scene
++	var expected_id:int=h.get_instance_id() if is_instance_valid(h) else 0
++	var samples:Array=[]
++	var last:Array=[]
++	for frame:int in range(LAYOUT_READY_FRAME_BOUND+1):
++		var row:Dictionary=_hub_observation(router,expected_id)
++		row["frame"]=frame
++		samples.append(row)
++		var geometry:Array=row.button.get("clip",[])
++		if row.gate and not row.layout_waiting and not last.is_empty() and geometry==last:
++			evidence.title_readiness.append({"next_count":next_count,"samples":samples,"qualified":true,"stable_current_layout_frame":frame})
++			return true
++		last=geometry if row.gate and not row.layout_waiting else []
++		if frame<LAYOUT_READY_FRAME_BOUND:await process_frame
++	evidence.title_readiness.append({"next_count":next_count,"samples":samples,"qualified":false,"last":samples[-1]})
++	return false
++
++func await_actual_mode_layout(hub:Node,router:Node,selector:Node,count:int)->bool:
++	var samples:Array=[]
++	var last:Array=[]
++	for frame:int in range(LAYOUT_READY_FRAME_BOUND+1):
++		var item:Button=selector.find_child("R121ActualMode"+str(count),true,false) as Button if is_instance_valid(selector) else null
++		var row:Dictionary=_layout_button_observation(hub,item)
++		row["frame"]=frame
++		row["same_current_hub"]=is_instance_valid(hub) and current_scene==hub and router._current_hub(hub)
++		row["selector_current_tree"]=is_instance_valid(selector) and selector.is_inside_tree() and selector.is_visible_in_tree() and not selector.busy
++		samples.append(row)
++		var geometry:Array=row.get("clip",[])
++		var gate:bool=row.live and row.same_current_hub and row.selector_current_tree
++		if gate and not last.is_empty() and geometry==last:
++			evidence.modal_readiness.append({"count":count,"samples":samples,"qualified":true,"stable_current_layout_frame":frame})
++			return true
++		last=geometry if gate else []
++		if frame<LAYOUT_READY_FRAME_BOUND:await process_frame
++	evidence.modal_readiness.append({"count":count,"samples":samples,"qualified":false,"last":samples[-1]})
++	return false
++
+ func refresh(v):
+ 	# Zero delta is the actual native view's exact pose snap for readback.
+ 	v.refresh(0.)
+@@ -243,12 +333,13 @@
+ 	for count:int in [2,6]:
+ 		var hub:Node=current_scene
+ 		var row:Dictionary={"count":count}
+-		if not check(router._current_hub(hub) and router.current_count==4 and not router.pending and button_live(hub,hub.title_new),"actual common title ready and no stale prior route"):finish();return
++		var title_ready:bool=await await_actual_hub_layout(router,count)
++		if not check(title_ready and router._current_hub(hub) and router.current_count==4 and not router.pending and button_live(hub,hub.title_new),"actual common title stable ready and no stale prior route; see title_readiness"):finish();return
+ 		hub._r122_open_match_selector(hub.title_new.get_parent(),router) # actual bound native title callback
+-		for _frame:int in 2:await process_frame
+ 		var selector:Node=hub.lab_menu.find_child("R121ActualModeSelector",true,false)
++		var modal_ready:bool=await await_actual_mode_layout(hub,router,selector,count)
+ 		var item:Button=selector.find_child("R121ActualMode"+str(count),true,false) as Button if is_instance_valid(selector) else null
+-		if not check(is_instance_valid(selector) and button_live(hub,item),"actual current native admission button visible "+str(count)):finish();return
++		if not check(modal_ready and is_instance_valid(selector) and button_live(hub,item),"actual current native admission stable button visible "+str(count)+"; see modal_readiness"):finish();return
+ 		var hub_ref:WeakRef=weakref(hub)
+ 		selector._choose(count) # actual native modal callback; no synthetic Button.pressed
+ 		for _frame:int in FRAME_BOUND:

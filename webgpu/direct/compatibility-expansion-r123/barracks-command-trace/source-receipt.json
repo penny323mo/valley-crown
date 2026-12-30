@@ -1,0 +1,34 @@
+{
+  "schema": "vc-r123-current-native-barracks-routing-observer-source-only/1",
+  "source_only": true,
+  "actual_r120_hold_sha256": "8dbfd411551327ad2e989155127e08a7d6c2696523f8ac9b5bdab44862bfab0e",
+  "input_pins": {
+    "frontier_r51_spacing_view.gd": "70acb1743ade2ebfdd0ad712dee9d133c205de7d3c9b82497605be919ef2f67f",
+    "frontier_team_view.gd": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+    "frontier_r70_native_battle_hud_layout.gd": "7b96f92cbace77e09a44d751492fbbca7055eca3c569749e8e50a479436a16b4",
+    "frontier_r66_command_art_hud.gd": "0a71bb975a1f4634ccb73a368a513b2336314662ff8d6127f2ff642239b9a1b8",
+    "frontier_r115_paid_market_witness.gd": "383da4263a1d59853f510069783a14923b9e6d7ae46b685cbdb69a5893f5a91b"
+  },
+  "input_harness_pins": {
+    "fresh-witness-functions.js": "113b1305ca8572944971f790aa54cfe2e3b17f37e1fbd4cd1263922b1900a551",
+    "capture_market_once.py": "706d9909e16cbc331ac66040e32a65f066832fb07dd6a543fbc9149e864395a5"
+  },
+  "output_pins": {
+    "capture_market_timeout_observation.py": "28238595032b28cee74377fcb0648018c5a6971e565388e3dbe19b9276aacf6f",
+    "README.md": "13722f062cad108a8a81fe8fe762721c8ecbdeea645dadcb6d3739d76e045ae6",
+    "frontier_r51_spacing_view.gd": "7774af406e3ac1e0c84aee4c5bb943c0c80610aef00245e171bc7c68520ec42f",
+    "fresh-witness-functions.js": "30c7f2c16671a7d30813931c7be18e704c1b29667e23b327405d9666ec2cf9da",
+    "current-view.patch": "fb4d4bb672738f7f00be3742c7023577261fd281f7837fecf95869cfb6ccaee1",
+    "frontier_r123_native_command_trace.gd": "5e36ba74a687782248c3bdc93e0920fe900a67fa82ee5b707ae2b579f34dd215"
+  },
+  "actual_failure_cause_confirmed": false,
+  "native_transport_delivered": true,
+  "native_gui_callback_unproven": true,
+  "no_actual_runtime": true,
+  "no_native_parser": true,
+  "no_browser": true,
+  "no_retry": true,
+  "native_gameplay_changed": false,
+  "freshness_changed": false,
+  "base_mutated": false
+}

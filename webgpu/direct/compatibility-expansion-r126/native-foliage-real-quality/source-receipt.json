@@ -1,0 +1,30 @@
+{
+  "actual_alpha_source_unchanged_from_r124": true,
+  "actual_browser": false,
+  "actual_gpu": false,
+  "actual_phone": false,
+  "actual_raster_improvement": false,
+  "auto_ssaa_max_pixels": 850000,
+  "base_project_godot_sha256": "2ffbdb43878d530ebecd59cd1e59020f5ea2ddacf4c6cb01d5b8720f7d534d42",
+  "entries": {
+    "frontier_r51_spacing_view.gd": {
+      "after": "4024b60043a5ac0521d1602f58fde7d2122251d451046ca198d0732dbadbbd27",
+      "before": "3a4d1fbf899627acd0426046bcd8df8451837e0cf9b8adaefcc077f5cefebe7e"
+    },
+    "frontier_r82_native_environment.gd": {
+      "after": "e33ea36991e53a8a7f075421a1069fc8e7654f32006f5a9ecc3acc932a974d8a",
+      "before": "b7617e9f39e71dc425c426c229d3e7bb92b261f4d68dbad2bdb4fd7e8861e863"
+    }
+  },
+  "explicit_quality_arg": "--r126-native-quality-private",
+  "native_geometry_authority_unchanged": true,
+  "official_exact_compatibility_sources": [
+    "https://docs.godotengine.org/en/4.6/tutorials/rendering/renderers.html",
+    "https://github.com/godotengine/godot/blob/4.6.3-stable/drivers/gles3/shaders/scene.glsl",
+    "https://docs.godotengine.org/en/4.6/tutorials/3d/standard_material_3d.html"
+  ],
+  "physical_input_projection_unchanged": true,
+  "project_godot_unchanged": true,
+  "schema": "vc-r126-private-foliage-real-quality-source/1",
+  "source_only": true
+}

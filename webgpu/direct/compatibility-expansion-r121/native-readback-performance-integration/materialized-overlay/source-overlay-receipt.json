@@ -1,0 +1,63 @@
+{
+  "actual_R120_scope_contract_preserved": true,
+  "actual_browser": false,
+  "actual_exact_base_all_bytes_rehashed": true,
+  "actual_exact_base_full_files_count": 3098,
+  "actual_exact_base_full_files_sha256": "5c4c46c66a186b623577979758796d3e560612364a545cd6603877445f3075f9",
+  "actual_exact_base_import_count": 708,
+  "actual_exact_base_source_count": 2304,
+  "actual_export": false,
+  "actual_materialized_full_files_sha256": "975949e02f0e6a20e92c2e50dd7ea9a0734d11bd247c87fc8ed1cc35fc5e2e41",
+  "actual_materialized_project": "/workspace/scratch/539b1a9434de/vc-r121-four-passive-performance-private-source/project",
+  "actual_native_import": false,
+  "actual_native_runtime": false,
+  "actual_performance_measured": false,
+  "base_actual_import_receipt_sha256": "fc633e6a6ea43bda363ee2ce0ef7b94ecf403145d0c34a7f198ffdc46a1cf75e",
+  "base_actual_native_receipt_sha256": "b8d8559b66b3e746a8192a1fce89316ac7da867a25910319573d8eba73bf2558",
+  "base_source_receipt_sha256": "fe54713b3b1c7e7f1af2f16bd5cf3ca08b7e9dcb0620bec83592982d6ecc73bb",
+  "expected_import_files_sha256": "4aa22f415c191051b2928e56bd60ed04e8c934f283640b661c185b256fc26628",
+  "expected_source_count": 2304,
+  "expected_source_files_sha256": "9b9c01e18a93dde9ff19e69cdf9538655a8b6179253c73e2e3e8813e86793cf0",
+  "freshness_threshold_ms": 1500,
+  "full_renderer_path_unchanged": true,
+  "native_current_fog_camera_actor_site_stock_HUD_input_preserved": true,
+  "native_source_changes": {
+    "frontier_r53_spacing_artist_bridge.gd": {
+      "after": "9b62c662740fac8966929ac19e9f15609d8f199b4870ba8b0e2beed58656b103",
+      "before": "846180787aa12245b2f06be1d02de8d1e4bdee30062a35fcb1082d2312a794de"
+    },
+    "frontier_r78_native_detailed_keep.gd": {
+      "after": "e198961cd29539f7af1b3a02f89727d01c6182ce9bd5a3dd8cbe7bb88f4dd606",
+      "before": "94b6a10f569f6a61daed1074dea4d1eda278102ee1299c75c50427d887ede6a3"
+    },
+    "frontier_r82_native_architecture.gd": {
+      "after": "b1b81ad2664ae33ffe080dbf31dfb7ce29202d55ff046911257304e3ec045bf5",
+      "before": "d70d7717565a22bb5bd9926a1b090f7e1e1a22224c8f7b6d556d31ef2c24b4ae"
+    },
+    "frontier_r83_startup_transition_bridge.gd": {
+      "after": "c1ed1275212f19e47047e3d220dd7407b20fd3146b263c79775125190130b25d",
+      "before": "eec6993789558849a6d9efbc9cbb9a5af7abb80f201efcaf13a3ec4f49bfaef4"
+    },
+    "frontier_r89_native_courtyard.gd": {
+      "after": "ea2cc364a50755797108f374cf012fa95660210221dec4820df8b2dab6dffeee",
+      "before": "c5496cb673eac98a726bc7243ab3741293d9ae3642e9d372fd6a8a66910301d1"
+    },
+    "frontier_r95_native_lead_roof.gd": {
+      "after": "2d2e43c7abc9e23b79e9af4e83ecc034923403619c45ea732ffe80f100ea58ac",
+      "before": "d58329938cd3dd247a1f37292f05ef0a8b94c6da189f746eea9e40dda9bd5a46"
+    }
+  },
+  "passive_native_readback_profile": "vc-r120-native-only-passive-observer/1",
+  "public": false,
+  "schema": "vc-r121-native-only-performance-source-overlay/1",
+  "web_template_changes": {
+    "host.template.mjs": {
+      "after": "e29c25fa38d8ca26c0bdd8158236db6b7de8637a2905d5cd3e9a2b674e3eddf2",
+      "before": "926bc86366a4335261fa6961b9d4f4a53b2313d3cf111551e9ce1476c308be54"
+    },
+    "native-only-boot.template.mjs": {
+      "after": "d1291f7e48a9a9428a76dcb49bc2c7cfe42ce7947369a54f51c4411d010c5722",
+      "before": "5fd78cec375627c9b67f9353ccf950062d1677c9c6acb744d47d658f4a564191"
+    }
+  }
+}

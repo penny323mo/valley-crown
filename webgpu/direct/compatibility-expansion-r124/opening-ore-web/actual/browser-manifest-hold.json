@@ -1,0 +1,98 @@
+{
+  "actual_browser_run": true,
+  "actual_elapsed_seconds": 101.42109518199868,
+  "actual_input_receipts": {},
+  "actual_native_capture": false,
+  "blocked_phase": null,
+  "cdp_capture_attempted": false,
+  "checkpoints": [],
+  "console_errors": [
+    "Error: R124 native only HOLD: exact private manifest\n    at ck (http://127.0.0.1:45863/runtime/native-only-boot.mjs:6:32)\n    at boot (http://127.0.0.1:45863/runtime/native-only-boot.mjs:31:3)"
+  ],
+  "deployment": false,
+  "explicit_requested_backing": [
+    960,
+    540
+  ],
+  "failure": "TimeoutError('Page.wait_for_function: Timeout 100000ms exceeded.')",
+  "full_product_pass": false,
+  "native_opening_pass": false,
+  "ore_public_quality_admitted": false,
+  "pack_sha256": "382958a16feeaaf2c29671c775867a1f9f972871479d0becfd217e561fbeb838",
+  "page_errors": [],
+  "pass": false,
+  "phone_verified": false,
+  "private": true,
+  "public": false,
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:45863/frontier-four-r124-native-playable-private.html"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:45863/frontier-r124-native-playable-private.png"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:45863/frontier-r124-native-playable-private.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:45863/runtime/native-only-boot.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:45863/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:45863/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:45863/native-only-manifest.json"
+    }
+  ],
+  "responses": [
+    {
+      "bytes": "2995",
+      "status": 200,
+      "url": "http://127.0.0.1:45863/frontier-four-r124-native-playable-private.html"
+    },
+    {
+      "bytes": "21443",
+      "status": 200,
+      "url": "http://127.0.0.1:45863/frontier-r124-native-playable-private.png"
+    },
+    {
+      "bytes": "6519",
+      "status": 200,
+      "url": "http://127.0.0.1:45863/runtime/native-only-boot.mjs"
+    },
+    {
+      "bytes": "315759",
+      "status": 200,
+      "url": "http://127.0.0.1:45863/frontier-r124-native-playable-private.js"
+    },
+    {
+      "bytes": "26113",
+      "status": 200,
+      "url": "http://127.0.0.1:45863/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:45863/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "3078",
+      "status": 200,
+      "url": "http://127.0.0.1:45863/native-only-manifest.json"
+    }
+  ],
+  "run_cap_seconds": 300,
+  "schema": "vc-r124-actual-native-opening-ore-visual-proof/1",
+  "source_errors": [],
+  "stage_sha256": "f336df935f3ff3942f9331afd8b8f69bfb85bc3f41ccd0a59d532cd53ef20fc3"
+}

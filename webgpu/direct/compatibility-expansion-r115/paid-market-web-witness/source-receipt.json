@@ -1,0 +1,11 @@
+{
+  "actual_browser": false,
+  "base_view_sha256": "f885605294375fec3930e43cf219ddc6279f958c0dc80ae88a8a1600e9f8ba9b",
+  "candidate_view_sha256": "5ba3ea1c29dbd166b049d2cf492cc135abb1bef21f65eb118104cbf316ab3004",
+  "new_helper_sha256": "ffdccbe8edfb52161632378f3b5444ee21122070a64b0cb0b1806545c0843f91",
+  "notes": "Additive exact patch_view; do not overwrite later R59 authored-art readback. Atomic debit from native existing UI callback only; actual trusted browser down/up separate. Local visible static known fixture plots only, native route acceptance still actual callback.",
+  "prior_actual_native_market_receipt_sha256": "6203b2d075d226f59d7b0749a9ff649bd7b25be5a884e47dff15f44f9fa665d2",
+  "public": false,
+  "schema": "vc-r115-paid-market-web-observer-source/1",
+  "source_only": true
+}

@@ -1,0 +1,21 @@
+{
+  "actual_browser": false,
+  "actual_runtime": false,
+  "base_source_sha256": "754c318bce37b7db294da20a54bf7f26e3d9264aa51a8cc97e7eca0cb9c23994",
+  "callback_revalidates_current_every_press": true,
+  "changed_source": {
+    "frontier_r51_spacing_view.gd": {
+      "after": "7e7e16d1467a31cf246181d8b518fa0d662020b6cb3c71e073b5d4d4b6f5dd6d",
+      "base": "cee4bca292f5d035a35282d5fb338321ccc960bb1019e4c5feab8e05b8bc8d0b"
+    },
+    "frontier_r70_native_battle_hud_layout.gd": {
+      "after": "3951a3c743f792bec18b21120456a2ad55f9b382c469b22986d99051763c69e4",
+      "base": "ebf6a7cdc541817eefad7c05ac25e7d38ac6746f3314c3180ec28c7cf097505d"
+    }
+  },
+  "eligibility_refresh_max_hz": 5,
+  "prior_actual_R117_browser_hold_sha256": "a518696a8c2ea826e9d3766fb8993c8736f98434e0f378e0256d7ac9d52745b9",
+  "public": false,
+  "schema": "vc-r119-native-fixed-worker-selection-source/1",
+  "scope": "real fixed native GUI selection only, actual current visible owned on-screen zero-cargo non-building workers; ordinary direct tap/box/pan and authoritative model untouched"
+}

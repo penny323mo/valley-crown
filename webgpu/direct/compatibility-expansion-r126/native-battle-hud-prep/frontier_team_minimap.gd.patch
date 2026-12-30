@@ -1,0 +1,40 @@
+--- vc-r125-four-ground-ore-meta-private-source/project/frontier_team_minimap.gd	2026-12-29 11:02:26.667585646 -0500
++++ vc-r126-native-battle-hud-prep/frontier_team_minimap.gd	2026-12-30 08:52:08.502723201 -0500
+@@ -157,12 +157,13 @@
+ 	var r:=area()
+ 	draw_style_box(back(),Rect2(Vector2.ZERO,size))
+ 	var f:Font=caption_font if caption_font!=null else ThemeDB.fallback_font
+-	draw_string(f,Vector2(10,18),"戰術圖",HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("#eadcbd"))
++	var themed:bool=bool(get_meta("r126_field_atlas",false))
++	draw_string(f,Vector2(10,18),"戰術圖",HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("#f0e1b6") if themed else Color("#eadcbd"))
+ 	draw_circle(Vector2(size.x-65,13),2.5,Color("#71a8bb"));draw_string(f,Vector2(size.x-59,18),"我",HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("#d8ded3"))
+ 	draw_circle(Vector2(size.x-32,13),2.5,Color("#ca7266"));draw_string(f,Vector2(size.x-26,18),"敵",HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("#d8ded3"))
+-	draw_rect(r,Color("#121c20"))
++	draw_rect(r,Color("#1d2f33") if themed else Color("#121c20"))
+ 	if texture_map!=null:draw_texture_rect(texture_map,r,false)
+-	draw_polyline(realm_boundary(r),Color("#8d9a76"),1.2,true)
++	draw_polyline(realm_boundary(r),Color("#b3ab88") if themed else Color("#8d9a76"),1.6 if themed else 1.2,true)
+ 	# Lower-layer stock/facilities, existing visible contacts, then selection.
+ 	for role in ["stock","facility","flag","unit","keep"]:
+ 		for mark in marks:
+@@ -173,7 +174,7 @@
+ 				"stock":draw_circle(p,1.55,mark.tint,true,-1.,true)
+ 				"facility":_realm_facility(mark,p)
+ 				"flag":draw_colored_polygon(PackedVector2Array([p+Vector2(0,-3.0),p+Vector2(3.0,0),p+Vector2(0,3.0),p+Vector2(-3.0,0)]),mark.tint)
+-				"unit":draw_circle(p,1.85,mark.tint,true,-1.,true)
++				"unit":draw_circle(p,2.15 if themed else 1.85,mark.tint,true,-1.,true)
+ 				"keep":
+ 					draw_rect(Rect2(p-Vector2.ONE*3.2,Vector2.ONE*6.4),mark.tint)
+ 					draw_rect(Rect2(p-Vector2.ONE*3.2,Vector2.ONE*6.4),Color("#e6d7a8"),false,1.)
+@@ -207,6 +208,11 @@
+ 
+ func back(allow_ironwork:bool=true)->StyleBox:
+ 	var skin:=StyleBoxFlat.new()
++	if bool(get_meta("r126_field_atlas",false)):
++		skin.bg_color=Color("#293e35ee");skin.border_color=Color("#b8a17a")
++		skin.set_corner_radius_all(3);skin.border_width_top=2;skin.border_width_bottom=3;skin.border_width_left=1;skin.border_width_right=1
++		skin.shadow_size=3;skin.shadow_color=Color("#18211c70");skin.shadow_offset=Vector2(0,2)
++		return skin
+ 	skin.bg_color=Color("#151f21ed")
+ 	skin.border_color=Color("#9d8b60")
+ 	skin.set_corner_radius_all(7)

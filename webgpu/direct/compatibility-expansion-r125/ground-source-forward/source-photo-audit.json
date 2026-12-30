@@ -1,0 +1,125 @@
+{
+  "schema": "vc-r125-existing-native-photo-source-audit/1",
+  "actual_prior_raster_sha256": "22ea07495d4755b6773c47212fcb00c98a126c99aaf906ce969128e43d68f8e4",
+  "actual_prior_raster_size": [
+    960,
+    540
+  ],
+  "actual_prior_raster_crop_stats": [
+    {
+      "label": "open_right_meadow",
+      "actual_original_crop_rect": [
+        710,
+        220,
+        915,
+        340
+      ],
+      "rgb_mean": [
+        0.4074684679508209,
+        0.49542102217674255,
+        0.28908321261405945
+      ],
+      "screen_luma_p10_p50_p90": [
+        0.4330196118354797,
+        0.4560784339904785,
+        0.49058825671672823
+      ],
+      "screen_local_luminance_rms_2px": 0.012975889412561373
+    },
+    {
+      "label": "upper_central_meadow",
+      "actual_original_crop_rect": [
+        610,
+        75,
+        730,
+        145
+      ],
+      "rgb_mean": [
+        0.532952070236206,
+        0.5513492226600647,
+        0.3460691273212433
+      ],
+      "screen_luma_p10_p50_p90": [
+        0.5046274781227111,
+        0.5311372804641723,
+        0.5576470828056335
+      ],
+      "screen_local_luminance_rms_2px": 0.014385469597748194
+    }
+  ],
+  "source_assets": [
+    {
+      "path": "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin",
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "rgb_mean": [
+        0.5909774899482727,
+        0.5152370929718018,
+        0.35002225637435913
+      ],
+      "source_luma_p10_p50_p90": [
+        0.4127058863639831,
+        0.5099607902765274,
+        0.6377255094051362
+      ]
+    },
+    {
+      "path": "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin",
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "rgb_mean": [
+        0.5539916753768921,
+        0.5050832033157349,
+        0.3887747526168823
+      ],
+      "source_luma_p10_p50_p90": [
+        0.36117647886276244,
+        0.5020392429828644,
+        0.6562353146076202
+      ]
+    },
+    {
+      "path": "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin",
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "rgb_mean": [
+        0.4995030164718628,
+        0.500244677066803,
+        0.8903898596763611
+      ],
+      "source_luma_p10_p50_p90": [
+        0.35866667747497555,
+        0.5345882356166839,
+        0.6971764820814133
+      ]
+    },
+    {
+      "path": "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin",
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "rgb_mean": [
+        0.5013231635093689,
+        0.49978312849998474,
+        0.986396849155426
+      ],
+      "source_luma_p10_p50_p90": [
+        0.4629803967475891,
+        0.5388235503435135,
+        0.6129411995410919
+      ]
+    }
+  ],
+  "note": "Observed software raster field crops, not measured iPhone quality. Source image statistics are not directly comparable to final lit raster; no new screenshot or raster generated. Current native source physical sampling unchanged: meadow p*.32 (3.125m), rotated broad .123 (8.13m), track worn .27 (3.70m), true normal matching same wavelengths; original source images are genuine existing 2K."
+}

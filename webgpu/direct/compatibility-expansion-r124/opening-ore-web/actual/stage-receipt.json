@@ -1,0 +1,105 @@
+{
+  "actual_export_sha256": "f0559ce510fe37578dcc43afadbbd1a032b18ea91e9113c0af1e109bde729164",
+  "actual_native_art_proof_sha256": "9cef021ffb414cc2d37840252c9f91197ed7c3e8f449fbc2876edf1373b3581a",
+  "browser": false,
+  "entry": "frontier-four-r124-native-playable-private.html",
+  "files": {
+    "frontier-four-r124-native-playable-private.html": {
+      "bytes": 2995,
+      "sha256": "1500bcf0f962aa9122eb59a35e6e0617495ebfe5cfc939ec2d2486e636dd6288"
+    },
+    "frontier-r124-native-playable-private-382958a16feeaaf2c29671c775867a1f9f972871479d0becfd217e561fbeb838.pck": {
+      "bytes": 215283608,
+      "sha256": "382958a16feeaaf2c29671c775867a1f9f972871479d0becfd217e561fbeb838"
+    },
+    "frontier-r124-native-playable-private.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-r124-native-playable-private.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-r124-native-playable-private.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-r124-native-playable-private.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-r124-native-playable-private.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-r124-native-playable-private.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-r124-native-playable-private.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "native-only-manifest.json": {
+      "bytes": 3078,
+      "sha256": "c540025290cf179fc631aabcad11b6c8176063b400ec9f07095fdba92e1e0b47"
+    },
+    "passive-host-source.json": {
+      "bytes": 353,
+      "sha256": "ee95e8af998d3e384bdd2f19778882fc06880f48b8d11b66459134b3189e275c"
+    },
+    "runtime/native-only-boot.mjs": {
+      "bytes": 6519,
+      "sha256": "410e95fdcfcb7197b528f59f50601a96a7f0721720ae7c94a465abcfdd7f2da7"
+    },
+    "runtime/r65-frame-attest.mjs": {
+      "bytes": 2736,
+      "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf"
+    },
+    "runtime/r83-startup-admission.mjs": {
+      "bytes": 26113,
+      "sha256": "eafacc6dca788e4e64aa60ec55bf9288399cf1952793bea76bbd2b59e7c5dcf1"
+    },
+    "runtime/wait-current-four-native-aim-r90.mjs": {
+      "bytes": 3612,
+      "sha256": "fedeed74bf14d92be6f9be7fe1df1c41576665faef60706d165fd5263a5f950f"
+    }
+  },
+  "manifest_sha256": "c540025290cf179fc631aabcad11b6c8176063b400ec9f07095fdba92e1e0b47",
+  "native_observation_pair": {
+    "actual_current_native_receipt_sha256": "9cef021ffb414cc2d37840252c9f91197ed7c3e8f449fbc2876edf1373b3581a",
+    "actual_donor_closure_receipt_sha256": "c5fd1035f4657058902a9e7472e192ac08fa4557db5faf00a7cc5961823896ee",
+    "actual_native_log_clean": false,
+    "actual_native_paid_forge_method_pass": true,
+    "actual_native_prebind_inspection_metadata_errors": 7,
+    "actual_native_raster": false,
+    "actual_native_script_shader_errors": 0,
+    "actual_ordinary_paid_market_browser_required": true,
+    "actual_r124_current_native_opening_art_pass": true,
+    "current_capture_backing_target": [
+      960,
+      540
+    ],
+    "current_r124_actual_native_paid_ui_witness": false,
+    "current_r124_actual_web_ore_visual_unverified": true,
+    "full_current_market_browser_pass": false,
+    "native_observation_engine": "Godot4.6.3.stable.official.7d41c59c4",
+    "native_receipt_sha256": "6e7eb3b0ce3bc50985c950e82d0f481005b132b84ac363d3adc2bff070f1102d",
+    "prior_native_receipt_sha256": {
+      "forest": "51025c21efbb0158f8017633fd149be20720ab585d4a1a944ffcdaae55f4bfb7",
+      "market": "6e7eb3b0ce3bc50985c950e82d0f481005b132b84ac363d3adc2bff070f1102d",
+      "worker": "3e60460b1f6c4a659f0d731c3e7e63cad8d9f59f71350ad484d92d294787afc4"
+    },
+    "prior_r116_native_forest_coverage_pass": true,
+    "prior_r116_native_paid_market_semantic_pass": true,
+    "prior_r116_native_worker_clothing_pass": true,
+    "prior_r120_native_fixed_worker_signal_pass": true,
+    "quality_admitted": false,
+    "target_engine": "Godot 4.6.3.stable.official.7d41c59c4"
+  },
+  "native_only_private": true,
+  "pack_sha256": "382958a16feeaaf2c29671c775867a1f9f972871479d0becfd217e561fbeb838",
+  "private": true,
+  "public": false,
+  "schema": "vc-r124-native-only-stage-receipt/1"
+}

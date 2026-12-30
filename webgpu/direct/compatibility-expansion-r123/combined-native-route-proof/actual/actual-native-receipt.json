@@ -1,0 +1,29 @@
+{
+  "actual": {
+    "actual_native_method_scope": true,
+    "browser": false,
+    "duel_exact_hd_binding_qualified": false,
+    "failures": [
+      "actual common title ready and no stale prior route"
+    ],
+    "pass": false,
+    "phone": false,
+    "physical_touch": false,
+    "public": false,
+    "routes": [],
+    "schema": "vc-r123-r122-combined-native-routes-proof/1",
+    "synthetic_input_events": false
+  },
+  "actual_native_log_sha256": "d9ddbcf99c4f061766a5fb5b7e2a196e35edac3d40d0cd383d8a9b9ea15040ea",
+  "actual_runs": 1,
+  "base_unchanged": true,
+  "export_allowed": false,
+  "materialization_sha256": "0ec1edfcb92522599764be1685e8058308bef08f449a590891b843ea21918228",
+  "native_exit": 1,
+  "physical_touch": false,
+  "public": false,
+  "schema": "vc-r123-combined-native-actual-receipt/1",
+  "source_unchanged": true,
+  "unexpected_save_files": [],
+  "verdict": "HOLD"
+}

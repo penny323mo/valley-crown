@@ -1,0 +1,59 @@
+{
+  "schema": "vc-r118-native-manual-fog-save-actual/1",
+  "source_receipt_sha256": "019e981e0ca1220c221a5a32b33820b18fc21a7484129279d78ff725e71ef7d1",
+  "import_receipt_sha256": "4694f6bbd5512e0f53c356cb44587e28a9892dd4647f081fe3945b521fdabc38",
+  "fixture_sha256": "8741b9283ef7e5e162a85c1c7ddb2c6a3691bd7f83e3585bb59bfae25bfba69c",
+  "actual_check_exit": 0,
+  "actual_native_exit": 0,
+  "actual_engine": "Godot4.6.3.stable.official.7d41c59c4",
+  "actual_project_bytes_unchanged": true,
+  "raw_native_log_sha256": "51e54eaebe6d30dab6b55a29bdcf6e2c56f4e4abec43d0562ae6964d83f0d1e8",
+  "actual": {
+    "actual_web": false,
+    "continue_visible": false,
+    "failures": [],
+    "fixture_grants": false,
+    "opening_fog": {
+      "current": 5626,
+      "current_sha": "d763ac42d0ca372882ebeaa959a2cde864d73bdc51f336d7f5fa31b57cbeee8e",
+      "explored": 5626,
+      "explored_sha": "42a9bf2e46a0e8ee4a07eab6df60762de77b0cad8b221083e579b5507d78b124"
+    },
+    "outbound_fog": {
+      "current": 5847,
+      "current_sha": "2f44c65ff5d49ca3016e01528823c8bcef43446abbfb922c39fdf18593f20dbe",
+      "explored": 5847,
+      "explored_sha": "b8dd5af8324c7cb6a759c368e6e579477d626d63eddf30b6d08012feb65d9ae5"
+    },
+    "pass": true,
+    "physical_touch": false,
+    "restored_fog": {
+      "current": 6103,
+      "current_sha": "87c54a0f91758ac146e1848d13a5027390a1f6a82eaa1aa4caecd0edc7096c53",
+      "explored": 6238,
+      "explored_sha": "a3a6cb98e62a40adc4edb849c7719dde0012d6fb3593beb3be579832c17480d7"
+    },
+    "resumed_tick": 81,
+    "returned_fog": {
+      "current": 6103,
+      "current_sha": "87c54a0f91758ac146e1848d13a5027390a1f6a82eaa1aa4caecd0edc7096c53",
+      "explored": 6238,
+      "explored_sha": "a3a6cb98e62a40adc4edb849c7719dde0012d6fb3593beb3be579832c17480d7"
+    },
+    "saved": {
+      "count": 2,
+      "digest": "f2f9d7b3229a1789352a5aee8b71e09d82ed53e3e7da7a5be44cb60585bd9059",
+      "fog": {
+        "current": 6103,
+        "current_sha": "87c54a0f91758ac146e1848d13a5027390a1f6a82eaa1aa4caecd0edc7096c53",
+        "explored": 6238,
+        "explored_sha": "a3a6cb98e62a40adc4edb849c7719dde0012d6fb3593beb3be579832c17480d7"
+      },
+      "tick": 69
+    },
+    "schema": "vc-r118-four-native-manual-save-proof/1"
+  },
+  "isolated_proof_storage_only": true,
+  "actual_web": false,
+  "public": false
+}

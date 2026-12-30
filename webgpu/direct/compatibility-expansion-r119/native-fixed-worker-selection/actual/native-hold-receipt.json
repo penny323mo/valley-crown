@@ -1,0 +1,217 @@
+{
+  "schema": "vc-r119-fixed-worker-native-actual-hold/1",
+  "source_receipt_sha256": "53cf3303f153df16e060c011b52e6abf610f990744fd953ea02ffab4a414046f",
+  "actual_import_receipt_sha256": "0b9acf30b6fb96d95a53c9906b4c3b165da48517f7dfbac64e9624edbd760d16",
+  "fixture_sha256": "b545c2af32a4d3f4b2e0babfda1d3359162387f1a79b739359cbfbfa0c9044df",
+  "actual_check_exit": 0,
+  "actual_native_exit": 1,
+  "raw_log_sha256": "a2ea680498dbfe6a40f1bbf21fa7fd6d322bb5a51e0ca674d2c586ac1648105b",
+  "actual": {
+    "actual_browser": false,
+    "actual_native_signal_only": true,
+    "actual_physical_input": false,
+    "actual_raster": false,
+    "failures": [
+      "actual fixed button visible/enabled and one native pressed signal"
+    ],
+    "native_geometry": {
+      "actual_controls": {
+        "commands": {
+          "name": "CommandDeck",
+          "rect": [
+            820.0,
+            864.0,
+            126.0,
+            82.0
+          ],
+          "visible": true
+        },
+        "expand": {
+          "enabled": true,
+          "name": "ExpandTacticalMap",
+          "rect": [
+            171.0,
+            892.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "feedback": {
+          "name": "FieldFeedbackTray",
+          "rect": [
+            232.0,
+            891.0,
+            227.0,
+            55.0
+          ],
+          "visible": true
+        },
+        "header": {
+          "name": "TeamHeader",
+          "rect": [
+            14.0,
+            14.0,
+            372.0,
+            47.0
+          ],
+          "visible": true
+        },
+        "home": {
+          "enabled": true,
+          "name": "TeamHome",
+          "rect": [
+            752.0,
+            16.0,
+            72.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "ledger": {
+          "name": "RealmResourceLedger",
+          "rect": [
+            19.0,
+            15.0,
+            362.0,
+            45.0
+          ],
+          "visible": true
+        },
+        "menu": {
+          "enabled": true,
+          "name": "RealmMatchMenu",
+          "rect": [
+            828.0,
+            16.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "minimap": {
+          "name": "TacticalMap",
+          "rect": [
+            14.0,
+            781.0,
+            150.0,
+            165.0
+          ],
+          "visible": true
+        },
+        "navigation": {
+          "name": "RealmNavigationDock",
+          "rect": [
+            749.0,
+            14.0,
+            136.0,
+            58.0
+          ],
+          "visible": true
+        },
+        "pause": {
+          "enabled": true,
+          "name": "PauseMatch",
+          "rect": [
+            892.0,
+            14.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "select_worker": {
+          "enabled": false,
+          "name": "R119SelectVisibleWorker",
+          "rect": [
+            476.0,
+            16.0,
+            72.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "status": {
+          "name": "R70ActualMatchStatusDock",
+          "rect": [
+            393.0,
+            14.0,
+            162.0,
+            58.0
+          ],
+          "visible": true
+        }
+      },
+      "actual_css_scale": null,
+      "actual_css_scale_measured": false,
+      "actual_geometry_hold": false,
+      "actual_layout": "bottom_corner_side",
+      "actual_layout_scale": 1.0,
+      "actual_layout_scale_source": "native_logical_reference_headless",
+      "actual_mounted": true,
+      "actual_native_command_identity_retained": true,
+      "actual_safe_rect": [
+        14.0,
+        14.0,
+        932.0,
+        932.0
+      ],
+      "actual_touch_min_logical": 54.0,
+      "actual_touch_reference_hold": false,
+      "actual_web_css_viewport": [],
+      "schema": "vc-r72-native-hud-geometry/1"
+    },
+    "opening_receipt": {
+      "actual_current_eligible_ids": [],
+      "actual_enabled": false,
+      "actual_last_native_selection": {},
+      "actual_name": "R119SelectVisibleWorker",
+      "actual_pressed_connections": 1,
+      "actual_rect": [
+        476.0,
+        16.0,
+        72.0,
+        54.0
+      ],
+      "actual_visible": true,
+      "bridge_action_added": false,
+      "native_world_tap_box_pan_unchanged": true,
+      "schema": "vc-r119-native-current-fixed-worker-selection/1"
+    },
+    "pass": false,
+    "physical_phone": false,
+    "public": false,
+    "schema": "vc-r119-native-fixed-worker-signal-proof/1"
+  },
+  "observed_source_errors": [
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer.",
+    "ERROR: Can't change orientation of HBoxContainer."
+  ],
+  "actual_raster": false,
+  "public": false,
+  "hold": "status row actual HBox orientation error; current native-only scope requires Web bridge, eligible empty; distinct source correction needed"
+}

@@ -1,0 +1,27 @@
+{
+  "base_view_sha256": "d8d1a31c8455f18e73f76043364269c58407bcc9546a500ba56f8ed02522939b",
+  "result_view_sha256": "cee4bca292f5d035a35282d5fb338321ccc960bb1019e4c5feab8e05b8bc8d0b",
+  "hooks": [
+    {
+      "anchor": "var r114_authored_market=R114AuthoredMarket.new()",
+      "after": "\nconst R116MarketHD=preload(\"res://frontier_r116_market_hd.gd\")\nvar r116_market_hd=R116MarketHD.new()"
+    },
+    {
+      "anchor": "\t\tresult[\"native_authored_market\"]=r114_authored_market.receipt(self)",
+      "after": "\n\t\tresult[\"native_market_semantic_hd\"]=r116_market_hd.receipt(self)"
+    },
+    {
+      "anchor": "\tr114_authored_market.tick(self)",
+      "after": "\n\tr116_market_hd.tick(self)"
+    },
+    {
+      "anchor": "func r114_authored_market_receipt()->Dictionary:return r114_authored_market.receipt(self)",
+      "after": "\nfunc r116_market_hd_receipt()->Dictionary:return r116_market_hd.receipt(self)"
+    },
+    {
+      "anchor": "\tr114_authored_market.reset()",
+      "before": "\tr116_market_hd.reset()\n"
+    }
+  ],
+  "future_apply": "if next candidate has distinct view, apply five anchors preserving all current hooks; no overwrite R115 latest"
+}

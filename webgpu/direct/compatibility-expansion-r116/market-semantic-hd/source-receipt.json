@@ -1,0 +1,61 @@
+{
+  "schema": "vc-r116-native-market-semantic-hd-source-overlay/1",
+  "status": "source only; no import, actual runtime, export, push or deployment",
+  "base": "vc-r115-four-market-web-clothing-private-source/project",
+  "source_current_prior_market_sha256": "55d137e5a536e85cd1c59c427ec051c8c729b196345c2d00f887886862f04a67",
+  "source_current_original_market_sha256": "944f4ebd1d3e041cdb3af5d9868ae8d6c2005f80dbe41033414e1c0fcf8b9376",
+  "source_prior_cobble_sha256": "107edc445332ce1af079f424dd3a4be540b2de36e555c9113089427d47447748",
+  "source_prior_model_sha256": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+  "source_prior_architecture_sha256": "d70d7717565a22bb5bd9926a1b090f7e1e1a22224c8f7b6d556d31ef2c24b4ae",
+  "source_prior_worker_sha256": "7493088cd430bfc91f40f56220a53fddc2a07f319ce62baafb288a7faea400c3",
+  "source_semantic_audit_receipt": "79f5b356a0845b93df75203b54ab090766614e752b5319112ba416d20f861264",
+  "exact_replacements": {
+    "frontier_r51_spacing_view.gd": {
+      "before": "d8d1a31c8455f18e73f76043364269c58407bcc9546a500ba56f8ed02522939b",
+      "after": "cee4bca292f5d035a35282d5fb338321ccc960bb1019e4c5feab8e05b8bc8d0b"
+    },
+    "export_presets.cfg": {
+      "before": "b79590a95daf493de91b04f28173ce64be1825db74e977f520b6eeea53545728",
+      "after": "207bae55cdf8b57b4f3bdfd47755673ac11a25bef6946889bc2f3ab28418e3ff"
+    }
+  },
+  "new_files": {
+    "frontier_r116_market_semantic_pbr.gdshader": "18254c7ad5b255bbf32baba9091f51e87847ae8c3a834d506beb462f38776055",
+    "frontier_r116_market_hd.gd": "16066241edf8cd7cae3efb9a32dc7e11d9fa27f2abf06a50c5a4925d64dbaac4"
+  },
+  "asset_manifest": {
+    "tevy-cloth-merchants-stall-lod0-semantic-r115.glb": {
+      "source": "vc-r115-prep/market-atlas-semantic-audit/semantic-assets/tevy-cloth-merchants-stall-lod0-semantic-r115.glb",
+      "sha256": "560285e13f0abc1c40ec19442092ff9e13f90888851a291edfe09bb91d92324a",
+      "bytes": 365848
+    },
+    "tevy-bakers-awning-stall-lod0-semantic-r115.glb": {
+      "source": "vc-r115-prep/market-atlas-semantic-audit/semantic-assets/tevy-bakers-awning-stall-lod0-semantic-r115.glb",
+      "sha256": "62e7a54a897d0133d9691620f52a412a192a095051aa7c6554e9024a174a17a2",
+      "bytes": 503052
+    },
+    "semantic-split-receipt.json": {
+      "source": "vc-r115-prep/market-atlas-semantic-audit/semantic-split-receipt.json",
+      "sha256": "d4fe5bf0ae083dfb6186d031af39bc4cc9121ff0ee794dfdf6a13d1c91d14860",
+      "bytes": 4921
+    },
+    "R115-DONOR-SOURCE-RECEIPT.json": {
+      "source": "vc-r115-prep/market-atlas-semantic-audit/source-receipt.json",
+      "sha256": "79f5b356a0845b93df75203b54ab090766614e752b5319112ba416d20f861264",
+      "bytes": 3229
+    },
+    "SOURCE-CREDITS.md": {
+      "source": "vc-r116-prep/market-semantic-hd/SOURCE-CREDITS.md",
+      "sha256": "3b2d6a41cb4fd573ae878131f3d29fc4297360d44b2480a69fe261dbb6039691",
+      "bytes": 1255
+    }
+  },
+  "asset_destination": "art/native-r116-market",
+  "existing_map_files_reused_by_identity": true,
+  "old_include_count": 66,
+  "new_include_count": 68,
+  "native_model_query_and_r114_unchanged": true,
+  "actual_render_hold": true,
+  "readme_sha256": "7eeb2b03bfc12225ac8e0464377053e43b3ddd811871ba16d5611c7ca2fbad9e",
+  "view_hooks_sha256": "0b8a4ac1c7d7dbe67148e175ddbd157437bf2bebc094847cbaa40e780ee1c763"
+}

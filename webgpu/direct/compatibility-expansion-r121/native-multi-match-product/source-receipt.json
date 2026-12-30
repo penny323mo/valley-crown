@@ -1,0 +1,23 @@
+{
+  "actual_prior_fairness_receipt_sha256": "b9194a81f5edbbdd1d4780292af54d51f941afa314bf56f9f5925b47c3596a92",
+  "audit_sha256": "60e36e1aaeecc0148b1666a714e3166b69f8bd175022deea31dfa4d4562534cb",
+  "current_admitted_modes": [
+    4
+  ],
+  "frozen_four_unchanged": true,
+  "native_and_web_runtime": false,
+  "preserve_exact_four_manual_slots": true,
+  "public": false,
+  "requires_actual_combined_qualification": true,
+  "route_candidate_files": {
+    "frontier_r121_native_match_router.gd": "e0541cf06903a8fdb7157f2d7ace199537c60dadd45ed6366fd870844d8e4015",
+    "frontier_r121_native_match_selector.gd": "ca17b73f9c910760b744c7d3774c64d31af2aab0f2bc182e1b099e6161e3d133"
+  },
+  "route_exclusive": {
+    "six": 13,
+    "two": 15
+  },
+  "schema": "vc-r121-native-multiroute-source-plan/1",
+  "source_differences_common_each": 17,
+  "two_and_six_fresh_only": true
+}

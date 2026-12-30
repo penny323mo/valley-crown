@@ -1,0 +1,119 @@
+--- vc-r117-four-market-hd-trusted-input-private-source/project/frontier_r51_spacing_view.gd	2026-12-30 08:10:32.533437204 -0500
++++ vc-r118-four-manual-save-ui-rebase/frontier_r51_spacing_view.gd	2026-12-30 08:17:42.790955661 -0500
+@@ -6,6 +6,11 @@
+ const SpacingScope=preload("res://frontier_r51_spacing_scope.gd")
+ const SpacingSlotFence=preload("res://frontier_r51_spacing_slot_fence.gd")
+ const SpacingPause=preload("res://frontier_r51_spacing_pause.gd")
++const R118Pause=preload("res://frontier_r118_spacing_manual_pause.gd")
++const R118RecordsTitle=preload("res://frontier_r118_spacing_records_title.gd")
++const R118Slot=preload("res://frontier_r118_four_manual_slot.gd")
++var r118_last_manual:Dictionary={}
++var r118_title_records:Button
+ const SpacingBridge=preload("res://frontier_r83_startup_transition_bridge.gd")
+ const R53Forecourt=preload("res://frontier_r53_spacing_gate_forecourt.gd")
+ const R53RegionalTerrain=preload("res://frontier_v15_civic_crossroads_product_terrain.gd")
+@@ -75,6 +80,7 @@
+ 	return r90_compact_aim.native_surface(self) and preview_first_worker_tap_active()
+ 
+ func _show_lab_menu():
++	r118_last_manual.clear()
+ 	r90_compact_aim.reset()
+ 	r86_tactical_camera_receipt.clear()
+ 	if spacing_render_bridge!=null:spacing_render_bridge._restore("native_title_requested")
+@@ -90,14 +96,16 @@
+ 	world=null;pause_ui=null;debrief=null;bots=null;title_screen=null
+ 	lab_menu=CanvasLayer.new();lab_menu.name="SpacingPrivateTitle";add_child(lab_menu)
+ 	# One actual native title only: licensed castle presentation, real New.
+-	var title_art=R67Title.new()
++	var title_art=R118RecordsTitle.new()
+ 	var controls:Dictionary=title_art.mount(lab_menu,self,locale)
+ 	title_new=controls.new_button
++	r118_title_records=title_art.records_button
+ 	lab_status=controls.status
+ 	title_new.pressed.connect(request_lab_new.bind(4,true))
+ 
+ func start_lab(count:int,wide:bool)->bool:
+ 	if count!=4 or not wide or not title_active or transition_pending:return false
++	r118_last_manual.clear()
+ 	var r:=SpacingEntry.start(SpacingScope.PRESET,count,session_seed)
+ 	last_start={"entry":r.get("ok",false),"error":r.get("error",""),"controller":SpacingScope.controller(r.get("model"),r.get("bot")),"precinct":Precinct.ready(),"grand_controls":GrandControls.assets_ready(),"storehouse":StorehouseArt.prepare()}
+ 	if not last_start.entry or not last_start.controller or not last_start.precinct or not last_start.grand_controls or not last_start.storehouse:
+@@ -119,7 +127,7 @@
+ 	last_start["no_legacy_save_button"]=is_instance_valid(pause_ui) and not is_instance_valid(pause_ui.save_button)
+ 	if not last_start.pause_mount or not last_start.bound_controller or not last_start.view_scope or not last_start.no_legacy_save_button:
+ 		_show_lab_menu();lab_status.text="未能建立獨立四人控制器";return false
+-	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="交通改良｜本次不儲存"
++	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="手動新增存檔｜暫未開放續玩"
+ 	# Install only after native scene + real pause controls are bound. Unknown
+ 	# hierarchy retains the old native layout; no actual order is replaced.
+ 	r70_battle_hud=R70BattleHUD.new()
+@@ -139,7 +147,7 @@
+ 	var anchors:Array=[old.open_button.anchor_left,old.open_button.anchor_top,old.open_button.anchor_right,old.open_button.anchor_bottom]
+ 	var offsets:Array=[old.open_button.offset_left,old.open_button.offset_top,old.open_button.offset_right,old.open_button.offset_bottom]
+ 	parent.remove_child(old);old.queue_free()
+-	pause_ui=SpacingPause.new()
++	pause_ui=R118Pause.new()
+ 	pause_ui.mount_fresh(parent,locale,map_panel.back(false),realm_high_quality)
+ 	pause_ui.open_button.anchor_left=anchors[0];pause_ui.open_button.anchor_top=anchors[1];pause_ui.open_button.anchor_right=anchors[2];pause_ui.open_button.anchor_bottom=anchors[3]
+ 	pause_ui.open_button.offset_left=offsets[0];pause_ui.open_button.offset_top=offsets[1];pause_ui.open_button.offset_right=offsets[2];pause_ui.open_button.offset_bottom=offsets[3]
+@@ -147,15 +155,37 @@
+ 	pause_ui.quality_requested.connect(toggle_realm_render_quality)
+ 	pause_ui.return_requested.connect(_request_spacing_title)
+ 	pause_ui.confirm_requested.connect(_confirm_spacing_title)
++	pause_ui.manual_save_requested.connect(r118_request_manual_save)
+ 	pause_ui.set_paused(match_paused,false)
+ 	return not is_instance_valid(pause_ui.save_button) and is_instance_valid(pause_ui.find_child("ReturnPocketTitle",true,false))
+ 
+ func _request_spacing_title():
+-	if SpacingScope.active_view(self) and match_paused and pause_ui is SpacingPause:
+-		pause_ui.ask("title","返回主選單？此戰局未提供儲存，進度將不保留。")
++	if SpacingScope.active_view(self) and match_paused and not save_busy and pause_ui is SpacingPause:
++		pause_ui.ask("title","返回主選單？未儲存進度不保留；已新增嘅本機存檔會保留，暫未開放續玩。")
+ func _confirm_spacing_title(action:String):
+-	if action=="title" and SpacingScope.active_view(self) and match_paused and pause_ui is SpacingPause:
++	if action=="title" and SpacingScope.active_view(self) and match_paused and not save_busy and pause_ui is SpacingPause:
+ 		_finish_spacing_title.call_deferred(sim.get_instance_id())
++func r118_request_manual_save():
++	if save_busy or not SpacingScope.active_view(self) or not match_paused or not pause_ui is R118Pause:return
++	save_busy=true
++	pause_ui.set_manual_busy(true)
++	r118_finish_manual_save.call_deferred(sim.get_instance_id(),sim.ticks)
++
++func r118_finish_manual_save(model_id:int,tick:int):
++	if not save_busy:return
++	var result:Dictionary={"ok":false,"error":"save_changed_boundary"}
++	if SpacingScope.active_view(self) and match_paused and sim.get_instance_id()==model_id and sim.ticks==tick and pause_ui is R118Pause:
++		result=R118Slot.new().save_explicit(self)
++	save_busy=false
++	r118_last_manual=result
++	if is_instance_valid(pause_ui) and pause_ui is R118Pause:
++		pause_ui.set_manual_busy(false)
++		pause_ui.report_saved(result)
++
++func toggle_match_pause():
++	if save_busy:return
++	super.toggle_match_pause()
++
+ func _finish_spacing_title(model_id:int):
+ 	if SpacingScope.active_view(self) and match_paused and sim.get_instance_id()==model_id:
+ 		_show_lab_menu()
+@@ -265,7 +295,9 @@
+ 		if clip.size.x>0. and clip.size.y>0.:
+ 			buttons.append({"name":String(title_new.name),"enabled":not title_new.disabled,"rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"clip":[clip.position.x,clip.position.y,clip.size.x,clip.size.y]})
+ 	var active:=SpacingScope.active_view(self)
+-	var result:Dictionary={"schema":"vc-r51-spacing-four-readback/1","viewport":[vp.size.x,vp.size.y],"title":title_active,"transition":transition_pending or lab_new_pending,"buttons":buttons,"active":active,"paused":match_paused if active else false,"tick":sim.ticks if active else -1,"seats":sim.players.size() if active else 0,"keep_nodes":keep_views.size() if active else 0,"fog_size":sight_now.size() if active else 0,"model_bound":active,"mount":last_start,"save_mode":"fresh_only_codec_unqualified"}
++	var result:Dictionary={"schema":"vc-r51-spacing-four-readback/1","viewport":[vp.size.x,vp.size.y],"title":title_active,"transition":transition_pending or lab_new_pending,"buttons":buttons,"active":active,"paused":match_paused if active else false,"tick":sim.ticks if active else -1,"seats":sim.players.size() if active else 0,"keep_nodes":keep_views.size() if active else 0,"fog_size":sight_now.size() if active else 0,"model_bound":active,"mount":last_start,"save_mode":"manual_create_only_candidate_continue_disabled"}
++	# Independent manual save candidate receipt: no local key/payload/IDs.
++	result["r118_manual_save"]={"busy":save_busy,"actual_last_ok":r118_last_manual.get("ok",false),"actual_last_tick":r118_last_manual.get("tick",-1),"actual_last_error":r118_last_manual.get("error",""),"continue_enabled":false}
+ 	# Genuine native current material and HUD geometry readback, read-only.
+ 	if active:
+ 		result["native_hd"]=r70_native_hd_receipt()
+@@ -302,7 +334,7 @@
+ func set_match_paused(paused:bool,background:bool=false):
+ 	super.set_match_paused(paused,background)
+ 	if paused and match_paused and spacing_render_bridge!=null:spacing_render_bridge._restore("native_pause_or_background")
+-	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="交通改良｜本次不儲存"
++	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="手動新增存檔｜暫未開放續玩"
+ func command(action:String):
+ 	if action=="r76_military_research":
+ 		r76_issue_research();return

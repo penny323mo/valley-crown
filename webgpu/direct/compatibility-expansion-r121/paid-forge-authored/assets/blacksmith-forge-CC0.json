@@ -1,0 +1,68 @@
+{
+  "slug": "blacksmith-forge",
+  "name": "Blacksmith Forge",
+  "category": "buildings",
+  "tags": [
+    "medieval",
+    "village",
+    "blacksmith",
+    "smithy",
+    "forge",
+    "workshop",
+    "anvil",
+    "bellows",
+    "grindstone",
+    "hearth",
+    "timber frame",
+    "shingle roof",
+    "crafting",
+    "fantasy",
+    "rpg",
+    "survival",
+    "strategy"
+  ],
+  "description": "Open-fronted medieval blacksmith's workshop about 8 x 6 m under an oak shingle roof. A stone forge hearth with glowing coals and a hooded flue, leather bellows, an anvil on a stump, a quench trough, tool racks, a grindstone and a charcoal heap fill the earth floor.",
+  "license": "CC0-1.0",
+  "version": 1,
+  "changes": "First release.",
+  "created": "2026-10-30",
+  "updated": "2026-11-06",
+  "units": "meters",
+  "up": "+Y",
+  "forward": "+Z",
+  "dimensions": {
+    "x": 9.39,
+    "y": 7.341,
+    "z": 7.029
+  },
+  "parts": [
+    "bellows",
+    "grindstone"
+  ],
+  "animations": [],
+  "wind": false,
+  "preview": "/models/blacksmith-forge/v1/preview.webp",
+  "files": [
+    {
+      "lod": 0,
+      "path": "/models/blacksmith-forge/v1/lod0.glb",
+      "bytes": 1857400,
+      "sha256": "a2d0b78903c77bdb13cf61713847e01160ff28fa0a00d1b3fb1cd90de960bbf5",
+      "triangles": 9334
+    },
+    {
+      "lod": 1,
+      "path": "/models/blacksmith-forge/v1/lod1.glb",
+      "bytes": 662724,
+      "sha256": "18de346359f99a4c9f21cd2fe23a3e117d9604c73a88407b1bb731dbfb651135",
+      "triangles": 6480
+    },
+    {
+      "lod": 2,
+      "path": "/models/blacksmith-forge/v1/lod2.glb",
+      "bytes": 148752,
+      "sha256": "3fd781dde3cbeda15a90b2c106464cdbf21da0f8207ef5dc0074b4585611d1cb",
+      "triangles": 1570
+    }
+  ]
+}

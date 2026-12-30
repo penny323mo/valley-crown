@@ -1,0 +1,27 @@
+{
+  "base_view_sha256": "70acb1743ade2ebfdd0ad712dee9d133c205de7d3c9b82497605be919ef2f67f",
+  "result_view_sha256": "133e9af8224d8a8bd3aa8ce6b9cfab2f53b2400a5e708ce68205fb96db6fea8c",
+  "hooks": [
+    {
+      "anchor": "var r116_market_hd=R116MarketHD.new()",
+      "after": "\nconst R121PaidForge=preload(\"res://frontier_r121_paid_forge_art.gd\")\nvar r121_paid_forge=R121PaidForge.new()"
+    },
+    {
+      "anchor": "\t\tresult[\"native_market_semantic_hd\"]=r116_market_hd.receipt(self)",
+      "after": "\n\t\tresult[\"native_paid_forge_authored\"]=r121_paid_forge.receipt(self)"
+    },
+    {
+      "anchor": "\tr116_market_hd.tick(self)",
+      "after": "\n\tr121_paid_forge.tick(self)"
+    },
+    {
+      "anchor": "func r116_market_hd_receipt()->Dictionary:return r116_market_hd.receipt(self)",
+      "after": "\nfunc r121_paid_forge_receipt()->Dictionary:return r121_paid_forge.receipt(self)"
+    },
+    {
+      "anchor": "\tr116_market_hd.reset()",
+      "before": "\tr121_paid_forge.reset()\n"
+    }
+  ],
+  "later_candidate": "Apply to R120+ current unique anchors, never overwrite touch fix/new view with R119 frozen source."
+}

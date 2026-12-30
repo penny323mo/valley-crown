@@ -1,0 +1,46 @@
+import {installSpacingThreeHost,HOST,WIRE,BASE,MODEL,GEOMETRY,isSpacingRendererHostAdmitted} from './r83-startup-admission.mjs';
+const MANIFEST_SHA='',MANIFEST_BYTES=0;
+const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
+const root=new URL('../',import.meta.url);
+const local=n=>{const u=new URL(n,root);if(u.origin!==location.origin||!u.pathname.startsWith(root.pathname)||u.search||u.hash)throw Error('nonlocal asset');return u;};
+const ck=(ok,m)=>{if(!ok)throw Error('R120 native only HOLD: '+m);};
+async function bytes(n,p){const u=local(n);const r=await fetch(u,{cache:'no-store',credentials:'same-origin',redirect:'error'});ck(r.ok&&r.url===u.href,'actual HTTP '+n);const b=await r.arrayBuffer();ck(b.byteLength===p.bytes&&await sha(b)===p.sha256,'actual bytes '+n);return b;}
+let latest=null,client=null,booted=false,state='native-loading',reason='';
+const canvas=document.querySelector('#canvas'),status=document.querySelector('#status'),bar=document.querySelector('#status-progress'),note=document.querySelector('#status-notice');
+const summarize=s=>s?.active?{active:s.active,schema:s.schema,session:s.session,sequence:s.sequence,tick:s.tick,paused:s.paused,input_allowed:s.input_allowed,lineage:s.lineage,spacing_authority:s.spacing_authority,r53_render_authority:s.r53_render_authority,presentation_lease:s.presentation_lease,startup_transition:s.startup_transition,view:s.view,actors:s.actors,sites:s.sites,keeps:s.keeps,stocks:s.stocks,stock_art_current:s.stock_art_current,flags:s.flags,hud:s.hud}:null;
+// Current exact host state, not the asynchronous callback copy. No fallback to
+// stale `latest` on a host HOLD. Capture age before and after the real clone.
+function liveNativeReadback(){
+ const began=performance.now(),frame=client?.snapshot??null,received=client?.receivedAt;
+ const ageAtStart=frame&&Number.isFinite(received)?began-received:null;
+ const freshAtStart=!!frame&&(client?.isFresh?.()??false)&&ageAtStart!==null&&ageAtStart>=0&&ageAtStart<=1500;
+ const native=structuredClone(summarize(frame));
+ const ended=performance.now(),ageAtEnd=frame&&Number.isFinite(received)?ended-received:null;
+ const sameHostSnapshot=!!frame&&client?.snapshot===frame&&client?.receivedAt===received;
+ const nativeFresh=freshAtStart&&sameHostSnapshot&&(client?.isFresh?.()??false)&&ageAtEnd!==null&&ageAtEnd>=0&&ageAtEnd<=1500;
+ return {schema:'vc-r120-native-only-private-visual-readback/1',booted,state,reason,native,nativeFresh,private:true,public:false,renderer:'native_webgl2_only',freshness:{schema:'vc-r110-current-host-readback-age/1',thresholdMs:1500,hostSnapshotAvailable:!!frame,actualHostReceivedAtMs:Number.isFinite(received)?received:null,actualReadStartedMs:began,actualReadCompletedMs:ended,actualAgeBeforeCloneMs:ageAtStart,actualAgeAfterCloneMs:ageAtEnd,actualCloneDurationMs:ended-began,sameHostSnapshot,actualHostFrameSession:frame?.session??null,actualHostFrameSequence:frame?.sequence??null,actualHostFrameTick:frame?.tick??null,callbackCopySameSnapshot:latest===frame,lastHostHoldReason:reason}};
+}
+Object.defineProperty(window,'ValleyCrownR120NativeOnlyReadback',{value:liveNativeReadback,writable:false,configurable:false});
+// Small read-only exact native session identity at the event, no full clone.
+Object.defineProperty(window,'ValleyCrownR120NativeScope',{value:()=>{const frame=client?.snapshot??null;const received=client?.receivedAt;const age=frame&&Number.isFinite(received)?performance.now()-received:null;return {fresh:!!frame&&(client?.isFresh?.()??false)&&age!==null&&age>=0&&age<=1500,active:!!frame?.active,session:frame?.session,model:frame?.presentation_lease?.offer?.model_instance,lease:frame?.presentation_lease?.state,transition:frame?.startup_transition?.state,actualAgeMs:age,actualHostReceivedAtMs:Number.isFinite(received)?received:null};},writable:false,configurable:false});
+async function boot(){
+ try{
+  ck(globalThis.isSecureContext&&globalThis.crypto?.subtle&&!navigator.serviceWorker?.controller,'private secure fresh context');
+  if(status)status.style.visibility='visible';if(bar)bar.style.display='block';
+  const raw=await bytes('native-only-manifest.json',{bytes:MANIFEST_BYTES,sha256:MANIFEST_SHA});const m=JSON.parse(new TextDecoder().decode(raw));
+  ck(m.schema==='vc-r120-private-native-only-stage/1'&&m.private&&!m.public&&m.native_only_private===true&&m.wire===WIRE&&m.profile===BASE&&m.model===MODEL&&m.geometry===GEOMETRY,'exact private manifest');
+  for(const key of ['runtime/r83-startup-admission.mjs','runtime/r65-frame-attest.mjs','runtime/wait-current-four-native-aim-r90.mjs'])await bytes(key,m.files[key]);
+  const cfg=JSON.parse(document.getElementById('r120-native-config').textContent),p=m.pack;
+  ck(cfg.executable===m.stem&&cfg.mainPack===p.path&&cfg.fileSizes[p.path]===p.bytes&&cfg.fileSizes[m.wasm.path]===m.wasm.bytes&&cfg.experimentalVK===false&&!cfg.serviceWorker&&cfg.ensureCrossOriginIsolationHeaders===false&&cfg.persistentPaths.length===0&&cfg.gdextensionLibs.length===0,'fresh generated native config');
+  ck(typeof Engine==='function'&&typeof Engine.load==='function'&&Engine.getMissingFeatures({threads:false}).length===0,'actual native engine requirements');
+  let pack=await bytes(p.path,p);
+  const response=await Engine.load(m.stem,m.wasm.bytes);let w=await response.clone().arrayBuffer();ck(w.byteLength===m.wasm.bytes&&await sha(w)===m.wasm.sha256,'actual retained WASM bytes');w=null;
+  const admitted=installSpacingThreeHost(window,{actualSha256:p.sha256,routeProofSha256:m.native_art_proof_sha256,renderSourceSha256:m.passive_host_source_sha256},{onSnapshot:s=>{latest=s;},onHold:r=>{reason=String(r);}});
+  ck(admitted.ok&&isSpacingRendererHostAdmitted(window)&&window[HOST]?.protocol===WIRE,'exact native packet transport only');client=admitted.client;
+  // Never call any command, userOptIn, startupPrepare, lease, or overlay API.
+  const e=new Engine(cfg);await e.init(m.stem);await e.preloadFile(pack,p.path);pack=null;
+  await e.start({args:['--main-pack',p.path],mainPack:p.path,persistentPaths:[],onProgress:(cur,total)=>{if(bar&&total>0){bar.max=total;bar.value=cur;}}});
+  if(status)status.remove();booted=true;state='native-ready';
+ }catch(error){state='native-boot-hold';reason=String(error);console.error(error);if(note){note.textContent=reason;note.style.display='block';}if(bar)bar.style.display='none';}
+}
+boot();

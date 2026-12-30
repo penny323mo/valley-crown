@@ -1,0 +1,140 @@
+{
+  "schema": "vc-r125-current-native-ground-photo-forward-overlay/1",
+  "source_only": true,
+  "base_actual_import_receipt_sha256": "0698bdb3fb4093e758e7fd97cb40fe239a4878ede4210a398e9c923f5808698b",
+  "actual_prior_raster_sha256": "22ea07495d4755b6773c47212fcb00c98a126c99aaf906ce969128e43d68f8e4",
+  "source_photo_audit_sha256": "21f97a8dccdfa103fa23fbbac01cf8511b9a993cf7c10c4c8a504b3a18529b34",
+  "changes": [
+    {
+      "target": "frontier_v14_civic_product_ground.gdshader",
+      "source": "vc-r125-ground-source-forward/frontier_v14_civic_product_ground.gdshader",
+      "before": "092bda6edb18c5c6dca9c77e6a90fe3539934a875c5f29e80734f236141aa3d5",
+      "after": "4d39cb111700ebec276c1e2b43507572f0cfe843548fa5410e1ca0ec14d853f9"
+    },
+    {
+      "target": "frontier_v14_civic_product_district_ground.gdshader",
+      "source": "vc-r125-ground-source-forward/frontier_v14_civic_product_district_ground.gdshader",
+      "before": "4771296b0bede9ca9403de4d00097dc6f29516bd75da5a3774213cad4bdb51db",
+      "after": "998957800b310618e362e9d05549792ebdcf2ca2e84c6194387c3aff36e8d1ee"
+    },
+    {
+      "target": "frontier_v19_timber_gate_forecourt_ground.gdshader",
+      "source": "vc-r125-ground-source-forward/frontier_v19_timber_gate_forecourt_ground.gdshader",
+      "before": "d7de2efd0233b43754741c7c28cde36613cac5831e4e9b6caaef9e65d91416e0",
+      "after": "0c0bad0630f282aa9590ddc8fe1b913f5d198da714cee7e10fcfc6769e2f06c9"
+    },
+    {
+      "target": "frontier_r82_native_environment.gd",
+      "source": "vc-r125-ground-source-forward/frontier_r82_native_environment.gd",
+      "before": "b7617e9f39e71dc425c426c229d3e7bb92b261f4d68dbad2bdb4fd7e8861e863",
+      "after": "b983ace5066956edae59e8e5a77ebc0ff49ce24f4720d1121073f7d7ac1ba968",
+      "shader_pin_replacements": 3,
+      "readback_only_addition": true
+    },
+    {
+      "target": "frontier_r70_native_four_hd.gd",
+      "source": "vc-r125-ground-source-forward/frontier_r70_native_four_hd.gd",
+      "before": "470450dc7fe8c3ce8e6771b2e5fa3886fd8327a4d71ac38e0f6cc71abcf30b0a",
+      "after": "7583b77243ea59627eec3ea06938501abe9fbff2482740028105605d2acb0f50",
+      "shader_pin_replacements": 2,
+      "readback_only_addition": false
+    },
+    {
+      "target": "frontier_r89_native_courtyard.gd",
+      "source": "vc-r125-ground-source-forward/frontier_r89_native_courtyard.gd",
+      "before": "ea2cc364a50755797108f374cf012fa95660210221dec4820df8b2dab6dffeee",
+      "after": "69a93c554b04f5ecb53254df762c73de84325b8a585eb5e8c497ba29abdc8d72",
+      "shader_pin_replacements": 1,
+      "readback_only_addition": false
+    },
+    {
+      "target": "frontier_r106_native_cobblestone.gd",
+      "source": "vc-r125-ground-source-forward/frontier_r106_native_cobblestone.gd",
+      "before": "107edc445332ce1af079f424dd3a4be540b2de36e555c9113089427d47447748",
+      "after": "42e46f889e8925c05b71d0b58bb49f2069aba6a4696c68eebd00589bc62adf92",
+      "shader_pin_replacements": 1,
+      "readback_only_addition": false
+    }
+  ],
+  "genuine_source_bytes_added": 0,
+  "existing_provenance": [
+    "art/native-r70-hd/SOURCE-CREDITS.json",
+    "art/native-r82-environment/R95-ORIGINAL-NORMAL-SOURCE-CREDITS.json"
+  ],
+  "genuine_existing_source_pins": [
+    {
+      "path": "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin",
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "rgb_mean": [
+        0.5909774899482727,
+        0.5152370929718018,
+        0.35002225637435913
+      ],
+      "source_luma_p10_p50_p90": [
+        0.4127058863639831,
+        0.5099607902765274,
+        0.6377255094051362
+      ]
+    },
+    {
+      "path": "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin",
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "rgb_mean": [
+        0.5539916753768921,
+        0.5050832033157349,
+        0.3887747526168823
+      ],
+      "source_luma_p10_p50_p90": [
+        0.36117647886276244,
+        0.5020392429828644,
+        0.6562353146076202
+      ]
+    },
+    {
+      "path": "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin",
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "rgb_mean": [
+        0.4995030164718628,
+        0.500244677066803,
+        0.8903898596763611
+      ],
+      "source_luma_p10_p50_p90": [
+        0.35866667747497555,
+        0.5345882356166839,
+        0.6971764820814133
+      ]
+    },
+    {
+      "path": "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin",
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "rgb_mean": [
+        0.5013231635093689,
+        0.49978312849998474,
+        0.986396849155426
+      ],
+      "source_luma_p10_p50_p90": [
+        0.4629803967475891,
+        0.5388235503435135,
+        0.6129411995410919
+      ]
+    }
+  ],
+  "change_scope": "Current-visible 4P R98/R101 optional ground appearance branch only. Existing 2K source photo colors stronger and source-led macro reflectance, not procedural palette overwrite. Original source sample frequencies, UVs, normal sampling, source textures and original fog/legal/current masks unchanged. Actual reserved route only has greater existing source dirt/gravel contribution. Original route mask/median/court/water/stock/placement authority and all model/physics untouched. Shader identity pins updated exactly in four helpers. Other routes keep default flags and old response. No generated assets/new shadow or hill geometry. R124 unchanged. Source-only, actual visual improvement/phone performance HOLD pending matched same-camera raster.",
+  "proposed_actual_visual_evidence": "Use actual previous R113 960x540 full screenshot and exact new same camera; report actual current ground/normal source pins and new ground_photo_response_profile, compare unchanged-camera same crop pure grass + wheel path, never fabricated screenshot or assumed raster improvement."
+}

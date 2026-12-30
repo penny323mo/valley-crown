@@ -1,0 +1,50 @@
+{
+  "schema": "vc-r115-worker-clothing-native-actual-hold/1",
+  "source_receipt_sha256": "04f959b02da298a54c826ecb5d4ce67efa3398ac5858d136b5f9879aa86b0d17",
+  "actual_import_receipt_sha256": "a9b3f8b1c19ba27aa776bca21993343e56e1ec2be3d73d2622f506992cac2e43",
+  "fixture_sha256": "030e1477e8d7482f3c4a39e8b45448d1d0c0b84c1782f12617ed3bf51d7b945b",
+  "check_exit": 0,
+  "actual_native_exit": 1,
+  "raw_log_sha256": "8d494af2f89630ccb73a35e50a8de590b7cfc6ae81c58255db2fe18ac50931cc",
+  "actual": {
+    "actual_camera_size": 21.0,
+    "actual_detail_final": {
+      "actual_phone_verified": false,
+      "actual_raster_verified": false,
+      "bounded_detail": 4,
+      "current_onscreen_worker_rows": [],
+      "error": "",
+      "r115_min_projected_height": 24.0,
+      "r115_optional_source_errors": {},
+      "schema": "vc-r83-native-worker-detail/1"
+    },
+    "actual_native_method_only": true,
+    "actual_native_tick": 26,
+    "actual_physical_input": false,
+    "actual_raster": false,
+    "camera": {
+      "actual_projected_height": 33.1653747558594,
+      "actual_size": 21.0,
+      "actual_zoom_steps": 0,
+      "original_size": 21.0,
+      "viewport": [
+        960.0,
+        960.0
+      ],
+      "worker": 1
+    },
+    "failures": [
+      "real presentation refresh keeps native state/actor pose/current ownership"
+    ],
+    "fixture_actor": false,
+    "forged_eligibility": false,
+    "pass": false,
+    "phone": false,
+    "public": false,
+    "quality_admitted": false,
+    "schema": "vc-r115-actual-native-clothing/1"
+  },
+  "actual_raster": false,
+  "public": false,
+  "hold": "actual composite presentation state/actor pose/current ownership check failed before optional material rows; exact failing conjunct not captured, no identical retry or quality claim"
+}

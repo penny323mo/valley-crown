@@ -1,0 +1,2115 @@
+{
+  "schema": "vc-r116-native-worker-clothing-actual/1",
+  "source_receipt_sha256": "a00f65594f57486682c39e2b795114b18a8a6728d1f58e45ada2c95828b7e35b",
+  "import_receipt_sha256": "1e3c691903ab9a5e458608cb79295c77028fad38442d9ed6f1d1543f200d7244",
+  "fixture_sha256": "530e6530918d7c0814f31616c378cfc82e668c34eec7a66646829171e74b17e3",
+  "actual_check_exit": 0,
+  "actual_native_exit": 0,
+  "actual_engine": "Godot4.6.3.stable.official.7d41c59c4",
+  "actual_project_bytes_unchanged": true,
+  "raw_native_log_sha256": "5b65fff1505908537d8810c2d3be4e64f42b5670bb5ca483bbd2d88ac34f97aa",
+  "actual": {
+    "actual_camera_size": 21.0,
+    "actual_detail_final": {
+      "actual_phone_verified": false,
+      "actual_raster_verified": false,
+      "bounded_detail": 4,
+      "current_onscreen_worker_rows": [
+        {
+          "authored_detail_body_triangles": 16816,
+          "cloth_normal_dimensions": [
+            1024,
+            1026
+          ],
+          "exact_native_anatomy_binds": 17,
+          "existing_native_total_binds": 20,
+          "id": 1,
+          "native_clip": "gather_food",
+          "native_phase": 0.967692,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "photographed_cloth_source_dimensions": [
+            2048,
+            2052
+          ],
+          "projected_height": 33.1653747558594,
+          "r102_actual_dye_roles": {
+            "Wool_Cream": "526e7c",
+            "Wool_Green": "b19870"
+          },
+          "r115_actual_current_optional_clothing": [
+            {
+              "actual_maps": {
+                "diff": {
+                  "pixels": [
+                    2048,
+                    2048
+                  ],
+                  "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8"
+                },
+                "normal": {
+                  "pixels": [
+                    1024,
+                    1024
+                  ],
+                  "sha256": "d6952c93e58ca2b5e226f34e6bee61351bf93cf0a47ec2f8d07c45f35202d3b1"
+                },
+                "rough": {
+                  "pixels": [
+                    1024,
+                    1024
+                  ],
+                  "sha256": "76974f412228745d78e23aff2ef62a979df2d38ebc5a9d0c66143bf1a5f99a9f"
+                }
+              },
+              "actual_uv_scale": 0.294431775808334,
+              "actual_visible_projected_height": 33.1653747558594,
+              "original_rest_uv_repeats": 8.49093126781848,
+              "physical_target_repeat": 2.5,
+              "role": "Leather_Brown",
+              "same_native_source_mesh_skin_animations_tools": true,
+              "slot": 2,
+              "triangles": 1128
+            },
+            {
+              "actual_maps": {
+                "arm": {
+                  "pixels": [
+                    1024,
+                    1021
+                  ],
+                  "sha256": "3b224cc489ae7ed5a5e3c2e4e3c3310ffb974e872b852f9acc12f6ad3ef17add"
+                },
+                "diff": {
+                  "pixels": [
+                    2048,
+                    2043
+                  ],
+                  "sha256": "b9ce3f2be3b03f401da6d4eb59a6c7addbb618a34fb5b5bbb28b54e1bd9b0937"
+                },
+                "normal": {
+                  "pixels": [
+                    1024,
+                    1021
+                  ],
+                  "sha256": "27cd0f98d833648c43d2c85db2e23a151b1ec2b74feaf56964a16b6c0c892f84"
+                }
+              },
+              "actual_uv_scale": 0.230070695281029,
+              "actual_visible_projected_height": 33.1653747558594,
+              "original_rest_uv_repeats": 15.8836199055677,
+              "physical_target_repeat": 3.65435546504498,
+              "role": "Wool_Brown",
+              "same_native_source_mesh_skin_animations_tools": true,
+              "slot": 5,
+              "triangles": 1476
+            }
+          ],
+          "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+          "same_native_skin_animation_and_body_transform": true,
+          "team": 0
+        },
+        {
+          "authored_detail_body_triangles": 16816,
+          "cloth_normal_dimensions": [
+            1024,
+            1026
+          ],
+          "exact_native_anatomy_binds": 17,
+          "existing_native_total_binds": 20,
+          "id": 2,
+          "native_clip": "gather_food",
+          "native_phase": 0.967692,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "photographed_cloth_source_dimensions": [
+            2048,
+            2052
+          ],
+          "projected_height": 33.1653747558594,
+          "r102_actual_dye_roles": {
+            "Wool_Cream": "526e7c",
+            "Wool_Green": "b19870"
+          },
+          "r115_actual_current_optional_clothing": [
+            {
+              "actual_maps": {
+                "diff": {
+                  "pixels": [
+                    2048,
+                    2048
+                  ],
+                  "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8"
+                },
+                "normal": {
+                  "pixels": [
+                    1024,
+                    1024
+                  ],
+                  "sha256": "d6952c93e58ca2b5e226f34e6bee61351bf93cf0a47ec2f8d07c45f35202d3b1"
+                },
+                "rough": {
+                  "pixels": [
+                    1024,
+                    1024
+                  ],
+                  "sha256": "76974f412228745d78e23aff2ef62a979df2d38ebc5a9d0c66143bf1a5f99a9f"
+                }
+              },
+              "actual_uv_scale": 0.294431775808334,
+              "actual_visible_projected_height": 33.1653747558594,
+              "original_rest_uv_repeats": 8.49093126781848,
+              "physical_target_repeat": 2.5,
+              "role": "Leather_Brown",
+              "same_native_source_mesh_skin_animations_tools": true,
+              "slot": 2,
+              "triangles": 1128
+            }
+          ],
+          "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+          "same_native_skin_animation_and_body_transform": true,
+          "team": 0
+        },
+        {
+          "authored_detail_body_triangles": 16816,
+          "cloth_normal_dimensions": [
+            1024,
+            1026
+          ],
+          "exact_native_anatomy_binds": 17,
+          "existing_native_total_binds": 20,
+          "id": 3,
+          "native_clip": "gather_wood",
+          "native_phase": 0.967692,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "photographed_cloth_source_dimensions": [
+            2048,
+            2052
+          ],
+          "projected_height": 33.1653747558594,
+          "r102_actual_dye_roles": {
+            "Wool_Cream": "526e7c",
+            "Wool_Green": "b19870"
+          },
+          "r115_actual_current_optional_clothing": [
+            {
+              "actual_maps": {
+                "diff": {
+                  "pixels": [
+                    2048,
+                    2048
+                  ],
+                  "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8"
+                },
+                "normal": {
+                  "pixels": [
+                    1024,
+                    1024
+                  ],
+                  "sha256": "d6952c93e58ca2b5e226f34e6bee61351bf93cf0a47ec2f8d07c45f35202d3b1"
+                },
+                "rough": {
+                  "pixels": [
+                    1024,
+                    1024
+                  ],
+                  "sha256": "76974f412228745d78e23aff2ef62a979df2d38ebc5a9d0c66143bf1a5f99a9f"
+                }
+              },
+              "actual_uv_scale": 0.294431775808334,
+              "actual_visible_projected_height": 33.1653747558594,
+              "original_rest_uv_repeats": 8.49093126781848,
+              "physical_target_repeat": 2.5,
+              "role": "Leather_Brown",
+              "same_native_source_mesh_skin_animations_tools": true,
+              "slot": 2,
+              "triangles": 1128
+            }
+          ],
+          "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+          "same_native_skin_animation_and_body_transform": true,
+          "team": 0
+        },
+        {
+          "authored_detail_body_triangles": 16816,
+          "cloth_normal_dimensions": [
+            1024,
+            1026
+          ],
+          "exact_native_anatomy_binds": 17,
+          "existing_native_total_binds": 20,
+          "id": 5,
+          "native_clip": "gather_wood",
+          "native_phase": 0.967692,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "photographed_cloth_source_dimensions": [
+            2048,
+            2052
+          ],
+          "projected_height": 33.1653823852539,
+          "r102_actual_dye_roles": {
+            "Wool_Cream": "526e7c",
+            "Wool_Green": "b19870"
+          },
+          "r115_actual_current_optional_clothing": [
+            {
+              "actual_maps": {
+                "diff": {
+                  "pixels": [
+                    2048,
+                    2048
+                  ],
+                  "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8"
+                },
+                "normal": {
+                  "pixels": [
+                    1024,
+                    1024
+                  ],
+                  "sha256": "d6952c93e58ca2b5e226f34e6bee61351bf93cf0a47ec2f8d07c45f35202d3b1"
+                },
+                "rough": {
+                  "pixels": [
+                    1024,
+                    1024
+                  ],
+                  "sha256": "76974f412228745d78e23aff2ef62a979df2d38ebc5a9d0c66143bf1a5f99a9f"
+                }
+              },
+              "actual_uv_scale": 0.294431775808334,
+              "actual_visible_projected_height": 33.1653823852539,
+              "original_rest_uv_repeats": 8.49093126781848,
+              "physical_target_repeat": 2.5,
+              "role": "Leather_Brown",
+              "same_native_source_mesh_skin_animations_tools": true,
+              "slot": 2,
+              "triangles": 1128
+            }
+          ],
+          "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+          "same_native_skin_animation_and_body_transform": true,
+          "team": 0
+        }
+      ],
+      "error": "",
+      "r115_min_projected_height": 24.0,
+      "r115_optional_source_errors": {},
+      "schema": "vc-r83-native-worker-detail/1"
+    },
+    "actual_native_method_only": true,
+    "actual_native_tick": 26,
+    "actual_physical_input": false,
+    "actual_raster": false,
+    "actual_selected_worker_readback": {
+      "authored_detail_body_triangles": 16816,
+      "cloth_normal_dimensions": [
+        1024,
+        1026
+      ],
+      "exact_native_anatomy_binds": 17,
+      "existing_native_total_binds": 20,
+      "id": 1,
+      "native_clip": "gather_food",
+      "native_phase": 0.967692,
+      "native_tool_triangles": 264,
+      "old_body_triangles": 5150,
+      "photographed_cloth_source_dimensions": [
+        2048,
+        2052
+      ],
+      "projected_height": 33.1653747558594,
+      "r102_actual_dye_roles": {
+        "Wool_Cream": "526e7c",
+        "Wool_Green": "b19870"
+      },
+      "r115_actual_current_optional_clothing": [
+        {
+          "actual_maps": {
+            "diff": {
+              "pixels": [
+                2048,
+                2048
+              ],
+              "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8"
+            },
+            "normal": {
+              "pixels": [
+                1024,
+                1024
+              ],
+              "sha256": "d6952c93e58ca2b5e226f34e6bee61351bf93cf0a47ec2f8d07c45f35202d3b1"
+            },
+            "rough": {
+              "pixels": [
+                1024,
+                1024
+              ],
+              "sha256": "76974f412228745d78e23aff2ef62a979df2d38ebc5a9d0c66143bf1a5f99a9f"
+            }
+          },
+          "actual_uv_scale": 0.294431775808334,
+          "actual_visible_projected_height": 33.1653747558594,
+          "original_rest_uv_repeats": 8.49093126781848,
+          "physical_target_repeat": 2.5,
+          "role": "Leather_Brown",
+          "same_native_source_mesh_skin_animations_tools": true,
+          "slot": 2,
+          "triangles": 1128
+        },
+        {
+          "actual_maps": {
+            "arm": {
+              "pixels": [
+                1024,
+                1021
+              ],
+              "sha256": "3b224cc489ae7ed5a5e3c2e4e3c3310ffb974e872b852f9acc12f6ad3ef17add"
+            },
+            "diff": {
+              "pixels": [
+                2048,
+                2043
+              ],
+              "sha256": "b9ce3f2be3b03f401da6d4eb59a6c7addbb618a34fb5b5bbb28b54e1bd9b0937"
+            },
+            "normal": {
+              "pixels": [
+                1024,
+                1021
+              ],
+              "sha256": "27cd0f98d833648c43d2c85db2e23a151b1ec2b74feaf56964a16b6c0c892f84"
+            }
+          },
+          "actual_uv_scale": 0.230070695281029,
+          "actual_visible_projected_height": 33.1653747558594,
+          "original_rest_uv_repeats": 15.8836199055677,
+          "physical_target_repeat": 3.65435546504498,
+          "role": "Wool_Brown",
+          "same_native_source_mesh_skin_animations_tools": true,
+          "slot": 5,
+          "triangles": 1476
+        }
+      ],
+      "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+      "same_native_skin_animation_and_body_transform": true,
+      "team": 0
+    },
+    "bounded_frames": 18,
+    "camera": {
+      "actual_projected_height": 33.1653747558594,
+      "actual_size": 21.0,
+      "actual_zoom_steps": 0,
+      "original_size": 21.0,
+      "viewport": [
+        960.0,
+        960.0
+      ],
+      "worker": 1
+    },
+    "failures": [],
+    "fixture_actor": false,
+    "forged_eligibility": false,
+    "original_animation_clip_resources_retained": [
+      "Idle",
+      "Run",
+      "Walk",
+      "build",
+      "carry_walk",
+      "gather_food",
+      "gather_wood",
+      "repair"
+    ],
+    "pass": true,
+    "phone": false,
+    "public": false,
+    "quality_admitted": false,
+    "r115_previous_hold": {
+      "actual_tick": 26,
+      "no_details_or_optional_rows": true,
+      "projected_height": 33.1653747558594,
+      "raw_log_sha256": "8d494af2f89630ccb73a35e50a8de590b7cfc6ae81c58255db2fe18ac50931cc",
+      "unknown_composite_conjunct": true
+    },
+    "refresh_diagnostics": [
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 1,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 2,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 3,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 4,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 5,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 6,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 7,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 8,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 9,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 10,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 11,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 12,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 13,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 14,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 15,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 16,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 17,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      },
+      {
+        "actor_global_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "actual_native_target_error": 0.0,
+        "actual_old_pose_position_delta": 4.76837158203125e-07,
+        "actual_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "actual_projected_height": 33.1653747558594,
+        "basis_approx_equal": true,
+        "frame": 18,
+        "initial_native_target_error": 4.76837158203125e-07,
+        "model_same_actor": true,
+        "native_expected_local_position": [
+          48.4500007629395,
+          0.0,
+          5.95000028610229
+        ],
+        "native_tick_after": 26,
+        "native_tick_before": 26,
+        "old_basis": [
+          [
+            1.29999995231628,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.29999995231628,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.29999995231628
+          ]
+        ],
+        "old_exact_pose_equal": false,
+        "old_position": [
+          48.4500007629395,
+          0.0,
+          5.95000076293945
+        ],
+        "owner_current": true,
+        "state_exact_equal": true,
+        "state_key_changes": [],
+        "target_actor": {
+          "current_native": true,
+          "current_view": true,
+          "exists": true,
+          "hp": 30.0,
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "pos": [
+            57,
+            7
+          ],
+          "seat": 0
+        },
+        "target_position_ok": true,
+        "viewport": [
+          960.0,
+          960.0
+        ]
+      }
+    ],
+    "roles": {
+      "Leather_Brown": {
+        "actual_rest_model_repeat_per_m": 2.49999997145031,
+        "actual_rest_world_equivalent_repeat_per_m": 3.32850833130302,
+        "actual_source_row": {
+          "actual_maps": {
+            "diff": {
+              "pixels": [
+                2048,
+                2048
+              ],
+              "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8"
+            },
+            "normal": {
+              "pixels": [
+                1024,
+                1024
+              ],
+              "sha256": "d6952c93e58ca2b5e226f34e6bee61351bf93cf0a47ec2f8d07c45f35202d3b1"
+            },
+            "rough": {
+              "pixels": [
+                1024,
+                1024
+              ],
+              "sha256": "76974f412228745d78e23aff2ef62a979df2d38ebc5a9d0c66143bf1a5f99a9f"
+            }
+          },
+          "actual_uv_scale": 0.294431775808334,
+          "actual_visible_projected_height": 33.1653747558594,
+          "original_rest_uv_repeats": 8.49093126781848,
+          "physical_target_repeat": 2.5,
+          "role": "Leather_Brown",
+          "same_native_source_mesh_skin_animations_tools": true,
+          "slot": 2,
+          "triangles": 1128
+        },
+        "native_body_global_scale": [
+          0.751087188720703,
+          0.751087188720703,
+          0.751087188720703
+        ],
+        "not_animated_surface_metric": true,
+        "slot": 2
+      },
+      "Wool_Brown": {
+        "actual_rest_model_repeat_per_m": 3.65435547525354,
+        "actual_rest_world_equivalent_repeat_per_m": 4.86542111163534,
+        "actual_source_row": {
+          "actual_maps": {
+            "arm": {
+              "pixels": [
+                1024,
+                1021
+              ],
+              "sha256": "3b224cc489ae7ed5a5e3c2e4e3c3310ffb974e872b852f9acc12f6ad3ef17add"
+            },
+            "diff": {
+              "pixels": [
+                2048,
+                2043
+              ],
+              "sha256": "b9ce3f2be3b03f401da6d4eb59a6c7addbb618a34fb5b5bbb28b54e1bd9b0937"
+            },
+            "normal": {
+              "pixels": [
+                1024,
+                1021
+              ],
+              "sha256": "27cd0f98d833648c43d2c85db2e23a151b1ec2b74feaf56964a16b6c0c892f84"
+            }
+          },
+          "actual_uv_scale": 0.230070695281029,
+          "actual_visible_projected_height": 33.1653747558594,
+          "original_rest_uv_repeats": 15.8836199055677,
+          "physical_target_repeat": 3.65435546504498,
+          "role": "Wool_Brown",
+          "same_native_source_mesh_skin_animations_tools": true,
+          "slot": 5,
+          "triangles": 1476
+        },
+        "native_body_global_scale": [
+          0.751087188720703,
+          0.751087188720703,
+          0.751087188720703
+        ],
+        "not_animated_surface_metric": true,
+        "slot": 5
+      }
+    },
+    "schema": "vc-r116-actual-native-clothing-diagnostic/1"
+  },
+  "actual_raster": false,
+  "public": false
+}

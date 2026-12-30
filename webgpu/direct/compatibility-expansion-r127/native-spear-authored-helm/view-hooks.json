@@ -1,0 +1,30 @@
+{
+  "schema": "vc-r127-native-spear-authored-helm-hooks/1",
+  "view_base_sha256": "3a4d1fbf899627acd0426046bcd8df8451837e0cf9b8adaefcc077f5cefebe7e",
+  "view_result_sha256": "66b580feb8439b5723f766cc996d62b9edb4dbe1de9e24421bf86289caa01553",
+  "hooks": [
+    {
+      "anchor": "var r83_worker_detail=R83WorkerDetail.new()",
+      "after": "\nconst R127StoneHelm=preload(\"res://frontier_r127_native_stone_helm.gd\")\nvar r127_stone_helm=R127StoneHelm.new()"
+    },
+    {
+      "anchor": "\t\tresult[\"native_worker_detail\"]=r83_worker_detail.receipt(self)",
+      "after": "\n\t\tresult[\"native_spear_authored_helm\"]=r127_stone_helm.receipt(self)"
+    },
+    {
+      "anchor": "\tr83_worker_detail.tick(self)",
+      "after": "\n\tr127_stone_helm.tick(self)"
+    },
+    {
+      "anchor": "\tr83_worker_detail.reset()",
+      "before": "\tr127_stone_helm.reset()\n"
+    }
+  ],
+  "preset_base_sha256": "69e2d2d27b935467585f516836c0d2943045940a3ccd43a564307afde846da24",
+  "preset_result_sha256": "5ae22f98a8764c2b859366bd1f5a26a69f4bec648b68174830aab19edd79b81b",
+  "include_add": [
+    "art/native-r127-spear-helm/*.bin",
+    "art/native-r127-spear-helm/*.md",
+    "art/native-r127-spear-helm/*.json"
+  ]
+}

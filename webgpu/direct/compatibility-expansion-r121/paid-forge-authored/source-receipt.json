@@ -1,0 +1,80 @@
+{
+  "schema": "vc-r121-paid-forge-authored-r119-source-overlay/1",
+  "status": "source only; offline exact format conversion and roof source derivation, no native import/runtime/raster/export/push",
+  "base": "vc-r119-four-fixed-worker-manual-save-private-source/project",
+  "source_old_workshop_sha256": "ce1c27ae3ea7a893dd04b121a56a7589e614fe7bcf6a16d7f11d18ad0ccf08d3",
+  "native_model_untouched_sha256": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+  "native_team_view_query_untouched_sha256": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+  "exact_replacements": {
+    "frontier_r51_spacing_view.gd": {
+      "before": "70acb1743ade2ebfdd0ad712dee9d133c205de7d3c9b82497605be919ef2f67f",
+      "after": "133e9af8224d8a8bd3aa8ce6b9cfab2f53b2400a5e708ce68205fb96db6fea8c"
+    },
+    "export_presets.cfg": {
+      "before": "207bae55cdf8b57b4f3bdfd47755673ac11a25bef6946889bc2f3ab28418e3ff",
+      "after": "6bdb5ee114081f78ff00c6c78c5ca06e8c75ba30c3fae395b6bce9a5b7640058"
+    }
+  },
+  "new_helper_sha256": "3243716d8a4a2edd02720f599785bff3eab02a6cd5eaae91187f23ca1b92e84b",
+  "source_geometry_audit_sha256": "377946db0500bb8d77992fb1599b5e2dcc5b64463fc7a0cdfde3cb888d70e2ce",
+  "roof_source_receipt_sha256": "d22ad26b82bd215502e4f574fa89c60cd5188b433358237920d23e765a92e1e9",
+  "asset_destination": "art/native-r121-forge",
+  "asset_manifest": {
+    "tevy-blacksmith-forge-lod0-standard.glb": {
+      "source": "vc-r121-prep/paid-forge-authored/assets/tevy-blacksmith-forge-lod0-standard.glb",
+      "sha256": "0ee382e9f4f25b083440605708fd15ea5e203861858d9e046f1ac9389a5bb533",
+      "bytes": 3247588
+    },
+    "blacksmith-forge-CC0.json": {
+      "source": "vc-r121-prep/paid-forge-authored/assets/blacksmith-forge-CC0.json",
+      "sha256": "d0f45462b4de43cca427a52e03fe66b481e774246e0cfc525ee7ff91b0568658",
+      "bytes": 1710
+    },
+    "blacksmith-forge-lod0-ASSET-CONVERSION-RECEIPT.json": {
+      "source": "vc-r121-prep/paid-forge-authored/assets/blacksmith-forge-lod0-ASSET-CONVERSION-RECEIPT.json",
+      "sha256": "23a2432e884458ab0545802f8297248a9d2d6ca2af8eadd89201f04594a653dc",
+      "bytes": 27569
+    },
+    "roof/WoodSiding012_2K-JPG_ARM_r121_1k.png.bin": {
+      "source": "vc-r121-prep/paid-forge-authored/assets/roof/WoodSiding012_2K-JPG_ARM_r121_1k.png.bin",
+      "sha256": "0b2b26e6baf5d9728df5fbcf9e61179570791f145616453e2f3f7d177858c315",
+      "bytes": 1660867
+    },
+    "roof/WoodSiding012_2K-JPG_NormalGL_r121_1k.png.bin": {
+      "source": "vc-r121-prep/paid-forge-authored/assets/roof/WoodSiding012_2K-JPG_NormalGL_r121_1k.png.bin",
+      "sha256": "338ad277dafc4ce488101132c40f2dbd5b5afef20079452f60ee0399310f7f45",
+      "bytes": 2075360
+    },
+    "roof/WoodSiding012_2K-JPG_Color.jpg.bin": {
+      "source": "vc-r121-prep/paid-forge-authored/assets/roof/WoodSiding012_2K-JPG_Color.jpg.bin",
+      "sha256": "393a45ea5048dfa3812482c6f65004713485ae7fc8f78dd1afffacb492402bf1",
+      "bytes": 4437524
+    },
+    "SOURCE-CREDITS.md": {
+      "source": "vc-r121-prep/paid-forge-authored/SOURCE-CREDITS.md",
+      "sha256": "e60aa179003ca563b625f0e25be3bdbb2bf39f6c0f6465de8d800b72aaa91451",
+      "bytes": 1316
+    },
+    "geometry-audit.json": {
+      "source": "vc-r121-prep/paid-forge-authored/geometry-audit.json",
+      "sha256": "377946db0500bb8d77992fb1599b5e2dcc5b64463fc7a0cdfde3cb888d70e2ce",
+      "bytes": 11790
+    },
+    "roof-source-receipt.json": {
+      "source": "vc-r121-prep/paid-forge-authored/roof-source-receipt.json",
+      "sha256": "d22ad26b82bd215502e4f574fa89c60cd5188b433358237920d23e765a92e1e9",
+      "bytes": 1662
+    }
+  },
+  "old_include_count": 68,
+  "new_include_count": 71,
+  "source_scope": "existing own current completed paid AgeIII siege workshop100W30I only; no gameplay/placement/query changes",
+  "existing_materials_reused": true,
+  "source_geometry_triangles": 9334,
+  "old_geometry_triangles": 2053,
+  "actual_runtime_query_unverified": true,
+  "readme_sha256": "de8c870401bbee660db43a181de921c4ad496b67da529508c4a14fadadd4817b",
+  "view_hooks_sha256": "977baaf79c543aeb8d3fd057a7b4a324efe56d77232fa4e9acaab834f06949cc",
+  "source_geometry_tool_sha256": "9558816eca9f3be4b90f3f9eb110ab77c55ec806a6eb214d4a11ecd092b362d5",
+  "roof_derivation_tool_sha256": "7e9c1213902f8c7b126cf5def73626fa2646ba932da52213b5e77fea257a55bf"
+}

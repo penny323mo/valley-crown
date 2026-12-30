@@ -1,0 +1,74 @@
+{
+  "schema": "vc-r115-authored-market-semantic-material-plan/1",
+  "source_only": true,
+  "actual_r114_frozen_unchanged": true,
+  "audit_sha256": "71e628f18af6b53ea39f8048209b01d126a94144a388cfb5ba313413a306cbae",
+  "split_sha256": "d4fe5bf0ae083dfb6186d031af39bc4cc9121ff0ee794dfdf6a13d1c91d14860",
+  "split_tool_sha256": "88436184844f43d0f8265bc34473f3d55fd86cd8f004ee91eb47240f202ab695",
+  "audit_tool_sha256": "82e74314f41100f17c1a93bc1727f42c1f825cd7f45c8ebef2570f6981c934a6",
+  "source_atlas_sha256": {
+    "cloth_stall0_color.png": "7fd74bbe3bdde3f683c128547d0fa85e4b35828be1e4b546cc2e41dfa27ddb5a",
+    "awning_stall0_color.png": "612972f475d748c6e19e1511151fa9695f257659fb183fd5a411ef8a43c2acee"
+  },
+  "optional_shader_source_sha256": "18254c7ad5b255bbf32baba9091f51e87847ae8c3a834d506beb462f38776055",
+  "optional_shader_parsed_or_rendered": false,
+  "readme_sha256": "e10c7fcb5bf4a10577970bcd62eb84baf9a6c4d38ff56d2a362e556857ad1c0c",
+  "existing_source_materials": [
+    {
+      "native_path": "res://art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin",
+      "sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 3034644,
+      "provenance": "Poly Haven CC0 source R80 Medieval Wood"
+    },
+    {
+      "native_path": "res://art/native-r80-paid-halls/medieval_wood_nor_gl_r66_1k.jpg.bin",
+      "sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 911787,
+      "provenance": "Poly Haven CC0 source R80 Medieval Wood"
+    },
+    {
+      "native_path": "res://art/native-r80-paid-halls/medieval_wood_arm_r66_1k.jpg.bin",
+      "sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 569729,
+      "provenance": "Poly Haven CC0 source R80 Medieval Wood"
+    },
+    {
+      "native_path": "res://art/native-r83-workers/rough_linen_neutral_diff_r55_2k.png.bin",
+      "sha256": "7f7ef6ab8144fee8d45e507308a2a135441158b7aeca7e0ccfb34d7bbc58c682",
+      "size": [
+        2048,
+        2052
+      ],
+      "bytes": 2957222,
+      "provenance": "Poly Haven CC0 Rough Linen photographed source R83 neutralized original diffuse and matched GL normal"
+    },
+    {
+      "native_path": "res://art/native-r83-workers/rough_linen_nor_gl_r83_1k.jpg.bin",
+      "sha256": "90d3f590a8a132c78537c8a44b8288a442a351997d2d14266b1dae3fe61fc661",
+      "size": [
+        1024,
+        1026
+      ],
+      "bytes": 897534,
+      "provenance": "Poly Haven CC0 Rough Linen photographed source R83 neutralized original diffuse and matched GL normal"
+    }
+  ],
+  "source_material_upgrade_not_applied": true,
+  "continued_hd_hold": "actual native binding/raster not run; fabric original stripe/dye1K and ARM256 retained plus proposed real2K linen detail; retained food/rail original atlas; existing rear/roof unchanged",
+  "shader_reference_official": [
+    "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html",
+    "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html"
+  ]
+}

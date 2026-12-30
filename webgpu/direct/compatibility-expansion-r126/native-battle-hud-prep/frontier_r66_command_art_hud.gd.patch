@@ -1,0 +1,47 @@
+--- vc-r125-four-ground-ore-meta-private-source/project/frontier_r66_command_art_hud.gd	2026-12-30 06:52:42.066724371 -0500
++++ vc-r126-native-battle-hud-prep/frontier_r66_command_art_hud.gd	2026-12-30 08:52:08.503133873 -0500
+@@ -282,24 +282,31 @@
+ # A presentation-only engraved command medallion. Actual Button stays under
+ # it; no changes to descriptor cost/availability, signal, fit, or hit rect.
+ func draw_medallion(r:Rect2):
+-	var edge:=Color("#665f53") if data.disabled else Color("#b89a62")
+-	var bg:=Color("#20231f") if data.disabled else Color("#273129")
++	# Only exact native four-seat medallion uses this coherent slate/brass
++	# command language; underlying real portraits, costs and status remain.
++	var edge:=Color("#7c8175") if data.disabled else (Color("#9bb8c4") if data.mode=="train" else Color("#ceb489"))
++	var bg:=Color("#344139") if data.disabled else Color("#405449")
+ 	if data.armed:edge=GREEN;bg=Color("#34452e")
+ 	elif data.pressed or data.hover:edge=CREAM;bg=Color("#3b4632")
+-	draw_rect(r,Color("#151b17"))
++	draw_rect(r,Color("#2c3b33"))
+ 	var w:float=r.size.x;var h:float=r.size.y
+ 	var corners:=PackedVector2Array([Vector2(7,2),Vector2(w-7,2),Vector2(w-2,7),Vector2(w-2,h-7),Vector2(w-7,h-2),Vector2(7,h-2),Vector2(2,h-7),Vector2(2,7)])
+ 	draw_colored_polygon(corners,bg)
+ 	var rim:=corners.duplicate()
+ 	rim.append(corners[0])
+-	draw_polyline(rim,edge,1.2,true)
++	draw_polyline(rim,edge,1.5,true)
++	# Engraved top highlight and low-contrast inner bevel, not an
++	# additional actual button/hitbox.
++	draw_line(Vector2(8.,3.),Vector2(w-8.,3.),edge.lightened(.22),1.5,true)
++	draw_line(Vector2(7.,h-4.),Vector2(w-7.,h-4.),Color("#25362e"),2.,true)
+ 	# Keep every meaningful reason and queue count. Generic availability
+ 	# duplicates the button's visual state; suppress only that exact copy.
+ 	var show_status:bool=data.status not in ["可用","選地建造","可研究"] or data.disabled or data.armed
+ 	var has_cost:bool=not data.cost.is_empty()
+ 	var tail:float=14.+(14. if show_status else 0.)+(15. if has_cost else 0.)
+ 	var art_h:float=h-tail-6.
+-	var art:=Rect2(5.,4.,w-10.,maxf(20.,art_h))
++	var art:=Rect2(5.,5.,w-10.,maxf(20.,art_h-1.))
++	draw_rect(Rect2(5.,5.,w-10.,maxf(20.,art_h-1.)),Color("#31433980"))
+ 	var pic:Texture2D=data.pic
+ 	if pic!=null:
+ 		var source:=data.crop as Rect2
+@@ -311,6 +318,7 @@
+ 		else:draw_texture_rect(pic,fitted,false,tint)
+ 	else:glyph(data.key,art,LIGHT if data.disabled else GOLD)
+ 	var title_y:float=h-tail+10.
++	draw_rect(Rect2(4.,h-tail-2.,w-8.,tail-2.),Color("#26392f"))
+ 	line(data.title,r,title_y,14.,LIGHT if data.disabled else CREAM)
+ 	if show_status:line(data.status,r,title_y+13.,12.,RED if data.disabled else GREEN if data.armed else LIGHT)
+ 	if not has_cost:return

@@ -1,0 +1,90 @@
+{
+  "schema": "vc-r115-market-semantic-geometry-split/1",
+  "source_only": true,
+  "no_material_upgrade_applied": true,
+  "audit_sha256": "71e628f18af6b53ea39f8048209b01d126a94144a388cfb5ba313413a306cbae",
+  "models": {
+    "bakers": {
+      "source_file": "tevy-bakers-awning-stall-lod0-standard.glb",
+      "source_sha256": "b57853d577b3cef1a48f156a9587b6a55520136fd1c04114bf64a49abe6c02f1",
+      "output_file": "tevy-bakers-awning-stall-lod0-semantic-r115.glb",
+      "output_sha256": "62e7a54a897d0133d9691620f52a412a192a095051aa7c6554e9024a174a17a2",
+      "output_bytes": 503052,
+      "source_original_binary_prefix_sha256": "ecbf13fc6055de97d229fcd4467483bceb58b343c2d04ed22aea816dc87805a4",
+      "source_original_binary_prefix_unchanged": true,
+      "source_nodes_scenes_images_textures_accessors_preserved": true,
+      "all_faces_exact_once": true,
+      "source_total_triangles": 4546,
+      "added_uv2_sha256": "6ceb35a8f595ebd0a3c5fa16a05895c8d160fb02cf0e3b71aff76e18e5d28b9a",
+      "uv2_formula": "original decoded atlas pixel coordinates / 700, positive isotropic; original UV0 untouched",
+      "role_surfaces": {
+        "retained_bread_basket_sack": {
+          "source_face_count": 3608,
+          "source_indices_sha256": "fbcfc03206a6ade47618f2022b6c130c3ddd0f5227b2f4312bb077f367b43d13",
+          "original_source_face_ids_sha256": "5047c60f7994130a8db6848a1096c2a7c3710898c4d936d5e51058eecd693159",
+          "original_attributes_unchanged": true,
+          "new_uv2_source_positive_isotropic": false,
+          "material_source_original_atlas_unmodified": true
+        },
+        "wood_frame_counter": {
+          "source_face_count": 234,
+          "source_indices_sha256": "e51f8f99b9b511fccf4fb27635697764b2ddc4854261b4c2ad3dfae73106747d",
+          "original_source_face_ids_sha256": "16c7559f990ee18438353233c37d71b06a958f6a8494c561c70a640740246d94",
+          "original_attributes_unchanged": true,
+          "new_uv2_source_positive_isotropic": true,
+          "material_source_original_atlas_unmodified": true
+        },
+        "striped_awning": {
+          "source_face_count": 704,
+          "source_indices_sha256": "6a19a1a21808d9df7f7cd2c819b75149e4a8d84b2fde5b6cf6f817ff64c77f83",
+          "original_source_face_ids_sha256": "81023e6a64c431d25642538f18820985e43b20da174c860c488cffa7613e4f35",
+          "original_attributes_unchanged": true,
+          "new_uv2_source_positive_isotropic": true,
+          "material_source_original_atlas_unmodified": true
+        }
+      },
+      "textures_changed": false
+    },
+    "cloth": {
+      "source_file": "tevy-cloth-merchants-stall-lod0-standard.glb",
+      "source_sha256": "57cfbc763c3215f3fbaebc9f45f338aa42b590970d9aab490a22d4289ab7f942",
+      "output_file": "tevy-cloth-merchants-stall-lod0-semantic-r115.glb",
+      "output_sha256": "560285e13f0abc1c40ec19442092ff9e13f90888851a291edfe09bb91d92324a",
+      "output_bytes": 365848,
+      "source_original_binary_prefix_sha256": "45a8af24517b7bd38353211afb7a761ceec0e094203fcf47e44689529f6f6e77",
+      "source_original_binary_prefix_unchanged": true,
+      "source_nodes_scenes_images_textures_accessors_preserved": true,
+      "all_faces_exact_once": true,
+      "source_total_triangles": 4584,
+      "added_uv2_sha256": "e1383eb5c50722199dd8d624d17765f5cb16544ddee9aed70ed7393b8aacb138",
+      "uv2_formula": "original decoded atlas pixel coordinates / 700, positive isotropic; original UV0 untouched",
+      "role_surfaces": {
+        "retained_rail_degenerate_original_uv": {
+          "source_face_count": 40,
+          "source_indices_sha256": "abefb75261329516cb3f1f48301553d9fd4ee497c25d6917e426f91eb9626224",
+          "original_source_face_ids_sha256": "e3b54a4c0eef4e327c1b7d9104d6fd5ebe7e91794c698ac240b4c44da7d20150",
+          "original_attributes_unchanged": true,
+          "new_uv2_source_positive_isotropic": false,
+          "material_source_original_atlas_unmodified": true
+        },
+        "wood_frame_counter": {
+          "source_face_count": 212,
+          "source_indices_sha256": "3aefc5a07e02f5be094bbadfd48d3d85ade89b78c5db8cbc9f0d10586a7a7935",
+          "original_source_face_ids_sha256": "b545a3581fc91f5f18f65bc2ded7b31ea8e6bf6469fc3c82ec3df1998eec436f",
+          "original_attributes_unchanged": true,
+          "new_uv2_source_positive_isotropic": true,
+          "material_source_original_atlas_unmodified": true
+        },
+        "dyed_merchant_fabric": {
+          "source_face_count": 4332,
+          "source_indices_sha256": "71368c7e22e3ed8e917e19d8e33843b50a3e6d4c01d98a01192c7c1b8f9b5072",
+          "original_source_face_ids_sha256": "83f0395938e9e6a3350398f380ed3331ad183811cb12bb719b680eb97e128b6e",
+          "original_attributes_unchanged": true,
+          "new_uv2_source_positive_isotropic": true,
+          "material_source_original_atlas_unmodified": true
+        }
+      },
+      "textures_changed": false
+    }
+  }
+}

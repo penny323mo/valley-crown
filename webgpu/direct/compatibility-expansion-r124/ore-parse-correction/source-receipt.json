@@ -1,0 +1,16 @@
+{
+  "schema": "vc-r124-native-ore-basis-vector-parse-correction/1",
+  "source_only": true,
+  "actual_prior_import_log_sha256": "afb9a6b4f27342dfc5321cc46b41d3a8c2e06a7cc7d7832857e0f027e69dcd83",
+  "actual_prior_import_exit": "0",
+  "actual_prior_error": "Parse Error: Invalid operand of type \"Basis\" for unary operator \"unary-\" at frontier_r122_native_ore_detail.gd:48",
+  "target": "frontier_r122_native_ore_detail.gd",
+  "before": "6df3dcf24a8cfa07f2992dce046820a46069b5ac07ac444f1d454bcb971b2c01",
+  "after": "71c275dab0918b807e4da51434f9d4f62b351f310d0a478117b20cb5c91ae6b5",
+  "only_change": {
+    "line": 48,
+    "before": "return Transform3D(basis,-basis*center)",
+    "after": "return Transform3D(basis,-(basis*center))"
+  },
+  "reason": "Negate the transformed Vector3 center, not the Basis. Algebraically same prior intended Photo.make at=Vector3.ZERO origin. No other source/geometry/query/projection/asset change. Actual parse/runtime not run."
+}

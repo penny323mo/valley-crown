@@ -1,0 +1,36 @@
+{
+  "schema": "vc-r127-native-spear-authored-helm-overlay/1",
+  "actual_raster": false,
+  "actual_runtime": false,
+  "canonical_changed": false,
+  "source_roles": "Stone/Warden current native spear only; original actor/rig/selection/query untouched. Existing donor license CC BY4.0, original Quaternius/KayKit CC0.",
+  "scope": "author mesh 1840 triangles replaces original procedural316 same exact head socket, normal map not used due constant UV; no HD texture claim. Original atlas 512, body atlas 1024 both retained.",
+  "source_proof_sha256": "bf552414b6a7f9ce4c63de5375cc349337303464fdee089d27ea91f805fb9a7c",
+  "hooks_sha256": "02a11477d5af16159f48d0dc943a8df2fac127be714e0737947d67be69634f38",
+  "files": {
+    "frontier_r51_spacing_view.gd": {
+      "sha256": "66b580feb8439b5723f766cc996d62b9edb4dbe1de9e24421bf86289caa01553",
+      "bytes": 33691
+    },
+    "frontier_r127_native_stone_helm.gd": {
+      "sha256": "1e90a12e2d7d8ef55e726812d5105473d852569ccd8a7f3918a2c94d9dccb5d1",
+      "bytes": 10091
+    },
+    "export_presets.cfg": {
+      "sha256": "5ae22f98a8764c2b859366bd1f5a26a69f4bec648b68174830aab19edd79b81b",
+      "bytes": 3985
+    },
+    "art/native-r127-spear-helm/SOURCE-RECEIPT.json": {
+      "sha256": "bf552414b6a7f9ce4c63de5375cc349337303464fdee089d27ea91f805fb9a7c",
+      "bytes": 2035
+    },
+    "art/native-r127-spear-helm/stone-kettle-helm.bin": {
+      "sha256": "53d98f63d3b8f711d8c90d34e973ff237f77ec3788a90b6c96c4aba2639ef521",
+      "bytes": 198736
+    },
+    "art/native-r127-spear-helm/SOURCE-CREDITS.md": {
+      "sha256": "5b82c00c32501b1ecc4048cef2353f05f660fcac1de6c1a91fda2541d7313b6e",
+      "bytes": 928
+    }
+  }
+}

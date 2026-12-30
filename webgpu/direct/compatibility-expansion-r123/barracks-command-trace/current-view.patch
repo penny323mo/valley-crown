@@ -1,0 +1,46 @@
+--- vc-r120-four-fixed-worker-native-scope-private-source/project/frontier_r51_spacing_view.gd	2026-12-30 08:24:37.055247221 -0500
++++ vc-r123-barracks-command-trace-prep/frontier_r51_spacing_view.gd	2026-12-30 08:35:56.631673372 -0500
+@@ -9,6 +9,8 @@
+ const R118Pause=preload("res://frontier_r118_spacing_manual_pause.gd")
+ const R118RecordsTitle=preload("res://frontier_r118_spacing_records_title.gd")
+ const R118Slot=preload("res://frontier_r118_four_manual_slot.gd")
++const R123CommandTrace=preload("res://frontier_r123_native_command_trace.gd")
++var r123_command_trace
+ var r118_last_manual:Dictionary={}
+ var r118_title_records:Button
+ const SpacingBridge=preload("res://frontier_r83_startup_transition_bridge.gd")
+@@ -59,6 +61,8 @@
+ func _ready():
+ 	realm_save_flow=SpacingSlotFence.new()
+ 	super._ready()
++	r123_command_trace=R123CommandTrace.new()
++	r123_command_trace.mount(self)
+ 	# No old JS API, no private storage access. Host mount has exact explicit
+ 	# profile AND geometry gates; absent host leaves native canvas visible.
+ 	if OS.has_feature("web"):
+@@ -324,6 +328,7 @@
+ 		result["native_authored_market"]=r114_authored_market.receipt(self)
+ 		result["native_market_semantic_hd"]=r116_market_hd.receipt(self)
+ 		result["native_paid_market_witness"]=r115_paid_market_witness.receipt(self)
++		if is_instance_valid(r123_command_trace):result["native_command_route_trace"]=r123_command_trace.receipt(self)
+ 	# Actual same native model/bridge session/tick, no session side effects.
+ 	if active:
+ 		var model_id:int=sim.get_instance_id()
+@@ -344,7 +349,9 @@
+ 		return
+ 	if action in ["two","four","six","grand_toggle","grand_forestry_toggle"]:return
+ 	var before_event:Dictionary=r115_paid_market_witness.before(self,action) if action=="grand_age" else {}
++	var r123_before:Dictionary=r123_command_trace.before_command(self,action) if is_instance_valid(r123_command_trace) else {}
+ 	super.command(action)
++	if is_instance_valid(r123_command_trace):r123_command_trace.after_command(self,action,r123_before)
+ 	r115_paid_market_witness.after(self,before_event)
+ func point(screen:Vector2):
+ 	var before_event:Dictionary=r115_paid_market_witness.before(self,pending,screen)
+@@ -405,6 +412,7 @@
+ 	r116_market_hd.tick(self)
+ 
+ func _unhandled_input(event:InputEvent):
++	if is_instance_valid(r123_command_trace):r123_command_trace.world_unhandled(self,event)
+ 	var row:Dictionary=r90_compact_aim.before_touch(self,event)
+ 	super._unhandled_input(event)
+ 	r90_compact_aim.after_touch(self,row)

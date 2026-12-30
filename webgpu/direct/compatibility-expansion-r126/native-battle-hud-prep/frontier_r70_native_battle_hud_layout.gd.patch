@@ -1,0 +1,75 @@
+--- vc-r125-four-ground-ore-meta-private-source/project/frontier_r70_native_battle_hud_layout.gd	2026-12-30 08:26:44.098857851 -0500
++++ vc-r126-native-battle-hud-prep/frontier_r70_native_battle_hud_layout.gd	2026-12-30 08:52:40.289733410 -0500
+@@ -4,6 +4,8 @@
+ ## state, pending cancel, art/price nodes and native world exclusion discovery.
+ const SafeConsole=preload("res://frontier_v9_pocket_tactical_console.gd")
+ const GAP:=7.
++const R126FieldSkin=preload("res://frontier_r126_native_field_skin.gd")
++var r126_field_skin=R126FieldSkin.new()
+ var root:Control
+ var header:PanelContainer
+ var ledger:HBoxContainer
+@@ -163,6 +165,7 @@
+ 	nav.add_theme_stylebox_override("panel",_panel(Color("#13231eea"),Color("#b3a06c"),Vector4(3.,2.,3.,2.)))
+ 	commands.add_theme_stylebox_override("panel",_panel(Color("#171d19eb"),Color("#a68554"),Vector4(4.,3.,4.,3.)))
+ 	feedback.add_theme_stylebox_override("panel",_panel(Color("#13231ee6"),Color("#9e8d60"),Vector4(6.,3.,6.,3.)))
++	r126_field_skin.apply(self,v,tiles)
+ 	# Preserve all actual command cell art/minimums and original hint/status.
+ 	if is_instance_valid(v.hint_label):v.hint_label.add_theme_font_size_override("font_size",16)
+ 	# Positions only. Real pause remains a child of its pause owner; modal
+@@ -394,8 +397,22 @@
+ 	var feedback_r:=Rect2(Vector2(fx,fy),fs)
+ 	return {"deck":deck_r,"map":map_r,"expand":expand_r,"feedback":feedback_r,"clear_y":minf(minf(my,fy),deck_r.position.y),"width_ok":ds.x<=safe.size.x and fs.x<=safe.size.x and dock_w<=safe.size.x}
+ 
++# Avoid reflow moving a real held momentary command target while native
++# pointer is down. No input interception or model/visibility changes;
++# resize invalidation may still legitimately require new safe bounds.
++func _r126_actual_command_held(v)->bool:
++	for group in [v.compact_action_grid,v.compact_grid_target_row,v.compact_grid_tabs]:
++		if not is_instance_valid(group):continue
++		for node:Node in group.get_children():
++			if node is Button and not node.toggle_mode and node.is_visible_in_tree() and node.is_pressed():return true
++	return false
++
+ func reflow(v):
+ 	if busy or not active(v):return
++	if not safe_dirty and root.size==cached_size and _r126_actual_command_held(v):
++		root.set_meta("r126_layout_held_for_actual_button",true)
++		return
++	root.set_meta("r126_layout_held_for_actual_button",false)
+ 	busy=true
+ 	var safe:=_safe(v)
+ 	if not safe.has_area():
+@@ -409,8 +426,12 @@
+ 	if not is_equal_approx(touch_min,target):
+ 		touch_min=target
+ 		for b:Button in [home,menu,pause,expand,worker_button]:_button_touch(b,target)
++		r126_field_skin.resize_dock(v,target)
+ 	var top_bottom:=_top_layout(safe)
+-	var map_w:=minf(maxf(150.,90./cached_css_scale),minf(238.,safe.size.x*.31))
++	# Larger actual collapsed atlas on ordinary landscape; fit width/height
++	# and physical scale on portrait/short displays. Native geometry hold
++	# remains truthful if the actual controls cannot coexist.
++	var map_w:=minf(maxf(184.,110./cached_css_scale),minf(240.,minf(safe.size.x*.34,safe.size.y*.39)))
+ 	# Preserve physical minimap map aspect: base margins are (9,24) and
+ 	# (9,9); width-18 equals height-33. Existing live mapping is unchanged.
+ 	map_w=maxf(map_w,136.)
+@@ -573,3 +594,18 @@
+ 	var r:Rect2=worker_button.get_global_rect()
+ 	var rows:Array=_current_workers()
+ 	return {"schema":"vc-r119-native-current-fixed-worker-selection/1","actual_name":String(worker_button.name),"actual_rect":[r.position.x,r.position.y,r.size.x,r.size.y],"actual_visible":worker_button.is_visible_in_tree(),"actual_enabled":not worker_button.disabled,"actual_pressed_connections":worker_button.pressed.get_connections().size(),"actual_current_eligible_ids":rows.map(func(row):return row.id),"actual_scope_diagnostic":worker_scope_diagnostic.duplicate(true),"actual_per_worker_eligibility":worker_eligibility_diagnostic.duplicate(true),"actual_last_native_selection":worker_receipt.duplicate(true),"native_world_tap_box_pan_unchanged":true,"bridge_action_added":false}
++
++
++# Future actual native/browser witness; call from existing R70 HUD receipt
++# only. Does not claim raster quality or iPhone performance.
++func r126_field_skin_receipt()->Dictionary:
++	if not active(view):return {"schema":"vc-r126-tactical-field-console/1","actual_mounted":false}
++	var actual_icons:Dictionary={}
++	for pair:Array in [["worker",worker_button],["home",home],["menu",menu],["pause",pause],["expand",expand],["command_open",view.compact_grid_reopen],["command_close",view.compact_grid_close]]:
++		var b:Button=pair[1]
++		if not is_instance_valid(b):continue
++		var actual:Dictionary={"actual_icon":b.icon!=null,"actual_visible":b.is_visible_in_tree(),"actual_pressed_connections":b.pressed.get_connections().size(),"actual_rect":[b.get_global_rect().position.x,b.get_global_rect().position.y,b.get_global_rect().size.x,b.get_global_rect().size.y]}
++		if b.icon is AtlasTexture:actual["actual_atlas_source"]=b.icon.atlas.resource_path;actual["actual_atlas_region"]=[b.icon.region.position.x,b.icon.region.position.y,b.icon.region.size.x,b.icon.region.size.y]
++		actual_icons[pair[0]]=actual
++	var area:Rect2=map.area()
++	return {"schema":"vc-r126-tactical-field-console/1","actual_mounted":root.get_meta("r126_native_field_skin","")=="vc-r126-tactical-field-console/1","actual_map_skin":map.get_meta("r126_field_atlas",false),"actual_map_area":[area.position.x,area.position.y,area.size.x,area.size.y],"actual_native_icons":actual_icons,"actual_layout_held_for_button":root.get_meta("r126_layout_held_for_actual_button",false),"actual_map_square":is_equal_approx(area.size.x,area.size.y),"actual_map_original":map==view.map_panel,"actual_commands_original":commands==view.r102_command,"actual_raster_verified":false}

@@ -1,0 +1,401 @@
+{
+  "actual": {
+    "actual_mount_returned": true,
+    "actual_raster": false,
+    "after": {
+      "booleans": {
+        "decor": false,
+        "district_contact_enabled": true,
+        "district_landscape": true,
+        "r82_native_detail": true,
+        "r98_natural_landscape": true,
+        "realm_meadow_photo": true,
+        "water": false
+      },
+      "boundary_profile": "vc-r101-continuous-broad-legal-decor/1",
+      "count": 4,
+      "ground_receipt": {
+        "actual_own_warden_structural_slots": [],
+        "actual_raster_verified": false,
+        "ground_error": "",
+        "ground_source_pixels": [
+          2048,
+          2048
+        ],
+        "ground_source_sha256": [
+          "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+          "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+        ],
+        "keep_error": "",
+        "native_ground_actual_bound": true,
+        "old_query_structural_slots_not_rendered": [
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Stone",
+            "slot": 0
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 8
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 12
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 15
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 18
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 21
+          }
+        ],
+        "phone_verified": false,
+        "schema": "vc-r70-native-four-hd-bindings/1"
+      },
+      "ground_valid": true,
+      "hex": false,
+      "identities": {
+        "meadow": true,
+        "normal_meadow": true,
+        "normal_track": true,
+        "paid_atlas": true,
+        "paid_authority": true,
+        "sight": true,
+        "timber_atlas": true,
+        "timber_authority": true,
+        "track": true
+      },
+      "land_attempted": true,
+      "land_state": {
+        "apron_initialized": true,
+        "apron_uploads": 1,
+        "authority_uploads": 1,
+        "failure": "",
+        "has_signature": true,
+        "same_layout": true,
+        "same_material": true,
+        "uploads": 1
+      },
+      "land_valid": true,
+      "normal_bound": true,
+      "normal_error": "",
+      "normal_pixels": [
+        2048,
+        2048
+      ],
+      "normal_sha": [
+        "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+      ],
+      "path": "res://frontier_r51_spacing_view.gd",
+      "photo_profile": "vc-r125-original-photo-forward/1",
+      "scope": true,
+      "seat": 0,
+      "shader_sha": "0c0bad0630f282aa9590ddc8fe1b913f5d198da714cee7e10fcfc6769e2f06c9",
+      "staff": false,
+      "strict_r89_gate": true,
+      "textures": {
+        "meadow_photo": {
+          "h": 2048,
+          "name": "R70 exact meadow_diff 8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+          "path": "",
+          "w": 2048
+        },
+        "paid_court_atlas": {
+          "h": 771,
+          "name": "",
+          "path": "",
+          "w": 771
+        },
+        "paid_court_authority": {
+          "h": 257,
+          "name": "",
+          "path": "",
+          "w": 257
+        },
+        "r82_leaf_normal": {
+          "h": 2048,
+          "name": "",
+          "path": "",
+          "w": 2048
+        },
+        "r82_track_normal": {
+          "h": 2048,
+          "name": "",
+          "path": "",
+          "w": 2048
+        },
+        "sight_cells": {
+          "h": 257,
+          "name": "",
+          "path": "",
+          "w": 257
+        },
+        "timber_gate_authority": {
+          "h": 257,
+          "name": "",
+          "path": "",
+          "w": 257
+        },
+        "timber_gate_mask": {
+          "h": 1542,
+          "name": "",
+          "path": "",
+          "w": 1542
+        },
+        "town_pavers": {
+          "h": 512,
+          "name": "",
+          "path": "res://art/strongholds/forecourt/court_diff_512.res",
+          "w": 512
+        },
+        "track_photo": {
+          "h": 2048,
+          "name": "R70 exact earth_diff e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+          "path": "",
+          "w": 2048
+        }
+      },
+      "tick": 26,
+      "width": 257
+    },
+    "before": {
+      "booleans": {
+        "decor": false,
+        "district_contact_enabled": null,
+        "district_landscape": null,
+        "r82_native_detail": true,
+        "r98_natural_landscape": true,
+        "realm_meadow_photo": true,
+        "water": false
+      },
+      "boundary_profile": "vc-r101-continuous-broad-legal-decor/1",
+      "count": 4,
+      "ground_receipt": {
+        "actual_own_warden_structural_slots": [],
+        "actual_raster_verified": false,
+        "ground_error": "",
+        "ground_source_pixels": [
+          2048,
+          2048
+        ],
+        "ground_source_sha256": [
+          "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+          "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+        ],
+        "keep_error": "",
+        "native_ground_actual_bound": true,
+        "old_query_structural_slots_not_rendered": [
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Stone",
+            "slot": 0
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 8
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 12
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 15
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 18
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 21
+          }
+        ],
+        "phone_verified": false,
+        "schema": "vc-r70-native-four-hd-bindings/1"
+      },
+      "ground_valid": true,
+      "hex": false,
+      "identities": {
+        "meadow": true,
+        "normal_meadow": true,
+        "normal_track": true,
+        "sight": true,
+        "track": true
+      },
+      "land_attempted": false,
+      "land_valid": false,
+      "normal_bound": true,
+      "normal_error": "",
+      "normal_pixels": [
+        2048,
+        2048
+      ],
+      "normal_sha": [
+        "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+      ],
+      "path": "res://frontier_r51_spacing_view.gd",
+      "photo_profile": "vc-r125-original-photo-forward/1",
+      "scope": true,
+      "seat": 0,
+      "shader_sha": "4d39cb111700ebec276c1e2b43507572f0cfe843548fa5410e1ca0ec14d853f9",
+      "staff": false,
+      "strict_r89_gate": false,
+      "textures": {
+        "meadow_photo": {
+          "h": 2048,
+          "name": "R70 exact meadow_diff 8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+          "path": "",
+          "w": 2048
+        },
+        "paid_court_atlas": {
+          "h": 771,
+          "name": "",
+          "path": "",
+          "w": 771
+        },
+        "paid_court_authority": {
+          "h": 257,
+          "name": "",
+          "path": "",
+          "w": 257
+        },
+        "r82_leaf_normal": {
+          "h": 2048,
+          "name": "",
+          "path": "",
+          "w": 2048
+        },
+        "r82_track_normal": {
+          "h": 2048,
+          "name": "",
+          "path": "",
+          "w": 2048
+        },
+        "sight_cells": {
+          "h": 257,
+          "name": "",
+          "path": "",
+          "w": 257
+        },
+        "timber_gate_authority": {
+          "null": true,
+          "type": "Nil"
+        },
+        "timber_gate_mask": {
+          "null": true,
+          "type": "Nil"
+        },
+        "town_pavers": {
+          "h": 512,
+          "name": "",
+          "path": "res://art/strongholds/forecourt/court_diff_512.res",
+          "w": 512
+        },
+        "track_photo": {
+          "h": 2048,
+          "name": "R70 exact earth_diff e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+          "path": "",
+          "w": 2048
+        }
+      },
+      "tick": 26,
+      "width": 257
+    },
+    "failures": [],
+    "pass": true,
+    "phone": false,
+    "public": false,
+    "schema": "vc-r126-native-ground-diagnostic/1"
+  },
+  "actual_check_exit": 0,
+  "actual_native_exit": 0,
+  "actual_project_bytes_unchanged": true,
+  "actual_raster": false,
+  "check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "fixture_sha256": "02c07701ff4aa36c7dc76cca441779f984939acdf0d356dec0aae67827437efd",
+  "import_receipt_sha256": "0117accd33fa238453fca611cfe4460a20cb52a2cdc527620e8e93eddfd1f964",
+  "prior_ore_meta_hold_receipt_sha256": "d55c0af0cd2e9ce82e813d7c26e20fb4093114dd8050233feac14159e8d74a96",
+  "public": false,
+  "raw_native_log_sha256": "1920d3926f32d6eb83dbfa7f7a9d3782a10270fb66a9a82210e25acb09750b29",
+  "schema": "vc-r125-four-ground-actual-native-diagnostic/1",
+  "source_receipt_sha256": "b365c6596dafc33f7d9a72a5a69e8ce4905b844a462548ea31ccd45d05d529d4"
+}
