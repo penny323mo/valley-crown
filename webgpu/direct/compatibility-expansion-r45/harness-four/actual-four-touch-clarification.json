@@ -1,0 +1,372 @@
+{
+  "scope": "Actual pointer dispatch overlap; old intended pre-tap actor not equal to native accepted selection, no paid command sent. Keep exact event timestamps and current native row identity. No physical iPhone measurement.",
+  "raw_receipt_sha256": "8cb7c36798c30ff00ed71b0fc70226e5a70fc039066c34d85691fb954c71bd23",
+  "intent_before_tap": {
+    "id": 3,
+    "point": [
+      450.2295358583222,
+      300.93174497203546
+    ],
+    "world": [
+      53.5500030517578,
+      0,
+      3.40000009536743
+    ],
+    "mode": "gather",
+    "score": 0,
+    "target": "battlefield",
+    "kind": "worker",
+    "eventFloor": 0,
+    "session": 1,
+    "tick": 9,
+    "sequence": 187,
+    "readiness": {
+      "schema": "vc-r44-exact-visible-aim/1",
+      "exact_gpu_completion_observed": false,
+      "physical_presentation_latency_verified": false,
+      "session": 1,
+      "native_sequence": 187,
+      "native_tick": 9,
+      "displayed_sequence": 187,
+      "displayed_tick": 9,
+      "tick_lag": 0,
+      "sequence_lag": 0,
+      "last_render_age_ms": 12,
+      "last_visible_lease_age_ms": 6.5,
+      "last_render": {
+        "kind": "native",
+        "session": 1,
+        "sequence": 187,
+        "tick": 9,
+        "wall": 78089.69999999553,
+        "durationMs": 17,
+        "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH"
+      },
+      "last_visible_lease": {
+        "presented": true,
+        "visible": true,
+        "session": 1,
+        "sequence": 187,
+        "tick": 9,
+        "wall": 78095.19999999553,
+        "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH"
+      }
+    },
+    "floor": 2
+  },
+  "actual_pointer_edges": [
+    {
+      "type": "pointerdown",
+      "trusted": true,
+      "pointerType": "touch",
+      "point": [
+        450.2295227050781,
+        300.9317321777344
+      ],
+      "logical": [
+        623.0664484828569,
+        416.6747060922476
+      ],
+      "session": 1,
+      "sequence": 193,
+      "shownSequence": 193,
+      "tick": 13,
+      "actors": [
+        {
+          "id": 1,
+          "kind": "worker",
+          "seat": 0,
+          "mode": "gather",
+          "world": [
+            53.5500030517578,
+            0,
+            3.40000009536743
+          ],
+          "distance": 2.5400044073986096e-05
+        },
+        {
+          "id": 3,
+          "kind": "worker",
+          "seat": 0,
+          "mode": "gather",
+          "world": [
+            53.5500030517578,
+            0,
+            3.40000009536743
+          ],
+          "distance": 2.5400044073986096e-05
+        },
+        {
+          "id": 2,
+          "kind": "worker",
+          "seat": 0,
+          "mode": "gather",
+          "world": [
+            53.5500030517578,
+            0,
+            2.55000019073486
+          ],
+          "distance": 13.707065449198366
+        },
+        {
+          "id": 8,
+          "kind": "spear",
+          "seat": 0,
+          "mode": "idle",
+          "world": [
+            51,
+            0,
+            3.40000009536743
+          ],
+          "distance": 41.12132081008044
+        }
+      ],
+      "ms": 1798607054121
+    },
+    {
+      "type": "pointerup",
+      "trusted": true,
+      "pointerType": "touch",
+      "point": [
+        450.2295227050781,
+        300.9317321777344
+      ],
+      "logical": [
+        623.0664484828569,
+        416.6747060922476
+      ],
+      "session": 1,
+      "sequence": 193,
+      "shownSequence": 193,
+      "tick": 13,
+      "actors": [
+        {
+          "id": 1,
+          "kind": "worker",
+          "seat": 0,
+          "mode": "gather",
+          "world": [
+            53.5500030517578,
+            0,
+            3.40000009536743
+          ],
+          "distance": 2.5400044073986096e-05
+        },
+        {
+          "id": 3,
+          "kind": "worker",
+          "seat": 0,
+          "mode": "gather",
+          "world": [
+            53.5500030517578,
+            0,
+            3.40000009536743
+          ],
+          "distance": 2.5400044073986096e-05
+        },
+        {
+          "id": 2,
+          "kind": "worker",
+          "seat": 0,
+          "mode": "gather",
+          "world": [
+            53.5500030517578,
+            0,
+            2.55000019073486
+          ],
+          "distance": 13.707065449198366
+        },
+        {
+          "id": 8,
+          "kind": "spear",
+          "seat": 0,
+          "mode": "idle",
+          "world": [
+            51,
+            0,
+            3.40000009536743
+          ],
+          "distance": 41.12132081008044
+        }
+      ],
+      "ms": 1798607054126
+    }
+  ],
+  "actual_diagnostics": [
+    {
+      "stage": "down",
+      "reason": "admitted",
+      "at_ms": 79022.39999999851,
+      "event_stamp": 78106.60000000149,
+      "pointer_type": "touch",
+      "pointer_id": 4,
+      "css": [
+        450.2295227050781,
+        300.9317321777344
+      ],
+      "live": {
+        "session": 1,
+        "sequence": 193,
+        "tick": 13,
+        "input_allowed": true
+      },
+      "shown": {
+        "session": 1,
+        "sequence": 193,
+        "tick": 13,
+        "input_allowed": true
+      },
+      "evidence": {
+        "session": 1,
+        "sequence": 193,
+        "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+        "missing": 0
+      },
+      "same_camera": true,
+      "logical": [
+        623.0664484828569,
+        416.6747060922476
+      ]
+    },
+    {
+      "stage": "up",
+      "reason": "active_pointer",
+      "at_ms": 79026.89999999851,
+      "event_stamp": 78106.69999999553,
+      "pointer_type": "touch",
+      "pointer_id": 4,
+      "css": [
+        450.2295227050781,
+        300.9317321777344
+      ],
+      "live": {
+        "session": 1,
+        "sequence": 193,
+        "tick": 13,
+        "input_allowed": true
+      },
+      "shown": {
+        "session": 1,
+        "sequence": 193,
+        "tick": 13,
+        "input_allowed": true
+      },
+      "evidence": {
+        "session": 1,
+        "sequence": 193,
+        "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+        "missing": 0
+      },
+      "actor_intent": null,
+      "actor_intent_sequence": null,
+      "historical": false,
+      "multi": false,
+      "boxing": false,
+      "same_camera": true,
+      "logical": [
+        623.0664484828569,
+        416.6747060922476
+      ]
+    },
+    {
+      "stage": "sent",
+      "reason": "native_world_tap",
+      "at_ms": 79265.19999999553,
+      "event_stamp": 78106.69999999553,
+      "pointer_type": "touch",
+      "pointer_id": 4,
+      "css": [
+        450.2295227050781,
+        300.9317321777344
+      ],
+      "live": {
+        "session": 1,
+        "sequence": 194,
+        "tick": 13,
+        "input_allowed": true
+      },
+      "shown": {
+        "session": 1,
+        "sequence": 193,
+        "tick": 13,
+        "input_allowed": true
+      },
+      "evidence": {
+        "session": 1,
+        "sequence": 193,
+        "status": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+        "missing": 0
+      },
+      "request_id": 3,
+      "raw_at": [
+        623.0664484828569,
+        416.6747060922476
+      ],
+      "routed_at": [
+        623.0664484828569,
+        416.6747060922476
+      ],
+      "corrected": false,
+      "same_camera": true,
+      "logical": [
+        623.0664484828569,
+        416.6747060922476
+      ]
+    }
+  ],
+  "actual_request": {
+    "kind": "ui-routed-request",
+    "type": "tap",
+    "request_id": 3,
+    "session": 1,
+    "at": [
+      623.0664484828569,
+      416.6747060922476
+    ]
+  },
+  "actual_reply": {
+    "request_id": 3,
+    "session": 1,
+    "accepted": true,
+    "reason": "routed_native_input",
+    "selected": [
+      1
+    ],
+    "tick": 13,
+    "sequence": 194,
+    "native_status": "已選取 村民 #1",
+    "own_selected_workers": [
+      {
+        "id": 1,
+        "mode": "gather",
+        "cargo_amount": 0,
+        "cargo_material": -1,
+        "has_cargo": false,
+        "cell": [
+          63,
+          4
+        ],
+        "world": [
+          53.5500030517578,
+          0,
+          3.40000009536743
+        ]
+      }
+    ],
+    "currentBuildEvidence": {
+      "schema": "vc-current-own-visible-build-reply/1",
+      "session": 1,
+      "tick": 13,
+      "sequence": 194,
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "ownVisibleSites": [],
+      "currentPlacementPreview": null
+    }
+  },
+  "failure": "AssertionError('Exact selected worker not established')",
+  "conclusion": "At actual down/up seq193 tick13, two visible owned workers at exact same world position and same projected distance; no unique actor intent, raw native tap selected worker1. Before tap worker3 was aimed, not proven unique at event time. Housing flow stopped before paid action. Event-delivery delay and overlap observed, not a specific long-task cause."
+}

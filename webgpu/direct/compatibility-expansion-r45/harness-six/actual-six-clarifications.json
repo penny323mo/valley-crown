@@ -1,0 +1,1980 @@
+{
+  "baseline_comparison": {
+    "baseline_original_visual_pass": true,
+    "baseline_png": "/tmp/vc-r44-six-smoke/actual-r44-six-resource-ground.png",
+    "baseline_png_sha256": "ff49a4df02512eddc5ff079e5c6c3a41f0743afd1d6654f382aa6105f2a3d058",
+    "baseline_receipt_sha256": "280c650de6db674e4df11b54d3c92b4258baa6a618f2762904f37c88f05105ea",
+    "candidate_compound_qualified": true,
+    "eligible": true,
+    "same_native_camera_keep_pose": true,
+    "scope": "exact camera and keep native origin/yaw, changed source geometry, different game ticks. Not pixel deltas, keep mask width equality, or device performance."
+  },
+  "baseline_frames": {
+    "preview_after": {
+      "active": true,
+      "actual_camera": {
+        "basis": [
+          [
+            0.707106709480286,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.5,
+            0.707106828689575,
+            -0.499999910593033
+          ],
+          [
+            -0.500000059604645,
+            0.70710676908493,
+            0.499999970197678
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          72.25,
+          0,
+          0
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 31,
+        "position": [
+          46.0870513916016,
+          37,
+          26.1629505157471
+        ]
+      },
+      "actual_current_cells": 10397,
+      "actual_frame": true,
+      "actual_known_cells": 11168,
+      "authority": {
+        "actualMapCount": 6,
+        "currentCells": 10397,
+        "currentOnlyEntities": true,
+        "exactFogBytes": 113569,
+        "geometry": "v35_civic_crossroads_6p_food_access_geometry_v1",
+        "knownCells": 11168,
+        "nativeMutation": false,
+        "physicalCellBasis": [
+          [
+            0.85,
+            0
+          ],
+          [
+            0.425,
+            0.7361215932167728
+          ]
+        ],
+        "profile": "vc-r39-food-access-six/1",
+        "public": false,
+        "sourceArtNotInvented": true,
+        "unknownGeometry": false
+      },
+      "exact_masks": 33,
+      "host_profile": "vc-r39-food-access-six/1",
+      "host_stamp": [
+        1,
+        95,
+        125
+      ],
+      "keep": {
+        "actualWorld": [
+          76.5,
+          0,
+          0
+        ],
+        "actualYaw": -1.57079637050629,
+        "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+        "centerOnScreen": true,
+        "fullPaddedTriangleSupport": false,
+        "fullStaticBounds": true,
+        "id": "keep:0",
+        "key": "settlement:town_center",
+        "triangles": 15600
+      },
+      "keep_actual_R45": null,
+      "keep_fallback_statuses": null,
+      "missing": [],
+      "native_map_count": 6,
+      "native_mutation": false,
+      "native_playable": false,
+      "native_read_only": true,
+      "native_rows": {
+        "actors": 29,
+        "flags": 2,
+        "keeps": 3,
+        "sites": 2,
+        "stocks": 36
+      },
+      "ore_rows": [
+        {
+          "actualOreOutcropMarker": null,
+          "assetSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "classification": "WHOLE_AND_PIECES_FIT",
+          "fit_ok": true,
+          "fit_revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+          "fit_source_sha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "id": "stock:2",
+          "kind": "stock:2",
+          "mask_cells": 19,
+          "mask_signature": "73,-6;73,-7;73,-8;74,-6;74,-7;74,-8;74,-9;75,-10;75,-6;75,-7;75,-8;75,-9;76,-10;76,-7;76,-8;76,-9;77,-10;77,-8;77,-9",
+          "on_screen_center": true,
+          "triangles": 2040,
+          "world": [
+            60.3500022888184,
+            0,
+            -5.88897275924683
+          ],
+          "yaw": 0
+        },
+        {
+          "actualOreOutcropMarker": null,
+          "assetSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+          "fit_ok": true,
+          "fit_revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+          "fit_source_sha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "id": "stock:3",
+          "kind": "stock:2",
+          "mask_cells": 7,
+          "mask_signature": "93,12;93,13;94,11;94,12;94,13;95,11;95,12",
+          "on_screen_center": true,
+          "triangles": 2040,
+          "world": [
+            85,
+            0,
+            8.83345890045166
+          ],
+          "yaw": 0
+        }
+      ],
+      "renderer_stamp": [
+        1,
+        95,
+        125
+      ],
+      "resource_ground": {
+        "actualAdmittedStockIds": [
+          "stock:0",
+          "stock:1",
+          "stock:2",
+          "stock:3",
+          "stock:4",
+          "stock:5",
+          "stock:6",
+          "stock:7",
+          "stock:8",
+          "stock:9"
+        ],
+        "actualDressedVertices": 1990,
+        "actualUniqueVerticesByStockType": {
+          "stock:0": 230,
+          "stock:1": 1410,
+          "stock:2": 350
+        },
+        "addedDrawCalls": 0,
+        "addedSamplers": 0,
+        "addedTriangles": 0,
+        "onlyCurrentKnownMeadow": true,
+        "onlyNativeCurrentStockMaskAndOneCellFeather": true,
+        "sourceGeometryUnchanged": true
+      },
+      "unknown_geometry": false,
+      "withheld": []
+    },
+    "preview_before": {
+      "active": true,
+      "actual_camera": {
+        "basis": [
+          [
+            0.707106709480286,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.5,
+            0.707106828689575,
+            -0.499999910593033
+          ],
+          [
+            -0.500000059604645,
+            0.70710676908493,
+            0.499999970197678
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          72.25,
+          0,
+          0
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 31,
+        "position": [
+          46.0870513916016,
+          37,
+          26.1629505157471
+        ]
+      },
+      "actual_current_cells": 10352,
+      "actual_frame": true,
+      "actual_known_cells": 11050,
+      "authority": {
+        "actualMapCount": 6,
+        "currentCells": 10352,
+        "currentOnlyEntities": true,
+        "exactFogBytes": 113569,
+        "geometry": "v35_civic_crossroads_6p_food_access_geometry_v1",
+        "knownCells": 11050,
+        "nativeMutation": false,
+        "physicalCellBasis": [
+          [
+            0.85,
+            0
+          ],
+          [
+            0.425,
+            0.7361215932167728
+          ]
+        ],
+        "profile": "vc-r39-food-access-six/1",
+        "public": false,
+        "sourceArtNotInvented": true,
+        "unknownGeometry": false
+      },
+      "exact_masks": 33,
+      "host_profile": "vc-r39-food-access-six/1",
+      "host_stamp": [
+        1,
+        88,
+        116
+      ],
+      "keep": {
+        "actualWorld": [
+          76.5,
+          0,
+          0
+        ],
+        "actualYaw": -1.57079637050629,
+        "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+        "centerOnScreen": true,
+        "fullPaddedTriangleSupport": false,
+        "fullStaticBounds": true,
+        "id": "keep:0",
+        "key": "settlement:town_center",
+        "triangles": 15600
+      },
+      "keep_actual_R45": null,
+      "keep_fallback_statuses": null,
+      "missing": [
+        {
+          "actualWorld": [
+            68,
+            0,
+            -14.72243309021
+          ],
+          "actualYaw": 0.523594915866852,
+          "id": "actor:53",
+          "nearNativeCamera": true,
+          "reason": "Error: asset loading (verified source preparation pending)"
+        },
+        {
+          "actualWorld": [
+            66.7249984741211,
+            0,
+            -16.9307975769043
+          ],
+          "actualYaw": 0.523594915866852,
+          "id": "actor:54",
+          "nearNativeCamera": true,
+          "reason": "Error: asset loading (verified source preparation pending)"
+        }
+      ],
+      "native_map_count": 6,
+      "native_mutation": false,
+      "native_playable": false,
+      "native_read_only": true,
+      "native_rows": {
+        "actors": 29,
+        "flags": 2,
+        "keeps": 3,
+        "sites": 2,
+        "stocks": 36
+      },
+      "ore_rows": [
+        {
+          "actualOreOutcropMarker": null,
+          "assetSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "classification": "WHOLE_AND_PIECES_FIT",
+          "fit_ok": true,
+          "fit_revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+          "fit_source_sha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "id": "stock:2",
+          "kind": "stock:2",
+          "mask_cells": 19,
+          "mask_signature": "73,-6;73,-7;73,-8;74,-6;74,-7;74,-8;74,-9;75,-10;75,-6;75,-7;75,-8;75,-9;76,-10;76,-7;76,-8;76,-9;77,-10;77,-8;77,-9",
+          "on_screen_center": true,
+          "triangles": 2040,
+          "world": [
+            60.3500022888184,
+            0,
+            -5.88897275924683
+          ],
+          "yaw": 0
+        },
+        {
+          "actualOreOutcropMarker": null,
+          "assetSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+          "fit_ok": true,
+          "fit_revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+          "fit_source_sha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "id": "stock:3",
+          "kind": "stock:2",
+          "mask_cells": 7,
+          "mask_signature": "93,12;93,13;94,11;94,12;94,13;95,11;95,12",
+          "on_screen_center": true,
+          "triangles": 2040,
+          "world": [
+            85,
+            0,
+            8.83345890045166
+          ],
+          "yaw": 0
+        }
+      ],
+      "renderer_stamp": [
+        1,
+        88,
+        116
+      ],
+      "resource_ground": {
+        "actualAdmittedStockIds": [
+          "stock:0",
+          "stock:1",
+          "stock:2",
+          "stock:3",
+          "stock:4",
+          "stock:5",
+          "stock:6",
+          "stock:7",
+          "stock:8",
+          "stock:9"
+        ],
+        "actualDressedVertices": 1990,
+        "actualUniqueVerticesByStockType": {
+          "stock:0": 230,
+          "stock:1": 1410,
+          "stock:2": 350
+        },
+        "addedDrawCalls": 0,
+        "addedSamplers": 0,
+        "addedTriangles": 0,
+        "onlyCurrentKnownMeadow": true,
+        "onlyNativeCurrentStockMaskAndOneCellFeather": true,
+        "sourceGeometryUnchanged": true
+      },
+      "unknown_geometry": false,
+      "withheld": []
+    }
+  },
+  "console_errors": [],
+  "elapsed_seconds": 131.5888329090012,
+  "errors": [],
+  "failure": null,
+  "native_continued_after_close": true,
+  "opening_seconds": 31.251961670997844,
+  "outer_failure": null,
+  "pass": true,
+  "preview_failure": null,
+  "r44_receipt_sha256": "280c650de6db674e4df11b54d3c92b4258baa6a618f2762904f37c88f05105ea",
+  "receipt_bytes": 1740689,
+  "receipt_sha256": "6aea6fc721cd9c370b2871356736a4b3a48c71d60419d3090c04272d916e24a1",
+  "resource_failures": [],
+  "scope": "Final R45 actual local Chromium receipt, scoped art/source evidence only; R44 exact historical comparison; no device or release claim",
+  "scoped_frames": {
+    "preview_after": {
+      "active": true,
+      "actual_camera": {
+        "basis": [
+          [
+            0.707106709480286,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.5,
+            0.707106828689575,
+            -0.499999910593033
+          ],
+          [
+            -0.500000059604645,
+            0.70710676908493,
+            0.499999970197678
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          72.25,
+          0,
+          0
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 31,
+        "position": [
+          46.0870513916016,
+          37,
+          26.1629505157471
+        ]
+      },
+      "actual_current_cells": 10380,
+      "actual_frame": true,
+      "actual_known_cells": 11151,
+      "authority": {
+        "actualMapCount": 6,
+        "currentCells": 10380,
+        "currentOnlyEntities": true,
+        "exactFogBytes": 113569,
+        "geometry": "v35_civic_crossroads_6p_food_access_geometry_v1",
+        "knownCells": 11151,
+        "nativeMutation": false,
+        "physicalCellBasis": [
+          [
+            0.85,
+            0
+          ],
+          [
+            0.425,
+            0.7361215932167728
+          ]
+        ],
+        "profile": "vc-r39-food-access-six/1",
+        "public": false,
+        "sourceArtNotInvented": true,
+        "unknownGeometry": false
+      },
+      "exact_masks": 33,
+      "host_profile": "vc-r39-food-access-six/1",
+      "host_stamp": [
+        1,
+        94,
+        124
+      ],
+      "keep": {
+        "actualWorld": [
+          76.5,
+          0,
+          0
+        ],
+        "actualYaw": -1.57079637050629,
+        "assetSha": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+        "centerOnScreen": true,
+        "fullPaddedTriangleSupport": true,
+        "fullStaticBounds": false,
+        "id": "keep:0",
+        "key": "settlement:town_center",
+        "triangles": 8570
+      },
+      "keep_actual_R45": {
+        "actualDrawCallsNotMeasured": true,
+        "actualExistingStoneBannerTint": {
+          "after": [
+            0.16513219449147767,
+            0.3915724777393922,
+            0.4969329950515914
+          ],
+          "before": [
+            0.3915724754333496,
+            0.017641954123973846,
+            0.023153366521000862
+          ],
+          "nativeTeamColor": "#71a8bb"
+        },
+        "actualOriginalMapsRetained": true,
+        "actualOriginalNormalsRetained": true,
+        "actualSourceTrianglesUnchanged": true,
+        "authoredKeepGatehouseCurtainAndTwoRoofedTowers": true,
+        "candidateSourcePrimitiveDrawBudget": 23,
+        "fit": {
+          "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+          "componentBoundsRejectedCount": 4,
+          "currentNativeMask": true,
+          "exactNativePose": true,
+          "failedPieceCount": 0,
+          "maskCells": 60,
+          "nativeMutation": false,
+          "nativeWorld": [
+            76.5,
+            0,
+            0
+          ],
+          "nativeYaw": -1.57079637050629,
+          "ok": true,
+          "pieceChecks": 929,
+          "pieceCount": 929,
+          "sourceSha": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+          "triangleFallbackChecks": 320,
+          "triangleFallbackFailed": 0,
+          "uniformScale": 1.6,
+          "wholeBounds": [
+            73.70447995438879,
+            -2.972800005205917,
+            78.8173896775681,
+            2.97280013109473
+          ],
+          "wholeBoundsFits": false
+        },
+        "localScaledBounds": [
+          [
+            -2.9728000640869143,
+            0,
+            -2.3173896789550783
+          ],
+          [
+            2.9728000640869143,
+            5.2179199218750005,
+            2.79552001953125
+          ]
+        ],
+        "originalAssetAuthorship": {
+          "changes": "Existing Valley Crown selected/combined licensed geometry; R45 fixed 1.6 uniform visual scale and Stone team banner tint; exact native mask admission.",
+          "creator": "Vinish.Dev",
+          "credits": "assets/ash/notices/art__strongholds__stone-keep-ensemble-credits.txt",
+          "license": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceURL": "https://vinish.dev/free-3d-models/fantasy-game-worlds/castle-courtyard-keep"
+        },
+        "physicalSize": [
+          5.945600128173829,
+          5.2179199218750005,
+          5.1129096984863285
+        ],
+        "priorSourceDrawBudget": 6,
+        "priorTevyTriangles": 15600,
+        "profile": "r45-existing-vinish-compound-native-hex/1",
+        "selectableEntitiesAdded": 0,
+        "sourceBounds": [
+          [
+            -1.8580000400543213,
+            0,
+            -1.4483685493469238
+          ],
+          [
+            1.8580000400543213,
+            3.261199951171875,
+            1.7472000122070312
+          ]
+        ],
+        "sourceBytes": 1446116,
+        "sourceEmbeddedImages": 22,
+        "sourceMaterialRows": [
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Stone",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 4264
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Stone_Trim",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 1361
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Roof_Slate",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 6
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Door_Wood",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 68
+          },
+          {
+            "aoMap": false,
+            "map": false,
+            "metalnessMap": false,
+            "name": "Iron",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 52
+          },
+          {
+            "aoMap": false,
+            "map": false,
+            "metalnessMap": false,
+            "name": "Void",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 1248
+          },
+          {
+            "aoMap": false,
+            "map": false,
+            "metalnessMap": false,
+            "name": "Banner_Red",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 1
+          },
+          {
+            "aoMap": false,
+            "map": false,
+            "metalnessMap": false,
+            "name": "Window_Dark",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 24
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Stone",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 36
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Dark",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 246
+          },
+          {
+            "aoMap": false,
+            "map": false,
+            "metalnessMap": false,
+            "name": "Iron_Dark",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 192
+          },
+          {
+            "aoMap": false,
+            "map": false,
+            "metalnessMap": false,
+            "name": "Window_Dark",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 72
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Stone",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 80
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Dark",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 224
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Roof_Slate",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 40
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Stone",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 12
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Dark",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 108
+          },
+          {
+            "aoMap": false,
+            "map": false,
+            "metalnessMap": false,
+            "name": "Window_Dark",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 72
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Stone",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 80
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Dark",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 224
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Roof_Slate",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 40
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Stone",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 12
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Dark",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 108
+          }
+        ],
+        "sourcePrimitives": 23,
+        "sourceSha": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+        "sourceTriangles": 8570,
+        "triangleDelta": -7030,
+        "uniformScale": 1.6
+      },
+      "keep_fallback_statuses": [],
+      "missing": [],
+      "native_map_count": 6,
+      "native_mutation": false,
+      "native_playable": false,
+      "native_read_only": true,
+      "native_rows": {
+        "actors": 29,
+        "flags": 2,
+        "keeps": 3,
+        "sites": 2,
+        "stocks": 36
+      },
+      "ore_rows": [
+        {
+          "actualOreOutcropMarker": null,
+          "assetSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "classification": "WHOLE_AND_PIECES_FIT",
+          "fit_ok": true,
+          "fit_revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+          "fit_source_sha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "id": "stock:2",
+          "kind": "stock:2",
+          "mask_cells": 19,
+          "mask_signature": "73,-6;73,-7;73,-8;74,-6;74,-7;74,-8;74,-9;75,-10;75,-6;75,-7;75,-8;75,-9;76,-10;76,-7;76,-8;76,-9;77,-10;77,-8;77,-9",
+          "on_screen_center": true,
+          "triangles": 2040,
+          "world": [
+            60.3500022888184,
+            0,
+            -5.88897275924683
+          ],
+          "yaw": 0
+        },
+        {
+          "actualOreOutcropMarker": null,
+          "assetSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+          "fit_ok": true,
+          "fit_revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+          "fit_source_sha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "id": "stock:3",
+          "kind": "stock:2",
+          "mask_cells": 7,
+          "mask_signature": "93,12;93,13;94,11;94,12;94,13;95,11;95,12",
+          "on_screen_center": true,
+          "triangles": 2040,
+          "world": [
+            85,
+            0,
+            8.83345890045166
+          ],
+          "yaw": 0
+        }
+      ],
+      "renderer_stamp": [
+        1,
+        94,
+        124
+      ],
+      "resource_ground": {
+        "actualAdmittedStockIds": [
+          "stock:0",
+          "stock:1",
+          "stock:2",
+          "stock:3",
+          "stock:4",
+          "stock:5",
+          "stock:6",
+          "stock:7",
+          "stock:8",
+          "stock:9"
+        ],
+        "actualDressedVertices": 1990,
+        "actualUniqueVerticesByStockType": {
+          "stock:0": 230,
+          "stock:1": 1410,
+          "stock:2": 350
+        },
+        "addedDrawCalls": 0,
+        "addedSamplers": 0,
+        "addedTriangles": 0,
+        "onlyCurrentKnownMeadow": true,
+        "onlyNativeCurrentStockMaskAndOneCellFeather": true,
+        "sourceGeometryUnchanged": true
+      },
+      "unknown_geometry": false,
+      "withheld": []
+    },
+    "preview_before": {
+      "active": true,
+      "actual_camera": {
+        "basis": [
+          [
+            0.707106709480286,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.5,
+            0.707106828689575,
+            -0.499999910593033
+          ],
+          [
+            -0.500000059604645,
+            0.70710676908493,
+            0.499999970197678
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          72.25,
+          0,
+          0
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 31,
+        "position": [
+          46.0870513916016,
+          37,
+          26.1629505157471
+        ]
+      },
+      "actual_current_cells": 10352,
+      "actual_frame": true,
+      "actual_known_cells": 11050,
+      "authority": {
+        "actualMapCount": 6,
+        "currentCells": 10352,
+        "currentOnlyEntities": true,
+        "exactFogBytes": 113569,
+        "geometry": "v35_civic_crossroads_6p_food_access_geometry_v1",
+        "knownCells": 11050,
+        "nativeMutation": false,
+        "physicalCellBasis": [
+          [
+            0.85,
+            0
+          ],
+          [
+            0.425,
+            0.7361215932167728
+          ]
+        ],
+        "profile": "vc-r39-food-access-six/1",
+        "public": false,
+        "sourceArtNotInvented": true,
+        "unknownGeometry": false
+      },
+      "exact_masks": 33,
+      "host_profile": "vc-r39-food-access-six/1",
+      "host_stamp": [
+        1,
+        88,
+        116
+      ],
+      "keep": {
+        "actualWorld": [
+          76.5,
+          0,
+          0
+        ],
+        "actualYaw": -1.57079637050629,
+        "assetSha": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+        "centerOnScreen": true,
+        "fullPaddedTriangleSupport": true,
+        "fullStaticBounds": false,
+        "id": "keep:0",
+        "key": "settlement:town_center",
+        "triangles": 8570
+      },
+      "keep_actual_R45": {
+        "actualDrawCallsNotMeasured": true,
+        "actualExistingStoneBannerTint": {
+          "after": [
+            0.16513219449147767,
+            0.3915724777393922,
+            0.4969329950515914
+          ],
+          "before": [
+            0.3915724754333496,
+            0.017641954123973846,
+            0.023153366521000862
+          ],
+          "nativeTeamColor": "#71a8bb"
+        },
+        "actualOriginalMapsRetained": true,
+        "actualOriginalNormalsRetained": true,
+        "actualSourceTrianglesUnchanged": true,
+        "authoredKeepGatehouseCurtainAndTwoRoofedTowers": true,
+        "candidateSourcePrimitiveDrawBudget": 23,
+        "fit": {
+          "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+          "componentBoundsRejectedCount": 4,
+          "currentNativeMask": true,
+          "exactNativePose": true,
+          "failedPieceCount": 0,
+          "maskCells": 60,
+          "nativeMutation": false,
+          "nativeWorld": [
+            76.5,
+            0,
+            0
+          ],
+          "nativeYaw": -1.57079637050629,
+          "ok": true,
+          "pieceChecks": 929,
+          "pieceCount": 929,
+          "sourceSha": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+          "triangleFallbackChecks": 320,
+          "triangleFallbackFailed": 0,
+          "uniformScale": 1.6,
+          "wholeBounds": [
+            73.70447995438879,
+            -2.972800005205917,
+            78.8173896775681,
+            2.97280013109473
+          ],
+          "wholeBoundsFits": false
+        },
+        "localScaledBounds": [
+          [
+            -2.9728000640869143,
+            0,
+            -2.3173896789550783
+          ],
+          [
+            2.9728000640869143,
+            5.2179199218750005,
+            2.79552001953125
+          ]
+        ],
+        "originalAssetAuthorship": {
+          "changes": "Existing Valley Crown selected/combined licensed geometry; R45 fixed 1.6 uniform visual scale and Stone team banner tint; exact native mask admission.",
+          "creator": "Vinish.Dev",
+          "credits": "assets/ash/notices/art__strongholds__stone-keep-ensemble-credits.txt",
+          "license": "CC BY 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceURL": "https://vinish.dev/free-3d-models/fantasy-game-worlds/castle-courtyard-keep"
+        },
+        "physicalSize": [
+          5.945600128173829,
+          5.2179199218750005,
+          5.1129096984863285
+        ],
+        "priorSourceDrawBudget": 6,
+        "priorTevyTriangles": 15600,
+        "profile": "r45-existing-vinish-compound-native-hex/1",
+        "selectableEntitiesAdded": 0,
+        "sourceBounds": [
+          [
+            -1.8580000400543213,
+            0,
+            -1.4483685493469238
+          ],
+          [
+            1.8580000400543213,
+            3.261199951171875,
+            1.7472000122070312
+          ]
+        ],
+        "sourceBytes": 1446116,
+        "sourceEmbeddedImages": 22,
+        "sourceMaterialRows": [
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Stone",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 4264
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Stone_Trim",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 1361
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Roof_Slate",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 6
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Door_Wood",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 68
+          },
+          {
+            "aoMap": false,
+            "map": false,
+            "metalnessMap": false,
+            "name": "Iron",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 52
+          },
+          {
+            "aoMap": false,
+            "map": false,
+            "metalnessMap": false,
+            "name": "Void",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 1248
+          },
+          {
+            "aoMap": false,
+            "map": false,
+            "metalnessMap": false,
+            "name": "Banner_Red",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 1
+          },
+          {
+            "aoMap": false,
+            "map": false,
+            "metalnessMap": false,
+            "name": "Window_Dark",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 24
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Stone",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 36
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Dark",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 246
+          },
+          {
+            "aoMap": false,
+            "map": false,
+            "metalnessMap": false,
+            "name": "Iron_Dark",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 192
+          },
+          {
+            "aoMap": false,
+            "map": false,
+            "metalnessMap": false,
+            "name": "Window_Dark",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 72
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Stone",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 80
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Dark",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 224
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Roof_Slate",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 40
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Stone",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 12
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Dark",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 108
+          },
+          {
+            "aoMap": false,
+            "map": false,
+            "metalnessMap": false,
+            "name": "Window_Dark",
+            "normalMap": false,
+            "roughnessMap": false,
+            "triangles": 72
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Stone",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 80
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Dark",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 224
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Roof_Slate",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 40
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Stone",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 12
+          },
+          {
+            "aoMap": false,
+            "map": true,
+            "metalnessMap": false,
+            "name": "Castle_Dark",
+            "normalMap": true,
+            "roughnessMap": false,
+            "triangles": 108
+          }
+        ],
+        "sourcePrimitives": 23,
+        "sourceSha": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+        "sourceTriangles": 8570,
+        "triangleDelta": -7030,
+        "uniformScale": 1.6
+      },
+      "keep_fallback_statuses": [],
+      "missing": [
+        {
+          "actualWorld": [
+            68,
+            0,
+            -14.72243309021
+          ],
+          "actualYaw": 0.523594915866852,
+          "id": "actor:53",
+          "nearNativeCamera": true,
+          "reason": "Error: asset loading (verified source preparation pending)"
+        },
+        {
+          "actualWorld": [
+            66.7249984741211,
+            0,
+            -16.9307975769043
+          ],
+          "actualYaw": 0.523594915866852,
+          "id": "actor:54",
+          "nearNativeCamera": true,
+          "reason": "Error: asset loading (verified source preparation pending)"
+        }
+      ],
+      "native_map_count": 6,
+      "native_mutation": false,
+      "native_playable": false,
+      "native_read_only": true,
+      "native_rows": {
+        "actors": 29,
+        "flags": 2,
+        "keeps": 3,
+        "sites": 2,
+        "stocks": 36
+      },
+      "ore_rows": [
+        {
+          "actualOreOutcropMarker": null,
+          "assetSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "classification": "WHOLE_AND_PIECES_FIT",
+          "fit_ok": true,
+          "fit_revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+          "fit_source_sha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "id": "stock:2",
+          "kind": "stock:2",
+          "mask_cells": 19,
+          "mask_signature": "73,-6;73,-7;73,-8;74,-6;74,-7;74,-8;74,-9;75,-10;75,-6;75,-7;75,-8;75,-9;76,-10;76,-7;76,-8;76,-9;77,-10;77,-8;77,-9",
+          "on_screen_center": true,
+          "triangles": 2040,
+          "world": [
+            60.3500022888184,
+            0,
+            -5.88897275924683
+          ],
+          "yaw": 0
+        },
+        {
+          "actualOreOutcropMarker": null,
+          "assetSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+          "fit_ok": true,
+          "fit_revision": "r42-rigid-component-padded-triangles-wood-art-yaw/1",
+          "fit_source_sha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+          "id": "stock:3",
+          "kind": "stock:2",
+          "mask_cells": 7,
+          "mask_signature": "93,12;93,13;94,11;94,12;94,13;95,11;95,12",
+          "on_screen_center": true,
+          "triangles": 2040,
+          "world": [
+            85,
+            0,
+            8.83345890045166
+          ],
+          "yaw": 0
+        }
+      ],
+      "renderer_stamp": [
+        1,
+        88,
+        116
+      ],
+      "resource_ground": {
+        "actualAdmittedStockIds": [
+          "stock:0",
+          "stock:1",
+          "stock:2",
+          "stock:3",
+          "stock:4",
+          "stock:5",
+          "stock:6",
+          "stock:7",
+          "stock:8",
+          "stock:9"
+        ],
+        "actualDressedVertices": 1990,
+        "actualUniqueVerticesByStockType": {
+          "stock:0": 230,
+          "stock:1": 1410,
+          "stock:2": 350
+        },
+        "addedDrawCalls": 0,
+        "addedSamplers": 0,
+        "addedTriangles": 0,
+        "onlyCurrentKnownMeadow": true,
+        "onlyNativeCurrentStockMaskAndOneCellFeather": true,
+        "sourceGeometryUnchanged": true
+      },
+      "unknown_geometry": false,
+      "withheld": []
+    }
+  },
+  "screenshots": {
+    "baseline": {
+      "bytes": 389034,
+      "bytes_verified": true,
+      "field": "actual_preview_screenshot",
+      "path": "actual-r44-six-resource-ground.png",
+      "real_file": "/tmp/vc-r44-six-smoke/actual-r44-six-resource-ground.png",
+      "sha256": "ff49a4df02512eddc5ff079e5c6c3a41f0743afd1d6654f382aa6105f2a3d058",
+      "sha_verified": true,
+      "size": [
+        844,
+        390
+      ]
+    },
+    "current": {
+      "bytes": 388792,
+      "bytes_verified": true,
+      "field": "actual_preview_screenshot",
+      "path": "actual-r45-six-keep-court.png",
+      "real_file": "/tmp/vc-r45-six-smoke/actual-r45-six-keep-court.png",
+      "sha256": "1c361b4a3f5434b22a49aecdb0cd2d647970a42dd1e6f3ad35d42976727ac29f",
+      "sha_verified": true,
+      "size": [
+        844,
+        390
+      ]
+    }
+  },
+  "visual_bracket": {
+    "baseline_tevy_keep_visible": false,
+    "compound_after": {
+      "draw_calls_measured": false,
+      "keep_id": "keep:0",
+      "native_fit": {
+        "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+        "componentBoundsRejectedCount": 4,
+        "currentNativeMask": true,
+        "exactNativePose": true,
+        "failedPieceCount": 0,
+        "maskCells": 60,
+        "nativeMutation": false,
+        "nativeWorld": [
+          76.5,
+          0,
+          0
+        ],
+        "nativeYaw": -1.57079637050629,
+        "ok": true,
+        "pieceChecks": 929,
+        "pieceCount": 929,
+        "sourceSha": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+        "triangleFallbackChecks": 320,
+        "triangleFallbackFailed": 0,
+        "uniformScale": 1.6,
+        "wholeBounds": [
+          73.70447995438879,
+          -2.972800005205917,
+          78.8173896775681,
+          2.97280013109473
+        ],
+        "wholeBoundsFits": false
+      },
+      "physical_size": [
+        5.945600128173829,
+        5.2179199218750005,
+        5.1129096984863285
+      ],
+      "pose": [
+        "keep:0",
+        "settlement:town_center",
+        [
+          76.5,
+          0,
+          0
+        ],
+        -1.57079637050629
+      ],
+      "prior_triangles": 15600,
+      "source_authorship": {
+        "changes": "Existing Valley Crown selected/combined licensed geometry; R45 fixed 1.6 uniform visual scale and Stone team banner tint; exact native mask admission.",
+        "creator": "Vinish.Dev",
+        "credits": "assets/ash/notices/art__strongholds__stone-keep-ensemble-credits.txt",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceURL": "https://vinish.dev/free-3d-models/fantasy-game-worlds/castle-courtyard-keep"
+      },
+      "source_material_rows": [
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Stone",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 4264
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Stone_Trim",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 1361
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Roof_Slate",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 6
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Door_Wood",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 68
+        },
+        {
+          "aoMap": false,
+          "map": false,
+          "metalnessMap": false,
+          "name": "Iron",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 52
+        },
+        {
+          "aoMap": false,
+          "map": false,
+          "metalnessMap": false,
+          "name": "Void",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 1248
+        },
+        {
+          "aoMap": false,
+          "map": false,
+          "metalnessMap": false,
+          "name": "Banner_Red",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 1
+        },
+        {
+          "aoMap": false,
+          "map": false,
+          "metalnessMap": false,
+          "name": "Window_Dark",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 24
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Stone",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 36
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Dark",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 246
+        },
+        {
+          "aoMap": false,
+          "map": false,
+          "metalnessMap": false,
+          "name": "Iron_Dark",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 192
+        },
+        {
+          "aoMap": false,
+          "map": false,
+          "metalnessMap": false,
+          "name": "Window_Dark",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 72
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Stone",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 80
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Dark",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 224
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Roof_Slate",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 40
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Stone",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 12
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Dark",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 108
+        },
+        {
+          "aoMap": false,
+          "map": false,
+          "metalnessMap": false,
+          "name": "Window_Dark",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 72
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Stone",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 80
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Dark",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 224
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Roof_Slate",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 40
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Stone",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 12
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Dark",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 108
+        }
+      ],
+      "source_primitives": 23,
+      "source_sha256": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+      "source_triangles": 8570
+    },
+    "compound_before": {
+      "draw_calls_measured": false,
+      "keep_id": "keep:0",
+      "native_fit": {
+        "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+        "componentBoundsRejectedCount": 4,
+        "currentNativeMask": true,
+        "exactNativePose": true,
+        "failedPieceCount": 0,
+        "maskCells": 60,
+        "nativeMutation": false,
+        "nativeWorld": [
+          76.5,
+          0,
+          0
+        ],
+        "nativeYaw": -1.57079637050629,
+        "ok": true,
+        "pieceChecks": 929,
+        "pieceCount": 929,
+        "sourceSha": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+        "triangleFallbackChecks": 320,
+        "triangleFallbackFailed": 0,
+        "uniformScale": 1.6,
+        "wholeBounds": [
+          73.70447995438879,
+          -2.972800005205917,
+          78.8173896775681,
+          2.97280013109473
+        ],
+        "wholeBoundsFits": false
+      },
+      "physical_size": [
+        5.945600128173829,
+        5.2179199218750005,
+        5.1129096984863285
+      ],
+      "pose": [
+        "keep:0",
+        "settlement:town_center",
+        [
+          76.5,
+          0,
+          0
+        ],
+        -1.57079637050629
+      ],
+      "prior_triangles": 15600,
+      "source_authorship": {
+        "changes": "Existing Valley Crown selected/combined licensed geometry; R45 fixed 1.6 uniform visual scale and Stone team banner tint; exact native mask admission.",
+        "creator": "Vinish.Dev",
+        "credits": "assets/ash/notices/art__strongholds__stone-keep-ensemble-credits.txt",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceURL": "https://vinish.dev/free-3d-models/fantasy-game-worlds/castle-courtyard-keep"
+      },
+      "source_material_rows": [
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Stone",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 4264
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Stone_Trim",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 1361
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Roof_Slate",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 6
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Door_Wood",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 68
+        },
+        {
+          "aoMap": false,
+          "map": false,
+          "metalnessMap": false,
+          "name": "Iron",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 52
+        },
+        {
+          "aoMap": false,
+          "map": false,
+          "metalnessMap": false,
+          "name": "Void",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 1248
+        },
+        {
+          "aoMap": false,
+          "map": false,
+          "metalnessMap": false,
+          "name": "Banner_Red",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 1
+        },
+        {
+          "aoMap": false,
+          "map": false,
+          "metalnessMap": false,
+          "name": "Window_Dark",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 24
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Stone",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 36
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Dark",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 246
+        },
+        {
+          "aoMap": false,
+          "map": false,
+          "metalnessMap": false,
+          "name": "Iron_Dark",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 192
+        },
+        {
+          "aoMap": false,
+          "map": false,
+          "metalnessMap": false,
+          "name": "Window_Dark",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 72
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Stone",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 80
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Dark",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 224
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Roof_Slate",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 40
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Stone",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 12
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Dark",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 108
+        },
+        {
+          "aoMap": false,
+          "map": false,
+          "metalnessMap": false,
+          "name": "Window_Dark",
+          "normalMap": false,
+          "roughnessMap": false,
+          "triangles": 72
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Stone",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 80
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Dark",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 224
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Roof_Slate",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 40
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Stone",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 12
+        },
+        {
+          "aoMap": false,
+          "map": true,
+          "metalnessMap": false,
+          "name": "Castle_Dark",
+          "normalMap": true,
+          "roughnessMap": false,
+          "triangles": 108
+        }
+      ],
+      "source_primitives": 23,
+      "source_sha256": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+      "source_triangles": 8570
+    },
+    "fallback_after": [],
+    "fallback_before": [],
+    "live": true,
+    "partial": false,
+    "pass": true,
+    "same_camera_and_native_keep_pose": true
+  },
+  "visual_pass": true
+}

@@ -1,0 +1,136 @@
+{
+  "actual_pages": {
+    "age": 0,
+    "all_match_prior_receipt": true,
+    "cache_control": "max-age=600",
+    "checked_at_header_date": "Wed, 30 Dec 2026 04:00:36 GMT",
+    "entry": {
+      "bytes": 7349,
+      "sha256": "9dfc33c6396334809c72d26bef5c7ac274836a55a3bfaf5a74b2de43a8d4663e"
+    },
+    "receipt": {
+      "bytes": 165846,
+      "sha256": "d584975103066d4f25461af00eebbefded7784caee9bbab046dba80d4d0b020c"
+    },
+    "receipt_entry": "https://penny323mo.github.io/valley-crown/play/compatibility-expansion-r15.html",
+    "receipt_url": "https://penny323mo.github.io/valley-crown/release-receipt.json",
+    "root": {
+      "bytes": 4798,
+      "sha256": "ea1297dfc93ebe6b40f0869de2aab0b543b30def168bef8e35778435c5e779e0"
+    },
+    "site_payload_bytes_excluding_receipt": 168151599,
+    "source_commit": "3b8d98276d704d066c95d6f74ebb57ef59945d1b",
+    "source_manifest_sha256": "5502b220969d11926d607afc4ca0e46620d29bb6ea8a4825c59b10e795f74aaf"
+  },
+  "candidates": {
+    "r44": {
+      "active_pack": {
+        "bytes": 57983572,
+        "path": "deployment-r32-76da90a818d737ac.pck",
+        "sha256": "76da90a818d737acc245372431afaefec2603c7ebba2c14532daf239c594effe"
+      },
+      "all_static_asset_rows_match": true,
+      "cinematic_css_pin_exact": true,
+      "config_path": "vc-static-config-r44.js",
+      "current_patch_entry": {
+        "bytes": 9528,
+        "sha256": "b0538aa08bb78685e33c2dc77ba76357d54246f6586ebbfd8003e3f78e75fa1e"
+      },
+      "current_patch_host": {
+        "bytes": 3658,
+        "sha256": "472960410e9bf138efe8d6ae7661062a2bb71da632b01095392f227c3cc7283a"
+      },
+      "engine_file_sizes": {
+        "deployment-r32-76da90a818d737ac.pck": 57983572,
+        "index.wasm": 37700666
+      },
+      "manifest": {
+        "bytes": 293647,
+        "sha256": "5f4b4823a0f2f76e9b86fe01f35ba54d86fa4c96c79f7b94f2a00f7c6466aae9"
+      },
+      "manifest_shared_url_collisions": [],
+      "native_wasm": {
+        "bytes": 37700666,
+        "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+      },
+      "package_file_count": 1591,
+      "package_payload_bytes": 299127205,
+      "prior_host_reconstructed": {
+        "bytes": 3103,
+        "sha256": "3f282dd54fbcc05a2d9eba0bf6ab682503dfd9b93cbd6350f80f627080c491fb"
+      },
+      "prior_launch_retained": {
+        "bytes": 95505,
+        "sha256": "94c18d9e0e4ec714faa64dd105bff22513b2755aee5926c966b4cbecc8c2a5d0"
+      },
+      "private": true,
+      "proposed_stage_only_metadata_estimate": {
+        "changed_prior_immutable_urls": [],
+        "file_count_excluding_receipt": 1473,
+        "payload_bytes_excluding_receipt": 293848842,
+        "removed_prior_receipt_paths": []
+      },
+      "public": false,
+      "publish": false,
+      "scope": "4P Timber; exact private native candidate, no public host admission",
+      "selected_bytes_before_wrapper": 293423512,
+      "selected_rows_before_wrapper": 1460,
+      "static_asset_pin_count": 228
+    },
+    "r45": {
+      "active_pack": {
+        "bytes": 57983572,
+        "path": "deployment-r32-76da90a818d737ac.pck",
+        "sha256": "76da90a818d737acc245372431afaefec2603c7ebba2c14532daf239c594effe"
+      },
+      "all_static_asset_rows_match": true,
+      "cinematic_css_pin_exact": true,
+      "config_path": "vc-static-config-r45.js",
+      "current_patch_entry": {
+        "bytes": 9528,
+        "sha256": "8a73fc54b6e3c801afdc50c748386cd074c48070bac6577afc99f089d28f36d5"
+      },
+      "current_patch_host": {
+        "bytes": 3658,
+        "sha256": "14de7e999866062c6b8a94a81dcda922251e3c81a457ebe75d746a79dd2bb1bd"
+      },
+      "engine_file_sizes": {
+        "deployment-r32-76da90a818d737ac.pck": 57983572,
+        "index.wasm": 37700666
+      },
+      "manifest": {
+        "bytes": 296011,
+        "sha256": "1ef84d0a65c2d6306f0fad5f8c5b649b90fd4221cf23b2282790314c9e19c20f"
+      },
+      "manifest_shared_url_collisions": [],
+      "native_wasm": {
+        "bytes": 37700666,
+        "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+      },
+      "package_file_count": 1602,
+      "package_payload_bytes": 299586898,
+      "prior_host_reconstructed": {
+        "bytes": 3103,
+        "sha256": "3f282dd54fbcc05a2d9eba0bf6ab682503dfd9b93cbd6350f80f627080c491fb"
+      },
+      "prior_launch_retained": {
+        "bytes": 95505,
+        "sha256": "94c18d9e0e4ec714faa64dd105bff22513b2755aee5926c966b4cbecc8c2a5d0"
+      },
+      "private": true,
+      "proposed_stage_only_metadata_estimate": {
+        "changed_prior_immutable_urls": [],
+        "file_count_excluding_receipt": 1481,
+        "payload_bytes_excluding_receipt": 294144078,
+        "removed_prior_receipt_paths": []
+      },
+      "public": false,
+      "publish": false,
+      "scope": "4P Timber; exact private native candidate, no public host admission",
+      "selected_bytes_before_wrapper": 293718748,
+      "selected_rows_before_wrapper": 1468,
+      "static_asset_pin_count": 228
+    }
+  },
+  "scope": "read-only local candidate manifest/boot markup and small actual Pages readback; no staging, upload, deploy, CI, full game download or browser"
+}

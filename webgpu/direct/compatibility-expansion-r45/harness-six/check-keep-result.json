@@ -1,0 +1,28 @@
+{
+  "schema": "vc-r45-detached-keep-gates/1",
+  "scope": "Real exact source+stage/old R43 and completed R44 capture/CPU historical 6P fit inputs; positive candidate synthesized for gate check. No browser or real R45 admission.",
+  "checks": {
+    "exact_private_stage": true,
+    "exact_document_primitives": true,
+    "old_real_r43_keep_not_new_model": true,
+    "synthetic_current_compound_admitted": true,
+    "geometry_not_source_aabb_fit": true,
+    "wrong_source_sha_rejected": true,
+    "old_triangles_rejected": true,
+    "wrong_fit_mask_rejected": true,
+    "wrong_fit_pose_rejected": true,
+    "failed_fit_rejected": true,
+    "noncurrent_native_mask_rejected": true,
+    "wrong_material_map_rejected": true,
+    "missing_global_marker_rejected": true,
+    "global_row_mismatch_rejected": true,
+    "candidate_exact_bracket": true,
+    "fallback_not_candidate_bracket": true,
+    "camera_shift_breaks_bracket": true,
+    "missing_baseline_pin_no_comparison": true,
+    "actual_R44_png_and_bracket_match_synthetic_future_candidate": true,
+    "wrong_baseline_pin_no_comparison": true
+  },
+  "passes": 20,
+  "pass": true
+}

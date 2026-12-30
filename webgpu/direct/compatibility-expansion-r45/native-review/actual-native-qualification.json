@@ -1,0 +1,412 @@
+{
+  "failure": "",
+  "housing": {
+    "accepted": true,
+    "all_footprint_reserved": true,
+    "bank_after_paid": [
+      115,
+      65,
+      24
+    ],
+    "bank_before": [
+      115,
+      110,
+      24
+    ],
+    "completed": true,
+    "completed_kind": "housing",
+    "completed_owner": 0,
+    "footprint_cells": 13,
+    "housing_count": 1,
+    "radial_steps": 20,
+    "target": [
+      25,
+      -111
+    ],
+    "ticks": 151,
+    "worker": 1
+  },
+  "legacy_identity_rejected": true,
+  "native_setup": {
+    "map": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+    "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+    "neutral_nodes": 48,
+    "rows": [
+      {
+        "actual_native_job_steps": [
+          15,
+          15,
+          3,
+          13,
+          15,
+          30,
+          18
+        ],
+        "actual_native_roster": [
+          [
+            47,
+            -117
+          ],
+          [
+            34,
+            -105
+          ],
+          [
+            42,
+            -109
+          ],
+          [
+            45,
+            -113
+          ],
+          [
+            45,
+            -124
+          ],
+          [
+            38,
+            -109
+          ],
+          [
+            45,
+            -121
+          ],
+          [
+            38,
+            -114
+          ],
+          [
+            39,
+            -106
+          ]
+        ],
+        "home_cells": 3065,
+        "nearest_rival_keep_steps": 90,
+        "private_stocks": [
+          660,
+          840,
+          240
+        ],
+        "seat": 0,
+        "troops": 2,
+        "valid_roads": true,
+        "workers": 7
+      },
+      {
+        "actual_native_job_steps": [
+          15,
+          15,
+          3,
+          13,
+          15,
+          30,
+          18
+        ],
+        "actual_native_roster": [
+          [
+            47,
+            -27
+          ],
+          [
+            34,
+            -15
+          ],
+          [
+            42,
+            -19
+          ],
+          [
+            45,
+            -23
+          ],
+          [
+            45,
+            -34
+          ],
+          [
+            38,
+            -19
+          ],
+          [
+            45,
+            -31
+          ],
+          [
+            38,
+            -24
+          ],
+          [
+            39,
+            -16
+          ]
+        ],
+        "home_cells": 3065,
+        "nearest_rival_keep_steps": 90,
+        "private_stocks": [
+          660,
+          840,
+          240
+        ],
+        "seat": 1,
+        "troops": 2,
+        "valid_roads": true,
+        "workers": 7
+      },
+      {
+        "actual_native_job_steps": [
+          15,
+          15,
+          3,
+          13,
+          15,
+          30,
+          18
+        ],
+        "actual_native_roster": [
+          [
+            47,
+            63
+          ],
+          [
+            34,
+            75
+          ],
+          [
+            42,
+            71
+          ],
+          [
+            45,
+            67
+          ],
+          [
+            45,
+            56
+          ],
+          [
+            38,
+            71
+          ],
+          [
+            45,
+            59
+          ],
+          [
+            38,
+            66
+          ],
+          [
+            39,
+            74
+          ]
+        ],
+        "home_cells": 3065,
+        "nearest_rival_keep_steps": 90,
+        "private_stocks": [
+          660,
+          840,
+          240
+        ],
+        "seat": 2,
+        "troops": 2,
+        "valid_roads": true,
+        "workers": 7
+      },
+      {
+        "actual_native_job_steps": [
+          15,
+          15,
+          3,
+          13,
+          15,
+          30,
+          18
+        ],
+        "actual_native_roster": [
+          [
+            -47,
+            -70
+          ],
+          [
+            -34,
+            -71
+          ],
+          [
+            -42,
+            -67
+          ],
+          [
+            -45,
+            -68
+          ],
+          [
+            -45,
+            -79
+          ],
+          [
+            -38,
+            -71
+          ],
+          [
+            -45,
+            -76
+          ],
+          [
+            -38,
+            -76
+          ],
+          [
+            -39,
+            -67
+          ]
+        ],
+        "home_cells": 3065,
+        "nearest_rival_keep_steps": 90,
+        "private_stocks": [
+          660,
+          840,
+          240
+        ],
+        "seat": 3,
+        "troops": 2,
+        "valid_roads": true,
+        "workers": 7
+      },
+      {
+        "actual_native_job_steps": [
+          15,
+          15,
+          3,
+          13,
+          15,
+          30,
+          18
+        ],
+        "actual_native_roster": [
+          [
+            -47,
+            20
+          ],
+          [
+            -34,
+            19
+          ],
+          [
+            -42,
+            23
+          ],
+          [
+            -45,
+            22
+          ],
+          [
+            -45,
+            11
+          ],
+          [
+            -38,
+            19
+          ],
+          [
+            -45,
+            14
+          ],
+          [
+            -38,
+            14
+          ],
+          [
+            -39,
+            23
+          ]
+        ],
+        "home_cells": 3065,
+        "nearest_rival_keep_steps": 90,
+        "private_stocks": [
+          660,
+          840,
+          240
+        ],
+        "seat": 4,
+        "troops": 2,
+        "valid_roads": true,
+        "workers": 7
+      },
+      {
+        "actual_native_job_steps": [
+          15,
+          15,
+          3,
+          13,
+          15,
+          30,
+          18
+        ],
+        "actual_native_roster": [
+          [
+            -47,
+            110
+          ],
+          [
+            -34,
+            109
+          ],
+          [
+            -42,
+            113
+          ],
+          [
+            -45,
+            112
+          ],
+          [
+            -45,
+            101
+          ],
+          [
+            -38,
+            109
+          ],
+          [
+            -45,
+            104
+          ],
+          [
+            -38,
+            104
+          ],
+          [
+            -39,
+            113
+          ]
+        ],
+        "home_cells": 3065,
+        "nearest_rival_keep_steps": 90,
+        "private_stocks": [
+          660,
+          840,
+          240
+        ],
+        "seat": 5,
+        "troops": 2,
+        "valid_roads": true,
+        "workers": 7
+      }
+    ],
+    "static_ridge_cells": 2164
+  },
+  "pass": true,
+  "scope": "R45 private typed native setup, actual opening route checks, one real paid housing order and completion if accepted; no browser or export",
+  "setup_ms": 6962,
+  "engine": "Godot 4.8.stable.official.6b1d9928d",
+  "process_exit": 0,
+  "wall_seconds": 11.154,
+  "scope_detail": "One isolated source headless test, not export/browser/phone or full-match balance; exact native model and source pins; old V35 IDs denied. Paid housing outside pads accepted, reserved 13 cells, completed in 151 ticks.",
+  "source_sha256": {
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "6c2a275dc31bc134e3f5302d21468b56d285dbeb2a63adfb5175e5bfeb3fa80a",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "18572f4dcf3b3efe8863e7cc7222e4db952cada2aaaa33f2f63d8da494bd138e",
+    "proof_parallel_native.gd": "508349504b29d525a290c30b59ee8f7fe38cc1350bae48fe0827c307257cfc47",
+    "candidate-layout.json": "f409c27601949bf32303b4f949947f8433d7c911fa90f45a8225add3743b3557"
+  },
+  "run_log_sha256": "dfb41f787cc55d95977c64cb35f5be7b85db7d3832a4a72b65458a89e0d1163c"
+}

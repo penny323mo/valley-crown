@@ -1,0 +1,40 @@
+# R46 private six-player timing profile candidate (source only)
+
+Purpose: distinguish native/WASM frame work after the already-validated host packet returns from scene microtask scheduling/phase work. Not a gameplay or rendering upgrade itself, not a public route, not a new release. Kept independent of frozen R45 and of the separate R45 live-camera experiment. No browser launched, no compile/syntax test or build run. Source anchors are inspected and exact-pinned; compose script is intentionally unexecuted.
+
+## Why these boundaries?
+
+R43 and R44 repeated an instrumented gap before the timed Three.js draw: 627.3 ms then 535.2 ms. Those gaps were enclosed in 827 ms and 873 ms long tasks respectively; R44 first trusted pointer delivery took 864.5 ms, while the post-ACK exact frame commit took 41.1 ms. This is not proof of an identified long-task owner, nor a comparison of actual first-visible pixels.
+
+Exact R45 source at the frozen staging paths in `compose.py`:
+
+- Native Godot packet source: inherited `frontier_v21_crossroads_webgpu_bridge.gd` lines 1034–1069 (`_send`: serializes JSON then synchronous `host.receive(encoded)`; `publish`: process_frame signal throttled to >=100 native-clock ms, then calls snapshot + send). In `frontier_r39_six_render_bridge.gd`, current-only snapshot filters and source mask captures are added. None is timed by existing post-validation JS `lastPacketAt`.
+- `frontier-six-r39.js` exact 4.0.20 Emscripten glue: `MainLoop.runIter` calls `callUserCallback(func)` between preMainLoop and postMainLoop callbacks. Native Godot frame can synchronously enter host.receive and continue doing work after it returns. This is a *candidate* explanation of the same-task gap; not proved by prior clocks.
+- Host `receive` parses, validates, stamps, input-surface parses and optionally acknowledges, then calls setActive→scene.sync→pump.submit. Existing host `syncTiming.done` is **inside** the host callback, not the outer WASM/main loop's return.
+- Pump `createSixWorkPump` uses `enqueue=queueMicrotask` and one coalesced pending current packet, no await in draw. `phase('draw')` itself constructs a diagnostic DTO before scene callback records drawBeganAt. `phase('presented')` checks current packet and commits its logical input projection; it is not a display commit.
+- R45 scene draw does exact geometry/fog, actor/keep/stock model fit, contact, render submit, and receipt. Full `read()` structuredClone diagnostics only on explicit read/archive; avoid polling this during the bounded trace.
+
+## New opt-in overlay (never writes source)
+
+1. On a later authorized planned round, use a distinct local copy/link staging directory containing exact frozen R45 dependencies (not the R45 stage itself). Run `python compose.py /tmp/vc-r45-six-preview /tmp/<separate-overlay-or-copy>`. All five exact input SHA-256s and every replacement anchor must match uniquely; output names are new, overwrite forbidden. Existing PCK/WASM/executable identity and asset routes unchanged.
+2. Validate syntax and dedicated focused fixture then, not now. Load only newly created `frontier-six-r46-profile.html` using existing cloud harness and exact normal game bootstrap. Do not use public Pages, CI or host bandwidth. The copied engine script differs only by a span around the original Emscripten iteration and its original WASM callback; same native executable/config/WASM/PCK. No replacement of Godot render, game logic, or native input policy.
+3. Preserve the R44/R45 exact camera/gesture proof and genuine capture independent of profile. Keep live-camera toggle **off**. Take any before/after stills before arming. Use the planned **single** release-zoom gesture, no extra gesture, no auto retry, no code-injected game action. Immediately before the already planned trusted CDP gesture (after existing normal touch opt-in), call the profiler control only: `page.evaluate(() => globalThis.__vcR46TimingProfile.arm({durationMs:4000}))`. It must return true exactly once. Not a game state mutation. If absent/unarmed, continue original smoke, no extra run.
+4. Profiler auto refuses new spans once 4000 ms or 192 spans exceeded; no timers or recurring polling. Pre-existing spans can end after window. After trusted gesture returns and before a debug-heavy readback, obtain one bounded record in one call: `page.evaluate(() => {const p=globalThis.__vcR46TimingProfile;p.stop();return p.read()})`. The page is the sole clock. If gesture delay/window/cap omits required spans, mark inconclusive; do not extend or arm again. Existing harness receipt exact native request/ACK/committed logical frame remains the primary witness. Record profile input and output hashes. Keep raw profile outside repo if large.
+5. UserTiming marks default off; enable only if future single planned trace uses browser CDP timeline, then marks are bounded by same 192 spans. No CPU profiler/sample matrix. No third-party transmission. Output contains only labels, numeric exact session/sequence/tick, timestamps; no packet contents or hidden game data.
+
+## Decision rule for the one trace
+
+For each **exact matching** source packet and matching existing receipt, join validated host.receive and pump queue start/actual consumed stamp by session/sequence/tick; if scheduled and consumed stamps differ (coalescing), preserve mismatch and do not assign wait to wrong packet. Identify the enclosing native.iter/native.wasm-callback span by interval containment, not nearest timestamp. Overlapping nested spans are *not* additive.
+
+- `host.receive.end → enclosing native.wasm-callback.end` quantifies post-host native callback wall clock (inside callback may include other JS or native CPU/render submission; NOT native simulation alone). If substantial relative to `host.receive.end → pump.run.start`, inspect native callback work rather than add more input commands. Check first span's before-receive part separately (snapshot/serialization/native callbacks potentially mixed; cannot isolate without new native markers).
+- `native.wasm-callback.end → native.iter.end` is Emscripten iteration remainder; `native.iter.end → pump.run.start` is uninstrumented inter-callback/microtask gap. Do not attribute this remainder to browser starvation unless trace proves it. If no enclosing native iteration, classify as non-iter callback or missing instrumented window.
+- `pump.run.start → pump.phase-draw.end` quantifies queue callback and preparatory phase DTO; `pump.draw` includes exact synchronous draw; the scene spans separate geo, row/fit, contact, renderer render **submission**, receipt construction. `pump.phase-presented` includes logical commit and host update/ACK observation. Preserve existing exact stamp checks. Never interpret WebGL return as GPU completion or physical display. If actual render submission is short but pre-draw enclosing native callback dominates, leave art untouched in the next responsiveness cycle and investigate inside native callback.
+- Compare one instrumented run to R44 for broad localization only (probe overhead, richer art, environment variance). No exact speedup/phone latency claim; no regressions proven by one noisy sample. No all-player command burst or commercial deployment.
+
+## Files
+
+- `compatibility-six-timing-profile-r46.mjs`: one-shot source, fixed label allowlist, bounded arrays, no browser API monkey-patch or game mutation.
+- `compose.py`: exact-pinned separate R46 profile route overlay composer.
+- This README is a plan, not a verification receipt.
+
+For later reduction, embed `timing_profile` in the same immutable harness receipt and independently capture `timing_profile_same_page_time_origin_ms` from the actual page's `performance.timeOrigin` during existing readback (not from another navigation/window); no second smoke or synthetic receipt. `reduce_profile.py` is a source-only exact stamp+interval containment joiner; it deliberately returns inconclusive if the host receive, pump run, phase or queue match is absent/ambiguous, and treats absence of enclosing native frame separately. No tests performed.

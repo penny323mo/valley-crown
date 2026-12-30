@@ -1,0 +1,342 @@
+{
+  "schema": "vc-r45-six-keep-compound-detached/1",
+  "profile": "r45-existing-vinish-compound-native-hex/1",
+  "scope": "exact repository-tracked GLB bytes and native historic actual opening packet; CPU GLTFLoader geometry decode with source image references stripped only for Node. Source embedded material document checked, not actual browser image decode or screenshot.",
+  "sourceSHA": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+  "sourceBytes": 1446116,
+  "packetSHA": "9f59e47da49fe636f460ee922427a606f72e733ae857e64df3a2c9de74a5b875",
+  "sourceTriangles": 8570,
+  "sourcePrimitiveCount": 23,
+  "sourceBounds": [
+    [
+      -1.8580000400543213,
+      0,
+      -1.4483685493469238
+    ],
+    [
+      1.8580000400543213,
+      3.261199951171875,
+      1.7472000122070312
+    ]
+  ],
+  "physicalSize": [
+    5.945600128173829,
+    5.2179199218750005,
+    5.1129096984863285
+  ],
+  "uniformScale": 1.6,
+  "sourceEmbeddedImages": 22,
+  "sourceMaterialRows": [
+    {
+      "name": "Stone",
+      "triangles": 4264,
+      "map": true,
+      "normalMap": false,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Stone_Trim",
+      "triangles": 1361,
+      "map": true,
+      "normalMap": false,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Roof_Slate",
+      "triangles": 6,
+      "map": true,
+      "normalMap": true,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Door_Wood",
+      "triangles": 68,
+      "map": true,
+      "normalMap": true,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Iron",
+      "triangles": 52,
+      "map": false,
+      "normalMap": false,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Void",
+      "triangles": 1248,
+      "map": false,
+      "normalMap": false,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Banner_Red",
+      "triangles": 1,
+      "map": false,
+      "normalMap": false,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Window_Dark",
+      "triangles": 24,
+      "map": false,
+      "normalMap": false,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Castle_Stone",
+      "triangles": 36,
+      "map": true,
+      "normalMap": true,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Castle_Dark",
+      "triangles": 246,
+      "map": true,
+      "normalMap": true,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Iron_Dark",
+      "triangles": 192,
+      "map": false,
+      "normalMap": false,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Window_Dark",
+      "triangles": 72,
+      "map": false,
+      "normalMap": false,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Castle_Stone",
+      "triangles": 80,
+      "map": true,
+      "normalMap": true,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Castle_Dark",
+      "triangles": 224,
+      "map": true,
+      "normalMap": true,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Roof_Slate",
+      "triangles": 40,
+      "map": true,
+      "normalMap": true,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Castle_Stone",
+      "triangles": 12,
+      "map": true,
+      "normalMap": true,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Castle_Dark",
+      "triangles": 108,
+      "map": true,
+      "normalMap": true,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Window_Dark",
+      "triangles": 72,
+      "map": false,
+      "normalMap": false,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Castle_Stone",
+      "triangles": 80,
+      "map": true,
+      "normalMap": true,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Castle_Dark",
+      "triangles": 224,
+      "map": true,
+      "normalMap": true,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Roof_Slate",
+      "triangles": 40,
+      "map": true,
+      "normalMap": true,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Castle_Stone",
+      "triangles": 12,
+      "map": true,
+      "normalMap": true,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    },
+    {
+      "name": "Castle_Dark",
+      "triangles": 108,
+      "map": true,
+      "normalMap": true,
+      "roughnessMap": false,
+      "metalnessMap": false,
+      "aoMap": false
+    }
+  ],
+  "actualNativeOpeningFits": [
+    {
+      "id": "keep:0",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 929,
+      "pieceChecks": 929,
+      "failedPieceCount": 0,
+      "componentBoundsRejectedCount": 4,
+      "triangleFallbackChecks": 320,
+      "triangleFallbackFailed": 0,
+      "wholeBounds": [
+        73.70447995438879,
+        -2.9728000052059165,
+        78.8173896775681,
+        2.9728001310947296
+      ],
+      "sourceSha": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+      "maskCells": 60,
+      "nativeWorld": [
+        76.5,
+        0,
+        0
+      ],
+      "nativeYaw": -1.57079637050629,
+      "uniformScale": 1.6,
+      "exactNativePose": true,
+      "currentNativeMask": true,
+      "nativeMutation": false
+    },
+    {
+      "id": "keep:1",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 929,
+      "pieceChecks": 929,
+      "failedPieceCount": 0,
+      "componentBoundsRejectedCount": 9,
+      "triangleFallbackChecks": 200,
+      "triangleFallbackFailed": 0,
+      "wholeBounds": [
+        35.34699925439797,
+        62.976561331344,
+        41.65127126176334,
+        69.38282270358033
+      ],
+      "sourceSha": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+      "maskCells": 60,
+      "nativeWorld": [
+        38.25,
+        0,
+        66.2509460449219
+      ],
+      "nativeYaw": -2.61799383163452,
+      "uniformScale": 1.6,
+      "exactNativePose": true,
+      "currentNativeMask": true,
+      "nativeMutation": false
+    },
+    {
+      "id": "keep:2",
+      "ok": true,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "wholeBoundsFits": false,
+      "pieceCount": 929,
+      "pieceChecks": 929,
+      "failedPieceCount": 0,
+      "componentBoundsRejectedCount": 9,
+      "triangleFallbackChecks": 200,
+      "triangleFallbackFailed": 0,
+      "wholeBounds": [
+        -41.65127126176334,
+        62.976561331344,
+        -35.34699925439797,
+        69.38282270358033
+      ],
+      "sourceSha": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+      "maskCells": 60,
+      "nativeWorld": [
+        -38.25,
+        0,
+        66.2509460449219
+      ],
+      "nativeYaw": 2.61799383163452,
+      "uniformScale": 1.6,
+      "exactNativePose": true,
+      "currentNativeMask": true,
+      "nativeMutation": false
+    }
+  ],
+  "negativeUniformScale1_7RejectedAll": true,
+  "checks": {
+    "pinned_authored_gatehouse_tower_curtain_geometry_and_original_attributes": true,
+    "exact_three_native_opening_keep_masks_and_padded_triangle_support": true,
+    "source_scale_not_arbitrarily_inflated_1_7_rejected_all_actual_native_masks": true,
+    "fallback_wrong_source_and_faction_and_missing_mask": true,
+    "cache_only_exact_current_mask_and_current_pose": true,
+    "source_exact_material_contract_from_real_glb_document_separate_from_browser_decode": true,
+    "local_mature_compound_larger_than_prior_exact_5_2_by_3_916_by_4_47_keep_envelope": true
+  },
+  "passes": 7,
+  "pass": true
+}

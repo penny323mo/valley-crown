@@ -1,0 +1,19 @@
+{
+  "schema": "r45-six-housing-review-source/1",
+  "inputs": {
+    "compatibility-six-housing-r45.mjs": "3ca9fd1339895fc657f1a9cb18d18bd0cb4c1f62f72e9566007daaf4e2b76edc",
+    "compatibility-six-host-r45.mjs": "b7380f0a3936851f747e3f190d0361361cd1dcb0775675ba4659dc37c5c9dd92",
+    "compatibility-six-interaction-r45.mjs": "e287334eabf32922c34fd1cc0bbc581e243c87d464a574e987a2d11aa3176696",
+    "compatibility-six-ground-preview-consumer-r45.mjs": "0edbf40b07a64d79c0e0d7728f797617b843a5ecd04bec9ba50f4736438867ba"
+  },
+  "outputs": {
+    "compatibility-six-host-r45-housing-pilot.mjs": "485d44c9a55c2021b2fae0d0b54a46ca78140d4cf91748093411ae849986c71b",
+    "compatibility-six-interaction-r45-housing-pilot.mjs": "e287334eabf32922c34fd1cc0bbc581e243c87d464a574e987a2d11aa3176696",
+    "compatibility-six-placement-r45-housing-pilot.mjs": "33e2e583b68df7ee074d06b5434992726d9571e38ceb7e1e0127fb8bcddf5a36",
+    "compatibility-six-ground-preview-consumer-r45-housing-pilot.mjs": "0edbf40b07a64d79c0e0d7728f797617b843a5ecd04bec9ba50f4736438867ba"
+  },
+  "nativePackPin": null,
+  "browserExecuted": false,
+  "exported": false,
+  "scope": "renamed source modules; native placement and model unchanged"
+}

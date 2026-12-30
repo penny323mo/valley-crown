@@ -1,0 +1,69 @@
+{
+  "scope": "detached fake DOM, exact saved R39 opening authority/projection basis, mock draw/ack/timing. No actual browser, GPU, native command or physical display evidence.",
+  "checks": {
+    "advisory_box_geometry": true,
+    "one_tap_no_box": true,
+    "out_of_bounds_no_cue": true,
+    "two_touch_pair_advisory_not_native_prediction": true,
+    "overlay_nonintercepting_hidden_from_accessibility": true,
+    "overlay_clear": true,
+    "trusted_pair_cue_before_release_no_callback": true,
+    "finger_cue_tracks_endpoints": true,
+    "single_camera_command_cue_cleared": true,
+    "awaiting_exact_ack_no_timing_claim": true,
+    "ack_alone_not_visible_timing": true,
+    "stale_projection_not_measured": true,
+    "frame_predating_ack_not_measured": true,
+    "hidden_canvas_not_measured": true,
+    "wrong_camera_not_measured": true,
+    "first_exact_visible_render_commit_measured": true,
+    "measurement_immutable_after_first_matching_observation": true,
+    "projection_invalidation_hides_active_cue": true,
+    "cancel_clears_without_command": true,
+    "zero_id_legacy_retirement_not_exact_camera_witness": true,
+    "unchanged_camera_not_measured": true,
+    "untrusted_no_cue": true,
+    "one_finger_selection_box_cue": true,
+    "unbind_clears_cue_and_capture": true,
+    "no_gate_deadline_change": true
+  },
+  "passCount": 25,
+  "pass": true,
+  "exampleTiming": {
+    "request_id": 1,
+    "epoch": 1,
+    "session": 1,
+    "releasedAt": 26,
+    "sentAt": 26,
+    "source": {
+      "session": 1,
+      "sequence": 1,
+      "tick": 0
+    },
+    "sourceCameraKey": "[[0,0,960,960],[46.0870513916016,37,26.1629505157471],[[0.707106828689575,0,0.707106828689575],[0.499999970197678,0.707106828689575,-0.499999970197678],[-0.5,0.70710676908493,0.5]],31,1,0.0500000007450581,360]",
+    "releaseEvent": {
+      "eventTimestampMs": 24,
+      "eventDispatchLagMs": 2
+    },
+    "status": "matching-visible-render-committed",
+    "ack": {
+      "at": 50,
+      "request_id": 1,
+      "sequence": 2,
+      "tick": 1,
+      "cameraKey": "[[0,0,960,960],[46.0870513916016,37,26.1629505157471],[[0.707106828689575,0,0.707106828689575],[0.499999970197678,0.707106828689575,-0.499999970197678],[-0.5,0.70710676908493,0.5]],27.900000000000002,1,0.0500000007450581,360]"
+    },
+    "frame": {
+      "session": 1,
+      "sequence": 2,
+      "tick": 1,
+      "drawCommittedAt": 56,
+      "observedAt": 60,
+      "releaseToFrameCommitMs": 30,
+      "releaseToObservationMs": 34,
+      "eventReleaseToFrameCommitMs": 32,
+      "ackToFrameCommitMs": 6
+    },
+    "endedAt": 60
+  }
+}

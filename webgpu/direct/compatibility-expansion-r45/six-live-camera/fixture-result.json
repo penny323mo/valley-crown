@@ -1,0 +1,181 @@
+{
+  "scope": "actual saved R39 native camera/authority, independent source-matched native camera arithmetic, detached fake DOM/scheduler/ACK/projection, no browser/GPU/native runtime/phone timing claim",
+  "checks": {
+    "base_target_matches_native_release_math": true,
+    "pixel_ground_inverse_exact_actual_basis": true,
+    "mixed_zoom_pan_reversal_anchored_final_not_integrated_drift": true,
+    "reversal_residual_bounded_zoom_steps_no_overdivision": true,
+    "native_focus_clamp_target_exact": true,
+    "collapsed_pair_rejected": true,
+    "single_in_flight_until_exact_ack": true,
+    "exact_ack_still_no_new_step_without_render": true,
+    "coalesced_final_intent_not_dispatched_during_in_flight": true,
+    "pre_ack_frame_denied": true,
+    "hidden_projection_denied": true,
+    "wrong_render_camera_denied": true,
+    "exact_render_allows_next_step": true,
+    "native_exact_final_target_confirmed_only_after_frame": true,
+    "zero_id_terminal_unconfirmed": true,
+    "accepted_but_wrong_pose_terminal": true,
+    "no_residual_dispatch_beyond_original_deadline": true,
+    "already_sent_final_can_confirm_after_lifetime_no_new_send": true,
+    "explicit_live_default_off": true,
+    "trusted_live_opt_in_only": true,
+    "real_pointer_path_defers_one_coalesced_step": true,
+    "first_step_before_release_single_native_callback": true,
+    "moving_during_pending_frame_only_coalesces": true,
+    "next_exact_frame_schedules_coalesced_latest_once": true,
+    "second_substep_before_release_bounded": true,
+    "final_residual_scheduled_after_both_exact_release_edges": true,
+    "full_mock_live_camera_exact_final_frame_and_no_capture": true,
+    "original_command_deadlines_unchanged": true,
+    "stale_release_aborts_without_residual_or_final_claim": true,
+    "aborted_gesture_never_retries_on_later_frame": true,
+    "opt_in_clears_on_close": true
+  },
+  "passCount": 31,
+  "pass": true,
+  "target": {
+    "focus": [
+      71.86564384882054,
+      0,
+      3.075465483613405
+    ],
+    "size": 33.214285714285715
+  },
+  "lastActualMock": {
+    "profile": "r45-authoritative-coalesced-camera/1",
+    "serial": 2,
+    "epoch": 2,
+    "session": 1,
+    "startedAt": 700,
+    "phase": "aborted",
+    "reason": "live final edge projection-uncommitted",
+    "endedAt": 710,
+    "baseView": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.499999970197678,
+          0.707106828689575,
+          -0.499999970197678
+        ],
+        [
+          -0.5,
+          0.70710676908493,
+          0.5
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        71.86564384882054,
+        0,
+        3.0754654836134074
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        960,
+        960
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 33.214285714285715,
+      "position": [
+        45.70269524042213,
+        37,
+        29.238415999360505
+      ]
+    },
+    "latestTarget": {
+      "size": 22.646103896103895,
+      "focus": [
+        71.24135520861809,
+        0,
+        3.866558421280769
+      ],
+      "displacement": [
+        5,
+        30
+      ],
+      "d0": 150,
+      "d1": 220,
+      "meaningful": true
+    },
+    "finalTarget": null,
+    "finalReleasedAt": null,
+    "steps": [
+      {
+        "request_id": 4,
+        "final": false,
+        "sentAt": 700,
+        "source": {
+          "session": 1,
+          "sequence": 4,
+          "tick": 3
+        },
+        "sourcePoseKey": "[[71.86564384882054,0,3.0754654836134074],\"[[0,0,960,960],[45.70269524042213,37,29.238415999360505],[[0.707106828689575,0,0.707106828689575],[0.499999970197678,0.707106828689575,-0.499999970197678],[-0.5,0.70710676908493,0.5]],33.214285714285715,1,0.0500000007450581,360]\"]",
+        "pan": [
+          4.999999999999895,
+          30.000000000000085
+        ],
+        "zoom": 0.6818181818181818,
+        "expected": {
+          "size": 22.646103896103895,
+          "focus": [
+            71.24135520861809,
+            0,
+            3.866558421280769
+          ]
+        },
+        "target": {
+          "size": 22.646103896103895,
+          "focus": [
+            71.24135520861809,
+            0,
+            3.866558421280769
+          ],
+          "displacement": [
+            5,
+            30
+          ],
+          "d0": 150,
+          "d1": 220,
+          "meaningful": true
+        },
+        "reachesTarget": true,
+        "ack": {
+          "session": 1,
+          "sequence": 5,
+          "tick": 4,
+          "request_id": 4,
+          "at": 700,
+          "poseKey": "[[71.24135520861809,0,3.8665584212807684],\"[[0,0,960,960],[45.07840660021968,37,30.02950893702787],[[0.707106828689575,0,0.707106828689575],[0.499999970197678,0.707106828689575,-0.499999970197678],[-0.5,0.70710676908493,0.5]],22.646103896103895,1,0.0500000007450581,360]\"]",
+          "renderKey": "[[0,0,960,960],[45.07840660021968,37,30.02950893702787],[[0.707106828689575,0,0.707106828689575],[0.499999970197678,0.707106828689575,-0.499999970197678],[-0.5,0.70710676908493,0.5]],22.646103896103895,1,0.0500000007450581,360]",
+          "focus": [
+            71.24135520861809,
+            0,
+            3.8665584212807684
+          ],
+          "size": 22.646103896103895
+        }
+      }
+    ],
+    "liveCount": 1,
+    "limits": {
+      "gestureMs": 2500,
+      "stepIntervalMs": 120,
+      "liveSteps": 2,
+      "totalSteps": 4,
+      "focusEpsilon": 0.015,
+      "sizeEpsilon": 0.003
+    },
+    "finalConfirmed": false,
+    "nativeMutation": "camera only",
+    "sourceFrozen": false
+  }
+}

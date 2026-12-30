@@ -1,0 +1,27 @@
+{
+  "schema": "r45-six-housing-detached/1",
+  "scope": "fabricated browser/native transport/DOM fixture; uses exact R44 copied-source qualified footprint data, not actual UI, bridge dispatch, phone or exported PCK",
+  "checks": {
+    "no exported pack admission including alleged old pack": true,
+    "exact current visible native house token": true,
+    "untrusted arm blocked": true,
+    "explicit native arm token": true,
+    "untrusted candidate blocked": true,
+    "trusted candidate exact axial cell not paid": true,
+    "stability under 250 ms no query": true,
+    "native receive/update path no query dispatch": true,
+    "RAF once exact read-only query": true,
+    "zero id cannot settle housing request": true,
+    "exact fixture receipt paints all 13 current cells": true,
+    "next sequence clears green; neutral single current cell, no repeated query": true,
+    "untrusted paid action blocked": true,
+    "explicit separate original native point route despite neutral preview": true,
+    "no duplicate paid attempt": true,
+    "paid evidence requires new exact native site and 45 wood delta": true,
+    "existing site never counted as paid": true,
+    "wrong bank delta never counted as paid": true,
+    "closed candidate no forwarding": true
+  },
+  "count": 19,
+  "pass": true
+}

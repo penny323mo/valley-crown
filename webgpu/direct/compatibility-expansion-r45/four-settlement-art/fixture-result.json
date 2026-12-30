@@ -1,0 +1,87 @@
+{
+  "schema": "vc-r45-house-real-thatch-detached/1",
+  "scope": "exact pinned meshopt/quantized geometry buffer, image references stripped only for detached Node geometry decode; no browser, textures not decoded: sentinel map refs test only, no gameplay eligibility or screenshot",
+  "sourceBytes": 751972,
+  "sourceSHA": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+  "checks": {
+    "unqualified_GLTF_hash_rejected": true,
+    "missing_exact_PBR_map_rejected": true,
+    "real_824_source_triangles_and_848_vertices_admitted": true,
+    "whole_house_triangle_reduction_88": true,
+    "underlay_porch_dormer_roof_count_and_other_geometry_retained": true,
+    "stable_native_id_thatch_vs_slate": true,
+    "unchanged_donor_attributes_indices_pose_and_material_reference": true,
+    "every_real_source_UV_and_normalized_vertex_color_exact": true,
+    "source_normal_transform_unit": true,
+    "actual_fitted_roof_covers_all_437_interior_prior_shell_samples": true,
+    "entire_detached_6898_triangle_house_stays_inside_native_nine_cell_square_cardinal_pose_union": true
+  },
+  "passCount": 11,
+  "pass": true,
+  "report": {
+    "schema": "vc-r45-actual-source-thatch-house/1",
+    "actualLicensedGeometrySourceSHA": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+    "actualSourceMesh": "body_thatch",
+    "actualSourcePbrMaterial": "thatch_l1",
+    "actualSourceVertexCount": 848,
+    "actualSourceRoofTriangles": 824,
+    "actualSourceTrianglesOffset": 202,
+    "actualSourceFittedDegenerateTriangles": 0,
+    "actualRemovedPrincipalSlateTriangles": 696,
+    "actualRemovedRoundedCapTriangles": 216,
+    "actualRetainedUnderlayPorchDormerTriangles": 202,
+    "actualRemovedRoofTriangles": 912,
+    "actualAddedRoofTriangles": 824,
+    "actualNetTriangleDelta": -88,
+    "actualWholeHouseTriangles": 6898,
+    "actualSourceUvColorsRetained": true,
+    "actualSourceNormalsInverseTranspose": true,
+    "actualNoAdditionalMaterialDraws": 0,
+    "actualNoNewTextureFetches": 0,
+    "actualOriginalDoorWallsChimneyDormersRetained": true,
+    "actualNativeNineCellsUnchanged": true,
+    "actualFittedPhysicalEnvelope": {
+      "xmin": -1.235,
+      "xmax": 1.235,
+      "zmin": -1.218,
+      "zmax": 0.878,
+      "ymin": 2.275,
+      "ymax": 3.86
+    },
+    "actualNoSelectionCollisionResourceMutations": true,
+    "visualAdmission": false
+  },
+  "rayCoverage": {
+    "sampleCount": 437,
+    "noHit": 0,
+    "belowPriorShell": 0,
+    "minimumHeightAbovePriorShellMetres": 0.07241361399045765
+  },
+  "detachedFootprintPoseFits": [
+    {
+      "yaw": 0,
+      "triangles": 6898,
+      "convex_square_half_extent": 1.275,
+      "actual_max_abs_xz": 1.24
+    },
+    {
+      "yaw": 1.5707963267948966,
+      "triangles": 6898,
+      "convex_square_half_extent": 1.275,
+      "actual_max_abs_xz": 1.24
+    },
+    {
+      "yaw": 3.141592653589793,
+      "triangles": 6898,
+      "convex_square_half_extent": 1.275,
+      "actual_max_abs_xz": 1.2400000000000002
+    },
+    {
+      "yaw": -1.5707963267948966,
+      "triangles": 6898,
+      "convex_square_half_extent": 1.275,
+      "actual_max_abs_xz": 1.24
+    }
+  ],
+  "actualNativeSAT": "unchanged runtime full-current native nine-cell fit authority, separate live test still required"
+}
