@@ -1,0 +1,119 @@
+{
+  "actual_import": false,
+  "actual_r274_opening_receipt_sha256": "624ae0839210c91c3ee81aa027d9c6da5bcd10a28004e6bfc10a2509360c4501",
+  "actual_source_raster": false,
+  "actual_source_runtime": false,
+  "credit": {
+    "asset": "Modular Fort 01",
+    "author": "Rico Cilliers",
+    "license": "CC0-1.0",
+    "provenance": "art/REALM-FORT-PROVENANCE.json",
+    "provider": "Poly Haven",
+    "url": "https://polyhaven.com/a/modular_fort_01"
+  },
+  "default_unchanged": true,
+  "explicit_private_flag": "--r278-native-fort-round-shoulders-private",
+  "mount_only_after_r263_current": true,
+  "new_raw_bytes": 0,
+  "new_source_assets": 0,
+  "new_uid": false,
+  "public": false,
+  "schema": "vc-r278-authentic-round-shoulders-source/1",
+  "scope": "Pair of authentic round masonry watchtowers, current own 4P existing keep shoulder occupied cells and query-compatible camera, four ordinary surface drawcalls, no merge/multimesh, original old keep body and tower source shared. Existing exact true2K diffuse/normal/ARM bound, no new raw byte/source asset. Camera ray/occupied cell and current live actor occlusion checks can withhold or hide towers, no nav/resources/legal/fog/old queries change. Geometry source static proof only, actual visibility/donor/runtime and raster not proven.",
+  "source_asset": "art/fort/fort.gltf",
+  "source_binary_sha256": "de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57",
+  "source_bounds": [
+    [
+      -7.919637680053711,
+      4.76837158203125e-07,
+      -7.918553352355957
+    ],
+    [
+      7.918807029724121,
+      13.498151779174805,
+      7.919891357421875
+    ]
+  ],
+  "source_change": {
+    "after": "0f9a80c37089c6f2646e050a2c121b89d91e3cd3db6efe59fedda3ce522c72c7",
+    "before": "742d6a513bcea9cb2cdd08783cd62bcfd6860ac74646d5d5dc57793b484d7cd3",
+    "exact_forward_inverse": true,
+    "patch": "5ac24930380c336869febc88a54a571d754457048c900ca8ca6bf54daa7d00a0",
+    "path": "frontier_r78_native_detailed_keep.gd",
+    "same_r270_and_r273_before": true
+  },
+  "source_cpu_vertices": 4544,
+  "source_footprint_conservative_cardinal_proofs": [
+    {
+      "conservative_projected_ground_abs_max_m": 3.5024447611701683,
+      "occupied_square_extent_m": 3.825,
+      "physical_abs_max_m": 2.46,
+      "seat_yaw_degrees": 0,
+      "shoulder_sign": -1
+    },
+    {
+      "conservative_projected_ground_abs_max_m": 3.5024447611701683,
+      "occupied_square_extent_m": 3.825,
+      "physical_abs_max_m": 2.46,
+      "seat_yaw_degrees": 90,
+      "shoulder_sign": -1
+    },
+    {
+      "conservative_projected_ground_abs_max_m": 3.5024447611701683,
+      "occupied_square_extent_m": 3.825,
+      "physical_abs_max_m": 2.46,
+      "seat_yaw_degrees": 180,
+      "shoulder_sign": -1
+    },
+    {
+      "conservative_projected_ground_abs_max_m": 3.5024447611701683,
+      "occupied_square_extent_m": 3.825,
+      "physical_abs_max_m": 2.46,
+      "seat_yaw_degrees": 270,
+      "shoulder_sign": -1
+    },
+    {
+      "conservative_projected_ground_abs_max_m": 3.5024447611701683,
+      "occupied_square_extent_m": 3.825,
+      "physical_abs_max_m": 2.46,
+      "seat_yaw_degrees": 0,
+      "shoulder_sign": 1
+    },
+    {
+      "conservative_projected_ground_abs_max_m": 3.5024447611701683,
+      "occupied_square_extent_m": 3.825,
+      "physical_abs_max_m": 2.46,
+      "seat_yaw_degrees": 90,
+      "shoulder_sign": 1
+    },
+    {
+      "conservative_projected_ground_abs_max_m": 3.5024447611701683,
+      "occupied_square_extent_m": 3.825,
+      "physical_abs_max_m": 2.46,
+      "seat_yaw_degrees": 180,
+      "shoulder_sign": 1
+    },
+    {
+      "conservative_projected_ground_abs_max_m": 3.5024447611701683,
+      "occupied_square_extent_m": 3.825,
+      "physical_abs_max_m": 2.46,
+      "seat_yaw_degrees": 270,
+      "shoulder_sign": 1
+    }
+  ],
+  "source_geometry_count_per_tower": 4772,
+  "source_sha256": "5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e",
+  "source_slots": [
+    {
+      "name": "modular_fort_01_wall_1",
+      "triangles": 792,
+      "vertices": 620
+    },
+    {
+      "name": "modular_fort_01_trim_1",
+      "triangles": 3980,
+      "vertices": 3924
+    }
+  ],
+  "two_tower_added_triangles": 9544
+}

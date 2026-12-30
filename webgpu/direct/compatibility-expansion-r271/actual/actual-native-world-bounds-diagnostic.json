@@ -1,0 +1,857 @@
+{
+  "actual_archived_web_camera": {
+    "basis": [
+      [
+        0.707106828689575,
+        0,
+        0.707106828689575
+      ],
+      [
+        0.499999970197678,
+        0.707106828689575,
+        -0.499999970197678
+      ],
+      [
+        -0.5,
+        0.70710676908493,
+        0.5
+      ]
+    ],
+    "far": 360,
+    "focus": [
+      57.5775680541992,
+      0,
+      -1.30702078342438
+    ],
+    "keep_aspect": 1,
+    "logical_rect": [
+      0,
+      0,
+      960,
+      540
+    ],
+    "near": 0.0500000007450581,
+    "orthographic_size": 19.5,
+    "position": [
+      31.4146175384521,
+      37,
+      24.8559303283691
+    ]
+  },
+  "actual_authored_groves": [
+    {
+      "actual_mesh_local_aabb": [
+        [
+          -1.37962698936462,
+          -1.19209289550781e-07,
+          -1.46160507202148
+        ],
+        [
+          2.72898626327515,
+          3.30000019073486,
+          2.91275930404663
+        ]
+      ],
+      "actual_native_depth_min_max": [
+        44.4202651977539,
+        49.574592590332
+      ],
+      "actual_native_near_crosses": false,
+      "actual_native_projected_fraction": 0.0466263919406467,
+      "actual_native_world_aabb": [
+        [
+          49.6203727722168,
+          -1.19209289550781e-07,
+          -0.611605048179626
+        ],
+        [
+          2.72898483276367,
+          3.30000019073486,
+          2.91275930404663
+        ]
+      ],
+      "actual_surface_array_rows": [
+        {
+          "actual_array_indices": 21336,
+          "actual_array_vertices": 6912,
+          "actual_cpu_vertex_aabb": [
+            [
+              -1.10380911827087,
+              -1.19209289550781e-07,
+              -1.14959359169006
+            ],
+            [
+              2.32137012481689,
+              3.07448577880859,
+              2.38807797431946
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.319897562265396,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 0
+        },
+        {
+          "actual_array_indices": 23580,
+          "actual_array_vertices": 10218,
+          "actual_cpu_vertex_aabb": [
+            [
+              -1.32484126091003,
+              0.977257311344147,
+              -1.46160507202148
+            ],
+            [
+              2.67420029640198,
+              2.2897424697876,
+              2.91275930404663
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.702229738235474,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 1
+        },
+        {
+          "actual_array_indices": 23580,
+          "actual_array_vertices": 10218,
+          "actual_cpu_vertex_aabb": [
+            [
+              -1.37962698936462,
+              0.74136757850647,
+              -1.13612246513367
+            ],
+            [
+              2.72481679916382,
+              1.63463258743286,
+              2.15867900848389
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.490464359521866,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 2
+        },
+        {
+          "actual_array_indices": 3294,
+          "actual_array_vertices": 1084,
+          "actual_cpu_vertex_aabb": [
+            [
+              -0.322424858808517,
+              0.122141480445862,
+              -0.527094125747681
+            ],
+            [
+              1.03807961940765,
+              1.72172844409943,
+              1.21689343452454
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.328758150339127,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 3
+        },
+        {
+          "actual_array_indices": 36456,
+          "actual_array_vertices": 15519,
+          "actual_cpu_vertex_aabb": [
+            [
+              -0.629288792610168,
+              0.0831843614578247,
+              -0.744644224643707
+            ],
+            [
+              1.55426299571991,
+              3.21681594848633,
+              1.67244231700897
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.503946781158447,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 4
+        },
+        {
+          "actual_array_indices": 3096,
+          "actual_array_vertices": 665,
+          "actual_cpu_vertex_aabb": [
+            [
+              -0.0369636565446854,
+              0.0,
+              -0.101591914892197
+            ],
+            [
+              0.373124241828918,
+              3.24073171615601,
+              0.241886287927628
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.34435698390007,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 5
+        }
+      ],
+      "archived_web_camera_cpu_projection_only": {
+        "clipped_area_fraction": 0.03041749773627956,
+        "depth_min_max": [
+          44.20976372071932,
+          49.36408826197465
+        ],
+        "near_crosses": false,
+        "normalized_aabb": {
+          "max": [
+            0.4669556195419132,
+            0.7965481183299005
+          ],
+          "min": [
+            0.35187920209408813,
+            0.5322237814163825
+          ]
+        }
+      },
+      "global_basis_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "node_path": "/root/FourPlayerSpacingFresh/@Node3D@15/GatherableWoodGrove",
+      "stock_id": 1,
+      "tick": 57
+    },
+    {
+      "actual_mesh_local_aabb": [
+        [
+          -1.37962698936462,
+          -1.19209289550781e-07,
+          -1.46160507202148
+        ],
+        [
+          2.72898626327515,
+          3.30000019073486,
+          2.91275930404663
+        ]
+      ],
+      "actual_native_depth_min_max": [
+        44.4202651977539,
+        49.574592590332
+      ],
+      "actual_native_near_crosses": false,
+      "actual_native_projected_fraction": 0.0466263919406467,
+      "actual_native_world_aabb": [
+        [
+          49.6203727722168,
+          -1.19209289550781e-07,
+          -0.611605048179626
+        ],
+        [
+          2.72898483276367,
+          3.30000019073486,
+          2.91275930404663
+        ]
+      ],
+      "actual_surface_array_rows": [
+        {
+          "actual_array_indices": 21336,
+          "actual_array_vertices": 6912,
+          "actual_cpu_vertex_aabb": [
+            [
+              -1.10380911827087,
+              -1.19209289550781e-07,
+              -1.14959359169006
+            ],
+            [
+              2.32137012481689,
+              3.07448577880859,
+              2.38807797431946
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.319897562265396,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 0
+        },
+        {
+          "actual_array_indices": 23580,
+          "actual_array_vertices": 10218,
+          "actual_cpu_vertex_aabb": [
+            [
+              -1.32484126091003,
+              0.977257311344147,
+              -1.46160507202148
+            ],
+            [
+              2.67420029640198,
+              2.2897424697876,
+              2.91275930404663
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.702229738235474,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 1
+        },
+        {
+          "actual_array_indices": 23580,
+          "actual_array_vertices": 10218,
+          "actual_cpu_vertex_aabb": [
+            [
+              -1.37962698936462,
+              0.74136757850647,
+              -1.13612246513367
+            ],
+            [
+              2.72481679916382,
+              1.63463258743286,
+              2.15867900848389
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.490464359521866,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 2
+        },
+        {
+          "actual_array_indices": 3294,
+          "actual_array_vertices": 1084,
+          "actual_cpu_vertex_aabb": [
+            [
+              -0.322424858808517,
+              0.122141480445862,
+              -0.527094125747681
+            ],
+            [
+              1.03807961940765,
+              1.72172844409943,
+              1.21689343452454
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.328758150339127,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 3
+        },
+        {
+          "actual_array_indices": 36456,
+          "actual_array_vertices": 15519,
+          "actual_cpu_vertex_aabb": [
+            [
+              -0.629288792610168,
+              0.0831843614578247,
+              -0.744644224643707
+            ],
+            [
+              1.55426299571991,
+              3.21681594848633,
+              1.67244231700897
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.503946781158447,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 4
+        },
+        {
+          "actual_array_indices": 3096,
+          "actual_array_vertices": 665,
+          "actual_cpu_vertex_aabb": [
+            [
+              -0.0369636565446854,
+              0.0,
+              -0.101591914892197
+            ],
+            [
+              0.373124241828918,
+              3.24073171615601,
+              0.241886287927628
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.34435698390007,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 5
+        }
+      ],
+      "archived_web_camera_cpu_projection_only": {
+        "clipped_area_fraction": 0.03041749773627956,
+        "depth_min_max": [
+          44.20976372071932,
+          49.36408826197465
+        ],
+        "near_crosses": false,
+        "normalized_aabb": {
+          "max": [
+            0.4669556195419132,
+            0.7965481183299005
+          ],
+          "min": [
+            0.35187920209408813,
+            0.5322237814163825
+          ]
+        }
+      },
+      "global_basis_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "node_path": "/root/FourPlayerSpacingFresh/@Node3D@15/GatherableWoodGrove",
+      "stock_id": 1,
+      "tick": 73
+    },
+    {
+      "actual_mesh_local_aabb": [
+        [
+          -1.47420740127563,
+          -1.19209289550781e-07,
+          -1.59186959266663
+        ],
+        [
+          2.90143632888794,
+          3.30000019073486,
+          2.95259070396423
+        ]
+      ],
+      "actual_native_depth_min_max": [
+        55.0431900024414,
+        60.3036575317383
+      ],
+      "actual_native_near_crosses": false,
+      "actual_native_projected_fraction": 0.0493770514594184,
+      "actual_native_world_aabb": [
+        [
+          63.125789642334,
+          -1.19209289550781e-07,
+          -8.39186954498291
+        ],
+        [
+          2.90143966674805,
+          3.30000019073486,
+          2.95259046554565
+        ]
+      ],
+      "actual_surface_array_rows": [
+        {
+          "actual_array_indices": 21336,
+          "actual_array_vertices": 6912,
+          "actual_cpu_vertex_aabb": [
+            [
+              -1.18509066104889,
+              -1.19209289550781e-07,
+              -1.3862053155899
+            ],
+            [
+              2.43698716163635,
+              3.07448577880859,
+              2.4770393371582
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.319897562265396,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 0
+        },
+        {
+          "actual_array_indices": 23580,
+          "actual_array_vertices": 10218,
+          "actual_cpu_vertex_aabb": [
+            [
+              -1.47420740127563,
+              0.977257311344147,
+              -1.59186959266663
+            ],
+            [
+              2.90143632888794,
+              2.2897424697876,
+              2.95259070396423
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.702229678630829,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 1
+        },
+        {
+          "actual_array_indices": 23580,
+          "actual_array_vertices": 10218,
+          "actual_cpu_vertex_aabb": [
+            [
+              -1.33475577831268,
+              0.74136757850647,
+              -1.08051121234894
+            ],
+            [
+              2.51430988311768,
+              1.63463258743286,
+              2.33970522880554
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.490464359521866,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 2
+        },
+        {
+          "actual_array_indices": 3294,
+          "actual_array_vertices": 1084,
+          "actual_cpu_vertex_aabb": [
+            [
+              -0.497707337141037,
+              0.122141480445862,
+              -0.566514730453491
+            ],
+            [
+              1.18536126613617,
+              1.72172844409943,
+              1.09742987155914
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.328758209943771,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 3
+        },
+        {
+          "actual_array_indices": 36456,
+          "actual_array_vertices": 15519,
+          "actual_cpu_vertex_aabb": [
+            [
+              -0.73629903793335,
+              0.0831843614578247,
+              -0.782201826572418
+            ],
+            [
+              1.65621542930603,
+              3.21681594848633,
+              1.56248199939728
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.503946721553802,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 4
+        },
+        {
+          "actual_array_indices": 3096,
+          "actual_array_vertices": 665,
+          "actual_cpu_vertex_aabb": [
+            [
+              -0.0829450637102127,
+              0.0,
+              -0.125707596540451
+            ],
+            [
+              0.288538992404938,
+              3.24073171615601,
+              0.316701114177704
+            ]
+          ],
+          "actual_finite_vertices": true,
+          "actual_max_triangle_edge_local_units": 0.34435698390007,
+          "actual_triangles_with_edge_gt5": 0,
+          "invalid_index_count": 0,
+          "slot": 5
+        }
+      ],
+      "archived_web_camera_cpu_projection_only": {
+        "clipped_area_fraction": 0.030064493510195425,
+        "depth_min_max": [
+          54.832688823430054,
+          60.09315636242708
+        ],
+        "near_crosses": false,
+        "normalized_aabb": {
+          "max": [
+            0.5880634046044153,
+            0.2517827609178459
+          ],
+          "min": [
+            0.46865692339577864,
+            -0.017984806324650493
+          ]
+        }
+      },
+      "global_basis_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "node_path": "/root/FourPlayerSpacingFresh/@Node3D@15/@MeshInstance3D@36",
+      "stock_id": 4,
+      "tick": 73
+    }
+  ],
+  "actual_current_project_complete_bytes_unchanged": true,
+  "actual_current_r271_web_grove_states": [
+    {
+      "grove_bounds": [
+        {
+          "actual_native_grove_aabb": [
+            -1.37962698936462,
+            -1.19209289550781e-07,
+            -1.46160507202148,
+            2.72898626327515,
+            3.30000019073486,
+            2.91275930404663
+          ],
+          "id": 1
+        }
+      ],
+      "latest_atomic_full_mount": {
+        "actual_duration_usec": 200,
+        "actual_native_process_frame": 71,
+        "actual_native_tick": 53,
+        "completed": true,
+        "generation": 1,
+        "operation": "grove_atomic_full_mount"
+      },
+      "phase": "opening_capture_pre"
+    },
+    {
+      "grove_bounds": [
+        {
+          "actual_native_grove_aabb": [
+            -1.37962698936462,
+            -1.19209289550781e-07,
+            -1.46160507202148,
+            2.72898626327515,
+            3.30000019073486,
+            2.91275930404663
+          ],
+          "id": 1
+        },
+        {
+          "actual_native_grove_aabb": [
+            -1.47420740127563,
+            -1.19209289550781e-07,
+            -1.59186959266663,
+            2.90143632888794,
+            3.30000019073486,
+            2.95259070396423
+          ],
+          "id": 4
+        }
+      ],
+      "latest_atomic_full_mount": {
+        "actual_duration_usec": 800,
+        "actual_native_process_frame": 84,
+        "actual_native_tick": 70,
+        "completed": true,
+        "generation": 1,
+        "operation": "grove_atomic_full_mount"
+      },
+      "phase": "opening_capture_post"
+    }
+  ],
+  "actual_current_r271_web_receipt_sha256": "5277fc55b28aa841cc0d3346f1bfee68aaaf7132214ddaadb2c67967f7924c73",
+  "actual_direct_check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_equal_archive_cpu_local_grove_bounds": true,
+  "actual_gpu_raster": false,
+  "actual_import_receipt_sha256": "453cc88b3f6085fe01353dc061d193b75ddd885a4d9d650ee56dfea5054b17ad",
+  "actual_native_camera_differs_from_web": true,
+  "actual_native_camera_summary": [
+    {
+      "camera_near_far": [
+        0.0500000007450581,
+        360.0
+      ],
+      "camera_size": 21.0,
+      "camera_transform": [
+        [
+          0.707106828689575,
+          0.0,
+          0.707106828689575
+        ],
+        [
+          0.499999970197678,
+          0.707106828689575,
+          -0.499999970197678
+        ],
+        [
+          -0.5,
+          0.70710676908493,
+          0.5
+        ],
+        [
+          30.7109127044678,
+          37.0,
+          24.5732192993164
+        ]
+      ],
+      "counts": {
+        "mesh_in_projection": 49,
+        "mesh_total_visible": 116,
+        "mm_instances_considered": 317,
+        "mm_instances_in_projection": 0,
+        "multimesh_visible": 3
+      },
+      "focus": [
+        56.8738632202148,
+        0.0,
+        -1.58973050117493
+      ],
+      "tick": 57,
+      "vegetation_max_projected_coverage_fraction": 0.0522351921929253,
+      "vegetation_near_cross_count": 0,
+      "vegetation_total": 3,
+      "view": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          960.0,
+          960.0
+        ]
+      ]
+    },
+    {
+      "camera_near_far": [
+        0.0500000007450581,
+        360.0
+      ],
+      "camera_size": 21.0,
+      "camera_transform": [
+        [
+          0.707106828689575,
+          0.0,
+          0.707106828689575
+        ],
+        [
+          0.499999970197678,
+          0.707106828689575,
+          -0.499999970197678
+        ],
+        [
+          -0.5,
+          0.70710676908493,
+          0.5
+        ],
+        [
+          30.7109127044678,
+          37.0,
+          24.5732192993164
+        ]
+      ],
+      "counts": {
+        "mesh_in_projection": 49,
+        "mesh_total_visible": 118,
+        "mm_instances_considered": 317,
+        "mm_instances_in_projection": 0,
+        "multimesh_visible": 3
+      },
+      "focus": [
+        56.8738632202148,
+        0.0,
+        -1.58973050117493
+      ],
+      "tick": 73,
+      "vegetation_max_projected_coverage_fraction": 0.0493770514594184,
+      "vegetation_near_cross_count": 0,
+      "vegetation_total": 3,
+      "view": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          960.0,
+          960.0
+        ]
+      ]
+    }
+  ],
+  "actual_native_cpu_geometry_only": true,
+  "actual_native_result": "Both installed authored grove stock 1 and 4 have identity global basis, finite correctly bounded CPU vertices and valid index arrays; no giant source scale, stretched CPU triangle, or camera near-plane crossing in actual native opening. CPU projection of actual recorded world boxes against archived Web camera is small. The browser giant foliage raster cause remains unproven; likely presentation/renderer or transition issue only as candidate, not established. Native headless camera aspect differs, GPU/Web compositor not replicated.",
+  "actual_native_same_model": true,
+  "actual_native_tick_bracket": [
+    57,
+    73
+  ],
+  "actual_prior_r197_web_grove_states": [
+    {
+      "grove_bounds": [
+        {
+          "actual_native_grove_aabb": [
+            -1.37962698936462,
+            -1.19209289550781e-07,
+            -1.46160507202148,
+            2.72898626327515,
+            3.30000019073486,
+            2.91275930404663
+          ],
+          "id": 1
+        }
+      ],
+      "latest_atomic_full_mount": {
+        "actual_duration_usec": 200,
+        "actual_native_process_frame": 60,
+        "actual_native_tick": 43,
+        "completed": true,
+        "generation": 1,
+        "operation": "grove_atomic_full_mount"
+      },
+      "phase": "opening_capture_pre"
+    },
+    {
+      "grove_bounds": [
+        {
+          "actual_native_grove_aabb": [
+            -1.37962698936462,
+            -1.19209289550781e-07,
+            -1.46160507202148,
+            2.72898626327515,
+            3.30000019073486,
+            2.91275930404663
+          ],
+          "id": 1
+        },
+        {
+          "actual_native_grove_aabb": [
+            -1.47420740127563,
+            -1.19209289550781e-07,
+            -1.59186959266663,
+            2.90143632888794,
+            3.30000019073486,
+            2.95259070396423
+          ],
+          "id": 4
+        }
+      ],
+      "latest_atomic_full_mount": {
+        "actual_duration_usec": 200,
+        "actual_native_process_frame": 73,
+        "actual_native_tick": 59,
+        "completed": true,
+        "generation": 1,
+        "operation": "grove_atomic_full_mount"
+      },
+      "phase": "opening_capture_post"
+    }
+  ],
+  "actual_prior_r197_web_receipt_sha256": "0eeadcbc5f5032232fc3883a206994c9d1ee1fbd31ebfa83b00546efa28bd65d",
+  "actual_source_receipt_sha256": "88c6399a3b85aeffb3b2cab577f619f5c83cd52971fc1392c4f76025d17e81f3",
+  "archived_web_camera_projection_method": "Offline orthographic KEEP_HEIGHT normalized CPU projection of recorded actual native world AABBs using exact previously observed browser camera; no new Web render, no GPU or missing Web-frustum nodes claim. Native focus/view differs.",
+  "fixture_source_sha256": "bfa9326aecc1aed1da027ae44245d93e91bf1cf1147523ff5039a2340f5ea783",
+  "pass": true,
+  "public": false,
+  "raw_actual_native_log_sha256": "c950fa01df0d605c47e5102c205af0dce3ad6b357ac429fdcbc3420cb9bb86c4",
+  "schema": "vc-r271-actual-native-world-bound-diagnostic-receipt/1"
+}

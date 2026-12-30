@@ -1,0 +1,26 @@
+--- a/frontier_r158_native_title_modes.gd
++++ b/frontier_r158_native_title_modes.gd
+@@ -34,6 +34,13 @@
+ 	for row:Variant in admitted:
+ 		if not row is Dictionary or not row.get("count") is int or not EXPECTED.has(row.count) or out.has(row.count):return {}
+ 		var expected:Dictionary=EXPECTED[row.count]
++		# Only exact source router + sealed private Web mode can present the
++		# alternate balanced identity. Never accept a user-defined alias.
++		if row.count==6 and OS.has_feature("web"):
++			if not route.has_method("r272_private_six_requested") or not route.r272_private_six_requested():return {}
++			expected=expected.duplicate(true)
++			expected["geometry"]="v218_parallel_fronts_equal_service_geometry_v1"
++			expected["identity"]="v218_parallel_fronts_equal_service_model_v1"
+ 		for key:String in expected:
+ 			if row.get(key)!=expected[key]:return {}
+ 		if not ResourceLoader.exists(row.scene) or not row.get("detail") is String:return {}
+@@ -94,7 +101,8 @@
+ 	var label:String=EXPECTED[chosen].label
+ 	t.title_new.name="NewSpacingFour" if chosen==4 else "R158StartNativeMatch"+str(chosen)
+ 	t.title_new.text="開始 "+label
+-	t.mode_name.text=("平行前線" if chosen==6 else "木材前線")+"  ·  "+label
++	var six_name:String="均衡鐵礦前線（私人）" if chosen==6 and rows[chosen].geometry=="v218_parallel_fronts_equal_service_geometry_v1" else "平行前線"
++	t.mode_name.text=(six_name if chosen==6 else "木材前線")+"  ·  "+label
+ 	t.mode_meta.text=("%d 格 · %d 名電腦 · "%[rows[chosen].width,chosen-1])+("手動存檔" if chosen==4 else "不儲存")
+ 	t.mode_meta.tooltip_text=rows[chosen].detail
+ 	t.records_button.text="四人存檔"

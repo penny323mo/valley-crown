@@ -1,0 +1,104 @@
+{
+  "actual_export": false,
+  "actual_import": false,
+  "actual_runtime": false,
+  "base": "/workspace/scratch/539b1a9434de/vc-r276-integrated-private-source/project",
+  "base_actual_import_receipt_sha256": "d0d20b0481164890a7f1a91ac210a8dcdde55635eaf937e8b85ffc55eb46b953",
+  "base_full_files_sha256": "c9cc6d727cd26a61be747d341126f7a84635b51bcfa6e9a7c1fa26e9e697e7af",
+  "base_import_files_sha256": "e272b51df9ef4475ebbf206157c25b62be36af3b2a9533a8d26e0ab70fe3c5d2",
+  "base_source_files_sha256": "5823b2ef0ec163b211463f8d4a0f913478639f2355acaaf3797a686f9aa91d37",
+  "base_source_receipt_sha256": "c115a834f776ff2f4c2448fd7348422d8c5e2f70895f3a49a7d9699931fbb353",
+  "changed_source": {
+    "export_presets.cfg": {
+      "after": "4c883a934370e794db02d7ec75a9a51c1defee737d24e3581488d416db4ffaa1",
+      "before": "586967cfa147051fa298ca3db4e604d48200596b07868b8f52e26bb45666140f",
+      "bytes": 4640,
+      "exact_forward_inverse_restores_actual_r276": true,
+      "from": "vc-r272-reviewed-six-web-over-r276-prep/export_presets.cfg",
+      "patch_sha256": "90a3d4b8049ca6ce9837a13d3dfcfe4cfc150c2802b9ff7139cb0f8b56ffb6f2"
+    },
+    "frontier_r121_native_match_router.gd": {
+      "after": "b854d2a7d40a3efe47b0b71ddf90c57e04e50e444839a07a1e669f6daea47b83",
+      "before": "cb65e4b95f4d6c32bb17767033dd96958e4853bed95138378a53b8195832629e",
+      "bytes": 22971,
+      "exact_forward_inverse_restores_actual_r276": true,
+      "from": "vc-r272-reviewed-six-web-over-r276-prep/frontier_r121_native_match_router.gd",
+      "patch_sha256": "3956e22d208b4a92448b65c9202e0f8b8e4221776dac2d55bb18fe65491b97d6"
+    },
+    "frontier_r158_native_title_modes.gd": {
+      "after": "caf5b01b739c56987f9570af7b31dfc94b1541e013f8425baf06f43b2fa37a55",
+      "before": "d9ffce8dc5da76eb7d01b7809e88314b76b2fb3d8025e090dbc0f08ec81d77b0",
+      "bytes": 9023,
+      "exact_forward_inverse_restores_actual_r276": true,
+      "from": "vc-r272-reviewed-six-web-over-r276-prep/frontier_r158_native_title_modes.gd",
+      "patch_sha256": "92949fe8ef4556949b591f2a1d8a8a944845a07b5ce90dc7dd597c0468ed2e16"
+    },
+    "frontier_r46_parallel_fronts_private.gd": {
+      "after": "78ce11682553ab690124ef5f7fe986d2b13fbbc03f7b4f5132d86362bd548697",
+      "before": "75d6b4d79eb794ad40f92e3d5e2e04e6c5d03f95092c6d3a12d0a3a559a590cc",
+      "bytes": 1321,
+      "exact_forward_inverse_restores_actual_r276": true,
+      "from": "vc-r272-reviewed-six-web-over-r276-prep/frontier_r46_parallel_fronts_private.gd",
+      "patch_sha256": "f5cbeef584d7199d3406a4beb0be58090069c7720f388227da5c749b98dd1fd1"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "f6adb39c3c289fe2d5778e5c17555a9794e0bd79a11c4bee44ac2cc02521e189",
+      "before": "90c18a33b498bb24265f107f9bc5b3a5b3f442e6d016779b60d58f621f3230ef",
+      "bytes": 27739,
+      "exact_forward_inverse_restores_actual_r276": true,
+      "from": "vc-r272-reviewed-six-web-over-r276-prep/frontier_r46_parallel_fronts_view.gd",
+      "patch_sha256": "4bcd03f870a2124de3ffd937522097aaa29897d976a129c99fe01fa7ff7c9446"
+    },
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": {
+      "after": "47b99e69e76f259a3a64e99733187153652745e03929f0aed25c24fa5b2c2f23",
+      "before": "fd05f957fd6c5b715d0abb098571b118232dcb4ca1bcb5b21c19558baa3894bd",
+      "bytes": 11031,
+      "exact_forward_inverse_restores_actual_r276": true,
+      "from": "vc-r272-reviewed-six-web-over-r276-prep/frontier_v45_civic_parallel_fronts_geometry_candidate.gd",
+      "patch_sha256": "d9140484239335e4ced2fb05e9108bb352076c2cec9480deaaf59f27b84ccd82"
+    },
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": {
+      "after": "491ada4d0490270dc7cd57507c5d803107165471b589ea79d6700b7fb934d046",
+      "before": "ddb7eae015f427b13baeab450c44f5803439dc02976aeb124a85bc6f36b7d840",
+      "bytes": 13388,
+      "exact_forward_inverse_restores_actual_r276": true,
+      "from": "vc-r272-reviewed-six-web-over-r276-prep/frontier_v45_civic_parallel_fronts_match_candidate.gd",
+      "patch_sha256": "f9d925ab3c2da2e788120681e5483bb6ce91b54dc3340ec572a72a86fde85705"
+    }
+  },
+  "component_receipt_pins": {
+    "vc-r272-private-balanced-six-web-prep/source-receipt.json": "00bd051fc65f834b8b7d56be324393313c113ed6022b1e68f705e422cafa9b2e",
+    "vc-r276-integrated-horse-web-understory-prep/source-receipt.json": "47e8377f781aeffdacb444bd5a6e472a61fb3435fd81cfd935c8f56fca0b1c90"
+  },
+  "default_native_admitted": [
+    2,
+    4,
+    6
+  ],
+  "default_private_web_admitted": [
+    2,
+    4
+  ],
+  "exact_r218_raw_manifest": {
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf"
+  },
+  "expected_full_count": 3522,
+  "expected_import_count": 806,
+  "expected_import_files_sha256": "e272b51df9ef4475ebbf206157c25b62be36af3b2a9533a8d26e0ab70fe3c5d2",
+  "expected_pre_import_full_files_sha256": "ecda7b08dc9a6254d26e4625d9a7156e9523ea4370e3b39068d99d0856fde7b6",
+  "expected_source_count": 2626,
+  "expected_source_files_sha256": "adfe86858bfed5957ca7e55a2d5c15ab4c7fb1f3d435ae598c1da153995d740d",
+  "new_immutable_raw": {},
+  "new_imports": [],
+  "new_sidecars": [],
+  "public": false,
+  "schema": "vc-r272-reviewed-balanced-six-web-r276-source-only/1",
+  "six_web_only_argument": "--r272-private-six-balanced-web",
+  "source_only": true,
+  "source_review_findings": [
+    "Missing R218 raw JSON in original Web export include_filter would reject route before title admission; add exact manifest only.",
+    "Confirm mounted native six model, five bots, six keeps and real fog at tick0 before processing, GUI and unhandled release. Inheritance reviewed: synchronous build, no _input/_physics_process/_shortcut_input route in exact six superclass chain; native background pause can hold gameplay safely.",
+    "Completed gate now checks current route epoch and all recorded actual release booleans; Web return failure retains actual paused/end match rather than standalone blocked direct-six title.",
+    "Normal Web 2/4 remains; no change to rule, costs, 2/4 geometry, AI, save policy, horse/understory source or imported image assets."
+  ]
+}

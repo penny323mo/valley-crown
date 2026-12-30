@@ -1,0 +1,49 @@
+{
+  "actual_candidate_import": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "added_notice_path": "art/R280b-BARRACKS-SILHOUETTE-CREDITS.md",
+  "base_actual_full_ledger_sha256": "c9cc6d727cd26a61be747d341126f7a84635b51bcfa6e9a7c1fa26e9e697e7af",
+  "base_actual_import_receipt_sha256": "d0d20b0481164890a7f1a91ac210a8dcdde55635eaf937e8b85ffc55eb46b953",
+  "base_actual_source_ledger_sha256": "5823b2ef0ec163b211463f8d4a0f913478639f2355acaaf3797a686f9aa91d37",
+  "base_full_entries": 3522,
+  "base_source_entries": 2626,
+  "candidate_full_entries": 3523,
+  "candidate_full_ledger_sha256": "8e959dcda3ba53ed3c5296bb8d43ddc6b1b59eeca6b58e410ced07215dbc5cff",
+  "candidate_no_clone_export_push": true,
+  "candidate_source_entries": 2627,
+  "candidate_source_ledger_sha256": "1d22203ec381e5e752679891ebe6e88eb893a503c1059613849799a13e8178ca",
+  "changed_existing_paths": 3,
+  "forward_inverse_exact_changed_path_bytes": true,
+  "masonry_additional_flags": [
+    "--r126-native-quality-private",
+    "--r263-original-fort-masonry-private"
+  ],
+  "modified": {
+    "art/R280b-BARRACKS-SILHOUETTE-CREDITS.md": {
+      "base_sha256": null,
+      "candidate_sha256": "297fe93a1e5daeb1da29b1fe93f9e7dddd01d73ab82bc02c1ffbe5ca6317ba4d"
+    },
+    "frontier_compact_production_architecture.gd": {
+      "base_sha256": "1b9a6e766660b6ce469df11a6f25bca0d8c32a9226ed6e916dd6138bdd707e22",
+      "candidate_sha256": "787110a7eb7911d1bd44fdfc6a374ccaf7d7b2341e9fa9e3a916090d7298d7b0"
+    },
+    "frontier_r184_native_barracks_portal.gd": {
+      "base_sha256": "ff08df30897f70e8ee02676872222a919210b3f62206250e4eee7a61050003cb",
+      "candidate_sha256": "0be93fb26da269028fb3fafc5e2d12e0d31a43866f6a45ed2edeb448779c22cc"
+    },
+    "frontier_r82_native_architecture.gd": {
+      "base_sha256": "7fdd1cfbbaf61466ddc72caa97894c96c82bdfcf2444ad64ebcda7338b6f9278",
+      "candidate_sha256": "7011c3e122ed10f757b779ba1f1fb30d4c320998872d764f1a1f4a6484ea172d"
+    }
+  },
+  "optional_independent_flags": [
+    "--r280-native-paid-barracks-masonry-private",
+    "--r280b-native-barracks-silhouette-private"
+  ],
+  "resident_changed_base_paths_rechecked": true,
+  "schema": "vc-r282-source-only-composition/1",
+  "source_only": true,
+  "source_patch_sha256": "8fe4022b4a72283838b529eb260e7c6dc150ecaea40ea7c36b3bb3d34190c0a6",
+  "unchanged_import_entries": 806
+}

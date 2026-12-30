@@ -1,0 +1,171 @@
+--- a/frontier_r82_native_architecture.gd
++++ b/frontier_r82_native_architecture.gd
+@@ -305,13 +305,47 @@
+ 			return ok or R198_CASTLE_MAP_PINS.has(key)
+ 	return true
+ 
++# R280: reuse already verified live originals, never decode a duplicate.
++# Only explicit private candidate; normal R82/R184 routes remain unchanged.
++func r280_requested()->bool:
++	return "--r280-native-paid-barracks-masonry-private" in OS.get_cmdline_user_args()
++
++func r280_ready(v)->bool:
++	if not r280_requested() or not v.r78_detailed_keep.r263_committed:return false
++	var pins:Dictionary=v.r78_detailed_keep.R263_MAPS
++	for role:String in ["normal","arm"]:
++		var t:Texture2D=v.r78_detailed_keep.r263_textures.get(role)
++		if t==null or t.get_size()!=Vector2(2048,2048) or not t.resource_name.contains(str(pins[role].sha)):return false
++		var d:Texture2D=textures.get("r198_dressed_"+role)
++		if d==null or d.get_size()!=Vector2(2048,2048) or not d.resource_name.contains(str(R198_CASTLE_MAP_PINS["r198_dressed_"+role].sha)):return false
++	for band:String in ["stone","dressed"]:
++		var diffuse:Texture2D=textures.get(band+"_diff")
++		if diffuse==null or diffuse.get_size()!=Vector2(2048,2048) or not diffuse.resource_name.contains(str(_r107_pin(band,"diff").sha)):return false
++	textures["r280_stone_normal"]=v.r78_detailed_keep.r263_textures.normal
++	textures["r280_stone_arm"]=v.r78_detailed_keep.r263_textures.arm
++	return true
++
++func r280_keys(band:String)->Array[String]:
++	if band=="stone":return ["stone_diff","r280_stone_normal","r280_stone_arm"]
++	if band=="dressed":return ["dressed_diff","r198_dressed_normal","r198_dressed_arm"]
++	return [band+"_diff",band+"_normal",band+"_arm"]
++
++func r280_own_barracks(v,i:int,rows:Array)->bool:
++	if i<0 or v.sim.sites[i].owner!=v.seat or v.sim.sites[i].kind!="barracks":return false
++	var counts:Dictionary={}
++	for row:Dictionary in rows:
++		if row.role in ["Stone","Stone_Trim"]:counts[row.role]=row.triangles
++	return counts=={"Stone":592,"Stone_Trim":408}
++
+ func _r198_receipt_pin(key:String,band:String,role:String)->Dictionary:
++	if key=="r280_stone_normal":return {"sha":"86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f","size":2048}
++	if key=="r280_stone_arm":return {"sha":"41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de","size":2048}
+ 	return R198_CASTLE_MAP_PINS[key] if R198_CASTLE_MAP_PINS.has(key) else _r107_pin(band,role)
+ 
+-func _apply(i:int,rows:Array)->bool:
++func _apply(i:int,rows:Array,r280:bool=false)->bool:
+ 	for row:Dictionary in rows:
+ 		var band:String=row.band
+-		var keys:Array[String]=_r198_castle_keys(band) if i==-1 else [band+"_diff",band+"_normal",band+"_arm"]
++		var keys:Array[String]=_r198_castle_keys(band) if i==-1 else r280_keys(band) if r280 and row.role in ["Stone","Stone_Trim"] else [band+"_diff",band+"_normal",band+"_arm"]
+ 		if not keys.all(func(k):return textures.has(k)):return false
+ 		row["r198_texture_keys"]=keys
+ 		if i==-1:
+@@ -321,6 +355,7 @@
+ 			row["native_uv_repeats_before"]=repeat
+ 			row["r93_uv_scale"]=.20 if band=="dressed" else .18
+ 		var cache_key:String=str(row.old.get_instance_id())+":"+band+(":castle" if i==-1 else ":hall")
++		if r280 and row.role in ["Stone","Stone_Trim"]:cache_key+=":r280-original-2k"
+ 		if row.has("r107_uv_scale"):cache_key+=":granary:"+str(row.r107_uv_scale)
+ 		if row.has("r109_house_uv_scale"):cache_key+=":warden_house:"+str(row.r109_house_uv_scale)
+ 		if not material_cache.has(cache_key):
+@@ -404,6 +439,24 @@
+ 				return
+ 	# Private original 2K main masonry, one existing architecture operation.
+ 	if v.r78_detailed_keep.r263_tick(v):return
++	# Upgrade an earlier paid completed visible hall once its original maps
++	# become available. Copy row dictionaries; never mutate old receipt rows.
++	if r280_ready(v):
++		for key:Variant in bound:
++			var id:int=int(key)
++			if id<0 or not r280_own_barracks(v,id,bound[id]) or _eligible(v,id)==null or errors.has(id):continue
++			var old_rows:Array=bound[id]
++			if old_rows.any(func(r):return r.r198_texture_keys.has("r280_stone_normal")):continue
++			var next_rows:Array=[]
++			var valid:=true
++			for row:Dictionary in old_rows:
++				if not is_instance_valid(row.mesh) or row.mesh.get_active_material(row.slot)!=row.material:valid=false;break
++				next_rows.append(row.duplicate())
++			if not valid:continue
++			if not _apply(id,next_rows,true):
++				for old:Dictionary in old_rows:old.mesh.set_surface_override_material(old.slot,old.material)
++				errors[id]="R280 exact paid body upgrade held; prior materials restored"
++			return
+ 	# A single candidate per refresh. Old scene stays rendered until all
+ 	# candidate-band assets match and native material assignment is atomic.
+ 	for key in v.facilities.keys():
+@@ -418,7 +471,7 @@
+ 			if not _band_ready(band):
+ 				if not (_r107_shared_stone(v) if band=="stone" else _r109_shared_daub(v) if band=="daub" else _load_one(band)):errors[i]="exact "+band+" resource unavailable"
+ 				return
+-		if not _apply(i,rows):errors[i]="native material override mismatch"
++		if not _apply(i,rows,r280_own_barracks(v,i,rows) and r280_ready(v)):errors[i]="native material override mismatch"
+ 		return
+ 	next_probe=v.sim.ticks+13
+ 
+--- a/frontier_r184_native_barracks_portal.gd
++++ b/frontier_r184_native_barracks_portal.gd
+@@ -69,17 +69,18 @@
+    rows.append({"node":n,"slot":slot,"role":src.resource_name,"band":BANDS[role_index],"triangles":tris,"mesh":n.mesh,"pose":n.transform,"old_override":n.get_surface_override_material(slot),"old":n.get_active_material(slot)})
+   if seen.size()!=2:return []
+  return rows if rows.size()==6 else []
+-func _material(v,row:Dictionary)->StandardMaterial3D:
++func _material(v,row:Dictionary,original:bool=false)->StandardMaterial3D:
+  var old:StandardMaterial3D=row.old
+  var band:String=row.band
+- var key:String=str(old.get_instance_id())+":"+band
++ var key:String=str(old.get_instance_id())+":"+band+(":r280-original-2k" if original else "")
+  if cache.has(key):return cache[key]
+  var source=v.r82_native_architecture.textures
++ var keys:Array[String]=v.r82_native_architecture.r280_keys(band) if original else [band+"_diff",band+"_normal",band+"_arm"]
+  var m:=old.duplicate() as StandardMaterial3D
+  if m==null:return null
+- m.albedo_texture=source[band+"_diff"]
+- m.normal_texture=source[band+"_normal"];m.normal_enabled=true
+- m.roughness_texture=source[band+"_arm"];m.ao_texture=source[band+"_arm"]
++ m.albedo_texture=source[keys[0]]
++ m.normal_texture=source[keys[1]];m.normal_enabled=true
++ m.roughness_texture=source[keys[2]];m.ao_texture=source[keys[2]]
+  m.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+  m.ao_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED;m.ao_enabled=true
+  m.metallic=0.;m.metallic_texture=null;m.roughness=1.
+@@ -94,13 +95,19 @@
+  if cache.size()>=12:cache.clear()
+  cache[key]=m
+  return m
++func _r280_body_ready(v,id:int)->bool:
++ var architecture=v.r82_native_architecture
++ return architecture.r280_ready(v) and architecture.bound.has(id) and architecture.bound[id].any(func(r):return r.r198_texture_keys.has("r280_stone_normal"))
+ func _bind(v,id:int,h:Node3D)->bool:
+  var rows:=_candidate(v,h)
++ return _assign(v,id,rows,_r280_body_ready(v,id))
++func _assign(v,id:int,rows:Array,original:bool)->bool:
+  if rows.is_empty():return false
+  for row:Dictionary in rows:
+-  var m:=_material(v,row)
++  var m:=_material(v,row,original)
+   if m==null:return false
+   row["mat"]=m
++  row["r280_original"]=original
+  for row:Dictionary in rows:row.node.set_surface_override_material(row.slot,row.mat)
+  for row:Dictionary in rows:
+   var n:MeshInstance3D=row.node
+@@ -122,6 +129,18 @@
+     var n:MeshInstance3D=row.node
+     if not is_instance_valid(n) or n.get_parent()!=h or n.mesh!=row.mesh or n.transform!=row.pose or n.get_active_material(row.slot)!=row.mat:same=false;break
+   if not same:_restore(id)
++ # Existing live portal can follow its upgraded exact paid main body.
++ # Copy receipt rows, restoring old active mats if atomic assignment fails.
++ if _maps(v):
++  for id:int in bound.keys():
++   if held.has(id) or bound[id][0].get("r280_original",false) or not _r280_body_ready(v,id):continue
++   var original_rows:Array=bound[id]
++   var rows:Array=[]
++   for row:Dictionary in original_rows:rows.append(row.duplicate())
++   if not _assign(v,id,rows,true):
++    for old:Dictionary in original_rows:old.node.set_surface_override_material(old.slot,old.mat)
++    held[id]="R280 exact portal upgrade held; prior materials restored"
++   return
+  if bound.size()>=MAX_ACTIVE or not _maps(v):return
+  var frame:int=Engine.get_process_frames()
+  if frame==last_frame:return
+@@ -147,7 +166,8 @@
+    for row:Dictionary in bound[id]:
+     var n:MeshInstance3D=row.node;var m:StandardMaterial3D=row.mat
+     var band:String=row.band;var source=v.r82_native_architecture.textures
+-    if not is_instance_valid(n) or n.get_parent()!=h or n.mesh!=row.mesh or n.transform!=row.pose or n.get_active_material(row.slot)!=m or m.albedo_texture!=source[band+"_diff"] or m.normal_texture!=source[band+"_normal"] or m.roughness_texture!=source[band+"_arm"] or m.ao_texture!=m.roughness_texture:continue
+-    roles.append({"node":str(n.name),"role":row.role,"actual_same_source_geometry_pose":true,"triangles":row.triangles,"actual_old_pixels":[512,512,512],"actual_map_pixels":[m.albedo_texture.get_width(),m.normal_texture.get_width(),m.ao_texture.get_width()],"actual_world_triplanar":m.uv1_triplanar and m.uv1_world_triplanar,"actual_repeats_per_native_m":m.uv1_scale.x,"actual_diffuse_sha256":v.r82_native_architecture._r107_pin(band,"diff").sha})
++    var keys:Array[String]=v.r82_native_architecture.r280_keys(band) if row.get("r280_original",false) else [band+"_diff",band+"_normal",band+"_arm"]
++    if not is_instance_valid(n) or n.get_parent()!=h or n.mesh!=row.mesh or n.transform!=row.pose or n.get_active_material(row.slot)!=m or m.albedo_texture!=source[keys[0]] or m.normal_texture!=source[keys[1]] or m.roughness_texture!=source[keys[2]] or m.ao_texture!=m.roughness_texture:continue
++    roles.append({"node":str(n.name),"role":row.role,"actual_same_source_geometry_pose":true,"triangles":row.triangles,"actual_old_pixels":[512,512,512],"actual_map_pixels":[m.albedo_texture.get_width(),m.normal_texture.get_width(),m.ao_texture.get_width()],"actual_world_triplanar":m.uv1_triplanar and m.uv1_world_triplanar,"actual_repeats_per_native_m":m.uv1_scale.x,"actual_diffuse_sha256":v.r82_native_architecture._r198_receipt_pin(keys[0],band,"diff").sha,"actual_normal_sha256":v.r82_native_architecture._r198_receipt_pin(keys[1],band,"normal").sha,"actual_arm_sha256":v.r82_native_architecture._r198_receipt_pin(keys[2],band,"arm").sha,"r280_original_aux":row.get("r280_original",false)})
+    if roles.size()==6:actual.append({"site":id,"actual_same_native_paid_holder":true,"actual_entry_roles":roles,"actual_total_triangles":2252})
+  return {"schema":PROFILE,"actual_current_barracks_portals":actual,"max_current":MAX_ACTIVE,"actual_shared_existing_native_texture_cache":not actual.is_empty(),"new_geometry_or_query":false,"actual_raster_verified":false,"phone_verified":false,"held_current_candidates":held.size()}

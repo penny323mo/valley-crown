@@ -1,0 +1,31 @@
+{
+  "actual_fix_raster_verified": false,
+  "actual_offending_gpu_draw_proven": false,
+  "actual_r271_diagnosis_receipt_sha256": "ff521ecbb185a2305f0a525ae1d5cc8265fc7e4710a8a28988237eced37be049",
+  "actual_raster": false,
+  "actual_runtime": false,
+  "actual_source_original_shrub_sha256": "c25bee09daf2fc5750118519026ae720fa4c1dfa9e06bb96ece86d8ef176ba76",
+  "bounded_drawcall_upper_opaque_two_surfaces": 48,
+  "bounded_geometry_triangles": 9216,
+  "bounded_regular_instances": 24,
+  "exact_actual_base_import_sha256": "df40c0e5947a79351424e312fdf2b26865cd4f638f2c044b59f48f6ebbf01a6d",
+  "exact_actual_base_source_sha256": "dc36974aadee2cabc2c2695d8a9529fb4bbf43bbc7f81184f8b6e00a64e18921",
+  "existing_native_map_camera_model_sources_unchanged": true,
+  "existing_r149_r200_resource_forest_sha256": "6586a1cb42bb30531c8cc13b84af24953a991a5ca0759cb9e47ee534a783eee8",
+  "native_proof_flag": "--r272-native-safe-understory-private",
+  "new_mesh_geometry": false,
+  "new_source_uid": false,
+  "new_texture_bytes": 0,
+  "public": false,
+  "schema": "vc-r272-web-foliage-obstruction-safe-regular-understory-source/1",
+  "scope": "Web-only conservative ordinary shared-MeshInstance3D pool eliminates suspect R207 partially populated MultiMesh. Existing placement/fog/road/actor/stock/yard/no collision gates preserved. Height and actual projected camera-depth/AABB bound, max60 logical px; reject unsafe decorative row, never touch resource trees. Native non-Web path unchanged unless explicit proof flag. Root cause remains uncertain; actual raster qualification required. No clone/import/runtime/export/push.",
+  "source_changes": {
+    "frontier_r178_native_meadow_understory.gd": {
+      "after": "70901774ff1620eed7447490bdbb6a353b0d2e7dc6e4af09f13bbafcefa9b3f3",
+      "before": "83718aa790604670e7b435bf90442584bade77605b609840a2d85c4726f7f178",
+      "forward_inverse_exact": true,
+      "patch": "ddcc3e15335c7c8d2bb1a6850791da3d0ee2cbf1b929516ec14f037459d1e584"
+    }
+  },
+  "web_safe_path_default": true
+}

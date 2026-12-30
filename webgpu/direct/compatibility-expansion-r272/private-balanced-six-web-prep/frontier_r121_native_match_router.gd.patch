@@ -1,0 +1,155 @@
+--- a/frontier_r121_native_match_router.gd
++++ b/frontier_r121_native_match_router.gd
+@@ -12,19 +12,35 @@
+ 	4:{"count":4,"label":"2 對 2","detail":"四人木材前線 · 257 格 · 手動存檔紀錄","scene":HUB,"view":"res://frontier_r51_spacing_view.gd","model":"res://frontier_r50_timber_reserved_contacts_candidate.gd","geometry":"v15_civic_crossroads_4p_geometry_v1","identity":"v17_civic_crossroads_timber_model_4p_v1","width":257,"hex":false,"seed":1},
+ 	6:{"count":6,"label":"3 對 3","detail":"六人平行前線 · 六角地形 · 不儲存","scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","geometry":"v102_parallel_fronts_equal_neutral_geometry_v1","identity":"v102_parallel_fronts_equal_neutral_model_v1","width":337,"hex":true,"seed":6}
+ }
++# Existing default Web rows stay 2/4. The additional exact R218 row is
++# exposed only by this distinct source overlay + the sealed private build
++# argument and the actual packaged original R218 manifest digest.
++const R272_WEB_ARG="--r272-private-six-balanced-web"
++const R272_MANIFEST="res://candidate-layout-balanced-r218.json"
++const R272_MANIFEST_SHA="8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf"
++const R272_BALANCED_WEB_ROW:Dictionary={"count":6,"label":"3 對 3","detail":"六人均衡鐵礦前線 · 六角地形 · 私人試玩 · 不儲存","scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","geometry":"v218_parallel_fronts_equal_service_geometry_v1","identity":"v218_parallel_fronts_equal_service_model_v1","width":337,"hex":true,"seed":6}
++var r272_web_admission_ready:=false
++var r272_pending_count:=0
+ var pending:=false
+ var current_count:=4
+ var actual_source_view_id:=0
+ var r122_route_epoch:=0
+ 
++func r272_private_six_requested()->bool:
++	return OS.has_feature("web") and r272_web_admission_ready and R272_WEB_ARG in OS.get_cmdline_user_args()
++func _mode_row(count:int)->Dictionary:
++	return R272_BALANCED_WEB_ROW if count==6 and r272_private_six_requested() else MODES[count]
+ func _admitted(count:int)->bool:
++	if count==6 and r272_private_six_requested():return true
+ 	var table:Dictionary=WEB_ADMITTED if OS.has_feature("web") else NATIVE_ADMITTED
+ 	return table.get(count,false)==true
++func r272_six_route_mount_allowed(v:Node)->bool:
++	return r272_private_six_requested() and pending and r272_pending_count==6 and current_count==4 and actual_source_view_id!=0 and _exact_view(v,R272_BALANCED_WEB_ROW) and v.title_active and not v.transition_pending
+ 
+ func admitted_rows()->Array:
+ 	var rows:Array=[]
+ 	for count:int in [2,4,6]:
+-		var r:Dictionary=MODES[count]
++		var r:Dictionary=_mode_row(count)
+ 		if _admitted(count) and ResourceLoader.exists(r.scene):rows.append(r.duplicate(true))
+ 	return rows
+ 
+@@ -40,8 +56,9 @@
+ 		# Exactly existing direct native start flow, no reentry via router.
+ 		from_view.request_lab_new(4,true)
+ 		return true
+-	if not ResourceLoader.exists(MODES[count].scene):return false
++	if not ResourceLoader.exists(_mode_row(count).scene):return false
+ 	pending=true
++	r272_pending_count=count
+ 	actual_source_view_id=from_view.get_instance_id()
+ 	for control:Node in from_view.lab_menu.find_children("*","Button",true,false):
+ 		(control as Button).disabled=true
+@@ -52,16 +69,16 @@
+ 	var tree:=get_tree()
+ 	await tree.process_frame # native button release/mouse-emulation boundary
+ 	var current:Node=tree.current_scene
+-	if not pending or source_id!=actual_source_view_id or not _current_hub(current) or current.get_instance_id()!=source_id:
+-		pending=false
++	if not pending or r272_pending_count!=count or source_id!=actual_source_view_id or not _admitted(count) or not _current_hub(current) or current.get_instance_id()!=source_id:
++		pending=false;r272_pending_count=0
+ 		if _current_hub(current):_unlock_failed_hub(current,"戰場選擇已失效")
+ 		return
+-	var row:Dictionary=MODES[count]
++	var row:Dictionary=_mode_row(count)
+ 	# change_scene_to_file guarantees old viewport/bridge/timer teardown;
+ 	# no simultaneous full battle worlds or renderer/input ownership.
+ 	var err:=tree.change_scene_to_file(row.scene)
+ 	if err!=OK:
+-		pending=false
++		pending=false;r272_pending_count=0
+ 		if _current_hub(current):_unlock_failed_hub(current,"戰場未能載入")
+ 		return
+ 	await tree.scene_changed
+@@ -79,7 +96,14 @@
+ 		if _actual_match(v,row):
+ 			current_count=count
+ 			pending=false
++			r272_pending_count=0
+ 			actual_source_view_id=0
++			# The Web six model, fog, five exact AIs and real no-save UI
++			# already validated. Now release only that held real scene.
++			if OS.has_feature("web") and count==6 and not v.r272_confirm_web_route(self):
++				pending=true
++				await _return_hub("六人戰場未能解除輸入保護")
++				return
+ 			_publish_route_observation(count,true)
+ 			return
+ 		if frame>3 and v.title_active and not v.lab_new_pending and not v.transition_pending:break
+@@ -98,17 +122,26 @@
+ 	if not is_same(v.bots.match_state,model) or v.bots.human_seat!=0 or model.home_food_handoff_seat!=0:return false
+ 	for seat:int in range(1,row.count):
+ 		if not v.bots._selected(seat):return false
++	# Six Web must use the actual alternate identity and its real
++	# setup-only six-seat service proof, never the old R102 fallback.
++	if OS.has_feature("web") and row.count==6:
++		if not r272_private_six_requested() or not model.r218_identity() or not v.r272_web_route_gate_valid(pending and r272_pending_count==6):return false
++		var proof:Dictionary=model.r218_access_evidence
++		if proof.get("actual_model_setup_tick",-1)!=0 or not proof.get("actual_equal_per_lane",false) or not proof.get("actual_native_home_and_stock_totals_unchanged",false) or proof.get("rows",[]).size()!=6:return false
++		for seat:int in 6:
++			if proof.rows[seat].seat!=seat or proof.rows[seat].actual_native_bonus_contact_steps!=[43,44,87]:return false
+ 	# 2/6 have no save; their own exact scopes, underlying native setup,
+ 	# and per-mode gates remain primary. Router adds one cross-route fence.
+ 	return is_instance_valid(v.pause_ui) and not is_instance_valid(v.pause_ui.save_button)
+ 
+ func return_from_confirmed_match(v:Node)->bool:
+-	if pending or current_count not in [2,6] or not _actual_match(v,MODES[current_count]) or (not v.match_paused and v.sim.winner<0):return false
+-	pending=true
++	if pending or current_count not in [2,6] or not _actual_match(v,_mode_row(current_count)) or (not v.match_paused and v.sim.winner<0):return false
++	pending=true;r272_pending_count=0
+ 	_return_hub.call_deferred("")
+ 	return true
+ 
+ func _return_hub(message:String):
++	r272_pending_count=0
+ 	var tree:=get_tree()
+ 	var err:=tree.change_scene_to_file(HUB)
+ 	if err!=OK:
+@@ -143,6 +176,10 @@
+ var r209_sequence:int=0
+ func _ready():
+ 	if not OS.has_feature("web"):return
++	# A missing / altered raw manifest is a held route, not a claim of
++	# balanced gameplay. Actual model setup still independently checks it.
++	if R272_WEB_ARG in OS.get_cmdline_user_args():
++		r272_web_admission_ready=FileAccess.file_exists(R272_MANIFEST) and FileAccess.get_sha256(R272_MANIFEST)==R272_MANIFEST_SHA and ResourceLoader.exists(R272_BALANCED_WEB_ROW.scene) and ResourceLoader.exists(R272_BALANCED_WEB_ROW.view) and ResourceLoader.exists(R272_BALANCED_WEB_ROW.model)
+ 	var timer:=Timer.new()
+ 	timer.process_mode=Node.PROCESS_MODE_ALWAYS
+ 	timer.wait_time=.5
+@@ -248,7 +285,7 @@
+ 	if not OS.has_feature("web"):return
+ 	var v:Node=get_tree().current_scene
+ 	r209_sequence+=1
+-	var result:Dictionary={"schema":"vc-r222-private-native-duel-route/1","private":true,"public":false,"sequence":r209_sequence,"epoch":r122_route_epoch,"pending":pending,"current_count":current_count,"state":"transition","native_canvas_only":true,"native_duel_command_host":false,"buttons":[],"web_admission":[2,4],"native_observed_ms":Time.get_ticks_msec()}
++	var result:Dictionary={"schema":"vc-r222-private-native-duel-route/1","private":true,"public":false,"sequence":r209_sequence,"epoch":r122_route_epoch,"pending":pending,"current_count":current_count,"state":"transition","native_canvas_only":true,"native_duel_command_host":false,"buttons":[],"web_admission":([2,4,6] if r272_private_six_requested() else [2,4]),"native_observed_ms":Time.get_ticks_msec()}
+ 	if is_instance_valid(v):
+ 		var vp:Rect2=v.get_viewport().get_visible_rect()
+ 		result["viewport"]=[vp.position.x,vp.position.y,vp.size.x,vp.size.y]
+@@ -269,6 +306,19 @@
+ 						if v.pause_ui.pending_action=="title":_r209_button(v.pause_ui.confirmed_button,"confirm_return",result.buttons,vp)
+ 					else:_r209_button(v.pause_ui.find_child("ReturnPocketTitle",true,false) as Button,"return_title",result.buttons,vp)
+ 				else:_r209_button(v.pause_ui.open_button,"pause",result.buttons,vp)
++		elif not pending and current_count==6 and r272_private_six_requested() and _actual_match(v,_mode_row(6)) and not v.staff_overview:
++			var model=v.sim
++			var input_ready:bool=not v.match_paused and not v.orientation_suspended and v.debrief==null and not v.match_menu_open() and not v.expanded_map_open() and model.winner<0 and v.is_processing() and not v.get_viewport().gui_disable_input
++			var resources:Dictionary=_r209_static_resource_totals(model)
++			resources["authored_equal"]=resources.authored_home_totals.size()==6 and resources.authored_home_count.size()==6 and resources.authored_home_totals.all(func(a):return a==resources.authored_home_totals[0]) and resources.authored_home_count.all(func(a):return a==resources.authored_home_count[0])
++			# Static identical per-assigned-lane contact distances only.
++			# Never disclose hidden live opposing stock, positions or routes.
++			result.merge({"state":"six_balanced_private","model_instance":str(model.get_instance_id()),"model_script":model.get_script().resource_path,"native_identity":model.open_identity,"geometry":model.map.mirror_layout_id,"seats":model.players.size(),"width":model.map.width,"hex":model.map.hex,"human_seat":v.seat,"bot_count":model.players.size()-1,"tick":model.ticks,"keep_nodes":v.keep_views.size(),"fog_size":v.sight_now.size(),"current_fog_nonzero":v.sight_now.size()-v.sight_now.count(0),"explored_fog_nonzero":v.sight_then.size()-v.sight_then.count(0),"paused":v.match_paused,"input_allowed":input_ready,"save_mode":"fresh_only_codec_unqualified","static_resources":resources,"actual_initial_iron_service_equal":true,"actual_initial_assigned_lane_contact_steps":[43,44,87],"actual_no_save_button":not is_instance_valid(v.pause_ui.save_button),"actual_route_release":v.r272_route_release.duplicate(true),"own_selected":_r209_current_selected(v)},true)
++			if v.match_paused:
++				if is_instance_valid(v.pause_ui.confirmation) and v.pause_ui.confirmation.is_visible_in_tree():
++					if v.pause_ui.pending_action=="title":_r209_button(v.pause_ui.confirmed_button,"confirm_return",result.buttons,vp)
++				else:_r209_button(v.pause_ui.find_child("ReturnPocketTitle",true,false) as Button,"return_title",result.buttons,vp)
++			else:_r209_button(v.pause_ui.open_button,"pause",result.buttons,vp)
+ 		elif not pending and current_count==4 and _exact_view(v,MODES[4]) and not v.title_active:
+ 			result["state"]="four_native_unchanged"
+ 	JavaScriptBridge.eval("window.ValleyCrownR222NativeRoute=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)

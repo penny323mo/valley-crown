@@ -1,0 +1,80 @@
+--- a/rebuild/frontier_r51_spacing_view.gd
++++ b/rebuild/frontier_r51_spacing_view.gd
+@@ -1084,10 +1084,77 @@
+ 	if practice_guide!=null:practice_guide.note_move(id)
+ 	return true
+ 
++# R281: explain a genuinely rejected exact open-ground command without
++# retrying, probing hidden terrain, changing cost, or moving the chosen cell.
++# For an uncertain/path-dependent failure retain the native generic verdict.
++func r281_open_build_reason(kind:String,cell:Vector2i,workers:Array)->String:
++	if not SpacingScope.active_view(self) or not placement_ui_kind(kind):return ""
++	if not visible_now(cell) or not sim._visible(seat,cell):
++		return "地點目前不可見｜先開視野"
++	var footprint:Array[Vector2i]=sim.site_footprint(kind,cell)
++	if footprint.is_empty() or not footprint.all(func(q):return visible_now(q) and sim._visible(seat,q)):
++		return "地基未完全可見｜先開視野"
++	var eligible:Array=[]
++	for id:int in workers:
++		var actor:Dictionary=sim._actor(seat,id,true)
++		if not actor.is_empty() and actor.mode!="build":eligible.append(actor)
++	if eligible.is_empty():return "需要未在施工嘅村民"
++	var spec:Dictionary=sim._building_spec(kind)
++	if spec.is_empty():return "建築尚未解鎖"
++	var cost:Array=spec.cost
++	var bank:Array=sim.bank(seat)
++	var shortfalls:Array[String]=[]
++	var names:Array[String]=["糧食","木材","鐵礦"]
++	for i:int in range(mini(cost.size(),bank.size())):
++		if i<names.size() and bank[i]<cost[i]:shortfalls.append("%s差%d"%[names[i],cost[i]-bank[i]])
++	if not shortfalls.is_empty():return "資源不足｜"+"、".join(shortfalls)
++	if kind in ["farm","market","watchtower","storehouse"] and sim.players[seat].age<2:return "需要第二時代"
++	if kind=="housing" and sim.housing_count(seat)>=sim.GRAND_MAX_HOUSES:return "房屋已達數量上限"
++	if kind=="farm" and sim.farm_count(seat)>=sim.MAX_FARMS:return "農田已達數量上限"
++	if kind=="market" and sim.market_count(seat)>=1:return "市場已達數量上限"
++	if kind=="watchtower" and sim.watchtower_count(seat)>=sim.WATCHTOWER_MAX:return "瞭望塔已達數量上限"
++	if kind=="storehouse":
++		if sim.storehouse_count(seat)>=sim.STOREHOUSE_MAX:return "倉庫已達數量上限"
++		if not sim._visible_source_near(seat,cell):return "倉庫需靠近自己可見資源"
++		if eligible.all(func(a):return a.cargo>0):return "建倉庫前先交貨"
++	if kind=="woodlot" and not sim.woodlot_available(seat):return "未符合林場解鎖條件"
++	if kind=="siege_workshop" and not sim.siege_workshop_available(seat):return "未符合攻城工場解鎖條件"
++	if sim.map.profile_id in ["spacious","stronghold"] and footprint.any(func(q):return sim.map.artery_cells.has(q)):
++		return "地基覆蓋保留道路｜向旁邊移"
++	if sim.map.distance(cell-sim.players[seat].entry)<=sim.map.yard_radius+1 and not sim._clears_home_drive(sim.players[seat],footprint):
++		return "地基覆蓋主城出入通道"
++	if footprint.any(func(q):return not sim.map.can_walk(q)):
++		return "地基有不可通行地形或資源"
++	if footprint.any(func(q):return not sim._free(q) or sim.live_flag_stock_at(q)):
++		return "地基與現有障礙重疊"
++	for person:Dictionary in sim.people.values():
++		if person.hp>0.0 and person.pos in footprint:
++			if person.seat==seat:return "村民或己方單位擋住地基"
++			return "地基有單位佔用"
++	return ""
++
+ func point(screen:Vector2):
++	var build_kind:String=str(pending)
++	var inspect_failure:bool=SpacingScope.active_view(self) and not staff_overview and not title_active and not match_paused and debrief==null and not rally_mode and construction_retreat_actor<0 and placement_ui_kind(build_kind)
++	var target_cell:=Vector2i.ZERO
++	var workers:Array=[]
++	var site_count:int=0
++	if inspect_failure:
++		target_cell=cell_at(ground_on_screen(screen))
++		workers=picked_units()
++		site_count=sim.sites.size()
++		# Exact reserved pads have separate footprint and rules. Keep their
++		# actual native verdict rather than falsely explaining an open plot.
++		if build_kind in ["barracks","stable"] and target_cell in sim.map.seats[seat].yards:inspect_failure=false
+ 	var before_event:Dictionary=r115_paid_market_witness.before(self,pending,screen)
+ 	super.point(screen)
+ 	r115_paid_market_witness.after(self,before_event)
++	if inspect_failure and sim.sites.size()==site_count and pending==build_kind and placement_ui_feedback.get("state","")=="rejected":
++		var reason:String=r281_open_build_reason(build_kind,target_cell,workers)
++		if not reason.is_empty():
++			status=reason+"。未付款。"
++			placement_ui_feedback["detail"]=status
++			placement_ui_feedback["short"]="未付款｜"+reason
+ func return_to_launch_title():
+ 	if _lab_scope() and sim.winner>=0:_show_lab_menu()
+ # Block all inherited view save/restore entry points, even direct invocation.

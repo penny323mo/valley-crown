@@ -1,0 +1,15 @@
+{
+  "actual_actor_visibility": false,
+  "actual_exit": 130,
+  "actual_exit_reason": "stopped after observed parse error, bounded timeout fallback not needed",
+  "actual_log_sha256": "fe713bcc2dd4f877601949e888ce4ffacb5445edda045af67d6ccbcc7f994504",
+  "actual_native": false,
+  "actual_raster": false,
+  "actual_scene": false,
+  "base_r78_sha256_after": "742d6a513bcea9cb2cdd08783cd62bcfd6860ac74646d5d5dc57793b484d7cd3",
+  "candidate_sha256": "0f9a80c37089c6f2646e050a2c121b89d91e3cd3db6efe59fedda3ce522c72c7",
+  "probe_sha256": "41fe57eb684cd78b28eef0eb45a67ebe21acdcb538ec9b8374e28d38d08f5325",
+  "public": false,
+  "reason": "Existing view static preload could not resolve external resource takeover; attempt stopped after deterministic parser error, no retry. Not an actual direct source parser/import failure; external harness identity method did not qualify.",
+  "schema": "vc-r278-exact-external-override-hold/1"
+}

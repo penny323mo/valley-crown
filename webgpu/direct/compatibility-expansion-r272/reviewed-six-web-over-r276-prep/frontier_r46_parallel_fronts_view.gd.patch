@@ -1,0 +1,137 @@
+--- a/frontier_r46_parallel_fronts_view.gd
++++ b/frontier_r46_parallel_fronts_view.gd
+@@ -86,6 +86,10 @@
+ var web_readback_timer:Timer
+ var r122_native_readback_seq:int=0
+ var last_start:Dictionary={}
++var r272_hold_model:int=0
++var r272_hold_prior_unhandled:=false
++var r272_hold_viewport:Viewport
++var r272_route_release:Dictionary={}
+ var save_busy:bool=false
+ var pocket_busy:bool:
+ 	get:return false
+@@ -109,6 +113,39 @@
+ 	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+ 	return router==null or (not router.pending and router.current_count==4)
+ 
++# Web route only: exact pending router dispatch and actual current view.
++# Native direct R218 retains its original explicit non-Web path.
++func _r272_routed_variant()->bool:
++	if not ParallelScope.Model.r272_web_requested():return false
++	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
++	return is_instance_valid(router) and router.get_script()!=null and router.get_script().resource_path=="res://frontier_r121_native_match_router.gd" and router.has_method("r272_six_route_mount_allowed") and router.r272_six_route_mount_allowed(self)
++func _r272_hold_web_route()->bool:
++	var vp:Viewport=get_viewport()
++	if not ParallelScope.active_view(self) or not sim.r218_identity() or sim.ticks!=0 or is_processing() or vp.gui_disable_input or vp.disable_3d or not is_processing_unhandled_input() or r272_hold_model!=0:return false
++	r272_hold_model=sim.get_instance_id()
++	r272_hold_prior_unhandled=is_processing_unhandled_input()
++	r272_hold_viewport=vp
++	set_process_unhandled_input(false);vp.gui_disable_input=true
++	return true
++func _r272_release_route_hold():
++	if r272_hold_model!=0:
++		if is_instance_valid(r272_hold_viewport):r272_hold_viewport.gui_disable_input=false
++		set_process_unhandled_input(r272_hold_prior_unhandled)
++	r272_hold_model=0;r272_hold_viewport=null
++func r272_web_route_gate_valid(held:bool)->bool:
++	if not ParallelScope.active_view(self) or not sim.r218_identity():return false
++	if held:
++		return r272_hold_model==sim.get_instance_id() and r272_hold_viewport==get_viewport() and get_viewport().gui_disable_input and not is_processing() and not is_processing_unhandled_input() and sim.ticks==0
++	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
++	return is_instance_valid(router) and router.r272_private_six_requested() and not router.pending and router.current_count==6 and r272_hold_model==0 and r272_route_release.get("actual_model_instance","")==str(sim.get_instance_id()) and r272_route_release.get("actual_router_epoch",-1)==router.r122_route_epoch and r272_route_release.get("actual_tick_zero_at_router_release",false) and r272_route_release.get("actual_process_off_before_release",false) and r272_route_release.get("actual_gui_held_before_release",false) and r272_route_release.get("actual_unhandled_input_held_before_release",false) and r272_route_release.get("actual_process_running",false) and r272_route_release.get("actual_input_released",false)
++func r272_confirm_web_route(router:Node)->bool:
++	if router!=get_node_or_null("/root/R121NativeMatchRouter") or not is_instance_valid(router) or not router.r272_private_six_requested() or router.pending or router.current_count!=6 or not r272_web_route_gate_valid(true):return false
++	r272_route_release={"actual_model_instance":str(sim.get_instance_id()),"actual_router_epoch":router.r122_route_epoch,"actual_tick_zero_at_router_release":sim.ticks==0,"actual_process_off_before_release":not is_processing(),"actual_gui_held_before_release":get_viewport().gui_disable_input,"actual_unhandled_input_held_before_release":not is_processing_unhandled_input()}
++	_r272_release_route_hold();set_process(true)
++	r272_route_release["actual_process_running"]=is_processing()
++	r272_route_release["actual_input_released"]=not get_viewport().gui_disable_input and is_processing_unhandled_input()
++	return r272_route_release.actual_process_running and r272_route_release.actual_input_released
++
+ func _lab_scope()->bool:
+ 	return lab_ready and lab_wide and lab_count==6 and ParallelScope.model(sim) and realm_difficulty=="normal"
+ 
+@@ -116,6 +153,7 @@
+ func preview_worker_tap_scope()->bool:return exact_open_pad_fallback_active()
+ 
+ func _show_lab_menu():
++	_r272_release_route_hold();r272_route_release.clear()
+ 	_r142_light_reset_lighting();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+ 	r86_tactical_camera_receipt.clear()
+ 	set_process(false)
+@@ -136,12 +174,15 @@
+ 	var detail:=Label.new();locale.label(detail);detail.text="六人戰場 · 3 對 3\n獨立新戰場，暫不提供儲存或續局";detail.add_theme_font_size_override("font_size",25);detail.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;column.add_child(detail)
+ 	title_new=Button.new();title_new.name="NewParallelFrontsSix";title_new.text="開始六人平行前線";locale.button(title_new);title_new.custom_minimum_size=Vector2(340,100);title_new.add_theme_font_size_override("font_size",28);column.add_child(title_new)
+ 	title_new.pressed.connect(request_lab_new.bind(6,true))
+-	if _r218_direct_variant():heading.text="六人均衡鐵礦前線（私人）";title_new.text="開始均衡鐵礦前線"
+-	lab_status=Label.new();locale.label(lab_status);lab_status.text=("同等鐵礦服務距離｜實際戰局待驗證" if _r218_direct_variant() else "對稱初始路距｜AI 戰略尚未完整驗證");lab_status.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;column.add_child(lab_status)
++	if _r218_direct_variant() or _r272_routed_variant():heading.text="六人均衡鐵礦前線（私人）";title_new.text="開始均衡鐵礦前線"
++	lab_status=Label.new();locale.label(lab_status);lab_status.text=("同等鐵礦服務距離｜實際戰局待驗證" if (_r218_direct_variant() or _r272_routed_variant()) else "對稱初始路距｜AI 戰略尚未完整驗證");lab_status.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;column.add_child(lab_status)
+ 
+ func start_lab(count:int,wide:bool)->bool:
+ 	if count!=6 or not wide or not title_active or transition_pending:return false
+-	var r:=ParallelEntry.start(ParallelScope.R218_PRESET if _r218_direct_variant() else ParallelScope.PRESET,count,session_seed)
++	var routed_web:bool=_r272_routed_variant()
++	# No unadmitted standalone/direct six Web start or fallback to R102.
++	if OS.has_feature("web") and not routed_web:return false
++	var r:=ParallelEntry.start(ParallelScope.R218_PRESET if (_r218_direct_variant() or routed_web) else ParallelScope.PRESET,count,session_seed)
+ 	last_start={"entry":r.get("ok",false),"error":r.get("error",""),"controller":ParallelScope.controller(r.get("model"),r.get("bot")),"precinct":Precinct.ready(),"grand_controls":GrandControls.assets_ready(),"storehouse":StorehouseArt.prepare()}
+ 	if not last_start.entry or not last_start.controller or not last_start.precinct or not last_start.grand_controls or not last_start.storehouse:
+ 		if is_instance_valid(lab_status):lab_status.text="六人地圖未能建立｜未修改存檔"
+@@ -168,6 +209,12 @@
+ 	r142_ground.bind(self)
+ 	r142_keep.bind(self)
+ 	_r142_light_apply_lighting()
++	if routed_web:
++		# Router must confirm the actual alternate model, six keeps,
++		# native five AIs, fog and no-save UI before the game clock/input.
++		if not _r272_hold_web_route():
++			_show_lab_menu();lab_status.text="六人戰場輸入保護未能建立";return false
++		return true
+ 	set_process(true)
+ 	return true
+ 
+@@ -200,7 +247,10 @@
+ 		_finish_parallel_title.call_deferred(sim.get_instance_id())
+ func _finish_parallel_title(model_id:int):
+ 	if ParallelScope.active_view(self) and match_paused and sim.get_instance_id()==model_id:
+-		if not _r122_return_to_shared_title():_show_lab_menu()
++		if not _r122_return_to_shared_title():
++			if OS.has_feature("web") and ParallelScope.Model.r272_web_requested():
++				if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="返回主選單未能核對｜仍在暫停"
++			else:_show_lab_menu()
+ 
+ func _publish_web_readback():
+ 	# Combined native-only route: do not mount old optional Three transport.
+@@ -216,8 +266,9 @@
+ 	var active:=ParallelScope.active_view(self)
+ 	var result:Dictionary={"schema":"vc-r46-parallel-fronts-six-readback/1","viewport":[vp.size.x,vp.size.y],"title":title_active,"transition":transition_pending or lab_new_pending,"buttons":buttons,"active":active,"paused":match_paused if active else false,"tick":sim.ticks if active else -1,"seats":sim.players.size() if active else 0,"keep_nodes":keep_views.size() if active else 0,"fog_size":sight_now.size() if active else 0,"model_bound":active,"mount":last_start,"save_mode":"fresh_only_codec_unqualified"}
+ 	r122_native_readback_seq+=1
+-	var input_ready:bool=active and not match_paused and not orientation_suspended and debrief==null and not match_menu_open() and not expanded_map_open() and sim.winner<0
+-	result.merge({"schema":"vc-r122-six-native-readback/1","profile":ParallelScope.PROFILE,"geometry":ParallelScope.Geometry.CANDIDATE_ID,"model":ParallelScope.Model.PARALLEL_MODEL_ID,"sequence":r122_native_readback_seq,"native_canvas_only":true,"renderer_created":false,"native_draw_lease":false,"input_allowed":input_ready,"native_observed_ms":Time.get_ticks_msec()},true)
++	var active_web:bool=active and ParallelScope.Model.r272_web_requested() and sim.r218_identity()
++	var input_ready:bool=active and r272_hold_model==0 and not match_paused and not orientation_suspended and debrief==null and not match_menu_open() and not expanded_map_open() and sim.winner<0 and is_processing() and not get_viewport().gui_disable_input
++	result.merge({"schema":"vc-r122-six-native-readback/1","profile":("vc-r272-private-six-balanced-web/1" if active_web else ParallelScope.PROFILE),"geometry":(sim.map.mirror_layout_id if active else ""),"model":(sim.open_identity if active else ""),"actual_model_instance":(str(sim.get_instance_id()) if active else ""),"sequence":r122_native_readback_seq,"native_canvas_only":true,"renderer_created":false,"native_draw_lease":false,"input_allowed":input_ready,"native_observed_ms":Time.get_ticks_msec(),"actual_route_release":r272_route_release.duplicate(true)},true)
+ 	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+ 	if router!=null:result["route_epoch"]=router.r122_route_epoch
+ 	if active:
+@@ -231,7 +282,10 @@
+ 	super.set_match_paused(paused,background)
+ 	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="平行前線｜本次不儲存"
+ func return_to_launch_title():
+-	if _lab_scope() and sim.winner>=0 and not _r122_return_to_shared_title():_show_lab_menu()
++	if _lab_scope() and sim.winner>=0 and not _r122_return_to_shared_title():
++		# Web direct six restarts are intentionally prohibited. Preserve the
++		# genuine end-state rather than dropping into an unusable standalone title.
++		if not (OS.has_feature("web") and ParallelScope.Model.r272_web_requested()):_show_lab_menu()
+ # Block all inherited view save/restore entry points, even direct invocation.
+ func restore_lab_text(_text:String)->bool:return false
+ func restore_lab_witness(_w,_count:int,_sha:String)->bool:return false
+@@ -253,6 +307,7 @@
+ func external_viewport_recovery_snapshot()->Dictionary:return {}
+ func external_viewport_resume_from_bridge()->bool:return false
+ func _exit_tree():
++	_r272_release_route_hold()
+ 	_r142_light_reset_lighting();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+ 	if six_render_bridge!=null:
+ 		six_render_bridge.dispose();six_render_bridge=null

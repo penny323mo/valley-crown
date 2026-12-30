@@ -1,0 +1,2158 @@
+{
+  "actual_offending_gpu_draw_proven": false,
+  "bounds_are_projection_calculation_not_pixel_measurement": true,
+  "frames": {
+    "r197_post": {
+      "actual_current_medium_count": 0,
+      "actual_near_groves": [
+        {
+          "actual_cpu_aabb": [
+            -1.37962698936462,
+            -1.19209289550781e-07,
+            -1.46160507202148,
+            2.72898626327515,
+            3.30000019073486,
+            2.91275930404663
+          ],
+          "actual_native_projected_height": 64.61865234375,
+          "id": 1,
+          "projection_calculated_from_actual_bounds_and_camera": {
+            "camera_depth_range": [
+              44.20976383992861,
+              49.364089096439685
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              337.80403867889913,
+              287.4008188565856,
+              110.47338876135791,
+              142.73516174038048
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "actual_cpu_aabb": [
+            -1.47420740127563,
+            -1.19209289550781e-07,
+            -1.59186959266663,
+            2.90143632888794,
+            3.30000019073486,
+            2.95259070396423
+          ],
+          "actual_native_projected_height": 64.6186828613281,
+          "id": 4,
+          "projection_calculated_from_actual_bounds_and_camera": {
+            "camera_depth_range": [
+              54.832689538685784,
+              60.09315552796205
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              449.91066980281875,
+              -9.711772307050126,
+              114.63016126882525,
+              145.67444339560618
+            ],
+            "near": 0.0500000007450581
+          }
+        }
+      ],
+      "actual_tick": 71,
+      "actual_understory_visible_count": 24,
+      "camera": {
+        "basis": [
+          [
+            0.707106828689575,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.499999970197678,
+            0.707106828689575,
+            -0.499999970197678
+          ],
+          [
+            -0.5,
+            0.70710676908493,
+            0.5
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          57.5775680541992,
+          0,
+          -1.30702078342438
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 19.5,
+        "position": [
+          31.4146175384521,
+          37,
+          24.8559303283691
+        ]
+      },
+      "prior_photo_groves": [],
+      "understory_conservative_depth_range": [
+        42.378438554427504,
+        61.57135988079112
+      ],
+      "understory_conservative_projection_max_wh": [
+        40.027808936336896,
+        38.86614950630366
+      ],
+      "understory_per_cell": [
+        {
+          "cell": [
+            85,
+            -2
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              58.98084552854329,
+              60.31208853671591
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              743.2241988195722,
+              37.73365477700182,
+              34.507686754006954,
+              36.86519031809843
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            79,
+            -11
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.3482614185849,
+              61.55969658352589
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              492.6388844902874,
+              3.184510924630274,
+              35.676638168051795,
+              33.5474348571301
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            61,
+            -8
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              51.34606612973625,
+              52.718809905615586
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              240.52326406637124,
+              248.00905048946612,
+              39.91597553737179,
+              38.014442278398974
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            76,
+            -11
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              59.09521606854119,
+              60.1843914182017
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              443.46464249810776,
+              41.2698824635429,
+              31.76707390103303,
+              30.161778635778916
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            55,
+            1
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              45.02011142931668,
+              46.20838925542997
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              297.10278016539246,
+              428.2976115947241,
+              27.51945430658043,
+              32.90615474320134
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            55,
+            -5
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              47.575317252251025,
+              48.82135988079113
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              194.4645713803966,
+              355.9384293592048,
+              30.236537814934678,
+              34.50579533044419
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            55,
+            -8
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              48.8732614185849,
+              50.0846965835259
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              143.110539785733,
+              320.953722753339,
+              35.67663816805174,
+              33.547434857130156
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            76,
+            -14
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.325317252251025,
+              61.57135988079112
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              394.19505406871355,
+              2.8615273273059643,
+              30.236537814934536,
+              34.50579533044433
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            55,
+            -11
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              50.05584552854329,
+              51.38708853671592
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              94.10013008254242,
+              284.88748619933085,
+              34.507686754006784,
+              36.86519031809871
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            52,
+            1
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              43.734826884115705,
+              45.02399930773329
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              243.61242623929098,
+              461.09610049907417,
+              32.344750661375485,
+              35.700158815246425
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            52,
+            -5
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              46.295111429316684,
+              47.48338925542996
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              147.3049181491548,
+              392.9899213915342,
+              27.51945430658043,
+              32.906154743201455
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            52,
+            -8
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              47.6202160685412,
+              48.7093914182017
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              93.93629779355302,
+              359.0390942922518,
+              31.767073901033086,
+              30.161778635779
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            85,
+            1
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              57.7982614185849,
+              59.0096965835259
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              792.2346085227629,
+              73.7998913310098,
+              35.67663816805191,
+              33.54743485713021
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            67,
+            16
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              43.7732614185849,
+              44.9846965835259
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              742.3019878506835,
+              462.1844835660986,
+              35.67663816805168,
+              33.54743485713021
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            70,
+            16
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              44.955172994194484,
+              46.26456040360723
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              789.9336899740155,
+              426.7421029686847,
+              38.49149035700043,
+              36.25995838851486
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            55,
+            -14
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              51.330172994194484,
+              52.639560403607234
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              40.944379892827214,
+              250.20365195273524,
+              38.49149035700037,
+              36.259958388514974
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            64,
+            16
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              42.520216068541195,
+              43.609391418201696
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              693.1277458585037,
+              500.2698551050113,
+              31.7670739010332,
+              30.161778635778887
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            73,
+            16
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              46.24606612973625,
+              47.61880990561559
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              839.7147121313219,
+              389.2398113022257,
+              39.915975537371764,
+              38.014442278398974
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            52,
+            -11
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              48.85031725225102,
+              50.09635988079112
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              44.666709364158805,
+              320.63073915601507,
+              30.23653781493465,
+              34.50579533044419
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            70,
+            -20
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.32011142931668,
+              61.50838925542997
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              197.23753882123412,
+              4.605329156445578,
+              27.519454306580258,
+              32.90615474320134
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            49,
+            1
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              42.378438554427504,
+              43.740704284660275
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              192.57559562641006,
+              496.6334990198253,
+              36.22507886380282,
+              37.724281031635314
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            49,
+            -5
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              45.00982688411571,
+              46.2989993077333
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              93.81456422305342,
+              425.78841029588426,
+              32.34475066137543,
+              35.700158815246425
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            76,
+            16
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              47.45631359836966,
+              48.859813470423205
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              889.3764464153171,
+              354.87356078671064,
+              40.027808936336896,
+              38.86614950630366
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            61,
+            -20
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              56.432649317375905,
+              57.83252978757133
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              41.015022861941475,
+              106.39835450673186,
+              38.752872872014905,
+              38.76591992236081
+            ],
+            "near": 0.0500000007450581
+          }
+        }
+      ]
+    },
+    "r197_pre": {
+      "actual_current_medium_count": 0,
+      "actual_near_groves": [
+        {
+          "actual_cpu_aabb": [
+            -1.37962698936462,
+            -1.19209289550781e-07,
+            -1.46160507202148,
+            2.72898626327515,
+            3.30000019073486,
+            2.91275930404663
+          ],
+          "actual_native_projected_height": 64.61865234375,
+          "id": 1,
+          "projection_calculated_from_actual_bounds_and_camera": {
+            "camera_depth_range": [
+              44.20976383992861,
+              49.364089096439685
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              337.80403867889913,
+              287.4008188565856,
+              110.47338876135791,
+              142.73516174038048
+            ],
+            "near": 0.0500000007450581
+          }
+        }
+      ],
+      "actual_tick": 51,
+      "actual_understory_visible_count": 24,
+      "camera": {
+        "basis": [
+          [
+            0.707106828689575,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.499999970197678,
+            0.707106828689575,
+            -0.499999970197678
+          ],
+          [
+            -0.5,
+            0.70710676908493,
+            0.5
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          57.5775680541992,
+          0,
+          -1.30702078342438
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 19.5,
+        "position": [
+          31.4146175384521,
+          37,
+          24.8559303283691
+        ]
+      },
+      "prior_photo_groves": [
+        {
+          "actual_existing_native_photo_mesh": true,
+          "id": 4
+        }
+      ],
+      "understory_conservative_depth_range": [
+        42.378438554427504,
+        61.57135988079112
+      ],
+      "understory_conservative_projection_max_wh": [
+        40.027808936336896,
+        38.86614950630366
+      ],
+      "understory_per_cell": [
+        {
+          "cell": [
+            85,
+            -2
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              58.98084552854329,
+              60.31208853671591
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              743.2241988195722,
+              37.73365477700182,
+              34.507686754006954,
+              36.86519031809843
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            79,
+            -11
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.3482614185849,
+              61.55969658352589
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              492.6388844902874,
+              3.184510924630274,
+              35.676638168051795,
+              33.5474348571301
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            61,
+            -8
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              51.34606612973625,
+              52.718809905615586
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              240.52326406637124,
+              248.00905048946612,
+              39.91597553737179,
+              38.014442278398974
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            76,
+            -11
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              59.09521606854119,
+              60.1843914182017
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              443.46464249810776,
+              41.2698824635429,
+              31.76707390103303,
+              30.161778635778916
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            55,
+            1
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              45.02011142931668,
+              46.20838925542997
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              297.10278016539246,
+              428.2976115947241,
+              27.51945430658043,
+              32.90615474320134
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            55,
+            -5
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              47.575317252251025,
+              48.82135988079113
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              194.4645713803966,
+              355.9384293592048,
+              30.236537814934678,
+              34.50579533044419
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            55,
+            -8
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              48.8732614185849,
+              50.0846965835259
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              143.110539785733,
+              320.953722753339,
+              35.67663816805174,
+              33.547434857130156
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            76,
+            -14
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.325317252251025,
+              61.57135988079112
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              394.19505406871355,
+              2.8615273273059643,
+              30.236537814934536,
+              34.50579533044433
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            55,
+            -11
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              50.05584552854329,
+              51.38708853671592
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              94.10013008254242,
+              284.88748619933085,
+              34.507686754006784,
+              36.86519031809871
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            52,
+            1
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              43.734826884115705,
+              45.02399930773329
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              243.61242623929098,
+              461.09610049907417,
+              32.344750661375485,
+              35.700158815246425
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            52,
+            -5
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              46.295111429316684,
+              47.48338925542996
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              147.3049181491548,
+              392.9899213915342,
+              27.51945430658043,
+              32.906154743201455
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            52,
+            -8
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              47.6202160685412,
+              48.7093914182017
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              93.93629779355302,
+              359.0390942922518,
+              31.767073901033086,
+              30.161778635779
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            85,
+            1
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              57.7982614185849,
+              59.0096965835259
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              792.2346085227629,
+              73.7998913310098,
+              35.67663816805191,
+              33.54743485713021
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            67,
+            16
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              43.7732614185849,
+              44.9846965835259
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              742.3019878506835,
+              462.1844835660986,
+              35.67663816805168,
+              33.54743485713021
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            70,
+            16
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              44.955172994194484,
+              46.26456040360723
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              789.9336899740155,
+              426.7421029686847,
+              38.49149035700043,
+              36.25995838851486
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            55,
+            -14
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              51.330172994194484,
+              52.639560403607234
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              40.944379892827214,
+              250.20365195273524,
+              38.49149035700037,
+              36.259958388514974
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            64,
+            16
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              42.520216068541195,
+              43.609391418201696
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              693.1277458585037,
+              500.2698551050113,
+              31.7670739010332,
+              30.161778635778887
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            73,
+            16
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              46.24606612973625,
+              47.61880990561559
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              839.7147121313219,
+              389.2398113022257,
+              39.915975537371764,
+              38.014442278398974
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            52,
+            -11
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              48.85031725225102,
+              50.09635988079112
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              44.666709364158805,
+              320.63073915601507,
+              30.23653781493465,
+              34.50579533044419
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            70,
+            -20
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.32011142931668,
+              61.50838925542997
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              197.23753882123412,
+              4.605329156445578,
+              27.519454306580258,
+              32.90615474320134
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            49,
+            1
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              42.378438554427504,
+              43.740704284660275
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              192.57559562641006,
+              496.6334990198253,
+              36.22507886380282,
+              37.724281031635314
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            49,
+            -5
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              45.00982688411571,
+              46.2989993077333
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              93.81456422305342,
+              425.78841029588426,
+              32.34475066137543,
+              35.700158815246425
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            76,
+            16
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              47.45631359836966,
+              48.859813470423205
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              889.3764464153171,
+              354.87356078671064,
+              40.027808936336896,
+              38.86614950630366
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            61,
+            -20
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              56.432649317375905,
+              57.83252978757133
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              41.015022861941475,
+              106.39835450673186,
+              38.752872872014905,
+              38.76591992236081
+            ],
+            "near": 0.0500000007450581
+          }
+        }
+      ]
+    },
+    "r271_post": {
+      "actual_current_medium_count": 0,
+      "actual_near_groves": [
+        {
+          "actual_cpu_aabb": [
+            -1.37962698936462,
+            -1.19209289550781e-07,
+            -1.46160507202148,
+            2.72898626327515,
+            3.30000019073486,
+            2.91275930404663
+          ],
+          "actual_native_projected_height": 64.61865234375,
+          "id": 1,
+          "projection_calculated_from_actual_bounds_and_camera": {
+            "camera_depth_range": [
+              44.20976383992861,
+              49.364089096439685
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              337.80403867889913,
+              287.4008188565856,
+              110.47338876135791,
+              142.73516174038048
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "actual_cpu_aabb": [
+            -1.47420740127563,
+            -1.19209289550781e-07,
+            -1.59186959266663,
+            2.90143632888794,
+            3.30000019073486,
+            2.95259070396423
+          ],
+          "actual_native_projected_height": 64.6186828613281,
+          "id": 4,
+          "projection_calculated_from_actual_bounds_and_camera": {
+            "camera_depth_range": [
+              54.832689538685784,
+              60.09315552796205
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              449.91066980281875,
+              -9.711772307050126,
+              114.63016126882525,
+              145.67444339560618
+            ],
+            "near": 0.0500000007450581
+          }
+        }
+      ],
+      "actual_tick": 73,
+      "actual_understory_visible_count": 21,
+      "camera": {
+        "basis": [
+          [
+            0.707106828689575,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.499999970197678,
+            0.707106828689575,
+            -0.499999970197678
+          ],
+          [
+            -0.5,
+            0.70710676908493,
+            0.5
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          57.5775680541992,
+          0,
+          -1.30702078342438
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 19.5,
+        "position": [
+          31.4146175384521,
+          37,
+          24.8559303283691
+        ]
+      },
+      "prior_photo_groves": [],
+      "understory_conservative_depth_range": [
+        45.02011142931668,
+        61.8843914182017
+      ],
+      "understory_conservative_projection_max_wh": [
+        40.02780893633678,
+        38.943517418625476
+      ],
+      "understory_per_cell": [
+        {
+          "cell": [
+            57,
+            -5
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              48.30631359836966,
+              49.70981347042321
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              223.60817078759442,
+              331.3351006512506,
+              40.02780893633678,
+              38.86614950630366
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            57,
+            -6
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              48.83482688411571,
+              50.12399930773329
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              210.32401245790487,
+              319.8653396863147,
+              32.34475066137543,
+              35.700158815246425
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            56,
+            -6
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              48.448261418584906,
+              49.65969658352591
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              193.04316045781223,
+              332.72295282106893,
+              35.67663816805174,
+              33.54743485713027
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            71,
+            -9
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              56.04272479540563,
+              57.301682514674184
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              390.6558975612755,
+              121.09873964921087,
+              37.094333748498,
+              34.86344397545281
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            72,
+            -8
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              56.0982614185849,
+              57.309696583525906
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              426.06205692751513,
+              120.87681160192975,
+              35.67663816805174,
+              33.54743485713027
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            72,
+            -9
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              56.38131359836966,
+              57.7848134704232
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              406.69444658521826,
+              107.71972936438144,
+              40.02780893633678,
+              38.86614950630363
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            63,
+            -7
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              51.72709788839238,
+              53.133391601890736
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              291.39486683923235,
+              236.52832727692035,
+              39.58863263591388,
+              38.943517418625476
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            63,
+            -8
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              52.21772479540564,
+              53.47668251467418
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              274.1464493264239,
+              227.02181025878053,
+              37.09433374849806,
+              34.86344397545287
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            55,
+            1
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              45.02011142931668,
+              46.20838925542997
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              297.10278016539246,
+              428.2976115947241,
+              27.51945430658043,
+              32.90615474320134
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            56,
+            0
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              45.920216068541194,
+              47.0093914182017
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              293.66678048187003,
+              406.1160145631716,
+              31.767073901033086,
+              30.161778635778944
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            56,
+            1
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              45.39307961993133,
+              46.7357112954663
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              308.15099952332963,
+              413.6948482794951,
+              39.31144280922098,
+              37.180568780103954
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            77,
+            -13
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.22709788839238,
+              61.633391601890736
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              424.54852196477714,
+              1.1437259223212095,
+              39.588632635913996,
+              38.94351741862528
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            77,
+            -12
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              59.90031725225103,
+              61.146359880791124
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              444.127674740793,
+              14.630757395035857,
+              30.236537814934536,
+              34.50579533044424
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            78,
+            -12
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.29272479540563,
+              61.55168251467418
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              457.2327251240479,
+              3.4064389719114274,
+              37.09433374849789,
+              34.86344397545287
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            89,
+            -1
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.26807961993132,
+              61.61071129546629
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              824.1214131348147,
+              1.7717959089466717,
+              39.31144280922115,
+              37.180568780103954
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            89,
+            -2
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.795216068541194,
+              61.8843914182017
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              809.6371940933552,
+              -5.807037807377014,
+              31.767073901033086,
+              30.161778635778973
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            88,
+            -2
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.24688907829704,
+              61.63348716834531
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              789.7401242455483,
+              1.1410794668135509,
+              37.73815458303295,
+              38.39810018636342
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            69,
+            -19
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              59.52324403805032,
+              60.672117290519026
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              194.28600017584353,
+              27.763628342868003,
+              33.713633616614885,
+              31.814951230392154
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            69,
+            -20
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              59.830172994194484,
+              61.13956040360723
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              174.09803501837177,
+              14.81905059813613,
+              38.491490357000544,
+              36.259958388514946
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            63,
+            -19
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              56.86807961993132,
+              58.2107112954663
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              91.77630994431968,
+              95.92563645078639,
+              39.31144280922098,
+              37.18056878010384
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            63,
+            -20
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              57.395216068541195,
+              58.4843914182017
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              77.29209090285991,
+              88.34680273446267,
+              31.7670739010332,
+              30.161778635779
+            ],
+            "near": 0.0500000007450581
+          }
+        }
+      ]
+    },
+    "r271_pre": {
+      "actual_current_medium_count": 0,
+      "actual_near_groves": [
+        {
+          "actual_cpu_aabb": [
+            -1.37962698936462,
+            -1.19209289550781e-07,
+            -1.46160507202148,
+            2.72898626327515,
+            3.30000019073486,
+            2.91275930404663
+          ],
+          "actual_native_projected_height": 64.61865234375,
+          "id": 1,
+          "projection_calculated_from_actual_bounds_and_camera": {
+            "camera_depth_range": [
+              44.20976383992861,
+              49.364089096439685
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              337.80403867889913,
+              287.4008188565856,
+              110.47338876135791,
+              142.73516174038048
+            ],
+            "near": 0.0500000007450581
+          }
+        }
+      ],
+      "actual_tick": 57,
+      "actual_understory_visible_count": 18,
+      "camera": {
+        "basis": [
+          [
+            0.707106828689575,
+            0,
+            0.707106828689575
+          ],
+          [
+            0.499999970197678,
+            0.707106828689575,
+            -0.499999970197678
+          ],
+          [
+            -0.5,
+            0.70710676908493,
+            0.5
+          ]
+        ],
+        "far": 360,
+        "focus": [
+          57.5775680541992,
+          0,
+          -1.30702078342438
+        ],
+        "keep_aspect": 1,
+        "logical_rect": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "near": 0.0500000007450581,
+        "orthographic_size": 19.5,
+        "position": [
+          31.4146175384521,
+          37,
+          24.8559303283691
+        ]
+      },
+      "prior_photo_groves": [
+        {
+          "actual_existing_native_photo_mesh": true,
+          "id": 4
+        }
+      ],
+      "understory_conservative_depth_range": [
+        45.02011142931668,
+        61.8843914182017
+      ],
+      "understory_conservative_projection_max_wh": [
+        40.02780893633678,
+        38.94351741862528
+      ],
+      "understory_per_cell": [
+        {
+          "cell": [
+            57,
+            -5
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              48.30631359836966,
+              49.70981347042321
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              223.60817078759442,
+              331.3351006512506,
+              40.02780893633678,
+              38.86614950630366
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            57,
+            -6
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              48.83482688411571,
+              50.12399930773329
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              210.32401245790487,
+              319.8653396863147,
+              32.34475066137543,
+              35.700158815246425
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            56,
+            -6
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              48.448261418584906,
+              49.65969658352591
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              193.04316045781223,
+              332.72295282106893,
+              35.67663816805174,
+              33.54743485713027
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            55,
+            1
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              45.02011142931668,
+              46.20838925542997
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              297.10278016539246,
+              428.2976115947241,
+              27.51945430658043,
+              32.90615474320134
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            56,
+            0
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              45.920216068541194,
+              47.0093914182017
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              293.66678048187003,
+              406.1160145631716,
+              31.767073901033086,
+              30.161778635778944
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            56,
+            1
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              45.39307961993133,
+              46.7357112954663
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              308.15099952332963,
+              413.6948482794951,
+              39.31144280922098,
+              37.180568780103954
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            63,
+            -9
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              52.698261418584906,
+              53.9096965835259
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              259.6199880205844,
+              215.03065214376943,
+              35.676638168051795,
+              33.547434857130156
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            63,
+            -8
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              52.21772479540564,
+              53.47668251467418
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              274.1464493264239,
+              227.02181025878053,
+              37.09433374849806,
+              34.86344397545287
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            77,
+            -13
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.22709788839238,
+              61.633391601890736
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              424.54852196477714,
+              1.1437259223212095,
+              39.588632635913996,
+              38.94351741862528
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            77,
+            -12
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              59.90031725225103,
+              61.146359880791124
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              444.127674740793,
+              14.630757395035857,
+              30.236537814934536,
+              34.50579533044424
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            78,
+            -12
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.29272479540563,
+              61.55168251467418
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              457.2327251240479,
+              3.4064389719114274,
+              37.09433374849789,
+              34.86344397545287
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            89,
+            -1
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.26807961993132,
+              61.61071129546629
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              824.1214131348147,
+              1.7717959089466717,
+              39.31144280922115,
+              37.180568780103954
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            89,
+            -2
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.795216068541194,
+              61.8843914182017
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              809.6371940933552,
+              -5.807037807377014,
+              31.767073901033086,
+              30.161778635778973
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            88,
+            -2
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              60.24688907829704,
+              61.63348716834531
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              789.7401242455483,
+              1.1410794668135509,
+              37.73815458303295,
+              38.39810018636342
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            69,
+            -19
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              59.52324403805032,
+              60.672117290519026
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              194.28600017584353,
+              27.763628342868003,
+              33.713633616614885,
+              31.814951230392154
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            69,
+            -20
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              59.830172994194484,
+              61.13956040360723
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              174.09803501837177,
+              14.81905059813613,
+              38.491490357000544,
+              36.259958388514946
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            63,
+            -19
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              56.86807961993132,
+              58.2107112954663
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              91.77630994431968,
+              95.92563645078639,
+              39.31144280922098,
+              37.18056878010384
+            ],
+            "near": 0.0500000007450581
+          }
+        },
+        {
+          "cell": [
+            63,
+            -20
+          ],
+          "conservative_projection_from_native_cell_and_source_aabb": {
+            "camera_depth_range": [
+              57.395216068541195,
+              58.4843914182017
+            ],
+            "far": 360,
+            "logical_rect_aabb": [
+              77.29209090285991,
+              88.34680273446267,
+              31.7670739010332,
+              30.161778635779
+            ],
+            "near": 0.0500000007450581
+          }
+        }
+      ]
+    }
+  },
+  "observations": "Broken genuine screenshot has elongated foliage across much of screen. Both captures have ordinary same stock R149 near authored geometry AABBs and camera depth, while R200 medium is absent. R207 currently uses variable partial MultiMesh counts 18/21 vs earlier 24/24 and nonuniform instance scale. Actual offending GPU draw not identified; candidate removes suspect partial instancing path and keeps genuine native tree resource rendering unchanged.",
+  "r197_actual_receipt_sha256": "0eeadcbc5f5032232fc3883a206994c9d1ee1fbd31ebfa83b00546efa28bd65d",
+  "r197_prior_visually_normal_raster_sha256": "d347056eaaf8f9cc584735be2a8bb2e38afc46b0e8b62fb659cf4ff859943716",
+  "r271_actual_receipt_sha256": "5277fc55b28aa841cc0d3346f1bfee68aaaf7132214ddaadb2c67967f7924c73",
+  "r271_broken_raster_sha256": "aa8f44add1e89e2a3530c696de0af79a67eea7def969ea33b841d25e7fd4db31",
+  "schema": "vc-r272-real-foliage-obstruction-source-diagnosis/1",
+  "source_shrub_authored_aabb": [
+    [
+      -0.7099999785423279,
+      0.0,
+      -0.5530620217323303
+    ],
+    [
+      0.6471999883651733,
+      0.6200000047683716,
+      0.6134083271026611
+    ]
+  ]
+}

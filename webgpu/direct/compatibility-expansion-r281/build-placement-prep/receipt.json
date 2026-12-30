@@ -1,0 +1,206 @@
+{
+  "schema": "vc-r281-source-only-build-placement/1",
+  "status": "SOURCE_ONLY_READY_NOT_RUNTIME_TESTED",
+  "base": "vc-r276-integrated-private-source/project",
+  "change": "R51 exact 4P rejected-open-construction explanation only; no placement authority change",
+  "path": "rebuild/frontier_r51_spacing_view.gd",
+  "original_sha256": "a2d6e6567927dfcec06954436962c4df3a877a3f5947e393742f5439ec13b4a6",
+  "candidate_sha256": "69135d8040752c02a4363c34970109b31b1552c2b99283c9e99fb8768b81ee08",
+  "original_file": "original-frontier_r51_spacing_view.gd",
+  "candidate_file": "frontier_r51_spacing_view.gd",
+  "forward_patch": "r281-forward.patch",
+  "forward_sha256": "a6efedea32172275c11af517d584077cccc33b07a47d5f6f76d5fd109c294b47",
+  "inverse_patch": "r281-inverse.patch",
+  "inverse_sha256": "7cdb9acc2181e48c2676891b367be13be91ad5fa0667837ac386038d82168aa7",
+  "guard": "SpacingScope.active_view(self), non-overview/nonpaused live command, pending unchanged, selected actual rejected state, site count unchanged; exact reserved barracks/stable pad excluded.",
+  "actual_native_rules": {
+    "profile": "frontier_r51_spacing_scope.gd:16 grand_estates_realm; frontier_team_match.gd:1202 build_open allow_forward true",
+    "construction": "frontier_team_match.gd:1202-1235 checks actual footprint visibility, protected arterial roads, central/neutral/contested objective and other-seat home protection; no own-home-radius restriction in this scope. _build_site:1312 validates _free/live stock/people/route and payment. Storehouse owned visible stock proximity preserved, plus resource burden/caps/age.",
+    "model_changes": false,
+    "save_changes": false,
+    "cost_changes": false,
+    "ai_changes": false,
+    "world_geometry_changes": false,
+    "new_retry": false,
+    "hidden_data_disclosure": false
+  },
+  "unchanged_actual_native_source_hashes": {
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "3183219a9d43c1bb0f05125e96a5227c793371881e59043dcdcd6450a76e2854",
+    "frontier_compact_storehouse_match.gd": "a76c9cedde3eca5092a9a1ffbab246436b6e0814d025b0e981ec5d3dcefa4a90",
+    "frontier_compact_satellite_match.gd": "53fb55dc8bb6cc3c045f8c8352588646c30cdd0f5a818a704137c496e54d86e4",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+    "frontier_v9_pocket_console_restore_base.gd": "f91c765668fcda31cff163db21edcbfbeb41948859b5f5f6653f1529008a2216"
+  },
+  "prior_evidence": {
+    "R139": {
+      "receipt": "vc-r139-native-opening-paid-barracks-browser-proof/receipt.json",
+      "sha256": "dc999b38d25b74419ca4bb48a1296a36b8eef15f20b64866880e9fb4a4dbae4e",
+      "paid_barracks": {
+        "accepted": true,
+        "actual_bank_delta": [
+          0,
+          70,
+          0
+        ],
+        "actual_native_callback_only": true,
+        "after": {
+          "age": 1,
+          "age_left": 0,
+          "bank": [
+            155,
+            88,
+            48
+          ],
+          "model_instance": "-9223371864435325389",
+          "pending": "",
+          "picked": [
+            1
+          ],
+          "site_count": 4,
+          "tick": 182
+        },
+        "before": {
+          "actual_cell": [
+            67,
+            8
+          ],
+          "actual_screen": [
+            626.058349609375,
+            391.420562744141
+          ],
+          "age": 1,
+          "age_left": 0,
+          "bank": [
+            155,
+            158,
+            48
+          ],
+          "label": "barracks",
+          "model_instance": "-9223371864435325389",
+          "pending": "barracks",
+          "picked": [
+            1
+          ],
+          "site_count": 3,
+          "tick": 182
+        },
+        "label": "barracks",
+        "paid_site": {
+          "builder": 1,
+          "cell": [
+            67,
+            8
+          ],
+          "done": false,
+          "footprint": [
+            [
+              66,
+              6
+            ],
+            [
+              67,
+              6
+            ],
+            [
+              68,
+              6
+            ],
+            [
+              65,
+              7
+            ],
+            [
+              66,
+              7
+            ],
+            [
+              67,
+              7
+            ],
+            [
+              68,
+              7
+            ],
+            [
+              69,
+              7
+            ],
+            [
+              65,
+              8
+            ],
+            [
+              66,
+              8
+            ],
+            [
+              67,
+              8
+            ],
+            [
+              68,
+              8
+            ],
+            [
+              69,
+              8
+            ],
+            [
+              65,
+              9
+            ],
+            [
+              66,
+              9
+            ],
+            [
+              67,
+              9
+            ],
+            [
+              68,
+              9
+            ],
+            [
+              69,
+              9
+            ],
+            [
+              66,
+              10
+            ],
+            [
+              67,
+              10
+            ],
+            [
+              68,
+              10
+            ]
+          ],
+          "id": 3,
+          "kind": "barracks"
+        },
+        "same_native_tick": true
+      },
+      "scope": "actual previously captured browser run; not R281 proof"
+    },
+    "R44": {
+      "scope": "historical recorded proof: house 35.7m away from base, 45 wood, 13 cells. Current workspace lacks R44 raw receipt; not independently reverified in this audit. Do not treat as current runtime proof."
+    }
+  },
+  "verification": {
+    "exact_source_hashes_checked": true,
+    "source_hunk_only": true,
+    "runtime": false,
+    "import": false,
+    "export": false,
+    "deploy": false,
+    "push": false,
+    "source_forward_inverse_roundtrip": true
+  },
+  "composition_recipe": "COMPOSE.md",
+  "composition_recipe_sha256": "5d37693c2738b525a085b44b7879ebb87cc30aa71c73f31f50833de12327e2b4"
+}

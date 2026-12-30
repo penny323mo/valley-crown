@@ -1,0 +1,59 @@
+{
+  "actual": {
+    "actual_instantiate": false,
+    "actual_live_material_object_identity": false,
+    "actual_native_gameplay": false,
+    "actual_packed_scene": true,
+    "actual_packed_state_node_count": 7,
+    "actual_pose": false,
+    "actual_raster": false,
+    "actual_resource_path": "res://art/native-r267-mounted/native-r267-horse-tack-shared-coat.glb",
+    "actual_scene_dependencies": [
+      "uid://b31ndqs4wlkvy::::res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-basecolor.png",
+      "uid://wgkoutnju75g::::res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-rough-metal.png",
+      "uid://q0h0qxe6hg8x::::res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-normal.png"
+    ],
+    "original_coat_resource_rows": [
+      {
+        "dims": [
+          2048,
+          2048
+        ],
+        "listed_direct_dependency": true,
+        "path": "res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-basecolor.png",
+        "same_resource_path": true
+      },
+      {
+        "dims": [
+          2048,
+          2048
+        ],
+        "listed_direct_dependency": true,
+        "path": "res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-normal.png",
+        "same_resource_path": true
+      },
+      {
+        "dims": [
+          2048,
+          2048
+        ],
+        "listed_direct_dependency": true,
+        "path": "res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-rough-metal.png",
+        "same_resource_path": true
+      }
+    ],
+    "pass": true,
+    "schema": "vc-r270-static-imported-compact-resource-check/1"
+  },
+  "actual_all_prior_and_current_project_bytes_unchanged": true,
+  "actual_direct_check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_import_receipt_sha256": "df40c0e5947a79351424e312fdf2b26865cd4f638f2c044b59f48f6ebbf01a6d",
+  "actual_native_exit": 0,
+  "actual_original_R269_full_bytes_unchanged": true,
+  "actual_resource_log_sha256": "9c94399f2792de957d0d9c12cd45a85364584aaa6724fcae05d3b3a0af787e3e",
+  "actual_source_receipt_sha256": "dc36974aadee2cabc2c2695d8a9529fb4bbf43bbc7f81184f8b6e00a64e18921",
+  "candidate_overlay_receipt_sha256": "2e30f8714e6a92447bbf3cc9e9e2e6906f47645ae3089116868eafd706033b01",
+  "fixture_sha256": "01fede1467b374dbd2f1496c2bf9ef0326c3d11eae326af23ec62eb6d7833f66",
+  "public": false,
+  "schema": "vc-r270-actual-static-imported-resource-proof/1"
+}

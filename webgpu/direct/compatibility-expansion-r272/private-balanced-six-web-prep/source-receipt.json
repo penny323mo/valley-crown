@@ -1,0 +1,72 @@
+{
+  "schema": "vc-r272-guarded-balanced-six-web-source/1",
+  "source_only": true,
+  "public": false,
+  "actual_runtime": false,
+  "base_actual_import_receipt_sha256": "df40c0e5947a79351424e312fdf2b26865cd4f638f2c044b59f48f6ebbf01a6d",
+  "base_source_files_sha256": "4aa6fffb89504e6de49ef29063332c7404eb80d8948e35663c3a0de63cb4654c",
+  "base_import_count": 806,
+  "source_count": 2626,
+  "new_source_paths": [],
+  "new_raw_assets": [],
+  "new_uid": [],
+  "exact_source_changes": {
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": {
+      "before": "fd05f957fd6c5b715d0abb098571b118232dcb4ca1bcb5b21c19558baa3894bd",
+      "after": "47b99e69e76f259a3a64e99733187153652745e03929f0aed25c24fa5b2c2f23",
+      "bytes": 11031,
+      "exact_inverse": true
+    },
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": {
+      "before": "ddb7eae015f427b13baeab450c44f5803439dc02976aeb124a85bc6f36b7d840",
+      "after": "491ada4d0490270dc7cd57507c5d803107165471b589ea79d6700b7fb934d046",
+      "bytes": 13388,
+      "exact_inverse": true
+    },
+    "frontier_r46_parallel_fronts_private.gd": {
+      "before": "75d6b4d79eb794ad40f92e3d5e2e04e6c5d03f95092c6d3a12d0a3a559a590cc",
+      "after": "78ce11682553ab690124ef5f7fe986d2b13fbbc03f7b4f5132d86362bd548697",
+      "bytes": 1321,
+      "exact_inverse": true
+    },
+    "frontier_r121_native_match_router.gd": {
+      "before": "cb65e4b95f4d6c32bb17767033dd96958e4853bed95138378a53b8195832629e",
+      "after": "517ec19b8c9ccca6d3a30e1401854fca750c90e600f931671f7cb446a329b7ed",
+      "bytes": 22733,
+      "exact_inverse": true
+    },
+    "frontier_r158_native_title_modes.gd": {
+      "before": "d9ffce8dc5da76eb7d01b7809e88314b76b2fb3d8025e090dbc0f08ec81d77b0",
+      "after": "caf5b01b739c56987f9570af7b31dfc94b1541e013f8425baf06f43b2fa37a55",
+      "bytes": 9023,
+      "exact_inverse": true
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "before": "90c18a33b498bb24265f107f9bc5b3a5b3f442e6d016779b60d58f621f3230ef",
+      "after": "4633d02af3138afdac53a0fd4dd6dbeab43e8e952566bc9262103d5744175d99",
+      "bytes": 26715,
+      "exact_inverse": true
+    }
+  },
+  "expected_source_files_sha256": "8f48ff0cc648928b1828bb844a882efbc8d1e15378a7d1540644997fd6b7cc4e",
+  "all_other_source_paths_unchanged": true,
+  "original_balanced_manifest_sha256": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+  "native_default_unchanged": true,
+  "default_web_admission_unchanged": [
+    2,
+    4
+  ],
+  "explicit_private_web_admission": [
+    2,
+    4,
+    6
+  ],
+  "required_private_argument": "--r272-private-six-balanced-web",
+  "scope": "real 337 axial R218 variant only, actual native exact 5 bots/no-save/current camera and fog; clock and UI/unhandled input held until router exact actual verification",
+  "future_browser_observation_gates_sha256": "07a465513ea292474831bd2a2ae69655aa6dca33a0600ef4a377cadfa8a9a27c",
+  "future_one_pass_proof_plan_sha256": "46ebe90cdef159e3f67c1a1e493c72f771d8d9627cb3c8eb186f845bb79d5b9b",
+  "actual_browser_playability_verified": false,
+  "actual_phone_performance_verified": false,
+  "actual_raster_verified": false,
+  "actual_save_supported": false
+}

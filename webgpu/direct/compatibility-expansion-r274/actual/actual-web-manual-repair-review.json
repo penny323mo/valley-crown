@@ -1,0 +1,53 @@
+{
+  "actual_current_full_keep_clearly_visible": true,
+  "actual_current_giant_foreground_leaf_or_stretched_strip_observed": false,
+  "actual_current_raw_image_sha256": "822111b35f7767e0eebae69e0abcf64f40e59340119b867ff2f907502ff65c6f",
+  "actual_current_raw_receipt_sha256": "624ae0839210c91c3ee81aa027d9c6da5bcd10a28004e6bfc10a2509360c4501",
+  "actual_gpu_performance_phone_claim": false,
+  "actual_native_masonry_and_regular_pool_current_brackets_qualified": true,
+  "actual_observed_current_appearance": "No previous enormous foreground leaf/branch or stretched triangular strips are visible in this actual frame. Full own keep and walls are visible with ordinary sized shrubs distributed on the field; actual ground, unit and HUD remain visible. Prior R271 image at exact same camera and output had severe obstruction. Different natural match ticks, source revision and resources do not permit per-pixel causal attribution; this verifies visible obstruction gone in one actual tested frame, not full game quality.",
+  "actual_prior_r197_raw_receipt_sha256": "0eeadcbc5f5032232fc3883a206994c9d1ee1fbd31ebfa83b00546efa28bd65d",
+  "actual_prior_r271_manual_review_sha256": "0760d290f0ebfefe0781ebeca5cc79a07b4b3e4a0daa4e18cff71a1901256856",
+  "actual_prior_r271_raw_image_sha256": "aa8f44add1e89e2a3530c696de0af79a67eea7def969ea33b841d25e7fd4db31",
+  "actual_prior_r271_raw_receipt_sha256": "5277fc55b28aa841cc0d3346f1bfee68aaaf7132214ddaadb2c67967f7924c73",
+  "actual_root_cause_proven": false,
+  "actual_same_run_old1k_baseline_claim": false,
+  "actual_same_world_camera_and_backing_as_prior_r271_r197": true,
+  "manual_visible_obstruction_regression_check_pass": true,
+  "matched_localized_original_pixel_crops": {
+    "after-r274-repair": {
+      "original_xyxy": [
+        620,
+        155,
+        940,
+        445
+      ],
+      "path": "actual-after-r274-repair-castle-matched-original-pixels.png",
+      "pixels": [
+        320,
+        290
+      ],
+      "raw_parent_image_sha256": "822111b35f7767e0eebae69e0abcf64f40e59340119b867ff2f907502ff65c6f",
+      "resized_or_enhanced": false,
+      "sha256": "a69bb1b1e357c8fa1e0821430dda9d8c1cf98d6e60d3d5906db5068b520a5c53"
+    },
+    "before-r271-obstruction": {
+      "original_xyxy": [
+        620,
+        155,
+        940,
+        445
+      ],
+      "path": "actual-before-r271-obstruction-castle-matched-original-pixels.png",
+      "pixels": [
+        320,
+        290
+      ],
+      "raw_parent_image_sha256": "aa8f44add1e89e2a3530c696de0af79a67eea7def969ea33b841d25e7fd4db31",
+      "resized_or_enhanced": false,
+      "sha256": "205ff4f19399f2449b047ee58c3c1c591aad8650a597de2b1dae282693b311eb"
+    }
+  },
+  "public": false,
+  "schema": "vc-r274-independent-manual-compositor-repair-review/1"
+}

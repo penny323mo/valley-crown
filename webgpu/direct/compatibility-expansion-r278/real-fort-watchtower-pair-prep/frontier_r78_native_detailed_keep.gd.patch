@@ -1,0 +1,134 @@
+--- a/frontier_r78_native_detailed_keep.gd
++++ b/frontier_r78_native_detailed_keep.gd
+@@ -40,8 +40,23 @@
+ var r263_rows:Array[Dictionary]=[]
+ var r263_failed:=""
+ var r263_committed:=false
++# Optional distinct genuine authored round shoulder bastions, no merged
++# geometry or model/query additions. Only after original 2K masonry commit.
++const R278_FLAG="--r278-native-fort-round-shoulders-private"
++const R278_SOURCE="res://art/fort/fort.gltf"
++const R278_SOURCE_SHA="5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e"
++const R278_DIMENSIONS=Vector3(1.26,1.72,1.26)
++var r278_holder:Node3D
++var r278_parts:Array[MeshInstance3D]=[]
++var r278_source_mesh:Mesh
++var r278_error:=""
++var r278_last_actor_tick:int=-1
++var r278_last_camera:=Transform3D.IDENTITY
++var r278_safe:=false
+ 
+ func reset():
++	if is_instance_valid(r278_holder):r278_holder.hide();r278_holder.queue_free()
++	r278_holder=null;r278_parts.clear();r278_source_mesh=null;r278_error="";r278_last_actor_tick=-1;r278_last_camera=Transform3D.IDENTITY;r278_safe=false
+ 	for row:Dictionary in curtain_rows:
+ 		if is_instance_valid(row.mesh) and row.mesh.get_active_material(row.slot)==row.material:
+ 			row.mesh.set_surface_override_material(row.slot,row.prior)
+@@ -193,7 +208,101 @@
+ # Called only in existing R82 architecture work loop, after normal castle
+ # stages finish. Shared upload frame budget prevents a second R82 decode
+ # the same frame. Returns true only when an operation actually ran.
++# The existing query body and logical footprint remain authoritative.
++# Refuse an authored tower if its current projected ground point would
++# resolve to anything other than the real own keep; refuse actor occlusion
++# not already covered by the original authoritative keep query volume.
++func _r278_current_safe(v)->bool:
++	if not current_visible_detail(v) or v.camera==null or r278_parts.size()!=2:return false
++	var footprint:Array=v.sim.civic_keep_footprint(v.seat)
++	var ray:Vector3=-v.camera.global_transform.basis.z
++	var base:Node3D=v.keep_views[v.seat]
++	for part:MeshInstance3D in r278_parts:
++		if not is_instance_valid(part) or part.mesh!=r278_source_mesh or part.layers!=original_layers or part.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:return false
++		for local:Vector3 in _corners(part.mesh.get_aabb()):
++			var world:Vector3=part.to_global(local)
++			var cell:Vector2i=v.cell_at(world)
++			if cell not in footprint or not _current_cell(v,cell) or v.camera.is_position_behind(world):return false
++			var ground:Vector3=v.ground_on_screen(v.camera.unproject_position(world))
++			if v.stronghold_at(v.cell_at(ground),ground,ray)!=v.seat:return false
++		# Small current-only near keep set; no hidden enemy visibility read.
++		for a:Dictionary in v.sim.people.values():
++			if v.sim.map.distance(a.pos-v.sim.players[v.seat].keep)>10 or not _current_cell(v,a.pos) or a.hp<=0. or not v.units.has(a.id):continue
++			var u:Node3D=v.units[a.id]
++			if not is_instance_valid(u) or not u.is_visible_in_tree():continue
++			var at:Vector3=u.global_position+Vector3.UP*.52
++			if part.mesh.get_aabb().intersects_segment(part.to_local(at),part.to_local(at-ray*10.))!=null and not Precinct.occludes_anchor(base,at,ray):return false
++	return true
++
++func _r278_tick(v)->bool:
++	if not R278_FLAG in OS.get_cmdline_user_args() or not _r263_requested():return false
++	if not current_visible_detail(v):
++		if is_instance_valid(r278_holder):r278_holder.hide()
++		r278_safe=false
++		return false
++	if is_instance_valid(r278_holder):
++		if r278_last_actor_tick!=v.sim.ticks or not r278_last_camera.is_equal_approx(v.camera.global_transform):
++			r278_last_actor_tick=v.sim.ticks;r278_last_camera=v.camera.global_transform
++			r278_safe=_r278_current_safe(v);r278_holder.visible=r278_safe
++		return false
++	if not _r263_current(v) or not r278_error.is_empty():return false
++	var frame:int=Engine.get_process_frames()
++	if v.r82_native_architecture.last_upload_frame==frame:return false
++	var packed:=ResourceLoader.load(R278_SOURCE,"PackedScene") as PackedScene
++	if packed==null:r278_error="authentic Poly Haven tower unavailable";return false
++	var source:=packed.instantiate()
++	var mesh_node:=source.find_child("tower_round",true,false) as MeshInstance3D
++	if mesh_node==null or not mesh_node.mesh is ArrayMesh:source.free();r278_error="authentic tower partition unavailable";return false
++	var mesh:Mesh=mesh_node.mesh
++	if mesh.get_surface_count()!=2 or Curtain.triangle_count(mesh)!=4772:
++		source.free();r278_error="authentic tower triangle count mismatch";return false
++	var bounds:AABB=mesh.get_aabb()
++	if absf(bounds.size.x-15.83845)>.03 or absf(bounds.size.y-13.49815)>.03 or absf(bounds.size.z-15.83845)>.03:
++		source.free();r278_error="authentic tower dimensions mismatch";return false
++	var mats:Array[StandardMaterial3D]=[]
++	for slot:int in range(2):
++		var role:String=Curtain.material_role(mesh.surface_get_material(slot))
++		var expected:String=["wall","trim"][slot]
++		var prior:StandardMaterial3D=mesh.surface_get_material(slot) as StandardMaterial3D
++		if role!=expected or prior==null or prior.albedo_texture==null or prior.normal_texture==null or (mesh as ArrayMesh).surface_get_array_index_len(slot)!=[792,3980][slot]*3:
++			source.free();r278_error="authentic tower wall/trim source mismatch";return false
++		var m:=prior.duplicate() as StandardMaterial3D
++		if m==null:source.free();r278_error="tower material clone unavailable";return false
++		m.albedo_texture=v.r70_native_hd.textures.get("fort_wall_diff");m.normal_enabled=true;m.normal_texture=r263_textures.normal
++		m.roughness_texture=r263_textures.arm;m.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_GREEN
++		m.ao_enabled=true;m.ao_texture=r263_textures.arm;m.ao_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
++		m.metallic=0.;m.metallic_texture=null;m.roughness=.95;m.normal_scale=.20 if slot==0 else .15
++		m.uv1_triplanar=true;m.uv1_world_triplanar=true;m.uv1_scale=Vector3.ONE*.8
++		m.albedo_color=Color(.91,.93,.87) if slot==0 else Color(1.08,1.05,.95)
++		m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
++		mats.append(m)
++	source.free()
++	r278_source_mesh=mesh;r278_holder=Node3D.new();r278_holder.name="R278AuthenticRoundShoulders"
++	r278_holder.hide();v.keep_views[v.seat].add_child(r278_holder)
++	for side:float in [-1.,1.]:
++		var part:=MeshInstance3D.new();part.mesh=mesh;part.name="AuthenticRoundShoulder"+str(r278_parts.size())
++		part.transform=Curtain.fit(mesh,R278_DIMENSIONS,Vector3(side*1.83,.035,.60),0.)
++		part.layers=original_layers;part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
++		for slot:int in range(2):part.set_surface_override_material(slot,mats[slot])
++		r278_holder.add_child(part);r278_parts.append(part)
++	r278_last_actor_tick=v.sim.ticks;r278_last_camera=v.camera.global_transform
++	r278_safe=_r278_current_safe(v);r278_holder.visible=r278_safe
++	v.r82_native_architecture.last_upload_frame=frame
++	return true
++
++func _r278_receipt(v)->Dictionary:
++	var rows:Array=[]
++	if r278_safe and is_instance_valid(r278_holder) and r278_holder.is_visible_in_tree() and _r278_current_safe(v):
++		for part:MeshInstance3D in r278_parts:
++			var bound:bool=true
++			for slot:int in range(2):
++				var m:=part.get_active_material(slot) as StandardMaterial3D
++				if m==null or m.albedo_texture!=v.r70_native_hd.textures.get("fort_wall_diff") or m.normal_texture!=r263_textures.normal or m.ao_texture!=r263_textures.arm or m.roughness_texture!=m.ao_texture:bound=false
++			if bound:rows.append({"actual_mesh_triangles":4772,"actual_original_source_sha256":R278_SOURCE_SHA,"actual_current_shared_mesh":part.mesh==r278_source_mesh,"actual_mesh_role_pixels":[2048,2048,2048],"actual_native_query_unchanged":true})
++	return {"schema":"vc-r278-authentic-round-shoulders-private/1","actual_current_rows":rows,"actual_current_count":rows.size(),"actual_total_source_triangles":rows.size()*4772,"error":r278_error,"actual_raster_verified":false}
++
+ func r263_tick(v)->bool:
++	if _r278_tick(v):return true
+ 	if not _r263_requested() or r263_committed or not r263_failed.is_empty() or v.sim.ticks<40:return false
+ 	var rows:=_r263_masonry(v)
+ 	if rows.size()!=3:return false
+@@ -363,4 +472,4 @@
+ 			var m:StandardMaterial3D=row.mat
+ 			if is_instance_valid(row.mesh) and row.mesh.is_visible_in_tree() and row.mesh.get_active_material(0)==m and m.albedo_texture==v.r70_native_hd.textures.get("fort_wall_diff") and m.normal_texture==_r263_expected_aux(v,"normal") and m.ao_texture==_r263_expected_aux(v,"arm") and m.roughness_texture==m.ao_texture:
+ 				stone_rows.append({"role":"stone_l1","diffuse_pixels":m.albedo_texture.get_width(),"normal_pixels":m.normal_texture.get_width(),"arm_pixels":m.ao_texture.get_width(),"diffuse_sha256":HD.PINS.fort_wall_diff.sha})
+-	return {"schema":"vc-r78-native-detailed-keep-bindings/1","actual_visible_detail":current,"own_seat":v.seat if current else null,"asset_path":Asset if current else null,"source_asset_sha256":AssetSHA if current else null,"source_triangles":SOURCE_TRIANGLES if current else 0,"old_query_triangles":OLD_TRIANGLES if current else 0,"actual_mesh_roles":actual_roles if current else {},"uniform_fit_scale":fit_scale if current else null,"actual_native_local_bounds":[native_bounds.position.x,native_bounds.position.y,native_bounds.position.z,native_bounds.size.x,native_bounds.size.y,native_bounds.size.z] if current else [],"original_visible_query_body_retained":current,"native_2k_structural_slots":stone_rows,"binding_error":reason,"actual_curtain_masonry":_curtain_receipt(v,current),"curtain_binding_error":curtain_reason,"r263_original_fort_masonry":_r263_receipt(v),"actual_raster_verified":false,"phone_verified":false}
++	return {"schema":"vc-r78-native-detailed-keep-bindings/1","actual_visible_detail":current,"own_seat":v.seat if current else null,"asset_path":Asset if current else null,"source_asset_sha256":AssetSHA if current else null,"source_triangles":SOURCE_TRIANGLES if current else 0,"old_query_triangles":OLD_TRIANGLES if current else 0,"actual_mesh_roles":actual_roles if current else {},"uniform_fit_scale":fit_scale if current else null,"actual_native_local_bounds":[native_bounds.position.x,native_bounds.position.y,native_bounds.position.z,native_bounds.size.x,native_bounds.size.y,native_bounds.size.z] if current else [],"original_visible_query_body_retained":current,"native_2k_structural_slots":stone_rows,"binding_error":reason,"actual_curtain_masonry":_curtain_receipt(v,current),"curtain_binding_error":curtain_reason,"r263_original_fort_masonry":_r263_receipt(v),"r278_authentic_round_shoulders":_r278_receipt(v),"actual_raster_verified":false,"phone_verified":false}

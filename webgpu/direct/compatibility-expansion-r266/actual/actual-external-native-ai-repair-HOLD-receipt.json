@@ -1,0 +1,41 @@
+{
+  "schema": "vc-r266-actual-external-native-ai-maintenance-hold/1",
+  "actual": {
+    "actual_browser": false,
+    "actual_candidate_reload_code": 0,
+    "actual_candidate_resource_uri": "res://frontier_r51_spacing_ai.gd",
+    "actual_candidate_source_sha256": "d7d33b4ac3a96ca3afa6937c45ae1f35b19ee96825730e92d63fa65c67ff27ff",
+    "actual_command": [],
+    "actual_external_candidate_scope_identity": true,
+    "actual_fixture_actor_positions": false,
+    "actual_fixture_damage": false,
+    "actual_fixture_grants": false,
+    "actual_native_tick": 1800,
+    "actual_on_disk_original_ai_sha256": "18c93ede3ee85015eff4e40f8ea0bc3a183c11695fb57826e6dc19d089e5e257",
+    "actual_runtime_resource_cache_only": true,
+    "failures": [
+      "HOLD: no organically damaged peaceful eligible home / paid native repair decision within bounded ordinary match"
+    ],
+    "pass": false,
+    "schema": "vc-r266-native-four-ai-maintenance-proof/1"
+  },
+  "actual_exit": 1,
+  "actual_raw_log_sha256": "297be8574edce4f0d3e42a1cbf5709147bd71632ce8ea8b9b30aae234f616462",
+  "actual_prep_receipt_sha256": "4728421faacdce2821eca60d0dbaf417f4e6e724aff61743faa491cfdb984ffa",
+  "actual_wrapper_sha256": "35a296246b4e751f1eafc242cdf322523ab3fae93ff03e646dc238439d4a46f4",
+  "actual_source_overlay_receipt_sha256": "665d390c41b3b38214ac3161a1c3a7e940fb9365978ede7d0f29b16f60620389",
+  "actual_model_import_receipt_sha256": "453cc88b3f6085fe01353dc061d193b75ddd885a4d9d650ee56dfea5054b17ad",
+  "actual_unchanged_project_full_ledger_sha256": "5d4cd147344686a6706ff52e0e994f01932e9058a218d70ea9650f0578e48afd",
+  "actual_pre_ledger_sha256": "2da6e5e7ad34b749c515a6905c4998f363ac13b03ef7cc5425d71456b67033df",
+  "actual_post_ledger_sha256": "a89a09c022c4c7a0b3106c3726410954deda76125612d6a1749a381bab10953a",
+  "actual_unchanged_full_paths": 3511,
+  "actual_no_clone": true,
+  "actual_source_files_unchanged": true,
+  "actual_imports_unchanged": true,
+  "actual_run_count": 1,
+  "public": false,
+  "actual_repair_acceptance": false,
+  "actual_paid_heal": false,
+  "actual_save_restore": false,
+  "result": "HOLD, exact candidate compiled and ran within R269 original model, no natural repair opportunity by bound; no retries"
+}
