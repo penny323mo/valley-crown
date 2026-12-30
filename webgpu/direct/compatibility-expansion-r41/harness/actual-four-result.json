@@ -1,0 +1,343 @@
+{
+  "scope": "R41 single actual Timber4 selected-worker resource shortcut, exact native acknowledgement and same-worker positive cargo; no full match or phone GPU claim",
+  "rawReceipt": {
+    "sha256": "be93d06f392368ba25c4fe940360097e1a545c7472c757bd1ee1a8271928de2f",
+    "bytes": 367825
+  },
+  "runnerSha": "a29fd78b12135b674ed4948f83156a4498bc69f58b123c9d10f29767a7fb2ad1",
+  "pass": false,
+  "failure": "AssertionError('Resource shortcut exact native/UI receipt not established; no retry')",
+  "opening_pass": true,
+  "tap_to_battle": {
+    "title_to_native_seconds": 18.305,
+    "native_to_first_frame_seconds": 33.053,
+    "title_to_ready_seconds": 51.557,
+    "cloud_swiftshader_only": true
+  },
+  "recovery_observation": {
+    "attempted": false,
+    "complete": false,
+    "normal_spawn_before_recovery": false
+  },
+  "selection_pass": true,
+  "worker_aim": {
+    "id": 5,
+    "point": [
+      353.1828694781746,
+      255.20761169016274
+    ],
+    "world": [
+      51.8500022888184,
+      0,
+      -5.10000038146973
+    ],
+    "mode": "gather",
+    "priorObservedDifferent": null,
+    "stock": {
+      "cell": [
+        58,
+        -9
+      ],
+      "id": 2,
+      "kind": 2,
+      "left": 120,
+      "owner": 0,
+      "world": [
+        49.3000030517578,
+        0,
+        -7.65000009536743
+      ],
+      "distance": 3.6062438422669105
+    },
+    "score": -36.0624384226691,
+    "session": 1,
+    "tick": 21,
+    "sequence": 196,
+    "priorRequest": 2
+  },
+  "resource_shortcut_tap_attempted": true,
+  "resource_shortcut_tap_sent": true,
+  "prior_control": {
+    "kind": 2,
+    "text": "採鐵礦",
+    "disabled": false,
+    "visible": true,
+    "box": [
+      17,
+      331,
+      83.265625,
+      44
+    ],
+    "point": [
+      58.6328125,
+      353
+    ],
+    "hit": true,
+    "dataset": {
+      "r40GatherKind": "2",
+      "r40TargetStock": "2"
+    }
+  },
+  "resource_order_gate": {
+    "pass": false,
+    "checks": {
+      "intended_current_own_stock": false,
+      "exact_preselection_empty": true,
+      "exact_actual_shortcut_native_ack": true,
+      "exact_shortcut_ui_receipt": false
+    },
+    "request": {
+      "kind": "ui-routed-request",
+      "type": "r40-native-resource-order",
+      "request_id": 5,
+      "session": 1,
+      "sequence": 218,
+      "tick": 34,
+      "stock_id_intended": 3,
+      "resource_kind": 2,
+      "cell": [
+        92,
+        13
+      ],
+      "at": [
+        1048.354670997745,
+        265.24560259513316
+      ],
+      "selected_ids": [
+        5
+      ],
+      "worker_before": [
+        {
+          "id": 5,
+          "mode": "gather",
+          "amount": 0,
+          "material": -1
+        }
+      ],
+      "eligible_empty_ids": [
+        5
+      ],
+      "native_world_tap_only": true
+    },
+    "ack": {
+      "request_id": 5,
+      "session": 1,
+      "accepted": true,
+      "reason": "routed_native_input",
+      "selected": [
+        5
+      ],
+      "tick": 34,
+      "sequence": 219,
+      "native_status": "村民已出發採集鐵礦。",
+      "own_selected_workers": [
+        {
+          "id": 5,
+          "mode": "gather",
+          "cargo_amount": 0,
+          "cargo_material": -1,
+          "has_cargo": false,
+          "cell": [
+            61,
+            -6
+          ],
+          "world": [
+            51.8500022888184,
+            0,
+            -5.10000038146973
+          ]
+        }
+      ],
+      "currentBuildEvidence": {
+        "schema": "vc-current-own-visible-build-reply/1",
+        "session": 1,
+        "tick": 34,
+        "sequence": 219,
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "ownVisibleSites": [],
+        "currentPlacementPreview": null
+      }
+    },
+    "receipt": {
+      "kind": "ui-routed-request",
+      "type": "r40-native-resource-order-receipt",
+      "request_id": 5,
+      "session": 1,
+      "sequence": 219,
+      "tick": 34,
+      "stock_id_intended": 3,
+      "selected_ids": [
+        5
+      ],
+      "actualAccepted": true,
+      "native_status": "村民已出發採集鐵礦。",
+      "gather_ack_confirmed": true,
+      "observed_gather_mode_ids": [
+        5
+      ],
+      "target_verified": false,
+      "individual_assignment_verified": false,
+      "arrival_verified": false,
+      "deposit_verified": false,
+      "resource_kind": 2
+    }
+  },
+  "actual_native_resource_ack": true,
+  "actual_full_stock_target_not_confirmed": true,
+  "actualR41ResourcePreview": {
+    "profile": "r41-resource-preview/1",
+    "session": 1,
+    "live_sequence": 207,
+    "displayed_sequence": 207,
+    "matched": true,
+    "match_ms": 0.29999999701976776,
+    "obstacle_ms": 0.30000000074505806,
+    "scan_ms": 2,
+    "total_ms": 3.099999997764826,
+    "projected_obstacles": 21,
+    "stock_projections": 10,
+    "hit_checks": 9,
+    "stock_rows": 20,
+    "eligible_candidates": 9,
+    "shared_input_matches": 1,
+    "preview_only": true,
+    "action_revalidated_fresh": true,
+    "layout_ms": 1.7000000029802322,
+    "dom_ms": 0,
+    "dom_writes": 9,
+    "sync_ms": 7.099999997764826,
+    "aggregate": {
+      "session": 1,
+      "samples": 1,
+      "total_sync_ms": 7.099999997764826,
+      "max_sync_ms": 7.099999997764826,
+      "max_preview_ms": 3.099999997764826
+    }
+  },
+  "actualR41RasterBudget": {
+    "schema": "vc-r41-real-raster-budget/1",
+    "softwareConfirmed": true,
+    "pixelRatio": 0.375,
+    "requestedRatio": 1,
+    "ladder": [
+      0.375,
+      0.5,
+      0.625,
+      0.75
+    ],
+    "actualFramebuffer": [
+      438,
+      202
+    ],
+    "actualFenceObservations": 6,
+    "actualConsecutiveLowLatencyFrames": 0,
+    "actualPromotions": 0,
+    "actualReductions": 1,
+    "actualRatioChanges": 1,
+    "actualSlowFenceObservations": 4,
+    "lastObservedFenceLatencyMs": 2225.800000000745,
+    "lastObservedDrawCadenceMs": 2292.300000000745,
+    "lastReason": "observed-slow-fence-emergency",
+    "heldNeverPromotes": true,
+    "hardwareProfileUnchanged": true,
+    "sourceCameraAndInputUnchanged": true,
+    "nativeLeaseUnchanged": true,
+    "realDrawOnly": true
+  },
+  "native_stop": {
+    "tick": 53,
+    "sequence": 247,
+    "session": 1,
+    "paused": false,
+    "active": true,
+    "input_allowed": true,
+    "lifecycle": "battle",
+    "recovery": {
+      "actual_hold_tick": -1,
+      "actual_model_identity": "-9223371774123571121",
+      "actual_native_battle_attached": true,
+      "actual_old_battle_fallback_forbidden": true,
+      "actual_paused": false,
+      "actual_tick": 53,
+      "actual_viewport_disable_3d": true,
+      "automatic_return": false,
+      "automatic_save": false,
+      "challenge_sequence": -1,
+      "generation": 0,
+      "hold": false,
+      "profile": "r29-viewport-safe-resume-v1",
+      "reason": "",
+      "resume_ready": false,
+      "saved_viewport_disable_3d": false
+    },
+    "drawBudget": null
+  },
+  "no_new_hold_observed": true,
+  "actual_final_resource_preview": {
+    "profile": "r41-resource-preview/1",
+    "session": 1,
+    "live_sequence": 243,
+    "displayed_sequence": 243,
+    "matched": true,
+    "match_ms": 0.10000000149011612,
+    "obstacle_ms": 0.09999999776482582,
+    "scan_ms": 0.6999999992549419,
+    "total_ms": 0.8999999985098839,
+    "projected_obstacles": 21,
+    "stock_projections": 10,
+    "hit_checks": 9,
+    "stock_rows": 22,
+    "eligible_candidates": 9,
+    "shared_input_matches": 1,
+    "preview_only": true,
+    "action_revalidated_fresh": true,
+    "layout_ms": 0,
+    "dom_ms": 0.10000000149011612,
+    "dom_writes": 0,
+    "sync_ms": 1.300000000745058,
+    "aggregate": {
+      "session": 1,
+      "samples": 9,
+      "total_sync_ms": 24.899999998509884,
+      "max_sync_ms": 7.600000001490116,
+      "max_preview_ms": 6.800000000745058
+    }
+  },
+  "actual_final_raster_budget": {
+    "schema": "vc-r41-real-raster-budget/1",
+    "softwareConfirmed": true,
+    "pixelRatio": 0.375,
+    "requestedRatio": 1,
+    "ladder": [
+      0.375,
+      0.5,
+      0.625,
+      0.75
+    ],
+    "actualFramebuffer": [
+      438,
+      202
+    ],
+    "actualFenceObservations": 14,
+    "actualConsecutiveLowLatencyFrames": 0,
+    "actualPromotions": 0,
+    "actualReductions": 1,
+    "actualRatioChanges": 1,
+    "actualSlowFenceObservations": 11,
+    "lastObservedFenceLatencyMs": 1218.1000000014901,
+    "lastObservedDrawCadenceMs": 1259.4000000022352,
+    "lastReason": "observed-slow-fence-emergency",
+    "heldNeverPromotes": true,
+    "hardwareProfileUnchanged": true,
+    "sourceCameraAndInputUnchanged": true,
+    "nativeLeaseUnchanged": true,
+    "realDrawOnly": true
+  },
+  "actual_screenshot": null,
+  "cargo_verified": false,
+  "errors": []
+}

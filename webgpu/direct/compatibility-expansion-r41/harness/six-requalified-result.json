@@ -1,0 +1,72 @@
+{
+  "schema": "vc-r41-posthoc-same-actual-screenshot-brackets/1",
+  "scope": "Corrected gate over already executed actual screenshot only, no new browser run or later substitution",
+  "source_receipt_sha256": "319cfbf12ede520bbc1cf0368ea7274647dec3db116077bd7b2e7c915d1ccf34",
+  "gate_sha256": "65442c84b9832a141a28afcef35f881e5f6a71d5b31e8df77704f07e0987906d",
+  "executed_runner_source_exact": false,
+  "original_pass": true,
+  "pass": true,
+  "original_image": {
+    "path": "actual-r41-six-keep-and-new-stocks.png",
+    "sha256": "23e2a90ad42a9b05be0f9d6499df0587d1f7dadc1bc49be252a7fe36c4d457c4",
+    "bytes": 383142,
+    "size": [
+      844,
+      390
+    ]
+  },
+  "exact_actual_png_sha_verified": true,
+  "actual_visual_bracket": {
+    "pass": true,
+    "partial": true,
+    "live": true,
+    "same_camera": true,
+    "keep_matched": true,
+    "stock_ids_matched": [
+      "stock:0",
+      "stock:2",
+      "stock:3",
+      "stock:5"
+    ],
+    "newly_admitted_stock_ids": [
+      "stock:3"
+    ],
+    "art_marker_both": true,
+    "before_scope": {
+      "keep": true,
+      "stocks": [
+        "stock:0",
+        "stock:2",
+        "stock:3",
+        "stock:5"
+      ],
+      "fixed": [
+        "stock:3"
+      ],
+      "art": true
+    },
+    "after_scope": {
+      "keep": true,
+      "stocks": [
+        "stock:0",
+        "stock:2",
+        "stock:3",
+        "stock:5"
+      ],
+      "fixed": [
+        "stock:3"
+      ],
+      "art": true
+    }
+  },
+  "partial": true,
+  "native_continued_after_close": true,
+  "interaction_pass": false,
+  "interaction_result": {
+    "exact_native_camera_ack": false,
+    "camera_changed": false,
+    "newer_scene": true,
+    "request": {},
+    "reply": {}
+  }
+}

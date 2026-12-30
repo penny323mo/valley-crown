@@ -1,0 +1,1985 @@
+{
+  "scope": "detached exact native R39 opening packet (not R40 late actual browser state) and pinned GLB positions/index/TRS only, no texture or browser rendering proof",
+  "nativePacketSha": "9f59e47da49fe636f460ee922427a606f72e733ae857e64df3a2c9de74a5b875",
+  "catalogSha": "766c125e6e9556399f575bb2c96a98ae4920805e838bbc37acba3875df8ac381",
+  "checks": {
+    "whole_empty_corner_rejected_pieces_admitted": true,
+    "disconnected_components_inside_one_primitive": true,
+    "edge_crossing_connected_triangle_rejected": true,
+    "vertical_degenerate_outside_rejected": true,
+    "transformed_piece_exact_world_bounds": true,
+    "negative_cache_prevents_repeat_evaluation": true,
+    "cache_requires_current_full_mask_even_when_negative_cached": true,
+    "cache_exact_mask_set_order_independent": true,
+    "cache_session_pose_and_source_changes_miss": true,
+    "cache_bounded_and_clear": true,
+    "unsupported_dynamic_is_withheld": true,
+    "exact_opening_packet_source_masks_and_triangles": true
+  },
+  "passCount": 12,
+  "pass": true,
+  "comparison": {
+    "admitted": [
+      "stock:0",
+      "stock:2",
+      "stock:3",
+      "stock:5",
+      "stock:10",
+      "stock:12",
+      "stock:13",
+      "stock:15",
+      "stock:20",
+      "stock:22",
+      "stock:23",
+      "stock:25"
+    ],
+    "wholeGapAdmitted": [
+      "stock:3",
+      "stock:13",
+      "stock:23"
+    ],
+    "withheld": [
+      "stock:1",
+      "stock:4",
+      "stock:6",
+      "stock:7",
+      "stock:8",
+      "stock:9",
+      "stock:11",
+      "stock:14",
+      "stock:16",
+      "stock:17",
+      "stock:18",
+      "stock:19",
+      "stock:21",
+      "stock:24",
+      "stock:26",
+      "stock:27",
+      "stock:28",
+      "stock:29"
+    ]
+  },
+  "detachedGeometryAndExactMaskMs": 133.13685699999996,
+  "observed": [
+    {
+      "id": "stock:0",
+      "kind": 0,
+      "sourceSha": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "triangles": 584,
+      "pose": {
+        "world": [
+          60.3500022888184,
+          0,
+          5.88897275924683
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "66,8;66,9;67,7;67,8;67,9;68,7;68,8",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 73,
+      "pieceChecks": 73,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "meshCount": 3,
+      "vertexCount": 757,
+      "wholeBounds": [
+        59.634401706531406,
+        5.31597386253665,
+        60.95474317424586,
+        6.507389785115117
+      ]
+    },
+    {
+      "id": "stock:1",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          68.4250030517578,
+          0,
+          -2.20836472511292
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "80,-1;80,-2;80,-3;81,-1;81,-2;81,-3;81,-4;82,-1;82,-2;82,-3;82,-4;82,-5;83,-2;83,-3;83,-4;83,-5;84,-3;84,-4;84,-5",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            67.79512204097746,
+            -3.9312109811401417,
+            68.50876967741011,
+            -3.0464869873428393
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            68.42061903940676,
+            -1.2856496436691334,
+            69.14771674705504,
+            -0.45979405807495605
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            66.64627958702086,
+            -2.1511299474334766,
+            67.46508996320723,
+            -1.4526804821395922
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            66.6625737087631,
+            -2.1344129754400303,
+            67.49413828683852,
+            -1.3732175962829638
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            68.9479758279228,
+            -3.7741700275039722,
+            69.73214028907775,
+            -2.9668320553207446
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            68.96175785230635,
+            -3.741504894027715,
+            69.75186251235961,
+            -2.9555766718292285
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        66.64628958702086,
+        -3.9312009811401416,
+        70.1383831501007,
+        -0.45980405807495606
+      ]
+    },
+    {
+      "id": "stock:2",
+      "kind": 2,
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "pose": {
+        "world": [
+          60.3500022888184,
+          0,
+          -5.88897275924683
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "73,-6;73,-7;73,-8;74,-6;74,-7;74,-8;74,-9;75,-10;75,-6;75,-7;75,-8;75,-9;76,-10;76,-7;76,-8;76,-9;77,-10;77,-8;77,-9",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 3,
+      "pieceChecks": 3,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "meshCount": 1,
+      "vertexCount": 2520,
+      "wholeBounds": [
+        59.460734588781655,
+        -6.812442036751826,
+        60.90242950135754,
+        -5.163893541592481
+      ]
+    },
+    {
+      "id": "stock:3",
+      "kind": 2,
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "pose": {
+        "world": [
+          85,
+          0,
+          8.83345890045166
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "93,12;93,13;94,11;94,12;94,13;95,11;95,12",
+      "ok": true,
+      "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+      "wholeBoundsFits": false,
+      "pieceCount": 3,
+      "pieceChecks": 3,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "meshCount": 1,
+      "vertexCount": 2520,
+      "wholeBounds": [
+        84.11073229996325,
+        7.9099896229466635,
+        85.55242721253913,
+        9.558538118106009
+      ]
+    },
+    {
+      "id": "stock:4",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          64.1750030517578,
+          0,
+          -9.56958103179932
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "80,-11;80,-12;80,-13;81,-11;81,-12;81,-13;81,-14;82,-11;82,-12;82,-13;82,-14;82,-15;83,-12;83,-13;83,-14;83,-15;84,-13;84,-14;84,-15",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            63.54512204097746,
+            -11.292427287826541,
+            64.25876967741011,
+            -10.40770329402924
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            64.17061903940676,
+            -8.646865950355533,
+            64.89771674705504,
+            -7.8210103647613565
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            62.39627958702086,
+            -9.512346254119876,
+            63.215089963207234,
+            -8.813896788825993
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            62.412573708763105,
+            -9.49562928212643,
+            63.24413828683852,
+            -8.734433902969364
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            64.6979758279228,
+            -11.135386334190372,
+            65.48214028907775,
+            -10.328048362007145
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            64.71175785230635,
+            -11.102721200714115,
+            65.50186251235961,
+            -10.316792978515629
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        62.39628958702086,
+        -11.292417287826542,
+        65.8883831501007,
+        -7.821020364761356
+      ]
+    },
+    {
+      "id": "stock:5",
+      "kind": 0,
+      "sourceSha": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "triangles": 584,
+      "pose": {
+        "world": [
+          96.0500030517578,
+          0,
+          -5.88897275924683
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "116,-7;116,-8;117,-7;117,-8;117,-9;118,-8;118,-9",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 73,
+      "pieceChecks": 73,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "meshCount": 3,
+      "vertexCount": 757,
+      "wholeBounds": [
+        95.3344024694708,
+        -6.46197165595701,
+        96.65474393718526,
+        -5.270555733378543
+      ]
+    },
+    {
+      "id": "stock:6",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          98.6000061035156,
+          0,
+          11.7779455184937
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "106,16;106,17;106,18;107,15;107,16;107,17;107,18;108,14;108,15;108,16;108,17;108,18;109,14;109,15;109,16;109,17;110,14;110,15;110,16",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            97.97012509273526,
+            10.055099262466479,
+            98.68377272916791,
+            10.93982325626378
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            98.59562209116456,
+            12.700660599937487,
+            99.32271979881284,
+            13.526516185531664
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            96.82128263877865,
+            11.835180296173144,
+            97.64009301496503,
+            12.533629761467028
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            96.8375767605209,
+            11.85189726816659,
+            97.66914133859632,
+            12.613092647323656
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            99.1229788796806,
+            10.212140216102648,
+            99.90714334083555,
+            11.019478188285875
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            99.13676090406415,
+            10.244805349578906,
+            99.9268655641174,
+            11.030733571777391
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        96.82129263877866,
+        10.055109262466479,
+        100.31338620185849,
+        13.526506185531664
+      ]
+    },
+    {
+      "id": "stock:7",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          100.725006103516,
+          0,
+          3.68060827255249
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "114,5;114,6;114,7;115,4;115,5;115,6;115,7;116,3;116,4;116,5;116,6;116,7;117,3;117,4;117,5;117,6;118,3;118,4;118,5",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            100.09512509273566,
+            1.957762016525268,
+            100.80877272916831,
+            2.8424860103225704
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            100.72062209116496,
+            4.603323353996277,
+            101.44771979881324,
+            5.429178939590454
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            98.94628263877905,
+            3.737843050231933,
+            99.76509301496543,
+            4.4362925155258175
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            98.9625767605213,
+            3.7545600222253794,
+            99.79414133859672,
+            4.515755401382446
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            101.247978879681,
+            2.1148029701614375,
+            102.03214334083594,
+            2.922140942344665
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            101.26176090406454,
+            2.147468103637695,
+            102.0518655641178,
+            2.9333963258361813
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        98.94629263877906,
+        1.957772016525268,
+        102.43838620185889,
+        5.429168939590454
+      ]
+    },
+    {
+      "id": "stock:8",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          100.725006103516,
+          0,
+          -3.68060827255249
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "119,-3;119,-4;119,-5;120,-3;120,-4;120,-5;120,-6;121,-3;121,-4;121,-5;121,-6;121,-7;122,-4;122,-5;122,-6;122,-7;123,-5;123,-6;123,-7",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            100.09512509273566,
+            -5.4034545285797115,
+            100.80877272916831,
+            -4.51873053478241
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            100.72062209116496,
+            -2.7578931911087032,
+            101.44771979881324,
+            -1.9320376055145259
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            98.94628263877905,
+            -3.6233734948730465,
+            99.76509301496543,
+            -2.924924029579162
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            98.9625767605213,
+            -3.6066565228796,
+            99.79414133859672,
+            -2.8454611437225337
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            101.247978879681,
+            -5.246413574943542,
+            102.03214334083594,
+            -4.439075602760315
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            101.26176090406454,
+            -5.213748441467285,
+            102.0518655641178,
+            -4.427820219268799
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        98.94629263877906,
+        -5.403444528579712,
+        102.43838620185889,
+        -1.932047605514526
+      ]
+    },
+    {
+      "id": "stock:9",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          98.6000061035156,
+          0,
+          -11.7779455184937
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "122,-14;122,-15;122,-16;123,-14;123,-15;123,-16;123,-17;124,-14;124,-15;124,-16;124,-17;124,-18;125,-15;125,-16;125,-17;125,-18;126,-16;126,-17;126,-18",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            97.97012509273526,
+            -13.500791774520922,
+            98.68377272916791,
+            -12.61606778072362
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            98.59562209116456,
+            -10.855230437049913,
+            99.32271979881284,
+            -10.029374851455737
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            96.82128263877865,
+            -11.720710740814257,
+            97.64009301496503,
+            -11.022261275520373
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            96.8375767605209,
+            -11.70399376882081,
+            97.66914133859632,
+            -10.942798389663745
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            99.1229788796806,
+            -13.343750820884752,
+            99.90714334083555,
+            -12.536412848701525
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            99.13676090406415,
+            -13.311085687408495,
+            99.9268655641174,
+            -12.52515746521001
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        96.82129263877866,
+        -13.500781774520922,
+        100.31338620185849,
+        -10.029384851455736
+      ]
+    },
+    {
+      "id": "stock:10",
+      "kind": 0,
+      "sourceSha": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "triangles": 584,
+      "pose": {
+        "world": [
+          35.2750015258789,
+          0,
+          49.3201484680176
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "7,67;7,68;8,66;8,67;8,68;9,66;9,67",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 73,
+      "pieceChecks": 73,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "meshCount": 3,
+      "vertexCount": 757,
+      "wholeBounds": [
+        34.5594009435919,
+        48.74714957130742,
+        35.87974241130635,
+        49.93856549388589
+      ]
+    },
+    {
+      "id": "stock:11",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          32.2999992370605,
+          0,
+          60.3619728088379
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-1,80;-1,81;-1,82;-2,80;-2,81;-2,82;-2,83;-3,80;-3,81;-3,82;-3,83;-3,84;-4,81;-4,82;-4,83;-4,84;-5,82;-5,83;-5,84",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            31.670118226280163,
+            58.63912655281067,
+            32.38376586271281,
+            59.52385054660798
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            32.29561522470946,
+            61.28468789028168,
+            33.02271293235774,
+            62.110543475875865
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            30.52127577232356,
+            60.41920758651734,
+            31.34008614850993,
+            61.11765705181123
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            30.537569894065808,
+            60.435924558510784,
+            31.369134472141216,
+            61.19711993766786
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            32.8229720132255,
+            58.79616750644684,
+            33.60713647438045,
+            59.603505478630076
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            32.83675403760905,
+            58.8288326399231,
+            33.62685869766231,
+            59.61476086212159
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        30.52128577232356,
+        58.639136552810676,
+        34.01337933540339,
+        62.11053347587586
+      ]
+    },
+    {
+      "id": "stock:12",
+      "kind": 2,
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "pose": {
+        "world": [
+          25.0750007629395,
+          0,
+          55.2091217041016
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-10,75;-10,76;-10,77;-6,73;-6,74;-6,75;-7,73;-7,74;-7,75;-7,76;-8,73;-8,74;-8,75;-8,76;-8,77;-9,74;-9,75;-9,76;-9,77",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 3,
+      "pieceChecks": 3,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "meshCount": 1,
+      "vertexCount": 2520,
+      "wholeBounds": [
+        24.18573306290275,
+        54.2856524265966,
+        25.627427975478632,
+        55.934200921755945
+      ]
+    },
+    {
+      "id": "stock:13",
+      "kind": 2,
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "pose": {
+        "world": [
+          50.1500015258789,
+          0,
+          69.1954345703125
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "11,94;11,95;12,93;12,94;12,95;13,93;13,94",
+      "ok": true,
+      "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+      "wholeBoundsFits": false,
+      "pieceCount": 3,
+      "pieceChecks": 3,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "meshCount": 1,
+      "vertexCount": 2520,
+      "wholeBounds": [
+        49.26073382584215,
+        68.27196529280751,
+        50.702428738418035,
+        69.92051378796685
+      ]
+    },
+    {
+      "id": "stock:14",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          23.8000011444092,
+          0,
+          60.3619728088379
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-11,80;-11,81;-11,82;-12,80;-12,81;-12,82;-12,83;-13,80;-13,81;-13,82;-13,83;-13,84;-14,81;-14,82;-14,83;-14,84;-15,82;-15,83;-15,84",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            23.170120133628867,
+            58.63912655281067,
+            23.883767770061514,
+            59.52385054660798
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            23.795617132058165,
+            61.28468789028168,
+            24.522714839706442,
+            62.110543475875865
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            22.021277679672263,
+            60.41920758651734,
+            22.840088055858633,
+            61.11765705181123
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            22.03757180141451,
+            60.435924558510784,
+            22.86913637948992,
+            61.19711993766786
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            24.32297392057421,
+            58.79616750644684,
+            25.107138381729147,
+            59.603505478630076
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            24.336755944957755,
+            58.8288326399231,
+            25.126860605011007,
+            59.61476086212159
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        22.021287679672263,
+        58.639136552810676,
+        25.513381242752097,
+        62.11053347587586
+      ]
+    },
+    {
+      "id": "stock:15",
+      "kind": 0,
+      "sourceSha": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "triangles": 584,
+      "pose": {
+        "world": [
+          42.9250030517578,
+          0,
+          86.1262283325195
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "-7,116;-7,117;-8,116;-8,117;-8,118;-9,117;-9,118",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 73,
+      "pieceChecks": 73,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "meshCount": 3,
+      "vertexCount": 757,
+      "wholeBounds": [
+        42.2094024694708,
+        85.55322943580933,
+        43.52974393718526,
+        86.74464535838779
+      ]
+    },
+    {
+      "id": "stock:16",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          59.5,
+          0,
+          79.5011367797852
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "14,108;14,109;14,110;15,107;15,108;15,109;15,110;16,106;16,107;16,108;16,109;16,110;17,106;17,107;17,108;17,109;18,106;18,107;18,108",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            58.87011898921966,
+            77.77829052375797,
+            59.583766625652316,
+            78.66301451755528
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            59.49561598764896,
+            80.42385186122898,
+            60.222713695297244,
+            81.24970744682317
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            57.72127653526306,
+            79.55837155746464,
+            58.540086911449436,
+            80.25682102275853
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            57.73757065700531,
+            79.57508852945809,
+            58.56913523508072,
+            80.33628390861516
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            60.022972776165005,
+            77.93533147739414,
+            60.80713723731995,
+            78.74266944957738
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            60.03675480054855,
+            77.9679966108704,
+            60.82685946060181,
+            78.7539248330689
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        57.72128653526306,
+        77.77830052375798,
+        61.213380098342896,
+        81.24969744682316
+      ]
+    },
+    {
+      "id": "stock:17",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          53.5500030517578,
+          0,
+          85.3901062011719
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "3,116;3,117;3,118;4,115;4,116;4,117;4,118;5,114;5,115;5,116;5,117;5,118;6,114;6,115;6,116;6,117;7,114;7,115;7,116",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            52.92012204097746,
+            83.66725994514468,
+            53.633769677410115,
+            84.55198393894199
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            53.54561903940676,
+            86.31282128261569,
+            54.27271674705504,
+            87.13867686820987
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            51.77127958702086,
+            85.44734097885134,
+            52.590089963207234,
+            86.14579044414523
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            51.787573708763105,
+            85.46405795084479,
+            52.61913828683852,
+            86.22525333000186
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            54.072975827922804,
+            83.82430089878085,
+            54.85714028907775,
+            84.63163887096408
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            54.08675785230635,
+            83.8569660322571,
+            54.87686251235961,
+            84.6428942544556
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        51.77128958702086,
+        83.66726994514468,
+        55.263383150100694,
+        87.13866686820987
+      ]
+    },
+    {
+      "id": "stock:18",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          47.1750030517578,
+          0,
+          89.0707092285156
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-3,119;-3,120;-3,121;-4,119;-4,120;-4,121;-4,122;-5,119;-5,120;-5,121;-5,122;-5,123;-6,120;-6,121;-6,122;-6,123;-7,121;-7,122;-7,123",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            46.54512204097746,
+            87.34786297248837,
+            47.258769677410115,
+            88.23258696628568
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            47.17061903940676,
+            89.99342430995938,
+            47.89771674705504,
+            90.81927989555356
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            45.39627958702086,
+            89.12794400619504,
+            46.215089963207234,
+            89.82639347148893
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            45.412573708763105,
+            89.14466097818848,
+            46.24413828683852,
+            89.90585635734556
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            47.697975827922804,
+            87.50490392612454,
+            48.48214028907775,
+            88.31224189830778
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            47.71175785230635,
+            87.5375690596008,
+            48.50186251235961,
+            88.32349728179929
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        45.39628958702086,
+        87.34787297248837,
+        48.888383150100694,
+        90.81926989555356
+      ]
+    },
+    {
+      "id": "stock:19",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          39.1000022888184,
+          0,
+          91.2790832519531
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-14,122;-14,123;-14,124;-15,122;-15,123;-15,124;-15,125;-16,122;-16,123;-16,124;-16,125;-16,126;-17,123;-17,124;-17,125;-17,126;-18,124;-18,125;-18,126",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            38.470121278038064,
+            89.55623699592587,
+            39.18376891447072,
+            90.44096098972318
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            39.09561827646736,
+            92.20179833339688,
+            39.822715984115646,
+            93.02765391899106
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            37.32127882408146,
+            91.33631802963254,
+            38.14008920026784,
+            92.03476749492643
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            37.33757294582371,
+            91.35303500162598,
+            38.169137523899124,
+            92.11423038078306
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            39.62297506498341,
+            89.71327794956204,
+            40.40713952613835,
+            90.52061592174528
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            39.63675708936695,
+            89.7459430830383,
+            40.42686174942021,
+            90.53187130523679
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        37.32128882408146,
+        89.55624699592587,
+        40.8133823871613,
+        93.02764391899106
+      ]
+    },
+    {
+      "id": "stock:20",
+      "kind": 0,
+      "sourceSha": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "triangles": 584,
+      "pose": {
+        "world": [
+          -25.0750007629395,
+          0,
+          55.2091217041016
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "-66,74;-66,75;-67,74;-67,75;-67,76;-68,75;-68,76",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 73,
+      "pieceChecks": 73,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "meshCount": 3,
+      "vertexCount": 757,
+      "wholeBounds": [
+        -25.790601345226495,
+        54.636122807391416,
+        -24.470259877512042,
+        55.82753872996989
+      ]
+    },
+    {
+      "id": "stock:21",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          -36.125,
+          0,
+          58.1536102294922
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-80,77;-80,78;-80,79;-81,77;-81,78;-81,79;-81,80;-82,77;-82,78;-82,79;-82,80;-82,81;-83,78;-83,79;-83,80;-83,81;-84,79;-84,80;-84,81",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            -36.75488101078034,
+            56.43076397346498,
+            -36.041233374347684,
+            57.315487967262285
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            -36.12938401235104,
+            59.076325310935985,
+            -35.402286304702756,
+            59.90218089653017
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            -37.90372346473694,
+            58.21084500717164,
+            -37.084913088550564,
+            58.90929447246553
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            -37.88742934299469,
+            58.22756197916509,
+            -37.05586476491928,
+            58.98875735832216
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            -35.602027223834995,
+            56.587804927101146,
+            -34.81786276268005,
+            57.39514289928438
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            -35.58824519945145,
+            56.620470060577404,
+            -34.79814053939819,
+            57.406398282775896
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -37.90371346473694,
+        56.43077397346498,
+        -34.411619901657104,
+        59.902170896530166
+      ]
+    },
+    {
+      "id": "stock:22",
+      "kind": 2,
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "pose": {
+        "world": [
+          -35.2750015258789,
+          0,
+          49.3201484680176
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-73,65;-73,66;-73,67;-74,65;-74,66;-74,67;-74,68;-75,65;-75,66;-75,67;-75,68;-75,69;-76,66;-76,67;-76,68;-76,69;-77,67;-77,68;-77,69",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 3,
+      "pieceChecks": 3,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "meshCount": 1,
+      "vertexCount": 2520,
+      "wholeBounds": [
+        -36.164269225915646,
+        48.3966791905126,
+        -34.72257431333976,
+        50.04522768567195
+      ]
+    },
+    {
+      "id": "stock:23",
+      "kind": 2,
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "pose": {
+        "world": [
+          -34.8500022888184,
+          0,
+          78.0288925170898
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "-93,105;-93,106;-94,105;-94,106;-94,107;-95,106;-95,107",
+      "ok": true,
+      "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+      "wholeBoundsFits": false,
+      "pieceCount": 3,
+      "pieceChecks": 3,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "meshCount": 1,
+      "vertexCount": 2520,
+      "wholeBounds": [
+        -35.73926998885515,
+        77.10542323958481,
+        -34.297575076279266,
+        78.75397173474416
+      ]
+    },
+    {
+      "id": "stock:24",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          -40.375,
+          0,
+          50.7923927307129
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-80,67;-80,68;-80,69;-81,67;-81,68;-81,69;-81,70;-82,67;-82,68;-82,69;-82,70;-82,71;-83,68;-83,69;-83,70;-83,71;-84,69;-84,70;-84,71",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            -41.00488101078034,
+            49.06954647468567,
+            -40.291233374347684,
+            49.95427046848298
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            -40.37938401235104,
+            51.71510781215668,
+            -39.652286304702756,
+            52.540963397750865
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            -42.15372346473694,
+            50.84962750839234,
+            -41.334913088550564,
+            51.54807697368623
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            -42.13742934299469,
+            50.866344480385784,
+            -41.30586476491928,
+            51.62753985954286
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            -39.852027223834995,
+            49.22658742832184,
+            -39.06786276268005,
+            50.033925400505076
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            -39.83824519945145,
+            49.2592525617981,
+            -39.04814053939819,
+            50.04518078399659
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -42.15371346473694,
+        49.069556474685676,
+        -38.661619901657104,
+        52.54095339775086
+      ]
+    },
+    {
+      "id": "stock:25",
+      "kind": 0,
+      "sourceSha": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "triangles": 584,
+      "pose": {
+        "world": [
+          -53.125,
+          0,
+          80.2372512817383
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "-116,108;-116,109;-117,108;-117,109;-117,110;-118,109;-118,110",
+      "ok": true,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 73,
+      "pieceChecks": 73,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "meshCount": 3,
+      "vertexCount": 757,
+      "wholeBounds": [
+        -53.840600582286996,
+        79.66425238502812,
+        -52.52025911457254,
+        80.85566830760658
+      ]
+    },
+    {
+      "id": "stock:26",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          -39.1000022888184,
+          0,
+          91.2790832519531
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-106,122;-106,123;-106,124;-107,122;-107,123;-107,124;-107,125;-108,122;-108,123;-108,124;-108,125;-108,126;-109,123;-109,124;-109,125;-109,126;-110,124;-110,125;-110,126",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            -39.72988329959874,
+            89.55623699592587,
+            -39.016235663166086,
+            90.44096098972318
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            -39.10438630116944,
+            92.20179833339688,
+            -38.37728859352116,
+            93.02765391899106
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            -40.878725753555344,
+            91.33631802963254,
+            -40.05991537736897,
+            92.03476749492643
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            -40.862431631813095,
+            91.35303500162598,
+            -40.03086705373768,
+            92.11423038078306
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            -38.5770295126534,
+            89.71327794956204,
+            -37.79286505149845,
+            90.52061592174528
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            -38.56324748826985,
+            89.7459430830383,
+            -37.77314282821659,
+            90.53187130523679
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -40.87871575355534,
+        89.55624699592587,
+        -37.38662219047551,
+        93.02764391899106
+      ]
+    },
+    {
+      "id": "stock:27",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          -47.1750030517578,
+          0,
+          89.0707092285156
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-114,119;-114,120;-114,121;-115,119;-115,120;-115,121;-115,122;-116,119;-116,120;-116,121;-116,122;-116,123;-117,120;-117,121;-117,122;-117,123;-118,121;-118,122;-118,123",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            -47.804884062538136,
+            87.34786297248837,
+            -47.09123642610548,
+            88.23258696628568
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            -47.17938706410884,
+            89.99342430995938,
+            -46.452289356460554,
+            90.81927989555356
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            -48.95372651649474,
+            89.12794400619504,
+            -48.13491614030836,
+            89.82639347148893
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            -48.93743239475249,
+            89.14466097818848,
+            -48.105867816677076,
+            89.90585635734556
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            -46.65203027559279,
+            87.50490392612454,
+            -45.86786581443785,
+            88.31224189830778
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            -46.63824825120925,
+            87.5375690596008,
+            -45.84814359115599,
+            88.32349728179929
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -48.95371651649474,
+        87.34787297248837,
+        -45.4616229534149,
+        90.81926989555356
+      ]
+    },
+    {
+      "id": "stock:28",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          -53.5500030517578,
+          0,
+          85.3901062011719
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-119,114;-119,115;-119,116;-120,114;-120,115;-120,116;-120,117;-121,114;-121,115;-121,116;-121,117;-121,118;-122,115;-122,116;-122,117;-122,118;-123,116;-123,117;-123,118",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            -54.179884062538136,
+            83.66725994514468,
+            -53.46623642610548,
+            84.55198393894199
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            -53.55438706410884,
+            86.31282128261569,
+            -52.827289356460554,
+            87.13867686820987
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            -55.32872651649474,
+            85.44734097885134,
+            -54.50991614030836,
+            86.14579044414523
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            -55.31243239475249,
+            85.46405795084479,
+            -54.480867816677076,
+            86.22525333000186
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            -53.02703027559279,
+            83.82430089878085,
+            -52.24286581443785,
+            84.63163887096408
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            -53.01324825120925,
+            83.8569660322571,
+            -52.22314359115599,
+            84.6428942544556
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -55.32871651649474,
+        83.66726994514468,
+        -51.8366229534149,
+        87.13866686820987
+      ]
+    },
+    {
+      "id": "stock:29",
+      "kind": 1,
+      "sourceSha": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "triangles": 2562,
+      "pose": {
+        "world": [
+          -59.5,
+          0,
+          79.5011367797852
+        ],
+        "yaw": 0
+      },
+      "maskCells": 19,
+      "maskSignature": "-122,106;-122,107;-122,108;-123,106;-123,107;-123,108;-123,109;-124,106;-124,107;-124,108;-124,109;-124,110;-125,107;-125,108;-125,109;-125,110;-126,108;-126,109;-126,110",
+      "ok": false,
+      "classification": "PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT",
+      "wholeBoundsFits": false,
+      "pieceCount": 504,
+      "pieceChecks": 504,
+      "failedPieceCount": 6,
+      "failedPieces": [
+        {
+          "piece": 81,
+          "bounds": [
+            -60.12988101078034,
+            77.77829052375797,
+            -59.416233374347684,
+            78.66301451755528
+          ]
+        },
+        {
+          "piece": 245,
+          "bounds": [
+            -59.50438401235104,
+            80.42385186122898,
+            -58.777286304702756,
+            81.24970744682317
+          ]
+        },
+        {
+          "piece": 289,
+          "bounds": [
+            -61.27872346473694,
+            79.55837155746464,
+            -60.459913088550564,
+            80.25682102275853
+          ]
+        },
+        {
+          "piece": 305,
+          "bounds": [
+            -61.26242934299469,
+            79.57508852945809,
+            -60.43086476491928,
+            80.33628390861516
+          ]
+        },
+        {
+          "piece": 357,
+          "bounds": [
+            -58.977027223834995,
+            77.93533147739414,
+            -58.19286276268005,
+            78.74266944957738
+          ]
+        },
+        {
+          "piece": 373,
+          "bounds": [
+            -58.96324519945145,
+            77.9679966108704,
+            -58.17314053939819,
+            78.7539248330689
+          ]
+        }
+      ],
+      "meshCount": 3,
+      "vertexCount": 6846,
+      "wholeBounds": [
+        -61.27871346473694,
+        77.77830052375798,
+        -57.786619901657104,
+        81.24969744682316
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+/** Private 6P narrow interactive preview: native touch dispatcher only.
+ * No synthetic DOM events, simulation writes, native draw lease or public admission. */
+import {uniqueCell,cellPolygon} from './actual-topology.mjs';
+import {current} from './compatibility-six-authority-r39.mjs';
+const P='vc-crossroads-render/1',MAX_AGE=700,MAX_GESTURE=2500,ACK_MS=2000;
+const finite=Number.isFinite,vec=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(finite);
+const rect=r=>vec(r,4)&&r[2]>0&&r[3]>0;
+const copy=x=>x==null?null:structuredClone(x);
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const center=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+const inside=(p,r,pad=0)=>p[0]>=r[0]-pad&&p[1]>=r[1]-pad&&p[0]<r[0]+r[2]+pad&&p[1]<r[1]+r[3]+pad;
+const span=v=>{const r=v.logical_rect,hh=v.keep_aspect===1?v.orthographic_size:v.orthographic_size/(r[2]/r[3]);return[hh*r[2]/r[3],hh]};
+const dot=(a,b)=>a.reduce((s,n,i)=>s+n*b[i],0);
+export function project(v,p){
+ const [x,y,w,h]=v.logical_rect,[ww,hh]=span(v),d=p.map((n,i)=>n-v.position[i]);
+ return[x+w*(.5+dot(v.basis[0],d)/ww),y+h*(.5-dot(v.basis[1],d)/hh)];
+}
+export function ground(v,p){
+ const [x,y,w,h]=v.logical_rect,[ww,hh]=span(v),a=((p[0]-x)/w-.5)*ww,b=(.5-(p[1]-y)/h)*hh;
+ const o=v.position.map((n,i)=>n+a*v.basis[0][i]+b*v.basis[1][i]),axis=v.basis[2];
+ if(Math.abs(axis[1])<1e-6)return null;
+ const t=o[1]/axis[1];if(!finite(t)||t<v.near||t>v.far)return null;
+ return[o[0]-t*axis[0],0,o[2]-t*axis[2]];
+}
+const cameraKey=v=>JSON.stringify([v.logical_rect,v.position,v.basis,v.orthographic_size,v.keep_aspect,v.near,v.far]);
+const match=(a,b)=>a&&b&&a.session===b.session&&a.sequence===b.sequence&&a.tick===b.tick;
+export function parseNativeInputSurface(raw){
+ const h=raw?.hud;
+ if(!h||typeof h.pending!=='string'||typeof h.rally!=='boolean'||h.lifecycle_state!=='battle')return null;
+ if(!Array.isArray(h.world_input_exclusions)||h.world_input_exclusions.length>512||!h.world_input_exclusions.every(rect))return null;
+ return {session:raw.session,sequence:raw.sequence,tick:raw.tick,exclusions:h.world_input_exclusions.map(x=>x.slice()),pending:h.pending,rally:h.rally};
+}
+function fresh(ctx,t){
+ const {a,surface,r,canvas,at,epoch,armed}=ctx??{};
+ if(!armed||!canvas?.isConnected||canvas.style.visibility!=='visible'||!Number.isSafeInteger(epoch)||!a?.active||!a.native?.input_allowed||a.native.paused||a.native.winner>=0)return false;
+ if(!match(a,r)||!r.actualFrame||r.error||!match(a,surface)||surface.pending||surface.rally||!Number.isFinite(at)||t-at<0||t-at>MAX_AGE)return false;
+ if(!r.actualCamera||cameraKey(a.view)!==cameraKey(r.actualCamera))return false;
+ const box=canvas.getBoundingClientRect(),[, ,w,h]=a.view.logical_rect;
+ return box.width>0&&box.height>0&&Math.abs(box.width/box.height-w/h)<.02;
+}
+function toLogical(ctx,client){
+ const box=ctx.canvas.getBoundingClientRect(),[x,y,w,h]=ctx.a.view.logical_rect;
+ return[x+(client[0]-box.left)*w/box.width,y+(client[1]-box.top)*h/box.height];
+}
+const blocked=(ctx,p)=>!inside(p,ctx.a.view.logical_rect)||ctx.surface.exclusions.some(r=>inside(p,r,2));
+function actualCell(a,p){const g=ground(a.view,p);if(!g)return null;const c=uniqueCell(a.terrain,g[0],g[2]);return c&&current(a.terrain,c)?c:null;}
+function nearObjects(a,p){
+ const rows=[];
+ for(const kind of ['actors','sites','keeps','stocks','flags'])for(const row of a.rows[kind]){
+  if(kind==='keeps'&&!row.alive||kind==='stocks'&&row.left<=0)continue;
+  const id=kind.replace(/s$/,'')+':'+row.id;
+  const anchor=project(a.view,row.world),mask=a.masks.get(id);
+  if(kind==='actors'){
+   if(dist(anchor,p)<=20)rows.push({id,kind,row,anchor});continue;
+  }
+  // Project exact native footprint incl. a conservative elevation halo;
+  // an unaudited missing mask blocks a larger neighborhood, not clicks on
+  // an imputed model.
+  const corners=mask?.flatMap(c=>cellPolygon(a.terrain,...c).map(([x,z])=>project(a.view,[x,0,z])))??[];
+  if(corners.length){
+   const xs=corners.map(q=>q[0]),ys=corners.map(q=>q[1]),lx=Math.min(...xs),ly=Math.min(...ys);
+   if(inside(p,[lx,ly,Math.max(...xs)-lx,Math.max(...ys)-ly],45))rows.push({id,kind,row,anchor});
+  }else if(dist(anchor,p)<=85)rows.push({id,kind,row,anchor});
+ }
+ return rows;
+}
+export function classifyTap(ctx,p){
+ const {a,r}=ctx;if(blocked(ctx,p)||!actualCell(a,p))return null;
+ const near=nearObjects(a,p);
+ const hit=near.filter(x=>x.kind==='actors'&&x.row.seat===0&&dist(x.anchor,p)<=12&&r.rendered?.some(q=>q.id===x.id));
+ if(hit.length===1&&near.length===1)return {type:'world_tap_px',at:p,expected:{kind:'select',actor:hit[0].row.id}};
+ if(near.length===0&&a.native.selected?.length&&a.native.selected.every(id=>r.rendered?.some(q=>q.id==='actor:'+id)))return {type:'world_tap_px',at:p,expected:{kind:'context-ground',actors:a.native.selected.slice()}};
+ return null;
+}
+export function classifyBox(ctx,a,b){
+ if(blocked(ctx,a)||blocked(ctx,b)||!actualCell(ctx.a,a)||!actualCell(ctx.a,b))return null;
+ const x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(a[0]-b[0]),h=Math.abs(a[1]-b[1]);if(w<8||h<8)return null;
+ const box=[x,y,w,h];
+ // Refuse a box that sweeps a native UI rectangle, even if endpoints pass.
+ if(ctx.surface.exclusions.some(r=>x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+h>r[1]))return null;
+ const own=ctx.a.rows.actors.filter(row=>row.seat===0&&inside(project(ctx.a.view,row.world),box));
+ if(!own.length||own.some(row=>!ctx.r.rendered?.some(q=>q.id==='actor:'+row.id)))return null;
+ return {type:'world_box_px',a,b,expected:{kind:'box',actors:own.map(row=>row.id)}};
+}
+export function createSixInteraction({getContext,getCallback,now=()=>performance.now()}){
+ let enabled=false,armedEpoch=null,pending=null,seq=0,gesture=null,lastRequest=null,lastReply=null,reason='not-enabled',canvas=null,handlers=null;
+ const counts={sent:0,accepted:0,rejected:0,blocked:0,unknown:0};
+ const deny=r=>{reason=r;counts.blocked++;return false;};
+ function release(){if(gesture&&canvas)for(const id of gesture.points.keys())try{if(canvas.hasPointerCapture?.(id))canvas.releasePointerCapture(id)}catch(_){}gesture=null;}
+ function close(r='closed'){enabled=false;armedEpoch=null;release();if(pending){counts.unknown++;reason=r+': unconfirmed request (never retried)';pending=null;}else reason=r;}
+ function bind(c){if(canvas===c)return;unbind();canvas=c;
+  handlers={pointerdown:down,pointermove:move,pointerup:up,pointercancel:cancel,lostpointercapture:lost};
+  for(const [k,f]of Object.entries(handlers))c.addEventListener(k,f);
+ }
+ function unbind(){close('unbound');if(canvas&&handlers)for(const [k,f] of Object.entries(handlers))canvas.removeEventListener(k,f);canvas=null;handlers=null;}
+ function ctx(){const c=getContext();return c?{...c,armed:enabled&&armedEpoch===c.epoch}:null;}
+ function toggle(e){
+  if(!e?.isTrusted)return deny('untrusted toggle');
+  if(enabled){close('disabled');return true;}
+  const c=getContext();if(!getCallback()||!fresh({...c,armed:true},now()))return deny('no current exact render/native input');
+  enabled=true;armedEpoch=c.epoch;reason='enabled';return true;
+ }
+ function available(){const c=getContext();return !!c&&fresh({...c,armed:true},now())&&typeof getCallback()==='function';}
+ function ready(){return enabled&&available()&&fresh(ctx(),now());}
+ function down(e){
+  if(!e.isTrusted||e.button!==0||!['touch','mouse','pen'].includes(e.pointerType)||e.currentTarget!==canvas)return;
+  if(!ready()||pending)return deny('not ready or pending');
+  const c=ctx(),p=toLogical(c,[e.clientX,e.clientY]);if(blocked(c,p))return deny('native UI exclusion');
+  if(!gesture)gesture={epoch:c.epoch,session:c.a.session,camera:cameraKey(c.a.view),at:now(),points:new Map(),multi:false};
+  if(gesture.points.has(e.pointerId)||gesture.points.size>=2||gesture.multi||gesture.epoch!==c.epoch){release();return deny('gesture ownership');}
+  if(gesture.points.size===1&&now()-gesture.at>500){release();return deny('late second pointer');}
+  gesture.points.set(e.pointerId,{start:p,end:p,up:false});
+  if(gesture.points.size===2)gesture.multi=true;
+  e.preventDefault();e.stopPropagation();try{canvas.setPointerCapture(e.pointerId)}catch(_){release();return deny('pointer capture failed');}
+ }
+ function move(e){
+  if(!e.isTrusted||!gesture?.points.has(e.pointerId)||e.currentTarget!==canvas)return;
+  const c=ctx();if(!c||gesture.epoch!==c.epoch||cameraKey(c.a.view)!==gesture.camera){release();return deny('camera or ownership changed');}
+  gesture.points.get(e.pointerId).end=toLogical(c,[e.clientX,e.clientY]);e.preventDefault();e.stopPropagation();
+ }
+ function cancel(e){if(gesture?.points.has(e.pointerId)){release();deny('pointer cancelled');}}
+ function lost(e){const p=gesture?.points.get(e.pointerId);if(p&&!p.up){release();deny('capture lost');}}
+ function up(e){
+  if(!e.isTrusted||!gesture?.points.has(e.pointerId)||e.currentTarget!==canvas)return;
+  const c=ctx(),g=gesture;if(!c||!ready()||pending||g.epoch!==c.epoch||g.session!==c.a.session||g.camera!==cameraKey(c.a.view)||now()-g.at>MAX_GESTURE){release();return deny('release not exact current');}
+  const point=g.points.get(e.pointerId);point.end=toLogical(c,[e.clientX,e.clientY]);point.up=true;
+  e.preventDefault();e.stopPropagation();if([...g.points.values()].some(p=>!p.up))return;
+  let command=null;const p=[...g.points.values()];
+  if(p.some(z=>blocked(c,z.end))){release();return deny('release on native UI exclusion');}
+  if(g.multi&&p.length===2){
+   const initial=center(p[0].start,p[1].start),end=center(p[0].end,p[1].end),d0=dist(p[0].start,p[1].start),d1=dist(p[0].end,p[1].end);
+   if(d0>=16&&d1>=16&&(dist(initial,end)>=6||Math.abs(d1-d0)>=6)){
+    const [,,w,h]=c.a.view.logical_rect,pan=[end[0]-initial[0],end[1]-initial[1]],zoom=Math.max(.5,Math.min(2,d0/d1));
+    if(Math.abs(pan[0])<=w&&Math.abs(pan[1])<=h)command={type:'camera',pan,zoom,expected:{kind:'camera'}};
+   }
+  }else if(p.length===1){
+   command=dist(p[0].start,p[0].end)<=8?classifyTap(c,p[0].end):classifyBox(c,p[0].start,p[0].end);
+  }
+  release();if(!command)return deny('no unambiguous eligible native action');send(c,command);
+ }
+ function send(c,command){
+  const cb=getCallback();if(pending||!ready()||!cb)return deny('lost input ownership');
+  const {expected,...rest}=command,request={schema:P,session:c.a.session,request_id:++seq,...rest};
+  pending={session:c.a.session,id:seq,epoch:c.epoch,sentAt:now(),sequence:c.a.sequence,tick:c.a.tick,expected};
+  lastRequest={...copy(pending),type:rest.type,at:rest.at??null,a:rest.a??null,b:rest.b??null,pan:rest.pan??null,zoom:rest.zoom??null};counts.sent++;reason='awaiting native result';
+  try{cb(JSON.stringify(request))}catch(err){close('native callback error');}
+ }
+ function acknowledge(packet,validated){
+  if(!pending||!Number.isSafeInteger(packet?.request_id))return;
+  if(packet.request_id!==pending.id&&packet.request_id!==0)return;
+  if(packet.session!==pending.session||!validated?.active||validated.session!==pending.session||validated.sequence<=pending.sequence||typeof packet.accepted!=='boolean'){close('bad native acknowledgement');return;}
+  const p=pending;pending=null;packet.accepted?counts.accepted++:counts.rejected++;
+  lastReply={request_id:packet.request_id,accepted:packet.accepted,session:validated.session,sequence:validated.sequence,tick:validated.tick,reason:String(packet.reason??''),selected:validated.native.selected.slice(),camera:copy(validated.view),expected:copy(p.expected)};
+  reason=packet.accepted?'native accepted (semantic result requires observed state)':'native rejected';
+ }
+ function observe(){
+  if(!enabled)return;
+  const c=ctx();
+  if(!c||c.epoch!==armedEpoch||!c.a?.active||c.a.session!==c.startingSession||!c.a.native.input_allowed||c.a.native.paused||c.a.native.winner>=0||!c.surface||c.surface.pending||c.surface.rally){close('native input no longer owned');return;}
+  if(pending&&now()-pending.sentAt>ACK_MS)close('ack timeout');
+ }
+ return {bind,unbind,close,toggle,observe,acknowledge,read(){return{enabled,available:available(),ready:ready(),armedEpoch,pending:copy(pending),reason,...counts,lastRequest:copy(lastRequest),lastReply:copy(lastReply),nativeDrawLease:false,fullGameControls:false}}};
+}

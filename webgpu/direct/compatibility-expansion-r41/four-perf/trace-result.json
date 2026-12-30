@@ -1,0 +1,17 @@
+{
+  "receipt_sha256": "f2d419eb4c7a09d918611ab1b0200c6f8f292523e4aa6e8a0842364bfbb97377",
+  "scope": "Actual R40 retained trace, no new run",
+  "frame54_ordinary_scene_sync_ms": 178.4,
+  "frame54_post_scene_to_visible_lease_ms": 17.4,
+  "last_visible_lease_to_hold_ms": 3150.7,
+  "scheduled_delay_ms": 29,
+  "actual_timer_delay_ms": 2599.7,
+  "timer_overdue_ms": 2570.7,
+  "timer_to_next_frame_ms": 389.4,
+  "submit8_to_observed_pending_ms": 3006.7,
+  "submit8_to_observed_ready_ms": 3211.0,
+  "selection_snapshot_return_after_parse_ms": 5.3,
+  "no_ordinary_scene_sync_between_selection_and_hold": true,
+  "actual_hold_reason": "heartbeat_expired",
+  "causal_limit": "The observed scheduling and fence completion gap precedes the hold. No new selected-worker preview ran in this interval, so R40 preview cannot be attributed as the cause. Native snapshot work and GPU/host scheduling contributions not separately profiled. No watchdog changes."
+}

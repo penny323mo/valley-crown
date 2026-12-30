@@ -1,0 +1,987 @@
+{
+  "scope": "private local Godot native 6P canvas plus independent live read-only Three.js WebGL2 preview; desktop Chromium SwiftShader; not playable renderer or phone performance",
+  "actual_visual_bracket": {
+    "pass": true,
+    "partial": true,
+    "live": true,
+    "same_camera": true,
+    "keep_matched": true,
+    "stock_ids_matched": [
+      "stock:0",
+      "stock:2",
+      "stock:3",
+      "stock:5"
+    ],
+    "newly_admitted_stock_ids": [
+      "stock:3"
+    ],
+    "art_marker_both": true,
+    "before_scope": {
+      "keep": true,
+      "stocks": [
+        "stock:0",
+        "stock:2",
+        "stock:3",
+        "stock:5"
+      ],
+      "fixed": [
+        "stock:3"
+      ],
+      "art": true
+    },
+    "after_scope": {
+      "keep": true,
+      "stocks": [
+        "stock:0",
+        "stock:2",
+        "stock:3",
+        "stock:5"
+      ],
+      "fixed": [
+        "stock:3"
+      ],
+      "art": true
+    }
+  },
+  "actual_browser_visual_pass": true,
+  "actual_touch_pan_pass": false,
+  "actualTouchObserved": 2,
+  "interactionResult": {
+    "exact_native_camera_ack": false,
+    "camera_changed": false,
+    "newer_scene": true,
+    "request": {},
+    "reply": {}
+  },
+  "interactionBlocked": {
+    "enabled": true,
+    "available": false,
+    "ready": false,
+    "armedEpoch": 1,
+    "pending": null,
+    "reason": "not ready or pending",
+    "sent": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "blocked": 2,
+    "unknown": 0,
+    "lastRequest": null,
+    "lastReply": null,
+    "nativeDrawLease": false,
+    "fullGameControls": false
+  },
+  "openingSeconds": 29.604880269995192,
+  "elapsedSeconds": 141.74338496899873,
+  "nativeContinued": true,
+  "afterCloseNativeTick": 196,
+  "beforeCloseNativeTick": 170,
+  "legacyUnchanged": true,
+  "privateKeyAbsent": true,
+  "actualScreenshot": {
+    "path": "actual-r41-six-keep-and-new-stocks.png",
+    "sha256": "23e2a90ad42a9b05be0f9d6499df0587d1f7dadc1bc49be252a7fe36c4d457c4",
+    "bytes": 383142,
+    "size": [
+      844,
+      390
+    ]
+  },
+  "beforeFrame": {
+    "tick": 114,
+    "sequence": 87,
+    "actualCamera": {
+      "basis": [
+        [
+          0.707106709480286,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.5,
+          0.707106828689575,
+          -0.499999910593033
+        ],
+        [
+          -0.500000059604645,
+          0.70710676908493,
+          0.499999970197678
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        72.25,
+        0,
+        0
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 31,
+      "position": [
+        46.0870513916016,
+        37,
+        26.1629505157471
+      ]
+    },
+    "actualTerrainTriangles": 66204,
+    "actualR41SixArt": {
+      "profile": "r41-axial-pasture-mineral-daylight",
+      "ground": {
+        "profile": "r41-axial-pasture-mineral-daylight",
+        "actualVertexColorCount": 77238,
+        "nativeTypeVertices": [
+          77238,
+          0,
+          0
+        ],
+        "meadowLinearMultiplierRange": [
+          [
+            0.34643032805993745,
+            0.7420878867564177
+          ],
+          [
+            0.7967897545378562,
+            1.0550776379981204
+          ],
+          [
+            0.6062530741048905,
+            0.8657692012158206
+          ]
+        ],
+        "addedGeometryTriangles": 0,
+        "worldGeometryChanged": false,
+        "onlyKnownCells": true
+      },
+      "actualNormalMaps": [
+        {
+          "file": "terrain-pbr/stone-keep-compound_grass_normal.jpg",
+          "sha256": "354e16625e64b81835504de46e2a4d26f51b71b6b00a8b449a907334808693c3",
+          "bytes": 24983,
+          "actualDecoded": true,
+          "failure": null
+        },
+        {
+          "file": "terrain-pbr/stone-keep-compound_earth_normal.jpg",
+          "sha256": "4542ecbb84e6d74836fe3707946c72054df2866b4b253ecf805cf4cfca2dc4d8",
+          "bytes": 23534,
+          "actualDecoded": true,
+          "failure": null
+        }
+      ],
+      "actualColorSource": [
+        "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2",
+        "25900218d94eaba1d7ab76b33ea9e342cebccf3c8a7d5f19c4737f7d2dc2eece"
+      ],
+      "actualLighting": {
+        "sun": 2.72,
+        "sunColor": [
+          1,
+          0.8631572134510892,
+          0.7156935005005721
+        ],
+        "sky": 1.48,
+        "skyColor": [
+          0.7083757798856457,
+          0.7991027380100881,
+          0.85499260812105
+        ],
+        "groundColor": [
+          0.1878207722902346,
+          0.24228112245478564,
+          0.14702726648767014
+        ],
+        "exposure": 1.025,
+        "shadowMap": false
+      },
+      "admittedMaterialGrades": [
+        {
+          "key": "settlement:town_center",
+          "gradedMaterialCount": 4,
+          "materials": [
+            {
+              "name": "dressed_l1",
+              "previousLinearColor": [
+                1,
+                1,
+                1
+              ],
+              "actualLinearColor": [
+                1.28,
+                1.24,
+                1.16
+              ],
+              "actualRoughness": 1,
+              "actualNormalScale": [
+                1.12,
+                -1.12
+              ],
+              "retainedMaps": [
+                "map",
+                "normalMap",
+                "roughnessMap",
+                "metalnessMap"
+              ],
+              "alphaTest": 0
+            },
+            {
+              "name": "lead_l1",
+              "previousLinearColor": [
+                1,
+                1,
+                1
+              ],
+              "actualLinearColor": [
+                0.87,
+                1.1,
+                1.27
+              ],
+              "actualRoughness": 1,
+              "actualNormalScale": [
+                1.04,
+                -1.04
+              ],
+              "retainedMaps": [
+                "map",
+                "normalMap",
+                "roughnessMap",
+                "metalnessMap"
+              ],
+              "alphaTest": 0
+            },
+            {
+              "name": "stone_l1",
+              "previousLinearColor": [
+                1,
+                1,
+                1
+              ],
+              "actualLinearColor": [
+                1.28,
+                1.24,
+                1.16
+              ],
+              "actualRoughness": 1,
+              "actualNormalScale": [
+                1.12,
+                -1.12
+              ],
+              "retainedMaps": [
+                "map",
+                "normalMap",
+                "roughnessMap",
+                "metalnessMap"
+              ],
+              "alphaTest": 0
+            },
+            {
+              "name": "wood_l1",
+              "previousLinearColor": [
+                1,
+                1,
+                1
+              ],
+              "actualLinearColor": [
+                1.14,
+                1.07,
+                0.95
+              ],
+              "actualRoughness": 1,
+              "actualNormalScale": [
+                1.08,
+                -1.08
+              ],
+              "retainedMaps": [
+                "map",
+                "normalMap",
+                "roughnessMap",
+                "metalnessMap"
+              ],
+              "alphaTest": 0
+            }
+          ],
+          "originalSourceGeometryUntouched": true,
+          "originalTextureMapsRetained": true,
+          "addedDrawCalls": 0
+        },
+        {
+          "key": "stock:0",
+          "gradedMaterialCount": 2,
+          "materials": [
+            {
+              "name": "branch-1-01",
+              "previousLinearColor": [
+                1,
+                1,
+                1
+              ],
+              "actualLinearColor": [
+                1.14,
+                1.07,
+                0.86
+              ],
+              "actualRoughness": 0.94,
+              "actualNormalScale": null,
+              "retainedMaps": [
+                "map"
+              ],
+              "alphaTest": 0.12999999523162842
+            },
+            {
+              "name": "branch-1-02",
+              "previousLinearColor": [
+                1,
+                1,
+                1
+              ],
+              "actualLinearColor": [
+                1.14,
+                1.07,
+                0.86
+              ],
+              "actualRoughness": 0.94,
+              "actualNormalScale": null,
+              "retainedMaps": [
+                "map"
+              ],
+              "alphaTest": 0.12999999523162842
+            }
+          ],
+          "originalSourceGeometryUntouched": true,
+          "originalTextureMapsRetained": true,
+          "addedDrawCalls": 0
+        },
+        {
+          "key": "stock:2",
+          "gradedMaterialCount": 1,
+          "materials": [
+            {
+              "name": "boulder_01",
+              "previousLinearColor": [
+                0.6038272976875305,
+                1.0696098804473877,
+                1.955114722251892
+              ],
+              "actualLinearColor": [
+                0.7366693031787872,
+                0.9733449912071228,
+                1.27082456946373
+              ],
+              "actualRoughness": 0.9,
+              "actualNormalScale": [
+                1.07,
+                1.07
+              ],
+              "retainedMaps": [
+                "map",
+                "normalMap",
+                "roughnessMap",
+                "metalnessMap"
+              ],
+              "alphaTest": 0
+            }
+          ],
+          "originalSourceGeometryUntouched": true,
+          "originalTextureMapsRetained": true,
+          "addedDrawCalls": 0
+        }
+      ],
+      "addedTriangles": 0,
+      "addedDrawCalls": 0
+    }
+  },
+  "afterFrame": {
+    "tick": 124,
+    "sequence": 94,
+    "actualCamera": {
+      "basis": [
+        [
+          0.707106709480286,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.5,
+          0.707106828689575,
+          -0.499999910593033
+        ],
+        [
+          -0.500000059604645,
+          0.70710676908493,
+          0.499999970197678
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        72.25,
+        0,
+        0
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 31,
+      "position": [
+        46.0870513916016,
+        37,
+        26.1629505157471
+      ]
+    },
+    "actualTerrainTriangles": 66906,
+    "actualR41SixArt": {
+      "profile": "r41-axial-pasture-mineral-daylight",
+      "ground": {
+        "profile": "r41-axial-pasture-mineral-daylight",
+        "actualVertexColorCount": 78057,
+        "nativeTypeVertices": [
+          78057,
+          0,
+          0
+        ],
+        "meadowLinearMultiplierRange": [
+          [
+            0.34643032805993745,
+            0.7420878867564177
+          ],
+          [
+            0.7967897545378562,
+            1.0550776379981204
+          ],
+          [
+            0.6062530741048905,
+            0.8657692012158206
+          ]
+        ],
+        "addedGeometryTriangles": 0,
+        "worldGeometryChanged": false,
+        "onlyKnownCells": true
+      },
+      "actualNormalMaps": [
+        {
+          "file": "terrain-pbr/stone-keep-compound_grass_normal.jpg",
+          "sha256": "354e16625e64b81835504de46e2a4d26f51b71b6b00a8b449a907334808693c3",
+          "bytes": 24983,
+          "actualDecoded": true,
+          "failure": null
+        },
+        {
+          "file": "terrain-pbr/stone-keep-compound_earth_normal.jpg",
+          "sha256": "4542ecbb84e6d74836fe3707946c72054df2866b4b253ecf805cf4cfca2dc4d8",
+          "bytes": 23534,
+          "actualDecoded": true,
+          "failure": null
+        }
+      ],
+      "actualColorSource": [
+        "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2",
+        "25900218d94eaba1d7ab76b33ea9e342cebccf3c8a7d5f19c4737f7d2dc2eece"
+      ],
+      "actualLighting": {
+        "sun": 2.72,
+        "sunColor": [
+          1,
+          0.8631572134510892,
+          0.7156935005005721
+        ],
+        "sky": 1.48,
+        "skyColor": [
+          0.7083757798856457,
+          0.7991027380100881,
+          0.85499260812105
+        ],
+        "groundColor": [
+          0.1878207722902346,
+          0.24228112245478564,
+          0.14702726648767014
+        ],
+        "exposure": 1.025,
+        "shadowMap": false
+      },
+      "admittedMaterialGrades": [
+        {
+          "key": "settlement:town_center",
+          "gradedMaterialCount": 4,
+          "materials": [
+            {
+              "name": "dressed_l1",
+              "previousLinearColor": [
+                1,
+                1,
+                1
+              ],
+              "actualLinearColor": [
+                1.28,
+                1.24,
+                1.16
+              ],
+              "actualRoughness": 1,
+              "actualNormalScale": [
+                1.12,
+                -1.12
+              ],
+              "retainedMaps": [
+                "map",
+                "normalMap",
+                "roughnessMap",
+                "metalnessMap"
+              ],
+              "alphaTest": 0
+            },
+            {
+              "name": "lead_l1",
+              "previousLinearColor": [
+                1,
+                1,
+                1
+              ],
+              "actualLinearColor": [
+                0.87,
+                1.1,
+                1.27
+              ],
+              "actualRoughness": 1,
+              "actualNormalScale": [
+                1.04,
+                -1.04
+              ],
+              "retainedMaps": [
+                "map",
+                "normalMap",
+                "roughnessMap",
+                "metalnessMap"
+              ],
+              "alphaTest": 0
+            },
+            {
+              "name": "stone_l1",
+              "previousLinearColor": [
+                1,
+                1,
+                1
+              ],
+              "actualLinearColor": [
+                1.28,
+                1.24,
+                1.16
+              ],
+              "actualRoughness": 1,
+              "actualNormalScale": [
+                1.12,
+                -1.12
+              ],
+              "retainedMaps": [
+                "map",
+                "normalMap",
+                "roughnessMap",
+                "metalnessMap"
+              ],
+              "alphaTest": 0
+            },
+            {
+              "name": "wood_l1",
+              "previousLinearColor": [
+                1,
+                1,
+                1
+              ],
+              "actualLinearColor": [
+                1.14,
+                1.07,
+                0.95
+              ],
+              "actualRoughness": 1,
+              "actualNormalScale": [
+                1.08,
+                -1.08
+              ],
+              "retainedMaps": [
+                "map",
+                "normalMap",
+                "roughnessMap",
+                "metalnessMap"
+              ],
+              "alphaTest": 0
+            }
+          ],
+          "originalSourceGeometryUntouched": true,
+          "originalTextureMapsRetained": true,
+          "addedDrawCalls": 0
+        },
+        {
+          "key": "stock:0",
+          "gradedMaterialCount": 2,
+          "materials": [
+            {
+              "name": "branch-1-01",
+              "previousLinearColor": [
+                1,
+                1,
+                1
+              ],
+              "actualLinearColor": [
+                1.14,
+                1.07,
+                0.86
+              ],
+              "actualRoughness": 0.94,
+              "actualNormalScale": null,
+              "retainedMaps": [
+                "map"
+              ],
+              "alphaTest": 0.12999999523162842
+            },
+            {
+              "name": "branch-1-02",
+              "previousLinearColor": [
+                1,
+                1,
+                1
+              ],
+              "actualLinearColor": [
+                1.14,
+                1.07,
+                0.86
+              ],
+              "actualRoughness": 0.94,
+              "actualNormalScale": null,
+              "retainedMaps": [
+                "map"
+              ],
+              "alphaTest": 0.12999999523162842
+            }
+          ],
+          "originalSourceGeometryUntouched": true,
+          "originalTextureMapsRetained": true,
+          "addedDrawCalls": 0
+        },
+        {
+          "key": "stock:2",
+          "gradedMaterialCount": 1,
+          "materials": [
+            {
+              "name": "boulder_01",
+              "previousLinearColor": [
+                0.6038272976875305,
+                1.0696098804473877,
+                1.955114722251892
+              ],
+              "actualLinearColor": [
+                0.7366693031787872,
+                0.9733449912071228,
+                1.27082456946373
+              ],
+              "actualRoughness": 0.9,
+              "actualNormalScale": [
+                1.07,
+                1.07
+              ],
+              "retainedMaps": [
+                "map",
+                "normalMap",
+                "roughnessMap",
+                "metalnessMap"
+              ],
+              "alphaTest": 0
+            }
+          ],
+          "originalSourceGeometryUntouched": true,
+          "originalTextureMapsRetained": true,
+          "addedDrawCalls": 0
+        }
+      ],
+      "addedTriangles": 0,
+      "addedDrawCalls": 0
+    }
+  },
+  "beforeObjects": 14,
+  "afterObjects": 15,
+  "beforeMissing": 8,
+  "afterMissing": 7,
+  "actualStock3Before": {
+    "id": "stock:3",
+    "key": "stock:2",
+    "assetSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+    "triangles": 2040,
+    "fullStaticBounds": false,
+    "fullRigidPieceBounds": true,
+    "actualNativePose": false,
+    "actualWorld": [
+      85,
+      0,
+      8.83345890045166
+    ],
+    "actualYaw": 0,
+    "actualViewportCenter": [
+      0.4552239896095309,
+      0.1263398145099179,
+      -0.6986571911978894
+    ],
+    "centerOnScreen": true,
+    "stockFit": {
+      "ok": true,
+      "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+      "wholeBoundsFits": false,
+      "pieceCount": 3,
+      "pieceChecks": 3,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "meshCount": 1,
+      "vertexCount": 2520,
+      "wholeBounds": [
+        84.11073229996325,
+        7.9099896229466635,
+        85.55242721253913,
+        9.558538118106009
+      ],
+      "revision": "r41-rigid-component-bounds/1",
+      "session": 1,
+      "id": "stock:3",
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "pose": {
+        "world": [
+          85,
+          0,
+          8.83345890045166
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "93,12;93,13;94,11;94,12;94,13;95,11;95,12"
+    }
+  },
+  "actualStock3After": {
+    "id": "stock:3",
+    "key": "stock:2",
+    "assetSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+    "triangles": 2040,
+    "fullStaticBounds": false,
+    "fullRigidPieceBounds": true,
+    "actualNativePose": false,
+    "actualWorld": [
+      85,
+      0,
+      8.83345890045166
+    ],
+    "actualYaw": 0,
+    "actualViewportCenter": [
+      0.4552239896095309,
+      0.1263398145099179,
+      -0.6986571911978894
+    ],
+    "centerOnScreen": true,
+    "stockFit": {
+      "ok": true,
+      "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+      "wholeBoundsFits": false,
+      "pieceCount": 3,
+      "pieceChecks": 3,
+      "failedPieceCount": 0,
+      "failedPieces": [],
+      "meshCount": 1,
+      "vertexCount": 2520,
+      "wholeBounds": [
+        84.11073229996325,
+        7.9099896229466635,
+        85.55242721253913,
+        9.558538118106009
+      ],
+      "revision": "r41-rigid-component-bounds/1",
+      "session": 1,
+      "id": "stock:3",
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "pose": {
+        "world": [
+          85,
+          0,
+          8.83345890045166
+        ],
+        "yaw": 0
+      },
+      "maskCells": 7,
+      "maskSignature": "93,12;93,13;94,11;94,12;94,13;95,11;95,12"
+    }
+  },
+  "finalFit": {
+    "stage": "presented",
+    "newest": {
+      "session": 1,
+      "sequence": 131,
+      "tick": 173
+    },
+    "attempted": {
+      "session": 1,
+      "sequence": 131,
+      "tick": 173
+    },
+    "rendered": {
+      "session": 1,
+      "sequence": 131,
+      "tick": 173
+    },
+    "revision": 84,
+    "snapshotsAccepted": 75,
+    "staleRejected": 0,
+    "superseded": 0,
+    "drawStarted": 84,
+    "drawCompleted": 84,
+    "refreshRequested": 9,
+    "invalidations": 84,
+    "fault": null,
+    "assetPool": {
+      "limit": 3,
+      "active": 0,
+      "queued": 0,
+      "requests": 1790,
+      "deduplicated": 1781,
+      "started": 9,
+      "ready": 9,
+      "failed": 0,
+      "peakActive": 3,
+      "rows": [
+        {
+          "key": "settlement:town_center",
+          "state": "ready",
+          "elapsedMs": 18854.70000000298,
+          "error": null
+        },
+        {
+          "key": "actor:worker:0",
+          "state": "ready",
+          "elapsedMs": 7970.60000000149,
+          "error": null
+        },
+        {
+          "key": "actor:spear:0",
+          "state": "ready",
+          "elapsedMs": 6693.800000000745,
+          "error": null
+        },
+        {
+          "key": "actor:bow:0",
+          "state": "ready",
+          "elapsedMs": 8526.699999999255,
+          "error": null
+        },
+        {
+          "key": "stock:0",
+          "state": "ready",
+          "elapsedMs": 8423.199999999255,
+          "error": null
+        },
+        {
+          "key": "stock:1",
+          "state": "ready",
+          "elapsedMs": 8971.699999999255,
+          "error": null
+        },
+        {
+          "key": "stock:2",
+          "state": "ready",
+          "elapsedMs": 7856.5,
+          "error": null
+        },
+        {
+          "key": "actor:spear:1",
+          "state": "ready",
+          "elapsedMs": 7692.699999999255,
+          "error": null
+        },
+        {
+          "key": "actor:bow:1",
+          "state": "ready",
+          "elapsedMs": 8962.20000000298,
+          "error": null
+        }
+      ]
+    },
+    "stockFitCache": {
+      "hits": 500,
+      "negativeHits": 288,
+      "positiveHits": 212,
+      "misses": 10,
+      "evictions": 0,
+      "rejectedEligibility": 0,
+      "tests": 10,
+      "size": 10,
+      "limit": 96,
+      "revision": "r41-rigid-component-bounds/1"
+    }
+  },
+  "errors": [],
+  "consoleErrors": [],
+  "requestFailures": [],
+  "rawReceipt": {
+    "sha256": "319cfbf12ede520bbc1cf0368ea7274647dec3db116077bd7b2e7c915d1ccf34",
+    "bytes": 1723390
+  },
+  "runnerExactShaUnknown": true,
+  "runnerSourceChangedAfterLaunch": true,
+  "rawScreenshotNeverGenerated": true,
+  "laterNotInScreenshot": {
+    "tick": 173,
+    "sequence": 131,
+    "rendered": 16,
+    "missing": [
+      [
+        "stock:1",
+        "Error: stock support PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT"
+      ],
+      [
+        "stock:4",
+        "Error: stock support PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT"
+      ],
+      [
+        "stock:6",
+        "Error: stock support PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT"
+      ],
+      [
+        "stock:7",
+        "Error: stock support PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT"
+      ],
+      [
+        "stock:8",
+        "Error: stock support PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT"
+      ],
+      [
+        "stock:9",
+        "Error: stock support PIECE_BOUNDS_OUTSIDE_CURRENT_NATIVE_SUPPORT"
+      ]
+    ],
+    "stockFitCache": {
+      "hits": 500,
+      "negativeHits": 288,
+      "positiveHits": 212,
+      "misses": 10,
+      "evictions": 0,
+      "rejectedEligibility": 0,
+      "tests": 10,
+      "size": 10,
+      "limit": 96,
+      "revision": "r41-rigid-component-bounds/1"
+    }
+  },
+  "comparison": {
+    "same_camera_and_scale": true,
+    "different_native_ticks": true,
+    "prior_first_capture_before_assets_ready": true,
+    "not_claiming_keep_model_new": true,
+    "raw_sha256_r40": "a2a53bf1f97f576a5098438e2986e3223ef8f811f83380fa68165309887e30e3",
+    "raw_sha256_r41": "23e2a90ad42a9b05be0f9d6499df0587d1f7dadc1bc49be252a7fe36c4d457c4",
+    "crop_bounds": [
+      220,
+      64,
+      660,
+      325
+    ],
+    "comparison_sha256": "dee7af6dcbbf64ed747de18b1f6707f6990fed17c54fd01310f0fb57451d66ef"
+  }
+}

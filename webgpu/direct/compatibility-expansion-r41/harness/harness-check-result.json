@@ -1,0 +1,38 @@
+{
+  "pass": true,
+  "scope": "synthetic evidence gates and Python/embedded JS syntax only; no game/browser claim",
+  "unknown_globals": [],
+  "embedded_js_parse_checks": 18,
+  "synthetic_gates": {
+    "accept_exact_current_visible_live_preview": true,
+    "reject_stale_renderer_sequence": true,
+    "reject_stale_renderer_tick": true,
+    "reject_wrong_session": true,
+    "reject_wrong_terrain": true,
+    "reject_unknown_geometry": true,
+    "reject_non_readonly": true,
+    "reject_false_playable": true,
+    "reject_hidden_canvas": true,
+    "reject_detached_canvas": true,
+    "reject_no_model": true,
+    "reject_untrusted_press": true,
+    "reject_preview_fault": true,
+    "reject_packet_fault": true,
+    "reject_no_actual_frame": true,
+    "normalized_supersession_and_phase": true,
+    "named keep plus formerly rejected stock": true,
+    "same camera/pose/source new admitted stock capture": true,
+    "reject_full_scope_missing intended keep": true,
+    "reject_full_scope_different stock pose": true,
+    "reject_full_scope_nonvisible stock center": true,
+    "reject_full_scope_different camera": true,
+    "reject_full_scope_same old whole bounds fit": true,
+    "reject_full_scope_failed piece": true,
+    "reject_full_scope_unmatched asset digest": true,
+    "reject_full_scope_missing art marker": true
+  },
+  "files": {
+    "smoke_bridge.py": "65442c84b9832a141a28afcef35f881e5f6a71d5b31e8df77704f07e0987906d",
+    "stage_web.py": "a0b7122b54d9ff74f36c76f87bfb0f3e9f11d97a28002a304ac1f614c8bcbe9e"
+  }
+}

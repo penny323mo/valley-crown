@@ -1,0 +1,15 @@
+{
+  "scope": "R40 existing actual raw trace; not R41 actual",
+  "raw_sha256": "f2d419eb4c7a09d918611ab1b0200c6f8f292523e4aa6e8a0842364bfbb97377",
+  "last_admitted_lease_wall_ms": 98112.8,
+  "submit_id": 8,
+  "submit_wall_ms": 98095.3,
+  "observed_ready_wall_ms": 101306.3,
+  "elapsed_ms": 3211.0,
+  "native_hold_wall_ms": 101263.5,
+  "native_hold_reason": "heartbeat_expired",
+  "selected_ack_tick": 35,
+  "before_hold_no_selected_ordinary_scene_sync": true,
+  "new_policy": "observed slow completion emergency software ratio 0.375; original software baseline 0.5",
+  "no_causal_attribution": true
+}
