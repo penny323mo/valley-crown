@@ -1,0 +1,33 @@
+{
+  "actual_attribute_data_bytes": 752,
+  "actual_format_hex": "0x82000101f",
+  "actual_imported_near_degenerate_triangles": 8,
+  "actual_imported_pitch_area_fraction_20_40": 0.9269744252957455,
+  "actual_imported_position_raw_area": 4.462483811116919,
+  "actual_imported_scene_sha256": "cab304079bc9c2727a58250541651c4da03a59f27b38f0069b39c94aa0d81ffc",
+  "actual_imported_uv_raw_area": 36.74486471654534,
+  "actual_imported_uv_repeat_per_native_m_at_r139_fit": 4.113448929738201,
+  "actual_index_count": 282,
+  "actual_mesh_resource_name": "tevy-castle-keep-lod1-standard_body_lead",
+  "actual_previous_roof_failure_receipt_sha256": "d4135d65854e6bd432154af9bfd7e9daf5ce7917dc6d717b382ce4db17cdf697",
+  "actual_prior_r139_native_uv_repeat": 4.1134486998878,
+  "actual_source_position_aabb": [
+    -1.0,
+    -0.25907161831855774,
+    -1.0,
+    2.0,
+    0.5181432366371155,
+    2.0
+  ],
+  "actual_source_triangles": 94,
+  "actual_vertex_count": 94,
+  "actual_vertex_data_bytes": 1128,
+  "decoded_bytes": 1101635,
+  "limits": "actual exact imported source bytes decoded offline, not Godot runtime; R188 generic failure cannot identify exact first guard without runtime trace. Quantization model shows old strict vector roundtrip is not generally valid even when geometry unchanged; no need to rebuild mesh for projected slate shading.",
+  "official_codec_source": "https://raw.githubusercontent.com/godotengine/godot/4.6.3-stable/servers/rendering/rendering_server.cpp",
+  "offline_model_color_byte_mismatches": 0,
+  "offline_model_of_uncompressed_repack_normal_component_error_max": 6.711985186897234e-05,
+  "offline_normals_above_1e5": 89,
+  "rscc_zstd_block_count": 269,
+  "schema": "vc-r194-actual-imported-roof-packed-array-evidence/1"
+}

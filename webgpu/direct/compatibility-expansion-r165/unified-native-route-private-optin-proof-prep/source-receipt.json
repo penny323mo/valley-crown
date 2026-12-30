@@ -1,0 +1,44 @@
+{
+  "actual_current_full_source_import_static_readonly_diffs": {
+    "full": [],
+    "import": [],
+    "source": []
+  },
+  "actual_export": false,
+  "actual_native_route_callbacks_only": true,
+  "actual_run_by_author": false,
+  "actual_save_restore_exercised": false,
+  "exact_existing_actual_import_reused": true,
+  "files": {
+    "proof_r165_inline_native_routes_private_optin.gd": "e8b546a353f1f363b43b2499b2c5556ca2a9cd1c90d575b625172c32307c33c2",
+    "run_once.sh": "c5930e4790483076ef617d1fabdb1d7540166df9d3172831b73979057a483381",
+    "verify.py": "34b1cddac7041f3515fefa0f4b6b675b76b2aacaa51eb72c9db455fc63d8415b"
+  },
+  "fixture_only_correction": true,
+  "full_project_copy": false,
+  "prior_actual_4p_open": true,
+  "prior_actual_hold_reason": "current 4P verified Continue gate preserved",
+  "prior_pins": {
+    "actual-full-files.json": "ffd5c4408686e9ec0d0b1905187a2f57bdd72680c1cbaae44105fd515a214de5",
+    "actual-import-files.json": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+    "actual-import-receipt.json": "324eb90365614678b4177a807deefca0df411d12d81c5a9ce07fc711275ae59b",
+    "actual-native-receipt.json": "92304a3d150fd6901cd6ea1f789eb655242d9f9abe7d121e4effcd09e81f3b7d",
+    "actual-source-files.json": "33820ee682cfad6490d1df374b9a76ff36487d100cebbb6313da7613e7a5163f",
+    "check.log": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+    "native.log": "ddf0718ae72e9ee2556c7f8534e71e8291161a47c4bfaa58d55794647b07d9ae",
+    "project/frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "project/frontier_r51_spacing_view.gd": "5e0ee771b28b406ae75e5f3898772bab75af4544cde489557def8ceddb4be2fd",
+    "proof_r162_inline_native_routes.gd": "b46332b5076d3021244b4c44174f9abfc8e096bb08ce540e348851c18e484fb1"
+  },
+  "prior_runner_omits_explicit_user_args": true,
+  "prior_runner_source_sha256": "85baf67945dd68a92d67944496954e58e9d91aa3e32b4e543b2d59225939d3e0",
+  "production_default_changed": false,
+  "public": false,
+  "reimport": false,
+  "required_exact_user_args": [
+    "--r148-native-continue-private"
+  ],
+  "schema": "vc-r165-corrected-private-optin-native-future-recipe/1",
+  "source_gate_expression": "SpacingScope.scene(self) and R148_CONTINUE_ARG in OS.get_cmdline_user_args()",
+  "source_only": true
+}

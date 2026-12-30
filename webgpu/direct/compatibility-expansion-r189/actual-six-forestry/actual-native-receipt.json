@@ -1,0 +1,525 @@
+{
+  "R186_source_receipt_sha256": "c7f16f9472cde261d95ab195817138ee4a1de24a18d58f99f8114964b0ee3be2",
+  "actual": {
+    "actual_completed_native_plantations": [
+      {
+        "actual_batch_remaining": 32,
+        "actual_produced": 0,
+        "completed_tick": 4162,
+        "generation": 1,
+        "node": 115,
+        "paid_tick": 3914,
+        "seat": 1,
+        "site": 14
+      }
+    ],
+    "actual_latest_reason_by_seat": {
+      "1": {
+        "reason": "cadence_wait",
+        "tick": 4278
+      },
+      "2": {
+        "reason": "cadence_wait",
+        "tick": 4278
+      },
+      "3": {
+        "reason": "prior_worker_order_priority",
+        "tick": 4278
+      },
+      "4": {
+        "reason": "cadence_wait",
+        "tick": 4278
+      },
+      "5": {
+        "reason": "cadence_wait",
+        "tick": 4278
+      }
+    },
+    "actual_managed_wood_deposits": [
+      {
+        "actual_managed_delivered": 8,
+        "amount": 8,
+        "generation": 1,
+        "node": 115,
+        "paid_tick": 3914,
+        "seat": 1,
+        "site": 14,
+        "tick": 4281,
+        "worker": 10
+      }
+    ],
+    "actual_paid_native_forestry": [
+      {
+        "actual_payment": {
+          "action": "r186_paid_woodlot_plant",
+          "actual_builder": 16,
+          "actual_done": false,
+          "actual_fee": [
+            45,
+            0,
+            8
+          ],
+          "actual_replanting": false,
+          "actual_site_owner": 1,
+          "actual_visible_full_home_mask": true,
+          "after": [
+            75,
+            41,
+            122
+          ],
+          "before": [
+            120,
+            41,
+            130
+          ],
+          "cell": [
+            36,
+            -21
+          ],
+          "mask": [
+            [
+              37,
+              -24
+            ],
+            [
+              38,
+              -24
+            ],
+            [
+              35,
+              -23
+            ],
+            [
+              36,
+              -23
+            ],
+            [
+              37,
+              -23
+            ],
+            [
+              38,
+              -23
+            ],
+            [
+              39,
+              -23
+            ],
+            [
+              34,
+              -22
+            ],
+            [
+              35,
+              -22
+            ],
+            [
+              36,
+              -22
+            ],
+            [
+              37,
+              -22
+            ],
+            [
+              38,
+              -22
+            ],
+            [
+              39,
+              -22
+            ],
+            [
+              34,
+              -21
+            ],
+            [
+              35,
+              -21
+            ],
+            [
+              36,
+              -21
+            ],
+            [
+              37,
+              -21
+            ],
+            [
+              38,
+              -21
+            ],
+            [
+              33,
+              -20
+            ],
+            [
+              34,
+              -20
+            ],
+            [
+              35,
+              -20
+            ],
+            [
+              36,
+              -20
+            ],
+            [
+              37,
+              -20
+            ],
+            [
+              38,
+              -20
+            ],
+            [
+              33,
+              -19
+            ],
+            [
+              34,
+              -19
+            ],
+            [
+              35,
+              -19
+            ],
+            [
+              36,
+              -19
+            ],
+            [
+              37,
+              -19
+            ],
+            [
+              34,
+              -18
+            ],
+            [
+              35,
+              -18
+            ]
+          ],
+          "prior_generation": 0,
+          "retained_budget": [
+            35,
+            41,
+            0
+          ],
+          "seat": 1,
+          "site": 14,
+          "tick": 3914,
+          "trigger": {
+            "actual_home_material_slots": [
+              1,
+              0,
+              0
+            ],
+            "actual_native_fee": [
+              45,
+              0,
+              8
+            ],
+            "actual_visible_timber": {
+              "accessible_visible_neutral": 0,
+              "actual_wood_cargo": 4,
+              "home_finite": 0,
+              "known": true
+            },
+            "age": 3,
+            "bank": [
+              120,
+              41,
+              130
+            ],
+            "field": 3,
+            "known_wood_bank_plus_supply": 45,
+            "ordinary_goal": [
+              35,
+              63,
+              0
+            ],
+            "preferred_role": "bow",
+            "retained_budget": [
+              35,
+              41,
+              0
+            ],
+            "two_recruit_one_claim_wood_need": 101
+          },
+          "worker": 16
+        },
+        "completed": true,
+        "generation": 1,
+        "paid_tick": 3914,
+        "seat": 1,
+        "site": 14,
+        "worker": 16
+      }
+    ],
+    "actual_reason_counts_by_seat": {
+      "1": {
+        "actual_paid_plant": 1,
+        "bounded_native_plot_not_accepted": 1,
+        "cadence_wait": 209,
+        "existing_managed_timber_or_reseed_unavailable": 2,
+        "existing_plantation_unfinished_or_not_current": 2,
+        "ordinary_cap_or_visible_counter": 16,
+        "ordinary_hall_not_free": 14,
+        "prior_paid_site_or_queue_priority": 34,
+        "prior_worker_order_priority": 11,
+        "scope_or_age": 35,
+        "sustainable_home_timber_slots_remain": 5
+      },
+      "2": {
+        "bounded_native_plot_not_accepted": 1,
+        "cadence_wait": 209,
+        "existing_managed_timber_or_reseed_unavailable": 1,
+        "existing_plan_expedition_or_home_defence": 2,
+        "existing_plantation_unfinished_or_not_current": 5,
+        "ordinary_cap_or_visible_counter": 18,
+        "ordinary_hall_not_free": 12,
+        "prior_paid_site_or_queue_priority": 28,
+        "prior_worker_order_priority": 15,
+        "scope_or_age": 28,
+        "sustainable_home_timber_slots_remain": 11
+      },
+      "3": {
+        "cadence_wait": 187,
+        "existing_plan_expedition_or_home_defence": 14,
+        "mandatory_civic_or_siege_budget": 3,
+        "ordinary_cap_or_visible_counter": 15,
+        "ordinary_hall_not_free": 4,
+        "prior_paid_site_or_queue_priority": 18,
+        "prior_worker_order_priority": 52,
+        "scope_or_age": 25,
+        "sustainable_home_timber_slots_remain": 12
+      },
+      "4": {
+        "cadence_wait": 212,
+        "existing_managed_timber_or_reseed_unavailable": 7,
+        "existing_plantation_unfinished_or_not_current": 5,
+        "known_ordinary_wood_supply_sufficient": 1,
+        "mandatory_civic_or_siege_budget": 8,
+        "native_recruit_affordable": 5,
+        "ordinary_cap_or_visible_counter": 13,
+        "ordinary_hall_not_free": 8,
+        "prior_paid_site_or_queue_priority": 26,
+        "prior_worker_order_priority": 13,
+        "scope_or_age": 27,
+        "sustainable_home_timber_slots_remain": 5
+      },
+      "5": {
+        "bounded_native_plot_not_accepted": 1,
+        "cadence_wait": 213,
+        "known_ordinary_wood_supply_sufficient": 2,
+        "mandatory_civic_or_siege_budget": 15,
+        "native_recruit_affordable": 1,
+        "ordinary_cap_or_visible_counter": 18,
+        "ordinary_hall_not_free": 6,
+        "prior_paid_site_or_queue_priority": 22,
+        "prior_worker_order_priority": 15,
+        "scope_or_age": 27,
+        "sustainable_home_timber_slots_remain": 10
+      }
+    },
+    "end": [
+      {
+        "age": 1,
+        "bank": [
+          775,
+          390,
+          264
+        ],
+        "managed_delivered": 0,
+        "seat": 0,
+        "workers": 7
+      },
+      {
+        "age": 3,
+        "bank": [
+          110,
+          35,
+          90
+        ],
+        "managed_delivered": 8,
+        "seat": 1,
+        "workers": 8
+      },
+      {
+        "age": 3,
+        "bank": [
+          258,
+          44,
+          122
+        ],
+        "managed_delivered": 0,
+        "seat": 2,
+        "workers": 8
+      },
+      {
+        "age": 3,
+        "bank": [
+          559,
+          62,
+          164
+        ],
+        "managed_delivered": 0,
+        "seat": 3,
+        "workers": 8
+      },
+      {
+        "age": 3,
+        "bank": [
+          543,
+          43,
+          126
+        ],
+        "managed_delivered": 16,
+        "seat": 4,
+        "workers": 9
+      },
+      {
+        "age": 3,
+        "bank": [
+          620,
+          25,
+          134
+        ],
+        "managed_delivered": 0,
+        "seat": 5,
+        "workers": 8
+      }
+    ],
+    "equal_opening": [
+      {
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "home_totals": [
+          660,
+          840,
+          240
+        ],
+        "seat": 0
+      },
+      {
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "home_totals": [
+          660,
+          840,
+          240
+        ],
+        "seat": 1
+      },
+      {
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "home_totals": [
+          660,
+          840,
+          240
+        ],
+        "seat": 2
+      },
+      {
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "home_totals": [
+          660,
+          840,
+          240
+        ],
+        "seat": 3
+      },
+      {
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "home_totals": [
+          660,
+          840,
+          240
+        ],
+        "seat": 4
+      },
+      {
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "home_totals": [
+          660,
+          840,
+          240
+        ],
+        "seat": 5
+      }
+    ],
+    "extra_population_claim": false,
+    "failures": [],
+    "limit": 5600,
+    "pass": true,
+    "public": false,
+    "schema": "vc-r186-actual-six-native-paid-forestry/1",
+    "seed": 6,
+    "synthetic_state": false,
+    "ticks": 4281,
+    "winner": -1
+  },
+  "actual_R189_import_receipt_sha256": "21b496c846a85c4ec83e33910edeea336c1f9e45a3c1d1540e078f1dff0288cd",
+  "actual_browser": false,
+  "actual_fixture_sha256": "325440cd297eba0249ccd880a3376ab4bbe9733fcc1524201ce76fee19695298",
+  "actual_import_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "actual_native_runs": 1,
+  "actual_paid_completion_deposit_links": [
+    {
+      "actual_fee": [
+        45,
+        0,
+        8
+      ],
+      "completed_tick": 4162,
+      "deposit_amount": 8,
+      "deposit_tick": 4281,
+      "generation": 1,
+      "node": 115,
+      "paid_tick": 3914,
+      "seat": 1,
+      "site": 14,
+      "worker": 10
+    }
+  ],
+  "actual_raster": false,
+  "actual_source_sha256": "1513cc912d06a4b4ba95d7b83b5bc3bccc1fcefa2b6fcb9cdb8904c67b0a7121",
+  "check_exit": 0,
+  "check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "extra_population_claim": false,
+  "generated_nonimport_cache_diff": [],
+  "import_diff": [],
+  "native_exit": 0,
+  "native_log_sha256": "4680c30251552dff48e0222a4e7e9d0166ddbd31366f028b9b33efd3fbfcab7a",
+  "preflight_sha256": "6c71f21c094f13853c6e84e2f1600a65150beb11ed71709c141162a8eaaedce2",
+  "public": false,
+  "schema": "vc-r189-current-native-six-paid-forestry-receipt/1",
+  "source_diff": [],
+  "source_errors": false,
+  "verdict": "PASS"
+}

@@ -1,0 +1,68 @@
+{
+  "R191_receipt_sha256": "341881b15296de5fef80643a9adbda0c46b3771c2ab7ab72291ef8ab7f9185f9",
+  "R193_receipt_sha256": "59dcf052b7af2e80f56d17a5ab948c8ef7e7c9dff0728172f5ec686df4869450",
+  "R194_receipt_sha256": "a49127eb20049d821c5973dde18f42bb66a8556e8279a610a12e988528541f4d",
+  "R195_receipt_sha256": "151f85ea68f036c6b9cff457b3323ab7d380de96e5e4f495ec253aec359aa084",
+  "actual_import": false,
+  "actual_materialization": false,
+  "actual_native": false,
+  "actual_raster": false,
+  "allowed_new_source_uid_sidecars_only_after_actual_import": [
+    "frontier_r194_slate_pitched_roof.gdshader.uid",
+    "frontier_r193_native_worker_wool.gd.uid",
+    "frontier_r193_worker_wool.gdshader.uid"
+  ],
+  "base": "/workspace/scratch/539b1a9434de/vc-r189-integrated-portal-forestry-private-source/project",
+  "base_actual_import_receipt_sha256": "21b496c846a85c4ec83e33910edeea336c1f9e45a3c1d1540e078f1dff0288cd",
+  "base_actual_native_receipt_path": "/workspace/scratch/539b1a9434de/vc-r189-native-barracks-entry-actual/actual-native-receipt.json",
+  "base_actual_native_receipt_sha256": "6d3a33a57e19e6690941fe44ae9ab061d36328a33fe4b83be91c1400bc1e1c33",
+  "base_actual_source_receipt_sha256": "45df3f7e1bcb2d98b6be316b640765b6ff7682b99015dfff62c570cbf560b586",
+  "base_full_files_sha256": "13ea3faeab81e70ac9dce99734aedb738707df47963de19b9685b0905676ba41",
+  "base_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "base_source_files_sha256": "1513cc912d06a4b4ba95d7b83b5bc3bccc1fcefa2b6fcb9cdb8904c67b0a7121",
+  "changed_source": {
+    "frontier_r126_native_field_skin.gd": {
+      "after": "fdd19b8dbd01d762395afb4d1e24fc19049027da8cc5d17461ab932e1aa2b833",
+      "before": "67d0d57062c5eefafcbc2a9f3fbd379373323d288ca3e8481f337e410f7129d4"
+    },
+    "frontier_r130_native_armored_spear.gd": {
+      "after": "66530b7823c8d39c2156bb5e84f4baceaf2b0cf97c2324fa9819c67f07d09adb",
+      "before": "b757031a0e4b2ffcc4b3750b6f73eecdb0c32ee60519c6bcbe281cf8a79a58de"
+    },
+    "frontier_r193_native_worker_wool.gd": {
+      "after": "be562656c793ecb32b4dbf7dc14f300dab7794cbd4546c2e02329482c2fa3eb3",
+      "before": null
+    },
+    "frontier_r193_worker_wool.gdshader": {
+      "after": "2f895b6d2e7d46565d05f3bfedb3dd21f7723eaa3b1cdd93c037551783500868",
+      "before": null
+    },
+    "frontier_r194_slate_pitched_roof.gdshader": {
+      "after": "d87b7e8abba3f7b9dc9f754e68727624cab384264a75d1d34b4fcaa954886953",
+      "before": null
+    },
+    "frontier_r70_native_battle_hud_layout.gd": {
+      "after": "b4b813151848f222586f3ad8ee34fca07f50007fb4c55f26bb9f83568749b207",
+      "before": "22d4bd1a09d4fab73521bf6500c2028cfe5bb56ab4da47f991735ff74cc7a643"
+    },
+    "frontier_r83_native_worker_detail.gd": {
+      "after": "c614d2239193b5c7d78a63519e7f765ce08be9488f053d0333642c535f28d131",
+      "before": "7493088cd430bfc91f40f56220a53fddc2a07f319ce62baafb288a7faea400c3"
+    },
+    "frontier_r95_native_lead_roof.gd": {
+      "after": "1baf6a557bc5cac63ec0a4a716df276fbeeaa0ea76ca0a931d2d662948116800",
+      "before": "168deb29d342a940abf215d15a06f80cca4f87e4a115d1fa2cac90024edac1e9"
+    }
+  },
+  "expected_import_count": 788,
+  "expected_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_pre_import_full_count": 3437,
+  "expected_pre_import_full_files_sha256": "a2fd076edc25e499359a9d9d6342073361aa1952125abbd83b95e3c53175bca5",
+  "expected_source_count": 2562,
+  "expected_source_files_sha256": "9da9211b3cef40af43a149113372aee29caf49455f43b6d9b727c89ddc81eb19",
+  "new_raw_assets": [],
+  "private_worker_wool_flag": "--r193-worker-wool-pilot",
+  "public": false,
+  "schema": "vc-r196-integrated-field-roof-wool-helmet-private-source/1",
+  "scope": "Four disjoint overlay source groups only. No art bytes duplicated; existing R189 export preset remains byte exact; R192 alternate map not integrated. Native portal, forestry, direct rally, parallel paid production, corrected meadow, live routes/save, all other existing source byte exact."
+}

@@ -1,0 +1,252 @@
+{
+  "actual": {
+    "actual_browser": false,
+    "actual_parallel_callback": {
+      "actual_accepted_ids": [
+        1
+      ],
+      "actual_authority_receipt_consistent": true,
+      "actual_button_instance": 289759299380,
+      "actual_failed_site": -1,
+      "actual_native_tick": 407,
+      "actual_planned_ids": [
+        1
+      ],
+      "actual_same_tick": true,
+      "actual_selection_unchanged": true,
+      "actual_source_queue_unchanged": true,
+      "actual_target_rows": [
+        {
+          "actual_bank_delta": [
+            -30,
+            -20,
+            0
+          ],
+          "actual_exact_append": true,
+          "actual_head_or_tail": {
+            "kind": "spear",
+            "left": 6.0
+          },
+          "actual_native_train_accepted": true,
+          "actual_queue_after": 1,
+          "actual_queue_before": 0,
+          "role": "spear",
+          "site": 1
+        }
+      ],
+      "actual_total_bank_delta": [
+        -30,
+        -20,
+        0
+      ],
+      "role": "spear",
+      "serial": 1,
+      "source_site": 0
+    },
+    "actual_parallel_scope_context": {
+      "actual_bank": [
+        149,
+        86,
+        88
+      ],
+      "actual_css_scale": 1.0,
+      "actual_hud_geometry_hold": false,
+      "actual_hud_safe_rect": "[P: (14.0, 14.0), S: (932.0, 512.0)]",
+      "actual_native_3d": true,
+      "actual_other_queue": [],
+      "actual_population_cap": 14,
+      "actual_source_queue": [
+        {
+          "kind": "spear",
+          "left": 6.0
+        }
+      ],
+      "actual_spacing_bridge_present": false,
+      "actual_visible_other_footprint": true,
+      "actual_visible_source_footprint": true,
+      "native_web_feature": false
+    },
+    "actual_physical_touch": false,
+    "actual_raster": false,
+    "failures": [],
+    "first_paid_site": {
+      "actual_bank_delta": [
+        0,
+        -70,
+        0
+      ],
+      "actual_contact": [
+        66,
+        5
+      ],
+      "actual_footprint_cells": 21,
+      "completed_tick": 211,
+      "first_work_tick": 22,
+      "payment_tick": 0,
+      "plot": [
+        67,
+        8
+      ],
+      "site": 0,
+      "worker": 1
+    },
+    "fixture_fog": false,
+    "fixture_grants": false,
+    "fixture_native_button_signal_only": true,
+    "fixture_positions": false,
+    "fixture_spawn": false,
+    "opening_bank": [
+      115,
+      110,
+      24
+    ],
+    "opponent_AI_progression_tested": false,
+    "ordinary_actual_deployment": {
+      "actual_elapsed_ticks": 60,
+      "actual_new_units": [
+        {
+          "cell": [
+            66,
+            5
+          ],
+          "id": 37,
+          "kind": "spear",
+          "owner": 0
+        },
+        {
+          "cell": [
+            61,
+            6
+          ],
+          "id": 38,
+          "kind": "spear",
+          "owner": 0
+        }
+      ],
+      "actual_tick": 467
+    },
+    "ordinary_training": {
+      "actual_bank_delta": [
+        -30,
+        -20,
+        0
+      ],
+      "actual_native_tick": 407,
+      "role": {
+        "kind": "spear",
+        "left": 6.0
+      },
+      "site": 0
+    },
+    "parallel_offer": {
+      "actual_affordable_planned_count": 1,
+      "actual_button_exists": true,
+      "actual_current_button": true,
+      "actual_eligible_count": 1,
+      "actual_offer_reason": "ready",
+      "actual_presentation_reason": "actual_nonoverlapping_native_rect_ready",
+      "actual_raster_verified": false,
+      "actual_scope_diagnostic": {
+        "actual_bridge_not_external": true,
+        "actual_exact_native_route": true,
+        "actual_hud": true,
+        "actual_native_3d": true,
+        "actual_native_surface_web": true,
+        "actual_open_grid": true,
+        "actual_scoped_view": true,
+        "eligible_scope": true,
+        "native_can_order": true,
+        "no_construction_retreat": true,
+        "no_debrief": true,
+        "no_expanded_map": true,
+        "no_match_menu": true,
+        "no_pending": true,
+        "no_rally": true,
+        "orientation_current": true,
+        "train_category": true,
+        "transition_clear": true,
+        "unpaused": true,
+        "web_runtime": false
+      },
+      "last_order": {},
+      "max_additional_halls": 4,
+      "native_model_save_economy_unchanged": true,
+      "native_train_only": true,
+      "offer": {
+        "actual_button_instance": 289759299380,
+        "actual_disabled": false,
+        "actual_displayed_total_cost": [
+          30,
+          20,
+          0
+        ],
+        "actual_native_safe_touch": true,
+        "actual_one_pressed_connection": true,
+        "actual_planned_count": 1,
+        "actual_rect": [
+          184.0,
+          199.0,
+          182.0,
+          64.0
+        ],
+        "eligible_count": 1,
+        "role": "spear",
+        "source_site": 0,
+        "target_ids": [
+          1
+        ],
+        "unit_cost": [
+          30,
+          20,
+          0
+        ]
+      },
+      "schema": "vc-r168-native-parallel-paid-production/1"
+    },
+    "pass": true,
+    "phone": false,
+    "public": false,
+    "schema": "vc-r187-native-parallel-paid-production-proof/1",
+    "second_native_preview": {
+      "actual_preview_count": 1,
+      "cell": [
+        62,
+        9
+      ]
+    },
+    "second_paid_site": {
+      "actual_bank_delta": [
+        0,
+        -70,
+        0
+      ],
+      "actual_contact": [
+        64,
+        7
+      ],
+      "actual_footprint_cells": 21,
+      "completed_tick": 407,
+      "first_work_tick": 218,
+      "payment_tick": 211,
+      "plot": [
+        62,
+        9
+      ],
+      "site": 1,
+      "worker": 1
+    }
+  },
+  "actual_browser": false,
+  "actual_import_receipt_sha256": "e54e2057623c5020233baf025a29bcd291d40f49462572f95966db330d74e200",
+  "actual_native_runs": 1,
+  "actual_raster": false,
+  "actual_source_receipt_sha256": "9fcde329fa957cdb7224e5ca7d70c2d997cd2ca5505443f9438c1e2cf931a739",
+  "check_exit": 0,
+  "check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "native_exit": 0,
+  "native_log_sha256": "44707183195befe23196187597d77caa7faa33b52d58029ede71b161ea16dbd6",
+  "pass": true,
+  "public": false,
+  "schema": "vc-r187-actual-native-parallel-production-wrapper/1",
+  "verdict": "PASS"
+}

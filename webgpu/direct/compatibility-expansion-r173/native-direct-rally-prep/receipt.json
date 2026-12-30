@@ -1,0 +1,63 @@
+{
+  "actual_import": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base_actual_import_receipt_sha256": "324eb90365614678b4177a807deefca0df411d12d81c5a9ce07fc711275ae59b",
+  "base_actual_native_receipt_sha256": "92304a3d150fd6901cd6ea1f789eb655242d9f9abe7d121e4effcd09e81f3b7d",
+  "base_actual_project": "/workspace/scratch/539b1a9434de/vc-r164-unified-r163-native-actual/project",
+  "base_additive_anchors": [
+    {
+      "new": "# Optional exact route hook: all other native views retain historical\n# blank-ground deselection. Called only after real original hit dispatch.\nfunc direct_production_rally_from_blank(_screen:Vector2,_cell:Vector2i)->bool:return false\n\nfunc _point_original(screen:Vector2):\n",
+      "old": "func _point_original(screen:Vector2):\n"
+    },
+    {
+      "new": "\t\tif selected_facility>=0:\n\t\t\t# No target is treated as ground while any genuine prior actor,\n\t\t\t# building, keep, tower, field or resource pick existed.\n\t\t\tif closest<0 and production_target<0 and hostile_hall_target<0 and hostile_tower_target<0 and keep_target<0 and satellite_pick<0 and stock_id<0 and direct_production_rally_from_blank(screen,cell):return\n\t\t\tselected_facility=-1\n\t\t\tstatus=\"\u5df2\u53d6\u6d88\u9078\u53d6\u5efa\u7bc9\u3002\"\n\t\treturn\n",
+      "old": "\t\tif selected_facility>=0:\n\t\t\tselected_facility=-1\n\t\t\tstatus=\"\u5df2\u53d6\u6d88\u9078\u53d6\u5efa\u7bc9\u3002\"\n\t\treturn\n"
+    }
+  ],
+  "base_r169_expected_source_sha256": "47b0a94a0110e666bebbb2dee5cdd78e888d0c3272e58a315f5489e84b86a36e",
+  "base_r169_source_overlay_sha256": "1bd0b1c45358213a95ca65fac758be6dfaf66517f093463b095a0ea494d0392d",
+  "discoverability": "Original selected facility status concise direct rally instruction; add same native existing card hint only if current measured label width fits, otherwise tooltip and original actual queue/health text retained.",
+  "exact_unchanged_dependency_sha256": {
+    "export_presets.cfg": "ebc329e2803840da8d2fbc779e4e707ce328bcc53a692c6c54ed28202fadf0d2",
+    "frontier_r147_native_paid_work_cues.gd": "c544b391c60a1099a626e1ab8eeddec12d8379f10c726efffd9e726a3d07b239",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "cc6b3048d8598f78ed547999f611940ebe029a08773f38f1b3a6d587940249d6",
+    "frontier_r51_spacing_render_bridge.gd": "fa5b84d4179985b98f7f8e50f38658caf0f667d5e04aa1a61c19caad113df35f",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r70_native_battle_hud_layout.gd": "22d4bd1a09d4fab73521bf6500c2028cfe5bb56ab4da47f991735ff74cc7a643",
+    "frontier_realm_resource_inspection.gd": "8bf116a7968cb58ba84a51bbe7371c0cc2529a725d1c9399bccd5392ceb9a041",
+    "frontier_team_match.gd": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874"
+  },
+  "export_preset_unchanged": true,
+  "future_actual_witness": "Actual two completed native paid barracks or one genuine completed hall, selected through actual ordinary physical target, direct empty ground tap after original dispatcher queries; original native set_rally acceptance and actual site.rally, unchanged bank and queue, same selected hall. Actual trained native unit spawns then existing order_move to rally; check actual path/goal, no fake spawn. Existing actor move/gather/attack routes unchanged; current legal visible target, no retry on blocked/fog.",
+  "new_raw_assets": 0,
+  "new_source_sha256": {
+    "frontier_r173_native_direct_rally.gd": "0aaecde2917e9a8997d0c7989d451991da47c4912ae9b948d2fca0b6d6c2aba0",
+    "frontier_r51_spacing_view.gd": "66222099f045c6df606e079fb5a2b3bb1e20a08840d6400b0f80a6cfc6ab328c",
+    "frontier_team_view.gd": "061edb123de1ce803ae6a8407a4f79d98833a71ed389b158b650c07649ece7af"
+  },
+  "original_team_view_sha256": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+  "prior_r169_spacing_view_sha256": "d970d6124bfd9d4060d053c94333332a9f4547edbb4a771953e7d66222006c2f",
+  "public": false,
+  "r168_parallel_source_preserved_sha256": "0a018cde35ad5a8007f3f1d99d9fa375a29bc9bdbce4b4177a7f9e0899ab43cb",
+  "schema": "vc-r173-contextual-native-direct-rally-source-only/1",
+  "scope": "Exact R51 4P current owned completed barracks/stable, full native/model current footprint, zero selected actors, no pending/explicit rally/modal/retreat. After existing original resolved target picks all decline, one ordinary tap on current legal empty ground invokes unchanged original native set_rally; no new movement/attack/gather/gesture handling, no model save/payment rules changed. Visible current flag and live-stock/footprint guards preserve original context. Native failure uses original empty-ground deselect fallback. Existing explicit rally set/clear retained, success keeps selected hall and original compact deck retract. Other native routes inherit default hook false.",
+  "view_additive_anchors": [
+    {
+      "new": "var r168_parallel=R168Parallel.new()\nconst R173DirectRally=preload(\"res://frontier_r173_native_direct_rally.gd\")\nvar r173_direct_rally=R173DirectRally.new()\n",
+      "old": "var r168_parallel=R168Parallel.new()\n"
+    },
+    {
+      "new": "\t\tresult[\"native_parallel_paid_production\"]=r168_parallel.receipt(self)\n\t\tresult[\"native_contextual_direct_rally\"]=r173_direct_rally.receipt(self)\n",
+      "old": "\t\tresult[\"native_parallel_paid_production\"]=r168_parallel.receipt(self)\n"
+    },
+    {
+      "new": "\tr168_parallel.reset()\n\tr173_direct_rally.reset()\n",
+      "old": "\tr168_parallel.reset()\n"
+    },
+    {
+      "new": "# Use the existing original native empty-ground branch, not a competing\n# picker or new mouse/gesture handler. Exact current 4P scope in helper.\nfunc direct_production_rally_from_blank(screen:Vector2,cell:Vector2i)->bool:\n\treturn r173_direct_rally.blank_ground(self,screen,cell)\nfunc select_facility(picked:int)->bool:\n\tvar ok:bool=super.select_facility(picked)\n\tif ok and r173_direct_rally.eligible(self):\n\t\tstatus=\"\u5df2\u9078%s\uff5c\u9ede\u7a7a\u5730\u8a2d\u5b9a\u65b0\u5175\u96c6\u5408\u9ede\u3002\" % facility_name(sim.sites[selected_facility].kind)\n\treturn ok\nfunc refresh_realm_card(summary:String):\n\tsuper.refresh_realm_card(summary)\n\t# Preserve actual existing queue/health text and dimensions. Add a\n\t# brief direct-action hint only if it fits current label width.\n\tif not r173_direct_rally.eligible(self) or not is_instance_valid(realm_card_hint) or not realm_card_hint.is_visible_in_tree():return\n\tvar label:Label=realm_card_hint\n\tif not label.text.contains(\"\u9ede\u7a7a\u5730\"):\n\t\tvar candidate:String=label.text+\"\uff5c\u9ede\u7a7a\u5730\u96c6\u7d50\"\n\t\tvar font:Font=label.get_theme_font(\"font\")\n\t\tvar font_size:int=label.get_theme_font_size(\"font_size\")\n\t\tif font!=null and label.size.x>0. and font.get_string_size(candidate,HORIZONTAL_ALIGNMENT_LEFT,-1.,font_size).x<=label.size.x-2.:\n\t\t\tlabel.text=candidate\n\t\tlabel.tooltip_text=candidate\n\nfunc point(screen:Vector2):\n",
+      "old": "func point(screen:Vector2):\n"
+    }
+  ]
+}

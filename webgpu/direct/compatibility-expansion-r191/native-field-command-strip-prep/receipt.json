@@ -1,0 +1,37 @@
+{
+  "actual_import": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base_actual_import_receipt_sha256": "21b496c846a85c4ec83e33910edeea336c1f9e45a3c1d1540e078f1dff0288cd",
+  "base_source_files_sha256": "1513cc912d06a4b4ba95d7b83b5bc3bccc1fcefa2b6fcb9cdb8904c67b0a7121",
+  "changed_source": {
+    "frontier_r126_native_field_skin.gd": {
+      "after": "fdd19b8dbd01d762395afb4d1e24fc19049027da8cc5d17461ab932e1aa2b833",
+      "before": "67d0d57062c5eefafcbc2a9f3fbd379373323d288ca3e8481f337e410f7129d4"
+    },
+    "frontier_r70_native_battle_hud_layout.gd": {
+      "after": "b4b813151848f222586f3ad8ee34fca07f50007fb4c55f26bb9f83568749b207",
+      "before": "22d4bd1a09d4fab73521bf6500c2028cfe5bb56ab4da47f991735ff74cc7a643"
+    }
+  },
+  "guard_pins": {
+    "frontier_r126_native_field_skin.gd": "67d0d57062c5eefafcbc2a9f3fbd379373323d288ca3e8481f337e410f7129d4",
+    "frontier_r147_native_paid_work_cues.gd": "c544b391c60a1099a626e1ab8eeddec12d8379f10c726efffd9e726a3d07b239",
+    "frontier_r168_native_parallel_production.gd": "8a3e84af041f509ff72186a115276d2d5f13b17db2f3bd4536a23ed21c03987a",
+    "frontier_r173_native_direct_rally.gd": "0aaecde2917e9a8997d0c7989d451991da47c4912ae9b948d2fca0b6d6c2aba0",
+    "frontier_r51_spacing_view.gd": "20b408f38dc22585a8191395430e80b81c0254f4655e8c13dff3d93de76c5c79",
+    "frontier_r70_native_battle_hud_layout.gd": "22d4bd1a09d4fab73521bf6500c2028cfe5bb56ab4da47f991735ff74cc7a643",
+    "frontier_team_match.gd": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+    "frontier_team_minimap.gd": "84e0fb0acc37185e2a6e26a9091cad1edd5c45a3065b8253f37936641e9dac2d",
+    "frontier_team_view.gd": "061edb123de1ce803ae6a8407a4f79d98833a71ed389b158b650c07649ece7af",
+    "ui/folios/command-folio-atlas.png": "4b5e57d0584af538dbd26ca7be43ce36c767a9ff7bde8694244b3f79949f785e",
+    "ui/portraits/r93/SOURCE-CREDITS.md": "86769c33ddb9a3ad5bef28c7c0d4e1cec9d3f732e10b3393ce1619994b416a28",
+    "ui/portraits/r93/villager.png": "e8e3df4b51be0e3c61ceb0531d1153ce2527a4aa3a5b389928cc72cd64beee45"
+  },
+  "phone": false,
+  "prior_actual_R188_raster_sha256": "64b3ba1d1e19f36f029990b00ffdfe9d6585fb2d73d8f1f6ecfec42a7907bd87",
+  "prior_actual_R188_receipt_sha256": "d4135d65854e6bd432154af9bfd7e9daf5ce7917dc6d717b382ce4db17cdf697",
+  "public": false,
+  "schema": "vc-r191-native-tactical-instrument-strip-private-source/1",
+  "scope": "Existing native R70 top resource/status/nav rail, one noninteractive drawn field plate, retained actual real labels and current original buttons/pressed connections. Show vertically stacked existing glyph+label, 512 original R93 authored villager studio illustration, actual worker/idle/troop/queued/cap counters; own information only. Same safe areas/minimum 44 CSS, no duplicate inputs, same existing world exclusions and hold logic. Other command deck, selected info and minimap unchanged. No new file/UID/textures, no HTML."
+}

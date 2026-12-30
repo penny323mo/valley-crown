@@ -1,0 +1,191 @@
+{
+  "actual": {
+    "actual_browser": false,
+    "actual_current": {
+      "actual_raster_verified": false,
+      "actual_runtime_visual_qualified": false,
+      "current_rows": [
+        {
+          "actual_author_body_triangles": 5333,
+          "actual_clip": "idle",
+          "actual_clip_phase": 1.78458333333333,
+          "actual_constant_uv_no_normal_triangles": 544,
+          "actual_native_hand_and_prop_triangles": 736,
+          "actual_new_geometric_helmet_uv2_triangles": 1840,
+          "actual_old_mesh_preserved_hidden": true,
+          "actual_same_native_skin_animation_selection_shield": true,
+          "actual_source_uv_normal_triangles": 2949,
+          "full_hd_body_texture_claim": false,
+          "id": 8,
+          "original_512_pbr_atlas": true,
+          "original_constant_uv_source_triangles": 2384
+        }
+      ],
+      "error": "",
+      "native_chainmail_semantic_source": {
+        "actual_bound_original_color_normal_and_packed_rmo_pixels": [
+          2048,
+          2048,
+          2048
+        ],
+        "actual_current_bound": true,
+        "actual_current_rows": 1,
+        "actual_opaque_existing_backing": true,
+        "actual_original_skin_and_uv0_retained": true,
+        "actual_raster_qualified": false,
+        "actual_source_chainmail_triangles": 672,
+        "actual_source_texture_sha256": [
+          "f655ebd708a5d06959dac95a3ff060b2b234fb881123aad111fbc939ae095b7d",
+          "193cfb9877797d92b31fe4bac045268a74f869218a399f3fec26dd8263e713ce",
+          "78124decb42d09f50fb84649f5b7a6423e1e0a6ccd67018775811d02a3c8e5bb"
+        ],
+        "calibrated_tile_m": 0.08700494,
+        "enabled": true,
+        "error": "",
+        "full_body_hd_claim": false,
+        "official_physical_tile_m": null,
+        "prepared_exact_mesh": true,
+        "schema": "vc-r140-private-authored-chainmail/1",
+        "source_archive_sha256": "8af19064c4a59409ebd044463b37a5ebf3f53fe57e4cc9af3a10f5eee9e5cf92",
+        "source_scalar_channels": "R roughness, G metalness, B opacity, exact original 2K decoded scalar channel pack"
+      },
+      "native_helmet_semantic_source": {
+        "actual_2k_original_color_normal_rough_metal_pixels": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_current_bound": true,
+        "actual_current_prior_four_other_role_materials_direct_identity": true,
+        "actual_current_rows": 1,
+        "actual_geometric_uv2_tangent_source": "6140083c31d539d932e36059a890c3d196ed6abe6eb44632f8096e27c51c3723",
+        "actual_original_uv0_unchanged": true,
+        "actual_raster_qualified": false,
+        "actual_role_triangles": 1840,
+        "actual_source_texture_sha256": [
+          "60a0d63db9c2c3b47ff304d4c25e08de60081fce72357df33e89b5933d99350c",
+          "9a5dcecbac6d8ff8d8f2e7f1d4f4f2d9698b75d6d2ecce22f1fcaed7df449bf7",
+          "d6f63e5522620485f83763c900d0ebe3600fa35f52e66650c8f1d75d55122138",
+          "cf972a463225331ad37419d873e5077bf0c5a9978eebd98f2bed2aacd5ee3bc4"
+        ],
+        "design_tile_m": 0.19,
+        "enabled": true,
+        "error": "",
+        "full_body_hd_claim": false,
+        "physical_official_tile_m": null,
+        "prior_material_receipt_basis": "same exact previous source material objects admitted on actual six-role mesh; prior source identity witness; not a separate current actor",
+        "schema": "vc-r170-private-authored-helmet/1"
+      },
+      "native_leather_semantic_source": {
+        "actual_current_bound": true,
+        "actual_current_rows": 1,
+        "actual_leather_triangles": 349,
+        "actual_original_photo_detail_pixels": [
+          2048,
+          2048,
+          2048
+        ],
+        "actual_original_source_sha256": [
+          "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+          "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+          "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83"
+        ],
+        "actual_raster_qualified": false,
+        "enabled": true,
+        "error": "",
+        "exact_downstream_chainmail_mesh": true,
+        "full_hd_atlas_claim": false,
+        "held_source_roles": {
+          "chainmail_triangles": 0,
+          "constant_steel_helmet_triangles": 1840,
+          "red_brigandine_triangles": 355,
+          "striped_armor_triangles": 871,
+          "woven_leg_triangles": 0
+        },
+        "original_atlas_pixels": 512,
+        "physical_tile_m": 0.4,
+        "prepared_exact_mesh": true,
+        "schema": "vc-r133-private-armored-leather/1",
+        "source_dye_stitch_preserved": true
+      },
+      "native_woven_semantic_source": {
+        "actual_2k_detail_pixels": [
+          2048,
+          2048,
+          2048
+        ],
+        "actual_current_bound": true,
+        "actual_current_rows": 1,
+        "actual_original_dye_pattern_skin_retained": true,
+        "actual_original_source_sha256": [
+          "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f",
+          "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666",
+          "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f"
+        ],
+        "actual_raster_qualified": false,
+        "actual_source_woven_leg_triangles": 454,
+        "design_tile_m": 0.16,
+        "enabled": true,
+        "error": "",
+        "full_body_hd_claim": false,
+        "official_tile_m": null,
+        "original_atlas_pixels": 512,
+        "prepared_exact_mesh": true,
+        "schema": "vc-r145-private-woven-leg/1"
+      },
+      "private_enabled": true,
+      "schema": "vc-r130-private-authored-body-retarget/1"
+    },
+    "actual_current_native_surface_counts": [
+      1474,
+      544,
+      349,
+      672,
+      454,
+      1840
+    ],
+    "actual_previous_visual_restored": true,
+    "actual_raster": false,
+    "actual_same_native_query_and_skin": true,
+    "actual_tick": 208,
+    "failures": [],
+    "fixture_fog": false,
+    "fixture_grants": false,
+    "fixture_positions": false,
+    "original": {
+      "actual_clip": "idle",
+      "actual_query": 8,
+      "actual_shield": "AuthenticVinishCurvedShield",
+      "id": 8,
+      "native_mesh_triangles": [
+        4981,
+        44
+      ],
+      "position": [
+        60,
+        4
+      ],
+      "skin_binds": 25,
+      "tick": 0
+    },
+    "paid_gameplay_repeated": false,
+    "pass": true,
+    "phone": false,
+    "public": false,
+    "ridge_scout_repeated": false,
+    "schema": "vc-r177-native-current-six-role/1"
+  },
+  "actual_browser": false,
+  "actual_check_exit": 0,
+  "actual_native_check_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_native_exit": 0,
+  "actual_native_log_sha256": "6c19c5b24f85a579122079a2e1c761fff3a1f3948492068ebb0251691d9ba2f9",
+  "actual_raster": false,
+  "import_receipt_sha256": "d9e21091cbb4374edfa18b736796aef799b09ba6ac68f5c58417669a3cab014b",
+  "pass": true,
+  "public": false,
+  "schema": "vc-r177-native-proof-actual-independent-readback/1",
+  "source_files_sha256": "c8d6cc13108deaa38b93b07269a69fd2a9619e4f40df66aed27495bc4f55b361",
+  "source_receipt_sha256": "e9b9e7578104202bc7bb4188fd5b716a9a26e5e0f98011015fd0e14330b63e7b"
+}

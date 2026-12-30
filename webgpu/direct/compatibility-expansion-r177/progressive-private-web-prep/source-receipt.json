@@ -1,0 +1,27 @@
+{
+  "actual_native_proof_verified": true,
+  "actual_parent_export_sha256": "245ca7da7e065fa2b7ca71fe948e10d69f7bb74c999a0386ca8da27979396135",
+  "actual_parent_stage_sha256": "baf6a8577298d07015c78b3ee6762a03f3441ac193a2274f54f4bdd866914be1",
+  "actual_source_import_audit_pass": true,
+  "actual_source_only": true,
+  "actual_web_run_by_preparer": false,
+  "exact_current_source_pin_file_sha256": "67f07c5da2121f1c01edcbfc9e94f25f4f271290268a106e3261843edd3be179",
+  "r172_raw_filter_enabled": false,
+  "schema": "vc-r177-progressive-private-web-source-prep/1",
+  "scope": "One official exact current native private 4P stage; one actual screenshot if current native art and actual staged draw witness. Prior R165 route only; current R177 six-role binding proof actual. Default-framebuffer witness does not measure actual GPU completion or phone.",
+  "source_files": {
+    "actual-native-six-role-readback.json": "bc2b0471ccb2acb26bb19687a4d5caf636c7ad13c44612d8af930891f016c0f9",
+    "capture_once.py": "f032af81053e962414087dd8fb8831f4e3246800d5675a0ad3e5e870a5c75c50",
+    "frozen-pins.json": "67f07c5da2121f1c01edcbfc9e94f25f4f271290268a106e3261843edd3be179",
+    "host.template.mjs": "e29c25fa38d8ca26c0bdd8158236db6b7de8637a2905d5cd3e9a2b674e3eddf2",
+    "native-only-boot.template.mjs": "8964d34cf3a93f19c1ad3c80be2b6814e6abec916f4043e3730dd96585afcbc0",
+    "proof_r94_art_clarity.gd": "855a45205dbdf24d89c8ee6005533a3499deb0fe9c908764723208f3a28aa04f",
+    "r161-canvas-budget.mjs": "99d2f6d1af1efbf50d8b9b44ef03fbc3064f16e54a4e545aab963c001c3ba454",
+    "r65-frame-attest.mjs": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf",
+    "recipe.py": "cf34cdb4b62dfe1c8dc17b58ac856c8f01b4aa52fd288016acaf585cb64f0cf5",
+    "static-gates.js": "0541dd41ce6cb96496509f72f42f9cf068cb337f81f555d7aef22598534569a9",
+    "static-passive.js": "3706dbc68c7727c5103ca0e979371b0fc6d19428f7c8f944b0179121f4b62d98",
+    "wait-current-four-native-aim-r90.mjs": "fedeed74bf14d92be6f9be7fe1df1c41576665faef60706d165fd5263a5f950f",
+    "webgl-actual-target-witness.js": "63b5126e558b36e75961107c69105032cbbdc220b04fb7a46f31131de097f96c"
+  }
+}

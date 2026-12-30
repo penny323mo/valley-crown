@@ -1,0 +1,68 @@
+{
+  "R183_correction_receipt_sha256": "d0d761c4dc90071b1ba02928563521c001e278c667d946a2ff54aaa0cdb752fb",
+  "R187_correction_receipt_sha256": "45a69aeae57f1cf69e167908f6ae0492dc2033b921c797a06c0ba088c06fcb6f",
+  "actual_R169_hold_log_sha256": "ed03477b4659c62ecfb6493f03059254a7ad8256fcfb959bf45d23fe7461fc24",
+  "actual_R185_failed_import_log_sha256": "329170c0f646bb1d19323827218fef55b4c3d9d2d55edb883e6ebacc16b93a5a",
+  "actual_R185_failed_source_receipt_sha256": "5160b57692936da859a9793784a839d6e06a97f41e7bec218dfc2a37adccfbc1",
+  "actual_import": false,
+  "actual_materialization": false,
+  "actual_native": false,
+  "actual_raster": false,
+  "allowed_new_source_uid_sidecars_only_after_actual_import": [
+    "frontier_r173_native_direct_rally.gd.uid",
+    "frontier_r178_native_meadow_understory.gd.uid"
+  ],
+  "base": "/workspace/scratch/539b1a9434de/vc-r177-integrated-helmet-berry-progressive-private-source/project",
+  "base_actual_import_receipt_sha256": "d9e21091cbb4374edfa18b736796aef799b09ba6ac68f5c58417669a3cab014b",
+  "base_actual_native_receipt_sha256": "9425d99d3ce628a57988c835a866d9fa789590f741285fd60184fc5f8bc4cc60",
+  "base_actual_source_receipt_sha256": "e9b9e7578104202bc7bb4188fd5b716a9a26e5e0f98011015fd0e14330b63e7b",
+  "base_full_files_sha256": "acfe50417aab88aac6dce751eecc6ebf6e614af8eccd7611241deea0f9561c3c",
+  "base_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "base_source_files_sha256": "c8d6cc13108deaa38b93b07269a69fd2a9619e4f40df66aed27495bc4f55b361",
+  "changed_source": {
+    "frontier_r168_native_parallel_production.gd": {
+      "after": "8a3e84af041f509ff72186a115276d2d5f13b17db2f3bd4536a23ed21c03987a",
+      "before": "0a018cde35ad5a8007f3f1d99d9fa375a29bc9bdbce4b4177a7f9e0899ab43cb"
+    },
+    "frontier_r173_native_direct_rally.gd": {
+      "after": "0aaecde2917e9a8997d0c7989d451991da47c4912ae9b948d2fca0b6d6c2aba0",
+      "before": null
+    },
+    "frontier_r178_native_meadow_understory.gd": {
+      "after": "93e551c2a4eb654665ef0123a3e348265381e217352962905cd9e232f7b3ac18",
+      "before": null
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "after": "34fc389a5f4ec23087ce54dc5ef5b52a6297b9fe36ee9bf03e2f3e463c6a953d",
+      "before": "a3512d755172689f7b40997cef1dfcc7b833c509c670a20fa6e2949e37ba5272"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "0b1cb9bb4189af08d6b624747c6a07485445d7b557d6c9fee793df6832caccf6",
+      "before": "e4f3aa2f333dbf1e323cede8a119fc3268747310716b10e3d866d496a57653fc"
+    },
+    "frontier_team_view.gd": {
+      "after": "061edb123de1ce803ae6a8407a4f79d98833a71ed389b158b650c07649ece7af",
+      "before": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f"
+    }
+  },
+  "expected_import_count": 788,
+  "expected_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_pre_import_full_count": 3430,
+  "expected_pre_import_full_files_sha256": "b21b4af2a20524131f885304a5b03d21a59f05db909c7e310d54ee4df6cb3d41",
+  "expected_source_count": 2555,
+  "expected_source_files_sha256": "c5b93762374767b2e460b5c5ac6d6b8ef1149f57ea712f93af9432f7deed2672",
+  "meadow_source_correction": "native square Vector2i cp/fine explicit typing only; actual map radius int, same integer offsets and exact 3x3 CPU mature road texels; no resource/gate/geometry/authority or behavioral change",
+  "merge": "Replay four exact R173 view anchors on exact R178 R177-derived view; reverse recovers R178 byte-for-byte; R178 view before exact actual R177. Both common R173 anchors replay original actual R177 base, exact old/new and reverse.",
+  "new_raw_assets": [],
+  "parallel_surface_correction": "R168 scope demanded non-null Web-only bridge in native local fixture; R51 mount_web returns false when no web OS feature, so native scope fails before any pricing/layout evaluation. Further conditions not established by prior raw.",
+  "parent_R181_receipt_sha256": "b7054beb68e25755ef04af72d726feaef10c27832e10277df8ea88e8d8e6cb21",
+  "parent_R185_receipt_sha256": "9f7a48f360d4c79f009ecc3d76e31dd50c4e5f872e7608d1592342a5e6d1eac3",
+  "preserved_export_preset_sha256": "34677135e861f151e1ac49ae640452b428de85a483f50d04f4bd408050a4a718",
+  "public": false,
+  "r173_original_export_preset_different": "R177 actual preset preserved exactly, no new raw assets; R173 helper source has no extra assets or filters. No changes to export preset.",
+  "r173_receipt_sha256": "07504061be45e7895d9f15ab9993e7228fef76953acc80af81e284bbd3a7b5d4",
+  "r176_receipt_sha256": "2edfc86250bd02b87d3df18641da5abd59facc464c7e25ed38a3f902b6517076",
+  "r178_receipt_sha256": "6f81f3a64f6016eed886363ddc20c5c5fb06affcbdd07ebe02fd48a7a6d6acfd",
+  "schema": "vc-r187-integrated-rally-meadow-parallel-six-plan-type-corrected-private-source/1",
+  "six_ai_all_base_pins_matched": 28
+}

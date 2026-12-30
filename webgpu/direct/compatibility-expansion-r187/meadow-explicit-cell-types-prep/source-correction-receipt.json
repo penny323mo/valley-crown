@@ -1,0 +1,27 @@
+{
+  "actual_map_layout_source_sha256": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+  "actual_original_error_lines": [
+    63,
+    70
+  ],
+  "actual_r185_import_log_sha256": "329170c0f646bb1d19323827218fef55b4c3d9d2d55edb883e6ebacc16b93a5a",
+  "actual_r185_source_receipt_sha256": "5160b57692936da859a9793784a839d6e06a97f41e7bec218dfc2a37adccfbc1",
+  "exact_replacements": [
+    {
+      "new": "var cp:Vector2i=c+Vector2i.ONE*int(v.sim.map.radius)",
+      "old": "var cp:=c+Vector2i.ONE*v.sim.map.radius"
+    },
+    {
+      "new": "var fine:Vector2i=cp*3+Vector2i(x,y)",
+      "old": "var fine:=cp*3+Vector2i(x,y)"
+    }
+  ],
+  "replace": {
+    "after": "93e551c2a4eb654665ef0123a3e348265381e217352962905cd9e232f7b3ac18",
+    "before": "22b7b4e6331ec0fd420ca1c779b3d49c3d7e81be71cee2a4edca2fb2e2a3315d",
+    "path": "frontier_r178_native_meadow_understory.gd"
+  },
+  "schema": "vc-r187-native-meadow-explicit-cell-types-source-correction/1",
+  "scope": "native square Vector2i cp/fine explicit typing only; actual map radius int, same integer offsets and exact 3x3 CPU mature road texels; no resource/gate/geometry/authority or behavioral change",
+  "status": "source-only distinct correction to actual R185 parse HOLD; no new runtime/import"
+}

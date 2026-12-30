@@ -1,0 +1,44 @@
+{
+  "R184_receipt_sha256": "cdbce89f5b409170251888a0f975d285fb8a3942f776575517f5d6003830bf83",
+  "R186_exact_base_pins_matched": 31,
+  "R186_receipt_sha256": "c7f16f9472cde261d95ab195817138ee4a1de24a18d58f99f8114964b0ee3be2",
+  "actual_import": false,
+  "actual_materialization": false,
+  "actual_native": false,
+  "actual_raster": false,
+  "allowed_new_source_uid_sidecars_only_after_actual_import": [
+    "frontier_r184_native_barracks_portal.gd.uid"
+  ],
+  "base": "/workspace/scratch/539b1a9434de/vc-r187-integrated-rally-meadow-parallel-ai-private-source/project",
+  "base_actual_import_receipt_sha256": "e54e2057623c5020233baf025a29bcd291d40f49462572f95966db330d74e200",
+  "base_actual_native_receipt_path": "/workspace/scratch/539b1a9434de/vc-r187-native-parallel-production-actual/actual-native-receipt.json",
+  "base_actual_native_receipt_sha256": "0e83c454879cc21c8b788a69b7430940fc8881b5ad26eea48ca372cee48d6b85",
+  "base_actual_source_receipt_sha256": "9fcde329fa957cdb7224e5ca7d70c2d997cd2ca5505443f9438c1e2cf931a739",
+  "base_full_files_sha256": "190cf45ee525645d6b31824b68b1353a554e300acebb70a59855178a38965381",
+  "base_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "base_source_files_sha256": "c8958a42050e3fabb528077487019aa420e84999b9f447bda448d7a39b7ad9ba",
+  "changed_source": {
+    "frontier_r184_native_barracks_portal.gd": {
+      "after": "ff08df30897f70e8ee02676872222a919210b3f62206250e4eee7a61050003cb",
+      "before": null
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "after": "795698f4750166820fff2c4ee7bd4824a4e6ef84894aab4978a0c5dbc3d5a8ec",
+      "before": "34fc389a5f4ec23087ce54dc5ef5b52a6297b9fe36ee9bf03e2f3e463c6a953d"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "20b408f38dc22585a8191395430e80b81c0254f4655e8c13dff3d93de76c5c79",
+      "before": "0b1cb9bb4189af08d6b624747c6a07485445d7b557d6c9fee793df6832caccf6"
+    }
+  },
+  "expected_import_count": 788,
+  "expected_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_pre_import_full_count": 3433,
+  "expected_pre_import_full_files_sha256": "25aaac8a6eb7f80f998bf7c8fcdf27d6c298b5422bd3e7ea91e8d79933df66c6",
+  "expected_source_count": 2558,
+  "expected_source_files_sha256": "148e60ff94141d7c34faef665748b4499cf31ada272d0ee4ded39a5c3d26fd5a",
+  "merge": "Apply R184 four exact anchors to actual R187; reverse recovers actual R187 view. All R184 original guard pins exact except common source which reverse applies two earlier R173 anchors to reconstruct actual original. R186 AI old pin and complete dependency closure exact.",
+  "new_raw_assets": [],
+  "public": false,
+  "schema": "vc-r189-integrated-portal-forestry-private-source/1"
+}

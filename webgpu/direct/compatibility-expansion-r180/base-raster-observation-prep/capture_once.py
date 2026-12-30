@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""One actual distinct private R179 memory-adopted opening with independent material observations."""
+import argparse,base64,hashlib,importlib.util,json,math,os,pathlib,re,tempfile,threading,time
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from urllib.parse import urlsplit
+from PIL import Image
+D=pathlib.Path(__file__).resolve().parent;W=D.parent
+PINS=__import__('json').loads((D/'frozen-pins.json').read_text()) if (D/'frozen-pins.json').is_file() else {};S=W/PINS.get('source_directory','missing-exact-current-source');OLD=W/'vc-r150-native-chainmail-ridge-browser-proof'
+P=W/'vc-r150-chainmail-ridge-web-prep/capture_once.py';CAP=(960,540)
+def sha(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def need(x,m):
+ if not x:raise ValueError(m)
+def get(p):return json.loads(p.read_text())
+def save(p,x):p.write_text(json.dumps(x,sort_keys=True,indent=2)+'\n')
+need(sha(P)=='7fee58fc7a4f92d5108b93e07d956b156dbdb7c9cb54c48832fe6d892b5a7550','exact prior actual Web witness source')
+spec=importlib.util.spec_from_file_location('r150_witness',P);h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
+h.RUN_CAP_SECONDS=360
+h.READ=h.READ.replace('R150','R180').replace('r150','r180').replace('actualGLTargetWitness:window.__r127GLWitness??null,touches:', 'actualGLTargetWitness:window.__r127GLWitness??null,actualCanvasBudget:window.ValleyCrownR161CanvasBudget?.()??null,touches:')
+h.PASSIVE=h.PASSIVE.replace('R150','R180').replace('r150','r180').replace((P.parent/'webgl-actual-target-witness.js').read_text(),(D/'webgl-actual-target-witness.js').read_text())
+art=h.ART_JS.replace('&&currentStableTrace(q)&&privatePilotFlags(q)','&&currentStableTrace(q)&&privatePilotFlags(q)&&n.r148_continue?.actual_enabled===true')
+quality=h.OPENING_QUALITY_JS.replace("quality?.schema==='vc-r126-bounded-native-ssaa/1'","quality?.schema==='vc-r161-native-adaptive-clarity/1'&&quality.actual_canvas_budget_admitted===true&&quality.actual_high_quality_requested===true").replace('quality.actual_scale_property===1.25&&quality.auto_selected_scale===1.25','[1,1.05,1.15,1.25,1.3,1.4].some(x=>Math.abs(quality.actual_scale_property-x)<.0001)&&Math.abs(quality.actual_scale_property-quality.auto_selected_scale)<.0001').replace('quality.requested_internal_pixel_dimensions?.[0]===1200&&quality.requested_internal_pixel_dimensions?.[1]===675','quality.requested_internal_pixel_dimensions?.[0]===Math.round(960*quality.auto_selected_scale)&&quality.requested_internal_pixel_dimensions?.[1]===Math.round(540*quality.auto_selected_scale)&&quality.requested_internal_pixels===quality.requested_internal_pixel_dimensions[0]*quality.requested_internal_pixel_dimensions[1]').replace('g.id===id&&g.actual_top_source_alpha_preserved','g.id===id&&g.actual_r149_mature_composition_bound===true&&g.actual_top_source_alpha_preserved').replace('&&n.native_private_civic?.actual_view_active',"&&e?.r149_woodland_composition?.schema==='vc-r149-native-authored-mature-crown-composition-private/1'&&e.r149_woodland_composition.actual_current_complete_groves>=2&&e.r149_woodland_composition.actual_added_triangles_per_grove===0&&e.r149_woodland_composition.new_texture_bytes===0&&n.native_private_civic?.actual_view_active")
+h.GLUE_JS+=r'''
+function actualProgressiveTarget(q){
+ const n=q.title?.r126_native_render_quality,st=n?.r174_progressive_startup,g=q.actualGLTargetWitness,d=n?.requested_internal_pixel_dimensions;
+ if(st?.schema!=='vc-r174-native-staged-quality/1'||st.actual_gpu_completion_verified!==false||st.physical_phone_verified!==false||String(st.actual_current_model_id)!==String(native(q)?.presentation_lease?.offer?.model_instance)||!Number.isFinite(st.actual_stage_cap)||!d||n.actual_scale_property>st.actual_stage_cap+.0001||!g?.actualDrawTargetObserved)return false;
+ const draw=g.actualLatestByDimensions?.[d.join('x')];if(!draw||JSON.stringify(draw.dimensions)!==JSON.stringify(d)||!Number.isFinite(draw.drawBrowserMs)||performance.now()-draw.drawBrowserMs<0||performance.now()-draw.drawBrowserMs>1500)return false;
+ if(draw.kind==='actual_default_framebuffer'){if(d[0]!==960||d[1]!==540)return false;}
+ else if(!g.actualAllocations?.some(x=>JSON.stringify(x.dimensions)===JSON.stringify(d))||!g.actualFramebufferAttachments?.some(x=>JSON.stringify(x.dimensions)===JSON.stringify(d)))return false;
+ q.actualProgressiveTarget={dimensions:d,actualDraw:draw,actualNativeStage:st,actualGpuCompletionMeasured:false};return true;
+}
+function actualBaseOpening(q,args){
+ const n=native(q),c=q.nativeCanvas,g=q.actualGLTargetWitness,a=q.readback.actualPackAdoption;
+ // Authority is the exact fresh native host, not optional material or
+ // tactical-aim readback. Draw-call observation is not GPU completion.
+ if(!n||n.tick<1||n.presentation_lease?.offer?.model_instance==null||!n.actors?.some(x=>x.seat===0&&x.hp>0)||!n.keeps?.some(x=>x.id===0&&x.team===0&&x.alive===true)||!args.view||Object.keys(args.view).length!==Object.keys(n.view??{}).length||!Object.keys(args.view).every(k=>JSON.stringify(n.view[k])===JSON.stringify(args.view[k]))||c?.opacity!=='1'||c?.actualWebGLContext?.observed!==true||!g?.actualDrawTargetObserved||!Number.isFinite(g.actualLastTargetDrawBrowserMs)||performance.now()-g.actualLastTargetDrawBrowserMs<0||performance.now()-g.actualLastTargetDrawBrowserMs>1500||H(q).selected.length!==0||H(q).pending!=='')return false;
+ if(a?.schema!=='vc-r179-exclusive-verified-mainpack/1'||a.actualSameBackingBuffer!==true||a.actualExternalRefDropped!==true||a.actualPackPreloadQueueUsed!==false||a.actualWasmVerifiedBeforePack!==true||a.actualHeapOrRSSMeasured!==false||a.actualBytes!==args.packBytes||a.actualPath!==args.packPath)return false;
+ q.actualBaseNativeFrame={actualDraw:g.actualDrawTarget,actualLastDrawMs:g.actualLastTargetDrawBrowserMs,actualGpuCompletionMeasured:false,actualModel:n.presentation_lease.offer.model_instance,actualNativeTick:n.tick};
+ return true;
+}
+function optionalMaterialObservations(q,args){
+ const n=q.title,r=n?.native_lead_roof,o=n?.native_original_ore_detail,e=n?.native_environment,p=n?.native_original_cobblestone;
+ const stamp=actualNativeStrictGates(q,{requireArtStamp:true,targetBacking:[960,540]});
+ const mark=(flag,observed)=>({qualified:stamp.all&&flag===true,reason:!stamp.all?'optional_current_art_stamp_not_qualified':flag===true?'actual_current_source_gate_pass':'specific_current_source_gate_not_qualified',observed:observed??null});
+ const report={actualOptionalArtStamp:stamp};
+ report.slateRoof=mark(!(r?.schema!=='vc-r154-native-pitched-slate-roof-private/1'||!r.actual_bound||r.actual_surface_finish!=='cc0_roof_slates_02'||r.triangles!==94||JSON.stringify(r.actual_diffuse_normal_arm_dims)!=='[2048,1024,1024]'||r.source_photo_sha256!=='5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4'||!r.actual_exact_surface_positions_normals_colors_retained||!r.actual_original_query_retained||!r.actual_original_mesh_retained_for_restore||r.error),r);
+  const ore=o?.actual_current_ore_rows?.filter(x=>x.id===2&&x.kind===2&&x.owner===0&&x.left>0&&x.same_actual_mesh&&x.actual_triangles===2040&&x.original_query_pose_retained&&x.original_fallback_retained&&x.actual_native_current_mask?.length>0&&x.actual_diffuse_pixels===2048&&x.actual_normal_pixels===1024&&x.actual_arm_pixels===1024&&x.source_glb_sha256==='26c8a07cc5ff2f9d9bbb9776df04a0324a8dde9a4fa6f53f25a768f1135a0d74'&&x.source_pins?.diff?.sha==='90bbaa17c1fe0254d2b0b6e5148264fa834953a72724d566f14af029eebe3ca3'&&x.source_pins?.normal?.sha==='0810cf6e89d89bb6eb065b4d2e2855288f5dcbd2c15c6e40ab90d462021b50aa'&&x.source_pins?.arm?.sha==='c57187c5746b6be913fa53846cb44ff78743e7ca5000f131c9627b99563c2b87'&&x.actual_r151_material_properties?.profile==='vc-r151-native-weathered-mineral-rock-private/1'&&x.actual_r151_material_properties.actually_bound&&x.actual_crop_witness?.actual_projected_visual_in_viewport&&x.actual_crop_witness?.actual_projected_visual_hud_clear&&native(q).stocks?.some(z=>z.id===2&&z.owner===0&&z.left>0&&z.kind===2))??[];
+ report.ore=mark(ore.length===1&&!o?.error&&o?.public_quality_admitted===false,ore.length===1?ore[0]:o);
+ if(report.ore.qualified)q.actualCurrentOre=ore[0];
+ const forest=[1,4].every(id=>e?.actual_current_groves?.some(g=>g.id===id&&g.actual_r149_mature_composition_bound===true&&g.actual_top_source_alpha_preserved===true&&g.actual_tiny_mip_coverage_derivative_bound===true&&g.source_color_grade_alpha_preserved===false&&g.triangles===37114&&g.surface_count===6&&g.trees===5&&g.actual_2k_surface_texture_groups?.actual_all_bound&&g.actual_2k_surface_texture_groups?.actual_r126_leaf_wrap_materials_bound===true&&g.actual_2k_surface_texture_groups?.actual_r126_leaf_wrap_rows?.length===3))&&e?.forest_staged_work?.actual_source_loaded_only&&e?.forest_staged_work?.phase==='ready'&&!e?.forest_staged_work?.partial_mesh_mount_allowed&&e?.forest_staged_work?.actual_trace?.filter(x=>x.operation==='grove_atomic_full_mount'&&x.completed)?.length>=2&&e?.r149_woodland_composition?.schema==='vc-r149-native-authored-mature-crown-composition-private/1'&&e.r149_woodland_composition.actual_current_complete_groves>=2&&e.r149_woodland_composition.actual_added_triangles_per_grove===0&&e.r149_woodland_composition.new_texture_bytes===0;
+ report.forest=mark(forest,{actual_current_groves:e?.actual_current_groves,actual_staged_work:e?.forest_staged_work,composition:e?.r149_woodland_composition});
+ const ground=e?.ground_composition_profile==='vc-r98-coherent-native-landscape/1'&&e?.ground_boundary_profile==='vc-r101-continuous-broad-legal-decor/1'&&e?.ground_photo_response_profile==='vc-r130-authentic-biome-material-footprint/1'&&e?.actual_normal_maps_bound&&n.native_hd?.native_ground_actual_bound&&JSON.stringify(n.native_hd?.ground_source_pixels)==='[2048,2048]'&&JSON.stringify(n.native_hd?.ground_source_sha256)===JSON.stringify(['8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113','e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79'])&&JSON.stringify(e?.normal_source_sha256)===JSON.stringify(['df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45','e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e'])&&JSON.stringify(e?.normal_source_pixels)==='[2048,2048]';
+ report.ground=mark(ground,{source:n?.native_hd,composition:e?.ground_composition_profile,boundary:e?.ground_boundary_profile,photo:e?.ground_photo_response_profile,normal_source_sha256:e?.normal_source_sha256,normal_source_pixels:e?.normal_source_pixels});
+ report.lighting=mark(actualLightingGate(q),n?.r130_native_lighting);
+ const h=n?.native_armored_spear_private?.native_helmet_semantic_source;
+ report.helmet=mark(h?.schema==='vc-r170-private-authored-helmet/1'&&h.actual_current_bound&&h.actual_role_triangles===1840&&JSON.stringify(h.actual_2k_original_color_normal_rough_metal_pixels)==='[2048,2048,2048,2048]'&&h.actual_original_uv0_unchanged&&h.actual_current_prior_four_other_role_materials_direct_identity&&h.full_body_hd_claim===false&&!h.error,h);
+ report.berry=mark(false,n?.native_current_satellite_berry);report.berry.reason='optional_source_readback_only_no_exact_raster_gate';
+ report.hud=mark(n?.native_hud?.actual_mounted&&!n?.native_hud?.actual_geometry_hold&&n?.native_hud?.actual_native_command_identity_retained===true&&currentStableTrace(q),n?.native_hud);
+ const tier=actualProgressiveTarget(q);report.adaptive=mark(tier,{quality:n?.r126_native_render_quality,target:q.actualProgressiveTarget??null});
+ // Optional source gate failures must never suppress an otherwise genuine opening.
+ q.actualOptionalMaterials=report;return true;
+}
+
+'''
+def wait_base(run,label,args,cap):
+ ident=h.value_js(run.ident);arg=h.value_js(args)
+ expr="()=>{"+h.WITNESS_JS+"\n"+h.GLUE_JS+";const gate=q=>{const n=q.readback?.native;if(!n||("+ident+"!==null&&(n.session!==("+ident+")[0]||n.presentation_lease?.offer?.model_instance!==("+ident+")[1])))return false;if(!actualBaseOpening(q,"+arg+"))return false;try{optionalMaterialObservations(q,"+arg+");}catch(e){q.actualOptionalMaterials={observation_error:String(e).slice(0,300)};}return true;};return captureOneAtomicCurrentNativeSample("+h.READ+",gate,{requireArtStamp:false,targetBacking:[960,540],phaseLabel:"+h.value_js(label)+"});}"
+ try:
+  obj=run.page.wait_for_function(expr,timeout=run.remain(cap),polling=700).json_value()
+  need(obj['actualWitness']['all'] and obj['actualWitness']['actualSameTaskReadAndGate'],'strict current native-only base frame sample');obj['actualWitness']['predicate_scope']='native_base_opening_not_optional_materials'
+  q=obj['q'];run.r['last_atomic_witness']=obj;run.persist()
+  if run.ident is not None:need(h.identity(q)==run.ident,'same native current identity')
+  run.checkpoint(label,tick=h.tick(q),native_session=h.identity(q),witness=obj['actualWitness'])
+  return q
+ except Exception:
+  try:run.r['last_failed_witness_diagnostic']=run.page.evaluate("()=>window.__vcCurrentNativeWitnessDiagnostic??null")
+  except Exception:pass
+  run.r['blocked_phase']=label;run.persist();raise
+def main():
+ from playwright.sync_api import sync_playwright
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('stage',type=pathlib.Path);ap.add_argument('out',type=pathlib.Path);ap.add_argument('--chromium',default='/tmp/chromium');a=ap.parse_args();st=a.stage.resolve()
+ rp=st/'stage-receipt.json';r=get(rp);need(sha(rp)==PINS['actual_stage_sha256'] and r['schema']==PINS['stage_schema'] and r['native_only_private'] and not r['public'] and r['native_export_reused'] and r['transport_variant']=='r179-exclusive-verified-mainpack-adoption' and r['actual_prior_stage_sha256']==PINS['prior_stage_sha256'] and r['adoption_source_receipt_sha256']==PINS['adoption_source_receipt_sha256'] and r['actual_private_engine_glue_sha256']==PINS['adopted_engine_js_sha256'] and not r['actual_pack_adoption_runtime_proven'] and not r['actual_memory_rss_proven'],'exact distinct private adopted stage')
+ ex=W/'vc-r177-native-only-export'/'export-receipt.json';e=get(ex)
+ need(sha(ex)==r['actual_export_sha256']==PINS['actual_export_sha256'] and e['actual_export'] and e['source_receipt_sha256']==sha(S/PINS['source_receipt_name'])==PINS['source_receipt_sha256'] and e['actual_import_receipt_sha256']==sha(S/'actual-import-receipt.json')==PINS['import_receipt_sha256'],'exact actual corrected source/import/export')
+ files=r['files'];need(set(files)=={x.relative_to(st).as_posix() for x in st.rglob('*') if x.is_file() and x!=rp},'exact closed stage')
+ for k,v in files.items():
+  f=st/k;need(not f.is_symlink() and f.stat().st_size==v['bytes'] and sha(f)==v['sha256'],'actual exact staged '+k)
+ mf=st/'native-only-manifest.json';m=get(mf);flags=['--r126-native-quality-private','--r130-armored-spear-pilot','--r133-armored-leather-pilot','--r140-armored-chainmail-pilot','--r145-armored-woven-pilot','--r148-native-continue-private','--r159-archer-wool-private','--r161-native-clarity-private','--r170-armored-helmet-pilot']
+ need(sha(mf)==r['manifest_sha256'] and m['schema']==PINS['manifest_schema'] and m['private_user_args']==flags and m['transport_variant']=='r179-exclusive-verified-mainpack-adoption' and m['engine_glue']['sha256']==PINS['adopted_engine_js_sha256'] and m['pack']['sha256']==r['pack_sha256']==e['pack_sha256']==PINS['actual_pack_sha256'] and m['native_art_proof_sha256']==PINS['actual_native_proof_sha256'],'exact pack/manifest/private flags/native route proof')
+ boot=re.sub(r'\s+','',(st/'runtime/native-only-boot.mjs').read_text()).replace('"',"'");guard='JSON.stringify(m.private_user_args)===JSON.stringify(['+','.join("'"+x+"'" for x in flags)+'])'
+ need(sha(st/'runtime/r161-canvas-budget.mjs')=='99d2f6d1af1efbf50d8b9b44ef03fbc3064f16e54a4e545aab963c001c3ba454' and guard in boot and boot.index(guard)<boot.index("args:['--main-pack',p.path,'--',...m.private_user_args]") and 'budget=mountNativeCanvasBudget(canvas);conste=newEngine({...cfg,canvasResizePolicy:0})' in boot and "constadopted=e.copyToFS(p.path,pack,{schema:'vc-r179-exclusive-verified-mainpack/1',bytes:p.bytes,sha256:p.sha256})" in boot and 'e.preloadFile(pack,p.path)' not in boot and 'pack=null;' in boot and 'actualExternalRefDropped:true' in boot and 'actualPackPreloadQueueUsed:false' in boot and sha(st/(m['stem']+'.js'))==PINS['adopted_engine_js_sha256'],'exact actual official capped boot before Engine')
+ prior=get(OLD/'receipt.json');oldimg=OLD/prior['screenshot']['path'];need(sha(OLD/'receipt.json')=='c49ff6fc66a40c6e773951d065df8a2f16207a294c1aa00041fc522cef0061b3' and prior['screenshot']['qualified'] and sha(oldimg)=='cf2ebc0008437d5b36b52ca5d431b178208f4c118510df31b58fd995192b2bac','prior actual R150 opening')
+ prior_view=prior['opening_capture_pre']['readback']['native']['view'];need(prior_view==prior['opening_capture_post']['readback']['native']['view'],'prior exact matched camera')
+ a.out.mkdir(exist_ok=False);start=time.monotonic();result={'schema':'vc-r180-actual-native-base-raster-with-optional-art/1','actual_browser_run':True,'private':True,'public':False,'phone_verified':False,'actual_raster':False,'actual_visual_capture_pass':False,'native_opening_pass':False,'cdp_capture_attempted':False,'checkpoints':[],'actual_input_receipts':{},'console_errors':[],'source_errors':[],'page_errors':[],'requests':[],'responses':[],'stage_sha256':sha(rp),'pack_sha256':m['pack']['sha256'],'_started':start,'failure':None,'blocked_phase':None,'actual_prior_paid_and_scout_regression_not_repeated':True}
+ def persist():save(a.out/'receipt.json',result)
+ persist()
+ class Handler(SimpleHTTPRequestHandler):
+  def __init__(self,*x,**k):super().__init__(*x,directory=str(st),**k)
+  def ok(self):
+   u=urlsplit(self.path);return not u.query and not u.fragment and not u.netloc and u.path.startswith('/') and u.path[1:] in files
+  def do_GET(self):
+   if not self.ok():self.send_error(404);return
+   super().do_GET()
+  def do_HEAD(self):
+   if not self.ok():self.send_error(404);return
+   super().do_HEAD()
+  def end_headers(self):self.send_header('Cache-Control','no-store');super().end_headers()
+  def log_message(self,*_):pass
+ server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start();origin='http://127.0.0.1:'+str(server.server_port)
+ try:
+  with sync_playwright() as pw,tempfile.TemporaryDirectory(prefix='r180-visual-',dir=str(a.out)) as profile:
+   env={k:v for k,v in os.environ.items() if k.lower() not in ('http_proxy','https_proxy','all_proxy','no_proxy')}
+   ctx=pw.chromium.launch_persistent_context(profile,executable_path=a.chromium,headless=True,env=env,args=['--no-sandbox','--ignore-gpu-blocklist','--enable-unsafe-swiftshader','--use-angle=swiftshader','--use-gl=angle','--disable-dev-shm-usage','--no-proxy-server'],viewport={'width':960,'height':540},device_scale_factor=1,has_touch=True,is_mobile=True,service_workers='block',timeout=60000)
+   page=ctx.pages[0] if ctx.pages else ctx.new_page();page.on('pageerror',lambda x:result['page_errors'].append(str(x)[:1000]));page.on('request',lambda x:result['requests'].append({'url':x.url,'method':x.method}));page.on('response',lambda x:result['responses'].append({'url':x.url,'status':x.status,'bytes':x.header_value('content-length')}))
+   def console(msg):
+    t=msg.text
+    if msg.type=='error':result['console_errors'].append(t[:1500])
+    if any(k in t.lower() for k in ['shader error','script error','shader compilation failed','shader compile error','unknown identifier in expression','error compiling shader','failed to compile shader','shader program linking failed','invalid shader','invalid call. nonexistent']):result['source_errors'].append(t[:1500]);persist()
+   page.on('console',console);cdp=ctx.new_cdp_session(page);run=h.Session(page,cdp,result,persist,start+360)
+   page.route('http**/*',lambda route:route.continue_() if route.request.url.startswith(origin+'/') else route.abort());page.add_init_script(h.PASSIVE);page.goto(origin+'/'+r['entry'],wait_until='domcontentloaded',timeout=run.remain(60000))
+   page.wait_for_function("()=>{const r=window.ValleyCrownR180NativeOnlyReadback?.(),n=window.ValleyCrownSpacingReadback;return r?.booted&&n?.title&&!n.transition&&n.buttons?.length===1}",timeout=run.remain(100000),polling=500)
+   q=page.evaluate(h.READ);ad=q['readback'].get('actualPackAdoption') or {};need(ad.get('schema')=='vc-r179-exclusive-verified-mainpack/1' and ad.get('actualSameBackingBuffer') is True and ad.get('actualExternalRefDropped') is True and ad.get('actualPackPreloadQueueUsed') is False and ad.get('actualWasmVerifiedBeforePack') is True and ad.get('actualHeapOrRSSMeasured') is False and ad.get('actualBytes')==m['pack']['bytes'] and ad.get('actualPath')==m['pack']['path'],'actual exclusive pack adoption before native title touch');result['actual_pack_adoption_before_title']=ad;persist();t=q['title'];b=t['buttons'][0];c=q['nativeCanvas'];modes=t.get('r158_title_modes') or {};result['actual_title_modes']=modes
+   need(c['rect']==[0,0,960,540] and [c['width'],c['height']]==[960,540] and modes.get('actual_router_attached') and modes.get('actual_router_admitted_modes')==[4] and modes.get('actual_selected_count')==4 and modes.get('actual_default_four') and not modes.get('actual_layout_hold') and modes.get('actual_primary_name')=='NewSpacingFour' and not modes.get('public_admission_changed') and t.get('r148_continue',{}).get('actual_enabled') is True,'actual Web native title default four only and gated Continue')
+   need(b['name']=='NewSpacingFour' and b['enabled'] and b['rect']==b['clip'] and not q['overlay'] and not q['serviceWorker'],'actual native primary title target')
+   x,y,w,z=b['rect'];vw,vh=t['viewport'];xy=[(x+w/2)*960/vw,(y+z/2)*540/vh];need(page.evaluate("p=>document.elementFromPoint(...p)?.id==='canvas'",xy),'actual title canvas hit')
+   run.checkpoint('attempt_title',point=xy,actual_backing=c);run.direct_touch('title',xy,0)
+   args={'view':prior_view,'packBytes':m['pack']['bytes'],'packPath':m['pack']['path']}
+   pre=wait_base(run,'actual_current_native_base_opening_before_capture',args,cap=200000);run.ident=h.identity(pre);run.check_events('title',pre,0)
+   need(pre['readback']['native']['view']==prior_view,'exact prior R150 camera and current authoritative source');result['opening_capture_pre']=pre;result['native_opening_pass']=True;result['actual_pack_adoption']=pre['readback']['actualPackAdoption']
+   result['actual_pack_transfer']=any(x['url']==origin+'/'+m['pack']['path'] and x['status']==200 and x['bytes']==str(m['pack']['bytes']) for x in result['responses']);need(result['actual_pack_transfer'],'actual exact native pack transferred');persist()
+   img=a.out/'actual-r180-native-base-opening-960x540.png';result['cdp_capture_attempted']=True;persist();run.remain();data=base64.b64decode(cdp.send('Page.captureScreenshot',{'format':'png','fromSurface':True,'captureBeyondViewport':False})['data'],validate=True);need(data.startswith(b'\x89PNG\r\n\x1a\n'),'actual compositor PNG');img.write_bytes(data)
+   with Image.open(img) as im:need(im.format=='PNG' and im.size==CAP,'actual compositor dimensions');im.verify()
+   result['actual_raster']=True;result['screenshot']={'path':img.name,'sha256':sha(img),'raster':list(CAP),'actual_browser_pixels':True,'qualified':False};persist()
+   post=wait_base(run,'actual_current_native_base_opening_after_capture',args,cap=35000);result['opening_capture_post']=post;persist()
+   need(h.identity(post)==run.ident and post['readback']['native']['view']==pre['readback']['native']['view']==prior_view and pre['nativeCanvas']==post['nativeCanvas'] and pre['readback']['actualPackAdoption']==post['readback']['actualPackAdoption'] and not result['source_errors'] and not result['page_errors'],'actual same current model/camera/backing/adoption and prior R150 camera')
+   result['actual_matched_prior_r150_camera']=True;result['actual_visual_capture_pass']=True;result['screenshot'].update({'qualified':True,'actual_native_tick_bracket':[h.tick(pre),h.tick(post)],'exact_image_tick_not_observed':True,'scope':'actual current native gameplay raster same camera/model/backing, optional art separately qualified, no phone/public claim'})
+   def both(name):
+    return all((q.get('actualOptionalMaterials') or {}).get(name,{}).get('qualified') is True for q in (pre,post))
+   result['actual_optional_materials']={'before':pre.get('actualOptionalMaterials'),'after':post.get('actualOptionalMaterials'),'both_current_gates':{x:both(x) for x in ('slateRoof','ore','forest','ground','lighting','helmet','berry','hud','adaptive')},'optional_role_raster_pixel_segmentation_claimed':False}
+   a0=pre.get('actualProgressiveTarget');a1=post.get('actualProgressiveTarget')
+   result['actual_render_quality']={'native_before':pre['title'].get('r126_native_render_quality'),'native_after':post['title'].get('r126_native_render_quality'),'actual_gl_before':pre['actualGLTargetWitness'],'actual_gl_after':post['actualGLTargetWitness'],'actual_base_draw_before':pre['actualBaseNativeFrame'],'actual_base_draw_after':post['actualBaseNativeFrame'],'actual_internal_target_before':a0,'actual_internal_target_after':a1,'exact_captured_internal_target_if_same':a0['dimensions'] if both('adaptive') and a0 and a1 and a0['dimensions']==a1['dimensions'] else None,'actual_1_4_target_observed_in_capture_bracket':any(x and x['dimensions']==[1344,756] for x in (a0,a1)) and both('adaptive'),'actual_compositor_resolution':[960,540],'actual_gpu_completion_or_fps_not_measured':True}
+   persist()
+   # Genuine identical camera region crops, no resizing or enhancement.
+   oldore=next(x for x in prior['opening_capture_pre']['title']['native_original_ore_detail']['actual_current_ore_rows'] if x['id']==2);rs=[oldore['actual_crop_witness']['actual_projected_visual_rect']];current_ore=pre.get('actualCurrentOre');
+   if both('ore') and current_ore and current_ore.get('actual_crop_witness') and post.get('actualCurrentOre',{}).get('actual_crop_witness',{}).get('actual_projected_visual_rect')==current_ore['actual_crop_witness']['actual_projected_visual_rect']:rs.append(current_ore['actual_crop_witness']['actual_projected_visual_rect'])
+   box=[max(0,math.floor(min(z[0] for z in rs)-5)),max(0,math.floor(min(z[1] for z in rs)-5)),min(960,math.ceil(max(z[0]+z[2] for z in rs)+5)),min(540,math.ceil(max(z[1]+z[3] for z in rs)+5))]
+   result['actual_matched_crops']={}
+   for label,rect in [('castle_roof_region',[500,145,660,295]),('forest_region',[340,300,450,435]),('ore_id2',box)]:
+    imgs=[]
+    for ver,src in [('r150-before',oldimg),('r180-after',img)]:
+     out=a.out/f'{ver}-{label}.png'
+     with Image.open(src) as im:im.crop(tuple(rect)).save(out)
+     imgs.append({'path':out.name,'sha256':sha(out),'source_sha256':sha(src)})
+    result['actual_matched_crops'][label]={'crop_box':rect,'images':imgs,'same_camera_and_backing':True,'no_resize_or_enhancement':True,'scope':'same fixed screen region, not exact mesh-pixel segmentation' if label!='ore_id2' else 'actual prior/current projected native ore union' if len(rs)==2 else 'prior true projected ore region only; current optional ore identity not qualified'}
+   persist();ctx.close()
+ except Exception as exc:result['failure']=repr(exc);persist()
+ finally:server.shutdown();server.server_close()
+ result['actual_elapsed_seconds']=time.monotonic()-start;result['pass']=bool(result['actual_visual_capture_pass'] and not result['failure'] and not result['source_errors'] and not result['page_errors']);result.pop('_started',None);persist();print(json.dumps({k:result.get(k) for k in ('pass','actual_visual_capture_pass','blocked_phase','failure')}));return 0 if result['pass'] else 1
+if __name__=='__main__':raise SystemExit(main())

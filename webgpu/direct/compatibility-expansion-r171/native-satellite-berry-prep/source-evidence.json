@@ -1,0 +1,102 @@
+{
+  "actual_camera_basis": [
+    [
+      0.707106828689575,
+      0,
+      0.70710676908493
+    ],
+    [
+      0.500000059604645,
+      0.70710676908493,
+      -0.50000011920929
+    ],
+    [
+      -0.499999910593033,
+      0.70710688829422,
+      0.5
+    ]
+  ],
+  "actual_camera_focus": [
+    51,
+    0,
+    43.3500061035156
+  ],
+  "actual_camera_orthographic_size": 12,
+  "actual_derived_logical_stock_projection": [
+    74.29735845521373,
+    174.3748799711276
+  ],
+  "actual_previous_receipt_sha256": "c49ff6fc66a40c6e773951d065df8a2f16207a294c1aa00041fc522cef0061b3",
+  "actual_previous_ridge_png_sha256": "4b2e469356a182555008af3fb368cc484d47d3e7f1f0854f80f45164f3a61ee9",
+  "actual_previous_visible_stock": {
+    "cell": [
+      55,
+      41
+    ],
+    "id": 66,
+    "kind": 0,
+    "left": 90,
+    "owner": 3,
+    "world": [
+      46.75,
+      0,
+      34.8500022888184
+    ]
+  },
+  "schema": "vc-r171-source-native-berry-evidence/1",
+  "source_credit_sha256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+  "source_donor_sha256": "c25bee09daf2fc5750118519026ae720fa4c1dfa9e06bb96ece86d8ef176ba76",
+  "source_geometry": [
+    {
+      "material": "branch-1-01",
+      "max": [
+        0.6471999883651733,
+        0.6194320917129517,
+        0.6134083271026611
+      ],
+      "min": [
+        -0.6021353602409363,
+        0.0014239514712244272,
+        -0.496576726436615
+      ],
+      "triangles": 264
+    },
+    {
+      "material": "branch-1-02",
+      "max": [
+        0.6088793277740479,
+        0.6200000047683716,
+        0.561040997505188
+      ],
+      "min": [
+        -0.7099999785423279,
+        0,
+        -0.5530620217323303
+      ],
+      "triangles": 120
+    }
+  ],
+  "source_leaf_maps": {
+    "authentic-berry-shrub_branch-01.png": {
+      "alpha_fraction_candidate_26": 0.15685653686523438,
+      "alpha_fraction_original_13": 0.16513824462890625,
+      "exact_dimensions": [
+        512,
+        512
+      ],
+      "import_pin": "31f232cbc870b1789e8869ad4fca7bd84d6e67837ed7bca7e6e4d5aa4ceea239",
+      "sha256": "e47b7aaab2f1dea22b54647cf393238a6570d67fb556e00bd295edd39be071c1"
+    },
+    "authentic-berry-shrub_branch-02.png": {
+      "alpha_fraction_candidate_26": 0.23868179321289062,
+      "alpha_fraction_original_13": 0.2506866455078125,
+      "exact_dimensions": [
+        512,
+        512
+      ],
+      "import_pin": "9795c4ef8283a89ff62c11741111fe710e1ab2b7eb591b52eee44c8ca77802a7",
+      "sha256": "679389a72b5897c5c444d3afb87442c465632c2e52866ef07406c09a31d396a1"
+    }
+  },
+  "source_license": "Shapespark plant-models CC0 Bush-01, existing project credits; 512\u00b2 original source maps, no enlargement. Fruit geometry original game-authored, not photo."
+}

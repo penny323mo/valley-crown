@@ -1,0 +1,23 @@
+{
+  "base_actual_import_receipt_sha256": "d9e21091cbb4374edfa18b736796aef799b09ba6ac68f5c58417669a3cab014b",
+  "base_actual_source_receipt_sha256": "e9b9e7578104202bc7bb4188fd5b716a9a26e5e0f98011015fd0e14330b63e7b",
+  "guard_pins": {
+    "frontier_compact_production_architecture.gd": "1b9a6e766660b6ce469df11a6f25bca0d8c32a9226ed6e916dd6138bdd707e22",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r70_native_four_hd.gd": "a2da3b614d214cfe2f166defbd1b50562be42bcb48576b030d73216439829442",
+    "frontier_r82_native_architecture.gd": "b1b81ad2664ae33ffe080dbf31dfb7ce29202d55ff046911257304e3ec045bf5",
+    "frontier_realm_stone_forecourt.gd": "dacbbc2878998a64133ee268c059021964dec3cdfb11490530d87bc40f36511d",
+    "frontier_team_view.gd": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f"
+  },
+  "new_source": {
+    "frontier_r184_native_barracks_portal.gd": "ff08df30897f70e8ee02676872222a919210b3f62206250e4eee7a61050003cb"
+  },
+  "schema": "vc-r184-native-barracks-entry-source-overlay/1",
+  "scope": "exact actual completed own current paid native barracks, original real guard portal 1368 triangles plus two flanking piers 442 each, six distinct roles2252 total, same exact Compact gate/pier source meshes, pose, original geometry/paid footprint/query/stages/rally/fog. Replace old512 diffuse/normal/ARM with already loaded shared original fort wall and dressed ashlar 2048 diffuse/1024 normal/ARM per actual source semantic role, world triplanar .75/.67 native repeat for legible mortar, retain original color/team tint. No new geometry or texture bytes, one material bind/frame, cap2 currently visible detailed compounds, cache12, atomic rollback. Actual native/raster/phone not verified.",
+  "source_evidence_sha256": "e151e0f36253e3c9ecbcf079af551606496a39f8d90072696ea7ef795a76fb20",
+  "status": "source-only; prior native two actual paid barracks, not current material/raster proof",
+  "view": {
+    "after": "3a7f39801bad01b9258146dc6f46265cb1f832187edfacc42b1bd411d2cf3a10",
+    "before": "e4f3aa2f333dbf1e323cede8a119fc3268747310716b10e3d866d496a57653fc"
+  }
+}

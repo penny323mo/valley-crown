@@ -1,0 +1,760 @@
+{
+  "actual_browser_run": true,
+  "actual_elapsed_seconds": 249.85564147999685,
+  "actual_input_receipts": {},
+  "actual_prior_paid_and_scout_regression_not_repeated": true,
+  "actual_raster": false,
+  "actual_title_modes": {
+    "actual_default_four": true,
+    "actual_last_request_count": 0,
+    "actual_layout_hold": false,
+    "actual_native_authority_changed": false,
+    "actual_new_match_confirmed": false,
+    "actual_primary_name": "NewSpacingFour",
+    "actual_router_admitted_modes": [
+      4
+    ],
+    "actual_router_attached": true,
+    "actual_selected_count": 4,
+    "actual_visible_modes": [],
+    "public_admission_changed": false,
+    "schema": "vc-r158-native-inline-mode-title/1"
+  },
+  "actual_transport_receipts": {
+    "title": {
+      "actual_observed_events": {
+        "all": [
+          {
+            "actualCurrentCompact": null,
+            "actualCurrentNativeScope": {
+              "active": false,
+              "actualAgeMs": null,
+              "actualHostReceivedAtMs": null,
+              "fresh": false,
+              "lease": null,
+              "model": null,
+              "session": 0,
+              "transition": null
+            },
+            "actualDomHit": true,
+            "browserMs": 11364.39999999106,
+            "pointerType": "touch",
+            "points": [
+              {
+                "id": 2,
+                "x": 274.08001708984375,
+                "y": 324.2827453613281
+              }
+            ],
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 274.08001708984375,
+            "y": 324.2827453613281
+          },
+          {
+            "actualCurrentCompact": null,
+            "actualCurrentNativeScope": {
+              "active": false,
+              "actualAgeMs": null,
+              "actualHostReceivedAtMs": null,
+              "fresh": false,
+              "lease": null,
+              "model": null,
+              "session": 0,
+              "transition": null
+            },
+            "actualDomHit": true,
+            "browserMs": 11364.79999999702,
+            "pointerType": "touch",
+            "points": [
+              {
+                "id": 0,
+                "x": 274.08001708984375,
+                "y": 324.2827453613281
+              }
+            ],
+            "target": "canvas",
+            "trusted": true,
+            "type": "touchstart",
+            "x": 274.08001708984375,
+            "y": 324.2827453613281
+          },
+          {
+            "actualCurrentCompact": null,
+            "actualCurrentNativeScope": {
+              "active": false,
+              "actualAgeMs": null,
+              "actualHostReceivedAtMs": null,
+              "fresh": false,
+              "lease": null,
+              "model": null,
+              "session": 0,
+              "transition": null
+            },
+            "actualDomHit": true,
+            "browserMs": 11481.79999999702,
+            "pointerType": "touch",
+            "points": [
+              {
+                "id": 2,
+                "x": 274.08001708984375,
+                "y": 324.2827453613281
+              }
+            ],
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 274.08001708984375,
+            "y": 324.2827453613281
+          },
+          {
+            "actualCurrentCompact": null,
+            "actualCurrentNativeScope": {
+              "active": false,
+              "actualAgeMs": null,
+              "actualHostReceivedAtMs": null,
+              "fresh": false,
+              "lease": null,
+              "model": null,
+              "session": 0,
+              "transition": null
+            },
+            "actualDomHit": true,
+            "browserMs": 11482.09999999404,
+            "pointerType": "touch",
+            "points": [
+              {
+                "id": 0,
+                "x": 274.08001708984375,
+                "y": 324.2827453613281
+              }
+            ],
+            "target": "canvas",
+            "trusted": true,
+            "type": "touchend",
+            "x": 274.08001708984375,
+            "y": 324.2827453613281
+          }
+        ],
+        "pointer": [
+          {
+            "actualCurrentCompact": null,
+            "actualCurrentNativeScope": {
+              "active": false,
+              "actualAgeMs": null,
+              "actualHostReceivedAtMs": null,
+              "fresh": false,
+              "lease": null,
+              "model": null,
+              "session": 0,
+              "transition": null
+            },
+            "actualDomHit": true,
+            "browserMs": 11364.39999999106,
+            "pointerType": "touch",
+            "points": [
+              {
+                "id": 2,
+                "x": 274.08001708984375,
+                "y": 324.2827453613281
+              }
+            ],
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 274.08001708984375,
+            "y": 324.2827453613281
+          },
+          {
+            "actualCurrentCompact": null,
+            "actualCurrentNativeScope": {
+              "active": false,
+              "actualAgeMs": null,
+              "actualHostReceivedAtMs": null,
+              "fresh": false,
+              "lease": null,
+              "model": null,
+              "session": 0,
+              "transition": null
+            },
+            "actualDomHit": true,
+            "browserMs": 11481.79999999702,
+            "pointerType": "touch",
+            "points": [
+              {
+                "id": 2,
+                "x": 274.08001708984375,
+                "y": 324.2827453613281
+              }
+            ],
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 274.08001708984375,
+            "y": 324.2827453613281
+          }
+        ]
+      },
+      "attempted": true,
+      "before_pointer_events": 0,
+      "cdp_acks": [
+        {
+          "elapsed_ms": 116.359318,
+          "type": "touchStart"
+        },
+        {
+          "elapsed_ms": 218.359139,
+          "type": "touchEnd"
+        }
+      ],
+      "delivery_observed": true,
+      "delivery_wait_error": "TimeoutError('Page.wait_for_function: Timeout 15000ms exceeded.')",
+      "point": [
+        274.0800056457522,
+        324.2827606201167
+      ]
+    }
+  },
+  "actual_visual_capture_pass": false,
+  "blocked_phase": "actual_current_adaptive_opening_before_capture",
+  "cdp_capture_attempted": false,
+  "checkpoints": [
+    {
+      "actual_backing": {
+        "actualWebGLContext": {
+          "configuredNoAAIsSourceSettingNotGPUMeasurement": true,
+          "defaultContextAntialias": false,
+          "drawingBuffer": [
+            960,
+            540
+          ],
+          "internalMSAARenderbufferObserved": false,
+          "observed": true
+        },
+        "connected": true,
+        "display": "block",
+        "effectiveBackingDpr": [
+          1,
+          1
+        ],
+        "height": 540,
+        "logicalViewport": [
+          960,
+          540
+        ],
+        "opacity": "1",
+        "physicalPhoneVerified": false,
+        "pointerEvents": "auto",
+        "rect": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "reportedDevicePixelRatio": 1,
+        "visibility": "visible",
+        "width": 960
+      },
+      "elapsed_ms": 12419.121662009275,
+      "phase": "attempt_title",
+      "point": [
+        274.0800056457522,
+        324.2827606201167
+      ]
+    }
+  ],
+  "console_errors": [],
+  "failure": "TimeoutError('Page.wait_for_function: Timeout 200000ms exceeded.')",
+  "last_failed_passive_input": {
+    "actualNativeCommandRoute": {
+      "actual_layout_hold": false,
+      "actual_observer_can_process": true,
+      "actual_ordinary_build_button_count": 2,
+      "actual_registered_command_actions": [
+        "barracks",
+        "stable"
+      ],
+      "actual_root_events": 0,
+      "actual_root_input_registered": true,
+      "actual_scope_skipped_raw": 0,
+      "actual_trace_profile": "vc-r137-root-passive-all-pointer/1",
+      "model_instance": "-9223371857338563013",
+      "native_command_dispatch_unchanged": true,
+      "observation_only": true,
+      "rows": [],
+      "schema": "vc-r123-native-command-routing-trace/1",
+      "serial": 0,
+      "synthetic_input": false
+    },
+    "all": [
+      {
+        "actualCurrentCompact": null,
+        "actualCurrentNativeScope": {
+          "active": false,
+          "actualAgeMs": null,
+          "actualHostReceivedAtMs": null,
+          "fresh": false,
+          "lease": null,
+          "model": null,
+          "session": 0,
+          "transition": null
+        },
+        "actualDomHit": true,
+        "browserMs": 11364.39999999106,
+        "pointerType": "touch",
+        "points": [
+          {
+            "id": 2,
+            "x": 274.08001708984375,
+            "y": 324.2827453613281
+          }
+        ],
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerdown",
+        "x": 274.08001708984375,
+        "y": 324.2827453613281
+      },
+      {
+        "actualCurrentCompact": null,
+        "actualCurrentNativeScope": {
+          "active": false,
+          "actualAgeMs": null,
+          "actualHostReceivedAtMs": null,
+          "fresh": false,
+          "lease": null,
+          "model": null,
+          "session": 0,
+          "transition": null
+        },
+        "actualDomHit": true,
+        "browserMs": 11364.79999999702,
+        "pointerType": "touch",
+        "points": [
+          {
+            "id": 0,
+            "x": 274.08001708984375,
+            "y": 324.2827453613281
+          }
+        ],
+        "target": "canvas",
+        "trusted": true,
+        "type": "touchstart",
+        "x": 274.08001708984375,
+        "y": 324.2827453613281
+      },
+      {
+        "actualCurrentCompact": null,
+        "actualCurrentNativeScope": {
+          "active": false,
+          "actualAgeMs": null,
+          "actualHostReceivedAtMs": null,
+          "fresh": false,
+          "lease": null,
+          "model": null,
+          "session": 0,
+          "transition": null
+        },
+        "actualDomHit": true,
+        "browserMs": 11481.79999999702,
+        "pointerType": "touch",
+        "points": [
+          {
+            "id": 2,
+            "x": 274.08001708984375,
+            "y": 324.2827453613281
+          }
+        ],
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerup",
+        "x": 274.08001708984375,
+        "y": 324.2827453613281
+      },
+      {
+        "actualCurrentCompact": null,
+        "actualCurrentNativeScope": {
+          "active": false,
+          "actualAgeMs": null,
+          "actualHostReceivedAtMs": null,
+          "fresh": false,
+          "lease": null,
+          "model": null,
+          "session": 0,
+          "transition": null
+        },
+        "actualDomHit": true,
+        "browserMs": 11482.09999999404,
+        "pointerType": "touch",
+        "points": [
+          {
+            "id": 0,
+            "x": 274.08001708984375,
+            "y": 324.2827453613281
+          }
+        ],
+        "target": "canvas",
+        "trusted": true,
+        "type": "touchend",
+        "x": 274.08001708984375,
+        "y": 324.2827453613281
+      }
+    ],
+    "nativeTrace": [],
+    "pointer": [
+      {
+        "actualCurrentCompact": null,
+        "actualCurrentNativeScope": {
+          "active": false,
+          "actualAgeMs": null,
+          "actualHostReceivedAtMs": null,
+          "fresh": false,
+          "lease": null,
+          "model": null,
+          "session": 0,
+          "transition": null
+        },
+        "actualDomHit": true,
+        "browserMs": 11364.39999999106,
+        "pointerType": "touch",
+        "points": [
+          {
+            "id": 2,
+            "x": 274.08001708984375,
+            "y": 324.2827453613281
+          }
+        ],
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerdown",
+        "x": 274.08001708984375,
+        "y": 324.2827453613281
+      },
+      {
+        "actualCurrentCompact": null,
+        "actualCurrentNativeScope": {
+          "active": false,
+          "actualAgeMs": null,
+          "actualHostReceivedAtMs": null,
+          "fresh": false,
+          "lease": null,
+          "model": null,
+          "session": 0,
+          "transition": null
+        },
+        "actualDomHit": true,
+        "browserMs": 11481.79999999702,
+        "pointerType": "touch",
+        "points": [
+          {
+            "id": 2,
+            "x": 274.08001708984375,
+            "y": 324.2827453613281
+          }
+        ],
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerup",
+        "x": 274.08001708984375,
+        "y": 324.2827453613281
+      }
+    ]
+  },
+  "last_failed_witness_diagnostic": {
+    "actualPollCount": 108,
+    "failedGateCounts": {
+      "artActualFresh": 63,
+      "artGate": 108,
+      "artSameModel": 1,
+      "artSameSession": 1,
+      "artTickMeasured": 1,
+      "fresh": 2,
+      "hostCloneFresh": 2,
+      "hostStrictAge": 2,
+      "nativeModelBound": 1,
+      "nativeSeats": 1,
+      "titleActive": 1
+    },
+    "last": {
+      "actualArtModel": "-9223371857338563013",
+      "actualArtSession": 1,
+      "actualArtTick": 299,
+      "actualCloneMs": 0.7000000029802322,
+      "actualHostReason": "",
+      "actualNativeModel": "-9223371857338563013",
+      "actualNativeSequence": 180,
+      "actualNativeSession": 1,
+      "actualNativeTick": 299,
+      "actualPhaseObservation": {
+        "actualGridCommit": {
+          "actual_visible": false,
+          "actual_writes_this_reflow": 0,
+          "changed_columns": false,
+          "final_columns": 2,
+          "previous_columns": 2,
+          "schema": "vc-r137-native-single-grid-commit/1",
+          "trial_grid_writes": 0
+        },
+        "actualPrivateBodyEnabled": true,
+        "actualPrivateLeatherEnabled": true,
+        "actualRegisteredActions": [
+          "barracks",
+          "stable"
+        ],
+        "actualRootEvents": 0,
+        "actualRootInputRegistered": true,
+        "actualScopeSkippedRaw": 0,
+        "commandRows": [
+          {
+            "action": "deck_open",
+            "label": "\u6307\u4ee4",
+            "method": "presentation_control",
+            "rect": [
+              830,
+              469,
+              112,
+              54
+            ],
+            "token": "button:212684769671:presentation:79c9a239279155ec9bad066af4d7402d3392c8da4ac1f78dff11ea82e0e2c639"
+          }
+        ],
+        "model": "-9223371857338563013",
+        "nativeTick": 299,
+        "pending": "",
+        "predicateMatched": false,
+        "routeLastRows": [],
+        "routeProfile": "vc-r137-root-passive-all-pointer/1",
+        "routeSchema": "vc-r123-native-command-routing-trace/1",
+        "routeSerial": 0,
+        "selected": [],
+        "siteCount": 1,
+        "status": "\u653b\u9677\u6575\u65b9\u6240\u6709\u4e3b\u57ce\u52dd\u5229\u3002\u9ede\u55ae\u4f4d\u518d\u9ede\u5730\u9762\u79fb\u52d5\u3002"
+      },
+      "actualSampleElapsedMs": 1,
+      "all": true,
+      "artAgeMs": 827.2999999970198,
+      "artError": "",
+      "artReady": false,
+      "gates": {
+        "active": true,
+        "artActualFresh": true,
+        "artSameModel": true,
+        "artSameSession": true,
+        "artTickMeasured": true,
+        "backingExact": true,
+        "booted": true,
+        "canvasConnected": true,
+        "canvasDisplayed": true,
+        "canvasVisible": true,
+        "cssExact": true,
+        "currentHostSchema": true,
+        "dprOne": true,
+        "fresh": true,
+        "hostCloneFresh": true,
+        "hostIdentityExact": true,
+        "hostSameSnapshot": true,
+        "hostSnapshotAvailable": true,
+        "hostStrictAge": true,
+        "leaseNative": true,
+        "nativeModelBound": true,
+        "nativeProcessNotChanged": true,
+        "nativeSeats": true,
+        "nativeViewportEnabled": true,
+        "noOverlay": true,
+        "noServiceWorker": true,
+        "titleActive": true,
+        "transitionNative": true,
+        "wire": true
+      },
+      "hostAgeMs": 750.3999999910593,
+      "sampledBrowserMs": 234253.89999999106
+    },
+    "lastStrictPhaseObservation": {
+      "actualGridCommit": {
+        "actual_visible": false,
+        "actual_writes_this_reflow": 0,
+        "changed_columns": false,
+        "final_columns": 2,
+        "previous_columns": 2,
+        "schema": "vc-r137-native-single-grid-commit/1",
+        "trial_grid_writes": 0
+      },
+      "actualPrivateBodyEnabled": true,
+      "actualPrivateLeatherEnabled": true,
+      "actualRegisteredActions": [
+        "barracks",
+        "stable"
+      ],
+      "actualRootEvents": 0,
+      "actualRootInputRegistered": true,
+      "actualScopeSkippedRaw": 0,
+      "commandRows": [
+        {
+          "action": "deck_open",
+          "label": "\u6307\u4ee4",
+          "method": "presentation_control",
+          "rect": [
+            830,
+            469,
+            112,
+            54
+          ],
+          "token": "button:212684769671:presentation:79c9a239279155ec9bad066af4d7402d3392c8da4ac1f78dff11ea82e0e2c639"
+        }
+      ],
+      "model": "-9223371857338563013",
+      "nativeTick": 299,
+      "pending": "",
+      "predicateMatched": false,
+      "routeLastRows": [],
+      "routeProfile": "vc-r137-root-passive-all-pointer/1",
+      "routeSchema": "vc-r123-native-command-routing-trace/1",
+      "routeSerial": 0,
+      "selected": [],
+      "siteCount": 1,
+      "status": "\u653b\u9677\u6575\u65b9\u6240\u6709\u4e3b\u57ce\u52dd\u5229\u3002\u9ede\u55ae\u4f4d\u518d\u9ede\u5730\u9762\u79fb\u52d5\u3002"
+    },
+    "phaseLabel": "actual_current_adaptive_opening_before_capture"
+  },
+  "native_opening_pass": false,
+  "pack_sha256": "84ae8aa1c79df1a5ac5ce8bfa986e9da30d9ffd323a63771145f761402488c7c",
+  "page_errors": [],
+  "pass": false,
+  "phone_verified": false,
+  "private": true,
+  "public": false,
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43785/frontier-four-r177-native-playable-private.html"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43785/frontier-r177-native-playable-private.png"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43785/frontier-r177-native-playable-private.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43785/runtime/native-only-boot.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43785/runtime/r161-canvas-budget.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43785/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43785/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43785/native-only-manifest.json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43785/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43785/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43785/runtime/wait-current-four-native-aim-r90.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43785/runtime/r161-canvas-budget.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43785/frontier-r177-native-playable-private-84ae8aa1c79df1a5ac5ce8bfa986e9da30d9ffd323a63771145f761402488c7c.pck"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:43785/frontier-r177-native-playable-private.wasm"
+    }
+  ],
+  "responses": [
+    {
+      "bytes": "2995",
+      "status": 200,
+      "url": "http://127.0.0.1:43785/frontier-four-r177-native-playable-private.html"
+    },
+    {
+      "bytes": "21443",
+      "status": 200,
+      "url": "http://127.0.0.1:43785/frontier-r177-native-playable-private.png"
+    },
+    {
+      "bytes": "7309",
+      "status": 200,
+      "url": "http://127.0.0.1:43785/runtime/native-only-boot.mjs"
+    },
+    {
+      "bytes": "315759",
+      "status": 200,
+      "url": "http://127.0.0.1:43785/frontier-r177-native-playable-private.js"
+    },
+    {
+      "bytes": "3994",
+      "status": 200,
+      "url": "http://127.0.0.1:43785/runtime/r161-canvas-budget.mjs"
+    },
+    {
+      "bytes": "26113",
+      "status": 200,
+      "url": "http://127.0.0.1:43785/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:43785/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "3497",
+      "status": 200,
+      "url": "http://127.0.0.1:43785/native-only-manifest.json"
+    },
+    {
+      "bytes": "26113",
+      "status": 200,
+      "url": "http://127.0.0.1:43785/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:43785/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "3612",
+      "status": 200,
+      "url": "http://127.0.0.1:43785/runtime/wait-current-four-native-aim-r90.mjs"
+    },
+    {
+      "bytes": "3994",
+      "status": 200,
+      "url": "http://127.0.0.1:43785/runtime/r161-canvas-budget.mjs"
+    },
+    {
+      "bytes": "251385776",
+      "status": 200,
+      "url": "http://127.0.0.1:43785/frontier-r177-native-playable-private-84ae8aa1c79df1a5ac5ce8bfa986e9da30d9ffd323a63771145f761402488c7c.pck"
+    },
+    {
+      "bytes": "37700666",
+      "status": 200,
+      "url": "http://127.0.0.1:43785/frontier-r177-native-playable-private.wasm"
+    }
+  ],
+  "schema": "vc-r177-actual-current-unified-visual-native-web-proof/1",
+  "source_errors": [],
+  "stage_sha256": "baf6a8577298d07015c78b3ee6762a03f3441ac193a2274f54f4bdd866914be1"
+}

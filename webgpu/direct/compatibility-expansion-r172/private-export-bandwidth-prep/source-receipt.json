@@ -1,0 +1,2077 @@
+{
+  "actual_entry_bytes_by_suffix": {
+    ".bin": 159628179,
+    ".binary": 754,
+    ".cfg": 8,
+    ".ctex": 58229398,
+    ".fontdata": 616406,
+    ".gdc": 5842719,
+    ".gdshader": 524748,
+    ".import": 101754,
+    ".json": 465503,
+    ".md": 41693,
+    ".remap": 48833,
+    ".res": 7474363,
+    ".scn": 12569413,
+    ".txt": 143106
+  },
+  "actual_gzip_level1_offline_bytes": 238249179,
+  "actual_gzip_level1_savings_bytes": 7694249,
+  "actual_identical_payload_groups": [
+    {
+      "bytes_each": 5884,
+      "paths": [
+        ".godot/imported/barracks_ashlar.jpg-6a45475fed48008b8a7de9f6a57fed79.ctex",
+        ".godot/imported/rider-cottage_ashlar.jpg-ec9040781b83372f11766e0122c3d226.ctex",
+        ".godot/imported/storehouse_ashlar.jpg-1f23205f88d2d018e10282052b9a5203.ctex"
+      ],
+      "potential_bytes": 11768,
+      "same_sha256": "1a97b1775805e696955d7ebfdcb6db04401acfb6a8fbd3db65e8d5e970baddf7"
+    },
+    {
+      "bytes_each": 50442,
+      "paths": [
+        ".godot/imported/barracks_boards.jpg-46c2482c6448722d1aee77a5f6c64d6b.ctex",
+        ".godot/imported/rider-cottage_boards.jpg-e8b077b8f9e1d19994f44e23dc3a9018.ctex",
+        ".godot/imported/stable_boards.jpg-685c6a475c08ad118135b3349cd4d479.ctex",
+        ".godot/imported/storehouse_boards.jpg-4721a7396c2eb263288c506f756d1194.ctex"
+      ],
+      "potential_bytes": 151326,
+      "same_sha256": "a8d876d8ab24510478a1a856e808f484981dabc75f52ec779ff57ad5bd57c491"
+    },
+    {
+      "bytes_each": 221560,
+      "paths": [
+        ".godot/imported/barracks_boards_normal.jpg-60245a7917fd67f7248d9a2a9039f3b9.ctex",
+        ".godot/imported/rider-cottage_boards_normal.jpg-632966217211ac7f3bcbe70457ef76d2.ctex",
+        ".godot/imported/stable_boards_normal.jpg-e1320f7b87ff0b8ad441d8ea892d3dc3.ctex",
+        ".godot/imported/storehouse_boards_normal.jpg-b094879eac0eab9e7280b57ba2f67236.ctex"
+      ],
+      "potential_bytes": 664680,
+      "same_sha256": "ee8045bd1789674c5551dea94669056d645867fb56b00b6c3dfbe0b839031d0b"
+    },
+    {
+      "bytes_each": 40416,
+      "paths": [
+        ".godot/imported/barracks_masonry.jpg-1887e01668dafb5e78bf6b16363ba410.ctex",
+        ".godot/imported/rider-cottage_masonry.jpg-ea7b0e4fb8331e912e1567471a89dbd2.ctex"
+      ],
+      "potential_bytes": 40416,
+      "same_sha256": "135517b680072528f20d5ec7e8970028779269626eb2619e76b63fb45b7489e7"
+    },
+    {
+      "bytes_each": 251264,
+      "paths": [
+        ".godot/imported/barracks_tiles.jpg-9348a3af3b19d20485f232f042984c5f.ctex",
+        ".godot/imported/stable_tiles.jpg-a078b2884d8e7903c0641520c1cba8be.ctex",
+        ".godot/imported/storehouse_tiles.jpg-fb63fd6c4f4f23a6a031551790b2e649.ctex"
+      ],
+      "potential_bytes": 502528,
+      "same_sha256": "dad64426ac86cdd19c8456e154c1a96f6fa71d4cb0d409d12df87fd4fd2ed2c6"
+    },
+    {
+      "bytes_each": 442286,
+      "paths": [
+        ".godot/imported/barracks_tiles_normal.jpg-e3f292c00c838e3bfcece7279bde771c.ctex",
+        ".godot/imported/stable_tiles_normal.jpg-f1670b74e228c56c17e605f3e261c390.ctex",
+        ".godot/imported/storehouse_tiles_normal.jpg-bf67136f1fcc92402b07c6e7cc2d7f3b.ctex"
+      ],
+      "potential_bytes": 884572,
+      "same_sha256": "43e11244d84a5e5727efab9b07b335ca3061aa478d06086ce9dd8dd2e5183e65"
+    },
+    {
+      "bytes_each": 9508,
+      "paths": [
+        ".godot/imported/castle-keep-lod_ashlar.jpg-b09a8d35b2869583d87cd44ec8ce5ec4.ctex",
+        ".godot/imported/desert-fortress-lod_ashlar.jpg-470f4d99d7bcd9615dc5771004108d60.ctex",
+        ".godot/imported/stone-keep-compound_ashlar.jpg-7cc0f8c5bd17abe0240d27d9f7721c4b.ctex",
+        ".godot/imported/stone-keep-ensemble_ashlar.jpg-53a97b08ea70ffe7bd26a96fcee2bbc7.ctex"
+      ],
+      "potential_bytes": 28524,
+      "same_sha256": "dc1887bfa3daae8b1abc3df04442d418899e5b2214e8c9a7afe8d5f9a83fa33f"
+    },
+    {
+      "bytes_each": 82406,
+      "paths": [
+        ".godot/imported/castle-keep-lod_boards.jpg-0bb46d77bfc2dbc388125ead01d71dc2.ctex",
+        ".godot/imported/desert-fortress-lod_boards.jpg-25b5c6baddb7469309810b6152be5538.ctex",
+        ".godot/imported/stone-keep-compound_boards.jpg-6aeca7ba178888ecfdbb0659544645ae.ctex",
+        ".godot/imported/stone-keep-ensemble_boards.jpg-c22147058f1e71a814fe4097d3b068e5.ctex"
+      ],
+      "potential_bytes": 247218,
+      "same_sha256": "2a51a6ea3bf16d0fc5c3670c5e8752ddf672e178c58005ba9a32c8c3d096879f"
+    },
+    {
+      "bytes_each": 323422,
+      "paths": [
+        ".godot/imported/castle-keep-lod_boards_normal.jpg-775232a3b74269f51de033736a2baf69.ctex",
+        ".godot/imported/desert-fortress-lod_boards_normal.jpg-024f348a6d76f8fdcbc05e9d3e7473f9.ctex",
+        ".godot/imported/stone-keep-compound_boards_normal.jpg-27ede5f94bfb36d896ba72ec94c966ce.ctex",
+        ".godot/imported/stone-keep-ensemble_boards_normal.jpg-cacaee1604c7adc7ca62ac29a8a0975d.ctex"
+      ],
+      "potential_bytes": 970266,
+      "same_sha256": "61c98973b7dcf5da7317b3a9daf12380ecf9c64c78e9beb67d38af7b5afd9ccd"
+    },
+    {
+      "bytes_each": 70146,
+      "paths": [
+        ".godot/imported/castle-keep-lod_masonry.jpg-f61a72640c197959dbf7a869b99640c7.ctex",
+        ".godot/imported/stone-keep-compound_masonry.jpg-a8b2c59740101e59d0da9fd800ac7bff.ctex",
+        ".godot/imported/stone-keep-ensemble_masonry.jpg-5835529cd8580df8c65f5745381fa55b.ctex"
+      ],
+      "potential_bytes": 140292,
+      "same_sha256": "9afc508fe5ae41a298dd11336cec5c0c8f29636115086af01d7e280fb9268a5e"
+    },
+    {
+      "bytes_each": 218862,
+      "paths": [
+        ".godot/imported/castle-keep-lod_slate.jpg-b82cd26ed6b829409968e5b12842eb52.ctex",
+        ".godot/imported/stone-keep-compound_slate.jpg-73114d5af5411c45eb9417b8200b53a8.ctex",
+        ".godot/imported/stone-keep-ensemble_slate.jpg-f296e2aaf07647b32f5594182c7d83cf.ctex"
+      ],
+      "potential_bytes": 437724,
+      "same_sha256": "b9deab9b2397ef8eec33a628b90524f85fa049000400af5ad9eaeaa080954732"
+    },
+    {
+      "bytes_each": 608124,
+      "paths": [
+        ".godot/imported/castle-keep-lod_slate_normal.jpg-0375a061ed7691b626fa808841c95204.ctex",
+        ".godot/imported/stone-keep-compound_slate_normal.jpg-e960bd93f81bdf26ac4caf6806db51dd.ctex",
+        ".godot/imported/stone-keep-ensemble_slate_normal.jpg-d97de46dcd50f1624ff86620020d35ab.ctex"
+      ],
+      "potential_bytes": 1216248,
+      "same_sha256": "baf45cecfe0d7128e6b6490adeb471bc243f131b7574c70d1a172cdfb9ebd25f"
+    },
+    {
+      "bytes_each": 9312,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_ashlar.jpg-35a55b6b57612137a277f44abc1735f1.ctex",
+        ".godot/imported/siege-workshop_ashlar.jpg-78d59e325eaa3f52ac48adee83b7bb17.ctex"
+      ],
+      "potential_bytes": 9312,
+      "same_sha256": "e4de0377a15bc29e633a8932d498b902a7e929dfb4f5370e3326b786a1c33824"
+    },
+    {
+      "bytes_each": 85280,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_boards.jpg-6ad3293459b949f5eaeee91bdab3b474.ctex",
+        ".godot/imported/siege-workshop_boards.jpg-38291f0ed8344e6ad85a31f55b2babe0.ctex"
+      ],
+      "potential_bytes": 85280,
+      "same_sha256": "f1a5eb4c104f41e918c77021227966e90098ec71a6488cfcef9839afc72bad24"
+    },
+    {
+      "bytes_each": 313666,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_boards_normal.jpg-7ebe8a07e0a12d1c9e0bebee21740bb8.ctex",
+        ".godot/imported/siege-workshop_boards_normal.jpg-c906a8c70cdaf58a81d9351d00c6ea3c.ctex"
+      ],
+      "potential_bytes": 313666,
+      "same_sha256": "597360c06ba9fb4db3cfc4e4c401ee4357a5e8aa3e80cb4445834ae212ddcbd9"
+    },
+    {
+      "bytes_each": 50130,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_leaded.jpg-7f9381812e9a959cbe630137f36aa669.ctex",
+        ".godot/imported/siege-workshop_leaded.jpg-5382bc2eb765bae50e07329f1e1c0b5f.ctex"
+      ],
+      "potential_bytes": 50130,
+      "same_sha256": "783f548f326b37488c4406b41d24dfed576e84c9f9936cd9707e6eaab8019d53"
+    },
+    {
+      "bytes_each": 64090,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_masonry.jpg-6393708c8e07a3a64f7c70807e073d9e.ctex",
+        ".godot/imported/siege-workshop_masonry.jpg-e43149762b75609b66f84ddc35fb0e79.ctex"
+      ],
+      "potential_bytes": 64090,
+      "same_sha256": "ee064bb81fdf3ee026f09c68d688e76b571fd0cce8f48304c344a2917b63d241"
+    },
+    {
+      "bytes_each": 56896,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_oak.jpg-a0ff171bfadfd07d61309cbbe0b6a530.ctex",
+        ".godot/imported/siege-workshop_oak.jpg-1fab5a60d660a3eb88e0864d9e5f5651.ctex"
+      ],
+      "potential_bytes": 56896,
+      "same_sha256": "c4a3d3254d4fb8fc16eb9b485513479d986a29f274275df8a2b3ee272433c50e"
+    },
+    {
+      "bytes_each": 290000,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_oak_normal.jpg-39f65eaddac14d0732f0aba628b1dd1d.ctex",
+        ".godot/imported/siege-workshop_oak_normal.jpg-2af328a539455edc65430fd7ecdedb70.ctex"
+      ],
+      "potential_bytes": 290000,
+      "same_sha256": "50ad3cc72825e6c0d959ab555d084f6059e824e1f2940eff12c0199b3326ad01"
+    },
+    {
+      "bytes_each": 364924,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_tiles.jpg-f5fb26786ede0b7df7bf11340500d068.ctex",
+        ".godot/imported/siege-workshop_tiles.jpg-cdd72f92849cee65e0c8d2903bfea631.ctex"
+      ],
+      "potential_bytes": 364924,
+      "same_sha256": "a94646391dde2918575f38195e9841ded28cebb5e679f5e92937ff062c870d12"
+    },
+    {
+      "bytes_each": 612602,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_tiles_normal.jpg-3dcac69fd09cc9a83a338e6012259021.ctex",
+        ".godot/imported/siege-workshop_tiles_normal.jpg-3c55b379fb1b2fcd8f6eabcd270c2325.ctex"
+      ],
+      "potential_bytes": 612602,
+      "same_sha256": "c3ac10b7928375865821ee75e6f5d1a328ad22ad76dffb99d870180d9dbe9713"
+    },
+    {
+      "bytes_each": 33316,
+      "paths": [
+        ".godot/imported/rider-cottage_oak.jpg-d8c1e5174e4c00d824c154b9143eac8a.ctex",
+        ".godot/imported/stable_oak.jpg-30e0ef8d75da37e0bdc5a4b41135513a.ctex",
+        ".godot/imported/storehouse_oak.jpg-e8d597c4aeed935e771ca7d4289e7c30.ctex"
+      ],
+      "potential_bytes": 66632,
+      "same_sha256": "37f70df0a15374ddd86b42477345afa8fdd9bfcbf4d8ac456ee4a1e95c29a43d"
+    },
+    {
+      "bytes_each": 204724,
+      "paths": [
+        ".godot/imported/rider-cottage_oak_normal.jpg-e16ba47ecff974ef43576fddaca070ba.ctex",
+        ".godot/imported/stable_oak_normal.jpg-9a757d7c8ee8d17001f9b5d7be4cd48c.ctex",
+        ".godot/imported/storehouse_oak_normal.jpg-959b5e3c7d9990b23ea0c3607078fc99.ctex"
+      ],
+      "potential_bytes": 409448,
+      "same_sha256": "d45ba0fabfec2a3f9bff816c2ebc91296308fe16972cb576ed53f61021fe0d49"
+    },
+    {
+      "bytes_each": 361330,
+      "paths": [
+        ".godot/imported/spearman_spearman_atlas.png-97d470087cc0bf69a3e73b40fcdbc74c.ctex",
+        ".godot/imported/villager_villager_atlas.png-98a6d76486f267f02e8509fc4ba6386a.ctex"
+      ],
+      "potential_bytes": 361330,
+      "same_sha256": "d3bc9ea26549692d58f9b7f4ba32e95bd4552318a5b58f75abff5eface0f0200"
+    },
+    {
+      "bytes_each": 57490,
+      "paths": [
+        ".godot/imported/stone-keep-compound_earth.jpg-1af5cdb02907f339d3afed3cbeef48f0.ctex",
+        ".godot/imported/stone-keep-compound_earth_14.jpg-42ee7ad7dfd59b090a9d1fbe1fe7d297.ctex",
+        ".godot/imported/stone-keep-ensemble_earth.jpg-1b88f5234cbdde10620b1ab2c5c8211b.ctex",
+        ".godot/imported/stone-keep-ensemble_earth_14.jpg-055a8155e65e855c35f7496426d8f053.ctex"
+      ],
+      "potential_bytes": 172470,
+      "same_sha256": "352ddcb5baefca2af7205cfd9f327e33b0ba7e9fc3092e008d9c6b3727db622f"
+    },
+    {
+      "bytes_each": 157708,
+      "paths": [
+        ".godot/imported/stone-keep-compound_earth_normal.jpg-3f0b94b167b168fb028aeaaafa2e7430.ctex",
+        ".godot/imported/stone-keep-compound_earth_normal_15.jpg-466709de536ea108d22ebc477a8a045c.ctex",
+        ".godot/imported/stone-keep-ensemble_earth_normal.jpg-d78fce18a0b166de550286724482343c.ctex",
+        ".godot/imported/stone-keep-ensemble_earth_normal_15.jpg-035e182f0fa8d22a2fb25827f6cb23b0.ctex"
+      ],
+      "potential_bytes": 473124,
+      "same_sha256": "acce95fb538e31ca3e96510651dcdc724f31f84c68d83e13f261137dfe118ce6"
+    },
+    {
+      "bytes_each": 70428,
+      "paths": [
+        ".godot/imported/stone-keep-compound_grass.jpg-461218c3a7e8d97c4c28f3c53e34f8c4.ctex",
+        ".godot/imported/stone-keep-compound_grass_18.jpg-760745fd7f995437a1ba0e8c2cfc3431.ctex",
+        ".godot/imported/stone-keep-ensemble_grass.jpg-55c891d664541b10410b27dd7d993443.ctex",
+        ".godot/imported/stone-keep-ensemble_grass_18.jpg-8317fea6681201af568c09acc7514e08.ctex"
+      ],
+      "potential_bytes": 211284,
+      "same_sha256": "de5fd258aaf26dc859cf2cbfdc7300684c0916564e0fcf8e20f055ab94870ff1"
+    },
+    {
+      "bytes_each": 170710,
+      "paths": [
+        ".godot/imported/stone-keep-compound_grass_normal.jpg-5f8c46dac46952cb6cd0ca95e8950a40.ctex",
+        ".godot/imported/stone-keep-compound_grass_normal_19.jpg-4e7fdb914c6570caa372108ed6122022.ctex",
+        ".godot/imported/stone-keep-ensemble_grass_normal.jpg-9366eb917c86b37dfd7cb3d35b38c157.ctex",
+        ".godot/imported/stone-keep-ensemble_grass_normal_19.jpg-b8cfdacaafeb82cce0a31ae6c251807f.ctex"
+      ],
+      "potential_bytes": 512130,
+      "same_sha256": "e5794db919a6dcddabe7d6b304b7fd9fa2a7cf656ff804f3489ba357ddaa97df"
+    },
+    {
+      "bytes_each": 90870,
+      "paths": [
+        ".godot/imported/stone-keep-compound_planks.jpg-4619a34bdb79909dffbc75f4af49c18e.ctex",
+        ".godot/imported/stone-keep-ensemble_planks.jpg-b39e175ed5fae0b991bc3dcec5798d85.ctex"
+      ],
+      "potential_bytes": 90870,
+      "same_sha256": "5c27294ef0c12bfb87f13e55e97e4ca56b04339fe64f315310fe0103e25f92f1"
+    },
+    {
+      "bytes_each": 361012,
+      "paths": [
+        ".godot/imported/stone-keep-compound_planks_normal.jpg-06639e03196638499e76f305ccb43ded.ctex",
+        ".godot/imported/stone-keep-ensemble_planks_normal.jpg-41fe9e1fb2ab11323b3ba7e52a2d3787.ctex"
+      ],
+      "potential_bytes": 361012,
+      "same_sha256": "f8da36505efba6cc708068c177480786381bb7978af58858c8aa3777f1875f14"
+    },
+    {
+      "bytes_each": 190948,
+      "paths": [
+        ".godot/imported/stone-keep-compound_slate_20.jpg-7a4e415a7299e15597d6efb7a77ff449.ctex",
+        ".godot/imported/stone-keep-ensemble_slate_20.jpg-68ed2903638e6afbc3516d48e06a5c97.ctex"
+      ],
+      "potential_bytes": 190948,
+      "same_sha256": "7d724b9bec77ee3ea8c70137371214f8bd78e44bdb9677c5e71eae580328a57a"
+    },
+    {
+      "bytes_each": 586666,
+      "paths": [
+        ".godot/imported/stone-keep-compound_slate_normal_21.jpg-5d8903fbb4a669f5079354ff00a68a00.ctex",
+        ".godot/imported/stone-keep-ensemble_slate_normal_21.jpg-03b0d6290e0e74fdd41e6ac74454fc3c.ctex"
+      ],
+      "potential_bytes": 586666,
+      "same_sha256": "f136b088c1ab80dbb560b3717a5ee8da091ca031cbc3a5d9000dcc8d76de0a9a"
+    },
+    {
+      "bytes_each": 149900,
+      "paths": [
+        ".godot/imported/stone-keep-compound_tstone.jpg-58bd641bac069be698b9a8b222140da9.ctex",
+        ".godot/imported/stone-keep-compound_tstone_16.jpg-fe655a5aee4ebf72aa0651e09f15cc2e.ctex",
+        ".godot/imported/stone-keep-ensemble_tstone.jpg-92cd49ef093604e6e69e5aa00bc09eec.ctex",
+        ".godot/imported/stone-keep-ensemble_tstone_16.jpg-52c8c71c849d8be3b5e1f11eebccad04.ctex"
+      ],
+      "potential_bytes": 449700,
+      "same_sha256": "827d994114be3f7c52809fb628f92466e099908c0af372f723d7f76dd0ccb59d"
+    },
+    {
+      "bytes_each": 413036,
+      "paths": [
+        ".godot/imported/stone-keep-compound_tstone_normal.jpg-e1bf058404982c1a1d8d198216421f29.ctex",
+        ".godot/imported/stone-keep-compound_tstone_normal_17.jpg-a8bf15e142c0d99e944701b9f764a10d.ctex",
+        ".godot/imported/stone-keep-ensemble_tstone_normal.jpg-3be9fd2b315e0124b910637920c83c6b.ctex",
+        ".godot/imported/stone-keep-ensemble_tstone_normal_17.jpg-ad089e3beaefabc7b8926e1ed4845466.ctex"
+      ],
+      "potential_bytes": 1239108,
+      "same_sha256": "73bb7d386deef17c2d4593c48b0e8e9fa4cf1f803687fd1d141adff5973ae4dc"
+    },
+    {
+      "bytes_each": 285502,
+      "paths": [
+        ".godot/imported/tevy-bakers-awning-stall-lod0-semantic-r115_awning_stall0_color.png-5c1c1332189bae37a8c6ff42637690b6.ctex",
+        ".godot/imported/tevy-bakers-awning-stall-lod0-standard_awning_stall0_color.png-6a140bc208000730b3835952e6f954af.ctex"
+      ],
+      "potential_bytes": 285502,
+      "same_sha256": "717c357bdd6d9a36a0fb472e6bca050cefcaad1b17b375d9a178e02d4a572d8d"
+    },
+    {
+      "bytes_each": 75072,
+      "paths": [
+        ".godot/imported/tevy-bakers-awning-stall-lod0-semantic-r115_awning_stall0_normal.png-1b518708a4cd497368214e579625fb42.ctex",
+        ".godot/imported/tevy-bakers-awning-stall-lod0-standard_awning_stall0_normal.png-1f58121238cae1d6f817f42210462faa.ctex"
+      ],
+      "potential_bytes": 75072,
+      "same_sha256": "533ebf8be8c7e18b651cf022232b10bb5cb086313915ae80ddb5a922d4fd1a4c"
+    },
+    {
+      "bytes_each": 14426,
+      "paths": [
+        ".godot/imported/tevy-bakers-awning-stall-lod0-semantic-r115_awning_stall0_orm.png-50173a318a4ac7f5fcd1fa1446a8aab5.ctex",
+        ".godot/imported/tevy-bakers-awning-stall-lod0-standard_awning_stall0_orm.png-c9b46f173a98c2f246771dce1fd9308e.ctex"
+      ],
+      "potential_bytes": 14426,
+      "same_sha256": "bd83483aff80d53a171b71ebb48cdd38c044f61f8f7f6642d16ac45c148e8b51"
+    },
+    {
+      "bytes_each": 87656,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_daub_color.png-410b036e4bf365cfea0a59f37ee4cd9b.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_daub_color.png-46dd6cd3a4888ce517d4549629def6ef.ctex"
+      ],
+      "potential_bytes": 87656,
+      "same_sha256": "47b07191fcafeeeb5b70849cbda2c47b1c3e8d234758d3cfbe89eaaaf5c312ae"
+    },
+    {
+      "bytes_each": 109370,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_daub_normal.png-455ecd2be754342d0f96c270535f7314.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_daub_normal.png-57a7b71d6a809097c4d70d895c453804.ctex"
+      ],
+      "potential_bytes": 109370,
+      "same_sha256": "0ff56c83dedfe9af8d78de6b1099234601eec8c4ef27f38433b520fe5127ff90"
+    },
+    {
+      "bytes_each": 14946,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_daub_orm.png-683333a853baa6bbb037b17123326488.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_daub_orm.png-15fdad3be24fa2fd0a8176b21b67e9b7.ctex"
+      ],
+      "potential_bytes": 14946,
+      "same_sha256": "ee568d9cd103c4a0c519cb2d1821981798e86a01b8408022ee4d59ba0370062b"
+    },
+    {
+      "bytes_each": 41090,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_dressed_color.png-6f2c85ce5b213b409bab6330aabcf1d6.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_dressed_color.png-da516d1ecb28c3b17b722dc8bee83d0f.ctex"
+      ],
+      "potential_bytes": 41090,
+      "same_sha256": "02fc8d293444866a32c523325fe566e01755a5d58b8b7ee754ef4720b9b51bb4"
+    },
+    {
+      "bytes_each": 125162,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_dressed_normal.png-24ba6602670edd995aa5f3f22afd27f5.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_dressed_normal.png-99f2d597b502c78d65bd4691ee3a5caf.ctex"
+      ],
+      "potential_bytes": 125162,
+      "same_sha256": "7d5348481e069c35bcd3b34289493d2372895d737de9ec371ca77b1ded7d4730"
+    },
+    {
+      "bytes_each": 18194,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_dressed_orm.png-80ccabd213fbe4bfb111bf70767a778b.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_dressed_orm.png-b3d06b959b78ea8e7983d2d9bb568d0c.ctex"
+      ],
+      "potential_bytes": 18194,
+      "same_sha256": "cdddf558a6a71836780f1be4d8c50a3e867bd7a2a5246cfbd02f5b4448adeea3"
+    },
+    {
+      "bytes_each": 40126,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_ember_color.png-1f0194494c5d208df6fc831686248802.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_ember_color.png-d2ce902358907a8bf6a98a7ac9b9897d.ctex"
+      ],
+      "potential_bytes": 40126,
+      "same_sha256": "a7c5418850dc2a8e80c0e68d6ea55c763e4d1bd10c5c4f141096a7413795ea41"
+    },
+    {
+      "bytes_each": 177130,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_ember_normal.png-f0c673021d6760cc36e8d6c6b4bab238.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_ember_normal.png-e692dd4750f197495129c1e88d6d7e97.ctex"
+      ],
+      "potential_bytes": 177130,
+      "same_sha256": "64205bccc6e3934166e714e6afd8b4d2a50e0382e66601ab2c2ffa6b17bf14b4"
+    },
+    {
+      "bytes_each": 21356,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_ember_orm.png-5501e3dac617b042740e52de29a7ecf8.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_ember_orm.png-8711b3017bbdfd8d704d5b5555b51bbd.ctex"
+      ],
+      "potential_bytes": 21356,
+      "same_sha256": "6565af162de9cd9ed6c5d4c089dc4a5bbb25932d35d7b4bc527c820685d836e3"
+    },
+    {
+      "bytes_each": 7004,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_iron_color.png-b1bf3d85d777dd10868bae3453cad737.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_iron_color.png-e20be370673b52b5f63abd2c695bb6e1.ctex",
+        ".godot/imported/tevy-round-tower-lod0-standard_iron_color.png-3f2e58f906d9e4fb8141405b1d1b02d5.ctex"
+      ],
+      "potential_bytes": 14008,
+      "same_sha256": "b20018bd3736765fa78ec9e8440d184f388a38a4db6a911080f8d64dae3b7004"
+    },
+    {
+      "bytes_each": 14376,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_iron_normal.png-7078bb92b33f9ce179701e63f536461c.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_iron_normal.png-b77255d2c276e19a06bba0ffff7efbd1.ctex",
+        ".godot/imported/tevy-round-tower-lod0-standard_iron_normal.png-70dd26663b7145d3f8095ab8aafc7fc5.ctex"
+      ],
+      "potential_bytes": 28752,
+      "same_sha256": "c355ef4b7e4e352e82882b81c2d8ee490418d1964061fe09bf698f0ec189fa7e"
+    },
+    {
+      "bytes_each": 19412,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_iron_orm.png-1d29836c8c9b95862a0f9e3301a63343.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_iron_orm.png-910cbf9b157713c42d20dca54bfaeae9.ctex"
+      ],
+      "potential_bytes": 19412,
+      "same_sha256": "76525b5fd23b248f5256dcde84644dd288ed89efa0fc2e8d265f7050f76b0828"
+    },
+    {
+      "bytes_each": 120164,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_oak_color.png-940e280335fcd1cf4716c6e70c128594.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_oak_color.png-09b022162fc77fbdc0bd0d7c4e324114.ctex"
+      ],
+      "potential_bytes": 120164,
+      "same_sha256": "a21237073da2655e1ca444081383d1ae41301c898c4903d3528289d0b8b17a28"
+    },
+    {
+      "bytes_each": 98656,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_oak_normal.png-17f0a03339d012dab8e1e34b023c85a4.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_oak_normal.png-b8cf5325d32e16077d25dbace2be0eb7.ctex"
+      ],
+      "potential_bytes": 98656,
+      "same_sha256": "fca015b20d6a2e6b41ac70aedd3fb9c78e2e974597edd476da1ea3687a6d9220"
+    },
+    {
+      "bytes_each": 108396,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_plank_color.png-7454014f925ea694369b65348476bb81.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_plank_color.png-c6a4f94a6b965e36da0ed896d04d98ce.ctex"
+      ],
+      "potential_bytes": 108396,
+      "same_sha256": "5e4d2adb20a5f76bcd4117fd751128eec7c9f7b3797467ad62c71f56f20cc742"
+    },
+    {
+      "bytes_each": 117782,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_plank_normal.png-cf9507e903d52a3217475519bf06e3fa.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_plank_normal.png-c4a744eef9000d13bc2a6594a05cec8a.ctex"
+      ],
+      "potential_bytes": 117782,
+      "same_sha256": "2e013c4aaaa8c40d989db2c84af9a77945650247e36169276543f9de10866371"
+    },
+    {
+      "bytes_each": 16048,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_plank_orm.png-486f7ab1cb766aa96b9c6f5d549742bb.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_plank_orm.png-42a7221f323a831f1527de1c3dcd5f53.ctex"
+      ],
+      "potential_bytes": 16048,
+      "same_sha256": "b179d0494069164977f9193d2b7c2caae678045d57013a6beec6baaf341a5f5d"
+    },
+    {
+      "bytes_each": 14512,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_sack_color.png-e8cea45110c5d158075c600f29a9fba0.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_sack_color.png-999a24d48ee7992c1ed70b499d6f6886.ctex"
+      ],
+      "potential_bytes": 14512,
+      "same_sha256": "c62fc9886cfad870dbb73c32c323ad97a53248c3f61c0210b20eac0b34e2c48d"
+    },
+    {
+      "bytes_each": 135378,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_sack_normal.png-9a6b8422024966dcb0f1f75caaf50895.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_sack_normal.png-2a649586f3d36e2991654129881feaee.ctex"
+      ],
+      "potential_bytes": 135378,
+      "same_sha256": "007c828e918f82e1218da5612d360c69da68263e41462fb3c412e764a2d6c34d"
+    },
+    {
+      "bytes_each": 15150,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_sack_orm.png-363536c32d5c9736c8e1f771b988169e.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_sack_orm.png-a1c01488c91b2505d57da0656a2cebcb.ctex"
+      ],
+      "potential_bytes": 15150,
+      "same_sha256": "9572256fb19131cec397c06c90b759760fac9362d6cb90adf592932a4a2fd9d4"
+    },
+    {
+      "bytes_each": 101118,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_shingle_color.png-a899ff9c33fc3b7631333e8c78ba619c.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_shingle_color.png-1fa82cc38bc3d007d4eac25babb0f5f1.ctex"
+      ],
+      "potential_bytes": 101118,
+      "same_sha256": "490b6cd4b263c0d187ab97f920fe1b715bda14572484d6b03f26a976d77fd198"
+    },
+    {
+      "bytes_each": 74776,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_shingle_normal.png-12d28480e4d936554211ce3e0abc50ee.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_shingle_normal.png-611f4b6b0ff33548d7b0072f7d593e81.ctex"
+      ],
+      "potential_bytes": 74776,
+      "same_sha256": "7f925af9636fceaa0483b50c689372a596faf1d6c15b4532924de8e52b66f02f"
+    },
+    {
+      "bytes_each": 14576,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_shingle_orm.png-d3cfaa4f339324eb8634ca29a8da962d.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_shingle_orm.png-05bd79858967c132be6965194c3ad02a.ctex"
+      ],
+      "potential_bytes": 14576,
+      "same_sha256": "f4cb3425c3d6367f1baae80f08ae264b39230f7abbdb16d79d76d462102805f8"
+    },
+    {
+      "bytes_each": 200358,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_stone_color.png-7491897609be7300143cd31cadb3fc47.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_stone_color.png-04c4b17bdc8b9462af7a90f7b99b885a.ctex",
+        ".godot/imported/tevy-round-tower-lod0-standard_stone_color.png-f43ed509c1531bbdce8b5dcc7400290f.ctex"
+      ],
+      "potential_bytes": 400716,
+      "same_sha256": "3fd6ac320f7e39380e1a47ab48d5f533abd5753e6fe12cfc07595f9b6c213c33"
+    },
+    {
+      "bytes_each": 150302,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_stone_normal.png-85314a743da4550cf5e705971c322a0f.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_stone_normal.png-55eff2651f8ebd9614e7bec9170ec702.ctex"
+      ],
+      "potential_bytes": 150302,
+      "same_sha256": "a714e7d416b4234ce7ca0d5ea70fb2e4ef8bb24e49a77b9d1ed292e60a8e501b"
+    },
+    {
+      "bytes_each": 17828,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_stone_orm.png-e9740f39f4f131c1a7ce8aff2c741e58.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_stone_orm.png-f953ab57544e2c5b418063ca41823285.ctex"
+      ],
+      "potential_bytes": 17828,
+      "same_sha256": "0d346c5dc382c67bef8c11c3cc864291b0d94886d48c1e615ec1ea48db9e377f"
+    },
+    {
+      "bytes_each": 98354,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_wood_color.png-a465eaf450523d009bdc1676207b5442.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_wood_color.png-e5fcb0df60b4edbf2e9888dea71c3dee.ctex",
+        ".godot/imported/tevy-round-tower-lod0-standard_wood_color.png-e992e4ec2f5e3cd33d7defa0f46d503e.ctex"
+      ],
+      "potential_bytes": 196708,
+      "same_sha256": "cd3ab0bde0f4a55bf8fbc0283b8cf98e11278eb39b78f9b023063614ef0ccf5b"
+    },
+    {
+      "bytes_each": 116000,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_wood_normal.png-54a5ca75932762a825bc2e65351d2a70.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_wood_normal.png-b5d7c4ed5e8a3c1b9cb1a3f2e582e80e.ctex"
+      ],
+      "potential_bytes": 116000,
+      "same_sha256": "a851c8efd37d4ee9f8dce17f8600c04919a735aeabb548e68fa31a8804d4ba31"
+    },
+    {
+      "bytes_each": 16238,
+      "paths": [
+        ".godot/imported/tevy-blacksmith-forge-lod0-standard_wood_orm.png-9f99378d6aef787395ecdfdf319c7553.ctex",
+        ".godot/imported/tevy-medieval-tavern-lod0-standard_wood_orm.png-b5291cbd17b9f41e8e4923fb11f155ce.ctex"
+      ],
+      "potential_bytes": 16238,
+      "same_sha256": "8d6cd6c0e947b653f68b5ffc76fcfdcc83dcfa497142b145055aa9257d995915"
+    },
+    {
+      "bytes_each": 99632,
+      "paths": [
+        ".godot/imported/tevy-cloth-merchants-stall-lod0-semantic-r115_cloth_stall0_color.png-8290ac4842ad09064dfde1063ae027cf.ctex",
+        ".godot/imported/tevy-cloth-merchants-stall-lod0-standard_cloth_stall0_color.png-db05c57cdc9b4462f639de14c2d03d57.ctex"
+      ],
+      "potential_bytes": 99632,
+      "same_sha256": "9d674ce719c101a0264a8451f2b8e86799cc7e5eb70b65664f99ec43f72a7598"
+    },
+    {
+      "bytes_each": 50144,
+      "paths": [
+        ".godot/imported/tevy-cloth-merchants-stall-lod0-semantic-r115_cloth_stall0_normal.png-144e74d1d210c96d5109f7a204af2f50.ctex",
+        ".godot/imported/tevy-cloth-merchants-stall-lod0-standard_cloth_stall0_normal.png-364cb400c2ec49df4c47599333602964.ctex"
+      ],
+      "potential_bytes": 50144,
+      "same_sha256": "aef50e545d695f7f7b65cd746d8a0ab7f8b24caa24ef51bb61c391d14a6b5af9"
+    },
+    {
+      "bytes_each": 9698,
+      "paths": [
+        ".godot/imported/tevy-cloth-merchants-stall-lod0-semantic-r115_cloth_stall0_orm.png-0ec0c90f807e8f36cdbf2dbb5311e249.ctex",
+        ".godot/imported/tevy-cloth-merchants-stall-lod0-standard_cloth_stall0_orm.png-b9252ea79106291284d2c602024ba839.ctex"
+      ],
+      "potential_bytes": 9698,
+      "same_sha256": "2906cd45d223b52d4930791a27bb78f40e93cccb1a6fa4daa944edfcd3e78a9f"
+    },
+    {
+      "bytes_each": 332,
+      "paths": [
+        "art/frontier_units/licenses/quaternius-ual.txt",
+        "art/frontier_units/licenses/quaternius-ual2.txt"
+      ],
+      "potential_bytes": 332,
+      "same_sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+    },
+    {
+      "bytes_each": 3469,
+      "paths": [
+        "frontier_charter_planner.gdc",
+        "r3_frozen/frontier_charter_planner.gdc",
+        "r3_frozen/r3_frozen/frontier_charter_planner.gdc"
+      ],
+      "potential_bytes": 6938,
+      "same_sha256": "992e31801d39b305190ee9641fafea36bff078d62c944be6f9e22a38deca97b4"
+    },
+    {
+      "bytes_each": 2731,
+      "paths": [
+        "frontier_v13_high_marches_frontier_settlement_product_civic_atlas.gdc",
+        "frontier_v13_high_marches_product_civic_atlas.gdc"
+      ],
+      "potential_bytes": 2731,
+      "same_sha256": "04ef1dd51c23baee78eb6b6c9dfe91516ed85c484239b3840f6c90dd5e69bbaf"
+    },
+    {
+      "bytes_each": 8905,
+      "paths": [
+        "frontier_v14_civic_forest_dense_shell.gdc",
+        "frontier_v15_civic_crossroads_forest_dense_shell.gdc"
+      ],
+      "potential_bytes": 8905,
+      "same_sha256": "309dee644e74ee1966c48ea4abc85d3313c0ddcb0aebcafe9cb0c2be39909d52"
+    },
+    {
+      "bytes_each": 5458,
+      "paths": [
+        "r3_frozen/frontier_conquest_ai.gdc",
+        "r3_frozen/r3_frozen/frontier_conquest_ai.gdc"
+      ],
+      "potential_bytes": 5458,
+      "same_sha256": "f665b321ec110471bfda90c9397d1292049e7682e647ea02b3fc881d599ed9b0"
+    },
+    {
+      "bytes_each": 16577,
+      "paths": [
+        "r3_frozen/frontier_map_layout.gdc",
+        "r3_frozen/r3_frozen/frontier_map_layout.gdc"
+      ],
+      "potential_bytes": 16577,
+      "same_sha256": "74e4ebea2bd75b44e7942c398202f9fbd142f30794d6096948decd9363a1e567"
+    },
+    {
+      "bytes_each": 24159,
+      "paths": [
+        "r3_frozen/frontier_match_checkpoint.gdc",
+        "r3_frozen/r3_frozen/frontier_match_checkpoint.gdc"
+      ],
+      "potential_bytes": 24159,
+      "same_sha256": "6e2d0c8db73cb038199085e43670dac1805ee49eadd0e7d72fbfadca8dab4d30"
+    },
+    {
+      "bytes_each": 16117,
+      "paths": [
+        "r3_frozen/frontier_realm_ai.gdc",
+        "r3_frozen/r3_frozen/frontier_realm_ai.gdc"
+      ],
+      "potential_bytes": 16117,
+      "same_sha256": "0323d2277ce12017cb189a145c11e78ca79adc10770deeb56d108fb12f3a785c"
+    },
+    {
+      "bytes_each": 615,
+      "paths": [
+        "r3_frozen/frontier_realm_charter_easy_ai.gdc",
+        "r3_frozen/r3_frozen/frontier_realm_charter_easy_ai.gdc"
+      ],
+      "potential_bytes": 615,
+      "same_sha256": "fcfadd4e3b0dd9fe49e2082c6312d67ea7add22fc793666dfb62d3d0c45abf25"
+    },
+    {
+      "bytes_each": 380,
+      "paths": [
+        "r3_frozen/frontier_realm_charter_normal_conservative.gdc",
+        "r3_frozen/r3_frozen/frontier_realm_charter_normal_conservative.gdc"
+      ],
+      "potential_bytes": 380,
+      "same_sha256": "0790da112cfb20a67356b41d0a94734cfc8d1a6f080c170842e6c38f450972a1"
+    },
+    {
+      "bytes_each": 2945,
+      "paths": [
+        "r3_frozen/frontier_realm_easy_ai.gdc",
+        "r3_frozen/r3_frozen/frontier_realm_easy_ai.gdc"
+      ],
+      "potential_bytes": 2945,
+      "same_sha256": "e8c244dc6adc4f01e35b8de76c7338d72d01308c2bb2b1329ca2954632cdb42f"
+    },
+    {
+      "bytes_each": 9325,
+      "paths": [
+        "r3_frozen/frontier_realm_view_checkpoint.gdc",
+        "r3_frozen/r3_frozen/frontier_realm_view_checkpoint.gdc"
+      ],
+      "potential_bytes": 9325,
+      "same_sha256": "3bb269d37017c58ba74bf46bfb289e83dd46d189170a715b8d148f39544304f0"
+    },
+    {
+      "bytes_each": 11556,
+      "paths": [
+        "r3_frozen/frontier_session_checkpoint.gdc",
+        "r3_frozen/r3_frozen/frontier_session_checkpoint.gdc"
+      ],
+      "potential_bytes": 11556,
+      "same_sha256": "f71b024d8e04727806ac7416e18b8fb56b46357ed1e5a1500234273f443448b7"
+    },
+    {
+      "bytes_each": 8688,
+      "paths": [
+        "r3_frozen/frontier_team_ai.gdc",
+        "r3_frozen/r3_frozen/frontier_team_ai.gdc"
+      ],
+      "potential_bytes": 8688,
+      "same_sha256": "289240b492d757bf2f748516e95b01dfd0fdc590d56f54a152268f24a99915fc"
+    },
+    {
+      "bytes_each": 45466,
+      "paths": [
+        "r3_frozen/frontier_team_match.gdc",
+        "r3_frozen/r3_frozen/frontier_team_match.gdc"
+      ],
+      "potential_bytes": 45466,
+      "same_sha256": "1da9d897906f26facea95ad3bc3e340cd0b7df01b9db4284b18688d566b19d3c"
+    },
+    {
+      "bytes_each": 2517,
+      "paths": [
+        "r3_frozen/frontier_team_role_occupancy.gdc",
+        "r3_frozen/r3_frozen/frontier_team_role_occupancy.gdc"
+      ],
+      "potential_bytes": 2517,
+      "same_sha256": "bfe7f025941c87ba4cf8e9c51ec34ad6706051ef23f053993953cfa9118c8fa6"
+    }
+  ],
+  "actual_new_export": false,
+  "actual_pack_padding_directory_overhead_bytes": 256551,
+  "all_original_source_paths_retained": true,
+  "all_runtime_resource_remaps_and_imports_retained": true,
+  "all_runtime_source_rows_audited": 797,
+  "all_runtime_source_sha256": {
+    "art/fort/fort.gltf": "5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e",
+    "art/fort/fort_curtain.gltf": "4f371cb63a571edcf1dadd658b91f99ff511e7cd7f23554af387f9166ef133df",
+    "art/fort/fort_curtain_bastion.gltf": "1611f9ab086942d0b2a97533e02a76a9c4b6423339cfc3534d41422515d061a2",
+    "bounded_haul_checkpoint_base.gd": "0bbcb3e2258418db13f9631cff6e0aa3d4a82041f836288b277354efed9dcc02",
+    "bounded_haul_typed_session_checkpoint.gd": "b82424cb29059078e3fd621a58cd145544a6542abcc7970902b8910e3cdf6a9c",
+    "front_construction.gd": "f1eeff667feba30b43d461d752cf470bd6ecfcc4a095af6cdb454552b77268cf",
+    "frontier_archer_lod_data.gd": "dce7be77bab9384fcc029233bb74e831b03191383038d522e712ee76d932f38b",
+    "frontier_archer_lod_restore.gd": "3ab3c9e01fdb1f7af1d9b1d9c3b5d1f60a6d9d2f01786af118443aa229462629",
+    "frontier_art.gd": "5206146fe4def355b6a5b0229f165d9dea86d146718a1d1760d22b70bb5ca258",
+    "frontier_ash_archer.gd": "499701292c12ee738037c887e556232c5a0a4c752c3efead35a0eaab17687b8a",
+    "frontier_barracks.gd": "77504fa9b4dc8d03d729b6b7923fac50e781dff1fbd64ae255a1e8a831960e88",
+    "frontier_barracks_cote.gd": "40da017daaecb33e4fa95cf8f960ef8f00501331bd63421ac086b4dcb0ba0583",
+    "frontier_battle_fx.gd": "f69b118d92fc47aa1987533f29fdb5e7552957ecb4a89c78a031a3c7c81393bb",
+    "frontier_bridge.gd": "205b8ee8ea1f0b4fd146e6e7cb64ed0faecfd4a1b20ccc7a0e96a9df681ad0d8",
+    "frontier_charter_planner.gd": "48eccad88dcee61c4f2372c6c2214e152b9dd81c25784a86a7d6acbbad05f46f",
+    "frontier_compact_doctrine_match.gd": "c5094af754cad2750a7e82a1e73e6e2d60563eb129347968a2bbc6bfb66b3419",
+    "frontier_compact_fortified_match.gd": "840df4cf9bbc8869066a327c3aa454d1f26babdffa10951e6860c4e27153804b",
+    "frontier_compact_hall_feedback.gd": "cb2de338926f93cb11c6fecdedd49d03c50b7ee802480167c6fb360df6b7a4e0",
+    "frontier_compact_production_architecture.gd": "1b9a6e766660b6ce469df11a6f25bca0d8c32a9226ed6e916dd6138bdd707e22",
+    "frontier_compact_production_refinement.gd": "489cca0ca9c59e8ff745ac7e2e5f6bf43b7e2efdf152550bc6ff2a2cbf83af5f",
+    "frontier_compact_satellite_match.gd": "53fb55dc8bb6cc3c045f8c8352588646c30cdd0f5a818a704137c496e54d86e4",
+    "frontier_compact_satellite_match_checkpoint.gd": "f505fb47e61293383025bb7c5c9fb7f07adc96cd4c1cfb7b3bc8a302283c7c0d",
+    "frontier_compact_satellite_session_checkpoint.gd": "bbcf98b108d666308a6bb78a438c702a5913cae051620ed2659ef00e62cb0310",
+    "frontier_compact_storehouse_match.gd": "a76c9cedde3eca5092a9a1ffbab246436b6e0814d025b0e981ec5d3dcefa4a90",
+    "frontier_compact_v2_match_checkpoint.gd": "dbadf2553838747b78283124f8fc2b57e5732541408ce28c5b970d7c6ae5e261",
+    "frontier_compact_v2_save_flow.gd": "9212ca0f08d8130389d59e89ec76876141907df51d88d4a690d0e9927c5c6a8f",
+    "frontier_compact_v2_session_checkpoint.gd": "2ffddc60ef7a513f390847a073f16da198ed722e859cd0cb444e9447d08fbc13",
+    "frontier_compact_v2_slot.gd": "cc26f2ffa00f65b7cfdd76a574c78420d38a3f58522dbb36f8609ba7d9d5add2",
+    "frontier_compact_v2_title.gd": "f0de9002b6fc3ee768bf677231690fef52d54a9b943789efd8baee4364ebf6ff",
+    "frontier_compact_v2_view_checkpoint.gd": "49e9b65fd50ab0627c806bf335037df3727c90f1e7cd7a4a3c34b306db590260",
+    "frontier_compact_v3_match_witness.gd": "2a285a236a800d28287e7b6e4ae5e71501825efb5e34bea34308fe1f72c4d2f3",
+    "frontier_compact_v3_save_flow.gd": "8f3cff8b85c75c462321dddc27663ea80588a6093c55c99564454f231cf39d6f",
+    "frontier_compact_v3_save_witness.gd": "849959df89ca178590271a30e0eea22e7abbe78c4eb9707c9d5a236dcfe608d3",
+    "frontier_compact_v3_session_checkpoint.gd": "a308fb7ec108564e597c19a489a72fa9391d8f2dc622b2d9dd935afe5f32149a",
+    "frontier_compact_v3_slot.gd": "8da544bf8bace7ef64d9203449edf748d179b6e3b4ec232bb45d1414e7e344b5",
+    "frontier_compact_v3_title.gd": "18eb4355887a3ec066c74299f74650d6c3b3e2b596c08e1ac6f1d942f1e10e42",
+    "frontier_compact_v3_view_checkpoint.gd": "7ea1211ea223e137ca9badd2bba9188e5fcd2354495b676b48981c8097dccc2d",
+    "frontier_compact_v4_match_witness.gd": "90a5d50ea64e85bb3d52cc2fa4c91bc37868e18e392c5b798785e44116c0f009",
+    "frontier_compact_v4_save_flow.gd": "f5eaa6d4fe74019c42ce8b5c04aa5d022a47633431c253e07f44912f7b6efe64",
+    "frontier_compact_v4_save_witness.gd": "7e73e4298231d8947b4ecb48108a1fa2b77996dbca3411a1bed3dc19b31a2dd3",
+    "frontier_compact_v4_scope.gd": "3b5980d40a725ccfcff2df9c6746f7a782a9feac926561b0e199863a3f2b6a4d",
+    "frontier_compact_v4_session_checkpoint.gd": "f76628be1b61ce3a706f1f93548833a94ee24d0504483c6dedacfdf955301d24",
+    "frontier_compact_v4_slot.gd": "7eb8824334b2b16b8c89c28ab5ed24319ce25f57b3634abd88ec7a2cab505f25",
+    "frontier_compact_v4_title.gd": "24da7db3236ac09fbebe8d2d20ace99f18c5255fa6137144d06964148a1aa10c",
+    "frontier_compact_v4_view_checkpoint.gd": "9ff760976e039d17bb1e181576292f3357a042a5ce61d31a6ef52c47b32e0d8b",
+    "frontier_compact_v5_match_checkpoint.gd": "9436884862f3421a60f192b2bbff6a259381ed6884aae81aa1ca2c7b2f06f1fe",
+    "frontier_compact_v5_match_witness.gd": "1db97fddadb4c06deb7434c5abde034ba652ab0660bb2a7b2904de92866d8c18",
+    "frontier_compact_v5_save_flow.gd": "c5e33b5cd7409255e53de99ae240414f3f5f049ceb8193033b73610aa9910bcc",
+    "frontier_compact_v5_save_witness.gd": "cd6845c62ac9d834c67c563b246e8c365a325dd8dff54798ad11027809d54e20",
+    "frontier_compact_v5_scope.gd": "616acf8691df47f321c43ad835616da3127ce971c3dfe0afe9e07d3cd66c7dca",
+    "frontier_compact_v5_session_witness.gd": "07d200f0ebd380840d2b196a9e219f33d4acd8f343709609f5bb5d612780bcde",
+    "frontier_compact_v5_slot.gd": "733bc770ed4e0ad018914605a52e80d13f5fa336e5b70c396a1d0e72e292ea07",
+    "frontier_compact_v5_title.gd": "307f2143b93ada6a4fc1348b97f0213ede2fc83f7922ae490bd4464e511af800",
+    "frontier_compact_v5_unified_session_checkpoint.gd": "3e8f25952488d39903ed04ed1db94a08680a663e4a0195c75782195f2a1f2f8b",
+    "frontier_compact_v5_view_checkpoint.gd": "236c9aa3882234e9c6fda61e50988580e16f8813b5641afa2342fce3ff0b09d5",
+    "frontier_compact_v5_view_witness.gd": "cd13563c63197de92b655cc2cf4700fae1368bb0c771fe31da0453c722fa0eca",
+    "frontier_compact_v6_doctrine_match_checkpoint.gd": "a1dcbd6d4926af33d44e1de2328c0664966496ee23b764870c1a7950f1f251a5",
+    "frontier_compact_v6_doctrine_session_checkpoint.gd": "7a8836003e5883a89a6b9c8971a93ee627aec19c4ebbfa20dcf7bd0edbe29d83",
+    "frontier_compact_v6_match_witness.gd": "68571b0c4f91d58fee543a73f7ee7b86f8e2f9352aee63afa2a6dac5ec73906a",
+    "frontier_compact_v6_save_flow.gd": "2d125fd248d609fa9b8a3bc1466952ef5abda921803b82ca18eda5fe208186c8",
+    "frontier_compact_v6_save_witness.gd": "e71c0873d96e7cf64d500ce92cc26bafdeddc2122c195266f773ab4b1bae34e6",
+    "frontier_compact_v6_scope.gd": "7c32e1090f49b75e1bd0e7f06a141220bb0264e86f67f1a2039df3f71f3e71b2",
+    "frontier_compact_v6_session_witness.gd": "0c1a489267e8befcfd5046eb8db2bcd5b0d6b7e6732e93b52430830a55bd2dc9",
+    "frontier_compact_v6_slot.gd": "0cec9bc7c62168a6cdeda1390a8121ef1922f812e53b24f2499feb04a280a036",
+    "frontier_compact_v6_title.gd": "ccee5ee6b0b02d1e5ebdad80b27e41abd8f0750007f2d65d9893870eb4c7e4e0",
+    "frontier_compact_v6_view_checkpoint.gd": "d7738cab638858cefe117d04e321a1a1eea1d2637a41417d5f0a6135a81902c8",
+    "frontier_compact_v6_view_witness.gd": "8e0d3e27b16f2c1e2bf09b558eef1464bf0b3534b20d630ace4dc350c54a37cf",
+    "frontier_compact_v7_fortified_match_checkpoint.gd": "31637bd2557dbb3e340c7511b655c33d1e8f68de5ca6e9cabad47eb925cd0473",
+    "frontier_compact_v7_fortified_session_checkpoint.gd": "eb7b0d5121224a9d6093de5fc256f9d00864f321a4aa1d65174631f3034085a6",
+    "frontier_compact_v7_save_flow.gd": "b2b9a72501d6cd368eecf28eec14185b0cbe027ab0ae97bc29f86464cc60d130",
+    "frontier_compact_v7_scope.gd": "07c178d688ab0ae9083af92f7d9bdf94d8ddb6d1fa639ca3361ed616cd74e71a",
+    "frontier_compact_v7_sequential_siege_typed_path_session_checkpoint.gd": "ab2079dac396f5856738d4580ef7864288db9f70d02c97d228860c09aff91fd0",
+    "frontier_compact_v7_slot.gd": "77af71a5f2a83d90fba3f51f9df4bf954010872d298100a16895bb1bb700db54",
+    "frontier_compact_v7_title.gd": "c39b268e58be31e2bfe51538efdbc774e7d5d06e3b3436f5881a6fc06e506be0",
+    "frontier_compact_v7_view_checkpoint.gd": "e0d98df32430a6ebdf751c2ebe3d038305f6490fb93295c44b750293f214802a",
+    "frontier_compact_v8_save_flow.gd": "a2a155b4fb1dd94a8bc63bc6669db1a56cd7d81c4bb0e2c8fa154c5d04c92353",
+    "frontier_compact_v8_scope.gd": "f6e9c082863d312d5aa76748c20afd38acf29466125dc5b5660e9fee4c00dbf8",
+    "frontier_compact_v8_slot.gd": "32065963bf96b14c292d86642d5bc641a22a58ea941cbfe797d7c3c5ebdc7e0c",
+    "frontier_compact_v8_title.gd": "82dba580171807928b49056405d5236ba9d302c8f3d7dccb7b8f80cc6c337189",
+    "frontier_compact_v8_view_checkpoint.gd": "4ec6aed397d5ffe0a98a05dbfa9b8fc10ae6dae394421268a5cc0fc79fa04963",
+    "frontier_compact_v9_save_flow.gd": "61c2c05682ead2891aebcabd03a18e81d63054b873f8866bc5e247e67ff2cd6c",
+    "frontier_compact_v9_scope.gd": "e19ec3f9ffa98b9cb657308d9533fb888dc0e5d22c978837bb7510123a89318d",
+    "frontier_compact_v9_slot.gd": "22838f3e3ee7c79bcf30aa6430c80dc5442313d82f7d429ef0b0bbad61d1a78d",
+    "frontier_compact_v9_title.gd": "02f30c796194e21465e1a03928a4a94a22b74feab0fd17408dcadb7ab8ea8b73",
+    "frontier_compact_v9_view_checkpoint.gd": "0de51a7a11cb13a745c50cee40b2869b6e6722c087752ea6fd156ea99ddfa5b0",
+    "frontier_conquest_ai.gd": "c557d9325e61bb53f801fd525d1203404c7da481658320b6ec06bb8bb4baa188",
+    "frontier_construction_retreat_command.gd": "b64efd38b6998c968da69550839458e324b57ac9bd2a209cb991bcff60224320",
+    "frontier_dirty_sight.gd": "1a6ee2de80d22df382a3c698d39e4a815a25180bb72167a370050e9c9009a4ec",
+    "frontier_equipment.gd": "3920e48984307756e1ef401ddacc282baf55a4a6ce0c7970c656b23a5da76500",
+    "frontier_estate_soil.gdshader": "045f8dd9cbc9689946fee3c189e2b025dd0239bd137cb296539c9ddeac709e46",
+    "frontier_flora.gd": "88f588e7957964f7982998b05626f834ca27f950e6642ec2f87c06200a4963ba",
+    "frontier_ford.gd": "f51bc44bf9b59eaddf4d888fbca014becccc82c66ed1ca2035e6d1d47cc5c025",
+    "frontier_ford_watch.gd": "df757ff0f38ed36ee3eddc25ee34b99e3f1b7540ecb6e3dc183d2f27f3a1807d",
+    "frontier_grand_controls.gd": "1b4e2c7f6a012e4ec2262b733b35bfec0a9d5c6e04d51761d8a3b525dabb27cf",
+    "frontier_grand_doctrine_controls.gd": "061588fd1c3a88683c2e4d86325e829c97284bcc4dafcfc714a00ae63fd81fc3",
+    "frontier_grand_farm_art.gd": "62ed55dbcdfc6dce57a98641ecf631a8757118138273541c0c8a77d663689bf0",
+    "frontier_grand_fortified_doctrine_controls.gd": "876c122ac61048b189c9bc9dd3380c9215086164b70148aff83799e686622a2f",
+    "frontier_grand_satellite_doctrine_controls.gd": "0d4001b5ea8b955ec8c8e0ea91dbe34d12657f4fb05aa6a94fdd50d83ef3e1df",
+    "frontier_grand_sequential_doctrine_controls.gd": "d9abeb2a38c1e028e29489adb4156548990e782c90394dc8b3c0526c3faea9d8",
+    "frontier_grand_woodlot_art.gd": "d625f1ace0465e4ed45a8c86b0257cc9ee0124950abc949158a576104749139b",
+    "frontier_grid.gd": "f96cdb8aca238ec839898d6fdaa432b18127cfaca4f92a26e673ba61b2d94bf7",
+    "frontier_grounding.gd": "79994530779ddfc7a2f2f3ac4fb6a0f0542da4b55512482ae322dbcca0d6f92c",
+    "frontier_guard.gd": "53e9eb14b5ad96a36713fa76bff64516d8da892046e440e5ad33d0a3f6826b6e",
+    "frontier_horse_sculpt.gd": "c37bafd042c592e167c852cd325d810f4c477e16655a075af9b792cff74d1d87",
+    "frontier_labor.gd": "6f18b7668348114351ad2d4328cd375d453d623324ae94a7e0d499e30aa996a9",
+    "frontier_locale.gd": "db085e3b9f7667c7b7c2db5e1d2715cc6f327feb63eb7ba62f66898bb7c35c78",
+    "frontier_map_layout.gd": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+    "frontier_market.gd": "944f4ebd1d3e041cdb3af5d9868ae8d6c2005f80dbe41033414e1c0fcf8b9376",
+    "frontier_masonry_finish.gdshader": "d34115829d21e5e2f495442b8e4b50a96bbc17eb30babeeef745445e429db8a8",
+    "frontier_match_checkpoint.gd": "e353af9dcd53b48580caaafe8eb8475c1705958c1d1442c82feea08b66a36f9d",
+    "frontier_mobile.gd": "b1fc0f14ca22e94d9d04d84429d71d48fa58eebf410c5774b1e2a5d33eadfc52",
+    "frontier_mount.gd": "b67cee7b1581b8c610448e770109f111f52cdcbe6ea969328cf47154ede1410d",
+    "frontier_neutral_crown_precinct.gd": "58b0153cc6389a91f6b0142d1deb638ef3c467d7bf2c5e976243d37469d2eccf",
+    "frontier_outer_settlement_ai.gd": "3f04fc5e14121ff6f2ff0cb342d0127619b3598a8d7c00889eaff86574300395",
+    "frontier_outer_settlement_camera_frame.gd": "b5fc75943605ec9fa9f7e2ab7ea47c4926faa782b4f8e409b0aec216c3d848f4",
+    "frontier_outer_settlement_field_hud_view.gd": "0eba1ada19e0912b9dc41af9b30bd5d3bcc162fa46e709c8ca4d40a75b0426be",
+    "frontier_outer_settlement_guide.gd": "fbec7577b39e9f7a5efbbc104f5467781ea2779b990bdf4b8e5b19873d6684f0",
+    "frontier_outer_settlement_match.gd": "b7355ecb4b9d8e51fe231c8f690f284cc7391216335637d856a2156ee7c63ed9",
+    "frontier_outer_settlement_match_checkpoint.gd": "3495ca327e95e360f5ed3a7438be60fe8ba29ba7145bbbea31b5bf0fe95a99f2",
+    "frontier_outer_settlement_player_view.gd": "bbd46cde7d84b8db59edc4b30d0a1a0b6aed3d1e1bada7a1fa6b6116b08db1c9",
+    "frontier_outer_settlement_preview_view.gd": "a167715d110ddd90b2986776587dff38d55bcf847b2cee7280ea36eca126cd14",
+    "frontier_outer_settlement_save_scope.gd": "c7fc74631dde58eee789a325b439766e03e8ddd546e9fa8f32311b20a510786c",
+    "frontier_outer_settlement_session_checkpoint.gd": "94093014a8232b2a44184a587463cdf33b1b24bf1b1cfd6b68dcbe49f34a3a6f",
+    "frontier_outer_settlement_slot.gd": "fa7c8a7e469f342412a94cd748cb5b5eab5282448a94942e442bcb7b047dd216",
+    "frontier_outer_settlement_tactical_console_view.gd": "494f8c027efcb09d695f51eaf41052939f149f16e06c92b67c2e0ae609d7226e",
+    "frontier_outer_settlement_title.tscn": "a16fa9b970fc4b98fb1e3794e714958cee76532d00af7565a7706c0258b95b05",
+    "frontier_outer_settlement_title_view.gd": "ea7aa8fee63362e4cb309c58b6bd0cb59b61ed05bf8789e767a9e20f51077a9a",
+    "frontier_outer_settlement_view_checkpoint.gd": "2b78221afeab455b66072951700c4e6d274ad500b4a30d7242b87af479d5afa1",
+    "frontier_overview.gd": "bdf1be63fa7bed2c7a94bc19dcdb2c4a7a479a62cb2481864e012c811bf33e8d",
+    "frontier_overview.gdshader": "ae73c5f0089128d8ec7b6412f3da99b9c6811c88f5d817103b1294eea40e9046",
+    "frontier_production_hall_art.gd": "8341cb8c141fd852b8235dc356d53538b4651986dec440c83e8e70154f247352",
+    "frontier_production_hall_role_art.gd": "45dc0d47078b654afdc374c81aee66693e6b69f7b7a6242cc1139c610167b10e",
+    "frontier_r101c_broken_cartway.gdshader": "caa7c168dc251c1e0da5adcdd29a0d177c951faf72845804c4051660a73ac6f3",
+    "frontier_r102_private_civic_precinct.gd": "fa473c3f98b67b10ae35feaac7b18a7487ae6522f46b27ea140b0ce8b454ede9",
+    "frontier_r106_four_model_checkpoint.gd": "2dd064043bfb0bcf4a2623b4012392e9188d47ae4ab189759f4c15dca7bd3ae5",
+    "frontier_r106_native_cobblestone.gd": "1f3096c971cb501d03a3a0e19ad35d282f5fca596e8831fc0a46e6e102c78f96",
+    "frontier_r110_four_native_session.gd": "d480769bc7d946bc27ebcf082fde950f3beb5b424e5e4e70c3158a35d4a21146",
+    "frontier_r114_authored_market.gd": "55d137e5a536e85cd1c59c427ec051c8c729b196345c2d00f887886862f04a67",
+    "frontier_r115_paid_market_witness.gd": "383da4263a1d59853f510069783a14923b9e6d7ae46b685cbdb69a5893f5a91b",
+    "frontier_r116_market_hd.gd": "16066241edf8cd7cae3efb9a32dc7e11d9fa27f2abf06a50c5a4925d64dbaac4",
+    "frontier_r116_market_semantic_pbr.gdshader": "18254c7ad5b255bbf32baba9091f51e87847ae8c3a834d506beb462f38776055",
+    "frontier_r118_four_manual_slot.gd": "1e27bdd0a31823a4b7ebf55ac1b5215da696b0bb4e581d7b2ebee9424c9f024c",
+    "frontier_r118_four_verified_mount.gd": "64fcaaf2d719ee9c8761a3f6c5f4a42f713750907379126489a285ecea66a3b2",
+    "frontier_r118_four_view_checkpoint.gd": "52de9a67038b14047f5b0ab2e365f563a70d78c49a1a3504a92cfc880a24dff4",
+    "frontier_r118_spacing_manual_pause.gd": "1ae64d53bfefebc38734504325b93a7f271402202b06d9034834920b6b399681",
+    "frontier_r118_spacing_records_title.gd": "bc848b9a3e8cec84f20078bff4e112332914e860da9fc5fab4478fab44668370",
+    "frontier_r121_native_match_router.gd": "b1663f57f9c48bd73df7baffbfd30ad292ea755d2894d7720b0354b65335eb42",
+    "frontier_r121_native_match_selector.gd": "ca17b73f9c910760b744c7d3774c64d31af2aab0f2bc182e1b099e6161e3d133",
+    "frontier_r121_native_save_observer.gd": "9f981ae5ba7429d462538a4eeb949241a617bd0b59f850965d9312079726eed1",
+    "frontier_r121_paid_forge_art.gd": "3243716d8a4a2edd02720f599785bff3eab02a6cd5eaae91187f23ca1b92e84b",
+    "frontier_r122_cinematic_direct_title.gd": "75bc30165b7d5bda6548f5578d6892cf8ec684a0eeea727583031726e8f59034",
+    "frontier_r122_duel_base_ground.gdshader": "bc5ba52e0414ef0aec780670fbf87161fb2057ec30ccfd6e2858d539019b23bc",
+    "frontier_r122_duel_district_ground.gdshader": "47832c2b3042b082d7373b5c9da715f3aa8761ecfb5ff6c8fc61d2f6ab5a268d",
+    "frontier_r122_duel_forecourt_ground.gdshader": "9587b1a3e817fedb4e0620794a950ed9bd70180b27c6e15b2c562a7b18b78930",
+    "frontier_r122_duel_product_terrain.gd": "186739d5f9d54fb35a1e507dafe72b4f9f2e5434bae05d1330bee903c13571e1",
+    "frontier_r122_native_ore_detail.gd": "b561ef2fee96802796e0f458cd839385221836d61297fe7775c4d9c8ebddc9a4",
+    "frontier_r123_native_command_trace.gd": "8ffbf1b61e6401a953dc00a0b2bf0f4a8dc0d2a41d0510285b9ea62b9cffae60",
+    "frontier_r126_native_field_skin.gd": "67d0d57062c5eefafcbc2a9f3fbd379373323d288ca3e8481f337e410f7129d4",
+    "frontier_r130_native_armored_spear.gd": "873716c1523dbb88b8c41b81ebb4005a9dbd24cd651f8f2974e91ca255a95050",
+    "frontier_r133_armored_leather.gd": "90cbbed729cd4312aff8ff21fa616d1b972d2d13602bde657c706200b08c4086",
+    "frontier_r133_armored_leather_detail.gdshader": "4d638f8d997295f79c73a3651cb5f286202c1082e2e99b4d741330cbc5173060",
+    "frontier_r134_existing_r50_ridges.gd": "0496d3825c03dc6289d96ca8a0d33f9074e0c2a5691c95b4c92c76b1d3bf06be",
+    "frontier_r134_existing_r50_ridges.gdshader": "1963edde0f5d8ce10f76a8ae84534c769e7695c4d17e9796c036e0cfdb087bd4",
+    "frontier_r135_parallel_growth.gd": "b36c788f6a747b90477012e908a567620cffa52d843d1c9900c63575e0fbc1a4",
+    "frontier_r140_armored_chainmail.gd": "3034bf2f61ca395332727f6b4ea22c98e01e89e51c822d48863c0a80b09024e9",
+    "frontier_r140_armored_chainmail_detail.gdshader": "91fa6f4973b2edfc84c21198dfb1c5059b85c6741171678a34e80d2f8a6e18ab",
+    "frontier_r142_six_detailed_keep.gd": "9ac05f2bbc9d93baed79303ece4146eeca7e87d2c134bd31b63f33a071b6623f",
+    "frontier_r142_six_ground.gdshader": "574ac23e34ca4a5799110ae652bdd2725b914ca2f2d607a83fc31b2e489f4018",
+    "frontier_r142_six_ground_atlas.gd": "7a18f533ce7970c72a4e516d912b1708d760d8bae0d290559df4c0fe79593070",
+    "frontier_r142_six_materials.gd": "928243b31afd1e0e426dae9c4cab0a60a30069d326d0bbea67e725791fc15a3e",
+    "frontier_r145_armored_woven.gd": "69f823eb58f96a7393c7f97539ab081b09f4ca04032684cbbbd1e40ed76852f8",
+    "frontier_r145_armored_woven_detail.gdshader": "556024611317854d7953f31d65875232a0f98bf3c5d986292b9d76ad850fc7ed",
+    "frontier_r146_duel_forecourt_ground.gdshader": "66bada841fce7f47d54553329aaba662a4c205ef275666a61d79fe5f7ee125d2",
+    "frontier_r146_duel_organic_court.gd": "1f5fd31b9711286f589fc2dc2f236b0b11bee2d4aa4c479c1aa140c99b643e89",
+    "frontier_r147_native_paid_work_cues.gd": "c544b391c60a1099a626e1ab8eeddec12d8379f10c726efffd9e726a3d07b239",
+    "frontier_r158_native_title_modes.gd": "d9ffce8dc5da76eb7d01b7809e88314b76b2fb3d8025e090dbc0f08ec81d77b0",
+    "frontier_r159_archer_wool.gdshader": "5bb9f3137596489130dabaf7b877efd411a5df35ec606d0bd9f180430fc96df7",
+    "frontier_r159_native_archer_wool.gd": "21953ea6aecdae6aadb0a481063e2815fcea18554685089ee6c0f45935ee91e4",
+    "frontier_r161_native_render_quality.gd": "8142b69b1f126eeed126f66192a57ef1985f69475b6d43aa73385330aa10b10a",
+    "frontier_r39_six_render_bridge.gd": "55f17801928bf59f90c64f608647385baf2814e2d79afdbd9c3a56854b6cd9b7",
+    "frontier_r39_six_settlement_authority.gd": "1f577cb18d5d217b84e57921018d63fd57e213b243689eff8eb83296211d0ddc",
+    "frontier_r39_six_stock_authority.gd": "5c35fc17b183f36ec878ff46771f58b69028f6acfd21004c4c641a6e2f75f294",
+    "frontier_r46_parallel_fronts_ai.gd": "6ff1612bc8d78e51898ff403c852ceb29918d418f4ae659c1057f6a9177d6bf3",
+    "frontier_r46_parallel_fronts_pause.gd": "b21dc52280575a3a598dd3dc3855aa072d8abb9a9f7e39cf65bb8e754db1733a",
+    "frontier_r46_parallel_fronts_private.gd": "863f4bf68457012371e11bdae9156d36991ad8234584c3724b506a2fa4e93fa8",
+    "frontier_r46_parallel_fronts_scope.gd": "9cb48b328d3ead91e56aabe8dc83e94e8093ccbd21fddcc9f24dbf591813fa1a",
+    "frontier_r46_parallel_fronts_slot_fence.gd": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+    "frontier_r46_parallel_fronts_view.gd": "e5d69dee8979db69ab69d7b3e343082c76dc50ca446b89895143cfa3d05e6789",
+    "frontier_r46_parallel_fronts_view.tscn": "dbc038f15beeac5cf139c8894a5035f877b14f55206778bf9c3688bc570f0a98",
+    "frontier_r46_parallel_render_bridge.gd": "cfc3f4db2458e7a379bc38cc0750a0ec8cb6f7eed8f6388d710544af5ee5ffae",
+    "frontier_r46_parallel_settlement_authority.gd": "dd1ec5bc021d39f5debb3b421d92b7dbb76f5e2f330adf1de33db63807af0f52",
+    "frontier_r46_parallel_stock_authority.gd": "1f31fc981aedf10083bc1610de5b70f8849219a9a0cae74b561577fc7a720b94",
+    "frontier_r47_duel_pause.gd": "c4ffd99efe8eb8a7b5051b5f78c2d0105942ad8504cb6be839a895fc231de134",
+    "frontier_r47_duel_private.gd": "b50d78aec12b71aa3f823d58334c081e9c8e208e8e333b441b3db44a3a6e7832",
+    "frontier_r47_duel_scope.gd": "100b689f450a654fd08cce41af0745872f9dd9bd219edba816910107fe90813d",
+    "frontier_r47_duel_slot_fence.gd": "fa4ce3473936af6cab89fc11e780b6f950584c1c29b2b1053e3769c8e2ff2ec8",
+    "frontier_r48_timber_worker_spacing_candidate.gd": "198093fb9a7622aaf1fbc7178c78ffc2d9837b6ffce4a9071b0d37838d6c0fb3",
+    "frontier_r49_timber_native_traffic_candidate.gd": "5aacb7eb49b4c88c3bd7bebbbb5756077e69ecdf18eda968d533d50c706faa50",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "cc6b3048d8598f78ed547999f611940ebe029a08773f38f1b3a6d587940249d6",
+    "frontier_r51_spacing_ai.gd": "85d2ded37a4bc3b85e5020dde1234f34f342439d56aa1fe9792d9a8b64767996",
+    "frontier_r51_spacing_entry.gd": "f713cdfe1f0db853ccba971193aa0200b737160285e5f7b6015325a05b0dfcd1",
+    "frontier_r51_spacing_pause.gd": "b2d4b8e5ccd6d7c8ae47798e7b84a361f272ce0bb4ee3bbc1bb7f802e6f22b18",
+    "frontier_r51_spacing_render_bridge.gd": "fa5b84d4179985b98f7f8e50f38658caf0f667d5e04aa1a61c19caad113df35f",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r51_spacing_slot_fence.gd": "c691c70c32615fd6fb8a9aa07e6879df1aa0681934edc768e4b872fe4d0de1c1",
+    "frontier_r51_spacing_view.gd": "5e0ee771b28b406ae75e5f3898772bab75af4544cde489557def8ceddb4be2fd",
+    "frontier_r51_spacing_view.tscn": "06745a4de39f4798a15f04a6189870632375ffe904bf6a8915c24719ee605fab",
+    "frontier_r53_spacing_artist_bridge.gd": "2c8bf1ce2e0235a9cf9968e46ff8cc1421bb5bf51487f75dc20b7fa7cbed88a4",
+    "frontier_r53_spacing_current_terrain.gd": "4043a8b4fe7691d29dbed76fe3350f2251e1d2d2eadadf1522f8e33a7d9e9f50",
+    "frontier_r53_spacing_district_contact.gd": "8f45fb89090f84487786e7f6e994415c732c088b6f1dae463608c1e23d7a9c8b",
+    "frontier_r53_spacing_gate_forecourt.gd": "051762f1ba07e934eece50489df5a242d724a5fb703ffac7b7165bbf6316c26e",
+    "frontier_r61_native_presentation_bridge.gd": "0f1ff13a8f2423399fe09383b9ab42f4ed09145fc4909fcd851796cfd4dbf4fa",
+    "frontier_r62_duel_art_bridge.gd": "2ea8417a5aff49bdac36b174a3eeab68ac2f28d7c96e008b063d59c4c207dfcb",
+    "frontier_r62_duel_art_scope.gd": "1453a10075d9995df3777854bc7178b5f264f7dbf389b28e6f2c95db32d2f011",
+    "frontier_r62_duel_art_view.gd": "c49876cfe13a9785f3dc3932fdeee96ff17201c279d48fa60bdaeccefcccc9f9",
+    "frontier_r62_duel_art_view.tscn": "d4235f0e093c14c5c237fccb515b251703930a3daf68edbc5e18831134e1b9ca",
+    "frontier_r62_duel_current_terrain.gd": "319ad06a7ed01794f7ea22e01d9b2dc95ac20510aa1db546444f11a4c8017c51",
+    "frontier_r62_duel_district_contact.gd": "e47f8a7f94f3085e4d30b010f575c01a81f184ee9a0496747250777a1d514543",
+    "frontier_r62_duel_gate_forecourt.gd": "4123f81e9af1190b5e3a9b1546c58bca7a1255ff73a1fd540b030e2f645bbcb6",
+    "frontier_r66_command_art_hud.gd": "37feff1c5adb022531bd393c6ad6b6972f73dcbfbff6f8e2913d090852284f60",
+    "frontier_r66_spacing_squad_formation.gd": "4758d752319a28cf1c14f711bdcbf42edc5bda0ea0b4d2b401eec7b6602829b8",
+    "frontier_r66_tactical_regroup.gd": "ff3be3ec35e76ccbca178839535fe6537101b781ea851b43f1b7b4abd425fde7",
+    "frontier_r67_committed_infantry_motion.gd": "9c3c007643d2cb92dff93e83631367a3063b71311047493e970f2df4fe96010b",
+    "frontier_r67_duel_product_materials.gd": "f72fe7f7492657c422791025867c38f20c6e3e0468959af60646f9b8b71f41b1",
+    "frontier_r67_native_immersive_title.gd": "078267ec0dd8010863b4c6f8c4bbe68705e10e22549a3515321018f20d7d9f84",
+    "frontier_r69_startup_transition_bridge.gd": "c28534d93e986983eede28d317f0eda19a7d4ccfa01bdeaaca2646f5d3299d92",
+    "frontier_r70_native_battle_hud_layout.gd": "22d4bd1a09d4fab73521bf6500c2028cfe5bb56ab4da47f991735ff74cc7a643",
+    "frontier_r70_native_four_hd.gd": "a2da3b614d214cfe2f166defbd1b50562be42bcb48576b030d73216439829442",
+    "frontier_r72_duel_house_placement.gd": "77276a6f950be0d67601111e4bf95f38255efbb498339861bf690ab979fd39ac",
+    "frontier_r75_six_semantic_context_bridge.gd": "be296e721623ff9121f2f37c0be4fe42f36e4a0d8731f66b863aec9ee0a0ca4d",
+    "frontier_r76_competitive_growth.gd": "f694b61a24aabec4e84e35872698baf8857c42c56828079484612bc2a834d6c7",
+    "frontier_r76_research_ai_policy.gd": "5f1ddde6aaf54e71d824ceeb46834fcf59f1a248ab7f21e06f03db9db2717cc6",
+    "frontier_r77_startup_transition_bridge.gd": "6024bcfa77cea81c15527054d658a973eef4b3ad5bfb201423c0b5f3617ead7e",
+    "frontier_r78_native_detailed_keep.gd": "e198961cd29539f7af1b3a02f89727d01c6182ce9bd5a3dd8cbe7bb88f4dd606",
+    "frontier_r82_native_architecture.gd": "b1b81ad2664ae33ffe080dbf31dfb7ce29202d55ff046911257304e3ec045bf5",
+    "frontier_r82_native_environment.gd": "6b0bc8b5c971cdc6a7c7a78d081edfd1199db767ddd3c3cbe69389081399f17c",
+    "frontier_r83_duel_detailed_keep.gd": "a99c786ab5a6227c305944e12db9ae07d48e1c284347a70f5242bd47fcb79690",
+    "frontier_r83_native_worker_detail.gd": "7493088cd430bfc91f40f56220a53fddc2a07f319ce62baafb288a7faea400c3",
+    "frontier_r83_startup_pulse_clock.gd": "be387dc8e3c7b2eaaa956de52bb94eb8a4ba4ecafc0daccbb92be5f055b74d80",
+    "frontier_r83_startup_transition_bridge.gd": "c1ed1275212f19e47047e3d220dd7407b20fd3146b263c79775125190130b25d",
+    "frontier_r86_tactical_camera.gd": "407bc9328a6e009029c36c35715289f456187293bbbbeb114ae6e66c19c5870e",
+    "frontier_r87_duel_tactical_camera.gd": "37aaf77f8d170043cf1e97a1f59da493fc20dc0d7b88e1fbc1a55d8d927aa81b",
+    "frontier_r89_native_courtyard.gd": "e52137d8d35fb6276d08f7399f3323ad86d1adb4cb1d08a7eec162cab1b3f292",
+    "frontier_r90_native_compact_aim.gd": "060a75ef672cbaf8433ad7c11d08fd1ba10779a83fb71ec3c64ab42617aa3f45",
+    "frontier_r93_pine_photo_detail.gd": "af6953fa5cc3a7b0ed80b7124d4970c1baf53187487e9387ac892f0541de5ce8",
+    "frontier_r95_native_lead_roof.gd": "168deb29d342a940abf215d15a06f80cca4f87e4a115d1fa2cac90024edac1e9",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_realm_charter_easy_ai.gd": "2a29f12c50a5c7767b8a12c5aecd2a8c78ba3df13dfe3d4cbe639e4d506496c3",
+    "frontier_realm_charter_normal_conservative.gd": "89c8367f09a9ced831d256c23058bd0a96470b0fed5fc0dd230f8792ff862187",
+    "frontier_realm_compact_doctrine_ai.gd": "e2820430e5f9f926513e57b94568371575aab954a50e8e173f68297671510239",
+    "frontier_realm_compact_fortification_ai.gd": "45b5b786c5d63ed363adcbaed2a9439f16d6b1d89cea44c03158924ced8e93a8",
+    "frontier_realm_compact_fortified_ai.gd": "b3336c31a8fa24c4a332e7564c03136dc2c053dd5fef32a24bf1864e0e22d025",
+    "frontier_realm_compact_fortified_sequential_ai.gd": "ed9a5c38f90e59304f3359c2ae8be84ea8fbfd1effc907bdcca59839c1b046d7",
+    "frontier_realm_compact_recovery_ai.gd": "6ad9dce3dc0cfb731552981a2bd66c813988209b68b4d45c046ee849a50e5682",
+    "frontier_realm_compact_storehouse_ai.gd": "c15326f3b2f8b1d2fe3d64bccc5c617e61e65341517486c5a78f657c50fa5ba2",
+    "frontier_realm_compact_unified_ai.gd": "e5646039d79ac6245103874fe9e6783df32c4a475906ab08ebbd1ee5fd1ce425",
+    "frontier_realm_compact_v2_layout.gd": "60c8b229ed1569a1e4ce7922e969e72f6eadfe86cb33bb519a0cb49e84fd64ad",
+    "frontier_realm_construction_art.gd": "7c54a14742f68a024bba09bbe9e9b70a012ac38f5759779d05a16fc8cfdf5e54",
+    "frontier_realm_construction_soil.gdshader": "fb969da48d633b18d818f06f377b114d363ca98c2d6a3a72c2bfebfa498632eb",
+    "frontier_realm_curtain_compound.gd": "e84936c316bb5439a903b860dcc5d12c2833bee01fb3d2a73b142954371dfc28",
+    "frontier_realm_debrief.gd": "96815a7feb3b9143e8f04fa56c405ddb3c97d88ae2c957cbfe773251c323c090",
+    "frontier_realm_depot_slot.gd": "cea3882aad8246eeccc4074aec54e09cc1350ca71ec07f6f2a880903406ce78e",
+    "frontier_realm_drilled_wheat.gd": "52acec64274188796c3c8b589e0c66b55b03f4e6d12a6c2d8a53366fc82a4ac1",
+    "frontier_realm_easy_ai.gd": "89fe694d00f62f6218aabd2dfc265f0ac455528623815265f7779c37e9fb75f2",
+    "frontier_realm_emergency_forestry_ai.gd": "eb70a013921a769920fd0727ee9315844cdf620b24b5a001259c2b3965f464a0",
+    "frontier_realm_expanded_map.gd": "1e4fe90ecf793977f22dac6c3647fc99fddcaa9779dd06cdf8aeb9c51d9b04bf",
+    "frontier_realm_field_folio.gd": "99e48a5c300a58a15b8b0588db3a40dcce069de257c679db357d3d13f5448b06",
+    "frontier_realm_footprints.gd": "2e7ae9687ca55b417d43a654d2ab0427c12d1b136de42a76a775770138981617",
+    "frontier_realm_highland_art.gd": "6ff588b67216479343c8a74e55df4f53e879409a5c8115cea02f33bf9e4cc95c",
+    "frontier_realm_highland_art.gdshader": "6f2da580c7b2e5326e50d62c26779cbf396d9e73a08e5a3a3abb08c26808a21f",
+    "frontier_realm_home_frame.gd": "1da5fa95251ed44956e5ac3231d18dc439988c10a387cf82ceb546f9d94e244f",
+    "frontier_realm_hud_premium.gd": "d69de5e121efc7a0bddece7b15b02073fb1783ca242f81f06c87da45d85c78d9",
+    "frontier_realm_ironwork_theme.gd": "8736b39e90c83b5b9cc9e7a78d55ea76629805461452e948019e1861d9de1611",
+    "frontier_realm_launch.gd": "4402027659b48bb20275c0c71a461c3e3e54790c0909152f8703d48aea3efca7",
+    "frontier_realm_launch.tscn": "1d7e6b3ba84a8cd9cf8d1ef02a1e14d108aa78f7da5a67d8996df6380758b504",
+    "frontier_realm_legacy_r3_reader.gd": "582e62ae129f5a789c6fca3135714ebdce99109bc7b89e18672a2ab972db1b70",
+    "frontier_realm_lobby.gd": "bf73290792bf299286a9d1d9d339ac5eb1011d0252221ac86e155c9f8cf5b887",
+    "frontier_realm_lobby_map_preview.gd": "0196324122101626cd54317dabccb2e5bef5e640211d6b44e999ca115a77b5f8",
+    "frontier_realm_lobby_preview_generated.gd": "0742c87fe268c3529d925feee271603aba5ec6f3f84518878d23daa82b36e867",
+    "frontier_realm_lookout.gd": "9da7e0627f81d64ba0ea262e1ca552def7c12ec8934b89b1d89c24557685f19b",
+    "frontier_realm_mirror_slot.gd": "13db811abdff26c79177e75a0b48c63b48fcc0da75074b3d3422b484c6cf143a",
+    "frontier_realm_pause.gd": "0cdbe2ea0b4cc456020de6b349da1cd64e109c7ed6fc04e1fbef3b6e43a36c0e",
+    "frontier_realm_photo_berry.gd": "61d71016fee9e7af2e2f8e2d1ec700f5d390308c9a8d6eaa8aa1357e804b6281",
+    "frontier_realm_photo_ore.gd": "a15878c1dd08b758508a58e0131a6f319e644697507244d01fa5c0049c26f326",
+    "frontier_realm_practice_guide.gd": "b12a971860a7086e70262f4af16d53c679af096b56216603ce763ee354c38d70",
+    "frontier_realm_r3_import.gd": "41411b47369ff961df2debd05df85eaf5beff35c243ebd1e02f117e62b5d336a",
+    "frontier_realm_resource_inspection.gd": "8bf116a7968cb58ba84a51bbe7371c0cc2529a725d1c9399bccd5392ceb9a041",
+    "frontier_realm_role_finish.gd": "db8314f787fd9bc0148b422c0adbf3aa895fdba1b5c977aa7ae6937b502db903",
+    "frontier_realm_role_finish.gdshader": "bcfdaf9f64103d31e26549f6ce3f0f1df9865696ab05596641e2eeb99757404f",
+    "frontier_realm_satellite_ai.gd": "a506f86d605e55c3cf064e1ca4d9863c103182818594c05af30c902c80990b42",
+    "frontier_realm_save_flow.gd": "d18b0685f1dd47576432a46726645a0b2ddaae36224894a1eea038fd6f16351d",
+    "frontier_realm_save_slot.gd": "da132b6f3917a1201a1cc94616b3cf2ae7284535ca302eee8edce7b7f94f5ef9",
+    "frontier_realm_silhouette_gear.gd": "4ea65d26293a0320f8e2fb2804e40afd370cce9a01ab5fb2a48a7d6d8ac3cb2f",
+    "frontier_realm_stone_forecourt.gd": "dacbbc2878998a64133ee268c059021964dec3cdfb11490530d87bc40f36511d",
+    "frontier_realm_storehouse_art.gd": "55575247f5eef309c64f995f591d976292a73fc6580abccebc7aeb4d3960d332",
+    "frontier_realm_tactical_palette.gd": "1b186c79cf4f36425006c85bf82a14f7f1a0bc4586b7283709ffb6f0b9d24d21",
+    "frontier_realm_title.gd": "1039fcb3e09ff75ba7751b8111afceacd3831d8de8050f1de490c0ec70d50c43",
+    "frontier_realm_tower_memory_glyph.gd": "cf9faad9dd5d2372c8bbe8fd331bdcf205b5ef46fef54478df730a0b9129d117",
+    "frontier_realm_town_budget.gd": "41b08083cc303f2884af6551b4fa73287b4ded3fc985e8a3215ebf9685a46f4f",
+    "frontier_realm_town_court.gd": "1bc756e3f818d20afc0f5e3d76f880a43e29fbcefb21acfb90635c3b0eaea035",
+    "frontier_realm_unit_role_art.gd": "b765665982ff4baaf754640d97b1244a1bff078ece4dad9173e88c116fe5abf8",
+    "frontier_realm_unit_silhouette_art.gd": "ede3927235ca44903cb40425e8cbacbb1e696ae82359c3c4d76abe72041fd8a9",
+    "frontier_realm_valley_layout.gd": "7fa85d33794d34c5c87ae05972bee8ea5ef92a96d53e8100738f55e461724506",
+    "frontier_realm_valley_slot.gd": "0dc1ddcde80eaa64290f0c21d1d5078162e49d708a9654402110f6febc3d24f7",
+    "frontier_realm_view_checkpoint.gd": "30cb143db1a7a86f84d86305aae34c9584ad9659f4b88118f8769c042dc2efeb",
+    "frontier_realm_warden_house_art.gd": "a52923ad28b2d20647df94c4d7e927c4c728bef10e525be4b28a7195a00e1f4a",
+    "frontier_recovery_armoured_polearm.gd": "f40459639d2c82fd3a440f96214f057a7eb35ce78376460270f6460d625cddbb",
+    "frontier_recovery_hud_skin.gd": "da29405d57fb358dac80e3f49cc5690ef372ca2955f690052765aeb39472b96d",
+    "frontier_recovery_pine_grove.gd": "b404e09f4eb38e59c36c6a8d2240097ff3e71fc73a7a358ea127b5c7d8d9f8d2",
+    "frontier_recovery_pond_art.gd": "9dbf934126b01cbfee2133e44561ac9f24a935a68c19e0f21b998068930ab8ee",
+    "frontier_recovery_pond_art.gdshader": "b4d585987898c2d0d1faa39563944e473cb077754528d6c438c4ac84574ad876",
+    "frontier_recovery_real_keep.gd": "195d1962d54961a3f83c66ea019eb3563f0fc35f0d1aee7c70ed47d584227763",
+    "frontier_resource_variant_plan.gd": "cade9ea3192e398c2dc4e0167cef307e4de4596b99f6bcf3651db4025ca56c1f",
+    "frontier_roof.gd": "3a48fbffb94163ef5fcc213bddc6e21ee83b96ceef2d62fee9d43c45787bfed6",
+    "frontier_roof.gdshader": "7986fcc88dd734f989f42eb435ed34a57561c382073f7ead1c5e1113e0648251",
+    "frontier_royal_paid_forge_art.gd": "8e0006314d87f446f00123862c2211443e101c4b4277b49df286991fe84bb99d",
+    "frontier_royal_standard4_settled_cartway.gd": "10f15e45588a2e936ecc6ae1de411427305a91ccbac9731b3414c6932b85d485",
+    "frontier_satellite_field_art.gd": "0727a3f093f1f1a723e70723070d21d55cd9857215e7d13325bc256c90095e5d",
+    "frontier_satellite_geometry_contract.gd": "61d72eec3e57908ae1b27d1415db9f74f9deef0167f8799d7b4e4703d4d0810a",
+    "frontier_scout.gd": "38e93e5a36aca07623d466e8910580d0030c6fcec795c55f8a64f5c1eca59298",
+    "frontier_scout.gdshader": "e2a90c219dfa39ea24ac8f51ab1fec537eb16432d746a4bc050a340c60bf7bc6",
+    "frontier_session_checkpoint.gd": "d281d193de6df75047d7e749a3739b3fb47cd1acdc0a921114375ee5be08ed20",
+    "frontier_settlement.gd": "30d74be5a0e9fea730041c6ec15abaee4df3f3a0728c5582bd0b42fdaf3448e8",
+    "frontier_spacious_civic_atlas.gd": "3d5a06a72606c8ec20cc45575dee7181c2c0411ba1efda5da4e0a2e90aa07033",
+    "frontier_stable_facade.gd": "5983376a6d7c02087feaddcb049e64aa2f14d37f6ad219010f44999d1ea02531",
+    "frontier_stone_forecourt.gdshader": "1e0a3839d882e1905d5a6c0f131dfb27f32f684305cd72f0774caaeb197facc1",
+    "frontier_stronghold.gd": "91d6e15e526e5239b6e1e1e26cc80035515353c94776363e25f9423b55146d14",
+    "frontier_stronghold_plaza.gdshader": "7c15c6933b5921fc70a7f006a563ab72e382c8acf8ea81e7f28cab9999638746",
+    "frontier_stronghold_precinct.gd": "b80b737ff78bf236871d665414eefb90d427f0b7b8bef34f09e29e7b5e8281ca",
+    "frontier_stronghold_town_art.gd": "23e00db6a318c48014a8d03594c68ced3ffef76358e0dbaba8d928256255aea9",
+    "frontier_team_ai.gd": "d3799a987654080c3f6c55a199a7f4017ed939ecfeb654fcc239ed201a984ce2",
+    "frontier_team_expansion_hint.gd": "413ec9af5dea209a63d373251f8e47169420226ac6657b7fe35ead87da06cbe4",
+    "frontier_team_ground_fog.gdshader": "2384f7eb8604fc5d35564c45fb505a17818f6927197264324d7d953e2df8551c",
+    "frontier_team_landmark.gd": "bf98686dfbfecc850610823c9a91368f162b7b64725f4ca8e7ae129efb279ca2",
+    "frontier_team_match.gd": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+    "frontier_team_minimap.gd": "84e0fb0acc37185e2a6e26a9091cad1edd5c45a3065b8253f37936641e9dac2d",
+    "frontier_team_role_occupancy.gd": "8bd88d3eb0caa08e61f2496b4a466c6afde976a081ea87e3abec8e37a4c1d742",
+    "frontier_team_selection.gd": "7caa05c0730a3cf952991dfbbdf9f90b3072ddf47768cb5fdaaa37d4906785c1",
+    "frontier_team_stock_art.gd": "59b55fc8bf25453a034a2d4c7ec72ecedc0b238165b11de608f3360afe561d6a",
+    "frontier_team_terrain.gd": "59d2ee67758e14821722d491f135140eae2c22dceb60faf454ce4596e17679d0",
+    "frontier_team_terrain.gdshader": "8c5df36d1f88686d5b96d0033d80195f9756d1c7e363120496fe6c97f60710d9",
+    "frontier_team_view.gd": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+    "frontier_team_view.tscn": "63e642b996745f48b6dff5ac1d4346b2ad90b71cd1270e59fe5343a01c305ec7",
+    "frontier_team_woodland.gd": "6625cae2226871bb11b6ea9b9dcf4bb2d7166b9e646df6c0c5311d04567904d1",
+    "frontier_town_lod_data.gd": "4987bdcb79a1b8ea597fc03c02b9d258f9710084ec382d8603f41ccd17854199",
+    "frontier_training_hall.gd": "c6dc0d4eaf2aa50704c5bb8b7161d96124d36814c813c781e7fada19d377c112",
+    "frontier_unit_readability.gd": "0a98c0a024959c4825974be677a01341b0aa6d8f40ce8851af7d5c4676df210f",
+    "frontier_units.gd": "01cc4ca2651fcfb1eb7d8d6500cbcf980ca4440b2012a59e78d166bc7792082c",
+    "frontier_v10_openlands_regional_geometry_v2.gd": "c0a0d7eabe52103e15caf9ed518c7d1c662e88f7d2323758de6a0a733d9d4970",
+    "frontier_v10_regional_blueprint_card.gd": "f3defc31470240a2e0cad7d5fcc5f8a2392acf7c4cd9523631fcbabc0b339769",
+    "frontier_v10_regional_bounded_ai.gd": "c458324d487aa4daa99e28b42c1bd9b25dc973da4926f172dc7dab141a1afcba",
+    "frontier_v10_regional_camera_frame.gd": "ce75f8d296b48bda07cc2ca327e7f43d0f729cebc49c75ab9896cccfd1909b3c",
+    "frontier_v10_regional_civic_atlas.gd": "052cf1b8cc63f34b849d042f4582af7c092a7ad772e4fdc4c128d405aa077172",
+    "frontier_v10_regional_command_folio.gd": "2419bd3dcb857f3821cb7472a2a9b46ff7e108b3b250ad5af301f7102fe60a78",
+    "frontier_v10_regional_district_frame.gd": "8b87f8730025f440285f83301a1367d70ca1e2faa4da2db80c65b12bb3e99949",
+    "frontier_v10_regional_district_lens.gd": "74fbe484c8b56a22c6ed29bca82be43e3308f143d20ad5e8166e4856f8de3db3",
+    "frontier_v10_regional_district_view.gd": "de017027f75c15a96d4fe2f8b977b27172d93f718c8e7f4996fc4e9bcefcbc59",
+    "frontier_v10_regional_field_hud_view.gd": "e8d87ee0a064b2bc5cc2ee0306ba5f0991de0b3e16eea25f1442c1efc56a32ee",
+    "frontier_v10_regional_group_formation.gd": "241afa579172f2a156ad73afcb152e12efcd79f51aa9e2880e0bc2cb91b33415",
+    "frontier_v10_regional_initial_template.gd": "d2f9363e8b2f8638f080c12deaf0819a4c76cb4231c205766d2fe365a2446443",
+    "frontier_v10_regional_landscape_view.gd": "30f2744764cdeaf3b50dff0636718f3019b82b7a6e5930f414a9fcb48624ae09",
+    "frontier_v10_regional_match.gd": "960a45df9371e34c480ca610c38602da313da975c7f7c8b23b15a0c58b949b4c",
+    "frontier_v10_regional_match_checkpoint.gd": "7aa3c0980ed5484b4145599d5543cc60d6f3552cb0aebfc2d64ae80e0906b610",
+    "frontier_v10_regional_mobilization_adaptive_budget_ai.gd": "0ecb2f1b7350b6d25bfbcb6793e3327fded27e5d2f55f9e1844336c1e133e13d",
+    "frontier_v10_regional_mobilization_ai.gd": "b267bb38a219bb67a24d3d322d0866f08080202b7421a743f431e18a528310b2",
+    "frontier_v10_regional_player_view.gd": "c6c866048317626636619d738333dfe6c97dbbf2dc90a853de9de5c4b7d37d28",
+    "frontier_v10_regional_pockets_plan.gd": "2b55f722d5b9928a011697ea64f03cbbc59460f3c0c0b0bd9cb8dfb214e95994",
+    "frontier_v10_regional_preview_view.gd": "867dc5129c6d95646ca30aa954236d149325a485d3e8b97a2365290deae8888c",
+    "frontier_v10_regional_product_css_metrics.gd": "29b9eaaa581a269829b1468d8aa4657d2116d249b3340239583e7b34eed1ca7a",
+    "frontier_v10_regional_product_district_view.gd": "bbc2142799c049df3e5080db8d00649a7ba032803cff011ff67b1b09d89d1477",
+    "frontier_v10_regional_product_field_hud_view.gd": "ef24e7c48b82c430b925e3fd5f49e1195def3f08f79d3fd056141d77fd009a26",
+    "frontier_v10_regional_product_group_formation.gd": "93009380f21938fd341f44e81549cd93c617e097bf8e6a121232954ff7b3c60a",
+    "frontier_v10_regional_product_landscape_view.gd": "eb7b74a9317f64d07f6e4fae2da217ef57d29a641292b8824e3aaba097dd7b00",
+    "frontier_v10_regional_product_load_witness.gd": "c25fbce83eaa07d8e0fb19dcc47828884df3f3acc0a5d580893230c24e12a09f",
+    "frontier_v10_regional_product_match_witness.gd": "b110b39022ead8c6967540c59e74a46245a81576fb256035fd2dd36aa16b0eda",
+    "frontier_v10_regional_product_player_view.gd": "35d18b93ca4a1226d7ac0d6a59d673a518212889496ded7ae9dd4a97ac16b470",
+    "frontier_v10_regional_product_preview_view.gd": "aafaa0c412ff1bd326853dcf9dfceab40ace1eab52180eacd7632a74c4c91485",
+    "frontier_v10_regional_product_route_gate.gd": "c5d334f8943de5ef1fa3b1a6614a639f084530c66cdcb9942036aa3b0e34f663",
+    "frontier_v10_regional_product_save_scope.gd": "f1b0c11c18007d90fc15bf5083e93890d3f074349db74f2431e6bdd0780c793d",
+    "frontier_v10_regional_product_save_witness.gd": "cf200f2dee33f3cffee51ae0eef4cffb53a3a79939e848c68de874a5bd21dc92",
+    "frontier_v10_regional_product_session_witness.gd": "5431500a104bfcf785bda25fe7aa16eae78312438da53e5cbd00ca5cb84958f5",
+    "frontier_v10_regional_product_slot.gd": "6e2b30f68c0e26d127efe66b329846615173ea673230496c688a543795f3d054",
+    "frontier_v10_regional_product_slot_witness.gd": "e1ad400eb516cd99105b0ad863e4a47d2286c840bb0fc5c16e2d109e21babdb6",
+    "frontier_v10_regional_product_tactical_view.gd": "ab85fa2912d6b4aa55932cf3403fb8bd44012b31ec276a29005362360f021ada",
+    "frontier_v10_regional_product_title.tscn": "39b1be17ae0efe843ca751d32062ae1c8e90861f22ce7124aad0ecbcb7556648",
+    "frontier_v10_regional_product_title_view.gd": "ab0e9d63564a38ebeba328b0dc3e8db47b8c6e1fbef5121d6c8221773dbb56e5",
+    "frontier_v10_regional_product_view_checkpoint.gd": "32dc82ccbe26a69fcb9cefa6e6fb07cbc9261dbd42597e8ef9322362203f9b86",
+    "frontier_v10_regional_product_view_witness.gd": "bfa98b2a4a7df3a183f70796881254cfa721495e890bd2f8a6197805571f1493",
+    "frontier_v10_regional_roster_plan_v2.gd": "1d6a0a805637649013eed3300c603b13cc2c27a279989b8937240c9c5a3430bd",
+    "frontier_v10_regional_royal_adaptive_ai.gd": "1e45e62c9edbf6cb473ec40c95a85b69b849e570f393e135fc6d44579da089b9",
+    "frontier_v10_regional_royal_adaptive_product_load_witness.gd": "cea05263658eae5bcd4d2c95ba9f6f98a7d7d8e7911990b2cd634214ef3dfcde",
+    "frontier_v10_regional_royal_adaptive_product_match_witness.gd": "bf6ab8d888054bb26e1e119f9d920c39d2bb4df2c248d8d40893216633454f6e",
+    "frontier_v10_regional_royal_adaptive_product_save_scope.gd": "96992ff0950b89046103a595cb7634398a828f18b20821579e26918d22b9e29f",
+    "frontier_v10_regional_royal_adaptive_product_save_witness.gd": "b46f580f662aa23bf09dab8b5331d4d3d0461e445a8b9a0da2e8e8433a4f417f",
+    "frontier_v10_regional_royal_adaptive_product_session_witness.gd": "1d1ce55bb852313f5f739ebc8f3a836e90c48b69ad4fab1c84cbff8385cd5442",
+    "frontier_v10_regional_royal_adaptive_product_slot.gd": "536de8deff42f5eb6682ce4bd70e6f1e7a2b939a7abcc2a93510285f9a20d544",
+    "frontier_v10_regional_royal_adaptive_product_slot_witness.gd": "c60818f5d7bc03c5aa9afef4c2b4ce29ec9c290541f1fd1170039499858ba282",
+    "frontier_v10_regional_royal_adaptive_product_view_checkpoint.gd": "9a36d0a0bc98f10da564002caa4ef5611b0b6e2ac326464fc300563ad44afe0d",
+    "frontier_v10_regional_royal_adaptive_product_view_witness.gd": "d18c8f387e2ff5be45f6484a9cd3ef0f26dc86c70c83c81acad9d3bb0b0670f9",
+    "frontier_v10_regional_royal_adaptive_session_checkpoint.gd": "5c3dd29cd0c47719f89caf0d21fe6e6a7e2b6e45c44379fa2323ecae8443208a",
+    "frontier_v10_regional_royal_camera_frame.gd": "42aa722a0c4b5b4e13b49942eefe92f8fda3e312e0a0777f1eb6ee3856dd268f",
+    "frontier_v10_regional_royal_council_ai.gd": "fa523c37e40621fa99c68c232ec15dd6a4ee87cad987ab53a14042670a40c21f",
+    "frontier_v10_regional_royal_council_match.gd": "4fd6d32d0bde98f799bb65ba8e9a83f55418441d6e65dfa46d7028ca8d0f7886",
+    "frontier_v10_regional_royal_council_match_checkpoint.gd": "7caf8ffb15dd711e75e5b6f240c8e0d4eb96aa72722ff4ac967a745dbce01eca",
+    "frontier_v10_regional_royal_council_session_checkpoint.gd": "4eb21c1fb52c000091200e99be3cde3a8c1d58554b9cfbd7102c0dc8f54dfc7d",
+    "frontier_v10_regional_royal_district_frame.gd": "b19f4941677c6246fa82c7d8eec1c413735b582c8efc5c562316ac2abc0c47d8",
+    "frontier_v10_regional_royal_district_lens.gd": "5c86f6a5a7fc5aa0f478ac5b9e68085ff5b8f4ca03220a2359d2dc0554920474",
+    "frontier_v10_regional_royal_product_district_view.gd": "b4fb6c3e233340b367d8ec567c501aee49dd0835ae34016e96ab9d775a188c7d",
+    "frontier_v10_regional_royal_product_field_hud_view.gd": "9996d417cd8ff90b03e6da5a28d9cfee08ff5e607d31dc95f3adb60f88575b3b",
+    "frontier_v10_regional_royal_product_group_formation.gd": "b584e9dad68b29ee08f86e1abdecd43a75a8a0e657fb22afc89836e392b634f9",
+    "frontier_v10_regional_royal_product_landscape_view.gd": "560e870a5d7b56db20c623e7ed75f91588f23e59236a6a1cc327ad5a357c9806",
+    "frontier_v10_regional_royal_product_load_witness.gd": "28bef5a0963dd641e2523735e98a5af6378e2a08114df62a60207ac25821d860",
+    "frontier_v10_regional_royal_product_match_witness.gd": "3774f438205c38ae6078b4aa006cdabbb0b2232fc26baf7edf2034e36c6a73d1",
+    "frontier_v10_regional_royal_product_player_view.gd": "b56ce88cee6e946f5dac2ccbf4217e3546c03d436530f254a3c1a687781e01ea",
+    "frontier_v10_regional_royal_product_preview_view.gd": "5bd7435771b557dd7facddbf0b1e265b0573ff0581d3ee2a7a0bfdbe295f3132",
+    "frontier_v10_regional_royal_product_route_gate.gd": "cd150a4cae162acd692293a928b389d7e065fedad336058ea975c68bf2816f47",
+    "frontier_v10_regional_royal_product_save_scope.gd": "ece22e1c8a8e419380da6c029913cdbb198e4bf8556a65afd9bcbd3c9ac94c1b",
+    "frontier_v10_regional_royal_product_save_witness.gd": "fe24fbbb958ce4db3f1d6538335ce80ff0d5980cca86c97508df251304d73c3c",
+    "frontier_v10_regional_royal_product_session_witness.gd": "26a54546b5413770d97b2ae84f0508eb90dc07b4bdba17d20eab484ece7f7ab0",
+    "frontier_v10_regional_royal_product_slot.gd": "53a0dc70da232686e12f5bbce6ff1fd14ebfc5b0cde0560e499e6b78af3f6e5c",
+    "frontier_v10_regional_royal_product_slot_witness.gd": "1538f3db0518499d512c55d27834de94a0972990ed5fb8e74f03a9c90bb9e230",
+    "frontier_v10_regional_royal_product_tactical_view.gd": "71810f74c0eb5be7f7925b20b35dccc37f51ef8fc76ec21d64cc07496f993d50",
+    "frontier_v10_regional_royal_product_title.tscn": "060a38c620337a5e8216e1cf362c95bb6153cfa8cb78bbd6df838c475ec5f2e4",
+    "frontier_v10_regional_royal_product_title_view.gd": "d12e57792ea6182c9d1563b2303ab2f65ffa2fbdd9d911af2f230c972ce57c8f",
+    "frontier_v10_regional_royal_product_view_checkpoint.gd": "da06c75d842a3fb9c437bffa7c5e0b846fce9f1a7af6ac72fbd66f2707555342",
+    "frontier_v10_regional_royal_product_view_witness.gd": "48cdfbc0571ec63feb9fe9b84138e1e4ec8431f2e396a174ef93b3abc316bd06",
+    "frontier_v10_regional_save_scope.gd": "b870ded35d95b644971d2166e6b59e75897da5b4653cd25225254314841092bc",
+    "frontier_v10_regional_session_checkpoint.gd": "8b17ad7362eecb0022ceb502caeadcf29f3b1c5b650459a74c16be55024f9c77",
+    "frontier_v10_regional_slot.gd": "43f6d5aa63cd9bda013eed7dd495f1cbd2a476abb61e08298bff826b22b8408e",
+    "frontier_v10_regional_tactical_view.gd": "9d66d9b92b26167a3b2045ebab8a491d80e7d23d4586e7b9ec0214f59331c798",
+    "frontier_v10_regional_terrain.gd": "f86a1a82e7ecd61faf06bc61912ba65b86be5043de7de89f2a8c9e2a808d53b0",
+    "frontier_v10_regional_title.tscn": "334b5332df3ec7712f19d57e378bd74f60f73bed2530908b34f2b15a0fde7fe6",
+    "frontier_v10_regional_title_view.gd": "796dfe5cbf565097de3f2ae362b5666cfbef3d98484746614946acb7d987eeea",
+    "frontier_v10_regional_view_checkpoint.gd": "f156752da01fd42ecde3f3c275de0b01967dbf488f67533cebcbee9393d69e76",
+    "frontier_v11_river_marches_access_road_lab.gd": "8247c9904fdeb1ee2206a9d8542eaca79146563632a58927c8ddcc9a374967ae",
+    "frontier_v11_river_marches_access_shape_lab.gd": "08c1673a589002dc7dacaedca0bd0d968a66b1d8a581da2c381bb6bb28155ffd",
+    "frontier_v11_river_marches_geometry_lab.gd": "5eff9a6f6757bb7a8c6a2ff629b876f239e0dd07c2b40b11092659ff72aa9416",
+    "frontier_v11_river_marches_ground.gdshader": "69f05d4b03adcb6c8af9cf030d651d3c5b1df6c7493ef3fa44a819d6b6c7e22d",
+    "frontier_v11_river_marches_road_tail_lab.gd": "ead301215d92fab1f0d0f08abac7994d119434fd5d8da7e021bc0c763eb284e4",
+    "frontier_v11_river_marches_surface.gdshader": "a3b8992495047ef334805a067ce7b81b6f6ad6015bf813c1e2add7f171f1bd20",
+    "frontier_v12_meandering_product_camera_frame.gd": "4ef40cc706764466c6f2a1c8afce429adc0e639f51b1de9abdf3c3c4d12e4e56",
+    "frontier_v12_meandering_product_css_metrics.gd": "02f9c0ab6a32837b4c2859183a6832d8031f52ab4a244f4dd1cba1fba3231f32",
+    "frontier_v12_meandering_product_district_frame.gd": "91ef031ad15ed6ffbf5d5f5aaab32e202824dc1cd31c046d4d3862e069b8832a",
+    "frontier_v12_meandering_product_district_lens.gd": "594c43bc9c6cd92345a87b92812c5e7f79e3e98a50abf750422f7a178ffe70e9",
+    "frontier_v12_meandering_product_district_view.gd": "d5872fe729462d36dd543c3e9348d8d7138d20bf240baeab6defcf6695a31fba",
+    "frontier_v12_meandering_product_field_hud_view.gd": "ff373b3cf2b0da84c331f9b6790d07c9dc46a00db13abc84fbb81b4ec09061a2",
+    "frontier_v12_meandering_product_group_formation.gd": "b4a6824dcb6a4374a47b0244446964566aec92a11ff2a8ffc06b6acf67f50e17",
+    "frontier_v12_meandering_product_landscape_view.gd": "74d184ede1c6acb0080d385c547675f4e0240012ddb596f2b80ceb7ab8f67f3e",
+    "frontier_v12_meandering_product_load_witness.gd": "2520ddd73ef506a89407cb6ace7914dcf519d333839d8c545b6ee886b5e94e53",
+    "frontier_v12_meandering_product_match_witness.gd": "bbd6a652e5a787257b699da3dfd3e35d6e7d731ba31e5ee56c831aecbe6cf243",
+    "frontier_v12_meandering_product_player_view.gd": "b7d9563cf630c12c153846229a7b922d0d59dfceb29344b3b78c6b574454478a",
+    "frontier_v12_meandering_product_preview_view.gd": "fde15c79882a4331a69cd846a86dc55a4443e8278bb268af242f4437807b92ea",
+    "frontier_v12_meandering_product_route_gate.gd": "8a0f1207b7e5ebee3ea6fd21869d75778a4798b88dd45be2a3598a8c669363a9",
+    "frontier_v12_meandering_product_save_scope.gd": "2bdaa70c733082e3a1a764d32d7af538802c3daecd3bd74b442b3c79fb4868c2",
+    "frontier_v12_meandering_product_save_witness.gd": "9123e5ff08ef4a94ca86b75ae17fb13047a3d153da09056266948c890fb43931",
+    "frontier_v12_meandering_product_session_checkpoint.gd": "e96e4a6526ea8c7a7ff1912095516d0c673c97f6fbfc880f73783a2df9f293d9",
+    "frontier_v12_meandering_product_session_witness.gd": "6ade3254eb4e2cf61b93b02b32ed8020b57be8e3c7851e9c3d6a6fc5e731b0a2",
+    "frontier_v12_meandering_product_slot.gd": "a0c7dac2fe7849c69064703fcc9427e09146a2053a97820425cd4f9f5ea23a78",
+    "frontier_v12_meandering_product_slot_witness.gd": "35c73da6763cf2031638ae809089d4e4daf8758cb2388d01c122c74ef8b5fdeb",
+    "frontier_v12_meandering_product_tactical_view.gd": "ac0ca9453aa3f12b6f562174daa8b054a51ec8a259397ac8496de6036189bb5f",
+    "frontier_v12_meandering_product_title.tscn": "f77f2cca1feb47492ab2b7624cce0b4c0e33189d27e86b9b6953407166ff647d",
+    "frontier_v12_meandering_product_title_view.gd": "08025715bee40b975428b7f8ff6f6fc3acbea3d2fdf8c56783b0b5d3eade6573",
+    "frontier_v12_meandering_product_view_checkpoint.gd": "cfd2653bb39646ec0c8940419c047fa6526eac2624682859dd9db3443b35e511",
+    "frontier_v12_meandering_product_view_witness.gd": "890f1a14bb6d6274ce1757d15679d7fcecb7ad919d630e6295c73009efb05495",
+    "frontier_v12_meandering_river_ai.gd": "e499db96be671fe31c294774d0075976590e7e4c9b14827e311d2c78a1841420",
+    "frontier_v12_meandering_river_civic_atlas.gd": "bf6b68d664eb8f81aeb6ff9146538ef43dcda60bd3296bf712a6f40040281fb9",
+    "frontier_v12_meandering_river_geometry_lab.gd": "faa609aab23468bcb413d6c3dd082bbbbacc001bdc63fb87fa3fd5d8b7b58f17",
+    "frontier_v12_meandering_river_match.gd": "de0e05cda575174d36834503c5f4d05e8307cf5dee21f086279580dc5f81deac",
+    "frontier_v12_meandering_river_match_checkpoint.gd": "58d1aa3d4ddac5b20acd09b31e85a9f1f2b05f946d369f13ba1ed19108ce4849",
+    "frontier_v12_meandering_river_surface.gd": "755f97da714c56ac6c1f7ce6df1a10da31ddb1a8d1e6380a4f09f266b158bff4",
+    "frontier_v12_meandering_river_terrain.gd": "15e075a12312b4be3fe2f71b97b16c27aee2b26704144a8d226f83f412358013",
+    "frontier_v13_high_marches_ai_rev_b.gd": "a91f08fc8af9be6862f5bad50fccfa7563bf67d33b9845bac7c994d290541f98",
+    "frontier_v13_high_marches_frontier_settlement_ai.gd": "eb5b57ed7a73fe0de9d1ae254643cc59870b8e64d0d3a733dc4d6e3062713439",
+    "frontier_v13_high_marches_frontier_settlement_match.gd": "0a764b8cf6a927673aca1c309ca47817da9f81f97b386e2f81dd1dd848b6698e",
+    "frontier_v13_high_marches_frontier_settlement_match_checkpoint.gd": "43b19be3b4a2fc4263426236855c1293c1001844fb4f74a53c4ca63cadeb5397",
+    "frontier_v13_high_marches_frontier_settlement_product_camera_frame.gd": "cdec72e104576fbd10a1a6cf4d0282d5e4273fa8d7cab4e575373a5018d5203a",
+    "frontier_v13_high_marches_frontier_settlement_product_civic_atlas.gd": "61187e3d55a7a272e2047b67cb76c68350280a6b51abcafdb0b6d2a7601fbf32",
+    "frontier_v13_high_marches_frontier_settlement_product_district_frame.gd": "cce5f779c775d05729aa5d7397407837352f6f43ca17f51ccc72cac9596f72ca",
+    "frontier_v13_high_marches_frontier_settlement_product_district_lens.gd": "0a92227e956f25c256a3abdfc6aab3b37b6494bf086f4a2917bedcd9a7db79cd",
+    "frontier_v13_high_marches_frontier_settlement_product_district_view.gd": "c9a7e2e66fdb574678b788c01e751621add9fe2ca176ffb631f1a64c8a66f3a8",
+    "frontier_v13_high_marches_frontier_settlement_product_field_hud_view.gd": "2b9539cb9fb4b6a25b6fe10990d89cb22c44d25bc17fe38b0782b4ab47f0a902",
+    "frontier_v13_high_marches_frontier_settlement_product_group_formation.gd": "96292f5bce4f9b24e35936ddec49656695168464f37a72906b4cdadff69d1227",
+    "frontier_v13_high_marches_frontier_settlement_product_landscape_view.gd": "ef3ce203ccaecadf339626e6222a165e08ebf162c4cd207fea6af08eb7a39a9c",
+    "frontier_v13_high_marches_frontier_settlement_product_load_witness.gd": "f7ec034dd9ec871b2b53dfc6bccd7c98cdaa9add9e5bf5dace68f8b448adf63e",
+    "frontier_v13_high_marches_frontier_settlement_product_match_witness.gd": "09e0544129b1177c7fd1d820f48d7bc2fdfb85d5d84b36d6345d79f04624539f",
+    "frontier_v13_high_marches_frontier_settlement_product_player_view.gd": "8af17173bc40a067f276674576db0744bd4aa753fee37fb48bdbe116f030d8d6",
+    "frontier_v13_high_marches_frontier_settlement_product_preview_view.gd": "2569af228396828167f2f60108ea74c2e77cb52963e14ed2e486e610446f7224",
+    "frontier_v13_high_marches_frontier_settlement_product_route_gate.gd": "bdd1d22bcd2733cee1a3b951977ce7754edc66f56b93fed6b558d1ab6a2e3296",
+    "frontier_v13_high_marches_frontier_settlement_product_save_scope.gd": "5f17fe9805168f3bdec81cc5167af97307b437b4cc4e2a1e7c511c3ba6b865d6",
+    "frontier_v13_high_marches_frontier_settlement_product_save_witness.gd": "bd8c75da447229e7cd116afc5662e63b5672367869ef378655a8b6202a73956e",
+    "frontier_v13_high_marches_frontier_settlement_product_session_witness.gd": "f4921c7f35842a449b0c1b8d261a2f9fe4c26f095b878d030fa33141f6f1dc98",
+    "frontier_v13_high_marches_frontier_settlement_product_slot.gd": "035a28b35cf297baa0e4ac851f73675f98d1e7ec50515b22ea875e5d3ad56e04",
+    "frontier_v13_high_marches_frontier_settlement_product_slot_witness.gd": "a4b349f6cd693effd5235ed8dfa210a4b17bca58475562d46b6311dcab52fea0",
+    "frontier_v13_high_marches_frontier_settlement_product_tactical_view.gd": "fba3162bc63e57e6137577d0c0442b610a3ed461ea8c9580c6c7b1bfdbf4bdb0",
+    "frontier_v13_high_marches_frontier_settlement_product_terrain.gd": "e90320b828b49bb50606a744996e9e6e9049dfb096c33fe2cb986b2df3cd0e4f",
+    "frontier_v13_high_marches_frontier_settlement_product_title.tscn": "231826edce3cb50c32f523c6dd6b2a3e91bf00a419834833f56afda173cefdec",
+    "frontier_v13_high_marches_frontier_settlement_product_title_view.gd": "5f323176fc58131e48282c131787b7e6c926ac03583ce256eba94e119a6b1f75",
+    "frontier_v13_high_marches_frontier_settlement_product_view_checkpoint.gd": "3ba6d34c6aba7e809ada63d9f75fb9f5cefac219bb422320b8fdeafbc747dfe4",
+    "frontier_v13_high_marches_frontier_settlement_product_view_witness.gd": "1e0e962ed089f750501cacfccf5eafc658eaac6ec021940d656d60c4ed542e6d",
+    "frontier_v13_high_marches_frontier_settlement_session_checkpoint.gd": "aa71250f7bdbb9afbbb895f1bbc3715598271988c0dd7e0607ba12d449a65f22",
+    "frontier_v13_high_marches_geometry_rev_b.gd": "a7dfba2fb04158f7ec75e2afe0ef1d417a09f2162bc37012b4af6466912ad103",
+    "frontier_v13_high_marches_match_checkpoint_rev_b.gd": "012b4bc4bce7be03095cc9e26c329009f2949aff983391ac8d9c1c776d3eaf1f",
+    "frontier_v13_high_marches_match_rev_b.gd": "37dd31191e21b0ee47d80732dd8d0c96bdf288ef9f55303734881d8f50afca73",
+    "frontier_v13_high_marches_pockets_plan_rev_b.gd": "7d110c06de342eef156d3bb8c7f65e9560eb6ce4e64ef4031bbc45a4191edddd",
+    "frontier_v13_high_marches_product_camera_frame.gd": "31f4e6091e20a059988586fbe198a44cc22ffa699d2e71a328022d9f3c27c3bd",
+    "frontier_v13_high_marches_product_civic_atlas.gd": "61187e3d55a7a272e2047b67cb76c68350280a6b51abcafdb0b6d2a7601fbf32",
+    "frontier_v13_high_marches_product_district_frame.gd": "45ad316db3ff0dd651d98992241543eaf7409197cc14d0457367d70d41154445",
+    "frontier_v13_high_marches_product_district_lens.gd": "80ebc5b0340c29ac81d11b2ff5000b16fb3bfca6493c43137e9622710016feb9",
+    "frontier_v13_high_marches_product_district_view.gd": "eaa95c2daad5e6613e1582d25fb8c7d16c026254504a10d299d7fb8fdb49eebd",
+    "frontier_v13_high_marches_product_field_hud_view.gd": "a38acb45632804187a7f7035b874878b886d89cf1c5908208ab9b6e9485d7cf8",
+    "frontier_v13_high_marches_product_group_formation.gd": "9c39e42ad73d290612ab81e3e5090aa1d9be75addb052e3fce2b5e2bb844befc",
+    "frontier_v13_high_marches_product_landscape_view.gd": "93a24cb97d7114b3eab947f04185f9539da14d2ad8e55e375554a36200b6b6dd",
+    "frontier_v13_high_marches_product_load_witness.gd": "c64ef2eefe966e9559f8d6c6fca085c05747882197055b091ee336eee842d92c",
+    "frontier_v13_high_marches_product_match_witness.gd": "4dee87e3b7ddc174c518726ed5cfa9fd868142ea60b4d9262e122b3c30affb0c",
+    "frontier_v13_high_marches_product_player_view.gd": "c8885d6b858669d409497d46057166985056d76435e251594c59adb99177b717",
+    "frontier_v13_high_marches_product_preview_view.gd": "7acea1bff08a7eaa79eda4a9527796a908085c63626f1c239a9c7a877bd919ca",
+    "frontier_v13_high_marches_product_route_gate.gd": "c9337707064e586dc05e47d3c129a8075825fe834c7d8864c7d63ea6f9d94ba3",
+    "frontier_v13_high_marches_product_save_scope.gd": "602ec99d92f3771bf852a84b6a4e43b67f416ef84a50539a3acd465a830b918a",
+    "frontier_v13_high_marches_product_save_witness.gd": "18b131c64673b6c1b03aba9f002b509c32c75b0a83e2d23682ec2854f6b24702",
+    "frontier_v13_high_marches_product_session_witness.gd": "22d5670d4ac619554d37a1d4b88d43856b5767c1089b40db44edeff13c985c7f",
+    "frontier_v13_high_marches_product_slot.gd": "9487ae4d09f32b237314576e8806d967474fd70b2d9670ffbc16d2e80462eed1",
+    "frontier_v13_high_marches_product_slot_witness.gd": "282281c3e711b18907bb8d137bdb32094193cd8f42b70f57d813a543f51d2ce7",
+    "frontier_v13_high_marches_product_tactical_view.gd": "a688dcf4dd90bc5d7345bd942db7e27ed5e7a731c89d321c16676f969758ec38",
+    "frontier_v13_high_marches_product_terrain.gd": "4b27e84a8c76689e7961d510b51bd0d8388fe4b7c09515890a8fe6d62078502e",
+    "frontier_v13_high_marches_product_title.tscn": "29bc0c8fb46ff8d69a8155575cfbd0f8b500f81a0800b66b5c7f59aa1c6b80eb",
+    "frontier_v13_high_marches_product_title_view.gd": "7dfbc4b2bf2fcc53e2d6deaee01910236478197510b10b24a23cb611c4a494fe",
+    "frontier_v13_high_marches_product_view_checkpoint.gd": "5972bfaab7ed75247995b9272768d6625bab83e5e457c306e2be84703b36448a",
+    "frontier_v13_high_marches_product_view_witness.gd": "1be411b1c334f1522988040bc0a2cc0a9fa652c737f490bbf8fae2f0a600b45c",
+    "frontier_v13_high_marches_roster_plan_rev_b.gd": "be07021e7d89a87d3f77d92185e571a6b7402daa66cc78cbc5fd8d7cba151904",
+    "frontier_v13_high_marches_session_checkpoint_rev_b.gd": "e042dc6fed9699a43b44a0a34bb03927e97ec8cb243627e30e4610b5e5771748",
+    "frontier_v14_civic_barracks_guard_tower.gd": "3b47a0d7d11d0a997136497129c4b598b794269d6376cc11a1584c912f6d4ce9",
+    "frontier_v14_civic_field_dossier.gd": "c033a7ff2cd544dcaf22116e1ea6c5e772a9627fe567b730918c39ff51955129",
+    "frontier_v14_civic_forest_canopy.gd": "f5bbdf9846c3be6b74bd1110bf5dcba810738573849c8a6398b953cd80641229",
+    "frontier_v14_civic_forest_dense_shell.gd": "def6f6dd4a558ae2e723f00cf4da412c30f9aa2e2b353f889d040ac2bcf102ee",
+    "frontier_v14_civic_product_atlas.gd": "6d36f7d4a4aeb455f4e1083ca6a20f89a51fdf297d9afe7c1b735b66fd014d37",
+    "frontier_v14_civic_product_camera_frame.gd": "442d1a41ec3971adc1482441e9e573eb1c032685de08f5544d83862738f2b4c6",
+    "frontier_v14_civic_product_district_contact.gd": "27d3e34ccb3c9907e5c59237a227ad4ce3aba1765a1574d1c4a0193f7e9d50e9",
+    "frontier_v14_civic_product_district_frame.gd": "17c0a1d8de7f188dc3e578bb490d2b15bc3379f7cdadfc1178c6a5b2b56af620",
+    "frontier_v14_civic_product_district_ground.gdshader": "d19079e3a8405a2a3ef9c983d766bab2113340ef291894b03da0fe850b3024af",
+    "frontier_v14_civic_product_district_lens.gd": "0b349e7c4450b1379f273359cda842f56a6d2df9c7f1b35db262d6aae371f256",
+    "frontier_v14_civic_product_district_view.gd": "de2da74888771acf2249592a68bb3df5cdc8fab968f970b0cb9dea137100d7de",
+    "frontier_v14_civic_product_field_hud_view.gd": "80b88cb11e026e22b23db11263e24ddc0f2b8bb6aa64a69b9bdb20fd8a102028",
+    "frontier_v14_civic_product_ground.gdshader": "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5",
+    "frontier_v14_civic_product_landscape_view.gd": "e44d378b904413acf65bfbb9d81d33fba3bbcfbb45c024c1ab04bbbb65f2ba70",
+    "frontier_v14_civic_product_player_view.gd": "fb6416210f0897ece6e848a86631ae41387c0c31648c97bfc18a6463f37675c2",
+    "frontier_v14_civic_product_preview_view.gd": "54f6d038db619816abb693ba42959e034dc9b49be81169480cb13011841ffa7c",
+    "frontier_v14_civic_product_route_gate.gd": "2b1be09af40f91c5bdfb81b636fa45e9e013d8d9e4f0d361a1cdd0cd4bc40e55",
+    "frontier_v14_civic_product_save_scope.gd": "a897fafba61bfd047c6b4fc4b937804898a1caf3fd6ffe65c471eb95615b3f96",
+    "frontier_v14_civic_product_slot.gd": "4ad8d49cbe14911fdfb7408ee7a432d51468d6b57996168376e128d300f64d50",
+    "frontier_v14_civic_product_tactical_view.gd": "7de94925a054527570fa65321f8660191bf0c94cbe01d348c836096b507bc010",
+    "frontier_v14_civic_product_terrain.gd": "8b4145fd074bbc2ad3cf801615badc8320393b3a7e6b2cf64471843fee51169f",
+    "frontier_v14_civic_product_title.tscn": "06286c8fad764a7ffb5d3432237efcff8e4d47b4ac8f4e99201ccc8b2cfa947e",
+    "frontier_v14_civic_product_title_view.gd": "d76b1660bad74b97bfdf9acd0f3fd10516c78d991848fd3e03004c8d057dbfea",
+    "frontier_v14_civic_product_view_checkpoint.gd": "6506470f9a275250d53ed6f10d1185c25a78b35a4d731091e23c9b58778189ce",
+    "frontier_v14_civic_scale_bounded_ai_v2.gd": "530626eaa888a7632ab0e9fcd17ff3c24d9369d1ccb440e8dbac2acbea925c3d",
+    "frontier_v14_civic_scale_geometry_v3.gd": "0aac9416c53422baeba01b26638d8bd4c176edb42c50dc2834b053f0bee5140d",
+    "frontier_v14_civic_scale_initial_template_v2.gd": "f947e43d3a7535cbddfa74f70ce395f10aade57ef9e62a9a5ccd9378bdb84b58",
+    "frontier_v14_civic_scale_match.gd": "3e165d2d827cc84f7bf6ca2913674c589bf9bdf19300e0b014aac7502ae0e478",
+    "frontier_v14_civic_scale_match_checkpoint_template_v2.gd": "6b7c7735efce2219a4d21ffd7a473a4cef8662f5d910ea714776205ddbf7b8c2",
+    "frontier_v14_civic_scale_match_v2.gd": "e3c3904dca36d26d080886b3ca81d3d36fd8bcee5c6e81adaaf1637c301e4c70",
+    "frontier_v14_civic_scale_pockets.gd": "cc94961cf9669c54a2e288665cf29e5f0edb5043bebbbc334a5f0a43d4469419",
+    "frontier_v14_civic_scale_roster.gd": "24a1c2c5e1605f5002458b30830f9c81dd13281cd650dc9145258652fd992e8f",
+    "frontier_v14_civic_scale_session_checkpoint_template_v2.gd": "5953f0fc435f3e6496ac11c8ff3840f94884193b87391498f0929f2832380d3f",
+    "frontier_v14_civic_tall_ash.gd": "0b52616973ce3dc6f00cde968752558c5dbeb0907739e738178dbd9283d48b27",
+    "frontier_v14_civic_tall_warden_v2.gd": "ed1603bf5e83ec2872887737a4a238d63697e1dee4d75c430e384b546aaa38b2",
+    "frontier_v15_civic_crossroads_barracks_guard_tower.gd": "4a64779fd4ed6a932d60a0c5cf3b4251d38d5b34f951a51f08b67f4a1241f53c",
+    "frontier_v15_civic_crossroads_bounded_ai.gd": "9ceedbd542274ff15473bdc52cdb8e052f4b5c0bb9359a41ca80ba3dc454f86c",
+    "frontier_v15_civic_crossroads_field_dossier.gd": "80990e6a27e2fc1534246a3cd7c3e45c3b725351d2c549f66afbba9fdb75602f",
+    "frontier_v15_civic_crossroads_forest_canopy.gd": "f72230b6102795b67c0bc970069ecbf8d6d56b77f2ab1a00b45fd8a222e87d6d",
+    "frontier_v15_civic_crossroads_forest_dense_shell.gd": "def6f6dd4a558ae2e723f00cf4da412c30f9aa2e2b353f889d040ac2bcf102ee",
+    "frontier_v15_civic_crossroads_geometry.gd": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1",
+    "frontier_v15_civic_crossroads_initial_template.gd": "77ccd3a965dcb91f6f1c41b0a4ac4fe9d24764e83e9482419abed6a9c3526f90",
+    "frontier_v15_civic_crossroads_match.gd": "c4a906f65e91f2bf09ac4ec6fec81ae0f187be4385506d24f63932a283b696e0",
+    "frontier_v15_civic_crossroads_match_checkpoint.gd": "96787e9832df383c0d123916c4c7afadd99200788b556673631ac711196fee15",
+    "frontier_v15_civic_crossroads_match_checkpoint_template.gd": "2558cc7176f24d936ddde278e35e95221b6befbc5f2465c7f9a51d80ed1b93c0",
+    "frontier_v15_civic_crossroads_pockets.gd": "8ab14c5aeeebca64e2d1bfe67a605326f6de1504076c4050ec66c6b368f067e3",
+    "frontier_v15_civic_crossroads_product_atlas.gd": "30b659a05aa4d23759f051d36763c77fc3763637d56ddbe1743bdcf08d5d134b",
+    "frontier_v15_civic_crossroads_product_camera_frame.gd": "af114872e37dbef3fa62864728e3caecc9e0de2d8d1122136175c9dce235b52b",
+    "frontier_v15_civic_crossroads_product_district_contact.gd": "d06fd08b61b2914b9808b223186a8568daa4a7389d6ec9e449240df1ae027850",
+    "frontier_v15_civic_crossroads_product_district_frame.gd": "22accbda43fc7c2433e7ec1ae8ed358c2d4a3067ba5aee8a0bab3ba4588da39d",
+    "frontier_v15_civic_crossroads_product_district_lens.gd": "1de287192f29566557017cb0f28cd31c9b072bec6b0e177521299a79ddd3c01f",
+    "frontier_v15_civic_crossroads_product_district_view.gd": "b2b83a17c5c73e465ea935754a82042cd6ac28fa1bdcc029ac8b9e448a9d19b1",
+    "frontier_v15_civic_crossroads_product_field_hud_view.gd": "0b9022b08664a723b052704513af6e457112112d50b09af87b49171f38a3b6c6",
+    "frontier_v15_civic_crossroads_product_landscape_view.gd": "56a5d4edd2dfd3514b65c50cd53fdeec76004217b36ab3c44b1b5abebcef2f4f",
+    "frontier_v15_civic_crossroads_product_player_view.gd": "41282d56c948118464daa51ab211b29095edbf05f2ce93f715e92aa1e5c4c5d9",
+    "frontier_v15_civic_crossroads_product_preview_view.gd": "42e5db3d64f4b0a484cdb6edc4aea9488118a3091b26c701241431ef2d561815",
+    "frontier_v15_civic_crossroads_product_route_gate.gd": "c5f35f61ad0776e5a789651624c26de44e7a243b24a346afba050b92c52f80fa",
+    "frontier_v15_civic_crossroads_product_save_scope.gd": "a8f90f421d84c92423ce0e4b27ef56c7001b9185081ec88895647ab019079174",
+    "frontier_v15_civic_crossroads_product_slot.gd": "55e0e2e63eb4529887855df0010ff1fe82c9486f8165f599d3a7ed19eff8ce3f",
+    "frontier_v15_civic_crossroads_product_tactical_view.gd": "42c1c453ae46320843d0843924ba273533cb87d8c4ebac2da10dd9cb9022159f",
+    "frontier_v15_civic_crossroads_product_terrain.gd": "4c9fec03390e15736adb4b60ed403641303ef9da4a38361a94fc952c937f47e1",
+    "frontier_v15_civic_crossroads_product_title.tscn": "b88450f6f5826f68209109d274903ff600b9f210de9ac988aea72036d6758585",
+    "frontier_v15_civic_crossroads_product_title_view.gd": "743244389879c53990d9f0f76d2eeedc4c820cb0b2b3af1d6f0e2da74c2ee802",
+    "frontier_v15_civic_crossroads_product_view_checkpoint.gd": "6aca7eea155662dfca1f7a31379548c39726376e797030e6c59d157cc191cb96",
+    "frontier_v15_civic_crossroads_roster.gd": "01449172513babf5346fbe53d7122acf74007614afa4e6bd32a8fbd3653d7d99",
+    "frontier_v15_civic_crossroads_session_checkpoint.gd": "92818c5231e5b840c5487d039c3e74918e43c215ddc1a3267bee20227d277fc0",
+    "frontier_v15_civic_crossroads_session_checkpoint_template.gd": "3a97981b48622ba4e7c586c82ffd8c4139082bbbbc5025085b0411e03b9804d4",
+    "frontier_v15_crossroads_ridge.gd": "793dd61c0d06d935af0bcea917424021ad8a188f871a6f3ec577a116262b86e1",
+    "frontier_v15_crossroads_ridge.gdshader": "d3492527d57ae3f659a7198b09c4cb6ee6068972c9a2611563915fbec4bda9a1",
+    "frontier_v16_civic_crossroads_affordable_ai.gd": "48b4f0697a7a651ae02a6b79e1ac54b3ec696116ef0f024e99f874c1a5549506",
+    "frontier_v16_civic_crossroads_affordable_session.gd": "fbe43b1aa085259c3aadd3a6c86f3fc66a3c6d4bc0dad6918943cc22a99811b6",
+    "frontier_v16_civic_crossroads_product_save_scope.gd": "1c225dea55819b2c226b2c7d895b3a6d1a9a2abd0a9cbbb3c6dd450ef2153970",
+    "frontier_v16_civic_crossroads_product_slot.gd": "a43d6f35b6ef9e89f0352b92cc7682bf680c4b6b9b195b8e8b90cdb254939844",
+    "frontier_v16_civic_crossroads_product_versions.gd": "5fcf83d8a92507007eb2daff1389c2a7f0d5e1d8aa110fc0f3e33f8f4ec4f492",
+    "frontier_v16_civic_crossroads_product_view_checkpoint.gd": "5eecc6fd2dcd1448e6962a7adf6316c34ebd5b3d752e65fe181b50250c7ed288",
+    "frontier_v16_crossroads_ash_bastion.gd": "3a5a965244d460fde20c4882bc88712149f086174b780eb8716c98fdd4922354",
+    "frontier_v16_crossroads_ash_coping_plan.gd": "215d1af87bf3b1870a8c329a0035c7bf40ba7cef79c294e8f215a199627f3095",
+    "frontier_v16_crossroads_ash_matte_cap.gdshader": "6e5944da97cffc116fcb391ca88830d6f987694f46b75423ac5ee3de41f62332",
+    "frontier_v16_crossroads_warden_gatecourt.gd": "b2ecbe0cd78c8f76a501659c8724d0dbeab922a394d3c086d2117ab7f2b245d7",
+    "frontier_v17_civic_crossroads_timber_ai.gd": "64fabe05f8ba73eb2c29432f1e9c23c493ba3bf1c26ed794e1f0992b8ff05f16",
+    "frontier_v17_civic_crossroads_timber_initial.gd": "ff252ed27ef74b397e00d98d918c54727ae4d95cad3093c3b01bebce089c4023",
+    "frontier_v17_civic_crossroads_timber_match.gd": "0067e929f598c4965dbc77e09d9e6863789622821b675683e93a796165016691",
+    "frontier_v17_civic_crossroads_timber_match_checkpoint.gd": "27767d3ef2d08cad297ef043ce502269a68fd6f694ccea203ec4c15cb01fd8b5",
+    "frontier_v17_crossroads_command_table.gd": "26a2999538ecfb91845fc8b13af617547111f6952e5bc3366806a491c97cfce2",
+    "frontier_v17_crossroads_console_geometry_proposal.gd": "5177beced58c0467eba4f4e1a7557d35db25a520a78c4e53e1d9cc1a6fa5f5f3",
+    "frontier_v18_civic_crossroads_timber_home_recall_ai.gd": "8fd9241288b902db3c348c92394de22a77d2f12da90660e4916d44f548e60a81",
+    "frontier_v19_civic_crossroads_product_geometry_scope.gd": "75b4fd6b4f30bcd20b49b18d2394ef4521f2a0614317afe3b7bb9bef70d6e067",
+    "frontier_v19_civic_crossroads_product_versions.gd": "102005e794959ea4b2cc80b5634d0e88e91269d22fb86b11c8be0dadd827ec7d",
+    "frontier_v19_civic_crossroads_timber_product_save_scope.gd": "0308e7d7ac20834cc35a171b0a81191fe5a2b99ccb92c29177042ef65060d1c7",
+    "frontier_v19_civic_crossroads_timber_product_slot.gd": "07cd960da5675d4e877444e7d2ced960373c2bb18ba441c1aa0a159fda0aed7c",
+    "frontier_v19_civic_crossroads_timber_product_view_checkpoint.gd": "d100608fd7c11b63436a1b2d3cac8c51478845aafe7e5349f35a31d3ae9c6314",
+    "frontier_v19_civic_crossroads_timber_secure_composition_ai.gd": "a15bac73c5f4d1e38b2513ee3e03d63f574a1c43e2e789d6cd754c0af9ad3004",
+    "frontier_v19_civic_crossroads_timber_secure_composition_session.gd": "54cf1b7f9cd5e7de05bafdbb1c396f96dd027f15e3a3b11638a4c62c2bcfffb5",
+    "frontier_v19_timber_gate_forecourt.gd": "49e8e3d6adcdfb037b930596fc527a2b1a1817f0aabe01e9501c1aa3fc35b5d2",
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237",
+    "frontier_v20_timber_garrison_compound.gd": "3ade5505834aec0101732e3de3e6cf7d88c52c4453597fec6db19a9aeec29cef",
+    "frontier_v21_crossroads_webgpu_bridge.gd": "6a681ab5b95933798e414f7fc2e0cc111c83b106a14832aac9f203948c42065b",
+    "frontier_v22_current_stock_art_authority.gd": "c44683ff6d177abc7790e8d4deb3e381b1eb35920f62ab81464caab85f9e0de4",
+    "frontier_v22_current_terrain_authority.gd": "2311fd8ee4201df2bbda99bdf7a074aaa7b712492234c6ac30b36c130e069194",
+    "frontier_v22_tevy_settlement_authority.gd": "5e9d349bf9d78e0aea8d196aaf7212bd81c08e59d5aaf1e2ef65561923bb0ec8",
+    "frontier_v23_crossroads_entry_title_bridge.gd": "c201b335cdf37adc30d82b0d523fa307531b5fb176fd0bfa631def042598b6ae",
+    "frontier_v23_crossroads_title_bridge.gd": "f58cdf5accaa3f201b87a502b20c1a45b01ab180e6b8a0a99bbcd2677b00a199",
+    "frontier_v23_nonwood_stock_art_authority.gd": "937b9a63abfa3dcdf6abf536623dfe2fb1d255ca321d9cc04d7e44b3bff72229",
+    "frontier_v24_external_battle_draw_budget.gd": "022696685a67be6a2f9fbf326b199c8d8b6525ceae9e55f07762d323d0ffb63d",
+    "frontier_v25_current_ash_settlement_authority.gd": "926c914c6b6138a559412cf6c586f63fc935821b151d0843662e4c37708de62d",
+    "frontier_v26_current_outpost_stock_presentation.gd": "18f7bac9376c141ca5c7ab5ead470aa7ef9553ef7ab372ff173f8ceb7bc75518",
+    "frontier_v35_civic_crossroads_food_access_geometry.gd": "f97c3de2427f2cae9d8341488608cf053cd7d4163fbaf21a3f48bca14b60faeb",
+    "frontier_v35_civic_crossroads_food_access_match.gd": "7151c1aa9cb56ab54aac88f18f0d98133063ee06ce3459913ceb6ca644845e09",
+    "frontier_v35_civic_crossroads_food_access_pockets.gd": "45d633432a6af9376a41b2edcbbc0fdff296e22dc59961d21c2c0593c462873e",
+    "frontier_v35_civic_crossroads_food_access_roster.gd": "af81e0821ba467b3832f05d06e2bde068b30dcf019ae79454159330fa3ad104c",
+    "frontier_v36_civic_crossroads_food_access_ai.gd": "e5d55c504b481840c8bdf4ac7ba81d9ddf1e1b49089db2786a60e626371b0fe4",
+    "frontier_v36_civic_crossroads_food_access_match_checkpoint.gd": "5c30c5c9896ea1a4930a50e0a72f5e2347348fa8666aa6bc0c04860a69daf160",
+    "frontier_v36_civic_crossroads_food_access_private.gd": "7e8ef3cf7fabc035619dcae2a5527e0952963d196fcb4ddefe020cba99126a6f",
+    "frontier_v36_civic_crossroads_food_access_session.gd": "29a104d2fc887c4d2482c0d425d680c9391932223ca322eb067b42b8a9e5487f",
+    "frontier_v37_food_access_legacy_slot_fence.gd": "03d270e25503ed3f277d3416995fd062c14c8c021b2cd218d5feacece2522982",
+    "frontier_v37_food_access_scope.gd": "cc8ec3d45e98afa66e864d8b7ceb3c7d98e09f9367d4cd653c9cb38c3e999e2a",
+    "frontier_v37_food_access_slot.gd": "55fe7301dc2ec510ef14718750d7823bf8cbb4ab134ba63be366adb241a2f22b",
+    "frontier_v37_food_access_title_bridge.gd": "555dbfd1eac17c55c8c5ef61da23f0c31b76d33c6b48cc2dc4221dfe0905d41f",
+    "frontier_v37_food_access_view.gd": "fc7e54b386a365da7862d1bfed83bcf89e722ac3ea28a57bcae1514716a680e0",
+    "frontier_v37_food_access_view.tscn": "b6c01cc74eb534f05c4f7bc6744bfb785831e67a1726a42b3f0f29704c3b0198",
+    "frontier_v37_food_access_view_checkpoint.gd": "5c75006c372f4b0bcf3d741cd5c92cfdbbffc273f78e62528722a8da903ee36e",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "d4ff2b68423886fb778464993f87bf66067058110038f37bfec0d12e66f0523a",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "7334a44ed8910cfa17f01a56d9756eb743392e71befc0ec2404043b8cad70fcc",
+    "frontier_v6_stationary_defense.gd": "8ff284703ea75564ee8efd85c4f6b0ac40bc5fb67b15680cc492be9cfee196c9",
+    "frontier_v6_tactical_formation.gd": "c91742977049bb23b13c042c293bb9596dd92695aad2e0ad25f83725b89b9fec",
+    "frontier_v6_timber_handoff.gd": "c65243f4790049a0c94751fcfed58b17e4496227941a54d57fbb9005d1bbf337",
+    "frontier_v6_war_council.gd": "5d270358b454129e2333f485a325ffa80809878581598f1478bafa47eb21bc0d",
+    "frontier_v7_field_command_hud.gd": "7d2e7d49c45d223f4cc7276103a005bf6d3005a5dc1eea2d6af232e61b4b0ae6",
+    "frontier_v7_match_emblem.gd": "6619a09cc848b81cb0b6a53f2457efe10b709d0c9ba3a210e844c8ff8b10237f",
+    "frontier_v7_realm_pause.gd": "99905a6ed1d910a427032a6dffca52dd31075b19b41c1c2ed9ec40dc64bc3dfa",
+    "frontier_v7_stationary_defense.gd": "4478be43539c6255712763dd557cff15f9a94b8b9d0e55f5befacb1290e5bb3e",
+    "frontier_v7_tactical_formation.gd": "bd9d1a7045b52d0f5016a0376ee18622a0586b756df8bf8bcf8884c1dae06b93",
+    "frontier_v7_timber_handoff.gd": "1c39cf201af6dc4cc52ed929c10a77a0e4f3d31e2e14b45e32c2afb48b0f2a79",
+    "frontier_v7_war_council.gd": "d1e9a8292bb1adaf7a6f86a707f57f44062ebe10ea0f5ec9afc511725dda6ba4",
+    "frontier_v8_realm_pause.gd": "f0a2963fb0b363a5caf6cb64de61a6c9ad84eeb8ac3bf7f4431b4e4d8a511534",
+    "frontier_v8_war_council.gd": "c226e1ac39fd614d7a1fc363a4e17660e3e46e652c3396bd3e667c4df0e4398d",
+    "frontier_v9_bounded_coherent_landscape_view.gd": "38c633d6de6ce4d15d83b20efc7c21aad5b8347df54fb8527da3fcaacc666ff9",
+    "frontier_v9_bounded_group_formation.gd": "495647e5d642dd32bb9d247d38819ec18450fa4cd319d6ffd28fe549a604b40a",
+    "frontier_v9_bounded_visible_combat.gd": "1fe82cc43f55522168936ef0a2880b33558131b820aa8c158ce74fabd4a862ba",
+    "frontier_v9_console_district_d_frame.gd": "d942b0ece8cbda1e969dacd5446fee92f330175e682dea5d5f49e45a9c859362",
+    "frontier_v9_console_district_d_lens.gd": "1223d6a95b2c1ab84e288bd20b561c4d81d8ec46a08ecc7796b8d1c4d96c6377",
+    "frontier_v9_console_district_d_lens_view.gd": "2ec13a97f5daee4c7cdc511c928bf28ffb90374e38c71cf441e5816b803e4b66",
+    "frontier_v9_openlands_console_view.gd": "a7ecd635f9f12bfe1ba01168684157ab573bf6041bc8f45542a67075677160d6",
+    "frontier_v9_openlands_lab.gd": "30354402ec773669c3f3f656a2a06a4c3d1924c8f20ee3e17bcd75614402d694",
+    "frontier_v9_openlands_pocket_flag_sight_match.gd": "b2c23681b183782e80d54a600f38c98e995d74e9238d95aa1ef0b862777d8e87",
+    "frontier_v9_openlands_roster_match.gd": "6eaf83df42ebf5d36b0b25f356d1ac48ea1c5ad4f2e187494316f9d0d09a48ee",
+    "frontier_v9_outer_pockets_plan.gd": "e4e727f1395232282baf284e7911b6f83e010ca681c9f49634323aed8e884d24",
+    "frontier_v9_pocket_architecture.gd": "688e11094cc6be4233f4cfb2e49f8860283a41e0b87e3dac6a3a43b9b20626b8",
+    "frontier_v9_pocket_architecture_preview.tscn": "009e0b0b66d716df27a128ff421968455cd7331e3a94eb845532206d4b9d3d92",
+    "frontier_v9_pocket_architecture_view.gd": "303f1b304ce63b68087e62b295e0962c73dafcfb664ce865d88b4541cfd2cb76",
+    "frontier_v9_pocket_bounded_haul_field_hud_view.gd": "a7ffcfdf7fe561e0218ce024e543df2b2ec445b5b69f51e12bbe8a87b9042348",
+    "frontier_v9_pocket_bounded_haul_player_view.gd": "5b0a2e4855d6f8db0f39c7361a6f93ef55493bbb3e933f015f9db2b6570449d3",
+    "frontier_v9_pocket_bounded_haul_preview_view.gd": "f941a7592902a607958234fb689876db006013d64dfe8c7595e3e51d640664b1",
+    "frontier_v9_pocket_bounded_haul_save_scope.gd": "47416ccb71ec6c8179169354cda199569019179e87f148838efcfeb8386b4a2e",
+    "frontier_v9_pocket_bounded_haul_slot.gd": "51b9c7217277ead1a939082d99e307cbb34684ea674060cebfbfb6ed0e23a4e4",
+    "frontier_v9_pocket_bounded_haul_title.tscn": "1f181c8ef943a39285d1f20a610014aa2902a4cd18ad1ae89911fe5a39508244",
+    "frontier_v9_pocket_bounded_haul_title_view.gd": "8b387c6f15ec57422c91757e8a497b360df18638ed47f6cb4b700ba17b300781",
+    "frontier_v9_pocket_bounded_haul_view_checkpoint.gd": "9f6dc252a295c8509329e392ccff56472b630cc7fb6cfb253b29e7c1102da7a4",
+    "frontier_v9_pocket_camera_frame.gd": "ac4e372261e18318bf0253e5de6f42fedcd5c1bfaa86fd7c9f7d1502f33ea0df",
+    "frontier_v9_pocket_camera_view.gd": "137b163435bba12e224060048d14eeee074445dee96ac340683e4cdd679ee3ba",
+    "frontier_v9_pocket_civic_mass.gd": "43cb5814eaf0781dbd18159c7a0cc4ce291666c521885b634bbb05ab05c0d424",
+    "frontier_v9_pocket_console_restore_base.gd": "f91c765668fcda31cff163db21edcbfbeb41948859b5f5f6653f1529008a2216",
+    "frontier_v9_pocket_flag_sight_ai.gd": "986b4627755d306f14ea7345c4aac727feb5e894e0e96bebd83e7a056d2ea158",
+    "frontier_v9_pocket_flag_sight_view.gd": "cc5e16454a3e67ef7b2ce4fc99f58b7f4911164526ebc8867d5e31932acc1d08",
+    "frontier_v9_pocket_guarded_economy_ai.gd": "812cb887fa183281eb2a5ede97ffe1594dcb2726e3584602739d38dd7c7417f2",
+    "frontier_v9_pocket_guarded_field_hud.gd": "37d7cffd673cca6cabbc0d4e7f0ef1291c54cc4ec959ca63b1433b22b733987d",
+    "frontier_v9_pocket_guarded_field_hud_view.gd": "b32e1fab203c17bb4edd47fcb13d4d98b14106ff7f91b72342130504ba15bd33",
+    "frontier_v9_pocket_guarded_player_view.gd": "93ec4e821e8909479fd7765725bb4fa7c1532c1071f0f0e15b89d095b7b0907b",
+    "frontier_v9_pocket_guarded_preview_view.gd": "284ef4b91b1bceba352bde91753c12f2b41ca6f7bc9ea6644571d8cba3ceef6d",
+    "frontier_v9_pocket_guarded_save_scope.gd": "e64b957b9d0e626b533a6adb00148b13ef8492f08cc3d2bb00e3e41d6d60442b",
+    "frontier_v9_pocket_guarded_slot.gd": "6462dacf9b860bd1ab6d8f6a65196d0c201f24cd8b6de67293e3c598133b638d",
+    "frontier_v9_pocket_guarded_title.tscn": "09e4e76768724a1bbb73ce68f6865f60cbb2950e14a132f4bd1a515dad273d2c",
+    "frontier_v9_pocket_guarded_title_view.gd": "991188e83e1ea08090348d6042a3acd1a2f0b1d62c5e09efeed4646e674071c9",
+    "frontier_v9_pocket_guarded_view_checkpoint.gd": "3cbf011afcae868c087c68a857488caac7bfc150723dad5c9d767f397c688cd2",
+    "frontier_v9_pocket_match_checkpoint.gd": "a342980226c93692c6ecde8935c0191b51bb37d295e5619fd7c9b334c42b7753",
+    "frontier_v9_pocket_opening_ready_field_hud_view.gd": "99a4fd266ec15dd41e081b07badc19f03ee34981732df5f2d8f3e27c9d8ea850",
+    "frontier_v9_pocket_opening_ready_player_view.gd": "2635476e04a6abb4f2319700fb624fcedaa48c02ffc590b602a1775ba467f122",
+    "frontier_v9_pocket_opening_ready_preview_view.gd": "aa4563c6154cf33d29c7da82fb0129d52cfd1ce2c5f8a4b72eebb18f2a791498",
+    "frontier_v9_pocket_opening_ready_save_scope.gd": "4a084a041688597c90e67738193ac72122b466252c0df769eb87ae294ab12005",
+    "frontier_v9_pocket_opening_ready_slot.gd": "20f3b0a1fd0216ddd9033c3204869862d92e8557eea04626bf1488813726f4d8",
+    "frontier_v9_pocket_opening_ready_tactical_console_view.gd": "78f2bf9dc77af9b373392c0355e07e2a1584cb6b5bb39d405ec57e317cfd9168",
+    "frontier_v9_pocket_opening_ready_title.tscn": "59bf77bad236170b3d093e243e5340d18176225166e1a16f3768841783fb5f15",
+    "frontier_v9_pocket_opening_ready_title_view.gd": "3802172acd9f7935dae56085970c37ed5933e8b934152cb44b0837161c6bc899",
+    "frontier_v9_pocket_opening_ready_view_checkpoint.gd": "6bbdf28f800f1889b5f4d4ddb71eb06c8ffb8d399e669eb5f288e7e85c9d04df",
+    "frontier_v9_pocket_opportunity_guard_ai.gd": "07fcf812bd842a0a47233448ad225212af88c62a41699bd707845691fa47c0c5",
+    "frontier_v9_pocket_opportunity_guard_typed_session_checkpoint.gd": "c6e258a1b05f20781d1ef24f87eae386826cd5271f6ece4314e64180592b1bac",
+    "frontier_v9_pocket_outer_keep.gd": "331139b030c934ed91b0b6f7c0439f7e11cda7f97c9842b3446782a0128d9f36",
+    "frontier_v9_pocket_player_pause.gd": "14008eb732bccc3e43ad9631a987fa96cf81eb09d7ac14c356c3b88163ab26dd",
+    "frontier_v9_pocket_player_save_view.gd": "290014ab4a9ff64d5f815d885a3f229447544a034df731b4fab74299a5b42a15",
+    "frontier_v9_pocket_save_preview_view.gd": "eb41f00ed592814481a7dc46a8ea2e5d84742edb0f38647c49cdbd1901d425a4",
+    "frontier_v9_pocket_save_scope.gd": "9cfa1bbb36f75c5b1fdc9221284e9abfe96e5e7d6b33c7649976177ec752a3a4",
+    "frontier_v9_pocket_session_checkpoint.gd": "acf918dc33c8c0b9034be00bf5b5b4f509b30bddd88cde79a95bf43d045b58f3",
+    "frontier_v9_pocket_slot.gd": "1c9b3dd3ec8679a3599fb5acd312315c7b2634b7284b667a6e5e069d79ae6de6",
+    "frontier_v9_pocket_tactical_console.gd": "65888008ab420dfde83608e6c3ec7c257372942b8ffda0c06156ba1ea5492484",
+    "frontier_v9_pocket_tactical_console_view.gd": "154fce0972d0448f51ecf718715b1d248d6998f13c2cedc8d93ceabacd855407",
+    "frontier_v9_pocket_title_hero_parent_exit_preview.tscn": "4da8258f50515b9bfdfac584b0768da02130c94e6935b1104f4c7ea7b3661a69",
+    "frontier_v9_pocket_title_hero_parent_exit_view.gd": "438eacf24ea40df17098725ee7d30d48f991f74e0cb54a02ca77a2fb6e45e2fb",
+    "frontier_v9_pocket_view_checkpoint.gd": "364d7f8b0d043ab4b149ff7ba665f14cc8fb1f5c020801c8707781737ff36f38",
+    "frontier_v9_r040_paid_house.gd": "53dff85b91361463bd399feb62e13f9cbaa3cdf3470b534bd7fdf826033ae1dd",
+    "frontier_v9_r041_district_finish.gd": "8f99d4f4841613f273b759cfc3331743076ae4d6f83cdc13c0fde3751359a1ad",
+    "frontier_v9_r042b_workshop_query.gd": "c61c7d25d819fa96f66929a5c255cd81668a02049017a83392fb130263b7f068",
+    "frontier_v9_r043_woodland_shell.gd": "d8d42cf6fbca8fca19e4c9acecd0184779a0705c267d5319ff9e490f4834fc8d",
+    "frontier_v9_r043e_district_contact.gd": "742cc1f01c83049b4f7ff01e4622d9ee8c7939ff7369e711fd0d7137d15b7711",
+    "frontier_v9_r043e_landscape.gdshader": "e5cd39c2b7b8e782855f8e893d443f41d76c8b1861e55b6b524b657d9f715d9f",
+    "frontier_v9_realm_pause.gd": "fab2addde078af64de0ae5af54b5a1fb70b2e8142d4665f1a01a3d7bd965825a",
+    "frontier_v9_roster_lab_match.gd": "049a282ceac7d32c8c70833f4aa4e548965cd0578974afd71352c688b9fa2d6d",
+    "frontier_v9_roster_plan.gd": "ba825bbff946282b4ddfb8711396b03a61c0fa3422aff7d240670082a5346bd7",
+    "frontier_v9_roster_preview_ai.gd": "f41b74c6e3a17ebade067883924b0207b1bd2138c043a0c987db885d3cf5001a",
+    "frontier_v9_roster_preview_view.gd": "d42dc0c4fac532244a1ff89a91c0f5a8142511d6bec5f5b432a180257edffdc2",
+    "frontier_v9_stationary_defense.gd": "98a7e4f2196bd308ca5636a80f6ea4ed25536eb9bd3506fef6e740ee4c4ed41a",
+    "frontier_v9_tactical_formation.gd": "ef18b39c5bca58b18638c4b629ce1404cbe945479ac87f08c4041a8abd8f1f73",
+    "frontier_v9_timber_handoff.gd": "f98c7de695cae587e21d8a30f66aa5efc0dc0d89236c45221b94583a6fdf3d00",
+    "frontier_v9_war_council.gd": "a89558fbdb91a59442783aad4cdf614e44afbc2645f3f43b99a97314b5ca8985",
+    "frontier_v9_woodland_volume.gd": "51c4c88a7b796026012467ab9f46cd682dfd914c1c401ae2f47dd6412b3ae011",
+    "frontier_valley_estate_gate.gd": "b90ed1ae6743eedd8a9855dc54f7e0f6f05b2a6c460e3ef6712cc2cc64da963c",
+    "frontier_village.gd": "fa5032a6e0016864e4619df7b95f35ff8ae79bde2ec78087c70a780ac4055b97",
+    "frontier_watch_coat.gd": "0785f81e04e974e031848b93f25ba87fa6a0ada4c225cef7c7c105fdf1aea3ed",
+    "frontier_watch_material.gdshader": "2de8218694f55c225a4ad75d25edbabadda3b2cd19f0055833156b8dce2342b4",
+    "frontier_workshop.gd": "9980335796d6eb6697d593975dc3da28b7b5fea5f4e51b2ffacb5c2cde4ef6ef",
+    "guard_bounded_second_haul_ai.gd": "131e7083fb0338f06c59be11a114adbb55e91c909dc8f2084df5f1394749e8c8",
+    "opening_frontier_hold_ai.gd": "bcfccff44599de47abb1c7cc73c957e5cb5d025a8a86646dcb5c7d4a188b6990",
+    "opening_ready_typed_session_checkpoint.gd": "574651feb295347a2037e06025033487fe2b09000e81a3e83032acb059d07047",
+    "probe-r35.gd": "d8b082b12664a72decb582d3f5d5ceccf9314e4416e86981f68bbb798e637b53",
+    "project.godot": "8ae82bc2604a6ce2832f5b551b71e27b8c18274efa9613806aff8b96aad474ca",
+    "proof-r35.gd": "a947c1835d9477e1fdfc6c4214785a2b09b2db67d434208f16f7a9f80a7ae191",
+    "proof_r48_timber_worker_spacing.gd": "f8742872d74c548e9353a9ad769bd33f55f1d3d15632a77e3959058ed29ea397",
+    "proof_r49_timber_native_traffic.gd": "8be7c4541d45453b8925321c86fb69260e64f2ae53a38f64e5420580b0b180e2",
+    "proof_r50_timber_reserved_contacts.gd": "07d859bc609ab3f89b00190a1c817a8df0b3508857a066310dc80800578a0c3a",
+    "proof_r51_spacing_native_route.gd": "ef4e89757730812986e679703bb6abaa3cfc361918d662573bedb0630eb5b225",
+    "proof_r55_spacing_three_native.gd": "9ce4c2613afd7e3cff0b7b29668a985b5ebabcf72ed3beb5fc89785c60b4fcd6",
+    "proof_r62_native_lease.gd": "d4d3275d94924ce0d795f0e3b06ff81bb0cd65fa58920a996c97d78feaa61e05",
+    "prototype.gd": "ff03bb8f5033dc1c10da95164edfa5ae3c26eebec16d1ad442862b0adf64d9da",
+    "prototype.tscn": "eed6a9cd8a446a05f17ce9e618c2fb48f1d3df181c8f5279ca63682d9be71477",
+    "r35_native_food_access_proof.gd": "a947c1835d9477e1fdfc6c4214785a2b09b2db67d434208f16f7a9f80a7ae191",
+    "r36_native_food_access_session_proof.gd": "67d8472cb14a172328919b41f61a58de53eaf3d1d6b4b809367c03b6b6facdca",
+    "r37_native_food_access_route_proof.gd": "a8ad2dbc321583becca3abc855276bf49a8466062a10a21e01a95bd8b290f68f",
+    "r39_six_bridge_proof.gd": "4d6b45790aec9c6ce29e71bef86599093c45f511388d19e2cd082b1e6aa50d02",
+    "r3_frozen/frontier_charter_planner.gd": "48eccad88dcee61c4f2372c6c2214e152b9dd81c25784a86a7d6acbbad05f46f",
+    "r3_frozen/frontier_conquest_ai.gd": "30283eeb67e40206e7658ea22a38811fa170f7e4e9350f98c2f0181704fbb565",
+    "r3_frozen/frontier_map_layout.gd": "4cfa17c79424436bff5a3334aa5560227904d83b85faa478d31dac364d2f611e",
+    "r3_frozen/frontier_match_checkpoint.gd": "26c853d1a9d407a43d4250d2563224500e4c01e426997cf75391ca0df9db3e87",
+    "r3_frozen/frontier_realm_ai.gd": "b188b5726e2bc6b8a3dccd6298298e545dabe5b2900efb9226b86c087ee26057",
+    "r3_frozen/frontier_realm_charter_easy_ai.gd": "14bc7eb5cf7959aebcd91713225cfc9f62b336451f163d6cef0e997a79cbebf8",
+    "r3_frozen/frontier_realm_charter_normal_conservative.gd": "7049bf1ff60f234aa49d3ef16bbbca1dcc4c0e20e5153d1cdec4a53692340432",
+    "r3_frozen/frontier_realm_easy_ai.gd": "98481ef529d4602b3f2967676b519e567a333223bca945accb30be96f5d77eb5",
+    "r3_frozen/frontier_realm_view_checkpoint.gd": "3142d189dd354325ddbfd324198bcb15374dab843e49da4cbefbfbf9dad4b7e8",
+    "r3_frozen/frontier_session_checkpoint.gd": "e7591862ca0e0310087c8130ab3716c650e777b21f858faf0b723e9ffb3930fb",
+    "r3_frozen/frontier_team_ai.gd": "8859dd2c8b98842444a1f832fe9b9f0f75759d1e8b18fec2ea9ee727d774062b",
+    "r3_frozen/frontier_team_match.gd": "91fb6850c3dff881eeb00f99619ce713d0be2a983477d0f8baec7fb64b79c813",
+    "r3_frozen/frontier_team_role_occupancy.gd": "0a735fb54b0347bf51494c81ca9e4ce69c35141746cc49c537c79e6ab457ed9d",
+    "r3_frozen/r3_frozen/frontier_charter_planner.gd": "48eccad88dcee61c4f2372c6c2214e152b9dd81c25784a86a7d6acbbad05f46f",
+    "r3_frozen/r3_frozen/frontier_conquest_ai.gd": "30283eeb67e40206e7658ea22a38811fa170f7e4e9350f98c2f0181704fbb565",
+    "r3_frozen/r3_frozen/frontier_map_layout.gd": "4cfa17c79424436bff5a3334aa5560227904d83b85faa478d31dac364d2f611e",
+    "r3_frozen/r3_frozen/frontier_match_checkpoint.gd": "26c853d1a9d407a43d4250d2563224500e4c01e426997cf75391ca0df9db3e87",
+    "r3_frozen/r3_frozen/frontier_realm_ai.gd": "b188b5726e2bc6b8a3dccd6298298e545dabe5b2900efb9226b86c087ee26057",
+    "r3_frozen/r3_frozen/frontier_realm_charter_easy_ai.gd": "14bc7eb5cf7959aebcd91713225cfc9f62b336451f163d6cef0e997a79cbebf8",
+    "r3_frozen/r3_frozen/frontier_realm_charter_normal_conservative.gd": "7049bf1ff60f234aa49d3ef16bbbca1dcc4c0e20e5153d1cdec4a53692340432",
+    "r3_frozen/r3_frozen/frontier_realm_easy_ai.gd": "98481ef529d4602b3f2967676b519e567a333223bca945accb30be96f5d77eb5",
+    "r3_frozen/r3_frozen/frontier_realm_view_checkpoint.gd": "3142d189dd354325ddbfd324198bcb15374dab843e49da4cbefbfbf9dad4b7e8",
+    "r3_frozen/r3_frozen/frontier_session_checkpoint.gd": "e7591862ca0e0310087c8130ab3716c650e777b21f858faf0b723e9ffb3930fb",
+    "r3_frozen/r3_frozen/frontier_team_ai.gd": "8859dd2c8b98842444a1f832fe9b9f0f75759d1e8b18fec2ea9ee727d774062b",
+    "r3_frozen/r3_frozen/frontier_team_match.gd": "91fb6850c3dff881eeb00f99619ce713d0be2a983477d0f8baec7fb64b79c813",
+    "r3_frozen/r3_frozen/frontier_team_role_occupancy.gd": "0a735fb54b0347bf51494c81ca9e4ce69c35141746cc49c537c79e6ab457ed9d",
+    "realm.gd": "742f86f0771b385f4de4523a2a9ce1430c2995d34aebf4283a939d138359071f",
+    "realm.tscn": "a7bc42a09c396729b68b3403cc533f3c3b28cf0ef302f08516078f4a858d9a55",
+    "realm_terrain.gdshader": "7b835fbcaada27b79d5eda4888645b62816ba427c433769cbe3ccc9b9f24f023",
+    "skirmish.gd": "f295b4fb04792244a384e6cb1a093dc7c71d89b02fc36e8ae8a93ecf8e3bfb85"
+  },
+  "archive_only_omit": {
+    "art/native-r82-environment/grass_path_2_nor_gl_derived_1k.png.bin": {
+      "bytes": 1996574,
+      "sha256": "a1225243fbb67d244bf36ab8493c7a961dfbe9f7461f5c3bdd8abf0685d86b12"
+    },
+    "art/native-r82-environment/leafy_grass_nor_gl_derived_1k.png.bin": {
+      "bytes": 2628644,
+      "sha256": "c8591f9b01112d33c9227d62ec2a9d0cfccdb08bc7e24c204031d9456c14e957"
+    },
+    "art/native-r95-lead/cologne-lead-photo-diff-2048.png.bin": {
+      "bytes": 4574003,
+      "sha256": "76381656476ede2a9b31e58c8c260871e8e8ca9eb776176788c78d1715d5193d"
+    },
+    "art/native-r95-lead/tevy-castle-lead-lod0-arm-256.png.bin": {
+      "bytes": 54495,
+      "sha256": "d091f953bd05d916fe52d19b6c50d52e2f85f67faba69afe8e5383140c02ed85"
+    },
+    "art/native-r95-lead/tevy-castle-lead-lod0-diff-256.png.bin": {
+      "bytes": 14153,
+      "sha256": "bda7221655e3165a74bbb2c55b6a571cdb8627e6f5090be4aacff680b878e584"
+    },
+    "art/native-r95-lead/tevy-castle-lead-lod0-normal-256.png.bin": {
+      "bytes": 42203,
+      "sha256": "caf7fb55f9716b2ac3d1653f20336bffd7fbc89f3e35fe14f0d0749ed0c1684f"
+    },
+    "art/native-r96-forest/pine-leaf-rgba8-full-mips.bin": {
+      "bytes": 5592404,
+      "sha256": "83857c42ea45b05839905c33272305342774ec4d03dd86fbb96f764eaf580f04"
+    }
+  },
+  "bounded_dynamic_path_owner_sha256": {
+    "frontier_r118_four_manual_slot.gd": "1e27bdd0a31823a4b7ebf55ac1b5215da696b0bb4e581d7b2ebee9424c9f024c",
+    "frontier_r118_four_view_checkpoint.gd": "52de9a67038b14047f5b0ab2e365f563a70d78c49a1a3504a92cfc880a24dff4",
+    "frontier_r121_native_match_router.gd": "b1663f57f9c48bd73df7baffbfd30ad292ea755d2894d7720b0354b65335eb42",
+    "frontier_r142_six_materials.gd": "928243b31afd1e0e426dae9c4cab0a60a30069d326d0bbea67e725791fc15a3e",
+    "frontier_r67_duel_product_materials.gd": "f72fe7f7492657c422791025867c38f20c6e3e0468959af60646f9b8b71f41b1",
+    "frontier_r82_native_architecture.gd": "b1b81ad2664ae33ffe080dbf31dfb7ce29202d55ff046911257304e3ec045bf5",
+    "frontier_r82_native_environment.gd": "6b0bc8b5c971cdc6a7c7a78d081edfd1199db767ddd3c3cbe69389081399f17c",
+    "frontier_r93_pine_photo_detail.gd": "af6953fa5cc3a7b0ed80b7124d4970c1baf53187487e9387ac892f0541de5ce8",
+    "frontier_r95_native_lead_roof.gd": "168deb29d342a940abf215d15a06f80cca4f87e4a115d1fa2cac90024edac1e9"
+  },
+  "candidate_name_matches_in_runtime_source": {
+    "art/native-r82-environment/grass_path_2_nor_gl_derived_1k.png.bin": [],
+    "art/native-r82-environment/leafy_grass_nor_gl_derived_1k.png.bin": [],
+    "art/native-r95-lead/cologne-lead-photo-diff-2048.png.bin": [],
+    "art/native-r95-lead/tevy-castle-lead-lod0-arm-256.png.bin": [],
+    "art/native-r95-lead/tevy-castle-lead-lod0-diff-256.png.bin": [],
+    "art/native-r95-lead/tevy-castle-lead-lod0-normal-256.png.bin": [],
+    "art/native-r96-forest/pine-leaf-rgba8-full-mips.bin": []
+  },
+  "current_raw_bin_count_expected": 59,
+  "expected_archive_filter_preset_sha256": "ac11b9b3a757b5aedc34b7b3d88ceef567416153b06fd9311fc6b250fde30150",
+  "gzip_live_serving_unmeasured": true,
+  "import_sha256": "324eb90365614678b4177a807deefca0df411d12d81c5a9ce07fc711275ae59b",
+  "packed_entry_count_expected": 2493,
+  "potential_duplicate_payload_bytes_not_removed": 15375917,
+  "potential_removed_payload_bytes": 14902476,
+  "prior_pack_bytes": 245943428,
+  "prior_pack_entries": 2500,
+  "prior_pack_sha256": "f9da155ef6ac80c46b41beab88481f232efe87650a678b470e57647741146121",
+  "public": false,
+  "raw_file_and_directory_api_callsites": [
+    [
+      "frontier_r102_private_civic_precinct.gd",
+      53,
+      "var bytes:=FileAccess.get_file_as_bytes(FOLDER+p.file)"
+    ],
+    [
+      "frontier_r102_private_civic_precinct.gd",
+      54,
+      "if bytes.size()!=p.bytes or FileAccess.get_sha256(FOLDER+p.file)!=p.sha:return false"
+    ],
+    [
+      "frontier_r106_native_cobblestone.gd",
+      54,
+      "var raw:=FileAccess.get_file_as_bytes(path)"
+    ],
+    [
+      "frontier_r106_native_cobblestone.gd",
+      55,
+      "if raw.size()!=pin.bytes or FileAccess.get_sha256(path)!=pin.sha:return false"
+    ],
+    [
+      "frontier_r118_four_manual_slot.gd",
+      36,
+      "if not DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(DIRECTORY)):return {\"ok\":true,\"ids\":[]}"
+    ],
+    [
+      "frontier_r118_four_manual_slot.gd",
+      37,
+      "var dir:=DirAccess.open(DIRECTORY)"
+    ],
+    [
+      "frontier_r118_four_manual_slot.gd",
+      50,
+      "if not FileAccess.file_exists(_path(id)):return {\"ok\":true,\"found\":false,\"text\":\"\"}"
+    ],
+    [
+      "frontier_r118_four_manual_slot.gd",
+      51,
+      "var f:=FileAccess.open(_path(id),FileAccess.READ)"
+    ],
+    [
+      "frontier_r118_four_manual_slot.gd",
+      78,
+      "if DirAccess.make_dir_recursive_absolute(dir_path)!=OK and not DirAccess.dir_exists_absolute(dir_path):return fail(\"storage_unavailable\")"
+    ],
+    [
+      "frontier_r118_four_manual_slot.gd",
+      80,
+      "if FileAccess.file_exists(final_path) or FileAccess.file_exists(temp):return fail(\"storage_exists\")"
+    ],
+    [
+      "frontier_r118_four_manual_slot.gd",
+      81,
+      "var f:=FileAccess.open(temp,FileAccess.WRITE)"
+    ],
+    [
+      "frontier_r118_four_manual_slot.gd",
+      84,
+      "if err!=OK or FileAccess.get_file_as_string(temp)!=stored or FileAccess.file_exists(final_path):return fail(\"storage_write\")"
+    ],
+    [
+      "frontier_r118_four_manual_slot.gd",
+      85,
+      "if DirAccess.rename_absolute(ProjectSettings.globalize_path(temp),ProjectSettings.globalize_path(final_path))!=OK:return fail(\"storage_write\")"
+    ],
+    [
+      "frontier_r121_paid_forge_art.gd",
+      92,
+      "var raw:=FileAccess.get_file_as_bytes(path)"
+    ],
+    [
+      "frontier_r121_paid_forge_art.gd",
+      93,
+      "if raw.size()!=p[4] or FileAccess.get_sha256(path)!=p[2]:return false"
+    ],
+    [
+      "frontier_r122_native_ore_detail.gd",
+      39,
+      "var raw:=FileAccess.get_file_as_bytes(path)"
+    ],
+    [
+      "frontier_r122_native_ore_detail.gd",
+      40,
+      "if raw.size()!=pin.bytes or FileAccess.get_sha256(path)!=pin.sha:return false"
+    ],
+    [
+      "frontier_r130_native_armored_spear.gd",
+      84,
+      "var bytes:=FileAccess.get_file_as_bytes(RAW)"
+    ],
+    [
+      "frontier_r130_native_armored_spear.gd",
+      85,
+      "if bytes.size()!=870576 or FileAccess.get_sha256(RAW)!=RAW_SHA or bytes.slice(0,8).get_string_from_ascii()!=\"VCRIG130\" or bytes.decode_u32(8)!=VERTICES or bytes.decode_u32(12)!=TEXTURED*3 or bytes.decode_u32(16)!=CONSTANT_UV*3:"
+    ],
+    [
+      "frontier_r133_armored_leather.gd",
+      34,
+      "var bytes:=FileAccess.get_file_as_bytes(pin.path)"
+    ],
+    [
+      "frontier_r133_armored_leather.gd",
+      35,
+      "if bytes.size()!=pin.bytes or FileAccess.get_sha256(pin.path)!=pin.sha:return false"
+    ],
+    [
+      "frontier_r140_armored_chainmail.gd",
+      37,
+      "var bytes:=FileAccess.get_file_as_bytes(path)"
+    ],
+    [
+      "frontier_r140_armored_chainmail.gd",
+      38,
+      "if bytes.size()!=pin.bytes or FileAccess.get_sha256(path)!=pin.sha:return false"
+    ],
+    [
+      "frontier_r142_six_ground_atlas.gd",
+      14,
+      "if FileAccess.get_sha256(SOURCE)!=ParallelMap.MANIFEST_SHA:return"
+    ],
+    [
+      "frontier_r142_six_ground_atlas.gd",
+      15,
+      "var raw:Variant=JSON.parse_string(FileAccess.get_file_as_string(SOURCE))"
+    ],
+    [
+      "frontier_r142_six_materials.gd",
+      29,
+      "var raw:=FileAccess.get_file_as_bytes(pin.path)"
+    ],
+    [
+      "frontier_r142_six_materials.gd",
+      30,
+      "if raw.size()!=pin.bytes or FileAccess.get_sha256(pin.path)!=pin.sha:return null"
+    ],
+    [
+      "frontier_r145_armored_woven.gd",
+      28,
+      "var bytes:=FileAccess.get_file_as_bytes(pin.path)"
+    ],
+    [
+      "frontier_r145_armored_woven.gd",
+      29,
+      "if bytes.size()!=pin.bytes or FileAccess.get_sha256(pin.path)!=pin.sha:return false"
+    ],
+    [
+      "frontier_r159_native_archer_wool.gd",
+      44,
+      "var bytes:=FileAccess.get_file_as_bytes(path)"
+    ],
+    [
+      "frontier_r159_native_archer_wool.gd",
+      45,
+      "if bytes.size()!=pin.bytes or FileAccess.get_sha256(path)!=pin.sha:return false"
+    ],
+    [
+      "frontier_r159_native_archer_wool.gd",
+      134,
+      "if FileAccess.get_sha256(SOURCE)!=SOURCE_SHA or FileAccess.get_sha256(ATLAS)!=ATLAS_SHA or ShaderSource.code.sha256_text()!=SHADER_SHA:return {}"
+    ],
+    [
+      "frontier_r67_duel_product_materials.gd",
+      37,
+      "var raw:PackedByteArray=FileAccess.get_file_as_bytes(path)"
+    ],
+    [
+      "frontier_r67_duel_product_materials.gd",
+      38,
+      "if raw.size()!=pin.bytes or FileAccess.get_sha256(path)!=pin.sha:return null"
+    ],
+    [
+      "frontier_r70_native_four_hd.gd",
+      28,
+      "var raw:=FileAccess.get_file_as_bytes(path)"
+    ],
+    [
+      "frontier_r70_native_four_hd.gd",
+      29,
+      "if raw.size()!=pin.bytes or FileAccess.get_sha256(path)!=pin.sha:return null"
+    ],
+    [
+      "frontier_r82_native_architecture.gd",
+      49,
+      "var raw:=FileAccess.get_file_as_bytes(path)"
+    ],
+    [
+      "frontier_r82_native_architecture.gd",
+      50,
+      "if raw.size()!=pin.bytes or FileAccess.get_sha256(path)!=pin.sha:"
+    ],
+    [
+      "frontier_r82_native_architecture.gd",
+      142,
+      "if r109_house_source_state==0:r109_house_source_state=1 if FileAccess.get_sha256(R109_HOUSE_SOURCE)==R109_HOUSE_SHA else -1"
+    ],
+    [
+      "frontier_r82_native_environment.gd",
+      77,
+      "var path:String=ROOT+source.file;var bytes:=FileAccess.get_file_as_bytes(path)"
+    ],
+    [
+      "frontier_r82_native_environment.gd",
+      78,
+      "if bytes.size()!=source.bytes or FileAccess.get_sha256(path)!=source.sha:return null"
+    ],
+    [
+      "frontier_r82_native_environment.gd",
+      164,
+      "forest_load_compressed=FileAccess.get_file_as_bytes(path)"
+    ],
+    [
+      "frontier_r82_native_environment.gd",
+      168,
+      "forest_load_raw=forest_load_compressed.decompress(int(pin.raw_bytes),FileAccess.COMPRESSION_ZSTD)"
+    ],
+    [
+      "frontier_r83_duel_detailed_keep.gd",
+      96,
+      "var raw:=FileAccess.get_file_as_bytes(path)"
+    ],
+    [
+      "frontier_r83_duel_detailed_keep.gd",
+      97,
+      "if raw.size()!=pin.bytes or FileAccess.get_sha256(path)!=pin.sha:return null"
+    ],
+    [
+      "frontier_r83_native_worker_detail.gd",
+      118,
+      "var raw:=FileAccess.get_file_as_bytes(path)"
+    ],
+    [
+      "frontier_r83_native_worker_detail.gd",
+      119,
+      "if raw.size()!=p.bytes or FileAccess.get_sha256(path)!=p.sha:error=\"cloth source SHA mismatch\";return false"
+    ],
+    [
+      "frontier_r83_native_worker_detail.gd",
+      250,
+      "var raw:=FileAccess.get_file_as_bytes(path)"
+    ],
+    [
+      "frontier_r83_native_worker_detail.gd",
+      251,
+      "if raw.size()!=pin.bytes or FileAccess.get_sha256(path)!=pin.sha:return false"
+    ],
+    [
+      "frontier_r93_pine_photo_detail.gd",
+      7,
+      "if not FileAccess.file_exists(path):return null"
+    ],
+    [
+      "frontier_r93_pine_photo_detail.gd",
+      8,
+      "var bytes:=FileAccess.get_file_as_bytes(path)"
+    ],
+    [
+      "frontier_realm_legacy_r3_reader.gd",
+      30,
+      "if not FileAccess.file_exists(OLD_PATH):return {\"ok\":true,\"text\":\"\"}"
+    ],
+    [
+      "frontier_realm_legacy_r3_reader.gd",
+      31,
+      "var file:=FileAccess.open(OLD_PATH,FileAccess.READ)"
+    ],
+    [
+      "frontier_realm_lobby_map_preview.gd",
+      84,
+      "if FileAccess.file_exists(pair[0]):"
+    ],
+    [
+      "frontier_realm_lobby_map_preview.gd",
+      85,
+      "var digest:=FileAccess.get_sha256(pair[0])"
+    ],
+    [
+      "frontier_realm_lobby_map_preview.gd",
+      121,
+      "var rgb:=Marshalls.base64_to_raw(row.compressed_rgb).decompress(raster.x*raster.y*3,FileAccess.COMPRESSION_DEFLATE)"
+    ],
+    [
+      "frontier_realm_save_slot.gd",
+      26,
+      "var packed:=raw.compress(FileAccess.COMPRESSION_DEFLATE)"
+    ],
+    [
+      "frontier_realm_save_slot.gd",
+      45,
+      "var raw:=zipped.decompress(int(j.bytes),FileAccess.COMPRESSION_DEFLATE)"
+    ],
+    [
+      "frontier_realm_save_slot.gd",
+      70,
+      "if not FileAccess.file_exists(slot_path()):return {\"ok\":true,\"text\":\"\"}"
+    ],
+    [
+      "frontier_realm_save_slot.gd",
+      71,
+      "var file:=FileAccess.open(slot_path(),FileAccess.READ)"
+    ],
+    [
+      "frontier_realm_save_slot.gd",
+      100,
+      "var temp:=FileAccess.open(slot_tmp(),FileAccess.WRITE)"
+    ],
+    [
+      "frontier_realm_save_slot.gd",
+      104,
+      "if error!=OK or FileAccess.get_file_as_string(slot_tmp())!=stored:return {\"ok\":false,\"error\":\"storage_write\"}"
+    ],
+    [
+      "frontier_realm_save_slot.gd",
+      106,
+      "var moved:=DirAccess.rename_absolute(ProjectSettings.globalize_path(slot_tmp()),ProjectSettings.globalize_path(slot_path()))"
+    ],
+    [
+      "frontier_realm_title.gd",
+      77,
+      "elif FileAccess.file_exists(slot.slot_path()):return true"
+    ],
+    [
+      "frontier_realm_title.gd",
+      484,
+      "body.text=FileAccess.get_file_as_string(\"res://art/REALM-THIRD-PARTY-NOTICES.txt\")"
+    ],
+    [
+      "frontier_v10_regional_initial_template.gd",
+      418,
+      "var raw:=packed.decompress(pin.size,FileAccess.COMPRESSION_DEFLATE)"
+    ],
+    [
+      "frontier_v14_civic_scale_initial_template_v2.gd",
+      455,
+      "var raw:=packed.decompress(pin.size,FileAccess.COMPRESSION_DEFLATE)"
+    ],
+    [
+      "frontier_v15_civic_crossroads_initial_template.gd",
+      493,
+      "var raw:=packed.decompress(pin.size,FileAccess.COMPRESSION_DEFLATE)"
+    ],
+    [
+      "frontier_v45_civic_parallel_fronts_geometry_candidate.gd",
+      62,
+      "var source:=FileAccess.get_file_as_string(path)"
+    ],
+    [
+      "r37_native_food_access_route_proof.gd",
+      32,
+      "if not check(not FileAccess.file_exists(Slot.new().slot_path()),\"fresh private slot sandbox\"):finish();return"
+    ],
+    [
+      "r37_native_food_access_route_proof.gd",
+      35,
+      "var f:=FileAccess.open(old.slot_path(),FileAccess.WRITE);f.store_string(\"old-slot-sentinel-r37\");f.close()"
+    ],
+    [
+      "r37_native_food_access_route_proof.gd",
+      36,
+      "var old_hash:=FileAccess.get_sha256(old.slot_path())"
+    ],
+    [
+      "r37_native_food_access_route_proof.gd",
+      71,
+      "check(v.pause_ui.pending_action==\"save\" and not FileAccess.file_exists(Slot.new().slot_path()),\"manual confirmation before writing\")"
+    ],
+    [
+      "r37_native_food_access_route_proof.gd",
+      79,
+      "receipt[\"save\"]={\"sha\":v.last_save.sha,\"bytes\":raw.text.to_utf8_buffer().size(),\"stored_file_bytes\":FileAccess.get_file_as_string(Slot.new().slot_path()).to_utf8_buffer().size()}"
+    ],
+    [
+      "r37_native_food_access_route_proof.gd",
+      104,
+      "check(FileAccess.get_sha256(old.slot_path())==old_hash,\"old isolated slot bytes unchanged\")"
+    ],
+    [
+      "r37_native_food_access_route_proof.gd",
+      111,
+      "receipt[\"resumed\"]={\"tick\":v.sim.ticks,\"players\":v.sim.players.size(),\"model_id\":v.sim.get_instance_id(),\"bot_id\":v.bots.get_instance_id(),\"old_slot_unchanged\":FileAccess.get_sha256(old.slot_path())==old_hash}"
+    ],
+    [
+      "r39_six_bridge_proof.gd",
+      68,
+      "var f:=FileAccess.open(\"user://r39-six-opening-packet.json\",FileAccess.WRITE)"
+    ]
+  ],
+  "schema": "vc-r172-private-export-archive-only-plan/1",
+  "source_manifest_sha256": "33820ee682cfad6490d1df374b9a76ff36487d100cebbb6313da7613e7a5163f",
+  "source_sha256": "0bcfb030a8818e59682b6e85a6809533f20834f78a48de3f943ea0c29677ebe0"
+}

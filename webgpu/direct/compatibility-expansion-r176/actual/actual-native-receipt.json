@@ -1,0 +1,1568 @@
+{
+  "actual": {
+    "actual_all_seat_growth": false,
+    "actual_continuity_pass": false,
+    "actual_first_ordinary_gate_counts_by_seat": {
+      "1": {
+        "civic_age_transition": 43,
+        "minimum_field_or_guard_cover": 262
+      },
+      "2": {
+        "actual_recruit_queue_active": 1,
+        "civic_age_transition": 43,
+        "eligible": 4,
+        "existing_idle_home_worker_priority": 2,
+        "minimum_field_or_guard_cover": 245,
+        "no_sustainable_spare_home_work": 6,
+        "visible_counter_or_pressure": 5
+      },
+      "3": {
+        "actual_recruit_queue_active": 4,
+        "actual_worker_queue_active": 10,
+        "civic_age_transition": 50,
+        "eligible": 1,
+        "minimum_field_or_guard_cover": 134,
+        "no_sustainable_spare_home_work": 32,
+        "visible_counter_or_pressure": 15
+      },
+      "4": {
+        "actual_recruit_queue_active": 24,
+        "actual_worker_queue_active": 11,
+        "civic_age_transition": 49,
+        "eligible": 1,
+        "minimum_field_or_guard_cover": 67,
+        "no_sustainable_spare_home_work": 79,
+        "visible_counter_or_pressure": 32
+      },
+      "5": {
+        "actual_recruit_queue_active": 9,
+        "actual_worker_queue_active": 2,
+        "civic_age_transition": 49,
+        "existing_idle_home_worker_priority": 4,
+        "minimum_field_or_guard_cover": 119,
+        "no_sustainable_spare_home_work": 24,
+        "visible_counter_or_pressure": 8
+      }
+    },
+    "actual_first_ordinary_gate_latest_by_seat": {
+      "1": {
+        "active_expedition": false,
+        "actual_protected_guard_ids": [],
+        "age": 3,
+        "bank": [
+          100,
+          27,
+          90
+        ],
+        "facility": 0,
+        "field": 1,
+        "full_army_path": false,
+        "kind": "spear",
+        "native_force": {
+          "armour": 1,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "native_worker_ready": 0,
+        "reason": "minimum_field_or_guard_cover",
+        "unreserved_field": 1,
+        "visible_enemy": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "visible_enemy_field": 0
+      },
+      "2": {
+        "active_expedition": false,
+        "actual_protected_guard_ids": [],
+        "age": 3,
+        "bank": [
+          250,
+          44,
+          122
+        ],
+        "facility": 1,
+        "field": 2,
+        "full_army_path": false,
+        "kind": "bow",
+        "native_force": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 2
+        },
+        "native_worker_ready": 0,
+        "reason": "minimum_field_or_guard_cover",
+        "unreserved_field": 2,
+        "visible_enemy": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "visible_enemy_field": 0
+      },
+      "3": {
+        "active_expedition": true,
+        "actual_budget": [
+          0,
+          0,
+          0
+        ],
+        "actual_protected_guard_ids": [
+          92
+        ],
+        "age": 3,
+        "bank": [
+          455,
+          34,
+          164
+        ],
+        "current_civic_reserve": "",
+        "facility": 2,
+        "field": 5,
+        "full_army_path": false,
+        "kind": "bow",
+        "native_force": {
+          "armour": 0,
+          "bow": 1,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 4
+        },
+        "native_worker_ready": 0,
+        "reason": "actual_recruit_queue_active",
+        "unreserved_field": 4,
+        "visible_enemy": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "visible_enemy_field": 0
+      },
+      "4": {
+        "active_expedition": false,
+        "actual_budget": [
+          0,
+          0,
+          0
+        ],
+        "actual_protected_guard_ids": [
+          76
+        ],
+        "age": 3,
+        "bank": [
+          533,
+          43,
+          126
+        ],
+        "capacity": 12,
+        "current_civic_reserve": "",
+        "facility": 3,
+        "field": 8,
+        "full_army_path": false,
+        "kind": "spear",
+        "material_slots": [
+          0,
+          0,
+          0
+        ],
+        "native_force": {
+          "armour": 0,
+          "bow": 4,
+          "horse": 0,
+          "siege_crew": 1,
+          "spear": 4
+        },
+        "native_worker_ready": 0,
+        "population": 9,
+        "reason": "no_sustainable_spare_home_work",
+        "spare_visible_nodes": 0,
+        "target": 3,
+        "unreserved_field": 7,
+        "visible_enemy": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "visible_enemy_field": 0,
+        "work_active": 3,
+        "work_slots": 3
+      },
+      "5": {
+        "active_expedition": false,
+        "actual_budget": [
+          0,
+          0,
+          0
+        ],
+        "actual_protected_guard_ids": [
+          87
+        ],
+        "age": 3,
+        "bank": [
+          634,
+          33,
+          134
+        ],
+        "capacity": 12,
+        "current_civic_reserve": "",
+        "facility": 4,
+        "field": 6,
+        "full_army_path": false,
+        "kind": "spear",
+        "material_slots": [
+          0,
+          0,
+          0
+        ],
+        "native_force": {
+          "armour": 0,
+          "bow": 3,
+          "horse": 0,
+          "siege_crew": 1,
+          "spear": 3
+        },
+        "native_worker_ready": 0,
+        "population": 8,
+        "reason": "no_sustainable_spare_home_work",
+        "spare_visible_nodes": 0,
+        "target": 2,
+        "unreserved_field": 5,
+        "visible_enemy": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "visible_enemy_field": 0,
+        "work_active": 2,
+        "work_slots": 2
+      }
+    },
+    "actual_growth_events": [
+      {
+        "action": "employment",
+        "bank": [
+          123,
+          40,
+          194
+        ],
+        "native_job": 40,
+        "native_mode": "gather",
+        "node": 40,
+        "seat": 4,
+        "tick": 1483,
+        "worker": 37
+      },
+      {
+        "action": "employment",
+        "bank": [
+          111,
+          8,
+          194
+        ],
+        "native_job": 20,
+        "native_mode": "gather",
+        "node": 20,
+        "seat": 2,
+        "tick": 1496,
+        "worker": 19
+      },
+      {
+        "action": "employment",
+        "bank": [
+          131,
+          40,
+          194
+        ],
+        "native_job": 40,
+        "native_mode": "gather",
+        "node": 40,
+        "seat": 4,
+        "tick": 1535,
+        "worker": 43
+      },
+      {
+        "action": "employment",
+        "bank": [
+          119,
+          8,
+          194
+        ],
+        "native_job": 20,
+        "native_mode": "gather",
+        "node": 20,
+        "seat": 2,
+        "tick": 1548,
+        "worker": 25
+      },
+      {
+        "action": "employment",
+        "bank": [
+          105,
+          28,
+          194
+        ],
+        "native_job": 50,
+        "native_mode": "gather",
+        "node": 50,
+        "seat": 5,
+        "tick": 1561,
+        "worker": 50
+      },
+      {
+        "action": "employment",
+        "bank": [
+          119,
+          40,
+          154
+        ],
+        "native_job": 30,
+        "native_mode": "gather",
+        "node": 30,
+        "seat": 3,
+        "tick": 1600,
+        "worker": 34
+      },
+      {
+        "action": "employment",
+        "bank": [
+          113,
+          44,
+          194
+        ],
+        "native_job": 50,
+        "native_mode": "gather",
+        "node": 50,
+        "seat": 5,
+        "tick": 1613,
+        "worker": 52
+      },
+      {
+        "action": "employment",
+        "bank": [
+          165,
+          52,
+          194
+        ],
+        "native_job": 40,
+        "native_mode": "gather",
+        "node": 40,
+        "seat": 4,
+        "tick": 1691,
+        "worker": 37
+      },
+      {
+        "action": "employment",
+        "bank": [
+          211,
+          36,
+          194
+        ],
+        "native_job": 19,
+        "native_mode": "gather",
+        "node": 19,
+        "seat": 1,
+        "tick": 1951,
+        "worker": 10
+      },
+      {
+        "action": "employment",
+        "bank": [
+          161,
+          38,
+          194
+        ],
+        "native_job": 30,
+        "native_mode": "gather",
+        "node": 30,
+        "seat": 3,
+        "tick": 2146,
+        "worker": 28
+      },
+      {
+        "action": "employment",
+        "bank": [
+          162,
+          13,
+          194
+        ],
+        "native_job": 35,
+        "native_mode": "gather",
+        "node": 35,
+        "seat": 3,
+        "tick": 2198,
+        "worker": 31
+      },
+      {
+        "action": "employment",
+        "bank": [
+          276,
+          27,
+          194
+        ],
+        "native_job": 26,
+        "native_mode": "gather",
+        "node": 26,
+        "seat": 2,
+        "tick": 2315,
+        "worker": 19
+      },
+      {
+        "action": "employment",
+        "bank": [
+          277,
+          10,
+          194
+        ],
+        "native_job": 25,
+        "native_mode": "gather",
+        "node": 25,
+        "seat": 2,
+        "tick": 2367,
+        "worker": 25
+      },
+      {
+        "action": "paid_worker",
+        "after": [
+          329,
+          30,
+          164
+        ],
+        "before": [
+          364,
+          45,
+          164
+        ],
+        "capacity": 12,
+        "cost": [
+          35,
+          15,
+          0
+        ],
+        "demand": 10,
+        "field": 5,
+        "population": 8,
+        "r165_actual_guard_ids": [
+          76
+        ],
+        "r165_actual_mandatory_reserve": "",
+        "r165_actual_unreserved_field": 4,
+        "r165_actual_visible_enemy": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "r165_actual_wood_collectors": 4,
+        "r165_actual_wood_remaining": 240,
+        "r165_ordinary_priority": true,
+        "r176_pause_count": 0,
+        "r176_plan_deadline": 2627,
+        "r176_plan_started": 2497,
+        "r176_resume_count": 0,
+        "ready": 2617,
+        "reserve": [
+          15,
+          25,
+          0
+        ],
+        "seat": 4,
+        "target": 10,
+        "tick": 2497
+      },
+      {
+        "action": "employment",
+        "bank": [
+          341,
+          40,
+          194
+        ],
+        "native_job": 59,
+        "native_mode": "gather",
+        "node": 59,
+        "seat": 5,
+        "tick": 2497,
+        "worker": 50
+      },
+      {
+        "action": "employment",
+        "bank": [
+          339,
+          26,
+          194
+        ],
+        "native_job": 55,
+        "native_mode": "gather",
+        "node": 55,
+        "seat": 5,
+        "tick": 2549,
+        "worker": 52
+      },
+      {
+        "action": "employment",
+        "bank": [
+          337,
+          38,
+          164
+        ],
+        "native_job": 45,
+        "native_mode": "gather",
+        "node": 45,
+        "seat": 4,
+        "tick": 2549,
+        "worker": 39
+      },
+      {
+        "action": "employment",
+        "bank": [
+          135,
+          53,
+          162
+        ],
+        "native_job": 15,
+        "native_mode": "gather",
+        "node": 15,
+        "seat": 1,
+        "tick": 2653,
+        "worker": 15
+      },
+      {
+        "action": "employment",
+        "bank": [
+          324,
+          5,
+          134
+        ],
+        "native_job": 46,
+        "native_mode": "gather",
+        "node": 46,
+        "seat": 4,
+        "tick": 2666,
+        "worker": 117
+      },
+      {
+        "action": "employment",
+        "bank": [
+          390,
+          53,
+          134
+        ],
+        "native_job": 45,
+        "native_mode": "gather",
+        "node": 45,
+        "seat": 4,
+        "tick": 2874,
+        "worker": 43
+      },
+      {
+        "action": "employment",
+        "bank": [
+          435,
+          30,
+          194
+        ],
+        "native_job": 56,
+        "native_mode": "gather",
+        "node": 56,
+        "seat": 5,
+        "tick": 3043,
+        "worker": 46
+      },
+      {
+        "action": "employment",
+        "bank": [
+          250,
+          10,
+          162
+        ],
+        "native_job": 25,
+        "native_mode": "gather",
+        "node": 25,
+        "seat": 2,
+        "tick": 3121,
+        "worker": 25
+      },
+      {
+        "action": "employment",
+        "bank": [
+          369,
+          26,
+          164
+        ],
+        "native_job": 36,
+        "native_mode": "gather",
+        "node": 36,
+        "seat": 3,
+        "tick": 3342,
+        "worker": 30
+      },
+      {
+        "action": "employment",
+        "bank": [
+          378,
+          21,
+          164
+        ],
+        "native_job": 35,
+        "native_mode": "gather",
+        "node": 35,
+        "seat": 3,
+        "tick": 3446,
+        "worker": 33
+      }
+    ],
+    "actual_house_events": [],
+    "actual_latest_reason_by_seat": {
+      "1": {
+        "active_expedition": false,
+        "actual_protected_guard_ids": [],
+        "age": 3,
+        "bank": [
+          100,
+          27,
+          90
+        ],
+        "facility": 0,
+        "field": 1,
+        "full_army_path": false,
+        "kind": "spear",
+        "native_force": {
+          "armour": 1,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "native_worker_ready": 0,
+        "reason": "minimum_field_or_guard_cover",
+        "tick": 4200,
+        "unreserved_field": 1,
+        "visible_enemy": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "visible_enemy_field": 0
+      },
+      "2": {
+        "active_expedition": false,
+        "actual_protected_guard_ids": [],
+        "age": 3,
+        "bank": [
+          250,
+          44,
+          122
+        ],
+        "facility": 1,
+        "field": 2,
+        "full_army_path": false,
+        "kind": "bow",
+        "native_force": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 2
+        },
+        "native_worker_ready": 0,
+        "reason": "minimum_field_or_guard_cover",
+        "tick": 4200,
+        "unreserved_field": 2,
+        "visible_enemy": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "visible_enemy_field": 0
+      },
+      "3": {
+        "age": 3,
+        "bank_after": [
+          551,
+          62,
+          164
+        ],
+        "bank_before": [
+          551,
+          62,
+          164
+        ],
+        "field": 6,
+        "initial_ordinary_gate": "not_reached",
+        "r176_intent_paused": false,
+        "reason": "inherited_outer_work_priority",
+        "tick": 4200
+      },
+      "4": {
+        "active_expedition": false,
+        "actual_budget": [
+          0,
+          0,
+          0
+        ],
+        "actual_protected_guard_ids": [
+          76
+        ],
+        "age": 3,
+        "bank": [
+          533,
+          43,
+          126
+        ],
+        "capacity": 12,
+        "current_civic_reserve": "",
+        "facility": 3,
+        "field": 8,
+        "full_army_path": false,
+        "kind": "spear",
+        "material_slots": [
+          0,
+          0,
+          0
+        ],
+        "native_force": {
+          "armour": 0,
+          "bow": 4,
+          "horse": 0,
+          "siege_crew": 1,
+          "spear": 4
+        },
+        "native_worker_ready": 0,
+        "population": 9,
+        "reason": "no_sustainable_spare_home_work",
+        "spare_visible_nodes": 0,
+        "target": 3,
+        "tick": 4200,
+        "unreserved_field": 7,
+        "visible_enemy": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "visible_enemy_field": 0,
+        "work_active": 3,
+        "work_slots": 3
+      },
+      "5": {
+        "active_expedition": false,
+        "actual_budget": [
+          0,
+          0,
+          0
+        ],
+        "actual_protected_guard_ids": [
+          87
+        ],
+        "age": 3,
+        "bank": [
+          634,
+          33,
+          134
+        ],
+        "capacity": 12,
+        "current_civic_reserve": "",
+        "facility": 4,
+        "field": 6,
+        "full_army_path": false,
+        "kind": "spear",
+        "material_slots": [
+          0,
+          0,
+          0
+        ],
+        "native_force": {
+          "armour": 0,
+          "bow": 3,
+          "horse": 0,
+          "siege_crew": 1,
+          "spear": 3
+        },
+        "native_worker_ready": 0,
+        "population": 8,
+        "reason": "no_sustainable_spare_home_work",
+        "spare_visible_nodes": 0,
+        "target": 2,
+        "tick": 4200,
+        "unreserved_field": 5,
+        "visible_enemy": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "visible_enemy_field": 0,
+        "work_active": 2,
+        "work_slots": 2
+      }
+    },
+    "actual_new_worker_deposits": [
+      {
+        "amount": 8,
+        "crop": -1,
+        "material": 1,
+        "plan_started": 2497,
+        "planned": true,
+        "resumed_plan": false,
+        "seat": 4,
+        "tick": 2810,
+        "worker": 117
+      },
+      {
+        "amount": 8,
+        "crop": -1,
+        "material": 1,
+        "plan_started": 2497,
+        "planned": true,
+        "resumed_plan": false,
+        "seat": 4,
+        "tick": 2954,
+        "worker": 117
+      },
+      {
+        "amount": 8,
+        "crop": -1,
+        "material": 1,
+        "plan_started": 2497,
+        "planned": true,
+        "resumed_plan": false,
+        "seat": 4,
+        "tick": 3098,
+        "worker": 117
+      },
+      {
+        "amount": 8,
+        "crop": -1,
+        "material": 1,
+        "plan_started": 2497,
+        "planned": true,
+        "resumed_plan": false,
+        "seat": 4,
+        "tick": 3242,
+        "worker": 117
+      },
+      {
+        "amount": 8,
+        "crop": -1,
+        "material": 1,
+        "plan_started": 2497,
+        "planned": true,
+        "resumed_plan": false,
+        "seat": 4,
+        "tick": 3386,
+        "worker": 117
+      },
+      {
+        "amount": 8,
+        "crop": -1,
+        "material": 1,
+        "plan_started": 2497,
+        "planned": true,
+        "resumed_plan": false,
+        "seat": 4,
+        "tick": 3530,
+        "worker": 117
+      }
+    ],
+    "actual_pause_count": 1,
+    "actual_plan_lifecycles": {
+      "2:2237": {
+        "deadline": 2367,
+        "ended": true,
+        "paid_tick": -1,
+        "pause_count": 1,
+        "paused": true,
+        "resume_count": 0,
+        "seat": 2,
+        "started": 2237
+      },
+      "3:2549": {
+        "deadline": 2679,
+        "ended": true,
+        "paid_tick": -1,
+        "pause_count": 0,
+        "paused": false,
+        "resume_count": 0,
+        "seat": 3,
+        "started": 2549
+      },
+      "4:2497": {
+        "deadline": 2627,
+        "ended": true,
+        "paid_tick": 2497,
+        "pause_count": 0,
+        "paused": false,
+        "resume_count": 0,
+        "seat": 4,
+        "started": 2497
+      }
+    },
+    "actual_planned_civilian_events": [
+      {
+        "action": "plan_start",
+        "active_expedition": false,
+        "actual_budget": [
+          0,
+          0,
+          0
+        ],
+        "actual_fee": [
+          35,
+          15,
+          0
+        ],
+        "actual_idle_home_workers": [],
+        "actual_protected_guard_ids": [],
+        "actual_wood_cargo": 8,
+        "actual_wood_collectors": 3,
+        "actual_wood_remaining": 336,
+        "age": 3,
+        "bank": [
+          258,
+          11,
+          194
+        ],
+        "capacity": 12,
+        "civilian_goal": [
+          50,
+          40,
+          0
+        ],
+        "claim_reserve": [
+          15,
+          25,
+          0
+        ],
+        "current_civic_reserve": "",
+        "deadline": 2367,
+        "facility": 1,
+        "field": 5,
+        "full_army_path": false,
+        "kind": "bow",
+        "material_slots": [
+          2,
+          7,
+          0
+        ],
+        "native_force": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 5
+        },
+        "native_worker_ready": 0,
+        "population": 8,
+        "reason": "eligible",
+        "seat": 2,
+        "spare_visible_nodes": 4,
+        "started": 2237,
+        "target": 11,
+        "tick": 2237,
+        "unreserved_field": 5,
+        "visible_enemy": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "visible_enemy_field": 0,
+        "wood_shortfall": 29,
+        "work_active": 8,
+        "work_slots": 11
+      },
+      {
+        "action": "plan_pause",
+        "bank": [
+          274,
+          19,
+          194
+        ],
+        "context_reason": "existing_idle_home_worker_priority",
+        "deadline": 2367,
+        "inactive_intent_only": true,
+        "native_worker_ready": 0,
+        "pause_count": 1,
+        "reason": "existing_idle_home_worker_priority",
+        "seat": 2,
+        "started": 2237,
+        "tick": 2289
+      },
+      {
+        "action": "plan_end",
+        "bank": [
+          276,
+          27,
+          194
+        ],
+        "deadline": 2367,
+        "pause_count": 1,
+        "reason": "visible_counter_or_pressure",
+        "resume_count": 0,
+        "seat": 2,
+        "started": 2237,
+        "tick": 2315
+      },
+      {
+        "action": "plan_start",
+        "active_expedition": false,
+        "actual_budget": [
+          0,
+          0,
+          0
+        ],
+        "actual_fee": [
+          35,
+          15,
+          0
+        ],
+        "actual_idle_home_workers": [],
+        "actual_protected_guard_ids": [
+          76
+        ],
+        "actual_wood_cargo": 16,
+        "actual_wood_collectors": 4,
+        "actual_wood_remaining": 240,
+        "age": 3,
+        "bank": [
+          364,
+          45,
+          164
+        ],
+        "capacity": 12,
+        "civilian_goal": [
+          50,
+          40,
+          0
+        ],
+        "claim_reserve": [
+          15,
+          25,
+          0
+        ],
+        "current_civic_reserve": "",
+        "deadline": 2627,
+        "facility": 3,
+        "field": 5,
+        "full_army_path": false,
+        "kind": "bow",
+        "material_slots": [
+          3,
+          5,
+          0
+        ],
+        "native_force": {
+          "armour": 0,
+          "bow": 2,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 3
+        },
+        "native_worker_ready": 0,
+        "population": 8,
+        "reason": "eligible",
+        "seat": 4,
+        "spare_visible_nodes": 2,
+        "started": 2497,
+        "target": 10,
+        "tick": 2497,
+        "unreserved_field": 4,
+        "visible_enemy": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "visible_enemy_field": 0,
+        "wood_shortfall": 0,
+        "work_active": 7,
+        "work_slots": 10
+      },
+      {
+        "action": "actual_paid_worker",
+        "after": [
+          329,
+          30,
+          164
+        ],
+        "before": [
+          364,
+          45,
+          164
+        ],
+        "claim_reserve": [
+          15,
+          25,
+          0
+        ],
+        "cost": [
+          35,
+          15,
+          0
+        ],
+        "field": 5,
+        "r176_plan_deadline": 2627,
+        "r176_plan_started": 2497,
+        "r176_resume_count": 0,
+        "ready": 2617,
+        "seat": 4,
+        "tick": 2497
+      },
+      {
+        "action": "plan_end",
+        "bank": [
+          329,
+          30,
+          164
+        ],
+        "deadline": 2627,
+        "pause_count": 0,
+        "reason": "paid_worker",
+        "resume_count": 0,
+        "seat": 4,
+        "started": 2497,
+        "tick": 2497
+      },
+      {
+        "action": "plan_start",
+        "active_expedition": true,
+        "actual_budget": [
+          0,
+          0,
+          0
+        ],
+        "actual_fee": [
+          35,
+          15,
+          0
+        ],
+        "actual_idle_home_workers": [],
+        "actual_protected_guard_ids": [
+          98
+        ],
+        "actual_wood_cargo": 16,
+        "actual_wood_collectors": 3,
+        "actual_wood_remaining": 264,
+        "age": 3,
+        "bank": [
+          238,
+          7,
+          194
+        ],
+        "capacity": 12,
+        "civilian_goal": [
+          50,
+          40,
+          0
+        ],
+        "claim_reserve": [
+          15,
+          25,
+          0
+        ],
+        "current_civic_reserve": "",
+        "deadline": 2679,
+        "facility": 2,
+        "field": 5,
+        "full_army_path": false,
+        "kind": "bow",
+        "material_slots": [
+          2,
+          5,
+          0
+        ],
+        "native_force": {
+          "armour": 0,
+          "bow": 1,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 4
+        },
+        "native_worker_ready": 0,
+        "population": 8,
+        "reason": "eligible",
+        "seat": 3,
+        "spare_visible_nodes": 2,
+        "started": 2549,
+        "target": 9,
+        "tick": 2549,
+        "unreserved_field": 4,
+        "visible_enemy": {
+          "armour": 0,
+          "bow": 0,
+          "horse": 0,
+          "siege_crew": 0,
+          "spear": 0
+        },
+        "visible_enemy_field": 0,
+        "wood_shortfall": 33,
+        "work_active": 7,
+        "work_slots": 9
+      },
+      {
+        "action": "plan_end",
+        "bank": [
+          246,
+          7,
+          194
+        ],
+        "deadline": 2679,
+        "pause_count": 0,
+        "reason": "mandatory_civic_or_siege_budget",
+        "resume_count": 0,
+        "seat": 3,
+        "started": 2549,
+        "tick": 2562
+      }
+    ],
+    "actual_planned_deposit_seats": [
+      4
+    ],
+    "actual_reason_counts_by_seat": {
+      "1": {
+        "civic_age_transition": 36,
+        "inherited_paid_priority": 35,
+        "minimum_field_or_guard_cover": 238,
+        "ordinary_not_reached": 15
+      },
+      "2": {
+        "civic_age_transition": 37,
+        "existing_idle_home_worker_priority": 2,
+        "inherited_outer_work_priority": 2,
+        "inherited_paid_priority": 28,
+        "minimum_field_or_guard_cover": 226,
+        "no_sustainable_spare_home_work": 6,
+        "ordinary_not_reached": 15,
+        "plan_wait_actual_funds": 4,
+        "visible_counter_or_pressure": 4
+      },
+      "3": {
+        "actual_worker_queue_active": 9,
+        "civic_age_transition": 46,
+        "inherited_outer_work_priority": 27,
+        "inherited_paid_priority": 18,
+        "minimum_field_or_guard_cover": 121,
+        "no_sustainable_spare_home_work": 29,
+        "ordinary_not_reached": 62,
+        "plan_wait_actual_funds": 1,
+        "visible_counter_or_pressure": 11
+      },
+      "4": {
+        "actual_paid_worker": 1,
+        "actual_recruit_queue_active": 24,
+        "actual_worker_queue_active": 11,
+        "civic_age_transition": 42,
+        "inherited_outer_work_priority": 1,
+        "inherited_paid_priority": 25,
+        "minimum_field_or_guard_cover": 61,
+        "no_sustainable_spare_home_work": 71,
+        "ordinary_not_reached": 59,
+        "visible_counter_or_pressure": 29
+      },
+      "5": {
+        "actual_recruit_queue_active": 9,
+        "actual_worker_queue_active": 2,
+        "civic_age_transition": 43,
+        "existing_idle_home_worker_priority": 3,
+        "inherited_paid_priority": 21,
+        "minimum_field_or_guard_cover": 111,
+        "no_sustainable_spare_home_work": 22,
+        "ordinary_not_reached": 107,
+        "visible_counter_or_pressure": 6
+      }
+    },
+    "actual_resume_count": 0,
+    "actual_resumed_payment_and_deposit": false,
+    "actual_spawned_paid_workers": [
+      {
+        "observed": 2617,
+        "paid_tick": 2497,
+        "plan_started": 2497,
+        "planned": true,
+        "ready": 2617,
+        "resumed_plan": false,
+        "seat": 4,
+        "worker": 117
+      }
+    ],
+    "end": [
+      {
+        "age": 1,
+        "alive": true,
+        "bank": [
+          775,
+          390,
+          264
+        ],
+        "seat": 0,
+        "workers": 7
+      },
+      {
+        "age": 3,
+        "alive": true,
+        "bank": [
+          100,
+          27,
+          90
+        ],
+        "seat": 1,
+        "workers": 8
+      },
+      {
+        "age": 3,
+        "alive": true,
+        "bank": [
+          250,
+          44,
+          122
+        ],
+        "seat": 2,
+        "workers": 8
+      },
+      {
+        "age": 3,
+        "alive": true,
+        "bank": [
+          551,
+          62,
+          164
+        ],
+        "seat": 3,
+        "workers": 8
+      },
+      {
+        "age": 3,
+        "alive": true,
+        "bank": [
+          533,
+          43,
+          126
+        ],
+        "seat": 4,
+        "workers": 9
+      },
+      {
+        "age": 3,
+        "alive": true,
+        "bank": [
+          634,
+          33,
+          134
+        ],
+        "seat": 5,
+        "workers": 8
+      }
+    ],
+    "failures": [],
+    "house_completion_required": false,
+    "limit": 4200,
+    "native": true,
+    "opening_homes": [
+      {
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "bot": false,
+        "seat": 0,
+        "totals": [
+          660,
+          840,
+          240
+        ],
+        "workers": 7
+      },
+      {
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "bot": true,
+        "seat": 1,
+        "totals": [
+          660,
+          840,
+          240
+        ],
+        "workers": 7
+      },
+      {
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "bot": true,
+        "seat": 2,
+        "totals": [
+          660,
+          840,
+          240
+        ],
+        "workers": 7
+      },
+      {
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "bot": true,
+        "seat": 3,
+        "totals": [
+          660,
+          840,
+          240
+        ],
+        "workers": 7
+      },
+      {
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "bot": true,
+        "seat": 4,
+        "totals": [
+          660,
+          840,
+          240
+        ],
+        "workers": 7
+      },
+      {
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "bot": true,
+        "seat": 5,
+        "totals": [
+          660,
+          840,
+          240
+        ],
+        "workers": 7
+      }
+    ],
+    "opening_neutral": [
+      {
+        "flag": 0,
+        "nodes": 7,
+        "totals": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "flag": 1,
+        "nodes": 7,
+        "totals": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "flag": 2,
+        "nodes": 7,
+        "totals": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "flag": 3,
+        "nodes": 7,
+        "totals": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "flag": 4,
+        "nodes": 7,
+        "totals": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "flag": 5,
+        "nodes": 7,
+        "totals": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "flag": 6,
+        "nodes": 7,
+        "totals": [
+          230,
+          260,
+          85
+        ]
+      }
+    ],
+    "pass": false,
+    "public": false,
+    "schema": "vc-r176-actual-six-sustainable-ordinary-plan/1",
+    "seed": 6,
+    "synthetic_state": false,
+    "ticks": 4200,
+    "winner": -1
+  },
+  "actual_browser": false,
+  "actual_import_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "actual_native_runs": 1,
+  "actual_raster": false,
+  "actual_source_sha256": "931c7a586233fc71de1d3eafc80f7d91fa284ff9e1adf748539baae7ed688023",
+  "base_diff": [],
+  "check_exit": 0,
+  "check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "import_diff": [],
+  "materialization_sha256": "a690fd6547f322829afc08e224dcbdce0fb6b9859873b290e737e311fe936a7a",
+  "native_exit": 1,
+  "native_log_sha256": "b1b01da96a8ef02e725a16cfcfbce9e3664e584e1d19fc384072ec3cef06fa15",
+  "physical_touch": false,
+  "prior_actual_R165_native_pass_sha256": "fde8759e5f4d9c85e8ee250fa681de7a5e5958a72ecb4123df750b12f520eee3",
+  "public": false,
+  "schema": "vc-r176-actual-native-six-plan-continuity-receipt/1",
+  "source_diff": [],
+  "source_errors": false,
+  "source_recipe_sha256": "2edfc86250bd02b87d3df18641da5abd59facc464c7e25ed38a3f902b6517076",
+  "verdict": "HOLD"
+}

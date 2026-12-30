@@ -1,0 +1,137 @@
+{
+  "actual_prior_failure_scope": [
+    "actual new native parallel production button current offer and safe geometry"
+  ],
+  "actual_prior_full_fixture_pass": false,
+  "actual_prior_native_log_sha256": "ed03477b4659c62ecfb6493f03059254a7ad8256fcfb959bf45d23fe7461fc24",
+  "actual_prior_paid_site0": {
+    "actual_bank_delta": [
+      0,
+      -70,
+      0
+    ],
+    "actual_contact": [
+      66,
+      5
+    ],
+    "actual_footprint_cells": 21,
+    "completed_tick": 211,
+    "first_work_tick": 22,
+    "payment_tick": 0,
+    "plot": [
+      67,
+      8
+    ],
+    "site": 0,
+    "worker": 1
+  },
+  "actual_prior_paid_site1": {
+    "actual_bank_delta": [
+      0,
+      -70,
+      0
+    ],
+    "actual_contact": [
+      64,
+      7
+    ],
+    "actual_footprint_cells": 21,
+    "completed_tick": 407,
+    "first_work_tick": 218,
+    "payment_tick": 211,
+    "plot": [
+      62,
+      9
+    ],
+    "site": 1,
+    "worker": 1
+  },
+  "actual_prior_raster": false,
+  "schema": "vc-r184-native-barracks-entry-source-evidence/1",
+  "source_geometry": {
+    "modular_fort_01_wall_thick_end_01": {
+      "source_geometry_roles": [
+        {
+          "max": [
+            4.1720733642578125,
+            7.074151039123535,
+            4.849254608154297
+          ],
+          "min": [
+            4.76837158203125e-07,
+            0,
+            0
+          ],
+          "name": "modular_fort_01_wall_1",
+          "triangles": 128
+        },
+        {
+          "max": [
+            4.161529541015625,
+            7.793654918670654,
+            4.849300384521484
+          ],
+          "min": [
+            0.8873808979988098,
+            7.027763843536377,
+            0
+          ],
+          "name": "modular_fort_01_trim_1",
+          "triangles": 314
+        }
+      ],
+      "source_sha256": "1611f9ab086942d0b2a97533e02a76a9c4b6423339cfc3534d41422515d061a2"
+    },
+    "wall_thin_gate_01": {
+      "source_geometry_roles": [
+        {
+          "max": [
+            2.5497758388519287,
+            7.074151039123535,
+            7.409695148468018
+          ],
+          "min": [
+            -0.0010572511237114668,
+            -0.01069059781730175,
+            2.870524440368172e-07
+          ],
+          "name": "modular_fort_01_wall_1",
+          "triangles": 384
+        },
+        {
+          "max": [
+            2.539231538772583,
+            8.605535507202148,
+            7.409696102142334
+          ],
+          "min": [
+            -0.12219410389661789,
+            -0.01069059781730175,
+            -0.0005412810714915395
+          ],
+          "name": "modular_fort_01_trim_1",
+          "triangles": 984
+        }
+      ],
+      "source_sha256": "5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e"
+    }
+  },
+  "source_license": "Poly Haven Modular Fort 01 by Rico Cilliers, CC0 geometry and authentic wall photography; existing separate Poly Haven Medieval Blocks 03 CC0 dressed stone source. Diffuse exact original 2K, normal/ARM matched original-source 1K derivative, no enlarging or new assets.",
+  "source_original_geometry_and_material_provenance": {
+    "art/REALM-FORT-PROVENANCE.json": "91bab2093d3f17267018c2873325cfb2efb7680a3a98bb54e531b6b6515eebfa",
+    "art/fort/FORT_CURTAIN_BASTION_PROVENANCE.json": "581dc2f9992b39ed8454c1ec5d3553372896651091043433b0532760bcb74911",
+    "art/fort/modular_fort_01.bin": "de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57",
+    "art/native-r70-hd/SOURCE-CREDITS.json": "9ef426a8817fcd53980d5a03050fa433b03b3b3d57352e3a449466a57593f08a",
+    "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+    "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+    "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+    "art/native-r82-architecture/SOURCE-CREDITS.md": "921fc34babeacefa2748bbd7ccd89b94288db98db7dee7d457718ac0c4620636",
+    "art/native-r82-architecture/SOURCE-MAPS.json": "5c10332cc094fede836823826c2b2428cee856f6a0dfa0ab458d30078150a5ee",
+    "art/native-r82-architecture/medieval_blocks_03_arm_r82_1k.jpg.bin": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+    "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+    "art/native-r82-architecture/medieval_blocks_03_nor_gl_r82_1k.jpg.bin": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+    "art/strongholds/forecourt/wall_arm_512.res": "636a3b0372b1b561573b2329325cf55a65070184f2f0713a4615a79af6a986c4",
+    "art/strongholds/forecourt/wall_diff_512.res": "ac6a3ddb8fb5a8be3521df7471a68bd4fa1ac31ad7a4cc17ff18377d3857fe5b",
+    "art/strongholds/forecourt/wall_nor_gl_512.res": "e39c9ba18afcb426d7f6b5857aedc1a6f7fb249519ccf2ef4f20a7668c45604a"
+  }
+}

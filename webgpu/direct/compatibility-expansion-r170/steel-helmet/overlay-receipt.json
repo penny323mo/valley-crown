@@ -1,0 +1,146 @@
+{
+  "schema": "vc-r170-private-helmet-source-overlay/1",
+  "base": "/workspace/scratch/539b1a9434de/vc-r160-four-integrated-slate-private-source/project",
+  "source_role_proof_sha256": "1ad762ce7f367ca99efe040369733e04601f34c587e6156c2880a6d6d7e6ebbc",
+  "original_matched_cc0_map_metadata_sha256": "4756ecad78bbd21b5c4dcde92888f32679becc9ff3377eab5aaf0a2bedc5421e",
+  "official_original_zip_tail_sha256": "3c59046395c2988b078b750b3095a79c51ae1387d47989993199ce6a0611aa35",
+  "source_members": [
+    {
+      "name": "Metal053A_2K-JPG_Color.jpg",
+      "bytes": 2474375,
+      "crc32": "7acaf397",
+      "sha256": "60a0d63db9c2c3b47ff304d4c25e08de60081fce72357df33e89b5933d99350c",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "original_archive_offset": 3040
+    },
+    {
+      "name": "Metal053A_2K-JPG_Metalness.jpg",
+      "bytes": 123834,
+      "crc32": "ba369fac",
+      "sha256": "cf972a463225331ad37419d873e5077bf0c5a9978eebd98f2bed2aacd5ee3bc4",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "original_archive_offset": 2829613
+    },
+    {
+      "name": "Metal053A_2K-JPG_NormalGL.jpg",
+      "bytes": 1195811,
+      "crc32": "fc430491",
+      "sha256": "9a5dcecbac6d8ff8d8f2e7f1d4f4f2d9698b75d6d2ecce22f1fcaed7df449bf7",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "original_archive_offset": 4149763
+    },
+    {
+      "name": "Metal053A_2K-JPG_Roughness.jpg",
+      "bytes": 1451017,
+      "crc32": "d5995062",
+      "sha256": "d6f63e5522620485f83763c900d0ebe3600fa35f52e66650c8f1d75d55122138",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "original_archive_offset": 5345699
+    }
+  ],
+  "source_author_license": "ambientCG Metal053A CC0 exact original procedural (not photograph) clean smooth iron, subtle wear; historic steel analogue (not certified original medieval helmet material) https://ambientcg.com/a/Metal053A",
+  "exact_previous_source_helper_pins": {
+    "frontier_r130_native_armored_spear.gd": "873716c1523dbb88b8c41b81ebb4005a9dbd24cd651f8f2974e91ca255a95050",
+    "frontier_r133_armored_leather.gd": "90cbbed729cd4312aff8ff21fa616d1b972d2d13602bde657c706200b08c4086",
+    "frontier_r140_armored_chainmail.gd": "3034bf2f61ca395332727f6b4ea22c98e01e89e51c822d48863c0a80b09024e9",
+    "frontier_r145_armored_woven.gd": "69f823eb58f96a7393c7f97539ab081b09f4ca04032684cbbbd1e40ed76852f8"
+  },
+  "actual_indices_counts_expected": [
+    1474,
+    544,
+    349,
+    672,
+    454,
+    1840
+  ],
+  "actual_old_native_skin_and_selection_unchanged_expected": true,
+  "prior_role_receipt_basis": "R170 current exact 6 material mesh constructed with strict prior skin/geometry/UV and material object check. Previous source identity witness returned only while actual current 6 role mesh has exact same prior material objects, and these are the direct actual active materials on existing actor. Old helper sources unchanged. No replay of prior source-only mesh as current. New helmet exact per-corner UV2/tangent chart from authored geometry; all existing geometry and UV0 retained.",
+  "source_only": true,
+  "runtime": false,
+  "raster": false,
+  "private_flag": "--r170-armored-helmet-pilot",
+  "overlay_files": [
+    {
+      "path": "art/native-r170-helmet/Metal053A_2K-JPG_Color.jpg.bin",
+      "base_sha256": null,
+      "sha256": "60a0d63db9c2c3b47ff304d4c25e08de60081fce72357df33e89b5933d99350c",
+      "bytes": 2474375
+    },
+    {
+      "path": "art/native-r170-helmet/Metal053A_2K-JPG_Metalness.jpg.bin",
+      "base_sha256": null,
+      "sha256": "cf972a463225331ad37419d873e5077bf0c5a9978eebd98f2bed2aacd5ee3bc4",
+      "bytes": 123834
+    },
+    {
+      "path": "art/native-r170-helmet/Metal053A_2K-JPG_NormalGL.jpg.bin",
+      "base_sha256": null,
+      "sha256": "9a5dcecbac6d8ff8d8f2e7f1d4f4f2d9698b75d6d2ecce22f1fcaed7df449bf7",
+      "bytes": 1195811
+    },
+    {
+      "path": "art/native-r170-helmet/Metal053A_2K-JPG_Roughness.jpg.bin",
+      "base_sha256": null,
+      "sha256": "d6f63e5522620485f83763c900d0ebe3600fa35f52e66650c8f1d75d55122138",
+      "bytes": 1451017
+    },
+    {
+      "path": "art/native-r170-helmet/SOURCE-CREDITS.md",
+      "base_sha256": null,
+      "sha256": "4e5bff23bfce23e97fca4126d337dc7d3e10587c18420a03ae83360202cbec7f",
+      "bytes": 544
+    },
+    {
+      "path": "art/native-r170-helmet/helmet-role-uv2-tangent.bin",
+      "base_sha256": null,
+      "sha256": "6140083c31d539d932e36059a890c3d196ed6abe6eb44632f8096e27c51c3723",
+      "bytes": 154572
+    },
+    {
+      "path": "art/native-r170-helmet/source-files.json",
+      "base_sha256": null,
+      "sha256": "2170606658dcb5705953a76c45287b2a46207c930dc0cbed3c90cb2858a48100",
+      "bytes": 1158
+    },
+    {
+      "path": "export_presets.cfg",
+      "base_sha256": "2afd5a54c0421a6480c07847883b40fdf3a92f5c600e6758bf1be5ef9b96b543",
+      "sha256": "96c51bd4d3517621e8a512e2e09fd4632019572d2ef361d1102d30afab87ee6e",
+      "bytes": 4360
+    },
+    {
+      "path": "frontier_r130_native_armored_spear.gd",
+      "base_sha256": "873716c1523dbb88b8c41b81ebb4005a9dbd24cd651f8f2974e91ca255a95050",
+      "sha256": "b757031a0e4b2ffcc4b3750b6f73eecdb0c32ee60519c6bcbe281cf8a79a58de",
+      "bytes": 18238
+    },
+    {
+      "path": "frontier_r170_helmet_detail.gdshader",
+      "base_sha256": null,
+      "sha256": "38bf39c5af2a875633d4e142a1c26149d3c3d4009c2b155b47d815659f33ccdf",
+      "bytes": 1564
+    },
+    {
+      "path": "frontier_r170_native_helmet.gd",
+      "base_sha256": null,
+      "sha256": "41a2f2be0e656fb307dde7b1e326f612a7028478583973f4c2ced6d6d145fe05",
+      "bytes": 10236
+    }
+  ]
+}

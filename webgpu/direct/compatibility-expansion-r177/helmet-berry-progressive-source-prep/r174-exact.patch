@@ -1,0 +1,135 @@
+--- frontier_r51_spacing_view.gd
++++ frontier_r51_spacing_view.gd
+@@ -57,6 +57,70 @@
+ const R126_SSAA_MAX_RENDER_PIXELS:=850000
+ const R161NativeQuality=preload("res://frontier_r161_native_render_quality.gd")
+ var r161_high_requested:=true
++# R174: title opens at standard internal allocation. The same real native
++# model earns higher quality in bounded steps after native post-draw signals.
++# No CPU signal is represented as GPU completion or device performance.
++const R174_STARTUP_MIN_FRAMES:=8
++const R174_STARTUP_MIN_MS:=2000
++const R174_STEADY_MAX_GAP_MS:=500
++const R174_STAGE_DEADLINE_MS:=45000
++var r174_quality_model:int=0
++var r174_quality_backing:=Vector2i.ZERO
++var r174_stage_cap:=1.0
++var r174_stage_started_ms:int=0
++var r174_last_frame_ms:int=0
++var r174_steady_start_ms:int=0
++var r174_steady_frames:int=0
++var r174_total_frames:int=0
++var r174_quality_reason:="title_or_unmounted"
++func _r174_reset_quality()->void:
++	r174_quality_model=0;r174_quality_backing=Vector2i.ZERO;r174_stage_cap=1.0
++	r174_stage_started_ms=0;r174_last_frame_ms=0;r174_steady_start_ms=0;r174_steady_frames=0;r174_total_frames=0
++	r174_quality_reason="title_or_unmounted"
++func _r174_begin_stage(reason:String)->void:
++	r174_stage_started_ms=Time.get_ticks_msec();r174_last_frame_ms=0;r174_steady_start_ms=0;r174_steady_frames=0
++	r174_quality_reason=reason
++func _r174_quality_post_draw()->void:
++	if not R161NativeQuality.enabled() or not _r126_quality_enabled() or r174_quality_model==0:return
++	if not r161_high_requested or r174_stage_cap>=1.4 or r174_quality_reason in ["held_stage_deadline","target_budget_limit","promotion_deferred"]:return
++	if not SpacingScope.active_view(self) or sim.get_instance_id()!=r174_quality_model:return
++	var now:=Time.get_ticks_msec()
++	if now-r174_stage_started_ms>R174_STAGE_DEADLINE_MS:
++		r174_quality_reason="held_stage_deadline"
++		if is_instance_valid(pause_ui) and is_instance_valid(pause_ui.quality_button):
++			pause_ui.quality_button.text="畫質：維持目前（未達穩定）"
++		return
++	if r174_last_frame_ms==0 or now-r174_last_frame_ms>R174_STEADY_MAX_GAP_MS:
++		r174_steady_start_ms=now;r174_steady_frames=0
++	r174_last_frame_ms=now;r174_steady_frames+=1;r174_total_frames+=1
++	if r174_steady_frames<R174_STARTUP_MIN_FRAMES or now-r174_steady_start_ms<R174_STARTUP_MIN_MS:return
++	# Recheck exact genuine budget and input state only at a possible promotion.
++	# A fixed-size cap retains the original canvas and official Godot mapping.
++	var b:Dictionary=R161NativeQuality.read_canvas()
++	if b.get("schema","")!="vc-r161-native-canvas-budget/1" or int(b.get("activePointerCount",-1))!=0 or b.get("pendingResize",true):return
++	if _r126_actual_canvas_backing()!=r174_quality_backing:
++		_r126_apply_default_render_quality();return
++	if not bool(r126_quality_receipt.get("actual_canvas_budget_admitted",false)):return
++	var next_cap:=1.25 if r174_stage_cap<1.25 else 1.4
++	var next_scale:float=R161NativeQuality.select(r174_quality_backing,true,next_cap)
++	if next_scale<=get_viewport().scaling_3d_scale and next_cap>=1.4:
++		r174_quality_reason="target_budget_limit";return
++	# Defer viewport change until after the post-draw callback returns; no
++	# underlying fence or canvas reconfiguration is forced.
++	r174_stage_cap=next_cap
++	_r174_begin_stage("promotion_deferred")
++	call_deferred("_r174_promote_quality",r174_quality_model,r174_quality_backing,next_cap)
++func _r174_promote_quality(model_id:int,backing:Vector2i,cap:float)->void:
++	if not SpacingScope.active_view(self) or sim.get_instance_id()!=model_id or r174_quality_model!=model_id or r174_quality_backing!=backing or r174_stage_cap!=cap or not r161_high_requested:return
++	var b:Dictionary=R161NativeQuality.read_canvas()
++	if b.get("schema","")!="vc-r161-native-canvas-budget/1" or int(b.get("activePointerCount",-1))!=0 or b.get("pendingResize",true):
++		r174_stage_cap=1.0 if cap==1.25 else 1.25
++		_r174_begin_stage("promotion_deferred_for_touch");return
++	_r126_apply_default_render_quality()
++	if r174_quality_model!=model_id or r174_quality_backing!=backing or r174_stage_cap!=cap:return
++	# A higher stage must earn its own fresh observations before the next one.
++	_r174_begin_stage("high_target_selected" if cap>=1.4 else "intermediate_stage_selected")
++
+ var r126_quality_manual:bool=false
+ var r126_quality_receipt:Dictionary={}
+ func _r126_quality_enabled()->bool:
+@@ -75,7 +139,12 @@
+ 	var backing:=_r126_actual_canvas_backing()
+ 	if backing==Vector2i.ZERO:return
+ 	if R161NativeQuality.enabled():
+-		r126_quality_receipt=R161NativeQuality.apply(self,backing,r161_high_requested)
++		var model_id:int=sim.get_instance_id()
++		if r174_quality_model!=model_id or r174_quality_backing!=backing:
++			_r174_reset_quality()
++			r174_quality_model=model_id;r174_quality_backing=backing
++			_r174_begin_stage("standard_opening")
++		r126_quality_receipt=R161NativeQuality.apply(self,backing,r161_high_requested,r174_stage_cap)
+ 		return
+ 	if r126_quality_manual:return
+ 	var pixels:int=ceili(backing.x*R126_SSAA_SCALE)*ceili(backing.y*R126_SSAA_SCALE)
+@@ -92,7 +161,12 @@
+ func toggle_realm_render_quality():
+ 	if R161NativeQuality.enabled() and _r126_quality_enabled():
+ 		if not SpacingScope.active_view(self) or not match_paused or not is_instance_valid(pause_ui) or not is_instance_valid(pause_ui.quality_button) or sim.economy_profile not in ["grand_estates_realm","grand_estates_realm_charter"]:return
+-		r161_high_requested=not r161_high_requested;r126_quality_manual=true
++		r161_high_requested=true if r174_quality_reason=="held_stage_deadline" else not r161_high_requested
++		r126_quality_manual=true
++		# Deliberate native quality toggle always remains available. Re-request
++		# high starts a fresh bounded steady-draw admission, never a forced spike.
++		r174_stage_cap=1.0
++		_r174_begin_stage("manual_high_requested" if r161_high_requested else "manual_standard_requested")
+ 		_r126_apply_default_render_quality()
+ 		return
+ 	var before:float=get_viewport().scaling_3d_scale
+@@ -108,6 +182,8 @@
+ 	row["actual_msaa_property"]=int(get_viewport().msaa_3d)
+ 	row["actual_logical_viewport"]=[get_viewport().get_visible_rect().size.x,get_viewport().get_visible_rect().size.y]
+ 	row["actual_gpu_allocation_verified"]=false
++	if R161NativeQuality.enabled():
++		row["r174_progressive_startup"]={"schema":"vc-r174-native-staged-quality/1","actual_current_model_id":str(r174_quality_model),"actual_stage_cap":r174_stage_cap,"actual_observed_native_post_draw_count":r174_total_frames,"actual_steady_post_draw_count":r174_steady_frames,"actual_stage_elapsed_ms":maxi(0,Time.get_ticks_msec()-r174_stage_started_ms) if r174_stage_started_ms>0 else 0,"actual_stage_reason":r174_quality_reason,"actual_gpu_completion_verified":false,"physical_phone_verified":false}
+ 	return row
+ # R130 private native light rig. Change only the existing physical
+ # directional sun/environment after exact fresh native battle mount.
+@@ -209,6 +285,7 @@
+ 	# No old JS API, no private storage access. Host mount has exact explicit
+ 	# profile AND geometry gates; absent host leaves native canvas visible.
+ 	if _r126_quality_enabled():get_viewport().size_changed.connect(_r126_quality_resize)
++	if R161NativeQuality.enabled() and _r126_quality_enabled():RenderingServer.frame_post_draw.connect(_r174_quality_post_draw)
+ 	if OS.has_feature("web"):
+ 		web_readback_timer=Timer.new()
+ 		web_readback_timer.process_mode=Node.PROCESS_MODE_ALWAYS
+@@ -287,6 +364,7 @@
+ 	# Reset only the explicit automatic quality candidate on the fresh title.
+ 	if _r126_quality_enabled():
+ 		r126_quality_manual=false;r161_high_requested=true;r126_quality_receipt.clear();realm_high_quality=false
++		_r174_reset_quality()
+ 		get_viewport().scaling_3d_scale=1.0
+ 	r118_last_manual.clear()
+ 	r90_compact_aim.reset()
+@@ -610,6 +688,8 @@
+ func external_viewport_recovery_snapshot()->Dictionary:return {}
+ func external_viewport_resume_from_bridge()->bool:return false
+ func _exit_tree():
++	if RenderingServer.frame_post_draw.is_connected(_r174_quality_post_draw):RenderingServer.frame_post_draw.disconnect(_r174_quality_post_draw)
++	_r174_reset_quality()
+ 	_r53_release_landscape()
+ 	if spacing_render_bridge!=null:
+ 		spacing_render_bridge.dispose();spacing_render_bridge=null

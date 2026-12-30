@@ -1,0 +1,43 @@
+{
+  "actual_browser_by_preparer": false,
+  "actual_current_R196_import_pinned": true,
+  "actual_current_adopted_stage_pinned": true,
+  "actual_current_stage_sha256": "9901009c1377b9d48cc6344a1a88884efa626048a09366ecc52b0fdeedc0e705",
+  "actual_source_only": true,
+  "policy": {
+    "actual_GPU_completion_claimed": false,
+    "actual_budget_metadata_individual_optional": true,
+    "actual_physical_backing_and_drawingBuffer": [
+      1280,
+      720
+    ],
+    "actual_uniform_raster_not_qualified": true,
+    "current_model_and_host_freshness_required": true,
+    "current_real_context_not_lost": true,
+    "exact_prior_camera_optional": true,
+    "known_target_allocation_optional": true,
+    "native_R196_roof_worker_HUD_and_cadence_separate": true,
+    "natural_mature_observation_max_ms": 90000,
+    "per_actual_condition_diagnostics": true,
+    "positive_real_GL_draw_call_observation_on_actual_canvas": true,
+    "single_actual_compositor_capture": true
+  },
+  "prior_R190_actual_additional_predicate_failure_exact_cause_known": false,
+  "prior_R190_actual_failed_gate_counts": {
+    "artGate": 70,
+    "fresh": 11,
+    "hostCloneFresh": 11,
+    "hostStrictAge": 11
+  },
+  "prior_R190_actual_hold_sha256": "ef65fbcffbe00ceabfd6ebcf15670cef038ca7b85e8c0936078f6a73bc6fd4c9",
+  "prior_R190_actual_last_native_tick": 192,
+  "prior_R190_actual_last_strict_native_host_all": true,
+  "schema": "vc-r197-high-output-diagnostic-source-prep/1",
+  "source_files": {
+    "capture_once.py": "dfa7368b43e3c1f09b093e114a60ecc90ff3abba265146c664c3f63daac8b92a",
+    "frozen-pins.json": "8480807bb830902b3a24947e5130a4a779140f3dda09930bfdadf680c62b2946",
+    "static-gates.js": "4728c5585dbc43c72aa6760cbc116b76f3305e98b3b60b9a1c54a0353cf2cb02",
+    "static-passive.js": "cfd26b62119774aada814c273168505100f95bc493c0b3a80e1754193b686c77",
+    "webgl-actual-target-witness.js": "e230a750545d50f804c0c08c48dae18e63f53ac679df7dd263bbbf246b6337fe"
+  }
+}

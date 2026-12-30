@@ -1,0 +1,83 @@
+{
+  "actual_browser": false,
+  "actual_import": false,
+  "actual_runtime": false,
+  "base_pins": {
+    "frontier_conquest_ai.gd": "c557d9325e61bb53f801fd525d1203404c7da481658320b6ec06bb8bb4baa188",
+    "frontier_r135_parallel_growth.gd": "b36c788f6a747b90477012e908a567620cffa52d843d1c9900c63575e0fbc1a4",
+    "frontier_r46_parallel_fronts_ai.gd": "6ff1612bc8d78e51898ff403c852ceb29918d418f4ae659c1057f6a9177d6bf3",
+    "frontier_r46_parallel_fronts_private.gd": "863f4bf68457012371e11bdae9156d36991ad8234584c3724b506a2fa4e93fa8",
+    "frontier_r46_parallel_fronts_scope.gd": "9cb48b328d3ead91e56aabe8dc83e94e8093ccbd21fddcc9f24dbf591813fa1a",
+    "frontier_r76_competitive_growth.gd": "f694b61a24aabec4e84e35872698baf8857c42c56828079484612bc2a834d6c7",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_realm_compact_doctrine_ai.gd": "e2820430e5f9f926513e57b94568371575aab954a50e8e173f68297671510239",
+    "frontier_realm_compact_fortification_ai.gd": "45b5b786c5d63ed363adcbaed2a9439f16d6b1d89cea44c03158924ced8e93a8",
+    "frontier_realm_compact_fortified_ai.gd": "b3336c31a8fa24c4a332e7564c03136dc2c053dd5fef32a24bf1864e0e22d025",
+    "frontier_realm_compact_fortified_sequential_ai.gd": "ed9a5c38f90e59304f3359c2ae8be84ea8fbfd1effc907bdcca59839c1b046d7",
+    "frontier_realm_compact_recovery_ai.gd": "6ad9dce3dc0cfb731552981a2bd66c813988209b68b4d45c046ee849a50e5682",
+    "frontier_realm_compact_unified_ai.gd": "e5646039d79ac6245103874fe9e6783df32c4a475906ab08ebbd1ee5fd1ce425",
+    "frontier_team_ai.gd": "d3799a987654080c3f6c55a199a7f4017ed939ecfeb654fcc239ed201a984ce2",
+    "frontier_team_match.gd": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+    "frontier_v15_civic_crossroads_bounded_ai.gd": "9ceedbd542274ff15473bdc52cdb8e052f4b5c0bb9359a41ca80ba3dc454f86c",
+    "frontier_v16_civic_crossroads_affordable_ai.gd": "48b4f0697a7a651ae02a6b79e1ac54b3ec696116ef0f024e99f874c1a5549506",
+    "frontier_v17_civic_crossroads_timber_ai.gd": "64fabe05f8ba73eb2c29432f1e9c23c493ba3bf1c26ed794e1f0992b8ff05f16",
+    "frontier_v18_civic_crossroads_timber_home_recall_ai.gd": "8fd9241288b902db3c348c92394de22a77d2f12da90660e4916d44f548e60a81",
+    "frontier_v19_civic_crossroads_timber_secure_composition_ai.gd": "a15bac73c5f4d1e38b2513ee3e03d63f574a1c43e2e789d6cd754c0af9ad3004",
+    "frontier_v36_civic_crossroads_food_access_ai.gd": "e5d55c504b481840c8bdf4ac7ba81d9ddf1e1b49089db2786a60e626371b0fe4",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "d4ff2b68423886fb778464993f87bf66067058110038f37bfec0d12e66f0523a",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "7334a44ed8910cfa17f01a56d9756eb743392e71befc0ec2404043b8cad70fcc",
+    "frontier_v9_pocket_flag_sight_ai.gd": "986b4627755d306f14ea7345c4aac727feb5e894e0e96bebd83e7a056d2ea158",
+    "frontier_v9_pocket_guarded_economy_ai.gd": "812cb887fa183281eb2a5ede97ffe1594dcb2726e3584602739d38dd7c7417f2",
+    "frontier_v9_pocket_opportunity_guard_ai.gd": "07fcf812bd842a0a47233448ad225212af88c62a41699bd707845691fa47c0c5",
+    "frontier_v9_roster_preview_ai.gd": "f41b74c6e3a17ebade067883924b0207b1bd2138c043a0c987db885d3cf5001a",
+    "guard_bounded_second_haul_ai.gd": "131e7083fb0338f06c59be11a114adbb55e91c909dc8f2084df5f1394749e8c8"
+  },
+  "fixture_sha256": "ae8b273a9a39da0702c1ab3542a0d1422fa917ad77c6d343b9ac663bb555853c",
+  "native_claim_reserve": [
+    15,
+    25,
+    0
+  ],
+  "native_existing_prices_unchanged": true,
+  "native_worker_fee": [
+    35,
+    15,
+    0
+  ],
+  "overlay": {
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "before_sha256": "6ff1612bc8d78e51898ff403c852ceb29918d418f4ae659c1057f6a9177d6bf3",
+      "bytes": 17358,
+      "sha256": "a3512d755172689f7b40997cef1dfcc7b833c509c670a20fa6e2949e37ba5272"
+    }
+  },
+  "plan_actual_payment_after_all_inherited_priority_actions": true,
+  "prior_actual_ai_hold_sha256": "c106dc063c2fc4027cfe2f2bbc7084949db7a2eb0cc43c6da09843475061b374",
+  "prior_actual_ai_raw_sha256": "15ffd3eff6bf574e1a68c00a30c075a994c0b44f7a389491d6ec0e5a8c824ed5",
+  "prior_r164_source_receipt_sha256": "120ab67cea7fdfd5458712670c32a2776b8a2014edc659d045d89fb902f71581",
+  "prior_source_sha256": "9959edabd25fa7627330a02644b8ebae4af74533cf629676b68bb840505fc177",
+  "public": false,
+  "schema": "vc-r165-six-ordinary-planned-paid-civilian-source-only/1",
+  "variants": {
+    "r157": {
+      "source_count": 2450,
+      "source_sha256": "b2e22553caa3314facd96dd713cfb1d180505d6670ba6689f1d2995432c1f7d5"
+    },
+    "r157_r164": {
+      "source_count": 2450,
+      "source_sha256": "5270a4e7337e4f9f65627cfdb180b49ce42628efc780e1d4a2422d043e024d17"
+    },
+    "r162_r164": {
+      "full_count": 3363,
+      "full_sha256": "ceae8183806a137ab0eb04a3112eefa915d70fc8bb2370fab1a87c8666f9bab7",
+      "source_count": 2488,
+      "source_sha256": "a0841e0cfeaf65869dbde8b695b242e37a9facd720d5a764fd1aded54e0a386d"
+    },
+    "r163_r164": {
+      "full_count": 3366,
+      "full_sha256": "a84b5e5c2322e302659e6a88313b5c4a796e7122700295290fe99c7f01035802",
+      "source_count": 2491,
+      "source_sha256": "02cddd26a3547fd8d69f7bf6ccc01b22b30e4e6d4a11c114666781dc0b38df09"
+    }
+  }
+}

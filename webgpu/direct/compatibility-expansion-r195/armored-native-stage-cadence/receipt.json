@@ -1,0 +1,87 @@
+{
+  "schema": "vc-r195-source-only-native-stage-cadence/1",
+  "base": "/workspace/scratch/539b1a9434de/vc-r189-integrated-portal-forestry-private-source/project",
+  "source_before_sha256": "b757031a0e4b2ffcc4b3750b6f73eecdb0c32ee60519c6bcbe281cf8a79a58de",
+  "source_after_sha256": "66530b7823c8d39c2156bb5e84f4baceaf2b0cf97c2324fa9819c67f07d09adb",
+  "actual_prior_r188_receipt_sha256": "d4135d65854e6bd432154af9bfd7e9daf5ce7917dc6d717b382ce4db17cdf697",
+  "actual_prior_observations": {
+    "opening_capture_pre": {
+      "actual_readback_native_tick": 133,
+      "actual_title_art_tick": 129,
+      "actual_current_rows": 0,
+      "all_armor_errors": {
+        "native_chainmail_semantic_source": "",
+        "native_helmet_semantic_source": "",
+        "native_leather_semantic_source": "",
+        "native_woven_semantic_source": ""
+      },
+      "actual_prepared": {
+        "native_chainmail_semantic_source": true,
+        "native_helmet_semantic_source": null,
+        "native_leather_semantic_source": true,
+        "native_woven_semantic_source": false
+      },
+      "actual_current_bound": {
+        "native_chainmail_semantic_source": false,
+        "native_helmet_semantic_source": false,
+        "native_leather_semantic_source": false,
+        "native_woven_semantic_source": false
+      }
+    },
+    "opening_capture_post": {
+      "actual_readback_native_tick": 149,
+      "actual_title_art_tick": 149,
+      "actual_current_rows": 0,
+      "all_armor_errors": {
+        "native_chainmail_semantic_source": "",
+        "native_helmet_semantic_source": "",
+        "native_leather_semantic_source": "",
+        "native_woven_semantic_source": ""
+      },
+      "actual_prepared": {
+        "native_chainmail_semantic_source": true,
+        "native_helmet_semantic_source": null,
+        "native_leather_semantic_source": true,
+        "native_woven_semantic_source": false
+      },
+      "actual_current_bound": {
+        "native_chainmail_semantic_source": false,
+        "native_helmet_semantic_source": false,
+        "native_leather_semantic_source": false,
+        "native_woven_semantic_source": false
+      }
+    },
+    "last_atomic_witness": {
+      "actual_readback_native_tick": 149,
+      "actual_title_art_tick": 149,
+      "actual_current_rows": 0,
+      "all_armor_errors": {
+        "native_chainmail_semantic_source": "",
+        "native_helmet_semantic_source": "",
+        "native_leather_semantic_source": "",
+        "native_woven_semantic_source": ""
+      },
+      "actual_prepared": {
+        "native_chainmail_semantic_source": true,
+        "native_helmet_semantic_source": null,
+        "native_leather_semantic_source": true,
+        "native_woven_semantic_source": false
+      },
+      "actual_current_bound": {
+        "native_chainmail_semantic_source": false,
+        "native_helmet_semantic_source": false,
+        "native_leather_semantic_source": false,
+        "native_woven_semantic_source": false
+      }
+    }
+  },
+  "source_diagnosis": "Original next_tick=sim.ticks+13 set before each exact staged action: first authored body, then three original leather maps+build, three chainmail maps+build, three woven maps+build, four helmet maps+build, then first mount. Original code can perform build and next helper first map same invocation; still first mount naturally well beyond actual tick149. R188 actual tick133/149 native, exact leather/mail mesh prepared, woven/helmet not yet prepared, all source errors empty; active current actor rows zero. This is concrete pacing defect, no proof whether current actor remains eligible after t149 and no GPU/real phone performance claim.",
+  "new_policy": "Same native tick minimum26, current active model/fog/onscreen/current exact Warden-owned actor/rig/skin checks on every live stage, one staged source action or actor install per actual Engine process frame, no forced draw/timer/fake native tick or direct model changes. After no current candidate or all mounts settled, ordinary 13-native-tick rescan retained. Each source helper own exact texture/frame/cache gate retained; no fallback relaxation. R193 may share exact R145 source cache and its existing last_frame gate; no duplicate upload on same frame.",
+  "actual_runtime": false,
+  "actual_raster": false,
+  "actual_browser": false,
+  "actual_query_tested": false,
+  "overlay_files": {
+    "frontier_r130_native_armored_spear.gd": "66530b7823c8d39c2156bb5e84f4baceaf2b0cf97c2324fa9819c67f07d09adb"
+  }
+}

@@ -1,0 +1,429 @@
+{
+  "actual": {
+    "actual_browser": false,
+    "actual_native_body_material_receipt": {
+      "actual_raster_verified": false,
+      "current_onscreen_castle_roles": [
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+          "estimated_logical_photo_tile_pixels_after": 31.3128103974031,
+          "estimated_logical_photo_tile_pixels_before": 6.26256207948061,
+          "native_uv_repeats_after": 0.884376309275783,
+          "native_uv_repeats_before": 4.42188154637892,
+          "node": "body_dressed",
+          "normal_pixels": 1024,
+          "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+          "old_diffuse_pixels": 256,
+          "r93_actual_material_uv_scale_verified": true,
+          "role": "dressed_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 6702,
+          "uv_scale": [
+            0.200000002980232,
+            0.200000002980232
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "estimated_logical_photo_tile_pixels_after": 17.3767550403421,
+          "estimated_logical_photo_tile_pixels_before": 3.12781590726158,
+          "native_uv_repeats_after": 1.59364090867465,
+          "native_uv_repeats_before": 8.85356060374808,
+          "node": "body_wood",
+          "normal_pixels": 1024,
+          "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+          "old_diffuse_pixels": 128,
+          "r93_actual_material_uv_scale_verified": true,
+          "role": "wood_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 48,
+          "uv_scale": [
+            0.180000007152557,
+            0.180000007152557
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "estimated_logical_photo_tile_pixels_after": 17.3771951461921,
+          "estimated_logical_photo_tile_pixels_before": 3.12789512631457,
+          "native_uv_repeats_after": 1.59360054711568,
+          "native_uv_repeats_before": 8.85333637286491,
+          "node": "portcullis_wood",
+          "normal_pixels": 1024,
+          "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+          "old_diffuse_pixels": 128,
+          "r93_actual_material_uv_scale_verified": true,
+          "role": "wood_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 180,
+          "uv_scale": [
+            0.180000007152557,
+            0.180000007152557
+          ]
+        }
+      ],
+      "current_onscreen_errors": [],
+      "current_onscreen_paid_halls": [
+        {
+          "kind": "barracks",
+          "material_slots": [
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "node": "AuthenticStoneDrillHall",
+              "normal_pixels": 1024,
+              "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+              "old_diffuse_pixels": 512,
+              "role": "Stone",
+              "slot": 0,
+              "source_diffuse_cw90": false,
+              "triangles": 592,
+              "uv_scale": [
+                0.439999997615814,
+                0.439999997615814
+              ]
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+              "node": "AuthenticStoneDrillHall",
+              "normal_pixels": 1024,
+              "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+              "old_diffuse_pixels": 512,
+              "role": "Stone_Trim",
+              "slot": 1,
+              "source_diffuse_cw90": false,
+              "triangles": 408,
+              "uv_scale": [
+                0.5,
+                0.5
+              ]
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+              "node": "AuthenticStoneDrillHall",
+              "normal_pixels": 1024,
+              "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+              "old_diffuse_pixels": 512,
+              "role": "Door_Wood",
+              "slot": 2,
+              "source_diffuse_cw90": false,
+              "triangles": 202,
+              "uv_scale": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "057f0be2136690ea9cc141829a56f144021f004337662bd877a636e1434d0568",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4",
+              "node": "AuthenticStoneDrillHall",
+              "normal_pixels": 1024,
+              "normal_sha256": "aa776f439d73918958eb7e33700fb8423232d56272edfe14508b97ceb3a23b5b",
+              "old_diffuse_pixels": 512,
+              "role": "Tile_Red",
+              "slot": 3,
+              "source_diffuse_cw90": false,
+              "triangles": 62,
+              "uv_scale": [
+                0.300000011920929,
+                0.300000011920929
+              ]
+            }
+          ],
+          "owner": 0,
+          "same_paid_source_mesh_and_transform": true,
+          "site": 0
+        }
+      ],
+      "loaded_exact_maps": [
+        "dressed_diff",
+        "dressed_normal",
+        "dressed_arm",
+        "timber_diff",
+        "timber_normal",
+        "timber_arm",
+        "roof_diff",
+        "stone_diff",
+        "stone_normal",
+        "stone_arm",
+        "roof_normal",
+        "roof_arm"
+      ],
+      "phone_verified": false,
+      "schema": "vc-r82-native-architecture-material/1",
+      "source_errors": {}
+    },
+    "actual_native_portal_receipt": {
+      "actual_current_barracks_portals": [
+        {
+          "actual_entry_roles": [
+            {
+              "actual_diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "actual_map_pixels": [
+                2048,
+                1024,
+                1024
+              ],
+              "actual_old_pixels": [
+                512,
+                512,
+                512
+              ],
+              "actual_repeats_per_native_m": 0.75,
+              "actual_same_source_geometry_pose": true,
+              "actual_world_triplanar": true,
+              "node": "AuthenticStoneGuardPortal",
+              "role": "modular_fort_01_wall_1",
+              "triangles": 384
+            },
+            {
+              "actual_diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+              "actual_map_pixels": [
+                2048,
+                1024,
+                1024
+              ],
+              "actual_old_pixels": [
+                512,
+                512,
+                512
+              ],
+              "actual_repeats_per_native_m": 0.670000016689301,
+              "actual_same_source_geometry_pose": true,
+              "actual_world_triplanar": true,
+              "node": "AuthenticStoneGuardPortal",
+              "role": "modular_fort_01_trim_1",
+              "triangles": 984
+            },
+            {
+              "actual_diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "actual_map_pixels": [
+                2048,
+                1024,
+                1024
+              ],
+              "actual_old_pixels": [
+                512,
+                512,
+                512
+              ],
+              "actual_repeats_per_native_m": 0.75,
+              "actual_same_source_geometry_pose": true,
+              "actual_world_triplanar": true,
+              "node": "AuthenticGuardPortalPierLeft",
+              "role": "modular_fort_01_wall_1",
+              "triangles": 128
+            },
+            {
+              "actual_diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+              "actual_map_pixels": [
+                2048,
+                1024,
+                1024
+              ],
+              "actual_old_pixels": [
+                512,
+                512,
+                512
+              ],
+              "actual_repeats_per_native_m": 0.670000016689301,
+              "actual_same_source_geometry_pose": true,
+              "actual_world_triplanar": true,
+              "node": "AuthenticGuardPortalPierLeft",
+              "role": "modular_fort_01_trim_1",
+              "triangles": 314
+            },
+            {
+              "actual_diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "actual_map_pixels": [
+                2048,
+                1024,
+                1024
+              ],
+              "actual_old_pixels": [
+                512,
+                512,
+                512
+              ],
+              "actual_repeats_per_native_m": 0.75,
+              "actual_same_source_geometry_pose": true,
+              "actual_world_triplanar": true,
+              "node": "AuthenticGuardPortalPierRight",
+              "role": "modular_fort_01_wall_1",
+              "triangles": 128
+            },
+            {
+              "actual_diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+              "actual_map_pixels": [
+                2048,
+                1024,
+                1024
+              ],
+              "actual_old_pixels": [
+                512,
+                512,
+                512
+              ],
+              "actual_repeats_per_native_m": 0.670000016689301,
+              "actual_same_source_geometry_pose": true,
+              "actual_world_triplanar": true,
+              "node": "AuthenticGuardPortalPierRight",
+              "role": "modular_fort_01_trim_1",
+              "triangles": 314
+            }
+          ],
+          "actual_same_native_paid_holder": true,
+          "actual_total_triangles": 2252,
+          "site": 0
+        }
+      ],
+      "actual_raster_verified": false,
+      "actual_shared_existing_native_texture_cache": true,
+      "held_current_candidates": 0,
+      "max_current": 2,
+      "new_geometry_or_query": false,
+      "phone_verified": false,
+      "schema": "vc-r184-native-barracks-entry-ashlar-private/1"
+    },
+    "actual_paid_barracks": {
+      "actual_bank_delta": [
+        0,
+        -70,
+        0
+      ],
+      "actual_contact": [
+        66,
+        5
+      ],
+      "actual_footprint_cells": 21,
+      "completed_tick": 211,
+      "first_work_tick": 22,
+      "payment_tick": 0,
+      "plot": [
+        67,
+        8
+      ],
+      "site": 0,
+      "worker": 1
+    },
+    "actual_physical_touch": false,
+    "actual_query_after_portal_binding": {
+      "actual_hall_center_hit": true,
+      "actual_inside": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_outside": [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    },
+    "actual_query_at_completed_native_holder": {
+      "actual_hall_center_hit": true,
+      "actual_inside": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual_outside": [
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    },
+    "actual_raster": false,
+    "actual_same_native_model_and_query": true,
+    "failures": [],
+    "fixture_fog": false,
+    "fixture_grants": false,
+    "fixture_positions": false,
+    "fixture_spawn": false,
+    "opening_bank": [
+      115,
+      110,
+      24
+    ],
+    "ordinary_training_exercised": false,
+    "pass": true,
+    "phone": false,
+    "public": false,
+    "schema": "vc-r189-native-paid-barracks-entry-proof/1",
+    "second_hall_exercised": false
+  },
+  "actual_browser": false,
+  "actual_check_exit": 0,
+  "actual_native_check_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_native_exit": 0,
+  "actual_native_log_sha256": "bac99c557d364e66bfe10b614ba29222dfce76d1e357794a80e98130b0b31fe2",
+  "actual_original_native_query_and_paid_authority_verified": true,
+  "actual_paid_native_portal_binding_verified": true,
+  "actual_raster": false,
+  "import_receipt_sha256": "21b496c846a85c4ec83e33910edeea336c1f9e45a3c1d1540e078f1dff0288cd",
+  "pass": true,
+  "public": false,
+  "schema": "vc-r189-native-portal-actual-independent-readback/1",
+  "source_files_sha256": "1513cc912d06a4b4ba95d7b83b5bc3bccc1fcefa2b6fcb9cdb8904c67b0a7121",
+  "source_receipt_sha256": "45df3f7e1bcb2d98b6be316b640765b6ff7682b99015dfff62c570cbf560b586"
+}

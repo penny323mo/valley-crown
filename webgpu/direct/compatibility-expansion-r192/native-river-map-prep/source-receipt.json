@@ -1,0 +1,66 @@
+{
+  "schema": "vc-r192-native-river-map-source/1",
+  "base_source": "1513cc912d06a4b4ba95d7b83b5bc3bccc1fcefa2b6fcb9cdb8904c67b0a7121",
+  "base_import": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "source_only": true,
+  "runtime": false,
+  "public": false,
+  "patches": {
+    "frontier_v15_civic_crossroads_geometry.gd": {
+      "before": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1",
+      "after": "9f9a08e162b27cbc654453656a053f03faa93da30344bbd9e07fe568b35deb60"
+    },
+    "frontier_r50_timber_reserved_contacts_candidate.gd": {
+      "before": "cc6b3048d8598f78ed547999f611940ebe029a08773f38f1b3a6d587940249d6",
+      "after": "7685a325ae2f099bd0223953909352c1abfd5bd69351011d0e72878ffb5b64fc"
+    },
+    "frontier_r51_spacing_scope.gd": {
+      "before": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+      "after": "ea80bed7c7a88f2cfd899972e8987cb5f1696cb58abf4b85be9e7bcbbef29b15"
+    },
+    "frontier_r51_spacing_ai.gd": {
+      "before": "85d2ded37a4bc3b85e5020dde1234f34f342439d56aa1fe9792d9a8b64767996",
+      "after": "9471d1be92dd01d48e1dc281ced24961c7ec096d8c5e0e9d8296603d1cd60caf"
+    },
+    "frontier_r51_spacing_entry.gd": {
+      "before": "f713cdfe1f0db853ccba971193aa0200b737160285e5f7b6015325a05b0dfcd1",
+      "after": "79016585f5f0dbf5ff9f8dddbf0504f4ab7afc89735bcd4a7e31ee991ca80eb9"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "before": "20b408f38dc22585a8191395430e80b81c0254f4655e8c13dff3d93de76c5c79",
+      "after": "d0ba963c3534867c04c26c0a8010454bb6e89c6ebcd3bc34fbef540143d5b0c0"
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "before": "a2da3b614d214cfe2f166defbd1b50562be42bcb48576b030d73216439829442",
+      "after": "f065d395e25be91677cc2efa755c80e2c1d610fed783681135bb3b36e195425a"
+    },
+    "frontier_r82_native_environment.gd": {
+      "before": "6b0bc8b5c971cdc6a7c7a78d081edfd1199db767ddd3c3cbe69389081399f17c",
+      "after": "98926d3eed0a73cd08cac0f37ef136d3011c5699dc43aac876e1908a717e5c27"
+    },
+    "frontier_r66_spacing_squad_formation.gd": {
+      "before": "4758d752319a28cf1c14f711bdcbf42edc5bda0ea0b4d2b401eec7b6602829b8",
+      "after": "98a3dd6ae69b082a55005656b63df3cb217c77ded62270db93a770eb65e6c44b"
+    },
+    "frontier_r118_spacing_records_title.gd": {
+      "before": "bc848b9a3e8cec84f20078bff4e112332914e860da9fc5fab4478fab44668370",
+      "after": "db7d7b78651a42179ca6103bb4410c3b46ca69d3252e009775c06e237c2efd24"
+    },
+    "frontier_r158_native_title_modes.gd": {
+      "before": "d9ffce8dc5da76eb7d01b7809e88314b76b2fb3d8025e090dbc0f08ec81d77b0",
+      "after": "ad617ad6ca2553afd84e9c3fbcc49e5b8f96e8e46caa80fe12ec14dc6f6a9704"
+    }
+  },
+  "expected_source": {
+    "count": 2559,
+    "ledger_sha256": "36c028493b7ce67f45e2b66fb088c0c6eb112b77df84bdb6d3cf00af338f3ef2"
+  },
+  "expected_full": {
+    "count": 3434,
+    "ledger_sha256": "4477780be13df052e6092493f5924cbcff231f35786204499a0c6800c77c4634"
+  },
+  "expected_import": {
+    "count": 788,
+    "ledger_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b"
+  }
+}

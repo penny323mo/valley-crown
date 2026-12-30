@@ -1,0 +1,74 @@
+{
+  "actual_r150_observed_native_rows": [
+    {
+      "actual_current_cells": 102,
+      "actual_geometry": {
+        "actual_current_cells": 102,
+        "cells": 1800,
+        "exterior_corners": 432,
+        "peak_m": 3.68965458869934,
+        "shared_vertices": 3820,
+        "surfaces": 1,
+        "triangles": 7200
+      },
+      "actual_query_projection": {
+        "actual_camera_ratio": [
+          -0.707106530666351,
+          0.707106649875641
+        ],
+        "actual_native_projected_triangles": 7200,
+        "actual_valid": true,
+        "exact_outside_mask_area_tolerance_m2": 1e-06,
+        "native_affine_max_error_m": 0.000181228228029795,
+        "native_input_query_unchanged": true
+      }
+    },
+    {
+      "actual_current_cells": 48,
+      "actual_geometry": {
+        "actual_current_cells": 48,
+        "cells": 1800,
+        "exterior_corners": 432,
+        "peak_m": 3.68965458869934,
+        "shared_vertices": 3820,
+        "surfaces": 1,
+        "triangles": 7200
+      },
+      "actual_query_projection": {
+        "actual_camera_ratio": [
+          -0.707106530666351,
+          0.707106649875641
+        ],
+        "actual_native_projected_triangles": 7200,
+        "actual_valid": true,
+        "exact_outside_mask_area_tolerance_m2": 1e-06,
+        "native_affine_max_error_m": 0.000181228228029795,
+        "native_input_query_unchanged": true
+      }
+    }
+  ],
+  "actual_r150_receipt_sha256": "c49ff6fc66a40c6e773951d065df8a2f16207a294c1aa00041fc522cef0061b3",
+  "actual_r150_ridge_png_sha256": "4b2e469356a182555008af3fb368cc484d47d3e7f1f0854f80f45164f3a61ee9",
+  "base_actual_import_receipt_sha256": "9561a34294aba33c3a9e3eea6f90ab9123c0fb375fcc93d662a72e9c2afd0ce4",
+  "base_source_receipt_sha256": "728b43489cfaf742f35ed6f027a6544f88157845c8de1c807da7434d1fc5e441",
+  "guard_pins": {
+    "frontier_map_layout.gd": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r70_native_four_hd.gd": "a2da3b614d214cfe2f166defbd1b50562be42bcb48576b030d73216439829442",
+    "frontier_r82_native_environment.gd": "146e670dd7991076737bf608a09a3569271a271d4638143c48b5a4b22e2d77f1",
+    "frontier_v15_crossroads_ridge.gd": "793dd61c0d06d935af0bcea917424021ad8a188f871a6f3ec577a116262b86e1"
+  },
+  "replacements": {
+    "frontier_r134_existing_r50_ridges.gd": {
+      "after": "5ad7b86b011cd074d93dfc55697f2235c0447f9de2f66a86d50dd299abeefbe7",
+      "before": "0496d3825c03dc6289d96ca8a0d33f9074e0c2a5691c95b4c92c76b1d3bf06be"
+    },
+    "frontier_r134_existing_r50_ridges.gdshader": {
+      "after": "b31de73081ddea25ed621ce1f15707e9826839253d6f384700ed58ff93dbf80f",
+      "before": "1963edde0f5d8ce10f76a8ae84534c769e7695c4d17e9796c036e0cfdb087bd4"
+    }
+  },
+  "schema": "vc-r167-ridge-current-authority-source-overlay/1",
+  "scope": "exact existing static authority 1800 blocked ridge cells and 7200 original triangles, real same source mask texture/current visible bytes/index, no legal/physics/geometry source mutation. Rendering-only vertex taper toward actual current boundary, hard fragment gate original physical UV2 and actual deformed projected ground cell, no new current/sight state. Preserve existing true 2K grass/earth diffuse+normals, zero new maps/shaders passes/assets/lights. CPU original projection proof not conflated with actual new GPU pixel verification. Extra bounded shader samples: four vertex current-mask lookups and one additional fragment current-mask lookup. Need one actual same camera native explored ridge pan after integration.",
+  "status": "source-only; actual R150 raster baseline only; no candidate shader runtime or raster"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "vc-r174-progressive-native-quality-source/1",
+  "actual_source_only": true,
+  "actual_runtime_checked": false,
+  "actual_crash_cause_confirmed": false,
+  "evidence": {
+    "r166_actual_browser_hold_sha256": "22a39fa622d5f201a664eaaeb9c73efb83a48d27e53fa878fe995886e75e0a3c",
+    "source_r161_eager_apply": "frontier_r51_spacing_view.gd _ready/_r126_apply_default_render_quality after rebuild and on resize; r161_high_requested=true; R161.select immediately chooses max safe high tier. Base rebuild_map_view inherits realm_high_quality=false, standard initial.",
+    "backing_960x540": 518400,
+    "prior_1_25_pixels": 810000,
+    "current_1_4_pixels": 1016064,
+    "initial_internal_pixel_reduction_vs_r166_percent": 48.97959183673469,
+    "target_crash_stage": "no actual current battle gate or screenshot, no causal evidence"
+  },
+  "base": "vc-r164-unified-r163-native-actual/project",
+  "changed": [
+    {
+      "path": "frontier_r161_native_render_quality.gd",
+      "base_sha256": "8142b69b1f126eeed126f66192a57ef1985f69475b6d43aa73385330aa10b10a",
+      "candidate_sha256": "c2f1397d4009380a33cf9d88c2f328e94982f3ce84736255794368a7e4934fb0"
+    },
+    {
+      "path": "frontier_r51_spacing_view.gd",
+      "base_sha256": "5e0ee771b28b406ae75e5f3898772bab75af4544cde489557def8ceddb4be2fd",
+      "candidate_sha256": "48dcef4d9af9fe4331af725b9b3034cd26848952676983407f8b9571b08f5d0d"
+    }
+  ],
+  "policy": {
+    "same_actual_model_and_backing": true,
+    "native_post_draw_observation_only": true,
+    "first_stage_cap": 1.0,
+    "intermediate_stage_cap": 1.25,
+    "high_stage_cap": 1.4,
+    "per_stage_max_ms": 45000,
+    "steady_native_min_frames": 8,
+    "steady_native_min_ms": 2000,
+    "max_native_frame_gap_ms": 500,
+    "touch_pending_resize_holds_promotion": true,
+    "real_gpu_completion_claim": false,
+    "manual_high_restarts_fresh_bounded_stage": true,
+    "unchanged_r161_external_backing_caps": true,
+    "native_authority_change": false,
+    "existing_private_flags_and_public_fences_unchanged": true
+  },
+  "no_export_browser_runtime_git": true
+}

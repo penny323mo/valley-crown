@@ -1,0 +1,63 @@
+{
+  "actual_import": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "actual_source_gap": "Existing selected facility role button calls native train() once; without selected facility it picks first accepted site. There is no true multi-hall training action. Existing R76 technology, R66 group movement, rally and R147 real paid FIFO remain.",
+  "base": "/workspace/scratch/539b1a9434de/vc-r164-unified-r163-native-actual/project",
+  "base_actual_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "base_actual_import_receipt_sha256": "324eb90365614678b4177a807deefca0df411d12d81c5a9ce07fc711275ae59b",
+  "base_actual_native_receipt_sha256": "92304a3d150fd6901cd6ea1f789eb655242d9f9abe7d121e4effcd09e81f3b7d",
+  "base_actual_source_files_sha256": "33820ee682cfad6490d1df374b9a76ff36487d100cebbb6313da7613e7a5163f",
+  "current_scope": "Exact 4P R51 current route only. Other routes unchanged. No new save model fields.",
+  "dependency_sha256": {
+    "export_presets.cfg": "ebc329e2803840da8d2fbc779e4e707ce328bcc53a692c6c54ed28202fadf0d2",
+    "frontier_grand_controls.gd": "1b4e2c7f6a012e4ec2262b733b35bfec0a9d5c6e04d51761d8a3b525dabb27cf",
+    "frontier_r123_native_command_trace.gd": "8ffbf1b61e6401a953dc00a0b2bf0f4a8dc0d2a41d0510285b9ea62b9cffae60",
+    "frontier_r147_native_paid_work_cues.gd": "c544b391c60a1099a626e1ab8eeddec12d8379f10c726efffd9e726a3d07b239",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "cc6b3048d8598f78ed547999f611940ebe029a08773f38f1b3a6d587940249d6",
+    "frontier_r51_spacing_render_bridge.gd": "fa5b84d4179985b98f7f8e50f38658caf0f667d5e04aa1a61c19caad113df35f",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r66_command_art_hud.gd": "37feff1c5adb022531bd393c6ad6b6972f73dcbfbff6f8e2913d090852284f60",
+    "frontier_r70_native_battle_hud_layout.gd": "22d4bd1a09d4fab73521bf6500c2028cfe5bb56ab4da47f991735ff74cc7a643",
+    "frontier_team_match.gd": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+    "frontier_team_view.gd": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+    "frontier_v21_crossroads_webgpu_bridge.gd": "6a681ab5b95933798e414f7fc2e0cc111c83b106a14832aac9f203948c42065b"
+  },
+  "exact_view_old_sha256": "5e0ee771b28b406ae75e5f3898772bab75af4544cde489557def8ceddb4be2fd",
+  "export_preset_unchanged": true,
+  "future_native_proof": "Naturally pay and complete two native barracks through existing ordinary construction (70W each), with current own full footprint. Existing real native single spear training on selected hall (30F20W) then one actual new visible button tap. Assert source FIFO unchanged, other hall exact one paid append and exact -30F/-20W on same tick, both native deployment independently. If two other halls eligible, plan exact total cap and per-target receipts; no manual grants or artificial spawn. Scope invalid/no actual safe region HOLD. Do not repeat earlier 70W browser proof merely to claim UI.",
+  "new_product_feature": "One real native contextual button, copies selected current own production hall last already paid queued role to up to four other completed current own same-kind halls, one native train() per actual displayed target, total honest native resource/capacity preview. No new game model, speed, payment logic, resource grant, save fields or refund. Explicit limited resources/capacity, stop first real refusal, no hidden retry/rollback. Stable same-context physical Button identity, existing native factory with original newly-created generic callback replaced by one exact bound own signal; no bridge command injection. Independent button beside actual deck only when actual safe clear native UI space with >=44 CSS hit, same original world exclusion; no existing grid/layout/buttons modified. Hides when no actual eligible same facility, no current visible own full footprint, pause/menu/armed/rally or collapsed deck.",
+  "new_raw_assets": 0,
+  "new_source_sha256": {
+    "frontier_r168_native_parallel_production.gd": "0a018cde35ad5a8007f3f1d99d9fa375a29bc9bdbce4b4177a7f9e0899ab43cb",
+    "frontier_r51_spacing_view.gd": "d970d6124bfd9d4060d053c94333332a9f4547edbb4a771953e7d66222006c2f"
+  },
+  "public": false,
+  "schema": "vc-r168-native-parallel-paid-production-source-overlay/1",
+  "view_anchors": [
+    {
+      "new": "var r147_paid_work=R147PaidWork.new()\nconst R168Parallel=preload(\"res://frontier_r168_native_parallel_production.gd\")\nvar r168_parallel=R168Parallel.new()\n",
+      "old": "var r147_paid_work=R147PaidWork.new()\n"
+    },
+    {
+      "new": "\t\tresult[\"native_current_paid_work_cues\"]=r147_paid_work.receipt(self)\n\t\tresult[\"native_parallel_paid_production\"]=r168_parallel.receipt(self)\n",
+      "old": "\t\tresult[\"native_current_paid_work_cues\"]=r147_paid_work.receipt(self)\n"
+    },
+    {
+      "new": "\tr147_paid_work.tick(self)\n\tr168_parallel.refresh(self)\n",
+      "old": "\tr147_paid_work.tick(self)\n"
+    },
+    {
+      "new": "\tr147_paid_work.reset()\n\tr168_parallel.reset()\n",
+      "old": "\tr147_paid_work.reset()\n"
+    },
+    {
+      "new": "\tsuper.set_match_paused(paused,background)\n\tr168_parallel.hide_if_inactive(self)\n",
+      "old": "\tsuper.set_match_paused(paused,background)\n"
+    },
+    {
+      "new": "\tsuper.command(action)\n\tr168_parallel.hide_if_inactive(self)\n\tif is_instance_valid(r123_command_trace):",
+      "old": "\tsuper.command(action)\n\tif is_instance_valid(r123_command_trace):"
+    }
+  ]
+}

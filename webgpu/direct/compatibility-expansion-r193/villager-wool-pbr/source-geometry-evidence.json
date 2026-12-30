@@ -1,0 +1,202 @@
+{
+  "source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+  "roles": {
+    "Skin_2": {
+      "triangles": 1308,
+      "vertices": 1424,
+      "bounds": [
+        [
+          -0.6367776393890381,
+          0.8129790425300598,
+          -0.09127332270145416
+        ],
+        [
+          0.6550576686859131,
+          1.6426594257354736,
+          0.06028541922569275
+        ]
+      ],
+      "native_uv0": false,
+      "native_tangent": false
+    },
+    "Hair_Brown": {
+      "triangles": 2240,
+      "vertices": 3423,
+      "bounds": [
+        [
+          -0.08611447364091873,
+          1.4116078615188599,
+          -0.09921347349882126
+        ],
+        [
+          0.08611447364091873,
+          1.7454686164855957,
+          0.124466672539711
+        ]
+      ],
+      "native_uv0": true,
+      "native_tangent": true,
+      "uv_area": 38.87967300415039,
+      "rest_geometry_area": 0.1428757756948471,
+      "actual_rest_uv_repeats_meter": 16.49612808227539,
+      "degenerate_uv_triangles": 0,
+      "design_repeat_scale_0p16m": 0.37887677550315857
+    },
+    "Leather_Brown": {
+      "triangles": 1128,
+      "vertices": 803,
+      "bounds": [
+        [
+          -0.6414564251899719,
+          0.01988571509718895,
+          -0.1509808450937271
+        ],
+        [
+          0.2076539546251297,
+          0.9708999991416931,
+          0.17251774668693542
+        ]
+      ],
+      "native_uv0": true,
+      "native_tangent": true,
+      "uv_area": 20.38555908203125,
+      "rest_geometry_area": 0.28275609016418457,
+      "actual_rest_uv_repeats_meter": 8.490931510925293,
+      "degenerate_uv_triangles": 8,
+      "design_repeat_scale_0p16m": 0.7360794544219971
+    },
+    "Sole_Black": {
+      "triangles": 200,
+      "vertices": 104,
+      "bounds": [
+        [
+          -0.16726054251194,
+          0.0,
+          -0.10380709916353226
+        ],
+        [
+          0.16726054251194,
+          0.020885713398456573,
+          0.17350462079048157
+        ]
+      ],
+      "native_uv0": false,
+      "native_tangent": false
+    },
+    "Face_G": {
+      "triangles": 3072,
+      "vertices": 1617,
+      "bounds": [
+        [
+          -0.08091159164905548,
+          1.505348563194275,
+          -0.09269177168607712
+        ],
+        [
+          0.08091159164905548,
+          1.7340342998504639,
+          0.11647465825080872
+        ]
+      ],
+      "native_uv0": true,
+      "native_tangent": false,
+      "uv_area": 1.0,
+      "rest_geometry_area": 0.1214173212647438,
+      "actual_rest_uv_repeats_meter": 2.8698532581329346,
+      "degenerate_uv_triangles": 0,
+      "design_repeat_scale_0p16m": 2.177811622619629
+    },
+    "Wool_Brown": {
+      "triangles": 1476,
+      "vertices": 800,
+      "bounds": [
+        [
+          -0.19313710927963257,
+          0.47050052881240845,
+          -0.11310971528291702
+        ],
+        [
+          0.19313710927963257,
+          1.020471215248108,
+          0.10184507817029953
+        ]
+      ],
+      "native_uv0": true,
+      "native_tangent": true,
+      "uv_area": 162.89157104492188,
+      "rest_geometry_area": 0.6456537246704102,
+      "actual_rest_uv_repeats_meter": 15.88361930847168,
+      "degenerate_uv_triangles": 36,
+      "design_repeat_scale_0p16m": 0.3934871554374695
+    },
+    "Wool_Green": {
+      "triangles": 1304,
+      "vertices": 3912,
+      "bounds": [
+        [
+          -0.1193142831325531,
+          1.636378288269043,
+          -0.1283276081085205
+        ],
+        [
+          0.1193142831325531,
+          1.7779988050460815,
+          0.13092656433582306
+        ]
+      ],
+      "native_uv0": true,
+      "native_tangent": true,
+      "uv_area": 30.987581253051758,
+      "rest_geometry_area": 0.19228623807430267,
+      "actual_rest_uv_repeats_meter": 12.694621086120605,
+      "degenerate_uv_triangles": 0,
+      "design_repeat_scale_0p16m": 0.4923345148563385
+    },
+    "Wool_Cream": {
+      "triangles": 4828,
+      "vertices": 2766,
+      "bounds": [
+        [
+          -0.5309352278709412,
+          0.6164571642875671,
+          -0.19407108426094055
+        ],
+        [
+          0.5309352278709412,
+          1.478514313697815,
+          0.1723499596118927
+        ]
+      ],
+      "native_uv0": true,
+      "native_tangent": true,
+      "uv_area": 483.92828369140625,
+      "rest_geometry_area": 1.8797495365142822,
+      "actual_rest_uv_repeats_meter": 16.045028686523438,
+      "degenerate_uv_triangles": 228,
+      "design_repeat_scale_0p16m": 0.389528751373291
+    },
+    "Wrap_Wool": {
+      "triangles": 1260,
+      "vertices": 686,
+      "bounds": [
+        [
+          -0.17009274661540985,
+          0.07058387249708176,
+          -0.0847129076719284
+        ],
+        [
+          0.17009274661540985,
+          0.4792923331260681,
+          0.07890523970127106
+        ]
+      ],
+      "native_uv0": true,
+      "native_tangent": true,
+      "uv_area": 56.35536193847656,
+      "rest_geometry_area": 0.3526202440261841,
+      "actual_rest_uv_repeats_meter": 12.641947746276855,
+      "degenerate_uv_triangles": 36,
+      "design_repeat_scale_0p16m": 0.49438583850860596
+    }
+  }
+}

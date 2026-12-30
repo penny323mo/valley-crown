@@ -1,0 +1,25 @@
+{
+  "base_actual_import_receipt_sha256": "21b496c846a85c4ec83e33910edeea336c1f9e45a3c1d1540e078f1dff0288cd",
+  "base_actual_source_receipt_sha256": "45df3f7e1bcb2d98b6be316b640765b6ff7682b99015dfff62c570cbf560b586",
+  "guard_pins": {
+    "art/native-r76-title/tevy-castle-keep-lod1-standard.glb": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+    "art/native-r80-paid-halls/SOURCE-CREDITS.md": "399255a56502ff1b6a89a62874dc0514d18b6743cc1b0c81ceae607cd1a436b8",
+    "art/native-r80-paid-halls/SOURCE-MAPS.json": "b217af0adfa6373845a964f720220b94cbd6c7af9608af970b4d65a72cce273f",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r78_native_detailed_keep.gd": "e198961cd29539f7af1b3a02f89727d01c6182ce9bd5a3dd8cbe7bb88f4dd606",
+    "frontier_r82_native_architecture.gd": "b1b81ad2664ae33ffe080dbf31dfb7ce29202d55ff046911257304e3ec045bf5"
+  },
+  "imported_roof_evidence_sha256": "8d7f2f93e404ea0cf0af7d146415e6eb2a54875e836f0ac2d9607d178413ee47",
+  "new_source": {
+    "frontier_r194_slate_pitched_roof.gdshader": "d87b7e8abba3f7b9dc9f754e68727624cab384264a75d1d34b4fcaa954886953"
+  },
+  "replace": {
+    "after": "1baf6a557bc5cac63ec0a4a716df276fbeeaa0ea76ca0a931d2d662948116800",
+    "before": "168deb29d342a940abf215d15a06f80cca4f87e4a115d1fa2cac90024edac1e9",
+    "path": "frontier_r95_native_lead_roof.gd"
+  },
+  "schema": "vc-r194-native-slate-preserve-compressed-roof-source-correction/1",
+  "scope": "same actual original compressed imported ArrayMesh named body_lead format0x82000101f, exact94 vertex/282 index, source bounds, \u226590% true pitched source area, old actual UV scale range and exact current original native query/fog maintained. No geometry rebuild/tolerance relaxation, same actual original mesh, positions, normals, vertex colors, LOD, shadow mesh and transform. New single existing surface ShaderMaterial only with slope-aligned projected physical UV via actual triangle derivatives/cardinal eaves and normal perturb from original native normal; actual 2K original CC0 slate diffuse and matched1K normal/ARM shared same R82 existing textures, no new asset bytes. Actual R188 generic error does not isolate exact first guard; actual imported compressed axis-angle normal source decoded offline demonstrates potential R154 normal roundtrip mismatch, now eliminated without relaxing original source authority. Specific source/UV/mesh guard reasons live; new receipt schema vc-r194-native-pitched-slate-original-mesh-private/1 same native_lead_roof key, actual same imported mesh/LOD/shadow identity, not same lead material. No new raster/GPU/phone claim.",
+  "source_audit_script_sha256": "732a2e4b95b5285ad195a3ae809db3f05580103f909f05ac640a5e20657aa9c9",
+  "status": "source-only distinct actual R188 HOLD correction; no actual candidate runtime/raster"
+}

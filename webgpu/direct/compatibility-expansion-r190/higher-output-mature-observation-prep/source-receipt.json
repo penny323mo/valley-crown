@@ -1,0 +1,35 @@
+{
+  "actual_adopted_stage_pinned": true,
+  "actual_browser_by_preparer": false,
+  "actual_current_R189_source_and_native_portal_proof_pinned": true,
+  "actual_source_only": true,
+  "actual_stage_sha256": "893c22d74542a9c802aea7ad97e6b52592b92b938253c66ffc61fca2ba0604a3",
+  "policy": {
+    "actual_css_backing_drawbuffer": [
+      1280,
+      720
+    ],
+    "actual_default_framebuffer_draw_not_offscreen_allocation": true,
+    "actual_internal_max_pixels": 1050000,
+    "actual_internal_scale_candidates": [
+      1.0,
+      1.05
+    ],
+    "actual_native_current_same_model_frame_required": true,
+    "actual_native_world_camera_same_16_9": true,
+    "actual_output_requested_pixels": 921600,
+    "max_natural_mature_observation_ms": 90000,
+    "no_pixel_equivalence_or_upscale": true,
+    "phone_fps_or_gpu_completion_claim": false,
+    "prior_original_960_reference_only": true,
+    "prior_output_pixels": 518400
+  },
+  "schema": "vc-r190-higher-output-mature-visual-source-prep/1",
+  "source_files": {
+    "capture_once.py": "268abc1ca24dcad521e63f183c464c470d9a1fcc4028dbfa79c71ddf31e2ad2f",
+    "frozen-pins.json": "3b841750a63d4ba65504e2dc116d946078d2b6aaa94c34d6933fe40a90d87186",
+    "static-gates.js": "d8a40a0c65f34d60c2eb336e95dc8e7c80297e7601d25428b327333800499542",
+    "static-passive.js": "19d594de91ca8c650b49cf715bfbb1c7a006c0d538d1baca1138effcebeb613a",
+    "webgl-actual-target-witness.js": "8690a735ed08c800e368fafe256aa370e20b6656298b4e9fd392467a8b36fda3"
+  }
+}

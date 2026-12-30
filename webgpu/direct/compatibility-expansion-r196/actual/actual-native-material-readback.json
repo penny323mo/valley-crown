@@ -1,0 +1,525 @@
+{
+  "actual": {
+    "actual_browser": false,
+    "actual_first_helmet_mount": {
+      "actual_distinct_process_frames": 18,
+      "cadence": {
+        "actual_distinct_process_frame_action": 19,
+        "actual_gpu_completion_verified": false,
+        "decoded_exact_source_texture_objects": {
+          "helmet": 4,
+          "leather": 3,
+          "mail": 3,
+          "woven": 3
+        },
+        "last_native_candidate_scan_tick": 26,
+        "last_native_eligible_actor_count": 1,
+        "last_stage_reason": "actual_current_actor_mount",
+        "pending_exact_source": false,
+        "same_current_model": true,
+        "schema": "vc-r195-native-source-stage-cadence/1"
+      },
+      "tick": 26
+    },
+    "actual_first_worker_wool": {
+      "actual_distinct_process_frames": 12,
+      "id": 3,
+      "tick": 26
+    },
+    "actual_gpu_completion": false,
+    "actual_raster": false,
+    "actual_spear_readback": {
+      "actual_raster_verified": false,
+      "actual_runtime_visual_qualified": false,
+      "current_rows": [
+        {
+          "actual_author_body_triangles": 5333,
+          "actual_clip": "idle",
+          "actual_clip_phase": 2.06705233333334,
+          "actual_constant_uv_no_normal_triangles": 544,
+          "actual_native_hand_and_prop_triangles": 736,
+          "actual_new_geometric_helmet_uv2_triangles": 1840,
+          "actual_old_mesh_preserved_hidden": true,
+          "actual_same_native_skin_animation_selection_shield": true,
+          "actual_source_uv_normal_triangles": 2949,
+          "full_hd_body_texture_claim": false,
+          "id": 8,
+          "original_512_pbr_atlas": true,
+          "original_constant_uv_source_triangles": 2384
+        }
+      ],
+      "error": "",
+      "native_chainmail_semantic_source": {
+        "actual_bound_original_color_normal_and_packed_rmo_pixels": [
+          2048,
+          2048,
+          2048
+        ],
+        "actual_current_bound": true,
+        "actual_current_rows": 1,
+        "actual_opaque_existing_backing": true,
+        "actual_original_skin_and_uv0_retained": true,
+        "actual_raster_qualified": false,
+        "actual_source_chainmail_triangles": 672,
+        "actual_source_texture_sha256": [
+          "f655ebd708a5d06959dac95a3ff060b2b234fb881123aad111fbc939ae095b7d",
+          "193cfb9877797d92b31fe4bac045268a74f869218a399f3fec26dd8263e713ce",
+          "78124decb42d09f50fb84649f5b7a6423e1e0a6ccd67018775811d02a3c8e5bb"
+        ],
+        "calibrated_tile_m": 0.08700494,
+        "enabled": true,
+        "error": "",
+        "full_body_hd_claim": false,
+        "official_physical_tile_m": null,
+        "prepared_exact_mesh": true,
+        "schema": "vc-r140-private-authored-chainmail/1",
+        "source_archive_sha256": "8af19064c4a59409ebd044463b37a5ebf3f53fe57e4cc9af3a10f5eee9e5cf92",
+        "source_scalar_channels": "R roughness, G metalness, B opacity, exact original 2K decoded scalar channel pack"
+      },
+      "native_helmet_semantic_source": {
+        "actual_2k_original_color_normal_rough_metal_pixels": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "actual_current_bound": true,
+        "actual_current_prior_four_other_role_materials_direct_identity": true,
+        "actual_current_rows": 1,
+        "actual_geometric_uv2_tangent_source": "6140083c31d539d932e36059a890c3d196ed6abe6eb44632f8096e27c51c3723",
+        "actual_original_uv0_unchanged": true,
+        "actual_raster_qualified": false,
+        "actual_role_triangles": 1840,
+        "actual_source_texture_sha256": [
+          "60a0d63db9c2c3b47ff304d4c25e08de60081fce72357df33e89b5933d99350c",
+          "9a5dcecbac6d8ff8d8f2e7f1d4f4f2d9698b75d6d2ecce22f1fcaed7df449bf7",
+          "d6f63e5522620485f83763c900d0ebe3600fa35f52e66650c8f1d75d55122138",
+          "cf972a463225331ad37419d873e5077bf0c5a9978eebd98f2bed2aacd5ee3bc4"
+        ],
+        "design_tile_m": 0.19,
+        "enabled": true,
+        "error": "",
+        "full_body_hd_claim": false,
+        "physical_official_tile_m": null,
+        "prior_material_receipt_basis": "same exact previous source material objects admitted on actual six-role mesh; prior source identity witness; not a separate current actor",
+        "schema": "vc-r170-private-authored-helmet/1"
+      },
+      "native_leather_semantic_source": {
+        "actual_current_bound": true,
+        "actual_current_rows": 1,
+        "actual_leather_triangles": 349,
+        "actual_original_photo_detail_pixels": [
+          2048,
+          2048,
+          2048
+        ],
+        "actual_original_source_sha256": [
+          "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+          "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+          "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83"
+        ],
+        "actual_raster_qualified": false,
+        "enabled": true,
+        "error": "",
+        "exact_downstream_chainmail_mesh": true,
+        "full_hd_atlas_claim": false,
+        "held_source_roles": {
+          "chainmail_triangles": 0,
+          "constant_steel_helmet_triangles": 1840,
+          "red_brigandine_triangles": 355,
+          "striped_armor_triangles": 871,
+          "woven_leg_triangles": 0
+        },
+        "original_atlas_pixels": 512,
+        "physical_tile_m": 0.4,
+        "prepared_exact_mesh": true,
+        "schema": "vc-r133-private-armored-leather/1",
+        "source_dye_stitch_preserved": true
+      },
+      "native_woven_semantic_source": {
+        "actual_2k_detail_pixels": [
+          2048,
+          2048,
+          2048
+        ],
+        "actual_current_bound": true,
+        "actual_current_rows": 1,
+        "actual_original_dye_pattern_skin_retained": true,
+        "actual_original_source_sha256": [
+          "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f",
+          "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666",
+          "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f"
+        ],
+        "actual_raster_qualified": false,
+        "actual_source_woven_leg_triangles": 454,
+        "design_tile_m": 0.16,
+        "enabled": true,
+        "error": "",
+        "full_body_hd_claim": false,
+        "official_tile_m": null,
+        "original_atlas_pixels": 512,
+        "prepared_exact_mesh": true,
+        "schema": "vc-r145-private-woven-leg/1"
+      },
+      "private_enabled": true,
+      "r195_native_stage_cadence": {
+        "actual_distinct_process_frame_action": 19,
+        "actual_gpu_completion_verified": false,
+        "decoded_exact_source_texture_objects": {
+          "helmet": 4,
+          "leather": 3,
+          "mail": 3,
+          "woven": 3
+        },
+        "last_native_candidate_scan_tick": 26,
+        "last_native_eligible_actor_count": 1,
+        "last_stage_reason": "actual_current_actor_mount",
+        "pending_exact_source": false,
+        "same_current_model": true,
+        "schema": "vc-r195-native-source-stage-cadence/1"
+      },
+      "schema": "vc-r130-private-authored-body-retarget/1"
+    },
+    "actual_stage_action_frames": {
+      "10": "exact_chainmail_stage",
+      "11": "exact_woven_stage",
+      "12": "exact_woven_stage",
+      "13": "exact_woven_stage",
+      "14": "exact_helmet_stage",
+      "15": "exact_helmet_stage",
+      "16": "exact_helmet_stage",
+      "17": "exact_helmet_stage",
+      "18": "exact_helmet_stage",
+      "19": "actual_current_actor_mount",
+      "2": "exact_authored_body_source",
+      "3": "exact_leather_stage",
+      "4": "exact_leather_stage",
+      "5": "exact_leather_stage",
+      "6": "exact_leather_stage",
+      "7": "exact_chainmail_stage",
+      "8": "exact_chainmail_stage",
+      "9": "exact_chainmail_stage"
+    },
+    "actual_worker_current": {
+      "actual_body_triangles": 16816,
+      "actual_current_height": 20.0905456542969,
+      "actual_direct_query": 3,
+      "actual_phase": 0.508719039736431,
+      "actual_role_rows": [
+        {
+          "actual_original_2k_color_normal_rough_pixels": [
+            2048,
+            2048,
+            2048
+          ],
+          "actual_original_role_source_uv_tangent": true,
+          "actual_physical_design_uv_scale": 0.4923345149,
+          "actual_same_native_body_skin_work_anim_tools": true,
+          "original_faction_dye": "b19870",
+          "original_non_degenerate_source_uv_triangles": 1304,
+          "original_uv_degenerate_normal_gated": 0,
+          "role": "Wool_Green",
+          "triangles": 1304
+        },
+        {
+          "actual_original_2k_color_normal_rough_pixels": [
+            2048,
+            2048,
+            2048
+          ],
+          "actual_original_role_source_uv_tangent": true,
+          "actual_physical_design_uv_scale": 0.3895287514,
+          "actual_same_native_body_skin_work_anim_tools": true,
+          "original_faction_dye": "526e7c",
+          "original_non_degenerate_source_uv_triangles": 4600,
+          "original_uv_degenerate_normal_gated": 228,
+          "role": "Wool_Cream",
+          "triangles": 4828
+        }
+      ],
+      "actual_shared_source_objects": true,
+      "actual_tool_triangles": 264,
+      "id": 3,
+      "native_clip": "gather_wood",
+      "native_model_mode": "gather",
+      "same_native_skin_query_tools_clips": true
+    },
+    "actual_worker_readback": {
+      "actual_phone_verified": false,
+      "actual_raster_verified": false,
+      "bounded_detail": 4,
+      "current_onscreen_worker_rows": [
+        {
+          "authored_detail_body_triangles": 16816,
+          "cloth_normal_dimensions": [
+            2048,
+            2048
+          ],
+          "exact_native_anatomy_binds": 17,
+          "existing_native_total_binds": 20,
+          "id": 3,
+          "native_clip": "gather_wood",
+          "native_phase": 0.508719039736431,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "photographed_cloth_source_dimensions": [],
+          "projected_height": 20.0905456542969,
+          "r102_actual_dye_roles": {
+            "Wool_Cream": "526e7c",
+            "Wool_Green": "b19870"
+          },
+          "r115_actual_current_optional_clothing": [],
+          "r193_actual_current_wool": [
+            {
+              "actual_original_2k_color_normal_rough_pixels": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_role_source_uv_tangent": true,
+              "actual_physical_design_uv_scale": 0.4923345149,
+              "actual_same_native_body_skin_work_anim_tools": true,
+              "original_faction_dye": "b19870",
+              "original_non_degenerate_source_uv_triangles": 1304,
+              "original_uv_degenerate_normal_gated": 0,
+              "role": "Wool_Green",
+              "triangles": 1304
+            },
+            {
+              "actual_original_2k_color_normal_rough_pixels": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_role_source_uv_tangent": true,
+              "actual_physical_design_uv_scale": 0.3895287514,
+              "actual_same_native_body_skin_work_anim_tools": true,
+              "original_faction_dye": "526e7c",
+              "original_non_degenerate_source_uv_triangles": 4600,
+              "original_uv_degenerate_normal_gated": 228,
+              "role": "Wool_Cream",
+              "triangles": 4828
+            }
+          ],
+          "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+          "same_native_skin_animation_and_body_transform": true,
+          "team": 0
+        },
+        {
+          "authored_detail_body_triangles": 16816,
+          "cloth_normal_dimensions": [
+            2048,
+            2048
+          ],
+          "exact_native_anatomy_binds": 17,
+          "existing_native_total_binds": 20,
+          "id": 4,
+          "native_clip": "gather_wood",
+          "native_phase": 0.508719039736431,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "photographed_cloth_source_dimensions": [],
+          "projected_height": 20.0905609130859,
+          "r102_actual_dye_roles": {
+            "Wool_Cream": "526e7c",
+            "Wool_Green": "b19870"
+          },
+          "r115_actual_current_optional_clothing": [],
+          "r193_actual_current_wool": [
+            {
+              "actual_original_2k_color_normal_rough_pixels": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_role_source_uv_tangent": true,
+              "actual_physical_design_uv_scale": 0.4923345149,
+              "actual_same_native_body_skin_work_anim_tools": true,
+              "original_faction_dye": "b19870",
+              "original_non_degenerate_source_uv_triangles": 1304,
+              "original_uv_degenerate_normal_gated": 0,
+              "role": "Wool_Green",
+              "triangles": 1304
+            },
+            {
+              "actual_original_2k_color_normal_rough_pixels": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_role_source_uv_tangent": true,
+              "actual_physical_design_uv_scale": 0.3895287514,
+              "actual_same_native_body_skin_work_anim_tools": true,
+              "original_faction_dye": "526e7c",
+              "original_non_degenerate_source_uv_triangles": 4600,
+              "original_uv_degenerate_normal_gated": 228,
+              "role": "Wool_Cream",
+              "triangles": 4828
+            }
+          ],
+          "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+          "same_native_skin_animation_and_body_transform": true,
+          "team": 0
+        },
+        {
+          "authored_detail_body_triangles": 16816,
+          "cloth_normal_dimensions": [
+            2048,
+            2048
+          ],
+          "exact_native_anatomy_binds": 17,
+          "existing_native_total_binds": 20,
+          "id": 6,
+          "native_clip": "Idle",
+          "native_phase": 1.80038566666667,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "photographed_cloth_source_dimensions": [],
+          "projected_height": 20.0905609130859,
+          "r102_actual_dye_roles": {
+            "Wool_Cream": "526e7c",
+            "Wool_Green": "b19870"
+          },
+          "r115_actual_current_optional_clothing": [],
+          "r193_actual_current_wool": [
+            {
+              "actual_original_2k_color_normal_rough_pixels": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_role_source_uv_tangent": true,
+              "actual_physical_design_uv_scale": 0.4923345149,
+              "actual_same_native_body_skin_work_anim_tools": true,
+              "original_faction_dye": "b19870",
+              "original_non_degenerate_source_uv_triangles": 1304,
+              "original_uv_degenerate_normal_gated": 0,
+              "role": "Wool_Green",
+              "triangles": 1304
+            },
+            {
+              "actual_original_2k_color_normal_rough_pixels": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_role_source_uv_tangent": true,
+              "actual_physical_design_uv_scale": 0.3895287514,
+              "actual_same_native_body_skin_work_anim_tools": true,
+              "original_faction_dye": "526e7c",
+              "original_non_degenerate_source_uv_triangles": 4600,
+              "original_uv_degenerate_normal_gated": 228,
+              "role": "Wool_Cream",
+              "triangles": 4828
+            }
+          ],
+          "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+          "same_native_skin_animation_and_body_transform": true,
+          "team": 0
+        },
+        {
+          "authored_detail_body_triangles": 16816,
+          "cloth_normal_dimensions": [
+            2048,
+            2048
+          ],
+          "exact_native_anatomy_binds": 17,
+          "existing_native_total_binds": 20,
+          "id": 2,
+          "native_clip": "gather_food",
+          "native_phase": 0.217052293596905,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "photographed_cloth_source_dimensions": [],
+          "projected_height": 20.090576171875,
+          "r102_actual_dye_roles": {
+            "Wool_Cream": "526e7c",
+            "Wool_Green": "b19870"
+          },
+          "r115_actual_current_optional_clothing": [],
+          "r193_actual_current_wool": [
+            {
+              "actual_original_2k_color_normal_rough_pixels": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_role_source_uv_tangent": true,
+              "actual_physical_design_uv_scale": 0.4923345149,
+              "actual_same_native_body_skin_work_anim_tools": true,
+              "original_faction_dye": "b19870",
+              "original_non_degenerate_source_uv_triangles": 1304,
+              "original_uv_degenerate_normal_gated": 0,
+              "role": "Wool_Green",
+              "triangles": 1304
+            },
+            {
+              "actual_original_2k_color_normal_rough_pixels": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_role_source_uv_tangent": true,
+              "actual_physical_design_uv_scale": 0.3895287514,
+              "actual_same_native_body_skin_work_anim_tools": true,
+              "original_faction_dye": "526e7c",
+              "original_non_degenerate_source_uv_triangles": 4600,
+              "original_uv_degenerate_normal_gated": 228,
+              "role": "Wool_Cream",
+              "triangles": 4828
+            }
+          ],
+          "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+          "same_native_skin_animation_and_body_transform": true,
+          "team": 0
+        }
+      ],
+      "error": "",
+      "r115_min_projected_height": 24.0,
+      "r115_optional_source_errors": {},
+      "r193_enabled": true,
+      "r193_min_projected_height": 18.0,
+      "r193_source_error": "",
+      "schema": "vc-r83-native-worker-detail/1"
+    },
+    "failures": [],
+    "fixture_fog": false,
+    "fixture_grants": false,
+    "fixture_new_actor": false,
+    "fixture_positions": false,
+    "original": {
+      "actual_native_tick": 0,
+      "actual_spear": 8,
+      "camera_size": 19.5,
+      "native_spear_query": 8,
+      "workers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "pass": true,
+    "phone": false,
+    "public": false,
+    "repeated_prior_six_role_topology": false,
+    "schema": "vc-r196-native-current-worker-wool-helmet-cadence/1"
+  },
+  "actual_browser": false,
+  "actual_check_exit": 0,
+  "actual_current_native_material_binding_verified": true,
+  "actual_native_check_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_native_exit": 0,
+  "actual_native_log_sha256": "0a71cfcb3e74c0b378f16d2fdbbdcc59f5be927a9f46d075554b46caee59a511",
+  "actual_original_native_query_and_authority_verified": true,
+  "actual_raster": false,
+  "import_receipt_sha256": "78d5403ae96a3ab5956ba9174b8d4c1b283b7f3af8394dca3753c55e2fa11e44",
+  "pass": true,
+  "public": false,
+  "schema": "vc-r196-native-material-actual-independent-readback/1",
+  "source_files_sha256": "8c3f6295a751aa6d083c48b28b4c1f48a8ff11501a739c7f282e15c93610a1a5",
+  "source_receipt_sha256": "9961d981822f0ae88fd7bad8c4c51b1eb529bb1e75acd2dea204372da7e0daf4"
+}

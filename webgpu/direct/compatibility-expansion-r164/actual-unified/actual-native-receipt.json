@@ -1,0 +1,174 @@
+{
+  "actual": {
+    "actual_browser": false,
+    "actual_native_callbacks": true,
+    "actual_paid_tests": false,
+    "actual_raster": false,
+    "failures": [
+      "current 4P verified Continue gate preserved"
+    ],
+    "layout_rows": [
+      {
+        "actual_controls_live": true,
+        "actual_default_four": true,
+        "actual_receipt": {
+          "actual_default_four": true,
+          "actual_last_request_count": 0,
+          "actual_layout_hold": false,
+          "actual_native_authority_changed": false,
+          "actual_new_match_confirmed": false,
+          "actual_primary_name": "NewSpacingFour",
+          "actual_router_admitted_modes": [
+            2,
+            4,
+            6
+          ],
+          "actual_router_attached": true,
+          "actual_selected_count": 4,
+          "actual_visible_modes": [
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 2,
+              "enabled": true,
+              "rect": [
+                46.0,
+                289.452758789062,
+                183.241333007812,
+                54.0
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": true,
+              "count": 4,
+              "enabled": true,
+              "rect": [
+                234.659332275391,
+                289.452758789062,
+                183.241333007812,
+                54.0
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 6,
+              "enabled": true,
+              "rect": [
+                423.318664550781,
+                289.452758789062,
+                183.241333007812,
+                54.0
+              ]
+            }
+          ],
+          "public_admission_changed": false,
+          "schema": "vc-r158-native-inline-mode-title/1"
+        },
+        "frame": 2
+      }
+    ],
+    "pass": false,
+    "physical_touch": false,
+    "public": false,
+    "routes": [
+      {
+        "actual_open": {
+          "bots": [
+            1,
+            2,
+            3
+          ],
+          "fog_cells": 66049,
+          "geometry": "v15_civic_crossroads_4p_geometry_v1",
+          "hex": false,
+          "model": "v17_civic_crossroads_timber_model_4p_v1",
+          "model_instance": "-9223371822274181351",
+          "scene": "res://frontier_r51_spacing_view.tscn",
+          "seats": 4,
+          "tick": 0,
+          "view": "res://frontier_r51_spacing_view.gd",
+          "width": 257
+        },
+        "actual_title_view_id": "209010558511",
+        "count": 4,
+        "native_title_selection": {
+          "actual_default_four": true,
+          "actual_last_request_count": 0,
+          "actual_layout_hold": false,
+          "actual_native_authority_changed": false,
+          "actual_new_match_confirmed": false,
+          "actual_primary_name": "NewSpacingFour",
+          "actual_router_admitted_modes": [
+            2,
+            4,
+            6
+          ],
+          "actual_router_attached": true,
+          "actual_selected_count": 4,
+          "actual_visible_modes": [
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 2,
+              "enabled": true,
+              "rect": [
+                46.0,
+                289.452758789062,
+                183.241333007812,
+                54.0
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": true,
+              "count": 4,
+              "enabled": true,
+              "rect": [
+                234.659332275391,
+                289.452758789062,
+                183.241333007812,
+                54.0
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 6,
+              "enabled": true,
+              "rect": [
+                423.318664550781,
+                289.452758789062,
+                183.241333007812,
+                54.0
+              ]
+            }
+          ],
+          "public_admission_changed": false,
+          "schema": "vc-r158-native-inline-mode-title/1"
+        }
+      }
+    ],
+    "schema": "vc-r162-actual-inline-native-routes/1",
+    "synthetic_events": false
+  },
+  "actual_browser": false,
+  "actual_import_receipt_sha256": "324eb90365614678b4177a807deefca0df411d12d81c5a9ce07fc711275ae59b",
+  "actual_import_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "actual_native_runs": 1,
+  "actual_raster": false,
+  "actual_source_sha256": "33820ee682cfad6490d1df374b9a76ff36487d100cebbb6313da7613e7a5163f",
+  "base_diff": [],
+  "check_exit": 0,
+  "check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "import_diff": [],
+  "native_exit": 1,
+  "native_log_sha256": "ddf0718ae72e9ee2556c7f8534e71e8291161a47c4bfaa58d55794647b07d9ae",
+  "physical_touch": false,
+  "public": false,
+  "schema": "vc-r164-corrected-actual-native-inline-route-receipt/1",
+  "source_diff": [],
+  "source_errors": false,
+  "verdict": "HOLD"
+}

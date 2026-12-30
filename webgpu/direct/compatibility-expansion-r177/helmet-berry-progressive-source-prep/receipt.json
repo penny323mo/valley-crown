@@ -1,0 +1,115 @@
+{
+  "actual_fixture_pins": 40,
+  "actual_import": false,
+  "actual_materialized": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "allowed_new_uid_after_actual_import": [
+    "frontier_r170_native_helmet.gd.uid",
+    "frontier_r170_helmet_detail.gdshader.uid",
+    "frontier_r171_native_satellite_berry.gd.uid"
+  ],
+  "base": "/workspace/scratch/539b1a9434de/vc-r169-integrated-production-ridge-ai-private-source/project",
+  "base_actual_full_files_sha256": "46fcbc46f90abe5798a6b1595838e224d690b18cee47685afcbf1220959ba11d",
+  "base_actual_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "base_actual_import_receipt_sha256": "80a23e733543f54f9e9563a75d9bab42a40cfd2ac48f190d31b871280e979686",
+  "base_actual_source_files_sha256": "fb2efc9f016976a6a0f52f9e9d4d2d38e9930e6b73714ba6b6610db1818763ec",
+  "base_actual_source_receipt_sha256": "45aa860c4316ebf23b358a69fe9a7dbda194d0adb78bb6aa3538c78be418ce24",
+  "changed_source": {
+    "art/native-r170-helmet/Metal053A_2K-JPG_Color.jpg.bin": {
+      "after": "60a0d63db9c2c3b47ff304d4c25e08de60081fce72357df33e89b5933d99350c",
+      "before": null
+    },
+    "art/native-r170-helmet/Metal053A_2K-JPG_Metalness.jpg.bin": {
+      "after": "cf972a463225331ad37419d873e5077bf0c5a9978eebd98f2bed2aacd5ee3bc4",
+      "before": null
+    },
+    "art/native-r170-helmet/Metal053A_2K-JPG_NormalGL.jpg.bin": {
+      "after": "9a5dcecbac6d8ff8d8f2e7f1d4f4f2d9698b75d6d2ecce22f1fcaed7df449bf7",
+      "before": null
+    },
+    "art/native-r170-helmet/Metal053A_2K-JPG_Roughness.jpg.bin": {
+      "after": "d6f63e5522620485f83763c900d0ebe3600fa35f52e66650c8f1d75d55122138",
+      "before": null
+    },
+    "art/native-r170-helmet/SOURCE-CREDITS.md": {
+      "after": "4e5bff23bfce23e97fca4126d337dc7d3e10587c18420a03ae83360202cbec7f",
+      "before": null
+    },
+    "art/native-r170-helmet/helmet-role-uv2-tangent.bin": {
+      "after": "6140083c31d539d932e36059a890c3d196ed6abe6eb44632f8096e27c51c3723",
+      "before": null
+    },
+    "art/native-r170-helmet/source-files.json": {
+      "after": "2170606658dcb5705953a76c45287b2a46207c930dc0cbed3c90cb2858a48100",
+      "before": null
+    },
+    "export_presets.cfg": {
+      "after": "34677135e861f151e1ac49ae640452b428de85a483f50d04f4bd408050a4a718",
+      "before": "ebc329e2803840da8d2fbc779e4e707ce328bcc53a692c6c54ed28202fadf0d2",
+      "scope": "only prepend exact R170 raw credits/asset filters; preserve all newer R169 filters"
+    },
+    "frontier_r130_native_armored_spear.gd": {
+      "after": "b757031a0e4b2ffcc4b3750b6f73eecdb0c32ee60519c6bcbe281cf8a79a58de",
+      "before": "873716c1523dbb88b8c41b81ebb4005a9dbd24cd651f8f2974e91ca255a95050"
+    },
+    "frontier_r161_native_render_quality.gd": {
+      "after": "c2f1397d4009380a33cf9d88c2f328e94982f3ce84736255794368a7e4934fb0",
+      "before": "8142b69b1f126eeed126f66192a57ef1985f69475b6d43aa73385330aa10b10a"
+    },
+    "frontier_r170_helmet_detail.gdshader": {
+      "after": "38bf39c5af2a875633d4e142a1c26149d3c3d4009c2b155b47d815659f33ccdf",
+      "before": null
+    },
+    "frontier_r170_native_helmet.gd": {
+      "after": "41a2f2be0e656fb307dde7b1e326f612a7028478583973f4c2ced6d6d145fe05",
+      "before": null
+    },
+    "frontier_r171_native_satellite_berry.gd": {
+      "after": "10929a703c626fcce6ec2fe7c76974dd1f90747f86b7a9e3e357d6f8cf723220",
+      "before": null
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "e4f3aa2f333dbf1e323cede8a119fc3268747310716b10e3d866d496a57653fc",
+      "before": "d970d6124bfd9d4060d053c94333332a9f4547edbb4a771953e7d66222006c2f",
+      "scope": "R171 four additive hooks exact + R174 seven exact patch hunks zero fuzz + reverse equality to R175; existing R168 production/R167 ridge/R165 AI and all latest R169 source preserved"
+    }
+  },
+  "expected_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_pre_import_full_files_sha256": "229edfa02dfef4f231898dd35ce302261868d6db1c8c46720e00bfa84b3f53bb",
+  "expected_source_files_sha256": "21a6041cdb1285f72b21e37760e64835fe23c14ae2f601e54bf2a6768bf68440",
+  "fixture_flags": [
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot",
+    "--r140-armored-chainmail-pilot",
+    "--r145-armored-woven-pilot",
+    "--r170-armored-helmet-pilot"
+  ],
+  "fixture_scope": "Same seed1 actual existing own spear8, 21 bounded natural probe intervals and one original actual query/rig/reset, 13 actual 2K maps and six actual surface counts, no battle orders, no save/berry/ridge/production repeats. Exact source-native binding only, no actual raster. R174 startup source pinned but no quality progression or GPU proof claimed; fixture headless source/mesh only.",
+  "fixture_sha256": "3e0a8d142d4f8dc7aad8aa23dd4a38cf5d3bd8fe45ccddff0765b2a42f216b2f",
+  "fixture_success_marker": "R177_NATIVE_CURRENT_SIX_ROLE_PROOF",
+  "full_count_preimport": 3425,
+  "import_count_preimport": 788,
+  "no_other_source_change": true,
+  "public": false,
+  "r170_overlay_receipt_sha256": "410443b0a22d64d1d90485f59a49cd61c2dc486362bdfe743279be32c312ff72",
+  "r170_preset_reverse_equality": true,
+  "r171_four_additive_hooks_reverse_equality": true,
+  "r171_guard_pins_unchanged": {
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_realm_photo_berry.gd": "61d71016fee9e7af2e2f8e2d1ec700f5d390308c9a8d6eaa8aa1357e804b6281",
+    "frontier_realm_resource_inspection.gd": "8bf116a7968cb58ba84a51bbe7371c0cc2529a725d1c9399bccd5392ceb9a041",
+    "frontier_satellite_field_art.gd": "0727a3f093f1f1a723e70723070d21d55cd9857215e7d13325bc256c90095e5d",
+    "frontier_team_view.gd": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+    "frontier_v26_current_outpost_stock_presentation.gd": "18f7bac9376c141ca5c7ab5ead470aa7ef9553ef7ab372ff173f8ceb7bc75518"
+  },
+  "r171_source_receipt_sha256": "1f2957d1c03e297a6edd9205580474b89b8dfec2828f9ea651972cea572bc964",
+  "r173_direct_rally_not_integrated": true,
+  "r174_patch_sha256": "cc622179ef5d0ef646be2542f05acfb3380895c9d1bda184ad0b81d23f0e83d2",
+  "r174_patch_zero_fuzz_reverse_equality": true,
+  "r174_pending_not_integrated": false,
+  "r174_source_receipt_sha256": "7a76007cc85a217739abedfbe9235dea3b085ab5e77cc3e2e42bd60ec6c70e61",
+  "r175_source_receipt_sha256": "896b008f83dc725f508de57b92a89ae1063649f15ff5598c07b4ade05af80869",
+  "schema": "vc-r177-source-only-helmet-berry-progressive-quality-integrated/1",
+  "source_count_preimport": 2550
+}

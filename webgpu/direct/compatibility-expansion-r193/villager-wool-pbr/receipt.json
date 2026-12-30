@@ -1,0 +1,52 @@
+{
+  "schema": "vc-r193-native-villager-wool-source-overlay/1",
+  "base_exact": "/workspace/scratch/539b1a9434de/vc-r189-integrated-portal-forestry-private-source/project",
+  "source_native_authored_body_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+  "source_native_licensed_work_rig_sha256": "771eaf071bb0f1b24004383fb05d6aef3a82f33ad277dabf1e768b5bfc341798",
+  "source_existing_credits_sha256": "570fa08ece922c0e43b97c54550c92be37f2cd74f474218b6779a2633fd42de0",
+  "source_geometry_evidence_sha256": "2543576b3552500a9057c51015a4dbeffbd3243557748c3bc3aef0eea983dbcc",
+  "actual_web_r188_prior_receipt_sha256": "d4135d65854e6bd432154af9bfd7e9daf5ce7917dc6d717b382ce4db17cdf697",
+  "prior_actual_opening": "Four visible genuine detail workers at approx20.09 logical pixels, actual gather_wood/gather_food/Walk source clips, 16816 authored body tris and 264 exact existing worked tools, 17 anatomy/20 native binds. Existing high cap4 rather than seven; R115 optional height24 not active. R193 deliberately uses actual own high-detail cap4 and threshold18; remaining low detail workers not claimed upgraded.",
+  "genuine_new_source": "Existing exact official ambientCG Fabric019 CC0 original coauthored procedural 2K color/normalGL/roughness, no new raw assets or copies, existing genuine Vinish authored Wool_Green cap1304 and Wool_Cream tunic4828. Actual source per-role rest UV densities 12.69462/16.04503, .16m design tile and source 64 weave repeats physically approx2.5mm before native miniature scale. Old 2K linen color/1K normal fallback exact current source kept. New wool neutral normalized to prior median linear color and exact existing faction dye, no double pattern. 228 original degenerate tunic UV faces get derivative normal influence zero; not newer UV or full valid mapping claim. Same mesh geometry, existing tool surface and native actual work clips/skin/transform.",
+  "raw_source_pins": {
+    "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f",
+    "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666",
+    "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f"
+  },
+  "new_raw_asset_count": 0,
+  "private_flag": "--r193-worker-wool-pilot",
+  "old_other_roles_unchanged": [
+    "Leather_Brown",
+    "Wool_Brown",
+    "Hair_Brown",
+    "Face_G",
+    "Wrap_Wool",
+    "Skin_2",
+    "Sole_Black",
+    "native tools"
+  ],
+  "actual_gpu_texture_policy": "When R145 actor pilot enabled and same actual model ID, reuse its exact already uploaded texture or load one exact source map directly into its own cache and mark same-frame lease, no duplicate source GPU upload. Otherwise standalone worker-private stage one original texture per actual frame. One atomic whole two-role bind per eligible actor, restore exact baseline when actor leaves or source held. Existing R83 max4 and native source selection/actual current fog unchanged.",
+  "actual_native": false,
+  "actual_raster": false,
+  "actual_query_tested": false,
+  "overlay_files": [
+    {
+      "path": "frontier_r193_native_worker_wool.gd",
+      "base_sha256": null,
+      "sha256": "be562656c793ecb32b4dbf7dc14f300dab7794cbd4546c2e02329482c2fa3eb3",
+      "bytes": 8806
+    },
+    {
+      "path": "frontier_r193_worker_wool.gdshader",
+      "base_sha256": null,
+      "sha256": "2f895b6d2e7d46565d05f3bfedb3dd21f7723eaa3b1cdd93c037551783500868",
+      "bytes": 1308
+    },
+    {
+      "path": "frontier_r83_native_worker_detail.gd",
+      "base_sha256": "7493088cd430bfc91f40f56220a53fddc2a07f319ce62baafb288a7faea400c3",
+      "sha256": "c614d2239193b5c7d78a63519e7f765ce08be9488f053d0333642c535f28d131",
+      "bytes": 27457
+    }
+  ]
+}

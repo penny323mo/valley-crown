@@ -1,0 +1,248 @@
+
+## R186: ordinary late forestry transition, independent of extra-population
+## experiments. Only one genuine paid native woodlot/reseed can be selected
+## after all existing R176/inherited decisions have actually yielded.
+## No new price, actor/resource grant, military threshold, fog or mask.
+const R186_FORESTRY_CHECK_TICKS:=52
+const R186_FORESTRY_PLOT_TICKS:=130
+const R186_FORESTRY_SCAN_BUDGET:=120
+const R186_FORESTRY_NATIVE_ATTEMPTS:=3
+var r186_forestry_due:Dictionary={}
+var r186_forestry_cursor:Dictionary={}
+var r186_forestry_reasons:Dictionary={}
+var r186_forestry_latest:Dictionary={}
+var r186_forestry_orders:Array=[] # observation only
+
+func _r186_note_forestry(seat:int,reason:String,info:Dictionary={}):
+	if not r186_forestry_reasons.has(seat):r186_forestry_reasons[seat]={}
+	var counts:Dictionary=r186_forestry_reasons[seat]
+	counts[reason]=int(counts.get(reason,0))+1
+	var row:Dictionary=info.duplicate(true)
+	row.merge({"reason":reason,"tick":match_state.ticks},true)
+	r186_forestry_latest[seat]=row
+
+func _r186_record_forestry(seat:int,action:String,info:Dictionary):
+	var row:Dictionary=info.duplicate(true)
+	row.merge({"seat":seat,"tick":match_state.ticks,"action":action},true)
+	if r186_forestry_orders.size()>=256:r186_forestry_orders.pop_front()
+	r186_forestry_orders.append(row)
+
+func _r186_worker_state(p:Dictionary)->Dictionary:
+	var result:Dictionary={}
+	for id:int in p.worker_ids:
+		var a:Dictionary=match_state.people[id]
+		result[id]=[a.mode,a.job,a.phase,a.goal,a.cargo,a.work,a.cursor,a.pace]
+	return result
+
+func _r186_growth_stamp()->Array:
+	var events:Array=parallel_growth.receipts
+	return [events.size(),"" if events.is_empty() else str(events[-1])]
+
+func _r186_visible_timber(seat:int,p:Dictionary)->Dictionary:
+	var g=match_state
+	var finite:=0
+	var field:=0
+	var cargo:=0
+	# Authored own home wood positions are already known map data; read
+	# live owner/amount only after ordinary current native visibility.
+	for id:int in p.stocks:
+		var n:Dictionary=g.stock[id]
+		if n.kind!=1 or n.source>=0:continue
+		if not g._visible(seat,n.pos):return {"known":false}
+		if n.owner!=seat or n.has("woodlot_site"):return {"known":false}
+		finite+=maxi(0,int(n.left))
+	# Visible actually held neutral timber is a conservative alternative
+	# supply estimate. Unknown/hidden neutral contents are not consulted.
+	for n:Dictionary in g.stock:
+		if not g._visible(seat,n.pos):continue
+		if n.kind!=1 or n.owner!=seat or n.source<0 or n.left<=0:continue
+		if g._satellite_flag_access(seat,n.id):field+=int(n.left)
+	for id:int in p.worker_ids:
+		var a:Dictionary=g.people[id]
+		if a.hp<=0. or not g._visible(seat,a.pos):continue
+		if a.material==1 and a.cargo>0:cargo+=int(a.cargo)
+	return {"known":true,"home_finite":finite,"accessible_visible_neutral":field,"actual_wood_cargo":cargo}
+
+func _r186_live_yard_mask(seat:int)->Dictionary:
+	var g=match_state
+	var reserved:Dictionary={}
+	for yard:Vector2i in g.map.seats[seat].yards:
+		# Keep both original native production-role envelopes free for
+		# future military expansion; do not merely avoid their centers.
+		for role:String in ["barracks","stable"]:
+			for q:Vector2i in g.site_footprint(role,yard,true):reserved[q]=true
+	return reserved
+
+func _r186_plot_mask(seat:int,p:Dictionary,q:Vector2i,reserved:Dictionary,occupied:Dictionary)->Array:
+	var g=match_state
+	if not g.home_survey[seat].has(q) or g.map.distance(q-p.keep)<6 or not g._visible(seat,q):return []
+	var mask:Array=g.site_footprint("woodlot",q)
+	if mask.is_empty() or not g._clears_home_drive(p,mask):return []
+	for c:Vector2i in mask:
+		if not g.home_survey[seat].has(c) or not g._visible(seat,c) or not g._free(c) or g.live_flag_stock_at(c) or g.map.artery_cells.has(c) or reserved.has(c) or occupied.has(c):return []
+	if not g.site_contact("woodlot",q).any(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c) and g._free(c)):return []
+	return mask
+
+func _r186_paid_forestry(seat:int,action:String,site_id:int,worker:int,before:Array,cost:Array,reserve:Array,info:Dictionary,mask:Array,prior_generation:int):
+	var g=match_state
+	var site:Dictionary=g.sites[site_id]
+	# Native API has already committed the order/fee. This is only an
+	# actual receipt for the existing civic and operation observers.
+	_paid_civic(seat,action,site_id,before,cost)
+	_op_record(seat,action,site_id,worker)
+	_r186_record_forestry(seat,action,{"site":site_id,"worker":worker,"cell":[site.pos.x,site.pos.y],"mask":mask.map(func(c):return [c.x,c.y]),"actual_site_owner":site.owner,"actual_builder":site.builder,"actual_done":site.done,"actual_replanting":site.get("replanting",false),"prior_generation":prior_generation,"before":before,"after":g.bank(seat),"actual_fee":cost.duplicate(),"retained_budget":reserve.duplicate(),"actual_visible_full_home_mask":mask.all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)),"trigger":info.duplicate(true)})
+
+func _r186_try_plant(seat:int,p:Dictionary,ids:Array,before:Array,cost:Array,reserve:Array,info:Dictionary)->bool:
+	var g=match_state
+	var candidates:Array=g.map.area(p.keep,18)
+	candidates.sort_custom(func(x,y):
+		var dx:int=g.map.distance(x-p.entry);var dy:int=g.map.distance(y-p.entry)
+		return dx<dy if dx!=dy else _canonical_less(seat,x,y,p.keep))
+	var reserved:Dictionary=_r186_live_yard_mask(seat)
+	var occupied:Dictionary={}
+	for a:Dictionary in g.people.values():
+		if not g._visible(seat,a.pos):continue
+		if a.hp>0.:occupied[a.pos]=true
+	var cursor:int=int(r186_forestry_cursor.get(seat,0))
+	var attempts:=0
+	for i:int in mini(R186_FORESTRY_SCAN_BUDGET,candidates.size()):
+		var index:int=posmod(cursor+i,candidates.size())
+		var q:Vector2i=candidates[index]
+		r186_forestry_cursor[seat]=posmod(index+1,candidates.size())
+		var mask:Array=_r186_plot_mask(seat,p,q,reserved,occupied)
+		if mask.is_empty():continue
+		var workers:Array=ids.duplicate()
+		workers.sort_custom(func(x,y):
+			var dx:int=g.map.distance(g.people[x].pos-q);var dy:int=g.map.distance(g.people[y].pos-q)
+			return dx<dy if dx!=dy else x<y)
+		for id:int in workers:
+			if attempts>=R186_FORESTRY_NATIVE_ATTEMPTS:return false
+			attempts+=1
+			# Native build_open owns full paid placement, actual collisions,
+			# route survival, builder path and transactional fee/rollback.
+			if not g.build_open(seat,id,"woodlot",q):continue
+			_r186_paid_forestry(seat,"r186_paid_woodlot_plant",g.sites.size()-1,id,before,cost,reserve,info,mask,0)
+			return true
+	return false
+
+func _r186_forestry_transition(seat:int,p:Dictionary):
+	var g=match_state
+	if g.ticks<int(r186_forestry_due.get(seat,0)):
+		_r186_note_forestry(seat,"cadence_wait")
+		return
+	r186_forestry_due[seat]=g.ticks+R186_FORESTRY_CHECK_TICKS
+	var ordinary:Dictionary=_ordinary_goal(seat,p)
+	var info:Dictionary={"bank":g.bank(seat),"field":ordinary.field,"age":p.age,"ordinary_goal":ordinary.goal.duplicate(),"preferred_role":ordinary.kind}
+	if not _selected(seat) or not _lab_model(g) or g.map.get_script()!=ParallelModel.ParallelMap or not g.realm_forestry_enabled() or p.age!=3 or p.age_ready>0 or p.guild_ready>0:
+		_r186_note_forestry(seat,"scope_or_age",info);return
+	# Do not repurpose any active population plan or protected expedition.
+	if r165_plan.has(seat) or satellite_expeditions.has(seat) or _home_enemy(seat,p):
+		_r186_note_forestry(seat,"existing_plan_expedition_or_home_defence",info);return
+	# Keep native ordinary field limit, current actual counters and all
+	# mandatory civic/siege fee priorities. Not a paid-villager policy.
+	var own:Dictionary=_current_force(seat,p);var enemy:Dictionary=_visible_force(seat)
+	if ordinary.field>=9 or enemy.siege_crew>0 or enemy.horse*2>own.spear or enemy.spear*2>own.bow or (enemy.bow>=2 and own.armour<2 and own.spear+own.bow+own.horse>=3) or enemy.spear+enemy.bow+enemy.horse+enemy.armour>ordinary.field:
+		_r186_note_forestry(seat,"ordinary_cap_or_visible_counter",info);return
+	var mandatory:Dictionary=_reserve_need(seat,p,ordinary.field,_farm(p),g.siege_workshop(seat))
+	if mandatory.kind!="" or budget.get(seat,[0,0,0])!=[0,0,0]:
+		_r186_note_forestry(seat,"mandatory_civic_or_siege_budget",info);return
+	var hall:int=_owned_facility(seat,"barracks")
+	if hall<0 or not g.sites[hall].done or not g._live_hall_site(g.sites[hall]) or not g.sites[hall].queue.is_empty():
+		_r186_note_forestry(seat,"ordinary_hall_not_free",info);return
+	# If a real ordinary recruit could already be paid with claim reserve,
+	# it is not a wood-starvation transition. Preserve original priority.
+	if _afford(p,_sum(g.unit_spec("spear").cost,g.CLAIM_PRICE)) or _afford(p,_sum(g.unit_spec("bow").cost,g.CLAIM_PRICE)):
+		_r186_note_forestry(seat,"native_recruit_affordable",info);return
+	var work:Dictionary=parallel_growth._stock(g,seat,p)
+	info["actual_home_material_slots"]=work.material_slots.duplicate()
+	if work.material_slots[1]>0:
+		_r186_note_forestry(seat,"sustainable_home_timber_slots_remain",info);return
+	var timber:Dictionary=_r186_visible_timber(seat,p)
+	info["actual_visible_timber"]=timber.duplicate(true)
+	if not timber.known:
+		_r186_note_forestry(seat,"home_timber_not_currently_known",info);return
+	# Actual next preferred ordinary fee + claim, plus a second identical
+	# current ordinary fee. This forecasts a finite replacement budget,
+	# not a probability or added bank, and is never spent directly.
+	var need:int=int(ordinary.goal[1])+int(g.unit_spec(ordinary.kind).cost[1])
+	var supply_now:int=int(info.bank[1])+int(timber.home_finite)+int(timber.accessible_visible_neutral)+int(timber.actual_wood_cargo)
+	info["two_recruit_one_claim_wood_need"]=need
+	info["known_wood_bank_plus_supply"]=supply_now
+	if int(info.bank[1])>=int(ordinary.goal[1]) or supply_now>=need:
+		_r186_note_forestry(seat,"known_ordinary_wood_supply_sufficient",info);return
+	# Existing current market supply beats opening a new slow forestry
+	# investment, just as in the original recovery policy.
+	var market:int=_owned_facility(seat,"market")
+	if market>=0:
+		var m:Dictionary=g.sites[market]
+		if m.done and g._visible(seat,m.pos):
+			if not m.market_order.is_empty() and m.market_order.to==1:
+				_r186_note_forestry(seat,"actual_wood_market_order",info);return
+			if m.market_order.is_empty():
+				for k:int in [0,2]:
+					var quote:Dictionary=g.market_quote(k,1)
+					if not quote.is_empty() and p.bank[k]>=ordinary.goal[k]+quote.paid and p.bank[1]+quote.amount>=ordinary.goal[1]:
+						_r186_note_forestry(seat,"native_market_alternative",info);return
+	var ids:Array=_idle(seat,p)
+	var protected_worker:int=int(retained_guards.get(seat,{}).get("worker",-1))
+	ids=ids.filter(func(id):return id!=protected_worker)
+	if ids.is_empty():
+		_r186_note_forestry(seat,"no_current_idle_home_worker",info);return
+	var existing:int=g.woodlot_site(seat)
+	var mask:Array=[]
+	var generation:=0
+	if existing<0:
+		if not g.woodlot_available(seat):
+			_r186_note_forestry(seat,"native_woodlot_not_available",info);return
+	else:
+		var site:Dictionary=g.sites[existing]
+		if not g._visible(seat,site.pos) or site.owner!=seat or not site.done or site.hp<=0. or not site.has("timber"):
+			_r186_note_forestry(seat,"existing_plantation_unfinished_or_not_current",info);return
+		mask=g.site_footprint("woodlot",site.pos)
+		if not mask.all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):
+			_r186_note_forestry(seat,"existing_plantation_mask_not_current_home",info);return
+		if not g.woodlot_replant_available(seat,existing):
+			_r186_note_forestry(seat,"existing_managed_timber_or_reseed_unavailable",info);return
+		generation=int(g.stock[site.timber].generation)
+	var before:Array=g.bank(seat)
+	var cost:Array=g.WOODLOT_SPEC.cost.duplicate() if existing<0 else g.WOODLOT_REPLANT_COST.duplicate()
+	# Native forestry costs no wood; retain every actual wood unit (even
+	# if below claim) plus full next ordinary recruit+claim food/iron.
+	# Preserve the same original recovery reserve without inventing wood.
+	var reserve:Array=[ordinary.goal[0],before[1],ordinary.goal[2]]
+	info["actual_native_fee"]=cost.duplicate();info["retained_budget"]=reserve.duplicate()
+	if cost[1]!=0 or not _afford(p,cost,reserve):
+		_r186_note_forestry(seat,"actual_forestry_fee_and_ordinary_reserve",info);return
+	r186_forestry_due[seat]=g.ticks+R186_FORESTRY_PLOT_TICKS
+	if existing<0:
+		if _r186_try_plant(seat,p,ids,before,cost,reserve,info):
+			_r186_note_forestry(seat,"actual_paid_plant",info);return
+		_r186_note_forestry(seat,"bounded_native_plot_not_accepted",info);return
+	for id:int in ids.slice(0,R186_FORESTRY_NATIVE_ATTEMPTS):
+		if not g.replant_woodlot(seat,id,existing):continue
+		_r186_paid_forestry(seat,"r186_paid_woodlot_reseed",existing,id,before,cost,reserve,info,mask,generation)
+		_r186_note_forestry(seat,"actual_paid_reseed",info);return
+	_r186_note_forestry(seat,"native_reseed_not_accepted",info)
+
+func _economy(seat:int,p:Dictionary)->void:
+	# Exact previous R176 source runs first, including all inherited
+	# native actions and ordinary population plan. This extra transition
+	# sees only an unused decision and cannot overwrite any actual work.
+	if not _selected(seat):
+		_r186_previous_economy(seat,p)
+		return
+	var g=match_state
+	var before:Array=g.bank(seat)
+	var workers:Dictionary=_r186_worker_state(p)
+	var sites_before:int=g.sites.size()
+	var ready_before:int=p.worker_ready
+	var outer:Array=_r165_outer_priority_stamp()
+	var growth:Array=_r186_growth_stamp()
+	_r186_previous_economy(seat,p)
+	if before!=g.bank(seat) or sites_before!=g.sites.size() or ready_before!=p.worker_ready:
+		_r186_note_forestry(seat,"prior_paid_site_or_queue_priority");return
+	if workers!=_r186_worker_state(p):
+		_r186_note_forestry(seat,"prior_worker_order_priority");return
+	if outer!=_r165_outer_priority_stamp() or growth!=_r186_growth_stamp():
+		_r186_note_forestry(seat,"prior_outer_or_growth_priority");return
+	_r186_forestry_transition(seat,p)

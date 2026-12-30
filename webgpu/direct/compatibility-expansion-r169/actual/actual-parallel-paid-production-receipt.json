@@ -1,0 +1,106 @@
+{
+  "actual": {
+    "actual_browser": false,
+    "actual_physical_touch": false,
+    "actual_raster": false,
+    "failures": [
+      "actual new native parallel production button current offer and safe geometry"
+    ],
+    "first_paid_site": {
+      "actual_bank_delta": [
+        0,
+        -70,
+        0
+      ],
+      "actual_contact": [
+        66,
+        5
+      ],
+      "actual_footprint_cells": 21,
+      "completed_tick": 211,
+      "first_work_tick": 22,
+      "payment_tick": 0,
+      "plot": [
+        67,
+        8
+      ],
+      "site": 0,
+      "worker": 1
+    },
+    "fixture_fog": false,
+    "fixture_grants": false,
+    "fixture_native_button_signal_only": true,
+    "fixture_positions": false,
+    "fixture_spawn": false,
+    "opening_bank": [
+      115,
+      110,
+      24
+    ],
+    "opponent_AI_progression_tested": false,
+    "ordinary_training": {
+      "actual_bank_delta": [
+        -30,
+        -20,
+        0
+      ],
+      "actual_native_tick": 407,
+      "role": {
+        "kind": "spear",
+        "left": 6.0
+      },
+      "site": 0
+    },
+    "parallel_offer": {
+      "actual_current_button": false,
+      "actual_raster_verified": false,
+      "last_order": {},
+      "max_additional_halls": 4,
+      "native_model_save_economy_unchanged": true,
+      "native_train_only": true,
+      "offer": {},
+      "schema": "vc-r168-native-parallel-paid-production/1"
+    },
+    "pass": false,
+    "phone": false,
+    "public": false,
+    "schema": "vc-r169-native-parallel-paid-production-proof/1",
+    "second_native_preview": {
+      "actual_preview_count": 1,
+      "cell": [
+        62,
+        9
+      ]
+    },
+    "second_paid_site": {
+      "actual_bank_delta": [
+        0,
+        -70,
+        0
+      ],
+      "actual_contact": [
+        64,
+        7
+      ],
+      "actual_footprint_cells": 21,
+      "completed_tick": 407,
+      "first_work_tick": 218,
+      "payment_tick": 211,
+      "plot": [
+        62,
+        9
+      ],
+      "site": 1,
+      "worker": 1
+    }
+  },
+  "actual_check_exit": 0,
+  "actual_native_exit": 1,
+  "actual_native_runs": 1,
+  "actual_physical_touch": false,
+  "actual_raster": false,
+  "native_log_sha256": "ed03477b4659c62ecfb6493f03059254a7ad8256fcfb959bf45d23fe7461fc24",
+  "public": false,
+  "schema": "vc-r169-native-parallel-production-actual-receipt/1",
+  "verdict": "HOLD"
+}
