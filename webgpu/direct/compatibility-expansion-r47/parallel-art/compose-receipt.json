@@ -1,0 +1,62 @@
+{
+  "schema": "vc-r47-parallel-art-detached-compose/1",
+  "scope": "source-only exact parallel R46 route derivation; native pack/manifest unchanged; no stage/engine/browser/deployment",
+  "prior_stage_sha256": "5773bce59d712ebb1105cd4335f251a2f32f300c266d86ed90e9ed585256a30b",
+  "native_profile": "vc-r46-parallel-fronts-six/1",
+  "native_geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+  "native_model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+  "native_pack_sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b",
+  "native_manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+  "route": "frontier-six-r47-parallel-art-pilot.html",
+  "new_files": {
+    "runtime/compatibility-parallel-scene-r47-art.mjs": {
+      "sha256": "d0a205331455e57598fc35f26a5878ac8598b62e6af8234f5a12ac135d6a242e",
+      "bytes": 27280
+    },
+    "runtime/compatibility-parallel-stock-fit-r47-art.mjs": {
+      "sha256": "4af738aecd8be1362172c0a627a8724031509869bf3c51c2c29ee12afba2423c",
+      "bytes": 13288
+    },
+    "runtime/compatibility-parallel-contact-r47-art.mjs": {
+      "sha256": "daf3036b33261b74aa2bee175b514c8dfccc0f605ebcab25f7d0d3dab43ec40b",
+      "bytes": 6391
+    },
+    "runtime/compatibility-parallel-resource-pigment-r47-art.mjs": {
+      "sha256": "86a50376904dc2a6b4211c8cf7cc82b760fb349d27edf186ef921784fee4605a",
+      "bytes": 4263
+    },
+    "runtime/compatibility-parallel-host-r47-art.mjs": {
+      "sha256": "01c94773dcfb80691decf8f3ccf0d9f0cafe59f8c5e71a78b8cd30b17c65a271",
+      "bytes": 15329
+    },
+    "runtime/boot_verified_parallel_r47_art.mjs": {
+      "sha256": "9caf694a7726c6ed5d12a7908ae7a07dd47cedd78fecac0c0f84f3b0ab719118",
+      "bytes": 3276
+    },
+    "runtime/compatibility-parallel-ore-outcrop-r47-art.mjs": {
+      "sha256": "2f0529f298033a8f6dc8762bf5f0ad32ca64fedb581d18e1f7cc9ae31a900a08",
+      "bytes": 8964
+    },
+    "runtime/compatibility-parallel-stone-helm-r47-art.mjs": {
+      "sha256": "2d5bb979d051c55e7e37c3fc0ceb7353de82c88a6ee8c9f3495c9b2f0ebf97d7",
+      "bytes": 14176
+    },
+    "frontier-six-r47-parallel-art-pilot.html": {
+      "sha256": "b6827af42ef511ae1d62c8a68124894a1dfa1f7b8be607ce070a32a3ae4758ea",
+      "bytes": 6163
+    }
+  },
+  "old_route_unchanged": true,
+  "required_new_assets": [
+    {
+      "path": "assets/landscape/photo-ore-cluster.glb",
+      "sha256": "26c8a07cc5ff2f9d9bbb9776df04a0324a8dde9a4fa6f53f25a768f1135a0d74",
+      "bytes": 250652
+    },
+    {
+      "path": "assets/roles/donor-man-at-arms.glb",
+      "sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+      "bytes": 1255176
+    }
+  ]
+}

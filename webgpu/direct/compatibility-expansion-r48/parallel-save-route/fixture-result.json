@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "checks": 13,
+  "cases": [
+    "unqualified installer does not access storage",
+    "empty read is read-only",
+    "explicit initial CAS then exact read hash",
+    "empty expected cannot overwrite",
+    "explicit expected hash allows replacement",
+    "two cooperating writers: exactly one succeeds",
+    "direct non-cooperating change just before write is denied",
+    "quota failure retains old in mock storage",
+    "invalid existing empty string blocks overwrite",
+    "invalid or oversized commits denied before lock",
+    "unsupported operations cannot remove or read legacy",
+    "no lock means no operation",
+    "unverified readback cannot claim commit"
+  ],
+  "scope": "detached injected mock Storage/Web Locks and actual Node SHA; not actual storage, Godot, browser, save payload parser or export"
+}

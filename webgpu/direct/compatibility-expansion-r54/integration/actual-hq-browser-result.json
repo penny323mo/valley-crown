@@ -1,0 +1,3202 @@
+{
+  "schema": "vc-r54-parallel-hq-web-browser-smoke/1",
+  "scope": "one private local unchanged R46 parallel fresh-only native title and current R54 full-resolution original source/material identity, detailed R53 hall, R53 terrain proof; cloud desktop Chromium SwiftShader actual 1168×540 capture; no new native export, phone/saves/housing/gameplay/full renderer proof",
+  "runner_sha256": "dfc5f05f500317835f65f2a770249fa3e8408965392feb26de2bf3114f1c875e",
+  "pass": false,
+  "native_pass": true,
+  "visual_pass": false,
+  "opening_seconds": 23.58920642299927,
+  "stage": {
+    "stage_receipt_sha256": "e363a809d6cdd3de946a56c4abd798c94cb8f07a9a4a7f2962258a26341a8121",
+    "manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+    "pack": {
+      "bytes": 58390640,
+      "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+      "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+    },
+    "profile": "vc-r46-parallel-fronts-six/1",
+    "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+    "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+    "save_mode": "fresh_only_codec_unqualified",
+    "target_native_proof_sha256": "c34df2b4d426beef6891296dcde611f25e5336ab09fefd0768b8d29797328f5a",
+    "export_receipt_sha256": "58793548fb4569f61f2cf41948a10a93186a16c3a80148f057a53b3232fd1f59",
+    "packed_resource_proof_sha256": "1f1ea0aece2d0766b180bbce0c0aa8a7ccf2ca863ea5f331af09e952a91cba7e",
+    "prior_stage_receipt_sha256": "204d6ad73e9a72cb204a83bce880d1a76a9b44015c198a3de46d470579930de5",
+    "compose_sha256": "97f45ca46e52add799ea493dc1f288976d2ee9f5bf881d8d35a9e8e422064d0f",
+    "route": "frontier-six-r54-parallel-hq-pilot.html",
+    "art_additions": 11,
+    "ore_donor_sha256": "26c8a07cc5ff2f9d9bbb9776df04a0324a8dde9a4fa6f53f25a768f1135a0d74",
+    "helm_donor_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+    "source_credits_verified": true,
+    "full_additions": 19,
+    "exact_hd_originals": 7
+  },
+  "pack_single_request_exact": true,
+  "pack_single_request_final": true,
+  "native_fallback_after_close": true,
+  "diagnostic_unqualified_screenshot": {
+    "path": "actual-r54-parallel-hq-candidate.png",
+    "bytes": 794565,
+    "sha256": "a3ec3e1826b3bc3843afa1b4a391c70c88bf3f9a632c082a94b75366021244f1",
+    "size": [
+      1168,
+      540
+    ]
+  },
+  "historical_parallel_comparison": {
+    "eligible": false,
+    "reason": "native camera mismatch or exact current bracket unavailable"
+  },
+  "elapsed_seconds": 174.397,
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "nonlocal_requests": [],
+  "raw_receipt_sha256": "04229b774b1d001a2671c7454d10659d491e60c4a74eab2100c9a7b67db76abf",
+  "raw_receipt_bytes": 2539440,
+  "exact_hd_requests_and_responses": {
+    "hd_requests": [
+      {
+        "url": "http://127.0.0.1:46747/assets/hd-material-r54/leafy_grass_diff_2k.jpg",
+        "method": "GET",
+        "resource_type": "fetch"
+      },
+      {
+        "url": "http://127.0.0.1:46747/assets/hd-material-r54/grass_path_2_diff_2k.jpg",
+        "method": "GET",
+        "resource_type": "fetch"
+      },
+      {
+        "url": "http://127.0.0.1:46747/assets/hd-material-r54/leafy_grass_nor_gl_2k.jpg",
+        "method": "GET",
+        "resource_type": "fetch"
+      },
+      {
+        "url": "http://127.0.0.1:46747/assets/hd-material-r54/grass_path_2_nor_gl_2k.jpg",
+        "method": "GET",
+        "resource_type": "fetch"
+      },
+      {
+        "url": "http://127.0.0.1:46747/assets/hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+        "method": "GET",
+        "resource_type": "fetch"
+      },
+      {
+        "url": "http://127.0.0.1:46747/assets/hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+        "method": "GET",
+        "resource_type": "fetch"
+      },
+      {
+        "url": "http://127.0.0.1:46747/assets/hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+        "method": "GET",
+        "resource_type": "fetch"
+      }
+    ],
+    "hd_responses": [
+      {
+        "url": "http://127.0.0.1:46747/assets/hd-material-r54/leafy_grass_nor_gl_2k.jpg",
+        "status": 200,
+        "content_length": "6047262"
+      },
+      {
+        "url": "http://127.0.0.1:46747/assets/hd-material-r54/grass_path_2_diff_2k.jpg",
+        "status": 200,
+        "content_length": "2788295"
+      },
+      {
+        "url": "http://127.0.0.1:46747/assets/hd-material-r54/leafy_grass_diff_2k.jpg",
+        "status": 200,
+        "content_length": "4766204"
+      },
+      {
+        "url": "http://127.0.0.1:46747/assets/hd-material-r54/grass_path_2_nor_gl_2k.jpg",
+        "status": 200,
+        "content_length": "2506245"
+      },
+      {
+        "url": "http://127.0.0.1:46747/assets/hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+        "status": 200,
+        "content_length": "3768092"
+      },
+      {
+        "url": "http://127.0.0.1:46747/assets/hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+        "status": 200,
+        "content_length": "4606374"
+      },
+      {
+        "url": "http://127.0.0.1:46747/assets/hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+        "status": 200,
+        "content_length": "3485850"
+      }
+    ]
+  },
+  "bracket_result": {
+    "pass": false,
+    "partial": false,
+    "same_camera_exact_current_bracket": false,
+    "exact_same_snapshot": false,
+    "keeps": {},
+    "hd_ground_bound": false,
+    "new_terrain_bound": false
+  },
+  "actual_bracketing_scope": {
+    "before_scope": {
+      "hall": {
+        "keep:0": {
+          "pose": {
+            "id": "keep:0",
+            "key": "settlement:town_center",
+            "world": [
+              -6.375,
+              0,
+              -84.6539840698242
+            ],
+            "yaw": -1.57079637050629,
+            "centerNdc": [
+              0.08963821223112285,
+              0.13709692728919448
+            ]
+          },
+          "fit": {
+            "ok": true,
+            "classification": "WHOLE_AND_PIECES_FIT",
+            "wholeBoundsFits": true,
+            "pieceCount": 247,
+            "pieceChecks": 247,
+            "failedPieceCount": 0,
+            "failedPieces": [],
+            "componentBoundsRejectedCount": 0,
+            "triangleFallbackChecks": 0,
+            "triangleFallbackFailed": 0,
+            "triangleFallbackRescuedPieces": 0,
+            "meshCount": 7,
+            "vertexCount": 12474,
+            "wholeBounds": [
+              -8.046599955620994,
+              -87.09572460401743,
+              -4.70339988525726,
+              -82.21224354450734
+            ],
+            "sourceSha": "5ea0054dafa7f3de80757499161b4851578ccc9eab8ce7e165a59b9fe05bb40c",
+            "maskCells": 60,
+            "nativeWorld": [
+              -6.375,
+              0,
+              -84.6539840698242
+            ],
+            "nativeYaw": -1.57079637050629,
+            "uniformScale": 0.84,
+            "exactNativePose": true,
+            "currentNativeMask": true,
+            "nativeMutation": false
+          },
+          "source": "5ea0054dafa7f3de80757499161b4851578ccc9eab8ce7e165a59b9fe05bb40c",
+          "stone_hd": {
+            "sourceURL": "https://polyhaven.com/a/modular_fort_01",
+            "creator": "Rico Cilliers / Poly Haven",
+            "license": "CC0-1.0",
+            "pins": [
+              {
+                "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                "bytes": 3768092,
+                "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                "width": 2048,
+                "height": 2048,
+                "color": true,
+                "encoding": "image/jpeg",
+                "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                "sourceDimensions": [
+                  2048,
+                  2048
+                ],
+                "derived": false,
+                "role": "fort_wall_diff",
+                "source_asset": "modular_fort_01",
+                "creator": "Rico Cilliers",
+                "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                "license": "CC0 1.0",
+                "license_url": "https://polyhaven.com/license",
+                "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+              },
+              {
+                "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                "bytes": 4606374,
+                "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                "width": 2048,
+                "height": 2048,
+                "color": false,
+                "encoding": "image/jpeg",
+                "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                "sourceDimensions": [
+                  2048,
+                  2048
+                ],
+                "derived": false,
+                "role": "fort_wall_normal",
+                "source_asset": "modular_fort_01",
+                "creator": "Rico Cilliers",
+                "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                "license": "CC0 1.0",
+                "license_url": "https://polyhaven.com/license",
+                "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+              },
+              {
+                "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                "bytes": 3485850,
+                "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                "width": 2048,
+                "height": 2048,
+                "color": false,
+                "encoding": "image/jpeg",
+                "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                "sourceDimensions": [
+                  2048,
+                  2048
+                ],
+                "derived": false,
+                "role": "fort_wall_arm",
+                "source_asset": "modular_fort_01",
+                "creator": "Rico Cilliers",
+                "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                "license": "CC0 1.0",
+                "license_url": "https://polyhaven.com/license",
+                "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+              }
+            ],
+            "actualRuntimePinnedBytesAndDecode": true,
+            "actualDecodedDimensions": [
+              2048,
+              2048
+            ],
+            "canonicalProof": {
+              "profile": "vc-r54-real-cc0-photo-hd/1",
+              "preset": "full",
+              "kind": "wall",
+              "actualRuntimeDecoded": true,
+              "actualExactByteIdentity": true,
+              "actualSourceDimensionsVerified": true,
+              "sourceRows": [
+                {
+                  "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                  "bytes": 3768092,
+                  "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                  "width": 2048,
+                  "height": 2048,
+                  "color": true,
+                  "encoding": "image/jpeg",
+                  "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                  "sourceDimensions": [
+                    2048,
+                    2048
+                  ],
+                  "derived": false,
+                  "role": "fort_wall_diff",
+                  "source_asset": "modular_fort_01",
+                  "creator": "Rico Cilliers",
+                  "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                  "license": "CC0 1.0",
+                  "license_url": "https://polyhaven.com/license",
+                  "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+                },
+                {
+                  "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                  "bytes": 4606374,
+                  "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                  "width": 2048,
+                  "height": 2048,
+                  "color": false,
+                  "encoding": "image/jpeg",
+                  "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                  "sourceDimensions": [
+                    2048,
+                    2048
+                  ],
+                  "derived": false,
+                  "role": "fort_wall_normal",
+                  "source_asset": "modular_fort_01",
+                  "creator": "Rico Cilliers",
+                  "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                  "license": "CC0 1.0",
+                  "license_url": "https://polyhaven.com/license",
+                  "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+                },
+                {
+                  "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                  "bytes": 3485850,
+                  "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                  "width": 2048,
+                  "height": 2048,
+                  "color": false,
+                  "encoding": "image/jpeg",
+                  "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                  "sourceDimensions": [
+                    2048,
+                    2048
+                  ],
+                  "derived": false,
+                  "role": "fort_wall_arm",
+                  "source_asset": "modular_fort_01",
+                  "creator": "Rico Cilliers",
+                  "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                  "license": "CC0 1.0",
+                  "license_url": "https://polyhaven.com/license",
+                  "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+                }
+              ],
+              "actualImageDimensions": [
+                [
+                  2048,
+                  2048
+                ],
+                [
+                  2048,
+                  2048
+                ],
+                [
+                  2048,
+                  2048
+                ]
+              ],
+              "requestedAnisotropy": 4,
+              "requestedMinification": "linear_mipmap_linear",
+              "requestedMagnification": "linear",
+              "tiling": "repeat",
+              "gpuMemoryEstimateRGBA8MipsBytes": 67108863,
+              "sourceTransferBytes": 11860316,
+              "higherResolutionMapSourceNotUpscaled": true,
+              "actualHardwareSamplingNotMeasured": true,
+              "actualDrawCallsNotMeasured": true,
+              "scope": "Exact image-byte and decoded-size admission only. Not claim of visual improvement until runtime scene binding and capture independently proven."
+            },
+            "notUpscaled": true
+          },
+          "live_bindings": [
+            {
+              "band": "stone",
+              "actualLiveNodeMaterialIdentity": true,
+              "actualMaps": [
+                {
+                  "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                  "width": 2048,
+                  "height": 2048,
+                  "textureBoundToLiveMaterial": true
+                },
+                {
+                  "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                  "width": 2048,
+                  "height": 2048,
+                  "textureBoundToLiveMaterial": true
+                },
+                {
+                  "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                  "width": 2048,
+                  "height": 2048,
+                  "textureBoundToLiveMaterial": true
+                }
+              ],
+              "triangles": 858
+            },
+            {
+              "band": "dressed",
+              "actualLiveNodeMaterialIdentity": true,
+              "actualMaps": [
+                {
+                  "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                  "width": 2048,
+                  "height": 2048,
+                  "textureBoundToLiveMaterial": true
+                },
+                {
+                  "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                  "width": 2048,
+                  "height": 2048,
+                  "textureBoundToLiveMaterial": true
+                },
+                {
+                  "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                  "width": 2048,
+                  "height": 2048,
+                  "textureBoundToLiveMaterial": true
+                }
+              ],
+              "triangles": 2194
+            }
+          ],
+          "donor_band_triangles": {
+            "stone": 858,
+            "dressed": 2194,
+            "timber": 554,
+            "daub": 148,
+            "roof": 14,
+            "lead": 142,
+            "recess": 248
+          }
+        }
+      },
+      "ground": {
+        "profile": "vc-r54-real-cc0-photo-hd/1",
+        "preset": "full",
+        "kind": "ground",
+        "actualRuntimeDecoded": true,
+        "actualExactByteIdentity": true,
+        "actualSourceDimensionsVerified": true,
+        "sourceRows": [
+          {
+            "file": "hd-material-r54/leafy_grass_diff_2k.jpg",
+            "bytes": 4766204,
+            "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+            "width": 2048,
+            "height": 2048,
+            "color": true,
+            "encoding": "image/jpeg",
+            "officialSha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+            "sourceDimensions": [
+              2048,
+              2048
+            ],
+            "derived": false,
+            "role": "meadow_diff",
+            "source_asset": "leafy_grass",
+            "creator": "Charlotte Baglioni",
+            "official_asset": "https://polyhaven.com/a/leafy_grass",
+            "license": "CC0 1.0",
+            "license_url": "https://polyhaven.com/license",
+            "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_diff_2k.jpg"
+          },
+          {
+            "file": "hd-material-r54/grass_path_2_diff_2k.jpg",
+            "bytes": 2788295,
+            "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+            "width": 2048,
+            "height": 2048,
+            "color": true,
+            "encoding": "image/jpeg",
+            "officialSha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+            "sourceDimensions": [
+              2048,
+              2048
+            ],
+            "derived": false,
+            "role": "earth_diff",
+            "source_asset": "grass_path_2",
+            "creator": "Rob Tuytel",
+            "official_asset": "https://polyhaven.com/a/grass_path_2",
+            "license": "CC0 1.0",
+            "license_url": "https://polyhaven.com/license",
+            "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_diff_2k.jpg"
+          },
+          {
+            "file": "hd-material-r54/leafy_grass_nor_gl_2k.jpg",
+            "bytes": 6047262,
+            "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+            "width": 2048,
+            "height": 2048,
+            "color": false,
+            "encoding": "image/jpeg",
+            "officialSha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+            "sourceDimensions": [
+              2048,
+              2048
+            ],
+            "derived": false,
+            "role": "meadow_normal",
+            "source_asset": "leafy_grass",
+            "creator": "Charlotte Baglioni",
+            "official_asset": "https://polyhaven.com/a/leafy_grass",
+            "license": "CC0 1.0",
+            "license_url": "https://polyhaven.com/license",
+            "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_nor_gl_2k.jpg"
+          },
+          {
+            "file": "hd-material-r54/grass_path_2_nor_gl_2k.jpg",
+            "bytes": 2506245,
+            "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+            "width": 2048,
+            "height": 2048,
+            "color": false,
+            "encoding": "image/jpeg",
+            "officialSha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+            "sourceDimensions": [
+              2048,
+              2048
+            ],
+            "derived": false,
+            "role": "earth_normal",
+            "source_asset": "grass_path_2",
+            "creator": "Rob Tuytel",
+            "official_asset": "https://polyhaven.com/a/grass_path_2",
+            "license": "CC0 1.0",
+            "license_url": "https://polyhaven.com/license",
+            "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_nor_gl_2k.jpg"
+          }
+        ],
+        "actualImageDimensions": [
+          [
+            2048,
+            2048
+          ],
+          [
+            2048,
+            2048
+          ],
+          [
+            2048,
+            2048
+          ],
+          [
+            2048,
+            2048
+          ]
+        ],
+        "requestedAnisotropy": 4,
+        "requestedMinification": "linear_mipmap_linear",
+        "requestedMagnification": "linear",
+        "tiling": "repeat",
+        "gpuMemoryEstimateRGBA8MipsBytes": 89478484,
+        "sourceTransferBytes": 16108006,
+        "higherResolutionMapSourceNotUpscaled": true,
+        "actualHardwareSamplingNotMeasured": true,
+        "actualDrawCallsNotMeasured": true,
+        "scope": "Exact image-byte and decoded-size admission only. Not claim of visual improvement until runtime scene binding and capture independently proven.",
+        "requestedPreset": "full",
+        "activePreset": "full",
+        "actualMaterialBindings": [
+          {
+            "role": "meadow_diff",
+            "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+            "width": 2048,
+            "height": 2048,
+            "consumers": [
+              {
+                "materialIndex": 0,
+                "property": "map",
+                "actualTextureObjectIdentity": true
+              },
+              {
+                "materialIndex": 3,
+                "property": "map",
+                "actualTextureObjectIdentity": true
+              }
+            ]
+          },
+          {
+            "role": "earth_diff",
+            "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+            "width": 2048,
+            "height": 2048,
+            "consumers": [
+              {
+                "materialIndex": 2,
+                "property": "map",
+                "actualTextureObjectIdentity": true
+              },
+              {
+                "materialIndex": 5,
+                "property": "map",
+                "actualTextureObjectIdentity": true
+              }
+            ]
+          },
+          {
+            "role": "meadow_normal",
+            "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+            "width": 2048,
+            "height": 2048,
+            "consumers": [
+              {
+                "materialIndex": 0,
+                "property": "normalMap",
+                "actualTextureObjectIdentity": true
+              }
+            ]
+          },
+          {
+            "role": "earth_normal",
+            "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+            "width": 2048,
+            "height": 2048,
+            "consumers": [
+              {
+                "materialIndex": 2,
+                "property": "normalMap",
+                "actualTextureObjectIdentity": true
+              }
+            ]
+          }
+        ],
+        "actualAllMaterialBindings": true,
+        "nativeMutation": false,
+        "roadUsesMeadowPigmentNotSeparatePhoto": true
+      },
+      "terrain": {
+        "profile": "r53-native-road-feather-and-world-warp/1",
+        "nativeProfile": "vc-r46-parallel-fronts-six/1",
+        "nativeGeometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+        "nativeModel": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+        "actualCurrentRoadCells": 880,
+        "currentRoadVertices": 6160,
+        "actualFeatheredBoundaryVertices": 1476,
+        "actualSharedInteriorRoadVertices": 3804,
+        "fullNeighborRoadCells": 398,
+        "plainVertices": 74543,
+        "photoUvWarpVertices": 74543,
+        "roadWeightRange": [
+          0.7000000000000001,
+          1
+        ],
+        "resultingPlainLinearPigmentRange": [
+          [
+            0.2723170220851898,
+            0.8911913633346558
+          ],
+          [
+            0.5000362396240234,
+            1.1459749937057495
+          ],
+          [
+            0.3482395112514496,
+            0.901583731174469
+          ]
+        ],
+        "boundedNeighborLookups": 6160,
+        "exactNativeFanRetained": true,
+        "onlyCurrentReservedRoadPainted": true,
+        "nativeFogRetained": true,
+        "noNewRoadGeometry": true,
+        "existingPhotoAndNormalSamplerCountUnchanged": true,
+        "addedTriangles": 0,
+        "addedMaterialGroups": 0,
+        "addedDrawCalls": 0,
+        "addedSamplers": 0,
+        "physicalPerformanceUnmeasured": true,
+        "textureDomainChangedOnlyForKnownLand": true,
+        "oneNewBroadPigmentFieldOverExistingBase": true,
+        "twoUvWaveEvaluationsPerUncachedKnownLandVertex": true,
+        "appearanceCache": {
+          "cachedAppearanceHits": 10649,
+          "newAppearanceCells": 0,
+          "uncachedAppearanceCells": 0,
+          "capacity": 12288,
+          "cachedCells": 10649,
+          "allocatedBytes": 2174596,
+          "maximumBytes": 2174596,
+          "onlyPureUvAndMeadowGains": true
+        }
+      },
+      "frame": {
+        "framebuffer": [
+          1168,
+          540
+        ],
+        "canvasBacking": [
+          1168,
+          540
+        ],
+        "canvasCss": [
+          1168,
+          540
+        ],
+        "actualSoftwareRenderer": true,
+        "hardwareConfirmed": false,
+        "staticHardwareShadowPassNotQualified": true,
+        "hardwareLighting": {
+          "profile": "r54-hardware-static-shadow-and-anisotropic-sampling/1",
+          "hardwareConfirmed": false,
+          "softwareConfirmed": true,
+          "shadowRequested": false,
+          "requestedMap": null,
+          "actualShadowMapAllocated": false,
+          "staticCasterRows": 0,
+          "shadowUpdateRequested": false,
+          "requestedShadowUpdates": 0,
+          "anisotropyCeiling": 2,
+          "texturesActuallyRaised": 0,
+          "framebuffer": [
+            1168,
+            540
+          ],
+          "actualLogicalViewport": [
+            1168,
+            540
+          ],
+          "currentNativeScopeOnly": true,
+          "nativeMutation": false,
+          "hardwarePerformanceUnverified": true,
+          "softwareKeepsContactPigment": true
+        }
+      }
+    },
+    "after_scope": {
+      "hall": {
+        "keep:0": {
+          "pose": {
+            "id": "keep:0",
+            "key": "settlement:town_center",
+            "world": [
+              -6.375,
+              0,
+              -84.6539840698242
+            ],
+            "yaw": -1.57079637050629,
+            "centerNdc": [
+              0.08963821223112285,
+              0.13709692728919448
+            ]
+          },
+          "fit": {
+            "ok": true,
+            "classification": "WHOLE_AND_PIECES_FIT",
+            "wholeBoundsFits": true,
+            "pieceCount": 247,
+            "pieceChecks": 247,
+            "failedPieceCount": 0,
+            "failedPieces": [],
+            "componentBoundsRejectedCount": 0,
+            "triangleFallbackChecks": 0,
+            "triangleFallbackFailed": 0,
+            "triangleFallbackRescuedPieces": 0,
+            "meshCount": 7,
+            "vertexCount": 12474,
+            "wholeBounds": [
+              -8.046599955620994,
+              -87.09572460401743,
+              -4.70339988525726,
+              -82.21224354450734
+            ],
+            "sourceSha": "5ea0054dafa7f3de80757499161b4851578ccc9eab8ce7e165a59b9fe05bb40c",
+            "maskCells": 60,
+            "nativeWorld": [
+              -6.375,
+              0,
+              -84.6539840698242
+            ],
+            "nativeYaw": -1.57079637050629,
+            "uniformScale": 0.84,
+            "exactNativePose": true,
+            "currentNativeMask": true,
+            "nativeMutation": false
+          },
+          "source": "5ea0054dafa7f3de80757499161b4851578ccc9eab8ce7e165a59b9fe05bb40c",
+          "stone_hd": {
+            "sourceURL": "https://polyhaven.com/a/modular_fort_01",
+            "creator": "Rico Cilliers / Poly Haven",
+            "license": "CC0-1.0",
+            "pins": [
+              {
+                "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                "bytes": 3768092,
+                "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                "width": 2048,
+                "height": 2048,
+                "color": true,
+                "encoding": "image/jpeg",
+                "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                "sourceDimensions": [
+                  2048,
+                  2048
+                ],
+                "derived": false,
+                "role": "fort_wall_diff",
+                "source_asset": "modular_fort_01",
+                "creator": "Rico Cilliers",
+                "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                "license": "CC0 1.0",
+                "license_url": "https://polyhaven.com/license",
+                "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+              },
+              {
+                "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                "bytes": 4606374,
+                "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                "width": 2048,
+                "height": 2048,
+                "color": false,
+                "encoding": "image/jpeg",
+                "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                "sourceDimensions": [
+                  2048,
+                  2048
+                ],
+                "derived": false,
+                "role": "fort_wall_normal",
+                "source_asset": "modular_fort_01",
+                "creator": "Rico Cilliers",
+                "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                "license": "CC0 1.0",
+                "license_url": "https://polyhaven.com/license",
+                "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+              },
+              {
+                "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                "bytes": 3485850,
+                "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                "width": 2048,
+                "height": 2048,
+                "color": false,
+                "encoding": "image/jpeg",
+                "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                "sourceDimensions": [
+                  2048,
+                  2048
+                ],
+                "derived": false,
+                "role": "fort_wall_arm",
+                "source_asset": "modular_fort_01",
+                "creator": "Rico Cilliers",
+                "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                "license": "CC0 1.0",
+                "license_url": "https://polyhaven.com/license",
+                "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+              }
+            ],
+            "actualRuntimePinnedBytesAndDecode": true,
+            "actualDecodedDimensions": [
+              2048,
+              2048
+            ],
+            "canonicalProof": {
+              "profile": "vc-r54-real-cc0-photo-hd/1",
+              "preset": "full",
+              "kind": "wall",
+              "actualRuntimeDecoded": true,
+              "actualExactByteIdentity": true,
+              "actualSourceDimensionsVerified": true,
+              "sourceRows": [
+                {
+                  "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                  "bytes": 3768092,
+                  "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                  "width": 2048,
+                  "height": 2048,
+                  "color": true,
+                  "encoding": "image/jpeg",
+                  "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                  "sourceDimensions": [
+                    2048,
+                    2048
+                  ],
+                  "derived": false,
+                  "role": "fort_wall_diff",
+                  "source_asset": "modular_fort_01",
+                  "creator": "Rico Cilliers",
+                  "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                  "license": "CC0 1.0",
+                  "license_url": "https://polyhaven.com/license",
+                  "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+                },
+                {
+                  "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                  "bytes": 4606374,
+                  "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                  "width": 2048,
+                  "height": 2048,
+                  "color": false,
+                  "encoding": "image/jpeg",
+                  "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                  "sourceDimensions": [
+                    2048,
+                    2048
+                  ],
+                  "derived": false,
+                  "role": "fort_wall_normal",
+                  "source_asset": "modular_fort_01",
+                  "creator": "Rico Cilliers",
+                  "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                  "license": "CC0 1.0",
+                  "license_url": "https://polyhaven.com/license",
+                  "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+                },
+                {
+                  "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                  "bytes": 3485850,
+                  "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                  "width": 2048,
+                  "height": 2048,
+                  "color": false,
+                  "encoding": "image/jpeg",
+                  "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                  "sourceDimensions": [
+                    2048,
+                    2048
+                  ],
+                  "derived": false,
+                  "role": "fort_wall_arm",
+                  "source_asset": "modular_fort_01",
+                  "creator": "Rico Cilliers",
+                  "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                  "license": "CC0 1.0",
+                  "license_url": "https://polyhaven.com/license",
+                  "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+                }
+              ],
+              "actualImageDimensions": [
+                [
+                  2048,
+                  2048
+                ],
+                [
+                  2048,
+                  2048
+                ],
+                [
+                  2048,
+                  2048
+                ]
+              ],
+              "requestedAnisotropy": 4,
+              "requestedMinification": "linear_mipmap_linear",
+              "requestedMagnification": "linear",
+              "tiling": "repeat",
+              "gpuMemoryEstimateRGBA8MipsBytes": 67108863,
+              "sourceTransferBytes": 11860316,
+              "higherResolutionMapSourceNotUpscaled": true,
+              "actualHardwareSamplingNotMeasured": true,
+              "actualDrawCallsNotMeasured": true,
+              "scope": "Exact image-byte and decoded-size admission only. Not claim of visual improvement until runtime scene binding and capture independently proven."
+            },
+            "notUpscaled": true
+          },
+          "live_bindings": [
+            {
+              "band": "stone",
+              "actualLiveNodeMaterialIdentity": true,
+              "actualMaps": [
+                {
+                  "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                  "width": 2048,
+                  "height": 2048,
+                  "textureBoundToLiveMaterial": true
+                },
+                {
+                  "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                  "width": 2048,
+                  "height": 2048,
+                  "textureBoundToLiveMaterial": true
+                },
+                {
+                  "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                  "width": 2048,
+                  "height": 2048,
+                  "textureBoundToLiveMaterial": true
+                }
+              ],
+              "triangles": 858
+            },
+            {
+              "band": "dressed",
+              "actualLiveNodeMaterialIdentity": true,
+              "actualMaps": [
+                {
+                  "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                  "width": 2048,
+                  "height": 2048,
+                  "textureBoundToLiveMaterial": true
+                },
+                {
+                  "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                  "width": 2048,
+                  "height": 2048,
+                  "textureBoundToLiveMaterial": true
+                },
+                {
+                  "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                  "width": 2048,
+                  "height": 2048,
+                  "textureBoundToLiveMaterial": true
+                }
+              ],
+              "triangles": 2194
+            }
+          ],
+          "donor_band_triangles": {
+            "stone": 858,
+            "dressed": 2194,
+            "timber": 554,
+            "daub": 148,
+            "roof": 14,
+            "lead": 142,
+            "recess": 248
+          }
+        }
+      },
+      "ground": {
+        "profile": "vc-r54-real-cc0-photo-hd/1",
+        "preset": "full",
+        "kind": "ground",
+        "actualRuntimeDecoded": true,
+        "actualExactByteIdentity": true,
+        "actualSourceDimensionsVerified": true,
+        "sourceRows": [
+          {
+            "file": "hd-material-r54/leafy_grass_diff_2k.jpg",
+            "bytes": 4766204,
+            "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+            "width": 2048,
+            "height": 2048,
+            "color": true,
+            "encoding": "image/jpeg",
+            "officialSha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+            "sourceDimensions": [
+              2048,
+              2048
+            ],
+            "derived": false,
+            "role": "meadow_diff",
+            "source_asset": "leafy_grass",
+            "creator": "Charlotte Baglioni",
+            "official_asset": "https://polyhaven.com/a/leafy_grass",
+            "license": "CC0 1.0",
+            "license_url": "https://polyhaven.com/license",
+            "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_diff_2k.jpg"
+          },
+          {
+            "file": "hd-material-r54/grass_path_2_diff_2k.jpg",
+            "bytes": 2788295,
+            "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+            "width": 2048,
+            "height": 2048,
+            "color": true,
+            "encoding": "image/jpeg",
+            "officialSha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+            "sourceDimensions": [
+              2048,
+              2048
+            ],
+            "derived": false,
+            "role": "earth_diff",
+            "source_asset": "grass_path_2",
+            "creator": "Rob Tuytel",
+            "official_asset": "https://polyhaven.com/a/grass_path_2",
+            "license": "CC0 1.0",
+            "license_url": "https://polyhaven.com/license",
+            "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_diff_2k.jpg"
+          },
+          {
+            "file": "hd-material-r54/leafy_grass_nor_gl_2k.jpg",
+            "bytes": 6047262,
+            "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+            "width": 2048,
+            "height": 2048,
+            "color": false,
+            "encoding": "image/jpeg",
+            "officialSha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+            "sourceDimensions": [
+              2048,
+              2048
+            ],
+            "derived": false,
+            "role": "meadow_normal",
+            "source_asset": "leafy_grass",
+            "creator": "Charlotte Baglioni",
+            "official_asset": "https://polyhaven.com/a/leafy_grass",
+            "license": "CC0 1.0",
+            "license_url": "https://polyhaven.com/license",
+            "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_nor_gl_2k.jpg"
+          },
+          {
+            "file": "hd-material-r54/grass_path_2_nor_gl_2k.jpg",
+            "bytes": 2506245,
+            "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+            "width": 2048,
+            "height": 2048,
+            "color": false,
+            "encoding": "image/jpeg",
+            "officialSha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+            "sourceDimensions": [
+              2048,
+              2048
+            ],
+            "derived": false,
+            "role": "earth_normal",
+            "source_asset": "grass_path_2",
+            "creator": "Rob Tuytel",
+            "official_asset": "https://polyhaven.com/a/grass_path_2",
+            "license": "CC0 1.0",
+            "license_url": "https://polyhaven.com/license",
+            "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_nor_gl_2k.jpg"
+          }
+        ],
+        "actualImageDimensions": [
+          [
+            2048,
+            2048
+          ],
+          [
+            2048,
+            2048
+          ],
+          [
+            2048,
+            2048
+          ],
+          [
+            2048,
+            2048
+          ]
+        ],
+        "requestedAnisotropy": 4,
+        "requestedMinification": "linear_mipmap_linear",
+        "requestedMagnification": "linear",
+        "tiling": "repeat",
+        "gpuMemoryEstimateRGBA8MipsBytes": 89478484,
+        "sourceTransferBytes": 16108006,
+        "higherResolutionMapSourceNotUpscaled": true,
+        "actualHardwareSamplingNotMeasured": true,
+        "actualDrawCallsNotMeasured": true,
+        "scope": "Exact image-byte and decoded-size admission only. Not claim of visual improvement until runtime scene binding and capture independently proven.",
+        "requestedPreset": "full",
+        "activePreset": "full",
+        "actualMaterialBindings": [
+          {
+            "role": "meadow_diff",
+            "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+            "width": 2048,
+            "height": 2048,
+            "consumers": [
+              {
+                "materialIndex": 0,
+                "property": "map",
+                "actualTextureObjectIdentity": true
+              },
+              {
+                "materialIndex": 3,
+                "property": "map",
+                "actualTextureObjectIdentity": true
+              }
+            ]
+          },
+          {
+            "role": "earth_diff",
+            "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+            "width": 2048,
+            "height": 2048,
+            "consumers": [
+              {
+                "materialIndex": 2,
+                "property": "map",
+                "actualTextureObjectIdentity": true
+              },
+              {
+                "materialIndex": 5,
+                "property": "map",
+                "actualTextureObjectIdentity": true
+              }
+            ]
+          },
+          {
+            "role": "meadow_normal",
+            "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+            "width": 2048,
+            "height": 2048,
+            "consumers": [
+              {
+                "materialIndex": 0,
+                "property": "normalMap",
+                "actualTextureObjectIdentity": true
+              }
+            ]
+          },
+          {
+            "role": "earth_normal",
+            "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+            "width": 2048,
+            "height": 2048,
+            "consumers": [
+              {
+                "materialIndex": 2,
+                "property": "normalMap",
+                "actualTextureObjectIdentity": true
+              }
+            ]
+          }
+        ],
+        "actualAllMaterialBindings": true,
+        "nativeMutation": false,
+        "roadUsesMeadowPigmentNotSeparatePhoto": true
+      },
+      "terrain": {
+        "profile": "r53-native-road-feather-and-world-warp/1",
+        "nativeProfile": "vc-r46-parallel-fronts-six/1",
+        "nativeGeometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+        "nativeModel": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+        "actualCurrentRoadCells": 830,
+        "currentRoadVertices": 5810,
+        "actualFeatheredBoundaryVertices": 1404,
+        "actualSharedInteriorRoadVertices": 3576,
+        "fullNeighborRoadCells": 372,
+        "plainVertices": 74543,
+        "photoUvWarpVertices": 74543,
+        "roadWeightRange": [
+          0.7000000000000001,
+          1
+        ],
+        "resultingPlainLinearPigmentRange": [
+          [
+            0.2723170220851898,
+            0.8911913633346558
+          ],
+          [
+            0.5000362396240234,
+            1.1459749937057495
+          ],
+          [
+            0.3482395112514496,
+            0.901583731174469
+          ]
+        ],
+        "boundedNeighborLookups": 5810,
+        "exactNativeFanRetained": true,
+        "onlyCurrentReservedRoadPainted": true,
+        "nativeFogRetained": true,
+        "noNewRoadGeometry": true,
+        "existingPhotoAndNormalSamplerCountUnchanged": true,
+        "addedTriangles": 0,
+        "addedMaterialGroups": 0,
+        "addedDrawCalls": 0,
+        "addedSamplers": 0,
+        "physicalPerformanceUnmeasured": true,
+        "textureDomainChangedOnlyForKnownLand": true,
+        "oneNewBroadPigmentFieldOverExistingBase": true,
+        "twoUvWaveEvaluationsPerUncachedKnownLandVertex": true,
+        "appearanceCache": {
+          "cachedAppearanceHits": 10649,
+          "newAppearanceCells": 0,
+          "uncachedAppearanceCells": 0,
+          "capacity": 12288,
+          "cachedCells": 10649,
+          "allocatedBytes": 2174596,
+          "maximumBytes": 2174596,
+          "onlyPureUvAndMeadowGains": true
+        }
+      },
+      "frame": {
+        "framebuffer": [
+          1168,
+          540
+        ],
+        "canvasBacking": [
+          1168,
+          540
+        ],
+        "canvasCss": [
+          1168,
+          540
+        ],
+        "actualSoftwareRenderer": true,
+        "hardwareConfirmed": false,
+        "staticHardwareShadowPassNotQualified": true,
+        "hardwareLighting": {
+          "profile": "r54-hardware-static-shadow-and-anisotropic-sampling/1",
+          "hardwareConfirmed": false,
+          "softwareConfirmed": true,
+          "shadowRequested": false,
+          "requestedMap": null,
+          "actualShadowMapAllocated": false,
+          "staticCasterRows": 0,
+          "shadowUpdateRequested": false,
+          "requestedShadowUpdates": 0,
+          "anisotropyCeiling": 2,
+          "texturesActuallyRaised": 0,
+          "framebuffer": [
+            1168,
+            540
+          ],
+          "actualLogicalViewport": [
+            1168,
+            540
+          ],
+          "currentNativeScopeOnly": true,
+          "nativeMutation": false,
+          "hardwarePerformanceUnverified": true,
+          "softwareKeepsContactPigment": true
+        }
+      }
+    }
+  },
+  "readback": {
+    "preview_before": {
+      "native": {
+        "seats": 6,
+        "keep_nodes": 6,
+        "active": true,
+        "tick": 146,
+        "paused": false,
+        "fog_size": 113569,
+        "model_bound": true
+      },
+      "presentation": {
+        "session": 1,
+        "sequence": 112,
+        "tick": 148,
+        "active": true,
+        "acceptedPackets": 116,
+        "rejectedPackets": 0,
+        "nativeRows": {
+          "actors": 25,
+          "sites": 2,
+          "stocks": 30,
+          "keeps": 3,
+          "flags": 2
+        },
+        "previewOpen": true,
+        "previewPhase": "rendered"
+      },
+      "renderer": {
+        "actualCamera": {
+          "basis": [
+            [
+              0.707106828689575,
+              0,
+              0.707106828689575
+            ],
+            [
+              0.500000059604645,
+              0.70710676908493,
+              -0.500000059604645
+            ],
+            [
+              -0.499999970197678,
+              0.70710688829422,
+              0.499999970197678
+            ]
+          ],
+          "far": 360,
+          "focus": [
+            -10.625,
+            0,
+            -84.6539840698242
+          ],
+          "keep_aspect": 1,
+          "logical_rect": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "near": 0.0500000007450581,
+          "orthographic_size": 31,
+          "position": [
+            -36.7879486083984,
+            37,
+            -58.4910354614258
+          ]
+        },
+        "actualNativeCurrentRoadCells": 880,
+        "actualKnownCells": 10649,
+        "actualCurrentCells": 10271,
+        "actualMapCount": 6,
+        "actualTerrainTriangles": 63894,
+        "readOnly": true,
+        "playable": false,
+        "fullArtQualified": false,
+        "actualR54HardwareLighting": {
+          "profile": "r54-hardware-static-shadow-and-anisotropic-sampling/1",
+          "hardwareConfirmed": false,
+          "softwareConfirmed": true,
+          "shadowRequested": false,
+          "requestedMap": null,
+          "actualShadowMapAllocated": false,
+          "staticCasterRows": 0,
+          "shadowUpdateRequested": false,
+          "requestedShadowUpdates": 0,
+          "anisotropyCeiling": 2,
+          "texturesActuallyRaised": 0,
+          "framebuffer": [
+            1168,
+            540
+          ],
+          "actualLogicalViewport": [
+            1168,
+            540
+          ],
+          "currentNativeScopeOnly": true,
+          "nativeMutation": false,
+          "hardwarePerformanceUnverified": true,
+          "softwareKeepsContactPigment": true
+        },
+        "renderedCount": 20,
+        "missingCount": 0,
+        "keep_sources": [
+          {
+            "id": "keep:0",
+            "actualWorld": [
+              -6.375,
+              0,
+              -84.6539840698242
+            ],
+            "actualYaw": -1.57079637050629,
+            "triangles": 4158,
+            "assetSha": "5ea0054dafa7f3de80757499161b4851578ccc9eab8ce7e165a59b9fe05bb40c",
+            "actualR53ExistingWardenHall": {
+              "profile": "r53-existing-four-player-warden-hall-fixed-six-hex/1",
+              "geometrySourceModule": "runtime/original-warden-great-hall-geometry-bartizan.mjs",
+              "geometrySourceSHA": "5ea0054dafa7f3de80757499161b4851578ccc9eab8ce7e165a59b9fe05bb40c",
+              "reusedExistingFourPlayerAuthoredGeometry": true,
+              "authoredSourceTriangles": 4158,
+              "authoredSourceMaterialBatches": 7,
+              "archedApertures": 27,
+              "deepJambs": 50,
+              "volumetricTimberBeams": 40,
+              "attachedBartizans": 2,
+              "merlons": 18,
+              "sourceGeometryPositionNormalAndIndexUnchanged": true,
+              "uniformScale": 0.84,
+              "scaledUVForPhysicalTileDensity": true,
+              "nativeScaleUnchanged": true,
+              "originalSourceBounds": [
+                [
+                  -2.66,
+                  0,
+                  -2.93
+                ],
+                [
+                  3.1536676997819715,
+                  6.430000000000001,
+                  1.05
+                ]
+              ],
+              "physicalBounds": [
+                [
+                  -2.4417404651641847,
+                  0,
+                  -1.6716000080108644
+                ],
+                [
+                  2.4417404651641843,
+                  5.401199855804443,
+                  1.6716000080108642
+                ]
+              ],
+              "physicalSize": [
+                4.8834809303283695,
+                5.401199855804443,
+                3.3432000160217283
+              ],
+              "exactDonorRows": [
+                {
+                  "band": "stone",
+                  "sourceName": "stone_l1",
+                  "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+                  "triangles": 858,
+                  "sourcePbr": true,
+                  "originalTextureObjectIdentity": false,
+                  "originalPinnedKtx2DiffuseNormalArmWidths": [
+                    512,
+                    512,
+                    512
+                  ],
+                  "actualMaterialSource": "verified official R54 2048 source",
+                  "actualVerifiedHd": {
+                    "sourceURL": "https://polyhaven.com/a/modular_fort_01",
+                    "creator": "Rico Cilliers / Poly Haven",
+                    "license": "CC0-1.0",
+                    "pins": [
+                      {
+                        "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                        "bytes": 3768092,
+                        "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                        "width": 2048,
+                        "height": 2048,
+                        "color": true,
+                        "encoding": "image/jpeg",
+                        "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                        "sourceDimensions": [
+                          2048,
+                          2048
+                        ],
+                        "derived": false,
+                        "role": "fort_wall_diff",
+                        "source_asset": "modular_fort_01",
+                        "creator": "Rico Cilliers",
+                        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                        "license": "CC0 1.0",
+                        "license_url": "https://polyhaven.com/license",
+                        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+                      },
+                      {
+                        "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                        "bytes": 4606374,
+                        "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                        "width": 2048,
+                        "height": 2048,
+                        "color": false,
+                        "encoding": "image/jpeg",
+                        "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                        "sourceDimensions": [
+                          2048,
+                          2048
+                        ],
+                        "derived": false,
+                        "role": "fort_wall_normal",
+                        "source_asset": "modular_fort_01",
+                        "creator": "Rico Cilliers",
+                        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                        "license": "CC0 1.0",
+                        "license_url": "https://polyhaven.com/license",
+                        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+                      },
+                      {
+                        "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                        "bytes": 3485850,
+                        "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                        "width": 2048,
+                        "height": 2048,
+                        "color": false,
+                        "encoding": "image/jpeg",
+                        "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                        "sourceDimensions": [
+                          2048,
+                          2048
+                        ],
+                        "derived": false,
+                        "role": "fort_wall_arm",
+                        "source_asset": "modular_fort_01",
+                        "creator": "Rico Cilliers",
+                        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                        "license": "CC0 1.0",
+                        "license_url": "https://polyhaven.com/license",
+                        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+                      }
+                    ],
+                    "actualRuntimePinnedBytesAndDecode": true,
+                    "actualDecodedDimensions": [
+                      2048,
+                      2048
+                    ],
+                    "canonicalProof": {
+                      "profile": "vc-r54-real-cc0-photo-hd/1",
+                      "preset": "full",
+                      "kind": "wall",
+                      "actualRuntimeDecoded": true,
+                      "actualExactByteIdentity": true,
+                      "actualSourceDimensionsVerified": true,
+                      "sourceRows": [
+                        {
+                          "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                          "bytes": 3768092,
+                          "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                          "width": 2048,
+                          "height": 2048,
+                          "color": true,
+                          "encoding": "image/jpeg",
+                          "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                          "sourceDimensions": [
+                            2048,
+                            2048
+                          ],
+                          "derived": false,
+                          "role": "fort_wall_diff",
+                          "source_asset": "modular_fort_01",
+                          "creator": "Rico Cilliers",
+                          "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                          "license": "CC0 1.0",
+                          "license_url": "https://polyhaven.com/license",
+                          "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+                        },
+                        {
+                          "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                          "bytes": 4606374,
+                          "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                          "width": 2048,
+                          "height": 2048,
+                          "color": false,
+                          "encoding": "image/jpeg",
+                          "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                          "sourceDimensions": [
+                            2048,
+                            2048
+                          ],
+                          "derived": false,
+                          "role": "fort_wall_normal",
+                          "source_asset": "modular_fort_01",
+                          "creator": "Rico Cilliers",
+                          "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                          "license": "CC0 1.0",
+                          "license_url": "https://polyhaven.com/license",
+                          "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+                        },
+                        {
+                          "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                          "bytes": 3485850,
+                          "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                          "width": 2048,
+                          "height": 2048,
+                          "color": false,
+                          "encoding": "image/jpeg",
+                          "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                          "sourceDimensions": [
+                            2048,
+                            2048
+                          ],
+                          "derived": false,
+                          "role": "fort_wall_arm",
+                          "source_asset": "modular_fort_01",
+                          "creator": "Rico Cilliers",
+                          "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                          "license": "CC0 1.0",
+                          "license_url": "https://polyhaven.com/license",
+                          "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+                        }
+                      ],
+                      "actualImageDimensions": [
+                        [
+                          2048,
+                          2048
+                        ],
+                        [
+                          2048,
+                          2048
+                        ],
+                        [
+                          2048,
+                          2048
+                        ]
+                      ],
+                      "requestedAnisotropy": 4,
+                      "requestedMinification": "linear_mipmap_linear",
+                      "requestedMagnification": "linear",
+                      "tiling": "repeat",
+                      "gpuMemoryEstimateRGBA8MipsBytes": 67108863,
+                      "sourceTransferBytes": 11860316,
+                      "higherResolutionMapSourceNotUpscaled": true,
+                      "actualHardwareSamplingNotMeasured": true,
+                      "actualDrawCallsNotMeasured": true,
+                      "scope": "Exact image-byte and decoded-size admission only. Not claim of visual improvement until runtime scene binding and capture independently proven."
+                    },
+                    "notUpscaled": true
+                  }
+                },
+                {
+                  "band": "dressed",
+                  "sourceName": "dressed_l1",
+                  "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+                  "triangles": 2194,
+                  "sourcePbr": true,
+                  "originalTextureObjectIdentity": false,
+                  "originalPinnedKtx2DiffuseNormalArmWidths": [
+                    256,
+                    256,
+                    256
+                  ],
+                  "actualMaterialSource": "verified official R54 2048 source",
+                  "actualVerifiedHd": {
+                    "sourceURL": "https://polyhaven.com/a/modular_fort_01",
+                    "creator": "Rico Cilliers / Poly Haven",
+                    "license": "CC0-1.0",
+                    "pins": [
+                      {
+                        "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                        "bytes": 3768092,
+                        "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                        "width": 2048,
+                        "height": 2048,
+                        "color": true,
+                        "encoding": "image/jpeg",
+                        "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                        "sourceDimensions": [
+                          2048,
+                          2048
+                        ],
+                        "derived": false,
+                        "role": "fort_wall_diff",
+                        "source_asset": "modular_fort_01",
+                        "creator": "Rico Cilliers",
+                        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                        "license": "CC0 1.0",
+                        "license_url": "https://polyhaven.com/license",
+                        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+                      },
+                      {
+                        "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                        "bytes": 4606374,
+                        "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                        "width": 2048,
+                        "height": 2048,
+                        "color": false,
+                        "encoding": "image/jpeg",
+                        "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                        "sourceDimensions": [
+                          2048,
+                          2048
+                        ],
+                        "derived": false,
+                        "role": "fort_wall_normal",
+                        "source_asset": "modular_fort_01",
+                        "creator": "Rico Cilliers",
+                        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                        "license": "CC0 1.0",
+                        "license_url": "https://polyhaven.com/license",
+                        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+                      },
+                      {
+                        "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                        "bytes": 3485850,
+                        "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                        "width": 2048,
+                        "height": 2048,
+                        "color": false,
+                        "encoding": "image/jpeg",
+                        "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                        "sourceDimensions": [
+                          2048,
+                          2048
+                        ],
+                        "derived": false,
+                        "role": "fort_wall_arm",
+                        "source_asset": "modular_fort_01",
+                        "creator": "Rico Cilliers",
+                        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                        "license": "CC0 1.0",
+                        "license_url": "https://polyhaven.com/license",
+                        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+                      }
+                    ],
+                    "actualRuntimePinnedBytesAndDecode": true,
+                    "actualDecodedDimensions": [
+                      2048,
+                      2048
+                    ],
+                    "canonicalProof": {
+                      "profile": "vc-r54-real-cc0-photo-hd/1",
+                      "preset": "full",
+                      "kind": "wall",
+                      "actualRuntimeDecoded": true,
+                      "actualExactByteIdentity": true,
+                      "actualSourceDimensionsVerified": true,
+                      "sourceRows": [
+                        {
+                          "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                          "bytes": 3768092,
+                          "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                          "width": 2048,
+                          "height": 2048,
+                          "color": true,
+                          "encoding": "image/jpeg",
+                          "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                          "sourceDimensions": [
+                            2048,
+                            2048
+                          ],
+                          "derived": false,
+                          "role": "fort_wall_diff",
+                          "source_asset": "modular_fort_01",
+                          "creator": "Rico Cilliers",
+                          "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                          "license": "CC0 1.0",
+                          "license_url": "https://polyhaven.com/license",
+                          "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+                        },
+                        {
+                          "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                          "bytes": 4606374,
+                          "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                          "width": 2048,
+                          "height": 2048,
+                          "color": false,
+                          "encoding": "image/jpeg",
+                          "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                          "sourceDimensions": [
+                            2048,
+                            2048
+                          ],
+                          "derived": false,
+                          "role": "fort_wall_normal",
+                          "source_asset": "modular_fort_01",
+                          "creator": "Rico Cilliers",
+                          "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                          "license": "CC0 1.0",
+                          "license_url": "https://polyhaven.com/license",
+                          "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+                        },
+                        {
+                          "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                          "bytes": 3485850,
+                          "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                          "width": 2048,
+                          "height": 2048,
+                          "color": false,
+                          "encoding": "image/jpeg",
+                          "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                          "sourceDimensions": [
+                            2048,
+                            2048
+                          ],
+                          "derived": false,
+                          "role": "fort_wall_arm",
+                          "source_asset": "modular_fort_01",
+                          "creator": "Rico Cilliers",
+                          "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                          "license": "CC0 1.0",
+                          "license_url": "https://polyhaven.com/license",
+                          "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+                        }
+                      ],
+                      "actualImageDimensions": [
+                        [
+                          2048,
+                          2048
+                        ],
+                        [
+                          2048,
+                          2048
+                        ],
+                        [
+                          2048,
+                          2048
+                        ]
+                      ],
+                      "requestedAnisotropy": 4,
+                      "requestedMinification": "linear_mipmap_linear",
+                      "requestedMagnification": "linear",
+                      "tiling": "repeat",
+                      "gpuMemoryEstimateRGBA8MipsBytes": 67108863,
+                      "sourceTransferBytes": 11860316,
+                      "higherResolutionMapSourceNotUpscaled": true,
+                      "actualHardwareSamplingNotMeasured": true,
+                      "actualDrawCallsNotMeasured": true,
+                      "scope": "Exact image-byte and decoded-size admission only. Not claim of visual improvement until runtime scene binding and capture independently proven."
+                    },
+                    "notUpscaled": true
+                  }
+                },
+                {
+                  "band": "timber",
+                  "sourceName": "oak_l1",
+                  "assetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+                  "triangles": 554,
+                  "sourcePbr": true,
+                  "originalTextureObjectIdentity": true,
+                  "originalPinnedKtx2DiffuseNormalArmWidths": [
+                    256,
+                    128,
+                    64
+                  ],
+                  "actualMaterialSource": "exact raw Tevy donor"
+                },
+                {
+                  "band": "daub",
+                  "sourceName": "daub_l1",
+                  "assetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+                  "triangles": 148,
+                  "sourcePbr": true,
+                  "originalTextureObjectIdentity": true,
+                  "originalPinnedKtx2DiffuseNormalArmWidths": [
+                    256,
+                    128,
+                    64
+                  ],
+                  "actualMaterialSource": "exact raw Tevy donor"
+                },
+                {
+                  "band": "roof",
+                  "sourceName": "shingle_l1",
+                  "assetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+                  "triangles": 14,
+                  "sourcePbr": true,
+                  "originalTextureObjectIdentity": true,
+                  "originalPinnedKtx2DiffuseNormalArmWidths": [
+                    256,
+                    128,
+                    64
+                  ],
+                  "actualMaterialSource": "exact raw Tevy donor"
+                },
+                {
+                  "band": "lead",
+                  "sourceName": "lead_l1",
+                  "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+                  "triangles": 142,
+                  "sourcePbr": true,
+                  "originalTextureObjectIdentity": true,
+                  "originalPinnedKtx2DiffuseNormalArmWidths": [
+                    128,
+                    128,
+                    128
+                  ],
+                  "actualMaterialSource": "exact raw Tevy donor"
+                },
+                {
+                  "band": "recess",
+                  "sourceName": "dark_l1",
+                  "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+                  "triangles": 248,
+                  "sourcePbr": false,
+                  "originalTextureObjectIdentity": true,
+                  "originalPinnedKtx2DiffuseNormalArmWidths": [],
+                  "actualMaterialSource": "exact raw Tevy donor"
+                }
+              ],
+              "sourceAuthorship": "Existing Valley Crown authored Warden great hall and donjon geometry; exact Tevy castle keep and timber-frame house materials, CC0-1.0 (tracked creator license notices); raw shingle source, not 4P derived balanced stone/roof texture",
+              "estimatedStaticMeshDrawSlots": 7,
+              "actualDrawCallsNotMeasured": true,
+              "possibleAdditionalExistingDonorTransferBytesIfNotLoaded": 751972,
+              "additionalAssetBytes": 11860316,
+              "additionalTextureObjects": 3,
+              "actualHdStoneOverride": {
+                "sourceURL": "https://polyhaven.com/a/modular_fort_01",
+                "creator": "Rico Cilliers / Poly Haven",
+                "license": "CC0-1.0",
+                "pins": [
+                  {
+                    "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                    "bytes": 3768092,
+                    "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                    "width": 2048,
+                    "height": 2048,
+                    "color": true,
+                    "encoding": "image/jpeg",
+                    "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                    "sourceDimensions": [
+                      2048,
+                      2048
+                    ],
+                    "derived": false,
+                    "role": "fort_wall_diff",
+                    "source_asset": "modular_fort_01",
+                    "creator": "Rico Cilliers",
+                    "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                    "license": "CC0 1.0",
+                    "license_url": "https://polyhaven.com/license",
+                    "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+                  },
+                  {
+                    "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                    "bytes": 4606374,
+                    "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                    "width": 2048,
+                    "height": 2048,
+                    "color": false,
+                    "encoding": "image/jpeg",
+                    "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                    "sourceDimensions": [
+                      2048,
+                      2048
+                    ],
+                    "derived": false,
+                    "role": "fort_wall_normal",
+                    "source_asset": "modular_fort_01",
+                    "creator": "Rico Cilliers",
+                    "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                    "license": "CC0 1.0",
+                    "license_url": "https://polyhaven.com/license",
+                    "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+                  },
+                  {
+                    "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                    "bytes": 3485850,
+                    "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                    "width": 2048,
+                    "height": 2048,
+                    "color": false,
+                    "encoding": "image/jpeg",
+                    "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                    "sourceDimensions": [
+                      2048,
+                      2048
+                    ],
+                    "derived": false,
+                    "role": "fort_wall_arm",
+                    "source_asset": "modular_fort_01",
+                    "creator": "Rico Cilliers",
+                    "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                    "license": "CC0 1.0",
+                    "license_url": "https://polyhaven.com/license",
+                    "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+                  }
+                ],
+                "actualRuntimePinnedBytesAndDecode": true,
+                "actualDecodedDimensions": [
+                  2048,
+                  2048
+                ],
+                "canonicalProof": {
+                  "profile": "vc-r54-real-cc0-photo-hd/1",
+                  "preset": "full",
+                  "kind": "wall",
+                  "actualRuntimeDecoded": true,
+                  "actualExactByteIdentity": true,
+                  "actualSourceDimensionsVerified": true,
+                  "sourceRows": [
+                    {
+                      "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                      "bytes": 3768092,
+                      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                      "width": 2048,
+                      "height": 2048,
+                      "color": true,
+                      "encoding": "image/jpeg",
+                      "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                      "sourceDimensions": [
+                        2048,
+                        2048
+                      ],
+                      "derived": false,
+                      "role": "fort_wall_diff",
+                      "source_asset": "modular_fort_01",
+                      "creator": "Rico Cilliers",
+                      "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                      "license": "CC0 1.0",
+                      "license_url": "https://polyhaven.com/license",
+                      "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+                    },
+                    {
+                      "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                      "bytes": 4606374,
+                      "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                      "width": 2048,
+                      "height": 2048,
+                      "color": false,
+                      "encoding": "image/jpeg",
+                      "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                      "sourceDimensions": [
+                        2048,
+                        2048
+                      ],
+                      "derived": false,
+                      "role": "fort_wall_normal",
+                      "source_asset": "modular_fort_01",
+                      "creator": "Rico Cilliers",
+                      "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                      "license": "CC0 1.0",
+                      "license_url": "https://polyhaven.com/license",
+                      "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+                    },
+                    {
+                      "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                      "bytes": 3485850,
+                      "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                      "width": 2048,
+                      "height": 2048,
+                      "color": false,
+                      "encoding": "image/jpeg",
+                      "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                      "sourceDimensions": [
+                        2048,
+                        2048
+                      ],
+                      "derived": false,
+                      "role": "fort_wall_arm",
+                      "source_asset": "modular_fort_01",
+                      "creator": "Rico Cilliers",
+                      "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                      "license": "CC0 1.0",
+                      "license_url": "https://polyhaven.com/license",
+                      "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+                    }
+                  ],
+                  "actualImageDimensions": [
+                    [
+                      2048,
+                      2048
+                    ],
+                    [
+                      2048,
+                      2048
+                    ],
+                    [
+                      2048,
+                      2048
+                    ]
+                  ],
+                  "requestedAnisotropy": 4,
+                  "requestedMinification": "linear_mipmap_linear",
+                  "requestedMagnification": "linear",
+                  "tiling": "repeat",
+                  "gpuMemoryEstimateRGBA8MipsBytes": 67108863,
+                  "sourceTransferBytes": 11860316,
+                  "higherResolutionMapSourceNotUpscaled": true,
+                  "actualHardwareSamplingNotMeasured": true,
+                  "actualDrawCallsNotMeasured": true,
+                  "scope": "Exact image-byte and decoded-size admission only. Not claim of visual improvement until runtime scene binding and capture independently proven."
+                },
+                "notUpscaled": true
+              },
+              "otherDonorBandsUnchanged": true,
+              "additionalNativeEntities": 0,
+              "nativeMutation": false,
+              "actualFitNotYetWitnessed": false,
+              "hdCandidateStatus": "R54_FULL_2K_EXACT_RUNTIME_DECODED",
+              "actualHDLiveMaterialBindings": [
+                {
+                  "band": "stone",
+                  "actualLiveNodeMaterialIdentity": true,
+                  "actualMaps": [
+                    {
+                      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                      "width": 2048,
+                      "height": 2048,
+                      "textureBoundToLiveMaterial": true
+                    },
+                    {
+                      "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                      "width": 2048,
+                      "height": 2048,
+                      "textureBoundToLiveMaterial": true
+                    },
+                    {
+                      "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                      "width": 2048,
+                      "height": 2048,
+                      "textureBoundToLiveMaterial": true
+                    }
+                  ],
+                  "triangles": 858
+                },
+                {
+                  "band": "dressed",
+                  "actualLiveNodeMaterialIdentity": true,
+                  "actualMaps": [
+                    {
+                      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                      "width": 2048,
+                      "height": 2048,
+                      "textureBoundToLiveMaterial": true
+                    },
+                    {
+                      "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                      "width": 2048,
+                      "height": 2048,
+                      "textureBoundToLiveMaterial": true
+                    },
+                    {
+                      "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                      "width": 2048,
+                      "height": 2048,
+                      "textureBoundToLiveMaterial": true
+                    }
+                  ],
+                  "triangles": 2194
+                }
+              ],
+              "actualHDLiveMaterialBindingsExact": true,
+              "actualCurrentNativeFit": {
+                "ok": true,
+                "classification": "WHOLE_AND_PIECES_FIT",
+                "wholeBoundsFits": true,
+                "pieceCount": 247,
+                "pieceChecks": 247,
+                "failedPieceCount": 0,
+                "failedPieces": [],
+                "componentBoundsRejectedCount": 0,
+                "triangleFallbackChecks": 0,
+                "triangleFallbackFailed": 0,
+                "triangleFallbackRescuedPieces": 0,
+                "meshCount": 7,
+                "vertexCount": 12474,
+                "wholeBounds": [
+                  -8.046599955620994,
+                  -87.09572460401743,
+                  -4.70339988525726,
+                  -82.21224354450734
+                ],
+                "sourceSha": "5ea0054dafa7f3de80757499161b4851578ccc9eab8ce7e165a59b9fe05bb40c",
+                "maskCells": 60,
+                "nativeWorld": [
+                  -6.375,
+                  0,
+                  -84.6539840698242
+                ],
+                "nativeYaw": -1.57079637050629,
+                "uniformScale": 0.84,
+                "exactNativePose": true,
+                "currentNativeMask": true,
+                "nativeMutation": false
+              },
+              "actualNativeProfile": "vc-r46-parallel-fronts-six/1",
+              "actualNativeGeometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+              "actualNativeModel": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+              "actualKeepId": "keep:0"
+            }
+          }
+        ]
+      }
+    },
+    "preview_after": {
+      "native": {
+        "seats": 6,
+        "keep_nodes": 6,
+        "active": true,
+        "tick": 157,
+        "paused": false,
+        "fog_size": 113569,
+        "model_bound": true
+      },
+      "presentation": {
+        "session": 1,
+        "sequence": 120,
+        "tick": 158,
+        "active": true,
+        "acceptedPackets": 124,
+        "rejectedPackets": 0,
+        "nativeRows": {
+          "actors": 25,
+          "sites": 2,
+          "stocks": 30,
+          "keeps": 3,
+          "flags": 2
+        },
+        "previewOpen": true,
+        "previewPhase": "rendered"
+      },
+      "renderer": {
+        "actualCamera": {
+          "basis": [
+            [
+              0.707106828689575,
+              0,
+              0.707106828689575
+            ],
+            [
+              0.500000059604645,
+              0.70710676908493,
+              -0.500000059604645
+            ],
+            [
+              -0.499999970197678,
+              0.70710688829422,
+              0.499999970197678
+            ]
+          ],
+          "far": 360,
+          "focus": [
+            -10.625,
+            0,
+            -84.6539840698242
+          ],
+          "keep_aspect": 1,
+          "logical_rect": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "near": 0.0500000007450581,
+          "orthographic_size": 31,
+          "position": [
+            -36.7879486083984,
+            37,
+            -58.4910354614258
+          ]
+        },
+        "actualNativeCurrentRoadCells": 830,
+        "actualKnownCells": 10649,
+        "actualCurrentCells": 10171,
+        "actualMapCount": 6,
+        "actualTerrainTriangles": 63894,
+        "readOnly": true,
+        "playable": false,
+        "fullArtQualified": false,
+        "actualR54HardwareLighting": {
+          "profile": "r54-hardware-static-shadow-and-anisotropic-sampling/1",
+          "hardwareConfirmed": false,
+          "softwareConfirmed": true,
+          "shadowRequested": false,
+          "requestedMap": null,
+          "actualShadowMapAllocated": false,
+          "staticCasterRows": 0,
+          "shadowUpdateRequested": false,
+          "requestedShadowUpdates": 0,
+          "anisotropyCeiling": 2,
+          "texturesActuallyRaised": 0,
+          "framebuffer": [
+            1168,
+            540
+          ],
+          "actualLogicalViewport": [
+            1168,
+            540
+          ],
+          "currentNativeScopeOnly": true,
+          "nativeMutation": false,
+          "hardwarePerformanceUnverified": true,
+          "softwareKeepsContactPigment": true
+        },
+        "renderedCount": 20,
+        "missingCount": 0,
+        "keep_sources": [
+          {
+            "id": "keep:0",
+            "actualWorld": [
+              -6.375,
+              0,
+              -84.6539840698242
+            ],
+            "actualYaw": -1.57079637050629,
+            "triangles": 4158,
+            "assetSha": "5ea0054dafa7f3de80757499161b4851578ccc9eab8ce7e165a59b9fe05bb40c",
+            "actualR53ExistingWardenHall": {
+              "profile": "r53-existing-four-player-warden-hall-fixed-six-hex/1",
+              "geometrySourceModule": "runtime/original-warden-great-hall-geometry-bartizan.mjs",
+              "geometrySourceSHA": "5ea0054dafa7f3de80757499161b4851578ccc9eab8ce7e165a59b9fe05bb40c",
+              "reusedExistingFourPlayerAuthoredGeometry": true,
+              "authoredSourceTriangles": 4158,
+              "authoredSourceMaterialBatches": 7,
+              "archedApertures": 27,
+              "deepJambs": 50,
+              "volumetricTimberBeams": 40,
+              "attachedBartizans": 2,
+              "merlons": 18,
+              "sourceGeometryPositionNormalAndIndexUnchanged": true,
+              "uniformScale": 0.84,
+              "scaledUVForPhysicalTileDensity": true,
+              "nativeScaleUnchanged": true,
+              "originalSourceBounds": [
+                [
+                  -2.66,
+                  0,
+                  -2.93
+                ],
+                [
+                  3.1536676997819715,
+                  6.430000000000001,
+                  1.05
+                ]
+              ],
+              "physicalBounds": [
+                [
+                  -2.4417404651641847,
+                  0,
+                  -1.6716000080108644
+                ],
+                [
+                  2.4417404651641843,
+                  5.401199855804443,
+                  1.6716000080108642
+                ]
+              ],
+              "physicalSize": [
+                4.8834809303283695,
+                5.401199855804443,
+                3.3432000160217283
+              ],
+              "exactDonorRows": [
+                {
+                  "band": "stone",
+                  "sourceName": "stone_l1",
+                  "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+                  "triangles": 858,
+                  "sourcePbr": true,
+                  "originalTextureObjectIdentity": false,
+                  "originalPinnedKtx2DiffuseNormalArmWidths": [
+                    512,
+                    512,
+                    512
+                  ],
+                  "actualMaterialSource": "verified official R54 2048 source",
+                  "actualVerifiedHd": {
+                    "sourceURL": "https://polyhaven.com/a/modular_fort_01",
+                    "creator": "Rico Cilliers / Poly Haven",
+                    "license": "CC0-1.0",
+                    "pins": [
+                      {
+                        "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                        "bytes": 3768092,
+                        "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                        "width": 2048,
+                        "height": 2048,
+                        "color": true,
+                        "encoding": "image/jpeg",
+                        "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                        "sourceDimensions": [
+                          2048,
+                          2048
+                        ],
+                        "derived": false,
+                        "role": "fort_wall_diff",
+                        "source_asset": "modular_fort_01",
+                        "creator": "Rico Cilliers",
+                        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                        "license": "CC0 1.0",
+                        "license_url": "https://polyhaven.com/license",
+                        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+                      },
+                      {
+                        "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                        "bytes": 4606374,
+                        "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                        "width": 2048,
+                        "height": 2048,
+                        "color": false,
+                        "encoding": "image/jpeg",
+                        "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                        "sourceDimensions": [
+                          2048,
+                          2048
+                        ],
+                        "derived": false,
+                        "role": "fort_wall_normal",
+                        "source_asset": "modular_fort_01",
+                        "creator": "Rico Cilliers",
+                        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                        "license": "CC0 1.0",
+                        "license_url": "https://polyhaven.com/license",
+                        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+                      },
+                      {
+                        "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                        "bytes": 3485850,
+                        "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                        "width": 2048,
+                        "height": 2048,
+                        "color": false,
+                        "encoding": "image/jpeg",
+                        "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                        "sourceDimensions": [
+                          2048,
+                          2048
+                        ],
+                        "derived": false,
+                        "role": "fort_wall_arm",
+                        "source_asset": "modular_fort_01",
+                        "creator": "Rico Cilliers",
+                        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                        "license": "CC0 1.0",
+                        "license_url": "https://polyhaven.com/license",
+                        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+                      }
+                    ],
+                    "actualRuntimePinnedBytesAndDecode": true,
+                    "actualDecodedDimensions": [
+                      2048,
+                      2048
+                    ],
+                    "canonicalProof": {
+                      "profile": "vc-r54-real-cc0-photo-hd/1",
+                      "preset": "full",
+                      "kind": "wall",
+                      "actualRuntimeDecoded": true,
+                      "actualExactByteIdentity": true,
+                      "actualSourceDimensionsVerified": true,
+                      "sourceRows": [
+                        {
+                          "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                          "bytes": 3768092,
+                          "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                          "width": 2048,
+                          "height": 2048,
+                          "color": true,
+                          "encoding": "image/jpeg",
+                          "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                          "sourceDimensions": [
+                            2048,
+                            2048
+                          ],
+                          "derived": false,
+                          "role": "fort_wall_diff",
+                          "source_asset": "modular_fort_01",
+                          "creator": "Rico Cilliers",
+                          "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                          "license": "CC0 1.0",
+                          "license_url": "https://polyhaven.com/license",
+                          "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+                        },
+                        {
+                          "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                          "bytes": 4606374,
+                          "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                          "width": 2048,
+                          "height": 2048,
+                          "color": false,
+                          "encoding": "image/jpeg",
+                          "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                          "sourceDimensions": [
+                            2048,
+                            2048
+                          ],
+                          "derived": false,
+                          "role": "fort_wall_normal",
+                          "source_asset": "modular_fort_01",
+                          "creator": "Rico Cilliers",
+                          "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                          "license": "CC0 1.0",
+                          "license_url": "https://polyhaven.com/license",
+                          "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+                        },
+                        {
+                          "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                          "bytes": 3485850,
+                          "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                          "width": 2048,
+                          "height": 2048,
+                          "color": false,
+                          "encoding": "image/jpeg",
+                          "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                          "sourceDimensions": [
+                            2048,
+                            2048
+                          ],
+                          "derived": false,
+                          "role": "fort_wall_arm",
+                          "source_asset": "modular_fort_01",
+                          "creator": "Rico Cilliers",
+                          "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                          "license": "CC0 1.0",
+                          "license_url": "https://polyhaven.com/license",
+                          "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+                        }
+                      ],
+                      "actualImageDimensions": [
+                        [
+                          2048,
+                          2048
+                        ],
+                        [
+                          2048,
+                          2048
+                        ],
+                        [
+                          2048,
+                          2048
+                        ]
+                      ],
+                      "requestedAnisotropy": 4,
+                      "requestedMinification": "linear_mipmap_linear",
+                      "requestedMagnification": "linear",
+                      "tiling": "repeat",
+                      "gpuMemoryEstimateRGBA8MipsBytes": 67108863,
+                      "sourceTransferBytes": 11860316,
+                      "higherResolutionMapSourceNotUpscaled": true,
+                      "actualHardwareSamplingNotMeasured": true,
+                      "actualDrawCallsNotMeasured": true,
+                      "scope": "Exact image-byte and decoded-size admission only. Not claim of visual improvement until runtime scene binding and capture independently proven."
+                    },
+                    "notUpscaled": true
+                  }
+                },
+                {
+                  "band": "dressed",
+                  "sourceName": "dressed_l1",
+                  "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+                  "triangles": 2194,
+                  "sourcePbr": true,
+                  "originalTextureObjectIdentity": false,
+                  "originalPinnedKtx2DiffuseNormalArmWidths": [
+                    256,
+                    256,
+                    256
+                  ],
+                  "actualMaterialSource": "verified official R54 2048 source",
+                  "actualVerifiedHd": {
+                    "sourceURL": "https://polyhaven.com/a/modular_fort_01",
+                    "creator": "Rico Cilliers / Poly Haven",
+                    "license": "CC0-1.0",
+                    "pins": [
+                      {
+                        "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                        "bytes": 3768092,
+                        "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                        "width": 2048,
+                        "height": 2048,
+                        "color": true,
+                        "encoding": "image/jpeg",
+                        "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                        "sourceDimensions": [
+                          2048,
+                          2048
+                        ],
+                        "derived": false,
+                        "role": "fort_wall_diff",
+                        "source_asset": "modular_fort_01",
+                        "creator": "Rico Cilliers",
+                        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                        "license": "CC0 1.0",
+                        "license_url": "https://polyhaven.com/license",
+                        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+                      },
+                      {
+                        "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                        "bytes": 4606374,
+                        "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                        "width": 2048,
+                        "height": 2048,
+                        "color": false,
+                        "encoding": "image/jpeg",
+                        "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                        "sourceDimensions": [
+                          2048,
+                          2048
+                        ],
+                        "derived": false,
+                        "role": "fort_wall_normal",
+                        "source_asset": "modular_fort_01",
+                        "creator": "Rico Cilliers",
+                        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                        "license": "CC0 1.0",
+                        "license_url": "https://polyhaven.com/license",
+                        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+                      },
+                      {
+                        "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                        "bytes": 3485850,
+                        "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                        "width": 2048,
+                        "height": 2048,
+                        "color": false,
+                        "encoding": "image/jpeg",
+                        "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                        "sourceDimensions": [
+                          2048,
+                          2048
+                        ],
+                        "derived": false,
+                        "role": "fort_wall_arm",
+                        "source_asset": "modular_fort_01",
+                        "creator": "Rico Cilliers",
+                        "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                        "license": "CC0 1.0",
+                        "license_url": "https://polyhaven.com/license",
+                        "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+                      }
+                    ],
+                    "actualRuntimePinnedBytesAndDecode": true,
+                    "actualDecodedDimensions": [
+                      2048,
+                      2048
+                    ],
+                    "canonicalProof": {
+                      "profile": "vc-r54-real-cc0-photo-hd/1",
+                      "preset": "full",
+                      "kind": "wall",
+                      "actualRuntimeDecoded": true,
+                      "actualExactByteIdentity": true,
+                      "actualSourceDimensionsVerified": true,
+                      "sourceRows": [
+                        {
+                          "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                          "bytes": 3768092,
+                          "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                          "width": 2048,
+                          "height": 2048,
+                          "color": true,
+                          "encoding": "image/jpeg",
+                          "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                          "sourceDimensions": [
+                            2048,
+                            2048
+                          ],
+                          "derived": false,
+                          "role": "fort_wall_diff",
+                          "source_asset": "modular_fort_01",
+                          "creator": "Rico Cilliers",
+                          "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                          "license": "CC0 1.0",
+                          "license_url": "https://polyhaven.com/license",
+                          "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+                        },
+                        {
+                          "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                          "bytes": 4606374,
+                          "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                          "width": 2048,
+                          "height": 2048,
+                          "color": false,
+                          "encoding": "image/jpeg",
+                          "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                          "sourceDimensions": [
+                            2048,
+                            2048
+                          ],
+                          "derived": false,
+                          "role": "fort_wall_normal",
+                          "source_asset": "modular_fort_01",
+                          "creator": "Rico Cilliers",
+                          "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                          "license": "CC0 1.0",
+                          "license_url": "https://polyhaven.com/license",
+                          "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+                        },
+                        {
+                          "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                          "bytes": 3485850,
+                          "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                          "width": 2048,
+                          "height": 2048,
+                          "color": false,
+                          "encoding": "image/jpeg",
+                          "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                          "sourceDimensions": [
+                            2048,
+                            2048
+                          ],
+                          "derived": false,
+                          "role": "fort_wall_arm",
+                          "source_asset": "modular_fort_01",
+                          "creator": "Rico Cilliers",
+                          "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                          "license": "CC0 1.0",
+                          "license_url": "https://polyhaven.com/license",
+                          "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+                        }
+                      ],
+                      "actualImageDimensions": [
+                        [
+                          2048,
+                          2048
+                        ],
+                        [
+                          2048,
+                          2048
+                        ],
+                        [
+                          2048,
+                          2048
+                        ]
+                      ],
+                      "requestedAnisotropy": 4,
+                      "requestedMinification": "linear_mipmap_linear",
+                      "requestedMagnification": "linear",
+                      "tiling": "repeat",
+                      "gpuMemoryEstimateRGBA8MipsBytes": 67108863,
+                      "sourceTransferBytes": 11860316,
+                      "higherResolutionMapSourceNotUpscaled": true,
+                      "actualHardwareSamplingNotMeasured": true,
+                      "actualDrawCallsNotMeasured": true,
+                      "scope": "Exact image-byte and decoded-size admission only. Not claim of visual improvement until runtime scene binding and capture independently proven."
+                    },
+                    "notUpscaled": true
+                  }
+                },
+                {
+                  "band": "timber",
+                  "sourceName": "oak_l1",
+                  "assetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+                  "triangles": 554,
+                  "sourcePbr": true,
+                  "originalTextureObjectIdentity": true,
+                  "originalPinnedKtx2DiffuseNormalArmWidths": [
+                    256,
+                    128,
+                    64
+                  ],
+                  "actualMaterialSource": "exact raw Tevy donor"
+                },
+                {
+                  "band": "daub",
+                  "sourceName": "daub_l1",
+                  "assetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+                  "triangles": 148,
+                  "sourcePbr": true,
+                  "originalTextureObjectIdentity": true,
+                  "originalPinnedKtx2DiffuseNormalArmWidths": [
+                    256,
+                    128,
+                    64
+                  ],
+                  "actualMaterialSource": "exact raw Tevy donor"
+                },
+                {
+                  "band": "roof",
+                  "sourceName": "shingle_l1",
+                  "assetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+                  "triangles": 14,
+                  "sourcePbr": true,
+                  "originalTextureObjectIdentity": true,
+                  "originalPinnedKtx2DiffuseNormalArmWidths": [
+                    256,
+                    128,
+                    64
+                  ],
+                  "actualMaterialSource": "exact raw Tevy donor"
+                },
+                {
+                  "band": "lead",
+                  "sourceName": "lead_l1",
+                  "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+                  "triangles": 142,
+                  "sourcePbr": true,
+                  "originalTextureObjectIdentity": true,
+                  "originalPinnedKtx2DiffuseNormalArmWidths": [
+                    128,
+                    128,
+                    128
+                  ],
+                  "actualMaterialSource": "exact raw Tevy donor"
+                },
+                {
+                  "band": "recess",
+                  "sourceName": "dark_l1",
+                  "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+                  "triangles": 248,
+                  "sourcePbr": false,
+                  "originalTextureObjectIdentity": true,
+                  "originalPinnedKtx2DiffuseNormalArmWidths": [],
+                  "actualMaterialSource": "exact raw Tevy donor"
+                }
+              ],
+              "sourceAuthorship": "Existing Valley Crown authored Warden great hall and donjon geometry; exact Tevy castle keep and timber-frame house materials, CC0-1.0 (tracked creator license notices); raw shingle source, not 4P derived balanced stone/roof texture",
+              "estimatedStaticMeshDrawSlots": 7,
+              "actualDrawCallsNotMeasured": true,
+              "possibleAdditionalExistingDonorTransferBytesIfNotLoaded": 751972,
+              "additionalAssetBytes": 11860316,
+              "additionalTextureObjects": 3,
+              "actualHdStoneOverride": {
+                "sourceURL": "https://polyhaven.com/a/modular_fort_01",
+                "creator": "Rico Cilliers / Poly Haven",
+                "license": "CC0-1.0",
+                "pins": [
+                  {
+                    "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                    "bytes": 3768092,
+                    "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                    "width": 2048,
+                    "height": 2048,
+                    "color": true,
+                    "encoding": "image/jpeg",
+                    "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                    "sourceDimensions": [
+                      2048,
+                      2048
+                    ],
+                    "derived": false,
+                    "role": "fort_wall_diff",
+                    "source_asset": "modular_fort_01",
+                    "creator": "Rico Cilliers",
+                    "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                    "license": "CC0 1.0",
+                    "license_url": "https://polyhaven.com/license",
+                    "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+                  },
+                  {
+                    "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                    "bytes": 4606374,
+                    "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                    "width": 2048,
+                    "height": 2048,
+                    "color": false,
+                    "encoding": "image/jpeg",
+                    "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                    "sourceDimensions": [
+                      2048,
+                      2048
+                    ],
+                    "derived": false,
+                    "role": "fort_wall_normal",
+                    "source_asset": "modular_fort_01",
+                    "creator": "Rico Cilliers",
+                    "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                    "license": "CC0 1.0",
+                    "license_url": "https://polyhaven.com/license",
+                    "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+                  },
+                  {
+                    "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                    "bytes": 3485850,
+                    "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                    "width": 2048,
+                    "height": 2048,
+                    "color": false,
+                    "encoding": "image/jpeg",
+                    "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                    "sourceDimensions": [
+                      2048,
+                      2048
+                    ],
+                    "derived": false,
+                    "role": "fort_wall_arm",
+                    "source_asset": "modular_fort_01",
+                    "creator": "Rico Cilliers",
+                    "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                    "license": "CC0 1.0",
+                    "license_url": "https://polyhaven.com/license",
+                    "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+                  }
+                ],
+                "actualRuntimePinnedBytesAndDecode": true,
+                "actualDecodedDimensions": [
+                  2048,
+                  2048
+                ],
+                "canonicalProof": {
+                  "profile": "vc-r54-real-cc0-photo-hd/1",
+                  "preset": "full",
+                  "kind": "wall",
+                  "actualRuntimeDecoded": true,
+                  "actualExactByteIdentity": true,
+                  "actualSourceDimensionsVerified": true,
+                  "sourceRows": [
+                    {
+                      "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+                      "bytes": 3768092,
+                      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                      "width": 2048,
+                      "height": 2048,
+                      "color": true,
+                      "encoding": "image/jpeg",
+                      "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                      "sourceDimensions": [
+                        2048,
+                        2048
+                      ],
+                      "derived": false,
+                      "role": "fort_wall_diff",
+                      "source_asset": "modular_fort_01",
+                      "creator": "Rico Cilliers",
+                      "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                      "license": "CC0 1.0",
+                      "license_url": "https://polyhaven.com/license",
+                      "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+                    },
+                    {
+                      "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+                      "bytes": 4606374,
+                      "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                      "width": 2048,
+                      "height": 2048,
+                      "color": false,
+                      "encoding": "image/jpeg",
+                      "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                      "sourceDimensions": [
+                        2048,
+                        2048
+                      ],
+                      "derived": false,
+                      "role": "fort_wall_normal",
+                      "source_asset": "modular_fort_01",
+                      "creator": "Rico Cilliers",
+                      "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                      "license": "CC0 1.0",
+                      "license_url": "https://polyhaven.com/license",
+                      "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+                    },
+                    {
+                      "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+                      "bytes": 3485850,
+                      "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                      "width": 2048,
+                      "height": 2048,
+                      "color": false,
+                      "encoding": "image/jpeg",
+                      "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                      "sourceDimensions": [
+                        2048,
+                        2048
+                      ],
+                      "derived": false,
+                      "role": "fort_wall_arm",
+                      "source_asset": "modular_fort_01",
+                      "creator": "Rico Cilliers",
+                      "official_asset": "https://polyhaven.com/a/modular_fort_01",
+                      "license": "CC0 1.0",
+                      "license_url": "https://polyhaven.com/license",
+                      "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+                    }
+                  ],
+                  "actualImageDimensions": [
+                    [
+                      2048,
+                      2048
+                    ],
+                    [
+                      2048,
+                      2048
+                    ],
+                    [
+                      2048,
+                      2048
+                    ]
+                  ],
+                  "requestedAnisotropy": 4,
+                  "requestedMinification": "linear_mipmap_linear",
+                  "requestedMagnification": "linear",
+                  "tiling": "repeat",
+                  "gpuMemoryEstimateRGBA8MipsBytes": 67108863,
+                  "sourceTransferBytes": 11860316,
+                  "higherResolutionMapSourceNotUpscaled": true,
+                  "actualHardwareSamplingNotMeasured": true,
+                  "actualDrawCallsNotMeasured": true,
+                  "scope": "Exact image-byte and decoded-size admission only. Not claim of visual improvement until runtime scene binding and capture independently proven."
+                },
+                "notUpscaled": true
+              },
+              "otherDonorBandsUnchanged": true,
+              "additionalNativeEntities": 0,
+              "nativeMutation": false,
+              "actualFitNotYetWitnessed": false,
+              "hdCandidateStatus": "R54_FULL_2K_EXACT_RUNTIME_DECODED",
+              "actualHDLiveMaterialBindings": [
+                {
+                  "band": "stone",
+                  "actualLiveNodeMaterialIdentity": true,
+                  "actualMaps": [
+                    {
+                      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                      "width": 2048,
+                      "height": 2048,
+                      "textureBoundToLiveMaterial": true
+                    },
+                    {
+                      "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                      "width": 2048,
+                      "height": 2048,
+                      "textureBoundToLiveMaterial": true
+                    },
+                    {
+                      "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                      "width": 2048,
+                      "height": 2048,
+                      "textureBoundToLiveMaterial": true
+                    }
+                  ],
+                  "triangles": 858
+                },
+                {
+                  "band": "dressed",
+                  "actualLiveNodeMaterialIdentity": true,
+                  "actualMaps": [
+                    {
+                      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                      "width": 2048,
+                      "height": 2048,
+                      "textureBoundToLiveMaterial": true
+                    },
+                    {
+                      "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+                      "width": 2048,
+                      "height": 2048,
+                      "textureBoundToLiveMaterial": true
+                    },
+                    {
+                      "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+                      "width": 2048,
+                      "height": 2048,
+                      "textureBoundToLiveMaterial": true
+                    }
+                  ],
+                  "triangles": 2194
+                }
+              ],
+              "actualHDLiveMaterialBindingsExact": true,
+              "actualCurrentNativeFit": {
+                "ok": true,
+                "classification": "WHOLE_AND_PIECES_FIT",
+                "wholeBoundsFits": true,
+                "pieceCount": 247,
+                "pieceChecks": 247,
+                "failedPieceCount": 0,
+                "failedPieces": [],
+                "componentBoundsRejectedCount": 0,
+                "triangleFallbackChecks": 0,
+                "triangleFallbackFailed": 0,
+                "triangleFallbackRescuedPieces": 0,
+                "meshCount": 7,
+                "vertexCount": 12474,
+                "wholeBounds": [
+                  -8.046599955620994,
+                  -87.09572460401743,
+                  -4.70339988525726,
+                  -82.21224354450734
+                ],
+                "sourceSha": "5ea0054dafa7f3de80757499161b4851578ccc9eab8ce7e165a59b9fe05bb40c",
+                "maskCells": 60,
+                "nativeWorld": [
+                  -6.375,
+                  0,
+                  -84.6539840698242
+                ],
+                "nativeYaw": -1.57079637050629,
+                "uniformScale": 0.84,
+                "exactNativePose": true,
+                "currentNativeMask": true,
+                "nativeMutation": false
+              },
+              "actualNativeProfile": "vc-r46-parallel-fronts-six/1",
+              "actualNativeGeometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+              "actualNativeModel": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+              "actualKeepId": "keep:0"
+            }
+          }
+        ]
+      }
+    },
+    "after_close": {
+      "native": {
+        "seats": 6,
+        "keep_nodes": 6,
+        "active": true,
+        "tick": 186,
+        "paused": false,
+        "fog_size": 113569,
+        "model_bound": true
+      },
+      "presentation": {
+        "session": 1,
+        "sequence": 140,
+        "tick": 185,
+        "active": true,
+        "acceptedPackets": 144,
+        "rejectedPackets": 0,
+        "nativeRows": {
+          "actors": 25,
+          "sites": 2,
+          "stocks": 30,
+          "keeps": 3,
+          "flags": 0
+        },
+        "previewOpen": false,
+        "previewPhase": "closed"
+      }
+    }
+  },
+  "actual_same_local_camera_and_keep_pose": {
+    "preview_before": {
+      "camera_exact": true,
+      "keep_id_world_yaw_exact": true
+    },
+    "preview_after": {
+      "camera_exact": true,
+      "keep_id_world_yaw_exact": true
+    }
+  },
+  "localized_unscaled_diagnostic_crop_receipt": {
+    "scope": "localized factual comparison of unscaled pixels from actual R46 and R54 screenshots; same native camera and same keep:0 world/yaw both pre/post readbacks, different raster resolutions and simulation times; R54 global visual bracket failed because current terrain/road visibility changed, not a qualified exact-scope historical comparison; raw candidate remains diagnostic",
+    "normalized_crop": [
+      0.41,
+      0.2,
+      0.64,
+      0.58
+    ],
+    "rows": [
+      {
+        "name": "R46-before",
+        "source_sha256": "22015d8cd6892f4b22177eb05ccf0f377dda28d6d2c8b51ffb0e91bf2e52e716",
+        "source_size": [
+          844,
+          390
+        ],
+        "native_pixel_rect": [
+          346,
+          78,
+          540,
+          226
+        ],
+        "crop_sha256": "e8a5c5b2c7e4edee384fdc21e466312b8d7bf04052f8693bef005668132ac7d7",
+        "crop_size": [
+          194,
+          148
+        ],
+        "resampling": false
+      },
+      {
+        "name": "R54-after-diagnostic",
+        "source_sha256": "a3ec3e1826b3bc3843afa1b4a391c70c88bf3f9a632c082a94b75366021244f1",
+        "source_size": [
+          1168,
+          540
+        ],
+        "native_pixel_rect": [
+          479,
+          108,
+          748,
+          313
+        ],
+        "crop_sha256": "8ac632b804b449734aa1c7624e4370bc63244d60f0c9bb7cb3748e20435738da",
+        "crop_size": [
+          269,
+          205
+        ],
+        "resampling": false
+      }
+    ]
+  },
+  "interpretation": "Real R54 native active match and detailed keep, seven original 2K source assets actually decoded and material-bound in both capture-edge readbacks. Actual 1168x540 software framebuffer and screenshot; before and after same camera and keep:0 pose; whole-scope bracket failed because current fog and road counts changed (880→830; current cells10271→10171), so actual screenshot diagnostic, not qualified exact-scope historical comparison and not verified hardware/phone/full playable renderer. Local crops are unscaled original pixels and shared native camera/keep pose; raster and time differ. 7 actual HD requests/responses, 20 rendered/no missing, no console/page/request/nonlocal errors. No repeat."
+}

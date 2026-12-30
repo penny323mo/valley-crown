@@ -1,0 +1,116 @@
+{
+  "scope": "detached source and mocked fetch fixtures; not actual browser, launch, map runtime or private access",
+  "pass": true,
+  "passed": 27,
+  "total": 27,
+  "results": [
+    {
+      "name": "actual frozen manifest passes schema",
+      "pass": true
+    },
+    {
+      "name": "actual three routes all disabled",
+      "pass": true
+    },
+    {
+      "name": "actual seat counts 2,4,6",
+      "pass": true
+    },
+    {
+      "name": "actual authored stock counts 20,40,108",
+      "pass": true
+    },
+    {
+      "name": "actual 2/4 square map radius and dimensions",
+      "pass": true
+    },
+    {
+      "name": "actual 2/4 known ring only; no invented ridges",
+      "pass": true
+    },
+    {
+      "name": "actual V45 six roads/ridges present",
+      "pass": true
+    },
+    {
+      "name": "held route cannot dispatch",
+      "pass": true
+    },
+    {
+      "name": "cannot set admission alone",
+      "pass": true
+    },
+    {
+      "name": "cannot set public visibility",
+      "pass": true
+    },
+    {
+      "name": "reject path traversal",
+      "pass": true
+    },
+    {
+      "name": "reject foreign URL",
+      "pass": true
+    },
+    {
+      "name": "reject mismatched proof identity",
+      "pass": true
+    },
+    {
+      "name": "reject stale proof lacking visual",
+      "pass": true
+    },
+    {
+      "name": "reject absent actual browser",
+      "pass": true
+    },
+    {
+      "name": "reject missing private access admission",
+      "pass": true
+    },
+    {
+      "name": "reject mutable path for admitted candidate",
+      "pass": true
+    },
+    {
+      "name": "reject fake map seat",
+      "pass": true
+    },
+    {
+      "name": "synthetic admitted branch only, same-origin exact digest-addressed path",
+      "pass": true
+    },
+    {
+      "name": "bounded exact actual byte digest synthetic response",
+      "pass": true
+    },
+    {
+      "name": "reject stale synthetic bytes",
+      "pass": true
+    },
+    {
+      "name": "reject synthetic redirect",
+      "pass": true
+    },
+    {
+      "name": "reject mismatched response URL",
+      "pass": true
+    },
+    {
+      "name": "reject oversized declared length",
+      "pass": true
+    },
+    {
+      "name": "reject oversized actual stream without metadata",
+      "pass": true
+    },
+    {
+      "name": "reject missing HTTP success",
+      "pass": true
+    },
+    {
+      "name": "generated immutable runtime contains no unpinned module imports",
+      "pass": true
+    }
+  ]
+}

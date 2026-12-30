@@ -1,0 +1,185 @@
+{
+  "actual_original_export_process": true,
+  "actual_outputs": {
+    "export.log": {
+      "bytes": 304241,
+      "sha256": "8325b91e3e32b2f78f6f9faa3020d43e34927cc7ab824f2c56f89e6c6ec4a59a"
+    },
+    "frontier-spacing-three-r55.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-spacing-three-r55.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-spacing-three-r55.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-spacing-three-r55.html": {
+      "bytes": 5599,
+      "sha256": "8f27a74610985b54ea353dfcbaa5b8e83dd483fae824cbe00ef30c1cad9734e4"
+    },
+    "frontier-spacing-three-r55.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-spacing-three-r55.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-spacing-three-r55.pck": {
+      "bytes": 58338500,
+      "sha256": "aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41"
+    },
+    "frontier-spacing-three-r55.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-spacing-three-r55.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  },
+  "actual_post_export_imports": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "actual_post_export_native_log_sha256": "5099c9486b3ed075cdb253b0c789e45eb35f618e15f31895f5d58741f408f777",
+  "actual_post_export_native_proof_sha256": "dd061034f891ea5ab8220a6593234d644025feec0fdd4342fb2d03655e677a3a",
+  "actual_post_export_source": [
+    1880,
+    "1ab67c2b29ff0a9b4ee2e5e01871b415d040e0b94c9c1cb37d580b80da4a5a79"
+  ],
+  "browser": false,
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "main_scene": "res://frontier_r51_spacing_view.tscn",
+  "model_source_sha256": "283786c20696e735df6ca15d0574ba99d0855b2d484f7294677b269e2f16b848",
+  "no_new_export": true,
+  "old_original_export_gate_remains_held": true,
+  "original_hold_sha256": "6a1516d8be717b30ca06e842fb229a53f80dc3dfc089d2256b2cdbf855e35015",
+  "pack_sha256": "aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41",
+  "packed_resource_proof": {
+    "base": 112,
+    "compiled_scripts": {
+      "frontier_r49_timber_native_traffic_candidate.gd": {
+        "bytes": 8504,
+        "remap": "frontier_r49_timber_native_traffic_candidate.gdc",
+        "sha256": "4d0c1a049fb8a780760528c5712205f99204fa48726fd484ce3cdc3c671cb27f"
+      },
+      "frontier_r50_timber_reserved_contacts_candidate.gd": {
+        "bytes": 5850,
+        "remap": "frontier_r50_timber_reserved_contacts_candidate.gdc",
+        "sha256": "bcb088cbd5bc306ba091fdee18d67840b02367a5408c0b97b879e8487301a59f"
+      },
+      "frontier_r51_spacing_ai.gd": {
+        "bytes": 559,
+        "remap": "frontier_r51_spacing_ai.gdc",
+        "sha256": "9b5a5217615cd3d43c8085ec0222fb6a5db97fac17afb1d46e8af8356bf69aa0"
+      },
+      "frontier_r51_spacing_entry.gd": {
+        "bytes": 1006,
+        "remap": "frontier_r51_spacing_entry.gdc",
+        "sha256": "21a7dafe2a4fc5cdd4a5a8c3f167267e32a47387e8349addd659ac26ab43fa3a"
+      },
+      "frontier_r51_spacing_pause.gd": {
+        "bytes": 2300,
+        "remap": "frontier_r51_spacing_pause.gdc",
+        "sha256": "5dba0fe684dd6ccaf58e995ab03000dad5ef962cda53096da8feedd2de2dd0fa"
+      },
+      "frontier_r51_spacing_render_bridge.gd": {
+        "bytes": 6159,
+        "remap": "frontier_r51_spacing_render_bridge.gdc",
+        "sha256": "048f69127a9352904d9cb3679673f10c8429002ea6958b3dd36cfbf0cbbd087a"
+      },
+      "frontier_r51_spacing_scope.gd": {
+        "bytes": 2205,
+        "remap": "frontier_r51_spacing_scope.gdc",
+        "sha256": "0cb6a66932bee7b87ddc3910cf52e9e8592d848ed6eb8864efec602e6b328c2f"
+      },
+      "frontier_r51_spacing_slot_fence.gd": {
+        "bytes": 1011,
+        "remap": "frontier_r51_spacing_slot_fence.gdc",
+        "sha256": "6a36945f176721dc68b090ae351bdf876ba9a4cf1ea806d3fd310f84ca157e9a"
+      },
+      "frontier_r51_spacing_view.gd": {
+        "bytes": 9288,
+        "remap": "frontier_r51_spacing_view.gdc",
+        "sha256": "4a487d7cf30eb194eb354fd42cc15efc1d405876a7ecfeb63cd888f337b2925f"
+      },
+      "frontier_r53_spacing_artist_bridge.gd": {
+        "bytes": 10023,
+        "remap": "frontier_r53_spacing_artist_bridge.gdc",
+        "sha256": "c762111efd6d1df47ad69860a659f62fa006e46d2fb9d3910d27ff87b73eead3"
+      },
+      "frontier_r53_spacing_current_terrain.gd": {
+        "bytes": 8075,
+        "remap": "frontier_r53_spacing_current_terrain.gdc",
+        "sha256": "bab654fc5a5d0ade6997c2d59cd550dd1c07e3d38494ea4b8d0c84961487206c"
+      },
+      "frontier_r53_spacing_district_contact.gd": {
+        "bytes": 13521,
+        "remap": "frontier_r53_spacing_district_contact.gdc",
+        "sha256": "d5d883f95603fcf8b1ac82add680366ce00325d85502419ac2a2f9a617d6ebdc"
+      },
+      "frontier_r53_spacing_gate_forecourt.gd": {
+        "bytes": 7212,
+        "remap": "frontier_r53_spacing_gate_forecourt.gdc",
+        "sha256": "95322565cc4b16bbed2ce3ececa1d5dbf28582a4fded14de50e97864c2408a73"
+      },
+      "frontier_team_match.gd": {
+        "bytes": 59099,
+        "remap": "frontier_team_match.gdc",
+        "sha256": "5352e39bbc470abae84af12d66d06dba60ca2b3b05b27efa540fd7408d37bd4d"
+      },
+      "frontier_v15_civic_crossroads_geometry.gd": {
+        "bytes": 15589,
+        "remap": "frontier_v15_civic_crossroads_geometry.gdc",
+        "sha256": "59872fe45db42ecb497e561ddafe3188ccbd2b339a32ee48936ed771a7b731c3"
+      },
+      "frontier_v17_civic_crossroads_timber_match.gd": {
+        "bytes": 10641,
+        "remap": "frontier_v17_civic_crossroads_timber_match.gdc",
+        "sha256": "43533b3e120b41665af61ea8176679de5fea9cc0ca6c1c36554c7a521df059f3"
+      }
+    },
+    "directory_offset": 58170240,
+    "engine": [
+      4,
+      6,
+      3
+    ],
+    "entry_count": 1861,
+    "flags": 2,
+    "generated_html": {
+      "fileSizes": {
+        "frontier-spacing-three-r55.pck": 58338500,
+        "frontier-spacing-three-r55.wasm": 37700666
+      },
+      "retained_response_clone_verified": true,
+      "sha256": "8f27a74610985b54ea353dfcbaa5b8e83dd483fae824cbe00ef30c1cad9734e4"
+    },
+    "main_scene": "res://frontier_r51_spacing_view.tscn",
+    "no_failed_r48_or_added_proof_scripts": true,
+    "pack_format": 3,
+    "packed_scene": {
+      "bytes": 708,
+      "path": ".godot/exported/133200997/export-cc9d3fc1ee9f9521efc14da295c9b64b-frontier_r51_spacing_view.scn",
+      "sha256": "b42aa2c1d624b30b94a26ba5e95c63e91b12fc2c28c336f02c290c8a90bf4ab0"
+    },
+    "project_binary_sha256": "89a74969fbe3acf5779b0c9a22296e5c4e297f658c00dbfcc460099a85cfcdf4",
+    "renderer": "gl_compatibility",
+    "schema": "vc-r52-packed-native-spacing-resource-proof/1"
+  },
+  "pass": true,
+  "post_export_byte_audit_sha256": "19b81050a2e2d03f5da6a90e5f4c82eedd468a8be228272c0a8e5c5ffd0bfd6d",
+  "prior_native_proof_sha256": "eb743fa3a39fed170ed46aa86af0ea0a983371f5bd8428b145c0a8e8b2212fc0",
+  "private": true,
+  "public": false,
+  "renderer_source_activation_pending": true,
+  "schema": "vc-r56-private-post-export-candidate-admission/1",
+  "stem": "frontier-spacing-three-r55",
+  "template_sha256": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9",
+  "traffic_source_sha256": "5aacb7eb49b4c88c3bd7bebbbb5756077e69ecdf18eda968d533d50c706faa50"
+}

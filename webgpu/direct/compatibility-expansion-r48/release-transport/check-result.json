@@ -1,0 +1,68 @@
+{
+  "checks": [
+    {
+      "name": "exact fixture ZIP sealed deterministically, no source edits",
+      "pass": true
+    },
+    {
+      "name": "second fixture seal identical bytes",
+      "pass": true
+    },
+    {
+      "name": "exact archive path/byte restore",
+      "pass": true
+    },
+    {
+      "denied": "SHA/length mismatch",
+      "name": "wrong archive SHA refuses before extraction",
+      "pass": true
+    },
+    {
+      "denied": "fresh restore directory",
+      "name": "refuses overwriting existing staged destination",
+      "pass": true
+    },
+    {
+      "denied": "source/prior/save identity",
+      "name": "wrong source manifest pin rejects",
+      "pass": true
+    },
+    {
+      "denied": "receipt exact digest",
+      "name": "wrong receipt SHA rejects",
+      "pass": true
+    },
+    {
+      "denied": "private pilot path denied",
+      "name": "private six pilot path rejects even when repinned",
+      "pass": true
+    },
+    {
+      "denied": "no prior closure proof",
+      "name": "missing prior path denies release",
+      "pass": true
+    },
+    {
+      "denied": "unsafe row",
+      "name": "bad path in repinned receipt rejects",
+      "pass": true
+    },
+    {
+      "denied": "site closure mismatch",
+      "name": "extra site file denies seal",
+      "pass": true
+    },
+    {
+      "denied": "payload bytes mismatch",
+      "name": "same-size altered payload denies seal",
+      "pass": true
+    },
+    {
+      "denied": "unsafe/noncanonical ZIP member",
+      "name": "traversal archive row rejects despite correct external archive pin",
+      "pass": true
+    }
+  ],
+  "pass_count": 13,
+  "scope": "detached tiny ZIP/receipt fixtures only, no real site staging or transfer"
+}

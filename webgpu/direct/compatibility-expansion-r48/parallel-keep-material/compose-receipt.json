@@ -1,0 +1,55 @@
+{
+  "schema": "vc-r48-private-parallel-masonry-detached-compose/1",
+  "scope": "exact source-only R47 parallel copy; no runtime browser or deployment",
+  "prior_stage_sha256": "511499e2ca2de2eb30d677e19ac1ab152e503f29b40c3e0b98572f9b929fe92f",
+  "native_pack_sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b",
+  "native_manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+  "route": "frontier-six-r48-parallel-masonry-pilot.html",
+  "new_files": {
+    "runtime/compatibility-parallel-scene-r48-masonry.mjs": {
+      "sha256": "5f71de5a97185a7c4f34c21bf2608cc046d110fd5c43e3e7209e01153114e04a",
+      "bytes": 28542
+    },
+    "runtime/compatibility-parallel-host-r48-masonry.mjs": {
+      "sha256": "18f16d0844319e9a292f538c11a128bfa47b7a774b7c3871712144f59da9f969",
+      "bytes": 15333
+    },
+    "runtime/boot_verified_parallel_r48_masonry.mjs": {
+      "sha256": "33199c597e39625ae66eb66f9975e10576e79592eea4b536175661b1c1217cc7",
+      "bytes": 3280
+    },
+    "runtime/compatibility-parallel-keep-masonry-r48.mjs": {
+      "sha256": "30481d72bd7b3b1d8ece1aa81aaa0556bab4a5dc000655bd9158ab8b1903ce95",
+      "bytes": 9664
+    },
+    "frontier-six-r48-parallel-masonry-pilot.html": {
+      "sha256": "464fcd4a5bc9aa1b78234d5a43aafc54a5f1323760c3e5c5e1d7cabc29e8a5ad",
+      "bytes": 6171
+    }
+  },
+  "old_route_unchanged": true,
+  "required_new_assets": [
+    {
+      "path": "assets/fort-masonry-r48/modular_fort_01_wall_diff_1k.jpg",
+      "sha256": "1f23f1c2579db66f7ab6fe2761a386088d6d08a3be14658291c16bbd3e2674d1",
+      "bytes": 89095,
+      "source": "rebuild/art/fort/textures/modular_fort_01_wall_diff_1k.jpg",
+      "git_blob_sha1": "b2ac7c2877b0b4595ad928dbf37a94babcf74f79"
+    },
+    {
+      "path": "assets/fort-masonry-r48/modular_fort_01_wall_nor_gl_1k.jpg",
+      "sha256": "116100efedc8f990668d3cfae1a333f1abe7ec6db320ffa9ac480572a03d156f",
+      "bytes": 97986,
+      "source": "rebuild/art/fort/textures/modular_fort_01_wall_nor_gl_1k.jpg",
+      "git_blob_sha1": "98acb6a1876629de4c0004414429027a463d144f"
+    },
+    {
+      "path": "assets/fort-masonry-r48/modular_fort_01_wall_arm_1k.jpg",
+      "sha256": "4cfe98a10168a9dc121314606226bc040fd6e2b307c28d0913f209fa62604a9d",
+      "bytes": 70614,
+      "source": "rebuild/art/fort/textures/modular_fort_01_wall_arm_1k.jpg",
+      "git_blob_sha1": "9e650e79d1a6f186ba27f14ae6bb4597bf522b96"
+    }
+  ],
+  "source_provenance_sha256": "581dc2f9992b39ed8454c1ec5d3553372896651091043433b0532760bcb74911"
+}

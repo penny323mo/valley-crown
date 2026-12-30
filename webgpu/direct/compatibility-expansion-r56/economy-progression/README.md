@@ -1,0 +1,33 @@
+# R56 native civic-haul progression candidate (source-only)
+
+## What was wrong, and what changes
+
+The exact existing 4P corrected native R50 model and 6P V45 parallel model both inherit the paid Realm AI, already including age progression, guilds, farm/market/forestry, charter, supply guard and satellite policies. Those substantial gameplay branches are preserved. In the existing shared `frontier_realm_ai.gd::_balance`, resource labor is counted without considering the remaining finite load capacity or a worker's actual incoming cargo; candidate weight is only current worker-to-stock distance plus 5×assigned, then the chosen single stock per worker is attempted. It need not consider the return trip to home or an alternate viable stock.
+
+The new isolated opt-in AI improves that one real economy/progression decision. In actual pressure (>=32 projected units needed for the inherited paid reserve goal), rank unfilled labor assignments for that material. A positive, visible, own cargo in transit discounts half its amount for urgency estimation only; it never increases the native bank. Finite stock quota is capped by remaining actual eight-unit native load trips; already-empty seek workers reserve potential loads. Target rank includes native square/hex outward distance + twice native distance home + contention/near-depletion/retask penalty. This is a heuristic native distance estimate, not a measured BFS trip or throughput. Candidate links are sorted deterministically by priority, rank and actual seat-local roster/stock list order. Bounded maximum three distinct native `gather()` attempts per seat decision, stop at first accepted actual job, and 26 native ticks of cooldown if all bounded routes refuse. If a failed command unexpectedly changes state, stop instead of overwriting.
+
+Only current visible owned initial home stocks and current visible, own, alive, empty, home-survey workers are read. Idle and genuinely redundant empty seekers can be reassigned; needed sole collectors, active work clocks, loaded carriers, managed farms/woodlots, expedition workers (inherited eligibility), satellite/forward jobs, movement, construction and repair are not overridden. If no actual pressure/eligible pair is present, or the inherited home emergency rule applies, the old balance policy retains control. These strong guards apply only to the new lane; inherited old behavior remains unchanged. No new payments, free resources, AI map data, production rules or save changes. R50's actual gather eligibility/path/contact reservation runs exactly as before, and V45's hex model retains its own authority. Neither long-run behavioral superiority nor universal collision freedom is claimed.
+
+## Delivery
+
+- `frontier_r56_civic_haul_planner.gd`: common policy with bounded observational receipts (128 maximum; receipt history not a decision input), last-attempt/cooldown state owned by new controller only.
+- `frontier_r56_spacing_civic_haul_ai.gd`: exact R51/R50 inherited 4P AI wrapper, distinct controller ID.
+- `frontier_r56_parallel_civic_haul_ai.gd`: exact R46/V45 inherited 6P AI wrapper, distinct controller ID.
+- Corresponding fresh entry scripts enforce existing exact model/geometry, new exact AI identity, human seat 0 and all existing controller flags. The old scope must explicitly reject the new script, and resume always fails closed. No native scene/menu/bridge/live packs switch over. Save mode `fresh_only_civic_haul_codec_unqualified`. New state is intentionally not smuggled into old strict codecs.
+- Separate five-file additive patches `spacing-additions.patch` and `parallel-additions.patch` (two separate existing target projects; do not preload the six-player script into the four-player-only project, or vice versa). Each also includes common future native scenario and one count-specific proof entry.
+- `source-pins.json`: actual base native source digests read directly on the Dot cloud. Read-only base project pins are those listed in `verify_sources.py`; old files not modified.
+- `verify_sources.py`, `fixture-result.json`: 30/30 source pin/lexical checks and independent Python numeric/decision fixtures. These are not GDScript parser or simulator tests. In particular the actual native model, worker order, authored map, paid reserve purchase and derived gameplay are NOT freshly executed.
+- No actual Godot, browser, export, PCK, CI, deploy, screenshot or push in this lane.
+
+## Future one-shot native proof, distinct experimental controller only
+
+Create a small isolated overlay of each **exact** prior qualified source/import project, copy only that map's five files referenced by its additive patch; keep old source files, save paths, prior exports and known exact native imports untouched. Fresh independent XDG data/config/cache, Godot 4.6.3 exact target. Preflight hashes; do not run both in an unbounded retry loop. Example after staging (not performed):
+
+```sh
+"$GODOT_463" --headless --path "$PRIVATE_FOUR_OVERLAY" --script res://proof_r56_spacing_civic_haul_native.gd
+"$GODOT_463" --headless --path "$PRIVATE_SIX_OVERLAY" --script res://proof_r56_parallel_civic_haul_native.gd
+```
+
+The bounded scenario in source starts an actual fresh 4P or 6P match, validates new AI gating and rejected old controller/restore, legally pays for one worker and one actual barracks using native APIs, makes redundant empty wood seekers idle through real move-to-current-cell orders (without injected bank, workers, phase or ticks), then observes actual shortage against the real Age II cost. It asks the true candidate controller for a balance decision, proves accepted current visible own home wood assignment and unchanged bank, checks one same-tick attempt remains bounded, observes positive native wood deposit signal for the actual selected worker on actual native ticks, finishes the real paid barracks, pays exact Age II cost, and advances to actual Age II. If no such real pressure/idle/plot/acceptance/delivery/payment appears in the bounded run, report HOLD precisely, not a successful test. Four-player counts actual own overlap during the scenario and requires zero; six-player model does not have the R50 traffic policy and no overlap claim is made for six. Future actual qualification should independently assert all exact data/profile/source pins before integration, then compare equal-clock whole-match behavior using no hidden stock or bank fixture. No UI/render/device proof by this scenario.
+
+Use the detached checker locally: `python -B verify_sources.py` (existing prior exact cloud paths required). The two additive patches are source proposals, not live game code. 

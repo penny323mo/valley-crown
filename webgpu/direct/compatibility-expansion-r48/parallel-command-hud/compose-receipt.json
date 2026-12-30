@@ -1,0 +1,33 @@
+{
+  "schema": "vc-r48-parallel-command-hud-compose/1",
+  "native_pack_unchanged": {
+    "bytes": 58390640,
+    "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+    "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+  },
+  "native_manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+  "prior_stage_sha256": "511499e2ca2de2eb30d677e19ac1ab152e503f29b40c3e0b98572f9b929fe92f",
+  "new_files": {
+    "runtime/compatibility-parallel-command-hud-r48.mjs": {
+      "bytes": 13109,
+      "sha256": "738a0a58c26de7ac8f214d63f15425078e5270cb78df94679a4ab0097fb037b4"
+    },
+    "runtime/compatibility-parallel-interaction-r48.mjs": {
+      "bytes": 20566,
+      "sha256": "4d60a26eaff1b1de97f16b005d6c246898607abf94758084b6dc792430b9a3d2"
+    },
+    "runtime/compatibility-parallel-host-r48-hud.mjs": {
+      "bytes": 15902,
+      "sha256": "a0c7cb7abeab99db95ef22657c20161d7f034cb25bace85b9166de74c2c632c5"
+    },
+    "runtime/boot_verified_parallel_r48_hud.mjs": {
+      "bytes": 3276,
+      "sha256": "8d8a96d4b0ae6431ad38c89980888f2f3ddfa715913186f006d025675212e10c"
+    },
+    "frontier-six-r48-parallel-hud-pilot.html": {
+      "bytes": 6166,
+      "sha256": "5ed63b7af48aaf706cdc351ea20ecc3d29ac6349a55da42dd5199f3d70bd5e5e"
+    }
+  },
+  "scope": "source-only detached, no browser or actual gameplay/phone/deployment"
+}

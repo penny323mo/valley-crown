@@ -1,0 +1,24 @@
+{
+  "name": "mobile-hud",
+  "pins": {
+    "README.md": "802353b8de8b51e5e0dc065e2f4dd540fdfa4f27cb281f143a86c78d3a8cd53f",
+    "compatibility-parallel-mobile-hud-r55.css": "4635d397ae1c5f7f328bf67d1123340d4afafff9a386251d25141e10852f747e",
+    "compatibility-parallel-mobile-hud-r55.mjs": "e3595797136837d01fa59c280318f0c3ac60b966cb68e9f855d17a61ebd92687",
+    "compatibility-parallel-mobile-hud-styles-r55.mjs": "57e7bb89798fedbe35c1961475fe2318dc2c5165bc335e64e185fd2f702ace82",
+    "apply.py": "461411448f32714de1f382074ee972431ab662a4f4369617de15d2c4f416fe44",
+    "apply-result.json": "e2b1e7d19e44a9b8d8bceacad3c29235e04b2ee408933c397cf49302007936e1",
+    "fixture-result.json": "2a99c0f90bc58ac49e99db491ed8bf0bbdb214dad4ef7026279e794b9b8063e2",
+    "SHA256SUMS": "cf0bea2f0f6b09c2c9bdc475e1bb4cafc26f70f3558d99aceeeab95167d28d73"
+  },
+  "transforms": [
+    {
+      "target": "host",
+      "file": "apply.py",
+      "function": "transform_host"
+    }
+  ],
+  "add_files": {
+    "runtime/compatibility-parallel-mobile-hud-r55.mjs": "compatibility-parallel-mobile-hud-r55.mjs",
+    "runtime/compatibility-parallel-mobile-hud-styles-r55.mjs": "compatibility-parallel-mobile-hud-styles-r55.mjs"
+  }
+}

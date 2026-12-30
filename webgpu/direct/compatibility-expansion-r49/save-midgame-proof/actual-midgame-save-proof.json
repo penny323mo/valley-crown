@@ -1,0 +1,194 @@
+{
+  "capture_error": "",
+  "capture_sha256": "d2ff92e4f64e6909d4afcd50685ed0fa3a79feb4568a9922e4fe6eb0fd5e1e8a",
+  "capture_tick": 152,
+  "checks": 21,
+  "decode_error": "",
+  "exploration": {
+    "capture_cells": 10649,
+    "current_cells": 10243,
+    "start_cells": 9837
+  },
+  "failures": [],
+  "house": {
+    "builder": 1,
+    "cell": [
+      25,
+      -111
+    ],
+    "completed_tick": 152,
+    "opening_tick": 1,
+    "paid_bank_after": [
+      115,
+      65,
+      24
+    ],
+    "paid_bank_before": [
+      115,
+      110,
+      24
+    ],
+    "site": 5
+  },
+  "neutral_center": "not qualified: no neutral attack/capture order issued",
+  "next_tick": 153,
+  "pass": true,
+  "progress": {
+    "bank": [
+      104,
+      98,
+      48
+    ],
+    "cargo": [
+      [
+        7,
+        3,
+        2,
+        8,
+        "deliver",
+        55,
+        -120
+      ]
+    ],
+    "deposited_now": [
+      24,
+      48,
+      24
+    ],
+    "deposited_start": [
+      0,
+      0,
+      0
+    ],
+    "elapsed_ticks": 151,
+    "neutral_center_owner": -1,
+    "queue_tick": 152,
+    "stock_now": [
+      [
+        0,
+        0,
+        314
+      ],
+      [
+        1,
+        1,
+        108
+      ],
+      [
+        2,
+        2,
+        104
+      ],
+      [
+        3,
+        2,
+        104
+      ],
+      [
+        4,
+        1,
+        124
+      ],
+      [
+        5,
+        0,
+        322
+      ],
+      [
+        6,
+        1,
+        140
+      ],
+      [
+        7,
+        1,
+        140
+      ],
+      [
+        8,
+        1,
+        140
+      ],
+      [
+        9,
+        1,
+        140
+      ]
+    ],
+    "stock_start": [
+      [
+        0,
+        0,
+        330
+      ],
+      [
+        1,
+        1,
+        140
+      ],
+      [
+        2,
+        2,
+        120
+      ],
+      [
+        3,
+        2,
+        120
+      ],
+      [
+        4,
+        1,
+        140
+      ],
+      [
+        5,
+        0,
+        330
+      ],
+      [
+        6,
+        1,
+        140
+      ],
+      [
+        7,
+        1,
+        140
+      ],
+      [
+        8,
+        1,
+        140
+      ],
+      [
+        9,
+        1,
+        140
+      ]
+    ]
+  },
+  "scope": "R49 exact R46 native six-player midgame and R47 pure memory codec; no slot IO, restore UI or web",
+  "source_bundle_sha256": "f9c4ccabcd20c5571d875214eed13d8da89b03e0d1bc7abab790aee4e62b8392",
+  "transport_bytes": 42709,
+  "view_bytes": 1631189,
+  "worker_queue": {
+    "accepted": true,
+    "after": [
+      104,
+      98,
+      48
+    ],
+    "before": [
+      139,
+      113,
+      48
+    ],
+    "ready_tick": 272
+  },
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "process_exit": 0,
+  "wall_seconds": 50.806,
+  "run_log_sha256": "23fbece009805c9b9f260f26fe4b9cf80e8646c9930eadab453578a1a8a7ff45",
+  "scope_detail": "One isolated exact 60-source target native midgame in-memory proof; real paid completed house, ordinary three-kind deposits/loaded worker and paid queue, exact view/model/AI/cargo/banks/fog/camera and next tick; no storage IO/live restore/neutral conquest/phone/export."
+}

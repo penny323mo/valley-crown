@@ -1,0 +1,730 @@
+{
+  "scope": "source and actual receipt evidence; no generated asset binaries copied, no publish, original R55 export failure preserved, R56 browser hold preserved",
+  "files": [
+    {
+      "path": "compatibility-expansion-r55/building-family/README.md",
+      "sha256": "a496144c9c0491c91000ad00b186e0f5b7c3386b65b4a48447838f1a7c913184",
+      "bytes": 6667
+    },
+    {
+      "path": "compatibility-expansion-r55/building-family/SHA256SUMS",
+      "sha256": "9badf5264b4033ba8e449871748e206229a38f4ef29e9ef8065ef5eb66dc9d6b",
+      "bytes": 635
+    },
+    {
+      "path": "compatibility-expansion-r55/building-family/apply.py",
+      "sha256": "ead2321f4272b621209395e38fe5be04c960cd0922a17c12a213c74e12769d08",
+      "bytes": 5679
+    },
+    {
+      "path": "compatibility-expansion-r55/building-family/compatibility-parallel-mature-house-r55.mjs",
+      "sha256": "78816370f3ab2fec48dd18b0bdcbe1254b7929f42f66a64a620dd75d8926865d",
+      "bytes": 11440
+    },
+    {
+      "path": "compatibility-expansion-r55/building-family/detached-scene-r55-mature-house.mjs",
+      "sha256": "ad63df5cabe24f37fdc907113e528e0a7d1f7160a878f3b026631743b7ec4898",
+      "bytes": 37114
+    },
+    {
+      "path": "compatibility-expansion-r55/building-family/fixture-result.json",
+      "sha256": "5a69e7624ce21db942b5a11cc8197e8fa079cb05c00df5f04c62769e4ff0b8e3",
+      "bytes": 11771
+    },
+    {
+      "path": "compatibility-expansion-r55/building-family/fixture.mjs",
+      "sha256": "3b4b98fc6e703c06a6b697fdef572ffc8338b98e82ceb71548663493f51ac0b9",
+      "bytes": 11419
+    },
+    {
+      "path": "compatibility-expansion-r55/building-family/mature-house-frontage-geometry-dormer.mjs",
+      "sha256": "b41543abd3a5ff153092fc7f5a41c53038911e600312bdd9f163a66ec5582ae6",
+      "bytes": 15505
+    },
+    {
+      "path": "compatibility-expansion-r55/building-family/probe.mjs",
+      "sha256": "7e11bde4754bce5b943d892573e4f0386b1d18e2943093f80721db5319d23d61",
+      "bytes": 2645
+    },
+    {
+      "path": "compatibility-expansion-r55/contact-lighting/README.md",
+      "sha256": "1d1fe666f2246c50ba462af094f77167886ac47c68ad538b9eaa2c7712016f30",
+      "bytes": 5592
+    },
+    {
+      "path": "compatibility-expansion-r55/contact-lighting/SHA256SUMS",
+      "sha256": "a54d2feef8cb2b58641842dae7456caa67d23a8bfda4d7a5a48c43d0fe023e22",
+      "bytes": 624
+    },
+    {
+      "path": "compatibility-expansion-r55/contact-lighting/apply.py",
+      "sha256": "4f989731b24a3bc9c7737f1d940af7b0fc092b78ae5d2ac9ccf5ea81bf70c773",
+      "bytes": 1101
+    },
+    {
+      "path": "compatibility-expansion-r55/contact-lighting/compatibility-parallel-contact-r55.mjs",
+      "sha256": "98dd81fbf57f51bd150ed95b5136db5e7c7f54c7afbc7567c5d04d5b27460977",
+      "bytes": 11774
+    },
+    {
+      "path": "compatibility-expansion-r55/contact-lighting/detached-scene-r55-contact.mjs",
+      "sha256": "121369f2265a83b28de063709a8109e54f8bfe9eb30281ea3b966d4d32678cd1",
+      "bytes": 34637
+    },
+    {
+      "path": "compatibility-expansion-r55/contact-lighting/fixture-result.json",
+      "sha256": "d9844ff45c0d7a920d563f98503890b29538c1c3835a64b55263b12385a62ec0",
+      "bytes": 3098
+    },
+    {
+      "path": "compatibility-expansion-r55/contact-lighting/fixture-stdout.json",
+      "sha256": "277806a2850784650230a840c555757f47fb2892a16115a7fd3aa33e7f637640",
+      "bytes": 2674
+    },
+    {
+      "path": "compatibility-expansion-r55/contact-lighting/fixture.mjs",
+      "sha256": "0b67e5354f93ad875ba5ae4d1d19ca59828d0de6754a75292d982db198526174",
+      "bytes": 11687
+    },
+    {
+      "path": "compatibility-expansion-r55/contact-lighting/parallel-projected-static-shadow-r55.mjs",
+      "sha256": "920d5daba0422905ef32767fec63d1538d91b67ca53578961219fbcf60bc7b54",
+      "bytes": 7669
+    },
+    {
+      "path": "compatibility-expansion-r55/woodland-hd/README.md",
+      "sha256": "92446e0c6cc8ee8219694fdf0df6d4322e4e0ab484cc989e37be44dda145ef17",
+      "bytes": 4560
+    },
+    {
+      "path": "compatibility-expansion-r55/woodland-hd/SHA256SUMS",
+      "sha256": "8083e35f54c4cf96a6d59444d5f03428a3b25bda3c6a8c54a99d888c394d75cb",
+      "bytes": 1271
+    },
+    {
+      "path": "compatibility-expansion-r55/woodland-hd/apply.py",
+      "sha256": "f83da0df076ff4e962327d76743b1d4d03ca39d33ee27999a6b0d304df73b7d7",
+      "bytes": 5769
+    },
+    {
+      "path": "compatibility-expansion-r55/woodland-hd/build_pins.py",
+      "sha256": "2886a72922f315288e6961890ef49d303ecdaf4affe6df48d8f3f67497379902",
+      "bytes": 4731
+    },
+    {
+      "path": "compatibility-expansion-r55/woodland-hd/compatibility-parallel-contact-r55-woodland.mjs",
+      "sha256": "d8bcd48afbf9c9589f16a4b6ea112322fe1e85d55b5d73e81c7a838175d21b14",
+      "bytes": 6387
+    },
+    {
+      "path": "compatibility-expansion-r55/woodland-hd/compatibility-parallel-resource-pigment-r55.mjs",
+      "sha256": "f89657d7d18731d5f8c8058acbc516f3428f5508217cc518f8747318407e3999",
+      "bytes": 4535
+    },
+    {
+      "path": "compatibility-expansion-r55/woodland-hd/compatibility-parallel-woodland-r55.mjs",
+      "sha256": "e93be155bf7c5e1113eb9aee88b2343e264103f43832153aebd544c8f7f7c8d8",
+      "bytes": 13323
+    },
+    {
+      "path": "compatibility-expansion-r55/woodland-hd/detached-scene-r55-woodland.mjs",
+      "sha256": "bc8324eed76881a6045ceb7015020887c78cc2d02f60c1e1e553ee846c722668",
+      "bytes": 36961
+    },
+    {
+      "path": "compatibility-expansion-r55/woodland-hd/fixture-result.json",
+      "sha256": "9da07f9b7659082918e26bc09099a84a12dcbbf48cec732625f310e58a7db8b0",
+      "bytes": 26005
+    },
+    {
+      "path": "compatibility-expansion-r55/woodland-hd/fixture.mjs",
+      "sha256": "c974c2356b557dcdb486aed513c39aeac571808e2f278692342116ee9a71c75d",
+      "bytes": 8992
+    },
+    {
+      "path": "compatibility-expansion-r55/woodland-hd/source-manifest.json",
+      "sha256": "eae07c883f5d578a6fc044a70e4e5191693a0961b92cbf3bd9ff4c590d6bc71a",
+      "bytes": 19512
+    },
+    {
+      "path": "compatibility-expansion-r55/woodland-hd/stage_assets.py",
+      "sha256": "792f7f9d88b2084a0dfdcc690eb6e819bef6374407f314e727ffc879f618c11c",
+      "bytes": 876
+    },
+    {
+      "path": "compatibility-expansion-r55/woodland-hd/woodland-pins-r55.mjs",
+      "sha256": "47786c624b4be18883e5a9e1035f12695d2c2454e89d5a11e8836808e2d9d851",
+      "bytes": 19542
+    },
+    {
+      "path": "compatibility-expansion-r55/mobile-hud/README.md",
+      "sha256": "802353b8de8b51e5e0dc065e2f4dd540fdfa4f27cb281f143a86c78d3a8cd53f",
+      "bytes": 5800
+    },
+    {
+      "path": "compatibility-expansion-r55/mobile-hud/SHA256SUMS",
+      "sha256": "cf0bea2f0f6b09c2c9bdc475e1bb4cafc26f70f3558d99aceeeab95167d28d73",
+      "bytes": 825
+    },
+    {
+      "path": "compatibility-expansion-r55/mobile-hud/apply-result.json",
+      "sha256": "e2b1e7d19e44a9b8d8bceacad3c29235e04b2ee408933c397cf49302007936e1",
+      "bytes": 428
+    },
+    {
+      "path": "compatibility-expansion-r55/mobile-hud/apply.py",
+      "sha256": "461411448f32714de1f382074ee972431ab662a4f4369617de15d2c4f416fe44",
+      "bytes": 5426
+    },
+    {
+      "path": "compatibility-expansion-r55/mobile-hud/compatibility-parallel-mobile-hud-r55.css",
+      "sha256": "4635d397ae1c5f7f328bf67d1123340d4afafff9a386251d25141e10852f747e",
+      "bytes": 8355
+    },
+    {
+      "path": "compatibility-expansion-r55/mobile-hud/compatibility-parallel-mobile-hud-r55.mjs",
+      "sha256": "e3595797136837d01fa59c280318f0c3ac60b966cb68e9f855d17a61ebd92687",
+      "bytes": 20102
+    },
+    {
+      "path": "compatibility-expansion-r55/mobile-hud/compatibility-parallel-mobile-hud-styles-r55.mjs",
+      "sha256": "57e7bb89798fedbe35c1961475fe2318dc2c5165bc335e64e185fd2f702ace82",
+      "bytes": 8520
+    },
+    {
+      "path": "compatibility-expansion-r55/mobile-hud/detached-host-r55-mobile.mjs",
+      "sha256": "37aae1c6558f406aceee38fbbeaa3666745ea3b799f446d650aa261ba14bef57",
+      "bytes": 17669
+    },
+    {
+      "path": "compatibility-expansion-r55/mobile-hud/fixture-result.json",
+      "sha256": "2a99c0f90bc58ac49e99db491ed8bf0bbdb214dad4ef7026279e794b9b8063e2",
+      "bytes": 1500
+    },
+    {
+      "path": "compatibility-expansion-r55/mobile-hud/fixture.mjs",
+      "sha256": "a03ac1040e6a634eaad6a99dcf99330c3886492c0e7390bb98c44bd9275f1a02",
+      "bytes": 9015
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/README.md",
+      "sha256": "17830ea3112b8441733dc60015f3bdc42700cd1ff2de01465b9cc8bb7b9188ae",
+      "bytes": 6465
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/SHA256SUMS",
+      "sha256": "b623ce1c6b503ac341566467256c4f9d394aa8e61f71e94420386d557939c83b",
+      "bytes": 1335
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/actual-target-stage.json",
+      "sha256": "2cf74d389ff6ff186c2af04b23e55e0826a3021b11117014aa77e36b2ab45156",
+      "bytes": 2121
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/audit-result.json",
+      "sha256": "eeb11610b7bf758c34406cce30e683992740e0be701a7ae6f021ee65020e573c",
+      "bytes": 1040
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/export_once.py",
+      "sha256": "d6e45c9504adf9472eae152eb8d4593be5446f9f323e3b2e2b00a52654dec948",
+      "bytes": 7935
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/inspect_spacing_pck.py",
+      "sha256": "c3c7259faa0fb7b6ddfb46ee9c9a3b0041eab8bf9f1acda1d3e46b784d5280db",
+      "bytes": 5090
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/overlay/frontier_r51_spacing_view.gd",
+      "sha256": "c0f7da101e0eed4b0b6d13c7b1767ebbde207977a0f2dcdcbcc345695ddbf78a",
+      "bytes": 12158
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/overlay/frontier_r53_spacing_artist_bridge.gd",
+      "sha256": "846180787aa12245b2f06be1d02de8d1e4bdee30062a35fcb1082d2312a794de",
+      "bytes": 12846
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/overlay/frontier_r53_spacing_current_terrain.gd",
+      "sha256": "f6efa600f7d705d2b1ffa58376b82bd59afb56c7eea0f5c06e64f01577c4dea9",
+      "bytes": 10975
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/overlay/frontier_r53_spacing_district_contact.gd",
+      "sha256": "de86eccc600e1180f71e006a0917ac6e82a8e74484400d37507c10b1ff285190",
+      "bytes": 15985
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/overlay/frontier_r53_spacing_gate_forecourt.gd",
+      "sha256": "051762f1ba07e934eece50489df5a242d724a5fb703ffac7b7165bbf6316c26e",
+      "bytes": 9316
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/overlay/proof_r55_spacing_three_native.gd",
+      "sha256": "9ce4c2613afd7e3cff0b7b29668a985b5ebabcf72ed3beb5fc89785c60b4fcd6",
+      "bytes": 23187
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/prepare_target.py",
+      "sha256": "cb4a3dd338710f8b2b2919f1c84db4720e9defbbed97bbd9faf0583a16da6f74",
+      "bytes": 6461
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/qualify_once.py",
+      "sha256": "8c59556e3925524d5c4bbe262a4392280d066690ca75d9423bde9b5d13593081",
+      "bytes": 5945
+    },
+    {
+      "path": "compatibility-expansion-r55/native-four-integration/rewrite_proof.py",
+      "sha256": "35141f7a7b930be9cdb464fce30ccd328b2729689a37b1135d32703b3de2f1a6",
+      "bytes": 12486
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/README.md",
+      "sha256": "5cd284358f19da8c3ea263e8a0c4185df82561fae1c96c2f8d4afc5272f6776a",
+      "bytes": 7390
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/SHA256SUMS",
+      "sha256": "c7e38938c4d956cf1b0d2a9033e0fd2f9fdef7c930b9cfca685a2459c36caa57",
+      "bytes": 1715
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/actual-stage-receipt.json",
+      "sha256": "37b7e5171f283ee1f4c57187070e1c2fb79d6728e6d6cb4d911eeee3c9125fc4",
+      "bytes": 28711
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/actual-visual-browser-result.json",
+      "sha256": "3174f68b5b544f3eb4583a5ec61169c1dc8cbb02752b742a5791b917d6297921",
+      "bytes": 409091
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/detached-final/frontier-six-r55-parallel-visual-pilot.html",
+      "sha256": "908a0413e8156593d110fba5ce007c5b05a73cb7ad0a34ab80c79c4949dcfdaa",
+      "bytes": 6177
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/detached-final/runtime/boot_verified_parallel_r55_visual.mjs",
+      "sha256": "0d224c430800b9356001ff1f414dff2955ad89ac2b34794e9f92961e9c5bc699",
+      "bytes": 3279
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/detached-final/runtime/compatibility-parallel-contact-r55.mjs",
+      "sha256": "9ebd43b99448e3c34ff3df70afcc31399bf3def9b44993beba061da700f24701",
+      "bytes": 11775
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/detached-final/runtime/compatibility-parallel-host-r55-visual.mjs",
+      "sha256": "a9b0c60e4c948920521778cb31d51dc8f4938d969de3dc2c0eacb6e063f700d0",
+      "bytes": 17673
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/detached-final/runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "sha256": "a5615ec8f77f47b12b101acacc09b8f177c390318c346d41edaa23f3150586f6",
+      "bytes": 40146
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/draft-four-lane-recipe.json",
+      "sha256": "3870d8356c7d57cf86d5b64c32704f5c40d404d0135c39b959ee1b834d5832eb",
+      "bytes": 7644
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/dry-four-lane-plan.json",
+      "sha256": "d1a67935b03abcdda914b967ef5ce61cc36d83286b836977fe37e4a40b7fd33d",
+      "bytes": 17880
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/final-recipe.json",
+      "sha256": "af8b37a79061ad5c3dc30a11b837eb29980f4b7f9263a144fb1b135383fdcb70",
+      "bytes": 9033
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/lane-building-family.json",
+      "sha256": "260bf82c8b35da873f81926a677828494bc789d3a9b320a58b6370a8b0621662",
+      "bytes": 766
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/lane-contact-lighting.json",
+      "sha256": "7d99a76d55b4fed92d4e3efa9f713f68631e3243cfd3a3b18bf444bb21ce5032",
+      "bytes": 968
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/lane-mobile-hud.json",
+      "sha256": "54e40c4572a1fbea207931cb88263652f9270362d796d8197dc55d546372fcee",
+      "bytes": 1203
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/lane-woodland-hd.json",
+      "sha256": "8865387fce4eec3e3a4375d19262f9873d533a0c1b91e5fba170b960b271a6fe",
+      "bytes": 2885
+    },
+    {
+      "path": "compatibility-expansion-r55/integration/stage_integrated_r55.py",
+      "sha256": "ec5b52990e95fee16efd6b1599e07c3ac24a2254d089d4e0319d4faea8a1744a",
+      "bytes": 16204
+    },
+    {
+      "path": "compatibility-expansion-r55/visual-harness/README.md",
+      "sha256": "2a5d4ec8528cd0d22437d027c43af53f7404250043052358f1a0892aa83f7bd3",
+      "bytes": 4121
+    },
+    {
+      "path": "compatibility-expansion-r55/visual-harness/SHA256SUMS",
+      "sha256": "9479d7c9b4944a54e89f21d8352fae3d0e71885dee96fa38c0039f85e6cec316",
+      "bytes": 835
+    },
+    {
+      "path": "compatibility-expansion-r55/visual-harness/check-result.json",
+      "sha256": "dca5b6f1176e767f50ab2ba07ef4d2fb49409ed5a3780aee4178021c7458200c",
+      "bytes": 1072
+    },
+    {
+      "path": "compatibility-expansion-r55/visual-harness/check_harness.py",
+      "sha256": "0d46a10cfc7edef0cd2809cdaafcf1394e42bb638d23e938838eb0522db1675a",
+      "bytes": 7674
+    },
+    {
+      "path": "compatibility-expansion-r55/visual-harness/prior_scope_gate.py",
+      "sha256": "4ef3607e4690dae299c85c15cda7fd136a00901798ede54f7a33f2dad2e00400",
+      "bytes": 10022
+    },
+    {
+      "path": "compatibility-expansion-r55/visual-harness/r47_scope_gate.py",
+      "sha256": "fef6e2a9b99d6c11e47ea4eac2d8c5d94a356abaa50b8c88a5014df900c1ab1a",
+      "bytes": 20862
+    },
+    {
+      "path": "compatibility-expansion-r55/visual-harness/r48_scope_gate.py",
+      "sha256": "1a34e12a8e28ca79ede5d195ce70b68b7a62489a48bcdcb44b3cc3149495068d",
+      "bytes": 8946
+    },
+    {
+      "path": "compatibility-expansion-r55/visual-harness/r54_scope_gate.py",
+      "sha256": "ed66b2587886886cabc3d01c2e23b88f6aed5c3f3058acf5d3452b4481432741",
+      "bytes": 18533
+    },
+    {
+      "path": "compatibility-expansion-r55/visual-harness/scope_gate.py",
+      "sha256": "b918898062fa6c29906607de1a15b083f3b63508f41f430c2af9970b74a41832",
+      "bytes": 19045
+    },
+    {
+      "path": "compatibility-expansion-r55/visual-harness/smoke_parallel_visual.py",
+      "sha256": "52196b620cbd71993e16ce5cf74a7e057bdd3158c63bc2779922f98ad6a3daae",
+      "bytes": 17016
+    },
+    {
+      "path": "compatibility-expansion-r55/visual-harness/source-pins.json",
+      "sha256": "48c22f13ddbf45c0b23ced18344c75d06f9a9b692b7133436c231977dfb78a54",
+      "bytes": 25777
+    },
+    {
+      "path": "compatibility-expansion-r56/four-stage/README.md",
+      "sha256": "66d2576013a318480d37dd61ca4619f36a54504c0abac2a7ee65f66671ca21b9",
+      "bytes": 4885
+    },
+    {
+      "path": "compatibility-expansion-r56/four-stage/SHA256SUMS",
+      "sha256": "0b9ac757ab890af9b2f7c13ca79839913178a75dd2d225cb3becd5831b3c6624",
+      "bytes": 446
+    },
+    {
+      "path": "compatibility-expansion-r56/four-stage/actual-stage-result.json",
+      "sha256": "7e991465e5086c6d4128c80ae8188d8fff047ded13e93edac53ae5cca823b06d",
+      "bytes": 701
+    },
+    {
+      "path": "compatibility-expansion-r56/four-stage/boot-verified-r56-four.mjs.inc",
+      "sha256": "57448b42e7c7dedd8dddcc90a3df99e9e9cca815bc3250f6a3f41ffac5780561",
+      "bytes": 10316
+    },
+    {
+      "path": "compatibility-expansion-r56/four-stage/qualify_post_export_once.py",
+      "sha256": "261bac381523d2651419242bcbad09325591a25fedb68dc0f2808a01f76cbd81",
+      "bytes": 13481
+    },
+    {
+      "path": "compatibility-expansion-r56/four-stage/stage_private_four.py",
+      "sha256": "19e32642337a11cbc4ec28b3782c067485625629de9a5eeb170de416bcba46db",
+      "bytes": 14644
+    },
+    {
+      "path": "compatibility-expansion-r56/four-harness/README.md",
+      "sha256": "24b5ffa0029ef7a5ff8aa2f242481458cf2d7734cbc0cc081340112b2305dc93",
+      "bytes": 3874
+    },
+    {
+      "path": "compatibility-expansion-r56/four-harness/SHA256SUMS",
+      "sha256": "ef0ec3a18c085bd132d6a4761f19ab4d083d9a50c2c0529215f28ab1e9e5570b",
+      "bytes": 403
+    },
+    {
+      "path": "compatibility-expansion-r56/four-harness/actual-four-browser-result.json",
+      "sha256": "3ac95785b7afb2990f2dbf23d4a885d19a0f481cd0aa391cec5364172c2767bb",
+      "bytes": 5878
+    },
+    {
+      "path": "compatibility-expansion-r56/four-harness/check-result.json",
+      "sha256": "37beabe298077c17bc8a8351e2bd6531716fbbc00047cd2c4fc8b347237dafa8",
+      "bytes": 989
+    },
+    {
+      "path": "compatibility-expansion-r56/four-harness/check_harness.py",
+      "sha256": "b59f0163ffd93f4323a8fc717f7e0b524a140c0d8c21a7d0555d8c69af423f05",
+      "bytes": 6179
+    },
+    {
+      "path": "compatibility-expansion-r56/four-harness/scope_gate.py",
+      "sha256": "e104b7fda2b1816c7ff96953ca5281064f184f93da353231421fb359c1433535",
+      "bytes": 18886
+    },
+    {
+      "path": "compatibility-expansion-r56/four-harness/smoke_four.py",
+      "sha256": "6c4d5a9e3509ede6f6837b10c46c4dec36b1dc904c170f022636939bbea109d4",
+      "bytes": 17552
+    },
+    {
+      "path": "compatibility-expansion-r56/unified-entry/README.md",
+      "sha256": "67c927f744245eb100c37899c015ba2cf696533c2bec14790dee4d89721d6f91",
+      "bytes": 8661
+    },
+    {
+      "path": "compatibility-expansion-r56/unified-entry/SHA256SUMS",
+      "sha256": "fabf8775081e2f48bf5780467c484f7a2af51d99d88bd3eaf5e9d89b646dec7b",
+      "bytes": 1104
+    },
+    {
+      "path": "compatibility-expansion-r56/unified-entry/build_candidate.py",
+      "sha256": "130edbba5e0ec9e24f8628e4f88e80671f96474ccf3849adbc1c2cb42b6940fe",
+      "bytes": 8592
+    },
+    {
+      "path": "compatibility-expansion-r56/unified-entry/contract.mjs",
+      "sha256": "2b5deded890f3bce937eb68eb2435cbc5a624eae3c4cc76d12626784fd6e9609",
+      "bytes": 5016
+    },
+    {
+      "path": "compatibility-expansion-r56/unified-entry/dist/compatibility-expansion-r56.html",
+      "sha256": "7c7ba4f4f4f8cf46b87ea9636a7a418b5f1ce0db86c9ba5876b79d95267fb261",
+      "bytes": 1805
+    },
+    {
+      "path": "compatibility-expansion-r56/unified-entry/dist/game-menu.css",
+      "sha256": "9972c8df311a55fb6ab314df8be890db0825ce5cffe2e090c4a8976cf53a7ede",
+      "bytes": 6074
+    },
+    {
+      "path": "compatibility-expansion-r56/unified-entry/dist/launcher.mjs",
+      "sha256": "9107c95fc905c4e90de41e4d1857cc594554c95ac1506c9b428a9f15713c6c76",
+      "bytes": 10658
+    },
+    {
+      "path": "compatibility-expansion-r56/unified-entry/dist/manifest-r56-unified.json",
+      "sha256": "6790992e799757db839478469b173ba390e5bb99f30233f38c93cabdbdc7e796",
+      "bytes": 61442
+    },
+    {
+      "path": "compatibility-expansion-r56/unified-entry/fixture-result.json",
+      "sha256": "0082c6364d49cceed62aca6410a91f2d0d1b8099baedbe7e957de9365241b32d",
+      "bytes": 2475
+    },
+    {
+      "path": "compatibility-expansion-r56/unified-entry/fixture.mjs",
+      "sha256": "b87d135e2584cc20500ae29905247dffae40a724826878fa8f29a0c9a9806096",
+      "bytes": 5807
+    },
+    {
+      "path": "compatibility-expansion-r56/unified-entry/game-menu.css",
+      "sha256": "9972c8df311a55fb6ab314df8be890db0825ce5cffe2e090c4a8976cf53a7ede",
+      "bytes": 6074
+    },
+    {
+      "path": "compatibility-expansion-r56/unified-entry/index.template.html",
+      "sha256": "3cce563931cb9d1611a5883d3b19eba25382ca82da2ab4c27e1bdac10bf0f214",
+      "bytes": 1676
+    },
+    {
+      "path": "compatibility-expansion-r56/unified-entry/launcher.mjs",
+      "sha256": "c09ad981a691c00077f633554b40ac2893aaad03980a6f7020c65fc6370b12cf",
+      "bytes": 5753
+    },
+    {
+      "path": "compatibility-expansion-r56/unified-entry/source-result.json",
+      "sha256": "35a5e7650b701fce670aecb9a523225706252fca21435ff0035a5a067c0731ed",
+      "bytes": 1120
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/README.md",
+      "sha256": "2fc7d4499e562100056c641f32df07b572566af52eb315a2baa74a097b773e62",
+      "bytes": 6631
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/SHA256SUMS",
+      "sha256": "5a18dd02c1013742ac0ee7db7641e3c0893c10a64b4be6ac55752dc088eab7c3",
+      "bytes": 1367
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/fixture-result.json",
+      "sha256": "cd466c920aeb2208668c7b2a0cd83a74a5af1c86cf72be18a05ef09cefa1afaa",
+      "bytes": 4821
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/frontier_r56_civic_haul_native_scenario.gd",
+      "sha256": "55a76c0d3d11ceb50fb0996bd0839a995a5384d6581aa5bd37d77d11a2c52c8f",
+      "bytes": 5856
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/frontier_r56_civic_haul_planner.gd",
+      "sha256": "eb99fe0b27a3d0d3c7cb9cabf8b2030e056e181abaaedbe32cb763e54b459c8f",
+      "bytes": 8366
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/frontier_r56_parallel_civic_haul_ai.gd",
+      "sha256": "9b10b7ce95a8f983734e2df7b7c17137bb428124214f14211c209a0b0adf0c2f",
+      "bytes": 732
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/frontier_r56_parallel_civic_haul_fresh_entry.gd",
+      "sha256": "dbb017dad45980fbc173e45b310eb960641ed168a991d8fe8803f3e831f75540",
+      "bytes": 1669
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/frontier_r56_spacing_civic_haul_ai.gd",
+      "sha256": "346060c41d614e492757bface2ccab928dcccd1a14fe1c53956fca5fa27a68c5",
+      "bytes": 719
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/frontier_r56_spacing_civic_haul_fresh_entry.gd",
+      "sha256": "457f47d80d08f9b1c143adf73a857e87579da1a1361cb519aeed3ed1533738e4",
+      "bytes": 1514
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/parallel-additions.patch",
+      "sha256": "52d3fa69ccc08cada8d14b625bded9b32cc3077ca8b40cc7ae1470b44340abee",
+      "bytes": 18236
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/proof_r56_parallel_civic_haul_native.gd",
+      "sha256": "e76cf12a30c7f4797a602ee574b7231432b6b74427042a046550865b0bda9cdc",
+      "bytes": 335
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/proof_r56_spacing_civic_haul_native.gd",
+      "sha256": "1330694143da802cbe49c0ceca5311c0a312b42ba14ad0892b348cbdfae1432c",
+      "bytes": 334
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/source-pins.json",
+      "sha256": "e84789ce7582cec2d255c93dc471d2ec1d4aa99379e0e432cdf653371a89bed7",
+      "bytes": 1443
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/spacing-additions.patch",
+      "sha256": "876ac05ae383bbafaaa8c6fd7f79dd0d4d1df5bb9c911e7c3285fed4838743b3",
+      "bytes": 18057
+    },
+    {
+      "path": "compatibility-expansion-r56/economy-progression/verify_sources.py",
+      "sha256": "56d6dfeb4aafb8b6073f7a73e11d303c0da702acfcf0938535d6d82e1e97d7ad",
+      "bytes": 9109
+    },
+    {
+      "path": "compatibility-expansion-r56/verified-cache/README.md",
+      "sha256": "89961f53b2aa578fe8f213f30dac6107086a32adc2c1314c48a5b67d0aeaba88",
+      "bytes": 7322
+    },
+    {
+      "path": "compatibility-expansion-r56/verified-cache/SHA256SUMS",
+      "sha256": "37eda0be89ca5f9e75befb6b4720cfa7a0c5e83ca83194a4c263ae8162720970",
+      "bytes": 1340
+    },
+    {
+      "path": "compatibility-expansion-r56/verified-cache/apply-result.json",
+      "sha256": "0750b459d1febb9fffc78fe5e19d8a5ba4c825414ff318886a8872a4ac189452",
+      "bytes": 2108
+    },
+    {
+      "path": "compatibility-expansion-r56/verified-cache/apply.py",
+      "sha256": "8a6471d175a8104501345023287643c663e732e4a39f52aa5ddd76a41e607907",
+      "bytes": 10265
+    },
+    {
+      "path": "compatibility-expansion-r56/verified-cache/detached/frontier-parallel-r46-verified-cache-r56.js",
+      "sha256": "8d1d64c784c92e32805a862ae813183e691c26f687fd3c6f0fe627b143185078",
+      "bytes": 316870
+    },
+    {
+      "path": "compatibility-expansion-r56/verified-cache/detached/frontier-six-r56-parallel-cached-pilot.html",
+      "sha256": "ee54e3a9d5f2711bae7e7a47c64010528779726ae189b8f62b88ab6c03ac6e8e",
+      "bytes": 5296
+    },
+    {
+      "path": "compatibility-expansion-r56/verified-cache/detached/launcher-source-overlay/fresh_entry.py",
+      "sha256": "af5a7603279d04463a64603f1cb487d825878b5845c0ffeb28775215dfdec172",
+      "bytes": 16306
+    },
+    {
+      "path": "compatibility-expansion-r56/verified-cache/detached/runtime/boot_verified_parallel_r56_cached.mjs",
+      "sha256": "1ec3f8be1bd46efae75de5b0358c04be60e7384a593d23696faa9534895d3bf2",
+      "bytes": 3423
+    },
+    {
+      "path": "compatibility-expansion-r56/verified-cache/detached/runtime/compatibility-parallel-host-r56-cached.mjs",
+      "sha256": "f961b1a9c54ffbd9ca25e637a9e26838307c0455276c7249c45c39e24bf0c26e",
+      "bytes": 17673
+    },
+    {
+      "path": "compatibility-expansion-r56/verified-cache/detached/runtime/compatibility-parallel-scene-r56-cached.mjs",
+      "sha256": "6d994525cf75e6efd8214b2c1b4aed37adbd6b8c2593819398ef3d7d5d428dbf",
+      "bytes": 40410
+    },
+    {
+      "path": "compatibility-expansion-r56/verified-cache/detached/runtime/verified-immutable-bytes-r56.mjs",
+      "sha256": "2054e345d1ebb1b6d516e2146afb7a3e3569b3b6c45007db758168b0e0447b7b",
+      "bytes": 11272
+    },
+    {
+      "path": "compatibility-expansion-r56/verified-cache/fixture-result.json",
+      "sha256": "348277e5d325b7153beca518784a6d9eeef6b10a370d46418c3e523c90b0b31c",
+      "bytes": 1667
+    },
+    {
+      "path": "compatibility-expansion-r56/verified-cache/fixture.mjs",
+      "sha256": "cbd85f5dabb7fd124eb5388347a17d0cec93025678a3c72473328790a3223866",
+      "bytes": 13075
+    },
+    {
+      "path": "compatibility-expansion-r56/verified-cache/verified-immutable-bytes-r56.mjs",
+      "sha256": "2054e345d1ebb1b6d516e2146afb7a3e3569b3b6c45007db758168b0e0447b7b",
+      "bytes": 11272
+    },
+    {
+      "path": "compatibility-expansion-r56/actual-native-admission/actual-native-route-proof.json",
+      "sha256": "eb743fa3a39fed170ed46aa86af0ea0a983371f5bd8428b145c0a8e8b2212fc0",
+      "bytes": 6796
+    },
+    {
+      "path": "compatibility-expansion-r56/actual-native-admission/export-held-evidence.json",
+      "sha256": "6a1516d8be717b30ca06e842fb229a53f80dc3dfc089d2256b2cdbf855e35015",
+      "bytes": 16621
+    },
+    {
+      "path": "compatibility-expansion-r56/actual-native-admission/actual-post-export-native-route-proof.json",
+      "sha256": "dd061034f891ea5ab8220a6593234d644025feec0fdd4342fb2d03655e677a3a",
+      "bytes": 6198
+    },
+    {
+      "path": "compatibility-expansion-r56/actual-native-admission/candidate-admission-receipt.json",
+      "sha256": "d9206d8513ab794d146a710cf7a274cea893d864afb6c7c8aed533d017eda106",
+      "bytes": 7827
+    },
+    {
+      "path": "compatibility-expansion-r56/actual-native-admission/post-export-byte-audit.json",
+      "sha256": "19b81050a2e2d03f5da6a90e5f4c82eedd468a8be228272c0a8e5c5ffd0bfd6d",
+      "bytes": 128590
+    }
+  ]
+}

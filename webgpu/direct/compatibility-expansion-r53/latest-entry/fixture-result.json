@@ -1,0 +1,96 @@
+{
+  "scope": "detached actual generated JS execution; no native browser, network, stage or deploy",
+  "pass": true,
+  "checks": [
+    {
+      "name": "root pointer and entry exact with no-store",
+      "pass": true,
+      "fetches": 2,
+      "navigations": 1
+    },
+    {
+      "name": "old direct entry alias root path",
+      "pass": true,
+      "fetches": 2,
+      "navigations": 1
+    },
+    {
+      "name": "old builds entry alias root path",
+      "pass": true,
+      "fetches": 2,
+      "navigations": 1
+    },
+    {
+      "name": "stale entry returned against fresh pointer",
+      "pass": true,
+      "fetches": 2,
+      "navigations": 0
+    },
+    {
+      "name": "foreign pointer",
+      "pass": true,
+      "fetches": 1,
+      "navigations": 0
+    },
+    {
+      "name": "unexpected pointer field",
+      "pass": true,
+      "fetches": 1,
+      "navigations": 0
+    },
+    {
+      "name": "pointer unavailable",
+      "pass": true,
+      "fetches": 1,
+      "navigations": 0
+    },
+    {
+      "name": "entry unavailable",
+      "pass": true,
+      "fetches": 2,
+      "navigations": 0
+    },
+    {
+      "name": "oversize pointer detected during stream",
+      "pass": true,
+      "fetches": 1,
+      "navigations": 0
+    },
+    {
+      "name": "oversize announced entry refused",
+      "pass": true,
+      "fetches": 2,
+      "navigations": 0
+    },
+    {
+      "name": "oversize decoded entry refused",
+      "pass": true,
+      "fetches": 2,
+      "navigations": 0
+    },
+    {
+      "name": "entry redirects refused",
+      "pass": true,
+      "fetches": 2,
+      "navigations": 0
+    },
+    {
+      "name": "secure digest unavailable refused",
+      "pass": true,
+      "fetches": 2,
+      "navigations": 0
+    },
+    {
+      "name": "hidden launcher waits until visible",
+      "pass": true,
+      "fetches": 2,
+      "navigations": 1
+    },
+    {
+      "name": "fresh later pointer changes version address",
+      "pass": true,
+      "fetches": 2,
+      "navigations": 1
+    }
+  ]
+}

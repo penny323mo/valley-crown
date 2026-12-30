@@ -1,0 +1,65 @@
+{
+  "candidate_banks": [
+    [
+      283,
+      318,
+      128
+    ],
+    [
+      283,
+      318,
+      128
+    ],
+    [
+      283,
+      318,
+      128
+    ],
+    [
+      283,
+      318,
+      128
+    ]
+  ],
+  "failures": [
+    "avoid actual tick 13 worker 1/3 overlap",
+    "avoid this opening pair collision through tick20"
+  ],
+  "new_at_13": true,
+  "new_overlap": true,
+  "old_at_13": true,
+  "old_banks": [
+    [
+      283,
+      318,
+      128
+    ],
+    [
+      283,
+      318,
+      128
+    ],
+    [
+      283,
+      318,
+      128
+    ],
+    [
+      283,
+      318,
+      128
+    ]
+  ],
+  "old_overlap": true,
+  "schema": "vc-r48-native-worker-spacing-actual-source-proof/1",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "process_exit": 1,
+  "wall_seconds": 18.624,
+  "scope": "One isolated exact copied R39/V17 native baseline/candidate 600-tick proof; same overlap reproduced tick13 and candidate failed to remove it, both banks still equal. No rerun, activation, PCK export or Web/phone proof.",
+  "source_sha256": {
+    "proof_r48_timber_worker_spacing.gd": "f8742872d74c548e9353a9ad769bd33f55f1d3d15632a77e3959058ed29ea397",
+    "frontier_r48_timber_worker_spacing_candidate.gd": "198093fb9a7622aaf1fbc7178c78ffc2d9837b6ffce4a9071b0d37838d6c0fb3"
+  },
+  "run_log_sha256": "2bceb733a11b93fcc057be3ea1509325a9936752fe6782da903a66f5329b6788",
+  "pass": false
+}

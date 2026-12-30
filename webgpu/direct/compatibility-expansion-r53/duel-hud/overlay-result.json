@@ -1,0 +1,38 @@
+{
+  "schema": "vc-r53-duel-native-ops-source-overlay/1",
+  "source_only": true,
+  "native_parsed": false,
+  "native_run": false,
+  "web_export": false,
+  "browser": false,
+  "public": false,
+  "profile": "vc-r47-crossroads-duel-two/1",
+  "geometry": "v15_civic_crossroads_2p_geometry_v1",
+  "model": "v17_civic_crossroads_timber_model_2p_v1",
+  "save_mode": "fresh_only_codec_unqualified",
+  "previous_native_proof_sha256": "3696b323853fa2880c067edde256a29a8c77c07d89fc3a9721dfd0cbd0041e77",
+  "previous_native_proof_only_for_prior_unmodified_source": true,
+  "static_report_sha256": "c26e5df8fd9f2ee0792043167e7346c0bdf619adb85c0fea7037f2698dbad769",
+  "source_pins": {
+    "frontier_r47_duel_pause.gd": "c4ffd99efe8eb8a7b5051b5f78c2d0105942ad8504cb6be839a895fc231de134",
+    "frontier_r47_duel_private.gd": "b50d78aec12b71aa3f823d58334c081e9c8e208e8e333b441b3db44a3a6e7832",
+    "frontier_r47_duel_render_bridge.gd": "524dacc3e8544f9a788fdecd5fc74e77d4315aa754efabf930da5e38d9da5e64",
+    "frontier_r47_duel_scope.gd": "100b689f450a654fd08cce41af0745872f9dd9bd219edba816910107fe90813d",
+    "frontier_r47_duel_slot_fence.gd": "fa4ce3473936af6cab89fc11e780b6f950584c1c29b2b1053e3769c8e2ff2ec8",
+    "frontier_r47_duel_view.gd": "5e8c531f18c26ce3dca6019d47995b42368d08f654ca8bb9c7e5aa8573a18849",
+    "frontier_r47_duel_view.tscn": "1a1e4a937b9741f0a753dae091a7b6c6f98767b564f3fa638ff760720218d4f4",
+    "proof_duel_native.gd": "0e70ff2e62d7c5ed1d487abe6c805ea9192d7af69cfa408151d6cca46fd52ee9",
+    "frontier_r53_duel_orders.gd": "8344f0fc4577e550a9fbe11d39a86afe18e4e0cc528396e6e57128b500ae9340"
+  },
+  "future_exact_export": {
+    "main_scene": "res://frontier_r47_duel_view.tscn",
+    "stem": "frontier-duel-r53",
+    "route": "frontier-two-r53-duel-ops-pilot.html",
+    "required_new_compiled_script": "frontier_r53_duel_orders.gd",
+    "prior_pack_forbidden": "7ff3dd7c7700c6b46437df9caa151c28500b78f11cf2275f8e502278a2eb4c93",
+    "new_pack_sha256": null,
+    "require_one_new_actual_target_engine_core_proof": true,
+    "require_new_stage_and_manifest": true,
+    "require_real_native_input_hud_proof_in_browser": true
+  }
+}

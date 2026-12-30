@@ -1,0 +1,495 @@
+{
+  "added": {
+    "assets/character-r55/LICENSE-R55-LINEN.md": {
+      "bytes": 1542,
+      "sha256": "35cc62b3e237fbce96797d1552c6179c325837f0a5f0dc9788a14d605b658a77"
+    },
+    "assets/character-r55/rough_linen_neutral_diff_r55_2k.png": {
+      "bytes": 2957222,
+      "sha256": "7f7ef6ab8144fee8d45e507308a2a135441158b7aeca7e0ccfb34d7bbc58c682"
+    },
+    "assets/character-r55/rough_linen_nor_gl_2k.jpg": {
+      "bytes": 3849356,
+      "sha256": "c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6"
+    },
+    "assets/woodland-hd-r55/SOURCE-CREDITS.json": {
+      "bytes": 19512,
+      "sha256": "eae07c883f5d578a6fc044a70e4e5191693a0961b92cbf3bd9ff4c590d6bc71a"
+    },
+    "assets/woodland-hd-r55/norway-spruce-lod1.glb": {
+      "bytes": 1837856,
+      "sha256": "1a99b9b1d8c5307337c204e4db26cecaf6493e4c2e11f51f6254d822dd1e6d07"
+    },
+    "assets/woodland-hd-r55/scots-pine-lod1.glb": {
+      "bytes": 1901988,
+      "sha256": "9b6b04bd8c42f94abb5f6553106642eec808439ae2309846583b915c9b1c8d90"
+    },
+    "frontier-six-r55-parallel-visual-pilot.html": {
+      "bytes": 6177,
+      "sha256": "908a0413e8156593d110fba5ce007c5b05a73cb7ad0a34ab80c79c4949dcfdaa"
+    },
+    "runtime/boot_verified_parallel_r55_visual.mjs": {
+      "bytes": 3279,
+      "sha256": "0d224c430800b9356001ff1f414dff2955ad89ac2b34794e9f92961e9c5bc699"
+    },
+    "runtime/compatibility-parallel-contact-r55-woodland.mjs": {
+      "bytes": 6387,
+      "sha256": "d8bcd48afbf9c9589f16a4b6ea112322fe1e85d55b5d73e81c7a838175d21b14"
+    },
+    "runtime/compatibility-parallel-contact-r55.mjs": {
+      "bytes": 11775,
+      "sha256": "9ebd43b99448e3c34ff3df70afcc31399bf3def9b44993beba061da700f24701"
+    },
+    "runtime/compatibility-parallel-host-r55-visual.mjs": {
+      "bytes": 16971,
+      "sha256": "5f21c7328dc20ab4d83b34f52531113627f20eb6d915a0b1da89c9a55406b88c"
+    },
+    "runtime/compatibility-parallel-mature-house-r55.mjs": {
+      "bytes": 11440,
+      "sha256": "78816370f3ab2fec48dd18b0bdcbe1254b7929f42f66a64a620dd75d8926865d"
+    },
+    "runtime/compatibility-parallel-resource-pigment-r55.mjs": {
+      "bytes": 4535,
+      "sha256": "f89657d7d18731d5f8c8058acbc516f3428f5508217cc518f8747318407e3999"
+    },
+    "runtime/compatibility-parallel-scene-r55-visual.mjs": {
+      "bytes": 40146,
+      "sha256": "a5615ec8f77f47b12b101acacc09b8f177c390318c346d41edaa23f3150586f6"
+    },
+    "runtime/compatibility-parallel-woodland-r55.mjs": {
+      "bytes": 13323,
+      "sha256": "e93be155bf7c5e1113eb9aee88b2343e264103f43832153aebd544c8f7f7c8d8"
+    },
+    "runtime/compatibility-parallel-worker-linen-r55.mjs": {
+      "bytes": 7844,
+      "sha256": "b04580581974e443fc73df29af899238bf98341ef4ab4b80fbc7ad86344f8609"
+    },
+    "runtime/parallel-projected-static-shadow-r55.mjs": {
+      "bytes": 7669,
+      "sha256": "920d5daba0422905ef32767fec63d1538d91b67ca53578961219fbcf60bc7b54"
+    },
+    "runtime/woodland-pins-r55.mjs": {
+      "bytes": 19542,
+      "sha256": "47786c624b4be18883e5a9e1035f12695d2c2454e89d5a11e8836808e2d9d851"
+    },
+    "runtime/worker-tunic-pins-r55.mjs": {
+      "bytes": 32433,
+      "sha256": "3bb4f6b7afa1fc61eaf02565d8ce4b8a452224c3aa8762a46037152ea1b9709f"
+    }
+  },
+  "all_new_module_syntax_passed": true,
+  "base_rehash": true,
+  "base_stage_sha256": "e363a809d6cdd3de946a56c4abd798c94cb8f07a9a4a7f2962258a26341a8121",
+  "browser": false,
+  "inherited_file_count": 1628,
+  "new_route": "frontier-six-r55-parallel-visual-pilot.html",
+  "public": false,
+  "recipe_sha256": "3870d8356c7d57cf86d5b64c32704f5c40d404d0135c39b959ee1b834d5832eb",
+  "relative_local_import_edges": [
+    [
+      "frontier-six-r55-parallel-visual-pilot.html",
+      "runtime/boot_verified_parallel_r55_visual.mjs"
+    ],
+    [
+      "runtime/boot_verified_parallel_r55_visual.mjs",
+      "runtime/compatibility-parallel-host-r55-visual.mjs"
+    ],
+    [
+      "runtime/boot_verified_parallel_r55_visual.mjs",
+      "runtime/parallel-pack-admission-r46.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-contact-r55-woodland.mjs",
+      "runtime/compatibility-parallel-resource-pigment-r55.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-contact-r55.mjs",
+      "runtime/compatibility-parallel-contact-r55-woodland.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-contact-r55.mjs",
+      "runtime/compatibility-parallel-resource-pigment-r55.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-contact-r55.mjs",
+      "runtime/parallel-projected-static-shadow-r55.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-host-r55-visual.mjs",
+      "runtime/compatibility-parallel-authority-r46.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-host-r55-visual.mjs",
+      "runtime/compatibility-parallel-command-hud-r48.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-host-r55-visual.mjs",
+      "runtime/compatibility-parallel-context-r53.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-host-r55-visual.mjs",
+      "runtime/compatibility-parallel-interaction-r53.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-host-r55-visual.mjs",
+      "runtime/compatibility-parallel-scene-r55-visual.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-host-r55-visual.mjs",
+      "runtime/compatibility-six-gesture-feedback-r44.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-host-r55-visual.mjs",
+      "runtime/parallel-pack-admission-r46.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-mature-house-r55.mjs",
+      "runtime/mature-house-frontage-geometry-dormer.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-resource-pigment-r55.mjs",
+      "runtime/compatibility-parallel-ore-outcrop-r47-art.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-resource-pigment-r55.mjs",
+      "runtime/compatibility-parallel-woodland-r55.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/compatibility-parallel-authority-r46.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/compatibility-parallel-contact-r55.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/compatibility-parallel-keep-masonry-r48.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/compatibility-parallel-mature-house-r55.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/compatibility-parallel-ore-outcrop-r47-art.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/compatibility-parallel-stock-fit-r47-art.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/compatibility-parallel-stone-helm-r47-art.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/compatibility-parallel-warden-hall-r53.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/compatibility-parallel-woodland-r55.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/compatibility-parallel-worker-linen-r55.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/compatibility-six-art-r41.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/compatibility-six-keep-court-r45.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/compatibility-six-keep-finish-r43.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/compatibility-six-work-pump-r40.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/hd-material-sources-r54.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/parallel-ground-r53.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/parallel-hardware-lighting-r54.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/tevy-catalog-loader.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r55-visual.mjs",
+      "runtime/verified-decoder-byte-pool.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-woodland-r55.mjs",
+      "runtime/woodland-pins-r55.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-worker-linen-r55.mjs",
+      "runtime/worker-tunic-pins-r55.mjs"
+    ]
+  ],
+  "schema": "vc-r55-private-stage-dry-plan/1",
+  "source_ledger": {
+    "building-family": {
+      "add_files": {
+        "runtime/compatibility-parallel-mature-house-r55.mjs": "compatibility-parallel-mature-house-r55.mjs"
+      },
+      "aux_transforms": [],
+      "pins": {
+        "README.md": {
+          "bytes": 6667,
+          "sha256": "a496144c9c0491c91000ad00b186e0f5b7c3386b65b4a48447838f1a7c913184"
+        },
+        "SHA256SUMS": {
+          "bytes": 635,
+          "sha256": "9badf5264b4033ba8e449871748e206229a38f4ef29e9ef8065ef5eb66dc9d6b"
+        },
+        "apply.py": {
+          "bytes": 5679,
+          "sha256": "ead2321f4272b621209395e38fe5be04c960cd0922a17c12a213c74e12769d08"
+        },
+        "compatibility-parallel-mature-house-r55.mjs": {
+          "bytes": 11440,
+          "sha256": "78816370f3ab2fec48dd18b0bdcbe1254b7929f42f66a64a620dd75d8926865d"
+        },
+        "fixture-result.json": {
+          "bytes": 11771,
+          "sha256": "5a69e7624ce21db942b5a11cc8197e8fa079cb05c00df5f04c62769e4ff0b8e3"
+        }
+      },
+      "transforms": [
+        {
+          "file": "apply.py",
+          "function": "transform_scene",
+          "target": "scene"
+        }
+      ],
+      "visual_assets": []
+    },
+    "character-art": {
+      "add_files": {
+        "assets/character-r55/LICENSE-R55-LINEN.md": "LICENSE-R55-LINEN.md",
+        "assets/character-r55/rough_linen_neutral_diff_r55_2k.png": "rough_linen_neutral_diff_r55_2k.png",
+        "assets/character-r55/rough_linen_nor_gl_2k.jpg": "rough_linen_nor_gl_2k.jpg",
+        "runtime/compatibility-parallel-worker-linen-r55.mjs": "compatibility-parallel-worker-linen-r55.mjs",
+        "runtime/worker-tunic-pins-r55.mjs": "worker-tunic-pins-r55.mjs"
+      },
+      "aux_transforms": [],
+      "pins": {
+        "LICENSE-R55-LINEN.md": {
+          "bytes": 1542,
+          "sha256": "35cc62b3e237fbce96797d1552c6179c325837f0a5f0dc9788a14d605b658a77"
+        },
+        "README.md": {
+          "bytes": 4580,
+          "sha256": "8de3ec9472e47af775a7b0c1790ba5bb9b66c039fb1c13db5b731f502ad3d5d0"
+        },
+        "apply.py": {
+          "bytes": 2657,
+          "sha256": "767189344149543e140272213ee60e01ff000ea81164c288b34775f02e23870c"
+        },
+        "compatibility-parallel-worker-linen-r55.mjs": {
+          "bytes": 7844,
+          "sha256": "b04580581974e443fc73df29af899238bf98341ef4ab4b80fbc7ad86344f8609"
+        },
+        "fixture-result.json": {
+          "bytes": 415,
+          "sha256": "5d7dbb56e5d8a89b4a8c4863a6292212a682a24f1efdde203cbb95ab2da87d52"
+        },
+        "rough_linen_neutral_diff_r55_2k.png": {
+          "bytes": 2957222,
+          "sha256": "7f7ef6ab8144fee8d45e507308a2a135441158b7aeca7e0ccfb34d7bbc58c682"
+        },
+        "rough_linen_nor_gl_2k.jpg": {
+          "bytes": 3849356,
+          "sha256": "c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6"
+        },
+        "source-result.json": {
+          "bytes": 8576,
+          "sha256": "256b8b14879e0b329edfd720439055bbc89c23a2e32886ce5e73004017f87a56"
+        },
+        "worker-tunic-pins-r55.mjs": {
+          "bytes": 32433,
+          "sha256": "3bb4f6b7afa1fc61eaf02565d8ce4b8a452224c3aa8762a46037152ea1b9709f"
+        }
+      },
+      "transforms": [
+        {
+          "file": "apply.py",
+          "function": "transform_scene",
+          "target": "scene"
+        }
+      ],
+      "visual_assets": [
+        {
+          "bytes": 2957222,
+          "derived": true,
+          "destination": "assets/character-r55/rough_linen_neutral_diff_r55_2k.png",
+          "dimensions": [
+            2048,
+            2052
+          ],
+          "role": "diffuse",
+          "sha256": "7f7ef6ab8144fee8d45e507308a2a135441158b7aeca7e0ccfb34d7bbc58c682"
+        },
+        {
+          "bytes": 3849356,
+          "derived": false,
+          "destination": "assets/character-r55/rough_linen_nor_gl_2k.jpg",
+          "dimensions": [
+            2048,
+            2052
+          ],
+          "role": "normal",
+          "sha256": "c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6"
+        }
+      ]
+    },
+    "contact-lighting": {
+      "add_files": {
+        "runtime/compatibility-parallel-contact-r55.mjs": "compatibility-parallel-contact-r55.mjs",
+        "runtime/parallel-projected-static-shadow-r55.mjs": "parallel-projected-static-shadow-r55.mjs"
+      },
+      "aux_transforms": [],
+      "pins": {
+        "README.md": {
+          "bytes": 5592,
+          "sha256": "1d1fe666f2246c50ba462af094f77167886ac47c68ad538b9eaa2c7712016f30"
+        },
+        "SHA256SUMS": {
+          "bytes": 624,
+          "sha256": "a54d2feef8cb2b58641842dae7456caa67d23a8bfda4d7a5a48c43d0fe023e22"
+        },
+        "apply.py": {
+          "bytes": 1101,
+          "sha256": "4f989731b24a3bc9c7737f1d940af7b0fc092b78ae5d2ac9ccf5ea81bf70c773"
+        },
+        "compatibility-parallel-contact-r55.mjs": {
+          "bytes": 11774,
+          "sha256": "98dd81fbf57f51bd150ed95b5136db5e7c7f54c7afbc7567c5d04d5b27460977"
+        },
+        "fixture-result.json": {
+          "bytes": 3098,
+          "sha256": "d9844ff45c0d7a920d563f98503890b29538c1c3835a64b55263b12385a62ec0"
+        },
+        "parallel-projected-static-shadow-r55.mjs": {
+          "bytes": 7669,
+          "sha256": "920d5daba0422905ef32767fec63d1538d91b67ca53578961219fbcf60bc7b54"
+        }
+      },
+      "transforms": [
+        {
+          "file": "apply.py",
+          "function": "transform_scene",
+          "target": "scene"
+        }
+      ],
+      "visual_assets": []
+    },
+    "woodland-hd": {
+      "add_files": {
+        "assets/woodland-hd-r55/SOURCE-CREDITS.json": "source-manifest.json",
+        "assets/woodland-hd-r55/norway-spruce-lod1.glb": "donor/norway-spruce-lod1.glb",
+        "assets/woodland-hd-r55/scots-pine-lod1.glb": "donor/scots-pine-lod1.glb",
+        "runtime/compatibility-parallel-contact-r55-woodland.mjs": "compatibility-parallel-contact-r55-woodland.mjs",
+        "runtime/compatibility-parallel-resource-pigment-r55.mjs": "compatibility-parallel-resource-pigment-r55.mjs",
+        "runtime/compatibility-parallel-woodland-r55.mjs": "compatibility-parallel-woodland-r55.mjs",
+        "runtime/woodland-pins-r55.mjs": "woodland-pins-r55.mjs"
+      },
+      "aux_transforms": [
+        {
+          "destination": "runtime/compatibility-parallel-contact-r55.mjs",
+          "file": "apply.py",
+          "function": "transform_contact"
+        }
+      ],
+      "pins": {
+        "README.md": {
+          "bytes": 4560,
+          "sha256": "92446e0c6cc8ee8219694fdf0df6d4322e4e0ab484cc989e37be44dda145ef17"
+        },
+        "SHA256SUMS": {
+          "bytes": 1271,
+          "sha256": "8083e35f54c4cf96a6d59444d5f03428a3b25bda3c6a8c54a99d888c394d75cb"
+        },
+        "apply.py": {
+          "bytes": 5769,
+          "sha256": "f83da0df076ff4e962327d76743b1d4d03ca39d33ee27999a6b0d304df73b7d7"
+        },
+        "compatibility-parallel-contact-r55-woodland.mjs": {
+          "bytes": 6387,
+          "sha256": "d8bcd48afbf9c9589f16a4b6ea112322fe1e85d55b5d73e81c7a838175d21b14"
+        },
+        "compatibility-parallel-resource-pigment-r55.mjs": {
+          "bytes": 4535,
+          "sha256": "f89657d7d18731d5f8c8058acbc516f3428f5508217cc518f8747318407e3999"
+        },
+        "compatibility-parallel-woodland-r55.mjs": {
+          "bytes": 13323,
+          "sha256": "e93be155bf7c5e1113eb9aee88b2343e264103f43832153aebd544c8f7f7c8d8"
+        },
+        "donor/norway-spruce-lod1.glb": {
+          "bytes": 1837856,
+          "sha256": "1a99b9b1d8c5307337c204e4db26cecaf6493e4c2e11f51f6254d822dd1e6d07"
+        },
+        "donor/scots-pine-lod1.glb": {
+          "bytes": 1901988,
+          "sha256": "9b6b04bd8c42f94abb5f6553106642eec808439ae2309846583b915c9b1c8d90"
+        },
+        "fixture-result.json": {
+          "bytes": 26005,
+          "sha256": "9da07f9b7659082918e26bc09099a84a12dcbbf48cec732625f310e58a7db8b0"
+        },
+        "source-manifest.json": {
+          "bytes": 19512,
+          "sha256": "eae07c883f5d578a6fc044a70e4e5191693a0961b92cbf3bd9ff4c590d6bc71a"
+        },
+        "stage_assets.py": {
+          "bytes": 876,
+          "sha256": "792f7f9d88b2084a0dfdcc690eb6e819bef6374407f314e727ffc879f618c11c"
+        },
+        "woodland-pins-r55.mjs": {
+          "bytes": 19542,
+          "sha256": "47786c624b4be18883e5a9e1035f12695d2c2454e89d5a11e8836808e2d9d851"
+        }
+      },
+      "transforms": [
+        {
+          "file": "apply.py",
+          "function": "transform_scene",
+          "target": "scene"
+        }
+      ],
+      "visual_assets": [
+        {
+          "bytes": 1901988,
+          "destination": "assets/woodland-hd-r55/scots-pine-lod1.glb",
+          "embedded_material_dimensions_verified_offline": true,
+          "sha256": "9b6b04bd8c42f94abb5f6553106642eec808439ae2309846583b915c9b1c8d90",
+          "source_manifest": "source-manifest.json",
+          "source_model": "pine-mature"
+        },
+        {
+          "bytes": 1837856,
+          "destination": "assets/woodland-hd-r55/norway-spruce-lod1.glb",
+          "embedded_material_dimensions_verified_offline": true,
+          "sha256": "1a99b9b1d8c5307337c204e4db26cecaf6493e4c2e11f51f6254d822dd1e6d07",
+          "source_manifest": "source-manifest.json",
+          "source_model": "spruce-mature"
+        }
+      ]
+    }
+  },
+  "stage_created": false
+}

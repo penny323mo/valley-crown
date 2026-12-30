@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "checks": 15,
+  "cases": [
+    "exact new private identity only",
+    "native supplied token, cost, label retained",
+    "cost omitted not fabricated",
+    "invalid and duplicate or lifecycle native token denied",
+    "native command semantic equality exact",
+    "unknown fog raster no marker and explored-only color is not current",
+    "raster distinguishes current explored and unknown native bytes",
+    "camera outline based on actual ground four corners",
+    "map pan explored only, same signed native affine and bounded single step",
+    "unarmed and untrusted explicit commands denied",
+    "stale changed token denied and exact native command dispatched once",
+    "exact acknowledgement clears gate then one synthetic map-intent callback on same request sequence",
+    "one zoom button and wrong zoom denied; native pending disables continued input",
+    "detached HUD synthetic native bank labels and command costs, no speculative control",
+    "HUD hides and clears invalid native identity/absence"
+  ],
+  "scope": "synthetic detached exact-authority HUD/camera/request fixtures; no native callback invocation or browser/GPU/mobile proof"
+}

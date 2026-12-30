@@ -1,0 +1,30 @@
+{
+  "schema": "vc-r47-parallel-art-detached-harness/1",
+  "scope": "Actual pinned stage bytes and source detached fixtures; synthetic readback gates and comparisons ONLY. No actual R46 parallel baseline receipt or R47 browser, image or current gameplay evidence.",
+  "checks": {
+    "exact_actual_stage_pins": true,
+    "exact_current_frame_and_full_three_art_classes": true,
+    "exact_full_capture_bracket": true,
+    "wrong_native_model_rejected": true,
+    "wrong_native_pack_rejected": true,
+    "wrong_native_mask_rejected": true,
+    "old_fit_revision_rejected": true,
+    "wrong_ore_source_rejected": true,
+    "wrong_ore_geometry_budget_rejected": true,
+    "wrong_native_ground_marker_rejected": true,
+    "wrong_actor_team_rejected": true,
+    "wrong_actor_donor_rejected": true,
+    "native_clip_time_mismatch_rejected": true,
+    "actual_head_transform_mismatch_rejected": true,
+    "native_actor_visibility_required": true,
+    "camera_drift_disqualifies_bracket": true,
+    "baseline_missing_rejected": true,
+    "old_radial_genuine_receipt_never_parallel_baseline": true,
+    "synthetic_same_pose_compare_all_classes": true,
+    "same_camera_different_native_pose_not_matched": true,
+    "partial_screenshot_never_full": true,
+    "partial_comparison_only_admitted_ids": true
+  },
+  "passes": 22,
+  "pass": true
+}

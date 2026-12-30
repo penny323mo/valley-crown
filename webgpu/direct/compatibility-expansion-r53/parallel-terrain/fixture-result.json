@@ -1,0 +1,118 @@
+{
+  "schema": "vc-r53-parallel-ground-detached-fixture/1",
+  "scope": "Actual pinned source layout + radius-one authored artery rule, SYNTHETIC fog/native wire accepted by unchanged native-authority decoder, CPU buffer proof only. NOT actual browser/native readback, rendered pixel quality, FPS or deployment.",
+  "nativeProofSha256": "c34df2b4d426beef6891296dcde611f25e5336ab09fefd0768b8d29797328f5a",
+  "layoutSha256": "f409c27601949bf32303b4f949947f8433d7c911fa90f45a8225add3743b3557",
+  "manifestSha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+  "nativePackSha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b",
+  "checks": {
+    "source_layout_manifest_native_proof_exact": true,
+    "native_exact_fan_buffers_groups_and_authority_unchanged": true,
+    "road_boundary_corners_exact_meadow_and_only_current_cells_painted": true,
+    "shared_same_plain_world_corner_uv_and_color_no_road_seam": true,
+    "previous_actual_highland_pigment_retained": true,
+    "hidden_or_nonplain_road_rejected_and_wrong_profile_held": true,
+    "current_road_fog_removal_no_retained_old_pigment": true,
+    "synthetic_water_branch_unmodified_nonroad": true,
+    "appearance_cache_bounded_exact_and_pure_across_road_change": true,
+    "bounded_continuous_photo_uv_no_fold_and_break_old_nominal_repeat": true
+  },
+  "passes": 10,
+  "pass": true,
+  "syntheticSourceDerived": {
+    "wholeSourceArteryCells": 2845,
+    "knownCells": 10930,
+    "currentCells": 8992,
+    "currentRoadCells": 714,
+    "knownBlockedHighlandCells": 73,
+    "currentBlockedHighlandCells": 23,
+    "vertices": 76510,
+    "triangles": 65580
+  },
+  "sourceBufferProof": {
+    "maxBoundaryColorError": 0,
+    "paintedRoadVertices": 3882,
+    "changedRoadVertices": 3882,
+    "actualBoundaryFanCornerVertices": 1116,
+    "actualInteriorSharedFanCornerVertices": 3168,
+    "nonRoadVertices": 71512,
+    "sharedPlainCornerPairs": 42746,
+    "maxSeamColor": 0,
+    "maxSeamUv": 0,
+    "sampledJacobianDeterminant": [
+      0.05061163109213203,
+      0.06735938876620112
+    ],
+    "sampledPreviousRepeatOffsetPhaseDistance": [
+      0.3023401982388462,
+      0.6469814863752276
+    ]
+  },
+  "gradeReceipt": {
+    "profile": "r53-native-road-feather-and-world-warp/1",
+    "nativeProfile": "vc-r46-parallel-fronts-six/1",
+    "nativeGeometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+    "nativeModel": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+    "actualCurrentRoadCells": 714,
+    "currentRoadVertices": 4998,
+    "actualFeatheredBoundaryVertices": 1116,
+    "actualSharedInteriorRoadVertices": 3168,
+    "fullNeighborRoadCells": 348,
+    "plainVertices": 75999,
+    "photoUvWarpVertices": 76510,
+    "roadWeightRange": [
+      0.7000000000000001,
+      1
+    ],
+    "resultingPlainLinearPigmentRange": [
+      [
+        0.2723170220851898,
+        0.891407310962677
+      ],
+      [
+        0.5000362396240234,
+        1.1459749937057495
+      ],
+      [
+        0.3482395112514496,
+        0.9063138961791992
+      ]
+    ],
+    "boundedNeighborLookups": 4998,
+    "exactNativeFanRetained": true,
+    "onlyCurrentReservedRoadPainted": true,
+    "nativeFogRetained": true,
+    "noNewRoadGeometry": true,
+    "existingPhotoAndNormalSamplerCountUnchanged": true,
+    "addedTriangles": 0,
+    "addedMaterialGroups": 0,
+    "addedDrawCalls": 0,
+    "addedSamplers": 0,
+    "physicalPerformanceUnmeasured": true,
+    "textureDomainChangedOnlyForKnownLand": true,
+    "oneNewBroadPigmentFieldOverExistingBase": true,
+    "twoUvWaveEvaluationsPerUncachedKnownLandVertex": true,
+    "appearanceCache": {
+      "cachedAppearanceHits": 0,
+      "newAppearanceCells": 0,
+      "uncachedAppearanceCells": 10930,
+      "disabled": true
+    }
+  },
+  "detachedNodeGradeMs": 112.394,
+  "detachedCacheGradeMs": {
+    "cold": 55.199,
+    "warm": 41.894
+  },
+  "warmAppearanceCache": {
+    "cachedAppearanceHits": 10930,
+    "newAppearanceCells": 0,
+    "uncachedAppearanceCells": 0,
+    "capacity": 12288,
+    "cachedCells": 10930,
+    "allocatedBytes": 2174596,
+    "maximumBytes": 2174596,
+    "onlyPureUvAndMeadowGains": true
+  },
+  "performanceScope": "Single CPU source fixture timing, not actual browser rendering or phone performance"
+}

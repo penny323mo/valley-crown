@@ -1,0 +1,114 @@
+{
+  "checks": 23,
+  "assertions": [
+    "actual R48 old and new both collide tick13",
+    "actual exact two R48 failures",
+    "actual both sets of bank values equal",
+    "R32 exact unchanged source",
+    "R48 equal-length only and unconditional legacy fallback",
+    "V17 geometry overrides native square symmetry gate",
+    "distinct source opt-in, old setup disables",
+    "owned collision check all native walk modes",
+    "hard admission check after replan before position step",
+    "only same-seat roster occupancy",
+    "only ordinary native direct position walk assignment",
+    "bounded retry and hold",
+    "same source retarget excludes special roles",
+    "paid/cargo accounting unchanged source",
+    "ordinary native order for idle unloaded worker only",
+    "mutual crossing courtesy deterministic once",
+    "visible-only added paths",
+    "straight native route cannot take equal-length collision detour",
+    "new bounded detour permits actual +2 square steps",
+    "physical narrow corridor no legal detour -> HOLD not overlap",
+    "hidden side cells not admitted",
+    "freed next cell permits original direct path without search",
+    "exact bounded attempts on waits 1,4,7,10 then hold"
+  ],
+  "actual_failed_native_r48_receipt": {
+    "candidate_banks": [
+      [
+        283,
+        318,
+        128
+      ],
+      [
+        283,
+        318,
+        128
+      ],
+      [
+        283,
+        318,
+        128
+      ],
+      [
+        283,
+        318,
+        128
+      ]
+    ],
+    "failures": [
+      "avoid actual tick 13 worker 1/3 overlap",
+      "avoid this opening pair collision through tick20"
+    ],
+    "new_at_13": true,
+    "new_overlap": true,
+    "old_at_13": true,
+    "old_banks": [
+      [
+        283,
+        318,
+        128
+      ],
+      [
+        283,
+        318,
+        128
+      ],
+      [
+        283,
+        318,
+        128
+      ],
+      [
+        283,
+        318,
+        128
+      ]
+    ],
+    "old_overlap": true
+  },
+  "pins": {
+    "failed_native_log_sha256": "2bceb733a11b93fcc057be3ea1509325a9936752fe6782da903a66f5329b6788",
+    "r48_candidate_sha256": "198093fb9a7622aaf1fbc7178c78ffc2d9837b6ffce4a9071b0d37838d6c0fb3",
+    "exact_v17_sha256": "0067e929f598c4965dbc77e09d9e6863789622821b675683e93a796165016691",
+    "base_r32_sha256": "805bd2aeb7d4c8fb9006958a02633180d51d436ea380552487103ea89ea7ac5f",
+    "geometry_sha256": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1"
+  },
+  "abstract_detour": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      0
+    ]
+  ],
+  "r49_native_executed": false,
+  "browser_executed": false,
+  "active_pack_changed": false
+}

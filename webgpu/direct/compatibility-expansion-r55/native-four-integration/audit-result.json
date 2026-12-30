@@ -1,0 +1,23 @@
+{
+  "scope": "read-only source preflight, no Godot",
+  "base": [
+    1856,
+    "f146927333cff555afcacd9d0b62d3293a9bc0f358139342ee473473bc2c26f3"
+  ],
+  "imports": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "target": [
+    1861,
+    "c44527cad2ef6e7c7ae62065d28285874e9945a1e22f7be920c85530788badf4"
+  ],
+  "patch": {
+    "frontier_r51_spacing_view.gd": "c0f7da101e0eed4b0b6d13c7b1767ebbde207977a0f2dcdcbcc345695ddbf78a",
+    "frontier_r53_spacing_artist_bridge.gd": "846180787aa12245b2f06be1d02de8d1e4bdee30062a35fcb1082d2312a794de",
+    "frontier_r53_spacing_current_terrain.gd": "f6efa600f7d705d2b1ffa58376b82bd59afb56c7eea0f5c06e64f01577c4dea9",
+    "frontier_r53_spacing_district_contact.gd": "de86eccc600e1180f71e006a0917ac6e82a8e74484400d37507c10b1ff285190",
+    "frontier_r53_spacing_gate_forecourt.gd": "051762f1ba07e934eece50489df5a242d724a5fb703ffac7b7165bbf6316c26e",
+    "proof_r55_spacing_three_native.gd": "9ce4c2613afd7e3cff0b7b29668a985b5ebabcf72ed3beb5fc89785c60b4fcd6"
+  }
+}

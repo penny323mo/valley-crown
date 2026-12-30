@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {KEY,PROFILE,QUALIFICATION_SHA256,installParallelSaveBridge,makeSlotEngine} from "./parallel-save-storage-r48.mjs";
+const passed=[];
+const digest=async s=>createHash("sha256").update(s).digest("hex");
+const cases=async (name,fn)=>{await fn();passed.push(name);};
+const mk=()=>{
+  const values=new Map([["legacy","untouched"]]);let writes=0,reads=0,tail=Promise.resolve();
+  const storage={getItem(k){assert.equal(k,KEY);reads++;return values.get(k)??null},setItem(k,v){assert.equal(k,KEY);writes++;values.set(k,v)}};
+  const locks={request(key,opts,fn){assert.equal(key,"vc-r48-exclusive-parallel-slot-v1");assert.equal(opts.mode,"exclusive");assert.equal(opts.ifAvailable,true);const out=tail.then(()=>fn({}));tail=out.catch(()=>{});return out}};
+  return {values,storage,locks,engine:makeSlotEngine({storage,locks,digest}),counts:()=>({writes,reads})};
+};
+await cases("unqualified installer does not access storage",async()=>{
+  let touched=0;
+  const global={isSecureContext:true,get localStorage(){touched++;throw Error("unused")}};
+  assert.equal(QUALIFICATION_SHA256,"");assert.equal(installParallelSaveBridge(global,PROFILE),false);assert.equal(touched,0);
+});
+await cases("empty read is read-only",async()=>{const x=mk();assert.deepEqual(await x.engine("read","",""),{ok:true,empty:true,sha:"",stored:""});assert.equal(x.counts().writes,0);assert.equal(x.values.get("legacy"),"untouched")});
+await cases("explicit initial CAS then exact read hash",async()=>{const x=mk();const t="packed candidate fixture, not a real save";assert.deepEqual(await x.engine("commit","",t),{ok:true,sha:await digest(t),overwrote:false});assert.deepEqual(await x.engine("read","",""),{ok:true,empty:false,sha:await digest(t),stored:t});assert.equal(x.counts().writes,1);assert.equal(x.values.get("legacy"),"untouched")});
+await cases("empty expected cannot overwrite",async()=>{const x=mk();x.values.set(KEY,"old");assert.equal((await x.engine("commit","","new")).error,"slot_changed");assert.equal(x.values.get(KEY),"old");assert.equal(x.counts().writes,0)});
+await cases("explicit expected hash allows replacement",async()=>{const x=mk();x.values.set(KEY,"old");assert.equal((await x.engine("commit",await digest("old"),"new")).ok,true);assert.equal(x.values.get(KEY),"new")});
+await cases("two cooperating writers: exactly one succeeds",async()=>{const x=mk();x.values.set(KEY,"old");const sha=await digest("old");const results=await Promise.all([x.engine("commit",sha,"new A"),x.engine("commit",sha,"new B")]);assert.equal(results.filter(r=>r.ok).length,1);assert.equal(x.counts().writes,1);assert.equal(x.values.get(KEY),"new A")});
+await cases("direct non-cooperating change just before write is denied",async()=>{const x=mk();x.values.set(KEY,"old");const sha=await digest("old");const changed=makeSlotEngine({storage:x.storage,locks:x.locks,digest:async s=>{if(s==="new")x.values.set(KEY,"someone else");return digest(s)}});assert.equal((await changed("commit",sha,"new")).error,"slot_changed");assert.equal(x.values.get(KEY),"someone else");assert.equal(x.counts().writes,0)});
+await cases("quota failure retains old in mock storage",async()=>{const x=mk();x.values.set(KEY,"old");const quota={getItem:x.storage.getItem,setItem(){throw Error("QuotaExceededError")}};const e=makeSlotEngine({storage:quota,locks:x.locks,digest});assert.equal((await e("commit",await digest("old"),"new")).error,"slot_access_or_quota_denied");assert.equal(x.values.get(KEY),"old")});
+await cases("invalid existing empty string blocks overwrite",async()=>{const x=mk();x.values.set(KEY,"");assert.equal((await x.engine("commit","","new")).error,"slot_invalid_or_oversize");assert.equal(x.counts().writes,0)});
+await cases("invalid or oversized commits denied before lock",async()=>{const x=mk();assert.equal((await x.engine("commit","garbage","new")).error,"commit_arguments");assert.equal((await x.engine("commit","","")).error,"commit_arguments");assert.equal((await x.engine("commit","","x".repeat(8*1024*1024+1))).error,"commit_arguments");assert.deepEqual(x.counts(),{writes:0,reads:0})});
+await cases("unsupported operations cannot remove or read legacy",async()=>{const x=mk();assert.equal((await x.engine("delete","","")).error,"operation_denied");assert.equal((await x.engine("read","legacy","")).error,"read_arguments");assert.deepEqual(x.counts(),{writes:0,reads:0});assert.equal(x.values.get("legacy"),"untouched")});
+await cases("no lock means no operation",async()=>{const x=mk();const e=makeSlotEngine({storage:x.storage,locks:{request(_k,_o,cb){return cb(null)}},digest});assert.equal((await e("commit","","new")).error,"exclusive_lock_unavailable");assert.deepEqual(x.counts(),{writes:0,reads:0})});
+await cases("unverified readback cannot claim commit",async()=>{const x=mk();const changing={getItem:x.storage.getItem,setItem(k,v){x.storage.setItem(k,v);x.values.set(KEY,"different")}};const e=makeSlotEngine({storage:changing,locks:x.locks,digest});assert.equal((await e("commit","","new")).error,"commit_outcome_unknown");assert.equal(x.values.get(KEY),"different")});
+console.log(JSON.stringify({pass:true,checks:passed.length,cases:passed,scope:"detached injected mock Storage/Web Locks and actual Node SHA; not actual storage, Godot, browser, save payload parser or export"},null,2));

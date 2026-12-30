@@ -1,0 +1,19 @@
+{
+  "profile": "vc-r48-selection-source-transform/1",
+  "source_only": true,
+  "input_pins": {
+    "runtime/compatibility-expansion-r47-console.mjs": "0c4bb9480548329baab93221572e03b510994ba416692fde44d3e1c627a63b83",
+    "runtime/compatibility-recent-worker-r23.mjs": "d8fd3a9418b747fd3406127989dae0332dcacf03b02e4e09d7b3a31a77643c73",
+    "runtime/console-contract.mjs": "255db09e3a7e45312d3a753fd778d3b3ef9b15dce1b9cde905645e33ac5b1fac"
+  },
+  "output": {
+    "runtime/compatibility-selection-provenance-r48.mjs": {
+      "bytes": 8065,
+      "sha256": "1a4c99711e0e89538366e69f595fbe839a39ae69553907bfb91a9ed979d33479"
+    },
+    "runtime/compatibility-expansion-r48-selection-console.mjs": {
+      "bytes": 75319,
+      "sha256": "1fc524b9130b60516d532b61313b2fb706996062c068824f80835482f15ba8fb"
+    }
+  }
+}

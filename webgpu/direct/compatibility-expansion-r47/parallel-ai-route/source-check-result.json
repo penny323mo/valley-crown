@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "actual_payments_gate": true,
+    "bounded_native_ticks": true,
+    "isolated_model_and_exact_new_controller": true,
+    "native_tick_bank_ledger": true,
+    "no_direct_model_mutations": true,
+    "no_save": true,
+    "no_scene_or_web_route": true,
+    "old_route_denial": true,
+    "phase_not_reached_labeled": true,
+    "prior_actual_R45": true,
+    "prior_actual_R46": true,
+    "public_actual_scout_goal_gate": true,
+    "strategy_detached_prior": true,
+    "strategy_source_pin": true
+  },
+  "pass": true,
+  "scope": "source/provenance static checks and actual prior receipts only; no engine/AI execution/export/browser"
+}

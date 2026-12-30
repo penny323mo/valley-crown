@@ -1,0 +1,85 @@
+{
+  "failures": [],
+  "mount": {
+    "bound_controller": true,
+    "controller": true,
+    "entry": true,
+    "error": "",
+    "grand_controls": true,
+    "no_legacy_save_button": true,
+    "pause_mount": true,
+    "precinct": true,
+    "rebuild": true,
+    "storehouse": true,
+    "view_scope": true
+  },
+  "move": {
+    "actual": [
+      66,
+      -11
+    ],
+    "from": [
+      71,
+      -6
+    ],
+    "goal": [
+      66,
+      -11
+    ],
+    "owned_overlap_ticks": 0
+  },
+  "opening": {
+    "actors": 18,
+    "camera": 31.0,
+    "keeps": 2,
+    "map_violations": 0,
+    "stocks": 20,
+    "tick": 1,
+    "wire_bytes": 275621
+  },
+  "paid": {
+    "after": [
+      115,
+      40,
+      24
+    ],
+    "before": [
+      115,
+      110,
+      24
+    ],
+    "builder": 1,
+    "end_tick": 274,
+    "owned_overlap_ticks": 0,
+    "plot": [
+      71,
+      -9
+    ],
+    "site": 3,
+    "spawned": 37,
+    "train_before": [
+      147,
+      104,
+      56
+    ]
+  },
+  "pass": true,
+  "scope": "R51 actual independent R50 model in native scene, current projection and real paid UI callbacks; no browser/export",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "process_exit": 0,
+  "wall_seconds": 20.783,
+  "scope_detail": "One isolated native fresh-only actual title/current native bridge and R50 model, genuine worker/facility input and paid70W barracks complete, real spear spawn, movement, pause/resume. Zero overlap ticks in paid and movement scope. No browser, Web export, old save or hardware.",
+  "source_sha256": {
+    "proof_r51_spacing_native_route.gd": "ef4e89757730812986e679703bb6abaa3cfc361918d662573bedb0630eb5b225",
+    "frontier_r51_spacing_render_bridge.gd": "fa5b84d4179985b98f7f8e50f38658caf0f667d5e04aa1a61c19caad113df35f",
+    "frontier_r51_spacing_view.tscn": "06745a4de39f4798a15f04a6189870632375ffe904bf6a8915c24719ee605fab",
+    "frontier_r51_spacing_view.gd": "4f2b69c999a00d361c1669bdb7264c3218bddb5c03d8bcfb27848419c345297d",
+    "frontier_r51_spacing_slot_fence.gd": "c691c70c32615fd6fb8a9aa07e6879df1aa0681934edc768e4b872fe4d0de1c1",
+    "frontier_r51_spacing_pause.gd": "b2d4b8e5ccd6d7c8ae47798e7b84a361f272ce0bb4ee3bbc1bb7f802e6f22b18",
+    "frontier_r51_spacing_entry.gd": "f713cdfe1f0db853ccba971193aa0200b737160285e5f7b6015325a05b0dfcd1",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r51_spacing_ai.gd": "4a3197e460f857b6d2f8d9156a6e4176cfa285f7b737a452467f6f1914f86742"
+  },
+  "model_source_sha256": "283786c20696e735df6ca15d0574ba99d0855b2d484f7294677b269e2f16b848",
+  "run_log_sha256": "1c77343e10bab568ccf9bdc120673363ea4094b7f34f2492f1d635b9e19c98b2"
+}

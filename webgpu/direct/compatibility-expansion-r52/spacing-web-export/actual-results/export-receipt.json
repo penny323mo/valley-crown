@@ -1,0 +1,100 @@
+{
+  "actual_export": true,
+  "actual_proof_project_rechecked": true,
+  "browser": false,
+  "export_log_sha256": "178aef9d7ae0523e2819429f6948c2ecc48a16523bf8ff47d73a927ad10b25cc",
+  "export_runs": 1,
+  "generated_uid_files": {
+    "frontier_r48_timber_worker_spacing_candidate.gd.uid": "70fd6f7f6cd8f89dfc5cf7f318d85674b3838544fb7cddd35a59bbb75d50f2c7",
+    "frontier_r49_timber_native_traffic_candidate.gd.uid": "39a09eb44da07f8e4ebd3806ccd0ed547a93ad68a2dbaf18bdf8c9bca1c9c9f9",
+    "frontier_r50_timber_reserved_contacts_candidate.gd.uid": "e6bc73ad649fa93dd8d687bbc0b9c25bd981fdd7ae881a8cf29300a21e9c4d77",
+    "frontier_r51_spacing_ai.gd.uid": "eb93e7e74a05625f0803cc03bb477a5c2274deb28cc1acf949c1001f97a1acbf",
+    "frontier_r51_spacing_entry.gd.uid": "715cc85a67716921045fdd59bd3bc3420d2167b7e419bba99c7efd485484ddc7",
+    "frontier_r51_spacing_pause.gd.uid": "40b760f589d3e28959d1da0653b8cce593139e8ccfb9c9c4b8ef2d0ec1476139",
+    "frontier_r51_spacing_render_bridge.gd.uid": "6ca7a1e2c36ee93f835e4e3c98ae09805fabd0cc6388399e87e6afdae7f60c33",
+    "frontier_r51_spacing_scope.gd.uid": "cc85e33acb7c3450be4aa06bbcf0415f2705b156f6667cc25464257ea7d0dc44",
+    "frontier_r51_spacing_slot_fence.gd.uid": "e715cec5a4afcaec4ee5bcf0cfe08d499dbc382dba786db0b8a8fe0bed21cfb4",
+    "frontier_r51_spacing_view.gd.uid": "62a1c4d304e5aac3b55e69d8d5cf4dd14ed0fd5ad4347eff6b7b335c4982bd7f",
+    "proof_r48_timber_worker_spacing.gd.uid": "919a273a0ffc22a99ae8124f6913584eae7d1f2e5422d320e46b76824e4282a7",
+    "proof_r49_timber_native_traffic.gd.uid": "37b776112d3b60ba05d3edb218cb579e2b7cfb3f7a43827735153934dd8143b6",
+    "proof_r50_timber_reserved_contacts.gd.uid": "465784700b060fc2391a16248c09ea9b3798d0bedec5d73214fb07c0dae34669",
+    "proof_r51_spacing_native_route.gd.uid": "bd88d0ce5ee8dcd62106510b7f381d5fe4df50d0433cfb1cb22ff4d17a7a505f"
+  },
+  "geometry": "v15_civic_crossroads_4p_geometry_v1",
+  "main_scene": "res://frontier_r51_spacing_view.tscn",
+  "model": "vc-r50-timber-reserved-contacts/1",
+  "native_model": "v17_civic_crossroads_timber_model_4p_v1",
+  "native_proof_runs": 0,
+  "outputs": {
+    "frontier-spacing-r52.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-spacing-r52.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-spacing-r52.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-spacing-r52.html": {
+      "bytes": 5557,
+      "sha256": "a5db22f7a05c5b0a0448504103896ceb9940b20aff5da6ae1701d2dabfaaae4e"
+    },
+    "frontier-spacing-r52.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-spacing-r52.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-spacing-r52.pck": {
+      "bytes": 58297416,
+      "sha256": "dc3fd357a9f68442e288cafac11ab4daf75bae593350ad1f7fa24572938dae00"
+    },
+    "frontier-spacing-r52.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-spacing-r52.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  },
+  "packed_resource_proof_sha256": "662abc333f1091500e5244b72e5cccd29824230229d7ddfcf1deca38b2ad4a16",
+  "prior_model_log_sha256": "0a6f0384cd21a7df2056e905a3444b03b67c85e476b6ca0ed1d746cfb2ccef72",
+  "prior_native_log_sha256": "1c77343e10bab568ccf9bdc120673363ea4094b7f34f2492f1d635b9e19c98b2",
+  "prior_native_proof_sha256": "824350b5923b8eb1e708bdf8108d54499c48b40fac75e6092252ab21346e3e13",
+  "private": true,
+  "profile": "vc-r51-spacing-four/1",
+  "public": false,
+  "qualified_r51_imports": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "qualified_r51_source": [
+    1856,
+    "f146927333cff555afcacd9d0b62d3293a9bc0f358139342ee473473bc2c26f3"
+  ],
+  "r38_imports": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "r38_source": [
+    1833,
+    "93c9ab6f83ffc72e0b1b4b442c69249102da6aff1a85a5213764396dbb6182dd"
+  ],
+  "save_mode": "fresh_only_codec_unqualified",
+  "schema": "vc-r52-private-spacing-native-export/1",
+  "source_equivalence_verified": true,
+  "source_pins_sha256": "84261b0b1509c106463a2c8802e114e01d99bbf7306031dfc990f39d038cad35",
+  "stem": "frontier-spacing-r52",
+  "template_sha256": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9",
+  "tool_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "transformed_project_pins": {
+    "export_presets.cfg": "4e578487ae6811d7a62efa6e4d4d43d654b46cdfdcf09ca3dbf58329916341b8",
+    "project.godot": "ce91a45a402f4efd007c9c52d4344e4f10530063df312beb478acf23c5c8cb87"
+  }
+}

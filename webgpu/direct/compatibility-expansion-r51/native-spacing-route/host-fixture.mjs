@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {validateSpacingPacket,createSpacingReadback,installSpacingHost,PROTOCOL,PROFILE,MODEL,GEOMETRY,NATIVE_MODEL,HOST} from './native-spacing-host-r51.mjs';
+let tests=[];
+function check(name,ok){assert.ok(ok,name);tests.push(name);}
+const N=257*257,current=new Uint8Array(N),seen=new Uint8Array(N),known=new Uint8Array(N);
+const idx=(x,y)=>(y+128)*257+x+128;
+for(let i=0;i<N;i++)if(Math.max(Math.abs(i%257-128),Math.abs(Math.floor(i/257)-128))===128)known[i]=255;
+for(const [x,y] of [[0,0],[1,0],[2,0]]){current[idx(x,y)]=1;seen[idx(x,y)]=1;known[idx(x,y)]=1;}
+const b64=u=>Buffer.from(u).toString('base64');
+const packet={schema:PROTOCOL,session:1,sequence:1,active:true,lineage:51,tick:0,seat:0,input_allowed:true,spacing_authority:{profile:PROFILE,model:MODEL,native_model_identity:NATIVE_MODEL,geometry:GEOMETRY,count:4,coordinate_space:'square_xy',native_direct_scene:true,native_canvas_required:true,host_native_draw_lease:false,save_mode:'fresh_only_codec_unqualified'},terrain:{width:257,radius:128,hex:false,cell_m:.85,current_b64:b64(current),explored_b64:b64(seen),known_terrain_b64:b64(known)},actors:[{id:1,seat:0,kind:'worker',cell:[0,0],cell_world:[0,0,0]}],sites:[{id:0,owner:0,cell:[1,0],footprint:[[1,0],[2,0]]}],keeps:[],stocks:[],flags:[],hud:{selected:[1],facility:0,commands:[{token:'native-button',action:'barracks'}],lifecycle_commands:[{token:'native-pause',action:'pause'}]}};
+const mutate=(fn)=>{const p=structuredClone(packet);fn(p);return p;};
+check('pure fixture valid new identity',validateSpacingPacket(packet));
+check('old protocol rejected',!validateSpacingPacket(mutate(p=>p.schema='vc-crossroads-render/1')));
+check('old model identity cannot masquerade',!validateSpacingPacket(mutate(p=>p.spacing_authority.model=NATIVE_MODEL)));
+check('hidden actor rejected',!validateSpacingPacket(mutate(p=>{p.actors[0].cell=[3,0];p.actors[0].cell_world=[2.55,0,0]})));
+check('hidden footprint rejected',!validateSpacingPacket(mutate(p=>p.sites[0].footprint.push([3,0]))));
+check('fake logical world rejected',!validateSpacingPacket(mutate(p=>p.actors[0].cell_world=[1,0,0])));
+check('old save command rejected',!validateSpacingPacket(mutate(p=>p.hud.lifecycle_commands.push({action:'request_save'}))));
+check('native canvas lease forbidden',!validateSpacingPacket(mutate(p=>p.spacing_authority.host_native_draw_lease=true)));
+check('no traffic goal/path leak',!validateSpacingPacket(mutate(p=>p.actors[0].path=[[1,0]])));
+const raw=p=>JSON.stringify({schema:PROTOCOL,type:'snapshot',snapshot:p});
+const adapter=createSpacingReadback();let reqs=[];
+adapter.attach(raw=>reqs.push(JSON.parse(raw)));
+check('fixture accepts current packet',adapter.receive(raw(packet)));
+check('duplicate sequence rejected',!adapter.receive(raw(packet)));
+check('unknown token rejected before call',!adapter.sendCurrent('command',{token:'invented'}));
+check('actual current callback token carried in distinct envelope',adapter.sendCurrent('command',{token:'native-button'})&&reqs[0].schema===PROTOCOL&&reqs[0].sequence===1&&reqs[0].session===1);
+check('legacy raw tap type rejected',!adapter.sendCurrent('tap_px',{at:[50,50]}));
+check('fresh newer packet accepted',adapter.receive(raw(mutate(p=>p.sequence=2))));
+check('inactive packet disables interaction',adapter.receive(raw({schema:PROTOCOL,session:0,sequence:3,active:false}))&&!adapter.sendCurrent('command',{token:'native-button'}));
+check('old session cannot reappear after inactive',!adapter.receive(raw(mutate(p=>p.sequence=4))));
+const win={};
+check('empty pack/route pins prevent installation',!installSpacingHost(win,{actualSha256:'a'.repeat(64),routeProofSha256:'b'.repeat(64)}).ok&&!(HOST in win));
+console.log(JSON.stringify({checks:tests.length,tests,fixture_only:true,native_executed:false,web_host_installed:false}));

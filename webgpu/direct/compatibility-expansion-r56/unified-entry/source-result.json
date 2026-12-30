@@ -1,0 +1,47 @@
+{
+  "schema": "vc-r56-source-menu-build/1",
+  "routes": [
+    [
+      "duel",
+      "held",
+      "0dd7c2695ff73a3b3c1416a6ec436907ccc9c40a1dac93f55ae4fb6fdb145b69",
+      2,
+      20
+    ],
+    [
+      "crossroads",
+      "held",
+      "1c84e50d383aa9b183e4f216f72675a41a8472ff11a4a50394bcc297a939d7e3",
+      4,
+      40
+    ],
+    [
+      "parallel",
+      "held",
+      "908a0413e8156593d110fba5ce007c5b05a73cb7ad0a34ab80c79c4949dcfdaa",
+      6,
+      108
+    ]
+  ],
+  "files": {
+    "compatibility-expansion-r56.html": {
+      "bytes": 1805,
+      "sha256": "7c7ba4f4f4f8cf46b87ea9636a7a418b5f1ce0db86c9ba5876b79d95267fb261"
+    },
+    "game-menu.css": {
+      "bytes": 6074,
+      "sha256": "9972c8df311a55fb6ab314df8be890db0825ce5cffe2e090c4a8976cf53a7ede"
+    },
+    "launcher.mjs": {
+      "bytes": 10658,
+      "sha256": "9107c95fc905c4e90de41e4d1857cc594554c95ac1506c9b428a9f15713c6c76"
+    },
+    "manifest-r56-unified.json": {
+      "bytes": 61442,
+      "sha256": "6790992e799757db839478469b173ba390e5bb99f30233f38c93cabdbdc7e796"
+    }
+  },
+  "browser": false,
+  "deployed": false,
+  "gameplay": false
+}

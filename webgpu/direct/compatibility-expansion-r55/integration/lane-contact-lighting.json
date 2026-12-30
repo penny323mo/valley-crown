@@ -1,0 +1,22 @@
+{
+  "name": "contact-lighting",
+  "pins": {
+    "README.md": "1d1fe666f2246c50ba462af094f77167886ac47c68ad538b9eaa2c7712016f30",
+    "apply.py": "4f989731b24a3bc9c7737f1d940af7b0fc092b78ae5d2ac9ccf5ea81bf70c773",
+    "compatibility-parallel-contact-r55.mjs": "98dd81fbf57f51bd150ed95b5136db5e7c7f54c7afbc7567c5d04d5b27460977",
+    "parallel-projected-static-shadow-r55.mjs": "920d5daba0422905ef32767fec63d1538d91b67ca53578961219fbcf60bc7b54",
+    "fixture-result.json": "d9844ff45c0d7a920d563f98503890b29538c1c3835a64b55263b12385a62ec0",
+    "SHA256SUMS": "a54d2feef8cb2b58641842dae7456caa67d23a8bfda4d7a5a48c43d0fe023e22"
+  },
+  "transforms": [
+    {
+      "target": "scene",
+      "file": "apply.py",
+      "function": "transform_scene"
+    }
+  ],
+  "add_files": {
+    "runtime/compatibility-parallel-contact-r55.mjs": "compatibility-parallel-contact-r55.mjs",
+    "runtime/parallel-projected-static-shadow-r55.mjs": "parallel-projected-static-shadow-r55.mjs"
+  }
+}

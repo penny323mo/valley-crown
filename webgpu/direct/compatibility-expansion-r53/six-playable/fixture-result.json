@@ -1,0 +1,24 @@
+{
+  "pass": true,
+  "checks": 17,
+  "cases": [
+    "native actor +0.52 anchor, own raw selection not target-id dispatch",
+    "actor overlap, missing visual, unknown physical actor, stale camera all fail closed",
+    "exact current raw owned wood-cell gathers with selected worker; intent not outcome",
+    "stock hidden, unrendered, no mask, unowned, selected military or UI exclusion fail",
+    "near native actor within actual direct radius blocks a stock tap",
+    "native material identity is food/wood/iron, unique nearest and no mask inflation",
+    "unique hostile current actor attack by selected military only",
+    "own keep exact center selection without selected units",
+    "enemy keep attack only full visible native mask and currently selected military",
+    "only current empty grass cell movement; blocked topography or no selected actor fails",
+    "box uses native +0.52 actor projection and rejects UI sweep",
+    "tap intent bound to down/release same selected set, kind, target, material and raw cell",
+    "one same-target raw physical-point callback after bound down/up, no target id payload",
+    "generic zero ACK and stale other id do not resolve or claim acceptance",
+    "matching native exact ACK only, still merely routed expected gather",
+    "changed target between down/release cannot reinterpret as ground or another tap",
+    "native placement handoff only exact positive current accepted real HUD command"
+  ],
+  "scope": "detached synthetic DTO/current-camera/command callbacks; no actual browser, native action, rendering or deployment"
+}

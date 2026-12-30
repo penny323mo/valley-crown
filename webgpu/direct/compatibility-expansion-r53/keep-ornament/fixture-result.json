@@ -1,0 +1,220 @@
+{
+  "schema": "vc-r53-warden-hall-source-fixture/1",
+  "scope": "Exact 4P source geometry module and exact repository asset GLB documents; mock texture objects from document flags only, no KTX2/browser decode; actual R46 keep0 pose/yaw and source-derived exact V45 layout 60-cell masks for three Stone seats, fixture visibility not live current authority. HD contract checks synthetic only, no image fetch/decode/render, no real HD receipt.",
+  "layout_sha256": "f409c27601949bf32303b4f949947f8433d7c911fa90f45a8225add3743b3557",
+  "actual_r46_browser_receipt_sha256": "49d8bf77499109fd3c94d97119d1d63b095e42ad91ace7f0154cdd0ca74d0f3d",
+  "actual_opening_keep0_pose": [
+    -6.375,
+    0,
+    -84.6539840698242
+  ],
+  "actual_opening_keep0_yaw": -1.57079637050629,
+  "hallProof": {
+    "profile": "r53-existing-four-player-warden-hall-fixed-six-hex/1",
+    "geometrySourceModule": "runtime/original-warden-great-hall-geometry-bartizan.mjs",
+    "geometrySourceSHA": "5ea0054dafa7f3de80757499161b4851578ccc9eab8ce7e165a59b9fe05bb40c",
+    "reusedExistingFourPlayerAuthoredGeometry": true,
+    "authoredSourceTriangles": 4158,
+    "authoredSourceMaterialBatches": 7,
+    "archedApertures": 27,
+    "deepJambs": 50,
+    "volumetricTimberBeams": 40,
+    "attachedBartizans": 2,
+    "merlons": 18,
+    "sourceGeometryPositionNormalAndIndexUnchanged": true,
+    "uniformScale": 0.84,
+    "scaledUVForPhysicalTileDensity": true,
+    "nativeScaleUnchanged": true,
+    "originalSourceBounds": [
+      [
+        -2.66,
+        0,
+        -2.93
+      ],
+      [
+        3.1536676997819715,
+        6.430000000000001,
+        1.05
+      ]
+    ],
+    "physicalBounds": [
+      [
+        -2.4417404651641847,
+        0,
+        -1.6716000080108644
+      ],
+      [
+        2.4417404651641843,
+        5.401199855804443,
+        1.6716000080108642
+      ]
+    ],
+    "physicalSize": [
+      4.8834809303283695,
+      5.401199855804443,
+      3.3432000160217283
+    ],
+    "exactDonorRows": [
+      {
+        "band": "stone",
+        "sourceName": "stone_l1",
+        "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+        "triangles": 858,
+        "sourcePbr": true,
+        "originalTextureObjectIdentity": true,
+        "originalPinnedKtx2DiffuseNormalArmWidths": [
+          512,
+          512,
+          512
+        ],
+        "actualMaterialSource": "exact raw Tevy donor"
+      },
+      {
+        "band": "dressed",
+        "sourceName": "dressed_l1",
+        "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+        "triangles": 2194,
+        "sourcePbr": true,
+        "originalTextureObjectIdentity": true,
+        "originalPinnedKtx2DiffuseNormalArmWidths": [
+          256,
+          256,
+          256
+        ],
+        "actualMaterialSource": "exact raw Tevy donor"
+      },
+      {
+        "band": "timber",
+        "sourceName": "oak_l1",
+        "assetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+        "triangles": 554,
+        "sourcePbr": true,
+        "originalTextureObjectIdentity": true,
+        "originalPinnedKtx2DiffuseNormalArmWidths": [
+          256,
+          128,
+          64
+        ],
+        "actualMaterialSource": "exact raw Tevy donor"
+      },
+      {
+        "band": "daub",
+        "sourceName": "daub_l1",
+        "assetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+        "triangles": 148,
+        "sourcePbr": true,
+        "originalTextureObjectIdentity": true,
+        "originalPinnedKtx2DiffuseNormalArmWidths": [
+          256,
+          128,
+          64
+        ],
+        "actualMaterialSource": "exact raw Tevy donor"
+      },
+      {
+        "band": "roof",
+        "sourceName": "shingle_l1",
+        "assetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+        "triangles": 14,
+        "sourcePbr": true,
+        "originalTextureObjectIdentity": true,
+        "originalPinnedKtx2DiffuseNormalArmWidths": [
+          256,
+          128,
+          64
+        ],
+        "actualMaterialSource": "exact raw Tevy donor"
+      },
+      {
+        "band": "lead",
+        "sourceName": "lead_l1",
+        "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+        "triangles": 142,
+        "sourcePbr": true,
+        "originalTextureObjectIdentity": true,
+        "originalPinnedKtx2DiffuseNormalArmWidths": [
+          128,
+          128,
+          128
+        ],
+        "actualMaterialSource": "exact raw Tevy donor"
+      },
+      {
+        "band": "recess",
+        "sourceName": "dark_l1",
+        "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+        "triangles": 248,
+        "sourcePbr": false,
+        "originalTextureObjectIdentity": true,
+        "originalPinnedKtx2DiffuseNormalArmWidths": [],
+        "actualMaterialSource": "exact raw Tevy donor"
+      }
+    ],
+    "sourceAuthorship": "Existing Valley Crown authored Warden great hall and donjon geometry; exact Tevy castle keep and timber-frame house materials, CC0-1.0 (tracked creator license notices); raw shingle source, not 4P derived balanced stone/roof texture",
+    "estimatedStaticMeshDrawSlots": 7,
+    "actualDrawCallsNotMeasured": true,
+    "possibleAdditionalExistingDonorTransferBytesIfNotLoaded": 751972,
+    "additionalAssetBytes": 0,
+    "additionalTextureObjects": 0,
+    "actualHdStoneOverride": null,
+    "otherDonorBandsUnchanged": true,
+    "additionalNativeEntities": 0,
+    "nativeMutation": false,
+    "actualFitNotYetWitnessed": true
+  },
+  "staticFits": [
+    {
+      "id": "keep:0",
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 247,
+      "triangleFallbackChecks": 0,
+      "nativeWorld": [
+        -6.375,
+        0,
+        -84.6539840698242
+      ],
+      "nativeYaw": -1.57079637050629
+    },
+    {
+      "id": "keep:1",
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 247,
+      "triangleFallbackChecks": 0,
+      "nativeWorld": [
+        31.875,
+        0,
+        -18.40303983041932
+      ],
+      "nativeYaw": -1.57079637050629
+    },
+    {
+      "id": "keep:2",
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "wholeBoundsFits": true,
+      "pieceCount": 247,
+      "triangleFallbackChecks": 0,
+      "nativeWorld": [
+        70.125,
+        0,
+        47.847903559090234
+      ],
+      "nativeYaw": -1.57079637050629
+    }
+  ],
+  "checks": {
+    "exact_existing_geometry_attributes_and_uniform_scale": true,
+    "exact_reused_detail_budgets": true,
+    "licensed_exact_donor_material_document_and_texture_identity": true,
+    "three_exact_60_cell_parallel_layout_masks_using_actual_native_yaw_and_seat0_actual_pose": true,
+    "current_mask_and_source_authority_fail_closed_before_cache": true,
+    "new_material_cleanup_preserves_donor_texture_ownership": true,
+    "synthetic_hd_contract_rejects_stale_or_derived_source_and_invalid_decode": true,
+    "synthetic_full_hd_only_two_bands_and_shared_texture_ownership": true
+  },
+  "passes": 8,
+  "pass": true,
+  "browser": false,
+  "public": false
+}

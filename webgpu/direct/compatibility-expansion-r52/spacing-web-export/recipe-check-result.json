@@ -1,0 +1,40 @@
+{
+  "checks": 21,
+  "assertions": [
+    "exact original R38 source/import match",
+    "actual R51 full source manifest exact",
+    "bundled exact proof source closure reconstructs identical full manifest without old proof clone",
+    "no removed source; only exact R39 prior view changes",
+    "actual native proof qualified no rerun required",
+    "exact R49/R50/R51 runtime source included and R48 withheld",
+    "export-only main scene distinct",
+    "all added proof and failed source excluded",
+    "original WebGL/nonthreaded/no PWA config preserved",
+    "real old R46 pack rejected by exact packed main scene",
+    "actual prior generated 4.6.3 JS retains response for init",
+    "actual prior generated JS supports disabling persistent paths",
+    "synthetic shell preserves actual native canvas and SRI scripts",
+    "synthetic shell removes implicit old loader/startGame and SW path",
+    "synthetic shell explicit isolated native config",
+    "future export one invocation no native proof reruns",
+    "future proof-equivalent clone before config edit and export",
+    "no actual export prior to recipe entry; isolated output",
+    "future stage exact independent pack reinspection",
+    "future content-addressed stage no old site copy",
+    "verified byte synthetic boot cases pass"
+  ],
+  "actual_r51_source": [
+    1856,
+    "f146927333cff555afcacd9d0b62d3293a9bc0f358139342ee473473bc2c26f3"
+  ],
+  "actual_r51_imports": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "actual_native_route_proof_sha256": "824350b5923b8eb1e708bdf8108d54499c48b40fac75e6092252ab21346e3e13",
+  "actual_R50_model_log_sha256": "0a6f0384cd21a7df2056e905a3444b03b67c85e476b6ca0ed1d746cfb2ccef72",
+  "actual_export": false,
+  "actual_stage": false,
+  "actual_browser": false,
+  "native_proof_reruns": 0
+}

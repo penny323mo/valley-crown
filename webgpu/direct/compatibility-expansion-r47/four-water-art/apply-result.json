@@ -1,0 +1,24 @@
+{
+  "scope": "R47 source-only exact dry Timber dormant water material and receipt",
+  "base_manifest_sha256": "94c535156fe0825b732370ea900d9f108541984268fb4c5dda8ef8c18a724e54",
+  "input_pins": {
+    "runtime/compatibility-expansion-r46-scene.mjs": "88007c819a95e52c6b68005b482d1a2c65362875ebac4828fa169a03071794ca",
+    "runtime/compatibility-expansion-r46-groundcover-terrain.mjs": "175191b30df947f052ae31ab2bdb02a5c854bc8b6f2fbcc95f4ec0d3b120f268",
+    "runtime/compatibility-native-water-r39.mjs": "fdfedee2e1a9d7ba374232b0480381f1262bc713cee83c4b0f0660b9e3c9a010",
+    "runtime/compatibility-r21-sparse-shore.mjs": "b648320d9fca8d555f4a323f3642b9d25c91926024e0e9fa13be6fd7a1cf815c",
+    "runtime/compatibility-r42-native-ground-cache.mjs": "c1884f0ba72f72983729b86679d83d2692e0e984d8944379111d70ee8745920e",
+    "runtime/compatibility-r38-ground-view-subset.mjs": "bec09545746bb04510bab2799571bcee753484b88590e774e1db7ccfa72c92d3",
+    "assets/terrain-pbr/track_photo.jpg": "cecd4c0003aecf8d44fd3b837890dc7c205c0b1978261107ad35098dbef5ea08",
+    "assets/terrain-pbr/MEADOW-PHOTO-PROVENANCE.json": "9f5150840a7ef544c197f0125aa890f68169461eecac4981e3382472fd0dfde3"
+  },
+  "generated": {
+    "runtime/compatibility-expansion-r47-water-source-terrain.mjs": "0b6e2e9b70a7565b632c0108be3083feb985dee5bb37d61a613495fb6a964223",
+    "runtime/compatibility-water-material-r47.mjs": "a9bdfa0c1785c9e75c1b47265340eea71e0ee8bf056e43bec5c83961ab573891",
+    "runtime/compatibility-water-evidence-r47.mjs": "6b906df1749f50c08759003ce7ac6aa8d90cd4f723e9fa2fe7a2bc0359e09cb5",
+    "runtime/compatibility-expansion-r47-water-scene.mjs": "ab0ef57240d183c1c7205f2567e8855ecd8ba79a71cad5217843c60d77904e61"
+  },
+  "added_meshes": 0,
+  "additional_water_sampler_bindings_when_qualified": 1,
+  "existing_photo_reused": true,
+  "no_extra_texture_download_or_decoding": true
+}

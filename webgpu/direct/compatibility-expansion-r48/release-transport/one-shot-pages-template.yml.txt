@@ -1,0 +1,87 @@
+# SOURCE TEMPLATE ONLY: not installed, not dispatched. Fill all placeholders
+# only after explicit public ZIP/Pages authorization, actual selected candidate
+# browser admission, exact artifact seal, quota evidence, fresh event preflight.
+# Proposed file: .github/workflows/pages-approved-<RELEASE_ID>-once.yml
+name: Publish approved <RELEASE_ID> exact staged Pages artifact once
+on:
+  workflow_dispatch:
+    inputs:
+      expected_control_commit:
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'penny323mo/valley-crown' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      EXPECTED_SOURCE: '<EXACT_APPROVED_SOURCE_MAIN_SHA>'
+      EXPECTED_MANIFEST: '<EXACT_SOURCE_MANIFEST_SHA256>'
+      EXPECTED_PRIOR: '<EXACT_FRESH_LIVE_PRIOR_RECEIPT_SHA256>'
+      EXPECTED_RECEIPT: '<EXACT_STAGING_RECEIPT_SHA256>'
+      EXPECTED_ARCHIVE: '<EXACT_SEALED_PUBLIC_ZIP_SHA256>'
+      EXPECTED_ARCHIVE_BYTES: '<EXACT_SEALED_PUBLIC_ZIP_BYTES>'
+      RELEASE_ASSET_ID: '<EXACT_APPROVED_PUBLIC_RELEASE_ASSET_NUMERIC_ID>'
+      WORKFLOW_FILE: 'pages-approved-<RELEASE_ID>-once.yml'
+      EXPECTED_CONTROL: ${{ inputs.expected_control_commit }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          ref: ${{ github.sha }}
+      - name: Guard exact approved control commit and one dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SOURCE" =~ ^[a-f0-9]{40}$ && "$EXPECTED_CONTROL" =~ ^[a-f0-9]{40}$ ]]
+          for k in EXPECTED_MANIFEST EXPECTED_PRIOR EXPECTED_RECEIPT EXPECTED_ARCHIVE; do [[ "${!k}" =~ ^[a-f0-9]{64}$ ]]; done
+          [[ "$EXPECTED_ARCHIVE_BYTES" =~ ^[1-9][0-9]+$ && "$EXPECTED_ARCHIVE_BYTES" -lt 1000000000 && "$RELEASE_ASSET_ID" =~ ^[1-9][0-9]+$ ]]
+          [[ "$WORKFLOW_FILE" =~ ^pages-approved-r[1-9][0-9]*-once\.yml$ ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" && "$GITHUB_SHA" == "$EXPECTED_CONTROL" && "$(git rev-parse HEAD^)" == "$EXPECTED_SOURCE" ]]
+          [[ "$(git diff --name-only HEAD^ HEAD)" == ".github/workflows/$WORKFLOW_FILE" ]]
+          # First dispatch only; subsequent dispatch or retry holds, never re-runs.
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_FILE/runs?head_sha=$GITHUB_SHA&event=workflow_dispatch&per_page=100" > "$RUNNER_TEMP/dispatches.json"
+          python3 - "$RUNNER_TEMP/dispatches.json" "$GITHUB_RUN_ID" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1])); assert d["total_count"]==1 and len(d["workflow_runs"])==1 and str(d["workflow_runs"][0]["id"])==sys.argv[2], "not unique dispatch"
+          PY
+      - name: Restore one exact approved public staged ZIP (no native build)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$RELEASE_ASSET_ID" > "$RUNNER_TEMP/approved-pages.zip"
+          # Restore validates file sizes, hashes, old receipt closure, exact stage-only
+          # source scope, safe ZIP paths and no private six profile.
+          python3 webgpu/direct/compatibility-expansion-r48/release-transport/transport.py restore site "$RUNNER_TEMP/approved-pages.zip" \
+            --receipt-sha "$EXPECTED_RECEIPT" --manifest-sha "$EXPECTED_MANIFEST" \
+            --source-commit "$EXPECTED_SOURCE" --prior-sha "$EXPECTED_PRIOR" \
+            --archive-sha "$EXPECTED_ARCHIVE" --archive-bytes "$EXPECTED_ARCHIVE_BYTES"
+      - name: Verify previous live release still exact (single small read)
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 20 --max-filesize 2000000 -H 'Cache-Control: no-cache' "https://penny323mo.github.io/valley-crown/release-receipt.json?before=$GITHUB_RUN_ID" > "$RUNNER_TEMP/current-live-receipt.json"
+          printf '%s  %s\n' "$EXPECTED_PRIOR" "$RUNNER_TEMP/current-live-receipt.json" | sha256sum -c --strict -
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: site
+      - name: Publish exact approved site once
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

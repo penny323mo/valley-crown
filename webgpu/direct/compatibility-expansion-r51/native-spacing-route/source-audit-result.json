@@ -1,0 +1,180 @@
+{
+  "checks": 23,
+  "assertions": [
+    "exact frontier_r50_timber_reserved_contacts_candidate.gd",
+    "exact frontier_r49_timber_native_traffic_candidate.gd",
+    "exact frontier_v19_civic_crossroads_timber_secure_composition_ai.gd",
+    "exact frontier_v15_civic_crossroads_product_preview_view.gd",
+    "exact frontier_v21_crossroads_webgpu_bridge.gd",
+    "exact frontier_v17_civic_crossroads_timber_match_checkpoint.gd",
+    "exact R50 target-native proof",
+    "R50 native strict gates passed",
+    "R50 real resource rates all seats",
+    "R50 real paid path complete",
+    "R50 physical native move exact",
+    "5 bounded hold samples retained",
+    "exact new model geometry controller identity",
+    "explicit four only fresh seed1",
+    "actual native view inherits existing art/controls",
+    "no legacy storage via view",
+    "new host/protocol not old",
+    "no native draw lease",
+    "strict current actor/site footprint",
+    "genuine parent native input, no direct mutation",
+    "new native proof actual paid callbacks and old gate rejection",
+    "old legacy scope remains exact",
+    "host fixtures pass and no install"
+  ],
+  "source_pins": {
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "283786c20696e735df6ca15d0574ba99d0855b2d484f7294677b269e2f16b848",
+    "frontier_r49_timber_native_traffic_candidate.gd": "5aacb7eb49b4c88c3bd7bebbbb5756077e69ecdf18eda968d533d50c706faa50",
+    "frontier_v19_civic_crossroads_timber_secure_composition_ai.gd": "a15bac73c5f4d1e38b2513ee3e03d63f574a1c43e2e789d6cd754c0af9ad3004",
+    "frontier_v15_civic_crossroads_product_preview_view.gd": "42e5db3d64f4b0a484cdb6edc4aea9488118a3091b26c701241431ef2d561815",
+    "frontier_v21_crossroads_webgpu_bridge.gd": "6a681ab5b95933798e414f7fc2e0cc111c83b106a14832aac9f203948c42065b",
+    "frontier_v17_civic_crossroads_timber_match_checkpoint.gd": "27767d3ef2d08cad297ef043ce502269a68fd6f694ccea203ec4c15cb01fd8b5"
+  },
+  "R50_native_proof_sha256": "0a6f0384cd21a7df2056e905a3444b03b67c85e476b6ca0ed1d746cfb2ccef72",
+  "R50_native_paid_path": {
+    "accepted": true,
+    "after": [
+      275,
+      232,
+      128
+    ],
+    "before": [
+      275,
+      302,
+      128
+    ],
+    "builder": 1,
+    "complete": true,
+    "move": {
+      "arrived": [
+        64,
+        2
+      ],
+      "from": [
+        68,
+        6
+      ],
+      "id": 37,
+      "target": [
+        64,
+        2
+      ]
+    },
+    "overlaps": [],
+    "site": 0,
+    "spawned": 37,
+    "training_accepted": true,
+    "unit_after": [
+      285,
+      256,
+      152
+    ],
+    "unit_before": [
+      315,
+      276,
+      152
+    ]
+  },
+  "R50_deposits": [
+    {
+      "baseline": [
+        168,
+        208,
+        104
+      ],
+      "candidate": [
+        160,
+        192,
+        104
+      ],
+      "new_bank": [
+        275,
+        302,
+        128
+      ],
+      "old_bank": [
+        283,
+        318,
+        128
+      ],
+      "seat": 0
+    },
+    {
+      "baseline": [
+        168,
+        208,
+        104
+      ],
+      "candidate": [
+        160,
+        192,
+        104
+      ],
+      "new_bank": [
+        275,
+        302,
+        128
+      ],
+      "old_bank": [
+        283,
+        318,
+        128
+      ],
+      "seat": 1
+    },
+    {
+      "baseline": [
+        168,
+        208,
+        104
+      ],
+      "candidate": [
+        160,
+        192,
+        104
+      ],
+      "new_bank": [
+        275,
+        302,
+        128
+      ],
+      "old_bank": [
+        283,
+        318,
+        128
+      ],
+      "seat": 2
+    },
+    {
+      "baseline": [
+        168,
+        208,
+        104
+      ],
+      "candidate": [
+        160,
+        192,
+        104
+      ],
+      "new_bank": [
+        275,
+        302,
+        128
+      ],
+      "old_bank": [
+        283,
+        318,
+        128
+      ],
+      "seat": 3
+    }
+  ],
+  "R50_hold_count": 5,
+  "R51_native_executed": false,
+  "R51_exported": false,
+  "R51_browser_executed": false,
+  "R51_host_installed": false
+}

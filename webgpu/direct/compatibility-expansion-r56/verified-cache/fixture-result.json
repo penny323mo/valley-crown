@@ -1,0 +1,30 @@
+{
+  "pass": true,
+  "passed": 22,
+  "total": 22,
+  "checks": [
+    "exact cold & warm verified bytes, one GET across new page",
+    "parallel same-page immutable coalescing, isolated buffers",
+    "cross-page lock coalesces same digest while storage works",
+    "different digest fetches overlap; budget writes still serialized",
+    "digest key survives versioned path but new digest forces new bytes",
+    "wrong SHA fails closed and never retries or persists",
+    "short bytes / no announced length rejected",
+    "oversized decoded stream fails before use",
+    "redirect/partial/non200 rejected",
+    "corrupt cache repaired once; corrupt bytes never served",
+    "corrupt cache and bad origin HOLD, no second fetch",
+    "bounded retention and save namespace untouched",
+    "unknown key preserved, persistent write disabled not broad deletion",
+    "quota failure page-local bytes retain and one origin",
+    "no storage/locks small memory fallback, large budget fail closed without retry",
+    "network failures and abort one attempt per digest",
+    "controller/insecure fail closed before origin, no unregister",
+    "metadata and unsafe paths cannot enter persistent cache",
+    "fresh JSON manifest always bypasses cache and checks exact digest",
+    "scope and conflicting size pins reject before network",
+    "detached engine exact verified-only hook; original implicit load and SW escape absent",
+    "detached route and boot distinct immutable filenames/SRI/metadata gate, no SW"
+  ],
+  "scope": "Node detached synthetic network/CacheStorage/Web Locks + exact staged source reads only; no browser, native, deployment or measured transfer savings"
+}

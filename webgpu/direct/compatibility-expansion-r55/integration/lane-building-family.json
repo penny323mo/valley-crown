@@ -1,0 +1,20 @@
+{
+  "name": "building-family",
+  "pins": {
+    "README.md": "a496144c9c0491c91000ad00b186e0f5b7c3386b65b4a48447838f1a7c913184",
+    "apply.py": "ead2321f4272b621209395e38fe5be04c960cd0922a17c12a213c74e12769d08",
+    "compatibility-parallel-mature-house-r55.mjs": "78816370f3ab2fec48dd18b0bdcbe1254b7929f42f66a64a620dd75d8926865d",
+    "fixture-result.json": "5a69e7624ce21db942b5a11cc8197e8fa079cb05c00df5f04c62769e4ff0b8e3",
+    "SHA256SUMS": "9badf5264b4033ba8e449871748e206229a38f4ef29e9ef8065ef5eb66dc9d6b"
+  },
+  "transforms": [
+    {
+      "target": "scene",
+      "file": "apply.py",
+      "function": "transform_scene"
+    }
+  ],
+  "add_files": {
+    "runtime/compatibility-parallel-mature-house-r55.mjs": "compatibility-parallel-mature-house-r55.mjs"
+  }
+}

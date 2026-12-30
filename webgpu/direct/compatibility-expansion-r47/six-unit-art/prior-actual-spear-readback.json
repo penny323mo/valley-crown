@@ -1,0 +1,107 @@
+{
+  "schema": "vc-r47-historical-six-stone-spear-baseline/1",
+  "scope": "Separate real historical R44 captured old actual actor and earlier raw native R39 actual actor row (not same tick). No R47 rendering. Source fixture separately samples earlier exact idle row.",
+  "rawR44ReceiptSHA256": "280c650de6db674e4df11b54d3c92b4258baa6a618f2762904f37c88f05105ea",
+  "actualPreviewImage": {
+    "path": "actual-r44-six-resource-ground.png",
+    "sha256": "ff49a4df02512eddc5ff079e5c6c3a41f0743afd1d6654f382aa6105f2a3d058",
+    "bytes": 389034,
+    "size": [
+      844,
+      390
+    ]
+  },
+  "actualCamera": {
+    "basis": [
+      [
+        0.707106709480286,
+        0,
+        0.707106828689575
+      ],
+      [
+        0.5,
+        0.707106828689575,
+        -0.499999910593033
+      ],
+      [
+        -0.500000059604645,
+        0.70710676908493,
+        0.499999970197678
+      ]
+    ],
+    "far": 360,
+    "focus": [
+      72.25,
+      0,
+      0
+    ],
+    "keep_aspect": 1,
+    "logical_rect": [
+      0,
+      0,
+      1168,
+      540
+    ],
+    "near": 0.0500000007450581,
+    "orthographic_size": 31,
+    "position": [
+      46.0870513916016,
+      37,
+      26.1629505157471
+    ]
+  },
+  "actualRenderTick": 116,
+  "actualRenderedOldActor": {
+    "id": "actor:8",
+    "key": "actor:spear:0",
+    "assetSha": "10dcae42c6db954836e04a70c06eaee579ff099d918fb42ed0cfa629f2eeb293",
+    "triangles": 8545,
+    "fullStaticBounds": false,
+    "fullRigidPieceBounds": false,
+    "fullPaddedTriangleSupport": false,
+    "actualNativePose": true,
+    "actualWorld": [
+      66.3000030517578,
+      0,
+      0
+    ],
+    "actualYaw": 0,
+    "actualViewportCenter": [
+      -0.12549353855090326,
+      -0.19193565239034582,
+      -0.7260680558095503
+    ],
+    "centerOnScreen": true
+  },
+  "historicNativePacketSHA256": "9f59e47da49fe636f460ee922427a606f72e733ae857e64df3a2c9de74a5b875",
+  "historicNativeActorRow": {
+    "cargo_amount": 0,
+    "cargo_material": -1,
+    "cell": [
+      78,
+      0
+    ],
+    "has_cargo": false,
+    "hp": 95.0,
+    "id": 8,
+    "kind": "spear",
+    "mode": "idle",
+    "seat": 0,
+    "selected": false,
+    "team": 0,
+    "visual": {
+      "clip": "idle",
+      "faction": "wardens",
+      "native_farmer": false,
+      "phase": 0.0,
+      "playing": true,
+      "speed": 1.0
+    },
+    "world": [
+      66.3000030517578,
+      0.0,
+      0.0
+    ],
+    "yaw": 0.0
+  }
+}

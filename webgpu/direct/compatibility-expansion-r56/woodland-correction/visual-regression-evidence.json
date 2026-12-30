@@ -1,0 +1,65 @@
+{
+  "old": {
+    "receiptSha": "04229b774b1d001a2671c7454d10659d491e60c4a74eab2100c9a7b67db76abf",
+    "nativeWorld": [
+      -14.4500007629395,
+      0,
+      -82.4456176757812
+    ],
+    "nativeYaw": 0,
+    "maskSignature": "37,-110;37,-111;37,-112;38,-110;38,-111;38,-112;38,-113;39,-110;39,-111;39,-112;39,-113;39,-114;40,-111;40,-112;40,-113;40,-114;41,-112;41,-113;41,-114",
+    "maskCells": 19,
+    "sourceProjectedXZBounds": [
+      -16.223578365560304,
+      -84.26411939625932,
+      -12.75683857030783,
+      -80.73361595287102
+    ],
+    "sourceProjectedXZSize": [
+      3.466739795252474,
+      3.530503443388298
+    ],
+    "triangles": 2562
+  },
+  "new": {
+    "receiptSha": "827a3da2ac1c465df3cc1588c497306ed295fb5783883293c1e374ac4d2d5b19",
+    "nativeWorld": [
+      -14.4500007629395,
+      0,
+      -82.4456176757812
+    ],
+    "nativeYaw": 0,
+    "maskSignature": "37,-110;37,-111;37,-112;38,-110;38,-111;38,-112;38,-113;39,-110;39,-111;39,-112;39,-113;39,-114;40,-111;40,-112;40,-113;40,-114;41,-112;41,-113;41,-114",
+    "maskCells": 19,
+    "sourceProjectedXZBounds": [
+      -15.996688321516555,
+      -83.92595118057613,
+      -13.020291385045917,
+      -81.19806047797344
+    ],
+    "sourceProjectedXZSize": [
+      2.9763969364706373,
+      2.727890702602693
+    ],
+    "triangles": 19678
+  },
+  "cropSources": [
+    {
+      "path": "r54-diagnostic-woodland-before-crop.png",
+      "sha256": "fe4fc77b8dd26592bc2329288c0db7a944ccb9d30f5ea25a8c70ed0fffbd8d15",
+      "actualPixels": [
+        200,
+        115
+      ]
+    },
+    {
+      "path": "r55-local-woodland-after-crop.png",
+      "sha256": "34dbf1867bccda6534592e44caf837967d23b69fdb47aeb07973ae5c93470d03",
+      "actualPixels": [
+        200,
+        115
+      ]
+    }
+  ],
+  "scope": "Actual native source footprint and real source crop identity, not automatically measured projected screen silhouette or render pixel coverage."
+}

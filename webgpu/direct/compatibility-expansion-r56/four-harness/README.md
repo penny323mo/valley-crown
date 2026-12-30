@@ -1,0 +1,19 @@
+# R56 corrected native 4P + genuine Three/HUD one-shot browser witness
+
+Source only until root executes. Exact private stage **1022** admitted files rehashed, receipt `5d657965e33d9f0f6bd8c2d0944a9a2eae4ad254872619f04484de615da2e4ba`, manifest `41514a82e5f586bf2ed2d87e542687f9d44f46194c28887b0b6bdfae3e345eca`. Newly admitted existing PCK `aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41` 58,338,500 B; original export hold preserved; separate post-export closure/native admission receipt `d9206d8513ab794d146a710cf7a274cea893d864afb6c7c8aed533d017eda106`, actual post-import native proof `dd061034f891ea5ab8220a6593234d644025feec0fdd4342fb2d03655e677a3a`. Distinct R53 source digest `f2f089536ee1d3813e9dd6de14c26132ed694dea202a086c9ed7205e1e334236`, true new protocol `vc-r53-spacing-three-render/1`, no old lineage/draw lease, 257-square exact native model.
+
+Run only once:
+
+```sh
+cd /tmp/vc-r56-prep/four-harness
+sha256sum -c SHA256SUMS
+timeout 450s python -B smoke_four.py /tmp/vc-r56-four-private-aaf880380c856951 /tmp/vc-r56-four-gameplay-smoke --stage-sha256 5d657965e33d9f0f6bd8c2d0944a9a2eae4ad254872619f04484de615da2e4ba --preview-timeout 180
+```
+
+Future runner verifies actual complete stage bytes, serves only exact stage paths at temporary loopback, blocks third-party network/service workers, requires actual exact single PCK/retained WASM/engine/boot/manifest transfers. One trusted native `NewSpacingFour` tap via actual visible canvas button readback, no callback injection, sample four distinct current visible native actor ticks and record any same-seat overlap. One trusted opt-in tap `#r56-three-toggle` only in exact fresh admitted native source. Actual first WebGL2 frame completion and subsequent increasing current exact Three display, no missing source, positive draw call receipt, displayed real sequence and camera, native canvas retained below overlay; old lease not used. If native renderer/source holds, do not rerun or force overlay. Native-only evidence remains separate.
+
+If a uniquely current isolated owned idle actor is witnessed across two real native ticks and actual displayed source mesh pose, no native HUD exclusion or nearby other actor/structure/stock, a single physical touchscreen selection is allowed. Require actual event-time pointer pair plus exact sent native world-tap request and matching accepted native reply/selected actor. No retry. No guessed open-ground movement: actual R56 readback does not expose terrain arrays. Optional subsequent single raw visible owned food or wood stock centre only when a proven selected idle empty worker, exact same stock row in native + displayed, admitted stock art, no competing actor or stock/structure/exclusion, appropriate physical hit; explicit native gather status/mode/accepted matching request only. No arrival, delivery, payment or route claim. Skip either action if no safe exact candidate; no optional action counted pass.
+
+One actual 1168×540 CSS viewport PNG at the end, either qualified actual Three screenshot (same session, camera, native/Three source stamps, measured actual framebuffer and same raster from both capture edges, bounded tick difference) or diagnostic unqualified native/Three real capture. The backing framebuffer may be much smaller than 1168×540 due **actual SwiftShader** software quality adaptation; never label this HD, R54 stone or phone GPU. R48 art is unchanged. No equivalent full world/historical image proof and no user control of viewport. Receipt separates native, renderer, trusted selection, raw stock order, visual pass; overall true only all independently proven. Exit 1 may contain meaningful independent pass/diagnostic evidence.
+
+Actual immutable stage rehash and 20/20 detached source/synthetic tests passed before browser. No browser, screenshot, native engine/export or release was executed by this lane.

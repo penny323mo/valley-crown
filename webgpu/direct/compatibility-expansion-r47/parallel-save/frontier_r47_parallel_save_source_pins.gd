@@ -1,0 +1,8 @@
+extends RefCounted
+## Build-time exact source fingerprint. Not authentication or proof of export.
+const SOURCE_BUNDLE_SHA256:="f9c4ccabcd20c5571d875214eed13d8da89b03e0d1bc7abab790aee4e62b8392"
+const MANIFEST_SHA256:="f409c27601949bf32303b4f949947f8433d7c911fa90f45a8225add3743b3557"
+const MODEL_SOURCE_SHA256:="18572f4dcf3b3efe8863e7cc7222e4db952cada2aaaa33f2f63d8da494bd138e"
+const CONTROLLER_SOURCE_SHA256:="b38621824b443088bfee2f6dfca6ff3af0f4668840e7f6ba935f775c5525aee7"
+const GEOMETRY_SOURCE_SHA256:="6c2a275dc31bc134e3f5302d21468b56d285dbeb2a63adfb5175e5bfeb3fa80a"
+const VIEW_SOURCE_SHA256:="454573c1fbed1d1eba1640ca97fc716541c8e74e01cccc1ee5a5266ce7c20a07"

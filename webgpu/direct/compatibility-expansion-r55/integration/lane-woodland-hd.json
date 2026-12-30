@@ -1,0 +1,58 @@
+{
+  "name": "woodland-hd",
+  "pins": {
+    "README.md": "92446e0c6cc8ee8219694fdf0df6d4322e4e0ab484cc989e37be44dda145ef17",
+    "source-manifest.json": "eae07c883f5d578a6fc044a70e4e5191693a0961b92cbf3bd9ff4c590d6bc71a",
+    "woodland-pins-r55.mjs": "47786c624b4be18883e5a9e1035f12695d2c2454e89d5a11e8836808e2d9d851",
+    "compatibility-parallel-woodland-r55.mjs": "e93be155bf7c5e1113eb9aee88b2343e264103f43832153aebd544c8f7f7c8d8",
+    "compatibility-parallel-resource-pigment-r55.mjs": "f89657d7d18731d5f8c8058acbc516f3428f5508217cc518f8747318407e3999",
+    "compatibility-parallel-contact-r55-woodland.mjs": "d8bcd48afbf9c9589f16a4b6ea112322fe1e85d55b5d73e81c7a838175d21b14",
+    "apply.py": "f83da0df076ff4e962327d76743b1d4d03ca39d33ee27999a6b0d304df73b7d7",
+    "fixture-result.json": "9da07f9b7659082918e26bc09099a84a12dcbbf48cec732625f310e58a7db8b0",
+    "stage_assets.py": "792f7f9d88b2084a0dfdcc690eb6e819bef6374407f314e727ffc879f618c11c",
+    "donor/norway-spruce-lod1.glb": "1a99b9b1d8c5307337c204e4db26cecaf6493e4c2e11f51f6254d822dd1e6d07",
+    "donor/scots-pine-lod1.glb": "9b6b04bd8c42f94abb5f6553106642eec808439ae2309846583b915c9b1c8d90",
+    "SHA256SUMS": "8083e35f54c4cf96a6d59444d5f03428a3b25bda3c6a8c54a99d888c394d75cb"
+  },
+  "transforms": [
+    {
+      "target": "scene",
+      "file": "apply.py",
+      "function": "transform_scene"
+    }
+  ],
+  "aux_transforms": [
+    {
+      "destination": "runtime/compatibility-parallel-contact-r55.mjs",
+      "file": "apply.py",
+      "function": "transform_contact"
+    }
+  ],
+  "add_files": {
+    "runtime/woodland-pins-r55.mjs": "woodland-pins-r55.mjs",
+    "runtime/compatibility-parallel-woodland-r55.mjs": "compatibility-parallel-woodland-r55.mjs",
+    "runtime/compatibility-parallel-resource-pigment-r55.mjs": "compatibility-parallel-resource-pigment-r55.mjs",
+    "runtime/compatibility-parallel-contact-r55-woodland.mjs": "compatibility-parallel-contact-r55-woodland.mjs",
+    "assets/woodland-hd-r55/norway-spruce-lod1.glb": "donor/norway-spruce-lod1.glb",
+    "assets/woodland-hd-r55/scots-pine-lod1.glb": "donor/scots-pine-lod1.glb",
+    "assets/woodland-hd-r55/SOURCE-CREDITS.json": "source-manifest.json"
+  },
+  "visual_assets": [
+    {
+      "destination": "assets/woodland-hd-r55/scots-pine-lod1.glb",
+      "sha256": "9b6b04bd8c42f94abb5f6553106642eec808439ae2309846583b915c9b1c8d90",
+      "bytes": 1901988,
+      "source_model": "pine-mature",
+      "source_manifest": "source-manifest.json",
+      "embedded_material_dimensions_verified_offline": true
+    },
+    {
+      "destination": "assets/woodland-hd-r55/norway-spruce-lod1.glb",
+      "sha256": "1a99b9b1d8c5307337c204e4db26cecaf6493e4c2e11f51f6254d822dd1e6d07",
+      "bytes": 1837856,
+      "source_model": "spruce-mature",
+      "source_manifest": "source-manifest.json",
+      "embedded_material_dimensions_verified_offline": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "vc-r53-parallel-terrain-detached-compose/1",
+  "scope": "Exact source-only R48 private parallel variant; no browser, native, export, stage or deployment",
+  "base_source_pins": {
+    "runtime/compatibility-parallel-scene-r48-masonry.mjs": "5f71de5a97185a7c4f34c21bf2608cc046d110fd5c43e3e7209e01153114e04a",
+    "runtime/parallel-ground-r46.mjs": "bf0ad3ed22fcf3225715cb5555d7520909f3b0dc0e6e6073197ea83371d82455",
+    "runtime/compatibility-parallel-authority-r46.mjs": "02317e05ed68a92fba2926bf41e275cd8139344e6fca4645699a1fc698ec48ac",
+    "runtime/compatibility-six-art-r41.mjs": "f1b5a69588522ddeec2fc9481374b1bafd2aba85cf35ffd59c769b0a96a13498",
+    "runtime/compatibility-r20-native-ground-cache.mjs": "e26a6c135c4853a7e880ea5dba84511cac0f2fe4f7d500d75e773d54133c8b9c",
+    "parallel-pilot-manifest-r46.json": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3"
+  },
+  "manifest_unchanged": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+  "native_pack_sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b",
+  "source_module": "parallel-ground-r53.mjs",
+  "combined_parent_use": "apply transform_scene to combined text with independent keep edits and stage new module in separate runtime. Bounded scene-local appearance cache reset with native world. Marker renderer.actualR41SixArt.ground.actualR53ParallelGround. Keep existing host/boot/authority, new route/version owned by parent.",
+  "reference_scene_not_shared_stage": true,
+  "new_files": {
+    "parallel-ground-r53.mjs": {
+      "sha256": "ac3d4ab1fd4045fa680bf8bdcc489b40324bc106cf7be877d6fadc2f88644533",
+      "bytes": 11358
+    },
+    "compatibility-parallel-scene-r53-terrain.mjs": {
+      "sha256": "0a6ffdd72ab1744b039ab775e65237c66dfc41e14745a4871a73334d263c70b5",
+      "bytes": 28749
+    },
+    "independent-terrain.patch": {
+      "sha256": "a0cdfd52c48f13ac33c1ad9a73d9f81ca68bf1d25323fe47d37074d4be6ec049",
+      "bytes": 3783
+    }
+  },
+  "base_unchanged": true
+}

@@ -1,0 +1,125 @@
+{
+  "baseline_overlap_tick13": true,
+  "candidate_overlap_tick13": false,
+  "candidate_owned_overlap_count": 0,
+  "candidate_owned_overlap_examples": [],
+  "candidate_pair_overlap_opening": false,
+  "deposits": [
+    {
+      "baseline": [
+        168,
+        208,
+        104
+      ],
+      "candidate": [
+        104,
+        200,
+        104
+      ],
+      "new_bank": [
+        219,
+        310,
+        128
+      ],
+      "old_bank": [
+        283,
+        318,
+        128
+      ],
+      "seat": 0
+    },
+    {
+      "baseline": [
+        168,
+        208,
+        104
+      ],
+      "candidate": [
+        104,
+        200,
+        104
+      ],
+      "new_bank": [
+        219,
+        310,
+        128
+      ],
+      "old_bank": [
+        283,
+        318,
+        128
+      ],
+      "seat": 1
+    },
+    {
+      "baseline": [
+        168,
+        208,
+        104
+      ],
+      "candidate": [
+        104,
+        200,
+        104
+      ],
+      "new_bank": [
+        219,
+        310,
+        128
+      ],
+      "old_bank": [
+        283,
+        318,
+        128
+      ],
+      "seat": 2
+    },
+    {
+      "baseline": [
+        168,
+        208,
+        104
+      ],
+      "candidate": [
+        104,
+        200,
+        104
+      ],
+      "new_bank": [
+        219,
+        310,
+        128
+      ],
+      "old_bank": [
+        283,
+        318,
+        128
+      ],
+      "seat": 3
+    }
+  ],
+  "failures": [
+    "retain at least 70% opening 600-tick deposits by seat and stock kind",
+    "retain at least 70% opening 600-tick deposits by seat and stock kind",
+    "retain at least 70% opening 600-tick deposits by seat and stock kind",
+    "retain at least 70% opening 600-tick deposits by seat and stock kind"
+  ],
+  "native_traffic_mode_counters": {
+    "gather/blocked": 2476,
+    "gather/hold": 16,
+    "gather/rejoin": 216,
+    "gather/same_stock_contact": 4,
+    "gather/step": 5572
+  },
+  "paid_path": {},
+  "schema": "vc-r49-native-traffic-actual-partial/1",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "process_exit": 1,
+  "wall_seconds": 16.72,
+  "scope": "One actual isolated target-native proof exact baseline overlap reproduced and candidate zero own-seat overlap through600 ticks; failed food throughput all seats (104 vs168, 61.9% <70% minimum), no paid-path exercise. Do not claim fixed native game or activate. Raw actual early route/step traces retained.",
+  "run_log_sha256": "32ba24884785c3402c486af57774f4e426cc126cdb172cff3c6112d5a77b2831",
+  "raw_bytes": 279018,
+  "first20_route_rows": 20,
+  "first20_step_events_count": 324,
+  "pass": false
+}

@@ -1,0 +1,169 @@
+{
+  "scope": "Node CPU parse using exact source geometry; mock textures only, no browser or Godot",
+  "sourceSha": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+  "checks": {
+    "reject_wrong_source_before_changes": true,
+    "exact_geometry_position_index_normals_unchanged": true,
+    "uv_scaled_only_two_materials_and_pbr_channels_shared": true,
+    "static_never_claims_runtime_decoding_or_native_mutation": true
+  },
+  "proof": {
+    "profile": "r48-parallel-keep-original-uv-photo-masonry/1",
+    "applied": true,
+    "sourceSha": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+    "sourceTriangles": 8570,
+    "sourcePrimitives": 23,
+    "actualReboundMaterialRows": [
+      {
+        "material": "Stone",
+        "triangles": 4264,
+        "vertices": 5868,
+        "uvScale": 0.38,
+        "originalUVBounds": [
+          -2.665975332260132,
+          -7.448010444641113,
+          2.665975332260132,
+          2.6659812927246094
+        ],
+        "scaledUVBounds": [
+          -1.01307062625885,
+          -2.830243968963623,
+          1.01307062625885,
+          1.0130728912353515
+        ],
+        "nativeMetresUnchanged": true,
+        "previousMaterialLinear": [
+          1,
+          1,
+          1
+        ],
+        "materialLinear": [
+          1.32,
+          1.45,
+          1.62
+        ],
+        "normalStrength": 0.82,
+        "aoIntensity": 0.62,
+        "roughnessFactor": 1,
+        "metalnessFactor": 0,
+        "originalMapReplaced": true,
+        "actualSourceMaps": {
+          "map": "1f23f1c2579db66f7ab6fe2761a386088d6d08a3be14658291c16bbd3e2674d1",
+          "normalMap": "116100efedc8f990668d3cfae1a333f1abe7ec6db320ffa9ac480572a03d156f",
+          "roughnessMap": "4cfe98a10168a9dc121314606226bc040fd6e2b307c28d0913f209fa62604a9d",
+          "aoMap": "4cfe98a10168a9dc121314606226bc040fd6e2b307c28d0913f209fa62604a9d"
+        },
+        "sharedARMChannels": {
+          "ao": "R",
+          "roughness": "G",
+          "metalness": "unused B (stone deliberately nonmetal)"
+        }
+      },
+      {
+        "material": "Stone_Trim",
+        "triangles": 1361,
+        "vertices": 1746,
+        "uvScale": 0.24,
+        "originalUVBounds": [
+          -3.242677688598633,
+          -7.675000190734863,
+          3.242677688598633,
+          3.242677688598633
+        ],
+        "scaledUVBounds": [
+          -0.7782426452636718,
+          -1.8420000457763672,
+          0.7782426452636718,
+          0.7782426452636718
+        ],
+        "nativeMetresUnchanged": true,
+        "previousMaterialLinear": [
+          1,
+          1,
+          1
+        ],
+        "materialLinear": [
+          1.62,
+          1.73,
+          1.9
+        ],
+        "normalStrength": 0.68,
+        "aoIntensity": 0.48,
+        "roughnessFactor": 1,
+        "metalnessFactor": 0,
+        "originalMapReplaced": true,
+        "actualSourceMaps": {
+          "map": "1f23f1c2579db66f7ab6fe2761a386088d6d08a3be14658291c16bbd3e2674d1",
+          "normalMap": "116100efedc8f990668d3cfae1a333f1abe7ec6db320ffa9ac480572a03d156f",
+          "roughnessMap": "4cfe98a10168a9dc121314606226bc040fd6e2b307c28d0913f209fa62604a9d",
+          "aoMap": "4cfe98a10168a9dc121314606226bc040fd6e2b307c28d0913f209fa62604a9d"
+        },
+        "sharedARMChannels": {
+          "ao": "R",
+          "roughness": "G",
+          "metalness": "unused B (stone deliberately nonmetal)"
+        }
+      }
+    ],
+    "actualReboundTriangles": 5625,
+    "actualReboundVertices": 7614,
+    "actualRetainedOtherPrimitiveRows": 21,
+    "originalMapsDecodedBeforeRemap": true,
+    "originalPositionNormalIndexAndTransformUnchanged": true,
+    "existingUVTopologyUnchanged": true,
+    "uvDensityChanged": true,
+    "teamBannerTintUnchanged": true,
+    "sourceGeometryUnchanged": true,
+    "nativeFitUnchanged": true,
+    "nativeMutation": false,
+    "addedGeometry": 0,
+    "addedTriangles": 0,
+    "addedDrawCalls": 0,
+    "actualDrawCallsNotMeasured": true,
+    "distinctNewTextureObjects": 3,
+    "sharedTextureBytes": 257695,
+    "actualTextureBindings": [
+      {
+        "kind": "diffuse",
+        "file": "fort-masonry-r48/modular_fort_01_wall_diff_1k.jpg",
+        "bytes": 89095,
+        "sha256": "1f23f1c2579db66f7ab6fe2761a386088d6d08a3be14658291c16bbd3e2674d1",
+        "color": true,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "kind": "normal",
+        "file": "fort-masonry-r48/modular_fort_01_wall_nor_gl_1k.jpg",
+        "bytes": 97986,
+        "sha256": "116100efedc8f990668d3cfae1a333f1abe7ec6db320ffa9ac480572a03d156f",
+        "color": false,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "kind": "arm",
+        "file": "fort-masonry-r48/modular_fort_01_wall_arm_1k.jpg",
+        "bytes": 70614,
+        "sha256": "4cfe98a10168a9dc121314606226bc040fd6e2b307c28d0913f209fa62604a9d",
+        "color": false,
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "sameOriginVerifiedAtRuntime": false,
+    "actualRuntimeDecoded": false,
+    "sourceAuthorship": {
+      "creator": "Rico Cilliers / Poly Haven",
+      "asset": "Modular Fort 01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/modular_fort_01",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "repositorySource": "rebuild/art/fort/FORT_CURTAIN_BASTION_PROVENANCE.json",
+      "repositorySourceSha": "581dc2f9992b39ed8454c1ec5d3553372896651091043433b0532760bcb74911",
+      "existingNotice": "assets/ash/notices/art__ASSET-CREDITS.md",
+      "existingNoticeSha": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e"
+    },
+    "scope": "exact original compound decoded, two photo material overrides only; renderer/pixels not independently proven by template preparation"
+  }
+}

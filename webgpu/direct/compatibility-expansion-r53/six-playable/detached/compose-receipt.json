@@ -1,0 +1,34 @@
+{
+  "schema": "vc-r53-parallel-context-compose/1",
+  "prior_stage_sha256": "204d6ad73e9a72cb204a83bce880d1a76a9b44015c198a3de46d470579930de5",
+  "native_pack_unchanged": {
+    "bytes": 58390640,
+    "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+    "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+  },
+  "native_manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+  "route": "frontier-six-r53-parallel-context-pilot.html",
+  "new_files": {
+    "runtime/compatibility-parallel-context-r53.mjs": {
+      "bytes": 7799,
+      "sha256": "668985e32a9b7f703fc22575fff5b43e02ecb901436881710129cbcad4205f52"
+    },
+    "runtime/compatibility-parallel-interaction-r53.mjs": {
+      "bytes": 20250,
+      "sha256": "d162f5a9a2948b5feedf044a79382ba96d0a2bd506357838abee688d246b08dc"
+    },
+    "runtime/compatibility-parallel-host-r53-context.mjs": {
+      "bytes": 16972,
+      "sha256": "0517ac5f8acf36826d7525efe5629848495bcb6e1035c58dc3903d82bc11a27d"
+    },
+    "runtime/boot_verified_parallel_r53_context.mjs": {
+      "bytes": 3280,
+      "sha256": "cc45a9a41f5a402fb07a2b569f48d4ab371562e0f568a9ce7f9d9f23ad16e922"
+    },
+    "frontier-six-r53-parallel-context-pilot.html": {
+      "bytes": 6171,
+      "sha256": "88e3534f2eeb4ff3b6e8df0c1f65aa4429f34dcf6f7a3e01c27611414cc6d2af"
+    }
+  },
+  "scope": "detached source only, not browser/native command or public proof"
+}

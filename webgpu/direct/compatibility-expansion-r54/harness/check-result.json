@@ -1,0 +1,24 @@
+{
+  "pass": true,
+  "passed": 16,
+  "total": 16,
+  "scope": "read-only exact actual staged source and old genuine baseline rehash plus synthetic gate tests only; no actual new browser, rendered scene, image, or deployment",
+  "checks": {
+    "real stage rehash 19 additions / seven 2K originals": true,
+    "real baseline exact rehash": true,
+    "synthetic qualified native frame and art": true,
+    "synthetic exact bracket": true,
+    "synthetic matched true camera/keep position/different raster": true,
+    "reject downscaled actual render": true,
+    "reject mislabelled hardware": true,
+    "reject downgraded decoded ground": true,
+    "reject unbound ground": true,
+    "reject mismatched ground consumer": true,
+    "reject material source mismatch": true,
+    "reject fallback hall": true,
+    "reject fabricated fog/terrain": true,
+    "reject changed camera": true,
+    "hall-only partial not full": true,
+    "one direct trusted title and one capture call in runner": true
+  }
+}

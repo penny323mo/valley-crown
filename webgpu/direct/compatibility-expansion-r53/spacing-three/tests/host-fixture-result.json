@@ -1,0 +1,33 @@
+{
+  "schema": "vc-r53-source-detached-fixture/1",
+  "synthetic_only": true,
+  "actual_browser": false,
+  "actual_native": false,
+  "passed": 24,
+  "tests": [
+    "new strict frame accepts typed arrays, not admitted for rendering",
+    "native-only or forged host cannot activate",
+    "inactive actual frame",
+    "old R180 wire",
+    "old R51 native wire without new actual art",
+    "old lineages cannot be aliased",
+    "false new model",
+    "false geometry",
+    "forged art identity",
+    "old draw lease",
+    "canvas disabled",
+    "hidden entity",
+    "actor pose not logical cell",
+    "hidden traffic data",
+    "duplicate actor rows",
+    "selected unknown actor",
+    "old save command",
+    "hidden terrain",
+    "native crop count wrong",
+    "hide gate texture outside native mask",
+    "road pixels outside native artery",
+    "native crop hidden design",
+    "hidden settlement road",
+    "terrain source unavailable retained native, no renderer admission"
+  ]
+}

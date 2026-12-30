@@ -1,0 +1,336 @@
+{
+  "schema": "vc-r54-private-parallel-integrated-hd-stage/1",
+  "private": true,
+  "public": false,
+  "browser": false,
+  "new_native_export": false,
+  "route": "frontier-six-r54-parallel-hq-pilot.html",
+  "native_pack": {
+    "bytes": 58390640,
+    "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+    "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+  },
+  "native_manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+  "native_identity_unchanged": true,
+  "prior_stage_sha256": "204d6ad73e9a72cb204a83bce880d1a76a9b44015c198a3de46d470579930de5",
+  "base_manifest_sha256": "93bf3b58d5bb594ec6b3f5a7f44014028d86b7d586adcab6f93087154f24cb5e",
+  "inherited_file_count": 1608,
+  "inherited_hardlink_verified": true,
+  "added": {
+    "runtime/compatibility-parallel-scene-r54-hq.mjs": {
+      "bytes": 34556,
+      "sha256": "08452536507346a10e6e46cd9007ecf2ca8bf4afe2a3028214461c9b662d103a"
+    },
+    "runtime/compatibility-parallel-host-r54-hq.mjs": {
+      "bytes": 16967,
+      "sha256": "933640c18b1919631052a48c2581fe2712e7e74006757bf531c40d961583dffc"
+    },
+    "runtime/boot_verified_parallel_r54_hq.mjs": {
+      "bytes": 3275,
+      "sha256": "a4bd1fc50ad79761acd3f3fc25c2afb9eccfd21b2f970dec31df187bcab8a37e"
+    },
+    "frontier-six-r54-parallel-hq-pilot.html": {
+      "bytes": 6180,
+      "sha256": "faa6e54bec767104ffb75d331872a70df30ee7a75d0866d57caea9491ed903b4"
+    },
+    "runtime/compatibility-parallel-context-r53.mjs": {
+      "bytes": 7799,
+      "sha256": "668985e32a9b7f703fc22575fff5b43e02ecb901436881710129cbcad4205f52"
+    },
+    "runtime/compatibility-parallel-interaction-r53.mjs": {
+      "bytes": 20250,
+      "sha256": "d162f5a9a2948b5feedf044a79382ba96d0a2bd506357838abee688d246b08dc"
+    },
+    "runtime/compatibility-parallel-warden-hall-r53.mjs": {
+      "bytes": 12886,
+      "sha256": "c030648a6f3807f73478d06382cb074209736f43294a30b03ea19996ac224444"
+    },
+    "runtime/parallel-ground-r53.mjs": {
+      "bytes": 11358,
+      "sha256": "ac3d4ab1fd4045fa680bf8bdcc489b40324bc106cf7be877d6fadc2f88644533"
+    },
+    "runtime/parallel-hardware-lighting-r54.mjs": {
+      "bytes": 4680,
+      "sha256": "468e1bc62103329f5bc0639de07c3d8d8d7a57564a819520316e8f9b4e1699c8"
+    },
+    "runtime/hd-material-sources-r54.mjs": {
+      "bytes": 4631,
+      "sha256": "1b3772ee8833f5132721dc46cede0bacfaec18f33929bdbe477b4dc29be21bed"
+    },
+    "runtime/hd-runtime-pins-r54.mjs": {
+      "bytes": 9887,
+      "sha256": "2ee1ffd530c7517bed6371b976de736735335acd4077340d7bc61e8920de8910"
+    },
+    "assets/hd-material-r54/SOURCE-CREDITS.json": {
+      "bytes": 6155,
+      "sha256": "28db8212a879ec7efbe41c8cbb473f64af3b5e58de59337c3dad3757a366ba0d"
+    },
+    "assets/hd-material-r54/modular_fort_01_wall_diff_2k.jpg": {
+      "bytes": 3768092,
+      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041"
+    },
+    "assets/hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg": {
+      "bytes": 4606374,
+      "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f"
+    },
+    "assets/hd-material-r54/modular_fort_01_wall_arm_2k.jpg": {
+      "bytes": 3485850,
+      "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de"
+    },
+    "assets/hd-material-r54/leafy_grass_diff_2k.jpg": {
+      "bytes": 4766204,
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+    },
+    "assets/hd-material-r54/grass_path_2_diff_2k.jpg": {
+      "bytes": 2788295,
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+    },
+    "assets/hd-material-r54/leafy_grass_nor_gl_2k.jpg": {
+      "bytes": 6047262,
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"
+    },
+    "assets/hd-material-r54/grass_path_2_nor_gl_2k.jpg": {
+      "bytes": 2506245,
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+    }
+  },
+  "source_ledger": {
+    "keep": {
+      "apply.py": {
+        "bytes": 10710,
+        "sha256": "6ffc23b2981a8b7a699e0891c7b4f45257a60f58c37b69900f68dcc852dcb9ff"
+      },
+      "compatibility-parallel-warden-hall-r53.mjs": {
+        "bytes": 12886,
+        "sha256": "c030648a6f3807f73478d06382cb074209736f43294a30b03ea19996ac224444"
+      }
+    },
+    "terrain": {
+      "apply.py": {
+        "bytes": 4803,
+        "sha256": "ca6628c5f589bedb668e8341baf53f4ce50a52ba8c4dee6c9f47a57f396d1113"
+      },
+      "parallel-ground-r53.mjs": {
+        "bytes": 11358,
+        "sha256": "ac3d4ab1fd4045fa680bf8bdcc489b40324bc106cf7be877d6fadc2f88644533"
+      },
+      "compose-receipt.json": {
+        "bytes": 2015,
+        "sha256": "59fdeba93dfe1f83810227763d7fe772e6501990e5b236c1b762a20345884de6"
+      }
+    },
+    "lighting": {
+      "apply.py": {
+        "bytes": 1611,
+        "sha256": "921cc7bb1462432a0aaefca77285a728cbb233c4b547bc8f48f033eace665692"
+      },
+      "parallel-hardware-lighting-r54.mjs": {
+        "bytes": 4680,
+        "sha256": "468e1bc62103329f5bc0639de07c3d8d8d7a57564a819520316e8f9b4e1699c8"
+      }
+    },
+    "context": {
+      "detached/compose-receipt.json": {
+        "bytes": 1491,
+        "sha256": "da63629fb0464caa19f418b49b697de284f670b21c6d8a0cbb815e7dfdcc6ceb"
+      },
+      "detached/runtime/compatibility-parallel-context-r53.mjs": {
+        "bytes": 7799,
+        "sha256": "668985e32a9b7f703fc22575fff5b43e02ecb901436881710129cbcad4205f52"
+      },
+      "detached/runtime/compatibility-parallel-interaction-r53.mjs": {
+        "bytes": 20250,
+        "sha256": "d162f5a9a2948b5feedf044a79382ba96d0a2bd506357838abee688d246b08dc"
+      },
+      "detached/runtime/compatibility-parallel-host-r53-context.mjs": {
+        "bytes": 16972,
+        "sha256": "0517ac5f8acf36826d7525efe5629848495bcb6e1035c58dc3903d82bc11a27d"
+      },
+      "detached/runtime/boot_verified_parallel_r53_context.mjs": {
+        "bytes": 3280,
+        "sha256": "cc45a9a41f5a402fb07a2b569f48d4ab371562e0f568a9ce7f9d9f23ad16e922"
+      },
+      "detached/frontier-six-r53-parallel-context-pilot.html": {
+        "bytes": 6171,
+        "sha256": "88e3534f2eeb4ff3b6e8df0c1f65aa4429f34dcf6f7a3e01c27611414cc6d2af"
+      }
+    },
+    "hd": {
+      "stage_assets.py": {
+        "bytes": 2005,
+        "sha256": "bd5e2a4f16bcafc4751d97455d089f96074b1a01145e3f8c1b0eddbad0201855"
+      },
+      "hd-material-sources-r54.mjs": {
+        "bytes": 4631,
+        "sha256": "1b3772ee8833f5132721dc46cede0bacfaec18f33929bdbe477b4dc29be21bed"
+      },
+      "hd-runtime-pins-r54.mjs": {
+        "bytes": 9887,
+        "sha256": "2ee1ffd530c7517bed6371b976de736735335acd4077340d7bc61e8920de8910"
+      },
+      "hd-source-manifest-r54.json": {
+        "bytes": 15115,
+        "sha256": "5316db5698127896b72240f0705269b80ef534e1e53d68b6c2a30c414a1d3261"
+      }
+    }
+  },
+  "hd_source_manifest_sha256": "5316db5698127896b72240f0705269b80ef534e1e53d68b6c2a30c414a1d3261",
+  "hd_assets": [
+    {
+      "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+      "bytes": 3768092,
+      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+      "width": 2048,
+      "height": 2048,
+      "color": true,
+      "encoding": "image/jpeg",
+      "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "derived": false,
+      "role": "fort_wall_diff",
+      "source_asset": "modular_fort_01",
+      "creator": "Rico Cilliers",
+      "official_asset": "https://polyhaven.com/a/modular_fort_01",
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg"
+    },
+    {
+      "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+      "bytes": 4606374,
+      "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+      "width": 2048,
+      "height": 2048,
+      "color": false,
+      "encoding": "image/jpeg",
+      "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "derived": false,
+      "role": "fort_wall_normal",
+      "source_asset": "modular_fort_01",
+      "creator": "Rico Cilliers",
+      "official_asset": "https://polyhaven.com/a/modular_fort_01",
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg"
+    },
+    {
+      "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+      "bytes": 3485850,
+      "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+      "width": 2048,
+      "height": 2048,
+      "color": false,
+      "encoding": "image/jpeg",
+      "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "derived": false,
+      "role": "fort_wall_arm",
+      "source_asset": "modular_fort_01",
+      "creator": "Rico Cilliers",
+      "official_asset": "https://polyhaven.com/a/modular_fort_01",
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg"
+    },
+    {
+      "file": "hd-material-r54/leafy_grass_diff_2k.jpg",
+      "bytes": 4766204,
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "width": 2048,
+      "height": 2048,
+      "color": true,
+      "encoding": "image/jpeg",
+      "officialSha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "derived": false,
+      "role": "meadow_diff",
+      "source_asset": "leafy_grass",
+      "creator": "Charlotte Baglioni",
+      "official_asset": "https://polyhaven.com/a/leafy_grass",
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_diff_2k.jpg"
+    },
+    {
+      "file": "hd-material-r54/grass_path_2_diff_2k.jpg",
+      "bytes": 2788295,
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "width": 2048,
+      "height": 2048,
+      "color": true,
+      "encoding": "image/jpeg",
+      "officialSha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "derived": false,
+      "role": "earth_diff",
+      "source_asset": "grass_path_2",
+      "creator": "Rob Tuytel",
+      "official_asset": "https://polyhaven.com/a/grass_path_2",
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_diff_2k.jpg"
+    },
+    {
+      "file": "hd-material-r54/leafy_grass_nor_gl_2k.jpg",
+      "bytes": 6047262,
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "width": 2048,
+      "height": 2048,
+      "color": false,
+      "encoding": "image/jpeg",
+      "officialSha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "derived": false,
+      "role": "meadow_normal",
+      "source_asset": "leafy_grass",
+      "creator": "Charlotte Baglioni",
+      "official_asset": "https://polyhaven.com/a/leafy_grass",
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_nor_gl_2k.jpg"
+    },
+    {
+      "file": "hd-material-r54/grass_path_2_nor_gl_2k.jpg",
+      "bytes": 2506245,
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "width": 2048,
+      "height": 2048,
+      "color": false,
+      "encoding": "image/jpeg",
+      "officialSha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "derived": false,
+      "role": "earth_normal",
+      "source_asset": "grass_path_2",
+      "creator": "Rob Tuytel",
+      "official_asset": "https://polyhaven.com/a/grass_path_2",
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_nor_gl_2k.jpg"
+    }
+  ],
+  "hd_transfer_bytes": 27968322,
+  "premise": "Actual source-byte, dimension, authored geometry and native fit gates; no R54 browser/game/phone/performance qualification yet. Software path remains no physical shadow map. Detailed hall and HD set may retain explicit fallback if unadmitted. Native pack unchanged and authority owns all simulation."
+}

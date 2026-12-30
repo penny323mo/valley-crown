@@ -1,0 +1,250 @@
+{
+  "browser": false,
+  "elapsed_seconds": 24.732,
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "error": null,
+  "export": false,
+  "fresh_xdg_files": [
+    "godot/app_userdata/Valley Crown Rebuild/logs/godot.log"
+  ],
+  "log_marker": "R55_SPACING_THREE_NATIVE_PROOF ",
+  "model_source_sha256": "283786c20696e735df6ca15d0574ba99d0855b2d484f7294677b269e2f16b848",
+  "native_run": true,
+  "pass": true,
+  "process_exit": 0,
+  "route": {
+    "cargo": {
+      "cargo": 8,
+      "cell": [
+        66,
+        4
+      ],
+      "id": 3,
+      "material": 1,
+      "tick": 34
+    },
+    "construction_stage": {
+      "actual_kind": "barracks",
+      "actual_owner": 0,
+      "actual_team": 0,
+      "basis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "construction_progress": {
+        "basis": "actual_paid_work_milestone",
+        "phase": 0,
+        "phase_count": 4,
+        "schema": "vc-current-native-construction-progress/1"
+      },
+      "form": "own_native_stage",
+      "legacy_pad": false,
+      "native_footprint_cells": 21,
+      "native_halted": false,
+      "native_layer_triangles": [
+        84,
+        288,
+        72
+      ],
+      "native_mesh_class": "null",
+      "origin": [
+        60.3500022888184,
+        0.0949999988079071,
+        -7.65000009536743
+      ],
+      "schema": "vc-current-native-site-construction-presentation/2",
+      "site_id": 3,
+      "source_factory_git_blob": "e33037c8eeeb2a118b55edbd38b82c8418884d0d"
+    },
+    "failures": [],
+    "mount": {
+      "bound_controller": true,
+      "controller": true,
+      "entry": true,
+      "error": "",
+      "grand_controls": true,
+      "no_legacy_save_button": true,
+      "pause_mount": true,
+      "precinct": true,
+      "rebuild": true,
+      "storehouse": true,
+      "view_scope": true
+    },
+    "move": {
+      "actual": [
+        66,
+        -11
+      ],
+      "from": [
+        71,
+        -6
+      ],
+      "goal": [
+        66,
+        -11
+      ],
+      "owned_overlap_ticks": 0
+    },
+    "opening": {
+      "actors": 18,
+      "camera": 31.0,
+      "keeps": 2,
+      "map_violations": 0,
+      "stocks": 20,
+      "tick": 1,
+      "wire_bytes": 850404
+    },
+    "opening_art": {
+      "actual_source_shader": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+      "channel_sha256": {
+        "authority": "d0688ec82585d6a720d8362e7949381193726b810e34a6b9bce30318c428152f",
+        "court": "55954b28b26e3a5ac48d0c20a14c54030846e7bbd061769323e3e752ecb53beb",
+        "design": "309a263b627b3481a351048f2bcc2be2192bac8277844c26d1bfc0cf76f798f7",
+        "road": "4a7df41cb6e5bf38a20129879e8c274280cd00b0ac1d1c30ce7c326c60ac6e42"
+      },
+      "current": 2674,
+      "entity_errors": 0,
+      "gate": 15,
+      "keep_rows": 2,
+      "origin": [
+        33,
+        -33
+      ],
+      "paid": 231,
+      "reserved": 234,
+      "size": [
+        67,
+        67
+      ],
+      "stock_rows": {
+        "0": 4,
+        "1": 12,
+        "2": 4
+      },
+      "terrain_errors": 0,
+      "tick": 1
+    },
+    "paid": {
+      "after": [
+        115,
+        40,
+        24
+      ],
+      "before": [
+        115,
+        110,
+        24
+      ],
+      "builder": 1,
+      "end_tick": 274,
+      "owned_overlap_ticks": 0,
+      "plot": [
+        71,
+        -9
+      ],
+      "site": 3,
+      "spawned": 37,
+      "train_before": [
+        147,
+        104,
+        56
+      ]
+    },
+    "paid_complete_art": {
+      "actual_source_shader": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+      "channel_sha256": {
+        "authority": "4ca19b54b4816a96ee3a7048d9488e9c53280f14441f4b527ca71222fb84447e",
+        "court": "261d9c75e4092e75c76a9f5b5542b79c3560b321133a75bb63fc7a9b444b771d",
+        "design": "8ce1971de7e19c78957fa4f439bc45d9fcc35f7eba1608c755f4b193944afccc",
+        "road": "ed9ca1f8de05f8af53ecf4e281c55451077b23119584ab8d26ef8bd55e71ef3c"
+      },
+      "current": 2894,
+      "entity_errors": 0,
+      "gate": 15,
+      "keep_rows": 2,
+      "origin": [
+        24,
+        -42
+      ],
+      "paid": 252,
+      "reserved": 261,
+      "size": [
+        85,
+        85
+      ],
+      "stock_rows": {
+        "0": 4,
+        "1": 12,
+        "2": 4
+      },
+      "terrain_errors": 0,
+      "tick": 214
+    },
+    "paid_start_art": {
+      "actual_source_shader": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+      "channel_sha256": {
+        "authority": "cc3b10b316fb4effa5ac9b101b5c61f8c2bc5c67153b33e3492e713259c3c1da",
+        "court": "5c6ee44309ab31c007fe80c2e9c2e2132a00389e3206f4d8c4dad3b801c2a500",
+        "design": "25724e5f94b81615df74fac094c089573ea0bb5ecbaf71431291a3ed6a4d1dd5",
+        "road": "4cdb55a124f89ea184d70433d3d28f0580414f7ec2e8c95742e1d9ea69abf7d5"
+      },
+      "current": 2813,
+      "entity_errors": 0,
+      "gate": 15,
+      "keep_rows": 2,
+      "origin": [
+        24,
+        -42
+      ],
+      "paid": 231,
+      "reserved": 234,
+      "size": [
+        85,
+        85
+      ],
+      "stock_rows": {
+        "0": 4,
+        "1": 12,
+        "2": 4
+      },
+      "terrain_errors": 0,
+      "tick": 1
+    },
+    "pass": true,
+    "scope": "R55 actual integrated R53 artist route with R50 authority, real current art and paid native callbacks; no browser/export"
+  },
+  "run_log_sha256": "5099c9486b3ed075cdb253b0c789e45eb35f618e15f31895f5d58741f408f777",
+  "schema": "vc-r55-actual-spacing-three-native-qualification/1",
+  "source_patch": {
+    "frontier_r51_spacing_view.gd": "c0f7da101e0eed4b0b6d13c7b1767ebbde207977a0f2dcdcbcc345695ddbf78a",
+    "frontier_r53_spacing_artist_bridge.gd": "846180787aa12245b2f06be1d02de8d1e4bdee30062a35fcb1082d2312a794de",
+    "frontier_r53_spacing_current_terrain.gd": "f6efa600f7d705d2b1ffa58376b82bd59afb56c7eea0f5c06e64f01577c4dea9",
+    "frontier_r53_spacing_district_contact.gd": "de86eccc600e1180f71e006a0917ac6e82a8e74484400d37507c10b1ff285190",
+    "frontier_r53_spacing_gate_forecourt.gd": "051762f1ba07e934eece50489df5a242d724a5fb703ffac7b7165bbf6316c26e",
+    "proof_r55_spacing_three_native.gd": "9ce4c2613afd7e3cff0b7b29668a985b5ebabcf72ed3beb5fc89785c60b4fcd6"
+  },
+  "target_imports": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "target_receipt_sha256": "6df903d0ec50102855855c1ed9ddc55544c3813526520600cf24187eda863c0e",
+  "target_source": [
+    1861,
+    "c44527cad2ef6e7c7ae62065d28285874e9945a1e22f7be920c85530788badf4"
+  ],
+  "traffic_source_sha256": "5aacb7eb49b4c88c3bd7bebbbb5756077e69ecdf18eda968d533d50c706faa50"
+}

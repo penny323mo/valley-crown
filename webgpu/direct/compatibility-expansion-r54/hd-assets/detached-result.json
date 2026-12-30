@@ -1,0 +1,27 @@
+{
+  "pass": true,
+  "checks": 20,
+  "names": [
+    "wall:balanced: exact actual-file SHA + synthetic sizes",
+    "wall:balanced: sampler and color contract",
+    "wall:balanced: exact byte total",
+    "wall:balanced: once disposal",
+    "ground:balanced: exact actual-file SHA + synthetic sizes",
+    "ground:balanced: sampler and color contract",
+    "ground:balanced: exact byte total",
+    "ground:balanced: once disposal",
+    "wall:full: exact actual-file SHA + synthetic sizes",
+    "wall:full: sampler and color contract",
+    "wall:full: exact byte total",
+    "wall:full: once disposal",
+    "ground:full: exact actual-file SHA + synthetic sizes",
+    "ground:full: sampler and color contract",
+    "ground:full: exact byte total",
+    "ground:full: once disposal",
+    "unsupported preset held",
+    "nonlocal origin rejected",
+    "tampered actual bytes: all successfully allocated maps disposed",
+    "wrong decoded size: all partial maps and bitmaps disposed"
+  ],
+  "scope": "actual source bytes read/SHA checked; mock ImageBitmap and THREE.Texture only. No browser decode, renderer capture, GPU or actual scene proof."
+}

@@ -1,0 +1,466 @@
+{
+  "schema": "vc-r55-mature-house-source-fixture/1",
+  "scope": "Exact source geometry and GLB/KTX2 byte documents audited; actual prior paid V45 housing target/count only, native-source-reconstructed symmetric mask and mock current row/IDs/yaw/visibility/material objects, not actual live native occupancy or decoded textures/render/phone. Mock full-HD witness only. No browser or new export.",
+  "prior_native_proof_sha256": "035d863c3d3a2e5d8cba66a8162c6857616ee4d408d9320023575ede958dea15",
+  "occupancy_source_sha256": "8bd88d3eb0caa08e61f2496b4a466c6afde976a081ea87e3abec8e37a4c1d742",
+  "target": [
+    25,
+    -111
+  ],
+  "mask_source_reconstructed_offsets": [
+    [
+      -2,
+      1
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      2
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      -2
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      -1
+    ]
+  ],
+  "prior_actual_housing_evidence": {
+    "accepted": true,
+    "all_footprint_reserved": true,
+    "bank_after_paid": [
+      115,
+      65,
+      24
+    ],
+    "bank_before": [
+      115,
+      110,
+      24
+    ],
+    "completed": true,
+    "completed_kind": "housing",
+    "completed_owner": 0,
+    "footprint_cells": 13,
+    "housing_count": 1,
+    "radial_steps": 20,
+    "target": [
+      25,
+      -111
+    ],
+    "ticks": 151,
+    "worker": 1
+  },
+  "proof": {
+    "profile": "r55-reused-dormer-housing-current-six-hex/1",
+    "geometrySourceModule": "runtime/mature-house-frontage-geometry-dormer.mjs",
+    "geometrySourceSHA": "b41543abd3a5ff153092fc7f5a41c53038911e600312bdd9f163a66ec5582ae6",
+    "reusedExistingFourPlayerAuthoredGeometry": true,
+    "originalAuthoredTriangleCount": 3980,
+    "materialBuckets": 6,
+    "sourcePositionsNormalsIndicesUnchanged": true,
+    "physicalSize": [
+      1.84260000705719,
+      2.533582353591919,
+      1.7279000282287598
+    ],
+    "physicalBounds": [
+      [
+        -0.921300003528595,
+        0,
+        -0.8639500141143799
+      ],
+      [
+        0.921300003528595,
+        2.533582353591919,
+        0.8639500141143799
+      ]
+    ],
+    "uniformPresentationScale": 0.74,
+    "scaledUVForPhysicalTileDensity": true,
+    "roof": {
+      "actualPhysicalCourses": 14,
+      "actualOverlappingShingles": 128,
+      "actualRafterEnds": 14,
+      "actualAttachedRainHood": true,
+      "actualOpenMasonryFlue": true,
+      "actualNoNewMaterialBuckets": true
+    },
+    "dormers": {
+      "actualOpposedRoofDormers": 2,
+      "actualMainRoofCutouts": 2,
+      "actualRecessedAtticApertures": 2,
+      "actualDormerRoofPlanes": 4,
+      "actualDormerShingles": 48,
+      "actualDormerPeak": 3.42,
+      "actualSameChimneyHoodRafters": true,
+      "actualNoNewMaterialBuckets": true
+    },
+    "actualOpenings": {
+      "lowerDoor": 1,
+      "lowerWindows": 4,
+      "upperWindows": 6
+    },
+    "sourceLayout": {
+      "wall": [
+        2.18,
+        1.84
+      ],
+      "roof": [
+        2.42,
+        2.24
+      ],
+      "foundation": [
+        2.36,
+        2.14
+      ],
+      "ridge": 3.14,
+      "lowerTop": 1.24,
+      "upperTop": 2.36,
+      "door": [
+        -0.42,
+        0.22,
+        1.11
+      ],
+      "sourceMaterials": [
+        "stone",
+        "daub",
+        "oak",
+        "wood",
+        "shingle",
+        "dark"
+      ]
+    },
+    "donorRows": [
+      {
+        "band": "stone",
+        "sourceName": "stone_l1",
+        "assetSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+        "triangles": 312,
+        "sourcePbr": true,
+        "sourceTextureObjectsBorrowed": true,
+        "sourceRawKtx2DimensionAudit": [
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "band": "daub",
+        "sourceName": "daub_l1",
+        "assetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+        "triangles": 378,
+        "sourcePbr": true,
+        "sourceTextureObjectsBorrowed": true,
+        "sourceRawKtx2DimensionAudit": [
+          256,
+          128,
+          64
+        ]
+      },
+      {
+        "band": "oak",
+        "sourceName": "oak_l1",
+        "assetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+        "triangles": 1594,
+        "sourcePbr": true,
+        "sourceTextureObjectsBorrowed": true,
+        "sourceRawKtx2DimensionAudit": [
+          256,
+          128,
+          64
+        ]
+      },
+      {
+        "band": "wood",
+        "sourceName": "wood_l1",
+        "assetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+        "triangles": 294,
+        "sourcePbr": true,
+        "sourceTextureObjectsBorrowed": true,
+        "sourceRawKtx2DimensionAudit": [
+          256,
+          128,
+          64
+        ]
+      },
+      {
+        "band": "shingle",
+        "sourceName": "shingle_l1",
+        "assetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+        "triangles": 1246,
+        "sourcePbr": true,
+        "sourceTextureObjectsBorrowed": true,
+        "sourceRawKtx2DimensionAudit": [
+          256,
+          128,
+          64
+        ]
+      },
+      {
+        "band": "dark",
+        "sourceName": "dark_l1",
+        "assetSha": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+        "triangles": 156,
+        "sourcePbr": false,
+        "sourceTextureObjectsBorrowed": true,
+        "sourceRawKtx2DimensionAudit": []
+      }
+    ],
+    "previousTevyHouseTriangles": 10946,
+    "additionalNativeEntities": 0,
+    "nativeMutation": false,
+    "sourceTextureObjectsAdded": 0,
+    "sourceTextureTransferAdded": 0,
+    "possibleExistingKeepDonorTransferIfNeverLoaded": 1209296,
+    "possibleExistingHouseDonorTransferIfNeverLoaded": 751972,
+    "sourceAuthorship": "Existing Valley Crown authored mature timber/stone house with exact CC0 Tevy castle keep and timber frame house donor materials; no new texture or geometry fabrication",
+    "actualFitNotYetWitnessed": true,
+    "actualBrowserNotProven": true,
+    "public": false
+  },
+  "fits": [
+    {
+      "yaw": 0,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 0,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 0.2617993877991494,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 56,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 0.5235987755982988,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 598,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 0.7853981633974483,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 598,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 1.0471975511965976,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 610,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 1.3089969389957472,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 92,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 1.5707963267948966,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 0,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 1.832595714594046,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 92,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 2.0943951023931953,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 610,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 2.356194490192345,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 598,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 2.6179938779914944,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 598,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 2.8797932657906435,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 56,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 3.141592653589793,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 0,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 3.4033920413889427,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 56,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 3.665191429188092,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 598,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 3.926990816987241,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 598,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 4.1887902047863905,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 610,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 4.4505895925855405,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 92,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 4.71238898038469,
+      "classification": "WHOLE_AND_PIECES_FIT",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 0,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 4.974188368183839,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 92,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 5.235987755982989,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 610,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 5.497787143782138,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 598,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 5.759586531581287,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 598,
+      "triangleFailed": 0
+    },
+    {
+      "yaw": 6.021385919380436,
+      "classification": "PADDED_TRIANGLES_FIT_WITH_COMPONENT_GAPS",
+      "pieces": 324,
+      "failed": 0,
+      "triangleChecks": 56,
+      "triangleFailed": 0
+    }
+  ],
+  "checks": {
+    "actual_prior_native_paid_housing_and_exact_occupancy_source": true,
+    "exact_existing_source_geometry_not_a_primitive_replacement": true,
+    "exact_authored_architectural_features": true,
+    "licensed_documents_actual_KTX_dimensions_and_mock_material_identity": true,
+    "all_24_sampled_rotations_exact_13_cell_reconstructed_native_support": true,
+    "exact_completed_current_authority_checked_before_cache_hit": true,
+    "no_duplicate_HD_texture_fetch_or_ownership_and_fail_closed_mock_binding": true,
+    "source_material_disposal_never_disposes_borrowed_hall_maps": true
+  },
+  "passes": 8,
+  "pass": true,
+  "browser": false,
+  "public": false
+}

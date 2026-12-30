@@ -1,0 +1,61 @@
+{
+  "actual_r50_receipt_log_sha256": "0a6f0384cd21a7df2056e905a3444b03b67c85e476b6ca0ed1d746cfb2ccef72",
+  "actual_r51_imports": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "actual_r51_receipt_sha256": "824350b5923b8eb1e708bdf8108d54499c48b40fac75e6092252ab21346e3e13",
+  "actual_r51_run_log_sha256": "1c77343e10bab568ccf9bdc120673363ea4094b7f34f2492f1d635b9e19c98b2",
+  "actual_r51_source": [
+    1856,
+    "f146927333cff555afcacd9d0b62d3293a9bc0f358139342ee473473bc2c26f3"
+  ],
+  "added": {
+    "frontier_r39_six_render_bridge.gd": "55f17801928bf59f90c64f608647385baf2814e2d79afdbd9c3a56854b6cd9b7",
+    "frontier_r39_six_render_bridge.gd.uid": "e7635e74afe94eb612b59dd94506f20215c4f9e0a8d5b743d6e10a00f3f941bc",
+    "frontier_r39_six_settlement_authority.gd": "1f577cb18d5d217b84e57921018d63fd57e213b243689eff8eb83296211d0ddc",
+    "frontier_r39_six_settlement_authority.gd.uid": "9adc71d2ac15417ab1e72ea9cf9b23ebcd4409a39c26a00b1a856b106d0d3e1c",
+    "frontier_r39_six_stock_authority.gd": "5c35fc17b183f36ec878ff46771f58b69028f6acfd21004c4c641a6e2f75f294",
+    "frontier_r39_six_stock_authority.gd.uid": "e75f9d204ee6ba034af173ef8dadf8e0f760ec002de56d61a97ba0ceeebd77ea",
+    "frontier_r48_timber_worker_spacing_candidate.gd": "198093fb9a7622aaf1fbc7178c78ffc2d9837b6ffce4a9071b0d37838d6c0fb3",
+    "frontier_r49_timber_native_traffic_candidate.gd": "5aacb7eb49b4c88c3bd7bebbbb5756077e69ecdf18eda968d533d50c706faa50",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "283786c20696e735df6ca15d0574ba99d0855b2d484f7294677b269e2f16b848",
+    "frontier_r51_spacing_ai.gd": "4a3197e460f857b6d2f8d9156a6e4176cfa285f7b737a452467f6f1914f86742",
+    "frontier_r51_spacing_entry.gd": "f713cdfe1f0db853ccba971193aa0200b737160285e5f7b6015325a05b0dfcd1",
+    "frontier_r51_spacing_pause.gd": "b2d4b8e5ccd6d7c8ae47798e7b84a361f272ce0bb4ee3bbc1bb7f802e6f22b18",
+    "frontier_r51_spacing_render_bridge.gd": "fa5b84d4179985b98f7f8e50f38658caf0f667d5e04aa1a61c19caad113df35f",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r51_spacing_slot_fence.gd": "c691c70c32615fd6fb8a9aa07e6879df1aa0681934edc768e4b872fe4d0de1c1",
+    "frontier_r51_spacing_view.gd": "4f2b69c999a00d361c1669bdb7264c3218bddb5c03d8bcfb27848419c345297d",
+    "frontier_r51_spacing_view.tscn": "06745a4de39f4798a15f04a6189870632375ffe904bf6a8915c24719ee605fab",
+    "proof_r48_timber_worker_spacing.gd": "f8742872d74c548e9353a9ad769bd33f55f1d3d15632a77e3959058ed29ea397",
+    "proof_r49_timber_native_traffic.gd": "8be7c4541d45453b8925321c86fb69260e64f2ae53a38f64e5420580b0b180e2",
+    "proof_r50_timber_reserved_contacts.gd": "07d859bc609ab3f89b00190a1c817a8df0b3508857a066310dc80800578a0c3a",
+    "proof_r51_spacing_native_route.gd": "ef4e89757730812986e679703bb6abaa3cfc361918d662573bedb0630eb5b225",
+    "r39_six_bridge_proof.gd": "4d6b45790aec9c6ce29e71bef86599093c45f511388d19e2cd082b1e6aa50d02",
+    "r39_six_bridge_proof.gd.uid": "0c29b225dad18c4a24287befe9ada4f1402eea7da11a448e7e36786316884f37"
+  },
+  "changed": {
+    "frontier_v37_food_access_view.gd": {
+      "after": "fc7e54b386a365da7862d1bfed83bcf89e722ac3ea28a57bcae1514716a680e0",
+      "before": "81288d30133296a4f0cff061daa915334d6aa81f224bb41b3aa9c80b46c99564"
+    }
+  },
+  "export_preset_sha256": "89d211e102cbc2d5173cc96cc3b7656f7b450240ac7411d2247fd0d67633cb26",
+  "host_source_sha256": "e159424227251d2751f5712d637d46b4d2af785136b53635e9ed8de01d6d04f2",
+  "project_sha256": "6886bb9d3549bb35b5dfd72630a34c993daff4bbb1cd857989b6b95d5e8db0bb",
+  "r38_imports": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "r38_source": [
+    1833,
+    "93c9ab6f83ffc72e0b1b4b442c69249102da6aff1a85a5213764396dbb6182dd"
+  ],
+  "r39_build_sha256": "3cb8ba9451e624d4037ebc8098cf423b717e50b201aab481822c0bcc1ad0f6c1",
+  "r39_patch_sha256": "f6a5bc41bae6ffb65b1ecfa6b946a344c0b10bccae644893f13518ecc8e24b99",
+  "removed": [],
+  "schema": "vc-r52-source-equivalence-pins/1",
+  "target_engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "target_web_template_sha256": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9"
+}

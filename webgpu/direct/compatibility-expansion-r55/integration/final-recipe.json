@@ -1,0 +1,184 @@
+{
+  "schema": "vc-r55-visual-composition-recipe/1",
+  "finalized": true,
+  "base_stage_sha256": "e363a809d6cdd3de946a56c4abd798c94cb8f07a9a4a7f2962258a26341a8121",
+  "lanes": [
+    {
+      "name": "character-art",
+      "pins": {
+        "README.md": "8de3ec9472e47af775a7b0c1790ba5bb9b66c039fb1c13db5b731f502ad3d5d0",
+        "source-result.json": "256b8b14879e0b329edfd720439055bbc89c23a2e32886ce5e73004017f87a56",
+        "apply.py": "767189344149543e140272213ee60e01ff000ea81164c288b34775f02e23870c",
+        "fixture-result.json": "5d7dbb56e5d8a89b4a8c4863a6292212a682a24f1efdde203cbb95ab2da87d52",
+        "LICENSE-R55-LINEN.md": "35cc62b3e237fbce96797d1552c6179c325837f0a5f0dc9788a14d605b658a77",
+        "rough_linen_neutral_diff_r55_2k.png": "7f7ef6ab8144fee8d45e507308a2a135441158b7aeca7e0ccfb34d7bbc58c682",
+        "rough_linen_nor_gl_2k.jpg": "c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6",
+        "compatibility-parallel-worker-linen-r55.mjs": "b04580581974e443fc73df29af899238bf98341ef4ab4b80fbc7ad86344f8609",
+        "worker-tunic-pins-r55.mjs": "3bb4f6b7afa1fc61eaf02565d8ce4b8a452224c3aa8762a46037152ea1b9709f"
+      },
+      "transforms": [
+        {
+          "target": "scene",
+          "file": "apply.py",
+          "function": "transform_scene"
+        }
+      ],
+      "add_files": {
+        "assets/character-r55/rough_linen_neutral_diff_r55_2k.png": "rough_linen_neutral_diff_r55_2k.png",
+        "assets/character-r55/rough_linen_nor_gl_2k.jpg": "rough_linen_nor_gl_2k.jpg",
+        "assets/character-r55/LICENSE-R55-LINEN.md": "LICENSE-R55-LINEN.md",
+        "runtime/compatibility-parallel-worker-linen-r55.mjs": "compatibility-parallel-worker-linen-r55.mjs",
+        "runtime/worker-tunic-pins-r55.mjs": "worker-tunic-pins-r55.mjs"
+      },
+      "visual_assets": [
+        {
+          "destination": "assets/character-r55/rough_linen_neutral_diff_r55_2k.png",
+          "dimensions": [
+            2048,
+            2052
+          ],
+          "sha256": "7f7ef6ab8144fee8d45e507308a2a135441158b7aeca7e0ccfb34d7bbc58c682",
+          "bytes": 2957222,
+          "derived": true,
+          "role": "diffuse"
+        },
+        {
+          "destination": "assets/character-r55/rough_linen_nor_gl_2k.jpg",
+          "dimensions": [
+            2048,
+            2052
+          ],
+          "sha256": "c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6",
+          "bytes": 3849356,
+          "derived": false,
+          "role": "normal"
+        }
+      ]
+    },
+    {
+      "name": "building-family",
+      "pins": {
+        "README.md": "a496144c9c0491c91000ad00b186e0f5b7c3386b65b4a48447838f1a7c913184",
+        "apply.py": "ead2321f4272b621209395e38fe5be04c960cd0922a17c12a213c74e12769d08",
+        "compatibility-parallel-mature-house-r55.mjs": "78816370f3ab2fec48dd18b0bdcbe1254b7929f42f66a64a620dd75d8926865d",
+        "fixture-result.json": "5a69e7624ce21db942b5a11cc8197e8fa079cb05c00df5f04c62769e4ff0b8e3",
+        "SHA256SUMS": "9badf5264b4033ba8e449871748e206229a38f4ef29e9ef8065ef5eb66dc9d6b"
+      },
+      "transforms": [
+        {
+          "target": "scene",
+          "file": "apply.py",
+          "function": "transform_scene"
+        }
+      ],
+      "add_files": {
+        "runtime/compatibility-parallel-mature-house-r55.mjs": "compatibility-parallel-mature-house-r55.mjs"
+      }
+    },
+    {
+      "name": "contact-lighting",
+      "pins": {
+        "README.md": "1d1fe666f2246c50ba462af094f77167886ac47c68ad538b9eaa2c7712016f30",
+        "apply.py": "4f989731b24a3bc9c7737f1d940af7b0fc092b78ae5d2ac9ccf5ea81bf70c773",
+        "compatibility-parallel-contact-r55.mjs": "98dd81fbf57f51bd150ed95b5136db5e7c7f54c7afbc7567c5d04d5b27460977",
+        "parallel-projected-static-shadow-r55.mjs": "920d5daba0422905ef32767fec63d1538d91b67ca53578961219fbcf60bc7b54",
+        "fixture-result.json": "d9844ff45c0d7a920d563f98503890b29538c1c3835a64b55263b12385a62ec0",
+        "SHA256SUMS": "a54d2feef8cb2b58641842dae7456caa67d23a8bfda4d7a5a48c43d0fe023e22"
+      },
+      "transforms": [
+        {
+          "target": "scene",
+          "file": "apply.py",
+          "function": "transform_scene"
+        }
+      ],
+      "add_files": {
+        "runtime/compatibility-parallel-contact-r55.mjs": "compatibility-parallel-contact-r55.mjs",
+        "runtime/parallel-projected-static-shadow-r55.mjs": "parallel-projected-static-shadow-r55.mjs"
+      }
+    },
+    {
+      "name": "woodland-hd",
+      "pins": {
+        "README.md": "92446e0c6cc8ee8219694fdf0df6d4322e4e0ab484cc989e37be44dda145ef17",
+        "source-manifest.json": "eae07c883f5d578a6fc044a70e4e5191693a0961b92cbf3bd9ff4c590d6bc71a",
+        "woodland-pins-r55.mjs": "47786c624b4be18883e5a9e1035f12695d2c2454e89d5a11e8836808e2d9d851",
+        "compatibility-parallel-woodland-r55.mjs": "e93be155bf7c5e1113eb9aee88b2343e264103f43832153aebd544c8f7f7c8d8",
+        "compatibility-parallel-resource-pigment-r55.mjs": "f89657d7d18731d5f8c8058acbc516f3428f5508217cc518f8747318407e3999",
+        "compatibility-parallel-contact-r55-woodland.mjs": "d8bcd48afbf9c9589f16a4b6ea112322fe1e85d55b5d73e81c7a838175d21b14",
+        "apply.py": "f83da0df076ff4e962327d76743b1d4d03ca39d33ee27999a6b0d304df73b7d7",
+        "fixture-result.json": "9da07f9b7659082918e26bc09099a84a12dcbbf48cec732625f310e58a7db8b0",
+        "stage_assets.py": "792f7f9d88b2084a0dfdcc690eb6e819bef6374407f314e727ffc879f618c11c",
+        "donor/norway-spruce-lod1.glb": "1a99b9b1d8c5307337c204e4db26cecaf6493e4c2e11f51f6254d822dd1e6d07",
+        "donor/scots-pine-lod1.glb": "9b6b04bd8c42f94abb5f6553106642eec808439ae2309846583b915c9b1c8d90",
+        "SHA256SUMS": "8083e35f54c4cf96a6d59444d5f03428a3b25bda3c6a8c54a99d888c394d75cb"
+      },
+      "transforms": [
+        {
+          "target": "scene",
+          "file": "apply.py",
+          "function": "transform_scene"
+        }
+      ],
+      "aux_transforms": [
+        {
+          "destination": "runtime/compatibility-parallel-contact-r55.mjs",
+          "file": "apply.py",
+          "function": "transform_contact"
+        }
+      ],
+      "add_files": {
+        "runtime/woodland-pins-r55.mjs": "woodland-pins-r55.mjs",
+        "runtime/compatibility-parallel-woodland-r55.mjs": "compatibility-parallel-woodland-r55.mjs",
+        "runtime/compatibility-parallel-resource-pigment-r55.mjs": "compatibility-parallel-resource-pigment-r55.mjs",
+        "runtime/compatibility-parallel-contact-r55-woodland.mjs": "compatibility-parallel-contact-r55-woodland.mjs",
+        "assets/woodland-hd-r55/norway-spruce-lod1.glb": "donor/norway-spruce-lod1.glb",
+        "assets/woodland-hd-r55/scots-pine-lod1.glb": "donor/scots-pine-lod1.glb",
+        "assets/woodland-hd-r55/SOURCE-CREDITS.json": "source-manifest.json"
+      },
+      "visual_assets": [
+        {
+          "destination": "assets/woodland-hd-r55/scots-pine-lod1.glb",
+          "sha256": "9b6b04bd8c42f94abb5f6553106642eec808439ae2309846583b915c9b1c8d90",
+          "bytes": 1901988,
+          "source_model": "pine-mature",
+          "source_manifest": "source-manifest.json",
+          "embedded_material_dimensions_verified_offline": true
+        },
+        {
+          "destination": "assets/woodland-hd-r55/norway-spruce-lod1.glb",
+          "sha256": "1a99b9b1d8c5307337c204e4db26cecaf6493e4c2e11f51f6254d822dd1e6d07",
+          "bytes": 1837856,
+          "source_model": "spruce-mature",
+          "source_manifest": "source-manifest.json",
+          "embedded_material_dimensions_verified_offline": true
+        }
+      ]
+    },
+    {
+      "name": "mobile-hud",
+      "pins": {
+        "README.md": "802353b8de8b51e5e0dc065e2f4dd540fdfa4f27cb281f143a86c78d3a8cd53f",
+        "compatibility-parallel-mobile-hud-r55.css": "4635d397ae1c5f7f328bf67d1123340d4afafff9a386251d25141e10852f747e",
+        "compatibility-parallel-mobile-hud-r55.mjs": "e3595797136837d01fa59c280318f0c3ac60b966cb68e9f855d17a61ebd92687",
+        "compatibility-parallel-mobile-hud-styles-r55.mjs": "57e7bb89798fedbe35c1961475fe2318dc2c5165bc335e64e185fd2f702ace82",
+        "apply.py": "461411448f32714de1f382074ee972431ab662a4f4369617de15d2c4f416fe44",
+        "apply-result.json": "e2b1e7d19e44a9b8d8bceacad3c29235e04b2ee408933c397cf49302007936e1",
+        "fixture-result.json": "2a99c0f90bc58ac49e99db491ed8bf0bbdb214dad4ef7026279e794b9b8063e2",
+        "SHA256SUMS": "cf0bea2f0f6b09c2c9bdc475e1bb4cafc26f70f3558d99aceeeab95167d28d73"
+      },
+      "transforms": [
+        {
+          "target": "host",
+          "file": "apply.py",
+          "function": "transform_host"
+        }
+      ],
+      "add_files": {
+        "runtime/compatibility-parallel-mobile-hud-r55.mjs": "compatibility-parallel-mobile-hud-r55.mjs",
+        "runtime/compatibility-parallel-mobile-hud-styles-r55.mjs": "compatibility-parallel-mobile-hud-styles-r55.mjs"
+      }
+    }
+  ],
+  "scope": "One root-selected full exact R54 HD plus five ready independent R55 visual source lanes; private staging only; no browser, export, publishing, push, or public claims."
+}

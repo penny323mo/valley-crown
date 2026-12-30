@@ -1,0 +1,322 @@
+diff --git a/frontier_r56_civic_haul_planner.gd b/frontier_r56_civic_haul_planner.gd
+new file mode 100644
+--- /dev/null
++++ b/frontier_r56_civic_haul_planner.gd
+@@ -0,0 +1,155 @@
++extends RefCounted
++## New deterministic, fresh-only AI labor policy. Observes own visible natural
++## home stock, actual carried cargo, and true native map distance, not hidden
++## entities. Never changes the match or grants resources directly. The only
++## command is the existing authoritative gather() API.
++const POLICY:="vc-r56-civic-demand-haul/1"
++const BUNDLE:=8 # exact grand native ordinary load; wrapper gates grand economy
++const MIN_PRESSURE:=32
++const MAX_TRIES:=3
++const RETRY_TICKS:=26
++const RECEIPT_LIMIT:=128
++var last_attempt:Dictionary={}
++var next_probe:Dictionary={}
++var receipts:Array=[] # observation only; not a policy input
++
++func _note(row:Dictionary):
++	if receipts.size()>=RECEIPT_LIMIT:receipts.pop_front()
++	receipts.append(row.duplicate(true))
++
++# Pure numeric planning: cargo is observed but not credited to bank. At most
++# half the visible incoming cargo is discounted from the urgency heuristic.
++static func quotas(bank:Array,goal:Array,supply:Array,cargo:Array,counts:Array)->Dictionary:
++	var pressure:Array=[0,0,0]
++	var target:Array=[0,0,0]
++	var priority:Array=[0,0,0]
++	for k:int in range(3):
++		var gap:int=maxi(0,int(goal[k])-int(bank[k]))
++		pressure[k]=maxi(0,gap-mini(gap,floori(float(cargo[k])/2.0)))
++		if int(supply[k])<=0:continue
++		var cap:int=ceili(float(supply[k])/float(BUNDLE))
++		target[k]=mini(cap,clampi(1+ceili(float(pressure[k])/40.0),1,4))
++		var unmet:int=maxi(0,int(target[k])-int(counts[k]))
++		if pressure[k]>=MIN_PRESSURE and unmet>0:
++			priority[k]=100*unmet+mini(240,int(pressure[k]))
++	return {"pressure":pressure,"target":target,"priority":priority}
++
++static func _visible_home_stocks(g,seat:int,p:Dictionary)->Dictionary:
++	var all:Dictionary={}
++	# Only immutable owned home-stock IDs, never scan rival or satellite stock.
++	for sid:int in p.stocks:
++		if sid<0 or sid>=g.stock.size():continue
++		var n:Dictionary=g.stock[sid]
++		if not g._visible(seat,n.pos):continue
++		if n.id!=sid or n.owner!=seat or n.source>=0 or n.has("farm_site") or n.has("woodlot_site") or int(n.kind) not in [0,1,2]:continue
++		all[sid]=n
++	return all
++
++static func _snapshot(g,seat:int,p:Dictionary,stocks:Dictionary)->Dictionary:
++	var supply:Array=[0,0,0]
++	var counts:Array=[0,0,0]
++	var cargo:Array=[0,0,0]
++	var busy:Dictionary={}
++	for sid:int in stocks:
++		var n:Dictionary=stocks[sid]
++		supply[n.kind]+=maxi(0,int(n.left))
++		busy[sid]=0
++	for id:int in p.worker_ids:
++		if not g.people.has(id):continue
++		var a:Dictionary=g.people[id]
++		if not g._visible(seat,a.pos):continue
++		if a.seat!=seat or a.hp<=0.0 or a.kind!="worker" or a.mode!="gather" or not stocks.has(a.job):continue
++		var n:Dictionary=stocks[a.job]
++		if n.left>0:
++			counts[n.kind]+=1
++			# Only an actual future load reserves finite wood/food/ore. A
++			# worker currently delivering positive cargo has already loaded.
++			if a.cargo==0:busy[a.job]+=1
++		if a.phase=="deliver" and a.cargo>0 and a.material==n.kind:
++			cargo[n.kind]+=int(a.cargo)
++	return {"supply":supply,"counts":counts,"cargo":cargo,"busy":busy}
++
++static func _state(a:Dictionary)->Array:
++	return [a.mode,a.job,a.goal,a.cargo,a.work,a.phase,a.pos]
++
++static func _rank_less(x:Dictionary,y:Dictionary)->bool:
++	if x.priority!=y.priority:return x.priority>y.priority
++	if x.rank!=y.rank:return x.rank<y.rank
++	if x.worker_slot!=y.worker_slot:return x.worker_slot<y.worker_slot
++	return x.stock_slot<y.stock_slot
++
++func balance(g,seat:int,p:Dictionary,goal:Array,eligible_ids:Array)->Dictionary:
++	# Exact controllers gate model identity and urgency before calling here.
++	# Invalid inputs fall back to prior native controller, never forced orders.
++	if g==null or not g.grand_economy() or not g._can_order(seat) or p.seat!=seat or goal.size()!=3 or p.bank.size()!=3:return {"handled":false}
++	if not goal.all(func(x):return typeof(x)==TYPE_INT and int(x)>=0):return {"handled":false}
++	if not p.bank.all(func(x):return typeof(x)==TYPE_INT and int(x)>=0):return {"handled":false}
++	if int(last_attempt.get(seat,-1))==g.ticks:return {"handled":true,"accepted":false,"reason":"same_decision_wait"}
++	var stocks:Dictionary=_visible_home_stocks(g,seat,p)
++	var snap:Dictionary=_snapshot(g,seat,p,stocks)
++	var q:Dictionary=quotas(p.bank,goal,snap.supply,snap.cargo,snap.counts)
++	if q.priority==[0,0,0]:return {"handled":false}
++	if int(next_probe.get(seat,0))>g.ticks:return {"handled":true,"accepted":false,"reason":"bounded_wait"}
++	var pairs:Array=[]
++	# Preserve inherited candidate selection (includes the active expedition
++	# exclusion). Never interrupt loaded, working, managed, construction,
++	# repair, move, satellite or non-home workers.
++	for id:int in eligible_ids:
++		if not p.worker_ids.has(id) or not g.people.has(id):continue
++		var a:Dictionary=g.people[id]
++		if not g._visible(seat,a.pos):continue
++		if a.seat!=seat or a.kind!="worker" or a.hp<=0.0 or a.cargo!=0 or not g.home_survey[seat].has(a.pos) or a.has("satellite_origin") or a.has("forward_drop"):continue
++		var old_kind:=-1
++		var old_left:=0
++		var productive:=false
++		if a.mode!="idle":
++			if a.mode!="gather" or a.phase!="seek" or a.work!=0.0 or not stocks.has(a.job):continue
++			var old:Dictionary=stocks[a.job]
++			old_kind=int(old.kind);old_left=int(old.left)
++			productive=old_left>0
++			# Keep every material's necessary active collector allocation.
++			if productive and int(snap.counts[old_kind])<=maxi(1,int(q.target[old_kind])):continue
++		for sid:int in p.stocks:
++			if not stocks.has(sid):continue
++			var n:Dictionary=stocks[sid]
++			var kind:int=n.kind
++			if int(q.priority[kind])<=0 or n.left<=0 or (a.mode=="gather" and a.job==sid):continue
++			# Never poach a useful worker just to move between same-material
++			# nodes. Depleted seek jobs may legitimately resume that material.
++			if productive and kind==old_kind:continue
++			var incoming:int=snap.busy[sid]
++			var trips:int=ceili(float(n.left)/float(BUNDLE))
++			if incoming>=trips:continue
++			# True native square/hex metric and actual home entry; no claimed
++			# exact path length or invisible route. Prefer a short full hauling
++			# cycle over a short initial approach and penalize contention.
++			var outward:int=g.map.distance(a.pos-n.pos)
++			var homeward:int=g.map.distance(n.pos-p.entry)
++			var near_empty:int=8 if int(n.left)<=BUNDLE*(incoming+1) else 0
++			var rank:int=outward+2*homeward+7*incoming+near_empty+(12 if a.mode!="idle" else 0)
++			pairs.append({"worker":id,"node":sid,"kind":kind,"priority":q.priority[kind],"rank":rank,"outward":outward,"homeward":homeward,"incoming":incoming,"left":n.left,"worker_slot":p.worker_ids.find(id),"stock_slot":p.stocks.find(sid)})
++	if pairs.is_empty():return {"handled":false}
++	pairs.sort_custom(_rank_less)
++	last_attempt[seat]=g.ticks
++	var bank_before:Array=g.bank(seat)
++	var attempts:Array=[]
++	for pair:Dictionary in pairs.slice(0,MAX_TRIES):
++		var a:Dictionary=g.people[pair.worker]
++		var before:Array=_state(a)
++		var accepted:bool=g.gather(seat,pair.worker,pair.node)
++		var after:Array=_state(a)
++		attempts.append({"worker":pair.worker,"node":pair.node,"accepted":accepted})
++		if accepted:
++			var exact:bool=a.mode=="gather" and a.job==pair.node and a.cargo==0 and g.bank(seat)==bank_before
++			var row={"policy":POLICY,"tick":g.ticks,"seat":seat,"accepted":exact,"worker":pair.worker,"node":pair.node,"kind":pair.kind,"bank_before":bank_before,"bank_after":g.bank(seat),"actual_goal":goal.duplicate(),"quota":q.duplicate(true),"supply":snap.supply.duplicate(),"observed_cargo":snap.cargo.duplicate(),"counts":snap.counts.duplicate(),"chosen_rank":pair.duplicate(),"before":before,"after":after,"attempts":attempts.duplicate(true)}
++			_note(row)
++			return {"handled":true,"accepted":exact,"node":pair.node}
++		# A refused authoritative command must not be treated as a valid
++		# assignment. If any unexpected state changed, stop; don't overwrite it.
++		if before!=after or g.bank(seat)!=bank_before:
++			next_probe[seat]=g.ticks+RETRY_TICKS
++			_note({"policy":POLICY,"tick":g.ticks,"seat":seat,"accepted":false,"reason":"refused_order_changed_state_hold","attempts":attempts,"bank_before":bank_before,"bank_after":g.bank(seat)})
++			return {"handled":true,"accepted":false}
++	next_probe[seat]=g.ticks+RETRY_TICKS
++	_note({"policy":POLICY,"tick":g.ticks,"seat":seat,"accepted":false,"reason":"bounded_native_routes_refused","attempts":attempts,"bank_before":bank_before,"bank_after":g.bank(seat),"quota":q.duplicate(true)})
++	return {"handled":true,"accepted":false}
+diff --git a/frontier_r56_civic_haul_native_scenario.gd b/frontier_r56_civic_haul_native_scenario.gd
+new file mode 100644
+--- /dev/null
++++ b/frontier_r56_civic_haul_native_scenario.gd
+@@ -0,0 +1,99 @@
++extends RefCounted
++## Future bounded native-only scenario, currently NOT executed. Each map
++## runs on its own exact preexisting source/import closure. No fake bank,
++## actor, stock, phase, timestamp or command assignment. Only actual APIs.
++const MatchState=preload("res://frontier_team_match.gd")
++static func _paid_delta(before:Array,after:Array,cost:Array)->bool:
++	return after==[before[0]-cost[0],before[1]-cost[1],before[2]-cost[2]]
++static func _fail(r:Dictionary,why:String)->Dictionary:
++	r["pass"]=false;r["hold"]=why;return r
++static func _home_stock(g,seat:int,p:Dictionary,id:int)->Dictionary:
++	if not g.people.has(id):return {}
++	var a:Dictionary=g.people[id]
++	if not g._visible(seat,a.pos) or a.hp<=0.0 or a.mode!="gather" or a.phase!="seek" or a.work!=0.0 or a.cargo!=0 or a.job not in p.stocks:return {}
++	var s:Dictionary=g.stock[a.job]
++	if not g._visible(seat,s.pos) or s.owner!=seat or s.source>=0 or s.has("farm_site") or s.has("woodlot_site"):return {}
++	return s
++static func _overlap(g,seat:int)->bool:
++	var at:Dictionary={}
++	for id:int in g.players[seat].worker_ids+g.players[seat].troop_ids:
++		var a:Dictionary=g.people[id]
++		if a.hp<=0.0:continue
++		if at.has(a.pos):return true
++		at[a.pos]=true
++	return false
++static func run(entry,count:int)->Dictionary:
++	var r={"schema":"vc-r56-civic-haul-native-scenario/1","pass":false,"native_run":true,"count":count,"scope":"actual paid worker, paid barracks, legal labor retasking, delivered wood and paid second age; not a long-run AI/fairness/render claim"}
++	var result:Dictionary=entry.start(entry.PRESET,count,1)
++	if not result.get("ok",false):return _fail(r,"fresh exact entry")
++	var g=result.model;var bot=result.bot
++	if not entry.controller(g,bot) or entry.Scope.controller(g,bot) or entry.resume(entry.PRESET,count,"{}").ok:return _fail(r,"old scope and save fences")
++	var s:=1
++	var p:Dictionary=g.players[s]
++	var bank:Array=g.bank(s)
++	if not g.hire_worker(s) or not _paid_delta(bank,g.bank(s),MatchState.WORKER_COST):return _fail(r,"real paid worker reservation")
++	r["paid_worker"]={"before":bank,"after":g.bank(s),"worker_ready":p.worker_ready}
++	# Actual home legal building search; only visible cells and normal fee.
++	var site:=-1
++	var builder:=-1
++	var plots:=0
++	bank=g.bank(s)
++	for c:Vector2i in g.map.area(p.keep,18):
++		if g.map.distance(c-p.keep)<6 or not g.home_survey[s].has(c) or not g._visible(s,c):continue
++		if not g.site_footprint("barracks",c).all(func(q):return g.home_survey[s].has(q) and g._visible(s,q)):continue
++		plots+=1
++		if plots>48:break
++		for id:int in p.worker_ids:
++			if _home_stock(g,s,p,id).is_empty():continue
++			if g.build_open(s,id,"barracks",c):site=g.sites.size()-1;builder=id;break
++		if site>=0:break
++	if site<0 or not _paid_delta(bank,g.bank(s),MatchState.BUILD.barracks.cost):return _fail(r,"real paid barracks reservation (bounded plots)")
++	r["paid_barracks"]={"before":bank,"after":g.bank(s),"site":site,"builder":builder}
++	# Demonstrate a real shortfall and an idle alternative without injecting
++	# worker/bank data. Keep one existing wood worker and let redundant empty
++	# seekers stop through actual voluntary move-to-current-cell commands.
++	var kept:=-1
++	var stopped:Array=[]
++	for id:int in p.worker_ids:
++		if id==builder:continue
++		var n:Dictionary=_home_stock(g,s,p,id)
++		if n.is_empty() or n.kind!=1:continue
++		if kept<0:kept=id;continue
++		var at:Vector2i=g.people[id].pos
++		if g.order_move(s,id,at):stopped.append(id)
++	if stopped.is_empty():return _fail(r,"no real redundant wood seeker for this bounded scenario")
++	g.advance_ticks(1)
++	if not stopped.any(func(id):return g.people[id].mode=="idle"):return _fail(r,"native stop did not produce idle worker")
++	var before:Array=g.bank(s)
++	if MatchState.AGE2_COST[1]-before[1]<32:return _fail(r,"no real age reserve pressure")
++	bot._balance(s,p,MatchState.AGE2_COST)
++	if bot.civic_haul.receipts.is_empty():return _fail(r,"new labor policy not activated")
++	var accepted:Dictionary=bot.civic_haul.receipts[-1]
++	if not accepted.get("accepted",false) or accepted.kind!=1 or accepted.node not in p.stocks or before!=g.bank(s):return _fail(r,"actual new wood command not accepted")
++	var worker:int=accepted.worker
++	var a:Dictionary=g.people[worker]
++	if a.mode!="gather" or a.job!=accepted.node or a.cargo!=0 or not g._visible(s,g.stock[a.job].pos):return _fail(r,"new native gather assignment readback")
++	r["actual_haul"]=accepted.duplicate(true)
++	var notes:int=bot.civic_haul.receipts.size()
++	var stamp:Array=[a.mode,a.job,a.goal,a.cargo]
++	bot._balance(s,p,MatchState.AGE2_COST)
++	if notes!=bot.civic_haul.receipts.size() or stamp!=[a.mode,a.job,a.goal,a.cargo]:return _fail(r,"same decision duplicate")
++	var deposits:Array=[]
++	g.resource_deposited.connect(func(owner:int,id:int,kind:int,amount:int,_crop:int):
++		if owner==s and id==worker and kind==1 and amount>0:deposits.append({"tick":g.ticks,"worker":id,"kind":kind,"amount":amount}))
++	var collision_ticks:=0
++	for i:int in range(420):
++		g.advance_ticks(1)
++		if count==4 and _overlap(g,s):collision_ticks+=1
++		if not deposits.is_empty() and g.age2_available(s):
++			var current:Array=g.bank(s)
++			if current[0]>=MatchState.AGE2_COST[0] and current[1]>=MatchState.AGE2_COST[1] and current[2]>=MatchState.AGE2_COST[2]:break
++	r["deposits"]=deposits
++	r["owned_overlap_ticks_four_only"]=collision_ticks if count==4 else null
++	if deposits.is_empty() or not g.age2_available(s) or (count==4 and collision_ticks>0):return _fail(r,"delivery/construction/traffic witness held")
++	bank=g.bank(s)
++	if not g.begin_age2(s) or not _paid_delta(bank,g.bank(s),MatchState.AGE2_COST):return _fail(r,"actual second-age payment held")
++	r["paid_age2"]={"before":bank,"after":g.bank(s),"ready":p.age_ready,"tick":g.ticks}
++	g.advance_ticks(MatchState.AGE2_TICKS)
++	if p.age!=2:return _fail(r,"actual second-age progression held")
++	r["actual_age"]=p.age;r["pass"]=true;return r
+diff --git a/frontier_r56_spacing_civic_haul_ai.gd b/frontier_r56_spacing_civic_haul_ai.gd
+new file mode 100644
+--- /dev/null
++++ b/frontier_r56_spacing_civic_haul_ai.gd
+@@ -0,0 +1,16 @@
++extends "res://frontier_r51_spacing_ai.gd"
++## Exact R50 corrected four-player model inherited unchanged. Distinct
++## controller identity; not adopted by current views, old scope or save codec.
++const CivicHaul=preload("res://frontier_r56_civic_haul_planner.gd")
++const CIVIC_HAUL_ID:="vc-r56-spacing-civic-haul-ai/1"
++var civic_haul=CivicHaul.new()
++
++func _balance(seat:int,p:Dictionary,goal:Array):
++	if not _selected(seat) or _home_enemy(seat,p):
++		super._balance(seat,p,goal)
++		return
++	var result:Dictionary=civic_haul.balance(match_state,seat,p,goal,_workers(seat,p))
++	if not result.get("handled",false):
++		super._balance(seat,p,goal)
++	elif result.get("accepted",false):
++		_civic(seat,"castle_haul_balance",result.node)
+diff --git a/frontier_r56_spacing_civic_haul_fresh_entry.gd b/frontier_r56_spacing_civic_haul_fresh_entry.gd
+new file mode 100644
+--- /dev/null
++++ b/frontier_r56_spacing_civic_haul_fresh_entry.gd
+@@ -0,0 +1,20 @@
++extends RefCounted
++## Isolated native experiment, not installed in the former R51/R55 view.
++const Scope=preload("res://frontier_r51_spacing_scope.gd")
++const AI=preload("res://frontier_r56_spacing_civic_haul_ai.gd")
++const PRESET:="crossroads_timber_civic_haul_4p_private_r56_v1"
++const SAVE_MODE:="fresh_only_civic_haul_codec_unqualified"
++static func controller(g,bot)->bool:
++	return Scope.model(g) and bot!=null and bot.get_script()==AI and is_same(g,bot.match_state) and bot.human_seat==0 and g.home_food_handoff_seat==0 and not bot._unified_economy_active and not bot._unified_ordinary_resume and not bot._doctrine_economy_active and not bot._doctrine_ordinary_resume and bot._sequential_scope==-1
++static func start(preset:String,count:int,seed:int)->Dictionary:
++	if preset!=PRESET or count!=4 or seed!=1:return {"ok":false,"error":"civic_haul_exact_four_preset"}
++	var g=Scope.Model.new()
++	if not g.setup_candidate() or not Scope.model(g):return {"ok":false,"error":"civic_haul_four_model"}
++	g.enable_home_food_handoff(0)
++	var bot=AI.new(g,0,seed)
++	if not controller(g,bot) or Scope.controller(g,bot) or bot._selected(0):return {"ok":false,"error":"civic_haul_exact_controller"}
++	for s:int in range(1,count):
++		if not bot._selected(s):return {"ok":false,"error":"civic_haul_bot_disabled"}
++	return {"ok":true,"preset":preset,"save_mode":SAVE_MODE,"model":g,"bot":bot,"seed":seed}
++static func resume(_preset:String,_count:int,_text:String)->Dictionary:
++	return {"ok":false,"error":"civic_haul_codec_not_qualified"}
+diff --git a/proof_r56_spacing_civic_haul_native.gd b/proof_r56_spacing_civic_haul_native.gd
+new file mode 100644
+--- /dev/null
++++ b/proof_r56_spacing_civic_haul_native.gd
+@@ -0,0 +1,7 @@
++extends SceneTree
++const Entry=preload("res://frontier_r56_spacing_civic_haul_fresh_entry.gd")
++const Scenario=preload("res://frontier_r56_civic_haul_native_scenario.gd")
++func _initialize():
++	var result:Dictionary=Scenario.run(Entry,4)
++	print("R56_CIVIC_HAUL_ACTUAL "+JSON.stringify(result))
++	quit(0 if result.get("pass",false) else 1)

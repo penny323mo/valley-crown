@@ -1,0 +1,96 @@
+{
+  "scope": "Exact asset source GLB and original existing tracked textures, CPU evidence only",
+  "source": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+  "material_rows": [
+    {
+      "material": "Stone",
+      "triangles": 4264,
+      "vertices": 5868,
+      "uv_area_per_scaled_world_m2_median": 2.671567301627623,
+      "new_uv_area_m2_median": 0.38577431835502873,
+      "new_repeat_per_metre_approx": 0.6211073323951576,
+      "noncollapsed_triangles": 4264,
+      "uv_scale": 0.38,
+      "source_has_normal": false,
+      "source_has_ARM": false
+    },
+    {
+      "material": "Stone_Trim",
+      "triangles": 1361,
+      "vertices": 1746,
+      "uv_area_per_scaled_world_m2_median": 6.351045815470851,
+      "new_uv_area_m2_median": 0.365820238971121,
+      "new_repeat_per_metre_approx": 0.6048307523358257,
+      "noncollapsed_triangles": 1361,
+      "uv_scale": 0.24,
+      "source_has_normal": false,
+      "source_has_ARM": false
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/fort-masonry-r48/modular_fort_01_wall_diff_1k.jpg",
+      "sha256": "1f23f1c2579db66f7ab6fe2761a386088d6d08a3be14658291c16bbd3e2674d1",
+      "bytes": 89095,
+      "source": "rebuild/art/fort/textures/modular_fort_01_wall_diff_1k.jpg",
+      "git_blob_sha1": "b2ac7c2877b0b4595ad928dbf37a94babcf74f79",
+      "dimensions": [
+        512,
+        512
+      ],
+      "rgb_mean": [
+        113.73078536987305,
+        102.70135879516602,
+        84.65252685546875
+      ],
+      "rgb_std": [
+        26.696030244879058,
+        26.670303791965704,
+        26.001268015930826
+      ]
+    },
+    {
+      "path": "assets/fort-masonry-r48/modular_fort_01_wall_nor_gl_1k.jpg",
+      "sha256": "116100efedc8f990668d3cfae1a333f1abe7ec6db320ffa9ac480572a03d156f",
+      "bytes": 97986,
+      "source": "rebuild/art/fort/textures/modular_fort_01_wall_nor_gl_1k.jpg",
+      "git_blob_sha1": "98acb6a1876629de4c0004414429027a463d144f",
+      "dimensions": [
+        512,
+        512
+      ],
+      "rgb_mean": [
+        127.58987045288086,
+        129.0063247680664,
+        240.41241455078125
+      ],
+      "rgb_std": [
+        19.450307544721927,
+        24.073030422858153,
+        16.544392491233065
+      ]
+    },
+    {
+      "path": "assets/fort-masonry-r48/modular_fort_01_wall_arm_1k.jpg",
+      "sha256": "4cfe98a10168a9dc121314606226bc040fd6e2b307c28d0913f209fa62604a9d",
+      "bytes": 70614,
+      "source": "rebuild/art/fort/textures/modular_fort_01_wall_arm_1k.jpg",
+      "git_blob_sha1": "9e650e79d1a6f186ba27f14ae6bb4597bf522b96",
+      "dimensions": [
+        512,
+        512
+      ],
+      "rgb_mean": [
+        228.51828384399414,
+        194.91415405273438,
+        3.9956817626953125
+      ],
+      "rgb_std": [
+        19.458571648783025,
+        22.32280590415833,
+        5.179852876567441
+      ]
+    }
+  ],
+  "source_coverage": 0.6563593932322054
+}

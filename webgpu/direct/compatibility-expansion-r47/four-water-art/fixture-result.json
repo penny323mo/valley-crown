@@ -1,0 +1,33 @@
+{
+  "pass": true,
+  "checks": 19,
+  "cases": [
+    "existing exact CC0 tracked photo source",
+    "borrowed exact texture descriptor gate",
+    "actual vendored Three TSL graph built, opaque and no geometry shader",
+    "no depth-based hidden/far shoreline treatment",
+    "all reference shore pigment bands bounded monotonic",
+    "only explored hidden water is dry; new water graph never needed",
+    "dry ground and explored memory group unchanged",
+    "actual existing sparse shore updater admits exact water/current land",
+    "far current water with hidden bank and explored-only water both get cap",
+    "shore adds only existing scalar attrs, zero source geometry/index/group change",
+    "exact full source group receipt is not screen admission",
+    "one borrowed sampler/read only in qualified water draw receipt",
+    "baseline material remains explicit fallback, no R47 claim",
+    "actual existing R38 camera group compaction excludes far current water",
+    "cached exact group audit only same index/depth/fog identity",
+    "camera moved away retains source but no water submission, no pixel claim",
+    "original native groups/index restored exactly",
+    "current-mask mismatch HOLD; no hidden water claim",
+    "wrong native lineage held"
+  ],
+  "detachedSyntheticCounts": {
+    "dryCurrentWater": 0,
+    "fullCurrentWater": 3,
+    "fullShallowVertices": 8,
+    "paddedCameraSubmitted": 2,
+    "offCameraSubmitted": 0
+  },
+  "scope": "exact vendored TSL graph construction and actual existing R21/R38 algorithms on explicit synthetic validation cells only; no browser/GPU shader compile/native render/physical display or actual water-bearing gameplay; no generated screenshot"
+}

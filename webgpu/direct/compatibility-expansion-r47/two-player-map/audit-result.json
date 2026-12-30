@@ -1,0 +1,257 @@
+{
+  "actual_prior_compiled_summary": {
+    "browser": false,
+    "cold2": {
+      "bytes": 2861,
+      "checks": 30,
+      "sha256": "22672ba6b3cf6acca36289a7409e36726f2f805ea44b37d81fd622ff9fff3101"
+    },
+    "native_run": 52048071824,
+    "new2": {
+      "bytes": 1485,
+      "checks": 22,
+      "sha256": "62e5a860b366b30d3547677303697b432d903c18d18799521e3b2e0634fb5eb9"
+    },
+    "pack": {
+      "bytes": 57980276,
+      "sha256": "0616db4e0882823b6ba0ee48b5330f28af03edc60d1f8c1f2cf00d5dfdc5c344"
+    },
+    "paid_matrix": {
+      "actual_all_15_packets_semantic_exact": true,
+      "audit_sha256": "9ec00766cfbd1e3db47a141d4e825ea5da79c247a16d11c8574c16d53137f72f",
+      "checks": 728
+    }
+  },
+  "actual_prior_native_row": {
+    "count": 2,
+    "domain_cells": 38025,
+    "equal_rival_keep_distance_all_seats": true,
+    "hex": false,
+    "home_bank_per_seat": [
+      [
+        115,
+        110,
+        24
+      ],
+      [
+        115,
+        110,
+        24
+      ]
+    ],
+    "home_connected_open_cells_per_seat": [
+      2482,
+      2482
+    ],
+    "home_stock_count_per_seat": [
+      [
+        2,
+        6,
+        2
+      ],
+      [
+        2,
+        6,
+        2
+      ]
+    ],
+    "home_stock_per_seat": [
+      [
+        660,
+        840,
+        240
+      ],
+      [
+        660,
+        840,
+        240
+      ]
+    ],
+    "map_identity": "v15_civic_crossroads_2p_geometry_v1",
+    "model_identity": "v17_civic_crossroads_timber_model_2p_v1",
+    "nearest_allied_keep_m_per_seat": [
+      null,
+      null
+    ],
+    "nearest_local_stock_m_per_seat": [
+      [
+        13.28,
+        10.24,
+        12.97
+      ],
+      [
+        13.28,
+        10.24,
+        12.97
+      ]
+    ],
+    "nearest_rival_keep_m_per_seat": [
+      108.8,
+      108.8
+    ],
+    "neutral_sites": 3,
+    "neutral_stock_per_site": [
+      [
+        50,
+        50,
+        20
+      ],
+      [
+        230,
+        260,
+        85
+      ],
+      [
+        230,
+        260,
+        85
+      ]
+    ],
+    "neutral_stock_total": [
+      510,
+      570,
+      190
+    ],
+    "radius": 98,
+    "renderer_verified": false,
+    "reserved_routes_per_seat": [
+      3,
+      3
+    ],
+    "roles": [
+      "solo",
+      "solo"
+    ],
+    "roster_per_seat": [
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        2
+      ]
+    ],
+    "satellite_fields": 10,
+    "teams": [
+      0,
+      1
+    ],
+    "walkable_cells": 35705,
+    "width": 197
+  },
+  "check_count": 18,
+  "checks": [
+    "exact prior receipt/compiled proof/native/old Web gate source hashes",
+    "actual R34 native 267-check census, no failures, exact current geometry/model source",
+    "actual qualified old native duel identity and square count",
+    "actual equal home stock/bank/roster and connected land",
+    "actual equal rival keep distance, opposite teams and three routes",
+    "actual neutral resources, 3 flags, 10 outer field stock identities",
+    "older exact native compiled 2P New/Cold and paid2/4/6 evidence, not browser/public",
+    "current private R45 Web explicitly gates 4P title and 257-wide lineage3 renderer",
+    "native source exact 180-degree keep/entry/ten stock centre separation",
+    "actual source pre-refinement home stock/keep masks nonoverlap and inside domain",
+    "detached pre-ridge four-neighbour routes mirror all neutral objectives/opposite entry",
+    "detached actual source stock masks have equal mirrored contact paths",
+    "new native route exact 2P count, model/geometry and V19 real AI",
+    "separate actual native title callback, no fake match/4P/count fallback",
+    "fresh-only route refuses old save/restore without modifying existing codec",
+    "new distinct host/lineage/2P square basis and actual model/current-mask helpers",
+    "native fallback remains, explicitly no fabricated terrain atlas/native draw lease",
+    "future proof demands real native title/camera/pause and paid command, not executed"
+  ],
+  "detached_grid": {
+    "bfs_rows_neutral0_1_2_and_rival_entry": [
+      [
+        62,
+        81,
+        81,
+        124
+      ],
+      [
+        62,
+        81,
+        81,
+        124
+      ]
+    ],
+    "contact_distances": [
+      [
+        16,
+        9,
+        17,
+        15,
+        22,
+        19,
+        35,
+        26,
+        26,
+        35
+      ],
+      [
+        16,
+        9,
+        17,
+        15,
+        22,
+        19,
+        35,
+        26,
+        26,
+        35
+      ]
+    ],
+    "entries": [
+      [
+        58,
+        0
+      ],
+      [
+        -58,
+        0
+      ]
+    ],
+    "keeps": [
+      [
+        64,
+        0
+      ],
+      [
+        -64,
+        0
+      ]
+    ],
+    "neutral": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        23
+      ],
+      [
+        0,
+        -23
+      ]
+    ],
+    "pre_refinement_walkable": 36983,
+    "scope": "pre-ridge/pocket/pad; not final native actual map"
+  },
+  "inherited_pins": {
+    "ACTUAL-COMPILED-COUNT-UNION-PROOF.json": "2fafe2f89520668123752df6a968ca62f43d896409cbe06acbb4304a290f5709",
+    "compatibility-expansion-r45-scene.mjs": "9aaea6032530f73308812974d1349b6d50d7c48980623f065ee52e5b123ce5fd",
+    "frontier_map_layout.gd": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+    "frontier_team_match.gd": "805bd2aeb7d4c8fb9006958a02633180d51d436ea380552487103ea89ea7ac5f",
+    "frontier_v15_civic_crossroads_geometry.gd": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1",
+    "frontier_v17_civic_crossroads_timber_match.gd": "0067e929f598c4965dbc77e09d9e6863789622821b675683e93a796165016691",
+    "frontier_v19_civic_crossroads_product_versions.gd": "102005e794959ea4b2cc80b5634d0e88e91269d22fb86b11c8be0dadd827ec7d",
+    "frontier_v19_civic_crossroads_timber_secure_composition_ai.gd": "a15bac73c5f4d1e38b2513ee3e03d63f574a1c43e2e789d6cd754c0af9ad3004",
+    "frontier_v21_crossroads_webgpu_bridge.gd": "6a681ab5b95933798e414f7fc2e0cc111c83b106a14832aac9f203948c42065b",
+    "native_matrix_result.json": "f6fc9ebe28bdf664b4e965413d06235931fe086df4e23ffc9d93d623d2b2009e",
+    "vc-compat-expansion-r45-launch.js": "ab3dd1325fd2fa2c4aa0d3850d5d65e64910a487a049c89b90db06aea91a2f1f"
+  },
+  "pass": true,
+  "scope": "prior actual native receipts + detached pre-ridge geometry/source route audit; no current GDScript parse/run/export/Web"
+}

@@ -1,0 +1,45 @@
+{
+  "added": {
+    "frontier-parallel-r46-verified-cache-r56.js": {
+      "bytes": 316870,
+      "sha256": "8d1d64c784c92e32805a862ae813183e691c26f687fd3c6f0fe627b143185078"
+    },
+    "frontier-six-r56-parallel-cached-pilot.html": {
+      "bytes": 5296,
+      "sha256": "ee54e3a9d5f2711bae7e7a47c64010528779726ae189b8f62b88ab6c03ac6e8e"
+    },
+    "launcher-source-overlay/fresh_entry.py": {
+      "bytes": 16306,
+      "sha256": "af5a7603279d04463a64603f1cb487d825878b5845c0ffeb28775215dfdec172"
+    },
+    "runtime/boot_verified_parallel_r56_cached.mjs": {
+      "bytes": 3423,
+      "sha256": "1ec3f8be1bd46efae75de5b0358c04be60e7384a593d23696faa9534895d3bf2"
+    },
+    "runtime/compatibility-parallel-host-r56-cached.mjs": {
+      "bytes": 17673,
+      "sha256": "f961b1a9c54ffbd9ca25e637a9e26838307c0455276c7249c45c39e24bf0c26e"
+    },
+    "runtime/compatibility-parallel-scene-r56-cached.mjs": {
+      "bytes": 40410,
+      "sha256": "6d994525cf75e6efd8214b2c1b4aed37adbd6b8c2593819398ef3d7d5d428dbf"
+    },
+    "runtime/verified-immutable-bytes-r56.mjs": {
+      "bytes": 11272,
+      "sha256": "2054e345d1ebb1b6d516e2146afb7a3e3569b3b6c45007db758168b0e0447b7b"
+    }
+  },
+  "input_fresh_launcher_sha256": "795d21fe6bf3f2b19243524a201c6d45ce49d4c082f383f7858b9244e34086b8",
+  "input_pins": {
+    "frontier-parallel-r46.js": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+    "frontier-six-r55-parallel-visual-pilot.html": "908a0413e8156593d110fba5ce007c5b05a73cb7ad0a34ab80c79c4949dcfdaa",
+    "runtime/boot_verified_parallel_r55_visual.mjs": "0d224c430800b9356001ff1f414dff2955ad89ac2b34794e9f92961e9c5bc699",
+    "runtime/compatibility-parallel-host-r55-visual.mjs": "a9b0c60e4c948920521778cb31d51dc8f4938d969de3dc2c0eacb6e063f700d0",
+    "runtime/compatibility-parallel-scene-r55-visual.mjs": "a5615ec8f77f47b12b101acacc09b8f177c390318c346d41edaa23f3150586f6"
+  },
+  "input_wasm": {
+    "bytes": 37700666,
+    "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+  },
+  "scope": "detached additive source only; no browser/native/export/push/public"
+}

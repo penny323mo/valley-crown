@@ -1,0 +1,18 @@
+{
+  "capture_error": "",
+  "captured_sha256": "58d1e7248ce630b704066b7a921b4fd3ed6f2512576fa908e13191925e43c4de",
+  "checks": 18,
+  "decode_error": "",
+  "failures": [],
+  "pass": true,
+  "scope": "R47 in-memory parallel candidate native capture+decode, no slot IO, no UI restore or export",
+  "source_bundle_sha256": "f9c4ccabcd20c5571d875214eed13d8da89b03e0d1bc7abab790aee4e62b8392",
+  "tick": 3,
+  "transport_bytes": 41985,
+  "view_bytes": 1638134,
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "process_exit": 0,
+  "wall_seconds": 51.582,
+  "scope_detail": "One isolated exact 60-source-pinned R46 initial live view/native in-memory capture+strict detached decode, exact model/AI/fog/camera and next-step deterministic readback. No live view install, storage IO, later paid mid-game neutral behavior, export/browser/phone.",
+  "run_log_sha256": "c971cbe40123dd91bfa598318c3089bcc0b2d2eed2712fe220a87cc2ab759396"
+}

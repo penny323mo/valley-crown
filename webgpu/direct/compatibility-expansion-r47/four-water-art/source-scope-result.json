@@ -1,0 +1,42 @@
+{
+  "pass": true,
+  "checks": 13,
+  "cases": [
+    "exact frozen R46 source package and all eight lane pins",
+    "exact reviewed Timber/geometry/bridge source pins",
+    "exact lineage3 Timber typed model",
+    "Timber model admits only plain map",
+    "native geometry inserts water only explicit other landscape",
+    "native known-water code derives only actual native pond cells",
+    "tracked repo track_photo.jpg equals staged exact licensed source",
+    "tracked repo MEADOW-PHOTO-PROVENANCE.json equals staged exact licensed source",
+    "exact overlay reproducible",
+    "entire original land/road/bank shader bytes preserved, only source reference added",
+    "water material lazily created only after genuine current group; no dry graph construction",
+    "current water submission evidence read after camera compaction and returned only after actual render submission",
+    "four-facility art scene transform commutes exactly"
+  ],
+  "native_source_pins": {
+    "frontier_v17_civic_crossroads_timber_match.gd": "0067e929f598c4965dbc77e09d9e6863789622821b675683e93a796165016691",
+    "frontier_v15_civic_crossroads_geometry.gd": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1",
+    "frontier_v19_civic_crossroads_product_versions.gd": "102005e794959ea4b2cc80b5634d0e88e91269d22fb86b11c8be0dadd827ec7d",
+    "frontier_v21_crossroads_webgpu_bridge.gd": "6a681ab5b95933798e414f7fc2e0cc111c83b106a14832aac9f203948c42065b"
+  },
+  "base_manifest_sha256": "94c535156fe0825b732370ea900d9f108541984268fb4c5dda8ef8c18a724e54",
+  "tracked_repo_head": "008d0c396256d076f0188df5ceaf54596b4720af",
+  "tracked_existing_assets": {
+    "rebuild/art/civic/track_photo.jpg": {
+      "blob": "f69cbdd0c65b203d28ddaaaff27e29a2e168840b",
+      "sha256": "cecd4c0003aecf8d44fd3b837890dc7c205c0b1978261107ad35098dbef5ea08",
+      "bytes": 157672
+    },
+    "rebuild/art/civic/MEADOW-PHOTO-PROVENANCE.json": {
+      "blob": "c54257f462358407425f6efa76a18b34c55485a3",
+      "sha256": "9f5150840a7ef544c197f0125aa890f68169461eecac4981e3382472fd0dfde3",
+      "bytes": 1382
+    }
+  },
+  "current_exact_Timber_plain_has_no_native_water_source_by_setup": true,
+  "actual_rendered_water_evidence": false,
+  "scope": "read-only source inspection and exact source transform replay; no actual native runtime or water screenshot"
+}

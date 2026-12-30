@@ -1,0 +1,376 @@
+{
+  "actual_geometry_anchor_rows": [
+    {
+      "actual_public_keep": [
+        50,
+        -115
+      ],
+      "keep_distances": [
+        5,
+        7,
+        9
+      ],
+      "old_guessed_keep": [
+        0,
+        0
+      ],
+      "opening_rank_choice": 2,
+      "primary": 2,
+      "primary_route_cells": 47,
+      "scout_anchors": [
+        [
+          45,
+          -115
+        ],
+        [
+          43,
+          -115
+        ],
+        [
+          42,
+          -116
+        ]
+      ],
+      "seat": 0,
+      "secondary": [
+        1,
+        3
+      ]
+    },
+    {
+      "actual_public_keep": [
+        50,
+        -25
+      ],
+      "keep_distances": [
+        5,
+        7,
+        9
+      ],
+      "old_guessed_keep": [
+        0,
+        0
+      ],
+      "opening_rank_choice": 0,
+      "primary": 0,
+      "primary_route_cells": 47,
+      "scout_anchors": [
+        [
+          45,
+          -25
+        ],
+        [
+          43,
+          -25
+        ],
+        [
+          42,
+          -26
+        ]
+      ],
+      "seat": 1,
+      "secondary": [
+        3,
+        4
+      ]
+    },
+    {
+      "actual_public_keep": [
+        50,
+        65
+      ],
+      "keep_distances": [
+        5,
+        7,
+        9
+      ],
+      "old_guessed_keep": [
+        0,
+        0
+      ],
+      "opening_rank_choice": 5,
+      "primary": 5,
+      "primary_route_cells": 47,
+      "scout_anchors": [
+        [
+          45,
+          65
+        ],
+        [
+          43,
+          65
+        ],
+        [
+          42,
+          64
+        ]
+      ],
+      "seat": 2,
+      "secondary": [
+        4,
+        6
+      ]
+    },
+    {
+      "actual_public_keep": [
+        -50,
+        -65
+      ],
+      "keep_distances": [
+        5,
+        7,
+        9
+      ],
+      "old_guessed_keep": [
+        0,
+        0
+      ],
+      "opening_rank_choice": 2,
+      "primary": 2,
+      "primary_route_cells": 47,
+      "scout_anchors": [
+        [
+          -45,
+          -70
+        ],
+        [
+          -43,
+          -72
+        ],
+        [
+          -42,
+          -74
+        ]
+      ],
+      "seat": 3,
+      "secondary": [
+        1,
+        3
+      ]
+    },
+    {
+      "actual_public_keep": [
+        -50,
+        25
+      ],
+      "keep_distances": [
+        5,
+        7,
+        9
+      ],
+      "old_guessed_keep": [
+        0,
+        0
+      ],
+      "opening_rank_choice": 0,
+      "primary": 0,
+      "primary_route_cells": 47,
+      "scout_anchors": [
+        [
+          -45,
+          20
+        ],
+        [
+          -43,
+          18
+        ],
+        [
+          -42,
+          16
+        ]
+      ],
+      "seat": 4,
+      "secondary": [
+        3,
+        4
+      ]
+    },
+    {
+      "actual_public_keep": [
+        -50,
+        115
+      ],
+      "keep_distances": [
+        5,
+        7,
+        9
+      ],
+      "old_guessed_keep": [
+        0,
+        0
+      ],
+      "opening_rank_choice": 5,
+      "primary": 5,
+      "primary_route_cells": 47,
+      "scout_anchors": [
+        [
+          -45,
+          110
+        ],
+        [
+          -43,
+          108
+        ],
+        [
+          -42,
+          106
+        ]
+      ],
+      "seat": 5,
+      "secondary": [
+        4,
+        6
+      ]
+    }
+  ],
+  "actual_r46_route_receipt": "08c1d5f6c578f40a7a69a2d513fb29f7b527e72cf03fc2eab828c4052b11f3ba",
+  "candidate_source_sha256": "7c94bea59e10d4a100d3d3f3e70c6976fdd95d6089aae9956cc69c7129060e5e",
+  "check_count": 17,
+  "checks": [
+    "all exact inherited source/geometry/route receipt pins",
+    "R46 actual route qualification is PASS but not full AI",
+    "R46 inherited radial base_ring=0 targets all six keeps at incorrect origin",
+    "R47 exact actual distinct public keep cells",
+    "R47 three scout choices are true first-artery public points within 5\u20139 cells of actual keep",
+    "entry scout and all public artery priorities mirror between teams",
+    "three opening lane choices independently target -90, centre and +90",
+    "visible allied ownership excludes flag from objective ranking and hidden state irrelevant",
+    "canonical inverse matches V45 involutory reflection",
+    "public north-front survey has nonzero progress at centre and mirrored own-side path on empty test geometry",
+    "public survey moves adjacent and remains inside old limit without inspecting actual stock rows",
+    "centre exact V45 scenario has six physical finite stock slots; old centre exclusion is not applicable",
+    "candidate only extends exact R46 controller; unqualified update denied",
+    "actual route anchors and canonical reflection replace old ring guesses",
+    "new centre movement is through one accepted native order with old guard/deadline machinery",
+    "lane counter can choose only ordinary fee-affordable units; delegates one inherited recruitment",
+    "no bank/people/stock/outpost/terrain mutation, artificial spawn or hidden stock planning"
+  ],
+  "detached_empty_frontage_survey": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -2
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        1,
+        -4
+      ],
+      [
+        2,
+        -5
+      ],
+      [
+        2,
+        -6
+      ],
+      [
+        3,
+        -7
+      ],
+      [
+        3,
+        -8
+      ],
+      [
+        4,
+        -9
+      ],
+      [
+        4,
+        -10
+      ],
+      [
+        4,
+        -11
+      ],
+      [
+        5,
+        -12
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -2
+      ],
+      [
+        -1,
+        -3
+      ],
+      [
+        -2,
+        -3
+      ],
+      [
+        -2,
+        -4
+      ],
+      [
+        -3,
+        -4
+      ],
+      [
+        -3,
+        -5
+      ],
+      [
+        -4,
+        -5
+      ],
+      [
+        -4,
+        -6
+      ],
+      [
+        -4,
+        -7
+      ],
+      [
+        -5,
+        -7
+      ]
+    ]
+  ],
+  "exact_source_pins": {
+    "actual-native-route-qualification.json": "08c1d5f6c578f40a7a69a2d513fb29f7b527e72cf03fc2eab828c4052b11f3ba",
+    "candidate-layout.json": "f409c27601949bf32303b4f949947f8433d7c911fa90f45a8225add3743b3557",
+    "frontier_conquest_ai.gd": "c557d9325e61bb53f801fd525d1203404c7da481658320b6ec06bb8bb4baa188",
+    "frontier_map_layout.gd": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+    "frontier_r46_parallel_fronts_ai.gd": "b38621824b443088bfee2f6dfca6ff3af0f4668840e7f6ba935f775c5525aee7",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_realm_compact_fortification_ai.gd": "45b5b786c5d63ed363adcbaed2a9439f16d6b1d89cea44c03158924ced8e93a8",
+    "frontier_team_ai.gd": "d3799a987654080c3f6c55a199a7f4017ed939ecfeb654fcc239ed201a984ce2",
+    "frontier_v36_civic_crossroads_food_access_ai.gd": "e5d55c504b481840c8bdf4ac7ba81d9ddf1e1b49089db2786a60e626371b0fe4",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "6c2a275dc31bc134e3f5302d21468b56d285dbeb2a63adfb5175e5bfeb3fa80a",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "18572f4dcf3b3efe8863e7cc7222e4db952cada2aaaa33f2f63d8da494bd138e",
+    "frontier_v9_pocket_guarded_economy_ai.gd": "812cb887fa183281eb2a5ede97ffe1594dcb2726e3584602739d38dd7c7417f2",
+    "frontier_v9_roster_preview_ai.gd": "f41b74c6e3a17ebade067883924b0207b1bd2138c043a0c987db885d3cf5001a",
+    "guard_bounded_second_haul_ai.gd": "131e7083fb0338f06c59be11a114adbb55e91c909dc8f2084df5f1394749e8c8"
+  },
+  "pass": true,
+  "scope": "detached public-geometry/ranking analog and static source assertions only; not GDScript parse/run, native AI result, opponent balance, export or Web"
+}

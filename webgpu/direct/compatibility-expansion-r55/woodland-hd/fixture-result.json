@@ -1,0 +1,889 @@
+{
+  "schema": "vc-r55-woodland-detached-source-fit/1",
+  "scope": "independently CPU-decoded actual original GLB meshopt geometry and exact six real R54 prior mask signatures/poses; synthetic current/explored bytes, no actual runtime GPU materials decode, no browser/render/screenshot, no gameplay or fog change",
+  "passed": 68,
+  "checks": [
+    "exact uploaded source original pine-mature",
+    "exact original source image slices and dimensions pine-mature",
+    "exact uploaded source original spruce-mature",
+    "exact original source image slices and dimensions spruce-mature",
+    "exact uploaded source original pine-secondary",
+    "exact original source image slices and dimensions pine-secondary",
+    "exact uploaded source original spruce-secondary",
+    "exact original source image slices and dimensions spruce-secondary",
+    "exact uploaded source original beech-secondary",
+    "exact original source image slices and dimensions beech-secondary",
+    "immutable composition identity pine-led",
+    "complete three-tree source counts pine-led",
+    "immutable composition identity spruce-led",
+    "complete three-tree source counts spruce-led",
+    "immutable composition identity pine-led-low",
+    "complete three-tree source counts pine-led-low",
+    "immutable composition identity spruce-led-low",
+    "complete three-tree source counts spruce-led-low",
+    "six genuine old-render native 19-cell wood rows",
+    "actual captured source world/cell stock:1",
+    "actual exact physical old native 19-mask stock:1",
+    "all padded exact source pieces inside captured 19 native cells stock:1 pine-led",
+    "all padded exact source pieces inside captured 19 native cells stock:1 spruce-led",
+    "all padded exact source pieces inside captured 19 native cells stock:1 pine-led-low",
+    "all padded exact source pieces inside captured 19 native cells stock:1 spruce-led-low",
+    "actual captured source world/cell stock:4",
+    "actual exact physical old native 19-mask stock:4",
+    "all padded exact source pieces inside captured 19 native cells stock:4 pine-led",
+    "all padded exact source pieces inside captured 19 native cells stock:4 spruce-led",
+    "all padded exact source pieces inside captured 19 native cells stock:4 pine-led-low",
+    "all padded exact source pieces inside captured 19 native cells stock:4 spruce-led-low",
+    "actual captured source world/cell stock:6",
+    "actual exact physical old native 19-mask stock:6",
+    "all padded exact source pieces inside captured 19 native cells stock:6 pine-led",
+    "all padded exact source pieces inside captured 19 native cells stock:6 spruce-led",
+    "all padded exact source pieces inside captured 19 native cells stock:6 pine-led-low",
+    "all padded exact source pieces inside captured 19 native cells stock:6 spruce-led-low",
+    "actual captured source world/cell stock:7",
+    "actual exact physical old native 19-mask stock:7",
+    "all padded exact source pieces inside captured 19 native cells stock:7 pine-led",
+    "all padded exact source pieces inside captured 19 native cells stock:7 spruce-led",
+    "all padded exact source pieces inside captured 19 native cells stock:7 pine-led-low",
+    "all padded exact source pieces inside captured 19 native cells stock:7 spruce-led-low",
+    "actual captured source world/cell stock:8",
+    "actual exact physical old native 19-mask stock:8",
+    "all padded exact source pieces inside captured 19 native cells stock:8 pine-led",
+    "all padded exact source pieces inside captured 19 native cells stock:8 spruce-led",
+    "all padded exact source pieces inside captured 19 native cells stock:8 pine-led-low",
+    "all padded exact source pieces inside captured 19 native cells stock:8 spruce-led-low",
+    "actual captured source world/cell stock:9",
+    "actual exact physical old native 19-mask stock:9",
+    "all padded exact source pieces inside captured 19 native cells stock:9 pine-led",
+    "all padded exact source pieces inside captured 19 native cells stock:9 spruce-led",
+    "all padded exact source pieces inside captured 19 native cells stock:9 pine-led-low",
+    "all padded exact source pieces inside captured 19 native cells stock:9 spruce-led-low",
+    "deterministic native exact source admission stock:1",
+    "deterministic native exact source admission stock:4",
+    "deterministic native exact source admission stock:6",
+    "deterministic native exact source admission stock:7",
+    "deterministic native exact source admission stock:8",
+    "deterministic native exact source admission stock:9",
+    "actual six-mask budget bound",
+    "native camera distance admits real LOD1 and LOD2 tiers",
+    "fixture expected live proof permitted exact native woodland ground pigment",
+    "wrong source rejected for woodland ground pigment",
+    "nonmatching live material cannot claim forest ground pigment",
+    "visual budget fallback",
+    "stale cached geometry cannot disclose hidden stock"
+  ],
+  "actualR54ReceiptSha256": "04229b774b1d001a2671c7454d10659d491e60c4a74eab2100c9a7b67db76abf",
+  "fitRows": [
+    {
+      "id": "stock:1",
+      "variant": "pine-led",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 2899,
+        "pieceChecks": 2899,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 9,
+        "vertexCount": 23840,
+        "wholeBounds": [
+          -15.996688321516555,
+          -83.92595118057613,
+          -13.020291385045917,
+          -81.19806047797344
+        ]
+      },
+      "physicalSize": [
+        2.9763969364706377,
+        3.6785863097240608,
+        2.727890702602708
+      ]
+    },
+    {
+      "id": "stock:1",
+      "variant": "spruce-led",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 2980,
+        "pieceChecks": 2980,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 8,
+        "vertexCount": 23030,
+        "wholeBounds": [
+          -15.888505413578159,
+          -83.5478833137814,
+          -13.058462012726368,
+          -81.24740542045203
+        ]
+      },
+      "physicalSize": [
+        2.8300434008517907,
+        3.2546495727896687,
+        2.3004778933293797
+      ]
+    },
+    {
+      "id": "stock:1",
+      "variant": "pine-led-low",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 1556,
+        "pieceChecks": 1556,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 8,
+        "vertexCount": 12599,
+        "wholeBounds": [
+          -15.979284841647921,
+          -83.92595118057613,
+          -13.020291385045917,
+          -81.19806047797344
+        ]
+      },
+      "physicalSize": [
+        2.958993456602004,
+        3.66630586641587,
+        2.727890702602708
+      ]
+    },
+    {
+      "id": "stock:1",
+      "variant": "spruce-led-low",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 1345,
+        "pieceChecks": 1345,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 7,
+        "vertexCount": 9418,
+        "wholeBounds": [
+          -15.888505413578159,
+          -83.5711878241528,
+          -13.058462012726368,
+          -81.24740542045203
+        ]
+      },
+      "physicalSize": [
+        2.8300434008517907,
+        3.2030217668414114,
+        2.323782403700787
+      ]
+    },
+    {
+      "id": "stock:4",
+      "variant": "pine-led",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 2899,
+        "pieceChecks": 2899,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 9,
+        "vertexCount": 23840,
+        "wholeBounds": [
+          -20.246688321516558,
+          -76.56473749649415,
+          -17.27029138504592,
+          -73.83684679389145
+        ]
+      },
+      "physicalSize": [
+        2.9763969364706377,
+        3.6785863097240608,
+        2.727890702602708
+      ]
+    },
+    {
+      "id": "stock:4",
+      "variant": "spruce-led",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 2980,
+        "pieceChecks": 2980,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 8,
+        "vertexCount": 23030,
+        "wholeBounds": [
+          -20.13850541357816,
+          -76.18666962969941,
+          -17.308462012726366,
+          -73.88619173637004
+        ]
+      },
+      "physicalSize": [
+        2.8300434008517907,
+        3.2546495727896687,
+        2.3004778933293797
+      ]
+    },
+    {
+      "id": "stock:4",
+      "variant": "pine-led-low",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 1556,
+        "pieceChecks": 1556,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 8,
+        "vertexCount": 12599,
+        "wholeBounds": [
+          -20.229284841647925,
+          -76.56473749649415,
+          -17.27029138504592,
+          -73.83684679389145
+        ]
+      },
+      "physicalSize": [
+        2.958993456602004,
+        3.66630586641587,
+        2.727890702602708
+      ]
+    },
+    {
+      "id": "stock:4",
+      "variant": "spruce-led-low",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 1345,
+        "pieceChecks": 1345,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 7,
+        "vertexCount": 9418,
+        "wholeBounds": [
+          -20.13850541357816,
+          -76.20997414007081,
+          -17.308462012726366,
+          -73.88619173637004
+        ]
+      },
+      "physicalSize": [
+        2.8300434008517907,
+        3.2030217668414114,
+        2.323782403700787
+      ]
+    },
+    {
+      "id": "stock:6",
+      "variant": "pine-led",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 2899,
+        "pieceChecks": 2899,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 9,
+        "vertexCount": 23840,
+        "wholeBounds": [
+          14.178312822892643,
+          -97.91226404678714,
+          17.15470975936328,
+          -95.18437334418445
+        ]
+      },
+      "physicalSize": [
+        2.9763969364706377,
+        3.6785863097240608,
+        2.727890702602708
+      ]
+    },
+    {
+      "id": "stock:6",
+      "variant": "spruce-led",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 2980,
+        "pieceChecks": 2980,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 8,
+        "vertexCount": 23030,
+        "wholeBounds": [
+          14.28649573083104,
+          -97.5341961799924,
+          17.11653913168283,
+          -95.23371828666303
+        ]
+      },
+      "physicalSize": [
+        2.8300434008517907,
+        3.2546495727896687,
+        2.3004778933293797
+      ]
+    },
+    {
+      "id": "stock:6",
+      "variant": "pine-led-low",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 1556,
+        "pieceChecks": 1556,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 8,
+        "vertexCount": 12599,
+        "wholeBounds": [
+          14.195716302761276,
+          -97.91226404678714,
+          17.15470975936328,
+          -95.18437334418445
+        ]
+      },
+      "physicalSize": [
+        2.958993456602004,
+        3.66630586641587,
+        2.727890702602708
+      ]
+    },
+    {
+      "id": "stock:6",
+      "variant": "spruce-led-low",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 1345,
+        "pieceChecks": 1345,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 7,
+        "vertexCount": 9418,
+        "wholeBounds": [
+          14.28649573083104,
+          -97.55750069036381,
+          17.11653913168283,
+          -95.23371828666303
+        ]
+      },
+      "physicalSize": [
+        2.8300434008517907,
+        3.2030217668414114,
+        2.323782403700787
+      ]
+    },
+    {
+      "id": "stock:7",
+      "variant": "pine-led",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 2899,
+        "pieceChecks": 2899,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 9,
+        "vertexCount": 23840,
+        "wholeBounds": [
+          16.303312822892643,
+          -89.81492823135744,
+          19.279709759363282,
+          -87.08703752875475
+        ]
+      },
+      "physicalSize": [
+        2.9763969364706377,
+        3.6785863097240608,
+        2.727890702602708
+      ]
+    },
+    {
+      "id": "stock:7",
+      "variant": "spruce-led",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 2980,
+        "pieceChecks": 2980,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 8,
+        "vertexCount": 23030,
+        "wholeBounds": [
+          16.411495730831042,
+          -89.4368603645627,
+          19.241539131682835,
+          -87.13638247123333
+        ]
+      },
+      "physicalSize": [
+        2.8300434008517907,
+        3.2546495727896687,
+        2.3004778933293797
+      ]
+    },
+    {
+      "id": "stock:7",
+      "variant": "pine-led-low",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 1556,
+        "pieceChecks": 1556,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 8,
+        "vertexCount": 12599,
+        "wholeBounds": [
+          16.320716302761276,
+          -89.81492823135744,
+          19.279709759363282,
+          -87.08703752875475
+        ]
+      },
+      "physicalSize": [
+        2.958993456602004,
+        3.66630586641587,
+        2.727890702602708
+      ]
+    },
+    {
+      "id": "stock:7",
+      "variant": "spruce-led-low",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 1345,
+        "pieceChecks": 1345,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 7,
+        "vertexCount": 9418,
+        "wholeBounds": [
+          16.411495730831042,
+          -89.46016487493411,
+          19.241539131682835,
+          -87.13638247123333
+        ]
+      },
+      "physicalSize": [
+        2.8300434008517907,
+        3.2030217668414114,
+        2.323782403700787
+      ]
+    },
+    {
+      "id": "stock:8",
+      "variant": "pine-led",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 2899,
+        "pieceChecks": 2899,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 9,
+        "vertexCount": 23840,
+        "wholeBounds": [
+          16.303312822892643,
+          -82.45371454727544,
+          19.279709759363282,
+          -79.72582384467275
+        ]
+      },
+      "physicalSize": [
+        2.9763969364706377,
+        3.6785863097240608,
+        2.727890702602708
+      ]
+    },
+    {
+      "id": "stock:8",
+      "variant": "spruce-led",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 2980,
+        "pieceChecks": 2980,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 8,
+        "vertexCount": 23030,
+        "wholeBounds": [
+          16.411495730831042,
+          -82.0756466804807,
+          19.241539131682835,
+          -79.77516878715133
+        ]
+      },
+      "physicalSize": [
+        2.8300434008517907,
+        3.2546495727896687,
+        2.3004778933293797
+      ]
+    },
+    {
+      "id": "stock:8",
+      "variant": "pine-led-low",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 1556,
+        "pieceChecks": 1556,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 8,
+        "vertexCount": 12599,
+        "wholeBounds": [
+          16.320716302761276,
+          -82.45371454727544,
+          19.279709759363282,
+          -79.72582384467275
+        ]
+      },
+      "physicalSize": [
+        2.958993456602004,
+        3.66630586641587,
+        2.727890702602708
+      ]
+    },
+    {
+      "id": "stock:8",
+      "variant": "spruce-led-low",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 1345,
+        "pieceChecks": 1345,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 7,
+        "vertexCount": 9418,
+        "wholeBounds": [
+          16.411495730831042,
+          -82.0989511908521,
+          19.241539131682835,
+          -79.77516878715133
+        ]
+      },
+      "physicalSize": [
+        2.8300434008517907,
+        3.2030217668414114,
+        2.323782403700787
+      ]
+    },
+    {
+      "id": "stock:9",
+      "variant": "pine-led",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 2899,
+        "pieceChecks": 2899,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 9,
+        "vertexCount": 23840,
+        "wholeBounds": [
+          14.178312822892643,
+          -74.35637110245113,
+          17.15470975936328,
+          -71.62848039984844
+        ]
+      },
+      "physicalSize": [
+        2.9763969364706377,
+        3.6785863097240608,
+        2.727890702602708
+      ]
+    },
+    {
+      "id": "stock:9",
+      "variant": "spruce-led",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 2980,
+        "pieceChecks": 2980,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 8,
+        "vertexCount": 23030,
+        "wholeBounds": [
+          14.28649573083104,
+          -73.9783032356564,
+          17.11653913168283,
+          -71.67782534232703
+        ]
+      },
+      "physicalSize": [
+        2.8300434008517907,
+        3.2546495727896687,
+        2.3004778933293797
+      ]
+    },
+    {
+      "id": "stock:9",
+      "variant": "pine-led-low",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 1556,
+        "pieceChecks": 1556,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 8,
+        "vertexCount": 12599,
+        "wholeBounds": [
+          14.195716302761276,
+          -74.35637110245113,
+          17.15470975936328,
+          -71.62848039984844
+        ]
+      },
+      "physicalSize": [
+        2.958993456602004,
+        3.66630586641587,
+        2.727890702602708
+      ]
+    },
+    {
+      "id": "stock:9",
+      "variant": "spruce-led-low",
+      "fit": {
+        "ok": true,
+        "classification": "PIECES_FIT_WITH_WHOLE_GAP",
+        "wholeBoundsFits": false,
+        "pieceCount": 1345,
+        "pieceChecks": 1345,
+        "failedPieceCount": 0,
+        "failedPieces": [],
+        "componentBoundsRejectedCount": 0,
+        "triangleFallbackChecks": 0,
+        "triangleFallbackFailed": 0,
+        "triangleFallbackRescuedPieces": 0,
+        "meshCount": 7,
+        "vertexCount": 9418,
+        "wholeBounds": [
+          14.28649573083104,
+          -74.0016077460278,
+          17.11653913168283,
+          -71.67782534232703
+        ]
+      },
+      "physicalSize": [
+        2.8300434008517907,
+        3.2030217668414114,
+        2.323782403700787
+      ]
+    }
+  ],
+  "accepted": 6,
+  "nearLOD1": 2,
+  "farLOD2": 4,
+  "actualFixtureBudget": {
+    "triangles": 72726,
+    "drawGroups": 47
+  },
+  "sourceBounds": {
+    "pine-mature": [
+      [
+        -4.711054687959563,
+        -0.42576339840888977,
+        -5.958523273468018
+      ],
+      [
+        6.248098259431731,
+        20.594729800014314,
+        5.110075950622559
+      ]
+    ],
+    "spruce-mature": [
+      [
+        -5.4138760228837475,
+        -0.479085236787796,
+        -4.4872304626462
+      ],
+      [
+        4.887385334559773,
+        20.119962692260742,
+        5.411417646026327
+      ]
+    ],
+    "pine-secondary": [
+      [
+        -4.46623420715332,
+        -0.15000000596046448,
+        -5.837009059748724
+      ],
+      [
+        6.324289798736572,
+        20.800319230701646,
+        4.828376876673773
+      ]
+    ],
+    "spruce-secondary": [
+      [
+        -5.2835910783091915,
+        -0.15000000596046448,
+        -4.417302390150654
+      ],
+      [
+        4.71921806195177,
+        20.122289657592773,
+        5.548733969740498
+      ]
+    ],
+    "beech-secondary": [
+      [
+        -6.452722309848433,
+        -0.20000000298023224,
+        -7.259529873475451
+      ],
+      [
+        7.825581311008101,
+        24.62909507751465,
+        8.206341549500841
+      ]
+    ]
+  },
+  "variantPhysicalSize": {
+    "pine-led": [
+      2.9763969364706377,
+      3.6785863097240608,
+      2.727890702602708
+    ],
+    "spruce-led": [
+      2.8300434008517907,
+      3.2546495727896687,
+      2.3004778933293797
+    ],
+    "pine-led-low": [
+      2.958993456602004,
+      3.66630586641587,
+      2.727890702602708
+    ],
+    "spruce-led-low": [
+      2.8300434008517907,
+      3.2030217668414114,
+      2.323782403700787
+    ]
+  }
+}

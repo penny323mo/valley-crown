@@ -1,0 +1,2804 @@
+{
+  "scope": "R48 private archive exact GLB/image bytes; role/static maps as authored and bound in model, not proof of runtime decode/sampling or visual improvement; R46 same files compared by hash",
+  "glb": [
+    {
+      "file": "strongholds/stone-keep-compound.glb",
+      "bytes": 1446116,
+      "sha256": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+      "triangles_material_sum": 8570,
+      "images": [
+        {
+          "index": 0,
+          "name": "masonry",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 19492,
+          "sha256": "fc8f90c4ca8142bc6fddde95bd59f8ad78233d18c610c5d4d5f6d90ac4611fc1"
+        },
+        {
+          "index": 1,
+          "name": "ashlar",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 12164,
+          "sha256": "78ab88421ea4d263f397ebde2d2950a07f042ca2a500e283e92992872c7eb3f9"
+        },
+        {
+          "index": 2,
+          "name": "slate_normal",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 81644,
+          "sha256": "0b2c7e20e8433703f17335da963a45ed9863eeea7ac8180bfe1a283592fccb3a"
+        },
+        {
+          "index": 3,
+          "name": "slate",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 31100,
+          "sha256": "bec0fa5beafbe443652aaf7b99302e2c9d5ace06871615c755edc6014025c9f2"
+        },
+        {
+          "index": 4,
+          "name": "boards_normal",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 53161,
+          "sha256": "08fc9a2aa191a27912328796b9d9154cf423614f4d7237ce3869468a16207503"
+        },
+        {
+          "index": 5,
+          "name": "boards",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 16525,
+          "sha256": "6e1c8e2fd673da2db72cc5daa10414faa7dd21f38a8987934b743c420065f5bd"
+        },
+        {
+          "index": 6,
+          "name": "earth",
+          "mime_type": "image/jpeg",
+          "width": 256,
+          "height": 256,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 8056,
+          "sha256": "8633c2dc08072c4869455d7ada14bebe281098c5cdf158d9f7a128f186c08c0c"
+        },
+        {
+          "index": 7,
+          "name": "earth_normal",
+          "mime_type": "image/jpeg",
+          "width": 256,
+          "height": 256,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 23534,
+          "sha256": "4542ecbb84e6d74836fe3707946c72054df2866b4b253ecf805cf4cfca2dc4d8"
+        },
+        {
+          "index": 8,
+          "name": "tstone",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 18817,
+          "sha256": "a17a5496bd161bca2832e25bf98954e8da90090b4d8b05cdc17aa40ddf6a854f"
+        },
+        {
+          "index": 9,
+          "name": "tstone_normal",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 43742,
+          "sha256": "6daa4ab173bb8bb8a205b32d36c9555d122bcd1c2ff364de3ddcf34c016e16ca"
+        },
+        {
+          "index": 10,
+          "name": "grass",
+          "mime_type": "image/jpeg",
+          "width": 256,
+          "height": 256,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 7992,
+          "sha256": "d33c14f106703107a9f7d1fc893bba062ced1490e8a5ad1ec6b8f978ac067a0c"
+        },
+        {
+          "index": 11,
+          "name": "grass_normal",
+          "mime_type": "image/jpeg",
+          "width": 256,
+          "height": 256,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 24983,
+          "sha256": "354e16625e64b81835504de46e2a4d26f51b71b6b00a8b449a907334808693c3"
+        },
+        {
+          "index": 12,
+          "name": "planks",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 22642,
+          "sha256": "9f3a8a344a065e985d50b1c971646b3068067f58572ebee432129fae38df7da6"
+        },
+        {
+          "index": 13,
+          "name": "planks_normal",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 41825,
+          "sha256": "ebf616534bb7ad06f6e026bad5920e419003e4efc7e0fb27f85a1bfc5487135a"
+        },
+        {
+          "index": 14,
+          "name": "earth",
+          "mime_type": "image/jpeg",
+          "width": 256,
+          "height": 256,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 8056,
+          "sha256": "8633c2dc08072c4869455d7ada14bebe281098c5cdf158d9f7a128f186c08c0c"
+        },
+        {
+          "index": 15,
+          "name": "earth_normal",
+          "mime_type": "image/jpeg",
+          "width": 256,
+          "height": 256,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 23534,
+          "sha256": "4542ecbb84e6d74836fe3707946c72054df2866b4b253ecf805cf4cfca2dc4d8"
+        },
+        {
+          "index": 16,
+          "name": "tstone",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 18817,
+          "sha256": "a17a5496bd161bca2832e25bf98954e8da90090b4d8b05cdc17aa40ddf6a854f"
+        },
+        {
+          "index": 17,
+          "name": "tstone_normal",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 43742,
+          "sha256": "6daa4ab173bb8bb8a205b32d36c9555d122bcd1c2ff364de3ddcf34c016e16ca"
+        },
+        {
+          "index": 18,
+          "name": "grass",
+          "mime_type": "image/jpeg",
+          "width": 256,
+          "height": 256,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 7992,
+          "sha256": "d33c14f106703107a9f7d1fc893bba062ced1490e8a5ad1ec6b8f978ac067a0c"
+        },
+        {
+          "index": 19,
+          "name": "grass_normal",
+          "mime_type": "image/jpeg",
+          "width": 256,
+          "height": 256,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 24983,
+          "sha256": "354e16625e64b81835504de46e2a4d26f51b71b6b00a8b449a907334808693c3"
+        },
+        {
+          "index": 20,
+          "name": "slate",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 25364,
+          "sha256": "1b13350af69cfcb0ca5ad6cb783b72b1c14e2af9afe3e805fd36849af547853f"
+        },
+        {
+          "index": 21,
+          "name": "slate_normal",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 80367,
+          "sha256": "387c36522b7eff58de68930e5c0abf77d7213209194926a9d609aa8e44deaea5"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "Stone",
+          "triangles": 4264,
+          "maps": {
+            "base": {
+              "image": 0,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": null,
+              "wrapT": null
+            }
+          }
+        },
+        {
+          "material": 1,
+          "name": "Stone_Trim",
+          "triangles": 1361,
+          "maps": {
+            "base": {
+              "image": 1,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": null,
+              "wrapT": null
+            }
+          }
+        },
+        {
+          "material": 2,
+          "name": "Roof_Slate",
+          "triangles": 6,
+          "maps": {
+            "base": {
+              "image": 3,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": null,
+              "wrapT": null
+            },
+            "normal": {
+              "image": 2,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": null,
+              "wrapT": null
+            }
+          }
+        },
+        {
+          "material": 3,
+          "name": "Door_Wood",
+          "triangles": 68,
+          "maps": {
+            "base": {
+              "image": 5,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": null,
+              "wrapT": null
+            },
+            "normal": {
+              "image": 4,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": null,
+              "wrapT": null
+            }
+          }
+        },
+        {
+          "material": 4,
+          "name": "Iron",
+          "triangles": 52,
+          "maps": {}
+        },
+        {
+          "material": 5,
+          "name": "Void",
+          "triangles": 1248,
+          "maps": {}
+        },
+        {
+          "material": 6,
+          "name": "Banner_Red",
+          "triangles": 1,
+          "maps": {}
+        },
+        {
+          "material": 7,
+          "name": "Base_Earth",
+          "triangles": 0,
+          "maps": {
+            "base": {
+              "image": 6,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 7,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 8,
+          "name": "Window_Dark",
+          "triangles": 24,
+          "maps": {}
+        },
+        {
+          "material": 9,
+          "name": "Castle_Stone",
+          "triangles": 36,
+          "maps": {
+            "base": {
+              "image": 8,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 9,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 10,
+          "name": "Castle_Dark",
+          "triangles": 246,
+          "maps": {
+            "base": {
+              "image": 8,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 9,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 11,
+          "name": "Meadow",
+          "triangles": 0,
+          "maps": {
+            "base": {
+              "image": 10,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 11,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 12,
+          "name": "Oak_Plank",
+          "triangles": 0,
+          "maps": {
+            "base": {
+              "image": 12,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 13,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 13,
+          "name": "Iron_Dark",
+          "triangles": 192,
+          "maps": {}
+        },
+        {
+          "material": 14,
+          "name": "Base_Earth",
+          "triangles": 0,
+          "maps": {
+            "base": {
+              "image": 14,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 15,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 15,
+          "name": "Window_Dark",
+          "triangles": 144,
+          "maps": {}
+        },
+        {
+          "material": 16,
+          "name": "Castle_Stone",
+          "triangles": 184,
+          "maps": {
+            "base": {
+              "image": 16,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 17,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 17,
+          "name": "Castle_Dark",
+          "triangles": 664,
+          "maps": {
+            "base": {
+              "image": 16,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 17,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 18,
+          "name": "Meadow",
+          "triangles": 0,
+          "maps": {
+            "base": {
+              "image": 18,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 19,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 19,
+          "name": "Roof_Slate",
+          "triangles": 80,
+          "maps": {
+            "base": {
+              "image": 20,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 21,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": null,
+              "min": null,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        }
+      ],
+      "same_in_R46": true
+    },
+    {
+      "file": "tevy/castle-keep-lod1.glb",
+      "bytes": 1209296,
+      "sha256": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+      "triangles_material_sum": 15600,
+      "images": [
+        {
+          "index": 0,
+          "name": "dressed_l1_normal",
+          "mime_type": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "mime": "KTX2",
+          "mip_levels": 9,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 77227,
+          "sha256": "3963bff013809ea9e6945be4ec6b57df504d2398a20bb28cf4f0539cc806efd7"
+        },
+        {
+          "index": 1,
+          "name": "dressed_l1_color",
+          "mime_type": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "mime": "KTX2",
+          "mip_levels": 9,
+          "vk_format": 0,
+          "supercompression": 1,
+          "bytes": 21352,
+          "sha256": "3ae00c07da75096792d502c4786adcc95b8877334ee1ea7dea2d34b708519f84"
+        },
+        {
+          "index": 2,
+          "name": "dressed_l1_orm",
+          "mime_type": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "mime": "KTX2",
+          "mip_levels": 9,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 63828,
+          "sha256": "87eb3a664f38e5afc96586acca0b302300cb42b06f5ddfb25f6cce596c2ad0c0"
+        },
+        {
+          "index": 3,
+          "name": "iron_l1_normal",
+          "mime_type": "image/ktx2",
+          "width": 64,
+          "height": 64,
+          "mime": "KTX2",
+          "mip_levels": 7,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 3751,
+          "sha256": "8c3b09d923bbb2ffedb3582089fe6f8deb5b9877e28b81c7e0416b6e9d72b6df"
+        },
+        {
+          "index": 4,
+          "name": "iron_l1_color",
+          "mime_type": "image/ktx2",
+          "width": 64,
+          "height": 64,
+          "mime": "KTX2",
+          "mip_levels": 7,
+          "vk_format": 0,
+          "supercompression": 1,
+          "bytes": 1692,
+          "sha256": "f11bd9762188f860108384986bbbfb3590a1f00d6866173a652a0fca707e55d9"
+        },
+        {
+          "index": 5,
+          "name": "iron_l1_orm",
+          "mime_type": "image/ktx2",
+          "width": 64,
+          "height": 64,
+          "mime": "KTX2",
+          "mip_levels": 7,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 5070,
+          "sha256": "fee18fdf089054966745c7161e40d62a3e4b989a79bcb0f14d4bb1220de9f5ce"
+        },
+        {
+          "index": 6,
+          "name": "lead_l1_normal",
+          "mime_type": "image/ktx2",
+          "width": 128,
+          "height": 128,
+          "mime": "KTX2",
+          "mip_levels": 8,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 9040,
+          "sha256": "e5128e887bfbf03e66ed6b8838d719a936cc01af6e1780c9f35ef6bd6b5a66ac"
+        },
+        {
+          "index": 7,
+          "name": "lead_l1_color",
+          "mime_type": "image/ktx2",
+          "width": 128,
+          "height": 128,
+          "mime": "KTX2",
+          "mip_levels": 8,
+          "vk_format": 0,
+          "supercompression": 1,
+          "bytes": 4039,
+          "sha256": "b18ac69e19a7224840852e36db2c16925426064dda167ef34c872dafc93b519f"
+        },
+        {
+          "index": 8,
+          "name": "lead_l1_orm",
+          "mime_type": "image/ktx2",
+          "width": 128,
+          "height": 128,
+          "mime": "KTX2",
+          "mip_levels": 8,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 11470,
+          "sha256": "8ef3debabb6c96d563c032764c8901c5cd7f40cde6041dd765ca04baebc57a65"
+        },
+        {
+          "index": 9,
+          "name": "stone_l1_normal",
+          "mime_type": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "mime": "KTX2",
+          "mip_levels": 10,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 322328,
+          "sha256": "a88dcade542d13040e2ed41b5d621aa8adae3ba7a211c2792b33fd45fcde31b6"
+        },
+        {
+          "index": 10,
+          "name": "stone_l1_color",
+          "mime_type": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "mime": "KTX2",
+          "mip_levels": 10,
+          "vk_format": 0,
+          "supercompression": 1,
+          "bytes": 80714,
+          "sha256": "a38c42dc447f7c1b22714240ac8d267b6180395652d579aa880cf82b4f95edb8"
+        },
+        {
+          "index": 11,
+          "name": "stone_l1_orm",
+          "mime_type": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "mime": "KTX2",
+          "mip_levels": 10,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 238465,
+          "sha256": "77f40bb34af1e0dc209666a8061df4a31b02c38f23427d333115b9bdc980e26b"
+        },
+        {
+          "index": 12,
+          "name": "wood_l1_normal",
+          "mime_type": "image/ktx2",
+          "width": 128,
+          "height": 128,
+          "mime": "KTX2",
+          "mip_levels": 8,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 18272,
+          "sha256": "c2a47dd6950d4c81e89002a916c43ff0c14ce5cb72abd9f670eb93a61b253124"
+        },
+        {
+          "index": 13,
+          "name": "wood_l1_color",
+          "mime_type": "image/ktx2",
+          "width": 128,
+          "height": 128,
+          "mime": "KTX2",
+          "mip_levels": 8,
+          "vk_format": 0,
+          "supercompression": 1,
+          "bytes": 5186,
+          "sha256": "e5bca4248c935ec6249015a09c57f2cc591d3417b02044b20914b84cd079447d"
+        },
+        {
+          "index": 14,
+          "name": "wood_l1_orm",
+          "mime_type": "image/ktx2",
+          "width": 128,
+          "height": 128,
+          "mime": "KTX2",
+          "mip_levels": 8,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 15619,
+          "sha256": "f41c9faa2d08763423043dbee45054de0c4be1e202b48010b82d7d0cd50ff909"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "dark_l1",
+          "triangles": 1260,
+          "maps": {}
+        },
+        {
+          "material": 1,
+          "name": "dressed_l1",
+          "triangles": 6702,
+          "maps": {
+            "base": {
+              "image": 1,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "metal_rough": {
+              "image": 2,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 0,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 2,
+          "name": "iron_l1",
+          "triangles": 84,
+          "maps": {
+            "base": {
+              "image": 4,
+              "dimensions": [
+                64,
+                64
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "metal_rough": {
+              "image": 5,
+              "dimensions": [
+                64,
+                64
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 3,
+              "dimensions": [
+                64,
+                64
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 3,
+          "name": "lead_l1",
+          "triangles": 94,
+          "maps": {
+            "base": {
+              "image": 7,
+              "dimensions": [
+                128,
+                128
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "metal_rough": {
+              "image": 8,
+              "dimensions": [
+                128,
+                128
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 6,
+              "dimensions": [
+                128,
+                128
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 4,
+          "name": "stone_l1",
+          "triangles": 7232,
+          "maps": {
+            "base": {
+              "image": 10,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "metal_rough": {
+              "image": 11,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 9,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 5,
+          "name": "wood_l1",
+          "triangles": 228,
+          "maps": {
+            "base": {
+              "image": 13,
+              "dimensions": [
+                128,
+                128
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "metal_rough": {
+              "image": 14,
+              "dimensions": [
+                128,
+                128
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 12,
+              "dimensions": [
+                128,
+                128
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        }
+      ],
+      "same_in_R46": true
+    },
+    {
+      "file": "roles/worker-team0.glb",
+      "bytes": 2170412,
+      "sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+      "triangles_material_sum": 5750,
+      "images": [
+        {
+          "index": 0,
+          "name": "r133-neutral-wool-wardens",
+          "mime_type": "image/png",
+          "width": 512,
+          "height": 512,
+          "mime": "PNG",
+          "mode": "RGBA",
+          "bytes": 176784,
+          "sha256": "ce62224c9d8503d574e508e2d7166bc6e902c94fdc6db9d915beb56b7f037b35"
+        },
+        {
+          "index": 1,
+          "name": "vinish-farmer-work-native",
+          "mime_type": "image/png",
+          "width": 512,
+          "height": 512,
+          "mime": "PNG",
+          "mode": "RGBA",
+          "bytes": 2249,
+          "sha256": "be1de55db39f17b2634a62377b364a35e37e8b0c8392e3c65c87902e82496126"
+        },
+        {
+          "index": 2,
+          "name": "vinish-farmer-work-native2",
+          "mime_type": "image/png",
+          "width": 512,
+          "height": 512,
+          "mime": "PNG",
+          "mode": "RGBA",
+          "bytes": 270139,
+          "sha256": "a977733b318c8499345f65704779723f61719eff0f862d1b9667ece82be4b668"
+        },
+        {
+          "index": 3,
+          "name": "villager_atlas",
+          "mime_type": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 453219,
+          "sha256": "c9a1dd0a1e5a0e796ea6ca765ecfdd76a4567c283152b182ff9fe191854a2203"
+        },
+        {
+          "index": 4,
+          "name": "r133c-weathered-reed",
+          "mime_type": "image/png",
+          "width": 256,
+          "height": 256,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 99504,
+          "sha256": "2274a485f66a0b07768806c81cb4dfc90ae5257c94fdfa79e1b992f38a5d1a9f"
+        },
+        {
+          "index": 5,
+          "name": "stable_hay_normal",
+          "mime_type": "image/png",
+          "width": 256,
+          "height": 256,
+          "mime": "PNG",
+          "mode": "RGBA",
+          "bytes": 140012,
+          "sha256": "2c505fc865ec4b7640eeef994ef3a74660bdd922024815117756f1bb1c8dcd92"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "Mobile single PBR atlas",
+          "triangles": 5150,
+          "maps": {
+            "base": {
+              "image": 0,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            },
+            "metal_rough": {
+              "image": 1,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            },
+            "normal": {
+              "image": 2,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            }
+          }
+        },
+        {
+          "material": 1,
+          "name": "Existing Worker Tools (Quaternius _ KayKit source)",
+          "triangles": 264,
+          "maps": {
+            "base": {
+              "image": 3,
+              "dimensions": [
+                1024,
+                1024
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            }
+          }
+        },
+        {
+          "material": 2,
+          "name": null,
+          "triangles": 312,
+          "maps": {
+            "base": {
+              "image": 4,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            },
+            "normal": {
+              "image": 5,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            }
+          }
+        },
+        {
+          "material": 3,
+          "name": null,
+          "triangles": 24,
+          "maps": {}
+        }
+      ],
+      "same_in_R46": true
+    },
+    {
+      "file": "roles/worker-team1.glb",
+      "bytes": 2167464,
+      "sha256": "bf2948299c0248160a45cddf0e5e4ef70170e5b8cceda262a321cd9cc6c91f66",
+      "triangles_material_sum": 5750,
+      "images": [
+        {
+          "index": 0,
+          "name": "r133-neutral-wool-riders",
+          "mime_type": "image/png",
+          "width": 512,
+          "height": 512,
+          "mime": "PNG",
+          "mode": "RGBA",
+          "bytes": 173834,
+          "sha256": "72a7c8c89373bf3758829ff607c75ed3303cb3aaa6626cbea794e85f027260a0"
+        },
+        {
+          "index": 1,
+          "name": "vinish-farmer-work-native",
+          "mime_type": "image/png",
+          "width": 512,
+          "height": 512,
+          "mime": "PNG",
+          "mode": "RGBA",
+          "bytes": 2249,
+          "sha256": "be1de55db39f17b2634a62377b364a35e37e8b0c8392e3c65c87902e82496126"
+        },
+        {
+          "index": 2,
+          "name": "vinish-farmer-work-native2",
+          "mime_type": "image/png",
+          "width": 512,
+          "height": 512,
+          "mime": "PNG",
+          "mode": "RGBA",
+          "bytes": 270139,
+          "sha256": "a977733b318c8499345f65704779723f61719eff0f862d1b9667ece82be4b668"
+        },
+        {
+          "index": 3,
+          "name": "villager_atlas",
+          "mime_type": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 453219,
+          "sha256": "c9a1dd0a1e5a0e796ea6ca765ecfdd76a4567c283152b182ff9fe191854a2203"
+        },
+        {
+          "index": 4,
+          "name": "r133c-weathered-reed",
+          "mime_type": "image/png",
+          "width": 256,
+          "height": 256,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 99504,
+          "sha256": "2274a485f66a0b07768806c81cb4dfc90ae5257c94fdfa79e1b992f38a5d1a9f"
+        },
+        {
+          "index": 5,
+          "name": "stable_hay_normal",
+          "mime_type": "image/png",
+          "width": 256,
+          "height": 256,
+          "mime": "PNG",
+          "mode": "RGBA",
+          "bytes": 140012,
+          "sha256": "2c505fc865ec4b7640eeef994ef3a74660bdd922024815117756f1bb1c8dcd92"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "Mobile single PBR atlas",
+          "triangles": 5150,
+          "maps": {
+            "base": {
+              "image": 0,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            },
+            "metal_rough": {
+              "image": 1,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            },
+            "normal": {
+              "image": 2,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            }
+          }
+        },
+        {
+          "material": 1,
+          "name": "Existing Worker Tools (Quaternius _ KayKit source)",
+          "triangles": 264,
+          "maps": {
+            "base": {
+              "image": 3,
+              "dimensions": [
+                1024,
+                1024
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            }
+          }
+        },
+        {
+          "material": 2,
+          "name": null,
+          "triangles": 312,
+          "maps": {
+            "base": {
+              "image": 4,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            },
+            "normal": {
+              "image": 5,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            }
+          }
+        },
+        {
+          "material": 3,
+          "name": null,
+          "triangles": 24,
+          "maps": {}
+        }
+      ],
+      "same_in_R46": true
+    },
+    {
+      "file": "roles/spear-team0.glb",
+      "bytes": 1433152,
+      "sha256": "10dcae42c6db954836e04a70c06eaee579ff099d918fb42ed0cfa629f2eeb293",
+      "triangles_material_sum": 8545,
+      "images": [
+        {
+          "index": 0,
+          "name": "spearman-role-art_spearman_atlas",
+          "mime_type": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 453219,
+          "sha256": "c9a1dd0a1e5a0e796ea6ca765ecfdd76a4567c283152b182ff9fe191854a2203"
+        },
+        {
+          "index": 1,
+          "name": "r133-shield-wardens",
+          "mime_type": "image/png",
+          "width": 256,
+          "height": 256,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 24359,
+          "sha256": "e85bf31b35ccd21c96fb8952838566dade21b2f5c663a8d682cd31e4db76df5a"
+        },
+        {
+          "index": 2,
+          "name": "r133-authentic-shield_woodh",
+          "mime_type": "image/png",
+          "width": 256,
+          "height": 256,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 71906,
+          "sha256": "e2f7621da2e28e5fa15de7d9c5d6a95f032f1750d663e8db7fea03ebe49b5b1a"
+        },
+        {
+          "index": 3,
+          "name": "r133-authentic-shield_woodh_normal",
+          "mime_type": "image/png",
+          "width": 256,
+          "height": 256,
+          "mime": "PNG",
+          "mode": "RGBA",
+          "bytes": 121981,
+          "sha256": "0288b1682fcd1cb587eddc67e16475755515d53f6fbc8432f5a4b9bb3050f67b"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "field_textured",
+          "triangles": 4981,
+          "maps": {
+            "base": {
+              "image": 0,
+              "dimensions": [
+                1024,
+                1024
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 1,
+          "name": "team_blue",
+          "triangles": 44,
+          "maps": {}
+        },
+        {
+          "material": 2,
+          "name": null,
+          "triangles": 316,
+          "maps": {}
+        },
+        {
+          "material": 3,
+          "name": "VC_ACTUAL_GEAR_FAMILY_NORMALIZED",
+          "triangles": 288,
+          "maps": {}
+        },
+        {
+          "material": 4,
+          "name": "Plate",
+          "triangles": 1098,
+          "maps": {}
+        },
+        {
+          "material": 5,
+          "name": "Shield_C",
+          "triangles": 540,
+          "maps": {
+            "base": {
+              "image": 1,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 6,
+          "name": "Shield_Back",
+          "triangles": 1182,
+          "maps": {
+            "base": {
+              "image": 2,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 3,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 7,
+          "name": null,
+          "triangles": 36,
+          "maps": {}
+        },
+        {
+          "material": 8,
+          "name": null,
+          "triangles": 30,
+          "maps": {}
+        },
+        {
+          "material": 9,
+          "name": null,
+          "triangles": 30,
+          "maps": {}
+        }
+      ],
+      "same_in_R46": true
+    },
+    {
+      "file": "roles/spear-team1.glb",
+      "bytes": 1395932,
+      "sha256": "738b6ca113d568d7e7212f382b0fc00dbc575e3ec280445aaaa2de65c91954b1",
+      "triangles_material_sum": 8221,
+      "images": [
+        {
+          "index": 0,
+          "name": "spearman-role-art_spearman_atlas",
+          "mime_type": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 453219,
+          "sha256": "c9a1dd0a1e5a0e796ea6ca765ecfdd76a4567c283152b182ff9fe191854a2203"
+        },
+        {
+          "index": 1,
+          "name": "r133-shield-riders",
+          "mime_type": "image/png",
+          "width": 256,
+          "height": 256,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 24086,
+          "sha256": "f9129bdcd30743f8ebc6fae07437ee5222a5d9e7d38577346b9c4035d6b5a929"
+        },
+        {
+          "index": 2,
+          "name": "r133-authentic-shield_woodh",
+          "mime_type": "image/png",
+          "width": 256,
+          "height": 256,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 71906,
+          "sha256": "e2f7621da2e28e5fa15de7d9c5d6a95f032f1750d663e8db7fea03ebe49b5b1a"
+        },
+        {
+          "index": 3,
+          "name": "r133-authentic-shield_woodh_normal",
+          "mime_type": "image/png",
+          "width": 256,
+          "height": 256,
+          "mime": "PNG",
+          "mode": "RGBA",
+          "bytes": 121981,
+          "sha256": "0288b1682fcd1cb587eddc67e16475755515d53f6fbc8432f5a4b9bb3050f67b"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "field_textured",
+          "triangles": 4981,
+          "maps": {
+            "base": {
+              "image": 0,
+              "dimensions": [
+                1024,
+                1024
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 1,
+          "name": "team_blue",
+          "triangles": 44,
+          "maps": {}
+        },
+        {
+          "material": 2,
+          "name": null,
+          "triangles": 272,
+          "maps": {}
+        },
+        {
+          "material": 3,
+          "name": null,
+          "triangles": 68,
+          "maps": {}
+        },
+        {
+          "material": 4,
+          "name": "Plate",
+          "triangles": 1098,
+          "maps": {}
+        },
+        {
+          "material": 5,
+          "name": "Shield_C",
+          "triangles": 540,
+          "maps": {
+            "base": {
+              "image": 1,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 6,
+          "name": "Shield_Back",
+          "triangles": 1182,
+          "maps": {
+            "base": {
+              "image": 2,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 3,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 7,
+          "name": null,
+          "triangles": 36,
+          "maps": {}
+        }
+      ],
+      "same_in_R46": true
+    },
+    {
+      "file": "roles/bow-team0.glb",
+      "bytes": 1202692,
+      "sha256": "4d73e8ddb4518c1b74ee39f389bd2481ddc43eb5bbe4c907a6bfa88998353075",
+      "triangles_material_sum": 5686,
+      "images": [
+        {
+          "index": 0,
+          "name": "archer-role-art_archer_atlas",
+          "mime_type": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 492144,
+          "sha256": "18f7c20ba2bdb850d13208198cd3f2e1de4a5259e0258c347a5142a622ef21e9"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "field_textured",
+          "triangles": 5376,
+          "maps": {
+            "base": {
+              "image": 0,
+              "dimensions": [
+                1024,
+                1024
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 1,
+          "name": "team_blue",
+          "triangles": 44,
+          "maps": {}
+        },
+        {
+          "material": 2,
+          "name": null,
+          "triangles": 266,
+          "maps": {}
+        }
+      ],
+      "same_in_R46": true
+    },
+    {
+      "file": "roles/bow-team1.glb",
+      "bytes": 1202692,
+      "sha256": "886e9369c5a5adc71f3098fad2f17ad78218d3469c3707e4e7177b10f41c941f",
+      "triangles_material_sum": 5686,
+      "images": [
+        {
+          "index": 0,
+          "name": "archer-role-art_archer_atlas",
+          "mime_type": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 492144,
+          "sha256": "18f7c20ba2bdb850d13208198cd3f2e1de4a5259e0258c347a5142a622ef21e9"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "field_textured",
+          "triangles": 5376,
+          "maps": {
+            "base": {
+              "image": 0,
+              "dimensions": [
+                1024,
+                1024
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 1,
+          "name": "team_blue",
+          "triangles": 44,
+          "maps": {}
+        },
+        {
+          "material": 2,
+          "name": null,
+          "triangles": 266,
+          "maps": {}
+        }
+      ],
+      "same_in_R46": true
+    },
+    {
+      "file": "roles/donor-man-at-arms.glb",
+      "bytes": 1255176,
+      "sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+      "triangles_material_sum": 6199,
+      "images": [
+        {
+          "index": 0,
+          "name": "normal",
+          "mime_type": "image/png",
+          "width": 512,
+          "height": 512,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 251493,
+          "sha256": "f40cd1b72bac836317c8b48711601b0ba0458e987c083395da8ae0d477893e4f"
+        },
+        {
+          "index": 1,
+          "name": "base",
+          "mime_type": "image/png",
+          "width": 512,
+          "height": 512,
+          "mime": "PNG",
+          "mode": "RGBA",
+          "bytes": 241485,
+          "sha256": "1e7d0e33fee32b16c630f9528c965acc6ac003e43d8830c310ce5969ed13697d"
+        },
+        {
+          "index": 2,
+          "name": "metal-rough",
+          "mime_type": "image/png",
+          "width": 512,
+          "height": 512,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 1541,
+          "sha256": "a3c3d0b01b5e8cf57c74bd54b96d754885674232bed616ec63462496007cd792"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "Mobile single PBR atlas",
+          "triangles": 6199,
+          "maps": {
+            "base": {
+              "image": 1,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            },
+            "metal_rough": {
+              "image": 2,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            },
+            "normal": {
+              "image": 0,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 33071,
+              "wrapT": 33071
+            }
+          }
+        }
+      ],
+      "same_in_R46": false
+    },
+    {
+      "file": "landscape/photo-ore-cluster.glb",
+      "bytes": 250652,
+      "sha256": "26c8a07cc5ff2f9d9bbb9776df04a0324a8dde9a4fa6f53f25a768f1135a0d74",
+      "triangles_material_sum": 2040,
+      "images": [
+        {
+          "index": 0,
+          "name": "boulder_01_nor_gl_1k",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 65066,
+          "sha256": "ffca4388e2fa119f68ab54016132ddc123bd72847f9075eb3d0a91245572c539"
+        },
+        {
+          "index": 1,
+          "name": "boulder_01_diff_1k",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 57554,
+          "sha256": "46fe73926a2cdd7f386e142c40cea3e7a6a064dccc53d4018e9b1cc238378cb4"
+        },
+        {
+          "index": 2,
+          "name": "boulder_01_arm_1k",
+          "mime_type": "image/jpeg",
+          "width": 512,
+          "height": 512,
+          "mime": "JPEG",
+          "mode": "RGB",
+          "bytes": 33394,
+          "sha256": "145704e511e01c93c8762dd0291f4c6e553afa42ed21cc5b2f3e6274cf8b72fc"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "boulder_01",
+          "triangles": 2040,
+          "maps": {
+            "base": {
+              "image": 1,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": null,
+              "wrapT": null
+            },
+            "metal_rough": {
+              "image": 2,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": null,
+              "wrapT": null
+            },
+            "normal": {
+              "image": 0,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": null,
+              "wrapT": null
+            }
+          }
+        }
+      ],
+      "same_in_R46": false
+    },
+    {
+      "file": "statics/stock-2.glb",
+      "bytes": 1477493,
+      "sha256": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles_material_sum": 2040,
+      "images": [
+        {
+          "index": 0,
+          "name": "photo-ore-cluster_boulder_01_diff_1k",
+          "mime_type": "image/png",
+          "width": 512,
+          "height": 512,
+          "mime": "PNG",
+          "mode": "RGB",
+          "bytes": 486483,
+          "sha256": "6c4e210a98d69b4ce5aa1d683e750cb4a08a71cf0a442c58c3ff880f1a94a150"
+        },
+        {
+          "index": 1,
+          "name": "photo-ore-cluster_boulder_01_arm_1k",
+          "mime_type": "image/png",
+          "width": 512,
+          "height": 512,
+          "mime": "PNG",
+          "mode": "RGBA",
+          "bytes": 262668,
+          "sha256": "2769f6545d2747cd266684b4c27c19beba8519dedfed3cd78d80e8c3917aa043"
+        },
+        {
+          "index": 2,
+          "name": "photo-ore-cluster_boulder_01_nor_gl_1k",
+          "mime_type": "image/png",
+          "width": 512,
+          "height": 512,
+          "mime": "PNG",
+          "mode": "RGBA",
+          "bytes": 592270,
+          "sha256": "f8d9695c22adbc12179e1c7b2589f6d77612d00dc6d4f46e3330a61fded3c3a0"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "boulder_01",
+          "triangles": 2040,
+          "maps": {
+            "base": {
+              "image": 0,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "metal_rough": {
+              "image": 1,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 2,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        }
+      ],
+      "same_in_R46": true
+    },
+    {
+      "file": "woodland/scots-pine-lod2.glb",
+      "bytes": 317720,
+      "sha256": "56a64a57948d13d22ed859bcee0ce5e284159a069942d2ea0e3f0d2169a41a8b",
+      "triangles_material_sum": 1942,
+      "images": [
+        {
+          "index": 0,
+          "name": "pine_bark_normal_128",
+          "mime_type": "image/ktx2",
+          "width": 128,
+          "height": 256,
+          "mime": "KTX2",
+          "mip_levels": 9,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 38250,
+          "sha256": "ac658cae457be0659018201f6a614c524d4127475e1caef50c1d3a5e7f14a26b"
+        },
+        {
+          "index": 1,
+          "name": "pine_bark_color_128",
+          "mime_type": "image/ktx2",
+          "width": 128,
+          "height": 256,
+          "mime": "KTX2",
+          "mip_levels": 9,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 38383,
+          "sha256": "f3433f19b19c6ae16f6989632b131d76b08572430fa1ccf64f6879ad67c37803"
+        },
+        {
+          "index": 2,
+          "name": "pine_needles_normal_512",
+          "mime_type": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "mime": "KTX2",
+          "mip_levels": 10,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 106419,
+          "sha256": "5d1ec08a24c6d8e4110849337051099757ec125a35c6fae17e530bab0ec8cfdc"
+        },
+        {
+          "index": 3,
+          "name": "pine_needles_color_512",
+          "mime_type": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "mime": "KTX2",
+          "mip_levels": 10,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 84141,
+          "sha256": "ba237d6192d953d21ecf9e6b50d0b4963a6170005e918f12c058cf2e50cacb71"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "pine_branch_lod2",
+          "triangles": 828,
+          "maps": {
+            "base": {
+              "image": 1,
+              "dimensions": [
+                128,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 0,
+              "dimensions": [
+                128,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 1,
+          "name": "pine_needles_lod2",
+          "triangles": 864,
+          "maps": {
+            "base": {
+              "image": 3,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 2,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 2,
+          "name": "pine_bark_lod2",
+          "triangles": 250,
+          "maps": {
+            "base": {
+              "image": 1,
+              "dimensions": [
+                128,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 0,
+              "dimensions": [
+                128,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        }
+      ],
+      "same_in_R46": true
+    },
+    {
+      "file": "woodland/norway-spruce-lod2.glb",
+      "bytes": 507592,
+      "sha256": "2dbb026f880470e94924e9eb99acba144a7486ecc27908487235a1558b91285f",
+      "triangles_material_sum": 2520,
+      "images": [
+        {
+          "index": 0,
+          "name": "spruce_needles_normal_512",
+          "mime_type": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "mime": "KTX2",
+          "mip_levels": 10,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 208925,
+          "sha256": "d382cfa6185f7bf87947809e75f9d463816eb564297793a1f0a811ecf6bc3cf5"
+        },
+        {
+          "index": 1,
+          "name": "spruce_needles_color_512",
+          "mime_type": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "mime": "KTX2",
+          "mip_levels": 10,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 173496,
+          "sha256": "481c526eb1fbbc272ae12d8f3550a841adefed9d771eed27e31af869d586f0ce"
+        },
+        {
+          "index": 2,
+          "name": "spruce_bark_normal_64",
+          "mime_type": "image/ktx2",
+          "width": 64,
+          "height": 256,
+          "mime": "KTX2",
+          "mip_levels": 9,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 21150,
+          "sha256": "8fff0ecdce9d95044fd690726d09b0f0124d933bb1e1fc72688438cc1e43cf7e"
+        },
+        {
+          "index": 3,
+          "name": "spruce_bark_color_64",
+          "mime_type": "image/ktx2",
+          "width": 64,
+          "height": 256,
+          "mime": "KTX2",
+          "mip_levels": 9,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 20342,
+          "sha256": "7fa841077552537e6e14db6ea97b17ee6b0105e1c6f22569417b9d1a1f9ad5f6"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "spruce_needles_lod2",
+          "triangles": 2370,
+          "maps": {
+            "base": {
+              "image": 1,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 0,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 1,
+          "name": "spruce_bark_lod2",
+          "triangles": 150,
+          "maps": {
+            "base": {
+              "image": 3,
+              "dimensions": [
+                64,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 2,
+              "dimensions": [
+                64,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        }
+      ],
+      "same_in_R46": true
+    },
+    {
+      "file": "woodland/european-beech-lod2.glb",
+      "bytes": 450368,
+      "sha256": "f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00",
+      "triangles_material_sum": 5708,
+      "images": [
+        {
+          "index": 0,
+          "name": "beech_bark_normal_128",
+          "mime_type": "image/ktx2",
+          "width": 128,
+          "height": 256,
+          "mime": "KTX2",
+          "mip_levels": 9,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 24938,
+          "sha256": "b0635a1c14c21c16408c6c6b528b3887cf89fe9aa81921e0b23da6a799f95fa3"
+        },
+        {
+          "index": 1,
+          "name": "beech_bark_color_128",
+          "mime_type": "image/ktx2",
+          "width": 128,
+          "height": 256,
+          "mime": "KTX2",
+          "mip_levels": 9,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 26112,
+          "sha256": "31cee7af452298525c3e94879292a0eec69ae6f281aa0adc6baa3f726cb3af9f"
+        },
+        {
+          "index": 2,
+          "name": "beech_leaves_normal",
+          "mime_type": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "mime": "KTX2",
+          "mip_levels": 10,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 143560,
+          "sha256": "50496e25c3c9188227895f4ab10f7e2f1c711c1416af2a9561a642919e4b71fb"
+        },
+        {
+          "index": 3,
+          "name": "beech_leaves_color_512",
+          "mime_type": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "mime": "KTX2",
+          "mip_levels": 10,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 109331,
+          "sha256": "e188d6c701d8a19cac7bc4977611f14c7bdf7b4ca452aadcb242c458234ee998"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "beech_bark_lod2",
+          "triangles": 1778,
+          "maps": {
+            "base": {
+              "image": 1,
+              "dimensions": [
+                128,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 0,
+              "dimensions": [
+                128,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 1,
+          "name": "beech_leaves_lod2",
+          "triangles": 3930,
+          "maps": {
+            "base": {
+              "image": 3,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 2,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        }
+      ],
+      "same_in_R46": true
+    },
+    {
+      "file": "nonwood/apple-tree-lod2.glb",
+      "bytes": 482968,
+      "sha256": "d842a75ff1923e8558f028f36ff1bd48fe9209df06e5932aa30ec946e61ae100",
+      "triangles_material_sum": 4398,
+      "images": [
+        {
+          "index": 0,
+          "name": "apple_bark_normal_256",
+          "mime_type": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "mime": "KTX2",
+          "mip_levels": 9,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 82835,
+          "sha256": "80038d70bb80361c71bdbff30c6357b77112c5e1fbbbea7fd9605e2ad6cbb1e8"
+        },
+        {
+          "index": 1,
+          "name": "apple_bark_color_256",
+          "mime_type": "image/ktx2",
+          "width": 256,
+          "height": 256,
+          "mime": "KTX2",
+          "mip_levels": 9,
+          "vk_format": 0,
+          "supercompression": 1,
+          "bytes": 24708,
+          "sha256": "cfd508c5beda1536262f8242b0ecb77aa9be0b1505b1dcce65ee662964c47f54"
+        },
+        {
+          "index": 2,
+          "name": "apple_skin_64",
+          "mime_type": "image/ktx2",
+          "width": 64,
+          "height": 32,
+          "mime": "KTX2",
+          "mip_levels": 7,
+          "vk_format": 0,
+          "supercompression": 1,
+          "bytes": 1431,
+          "sha256": "44cd91817b56f902cc6ea820bbc09198882e10641d38265b45cf5a2086a681fb"
+        },
+        {
+          "index": 3,
+          "name": "apple_leaves_normal",
+          "mime_type": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "mime": "KTX2",
+          "mip_levels": 10,
+          "vk_format": 0,
+          "supercompression": 2,
+          "bytes": 186251,
+          "sha256": "c2ff33cc2ce6cb25336f174e9a1697a799b34aef6394a4ca25a69f8c2b6e7bf0"
+        },
+        {
+          "index": 4,
+          "name": "apple_leaves_color_512",
+          "mime_type": "image/ktx2",
+          "width": 512,
+          "height": 512,
+          "mime": "KTX2",
+          "mip_levels": 10,
+          "vk_format": 0,
+          "supercompression": 1,
+          "bytes": 73723,
+          "sha256": "5a3cd7af579bd9ad9896290c4a83f7f95821cc4cfb0b1cb07db77eb3e47909b0"
+        }
+      ],
+      "materials": [
+        {
+          "material": 0,
+          "name": "apple_bark_lod2",
+          "triangles": 712,
+          "maps": {
+            "base": {
+              "image": 1,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 0,
+              "dimensions": [
+                256,
+                256
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 1,
+          "name": "apple_lod2",
+          "triangles": 3096,
+          "maps": {
+            "base": {
+              "image": 2,
+              "dimensions": [
+                64,
+                32
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        },
+        {
+          "material": 2,
+          "name": "apple_leaves_lod2",
+          "triangles": 590,
+          "maps": {
+            "base": {
+              "image": 4,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "normal": {
+              "image": 3,
+              "dimensions": [
+                512,
+                512
+              ],
+              "mag": 9729,
+              "min": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        }
+      ],
+      "same_in_R46": true
+    }
+  ],
+  "texture_files": [
+    {
+      "file": "terrain-pbr/track_photo.jpg",
+      "bytes": 157672,
+      "sha256": "cecd4c0003aecf8d44fd3b837890dc7c205c0b1978261107ad35098dbef5ea08",
+      "width": 512,
+      "height": 512,
+      "mime": "JPEG",
+      "mode": "RGB",
+      "same_in_R46": true
+    },
+    {
+      "file": "terrain-pbr/stone-keep-compound_grass_normal.jpg",
+      "bytes": 24983,
+      "sha256": "354e16625e64b81835504de46e2a4d26f51b71b6b00a8b449a907334808693c3",
+      "width": 256,
+      "height": 256,
+      "mime": "JPEG",
+      "mode": "RGB",
+      "same_in_R46": true
+    },
+    {
+      "file": "terrain-pbr/stone-keep-compound_earth_normal.jpg",
+      "bytes": 23534,
+      "sha256": "4542ecbb84e6d74836fe3707946c72054df2866b4b253ecf805cf4cfca2dc4d8",
+      "width": 256,
+      "height": 256,
+      "mime": "JPEG",
+      "mode": "RGB",
+      "same_in_R46": true
+    },
+    {
+      "file": "terrain-pbr/meadow_photo.jpg",
+      "bytes": 176486,
+      "sha256": "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2",
+      "width": 512,
+      "height": 512,
+      "mime": "JPEG",
+      "mode": "RGB",
+      "same_in_R46": true
+    },
+    {
+      "file": "terrain-pbr/court_normal.png",
+      "bytes": 534293,
+      "sha256": "4fb4c8b4df1e34fefe35865e12ffa4c8173238d5ce2196077466cddc56d833ae",
+      "width": 512,
+      "height": 512,
+      "mime": "PNG",
+      "mode": "RGB",
+      "same_in_R46": true
+    },
+    {
+      "file": "terrain-pbr/court_diff.png",
+      "bytes": 516456,
+      "sha256": "37f59cb579c4f9bc991a4be85c607cc261c8a541523ad073926fdd91edbfcede",
+      "width": 512,
+      "height": 512,
+      "mime": "PNG",
+      "mode": "RGB",
+      "same_in_R46": true
+    },
+    {
+      "file": "terrain-pbr/court_arm.png",
+      "bytes": 373002,
+      "sha256": "775e83ff4dd188fa5ef6cbeeb3718ef09c954e9b9d6a4b18b55bb16b9f822e7b",
+      "width": 512,
+      "height": 512,
+      "mime": "PNG",
+      "mode": "RGB",
+      "same_in_R46": true
+    },
+    {
+      "file": "textures/meadow_photo.jpg",
+      "bytes": 176486,
+      "sha256": "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2",
+      "width": 512,
+      "height": 512,
+      "mime": "JPEG",
+      "mode": "RGB",
+      "same_in_R46": true
+    },
+    {
+      "file": "textures/civic_earth.png",
+      "bytes": 414537,
+      "sha256": "25900218d94eaba1d7ab76b33ea9e342cebccf3c8a7d5f19c4737f7d2dc2eece",
+      "width": 512,
+      "height": 512,
+      "mime": "PNG",
+      "mode": "RGB",
+      "same_in_R46": true
+    },
+    {
+      "file": "fort-masonry-r48/modular_fort_01_wall_arm_1k.jpg",
+      "bytes": 70614,
+      "sha256": "4cfe98a10168a9dc121314606226bc040fd6e2b307c28d0913f209fa62604a9d",
+      "width": 512,
+      "height": 512,
+      "mime": "JPEG",
+      "mode": "RGB",
+      "same_in_R46": false
+    },
+    {
+      "file": "fort-masonry-r48/modular_fort_01_wall_nor_gl_1k.jpg",
+      "bytes": 97986,
+      "sha256": "116100efedc8f990668d3cfae1a333f1abe7ec6db320ffa9ac480572a03d156f",
+      "width": 512,
+      "height": 512,
+      "mime": "JPEG",
+      "mode": "RGB",
+      "same_in_R46": false
+    },
+    {
+      "file": "fort-masonry-r48/modular_fort_01_wall_diff_1k.jpg",
+      "bytes": 89095,
+      "sha256": "1f23f1c2579db66f7ab6fe2761a386088d6d08a3be14658291c16bbd3e2674d1",
+      "width": 512,
+      "height": 512,
+      "mime": "JPEG",
+      "mode": "RGB",
+      "same_in_R46": false
+    },
+    {
+      "file": "native-ridge/photo-ore-cluster_boulder_01_nor_gl_1k.jpg",
+      "bytes": 65066,
+      "sha256": "ffca4388e2fa119f68ab54016132ddc123bd72847f9075eb3d0a91245572c539",
+      "width": 512,
+      "height": 512,
+      "mime": "JPEG",
+      "mode": "RGB",
+      "same_in_R46": true
+    },
+    {
+      "file": "native-ridge/photo-ore-cluster_boulder_01_diff_1k.jpg",
+      "bytes": 57554,
+      "sha256": "46fe73926a2cdd7f386e142c40cea3e7a6a064dccc53d4018e9b1cc238378cb4",
+      "width": 512,
+      "height": 512,
+      "mime": "JPEG",
+      "mode": "RGB",
+      "same_in_R46": true
+    },
+    {
+      "file": "native-ridge/photo-ore-cluster_boulder_01_arm_1k.jpg",
+      "bytes": 33394,
+      "sha256": "145704e511e01c93c8762dd0291f4c6e553afa42ed21cc5b2f3e6274cf8b72fc",
+      "width": 512,
+      "height": 512,
+      "mime": "JPEG",
+      "mode": "RGB",
+      "same_in_R46": true
+    },
+    {
+      "file": "native-ridge/meadow_photo.jpg",
+      "bytes": 176486,
+      "sha256": "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2",
+      "width": 512,
+      "height": 512,
+      "mime": "JPEG",
+      "mode": "RGB",
+      "same_in_R46": true
+    }
+  ]
+}

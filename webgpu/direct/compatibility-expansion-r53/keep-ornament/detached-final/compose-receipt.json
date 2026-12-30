@@ -1,0 +1,53 @@
+{
+  "schema": "vc-r53-existing-warden-hall-detached-overlay/1",
+  "private": true,
+  "public": false,
+  "browser": false,
+  "new_native_export": false,
+  "assetCopies": 0,
+  "runtimeExtraHouseDonorFetchMaxBytesIfNotAlreadyLoaded": 751972,
+  "native_pack_unchanged": {
+    "bytes": 58390640,
+    "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+    "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+  },
+  "native_manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+  "native_identity_unchanged": true,
+  "prior_stage_sha256": "204d6ad73e9a72cb204a83bce880d1a76a9b44015c198a3de46d470579930de5",
+  "base_pins": {
+    "parallel-full-stage-receipt-r48.json": "204d6ad73e9a72cb204a83bce880d1a76a9b44015c198a3de46d470579930de5",
+    "frontier-six-r48-parallel-full-pilot.html": "76149d8e4a13e852d808d430398bd2fdbc4600cbe98ef9b28f48c80ce790dd3b",
+    "runtime/boot_verified_parallel_r48_full.mjs": "4ea89fde045c1fb9754fb09dc57b1fe47df02c1fc6c85edb346072952ca93fbf",
+    "runtime/compatibility-parallel-host-r48-full.mjs": "901c188962dbcc149e28587d880683589832f9f252065883e53a269555e502f8",
+    "runtime/compatibility-parallel-scene-r48-masonry.mjs": "5f71de5a97185a7c4f34c21bf2608cc046d110fd5c43e3e7209e01153114e04a",
+    "runtime/original-warden-great-hall-geometry-bartizan.mjs": "5ea0054dafa7f3de80757499161b4851578ccc9eab8ce7e165a59b9fe05bb40c",
+    "assets/tevy/castle-keep-lod1.glb": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+    "assets/tevy/timber-frame-house-lod1.glb": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+    "parallel-pilot-manifest-r46.json": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3"
+  },
+  "route": "frontier-six-r53-warden-pilot.html",
+  "new_files": {
+    "runtime/compatibility-parallel-scene-r53-warden.mjs": {
+      "bytes": 30819,
+      "sha256": "edbe74b646223472526db6ca552de96eb4414e6ac81e77efabd3b75640b38fb6"
+    },
+    "runtime/compatibility-parallel-host-r53-warden.mjs": {
+      "bytes": 15905,
+      "sha256": "979cde50ff0dde77f76d5a83687c8d9d70fd1a9db96f8cf777ca0319be50f0df"
+    },
+    "runtime/boot_verified_parallel_r53_warden.mjs": {
+      "bytes": 3279,
+      "sha256": "3f42a01659f1e2352611e69d727d53ba7250c345038bc7863e63a999daffa5ef"
+    },
+    "runtime/compatibility-parallel-warden-hall-r53.mjs": {
+      "bytes": 12886,
+      "sha256": "c030648a6f3807f73478d06382cb074209736f43294a30b03ea19996ac224444"
+    },
+    "frontier-six-r53-warden-pilot.html": {
+      "bytes": 6183,
+      "sha256": "24d7351dbc436efd3bdb5a07b7768481d59cda9feef925226471047a85ea6dae"
+    }
+  },
+  "old_route_unchanged": true,
+  "scope": "Detached additive source only; same native R46 pack. Existing R48 masonry fallback remains; no claimed browser or playability."
+}

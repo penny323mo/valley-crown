@@ -1,0 +1,198 @@
+{
+  "schema": "vc-r56-four-spacing-three-browser-smoke/1",
+  "scope": "one real fresh private 4P R50 corrected native route and optional R53 Three/HUD; Chromium SwiftShader, no iPhone/performance/release claim",
+  "runner_sha256": "6c4d5a9e3509ede6f6837b10c46c4dec36b1dc904c170f022636939bbea109d4",
+  "pass": false,
+  "native_pass": true,
+  "renderer_pass": false,
+  "selection_pass": false,
+  "raw_stock_order_pass": false,
+  "visual_pass": false,
+  "opening_seconds": 28.03,
+  "elapsed_seconds": 79.248,
+  "stage": {
+    "receipt_sha256": "5d657965e33d9f0f6bd8c2d0944a9a2eae4ad254872619f04484de615da2e4ba",
+    "manifest_sha256": "41514a82e5f586bf2ed2d87e542687f9d44f46194c28887b0b6bdfae3e345eca",
+    "pack": {
+      "bytes": 58338500,
+      "path": "frontier-spacing-three-r55-aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41.pck",
+      "sha256": "aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41"
+    },
+    "native_proof": "dd061034f891ea5ab8220a6593234d644025feec0fdd4342fb2d03655e677a3a",
+    "admission": "d9206d8513ab794d146a710cf7a274cea893d864afb6c7c8aed533d017eda106",
+    "source": "f2f089536ee1d3813e9dd6de14c26132ed694dea202a086c9ed7205e1e334236",
+    "file_count": 1022
+  },
+  "renderer_hold": "Error: R53 asset bytes differ barracks-source.json",
+  "failure": null,
+  "outer_failure": null,
+  "diagnostic_unqualified_screenshot": {
+    "path": "actual-four-candidate.png",
+    "bytes": 695944,
+    "sha256": "3fa7b4ae72a29ab75c00e3d07ecc5b5e2da5a20205cc2567c7832b924502749b",
+    "size": [
+      1168,
+      540
+    ],
+    "sample_unique_colors": 2648
+  },
+  "visual_bracket": false,
+  "overlap_samples": [
+    {
+      "tick": 4,
+      "sequence": 3,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 8,
+      "sequence": 4,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 9,
+      "sequence": 5,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    },
+    {
+      "tick": 11,
+      "sequence": 6,
+      "visible_count": 18,
+      "owned_visible_count": 9,
+      "same_seat_overlaps": []
+    }
+  ],
+  "three_polls": [
+    {
+      "elapsed": 0.83,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 20,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 1.56,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 21,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 2.29,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 23,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 3.25,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 25,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 4.48,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 28,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 5.23,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 29,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 5.89,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 31,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 6.68,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 32,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 7.97,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 35,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 8.66,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 36,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 10.02,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 39,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 10.66,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 40,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 11.36,
+      "state": "opening-three",
+      "reason": "",
+      "native_tick": 41,
+      "displayed_tick": null,
+      "actual_render": false
+    },
+    {
+      "elapsed": 12.69,
+      "state": "native-three-hold",
+      "reason": "Error: R53 asset bytes differ barracks-source.json",
+      "native_tick": 44,
+      "displayed_tick": null,
+      "actual_render": false
+    }
+  ],
+  "selection": {
+    "attempted": false
+  },
+  "stock": {
+    "attempted": false
+  },
+  "console_errors": [
+    "Error: R53 asset bytes differ barracks-source.json\n    at actualJSON (http://127.0.0.1:34769/runtime/r53-spacing-integrate.mjs:25:58)\n    at async Promise.all (index 1)\n    at async Module.openSpacingThreeGame (http://127.0.0.1:34769/runtime/r53-spacing-integrate.mjs:58:48)\n    at async openThree (http://127.0.0.1:34769/runtime/boot-verified-r56-four.mjs:48:14)"
+  ],
+  "page_errors": [],
+  "failed_requests": [],
+  "raw_receipt_sha256": "62fc19fa45f2350d9202e6a9211d16fbc13c637d8dead0d593c035b7fe662594",
+  "raw_receipt_bytes": 412421,
+  "interpretation": "Actual corrected R56 native direct title opening and four samples of owned current visible native actors: nine owned each, no cell overlap. Actual trusted Three toggle opted in; renderer refused due exact source admission barracks-source.json bytes differ. No valid actual Three frame or native gameplay touch order; genuinely captured native fallback diagnostic, visual gate failed. Preserve stage/receipt and actual old export hold; next correction distinct, not retry identical."
+}

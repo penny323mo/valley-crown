@@ -1,0 +1,822 @@
+{
+  "checks": 29,
+  "assertions": [
+    "exact actual failed R49 native receipt",
+    "strict actual R49 native collision gate passed",
+    "actual R49 food failure every seat at 104/168",
+    "actual R49 four economy gates failed, paid path not exercised",
+    "actual R49 aggregate 2476 blocks/216 replans/16 holds",
+    "actual two opening food workers have same job0 and goal",
+    "actual both original routes traverse worker3 committed stock contact",
+    "actual worker3 working on own contact ticks9 through20",
+    "actual worker 1 blocked by wood worker3 then +4 rejoin",
+    "actual worker 2 blocked by wood worker3 then +4 rejoin",
+    "actual both food workers still same contact/no work at tick20",
+    "exact executed R49 hard fence source",
+    "R50 extends exact R49 and does not override hard native walk",
+    "explicit separate opt-in and ordinary setup off",
+    "assignment after exact native acceptance and all actors available",
+    "same stock legal radius three, own claims only",
+    "exact same native home delivery goal and typed exclusions",
+    "old-route length plus 4 bounded, current visibility native",
+    "no direct position/cargo/bank/payment adjustment",
+    "later holds kept by phase and resource",
+    "abstract first food route avoids future stationary work cell",
+    "abstract second food route reserves different contact",
+    "abstract return preserves exact common entry",
+    "future paid path exact R49 proof body unchanged",
+    "future exact gate old_at_13,\"exact baseline tick13 pair overlaps\"",
+    "future exact gate not new_at_13,\"candidate avoids actual pair at tick13\"",
+    "future exact gate not pair_overlap,\"candidate avoids pair across first20 ticks\"",
+    "future exact gate candidate_overlap_count==0,\"zero actual same-seat overlaps in 600 ticks\"",
+    "future exact gate after[kind]>=ceilf(float(prior[kind])*0.70)"
+  ],
+  "actual_R49_native_receipt_sha256": "32ba24884785c3402c486af57774f4e426cc126cdb172cff3c6112d5a77b2831",
+  "actual_R49_native_model_sha256": "5aacb7eb49b4c88c3bd7bebbbb5756077e69ecdf18eda968d533d50c706faa50",
+  "actual_R49_result": {
+    "baseline_overlap_tick13": true,
+    "candidate_overlap_tick13": false,
+    "candidate_owned_overlap_count": 0,
+    "deposits": [
+      {
+        "baseline": [
+          168,
+          208,
+          104
+        ],
+        "candidate": [
+          104,
+          200,
+          104
+        ],
+        "new_bank": [
+          219,
+          310,
+          128
+        ],
+        "old_bank": [
+          283,
+          318,
+          128
+        ],
+        "seat": 0
+      },
+      {
+        "baseline": [
+          168,
+          208,
+          104
+        ],
+        "candidate": [
+          104,
+          200,
+          104
+        ],
+        "new_bank": [
+          219,
+          310,
+          128
+        ],
+        "old_bank": [
+          283,
+          318,
+          128
+        ],
+        "seat": 1
+      },
+      {
+        "baseline": [
+          168,
+          208,
+          104
+        ],
+        "candidate": [
+          104,
+          200,
+          104
+        ],
+        "new_bank": [
+          219,
+          310,
+          128
+        ],
+        "old_bank": [
+          283,
+          318,
+          128
+        ],
+        "seat": 2
+      },
+      {
+        "baseline": [
+          168,
+          208,
+          104
+        ],
+        "candidate": [
+          104,
+          200,
+          104
+        ],
+        "new_bank": [
+          219,
+          310,
+          128
+        ],
+        "old_bank": [
+          283,
+          318,
+          128
+        ],
+        "seat": 3
+      }
+    ],
+    "native_traffic_mode_counters": {
+      "gather/blocked": 2476,
+      "gather/hold": 16,
+      "gather/rejoin": 216,
+      "gather/same_stock_contact": 4,
+      "gather/step": 5572
+    },
+    "failures": [
+      "retain at least 70% opening 600-tick deposits by seat and stock kind",
+      "retain at least 70% opening 600-tick deposits by seat and stock kind",
+      "retain at least 70% opening 600-tick deposits by seat and stock kind",
+      "retain at least 70% opening 600-tick deposits by seat and stock kind"
+    ],
+    "paid_path": {}
+  },
+  "actual_R49_opening_food_workers": [
+    {
+      "cargo": 0,
+      "cell": [
+        62,
+        -2
+      ],
+      "cursor": 0,
+      "goal": [
+        60,
+        7
+      ],
+      "id": 1,
+      "job": 0,
+      "mode": "gather",
+      "pace": 0.0,
+      "phase": "seek",
+      "route": [
+        [
+          63,
+          -2
+        ],
+        [
+          63,
+          -1
+        ],
+        [
+          63,
+          0
+        ],
+        [
+          63,
+          1
+        ],
+        [
+          63,
+          2
+        ],
+        [
+          63,
+          3
+        ],
+        [
+          63,
+          4
+        ],
+        [
+          62,
+          4
+        ],
+        [
+          61,
+          4
+        ],
+        [
+          60,
+          4
+        ],
+        [
+          60,
+          5
+        ],
+        [
+          60,
+          6
+        ],
+        [
+          60,
+          7
+        ]
+      ],
+      "work": 0.0
+    },
+    {
+      "cargo": 0,
+      "cell": [
+        65,
+        -2
+      ],
+      "cursor": 0,
+      "goal": [
+        60,
+        7
+      ],
+      "id": 2,
+      "job": 0,
+      "mode": "gather",
+      "pace": 0.0,
+      "phase": "seek",
+      "route": [
+        [
+          64,
+          -2
+        ],
+        [
+          63,
+          -2
+        ],
+        [
+          63,
+          -1
+        ],
+        [
+          63,
+          0
+        ],
+        [
+          63,
+          1
+        ],
+        [
+          63,
+          2
+        ],
+        [
+          63,
+          3
+        ],
+        [
+          63,
+          4
+        ],
+        [
+          62,
+          4
+        ],
+        [
+          61,
+          4
+        ],
+        [
+          60,
+          4
+        ],
+        [
+          60,
+          5
+        ],
+        [
+          60,
+          6
+        ],
+        [
+          60,
+          7
+        ]
+      ],
+      "work": 0.0
+    }
+  ],
+  "actual_R49_stationary_wood_contact": {
+    "cargo": 0,
+    "cell": [
+      66,
+      4
+    ],
+    "cursor": 0,
+    "goal": [
+      63,
+      4
+    ],
+    "id": 3,
+    "job": 1,
+    "mode": "gather",
+    "pace": 0.0,
+    "phase": "seek",
+    "route": [
+      [
+        65,
+        4
+      ],
+      [
+        64,
+        4
+      ],
+      [
+        63,
+        4
+      ]
+    ],
+    "work": 0.0
+  },
+  "actual_R49_early_block_rejoins": [
+    {
+      "block": {
+        "blocker": 3,
+        "cargo": 0,
+        "cursor": 6,
+        "detail": {
+          "attempts": 0,
+          "wait": 1
+        },
+        "event": "blocked",
+        "goal": [
+          60,
+          7
+        ],
+        "id": 1,
+        "job": 0,
+        "mode": "gather",
+        "pace": 1.2,
+        "phase": "seek",
+        "pos": [
+          63,
+          3
+        ],
+        "route": [
+          [
+            63,
+            -2
+          ],
+          [
+            63,
+            -1
+          ],
+          [
+            63,
+            0
+          ],
+          [
+            63,
+            1
+          ],
+          [
+            63,
+            2
+          ],
+          [
+            63,
+            3
+          ],
+          [
+            63,
+            4
+          ],
+          [
+            62,
+            4
+          ],
+          [
+            61,
+            4
+          ],
+          [
+            60,
+            4
+          ],
+          [
+            60,
+            5
+          ],
+          [
+            60,
+            6
+          ],
+          [
+            60,
+            7
+          ]
+        ],
+        "seat": 0,
+        "tick": 12,
+        "to": [
+          63,
+          4
+        ]
+      },
+      "rejoin": {
+        "blocker": -1,
+        "cargo": 0,
+        "cursor": 0,
+        "detail": {
+          "added_cells": 4,
+          "old_prefix_cells": 2
+        },
+        "event": "rejoin",
+        "goal": [
+          60,
+          7
+        ],
+        "id": 1,
+        "job": 0,
+        "mode": "gather",
+        "pace": 1.2,
+        "phase": "seek",
+        "pos": [
+          63,
+          3
+        ],
+        "route": [
+          [
+            64,
+            3
+          ],
+          [
+            64,
+            4
+          ],
+          [
+            64,
+            5
+          ],
+          [
+            63,
+            5
+          ],
+          [
+            62,
+            5
+          ],
+          [
+            62,
+            4
+          ],
+          [
+            61,
+            4
+          ],
+          [
+            60,
+            4
+          ],
+          [
+            60,
+            5
+          ],
+          [
+            60,
+            6
+          ],
+          [
+            60,
+            7
+          ]
+        ],
+        "seat": 0,
+        "tick": 12,
+        "to": [
+          62,
+          4
+        ]
+      }
+    },
+    {
+      "block": {
+        "blocker": 3,
+        "cargo": 0,
+        "cursor": 7,
+        "detail": {
+          "attempts": 0,
+          "wait": 1
+        },
+        "event": "blocked",
+        "goal": [
+          60,
+          7
+        ],
+        "id": 2,
+        "job": 0,
+        "mode": "gather",
+        "pace": 1.4,
+        "phase": "seek",
+        "pos": [
+          63,
+          3
+        ],
+        "route": [
+          [
+            64,
+            -2
+          ],
+          [
+            63,
+            -2
+          ],
+          [
+            63,
+            -1
+          ],
+          [
+            63,
+            0
+          ],
+          [
+            63,
+            1
+          ],
+          [
+            63,
+            2
+          ],
+          [
+            63,
+            3
+          ],
+          [
+            63,
+            4
+          ],
+          [
+            62,
+            4
+          ],
+          [
+            61,
+            4
+          ],
+          [
+            60,
+            4
+          ],
+          [
+            60,
+            5
+          ],
+          [
+            60,
+            6
+          ],
+          [
+            60,
+            7
+          ]
+        ],
+        "seat": 0,
+        "tick": 14,
+        "to": [
+          63,
+          4
+        ]
+      },
+      "rejoin": {
+        "blocker": -1,
+        "cargo": 0,
+        "cursor": 0,
+        "detail": {
+          "added_cells": 4,
+          "old_prefix_cells": 5
+        },
+        "event": "rejoin",
+        "goal": [
+          60,
+          7
+        ],
+        "id": 2,
+        "job": 0,
+        "mode": "gather",
+        "pace": 1.4,
+        "phase": "seek",
+        "pos": [
+          63,
+          3
+        ],
+        "route": [
+          [
+            64,
+            3
+          ],
+          [
+            65,
+            3
+          ],
+          [
+            65,
+            4
+          ],
+          [
+            65,
+            5
+          ],
+          [
+            64,
+            5
+          ],
+          [
+            63,
+            5
+          ],
+          [
+            62,
+            5
+          ],
+          [
+            61,
+            5
+          ],
+          [
+            60,
+            5
+          ],
+          [
+            60,
+            6
+          ],
+          [
+            60,
+            7
+          ]
+        ],
+        "seat": 0,
+        "tick": 14,
+        "to": [
+          60,
+          5
+        ]
+      }
+    }
+  ],
+  "abstract_example": {
+    "not_native_geometry": true,
+    "first": [
+      [
+        62,
+        7
+      ],
+      [
+        [
+          62,
+          -1
+        ],
+        [
+          62,
+          0
+        ],
+        [
+          62,
+          1
+        ],
+        [
+          62,
+          2
+        ],
+        [
+          62,
+          3
+        ],
+        [
+          62,
+          4
+        ],
+        [
+          62,
+          5
+        ],
+        [
+          62,
+          6
+        ],
+        [
+          62,
+          7
+        ]
+      ]
+    ],
+    "second": [
+      [
+        61,
+        7
+      ],
+      [
+        [
+          65,
+          -1
+        ],
+        [
+          65,
+          0
+        ],
+        [
+          65,
+          1
+        ],
+        [
+          65,
+          2
+        ],
+        [
+          65,
+          3
+        ],
+        [
+          65,
+          4
+        ],
+        [
+          65,
+          5
+        ],
+        [
+          65,
+          6
+        ],
+        [
+          64,
+          6
+        ],
+        [
+          63,
+          6
+        ],
+        [
+          62,
+          6
+        ],
+        [
+          61,
+          6
+        ],
+        [
+          61,
+          7
+        ]
+      ]
+    ],
+    "delivery": [
+      [
+        66,
+        0
+      ],
+      [
+        [
+          61,
+          6
+        ],
+        [
+          62,
+          6
+        ],
+        [
+          63,
+          6
+        ],
+        [
+          64,
+          6
+        ],
+        [
+          65,
+          6
+        ],
+        [
+          66,
+          6
+        ],
+        [
+          66,
+          5
+        ],
+        [
+          66,
+          4
+        ],
+        [
+          66,
+          3
+        ],
+        [
+          66,
+          2
+        ],
+        [
+          66,
+          1
+        ],
+        [
+          66,
+          0
+        ]
+      ]
+    ]
+  },
+  "r50_native_executed": false,
+  "active_pack_changed": false
+}

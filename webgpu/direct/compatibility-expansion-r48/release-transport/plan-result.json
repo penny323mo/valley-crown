@@ -1,0 +1,76 @@
+{
+  "4p_private_source": {
+    "bytes": 300112283,
+    "files": 1618,
+    "manifest_sha256": "94c535156fe0825b732370ea900d9f108541984268fb4c5dda8ef8c18a724e54",
+    "native_boot": {
+      "deployment-r32-76da90a818d737ac.pck": 57983572,
+      "index.wasm": 37700666
+    },
+    "selected_asset_rows": 228
+  },
+  "4p_site_proposed_not_staged": {
+    "added_payload_vs_r15": 126353407,
+    "bytes": 294505006,
+    "files": 1494,
+    "latest_pointer": {
+      "entry": "play/compatibility-expansion-r46.html",
+      "entry_sha256": "feaac110c541e84045f7459612748873d345337804c7009ea7fa1d55c98c3e3e",
+      "release": "r46",
+      "schema": "valley-crown-latest/1",
+      "source_manifest_sha256": "94c535156fe0825b732370ea900d9f108541984268fb4c5dda8ef8c18a724e54"
+    },
+    "prior_closure": {
+      "changed_immutable_prior_paths": [],
+      "immutable_prior_count": 1089,
+      "missing_prior_paths": [],
+      "mutable_prior_paths": [
+        "builds/vc-e34dd7caadc3/index.html",
+        "index.html",
+        "play/compatibility-expansion-r15.html",
+        "play/credits.html",
+        "play/index.html"
+      ],
+      "prior_path_count": 1094
+    },
+    "stored_zip_bytes_excluding_future_receipt_member": 294776058
+  },
+  "6p_PRIVATE_DO_NOT_PUBLISH": {
+    "actual_native_pack": {
+      "bytes": 58390640,
+      "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+      "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+    },
+    "native_wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "native_wasm_plus_pack_bytes": 96091306,
+    "new_rows": {
+      "bytes": 96520801,
+      "files": 16
+    },
+    "package": {
+      "bytes": 491105711,
+      "files": 1585
+    },
+    "private_pack_marker_not_access_control": true,
+    "stage_native_manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+    "stage_receipt_sha256": "5773bce59d712ebb1105cd4335f251a2f32f300c266d86ed90e9ed585256a30b"
+  },
+  "prior_live_R15": {
+    "bytes": 168151599,
+    "checked_before_at_utc": "2026-12-30T04:00:36Z",
+    "files": 1094,
+    "receipt_sha256": "d584975103066d4f25461af00eebbefded7784caee9bbab046dba80d4d0b020c"
+  },
+  "scope": "metadata and small source checks only, no game payload byte rehash, stage, zip, network, local device, CI or deployment",
+  "two_private_source_layouts_content_dedup_metadata": {
+    "combined_logical_bytes": 791217994,
+    "conflict_names": [],
+    "not_public_package": true,
+    "same_path_conflicts": 0,
+    "same_path_exact": 1521,
+    "unique_content_bytes": 412719503
+  }
+}

@@ -1,0 +1,40 @@
+--- runtime/compatibility-parallel-scene-r48-masonry.mjs
++++ runtime/compatibility-parallel-scene-r53-terrain.mjs
+@@ -16,5 +16,5 @@
+ import {SIX_ART_PROFILE,SIX_NORMAL_PINS,SIX_LIGHT,sixGroundPigments,sixGroundMaterials,gradeSixSource} from './compatibility-six-art-r41.mjs';
+ import {sixGroundBuffers,fullStaticBounds,SIX_PROFILE,current,SIX_MODEL,SIX_GEOMETRY} from './compatibility-parallel-authority-r46.mjs';
+-import {gradeParallelGround} from './parallel-ground-r46.mjs';
++import {gradeParallelGroundR53,createParallelGroundAppearanceCacheR53} from './parallel-ground-r53.mjs';
+ import {createSixStockFitCache,stockArtPlacement,fitRigidStock} from './compatibility-parallel-stock-fit-r47-art.mjs';
+ import {createSixWorkPump,createSixAssetPool} from './compatibility-six-work-pump-r40.mjs';
+@@ -41,8 +41,8 @@
+  return Math.abs(dot(v.basis[0]))<=hh*w/h/2+margin&&Math.abs(dot(v.basis[1]))<=hh/2+margin;
+ }
+-function geo(a){
++function geo(a,worldAppearanceCache){
+  const g=sixGroundBuffers(a),z=new T.BufferGeometry();
+  for(const [k,b,n] of [['position',g.position,3],['normal',g.normal,3],['uv',g.uv,2],['vcCell',g.vcCell,2]])z.setAttribute(k,new T.BufferAttribute(b,n));
+- const art=gradeParallelGround(a,g,sixGroundPigments(a,g));z.setAttribute('color',new T.BufferAttribute(art.colors,3));
++ const art=gradeParallelGroundR53(a,g,sixGroundPigments(a,g),worldAppearanceCache);z.setAttribute('color',new T.BufferAttribute(art.colors,3));
+  z.setIndex(new T.BufferAttribute(g.index,1));for(const r of g.groups)z.addGroup(r.start,r.count,r.materialIndex);
+  return {geometry:z,triangles:g.triangles,groups:g.groups,art:art.receipt};
+@@ -80,4 +80,5 @@
+  const ground=new T.Mesh(new T.BufferGeometry(),materials);scene.add(ground);
+  const contactGrade=createSixContactGrade(T);
++ const worldAppearanceCache=createParallelGroundAppearanceCacheR53();
+ 
+  const allowed=new Map([...catalog.roles,...catalog.statics].filter(r=>r.actual_reusable_audit===true&&r.source_license_pins?.length>0&&r.world_geometry===false).map(r=>[r.key,r]));
+@@ -118,5 +119,5 @@
+  function clearNodes(){for(const q of live.values()){q.mixer?.stopAllAction();q.node.removeFromParent();}live.clear();}
+  function invalidate(reason){inputProjection=Object.freeze({actualFrame:false,invalidated:reason,...(receipt.error?{error:receipt.error}:{})});canvas.style.visibility='hidden';const fault=receipt.error;receipt={actualFrame:false,readOnly:true,playable:false,status:fault?'HOLD_R40_SIX_DRAW_FAULT':'WAITING_ACTUAL_CURRENT_FRAME',invalidated:reason,...(fault?{error:fault}:{})};}
+- function resetWorld(){clearNodes();helmPoseFaults.clear();contactGrade.clear();stockFitCache.clear();courtAdmission.clear();ground.visible=false;lastGround=null;lastSession=null;lastSize=null;}
++ function resetWorld(){clearNodes();helmPoseFaults.clear();contactGrade.clear();worldAppearanceCache.clear();stockFitCache.clear();courtAdmission.clear();ground.visible=false;lastGround=null;lastSession=null;lastSize=null;}
+  function request(k,load){const p=pool.request(k,load);if(p.state==='ready')return p.value;if(p.state==='failed')throw Error(p.error);throw Error('asset '+p.state+' (verified source preparation pending)');}
+  function actorClip(t,row){
+@@ -136,5 +137,5 @@
+   let fog=[a.terrain.current_b64,a.terrain.explored_b64,a.terrain.known_terrain_b64,a.road.b64];
+   if(!lastGround||fog.some((b,i)=>b!==lastGround[i])){
+-   const g=geo(a);ground.geometry.dispose();ground.geometry=g.geometry;groundArt=g.art;lastGround=fog;
++   const g=geo(a,worldAppearanceCache);ground.geometry.dispose();ground.geometry=g.geometry;groundArt=g.art;lastGround=fog;
+   }
+   ground.visible=true;setCamera(cam,a.view);sun.target.position.fromArray(a.view.focus);sun.position.copy(sun.target.position).add(new T.Vector3(-30,44,22));

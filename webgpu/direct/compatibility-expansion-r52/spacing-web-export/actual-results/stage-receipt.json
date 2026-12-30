@@ -1,0 +1,66 @@
+{
+  "actual_export": true,
+  "browser": false,
+  "export_receipt_sha256": "09277268baa7ebe18bd19411647fde7189701be72eacfd9f415053eba8b70412",
+  "hardlinks_no_copy": true,
+  "host_protocol": "vc-r51-native-spacing-render/1",
+  "manifest_sha256": "e964def42aede8573c3eb577dfa532cd181e3ef04816024f4fe67fa0152fbe2e",
+  "native_canvas_required": true,
+  "pack": {
+    "bytes": 58297416,
+    "path": "frontier-spacing-r52-dc3fd357a9f68442e288cafac11ab4daf75bae593350ad1f7fa24572938dae00.pck",
+    "sha256": "dc3fd357a9f68442e288cafac11ab4daf75bae593350ad1f7fa24572938dae00"
+  },
+  "prior_native_proof_sha256": "824350b5923b8eb1e708bdf8108d54499c48b40fac75e6092252ab21346e3e13",
+  "private": true,
+  "public": false,
+  "route": "frontier-spacing-r52.html",
+  "schema": "vc-r52-private-spacing-native-canvas-stage/1",
+  "stage_directory": "spacing-r52-dc3fd357a9f68442e288cafac11ab4daf75bae593350ad1f7fa24572938dae00",
+  "verified_at_stage": {
+    "boot-host-verified-spacing-r52.mjs": {
+      "bytes": 13284,
+      "sha256": "f8e4d9bee57ea4c2e445dacc7b096cb0ce87bc7397f3c4d98cdab0d07333b721"
+    },
+    "frontier-spacing-r52-dc3fd357a9f68442e288cafac11ab4daf75bae593350ad1f7fa24572938dae00.pck": {
+      "bytes": 58297416,
+      "sha256": "dc3fd357a9f68442e288cafac11ab4daf75bae593350ad1f7fa24572938dae00"
+    },
+    "frontier-spacing-r52.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-spacing-r52.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-spacing-r52.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-spacing-r52.html": {
+      "bytes": 2897,
+      "sha256": "1c84e50d383aa9b183e4f216f72675a41a8472ff11a4a50394bcc297a939d7e3"
+    },
+    "frontier-spacing-r52.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-spacing-r52.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-spacing-r52.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-spacing-r52.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "spacing-r52-manifest.json": {
+      "bytes": 1998,
+      "sha256": "e964def42aede8573c3eb577dfa532cd181e3ef04816024f4fe67fa0152fbe2e"
+    }
+  }
+}

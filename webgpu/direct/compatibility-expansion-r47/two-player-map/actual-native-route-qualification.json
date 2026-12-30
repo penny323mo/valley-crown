@@ -1,0 +1,69 @@
+{
+  "camera_after": 27.8999996185303,
+  "checks": 22,
+  "end_tick": 2,
+  "failures": [],
+  "mount": {
+    "bound_controller": true,
+    "controller": true,
+    "entry": true,
+    "error": "",
+    "grand_controls": true,
+    "no_legacy_save_button": true,
+    "pause_mount": true,
+    "precinct": true,
+    "rebuild": true,
+    "storehouse": true,
+    "view_scope": true
+  },
+  "opening": {
+    "actors": 9,
+    "camera_size": 31.0,
+    "food_ore_rows": 4,
+    "geometry": "v15_civic_crossroads_2p_geometry_v1",
+    "keeps": 1,
+    "map_hidden_violations": 0,
+    "model": "v17_civic_crossroads_timber_model_2p_v1",
+    "session": 1,
+    "settlements": 1,
+    "stocks": 10,
+    "tick": 1,
+    "wire_bytes": 217472,
+    "wood_rows": 6
+  },
+  "paid_native_housing": {
+    "after": [
+      115,
+      65,
+      24
+    ],
+    "before": [
+      115,
+      110,
+      24
+    ],
+    "plot": [
+      55,
+      -8
+    ],
+    "site": 1,
+    "worker": 1
+  },
+  "pass": true,
+  "scope": "R47 isolated explicit existing V17/V15 duel native scene, authoritative bridge projection and actual controls; no browser/export",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "process_exit": 0,
+  "wall_seconds": 11.317,
+  "scope_detail": "One isolated copied R39 source target-engine native 1V1 title/control/bridge qualification; old storage/bridge gates closed; real native paid housing reserved nine cells, no complete house claim or Web export/render.",
+  "source_sha256": {
+    "proof_duel_native.gd": "0e70ff2e62d7c5ed1d487abe6c805ea9192d7af69cfa408151d6cca46fd52ee9",
+    "frontier_r47_duel_render_bridge.gd": "524dacc3e8544f9a788fdecd5fc74e77d4315aa754efabf930da5e38d9da5e64",
+    "frontier_r47_duel_view.tscn": "1a1e4a937b9741f0a753dae091a7b6c6f98767b564f3fa638ff760720218d4f4",
+    "frontier_r47_duel_pause.gd": "c4ffd99efe8eb8a7b5051b5f78c2d0105942ad8504cb6be839a895fc231de134",
+    "frontier_r47_duel_slot_fence.gd": "fa4ce3473936af6cab89fc11e780b6f950584c1c29b2b1053e3769c8e2ff2ec8",
+    "frontier_r47_duel_view.gd": "d2a3bc676e2f9c01aaf16d8dfbf1615f4d5406e5a7f74065eddf9425079f6458",
+    "frontier_r47_duel_private.gd": "b50d78aec12b71aa3f823d58334c081e9c8e208e8e333b441b3db44a3a6e7832",
+    "frontier_r47_duel_scope.gd": "100b689f450a654fd08cce41af0745872f9dd9bd219edba816910107fe90813d"
+  },
+  "run_log_sha256": "3a2475b6624d49ed126a73fc94cfb1555b3371e8e199d194ac35018e5cd65cb8"
+}

@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "checks": 16,
+  "cases": [
+    "dual qualification pins empty",
+    "both gates before any JS or child mount",
+    "exact R46 scene not subclass",
+    "runtime native parent remains independent",
+    "actual R47 capture/encode required",
+    "explicit confirmation and current live identity",
+    "corrupt prior cannot overwrite",
+    "cookie/legacy/native files not accessed",
+    "exact one slot key",
+    "exclusive CAS no uncoordinated fallback",
+    "after write exact readback",
+    "continue rereads same packed digest",
+    "restore validates exact title before model mutation",
+    "post restoration native fog/camera and exact recapture",
+    "failure returns only to isolated title",
+    "no auto-save hooks"
+  ],
+  "scope": "static source anchors only; no GDScript execution, browser, filesystem slot or deployment"
+}

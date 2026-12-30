@@ -1,0 +1,93 @@
+{
+  "actual_export": true,
+  "base_source_pins": {
+    "frontier_v15_civic_crossroads_geometry.gd": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1",
+    "frontier_v15_civic_crossroads_product_preview_view.gd": "42e5db3d64f4b0a484cdb6edc4aea9488118a3091b26c701241431ef2d561815",
+    "frontier_v17_civic_crossroads_timber_match.gd": "0067e929f598c4965dbc77e09d9e6863789622821b675683e93a796165016691",
+    "frontier_v19_civic_crossroads_timber_secure_composition_ai.gd": "a15bac73c5f4d1e38b2513ee3e03d63f574a1c43e2e789d6cd754c0af9ad3004",
+    "frontier_v21_crossroads_webgpu_bridge.gd": "6a681ab5b95933798e414f7fc2e0cc111c83b106a14832aac9f203948c42065b",
+    "frontier_v22_current_stock_art_authority.gd": "c44683ff6d177abc7790e8d4deb3e381b1eb35920f62ab81464caab85f9e0de4",
+    "frontier_v22_tevy_settlement_authority.gd": "5e9d349bf9d78e0aea8d196aaf7212bd81c08e59d5aaf1e2ef65561923bb0ec8",
+    "frontier_v23_nonwood_stock_art_authority.gd": "937b9a63abfa3dcdf6abf536623dfe2fb1d255ca321d9cc04d7e44b3bff72229"
+  },
+  "browser": false,
+  "export_log_sha256": "416eebd115ad06cab563e3860e2db5b9c68afdff89e5c8e9aa46aa97e78db5f4",
+  "export_runs": 1,
+  "geometry": "v15_civic_crossroads_2p_geometry_v1",
+  "main_scene": "res://frontier_r47_duel_view.tscn",
+  "model": "v17_civic_crossroads_timber_model_2p_v1",
+  "native_canvas_only": true,
+  "native_proof_runs": 1,
+  "outputs": {
+    "frontier-duel-r48.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-duel-r48.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-duel-r48.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-duel-r48.html": {
+      "bytes": 5536,
+      "sha256": "0cf524d4891885a75b03ec7e91d239c7a6388cafdb46ebc1793100c7a1184362"
+    },
+    "frontier-duel-r48.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-duel-r48.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-duel-r48.pck": {
+      "bytes": 58267224,
+      "sha256": "7ff3dd7c7700c6b46437df9caa151c28500b78f11cf2275f8e502278a2eb4c93"
+    },
+    "frontier-duel-r48.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-duel-r48.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  },
+  "packed_resource_proof_sha256": "a0ada2024ab33281c3adb38e9f210c1cf0a5261dfb05574287626ba2a8bfa54f",
+  "prior_audit_sha256": "678fe18a9cc97ba2332e5345a1124a4a5ddf3e2429cf1877bcbbbae6352931b0",
+  "private": true,
+  "profile": "vc-r47-crossroads-duel-two/1",
+  "public": false,
+  "r38_import_pin": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "r38_source_pin": [
+    1833,
+    "93c9ab6f83ffc72e0b1b4b442c69249102da6aff1a85a5213764396dbb6182dd"
+  ],
+  "save_mode": "fresh_only_codec_unqualified",
+  "schema": "vc-r48-private-duel-native-export/1",
+  "source_pins": {
+    "frontier_r47_duel_pause.gd": "c4ffd99efe8eb8a7b5051b5f78c2d0105942ad8504cb6be839a895fc231de134",
+    "frontier_r47_duel_private.gd": "b50d78aec12b71aa3f823d58334c081e9c8e208e8e333b441b3db44a3a6e7832",
+    "frontier_r47_duel_render_bridge.gd": "524dacc3e8544f9a788fdecd5fc74e77d4315aa754efabf930da5e38d9da5e64",
+    "frontier_r47_duel_scope.gd": "100b689f450a654fd08cce41af0745872f9dd9bd219edba816910107fe90813d",
+    "frontier_r47_duel_slot_fence.gd": "fa4ce3473936af6cab89fc11e780b6f950584c1c29b2b1053e3769c8e2ff2ec8",
+    "frontier_r47_duel_view.gd": "d2a3bc676e2f9c01aaf16d8dfbf1615f4d5406e5a7f74065eddf9425079f6458",
+    "frontier_r47_duel_view.tscn": "1a1e4a937b9741f0a753dae091a7b6c6f98767b564f3fa638ff760720218d4f4",
+    "proof_duel_native.gd": "0e70ff2e62d7c5ed1d487abe6c805ea9192d7af69cfa408151d6cca46fd52ee9"
+  },
+  "stem": "frontier-duel-r48",
+  "target_native_qualification_sha256": "37eec4bab552564f43f44510fbbde716607c5fc03a07c752e96b7fb00c0382fa",
+  "template_sha": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9",
+  "terrain_pbr_admitted": false,
+  "tool_sha": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "transformed": {
+    "export_presets.cfg": "d173eb49bd972698a60ec3bb8dfc5c723e9b72a40fed6dddf2c18c78adda38d6",
+    "project.godot": "f5f2f3640b8aade7256bbd3d3da55bc9ed223e48d1a72abb719fdc7bcd1f7d37"
+  }
+}

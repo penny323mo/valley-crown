@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "checks": 15,
+  "scope": "real exact source GLB raw arrays + detached Three geometry/material logic; no GLTFLoader runtime texture decode, browser, rendered pixels, game or phone performance",
+  "roles": [
+    "actor:worker:0",
+    "actor:worker:1"
+  ],
+  "actualSourceGeometryTriangles": 5150,
+  "shirtTriangles": 1045,
+  "addedGroups": 1,
+  "sourcePhotoDimensions": [
+    2048,
+    2052
+  ]
+}

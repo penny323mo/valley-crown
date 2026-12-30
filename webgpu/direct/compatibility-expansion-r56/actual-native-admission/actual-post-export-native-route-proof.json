@@ -1,0 +1,242 @@
+{
+  "actual_pack_sha256": "aaf880380c856951fc78150184e67dfcc63f319d41bc94aad11c853d5de96c41",
+  "actual_post_export_imports": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "actual_post_export_native_log_sha256": "5099c9486b3ed075cdb253b0c789e45eb35f618e15f31895f5d58741f408f777",
+  "actual_post_export_source": [
+    1880,
+    "1ab67c2b29ff0a9b4ee2e5e01871b415d040e0b94c9c1cb37d580b80da4a5a79"
+  ],
+  "actual_prior_native_proof_sha256": "eb743fa3a39fed170ed46aa86af0ea0a983371f5bd8428b145c0a8e8b2212fc0",
+  "browser": false,
+  "elapsed_seconds": 23.837,
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "error": null,
+  "fresh_xdg_files": [
+    "godot/app_userdata/Valley Crown Rebuild/logs/godot.log"
+  ],
+  "native_run": true,
+  "new_export": false,
+  "old_export_remains_held": true,
+  "original_hold_sha256": "6a1516d8be717b30ca06e842fb229a53f80dc3dfc089d2256b2cdbf855e35015",
+  "pass": true,
+  "post_export_byte_audit_sha256": "19b81050a2e2d03f5da6a90e5f4c82eedd468a8be228272c0a8e5c5ffd0bfd6d",
+  "process_exit": 0,
+  "route": {
+    "cargo": {
+      "cargo": 8,
+      "cell": [
+        66,
+        4
+      ],
+      "id": 3,
+      "material": 1,
+      "tick": 34
+    },
+    "construction_stage": {
+      "actual_kind": "barracks",
+      "actual_owner": 0,
+      "actual_team": 0,
+      "basis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "construction_progress": {
+        "basis": "actual_paid_work_milestone",
+        "phase": 0,
+        "phase_count": 4,
+        "schema": "vc-current-native-construction-progress/1"
+      },
+      "form": "own_native_stage",
+      "legacy_pad": false,
+      "native_footprint_cells": 21,
+      "native_halted": false,
+      "native_layer_triangles": [
+        84,
+        288,
+        72
+      ],
+      "native_mesh_class": "null",
+      "origin": [
+        60.3500022888184,
+        0.0949999988079071,
+        -7.65000009536743
+      ],
+      "schema": "vc-current-native-site-construction-presentation/2",
+      "site_id": 3,
+      "source_factory_git_blob": "e33037c8eeeb2a118b55edbd38b82c8418884d0d"
+    },
+    "failures": [],
+    "mount": {
+      "bound_controller": true,
+      "controller": true,
+      "entry": true,
+      "error": "",
+      "grand_controls": true,
+      "no_legacy_save_button": true,
+      "pause_mount": true,
+      "precinct": true,
+      "rebuild": true,
+      "storehouse": true,
+      "view_scope": true
+    },
+    "move": {
+      "actual": [
+        66,
+        -11
+      ],
+      "from": [
+        71,
+        -6
+      ],
+      "goal": [
+        66,
+        -11
+      ],
+      "owned_overlap_ticks": 0
+    },
+    "opening": {
+      "actors": 18,
+      "camera": 31.0,
+      "keeps": 2,
+      "map_violations": 0,
+      "stocks": 20,
+      "tick": 1,
+      "wire_bytes": 850404
+    },
+    "opening_art": {
+      "actual_source_shader": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+      "channel_sha256": {
+        "authority": "d0688ec82585d6a720d8362e7949381193726b810e34a6b9bce30318c428152f",
+        "court": "55954b28b26e3a5ac48d0c20a14c54030846e7bbd061769323e3e752ecb53beb",
+        "design": "309a263b627b3481a351048f2bcc2be2192bac8277844c26d1bfc0cf76f798f7",
+        "road": "4a7df41cb6e5bf38a20129879e8c274280cd00b0ac1d1c30ce7c326c60ac6e42"
+      },
+      "current": 2674,
+      "entity_errors": 0,
+      "gate": 15,
+      "keep_rows": 2,
+      "origin": [
+        33,
+        -33
+      ],
+      "paid": 231,
+      "reserved": 234,
+      "size": [
+        67,
+        67
+      ],
+      "stock_rows": {
+        "0": 4,
+        "1": 12,
+        "2": 4
+      },
+      "terrain_errors": 0,
+      "tick": 1
+    },
+    "paid": {
+      "after": [
+        115,
+        40,
+        24
+      ],
+      "before": [
+        115,
+        110,
+        24
+      ],
+      "builder": 1,
+      "end_tick": 274,
+      "owned_overlap_ticks": 0,
+      "plot": [
+        71,
+        -9
+      ],
+      "site": 3,
+      "spawned": 37,
+      "train_before": [
+        147,
+        104,
+        56
+      ]
+    },
+    "paid_complete_art": {
+      "actual_source_shader": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+      "channel_sha256": {
+        "authority": "4ca19b54b4816a96ee3a7048d9488e9c53280f14441f4b527ca71222fb84447e",
+        "court": "261d9c75e4092e75c76a9f5b5542b79c3560b321133a75bb63fc7a9b444b771d",
+        "design": "8ce1971de7e19c78957fa4f439bc45d9fcc35f7eba1608c755f4b193944afccc",
+        "road": "ed9ca1f8de05f8af53ecf4e281c55451077b23119584ab8d26ef8bd55e71ef3c"
+      },
+      "current": 2894,
+      "entity_errors": 0,
+      "gate": 15,
+      "keep_rows": 2,
+      "origin": [
+        24,
+        -42
+      ],
+      "paid": 252,
+      "reserved": 261,
+      "size": [
+        85,
+        85
+      ],
+      "stock_rows": {
+        "0": 4,
+        "1": 12,
+        "2": 4
+      },
+      "terrain_errors": 0,
+      "tick": 214
+    },
+    "paid_start_art": {
+      "actual_source_shader": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+      "channel_sha256": {
+        "authority": "cc3b10b316fb4effa5ac9b101b5c61f8c2bc5c67153b33e3492e713259c3c1da",
+        "court": "5c6ee44309ab31c007fe80c2e9c2e2132a00389e3206f4d8c4dad3b801c2a500",
+        "design": "25724e5f94b81615df74fac094c089573ea0bb5ecbaf71431291a3ed6a4d1dd5",
+        "road": "4cdb55a124f89ea184d70433d3d28f0580414f7ec2e8c95742e1d9ea69abf7d5"
+      },
+      "current": 2813,
+      "entity_errors": 0,
+      "gate": 15,
+      "keep_rows": 2,
+      "origin": [
+        24,
+        -42
+      ],
+      "paid": 231,
+      "reserved": 234,
+      "size": [
+        85,
+        85
+      ],
+      "stock_rows": {
+        "0": 4,
+        "1": 12,
+        "2": 4
+      },
+      "terrain_errors": 0,
+      "tick": 1
+    },
+    "pass": true,
+    "scope": "R55 actual integrated R53 artist route with R50 authority, real current art and paid native callbacks; no browser/export"
+  },
+  "schema": "vc-r56-actual-post-export-native-route-qualification/1"
+}

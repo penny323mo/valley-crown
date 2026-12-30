@@ -1,0 +1,1 @@
+The four generated runtime source files listed by the original SHA256SUMS are intentionally not duplicated in this repository source lane; use the exact source transformation command in README to reproduce before validation. Actual R47 integrated package is audited separately, and no water-bearing game was run.
