@@ -1,0 +1,137 @@
+{
+  "detached": true,
+  "realBrowser": false,
+  "exactChecks": 7,
+  "observedSourceTraceReplayCounterfactual": [
+    {
+      "frame": 89,
+      "sequence": 364,
+      "completedFence": 47,
+      "observedDrawWall": 125359.60000000149,
+      "ratio": 0.375,
+      "observedPriorFenceWallMs": 827,
+      "reason": "observed-slow-fence-emergency"
+    },
+    {
+      "frame": 90,
+      "sequence": 368,
+      "completedFence": 48,
+      "observedDrawWall": 126344.90000000596,
+      "ratio": 0.375,
+      "observedPriorFenceWallMs": 953.5,
+      "reason": "observed-slow-fence-emergency"
+    },
+    {
+      "frame": 92,
+      "sequence": 372,
+      "completedFence": 49,
+      "observedDrawWall": 127139,
+      "ratio": 0.375,
+      "observedPriorFenceWallMs": 762.1999999955297,
+      "reason": "observed-slow-fence-emergency"
+    },
+    {
+      "frame": 93,
+      "sequence": 376,
+      "completedFence": 50,
+      "observedDrawWall": 127881.80000000447,
+      "ratio": 0.375,
+      "observedPriorFenceWallMs": 709,
+      "reason": "observed-slow-fence-emergency"
+    },
+    {
+      "frame": 94,
+      "sequence": 380,
+      "completedFence": 51,
+      "observedDrawWall": 128858.5,
+      "ratio": 0.375,
+      "observedPriorFenceWallMs": 935.1999999955297,
+      "reason": "observed-slow-fence-emergency"
+    },
+    {
+      "frame": 95,
+      "sequence": 386,
+      "completedFence": 52,
+      "observedDrawWall": 130290.20000000298,
+      "ratio": 0.375,
+      "observedPriorFenceWallMs": 1397.2000000029802,
+      "reason": "observed-slow-fence-emergency"
+    },
+    {
+      "frame": 96,
+      "sequence": 390,
+      "completedFence": 53,
+      "observedDrawWall": 131233.6000000015,
+      "ratio": 0.375,
+      "observedPriorFenceWallMs": 913.6000000014901,
+      "reason": "observed-slow-fence-emergency"
+    },
+    {
+      "frame": 98,
+      "sequence": 394,
+      "completedFence": 54,
+      "observedDrawWall": 132223.5,
+      "ratio": 0.375,
+      "observedPriorFenceWallMs": 948,
+      "reason": "observed-slow-fence-emergency"
+    },
+    {
+      "frame": 99,
+      "sequence": 398,
+      "completedFence": 55,
+      "observedDrawWall": 133198.1000000015,
+      "ratio": 0.375,
+      "observedPriorFenceWallMs": 940.3000000044703,
+      "reason": "observed-slow-fence-emergency"
+    },
+    {
+      "frame": 100,
+      "sequence": 402,
+      "completedFence": 56,
+      "observedDrawWall": 133971.1000000015,
+      "ratio": 0.375,
+      "observedPriorFenceWallMs": 724,
+      "reason": "observed-slow-fence-emergency"
+    },
+    {
+      "frame": 101,
+      "sequence": 406,
+      "completedFence": 57,
+      "observedDrawWall": 134810.80000000447,
+      "ratio": 0.375,
+      "observedPriorFenceWallMs": 799,
+      "reason": "observed-slow-fence-emergency"
+    },
+    {
+      "frame": 102,
+      "sequence": 410,
+      "completedFence": 58,
+      "observedDrawWall": 135860,
+      "ratio": 0.375,
+      "observedPriorFenceWallMs": 977.7999999970198,
+      "reason": "observed-slow-fence-emergency"
+    },
+    {
+      "frame": 103,
+      "sequence": 414,
+      "completedFence": 59,
+      "observedDrawWall": 136863,
+      "ratio": 0.375,
+      "observedPriorFenceWallMs": 965,
+      "reason": "observed-slow-fence-emergency"
+    },
+    {
+      "frame": 104,
+      "sequence": 418,
+      "completedFence": 60,
+      "observedDrawWall": 138831.70000000298,
+      "ratio": 0.3125,
+      "observedPriorFenceWallMs": 1864.2000000029802,
+      "reason": "completed-severe-fence-raster-reduction"
+    }
+  ],
+  "nominalFramebufferAreaReductionAtSoftwareFloor": 0.30555555555555547,
+  "noHardwareChange": true,
+  "noNativeMutation": true,
+  "noLeaseOrSchedulingChange": true
+}

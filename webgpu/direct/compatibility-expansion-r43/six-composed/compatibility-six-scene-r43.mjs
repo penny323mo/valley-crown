@@ -1,0 +1,201 @@
+/** Read-only R40 actual six-player visual layer. Existing native game stays
+ * authoritative and visible outside this explicit preview. All assets are
+ * existing licensed, digest-pinned sources. No fake world/road or unsupported
+ * model substitution. The render receipt reports each omitted native item. */
+import * as T from 'three/webgpu';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
+import {createTevyCatalog} from './tevy-catalog-loader.mjs';
+import {gradeSixKeepFinish} from './compatibility-six-keep-finish-r43.mjs';
+import {createSixContactGrade} from './compatibility-six-contact-r42.mjs';
+import {SIX_ART_PROFILE,SIX_NORMAL_PINS,SIX_LIGHT,sixGroundPigments,sixGroundMaterials,gradeSixSource} from './compatibility-six-art-r41.mjs';
+import {sixGroundBuffers,fullStaticBounds,SIX_PROFILE} from './compatibility-six-authority-r39.mjs';
+import {createSixStockFitCache,stockArtPlacement} from './compatibility-six-stock-fit-r42.mjs';
+import {createSixWorkPump,createSixAssetPool} from './compatibility-six-work-pump-r40.mjs';
+const CATALOG={file:'assembled-catalog.json',bytes:51688,sha256:'766c125e6e9556399f575bb2c96a98ae4920805e838bbc37acba3875df8ac381'};
+const need=(v,m)=>{if(!v)throw Error('HOLD_R40_SIX_RENDER '+m)};
+const finite=Number.isFinite;
+const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
+async function pinned(base,row){
+ const u=new URL(row.file,base);need(u.origin===location.origin&&!u.search&&!u.hash,'same-origin pinned asset');
+ const r=await fetch(u,{cache:'no-store'});need(r.ok&&new URL(r.url).href===u.href,'exact asset HTTP');
+ const b=await r.arrayBuffer();need(b.byteLength===row.bytes&&await digest(b)===row.sha256,'exact asset SHA');return b;
+}
+async function texture(base,row){
+ const b=await pinned(base,row),bitmap=await createImageBitmap(new Blob([b]));
+ const t=new T.Texture(bitmap);t.colorSpace=row.color===false?T.NoColorSpace:T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=2;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.needsUpdate=true;return t;
+}
+function setCamera(cam,v){
+ const [,,w,h]=v.logical_rect,ratio=w/h,hh=v.keep_aspect===1?v.orthographic_size:v.orthographic_size/ratio;
+ cam.left=-hh*ratio/2;cam.right=hh*ratio/2;cam.top=hh/2;cam.bottom=-hh/2;cam.near=v.near;cam.far=v.far;
+ cam.matrix.fromArray([...v.basis[0],0,...v.basis[1],0,...v.basis[2],0,...v.position,1]);cam.matrixWorldNeedsUpdate=true;cam.updateProjectionMatrix();cam.updateMatrixWorld(true);
+}
+function inFrustum(v,p,margin=5){
+ const [,,w,h]=v.logical_rect,hh=v.keep_aspect===1?v.orthographic_size:v.orthographic_size/(w/h),d=p.map((n,i)=>n-v.position[i]),dot=a=>a.reduce((s,n,i)=>s+n*d[i],0);
+ return Math.abs(dot(v.basis[0]))<=hh*w/h/2+margin&&Math.abs(dot(v.basis[1]))<=hh/2+margin;
+}
+function geo(a){
+ const g=sixGroundBuffers(a),z=new T.BufferGeometry();
+ for(const [k,b,n] of [['position',g.position,3],['normal',g.normal,3],['uv',g.uv,2],['vcCell',g.vcCell,2]])z.setAttribute(k,new T.BufferAttribute(b,n));
+ const art=sixGroundPigments(a,g);z.setAttribute('color',new T.BufferAttribute(art.colors,3));
+ z.setIndex(new T.BufferAttribute(g.index,1));for(const r of g.groups)z.addGroup(r.start,r.count,r.materialIndex);
+ return {geometry:z,triangles:g.triangles,groups:g.groups,art:art.receipt};
+}
+function staticNodeFits(n,source,t){
+ n.updateMatrixWorld(true);const b=new T.Box3().setFromObject(n,true);
+ return !b.isEmpty()&&fullStaticBounds(t,source,[b.min.x,b.min.z,b.max.x,b.max.z]);
+}
+export async function createSixScene({canvas,assetBase,pixelRatio=1,onPhase}){
+ const started=performance.now(),phase=(stage,extra={})=>{try{onPhase?.({stage,elapsedMs:performance.now()-started,...extra});}catch(_){}};
+ phase('renderer-create');
+ need(canvas instanceof HTMLCanvasElement,'actual canvas');
+ const renderer=new T.WebGPURenderer({canvas,forceWebGL:true,antialias:true,powerPreference:'low-power'});
+ let initTextures=[];
+ try{
+ phase('renderer-init');await renderer.init();need(renderer.backend?.isWebGLBackend===true&&(renderer.backend.gl??renderer.backend.context) instanceof WebGL2RenderingContext,'actual WebGL2');
+ renderer.setPixelRatio(Math.max(1,Math.min(1.5,pixelRatio)));renderer.outputColorSpace=T.SRGBColorSpace;
+ renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=SIX_LIGHT.exposure;
+ // Native direct WebGL2 canvas continues; a second scene isn't admitted as
+ // optimized gameplay. Disable its shadow map rather than double native load.
+ renderer.shadowMap.enabled=false;
+ const scene=new T.Scene();scene.background=new T.Color(0x17201b);
+ const cam=new T.OrthographicCamera();cam.matrixAutoUpdate=false;
+ const sun=new T.DirectionalLight(SIX_LIGHT.sunColor,SIX_LIGHT.sunEnergy),sky=new T.HemisphereLight(SIX_LIGHT.skyColor,SIX_LIGHT.groundColor,SIX_LIGHT.skyEnergy);
+ scene.add(sky,sun,sun.target);
+ const group=new T.Group();scene.add(group);
+ phase('catalog-fetch-verify');const catalog=JSON.parse(new TextDecoder().decode(await pinned(assetBase,CATALOG)));
+ need(catalog.schema==='vc-r181-live-assembled-catalog-v1'&&catalog.actual_role_export_audited===true&&catalog.no_world_geometry===true&&catalog.public_admission===false,'exact reusable source catalog');
+ phase('terrain-texture-fetch-decode');const tex=await Promise.allSettled([texture(assetBase,catalog.textures.meadow),texture(assetBase,catalog.textures.earth),...SIX_NORMAL_PINS.map(row=>texture(assetBase,row))]);
+ initTextures=tex.filter(x=>x.status==='fulfilled').map(x=>x.value);
+ if(tex.slice(0,2).some(x=>x.status==='rejected'))throw tex.slice(0,2).find(x=>x.status==='rejected').reason;
+ const meadow=tex[0].value,earth=tex[1].value,grassNormal=tex[2].value??null,earthNormal=tex[3].value??null;
+ const normalArt=SIX_NORMAL_PINS.map((p,i)=>({file:p.file,sha256:p.sha256,bytes:p.bytes,actualDecoded:tex[i+2].status==='fulfilled',failure:tex[i+2].status==='rejected'?String(tex[i+2].reason):null}));
+ const materials=sixGroundMaterials(T,meadow,earth,grassNormal,earthNormal),artByKey=new Map();let groundArt=null;
+ const ground=new T.Mesh(new T.BufferGeometry(),materials);scene.add(ground);
+ const contactGrade=createSixContactGrade(T);
+
+ const allowed=new Map([...catalog.roles,...catalog.statics].filter(r=>r.actual_reusable_audit===true&&r.source_license_pins?.length>0&&r.world_geometry===false).map(r=>[r.key,r]));
+ // Qualified exact role/stock templates reused. No generic replacement for
+ // unknown kind. Warm only on actual current snapshot (derived from rows).
+ let tevy=null,tevyPromise=null,keepFinish=null;
+ async function acquire(key){
+  const r=allowed.get(key);if(!r)throw Error('no exact reusable source '+key);
+  const b=await pinned(assetBase,r),g=await new GLTFLoader().parseAsync(b,new URL('.',new URL(r.file,assetBase)).href);
+  need(g.scene?.isObject3D,'exact GLTF decoded');let triangles=0,skins=0;
+  g.scene.traverse(x=>{if(x.isMesh){need(x.geometry?.getAttribute('position')&&x.geometry.getAttribute('normal'),'source geometry');triangles+=(x.geometry.index?.count??x.geometry.attributes.position.count)/3;}if(x.isSkinnedMesh)skins++;});
+  need(triangles>0&&Number.isInteger(triangles)&&(!r.triangles||r.triangles===triangles)&&(r.category!=='actor'||skins>0),'source triangles/skin');
+  artByKey.set(key,gradeSixSource(g.scene,key));return {source:g.scene,animations:g.animations,row:r,triangles};
+ }
+ async function acquireSettlement(k){
+  const slug={town_center:'castle-keep',housing:'timber-frame-house',market:'bakers-awning-stall'}[k];if(!slug)throw Error('no exact licensed completed settlement source');
+  if(!tevyPromise)tevyPromise=createTevyCatalog({renderer,assetBase:new URL('tevy/',assetBase),decoderBase:new URL('tevy-decoders/',assetBase)}).then(t=>(tevy=t));
+  const t=await tevyPromise,result=await t.get(slug,1),key='settlement:'+k;if(!artByKey.has(key)){artByKey.set(key,gradeSixSource(result.wrapper,key));if(k==='town_center')keepFinish=gradeSixKeepFinish(T,result);}return result;
+ }
+ const live=new Map();let lastGround=null,lastSession=null,lastSize=null,disposed=false,receipt={status:'WAITING_ACTUAL_LIVE_SIX_SNAPSHOT',actualFrame:false,readOnly:true};
+ let pump;
+ // A small attempt-owned input projection, never the full diagnostic receipt.
+ // It is committed only by the exact-latest pump's presented phase after
+ // synchronous draw and its post-draw current-packet check both succeed.
+ let inputProjection=Object.freeze({actualFrame:false,invalidated:'waiting-snapshot'}),drawBeganAt=null;
+ const commitProjection=state=>{
+  const q=receipt,stamp=state.rendered;
+  if(!q.actualFrame||!stamp||q.session!==stamp.session||q.sequence!==stamp.sequence||q.tick!==stamp.tick)throw Error('exact input projection stamp');
+  const v=q.actualCamera;
+  const actualCamera=Object.freeze({logical_rect:Object.freeze(v.logical_rect.slice()),position:Object.freeze(v.position.slice()),basis:Object.freeze(v.basis.map(row=>Object.freeze(row.slice()))),orthographic_size:v.orthographic_size,keep_aspect:v.keep_aspect,near:v.near,far:v.far});
+  inputProjection=Object.freeze({actualFrame:true,session:q.session,sequence:q.sequence,tick:q.tick,actualCamera,rendered:Object.freeze(q.rendered.map(row=>Object.freeze({id:row.id}))),missingCount:q.missing.length,drawBeganAt,drawCommittedAt:performance.now()});
+ };
+ const stockFitCache=createSixStockFitCache();
+ const pool=createSixAssetPool({limit:3,onSettled(){pump?.refresh()},onPhase(state){phase('asset-preparation',{assetPool:state});},
+  disposeValue(t,key){if(!key.startsWith('settlement:'))t?.source?.traverse(n=>{if(n.isMesh){n.geometry?.dispose();for(const m of Array.isArray(n.material)?n.material:[n.material])m?.dispose();}});},
+  onIdle(){if(disposed)tevy?.dispose();}});
+ function clearNodes(){for(const q of live.values()){q.mixer?.stopAllAction();q.node.removeFromParent();}live.clear();}
+ function invalidate(reason){inputProjection=Object.freeze({actualFrame:false,invalidated:reason,...(receipt.error?{error:receipt.error}:{})});canvas.style.visibility='hidden';const fault=receipt.error;receipt={actualFrame:false,readOnly:true,playable:false,status:fault?'HOLD_R40_SIX_DRAW_FAULT':'WAITING_ACTUAL_CURRENT_FRAME',invalidated:reason,...(fault?{error:fault}:{})};}
+ function resetWorld(){clearNodes();contactGrade.clear();stockFitCache.clear();ground.visible=false;lastGround=null;lastSession=null;lastSize=null;}
+ function request(k,load){const p=pool.request(k,load);if(p.state==='ready')return p.value;if(p.state==='failed')throw Error(p.error);throw Error('asset '+p.state+' (verified source preparation pending)');}
+ function actorClip(t,row){
+  let clip=t.animations.find(c=>c.name===row.visual?.clip);
+  if(!clip||!finite(row.visual?.phase)||row.visual.phase<0||row.visual.phase>clip.duration+1e-5)return null;
+  return clip;
+ }
+ function draw(a){
+  // The pump calls this only on the newest validated packet; there are no
+  // await/yield points in pose, mask, terrain or render submission.
+  need(!disposed&&a?.active&&a.proof?.profile===SIX_PROFILE,'validated current six');
+  if(lastSession!==a.session){resetWorld();lastSession=a.session;}
+  let fog=[a.terrain.current_b64,a.terrain.explored_b64,a.terrain.known_terrain_b64];
+  if(!lastGround||fog.some((b,i)=>b!==lastGround[i])){
+   const g=geo(a);ground.geometry.dispose();ground.geometry=g.geometry;groundArt=g.art;lastGround=fog;
+  }
+  ground.visible=true;setCamera(cam,a.view);sun.target.position.fromArray(a.view.focus);sun.position.copy(sun.target.position).add(new T.Vector3(-30,44,22));
+  const [,,w,h]=a.view.logical_rect;if(!lastSize||lastSize[0]!==w||lastSize[1]!==h){renderer.setSize(w,h,false);lastSize=[w,h];}
+  let wanted=new Set(),rend=[],missing=[];
+  const put=(id,reason,row,stockFit)=>{missing.push({id,reason,nearNativeCamera:inFrustum(a.view,row.world),actualWorld:row.world,actualYaw:row.yaw??0,...(stockFit?{stockFit}:{})});};
+  for(const kind of ['keeps','actors','stocks','sites','flags'])for(const r of a.rows[kind]){
+   const id=kind.replace(/s$/,'')+':'+r.id;if(!inFrustum(a.view,r.world))continue;
+   if(kind==='keeps'&&!r.alive||kind==='stocks'&&r.left<=0)continue;
+   let stockFit=null,fitToken=null,stockPlacement=null;
+   try{
+    let t,k,mask=null,assetSha,triangles;
+    if(kind==='actors'){
+     k='actor:'+r.kind+':'+r.team;need(allowed.has(k),'no exact audited actor source');t=request(k,()=>acquire(k));assetSha=t.row.sha256;triangles=t.triangles;
+    }else if(kind==='sites'||kind==='keeps'){
+     if(kind==='sites'&&!r.done)throw Error('no six-player incomplete site art qualification');
+     if(r.team!==0)throw Error('no exact six-player faction settlement source');
+     mask=a.masks.get(id);if(!mask||!finite(r.yaw))throw Error('missing complete current settlement mask / yaw');
+     k='settlement:'+(kind==='keeps'?'town_center':r.kind);need(['town_center','housing','market'].includes(k.slice(11)),'no exact licensed settlement source');t=request(k,()=>acquireSettlement(k.slice(11)));assetSha=t.actual_source_sha;triangles=t.actual_source_triangles;
+    }else if(kind==='stocks'){
+     mask=a.masks.get(id);if(!mask)throw Error('missing complete current stock mask');k='stock:'+r.kind;need(allowed.has(k),'no exact audited stock source');t=request(k,()=>acquire(k));assetSha=t.row.sha256;triangles=t.triangles;
+    }else{throw Error('six-player flag footprint and exact source not yet qualified');}
+    if(kind==='stocks'){
+     // Request has returned a verified immutable source before cache lookup;
+     // authority has supplied only an exact current native source mask.
+     stockPlacement=stockArtPlacement({kind:r.kind,sourceSha:assetSha,nativeYaw:r.yaw});
+     fitToken=stockFitCache.lookup({session:a.session,id,sourceSha:assetSha,world:r.world,yaw:r.yaw??0,kind:r.kind,nativeYawAbsent:r.yaw===undefined,terrain:a.terrain,mask});
+     stockFit=fitToken.result;
+     if(!fitToken.admissible||stockFit&&!stockFit.ok)throw Error('stock support '+stockFit.classification);
+    }
+    let q=live.get(id);
+    if(q&&q.key!==k){q.mixer?.stopAllAction();q.node.removeFromParent();live.delete(id);q=null;}
+    if(!q){const n=kind==='actors'?cloneSkeleton(t.source):t.wrapper?t.wrapper.clone(true):t.source.clone(true);q={node:n,key:k,mixer:kind==='actors'&&t.animations.length?new T.AnimationMixer(n):null};group.add(n);live.set(id,q);}
+    q.node.position.fromArray(r.world);q.node.rotation.y=stockPlacement?stockPlacement.renderedYaw:finite(r.yaw)?r.yaw:0;
+    if(kind==='stocks'){
+     stockFit=stockFitCache.evaluate(fitToken,q.node,a.terrain,mask);
+     if(!stockFit.ok)throw Error('stock support '+stockFit.classification);
+    }else if(mask){const sig=JSON.stringify([r.world,r.yaw??0,mask]);if(q.fitSig!==sig){if(!staticNodeFits(q.node,mask,a.terrain))throw Error('actual decoded source full bounds outside current native hex support');q.fitSig=sig;}}
+    let pose=false;
+    if(q.mixer){const c=actorClip(t,r);if(c){if(q.playing!==c.name){q.mixer.stopAllAction();q.mixer.clipAction(c).play();q.playing=c.name;}q.mixer.setTime(r.visual.phase);pose=true;}else{q.mixer.stopAllAction();q.playing=null;}}
+    const vp=new T.Vector3().fromArray(r.world).project(cam);
+    const actualViewportCenter=[vp.x,vp.y,vp.z];
+    wanted.add(id);rend.push({id,key:k,assetSha,triangles,
+     fullStaticBounds:!!mask&&(!stockFit||stockFit.wholeBoundsFits),fullRigidPieceBounds:!!stockFit?.ok&&!stockFit.componentBoundsRejectedCount,fullPaddedTriangleSupport:!!stockFit?.ok&&stockFit.componentBoundsRejectedCount>0,
+     actualNativePose:pose,actualWorld:r.world,actualYaw:r.yaw??0,...(stockPlacement?{actualStockPlacement:stockPlacement}:{}),actualViewportCenter,
+     centerOnScreen:actualViewportCenter.every(n=>finite(n)&&n>=-1&&n<=1),...(stockFit?{stockFit}:{})});
+   }catch(e){put(id,String(e),r,stockFit);}
+  }
+  for(const [id,x] of live)if(!wanted.has(id)){x.mixer?.stopAllAction();x.node.removeFromParent();live.delete(id);}
+  // Exact latest packet gate enforced by the synchronous pump; async asset
+  // work never mutates a scene pose or makes an old snapshot visible.
+  const contact=contactGrade.apply(a,ground.geometry,rend,live);
+  renderer.info.reset();renderer.render(scene,cam);
+  const gl=renderer.backend.gl??renderer.backend.context;need(!gl.isContextLost(),'lost WebGL2 context');
+  canvas.style.visibility='visible';
+  receipt={status:'R40_ACTUAL_SIX_READ_ONLY_PROJECTION',readOnly:true,playable:false,fullArtQualified:false,actualFrame:true,session:a.session,sequence:a.sequence,tick:a.tick,backend:'webgl2',actualMapCount:6,actualCamera:a.view,actualKnownCells:a.terrain.knownCells,actualCurrentCells:a.terrain.currentCells,actualTerrainTriangles:a.terrain.knownCells*6,unknownGeometry:false,nativeDrawLease:false,rendered:rend,missing,withheld:a.withheld,actualNoRoadCourtFabrication:true,nativeMutation:false,public:false,actualR42SixContact:contact,actualR43SixKeepFinish:rend.some(row=>row.key==='settlement:town_center')&&keepFinish?{...keepFinish,actualAdmittedKeepIds:rend.filter(row=>row.key==='settlement:town_center').map(row=>row.id)}:null,actualR41SixArt:{profile:SIX_ART_PROFILE,ground:groundArt,actualNormalMaps:normalArt,actualColorSource:[catalog.textures.meadow.sha256,catalog.textures.earth.sha256],actualLighting:{sun:sun.intensity,sunColor:sun.color.toArray(),sky:sky.intensity,skyColor:sky.color.toArray(),groundColor:sky.groundColor.toArray(),exposure:renderer.toneMappingExposure,shadowMap:renderer.shadowMap.enabled},admittedMaterialGrades:[...new Set(rend.map(row=>row.key))].map(key=>artByKey.get(key)).filter(row=>row?.gradedMaterialCount>0),addedTriangles:0,addedDrawCalls:0}};
+ }
+ pump=createSixWorkPump({draw,invalidate,onPhase(state){
+  if(state.stage==='draw')drawBeganAt=performance.now();
+  if(state.stage==='presented'){
+   try{commitProjection(state)}catch(e){inputProjection=Object.freeze({actualFrame:false,error:String(e),invalidated:'projection-commit-fault'});}
+  }
+  phase(state.stage,{pump:state,assetPool:pool.read()});
+ },onFault(fault){inputProjection=Object.freeze({actualFrame:false,error:fault.message,invalidated:'draw-fault'});receipt={...receipt,status:'HOLD_R40_SIX_DRAW_FAULT',actualFrame:false,error:fault.message};}});
+ phase('waiting-snapshot');
+ return {sync(a){if(disposed)return;if(!a?.active){pump.clear();resetWorld();receipt={status:'WAITING_ACTUAL_LIVE_SIX_SNAPSHOT',actualFrame:false,readOnly:true,playable:false};return;}pump.submit(a);},
+   readInputProjection(){
+    const gl=renderer.backend.gl??renderer.backend.context;
+    return disposed||gl.isContextLost()?Object.freeze({actualFrame:false,error:'WebGL2 context unavailable',invalidated:'context-lost-or-disposed'}):inputProjection;
+   },
+   read(){return structuredClone({...receipt,diagnostics:{...pump.read(),assetPool:pool.read(),stockFitCache:stockFitCache.read()}})},
+   clear(){pump.clear();resetWorld();receipt={status:'WAITING_ACTUAL_LIVE_SIX_SNAPSHOT',actualFrame:false,readOnly:true,playable:false};},
+   dispose(){if(disposed)return;disposed=true;pump.dispose();resetWorld();pool.dispose();ground.geometry.dispose();materials.forEach(m=>m.dispose());for(const t of initTextures){t.image?.close?.();t.dispose();}renderer.dispose();canvas.style.visibility='hidden';}}
+ }catch(e){for(const t of initTextures){t.image?.close?.();t.dispose();}try{renderer.dispose();}catch(_){}canvas.style.visibility='hidden';phase('init-fault',{error:String(e)});throw e;}
+}

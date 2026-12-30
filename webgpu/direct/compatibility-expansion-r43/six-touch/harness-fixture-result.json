@@ -1,0 +1,14 @@
+{
+  "scope": "detached mocked CDP call and gate, no actual touch/browser/native claim",
+  "checks": {
+    "one_command": true,
+    "touch_source_and_no_forced_timestamp": true,
+    "client_elapsed_recorded": true,
+    "strict_actual_gate_preserved": true,
+    "no_zoom_change_rejected": true,
+    "wrong_zoom_direction_rejected": true,
+    "stale_up_rejected": true
+  },
+  "passCount": 7,
+  "pass": true
+}

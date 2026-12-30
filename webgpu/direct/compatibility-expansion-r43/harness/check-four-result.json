@@ -1,0 +1,21 @@
+{
+  "scope": "detached gate checks only; synthetic R43 fixtures and exact archived R42 negative/nondeposit; no R43 browser",
+  "checks": {
+    "archived_r42_shortcut_does_not_qualify_direct": true,
+    "fixture_exact_direct_corrected_body_and_native_material_ack": true,
+    "other_stock_ray_rejected": true,
+    "nonopaque_body_rejected": true,
+    "raw_far_cell_requires_correction": true,
+    "fixture_existing_native_range_preserves_raw_touch": true,
+    "foreign_stock_rejected": true,
+    "carrying_worker_rejected": true,
+    "untrusted_pointer_rejected": true,
+    "different_native_ack_rejected": true,
+    "fixture_switch_selection_only_actual_pointer_and_ack": true,
+    "switch_nonselection_action_rejected": true,
+    "switch_actual_pointer_actor_mismatch_rejected": true,
+    "archived_r42_exact_native_loaded_but_not_deposit": true
+  },
+  "pass_count": 14,
+  "pass": true
+}

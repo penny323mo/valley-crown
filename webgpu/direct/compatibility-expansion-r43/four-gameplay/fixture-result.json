@@ -1,0 +1,63 @@
+{
+  "pass": true,
+  "checks": 26,
+  "cases": [
+    "prioritizes exact current idle worker outside group",
+    "native selection-only diagonal",
+    "exact current selection context",
+    "if no idle choose empty safely selectable working worker",
+    "missing native scale",
+    "no current selection use existing quick worker path",
+    "changed group",
+    "stale displayed",
+    "camera change",
+    "placement guarded",
+    "rally guarded",
+    "stale render",
+    "missing model",
+    "DOM occlusion",
+    "all native regions guarded",
+    "overlapping idle refuses and safely falls back to separate worker",
+    "locked worker cannot be silently replaced",
+    "worker state changed before release",
+    "foreign worker never selectable",
+    "currently constructing workers excluded",
+    "exact native ACK selects only intended worker",
+    "wrong request",
+    "non-box native status",
+    "wrong post-selection identity",
+    "native rejected",
+    "not a newer native reply"
+  ],
+  "target": {
+    "id": 5,
+    "kind": "worker",
+    "session": 1,
+    "sequence": 10,
+    "tick": 11,
+    "displayed_sequence": 10,
+    "group_before": [
+      1,
+      2,
+      3
+    ],
+    "a": [
+      731.1992248062015,
+      94.26589147286822
+    ],
+    "b": [
+      782.7341085271318,
+      145.80077519379844
+    ],
+    "xy": [
+      532.3998888888889,
+      84.5
+    ],
+    "css_diagonal_lower_bound": 50.91168824543143,
+    "idle": true,
+    "mode": "idle",
+    "empty": true,
+    "context": "[[0,0,1200,554],[0,50,0],[[1,0,0],[0,0,-1],[0,1,0]],30,1]"
+  },
+  "scope": "detached synthetic native-contract evidence only, not actual gameplay"
+}

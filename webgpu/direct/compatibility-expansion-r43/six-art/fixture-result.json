@@ -1,0 +1,213 @@
+{
+  "schema": "vc-r43-six-pinned-keep-finish-detached/1",
+  "scope": "exact pinned meshopt/quantized geometry buffer, image references stripped only for detached Node geometry decode",
+  "textureScope": "CPU sentinel texture references, exact source PBR image bytes are not decoded here; existing actual browser material maps retained by source transform",
+  "sourceBytes": 1209296,
+  "packetSHA": "9f59e47da49fe636f460ee922427a606f72e733ae857e64df3a2c9de74a5b875",
+  "checks": {
+    "wrong_source_fails_closed_without_modification": true,
+    "missing_pbr_guard_is_atomic": true,
+    "exact_three_source_groups_graded": true,
+    "original_positions_normals_uv_indices_and_scale_unchanged": true,
+    "retains_exact_pbr_map_objects_and_other_material_groups": true,
+    "material_contrast_depth_and_damp_footing": true,
+    "exact_native_opening_keep_masks_preserve_full_static_support": true
+  },
+  "passCount": 7,
+  "pass": true,
+  "profile": "r43-exact-tevy-lod1-mineral-slate-finish",
+  "report": {
+    "profile": "r43-exact-tevy-lod1-mineral-slate-finish",
+    "applied": true,
+    "sourceSha": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+    "actualSourceTriangles": 15600,
+    "actualGradedVertexCount": 20114,
+    "actualChangedVertices": 20114,
+    "materialGrades": [
+      {
+        "mesh": "body_stone",
+        "material": "stone_l1",
+        "vertices": 7472,
+        "changedVertices": 7472,
+        "sourceMean": [
+          0.6543535079985071,
+          0.6543535079985071,
+          0.6543535079985071
+        ],
+        "gradedMean": [
+          0.6088660410631271,
+          0.6055543309401052,
+          0.5834430238905152
+        ],
+        "footingGreenGain": 0.7335196252091853,
+        "upperGreenGain": 0.9624924919811448,
+        "previousMaterialLinear": [
+          1.28,
+          1.24,
+          1.16
+        ],
+        "gradedMaterialLinear": [
+          1.2416,
+          1.2027999999999999,
+          1.1019999999999999
+        ],
+        "retainedMaps": [
+          "map",
+          "normalMap",
+          "roughnessMap",
+          "metalnessMap",
+          "aoMap"
+        ]
+      },
+      {
+        "mesh": "body_dressed",
+        "material": "dressed_l1",
+        "vertices": 12548,
+        "changedVertices": 12548,
+        "sourceMean": [
+          0.5371686449524115,
+          0.5371686449524115,
+          0.5371686449524115
+        ],
+        "gradedMean": [
+          0.5712073480970336,
+          0.5707138705019793,
+          0.5567361723140011
+        ],
+        "footingGreenGain": 0.9547760964718014,
+        "upperGreenGain": 1.0787178927016494,
+        "previousMaterialLinear": [
+          1.28,
+          1.24,
+          1.16
+        ],
+        "gradedMaterialLinear": [
+          1.4080000000000001,
+          1.364,
+          1.2064
+        ],
+        "retainedMaps": [
+          "map",
+          "normalMap",
+          "roughnessMap",
+          "metalnessMap",
+          "aoMap"
+        ]
+      },
+      {
+        "mesh": "body_lead",
+        "material": "lead_l1",
+        "vertices": 94,
+        "changedVertices": 94,
+        "sourceMean": [
+          0.746057571964956,
+          0.746057571964956,
+          0.746057571964956
+        ],
+        "gradedMean": [
+          0.6685440133500206,
+          0.7639132248644137,
+          0.7728410513141427
+        ],
+        "footingGreenGain": null,
+        "upperGreenGain": 1.0257285654499004,
+        "previousMaterialLinear": [
+          0.87,
+          1.1,
+          1.27
+        ],
+        "gradedMaterialLinear": [
+          0.6438,
+          1.1990000000000003,
+          1.4986
+        ],
+        "retainedMaps": [
+          "map",
+          "normalMap",
+          "roughnessMap",
+          "metalnessMap",
+          "aoMap"
+        ]
+      }
+    ],
+    "nativeScaleUnchanged": true,
+    "originalPositionNormalUvIndexUntouched": true,
+    "originalPbrMapsRetained": true,
+    "sourceAoRetainedMultiplicative": true,
+    "addedTriangles": 0,
+    "addedDrawCalls": 0,
+    "addedSamplers": 0,
+    "addedVertexAttributes": 0
+  },
+  "actualNativeOpeningKeepFits": [
+    {
+      "id": 0,
+      "maskCells": 60,
+      "world": [
+        76.5,
+        0,
+        0
+      ],
+      "yaw": -1.57079637050629,
+      "actualBounds": [
+        [
+          74.54201478655737,
+          2.220446049250313e-16,
+          -2.599999997898535
+        ],
+        [
+          78.45798526022882,
+          4.470040788102029,
+          2.600000020345334
+        ]
+      ],
+      "fit": true
+    },
+    {
+      "id": 1,
+      "maskCells": 60,
+      "world": [
+        38.25,
+        0,
+        66.2509460449219
+      ],
+      "yaw": -2.61799383163452,
+      "actualBounds": [
+        [
+          35.967567810947045,
+          2.220446049250313e-16,
+          64.28139220560128
+        ],
+        [
+          40.78919362856546,
+          4.470040788102029,
+          68.58566168037112
+        ]
+      ],
+      "fit": true
+    },
+    {
+      "id": 2,
+      "maskCells": 60,
+      "world": [
+        -38.25,
+        0,
+        66.2509460449219
+      ],
+      "yaw": 2.61799383163452,
+      "actualBounds": [
+        [
+          -40.78919362856546,
+          2.220446049250313e-16,
+          64.28139220560128
+        ],
+        [
+          -35.967567810947045,
+          4.470040788102029,
+          68.58566168037112
+        ]
+      ],
+      "fit": true
+    }
+  ]
+}

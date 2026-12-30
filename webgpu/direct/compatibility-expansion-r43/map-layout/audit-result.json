@@ -1,0 +1,2619 @@
+{
+  "failures": [],
+  "models": [
+    {
+      "base_ring": 64,
+      "cell_m": 0.85,
+      "count": 2,
+      "geometry_identity": "v15_civic_crossroads_2p_geometry_v1",
+      "hex": false,
+      "home_open_housing": {
+        "attempts": [
+          {
+            "band": [
+              12,
+              19
+            ],
+            "bank_after": [
+              115,
+              65,
+              24
+            ],
+            "bank_before": [
+              115,
+              110,
+              24
+            ],
+            "cell": [
+              39,
+              -19
+            ],
+            "cost_delta": [
+              0,
+              45,
+              0
+            ],
+            "mask_cells": 9,
+            "native_blockers": 9,
+            "native_paid_reservation": true,
+            "new_site": true,
+            "radial_steps": 19,
+            "worker_mode": "build"
+          },
+          {
+            "band": [
+              20,
+              99
+            ],
+            "bank_after": [
+              115,
+              20,
+              24
+            ],
+            "bank_before": [
+              115,
+              65,
+              24
+            ],
+            "cell": [
+              94,
+              -13
+            ],
+            "cost_delta": [
+              0,
+              45,
+              0
+            ],
+            "mask_cells": 9,
+            "native_blockers": 9,
+            "native_paid_reservation": true,
+            "new_site": true,
+            "radial_steps": 36,
+            "worker_mode": "build"
+          }
+        ],
+        "scope": "isolated actual paid native housing reservations at most one attempt per band; no completion or simultaneous multi-role qualification"
+      },
+      "interior_cells": 38025,
+      "keep_radius": 4,
+      "model_identity": "v17_civic_crossroads_timber_model_2p_v1",
+      "neutral_flags": [
+        {
+          "amounts_food_wood_iron": [
+            50,
+            50,
+            20
+          ],
+          "pos": [
+            0,
+            0
+          ]
+        },
+        {
+          "amounts_food_wood_iron": [
+            230,
+            260,
+            85
+          ],
+          "pos": [
+            0,
+            23
+          ]
+        },
+        {
+          "amounts_food_wood_iron": [
+            230,
+            260,
+            85
+          ],
+          "pos": [
+            0,
+            -23
+          ]
+        }
+      ],
+      "radius": 98,
+      "satellites": 10,
+      "seat_metrics": [
+        {
+          "ally_keep_contact_steps": [],
+          "bank": [
+            115,
+            110,
+            24
+          ],
+          "district_cells": 2813,
+          "enemy_entry_steps": [
+            124
+          ],
+          "enemy_keep_contact_steps": [
+            121
+          ],
+          "entry": [
+            58,
+            0
+          ],
+          "flag_steps": [
+            62,
+            81,
+            81
+          ],
+          "free_district_cells": 2482,
+          "keep": [
+            64,
+            0
+          ],
+          "peer_steps": [
+            {
+              "entry_path_m": 105.4,
+              "entry_steps": 124,
+              "keep_contact_path_m": 102.85,
+              "keep_contact_steps": 121,
+              "role": "solo",
+              "seat": 1,
+              "team": 1
+            }
+          ],
+          "placements_static_candidates": {
+            "barracks": {
+              "candidate_count": 1143,
+              "far_20_plus_steps": 489,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 597,
+              "near_0_9_steps": 57
+            },
+            "farm": {
+              "candidate_count": 1092,
+              "far_20_plus_steps": 457,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 25,
+              "mid_10_19_steps": 583,
+              "near_0_9_steps": 52
+            },
+            "housing": {
+              "candidate_count": 1635,
+              "far_20_plus_steps": 775,
+              "farthest_radial_steps": 36,
+              "footprint_cells": 9,
+              "mid_10_19_steps": 753,
+              "near_0_9_steps": 107
+            },
+            "market": {
+              "candidate_count": 1143,
+              "far_20_plus_steps": 489,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 597,
+              "near_0_9_steps": 57
+            },
+            "siege_workshop": {
+              "candidate_count": 1143,
+              "far_20_plus_steps": 489,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 597,
+              "near_0_9_steps": 57
+            },
+            "stable": {
+              "candidate_count": 1143,
+              "far_20_plus_steps": 489,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 597,
+              "near_0_9_steps": 57
+            },
+            "watchtower": {
+              "candidate_count": 1635,
+              "far_20_plus_steps": 775,
+              "farthest_radial_steps": 36,
+              "footprint_cells": 9,
+              "mid_10_19_steps": 753,
+              "near_0_9_steps": 107
+            },
+            "woodlot": {
+              "candidate_count": 1143,
+              "far_20_plus_steps": 489,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 597,
+              "near_0_9_steps": 57
+            }
+          },
+          "reachable_district_area_m2": 1793.24,
+          "reachable_district_cells": 2482,
+          "role": "solo",
+          "routes": [
+            {
+              "full_width_three": true,
+              "steps": 64
+            },
+            {
+              "full_width_three": true,
+              "steps": 81
+            },
+            {
+              "full_width_three": true,
+              "steps": 81
+            }
+          ],
+          "seat": 0,
+          "stock_amounts_food_wood_iron": [
+            660,
+            840,
+            240
+          ],
+          "stock_contact_steps": [
+            [
+              16,
+              19
+            ],
+            [
+              9,
+              22,
+              26,
+              26,
+              35,
+              35
+            ],
+            [
+              15,
+              17
+            ]
+          ],
+          "stock_footprint_cells": 250,
+          "team": 0,
+          "troop_count": 2,
+          "worker_count": 7
+        },
+        {
+          "ally_keep_contact_steps": [],
+          "bank": [
+            115,
+            110,
+            24
+          ],
+          "district_cells": 2813,
+          "enemy_entry_steps": [
+            124
+          ],
+          "enemy_keep_contact_steps": [
+            121
+          ],
+          "entry": [
+            -58,
+            0
+          ],
+          "flag_steps": [
+            62,
+            81,
+            81
+          ],
+          "free_district_cells": 2482,
+          "keep": [
+            -64,
+            0
+          ],
+          "peer_steps": [
+            {
+              "entry_path_m": 105.4,
+              "entry_steps": 124,
+              "keep_contact_path_m": 102.85,
+              "keep_contact_steps": 121,
+              "role": "solo",
+              "seat": 0,
+              "team": 0
+            }
+          ],
+          "placements_static_candidates": {
+            "barracks": {
+              "candidate_count": 1143,
+              "far_20_plus_steps": 489,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 597,
+              "near_0_9_steps": 57
+            },
+            "farm": {
+              "candidate_count": 1092,
+              "far_20_plus_steps": 457,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 25,
+              "mid_10_19_steps": 583,
+              "near_0_9_steps": 52
+            },
+            "housing": {
+              "candidate_count": 1635,
+              "far_20_plus_steps": 775,
+              "farthest_radial_steps": 36,
+              "footprint_cells": 9,
+              "mid_10_19_steps": 753,
+              "near_0_9_steps": 107
+            },
+            "market": {
+              "candidate_count": 1143,
+              "far_20_plus_steps": 489,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 597,
+              "near_0_9_steps": 57
+            },
+            "siege_workshop": {
+              "candidate_count": 1143,
+              "far_20_plus_steps": 489,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 597,
+              "near_0_9_steps": 57
+            },
+            "stable": {
+              "candidate_count": 1143,
+              "far_20_plus_steps": 489,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 597,
+              "near_0_9_steps": 57
+            },
+            "watchtower": {
+              "candidate_count": 1635,
+              "far_20_plus_steps": 775,
+              "farthest_radial_steps": 36,
+              "footprint_cells": 9,
+              "mid_10_19_steps": 753,
+              "near_0_9_steps": 107
+            },
+            "woodlot": {
+              "candidate_count": 1143,
+              "far_20_plus_steps": 489,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 597,
+              "near_0_9_steps": 57
+            }
+          },
+          "reachable_district_area_m2": 1793.24,
+          "reachable_district_cells": 2482,
+          "role": "solo",
+          "routes": [
+            {
+              "full_width_three": true,
+              "steps": 64
+            },
+            {
+              "full_width_three": true,
+              "steps": 81
+            },
+            {
+              "full_width_three": true,
+              "steps": 81
+            }
+          ],
+          "seat": 1,
+          "stock_amounts_food_wood_iron": [
+            660,
+            840,
+            240
+          ],
+          "stock_contact_steps": [
+            [
+              16,
+              19
+            ],
+            [
+              9,
+              22,
+              26,
+              26,
+              35,
+              35
+            ],
+            [
+              15,
+              17
+            ]
+          ],
+          "stock_footprint_cells": 250,
+          "team": 1,
+          "troop_count": 2,
+          "worker_count": 7
+        }
+      ],
+      "walkable_cells": 35705,
+      "walkable_percent": 93.9,
+      "width": 197
+    },
+    {
+      "base_ring": 72,
+      "cell_m": 0.85,
+      "count": 4,
+      "geometry_identity": "v15_civic_crossroads_4p_geometry_v1",
+      "hex": false,
+      "home_open_housing": {
+        "attempts": [
+          {
+            "band": [
+              12,
+              19
+            ],
+            "bank_after": [
+              115,
+              65,
+              24
+            ],
+            "bank_before": [
+              115,
+              110,
+              24
+            ],
+            "cell": [
+              47,
+              -19
+            ],
+            "cost_delta": [
+              0,
+              45,
+              0
+            ],
+            "mask_cells": 9,
+            "native_blockers": 9,
+            "native_paid_reservation": true,
+            "new_site": true,
+            "radial_steps": 19,
+            "worker_mode": "build"
+          },
+          {
+            "band": [
+              20,
+              99
+            ],
+            "bank_after": [
+              115,
+              20,
+              24
+            ],
+            "bank_before": [
+              115,
+              65,
+              24
+            ],
+            "cell": [
+              102,
+              -13
+            ],
+            "cost_delta": [
+              0,
+              45,
+              0
+            ],
+            "mask_cells": 9,
+            "native_blockers": 9,
+            "native_paid_reservation": true,
+            "new_site": true,
+            "radial_steps": 36,
+            "worker_mode": "build"
+          }
+        ],
+        "scope": "isolated actual paid native housing reservations at most one attempt per band; no completion or simultaneous multi-role qualification"
+      },
+      "interior_cells": 65025,
+      "keep_radius": 4,
+      "model_identity": "v17_civic_crossroads_timber_model_4p_v1",
+      "neutral_flags": [
+        {
+          "amounts_food_wood_iron": [
+            50,
+            50,
+            20
+          ],
+          "pos": [
+            0,
+            0
+          ]
+        },
+        {
+          "amounts_food_wood_iron": [
+            230,
+            260,
+            85
+          ],
+          "pos": [
+            36,
+            36
+          ]
+        },
+        {
+          "amounts_food_wood_iron": [
+            230,
+            260,
+            85
+          ],
+          "pos": [
+            -36,
+            36
+          ]
+        },
+        {
+          "amounts_food_wood_iron": [
+            230,
+            260,
+            85
+          ],
+          "pos": [
+            -36,
+            -36
+          ]
+        },
+        {
+          "amounts_food_wood_iron": [
+            230,
+            260,
+            85
+          ],
+          "pos": [
+            36,
+            -36
+          ]
+        }
+      ],
+      "radius": 128,
+      "satellites": 20,
+      "seat_metrics": [
+        {
+          "ally_keep_contact_steps": [
+            128
+          ],
+          "bank": [
+            115,
+            110,
+            24
+          ],
+          "district_cells": 2813,
+          "enemy_entry_steps": [
+            132,
+            140
+          ],
+          "enemy_keep_contact_steps": [
+            128,
+            137
+          ],
+          "entry": [
+            66,
+            0
+          ],
+          "flag_steps": [
+            70,
+            66,
+            138,
+            138,
+            66
+          ],
+          "free_district_cells": 2546,
+          "keep": [
+            72,
+            0
+          ],
+          "peer_steps": [
+            {
+              "entry_path_m": 112.2,
+              "entry_steps": 132,
+              "keep_contact_path_m": 108.8,
+              "keep_contact_steps": 128,
+              "role": "flank_cw",
+              "seat": 1,
+              "team": 0
+            },
+            {
+              "entry_path_m": 119.0,
+              "entry_steps": 140,
+              "keep_contact_path_m": 116.45,
+              "keep_contact_steps": 137,
+              "role": "flank_ccw",
+              "seat": 2,
+              "team": 1
+            },
+            {
+              "entry_path_m": 112.2,
+              "entry_steps": 132,
+              "keep_contact_path_m": 108.8,
+              "keep_contact_steps": 128,
+              "role": "flank_cw",
+              "seat": 3,
+              "team": 1
+            }
+          ],
+          "placements_static_candidates": {
+            "barracks": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "farm": {
+              "candidate_count": 1278,
+              "far_20_plus_steps": 476,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 25,
+              "mid_10_19_steps": 766,
+              "near_0_9_steps": 36
+            },
+            "housing": {
+              "candidate_count": 1761,
+              "far_20_plus_steps": 785,
+              "farthest_radial_steps": 36,
+              "footprint_cells": 9,
+              "mid_10_19_steps": 904,
+              "near_0_9_steps": 72
+            },
+            "market": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "siege_workshop": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "stable": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "watchtower": {
+              "candidate_count": 1761,
+              "far_20_plus_steps": 785,
+              "farthest_radial_steps": 36,
+              "footprint_cells": 9,
+              "mid_10_19_steps": 904,
+              "near_0_9_steps": 72
+            },
+            "woodlot": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            }
+          },
+          "reachable_district_area_m2": 1839.49,
+          "reachable_district_cells": 2546,
+          "role": "flank_ccw",
+          "routes": [
+            {
+              "full_width_three": true,
+              "steps": 72
+            },
+            {
+              "full_width_three": true,
+              "steps": 66
+            },
+            {
+              "full_width_three": true,
+              "steps": 66
+            }
+          ],
+          "seat": 0,
+          "stock_amounts_food_wood_iron": [
+            660,
+            840,
+            240
+          ],
+          "stock_contact_steps": [
+            [
+              13,
+              26
+            ],
+            [
+              3,
+              12,
+              29,
+              29,
+              39,
+              39
+            ],
+            [
+              11,
+              33
+            ]
+          ],
+          "stock_footprint_cells": 186,
+          "team": 0,
+          "troop_count": 2,
+          "worker_count": 7
+        },
+        {
+          "ally_keep_contact_steps": [
+            128
+          ],
+          "bank": [
+            115,
+            110,
+            24
+          ],
+          "district_cells": 2813,
+          "enemy_entry_steps": [
+            132,
+            140
+          ],
+          "enemy_keep_contact_steps": [
+            128,
+            137
+          ],
+          "entry": [
+            0,
+            66
+          ],
+          "flag_steps": [
+            70,
+            66,
+            66,
+            138,
+            138
+          ],
+          "free_district_cells": 2546,
+          "keep": [
+            0,
+            72
+          ],
+          "peer_steps": [
+            {
+              "entry_path_m": 112.2,
+              "entry_steps": 132,
+              "keep_contact_path_m": 108.8,
+              "keep_contact_steps": 128,
+              "role": "flank_ccw",
+              "seat": 0,
+              "team": 0
+            },
+            {
+              "entry_path_m": 112.2,
+              "entry_steps": 132,
+              "keep_contact_path_m": 108.8,
+              "keep_contact_steps": 128,
+              "role": "flank_ccw",
+              "seat": 2,
+              "team": 1
+            },
+            {
+              "entry_path_m": 119.0,
+              "entry_steps": 140,
+              "keep_contact_path_m": 116.45,
+              "keep_contact_steps": 137,
+              "role": "flank_cw",
+              "seat": 3,
+              "team": 1
+            }
+          ],
+          "placements_static_candidates": {
+            "barracks": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "farm": {
+              "candidate_count": 1278,
+              "far_20_plus_steps": 476,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 25,
+              "mid_10_19_steps": 766,
+              "near_0_9_steps": 36
+            },
+            "housing": {
+              "candidate_count": 1761,
+              "far_20_plus_steps": 785,
+              "farthest_radial_steps": 36,
+              "footprint_cells": 9,
+              "mid_10_19_steps": 904,
+              "near_0_9_steps": 72
+            },
+            "market": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "siege_workshop": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "stable": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "watchtower": {
+              "candidate_count": 1761,
+              "far_20_plus_steps": 785,
+              "farthest_radial_steps": 36,
+              "footprint_cells": 9,
+              "mid_10_19_steps": 904,
+              "near_0_9_steps": 72
+            },
+            "woodlot": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            }
+          },
+          "reachable_district_area_m2": 1839.49,
+          "reachable_district_cells": 2546,
+          "role": "flank_cw",
+          "routes": [
+            {
+              "full_width_three": true,
+              "steps": 72
+            },
+            {
+              "full_width_three": true,
+              "steps": 66
+            },
+            {
+              "full_width_three": true,
+              "steps": 66
+            }
+          ],
+          "seat": 1,
+          "stock_amounts_food_wood_iron": [
+            660,
+            840,
+            240
+          ],
+          "stock_contact_steps": [
+            [
+              13,
+              26
+            ],
+            [
+              3,
+              12,
+              29,
+              29,
+              39,
+              39
+            ],
+            [
+              11,
+              33
+            ]
+          ],
+          "stock_footprint_cells": 186,
+          "team": 0,
+          "troop_count": 2,
+          "worker_count": 7
+        },
+        {
+          "ally_keep_contact_steps": [
+            128
+          ],
+          "bank": [
+            115,
+            110,
+            24
+          ],
+          "district_cells": 2813,
+          "enemy_entry_steps": [
+            132,
+            140
+          ],
+          "enemy_keep_contact_steps": [
+            128,
+            137
+          ],
+          "entry": [
+            -66,
+            0
+          ],
+          "flag_steps": [
+            70,
+            138,
+            66,
+            66,
+            138
+          ],
+          "free_district_cells": 2546,
+          "keep": [
+            -72,
+            0
+          ],
+          "peer_steps": [
+            {
+              "entry_path_m": 119.0,
+              "entry_steps": 140,
+              "keep_contact_path_m": 116.45,
+              "keep_contact_steps": 137,
+              "role": "flank_ccw",
+              "seat": 0,
+              "team": 0
+            },
+            {
+              "entry_path_m": 112.2,
+              "entry_steps": 132,
+              "keep_contact_path_m": 108.8,
+              "keep_contact_steps": 128,
+              "role": "flank_cw",
+              "seat": 1,
+              "team": 0
+            },
+            {
+              "entry_path_m": 112.2,
+              "entry_steps": 132,
+              "keep_contact_path_m": 108.8,
+              "keep_contact_steps": 128,
+              "role": "flank_cw",
+              "seat": 3,
+              "team": 1
+            }
+          ],
+          "placements_static_candidates": {
+            "barracks": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "farm": {
+              "candidate_count": 1278,
+              "far_20_plus_steps": 476,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 25,
+              "mid_10_19_steps": 766,
+              "near_0_9_steps": 36
+            },
+            "housing": {
+              "candidate_count": 1761,
+              "far_20_plus_steps": 785,
+              "farthest_radial_steps": 36,
+              "footprint_cells": 9,
+              "mid_10_19_steps": 904,
+              "near_0_9_steps": 72
+            },
+            "market": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "siege_workshop": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "stable": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "watchtower": {
+              "candidate_count": 1761,
+              "far_20_plus_steps": 785,
+              "farthest_radial_steps": 36,
+              "footprint_cells": 9,
+              "mid_10_19_steps": 904,
+              "near_0_9_steps": 72
+            },
+            "woodlot": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            }
+          },
+          "reachable_district_area_m2": 1839.49,
+          "reachable_district_cells": 2546,
+          "role": "flank_ccw",
+          "routes": [
+            {
+              "full_width_three": true,
+              "steps": 72
+            },
+            {
+              "full_width_three": true,
+              "steps": 66
+            },
+            {
+              "full_width_three": true,
+              "steps": 66
+            }
+          ],
+          "seat": 2,
+          "stock_amounts_food_wood_iron": [
+            660,
+            840,
+            240
+          ],
+          "stock_contact_steps": [
+            [
+              13,
+              26
+            ],
+            [
+              3,
+              12,
+              29,
+              29,
+              39,
+              39
+            ],
+            [
+              11,
+              33
+            ]
+          ],
+          "stock_footprint_cells": 186,
+          "team": 1,
+          "troop_count": 2,
+          "worker_count": 7
+        },
+        {
+          "ally_keep_contact_steps": [
+            128
+          ],
+          "bank": [
+            115,
+            110,
+            24
+          ],
+          "district_cells": 2813,
+          "enemy_entry_steps": [
+            132,
+            140
+          ],
+          "enemy_keep_contact_steps": [
+            128,
+            137
+          ],
+          "entry": [
+            0,
+            -66
+          ],
+          "flag_steps": [
+            70,
+            138,
+            138,
+            66,
+            66
+          ],
+          "free_district_cells": 2546,
+          "keep": [
+            0,
+            -72
+          ],
+          "peer_steps": [
+            {
+              "entry_path_m": 112.2,
+              "entry_steps": 132,
+              "keep_contact_path_m": 108.8,
+              "keep_contact_steps": 128,
+              "role": "flank_ccw",
+              "seat": 0,
+              "team": 0
+            },
+            {
+              "entry_path_m": 119.0,
+              "entry_steps": 140,
+              "keep_contact_path_m": 116.45,
+              "keep_contact_steps": 137,
+              "role": "flank_cw",
+              "seat": 1,
+              "team": 0
+            },
+            {
+              "entry_path_m": 112.2,
+              "entry_steps": 132,
+              "keep_contact_path_m": 108.8,
+              "keep_contact_steps": 128,
+              "role": "flank_ccw",
+              "seat": 2,
+              "team": 1
+            }
+          ],
+          "placements_static_candidates": {
+            "barracks": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "farm": {
+              "candidate_count": 1278,
+              "far_20_plus_steps": 476,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 25,
+              "mid_10_19_steps": 766,
+              "near_0_9_steps": 36
+            },
+            "housing": {
+              "candidate_count": 1761,
+              "far_20_plus_steps": 785,
+              "farthest_radial_steps": 36,
+              "footprint_cells": 9,
+              "mid_10_19_steps": 904,
+              "near_0_9_steps": 72
+            },
+            "market": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "siege_workshop": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "stable": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            },
+            "watchtower": {
+              "candidate_count": 1761,
+              "far_20_plus_steps": 785,
+              "farthest_radial_steps": 36,
+              "footprint_cells": 9,
+              "mid_10_19_steps": 904,
+              "near_0_9_steps": 72
+            },
+            "woodlot": {
+              "candidate_count": 1324,
+              "far_20_plus_steps": 509,
+              "farthest_radial_steps": 35,
+              "footprint_cells": 21,
+              "mid_10_19_steps": 778,
+              "near_0_9_steps": 37
+            }
+          },
+          "reachable_district_area_m2": 1839.49,
+          "reachable_district_cells": 2546,
+          "role": "flank_cw",
+          "routes": [
+            {
+              "full_width_three": true,
+              "steps": 72
+            },
+            {
+              "full_width_three": true,
+              "steps": 66
+            },
+            {
+              "full_width_three": true,
+              "steps": 66
+            }
+          ],
+          "seat": 3,
+          "stock_amounts_food_wood_iron": [
+            660,
+            840,
+            240
+          ],
+          "stock_contact_steps": [
+            [
+              13,
+              26
+            ],
+            [
+              3,
+              12,
+              29,
+              29,
+              39,
+              39
+            ],
+            [
+              11,
+              33
+            ]
+          ],
+          "stock_footprint_cells": 186,
+          "team": 1,
+          "troop_count": 2,
+          "worker_count": 7
+        }
+      ],
+      "walkable_cells": 61437,
+      "walkable_percent": 94.48,
+      "width": 257
+    },
+    {
+      "base_ring": 90,
+      "cell_m": 0.85,
+      "count": 6,
+      "geometry_identity": "v35_civic_crossroads_6p_food_access_geometry_v1",
+      "hex": true,
+      "home_open_housing": {
+        "attempts": [
+          {
+            "band": [
+              12,
+              19
+            ],
+            "bank_after": [
+              115,
+              65,
+              24
+            ],
+            "bank_before": [
+              115,
+              110,
+              24
+            ],
+            "cell": [
+              66,
+              5
+            ],
+            "cost_delta": [
+              0,
+              45,
+              0
+            ],
+            "mask_cells": 13,
+            "native_blockers": 13,
+            "native_paid_reservation": true,
+            "new_site": true,
+            "radial_steps": 19,
+            "worker_mode": "build"
+          },
+          {
+            "band": [
+              20,
+              99
+            ],
+            "bank_after": [
+              115,
+              20,
+              24
+            ],
+            "bank_before": [
+              115,
+              65,
+              24
+            ],
+            "cell": [
+              106,
+              21
+            ],
+            "cost_delta": [
+              0,
+              45,
+              0
+            ],
+            "mask_cells": 13,
+            "native_blockers": 13,
+            "native_paid_reservation": true,
+            "new_site": true,
+            "radial_steps": 42,
+            "worker_mode": "build"
+          }
+        ],
+        "scope": "isolated actual paid native housing reservations at most one attempt per band; no completion or simultaneous multi-role qualification"
+      },
+      "interior_cells": 84169,
+      "keep_radius": 4,
+      "model_identity": "v35_civic_crossroads_food_access_model_6p_v1",
+      "neutral_flags": [
+        {
+          "amounts_food_wood_iron": [
+            50,
+            50,
+            20
+          ],
+          "pos": [
+            0,
+            0
+          ]
+        },
+        {
+          "amounts_food_wood_iron": [
+            230,
+            260,
+            85
+          ],
+          "pos": [
+            45,
+            45
+          ]
+        },
+        {
+          "amounts_food_wood_iron": [
+            230,
+            260,
+            85
+          ],
+          "pos": [
+            -45,
+            90
+          ]
+        },
+        {
+          "amounts_food_wood_iron": [
+            230,
+            260,
+            85
+          ],
+          "pos": [
+            -90,
+            45
+          ]
+        },
+        {
+          "amounts_food_wood_iron": [
+            230,
+            260,
+            85
+          ],
+          "pos": [
+            -45,
+            -45
+          ]
+        },
+        {
+          "amounts_food_wood_iron": [
+            230,
+            260,
+            85
+          ],
+          "pos": [
+            45,
+            -90
+          ]
+        },
+        {
+          "amounts_food_wood_iron": [
+            230,
+            260,
+            85
+          ],
+          "pos": [
+            90,
+            -45
+          ]
+        }
+      ],
+      "radius": 168,
+      "satellites": 30,
+      "seat_metrics": [
+        {
+          "ally_keep_contact_steps": [
+            85,
+            170
+          ],
+          "bank": [
+            115,
+            110,
+            24
+          ],
+          "district_cells": 3279,
+          "enemy_entry_steps": [
+            85,
+            170,
+            170
+          ],
+          "enemy_keep_contact_steps": [
+            85,
+            170,
+            171
+          ],
+          "entry": [
+            85,
+            0
+          ],
+          "flag_steps": [
+            85,
+            45,
+            130,
+            175,
+            175,
+            130,
+            45
+          ],
+          "free_district_cells": 3065,
+          "keep": [
+            90,
+            0
+          ],
+          "peer_steps": [
+            {
+              "entry_path_m": 72.25,
+              "entry_steps": 85,
+              "keep_contact_path_m": 72.25,
+              "keep_contact_steps": 85,
+              "role": "support",
+              "seat": 1,
+              "team": 0
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 144.5,
+              "keep_contact_steps": 170,
+              "role": "flank_cw",
+              "seat": 2,
+              "team": 0
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 145.35,
+              "keep_contact_steps": 171,
+              "role": "flank_ccw",
+              "seat": 3,
+              "team": 1
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 144.5,
+              "keep_contact_steps": 170,
+              "role": "support",
+              "seat": 4,
+              "team": 1
+            },
+            {
+              "entry_path_m": 72.25,
+              "entry_steps": 85,
+              "keep_contact_path_m": 72.25,
+              "keep_contact_steps": 85,
+              "role": "flank_cw",
+              "seat": 5,
+              "team": 1
+            }
+          ],
+          "placements_static_candidates": {
+            "barracks": {
+              "candidate_count": 1820,
+              "far_20_plus_steps": 1300,
+              "farthest_radial_steps": 41,
+              "footprint_cells": 19,
+              "mid_10_19_steps": 495,
+              "near_0_9_steps": 25
+            },
+            "farm": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "housing": {
+              "candidate_count": 1902,
+              "far_20_plus_steps": 1361,
+              "farthest_radial_steps": 42,
+              "footprint_cells": 13,
+              "mid_10_19_steps": 513,
+              "near_0_9_steps": 28
+            },
+            "market": {
+              "candidate_count": 1820,
+              "far_20_plus_steps": 1300,
+              "farthest_radial_steps": 41,
+              "footprint_cells": 19,
+              "mid_10_19_steps": 495,
+              "near_0_9_steps": 25
+            },
+            "siege_workshop": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "stable": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "watchtower": {
+              "candidate_count": 1902,
+              "far_20_plus_steps": 1361,
+              "farthest_radial_steps": 42,
+              "footprint_cells": 13,
+              "mid_10_19_steps": 513,
+              "near_0_9_steps": 28
+            },
+            "woodlot": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            }
+          },
+          "reachable_district_area_m2": 1917.78,
+          "reachable_district_cells": 3065,
+          "role": "flank_ccw",
+          "routes": [
+            {
+              "full_width_three": true,
+              "steps": 87
+            },
+            {
+              "full_width_three": true,
+              "steps": 45
+            },
+            {
+              "full_width_three": true,
+              "steps": 45
+            }
+          ],
+          "seat": 0,
+          "stock_amounts_food_wood_iron": [
+            660,
+            840,
+            240
+          ],
+          "stock_contact_steps": [
+            [
+              15,
+              29
+            ],
+            [
+              3,
+              13,
+              33,
+              33,
+              36,
+              36
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "stock_footprint_cells": 154,
+          "team": 0,
+          "troop_count": 2,
+          "worker_count": 7
+        },
+        {
+          "ally_keep_contact_steps": [
+            85,
+            85
+          ],
+          "bank": [
+            115,
+            110,
+            24
+          ],
+          "district_cells": 3279,
+          "enemy_entry_steps": [
+            170,
+            170,
+            170
+          ],
+          "enemy_keep_contact_steps": [
+            170,
+            170,
+            171
+          ],
+          "entry": [
+            0,
+            85
+          ],
+          "flag_steps": [
+            85,
+            45,
+            45,
+            130,
+            175,
+            175,
+            130
+          ],
+          "free_district_cells": 3065,
+          "keep": [
+            0,
+            90
+          ],
+          "peer_steps": [
+            {
+              "entry_path_m": 72.25,
+              "entry_steps": 85,
+              "keep_contact_path_m": 72.25,
+              "keep_contact_steps": 85,
+              "role": "flank_ccw",
+              "seat": 0,
+              "team": 0
+            },
+            {
+              "entry_path_m": 72.25,
+              "entry_steps": 85,
+              "keep_contact_path_m": 72.25,
+              "keep_contact_steps": 85,
+              "role": "flank_cw",
+              "seat": 2,
+              "team": 0
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 144.5,
+              "keep_contact_steps": 170,
+              "role": "flank_ccw",
+              "seat": 3,
+              "team": 1
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 145.35,
+              "keep_contact_steps": 171,
+              "role": "support",
+              "seat": 4,
+              "team": 1
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 144.5,
+              "keep_contact_steps": 170,
+              "role": "flank_cw",
+              "seat": 5,
+              "team": 1
+            }
+          ],
+          "placements_static_candidates": {
+            "barracks": {
+              "candidate_count": 1820,
+              "far_20_plus_steps": 1300,
+              "farthest_radial_steps": 41,
+              "footprint_cells": 19,
+              "mid_10_19_steps": 495,
+              "near_0_9_steps": 25
+            },
+            "farm": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "housing": {
+              "candidate_count": 1902,
+              "far_20_plus_steps": 1361,
+              "farthest_radial_steps": 42,
+              "footprint_cells": 13,
+              "mid_10_19_steps": 513,
+              "near_0_9_steps": 28
+            },
+            "market": {
+              "candidate_count": 1820,
+              "far_20_plus_steps": 1300,
+              "farthest_radial_steps": 41,
+              "footprint_cells": 19,
+              "mid_10_19_steps": 495,
+              "near_0_9_steps": 25
+            },
+            "siege_workshop": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "stable": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "watchtower": {
+              "candidate_count": 1902,
+              "far_20_plus_steps": 1361,
+              "farthest_radial_steps": 42,
+              "footprint_cells": 13,
+              "mid_10_19_steps": 513,
+              "near_0_9_steps": 28
+            },
+            "woodlot": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            }
+          },
+          "reachable_district_area_m2": 1917.78,
+          "reachable_district_cells": 3065,
+          "role": "support",
+          "routes": [
+            {
+              "full_width_three": true,
+              "steps": 87
+            },
+            {
+              "full_width_three": true,
+              "steps": 45
+            },
+            {
+              "full_width_three": true,
+              "steps": 45
+            }
+          ],
+          "seat": 1,
+          "stock_amounts_food_wood_iron": [
+            660,
+            840,
+            240
+          ],
+          "stock_contact_steps": [
+            [
+              15,
+              29
+            ],
+            [
+              3,
+              13,
+              33,
+              33,
+              36,
+              36
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "stock_footprint_cells": 154,
+          "team": 0,
+          "troop_count": 2,
+          "worker_count": 7
+        },
+        {
+          "ally_keep_contact_steps": [
+            85,
+            170
+          ],
+          "bank": [
+            115,
+            110,
+            24
+          ],
+          "district_cells": 3279,
+          "enemy_entry_steps": [
+            85,
+            170,
+            170
+          ],
+          "enemy_keep_contact_steps": [
+            85,
+            170,
+            171
+          ],
+          "entry": [
+            -85,
+            85
+          ],
+          "flag_steps": [
+            85,
+            130,
+            45,
+            45,
+            130,
+            175,
+            175
+          ],
+          "free_district_cells": 3065,
+          "keep": [
+            -90,
+            90
+          ],
+          "peer_steps": [
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 144.5,
+              "keep_contact_steps": 170,
+              "role": "flank_ccw",
+              "seat": 0,
+              "team": 0
+            },
+            {
+              "entry_path_m": 72.25,
+              "entry_steps": 85,
+              "keep_contact_path_m": 72.25,
+              "keep_contact_steps": 85,
+              "role": "support",
+              "seat": 1,
+              "team": 0
+            },
+            {
+              "entry_path_m": 72.25,
+              "entry_steps": 85,
+              "keep_contact_path_m": 72.25,
+              "keep_contact_steps": 85,
+              "role": "flank_ccw",
+              "seat": 3,
+              "team": 1
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 144.5,
+              "keep_contact_steps": 170,
+              "role": "support",
+              "seat": 4,
+              "team": 1
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 145.35,
+              "keep_contact_steps": 171,
+              "role": "flank_cw",
+              "seat": 5,
+              "team": 1
+            }
+          ],
+          "placements_static_candidates": {
+            "barracks": {
+              "candidate_count": 1820,
+              "far_20_plus_steps": 1300,
+              "farthest_radial_steps": 41,
+              "footprint_cells": 19,
+              "mid_10_19_steps": 495,
+              "near_0_9_steps": 25
+            },
+            "farm": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "housing": {
+              "candidate_count": 1902,
+              "far_20_plus_steps": 1361,
+              "farthest_radial_steps": 42,
+              "footprint_cells": 13,
+              "mid_10_19_steps": 513,
+              "near_0_9_steps": 28
+            },
+            "market": {
+              "candidate_count": 1820,
+              "far_20_plus_steps": 1300,
+              "farthest_radial_steps": 41,
+              "footprint_cells": 19,
+              "mid_10_19_steps": 495,
+              "near_0_9_steps": 25
+            },
+            "siege_workshop": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "stable": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "watchtower": {
+              "candidate_count": 1902,
+              "far_20_plus_steps": 1361,
+              "farthest_radial_steps": 42,
+              "footprint_cells": 13,
+              "mid_10_19_steps": 513,
+              "near_0_9_steps": 28
+            },
+            "woodlot": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            }
+          },
+          "reachable_district_area_m2": 1917.78,
+          "reachable_district_cells": 3065,
+          "role": "flank_cw",
+          "routes": [
+            {
+              "full_width_three": true,
+              "steps": 87
+            },
+            {
+              "full_width_three": true,
+              "steps": 45
+            },
+            {
+              "full_width_three": true,
+              "steps": 45
+            }
+          ],
+          "seat": 2,
+          "stock_amounts_food_wood_iron": [
+            660,
+            840,
+            240
+          ],
+          "stock_contact_steps": [
+            [
+              15,
+              29
+            ],
+            [
+              3,
+              13,
+              33,
+              33,
+              36,
+              36
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "stock_footprint_cells": 154,
+          "team": 0,
+          "troop_count": 2,
+          "worker_count": 7
+        },
+        {
+          "ally_keep_contact_steps": [
+            85,
+            170
+          ],
+          "bank": [
+            115,
+            110,
+            24
+          ],
+          "district_cells": 3279,
+          "enemy_entry_steps": [
+            85,
+            170,
+            170
+          ],
+          "enemy_keep_contact_steps": [
+            85,
+            170,
+            171
+          ],
+          "entry": [
+            -85,
+            0
+          ],
+          "flag_steps": [
+            85,
+            175,
+            130,
+            45,
+            45,
+            130,
+            175
+          ],
+          "free_district_cells": 3065,
+          "keep": [
+            -90,
+            0
+          ],
+          "peer_steps": [
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 145.35,
+              "keep_contact_steps": 171,
+              "role": "flank_ccw",
+              "seat": 0,
+              "team": 0
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 144.5,
+              "keep_contact_steps": 170,
+              "role": "support",
+              "seat": 1,
+              "team": 0
+            },
+            {
+              "entry_path_m": 72.25,
+              "entry_steps": 85,
+              "keep_contact_path_m": 72.25,
+              "keep_contact_steps": 85,
+              "role": "flank_cw",
+              "seat": 2,
+              "team": 0
+            },
+            {
+              "entry_path_m": 72.25,
+              "entry_steps": 85,
+              "keep_contact_path_m": 72.25,
+              "keep_contact_steps": 85,
+              "role": "support",
+              "seat": 4,
+              "team": 1
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 144.5,
+              "keep_contact_steps": 170,
+              "role": "flank_cw",
+              "seat": 5,
+              "team": 1
+            }
+          ],
+          "placements_static_candidates": {
+            "barracks": {
+              "candidate_count": 1820,
+              "far_20_plus_steps": 1300,
+              "farthest_radial_steps": 41,
+              "footprint_cells": 19,
+              "mid_10_19_steps": 495,
+              "near_0_9_steps": 25
+            },
+            "farm": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "housing": {
+              "candidate_count": 1902,
+              "far_20_plus_steps": 1361,
+              "farthest_radial_steps": 42,
+              "footprint_cells": 13,
+              "mid_10_19_steps": 513,
+              "near_0_9_steps": 28
+            },
+            "market": {
+              "candidate_count": 1820,
+              "far_20_plus_steps": 1300,
+              "farthest_radial_steps": 41,
+              "footprint_cells": 19,
+              "mid_10_19_steps": 495,
+              "near_0_9_steps": 25
+            },
+            "siege_workshop": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "stable": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "watchtower": {
+              "candidate_count": 1902,
+              "far_20_plus_steps": 1361,
+              "farthest_radial_steps": 42,
+              "footprint_cells": 13,
+              "mid_10_19_steps": 513,
+              "near_0_9_steps": 28
+            },
+            "woodlot": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            }
+          },
+          "reachable_district_area_m2": 1917.78,
+          "reachable_district_cells": 3065,
+          "role": "flank_ccw",
+          "routes": [
+            {
+              "full_width_three": true,
+              "steps": 87
+            },
+            {
+              "full_width_three": true,
+              "steps": 45
+            },
+            {
+              "full_width_three": true,
+              "steps": 45
+            }
+          ],
+          "seat": 3,
+          "stock_amounts_food_wood_iron": [
+            660,
+            840,
+            240
+          ],
+          "stock_contact_steps": [
+            [
+              15,
+              29
+            ],
+            [
+              3,
+              13,
+              33,
+              33,
+              36,
+              36
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "stock_footprint_cells": 154,
+          "team": 1,
+          "troop_count": 2,
+          "worker_count": 7
+        },
+        {
+          "ally_keep_contact_steps": [
+            85,
+            85
+          ],
+          "bank": [
+            115,
+            110,
+            24
+          ],
+          "district_cells": 3279,
+          "enemy_entry_steps": [
+            170,
+            170,
+            170
+          ],
+          "enemy_keep_contact_steps": [
+            170,
+            170,
+            171
+          ],
+          "entry": [
+            0,
+            -85
+          ],
+          "flag_steps": [
+            85,
+            175,
+            175,
+            130,
+            45,
+            45,
+            130
+          ],
+          "free_district_cells": 3065,
+          "keep": [
+            0,
+            -90
+          ],
+          "peer_steps": [
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 144.5,
+              "keep_contact_steps": 170,
+              "role": "flank_ccw",
+              "seat": 0,
+              "team": 0
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 145.35,
+              "keep_contact_steps": 171,
+              "role": "support",
+              "seat": 1,
+              "team": 0
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 144.5,
+              "keep_contact_steps": 170,
+              "role": "flank_cw",
+              "seat": 2,
+              "team": 0
+            },
+            {
+              "entry_path_m": 72.25,
+              "entry_steps": 85,
+              "keep_contact_path_m": 72.25,
+              "keep_contact_steps": 85,
+              "role": "flank_ccw",
+              "seat": 3,
+              "team": 1
+            },
+            {
+              "entry_path_m": 72.25,
+              "entry_steps": 85,
+              "keep_contact_path_m": 72.25,
+              "keep_contact_steps": 85,
+              "role": "flank_cw",
+              "seat": 5,
+              "team": 1
+            }
+          ],
+          "placements_static_candidates": {
+            "barracks": {
+              "candidate_count": 1820,
+              "far_20_plus_steps": 1300,
+              "farthest_radial_steps": 41,
+              "footprint_cells": 19,
+              "mid_10_19_steps": 495,
+              "near_0_9_steps": 25
+            },
+            "farm": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "housing": {
+              "candidate_count": 1902,
+              "far_20_plus_steps": 1361,
+              "farthest_radial_steps": 42,
+              "footprint_cells": 13,
+              "mid_10_19_steps": 513,
+              "near_0_9_steps": 28
+            },
+            "market": {
+              "candidate_count": 1820,
+              "far_20_plus_steps": 1300,
+              "farthest_radial_steps": 41,
+              "footprint_cells": 19,
+              "mid_10_19_steps": 495,
+              "near_0_9_steps": 25
+            },
+            "siege_workshop": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "stable": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "watchtower": {
+              "candidate_count": 1902,
+              "far_20_plus_steps": 1361,
+              "farthest_radial_steps": 42,
+              "footprint_cells": 13,
+              "mid_10_19_steps": 513,
+              "near_0_9_steps": 28
+            },
+            "woodlot": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            }
+          },
+          "reachable_district_area_m2": 1917.78,
+          "reachable_district_cells": 3065,
+          "role": "support",
+          "routes": [
+            {
+              "full_width_three": true,
+              "steps": 87
+            },
+            {
+              "full_width_three": true,
+              "steps": 45
+            },
+            {
+              "full_width_three": true,
+              "steps": 45
+            }
+          ],
+          "seat": 4,
+          "stock_amounts_food_wood_iron": [
+            660,
+            840,
+            240
+          ],
+          "stock_contact_steps": [
+            [
+              15,
+              29
+            ],
+            [
+              3,
+              13,
+              33,
+              33,
+              36,
+              36
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "stock_footprint_cells": 154,
+          "team": 1,
+          "troop_count": 2,
+          "worker_count": 7
+        },
+        {
+          "ally_keep_contact_steps": [
+            85,
+            170
+          ],
+          "bank": [
+            115,
+            110,
+            24
+          ],
+          "district_cells": 3279,
+          "enemy_entry_steps": [
+            85,
+            170,
+            170
+          ],
+          "enemy_keep_contact_steps": [
+            85,
+            170,
+            171
+          ],
+          "entry": [
+            85,
+            -85
+          ],
+          "flag_steps": [
+            85,
+            130,
+            175,
+            175,
+            130,
+            45,
+            45
+          ],
+          "free_district_cells": 3065,
+          "keep": [
+            90,
+            -90
+          ],
+          "peer_steps": [
+            {
+              "entry_path_m": 72.25,
+              "entry_steps": 85,
+              "keep_contact_path_m": 72.25,
+              "keep_contact_steps": 85,
+              "role": "flank_ccw",
+              "seat": 0,
+              "team": 0
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 144.5,
+              "keep_contact_steps": 170,
+              "role": "support",
+              "seat": 1,
+              "team": 0
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 145.35,
+              "keep_contact_steps": 171,
+              "role": "flank_cw",
+              "seat": 2,
+              "team": 0
+            },
+            {
+              "entry_path_m": 144.5,
+              "entry_steps": 170,
+              "keep_contact_path_m": 144.5,
+              "keep_contact_steps": 170,
+              "role": "flank_ccw",
+              "seat": 3,
+              "team": 1
+            },
+            {
+              "entry_path_m": 72.25,
+              "entry_steps": 85,
+              "keep_contact_path_m": 72.25,
+              "keep_contact_steps": 85,
+              "role": "support",
+              "seat": 4,
+              "team": 1
+            }
+          ],
+          "placements_static_candidates": {
+            "barracks": {
+              "candidate_count": 1820,
+              "far_20_plus_steps": 1300,
+              "farthest_radial_steps": 41,
+              "footprint_cells": 19,
+              "mid_10_19_steps": 495,
+              "near_0_9_steps": 25
+            },
+            "farm": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "housing": {
+              "candidate_count": 1902,
+              "far_20_plus_steps": 1361,
+              "farthest_radial_steps": 42,
+              "footprint_cells": 13,
+              "mid_10_19_steps": 513,
+              "near_0_9_steps": 28
+            },
+            "market": {
+              "candidate_count": 1820,
+              "far_20_plus_steps": 1300,
+              "farthest_radial_steps": 41,
+              "footprint_cells": 19,
+              "mid_10_19_steps": 495,
+              "near_0_9_steps": 25
+            },
+            "siege_workshop": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "stable": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            },
+            "watchtower": {
+              "candidate_count": 1902,
+              "far_20_plus_steps": 1361,
+              "farthest_radial_steps": 42,
+              "footprint_cells": 13,
+              "mid_10_19_steps": 513,
+              "near_0_9_steps": 28
+            },
+            "woodlot": {
+              "candidate_count": 1471,
+              "far_20_plus_steps": 1060,
+              "farthest_radial_steps": 39,
+              "footprint_cells": 31,
+              "mid_10_19_steps": 399,
+              "near_0_9_steps": 12
+            }
+          },
+          "reachable_district_area_m2": 1917.78,
+          "reachable_district_cells": 3065,
+          "role": "flank_cw",
+          "routes": [
+            {
+              "full_width_three": true,
+              "steps": 87
+            },
+            {
+              "full_width_three": true,
+              "steps": 45
+            },
+            {
+              "full_width_three": true,
+              "steps": 45
+            }
+          ],
+          "seat": 5,
+          "stock_amounts_food_wood_iron": [
+            660,
+            840,
+            240
+          ],
+          "stock_contact_steps": [
+            [
+              15,
+              29
+            ],
+            [
+              3,
+              13,
+              33,
+              33,
+              36,
+              36
+            ],
+            [
+              15,
+              18
+            ]
+          ],
+          "stock_footprint_cells": 154,
+          "team": 1,
+          "troop_count": 2,
+          "worker_count": 7
+        }
+      ],
+      "walkable_cells": 78781,
+      "walkable_percent": 93.6,
+      "width": 337
+    }
+  ],
+  "scope": "copied native source exact typed model setup, actual static paths/cells and paid reservation probes; not active PCK or live browser; 2P V17 source-only not public"
+}

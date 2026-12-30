@@ -1,0 +1,25 @@
+{
+  "pass": true,
+  "checks": 18,
+  "cases": [
+    "actual Three opaque triangle ray on detached tall fixture body",
+    "exact direct intent acquired",
+    "visual upper body mapped to same native center only",
+    "raw native valid coordinate preserved, not forced center",
+    "missed ray remains normal native route",
+    "opaque-only, alpha-tested source refused",
+    "stale renderer frame refused",
+    "native selected actor obstruction refused",
+    "building priority proximity refused",
+    "fog on native raw cell refuses correction",
+    "changed selection falls through original route",
+    "changed source returns null (normal route remains)",
+    "moved release returns null",
+    "stale pointer returns null",
+    "DOM exclusion returns null",
+    "native command exclusion returns null",
+    "nonmatching requested stock filter refuses",
+    "legacy target without filter unchanged"
+  ],
+  "scope": "detached genuine Three raycast on geometric fixture only, not actual game art or trusted browser touch"
+}

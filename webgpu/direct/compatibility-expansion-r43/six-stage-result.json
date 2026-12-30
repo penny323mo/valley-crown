@@ -1,0 +1,38 @@
+{
+  "added": {
+    "frontier-six-r43.html": {
+      "bytes": 5894,
+      "sha256": "2d050b6e95dd5bd607bf0ff9c9a641a403df4dc8d24b4e73afbf9ca4ea56f5fa"
+    },
+    "runtime/compatibility-six-host-r43.mjs": {
+      "bytes": 14775,
+      "sha256": "c7cb58f9548efba4be341536da4982649d3a8543710d2f88cc2d7616709a3f85"
+    },
+    "runtime/compatibility-six-interaction-r43.mjs": {
+      "bytes": 16137,
+      "sha256": "db6f07660726a4eebf8ba0dbdc4d4e732d7a2ba559d87e4cda38355430b89c35"
+    },
+    "runtime/compatibility-six-keep-finish-r43.mjs": {
+      "bytes": 6263,
+      "sha256": "b9e9dd4c7c3ac673d5c3f514a742ccb1342c6717a96521d60d26f62a69c40a75"
+    },
+    "runtime/compatibility-six-scene-r43.mjs": {
+      "bytes": 19511,
+      "sha256": "607804b111b0efe8b6d42dda02dbd4f43734e362d7df2e799cb0815988deec3a"
+    }
+  },
+  "base_manifest_sha256": "93bf3b58d5bb594ec6b3f5a7f44014028d86b7d586adcab6f93087154f24cb5e",
+  "exact_old_routes": true,
+  "inherited_file_count": 1549,
+  "nativeMutationByStage": false,
+  "native_export_pck": "64faffd16ea5d4c3ea97d3c3db4e61ce1e70eebca3d251a3f63f0c750421c4e1",
+  "new_entry": "frontier-six-r43.html",
+  "new_file_count": 5,
+  "prior_stage_receipt_sha256": "0dc818d9b07c282091f5ed196835ec0be823cc55bbcb842fc3a15ece36018b90",
+  "private": true,
+  "public": false,
+  "r40_stage_receipt_sha256": "1156d5e83bfb3c04b22c7e3394844855e7a848c4ad2a1f5a1e17418ecec0d679",
+  "r41_stage_receipt_sha256": "d790865fbb542a6f5ef6f5f0b2ae74e008843d6fd3927f18891c40c104aba19a",
+  "r42_stage_receipt_sha256": "821d4ed9e7669712e878cdcaf66aa6cc9cb7770708e14df9b4679d47ca9fe06f",
+  "schema": "vc-r43-private-six-route-stage/1"
+}

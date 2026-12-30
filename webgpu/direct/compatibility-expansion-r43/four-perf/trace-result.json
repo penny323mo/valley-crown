@@ -1,0 +1,42 @@
+{
+  "scope": "Actual R42 retained trace (SwiftShader) no new run",
+  "sha256": "9b267209b7f9e1d5d6c7192e657eed38856f5df5801bdcb0d15bc7eeba28efe4",
+  "nativeHold": {
+    "tick": 171,
+    "sequence": 427,
+    "generation": 2,
+    "reason": "heartbeat_expired"
+  },
+  "lastOrdinaryFrame": 104,
+  "lastOrdinarySequence": 418,
+  "lastLeaseToHoldMs": 3402.9,
+  "lastScenePrepareMs": 104.5,
+  "lastRenderCallMs": 25.3,
+  "priorFence60SubmitToObservedReadyMs": 1857.6,
+  "priorFence60RenderEntryToObservedReadyMs": 1864.2,
+  "lastFence61SubmitToActualHoldMs": 3432.1,
+  "lastFence61SubmitToObservedHeldReadyMs": 3662.4,
+  "pendingPollsAfterLastOrdinaryDraw": [
+    {
+      "frame": 105,
+      "secondsSinceSubmit": 2.4122
+    },
+    {
+      "frame": 106,
+      "secondsSinceSubmit": 2.7142
+    },
+    {
+      "frame": 107,
+      "secondsSinceSubmit": 3.3084
+    }
+  ],
+  "scheduleLastDelayRequestedMs": 24,
+  "scheduleLastDelayObservedMs": 1763.3,
+  "noOrdinarySceneSyncAfterLastLeaseBeforeHold": true,
+  "actualSoftwareRasterFloorAtFailure": 0.375,
+  "actualFramebufferAtFailure": [
+    438,
+    202
+  ],
+  "causalLimit": "Observed real fence pending until hold and timer lateness; completion latency includes actual scheduler/poll latency, not pure GPU duration. Cannot establish whether software raster load reduction prevents a new hold; no R43 runtime result."
+}

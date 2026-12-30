@@ -1,0 +1,20 @@
+{
+  "scope": "detached gate tests only; actual R42 negatives and synthetic R43 fixture; no R43 browser or screenshot",
+  "checks": {
+    "r42_actual_not_r43_keep_finish": true,
+    "r42_actual_expired_pointer_not_pinching_pass": true,
+    "detached_fixture_exact_keep_finish_both": true,
+    "actual_r42_old_png_exact_and_new_synthetic_bracket_comparable_in_fixture": true,
+    "new_art_after_capture_only_rejected": true,
+    "wrong_pinned_keep_source_rejected": true,
+    "lost_pbr_maps_rejected": true,
+    "changed_geometry_rejected": true,
+    "changed_camera_rejected": true,
+    "old_baseline_camera_mismatch_rejected": true,
+    "fixture_exact_fresh_native_zoom_ack": true,
+    "wrong_zoom_direction_rejected": true,
+    "expired_pointer_stays_rejected": true
+  },
+  "pass_count": 13,
+  "pass": true
+}
