@@ -1,0 +1,32 @@
+{
+  "schema": "exact-utf8-original-receipt-extent-transport/1",
+  "original_name": "receipt.json",
+  "original_sha256": "bebc8f850eb3628eea4fb8ec8eb33fd67348285ef10b16cbfded00523e1c32d9",
+  "original_bytes": 992741,
+  "parts": [
+    {
+      "name": "r342-browser-raw-01.txt",
+      "offset": 0,
+      "bytes": 300000,
+      "sha256": "9b78bf3d94c26f98a156e807553ff8811ada2b4f53d01c4daf2c2872fbd39b24"
+    },
+    {
+      "name": "r342-browser-raw-02.txt",
+      "offset": 300000,
+      "bytes": 300000,
+      "sha256": "6fd22c8230ab56380409771c7d0017ac4e9463372c88189201358c769a6d2a52"
+    },
+    {
+      "name": "r342-browser-raw-03.txt",
+      "offset": 600000,
+      "bytes": 300000,
+      "sha256": "f84f1c56279ce76ffe4a5e7ef2d2dd6e51869f4a6ecb60ca90fef931e056f25f"
+    },
+    {
+      "name": "r342-browser-raw-04.txt",
+      "offset": 900000,
+      "bytes": 92741,
+      "sha256": "edb86b6154d1d78922c5f2d75084044cafa3be1a4ed030f72fbdc88d42306cee"
+    }
+  ]
+}

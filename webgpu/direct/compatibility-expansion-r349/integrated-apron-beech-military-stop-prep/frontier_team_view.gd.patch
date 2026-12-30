@@ -1,0 +1,102 @@
+--- a/frontier_team_view.gd
++++ b/frontier_team_view.gd
+@@ -831,6 +831,7 @@
+ var compact_grid_target_button:Button
+ var compact_grid_target_index:=-1
+ var compact_grid_want_open:=true
++var r348_military_stop_button:Button
+ const REALM_COMPACT_COMMAND_HEADER:=true # Isolated product candidate; classic untouched.
+ var match_menu:Control
+ var match_nav:Array=[]
+@@ -1985,10 +1986,72 @@
+ 			elif count>1:next="已選 %d 單位"%count
+ 	if compact_grid_heading.text!=next:compact_grid_heading.text=next
+ 
++# R348 native selected military context. Scope current real 2/4/6 scene,
++# controller/model and view sight; do not create an action for worker/mixed
++# groups, allied actors, facilities, hidden data, or unavailable gameplay.
++func r348_military_command_context()->Dictionary:
++	if not is_instance_valid(compact_action_grid) or not compact_grid_retract_enabled() or not has_method("_r334_exact_native_product_count") or int(call("_r334_exact_native_product_count"))==0:return {}
++	if not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d or title_active or staff_overview or orientation_suspended or match_paused or transition_pending or debrief!=null or match_menu_open() or expanded_map_open() or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or selected_facility>=0 or selected_resource>=0:return {}
++	if OS.has_feature("web") and sim.players.size()==6 and (not has_method("r272_web_route_gate_valid") or not bool(call("r272_web_route_gate_valid",false))):return {}
++	if get_script().resource_path=="res://frontier_r51_spacing_view.gd" and bool(get("r252_loading")):return {}
++	var offer:Dictionary=sim.r348_military_stop_offer(seat,picked_units())
++	if offer.is_empty():return {}
++	for id:int in offer.ids:
++		var actor:Dictionary=sim._actor(seat,id)
++		if actor.is_empty() or not visible_now(actor.pos) or not units.has(id) or not is_instance_valid(units[id]) or not units[id].is_visible_in_tree():return {}
++	return offer
++
++func _r348_stop_icon()->ImageTexture:
++	var image:=Image.new()
++	image.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="#eeddb8" stroke-width="2"/><rect x="10" y="10" width="12" height="12" rx="1" fill="#eeddb8"/></svg>')
++	return ImageTexture.create_from_image(image)
++
++func _r348_refresh_military_context():
++	var row:Dictionary=r348_military_command_context()
++	if row.is_empty():
++		if is_instance_valid(r348_military_stop_button):r348_military_stop_button.hide();r348_military_stop_button.disabled=true
++		return
++	# Only pure military selection hides unrelated building/training/economy
++	# category controls. Next ordinary refresh restores their original rules
++	# for workers/buildings/other contexts. Paid progress stays available
++	# through GrandControls, and native manual close/reopen remains intact.
++	for b:Button in ordinary_build_buttons:b.hide()
++	for b:Button in training_buttons:b.hide()
++	for b in [deck_build_tab,deck_train_tab,deck_economy_tab,workshop_button,watchtower_button,storehouse_button,woodlot_button,depot_button,market_build_button,charter_tab_button,rally_arm,rally_clear]:
++		if is_instance_valid(b):b.hide()
++	for b:Button in market_source_buttons:b.hide()
++	if is_instance_valid(compact_grid_heading):compact_grid_heading.text="部隊指令 %d 名"%row.ids.size()
++	if not is_instance_valid(r348_military_stop_button) or r348_military_stop_button.get_parent()!=compact_action_grid:
++		if is_instance_valid(r348_military_stop_button):r348_military_stop_button.hide();r348_military_stop_button.queue_free()
++		r348_military_stop_button=order_button("停止","r348_military_stop")
++		r348_military_stop_button.name="R348MilitaryStop"
++		r348_military_stop_button.icon=_r348_stop_icon()
++		r348_military_stop_button.expand_icon=true
++		r348_military_stop_button.add_theme_constant_override("icon_max_width",27)
++		compact_grid_add(r348_military_stop_button,compact_action_grid)
++	r348_military_stop_button.text="停止 %d"%row.active.size() if not row.active.is_empty() else "已停止"
++	r348_military_stop_button.tooltip_text="停止目前移動／攻擊；不撤銷付費訓練，不改變血量，並可再點地面或敵軍下令。"
++	r348_military_stop_button.disabled=row.active.is_empty()
++	r348_military_stop_button.show()
++
++func _r348_issue_military_stop():
++	if not is_instance_valid(r348_military_stop_button) or not r348_military_stop_button.is_inside_tree() or not r348_military_stop_button.is_visible_in_tree() or r348_military_stop_button.disabled or not touch.positions.is_empty():return
++	var row:=r348_military_command_context()
++	if row.is_empty() or row.active.is_empty():return
++	var stopped:Array[int]=sim.r348_stop_military(seat,row.ids)
++	if stopped.is_empty():return
++	status="已停止 %d 名部隊｜可重新下令。"%stopped.size()
++	# Keep the selected soldiers and their command context, not another
++	# picker, fake movement marker or automatic attack target.
++	compact_grid_want_open=true
++	_r348_refresh_military_context()
++
+ # These functions own only local presentation. They never reset touch,
+ # selection, pending/rally state, orders, camera, simulation or save data.
+ func compact_grid_after_order():
+-	if compact_grid_retract_enabled():compact_grid_want_open=false
++	# Keep the actual Stop control immediately reachable after a military
++	# move/attack. Other ordinary actions retain inherited retract behavior.
++	if compact_grid_retract_enabled():compact_grid_want_open=not r348_military_command_context().is_empty()
+ 
+ func compact_grid_after_selection():
+ 	if compact_grid_retract_enabled():compact_grid_want_open=true
+@@ -2404,6 +2467,7 @@
+ 	deck_train_tab.disabled=not pending.is_empty() or rally_mode
+ 	if is_instance_valid(deck_economy_tab):deck_economy_tab.disabled=not pending.is_empty() or rally_mode
+ 	compact_grid_context(can_rally,market_context)
++	_r348_refresh_military_context()
+ 	_r102_reflow()
+ 	_r100_request_command_faces()
+ 	if deck_art_state==deck_category:return
+@@ -3132,6 +3196,9 @@
+ 	if action=="open_match_menu":construction_retreat_actor=-1;open_match_menu();return
+ 	if match_menu_open():return
+ 	if debrief!=null and action not in ["rematch","debrief_title"]:return
++	if action=="r348_military_stop":
++		_r348_issue_military_stop()
++		return
+ 	if action=="construction_retreat":
+ 		var worker:=construction_retreat_worker()
+ 		if worker<0:construction_retreat_actor=-1;return

@@ -1,0 +1,33 @@
+--- a/frontier_r296_six_forecourt.gdshader
++++ b/frontier_r296_six_forecourt.gdshader
+@@ -26,13 +26,20 @@
+ 	vec3 arm=texture(pavers_arm,uv).rgb;
+ 	vec3 soil=texture(earth,path_uv).rgb;
+ 	float grain=dot(soil,vec3(.22,.70,.08));
+-	float irregular=clamp((grain-.50)*.28,-.07,.07);
++	// Authentic source photo grain breaks up the broad contact edge.
++	// Bounded at .105m; even the missing front keep cell is outside
++	// the conservative 2.67+.105m fade cutoff.
++	float irregular=clamp((grain-.50)*.38,-.105,.105);
+ 	float radial=length(local*vec2(1.0,.96));
+ 	// Courtyard/tapered gate path, no outline traced along cell polygon.
+ 	float inner=1.-smoothstep(1.35,2.20,radial+irregular);
+ 	float lane=smoothstep(.15,.65,local.y)*(1.-smoothstep(.52,1.03,abs(local.x)+irregular));
+ 	float stone_weight=clamp(max(inner,lane)*(1.-smoothstep(2.05,2.55,radial)),0.,1.);
+-	vec3 dirt=mix(soil,soil*vec3(.82,.79,.68),.43);
++	// Retain darker packed soil near the stone contact. Match the actual
++	// underlying path texture phase near the edge, rather than drawing
++	// a uniform bright plaster-coloured apron all the way to the hex.
++	float contact=1.-smoothstep(1.72,2.52,radial+irregular);
++	vec3 dirt=mix(soil,soil*vec3(.82,.79,.68),.43*contact);
+ 	vec3 color=mix(dirt,stone*vec3(.89,.89,.84),stone_weight);
+ 	ALBEDO=ruined?mix(color,vec3(.27,.24,.20),.48):color;
+ 	ROUGHNESS=mix(.96,clamp(arm.g,.68,1.),stone_weight);
+@@ -45,6 +52,6 @@
+ 	NORMAL=normalize((VIEW_MATRIX*vec4(world_n,0.)).xyz);
+ 	// Fade fully to actual continuous terrain before the former hard polygon
+ 	// edge. The original occupied mesh and its authoritative callbacks remain.
+-	ALPHA=1.-smoothstep(2.00,2.67,radial+irregular);
++	ALPHA=1.-smoothstep(1.86,2.67,radial+irregular);
+ 	if(ALPHA<.005)discard;
+ }

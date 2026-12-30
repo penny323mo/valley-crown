@@ -1,0 +1,119 @@
+{
+  "actual_browser": false,
+  "actual_current_import": true,
+  "actual_export": false,
+  "actual_new_uid_cache_rows": {
+    "res://frontier_r345_six_military_formation.gd": 30398493956777199,
+    "res://frontier_r345_six_paid_barracks_masonry.gd": 2815289328108289049
+  },
+  "default_web": [
+    2,
+    4
+  ],
+  "exact_unchanged_147_raw_assets_78_binary": true,
+  "exact_unchanged_packed_405_imports": true,
+  "expected_changed_compiled_existing_count": 6,
+  "expected_compiled_count": 750,
+  "expected_new_compiled_helpers_count": 2,
+  "expected_uid_count": 1198,
+  "explicit_private_web": [
+    2,
+    4,
+    6
+  ],
+  "new_changed_source_paths": {
+    "frontier_r118_spacing_records_title.gd": {
+      "after": "21b05dcef32a5f0226c52feee76b3fe023cc41d5aadef56dc8403ad982b19dbd",
+      "before": "bc848b9a3e8cec84f20078bff4e112332914e860da9fc5fab4478fab44668370",
+      "bytes": 11558,
+      "exact_forward_inverse": true,
+      "from": "vc-r345-save-availability-ui-prep/frontier_r118_spacing_records_title.gd",
+      "lane": "R345 truthful save capability/verified four-player record copy; no new route/storage",
+      "patch": "vc-r346-integrated-six-masonry-formation-save-prep/frontier_r118_spacing_records_title.gd.patch",
+      "patch_sha256": "9aa16a5ec818621cef405e1a90b6f136dc0ce2ab1ff05829f62200ceca46a7ca"
+    },
+    "frontier_r158_native_title_modes.gd": {
+      "after": "cc45be0e3349e67645b0b540a759967fe251971275de6e4241fdfaf4b5577385",
+      "before": "2bd255037c2fba38a47da680f12c20588bfc35e78f87f62624ea86ae881c1a1f",
+      "bytes": 29930,
+      "exact_forward_inverse": true,
+      "from": "vc-r345-save-availability-ui-prep/frontier_r158_native_title_modes.gd",
+      "lane": "R345 truthful save capability/verified four-player record copy; no new route/storage",
+      "patch": "vc-r346-integrated-six-masonry-formation-save-prep/frontier_r158_native_title_modes.gd.patch",
+      "patch_sha256": "aeeb036ffa3e070296dc4a9a246d915cecadc17d68a867baae1122daec414e1d"
+    },
+    "frontier_r332_six_pine_alpha.gd": {
+      "after": "4b16f0cebc9a3644c5cfbda1620c7eb47c72cba26b29550480f9630d8b8e19e2",
+      "before": "afbd52eb3b96a9b2ccbb939869615d00eeae6d7f805269b0735ff22cac72e4a8",
+      "bytes": 10461,
+      "exact_forward_inverse": true,
+      "from": "vc-r343-six-pine-non-emissive-fallback-prep/project/frontier_r332_six_pine_alpha.gd",
+      "lane": "R343 exact non-emissive pine; existing alpha-aware full mips retained",
+      "patch": "vc-r346-integrated-six-masonry-formation-save-prep/frontier_r332_six_pine_alpha.gd.patch",
+      "patch_sha256": "f6df980840985fe9b733a47614fda3ee68be1ca7b8fcc3f5705f39c6617f35b6"
+    },
+    "frontier_r345_six_military_formation.gd": {
+      "after": "ceadc4ad18ec0305ed9c5e47c235634ded13f3d66aac7316c3fbcb75e5db97c1",
+      "before": null,
+      "bytes": 9767,
+      "exact_forward_inverse": true,
+      "from": "vc-r345-six-native-military-formations-prep/frontier_r345_six_military_formation.gd",
+      "lane": "R345 exact native context-command military full frontage/ranks; pure owned selection only",
+      "patch": "vc-r346-integrated-six-masonry-formation-save-prep/frontier_r345_six_military_formation.gd.patch",
+      "patch_sha256": "e4231f061ca723e44f6836b6fb02641b6d56b1b57b06aae54710594c18d90db9"
+    },
+    "frontier_r345_six_paid_barracks_masonry.gd": {
+      "after": "d35712a42c039b6d2e8c130034a0fb1ec3794620e000c0580277fce31298b864",
+      "before": null,
+      "bytes": 10243,
+      "exact_forward_inverse": true,
+      "from": "vc-r345-six-paid-barracks-masonry-prep/project/frontier_r345_six_paid_barracks_masonry.gd",
+      "lane": "R345 fully visible own paid barracks photographic wall/ashlar body & portal only",
+      "patch": "vc-r346-integrated-six-masonry-formation-save-prep/frontier_r345_six_paid_barracks_masonry.gd.patch",
+      "patch_sha256": "f7ac041d78f99d9be8f26383fb06bed08042653b4deeffe526bfe965efe7a66c"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "f398a46fcc10f9769dd1224ed5b993cff49051afb07604ce5c6987b0f3bedd96",
+      "before": "e983f85bcfdad31b45241bc54cf903a98eee5258ec895dc42ae8f510de56ac99",
+      "bytes": 57084,
+      "exact_forward_inverse": true,
+      "from": "vc-r345-six-native-military-formations-prep/frontier_r46_parallel_fronts_view.gd",
+      "lane": "R345 exact native context-command military full frontage/ranks; pure owned selection only",
+      "patch": "vc-r346-integrated-six-masonry-formation-save-prep/frontier_r46_parallel_fronts_view.gd.patch",
+      "patch_sha256": "5345b91f173f52f14ce687d05dbc644690a76a265dc4ff5b0aa7d2192c19e7f8"
+    },
+    "frontier_r75_six_semantic_context_bridge.gd": {
+      "after": "06c1a3f80e4a5f955d8354e3aa8f8b3285c55bee146b5b1eb7b35d5e5a3ae72a",
+      "before": "be296e721623ff9121f2f37c0be4fe42f36e4a0d8731f66b863aec9ee0a0ca4d",
+      "bytes": 29924,
+      "exact_forward_inverse": true,
+      "from": "vc-r345-six-native-military-formations-prep/frontier_r75_six_semantic_context_bridge.gd",
+      "lane": "R345 exact native context-command military full frontage/ranks; pure owned selection only",
+      "patch": "vc-r346-integrated-six-masonry-formation-save-prep/frontier_r75_six_semantic_context_bridge.gd.patch",
+      "patch_sha256": "cd8a29ab1efaa0468fd0cf5b2029cc83b24c728e953ad95ba7499c5c6d5f7fa2"
+    },
+    "frontier_v15_civic_crossroads_product_preview_view.gd": {
+      "after": "475872cca1ef2153159d322a0c4d958e70c80de8d7260581c7976b31cee66d47",
+      "before": "f36bb3a520283595720fc9af1cedc46cf15e10c91f9c4cd7c5da7a699f3760be",
+      "bytes": 10480,
+      "exact_forward_inverse": true,
+      "from": "vc-r345-six-paid-barracks-masonry-prep/project/frontier_v15_civic_crossroads_product_preview_view.gd",
+      "lane": "R345 fully visible own paid barracks photographic wall/ashlar body & portal only",
+      "patch": "vc-r346-integrated-six-masonry-formation-save-prep/frontier_v15_civic_crossroads_product_preview_view.gd.patch",
+      "patch_sha256": "f3ed283c3954dcb1457c3eaec99e55abc8effdd7f2ec024180f0dd8d36405074"
+    }
+  },
+  "no_new_launch_flags": true,
+  "old_and_current_exact_shaders": 44,
+  "old_uid_count": 1196,
+  "previous_compiled_count": 748,
+  "prior_adoption_stage_sha256": "47fcaa6198324dd6d33a390650a20b1e782309f6bc1f71147276f7ed5e32e661",
+  "prior_exact_pack_sha256": "953265a92cf2b2102150fe7881de06757d7dfba755b38b6f57d1d9738f6ea560",
+  "prior_export_receipt_sha256": "d44b204206c33ec18ceeef23b6d0a2e57f16465e8b1bc93587b8043533b6ff87",
+  "prior_original_stage_sha256": "930493b4683ac606f3c5d97ad1759a6a1b3102909b78c2aadbe204988d2ea473",
+  "public": false,
+  "schema": "vc-r346-actual-imported-split-packing-plan/1",
+  "source_import_receipt_sha256": "7930706671769f84317e937cce53907e6f75030fd6aacf08637e70877b78d415",
+  "source_only_preflight": true,
+  "source_overlay_receipt_sha256": "1d918520d8a95d8d9b8a76520e054104a01ef0f28d80e403c976822cc7a7942d"
+}

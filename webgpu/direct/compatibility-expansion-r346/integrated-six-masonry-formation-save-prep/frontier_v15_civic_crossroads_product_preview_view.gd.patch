@@ -1,0 +1,23 @@
+--- a/frontier_v15_civic_crossroads_product_preview_view.gd
++++ b/frontier_v15_civic_crossroads_product_preview_view.gd
+@@ -155,6 +155,8 @@
+ const R341HouseThatch=preload("res://frontier_r341_six_house_thatch.gd")
+ var r341_house_thatch
+ var r341_house_thatch_queued:bool=false
++const R345BarracksMasonry=preload("res://frontier_r345_six_paid_barracks_masonry.gd")
++var r345_barracks_masonry
+ func refresh(delta:float):
+ 	super.refresh(delta)
+ 	if get_script().resource_path=="res://frontier_r46_parallel_fronts_view.gd" and not r341_house_thatch_queued:
+@@ -165,6 +167,11 @@
+ 	r341_house_thatch_queued=false
+ 	if r341_house_thatch==null:r341_house_thatch=R341HouseThatch.new()
+ 	r341_house_thatch.tick(self)
++	if r345_barracks_masonry==null:r345_barracks_masonry=R345BarracksMasonry.new()
++	r345_barracks_masonry.tick(self)
+ 
+ func r341_house_thatch_receipt()->Dictionary:
+ 	return r341_house_thatch.receipt(self) if r341_house_thatch!=null else {}
++
++func r345_barracks_masonry_receipt()->Dictionary:
++	return r345_barracks_masonry.receipt(self) if r345_barracks_masonry!=null else {}

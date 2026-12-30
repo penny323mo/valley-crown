@@ -1,0 +1,17 @@
+--- a/frontier_grand_controls.gd
++++ b/frontier_grand_controls.gd
+@@ -418,6 +418,14 @@
+ 		var text:String="行會完成\n耕作6秒" if complete else ("行會 %d秒"%ceili(s.guild_left*Model.DT) if pending else ("行會 40鐵\n24秒" if s.crop_delivered>=Model.GUILD_FOOD_REQUIRED else "農田交貨\n%d/24糧"%s.crop_delivered))
+ 		_set_slot(0,"grand_guild",text,g.guild_available(seat,view.selected_facility) and _afford(Model.GUILD_COST),"farm")
+ 		_set_slot(1,"grand_keep","回主城",true)
++	elif compact_grid_mode and not view.r348_military_command_context().is_empty():
++		# Keep existing committed hire/age progress, but no unrelated new
++		# payment actions in the selected combat-unit command context.
++		if p.worker_ready>0:_set_slot(0,"grand_hire","招募 %d秒"%ceili((p.worker_ready-g.ticks)*Model.DT),false)
++		else:_set_slot(0,"","",false)
++		var progress:Dictionary=g.guild_own_state(seat)
++		if int(progress.get("age_left",0))>0:_set_slot(1,"grand_age","時代II %d秒"%ceili(progress.age_left*Model.DT),false)
++		else:_set_slot(1,"","",false)
+ 	elif worker_selected() or view.pending in ["housing","farm","woodlot","market"]:
+ 		_set_slot(0,"grand_house","取消民居" if view.pending=="housing" else "民居 45木\n+3村 +6兵",view.pending=="housing" or (g.housing_count(seat)<Model.GRAND_MAX_HOUSES and _afford(Model.GRAND_HOUSE.cost)),"house")
+ 		if g.guild_enabled():_set_slot(1,"grand_farm","取消農田" if view.pending=="farm" else (("農田 100木\n可耕作2人" if g.estate_enabled() else "農田 50木") if age>=2 else "農田\n先升時代II"),view.pending=="farm" or (age>=2 and g.farm_count(seat)<Model.MAX_FARMS and _afford(g._building_spec("farm").cost)),"farm")

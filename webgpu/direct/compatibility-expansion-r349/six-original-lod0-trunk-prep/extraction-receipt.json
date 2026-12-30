@@ -1,0 +1,172 @@
+{
+  "schema": "vc-r349-exact-authored-beech-lod0-trunk-extraction/1",
+  "source": "Tevy European Beech v1 LOD0, CC0-1.0",
+  "source_page": "https://tevy.dev/models/european-beech/v1/lod0.glb",
+  "source_path": "vc-r107-official-tree-sources/european-beech-v1-lod0.glb",
+  "original_source_sha256": "f0dc876f2eaebc9ee71777e3f459f9e0d4e5b70996e402db4b435d99d09fc526",
+  "original_source_bytes": 3477372,
+  "meshopt_decoder_sha256": "09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47",
+  "source_node": {
+    "name": "trunk",
+    "translation": [
+      0.046713411808013916,
+      8.649999998509884,
+      -0.01338040828704834
+    ],
+    "scale": [
+      8.850000001490116,
+      8.850000001490116,
+      8.850000001490116
+    ],
+    "mesh": 2
+  },
+  "source_material": {
+    "name": "beech_bark",
+    "pbrMetallicRoughness": {
+      "roughnessFactor": 0.699999988079071,
+      "metallicFactor": 0,
+      "baseColorTexture": {
+        "index": 0
+      }
+    },
+    "normalTexture": {
+      "index": 1
+    },
+    "extensions": {
+      "KHR_materials_specular": {
+        "specularFactor": 0.699999988079071
+      }
+    }
+  },
+  "source_images": {
+    "beech_bark_color": {
+      "source_ktx2_sha256": "8f483011242a0c145b9c39bd6700715ea633547f100100227411833216ea7c87",
+      "source_ktx2_bytes": 955796
+    },
+    "beech_bark_normal": {
+      "source_ktx2_sha256": "b2880306372846d338910d7c7e27ea4a787dbb52ab1fc7034ea726d1c590a30c",
+      "source_ktx2_bytes": 459597
+    }
+  },
+  "output_node": {
+    "name": "R349AuthoredBeechTrunk",
+    "translation": [
+      0.046713411808013916,
+      8.649999998509884,
+      -0.01338040828704834
+    ],
+    "scale": [
+      8.850000001490116,
+      8.850000001490116,
+      8.850000001490116
+    ],
+    "mesh": 0
+  },
+  "source_and_output_vertices": 1288,
+  "source_and_output_triangles": 1996,
+  "source_and_output_indices": 5988,
+  "attribute_proof": [
+    {
+      "role": "_WIND",
+      "source_accessor": 19,
+      "count": 1288,
+      "source_component_type": 5126,
+      "source_normalized": false,
+      "source_element_sha256": "a74ad9cf0279130c8288fcffe3af0a14d880581b56767688e1bc671f9ed4d83b",
+      "output_view_sha256": "a74ad9cf0279130c8288fcffe3af0a14d880581b56767688e1bc671f9ed4d83b",
+      "output_component_type": 5126,
+      "output_normalized": false,
+      "output_byte_stride": 16,
+      "semantic_preservation": "exact source element bytes (COLOR padded for vertex stride only)",
+      "bounds": null
+    },
+    {
+      "role": "NORMAL",
+      "source_accessor": 20,
+      "count": 1288,
+      "source_component_type": 5120,
+      "source_normalized": true,
+      "source_element_sha256": "03db7686529759c29bc1607cf3c2f5fcf2f6dfb2edc89b4401a65dcc9cea4ba5",
+      "output_view_sha256": "83897c16540802b7ea05f67d9ee98cffb1f7100eb98863196b1c9704d9925ae1",
+      "output_component_type": 5126,
+      "output_normalized": false,
+      "output_byte_stride": 12,
+      "semantic_preservation": "standard normalized signed decode to Float32",
+      "bounds": null
+    },
+    {
+      "role": "TEXCOORD_0",
+      "source_accessor": 21,
+      "count": 1288,
+      "source_component_type": 5126,
+      "source_normalized": false,
+      "source_element_sha256": "ed0e2c2b0f98c14d17c287074e3a8e772e992789fa46cf3592b6a2e59e6b7992",
+      "output_view_sha256": "ed0e2c2b0f98c14d17c287074e3a8e772e992789fa46cf3592b6a2e59e6b7992",
+      "output_component_type": 5126,
+      "output_normalized": false,
+      "output_byte_stride": 8,
+      "semantic_preservation": "exact source element bytes (COLOR padded for vertex stride only)",
+      "bounds": null
+    },
+    {
+      "role": "POSITION",
+      "source_accessor": 22,
+      "count": 1288,
+      "source_component_type": 5122,
+      "source_normalized": true,
+      "source_element_sha256": "247b9c3324e3683414a2409d59e91e05fba0eecae4e76f435ea479dc53fb7aa7",
+      "output_view_sha256": "0bd3e4ebe2d6efe7381f05316556d7381b937a001a94d45514bd74e4e40a3d7f",
+      "output_component_type": 5126,
+      "output_normalized": false,
+      "output_byte_stride": 12,
+      "semantic_preservation": "standard normalized signed decode to Float32",
+      "bounds": [
+        [
+          -0.09375286102294922,
+          -1,
+          -0.11951048672199249
+        ],
+        [
+          0.09375286102294922,
+          1,
+          0.11951048672199249
+        ]
+      ]
+    },
+    {
+      "role": "COLOR_0",
+      "source_accessor": 23,
+      "count": 1288,
+      "source_component_type": 5121,
+      "source_normalized": true,
+      "source_element_sha256": "dcd9042d87036ef7adf78dff26fbdabc0ce6fcf130eceddde4e2cf456e8b84f3",
+      "output_view_sha256": "47d84f6d1de7f5356c27df9d980ca52904513404d129c70eed54a4bccb3c9ad9",
+      "output_component_type": 5121,
+      "output_normalized": true,
+      "output_byte_stride": 4,
+      "semantic_preservation": "exact source element bytes (COLOR padded for vertex stride only)",
+      "bounds": null
+    },
+    {
+      "role": "INDICES",
+      "source_accessor": 3,
+      "count": 5988,
+      "source_component_type": 5123,
+      "source_normalized": false,
+      "source_element_sha256": "bf337cd0ebd5c48ca8eef65fe21ab3bab59bb4f62e118ca03f58bd7e3110c347",
+      "output_view_sha256": "bf337cd0ebd5c48ca8eef65fe21ab3bab59bb4f62e118ca03f58bd7e3110c347",
+      "output_component_type": 5123,
+      "output_normalized": false,
+      "output_byte_stride": 2,
+      "semantic_preservation": "exact source element bytes (COLOR padded for vertex stride only)",
+      "bounds": null
+    }
+  ],
+  "no_authored_geometry_generation": true,
+  "no_texture_bytes": true,
+  "retained_custom_wind_attribute_bytes_without_runtime_wind_claim": true,
+  "output_path": "project/art/native-r96-forest/r349-authored-beech-lod0-trunk.glb",
+  "output_sha256": "9f886b4ebfdf459dee511a7dedd1955f9500782aa60b2f066202a258364c1e15",
+  "output_bytes": 80744,
+  "actual_game_import_runtime": false
+}

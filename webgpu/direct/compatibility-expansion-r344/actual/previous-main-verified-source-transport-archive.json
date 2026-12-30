@@ -1,0 +1,1446 @@
+{
+  "source_commit": "ddd1b8a1305551b3eca51f9b4ea590d533a50a24",
+  "remote_tree": "4858e21f084024c6a88691f62def07c973f6374c",
+  "readback_receipt_sha256": "bf467cbf6b49b27c67171cd0fa646de3f6e8a05d62c0f543169b3370e965865d",
+  "source_manifest_sha256": "45f0aad19ce58dd02dc39d32548a743584f2d6adc00175166ab80f94e6c8cdbc",
+  "tree_manifest_sha256": "ed96dda38ff796ec70d40b763b93ad2523cf788f0c472caa0b12c0de259b40e1",
+  "recovery": "read exact text from source_commit paths; sort paths, reconstruct original group rows by manifest row counts and mode/type/content; JSON ensure_ascii with compact separators. Source assets and commit remain.",
+  "records": [
+    {
+      "path": "source-batch/compatibility-expansion-r329/initial-load-banks-prep/README.md",
+      "sha256": "d977d513b04f78eb62cd3c66c0d4191c6864a99a4de7c8cbfb2f0ef9351c134c",
+      "bytes": 4446
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r329/initial-load-banks-prep/audit-source.py",
+      "sha256": "995f393017f60f9412dca5cec52d5fe17256e338ac54c620d9e166ea198b3a53",
+      "bytes": 5811
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r329/initial-load-banks-prep/source-receipt.json",
+      "sha256": "10b6f033710362b9b7fd62bc912b66dad47f6940064248aad9f11de360d1a937",
+      "bytes": 91427
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r329/release-chunk-prep/README.md",
+      "sha256": "2b55b84920cfd7da5480d460d3b4722fd04a16489a49d4b09c32bccfc87e2038",
+      "bytes": 5600
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r329/release-chunk-prep/chunk-assembly.source.mjs",
+      "sha256": "cee23f3008285d9a5906ee7b78f2a18abebc58c3361dd9503e4c613132f7cdfb",
+      "bytes": 4292
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r329/release-chunk-prep/chunk-plan.json",
+      "sha256": "1327c1e4e58e2929279b048bcdb0f93382533be3cdc37b918eae131e2291817c",
+      "bytes": 1555
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r329/release-chunk-prep/chunked-native-boot.template.mjs",
+      "sha256": "ccf20ea3e427e95adba08e7827ceea795354ba08acef0b340822899a51dae9fb",
+      "bytes": 12067
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r329/release-chunk-prep/latest-selector.candidate.json",
+      "sha256": "5aad25da0ca83e385097177659a9e4514a60f796a014ec87747a80e3d15c83ef",
+      "bytes": 486
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r329/release-chunk-prep/latest-selector.source.mjs",
+      "sha256": "6bb65ece4f40d9d9291401fbe43b73edf70c3c3c09a86621718d31b3147a7e36",
+      "bytes": 3305
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r329/release-chunk-prep/optional-engine-adoption-patch.json",
+      "sha256": "d1707910f0d41f047e601f5d935d992d2d304ae020be54e875e4c70f5f51b988",
+      "bytes": 1707
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r329/release-chunk-prep/packaging_recipe.py",
+      "sha256": "af745e8851714703a806dd0e84f1da53b60fdafa436cff94d744dea8fa487477",
+      "bytes": 15532
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r329/release-chunk-prep/receipt.json",
+      "sha256": "d1649bae4a8f64e76d7f5415628aa08f5ecdb18f5628b7d3f4db49787910e1a2",
+      "bytes": 6313
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r330/adopted-immutable-pack-http-cache-prep/frontier-four-r330-native-playable-private.html",
+      "sha256": "03f63716de85000ecd83f720f38f4d36c2fedd6ce9cca0dd3c04b9835f11dadf",
+      "bytes": 2995
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r330/adopted-immutable-pack-http-cache-prep/native-only-boot.mjs",
+      "sha256": "60e0f41c9348cea6be1b432a726982c64efab959d1bf9ff5098f5da22f558ecd",
+      "bytes": 9813
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r330/adopted-immutable-pack-http-cache-prep/source-receipt.json",
+      "sha256": "ac010e61c20e5e7ed0e4af229c40a4f06010e6de678d39ebb2ac45e59607afcf",
+      "bytes": 1731
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r330/adopted-immutable-pack-http-cache-prep/wrapper-only.patch",
+      "sha256": "3912127fa4fe9c56c1323217a5078571b4b0abdad87a38bc372c5e37cffdf497",
+      "bytes": 4724
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r331/late-forge-roof-bank-prep/README.md",
+      "sha256": "27a4179fd0bbcdfe1dc23928162c4ae7bd7357e075164c49ebc512f7147557ea",
+      "bytes": 2838
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r331/late-forge-roof-bank-prep/forge-loader.patch",
+      "sha256": "28da1c95065846532b9e2c59d2a836b69c9f089ce95e450d6367b95de0e8f75f",
+      "bytes": 4090
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r331/late-forge-roof-bank-prep/frontier_r121_paid_forge_art.gd",
+      "sha256": "75a1c405dc574a52adb1575abd83b0961d5e916f4c33981c33bdd17694e89f37",
+      "bytes": 18624
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r331/late-forge-roof-bank-prep/frontier_r331_forge_roof_bank.gd",
+      "sha256": "ae64f27bbce37a69b154c7d5388f47e948acbb654a8f9b72057bc4bc46b79b78",
+      "bytes": 5711
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r331/late-forge-roof-bank-prep/frontier_r331_forge_roof_bank_pin.gd",
+      "sha256": "5d2cf2765d173b6367172869923e16077485a2e8b34f13c0cf2ca8903634eb5c",
+      "bytes": 259
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r331/late-forge-roof-bank-prep/pack-roof-bank.gd",
+      "sha256": "faff78c9b6823e9a5a133906428280667d5f71c3feea77f86788d0c1a417114f",
+      "bytes": 1838
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r331/late-forge-roof-bank-prep/source-receipt.json",
+      "sha256": "30685b9500fee5baff9d00f845deaa623c4ae5353de39478b324c8ea6dc73b7d",
+      "bytes": 1740
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r331/late-forge-roof-bank-prep/verify-pack-union.py",
+      "sha256": "52d0dc1d8c1087e07e018742cdb17a3d27316db68bde72f4ef58251d1aed9d88",
+      "bytes": 3867
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/actual/actual-import-receipt.json",
+      "sha256": "09e4a17dd730d104710b75986bd609bfafa0d1ae3a67574a47ceb2b407a013d8",
+      "bytes": 2524
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/actual/actual-import.log",
+      "sha256": "d0a81a2fc30d0ae6b89fb6b0570e4785f1fcd34349793e173a2f4f2737155809",
+      "bytes": 4426
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/actual/actual-original-stage-receipt.json",
+      "sha256": "59b9c9a031e2d7b00fc4652b8a89c837adee4b0efdc7839fe6cb2fa01f5a682d",
+      "bytes": 5991
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/actual/actual-preimport-check-receipt.json",
+      "sha256": "2b0dbc0e3407505db4d7fb1b1170eb5992e57058299b5d2de76d51cd46b25b1d",
+      "bytes": 3041
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/actual/actual-split-native-export-receipt.json",
+      "sha256": "4cd881ea7d11fc4d0e9c3889bf2198b887a6eab1fd1dcbbe1748777d331ab0f2",
+      "bytes": 661476
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/actual/frontier_r332_six_pine_alpha.gd.uid",
+      "sha256": "594ac45941766db8f4a147ece5a4ea2cf9d392892709d6957f01c06bb75aae64",
+      "bytes": 20
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/actual/source-receipt.json",
+      "sha256": "30a623054dee42424487ce180eb234ae7e3cf355b2dad6dd779f123a4d4a0212",
+      "bytes": 740
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/next-six-barracks-native-training-witness-prep/README.md",
+      "sha256": "7e02f5b49e1f305e9bc012bf4c3276d6185f860e8c8284f7390582505b50df6f",
+      "bytes": 3293
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/next-six-barracks-native-training-witness-prep/capture_once.py",
+      "sha256": "36c1fb34c41585b9ba3ca19e0fc2e685b7d480f30409f62dfabb8b435fdbebb9",
+      "bytes": 73271
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/next-six-barracks-native-training-witness-prep/compact.js",
+      "sha256": "ad04fc6a81a76e9b156764f00d312d5ef1797928a0caefaaac51dd7f4244fce3",
+      "bytes": 5419
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/next-six-barracks-native-training-witness-prep/crop_compare.py",
+      "sha256": "967ae91897078b36491194c5057b0bfdf7aed856bf1d46430157e22b8af2ae08",
+      "bytes": 2850
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/next-six-barracks-native-training-witness-prep/native-source-semantics.json",
+      "sha256": "e75faf2bea9550d6e9814c5ac6cd944b2a7b11f74e5af1a1b9d0e8d1e152a73b",
+      "bytes": 3762
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/next-six-barracks-native-training-witness-prep/observe.js",
+      "sha256": "2db6b1ee566b3b624c5317b4ec6e3e17bdd9dd05ae700f3e590ebc912f7c0ec3",
+      "bytes": 5088
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/next-six-barracks-native-training-witness-prep/proof-gates.mjs",
+      "sha256": "07a465513ea292474831bd2a2ae69655aa6dca33a0600ef4a377cadfa8a9a27c",
+      "bytes": 4112
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/next-six-barracks-native-training-witness-prep/seal_witness_pins.py",
+      "sha256": "de556f3be7a36a80b79c538ae47e8de943141735d1b1841e6626a43b78687f2f",
+      "bytes": 6319
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/next-six-barracks-native-training-witness-prep/source-receipt.json",
+      "sha256": "1bf02511d9c1b6ebaa217b162181c5bf7702da52cbeb09eab4390ef77422240a",
+      "bytes": 2262
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/next-six-barracks-native-training-witness-prep/title_compare.py",
+      "sha256": "d950f112981ddae243095aab5a1932dd089a75ce01f8c14006840bf634fecd54",
+      "bytes": 1739
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/next-six-barracks-native-training-witness-prep/webgl-actual-target-witness.js",
+      "sha256": "e230a750545d50f804c0c08c48dae18e63f53ac679df7dd263bbbf246b6337fe",
+      "bytes": 4700
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/split-private-six-web-prep/frozen-pins.json",
+      "sha256": "c0637a82832a136a71f317579387fa5214beb8f3780115308a24d0fc27a5747a",
+      "bytes": 11498
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/split-private-six-web-prep/host.template.mjs",
+      "sha256": "e29c25fa38d8ca26c0bdd8158236db6b7de8637a2905d5cd3e9a2b674e3eddf2",
+      "bytes": 25921
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/split-private-six-web-prep/native-only-boot.template.mjs",
+      "sha256": "fa0d509ef8df71a79704c817cde0d1e31e3e708ca38f50567895f0925fdb096b",
+      "bytes": 7490
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/split-private-six-web-prep/pine-regeneration-receipt.json",
+      "sha256": "775ea79feaf846dbfbd90de0c54dce6f03b071eae6f6992b9dd2ec1e43826218",
+      "bytes": 1001
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/split-private-six-web-prep/proof_r94_art_clarity.gd",
+      "sha256": "855a45205dbdf24d89c8ee6005533a3499deb0fe9c908764723208f3a28aa04f",
+      "bytes": 2844
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/split-private-six-web-prep/r161-canvas-budget.mjs",
+      "sha256": "99d2f6d1af1efbf50d8b9b44ef03fbc3064f16e54a4e545aab963c001c3ba454",
+      "bytes": 3994
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/split-private-six-web-prep/r65-frame-attest.mjs",
+      "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf",
+      "bytes": 2736
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/split-private-six-web-prep/recipe.py",
+      "sha256": "341737600346b1e4b491fd15de5d9c523293bb1037fe548d4df4e861886d4b80",
+      "bytes": 74221
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/split-private-six-web-prep/source-only-audit.json",
+      "sha256": "f84efa6cb88c337a33cffa1b883c91c5953ec3d1890dcf02dfeba816bd7c3cf9",
+      "bytes": 23889
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/split-private-six-web-prep/source-only-packing-plan.json",
+      "sha256": "34a658d94209f36cf3efb10a97bec4daeee4fcbbe3aafff7f041bf70085919b8",
+      "bytes": 5914
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/split-private-six-web-prep/source_only_audit.py",
+      "sha256": "a4276bce537af7855ec9e639991076f48b4538fe603e2af249c7bafb4403ac8e",
+      "bytes": 7891
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/split-private-six-web-prep/source_only_packing_plan.py",
+      "sha256": "29abb4edc15946965ecbc7316d83ff5da23ce1270b1b9ae8141cac34fca4bac7",
+      "bytes": 11349
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r336/split-private-six-web-prep/wait-current-four-native-aim-r90.mjs",
+      "sha256": "fedeed74bf14d92be6f9be7fe1df1c41576665faef60706d165fd5263a5f950f",
+      "bytes": 3612
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/DEVELOPMENT_STATUS.md",
+      "sha256": "1bf2cff5683c9dd0abc1d8727000c8c0c7986a53437bb9fdf61e4a6779ab3390",
+      "bytes": 31638
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/local-r105-pck-archive-receipt.json",
+      "sha256": "758beaeab0d1b7ecf6aa2b0055694061d687be3c8dc687540acf71058d555b95",
+      "bytes": 443
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/local-r105-pck-retirement-receipt.json",
+      "sha256": "d7e0448b582fb68766b1e4af9f651b70fbb4620ee0e27a48cc4374e360b87396",
+      "bytes": 640
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/local-r105-pck-root-independent-verification.json",
+      "sha256": "8a372c3517ed9006f46cc340e79f5484e4ef52e030ae5c9c976ef0f371012fcc",
+      "bytes": 360
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/local-r115-pck-archive-receipt.json",
+      "sha256": "a576d945bed7fa55c0e3ddf532cc83b5f78a75eb13103e4f801cfbdf37cbcfb4",
+      "bytes": 442
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/local-r115-pck-retirement-receipt.json",
+      "sha256": "d97f38105928139d7111e4dea1d02b43305ab009d414c58d1cd8ab28672900d3",
+      "bytes": 640
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/local-r115-pck-root-independent-verification.json",
+      "sha256": "e8bd8db86135047ce14c4f1c3eec36506d8326b562d0c5aee2d0c842b4babec1",
+      "bytes": 360
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/local-r302-pck-archive-receipt.json",
+      "sha256": "d1e02886e9449ee0281f7ec3b9cb2026e1ff6e44b9442f0a95f18a9a1b382ca2",
+      "bytes": 443
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/local-r302-pck-retirement-receipt.json",
+      "sha256": "009f1d0bc2b92b4919c878f4bd30856b54710b1b3a903f76d2598e4d9f8250d4",
+      "bytes": 721
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/local-r302-pck-root-independent-verification.json",
+      "sha256": "2f86aa64896c43253be1846dfb2627fb261e9e5753773e6da16a6209723e5d5f",
+      "bytes": 360
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/previous-source-main-actual-font-blob-transport.json",
+      "sha256": "526c20d18a31440adc9bcde74c7968d3a6f6872c9551304c752a46ee965fbae7",
+      "bytes": 608
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/previous-source-main-actual-main-push.json",
+      "sha256": "30ecb344b9ad645883e7f4e00444adcf8466ace1f0883b180b9a0fddb52406a8",
+      "bytes": 817
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/previous-source-main-actual-tree-and-unreferenced-commit-receipt.json",
+      "sha256": "27b48b226d12cb2cd5aeaf5c8a4ca76cd5fff4b1c60098824feeb33c70a97216",
+      "bytes": 4737
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/previous-source-main-verified-source-transport-archive.json",
+      "sha256": "d95cbb140a80987ff20ff801ad70df23bc8639a70003cd0650f0505366b8590f",
+      "bytes": 100499
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/r330-old-r294-wasm-dedup-preflight.json",
+      "sha256": "26f835a7988ade288a53e79fefbd79f5a8f014e5cb02b7e57479b0c2641d082e",
+      "bytes": 2432
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/actual/r330-older-wasm-content-preserving-dedup-receipt.json",
+      "sha256": "186eb3e79ee9047be8fee6acde99215a3529e64094a8fff9cd9c8f6fe30f567c",
+      "bytes": 4467
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/r218-native-direct-rally-prep/compose.py",
+      "sha256": "586b3291d4702be74177edb84de5ec17a2eab1b06ac64fb592fdd8411c5c3b76",
+      "bytes": 10160
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/r218-native-direct-rally-prep/expected-pre-import-full-files.json",
+      "sha256": "4bcf18299068fc5450916dc98cc483cb518bdcbd236c232f2da5b0dc891e1c90",
+      "bytes": 468456
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/r218-native-direct-rally-prep/expected-pre-import-source-files.json",
+      "sha256": "a569dc8a2d5a1eabc06838588e5ffef5e9a6740f43c8458961341df4e1149727",
+      "bytes": 319275
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/r218-native-direct-rally-prep/frontier_r46_parallel_fronts_view.gd",
+      "sha256": "e983f85bcfdad31b45241bc54cf903a98eee5258ec895dc42ae8f510de56ac99",
+      "bytes": 54784
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/r218-native-direct-rally-prep/r337-direct-rally.patch",
+      "sha256": "587ae303ca094b3169a90488d6c17752e6a5c163fcbd2a90f68484c28d733b24",
+      "bytes": 3988
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r337/r218-native-direct-rally-prep/source-receipt.json",
+      "sha256": "ddd1c125782fa9c1aad47f6f71f08207d8b7cc2ed7e6cf96fcfeb6a0539d6605",
+      "bytes": 5195
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/r218-compact-battle-dock-prep/compose.py",
+      "sha256": "3cdbc56c6524056e065457abf9ed6d94d3be7df87a5b158b87d5306306b5a74d",
+      "bytes": 17868
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/r218-compact-battle-dock-prep/expected-pre-import-full-files.json",
+      "sha256": "13bcb88f9cf3d18793b4f9064fbab413cd14d9e07d85be08e5498fe3f9b1927d",
+      "bytes": 468456
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/r218-compact-battle-dock-prep/expected-pre-import-source-files.json",
+      "sha256": "6f23da71e6752b640b9e253a38376c28e44cba657e342f4352642f3e27c22c4b",
+      "bytes": 319275
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/r218-compact-battle-dock-prep/frontier_r301_six_field_skin.gd",
+      "sha256": "eb426033714eeea89cfcaf8d61b7f817efe224db79ad30198956130e44f0781d",
+      "bytes": 3163
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/r218-compact-battle-dock-prep/frontier_r301_six_field_skin.gd.patch",
+      "sha256": "3200a74a4a18fda14792ddc8f7d1893b1af8c435bed2f846764253f020a41051",
+      "bytes": 2496
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/r218-compact-battle-dock-prep/frontier_r301_six_native_hud.gd",
+      "sha256": "12898e52f025e323c012247ce5f216d7ca88451567379ddf9838f0bcd51c62f3",
+      "bytes": 16054
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/r218-compact-battle-dock-prep/frontier_r301_six_native_hud.gd.patch",
+      "sha256": "7c38bf97fdbe6ac356389ae60154494fedef6eddf355832f1daf46720bcfc5c7",
+      "bytes": 13551
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/r218-compact-battle-dock-prep/source-receipt.json",
+      "sha256": "13aebdf3d0c9b7b31a1798eb727e7976bf5581a19254aff5a30fbced2da6369c",
+      "bytes": 6110
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/six-authored-beech-depth-prep/audit.py",
+      "sha256": "726b89ca3be28fbf2538da1d78fa35c36d6de6cb98fb0a33ebd2fad58ea5113a",
+      "bytes": 10573
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/six-authored-beech-depth-prep/candidate-full-files.json",
+      "sha256": "3d29a58ab840decb2e97c8983780e652b861ae12f1f24d63ed3071ede833ca22",
+      "bytes": 468779
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/six-authored-beech-depth-prep/candidate-source-files.json",
+      "sha256": "af250088077ea4cc72b82c7f2441beca5cac0e4e16549c17fc14c643ec9d75ab",
+      "bytes": 319598
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/six-authored-beech-depth-prep/manifest.json",
+      "sha256": "c70e459d9da6301046a059cb45ad0f25b3db4be7259bfaa85a805ec2205384b8",
+      "bytes": 547
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/six-authored-beech-depth-prep/r338.patch",
+      "sha256": "37b0ac1f4c786411a6a4ac21ab961b18373ace1a70d253721cd1466f96484c5e",
+      "bytes": 15648
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/six-authored-beech-depth-prep/receipt.json",
+      "sha256": "ec482c9a3268aef8285dfa43a522885a35624c678774a6573e94b6f8c7e8bebe",
+      "bytes": 6854
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/six-authored-beech-depth-prep/source-assets/frontier_r293_six_woodland.gd",
+      "sha256": "ee32d1e9d4de4329154dfcc5b710946f2cca47151dc77e9ecd0ec8d0161cb7f3",
+      "bytes": 19158
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/six-authored-beech-depth-prep/source-assets/frontier_r338_beech_crown.gdshader",
+      "sha256": "bde71c419dee3ae8d415f630787b2b7a7350693d5197b04777cab3d479378243",
+      "bytes": 1352
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r338/six-authored-beech-depth-prep/source-assets/frontier_r338_six_beech_depth.gd",
+      "sha256": "c29e0a50a4aecd17f47131b77243a8bffd2422b3935b3d1102e713580823dc2c",
+      "bytes": 8777
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r339/integrated-six-rally-beech-depth-prep/compose.py",
+      "sha256": "d47664d4bb19b2cb1f6ba9b54332d740561fe0a1b722462daf3f381332fd01d4",
+      "bytes": 10431
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r339/integrated-six-rally-beech-depth-prep/expected-import-files.json",
+      "sha256": "d98e491c274cb36d5252573116f5f383751832594845eb97d543038d19bbdffb",
+      "bytes": 131849
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r339/integrated-six-rally-beech-depth-prep/expected-pre-import-full-files.json",
+      "sha256": "a41182ee93727a41029a72dc2ad668112509b51f5940a4d90b274a5c188f87e2",
+      "bytes": 468779
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r339/integrated-six-rally-beech-depth-prep/expected-source-files.json",
+      "sha256": "3ebe89fff6f1a68fa1cf1416bdb08d56617d6e000ab76e0453661e2c9c226f68",
+      "bytes": 319598
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r339/integrated-six-rally-beech-depth-prep/frontier_r293_six_woodland.gd.patch",
+      "sha256": "7b15b79feeb8f49abaa6353392907b70f9f6976b48481544b1032306bea1def7",
+      "bytes": 5237
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r339/integrated-six-rally-beech-depth-prep/frontier_r338_beech_crown.gdshader.patch",
+      "sha256": "b4980f3bf5dee9d5ff838b74e7853162887176d1fd7e82a10089ee4b90cad7b3",
+      "bytes": 1453
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r339/integrated-six-rally-beech-depth-prep/frontier_r338_six_beech_depth.gd.patch",
+      "sha256": "d0610d092b72cd740ca38a1a782fd52b80c7c7d3b1435fd4ba626dfee445d6e7",
+      "bytes": 8958
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r339/integrated-six-rally-beech-depth-prep/frontier_r46_parallel_fronts_view.gd.patch",
+      "sha256": "587ae303ca094b3169a90488d6c17752e6a5c163fcbd2a90f68484c28d733b24",
+      "bytes": 3988
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r339/integrated-six-rally-beech-depth-prep/materialize.py",
+      "sha256": "136b0bf0d7582c16af8c50b0c56eedaebe5173f2d4b5a4f672bd71abd1ed6249",
+      "bytes": 14853
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r339/integrated-six-rally-beech-depth-prep/source-receipt.json",
+      "sha256": "843e96025243d955df7bf488df4a9c3424695c0d1f55166fc726c13b776ee159",
+      "bytes": 16599
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r340/integrated-six-rally-beech-dock-prep/compose.py",
+      "sha256": "8f10264b57b751224513a37feda91602cead2d3dddec9e60d81a3fbee5df70f9",
+      "bytes": 8854
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r340/integrated-six-rally-beech-dock-prep/expected-import-files.json",
+      "sha256": "d98e491c274cb36d5252573116f5f383751832594845eb97d543038d19bbdffb",
+      "bytes": 131849
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r340/integrated-six-rally-beech-dock-prep/expected-pre-import-full-files.json",
+      "sha256": "7616d6986f46513d48243174eaf6e62a0d9139b927373a01db4e4cacf823f11d",
+      "bytes": 468779
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r340/integrated-six-rally-beech-dock-prep/expected-source-files.json",
+      "sha256": "19a38f0643796c10f37a207e749b006013399456f138f3ed1831e5000bc5950a",
+      "bytes": 319598
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r340/integrated-six-rally-beech-dock-prep/frontier_r301_six_field_skin.gd.patch",
+      "sha256": "3200a74a4a18fda14792ddc8f7d1893b1af8c435bed2f846764253f020a41051",
+      "bytes": 2496
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r340/integrated-six-rally-beech-dock-prep/frontier_r301_six_native_hud.gd.patch",
+      "sha256": "7c38bf97fdbe6ac356389ae60154494fedef6eddf355832f1daf46720bcfc5c7",
+      "bytes": 13551
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r340/integrated-six-rally-beech-dock-prep/materialize.py",
+      "sha256": "95f3b5da8f4ccd00b7cec4b0f3a4f32c3a8d359f101270355b569b2b32555916",
+      "bytes": 14858
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r340/integrated-six-rally-beech-dock-prep/source-receipt.json",
+      "sha256": "8529f89b0823fc633a4647c3a741aabf4831192b15cea472a0ff53a1bbac2979",
+      "bytes": 18713
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/actual/actual-adopted-stage-receipt.json",
+      "sha256": "68ed57ab719ba1f6ccac1b0cb6e2b8b1fde12d0eb27097f3033e53db74eabc3d",
+      "bytes": 6919
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/actual/actual-browser-HOLD-receipt.json",
+      "sha256": "7f3121b7b603f5d8b77aa35525b798e0ccf75494efc3c943a06c5bda134780d6",
+      "bytes": 308515
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/actual/actual-road-pine-original-pixel-comparison.json",
+      "sha256": "c46cf8b1c1b6c6a42bd8b69b0e2d401b52eda51757eeb2c3799f77a91e18fd25",
+      "bytes": 3023
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/actual/actual-user-comparison-receipt.json",
+      "sha256": "02df11e30a29b833a3e07b44cbb55cf012275f40ba1a0159ca9e051a8224e133",
+      "bytes": 404
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/actual/local-r100-pck-archive-receipt.json",
+      "sha256": "148da607ea788c96c7687259bf343aaef32da6162c14cdebab46f29b3d86d4c6",
+      "bytes": 443
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/actual/local-r100-pck-retirement-receipt.json",
+      "sha256": "17f26d604c027b5e442a0b51c47126a22d890e92b95358378b58330f6f35315e",
+      "bytes": 640
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/actual/local-r100-pck-root-independent-verification.json",
+      "sha256": "836d3cea26ee17da3ce545083f46eaf2b4b07a74a0ac2108695e13acd3d9acad",
+      "bytes": 360
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/actual/local-r308-pck-archive-receipt.json",
+      "sha256": "ec6adf141ccec458a5940204bc57247417aac5e2a1475a8f9f867b72a3269a00",
+      "bytes": 443
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/actual/local-r308-pck-retirement-receipt.json",
+      "sha256": "5c93a7e1309d2f097478baf3198dd742ec14e170424caf80b72cde830294a974",
+      "bytes": 721
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/actual/local-r308-pck-root-independent-verification.json",
+      "sha256": "8575df16ab4c89a91aa71cedb52bc526faef2de9d188c425fd240b258d383f03",
+      "bytes": 361
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/actual/synthetic-cache-actual-summary.json",
+      "sha256": "114c9e4cf623961d0282c41bd90457a2c82ef26b1a5f00a98dfde5ae8dee2f66",
+      "bytes": 1712
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/actual/synthetic-cache-raw-browser-receipt.json",
+      "sha256": "e5f5e1dd687717a7013d2458173b1cbbf8c5b3710725e878f188fe715c9a1e26",
+      "bytes": 11039
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/r218-minimal-cold-save-prep/README.md",
+      "sha256": "d120ae021088d9ba17b793798257671093e101e1a07a0973dc35a3f33a4c52de",
+      "bytes": 5291
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/r218-minimal-cold-save-prep/compose.py",
+      "sha256": "306b00e6fe05af1bfcc196bbbad141eb8cf401487fc4eefaaaee5a9944c84da4",
+      "bytes": 6751
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/r218-minimal-cold-save-prep/frontier_r218_ai_fog_view_snapshot.gd",
+      "sha256": "7079cf57dc4e96d481a65fd8555eda3517d3931d53a32509d2b73f33b0408ab8",
+      "bytes": 32031
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/r218-minimal-cold-save-prep/frontier_r218_full_session_stage.gd",
+      "sha256": "3cbd01bdbb33747f0afad1234b2e7c275d54a16a10b95d7a19af3eb3ed27bdf6",
+      "bytes": 21440
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/r218-minimal-cold-save-prep/minimal-authority-manifest.json",
+      "sha256": "9dc1eccd66671bf2ac6f9d2434a03056c3c4210c340a719e6bc70f6e354f2f0d",
+      "bytes": 11850
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/r218-minimal-cold-save-prep/phase3-native-outer-flag.patch",
+      "sha256": "dbd19acca26a4d733ae6957c0fcb68b1acabb91799c450d35e37c33c46b7bf24",
+      "bytes": 1752
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/r218-minimal-cold-save-prep/phase4-wire-rebase.patch",
+      "sha256": "b697a182b479a95f743d9e6de3d0e64309bc80b878e808e0a45b1469ee369106",
+      "bytes": 833
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/r218-minimal-cold-save-prep/project.godot.private-template",
+      "sha256": "a2fb75a761a1cabfd5ec755cac01d02263eb2cb93429e7bff0627b959d1a318c",
+      "bytes": 238
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/r218-minimal-cold-save-prep/proof_r341_detached_cold.gd",
+      "sha256": "fa81ff2eb451fffcfabeae556bf30be544e2f71950edb525ff376e5512fe3d32",
+      "bytes": 12121
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/r218-minimal-cold-save-prep/qualify.py",
+      "sha256": "c031c3039ceb178fedf49b1f1b2dbe2792918568f803d77cf70d9c1fb094ba69",
+      "bytes": 9299
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/r218-minimal-cold-save-prep/sandbox_exec.py",
+      "sha256": "1225347c9b5a3d2d751cbf3e3ae535ce5b5ab41553bf8815f05743d1ade1509a",
+      "bytes": 6612
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/r218-minimal-cold-save-prep/source-receipt.json",
+      "sha256": "f0af43d22fbe8b7998f67b5bd3fd2b15ce26d08fdf1cf0890a9da699f4bb561e",
+      "bytes": 3544
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-barracks-training-witness/README.md",
+      "sha256": "7e02f5b49e1f305e9bc012bf4c3276d6185f860e8c8284f7390582505b50df6f",
+      "bytes": 3293
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-barracks-training-witness/capture_once.py",
+      "sha256": "36c1fb34c41585b9ba3ca19e0fc2e685b7d480f30409f62dfabb8b435fdbebb9",
+      "bytes": 73271
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-barracks-training-witness/compact.js",
+      "sha256": "ad04fc6a81a76e9b156764f00d312d5ef1797928a0caefaaac51dd7f4244fce3",
+      "bytes": 5419
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-barracks-training-witness/crop_compare.py",
+      "sha256": "967ae91897078b36491194c5057b0bfdf7aed856bf1d46430157e22b8af2ae08",
+      "bytes": 2850
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-barracks-training-witness/frozen-pins.json",
+      "sha256": "b39c2ca615101f671bf10f616ae2cda62c925e735f858994cbcec21b3d0f9e20",
+      "bytes": 5896
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-barracks-training-witness/native-source-semantics.json",
+      "sha256": "e75faf2bea9550d6e9814c5ac6cd944b2a7b11f74e5af1a1b9d0e8d1e152a73b",
+      "bytes": 3762
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-barracks-training-witness/observe.js",
+      "sha256": "2db6b1ee566b3b624c5317b4ec6e3e17bdd9dd05ae700f3e590ebc912f7c0ec3",
+      "bytes": 5088
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-barracks-training-witness/proof-gates.mjs",
+      "sha256": "07a465513ea292474831bd2a2ae69655aa6dca33a0600ef4a377cadfa8a9a27c",
+      "bytes": 4112
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-barracks-training-witness/seal_witness_pins.py",
+      "sha256": "de556f3be7a36a80b79c538ae47e8de943141735d1b1841e6626a43b78687f2f",
+      "bytes": 6319
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-barracks-training-witness/source-receipt.json",
+      "sha256": "1bf02511d9c1b6ebaa217b162181c5bf7702da52cbeb09eab4390ef77422240a",
+      "bytes": 2262
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-barracks-training-witness/title_compare.py",
+      "sha256": "d950f112981ddae243095aab5a1932dd089a75ce01f8c14006840bf634fecd54",
+      "bytes": 1739
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-barracks-training-witness/webgl-actual-target-witness.js",
+      "sha256": "e230a750545d50f804c0c08c48dae18e63f53ac679df7dd263bbbf246b6337fe",
+      "bytes": 4700
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-current-visible-unit-pursuit-prep/append.gd.txt",
+      "sha256": "4f8234a9e04797b575b2331ffd2784c3c413e4f7d43ae43a92976db82a5c0f7d",
+      "bytes": 3602
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-current-visible-unit-pursuit-prep/compose.py",
+      "sha256": "79653fdece7a46dab25b916d0df7b3a2898d15bad5b5e6fc54d2c32dc0daffef",
+      "bytes": 11829
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-current-visible-unit-pursuit-prep/expected-full-files.json",
+      "sha256": "e6729cfa852e68bc275fd3fd0f13232623d9de105f0aa4ba8fe1a540c1349677",
+      "bytes": 468565
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-current-visible-unit-pursuit-prep/expected-source-files.json",
+      "sha256": "a6f2a406482fe6b967cac9366fbaaaf6c2e45baf04e8e7bd92e81e39fd0941bd",
+      "bytes": 319384
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-current-visible-unit-pursuit-prep/r341-forward.patch",
+      "sha256": "575269af672cd9a2348b5728ebfefa95a218e4d37597ba21f3934d9f5ea3fa9c",
+      "bytes": 4268
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-current-visible-unit-pursuit-prep/r341-inverse.patch",
+      "sha256": "e6cd71a1c48903a6f285c8fb32c7d96a85f2b0c05bbea6d7d22d483459c12fbd",
+      "bytes": 4268
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-current-visible-unit-pursuit-prep/source-contract-checks.json",
+      "sha256": "30f06135f887ea02816dbf60d10c1b7960bbd92b2957edceecb232b20b4a7965",
+      "bytes": 2022
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-current-visible-unit-pursuit-prep/source-receipt.json",
+      "sha256": "df32823ff4fbdcf79d0c61bf88cb8aa966896f6e3b52a3c95a4eaf12dc079b7d",
+      "bytes": 5292
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-hud-worker-shortcut-prep/actual-r341-hold-diagnostic.json",
+      "sha256": "1e445dff2f8db79824fadf9046394dcd1e9c17e84066bd32ae238c303bdef60c",
+      "bytes": 8368
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-hud-worker-shortcut-prep/exact-actual-r336.patch",
+      "sha256": "872b74488a6eeac946954658f36b9892c9ff7499145df33ea33bf76aebd769e7",
+      "bytes": 4245
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-hud-worker-shortcut-prep/exact-r340-compact-rebase.patch",
+      "sha256": "c32289ec2e32e11936376e17fd0172dd9307e0bf5ace5e11d0997b138933083b",
+      "bytes": 4849
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-hud-worker-shortcut-prep/native-observer-source-receipt.json",
+      "sha256": "c64ff3860ca755189837bab7161eb463b7c1677233c6c269a1bc0725a08ab123",
+      "bytes": 2999
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-hud-worker-shortcut-prep/prepare-future-witness-variants.py",
+      "sha256": "c72b76a72d43d099cc148f087c6554b7c795358bd4e425c803817718c5bb3ceb",
+      "bytes": 22926
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-hud-worker-shortcut-prep/r340-compact-rebase-with-roof-readback/frontier_r301_six_native_hud.gd",
+      "sha256": "bffe4e6482a22404e786a51225d212600edca3784d9a24162486c213391a3187",
+      "bytes": 17409
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-hud-worker-shortcut-prep/r340-compact-rebase/frontier_r301_six_native_hud.gd",
+      "sha256": "01c712f41ee6af83e5de42ebe20f4132d517ea324574c92687e4a0b77558aa2e",
+      "bytes": 17299
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-hud-worker-shortcut-prep/roof-readback-additive-over-r340-observer.patch",
+      "sha256": "eb8b53bede185c89be73215f44f9b6ca0c0cbf3ab4113430adfcc68042c2c7a3",
+      "bytes": 3556
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-hud-worker-shortcut-prep/roof-readback-source-receipt.json",
+      "sha256": "9e157f8f2e439d608248c467ab26a6516754ba0a82445f215bd144bbe9341cfc",
+      "bytes": 991
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-paid-house-thatch-prep/candidate-full-files.json",
+      "sha256": "37da7e280515f6f3e14dde7674f10d67a85867b1cc4ca902589c3cc1b20c086f",
+      "bytes": 468672
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-paid-house-thatch-prep/candidate-source-files.json",
+      "sha256": "50250e38accb531524f625ec0a5255f90782ac1530e888c7fdaad3e7d64e8876",
+      "bytes": 319491
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-paid-house-thatch-prep/paths.json",
+      "sha256": "7a548109fc727a7af5636ecae36a030e0984efaca2bfcbdadb05893995af772f",
+      "bytes": 541
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-paid-house-thatch-prep/r341-inverse.patch",
+      "sha256": "cb128f419a4d1a9e4354e3529146ac3eef261ee930b1b647fed08d6e9f588811",
+      "bytes": 8409
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-paid-house-thatch-prep/r341.patch",
+      "sha256": "248a4c3bee3979aedfbad85713cde1e1bf93799ec024545f6b1ccd796e46745b",
+      "bytes": 8409
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-paid-house-thatch-prep/source-assets/frontier_r341_six_house_thatch.gd",
+      "sha256": "3381a0b463499484e660fe512cd875edb211dbaf88c6fce8965c43afd8eeff20",
+      "bytes": 7077
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-paid-house-thatch-prep/source-assets/frontier_v15_civic_crossroads_product_preview_view.gd",
+      "sha256": "f36bb3a520283595720fc9af1cedc46cf15e10c91f9c4cd7c5da7a699f3760be",
+      "bytes": 10120
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/six-paid-house-thatch-prep/source-receipt.json",
+      "sha256": "22c87e9edbce645ab4c786c9094add04a8db9fc0c5dad08d3c207e9a885fc1b8",
+      "bytes": 5872
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/stable-release-cache-witness-prep/README.md",
+      "sha256": "3deb250b17ac87cf299187a524ab4e4fdfc8e608a96297bd294a3f7fcabe978d",
+      "bytes": 4722
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/stable-release-cache-witness-prep/fixture.mjs",
+      "sha256": "7a11e4a9ae946313e3ba3cf858afca8903756abc59f2c759a59bd338f0d6f0cf",
+      "bytes": 7249
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/stable-release-cache-witness-prep/future_browser_witness.py",
+      "sha256": "b0c8a5f4c4d691c1edba2e3c2c91d33dff0244a22578d02f0ad0bfdc43566e78",
+      "bytes": 5741
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/stable-release-cache-witness-prep/mock-results.json",
+      "sha256": "7ddc56e81fe3edd19c03daf07efedf03d20f7034761761eff55616c57be375c0",
+      "bytes": 5115
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/stable-release-cache-witness-prep/mock-witness.mjs",
+      "sha256": "56555069389dfa5477387aa68e9012d8e8f9b0660d2d965132b3f4ad2690404f",
+      "bytes": 10106
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/stable-release-cache-witness-prep/serve_fixture.py",
+      "sha256": "95674ef465cc10fdfe614ff7688715e64ba2d4dad5152b5ff1e596f43996fad0",
+      "bytes": 4199
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r341/stable-release-cache-witness-prep/source-receipt.json",
+      "sha256": "b847850526259cbdd193e362f44aa1ecee6cac8f981b2aa76c74dbffe06f180a",
+      "bytes": 4231
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/actual/actual-import-receipt.json",
+      "sha256": "0758fdf09de10c49ebfabcff9428835259b313daf517cf8f1444880ac9a721b0",
+      "bytes": 2890
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/actual/actual-import.log",
+      "sha256": "156ba516257095bb8d8d1c55ca8ce4d2d18f807d539626153434a113d9b5e94a",
+      "bytes": 4542
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/actual/actual-preimport-check-receipt.json",
+      "sha256": "56ab41ea4729248101d5a2fb6845d4fa5a28d5e00f14aea6add873d090eb6e5c",
+      "bytes": 4371
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/actual/frontier_r338_beech_crown.gdshader.uid",
+      "sha256": "d375a573e4f48e196525b63f20bb9a3e088dcfa8c08e4474cc46c3246e840daf",
+      "bytes": 20
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/actual/frontier_r338_six_beech_depth.gd.uid",
+      "sha256": "0f981c96d33ad7620e06942a1449fcdc240b4fc9d67827d949cd3cc19991d3e4",
+      "bytes": 20
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/actual/frontier_r341_six_house_thatch.gd.uid",
+      "sha256": "7f5435d74b0886d0eb2301d6ea3d217ad42de896454b38078d6b35d2da65f3b8",
+      "bytes": 20
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/actual/r342-old-r308-wasm-dedup-preflight.json",
+      "sha256": "ae6f675156a0b893ceafdeb52512cb7a72efaa2efcfc53c2629e87885e90f7c5",
+      "bytes": 20187
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/actual/r342-old-r308-wasm-dedup-receipt.json",
+      "sha256": "8c3ba7b34027cafff6f7c047bfcbcaec95ddb9c531ea82fce825584293fd4174",
+      "bytes": 21650
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/actual/source-receipt.json",
+      "sha256": "a0d15853c8462dbbe7450061c177ed4602b501936b98bbacadd2dd3e1a4d80f7",
+      "bytes": 740
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/integrated-six-rally-beech-dock-house-pursuit-prep/compose.py",
+      "sha256": "697738e445eb19f2ee84ad6435036306b06a6eb6aa761f87257bfe0144d930ad",
+      "bytes": 16328
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/integrated-six-rally-beech-dock-house-pursuit-prep/expected-import-files.json",
+      "sha256": "d98e491c274cb36d5252573116f5f383751832594845eb97d543038d19bbdffb",
+      "bytes": 131849
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/integrated-six-rally-beech-dock-house-pursuit-prep/expected-pre-import-full-files.json",
+      "sha256": "7ee684b13935e049a1e1c1fc7374025de80df21224006493a8491d31c5480274",
+      "bytes": 468886
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/integrated-six-rally-beech-dock-house-pursuit-prep/expected-source-files.json",
+      "sha256": "1b460357d504da7f908a611420e850134d04027e34d7f732d2dbb2b9f544ecfb",
+      "bytes": 319705
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/integrated-six-rally-beech-dock-house-pursuit-prep/frontier_r301_six_native_hud.gd.patch",
+      "sha256": "c086cf5c7579dbcc8956ed2b4e89dd2eef837563fecbffaee759a01683dde5a8",
+      "bytes": 15239
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/integrated-six-rally-beech-dock-house-pursuit-prep/frontier_r341_six_house_thatch.gd.patch",
+      "sha256": "34af525eee554b9b10d9491fe627cc15885ea3b5d71534841cdc6daf6dc6f9bb",
+      "bytes": 7247
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/integrated-six-rally-beech-dock-house-pursuit-prep/frontier_v15_civic_crossroads_product_preview_view.gd.patch",
+      "sha256": "429cba52293c9f0940e1e44775fe060440511457d235891243ce37dc45576d0f",
+      "bytes": 1162
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/integrated-six-rally-beech-dock-house-pursuit-prep/frontier_v45_civic_parallel_fronts_match_candidate.gd.patch",
+      "sha256": "575269af672cd9a2348b5728ebfefa95a218e4d37597ba21f3934d9f5ea3fa9c",
+      "bytes": 4268
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/integrated-six-rally-beech-dock-house-pursuit-prep/materialize.py",
+      "sha256": "85d1357181e74302bd1f9a37d2f78f74f5ffab119dbfbde0da73aee235df8516",
+      "bytes": 14868
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/integrated-six-rally-beech-dock-house-pursuit-prep/source-receipt.json",
+      "sha256": "6df2df785ff35e7e5b73f6a10ea89d05a20beb0629c0163065610e84010e1d73",
+      "bytes": 24340
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-barracks-hud-witness-prep/README.md",
+      "sha256": "0947568f1a9a966d131209c81ee45398ac9090116cd0790f42ccc842eaedbf43",
+      "bytes": 806
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-barracks-hud-witness-prep/capture_once.py",
+      "sha256": "35153237b19fea620ce88cc2a29a90f460040f3f12cbde5fb48340781a132eee",
+      "bytes": 77816
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-barracks-hud-witness-prep/compact.js",
+      "sha256": "ad04fc6a81a76e9b156764f00d312d5ef1797928a0caefaaac51dd7f4244fce3",
+      "bytes": 5419
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-barracks-hud-witness-prep/crop_compare.py",
+      "sha256": "967ae91897078b36491194c5057b0bfdf7aed856bf1d46430157e22b8af2ae08",
+      "bytes": 2850
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-barracks-hud-witness-prep/native-source-semantics.json",
+      "sha256": "105caaccd62546ea81ea47a0d3228706058377b629c2f996c20fa998f8544282",
+      "bytes": 4794
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-barracks-hud-witness-prep/observe.js",
+      "sha256": "2db6b1ee566b3b624c5317b4ec6e3e17bdd9dd05ae700f3e590ebc912f7c0ec3",
+      "bytes": 5088
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-barracks-hud-witness-prep/proof-gates.mjs",
+      "sha256": "07a465513ea292474831bd2a2ae69655aa6dca33a0600ef4a377cadfa8a9a27c",
+      "bytes": 4112
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-barracks-hud-witness-prep/seal_witness_pins.py",
+      "sha256": "aacf6872310abef1c7a770ae07392ed0b96feefa4a22272ad0372eee4ea23446",
+      "bytes": 6604
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-barracks-hud-witness-prep/source-receipt.json",
+      "sha256": "0e8988104c898eff65393d60e081bd1feadde184904264a31add12b3e355a302",
+      "bytes": 1809
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-barracks-hud-witness-prep/title_compare.py",
+      "sha256": "d950f112981ddae243095aab5a1932dd089a75ce01f8c14006840bf634fecd54",
+      "bytes": 1739
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-barracks-hud-witness-prep/webgl-actual-target-witness.js",
+      "sha256": "e230a750545d50f804c0c08c48dae18e63f53ac679df7dd263bbbf246b6337fe",
+      "bytes": 4700
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-barracks-hud-witness-prep/witness-from-spent-r341.patch",
+      "sha256": "fb013587e7fe6cab4a3dc83a9c0bc214dcb914ff76528d888b86d8c9237ef454",
+      "bytes": 16941
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-house-roof-witness-prep/README.md",
+      "sha256": "9d1ea877710575f5b87e128469a6bc5d297623ed6a36bd314cab86a44c49665f",
+      "bytes": 877
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-house-roof-witness-prep/capture_once.py",
+      "sha256": "24d7ef6e87118dcf6f92f92329e5e6b9af98ca697d7447a6e4fcc93930a802a7",
+      "bytes": 76126
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-house-roof-witness-prep/compact.js",
+      "sha256": "57795a561abaaf8e081e697c2b5dea84b9f1ce54c6695c4d1dccbe4989ec062d",
+      "bytes": 4675
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-house-roof-witness-prep/crop_compare.py",
+      "sha256": "967ae91897078b36491194c5057b0bfdf7aed856bf1d46430157e22b8af2ae08",
+      "bytes": 2850
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-house-roof-witness-prep/native-source-semantics.json",
+      "sha256": "105caaccd62546ea81ea47a0d3228706058377b629c2f996c20fa998f8544282",
+      "bytes": 4794
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-house-roof-witness-prep/observe.js",
+      "sha256": "655fa104ca4c293410d95624dcbab4aadb4823f5b9f1a34054bb84f910b6f967",
+      "bytes": 3189
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-house-roof-witness-prep/proof-gates.mjs",
+      "sha256": "07a465513ea292474831bd2a2ae69655aa6dca33a0600ef4a377cadfa8a9a27c",
+      "bytes": 4112
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-house-roof-witness-prep/roof_crop_compare.py",
+      "sha256": "b272092d14d0d973fd7dae0ffb8cd0367d1e6bc9feafd43fd0d7d1fff88df8ee",
+      "bytes": 2824
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-house-roof-witness-prep/seal_witness_pins.py",
+      "sha256": "aacf6872310abef1c7a770ae07392ed0b96feefa4a22272ad0372eee4ea23446",
+      "bytes": 6604
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-house-roof-witness-prep/source-receipt.json",
+      "sha256": "4d4b16d0ea46c19c458bb339547c3a375a97c3d6b50981c8870b40f2daa1cdc5",
+      "bytes": 1894
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-house-roof-witness-prep/title_compare.py",
+      "sha256": "d950f112981ddae243095aab5a1932dd089a75ce01f8c14006840bf634fecd54",
+      "bytes": 1739
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-house-roof-witness-prep/webgl-actual-target-witness.js",
+      "sha256": "e230a750545d50f804c0c08c48dae18e63f53ac679df7dd263bbbf246b6337fe",
+      "bytes": 4700
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/next-six-house-roof-witness-prep/witness-from-spent-r341.patch",
+      "sha256": "4f49972c2fdfad9a6356d49125076c2a95fdd13905746a695881198fde716d09",
+      "bytes": 45687
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/split-private-six-web-prep/frozen-pins.json",
+      "sha256": "d271a0fe96fb33d12892dd7230eeccfad765f66af446bf610eb92849d2a9eb2d",
+      "bytes": 12780
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/split-private-six-web-prep/host.template.mjs",
+      "sha256": "e29c25fa38d8ca26c0bdd8158236db6b7de8637a2905d5cd3e9a2b674e3eddf2",
+      "bytes": 25921
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/split-private-six-web-prep/native-only-boot.template.mjs",
+      "sha256": "4a4ebaa34548fe4cd02cc518296464e162bd4f6d35fce3698404f6ded31fd7b9",
+      "bytes": 7490
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/split-private-six-web-prep/pine-regeneration-receipt.json",
+      "sha256": "775ea79feaf846dbfbd90de0c54dce6f03b071eae6f6992b9dd2ec1e43826218",
+      "bytes": 1001
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/split-private-six-web-prep/proof_r94_art_clarity.gd",
+      "sha256": "855a45205dbdf24d89c8ee6005533a3499deb0fe9c908764723208f3a28aa04f",
+      "bytes": 2844
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/split-private-six-web-prep/r161-canvas-budget.mjs",
+      "sha256": "99d2f6d1af1efbf50d8b9b44ef03fbc3064f16e54a4e545aab963c001c3ba454",
+      "bytes": 3994
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/split-private-six-web-prep/r65-frame-attest.mjs",
+      "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf",
+      "bytes": 2736
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/split-private-six-web-prep/receipt.json",
+      "sha256": "a48ddfbffd17d0bb1281a8cc85c8f9a277412c0095e4c0c49a05ea0df30a5792",
+      "bytes": 9686
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/split-private-six-web-prep/recipe.py",
+      "sha256": "4b1e51312dbf21f75aaf83c928a527a76fa88b58faac37d7274b6f45fe6e3e8e",
+      "bytes": 78113
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/split-private-six-web-prep/source-only-audit.json",
+      "sha256": "b986525a2f1a127af17d8af4509075cfe80769a69ca8ebf3fd61a8d9c5302ede",
+      "bytes": 118812
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/split-private-six-web-prep/source-only-packing-plan.json",
+      "sha256": "34a658d94209f36cf3efb10a97bec4daeee4fcbbe3aafff7f041bf70085919b8",
+      "bytes": 5914
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/split-private-six-web-prep/source_only_audit.py",
+      "sha256": "563c7d0f3277f8cb9f128a4e8d894f9051ced7cd3bdcf274fc6a27738745cfb1",
+      "bytes": 9434
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r342/split-private-six-web-prep/wait-current-four-native-aim-r90.mjs",
+      "sha256": "fedeed74bf14d92be6f9be7fe1df1c41576665faef60706d165fd5263a5f950f",
+      "bytes": 3612
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/on-r342-exact-pine-prep/expected-full-files.json",
+      "sha256": "650db1aa64ef1c642bbc6cd806450c9b068373c7aed451c10a2782f2176b7167",
+      "bytes": 469219
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/on-r342-exact-pine-prep/expected-source-files.json",
+      "sha256": "018c5e0ac81b79ae489a482391451c4e0cf1fd7b8a811d2f58fd4762319e332b",
+      "bytes": 320038
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/on-r342-exact-pine-prep/rebase.py",
+      "sha256": "63e84f1f2039cff35a76dba2d823d32638d3272af039d1e0289200638fdeb61c",
+      "bytes": 5087
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/on-r342-exact-pine-prep/source-receipt.json",
+      "sha256": "73f571ad12f539c2622024e8f7b312982dad6931e7b37105162171e858729bbb",
+      "bytes": 3956
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/r218-r342-minimal-cold-save-prep/README.md",
+      "sha256": "94427530f91f9c5467e3cdf1583f6b9b78fc29679fd5602a103d3849247252ca",
+      "bytes": 3293
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/r218-r342-minimal-cold-save-prep/compose.py",
+      "sha256": "1c2d39a28e9c9273f1f7f6e3260b8892489d45111214a23d36df80ce860f38d6",
+      "bytes": 5696
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/r218-r342-minimal-cold-save-prep/four-wire-rebase.patch",
+      "sha256": "40b7bfa59bd8c2135ee76fa4028b091b6ac1d8436ca06a4cf15fc9338e230883",
+      "bytes": 3700
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/r218-r342-minimal-cold-save-prep/frontier_r218_actor_site_snapshot.gd",
+      "sha256": "2ccec8f962d3639edc04657e04340ba54829d0f897dfb05340b5846c5d164549",
+      "bytes": 13972
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/r218-r342-minimal-cold-save-prep/frontier_r218_ai_fog_view_snapshot.gd",
+      "sha256": "b33cd246c2db9b8a70bb4f41a949e14c89b2c6803df2656ff93263de1fb3a8c7",
+      "bytes": 32031
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/r218-r342-minimal-cold-save-prep/frontier_r218_full_session_stage.gd",
+      "sha256": "0c109487a9f975c89fc280d085a4cbfe9f454d1eb04c9742a7a5283c6ff5a2f4",
+      "bytes": 21440
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/r218-r342-minimal-cold-save-prep/frontier_r218_geometry_stock_snapshot.gd",
+      "sha256": "3d1b2b9e648d44c7dce87765d0ccd7cb51ee96a67fb785d902c4181c58c3c63c",
+      "bytes": 13695
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/r218-r342-minimal-cold-save-prep/minimal-authority-manifest.json",
+      "sha256": "cf27ba8012384b13c7f613997c7e0681aeca008163a99d97645c5bfecbecd2ca",
+      "bytes": 12314
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/r218-r342-minimal-cold-save-prep/project.godot.private-template",
+      "sha256": "3715d97536d70f4042c0c98fa27045c6ded367eced6e80a16541f9cba69c0974",
+      "bytes": 238
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/r218-r342-minimal-cold-save-prep/proof_r343_detached_cold.gd",
+      "sha256": "b90ede8c1a94db5ccf09f7310652ed65ddc08985e4a712cc909b865570c79d7e",
+      "bytes": 12472
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/r218-r342-minimal-cold-save-prep/qualify.py",
+      "sha256": "cf84c44f68d240e9165a3a37381ce7f46d656b14ce88dd26ffdd0a34297cbebd",
+      "bytes": 9299
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/r218-r342-minimal-cold-save-prep/sandbox_exec.py",
+      "sha256": "139255161a5e02f9e03afd29833ead1639f104e0a6d6a8fcc8bafe0433c20de6",
+      "bytes": 6612
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/r218-r342-minimal-cold-save-prep/source-receipt.json",
+      "sha256": "97e235506a018d4201b2b7cecaeab80c5175d3aac898255022c20758e463be3c",
+      "bytes": 3179
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/six-pine-non-emissive-fallback-prep/actual-opening-pixel-and-light-evidence.json",
+      "sha256": "3eb0c10be474febc3a976d8e0a6504f52c3db217573fd1e804b527c083610676",
+      "bytes": 3929
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/six-pine-non-emissive-fallback-prep/compose.py",
+      "sha256": "6b4ce4e3ef4082f96b702d4cdc0024110ea3ec8a2e2f052752be3773c1e635b7",
+      "bytes": 16376
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/six-pine-non-emissive-fallback-prep/expected-full-files.json",
+      "sha256": "f762d877db99b64d770d733c37f59dedfc7c214ce71ac9843f186f3188a98e43",
+      "bytes": 468565
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/six-pine-non-emissive-fallback-prep/expected-source-files.json",
+      "sha256": "92b4d54cd02908c85b5ca2ac4a5e6eb52c2b40d4adfcdff01d581fcf22989397",
+      "bytes": 319384
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/six-pine-non-emissive-fallback-prep/r343-forward.patch",
+      "sha256": "f6df980840985fe9b733a47614fda3ee68be1ca7b8fcc3f5705f39c6617f35b6",
+      "bytes": 6896
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/six-pine-non-emissive-fallback-prep/r343-inverse.patch",
+      "sha256": "579deba7a422865ac8d11e079239bb683ed84e31648c2510ae517b820fefab41",
+      "bytes": 6896
+    },
+    {
+      "path": "source-batch/compatibility-expansion-r343/six-pine-non-emissive-fallback-prep/source-receipt.json",
+      "sha256": "1433287addb2284592be435545be3885df8abbb81cb2a93dfad2489acff79b2b",
+      "bytes": 5032
+    },
+    {
+      "path": "tree-groups/group-01.json",
+      "sha256": "26717c410e14876468eab07487fc906cbd5740b96e042e34980e332fa0d8d03d",
+      "bytes": 242366
+    },
+    {
+      "path": "tree-groups/group-02.json",
+      "sha256": "04f8e973bea788264dd841443e35524f6d1e9f87f43c530a2400a455a6bce14f",
+      "bytes": 687008
+    },
+    {
+      "path": "tree-groups/group-03.json",
+      "sha256": "d2d6810cdd319214553144ee37b8b60741df5c4856364d7df9673da22c4d4d2c",
+      "bytes": 475663
+    },
+    {
+      "path": "tree-groups/group-04.json",
+      "sha256": "b993b79d652edf943e1bb27428d9b8538b122eefabe6d2981b237637189a14d8",
+      "bytes": 486362
+    },
+    {
+      "path": "tree-groups/group-05.json",
+      "sha256": "f7f415277a4371b4a5db56b4cc10e5fc2d282cfa1901021e6c564ec14b09d19d",
+      "bytes": 419236
+    },
+    {
+      "path": "tree-groups/group-06.json",
+      "sha256": "49dd81487f6aceb0834314c594c1b6598e0bcaa92a83ff55a56e4b88b082452b",
+      "bytes": 486362
+    },
+    {
+      "path": "tree-groups/group-07.json",
+      "sha256": "e309924b10414947ad83580ff85dbac57e283140d059d690245a8bd824f25567",
+      "bytes": 387746
+    },
+    {
+      "path": "tree-groups/group-08.json",
+      "sha256": "ba46417a3dfe52570d2ef6543f9d4c97f3e70de69714677c331ede165d93e219",
+      "bytes": 486690
+    },
+    {
+      "path": "tree-groups/group-09.json",
+      "sha256": "3b91006dbcb813977c9fdd77b1768c07b2dafd0f0cf64dcfcb964f860acaa674",
+      "bytes": 535565
+    },
+    {
+      "path": "tree-groups/group-10.json",
+      "sha256": "c6b4871fff7e5247611bffb59eed7439b12b63476f3e5231f9efade39075e1f4",
+      "bytes": 486708
+    },
+    {
+      "path": "tree-groups/group-11.json",
+      "sha256": "c433d3bb913c51b96026351342edb5facb52645fee9b3574b9c289b800eb9935",
+      "bytes": 532119
+    },
+    {
+      "path": "tree-groups/group-12.json",
+      "sha256": "14125a1a440f9e310a99398edf2ee467395f68b0278c7e21d32ab7968251831c",
+      "bytes": 486707
+    },
+    {
+      "path": "tree-groups/group-13.json",
+      "sha256": "57466d689a33528568bd48c4d0f502a394964d22d5021e93c158580fa0650129",
+      "bytes": 392733
+    },
+    {
+      "path": "tree-groups/group-14.json",
+      "sha256": "2bb3a0f22f80f47a417b5b28b59a75b32ff6e06c2823acfa61ea7c2ddfc16f21",
+      "bytes": 611975
+    },
+    {
+      "path": "tree-groups/group-15.json",
+      "sha256": "d0d3200359c99ceb567e08da9fd05784411538ccc50957092c1de1cfd4d5eb19",
+      "bytes": 486473
+    },
+    {
+      "path": "tree-groups/group-16.json",
+      "sha256": "bcdb0915f522c9680d0801ef31ba72d071c7a81d05dae69f1dac66749bdeffe7",
+      "bytes": 437663
+    },
+    {
+      "path": "tree-groups/group-17.json",
+      "sha256": "9353699dd80c1b5b4505838236877841d4032444ac03cf92195c7573a1f7baaa",
+      "bytes": 486575
+    },
+    {
+      "path": "tree-groups/group-18.json",
+      "sha256": "5c8fd5a2a498060d57202eb237d74e8773f88fba3612ff651d566acdf2595c26",
+      "bytes": 631103
+    },
+    {
+      "path": "tree-groups/group-19.json",
+      "sha256": "87dfc20fa87f6ecdea8e55068f86afaf43b28e50f021c5e31080d6e25ec9ff1f",
+      "bytes": 486833
+    },
+    {
+      "path": "tree-groups/group-20.json",
+      "sha256": "6cc29280b4f36231794218549f70ff0b114e5bcd24407c81096ff6ab3c584cb3",
+      "bytes": 648494
+    },
+    {
+      "path": "tree-groups/group-21.json",
+      "sha256": "23a1e19bdc4ac200abfd59d440b2214493e395b94d4093f4b696e30fc16c6078",
+      "bytes": 347691
+    },
+    {
+      "path": "tree-groups/group-22.json",
+      "sha256": "cd801e7d3d2141049d69c97f6641fee1faf1566c2f00a1e70fdf2722b9d584a0",
+      "bytes": 487143
+    },
+    {
+      "path": "tree-groups/group-23.json",
+      "sha256": "825ef04634434dd36a336fce0c560f35071a7bd26e049845d79a61719c6cf4a3",
+      "bytes": 510799
+    },
+    {
+      "path": "tree-groups/group-24.json",
+      "sha256": "80a53e5fb0d91cfa5d9a6fc6ae42b35f497404edb5c2878ffca995e23826a0a1",
+      "bytes": 486471
+    },
+    {
+      "path": "tree-groups/group-25.json",
+      "sha256": "1596f2ed340faf70431d7ca00461d97ce5076fc6e3d1d3aa2ed24a2f2d24a7fe",
+      "bytes": 352652
+    }
+  ],
+  "exact_source_blob_verification": true,
+  "all_group_bytes_reconstructed": true,
+  "retired": true,
+  "actual_free_before_bytes": 248668160,
+  "actual_free_after_bytes": 272977920,
+  "actual_freed_bytes": 24309760
+}

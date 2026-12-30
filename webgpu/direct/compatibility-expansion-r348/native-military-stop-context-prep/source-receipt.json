@@ -1,0 +1,54 @@
+{
+  "schema": "vc-r348-native-military-stop-context-source/1",
+  "state": "SOURCE_ONLY",
+  "parent": "Exact imported R342 shared source; R346 same three edited file bytes independently verified.",
+  "actual_r342_import_receipt_sha256": "0758fdf09de10c49ebfabcff9428835259b313daf517cf8f1444880ac9a721b0",
+  "actual_r346_import_receipt_sha256": "7930706671769f84317e937cce53907e6f75030fd6aacf08637e70877b78d415",
+  "base_source_pins": {
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+    "frontier_grand_controls.gd": "1b4e2c7f6a012e4ec2262b733b35bfec0a9d5c6e04d51761d8a3b525dabb27cf",
+    "frontier_v9_pocket_console_restore_base.gd": "37291996f31a2f4933cecb6b81b6a54f9f07d687f522886ccf2ff6d73a832917",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r62_duel_art_scope.gd": "1453a10075d9995df3777854bc7178b5f264f7dbf389b28e6f2c95db32d2f011",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "3183219a9d43c1bb0f05125e96a5227c793371881e59043dcdcd6450a76e2854",
+    "frontier_r49_timber_native_traffic_candidate.gd": "5aacb7eb49b4c88c3bd7bebbbb5756077e69ecdf18eda968d533d50c706faa50",
+    "frontier_v17_civic_crossroads_timber_match.gd": "d2c4c6708c9ee0785a666ae00412c008ae29798a8cebe0b243dcfee0a68797bf",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "142033f53037a401de5ebf0cad6ced94668931b8351acbb34cb9e393bef6ac35",
+    "frontier_compact_storehouse_match.gd": "a76c9cedde3eca5092a9a1ffbab246436b6e0814d025b0e981ec5d3dcefa4a90"
+  },
+  "r346_overlap_pins": {
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+    "frontier_grand_controls.gd": "1b4e2c7f6a012e4ec2262b733b35bfec0a9d5c6e04d51761d8a3b525dabb27cf"
+  },
+  "candidate_pins": {
+    "frontier_team_match.gd": "8e79fb35a725cadc535e8bfacba4b6ee136127f9e116cde9bf956434c344409e",
+    "frontier_team_view.gd": "c9efb38c7c0a14a07efcd9886fd2f3f81363f298275eb58cfb09c1d268b39ec3",
+    "frontier_grand_controls.gd": "ed748357bac2f5148c34c4fad652528c0b69037fdd50ee7e49316463d44273a8"
+  },
+  "patch_sha256": "a3dc277fc8df0b0d32f01dc6b7c0a60d89336d63a2c0739d242e955650bdaef9",
+  "changed_files": 3,
+  "added_files": 0,
+  "new_uid_required": false,
+  "static_patch_dry_run": "PASS exact imported R342 and R346, all 3 paths; no actual source mutation.",
+  "actual_parse": false,
+  "actual_import": false,
+  "actual_native_runtime": false,
+  "actual_browser_runtime": false,
+  "actual_phone": false,
+  "actual_screenshot": false,
+  "confirmed_existing_gaps": [
+    "Existing Age II / guild progression already authoritative and exposed by GrandControls; 4P paid infantry/cavalry production research exists R76. This lane does not duplicate or claim new tech.",
+    "Native base model has no explicit player military stop-order command. UI selected military reused unrelated building/production/civic cards; ordinary context order retracts whole tray, so no immediate stop."
+  ],
+  "source_change": [
+    "Exact native product 2/4/6 (R62 duel, R51 spacing, R46 R218) only. View matches existing R334 route identity, active exact scene, processing, modal/pending/rally/retreat absence, actual rendered own actor + current native and view sight; web six exact existing R272 route gate. Complete pure military selection 1–64, duplicate/foreign/worker/mixed/unknown selection rejected.",
+    "Real native stop model checks exact match script and per-mode identity/geometry/roster/satellite/throughput/current seat0 and all selected live owned troop IDs before mutation. Active move/attack only; already idle untouched. Each accepted actor uses ordinary _keep_path({goal:actual_pos,cells:[]}) new-order install to detach own march and clear native R49 traffic state, then existing idle/empty attack/job=-1. No teleport, new stance or automatic attack.",
+    "One actual compact command Button R348MilitaryStop, native order_button existing pressed->command route, true stop icon and active count, disabled when all idle. Pure military context hides irrelevant building/training/category controls, retains existing GrandControls committed hire/age progress and native manual retract/reopen. Stop stays immediately reachable after actual movement/attack rather than retraction.",
+    "No new persistent model/save field, paid cost/change/refund, HP/cooldown change, bank/fog/counter/AI rewrite or alteration to issued training queues, rally sites, other actors. Existing ordinary movement/attack/gather/build/training APIs unchanged."
+  ],
+  "scope_constraints": "No mixed worker stop yet; no automatic hold-position attacks, stance or defensive AI. User must issue ordinary new tap movement/attack after Stop. 2/4/6 layout and 44 CSS geometry require future actual capture, not claimed.",
+  "future_witness": "Use one actual active private native 2/4/6 route selected spear/bow (e.g. existing starting units). Real map tap while selecting troop then actual button pressed, verify same troop current cell, original HP/cooldown/no bank or queue change, path=[],goal=pos,mode=idle,attack={},selected unchanged and no further movement from old order. Verify new ordinary ground/attack still works; mixed worker shows no stop. Same camera actual screenshots of selected move/Stop UI. No fake proof."
+}

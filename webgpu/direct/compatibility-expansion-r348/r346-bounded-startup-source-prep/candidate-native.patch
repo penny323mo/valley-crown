@@ -1,0 +1,138 @@
+--- a/frontier_r46_parallel_fronts_view.gd
++++ b/frontier_r46_parallel_fronts_view.gd
+@@ -565,8 +565,12 @@
+ 	var routed_web:bool=_r272_routed_variant()
+ 	# No unadmitted standalone/direct six Web start or fallback to R102.
+ 	if OS.has_feature("web") and not routed_web:return false
++	var r348_begin:int=Time.get_ticks_usec() if routed_web else -1
++	var r348_marks:Dictionary={}
+ 	var r:=ParallelEntry.start(ParallelScope.R218_PRESET if (_r218_direct_variant() or routed_web) else ParallelScope.PRESET,count,session_seed)
++	if r348_begin>=0:r348_marks["actual_model_and_ai_ready_return"]=Time.get_ticks_usec()-r348_begin
+ 	last_start={"entry":r.get("ok",false),"error":r.get("error",""),"controller":ParallelScope.controller(r.get("model"),r.get("bot")),"precinct":Precinct.ready(),"grand_controls":GrandControls.assets_ready(),"storehouse":StorehouseArt.prepare()}
++	if r348_begin>=0:r348_marks["required_art_and_controller_checks_return"]=Time.get_ticks_usec()-r348_begin
+ 	if not last_start.entry or not last_start.controller or not last_start.precinct or not last_start.grand_controls or not last_start.storehouse:
+ 		if is_instance_valid(lab_status):lab_status.text="六人地圖未能建立｜未修改存檔"
+ 		return false
+@@ -575,7 +579,9 @@
+ 	sim=r.model;session_seed=r.seed;lab_count=6;lab_wide=true;lab_ready=true;lab_error="";realm_difficulty="normal"
+ 	# Build real view with old controller selection and old save UI disabled.
+ 	enable_bots=false
++	if r348_begin>=0:r348_marks["world_rebuild_begin"]=Time.get_ticks_usec()-r348_begin
+ 	var ok:=rebuild_map_view("grand_estates_realm","stronghold")
++	if r348_begin>=0:r348_marks["world_rebuild_return"]=Time.get_ticks_usec()-r348_begin
+ 	last_start["rebuild"]=ok
+ 	if not ok:
+ 		_show_lab_menu();lab_status.text="未能重建六人戰場";return false
+@@ -587,22 +593,31 @@
+ 	if not last_start.pause_mount or not last_start.bound_controller or not last_start.view_scope or not last_start.no_legacy_save_button:
+ 		_show_lab_menu();lab_status.text="未能建立獨立六人控制器";return false
+ 	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="平行前線｜本次不儲存"
++	if r348_begin>=0:r348_marks["pause_and_controller_checks_return"]=Time.get_ticks_usec()-r348_begin
+ 	# Reuse existing native field-console hierarchy only after six route
+ 	# controller + real no-save pause UI are bound. Old UI survives HOLD.
+ 	if sim.r218_identity():
+ 		r301_battle_hud=R301HUD.new()
+ 		if not r301_battle_hud.mount(self):r301_battle_hud=null
+ 		last_start["r301_native_hud_mounted"]=r301_battle_hud!=null
++	if r348_begin>=0:r348_marks["native_hud_mount_return"]=Time.get_ticks_usec()-r348_begin
+ 	# Apply one actual native camera plan before first process tick.
+ 	r86_tactical_camera_receipt=R86TacticalCamera.apply(self,true)
++	if r348_begin>=0:r348_marks["native_camera_apply_return"]=Time.get_ticks_usec()-r348_begin
+ 	r142_ground.bind(self)
++	if r348_begin>=0:r348_marks["native_ground_bind_return"]=Time.get_ticks_usec()-r348_begin
+ 	r142_keep.bind(self)
++	if r348_begin>=0:r348_marks["native_keep_bind_return"]=Time.get_ticks_usec()-r348_begin
+ 	_r142_light_apply_lighting()
++	if r348_begin>=0:r348_marks["native_lighting_apply_return"]=Time.get_ticks_usec()-r348_begin
+ 	if routed_web:
+ 		# Router must confirm the actual alternate model, six keeps,
+ 		# native five AIs, fog and no-save UI before the game clock/input.
+ 		if not _r272_hold_web_route():
+ 			_show_lab_menu();lab_status.text="六人戰場輸入保護未能建立";return false
++		if r348_begin>=0:
++			r348_marks["exact_web_hold_ready_return"]=Time.get_ticks_usec()-r348_begin
++			last_start["r348_startup_view"]={"schema":"vc-r348-native-six-view-startup/1","actual_relative_usec":r348_marks,"actual_model_instance":str(sim.get_instance_id()),"actual_authority_unchanged":true}
+ 		return true
+ 	set_process(true)
+ 	return true
+--- a/frontier_r121_native_match_router.gd
++++ b/frontier_r121_native_match_router.gd
+@@ -25,6 +25,12 @@
+ var current_count:=4
+ var actual_source_view_id:=0
+ var r122_route_epoch:=0
++# R348: six private route startup timestamps only; do not alter scheduling gates.
++var r348_route_startup:Dictionary={}
++func _r348_route_mark(key:String)->void:
++	if r348_route_startup.is_empty():return
++	var marks:Dictionary=r348_route_startup["marks_usec"]
++	if not marks.has(key):marks[key]=Time.get_ticks_usec()-int(r348_route_startup["begin_usec"])
+ 
+ func r272_private_six_requested()->bool:
+ 	return OS.has_feature("web") and r272_web_admission_ready and R272_WEB_ARG in OS.get_cmdline_user_args()
+@@ -60,6 +66,10 @@
+ 	pending=true
+ 	r272_pending_count=count
+ 	actual_source_view_id=from_view.get_instance_id()
++	r348_route_startup={}
++	if OS.has_feature("web") and count==6 and r272_private_six_requested():
++		r348_route_startup={"schema":"vc-r348-six-startup-route-observation/1","begin_usec":Time.get_ticks_usec(),"marks_usec":{},"actual_authority_unchanged":true}
++		_r348_route_mark("accepted_mode_callback")
+ 	for control:Node in from_view.lab_menu.find_children("*","Button",true,false):
+ 		(control as Button).disabled=true
+ 	_switch_mode.call_deferred(count,actual_source_view_id)
+@@ -68,6 +78,7 @@
+ func _switch_mode(count:int,source_id:int):
+ 	var tree:=get_tree()
+ 	await tree.process_frame # native button release/mouse-emulation boundary
++	_r348_route_mark("button_release_boundary")
+ 	var current:Node=tree.current_scene
+ 	if not pending or r272_pending_count!=count or source_id!=actual_source_view_id or not _admitted(count) or not _current_hub(current) or current.get_instance_id()!=source_id:
+ 		pending=false;r272_pending_count=0
+@@ -76,12 +87,15 @@
+ 	var row:Dictionary=_mode_row(count)
+ 	# change_scene_to_file guarantees old viewport/bridge/timer teardown;
+ 	# no simultaneous full battle worlds or renderer/input ownership.
++	_r348_route_mark("change_scene_begin")
+ 	var err:=tree.change_scene_to_file(row.scene)
++	_r348_route_mark("change_scene_call_return")
+ 	if err!=OK:
+ 		pending=false;r272_pending_count=0
+ 		if _current_hub(current):_unlock_failed_hub(current,"戰場未能載入")
+ 		return
+ 	await tree.scene_changed
++	_r348_route_mark("exact_scene_changed")
+ 	_clear_route_observations(count)
+ 	var v:Node=tree.current_scene
+ 	if not pending or not _exact_view(v,row) or not v.title_active or v.transition_pending:
+@@ -89,11 +103,14 @@
+ 		return
+ 	# Only exact native route's own entry method creates model, binds AI,
+ 	# constructs fog/UI, and starts simulation; never manufacture success.
++	_r348_route_mark("request_lab_new_begin")
+ 	v.request_lab_new(count,true)
++	_r348_route_mark("request_lab_new_return")
+ 	for frame:int in range(120):
+ 		await tree.process_frame
+ 		if not _exact_view(v,row):break
+ 		if _actual_match(v,row):
++			_r348_route_mark("actual_match_gate_passed")
+ 			current_count=count
+ 			pending=false
+ 			r272_pending_count=0
+@@ -104,6 +121,7 @@
+ 				pending=true
+ 				await _return_hub("六人戰場未能解除輸入保護")
+ 				return
++			_r348_route_mark("native_input_release_confirmed")
+ 			_publish_route_observation(count,true)
+ 			return
+ 		if frame>3 and v.title_active and not v.lab_new_pending and not v.transition_pending:break
+@@ -349,5 +367,7 @@
+ 		elif not pending and current_count==4 and _exact_view(v,MODES[4]) and not v.title_active:
+ 			result["state"]="four_native_unchanged"
+ 	if six_live:
++		if not r348_route_startup.is_empty() and r348_route_startup["marks_usec"].has("native_input_release_confirmed"):
++			result["r348_startup_route"]={"schema":r348_route_startup["schema"],"actual_relative_usec":r348_route_startup["marks_usec"].duplicate(),"actual_model_instance":str(v.sim.get_instance_id()),"actual_route_epoch":r122_route_epoch,"actual_authority_unchanged":true}
+ 		result["r328_current_route_observation"]={"actual_exact_six_frame_callback":from_six_frame,"actual_native_sample_started_ms":result.native_observed_ms,"actual_native_sample_finished_ms":Time.get_ticks_msec(),"native_publication_minimum_interval_ms":R328_SIX_ROUTE_INTERVAL_MS,"actual_no_cached_timestamp_refresh":true}
+ 	JavaScriptBridge.eval("window.ValleyCrownR222NativeRoute=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)

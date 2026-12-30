@@ -1,0 +1,76 @@
+--- a/frontier_r158_native_title_modes.gd
++++ b/frontier_r158_native_title_modes.gd
+@@ -142,6 +142,22 @@
+ 	l.clip_text=true;l.mouse_filter=Control.MOUSE_FILTER_IGNORE;l.add_theme_color_override("font_color",color);host.add_child(l)
+ 	return l
+ 
++# This label reports the existing capability, never implies a slot exists.
++func _r345_save_indicator(count:int)->String:
++	if count!=4:return "不儲存"
++	var t=_title()
++	if is_instance_valid(t) and t.r148_feature():return "核驗續玩"
++	return "手動存檔"
++
++func _r345_idle_status(count:int)->String:
++	if count!=4:return "本局不設存檔 · 返回主選單即結束"
++	var t=_title()
++	if is_instance_valid(t) and t.r148_feature():return "暫停時手動存檔 · 核驗後續玩"
++	return "暫停時手動存檔 · 暫未開放續玩"
++
++func _r345_is_idle(text:String)->bool:
++	return text in ["新戰局 · 不沿用舊存檔","本局不設存檔 · 返回主選單即結束","暫停時手動存檔 · 核驗後續玩","暫停時手動存檔 · 暫未開放續玩"]
++
+ func _r306_mount_cards(t):
+ 	var map_data:=_r306_map_data()
+ 	for count:int in [2,4,6]:
+@@ -167,14 +183,14 @@
+ 		card.add_child(atlas);r306_atlas[count]=atlas
+ 		var name:String="雙人木材前線" if count==2 else ("四人木材前線" if count==4 else ("均衡鐵礦前線" if rows.has(6) and rows[6].geometry=="v218_parallel_fronts_equal_service_geometry_v1" else "六人平行前線"))
+ 		var spec:String=("%d 格 · %d 名電腦"%[rows[count].width,count-1]) if rows.has(count) else "未開放"
+-		var save:String="手動存檔" if count==4 else "不儲存"
++		var save:String=_r345_save_indicator(count)
+ 		var state:String="未開放" if not rows.has(count) else ("已選" if count==chosen else "可開始")
+ 		r306_card_labels[count]=[_r306_label(t,card,EXPECTED[count].label,Color("#f3dfae")),_r306_label(t,card,name,Color("#e0e6d6")),_r306_label(t,card,spec,Color("#bdc6af")),_r306_label(t,card,save+" · "+state if rows.has(count) else state,Color("#d3b77a")),_r306_label(t,card,"主城與據點示意" if count==6 and r306_map_source_authenticated else "隊伍編制示意",Color("#b3c0ab"))]
+ 
+ func _r306_refresh_cards():
+ 	for count:int in r306_card_labels:
+ 		var labels:Array=r306_card_labels[count]
+-		labels[3].text=(("手動存檔" if count==4 else "不儲存")+" · "+("已選" if count==chosen else "可開始")) if rows.has(count) else "未開放"
++		labels[3].text=(_r345_save_indicator(count)+" · "+("已選" if count==chosen else "可開始")) if rows.has(count) else "未開放"
+ 		labels[0].add_theme_color_override("font_color",Color("#ffe2a0") if count==chosen else Color("#ddd4b4"))
+ 
+ func r306_layout_spec(width:float,height:float,minimum:float,gap:float)->Dictionary:
+@@ -420,6 +436,7 @@
+ 		return
+ 	chosen=n
+ 	_update_copy()
++	_title().lab_status.text=_r345_idle_status(n)
+ 
+ func _update_copy():
+ 	var t=_title()
+@@ -434,11 +451,13 @@
+ 	t.title_new.text="開始 "+label
+ 	var six_name:String="均衡鐵礦前線（私人）" if chosen==6 and rows[chosen].geometry=="v218_parallel_fronts_equal_service_geometry_v1" else "平行前線"
+ 	t.mode_name.text=(six_name if chosen==6 else "木材前線")+"  ·  "+label
+-	t.mode_meta.text=("%d 格 · %d 名電腦 · "%[rows[chosen].width,chosen-1])+("手動存檔" if chosen==4 else "不儲存")
++	t.mode_meta.text=("%d 格 · %d 名電腦 · "%[rows[chosen].width,chosen-1])+_r345_save_indicator(chosen)
+ 	t.mode_meta.tooltip_text=rows[chosen].detail
+ 	_r306_refresh_cards()
+-	t.records_button.text="四人存檔紀錄"
+-	t.records_button.tooltip_text="四人戰局手動存檔紀錄；續玩須經核驗" if t.r148_feature() else "四人戰局手動存檔紀錄；續玩未開放"
++	# Four-player records remain independently reachable for any selected mode.
++	t.records_button.text="四人續玩紀錄" if t.r148_feature() else "四人存檔紀錄"
++	t.records_button.tooltip_text="只限四人本機紀錄；先選取並核驗，恢復後仍會暫停" if t.r148_feature() else "只限四人本機紀錄；暫未開放續玩"
++	if _r345_is_idle(t.lab_status.text):t.lab_status.text=_r345_idle_status(chosen)
+ 
+ func can_layout(width:float,minimum:float,gap:float)->bool:
+ 	return rows.size()>=2 and width>=float(rows.size())*maxf(minimum,80.)+float(rows.size()-1)*gap
+@@ -487,7 +506,7 @@
+ 				break
+ 			checked.append(r)
+ 	if geometry_hold:t.lab_status.text="其他戰場選擇需較大畫面。"
+-	elif t.lab_status.text=="其他戰場選擇需較大畫面。":t.lab_status.text="新戰局 · 不沿用舊存檔"
++	elif t.lab_status.text=="其他戰場選擇需較大畫面。":t.lab_status.text=_r345_idle_status(chosen)
+ 
+ func start():
+ 	if not _interactive():return

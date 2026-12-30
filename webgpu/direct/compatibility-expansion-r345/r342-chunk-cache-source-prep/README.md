@@ -1,0 +1,13 @@
+# R342 stable anchored PCK chunk delivery proof (source only)
+
+Exact actual R336 (275,645,908 B) and R342 (275,669,432 B) PCKs were read without extraction, binary generation, staging or network. SHA-256 verifies every contiguous extent and the complete PCK. The content-boundary plan uses unchanged resource path names for probabilistic anchors at real Godot directory entry offsets, preserving header and directory as independent extents, minimum anchor spacing 256KiB, max chunk 32MiB. It does not modify a single PCK byte. This avoids invalidating unrelated later chunks merely because an early resource changes size. It does not guarantee reuse on future unrelated pack layouts.
+
+Actual local comparison (not measured network cache): 38 extents each, 31 shared digest+length; 260,307,072 B exact shared = 94.4273% of R342 pack, theoretical warm changed bytes 15,362,360 B if all shared objects are cached. Baseline R329-style fixed 64MiB partition yields zero matching chunks for these same whole PCKs. First load remains 275,669,432 bytes PCK plus 37,700,666 bytes WASM before encoding or other requests. Normal HTTP cache policy/eviction may eliminate savings; full digest/length and same-buffer engine adoption are strict. The reused proven R179 engine glue is unchanged, while the newly chunked bootstrap remains unrun with real game assets. R341 synthetic Chromium pointer/cache evidence is separate, not Safari/Pages/game evidence. No public pointer is written; existing release routes remain untouched.
+
+Future explicitly approved local preparation only:
+1. `plan.py materialize <exact chunk-plan SHA> <isolated workspace output>` writes the actual content-addressed chunks only after a fresh disk guard. This was NOT invoked.
+2. `assemble_local_release.py verify-source <exact receipt SHA>` independently revalidates all preserved stage bytes, PCK, full extent plan, and 15 release files. This read-only check passed.
+3. `assemble_local_release.py build <receipt SHA> <isolated workspace output>` assembles a private local tree from verified chunk store using same-filesystem immutable links or byte-verified copies. It writes a staged `latest-selector.READY-NOT-LIVE.json`, never the live `latest.json`. This was NOT invoked.
+4. `assemble_local_release.py verify-tree <receipt SHA> <isolated workspace output>` verifies the actual local assembled tree, if separately prepared.
+
+No public release, CI, Vercel, GitHub operation or game browser test was performed. Separate host quota evidence, private real-game/safari verification and approval remain necessary. Counterfactual transfer reduction applies only to previously cached shared chunk bytes; not a claim of actual data-transfer billing reduction.

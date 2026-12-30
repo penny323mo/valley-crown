@@ -1,0 +1,40 @@
+{
+  "actual_browser": false,
+  "actual_heap_or_rss_measurement": false,
+  "actual_js_syntax_check_pass": true,
+  "actual_native_gameplay_gate_changes": false,
+  "actual_native_parser_check": false,
+  "actual_pack_hash_deadline_candidate_ms": 660000,
+  "actual_phone": false,
+  "actual_public": false,
+  "actual_runtime": false,
+  "base_actual_r342_browser_sha256": "bebc8f850eb3628eea4fb8ec8eb33fd67348285ef10b16cbfded00523e1c32d9",
+  "base_actual_r346_import_sha256": "7930706671769f84317e937cce53907e6f75030fd6aacf08637e70877b78d415",
+  "base_r346_original_boot_sha256": "f8ab3d3455fae97b362d7f7ef4e5e2c73ba2bcc01fd59a94a1e53a35869cd78e",
+  "candidate_boot_sha256": "8133ad74355cb2f99356ea211b732fd7f79f8d339d9ca13fc42c5e5d3b9feb03",
+  "candidate_one_explicit_pack_allocation": true,
+  "current_pack_same_buffer_adoption_preserved": true,
+  "exact_phase_metrics_sha256": "e4dbab3b82029a60360458491c48cdd03d8de597180fb35adf44d68bcfb49f4c",
+  "expected_r346_adopted_boot_unsealed_sha256": "d70aa0f3e53351aa3581a984de3d0831b0f38ef305dd0f95a32177f61c5bafa9",
+  "schema": "vc-r348-r346-bounded-startup-progress-phase-observer-source-only/1",
+  "source_changes": {
+    "frontier_r121_native_match_router.gd": {
+      "before": "9cd453e73142756c2faa635d518a0b8ac492f7e3ed97f08a2df63d339e3835ea",
+      "candidate": "d501cf616848594cdc4cde81fea581e3e293f3d50cd19705158343be4f2ed765"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "before": "f398a46fcc10f9769dd1224ed5b993cff49051afb07604ce5c6987b0f3bedd96",
+      "candidate": "3314e250f1e6b45fe3f6ac8163557cd9fc779d31404c02ccb1a738f743a8e4a3"
+    }
+  },
+  "source_files": {
+    "actual-r342-timing-analysis.json": "e4dbab3b82029a60360458491c48cdd03d8de597180fb35adf44d68bcfb49f4c",
+    "boot-progress.source.mjs": "9e4ecf44108f8270a46fe467ce76998491447d2b8eb053cce49089d0521a8036",
+    "candidate-adopted-boot.patch": "3a07c5f345ac2fe4a6c0c76a0abc1982f36577327c733accd5e976ff4674e59a",
+    "candidate-native-only-boot.adopted.template.mjs": "8133ad74355cb2f99356ea211b732fd7f79f8d339d9ca13fc42c5e5d3b9feb03",
+    "candidate-native.patch": "18229f979f43c8bcd780556beb538a9564886aeeb40d463af0cb9d360a82ba75",
+    "candidate-native/frontier_r121_native_match_router.gd": "d501cf616848594cdc4cde81fea581e3e293f3d50cd19705158343be4f2ed765",
+    "candidate-native/frontier_r46_parallel_fronts_view.gd": "3314e250f1e6b45fe3f6ac8163557cd9fc779d31404c02ccb1a738f743a8e4a3",
+    "derive.py": "c9a934a47fb8b2ae25e74643de9300552b3e028c135dee6932031c5f0d3c353c"
+  }
+}

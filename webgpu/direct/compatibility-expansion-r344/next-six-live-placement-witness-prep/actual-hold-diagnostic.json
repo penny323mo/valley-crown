@@ -1,0 +1,150 @@
+{
+  "actual_attempted_world_placement": false,
+  "actual_frozen_goal": [
+    40,
+    -123
+  ],
+  "actual_no_native_paid_site": true,
+  "actual_roof_verified": false,
+  "observations": [
+    {
+      "actor": {
+        "cargo": 0,
+        "cell": [
+          35,
+          -120
+        ],
+        "id": 1,
+        "kind": "worker",
+        "mode": "gather",
+        "native_classifier_direct_id": 1,
+        "point": [
+          306.780426025391,
+          444.677581787109
+        ],
+        "stationary_across_ticks": true
+      },
+      "compact_age_ms": 216.79999999701977,
+      "compact_tick": 29,
+      "current_native_local_candidates": [],
+      "native_tick": 29,
+      "read": "actual_native_worker_shortcut_callback_current_route_compact",
+      "route_tick": 29
+    },
+    {
+      "actor": {
+        "cargo": 8,
+        "cell": [
+          38,
+          -120
+        ],
+        "id": 1,
+        "kind": "worker",
+        "mode": "gather",
+        "native_classifier_direct_id": 1,
+        "point": [
+          356.713012695312,
+          409.369873046875
+        ],
+        "stationary_across_ticks": false
+      },
+      "compact_age_ms": 551.4000000059605,
+      "compact_tick": 54,
+      "current_native_local_candidates": [
+        [
+          38,
+          -123
+        ],
+        [
+          41,
+          -123
+        ],
+        [
+          38,
+          -126
+        ]
+      ],
+      "native_tick": 54,
+      "read": "actual_native_house_armed",
+      "route_tick": 54
+    },
+    {
+      "actor": {
+        "cargo": 8,
+        "cell": [
+          42,
+          -120
+        ],
+        "id": 1,
+        "kind": "worker",
+        "mode": "gather",
+        "native_classifier_direct_id": 1,
+        "point": [
+          423.289886474609,
+          362.292938232422
+        ],
+        "stationary_across_ticks": false
+      },
+      "compact_age_ms": 62.30000001192093,
+      "compact_tick": 61,
+      "current_native_local_candidates": [
+        [
+          40,
+          -123
+        ],
+        [
+          43,
+          -123
+        ],
+        [
+          40,
+          -126
+        ]
+      ],
+      "native_tick": 58,
+      "read": "actual_native_visible_house_ground_candidates",
+      "route_tick": 61
+    },
+    {
+      "actor": {
+        "cargo": 0,
+        "cell": [
+          35,
+          -120
+        ],
+        "id": 1,
+        "kind": "worker",
+        "mode": "gather",
+        "native_classifier_direct_id": 1,
+        "point": [
+          306.780426025391,
+          444.677581787109
+        ],
+        "stationary_across_ticks": true
+      },
+      "compact_age_ms": 582.2000000029802,
+      "compact_tick": 118,
+      "current_native_local_candidates": [
+        [
+          38,
+          -123
+        ],
+        [
+          41,
+          -126
+        ],
+        [
+          44,
+          -129
+        ]
+      ],
+      "native_tick": 118,
+      "read": "actual_later_art_before",
+      "route_tick": 118
+    }
+  ],
+  "observed_cause": "native candidate center changes as worker gathers. Frozen old goal was captured when cargo 8; later eligible zero-cargo worker has different candidates. The modal wait never obtained one synchronized qualifying old goal. No detailed continuous rejected-reason trace, so exact individual predicates during 30 sec not asserted.",
+  "raw_hold_sha256": "bebc8f850eb3628eea4fb8ec8eb33fd67348285ef10b16cbfded00523e1c32d9",
+  "root_fix_scope": "choose actual clear native candidate in same fresh compact poll, selected cargo0 unchanged, exact event-time native ground/builder/pay/site gates untouched, one touch only",
+  "schema": "vc-r342-frozen-moving-worker-house-candidate-hold-diagnostic/1"
+}

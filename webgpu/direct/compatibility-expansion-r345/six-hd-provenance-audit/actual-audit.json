@@ -1,0 +1,1758 @@
+{
+  "actual_screenshots": {
+    "actual_later_art_screenshot": {
+      "dimensions": [
+        1280,
+        720
+      ],
+      "name": "actual-next-six-later-art-1280x720.png",
+      "sha256": "ab3754b5ba6698b85f7eb2851468650ffbe7b7b135416a40870e65ce0fc3ccb5"
+    },
+    "actual_opening_raster_raw": {
+      "dimensions": [
+        1280,
+        720
+      ],
+      "name": "actual-next-six-opening-1280x720.png",
+      "sha256": "583f47396aeaf979178363ef9183f6e8046b6db9e3297016098a45ba334454c2"
+    }
+  },
+  "all_assets_finished_2k": false,
+  "assets": {
+    "beech-bark": {
+      "maps": [
+        {
+          "actual_exact_packed_raw": true,
+          "independent_pixel_header": false,
+          "path": "art/native-r96-forest/beech-bark-high-source-mips.bin",
+          "provenance": "original authored atlas converted, no upscale",
+          "provenance_receipt": {
+            "path": "art/native-r96-forest/R107-OFFICIAL-2K-ATLAS-PROVENANCE.json",
+            "sha256": "12e1706861e12b6704cd93666804ebb90635fe90054a90569a72b7c3cf8b3e55"
+          },
+          "receipt_dimensions": [
+            1024,
+            2048
+          ],
+          "sha256": "f2ac7d7c8bf88037e5fc9d4a83cba48cba9a13abb52a854d7b3e00b5af9e90f6"
+        },
+        {
+          "actual_exact_packed_raw": true,
+          "independent_pixel_header": false,
+          "path": "art/native-r96-forest/beech-bark-normal-original-mips.bin",
+          "provenance": "original source normal, rectangular native resolution, no upscale",
+          "provenance_receipt": {
+            "path": "art/native-r96-forest/R208-BARK-NORMAL-ORIGINAL-CC0.json",
+            "sha256": "4859a12bbedeb6be19100945570f85e219f0134cd511eebfe56f2e214eea4d91"
+          },
+          "receipt_dimensions": [
+            512,
+            1024
+          ],
+          "sha256": "11963f45e633f98dbbe413ef0e8c5ccf61d76bb32b96a7e4105fb6c82c8b723c"
+        }
+      ],
+      "missing_channels": [
+        "roughness"
+      ],
+      "native_later_rows": [
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": false,
+          "actual_map_pixels": [
+            1024,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            1024
+          ],
+          "actual_source_role": "beech_bark_lod2",
+          "r338_actual_bark_photo_pbr": true,
+          "r338_actual_imported_color_sha256": "020ab8d52cfc8db92e10a9a2ef71ca9a2a8358aa3cdaa8552b43eca2fcf3944f",
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_current_roughness": 0.879999995231628,
+          "r338_current_specular": 0.150000005960464,
+          "r338_old_roughness": 0.699999988079071,
+          "r338_old_specular": 0.5,
+          "r338_original_source_tint_retained": true,
+          "triangles": 1470
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": false,
+          "actual_map_pixels": [
+            1024,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            1024
+          ],
+          "actual_source_role": "beech_bark_lod2",
+          "r338_actual_bark_photo_pbr": true,
+          "r338_actual_imported_color_sha256": "916346c7109fb9535340e65bd4e3fd616c5cdcfaa454ac0953a3eb9cd1785484",
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_current_roughness": 0.879999995231628,
+          "r338_current_specular": 0.150000005960464,
+          "r338_old_roughness": 0.699999988079071,
+          "r338_old_specular": 0.5,
+          "r338_original_source_tint_retained": true,
+          "triangles": 308
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": false,
+          "actual_map_pixels": [
+            1024,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            1024
+          ],
+          "actual_source_role": "beech_bark_lod2",
+          "r338_actual_bark_photo_pbr": true,
+          "r338_actual_imported_color_sha256": "020ab8d52cfc8db92e10a9a2ef71ca9a2a8358aa3cdaa8552b43eca2fcf3944f",
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_current_roughness": 0.879999995231628,
+          "r338_current_specular": 0.150000005960464,
+          "r338_old_roughness": 0.699999988079071,
+          "r338_old_specular": 0.5,
+          "r338_original_source_tint_retained": true,
+          "triangles": 1470
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": false,
+          "actual_map_pixels": [
+            1024,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            1024
+          ],
+          "actual_source_role": "beech_bark_lod2",
+          "r338_actual_bark_photo_pbr": true,
+          "r338_actual_imported_color_sha256": "916346c7109fb9535340e65bd4e3fd616c5cdcfaa454ac0953a3eb9cd1785484",
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_current_roughness": 0.879999995231628,
+          "r338_current_specular": 0.150000005960464,
+          "r338_old_roughness": 0.699999988079071,
+          "r338_old_specular": 0.5,
+          "r338_original_source_tint_retained": true,
+          "triangles": 308
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": false,
+          "actual_map_pixels": [
+            1024,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            1024
+          ],
+          "actual_source_role": "beech_bark_lod2",
+          "r338_actual_bark_photo_pbr": true,
+          "r338_actual_imported_color_sha256": "020ab8d52cfc8db92e10a9a2ef71ca9a2a8358aa3cdaa8552b43eca2fcf3944f",
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_current_roughness": 0.879999995231628,
+          "r338_current_specular": 0.150000005960464,
+          "r338_old_roughness": 0.699999988079071,
+          "r338_old_specular": 0.5,
+          "r338_original_source_tint_retained": true,
+          "triangles": 1470
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": false,
+          "actual_map_pixels": [
+            1024,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            1024
+          ],
+          "actual_source_role": "beech_bark_lod2",
+          "r338_actual_bark_photo_pbr": true,
+          "r338_actual_imported_color_sha256": "916346c7109fb9535340e65bd4e3fd616c5cdcfaa454ac0953a3eb9cd1785484",
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_current_roughness": 0.879999995231628,
+          "r338_current_specular": 0.150000005960464,
+          "r338_old_roughness": 0.699999988079071,
+          "r338_old_specular": 0.5,
+          "r338_original_source_tint_retained": true,
+          "triangles": 308
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": false,
+          "actual_map_pixels": [
+            1024,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            1024
+          ],
+          "actual_source_role": "beech_bark_lod2",
+          "r338_actual_bark_photo_pbr": true,
+          "r338_actual_imported_color_sha256": "020ab8d52cfc8db92e10a9a2ef71ca9a2a8358aa3cdaa8552b43eca2fcf3944f",
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_current_roughness": 0.879999995231628,
+          "r338_current_specular": 0.150000005960464,
+          "r338_old_roughness": 0.699999988079071,
+          "r338_old_specular": 0.5,
+          "r338_original_source_tint_retained": true,
+          "triangles": 1470
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": false,
+          "actual_map_pixels": [
+            1024,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            1024
+          ],
+          "actual_source_role": "beech_bark_lod2",
+          "r338_actual_bark_photo_pbr": true,
+          "r338_actual_imported_color_sha256": "916346c7109fb9535340e65bd4e3fd616c5cdcfaa454ac0953a3eb9cd1785484",
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_current_roughness": 0.879999995231628,
+          "r338_current_specular": 0.150000005960464,
+          "r338_old_roughness": 0.699999988079071,
+          "r338_old_specular": 0.5,
+          "r338_original_source_tint_retained": true,
+          "triangles": 308
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": false,
+          "actual_map_pixels": [
+            1024,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            1024
+          ],
+          "actual_source_role": "beech_bark_lod2",
+          "r338_actual_bark_photo_pbr": true,
+          "r338_actual_imported_color_sha256": "020ab8d52cfc8db92e10a9a2ef71ca9a2a8358aa3cdaa8552b43eca2fcf3944f",
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_current_roughness": 0.879999995231628,
+          "r338_current_specular": 0.150000005960464,
+          "r338_old_roughness": 0.699999988079071,
+          "r338_old_specular": 0.5,
+          "r338_original_source_tint_retained": true,
+          "triangles": 1470
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": false,
+          "actual_map_pixels": [
+            1024,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            1024
+          ],
+          "actual_source_role": "beech_bark_lod2",
+          "r338_actual_bark_photo_pbr": true,
+          "r338_actual_imported_color_sha256": "916346c7109fb9535340e65bd4e3fd616c5cdcfaa454ac0953a3eb9cd1785484",
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_current_roughness": 0.879999995231628,
+          "r338_current_specular": 0.150000005960464,
+          "r338_old_roughness": 0.699999988079071,
+          "r338_old_specular": 0.5,
+          "r338_original_source_tint_retained": true,
+          "triangles": 308
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": false,
+          "actual_map_pixels": [
+            1024,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            1024
+          ],
+          "actual_source_role": "beech_bark_lod2",
+          "r338_actual_bark_photo_pbr": true,
+          "r338_actual_imported_color_sha256": "020ab8d52cfc8db92e10a9a2ef71ca9a2a8358aa3cdaa8552b43eca2fcf3944f",
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_current_roughness": 0.879999995231628,
+          "r338_current_specular": 0.150000005960464,
+          "r338_old_roughness": 0.699999988079071,
+          "r338_old_specular": 0.5,
+          "r338_original_source_tint_retained": true,
+          "triangles": 1470
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": false,
+          "actual_map_pixels": [
+            1024,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            1024
+          ],
+          "actual_source_role": "beech_bark_lod2",
+          "r338_actual_bark_photo_pbr": true,
+          "r338_actual_imported_color_sha256": "916346c7109fb9535340e65bd4e3fd616c5cdcfaa454ac0953a3eb9cd1785484",
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_current_roughness": 0.879999995231628,
+          "r338_current_specular": 0.150000005960464,
+          "r338_old_roughness": 0.699999988079071,
+          "r338_old_specular": 0.5,
+          "r338_original_source_tint_retained": true,
+          "triangles": 308
+        }
+      ],
+      "raster_bracket": false
+    },
+    "beech-leaf": {
+      "maps": [
+        {
+          "actual_exact_packed_raw": true,
+          "independent_pixel_header": false,
+          "path": "art/native-r96-forest/beech-leaf-rgba8-full-mips.bin",
+          "provenance": "original authored atlas converted/colour graded, tiny alpha mip derivative, no upscale",
+          "provenance_receipt": {
+            "path": "art/native-r96-forest/R107-OFFICIAL-2K-ATLAS-PROVENANCE.json",
+            "sha256": "12e1706861e12b6704cd93666804ebb90635fe90054a90569a72b7c3cf8b3e55"
+          },
+          "receipt_dimensions": [
+            2048,
+            2048
+          ],
+          "sha256": "e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4"
+        },
+        {
+          "actual_encoded_dimensions": [
+            512,
+            512
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                512,
+                512
+              ],
+              "path": ".godot/imported/tevy-european-beech-lod2-standard_beech_leaves_normal.png-2c4f7c55eab347c3849a4bfbede57524.ctex",
+              "sha256": "72226f64d891209c321ebe8d2cfbe800205c5445689ae4b9663538346d750af0"
+            }
+          ],
+          "path": "art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_normal.png",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "929b7eb40c04c4b27065cd6872fd98058deb96298b13b6f2ba402f5185b5b4cf",
+          "sha256": "66f94976892fc9c3ac58ad220238a4672f8b511c101d8bedde438b0524c199bd"
+        }
+      ],
+      "missing_channels": [
+        "roughness"
+      ],
+      "native_later_rows": [
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": true,
+          "actual_map_pixels": [
+            2048,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            512
+          ],
+          "actual_source_role": "beech_leaves_lod2",
+          "r338_actual_imported_color_sha256": "8a9ffbfbd95fbef111cff4a31e44f4d11099554d4f52c90093c01f19bec6d909",
+          "r338_actual_original_alpha_cutoff": 0.360000014305115,
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_actual_shader_sha256": "bde71c419dee3ae8d415f630787b2b7a7350693d5197b04777cab3d479378243",
+          "r338_actual_source_luminance_lighting": true,
+          "r338_source_luminance_proxy_range": [
+            87,
+            237
+          ],
+          "triangles": 3930
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": true,
+          "actual_map_pixels": [
+            2048,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            512
+          ],
+          "actual_source_role": "beech_leaves_lod2",
+          "r338_actual_imported_color_sha256": "8a9ffbfbd95fbef111cff4a31e44f4d11099554d4f52c90093c01f19bec6d909",
+          "r338_actual_original_alpha_cutoff": 0.360000014305115,
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_actual_shader_sha256": "bde71c419dee3ae8d415f630787b2b7a7350693d5197b04777cab3d479378243",
+          "r338_actual_source_luminance_lighting": true,
+          "r338_source_luminance_proxy_range": [
+            87,
+            237
+          ],
+          "triangles": 3930
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": true,
+          "actual_map_pixels": [
+            2048,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            512
+          ],
+          "actual_source_role": "beech_leaves_lod2",
+          "r338_actual_imported_color_sha256": "8a9ffbfbd95fbef111cff4a31e44f4d11099554d4f52c90093c01f19bec6d909",
+          "r338_actual_original_alpha_cutoff": 0.360000014305115,
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_actual_shader_sha256": "bde71c419dee3ae8d415f630787b2b7a7350693d5197b04777cab3d479378243",
+          "r338_actual_source_luminance_lighting": true,
+          "r338_source_luminance_proxy_range": [
+            87,
+            237
+          ],
+          "triangles": 3930
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": true,
+          "actual_map_pixels": [
+            2048,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            512
+          ],
+          "actual_source_role": "beech_leaves_lod2",
+          "r338_actual_imported_color_sha256": "8a9ffbfbd95fbef111cff4a31e44f4d11099554d4f52c90093c01f19bec6d909",
+          "r338_actual_original_alpha_cutoff": 0.360000014305115,
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_actual_shader_sha256": "bde71c419dee3ae8d415f630787b2b7a7350693d5197b04777cab3d479378243",
+          "r338_actual_source_luminance_lighting": true,
+          "r338_source_luminance_proxy_range": [
+            87,
+            237
+          ],
+          "triangles": 3930
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": true,
+          "actual_map_pixels": [
+            2048,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            512
+          ],
+          "actual_source_role": "beech_leaves_lod2",
+          "r338_actual_imported_color_sha256": "8a9ffbfbd95fbef111cff4a31e44f4d11099554d4f52c90093c01f19bec6d909",
+          "r338_actual_original_alpha_cutoff": 0.360000014305115,
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_actual_shader_sha256": "bde71c419dee3ae8d415f630787b2b7a7350693d5197b04777cab3d479378243",
+          "r338_actual_source_luminance_lighting": true,
+          "r338_source_luminance_proxy_range": [
+            87,
+            237
+          ],
+          "triangles": 3930
+        },
+        {
+          "actual_albedo_bound": true,
+          "actual_alpha_scissor": true,
+          "actual_map_pixels": [
+            2048,
+            2048
+          ],
+          "actual_normal_pixels": [
+            512,
+            512
+          ],
+          "actual_source_role": "beech_leaves_lod2",
+          "r338_actual_imported_color_sha256": "8a9ffbfbd95fbef111cff4a31e44f4d11099554d4f52c90093c01f19bec6d909",
+          "r338_actual_original_alpha_cutoff": 0.360000014305115,
+          "r338_actual_same_mesh_and_source_vertices": true,
+          "r338_actual_shader_sha256": "bde71c419dee3ae8d415f630787b2b7a7350693d5197b04777cab3d479378243",
+          "r338_actual_source_luminance_lighting": true,
+          "r338_source_luminance_proxy_range": [
+            87,
+            237
+          ],
+          "triangles": 3930
+        }
+      ],
+      "raster_bracket": false
+    },
+    "berry-donor": {
+      "current_binding_unverified": true,
+      "maps": [
+        {
+          "actual_encoded_dimensions": [
+            512,
+            512
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                512,
+                512
+              ],
+              "path": ".godot/imported/authentic-berry-shrub_branch-01.png-da405440408a9df054af92388b013095.ctex",
+              "sha256": "999ead8c10c7f44dcca1f9c9654015d2f04bd83b36ef28cc62c5000f97ba06ce"
+            }
+          ],
+          "path": "art/landscape/authentic-berry-shrub_branch-01.png",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "31f232cbc870b1789e8869ad4fca7bd84d6e67837ed7bca7e6e4d5aa4ceea239",
+          "sha256": "e47b7aaab2f1dea22b54647cf393238a6570d67fb556e00bd295edd39be071c1"
+        },
+        {
+          "actual_encoded_dimensions": [
+            512,
+            512
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                512,
+                512
+              ],
+              "path": ".godot/imported/authentic-berry-shrub_branch-02.png-0a665ec9c7bd92eda335627da253d637.ctex",
+              "sha256": "70f2dabbc1bdeaf92f82585dd219eae51d140dafefe8ae7f7b325cf95b4b02f8"
+            }
+          ],
+          "path": "art/landscape/authentic-berry-shrub_branch-02.png",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "9795c4ef8283a89ff62c11741111fe710e1ab2b7eb591b52eee44c8ca77802a7",
+          "sha256": "679389a72b5897c5c444d3afb87442c465632c2e52866ef07406c09a31d396a1"
+        }
+      ],
+      "missing_channels": [
+        "native six-P binding; original 2K diffuse/normal/roughness"
+      ]
+    },
+    "forecourt": {
+      "maps": [
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r106-cobblestone/cobblestone_floor_001_diff_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r106-cobblestone/SOURCE-RECEIPT.json",
+            "sha256": "3d70ac2423167e5df19d1faa98ae9680579947b5a99d5a24d55a3af0741f663d"
+          },
+          "sha256": "cb290db525b86cb9ce398fc42b5547ee79943b68fa2e35c9cf2c4ad3abd3f3bc"
+        },
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r106-cobblestone/cobblestone_floor_001_nor_gl_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r106-cobblestone/SOURCE-RECEIPT.json",
+            "sha256": "3d70ac2423167e5df19d1faa98ae9680579947b5a99d5a24d55a3af0741f663d"
+          },
+          "sha256": "f4a33714608a5ebf0895084a3821d64619f3e565f8840716177cd5be9655f50b"
+        },
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r106-cobblestone/cobblestone_floor_001_arm_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r106-cobblestone/SOURCE-RECEIPT.json",
+            "sha256": "3d70ac2423167e5df19d1faa98ae9680579947b5a99d5a24d55a3af0741f663d"
+          },
+          "sha256": "933b01765a5eb4851ce00eec7d657e005a89a0e5d45ab562cac999f36b16875a"
+        }
+      ],
+      "missing_channels": [],
+      "native_later_bound": true,
+      "native_later_map_widths": [
+        2048,
+        2048,
+        2048
+      ],
+      "raster_bracket": false
+    },
+    "ground-grass": {
+      "maps": [
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r70-hd/SOURCE-CREDITS.json",
+            "sha256": "a13898652d7a7aafff608186dd15055f4a80b174135ce932a0ae8cb244addbb8"
+          },
+          "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+        },
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r82-environment/R95-ORIGINAL-NORMAL-SOURCE-CREDITS.json",
+            "sha256": "0251303fee4b5b496126a0dcdecea8eacd0e8d7ef85f4c144c09b41e9e9a62db"
+          },
+          "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"
+        }
+      ],
+      "missing_channels": [
+        "roughness"
+      ],
+      "native_later_bound": true,
+      "native_opening_bound": true,
+      "raster_bracket": true,
+      "runtime_opening_map_dimensions": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "ground-road": {
+      "maps": [
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r70-hd/SOURCE-CREDITS.json",
+            "sha256": "a13898652d7a7aafff608186dd15055f4a80b174135ce932a0ae8cb244addbb8"
+          },
+          "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+        },
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r82-environment/R95-ORIGINAL-NORMAL-SOURCE-CREDITS.json",
+            "sha256": "0251303fee4b5b496126a0dcdecea8eacd0e8d7ef85f4c144c09b41e9e9a62db"
+          },
+          "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+        }
+      ],
+      "missing_channels": [
+        "roughness"
+      ],
+      "native_later_bound": true,
+      "native_opening_bound": true,
+      "raster_bracket": true,
+      "runtime_opening_map_dimensions": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ]
+    },
+    "house-thatch": {
+      "maps": [
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r110-thatch/thatch_roof_angled_diff_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r110-thatch/SOURCE-RECEIPT.json",
+            "sha256": "b25776cc4a21845efa584f40ee90f2e3fc9c1c9de8bcd149ffa7b27d12fb2182"
+          },
+          "sha256": "dd544436986e9be6ae80996fbd132c67b38c81e8ed1b7c4384a961efe87460b7"
+        },
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r110-thatch/thatch_roof_angled_nor_gl_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r110-thatch/SOURCE-RECEIPT.json",
+            "sha256": "b25776cc4a21845efa584f40ee90f2e3fc9c1c9de8bcd149ffa7b27d12fb2182"
+          },
+          "sha256": "e7b71772b830fb1a45f82cb796ace9233e5c331f4c3410aba142d8c69a8710e0"
+        },
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r110-thatch/thatch_roof_angled_arm_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r110-thatch/SOURCE-RECEIPT.json",
+            "sha256": "b25776cc4a21845efa584f40ee90f2e3fc9c1c9de8bcd149ffa7b27d12fb2182"
+          },
+          "sha256": "1d843bd2cf4476d1ae00c55a5d43a8a29a2dbc6e2215779bb51cee957f5893e7"
+        }
+      ],
+      "missing_channels": [],
+      "native_later_rows": [],
+      "raster_bracket": false
+    },
+    "keep-dressed": {
+      "maps": [
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r82-architecture/SOURCE-MAPS.json",
+            "sha256": "5c10332cc094fede836823826c2b2428cee856f6a0dfa0ab458d30078150a5ee"
+          },
+          "sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902"
+        },
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r82-architecture/R198-ORIGINAL-DRESSED-STONE-CC0.json",
+            "sha256": "dd8cb3c5f563b3601e8ce968e4265da53a67bf1430d40cffab59d7131c290bfd"
+          },
+          "sha256": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe"
+        },
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r82-architecture/R198-ORIGINAL-DRESSED-STONE-CC0.json",
+            "sha256": "dd8cb3c5f563b3601e8ce968e4265da53a67bf1430d40cffab59d7131c290bfd"
+          },
+          "sha256": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c"
+        }
+      ],
+      "missing_channels": [],
+      "native_later_bound": true,
+      "native_later_map_widths": [
+        2048,
+        2048,
+        2048
+      ],
+      "native_opening_bound": false,
+      "raster_bracket": false
+    },
+    "keep-other-donor": {
+      "current_binding_unverified": true,
+      "maps": [
+        {
+          "actual_encoded_dimensions": [
+            64,
+            64
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                64,
+                64
+              ],
+              "path": ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_color.png-0a03be7797238955be00a68b8d7dccbe.ctex",
+              "sha256": "4847648d070f8a22479af216b855c2af09789ecaea35ac23ebe2c5b6063da5fb"
+            }
+          ],
+          "path": "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_color.png",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "534f6ffc98df9007a8539ccc4c7e7f533d6833e6d8fe8ef5b1c0b0650619b196",
+          "sha256": "a385cc680076462af322a7b8bf8ed7299ea0317d80a3e97b656bb7365a59d759"
+        },
+        {
+          "actual_encoded_dimensions": [
+            64,
+            64
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                64,
+                64
+              ],
+              "path": ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_normal.png-013b374aec2ed964ae96a904767040f6.ctex",
+              "sha256": "0578c88101dc451f468b81f10ea17b774772d60520a0fe229bca81b15b83b819"
+            }
+          ],
+          "path": "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_normal.png",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "7de4e635a7367bfe3b31a53873791b68a028dbaea1520212e7fbc91ec3e41773",
+          "sha256": "d191557b9198a16344f30d322046531496c8b57be74dccc2730849f51a54664e"
+        },
+        {
+          "actual_encoded_dimensions": [
+            64,
+            64
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                64,
+                64
+              ],
+              "path": ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_orm.png-8bb37533d4169f85c57bea1e3620ecf1.ctex",
+              "sha256": "429f43605a6f0ecb9af8ba628521f694cf27ce771adcc1096166c90800b1e25c"
+            }
+          ],
+          "path": "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_orm.png",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "6af7d55ae7905698f3229131eec1d2f48947f62a7c9d420f2ad2ca42fd54478f",
+          "sha256": "c8e6daa64c8937b6dc7659beaa5c0e13716a52d18653e307fd8977a724167a90"
+        },
+        {
+          "actual_encoded_dimensions": [
+            128,
+            128
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                128,
+                128
+              ],
+              "path": ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_color.png-f7e657c78b0c8c28ef6f3668fb08d688.ctex",
+              "sha256": "bb1c8763dacbe04b49cb99297bceab558bc1632cfc5bd322fb6967b0fba47d74"
+            }
+          ],
+          "path": "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_color.png",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "c07cf8b8efb5731c3690878db42ac51b29c934f0cb8db64569a78f1a03d3184e",
+          "sha256": "2495934cf5982ad1b6e658452dc84811c396e57c5b3b7f4c31d811218ea7a552"
+        },
+        {
+          "actual_encoded_dimensions": [
+            128,
+            128
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                128,
+                128
+              ],
+              "path": ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_normal.png-c4e91107fae762e27cd0f02239810789.ctex",
+              "sha256": "2ae9eec58d6ec30f1581bec7fed12b01edb38f2ecd0b72c0eeda029892f4f989"
+            }
+          ],
+          "path": "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_normal.png",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "ccde07100713060f062ce283ce2ba5fdfc1d11330d57ccf11e8d9e5201b9e651",
+          "sha256": "0b26c88ac84b64dff3be7f624d4bdba66c84b5cce899d09aef56fdc1844ee939"
+        },
+        {
+          "actual_encoded_dimensions": [
+            128,
+            128
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                128,
+                128
+              ],
+              "path": ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_orm.png-66c6e267ef53039a95fc8beb15aa6014.ctex",
+              "sha256": "6be1d35087e907e0dba0f8b303507f89fb3a2370860cec0633ddb79a6fd0f7b9"
+            }
+          ],
+          "path": "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_orm.png",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "0e042c9550f1405faf76a5a5d098f1999c797a78cce020097355fc07a5a57ec6",
+          "sha256": "fd1d027f70a34442802c2e34979c0d85435101fc6e32a1a1231458dbd83b487a"
+        },
+        {
+          "actual_encoded_dimensions": [
+            128,
+            128
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                128,
+                128
+              ],
+              "path": ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_color.png-1eeb61d7ca173f1d1ebcd8e19fcf29fb.ctex",
+              "sha256": "b58ee3c4061716298324d1b141b561ce2c307222df9cfa4c31578885f704b21f"
+            }
+          ],
+          "path": "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_color.png",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "350edcb418d287fc169f0d069b276698bdfcd9a5a37e8e94fa2aecdebad1188e",
+          "sha256": "d707b79710961dc557dcb57479c5423cd413b58780fb94ae149fee56841242b0"
+        },
+        {
+          "actual_encoded_dimensions": [
+            128,
+            128
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                128,
+                128
+              ],
+              "path": ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_normal.png-daaf98ecd060e98370419a660571dcdf.ctex",
+              "sha256": "3d5e9ca70a49158daf322dc287e3a38f27c53f2430b015222b97d6a5541c3504"
+            }
+          ],
+          "path": "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_normal.png",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "7784d9c40c6fb29d4e74ba8938c3ac405e6e819506aa2ed4329aa478ca8f16b5",
+          "sha256": "fed6e8a4758a4d5fc6100c9188d1a053326257bf56329dc8b0a6ea820a647bb2"
+        },
+        {
+          "actual_encoded_dimensions": [
+            128,
+            128
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                128,
+                128
+              ],
+              "path": ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_orm.png-5c3e8273de095823f0579a5b775ae5f4.ctex",
+              "sha256": "fa305f4012831ecc7ad908811f9360e808bb33be432209a5cd4534a1e8db5f74"
+            }
+          ],
+          "path": "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_orm.png",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "c179b41fe50eef0b5ca3813f1e12cc7253ff64c83ef1314f30fe05e4d29a379c",
+          "sha256": "182937128b2d3062c336c6444416e110f89cb370ff61b10ec5651efe2142a300"
+        }
+      ],
+      "missing_channels": [
+        "actual per-role high resolution binding"
+      ],
+      "native_opening_mesh_roles": {
+        "dark_l1": 1260,
+        "dressed_l1": 6702,
+        "iron_l1": 84,
+        "lead_l1": 94,
+        "stone_l1": 7232,
+        "wood_l1": 228
+      }
+    },
+    "keep-stone": {
+      "maps": [
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r70-hd/SOURCE-CREDITS.json",
+            "sha256": "a13898652d7a7aafff608186dd15055f4a80b174135ce932a0ae8cb244addbb8"
+          },
+          "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041"
+        },
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r70-hd/modular_fort_01_wall_nor_gl_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r70-hd/SOURCE-CREDITS.json",
+            "sha256": "a13898652d7a7aafff608186dd15055f4a80b174135ce932a0ae8cb244addbb8"
+          },
+          "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f"
+        },
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r70-hd/modular_fort_01_wall_arm_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r70-hd/SOURCE-CREDITS.json",
+            "sha256": "a13898652d7a7aafff608186dd15055f4a80b174135ce932a0ae8cb244addbb8"
+          },
+          "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de"
+        }
+      ],
+      "missing_channels": [],
+      "native_later_bound": true,
+      "native_later_slots": [
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "normal_pixels": 2048,
+          "role": "stone_l1",
+          "same_original_mesh_pose_layers_shadows": true,
+          "triangles": 7232
+        },
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "normal_pixels": 2048,
+          "role": "curtain_wall",
+          "same_original_mesh_pose_layers_shadows": true,
+          "triangles": 400
+        },
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "normal_pixels": 2048,
+          "role": "curtain_cap",
+          "same_original_mesh_pose_layers_shadows": true,
+          "triangles": 2134
+        }
+      ],
+      "native_opening_slots": [
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+          "normal_pixels": 1024,
+          "role": "stone_l1"
+        },
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "mesh_triangles": 2534,
+          "normal_pixels": 1024,
+          "normal_scale": 0.270000010728836,
+          "role": "wall",
+          "slot": 0,
+          "tint": [
+            0.779999971389771,
+            0.810000002384186,
+            0.800000011920929
+          ],
+          "world_uv_scale": 0.680000007152557
+        },
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "mesh_triangles": 2534,
+          "normal_pixels": 1024,
+          "normal_scale": 0.180000007152557,
+          "role": "cap",
+          "slot": 1,
+          "tint": [
+            0.910000026226044,
+            0.920000016689301,
+            0.879999995231628
+          ],
+          "world_uv_scale": 0.680000007152557
+        }
+      ],
+      "opening_derived_aux": [
+        {
+          "actual_encoded_dimensions": [
+            1024,
+            1024
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin",
+          "provenance": "downsampled 1K derivative",
+          "provenance_receipt": {
+            "path": "art/native-r70-hd/SOURCE-CREDITS.json",
+            "sha256": "a13898652d7a7aafff608186dd15055f4a80b174135ce932a0ae8cb244addbb8"
+          },
+          "sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2"
+        },
+        {
+          "actual_encoded_dimensions": [
+            1024,
+            1024
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin",
+          "provenance": "downsampled 1K derivative",
+          "provenance_receipt": {
+            "path": "art/native-r70-hd/SOURCE-CREDITS.json",
+            "sha256": "a13898652d7a7aafff608186dd15055f4a80b174135ce932a0ae8cb244addbb8"
+          },
+          "sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe"
+        }
+      ],
+      "raster_bracket": false
+    },
+    "ore-donor": {
+      "current_binding_unverified": true,
+      "four_route_available_original_maps": [
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r122-ore/boulder_01_diff_2k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r122-ore/SOURCE-RECEIPT.json",
+            "sha256": "a514c0ba99a1336853ff9f7c15e04f80854b2869ff46d9e6126b1c81eb7d1038"
+          },
+          "sha256": "90bbaa17c1fe0254d2b0b6e5148264fa834953a72724d566f14af029eebe3ca3"
+        },
+        {
+          "actual_encoded_dimensions": [
+            1024,
+            1024
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r122-ore/boulder_01_nor_gl_1k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r122-ore/SOURCE-RECEIPT.json",
+            "sha256": "a514c0ba99a1336853ff9f7c15e04f80854b2869ff46d9e6126b1c81eb7d1038"
+          },
+          "sha256": "0810cf6e89d89bb6eb065b4d2e2855288f5dcbd2c15c6e40ab90d462021b50aa"
+        },
+        {
+          "actual_encoded_dimensions": [
+            1024,
+            1024
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r122-ore/boulder_01_arm_1k.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r122-ore/SOURCE-RECEIPT.json",
+            "sha256": "a514c0ba99a1336853ff9f7c15e04f80854b2869ff46d9e6126b1c81eb7d1038"
+          },
+          "sha256": "c57187c5746b6be913fa53846cb44ff78743e7ca5000f131c9627b99563c2b87"
+        }
+      ],
+      "maps": [
+        {
+          "actual_encoded_dimensions": [
+            512,
+            512
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                512,
+                512
+              ],
+              "path": ".godot/imported/photo-ore-cluster_boulder_01_arm_1k.jpg-9c3fd15cf54866543707ce9340c67de3.ctex",
+              "sha256": "8a81a379fa0707ac703ccf3a5fdc53b557d0b26c9a58249e8ff5c6437af7e847"
+            }
+          ],
+          "path": "art/landscape/photo-ore-cluster_boulder_01_arm_1k.jpg",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "833e6873f6959a943f3343f6da0249245bf02085b2286606386338db23b87cbe",
+          "sha256": "145704e511e01c93c8762dd0291f4c6e553afa42ed21cc5b2f3e6274cf8b72fc"
+        },
+        {
+          "actual_encoded_dimensions": [
+            512,
+            512
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                512,
+                512
+              ],
+              "path": ".godot/imported/photo-ore-cluster_boulder_01_diff_1k.jpg-ddd93aea34937304b501c58c439c7f37.ctex",
+              "sha256": "c61c268ff9a3c4c920c21b3c61154b2843b76f6b108bfb030d4cb1c8027748a9"
+            }
+          ],
+          "path": "art/landscape/photo-ore-cluster_boulder_01_diff_1k.jpg",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "2533ddbefe35261cef57033d4e3da1be2a941d9a185f674889e655b630775cf1",
+          "sha256": "46fe73926a2cdd7f386e142c40cea3e7a6a064dccc53d4018e9b1cc238378cb4"
+        },
+        {
+          "actual_encoded_dimensions": [
+            512,
+            512
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                512,
+                512
+              ],
+              "path": ".godot/imported/photo-ore-cluster_boulder_01_nor_gl_1k.jpg-40433ab9324edb47a368b586345f7bea.ctex",
+              "sha256": "a237e507d75c347de2058942849f5ef1eca6d619a0d486900e608926dfb3f9c4"
+            }
+          ],
+          "path": "art/landscape/photo-ore-cluster_boulder_01_nor_gl_1k.jpg",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "346b473b99078b6ff2c304d484a42475ca235a4a8225fbe09de0eae923f5df09",
+          "sha256": "ffca4388e2fa119f68ab54016132ddc123bd72847f9075eb3d0a91245572c539"
+        }
+      ],
+      "missing_channels": [
+        "native six-P binding; original 2K normal/roughness"
+      ]
+    },
+    "pine-fallback": {
+      "maps": [
+        {
+          "actual_encoded_dimensions": [
+            836,
+            1708
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r82-environment/pine_source4k_crop_tinted_rgba.png.bin",
+          "provenance": "native 836x1708 crop from 4K donor, colour tint/alpha-aware derived mips, no upscale",
+          "provenance_receipt": {
+            "path": "art/native-r82-environment/R332-PINE-ALPHA-MIP-PROVENANCE.json",
+            "sha256": "8aff7d9f752ab0ed1c7d88ce81e0509bb366c98705a57f726733dfb91c356a7e"
+          },
+          "sha256": "2f8455855c0583af659154c0770aa25c124af76aeff97f4d69f90958b0e2a4f4"
+        }
+      ],
+      "missing_channels": [
+        "normal",
+        "roughness"
+      ],
+      "native_later_rows": [],
+      "native_opening_rows": [
+        {
+          "actual_derived_mip_levels": 11,
+          "actual_existing_alpha_threshold": 0.189999997615814,
+          "actual_same_native_mesh_pose_layers": true,
+          "actual_source_crop_dimensions": [
+            836,
+            1708
+          ],
+          "stock": 1
+        },
+        {
+          "actual_derived_mip_levels": 11,
+          "actual_existing_alpha_threshold": 0.189999997615814,
+          "actual_same_native_mesh_pose_layers": true,
+          "actual_source_crop_dimensions": [
+            836,
+            1708
+          ],
+          "stock": 4
+        }
+      ],
+      "raster_bracket": true
+    },
+    "worker-other-donor": {
+      "current_binding_unverified": true,
+      "maps": [
+        {
+          "actual_encoded_dimensions": [
+            1024,
+            512
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                1024,
+                512
+              ],
+              "path": ".godot/imported/vinish-farmer-detail-body_face_g.jpg-797923d2ae18ed9f67c58dee367dbe5b.ctex",
+              "sha256": "a5d9709f65729cc10f6beaa8d9b9582864400ee5f7dada9635f0d01990e60bfc"
+            }
+          ],
+          "path": "art/native-r83-workers/vinish-farmer-detail-body_face_g.jpg",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "49a4e30b4984dc103f288404f5268ff65ad778e8424003b3fdf762e817a4a3a7",
+          "sha256": "35349aa4bcc5182327c96046059c6104060fe1163fb2adb58910d702e1325aab"
+        },
+        {
+          "actual_encoded_dimensions": [
+            256,
+            256
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                256,
+                256
+              ],
+              "path": ".godot/imported/vinish-farmer-detail-body_hair.jpg-7ff7cd8226df0680664196bef0a24de6.ctex",
+              "sha256": "5da00c7099c0a8665552faad301b771319e0017b02396de0d1e8089f93f7b9bd"
+            }
+          ],
+          "path": "art/native-r83-workers/vinish-farmer-detail-body_hair.jpg",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "ead770adaa7d8e2662aad357c68c673a38b07789dbdda969d6e59804ee1f73bd",
+          "sha256": "78d497f6df809037bf8d2829b874293661e906ebba69d0fdf17da08f7986be8a"
+        },
+        {
+          "actual_encoded_dimensions": [
+            256,
+            256
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                256,
+                256
+              ],
+              "path": ".godot/imported/vinish-farmer-detail-body_hair_normal.jpg-1ee15e788960079640ccefcb1127a92e.ctex",
+              "sha256": "98f14104cd7c64719ba75ce9eefec7f34ec54f9c4e9b9f709119de176c9745cd"
+            }
+          ],
+          "path": "art/native-r83-workers/vinish-farmer-detail-body_hair_normal.jpg",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "a643c6703826a34bac633052139a7ef5a62a86f8255fc58fbc1617431de66155",
+          "sha256": "6e66659b8cb592d34aae3a470ff5a900467268032ba1811be8867e9f6d5a7d74"
+        },
+        {
+          "actual_encoded_dimensions": [
+            256,
+            256
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                256,
+                256
+              ],
+              "path": ".godot/imported/vinish-farmer-detail-body_leather.jpg-10b349df8c8818e5093d49a42cce76fc.ctex",
+              "sha256": "fb54907005c6119d72167f684daba7e1ad3febe569e6899342182f20da49f5ad"
+            }
+          ],
+          "path": "art/native-r83-workers/vinish-farmer-detail-body_leather.jpg",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "6704daf63a4f98c6d6ec98a36db71196284c84e8a2d3965649ac49008a52f535",
+          "sha256": "9886a3bf8eb5f7b6b03d5ce9cd9c90886289a45a2e1d4df7822860d1d5bfa3d5"
+        },
+        {
+          "actual_encoded_dimensions": [
+            256,
+            256
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                256,
+                256
+              ],
+              "path": ".godot/imported/vinish-farmer-detail-body_leather_normal.jpg-c8d98a6c47dfad7e623a0fd3e9495649.ctex",
+              "sha256": "80d56abfec60e618447906382b3b1970049a2ba0a1609ea9795f4d34c432ab98"
+            }
+          ],
+          "path": "art/native-r83-workers/vinish-farmer-detail-body_leather_normal.jpg",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "0264b028e5ac272203a5cc8a8bb1b3b898bc25f3008de4e66c5fa617394bb928",
+          "sha256": "d6f44ea07f46a0aff449d730b86209ae90b66d186ea0f6df09e2a9972dd80832"
+        },
+        {
+          "actual_encoded_dimensions": [
+            256,
+            256
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                256,
+                256
+              ],
+              "path": ".godot/imported/vinish-farmer-detail-body_woodh.jpg-0d50f7b86fcbecd242619b5c82d9f256.ctex",
+              "sha256": "2586f8318e7078fa3d7fdc11c55779d34d2193224fb689d49b06c2d24a9a7540"
+            }
+          ],
+          "path": "art/native-r83-workers/vinish-farmer-detail-body_woodh.jpg",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "6751b12d2a819904676f4f5e6f06e4efe519de4e344582767ebc919f1ec4a623",
+          "sha256": "98fd39c44ae6237838f786a6588a177e9a49353bad39412e3c05e0bdece404a8"
+        },
+        {
+          "actual_encoded_dimensions": [
+            256,
+            256
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                256,
+                256
+              ],
+              "path": ".godot/imported/vinish-farmer-detail-body_woodh_normal.jpg-5b96aab91870dca11a7e9afb576014b4.ctex",
+              "sha256": "bb6cf930494ae5c27aa977590916ca2cc31e1dc38e9aab127cca2d053dc24fe3"
+            }
+          ],
+          "path": "art/native-r83-workers/vinish-farmer-detail-body_woodh_normal.jpg",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "6e4fbf57644baf3ea44b10f7fa185a6d9380055362fd1ea0dcd9c3c736735670",
+          "sha256": "761ed05a3f9c92dca8f658fd59e8a751fede09353e7358b383ecec1bd2483bce"
+        },
+        {
+          "actual_encoded_dimensions": [
+            256,
+            256
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                256,
+                256
+              ],
+              "path": ".godot/imported/vinish-farmer-detail-body_wrap.jpg-9a53b2f67155b57a045a9debe6dc2928.ctex",
+              "sha256": "818d35043005ae280c00bf4860e8b127191092421838b551ef1eb0a86e3eb806"
+            }
+          ],
+          "path": "art/native-r83-workers/vinish-farmer-detail-body_wrap.jpg",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "c641a205146184c19a504e1b1431c6111b8828f547a82502376f427fdc34aa76",
+          "sha256": "5cea19cd3f9c253df94a09b1732405af14df453949bd71f96ba38dc67499007b"
+        },
+        {
+          "actual_encoded_dimensions": [
+            256,
+            256
+          ],
+          "packed_import_targets": [
+            {
+              "actual_pack_import_target_dimensions": [
+                256,
+                256
+              ],
+              "path": ".godot/imported/vinish-farmer-detail-body_wrap_normal.jpg-205de5891aa2e67e1186ba1ee734451b.ctex",
+              "sha256": "9a0bae8c907b0a6f021ad9ba896a50e37c9514e852ebf29d93c074c75b2ef4ba"
+            }
+          ],
+          "path": "art/native-r83-workers/vinish-farmer-detail-body_wrap_normal.jpg",
+          "provenance": "authored donor extracted image; not full-resolution origin claim",
+          "remap_source_sha256": "cb45c9db723e0df8a005cff828d9eb0d6853c32612a148f13b1417c8ee3f79e4",
+          "sha256": "26fa1f1245644fb62a4e7e95696aeaba1f23efa83cbeacaf0b7dca6701a5e35b"
+        }
+      ],
+      "missing_channels": [
+        "actual per-role high resolution binding"
+      ]
+    },
+    "worker-wool": {
+      "full_body_hd_claim": false,
+      "maps": [
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r145-woven/source-files.json",
+            "sha256": "b71b9e6ceccc45ea6c5bdf62f02568c29a311d6d6811dbfebab5a27ca88c00c2"
+          },
+          "sha256": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f"
+        },
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r145-woven/source-files.json",
+            "sha256": "b71b9e6ceccc45ea6c5bdf62f02568c29a311d6d6811dbfebab5a27ca88c00c2"
+          },
+          "sha256": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666"
+        },
+        {
+          "actual_encoded_dimensions": [
+            2048,
+            2048
+          ],
+          "actual_exact_packed_raw": true,
+          "path": "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin",
+          "provenance": "exact original material",
+          "provenance_receipt": {
+            "path": "art/native-r145-woven/source-files.json",
+            "sha256": "b71b9e6ceccc45ea6c5bdf62f02568c29a311d6d6811dbfebab5a27ca88c00c2"
+          },
+          "sha256": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f"
+        }
+      ],
+      "missing_channels": [],
+      "native_later_bound": true,
+      "native_later_rows": [
+        {
+          "actual_logical_projected_height": 20.0905609130859,
+          "actual_native_clip": "gather_wood",
+          "actual_native_clip_position": 0.149600000000002,
+          "actual_original_body_triangles": 16816,
+          "actual_same_body_pose_and_selection_node": true,
+          "actual_same_skin_and_animation_object": true,
+          "id": 7,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "roles": [
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 0,
+              "actual_physical_design_uv_scale": 0.4923345149,
+              "role": "Wool_Green",
+              "triangles": 1304
+            },
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 228,
+              "actual_physical_design_uv_scale": 0.3895287514,
+              "role": "Wool_Cream",
+              "triangles": 4828
+            }
+          ]
+        },
+        {
+          "actual_logical_projected_height": 20.0906372070312,
+          "actual_native_clip": "gather_food",
+          "actual_native_clip_position": 0.0237332935969037,
+          "actual_original_body_triangles": 16816,
+          "actual_same_body_pose_and_selection_node": true,
+          "actual_same_skin_and_animation_object": true,
+          "id": 1,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "roles": [
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 0,
+              "actual_physical_design_uv_scale": 0.4923345149,
+              "role": "Wool_Green",
+              "triangles": 1304
+            },
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 228,
+              "actual_physical_design_uv_scale": 0.3895287514,
+              "role": "Wool_Cream",
+              "triangles": 4828
+            }
+          ]
+        },
+        {
+          "actual_logical_projected_height": 20.0905456542969,
+          "actual_native_clip": "gather_wood",
+          "actual_native_clip_position": 0.267233333333333,
+          "actual_original_body_triangles": 16816,
+          "actual_same_body_pose_and_selection_node": true,
+          "actual_same_skin_and_animation_object": true,
+          "id": 3,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "roles": [
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 0,
+              "actual_physical_design_uv_scale": 0.4923345149,
+              "role": "Wool_Green",
+              "triangles": 1304
+            },
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 228,
+              "actual_physical_design_uv_scale": 0.3895287514,
+              "role": "Wool_Cream",
+              "triangles": 4828
+            }
+          ]
+        }
+      ],
+      "native_opening_bound_count": 0,
+      "raster_bracket": false
+    }
+  },
+  "claims": {
+    "beech-bark": {
+      "all_three_original_source_2k": false,
+      "allowed_scoped_finished_2k_claim": false,
+      "game_binding_and_raster_qualified": false
+    },
+    "beech-leaf": {
+      "all_three_original_source_2k": false,
+      "allowed_scoped_finished_2k_claim": false,
+      "game_binding_and_raster_qualified": false
+    },
+    "berry-donor": {
+      "all_three_original_source_2k": false,
+      "allowed_scoped_finished_2k_claim": false,
+      "game_binding_and_raster_qualified": false
+    },
+    "forecourt": {
+      "all_three_original_source_2k": true,
+      "allowed_scoped_finished_2k_claim": false,
+      "game_binding_and_raster_qualified": false
+    },
+    "ground-grass": {
+      "all_three_original_source_2k": false,
+      "allowed_scoped_finished_2k_claim": false,
+      "game_binding_and_raster_qualified": false
+    },
+    "ground-road": {
+      "all_three_original_source_2k": false,
+      "allowed_scoped_finished_2k_claim": false,
+      "game_binding_and_raster_qualified": false
+    },
+    "house-thatch": {
+      "all_three_original_source_2k": true,
+      "allowed_scoped_finished_2k_claim": false,
+      "game_binding_and_raster_qualified": false
+    },
+    "keep-dressed": {
+      "all_three_original_source_2k": true,
+      "allowed_scoped_finished_2k_claim": false,
+      "game_binding_and_raster_qualified": false
+    },
+    "keep-other-donor": {
+      "all_three_original_source_2k": false,
+      "allowed_scoped_finished_2k_claim": false,
+      "game_binding_and_raster_qualified": false
+    },
+    "keep-stone": {
+      "all_three_original_source_2k": true,
+      "allowed_scoped_finished_2k_claim": false,
+      "game_binding_and_raster_qualified": false
+    },
+    "ore-donor": {
+      "all_three_original_source_2k": false,
+      "allowed_scoped_finished_2k_claim": false,
+      "game_binding_and_raster_qualified": false
+    },
+    "pine-fallback": {
+      "all_three_original_source_2k": false,
+      "allowed_scoped_finished_2k_claim": false,
+      "game_binding_and_raster_qualified": false
+    },
+    "worker-other-donor": {
+      "all_three_original_source_2k": false,
+      "allowed_scoped_finished_2k_claim": false,
+      "game_binding_and_raster_qualified": false
+    },
+    "worker-wool": {
+      "all_three_original_source_2k": true,
+      "allowed_scoped_finished_2k_claim": false,
+      "game_binding_and_raster_qualified": false
+    }
+  },
+  "evidence": {
+    "vc-r342-integrated-private-source/actual-import-receipt.json": "0758fdf09de10c49ebfabcff9428835259b313daf517cf8f1444880ac9a721b0",
+    "vc-r342-integrated-private-source/actual-source-files.json": "ad792d8815deb3afd86786923dfb49db901b467bfb28b3e9b9c1cc3839ae83d4",
+    "vc-r342-native-adoption-proof/stage-receipt.json": "47fcaa6198324dd6d33a390650a20b1e782309f6bc1f71147276f7ed5e32e661",
+    "vc-r342-native-stage-proof/native-only-manifest.json": "d12ab5371e09a818df3c9bc6f55c91b1c277f5582a0646af5ff4aa2f2af3844c",
+    "vc-r342-six-house-roof-browser-proof/receipt.json": "bebc8f850eb3628eea4fb8ec8eb33fd67348285ef10b16cbfded00523e1c32d9",
+    "vc-r342-split-native-only-export/export-receipt.json": "d44b204206c33ec18ceeef23b6d0a2e57f16465e8b1bc93587b8043533b6ff87"
+  },
+  "exact_browser_pack_sha256": "953265a92cf2b2102150fe7881de06757d7dfba755b38b6f57d1d9738f6ea560",
+  "gpu_mip_or_texture_sampling_measured": false,
+  "native_code_pins": {
+    "frontier_r122_native_ore_detail.gd": "b561ef2fee96802796e0f458cd839385221836d61297fe7775c4d9c8ebddc9a4",
+    "frontier_r142_six_detailed_keep.gd": "0b1f6e5930008fa886caf1a0a324cb9cfe39235cdc509e56f214ea1a281f426e",
+    "frontier_r142_six_materials.gd": "0a3dab843962a18d900733431e4df2de75c375f8120a4b7370e42d0969497fec",
+    "frontier_r193_native_worker_wool.gd": "be562656c793ecb32b4dbf7dc14f300dab7794cbd4546c2e02329482c2fa3eb3",
+    "frontier_r293_six_woodland.gd": "ee32d1e9d4de4329154dfcc5b710946f2cca47151dc77e9ecd0ec8d0161cb7f3",
+    "frontier_r316_six_worker_wool.gd": "14db6899941419a0006160ddd8d5e7601bdde61dd838088ca1fcd33a0a586e6e",
+    "frontier_r332_six_pine_alpha.gd": "afbd52eb3b96a9b2ccbb939869615d00eeae6d7f805269b0735ff22cac72e4a8",
+    "frontier_r338_six_beech_depth.gd": "c29e0a50a4aecd17f47131b77243a8bffd2422b3935b3d1102e713580823dc2c",
+    "frontier_r341_six_house_thatch.gd": "3381a0b463499484e660fe512cd875edb211dbaf88c6fce8965c43afd8eeff20",
+    "frontier_r70_native_four_hd.gd": "6909bcb6ba0190017ac2c345cf731393e9dd0ac40585eb4584d5ed0830e62feb",
+    "frontier_r78_native_detailed_keep.gd": "85cca4a024a78983ce22c286f693fd314d1c71b473194234d9af59eb92491a2a",
+    "frontier_team_stock_art.gd": "59b55fc8bf25453a034a2d4c7ec72ecedc0b238165b11de608f3360afe561d6a",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c"
+  },
+  "native_later_tick": 118,
+  "native_opening_tick": 19,
+  "phone_test": false,
+  "read_only": true,
+  "schema": "vc-r345-six-HD-provenance-audit/1"
+}

@@ -1,0 +1,95 @@
+{
+  "actual_browser": false,
+  "actual_ci": false,
+  "actual_cold_pack_bytes": 275669432,
+  "actual_cold_pack_wasm_bytes": 313370098,
+  "actual_current_chunks": 38,
+  "actual_materialized_chunks": false,
+  "actual_network_reuse": false,
+  "actual_phone": false,
+  "actual_prior_chunks": 38,
+  "actual_public": false,
+  "actual_r336_pack_sha256": "51aaae95ce2de85a8d34984dceab9a25c9325821a562f7b645ce670f16fdd438",
+  "actual_r342_adopted_manifest_sha256": "e169366a5d0d4d85e1a2f49540019b62e9dbdcb12c00e03b2b770ae67dbfb170",
+  "actual_r342_pack_sha256": "953265a92cf2b2102150fe7881de06757d7dfba755b38b6f57d1d9738f6ea560",
+  "actual_r342_stage_sha256": "47fcaa6198324dd6d33a390650a20b1e782309f6bc1f71147276f7ed5e32e661",
+  "actual_readonly_extent_hashes_verified": true,
+  "actual_synthetic_cache_witness_sha256": "e5f5e1dd687717a7013d2458173b1cbbf8c5b3710725e878f188fe715c9a1e26",
+  "actual_wasm_bytes": 37700666,
+  "anchor_comparison": {
+    "actual_network_reuse": false,
+    "current_cold_pack_bytes": 275669432,
+    "potential_warm_new_pack_bytes": 15362360,
+    "shared_bytes": 260307072,
+    "shared_fraction": 0.9442725300061561,
+    "shared_hash_and_size_count": 31
+  },
+  "candidate_local_boot_syntax_pass": true,
+  "candidate_manifest_sha256": "834244bc90d5a87a7518a949ea724655e1740bd7451a44d65bc6813346f7a719",
+  "exact_plan_sha256": "a78582187ed6faea14e7daaa0d027657992933831f31c608434d79e05ef37ceb",
+  "files": {
+    "candidate/frontier-four-r342-native-playable-private.html": {
+      "bytes": 2995,
+      "sha256": "90e3b5c93e561c42421b83d4e04afd0ad696d7855eb665a3f68b90b037bdbb21"
+    },
+    "candidate/latest-index.html": {
+      "bytes": 534,
+      "sha256": "fe908749a4863d202e3893854ae154d9a6919cd02a350b92ea06d3edd095b097"
+    },
+    "candidate/latest.mjs": {
+      "bytes": 3305,
+      "sha256": "6bb65ece4f40d9d9291401fbe43b73edf70c3c3c09a86621718d31b3147a7e36"
+    },
+    "candidate/native-only-manifest.json": {
+      "bytes": 18878,
+      "sha256": "834244bc90d5a87a7518a949ea724655e1740bd7451a44d65bc6813346f7a719"
+    },
+    "candidate/passive-host-source.json": {
+      "bytes": 578,
+      "sha256": "7f5f2739676d0c7df11d38fc8fb1d86f535cd3c961849f99c229aec9959a2af2"
+    },
+    "candidate/release-files-required.json": {
+      "bytes": 1587,
+      "sha256": "23e59800f8270b2618c696cd9d12bcd5b9946a9ee0b02a2ba82156f7bf0f785f"
+    },
+    "candidate/runtime/native-only-boot.mjs": {
+      "bytes": 13275,
+      "sha256": "5c98af992a74eabd4d7d0155d1b9d95b23c617f9cca429493ece81276137ba86"
+    },
+    "candidate/runtime/r83-startup-admission.mjs": {
+      "bytes": 26113,
+      "sha256": "c52aa96403ec1b225973ea9b66f010a42eb2656d319a64387aa7d426224f65ed"
+    },
+    "chunk-assembly.mjs": {
+      "bytes": 4246,
+      "sha256": "0397c4a7484f5b41d894bc5304c440899abf5cc1d7a1c2ca670bf1af7e2617bc"
+    },
+    "chunk-plan.json": {
+      "bytes": 10258,
+      "sha256": "a78582187ed6faea14e7daaa0d027657992933831f31c608434d79e05ef37ceb"
+    },
+    "latest-selector.candidate.json": {
+      "bytes": 487,
+      "sha256": "b212d21cf5d3cf87c06778fae8346236b99c4cc4f614b0287bfb0ac0db70388d"
+    },
+    "plan.py": {
+      "bytes": 12761,
+      "sha256": "8106d5b9f5a85288e22294b643e0714d3e94e00662f0bfe30feecb5e23e09873"
+    },
+    "prior-r336-chunk-plan.json": {
+      "bytes": 10258,
+      "sha256": "d6ae4bfaa8f53dbbcc91e138829a87f90c5b51a9fe0f6c26f11c8ae5d6953ff1"
+    }
+  },
+  "fixed64_comparison": {
+    "actual_network_reuse": false,
+    "current_cold_pack_bytes": 275669432,
+    "potential_warm_new_pack_bytes": 275669432,
+    "shared_bytes": 0,
+    "shared_fraction": 0.0,
+    "shared_hash_and_size_count": 0
+  },
+  "same_adopted_engine_sha256": "d80a790382fc2318058decd3c04413a2b310f430c28fdff3a5d5ffdd70159de3",
+  "schema": "vc-r345-r342-anchor-release-cache-readonly/1",
+  "synthetic_witness_not_game": true
+}

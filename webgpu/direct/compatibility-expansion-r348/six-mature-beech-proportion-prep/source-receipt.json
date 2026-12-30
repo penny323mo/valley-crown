@@ -1,0 +1,330 @@
+{
+  "schema": "vc-r348-six-native-mature-beech-proportion-source-only/1",
+  "base_actual_import_receipt_sha256": "0758fdf09de10c49ebfabcff9428835259b313daf517cf8f1444880ac9a721b0",
+  "base_source_ledger_sha256": "ad792d8815deb3afd86786923dfb49db901b467bfb28b3e9b9c1cc3839ae83d4",
+  "base_full_ledger_sha256": "c525b3090731c6939861bdb72f618cbd4a86f4ee97c38266266f2091b5b220b2",
+  "same_exact_R346_base_file_sha256": "ee32d1e9d4de4329154dfcc5b710946f2cca47151dc77e9ecd0ec8d0161cb7f3",
+  "prior_actual_browser_receipt_sha256": "bebc8f850eb3628eea4fb8ec8eb33fd67348285ef10b16cbfded00523e1c32d9",
+  "prior_actual_armed_screenshot_sha256": "536e4702663b21f9ca8203db9c6d57c5c104443beac78f572b11ab256b698eeb",
+  "prior_actual_current_groves": [
+    {
+      "stock": 1,
+      "actual_grove_height": 3.31650018692017,
+      "old_grove_height": 3.75808954238892,
+      "actual_tree_count": 3,
+      "actual_triangles": 17124,
+      "r338_actual_finished_bark_parts": 6,
+      "r338_actual_finished_leaf_parts": 3
+    },
+    {
+      "stock": 4,
+      "actual_grove_height": 3.31650018692017,
+      "old_grove_height": 3.75808954238892,
+      "actual_tree_count": 3,
+      "actual_triangles": 17124,
+      "r338_actual_finished_bark_parts": 6,
+      "r338_actual_finished_leaf_parts": 3
+    }
+  ],
+  "source_inventory": {
+    "current_original_licensed_source_lod2": {
+      "converted_glb_sha256": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+      "parts": [
+        {
+          "node": "branches_lod2",
+          "vertices": 1496,
+          "triangles": 1470,
+          "bounds": [
+            [
+              -4.6948989330271615,
+              8.891990661621094,
+              -6.0090954682641495
+            ],
+            [
+              5.4698880611399545,
+              23.165992736816406,
+              6.630455293398427
+            ]
+          ]
+        },
+        {
+          "node": "leaves_lod2",
+          "vertices": 5109,
+          "triangles": 3930,
+          "bounds": [
+            [
+              -6.452722127792697,
+              8.251555442810059,
+              -7.259529629855621
+            ],
+            [
+              7.825581128952365,
+              24.62909507751465,
+              8.206341305881011
+            ]
+          ]
+        },
+        {
+          "node": "trunk_lod2",
+          "vertices": 232,
+          "triangles": 308,
+          "bounds": [
+            [
+              -0.5527792991313651,
+              -0.20000000298023224,
+              -0.6242914156186121
+            ],
+            [
+              0.7609326661739066,
+              17.5,
+              0.6354028538929957
+            ]
+          ]
+        }
+      ],
+      "original_publisher_sha256": "f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00",
+      "license": "CC0-1.0"
+    },
+    "official_original_lod0_actual_existing_file": {
+      "path": "vc-r107-official-tree-sources/european-beech-v1-lod0.glb",
+      "sha256": "f0dc876f2eaebc9ee71777e3f459f9e0d4e5b70996e402db4b435d99d09fc526",
+      "bytes": 3477372,
+      "parts": [
+        {
+          "node": "branches",
+          "roles": [
+            {
+              "role": "beech_bark",
+              "triangles": 10280,
+              "vertices": 8066
+            },
+            {
+              "role": "beech_twig",
+              "triangles": 7112,
+              "vertices": 6735
+            }
+          ]
+        },
+        {
+          "node": "leaves",
+          "roles": [
+            {
+              "role": "beech_leaves",
+              "triangles": 19260,
+              "vertices": 28890
+            }
+          ]
+        },
+        {
+          "node": "trunk",
+          "roles": [
+            {
+              "role": "beech_bark",
+              "triangles": 1996,
+              "vertices": 1288
+            }
+          ]
+        }
+      ],
+      "triangle_count": 38648
+    },
+    "official_lod1_metadata_only_not_integrated": {
+      "lod": 1,
+      "path": "/models/european-beech/v1/lod1.glb",
+      "bytes": 1139112,
+      "sha256": "20be1b2801f72cebeb3d5b91a5b275e7645de54d160771e881ea9061b8e726c3",
+      "triangles": 17674
+    },
+    "license_metadata_sha256": "169703434cb2784e44de5a85b1476db350e038ba29cb8346a97fb33d905a9227"
+  },
+  "candidate": "Raise actual three beech trees from unnecessary 3.35m cap on original 3.758m grove to bounded 3.76m/old-height cap and uniform ratios .985/.89/.82, very slightly reorder roots for denser but still separated canopy. All real source triangles/UV/maps/model unchanged; exact R338 material-authenticated native geometry only, strict original radius-2 nineteen-cell fully visible wood-stock hull SAT per authored tree, original old grove height limit. If candidate fails current native stock fit, fall back once to prior exact smaller profile. No LOD0 included here; separate source asset candidate requires integration/import first.",
+  "offline_geometry_math_not_raster": {
+    "source_world_bounds": [
+      [
+        -6.452722127792697,
+        -0.20000000298023224,
+        -7.259529629855621
+      ],
+      [
+        7.825581128952365,
+        24.62909507751465,
+        8.206341305881011
+      ]
+    ],
+    "authored_convex_hull_vertex_count": 24,
+    "prior_tree_heights_m": [
+      3.3165,
+      2.747,
+      2.412
+    ],
+    "candidate_tree_heights_m": [
+      3.701718199253086,
+      3.344699692726139,
+      3.0816334247589143
+    ],
+    "prior_roots": [
+      [
+        -0.42,
+        -0.27
+      ],
+      [
+        0.43,
+        -0.24
+      ],
+      [
+        0.02,
+        0.49
+      ]
+    ],
+    "candidate_roots": [
+      [
+        -0.41,
+        -0.25
+      ],
+      [
+        0.43,
+        -0.25
+      ],
+      [
+        0.02,
+        0.5
+      ]
+    ],
+    "all_four_source_rotation_checks": [
+      {
+        "hash_rotation_key": 0,
+        "before": {
+          "key": 0,
+          "minimum_separation_m": 0.23391489950812216,
+          "all_tree_hull_separation_m": [
+            0.23391489950812216,
+            0.4559323790583054,
+            0.5853438125296031
+          ],
+          "convex_envelope_area_m2": 4.6191718374601445,
+          "valid": true
+        },
+        "after": {
+          "key": 0,
+          "minimum_separation_m": 0.1339984881860523,
+          "all_tree_hull_separation_m": [
+            0.1339984881860523,
+            0.2685885237918946,
+            0.37985828897032703
+          ],
+          "convex_envelope_area_m2": 5.83218553730851,
+          "valid": true
+        },
+        "projected_convex_hull_area_change_percent": 26.260415124875315
+      },
+      {
+        "hash_rotation_key": 1,
+        "before": {
+          "key": 1,
+          "minimum_separation_m": 0.22233864313595575,
+          "all_tree_hull_separation_m": [
+            0.22233864313595575,
+            0.4199704545319376,
+            0.6151029722878232
+          ],
+          "convex_envelope_area_m2": 4.690899855947527,
+          "valid": true
+        },
+        "after": {
+          "key": 1,
+          "minimum_separation_m": 0.12073717531891592,
+          "all_tree_hull_separation_m": [
+            0.12073717531891592,
+            0.24233127085905593,
+            0.41627046275236856
+          ],
+          "convex_envelope_area_m2": 5.957566163383632,
+          "valid": true
+        },
+        "projected_convex_hull_area_change_percent": 27.002629481209595
+      },
+      {
+        "hash_rotation_key": 2,
+        "before": {
+          "key": 2,
+          "minimum_separation_m": 0.36554941665247176,
+          "all_tree_hull_separation_m": [
+            0.36554941665247176,
+            0.44269165761507234,
+            0.5672232327242377
+          ],
+          "convex_envelope_area_m2": 4.624403046206394,
+          "valid": true
+        },
+        "after": {
+          "key": 2,
+          "minimum_separation_m": 0.26383263882049235,
+          "all_tree_hull_separation_m": [
+            0.27137407259777424,
+            0.26383263882049235,
+            0.3656463550903257
+          ],
+          "convex_envelope_area_m2": 5.90534543206143,
+          "valid": true
+        },
+        "projected_convex_hull_area_change_percent": 27.699626807093523
+      },
+      {
+        "hash_rotation_key": 3,
+        "before": {
+          "key": 3,
+          "minimum_separation_m": 0.3017302418529897,
+          "all_tree_hull_separation_m": [
+            0.3017302418529897,
+            0.4972973004276986,
+            0.55751657925034
+          ],
+          "convex_envelope_area_m2": 4.670676210090541,
+          "valid": true
+        },
+        "after": {
+          "key": 3,
+          "minimum_separation_m": 0.20753278197753788,
+          "all_tree_hull_separation_m": [
+            0.20753278197753788,
+            0.3124013442401239,
+            0.35538615071306423
+          ],
+          "convex_envelope_area_m2": 5.916963536026307,
+          "valid": true
+        },
+        "projected_convex_hull_area_change_percent": 26.68323107569057
+      }
+    ],
+    "triangles_per_visible_grove": 17124,
+    "max_current_groves": 2,
+    "no_new_asset_bytes": true,
+    "no_pixel_improvement_claim": true
+  },
+  "changed_paths": [
+    {
+      "path": "frontier_r293_six_woodland.gd",
+      "prior_sha256": "ee32d1e9d4de4329154dfcc5b710946f2cca47151dc77e9ecd0ec8d0161cb7f3",
+      "candidate_sha256": "67be8e7d81ad77154390d3966cdeaa19b87852a06d6327221fddd6ba342add34",
+      "prior_bytes": 19158,
+      "candidate_bytes": 21211
+    }
+  ],
+  "source_patch_sha256": "cfe224e53ab3e42b44963fe880f20968a3e48e8e31cd974a6bf9214ea7ca8b04",
+  "source_inverse_patch_sha256": "7c85f7c71d630bc7234bcb5f956fada1136600283bdf4f43d4a3499f1e2f3cff",
+  "exact_patch_forward_reverse_byte_replay": true,
+  "actual_candidate_parser_import_runtime": false,
+  "actual_candidate_raster_verified": false,
+  "actual_phone_verified": false,
+  "source_only": true,
+  "remote_write": false,
+  "remaining_limitations": [
+    "Existing authored leaf alpha and 2048\u00b2 color vs512\u00b2 leaf normal unchanged; tree bark 1024\u00d72048 and normal512\u00d71024 unchanged. No fake HD.",
+    "No genuine new stock collision, shape or gameplay capacity. No proof of actual improved screen silhouette until native matching same-camera screenshot."
+  ],
+  "required_future_checks": [
+    "One integrated actual parser/import/native capture on exact source.",
+    "R293 actual stock receipt for 3 same original donor roles/tree and 17124 triangles with R348 actual pose/height fields, compare existing screenshot without placement UI.",
+    "Verify strict current visible stock fit, existing query and wood harvesting unchanged. No expensive extra matrix."
+  ]
+}

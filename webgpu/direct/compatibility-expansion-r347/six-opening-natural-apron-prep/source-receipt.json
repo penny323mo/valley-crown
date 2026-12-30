@@ -1,0 +1,172 @@
+{
+  "schema": "vc-r347-six-opening-authentic-natural-apron-source-only/1",
+  "base_actual_import_receipt_sha256": "0758fdf09de10c49ebfabcff9428835259b313daf517cf8f1444880ac9a721b0",
+  "base_source_ledger_sha256": "ad792d8815deb3afd86786923dfb49db901b467bfb28b3e9b9c1cc3839ae83d4",
+  "base_full_ledger_sha256": "c525b3090731c6939861bdb72f618cbd4a86f4ee97c38266266f2091b5b220b2",
+  "actual_prior_browser_receipt_sha256": "bebc8f850eb3628eea4fb8ec8eb33fd67348285ef10b16cbfded00523e1c32d9",
+  "actual_prior_opening_screenshot_sha256": "583f47396aeaf979178363ef9183f6e8046b6db9e3297016098a45ba334454c2",
+  "actual_prior_opening_size_px": [
+    1280,
+    720
+  ],
+  "actual_prior_opening_readback": {
+    "actual_tick": 19,
+    "ground_photo_native_bound": true,
+    "actual_current_court_bound": false,
+    "actual_terrain_blend_bound": false,
+    "actual_cobble_pixels": [],
+    "actual_path_pixels": [],
+    "native_reason": ""
+  },
+  "actual_prior_later_readback": {
+    "actual_tick": 58,
+    "ground_photo_native_bound": true,
+    "actual_current_court_bound": true,
+    "actual_terrain_blend_bound": true,
+    "actual_cobble_pixels": [
+      2048,
+      2048,
+      2048
+    ],
+    "actual_path_pixels": [
+      2048,
+      2048
+    ],
+    "native_reason": ""
+  },
+  "prior_actual_visual_problem": "At opening tick 19, actual R296 feather court not bound although native original 2K landscape was already bound. Screenshot displays bright jagged old opaque hex foundation around keep. At tick 58 the original R296 full 2K court and terrain blend were actually bound, showing opening frame scheduler delay (no later raster claimed).",
+  "candidate": "At exact six R218 successful native keep mount, before gameplay clock, guard exact original authored OccupiedPaving node and 366 triangles, current own full visibility and exact old 512 cobble material paths, home/entry, existing current terrain and authenticated native path caches. Bind existing R296 edge shader immediately, borrow original 2K path diffuse+normal objects with no new texture IO/upload. Retain historical 512 center cobble temporarily without false HD claim. Later original R296 scheduler decodes one verified full 2K cobble map per frame and atomically updates all three center maps on the same shader/geometry. Phase aligned original path .41cycles/m, natural photo grain fades core soil tint before the serrated border with no mesh/map/nav/fog/query changes. Missing early source keeps prior unchanged; actual full cobble load failure retains early shader and emits HOLD rather than retries/additional uploads.",
+  "source_assets": [
+    {
+      "path": "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin",
+      "bytes": 2788295,
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "role": "diff",
+      "source": "https://polyhaven.com/a/grass_path_2",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_diff_2k.jpg",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin",
+      "bytes": 2506245,
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "role": "nor_gl",
+      "source": "https://polyhaven.com/a/grass_path_2",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_nor_gl_2k.jpg",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "art/native-r106-cobblestone/cobblestone_floor_001_diff_2k.jpg.bin",
+      "bytes": 2394580,
+      "sha256": "cb290db525b86cb9ce398fc42b5547ee79943b68fa2e35c9cf2c4ad3abd3f3bc",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "role": "diff",
+      "source": "https://polyhaven.com/a/cobblestone_floor_001",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_001/cobblestone_floor_001_diff_2k.jpg",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "art/native-r106-cobblestone/cobblestone_floor_001_nor_gl_2k.jpg.bin",
+      "bytes": 3683849,
+      "sha256": "f4a33714608a5ebf0895084a3821d64619f3e565f8840716177cd5be9655f50b",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "role": "nor_gl",
+      "source": "https://polyhaven.com/a/cobblestone_floor_001",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_001/cobblestone_floor_001_nor_gl_2k.jpg",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "art/native-r106-cobblestone/cobblestone_floor_001_arm_2k.jpg.bin",
+      "bytes": 769599,
+      "sha256": "933b01765a5eb4851ce00eec7d657e005a89a0e5d45ab562cac999f36b16875a",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "role": "arm",
+      "source": "https://polyhaven.com/a/cobblestone_floor_001",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_001/cobblestone_floor_001_arm_2k.jpg",
+      "license": "CC0-1.0"
+    }
+  ],
+  "license_ledger_sha256": {
+    "art/native-r70-hd/SOURCE-CREDITS.json": "a13898652d7a7aafff608186dd15055f4a80b174135ce932a0ae8cb244addbb8",
+    "art/native-r82-environment/R95-ORIGINAL-NORMAL-SOURCE-CREDITS.json": "0251303fee4b5b496126a0dcdecea8eacd0e8d7ef85f4c144c09b41e9e9a62db",
+    "art/native-r106-cobblestone/SOURCE-RECEIPT.json": "3d70ac2423167e5df19d1faa98ae9680579947b5a99d5a24d55a3af0741f663d"
+  },
+  "native_boundary_source_only": {
+    "manifest_sha256": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+    "existing_paving_mesh_guard_triangles": 366,
+    "source_clearance": [
+      {
+        "cell_count": 60,
+        "outer_edges": 54,
+        "minimum_unscaled_outer_distance_m": 2.975,
+        "conservative_radial_lower_bound_m": 2.8529999999999998,
+        "fade_cutoff_m": 2.775,
+        "clearance_m": 0.07799999999999985
+      },
+      {
+        "cell_count": 61,
+        "outer_edges": 54,
+        "minimum_unscaled_outer_distance_m": 3.218048025673955,
+        "conservative_radial_lower_bound_m": 3.0863261046469965,
+        "fade_cutoff_m": 2.775,
+        "clearance_m": 0.3113261046469966
+      }
+    ],
+    "alpha_fade_world_m": [
+      1.86,
+      2.67
+    ],
+    "max_absolute_photographic_edge_variation_m": 0.105,
+    "source_boundary_not_raster": true
+  },
+  "changed_paths": [
+    {
+      "path": "frontier_r142_six_detailed_keep.gd",
+      "prior_sha256": "0b1f6e5930008fa886caf1a0a324cb9cfe39235cdc509e56f214ea1a281f426e",
+      "candidate_sha256": "2f6383e24714e26f5a83b6ad0a3eea05195216bbc76de7c6b15f361574e2a185",
+      "prior_bytes": 20655,
+      "candidate_bytes": 28048
+    },
+    {
+      "path": "frontier_r296_six_forecourt.gdshader",
+      "prior_sha256": "7672abece1aea7126086099fa243eac4f7d9cf56034f95de93ae11d8e8aa51c7",
+      "candidate_sha256": "b710a8ca3a9df4c00d74a1b26976136f0ad6a82f3e856328c31197b589184cb8",
+      "prior_bytes": 2869,
+      "candidate_bytes": 3323
+    }
+  ],
+  "source_patch_sha256": "142e45e641a37f5306a6bc5cb279e563397cd577bcc2856beec60ddb94fc27de",
+  "source_inverse_patch_sha256": "f7f8d1f77847846281632957296bf2945e08becaea222fc4c63b25f58a67541b",
+  "exact_patch_forward_reverse_byte_replay": true,
+  "new_source_uid_expected": false,
+  "new_asset_bytes": 0,
+  "new_early_texture_uploads": 0,
+  "runtime_receipt": "r142_native_keep.r347_native_six_natural_apron separates early unchanged 512 center and later actual original 2K center; actual same native mesh/pose. Native R296 full-stage receipt remains unchanged.",
+  "source_only": true,
+  "actual_parser_import_export_runtime": false,
+  "actual_candidate_raster_verified": false,
+  "phone_verified": false,
+  "remote_write": false,
+  "required_future_checks": [
+    "Exact parser/import for two modified source files, same UID/import closure.",
+    "Actual current same-camera opening tick<=20 before original keep stone/cap scheduler; real R347 receipt edge=true and [2048,2048] path; early center exactly prior 512 explicitly. Later original full cobble center [2048,2048,2048] under same shader/pose.",
+    "Localized real raw before/after foundation crop; check no bright jagged outer apron, no new surface/geometry/nav or hidden fog leak. If guard fails, say HOLD, no raster or delivery claim."
+  ]
+}

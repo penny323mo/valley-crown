@@ -1,0 +1,794 @@
+extends "res://frontier_v15_civic_crossroads_product_preview_view.gd"
+## Standalone native 6P parallel-front private scene, fresh-only.
+## Existing authoritative battlefield, camera, touch, selection, paid
+## command buttons, fog, simulation and AI; no old PCK default changes.
+const ParallelEntry=preload("res://frontier_r46_parallel_fronts_private.gd")
+const ParallelScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
+const ParallelSlotFence=preload("res://frontier_r46_parallel_fronts_slot_fence.gd")
+const ParallelPause=preload("res://frontier_r46_parallel_fronts_pause.gd")
+const ParallelBridge=preload("res://frontier_r75_six_semantic_context_bridge.gd")
+const R86TacticalCamera=preload("res://frontier_r86_tactical_camera.gd")
+var r86_tactical_camera_receipt:Dictionary={}
+# Exact six-only ground and original-fit donor; shared 4P source untouched.
+const R142Ground=preload("res://frontier_r142_six_materials.gd")
+const R142Keep=preload("res://frontier_r142_six_detailed_keep.gd")
+const R142HD=preload("res://frontier_r70_native_four_hd.gd")
+var r70_native_hd=R142HD.new() # texture loader only; no 4P ground/keep method
+var r142_ground=R142Ground.new()
+var r142_keep=R142Keep.new()
+const R301HUD=preload("res://frontier_r301_six_native_hud.gd")
+var r301_battle_hud
+const R293Woodland=preload("res://frontier_r293_six_woodland.gd")
+var r293_woodland=R293Woodland.new()
+const R316Worker=preload("res://frontier_r316_six_worker_wool.gd")
+var r316_worker=R316Worker.new()
+# R130 private native light rig. Change only the existing physical
+# directional sun/environment after exact fresh native battle mount.
+# No light, caster, contact geometry, postprocess or terrain shader added.
+const R142_LIGHTING_PROFILE="vc-r142-six-native-directional-depth/1"
+var r142_light_sun:DirectionalLight3D
+var r142_light_environment:WorldEnvironment
+var r142_light_light_prior:Dictionary={}
+var r142_light_light_model:int=0
+var r142_light_light_reason:="not_attempted"
+func _r142_light_reset_lighting():
+	r142_light_sun=null;r142_light_environment=null;r142_light_light_prior.clear();r142_light_light_model=0;r142_light_light_reason="not_attempted"
+func _r142_light_sample_lighting(sun:DirectionalLight3D,holder:WorldEnvironment)->Dictionary:
+	if not is_instance_valid(sun) or not is_instance_valid(holder) or holder.environment==null:return {}
+	var env:Environment=holder.environment
+	var euler:Vector3=sun.rotation_degrees
+	return {"ambient_source":int(env.ambient_light_source),"ambient_color":[env.ambient_light_color.r,env.ambient_light_color.g,env.ambient_light_color.b],"ambient_energy":env.ambient_light_energy,"sun_rotation_degrees":[euler.x,euler.y,euler.z],"sun_color":[sun.light_color.r,sun.light_color.g,sun.light_color.b],"sun_energy":sun.light_energy,"actual_shadow_enabled":sun.shadow_enabled,"shadow_mode":int(sun.directional_shadow_mode),"shadow_max_distance":sun.directional_shadow_max_distance,"shadow_split_1":sun.directional_shadow_split_1,"shadow_blend_splits":sun.directional_shadow_blend_splits,"shadow_fade_start":sun.directional_shadow_fade_start,"shadow_bias":sun.shadow_bias,"shadow_normal_bias":sun.shadow_normal_bias,"shadow_blur":sun.shadow_blur,"shadow_opacity":sun.shadow_opacity,"light_cull_mask":sun.light_cull_mask}
+func _r142_light_apply_lighting()->void:
+	if not ParallelScope.active_view(self) or staff_overview or not is_instance_valid(world) or not is_instance_valid(camera):r142_light_light_reason="scope_held";return
+	var lights:Array[DirectionalLight3D]=[]
+	var envs:Array[WorldEnvironment]=[]
+	for child:Node in world.get_children():
+		if child is DirectionalLight3D:lights.append(child as DirectionalLight3D)
+		elif child is WorldEnvironment:envs.append(child as WorldEnvironment)
+	if lights.size()!=1 or envs.size()!=1:r142_light_light_reason="actual_single_original_light_environment_unavailable";return
+	var sun:DirectionalLight3D=lights[0]
+	var holder:WorldEnvironment=envs[0]
+	var env:Environment=holder.environment
+	if env==null or env.ambient_light_source!=Environment.AMBIENT_SOURCE_COLOR or not env.ambient_light_color.is_equal_approx(Color("#bcb8a6")) or not is_equal_approx(env.ambient_light_energy,.64) or not sun.rotation_degrees.is_equal_approx(Vector3(-55.,-33.,0.)) or not sun.light_color.is_equal_approx(Color.WHITE) or not is_equal_approx(sun.light_energy,1.03) or not sun.shadow_enabled or sun.directional_shadow_mode!=DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS or not is_equal_approx(sun.directional_shadow_max_distance,100.):
+		r142_light_light_reason="exact_original_native_light_held";return
+	# Camera looking 45 degrees down; near opening ground depth 43–62 m.
+	# The old sun projects behind the castle. Same single real light now
+	# comes across the visible scene for legible lateral cast shadows.
+	r142_light_light_prior=_r142_light_sample_lighting(sun,holder)
+	var old_mask:int=sun.light_cull_mask
+	env.ambient_light_color=Color("#b8c1c6")
+	env.ambient_light_energy=.49
+	sun.rotation_degrees=Vector3(-47.,40.,0.)
+	sun.light_color=Color("#ffe5c9")
+	sun.light_energy=1.15
+	# Two real shadow cascades instead of the prior four. Keep the original
+	# 100m range/fade/blend/cull mask so far-zoom range doesn't regress.
+	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_split_1=.36
+	# Modest bias reduction for contact. Never increase a pre-existing
+	# lower bias, and keep the original shadow opacity and filtering.
+	sun.shadow_bias=minf(sun.shadow_bias,.07)
+	sun.shadow_normal_bias=minf(sun.shadow_normal_bias,1.25)
+	if sun.light_cull_mask!=old_mask:r142_light_light_reason="actual_cull_mask_changed";return
+	r142_light_sun=sun;r142_light_environment=holder;r142_light_light_model=sim.get_instance_id();r142_light_light_reason=""
+func _r142_light_current_lighting_receipt()->Dictionary:
+	var known:bool=ParallelScope.active_view(self) and sim.get_instance_id()==r142_light_light_model and is_instance_valid(r142_light_sun) and is_instance_valid(r142_light_environment) and r142_light_sun.get_parent()==world and r142_light_environment.get_parent()==world
+	var actual:Dictionary=_r142_light_sample_lighting(r142_light_sun,r142_light_environment) if known else {}
+	var active:bool=known and not actual.is_empty() and r142_light_sun.shadow_enabled and r142_light_sun.rotation_degrees.is_equal_approx(Vector3(-47.,40.,0.)) and r142_light_sun.light_color.is_equal_approx(Color("#ffe5c9")) and is_equal_approx(r142_light_sun.light_energy,1.15) and r142_light_environment.environment.ambient_light_color.is_equal_approx(Color("#b8c1c6")) and is_equal_approx(r142_light_environment.environment.ambient_light_energy,.49) and r142_light_sun.directional_shadow_mode==DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS and is_equal_approx(r142_light_sun.directional_shadow_split_1,.36) and is_equal_approx(r142_light_sun.directional_shadow_max_distance,float(r142_light_light_prior.get("shadow_max_distance",-1.))) and r142_light_sun.light_cull_mask==int(r142_light_light_prior.get("light_cull_mask",-1))
+	var screen_shadow:Array=[]
+	if active and is_instance_valid(camera):
+		var ray:Vector3=-r142_light_sun.global_transform.basis.z.normalized()
+		if ray.y<-.001:
+			var offset:=ray/(-ray.y);offset.y=0.
+			var center:Vector3=focus
+			var shadow_delta:Vector2=camera.unproject_position(center+offset)-camera.unproject_position(center)
+			screen_shadow=[shadow_delta.x,shadow_delta.y]
+	return {"schema":R142_LIGHTING_PROFILE,"actual_current_light_properties_bound":active,"actual_live_light":actual,"actual_prior_light":r142_light_light_prior.duplicate(true),"actual_model_instance":str(r142_light_light_model) if known else null,"actual_ground_shadow_projection_per_world_height_logical_px":screen_shadow,"actual_projection_only_not_raster":true,"reason":r142_light_light_reason,"added_light_count":0,"changed_native_visibility_or_caster_set":false,"actual_raster_verified":false,"physical_phone_verified":false}
+
+
+var title_new:Button
+var session_seed:=6
+var six_render_bridge
+var web_readback_timer:Timer
+var r122_native_readback_seq:int=0
+var last_start:Dictionary={}
+var r272_hold_model:int=0
+var r272_hold_prior_unhandled:=false
+var r272_hold_viewport:Viewport
+var r272_route_release:Dictionary={}
+var save_busy:bool=false
+var pocket_busy:bool:
+	get:return false
+
+func _ready():
+	realm_save_flow=ParallelSlotFence.new()
+	super._ready()
+	# No old JS API, no private storage access. Host mount has exact explicit
+	# profile AND geometry gates; absent host leaves native canvas visible.
+	if OS.has_feature("web"):
+		web_readback_timer=Timer.new()
+		web_readback_timer.wait_time=.5
+		web_readback_timer.timeout.connect(_publish_web_readback)
+		add_child(web_readback_timer)
+		web_readback_timer.start()
+
+# R289: compact observation of the genuine current native actor anchor, after
+# the normal render refresh. No input injection/authority or stale retarget.
+# R286 aimed at a worker's old position 5 native ticks before the touch.
+var r289_aim_last_ms:int=-1000
+var r289_aim_last_model:int=0
+var r289_aim_previous:Dictionary={}
+var r289_aim_sequence:int=0
+func _r289_current_aim_ready()->bool:
+	return OS.has_feature("web") and ParallelScope.Model.r272_web_requested() and r272_web_route_gate_valid(false) and not title_active and not transition_pending and not match_paused and not orientation_suspended and debrief==null and not match_menu_open() and not expanded_map_open() and not staff_overview and sim.winner<0 and is_processing() and is_processing_unhandled_input() and not get_viewport().gui_disable_input and is_instance_valid(camera)
+
+func _process(delta:float):
+	super._process(delta)
+	# Publish current native route/aim immediately after inherited native
+	# simulation and refresh, before the two optional per-frame art stages.
+	if _r289_current_aim_ready():
+		var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+		if is_instance_valid(router):router.r328_publish_current_six(self)
+	_r328_publish_current_aim()
+	r293_woodland.refresh(self)
+	r316_worker.tick(self)
+
+func _r328_publish_current_aim():
+	if not _r289_current_aim_ready():
+		if r289_aim_last_model!=0:
+			r289_aim_last_model=0;r289_aim_previous.clear()
+			JavaScriptBridge.eval("window.ValleyCrownR289CurrentAim=null",true)
+		return
+	var now:int=Time.get_ticks_msec()
+	if now-r289_aim_last_ms<100:return
+	r289_aim_last_ms=now
+	var model:int=sim.get_instance_id()
+	if model!=r289_aim_last_model:r289_aim_previous.clear()
+	r289_aim_last_model=model
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	var vp:Rect2=get_viewport().get_visible_rect()
+	var exclusions:Array=[]
+	for node:Node in find_children("*","Control",true,false):
+		var ui:=node as Control
+		if not is_instance_valid(ui) or not ui.is_visible_in_tree() or (ui.mouse_filter!=Control.MOUSE_FILTER_STOP and not ui is Button):continue
+		var clip:Rect2=ui.get_global_rect().intersection(vp)
+		if clip.has_area():exclusions.append(clip)
+	var rows:Array=[]
+	var next:Dictionary={}
+	for id:int in sim.people:
+		var actor:Dictionary=sim._actor(seat,id)
+		if actor.is_empty() or not units.has(id) or not is_instance_valid(units[id]) or not units[id].is_visible_in_tree() or not visible_now(actor.pos) or not sim._visible(seat,actor.pos):continue
+		var anchor:Vector3=units[id].position+Vector3.UP*.52
+		if camera.is_position_behind(anchor):continue
+		var pt:Vector2=camera.unproject_position(anchor)
+		if not vp.has_point(pt) or exclusions.any(func(r):return r.has_point(pt)):continue
+		if preview_worker_tap_direct_id(pt)!=id or not preview_worker_tap_clear_ground(pt):continue
+		var prior:Dictionary=r289_aim_previous.get(id,{})
+		var still:bool=not prior.is_empty() and prior.tick<sim.ticks and prior.point.distance_to(pt)<.5
+		# True only for consecutive samples across different simulation ticks;
+		# not a forecast that the actor will stay here.
+		next[id]={"tick":sim.ticks,"point":pt}
+		rows.append({"id":id,"kind":actor.kind,"mode":actor.mode,"cargo":actor.cargo,"cell":[actor.pos.x,actor.pos.y],"point":[pt.x,pt.y],"stationary_across_ticks":still,"native_classifier_direct_id":id})
+	r289_aim_previous=next
+	r289_aim_sequence+=1
+	# Tiny separate readback, no terrain/fog bitmap or hidden opponent data.
+	var observation:Dictionary={"schema":"vc-r289-native-current-touch-aim/1","sequence":r289_aim_sequence,"model":str(model),"route_epoch":router.r122_route_epoch,"tick":sim.ticks,"native_ms":now,"viewport":[vp.position.x,vp.position.y,vp.size.x,vp.size.y],"picked":picked_units(),"pending":pending,"rows":rows}
+	JavaScriptBridge.eval("window.ValleyCrownR289CurrentAim=Object.assign("+JSON.stringify(observation)+",{published_browser_ms:performance.now()})",true)
+
+# R291: record actual native unhandled touch entry and the immediate
+# result of the ORIGINAL dispatch, after native GUI arbitration. Neither
+# this publication nor the older compact aim observer is an input API.
+const R291_EVENT_HISTORY:=8
+const R291_ACTOR_DETAIL_LIMIT:=12
+var r291_event_serial:int=0
+var r291_event_model:int=0
+var r291_event_route:int=-1
+var r291_event_rows:Array[Dictionary]=[]
+
+func _r291_owned_actor_row(id:int)->Dictionary:
+	var a:Dictionary=sim._actor(seat,id)
+	if a.is_empty() or not units.has(id) or not is_instance_valid(units[id]) or not units[id].is_visible_in_tree() or not visible_now(a.pos) or not sim._visible(seat,a.pos):return {}
+	var pos:Vector2i=a.pos
+	var goal:Vector2i=a.goal
+	return {"id":id,"kind":a.kind,"cell":[pos.x,pos.y],"goal":[goal.x,goal.y],"mode":a.mode,"cargo":a.cargo,"path_count":a.path.size(),"path_cursor":a.cursor}
+
+# R312: read-only current own paid construction and production state,
+# in the existing scoped native event-time observer. The native payment
+# contract is a genuine appended owned site after _pay succeeds, not a
+# bank-delta inference. Never expose the total (all-player) site count.
+const R312_SITE_DETAIL_LIMIT:=4
+func _r312_current_own_site(id:int)->Dictionary:
+	if id<0 or id>=sim.sites.size():return {}
+	var s:Dictionary=sim.sites[id]
+	if s.owner!=seat or s.get("hp",1.)<=0. or not visible_now(s.pos) or not sim._visible(seat,s.pos):return {}
+	var footprint:Array[Vector2i]=sim.site_footprint(s.kind,s.pos,s.get("legacy_pad",false))
+	if footprint.is_empty() or footprint.size()>128 or not footprint.all(func(c):return visible_now(c) and sim._visible(seat,c)):return {}
+	var cells:Array=[]
+	for c:Vector2i in footprint:cells.append([c.x,c.y])
+	var spec:Dictionary=sim._building_spec(s.kind)
+	var queue:Array=[]
+	for q:Dictionary in s.queue:
+		queue.append({"kind":q.kind,"remaining":q.left})
+	var builder_id:int=int(s.get("builder",-1))
+	var builder:Dictionary=_r291_owned_actor_row(builder_id) if builder_id>=0 else {}
+	var assigned:bool=not builder.is_empty() and sim.people[builder_id].mode=="build" and sim.people[builder_id].job==id
+	if not assigned:builder={}
+	var rally_cell:Array=[]
+	if s.has("rally") and visible_now(s.rally) and sim._visible(seat,s.rally):rally_cell=[s.rally.x,s.rally.y]
+	return {"id":id,"owner":seat,"kind":s.kind,"cell":[s.pos.x,s.pos.y],"footprint":cells,"footprint_count":cells.size(),"legacy_pad":s.get("legacy_pad",false),"done":s.done,"work_remaining":s.remaining,"native_work_duration_spec":spec.get("seconds",null),"native_cost_spec":spec.get("cost",[]).duplicate(),"actual_current_visible_assigned_builder":builder,"queue":queue,"queue_count":queue.size(),"rally_set":s.has("rally"),"rally_current_visible_cell":rally_cell}
+
+func _r312_native_paid_transition(prefix:Dictionary,prior_site_count:int)->Dictionary:
+	# Original native handler was called exactly once. A real construction
+	# acknowledgement is the native placement feedback's paid state AND
+	# one genuinely new owned visible site appended by the original model
+	# after its payment, not a guessed change in resources.
+	if prefix.pressed or prefix.canceled or not prefix.same_native_tick or not placement_ui_kind(prefix.before.pending) or not prefix.after.pending.is_empty() or prefix.before.placement_state not in ["armed","rejected"] or prefix.after.placement_state!="paid" or prefix.after.placement_kind!=prefix.before.pending or sim.sites.size()!=prior_site_count+1:return {}
+	var actual:Dictionary=_r312_current_own_site(prior_site_count)
+	if actual.is_empty() or actual.kind!=prefix.before.pending or actual.done or actual.actual_current_visible_assigned_builder.is_empty() or actual.actual_current_visible_assigned_builder.id not in prefix.before.picked or actual.work_remaining!=actual.native_work_duration_spec:return {}
+	var before_bank:Array=prefix.before.bank
+	var after_bank:Array=prefix.after.bank
+	var delta:Array=[]
+	if before_bank.size()==after_bank.size() and before_bank.size()==3:
+		for i:int in 3:delta.append(int(before_bank[i])-int(after_bank[i]))
+	return {"native_paid_placement_ack":true,"actual_new_owned_site_append":true,"actual_placement_feedback_paid":true,"native_site":actual,"requested_current_visible_cell":prefix.native_current_visible_ground_cell,"requested_cell_equals_actual_site":prefix.native_current_visible_ground_cell==actual.cell,"observed_bank_before":before_bank,"observed_bank_after":after_bank,"observed_bank_delta":delta,"observed_bank_delta_matches_cost_spec":delta==actual.native_cost_spec,"payment_inferred_from_bank_delta":false,"actual_pay_function_traced":false,"native_payment_contract":"native _build_site appends this site only after _pay succeeds"}
+
+# R316: exact current visible native placement footprint. Amber means
+# locally clear only (not an approval); red marks actual known blockers.
+# Pure presentation/readback, never reserves, searches, charges or moves.
+const R316Footprint=preload("res://frontier_team_role_occupancy.gd")
+class R316PlacementInk extends Node2D:
+	var polygons:Array=[]
+	func _draw():
+		for row:Dictionary in polygons:
+			var polygon:PackedVector2Array=row.polygon
+			var blocked:bool=row.blocked
+			var fill:=Color(.88,.19,.12,.32) if blocked else Color(.97,.73,.27,.17)
+			var edge:=Color(1.,.31,.24,.94) if blocked else Color(.98,.81,.44,.90)
+			draw_colored_polygon(polygon,fill)
+			var outline:PackedVector2Array=polygon.duplicate();outline.append(polygon[0])
+			draw_polyline(outline,edge,1.6,true)
+var r316_ink:R316PlacementInk
+var r316_attempt_kind:=""
+var r316_attempt_cell:=Vector2i.ZERO
+var r316_cache_key:Array=[]
+var r316_cached_preview:Dictionary={}
+
+func _r316_local_placement(kind:String,center:Vector2i,workers:Array)->Dictionary:
+	if not _r289_current_aim_ready() or not placement_ui_kind(kind) or pending!=kind:return {}
+	if not visible_now(center) or not sim._visible(seat,center):return {}
+	# Exact reserved pads have different native footprint/authority.
+	if kind in ["barracks","stable"] and center in sim.map.seats[seat].yards:return {}
+	var footprint:Array[Vector2i]=sim.site_footprint(kind,center)
+	if footprint.is_empty() or footprint.size()>128 or not footprint.all(func(c):return visible_now(c) and sim._visible(seat,c)):return {}
+	var cells:Array=[];var road:Array=[];var blocked_count:int=0
+	for c:Vector2i in footprint:
+		var causes:Array[String]=[]
+		if sim.map.artery_cells.has(c):causes.append("reserved_road");road.append([c.x,c.y])
+		if not sim.map.can_walk(c):causes.append("terrain_or_stock")
+		elif not sim._free(c) or sim.live_flag_stock_at(c):causes.append("fixture")
+		for a:Dictionary in sim.people.values():
+			if a.hp>0. and a.pos==c:causes.append("occupied");break
+		if not causes.is_empty():blocked_count+=1
+		cells.append({"cell":[c.x,c.y],"blockers":causes})
+	var reason:Dictionary=_r305_open_build_reason(kind,center,workers)
+	# Objective collars and other-home protection are conservatively omitted
+	# from suggested candidates; no hidden status/contested query.
+	var public_guard:bool=false
+	for flag:Dictionary in sim.outposts:
+		if visible_now(flag.pos) and sim._visible(seat,flag.pos) and sim.map.distance(center-flag.pos)<=sim.map.yard_radius+2:public_guard=true;break
+	for player:Dictionary in sim.players:
+		if player.seat!=seat and visible_now(player.entry) and sim._visible(seat,player.entry) and sim.map.distance(center-player.entry)<=sim.map.yard_radius+1:public_guard=true;break
+	var projection:Vector2=camera.unproject_position(where(center))
+	return {"kind":kind,"cell":[center.x,center.y],"point":[projection.x,projection.y],"actual_native_footprint":cells,"footprint_count":cells.size(),"actual_static_road_cells":road,"known_blocked_cells":blocked_count,"known_reason_short":reason.get("short",""),"known_reason_detail":reason.get("detail",""),"native_local_clear_only":blocked_count==0 and reason.is_empty() and not public_guard,"full_current_visible":true,"native_legal_permission_claimed":false}
+
+func _r316_update_placement_ink():
+	if not _r289_current_aim_ready() or pending.is_empty() or pending!=r316_attempt_kind or touch.positions.size()>1:
+		if is_instance_valid(r316_ink):r316_ink.hide()
+		if pending!=r316_attempt_kind:r316_attempt_kind="";r316_cache_key.clear();r316_cached_preview.clear()
+		return
+	var key:Array=[sim.get_instance_id(),sim.ticks,pending,r316_attempt_cell,picked_units().duplicate()]
+	if key!=r316_cache_key:
+		r316_cache_key=key
+		r316_cached_preview=_r316_local_placement(pending,r316_attempt_cell,picked_units())
+	if r316_cached_preview.is_empty():
+		if is_instance_valid(r316_ink):r316_ink.hide()
+		return
+	if not is_instance_valid(r316_ink):
+		r316_ink=R316PlacementInk.new();r316_ink.name="R316NativePlacementFootprint";add_child(r316_ink)
+	var tile:Array[Vector2]=R316Footprint.vertices(sim.map);var polygons:Array=[]
+	for row:Dictionary in r316_cached_preview.actual_native_footprint:
+		var c:=Vector2i(row.cell[0],row.cell[1]);var center:Vector3=where(c)
+		var polygon:=PackedVector2Array()
+		for v:Vector2 in tile:polygon.append(camera.unproject_position(center+Vector3(v.x,.03,v.y)))
+		polygons.append({"polygon":polygon,"blocked":not row.blockers.is_empty()})
+	r316_ink.polygons=polygons;r316_ink.show();r316_ink.queue_redraw()
+
+func _r316_current_placement_candidates(exclusions:Array)->Dictionary:
+	if not _r289_current_aim_ready() or not placement_ui_kind(pending):return {}
+	var workers:Array=picked_units();var actor:Dictionary={}
+	for id:int in workers:
+		var a:Dictionary=sim._actor(seat,id,true)
+		if not a.is_empty() and a.mode!="build":actor=a;break
+	if actor.is_empty():return {}
+	var origin:Vector2i=r316_attempt_cell if r316_attempt_kind==pending else actor.pos
+	var candidates:Array=[];var vp:Rect2=get_viewport().get_visible_rect()
+	# Tiny bounded current local scan. Every proposed cell still needs the
+	# original authoritative build command; no path preflight or retries.
+	for radius:int in [3,6,9]:
+		for direction:Vector2i in sim.map.HEX_DIRS:
+			var c:Vector2i=origin+direction*radius
+			if not visible_now(c) or camera.is_position_behind(where(c)):continue
+			var at:Vector2=camera.unproject_position(where(c))
+			if not vp.has_point(at) or exclusions.any(func(r):return Rect2(r[0],r[1],r[2],r[3]).has_point(at)):continue
+			var preview:Dictionary=_r316_local_placement(pending,c,workers)
+			if preview.get("native_local_clear_only",false):candidates.append(preview)
+			if candidates.size()>=3:break
+		if candidates.size()>=3:break
+	return {"schema":"vc-r316-visible-footprint-local-preview/1","tick":sim.ticks,"kind":pending,"actual_candidate_scan_limit":18,"candidates":candidates,"last_native_touch_preview":r316_cached_preview.duplicate(true),"native_legal_permission_claimed":false}
+
+func _r291_native_touch_state(ids:Array)->Dictionary:
+	var actual_picked:Array=picked_units().duplicate()
+	var requested:Array=ids.duplicate()
+	for id:int in actual_picked:
+		if id not in requested:requested.append(id)
+	var rows:Array=[]
+	for id:int in requested:
+		if rows.size()>=R291_ACTOR_DETAIL_LIMIT:break
+		var row:Dictionary=_r291_owned_actor_row(id)
+		if not row.is_empty():rows.append(row)
+	var site_ids:Array=[]
+	if selected_facility>=0:site_ids.append(selected_facility)
+	for id:int in requested:
+		var a:Dictionary=sim._actor(seat,id,true)
+		if not a.is_empty() and a.mode=="build" and a.job not in site_ids:site_ids.append(a.job)
+	var site_rows:Array=[]
+	var visible_selected_facility:int=-1
+	for id:int in site_ids:
+		if site_rows.size()>=R312_SITE_DETAIL_LIMIT:break
+		var site:Dictionary=_r312_current_own_site(id)
+		if not site.is_empty():
+			site_rows.append(site)
+			if id==selected_facility:visible_selected_facility=id
+	return {"tick":sim.ticks,"picked":actual_picked,"pending":pending,"actor_rows":rows,"requested_detail_count":requested.size(),"actor_detail_limit":R291_ACTOR_DETAIL_LIMIT,"touch_count":touch.positions.size(),"captured_worker_id":int(preview_worker_tap.get("worker",-1)),"bank":sim.bank(seat),"placement_state":placement_ui_feedback.get("state",""),"placement_kind":placement_ui_feedback.get("kind",""),"selected_facility":visible_selected_facility,"current_visible_own_sites":site_rows,"site_detail_limit":R312_SITE_DETAIL_LIMIT}
+
+func _unhandled_input(event:InputEvent):
+	# All old routes and all other inputs call precisely the original handler.
+	# Never intercept, consume, synthesize, retry, retarget or mutate an order.
+	if not event is InputEventScreenTouch or event.device==InputEvent.DEVICE_ID_EMULATION or not _r289_current_aim_ready():
+		super._unhandled_input(event)
+		return
+	var e:=event as InputEventScreenTouch
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	var model:int=sim.get_instance_id()
+	var epoch:int=router.r122_route_epoch
+	if r291_event_model!=model or r291_event_route!=epoch:r291_event_rows.clear()
+	r291_event_model=model;r291_event_route=epoch
+	r291_event_serial+=1
+	var serial:int=r291_event_serial
+	var entered_ms:int=Time.get_ticks_msec()
+	var vp:Rect2=get_viewport().get_visible_rect()
+	var pt:Vector2=e.position
+	var candidate:int=preview_worker_tap_direct_id(pt) if vp.has_point(pt) else -1
+	# Report only a real current visible own direct classifier witness.
+	# This diagnostic is not a second selection and never exposes hostile IDs.
+	var direct:Dictionary=_r291_owned_actor_row(candidate) if candidate>=0 else {}
+	var related:Array=picked_units().duplicate()
+	if not direct.is_empty() and candidate not in related:related.append(candidate)
+	var captured:int=int(preview_worker_tap.get("worker",-1))
+	if captured>=0 and captured not in related:related.append(captured)
+	var prior_site_count:int=sim.sites.size() # Private count, never sent.
+	var before:Dictionary=_r291_native_touch_state(related)
+	var ground_cell:Array=[]
+	if vp.has_point(pt):
+		var c:Vector2i=cell_at(ground_on_screen(pt))
+		if sim.map.distance(c)<sim.map.radius and visible_now(c) and sim._visible(seat,c):ground_cell=[c.x,c.y]
+	var preview:Dictionary={}
+	if not ground_cell.is_empty() and placement_ui_kind(pending) and not rally_mode and construction_retreat_actor<0:
+		preview=_r316_local_placement(pending,Vector2i(ground_cell[0],ground_cell[1]),picked_units())
+	var prefix:Dictionary={"serial":serial,"model":str(model),"route_epoch":epoch,"native_event_instance":str(e.get_instance_id()),"native_entered_ms":entered_ms,"index":e.index,"pressed":e.pressed,"canceled":e.canceled,"device":e.device,"logical_point":[pt.x,pt.y],"viewport":[vp.position.x,vp.position.y,vp.size.x,vp.size.y],"native_direct_own_id":candidate if not direct.is_empty() else -1,"native_direct_own_actor":direct,"native_current_visible_ground_cell":ground_cell,"before":before}
+	# Ordinary base gameplay dispatch, exactly once, with the actual event.
+	# No native model tick is advanced by the observer.
+	super._unhandled_input(event)
+	if not _r289_current_aim_ready() or sim.get_instance_id()!=model or router.r122_route_epoch!=epoch:return
+	prefix["after"]=_r291_native_touch_state(related)
+	prefix["native_finished_ms"]=Time.get_ticks_msec()
+	prefix["same_native_tick"]=prefix.before.tick==prefix.after.tick
+	prefix["r312_native_paid_transition"]=_r312_native_paid_transition(prefix,prior_site_count)
+	prefix["r316_native_visible_placement_footprint"]=preview
+	if placement_ui_kind(String(prefix.before.pending)):
+		if e.canceled or pending.is_empty() or touch.positions.size()>1:
+			r316_attempt_kind="";r316_cache_key.clear();r316_cached_preview.clear()
+		elif not preview.is_empty() and (e.pressed or prefix.after.placement_state=="rejected"):
+			r316_attempt_kind=prefix.before.pending;r316_attempt_cell=Vector2i(preview.cell[0],preview.cell[1]);r316_cache_key.clear()
+		_r316_update_placement_ink()
+		prefix["r316_actual_native_placement_feedback_detail"]=placement_ui_feedback.get("detail","")
+	r291_event_rows.append(prefix)
+	if r291_event_rows.size()>R291_EVENT_HISTORY:r291_event_rows.pop_front()
+	var observation:Dictionary={"schema":"vc-r291-native-unhandled-touch-dispatch/1","model":str(model),"route_epoch":epoch,"last_serial":serial,"events":r291_event_rows,"actual_native_handler_observed":true,"actual_native_input_injected":false}
+	JavaScriptBridge.eval("window.ValleyCrownR291NativeTouchDispatch=Object.assign("+JSON.stringify(observation)+",{published_browser_ms:performance.now()})",true)
+
+# Only explicit direct native scene test, never the common router row,
+# Web, saved session, URL or public route table.
+func _r218_direct_variant()->bool:
+	if not ParallelScope.Model.r218_native_requested():return false
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	return router==null or (not router.pending and router.current_count==4)
+
+# Web route only: exact pending router dispatch and actual current view.
+# Native direct R218 retains its original explicit non-Web path.
+func _r272_routed_variant()->bool:
+	if not ParallelScope.Model.r272_web_requested():return false
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	return is_instance_valid(router) and router.get_script()!=null and router.get_script().resource_path=="res://frontier_r121_native_match_router.gd" and router.has_method("r272_six_route_mount_allowed") and router.r272_six_route_mount_allowed(self)
+func _r272_hold_web_route()->bool:
+	var vp:Viewport=get_viewport()
+	if not ParallelScope.active_view(self) or not sim.r218_identity() or sim.ticks!=0 or is_processing() or vp.gui_disable_input or vp.disable_3d or not is_processing_unhandled_input() or r272_hold_model!=0:return false
+	r272_hold_model=sim.get_instance_id()
+	r272_hold_prior_unhandled=is_processing_unhandled_input()
+	r272_hold_viewport=vp
+	set_process_unhandled_input(false);vp.gui_disable_input=true
+	return true
+func _r272_release_route_hold():
+	if r272_hold_model!=0:
+		if is_instance_valid(r272_hold_viewport):r272_hold_viewport.gui_disable_input=false
+		set_process_unhandled_input(r272_hold_prior_unhandled)
+	r272_hold_model=0;r272_hold_viewport=null
+func r272_web_route_gate_valid(held:bool)->bool:
+	if not ParallelScope.active_view(self) or not sim.r218_identity():return false
+	if held:
+		return r272_hold_model==sim.get_instance_id() and r272_hold_viewport==get_viewport() and get_viewport().gui_disable_input and not is_processing() and not is_processing_unhandled_input() and sim.ticks==0
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	return is_instance_valid(router) and router.r272_private_six_requested() and not router.pending and router.current_count==6 and r272_hold_model==0 and r272_route_release.get("actual_model_instance","")==str(sim.get_instance_id()) and r272_route_release.get("actual_router_epoch",-1)==router.r122_route_epoch and r272_route_release.get("actual_tick_zero_at_router_release",false) and r272_route_release.get("actual_process_off_before_release",false) and r272_route_release.get("actual_gui_held_before_release",false) and r272_route_release.get("actual_unhandled_input_held_before_release",false) and r272_route_release.get("actual_process_running",false) and r272_route_release.get("actual_input_released",false)
+func r272_confirm_web_route(router:Node)->bool:
+	if router!=get_node_or_null("/root/R121NativeMatchRouter") or not is_instance_valid(router) or not router.r272_private_six_requested() or router.pending or router.current_count!=6 or not r272_web_route_gate_valid(true):return false
+	r272_route_release={"actual_model_instance":str(sim.get_instance_id()),"actual_router_epoch":router.r122_route_epoch,"actual_tick_zero_at_router_release":sim.ticks==0,"actual_process_off_before_release":not is_processing(),"actual_gui_held_before_release":get_viewport().gui_disable_input,"actual_unhandled_input_held_before_release":not is_processing_unhandled_input()}
+	_r272_release_route_hold();set_process(true)
+	r272_route_release["actual_process_running"]=is_processing()
+	r272_route_release["actual_input_released"]=not get_viewport().gui_disable_input and is_processing_unhandled_input()
+	return r272_route_release.actual_process_running and r272_route_release.actual_input_released
+
+func _lab_scope()->bool:
+	return lab_ready and lab_wide and lab_count==6 and ParallelScope.model(sim) and realm_difficulty=="normal"
+
+# R337: the inherited final blank-ground dispatch already protects all
+# actual actor/facility/keep/tower/resource/flag target picks. R46 lacked
+# an override and deselected a production hall on a legitimate empty tap.
+# Exact current R218 only; retain old explicit rally mode and every original
+# input/placement/formation/paid training rule. No new model or saved state.
+func _r337_direct_rally_eligible()->bool:
+	if not ParallelScope.active_view(self) or not sim.r218_identity() or get_tree().current_scene!=self or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d:return false
+	if OS.has_feature("web") and not r272_web_route_gate_valid(false):return false
+	if match_paused or orientation_suspended or transition_pending or match_menu_open() or expanded_map_open() or debrief!=null or not pending.is_empty() or rally_mode or construction_retreat_actor>=0:return false
+	if selected>=0 or not selected_group.is_empty() or not picked_units().is_empty() or selected_resource>=0 or selected_facility<0 or selected_facility>=sim.sites.size():return false
+	var site:Dictionary=sim.sites[selected_facility]
+	if site.owner!=seat or site.kind not in ["barracks","stable"] or not site.done or site.get("hp",0.)<=0. or not sim.can_edit_rally(seat,selected_facility):return false
+	if not visible_now(site.pos) or not sim._visible(seat,site.pos) or not facilities.has(selected_facility):return false
+	var footprint:Array[Vector2i]=sim.site_footprint(site.kind,site.pos,site.get("legacy_pad",false))
+	if footprint.is_empty() or not footprint.all(func(c):return visible_now(c) and sim._visible(seat,c)):return false
+	var node:Node3D=facilities[selected_facility].get("model") as Node3D
+	return is_instance_valid(node) and node.is_visible_in_tree()
+
+func select_facility(picked:int)->bool:
+	var ok:bool=super.select_facility(picked)
+	if ok and _r337_direct_rally_eligible():
+		status="已選%s｜點空地設定新兵集合點。" % facility_name(sim.sites[selected_facility].kind)
+	return ok
+
+func direct_production_rally_from_blank(screen:Vector2,cell:Vector2i)->bool:
+	# Called exclusively by the real final native no-target branch at
+	# actual tap/click. Never handle DOWN/drag/pinch, actor/stock picks or
+	# alter existing queued production; native set_rally owns legality.
+	if not _r337_direct_rally_eligible() or not touch.positions.is_empty():return false
+	if not get_viewport().get_visible_rect().has_point(screen) or sim.map.distance(cell)>=sim.map.radius or not visible_now(cell) or not sim._visible(seat,cell):return false
+	if not sim._free(cell) or int(sim.map.stock_cover.get(sim.map.index(cell),0))>0 or sim.live_flag_stock_at(cell):return false
+	for i:int in sim.outposts.size():
+		var flag:Dictionary=sim.outposts[i]
+		if not visible_now(flag.pos) or not sim._visible(seat,flag.pos):continue
+		if sim.map.distance(cell-flag.pos)<=2:return false
+		if flags.has(i):
+			var marker:Node3D=flags[i] as Node3D
+			if is_instance_valid(marker) and marker.is_visible_in_tree() and screen.distance_to(camera.unproject_position(marker.position))<=14.:return false
+	# This single original authoritative API applies existing current
+	# route reachability, native ownership, sight and exact paid unit
+	# deployment semantics. No resource, queue, actor or site mutation
+	# here other than the original accepted rally marker.
+	if not sim.set_rally(seat,selected_facility,cell):return false
+	status="已設新兵集合點｜點空地可更改。"
+	compact_grid_after_order()
+	return true
+
+# R345: actual contextual native ground order (ordinary point and semantic
+# bridge) now arranges pure-military cohorts across a full frontage.
+# Single, mixed civil/military, loaded, unknown, placement and older route
+# orders still use the exact inherited dispatch. No save or actor schema.
+const R345SixFormation=preload("res://frontier_r345_six_military_formation.gd")
+var r345_formation_tick:=-1
+var r345_formation_model_id:=0
+var r345_formation_anchor:=Vector2i.ZERO
+var r345_formation_goals:Dictionary={}
+
+func r345_formation_current_at(cell:Vector2i)->bool:
+	return ParallelScope.active_view(self) and sim.r218_identity() and r345_formation_model_id==sim.get_instance_id() and r345_formation_tick==sim.ticks and r345_formation_anchor==cell and not r345_formation_goals.is_empty()
+
+func r345_formation_expected_goal(id:int,cell:Vector2i)->Variant:
+	# Only for the synchronous semantic order postcondition below. Does not
+	# expose hidden targets or accept a client-provided formation slot.
+	return r345_formation_goals.get(id,null) if r345_formation_current_at(cell) else null
+
+func group_move(cell:Vector2i)->bool:
+	r345_formation_tick=-1;r345_formation_model_id=0;r345_formation_goals.clear()
+	if not ParallelScope.active_view(self) or not sim.r218_identity() or get_tree().current_scene!=self or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d:
+		return super.group_move(cell)
+	if OS.has_feature("web") and not r272_web_route_gate_valid(false):return super.group_move(cell)
+	if match_paused or orientation_suspended or transition_pending or match_menu_open() or expanded_map_open() or debrief!=null or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or selected_group.size()<2:
+		return super.group_move(cell)
+	var planned:Dictionary=R345SixFormation.issue(sim,seat,picked_units(),cell,visible_now)
+	if planned.is_empty():return super.group_move(cell)
+	if planned.ordered.is_empty():
+		status="未能完整排列部隊｜原有指令保留，請揀另一片可見空地。"
+		return false
+	r345_formation_anchor=cell;r345_formation_tick=sim.ticks;r345_formation_model_id=sim.get_instance_id()
+	for row:Dictionary in planned.orders:
+		if row.id in planned.ordered:r345_formation_goals[row.id]=row.goal
+	return true
+
+func exact_open_pad_fallback_active()->bool:return _lab_scope() and not staff_overview
+func preview_worker_tap_scope()->bool:return exact_open_pad_fallback_active()
+
+func _show_lab_menu():
+	_r272_release_route_hold();r272_route_release.clear()
+	_r142_light_reset_lighting();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+	r86_tactical_camera_receipt.clear()
+	set_process(false)
+	lab_ready=false;title_active=true;lab_count=0;lab_wide=false;lab_new_pending=false;transition_pending=false
+	if sim!=null and sim.watchtower_fired.is_connected(on_tower_fired):sim.watchtower_fired.disconnect(on_tower_fired)
+	if is_instance_valid(world):
+		remove_child(world);world.queue_free()
+	for level in get_children():
+		if level is CanvasLayer:
+			remove_child(level);level.queue_free()
+	world=null;pause_ui=null;debrief=null;bots=null;title_screen=null
+	lab_menu=CanvasLayer.new();lab_menu.name="ParallelFrontsPrivateTitle";add_child(lab_menu)
+	var bg:=ColorRect.new();bg.color=Color("#16251c");lab_menu.add_child(bg)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var center:=CenterContainer.new();bg.add_child(center);center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var column:=VBoxContainer.new();center.add_child(column);column.add_theme_constant_override("separation",16)
+	var heading:=Label.new();locale.label(heading,"title");heading.text="霧谷王旗｜平行三路前線";heading.add_theme_font_size_override("font_size",36);heading.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;column.add_child(heading)
+	var detail:=Label.new();locale.label(detail);detail.text="六人戰場 · 3 對 3\n獨立新戰場，暫不提供儲存或續局";detail.add_theme_font_size_override("font_size",25);detail.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;column.add_child(detail)
+	title_new=Button.new();title_new.name="NewParallelFrontsSix";title_new.text="開始六人平行前線";locale.button(title_new);title_new.custom_minimum_size=Vector2(340,100);title_new.add_theme_font_size_override("font_size",28);column.add_child(title_new)
+	title_new.pressed.connect(request_lab_new.bind(6,true))
+	if _r218_direct_variant() or _r272_routed_variant():heading.text="六人均衡鐵礦前線（私人）";title_new.text="開始均衡鐵礦前線"
+	lab_status=Label.new();locale.label(lab_status);lab_status.text=("同等鐵礦服務距離｜實際戰局待驗證" if (_r218_direct_variant() or _r272_routed_variant()) else "對稱初始路距｜AI 戰略尚未完整驗證");lab_status.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;column.add_child(lab_status)
+
+func start_lab(count:int,wide:bool)->bool:
+	if count!=6 or not wide or not title_active or transition_pending:return false
+	var routed_web:bool=_r272_routed_variant()
+	# No unadmitted standalone/direct six Web start or fallback to R102.
+	if OS.has_feature("web") and not routed_web:return false
+	var r348_begin:int=Time.get_ticks_usec() if routed_web else -1
+	var r348_marks:Dictionary={}
+	var r:=ParallelEntry.start(ParallelScope.R218_PRESET if (_r218_direct_variant() or routed_web) else ParallelScope.PRESET,count,session_seed)
+	if r348_begin>=0:r348_marks["actual_model_and_ai_ready_return"]=Time.get_ticks_usec()-r348_begin
+	last_start={"entry":r.get("ok",false),"error":r.get("error",""),"controller":ParallelScope.controller(r.get("model"),r.get("bot")),"precinct":Precinct.ready(),"grand_controls":GrandControls.assets_ready(),"storehouse":StorehouseArt.prepare()}
+	if r348_begin>=0:r348_marks["required_art_and_controller_checks_return"]=Time.get_ticks_usec()-r348_begin
+	if not last_start.entry or not last_start.controller or not last_start.precinct or not last_start.grand_controls or not last_start.storehouse:
+		if is_instance_valid(lab_status):lab_status.text="六人地圖未能建立｜未修改存檔"
+		return false
+	set_process(false)
+	if sim!=null and sim.watchtower_fired.is_connected(on_tower_fired):sim.watchtower_fired.disconnect(on_tower_fired)
+	sim=r.model;session_seed=r.seed;lab_count=6;lab_wide=true;lab_ready=true;lab_error="";realm_difficulty="normal"
+	# Build real view with old controller selection and old save UI disabled.
+	enable_bots=false
+	if r348_begin>=0:r348_marks["world_rebuild_begin"]=Time.get_ticks_usec()-r348_begin
+	var ok:=rebuild_map_view("grand_estates_realm","stronghold")
+	if r348_begin>=0:r348_marks["world_rebuild_return"]=Time.get_ticks_usec()-r348_begin
+	last_start["rebuild"]=ok
+	if not ok:
+		_show_lab_menu();lab_status.text="未能重建六人戰場";return false
+	bots=r.bot;enable_bots=true
+	last_start["pause_mount"]=_mount_parallel_pause()
+	last_start["bound_controller"]=ParallelScope.controller(sim,bots)
+	last_start["view_scope"]=ParallelScope.active_view(self)
+	last_start["no_legacy_save_button"]=is_instance_valid(pause_ui) and not is_instance_valid(pause_ui.save_button)
+	if not last_start.pause_mount or not last_start.bound_controller or not last_start.view_scope or not last_start.no_legacy_save_button:
+		_show_lab_menu();lab_status.text="未能建立獨立六人控制器";return false
+	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="平行前線｜本次不儲存"
+	if r348_begin>=0:r348_marks["pause_and_controller_checks_return"]=Time.get_ticks_usec()-r348_begin
+	# Reuse existing native field-console hierarchy only after six route
+	# controller + real no-save pause UI are bound. Old UI survives HOLD.
+	if sim.r218_identity():
+		r301_battle_hud=R301HUD.new()
+		if not r301_battle_hud.mount(self):r301_battle_hud=null
+		last_start["r301_native_hud_mounted"]=r301_battle_hud!=null
+	if r348_begin>=0:r348_marks["native_hud_mount_return"]=Time.get_ticks_usec()-r348_begin
+	# Apply one actual native camera plan before first process tick.
+	r86_tactical_camera_receipt=R86TacticalCamera.apply(self,true)
+	if r348_begin>=0:r348_marks["native_camera_apply_return"]=Time.get_ticks_usec()-r348_begin
+	r142_ground.bind(self)
+	if r348_begin>=0:r348_marks["native_ground_bind_return"]=Time.get_ticks_usec()-r348_begin
+	r142_keep.bind(self)
+	if r348_begin>=0:r348_marks["native_keep_bind_return"]=Time.get_ticks_usec()-r348_begin
+	_r142_light_apply_lighting()
+	if r348_begin>=0:r348_marks["native_lighting_apply_return"]=Time.get_ticks_usec()-r348_begin
+	if routed_web:
+		# Router must confirm the actual alternate model, six keeps,
+		# native five AIs, fog and no-save UI before the game clock/input.
+		if not _r272_hold_web_route():
+			_show_lab_menu();lab_status.text="六人戰場輸入保護未能建立";return false
+		if r348_begin>=0:
+			r348_marks["exact_web_hold_ready_return"]=Time.get_ticks_usec()-r348_begin
+			last_start["r348_startup_view"]={"schema":"vc-r348-native-six-view-startup/1","actual_relative_usec":r348_marks,"actual_model_instance":str(sim.get_instance_id()),"actual_authority_unchanged":true}
+		return true
+	set_process(true)
+	return true
+
+# Preserve existing real pause-button geometry; mount actual no-save
+# lifecycle with visible confirmation. No hidden or fabricated commands.
+func _mount_parallel_pause()->bool:
+	if not is_instance_valid(pause_ui):return false
+	var old=pause_ui
+	var parent:=old.get_parent() as Control
+	if parent==null:return false
+	var anchors:Array=[old.open_button.anchor_left,old.open_button.anchor_top,old.open_button.anchor_right,old.open_button.anchor_bottom]
+	var offsets:Array=[old.open_button.offset_left,old.open_button.offset_top,old.open_button.offset_right,old.open_button.offset_bottom]
+	parent.remove_child(old);old.queue_free()
+	pause_ui=ParallelPause.new()
+	pause_ui.mount_fresh(parent,locale,map_panel.back(false),realm_high_quality)
+	pause_ui.open_button.anchor_left=anchors[0];pause_ui.open_button.anchor_top=anchors[1];pause_ui.open_button.anchor_right=anchors[2];pause_ui.open_button.anchor_bottom=anchors[3]
+	pause_ui.open_button.offset_left=offsets[0];pause_ui.open_button.offset_top=offsets[1];pause_ui.open_button.offset_right=offsets[2];pause_ui.open_button.offset_bottom=offsets[3]
+	pause_ui.toggle_requested.connect(toggle_match_pause)
+	pause_ui.quality_requested.connect(toggle_realm_render_quality)
+	pause_ui.return_requested.connect(_request_parallel_title)
+	pause_ui.confirm_requested.connect(_confirm_parallel_title)
+	pause_ui.set_paused(match_paused,false)
+	return not is_instance_valid(pause_ui.save_button) and is_instance_valid(pause_ui.find_child("ReturnPocketTitle",true,false))
+
+func _request_parallel_title():
+	if ParallelScope.active_view(self) and match_paused and pause_ui is ParallelPause:
+		pause_ui.ask("title","返回主選單？此戰局未提供儲存，進度將不保留。")
+func _confirm_parallel_title(action:String):
+	if action=="title" and ParallelScope.active_view(self) and match_paused and pause_ui is ParallelPause:
+		_finish_parallel_title.call_deferred(sim.get_instance_id())
+func _finish_parallel_title(model_id:int):
+	if ParallelScope.active_view(self) and match_paused and sim.get_instance_id()==model_id:
+		if not _r122_return_to_shared_title():
+			if OS.has_feature("web") and ParallelScope.Model.r272_web_requested():
+				if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="返回主選單未能核對｜仍在暫停"
+			else:_show_lab_menu()
+
+func _publish_web_readback():
+	# Combined native-only route: do not mount old optional Three transport.
+	# The original native world and physical controls remain authoritative.
+	if not OS.has_feature("web"):return
+	var vp:=get_viewport().get_visible_rect()
+	var buttons:Array=[]
+	if title_active and is_instance_valid(title_new) and title_new.is_inside_tree() and title_new.is_visible_in_tree():
+		var rect:=title_new.get_global_rect()
+		var clip:=rect.intersection(vp)
+		if clip.size.x>0. and clip.size.y>0.:
+			buttons.append({"name":String(title_new.name),"enabled":not title_new.disabled,"rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"clip":[clip.position.x,clip.position.y,clip.size.x,clip.size.y]})
+	var active:=ParallelScope.active_view(self)
+	var result:Dictionary={"schema":"vc-r46-parallel-fronts-six-readback/1","viewport":[vp.size.x,vp.size.y],"title":title_active,"transition":transition_pending or lab_new_pending,"buttons":buttons,"active":active,"paused":match_paused if active else false,"tick":sim.ticks if active else -1,"seats":sim.players.size() if active else 0,"keep_nodes":keep_views.size() if active else 0,"fog_size":sight_now.size() if active else 0,"model_bound":active,"mount":last_start,"save_mode":"fresh_only_codec_unqualified"}
+	r122_native_readback_seq+=1
+	var active_web:bool=active and ParallelScope.Model.r272_web_requested() and sim.r218_identity()
+	var input_ready:bool=active and r272_hold_model==0 and not match_paused and not orientation_suspended and debrief==null and not match_menu_open() and not expanded_map_open() and sim.winner<0 and is_processing() and not get_viewport().gui_disable_input
+	result.merge({"schema":"vc-r122-six-native-readback/1","profile":("vc-r272-private-six-balanced-web/1" if active_web else ParallelScope.PROFILE),"geometry":(sim.map.mirror_layout_id if active else ""),"model":(sim.open_identity if active else ""),"actual_model_instance":(str(sim.get_instance_id()) if active else ""),"sequence":r122_native_readback_seq,"native_canvas_only":true,"renderer_created":false,"native_draw_lease":false,"input_allowed":input_ready,"native_observed_ms":Time.get_ticks_msec(),"actual_route_release":r272_route_release.duplicate(true)},true)
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	if router!=null:result["route_epoch"]=router.r122_route_epoch
+	if active:
+		result.merge(_r122_observe_current_native_input(input_ready),true)
+		if input_ready:result["r316_native_local_placement"]=_r316_current_placement_candidates(result.get("world_input_exclusions",[]))
+		result["r142_native_ground"]=r142_ground.receipt(self)
+		result["r142_native_keep"]=r142_keep.receipt(self)
+		result["r142_native_lighting"]=_r142_light_current_lighting_receipt()
+		result["r301_native_hud"]=r301_battle_hud.receipt(self) if r301_battle_hud!=null else {"schema":"vc-r301-six-native-field-hud/1","actual_mounted":false}
+		result["r293_native_woodland"]=r293_woodland.receipt(self)
+		result["r316_native_worker_wool"]=r316_worker.receipt(self)
+	JavaScriptBridge.eval("window.ValleyCrownR122SixNativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
+
+func set_match_paused(paused:bool,background:bool=false):
+	super.set_match_paused(paused,background)
+	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="平行前線｜本次不儲存"
+func return_to_launch_title():
+	if _lab_scope() and sim.winner>=0 and not _r122_return_to_shared_title():
+		# Web direct six restarts are intentionally prohibited. Preserve the
+		# genuine end-state rather than dropping into an unusable standalone title.
+		if not (OS.has_feature("web") and ParallelScope.Model.r272_web_requested()):_show_lab_menu()
+# Block all inherited view save/restore entry points, even direct invocation.
+func restore_lab_text(_text:String)->bool:return false
+func restore_lab_witness(_w,_count:int,_sha:String)->bool:return false
+func capture_realm_session()->Dictionary:return {"ok":false,"error":"parallel_codec_not_qualified"}
+func _capture_realm_session_for_save(_tx)->Dictionary:return {"ok":false,"error":"parallel_codec_not_qualified"}
+func restore_realm_session(_text:String)->bool:return false
+func _apply_realm_session(_r:Dictionary)->bool:return false
+func title_save_descriptor(_kind:String)->Dictionary:return {}
+func title_mirror_save_descriptor()->Dictionary:return {}
+func title_valley_save_descriptor(_count:int)->Dictionary:return {}
+func combat_title_payload()->String:return ""
+func load_depot_saved_slot()->bool:return false
+func request_realm_save_slot():return
+func finish_realm_save_slot():return
+func queue_realm_saved_slot(_resume_process:bool,_variant:bool=false,_combat:bool=false,_highlands:bool=false,_depot:bool=false,_recovery:bool=false):return
+# No native renderer-disable/recovery lease. Existing native view survives.
+func external_viewport_recovery_active()->bool:return false
+func external_viewport_resume_ready()->bool:return false
+func external_viewport_recovery_snapshot()->Dictionary:return {}
+func external_viewport_resume_from_bridge()->bool:return false
+func _exit_tree():
+	_r272_release_route_hold()
+	_r142_light_reset_lighting();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+	if six_render_bridge!=null:
+		six_render_bridge.dispose();six_render_bridge=null
+	super._exit_tree()
+
+# Existing native Home button still pans first; zoom only after explicit
+# Home from broad view. Pinch/wheel, map jumps and manual closer zoom stay.
+# Exact source-rendered 512px portraits already admitted on native 4P.
+# The same source-role art applies only to actual R218 6P controls here.
+const R301_PORTRAITS={"villager":{"path":"res://ui/portraits/r93/villager.png","sha":"e8e3df4b51be0e3c61ceb0531d1153ce2527a4aa3a5b389928cc72cd64beee45"},"archer":{"path":"res://ui/portraits/r93/archer.png","sha":"3e1bb84b89ec9b2cd4ba4f0bf3c63cd56516b7a6988aa59b706b13477d769afe"},"barracks":{"path":"res://ui/portraits/r104/barracks.png","sha":"bcf6ef672dfc29720e538027de8d15d8d030a37fb1eaf65a3c02728cb7abbd30"},"stable":{"path":"res://ui/portraits/r104/stable.png","sha":"4049070117a066b0984ab0c7bad5e93be7f6c77fd9e66d65cced2ebef0b20aec"},"house":{"path":"res://ui/portraits/r104/house.png","sha":"bce446013e6eb3ffff9e4787e799138b77425c45df3684b3dadee63145d8d8ac"},"farm":{"path":"res://ui/portraits/r104/farm.png","sha":"0bc6925311eb01849d3a4375a9de00d0553ee8aa83f0d576c29483356687b2df"},"storehouse":{"path":"res://ui/portraits/r104/storehouse.png","sha":"b4e55a9b8a33b03e694c0e9b50afbdbcc5960adca3fd0d9cc346eaf21fc05691"}}
+func command_portrait(kind:String)->Texture2D:
+	if _lab_scope() and sim.r218_identity() and seat==0 and enable_art_portraits and R301_PORTRAITS.has(kind):
+		var pin:Dictionary=R301_PORTRAITS[kind]
+		var key:String="r301:"+kind
+		if not portrait_textures.has(key):
+			# Source PNG bytes are pinned in the build ledger; exported
+			# PCK may contain only imported Texture2D, not raw PNG bytes.
+			if ResourceLoader.exists(pin.path,"Texture2D"):
+				var tex:=load(pin.path) as Texture2D
+				if tex!=null and tex.resource_path==pin.path and tex.get_size()==Vector2(512,512):portrait_textures[key]=tex
+		if portrait_textures.has(key):return portrait_textures[key]
+	return super.command_portrait(kind)
+
+func _r102_reflow():
+	if r301_battle_hud!=null and is_instance_valid(r301_battle_hud.root) and r301_battle_hud.root.is_inside_tree():
+		# During temporary staff/modal states never run old anchored layout
+		# against already reparented controls. Resume on genuine active view.
+		if r301_battle_hud.active(self):r301_battle_hud.reflow(self)
+		return
+	super._r102_reflow()
+
+func refresh(delta:float):
+	super.refresh(delta)
+	r142_keep.r263_tick(self)
+	_r316_update_placement_ink()
+
+func focus_home():
+	super.focus_home()
+	if _lab_scope() and not title_active and not transition_pending and not match_paused and not orientation_suspended and pending.is_empty() and touch.positions.is_empty() and camera.size>=31.:
+		var framed:Dictionary=R86TacticalCamera.apply(self,false)
+		if framed.get("applied",false):r86_tactical_camera_receipt=framed
+
+# Only called after the foregoing existing native pause confirmation/winner.
+func _r122_return_to_shared_title()->bool:
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	return router!=null and router.return_from_confirmed_match(self)
+
+# Current native observational input data only. No synthetic input, no
+# external authority, and no hidden enemy/stock export.
+func _r122_observe_current_native_input(input_ready:bool)->Dictionary:
+	var vp:Rect2=get_viewport().get_visible_rect()
+	var exclusions:Array=[]
+	if input_ready:
+		for node:Node in find_children("*","Control",true,false):
+			var ui:=node as Control
+			if not is_instance_valid(ui) or not ui.is_visible_in_tree() or (ui.mouse_filter!=Control.MOUSE_FILTER_STOP and not ui is Button):continue
+			var r:Rect2=ui.get_global_rect().intersection(vp)
+			if r.has_area():exclusions.append([r.position.x,r.position.y,r.size.x,r.size.y])
+	var rows:Array=[]
+	if input_ready:
+		for id:int in sim.players[seat].worker_ids:
+			var a:Dictionary=sim._actor(seat,id,true)
+			if a.is_empty() or not units.has(id) or not is_instance_valid(units[id]) or not units[id].is_visible_in_tree() or not visible_now(a.pos) or not sim._visible(seat,a.pos):continue
+			var w:Vector3=units[id].position+Vector3.UP*.52
+			if camera.is_position_behind(w):continue
+			var at:Vector2=camera.unproject_position(w)
+			if not vp.has_point(at) or exclusions.any(func(r):return Rect2(r[0],r[1],r[2],r[3]).has_point(at)):continue
+			if preview_worker_tap_direct_id(at)!=id or not preview_worker_tap_clear_ground(at):continue
+			rows.append({"id":id,"cell":[a.pos.x,a.pos.y],"point":[at.x,at.y],"mode":a.mode,"cargo":a.cargo,"native_classifier_direct_id":id,"actual_model_tick":sim.ticks})
+	# Exact current native axial projection, not square substitution.
+	var center:Vector2i=cell_at(ground_on_screen(vp.get_center()))
+	var origin:Vector2=camera.unproject_position(where(center))
+	var q:Vector2=camera.unproject_position(where(center+Vector2i.RIGHT))-origin
+	var r:Vector2=camera.unproject_position(where(center+Vector2i.DOWN))-origin
+	var picked:Array=picked_units()
+	return {"width":sim.map.width,"radius":sim.map.radius,"hex":sim.map.hex,"current_b64":Marshalls.raw_to_base64(sight_now),"world_input_exclusions":exclusions,"own_current_worker_points":rows,"picked":picked,"pending":pending,"bank":sim.bank(seat),"ground":{"origin_cell":[center.x,center.y],"origin_point":[origin.x,origin.y],"q_axis":[q.x,q.y],"r_axis":[r.x,r.y]}}

@@ -1,0 +1,21 @@
+{
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_paid_house": false,
+  "actual_prior_timeout_not_retried": true,
+  "actual_roof_raster": false,
+  "actual_runtime": false,
+  "files": {
+    "actual-hold-diagnostic.json": "4fb56e3791f2743d25884e73924ba53244ba0673fc93f5ece8d0f41ff8ad6ee3",
+    "capture_delta_preview.py": "104875ade8ca6e3172c6131d7d2401b4e9f981d82a3e91a9170863a6b9642e70",
+    "compact.js": "73f31660fc84364989484c43ee6b1b9afc0c446d97c5c4182de47ec76844d30c",
+    "witness-live-placement.patch": "beea4b7800d2c319d151ee2e364c3df1c0f790498811ebf4ca747799d90106bb"
+  },
+  "must_rebase_to_distinct_future_actual_sealed_stage": true,
+  "native_viewport_rect_vs_extent_shape_checked_from_actual_raw_receipt": true,
+  "previous_raw_hold_preserved": "bebc8f850eb3628eea4fb8ec8eb33fd67348285ef10b16cbfded00523e1c32d9",
+  "schema": "vc-r344-live-native-current-house-candidate-source-only/1",
+  "source_patch_scope_only": "actual concurrent current candidate acquisition, one touch, native event-time proofs unmodified",
+  "static_js_node_check": true,
+  "static_python_ast_parse": true
+}

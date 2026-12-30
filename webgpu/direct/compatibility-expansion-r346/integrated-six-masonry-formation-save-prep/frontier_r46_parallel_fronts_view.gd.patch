@@ -1,0 +1,44 @@
+--- a/frontier_r46_parallel_fronts_view.gd
++++ b/frontier_r46_parallel_fronts_view.gd
+@@ -497,6 +497,41 @@
+ 	compact_grid_after_order()
+ 	return true
+ 
++# R345: actual contextual native ground order (ordinary point and semantic
++# bridge) now arranges pure-military cohorts across a full frontage.
++# Single, mixed civil/military, loaded, unknown, placement and older route
++# orders still use the exact inherited dispatch. No save or actor schema.
++const R345SixFormation=preload("res://frontier_r345_six_military_formation.gd")
++var r345_formation_tick:=-1
++var r345_formation_model_id:=0
++var r345_formation_anchor:=Vector2i.ZERO
++var r345_formation_goals:Dictionary={}
++
++func r345_formation_current_at(cell:Vector2i)->bool:
++	return ParallelScope.active_view(self) and sim.r218_identity() and r345_formation_model_id==sim.get_instance_id() and r345_formation_tick==sim.ticks and r345_formation_anchor==cell and not r345_formation_goals.is_empty()
++
++func r345_formation_expected_goal(id:int,cell:Vector2i)->Variant:
++	# Only for the synchronous semantic order postcondition below. Does not
++	# expose hidden targets or accept a client-provided formation slot.
++	return r345_formation_goals.get(id,null) if r345_formation_current_at(cell) else null
++
++func group_move(cell:Vector2i)->bool:
++	r345_formation_tick=-1;r345_formation_model_id=0;r345_formation_goals.clear()
++	if not ParallelScope.active_view(self) or not sim.r218_identity() or get_tree().current_scene!=self or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d:
++		return super.group_move(cell)
++	if OS.has_feature("web") and not r272_web_route_gate_valid(false):return super.group_move(cell)
++	if match_paused or orientation_suspended or transition_pending or match_menu_open() or expanded_map_open() or debrief!=null or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or selected_group.size()<2:
++		return super.group_move(cell)
++	var planned:Dictionary=R345SixFormation.issue(sim,seat,picked_units(),cell,visible_now)
++	if planned.is_empty():return super.group_move(cell)
++	if planned.ordered.is_empty():
++		status="未能完整排列部隊｜原有指令保留，請揀另一片可見空地。"
++		return false
++	r345_formation_anchor=cell;r345_formation_tick=sim.ticks;r345_formation_model_id=sim.get_instance_id()
++	for row:Dictionary in planned.orders:
++		if row.id in planned.ordered:r345_formation_goals[row.id]=row.goal
++	return true
++
+ func exact_open_pad_fallback_active()->bool:return _lab_scope() and not staff_overview
+ func preview_worker_tap_scope()->bool:return exact_open_pad_fallback_active()
+ 

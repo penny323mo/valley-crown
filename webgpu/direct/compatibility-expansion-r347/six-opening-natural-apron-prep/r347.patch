@@ -1,0 +1,174 @@
+--- a/frontier_r142_six_detailed_keep.gd
++++ b/frontier_r142_six_detailed_keep.gd
+@@ -20,6 +20,9 @@
+ var r296_mesh:Mesh
+ var r296_pose:Transform3D
+ var r296_error:=""
++var r347_edge_stage:bool=false
++var r347_edge_attempted:bool=false
++var r347_edge_reason:="not_attempted"
+ var r296_ashlar=Architecture.new()
+ var r296_dressed:Dictionary={}
+ var r296_dressed_error:=""
+@@ -29,12 +32,17 @@
+ 	_r296_restore_court();_r296_restore_dressed()
+ 	r296_ashlar.reset();r296_dressed_error=""
+ 	r296_view=null;r296_frame=-1;r296_cobble.reset();r296_path_normal=null;r296_error=""
++	r347_edge_attempted=false;r347_edge_reason="not_attempted"
+ 	super.reset()
+ 
+ func bind(v)->bool:
+ 	r296_view=v
+ 	var ok:bool=super.bind(v)
+ 	r296_view=null
++	# Initial native ground is already bound at R46 start, so the truly
++	# original earth diffuse and normal are immediately available.
++	# Do not make first-frame terrain blend wait on stone/cap jobs.
++	if ok:_r347_early_court(v)
+ 	return ok
+ 
+ func _r296_scope(v)->bool:
+@@ -137,6 +145,7 @@
+ func r263_tick(v)->bool:
+ 	if not _r296_scope(v):r306_caps.hide();_r296_restore_court();_r296_restore_dressed();return false
+ 	if not current_visible_detail(v):r306_caps.hide();_r296_restore_court();_r296_restore_dressed();return false
++	if not r347_edge_attempted:_r347_early_court(v)
+ 	var frame:int=Engine.get_process_frames()
+ 	if frame==r296_frame or v.sim.ticks<40:return false
+ 	if not r263_committed and r263_failed.is_empty():
+@@ -236,13 +245,84 @@
+ 		r296_prev.set_shader_parameter("ruined",r296_material.get_shader_parameter("ruined"))
+ 		r296_paving.material_override=r296_prev
+ 	r296_paving=null;r296_prev=null;r296_material=null;r296_mesh=null
++	r347_edge_stage=false
++	# If a previous actually-bound court loses native visibility, permit a
++	# fresh admission on genuine re-entry; not an identical failed source retry.
++	if r347_edge_reason=="early_authentic_path_bound" or r347_edge_reason=="full_original_cobble_bound":r347_edge_attempted=false;r347_edge_reason="not_attempted"
++
++func _r347_early_court(v)->bool:
++	if r347_edge_attempted or r296_paving!=null:return false
++	if not _r296_scope(v) or not current_visible_detail(v):return false
++	r347_edge_attempted=true
++	var paving:=v.keep_views[v.seat].get_node_or_null("OccupiedPaving") as MeshInstance3D
++	if not is_instance_valid(paving) or not paving.is_visible_in_tree() or paving.mesh==null or paving.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or Curtain.triangle_count(paving.mesh)!=366:
++		r347_edge_reason="actual existing 61-cell native apron held";return false
++	var prior:=paving.material_override as ShaderMaterial
++	if prior==null or prior.shader!=Forecourt.PLAZA or prior.get_shader_parameter("axial_hex")!=true or prior.get_shader_parameter("ash_team")!=false:
++		r347_edge_reason="exact original native court material held";return false
++	var entry:Vector2=v.sim.map.world_position(v.sim.players[v.seat].entry-v.sim.players[v.seat].keep,v.CELL).normalized()
++	var home:Vector2=v.sim.map.world_position(v.sim.players[v.seat].keep,v.CELL)
++	if not entry.is_equal_approx(prior.get_shader_parameter("entry_dir")) or not home.is_equal_approx(prior.get_shader_parameter("home_world")):
++		r347_edge_reason="actual native home/entry pose held";return false
++	var originals:Dictionary={"pavers":Forecourt.COURT_DIFF,"pavers_normal":Forecourt.COURT_NORMAL,"pavers_arm":Forecourt.COURT_ARM}
++	for key:String in originals:
++		var tex:Texture2D=prior.get_shader_parameter(key)
++		if tex==null or tex.resource_path!=originals[key] or tex.get_size()!=Vector2(512,512):
++			r347_edge_reason="exact original unchanged temporary cobble held";return false
++	# Borrow existing exact authenticated current terrain textures only.
++	# No FileAccess, _normal(), exact_texture() or new ImageTexture here.
++	# If unavailable, retain untouched old court and let existing later
++	# R296 scheduler qualify full original art once; no invented source.
++	var earth:Texture2D=v.r70_native_hd.textures.get("earth_diff")
++	var normal:Texture2D=v.r142_ground.normals.get("r82_track_normal")
++	var ground:Dictionary=v.r142_ground.receipt(v)
++	if not ground.get("actual_bound",false) or not ground.get("r289_actual_photo_parity",false) or earth==null or normal==null or earth.get_size()!=Vector2(2048,2048) or normal.get_size()!=Vector2(2048,2048) or not earth.resource_name.contains(HD.PINS.earth_diff.sha):
++		r347_edge_reason="existing authenticated native 2K path pair unavailable";return false
++	var actual_mesh:Mesh=paving.mesh;var actual_pose:Transform3D=paving.global_transform
++	var mat:=ShaderMaterial.new();mat.shader=R296Court
++	for key:String in ["home_world","entry_dir","ruined","pavers","pavers_normal","pavers_arm"]:mat.set_shader_parameter(key,prior.get_shader_parameter(key))
++	mat.set_shader_parameter("earth",earth);mat.set_shader_parameter("earth_normal",normal)
++	if mat.get_shader_parameter("earth")!=earth or mat.get_shader_parameter("earth_normal")!=normal or mat.get_shader_parameter("pavers")!=prior.get_shader_parameter("pavers") or mat.get_shader_parameter("pavers_normal")!=prior.get_shader_parameter("pavers_normal") or mat.get_shader_parameter("pavers_arm")!=prior.get_shader_parameter("pavers_arm"):
++		r347_edge_reason="actual early native shader input check held";return false
++	paving.material_override=mat
++	if paving.material_override!=mat or paving.mesh!=actual_mesh or not paving.global_transform.is_equal_approx(actual_pose):
++		paving.material_override=prior;r347_edge_reason="actual early native shader assignment held";return false
++	r296_paving=paving;r296_prev=prior;r296_material=mat;r296_mesh=actual_mesh;r296_pose=actual_pose;r296_path_normal=normal
++	r347_edge_stage=true;r347_edge_reason="early_authentic_path_bound"
++	return true
++
++func _r347_complete_cobble(v,frame:int)->bool:
++	# Later normal scheduler owns one original texture decode/upload per
++	# process frame. Keep identical feather shader and geometry throughout.
++	r296_frame=frame
++	for role:String in ["diff","normal","arm"]:
++		if not r296_cobble.textures.has(role):
++			if not r296_cobble._load(role):
++				r296_error="exact original 2K six paving unavailable "+role
++			return true
++	var params:Dictionary={"pavers":"diff","pavers_normal":"normal","pavers_arm":"arm"}
++	var previous:Dictionary={}
++	for key:String in params:
++		var t:Texture2D=r296_cobble.textures[params[key]]
++		if t==null or t.get_size()!=Vector2(2048,2048):r296_error="actual original staged 2K cobble held";return true
++		previous[key]=r296_material.get_shader_parameter(key)
++	for key:String in params:r296_material.set_shader_parameter(key,r296_cobble.textures[params[key]])
++	var valid:bool=is_instance_valid(r296_paving) and r296_paving.mesh==r296_mesh and r296_paving.global_transform.is_equal_approx(r296_pose) and r296_paving.material_override==r296_material
++	for key:String in params:valid=valid and r296_material.get_shader_parameter(key)==r296_cobble.textures[params[key]]
++	if not valid:
++		for key:String in previous:r296_material.set_shader_parameter(key,previous[key])
++		r296_error="actual original staged cobble assignment held";return true
++	r347_edge_stage=false;r347_edge_reason="full_original_cobble_bound"
++	return true
+ 
+ func _r296_court_tick(v,frame:int)->bool:
+ 	if not r296_error.is_empty():return false
+ 	var holder:Node3D=v.keep_views[v.seat]
+ 	var paving:=holder.get_node_or_null("OccupiedPaving") as MeshInstance3D
+ 	if r296_paving!=null:
+-		if paving!=r296_paving or paving.mesh!=r296_mesh or not paving.global_transform.is_equal_approx(r296_pose) or paving.material_override!=r296_material:_r296_restore_court()
++		if paving!=r296_paving or paving.mesh!=r296_mesh or not paving.global_transform.is_equal_approx(r296_pose) or paving.material_override!=r296_material:
++			_r296_restore_court();return false
++		if r347_edge_stage:return _r347_complete_cobble(v,frame)
+ 		return false
+ 	if paving==null or not paving.is_visible_in_tree() or paving.mesh==null or paving.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:return false
+ 	var prior:=paving.material_override as ShaderMaterial
+@@ -283,6 +363,7 @@
+ 	r296_paving=paving;r296_prev=prior;r296_material=mat;r296_mesh=paving.mesh;r296_pose=paving.global_transform
+ 	paving.material_override=mat
+ 	if paving.material_override!=mat:_r296_restore_court();r296_error="actual existing paving assignment held"
++	else:r347_edge_reason="full_original_cobble_bound"
+ 	return true
+ 
+ func receipt(v)->Dictionary:
+@@ -293,5 +374,8 @@
+ 		var node:MeshInstance3D=r296_dressed.mesh;var m:StandardMaterial3D=r296_dressed.material
+ 		dressed_ok=is_instance_valid(node) and node.is_visible_in_tree() and node.mesh==r296_dressed.original_mesh and node.global_transform.is_equal_approx(r296_dressed.pose) and node.layers==r296_dressed.layers and node.cast_shadow==r296_dressed.shadow and node.get_active_material(0)==m and m.albedo_texture==r296_ashlar.textures.get("dressed_diff") and m.normal_texture==r296_ashlar.textures.get("r198_dressed_normal") and m.roughness_texture==r296_ashlar.textures.get("r198_dressed_arm") and m.ao_texture==m.roughness_texture
+ 	result["r296_native_six_masonry_forecourt"]={"actual_dressed_donor_6702_triangles":6702 if dressed_ok else 0,"actual_dressed_original_2k_diffuse_normal_arm":[2048,2048,2048] if dressed_ok else [],"actual_dressed_world_repeats":[r296_dressed.native_repeat,r296_dressed.native_repeat*.20] if dressed_ok else [],"actual_dressed_source_mesh_unchanged":dressed_ok,"dressed_error":r296_dressed_error,"actual_same_curtain_material_slots":curtain_rows.size() if _r263_current(v) and curtain_rows.size()==2 else 0,"actual_original_masonry_2k_slots":r263_rows.size() if _r263_current(v) else 0,"actual_existing_court_bound":ready,"actual_same_paving_mesh_pose":ready,"actual_cobble_diffuse_normal_arm_pixels":[2048,2048,2048] if ready else [],"actual_path_diffuse_normal_pixels":[2048,2048] if ready else [],"actual_existing_terrain_blend":ready,"new_ground_or_query_geometry":false,"actual_raster_verified":false,"reason":r296_error}
++	var edge:bool=current_visible_detail(v) and is_instance_valid(r296_paving) and r296_paving.is_visible_in_tree() and r296_paving.mesh==r296_mesh and r296_paving.global_transform.is_equal_approx(r296_pose) and r296_paving.material_override==r296_material and r296_material.shader==R296Court and r296_material.get_shader_parameter("earth")==v.r70_native_hd.textures.get("earth_diff") and r296_material.get_shader_parameter("earth_normal")==r296_path_normal
++	var early:bool=edge and r347_edge_stage and r296_prev!=null and r296_material.get_shader_parameter("pavers")==r296_prev.get_shader_parameter("pavers") and r296_material.get_shader_parameter("pavers_normal")==r296_prev.get_shader_parameter("pavers_normal") and r296_material.get_shader_parameter("pavers_arm")==r296_prev.get_shader_parameter("pavers_arm")
++	result["r347_native_six_natural_apron"]={"actual_edge_shader_bound":edge,"actual_same_native_mesh_pose":edge,"actual_original_2k_path_pair":[2048,2048] if edge else [],"actual_early_unchanged_cobble":[512,512,512] if early else [],"actual_full_original_cobble":[2048,2048,2048] if ready else [],"edge_fade_world_m":[1.86,2.67] if edge else [],"max_variation_world_m":.105 if edge else 0.,"new_early_texture_uploads":0,"reason":r347_edge_reason,"full_cobble_error":r296_error,"actual_raster_verified":false,"geometry_query_fog_changed":false}
+ 	result["r306_six_authentic_coping_gate"]=r306_caps.receipt(v,self)
+ 	return result
+--- a/frontier_r296_six_forecourt.gdshader
++++ b/frontier_r296_six_forecourt.gdshader
+@@ -26,13 +26,20 @@
+ 	vec3 arm=texture(pavers_arm,uv).rgb;
+ 	vec3 soil=texture(earth,path_uv).rgb;
+ 	float grain=dot(soil,vec3(.22,.70,.08));
+-	float irregular=clamp((grain-.50)*.28,-.07,.07);
++	// Authentic source photo grain breaks up the broad contact edge.
++	// Bounded at .105m; even the missing front keep cell is outside
++	// the conservative 2.67+.105m fade cutoff.
++	float irregular=clamp((grain-.50)*.38,-.105,.105);
+ 	float radial=length(local*vec2(1.0,.96));
+ 	// Courtyard/tapered gate path, no outline traced along cell polygon.
+ 	float inner=1.-smoothstep(1.35,2.20,radial+irregular);
+ 	float lane=smoothstep(.15,.65,local.y)*(1.-smoothstep(.52,1.03,abs(local.x)+irregular));
+ 	float stone_weight=clamp(max(inner,lane)*(1.-smoothstep(2.05,2.55,radial)),0.,1.);
+-	vec3 dirt=mix(soil,soil*vec3(.82,.79,.68),.43);
++	// Retain darker packed soil near the stone contact. Match the actual
++	// underlying path texture phase near the edge, rather than drawing
++	// a uniform bright plaster-coloured apron all the way to the hex.
++	float contact=1.-smoothstep(1.72,2.52,radial+irregular);
++	vec3 dirt=mix(soil,soil*vec3(.82,.79,.68),.43*contact);
+ 	vec3 color=mix(dirt,stone*vec3(.89,.89,.84),stone_weight);
+ 	ALBEDO=ruined?mix(color,vec3(.27,.24,.20),.48):color;
+ 	ROUGHNESS=mix(.96,clamp(arm.g,.68,1.),stone_weight);
+@@ -45,6 +52,6 @@
+ 	NORMAL=normalize((VIEW_MATRIX*vec4(world_n,0.)).xyz);
+ 	// Fade fully to actual continuous terrain before the former hard polygon
+ 	// edge. The original occupied mesh and its authoritative callbacks remain.
+-	ALPHA=1.-smoothstep(2.00,2.67,radial+irregular);
++	ALPHA=1.-smoothstep(1.86,2.67,radial+irregular);
+ 	if(ALPHA<.005)discard;
+ }

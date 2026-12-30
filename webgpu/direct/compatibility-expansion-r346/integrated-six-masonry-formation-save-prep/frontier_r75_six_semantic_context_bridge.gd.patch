@@ -1,0 +1,20 @@
+--- a/frontier_r75_six_semantic_context_bridge.gd
++++ b/frontier_r75_six_semantic_context_bridge.gd
+@@ -192,10 +192,17 @@
+ 		applying=true
+ 		var moved:bool=g.group_move(cell)
+ 		if not moved:applying=false;return _reject("ground_native_order_refused",id)
++		# Exact six formation slots may span beyond the legacy radius-three
++		# dispatch. Check each synchronous native assigned goal, not a
++		# broader tolerance or client-supplied approximation.
++		var exact_formation:bool=g.has_method("r345_formation_current_at") and g.r345_formation_current_at(cell)
+ 		for selected_id:int in previous:
+ 			var a:Dictionary=g.sim._actor(g.seat,selected_id)
+ 			if a.is_empty() or a.mode!="move":continue
+ 			var actual_goal:bool=a.goal==cell if previous.size()==1 else g.sim.map.distance(a.goal-cell)<=3
++			if exact_formation:
++				var expected:Variant=g.r345_formation_expected_goal(selected_id,cell)
++				actual_goal=expected is Vector2i and a.goal==expected
+ 			var changed:bool=[a.mode,a.goal,a.path,a.cursor,a.pace]!=before[selected_id]
+ 			# Single native accepted move is exact success; group command may
+ 			# partially accept, count only explicitly changed matching orders.

@@ -1,0 +1,62 @@
+--- a/frontier_r118_spacing_records_title.gd
++++ b/frontier_r118_spacing_records_title.gd
+@@ -25,7 +25,7 @@
+ 	r148_selected_id="";r148_selected_sha="";r148_selected_tick=-1
+ 	if is_instance_valid(r148_continue_button):
+ 		r148_continue_button.disabled=true
+-		r148_continue_button.text="核驗後繼續"
++		r148_continue_button.text="先選擇存檔核驗"
+ 
+ func _r148_rows_disabled(disabled:bool):
+ 	if not is_instance_valid(records_body):return
+@@ -47,7 +47,7 @@
+ 	r148_continue_button.text="正在恢復戰局…"
+ 	title_new.disabled=true;records_button.disabled=true;records_close.disabled=true
+ 	_r148_rows_disabled(true)
+-	records_status.text="正在核對並恢復已選戰局，原有存檔不會被改動。"
++	records_status.text="正在核對並恢復四人戰局；恢復後仍會暫停，原存檔不會被改動。"
+ 
+ func r148_restore_rejected():
+ 	r148_continue_busy=false;r148_verify_busy=false
+@@ -108,13 +108,13 @@
+ 	cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);cover.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ 	records_box=VBoxContainer.new();records_modal.add_child(records_box)
+ 	var top:=HBoxContainer.new();records_box.add_child(top)
+-	var heading:=Label.new();locale.label(heading,"title");heading.text="本機存檔紀錄" if r148_feature() else "本機存檔紀錄｜暫未開放續玩";heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL;top.add_child(heading)
++	var heading:=Label.new();locale.label(heading,"title");heading.text="四人本機存檔" if r148_feature() else "四人本機存檔｜暫未開放續玩";heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL;top.add_child(heading)
+ 	records_close=Button.new();records_close.name="R118CloseRecords";locale.button(records_close);records_close.text="返回";records_close.custom_minimum_size=Vector2(108,64);top.add_child(records_close)
+ 	records_close.pressed.connect(_close_records)
+-	records_status=Label.new();locale.label(records_status);records_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;records_status.text="讀取本版本本機存檔…";records_box.add_child(records_status)
++	records_status=Label.new();locale.label(records_status);records_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;records_status.text="讀取本版本四人本機存檔…";records_box.add_child(records_status)
+ 	if r148_feature():
+ 		r148_continue_button=Button.new();r148_continue_button.name="R148ContinueVerifiedRecord"
+-		locale.button(r148_continue_button);r148_continue_button.text="核驗後繼續"
++		locale.button(r148_continue_button);r148_continue_button.text="先選擇存檔核驗"
+ 		r148_continue_button.custom_minimum_size=Vector2(0,maxf(62.,44./float(_safe_logical().px_per_logical)))
+ 		r148_continue_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+ 		r148_continue_button.add_theme_color_override("font_color",Color("#132016"))
+@@ -135,9 +135,12 @@
+ func _refresh_records(modal_id:int):
+ 	if not is_instance_valid(records_modal) or records_modal.get_instance_id()!=modal_id:return
+ 	var slots:Dictionary=Slot117.new().list_ids()
+-	if not slots.ok:records_status.text="未能讀取本機紀錄";return
+-	if slots.ids.is_empty():records_status.text="暫無本版本存檔。戰局暫停時可手動新增。";return
+-	records_status.text=("共有 %d 個本版本紀錄（最多8個）。先核驗，再繼續戰局。"%slots.ids.size()) if r148_feature() else ("共有 %d 個本版本紀錄（最多8個）。點選可核驗，暫不能續玩。"%slots.ids.size())
++	if not slots.ok:records_status.text="未能讀取四人本機紀錄。未有修改任何存檔。";return
++	if slots.ids.is_empty():
++		records_status.text="暫無本版本四人存檔。進入四人戰局後，暫停時可手動新增。"
++		if is_instance_valid(r148_continue_button):r148_continue_button.text="暫無四人存檔"
++		return
++	records_status.text=("共有 %d 個四人本機紀錄（最多8個）。核驗後可恢復，恢復時戰局仍暫停。"%slots.ids.size()) if r148_feature() else ("共有 %d 個四人本機紀錄（最多8個）。點選可核驗，暫不能續玩。"%slots.ids.size())
+ 	for id:String in slots.ids:
+ 		var b:=Button.new();b.name="R118VerifyRecord_"+id
+ 		locale.button(b);b.text="核驗存檔 "+id.substr(0,12)
+@@ -167,7 +170,7 @@
+ 		if r148_feature() and is_instance_valid(r148_continue_button):
+ 			r148_selected_button=b;r148_selected_id=id;r148_selected_sha=result.sha256;r148_selected_tick=result.tick
+ 			r148_continue_button.text="繼續已核驗戰局";r148_continue_button.disabled=false
+-			records_status.text="已核驗此存檔。撳繼續才會恢復戰局。"
++			records_status.text="已核驗此四人存檔。撳繼續後會先恢復至暫停畫面，再撳繼續才會開始計時。"
+ 		else:records_status.text="此存檔已通過完整資料核驗；續玩功能仍未開放。"
+ 	else:
+ 		b.text="未能核驗｜"+id.substr(0,12)

@@ -1,0 +1,150 @@
+{
+  "schema": "vc-r350-six-native-original-ore-source/1",
+  "state": "SOURCE_ONLY",
+  "exact_parent": "R346 actual imported source, includes R345 barracks masonry and R345 formation, unchanged by this lane",
+  "exact_parent_import_receipt_sha256": "7930706671769f84317e937cce53907e6f75030fd6aacf08637e70877b78d415",
+  "base_source_pins": {
+    "frontier_v15_civic_crossroads_product_preview_view.gd": "475872cca1ef2153159d322a0c4d958e70c80de8d7260581c7976b31cee66d47",
+    "frontier_r46_parallel_fronts_view.gd": "f398a46fcc10f9769dd1224ed5b993cff49051afb07604ce5c6987b0f3bedd96",
+    "frontier_r122_native_ore_detail.gd": "b561ef2fee96802796e0f458cd839385221836d61297fe7775c4d9c8ebddc9a4",
+    "frontier_realm_photo_ore.gd": "a15878c1dd08b758508a58e0131a6f319e644697507244d01fa5c0049c26f326",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+    "frontier_realm_resource_inspection.gd": "8bf116a7968cb58ba84a51bbe7371c0cc2529a725d1c9399bccd5392ceb9a041",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "47b99e69e76f259a3a64e99733187153652745e03929f0aed25c24fa5b2c2f23",
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_r345_six_paid_barracks_masonry.gd": "d35712a42c039b6d2e8c130034a0fb1ec3794620e000c0580277fce31298b864",
+    "frontier_r341_six_house_thatch.gd": "3381a0b463499484e660fe512cd875edb211dbaf88c6fce8965c43afd8eeff20",
+    "export_presets.cfg": "8173a0b11ba45590fd6d82861d05bad26c522afd021eb8721e534720bc86b409"
+  },
+  "candidate_pins": {
+    "frontier_v15_civic_crossroads_product_preview_view.gd": "58eaa2aaa16fa9fa6b851178907541c79759c259e14098e649d59b13c2b7a9c0",
+    "frontier_r46_parallel_fronts_view.gd": "5cf3aa9814c70827fa89efb1ac5c6856fdd1119c86236eab21c3b4651f146eb5",
+    "frontier_r350_six_native_ore.gd": "344dd3801fd83b510ae5698cfa68f7242a0a19748617567525ca081889143e04"
+  },
+  "patch_sha256": "636457dd628796e82715dd6e63983953b0032eaf306e51e4a439d2d0a99bfa90",
+  "changed_existing": 2,
+  "added_gd": 1,
+  "new_uid_required": 1,
+  "new_binary_bytes": 0,
+  "source_dry_run": "PASS on exact R346 actual source using patch --dry-run -p1, 3 paths; original source untouched",
+  "source_model": {
+    "original_glb_path": "res://art/landscape/photo-ore-cluster.glb",
+    "actual_glb_sha256": "26c8a07cc5ff2f9d9bbb9776df04a0324a8dde9a4fa6f53f25a768f1135a0d74",
+    "decoded_glb_material": "boulder_01",
+    "existing_uv_geometry": "2520 native vertices/6120 indices/2520 UVs; existing R122/R151 source guard; no new geometry or color map transform"
+  },
+  "verified_existing_512_maps": {
+    "boulder_01_nor_gl_1k": {
+      "embedded_and_extracted_sha256": "ffca4388e2fa119f68ab54016132ddc123bd72847f9075eb3d0a91245572c539",
+      "bytes": 65066,
+      "dimensions": [
+        512,
+        512
+      ],
+      "exact_existing_extracted_path": "art/landscape/photo-ore-cluster_boulder_01_nor_gl_1k.jpg"
+    },
+    "boulder_01_diff_1k": {
+      "embedded_and_extracted_sha256": "46fe73926a2cdd7f386e142c40cea3e7a6a064dccc53d4018e9b1cc238378cb4",
+      "bytes": 57554,
+      "dimensions": [
+        512,
+        512
+      ],
+      "exact_existing_extracted_path": "art/landscape/photo-ore-cluster_boulder_01_diff_1k.jpg"
+    },
+    "boulder_01_arm_1k": {
+      "embedded_and_extracted_sha256": "145704e511e01c93c8762dd0291f4c6e553afa42ed21cc5b2f3e6274cf8b72fc",
+      "bytes": 33394,
+      "dimensions": [
+        512,
+        512
+      ],
+      "exact_existing_extracted_path": "art/landscape/photo-ore-cluster_boulder_01_arm_1k.jpg"
+    }
+  },
+  "verified_existing_original_same_donor_maps": {
+    "Diffuse": {
+      "source_path": "res://art/native-r122-ore/boulder_01_diff_2k.jpg.bin",
+      "publisher_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/boulder_01/boulder_01_diff_2k.jpg",
+      "sha256": "90bbaa17c1fe0254d2b0b6e5148264fa834953a72724d566f14af029eebe3ca3",
+      "publisher_md5": "63571077317c9a2d1db95894e0268a07",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "bytes": 3672483
+    },
+    "nor_gl": {
+      "source_path": "res://art/native-r122-ore/boulder_01_nor_gl_1k.jpg.bin",
+      "publisher_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boulder_01/boulder_01_nor_gl_1k.jpg",
+      "sha256": "0810cf6e89d89bb6eb065b4d2e2855288f5dcbd2c15c6e40ab90d462021b50aa",
+      "publisher_md5": "0c4da644d901144b53e4fe2446f3c389",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 1183552
+    },
+    "arm": {
+      "source_path": "res://art/native-r122-ore/boulder_01_arm_1k.jpg.bin",
+      "publisher_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boulder_01/boulder_01_arm_1k.jpg",
+      "sha256": "c57187c5746b6be913fa53846cb44ff78743e7ca5000f131c9627b99563c2b87",
+      "publisher_md5": "d632159982cc3121ed3d69b89a122146",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 659386
+    }
+  },
+  "origin_license": "Rico Cilliers, Poly Haven Boulder 01 CC0 1.0 https://polyhaven.com/a/boulder_01 https://polyhaven.com/license ; exact R122 official original receipt and existing source credit retained. Weathered rock photo, not proven iron ore chemistry.",
+  "source_license_sha256": "2768dcfaf00e30192f2e8eb6ea76d08d0296da99d53e82f45430643955682410",
+  "source_auth_receipt_sha256": "a514c0ba99a1336853ff9f7c15e04f80854b2869ff46d9e6126b1c81eb7d1038",
+  "exact_source_native_route": {
+    "layout_sha256": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+    "cell_m": 0.85,
+    "seat": 0,
+    "keep": [
+      50,
+      -115
+    ],
+    "stock_rows_native_source": [
+      {
+        "stock_id": 2,
+        "cell": [
+          27,
+          -107
+        ],
+        "radius": 2,
+        "mask_count": 19,
+        "starting_amount": 120
+      },
+      {
+        "stock_id": 3,
+        "cell": [
+          66,
+          -127
+        ],
+        "radius": 1,
+        "mask_count": 7,
+        "starting_amount": 120
+      }
+    ],
+    "geometry_337x337_hex": true
+  },
+  "actual_source_changes": [
+    "New exact scoped R218 six helper: current own ore id2/3 only, exact authored axial full 19- or 7-cell mask and native+view current sight, ownership and nonempty stock; exact original photo holder/fallback, native donor mesh and 512 source identity. One existing original post-frame visual material assignment; original model scale/pose/geometry/shadow/layers/UV/query unchanged and no 4P pose enlargement.",
+    "Use existing R122 original JPEG bytes and R151 material factory; actual source byte+MD5+dimensions independently read from existing files. Real 2048 diffuse,1024 normal and1024 AO/roughness channels; no resizing, generated maps, new downloads or binary paths. Original licensed source maps still packed by existing export include filter.",
+    "Current R346 V15 scheduler runs after native route and house/barracks art, skips exact known competing frame operations and binds at most one texture decode or one material assignment. Exact R346 R46 current readback appended one passive field r350_native_home_ore. Existing R345 formation and masonry additions preserved byte-for-byte.",
+    "Native visible candidate receipt exposes only current own stock/actual mapped texture dimensions and pins after real binding, same pose/mesh/query/layers and actual logical projected crop rect. Restore original exact material if current visual availability is lost; native fog fallback remains authoritative."
+  ],
+  "all_2k_claim": false,
+  "remaining_quality_gap": "Normal and ARM remain genuine authored 1024 originals, not original 2048. No same donor 2K normal/ARM found in workspace; future authenticated 2K originals require separately authorized new binary intake; no fake upscaling.",
+  "actual_parse": false,
+  "actual_import": false,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "actual_iphone": false,
+  "next_actual_witness": "Exact R346+ integrated private six load on existing R272 route. After existing native frames and R350 binding, read actual r350_native_home_ore row at existing visible stock 2 or 3, aim native camera without changing stock, capture same camera/scale localized pre/after crop from actual game render. Verify same 2040-tri mesh and transform, full axial mask/stock ID, gathering still exact native. Do not call it all-2K or actual gameplay evidence until observed."
+}

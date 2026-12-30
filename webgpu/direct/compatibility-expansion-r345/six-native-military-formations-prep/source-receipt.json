@@ -1,0 +1,46 @@
+{
+  "schema": "vc-r345-six-military-formation-source/1",
+  "state": "SOURCE_ONLY",
+  "exact_parent": "R342 actual private integrated/imported source; unchanged by this lane.",
+  "actual_parent_import_receipt_sha256": "0758fdf09de10c49ebfabcff9428835259b313daf517cf8f1444880ac9a721b0",
+  "base_source_pins": {
+    "frontier_r46_parallel_fronts_view.gd": "e983f85bcfdad31b45241bc54cf903a98eee5258ec895dc42ae8f510de56ac99",
+    "frontier_r75_six_semantic_context_bridge.gd": "be296e721623ff9121f2f37c0be4fe42f36e4a0d8731f66b863aec9ee0a0ca4d",
+    "frontier_r66_spacing_squad_formation.gd": "4758d752319a28cf1c14f711bdcbf42edc5bda0ea0b4d2b401eec7b6602829b8",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "142033f53037a401de5ebf0cad6ced94668931b8351acbb34cb9e393bef6ac35",
+    "frontier_v35_civic_crossroads_food_access_match.gd": "7151c1aa9cb56ab54aac88f18f0d98133063ee06ce3459913ceb6ca644845e09",
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+    "frontier_map_layout.gd": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b"
+  },
+  "output_source_pins": {
+    "frontier_r46_parallel_fronts_view.gd": "f398a46fcc10f9769dd1224ed5b993cff49051afb07604ce5c6987b0f3bedd96",
+    "frontier_r75_six_semantic_context_bridge.gd": "06c1a3f80e4a5f955d8354e3aa8f8b3285c55bee146b5b1eb7b35d5e5a3ae72a",
+    "frontier_r345_six_military_formation.gd": "ceadc4ad18ec0305ed9c5e47c235634ded13f3d66aac7316c3fbcb75e5db97c1"
+  },
+  "patch_sha256": "ac65bc40dfbad1a4ef3e47da9efbf2042385233f91e182bee11a5ae966f31e4c",
+  "source_change_counts": {
+    "changed_existing": 2,
+    "added_gd": 1,
+    "new_uid_to_be_materialized_by_future_import": 1
+  },
+  "actual_patch_dry_run": "PASS on exact actual imported R342 with patch --dry-run -p1, all three paths; no mutation.",
+  "actual_import": false,
+  "actual_parse": false,
+  "actual_runtime": false,
+  "actual_web": false,
+  "actual_iphone": false,
+  "actual_screenshot": false,
+  "prior_limitation": "R46 six inherits frontier_team_view.group_move, which ranks only fixed radius-three slots, may partially move a large selection; prior R66 role-ranked full-plan route is 4P-specific.",
+  "actual_source_changes": [
+    "Exact R218 human 6P only, active scene and current visible known ground: ordinary contextual ground and existing semantic move both dispatch through native R345 formation planner for 2–64 pure military actors.",
+    "Spear/armour frontline, cavalry middle, archers behind and siege rearmost relative to movement heading; balanced short ranks and source lateral order; current-visible axial hex destinations radius 3–10, unique assigned goals and current-visible walkable paths; one shared march pace equal to actual slowest selected native unit class.",
+    "Plan complete visible cohort before changing any actor. Current positions and visible own moving destinations reserved for nonselected units; verify each unique id and each unique destination plus adjacent current visible/free route and native speed before ordinary _keep_path commit. No hidden enemy future goals. No partial new command from the formation planner when full route unavailable; prior order preserved.",
+    "R46 returns inherited group_move for non-R218, single, mixed civil/military, unavailable/unknown/exploration, pause/rally/placement/modal contexts. Existing native point arbitration and direct unit/facility attack/gather untouched.",
+    "R75 semantic after actual native group_move tests exact planner-assigned slot (synchronous model identity, anchor and tick), with existing genuine native order change requirement. Legacy radius-three postcondition retained only for inherited path; no broader generic tolerance or new client-supplied target."
+  ],
+  "preserves": "No new persistent model/actor fields, no physics/collision rewrite or change to damage/economy/fees/fog/AI/save schema, no R341 pursuit code change, no new game route, CI or deployment. Current model _keep_path/advance_ticks still authoritative, including inherited subsequent route repair.",
+  "not_claimed": "Distinct formation destination does not establish collision-free movement during transit, behavior after subsequent dynamic obstacle, all-role production/training, iPhone FPS or deployed UI. Larger formation commands reserve distinct destinations; subsequent actual path behavior needs real native qualification.",
+  "followup_witness": "One private R218 browser/native capture after integrated export, use actual paid and alive >=12 representative military in a current visible clear area, real rectangle selection and blank-ground action. Verify observed count mode=move, unique goals, native paths adjacency/start/end and actual waypoint progress/final positions, rank projected forward centroid per role, exact march min speed, then deliberately known invalid target retains all prior orders; separate unknown scouting and mixed worker unchanged only if cheap. Raw screenshot same camera actual before/after no fake."
+}

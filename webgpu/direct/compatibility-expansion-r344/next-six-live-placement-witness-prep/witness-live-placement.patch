@@ -1,0 +1,59 @@
+--- a/compact.js
++++ b/compact.js
+@@ -14,13 +14,24 @@
+   if(!actor)return false;
+   const n=window.ValleyCrownR122SixNativeReadback;
+   if(!n||!n.input_allowed||n.paused||at-n.published_browser_ms<0||at-n.published_browser_ms>1500||n.actual_model_instance!==cfg.model||n.route_epoch!==cfg.epoch||js(n.ground)!==js(cfg.ground)||js(n.picked)!==js([cfg.selected]))return false;
+-  const p=cfg.goal.css;
+-  if(document.elementFromPoint(...p)?.id!=='canvas')return false;
+-  const local=n.r316_native_local_placement, cell=cfg.goal.cell;
+-  if(local?.schema!=='vc-r316-visible-footprint-local-preview/1'||local.tick!==n.tick||local.kind!=='housing'||local.native_legal_permission_claimed!==false||Math.abs(n.tick-a.tick)>5)return false;
+-  const hit=local.candidates?.find(x=>js(x.cell)===js(cell)&&x.full_current_visible===true&&x.native_local_clear_only===true&&x.native_legal_permission_claimed===false&&x.known_blocked_cells===0&&x.actual_static_road_cells?.length===0&&x.footprint_count===13&&x.actual_native_footprint?.length===13&&x.actual_native_footprint.every(y=>y.blockers?.length===0));
+-  if(!hit||js(cell)==='[47,-119]'||Math.hypot(hit.point[0]-cfg.goal.logical[0],hit.point[1]-cfg.goal.logical[1])>.5)return false;
+-  return {aim:{...a},route:{epoch:r.epoch,model:r.model_instance,sequence:r.sequence,own_selected:r.own_selected},actor,point:p,observed_browser_ms:at,actual_compact_age_ms:at-a.published_browser_ms,actual_dom_hit:true,actual_ground_projection:n.ground,actual_current_native_local_placement:hit,actual_local_preview_tick:n.tick,dispatch_baseline:baseline};
++  // Candidate coordinates depend on the moving native worker. Select a real
++  // eligible footprint in this exact current publication, not an old frozen one.
++  // All prior freshness, selected actor cargo0, dispatch and geometry gates remain.
++  const local=n.r316_native_local_placement;
++  if(n.pending!=='housing'||!Array.isArray(n.viewport)||n.viewport.length!==2||n.viewport[0]!==v[2]||n.viewport[1]!==v[3]||js(r.viewport)!==js(v)||local?.schema!=='vc-r316-visible-footprint-local-preview/1'||local.tick!==n.tick||local.kind!=='housing'||local.native_legal_permission_claimed!==false||local.actual_candidate_scan_limit!==18||!Array.isArray(local.candidates)||local.candidates.length>3||Math.abs(n.tick-a.tick)>5||!Array.isArray(n.world_input_exclusions))return false;
++  const candidates=local.candidates.filter(x=>x.kind==='housing'&&x.cell?.length===2&&x.cell.every(Number.isInteger)&&js(x.cell)!=='[47,-119]'&&x.point?.length===2&&x.point.every(Number.isFinite)&&x.full_current_visible===true&&x.native_local_clear_only===true&&x.native_legal_permission_claimed===false&&x.known_reason_short===''&&x.known_reason_detail===''&&x.known_blocked_cells===0&&x.actual_static_road_cells?.length===0&&x.footprint_count===13&&x.actual_native_footprint?.length===13&&x.actual_native_footprint.every(y=>y.cell?.length===2&&y.cell.every(Number.isInteger)&&y.blockers?.length===0));
++  // Preserve native candidate order, preferring the historical R330 site
++  // exclusively when it is one of the actual currently clear footprints.
++  candidates.sort((x,y)=>Number(js(y.cell)==='[42,-106]')-Number(js(x.cell)==='[42,-106]'));
++  for(const hit of candidates){
++   const q=hit.point,p=[rect.x+(q[0]-v[0])*rect.width/v[2],rect.y+(q[1]-v[1])*rect.height/v[3]];
++   if(q[0]<v[0]||q[1]<v[1]||q[0]>=v[0]+v[2]||q[1]>=v[1]+v[3]||p.some((v,i)=>v<32||v>(i===0?1280:720)-32)||document.elementFromPoint(...p)?.id!=='canvas'||n.world_input_exclusions.some(b=>!Array.isArray(b)||b.length!==4||!b.every(Number.isFinite)||q[0]>=b[0]&&q[0]<=b[0]+b[2]&&q[1]>=b[1]&&q[1]<=b[1]+b[3]))continue;
++   // Native event classifier and event-time debit still independently verify
++   // this exact goal, no admission or legal-permission conclusions from preview.
++   const chosen={cell:[...hit.cell],logical:[...q],css:[...p],actualModelTick:n.tick,actualSelectedId:actor.id,actual_native_local_clear_footprint:hit,native_legal_permission_claimed:false};
++   return {aim:{...a},route:{epoch:r.epoch,model:r.model_instance,sequence:r.sequence,own_selected:r.own_selected},actor,point:p,observed_browser_ms:at,actual_compact_age_ms:at-a.published_browser_ms,actual_dom_hit:true,actual_ground_projection:n.ground,actual_current_native_local_placement:hit,actual_local_preview_tick:n.tick,actual_chosen_ground_goal:chosen,dispatch_baseline:baseline};
++  }
++  return false;
+  }
+  if(a.picked?.length!==0)return false;
+  const prev=window.__vcR289WitnessPrev;
+--- a/capture_once.py
++++ b/capture_once.py
+@@ -263,6 +263,10 @@
+     expr='()=>{'+compact+';return compactCandidate('+json.dumps(cfg,separators=(',',':'))+');}'
+     try:target=page.wait_for_function(expr,timeout=min(int(seconds*1000),int((deadline-time.monotonic())*1000)),polling='raf').json_value()
+     except Exception as e:out['blocked_phase']=label+'_fresh_compact_candidate';out['actual_stale_aim_inconclusive']=True;persist();raise
++    if label=='place_native_house':
++     chosen=target['actual_chosen_ground_goal']
++     need(chosen['cell']!=[47,-119] and chosen['actualSelectedId']==cfg['selected'] and chosen['css']==target['point'] and chosen['actualModelTick']==target['actual_local_preview_tick'] and chosen['actual_native_local_clear_footprint']==target['actual_current_native_local_placement'],'actual exact dynamically acquired current native house goal identity')
++     cfg['goal']=chosen
+     out['touches'][label]={'actual_touch_attempted':True,'target':target}
+     page.touchscreen.tap(*target['point'])
+     # Persist only once the trusted touch was issued.
+@@ -405,7 +409,10 @@
+     # native candidates! Never force historical coordinate or cheat.
+     goal=next((x for x in opt['groundCandidates'] if x['cell']==[42,-106]),opt['groundCandidates'][0]);need(goal['cell']!=[47,-119] and goal['actual_native_local_clear_footprint']['actual_static_road_cells']==[] and goal['actual_native_local_clear_footprint']['footprint_count']==13 and goal['native_legal_permission_claimed'] is False,'actual full visible clear 13-cell current candidate, not prior road')
+     out['actual_native_locally_clear_candidate_observed']=True;out['actual_house_placement_candidate']=goal;out['actual_same_R330_house_cell_candidate']=goal['cell']==[42,-106];persist()
+-    cfg={'model':same[1],'epoch':same[2],'selected':actor,'pending':'housing','ground':opt['n']['ground'],'goal':goal};acquire_and_tap('place_native_house',cfg,30)
++    # The earlier candidate is only a diagnostic of actual native eligibility,
++    # never a frozen aiming coordinate once the moving worker changes cells.
++    cfg={'model':same[1],'epoch':same[2],'selected':actor,'pending':'housing','ground':opt['n']['ground']};acquire_and_tap('place_native_house',cfg,30)
++    out['actual_house_live_acquired_placement_candidate']=cfg['goal'];out['actual_prior_house_candidate_not_frozen']=True;persist()
+     accepted=wait('actual_native_house_builder_current',lambda q:worker_selected(q,m,same,actor) and q['n'].get('pending')=='' and q['r']['own_selected'][0]['mode']=='build',35);opening_bracket(accepted);out['actual_r328_paid_current_route_publication']=r328_route_observation(accepted)
+     site=out['actual_r312_paid_site_event_time']['native_site'];pic=snap('actual-next-six-house-paid-foundation-1280x720.png',accepted);out['foundation_screenshot']={'path':pic.name,'sha256':sha(pic),'actual_pixels':True,'raster':CAP,'actual_native_tick':accepted['r']['tick']};persist()
+     try:

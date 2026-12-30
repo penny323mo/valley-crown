@@ -1,0 +1,98 @@
+{
+  "actual_roof_render_verified": false,
+  "dock": {
+    "actual_button_width_reduction_pct": 39.28571501556687,
+    "after": {
+      "box": [
+        1095,
+        615,
+        1275,
+        714
+      ],
+      "original_pixels": true,
+      "output": "dock-after-r342-opening.png",
+      "output_sha256": "5e59f2dfbd2f45b754c3ecbb3cbf4bbbd3e824db3ac7adbaf1a3bef3afceb4f1",
+      "resized": false,
+      "source": "vc-r342-six-house-roof-browser-proof/actual-next-six-opening-1280x720.png",
+      "source_sha256": "583f47396aeaf979178363ef9183f6e8046b6db9e3297016098a45ba334454c2"
+    },
+    "after_native_css_hit_size": [
+      90.6666717529297,
+      72
+    ],
+    "after_native_tick": 3,
+    "before": {
+      "box": [
+        1095,
+        615,
+        1275,
+        714
+      ],
+      "original_pixels": true,
+      "output": "dock-before-r341-opening.png",
+      "output_sha256": "216d8b0c44bb5ffb12870908aa6e8204c3eae1a76b389c5b2b127602880a827e",
+      "resized": false,
+      "source": "vc-r341-six-barracks-training-browser-proof/actual-next-six-opening-1280x720.png",
+      "source_sha256": "13948c37977f83370c54670a1b99530dbac8e1b34bb72ff7f4c1228f42250a6b"
+    },
+    "before_native_css_hit_size": [
+      149.333343505859,
+      72
+    ],
+    "before_native_tick": 4,
+    "same_full_camera_pose_independently_measured": false,
+    "same_native_ground_projection": true,
+    "scope": "R341 versus R342 real native opening collapsed dock at same coordinates and same native projection; no full pose claim; actual button width mapped from native receipt; actual opened command behavior confirmed"
+  },
+  "no_interpolation_no_redraw": true,
+  "phone_verified": false,
+  "prior_hold_receipt_sha256": "7f3121b7b603f5d8b77aa35525b798e0ccf75494efc3c943a06c5bda134780d6",
+  "raw_hold_receipt_sha256": "bebc8f850eb3628eea4fb8ec8eb33fd67348285ef10b16cbfded00523e1c32d9",
+  "schema": "vc-r342-actual-opening-dock-and-fallback-beech-original-crop/1",
+  "source_raster": [
+    1280,
+    720
+  ],
+  "tree": {
+    "after": {
+      "box": [
+        681,
+        473,
+        802,
+        621
+      ],
+      "original_pixels": true,
+      "output": "tree-later-beech-r342-pretick118.png",
+      "output_sha256": "5dc9e7dd624969dab7a7f482f1bf800bee1cf91daaae56639945807d7509c65a",
+      "resized": false,
+      "source": "vc-r342-six-house-roof-browser-proof/actual-next-six-later-art-1280x720.png",
+      "source_sha256": "ab3754b5ba6698b85f7eb2851468650ffbe7b7b135416a40870e65ce0fc3ccb5"
+    },
+    "after_draw_bracket_qualified": false,
+    "after_native_current_groves": 2,
+    "after_native_source_material_ready": true,
+    "after_pre_native_tick": 118,
+    "before": {
+      "box": [
+        681,
+        473,
+        802,
+        621
+      ],
+      "original_pixels": true,
+      "output": "tree-opening-fallback-r342-tick3.png",
+      "output_sha256": "9825d92774d8ce57ca793c1b7bca5839681ec9751f4ed2ab59076b62589af6c5",
+      "resized": false,
+      "source": "vc-r342-six-house-roof-browser-proof/actual-next-six-opening-1280x720.png",
+      "source_sha256": "583f47396aeaf979178363ef9183f6e8046b6db9e3297016098a45ba334454c2"
+    },
+    "before_native_tick": 3,
+    "before_qualified_tick_bracket": [
+      3,
+      19
+    ],
+    "same_full_camera_pose_independently_measured": false,
+    "same_native_ground_projection": true,
+    "scope": "Same private R342 real opening fallback to later native beech, exact fixed coordinates; no full pose claim, unit placement and building preview changed; post-draw bracket of later screenshot did not pass"
+  }
+}

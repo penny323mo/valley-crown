@@ -1,0 +1,194 @@
+{
+  "schema": "vc-r345-six-paid-barracks-original-masonry-source-only/1",
+  "base_actual_import_receipt_sha256": "0758fdf09de10c49ebfabcff9428835259b313daf517cf8f1444880ac9a721b0",
+  "base_source_ledger_sha256": "ad792d8815deb3afd86786923dfb49db901b467bfb28b3e9b9c1cc3839ae83d4",
+  "base_full_ledger_sha256": "c525b3090731c6939861bdb72f618cbd4a86f4ee97c38266266f2091b5b220b2",
+  "base_full_file_count": 3555,
+  "base_source_file_count": 2653,
+  "base_exact_import_count": 810,
+  "candidate_preimport_source_file_count": 2654,
+  "candidate_preimport_full_file_count": 3556,
+  "expected_new_real_uid_after_import": 1,
+  "source_assets": [
+    {
+      "path": "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin",
+      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+      "bytes": 3768092,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "band": "wall",
+      "role": "diffuse",
+      "author": "Rico Cilliers",
+      "license": "CC0-1.0",
+      "source_page": "https://polyhaven.com/a/modular_fort_01",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg",
+      "no_new_binary": true
+    },
+    {
+      "path": "art/native-r70-hd/modular_fort_01_wall_nor_gl_2k.jpg.bin",
+      "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+      "bytes": 4606374,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "band": "wall",
+      "role": "normal",
+      "author": "Rico Cilliers",
+      "license": "CC0-1.0",
+      "source_page": "https://polyhaven.com/a/modular_fort_01",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg",
+      "no_new_binary": true
+    },
+    {
+      "path": "art/native-r70-hd/modular_fort_01_wall_arm_2k.jpg.bin",
+      "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+      "bytes": 3485850,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "band": "wall",
+      "role": "ARM",
+      "author": "Rico Cilliers",
+      "license": "CC0-1.0",
+      "source_page": "https://polyhaven.com/a/modular_fort_01",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg",
+      "no_new_binary": true
+    },
+    {
+      "path": "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin",
+      "sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+      "bytes": 3839924,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "band": "ashlar",
+      "role": "diffuse",
+      "author": "Rob Tuytel",
+      "license": "CC0-1.0",
+      "source_page": "https://polyhaven.com/a/medieval_blocks_03",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_03/medieval_blocks_03_diff_2k.jpg",
+      "no_new_binary": true
+    },
+    {
+      "path": "art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin",
+      "sha256": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe",
+      "bytes": 5073770,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "band": "ashlar",
+      "role": "normal",
+      "author": "Rob Tuytel",
+      "license": "CC0-1.0",
+      "source_page": "https://polyhaven.com/a/medieval_blocks_03",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_03/medieval_blocks_03_nor_gl_2k.jpg",
+      "no_new_binary": true
+    },
+    {
+      "path": "art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin",
+      "sha256": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c",
+      "bytes": 2286192,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "band": "ashlar",
+      "role": "ARM",
+      "author": "Rob Tuytel",
+      "license": "CC0-1.0",
+      "source_page": "https://polyhaven.com/a/medieval_blocks_03",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_03/medieval_blocks_03_arm_2k.jpg",
+      "no_new_binary": true
+    }
+  ],
+  "source_license_ledgers": {
+    "art/native-r70-hd/SOURCE-CREDITS.json": "a13898652d7a7aafff608186dd15055f4a80b174135ce932a0ae8cb244addbb8",
+    "art/native-r82-architecture/SOURCE-MAPS.json": "5c10332cc094fede836823826c2b2428cee856f6a0dfa0ab458d30078150a5ee",
+    "art/native-r82-architecture/R198-ORIGINAL-DRESSED-STONE-CC0.json": "dd8cb3c5f563b3601e8ce968e4265da53a67bf1430d40cffab59d7131c290bfd"
+  },
+  "authored_geometry_source": [
+    {
+      "path": "art/settlement/barracks.glb",
+      "sha256": "9ca9d9bcae9351937a7b13a0ea2ed5a0255fdd22712eb1e0a24b1b396f624fcf",
+      "node": "Tithe_Barn",
+      "source_material_triangles": {
+        "Stone": 592,
+        "Stone_Trim": 408,
+        "Door_Wood": 202,
+        "Tile_Red": 62,
+        "Iron": 560,
+        "Window_Dark": 352
+      }
+    },
+    {
+      "path": "art/fort/fort.gltf",
+      "sha256": "5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e",
+      "node": "wall_thin_gate_01",
+      "source_material_triangles": {
+        "modular_fort_01_wall_1": 384,
+        "modular_fort_01_trim_1": 984
+      }
+    },
+    {
+      "path": "art/fort/fort_curtain_bastion.gltf",
+      "sha256": "1611f9ab086942d0b2a97533e02a76a9c4b6423339cfc3534d41422515d061a2",
+      "node": "modular_fort_01_wall_thick_end_01",
+      "source_material_triangles": {
+        "modular_fort_01_wall_1": 128,
+        "modular_fort_01_trim_1": 314
+      }
+    }
+  ],
+  "prior_source_material_inputs": {
+    "widths": [
+      512,
+      512,
+      512
+    ],
+    "source_role": "native Stone.stone_wall/Stone.facade_detail; covered source body and portal slots guarded by old texture/role path checks",
+    "old_texture_paths": {
+      "diffuse": "res://art/strongholds/forecourt/wall_diff_512.res",
+      "normal": "res://art/strongholds/forecourt/wall_nor_gl_512.res",
+      "arm": "res://art/strongholds/forecourt/wall_arm_512.res"
+    }
+  },
+  "candidate_role_slots": 8,
+  "candidate_triangle_count": 3252,
+  "candidate_material_scope": "One real current fully visible own completed Warden drill hall on exact R218 six route: body Stone/Stone_Trim 1000 tris plus portal wall/trim 2252 tris across 3 authored meshes. 2 original CC0 2048^2 photographic diff/normal/ARM trios shared from already authenticated R142/R263/R296 native castle caches. Preserve native source mesh, existing pose, query, collision, footprint, fog, tint and shadows. No fake HD upscaling, no new texture decode/upload or binary file. Existing native house-thatch deferred lane gets priority. Body original triplanar material scale retained (trim .5); portal prior R184 physical world repeats .75/.67. No other old materials (roof, door, iron, window, unadmitted variants) changed.",
+  "source_patch_sha256": "059c5cd787c78ff25132cc6324f3a52d44844ae7698a878269f0f4ecab430833",
+  "source_inverse_patch_sha256": "60ac7cb9ed5fae7576a92d8aa434412598bb3c3a7e61ff17aeca3fce8968bbb2",
+  "exact_patch_forward_reverse_byte_replay": true,
+  "changed_paths": [
+    {
+      "path": "frontier_r345_six_paid_barracks_masonry.gd",
+      "prior_sha256": null,
+      "candidate_sha256": "d35712a42c039b6d2e8c130034a0fb1ec3794620e000c0580277fce31298b864",
+      "prior_bytes": 0,
+      "candidate_bytes": 10243
+    },
+    {
+      "path": "frontier_v15_civic_crossroads_product_preview_view.gd",
+      "prior_sha256": "f36bb3a520283595720fc9af1cedc46cf15e10c91f9c4cd7c5da7a699f3760be",
+      "candidate_sha256": "475872cca1ef2153159d322a0c4d958e70c80de8d7260581c7976b31cee66d47",
+      "prior_bytes": 10120,
+      "candidate_bytes": 10480
+    }
+  ],
+  "no_new_asset_bytes": true,
+  "runtime_receipt_accessor": "V15 r345_barracks_masonry_receipt; no public readback or new input path",
+  "actual_parser_import_export_runtime": false,
+  "actual_render_verified": false,
+  "phone_verified": false,
+  "remote_write": false,
+  "required_future_checks": [
+    "Parse exact new helper and modified V15 on actual isolated source materialization; verify real added UID and unchanged imported files.",
+    "One actual paid 6P barracks (70W source cost) completion, current full footprint; inspect real native R345 receipt of 8 active slots, actual triangles and map objects. Verify no regression in native training/rally/clicks or geometry.",
+    "Actual same-camera localized old/new drill hall and portal capture. If previous material absent or caches unavailable, explicit HOLD and old material remains."
+  ]
+}
