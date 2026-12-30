@@ -1,0 +1,32 @@
+{
+  "browser": false,
+  "deploy": false,
+  "dist": {
+    "index.html": {
+      "bytes": 13030,
+      "sha256": "06d53e00a5cc2674d43b772e0c54a36e6f127bc65b4c970ec9e6edcbc9e02f2b"
+    },
+    "latest.json": {
+      "bytes": 237,
+      "sha256": "05306c4f80c3118081fabbbb17737ee94f78b33af7988a294d68baa875718e58"
+    },
+    "play/index.html": {
+      "bytes": 13031,
+      "sha256": "7c918eba966699f30f030ea5418ebb09203c58c353f8780f0fbc83a062cfdb0a"
+    }
+  },
+  "export": false,
+  "held_receipts": {
+    "/workspace/scratch/539b1a9434de/vc-r78-six-environment-browser-actual/receipt.json": "0a8583922027a915d949bf7ae3747fe9782dcd4d9bcd92bd4333c7ed36ce63a3",
+    "/workspace/scratch/539b1a9434de/vc-r80-duel-web-actual/receipt.json": "281c03738fe8a98fd0b1b7aac6a5c49d9e46b0126c02b87decb095d27875f7ec",
+    "/workspace/scratch/539b1a9434de/vc-r83-four-watchdog-product-browser-proof/receipt.json": "3fcb24f1dc165d43c4fb29463b3f8874cc2af7f4357aabf2b49022511873198b"
+  },
+  "input_live_historical": {
+    "current_settings_verified": false,
+    "observed_at": "2026-12-30T10:40Z",
+    "observed_r15": "ea1297dfc93ebe6b40f0869de2aab0b543b30def168bef8e35778435c5e779e0",
+    "sha256": "ae795a4ce807b745e01802294962074522ca9b43eb9f8c8fd80a2d9fcfbc9e31"
+  },
+  "public_write": false,
+  "schema": "vc-r88-latest-gate-source/1"
+}

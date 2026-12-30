@@ -1,0 +1,70 @@
+{
+  "actual_export_sha256": "ff8a6d6ceacb81ff91f973576f4db2a7dd9e85c5f1ae71043b113b68da2e6944",
+  "actual_post_export_native_proof_sha256": "ea70b63c94fc7b45b89f3a0dac013f1aa6b6d86867f9835a3994aa37d9faac6c",
+  "browser": false,
+  "entry": "frontier-four-r88-native-forest-private.html",
+  "files": {
+    "frontier-four-r88-native-forest-private.html": {
+      "bytes": 2970,
+      "sha256": "cf7b9b7954d3e402e945b733b1241be9540a721b311abfc5e34300d1c1f1fc6f"
+    },
+    "frontier-r88-native-forest-private-e6b5893aefefafe6cb2e5d3de386e5e9c404f953de5fa6ee587e529b32f964ef.pck": {
+      "bytes": 110330816,
+      "sha256": "e6b5893aefefafe6cb2e5d3de386e5e9c404f953de5fa6ee587e529b32f964ef"
+    },
+    "frontier-r88-native-forest-private.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-r88-native-forest-private.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-r88-native-forest-private.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-r88-native-forest-private.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-r88-native-forest-private.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-r88-native-forest-private.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-r88-native-forest-private.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "native-only-manifest.json": {
+      "bytes": 1296,
+      "sha256": "740d8ff268cabd0818559501091b6e5b600d23cb7b5debb233677da47d805280"
+    },
+    "passive-host-source.json": {
+      "bytes": 353,
+      "sha256": "a11e2b0b06c1ab51a68ff31c2d4168fff35452ea4b58f3005b27aa94b281bb0d"
+    },
+    "runtime/native-only-boot.mjs": {
+      "bytes": 4447,
+      "sha256": "5e3d8225bfc02da596eb3b6f06e82825266434d8e6b5674f2dcfea4586caa34d"
+    },
+    "runtime/r65-frame-attest.mjs": {
+      "bytes": 2736,
+      "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf"
+    },
+    "runtime/r83-startup-admission.mjs": {
+      "bytes": 24399,
+      "sha256": "12b811d9cc37136fbe1e1bedba292ac7d9e86cb592403ee8d8bebfbd13b18b2e"
+    }
+  },
+  "manifest_sha256": "740d8ff268cabd0818559501091b6e5b600d23cb7b5debb233677da47d805280",
+  "pack_sha256": "e6b5893aefefafe6cb2e5d3de386e5e9c404f953de5fa6ee587e529b32f964ef",
+  "private": true,
+  "public": false,
+  "quality_admitted": false,
+  "schema": "vc-r88-native-only-stage-receipt/1"
+}

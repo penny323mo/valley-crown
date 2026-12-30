@@ -1,0 +1,115 @@
+{
+  "actual_architecture": {
+    "actual_raster_verified": false,
+    "current_onscreen_castle_roles": [
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+        "estimated_logical_photo_tile_pixels_after": 51.6909885925384,
+        "estimated_logical_photo_tile_pixels_before": 10.3381977185077,
+        "native_uv_repeats_after": 0.884376309275783,
+        "native_uv_repeats_before": 4.42188154637892,
+        "node": "body_dressed",
+        "normal_pixels": 1024,
+        "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+        "old_diffuse_pixels": 256,
+        "r93_actual_material_uv_scale_verified": true,
+        "role": "dressed_l1",
+        "slot": 0,
+        "source_diffuse_cw90": false,
+        "triangles": 6702,
+        "uv_scale": [
+          0.200000002980232,
+          0.200000002980232
+        ]
+      },
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+        "estimated_logical_photo_tile_pixels_after": 28.6854368919933,
+        "estimated_logical_photo_tile_pixels_before": 5.1633786405588,
+        "native_uv_repeats_after": 1.59364090867465,
+        "native_uv_repeats_before": 8.85356060374808,
+        "node": "body_wood",
+        "normal_pixels": 1024,
+        "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+        "old_diffuse_pixels": 128,
+        "r93_actual_material_uv_scale_verified": true,
+        "role": "wood_l1",
+        "slot": 0,
+        "source_diffuse_cw90": false,
+        "triangles": 48,
+        "uv_scale": [
+          0.180000007152557,
+          0.180000007152557
+        ]
+      },
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+        "estimated_logical_photo_tile_pixels_after": 28.6861634159361,
+        "estimated_logical_photo_tile_pixels_before": 5.1635094148685,
+        "native_uv_repeats_after": 1.59360054711568,
+        "native_uv_repeats_before": 8.85333637286491,
+        "node": "portcullis_wood",
+        "normal_pixels": 1024,
+        "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+        "old_diffuse_pixels": 128,
+        "r93_actual_material_uv_scale_verified": true,
+        "role": "wood_l1",
+        "slot": 0,
+        "source_diffuse_cw90": false,
+        "triangles": 180,
+        "uv_scale": [
+          0.180000007152557,
+          0.180000007152557
+        ]
+      }
+    ],
+    "current_onscreen_errors": [],
+    "current_onscreen_paid_halls": [],
+    "loaded_exact_maps": [
+      "dressed_diff",
+      "dressed_normal",
+      "dressed_arm",
+      "timber_diff",
+      "timber_normal",
+      "timber_arm"
+    ],
+    "phone_verified": false,
+    "schema": "vc-r82-native-architecture-material/1",
+    "source_errors": {}
+  },
+  "actual_exit": 0,
+  "actual_fixture_sha256": "ff969a343b684c5af75c87473b5588f501964c571c900be88470ac04e4745a7c",
+  "actual_helper_sha256": "1776fc492f9e047d90717e13757595456e16a92ce55291e9461ad007cfab3c16",
+  "actual_source_triangles": 15600,
+  "base_source_unchanged": true,
+  "browser": false,
+  "check_only_exit": 0,
+  "error_warning_count": 0,
+  "failures": [],
+  "fixture_free_patch": "vc-r93-prep/native-castle-readable-pbr/frontier_r82_native_architecture.gd",
+  "new_asset_bytes": 0,
+  "original_query": {
+    "hit": 0,
+    "layers": 0,
+    "mesh": -9223371826418153319,
+    "precinct": true,
+    "transform": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (61.2, 0.0, 0.0)]"
+  },
+  "pass": true,
+  "phone": false,
+  "public": false,
+  "raster": false,
+  "raw_log_sha256": "530b01b11fd96a0d1baa08eb3a72c82b078b34a257ba4fc26eb3abd21c9ea664",
+  "schema": "vc-r93-castle-uv-binding/1",
+  "scope": "actual native current own castle material UV density, same authoritative mesh/query/footprint; no raster/phone/deploy claim",
+  "source_receipt_sha256": "27cd57b9dee2de84ce80cb2736f31cf32f2c90c240a33f80ae7d5eb1edcf1a39"
+}

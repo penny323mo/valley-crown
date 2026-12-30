@@ -1,0 +1,64 @@
+{
+  "schema": "vc-r98-native-coherent-landscape-source/1",
+  "source_only": true,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base": "/workspace/scratch/539b1a9434de/vc-r96-four-visual-product-source/project",
+  "input_pins": {
+    "frontier_r70_native_four_hd.gd": "cfc351aba8f7f3d15f8bc2d0af492bd324b96af516da5c8a41b0f9d8cf6360a1",
+    "frontier_r82_native_environment.gd": "3d8770413a5359adf9ef7553ab330601bcc64cbe1dca9afc137bf37a12444a0d",
+    "frontier_r89_native_courtyard.gd": "8bbc4ccb8d5800bdc28dd31be47291fd4a1fcafbec3b59c0def3de1a9b999fe7",
+    "frontier_v14_civic_product_district_ground.gdshader": "c7ce2fdb6a5414bebdfa2238850ea4ca3ca7c1a2da49879976f54dd4afaffa15",
+    "frontier_v14_civic_product_ground.gdshader": "30dd50c18751c8f3650874fac56c3fc0883109faf27aed82d3a98fc9c92cdd33",
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": "9c0254640dd202ad2be9d65cfca917a7ec32f6a1603db7d30d3258bc5eea05fa"
+  },
+  "output_pins": {
+    "frontier_r70_native_four_hd.gd": "d3f65367479784c227c7db88688cbacd01ba162223ec08f966abba11d374bc72",
+    "frontier_r82_native_environment.gd": "9677fc42b609ed73539a9197740f1dee4c66107cbbf3cd6db7dafa079475129f",
+    "frontier_r89_native_courtyard.gd": "665c5eb9576b2cf7f799a5b04e4166893ec80d352f22a0a348ba4c5158c119a0",
+    "frontier_v14_civic_product_district_ground.gdshader": "4ad35ab3fc02696f06efa767ff80205e6ebe05f8ad49b7220bffea86b4b49320",
+    "frontier_v14_civic_product_ground.gdshader": "31042bc3a7039c7075cddd59f11827a8719b230524316cff1c7a60b285057e17",
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": "f486cdc68e8ad508a529a4920572deb9cade9d3f3dcb198be5fc6e4844920a74"
+  },
+  "source_photo_pins": {
+    "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+    "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+  },
+  "prior_actual_captures": {
+    "r94_sha256": "b406b01d9dc7f00a7f877f64a3d760c95aa8cbdc57d4d43af0f51f80415af584",
+    "r96_sha256": "69c994b65e62243c65a9fdd49e542d4d5c935e71d08491f403080071be4eebd2",
+    "same_screen_rect": [
+      680,
+      280,
+      850,
+      420
+    ],
+    "r94_rgb_mean": [
+      86.5,
+      118.6,
+      66.3
+    ],
+    "r96_rgb_mean": [
+      86.8,
+      119.1,
+      66.6
+    ],
+    "r94_rgb_std": [
+      8.4,
+      11.1,
+      6.5
+    ],
+    "r96_rgb_std": [
+      11.0,
+      14.9,
+      8.5
+    ],
+    "interpretation": "increased variation, not perceptual score"
+  },
+  "new_profile": "vc-r98-coherent-native-landscape/1",
+  "added_assets": 0,
+  "added_draw_calls": 0,
+  "authority": "original exact terrain/legal/paid/road/fog/model; source preservation only not actual proof",
+  "native_only": true,
+  "three_old_source_pins_unchanged": true
+}

@@ -1,0 +1,34 @@
+{
+  "actual_model_patch_verified": true,
+  "actual_product_runtime_on_this_copy": false,
+  "actual_r90_native_receipt_sha256": "0ece64ce13624aa4685cb67ee3d147b15a9f77b8aa95f95c5c264873a3003aa3",
+  "base_r87_receipt_sha256": "44242d003bf239a0814e6235733022642608a2e184b66d246f482c7bac758bc4",
+  "base_unchanged": true,
+  "browser": false,
+  "delta": {
+    "frontier_r50_timber_reserved_contacts_candidate.gd": {
+      "after": "e2467263bcc0b9591b3de42262243295debf03eb2f26231256f7411e120ec0ca",
+      "before": "7544981dbd067a9b39ee2c18a3f76d7a82ff0f2c074abc20c189e369d92c6754"
+    }
+  },
+  "deploy": false,
+  "export": false,
+  "fixture_excluded": true,
+  "full-files": [
+    2650,
+    "9f7cbeda518b2bdde165b77645b54b9df0c5ebf57492e70a503c86d0e32de47e"
+  ],
+  "import-files": [
+    538,
+    "12cdb97548998af8d7be17e3afb1cb08bee751beeba57dd85c975786a497bbeb"
+  ],
+  "inherited_imports_exact": true,
+  "native_model_scope_retained": true,
+  "old_photo_canopy_fallback": true,
+  "push": false,
+  "schema": "vc-r90-four-paid-contact-product-source/1",
+  "source-files": [
+    2035,
+    "e84b39672cdc868b6e549862a794f0d5753d8d70b84c3bfdf9d954f3417bba0d"
+  ]
+}

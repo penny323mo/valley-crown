@@ -1,0 +1,32 @@
+{
+  "actual_browser": false,
+  "actual_engine": false,
+  "base_stage_receipt_sha256": "c04f1171eb93bfe631c0ac468274375a6aef42056b8c087c114a18932a67a7cf",
+  "crash_fixed": false,
+  "original_runtime_sha256": {
+    "compatibility-r18-source-pipeline.mjs": "c35411b52199d53b7af4e904283e538dbaf16ca5a714ba433bbf0a39f260863e",
+    "compatibility-r19-role-image-pipeline.mjs": "b0a2b06d7bcf8a00a0096cc202e8216c0ee712164601b4ce79d5496ea65126a1",
+    "hd-material-sources-r54.mjs": "1b3772ee8833f5132721dc46cede0bacfaec18f33929bdbe477b4dc29be21bed",
+    "r58-four-hd-hall.mjs": "7276be6a5cc4455183f4a046a6bc59c0d00a13e334a0c8949086ab30d2970602",
+    "r58-four-hd-integrate.mjs": "403d21f9d031fa8bc9279331f207db8f35d27c4dc355cf339252c9c4b03eb3f0",
+    "r58-four-hd-scene.mjs": "65bba5017a60160306a2eb5e8c3870f63f31db909eedf70fabdb06040df02391",
+    "r58-four-hd-settlement.mjs": "dbe25b32d069932fb34e3beebfc2f4a3baecd2a4cdce85b4cb02a591a8745f48",
+    "r58-four-hd-terrain.mjs": "b5f04b7950927557cf526b807244322e5e7c2f9f9c6744409efa2c3883cafb2b"
+  },
+  "overlay_files": {
+    "assets/r93-budget-rows.json": "91a716a08344732b23c4fd045f33b14316c3bc0a9143c65877b147da4e9dda2b",
+    "runtime/compatibility-r18-source-pipeline.mjs": "245c70a57f122b408d412ce7bb941a373f948ee4bdfc9cd30c669fbd57bd8711",
+    "runtime/compatibility-r19-role-image-pipeline.mjs": "dfaa4182558fcb789b89da61f3ccf165cc95cc0a6d08c443a522035801ada7f6",
+    "runtime/hd-material-sources-r54.mjs": "c8ffb663df72570bf6b497c474a13fd8a418bcc118c7af13cec38ac3498ea2f4",
+    "runtime/r58-four-hd-hall.mjs": "cfc5dafc2dc1e5f716265454194ac55ef41f33a49fd628efd66467dca43d61d3",
+    "runtime/r58-four-hd-integrate.mjs": "56998bfc14c3d983288a7311c6ed7758a69d3d8bee86ffd410beae26bfbd1320",
+    "runtime/r58-four-hd-scene.mjs": "9ca9404179f35c60c956e2941ea7995e572b18382b315788c030cd190ffa3bf5",
+    "runtime/r58-four-hd-settlement.mjs": "cf553b721bf4c2e358ff51259be7838c1d3a5e255839cfd529c5353c9019560d",
+    "runtime/r58-four-hd-terrain.mjs": "c7edc2eb9ecd7ec7ba64cbec2b5da36069ae87a387fad5d252510cb6ff896b38",
+    "runtime/r90-optional-resource-budget.mjs": "79e2c7df51606f1a868db990af279a8dc8bff5c933136b74230ca457b13e2465",
+    "runtime/r93-startup-lifetime.mjs": "ba5067214aba5929257e57326849fde337d230cd1529a4e4f60e1e2c2150c07e"
+  },
+  "public": false,
+  "schema": "vc-r93-source-only-current-residency-overlay/1",
+  "scope": "source-only exact optional current role and serialization/rollback, preflight estimates; no native-only route mutation"
+}

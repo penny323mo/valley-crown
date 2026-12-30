@@ -1,0 +1,53 @@
+{
+  "schema": "vc-r100-landscape-scope-correction-source/1",
+  "source_only": true,
+  "actual_runtime": false,
+  "base": "/workspace/scratch/539b1a9434de/vc-r99-four-integrated-private-source/project",
+  "actual_prior_shader_error": "Unknown identifier in expression: 'grit'",
+  "actual_prior_raw_sha256": "e3603d70c4d09af3307ef685281f24bdd1b16b6b7e59278e8c4632c7ce17ebee",
+  "fix": "Move existing once-per-fragment original track_photo grit+grit_lum sample before R98 composition in base photographed_meadow only; no additional texture fetch. Both later shader stages already use same declared locals before composition and are byte-identical.",
+  "input_pins": {
+    "frontier_r70_native_four_hd.gd": "d3f65367479784c227c7db88688cbacd01ba162223ec08f966abba11d374bc72",
+    "frontier_r82_native_environment.gd": "cb4c6372e87346ee80c40a9d55bcc848420cd1e8d0e93d19de01ae029d45d56c",
+    "frontier_v14_civic_product_ground.gdshader": "31042bc3a7039c7075cddd59f11827a8719b230524316cff1c7a60b285057e17"
+  },
+  "output_pins": {
+    "frontier_r70_native_four_hd.gd": "33af416da7ba3180f72475294cb198d5531cb46634eb21f983a941aa4538f355",
+    "frontier_r82_native_environment.gd": "e81389f3264e1d1c74f9cb9434b49b59a74f8904b31539792b8e7415b3c047f9",
+    "frontier_v14_civic_product_ground.gdshader": "c0496985b405daec9420ecb52163b31e8b2c03c9e3f73883f531cf7b308f13a6"
+  },
+  "all_three_shader_pins": {
+    "frontier_v14_civic_product_ground.gdshader": {
+      "before": "31042bc3a7039c7075cddd59f11827a8719b230524316cff1c7a60b285057e17",
+      "after": "c0496985b405daec9420ecb52163b31e8b2c03c9e3f73883f531cf7b308f13a6"
+    },
+    "frontier_v14_civic_product_district_ground.gdshader": {
+      "before": "4ad35ab3fc02696f06efa767ff80205e6ebe05f8ad49b7220bffea86b4b49320",
+      "after": "4ad35ab3fc02696f06efa767ff80205e6ebe05f8ad49b7220bffea86b4b49320"
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "before": "f486cdc68e8ad508a529a4920572deb9cade9d3f3dcb198be5fc6e4844920a74",
+      "after": "f486cdc68e8ad508a529a4920572deb9cade9d3f3dcb198be5fc6e4844920a74"
+    }
+  },
+  "static_scope_checks": {
+    "frontier_v14_civic_product_ground.gdshader": {
+      "grit_declared_before_stone_and_verge": true,
+      "input_locals_declared_before_composition": true,
+      "same_function_scope": true
+    },
+    "frontier_v14_civic_product_district_ground.gdshader": {
+      "grit_declared_before_stone_and_verge": true,
+      "input_locals_declared_before_composition": true,
+      "same_function_scope": true
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "grit_declared_before_stone_and_verge": true,
+      "input_locals_declared_before_composition": true,
+      "same_function_scope": true
+    }
+  },
+  "court_shader_pin_unchanged": "665c5eb9576b2cf7f799a5b04e4166893ec80d352f22a0a348ba4c5158c119a0",
+  "mature_forest_implementation_preserved": true,
+  "actual_visual_admission": "HOLD before new native shader compiler and actual raster"
+}

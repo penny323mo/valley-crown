@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""One real native WebGL2 title tap, one current direct worker touch; no retries or overlay."""
+import argparse,json,hashlib,pathlib,os,tempfile,threading,time,math
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from urllib.parse import urlsplit
+from PIL import Image
+D=pathlib.Path(__file__).resolve().parent
+def sha(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def need(x,m):
+ if not x:raise ValueError(m)
+def save(p,x):p.write_text(json.dumps(x,indent=2,sort_keys=True)+'\n')
+def one(rows,id):
+ q=[r for r in rows if r.get('id')==id];need(len(q)==1,'actual unique actor');return q[0]
+READ="""()=>{const r=window.ValleyCrownR92NativeOnlyReadback?.(),n=window.ValleyCrownSpacingReadback;const c=document.getElementById('canvas');const b=c?.getBoundingClientRect(),s=c&&getComputedStyle(c);return {readback:r,title:n,aim:window.ValleyCrownR90FourNativeAim??null,nativeCanvas:c?{rect:[b.x,b.y,b.width,b.height],width:c.width,height:c.height,opacity:s.opacity,visibility:s.visibility,display:s.display,pointerEvents:s.pointerEvents,connected:c.isConnected}:null,overlay:!!document.querySelector('main[data-actual-r53-spacing-three]'),serviceWorker:!!navigator.serviceWorker?.controller,touches:window.__nativeOnlyTouches??[]};}"""
+PASSIVE="""window.__nativeOnlyTouches=[];for(const type of ['pointerdown','pointerup'])addEventListener(type,e=>window.__nativeOnlyTouches.push({type,trusted:e.isTrusted,pointerType:e.pointerType,x:e.clientX,y:e.clientY,target:e.target?.id||'',browserMs:performance.now()}),{capture:true,passive:true})"""
+RECHECK="""c=>{const p=window.ValleyCrownR90FourNativeAim,n=window.ValleyCrownR92NativeOnlyReadback?.();const canvas=document.getElementById('canvas'),r=canvas?.getBoundingClientRect();if(!p||!r||!n?.nativeFresh||!n.native?.active||n.native.presentation_lease?.state!=='native'||n.native.startup_transition?.state!=='native'||p.model_instance!==c.model_instance||!p.active||!p.ready||p.picked?.length)return {ok:false,reason:'current native scope unavailable'};const age=performance.now()-p.published_browser_ms,w=p.workers?.find(x=>x.id===c.id&&x.actual_native_direct_id===c.id&&x.actual_tick===p.tick&&x.cargo===0&&x.mode!=='build'&&x.stable_ms>=250);if(!w||!Number.isFinite(age)||age<0||age>120)return {ok:false,reason:'actual current worker no longer stable/fresh'};const xy=[r.left+w.point[0]*r.width/p.viewport[0],r.top+w.point[1]*r.height/p.viewport[1]];if(Math.hypot(w.point[0]-c.logical[0],w.point[1]-c.logical[1])>.5||document.elementFromPoint(...xy)!==canvas)return {ok:false,reason:'actual aim moved/occluded'};return {ok:true,id:w.id,point:xy,logical:w.point.slice(),ageMs:age,publication:structuredClone(p),observedBrowserMs:performance.now(),actualNativeModel:n.native.presentation_lease.offer.model_instance,actualNativeSession:n.native.session};}"""
+def native(q):
+ r=q['readback'];n=r['native'];t=q['title'];c=q['nativeCanvas'];l=n['presentation_lease']
+ need(r['booted'] and r['nativeFresh'] and n['active'] and n['schema']=='vc-r83-four-watchdog-pulse-transition/1' and l['state']=='native' and not l['actual_viewport_disable_3d'] and n['startup_transition']['state']=='native' and not n['startup_transition'].get('native_changed_process') and t['active'] and t['seats']==4 and t['model_bound'] and c['connected'] and c['visibility']=='visible' and c['display']!='none' and not q['overlay'] and not q['serviceWorker'],'actual fresh visible native only')
+ return n
+def art(q):
+ n=native(q);t=q['title'];e=t['native_environment'];h=t['native_hd'];c=t['native_organic_courtyard'];g=t['native_detailed_keep'];cam=t['native_tactical_camera'];hud=t['native_hud']
+ need(not e['native_authored_forest_admitted'] and e['actual_active_grove_count']==0 and e['actual_normal_maps_bound'] and bool(e['actual_prior_native_photo_groves']),'actual dense native forest fallback, not pilot')
+ need(h['native_ground_actual_bound'] and h['ground_source_pixels']==[2048,2048] and g['actual_visible_detail'] and g['source_triangles']==15600 and g['original_visible_query_body_retained'],'actual native original HD ground and keep')
+ rows=c['actual_current_retired_paving'];need(any(x['seat']==0 and x['actual_legacy_square_hidden'] and x['actual_original_query_body_retained'] and x['actual_occupied_cells']==81 and x['actual_ground_source_pixels']==[2048,2048] for x in rows),'actual native organic courtyard')
+ need(cam['applied'] and cam['basis_unchanged'] and cam['input_projection_unchanged'] and cam['new_size']<cam['old_size'],'actual closer camera')
+ need(hud['actual_mounted'] and not hud['actual_geometry_hold'] and hud['actual_native_command_identity_retained'],'actual native command UI')
+ return {'native_environment':e,'native_hd':h,'native_organic_courtyard':c,'native_detailed_keep':g,'native_tactical_camera':cam,'native_hud':hud,'native_worker_detail':t.get('native_worker_detail')}
+def identity(n):return [n['session'],n['presentation_lease']['offer']['model_instance']]
+def main():
+ from playwright.sync_api import sync_playwright
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('stage',type=pathlib.Path);p.add_argument('out',type=pathlib.Path);p.add_argument('--stage-sha',required=True);p.add_argument('--chromium',default='/tmp/chromium');a=p.parse_args()
+ st=a.stage.resolve();rp=st/'stage-receipt.json';need(sha(rp)==a.stage_sha,'exact stage receipt');s=json.loads(rp.read_text());need(s['schema']=='vc-r92-native-only-stage-receipt/1' and s['private'] and not s['public'] and s['native_only_private'],'exact private native route')
+ files=s['files'];need(set(files)=={x.relative_to(st).as_posix() for x in st.rglob('*') if x.is_file() and x!=rp},'exact closed stage')
+ for n,row in files.items():
+  f=st/n;need(not f.is_symlink() and f.stat().st_size==row['bytes'] and sha(f)==row['sha256'],'exact served file '+n)
+ m=json.loads((st/'native-only-manifest.json').read_text());need(sha(st/'native-only-manifest.json')==s['manifest_sha256'] and m['pack']['sha256']==s['pack_sha256'] and m['native_only_private'],'exact native pack manifest')
+ a.out.mkdir(exist_ok=False)
+ result={'schema':'vc-r92-actual-native-only-playable-browser-proof/1','actual_browser_run':True,'public':False,'deployment':False,'phone_performance_verified':False,'stage_sha256':a.stage_sha,'pack_sha256':s['pack_sha256'],'native_opening_pass':False,'actual_native_capture':False,'trusted_native_worker_selected':False,'actual_native_down_up_trace':False,'actual_paid_or_move_browser_verified':False,'failure':None,'requests':[],'responses':[],'page_errors':[]}
+ def persist():save(a.out/'receipt.json',result)
+ class Handler(SimpleHTTPRequestHandler):
+  def __init__(self,*x,**k):super().__init__(*x,directory=str(st),**k)
+  def ok(self):
+   u=urlsplit(self.path);return not u.query and not u.fragment and not u.netloc and u.path.startswith('/') and u.path[1:] in files
+  def do_GET(self):
+   if not self.ok():self.send_error(404);return
+   super().do_GET()
+  def do_HEAD(self):
+   if not self.ok():self.send_error(404);return
+   super().do_HEAD()
+  def end_headers(self):self.send_header('Cache-Control','no-store');super().end_headers()
+  def log_message(self,*_):pass
+ server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start();origin='http://127.0.0.1:'+str(server.server_port)
+ try:
+  with sync_playwright() as pw,tempfile.TemporaryDirectory(prefix='r92-native-',dir=str(a.out)) as profile:
+   env={k:v for k,v in os.environ.items() if k.lower() not in ('http_proxy','https_proxy','all_proxy','no_proxy')}
+   ctx=pw.chromium.launch_persistent_context(profile,executable_path=a.chromium,headless=True,env=env,args=['--no-sandbox','--ignore-gpu-blocklist','--enable-unsafe-swiftshader','--use-angle=swiftshader','--use-gl=angle','--disable-dev-shm-usage','--no-proxy-server'],viewport={'width':960,'height':540},device_scale_factor=1,has_touch=True,is_mobile=True,service_workers='block')
+   page=ctx.pages[0] if ctx.pages else ctx.new_page();page.on('pageerror',lambda e:result['page_errors'].append(str(e)[:1000]));page.on('request',lambda r:result['requests'].append({'url':r.url,'method':r.method}));page.on('response',lambda r:result['responses'].append({'url':r.url,'status':r.status,'bytes':r.header_value('content-length')}))
+   page.route('http**/*',lambda route:route.continue_() if route.request.url.startswith(origin+'/') else route.abort())
+   page.add_init_script(PASSIVE);page.goto(origin+'/'+s['entry'],wait_until='domcontentloaded',timeout=60000)
+   page.wait_for_function("()=>{const r=window.ValleyCrownR92NativeOnlyReadback?.(),n=window.ValleyCrownSpacingReadback;return r?.booted&&n?.title&&!n.transition&&n.buttons?.length===1}",timeout=100000,polling=400)
+   q=page.evaluate(READ);t=q['title'];b=t['buttons'][0];c=q['nativeCanvas']['rect'];vw,vh=t['viewport'];x,y,w,h=b['rect']
+   need(b['name']=='NewSpacingFour' and b['enabled'] and b['rect']==b['clip'] and not q['overlay'] and not q['serviceWorker'],'actual native title New')
+   xy=[c[0]+(x+w/2)*c[2]/vw,c[1]+(y+h/2)*c[3]/vh]
+   need(page.evaluate("p=>document.elementFromPoint(...p)?.id==='canvas'",xy),'actual native title touch target')
+   page.touchscreen.tap(*xy)
+   page.wait_for_function("()=>{const r=window.ValleyCrownR92NativeOnlyReadback?.(),n=window.ValleyCrownSpacingReadback;return r?.booted&&r.nativeFresh&&r.native?.active&&n?.active&&n.native_organic_courtyard?.actual_current_retired_paving?.some(x=>x.seat===0)&&n.native_tactical_camera?.applied&&n.native_hud?.actual_mounted}",timeout=90000,polling=400)
+   op=page.evaluate(READ);n0=native(op);i0=identity(n0);result['actual_native_art']=art(op);result['native_opening_pass']=True
+   result['opening_native_identity']=i0;result['opening_tick']=n0['tick'];result['trusted_title_start']=op['touches']
+   need(len(op['touches'])==2 and all(z['trusted'] and z['pointerType']=='touch' and z['target']=='canvas' for z in op['touches']),'one actual trusted title touch pair')
+   result['opening_native_readback']=op;persist()
+   # One genuine opening battlefield screenshot before input experiment.
+   # Preserve useful visible product evidence even if the native action HOLDs.
+   img=a.out/'actual-r92-native-playable-battle.png';page.screenshot(path=str(img),timeout=12000);need(Image.open(img).size==(960,540),'actual native raster')
+   result['actual_native_capture']=True;result['screenshot']={'path':img.name,'sha256':sha(img),'actual_browser_pixels':True,'qualified':False,'raster':[960,540]};result['screenshot_pre_q']=op;persist()
+   cap_after=page.evaluate(READ);result['screenshot_post_q']=cap_after;persist();cap_native=native(cap_after)
+   result['screenshot']['qualified']=identity(cap_native)==i0 and n0['view']==cap_native['view'] and op['nativeCanvas']==cap_after['nativeCanvas']
+   result['screenshot']['scope']='actual native battle opening before trusted direct worker touch; action evidence is separate native readback'
+   result['screenshot']['actual_art_after_capture']=art(cap_after);persist()
+   # Exact root native event witness only, no polling guessed projection,
+   # no command injection, no second selection attempt.
+   try:
+    witness=page.evaluate("async()=>{const m=await import('./runtime/wait-current-four-native-aim-r90.mjs');return m.waitCurrentFourNativeAim(window,{timeoutMs:25000,maxAgeMs:120,minStableMs:250});}")
+    result['actual_current_aim_witness']=witness;persist()
+    need(witness.get('candidate') and witness['readOnly'],'actual current stable native worker')
+    candidate=witness['candidate'];fresh=page.evaluate(RECHECK,candidate);result['immediate_pre_touch_current_witness']=fresh;persist()
+    need(fresh['ok'] and [fresh['actualNativeSession'],fresh['actualNativeModel']]==i0,'actual stable worker immediate scope')
+    id=fresh['id'];before_count=len(op['touches']);result['worker_touch_attempted_once']=True;persist();page.touchscreen.tap(*fresh['point'])
+    page.wait_for_function("id=>{const r=window.ValleyCrownR92NativeOnlyReadback?.(),t=window.ValleyCrownSpacingReadback;return r?.nativeFresh&&r.native?.hud?.selected?.includes(id)&&t?.actual_native_direct_touch_trace?.some(x=>!x.down&&x.picked_after?.includes(id));}",arg=id,timeout=15000,polling=250)
+    post=page.evaluate(READ);nn=native(post);need(identity(nn)==i0 and nn['hud']['selected']==[id] and one(nn['actors'],id)['selected'],'actual native selected own unique actor')
+    trace=post['title']['actual_native_direct_touch_trace'];result['actual_native_touch_trace']=trace
+    need(len(trace)==2,'exact actual native direct DOWN/UP pair')
+    down,up=trace;point=down['own_direct_candidate']
+    need(down['down'] and not up['down'] and not down['canceled'] and not up['canceled'] and down['index']==up['index'] and down['model']==up['model']==fresh['publication']['model_instance'] and down['first_pick_eligible'] and down['clear_ground'] and point.get('actor')==id and down['picked_before']==[] and down['owned_intent_after']==id and up['owned_intent_before']==id and up['picked_after']==[id] and up['native_tick_after']-down['native_tick_before']<=4 and up['native_ms']-down['native_ms']<=450,'actual strict direct DOWN intent -> UP selection')
+    touches=post['touches'][before_count:];need(len(touches)==2 and [z['type'] for z in touches]==['pointerdown','pointerup'] and all(z['trusted'] and z['pointerType']=='touch' and z['target']=='canvas' for z in touches),'one actual trusted worker touch pair')
+    # Native model identity string is independently exact before/after; the
+    # observer/trace uses JSON numeric model ID, retained in original form.
+    result['actual_native_down_up_trace']=True;result['trusted_native_worker_selected']=True;result['actual_selected_worker']=id;result['trusted_worker_touch']=touches
+    result['native_after_selection']=post;persist()
+    # No extra paid/ground input without fresh native classifier for target.
+    # Root compact observer certifies only first own worker aim, not target
+    # legality/payment; separate actual native contact/farm proof is distinct.
+    result['followup_command']='not attempted: no exact current post-selection native ground/paid target witness; no guessed move or payment'
+   except Exception as err:
+    result['failure']='native direct worker HOLD: '+repr(err)
+    result['actual_post_action_readback']=page.evaluate(READ);persist()
+   result['actual_pack_transfer']=any(x['url']==origin+'/'+m['pack']['path'] and x['status']==200 and x['bytes']==str(m['pack']['bytes']) for x in result['responses'])
+   need(result['actual_pack_transfer'] and not result['page_errors'],'actual exact native pack transferred, clean page')
+   persist();ctx.close()
+ except Exception as e:result['failure']=(result['failure']+'; ' if result['failure'] else '')+repr(e);persist()
+ finally:server.shutdown();server.server_close()
+ result['pass']=result['native_opening_pass'] and result['trusted_native_worker_selected'] and result['actual_native_down_up_trace'] and result['actual_native_capture'] and result.get('screenshot',{}).get('qualified',False) and result.get('actual_pack_transfer',False) and result['failure'] is None
+ persist();print(json.dumps({k:result[k] for k in ['pass','native_opening_pass','actual_native_capture','trusted_native_worker_selected','actual_native_down_up_trace','failure']},indent=2));return 0 if result['pass'] else 1
+if __name__=='__main__':raise SystemExit(main())

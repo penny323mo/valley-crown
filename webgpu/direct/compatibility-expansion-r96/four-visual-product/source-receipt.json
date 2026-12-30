@@ -1,0 +1,96 @@
+{
+  "actual_portraits_import_receipt_sha256": "7c05d121f0553cb45a118d85f6608ae23313d64dab1de5eff5a7b86d0fcfd98b",
+  "actual_runtime": false,
+  "base_r94_art_source_sha256": "2ccdcdc189c5f360ff0f1bf3cb19edb90e3382f0c9e9a408f6a4c9f455a4d1c9",
+  "full": [
+    2680,
+    "4239efd48bfd401380ce759a72d6afcc9af06b5280c790632ff4975c33d294f8"
+  ],
+  "ground_source_receipt_sha256": "8e78836a51980d1412ca5d12ae86c2d2f3baffd9b6eef38eb6701625046c3e8e",
+  "import": [
+    542,
+    "90aeee31e60fd1c9fc3d9546ff4855cedac327974aebc1e972b321cf25b56402"
+  ],
+  "native_model_unchanged": true,
+  "public": false,
+  "roof_source_receipt_sha256": "09ee3c2c16afb6b2d35db0e9e8d0f664e5db60c42f24903445f3990992924b14",
+  "schema": "vc-r96-four-visual-product-source/1",
+  "source": [
+    2061,
+    "8b7cfe434b15d41faa5a2da3a2f9787778f1ff3568a737723b0319a16977be03"
+  ],
+  "source_changes_over_imported_portrait_product": {
+    "art/native-r82-environment/R95-ORIGINAL-NORMAL-SOURCE-CREDITS.json": {
+      "after": "0251303fee4b5b496126a0dcdecea8eacd0e8d7ef85f4c144c09b41e9e9a62db",
+      "before": null
+    },
+    "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin": {
+      "after": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "before": null
+    },
+    "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin": {
+      "after": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "before": null
+    },
+    "art/native-r95-lead/SOURCE-CREDITS.md": {
+      "after": "7ba68d16d3a5107b26bfc560402771faad4a706d62cefcc9da8fe852af02ebc7",
+      "before": null
+    },
+    "art/native-r95-lead/SOURCE-RECEIPT.json": {
+      "after": "09ee3c2c16afb6b2d35db0e9e8d0f664e5db60c42f24903445f3990992924b14",
+      "before": null
+    },
+    "art/native-r95-lead/cologne-lead-photo-diff-2048.png.bin": {
+      "after": "76381656476ede2a9b31e58c8c260871e8e8ca9eb776176788c78d1715d5193d",
+      "before": null
+    },
+    "art/native-r95-lead/tevy-castle-lead-lod0-arm-256.png.bin": {
+      "after": "d091f953bd05d916fe52d19b6c50d52e2f85f67faba69afe8e5383140c02ed85",
+      "before": null
+    },
+    "art/native-r95-lead/tevy-castle-lead-lod0-diff-256.png.bin": {
+      "after": "bda7221655e3165a74bbb2c55b6a571cdb8627e6f5090be4aacff680b878e584",
+      "before": null
+    },
+    "art/native-r95-lead/tevy-castle-lead-lod0-normal-256.png.bin": {
+      "after": "caf7fb55f9716b2ac3d1653f20336bffd7fbc89f3e35fe14f0d0749ed0c1684f",
+      "before": null
+    },
+    "export_presets.cfg": {
+      "after": "9be62f8bee3f23b2d40db463f6f58058cc4b8ef576d85b2685752bf8190b0c84",
+      "before": "4b06eccd747fe2eb4009d2db15e4c89bb8d46230aab478f37f850b63f3098335"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "1e0d1232b2f5eb2d6f3127aab393b731d6e51c3c217d51ee20a61cd2e4ee7493",
+      "before": "38521412ce9dc2c07e6e703d7fca101e0d68ba0aa63ec8098b950ebbbdaef705"
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "after": "cfc351aba8f7f3d15f8bc2d0af492bd324b96af516da5c8a41b0f9d8cf6360a1",
+      "before": "325cf32db2d75b9dc3e95562bcfc4d27de0c015b91784b4a598dbce55dcaa4c1"
+    },
+    "frontier_r82_native_environment.gd": {
+      "after": "3d8770413a5359adf9ef7553ab330601bcc64cbe1dca9afc137bf37a12444a0d",
+      "before": "a88ee714fd56f7d2f22d80b40d697c19890938eebc708cde812348f421b1f7a2"
+    },
+    "frontier_r89_native_courtyard.gd": {
+      "after": "8bbc4ccb8d5800bdc28dd31be47291fd4a1fcafbec3b59c0def3de1a9b999fe7",
+      "before": "e26f833a8eb08c88f6db00d3f22bed3519b42b06f09a48add68c0360c0b34421"
+    },
+    "frontier_r95_native_lead_roof.gd": {
+      "after": "d58329938cd3dd247a1f37292f05ef0a8b94c6da189f746eea9e40dda9bd5a46",
+      "before": null
+    },
+    "frontier_v14_civic_product_district_ground.gdshader": {
+      "after": "c7ce2fdb6a5414bebdfa2238850ea4ca3ca7c1a2da49879976f54dd4afaffa15",
+      "before": "052d9342ea6b5de3bf041a731263f9c9db0d3fcad02a21078dfa495d095ac563"
+    },
+    "frontier_v14_civic_product_ground.gdshader": {
+      "after": "30dd50c18751c8f3650874fac56c3fc0883109faf27aed82d3a98fc9c92cdd33",
+      "before": "bdefff19e0cd13a37c08684ec86989f4775ba687546687d00112ba44fe9086fd"
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "after": "9c0254640dd202ad2be9d65cfca917a7ec32f6a1603db7d30d3258bc5eea05fa",
+      "before": "f46867a2b765e0797defb9d6b32b86b5c29fa54d23f112a39b4b71c742f3de8b"
+    }
+  }
+}

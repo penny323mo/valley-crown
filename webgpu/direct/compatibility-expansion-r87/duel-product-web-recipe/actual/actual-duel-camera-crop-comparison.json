@@ -1,0 +1,37 @@
+{
+  "scope": "two genuine native Web opening crops; same pixel viewport and crop boxes, camera intentionally changed from 31 to19.5 and new detailed keep; not same world scale or engine/asset-only comparison, ticks differ; no phone proof",
+  "screens": [
+    {
+      "source": "actual-r80-native-duel-opening.png",
+      "source_sha256": "86590dc0953597c5ec7d8911a8d9549d5b1bd581e2050214e6f8b33e0208cb79",
+      "crop": "actual-r80-before-duel-camera-crop.png",
+      "crop_sha256": "39aca2571a64b2299fb2a80eaa6f8b8c438cb9030522a23d6ad019b0c079d2d5",
+      "box": [
+        245,
+        84,
+        640,
+        321
+      ],
+      "viewport": [
+        844,
+        390
+      ]
+    },
+    {
+      "source": "actual-r87-native-duel-opening.png",
+      "source_sha256": "0844eadc467fe9c8bf37896aa190a724947638950051cb016306c4815216588c",
+      "crop": "actual-r87-after-duel-camera-crop.png",
+      "crop_sha256": "a5ef39c4358a5fac06597612d132bd0c385e9f26930d79437049dace61686fa0",
+      "box": [
+        245,
+        84,
+        640,
+        321
+      ],
+      "viewport": [
+        844,
+        390
+      ]
+    }
+  ]
+}

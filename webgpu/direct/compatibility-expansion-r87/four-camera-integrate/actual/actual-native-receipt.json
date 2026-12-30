@@ -1,0 +1,321 @@
+{
+  "actual_camera_projection_pass": true,
+  "actual_injected_direct_ground_pinch_minimap_home_pass": true,
+  "actual_raster": false,
+  "box_receipt_caveat": "immediate native equality assertion did not fail, but logged selected Array is an alias subsequently cleared by later direct selection; do not treat final [] as a stored box observation",
+  "browser": false,
+  "deployment": false,
+  "fixture_log_sha256": "8d95fa65c7b3ef88916c2cdc8d971b03d818ecf7a4984196cf9221fc938574e3",
+  "fixture_source_sha256": "d3780bd76e1a82ca5e621df3cb9ba847cd63c23d179c777dba0a15370389cd33",
+  "hud_caveat": "initial native layout reports geometry_hold false but home/menu initial rect identical before deferred reflow; settled HUD and physical interaction not established",
+  "keep_caveat": "tick0 detailed keep binding false; actual measured rectangle on original retained query mesh; prior independent native R83 donor binding evidence unchanged, new raster not established",
+  "native_exit": 0,
+  "one_actual_native_fixture": true,
+  "phone": false,
+  "raw_fixture": {
+    "actual_box": {
+      "expected": [
+        1
+      ],
+      "rect": [
+        358.895202636719,
+        310.142059326172,
+        35.0,
+        24.5
+      ],
+      "selected": []
+    },
+    "actual_ground_order": {
+      "actual_goal": [
+        63,
+        -10
+      ],
+      "goal": [
+        63,
+        -10
+      ],
+      "id": 1,
+      "mode": "move"
+    },
+    "actual_home": {
+      "broad_size": 35.4541282653809,
+      "new_size": 19.5,
+      "proof": {
+        "applied": true,
+        "basis_unchanged": true,
+        "input_projection_unchanged": true,
+        "new_castle_body": [
+          505.530731201172,
+          128.781219482422,
+          135.338287353516,
+          159.557556152344
+        ],
+        "new_focus": [
+          57.6051177978516,
+          -1.31414222717285
+        ],
+        "new_size": 19.5,
+        "old_castle_body": [
+          496.098876953125,
+          170.858764648438,
+          74.4369506835938,
+          87.7576904296875
+        ],
+        "old_focus": [
+          56.1000022888184,
+          0.0
+        ],
+        "old_size": 35.4541282653809,
+        "opening": false,
+        "scope": "native actual projected rectangles, not raster or phone quality claim",
+        "stock_types": [
+          1,
+          2
+        ],
+        "visible_actor_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "visible_stock_ids": [
+          1,
+          2,
+          4
+        ]
+      }
+    },
+    "actual_hud": {
+      "actual_controls": {
+        "commands": {
+          "name": "CommandDeck",
+          "rect": [
+            820.0,
+            444.0,
+            126.0,
+            82.0
+          ],
+          "visible": true
+        },
+        "expand": {
+          "enabled": true,
+          "name": "ExpandTacticalMap",
+          "rect": [
+            171.0,
+            472.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "feedback": {
+          "name": "FieldFeedbackTray",
+          "rect": [
+            232.0,
+            470.0,
+            227.0,
+            56.0
+          ],
+          "visible": true
+        },
+        "header": {
+          "name": "TeamHeader",
+          "rect": [
+            14.0,
+            14.0,
+            372.0,
+            47.0
+          ],
+          "visible": true
+        },
+        "home": {
+          "enabled": true,
+          "name": "TeamHome",
+          "rect": [
+            749.0,
+            14.0,
+            72.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "ledger": {
+          "name": "RealmResourceLedger",
+          "rect": [
+            14.0,
+            14.0,
+            362.0,
+            45.0
+          ],
+          "visible": true
+        },
+        "menu": {
+          "enabled": true,
+          "name": "RealmMatchMenu",
+          "rect": [
+            749.0,
+            14.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "minimap": {
+          "name": "TacticalMap",
+          "rect": [
+            14.0,
+            361.0,
+            150.0,
+            165.0
+          ],
+          "visible": true
+        },
+        "navigation": {
+          "name": "RealmNavigationDock",
+          "rect": [
+            749.0,
+            14.0,
+            136.0,
+            58.0
+          ],
+          "visible": true
+        },
+        "pause": {
+          "enabled": true,
+          "name": "PauseMatch",
+          "rect": [
+            892.0,
+            14.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "status": {
+          "name": "R70ActualMatchStatusDock",
+          "rect": [
+            393.0,
+            14.0,
+            14.0,
+            4.0
+          ],
+          "visible": true
+        }
+      },
+      "actual_css_scale": null,
+      "actual_css_scale_measured": false,
+      "actual_geometry_hold": false,
+      "actual_layout": "bottom_corner_side",
+      "actual_layout_scale": 1.0,
+      "actual_layout_scale_source": "native_logical_reference_headless",
+      "actual_mounted": true,
+      "actual_native_command_identity_retained": true,
+      "actual_safe_rect": [
+        14.0,
+        14.0,
+        932.0,
+        512.0
+      ],
+      "actual_touch_min_logical": 54.0,
+      "actual_touch_reference_hold": false,
+      "actual_web_css_viewport": [],
+      "schema": "vc-r72-native-hud-geometry/1"
+    },
+    "actual_native_keep": {
+      "actual_mesh_roles": {},
+      "actual_native_local_bounds": [],
+      "actual_raster_verified": false,
+      "actual_visible_detail": false,
+      "asset_path": null,
+      "binding_error": "",
+      "native_2k_structural_slots": [],
+      "old_query_triangles": 0,
+      "original_visible_query_body_retained": false,
+      "own_seat": null,
+      "phone_verified": false,
+      "schema": "vc-r78-native-detailed-keep-bindings/1",
+      "source_asset_sha256": null,
+      "source_triangles": 0,
+      "uniform_fit_scale": null
+    },
+    "actual_pinch": {
+      "in": 17.0292720794678,
+      "initial": 19.5,
+      "out": 24.6378479003906,
+      "pan_m": 0.222434148192406,
+      "same_pick": true
+    },
+    "actual_projected_castle_width_ratio": 1.58974301067174,
+    "actual_raster": false,
+    "actual_tactical_camera": {
+      "applied": true,
+      "basis_unchanged": true,
+      "input_projection_unchanged": true,
+      "new_castle_body": [
+        505.530792236328,
+        128.781127929688,
+        135.338226318359,
+        159.557556152344
+      ],
+      "new_focus": [
+        57.6051139831543,
+        -1.31414103507996
+      ],
+      "new_size": 19.5,
+      "old_castle_body": [
+        498.411987304688,
+        156.613998413086,
+        85.1321411132812,
+        100.36686706543
+      ],
+      "old_focus": [
+        56.1000022888184,
+        0.0
+      ],
+      "old_size": 31.0,
+      "opening": true,
+      "scope": "native actual projected rectangles, not raster or phone quality claim",
+      "stock_types": [
+        1,
+        2
+      ],
+      "visible_actor_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "visible_stock_ids": [
+        1,
+        2,
+        4
+      ]
+    },
+    "browser": false,
+    "failures": [],
+    "gesture_pixel_scale": 1.0,
+    "native_projection_roundtrip_error": [
+      4.07409834224381e-06,
+      7.15255737304688e-07
+    ],
+    "pass": true,
+    "physical_phone": false,
+    "schema": "vc-r87-native-tactical-camera/1",
+    "scope": "actual native perspective/HUD and native injected input event route; no browser/raster/physical phone",
+    "viewport": [
+      960.0,
+      540.0
+    ]
+  },
+  "schema": "vc-r87-native-tactical-camera-readback/1"
+}

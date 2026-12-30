@@ -1,0 +1,138 @@
+{
+  "A_global_current_stock_equal": false,
+  "A_receipt_sha256": "ec57ec5cf3bd8fbb6f693121118b874de23c8b7e30d3fc8e14f27d074dd5863d",
+  "actual_browser_run": true,
+  "actual_native_capture": false,
+  "comparison_scope": "exact target grove only, no identical global stock/tick/actors claim",
+  "deployment": false,
+  "exact_same_camera_current_stock": false,
+  "failure": "TimeoutError('Page.screenshot: Timeout 12000ms exceeded.\\nCall log:\\n  - taking page screenshot\\n  - waiting for fonts to load...\\n  - fonts loaded\\n')",
+  "pack_sha256": "e6b5893aefefafe6cb2e5d3de386e5e9c404f953de5fa6ee587e529b32f964ef",
+  "page_errors": [],
+  "phone_performance_verified": false,
+  "public": false,
+  "quality_admitted": false,
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:42713/frontier-four-r88-native-forest-private.html"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:42713/frontier-r88-native-forest-private.png"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:42713/frontier-r88-native-forest-private.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:42713/runtime/native-only-boot.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:42713/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:42713/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:42713/native-only-manifest.json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:42713/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:42713/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:42713/frontier-r88-native-forest-private-e6b5893aefefafe6cb2e5d3de386e5e9c404f953de5fa6ee587e529b32f964ef.pck"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:42713/frontier-r88-native-forest-private.wasm"
+    }
+  ],
+  "responses": [
+    {
+      "bytes": "2970",
+      "status": 200,
+      "url": "http://127.0.0.1:42713/frontier-four-r88-native-forest-private.html"
+    },
+    {
+      "bytes": "21443",
+      "status": 200,
+      "url": "http://127.0.0.1:42713/frontier-r88-native-forest-private.png"
+    },
+    {
+      "bytes": "4447",
+      "status": 200,
+      "url": "http://127.0.0.1:42713/runtime/native-only-boot.mjs"
+    },
+    {
+      "bytes": "315759",
+      "status": 200,
+      "url": "http://127.0.0.1:42713/frontier-r88-native-forest-private.js"
+    },
+    {
+      "bytes": "24399",
+      "status": 200,
+      "url": "http://127.0.0.1:42713/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:42713/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "1296",
+      "status": 200,
+      "url": "http://127.0.0.1:42713/native-only-manifest.json"
+    },
+    {
+      "bytes": "24399",
+      "status": 200,
+      "url": "http://127.0.0.1:42713/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:42713/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "110330816",
+      "status": 200,
+      "url": "http://127.0.0.1:42713/frontier-r88-native-forest-private-e6b5893aefefafe6cb2e5d3de386e5e9c404f953de5fa6ee587e529b32f964ef.pck"
+    },
+    {
+      "bytes": "37700666",
+      "status": 200,
+      "url": "http://127.0.0.1:42713/frontier-r88-native-forest-private.wasm"
+    }
+  ],
+  "schema": "vc-r88-private-actual-native-only-forest-browser-proof/1",
+  "stage_sha256": "ef22eb331020d47cae211cb3f54ddd0bacf4c29d2cdebe0743d3cc9d0d8f821a",
+  "trusted_start": [
+    {
+      "pointerType": "touch",
+      "target": "canvas",
+      "trusted": true,
+      "type": "pointerdown",
+      "x": 223.97439575195312,
+      "y": 374.9632568359375
+    },
+    {
+      "pointerType": "touch",
+      "target": "canvas",
+      "trusted": true,
+      "type": "pointerup",
+      "x": 223.97439575195312,
+      "y": 374.9632568359375
+    }
+  ]
+}

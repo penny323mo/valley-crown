@@ -1,0 +1,159 @@
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender').
+06:31:11 | INFO: Data are loaded, start creating Blender stuff
+06:31:11 | INFO: Blender create Mesh node Viking_Farmer
+06:31:11 | INFO: glTF import finished in 0.25s
+Blender 4.3.2
+Fra:33 Mem:18.21M (Peak 18.21M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Viking_Farmer_Body
+Fra:33 Mem:23.06M (Peak 25.74M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:33 Mem:22.49M (Peak 25.74M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading woodh_normal
+Fra:33 Mem:22.49M (Peak 25.74M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading hair
+Fra:33 Mem:23.00M (Peak 25.74M) | Time:00:00.11 | Mem:0.25M, Peak:0.25M | Scene, ViewLayer | Updating Images | Loading woodh
+Fra:33 Mem:23.25M (Peak 25.74M) | Time:00:00.11 | Mem:0.50M, Peak:0.50M | Scene, ViewLayer | Updating Images | Loading wrap_normal
+Fra:33 Mem:23.50M (Peak 25.74M) | Time:00:00.11 | Mem:0.75M, Peak:0.75M | Scene, ViewLayer | Updating Images | Loading wrap
+Fra:33 Mem:23.75M (Peak 25.74M) | Time:00:00.12 | Mem:1.00M, Peak:1.00M | Scene, ViewLayer | Updating Images | Loading wool_normal
+Fra:33 Mem:24.26M (Peak 25.74M) | Time:00:00.12 | Mem:1.25M, Peak:1.25M | Scene, ViewLayer | Updating Images | Loading wool
+Fra:33 Mem:24.51M (Peak 25.74M) | Time:00:00.12 | Mem:1.50M, Peak:1.50M | Scene, ViewLayer | Updating Images | Loading face_g
+Fra:33 Mem:26.25M (Peak 26.51M) | Time:00:00.12 | Mem:1.75M, Peak:1.75M | Scene, ViewLayer | Updating Images | Loading hair_normal
+Fra:33 Mem:30.51M (Peak 30.51M) | Time:00:00.13 | Mem:2.00M, Peak:2.00M | Scene, ViewLayer | Updating Images | Loading leather
+Fra:33 Mem:26.50M (Peak 30.51M) | Time:00:00.13 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading leather_normal
+Fra:33 Mem:25.35M (Peak 30.51M) | Time:00:00.13 | Mem:4.50M, Peak:4.50M | Scene, ViewLayer | Waiting for render to start
+Fra:33 Mem:25.35M (Peak 30.51M) | Time:00:00.13 | Mem:4.50M, Peak:4.50M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:33 Mem:25.35M (Peak 30.51M) | Time:00:00.13 | Mem:4.50M, Peak:4.50M | Scene, ViewLayer | Updating Scene
+Fra:33 Mem:25.35M (Peak 30.51M) | Time:00:00.13 | Mem:4.50M, Peak:4.50M | Scene, ViewLayer | Updating Shaders
+Fra:33 Mem:25.44M (Peak 30.51M) | Time:00:00.14 | Mem:4.51M, Peak:4.51M | Scene, ViewLayer | Updating Procedurals
+Fra:33 Mem:25.44M (Peak 30.51M) | Time:00:00.14 | Mem:4.51M, Peak:4.51M | Scene, ViewLayer | Updating Background
+Fra:33 Mem:25.44M (Peak 30.51M) | Time:00:00.14 | Mem:4.51M, Peak:4.51M | Scene, ViewLayer | Updating Camera
+Fra:33 Mem:25.44M (Peak 30.51M) | Time:00:00.14 | Mem:4.51M, Peak:4.51M | Scene, ViewLayer | Updating Meshes Flags
+Fra:33 Mem:25.44M (Peak 30.51M) | Time:00:00.14 | Mem:4.51M, Peak:4.51M | Scene, ViewLayer | Updating Objects
+Fra:33 Mem:25.44M (Peak 30.51M) | Time:00:00.14 | Mem:4.51M, Peak:4.51M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:33 Mem:25.44M (Peak 30.51M) | Time:00:00.14 | Mem:4.51M, Peak:4.51M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:33 Mem:25.44M (Peak 30.51M) | Time:00:00.14 | Mem:4.51M, Peak:4.51M | Scene, ViewLayer | Updating Particle Systems
+Fra:33 Mem:25.44M (Peak 30.51M) | Time:00:00.14 | Mem:4.51M, Peak:4.51M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:33 Mem:25.44M (Peak 30.51M) | Time:00:00.14 | Mem:4.51M, Peak:4.51M | Scene, ViewLayer | Updating Meshes
+Fra:33 Mem:25.70M (Peak 30.51M) | Time:00:00.14 | Mem:4.51M, Peak:4.51M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:33 Mem:27.85M (Peak 30.51M) | Time:00:00.14 | Mem:4.51M, Peak:4.51M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:33 Mem:27.85M (Peak 30.51M) | Time:00:00.14 | Mem:6.65M, Peak:6.65M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:33 Mem:27.85M (Peak 30.51M) | Time:00:00.14 | Mem:6.65M, Peak:6.65M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:33 Mem:27.85M (Peak 30.51M) | Time:00:00.15 | Mem:7.17M, Peak:7.17M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:33 Mem:27.85M (Peak 30.51M) | Time:00:00.16 | Mem:7.74M, Peak:8.26M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:33 Mem:27.85M (Peak 30.51M) | Time:00:00.16 | Mem:7.74M, Peak:8.26M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:33 Mem:28.68M (Peak 30.51M) | Time:00:00.16 | Mem:7.74M, Peak:8.26M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:33 Mem:28.68M (Peak 30.51M) | Time:00:00.16 | Mem:8.57M, Peak:8.57M | Scene, ViewLayer | Updating Objects Flags
+Fra:33 Mem:28.68M (Peak 30.51M) | Time:00:00.16 | Mem:8.57M, Peak:8.57M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:33 Mem:28.68M (Peak 30.51M) | Time:00:00.16 | Mem:8.57M, Peak:8.57M | Scene, ViewLayer | Updating Images
+Fra:33 Mem:28.68M (Peak 30.51M) | Time:00:00.16 | Mem:8.57M, Peak:8.57M | Scene, ViewLayer | Updating Images | Loading linen-normal.jpg
+Fra:33 Mem:28.68M (Peak 30.51M) | Time:00:00.16 | Mem:8.57M, Peak:8.57M | Scene, ViewLayer | Updating Images | Loading linen.png
+Fra:33 Mem:36.69M (Peak 36.69M) | Time:00:00.32 | Mem:16.59M, Peak:16.59M | Scene, ViewLayer | Updating Camera Volume
+Fra:33 Mem:36.69M (Peak 36.69M) | Time:00:00.32 | Mem:16.59M, Peak:16.59M | Scene, ViewLayer | Updating Lookup Tables
+Fra:33 Mem:36.69M (Peak 36.69M) | Time:00:00.32 | Mem:16.67M, Peak:16.67M | Scene, ViewLayer | Updating Lights
+Fra:33 Mem:36.69M (Peak 36.69M) | Time:00:00.32 | Mem:16.67M, Peak:16.67M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:33 Mem:36.69M (Peak 36.69M) | Time:00:00.32 | Mem:16.67M, Peak:16.67M | Scene, ViewLayer | Updating Integrator
+Fra:33 Mem:36.69M (Peak 36.69M) | Time:00:00.32 | Mem:16.67M, Peak:16.67M | Scene, ViewLayer | Updating Film
+Fra:33 Mem:36.70M (Peak 36.70M) | Time:00:00.32 | Mem:16.59M, Peak:16.67M | Scene, ViewLayer | Updating Lookup Tables
+Fra:33 Mem:36.70M (Peak 36.70M) | Time:00:00.32 | Mem:16.67M, Peak:16.67M | Scene, ViewLayer | Updating Baking
+Fra:33 Mem:36.70M (Peak 36.70M) | Time:00:00.32 | Mem:16.67M, Peak:16.67M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:33 Mem:36.70M (Peak 36.70M) | Time:00:00.32 | Mem:16.67M, Peak:16.67M | Scene, ViewLayer | Sample 0/48
+Fra:33 Mem:45.70M (Peak 45.70M) | Time:00:00.77 | Remaining:00:21.05 | Mem:25.69M, Peak:25.69M | Scene, ViewLayer | Sample 1/48
+Fra:33 Mem:49.71M (Peak 57.71M) | Time:00:08.63 | Mem:25.69M, Peak:25.69M | Scene, ViewLayer | Sample 48/48
+Fra:33 Mem:49.71M (Peak 57.71M) | Time:00:08.63 | Mem:25.69M, Peak:25.69M | Scene, ViewLayer | Finished
+Saved: '/workspace/scratch/539b1a9434de/vc-r93-native-command-portrait-quality-studio/ui/portraits/r93/villager.png'
+Time: 00:09.15 (Saving: 00:00.51)
+
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender').
+06:31:20 | INFO: Data are loaded, start creating Blender stuff
+06:31:20 | INFO: Blender create Mesh node Male_Peasant_Arms
+06:31:20 | INFO: glTF import finished in 0.08s
+Fra:20 Mem:17.79M (Peak 17.79M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | spearman_mobile_skin
+Fra:20 Mem:18.38M (Peak 18.83M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:20 Mem:18.22M (Peak 18.83M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading spearman_atlas
+Fra:20 Mem:20.69M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Waiting for render to start
+Fra:20 Mem:20.69M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:20 Mem:20.69M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Scene
+Fra:20 Mem:20.69M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Shaders
+Fra:20 Mem:20.77M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Procedurals
+Fra:20 Mem:20.77M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Background
+Fra:20 Mem:20.77M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Camera
+Fra:20 Mem:20.77M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:20 Mem:20.77M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Objects
+Fra:20 Mem:20.77M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:20 Mem:20.77M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:20 Mem:20.77M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Particle Systems
+Fra:20 Mem:20.77M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:20 Mem:20.77M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Meshes
+Fra:20 Mem:20.85M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:20 Mem:21.07M (Peak 30.23M) | Time:00:00.05 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:20 Mem:21.07M (Peak 30.23M) | Time:00:00.05 | Mem:4.23M, Peak:4.23M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:20 Mem:21.07M (Peak 30.23M) | Time:00:00.05 | Mem:4.23M, Peak:4.23M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:20 Mem:21.07M (Peak 30.23M) | Time:00:00.05 | Mem:4.38M, Peak:4.38M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:20 Mem:21.07M (Peak 30.23M) | Time:00:00.05 | Mem:4.55M, Peak:4.71M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:20 Mem:21.07M (Peak 30.23M) | Time:00:00.05 | Mem:4.55M, Peak:4.71M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:20 Mem:21.31M (Peak 30.23M) | Time:00:00.05 | Mem:4.55M, Peak:4.71M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:20 Mem:21.31M (Peak 30.23M) | Time:00:00.05 | Mem:4.79M, Peak:4.79M | Scene, ViewLayer | Updating Objects Flags
+Fra:20 Mem:21.31M (Peak 30.23M) | Time:00:00.05 | Mem:4.79M, Peak:4.79M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:20 Mem:21.31M (Peak 30.23M) | Time:00:00.05 | Mem:4.79M, Peak:4.79M | Scene, ViewLayer | Updating Images
+Fra:20 Mem:21.31M (Peak 30.23M) | Time:00:00.05 | Mem:4.79M, Peak:4.79M | Scene, ViewLayer | Updating Camera Volume
+Fra:20 Mem:21.31M (Peak 30.23M) | Time:00:00.05 | Mem:4.79M, Peak:4.79M | Scene, ViewLayer | Updating Lookup Tables
+Fra:20 Mem:21.31M (Peak 30.23M) | Time:00:00.05 | Mem:4.87M, Peak:4.87M | Scene, ViewLayer | Updating Lights
+Fra:20 Mem:21.31M (Peak 30.23M) | Time:00:00.05 | Mem:4.87M, Peak:4.87M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:20 Mem:21.31M (Peak 30.23M) | Time:00:00.05 | Mem:4.87M, Peak:4.87M | Scene, ViewLayer | Updating Integrator
+Fra:20 Mem:21.31M (Peak 30.23M) | Time:00:00.05 | Mem:4.87M, Peak:4.87M | Scene, ViewLayer | Updating Film
+Fra:20 Mem:21.31M (Peak 30.23M) | Time:00:00.06 | Mem:4.79M, Peak:4.87M | Scene, ViewLayer | Updating Lookup Tables
+Fra:20 Mem:21.31M (Peak 30.23M) | Time:00:00.06 | Mem:4.87M, Peak:4.87M | Scene, ViewLayer | Updating Baking
+Fra:20 Mem:21.31M (Peak 30.23M) | Time:00:00.06 | Mem:4.87M, Peak:4.87M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:20 Mem:21.31M (Peak 30.23M) | Time:00:00.06 | Mem:4.87M, Peak:4.87M | Scene, ViewLayer | Sample 0/48
+Fra:20 Mem:30.32M (Peak 30.32M) | Time:00:00.47 | Remaining:00:19.65 | Mem:13.89M, Peak:13.89M | Scene, ViewLayer | Sample 1/48
+Fra:20 Mem:34.32M (Peak 42.32M) | Time:00:08.04 | Mem:13.89M, Peak:13.89M | Scene, ViewLayer | Sample 48/48
+Fra:20 Mem:34.32M (Peak 42.32M) | Time:00:08.05 | Mem:13.89M, Peak:13.89M | Scene, ViewLayer | Finished
+Saved: '/workspace/scratch/539b1a9434de/vc-r93-native-command-portrait-quality-studio/ui/portraits/r93/spearman.png'
+Time: 00:08.11 (Saving: 00:00.05)
+
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender').
+06:31:29 | INFO: Data are loaded, start creating Blender stuff
+06:31:29 | INFO: Blender create Mesh node Male_Ranger_Acc_Pauldron
+06:31:29 | INFO: glTF import finished in 0.08s
+Fra:20 Mem:18.04M (Peak 18.04M) | Time:00:00.00 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | archer_mobile_skin
+Fra:20 Mem:18.76M (Peak 19.08M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:20 Mem:18.53M (Peak 19.08M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading archer_atlas
+Fra:20 Mem:21.02M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Waiting for render to start
+Fra:20 Mem:21.02M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:20 Mem:21.02M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Scene
+Fra:20 Mem:21.02M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Shaders
+Fra:20 Mem:21.10M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Procedurals
+Fra:20 Mem:21.10M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Background
+Fra:20 Mem:21.10M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Camera
+Fra:20 Mem:21.10M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Meshes Flags
+Fra:20 Mem:21.10M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Objects
+Fra:20 Mem:21.10M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:20 Mem:21.10M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:20 Mem:21.10M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Particle Systems
+Fra:20 Mem:21.10M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:20 Mem:21.10M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Meshes
+Fra:20 Mem:21.19M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:20 Mem:21.45M (Peak 30.54M) | Time:00:00.04 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:20 Mem:21.45M (Peak 30.54M) | Time:00:00.04 | Mem:4.27M, Peak:4.27M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:20 Mem:21.45M (Peak 30.54M) | Time:00:00.04 | Mem:4.27M, Peak:4.27M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:20 Mem:21.45M (Peak 30.54M) | Time:00:00.04 | Mem:4.43M, Peak:4.43M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:20 Mem:21.45M (Peak 30.54M) | Time:00:00.04 | Mem:4.62M, Peak:4.78M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:20 Mem:21.45M (Peak 30.54M) | Time:00:00.04 | Mem:4.62M, Peak:4.78M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:20 Mem:21.76M (Peak 30.54M) | Time:00:00.04 | Mem:4.62M, Peak:4.78M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:20 Mem:21.76M (Peak 30.54M) | Time:00:00.04 | Mem:4.93M, Peak:4.93M | Scene, ViewLayer | Updating Objects Flags
+Fra:20 Mem:21.76M (Peak 30.54M) | Time:00:00.04 | Mem:4.93M, Peak:4.93M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:20 Mem:21.76M (Peak 30.54M) | Time:00:00.04 | Mem:4.93M, Peak:4.93M | Scene, ViewLayer | Updating Images
+Fra:20 Mem:21.76M (Peak 30.54M) | Time:00:00.04 | Mem:4.93M, Peak:4.93M | Scene, ViewLayer | Updating Camera Volume
+Fra:20 Mem:21.76M (Peak 30.54M) | Time:00:00.04 | Mem:4.93M, Peak:4.93M | Scene, ViewLayer | Updating Lookup Tables
+Fra:20 Mem:21.76M (Peak 30.54M) | Time:00:00.04 | Mem:5.01M, Peak:5.01M | Scene, ViewLayer | Updating Lights
+Fra:20 Mem:21.76M (Peak 30.54M) | Time:00:00.04 | Mem:5.01M, Peak:5.01M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:20 Mem:21.76M (Peak 30.54M) | Time:00:00.04 | Mem:5.01M, Peak:5.01M | Scene, ViewLayer | Updating Integrator
+Fra:20 Mem:21.76M (Peak 30.54M) | Time:00:00.04 | Mem:5.01M, Peak:5.01M | Scene, ViewLayer | Updating Film
+Fra:20 Mem:21.77M (Peak 30.54M) | Time:00:00.04 | Mem:4.93M, Peak:5.01M | Scene, ViewLayer | Updating Lookup Tables
+Fra:20 Mem:21.77M (Peak 30.54M) | Time:00:00.04 | Mem:5.01M, Peak:5.01M | Scene, ViewLayer | Updating Baking
+Fra:20 Mem:21.77M (Peak 30.54M) | Time:00:00.04 | Mem:5.01M, Peak:5.01M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:20 Mem:21.77M (Peak 30.54M) | Time:00:00.04 | Mem:5.01M, Peak:5.01M | Scene, ViewLayer | Sample 0/48
+Fra:20 Mem:30.77M (Peak 30.77M) | Time:00:00.26 | Remaining:00:10.47 | Mem:14.02M, Peak:14.02M | Scene, ViewLayer | Sample 1/48
+Fra:20 Mem:34.78M (Peak 42.78M) | Time:00:06.36 | Mem:14.02M, Peak:14.02M | Scene, ViewLayer | Sample 48/48
+Fra:20 Mem:34.78M (Peak 42.78M) | Time:00:06.36 | Mem:14.02M, Peak:14.02M | Scene, ViewLayer | Finished
+Saved: '/workspace/scratch/539b1a9434de/vc-r93-native-command-portrait-quality-studio/ui/portraits/r93/archer.png'
+Time: 00:06.41 (Saving: 00:00.04)
+
+
+Blender quit

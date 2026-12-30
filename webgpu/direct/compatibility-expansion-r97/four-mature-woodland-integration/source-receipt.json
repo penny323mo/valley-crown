@@ -1,0 +1,39 @@
+{
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_import": false,
+  "actual_runtime": false,
+  "additional_raw_include_filters": [
+    "art/native-r96-forest/*.bin",
+    "art/native-r96-forest/*.json"
+  ],
+  "base": {
+    "export_presets.cfg": "9be62f8bee3f23b2d40db463f6f58058cc4b8ef576d85b2685752bf8190b0c84",
+    "frontier_r82_native_environment.gd": "3d8770413a5359adf9ef7553ab330601bcc64cbe1dca9afc137bf37a12444a0d"
+  },
+  "exact_preserved_ground_sections": [
+    "GROUND_SHAS + NORMALS",
+    "_normal and bind_ground",
+    "receipt current_ground integrity and 2K profile/dimensions"
+  ],
+  "ground_normal_payloads": {
+    "r82_leaf_normal": {
+      "bytes": 6047262,
+      "file": "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin",
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"
+    },
+    "r82_track_normal": {
+      "bytes": 2506245,
+      "file": "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin",
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+    }
+  },
+  "output": {
+    "export_presets.cfg": "447f709ae12cbad8272d2929b28acbbb64d27af5cc7865e80613f42c2d33f5ef",
+    "frontier_r82_native_environment.gd": "298e9b5481b1bfbca5de7b0d103372cf58095a01a319beccef2f23816213cbae"
+  },
+  "public_quality_admitted": false,
+  "schema": "vc-r97-private-mature-woodland-overlay/1",
+  "source_only": true,
+  "unchanged_all_other_source_and_assets": true
+}

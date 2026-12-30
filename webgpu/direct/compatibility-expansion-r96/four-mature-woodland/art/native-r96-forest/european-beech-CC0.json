@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "slug": "european-beech",
+  "name": "European Beech",
+  "category": "trees",
+  "tags": [
+    "tree",
+    "beech",
+    "broadleaf",
+    "deciduous",
+    "forest",
+    "nature",
+    "roadside"
+  ],
+  "description": "Mature forest beech, about 25 m tall, with a tall straight trunk of smooth silver-grey bark, root buttresses sinking into the ground and a dense, layered crown of flat leaf sprays.",
+  "license": "CC0-1.0",
+  "version": 1,
+  "changes": "First release.",
+  "created": "2026-10-26",
+  "updated": "2026-10-26",
+  "units": "meters",
+  "up": "+Y",
+  "forward": "+Z",
+  "dimensions": {
+    "x": 16.656,
+    "y": 25.006,
+    "z": 18.308
+  },
+  "parts": [],
+  "animations": [],
+  "wind": true,
+  "preview": "/models/european-beech/v1/preview.webp",
+  "files": [
+    {
+      "lod": 0,
+      "path": "/models/european-beech/v1/lod0.glb",
+      "bytes": 3477372,
+      "sha256": "f0dc876f2eaebc9ee71777e3f459f9e0d4e5b70996e402db4b435d99d09fc526",
+      "triangles": 38648
+    },
+    {
+      "lod": 1,
+      "path": "/models/european-beech/v1/lod1.glb",
+      "bytes": 1139112,
+      "sha256": "20be1b2801f72cebeb3d5b91a5b275e7645de54d160771e881ea9061b8e726c3",
+      "triangles": 17674
+    },
+    {
+      "lod": 2,
+      "path": "/models/european-beech/v1/lod2.glb",
+      "bytes": 450368,
+      "sha256": "f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00",
+      "triangles": 5708
+    }
+  ],
+  "versions": [
+    {
+      "version": 1,
+      "date": "2026-10-26",
+      "changes": "First release.",
+      "preview": "/models/european-beech/v1/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/european-beech/v1/lod0.glb",
+          "bytes": 3477372,
+          "sha256": "f0dc876f2eaebc9ee71777e3f459f9e0d4e5b70996e402db4b435d99d09fc526",
+          "triangles": 38648
+        },
+        {
+          "lod": 1,
+          "path": "/models/european-beech/v1/lod1.glb",
+          "bytes": 1139112,
+          "sha256": "20be1b2801f72cebeb3d5b91a5b275e7645de54d160771e881ea9061b8e726c3",
+          "triangles": 17674
+        },
+        {
+          "lod": 2,
+          "path": "/models/european-beech/v1/lod2.glb",
+          "bytes": 450368,
+          "sha256": "f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00",
+          "triangles": 5708
+        }
+      ]
+    }
+  ]
+}

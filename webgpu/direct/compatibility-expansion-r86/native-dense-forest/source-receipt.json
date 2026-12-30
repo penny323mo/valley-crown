@@ -1,0 +1,58 @@
+{
+  "actual_gpu": false,
+  "actual_r83_regression_receipt_sha256": "275819da1bfd3ea03b1b6be8c8099f1d3a3a0c5dc2a37ed754ae5d0ecbf327ce",
+  "actual_runtime": false,
+  "base_helper_sha256": "f1a8c8eefa8edecb386ca91d998ab509580c24180f02d3e0d2d6a3625d3aac5d",
+  "base_r85_source_receipt_sha256": "3c9bbab6936b6d28b83cfc7410b072e482bb4d812cea6b436d1055ec88d38199",
+  "browser": false,
+  "default_helper_sha256": "e2e4050f3f7e27380c8fded928686a2d6d46648b0e0beefeb775443f4a81a00d",
+  "deploy": false,
+  "export": false,
+  "new_native_import_required": true,
+  "private_pilot_admitted": false,
+  "private_pilot_helper_sha256": "edfb567224f9dec1ec77a099e4f4ba15bf22c74424237306fafa40025b3eac1c",
+  "proof_fixture_sha256": "74520103f8484e392e1ac199dc2abf47271ae7cd80c68d99bf496b38eaf05fb1",
+  "push": false,
+  "schema": "vc-r86-native-dense-forest-source-only/1",
+  "shared_native_spruce_sha256": "a1ebc556823c7d52eecd11db06a80ea74e4b06a1a358706d86f7f1308ad7d2d2",
+  "source_assets": {
+    "LEAF-MIP-PROVENANCE.json": {
+      "bytes": 7597,
+      "sha256": "c387994675527cb619fa7e76326d268e107461b1a811372db050726041751a59"
+    },
+    "beech-leaf-rgba8-full-mips.bin": {
+      "bytes": 1398100,
+      "sha256": "fe6246475aa327aec2bded4ca3e663d93c4ea497455065eba4a4f17b2b4fec54"
+    },
+    "european-beech-CC0.json": {
+      "bytes": 2355,
+      "sha256": "169703434cb2784e44de5a85b1476db350e038ba29cb8346a97fb33d905a9227"
+    },
+    "european-beech-CONVERSION-RECEIPT.json": {
+      "bytes": 5008,
+      "sha256": "e25779c026ccb035c08fe7487723714a35aa90952404cab674434b4969cd60c2"
+    },
+    "spruce-leaf-rgba8-full-mips.bin": {
+      "bytes": 1398100,
+      "sha256": "ede19d47bd7bbd153a7e08fb351509d396b2e8a4005b9e90596f6046b777bbfb"
+    },
+    "tevy-european-beech-lod2-standard.glb": {
+      "bytes": 829176,
+      "sha256": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f"
+    }
+  },
+  "source_composition": {
+    "alpha_scissor_cutoff": 0.32,
+    "max_current_camera_groves": 4,
+    "min_projected_height_logical": 24,
+    "mip_count_without_base": 9,
+    "mip_size": 512,
+    "source_roles": 4,
+    "trees": [
+      "spruce",
+      "spruce",
+      "beech"
+    ],
+    "triangles_per_grove": 10748
+  }
+}

@@ -1,0 +1,16 @@
+/** No R46 or implicit pack fetch. Import only exact generated R75 pack pins. */
+import {installParallelHost} from './compatibility-parallel-host-r92-woodland.mjs';
+import {EXPECTED_PACK_SHA,EXPECTED_MANIFEST_SHA,EXPECTED_NATIVE_PROOF_SHA,EXPECTED_PROFILE,EXPECTED_GEOMETRY,EXPECTED_MODEL,EXPECTED_SCHEMA,EXPECTED_MANIFEST_FILE,EXPECTED_PACK_PATH,EXPECTED_PACK_BYTES,EXPECTED_MAIN_SCENE,EXPECTED_EXECUTABLE,EXPECTED_TARGET_NATIVE_PROOF_SHA,EXPECTED_BUILD_RECEIPT_SHA,EXPECTED_PACKED_RESOURCE_PROOF_SHA,SEMANTIC_INPUT_PROFILE,SHA,assertParallelPackAdmission} from './parallel-pack-admission-r92.mjs';
+const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+function local(value,base){const u=new URL(value,base);if(u.origin!==location.origin||!['https:','http:'].includes(u.protocol)||u.search||u.hash)throw Error('HOLD R90 nonlocal asset');return u;}
+async function bytes(u,digest,size=null){if(!SHA.test(digest)||!globalThis.crypto?.subtle)throw Error('HOLD R90 exact byte digest');const r=await fetch(u,{cache:'no-store',credentials:'same-origin',redirect:'error'});if(!r.ok||r.url!==u.href)throw Error('HOLD R90 exact HTTP');const b=await r.arrayBuffer();if(size!==null&&b.byteLength!==size||hex(await crypto.subtle.digest('SHA-256',b))!==digest)throw Error('HOLD R90 byte identity');return b;}
+export async function bootVerifiedParallel(engine,progress={}){
+ const here=new URL('../',import.meta.url),mb=await bytes(local(EXPECTED_MANIFEST_FILE,here),EXPECTED_MANIFEST_SHA),m=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(mb));
+ if(m.schema!==EXPECTED_SCHEMA||m.private!==true||m.public!==false||m.profile!==EXPECTED_PROFILE||m.geometry!==EXPECTED_GEOMETRY||m.model!==EXPECTED_MODEL||m.saveMode!=='fresh_only_codec_unqualified'||m.semanticInputProfile!==SEMANTIC_INPUT_PROFILE||m.priorNativeProofSha256!==EXPECTED_NATIVE_PROOF_SHA||m.targetNativeProofSha256!==EXPECTED_TARGET_NATIVE_PROOF_SHA||m.buildReceiptSha256!==EXPECTED_BUILD_RECEIPT_SHA||m.packedResourceProofSha256!==EXPECTED_PACKED_RESOURCE_PROOF_SHA||m.mainScene!==EXPECTED_MAIN_SCENE||m.executable!==EXPECTED_EXECUTABLE||m.pack?.sha256!==EXPECTED_PACK_SHA||m.pack?.path!==EXPECTED_PACK_PATH||m.pack?.bytes!==EXPECTED_PACK_BYTES)throw Error('HOLD R90 exact manifest');
+ const pack=await bytes(local(m.pack.path,here),EXPECTED_PACK_SHA,EXPECTED_PACK_BYTES);
+ const admission=Object.freeze({private:true,public:false,profile:m.profile,geometry:m.geometry,model:m.model,loadedPckSha256:m.pack.sha256,manifestPckSha256:m.pack.sha256,manifestSha256:EXPECTED_MANIFEST_SHA,priorNativeProofSha256:m.priorNativeProofSha256,targetNativeProofSha256:m.targetNativeProofSha256,buildReceiptSha256:m.buildReceiptSha256,packedResourceProofSha256:m.packedResourceProofSha256,semanticInputProfile:m.semanticInputProfile});
+ assertParallelPackAdmission(admission);installParallelHost(window,{packAdmission:admission});
+ if(window.ValleyCrownRenderBridge?.six_authority_profile!==EXPECTED_PROFILE||window.ValleyCrownRenderBridge?.six_authority_geometry!==EXPECTED_GEOMETRY||window.ValleyCrownRenderBridge?.six_semantic_input_profile!==SEMANTIC_INPUT_PROFILE)throw Error('HOLD R90 semantic host opt in');
+ await engine.init(m.executable);await engine.preloadFile(pack,m.pack.path);
+ await engine.start({...progress,args:['--main-pack',m.pack.path],mainPack:m.pack.path});
+}

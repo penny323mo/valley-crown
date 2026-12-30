@@ -1,0 +1,182 @@
+{
+  "schema": "vc-r90-native-duel-web-light-aim/1",
+  "pass": false,
+  "visual_capture": true,
+  "camera_projection_verified": true,
+  "keep_detail_verified": true,
+  "native_touch_trace_verified": false,
+  "native_worker_selected": false,
+  "native_deck_opened": false,
+  "native_paid_house": false,
+  "paid_house_completed": false,
+  "touch_gameplay_verified": false,
+  "actual_game_screenshot": {
+    "path": "actual-r90-native-duel-opening.png",
+    "sha256": "59959013f5af86be44a3a1120c2871c15296253446d576d38278861d1b3328b8",
+    "bytes": 476480,
+    "size": [
+      844,
+      390
+    ],
+    "scope": "actual native opening, exact current HD ground, keep/camera recorded separately; not paid-house screenshot",
+    "before_sequence": 2,
+    "after_sequence": 5,
+    "before_tick": 1,
+    "after_tick": 15
+  },
+  "failure": "ValueError('actual compact worker observation no longer current at dispatch; no touch attempted')",
+  "elapsed_seconds": 39.332,
+  "gameplay_status": "HOLD / gameplay unverified; visual evidence independent",
+  "attempts": [
+    {
+      "action": "new_duel",
+      "point": [
+        421.638698630137,
+        239.05555555555554
+      ]
+    }
+  ],
+  "compact_aim_witness": {
+    "candidate": {
+      "id": 3,
+      "logical": [
+        270.685791015625,
+        356.259796142578
+      ],
+      "point": [
+        195.5982941927975,
+        257.2987416585285
+      ],
+      "sequence": 18,
+      "full_readback_sequence": 6,
+      "tick": 24,
+      "model_instance": -9223371882655383000,
+      "stableMs": 2786,
+      "publishedBrowserMs": 32252.60000000894,
+      "observedBrowserMs": 32252.60000000894,
+      "actualNativeDirectCandidate": true,
+      "readOnly": true
+    },
+    "reason": "actual current native stable worker",
+    "counts": {
+      "publication-stale": 1
+    },
+    "samples": [
+      {
+        "reason": "publication-stale",
+        "at": 0.6000000089406967,
+        "publication": {
+          "sequence": 17,
+          "full_readback_sequence": 6,
+          "tick": 22,
+          "model_instance": -9223371882655383000,
+          "ageMs": 374.70000000298023,
+          "active": true,
+          "ready": true,
+          "workers": [
+            {
+              "id": 1,
+              "stable_ms": 0,
+              "cargo": 0,
+              "mode": "gather"
+            },
+            {
+              "id": 3,
+              "stable_ms": 2394,
+              "cargo": 0,
+              "mode": "gather"
+            },
+            {
+              "id": 4,
+              "stable_ms": 0,
+              "cargo": 0,
+              "mode": "gather"
+            },
+            {
+              "id": 5,
+              "stable_ms": 0,
+              "cargo": 0,
+              "mode": "gather"
+            },
+            {
+              "id": 6,
+              "stable_ms": 0,
+              "cargo": 0,
+              "mode": "gather"
+            },
+            {
+              "id": 7,
+              "stable_ms": 0,
+              "cargo": 0,
+              "mode": "gather"
+            }
+          ]
+        }
+      }
+    ],
+    "lastPublication": {
+      "sequence": 18,
+      "full_readback_sequence": 6,
+      "tick": 24,
+      "model_instance": -9223371882655383000,
+      "ageMs": 0,
+      "active": true,
+      "ready": true,
+      "workers": [
+        {
+          "id": 1,
+          "stable_ms": 0,
+          "cargo": 0,
+          "mode": "gather"
+        },
+        {
+          "id": 3,
+          "stable_ms": 2786,
+          "cargo": 0,
+          "mode": "gather"
+        },
+        {
+          "id": 4,
+          "stable_ms": 0,
+          "cargo": 0,
+          "mode": "gather"
+        },
+        {
+          "id": 5,
+          "stable_ms": 0,
+          "cargo": 0,
+          "mode": "gather"
+        },
+        {
+          "id": 6,
+          "stable_ms": 0,
+          "cargo": 0,
+          "mode": "gather"
+        },
+        {
+          "id": 7,
+          "stable_ms": 0,
+          "cargo": 0,
+          "mode": "gather"
+        }
+      ]
+    },
+    "readOnly": true,
+    "elapsedMs": 18.5
+  },
+  "compact_aim_dispatch_gate": {
+    "ok": false,
+    "ageMs": 382,
+    "sequence": 18,
+    "point": [
+      195.5982941927975,
+      257.2987416585285
+    ],
+    "at": 32634.60000000894
+  },
+  "page_errors": [],
+  "console_errors": [],
+  "failed_requests": [],
+  "raw_receipt_sha256": "8100ea486ab95a80411dab258c29e7dbe1d50f7f694444586897c0b9a92136f0",
+  "scope": "actual new Web visual camera and keep verified; compact event yielded actual stable worker3, same model/point, observed age0, predispatch extra roundtrip age382ms, no physical worker touch attempted; no game or device proof"
+}

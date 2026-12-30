@@ -1,0 +1,98 @@
+{
+  "scope": "real screenshot crops, identical camera and physical backing, distinct actual simulation ticks; no resizing or generated screenshot",
+  "crop": [
+    260,
+    110,
+    680,
+    430
+  ],
+  "before": {
+    "screenshot_sha256": "b406b01d9dc7f00a7f877f64a3d760c95aa8cbdc57d4d43af0f51f80415af584",
+    "crop_sha256": "53a0579f50a5bc911171d1bd50353bdeec58880b5f680072f3bb00740f7c0459",
+    "tick": 53
+  },
+  "after": {
+    "screenshot_sha256": "69c994b65e62243c65a9fdd49e542d4d5c935e71d08491f403080071be4eebd2",
+    "crop_sha256": "6b182a1129e7e3beee287facca63e6aaac27d9a6b3d3878ef12672b98958a9f9",
+    "tick": 66
+  },
+  "exact_camera_same": true,
+  "actual_raster_qualified": true,
+  "raw_receipt_sha256": "c08f214de4d0c3daa8e1568a5a5cab7b204f9f94dbc4e2c32b979aec056c43f5",
+  "actual_direct_worker_candidate": {
+    "actualNativeDirectCandidate": true,
+    "actualNativeModel": "-9223371864418547890",
+    "actualNativeSession": 1,
+    "ageMs": 0.10000000894069672,
+    "full_readback_sequence": null,
+    "id": 2,
+    "logical": [
+      459.616302490234,
+      310.622833251953
+    ],
+    "model_instance": -9223371864418548000,
+    "observedBrowserMs": 81057.5,
+    "point": [
+      459.616302490234,
+      310.622833251953
+    ],
+    "publishedBrowserMs": 81057.39999999106,
+    "readOnly": true,
+    "sequence": 59,
+    "stableMs": 575,
+    "tick": 75
+  },
+  "actual_native_trace": [
+    {
+      "aim_sequence": 62,
+      "canceled": false,
+      "clear_ground": true,
+      "down": true,
+      "first_pick_eligible": true,
+      "index": 0,
+      "model": -9223371864418548000,
+      "native_ms": 80788,
+      "native_tick_after": 79,
+      "native_tick_before": 79,
+      "own_direct_candidate": {},
+      "owned_intent_after": -1,
+      "owned_intent_before": -1,
+      "pending_after": "",
+      "picked_after": [],
+      "picked_before": [],
+      "screen": [
+        459.616302490234,
+        310.622833251953
+      ]
+    },
+    {
+      "aim_sequence": 62,
+      "canceled": false,
+      "clear_ground": true,
+      "down": false,
+      "first_pick_eligible": true,
+      "index": 0,
+      "model": -9223371864418548000,
+      "native_ms": 80791,
+      "native_tick_after": 79,
+      "native_tick_before": 79,
+      "own_direct_candidate": {},
+      "owned_intent_after": -1,
+      "owned_intent_before": -1,
+      "pending_after": "",
+      "picked_after": [
+        3
+      ],
+      "picked_before": [],
+      "screen": [
+        459.616302490234,
+        310.622833251953
+      ]
+    }
+  ],
+  "actual_selected": [
+    3
+  ],
+  "strict_expected_actor_pass": false,
+  "phone_performance_verified": false
+}

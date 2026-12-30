@@ -1,0 +1,12 @@
+# R100 actual private composed visual product
+Exact 2753 frozen project rows, 2101 source, 572 actual imports unchanged from R99. Five exact shader and native command-refresh source fixes. R99 shader/HUD HOLD preserved. R100 external native proof PASS, exact two 31,440-triangle current native mature mixed groves and real leaf mips, 25-cell masks, current composed ground, both original query/court seats, seven real visible native command medallions, same native button signals, selected actual 512 portrait. No physical phone, actual browser or forest public-quality assertion from native proof.
+Actual R100 export performed once by root, receipt4f0acc50… pack5c22acda…; exact original 30 raw maps + 3 forest mip bins, credits, 3 packed actual runtime imported tree scenes and 12 image textures, 15 exact Godot runtime import metadata sections, two new 512 portraits exact. No proof fixture in pack. Stage uses hardlinks only for immutable actual exported binary artifacts so no duplicate disk burden; exact served byte digests are verified.
+Root-only existing actual artifact commands:
+    D="$PWD/vc-r100-native-visual-forward-web"
+    E="$PWD/vc-r100-native-only-export"
+    S="$PWD/vc-r100-native-only-stage"
+    P="$PWD/vc-r100-four-visual-forward-fix-source"
+    python "$D/recipe.py" stage "$S" "$E" --export-sha 4f0acc50d29129250362184da34d4beb185497db03c86e2ea2245c8b5d8f104e "$P" --proof-sha 9ed65629ac656f5b410d77e097ca266a4cc64725d61dc000fb3a36d15443b4d5
+    ST=$(sha256sum "$S/stage-receipt.json" | cut -d' ' -f1)
+    python "$D/capture_once.py" "$S" "$PWD/vc-r100-native-only-browser-proof" --stage-sha "$ST"
+Default visual-only: one real title tap, current native combined composed landscape, two actual mature groves and private pilot (public admission false), ground original HD maps, actual castle roof and prior structural role, court and HUD all need current bind. Capture one genuine opening raster only after current art, verify after, no browser shader errors. Exact R96 prior actual qualified same camera raster comparison; R96 previous actual touch HOLD retained. Actual CSS/backing960×540 DPR1 SwiftShader diagnostic only, not iPhone. Optional --worker-touch explicit single real native worker tap immediately on compact aim event, no second IPC, strict native classifier and actual current selected portrait readback if selected. No blind action or repeat. No public/push by preparer.

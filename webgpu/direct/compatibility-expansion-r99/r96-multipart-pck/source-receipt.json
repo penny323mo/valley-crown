@@ -1,0 +1,64 @@
+{
+  "actual_browser": false,
+  "actual_pack_chunks_written": false,
+  "actual_runtime": false,
+  "entry": "frontier-four-r99-native-multipart-5f2cbecb5587bc5ba15a52943f998d65ec9600c3924e114d7bce94ddaf0bda89.html",
+  "entry_sha256": "35734e35439bb427660bd555328e256055b8c6872687d29031d5d66d147df149",
+  "files": {
+    "frontier-four-r99-native-multipart-5f2cbecb5587bc5ba15a52943f998d65ec9600c3924e114d7bce94ddaf0bda89.html": {
+      "bytes": 3116,
+      "sha256": "35734e35439bb427660bd555328e256055b8c6872687d29031d5d66d147df149"
+    },
+    "frontier-r96-native-playable-private-a55f0be09692d0a982e0d3e494039cbab7c4cabd6f2ab557eaa6004481259570.js": {
+      "bytes": 317685,
+      "sha256": "a55f0be09692d0a982e0d3e494039cbab7c4cabd6f2ab557eaa6004481259570"
+    },
+    "index.html": {
+      "bytes": 707,
+      "sha256": "4edc2a749a02a74ea4a3380d7b107abadb310c20e39512f31f5d1154a95fe6a6"
+    },
+    "latest-native.json": {
+      "bytes": 453,
+      "sha256": "3eeb6a29d44c07dcd57788813d00916ea5db2932f45264b58b9d0b97985053b5"
+    },
+    "multipart-3d1f63045d141a95422fe84a6e7205176a80414b30875579470a4a47bf3c310a.json": {
+      "bytes": 5494,
+      "sha256": "bd8f060fb2fbb4d53b3a3cd0501a7658a3a8a8ec11e7c878e65c25ffd6c977e9"
+    },
+    "native-only-manifest-47aec31c2189a861eec855813239c03a9a8316b7265e3e6d3706cdd20afa87f0.json": {
+      "bytes": 3020,
+      "sha256": "47aec31c2189a861eec855813239c03a9a8316b7265e3e6d3706cdd20afa87f0"
+    },
+    "runtime/latest-native-entry.mjs": {
+      "bytes": 1548,
+      "sha256": "7993d3cc86c24c091a27faed96d46bf2587e05f7da02f341f51e416056a49c76"
+    },
+    "runtime/native-only-boot-37b493ad31ef7b2f28c5de2f4ea67f6e15342d114283c293f613624ad8039e8b.mjs": {
+      "bytes": 6722,
+      "sha256": "37b493ad31ef7b2f28c5de2f4ea67f6e15342d114283c293f613624ad8039e8b"
+    },
+    "runtime/r99-multipart-pack.mjs": {
+      "bytes": 4130,
+      "sha256": "743f1010f30cd41a0667cf5f623e73e88bc97049e34a27b64d3c70c10751dbe9"
+    }
+  },
+  "generated_engine_static_evidence": {
+    "copy_to_fs_copies": "FS.writeFile(path,new Uint8Array(buffer))",
+    "memfs_can_own": "node.contents=buffer.subarray(offset,offset+length);node.usedBytes=length;return length",
+    "memfs_normal_copy": "node.contents=buffer.slice(offset,offset+length);node.usedBytes=length;return length",
+    "no_threads": "godot.web.template_release.wasm32.nothreads.wasm",
+    "preloaded_to_fs": "me.rtenv['copyToFS'](file.path, file.buffer)",
+    "startGame_network_preload": "this.preloadFile(pack, pack)",
+    "start_call_main": "me.rtenv['callMain'](me.config.args)",
+    "write_file_can_own": "FS.write(stream,data,0,data.byteLength,undefined,opts.canOwn)"
+  },
+  "original_generated_engine_sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+  "original_pack": {
+    "bytes": 125028088,
+    "path": "frontier-r96-native-playable-private-3d1f63045d141a95422fe84a6e7205176a80414b30875579470a4a47bf3c310a.pck",
+    "sha256": "3d1f63045d141a95422fe84a6e7205176a80414b30875579470a4a47bf3c310a"
+  },
+  "public": false,
+  "schema": "vc-r99-source-only-multipart-pck-overlay/1",
+  "source_stage_sha256": "001bf3d649bf7d2a98721ded227dcedca688e6f0ed1a99e3fbbc162437213626"
+}

@@ -1,0 +1,91 @@
+# Existing current native HUD texture identity only; no drawing, texture
+# loading, model/authority/input changes or GPU raster quality claim.
+func r97_art_control_clip(c:Control)->Rect2:
+	if not is_instance_valid(c) or not c.is_inside_tree() or not c.is_visible_in_tree() or c.self_modulate.a<=.01:return Rect2()
+	var clip:Rect2=get_viewport().get_visible_rect().intersection(c.get_global_rect())
+	var node:Node=c
+	while is_instance_valid(node):
+		var ci:=node as CanvasItem
+		if ci!=null and ci.modulate.a<=.01:return Rect2()
+		var parent_control:=node as Control
+		if node!=c and parent_control!=null and parent_control.clip_contents:
+			clip=clip.intersection(parent_control.get_global_rect())
+		if not clip.has_area():return Rect2()
+		node=node.get_parent()
+	return clip
+
+func r97_art_rect(r:Rect2)->Array:
+	return [r.position.x,r.position.y,r.size.x,r.size.y]
+
+func r97_art_texture(tex:Texture2D,source_region:Rect2=Rect2())->Dictionary:
+	if tex==null:return {}
+	var source:Texture2D=tex
+	var region:Rect2=source_region
+	if tex is AtlasTexture:
+		var atlas:=tex as AtlasTexture
+		source=atlas.atlas
+		if not region.has_area():region=atlas.region
+	if source==null or source.get_width()<=0 or source.get_height()<=0:return {}
+	return {"texture_path":tex.resource_path,"texture_instance":str(tex.get_instance_id()),"source_texture_path":source.resource_path,"source_texture_instance":str(source.get_instance_id()),"actual_source_pixels":[source.get_width(),source.get_height()],"actual_effective_texture_pixels":[tex.get_width(),tex.get_height()],"actual_source_region":r97_art_rect(region) if region.has_area() else [],"actual_source_region_pixels":[region.size.x,region.size.y] if region.has_area() else []}
+
+func r97_visible_native_portrait_receipt()->Dictionary:
+	var result:Dictionary={"schema":"vc-r97-native-current-portrait-readback/1","active":false,"selected_card":{},"actual_visible_command_art":[],"actual_raster_verified":false,"physical_phone_verified":false}
+	if not SpacingScope.active_view(self) or not R66CommandArtHUD.scope(self):return result
+	result.active=true
+	# The actual selected-card icon is the existing RolePortrait TextureRect,
+	# never a load of what ought to be present. Verify current own context.
+	var icon:=realm_card_icon
+	var card_clip:=r97_art_control_clip(icon)
+	if is_instance_valid(realm_card) and realm_card.is_visible_in_tree() and card_clip.has_area() and icon.texture!=null and resource_inspection_info.is_empty():
+		var role:=""
+		var current_ids:Array[int]=[]
+		var card_site:=-1
+		if selected_facility>=0 and selected_facility<sim.sites.size():
+			var site:Dictionary=sim.sites[selected_facility]
+			if site.owner==seat and site.hp>0. and visible_now(site.pos) and sim._visible(seat,site.pos):
+				role="house" if site.kind=="housing" else String(site.kind)
+				card_site=selected_facility
+		else:
+			for id:int in picked_units():
+				var actor:Dictionary=sim._actor(seat,id,true)
+				if actor.is_empty() or not units.has(id) or not is_instance_valid(units[id]) or not units[id].visible or not visible_now(actor.pos) or not sim._visible(seat,actor.pos):continue
+				if current_ids.is_empty():role=String({"worker":"villager","spear":"spearman","bow":"archer","horse":"cavalry","armour":"armour","siege_crew":"siege_crew"}.get(actor.kind,""))
+				current_ids.append(id)
+		if not role.is_empty():
+			var t:=r97_art_texture(icon.texture)
+			if not t.is_empty():
+				var exact_r93:bool=icon.texture.resource_path=="res://ui/portraits/r93/%s.png"%role and portrait_textures.get("r93:"+role)==icon.texture and icon.texture.get_size()==Vector2(512.,512.)
+				result.selected_card={"native_role":role,"native_actor_ids":current_ids,"native_facility_id":card_site,"native_control_rect":r97_art_rect(icon.get_global_rect()),"native_visible_clip":r97_art_rect(card_clip),"native_control_instance":str(icon.get_instance_id()),"actual_source":t,"actual_r93_texture_identity":exact_r93}
+	# Actual drawn art, not descriptor() (which may load other assets). A
+	# visible R66 face covers the native tile; its crop draws the folio ATLAS,
+	# not the nominal pic. Otherwise use the existing visible TextureRect.
+	var visited:Dictionary={}
+	for grid in [compact_action_grid,compact_grid_target_row]:
+		if not is_instance_valid(grid) or not grid.is_visible_in_tree():continue
+		for candidate in grid.get_children():
+			var button:=candidate as Button
+			if button==null or visited.has(button):continue
+			visited[button]=true
+			var button_clip:=r97_art_control_clip(button)
+			if not button_clip.has_area():continue
+			var actual:Dictionary={}
+			var draw_kind:=""
+			var art_clip:=Rect2()
+			var face:=button.get_node_or_null(R66CommandArtHUD.FACE) as R66CommandArtHUD
+			if face!=null and r97_art_control_clip(face).has_area() and not face.data.is_empty() and not face.data.has("badge"):
+				var pic:Texture2D=face.data.get("pic")
+				if pic==null:continue # visible custom glyph, no image texture
+				var crop:Rect2=face.data.get("crop",Rect2())
+				actual=r97_art_texture(R66CommandArtHUD.ATLAS,crop) if crop.has_area() else r97_art_texture(pic)
+				draw_kind="actual_folio_atlas_region" if crop.has_area() else "actual_r66_direct_texture"
+				art_clip=r97_art_control_clip(face)
+			else:
+				var tile:=button.get_node_or_null("ArtPortrait") as TextureRect
+				var tile_clip:=r97_art_control_clip(tile)
+				if not tile_clip.has_area() or tile.texture==null:continue
+				actual=r97_art_texture(tile.texture)
+				draw_kind="actual_native_texture_rect"
+				art_clip=tile_clip
+			if actual.is_empty():continue
+			result.actual_visible_command_art.append({"native_button_name":String(button.name),"native_button_instance":str(button.get_instance_id()),"native_button_rect":r97_art_rect(button.get_global_rect()),"native_button_visible_clip":r97_art_rect(button_clip),"actual_art_control_clip":r97_art_rect(art_clip),"native_button_disabled":button.disabled,"actual_draw_kind":draw_kind,"actual_source":actual})
+	return result

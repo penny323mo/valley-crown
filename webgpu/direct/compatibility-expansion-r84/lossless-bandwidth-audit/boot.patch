@@ -4,7 +4,7 @@
   * Native canvas retained; no legacy host, old PCK, persistent save or draw lease.
   */
  import {installSpacingThreeHost,isAdmittedSpacingFrame,isSpacingRendererHostAdmitted,HOST,WIRE,BASE,MODEL,GEOMETRY,QUALIFIED_PACK_SHA256,QUALIFIED_ROUTE_PROOF_SHA256,QUALIFIED_RENDER_SOURCE_SHA256} from './r83-startup-admission.mjs';
-+import {installSharedPckAssets,releaseSharedPckAssets} from './shared-pck-runtime-registry-r84.mjs';
++import {installSharedPckAssets,releaseSharedPckAssets,sharedPckAssetDiagnostics} from './shared-pck-runtime-registry-r84.mjs';
  const MANIFEST_SHA='',MANIFEST_BYTES=0;
  const ADMISSION_SHA='',PACK_SHA='',NATIVE_PROOF='',RENDER_SOURCE='';
  const STEM='frontier-r83-startup-lease';
@@ -13,7 +13,7 @@
    if(state!=='overlay-visible'||!client.isFresh()||!isAdmittedSpacingFrame(client.snapshot)){next.dispose();closeOverlay('source lost during actual renderer admission');return;}
    overlay=next;
 - }catch(error){closeOverlay(String(error));console.error(error);}
-+ }catch(error){closeOverlay(String(error));console.error(error);}finally{releaseSharedPckAssets();}
++ }catch(error){closeOverlay(String(error));console.error(error);}finally{const actual=sharedPckAssetDiagnostics();if(actual)bounded(events,{kind:"r84-exact-shared-image-use",...actual,actualHttpAvoidanceNotYetMeasured:true});releaseSharedPckAssets();}
  }
  async function boot(){
   const status=document.getElementById('status'),bar=document.getElementById('status-progress'),note=document.getElementById('status-notice');

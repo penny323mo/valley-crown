@@ -1,0 +1,97 @@
+{
+  "schema": "vc-r94-actual-native-art-clarity-receipt/1",
+  "source_receipt_sha256": "2ccdcdc189c5f360ff0f1bf3cb19edb90e3382f0c9e9a408f6a4c9f455a4d1c9",
+  "fixture_sha256": "855a45205dbdf24d89c8ee6005533a3499deb0fe9c908764723208f3a28aa04f",
+  "check_only_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "runtime_log_sha256": "05323a15f4a413925faaa5d8bc4a6a0f9aaf350043a5890dcca5e48c16363d4b",
+  "exit": 1,
+  "actual": {
+    "actual_original_textures": [
+      {
+        "actual_mipmaps": 10,
+        "pixels": [
+          836,
+          1708
+        ]
+      },
+      {
+        "actual_mipmaps": 10,
+        "pixels": [
+          836,
+          1708
+        ]
+      },
+      {
+        "actual_mipmaps": 11,
+        "pixels": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "failures": [
+      "actual readable castle stone",
+      "actual readable castle timber"
+    ],
+    "native_current_castle_roles": [],
+    "native_current_forest": [
+      {
+        "actual_current_bound_surface_dimensions": [
+          {
+            "actual_image_texture": true,
+            "pixels": [
+              2048,
+              2048
+            ],
+            "slot": 0,
+            "texture_filter": 5
+          },
+          {
+            "actual_image_texture": true,
+            "pixels": [
+              836,
+              1708
+            ],
+            "slot": 1,
+            "texture_filter": 5
+          }
+        ],
+        "actual_existing_native_photo_mesh": true,
+        "id": 1
+      },
+      {
+        "actual_current_bound_surface_dimensions": [
+          {
+            "actual_image_texture": true,
+            "pixels": [
+              2048,
+              2048
+            ],
+            "slot": 0,
+            "texture_filter": 5
+          },
+          {
+            "actual_image_texture": true,
+            "pixels": [
+              836,
+              1708
+            ],
+            "slot": 1,
+            "texture_filter": 5
+          }
+        ],
+        "actual_existing_native_photo_mesh": true,
+        "id": 4
+      }
+    ],
+    "native_source_only_not_raster": true,
+    "pass": false,
+    "phone_verified": false,
+    "public": false,
+    "schema": "vc-r94-actual-native-art-clarity/1"
+  },
+  "forest_native_bind_pass": true,
+  "combined_architecture_hold": true,
+  "reason": "actual forest current mesh passed; native architecture rows absent at fixture observation, despite separately proven exact R93 castle patch; no combined runtime qualification or raster claim",
+  "separate_actual_castle_receipt_sha256": "43e42019e059724bfeaebf235ea3059a4540a2ca5599ca1685b5c2529fbdcc90"
+}

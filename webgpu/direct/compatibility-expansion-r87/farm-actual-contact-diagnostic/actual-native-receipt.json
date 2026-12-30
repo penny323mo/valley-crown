@@ -1,0 +1,2474 @@
+{
+  "scope": "isolated actual native fixture-funded treasury, current R87 canonical, paid farm blocked by real idle friendly spear at chosen work contact; no AgeIII claim, no public",
+  "raw_native_log_sha256": "bb589dfffa159042a13fca7e5ea31c5cde02611428b91bd4f9642d436f40a925",
+  "native_exit": 1,
+  "inputs": "44242d003bf239a0814e6235733022642608a2e184b66d246f482c7bac758bc4  /workspace/scratch/539b1a9434de/vc-r87-four-camera-worker-source/source-receipt.json\naac2e53fb51c30c5c03dd023dc4238f04a8a9f3a7b43f64ebc22fc7ec04788ad  /workspace/scratch/539b1a9434de/vc-r87-actual-paid-farm-diagnostic/project/proof_r76_paid_military_research.gd\n",
+  "proof": {
+    "build_diagnostic_barracks": {
+      "attempts": [
+        {
+          "accepted": true,
+          "bank_after": [
+            1200,
+            1130,
+            1200
+          ],
+          "bank_before": [
+            1200,
+            1200,
+            1200
+          ],
+          "flag_stock_in_footprint": false,
+          "footprint_cells": 21,
+          "own_drive_clear": true,
+          "required_farm_contacts": 2,
+          "site": [
+            67,
+            8
+          ],
+          "sites_after": 1,
+          "sites_before": 0,
+          "visible_free_contacts": [
+            [
+              65,
+              6
+            ],
+            [
+              66,
+              5
+            ],
+            [
+              67,
+              5
+            ],
+            [
+              69,
+              6
+            ],
+            [
+              68,
+              5
+            ],
+            [
+              64,
+              7
+            ],
+            [
+              70,
+              7
+            ],
+            [
+              64,
+              8
+            ],
+            [
+              70,
+              8
+            ],
+            [
+              65,
+              10
+            ],
+            [
+              64,
+              9
+            ],
+            [
+              70,
+              9
+            ],
+            [
+              69,
+              10
+            ],
+            [
+              66,
+              11
+            ],
+            [
+              67,
+              11
+            ],
+            [
+              68,
+              11
+            ]
+          ],
+          "worker": {
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 0,
+            "goal": [
+              57,
+              7
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 0,
+            "kind": "worker",
+            "material": -1,
+            "mode": "gather",
+            "next": [
+              61,
+              -2
+            ],
+            "next_owned_blocker": -1,
+            "next_terrain_free": true,
+            "path_steps": 14,
+            "phase": "seek",
+            "pos": [
+              62,
+              -2
+            ],
+            "tick": 0,
+            "traffic": {
+              "attempts": 0,
+              "hold": false,
+              "mode": "",
+              "wait": 0
+            },
+            "work": 0.0
+          }
+        }
+      ],
+      "bank": [
+        1200,
+        1200,
+        1200
+      ],
+      "can_order": true,
+      "candidate_radius": 22,
+      "candidates": 2025,
+      "cost": [
+        0,
+        70,
+        0
+      ],
+      "counts": {
+        "excluded_near_entry": 225,
+        "fixture_footprint_pass": 1,
+        "footprint_artery": 6,
+        "footprint_terrain_or_structure": 17,
+        "visited": 249
+      },
+      "economy_profile": "grand_estates_realm",
+      "entry": [
+        66,
+        0
+      ],
+      "farm_count": 0,
+      "initial_workers": [
+        {
+          "cargo": 0,
+          "crop_origin": -1,
+          "cursor": 0,
+          "goal": [
+            57,
+            7
+          ],
+          "hp": 30.0,
+          "id": 1,
+          "job": 0,
+          "kind": "worker",
+          "material": -1,
+          "mode": "gather",
+          "path_steps": 14,
+          "phase": "seek",
+          "pos": [
+            62,
+            -2
+          ],
+          "tick": 0,
+          "work": 0.0
+        },
+        {
+          "cargo": 0,
+          "crop_origin": -1,
+          "cursor": 0,
+          "goal": [
+            60,
+            7
+          ],
+          "hp": 30.0,
+          "id": 2,
+          "job": 0,
+          "kind": "worker",
+          "material": -1,
+          "mode": "gather",
+          "path_steps": 14,
+          "phase": "seek",
+          "pos": [
+            65,
+            -2
+          ],
+          "tick": 0,
+          "work": 0.0
+        },
+        {
+          "cargo": 0,
+          "crop_origin": -1,
+          "cursor": 0,
+          "goal": [
+            63,
+            4
+          ],
+          "hp": 30.0,
+          "id": 3,
+          "job": 1,
+          "kind": "worker",
+          "material": -1,
+          "mode": "gather",
+          "path_steps": 3,
+          "phase": "seek",
+          "pos": [
+            66,
+            4
+          ],
+          "tick": 0,
+          "work": 0.0
+        },
+        {
+          "cargo": 0,
+          "crop_origin": -1,
+          "cursor": 0,
+          "goal": [
+            73,
+            -8
+          ],
+          "hp": 30.0,
+          "id": 4,
+          "job": 4,
+          "kind": "worker",
+          "material": -1,
+          "mode": "gather",
+          "path_steps": 12,
+          "phase": "seek",
+          "pos": [
+            61,
+            -8
+          ],
+          "tick": 0,
+          "work": 0.0
+        },
+        {
+          "cargo": 0,
+          "crop_origin": -1,
+          "cursor": 0,
+          "goal": [
+            61,
+            -6
+          ],
+          "hp": 30.0,
+          "id": 5,
+          "job": 2,
+          "kind": "worker",
+          "material": -1,
+          "mode": "gather",
+          "path_steps": 11,
+          "phase": "seek",
+          "pos": [
+            63,
+            3
+          ],
+          "tick": 0,
+          "work": 0.0
+        },
+        {
+          "cargo": 0,
+          "crop_origin": -1,
+          "cursor": 0,
+          "goal": [
+            82,
+            -10
+          ],
+          "hp": 30.0,
+          "id": 6,
+          "job": 5,
+          "kind": "worker",
+          "material": -1,
+          "mode": "gather",
+          "path_steps": 26,
+          "phase": "seek",
+          "pos": [
+            61,
+            -5
+          ],
+          "tick": 0,
+          "work": 0.0
+        },
+        {
+          "cargo": 0,
+          "crop_origin": -1,
+          "cursor": 0,
+          "goal": [
+            89,
+            10
+          ],
+          "hp": 30.0,
+          "id": 7,
+          "job": 3,
+          "kind": "worker",
+          "material": -1,
+          "mode": "gather",
+          "path_steps": 33,
+          "phase": "seek",
+          "pos": [
+            65,
+            1
+          ],
+          "tick": 0,
+          "work": 0.0
+        }
+      ],
+      "minimum_distance": 8,
+      "outcome": "paid_completed",
+      "paid_site_samples": [
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            66,
+            5
+          ],
+          "hp": 220.0,
+          "id": 0,
+          "original_actor": {
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 0,
+            "goal": [
+              66,
+              5
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 0,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              63,
+              -2
+            ],
+            "next_owned_blocker": -1,
+            "next_terrain_free": true,
+            "path_steps": 11,
+            "phase": "seek",
+            "pos": [
+              62,
+              -2
+            ],
+            "tick": 0,
+            "traffic": {
+              "attempts": 0,
+              "hold": false,
+              "mode": "",
+              "wait": 0
+            },
+            "work": 0.0
+          },
+          "pos": [
+            67,
+            8
+          ],
+          "remaining": 19.0,
+          "tick": 0
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            66,
+            5
+          ],
+          "hp": 220.0,
+          "id": 0,
+          "original_actor": {
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 12,
+            "goal": [
+              66,
+              5
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 0,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "path_steps": 12,
+            "phase": "seek",
+            "pos": [
+              66,
+              5
+            ],
+            "tick": 25,
+            "traffic": {
+              "attempts": 1,
+              "hold": false,
+              "mode": "build",
+              "wait": 0
+            },
+            "work": 0.0
+          },
+          "pos": [
+            67,
+            8
+          ],
+          "remaining": 18.6,
+          "tick": 25
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            66,
+            5
+          ],
+          "hp": 220.0,
+          "id": 0,
+          "original_actor": {
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 12,
+            "goal": [
+              66,
+              5
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 0,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "path_steps": 12,
+            "phase": "seek",
+            "pos": [
+              66,
+              5
+            ],
+            "tick": 50,
+            "traffic": {
+              "attempts": 1,
+              "hold": false,
+              "mode": "build",
+              "wait": 0
+            },
+            "work": 0.0
+          },
+          "pos": [
+            67,
+            8
+          ],
+          "remaining": 16.1,
+          "tick": 50
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            66,
+            5
+          ],
+          "hp": 220.0,
+          "id": 0,
+          "original_actor": {
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 12,
+            "goal": [
+              66,
+              5
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 0,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "path_steps": 12,
+            "phase": "seek",
+            "pos": [
+              66,
+              5
+            ],
+            "tick": 75,
+            "traffic": {
+              "attempts": 1,
+              "hold": false,
+              "mode": "build",
+              "wait": 0
+            },
+            "work": 0.0
+          },
+          "pos": [
+            67,
+            8
+          ],
+          "remaining": 13.6,
+          "tick": 75
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            66,
+            5
+          ],
+          "hp": 220.0,
+          "id": 0,
+          "original_actor": {
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 12,
+            "goal": [
+              66,
+              5
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 0,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "path_steps": 12,
+            "phase": "seek",
+            "pos": [
+              66,
+              5
+            ],
+            "tick": 100,
+            "traffic": {
+              "attempts": 1,
+              "hold": false,
+              "mode": "build",
+              "wait": 0
+            },
+            "work": 0.0
+          },
+          "pos": [
+            67,
+            8
+          ],
+          "remaining": 11.1,
+          "tick": 100
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            66,
+            5
+          ],
+          "hp": 220.0,
+          "id": 0,
+          "original_actor": {
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 12,
+            "goal": [
+              66,
+              5
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 0,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "path_steps": 12,
+            "phase": "seek",
+            "pos": [
+              66,
+              5
+            ],
+            "tick": 125,
+            "traffic": {
+              "attempts": 1,
+              "hold": false,
+              "mode": "build",
+              "wait": 0
+            },
+            "work": 0.0
+          },
+          "pos": [
+            67,
+            8
+          ],
+          "remaining": 8.59999999999999,
+          "tick": 125
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            66,
+            5
+          ],
+          "hp": 220.0,
+          "id": 0,
+          "original_actor": {
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 12,
+            "goal": [
+              66,
+              5
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 0,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "path_steps": 12,
+            "phase": "seek",
+            "pos": [
+              66,
+              5
+            ],
+            "tick": 150,
+            "traffic": {
+              "attempts": 1,
+              "hold": false,
+              "mode": "build",
+              "wait": 0
+            },
+            "work": 0.0
+          },
+          "pos": [
+            67,
+            8
+          ],
+          "remaining": 6.09999999999999,
+          "tick": 150
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            66,
+            5
+          ],
+          "hp": 220.0,
+          "id": 0,
+          "original_actor": {
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 12,
+            "goal": [
+              66,
+              5
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 0,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "path_steps": 12,
+            "phase": "seek",
+            "pos": [
+              66,
+              5
+            ],
+            "tick": 175,
+            "traffic": {
+              "attempts": 1,
+              "hold": false,
+              "mode": "build",
+              "wait": 0
+            },
+            "work": 0.0
+          },
+          "pos": [
+            67,
+            8
+          ],
+          "remaining": 3.6,
+          "tick": 175
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            66,
+            5
+          ],
+          "hp": 220.0,
+          "id": 0,
+          "original_actor": {
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 12,
+            "goal": [
+              66,
+              5
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 0,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "path_steps": 12,
+            "phase": "seek",
+            "pos": [
+              66,
+              5
+            ],
+            "tick": 200,
+            "traffic": {
+              "attempts": 1,
+              "hold": false,
+              "mode": "build",
+              "wait": 0
+            },
+            "work": 0.0
+          },
+          "pos": [
+            67,
+            8
+          ],
+          "remaining": 1.1,
+          "tick": 200
+        },
+        {
+          "builder": 1,
+          "done": true,
+          "exit": [
+            66,
+            5
+          ],
+          "hp": 220.0,
+          "id": 0,
+          "original_actor": {
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 12,
+            "goal": [
+              66,
+              5
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 0,
+            "kind": "worker",
+            "material": -1,
+            "mode": "idle",
+            "path_steps": 12,
+            "phase": "seek",
+            "pos": [
+              66,
+              5
+            ],
+            "tick": 211,
+            "traffic": {
+              "attempts": 1,
+              "hold": false,
+              "mode": "build",
+              "wait": 0
+            },
+            "work": 0.0
+          },
+          "pos": [
+            67,
+            8
+          ],
+          "remaining": 0.0,
+          "tick": 211
+        }
+      ],
+      "start_age": 1,
+      "tick": 0,
+      "traffic_counts_after": {
+        "build/blocked": 1,
+        "build/rejoin": 1,
+        "build/step": 13,
+        "gather/blocked": 161,
+        "gather/hold": 4,
+        "gather/rejoin": 39,
+        "gather/same_stock_contact": 6,
+        "gather/step": 2107
+      },
+      "traffic_counts_before": {}
+    },
+    "build_diagnostic_farm": {
+      "attempts": [
+        {
+          "accepted": true,
+          "bank_after": [
+            1140,
+            1125,
+            1278
+          ],
+          "bank_before": [
+            1140,
+            1225,
+            1278
+          ],
+          "flag_stock_in_footprint": false,
+          "footprint_cells": 25,
+          "own_drive_clear": true,
+          "required_farm_contacts": 2,
+          "site": [
+            58,
+            1
+          ],
+          "sites_after": 2,
+          "sites_before": 1,
+          "visible_free_contacts": [
+            [
+              55,
+              -1
+            ],
+            [
+              56,
+              -2
+            ],
+            [
+              57,
+              -2
+            ],
+            [
+              58,
+              -2
+            ],
+            [
+              59,
+              -2
+            ],
+            [
+              61,
+              -1
+            ],
+            [
+              60,
+              -2
+            ],
+            [
+              55,
+              0
+            ],
+            [
+              61,
+              0
+            ],
+            [
+              55,
+              1
+            ],
+            [
+              61,
+              1
+            ],
+            [
+              55,
+              2
+            ],
+            [
+              61,
+              2
+            ],
+            [
+              56,
+              4
+            ],
+            [
+              55,
+              3
+            ],
+            [
+              57,
+              4
+            ],
+            [
+              58,
+              4
+            ],
+            [
+              59,
+              4
+            ],
+            [
+              61,
+              3
+            ],
+            [
+              60,
+              4
+            ]
+          ],
+          "worker": {
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 12,
+            "goal": [
+              66,
+              5
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 0,
+            "kind": "worker",
+            "material": -1,
+            "mode": "idle",
+            "path_steps": 12,
+            "phase": "seek",
+            "pos": [
+              66,
+              5
+            ],
+            "tick": 701,
+            "traffic": {
+              "attempts": 1,
+              "hold": false,
+              "mode": "build",
+              "wait": 0
+            },
+            "work": 0.0
+          }
+        }
+      ],
+      "bank": [
+        1140,
+        1225,
+        1278
+      ],
+      "can_order": true,
+      "candidate_radius": 22,
+      "candidates": 2025,
+      "cost": [
+        0,
+        100,
+        0
+      ],
+      "counts": {
+        "excluded_near_entry": 225,
+        "fixture_footprint_pass": 1,
+        "footprint_artery": 3,
+        "footprint_terrain_or_structure": 5,
+        "visited": 234
+      },
+      "economy_profile": "grand_estates_realm",
+      "entry": [
+        66,
+        0
+      ],
+      "farm_count": 0,
+      "final_site": {
+        "builder": 1,
+        "done": false,
+        "exit": [
+          60,
+          4
+        ],
+        "hp": 160.0,
+        "id": 1,
+        "original_actor": {
+          "blocking_actor": {
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 0,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 95.0,
+            "id": 8,
+            "job": -1,
+            "kind": "spear",
+            "material": -1,
+            "mode": "idle",
+            "path_steps": 0,
+            "phase": "seek",
+            "pos": [
+              60,
+              4
+            ],
+            "tick": 1101,
+            "work": 0.0
+          },
+          "cargo": 0,
+          "crop_origin": -1,
+          "cursor": 6,
+          "goal": [
+            60,
+            4
+          ],
+          "hp": 30.0,
+          "id": 1,
+          "job": 1,
+          "kind": "worker",
+          "material": -1,
+          "mode": "build",
+          "next": [
+            60,
+            4
+          ],
+          "next_owned_blocker": 8,
+          "next_terrain_free": true,
+          "path_steps": 7,
+          "phase": "seek",
+          "pos": [
+            60,
+            5
+          ],
+          "tick": 1101,
+          "traffic": {
+            "attempts": 4,
+            "hold": true,
+            "mode": "build",
+            "wait": 389
+          },
+          "work": 0.0
+        },
+        "pos": [
+          58,
+          1
+        ],
+        "remaining": 16.0,
+        "tick": 1101
+      },
+      "initial_workers": [
+        {
+          "cargo": 0,
+          "crop_origin": -1,
+          "cursor": 12,
+          "goal": [
+            66,
+            5
+          ],
+          "hp": 30.0,
+          "id": 1,
+          "job": 0,
+          "kind": "worker",
+          "material": -1,
+          "mode": "idle",
+          "path_steps": 12,
+          "phase": "seek",
+          "pos": [
+            66,
+            5
+          ],
+          "tick": 701,
+          "work": 0.0
+        },
+        {
+          "cargo": 0,
+          "crop_origin": -1,
+          "cursor": 10,
+          "goal": [
+            60,
+            7
+          ],
+          "hp": 30.0,
+          "id": 2,
+          "job": 0,
+          "kind": "worker",
+          "material": -1,
+          "mode": "gather",
+          "path_steps": 13,
+          "phase": "seek",
+          "pos": [
+            61,
+            5
+          ],
+          "tick": 701,
+          "work": 0.0
+        },
+        {
+          "cargo": 0,
+          "crop_origin": -1,
+          "cursor": 1,
+          "goal": [
+            67,
+            0
+          ],
+          "hp": 30.0,
+          "id": 3,
+          "job": -1,
+          "kind": "worker",
+          "material": -1,
+          "mode": "idle",
+          "path_steps": 1,
+          "phase": "seek",
+          "pos": [
+            67,
+            0
+          ],
+          "tick": 701,
+          "work": 0.0
+        },
+        {
+          "cargo": 0,
+          "crop_origin": -1,
+          "cursor": 12,
+          "goal": [
+            73,
+            -5
+          ],
+          "hp": 30.0,
+          "id": 4,
+          "job": 4,
+          "kind": "worker",
+          "material": -1,
+          "mode": "gather",
+          "path_steps": 12,
+          "phase": "seek",
+          "pos": [
+            73,
+            -5
+          ],
+          "tick": 701,
+          "work": 1.3
+        },
+        {
+          "cargo": 0,
+          "crop_origin": -1,
+          "cursor": 4,
+          "goal": [
+            61,
+            -6
+          ],
+          "hp": 30.0,
+          "id": 5,
+          "job": 2,
+          "kind": "worker",
+          "material": -1,
+          "mode": "gather",
+          "path_steps": 11,
+          "phase": "seek",
+          "pos": [
+            66,
+            -4
+          ],
+          "tick": 701,
+          "work": 0.0
+        },
+        {
+          "cargo": 8,
+          "crop_origin": -1,
+          "cursor": 18,
+          "goal": [
+            66,
+            0
+          ],
+          "hp": 30.0,
+          "id": 6,
+          "job": 5,
+          "kind": "worker",
+          "material": 0,
+          "mode": "gather",
+          "path_steps": 28,
+          "phase": "deliver",
+          "pos": [
+            66,
+            -10
+          ],
+          "tick": 701,
+          "work": 2.5
+        },
+        {
+          "cargo": 8,
+          "crop_origin": -1,
+          "cursor": 26,
+          "goal": [
+            66,
+            0
+          ],
+          "hp": 30.0,
+          "id": 7,
+          "job": 3,
+          "kind": "worker",
+          "material": 2,
+          "mode": "gather",
+          "path_steps": 33,
+          "phase": "deliver",
+          "pos": [
+            68,
+            5
+          ],
+          "tick": 701,
+          "work": 2.5
+        }
+      ],
+      "minimum_distance": 8,
+      "outcome": "paid_unfinished_400_ticks",
+      "paid_site_samples": [
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 0,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              65,
+              5
+            ],
+            "next_owned_blocker": -1,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              66,
+              5
+            ],
+            "tick": 701,
+            "traffic": {
+              "attempts": 0,
+              "hold": false,
+              "mode": "",
+              "wait": 0
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 701
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 726,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 726,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 14
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 726
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 751,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 751,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 39
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 751
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 776,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 776,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 64
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 776
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 801,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 801,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 89
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 801
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 826,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 826,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 114
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 826
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 851,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 851,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 139
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 851
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 876,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 876,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 164
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 876
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 901,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 901,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 189
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 901
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 926,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 926,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 214
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 926
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 951,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 951,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 239
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 951
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 976,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 976,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 264
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 976
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 1001,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 1001,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 289
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 1001
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 1026,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 1026,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 314
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 1026
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 1051,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 1051,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 339
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 1051
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 1076,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 1076,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 364
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 1076
+        },
+        {
+          "builder": 1,
+          "done": false,
+          "exit": [
+            60,
+            4
+          ],
+          "hp": 160.0,
+          "id": 1,
+          "original_actor": {
+            "blocking_actor": {
+              "cargo": 0,
+              "crop_origin": -1,
+              "cursor": 0,
+              "goal": [
+                60,
+                4
+              ],
+              "hp": 95.0,
+              "id": 8,
+              "job": -1,
+              "kind": "spear",
+              "material": -1,
+              "mode": "idle",
+              "path_steps": 0,
+              "phase": "seek",
+              "pos": [
+                60,
+                4
+              ],
+              "tick": 1101,
+              "work": 0.0
+            },
+            "cargo": 0,
+            "crop_origin": -1,
+            "cursor": 6,
+            "goal": [
+              60,
+              4
+            ],
+            "hp": 30.0,
+            "id": 1,
+            "job": 1,
+            "kind": "worker",
+            "material": -1,
+            "mode": "build",
+            "next": [
+              60,
+              4
+            ],
+            "next_owned_blocker": 8,
+            "next_terrain_free": true,
+            "path_steps": 7,
+            "phase": "seek",
+            "pos": [
+              60,
+              5
+            ],
+            "tick": 1101,
+            "traffic": {
+              "attempts": 4,
+              "hold": true,
+              "mode": "build",
+              "wait": 389
+            },
+            "work": 0.0
+          },
+          "pos": [
+            58,
+            1
+          ],
+          "remaining": 16.0,
+          "tick": 1101
+        }
+      ],
+      "start_age": 2,
+      "tick": 701,
+      "traffic_counts_after": {
+        "build/blocked": 390,
+        "build/hold": 1,
+        "build/rejoin": 1,
+        "build/step": 19,
+        "gather/blocked": 786,
+        "gather/hold": 5,
+        "gather/reciprocal_pocket": 18,
+        "gather/rejoin": 151,
+        "gather/request_idle_worker_yield": 8,
+        "gather/same_stock_contact": 15,
+        "gather/step": 10523,
+        "move/step": 8
+      },
+      "traffic_counts_before": {
+        "build/blocked": 1,
+        "build/rejoin": 1,
+        "build/step": 13,
+        "gather/blocked": 343,
+        "gather/hold": 5,
+        "gather/reciprocal_pocket": 18,
+        "gather/rejoin": 122,
+        "gather/request_idle_worker_yield": 4,
+        "gather/same_stock_contact": 15,
+        "gather/step": 7121,
+        "move/step": 4
+      }
+    },
+    "failures": [
+      "actual paid finished farm for AgeIII"
+    ],
+    "fixture_bank": true,
+    "paid_existing_queue_settle_ticks": 110,
+    "pass": false,
+    "scope": "native paid AgeII/III and facility research; fixture-funded treasury, no browser/phone/save claim"
+  }
+}

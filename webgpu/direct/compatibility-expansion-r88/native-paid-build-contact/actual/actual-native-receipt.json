@@ -1,0 +1,38 @@
+{
+  "actual_exit": 1,
+  "actual_hold_stage": "Before farm placement/payment. Composite preflight of exact [58,1] farm plot requires [60,4] in real perimeter and entire footprint terrain-free/current-visible; at least one condition false; fixture did not separately record which. No patched build-contact logic reached; no claim of payment, successful site or crop.",
+  "base_source_receipt_sha256": "44242d003bf239a0814e6235733022642608a2e184b66d246f482c7bac758bc4",
+  "base_source_unchanged": true,
+  "browser": false,
+  "check_only_exit": 0,
+  "confirmed_prior_checks": [
+    "Exact 4P start and scope",
+    "original worker1/guard8 alive owned kinds",
+    "ordinary opening bank115/110/24",
+    "actual paid barracks [67,8] completed",
+    "ordinary income afforded AgeII",
+    "actual paid AgeII and native timer completed",
+    "ordinary income afforded farm",
+    "real idle spear8 at [60,4]",
+    "original worker1 idle unloaded alive"
+  ],
+  "failures": [
+    "exact farm footprint legal and guard outside footprint at real contact"
+  ],
+  "fixture_bank": false,
+  "fixture_sha256": "9f4c01f306a67ab106282b2cbb580612100a999269f4e744e59de405afa66d6e",
+  "model_sha256": "e2467263bcc0b9591b3de42262243295debf03eb2f26231256f7411e120ec0ca",
+  "opening_bank": [
+    115,
+    110,
+    24
+  ],
+  "pass": false,
+  "phone": false,
+  "public": false,
+  "raster": false,
+  "raw_log_sha256": "70ed4136420918409f7c097d5872197256c7fd63d091bea7c4ef903b52aa5c05",
+  "schema": "vc-r88-paid-guard-contact/1",
+  "scope": "actual native paid farm around stationary same-seat guard; ordinary opening bank, real AgeII, fixed-tick walk and real work",
+  "source_patch_receipt_sha256": "1aea1cdf21fe676b5a108efed6f256f9b1e0d78376cfb7f5ebd486624a176b79"
+}

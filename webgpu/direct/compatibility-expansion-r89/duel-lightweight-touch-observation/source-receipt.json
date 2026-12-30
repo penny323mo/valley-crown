@@ -1,0 +1,175 @@
+{
+  "schema": "vc-r89-duel-compact-aim-publication-source/1",
+  "scope": "distinct source-only compact actual native observation after refresh; no input/command/hit radius/freshness weakening; JS syntax only, native parser actual pending",
+  "prior_actual_browser_receipt_sha256": "bfa74cefffa8958339eecd2904f7c8e3710d6f0527cc46a89b28eb28a5db975c",
+  "prior_actual_attempts": [
+    {
+      "action": "new_duel",
+      "point": [
+        421.638698630137,
+        239.05555555555554
+      ]
+    }
+  ],
+  "prior_failure": "TimeoutError('Page.wait_for_function: Timeout 120000ms exceeded.')",
+  "actual_observations": [
+    {
+      "receipt_row": "before_capture",
+      "sequence": 3,
+      "tick": 7,
+      "full_readback_age_ms": 1023.5,
+      "actual_input_allowed": true,
+      "workers": [
+        {
+          "id": 1,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 0
+        },
+        {
+          "id": 3,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 0
+        },
+        {
+          "id": 4,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 0
+        },
+        {
+          "id": 5,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 0
+        },
+        {
+          "id": 6,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 0
+        },
+        {
+          "id": 7,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 0
+        }
+      ]
+    },
+    {
+      "receipt_row": "after_capture",
+      "sequence": 8,
+      "tick": 32,
+      "full_readback_age_ms": 827.0,
+      "actual_input_allowed": true,
+      "workers": [
+        {
+          "id": 1,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 1593
+        },
+        {
+          "id": 3,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 5875
+        },
+        {
+          "id": 4,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 0
+        },
+        {
+          "id": 5,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 807
+        },
+        {
+          "id": 6,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 0
+        },
+        {
+          "id": 7,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 1977
+        }
+      ]
+    },
+    {
+      "receipt_row": "final_readback",
+      "sequence": 82,
+      "tick": 402,
+      "full_readback_age_ms": 1788.8999999910593,
+      "actual_input_allowed": true,
+      "workers": [
+        {
+          "id": 1,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 0
+        },
+        {
+          "id": 3,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 387
+        },
+        {
+          "id": 4,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 0
+        },
+        {
+          "id": 5,
+          "cargo": 8,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 0
+        },
+        {
+          "id": 6,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 5173
+        },
+        {
+          "id": 7,
+          "cargo": 0,
+          "mode": "gather",
+          "actual_render_pose_stable_ms": 1974
+        }
+      ]
+    }
+  ],
+  "prior_view_sha256": "c17092fc28b4b3fb9173d4b0b027f5142b58a6337164aa986b4e50c4e27517d8",
+  "files": [
+    {
+      "path": "frontier_r62_duel_art_view.gd",
+      "sha256": "63019071af11692c318fc51ebc8985ca63df06474f3236e59072dd5c95905583",
+      "bytes": 28884
+    },
+    {
+      "path": "frontier_r62_duel_art_view.patch",
+      "sha256": "bc6ac94803a353a28d112afe3099bca65c2fe69a5e7f873d382127481b4f3d41",
+      "bytes": 3500
+    },
+    {
+      "path": "runtime/wait-current-duel-aim-r89.mjs",
+      "sha256": "3cd7834697d02d2370505a9a94b0ae3e1b71334f65a0cf3daf100e70dc7b5c11",
+      "bytes": 3341
+    },
+    {
+      "path": "README.md",
+      "sha256": "f76c0d6aee83156d4f9293846dea2841c51dbf991c27cfe999b4483fe76a6711",
+      "bytes": 2039
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "vc-r98-native-castle-lod0-source-plan/1",
+  "source_only": true,
+  "source_provenance": "CC0 official Tevy v2 LOD0",
+  "geometry_detail_not_silhouette_redesign": true,
+  "new_geometry_triangles": 31902,
+  "prior_geometry_triangles": 15600,
+  "actual_game_runtime": false,
+  "actual_raster": false,
+  "browser": false,
+  "source_glb": "e28e3d31fd547cafc484e453d384f30554d82c55bd98535308b4c844ac8411e0",
+  "files": {
+    "README.md": {
+      "sha256": "94ab0a3c60bb6231e099dbcfec621575d6caf5fb076baf6052ab61c0fc6e34d4",
+      "bytes": 4545
+    },
+    "audit_geometry.py": {
+      "sha256": "331c1e4e6929389bb36a4c419a637c70f44fdced15b41f75551b85634b8d796b",
+      "bytes": 2878
+    },
+    "geometry-audit.json": {
+      "sha256": "95d8d7bdd00b9277e9c86537ad32bedde8d383864e786931f8d1304fce907ebe",
+      "bytes": 9718
+    },
+    "convert-lod0.mjs": {
+      "sha256": "192cbd907cfd032ac7bb1df35b4699fd91ea37280342c113d8d27c853e50927b",
+      "bytes": 9171
+    },
+    "art/native-r98-castle/tevy-castle-keep-lod0-standard.glb": {
+      "sha256": "cf6169bafd92ea23a010fd2fb78a3b95824d516eaac6c9f638a8b46f72fe1424",
+      "bytes": 6929960
+    },
+    "art/native-r98-castle/TEVY-CASTLE-CC0.json": {
+      "sha256": "6ac4720ecec1f559d5fa2850605c149bf2d9d2855688a19d79453c2876a88cdc",
+      "bytes": 3498
+    },
+    "art/native-r98-castle/ASSET-CONVERSION-RECEIPT.json": {
+      "sha256": "e3dbbfcb6c6979865f405d271ccc8996c8feb01180ff4c779abf392aa60dcafc",
+      "bytes": 11400
+    }
+  }
+}

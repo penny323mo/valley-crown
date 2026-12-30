@@ -1,0 +1,23 @@
+{
+  "schema": "vc-r97-qualified-source-hud-art/1",
+  "base_receipt": "cef5c3807839a4e8a39121a8e34f5a3f67d604bde2dd9b44248b2442c6b620e9",
+  "files": [
+    {
+      "path": "frontier_team_view.gd",
+      "before": "06ebd900a3e4ac15648b9fae231888cfba311574cd86612878b559d5c44aa3fa",
+      "after": "917de9a4a9c2e5f5ffc09266df1c78d1d20947a3f0e92bc0f8f16dc12c09b322"
+    },
+    {
+      "path": "frontier_r70_native_battle_hud_layout.gd",
+      "before": "23285197f3a05fc539758160f4e88068e1a753bd1374a23f126b717de82437a7",
+      "after": "ebf6a7cdc541817eefad7c05ac25e7d38ac6746f3314c3180ec28c7cf097505d"
+    },
+    {
+      "path": "frontier_r66_command_art_hud.gd",
+      "before": "7c825214d5bb28c98e0958726e79f3b1f1beb2f0d77a4bcffb9f993570a14da6",
+      "after": "2a536e88aa36662af33894b3b8862d7f2197b629371b53f0e9806eedd968cebe"
+    }
+  ],
+  "scope": "R96 four-player native only. Actual new artwork authored SVG 512 vector raster, no external source. Existing R93 licensed portraits reused; no raster or runtime evidence.",
+  "native_signals_or_model_changes": false
+}

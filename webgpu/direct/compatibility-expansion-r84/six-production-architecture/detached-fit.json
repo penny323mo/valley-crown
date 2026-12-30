@@ -1,0 +1,298 @@
+{
+  "scope": "detached exact 4P licensed source geometry against source-derived R75 native six compact role-mask algorithm; no live paid six site or GPU",
+  "rows": [
+    {
+      "kind": "barracks",
+      "native_dims_m": [
+        3.08,
+        1.84
+      ],
+      "mask_cells": 19,
+      "axial_cells": [
+        [
+          0,
+          -2
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "pins": {
+        "manifest": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+        "geometry": "3f56d3aa5e81fdde86adeafff91af036bcefecd9c4f4d61db175970000a1f424"
+      },
+      "triangles": 4856,
+      "bounds": [
+        -1.5199997114634969,
+        -1.075000818620973,
+        1.4399990405485312,
+        1.2399992194719647
+      ],
+      "tested": [
+        {
+          "yaw_degrees": 0,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 60,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 120,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 180,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 240,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 300,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "kind": "stable",
+      "native_dims_m": [
+        3.68,
+        2.42
+      ],
+      "mask_cells": 31,
+      "axial_cells": [
+        [
+          1,
+          -3
+        ],
+        [
+          2,
+          -3
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          3,
+          -2
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          -3,
+          1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          -3,
+          2
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          -2,
+          3
+        ],
+        [
+          -1,
+          3
+        ]
+      ],
+      "pins": {
+        "glb": "5beea3d1d54f057e4713591ed72b6c7ed3c903604ee7ea6bbe14e0291778ecc0"
+      },
+      "triangles": 1411,
+      "bounds": [
+        -1.687502787709235,
+        -1.044999896883965,
+        1.6874972033500626,
+        0.8655277182868133
+      ],
+      "tested": [
+        {
+          "yaw_degrees": 0,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 60,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 120,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 180,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 240,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 300,
+          "failed": 0
+        }
+      ]
+    }
+  ]
+}

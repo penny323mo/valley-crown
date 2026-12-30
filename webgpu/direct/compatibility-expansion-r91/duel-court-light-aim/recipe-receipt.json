@@ -1,0 +1,21 @@
+{
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_native_courtyard_receipt_sha256": "3fd213535cd6958f90d82f7907db9e8107495cba69bd19aaee203f2aca0c8572",
+  "actual_native_courtyard_runtime": true,
+  "files": {
+    "README.md": "60532b91cd39e20e09ae4e5eae2e4a1e0c028d135171d2f16c9dde18c5e9b15c",
+    "boot-r91-native-duel.mjs": "1c5f4626e4b1ea94d24fc20a91cabd3c8f237eacb8774bd01ab199a4be8c175d",
+    "export_and_stage.py": "dd5cf2c51ff1248bb0de5ad3d0955ae9420661abc538cbf1c4cacd16cc06138d",
+    "materialize.py": "2bce9dcb375f89c47603084fbd8c1ef06beacf5557ee0fff45159862167c6ce6",
+    "prepare_export.py": "e8ae53fc6b460230a5a416098df17f5bc91bd218ce87958027f7b00683d5cd09",
+    "seal_native.py": "6e3051cb9ab1ee5b6885a88fea47315c5e65837085e4fbbdfe6492f245441a22",
+    "smoke_native_duel_court_touch.py": "b3d9b02202a1a68244e1f8e2ea87f589306cf508d42bb118d53bd9e1acc67b92",
+    "wait-current-duel-aim-r89.mjs": "3cd7834697d02d2370505a9a94b0ae3e1b71334f65a0cf3daf100e70dc7b5c11"
+  },
+  "prior_r90_actual_browser_hold_sha256": "8100ea486ab95a80411dab258c29e7dbe1d50f7f694444586897c0b9a92136f0",
+  "prior_r90_actual_packed_resource_proof_sha256": "44a7933851ca7ddf5149b0b139881b43c3b4ae5cf7a105d495d2ef52554fdd53",
+  "public": false,
+  "schema": "vc-r91-private-duel-courtyard-trusted-touch-web-recipe/1",
+  "source_receipt_sha256": "ff7cebc46857cce5a328f39e2f765067d8761e244ea028f5e5838bf73aa6ad04"
+}

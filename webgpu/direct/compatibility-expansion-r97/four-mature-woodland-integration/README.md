@@ -1,0 +1,7 @@
+# R97: exact mature woodland overlay on R96 visual product
+Base `/workspace/scratch/539b1a9434de/vc-r96-four-visual-product-source/project`.
+Verify base SHA256 frontier_r82_native_environment.gd 3d8770413a5359adf9ef7553ab330601bcc64cbe1dca9afc137bf37a12444a0d and export_presets.cfg 9be62f8bee3f23b2d40db463f6f58058cc4b8ef576d85b2685752bf8190b0c84. Only those two files differ, plus new art/native-r96-forest/ assets (hardlinked from the immutable R96 woodland source, no duplicate allocation). Copy into independent private source; keep all original other R96 files, existing UI, portrait, castle, roof, courtyard, shadows and ground source. Do not overwrite the existing frozen base.
+
+R96 exact GROUND_SHAS/NORMALS and _normal/bind_ground are byte-identical. Receipt current_ground logic also byte-identical: original 2048x2048 JPEG normals, both actual source payloads checked against exact current pins, native profile vc-r95-original-photo-relief-2k/1. No stale R94 1K materials, png normal decode, or old source pins. Export preset existing settings unchanged, two exact raw include filters added.
+
+Forest private pilot active, public quality admission false. Candidate actual native import and actual visible stock/fit must still be proven. Original CC0 authored source conversion, exact raw mip files and receipts retained in art directory. See immutable R96 source README for original provenance and one future actual proof, not just visual assertions. No actual native runtime, import, browser, publication or export done here.

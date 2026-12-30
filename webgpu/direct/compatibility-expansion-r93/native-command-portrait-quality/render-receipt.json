@@ -1,0 +1,110 @@
+{
+  "archer": {
+    "actual_meshes": [
+      {
+        "name": "archer_mobile_skin",
+        "triangles": 5420
+      }
+    ],
+    "actual_model_pose": "idle_FieldRig",
+    "bounds": [
+      [
+        -0.3402521014213562,
+        -0.3861624300479889,
+        -0.0063448622822761536
+      ],
+      [
+        0.7231059074401855,
+        0.32825207710266113,
+        1.8248740434646606
+      ]
+    ],
+    "frame": 20,
+    "no_upscale": true,
+    "not_native_gameplay_capture": true,
+    "output_pixels": [
+      512,
+      512
+    ],
+    "output_sha256": "3e1bb84b89ec9b2cd4ba4f0bf3c63cd56516b7a6988aa59b706b13477d769afe",
+    "source": "vc-r92-four-contact-courtyard-aim-source/project/art/frontier_units/archer-role-art.glb",
+    "source_sha256": "07762832df37b57452e878fb9759849ef2806943e82a9e9d59e034b9035bb66e",
+    "studio_camera_direction": [
+      0.31048327684402466,
+      -0.9314498901367188,
+      0.18973979353904724
+    ]
+  },
+  "spearman": {
+    "actual_meshes": [
+      {
+        "name": "spearman_mobile_skin",
+        "triangles": 5069
+      }
+    ],
+    "actual_model_pose": "idle_FieldRig",
+    "bounds": [
+      [
+        -1.8618876934051514,
+        -0.39901041984558105,
+        -0.004601242020726204
+      ],
+      [
+        0.5954428911209106,
+        0.334926962852478,
+        1.7675620317459106
+      ]
+    ],
+    "frame": 20,
+    "no_upscale": true,
+    "not_native_gameplay_capture": true,
+    "output_pixels": [
+      512,
+      512
+    ],
+    "output_sha256": "2a650b240dcd57250a21174fe0a9e596c9b91a128b558b099695ac93920c9fd7",
+    "source": "vc-r92-four-contact-courtyard-aim-source/project/art/frontier_units/spearman-role-art.glb",
+    "source_sha256": "3fcaa584746aab8b6819324c23cd0cf63d6e4f85dd03a3d32f3d3b6492ae59ef",
+    "studio_camera_direction": [
+      0.31048327684402466,
+      -0.9314498901367188,
+      0.18973979353904724
+    ]
+  },
+  "villager": {
+    "actual_meshes": [
+      {
+        "name": "Viking_Farmer_Body",
+        "triangles": 17064
+      }
+    ],
+    "actual_model_pose": "Idle_Armature",
+    "bounds": [
+      [
+        -0.2634115517139435,
+        -0.17350462079048157,
+        -0.06683781743049622
+      ],
+      [
+        0.2658284902572632,
+        0.19407108426094055,
+        1.7744252681732178
+      ]
+    ],
+    "frame": 33,
+    "no_upscale": true,
+    "not_native_gameplay_capture": true,
+    "output_pixels": [
+      512,
+      512
+    ],
+    "output_sha256": "e8e3df4b51be0e3c61ceb0531d1153ce2527a4aa3a5b389928cc72cd64beee45",
+    "source": "source-viking-farmer.glb",
+    "source_sha256": "d3f06f10f877dd30cfe9b13f7204e4e9da1db4dd046f42e212f4fa14d2646a62",
+    "studio_camera_direction": [
+      0.31048327684402466,
+      -0.9314498901367188,
+      0.18973979353904724
+    ]
+  }
+}

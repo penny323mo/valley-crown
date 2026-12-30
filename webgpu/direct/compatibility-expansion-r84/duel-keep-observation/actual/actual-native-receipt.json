@@ -1,0 +1,191 @@
+{
+  "actual": {
+    "actual_query_ray_samples": 81,
+    "browser": false,
+    "failures": [],
+    "initial": {
+      "actual_current_occupied_samples": 300,
+      "actual_materials": [
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+          "normal_pixels": 1024,
+          "old_diffuse_pixels": 256,
+          "role": "dressed_l1",
+          "triangles": 6702
+        },
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+          "normal_pixels": 1024,
+          "old_diffuse_pixels": 512,
+          "role": "stone_l1",
+          "triangles": 7232
+        },
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "normal_pixels": 1024,
+          "old_diffuse_pixels": 128,
+          "role": "wood_l1",
+          "triangles": 48
+        },
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "normal_pixels": 1024,
+          "old_diffuse_pixels": 128,
+          "role": "wood_l1",
+          "triangles": 180
+        }
+      ],
+      "actual_mesh_roles": {},
+      "actual_raster_verified": false,
+      "actual_visible_detail": true,
+      "binding_error": "",
+      "fit_scale": 0.112970984769351,
+      "fitted_bounds": [
+        -1.83013010025024,
+        0.0,
+        -1.22880256175995,
+        3.66026020050049,
+        3.14644479751587,
+        2.75643658638
+      ],
+      "old_query_bounds": [
+        -1.85800004005432,
+        0.0,
+        -1.44836854934692,
+        3.71600008010864,
+        3.26119995117188,
+        3.19556856155396
+      ],
+      "old_query_cache": "0:compound",
+      "old_query_triangles": 8570,
+      "original_query_retained": true,
+      "phone_verified": false,
+      "schema": "vc-r83-duel-native-detailed-keep/1",
+      "source_asset": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+      "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+      "source_triangles": 15600
+    },
+    "pass": true,
+    "raster": false,
+    "rebound": {
+      "actual_current_occupied_samples": 300,
+      "actual_materials": [
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+          "normal_pixels": 1024,
+          "old_diffuse_pixels": 256,
+          "role": "dressed_l1",
+          "triangles": 6702
+        },
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+          "normal_pixels": 1024,
+          "old_diffuse_pixels": 512,
+          "role": "stone_l1",
+          "triangles": 7232
+        },
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "normal_pixels": 1024,
+          "old_diffuse_pixels": 128,
+          "role": "wood_l1",
+          "triangles": 48
+        },
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "normal_pixels": 1024,
+          "old_diffuse_pixels": 128,
+          "role": "wood_l1",
+          "triangles": 180
+        }
+      ],
+      "actual_mesh_roles": {
+        "dark_l1": 1260,
+        "dressed_l1": 6702,
+        "iron_l1": 84,
+        "lead_l1": 94,
+        "stone_l1": 7232,
+        "wood_l1": 228
+      },
+      "actual_raster_verified": false,
+      "actual_visible_detail": true,
+      "binding_error": "",
+      "fit_scale": 0.112970984769351,
+      "fitted_bounds": [
+        -1.83013010025024,
+        0.0,
+        -1.22880256175995,
+        3.66026020050049,
+        3.14644479751587,
+        2.75643658638
+      ],
+      "old_query_bounds": [
+        -1.85800004005432,
+        0.0,
+        -1.44836854934692,
+        3.71600008010864,
+        3.26119995117188,
+        3.19556856155396
+      ],
+      "old_query_cache": "0:compound",
+      "old_query_triangles": 8570,
+      "original_query_retained": true,
+      "phone_verified": false,
+      "schema": "vc-r83-duel-native-detailed-keep/1",
+      "source_asset": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+      "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+      "source_triangles": 15600
+    },
+    "schema": "vc-r83-duel-native-keep-proof/1"
+  },
+  "actual_helper_sha256": "70e273600966c7d22ee7b56a4785723a4cdca4b71b280684de3d8a3537bbccd6",
+  "actual_log_sha256": "fbb66f555562ef7eadaa52ca62568124168a720da274863c06dbcfcda2cf1f40",
+  "actual_view_sha256": "dc4fa5683c94610ebcc0ad631ef2378b0d8a969e729a2ce94969bfb3f41eadc7",
+  "browser": false,
+  "checks": {
+    "frontier_r62_duel_art_view.gd": {
+      "exit": 0,
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "frontier_r83_duel_detailed_keep.gd": {
+      "exit": 0,
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "proof_r83_duel_native_keep.gd": {
+      "exit": 0,
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    }
+  },
+  "compose_receipt_sha256": "84d9eeda0314ac8237c42687da124ff5ff4ff4018e2f899fcbefb9a2a8f0bdc0",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "exit": 0,
+  "export": false,
+  "fixture_sha256": "7c2fca9b289f5a65065bf7cbf232dadf607bd0374b68bf3b9562761227429081",
+  "native_actual_attempts": 1,
+  "native_runtime_pass": true,
+  "push": false,
+  "r83_source_receipt_sha256": "b9a055760c66034169f8cf47c509a392ed5952ca89c29016260a9c500b947028",
+  "r84_observer_source_receipt_sha256": "f66c7a71e9b9b020c873ce56aa74d76e4e03f54ac492c17b2400a725512589f3",
+  "raster": false,
+  "schema": "vc-r84-duel-keep-observation-native-actual/1",
+  "touch_observer_parse_pass": true,
+  "touch_observer_runtime_event_tested": false,
+  "uid_path_fallback_warning_count": 30,
+  "warning_count": 30
+}

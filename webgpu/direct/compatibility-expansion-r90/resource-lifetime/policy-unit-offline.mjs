@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {currentRoleRows,preflightOpening,createScopedBudget} from './r90-optional-resource-budget.mjs';
+const index=JSON.parse(fs.readFileSync(new URL('./budget-rows.json',import.meta.url)));
+const catalog=JSON.parse(fs.readFileSync('/workspace/scratch/539b1a9434de/vc-r87-four-combined-product-private-stage/assets/assembled-catalog.json'));
+// Explicit synthetic scope fixture, not actual native scene or browser proof.
+const snapshot={active:true,actors:[{kind:'worker',team:0,cell:[0,0],world:[0,0,0]},{kind:'spear',team:0,cell:[1,0],world:[1,0,0]},{kind:'bow',team:1,cell:[8,8],world:[8,0,8]}],flags:[],sites:[],view:{},terrain:{cell_m:.85}};
+const rolePlan=currentRoleRows({snapshot,catalog,isCurrentVisible:(_s,c)=>c[0]<5,cameraNear:(_v,w)=>w[0]<5,currentFlagKey:()=>null});
+assert.deepEqual(rolePlan.keys,['actor:spear:0','actor:worker:0','stock:0','stock:2']);
+const full=preflightOpening({index,mode:'full-2k',rolePlan});
+const balanced=preflightOpening({index,mode:'mobile-balanced-2k-diffuse',rolePlan});
+assert.equal(full.eligible,false);assert.equal(balanced.eligible,true);
+const events=[];let t=0;const b=createScopedBudget({index,plan:balanced,assertCurrent:()=>true,onDiagnostic:d=>events.push(d),clock:()=>t});
+const p=balanced.paths.find(x=>x.endsWith('diff_2k.jpg')),r=index.records[p];
+const token=b.reserve(p,r);let disposed=0;b.settle(token,()=>disposed++);
+assert.equal(b.diagnostics().residentMip,r.estimated_mip_bytes);b.completeStartup();b.dispose();
+assert.equal(disposed,1);assert.equal(b.diagnostics().residentMip,0);
+const bad=createScopedBudget({index,plan:balanced,assertCurrent:()=>true,clock:()=>t});
+assert.throws(()=>bad.reserve('not-in-index.glb',{sha256:'0'.repeat(64),bytes:1}),/unplanned future resource/);
+assert.equal(bad.signal.aborted,true);
+const c=createScopedBudget({index,plan:balanced,assertCurrent:()=>true,clock:()=>t});const x=c.reserve(p,r);c.abort('cancel');assert.throws(()=>c.settle(x,()=>disposed++),/after abort/);assert.equal(disposed,2);
+console.log(JSON.stringify({scope:'synthetic policy unit only; exact actual audited asset rows, no runtime/native/browser/GPU proof',roleKeys:rolePlan.keys,omitted:rolePlan.omitted,full:{eligible:full.eligible,estimate:full.estimates},balanced:{eligible:balanced.eligible,estimate:balanced.estimates},policyChecks:5},null,2));

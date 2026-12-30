@@ -1,0 +1,100 @@
+{
+  "schema": "vc-r89-duel-integrated-native-receipt/1",
+  "scope": "private native model/AI natural match, no renderer/browser, no grants",
+  "actual_checks": [
+    "frontier_r62_duel_art_view.gd 0",
+    "frontier_r88_duel_growth_ai.gd 0",
+    "proof_r88_duel_paid_growth.gd 0"
+  ],
+  "actual_natural_proof_exit": 1,
+  "actual_natural_proof": {
+    "actual_productive_paid_workers": {},
+    "completed_paid_houses": {},
+    "direct_state_fixture": false,
+    "errors": [],
+    "events": [
+      {
+        "action": "employment",
+        "bank": [
+          33,
+          30,
+          218
+        ],
+        "native_job": 10,
+        "native_mode": "gather",
+        "node": 10,
+        "seat": 1,
+        "tick": 1132,
+        "worker": 16
+      },
+      {
+        "action": "employment",
+        "bank": [
+          65,
+          46,
+          234
+        ],
+        "native_job": 10,
+        "native_mode": "gather",
+        "node": 10,
+        "seat": 1,
+        "tick": 1236,
+        "worker": 14
+      },
+      {
+        "action": "employment",
+        "bank": [
+          89,
+          50,
+          234
+        ],
+        "native_job": 10,
+        "native_mode": "gather",
+        "node": 10,
+        "seat": 1,
+        "tick": 1288,
+        "worker": 13
+      }
+    ],
+    "housing_status": "HOLD no actual completed paid housing in bound",
+    "initial_population": 7,
+    "map": "v17_civic_crossroads_timber_model_2p_v1",
+    "max_age": 3,
+    "max_living_army": 7,
+    "max_population": 8,
+    "opponent_policy": "vc-r88-exact-duel-paid-economy-growth/1",
+    "paid_worker_ids": {},
+    "pass": false,
+    "schema": "vc-r88-duel-paid-growth-native/1",
+    "ticks": 2300,
+    "victory_reason": "keeps",
+    "winner": 1
+  },
+  "logs_sha256": {
+    "frontier_r62_duel_art_view.gd.log": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+    "frontier_r88_duel_growth_ai.gd.log": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+    "natural-proof.log": "df3e8e4d5f8ac87c3237c6091dcdbb329c8290d326f70db41d0a265a2ad772fb",
+    "proof_r88_duel_paid_growth.gd.log": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+  },
+  "actual_engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "original_view_sha256": "c17092fc28b4b3fb9173d4b0b027f5142b58a6337164aa986b4e50c4e27517d8",
+  "original_scope_sha256": "1453a10075d9995df3777854bc7178b5f264f7dbf389b28e6f2c95db32d2f011",
+  "new_files_sha256": {
+    "frontier_r62_duel_art_scope.gd": "a196224bc2b1161a6f17d535538abdf8d30ba4d40900b529137f095bd6ac7046",
+    "frontier_r62_duel_art_view.gd": "4357f95aa1ed9c82fa00dc38c451a74076ca33bbb55859b66b210ff2536070fc",
+    "frontier_r88_duel_growth_ai.gd": "24c8fca4913eb569f30ab7eeeff6b44103c54f2c7a99db7b05fd38de4cb1e282",
+    "frontier_r88_duel_growth_entry.gd": "3b101d0e902b1b7b4051f833c538fc7a59231c3a02ca76b513a536c14b0aecd7",
+    "frontier_r88_duel_growth_policy.gd": "9a80fdc0a114553b1e8b44f3dad495e246ebc05e4547a74ff39edea3ee43a285",
+    "proof_r88_duel_paid_growth.gd": "910476e8275036a388e9ee3f83c9792f4adc5f38a7cd228e87f791974123d9a9",
+    "runtime/wait-current-duel-aim-r89.mjs": "a81df04692ea47bd97e0ef56a4967139a5183901fd670ca9832d84e4c2b9566c"
+  },
+  "native_candidate": "/workspace/scratch/539b1a9434de/vc-r89-duel-growth-native-proof",
+  "profile": "vc-r88-crossroads-duel-paid-growth-native/1",
+  "preset": "crossroads_timber_duel_2p_private_r88_growth_v1",
+  "full_readback": "ValleyCrownR89NativeReadback",
+  "full_readback_schema": "vc-r89-duel-native-web-readback/1",
+  "compact_readback": "ValleyCrownR89DuelAimReadback",
+  "compact_readback_schema": "vc-r89-duel-light-current-aim/1",
+  "export_preset_sha256": "84c01e4a4a4fe0a32b553458aa8df96c7d21632ea02485e300e60a61c863161f",
+  "admission": "HOLD paid growth not proven; actual reassignment + existing fair native victory observed. Separate view parse passes, Web observer not yet proven."
+}

@@ -1,0 +1,179 @@
+{
+  "schema": "vc-r96-authentic-mature-woodland-conversion/1",
+  "inputs": {
+    "woodland-hd-r55/norway-spruce-lod1.glb": {
+      "sha256": "1a99b9b1d8c5307337c204e4db26cecaf6493e4c2e11f51f6254d822dd1e6d07",
+      "bytes": 1837856
+    },
+    "tevy-decoders/meshopt_decoder.module.js": {
+      "sha256": "09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47",
+      "bytes": 28989
+    },
+    "tevy-decoders/basis_transcoder.js": {
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "bytes": 57529
+    },
+    "tevy-decoders/basis_transcoder.wasm": {
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "bytes": 527333
+    },
+    "tevy-decoders/LICENSE": {
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "bytes": 1081
+    }
+  },
+  "sourceTriangles": 14282,
+  "sourceMeshCount": 3,
+  "sourceNodeCount": 3,
+  "compressedViewsDecoded": 16,
+  "normalizedPositionNormalAccessorsConverted": [
+    {
+      "accessor": 4,
+      "role": "NORMAL",
+      "count": 1084,
+      "sourceType": 5120,
+      "floatSha256": "a7f768a0257fc35fce7738440b089f39838bc4092187acb59278d1dfb0555c81",
+      "min": [
+        -1,
+        -0.8818897604942322,
+        -1
+      ],
+      "max": [
+        1,
+        0.8818897604942322,
+        1
+      ]
+    },
+    {
+      "accessor": 6,
+      "role": "POSITION",
+      "count": 1084,
+      "sourceType": 5122,
+      "floatSha256": "c0537723952e7d9d0a00a57e89c0bb0109cab732f05a1deb547da3b147f5f416",
+      "min": [
+        -0.6999114751815796,
+        -1,
+        -0.6309396624565125
+      ],
+      "max": [
+        0.6999114751815796,
+        1,
+        0.6309396624565125
+      ]
+    },
+    {
+      "accessor": 9,
+      "role": "NORMAL",
+      "count": 15519,
+      "sourceType": 5120,
+      "floatSha256": "0bc8810a9e70905b2540eb200ebfbfbb563f70983cfc3ec446792e9c649c0230",
+      "min": [
+        -0.9370078444480896,
+        0.03937007859349251,
+        -0.9763779640197754
+      ],
+      "max": [
+        0.9685039520263672,
+        0.9448819160461426,
+        0.9527559280395508
+      ]
+    },
+    {
+      "accessor": 10,
+      "role": "POSITION",
+      "count": 15519,
+      "sourceType": 5122,
+      "floatSha256": "009748b5113cba97428560b02ab5ec8c9b081787932e943f86d7d0182d9da6e7",
+      "min": [
+        -0.5130161643028259,
+        -1,
+        -0.4929654896259308
+      ],
+      "max": [
+        0.5130161643028259,
+        1,
+        0.4929654896259308
+      ]
+    },
+    {
+      "accessor": 14,
+      "role": "NORMAL",
+      "count": 665,
+      "sourceType": 5120,
+      "floatSha256": "9b093136db4314d5e1d976cb37a968056ac7c6fac4a8397d1a7c9763a37bb61d",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 16,
+      "role": "POSITION",
+      "count": 665,
+      "sourceType": 5122,
+      "floatSha256": "49ca7e944394f964f9793c5bf4ebaae95d9e8ec50ba9331db1c4c58b9d0a7129",
+      "min": [
+        -0.09717093408107758,
+        -1,
+        -0.09070101380348206
+      ],
+      "max": [
+        0.09717093408107758,
+        1,
+        0.09070101380348206
+      ]
+    }
+  ],
+  "textureTopMipDecode": [
+    {
+      "name": "spruce_bark_normal_128",
+      "width": 128,
+      "height": 512,
+      "decodedRgbaSha256": "7cea3ca5222b527127892a7b9e6ee7d6cd81491807e2cdf1deb2eacd81357d44",
+      "pngSha256": "f9892fb7ce0b59001f79530b392341dd31f4f6122adf1079c052f6ad4735d96b",
+      "pngBytes": 132661
+    },
+    {
+      "name": "spruce_bark_color_128",
+      "width": 128,
+      "height": 512,
+      "decodedRgbaSha256": "a3f950ce012d3576df6d72171cf30b7403aa4f854ecc645a794a549614f1fb9e",
+      "pngSha256": "6cad8b428ce0f2922c57e1d9939838edd2a3eb55daf9a37f59ca13b7b3199fd0",
+      "pngBytes": 109821
+    },
+    {
+      "name": "spruce_needles_normal",
+      "width": 1024,
+      "height": 1024,
+      "decodedRgbaSha256": "19b344e8e5ae50b012e83cb84378324db295eba810083a59a382a43d28c9bb4d",
+      "pngSha256": "96ac77f97ef2acc810a0c92d15ebaa5ef89a57b4d3265316cc96406425acf029",
+      "pngBytes": 1207595
+    },
+    {
+      "name": "spruce_needles_color_1024",
+      "width": 1024,
+      "height": 1024,
+      "decodedRgbaSha256": "734a13295676a3c90bee668e4ed987e9c7d5a3c561a25c53af6aa568c9d50a90",
+      "pngSha256": "2face0cbe104a07664141845c4aed2ea6a878f85ec82859ffaa79406f3a07240",
+      "pngBytes": 748996
+    }
+  ],
+  "noGeometryOrTopologyGeneration": true,
+  "nodeMeshMaterialSceneArraysUnchanged": true,
+  "noUpscaling": true,
+  "standardGlbNoRequiredExtensions": true,
+  "output": {
+    "file": "tevy-norway-spruce-lod1-standard.glb",
+    "sha256": "2db9348a0eedf550fe8ed60bda8eeb54f40a048a13cff61ae682fed63fb2fbcd",
+    "bytes": 3334420
+  },
+  "browser": false,
+  "gameRuntime": false,
+  "gameExport": false
+}

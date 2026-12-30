@@ -1,0 +1,11 @@
+--- compatibility-parallel-host-r82-depth.mjs
++++ compatibility-parallel-host-r87-ready.mjs
+@@ -3,7 +3,7 @@
+  * or full gameplay/public admission. */
+ import {createSixAuthority,SIX_PROFILE,SIX_GEOMETRY,SIX_MODEL} from './compatibility-parallel-authority-r46.mjs';
+ import {assertParallelPackAdmission} from './parallel-pack-admission-r73.mjs';
+-import {createSixInteraction,parseNativeInputSurface,ground,project} from './compatibility-parallel-interaction-r82-semantic-context.mjs';
++import {createSixInteraction,parseNativeInputSurface,ground,project} from './compatibility-parallel-interaction-r87-semantic-context.mjs';
+ import {nativePlacementHandoff} from './compatibility-parallel-context-r53.mjs';
+ import {mountParallelHud} from './compatibility-parallel-mobile-hud-r55.mjs';
+ import {createGestureFeedback} from './compatibility-six-gesture-feedback-r44.mjs';

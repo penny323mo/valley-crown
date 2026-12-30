@@ -1,0 +1,46 @@
+{
+  "schema": "vc-r87-six-current-interaction-witness-source/1",
+  "scope": "source only, syntax checked, no native/Web runtime; diagnostic gate equivalent to prior actual input gate; actual physical event still independently validated; no synthetic/pointer/command",
+  "actual_prior_receipt_sha256": "3f2e252975a229427e850f79996113c4e5d7f12e0034d69c29a1c267da047f11",
+  "actual_prior_aim_last": {
+    "candidate": null,
+    "reason": "actual current interaction not ready"
+  },
+  "actual_prior_before_ready": true,
+  "prior_exact_source": {
+    "compatibility-parallel-interaction-r82-semantic-context.mjs": "5239aee3086752d9329f80f823373e2cf9b5ee44122831fe75b33277e803ad9c",
+    "compatibility-parallel-host-r82-depth.mjs": "8468aa87a8b217e4459dd4e1b5dd1244981af6ee81e674128f3a6488d353b1d3"
+  },
+  "files": [
+    {
+      "path": "compatibility-parallel-host-r87-ready.mjs.patch",
+      "sha256": "ed2a5555dbd1333b13c2644e36f139922b9c2c9c1e0df86334c928f68382f34c",
+      "bytes": 871
+    },
+    {
+      "path": "compatibility-parallel-interaction-r87-semantic-context.mjs.patch",
+      "sha256": "a484071397f3ade993817365ea59984ec27d987e47c597096bdc4f08166743d9",
+      "bytes": 2480
+    },
+    {
+      "path": "runtime/compatibility-parallel-host-r87-ready.mjs",
+      "sha256": "906943fed71ef8c57a66701713e04725428a2f6ca9e5056b58ce13d263dfb954",
+      "bytes": 18315
+    },
+    {
+      "path": "runtime/compatibility-parallel-interaction-r87-semantic-context.mjs",
+      "sha256": "9c6c379a5d684fb190b66ef184efbe40834ccbab0c16ad1a824ad23325d591b7",
+      "bytes": 24843
+    },
+    {
+      "path": "runtime/frame-ready-witness-r87.mjs",
+      "sha256": "a20cdd06dc8c75bb72e958ab270abed77f590e297232355cf96afed02f0066e3",
+      "bytes": 2189
+    },
+    {
+      "path": "README.md",
+      "sha256": "ef44756f00dd79c6a7bd45085dccffc9d2156c67f473e45e3c108d47f785436f",
+      "bytes": 2402
+    }
+  ]
+}

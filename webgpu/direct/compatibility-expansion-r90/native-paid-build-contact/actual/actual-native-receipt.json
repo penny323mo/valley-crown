@@ -1,0 +1,307 @@
+{
+  "actual_exit": 0,
+  "actual_guard_after": [
+    64,
+    8
+  ],
+  "actual_native_crop_lineage_assertion_passed": true,
+  "actual_paid_once": true,
+  "actual_payment_call": {
+    "accepted": true,
+    "actual_delta": [
+      0,
+      100,
+      0
+    ],
+    "bank_after": [
+      99,
+      8,
+      58
+    ],
+    "bank_before": [
+      99,
+      108,
+      58
+    ],
+    "expected_fee": [
+      0,
+      100,
+      0
+    ],
+    "prepayment_native_contact": [
+      64,
+      8
+    ],
+    "prepayment_native_plot": [
+      61,
+      10
+    ],
+    "sites_after": 2,
+    "sites_before": 1
+  },
+  "actual_same_site_event_counter_asserted_positive": true,
+  "actual_traffic_events": [],
+  "bank_at_finish": [
+    131,
+    72,
+    98
+  ],
+  "base_source_receipt_sha256": "44242d003bf239a0814e6235733022642608a2e184b66d246f482c7bac758bc4",
+  "base_source_unchanged": true,
+  "browser": false,
+  "candidate": {
+    "actual_current_contacts": [
+      [
+        58,
+        8
+      ],
+      [
+        59,
+        7
+      ],
+      [
+        60,
+        7
+      ],
+      [
+        61,
+        7
+      ],
+      [
+        62,
+        7
+      ],
+      [
+        64,
+        8
+      ],
+      [
+        63,
+        7
+      ],
+      [
+        64,
+        9
+      ],
+      [
+        64,
+        10
+      ],
+      [
+        64,
+        11
+      ],
+      [
+        59,
+        13
+      ],
+      [
+        58,
+        12
+      ],
+      [
+        60,
+        13
+      ],
+      [
+        61,
+        13
+      ],
+      [
+        62,
+        13
+      ],
+      [
+        64,
+        12
+      ],
+      [
+        63,
+        13
+      ]
+    ],
+    "goal": [
+      64,
+      8
+    ],
+    "guard_start": [
+      60,
+      4
+    ],
+    "legal_alternatives": [
+      [
+        58,
+        8
+      ],
+      [
+        59,
+        7
+      ],
+      [
+        61,
+        7
+      ],
+      [
+        62,
+        7
+      ],
+      [
+        63,
+        7
+      ],
+      [
+        64,
+        9
+      ],
+      [
+        64,
+        10
+      ],
+      [
+        64,
+        11
+      ],
+      [
+        59,
+        13
+      ],
+      [
+        58,
+        12
+      ],
+      [
+        60,
+        13
+      ],
+      [
+        61,
+        13
+      ],
+      [
+        62,
+        13
+      ],
+      [
+        64,
+        12
+      ],
+      [
+        63,
+        13
+      ]
+    ],
+    "native_path": [
+      [
+        65,
+        5
+      ],
+      [
+        65,
+        6
+      ],
+      [
+        64,
+        6
+      ],
+      [
+        64,
+        7
+      ],
+      [
+        64,
+        8
+      ]
+    ],
+    "plot": [
+      61,
+      10
+    ],
+    "worker_start": [
+      66,
+      5
+    ]
+  },
+  "check_only_exit": 0,
+  "error_warning_count": 0,
+  "failures": [],
+  "final_contact": [
+    63,
+    7
+  ],
+  "final_remaining": 4.01068067645838e-14,
+  "finish_ticks": 168,
+  "first_work_tick": 412,
+  "fixture_bank": false,
+  "fixture_sha256": "c80f041af9abac5c8f042c30ba7cfbe99de51bd8b2c22724f7a747b6d0a98f6e",
+  "footprint_cells": 25,
+  "guard_id": 8,
+  "guard_order_ticks": 12,
+  "guard_pos": [
+    64,
+    8
+  ],
+  "guard_still_same": true,
+  "initial_remaining": 16.0,
+  "model_sha256": "e2467263bcc0b9591b3de42262243295debf03eb2f26231256f7411e120ec0ca",
+  "no_additional_debits_assertion_passed": true,
+  "opening_bank": [
+    115,
+    110,
+    24
+  ],
+  "paid_bank_after": [
+    99,
+    8,
+    58
+  ],
+  "paid_bank_before": [
+    99,
+    108,
+    58
+  ],
+  "paid_cost": [
+    0,
+    100,
+    0
+  ],
+  "pass": true,
+  "phone": false,
+  "plot": [
+    61,
+    10
+  ],
+  "preflight_candidates_tested": 21,
+  "preflight_counts": {
+    "footprint_artery": 2,
+    "footprint_current_actor": 2,
+    "footprint_solid_or_flag_stock": 16
+  },
+  "prepayment_recheck": {
+    "builder_route_owned_reservation_not_a_fixture_gate": 1
+  },
+  "public": false,
+  "raster": false,
+  "raw_log_sha256": "f952ad49d66ca6bb9a6458feb9c188d0546604d7196ae96bf7ec28c5e916f244",
+  "retarget": {
+    "new_contact": [
+      63,
+      7
+    ],
+    "old_contact": [
+      64,
+      8
+    ],
+    "remaining": 15.9,
+    "tick": 412,
+    "worker_pos": [
+      63,
+      7
+    ]
+  },
+  "retarget_tick": 412,
+  "schema": "vc-r90-paid-guard-contact/1",
+  "scope": "actual native paid farm around stationary same-seat guard; ordinary opening bank, real AgeII, fixed-tick walk and real work",
+  "source_patch_receipt_sha256": "1aea1cdf21fe676b5a108efed6f256f9b1e0d78376cfb7f5ebd486624a176b79",
+  "traffic_trace_limit_note": "bounded traffic trace rolling window no longer contained retarget event at completion; positive native cumulative event count asserted by fixture and independently observed actual site.exit/work contact transition",
+  "violations": []
+}

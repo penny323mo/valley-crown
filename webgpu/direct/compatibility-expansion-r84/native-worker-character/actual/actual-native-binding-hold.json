@@ -1,0 +1,59 @@
+{
+  "actual_exit": 1,
+  "actual_helper_receipt": {
+    "actual_phone_verified": false,
+    "actual_raster_verified": false,
+    "bounded_detail": 4,
+    "current_onscreen_worker_rows": [],
+    "error": "",
+    "schema": "vc-r83-native-worker-detail/1"
+  },
+  "actual_raster": false,
+  "before": {
+    "bind_count": 20,
+    "mesh_id": -9223371796672148449,
+    "skeleton_id": 240467840027,
+    "skin_id": -9223371796655371232,
+    "surfaces": [
+      {
+        "diffuse": [
+          512,
+          512
+        ],
+        "name": "Mobile single PBR atlas",
+        "normal": [
+          512,
+          512
+        ],
+        "triangles": 5150
+      },
+      {
+        "diffuse": [
+          1024,
+          1024
+        ],
+        "name": "Existing Worker Tools (Quaternius / KayKit source)",
+        "triangles": 264
+      }
+    ]
+  },
+  "browser": false,
+  "check_only_exit": 0,
+  "failures": [
+    "actual selected on-screen worker has new genuine detail mesh"
+  ],
+  "fixture_sha256": "723ae1c295d0cf58fe6ea6b4e86b3ed2bd8748ea178701db7baf80dc9fb924ce",
+  "helper_donor_loaded": false,
+  "helper_texture_roles": [],
+  "opening_current_native_workers": 7,
+  "pass": false,
+  "phone": false,
+  "public": false,
+  "raw_log_sha256": "dfb3f3bc51e10ed476767300d7e319de8ffae3d1d336560d2e24040c4af25966",
+  "root_cause": "Original Skin_2 and Sole_Black roles legitimately omit TEXCOORD_0; loader line88 calls .size on null UV array, before original skin active bind. Genuine source unchanged.",
+  "schema": "vc-r84-worker-binding-proof/1",
+  "scope": "actual current native worker binding, exact original native skeleton/skin, actual animation and selection, bounded view-only detail and offscreen restoration; no render or fixture state writes",
+  "source_receipt_sha256": "34f8f50067db038c98a956c5a663ed7c316aa24e655b40fe483fcaa17dacb348",
+  "source_unchanged": true,
+  "target_id": 1
+}

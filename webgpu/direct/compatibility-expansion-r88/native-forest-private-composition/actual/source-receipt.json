@@ -1,0 +1,63 @@
+{
+  "actual_imports_reused_from_prior_verified_4_6_3": true,
+  "base_full_sha256": "ec8a5524e66817a2546236842f30f2c01287fd5f0651ce338030294e2c21d9cb",
+  "base_unchanged": true,
+  "browser": false,
+  "camera_worker_source_exact": {
+    "frontier_r51_spacing_view.gd": "8345a698e8c035904a002be149b70a898ac1cbe0397870a1875fa18035efc0b2",
+    "frontier_r83_native_worker_detail.gd": "721f34a75f9d4739c88c8e57fb04d38b313590f842fd0730737c96c5b262ed9e",
+    "frontier_r86_tactical_camera.gd": "407bc9328a6e009029c36c35715289f456187293bbbbeb114ae6e66c19c5870e"
+  },
+  "changed_only_existing_file": "frontier_r82_native_environment.gd",
+  "combined_actual_runtime": false,
+  "combined_project_check_only": false,
+  "editor_and_uid_cache_inherited_base_requires_exporter_reconciliation_if_needed": true,
+  "exact_added_imported_bytes": {
+    ".godot/imported/tevy-european-beech-lod2-standard.glb-23b9aee99eee91aea659398f2ae60505.md5": "2abae7a7f9be877543016ac584e35e4a178ee04b8906b2efa42203abcb22b357",
+    ".godot/imported/tevy-european-beech-lod2-standard.glb-23b9aee99eee91aea659398f2ae60505.scn": "cc44ccd1038fcfd41fb46a11f63526295be9b29da31cf9001fe3b8480d50ac20",
+    ".godot/imported/tevy-european-beech-lod2-standard_beech_bark_color_128.png-9a23ec95279c0dedb3490f67470757a0.ctex": "1ee951cb19cde5b38359c18a16807577e2649b9d97d2a3fa64df7fbe8429c52e",
+    ".godot/imported/tevy-european-beech-lod2-standard_beech_bark_color_128.png-9a23ec95279c0dedb3490f67470757a0.md5": "e564384e2c0f9edc7a071d1cf9504d0ebeac5ca6068b670e763394db08cf38f9",
+    ".godot/imported/tevy-european-beech-lod2-standard_beech_bark_normal_128.png-0ebcaa5b0a62d9a04ec3832b55880e64.ctex": "2421a9d6ab56aab7152d6d19f22402ac6665e8f31a624f0c2d35afeed5e7b2b6",
+    ".godot/imported/tevy-european-beech-lod2-standard_beech_bark_normal_128.png-0ebcaa5b0a62d9a04ec3832b55880e64.md5": "ec4b333c032a47ecd67d3fbf40469cfea85b67c7383a3ce34900f7eba6184a5d",
+    ".godot/imported/tevy-european-beech-lod2-standard_beech_leaves_color_512.png-463a1af52e2aa5c741248638e1cfa939.ctex": "8c9dcb03d3097ff186f4522bd23996ddac1018b9de8018b44ee65e509fda9ddd",
+    ".godot/imported/tevy-european-beech-lod2-standard_beech_leaves_color_512.png-463a1af52e2aa5c741248638e1cfa939.md5": "1a3f54fa80ffcdaf42786556c820d654d508335977d095896da6abcc7f0cff83",
+    ".godot/imported/tevy-european-beech-lod2-standard_beech_leaves_normal.png-18acc2761338e5839b852a40b60c09a3.ctex": "72226f64d891209c321ebe8d2cfbe800205c5445689ae4b9663538346d750af0",
+    ".godot/imported/tevy-european-beech-lod2-standard_beech_leaves_normal.png-18acc2761338e5839b852a40b60c09a3.md5": "2b6d4fc167b73eba5d5a70459b5b1e679cd6e3cbb820c56c18b15550bdc9f953"
+  },
+  "exact_added_source": {
+    "art/native-r86-forest/LEAF-MIP-PROVENANCE.json": "c387994675527cb619fa7e76326d268e107461b1a811372db050726041751a59",
+    "art/native-r86-forest/beech-leaf-rgba8-full-mips.bin": "fe6246475aa327aec2bded4ca3e663d93c4ea497455065eba4a4f17b2b4fec54",
+    "art/native-r86-forest/european-beech-CC0.json": "169703434cb2784e44de5a85b1476db350e038ba29cb8346a97fb33d905a9227",
+    "art/native-r86-forest/european-beech-CONVERSION-RECEIPT.json": "e25779c026ccb035c08fe7487723714a35aa90952404cab674434b4969cd60c2",
+    "art/native-r86-forest/spruce-leaf-rgba8-full-mips.bin": "ede19d47bd7bbd153a7e08fb351509d396b2e8a4005b9e90596f6046b777bbfb",
+    "art/native-r86-forest/tevy-european-beech-lod2-standard.glb": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+    "art/native-r86-forest/tevy-european-beech-lod2-standard.glb.import": "6d7863cf043df302ab23448a661a88191497515180c897443da82695deee87c9",
+    "art/native-r86-forest/tevy-european-beech-lod2-standard_beech_bark_color_128.png": "8db7dadc63c7ec979ca3e8e436d52018efe7ebf6d0f3e92c1edc717920b0ffec",
+    "art/native-r86-forest/tevy-european-beech-lod2-standard_beech_bark_color_128.png.import": "f62d36f63636150629d2f988e998c4fb88506c6659607dacdf8d0c03ea62ffd4",
+    "art/native-r86-forest/tevy-european-beech-lod2-standard_beech_bark_normal_128.png": "7e7ed1a99b871a2fa8f9e286f70e9e84875f917904eb45740792a8a1b48cf754",
+    "art/native-r86-forest/tevy-european-beech-lod2-standard_beech_bark_normal_128.png.import": "00205522cff7e650c147310dc45bf34f7eb152aec3c0d7101712116b20e3e19a",
+    "art/native-r86-forest/tevy-european-beech-lod2-standard_beech_leaves_color_512.png": "8a19e24259aeb1d78a2ca8fd87bdd0fe107ff11efee97acdc90acca83c836902",
+    "art/native-r86-forest/tevy-european-beech-lod2-standard_beech_leaves_color_512.png.import": "9cfe0a02c1f7298c6a0c1c273c5339ba8655b5d5b13497711928d2fd8d5262cd",
+    "art/native-r86-forest/tevy-european-beech-lod2-standard_beech_leaves_normal.png": "66f94976892fc9c3ac58ad220238a4672f8b511c101d8bedde438b0524c199bd",
+    "art/native-r86-forest/tevy-european-beech-lod2-standard_beech_leaves_normal.png.import": "20097b8bfa8f026ba7fa348d0b936577bf3aab73f440c9a8b9fe3b7da5d5178a"
+  },
+  "export": false,
+  "full": [
+    2675,
+    "dc38895511ca725ca25e7ae0f9e65b9e85f0ccc157ce5635d11001af789a1114"
+  ],
+  "import": [
+    548,
+    "45e27b525ca31f8653df219a9d00124ef74107e3e110e83da88c1bcf6ceaa35f"
+  ],
+  "pilot_actual_native_receipt_sha256": "e02ba58b9783517726f9383065cdfdfff998524701cd0d9e185ffbb37dca1b3c",
+  "pilot_receipt_sha256": "3723f78f20d088c4a465cacad92570301982a88590f2173228fe2d67fcafe562",
+  "private_pilot_enabled": true,
+  "push": false,
+  "quality_admitted": false,
+  "schema": "vc-r88-private-r86-native-forest-camera-worker-source-overlay/1",
+  "source": [
+    2050,
+    "bd789d6163ee2e037f9d6a8c4d94bc598c0535cc24f8f35c0b83d284a66b4923"
+  ]
+}

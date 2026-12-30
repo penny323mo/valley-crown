@@ -1,0 +1,124 @@
+--- r83/integrate
++++ r86/integrate
+@@ -55,7 +55,21 @@
+ 
+  let scene=null,view=null,portraits=null,closed=false,raf=0,displayed=null,lastEvidence=null,visible=false,lastAnimation=0;
+  const session=client.snapshot.session;
+- let lastPaidGate='',startupStages=[];
++ let lastPaidGate='',startupStages=[],drawTrace=[],warmup=null;
++ const diagnosticTrace={mark(phase,s,_unused,submission){drawTrace.push({phase,session:s?.session??null,sequence:s?.sequence??null,tick:s?.tick??null,wallMs:Math.round(performance.now()),actualSubmissionCount:submission??null});if(drawTrace.length>24)drawTrace.shift();}};
++ const rendererDiagnostic=q=>onEvidence({kind:'r86-actual-gpu-diagnostic',...q,recentActualDrawTrace:drawTrace.slice()});
++ function sceneFamilies(s){
++  const keys=new Set();
++  for(const a of s.actors)keys.add('actor:'+a.kind+':'+a.team+':'+a.seat);
++  for(const a of s.sites)keys.add('site:'+a.kind+':'+a.team+':'+a.done);
++  for(const a of s.keeps)keys.add('keep:'+a.team);
++  for(const a of s.stocks)keys.add('stock:'+a.kind);
++  return [...keys].sort();
++ }
++ function warmedCurrent(s){
++  const current=scene.currentPaidAssetsReady(s),families=sceneFamilies(s);
++  return {ready:!!warmup&&current.ready&&current.required.every(x=>warmup.paid.includes(x))&&families.every(x=>warmup.families.includes(x)),current,families};
++ }
+  function startupStage(stage){startupStages.push(stage);onEvidence({kind:'r59-progressive-startup-stage',...stage,actualStartupStages:startupStages.slice(),nativeRetained:true});}
+  function showNative(){root.style.opacity='0';root.style.pointerEvents='none';nativeCanvas.style.pointerEvents=oldPointer;visible=false;}
+  function showThree(){root.style.opacity='1';root.style.pointerEvents='auto';nativeCanvas.style.pointerEvents='none';visible=true;}
+@@ -118,29 +132,48 @@
+   }
+   throw Error('R61 bounded fresh native handoff expired '+JSON.stringify({attempt,previousSequence,waitCause,...freshness()}));
+  }
+- async function frozenFirstFrame(){
+-  // Prewarm assets on live native state; do not freeze during downloads.
++ async function hiddenWarmupLive(){
++  // Native remains visible/active; no input suspension or lease. Exactly
++  // ONE actual hidden current draw compiles/uploads real existing scene art.
++  // Not a display candidate or proof. No fallback to stale warmup pixels.
++  showNative();
+   const prepDeadline=performance.now()+22000;
+-  let preparedSequence=-1;
++  let s=null;
+   while(performance.now()<prepDeadline){
+    assertSameCurrent();const current=client.snapshot;
+-   if(client.isFresh(1200)&&current.input_allowed&&paidReady(current)){
+-    preparedSequence=current.sequence;break;
+-   }
++   if(current.startup_transition?.state==='native'&&current.presentation_lease?.state==='native'&&client.isFresh(1200)&&current.input_allowed&&paidReady(current)){s=current;break;}
+    await sleep();
+   }
+-  if(preparedSequence<0)throw Error('R83 asset preparation HOLD');
+-  // Expensive paid preparation can block the browser/native loop. Allow
+-  // genuine subsequent publication, with no more expensive calls in the
+-  // gap; the actual native request atomically samples its own current scene.
++  if(!s)throw Error('R86 hidden warmup current source unavailable');
++  const before=scene.gpuFrameDiagnostics(),state=scene.gpuFrameState();
++  if(state!=='ready'||before.actualFencePending||before.actualFault)throw Error('R86 hidden warmup GPU gate HOLD '+JSON.stringify({state,before}));
++  const begin=performance.now(),deadline=begin+45000;
++  drawTrace=[];diagnosticTrace.mark('hidden-sync-enter',s);
++  startupStage({stage:'r86_hidden_native_live_warmup',phase:'started',session:s.session,sequence:s.sequence,tick:s.tick,nativeVisible:true,nativeLease:false});
++  let e;
++  try{e=scene.sync(s,begin);}catch(error){rendererDiagnostic({scope:'hidden_unleased_warmup',phase:'scene_sync',reason:String(error)});throw error;}
++  diagnosticTrace.mark('hidden-sync-return',s);
++  if(!exactLiveEvidence(s,e,scene,r58HDMode,true))throw Error('R86 hidden warmup actual art HOLD '+JSON.stringify({status:e?.status,missing:e?.missing,drawTrace}));
++  const proof=await scene.hiddenWarmupFence(s,before,deadline,rendererDiagnostic);
++  if(!proof.actualGpuCompletionObserved||!proof.notVisibleFrameProof||root.style.opacity!=='0'||root.style.pointerEvents!=='none')throw Error('R86 actual hidden warmup boundary violated');
++  const ready=scene.currentPaidAssetsReady(s);
++  warmup={sequence:s.sequence,families:sceneFamilies(s),paid:ready.required.slice()};
++  startupStage({stage:'r86_hidden_native_live_warmup',phase:'settled',actualWarmupScene:{session:s.session,sequence:s.sequence,tick:s.tick},actualWarmupGPU:proof,actualDrawTrace:drawTrace.slice(),nativeVisible:true,nativeLease:false,neverDisplayOrCommitWarmup:true,actualWallMs:Math.round(performance.now()-begin)});
++ }
++ async function frozenFirstFrame(){
++  await hiddenWarmupLive();
++  // Need an actual fresher publication *after* warmup has completed. Native
++  // may advance normally; if a new unwarmed family/lane appears, fail closed
++  // while native remains running. Never auto retry a second warmup.
++  const afterWarmupPublication=client.snapshot?.sequence??warmup.sequence;
+   const intentDeadline=performance.now()+3000;
+   let current=null;
+   while(performance.now()<intentDeadline){
+-   assertSameCurrent();const s=client.snapshot;
+-   if(s.sequence>preparedSequence&&client.isFresh(1200)&&s.input_allowed){current=s;break;}
++   assertSameCurrent();const next=client.snapshot;
++   if(next.sequence>afterWarmupPublication&&client.isFresh(1200)&&next.input_allowed){const readiness=warmedCurrent(next);if(!readiness.ready)throw Error('R86 new unwarmed source family before intent '+JSON.stringify(readiness));current=next;break;}
+    await sleep();
+   }
+-  if(!current)throw Error('R83 no fresh native publication after expensive preparation');
++  if(!current)throw Error('R86 no fresh native publication after real hidden warmup');
+   freezePending=true;
+   const armed=await client.startupPrepare(current,startupOptIn);
+   const frozen=armed?.snapshot,t=frozen?.startup_transition,a=armed?.startup_watchdog_ack;
+@@ -153,12 +186,15 @@
+   const notice=document.createElement('div');notice.textContent='正在切換 3D 畫面 · 暫停操作';
+   Object.assign(notice.style,{position:'fixed',top:'max(8px,env(safe-area-inset-top))',left:'50%',transform:'translateX(-50%)',padding:'8px 12px',background:'#18231ee8',color:'#f0e0b7',zIndex:2147483500,pointerEvents:'none'});document.body.append(notice);
+   try{
+-   if(!paidReady(frozen))throw Error("R83 actual frozen paid assets not ready");
++   const readiness=warmedCurrent(frozen);if(!readiness.ready)throw Error("R86 actual frozen art not already warmed "+JSON.stringify(readiness));
+    const ready=scene.gpuFrameState(),before=scene.gpuFrameDiagnostics();
+    if(ready!=='ready'||before.actualFencePending||before.actualFault)throw Error('R83 real GPU gate not ready');
+-   const drawStarted=performance.now(),e=scene.sync(frozen,drawStarted);
++   const drawStarted=performance.now();drawTrace=[];diagnosticTrace.mark('frozen-sync-enter',frozen);
++   let e;try{e=scene.sync(frozen,drawStarted);}catch(error){rendererDiagnostic({scope:'exact_final_frame',phase:'scene_sync',reason:String(error),deadlineRemainingMs:Math.round(deadline-performance.now())});throw error;}
++   diagnosticTrace.mark('frozen-sync-return',frozen);
++   rendererDiagnostic({scope:'exact_final_frame',phase:'scene_sync_complete',actualSyncWallMs:Math.round(performance.now()-drawStarted),deadlineRemainingMs:Math.round(deadline-performance.now()),actualRasterBudget:e?.actualR32RasterBudget??null,actualGate:scene.gpuFrameDiagnostics(),actualHealth:scene.deviceHealth()});
+    if(!exactLiveEvidence(frozen,e,scene,r58HDMode,true))throw Error('R83 actual complete frozen frame HOLD');
+-   const proof=await scene.leaseFrameProof(frozen,before,deadline);
++   const proof=await scene.leaseFrameProof(frozen,before,deadline,rendererDiagnostic);
+    // The live host must publish a fresh REAL heartbeat again after the
+    // potentially expensive render, but the exact frozen digest/nonce and
+    // actual unchanged tick/scene allows its original sequence to be used.
+@@ -220,7 +256,7 @@
+    const before=scene.gpuFrameDiagnostics();
+    const e=scene.sync(s,performance.now());
+    if(!exactLiveEvidence(s,e,scene,r58HDMode,opening))throw Error('R65 exact actual native source frame HOLD');
+-   const proof=await scene.leaseFrameProof(s,before,deadline);
++   const proof=await scene.leaseFrameProof(s,before,deadline,rendererDiagnostic);
+    if(closed||client.snapshot.session!==s.session||client.snapshot.sequence-s.sequence>2||!client.isFresh(1350))throw Error('R65 current frame superseded before attestation');
+    view.sync(s,e);return {s,e,proof};
+   }
+@@ -238,7 +274,7 @@
+   portraits=icons;startupStage({stage:"catalog_and_portraits",phase:"settled",ok:true});
+   if(!isAdmittedSpacingFrame(client.snapshot)||document.hidden)throw Error('R53 actual native current frame changed during preparation');
+   view=mountBattleConsole({parent:root,client,verifiedPortraits:portraits,expectedBackend:'webgl2',premiumCurrent:true,placementPreview:false,onNativeMenu:()=>close('R53 user returned to real native canvas'),onHold:close,onGesture:q=>onEvidence({kind:'r53-native-command-observation',...q}),probeDirectIron:(shown,at)=>visible&&shown===displayed?scene?.probeDirectIron(shown,at)??null:null});
+-  scene=await createDynamicBattle({canvas:view.canvas,catalog,assetBase:local(),progressivePaidAssets:true,onStartupStage:startupStage,r58HDMode,pixelRatio:Math.min(devicePixelRatio||1,2),expectedBackend:'webgl2',artProfile:'tevy-current-woods-layered-keep-canopy-barracks-envelope-webgl2',
++  scene=await createDynamicBattle({canvas:view.canvas,catalog,assetBase:local(),diagnosticTrace,progressivePaidAssets:true,onStartupStage:startupStage,r58HDMode,pixelRatio:Math.min(devicePixelRatio||1,2),expectedBackend:'webgl2',artProfile:'tevy-current-woods-layered-keep-canopy-barracks-envelope-webgl2',
+    tevyBase:local('tevy/'),decoderBase:local('tevy-decoders/'),terrainAssetBase:local('terrain-pbr/'),woodlandAssetBase:local('woodland/'),
+    barracksBase:local('barracks/'),barracksManifestPin:pins.barracks,barracksIndependentAudit:barracksAudit,
+    candidateKeepCourt:true,candidateFortifiedCourt:true,candidateArchitectureContact:true,candidateMatureFortress:true,candidateMainKeepDetail:true,candidateOriginalWardenHall:true,candidatePaidMass:true,candidateNonwood:true,candidateIronstoneLedge:true,nonwoodAssetBase:local('nonwood/'),candidateMatureHouse:true,candidateMatureGarrison:true,candidateGarrisonPrecinct:true,

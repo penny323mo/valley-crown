@@ -1,0 +1,90 @@
+{
+  "actual_export": true,
+  "browser": false,
+  "content_dir": "content-0b6c634762e4359f6de24e23f9096241d7e93608986d6688bbf0241b9fd0d969",
+  "deploy": false,
+  "export_runs": 1,
+  "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+  "imports": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "main_scene": "res://frontier_r46_parallel_fronts_view.tscn",
+  "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+  "outputs": {
+    "frontier-parallel-r88-integrated.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-parallel-r88-integrated.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-parallel-r88-integrated.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-parallel-r88-integrated.html": {
+      "bytes": 5641,
+      "sha256": "f467340f113bfe374c00813684df47718dd2b8a36f5831e8fa80d37827da8b94"
+    },
+    "frontier-parallel-r88-integrated.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-parallel-r88-integrated.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-parallel-r88-integrated.pck": {
+      "bytes": 58412156,
+      "sha256": "0b6c634762e4359f6de24e23f9096241d7e93608986d6688bbf0241b9fd0d969"
+    },
+    "frontier-parallel-r88-integrated.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-parallel-r88-integrated.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  },
+  "pack_sha256": "0b6c634762e4359f6de24e23f9096241d7e93608986d6688bbf0241b9fd0d969",
+  "packed_resource_proof_sha256": "aab56709ea73c88409230f89ee2080fb4056a67d950a28e2252042b8d49ab7f0",
+  "post_export_native_qualification_required": true,
+  "prior_native_proof_sha256": "02c5068cd39d32ee635e1f8e1f5f9da05395e1acf047980f60980f74744b68fa",
+  "private": true,
+  "profile": "vc-r46-parallel-fronts-six/1",
+  "public": false,
+  "push": false,
+  "save_mode": "fresh_only_codec_unqualified",
+  "schema": "vc-r88-private-parallel-integrated-export/1",
+  "semanticInputProfile": "vc-r73-six-semantic-context/1",
+  "source": [
+    1852,
+    "162f8dc41c39de7a1d67ad97788e1a9f137a3f39500bf31f43bee66ec883a095"
+  ],
+  "source_after_export": [
+    1865,
+    "faa4ae57559cec9b9e6653503a1ecb2a8304238c009f498b848dc03afaab5e5a"
+  ],
+  "source_audit_sha256": "39c2213d888bd0ff5357384cd50c4e1b391320120840fa88a439753b1a52958b",
+  "source_sha256": {
+    "frontier_r46_parallel_fronts_ai.gd": "b38621824b443088bfee2f6dfca6ff3af0f4668840e7f6ba935f775c5525aee7",
+    "frontier_r46_parallel_fronts_pause.gd": "b21dc52280575a3a598dd3dc3855aa072d8abb9a9f7e39cf65bb8e754db1733a",
+    "frontier_r46_parallel_fronts_private.gd": "863f4bf68457012371e11bdae9156d36991ad8234584c3724b506a2fa4e93fa8",
+    "frontier_r46_parallel_fronts_scope.gd": "059df562465bda0eb664e5c8244c18c8eccc4f0b569eec52c62ca87874504709",
+    "frontier_r46_parallel_fronts_slot_fence.gd": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+    "frontier_r46_parallel_fronts_view.gd": "93af6e312b87213b312edae8da25b20b0a9147a320216c5d3f73c1647a78ced7",
+    "frontier_r46_parallel_render_bridge.gd": "bf949724fc90a54c31ee1338eb683cc4ca77c9f46c87d4087a28efa41da6f0c2",
+    "frontier_r46_parallel_settlement_authority.gd": "dd1ec5bc021d39f5debb3b421d92b7dbb76f5e2f330adf1de33db63807af0f52",
+    "frontier_r46_parallel_stock_authority.gd": "1f31fc981aedf10083bc1610de5b70f8849219a9a0cae74b561577fc7a720b94",
+    "frontier_r75_six_semantic_context_bridge.gd": "be296e721623ff9121f2f37c0be4fe42f36e4a0d8731f66b863aec9ee0a0ca4d",
+    "frontier_r86_tactical_camera.gd": "407bc9328a6e009029c36c35715289f456187293bbbbeb114ae6e66c19c5870e",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "6c2a275dc31bc134e3f5302d21468b56d285dbeb2a63adfb5175e5bfeb3fa80a",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "18572f4dcf3b3efe8863e7cc7222e4db952cada2aaaa33f2f63d8da494bd138e"
+  },
+  "stem": "frontier-parallel-r88-integrated",
+  "target_native_proof_sha256": "e06c60cae50e628b92478601b483f870a8aceb70e27b88fa4aa983a94960b7a8",
+  "wall_seconds": 14.462
+}

@@ -1,0 +1,27 @@
+{
+  "base_view_sha256": "38521412ce9dc2c07e6e703d7fca101e0d68ba0aa63ec8098b950ebbbdaef705",
+  "exact_r94_view_merged_sha256": "1e0d1232b2f5eb2d6f3127aab393b731d6e51c3c217d51ee20a61cd2e4ee7493",
+  "export_include_add": [
+    "art/native-r95-lead/*.bin",
+    "art/native-r95-lead/SOURCE-CREDITS.md",
+    "art/native-r95-lead/SOURCE-RECEIPT.json"
+  ],
+  "unique_replacements": [
+    {
+      "after": "var r82_native_architecture=R82NativeArchitecture.new()\nconst R95LeadRoof=preload(\"res://frontier_r95_native_lead_roof.gd\")\nvar r95_lead_roof=R95LeadRoof.new()",
+      "before": "var r82_native_architecture=R82NativeArchitecture.new()"
+    },
+    {
+      "after": "\t\tresult[\"native_architecture_hd\"]=r82_native_architecture.receipt(self)\n\t\tresult[\"native_lead_roof\"]=r95_lead_roof.receipt(self)",
+      "before": "\t\tresult[\"native_architecture_hd\"]=r82_native_architecture.receipt(self)"
+    },
+    {
+      "after": "\tr82_native_architecture.tick(self)\n\tr95_lead_roof.tick(self)",
+      "before": "\tr82_native_architecture.tick(self)"
+    },
+    {
+      "after": "\tr95_lead_roof.reset()\n\tr82_native_architecture.reset()",
+      "before": "\tr82_native_architecture.reset()"
+    }
+  ]
+}

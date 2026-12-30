@@ -1,0 +1,130 @@
+{
+  "schema": "vc-r87-native-duel-web-smoke-visual-first/2",
+  "pass": false,
+  "camera_projection_verified": true,
+  "keep_detail_verified": true,
+  "native_touch_trace_verified": false,
+  "native_worker_selected": false,
+  "native_deck_opened": false,
+  "native_paid_house": false,
+  "paid_house_completed": false,
+  "touch_gameplay_verified": false,
+  "visual_capture": true,
+  "actual_game_screenshot": {
+    "path": "actual-r87-native-duel-opening.png",
+    "sha256": "0844eadc467fe9c8bf37896aa190a724947638950051cb016306c4815216588c",
+    "bytes": 476042,
+    "size": [
+      844,
+      390
+    ],
+    "scope": "actual native opening, exact current HD ground, keep/camera recorded separately; not paid-house screenshot",
+    "before_sequence": 3,
+    "after_sequence": 8,
+    "before_tick": 7,
+    "after_tick": 32
+  },
+  "failure": "TimeoutError('Page.wait_for_function: Timeout 120000ms exceeded.')",
+  "elapsed_seconds": 163.61,
+  "gameplay_status": "HOLD / gameplay unverified; visual evidence independent",
+  "attempts": [
+    {
+      "action": "new_duel",
+      "point": [
+        421.638698630137,
+        239.05555555555554
+      ]
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "failed_requests": [],
+  "raw_receipt_sha256": "bfa74cefffa8958339eecd2904f7c8e3710d6f0527cc46a89b28eb28a5db975c",
+  "last_native": {
+    "sequence": 82,
+    "tick": 402,
+    "picked": [],
+    "full_readback_age_ms": 1788.8999999910593,
+    "workers": [
+      {
+        "actual_model_tick": 402,
+        "actual_render_pose_stable_ms": 0,
+        "cargo": 0,
+        "id": 1,
+        "kind": "worker",
+        "mode": "gather",
+        "native_classifier_direct_id": 1,
+        "point": [
+          370.551025390625,
+          379.798248291016
+        ]
+      },
+      {
+        "actual_model_tick": 402,
+        "actual_render_pose_stable_ms": 387,
+        "cargo": 0,
+        "id": 3,
+        "kind": "worker",
+        "mode": "gather",
+        "native_classifier_direct_id": 3,
+        "point": [
+          337.262634277344,
+          403.336700439453
+        ]
+      },
+      {
+        "actual_model_tick": 402,
+        "actual_render_pose_stable_ms": 0,
+        "cargo": 0,
+        "id": 4,
+        "kind": "worker",
+        "mode": "gather",
+        "native_classifier_direct_id": 4,
+        "point": [
+          553.637268066406,
+          320.952087402344
+        ]
+      },
+      {
+        "actual_model_tick": 402,
+        "actual_render_pose_stable_ms": 0,
+        "cargo": 8,
+        "id": 5,
+        "kind": "worker",
+        "mode": "gather",
+        "native_classifier_direct_id": 5,
+        "point": [
+          570.281494140625,
+          356.259765625
+        ]
+      },
+      {
+        "actual_model_tick": 402,
+        "actual_render_pose_stable_ms": 5173,
+        "cargo": 0,
+        "id": 6,
+        "kind": "worker",
+        "mode": "gather",
+        "native_classifier_direct_id": 6,
+        "point": [
+          803.300415039062,
+          285.644378662109
+        ]
+      },
+      {
+        "actual_model_tick": 402,
+        "actual_render_pose_stable_ms": 1974,
+        "cargo": 0,
+        "id": 7,
+        "kind": "worker",
+        "mode": "gather",
+        "native_classifier_direct_id": 7,
+        "point": [
+          570.281494140625,
+          120.875144958496
+        ]
+      }
+    ],
+    "actual_native_touch_trace": []
+  }
+}

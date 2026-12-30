@@ -1,0 +1,1625 @@
+{
+  "actual_combined_candidate_pin_sha256": "9b000cc21ee7dc0041c4f6f6424f701bc4b163f25bae287c12e382e25cbbf4d0",
+  "actual_combined_source_receipt_sha256": "44242d003bf239a0814e6235733022642608a2e184b66d246f482c7bac758bc4",
+  "actual_export": true,
+  "actual_gpu_browser_pending": true,
+  "actual_native_combined_proof": {
+    "actual": {
+      "actual_accepted_gates": {
+        "explicit_opt_in": true,
+        "lease_scope": true,
+        "native_3d_enabled": true,
+        "native_can_process": true,
+        "native_input_allowed": true,
+        "native_lease": true,
+        "native_process_not_disabled": true,
+        "native_scene_valid": true,
+        "native_scope": true,
+        "native_transition": true,
+        "native_viewport_valid": true,
+        "no_debrief": true,
+        "no_expanded_map": true,
+        "no_external_count_restore": true,
+        "no_lobby": true,
+        "no_match_menu": true,
+        "no_winner": true,
+        "not_match_paused": true,
+        "not_orientation_suspended": true,
+        "same_model": true,
+        "same_session": true,
+        "seat_live": true,
+        "watchdog_always": true,
+        "watchdog_post_intent_native_process_pulse": true,
+        "watchdog_root": true,
+        "watchdog_running": true,
+        "watchdog_valid": true
+      },
+      "actual_browser_overlay": false,
+      "actual_expiry_reason": "startup_transition_expired",
+      "actual_gpu": false,
+      "actual_native_architecture": {
+        "actual_raster_verified": false,
+        "current_onscreen_castle_roles": [],
+        "current_onscreen_errors": [],
+        "current_onscreen_paid_halls": [],
+        "loaded_exact_maps": [],
+        "phone_verified": false,
+        "schema": "vc-r82-native-architecture-material/1",
+        "source_errors": {}
+      },
+      "actual_native_detailed_keep": {
+        "actual_mesh_roles": {
+          "dark_l1": 1260,
+          "dressed_l1": 6702,
+          "iron_l1": 84,
+          "lead_l1": 94,
+          "stone_l1": 7232,
+          "wood_l1": 228
+        },
+        "actual_native_local_bounds": [
+          -1.83013010025024,
+          0.0,
+          -1.22880256175995,
+          3.66026020050049,
+          3.14644479751587,
+          2.75643658638
+        ],
+        "actual_raster_verified": false,
+        "actual_visible_detail": true,
+        "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+        "binding_error": "",
+        "native_2k_structural_slots": [
+          {
+            "arm_pixels": 1024,
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "role": "stone_l1"
+          }
+        ],
+        "old_query_triangles": 8570,
+        "original_visible_query_body_retained": true,
+        "own_seat": 0,
+        "phone_verified": false,
+        "schema": "vc-r78-native-detailed-keep-bindings/1",
+        "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+        "source_triangles": 15600,
+        "uniform_fit_scale": 0.112970984769351
+      },
+      "actual_native_environment": {
+        "actual_active_grove_count": 0,
+        "actual_current_groves": [],
+        "actual_normal_maps_bound": true,
+        "actual_prior_native_photo_groves": [
+          {
+            "actual_existing_native_photo_mesh": true,
+            "id": 1
+          },
+          {
+            "actual_existing_native_photo_mesh": true,
+            "id": 4
+          }
+        ],
+        "actual_raster_verified": false,
+        "forest_error": "",
+        "forest_quality_hold": "r83_actual_native_raster_sparse_alpha_canopy",
+        "ground_error": "",
+        "max_current_installed_groves": 6,
+        "native_authored_forest_admitted": false,
+        "normal_source_pixels": [
+          1024,
+          1024
+        ],
+        "normal_source_sha256": [
+          "c8591f9b01112d33c9227d62ec2a9d0cfccdb08bc7e24c204031d9456c14e957",
+          "a1225243fbb67d244bf36ab8493c7a961dfbe9f7461f5c3bdd8abf0685d86b12"
+        ],
+        "phone_verified": false,
+        "schema": "vc-r82-native-environment/1"
+      },
+      "actual_native_hd": {
+        "actual_own_warden_structural_slots": [],
+        "actual_raster_verified": false,
+        "ground_error": "",
+        "ground_source_pixels": [
+          2048,
+          2048
+        ],
+        "ground_source_sha256": [
+          "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+          "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+        ],
+        "keep_error": "",
+        "native_ground_actual_bound": true,
+        "old_query_structural_slots_not_rendered": [
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Stone",
+            "slot": 0
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 8
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 12
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 15
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 18
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 21
+          }
+        ],
+        "phone_verified": false,
+        "schema": "vc-r70-native-four-hd-bindings/1"
+      },
+      "actual_native_hud": {
+        "actual_controls": {
+          "commands": {
+            "name": "CommandDeck",
+            "rect": [
+              820.0,
+              864.0,
+              126.0,
+              82.0
+            ],
+            "visible": true
+          },
+          "expand": {
+            "enabled": true,
+            "name": "ExpandTacticalMap",
+            "rect": [
+              171.0,
+              892.0,
+              54.0,
+              54.0
+            ],
+            "visible": true
+          },
+          "feedback": {
+            "name": "FieldFeedbackTray",
+            "rect": [
+              232.0,
+              891.0,
+              227.0,
+              55.0
+            ],
+            "visible": true
+          },
+          "header": {
+            "name": "TeamHeader",
+            "rect": [
+              14.0,
+              14.0,
+              354.0,
+              47.0
+            ],
+            "visible": true
+          },
+          "home": {
+            "enabled": true,
+            "name": "TeamHome",
+            "rect": [
+              752.0,
+              16.0,
+              72.0,
+              54.0
+            ],
+            "visible": true
+          },
+          "ledger": {
+            "name": "RealmResourceLedger",
+            "rect": [
+              19.0,
+              15.0,
+              344.0,
+              45.0
+            ],
+            "visible": true
+          },
+          "menu": {
+            "enabled": true,
+            "name": "RealmMatchMenu",
+            "rect": [
+              828.0,
+              16.0,
+              54.0,
+              54.0
+            ],
+            "visible": true
+          },
+          "minimap": {
+            "name": "TacticalMap",
+            "rect": [
+              14.0,
+              781.0,
+              150.0,
+              165.0
+            ],
+            "visible": true
+          },
+          "navigation": {
+            "name": "RealmNavigationDock",
+            "rect": [
+              749.0,
+              14.0,
+              136.0,
+              58.0
+            ],
+            "visible": true
+          },
+          "pause": {
+            "enabled": true,
+            "name": "PauseMatch",
+            "rect": [
+              892.0,
+              14.0,
+              54.0,
+              54.0
+            ],
+            "visible": true
+          },
+          "status": {
+            "name": "R70ActualMatchStatusDock",
+            "rect": [
+              375.0,
+              14.0,
+              85.0,
+              53.0
+            ],
+            "visible": true
+          }
+        },
+        "actual_css_scale": null,
+        "actual_css_scale_measured": false,
+        "actual_geometry_hold": false,
+        "actual_layout": "bottom_corner_side",
+        "actual_layout_scale": 1.0,
+        "actual_layout_scale_source": "native_logical_reference_headless",
+        "actual_mounted": true,
+        "actual_native_command_identity_retained": true,
+        "actual_safe_rect": [
+          14.0,
+          14.0,
+          932.0,
+          932.0
+        ],
+        "actual_touch_min_logical": 54.0,
+        "actual_touch_reference_hold": false,
+        "actual_web_css_viewport": [],
+        "schema": "vc-r72-native-hud-geometry/1"
+      },
+      "actual_native_tactical_camera": {
+        "applied": true,
+        "basis_unchanged": true,
+        "input_projection_unchanged": true,
+        "new_castle_body": [
+          554.692138671875,
+          236.461685180664,
+          223.415588378906,
+          263.396606445312
+        ],
+        "new_focus": [
+          56.8738632202148,
+          -1.58973050117493
+        ],
+        "new_size": 21.0,
+        "old_castle_body": [
+          512.732421875,
+          278.424896240234,
+          151.346008300781,
+          178.429962158203
+        ],
+        "old_focus": [
+          56.1000022888184,
+          0.0
+        ],
+        "old_size": 31.0,
+        "opening": true,
+        "scope": "native actual projected rectangles, not raster or phone quality claim",
+        "stock_types": [
+          0,
+          1,
+          2
+        ],
+        "visible_actor_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "visible_stock_ids": [
+          0,
+          1,
+          2,
+          4
+        ]
+      },
+      "actual_native_worker_detail": {
+        "actual_phone_verified": false,
+        "actual_raster_verified": false,
+        "bounded_detail": 4,
+        "current_onscreen_worker_rows": [],
+        "error": "",
+        "schema": "vc-r83-native-worker-detail/1"
+      },
+      "actual_no_freeze_when_clock_stopped_after_intent": true,
+      "actual_old_query_mesh_triangles": 8570,
+      "actual_old_query_surface_count": 23,
+      "actual_pixels": false,
+      "actual_rejected_gates": {
+        "explicit_opt_in": false,
+        "lease_scope": true,
+        "native_3d_enabled": true,
+        "native_can_process": true,
+        "native_input_allowed": true,
+        "native_lease": true,
+        "native_process_not_disabled": true,
+        "native_scene_valid": true,
+        "native_scope": true,
+        "native_transition": true,
+        "native_viewport_valid": true,
+        "no_debrief": true,
+        "no_expanded_map": true,
+        "no_external_count_restore": true,
+        "no_lobby": true,
+        "no_match_menu": true,
+        "no_pending_startup_intent": true,
+        "no_winner": true,
+        "not_match_paused": true,
+        "not_orientation_suspended": true,
+        "same_model": true,
+        "same_session": true,
+        "seat_live": true,
+        "watchdog_always": true,
+        "watchdog_root": true,
+        "watchdog_running": true,
+        "watchdog_valid": true
+      },
+      "actual_watchdog_ack": {
+        "accepted_pulse": 31,
+        "actual_process_callback": true,
+        "clock_monotonic_ms": 23095,
+        "request_pulse": 30
+      },
+      "deployment": false,
+      "export": false,
+      "failures": [],
+      "frozen_digest": "18d1609dbd8a858edd7de6a00da3b7a07c73325ccbedc00b7eba3326c4c754cf",
+      "frozen_sequence": 8,
+      "frozen_tick": 24,
+      "headless": true,
+      "heartbeat_sequence": 9,
+      "initial_accepted_watchdog_ack": {
+        "accepted_pulse": 18,
+        "actual_process_callback": true,
+        "clock_monotonic_ms": 20430,
+        "request_pulse": 17
+      },
+      "last_tick": 36,
+      "native_tick_before_atomic_intent": 23,
+      "old_offer_tick": 7,
+      "pass": true,
+      "schema": "vc-r86-native-combined-product-proof/1",
+      "screenshot": false,
+      "stopped_clock_gates": {
+        "explicit_opt_in": true,
+        "lease_scope": true,
+        "native_3d_enabled": true,
+        "native_can_process": true,
+        "native_input_allowed": true,
+        "native_lease": true,
+        "native_process_not_disabled": true,
+        "native_scene_valid": true,
+        "native_scope": true,
+        "native_transition": true,
+        "native_viewport_valid": true,
+        "no_debrief": true,
+        "no_expanded_map": true,
+        "no_external_count_restore": true,
+        "no_lobby": true,
+        "no_match_menu": true,
+        "no_pending_startup_intent": true,
+        "no_winner": true,
+        "not_match_paused": true,
+        "not_orientation_suspended": true,
+        "same_model": true,
+        "same_session": true,
+        "seat_live": true,
+        "watchdog_always": true,
+        "watchdog_root": true,
+        "watchdog_running": false,
+        "watchdog_valid": true
+      },
+      "synthetic_host_attestation_for_native_state_only": true
+    },
+    "actual_gpu": false,
+    "actual_native_run": true,
+    "browser": false,
+    "independent_art_proof": {
+      "actual": {
+        "actual_r53_forecourt_mounted": true,
+        "actual_raster": false,
+        "browser": false,
+        "castle_architecture": {
+          "actual_raster_verified": false,
+          "current_onscreen_castle_roles": [
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+              "node": "body_dressed",
+              "normal_pixels": 1024,
+              "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+              "old_diffuse_pixels": 256,
+              "role": "dressed_l1",
+              "slot": 0,
+              "source_diffuse_cw90": false,
+              "triangles": 6702,
+              "uv_scale": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+              "node": "body_wood",
+              "normal_pixels": 1024,
+              "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+              "old_diffuse_pixels": 128,
+              "role": "wood_l1",
+              "slot": 0,
+              "source_diffuse_cw90": false,
+              "triangles": 48,
+              "uv_scale": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+              "node": "portcullis_wood",
+              "normal_pixels": 1024,
+              "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+              "old_diffuse_pixels": 128,
+              "role": "wood_l1",
+              "slot": 0,
+              "source_diffuse_cw90": false,
+              "triangles": 180,
+              "uv_scale": [
+                1.0,
+                1.0
+              ]
+            }
+          ],
+          "current_onscreen_errors": [],
+          "current_onscreen_paid_halls": [],
+          "loaded_exact_maps": [
+            "dressed_diff",
+            "dressed_normal",
+            "dressed_arm",
+            "timber_diff",
+            "timber_normal",
+            "timber_arm"
+          ],
+          "phone_verified": false,
+          "schema": "vc-r82-native-architecture-material/1",
+          "source_errors": {}
+        },
+        "environment": {
+          "actual_active_grove_count": 2,
+          "actual_current_groves": [
+            {
+              "id": 1,
+              "surface_count": 5,
+              "trees": 3,
+              "triangles": 6404
+            },
+            {
+              "id": 4,
+              "surface_count": 5,
+              "trees": 3,
+              "triangles": 6404
+            }
+          ],
+          "actual_normal_maps_bound": true,
+          "actual_raster_verified": false,
+          "forest_error": "",
+          "ground_error": "",
+          "max_current_installed_groves": 6,
+          "normal_source_pixels": [
+            1024,
+            1024
+          ],
+          "normal_source_sha256": [
+            "c8591f9b01112d33c9227d62ec2a9d0cfccdb08bc7e24c204031d9456c14e957",
+            "a1225243fbb67d244bf36ab8493c7a961dfbe9f7461f5c3bdd8abf0685d86b12"
+          ],
+          "phone_verified": false,
+          "schema": "vc-r82-native-environment/1"
+        },
+        "failures": [],
+        "hall": {
+          "actual_footprint_cells": 21,
+          "architecture_errors": [],
+          "construction_ticks": 204,
+          "paid_wood": 70,
+          "rows": [
+            {
+              "kind": "barracks",
+              "material_slots": [
+                {
+                  "arm_pixels": 1024,
+                  "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+                  "diffuse_pixels": 2048,
+                  "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+                  "node": "AuthenticStoneDrillHall",
+                  "normal_pixels": 1024,
+                  "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+                  "old_diffuse_pixels": 512,
+                  "role": "Door_Wood",
+                  "slot": 2,
+                  "source_diffuse_cw90": false,
+                  "triangles": 202,
+                  "uv_scale": [
+                    1.0,
+                    1.0
+                  ]
+                },
+                {
+                  "arm_pixels": 1024,
+                  "arm_sha256": "057f0be2136690ea9cc141829a56f144021f004337662bd877a636e1434d0568",
+                  "diffuse_pixels": 2048,
+                  "diffuse_sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4",
+                  "node": "AuthenticStoneDrillHall",
+                  "normal_pixels": 1024,
+                  "normal_sha256": "aa776f439d73918958eb7e33700fb8423232d56272edfe14508b97ceb3a23b5b",
+                  "old_diffuse_pixels": 512,
+                  "role": "Tile_Red",
+                  "slot": 3,
+                  "source_diffuse_cw90": false,
+                  "triangles": 62,
+                  "uv_scale": [
+                    0.300000011920929,
+                    0.300000011920929
+                  ]
+                }
+              ],
+              "owner": 0,
+              "same_paid_source_mesh_and_transform": true,
+              "site": 0
+            }
+          ],
+          "site": 0,
+          "status": "actual_paid_completed"
+        },
+        "keep": {
+          "actual_mesh_roles": {
+            "dark_l1": 1260,
+            "dressed_l1": 6702,
+            "iron_l1": 84,
+            "lead_l1": 94,
+            "stone_l1": 7232,
+            "wood_l1": 228
+          },
+          "actual_native_local_bounds": [
+            -1.83013010025024,
+            0.0,
+            -1.22880256175995,
+            3.66026020050049,
+            3.14644479751587,
+            2.75643658638
+          ],
+          "actual_raster_verified": false,
+          "actual_visible_detail": true,
+          "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+          "binding_error": "",
+          "native_2k_structural_slots": [
+            {
+              "arm_pixels": 1024,
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "normal_pixels": 1024,
+              "role": "stone_l1"
+            }
+          ],
+          "old_query_triangles": 8570,
+          "original_visible_query_body_retained": true,
+          "own_seat": 0,
+          "phone_verified": false,
+          "schema": "vc-r78-native-detailed-keep-bindings/1",
+          "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+          "source_triangles": 15600,
+          "uniform_fit_scale": 0.112970984769351
+        },
+        "keep_query_after": {
+          "layers": 0,
+          "old_mesh": -9223371830209804148,
+          "precinct": true,
+          "seat": 0,
+          "transform": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (61.2, 0.0, 0.0)]"
+        },
+        "keep_query_before": {
+          "layers": 1,
+          "old_mesh": -9223371830209804148,
+          "precinct": true,
+          "seat": 0,
+          "transform": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (61.2, 0.0, 0.0)]"
+        },
+        "pass": true,
+        "phone": false,
+        "public": false,
+        "schema": "vc-r82-native-combined-art-proof/1",
+        "scope": "actual native current material/mesh binding and ordinary paid barracks fixed ticks; no fixture treasury, no browser or GPU or screenshot"
+      },
+      "raw_sha256": "3ff7ab35fbd9f91154e57e9fdf8f66a7b31fa2736b8368e57e33563d2a3c8045",
+      "receipt_sha256": "c9c1a2ff52cc51fbdaf6fb25a3ef8ae408c4637c23046d0c1e761b592cdccc71",
+      "scope": "R82 actual architecture/paid hall/terrain normal proof retained as separate evidence; authored forest superseded by deliberate R85 HOLD, no opening paid hall or raster claim"
+    },
+    "independent_worker_camera_proof": {
+      "actual_camera": {
+        "actual_camera_projection_pass": true,
+        "actual_injected_direct_ground_pinch_minimap_home_pass": true,
+        "actual_raster": false,
+        "box_receipt_caveat": "immediate native equality assertion did not fail, but logged selected Array is an alias subsequently cleared by later direct selection; do not treat final [] as a stored box observation",
+        "browser": false,
+        "deployment": false,
+        "fixture_log_sha256": "8d95fa65c7b3ef88916c2cdc8d971b03d818ecf7a4984196cf9221fc938574e3",
+        "fixture_source_sha256": "d3780bd76e1a82ca5e621df3cb9ba847cd63c23d179c777dba0a15370389cd33",
+        "hud_caveat": "initial native layout reports geometry_hold false but home/menu initial rect identical before deferred reflow; settled HUD and physical interaction not established",
+        "keep_caveat": "tick0 detailed keep binding false; actual measured rectangle on original retained query mesh; prior independent native R83 donor binding evidence unchanged, new raster not established",
+        "native_exit": 0,
+        "one_actual_native_fixture": true,
+        "phone": false,
+        "raw_fixture": {
+          "actual_box": {
+            "expected": [
+              1
+            ],
+            "rect": [
+              358.895202636719,
+              310.142059326172,
+              35.0,
+              24.5
+            ],
+            "selected": []
+          },
+          "actual_ground_order": {
+            "actual_goal": [
+              63,
+              -10
+            ],
+            "goal": [
+              63,
+              -10
+            ],
+            "id": 1,
+            "mode": "move"
+          },
+          "actual_home": {
+            "broad_size": 35.4541282653809,
+            "new_size": 19.5,
+            "proof": {
+              "applied": true,
+              "basis_unchanged": true,
+              "input_projection_unchanged": true,
+              "new_castle_body": [
+                505.530731201172,
+                128.781219482422,
+                135.338287353516,
+                159.557556152344
+              ],
+              "new_focus": [
+                57.6051177978516,
+                -1.31414222717285
+              ],
+              "new_size": 19.5,
+              "old_castle_body": [
+                496.098876953125,
+                170.858764648438,
+                74.4369506835938,
+                87.7576904296875
+              ],
+              "old_focus": [
+                56.1000022888184,
+                0.0
+              ],
+              "old_size": 35.4541282653809,
+              "opening": false,
+              "scope": "native actual projected rectangles, not raster or phone quality claim",
+              "stock_types": [
+                1,
+                2
+              ],
+              "visible_actor_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "visible_stock_ids": [
+                1,
+                2,
+                4
+              ]
+            }
+          },
+          "actual_hud": {
+            "actual_controls": {
+              "commands": {
+                "name": "CommandDeck",
+                "rect": [
+                  820.0,
+                  444.0,
+                  126.0,
+                  82.0
+                ],
+                "visible": true
+              },
+              "expand": {
+                "enabled": true,
+                "name": "ExpandTacticalMap",
+                "rect": [
+                  171.0,
+                  472.0,
+                  54.0,
+                  54.0
+                ],
+                "visible": true
+              },
+              "feedback": {
+                "name": "FieldFeedbackTray",
+                "rect": [
+                  232.0,
+                  470.0,
+                  227.0,
+                  56.0
+                ],
+                "visible": true
+              },
+              "header": {
+                "name": "TeamHeader",
+                "rect": [
+                  14.0,
+                  14.0,
+                  372.0,
+                  47.0
+                ],
+                "visible": true
+              },
+              "home": {
+                "enabled": true,
+                "name": "TeamHome",
+                "rect": [
+                  749.0,
+                  14.0,
+                  72.0,
+                  54.0
+                ],
+                "visible": true
+              },
+              "ledger": {
+                "name": "RealmResourceLedger",
+                "rect": [
+                  14.0,
+                  14.0,
+                  362.0,
+                  45.0
+                ],
+                "visible": true
+              },
+              "menu": {
+                "enabled": true,
+                "name": "RealmMatchMenu",
+                "rect": [
+                  749.0,
+                  14.0,
+                  54.0,
+                  54.0
+                ],
+                "visible": true
+              },
+              "minimap": {
+                "name": "TacticalMap",
+                "rect": [
+                  14.0,
+                  361.0,
+                  150.0,
+                  165.0
+                ],
+                "visible": true
+              },
+              "navigation": {
+                "name": "RealmNavigationDock",
+                "rect": [
+                  749.0,
+                  14.0,
+                  136.0,
+                  58.0
+                ],
+                "visible": true
+              },
+              "pause": {
+                "enabled": true,
+                "name": "PauseMatch",
+                "rect": [
+                  892.0,
+                  14.0,
+                  54.0,
+                  54.0
+                ],
+                "visible": true
+              },
+              "status": {
+                "name": "R70ActualMatchStatusDock",
+                "rect": [
+                  393.0,
+                  14.0,
+                  14.0,
+                  4.0
+                ],
+                "visible": true
+              }
+            },
+            "actual_css_scale": null,
+            "actual_css_scale_measured": false,
+            "actual_geometry_hold": false,
+            "actual_layout": "bottom_corner_side",
+            "actual_layout_scale": 1.0,
+            "actual_layout_scale_source": "native_logical_reference_headless",
+            "actual_mounted": true,
+            "actual_native_command_identity_retained": true,
+            "actual_safe_rect": [
+              14.0,
+              14.0,
+              932.0,
+              512.0
+            ],
+            "actual_touch_min_logical": 54.0,
+            "actual_touch_reference_hold": false,
+            "actual_web_css_viewport": [],
+            "schema": "vc-r72-native-hud-geometry/1"
+          },
+          "actual_native_keep": {
+            "actual_mesh_roles": {},
+            "actual_native_local_bounds": [],
+            "actual_raster_verified": false,
+            "actual_visible_detail": false,
+            "asset_path": null,
+            "binding_error": "",
+            "native_2k_structural_slots": [],
+            "old_query_triangles": 0,
+            "original_visible_query_body_retained": false,
+            "own_seat": null,
+            "phone_verified": false,
+            "schema": "vc-r78-native-detailed-keep-bindings/1",
+            "source_asset_sha256": null,
+            "source_triangles": 0,
+            "uniform_fit_scale": null
+          },
+          "actual_pinch": {
+            "in": 17.0292720794678,
+            "initial": 19.5,
+            "out": 24.6378479003906,
+            "pan_m": 0.222434148192406,
+            "same_pick": true
+          },
+          "actual_projected_castle_width_ratio": 1.58974301067174,
+          "actual_raster": false,
+          "actual_tactical_camera": {
+            "applied": true,
+            "basis_unchanged": true,
+            "input_projection_unchanged": true,
+            "new_castle_body": [
+              505.530792236328,
+              128.781127929688,
+              135.338226318359,
+              159.557556152344
+            ],
+            "new_focus": [
+              57.6051139831543,
+              -1.31414103507996
+            ],
+            "new_size": 19.5,
+            "old_castle_body": [
+              498.411987304688,
+              156.613998413086,
+              85.1321411132812,
+              100.36686706543
+            ],
+            "old_focus": [
+              56.1000022888184,
+              0.0
+            ],
+            "old_size": 31.0,
+            "opening": true,
+            "scope": "native actual projected rectangles, not raster or phone quality claim",
+            "stock_types": [
+              1,
+              2
+            ],
+            "visible_actor_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "visible_stock_ids": [
+              1,
+              2,
+              4
+            ]
+          },
+          "browser": false,
+          "failures": [],
+          "gesture_pixel_scale": 1.0,
+          "native_projection_roundtrip_error": [
+            4.07409834224381e-06,
+            7.15255737304688e-07
+          ],
+          "pass": true,
+          "physical_phone": false,
+          "schema": "vc-r87-native-tactical-camera/1",
+          "scope": "actual native perspective/HUD and native injected input event route; no browser/raster/physical phone",
+          "viewport": [
+            960.0,
+            540.0
+          ]
+        },
+        "schema": "vc-r87-native-tactical-camera-readback/1"
+      },
+      "actual_worker": {
+        "active": {
+          "actual_pose_changes": true,
+          "body_triangles": 16816,
+          "cloth_slots": 2,
+          "detail_count": 4,
+          "geometry": {
+            "bind_count": 20,
+            "mesh_id": -9223371778150102021,
+            "skeleton_id": 240467840027,
+            "skin_id": -9223371796655371232,
+            "surfaces": [
+              {
+                "name": "Skin_2",
+                "triangles": 1308
+              },
+              {
+                "diffuse": [
+                  256,
+                  256
+                ],
+                "name": "Hair_Brown",
+                "normal": [
+                  256,
+                  256
+                ],
+                "triangles": 2240
+              },
+              {
+                "diffuse": [
+                  256,
+                  256
+                ],
+                "name": "Leather_Brown",
+                "normal": [
+                  256,
+                  256
+                ],
+                "triangles": 1128
+              },
+              {
+                "name": "Sole_Black",
+                "triangles": 200
+              },
+              {
+                "diffuse": [
+                  1024,
+                  512
+                ],
+                "name": "Face_G",
+                "triangles": 3072
+              },
+              {
+                "diffuse": [
+                  256,
+                  256
+                ],
+                "name": "Wool_Brown",
+                "normal": [
+                  256,
+                  256
+                ],
+                "triangles": 1476
+              },
+              {
+                "diffuse": [
+                  2048,
+                  2052
+                ],
+                "name": "Wool_Green",
+                "normal": [
+                  1024,
+                  1026
+                ],
+                "triangles": 1304
+              },
+              {
+                "diffuse": [
+                  2048,
+                  2052
+                ],
+                "name": "Wool_Cream",
+                "normal": [
+                  1024,
+                  1026
+                ],
+                "triangles": 4828
+              },
+              {
+                "diffuse": [
+                  256,
+                  256
+                ],
+                "name": "Wrap_Wool",
+                "normal": [
+                  256,
+                  256
+                ],
+                "triangles": 1260
+              },
+              {
+                "diffuse": [
+                  1024,
+                  1024
+                ],
+                "name": "Existing Worker Tools (Quaternius / KayKit source)",
+                "triangles": 264
+              }
+            ]
+          },
+          "native_clip": "gather_food",
+          "phase_after": 0.690457333333335,
+          "phase_before": 0.486903000000001
+        },
+        "actual_exit": 0,
+        "actual_helper_receipt": {
+          "actual_phone_verified": false,
+          "actual_raster_verified": false,
+          "bounded_detail": 4,
+          "current_onscreen_worker_rows": [
+            {
+              "authored_detail_body_triangles": 16816,
+              "cloth_normal_dimensions": [
+                1024,
+                1026
+              ],
+              "exact_native_anatomy_binds": 17,
+              "existing_native_total_binds": 20,
+              "id": 1,
+              "native_clip": "gather_food",
+              "native_phase": 0.486903000000001,
+              "native_tool_triangles": 264,
+              "old_body_triangles": 5150,
+              "photographed_cloth_source_dimensions": [
+                2048,
+                2052
+              ],
+              "projected_height": 22.4668579101562,
+              "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+              "same_native_skin_animation_and_body_transform": true,
+              "team": 0
+            },
+            {
+              "authored_detail_body_triangles": 16816,
+              "cloth_normal_dimensions": [
+                1024,
+                1026
+              ],
+              "exact_native_anatomy_binds": 17,
+              "existing_native_total_binds": 20,
+              "id": 3,
+              "native_clip": "gather_wood",
+              "native_phase": 0.486903000000001,
+              "native_tool_triangles": 264,
+              "old_body_triangles": 5150,
+              "photographed_cloth_source_dimensions": [
+                2048,
+                2052
+              ],
+              "projected_height": 22.4668579101562,
+              "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+              "same_native_skin_animation_and_body_transform": true,
+              "team": 0
+            },
+            {
+              "authored_detail_body_triangles": 16816,
+              "cloth_normal_dimensions": [
+                1024,
+                1026
+              ],
+              "exact_native_anatomy_binds": 17,
+              "existing_native_total_binds": 20,
+              "id": 2,
+              "native_clip": "gather_food",
+              "native_phase": 0.486903000000001,
+              "native_tool_triangles": 264,
+              "old_body_triangles": 5150,
+              "photographed_cloth_source_dimensions": [
+                2048,
+                2052
+              ],
+              "projected_height": 22.4668579101562,
+              "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+              "same_native_skin_animation_and_body_transform": true,
+              "team": 0
+            },
+            {
+              "authored_detail_body_triangles": 16816,
+              "cloth_normal_dimensions": [
+                1024,
+                1026
+              ],
+              "exact_native_anatomy_binds": 17,
+              "existing_native_total_binds": 20,
+              "id": 5,
+              "native_clip": "gather_wood",
+              "native_phase": 0.486903000000001,
+              "native_tool_triangles": 264,
+              "old_body_triangles": 5150,
+              "photographed_cloth_source_dimensions": [
+                2048,
+                2052
+              ],
+              "projected_height": 22.4668884277344,
+              "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+              "same_native_skin_animation_and_body_transform": true,
+              "team": 0
+            }
+          ],
+          "error": "",
+          "schema": "vc-r83-native-worker-detail/1"
+        },
+        "actual_imported_scene_sha256": "373f0bfceac8416aa7e76a01804de73aa4514f30370269f310112dcb892bd4ce",
+        "actual_raster": false,
+        "before": {
+          "bind_count": 20,
+          "mesh_id": -9223371796672148449,
+          "skeleton_id": 240467840027,
+          "skin_id": -9223371796655371232,
+          "surfaces": [
+            {
+              "diffuse": [
+                512,
+                512
+              ],
+              "name": "Mobile single PBR atlas",
+              "normal": [
+                512,
+                512
+              ],
+              "triangles": 5150
+            },
+            {
+              "diffuse": [
+                1024,
+                1024
+              ],
+              "name": "Existing Worker Tools (Quaternius / KayKit source)",
+              "triangles": 264
+            }
+          ]
+        },
+        "browser": false,
+        "check_only_exit": 0,
+        "error_warning_count": 0,
+        "failures": [],
+        "fallback": {
+          "detail_count": 0,
+          "old_mesh_restored": true,
+          "target_detail_removed": true
+        },
+        "fixture_excluded_from_source": true,
+        "fixture_sha256": "631293de2d204a9935d7233561e74aa9ac18651c40adb6ec4dc019310b063586",
+        "helper_donor_loaded": true,
+        "helper_texture_roles": [
+          "diff",
+          "normal"
+        ],
+        "old_photo_canopy_fallback": true,
+        "opening_current_native_workers": 7,
+        "original_source_unchanged": true,
+        "pass": true,
+        "phone": false,
+        "public": false,
+        "raw_log_sha256": "eca85caa5395b9e20a886067998f074224e57e94ce5fe15147a4e15287ed5318",
+        "schema": "vc-r86-worker-binding-proof/1",
+        "scope": "actual current native worker binding, exact original native skeleton/skin, actual animation and selection, bounded view-only detail and offscreen restoration; no render or fixture state writes",
+        "source_receipt_sha256": "c350bda321efb56e303826a7668334e0f02837c67e5e39f4bdd6530d5abd774a",
+        "source_unchanged": true,
+        "target_id": 1
+      },
+      "camera_raw_sha256": "8d95fa65c7b3ef88916c2cdc8d971b03d818ecf7a4984196cf9221fc938574e3",
+      "camera_receipt_sha256": "66a7f07944313157163c9c046d6a9d29e5670d7b1f86fe9d210460bd7a7600f7",
+      "scope": "exact independent corrected worker and native camera proof; no opening worker/raster or settled HUD claim from camera tick0",
+      "worker_raw_sha256": "eca85caa5395b9e20a886067998f074224e57e94ce5fe15147a4e15287ed5318",
+      "worker_receipt_sha256": "c1d3e0eb13fb33f4879c2e4d8a7fdc56708d1f86b28cdeb64f62e6ad6f02afcf"
+    },
+    "process_exit": 0,
+    "proof_target_receipt_sha256": "9b000cc21ee7dc0041c4f6f6424f701bc4b163f25bae287c12e382e25cbbf4d0",
+    "raw_native_log_sha256": "ff425d3203ed4ea974e0e2cede1f0755be3e0831c6c36b247467ecd6ecdc2bab"
+  },
+  "browser": false,
+  "config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "frontier-r86-native-combined-product",
+    "experimentalVK": false,
+    "fileSizes": {
+      "frontier-r86-native-combined-product.pck": 106814268,
+      "frontier-r86-native-combined-product.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "export_log_sha256": "9f8f78298d5258cd08e8f2b42b8140b9f43c3ae424b571711570d40c6225769f",
+  "files": {
+    "frontier-r86-native-combined-product.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-r86-native-combined-product.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-r86-native-combined-product.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-r86-native-combined-product.html": {
+      "bytes": 5670,
+      "sha256": "dec627ea15a082ddc33c4233e6021ee3e4a5ba227cd2be78e590e0597dcdf833"
+    },
+    "frontier-r86-native-combined-product.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-r86-native-combined-product.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-r86-native-combined-product.pck": {
+      "bytes": 106814268,
+      "sha256": "c2f1af2c135a7aa6fedd98ba7a7f70c360da591953677b221ddd7ecd7c7c88c1"
+    },
+    "frontier-r86-native-combined-product.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-r86-native-combined-product.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  },
+  "imports": [
+    538,
+    "719bcf4aabe2cbf64ce4d2cde51ff39bde65310e0996c23ebff8ab691062d557"
+  ],
+  "pack_sha256": "c2f1af2c135a7aa6fedd98ba7a7f70c360da591953677b221ddd7ecd7c7c88c1",
+  "packed_resource_proof": {
+    "actual_new_art_raw_files": {
+      "art/native-r80-paid-halls/SOURCE-CREDITS.md": "399255a56502ff1b6a89a62874dc0514d18b6743cc1b0c81ceae607cd1a436b8",
+      "art/native-r80-paid-halls/SOURCE-MAPS.json": "b217af0adfa6373845a964f720220b94cbd6c7af9608af970b4d65a72cce273f",
+      "art/native-r80-paid-halls/medieval_wood_arm_r66_1k.jpg.bin": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+      "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "art/native-r80-paid-halls/medieval_wood_nor_gl_r66_1k.jpg.bin": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+      "art/native-r80-paid-halls/roof_slates_02_arm_r66_1k.jpg.bin": "057f0be2136690ea9cc141829a56f144021f004337662bd877a636e1434d0568",
+      "art/native-r80-paid-halls/roof_slates_02_diff_2k.jpg.bin": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4",
+      "art/native-r80-paid-halls/roof_slates_02_nor_gl_r66_1k.jpg.bin": "aa776f439d73918958eb7e33700fb8423232d56272edfe14508b97ceb3a23b5b",
+      "art/native-r82-architecture/SOURCE-CREDITS.md": "921fc34babeacefa2748bbd7ccd89b94288db98db7dee7d457718ac0c4620636",
+      "art/native-r82-architecture/SOURCE-MAPS.json": "5c10332cc094fede836823826c2b2428cee856f6a0dfa0ab458d30078150a5ee",
+      "art/native-r82-architecture/clay_roof_tiles_02_arm_r82_cw90_1k.jpg.bin": "731d534a5d1a92c2f8b63c7a3726f042c5c401e118cf92d85b23a4958a0b74a5",
+      "art/native-r82-architecture/clay_roof_tiles_02_diff_2k.jpg.bin": "570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731",
+      "art/native-r82-architecture/clay_roof_tiles_02_nor_gl_r82_cw90_1k.jpg.bin": "c1a0398d0b93eb7e5572ca154d867924d1f5da044467e307d72b796cf2a0dbd7",
+      "art/native-r82-architecture/medieval_blocks_03_arm_r82_1k.jpg.bin": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+      "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+      "art/native-r82-architecture/medieval_blocks_03_nor_gl_r82_1k.jpg.bin": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+      "art/native-r82-environment/POLYHAVEN-DERIVED-SOURCE-MANIFEST.json": "5316db5698127896b72240f0705269b80ef534e1e53d68b6c2a30c414a1d3261",
+      "art/native-r82-environment/POLYHAVEN-OFFICIAL-SOURCE-MANIFEST.json": "bb53ff9502bb889c844cd9e26f97142f7cea2dcd40e086827f1abb019f18c04f",
+      "art/native-r82-environment/grass_path_2_nor_gl_derived_1k.png.bin": "a1225243fbb67d244bf36ab8493c7a961dfbe9f7461f5c3bdd8abf0685d86b12",
+      "art/native-r82-environment/leafy_grass_nor_gl_derived_1k.png.bin": "c8591f9b01112d33c9227d62ec2a9d0cfccdb08bc7e24c204031d9456c14e957",
+      "art/native-r82-environment/norway-spruce-CC0.json": "e1b34c502cc0f25d5ed60839cefb2388c840354966427b6ed797eeba1c532f71",
+      "art/native-r82-environment/norway-spruce-CONVERSION-RECEIPT.json": "f60d0fe38a1deefca2450089fc7f20adf5bcbde92f5448d993a5bbeee98f0f2a",
+      "art/native-r82-environment/scots-pine-CC0.json": "f76e674aacc590ad80c7cb8d48ffedd5ab209b041cb6cae4d6d4749470483bee",
+      "art/native-r82-environment/scots-pine-CONVERSION-RECEIPT.json": "ffceefa8d3d80e9d7cf7a090b3219479873ef48f3f62d756ad2871531fac642e",
+      "art/native-r83-workers/ASSET-RECEIPT.json": "fdf9668a003fd676c400b935bbfbcb167848cea5426e8d143838e433c803bd77",
+      "art/native-r83-workers/SOURCE-CREDITS.md": "570fa08ece922c0e43b97c54550c92be37f2cd74f474218b6779a2633fd42de0",
+      "art/native-r83-workers/rough_linen_neutral_diff_r55_2k.png.bin": "7f7ef6ab8144fee8d45e507308a2a135441158b7aeca7e0ccfb34d7bbc58c682",
+      "art/native-r83-workers/rough_linen_nor_gl_r83_1k.jpg.bin": "90d3f590a8a132c78537c8a44b8288a442a351997d2d14266b1dae3fe61fc661"
+    },
+    "actual_raw_hd_files": {
+      "art/native-r70-hd/SOURCE-CREDITS.json": "9ef426a8817fcd53980d5a03050fa433b03b3b3d57352e3a449466a57593f08a",
+      "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+      "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+      "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2"
+    },
+    "actual_title_credits": {
+      "art/native-r76-title/ASSET-CONVERSION-RECEIPT.json": "56a3aad3f896ca8e8fd33ee4d94846f2fcde66c03e38deba19341e25f0e837e3",
+      "art/native-r76-title/TEVY-CASTLE-CC0.json": "6ac4720ecec1f559d5fa2850605c149bf2d9d2855688a19d79453c2876a88cdc"
+    },
+    "base": 112,
+    "compiled_scripts": {
+      "frontier_compact_fortified_match.gd": {
+        "bytes": 2410,
+        "remap": "frontier_compact_fortified_match.gdc",
+        "sha256": "03df3429d1081231c5c54073877eb9570555f0a40bef1650571add3d81f89ce0"
+      },
+      "frontier_r49_timber_native_traffic_candidate.gd": {
+        "bytes": 8504,
+        "remap": "frontier_r49_timber_native_traffic_candidate.gdc",
+        "sha256": "4d0c1a049fb8a780760528c5712205f99204fa48726fd484ce3cdc3c671cb27f"
+      },
+      "frontier_r50_timber_reserved_contacts_candidate.gd": {
+        "bytes": 8866,
+        "remap": "frontier_r50_timber_reserved_contacts_candidate.gdc",
+        "sha256": "d7f3cc5dad7cae67b340cc5a15d9693d9d2111cd6bc6e903e39cbd766b8b7148"
+      },
+      "frontier_r51_spacing_ai.gd": {
+        "bytes": 3116,
+        "remap": "frontier_r51_spacing_ai.gdc",
+        "sha256": "5ec83f86d1ba658fecbdc556fa7bd889eb33d36926290f8680f243fa44b14cb2"
+      },
+      "frontier_r51_spacing_entry.gd": {
+        "bytes": 1006,
+        "remap": "frontier_r51_spacing_entry.gdc",
+        "sha256": "21a7dafe2a4fc5cdd4a5a8c3f167267e32a47387e8349addd659ac26ab43fa3a"
+      },
+      "frontier_r51_spacing_pause.gd": {
+        "bytes": 2300,
+        "remap": "frontier_r51_spacing_pause.gdc",
+        "sha256": "5dba0fe684dd6ccaf58e995ab03000dad5ef962cda53096da8feedd2de2dd0fa"
+      },
+      "frontier_r51_spacing_render_bridge.gd": {
+        "bytes": 6159,
+        "remap": "frontier_r51_spacing_render_bridge.gdc",
+        "sha256": "048f69127a9352904d9cb3679673f10c8429002ea6958b3dd36cfbf0cbbd087a"
+      },
+      "frontier_r51_spacing_scope.gd": {
+        "bytes": 2205,
+        "remap": "frontier_r51_spacing_scope.gdc",
+        "sha256": "0cb6a66932bee7b87ddc3910cf52e9e8592d848ed6eb8864efec602e6b328c2f"
+      },
+      "frontier_r51_spacing_slot_fence.gd": {
+        "bytes": 1011,
+        "remap": "frontier_r51_spacing_slot_fence.gdc",
+        "sha256": "6a36945f176721dc68b090ae351bdf876ba9a4cf1ea806d3fd310f84ca157e9a"
+      },
+      "frontier_r51_spacing_view.gd": {
+        "bytes": 15711,
+        "remap": "frontier_r51_spacing_view.gdc",
+        "sha256": "262eb110b60304344f601912c5d7e4cc962170ed30785e59d71895373a385c6a"
+      },
+      "frontier_r53_spacing_artist_bridge.gd": {
+        "bytes": 10023,
+        "remap": "frontier_r53_spacing_artist_bridge.gdc",
+        "sha256": "c762111efd6d1df47ad69860a659f62fa006e46d2fb9d3910d27ff87b73eead3"
+      },
+      "frontier_r53_spacing_current_terrain.gd": {
+        "bytes": 8076,
+        "remap": "frontier_r53_spacing_current_terrain.gdc",
+        "sha256": "cfcc45025caa1be55772e2bdc0ac8262a69b1cee2caba27c0138d19cf7e2b54d"
+      },
+      "frontier_r53_spacing_district_contact.gd": {
+        "bytes": 13521,
+        "remap": "frontier_r53_spacing_district_contact.gdc",
+        "sha256": "d5d883f95603fcf8b1ac82add680366ce00325d85502419ac2a2f9a617d6ebdc"
+      },
+      "frontier_r53_spacing_gate_forecourt.gd": {
+        "bytes": 7212,
+        "remap": "frontier_r53_spacing_gate_forecourt.gdc",
+        "sha256": "95322565cc4b16bbed2ce3ececa1d5dbf28582a4fded14de50e97864c2408a73"
+      },
+      "frontier_r61_native_presentation_bridge.gd": {
+        "bytes": 7086,
+        "remap": "frontier_r61_native_presentation_bridge.gdc",
+        "sha256": "046c33089ebacf6c832a0076380f74a133298bb49f2991d06e198413bbffd014"
+      },
+      "frontier_r66_command_art_hud.gd": {
+        "bytes": 11888,
+        "remap": "frontier_r66_command_art_hud.gdc",
+        "sha256": "5b2267b81968ab3cfd056054976cf673d5fe267993bfba7001d87a61f21afcf1"
+      },
+      "frontier_r66_spacing_squad_formation.gd": {
+        "bytes": 6686,
+        "remap": "frontier_r66_spacing_squad_formation.gdc",
+        "sha256": "1352f289263c4507d67d9b769553719c29abd77f793072e6a812f8ccc8bc34f0"
+      },
+      "frontier_r66_tactical_regroup.gd": {
+        "bytes": 7073,
+        "remap": "frontier_r66_tactical_regroup.gdc",
+        "sha256": "fc0b46ed831960f8f4d6929cf5ebba03fbacd240aae7e22bd15fe5f14469cc4d"
+      },
+      "frontier_r67_committed_infantry_motion.gd": {
+        "bytes": 5107,
+        "remap": "frontier_r67_committed_infantry_motion.gdc",
+        "sha256": "f8c0d5f63ae8220cf7d2301c6d7c4b3b110195ddd79d11306fb22b8e9e40468b"
+      },
+      "frontier_r67_native_immersive_title.gd": {
+        "bytes": 17595,
+        "remap": "frontier_r67_native_immersive_title.gdc",
+        "sha256": "5e22719dce15a43d6ab2fd5cdf90fcc810c9e255a7c114e160bd7f2ff09f155c"
+      },
+      "frontier_r70_native_battle_hud_layout.gd": {
+        "bytes": 15746,
+        "remap": "frontier_r70_native_battle_hud_layout.gdc",
+        "sha256": "4c563c85cc1afbe98dcc91226c41967dcbe66a7ad6e585e53e4187803cdcf69f"
+      },
+      "frontier_r70_native_four_hd.gd": {
+        "bytes": 8012,
+        "remap": "frontier_r70_native_four_hd.gdc",
+        "sha256": "da2eda50da6a0ad74d3c30e7e82e2d1566d09347deaf2b8ca68bd45812518810"
+      },
+      "frontier_r76_competitive_growth.gd": {
+        "bytes": 6780,
+        "remap": "frontier_r76_competitive_growth.gdc",
+        "sha256": "e19a189336a26a6bcaff5b51f74494c846f695278405045ec8494908b89b3a97"
+      },
+      "frontier_r76_research_ai_policy.gd": {
+        "bytes": 1867,
+        "remap": "frontier_r76_research_ai_policy.gdc",
+        "sha256": "0a678ec1834f31377b5063a0fa2328741f8ff0de3a2bac5ea3ba58592fa89dd1"
+      },
+      "frontier_r78_native_detailed_keep.gd": {
+        "bytes": 9101,
+        "remap": "frontier_r78_native_detailed_keep.gdc",
+        "sha256": "e64d4fa8b1998540f51c035f762345295fcc38fb8215b0fdce28d54acc88cca5"
+      },
+      "frontier_r82_native_architecture.gd": {
+        "bytes": 12696,
+        "remap": "frontier_r82_native_architecture.gdc",
+        "sha256": "9048a8f96830a81f95f9ed8b5b1975f0876037149e2acf2bb058a7f0fef43ffb"
+      },
+      "frontier_r82_native_environment.gd": {
+        "bytes": 11490,
+        "remap": "frontier_r82_native_environment.gdc",
+        "sha256": "caa799da37eb116726f05e004db709cbebc1517b886d9abc475b1ec7759e49bf"
+      },
+      "frontier_r83_native_worker_detail.gd": {
+        "bytes": 13813,
+        "remap": "frontier_r83_native_worker_detail.gdc",
+        "sha256": "ec9794220c423176d113c8e6925532338b8364ce9a3cbea0925b15cc9221734e"
+      },
+      "frontier_r83_startup_pulse_clock.gd": {
+        "bytes": 480,
+        "remap": "frontier_r83_startup_pulse_clock.gdc",
+        "sha256": "daebc9b5ce07a8dd41807992268ad4e9461a523cdfff64fa1f6501b6325d899a"
+      },
+      "frontier_r83_startup_transition_bridge.gd": {
+        "bytes": 11720,
+        "remap": "frontier_r83_startup_transition_bridge.gdc",
+        "sha256": "0c957b0f4e6a7bb63e8dcc4015c80f3a9c834320d15dfcb6cc5849788a195f6b"
+      },
+      "frontier_r86_tactical_camera.gd": {
+        "bytes": 7858,
+        "remap": "frontier_r86_tactical_camera.gdc",
+        "sha256": "3dfb488fd7e08fc5edca2723170a1811bfffce46bd856b6ec74c71a71729bb6f"
+      },
+      "frontier_team_match.gd": {
+        "bytes": 59329,
+        "remap": "frontier_team_match.gdc",
+        "sha256": "0b2a3e7fb65b83ff58aebc453a49e5850504605d45f13d1aa37ee8861f0ed441"
+      },
+      "frontier_team_view.gd": {
+        "bytes": 182984,
+        "remap": "frontier_team_view.gdc",
+        "sha256": "34d580bb7b70949f3eca25202db349d76b5ff63b8b0140f283b788ba5ce7262c"
+      },
+      "frontier_v15_civic_crossroads_geometry.gd": {
+        "bytes": 15589,
+        "remap": "frontier_v15_civic_crossroads_geometry.gdc",
+        "sha256": "59872fe45db42ecb497e561ddafe3188ccbd2b339a32ee48936ed771a7b731c3"
+      },
+      "frontier_v17_civic_crossroads_timber_match.gd": {
+        "bytes": 10641,
+        "remap": "frontier_v17_civic_crossroads_timber_match.gdc",
+        "sha256": "43533b3e120b41665af61ea8176679de5fea9cc0ca6c1c36554c7a521df059f3"
+      }
+    },
+    "directory_offset": 106629200,
+    "engine": [
+      4,
+      6,
+      3
+    ],
+    "entry_count": 2015,
+    "flags": 2,
+    "main_scene": "res://frontier_r51_spacing_view.tscn",
+    "no_failed_r48_or_added_proof_scripts": true,
+    "pack_format": 3,
+    "packed_scene": {
+      "bytes": 708,
+      "path": ".godot/exported/133200997/export-cc9d3fc1ee9f9521efc14da295c9b64b-frontier_r51_spacing_view.scn",
+      "sha256": "b42aa2c1d624b30b94a26ba5e95c63e91b12fc2c28c336f02c290c8a90bf4ab0"
+    },
+    "project_binary_sha256": "89a74969fbe3acf5779b0c9a22296e5c4e297f658c00dbfcc460099a85cfcdf4",
+    "renderer": "gl_compatibility",
+    "schema": "vc-r52-packed-native-spacing-resource-proof/1"
+  },
+  "post_export_route_proof_pending": true,
+  "public": false,
+  "schema": "vc-r86-actual-native-product-export/1",
+  "source": [
+    2036,
+    "92aaa154bc1eb1b62bccefda2aef6c809833edc5c987b6c1fb91052bd2042075"
+  ]
+}

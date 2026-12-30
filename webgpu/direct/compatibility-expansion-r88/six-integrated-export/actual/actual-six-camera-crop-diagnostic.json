@@ -1,0 +1,35 @@
+{
+  "scope": "two genuine actual Web renders, same viewport and crop box; intentional camera zoom changed, fog bracket held, raw diagnostic only not exact current matched asset comparison; no gameplay proof",
+  "screens": [
+    {
+      "source_sha256": "c56fc5609bf806ab07ec982b4c806894d07200ce634eeebac576ed28e3c322d6",
+      "crop_sha256": "6adbf9354d5ea92e19d18e7ac3996c5cf3a9d1cd96968342a033b94d933b9d23",
+      "crop": "actual-r82-before-six-camera-crop.png",
+      "box": [
+        460,
+        128,
+        905,
+        508
+      ],
+      "viewport": [
+        1168,
+        540
+      ]
+    },
+    {
+      "source_sha256": "756a28d8543d64eb79e573913ca6c315174cc8ba5aa231442d08911b343bd9ef",
+      "crop_sha256": "9d83a72d106a58b5113a1aaf7a540e9e2c65e55319b2a990d48aaebaee69bab3",
+      "crop": "actual-r88-after-six-camera-crop.png",
+      "box": [
+        460,
+        128,
+        905,
+        508
+      ],
+      "viewport": [
+        1168,
+        540
+      ]
+    }
+  ]
+}

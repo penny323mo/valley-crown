@@ -1,0 +1,24 @@
+--- r83/scene
++++ r86/scene
+@@ -654,6 +654,12 @@
+   }
+   return [...names];
+  }
++ function currentPaidAssetsReady(s){
++  if(!progressivePaidAssets)return {ready:true,required:[],lanes:paidReceipt(),readOnly:true};
++  if(progressiveDisposed||!currentScope(s))throw Error("HOLD progressive current paid source scope");
++  const required=requiredPaidLanes(s);
++  return {ready:required.every(id=>paidLanes[id].state==="ready"),required,lanes:paidReceipt(),readOnly:true};
++ }
+  function prepareCurrentPaidAssets(s){
+   if(!progressivePaidAssets)return {ready:true,required:[],lanes:paidReceipt()};
+   if(progressiveDisposed||!currentScope(s))throw Error("HOLD progressive source native scope");
+@@ -754,7 +760,7 @@
+   row.previous=a.world.slice();
+   return row.unitDetail?{...choice,unit_surface_detail:row.unitDetail,actual_native_snapshot_sample:false}:choice;
+  }
+- return {backend:actualBackend,prepareCurrentPaidAssets,probeDirectIron:(s,at)=>activeScope&&lastEvidence?raycastCurrentIron(T,nonwoodGroup,cam,s,lastEvidence,at):null,gpuFrameState:()=>r29Gate.state(),gpuFrameCompletion:()=>r29Gate.completion(),gpuFrameDiagnostics:()=>r29Gate.receipt(),async leaseFrameProof(s,before,deadline){if(!activeScope||lastSession!==s.session||lastSequence!==s.sequence||lastEvidence?.sequence!==s.sequence)throw Error('R65 exact actual last scene source mismatch');return attestActualLeaseFrame({renderer,gl,frame:s,evidence:lastEvidence,gate:r29Gate,health:()=>({lost,uncaptured}),before,deadline});},deviceHealth:()=>({lost:lost?{...lost}:null,uncaptured:uncaptured.slice()}),actualCurrentRidgeEvidence:()=>ridge?.evidence()??null,async firstFrameEvidence(){if(actualBackend==="webgpu")await device.queue.onSubmittedWorkDone();else gl.finish();return {actual_backend:actualBackend,actual_gpu_queue_completed:actualBackend==="webgpu",webgl2_context_confirmed:actualBackend==="webgl2",timestamps_requested:false,device_lost:lost,uncaptured_errors:uncaptured.slice()};},sync(s,now=performance.now(),r30HeldFrame=null){
++ return {backend:actualBackend,prepareCurrentPaidAssets,currentPaidAssetsReady,probeDirectIron:(s,at)=>activeScope&&lastEvidence?raycastCurrentIron(T,nonwoodGroup,cam,s,lastEvidence,at):null,gpuFrameState:()=>r29Gate.state(),gpuFrameCompletion:()=>r29Gate.completion(),gpuFrameDiagnostics:()=>r29Gate.receipt(),async leaseFrameProof(s,before,deadline,onDiagnostic){if(!activeScope||lastSession!==s.session||lastSequence!==s.sequence||lastEvidence?.sequence!==s.sequence)throw Error('R86 exact actual last scene source mismatch');return attestActualLeaseFrame({renderer,gl,frame:s,evidence:lastEvidence,gate:r29Gate,health:()=>({lost,uncaptured}),before,deadline,onDiagnostic});},async hiddenWarmupFence(s,before,deadline,onDiagnostic){if(!activeScope||lastSession!==s.session||lastSequence!==s.sequence||lastEvidence?.sequence!==s.sequence||s.startup_transition?.state!=='native'||s.presentation_lease?.state!=='native'||!s.input_allowed)throw Error('R86 hidden warmup must be actual live unleased frame');return attestActualLeaseFrame({renderer,gl,frame:s,evidence:lastEvidence,gate:r29Gate,health:()=>({lost,uncaptured}),before,deadline,hiddenWarmup:true,onDiagnostic});},deviceHealth:()=>({lost:lost?{...lost}:null,uncaptured:uncaptured.slice()}),actualCurrentRidgeEvidence:()=>ridge?.evidence()??null,async firstFrameEvidence(){if(actualBackend==="webgpu")await device.queue.onSubmittedWorkDone();else gl.finish();return {actual_backend:actualBackend,actual_gpu_queue_completed:actualBackend==="webgpu",webgl2_context_confirmed:actualBackend==="webgl2",timestamps_requested:false,device_lost:lost,uncaptured_errors:uncaptured.slice()};},sync(s,now=performance.now(),r30HeldFrame=null){
+   if(progressivePaidAssets&&currentScope(s)&&!prepareCurrentPaidAssets(s).ready)throw Error("HOLD current paid source not yet ready; use real native canvas");
+   if(!currentScope(s)){r38GroundView.beforeNativeRebuild();r20Ground.clear();r15Selection.clear();r25ActorContact.clear();ridge?.hide();ash?.reset();outpost?.reset();veil?.hide();tufts?.hide();r36Foliage.clear();pilot?.sync(s);barracksPilot?.sync(s);r37WoodViewCull.beforeUpdate();woods?.sync(s);r37WoodViewCull.clear();nonwood?.sync(s);nonwoodGroup.visible=false;pilotGroup.visible=false;woodsGroup.visible=false;for(const id of [...live.keys()])discard(id);terrainGroup.visible=false;activeScope=false;return {status:"HOLD",reason:"only actual 4P Timber current scope",rendered:false};}
+   if(lastSession===s.session&&s.sequence<=lastSequence)return {status:"IGNORED_STALE_SNAPSHOT",rendered:false};

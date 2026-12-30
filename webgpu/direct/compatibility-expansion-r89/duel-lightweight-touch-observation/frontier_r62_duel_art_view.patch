@@ -1,0 +1,58 @@
+--- frontier_r62_duel_art_view.gd
++++ frontier_r62_duel_art_view.gd
+@@ -41,6 +41,7 @@
+ func preview_worker_tap_scope()->bool:return exact_open_pad_fallback_active()
+ 
+ func _show_lab_menu():
++	if OS.has_feature("web"):JavaScriptBridge.eval("window.ValleyCrownR89DuelAimReadback=null",true)
+ 	r87_tactical_camera_receipt.clear()
+ 	r84_clear_observation()
+ 	web72_paid_event.clear()
+@@ -222,6 +223,39 @@
+ 		if not old.is_empty() and at.distance_to(old.anchor)<=.5:stable_since=old.since
+ 		present[id]={"anchor":old.anchor if stable_since!=now and not old.is_empty() else at,"since":stable_since,"at":at,"tick":sim.ticks,"frame":Engine.get_process_frames(),"sample_ms":now}
+ 	r84_pose=present
++# R89 read-only compact live touch observation. Full evidence readback
++# remains separate. Neither this publication nor its DOM notification is
++# a gesture, command, model mutation, or selection. Existing native input
++# keeps its exact direct-hit, clear-ground and down/up ownership checks.
++var r89_aim_sequence:int=0
++var r89_aim_last_ms:int=-100000
++func r89_publish_current_aim():
++	if not OS.has_feature("web"):return
++	var now:int=Time.get_ticks_msec()
++	if now-r89_aim_last_ms<100:return
++	r89_aim_last_ms=now
++	r89_aim_sequence+=1
++	var active:bool=DuelScope.active_view(self)
++	var ready:bool=active and preview_first_worker_tap_active()
++	var vp:Rect2=get_viewport().get_visible_rect()
++	var rows:Array=[]
++	if ready:
++		var exclusions:Array=_web72_exclusions()
++		for id:int in sim.players[seat].worker_ids:
++			var a:Dictionary=sim._actor(seat,id,true)
++			var p:Dictionary=r84_pose.get(id,{})
++			if a.is_empty() or p.is_empty() or not r84_own_worker(id) or a.cargo!=0 or a.mode=="build" or p.tick!=sim.ticks:continue
++			var at:Vector2=p.at
++			if not vp.has_point(at) or exclusions.any(func(x):return Rect2(x[0],x[1],x[2],x[3]).has_point(at)):continue
++			if preview_worker_tap_direct_id(at)!=id or not preview_worker_tap_clear_ground(at):continue
++			var stable:int=maxi(0,int(p.sample_ms)-int(p.since))
++			rows.append({"id":id,"point":[at.x,at.y],"cargo":a.cargo,"mode":a.mode,"stable_ms":stable,"actual_native_direct_id":id,"actual_tick":sim.ticks})
++	var result:Dictionary={"schema":"vc-r89-duel-light-current-aim/1","private":true,"public":false,"observation_only":true,"sequence":r89_aim_sequence,"full_readback_sequence":web72_publish_seq,"model_instance":sim.get_instance_id() if active else 0,"tick":sim.ticks if active else -1,"viewport":[vp.size.x,vp.size.y],"active":active,"ready":ready,"picked":picked_units() if active else [],"workers":rows,"native_ms":now}
++	# A small origin-local data event lets the browser observe the actual
++	# publication before the heavyweight full fog/material receipt. It has
++	# no listeners in the native input/command path and cannot send action.
++	JavaScriptBridge.eval("{const p=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()});window.ValleyCrownR89DuelAimReadback=p;window.dispatchEvent(new CustomEvent('valley-crown-r89-current-aim',{detail:p}));}",true)
++
+ func r84_own_worker(id:int)->bool:
+ 	if id<0 or not DuelScope.active_view(self):return false
+ 	var a:Dictionary=sim._actor(seat,id,true)
+@@ -371,6 +405,7 @@
+ 		r62_refresh_actual_landscape()
+ 		duel_product_materials.refresh(self)
+ 		r84_sample_actual_pose()
++		r89_publish_current_aim()
+ 
+ ## Actual touch/click still reaches the existing authoritative point handler.
+ ## Just refine the visible rejection reason for this exact 2P housing route.

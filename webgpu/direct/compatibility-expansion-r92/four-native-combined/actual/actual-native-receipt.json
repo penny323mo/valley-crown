@@ -1,0 +1,67 @@
+{
+  "actual": {
+    "actual": {
+      "actual_current_retired_paving": [
+        {
+          "actual_earth_atlas_samples": 342,
+          "actual_existing_gate_stone_pixels": 512,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 0
+        },
+        {
+          "actual_earth_atlas_samples": 334,
+          "actual_existing_gate_stone_pixels": 512,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 1
+        }
+      ],
+      "actual_raster_verified": false,
+      "error": "",
+      "native_model_changed": false,
+      "phone_verified": false,
+      "schema": "vc-r89-native-organic-courtyard/1"
+    },
+    "actual_native_mask_cells": 81,
+    "actual_native_query": 0,
+    "actual_raster": false,
+    "actual_unchanged_old_mesh": true,
+    "browser": false,
+    "failures": [],
+    "old_restored_on_explicit_scope_loss": true,
+    "pass": true,
+    "phone": false,
+    "route": "four",
+    "schema": "vc-r89-native-organic-courtyard-proof/1"
+  },
+  "actual_check_only_exit": 0,
+  "actual_check_only_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_native_exit": 0,
+  "actual_raster": false,
+  "actual_source_and_imports_match": true,
+  "base_r90_unchanged": true,
+  "browser": false,
+  "export": false,
+  "fixture_sha256": "fbae24d3f67e4bc3c5a30e1d2c506bdb37ea261b22d7c7ca36f2db0aca2a6238",
+  "native_log_sha256": "849024563801a9d81e2953062a4d5db502d17ebe23cf5434439310a247e2f226",
+  "phone": false,
+  "push": false,
+  "schema": "vc-r92-four-paid-contact-courtyard-aim-native-proof/1",
+  "source_r92_unchanged": true,
+  "source_receipt_sha256": "d3eb56aa8d6554c756c8d45aa490c0467d007c3382fbf40abfc0f401eb8be782"
+}

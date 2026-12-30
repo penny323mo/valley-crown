@@ -1,0 +1,43 @@
+{
+  "schema": "vc-r98-native-worker-leather-source/1",
+  "before": "721f34a75f9d4739c88c8e57fb04d38b313590f842fd0730737c96c5b262ed9e",
+  "after": "82f3c05175a24b1c241b486918cd02e01128eb6498cfa480b95f2dfd122d4a53",
+  "source_assets": {
+    "diff": {
+      "name": "brown_leather_albedo_2k.jpg.bin",
+      "sha": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+      "bytes": 2137518,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "normal": {
+      "name": "brown_leather_nor_gl_2k.jpg.bin",
+      "sha": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+      "bytes": 3030702,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "rough": {
+      "name": "brown_leather_rough_2k.jpg.bin",
+      "sha": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+      "bytes": 2801956,
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "asset_target_folder": "art/native-r83-workers/",
+  "credit": "R98-LEATHER-SOURCE-CREDITS.md",
+  "credit_sha256": "4ec99d08f9d59641787cb2e18d7dfd487905478fe5b15ab02dc461d3d6816cc8",
+  "source_api_sha256": "c988de9b099cc47ac170a2fdb55622684be5df102323a447bdc511a5525a6baa",
+  "source_audit_sha256": "f08db6277cabb118f7e83a95f246344c68977de77a3aa5042e9f42f4af8b07fc",
+  "archer_candidate_sha256": "065de2f7c5b9488c7100e54a439175bb4fc04804bbcd34b566bd1292494bfe65",
+  "actual_runtime": false,
+  "actual_raster": false,
+  "scope": "single actual Leather_Brown surface only, existing max 4 current worker detail instances. Source-only. No direct archer replacement."
+}

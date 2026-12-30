@@ -1,0 +1,1365 @@
+{
+  "actual_browser": false,
+  "actual_current_engine_mount": false,
+  "actual_export_receipt_sha256": "49fb60df6b03da1c0fd280b7d5c39af19243428a57a4b0fae75ba1fed94e6a33",
+  "actual_original_pack": "3d1f63045d141a95422fe84a6e7205176a80414b30875579470a4a47bf3c310a",
+  "actual_original_stage_copy_sha256": "3d1f63045d141a95422fe84a6e7205176a80414b30875579470a4a47bf3c310a",
+  "actual_stage_receipt_sha256": "001bf3d649bf7d2a98721ded227dcedca688e6f0ed1a99e3fbbc162437213626",
+  "alias_count": 64,
+  "alias_payload_bytes": 12267184,
+  "all_exact_duplicate_group_count": 50,
+  "all_exact_duplicate_groups": [
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 361330,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/spearman_spearman_atlas.png-97d470087cc0bf69a3e73b40fcdbc74c.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/villager_villager_atlas.png-98a6d76486f267f02e8509fc4ba6386a.ctex"
+        }
+      ],
+      "payload_bytes": 361330,
+      "sha256": "d3bc9ea26549692d58f9b7f4ba32e95bd4552318a5b58f75abff5eface0f0200"
+    },
+    {
+      "categories": {
+        "imported_ctex": 3
+      },
+      "duplicate_bytes": 11768,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/barracks_ashlar.jpg-6a45475fed48008b8a7de9f6a57fed79.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/rider-cottage_ashlar.jpg-ec9040781b83372f11766e0122c3d226.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/storehouse_ashlar.jpg-1f23205f88d2d018e10282052b9a5203.ctex"
+        }
+      ],
+      "payload_bytes": 5884,
+      "sha256": "1a97b1775805e696955d7ebfdcb6db04401acfb6a8fbd3db65e8d5e970baddf7"
+    },
+    {
+      "categories": {
+        "imported_ctex": 4
+      },
+      "duplicate_bytes": 151326,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/barracks_boards.jpg-46c2482c6448722d1aee77a5f6c64d6b.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/rider-cottage_boards.jpg-e8b077b8f9e1d19994f44e23dc3a9018.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stable_boards.jpg-685c6a475c08ad118135b3349cd4d479.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/storehouse_boards.jpg-4721a7396c2eb263288c506f756d1194.ctex"
+        }
+      ],
+      "payload_bytes": 50442,
+      "sha256": "a8d876d8ab24510478a1a856e808f484981dabc75f52ec779ff57ad5bd57c491"
+    },
+    {
+      "categories": {
+        "imported_ctex": 4
+      },
+      "duplicate_bytes": 664680,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/barracks_boards_normal.jpg-60245a7917fd67f7248d9a2a9039f3b9.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/rider-cottage_boards_normal.jpg-632966217211ac7f3bcbe70457ef76d2.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stable_boards_normal.jpg-e1320f7b87ff0b8ad441d8ea892d3dc3.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/storehouse_boards_normal.jpg-b094879eac0eab9e7280b57ba2f67236.ctex"
+        }
+      ],
+      "payload_bytes": 221560,
+      "sha256": "ee8045bd1789674c5551dea94669056d645867fb56b00b6c3dfbe0b839031d0b"
+    },
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 40416,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/barracks_masonry.jpg-1887e01668dafb5e78bf6b16363ba410.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/rider-cottage_masonry.jpg-ea7b0e4fb8331e912e1567471a89dbd2.ctex"
+        }
+      ],
+      "payload_bytes": 40416,
+      "sha256": "135517b680072528f20d5ec7e8970028779269626eb2619e76b63fb45b7489e7"
+    },
+    {
+      "categories": {
+        "imported_ctex": 3
+      },
+      "duplicate_bytes": 502528,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/barracks_tiles.jpg-9348a3af3b19d20485f232f042984c5f.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stable_tiles.jpg-a078b2884d8e7903c0641520c1cba8be.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/storehouse_tiles.jpg-fb63fd6c4f4f23a6a031551790b2e649.ctex"
+        }
+      ],
+      "payload_bytes": 251264,
+      "sha256": "dad64426ac86cdd19c8456e154c1a96f6fa71d4cb0d409d12df87fd4fd2ed2c6"
+    },
+    {
+      "categories": {
+        "imported_ctex": 3
+      },
+      "duplicate_bytes": 884572,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/barracks_tiles_normal.jpg-e3f292c00c838e3bfcece7279bde771c.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stable_tiles_normal.jpg-f1670b74e228c56c17e605f3e261c390.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/storehouse_tiles_normal.jpg-bf67136f1fcc92402b07c6e7cc2d7f3b.ctex"
+        }
+      ],
+      "payload_bytes": 442286,
+      "sha256": "43e11244d84a5e5727efab9b07b335ca3061aa478d06086ce9dd8dd2e5183e65"
+    },
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 9312,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/guarded-half-timbered-house-mobile_ashlar.jpg-35a55b6b57612137a277f44abc1735f1.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/siege-workshop_ashlar.jpg-78d59e325eaa3f52ac48adee83b7bb17.ctex"
+        }
+      ],
+      "payload_bytes": 9312,
+      "sha256": "e4de0377a15bc29e633a8932d498b902a7e929dfb4f5370e3326b786a1c33824"
+    },
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 85280,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/guarded-half-timbered-house-mobile_boards.jpg-6ad3293459b949f5eaeee91bdab3b474.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/siege-workshop_boards.jpg-38291f0ed8344e6ad85a31f55b2babe0.ctex"
+        }
+      ],
+      "payload_bytes": 85280,
+      "sha256": "f1a5eb4c104f41e918c77021227966e90098ec71a6488cfcef9839afc72bad24"
+    },
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 313666,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/guarded-half-timbered-house-mobile_boards_normal.jpg-7ebe8a07e0a12d1c9e0bebee21740bb8.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/siege-workshop_boards_normal.jpg-c906a8c70cdaf58a81d9351d00c6ea3c.ctex"
+        }
+      ],
+      "payload_bytes": 313666,
+      "sha256": "597360c06ba9fb4db3cfc4e4c401ee4357a5e8aa3e80cb4445834ae212ddcbd9"
+    },
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 50130,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/guarded-half-timbered-house-mobile_leaded.jpg-7f9381812e9a959cbe630137f36aa669.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/siege-workshop_leaded.jpg-5382bc2eb765bae50e07329f1e1c0b5f.ctex"
+        }
+      ],
+      "payload_bytes": 50130,
+      "sha256": "783f548f326b37488c4406b41d24dfed576e84c9f9936cd9707e6eaab8019d53"
+    },
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 64090,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/guarded-half-timbered-house-mobile_masonry.jpg-6393708c8e07a3a64f7c70807e073d9e.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/siege-workshop_masonry.jpg-e43149762b75609b66f84ddc35fb0e79.ctex"
+        }
+      ],
+      "payload_bytes": 64090,
+      "sha256": "ee064bb81fdf3ee026f09c68d688e76b571fd0cce8f48304c344a2917b63d241"
+    },
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 56896,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/guarded-half-timbered-house-mobile_oak.jpg-a0ff171bfadfd07d61309cbbe0b6a530.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/siege-workshop_oak.jpg-1fab5a60d660a3eb88e0864d9e5f5651.ctex"
+        }
+      ],
+      "payload_bytes": 56896,
+      "sha256": "c4a3d3254d4fb8fc16eb9b485513479d986a29f274275df8a2b3ee272433c50e"
+    },
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 290000,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/guarded-half-timbered-house-mobile_oak_normal.jpg-39f65eaddac14d0732f0aba628b1dd1d.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/siege-workshop_oak_normal.jpg-2af328a539455edc65430fd7ecdedb70.ctex"
+        }
+      ],
+      "payload_bytes": 290000,
+      "sha256": "50ad3cc72825e6c0d959ab555d084f6059e824e1f2940eff12c0199b3326ad01"
+    },
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 364924,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/guarded-half-timbered-house-mobile_tiles.jpg-f5fb26786ede0b7df7bf11340500d068.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/siege-workshop_tiles.jpg-cdd72f92849cee65e0c8d2903bfea631.ctex"
+        }
+      ],
+      "payload_bytes": 364924,
+      "sha256": "a94646391dde2918575f38195e9841ded28cebb5e679f5e92937ff062c870d12"
+    },
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 612602,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/guarded-half-timbered-house-mobile_tiles_normal.jpg-3dcac69fd09cc9a83a338e6012259021.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/siege-workshop_tiles_normal.jpg-3c55b379fb1b2fcd8f6eabcd270c2325.ctex"
+        }
+      ],
+      "payload_bytes": 612602,
+      "sha256": "c3ac10b7928375865821ee75e6f5d1a328ad22ad76dffb99d870180d9dbe9713"
+    },
+    {
+      "categories": {
+        "imported_ctex": 3
+      },
+      "duplicate_bytes": 66632,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/rider-cottage_oak.jpg-d8c1e5174e4c00d824c154b9143eac8a.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stable_oak.jpg-30e0ef8d75da37e0bdc5a4b41135513a.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/storehouse_oak.jpg-e8d597c4aeed935e771ca7d4289e7c30.ctex"
+        }
+      ],
+      "payload_bytes": 33316,
+      "sha256": "37f70df0a15374ddd86b42477345afa8fdd9bfcbf4d8ac456ee4a1e95c29a43d"
+    },
+    {
+      "categories": {
+        "imported_ctex": 3
+      },
+      "duplicate_bytes": 409448,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/rider-cottage_oak_normal.jpg-e16ba47ecff974ef43576fddaca070ba.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stable_oak_normal.jpg-9a757d7c8ee8d17001f9b5d7be4cd48c.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/storehouse_oak_normal.jpg-959b5e3c7d9990b23ea0c3607078fc99.ctex"
+        }
+      ],
+      "payload_bytes": 204724,
+      "sha256": "d45ba0fabfec2a3f9bff816c2ebc91296308fe16972cb576ed53f61021fe0d49"
+    },
+    {
+      "categories": {
+        "imported_ctex": 4
+      },
+      "duplicate_bytes": 28524,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/castle-keep-lod_ashlar.jpg-b09a8d35b2869583d87cd44ec8ce5ec4.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/desert-fortress-lod_ashlar.jpg-470f4d99d7bcd9615dc5771004108d60.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_ashlar.jpg-7cc0f8c5bd17abe0240d27d9f7721c4b.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_ashlar.jpg-53a97b08ea70ffe7bd26a96fcee2bbc7.ctex"
+        }
+      ],
+      "payload_bytes": 9508,
+      "sha256": "dc1887bfa3daae8b1abc3df04442d418899e5b2214e8c9a7afe8d5f9a83fa33f"
+    },
+    {
+      "categories": {
+        "imported_ctex": 4
+      },
+      "duplicate_bytes": 247218,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/castle-keep-lod_boards.jpg-0bb46d77bfc2dbc388125ead01d71dc2.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/desert-fortress-lod_boards.jpg-25b5c6baddb7469309810b6152be5538.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_boards.jpg-6aeca7ba178888ecfdbb0659544645ae.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_boards.jpg-c22147058f1e71a814fe4097d3b068e5.ctex"
+        }
+      ],
+      "payload_bytes": 82406,
+      "sha256": "2a51a6ea3bf16d0fc5c3670c5e8752ddf672e178c58005ba9a32c8c3d096879f"
+    },
+    {
+      "categories": {
+        "imported_ctex": 4
+      },
+      "duplicate_bytes": 970266,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/castle-keep-lod_boards_normal.jpg-775232a3b74269f51de033736a2baf69.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/desert-fortress-lod_boards_normal.jpg-024f348a6d76f8fdcbc05e9d3e7473f9.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_boards_normal.jpg-27ede5f94bfb36d896ba72ec94c966ce.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_boards_normal.jpg-cacaee1604c7adc7ca62ac29a8a0975d.ctex"
+        }
+      ],
+      "payload_bytes": 323422,
+      "sha256": "61c98973b7dcf5da7317b3a9daf12380ecf9c64c78e9beb67d38af7b5afd9ccd"
+    },
+    {
+      "categories": {
+        "imported_ctex": 3
+      },
+      "duplicate_bytes": 140292,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/castle-keep-lod_masonry.jpg-f61a72640c197959dbf7a869b99640c7.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_masonry.jpg-a8b2c59740101e59d0da9fd800ac7bff.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_masonry.jpg-5835529cd8580df8c65f5745381fa55b.ctex"
+        }
+      ],
+      "payload_bytes": 70146,
+      "sha256": "9afc508fe5ae41a298dd11336cec5c0c8f29636115086af01d7e280fb9268a5e"
+    },
+    {
+      "categories": {
+        "imported_ctex": 3
+      },
+      "duplicate_bytes": 437724,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/castle-keep-lod_slate.jpg-b82cd26ed6b829409968e5b12842eb52.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_slate.jpg-73114d5af5411c45eb9417b8200b53a8.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_slate.jpg-f296e2aaf07647b32f5594182c7d83cf.ctex"
+        }
+      ],
+      "payload_bytes": 218862,
+      "sha256": "b9deab9b2397ef8eec33a628b90524f85fa049000400af5ad9eaeaa080954732"
+    },
+    {
+      "categories": {
+        "imported_ctex": 3
+      },
+      "duplicate_bytes": 1216248,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/castle-keep-lod_slate_normal.jpg-0375a061ed7691b626fa808841c95204.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_slate_normal.jpg-e960bd93f81bdf26ac4caf6806db51dd.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_slate_normal.jpg-d97de46dcd50f1624ff86620020d35ab.ctex"
+        }
+      ],
+      "payload_bytes": 608124,
+      "sha256": "baf45cecfe0d7128e6b6490adeb471bc243f131b7574c70d1a172cdfb9ebd25f"
+    },
+    {
+      "categories": {
+        "imported_ctex": 4
+      },
+      "duplicate_bytes": 172470,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_earth.jpg-1af5cdb02907f339d3afed3cbeef48f0.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_earth_14.jpg-42ee7ad7dfd59b090a9d1fbe1fe7d297.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_earth.jpg-1b88f5234cbdde10620b1ab2c5c8211b.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_earth_14.jpg-055a8155e65e855c35f7496426d8f053.ctex"
+        }
+      ],
+      "payload_bytes": 57490,
+      "sha256": "352ddcb5baefca2af7205cfd9f327e33b0ba7e9fc3092e008d9c6b3727db622f"
+    },
+    {
+      "categories": {
+        "imported_ctex": 4
+      },
+      "duplicate_bytes": 473124,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_earth_normal.jpg-3f0b94b167b168fb028aeaaafa2e7430.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_earth_normal_15.jpg-466709de536ea108d22ebc477a8a045c.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_earth_normal.jpg-d78fce18a0b166de550286724482343c.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_earth_normal_15.jpg-035e182f0fa8d22a2fb25827f6cb23b0.ctex"
+        }
+      ],
+      "payload_bytes": 157708,
+      "sha256": "acce95fb538e31ca3e96510651dcdc724f31f84c68d83e13f261137dfe118ce6"
+    },
+    {
+      "categories": {
+        "imported_ctex": 4
+      },
+      "duplicate_bytes": 211284,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_grass.jpg-461218c3a7e8d97c4c28f3c53e34f8c4.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_grass_18.jpg-760745fd7f995437a1ba0e8c2cfc3431.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_grass.jpg-55c891d664541b10410b27dd7d993443.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_grass_18.jpg-8317fea6681201af568c09acc7514e08.ctex"
+        }
+      ],
+      "payload_bytes": 70428,
+      "sha256": "de5fd258aaf26dc859cf2cbfdc7300684c0916564e0fcf8e20f055ab94870ff1"
+    },
+    {
+      "categories": {
+        "imported_ctex": 4
+      },
+      "duplicate_bytes": 512130,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_grass_normal.jpg-5f8c46dac46952cb6cd0ca95e8950a40.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_grass_normal_19.jpg-4e7fdb914c6570caa372108ed6122022.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_grass_normal.jpg-9366eb917c86b37dfd7cb3d35b38c157.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_grass_normal_19.jpg-b8cfdacaafeb82cce0a31ae6c251807f.ctex"
+        }
+      ],
+      "payload_bytes": 170710,
+      "sha256": "e5794db919a6dcddabe7d6b304b7fd9fa2a7cf656ff804f3489ba357ddaa97df"
+    },
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 90870,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_planks.jpg-4619a34bdb79909dffbc75f4af49c18e.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_planks.jpg-b39e175ed5fae0b991bc3dcec5798d85.ctex"
+        }
+      ],
+      "payload_bytes": 90870,
+      "sha256": "5c27294ef0c12bfb87f13e55e97e4ca56b04339fe64f315310fe0103e25f92f1"
+    },
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 361012,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_planks_normal.jpg-06639e03196638499e76f305ccb43ded.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_planks_normal.jpg-41fe9e1fb2ab11323b3ba7e52a2d3787.ctex"
+        }
+      ],
+      "payload_bytes": 361012,
+      "sha256": "f8da36505efba6cc708068c177480786381bb7978af58858c8aa3777f1875f14"
+    },
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 190948,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_slate_20.jpg-7a4e415a7299e15597d6efb7a77ff449.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_slate_20.jpg-68ed2903638e6afbc3516d48e06a5c97.ctex"
+        }
+      ],
+      "payload_bytes": 190948,
+      "sha256": "7d724b9bec77ee3ea8c70137371214f8bd78e44bdb9677c5e71eae580328a57a"
+    },
+    {
+      "categories": {
+        "imported_ctex": 2
+      },
+      "duplicate_bytes": 586666,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_slate_normal_21.jpg-5d8903fbb4a669f5079354ff00a68a00.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_slate_normal_21.jpg-03b0d6290e0e74fdd41e6ac74454fc3c.ctex"
+        }
+      ],
+      "payload_bytes": 586666,
+      "sha256": "f136b088c1ab80dbb560b3717a5ee8da091ca031cbc3a5d9000dcc8d76de0a9a"
+    },
+    {
+      "categories": {
+        "imported_ctex": 4
+      },
+      "duplicate_bytes": 449700,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_tstone.jpg-58bd641bac069be698b9a8b222140da9.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_tstone_16.jpg-fe655a5aee4ebf72aa0651e09f15cc2e.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_tstone.jpg-92cd49ef093604e6e69e5aa00bc09eec.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_tstone_16.jpg-52c8c71c849d8be3b5e1f11eebccad04.ctex"
+        }
+      ],
+      "payload_bytes": 149900,
+      "sha256": "827d994114be3f7c52809fb628f92466e099908c0af372f723d7f76dd0ccb59d"
+    },
+    {
+      "categories": {
+        "imported_ctex": 4
+      },
+      "duplicate_bytes": 1239108,
+      "paths": [
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_tstone_normal.jpg-e1bf058404982c1a1d8d198216421f29.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-compound_tstone_normal_17.jpg-a8bf15e142c0d99e944701b9f764a10d.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_tstone_normal.jpg-3be9fd2b315e0124b910637920c83c6b.ctex"
+        },
+        {
+          "category": "imported_ctex",
+          "path": ".godot/imported/stone-keep-ensemble_tstone_normal_17.jpg-ad089e3beaefabc7b8926e1ed4845466.ctex"
+        }
+      ],
+      "payload_bytes": 413036,
+      "sha256": "73bb7d386deef17c2d4593c48b0e8e9fa4cf1f803687fd1d141adff5973ae4dc"
+    },
+    {
+      "categories": {
+        "other": 3
+      },
+      "duplicate_bytes": 6938,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_charter_planner.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_charter_planner.gdc"
+        },
+        {
+          "category": "other",
+          "path": "frontier_charter_planner.gdc"
+        }
+      ],
+      "payload_bytes": 3469,
+      "sha256": "992e31801d39b305190ee9641fafea36bff078d62c944be6f9e22a38deca97b4"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 5458,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_conquest_ai.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_conquest_ai.gdc"
+        }
+      ],
+      "payload_bytes": 5458,
+      "sha256": "f665b321ec110471bfda90c9397d1292049e7682e647ea02b3fc881d599ed9b0"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 16577,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_map_layout.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_map_layout.gdc"
+        }
+      ],
+      "payload_bytes": 16577,
+      "sha256": "74e4ebea2bd75b44e7942c398202f9fbd142f30794d6096948decd9363a1e567"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 24159,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_match_checkpoint.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_match_checkpoint.gdc"
+        }
+      ],
+      "payload_bytes": 24159,
+      "sha256": "6e2d0c8db73cb038199085e43670dac1805ee49eadd0e7d72fbfadca8dab4d30"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 16117,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_realm_ai.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_realm_ai.gdc"
+        }
+      ],
+      "payload_bytes": 16117,
+      "sha256": "0323d2277ce12017cb189a145c11e78ca79adc10770deeb56d108fb12f3a785c"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 615,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_realm_charter_easy_ai.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_realm_charter_easy_ai.gdc"
+        }
+      ],
+      "payload_bytes": 615,
+      "sha256": "fcfadd4e3b0dd9fe49e2082c6312d67ea7add22fc793666dfb62d3d0c45abf25"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 380,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_realm_charter_normal_conservative.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_realm_charter_normal_conservative.gdc"
+        }
+      ],
+      "payload_bytes": 380,
+      "sha256": "0790da112cfb20a67356b41d0a94734cfc8d1a6f080c170842e6c38f450972a1"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 2945,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_realm_easy_ai.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_realm_easy_ai.gdc"
+        }
+      ],
+      "payload_bytes": 2945,
+      "sha256": "e8c244dc6adc4f01e35b8de76c7338d72d01308c2bb2b1329ca2954632cdb42f"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 9325,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_realm_view_checkpoint.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_realm_view_checkpoint.gdc"
+        }
+      ],
+      "payload_bytes": 9325,
+      "sha256": "3bb269d37017c58ba74bf46bfb289e83dd46d189170a715b8d148f39544304f0"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 11556,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_session_checkpoint.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_session_checkpoint.gdc"
+        }
+      ],
+      "payload_bytes": 11556,
+      "sha256": "f71b024d8e04727806ac7416e18b8fb56b46357ed1e5a1500234273f443448b7"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 8688,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_team_ai.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_team_ai.gdc"
+        }
+      ],
+      "payload_bytes": 8688,
+      "sha256": "289240b492d757bf2f748516e95b01dfd0fdc590d56f54a152268f24a99915fc"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 45466,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_team_match.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_team_match.gdc"
+        }
+      ],
+      "payload_bytes": 45466,
+      "sha256": "1da9d897906f26facea95ad3bc3e340cd0b7df01b9db4284b18688d566b19d3c"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 2517,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_team_role_occupancy.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_team_role_occupancy.gdc"
+        }
+      ],
+      "payload_bytes": 2517,
+      "sha256": "bfe7f025941c87ba4cf8e9c51ec34ad6706051ef23f053993953cfa9118c8fa6"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 332,
+      "paths": [
+        {
+          "category": "other",
+          "path": "art/frontier_units/licenses/quaternius-ual2.txt"
+        },
+        {
+          "category": "other",
+          "path": "art/frontier_units/licenses/quaternius-ual.txt"
+        }
+      ],
+      "payload_bytes": 332,
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 2731,
+      "paths": [
+        {
+          "category": "other",
+          "path": "frontier_v13_high_marches_frontier_settlement_product_civic_atlas.gdc"
+        },
+        {
+          "category": "other",
+          "path": "frontier_v13_high_marches_product_civic_atlas.gdc"
+        }
+      ],
+      "payload_bytes": 2731,
+      "sha256": "04ef1dd51c23baee78eb6b6c9dfe91516ed85c484239b3840f6c90dd5e69bbaf"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 8905,
+      "paths": [
+        {
+          "category": "other",
+          "path": "frontier_v14_civic_forest_dense_shell.gdc"
+        },
+        {
+          "category": "other",
+          "path": "frontier_v15_civic_crossroads_forest_dense_shell.gdc"
+        }
+      ],
+      "payload_bytes": 8905,
+      "sha256": "309dee644e74ee1966c48ea4abc85d3313c0ddcb0aebcafe9cb0c2be39909d52"
+    }
+  ],
+  "all_exact_duplicate_payload_bytes": 12429893,
+  "all_logical_path_payloads_equal_by_dry_plan": true,
+  "all_original_payload_sha256_and_md5_verified": true,
+  "candidate_pack_written": false,
+  "categories": {
+    "imported_ctex": {
+      "bytes": 41182194,
+      "entries": 237
+    },
+    "other": {
+      "bytes": 23448373,
+      "entries": 1766
+    },
+    "raw_image_bytes": {
+      "bytes": 60195574,
+      "entries": 30
+    }
+  },
+  "directory_bytes": 186792,
+  "directory_original_sha256": "d85ae8a079796a59a02abb3fcf7fde87ceba1f4ecf9bb3144172811b8ff33d24",
+  "entry_count": 2033,
+  "notes": "Only imported .ctex identical physical bytes are planned; raw .bin/png/jpg/other entries remain independent. Different compressed representation of same source pixels or imported raw vs CTEX is not identical and cannot alias. No actual R96 repack/mount/browser.",
+  "original_bytes": 125028088,
+  "original_data_base": 112,
+  "original_directory_offset": 124841296,
+  "other_exact_duplicate_groups": [
+    {
+      "categories": {
+        "other": 3
+      },
+      "duplicate_bytes": 6938,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_charter_planner.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_charter_planner.gdc"
+        },
+        {
+          "category": "other",
+          "path": "frontier_charter_planner.gdc"
+        }
+      ],
+      "payload_bytes": 3469,
+      "sha256": "992e31801d39b305190ee9641fafea36bff078d62c944be6f9e22a38deca97b4"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 5458,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_conquest_ai.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_conquest_ai.gdc"
+        }
+      ],
+      "payload_bytes": 5458,
+      "sha256": "f665b321ec110471bfda90c9397d1292049e7682e647ea02b3fc881d599ed9b0"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 16577,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_map_layout.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_map_layout.gdc"
+        }
+      ],
+      "payload_bytes": 16577,
+      "sha256": "74e4ebea2bd75b44e7942c398202f9fbd142f30794d6096948decd9363a1e567"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 24159,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_match_checkpoint.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_match_checkpoint.gdc"
+        }
+      ],
+      "payload_bytes": 24159,
+      "sha256": "6e2d0c8db73cb038199085e43670dac1805ee49eadd0e7d72fbfadca8dab4d30"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 16117,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_realm_ai.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_realm_ai.gdc"
+        }
+      ],
+      "payload_bytes": 16117,
+      "sha256": "0323d2277ce12017cb189a145c11e78ca79adc10770deeb56d108fb12f3a785c"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 615,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_realm_charter_easy_ai.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_realm_charter_easy_ai.gdc"
+        }
+      ],
+      "payload_bytes": 615,
+      "sha256": "fcfadd4e3b0dd9fe49e2082c6312d67ea7add22fc793666dfb62d3d0c45abf25"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 380,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_realm_charter_normal_conservative.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_realm_charter_normal_conservative.gdc"
+        }
+      ],
+      "payload_bytes": 380,
+      "sha256": "0790da112cfb20a67356b41d0a94734cfc8d1a6f080c170842e6c38f450972a1"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 2945,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_realm_easy_ai.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_realm_easy_ai.gdc"
+        }
+      ],
+      "payload_bytes": 2945,
+      "sha256": "e8c244dc6adc4f01e35b8de76c7338d72d01308c2bb2b1329ca2954632cdb42f"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 9325,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_realm_view_checkpoint.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_realm_view_checkpoint.gdc"
+        }
+      ],
+      "payload_bytes": 9325,
+      "sha256": "3bb269d37017c58ba74bf46bfb289e83dd46d189170a715b8d148f39544304f0"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 11556,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_session_checkpoint.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_session_checkpoint.gdc"
+        }
+      ],
+      "payload_bytes": 11556,
+      "sha256": "f71b024d8e04727806ac7416e18b8fb56b46357ed1e5a1500234273f443448b7"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 8688,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_team_ai.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_team_ai.gdc"
+        }
+      ],
+      "payload_bytes": 8688,
+      "sha256": "289240b492d757bf2f748516e95b01dfd0fdc590d56f54a152268f24a99915fc"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 45466,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_team_match.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_team_match.gdc"
+        }
+      ],
+      "payload_bytes": 45466,
+      "sha256": "1da9d897906f26facea95ad3bc3e340cd0b7df01b9db4284b18688d566b19d3c"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 2517,
+      "paths": [
+        {
+          "category": "other",
+          "path": "r3_frozen/r3_frozen/frontier_team_role_occupancy.gdc"
+        },
+        {
+          "category": "other",
+          "path": "r3_frozen/frontier_team_role_occupancy.gdc"
+        }
+      ],
+      "payload_bytes": 2517,
+      "sha256": "bfe7f025941c87ba4cf8e9c51ec34ad6706051ef23f053993953cfa9118c8fa6"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 332,
+      "paths": [
+        {
+          "category": "other",
+          "path": "art/frontier_units/licenses/quaternius-ual2.txt"
+        },
+        {
+          "category": "other",
+          "path": "art/frontier_units/licenses/quaternius-ual.txt"
+        }
+      ],
+      "payload_bytes": 332,
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 2731,
+      "paths": [
+        {
+          "category": "other",
+          "path": "frontier_v13_high_marches_frontier_settlement_product_civic_atlas.gdc"
+        },
+        {
+          "category": "other",
+          "path": "frontier_v13_high_marches_product_civic_atlas.gdc"
+        }
+      ],
+      "payload_bytes": 2731,
+      "sha256": "04ef1dd51c23baee78eb6b6c9dfe91516ed85c484239b3840f6c90dd5e69bbaf"
+    },
+    {
+      "categories": {
+        "other": 2
+      },
+      "duplicate_bytes": 8905,
+      "paths": [
+        {
+          "category": "other",
+          "path": "frontier_v14_civic_forest_dense_shell.gdc"
+        },
+        {
+          "category": "other",
+          "path": "frontier_v15_civic_crossroads_forest_dense_shell.gdc"
+        }
+      ],
+      "payload_bytes": 8905,
+      "sha256": "309dee644e74ee1966c48ea4abc85d3313c0ddcb0aebcafe9cb0c2be39909d52"
+    }
+  ],
+  "planned_bytes": 112760472,
+  "planned_directory_offset": 112573680,
+  "planned_savings_bytes": 12267616,
+  "prior_r89_actual_native_mount_evidence": "2139d01e69f734c1589a6dfe16bf45a25eb167ed9325a106aeda6bdeed5420a8",
+  "public": false,
+  "raw_image_duplicate_groups": [],
+  "raw_image_exact_duplicate_group_count": 0,
+  "raw_image_exact_duplicate_payload_bytes": 0,
+  "schema": "vc-r97-r96-native-ctex-alias-dry-plan/1"
+}

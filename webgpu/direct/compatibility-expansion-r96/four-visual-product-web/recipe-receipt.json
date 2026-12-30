@@ -1,0 +1,24 @@
+{
+  "actual_existing_export_audit_corrected_and_sealed": true,
+  "actual_export_receipt_sha256": "49fb60df6b03da1c0fd280b7d5c39af19243428a57a4b0fae75ba1fed94e6a33",
+  "actual_initial_export_worker_hold_log_sha256": "41b82cd88c8da8bdbb9219f48ff4ba6b0c3ccd47624926199285adebfed90d44",
+  "actual_native_lifecycle_sha256": "181b5349d401e659677f7ae0081416fa5221eafc4dbf7adc45af2d56c690d0bc",
+  "actual_native_partial_sha256": "3eee0c2dc0af7dd55f2e97599e2563e1063f178014409009027286a29f3c15af",
+  "actual_pack_sha256": "3d1f63045d141a95422fe84a6e7205176a80414b30875579470a4a47bf3c310a",
+  "browser_by_preparer": false,
+  "files": {
+    "README.md": "ea856202f3fc1fba53134f64c69c8027f8a2450b9627b3f67658d538e3b4f30a",
+    "capture_once.py": "66c66c2c3c19072b1eb416b2f5fe7ef72f1f5869c125bad8c0637c87285fdc78",
+    "host.template.mjs": "926bc86366a4335261fa6961b9d4f4a53b2313d3cf111551e9ce1476c308be54",
+    "native-only-boot.template.mjs": "17043e3d975a03ff58c78d4f3cba5898d95b3f1b53c6d5894ff76f279ca2e3f6",
+    "proof_r94_art_clarity.gd": "855a45205dbdf24d89c8ee6005533a3499deb0fe9c908764723208f3a28aa04f",
+    "r65-frame-attest.mjs": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf",
+    "recipe.py": "f07c91ac0de7f32b3ad067dead76091777661f89c606317738832e201bd05353",
+    "wait-current-four-native-aim-r90.mjs": "c792376766e18e9654871b68860130ceb985984c302d6a577550a72c680ff26c"
+  },
+  "joint_native_fixture_pass": false,
+  "new_export_by_preparer": false,
+  "push": false,
+  "schema": "vc-r96-native-visual-product-private-web-recipe/1",
+  "source_receipt_sha256": "cef5c3807839a4e8a39121a8e34f5a3f67d604bde2dd9b44248b2442c6b620e9"
+}

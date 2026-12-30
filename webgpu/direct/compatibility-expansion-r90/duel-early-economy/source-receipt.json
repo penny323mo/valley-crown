@@ -1,0 +1,40 @@
+{
+  "schema": "vc-r90-duel-concurrent-growth-source/1",
+  "source_only": true,
+  "runtime_tested": false,
+  "previous_actual_native_receipt_sha256": "4a9c4ab189432b9d09750f81c342068a8088c8750d4428a5c5defc4f6f6e1094",
+  "previous_actual_native_log_sha256": "df3e8e4d5f8ac87c3237c6091dcdbb329c8290d326f70db41d0a265a2ad772fb",
+  "previous_actual_result": {
+    "winner": 1,
+    "reason": "keeps",
+    "tick": 2300,
+    "max_workers": 8,
+    "accepted_new_employment": 3,
+    "extra_paid_hire": 0,
+    "extra_paid_house": 0,
+    "skip_reasons": "not recorded; cannot retrospectively disaggregate"
+  },
+  "input_pins": {
+    "frontier_r88_duel_growth_ai.gd": "24c8fca4913eb569f30ab7eeeff6b44103c54f2c7a99db7b05fd38de4cb1e282",
+    "frontier_r88_duel_growth_policy.gd": "9a80fdc0a114553b1e8b44f3dad495e246ebc05e4547a74ff39edea3ee43a285",
+    "frontier_r88_duel_growth_entry.gd": "3b101d0e902b1b7b4051f833c538fc7a59231c3a02ca76b513a536c14b0aecd7",
+    "frontier_r62_duel_art_scope.gd": "a196224bc2b1161a6f17d535538abdf8d30ba4d40900b529137f095bd6ac7046",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_team_match.gd": "805bd2aeb7d4c8fb9006958a02633180d51d436ea380552487103ea89ea7ac5f"
+  },
+  "output_pins": {
+    "frontier_r62_duel_art_scope.gd": "e8be494b9b6167164da20a1d802f0726ab928c11acf56646a169fd4404a1da1f",
+    "frontier_r90_duel_growth_ai.gd": "34511e6ed9fee1e966ba68780cad58c88c8688a872a7bfb5558951b70ed892e6",
+    "frontier_r90_duel_growth_entry.gd": "3b101d0e902b1b7b4051f833c538fc7a59231c3a02ca76b513a536c14b0aecd7",
+    "frontier_r90_duel_growth_policy.gd": "de6b88e6d006732b531366f5b82e5404de7155613afdd6a84e25c1b2b17ea55b",
+    "proof_r90_duel_concurrent_paid_growth.gd": "dfb25638010ac4d65ae3e2467e011cebda13881c37957fc2805ab6c3874b17a0"
+  },
+  "future_scope": {
+    "profile": "vc-r90-crossroads-duel-concurrent-paid-growth-native/1",
+    "kind": "vc-r90-exact-duel-concurrent-paid-economy/1",
+    "preset": "crossroads_timber_duel_2p_private_r90_growth_v1"
+  },
+  "change": "<=2 paid AgeI opening hires when existing actual home barracks, 2+ defenders, genuine work capacity and sufficient full financial reserve; parent policy always runs; bounded actual reject telemetry",
+  "fixture": "one future distinct natural scenario; genuine paid native opening hire plus real deposit signal, not current proof",
+  "admission": "Source only HOLD parser and natural scenario not run."
+}

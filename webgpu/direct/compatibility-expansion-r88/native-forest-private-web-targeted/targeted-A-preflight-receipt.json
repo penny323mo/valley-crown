@@ -1,0 +1,167 @@
+{
+  "actual_A_after_tick": 50,
+  "actual_A_before_tick": 35,
+  "actual_A_receipt_sha256": "ec57ec5cf3bd8fbb6f693121118b874de23c8b7e30d3fc8e14f27d074dd5863d",
+  "actual_A_screenshot_sha256": "970206f6e075d77ccff21430241ac6652c576ac78bdb1fe2f3e939a9292ebde2",
+  "actual_B_browser": false,
+  "actual_target_before_after_equal": true,
+  "files": {
+    "capture_once.py": "24ada3593d33b60eadc1450b74abf1bfc712ed598507099e1ce49a218f2c3f4d",
+    "crop_witness_pair.py": "fe1794cb56f4e53577a1deb90463c58be7d0124b9b237c0cf060271848df9303"
+  },
+  "global_current_stock_equal": false,
+  "other_changed_stocks": [
+    {
+      "after_left": 132,
+      "before_left": 140,
+      "id": 4,
+      "overlaps_target_context": false,
+      "projected_padded_context_box": [
+        390,
+        -75,
+        630,
+        183
+      ]
+    },
+    {
+      "after_left": 132,
+      "before_left": 140,
+      "camera_near": 0.0500000007450581,
+      "fully_depth_clipped": true,
+      "id": 14,
+      "overlaps_target_context": false,
+      "projected_depth_range": [
+        -18.919995296,
+        -9.858725512
+      ]
+    }
+  ],
+  "same_actual_camera_and_canvas": true,
+  "same_actual_model": true,
+  "schema": "vc-r88-target-local-actual-A-bracket-correction/1",
+  "scope": "target current static stock identity, not global/tick equality; no pixel quality claim",
+  "target_context_box": [
+    273,
+    219,
+    513,
+    477
+  ],
+  "target_current_stock_mask": {
+    "cell": [
+      60,
+      1
+    ],
+    "cells": [
+      [
+        58,
+        -1
+      ],
+      [
+        58,
+        0
+      ],
+      [
+        58,
+        1
+      ],
+      [
+        58,
+        2
+      ],
+      [
+        58,
+        3
+      ],
+      [
+        59,
+        -1
+      ],
+      [
+        59,
+        0
+      ],
+      [
+        59,
+        1
+      ],
+      [
+        59,
+        2
+      ],
+      [
+        59,
+        3
+      ],
+      [
+        60,
+        -1
+      ],
+      [
+        60,
+        0
+      ],
+      [
+        60,
+        1
+      ],
+      [
+        60,
+        2
+      ],
+      [
+        60,
+        3
+      ],
+      [
+        61,
+        -1
+      ],
+      [
+        61,
+        0
+      ],
+      [
+        61,
+        1
+      ],
+      [
+        61,
+        2
+      ],
+      [
+        61,
+        3
+      ],
+      [
+        62,
+        -1
+      ],
+      [
+        62,
+        0
+      ],
+      [
+        62,
+        1
+      ],
+      [
+        62,
+        2
+      ],
+      [
+        62,
+        3
+      ]
+    ],
+    "id": 1,
+    "kind": 1,
+    "left": 132,
+    "owner": 0,
+    "world": [
+      51,
+      0,
+      0.850000023841858
+    ]
+  },
+  "target_stock_id": 1
+}

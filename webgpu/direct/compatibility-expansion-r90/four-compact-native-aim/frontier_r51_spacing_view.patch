@@ -1,0 +1,40 @@
+--- frontier_r51_spacing_view.gd
++++ frontier_r51_spacing_view.gd
+@@ -26,6 +26,8 @@
+ var r53_landscape_attempted:=false
+ const R86TacticalCamera=preload("res://frontier_r86_tactical_camera.gd")
+ var r86_tactical_camera_receipt:Dictionary={}
++const R90CompactAim=preload("res://frontier_r90_native_compact_aim.gd")
++var r90_compact_aim=R90CompactAim.new()
+ var title_new:Button
+ var session_seed:=1
+ var spacing_render_bridge
+@@ -55,6 +57,7 @@
+ func preview_worker_tap_scope()->bool:return exact_open_pad_fallback_active()
+ 
+ func _show_lab_menu():
++	r90_compact_aim.reset()
+ 	r86_tactical_camera_receipt.clear()
+ 	if spacing_render_bridge!=null:spacing_render_bridge._restore("native_title_requested")
+ 	_r53_release_landscape()
+@@ -158,6 +161,7 @@
+ 		result["native_hd"]=r70_native_hd_receipt()
+ 		result["native_architecture_hd"]=r82_native_architecture.receipt(self)
+ 		result["native_worker_detail"]=r83_worker_detail.receipt(self)
++		result["actual_native_direct_touch_trace"]=r90_compact_aim.receipt()
+ 		result["native_hud"]=r70_native_hud_receipt()
+ 		result["native_detailed_keep"]=r78_detailed_keep_receipt()
+ 		result["native_environment"]=r82_native_environment_receipt()
+@@ -222,6 +226,12 @@
+ 	r82_environment.refresh(self)
+ 	r82_native_architecture.tick(self)
+ 	r83_worker_detail.tick(self)
++	r90_compact_aim.tick(self)
++
++func _unhandled_input(event:InputEvent):
++	var row:Dictionary=r90_compact_aim.before_touch(self,event)
++	super._unhandled_input(event)
++	r90_compact_aim.after_touch(self,row)
+ 
+ func r78_detailed_keep_receipt()->Dictionary:return r78_detailed_keep.receipt(self)
+ func r82_native_environment_receipt()->Dictionary:return r82_environment.receipt(self)

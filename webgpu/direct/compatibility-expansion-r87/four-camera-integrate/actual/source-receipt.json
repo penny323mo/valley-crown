@@ -1,0 +1,38 @@
+{
+  "actual_native_fixture_receipt_sha256": "66a7f07944313157163c9c046d6a9d29e5670d7b1f86fe9d210460bd7a7600f7",
+  "actual_native_runtime_camera_pass": true,
+  "actual_settled_hud_raster_binding_verified": false,
+  "base_r86_actual_worker_receipt_sha256": "c1d3e0eb13fb33f4879c2e4d8a7fdc56708d1f86b28cdeb64f62e6ad6f02afcf",
+  "base_r86_source_receipt_sha256": "c350bda321efb56e303826a7668334e0f02837c67e5e39f4bdd6530d5abd774a",
+  "base_unchanged": true,
+  "browser": false,
+  "check_only_pass": true,
+  "delta": {
+    "frontier_r51_spacing_view.gd": {
+      "after": "8345a698e8c035904a002be149b70a898ac1cbe0397870a1875fa18035efc0b2",
+      "before": "15330c9ee6626dd5b865b3ff057a3b8a1c8eb1438b2eab06b16ec24504bb5a90"
+    },
+    "frontier_r86_tactical_camera.gd": {
+      "after": "407bc9328a6e009029c36c35715289f456187293bbbbeb114ae6e66c19c5870e"
+    }
+  },
+  "deploy": false,
+  "export": false,
+  "full": [
+    2650,
+    "ec8a5524e66817a2546236842f30f2c01287fd5f0651ce338030294e2c21d9cb"
+  ],
+  "imports": [
+    538,
+    "12cdb97548998af8d7be17e3afb1cb08bee751beeba57dd85c975786a497bbeb"
+  ],
+  "native_authored_forest_admitted": false,
+  "old_photo_canopy_fallback": true,
+  "push": false,
+  "schema": "vc-r87-four-tactical-camera-worker-source/1",
+  "source": [
+    2035,
+    "bc9bbbe77a7ffc1f5639636505d417771858ddae72f6ab0775e6c8e0f5523e1b"
+  ],
+  "worker_helper_unchanged": "721f34a75f9d4739c88c8e57fb04d38b313590f842fd0730737c96c5b262ed9e"
+}

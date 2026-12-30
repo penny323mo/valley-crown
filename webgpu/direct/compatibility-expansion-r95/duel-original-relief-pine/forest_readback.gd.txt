@@ -1,0 +1,23 @@
+# Read-only evidence from the actual native current photo mesh. Never mounted
+# or refreshed here; compact aim publication and native gates stay unchanged.
+func r95_current_photo_groves()->Array:
+	var result:Array=[]
+	if not DuelScope.active_view(self):return result
+	var vp:Rect2=get_viewport().get_visible_rect()
+	for id:int in sim.players[seat].stocks:
+		if id<0 or id>=sim.stock.size() or not resource_views.has(id):continue
+		var pile:Dictionary=sim.stock[id]
+		if pile.kind!=1 or pile.source>=0 or pile.left<=0 or pile.owner!=seat or not sim.map.stock_mask.has(pile.pos):continue
+		if not sim.map.stock_mask[pile.pos].all(func(q):return visible_now(q) and sim._visible(seat,q)):continue
+		for piece:Node in resource_views[id]:
+			var mi:=piece as MeshInstance3D
+			if mi==null or not mi.is_visible_in_tree() or not mi.has_meta("belt_photo_mesh") or not mi.has_meta("belt_original_mesh") or mi.mesh!=mi.get_meta("belt_photo_mesh") or mi.material_override!=null:continue
+			if camera.is_position_behind(mi.global_position) or not vp.has_point(camera.unproject_position(mi.global_position)):continue
+			var sizes:Array=[]
+			for slot:int in mi.mesh.get_surface_count():
+				var mat:=mi.get_active_material(slot) as StandardMaterial3D
+				if mat==null or mat.albedo_texture==null:continue
+				var tex:Texture2D=mat.albedo_texture
+				sizes.append({"slot":slot,"pixels":[tex.get_width(),tex.get_height()],"actual_image_texture":tex is ImageTexture,"texture_filter":int(mat.texture_filter)})
+			result.append({"id":id,"actual_existing_native_photo_mesh":true,"actual_current_bound_surface_dimensions":sizes})
+	return result

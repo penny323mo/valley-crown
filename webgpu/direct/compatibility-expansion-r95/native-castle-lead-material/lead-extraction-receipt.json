@@ -1,0 +1,52 @@
+{
+  "sourceGLBsha256": "e28e3d31fd547cafc484e453d384f30554d82c55bd98535308b4c844ac8411e0",
+  "originalSource": "https://tevy.dev/models/castle-keep/v2/lod0.glb",
+  "license": "CC0-1.0",
+  "sourcePage": "https://tevy.dev/models/castle-keep",
+  "materialName": "lead",
+  "decoderLicense": "MIT",
+  "rows": [
+    {
+      "role": "diff",
+      "file": "tevy-castle-lead-lod0-diff-256.png.bin",
+      "sourceImageName": "lead_color",
+      "originalKtx2Bytes": 9793,
+      "originalKtx2Sha256": "0830ef71b7ea5ca1d5044b266052e32a3afe304babaf7997bd9f5b7e6f6204e4",
+      "decodedRGBAsha256": "47dede8e8407354d0da2f6729dd94226b26c5a48c190e697e94dec412b3513bd",
+      "pngSha256": "bda7221655e3165a74bbb2c55b6a571cdb8627e6f5090be4aacff680b878e584",
+      "bytes": 14153,
+      "width": 256,
+      "height": 256,
+      "decoderOnly": true,
+      "noUpscaling": true
+    },
+    {
+      "role": "normal",
+      "file": "tevy-castle-lead-lod0-normal-256.png.bin",
+      "sourceImageName": "lead_normal",
+      "originalKtx2Bytes": 46555,
+      "originalKtx2Sha256": "c9953bd5f7f630d935a36321ad0e76982e158ab940a36045a5ab3d6e381a2437",
+      "decodedRGBAsha256": "162c3834f9037d91115125dcb3c050d4191f0f2cb06d567dcc2fa1eb99562e3a",
+      "pngSha256": "caf7fb55f9716b2ac3d1653f20336bffd7fbc89f3e35fe14f0d0749ed0c1684f",
+      "bytes": 42203,
+      "width": 256,
+      "height": 256,
+      "decoderOnly": true,
+      "noUpscaling": true
+    },
+    {
+      "role": "arm",
+      "file": "tevy-castle-lead-lod0-arm-256.png.bin",
+      "sourceImageName": "lead_orm",
+      "originalKtx2Bytes": 30695,
+      "originalKtx2Sha256": "b9a28c9d6836aa7a079440b589e7addde7bf46d718866a695a2b378c50082980",
+      "decodedRGBAsha256": "ae773eb4fca58a034dd9c3268683ecf76dcc7e2ecad4b003dde88f578e23787b",
+      "pngSha256": "d091f953bd05d916fe52d19b6c50d52e2f85f67faba69afe8e5383140c02ed85",
+      "bytes": 54495,
+      "width": 256,
+      "height": 256,
+      "decoderOnly": true,
+      "noUpscaling": true
+    }
+  ]
+}

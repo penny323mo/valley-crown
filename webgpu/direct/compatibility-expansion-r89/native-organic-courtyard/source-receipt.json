@@ -1,0 +1,35 @@
+{
+  "actual_prior_r87_duel_screenshot_sha256": "0844eadc467fe9c8bf37896aa190a724947638950051cb016306c4815216588c",
+  "actual_raster": false,
+  "actual_runtime": false,
+  "browser": false,
+  "export": false,
+  "no_gameplay_or_query_change": true,
+  "no_new_asset_or_upscale": true,
+  "push": false,
+  "routes": {
+    "duel": {
+      "exact_base": {
+        "frontier_r62_duel_art_view.gd": "c17092fc28b4b3fb9173d4b0b027f5142b58a6337164aa986b4e50c4e27517d8",
+        "frontier_r62_duel_district_contact.gd": "3c223174415d3216f0c66d8bf89ddc91ad78ef6c2d9f9eba0b37a9571c0f60ff"
+      },
+      "exact_output": {
+        "frontier_r62_duel_art_view.gd": "d71a9a8a825a7bcfe26cb7cd58bc370ca824ced4d7a823ec8d223b1759ee26c7",
+        "frontier_r62_duel_district_contact.gd": "250adb55ca1f723c51775675353885bb8b8cb83cbef42ae772729a99949208d7"
+      }
+    },
+    "four": {
+      "exact_base": {
+        "frontier_r51_spacing_view.gd": "8345a698e8c035904a002be149b70a898ac1cbe0397870a1875fa18035efc0b2",
+        "frontier_r53_spacing_district_contact.gd": "de86eccc600e1180f71e006a0917ac6e82a8e74484400d37507c10b1ff285190"
+      },
+      "exact_output": {
+        "frontier_r51_spacing_view.gd": "5ee892950e613240867012ac17bd7973748b35b76035ade6afc7d50f7b0a7c7d",
+        "frontier_r53_spacing_district_contact.gd": "8f45fb89090f84487786e7f6e994415c732c088b6f1dae463608c1e23d7a9c8b"
+      }
+    }
+  },
+  "schema": "vc-r89-native-organic-courtyard-source-only/1",
+  "shared_helper_sha256": "e26f833a8eb08c88f6db00d3f22bed3519b42b06f09a48add68c0360c0b34421",
+  "source_only": true
+}

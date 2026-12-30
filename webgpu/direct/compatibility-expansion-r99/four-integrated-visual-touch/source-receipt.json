@@ -1,0 +1,218 @@
+{
+  "actual_base_bytes_verified": true,
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_import": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "additional_asset_files": 12,
+  "additional_lod0_or_character_assets": 0,
+  "base": {
+    "full": [
+      2680,
+      "4239efd48bfd401380ce759a72d6afcc9af06b5280c790632ff4975c33d294f8"
+    ],
+    "import": [
+      542,
+      "90aeee31e60fd1c9fc3d9546ff4855cedac327974aebc1e972b321cf25b56402"
+    ],
+    "source": [
+      2061,
+      "8b7cfe434b15d41faa5a2da3a2f9787778f1ff3568a737723b0319a16977be03"
+    ]
+  },
+  "exact_changes": {
+    "art/native-r96-forest/LEAF-MIP-PROVENANCE.json": {
+      "after": "1e952be426155bb40d3813bd8ec269c89b8d9c41e2af8a8b59b1b6ba7252c637",
+      "before": null,
+      "bytes": 11910,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/tmp/vc-r97-prep/four-mature-woodland-integration/art/native-r96-forest/LEAF-MIP-PROVENANCE.json"
+    },
+    "art/native-r96-forest/TEVY-CC0-SOURCE-CREDITS.json": {
+      "after": "eae07c883f5d578a6fc044a70e4e5191693a0961b92cbf3bd9ff4c590d6bc71a",
+      "before": null,
+      "bytes": 19512,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/tmp/vc-r97-prep/four-mature-woodland-integration/art/native-r96-forest/TEVY-CC0-SOURCE-CREDITS.json"
+    },
+    "art/native-r96-forest/beech-leaf-rgba8-full-mips.bin": {
+      "after": "7635f2cf5abe278708b4a87b01577588c1488806a7a452c48b265a52eaca7da5",
+      "before": null,
+      "bytes": 1398100,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/tmp/vc-r97-prep/four-mature-woodland-integration/art/native-r96-forest/beech-leaf-rgba8-full-mips.bin"
+    },
+    "art/native-r96-forest/european-beech-CC0.json": {
+      "after": "169703434cb2784e44de5a85b1476db350e038ba29cb8346a97fb33d905a9227",
+      "before": null,
+      "bytes": 2355,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/tmp/vc-r97-prep/four-mature-woodland-integration/art/native-r96-forest/european-beech-CC0.json"
+    },
+    "art/native-r96-forest/european-beech-CONVERSION-RECEIPT.json": {
+      "after": "e25779c026ccb035c08fe7487723714a35aa90952404cab674434b4969cd60c2",
+      "before": null,
+      "bytes": 5008,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/tmp/vc-r97-prep/four-mature-woodland-integration/art/native-r96-forest/european-beech-CONVERSION-RECEIPT.json"
+    },
+    "art/native-r96-forest/norway-spruce-CONVERSION-RECEIPT.json": {
+      "after": "84826564ed8d4ed4c1d49a8e673365cf85d50142d00a87a7b3b6727ee7537f74",
+      "before": null,
+      "bytes": 4861,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/tmp/vc-r97-prep/four-mature-woodland-integration/art/native-r96-forest/norway-spruce-CONVERSION-RECEIPT.json"
+    },
+    "art/native-r96-forest/pine-leaf-rgba8-full-mips.bin": {
+      "after": "83857c42ea45b05839905c33272305342774ec4d03dd86fbb96f764eaf580f04",
+      "before": null,
+      "bytes": 5592404,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/tmp/vc-r97-prep/four-mature-woodland-integration/art/native-r96-forest/pine-leaf-rgba8-full-mips.bin"
+    },
+    "art/native-r96-forest/scots-pine-CONVERSION-RECEIPT.json": {
+      "after": "61408a40ad81ba70ad0ffcaf29283e2685749e772c960cf53f617bc02c200949",
+      "before": null,
+      "bytes": 5569,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/tmp/vc-r97-prep/four-mature-woodland-integration/art/native-r96-forest/scots-pine-CONVERSION-RECEIPT.json"
+    },
+    "art/native-r96-forest/spruce-leaf-rgba8-full-mips.bin": {
+      "after": "2d64a6eb61af28616e9b0b0f78f6789d411716f8cff343f0ae9e7fb0b5d37822",
+      "before": null,
+      "bytes": 5592404,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/tmp/vc-r97-prep/four-mature-woodland-integration/art/native-r96-forest/spruce-leaf-rgba8-full-mips.bin"
+    },
+    "art/native-r96-forest/tevy-european-beech-lod2-standard.glb": {
+      "after": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+      "before": null,
+      "bytes": 829176,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/tmp/vc-r97-prep/four-mature-woodland-integration/art/native-r96-forest/tevy-european-beech-lod2-standard.glb"
+    },
+    "art/native-r96-forest/tevy-norway-spruce-lod1-standard.glb": {
+      "after": "2db9348a0eedf550fe8ed60bda8eeb54f40a048a13cff61ae682fed63fb2fbcd",
+      "before": null,
+      "bytes": 3334420,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/tmp/vc-r97-prep/four-mature-woodland-integration/art/native-r96-forest/tevy-norway-spruce-lod1-standard.glb"
+    },
+    "art/native-r96-forest/tevy-scots-pine-lod1-standard.glb": {
+      "after": "db1f0e6a2e9dd04f37887f444aa2f94a7f815ac7da3230914f32bcb0ab5e6b07",
+      "before": null,
+      "bytes": 3579536,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/tmp/vc-r97-prep/four-mature-woodland-integration/art/native-r96-forest/tevy-scots-pine-lod1-standard.glb"
+    },
+    "export_presets.cfg": {
+      "after": "447f709ae12cbad8272d2929b28acbbb64d27af5cc7865e80613f42c2d33f5ef",
+      "before": "9be62f8bee3f23b2d40db463f6f58058cc4b8ef576d85b2685752bf8190b0c84",
+      "bytes": 3038,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/tmp/vc-r97-prep/four-mature-woodland-integration/export_presets.cfg"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "ba5b59d37000e1c6485e43736ec18f2b3056428c06a4346ad5e3881dffef3fe8",
+      "before": "1e0d1232b2f5eb2d6f3127aab393b731d6e51c3c217d51ee20a61cd2e4ee7493",
+      "bytes": 28283,
+      "lane": "R98 strict touch + independent R97 passive portrait readback",
+      "source": "/tmp/vc-r99-prep/four-integrated-visual-touch/merged/frontier_r51_spacing_view.gd"
+    },
+    "frontier_r66_command_art_hud.gd": {
+      "after": "2a536e88aa36662af33894b3b8862d7f2197b629371b53f0e9806eedd968cebe",
+      "before": "7c825214d5bb28c98e0958726e79f3b1f1beb2f0d77a4bcffb9f993570a14da6",
+      "bytes": 17707,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/workspace/scratch/539b1a9434de/vc-r97-native-hud-art/overlay/frontier_r66_command_art_hud.gd"
+    },
+    "frontier_r70_native_battle_hud_layout.gd": {
+      "after": "ebf6a7cdc541817eefad7c05ac25e7d38ac6746f3314c3180ec28c7cf097505d",
+      "before": "23285197f3a05fc539758160f4e88068e1a753bd1374a23f126b717de82437a7",
+      "bytes": 21309,
+      "lane": "R97 private mature woodland/HUD",
+      "source": "/workspace/scratch/539b1a9434de/vc-r97-native-hud-art/overlay/frontier_r70_native_battle_hud_layout.gd"
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "after": "d3f65367479784c227c7db88688cbacd01ba162223ec08f966abba11d374bc72",
+      "before": "cfc351aba8f7f3d15f8bc2d0af492bd324b96af516da5c8a41b0f9d8cf6360a1",
+      "bytes": 11178,
+      "lane": "R98 coherent landscape",
+      "source": "/workspace/scratch/539b1a9434de/vc-r98-native-composed-landscape-prep/frontier_r70_native_four_hd.gd"
+    },
+    "frontier_r82_native_environment.gd": {
+      "after": "cb4c6372e87346ee80c40a9d55bcc848420cd1e8d0e93d19de01ae029d45d56c",
+      "before": "3d8770413a5359adf9ef7553ab330601bcc64cbe1dca9afc137bf37a12444a0d",
+      "bytes": 19709,
+      "lane": "R97 private mature forest + exact R98 ground-only",
+      "source": "/tmp/vc-r99-prep/four-integrated-visual-touch/merged/frontier_r82_native_environment.gd"
+    },
+    "frontier_r89_native_courtyard.gd": {
+      "after": "665c5eb9576b2cf7f799a5b04e4166893ec80d352f22a0a348ba4c5158c119a0",
+      "before": "8bbc4ccb8d5800bdc28dd31be47291fd4a1fcafbec3b59c0def3de1a9b999fe7",
+      "bytes": 6856,
+      "lane": "R98 coherent landscape",
+      "source": "/workspace/scratch/539b1a9434de/vc-r98-native-composed-landscape-prep/frontier_r89_native_courtyard.gd"
+    },
+    "frontier_team_view.gd": {
+      "after": "be0ffbee9a4c97cb3cf1c1b240fa6a857f785e8651ed26e0150637f88ade065b",
+      "before": "06ebd900a3e4ac15648b9fae231888cfba311574cd86612878b559d5c44aa3fa",
+      "bytes": 295874,
+      "lane": "R97 HUD + R98 strict initial physical touch",
+      "source": "/tmp/vc-r98-prep/four-first-touch-strict-actor/frontier_team_view.gd"
+    },
+    "frontier_v14_civic_product_district_ground.gdshader": {
+      "after": "4ad35ab3fc02696f06efa767ff80205e6ebe05f8ad49b7220bffea86b4b49320",
+      "before": "c7ce2fdb6a5414bebdfa2238850ea4ca3ca7c1a2da49879976f54dd4afaffa15",
+      "bytes": 43467,
+      "lane": "R98 coherent landscape",
+      "source": "/workspace/scratch/539b1a9434de/vc-r98-native-composed-landscape-prep/frontier_v14_civic_product_district_ground.gdshader"
+    },
+    "frontier_v14_civic_product_ground.gdshader": {
+      "after": "31042bc3a7039c7075cddd59f11827a8719b230524316cff1c7a60b285057e17",
+      "before": "30dd50c18751c8f3650874fac56c3fc0883109faf27aed82d3a98fc9c92cdd33",
+      "bytes": 37527,
+      "lane": "R98 coherent landscape",
+      "source": "/workspace/scratch/539b1a9434de/vc-r98-native-composed-landscape-prep/frontier_v14_civic_product_ground.gdshader"
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "after": "f486cdc68e8ad508a529a4920572deb9cade9d3f3dcb198be5fc6e4844920a74",
+      "before": "9c0254640dd202ad2be9d65cfca917a7ec32f6a1603db7d30d3258bc5eea05fa",
+      "bytes": 44926,
+      "lane": "R98 coherent landscape",
+      "source": "/workspace/scratch/539b1a9434de/vc-r98-native-composed-landscape-prep/frontier_v19_timber_gate_forecourt_ground.gdshader"
+    }
+  },
+  "forest_quality_admitted": false,
+  "input_receipts_and_ledgers": {
+    "/tmp/vc-r97-prep/four-forest-hud-combined/SHA256SUMS": "85e6a208c256e0ed82526bbc2d361bc6a2067d7f5152976281f68aff4b6b0307",
+    "/tmp/vc-r97-prep/four-forest-hud-combined/source-receipt.json": "24328e5c7e2640a01ba8c059abc456a6eccfea1abaa105772b32f8ac9a4c927a",
+    "/tmp/vc-r97-prep/native-portrait-readback/source-receipt.json": "2dce0d1eec61713d6928c2e953b487647a56795ed9f38557fd6d21633b1d86e9",
+    "/tmp/vc-r98-prep/four-first-touch-strict-actor/SHA256SUMS": "9963796531a0a238f1d7b1be5b365a0dac9c649ce0529f0010b29bf14cded7ae",
+    "/tmp/vc-r98-prep/four-first-touch-strict-actor/source-receipt.json": "ecafd9eb4315063ca3a4ebd1cb206b5c7fe072f34f89579c276958129d895950",
+    "/workspace/scratch/539b1a9434de/vc-r96-four-visual-product-source/source-receipt.json": "cef5c3807839a4e8a39121a8e34f5a3f67d604bde2dd9b44248b2442c6b620e9",
+    "/workspace/scratch/539b1a9434de/vc-r98-native-composed-landscape-prep/source-receipt.json": "d26853060054c4c854fc4bd3fc9602838d12dfb0e17693ba68055d1ac185c133"
+  },
+  "predicted_pre_import": {
+    "full": [
+      2692,
+      "15137a7dc8cb4b2164959fdf8380f08348b50a8274adcb76ec2e06f477213bf5"
+    ],
+    "import": [
+      542,
+      "90aeee31e60fd1c9fc3d9546ff4855cedac327974aebc1e972b321cf25b56402"
+    ],
+    "source": [
+      2073,
+      "b251b218a58f000f4d8cf02f91ce0dc51ba0c2d23a8cf6bb25529c0f150d8ca1"
+    ]
+  },
+  "private": true,
+  "public": false,
+  "schema": "vc-r99-four-private-integrated-landscape-forest-hud-touch-source/1",
+  "two_intended_overlaps_merged_by_exact_inverse_assertions": [
+    "frontier_r82_native_environment.gd",
+    "frontier_r51_spacing_view.gd"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "real native screenshots, same viewport and exact screen crop boxes, intentional camera zoom/actor material/dense fallback changed; not a fixed world-scale asset-only comparison; no phone or optional GPU claim",
+  "screens": [
+    {
+      "source_sha256": "2df7b2c3ec2225fdcfcc5307f5e690c98da4ae5b9147e4c16f8b8ccfc726f2fe",
+      "crop_sha256": "073214229360f35075798ae28817b42458caa172e3e615313924503bb9675df8",
+      "crop": "actual-r83-before-four-camera-worker-crop.png",
+      "box": [
+        250,
+        85,
+        760,
+        476
+      ],
+      "viewport": [
+        960,
+        540
+      ]
+    },
+    {
+      "source_sha256": "970206f6e075d77ccff21430241ac6652c576ac78bdb1fe2f3e939a9292ebde2",
+      "crop_sha256": "512a0bcd201fafe7404dc8a13f23d5c56d99afd5a86c11ad516199a52643a342",
+      "crop": "actual-r87-after-four-camera-worker-crop.png",
+      "box": [
+        250,
+        85,
+        760,
+        476
+      ],
+      "viewport": [
+        960,
+        540
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+--- a/frontier_r62_duel_art_view.gd
++++ b/frontier_r62_duel_art_view.gd
+@@ -12,6 +12,8 @@
+ var duel_product_materials=R67Materials.new()
+ const R83DetailedKeep=preload("res://frontier_r83_duel_detailed_keep.gd")
+ var duel_detailed_keep=R83DetailedKeep.new()
++const R87DuelCamera=preload("res://frontier_r87_duel_tactical_camera.gd")
++var r87_tactical_camera_receipt:Dictionary={}
+ var title_new:Button
+ var session_seed:=2
+ var duel_render_bridge
+@@ -39,6 +41,7 @@
+ func preview_worker_tap_scope()->bool:return exact_open_pad_fallback_active()
+ 
+ func _show_lab_menu():
++	r87_tactical_camera_receipt.clear()
+ 	r84_clear_observation()
+ 	web72_paid_event.clear()
+ 	duel_product_materials.reset()
+@@ -90,6 +93,8 @@
+ 	duel_detailed_keep.refresh(self)
+ 	last_start["duel_art_mounted"]=r62_refresh_actual_landscape()
+ 	duel_product_materials.refresh(self)
++	# One native camera plan after actual donor/material/HUD mount.
++	r87_tactical_camera_receipt=R87DuelCamera.apply(self,true)
+ 	set_process(true)
+ 	return true
+ 
+@@ -254,7 +259,7 @@
+ 	if title_active:_web72_button(title_new,"new_duel",rows)
+ 	var input_ready:bool=active and not match_paused and not orientation_suspended and debrief==null and not match_menu_open() and not expanded_map_open() and sim.winner<0
+ 	web72_publish_seq+=1
+-	var result:Dictionary={"schema":"vc-r84-duel-native-web-readback/1","private":true,"public":false,"native_canvas_only":true,"renderer_created":false,"native_draw_lease":false,"save_mode":"fresh_only_codec_unqualified","profile":DuelScope.PROFILE,"geometry":DuelScope.GEOMETRY_ID,"model":DuelScope.MODEL_ID,"viewport":[vp.size.x,vp.size.y],"title":title_active,"transition":transition_pending or lab_new_pending,"buttons":rows,"active":active,"model_bound":active,"sequence":web72_publish_seq,"input_allowed":input_ready}
++	var result:Dictionary={"schema":"vc-r87-duel-native-web-readback/1","private":true,"public":false,"native_canvas_only":true,"renderer_created":false,"native_draw_lease":false,"save_mode":"fresh_only_codec_unqualified","profile":DuelScope.PROFILE,"geometry":DuelScope.GEOMETRY_ID,"model":DuelScope.MODEL_ID,"viewport":[vp.size.x,vp.size.y],"title":title_active,"transition":transition_pending or lab_new_pending,"buttons":rows,"active":active,"model_bound":active,"sequence":web72_publish_seq,"input_allowed":input_ready}
+ 	if active:
+ 		var actors:Array=[]
+ 		var exclusions:Array=_web72_exclusions() if input_ready else []
+@@ -294,8 +299,8 @@
+ 		var cx:Vector2=camera.unproject_position(center+Vector3.RIGHT*CELL)-cp
+ 		var cz:Vector2=camera.unproject_position(center+Vector3.BACK*CELL)-cp
+ 		var ground:Dictionary={"origin_cell":[center.x/CELL,center.z/CELL],"origin_point":[cp.x,cp.y],"x_axis":[cx.x,cx.y],"z_axis":[cz.x,cz.y]}
+-		result.merge({"tick":sim.ticks,"seats":sim.players.size(),"width":sim.map.width,"radius":sim.map.radius,"hex":sim.map.hex,"keep_nodes":keep_views.size(),"fog_size":sight_now.size(),"ground":ground,"current_b64":Marshalls.raw_to_base64(sight_now),"world_input_exclusions":exclusions,"own_current_worker_points":actors,"picked":picked_units(),"pending":pending,"bank":sim.bank(seat),"sites":sites,"paid_event":web72_paid_event,"material_bindings":duel_product_materials.receipt(self),"native_detailed_keep":duel_detailed_keep.receipt(self),"actual_native_world_touch_trace":r84_touch_trace,"native_observed_ms":Time.get_ticks_msec(),"mount":last_start},true)
+-	JavaScriptBridge.eval("window.ValleyCrownR84NativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
++		result.merge({"tick":sim.ticks,"seats":sim.players.size(),"width":sim.map.width,"radius":sim.map.radius,"hex":sim.map.hex,"keep_nodes":keep_views.size(),"fog_size":sight_now.size(),"ground":ground,"current_b64":Marshalls.raw_to_base64(sight_now),"world_input_exclusions":exclusions,"own_current_worker_points":actors,"picked":picked_units(),"pending":pending,"bank":sim.bank(seat),"sites":sites,"paid_event":web72_paid_event,"material_bindings":duel_product_materials.receipt(self),"native_detailed_keep":duel_detailed_keep.receipt(self),"native_tactical_camera":r87_tactical_camera_receipt.duplicate(true),"actual_native_world_touch_trace":r84_touch_trace,"native_observed_ms":Time.get_ticks_msec(),"mount":last_start},true)
++	JavaScriptBridge.eval("window.ValleyCrownR87NativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
+ 
+ func set_match_paused(paused:bool,background:bool=false):
+ 	super.set_match_paused(paused,background)
+@@ -392,3 +397,11 @@
+ 	var note:Dictionary=R72HousePlacement.feedback(reason)
+ 	status=note.detail+" 未付款。"
+ 	placement_ui_feedback={"state":"rejected","kind":"housing","short":note.short,"detail":status}
++
++# Existing explicit Home native behavior runs first. Distant overview
++# may return to tactical zoom only when the actual current plan is safe.
++func focus_home():
++	super.focus_home()
++	if DuelScope.active_view(self) and not match_paused and not orientation_suspended and pending.is_empty() and touch.positions.is_empty() and camera.size>=31.:
++		var framed:Dictionary=R87DuelCamera.apply(self,false)
++		if framed.get("applied",false):r87_tactical_camera_receipt=framed

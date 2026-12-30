@@ -1,0 +1,23 @@
+{
+  "scope": "mocked controller transport/status + mock WebGL2 fence only; no real GPU/native/browser or phone",
+  "normal_lifecycle": [
+    "lease_acquire",
+    "lease_activate",
+    "lease_renew",
+    "lease_release"
+  ],
+  "staleGpuSupersededNoRequest": true,
+  "hiddenNoRequest": true,
+  "fence": {
+    "polls": 2,
+    "deleted": 2,
+    "flushed": 2,
+    "mockErrorRejected": true,
+    "zeroDrawRejected": true
+  },
+  "defect": {
+    "missingLeaseStatusWhileActiveRetainsShield": true,
+    "actualNativeRestoreProven": false,
+    "matchingMockedRestorationReleases": true
+  }
+}

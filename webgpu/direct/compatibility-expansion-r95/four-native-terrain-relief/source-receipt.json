@@ -1,0 +1,59 @@
+{
+  "schema": "vc-r95-four-native-terrain-relief-source/1",
+  "source_only": true,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "base": "/workspace/scratch/539b1a9434de/vc-r94-four-art-clarity-source/project",
+  "previous_actual_duel_binding_receipt_sha256": "355ee13fb6822bddb8d71cd4700d82cc4862009e7678a5274a6b1baf1042bfb6",
+  "input_pins": {
+    "art/native-r82-environment/R95-ORIGINAL-NORMAL-SOURCE-CREDITS.json": null,
+    "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin": null,
+    "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin": null,
+    "frontier_r70_native_four_hd.gd": "325cf32db2d75b9dc3e95562bcfc4d27de0c015b91784b4a598dbce55dcaa4c1",
+    "frontier_r82_native_environment.gd": "a88ee714fd56f7d2f22d80b40d697c19890938eebc708cde812348f421b1f7a2",
+    "frontier_r89_native_courtyard.gd": "e26f833a8eb08c88f6db00d3f22bed3519b42b06f09a48add68c0360c0b34421",
+    "frontier_v14_civic_product_district_ground.gdshader": "052d9342ea6b5de3bf041a731263f9c9db0d3fcad02a21078dfa495d095ac563",
+    "frontier_v14_civic_product_ground.gdshader": "bdefff19e0cd13a37c08684ec86989f4775ba687546687d00112ba44fe9086fd",
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": "f46867a2b765e0797defb9d6b32b86b5c29fa54d23f112a39b4b71c742f3de8b"
+  },
+  "output_pins": {
+    "art/native-r82-environment/R95-ORIGINAL-NORMAL-SOURCE-CREDITS.json": "0251303fee4b5b496126a0dcdecea8eacd0e8d7ef85f4c144c09b41e9e9a62db",
+    "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+    "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+    "frontier_r70_native_four_hd.gd": "cfc351aba8f7f3d15f8bc2d0af492bd324b96af516da5c8a41b0f9d8cf6360a1",
+    "frontier_r82_native_environment.gd": "3d8770413a5359adf9ef7553ab330601bcc64cbe1dca9afc137bf37a12444a0d",
+    "frontier_r89_native_courtyard.gd": "8bbc4ccb8d5800bdc28dd31be47291fd4a1fcafbec3b59c0def3de1a9b999fe7",
+    "frontier_v14_civic_product_district_ground.gdshader": "c7ce2fdb6a5414bebdfa2238850ea4ca3ca7c1a2da49879976f54dd4afaffa15",
+    "frontier_v14_civic_product_ground.gdshader": "30dd50c18751c8f3650874fac56c3fc0883109faf27aed82d3a98fc9c92cdd33",
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": "9c0254640dd202ad2be9d65cfca917a7ec32f6a1603db7d30d3258bc5eea05fa"
+  },
+  "original_normal_sources": {
+    "leafy_grass": {
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "creator": "Charlotte Baglioni",
+      "license": "CC0"
+    },
+    "grass_path_2": {
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "creator": "Rob Tuytel",
+      "license": "CC0"
+    }
+  },
+  "actual_added_asset_bytes": 8553507,
+  "native_receipt_expected_profile": "vc-r95-original-photo-relief-2k/1",
+  "native_receipt_expected_normal_pixels": [
+    2048,
+    2048
+  ],
+  "three_current_material_scope": "HOLD exact old shader pins unchanged intentionally; native-only",
+  "export_filter_unchanged": true,
+  "authority": "source-only preservation of original paid court + legal road + current fog and source identity; actual native and GPU proof pending"
+}

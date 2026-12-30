@@ -1,0 +1,60 @@
+{
+  "actual_browser": false,
+  "actual_crash_fixed": false,
+  "actual_engine": false,
+  "base_r87_stage_receipt_sha256": "c04f1171eb93bfe631c0ac468274375a6aef42056b8c087c114a18932a67a7cf",
+  "base_r93_receipt_sha256": "292b4861ee95675a5361c69f9228ce09bed719cc7c805a2a8e9eaa0810fef677",
+  "original_runtime": {
+    "compatibility-r33-sat-mineral-atlas.mjs": {
+      "base": "R87",
+      "sha256": "33935eea6897f3c328a68c2c4fcdc4dfec8f4ef3febc90593e8908dd9d288e2a"
+    },
+    "compatibility-r33-sat-resource-pilot.mjs": {
+      "base": "R87",
+      "sha256": "1e15215e24122935503617441934938d057c238fdbf015ee48073a3728f31a6a"
+    },
+    "compatibility-r34-woodland-cached.mjs": {
+      "base": "R87",
+      "sha256": "ea9cb29054fbb4057ea70d5410e3c94f29343bea8702c1c879f7b82d7cd1990e"
+    },
+    "keep-court-architecture.mjs": {
+      "base": "R87",
+      "sha256": "cab880ddf95140cebccc499b006b75e9cb3df1746796a519b7b5f2073bc65a17"
+    },
+    "r58-four-hd-fortress.mjs": {
+      "base": "R87",
+      "sha256": "5cdb98149b7133c69d40ebb762b63b79ae796cebfd70c6e720615910bdb46e15"
+    },
+    "r58-four-hd-scene.mjs": {
+      "base": "R93",
+      "sha256": "9ca9404179f35c60c956e2941ea7995e572b18382b315788c030cd190ffa3bf5"
+    },
+    "r58-four-hd-settlement.mjs": {
+      "base": "R93",
+      "sha256": "cf553b721bf4c2e358ff51259be7838c1d3a5e255839cfd529c5353c9019560d"
+    },
+    "r58-four-hd-terrain.mjs": {
+      "base": "R93",
+      "sha256": "c7edc2eb9ecd7ec7ba64cbec2b5da36069ae87a387fad5d252510cb6ff896b38"
+    },
+    "tevy-catalog-loader.mjs": {
+      "base": "R87",
+      "sha256": "26c56ed49c6c797eca9d87ff75341a28645800a08bfcd6a71014fdd032e538a4"
+    }
+  },
+  "overlay_files": {
+    "runtime/compatibility-r33-sat-mineral-atlas.mjs": "c5f9dd250098c19a65f5bcf8b17cdea1651635c29a3b6dc18718e00e100f7616",
+    "runtime/compatibility-r33-sat-resource-pilot.mjs": "f5fa568ef5e4167d2270edee4ef1e4859c71e5d9b338ee546381fa6c195d2a13",
+    "runtime/compatibility-r34-woodland-cached.mjs": "81e8cf937bfebb22951cf7ea0d8ddfa0915a1316a0b41efa4fd4ee8ffe0445e6",
+    "runtime/keep-court-architecture.mjs": "bcaf6dd3868a786def31b9edcb934bc6742d47818b0b8b758761e881fcd3bd8c",
+    "runtime/r58-four-hd-fortress.mjs": "82df8798cdb8618e7d8ba06c87c3c6892bf232908716948a75de8f82335e7392",
+    "runtime/r58-four-hd-scene.mjs": "d886e8c914b4c370fe505fbd1d15affd8372394c37af48b982e7f27ccb54afaa",
+    "runtime/r58-four-hd-settlement.mjs": "946f646acad65d06a634c9c6218296b43f6f691ba8e4561a0b10ffb5458fe349",
+    "runtime/r58-four-hd-terrain.mjs": "9f069638615b130c1b5b336d0184b5b395e811c8c4ad59a686c8dfcc781e4da4",
+    "runtime/r94-private-art-ownership.mjs": "a58b2764bb3a0ee0c813ff2e457a22eabdcd0ea20e815eb239df1c2e3f639e94",
+    "runtime/tevy-catalog-loader.mjs": "4b81d8b03ffae61083421686c4e5ece9d11c7eec33d84d7feebb0affcecbb8a0"
+  },
+  "public": false,
+  "schema": "vc-r94-source-only-private-child-art-ownership/1",
+  "scope": "private optional source only, no engine/browser/raster/CI/public/crash qualification"
+}

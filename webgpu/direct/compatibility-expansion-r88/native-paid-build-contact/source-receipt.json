@@ -1,0 +1,32 @@
+{
+  "actual_prior_diagnostic_sha256": "bb589dfffa159042a13fca7e5ea31c5cde02611428b91bd4f9642d436f40a925",
+  "base_model_sha256": "7544981dbd067a9b39ee2c18a3f76d7a82ff0f2c074abc20c189e369d92c6754",
+  "browser": false,
+  "export": false,
+  "fixture_sha256": "9f4c01f306a67ab106282b2cbb580612100a999269f4e744e59de405afa66d6e",
+  "native_runtime": false,
+  "patched_model_sha256": "e2467263bcc0b9591b3de42262243295debf03eb2f26231256f7411e120ec0ca",
+  "prior_actual_hold": {
+    "exit": [
+      60,
+      4
+    ],
+    "guard": 8,
+    "guard_mode": "idle",
+    "held_ticks": 400,
+    "plot": [
+      58,
+      1
+    ],
+    "remaining": 16,
+    "site": 1,
+    "worker": 1,
+    "worker_pos": [
+      60,
+      5
+    ]
+  },
+  "push": false,
+  "schema": "vc-r88-native-paid-build-contact-source/1",
+  "scope": "exact throughput_scope native R50, all four seats, current own living unloaded worker on same paid incomplete owned site; old goal actually occupied by own live actor; exact same site_contact perimeter, own current/goal occupancy, current visibility and hard native walking. Existing 4 replan/3 spacing/12 hold limits unchanged. No guard move, bank or time changes."
+}

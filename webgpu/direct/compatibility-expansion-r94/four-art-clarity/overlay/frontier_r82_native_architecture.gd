@@ -1,0 +1,317 @@
+extends RefCounted
+## Exact 4P native paid hall + visible actual R78 castle surface art. No mesh/physics/geometry/rule changes.
+const Scope=preload("res://frontier_r51_spacing_scope.gd")
+const FOLDER="res://art/native-r80-paid-halls/"
+const NEW_FOLDER="res://art/native-r82-architecture/"
+const OLD_CLAY="res://art/settlement/r132b-stable-roof-diff-128.png"
+const OLD_CLAY_NORMAL="res://art/settlement/r132b-stable-roof-nor-128.png"
+const OLD_SLATE="res://art/strongholds/castle-keep-lod_slate.jpg"
+const OLD_SLATE_NORMAL="res://art/strongholds/castle-keep-lod_slate_normal.jpg"
+const HOLDER="CompactAuthenticProductionArchitecture"
+const PINS:Dictionary={"timber_diff":{"file":"medieval_wood_diff_2k.jpg.bin","sha":"90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413","bytes":3034644,"size":2048},"timber_normal":{"file":"medieval_wood_nor_gl_r66_1k.jpg.bin","sha":"2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99","bytes":911787,"size":1024},"timber_arm":{"file":"medieval_wood_arm_r66_1k.jpg.bin","sha":"24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095","bytes":569729,"size":1024},"roof_diff":{"file":"roof_slates_02_diff_2k.jpg.bin","sha":"5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4","bytes":1838933,"size":2048},"roof_normal":{"file":"roof_slates_02_nor_gl_r66_1k.jpg.bin","sha":"aa776f439d73918958eb7e33700fb8423232d56272edfe14508b97ceb3a23b5b","bytes":1021304,"size":1024},"roof_arm":{"file":"roof_slates_02_arm_r66_1k.jpg.bin","sha":"057f0be2136690ea9cc141829a56f144021f004337662bd877a636e1434d0568","bytes":681275,"size":1024},"clay_diff":{"file":"clay_roof_tiles_02_diff_2k.jpg.bin","sha":"570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731","bytes":3459427,"size":2048,"runtime_rotate_cw90":true},"clay_normal":{"file":"clay_roof_tiles_02_nor_gl_r82_cw90_1k.jpg.bin","sha":"c1a0398d0b93eb7e5572ca154d867924d1f5da044467e307d72b796cf2a0dbd7","bytes":901123,"size":1024,"runtime_rotate_cw90":false},"clay_arm":{"file":"clay_roof_tiles_02_arm_r82_cw90_1k.jpg.bin","sha":"731d534a5d1a92c2f8b63c7a3726f042c5c401e118cf92d85b23a4958a0b74a5","bytes":444109,"size":1024,"runtime_rotate_cw90":false},"dressed_diff":{"file":"medieval_blocks_03_diff_2k.jpg.bin","sha":"63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902","bytes":3839924,"size":2048,"runtime_rotate_cw90":false},"dressed_normal":{"file":"medieval_blocks_03_nor_gl_r82_1k.jpg.bin","sha":"01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5","bytes":1500627,"size":1024,"runtime_rotate_cw90":false},"dressed_arm":{"file":"medieval_blocks_03_arm_r82_1k.jpg.bin","sha":"4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a","bytes":407000,"size":1024,"runtime_rotate_cw90":false}}
+const ROLES:Array[String]=["diff","normal","arm"]
+var textures:Dictionary={}
+var material_cache:Dictionary={}
+var bound:Dictionary={}
+var failed:Dictionary={}
+var errors:Dictionary={}
+var model_id:int=0
+var next_probe:int=0
+var last_upload_frame:int=-1
+
+func reset()->void:
+	for rows:Array in bound.values():
+		for row:Dictionary in rows:
+			if is_instance_valid(row.mesh) and row.mesh.get_active_material(row.slot)==row.material:
+				row.mesh.set_surface_override_material(row.slot,row.old_override)
+	bound.clear();material_cache.clear();textures.clear();failed.clear();errors.clear()
+	model_id=0;next_probe=0;last_upload_frame=-1
+
+func _texture(key:String)->bool:
+	if textures.has(key):return true
+	if failed.has(key):return false
+	var pin:Dictionary=PINS[key]
+	var path:String=(NEW_FOLDER if key.begins_with("clay_") or key.begins_with("dressed_") else FOLDER)+pin.file
+	var raw:=FileAccess.get_file_as_bytes(path)
+	if raw.size()!=pin.bytes or FileAccess.get_sha256(path)!=pin.sha:
+		failed[key]="source bytes mismatch";return false
+	var image:=Image.new()
+	if image.load_jpg_from_buffer(raw)!=OK or image.get_width()!=pin.size or image.get_height()!=pin.size:
+		failed[key]="source decode/dimensions mismatch";return false
+	# Exact square original clay diffuse, lossless 90-degree pixel
+	# reorientation; its derived normal/ARM were rotated consistently offline.
+	if pin.get("runtime_rotate_cw90",false):image.rotate_90(CLOCKWISE)
+	if image.generate_mipmaps(key.ends_with("_normal"))!=OK:
+		failed[key]="native mipmaps unavailable";return false
+	var texture:=ImageTexture.create_from_image(image)
+	if texture==null or texture.get_width()!=pin.size or texture.get_height()!=pin.size:
+		failed[key]="native texture dimensions mismatch";return false
+	texture.resource_name="R82 native architecture "+key+" "+str(pin.sha)
+	textures[key]=texture
+	return true
+
+func _band_ready(band:String)->bool:
+	for role:String in ROLES:
+		if not textures.has(band+"_"+role):return false
+	return true
+
+func _load_one(band:String)->bool:
+	# At most one exact source decode/upload per refresh, never global
+	# eager preload before actual completed currently visible building.
+	for role:String in ROLES:
+		var key:String=band+"_"+role
+		if failed.has(key):return false
+		if not textures.has(key):
+			var frame:int=Engine.get_process_frames()
+			if frame==last_upload_frame:return true
+			last_upload_frame=frame
+			return _texture(key)
+	return true
+
+func _eligible(v,i:int,onscreen:bool=true)->Node3D:
+	if i<0 or i>=v.sim.sites.size() or not v.facilities.has(i):return null
+	var s:Dictionary=v.sim.sites[i]
+	if s.kind not in ["barracks","stable"] or not s.done or s.hp<=0. or s.get("ruined",false):return null
+	var cells:Array=v.sim.site_footprint(s.kind,s.pos,s.get("legacy_pad",false))
+	if cells.is_empty() or not cells.all(func(c):return v.visible_now(c) and v.sim._visible(v.seat,c)):return null
+	var h:Node3D=v.facilities[i].model
+	if not is_instance_valid(h) or h.get_parent()!=v.world or not h.is_visible_in_tree() or not h.get_meta("compact_architecture_paid_footprint",false) or h.get_meta("compact_architecture_role","")!=s.kind or not h.get_meta("compact_architecture_refined",false):return null
+	if onscreen:
+		if v.camera.is_position_behind(h.global_position):return null
+		if not v.get_viewport().get_visible_rect().has_point(v.camera.unproject_position(h.global_position)):return null
+	return h
+
+func _old_exact(src:StandardMaterial3D,old:StandardMaterial3D,band:String)->bool:
+	if src==null or old==null or old.albedo_texture==null or old.normal_texture==null or not old.normal_enabled:return false
+	var size:int=128 if band=="clay" else 512
+	if old.albedo_texture.get_width()!=size or old.albedo_texture.get_height()!=size or old.normal_texture.get_width()!=size or old.normal_texture.get_height()!=size:return false
+	if band=="clay":return old.albedo_texture.resource_path==OLD_CLAY and old.normal_texture.resource_path==OLD_CLAY_NORMAL
+	if band=="roof":
+		return old.albedo_texture.resource_path==OLD_SLATE and old.normal_texture.resource_path==OLD_SLATE_NORMAL
+	# Authentic original donor UV/material identity, not a procedural
+	# stand-in, replacement atlas or tiny trim texture.
+	return src.albedo_texture!=null and src.normal_texture!=null and old.albedo_texture==src.albedo_texture and old.normal_texture==src.normal_texture
+
+func _triangles(mesh:Mesh,slot:int)->int:
+	var a:Array=mesh.surface_get_arrays(slot)
+	var ix=a[Mesh.ARRAY_INDEX]
+	return int(ix.size()/3) if ix!=null and not ix.is_empty() else int(a[Mesh.ARRAY_VERTEX].size()/3)
+
+func _candidate(v,i:int,h:Node3D)->Array:
+	var kind:String=v.sim.sites[i].kind
+	var main:=h.get_node_or_null("AuthenticStoneDrillHall" if kind=="barracks" else "AuthenticShelteredStable") as MeshInstance3D
+	if not is_instance_valid(main) or main.mesh==null or not main.is_visible_in_tree():return []
+	if main.mesh.get_surface_count()!=(6 if kind=="barracks" else 8):return []
+	var meshes:Array=[main]
+	if kind=="stable":
+		var boards:=main.get_node_or_null("AuthenticThreeStallFrontPanels") as MeshInstance3D
+		if not is_instance_valid(boards) or boards.mesh==null or boards.mesh.get_surface_count()!=1:return []
+		meshes.append(boards)
+	var rows:Array=[]
+	var counts:Dictionary={}
+	for node:MeshInstance3D in meshes:
+		if not node.is_visible_in_tree():return []
+		for slot:int in node.mesh.get_surface_count():
+			var src:=node.mesh.surface_get_material(slot) as StandardMaterial3D
+			if src==null:return []
+			var role:String=src.resource_name
+			var band:String=""
+			if kind=="barracks" and role=="Tile_Red":band="roof"
+			elif kind=="barracks" and role=="Door_Wood":band="timber"
+			elif kind=="stable" and role=="Tile_Red":band="clay"
+			elif kind=="stable" and role in ["Timber","Boards","Door_Wood"]:band="timber"
+			if band.is_empty():continue
+			var old:=node.get_active_material(slot) as StandardMaterial3D
+			if not _old_exact(src,old,band):return []
+			var tris:int=_triangles(node.mesh,slot)
+			if tris<=0:return []
+			var key:String=str(node.name)+":"+role
+			if counts.has(key):return []
+			counts[key]=true
+			rows.append({"mesh":node,"slot":slot,"role":role,"band":band,"triangles":tris,"old":old,"old_size":old.albedo_texture.get_width(),"old_override":node.get_surface_override_material(slot),"old_mesh":node.mesh,"old_transform":node.transform})
+	var expected:Array=["AuthenticStoneDrillHall:Tile_Red","AuthenticStoneDrillHall:Door_Wood"] if kind=="barracks" else ["AuthenticShelteredStable:Timber","AuthenticShelteredStable:Boards","AuthenticShelteredStable:Door_Wood","AuthenticShelteredStable:Tile_Red","AuthenticThreeStallFrontPanels:Boards"]
+	if counts.size()!=expected.size() or not expected.all(func(k):return counts.has(k)):return []
+	return rows
+
+# R93 exact current own detailed castle UV density. Authentic old donor
+# UVs were retained after a 0.113 fitted scale; replacement 2K repeats
+# became 4.42/m on dressed trim and 8.85/m on timber. At normal 19.5
+# zoom that samples only ~6px or ~3px per entire photo tile, collapsing
+# mortar and grain despite the high-resolution source. Measure real
+# imported mesh UV/world area and apply a readable role-specific scale.
+func _r93_uv_repeats(node:MeshInstance3D,slot:int)->float:
+	var a:Array=node.mesh.surface_get_arrays(slot)
+	var positions:PackedVector3Array=a[Mesh.ARRAY_VERTEX]
+	var uv=a[Mesh.ARRAY_TEX_UV]
+	var ids=a[Mesh.ARRAY_INDEX]
+	if uv==null or ids==null or uv.size()!=positions.size() or ids.size()%3!=0:return -1.
+	var surface_area:=0.
+	var uv_area:=0.
+	for k:int in range(0,ids.size(),3):
+		var i0:int=ids[k];var i1:int=ids[k+1];var i2:int=ids[k+2]
+		var e1:Vector3=node.global_transform.basis*(positions[i1]-positions[i0])
+		var e2:Vector3=node.global_transform.basis*(positions[i2]-positions[i0])
+		var area:float=e1.cross(e2).length()*.5
+		if area<=.0000001:continue
+		var u:Vector2=uv[i1]-uv[i0];var v:Vector2=uv[i2]-uv[i0]
+		surface_area+=area;uv_area+=absf(u.cross(v))*.5
+	if surface_area<=0. or uv_area<=0.:return -1.
+	return sqrt(uv_area/surface_area)
+
+func _apply(i:int,rows:Array)->bool:
+	for row:Dictionary in rows:
+		var band:String=row.band
+		if not _band_ready(band):return false
+		if i==-1:
+			if row.old.uv1_triplanar or not row.old.uv1_scale.is_equal_approx(Vector3.ONE):return false
+			var repeat:float=_r93_uv_repeats(row.mesh,row.slot)
+			if (band=="dressed" and (repeat<4.0 or repeat>4.8)) or (band=="timber" and (repeat<8.3 or repeat>9.4)):return false
+			row["native_uv_repeats_before"]=repeat
+			row["r93_uv_scale"]=.20 if band=="dressed" else .18
+		var cache_key:String=str(row.old.get_instance_id())+":"+band+(":castle" if i==-1 else ":hall")
+		if not material_cache.has(cache_key):
+			var m:=row.old.duplicate() as StandardMaterial3D
+			if m==null:return false
+			m.albedo_texture=textures[band+"_diff"]
+			m.normal_texture=textures[band+"_normal"]
+			m.roughness_texture=textures[band+"_arm"]
+			m.ao_texture=textures[band+"_arm"]
+			m.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+			m.ao_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
+			m.ao_enabled=true
+			m.metallic=0.;m.metallic_texture=null
+			if band=="clay":
+				# Original U span 5.95 along 9.52 source units × .30 =
+				# 2.856m. V span 1.9667 along 4.31 × .30 = 1.29m.
+				# Match the physical 2.5m repeat independently on each axis.
+				m.uv1_scale=Vector3(.192,.263,1.)
+				m.albedo_color*=Color(.83,.91,.98)
+				m.normal_scale=.32
+			elif i==-1 and band=="dressed":
+				m.uv1_scale=Vector3(.20,.20,1.)
+				m.normal_scale=.40
+			elif i==-1 and band=="timber":
+				m.uv1_scale=Vector3(.18,.18,1.)
+				m.albedo_color*=Color(.91,.85,.75)
+				m.normal_scale=.35
+			m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			material_cache[cache_key]=m
+		row["material"]=material_cache[cache_key]
+	for row:Dictionary in rows:row.mesh.set_surface_override_material(row.slot,row.material)
+	for row:Dictionary in rows:
+		if row.mesh.get_active_material(row.slot)!=row.material or row.mesh.mesh!=row.old_mesh or row.mesh.transform!=row.old_transform:
+			for previous:Dictionary in rows:previous.mesh.set_surface_override_material(previous.slot,previous.old_override)
+			return false
+	bound[i]=rows
+	return true
+
+func tick(v)->void:
+	if not Scope.active_view(v) or v.staff_overview:return
+	if model_id!=v.sim.get_instance_id():
+		reset();model_id=v.sim.get_instance_id()
+	if v.sim.ticks<next_probe:return
+	# Only after a real detailed castle exists and native battlefield has
+	# advanced; no block on initial renderer/title/first-frame startup.
+	if v.sim.ticks>=26 and not bound.has(-1) and not errors.has(-1):
+		var castle:=_castle_eligible(v)
+		if castle!=null:
+			var castle_rows:=_castle_candidate(castle)
+			if castle_rows.is_empty():errors[-1]="exact current Tevy castle source/role mismatch"
+			else:
+				for row:Dictionary in castle_rows:
+					var band:String=row.band
+					if not _band_ready(band):
+						if not _load_one(band):errors[-1]="exact castle "+band+" source unavailable"
+						return
+				if not _apply(-1,castle_rows):errors[-1]="actual castle texture assignment mismatch"
+				return
+	# A single candidate per refresh. Old scene stays rendered until all
+	# candidate-band assets match and native material assignment is atomic.
+	for key in v.facilities.keys():
+		var i:int=int(key)
+		if bound.has(i) or errors.has(i):continue
+		var h:=_eligible(v,i)
+		if h==null:continue
+		var rows:=_candidate(v,i,h)
+		if rows.is_empty():errors[i]="exact native production body/slot/old material mismatch";continue
+		for row:Dictionary in rows:
+			var band:String=row.band
+			if not _band_ready(band):
+				if not _load_one(band):errors[i]="exact "+band+" resource unavailable"
+				return
+		if not _apply(i,rows):errors[i]="native material override mismatch"
+		return
+	next_probe=v.sim.ticks+13
+
+func receipt(v)->Dictionary:
+	var visible:Array=[]
+	var visible_errors:Array=[]
+	var castle_rows:Array=[]
+	if Scope.active_view(v) and v.sim.get_instance_id()==model_id:
+		for key in bound.keys():
+			var i:int=int(key)
+			if i==-1:
+				if _castle_eligible(v)==null:continue
+			elif _eligible(v,i)==null:continue
+			var rows:Array=[]
+			for row:Dictionary in bound[i]:
+				var node:MeshInstance3D=row.mesh
+				var band:String=row.band
+				var m:StandardMaterial3D=row.material
+				if not is_instance_valid(node) or not node.is_visible_in_tree() or node.mesh!=row.old_mesh or node.transform!=row.old_transform or node.get_active_material(row.slot)!=m:continue
+				if m.albedo_texture!=textures[band+"_diff"] or m.normal_texture!=textures[band+"_normal"] or m.roughness_texture!=textures[band+"_arm"] or m.ao_texture!=textures[band+"_arm"]:continue
+				rows.append({"node":str(node.name),"slot":row.slot,"role":row.role,"triangles":row.triangles,"old_diffuse_pixels":row.old_size,"diffuse_pixels":2048,"normal_pixels":1024,"arm_pixels":1024,"diffuse_sha256":PINS[band+"_diff"].sha,"normal_sha256":PINS[band+"_normal"].sha,"arm_sha256":PINS[band+"_arm"].sha,"uv_scale":[m.uv1_scale.x,m.uv1_scale.y],"source_diffuse_cw90":band=="clay"})
+				if i==-1:
+					var expected:float=row.get("r93_uv_scale",0.)
+					if expected<=0. or not m.uv1_scale.is_equal_approx(Vector3(expected,expected,1.)):
+						rows.pop_back();continue
+					var repeat:float=row.native_uv_repeats_before
+					var per_unit:float=v.get_viewport().get_visible_rect().size.y/v.camera.size
+					rows.back()["r93_actual_material_uv_scale_verified"]=true
+					rows.back()["native_uv_repeats_before"]=repeat
+					rows.back()["native_uv_repeats_after"]=repeat*expected
+					rows.back()["estimated_logical_photo_tile_pixels_before"]=per_unit/repeat
+					rows.back()["estimated_logical_photo_tile_pixels_after"]=per_unit/(repeat*expected)
+			if rows.size()==bound[i].size():
+				if i==-1:castle_rows=rows
+				else:visible.append({"site":i,"kind":v.sim.sites[i].kind,"owner":v.sim.sites[i].owner,"same_paid_source_mesh_and_transform":true,"material_slots":rows})
+	if Scope.active_view(v) and v.sim.get_instance_id()==model_id:
+		for key in errors:
+			if int(key)==-1:
+				if _castle_eligible(v)!=null:visible_errors.append({"site":"own_detailed_castle","reason":errors[key]})
+			elif _eligible(v,int(key))!=null:visible_errors.append({"site":int(key),"reason":errors[key]})
+	return {"schema":"vc-r82-native-architecture-material/1","current_onscreen_paid_halls":visible,"current_onscreen_castle_roles":castle_rows,"current_onscreen_errors":visible_errors,"loaded_exact_maps":textures.keys(),"source_errors":failed.duplicate(),"actual_raster_verified":false,"phone_verified":false}
+
+
+func _castle_eligible(v)->Node3D:
+	if not Scope.active_view(v) or v.staff_overview or v.sim.players[v.seat].team!=0:return null
+	var proof:Dictionary=v.r78_detailed_keep_receipt()
+	if not proof.get("actual_visible_detail",false) or proof.get("source_asset_sha256","")!="111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42" or proof.get("source_triangles",0)!=15600 or not proof.get("original_visible_query_body_retained",false):return null
+	var holder:Node3D=v.r78_detailed_keep.donor
+	if not is_instance_valid(holder) or not holder.is_visible_in_tree() or v.camera.is_position_behind(holder.global_position):return null
+	if not v.get_viewport().get_visible_rect().has_point(v.camera.unproject_position(holder.global_position)):return null
+	return holder
+
+func _castle_candidate(holder:Node3D)->Array:
+	var rows:Array=[]
+	var roles:Dictionary={}
+	var meshes:Array=holder.find_children("*","MeshInstance3D",true,false)
+	if meshes.size()!=8:return []
+	for node:MeshInstance3D in meshes:
+		if node.mesh==null or node.mesh.get_surface_count()!=1 or not node.is_visible_in_tree():return []
+		var src:=node.mesh.surface_get_material(0) as StandardMaterial3D
+		if src==null:return []
+		var role:String=src.resource_name
+		if not role in ["dressed_l1","wood_l1"]:continue
+		var old:=node.get_active_material(0) as StandardMaterial3D
+		var band:String="dressed" if role=="dressed_l1" else "timber"
+		var size:int=256 if role=="dressed_l1" else 128
+		if old==null or old!=src or old.albedo_texture==null or old.normal_texture==null or old.albedo_texture.get_width()!=size or old.albedo_texture.get_height()!=size or old.normal_texture.get_width()!=size or old.normal_texture.get_height()!=size:return []
+		var tris:int=_triangles(node.mesh,0)
+		if (role=="dressed_l1" and tris!=6702) or (role=="wood_l1" and tris not in [48,180]):return []
+		var key:String=role+":"+str(tris)
+		if roles.has(key):return []
+		roles[key]=true
+		rows.append({"mesh":node,"slot":0,"role":role,"band":band,"triangles":tris,"old":old,"old_size":size,"old_override":node.get_surface_override_material(0),"old_mesh":node.mesh,"old_transform":node.transform})
+	if roles.size()!=3 or not roles.has("dressed_l1:6702") or not roles.has("wood_l1:48") or not roles.has("wood_l1:180"):return []
+	return rows

@@ -1,0 +1,43 @@
+{
+  "actual_check_only_exit": 0,
+  "actual_check_only_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_import_exit": 0,
+  "actual_import_log_sha256": "7abff03be1b65f9085cae57876bc2ab1d6acbf954f4afb3c1399eaaba16a0138",
+  "actual_raster": false,
+  "base_538_imports_all_unchanged": true,
+  "base_r85_receipt_sha256": "3c9bbab6936b6d28b83cfc7410b072e482bb4d812cea6b436d1055ec88d38199",
+  "browser": false,
+  "canonical_r85_unchanged": true,
+  "deployment": false,
+  "excluded_wrong_engine_import": {
+    "engine": "4.8",
+    "exit": 0,
+    "isolated_source": "vc-r86-native-dense-forest-pilot-source",
+    "log_sha256": "81c7fe958e38e06bcc5d2e7f52351cfb7c1e6fe2cf82970470583ca412e10651"
+  },
+  "export": false,
+  "fixture_excluded_from_project": true,
+  "full": [
+    2675,
+    "497e4926563204ca0a89c7b50f66ed8a67074141cc4ee775d703d0c5b13135cb"
+  ],
+  "generated_imports_added": 10,
+  "godot_version": "4.6.3.stable.official.7d41c59c4",
+  "import": [
+    548,
+    "45e27b525ca31f8653df219a9d00124ef74107e3e110e83da88c1bcf6ceaa35f"
+  ],
+  "native_authored_forest_admitted": false,
+  "private_pilot_enabled": true,
+  "push": false,
+  "r86_patch_receipt_sha256": "79fd05ff6e7994eafebcd17a46f88090dba06e9fcf835c36725add69b843b7f6",
+  "schema": "vc-r86-native-dense-forest-private-pilot-imported-source/1",
+  "source": [
+    2049,
+    "42c882c16a027ae1134c342c818e9de56ecbd76921c9f5b14e1790983579de1c"
+  ],
+  "source_only_delta": [
+    "frontier_r82_native_environment.gd",
+    "art/native-r86-forest/*"
+  ]
+}

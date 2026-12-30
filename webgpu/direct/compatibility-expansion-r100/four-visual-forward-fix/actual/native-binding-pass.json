@@ -1,0 +1,881 @@
+{
+  "schema": "vc-r100-private-mature-forest-hud-actual-native-receipt/1",
+  "source_receipt_sha256": "25f1855885987f7251c3f5f4e2c8589262cb7c9f7b862a22361ae0258c0dd43c",
+  "fixture_sha256": "82e1b6764959dc3f190c0183e0af6f2e57628e33bda0f45b21b0db97c5929bfa",
+  "actual_check_exit": 0,
+  "actual_native_exit": 0,
+  "raw_native_log_sha256": "78ab1865512f41d359929553fb59aa3f1170ea00d132c08ac2f2e2567b398b85",
+  "actual_project_bytes_unchanged": true,
+  "actual_native_run": true,
+  "actual": {
+    "actual_court": {
+      "actual_current_retired_paving": [
+        {
+          "actual_earth_atlas_samples": 342,
+          "actual_existing_gate_stone_pixels": 512,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 0
+        },
+        {
+          "actual_earth_atlas_samples": 334,
+          "actual_existing_gate_stone_pixels": 512,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 1
+        }
+      ],
+      "actual_raster_verified": false,
+      "error": "",
+      "native_model_changed": false,
+      "phone_verified": false,
+      "schema": "vc-r89-native-organic-courtyard/1"
+    },
+    "actual_current_portrait_readback": {
+      "active": true,
+      "actual_raster_verified": false,
+      "actual_visible_command_art": [
+        {
+          "actual_art_control_clip": [
+            282.0,
+            669.0,
+            132.0,
+            150.0
+          ],
+          "actual_draw_kind": "actual_folio_atlas_region",
+          "actual_source": {
+            "actual_effective_texture_pixels": [
+              512,
+              512
+            ],
+            "actual_source_pixels": [
+              512,
+              512
+            ],
+            "actual_source_region": [
+              259.0,
+              10.0,
+              122.0,
+              108.0
+            ],
+            "actual_source_region_pixels": [
+              122.0,
+              108.0
+            ],
+            "source_texture_instance": "-9223371962380712186",
+            "source_texture_path": "res://ui/folios/command-folio-atlas.png",
+            "texture_instance": "-9223371962380712186",
+            "texture_path": "res://ui/folios/command-folio-atlas.png"
+          },
+          "native_button_disabled": false,
+          "native_button_instance": "230099520162",
+          "native_button_name": "@Button@165",
+          "native_button_rect": [
+            282.0,
+            669.0,
+            132.0,
+            150.0
+          ],
+          "native_button_visible_clip": [
+            282.0,
+            669.0,
+            132.0,
+            150.0
+          ]
+        },
+        {
+          "actual_art_control_clip": [
+            419.0,
+            669.0,
+            132.0,
+            150.0
+          ],
+          "actual_draw_kind": "actual_folio_atlas_region",
+          "actual_source": {
+            "actual_effective_texture_pixels": [
+              512,
+              512
+            ],
+            "actual_source_pixels": [
+              512,
+              512
+            ],
+            "actual_source_region": [
+              259.0,
+              266.0,
+              122.0,
+              107.0
+            ],
+            "actual_source_region_pixels": [
+              122.0,
+              107.0
+            ],
+            "source_texture_instance": "-9223371962380712186",
+            "source_texture_path": "res://ui/folios/command-folio-atlas.png",
+            "texture_instance": "-9223371962380712186",
+            "texture_path": "res://ui/folios/command-folio-atlas.png"
+          },
+          "native_button_disabled": false,
+          "native_button_instance": "231072598696",
+          "native_button_name": "@Button@170",
+          "native_button_rect": [
+            419.0,
+            669.0,
+            132.0,
+            150.0
+          ],
+          "native_button_visible_clip": [
+            419.0,
+            669.0,
+            132.0,
+            150.0
+          ]
+        },
+        {
+          "actual_art_control_clip": [
+            556.0,
+            669.0,
+            122.0,
+            150.0
+          ],
+          "actual_draw_kind": "actual_folio_atlas_region",
+          "actual_source": {
+            "actual_effective_texture_pixels": [
+              512,
+              512
+            ],
+            "actual_source_pixels": [
+              512,
+              512
+            ],
+            "actual_source_region": [
+              3.0,
+              277.0,
+              122.0,
+              85.0
+            ],
+            "actual_source_region_pixels": [
+              122.0,
+              85.0
+            ],
+            "source_texture_instance": "-9223371962380712186",
+            "source_texture_path": "res://ui/folios/command-folio-atlas.png",
+            "texture_instance": "-9223371962380712186",
+            "texture_path": "res://ui/folios/command-folio-atlas.png"
+          },
+          "native_button_disabled": true,
+          "native_button_instance": "232028900030",
+          "native_button_name": "WorkshopBuild",
+          "native_button_rect": [
+            556.0,
+            669.0,
+            122.0,
+            150.0
+          ],
+          "native_button_visible_clip": [
+            556.0,
+            669.0,
+            122.0,
+            150.0
+          ]
+        },
+        {
+          "actual_art_control_clip": [
+            683.0,
+            669.0,
+            138.0,
+            150.0
+          ],
+          "actual_draw_kind": "actual_folio_atlas_region",
+          "actual_source": {
+            "actual_effective_texture_pixels": [
+              512,
+              512
+            ],
+            "actual_source_pixels": [
+              512,
+              512
+            ],
+            "actual_source_region": [
+              31.0,
+              387.0,
+              66.0,
+              122.0
+            ],
+            "actual_source_region_pixels": [
+              66.0,
+              122.0
+            ],
+            "source_texture_instance": "-9223371962380712186",
+            "source_texture_path": "res://ui/folios/command-folio-atlas.png",
+            "texture_instance": "-9223371962380712186",
+            "texture_path": "res://ui/folios/command-folio-atlas.png"
+          },
+          "native_button_disabled": true,
+          "native_button_instance": "235652778775",
+          "native_button_name": "WatchtowerBuild",
+          "native_button_rect": [
+            683.0,
+            669.0,
+            138.0,
+            150.0
+          ],
+          "native_button_visible_clip": [
+            683.0,
+            669.0,
+            138.0,
+            150.0
+          ]
+        },
+        {
+          "actual_art_control_clip": [
+            826.0,
+            669.0,
+            116.0,
+            150.0
+          ],
+          "actual_draw_kind": "actual_r66_direct_texture",
+          "actual_source": {
+            "actual_effective_texture_pixels": [
+              64,
+              64
+            ],
+            "actual_source_pixels": [
+              64,
+              64
+            ],
+            "actual_source_region": [],
+            "actual_source_region_pixels": [],
+            "source_texture_instance": "-9223371800178586832",
+            "source_texture_path": "res://ui/storehouse.svg",
+            "texture_instance": "-9223371800178586832",
+            "texture_path": "res://ui/storehouse.svg"
+          },
+          "native_button_disabled": true,
+          "native_button_instance": "236307090209",
+          "native_button_name": "StorehouseBuild",
+          "native_button_rect": [
+            826.0,
+            669.0,
+            116.0,
+            150.0
+          ],
+          "native_button_visible_clip": [
+            826.0,
+            669.0,
+            116.0,
+            150.0
+          ]
+        },
+        {
+          "actual_art_control_clip": [
+            282.0,
+            824.0,
+            132.0,
+            119.0
+          ],
+          "actual_draw_kind": "actual_folio_atlas_region",
+          "actual_source": {
+            "actual_effective_texture_pixels": [
+              512,
+              512
+            ],
+            "actual_source_pixels": [
+              512,
+              512
+            ],
+            "actual_source_region": [
+              131.0,
+              131.0,
+              121.0,
+              122.0
+            ],
+            "actual_source_region_pixels": [
+              121.0,
+              122.0
+            ],
+            "source_texture_instance": "-9223371962380712186",
+            "source_texture_path": "res://ui/folios/command-folio-atlas.png",
+            "texture_instance": "-9223371962380712186",
+            "texture_path": "res://ui/folios/command-folio-atlas.png"
+          },
+          "native_button_disabled": false,
+          "native_button_instance": "240987933619",
+          "native_button_name": "GrandAction0",
+          "native_button_rect": [
+            282.0,
+            824.0,
+            132.0,
+            119.0
+          ],
+          "native_button_visible_clip": [
+            282.0,
+            824.0,
+            132.0,
+            119.0
+          ]
+        },
+        {
+          "actual_art_control_clip": [
+            419.0,
+            824.0,
+            132.0,
+            119.0
+          ],
+          "actual_draw_kind": "actual_folio_atlas_region",
+          "actual_source": {
+            "actual_effective_texture_pixels": [
+              512,
+              512
+            ],
+            "actual_source_pixels": [
+              512,
+              512
+            ],
+            "actual_source_region": [
+              3.0,
+              152.0,
+              122.0,
+              80.0
+            ],
+            "actual_source_region_pixels": [
+              122.0,
+              80.0
+            ],
+            "source_texture_instance": "-9223371962380712186",
+            "source_texture_path": "res://ui/folios/command-folio-atlas.png",
+            "texture_instance": "-9223371962380712186",
+            "texture_path": "res://ui/folios/command-folio-atlas.png"
+          },
+          "native_button_disabled": true,
+          "native_button_instance": "241222814648",
+          "native_button_name": "GrandAction1",
+          "native_button_rect": [
+            419.0,
+            824.0,
+            132.0,
+            119.0
+          ],
+          "native_button_visible_clip": [
+            419.0,
+            824.0,
+            132.0,
+            119.0
+          ]
+        }
+      ],
+      "physical_phone_verified": false,
+      "schema": "vc-r97-native-current-portrait-readback/1",
+      "selected_card": {
+        "actual_r93_texture_identity": true,
+        "actual_source": {
+          "actual_effective_texture_pixels": [
+            512,
+            512
+          ],
+          "actual_source_pixels": [
+            512,
+            512
+          ],
+          "actual_source_region": [],
+          "actual_source_region_pixels": [],
+          "source_texture_instance": "-9223371795078313016",
+          "source_texture_path": "res://ui/portraits/r93/villager.png",
+          "texture_instance": "-9223371795078313016",
+          "texture_path": "res://ui/portraits/r93/villager.png"
+        },
+        "native_actor_ids": [
+          1
+        ],
+        "native_control_instance": "229009001057",
+        "native_control_rect": [
+          728.0,
+          486.0,
+          44.0,
+          44.0
+        ],
+        "native_facility_id": -1,
+        "native_role": "villager",
+        "native_visible_clip": [
+          728.0,
+          486.0,
+          44.0,
+          44.0
+        ]
+      }
+    },
+    "actual_groves": [
+      {
+        "id": 1,
+        "leaf_materials": [
+          {
+            "mip_count": 10,
+            "pixels": 1024,
+            "role": "pine"
+          },
+          {
+            "mip_count": 10,
+            "pixels": 1024,
+            "role": "spruce"
+          },
+          {
+            "mip_count": 9,
+            "pixels": 512,
+            "role": "beech"
+          }
+        ],
+        "mask_cells": 25,
+        "triangles": 31440
+      },
+      {
+        "id": 4,
+        "leaf_materials": [
+          {
+            "mip_count": 10,
+            "pixels": 1024,
+            "role": "pine"
+          },
+          {
+            "mip_count": 10,
+            "pixels": 1024,
+            "role": "spruce"
+          },
+          {
+            "mip_count": 9,
+            "pixels": 512,
+            "role": "beech"
+          }
+        ],
+        "mask_cells": 25,
+        "triangles": 31440
+      }
+    ],
+    "actual_native_method_only": true,
+    "actual_raster": false,
+    "actual_visible_native_faces": [
+      {
+        "art_mouse_ignore": true,
+        "button": "@Button@165",
+        "button_size": [
+          132.0,
+          150.0
+        ],
+        "pressed_connections": 1,
+        "role": "barracks"
+      },
+      {
+        "art_mouse_ignore": true,
+        "button": "@Button@170",
+        "button_size": [
+          132.0,
+          150.0
+        ],
+        "pressed_connections": 1,
+        "role": "stable"
+      },
+      {
+        "art_mouse_ignore": true,
+        "button": "WorkshopBuild",
+        "button_size": [
+          122.0,
+          150.0
+        ],
+        "pressed_connections": 1,
+        "role": "siege_workshop"
+      },
+      {
+        "art_mouse_ignore": true,
+        "button": "WatchtowerBuild",
+        "button_size": [
+          138.0,
+          150.0
+        ],
+        "pressed_connections": 1,
+        "role": "watchtower"
+      },
+      {
+        "art_mouse_ignore": true,
+        "button": "StorehouseBuild",
+        "button_size": [
+          116.0,
+          150.0
+        ],
+        "pressed_connections": 1,
+        "role": "storehouse"
+      },
+      {
+        "art_mouse_ignore": true,
+        "button": "GrandAction0",
+        "button_size": [
+          132.0,
+          119.0
+        ],
+        "pressed_connections": 1,
+        "role": "house"
+      },
+      {
+        "art_mouse_ignore": true,
+        "button": "GrandAction1",
+        "button_size": [
+          132.0,
+          119.0
+        ],
+        "pressed_connections": 1,
+        "role": "farm"
+      }
+    ],
+    "environment": {
+      "actual_active_grove_count": 2,
+      "actual_current_groves": [
+        {
+          "id": 1,
+          "species": [
+            "pine",
+            "spruce",
+            "beech"
+          ],
+          "surface_count": 9,
+          "trees": 3,
+          "triangles": 31440
+        },
+        {
+          "id": 4,
+          "species": [
+            "pine",
+            "spruce",
+            "beech"
+          ],
+          "surface_count": 9,
+          "trees": 3,
+          "triangles": 31440
+        }
+      ],
+      "actual_leaf_mip_textures_bound": true,
+      "actual_leaf_source_dimensions": {
+        "beech": 512,
+        "pine": 1024,
+        "spruce": 1024
+      },
+      "actual_normal_maps_bound": true,
+      "actual_prior_native_photo_groves": [],
+      "actual_raster_verified": false,
+      "authored_forest_profile": "vc-r96-native-mature-mixed-woodland/1",
+      "forest_error": "",
+      "forest_quality_hold": "r96_mature_woodland_private_pending_real_raster",
+      "ground_composition_profile": "vc-r98-coherent-native-landscape/1",
+      "ground_error": "",
+      "ground_material_profile": "vc-r95-original-photo-relief-2k/1",
+      "leaf_alpha_cutoff": 0.42,
+      "max_current_installed_groves": 2,
+      "native_authored_forest_admitted": false,
+      "native_authored_forest_pilot_enabled": true,
+      "normal_source_pixels": [
+        2048,
+        2048
+      ],
+      "normal_source_sha256": [
+        "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+      ],
+      "phone_verified": false,
+      "schema": "vc-r82-native-environment/1"
+    },
+    "failures": [],
+    "forest_quality_admitted": false,
+    "initial_hud": {
+      "actual_controls": {
+        "commands": {
+          "name": "CommandDeck",
+          "rect": [
+            820.0,
+            864.0,
+            126.0,
+            82.0
+          ],
+          "visible": true
+        },
+        "expand": {
+          "enabled": true,
+          "name": "ExpandTacticalMap",
+          "rect": [
+            171.0,
+            892.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "feedback": {
+          "name": "FieldFeedbackTray",
+          "rect": [
+            232.0,
+            891.0,
+            227.0,
+            55.0
+          ],
+          "visible": true
+        },
+        "header": {
+          "name": "TeamHeader",
+          "rect": [
+            14.0,
+            14.0,
+            372.0,
+            47.0
+          ],
+          "visible": true
+        },
+        "home": {
+          "enabled": true,
+          "name": "TeamHome",
+          "rect": [
+            752.0,
+            16.0,
+            72.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "ledger": {
+          "name": "RealmResourceLedger",
+          "rect": [
+            19.0,
+            15.0,
+            362.0,
+            45.0
+          ],
+          "visible": true
+        },
+        "menu": {
+          "enabled": true,
+          "name": "RealmMatchMenu",
+          "rect": [
+            828.0,
+            16.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "minimap": {
+          "name": "TacticalMap",
+          "rect": [
+            14.0,
+            781.0,
+            150.0,
+            165.0
+          ],
+          "visible": true
+        },
+        "navigation": {
+          "name": "RealmNavigationDock",
+          "rect": [
+            749.0,
+            14.0,
+            136.0,
+            58.0
+          ],
+          "visible": true
+        },
+        "pause": {
+          "enabled": true,
+          "name": "PauseMatch",
+          "rect": [
+            892.0,
+            14.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "status": {
+          "name": "R70ActualMatchStatusDock",
+          "rect": [
+            393.0,
+            14.0,
+            85.0,
+            53.0
+          ],
+          "visible": true
+        }
+      },
+      "actual_css_scale": null,
+      "actual_css_scale_measured": false,
+      "actual_geometry_hold": false,
+      "actual_layout": "bottom_corner_side",
+      "actual_layout_scale": 1.0,
+      "actual_layout_scale_source": "native_logical_reference_headless",
+      "actual_mounted": true,
+      "actual_native_command_identity_retained": true,
+      "actual_safe_rect": [
+        14.0,
+        14.0,
+        932.0,
+        932.0
+      ],
+      "actual_touch_min_logical": 54.0,
+      "actual_touch_reference_hold": false,
+      "actual_web_css_viewport": [],
+      "schema": "vc-r72-native-hud-geometry/1"
+    },
+    "pass": true,
+    "phone": false,
+    "physical_touch": false,
+    "public": false,
+    "schema": "vc-r100-private-mature-forest-hud-actual-native/1",
+    "selected_hud": {
+      "actual_controls": {
+        "commands": {
+          "name": "CommandDeck",
+          "rect": [
+            278.0,
+            585.0,
+            668.0,
+            361.0
+          ],
+          "visible": true
+        },
+        "expand": {
+          "enabled": true,
+          "name": "ExpandTacticalMap",
+          "rect": [
+            171.0,
+            892.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "feedback": {
+          "name": "FieldFeedbackTray",
+          "rect": [
+            721.0,
+            482.0,
+            225.0,
+            96.0
+          ],
+          "visible": true
+        },
+        "header": {
+          "name": "TeamHeader",
+          "rect": [
+            14.0,
+            14.0,
+            372.0,
+            47.0
+          ],
+          "visible": true
+        },
+        "home": {
+          "enabled": true,
+          "name": "TeamHome",
+          "rect": [
+            752.0,
+            16.0,
+            72.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "ledger": {
+          "name": "RealmResourceLedger",
+          "rect": [
+            19.0,
+            15.0,
+            362.0,
+            45.0
+          ],
+          "visible": true
+        },
+        "menu": {
+          "enabled": true,
+          "name": "RealmMatchMenu",
+          "rect": [
+            828.0,
+            16.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "minimap": {
+          "name": "TacticalMap",
+          "rect": [
+            14.0,
+            781.0,
+            150.0,
+            165.0
+          ],
+          "visible": true
+        },
+        "navigation": {
+          "name": "RealmNavigationDock",
+          "rect": [
+            749.0,
+            14.0,
+            136.0,
+            58.0
+          ],
+          "visible": true
+        },
+        "pause": {
+          "enabled": true,
+          "name": "PauseMatch",
+          "rect": [
+            892.0,
+            14.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "status": {
+          "name": "R70ActualMatchStatusDock",
+          "rect": [
+            393.0,
+            14.0,
+            85.0,
+            53.0
+          ],
+          "visible": true
+        }
+      },
+      "actual_css_scale": null,
+      "actual_css_scale_measured": false,
+      "actual_geometry_hold": false,
+      "actual_layout": "bottom_corner_side",
+      "actual_layout_scale": 1.0,
+      "actual_layout_scale_source": "native_logical_reference_headless",
+      "actual_mounted": true,
+      "actual_native_command_identity_retained": true,
+      "actual_safe_rect": [
+        14.0,
+        14.0,
+        932.0,
+        932.0
+      ],
+      "actual_touch_min_logical": 54.0,
+      "actual_touch_reference_hold": false,
+      "actual_web_css_viewport": [],
+      "schema": "vc-r72-native-hud-geometry/1"
+    }
+  },
+  "actual_raster": false,
+  "actual_browser": false,
+  "physical_touch": false,
+  "public": false
+}

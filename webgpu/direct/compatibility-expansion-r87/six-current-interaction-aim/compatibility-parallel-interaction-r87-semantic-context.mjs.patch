@@ -1,0 +1,22 @@
+--- compatibility-parallel-interaction-r82-semantic-context.mjs
++++ compatibility-parallel-interaction-r87-semantic-context.mjs
+@@ -158,7 +158,18 @@
+  function canPresent(){const c=getContext();return ownsIntent(c)&&typeof getCallback()==='function'&&fresh({...c,armed:true},now(),{allowHidden:true});}
+  function available(){const c=getContext();return ownsIntent(c)&&fresh({...c,armed:true},now())&&typeof getCallback()==='function';}
+  function ready(){return enabled&&!pending&&available()&&fresh(ctx(),now());}
+- function previewAim(request){if(!ready())return {candidate:null,reason:'actual current interaction not ready'};return diagnoseCurrentAim({c:ctx(),request,now,fresh,project,ground,classifyTap,wireSemantic});}
++ // Read-only exact-current witness. Use one owned projection and one clock
++ // snapshot instead of opaque ready()/available()/ctx() reads. Native gesture
++ // dispatch still independently uses the original eventFailure/freshness gate.
++ function previewAim(request){
++  const c=ctx(),t=now(),a=c?.a,r=c?.r,s=c?.surface;
++  const stamp=v=>v?{session:v.session??null,sequence:v.sequence??null,tick:v.tick??null}:null;
++  const gate={active:!!a?.active,enabled,armedEpoch,epoch:c?.epoch??null,ownedIntent:ownsIntent(c),callback:typeof getCallback()==='function',pending:!!pending,armed:!!c?.armed,canvasConnected:!!c?.canvas?.isConnected,visibility:c?.canvas?.style.visibility??null,pointerEvents:c?.canvas?.style.pointerEvents??null,native:stamp(a),projection:stamp(r),surface:stamp(s),projectionCommitted:r?.actualFrame===true,interactiveScope:r?.interactiveScope===true,packetAgeMs:Number.isFinite(c?.at)?t-c.at:null,maxAgeMs:MAX_AGE,documentVisible:!c?.canvas?.ownerDocument?.hidden,witnessAt:t,hostReason:reason};
++  const failure=gate.pending?'request-pending':!gate.callback?'native-callback-missing':!gate.ownedIntent?'preview-intent-not-owned':!gate.enabled?'interaction-not-enabled':freshnessFailure(c,t);
++  if(failure)return {candidate:null,reason:'actual current interaction not ready',gateReason:failure,gate};
++  const checked=diagnoseCurrentAim({c,request,now,fresh,project,ground,classifyTap,wireSemantic});
++  return {...checked,gateReason:checked.candidate?'actual-current-candidate':'classifier-held',gate};
++ }
+  function suspend(r){enabled=false;armedEpoch=null;release();if(!pending)reason=r;}
+  function down(e){
+   if(!e.isTrusted||e.button!==0||!['touch','mouse','pen'].includes(e.pointerType)||e.currentTarget!==canvas)return;

@@ -1,0 +1,74 @@
+{
+  "actual_export_sha256": "a39b2751bda6365402f3be848faaddc6b8dfaa08a9a8c50c5c05463ce5c2fa5e",
+  "actual_native_art_proof_sha256": "3847896bef59f0030ad66aa84f320167c04b1d0dc3eb47c33076a977921f328a",
+  "browser": false,
+  "entry": "frontier-four-r94-native-playable-private.html",
+  "files": {
+    "frontier-four-r94-native-playable-private.html": {
+      "bytes": 2986,
+      "sha256": "d82e5cfe24e9f0960c0ea4757abdd7d61214485369a8e72b713bb9ceb2b9f937"
+    },
+    "frontier-r94-native-playable-private-f7a636a958e36a81da60dc74b769fdd76faea0a83de54d414eeeef10ee1bdce0.pck": {
+      "bytes": 111513352,
+      "sha256": "f7a636a958e36a81da60dc74b769fdd76faea0a83de54d414eeeef10ee1bdce0"
+    },
+    "frontier-r94-native-playable-private.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-r94-native-playable-private.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-r94-native-playable-private.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-r94-native-playable-private.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-r94-native-playable-private.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-r94-native-playable-private.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-r94-native-playable-private.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "native-only-manifest.json": {
+      "bytes": 1468,
+      "sha256": "c348e10384655d260775cec967ef32a3c5d029f63cf70289332e063cc7849542"
+    },
+    "passive-host-source.json": {
+      "bytes": 353,
+      "sha256": "86a95a588bf48bfc086c5b88daaed7762b975326e9cb33665ef65c1cc1c58315"
+    },
+    "runtime/native-only-boot.mjs": {
+      "bytes": 4904,
+      "sha256": "caa3b5eac1bf2aaf58175d71f54cbcfad44e53f395786412da889f02c3d8d9ed"
+    },
+    "runtime/r65-frame-attest.mjs": {
+      "bytes": 2736,
+      "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf"
+    },
+    "runtime/r83-startup-admission.mjs": {
+      "bytes": 24399,
+      "sha256": "3043c54076f57fdc1a285e8797b1747363de987eacc0f171989c93678dd9e574"
+    },
+    "runtime/wait-current-four-native-aim-r90.mjs": {
+      "bytes": 3611,
+      "sha256": "a41dea9f9b7189c3054994e985018fc6c637bc5ed96014da687020a8141267da"
+    }
+  },
+  "manifest_sha256": "c348e10384655d260775cec967ef32a3c5d029f63cf70289332e063cc7849542",
+  "native_only_private": true,
+  "pack_sha256": "f7a636a958e36a81da60dc74b769fdd76faea0a83de54d414eeeef10ee1bdce0",
+  "private": true,
+  "public": false,
+  "schema": "vc-r94-native-only-stage-receipt/1"
+}

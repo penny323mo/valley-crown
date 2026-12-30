@@ -1,0 +1,261 @@
+{
+  "actual": {
+    "actual_query_ray_samples": 81,
+    "browser": false,
+    "camera": {
+      "actual_visual_is_donor": true,
+      "applied": true,
+      "basis_unchanged": true,
+      "input_projection_unchanged": true,
+      "new_castle_body": [
+        521.186950683594,
+        133.014266967773,
+        125.636962890625,
+        150.450576782227
+      ],
+      "new_focus": [
+        53.1329231262207,
+        1.11766636371613
+      ],
+      "new_size": 19.5,
+      "old_castle_body": [
+        605.466674804688,
+        160.182586669922,
+        79.0297241210938,
+        94.6382598876953
+      ],
+      "old_focus": [
+        49.3000030517578,
+        0.0
+      ],
+      "old_size": 31.0,
+      "opening": true,
+      "scope": "native actual projected rectangles, not raster or phone quality claim",
+      "stock_types": [
+        0,
+        1,
+        2
+      ],
+      "visible_actor_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "visible_stock_ids": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    "complete": {
+      "capacity": 15,
+      "tick": 134
+    },
+    "failures": [],
+    "keep": {
+      "actual_current_occupied_samples": 300,
+      "actual_materials": [
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+          "normal_pixels": 1024,
+          "old_diffuse_pixels": 256,
+          "role": "dressed_l1",
+          "triangles": 6702
+        },
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+          "normal_pixels": 1024,
+          "old_diffuse_pixels": 512,
+          "role": "stone_l1",
+          "triangles": 7232
+        },
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "normal_pixels": 1024,
+          "old_diffuse_pixels": 128,
+          "role": "wood_l1",
+          "triangles": 48
+        },
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "normal_pixels": 1024,
+          "old_diffuse_pixels": 128,
+          "role": "wood_l1",
+          "triangles": 180
+        }
+      ],
+      "actual_mesh_roles": {
+        "dark_l1": 1260,
+        "dressed_l1": 6702,
+        "iron_l1": 84,
+        "lead_l1": 94,
+        "stone_l1": 7232,
+        "wood_l1": 228
+      },
+      "actual_raster_verified": false,
+      "actual_visible_detail": true,
+      "binding_error": "",
+      "fit_scale": 0.112970984769351,
+      "fitted_bounds": [
+        -1.83013010025024,
+        0.0,
+        -1.22880256175995,
+        3.66026020050049,
+        3.14644479751587,
+        2.75643658638
+      ],
+      "old_query_bounds": [
+        -1.85800004005432,
+        0.0,
+        -1.44836854934692,
+        3.71600008010864,
+        3.26119995117188,
+        3.19556856155396
+      ],
+      "old_query_cache": "0:compound",
+      "old_query_triangles": 8570,
+      "original_query_retained": true,
+      "phone_verified": false,
+      "schema": "vc-r83-duel-native-detailed-keep/1",
+      "source_asset": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+      "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+      "source_triangles": 15600
+    },
+    "native_synthetic_input": true,
+    "native_touch_trace": [
+      {
+        "actual_model": -9223371864116558239,
+        "canceled": false,
+        "clear_ground": true,
+        "down": true,
+        "first_pick_eligible": true,
+        "index": 0,
+        "native_ms": 10618,
+        "native_tick_after": 1,
+        "native_tick_before": 1,
+        "own_direct_candidate": {
+          "actor": 1,
+          "offset_px": 0.0,
+          "point": [
+            487.060455322266,
+            391.567474365234
+          ]
+        },
+        "owned_intent_after": 1,
+        "owned_intent_before": -1,
+        "pending_after": "",
+        "picked_after": [],
+        "picked_before": [],
+        "readback_sequence": 0,
+        "screen": [
+          487.060455322266,
+          391.567474365234
+        ]
+      },
+      {
+        "actual_model": -9223371864116558239,
+        "canceled": false,
+        "clear_ground": true,
+        "down": false,
+        "first_pick_eligible": true,
+        "index": 0,
+        "native_ms": 10619,
+        "native_tick_after": 1,
+        "native_tick_before": 1,
+        "own_direct_candidate": {
+          "actor": 1,
+          "offset_px": 0.0,
+          "point": [
+            487.060455322266,
+            391.567474365234
+          ]
+        },
+        "owned_intent_after": -1,
+        "owned_intent_before": 1,
+        "pending_after": "",
+        "picked_after": [
+          1
+        ],
+        "picked_before": [],
+        "readback_sequence": 0,
+        "screen": [
+          487.060455322266,
+          391.567474365234
+        ]
+      }
+    ],
+    "paid": {
+      "bank_after": [
+        115,
+        65,
+        24
+      ],
+      "bank_before": [
+        115,
+        110,
+        24
+      ],
+      "cell": [
+        53,
+        -6
+      ],
+      "read_only_checks": 1,
+      "site": 1,
+      "worker": 1
+    },
+    "pass": true,
+    "raster": false,
+    "schema": "vc-r87-duel-native-camera-touch-proof/1"
+  },
+  "actual_attempts": 1,
+  "actual_log_sha256": "3ff3c6c77fca73b94e2751e05e5ab659797fb350478e56e630e7b7bbc0c992a5",
+  "browser": false,
+  "checks": {
+    "frontier_r62_duel_art_view.gd": {
+      "exit": 0,
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "frontier_r87_duel_tactical_camera.gd": {
+      "exit": 0,
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "proof_r87_duel_tactical_camera.gd": {
+      "exit": 0,
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    }
+  },
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "exit": 0,
+  "export": false,
+  "native_runtime_pass": true,
+  "phone": false,
+  "prior_r84_native_receipt_sha256": "e92921680fa2853cd407d24bc6b0dfa7fe68eebc5a7f6eb1ace434334ccafc71",
+  "prior_r84_source_receipt_sha256": "5c064f9ac543ed8abdea8776e1e1504a0fcfe5c398b99669af16cdc0db7a4792",
+  "push": false,
+  "r86_shared_camera_sha256": "407bc9328a6e009029c36c35715289f456187293bbbbeb114ae6e66c19c5870e",
+  "raster": false,
+  "schema": "vc-r87-duel-camera-native-actual/1",
+  "source_pins": {
+    "frontier_r62_duel_art_view.gd": "c17092fc28b4b3fb9173d4b0b027f5142b58a6337164aa986b4e50c4e27517d8",
+    "frontier_r83_duel_detailed_keep.gd": "70e273600966c7d22ee7b56a4785723a4cdca4b71b280684de3d8a3537bbccd6",
+    "frontier_r87_duel_tactical_camera.gd": "37aaf77f8d170043cf1e97a1f59da493fc20dc0d7b88e1fbc1a55d8d927aa81b",
+    "proof_r87_duel_tactical_camera.gd": "e0214b45f9631db292bac2cfdb8a4cee727f0b74b66fba728b65681a1f9a958b"
+  },
+  "uid_path_fallback_warnings": 15
+}

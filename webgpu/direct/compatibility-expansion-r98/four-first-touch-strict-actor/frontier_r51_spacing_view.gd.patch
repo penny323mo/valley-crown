@@ -1,0 +1,13 @@
+--- a/frontier_r51_spacing_view.gd
++++ b/frontier_r51_spacing_view.gd
+@@ -59,6 +59,10 @@
+ 
+ func exact_open_pad_fallback_active()->bool:return _lab_scope() and not staff_overview
+ func preview_worker_tap_scope()->bool:return exact_open_pad_fallback_active()
++# Exact actual native 4P lane only. Other modes, Three ownership, mouse,
++# context commands and multi-finger/box gesture paths retain their rules.
++func r98_native_first_touch_strict_actor()->bool:
++	return r90_compact_aim.native_surface(self) and preview_first_worker_tap_active()
+ 
+ func _show_lab_menu():
+ 	r90_compact_aim.reset()

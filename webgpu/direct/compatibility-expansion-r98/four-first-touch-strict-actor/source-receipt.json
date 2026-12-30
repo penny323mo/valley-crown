@@ -1,0 +1,72 @@
+{
+  "actual_browser": false,
+  "actual_native_runtime": false,
+  "actual_prior_trace": [
+    {
+      "aim_sequence": 62,
+      "canceled": false,
+      "clear_ground": true,
+      "down": true,
+      "first_pick_eligible": true,
+      "index": 0,
+      "model": -9223371864418548000,
+      "native_ms": 80788,
+      "native_tick_after": 79,
+      "native_tick_before": 79,
+      "own_direct_candidate": {},
+      "owned_intent_after": -1,
+      "owned_intent_before": -1,
+      "pending_after": "",
+      "picked_after": [],
+      "picked_before": [],
+      "screen": [
+        459.616302490234,
+        310.622833251953
+      ]
+    },
+    {
+      "aim_sequence": 62,
+      "canceled": false,
+      "clear_ground": true,
+      "down": false,
+      "first_pick_eligible": true,
+      "index": 0,
+      "model": -9223371864418548000,
+      "native_ms": 80791,
+      "native_tick_after": 79,
+      "native_tick_before": 79,
+      "own_direct_candidate": {},
+      "owned_intent_after": -1,
+      "owned_intent_before": -1,
+      "pending_after": "",
+      "picked_after": [
+        3
+      ],
+      "picked_before": [],
+      "screen": [
+        459.616302490234,
+        310.622833251953
+      ]
+    }
+  ],
+  "actual_source_trace_sha256": "c08f214de4d0c3daa8e1568a5a5cab7b204f9f94dbc4e2c32b979aec056c43f5",
+  "changes": {
+    "frontier_r51_spacing_view.gd": {
+      "after": "18099d0cdd5b534eccd4e277e36dee11eac4ccf86ca831070989bc81d4f09b98",
+      "base": "/workspace/scratch/539b1a9434de/vc-r96-four-visual-product-source/project/frontier_r51_spacing_view.gd",
+      "before": "1e0d1232b2f5eb2d6f3127aab393b731d6e51c3c217d51ee20a61cd2e4ee7493"
+    },
+    "frontier_team_view.gd": {
+      "after": "be0ffbee9a4c97cb3cf1c1b240fa6a857f785e8651ed26e0150637f88ade065b",
+      "base": "/workspace/scratch/539b1a9434de/vc-r97-native-hud-art/overlay/frontier_team_view.gd",
+      "before": "917de9a4a9c2e5f5ffc09266df1c78d1d20947a3f0e92bc0f8f16dc12c09b322"
+    }
+  },
+  "gesture_classifier_changed": false,
+  "native_model_changed": false,
+  "only_first_physical_native_four_tap_fallback": true,
+  "public": false,
+  "schema": "vc-r98-native-four-first-touch-strict-actor-source/1",
+  "source_only": true,
+  "strict_radius_changed": false
+}

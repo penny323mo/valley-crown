@@ -1,0 +1,271 @@
+{
+  "active": {
+    "actual_pose_changes": true,
+    "body_triangles": 16816,
+    "cloth_slots": 2,
+    "detail_count": 4,
+    "geometry": {
+      "bind_count": 20,
+      "mesh_id": -9223371778150102021,
+      "skeleton_id": 240467840027,
+      "skin_id": -9223371796655371232,
+      "surfaces": [
+        {
+          "name": "Skin_2",
+          "triangles": 1308
+        },
+        {
+          "diffuse": [
+            256,
+            256
+          ],
+          "name": "Hair_Brown",
+          "normal": [
+            256,
+            256
+          ],
+          "triangles": 2240
+        },
+        {
+          "diffuse": [
+            256,
+            256
+          ],
+          "name": "Leather_Brown",
+          "normal": [
+            256,
+            256
+          ],
+          "triangles": 1128
+        },
+        {
+          "name": "Sole_Black",
+          "triangles": 200
+        },
+        {
+          "diffuse": [
+            1024,
+            512
+          ],
+          "name": "Face_G",
+          "triangles": 3072
+        },
+        {
+          "diffuse": [
+            256,
+            256
+          ],
+          "name": "Wool_Brown",
+          "normal": [
+            256,
+            256
+          ],
+          "triangles": 1476
+        },
+        {
+          "diffuse": [
+            2048,
+            2052
+          ],
+          "name": "Wool_Green",
+          "normal": [
+            1024,
+            1026
+          ],
+          "triangles": 1304
+        },
+        {
+          "diffuse": [
+            2048,
+            2052
+          ],
+          "name": "Wool_Cream",
+          "normal": [
+            1024,
+            1026
+          ],
+          "triangles": 4828
+        },
+        {
+          "diffuse": [
+            256,
+            256
+          ],
+          "name": "Wrap_Wool",
+          "normal": [
+            256,
+            256
+          ],
+          "triangles": 1260
+        },
+        {
+          "diffuse": [
+            1024,
+            1024
+          ],
+          "name": "Existing Worker Tools (Quaternius / KayKit source)",
+          "triangles": 264
+        }
+      ]
+    },
+    "native_clip": "gather_food",
+    "phase_after": 0.690457333333335,
+    "phase_before": 0.486903000000001
+  },
+  "actual_exit": 0,
+  "actual_helper_receipt": {
+    "actual_phone_verified": false,
+    "actual_raster_verified": false,
+    "bounded_detail": 4,
+    "current_onscreen_worker_rows": [
+      {
+        "authored_detail_body_triangles": 16816,
+        "cloth_normal_dimensions": [
+          1024,
+          1026
+        ],
+        "exact_native_anatomy_binds": 17,
+        "existing_native_total_binds": 20,
+        "id": 1,
+        "native_clip": "gather_food",
+        "native_phase": 0.486903000000001,
+        "native_tool_triangles": 264,
+        "old_body_triangles": 5150,
+        "photographed_cloth_source_dimensions": [
+          2048,
+          2052
+        ],
+        "projected_height": 22.4668579101562,
+        "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+        "same_native_skin_animation_and_body_transform": true,
+        "team": 0
+      },
+      {
+        "authored_detail_body_triangles": 16816,
+        "cloth_normal_dimensions": [
+          1024,
+          1026
+        ],
+        "exact_native_anatomy_binds": 17,
+        "existing_native_total_binds": 20,
+        "id": 3,
+        "native_clip": "gather_wood",
+        "native_phase": 0.486903000000001,
+        "native_tool_triangles": 264,
+        "old_body_triangles": 5150,
+        "photographed_cloth_source_dimensions": [
+          2048,
+          2052
+        ],
+        "projected_height": 22.4668579101562,
+        "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+        "same_native_skin_animation_and_body_transform": true,
+        "team": 0
+      },
+      {
+        "authored_detail_body_triangles": 16816,
+        "cloth_normal_dimensions": [
+          1024,
+          1026
+        ],
+        "exact_native_anatomy_binds": 17,
+        "existing_native_total_binds": 20,
+        "id": 2,
+        "native_clip": "gather_food",
+        "native_phase": 0.486903000000001,
+        "native_tool_triangles": 264,
+        "old_body_triangles": 5150,
+        "photographed_cloth_source_dimensions": [
+          2048,
+          2052
+        ],
+        "projected_height": 22.4668579101562,
+        "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+        "same_native_skin_animation_and_body_transform": true,
+        "team": 0
+      },
+      {
+        "authored_detail_body_triangles": 16816,
+        "cloth_normal_dimensions": [
+          1024,
+          1026
+        ],
+        "exact_native_anatomy_binds": 17,
+        "existing_native_total_binds": 20,
+        "id": 5,
+        "native_clip": "gather_wood",
+        "native_phase": 0.486903000000001,
+        "native_tool_triangles": 264,
+        "old_body_triangles": 5150,
+        "photographed_cloth_source_dimensions": [
+          2048,
+          2052
+        ],
+        "projected_height": 22.4668884277344,
+        "real_source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+        "same_native_skin_animation_and_body_transform": true,
+        "team": 0
+      }
+    ],
+    "error": "",
+    "schema": "vc-r83-native-worker-detail/1"
+  },
+  "actual_imported_scene_sha256": "373f0bfceac8416aa7e76a01804de73aa4514f30370269f310112dcb892bd4ce",
+  "actual_raster": false,
+  "before": {
+    "bind_count": 20,
+    "mesh_id": -9223371796672148449,
+    "skeleton_id": 240467840027,
+    "skin_id": -9223371796655371232,
+    "surfaces": [
+      {
+        "diffuse": [
+          512,
+          512
+        ],
+        "name": "Mobile single PBR atlas",
+        "normal": [
+          512,
+          512
+        ],
+        "triangles": 5150
+      },
+      {
+        "diffuse": [
+          1024,
+          1024
+        ],
+        "name": "Existing Worker Tools (Quaternius / KayKit source)",
+        "triangles": 264
+      }
+    ]
+  },
+  "browser": false,
+  "check_only_exit": 0,
+  "error_warning_count": 0,
+  "failures": [],
+  "fallback": {
+    "detail_count": 0,
+    "old_mesh_restored": true,
+    "target_detail_removed": true
+  },
+  "fixture_excluded_from_source": true,
+  "fixture_sha256": "631293de2d204a9935d7233561e74aa9ac18651c40adb6ec4dc019310b063586",
+  "helper_donor_loaded": true,
+  "helper_texture_roles": [
+    "diff",
+    "normal"
+  ],
+  "old_photo_canopy_fallback": true,
+  "opening_current_native_workers": 7,
+  "original_source_unchanged": true,
+  "pass": true,
+  "phone": false,
+  "public": false,
+  "raw_log_sha256": "eca85caa5395b9e20a886067998f074224e57e94ce5fe15147a4e15287ed5318",
+  "schema": "vc-r86-worker-binding-proof/1",
+  "scope": "actual current native worker binding, exact original native skeleton/skin, actual animation and selection, bounded view-only detail and offscreen restoration; no render or fixture state writes",
+  "source_receipt_sha256": "c350bda321efb56e303826a7668334e0f02837c67e5e39f4bdd6530d5abd774a",
+  "source_unchanged": true,
+  "target_id": 1
+}

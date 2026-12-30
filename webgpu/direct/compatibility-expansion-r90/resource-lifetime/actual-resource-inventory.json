@@ -1,0 +1,4758 @@
+{
+  "actual_browser_receipt_sha256": "ec57ec5cf3bd8fbb6f693121118b874de23c8b7e30d3fc8e14f27d074dd5863d",
+  "actual_crash_text": "Error('Page.evaluate: Target crashed ')",
+  "actual_img_inventory_rows": 152,
+  "actual_requests": 340,
+  "actual_stage_sha256": "c04f1171eb93bfe631c0ac468274375a6aef42056b8c087c114a18932a67a7cf",
+  "actual_transferred_bytes_from_http_content_length": 209187982,
+  "actual_unique_file_bytes": 204721766,
+  "actual_unique_img_bytes_hashes": 142,
+  "estimated_decoded_rgba8_all_slots": 203168536,
+  "estimated_decoded_rgba8_unique_hashes": 183245592,
+  "estimated_rgba8_mips_all_slots": 270891337,
+  "estimated_rgba8_mips_unique_hashes": 244327415,
+  "groups": {
+    "assets/barracks": {
+      "glb_buffer_views_declared_bytes": 0,
+      "glb_count": 0,
+      "image_count": 3,
+      "paths": 5,
+      "requests": 8,
+      "rgba8_bytes": 3145728,
+      "rgba8_mips_estimate": 4194303,
+      "transferred_bytes": 3637285
+    },
+    "assets/flags": {
+      "glb_buffer_views_declared_bytes": 194468,
+      "glb_count": 4,
+      "image_count": 0,
+      "paths": 4,
+      "requests": 4,
+      "rgba8_bytes": 0,
+      "rgba8_mips_estimate": 0,
+      "transferred_bytes": 208452
+    },
+    "assets/forest-floor": {
+      "glb_buffer_views_declared_bytes": 0,
+      "glb_count": 0,
+      "image_count": 1,
+      "paths": 1,
+      "requests": 1,
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "transferred_bytes": 92849
+    },
+    "assets/hd-material-r54": {
+      "glb_buffer_views_declared_bytes": 0,
+      "glb_count": 0,
+      "image_count": 7,
+      "paths": 7,
+      "requests": 7,
+      "rgba8_bytes": 117440512,
+      "rgba8_mips_estimate": 156587347,
+      "transferred_bytes": 27968322
+    },
+    "assets/nonwood": {
+      "glb_buffer_views_declared_bytes": 627060,
+      "glb_count": 1,
+      "image_count": 8,
+      "paths": 4,
+      "requests": 4,
+      "rgba8_bytes": 13283328,
+      "rgba8_mips_estimate": 17711103,
+      "transferred_bytes": 2886082
+    },
+    "assets/portraits": {
+      "glb_buffer_views_declared_bytes": 0,
+      "glb_count": 0,
+      "image_count": 8,
+      "paths": 10,
+      "requests": 10,
+      "rgba8_bytes": 2097152,
+      "rgba8_mips_estimate": 2796200,
+      "transferred_bytes": 351919
+    },
+    "assets/roles": {
+      "glb_buffer_views_declared_bytes": 9033059,
+      "glb_count": 6,
+      "image_count": 22,
+      "paths": 6,
+      "requests": 6,
+      "rgba8_bytes": 34078720,
+      "rgba8_mips_estimate": 45438286,
+      "transferred_bytes": 9572344
+    },
+    "assets/root": {
+      "glb_buffer_views_declared_bytes": 0,
+      "glb_count": 0,
+      "image_count": 0,
+      "paths": 1,
+      "requests": 1,
+      "rgba8_bytes": 0,
+      "rgba8_mips_estimate": 0,
+      "transferred_bytes": 51688
+    },
+    "assets/statics": {
+      "glb_buffer_views_declared_bytes": 2940444,
+      "glb_count": 6,
+      "image_count": 8,
+      "paths": 6,
+      "requests": 6,
+      "rgba8_bytes": 7005400,
+      "rgba8_mips_estimate": 9340532,
+      "transferred_bytes": 2964276
+    },
+    "assets/terrain-pbr": {
+      "glb_buffer_views_declared_bytes": 0,
+      "glb_count": 0,
+      "image_count": 4,
+      "paths": 4,
+      "requests": 7,
+      "rgba8_bytes": 4194304,
+      "rgba8_mips_estimate": 5592404,
+      "transferred_bytes": 3005174
+    },
+    "assets/tevy": {
+      "glb_buffer_views_declared_bytes": 2770316,
+      "glb_count": 5,
+      "image_count": 75,
+      "paths": 5,
+      "requests": 5,
+      "rgba8_bytes": 9781248,
+      "rgba8_mips_estimate": 13041639,
+      "transferred_bytes": 2227440
+    },
+    "assets/tevy-decoders": {
+      "glb_buffer_views_declared_bytes": 0,
+      "glb_count": 0,
+      "image_count": 0,
+      "paths": 3,
+      "requests": 8,
+      "rgba8_bytes": 0,
+      "rgba8_mips_estimate": 0,
+      "transferred_bytes": 1812564
+    },
+    "assets/textures": {
+      "glb_buffer_views_declared_bytes": 0,
+      "glb_count": 0,
+      "image_count": 2,
+      "paths": 2,
+      "requests": 2,
+      "rgba8_bytes": 2097152,
+      "rgba8_mips_estimate": 2796202,
+      "transferred_bytes": 591023
+    },
+    "assets/woodland": {
+      "glb_buffer_views_declared_bytes": 1521199,
+      "glb_count": 3,
+      "image_count": 12,
+      "paths": 3,
+      "requests": 3,
+      "rgba8_bytes": 6946816,
+      "rgba8_mips_estimate": 9262420,
+      "transferred_bytes": 1275680
+    },
+    "root": {
+      "glb_buffer_views_declared_bytes": 0,
+      "glb_count": 0,
+      "image_count": 2,
+      "paths": 7,
+      "requests": 7,
+      "rgba8_bytes": 2049600,
+      "rgba8_mips_estimate": 2732800,
+      "transferred_bytes": 145098108
+    },
+    "runtime": {
+      "glb_buffer_views_declared_bytes": 0,
+      "glb_count": 0,
+      "image_count": 0,
+      "paths": 245,
+      "requests": 247,
+      "rgba8_bytes": 0,
+      "rgba8_mips_estimate": 0,
+      "transferred_bytes": 2378005
+    },
+    "vendor": {
+      "glb_buffer_views_declared_bytes": 0,
+      "glb_count": 0,
+      "image_count": 0,
+      "paths": 14,
+      "requests": 14,
+      "rgba8_bytes": 0,
+      "rgba8_mips_estimate": 0,
+      "transferred_bytes": 5066771
+    }
+  },
+  "images": [
+    {
+      "encoded_bytes": 21443,
+      "format": "PNG",
+      "height": 600,
+      "image": null,
+      "mime": ".png",
+      "owner": "frontier-r86-native-combined-product.png",
+      "rgba8_bytes": 1920000,
+      "rgba8_mips_estimate": 2560000,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+      "width": 800
+    },
+    {
+      "encoded_bytes": 42877,
+      "format": "PNG",
+      "height": 256,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/portraits/icons/stable-current-webgpu.png",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "0beac8f9631a6cd39b398c496b002d3291b6bac66908f9bbdd3739cc81c62ba1",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 25670,
+      "format": "PNG",
+      "height": 256,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/portraits/icons/worker-team0.png",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "d467d5a875e2d1f1ab441f9c848e815b51dbc89870b506e4c96b642a500ff91d",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 19721,
+      "format": "PNG",
+      "height": 256,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/portraits/icons/spear-team0.png",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "b2f039ed1035e0c02fbe9f84a5c7123a348a88cb0d71a4908ed388885d3e58b9",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 24319,
+      "format": "PNG",
+      "height": 256,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/portraits/icons/bow-team0.png",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "b730c6db259197ea30390ac74f49575a75e0379b444d4ae50f15342957b3356c",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 52417,
+      "format": "PNG",
+      "height": 256,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/portraits/icons/tevy-housing.png",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "b28304653f813fe789ea4692d08efb6292860ef37937f56a55147de6c7ac5062",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 55730,
+      "format": "PNG",
+      "height": 256,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/portraits/icons/tevy-market.png",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "565ce06f8e6f5492cee86a3e18f5b382895eea5addbc78878ade2d236f130f4b",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 50703,
+      "format": "PNG",
+      "height": 256,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/portraits/icons/tevy-keep.png",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "9be3d32549abcb0bd32d1e4556803f643eb382a30da55897a043cd8da8a828ca",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 60776,
+      "format": "PNG",
+      "height": 256,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/portraits/icons/complete-barracks.png",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "04c839e3324946c4e0eb51a5390af256dd25f4638b6b817a92b96c6ca5f0dabd",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 59370,
+      "format": "PNG",
+      "height": 180,
+      "image": null,
+      "mime": ".png",
+      "owner": "vc-r3-icon-180.png",
+      "rgba8_bytes": 129600,
+      "rgba8_mips_estimate": 172800,
+      "sha256": "ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964",
+      "width": 180
+    },
+    {
+      "encoded_bytes": 176784,
+      "format": "PNG",
+      "height": 512,
+      "image": 0,
+      "mime": "image/png",
+      "owner": "assets/roles/worker-team0.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "ce62224c9d8503d574e508e2d7166bc6e902c94fdc6db9d915beb56b7f037b35",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 2249,
+      "format": "PNG",
+      "height": 512,
+      "image": 1,
+      "mime": "image/png",
+      "owner": "assets/roles/worker-team0.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "be1de55db39f17b2634a62377b364a35e37e8b0c8392e3c65c87902e82496126",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 270139,
+      "format": "PNG",
+      "height": 512,
+      "image": 2,
+      "mime": "image/png",
+      "owner": "assets/roles/worker-team0.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "a977733b318c8499345f65704779723f61719eff0f862d1b9667ece82be4b668",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 453219,
+      "format": "PNG",
+      "height": 1024,
+      "image": 3,
+      "mime": "image/png",
+      "owner": "assets/roles/worker-team0.glb",
+      "rgba8_bytes": 4194304,
+      "rgba8_mips_estimate": 5592405,
+      "sha256": "c9a1dd0a1e5a0e796ea6ca765ecfdd76a4567c283152b182ff9fe191854a2203",
+      "width": 1024
+    },
+    {
+      "encoded_bytes": 99504,
+      "format": "PNG",
+      "height": 256,
+      "image": 4,
+      "mime": "image/png",
+      "owner": "assets/roles/worker-team0.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "2274a485f66a0b07768806c81cb4dfc90ae5257c94fdfa79e1b992f38a5d1a9f",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 140012,
+      "format": "PNG",
+      "height": 256,
+      "image": 5,
+      "mime": "image/png",
+      "owner": "assets/roles/worker-team0.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "2c505fc865ec4b7640eeef994ef3a74660bdd922024815117756f1bb1c8dcd92",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 453219,
+      "format": "PNG",
+      "height": 1024,
+      "image": 0,
+      "mime": "image/png",
+      "owner": "assets/roles/spear-team0.glb",
+      "rgba8_bytes": 4194304,
+      "rgba8_mips_estimate": 5592405,
+      "sha256": "c9a1dd0a1e5a0e796ea6ca765ecfdd76a4567c283152b182ff9fe191854a2203",
+      "width": 1024
+    },
+    {
+      "encoded_bytes": 24359,
+      "format": "PNG",
+      "height": 256,
+      "image": 1,
+      "mime": "image/png",
+      "owner": "assets/roles/spear-team0.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "e85bf31b35ccd21c96fb8952838566dade21b2f5c663a8d682cd31e4db76df5a",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 71906,
+      "format": "PNG",
+      "height": 256,
+      "image": 2,
+      "mime": "image/png",
+      "owner": "assets/roles/spear-team0.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "e2f7621da2e28e5fa15de7d9c5d6a95f032f1750d663e8db7fea03ebe49b5b1a",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 121981,
+      "format": "PNG",
+      "height": 256,
+      "image": 3,
+      "mime": "image/png",
+      "owner": "assets/roles/spear-team0.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "0288b1682fcd1cb587eddc67e16475755515d53f6fbc8432f5a4b9bb3050f67b",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 492144,
+      "format": "PNG",
+      "height": 1024,
+      "image": 0,
+      "mime": "image/png",
+      "owner": "assets/roles/bow-team0.glb",
+      "rgba8_bytes": 4194304,
+      "rgba8_mips_estimate": 5592405,
+      "sha256": "18f7c20ba2bdb850d13208198cd3f2e1de4a5259e0258c347a5142a622ef21e9",
+      "width": 1024
+    },
+    {
+      "encoded_bytes": 176486,
+      "format": "JPEG",
+      "height": 512,
+      "image": null,
+      "mime": ".jpg",
+      "owner": "assets/textures/meadow_photo.jpg",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 414537,
+      "format": "PNG",
+      "height": 512,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/textures/civic_earth.png",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "25900218d94eaba1d7ab76b33ea9e342cebccf3c8a7d5f19c4737f7d2dc2eece",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 173834,
+      "format": "PNG",
+      "height": 512,
+      "image": 0,
+      "mime": "image/png",
+      "owner": "assets/roles/worker-team1.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "72a7c8c89373bf3758829ff607c75ed3303cb3aaa6626cbea794e85f027260a0",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 2249,
+      "format": "PNG",
+      "height": 512,
+      "image": 1,
+      "mime": "image/png",
+      "owner": "assets/roles/worker-team1.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "be1de55db39f17b2634a62377b364a35e37e8b0c8392e3c65c87902e82496126",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 270139,
+      "format": "PNG",
+      "height": 512,
+      "image": 2,
+      "mime": "image/png",
+      "owner": "assets/roles/worker-team1.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "a977733b318c8499345f65704779723f61719eff0f862d1b9667ece82be4b668",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 453219,
+      "format": "PNG",
+      "height": 1024,
+      "image": 3,
+      "mime": "image/png",
+      "owner": "assets/roles/worker-team1.glb",
+      "rgba8_bytes": 4194304,
+      "rgba8_mips_estimate": 5592405,
+      "sha256": "c9a1dd0a1e5a0e796ea6ca765ecfdd76a4567c283152b182ff9fe191854a2203",
+      "width": 1024
+    },
+    {
+      "encoded_bytes": 99504,
+      "format": "PNG",
+      "height": 256,
+      "image": 4,
+      "mime": "image/png",
+      "owner": "assets/roles/worker-team1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "2274a485f66a0b07768806c81cb4dfc90ae5257c94fdfa79e1b992f38a5d1a9f",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 140012,
+      "format": "PNG",
+      "height": 256,
+      "image": 5,
+      "mime": "image/png",
+      "owner": "assets/roles/worker-team1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "2c505fc865ec4b7640eeef994ef3a74660bdd922024815117756f1bb1c8dcd92",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 453219,
+      "format": "PNG",
+      "height": 1024,
+      "image": 0,
+      "mime": "image/png",
+      "owner": "assets/roles/spear-team1.glb",
+      "rgba8_bytes": 4194304,
+      "rgba8_mips_estimate": 5592405,
+      "sha256": "c9a1dd0a1e5a0e796ea6ca765ecfdd76a4567c283152b182ff9fe191854a2203",
+      "width": 1024
+    },
+    {
+      "encoded_bytes": 24086,
+      "format": "PNG",
+      "height": 256,
+      "image": 1,
+      "mime": "image/png",
+      "owner": "assets/roles/spear-team1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "f9129bdcd30743f8ebc6fae07437ee5222a5d9e7d38577346b9c4035d6b5a929",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 71906,
+      "format": "PNG",
+      "height": 256,
+      "image": 2,
+      "mime": "image/png",
+      "owner": "assets/roles/spear-team1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "e2f7621da2e28e5fa15de7d9c5d6a95f032f1750d663e8db7fea03ebe49b5b1a",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 121981,
+      "format": "PNG",
+      "height": 256,
+      "image": 3,
+      "mime": "image/png",
+      "owner": "assets/roles/spear-team1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "0288b1682fcd1cb587eddc67e16475755515d53f6fbc8432f5a4b9bb3050f67b",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 492144,
+      "format": "PNG",
+      "height": 1024,
+      "image": 0,
+      "mime": "image/png",
+      "owner": "assets/roles/bow-team1.glb",
+      "rgba8_bytes": 4194304,
+      "rgba8_mips_estimate": 5592405,
+      "sha256": "18f7c20ba2bdb850d13208198cd3f2e1de4a5259e0258c347a5142a622ef21e9",
+      "width": 1024
+    },
+    {
+      "encoded_bytes": 173026,
+      "format": "PNG",
+      "height": 512,
+      "image": 0,
+      "mime": "image/png",
+      "owner": "assets/statics/stock-0.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "80d44835e4899a5514b2a7fe64e9a6f5b902d9a169a1e552a221c00a32c2f46c",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 250334,
+      "format": "PNG",
+      "height": 512,
+      "image": 1,
+      "mime": "image/png",
+      "owner": "assets/statics/stock-0.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "3169bb86f1985fb578d13427429e65f07c3259e4ab6d7b9c7dbd3253217d2d1c",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 276093,
+      "format": "PNG",
+      "height": 512,
+      "image": 0,
+      "mime": "image/png",
+      "owner": "assets/statics/stock-1.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "ff3289b09b37e5ac5ca0dc769c05187987e8bd9fc64f592f72e82123ae03df00",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 120778,
+      "format": "PNG",
+      "height": 427,
+      "image": 1,
+      "mime": "image/png",
+      "owner": "assets/statics/stock-1.glb",
+      "rgba8_bytes": 356972,
+      "rgba8_mips_estimate": 475963,
+      "sha256": "8ff68b3beab338be442b12e522ae6baeefca022225f3256864b66cbeef972b0a",
+      "width": 209
+    },
+    {
+      "encoded_bytes": 118690,
+      "format": "PNG",
+      "height": 427,
+      "image": 2,
+      "mime": "image/png",
+      "owner": "assets/statics/stock-1.glb",
+      "rgba8_bytes": 356972,
+      "rgba8_mips_estimate": 475963,
+      "sha256": "2d909e4eb685663aefefac404553472c6311705440cdab404f7138612fcfd369",
+      "width": 209
+    },
+    {
+      "encoded_bytes": 486483,
+      "format": "PNG",
+      "height": 512,
+      "image": 0,
+      "mime": "image/png",
+      "owner": "assets/statics/stock-2.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "6c4e210a98d69b4ce5aa1d683e750cb4a08a71cf0a442c58c3ff880f1a94a150",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 262668,
+      "format": "PNG",
+      "height": 512,
+      "image": 1,
+      "mime": "image/png",
+      "owner": "assets/statics/stock-2.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "2769f6545d2747cd266684b4c27c19beba8519dedfed3cd78d80e8c3917aa043",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 592270,
+      "format": "PNG",
+      "height": 512,
+      "image": 2,
+      "mime": "image/png",
+      "owner": "assets/statics/stock-2.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "f8d9695c22adbc12179e1c7b2589f6d77612d00dc6d4f46e3330a61fded3c3a0",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 82835,
+      "format": "KTX2",
+      "height": 256,
+      "image": 0,
+      "mime": "image/ktx2",
+      "owner": "assets/nonwood/apple-tree-lod2.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "80038d70bb80361c71bdbff30c6357b77112c5e1fbbbea7fd9605e2ad6cbb1e8",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 24708,
+      "format": "KTX2",
+      "height": 256,
+      "image": 1,
+      "mime": "image/ktx2",
+      "owner": "assets/nonwood/apple-tree-lod2.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "cfd508c5beda1536262f8242b0ecb77aa9be0b1505b1dcce65ee662964c47f54",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 1431,
+      "format": "KTX2",
+      "height": 32,
+      "image": 2,
+      "mime": "image/ktx2",
+      "owner": "assets/nonwood/apple-tree-lod2.glb",
+      "rgba8_bytes": 8192,
+      "rgba8_mips_estimate": 10923,
+      "sha256": "44cd91817b56f902cc6ea820bbc09198882e10641d38265b45cf5a2086a681fb",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 186251,
+      "format": "KTX2",
+      "height": 512,
+      "image": 3,
+      "mime": "image/ktx2",
+      "owner": "assets/nonwood/apple-tree-lod2.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "c2ff33cc2ce6cb25336f174e9a1697a799b34aef6394a4ca25a69f8c2b6e7bf0",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 73723,
+      "format": "KTX2",
+      "height": 512,
+      "image": 4,
+      "mime": "image/ktx2",
+      "owner": "assets/nonwood/apple-tree-lod2.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "5a3cd7af579bd9ad9896290c4a83f7f95821cc4cfb0b1cb07db77eb3e47909b0",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 77227,
+      "format": "KTX2",
+      "height": 256,
+      "image": 0,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "3963bff013809ea9e6945be4ec6b57df504d2398a20bb28cf4f0539cc806efd7",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 21352,
+      "format": "KTX2",
+      "height": 256,
+      "image": 1,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "3ae00c07da75096792d502c4786adcc95b8877334ee1ea7dea2d34b708519f84",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 63828,
+      "format": "KTX2",
+      "height": 256,
+      "image": 2,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "87eb3a664f38e5afc96586acca0b302300cb42b06f5ddfb25f6cce596c2ad0c0",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 3751,
+      "format": "KTX2",
+      "height": 64,
+      "image": 3,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "8c3b09d923bbb2ffedb3582089fe6f8deb5b9877e28b81c7e0416b6e9d72b6df",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 1692,
+      "format": "KTX2",
+      "height": 64,
+      "image": 4,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "f11bd9762188f860108384986bbbfb3590a1f00d6866173a652a0fca707e55d9",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 5070,
+      "format": "KTX2",
+      "height": 64,
+      "image": 5,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "fee18fdf089054966745c7161e40d62a3e4b989a79bcb0f14d4bb1220de9f5ce",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 9040,
+      "format": "KTX2",
+      "height": 128,
+      "image": 6,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "e5128e887bfbf03e66ed6b8838d719a936cc01af6e1780c9f35ef6bd6b5a66ac",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 4039,
+      "format": "KTX2",
+      "height": 128,
+      "image": 7,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "b18ac69e19a7224840852e36db2c16925426064dda167ef34c872dafc93b519f",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 11470,
+      "format": "KTX2",
+      "height": 128,
+      "image": 8,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "8ef3debabb6c96d563c032764c8901c5cd7f40cde6041dd765ca04baebc57a65",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 322328,
+      "format": "KTX2",
+      "height": 512,
+      "image": 9,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "a88dcade542d13040e2ed41b5d621aa8adae3ba7a211c2792b33fd45fcde31b6",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 80714,
+      "format": "KTX2",
+      "height": 512,
+      "image": 10,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "a38c42dc447f7c1b22714240ac8d267b6180395652d579aa880cf82b4f95edb8",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 238465,
+      "format": "KTX2",
+      "height": 512,
+      "image": 11,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "77f40bb34af1e0dc209666a8061df4a31b02c38f23427d333115b9bdc980e26b",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 18272,
+      "format": "KTX2",
+      "height": 128,
+      "image": 12,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "c2a47dd6950d4c81e89002a916c43ff0c14ce5cb72abd9f670eb93a61b253124",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 5186,
+      "format": "KTX2",
+      "height": 128,
+      "image": 13,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "e5bca4248c935ec6249015a09c57f2cc591d3417b02044b20914b84cd079447d",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 15619,
+      "format": "KTX2",
+      "height": 128,
+      "image": 14,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/castle-keep-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "f41c9faa2d08763423043dbee45054de0c4be1e202b48010b82d7d0cd50ff909",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 18527,
+      "format": "KTX2",
+      "height": 128,
+      "image": 0,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "5c12a773a0af77a4baf70e68416826cc552cbc4c27476ffed5a04313cb9bd241",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 14689,
+      "format": "KTX2",
+      "height": 256,
+      "image": 1,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "3c7f9cef4606e4c23ec3195f2747eb637b30013fb3df51a7788346e2687c6d7f",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 3657,
+      "format": "KTX2",
+      "height": 64,
+      "image": 2,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "4aa51633631c60416fffed76398bc65a1cc5fa62667edfa7b64fd05282ede7ae",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 19646,
+      "format": "KTX2",
+      "height": 128,
+      "image": 3,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "5cdf813f982ca6e557c99c43cafd8e7a481c1f659fa598947bb5ff83b9a918b5",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 6759,
+      "format": "KTX2",
+      "height": 128,
+      "image": 4,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "69ed8891ea4fd4a0f754acbd389493363bf8d3c56ac9f9da5450ce0215b82dbe",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 4997,
+      "format": "KTX2",
+      "height": 64,
+      "image": 5,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "56ceb4c22ea638e25f850c13dca84df9ac81a1976beeebed6af64fbb4e146736",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 21032,
+      "format": "KTX2",
+      "height": 128,
+      "image": 6,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "7893517db0d3a35d6839ce297b93da1a4a57f4763a6e09f471b54a7b6eabe3b4",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 5872,
+      "format": "KTX2",
+      "height": 128,
+      "image": 7,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "6e75550d296999cadbc691d70efe30d3947bc54350e5b28f1fa76143bddb5156",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 5173,
+      "format": "KTX2",
+      "height": 64,
+      "image": 8,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "65c29bf03d423bc08eff3ae6c8dcae6a53dffb55ab7a91939b139bc8d5736e83",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 3751,
+      "format": "KTX2",
+      "height": 64,
+      "image": 9,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "2bba717a880c2c96cc62f4ae1eaa399729a080f4cb1a5ebff15e2f3467666056",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 1692,
+      "format": "KTX2",
+      "height": 64,
+      "image": 10,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "865493e594ef8cd2fbe2e532d74a4198eaf098cd3964d29733624e3cb3904cf4",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 5027,
+      "format": "KTX2",
+      "height": 64,
+      "image": 11,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "344ec080c2b475b40b86838bb27826d8468d52f53cbe09ec7194a8fb0f7ff3f8",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 19595,
+      "format": "KTX2",
+      "height": 128,
+      "image": 12,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "7dc3a35982f2c114b824e006122f9f02a715a0ecde2b030fb13fe6f550677214",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 1902,
+      "format": "KTX2",
+      "height": 128,
+      "image": 13,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "66316578efc5698e2cecba055e6e867b5ab7bcc8de7c61630ece6e1ed690f687",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 3639,
+      "format": "KTX2",
+      "height": 64,
+      "image": 14,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "1a9b0dbcac9743b6ebba4f78f08becf77094287e107d9c968789250f4c11b38f",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 20304,
+      "format": "KTX2",
+      "height": 128,
+      "image": 15,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "6991ba41c0838b9439043c139e9673759f4e2836356b05f764da6cff36c7f9d8",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 18825,
+      "format": "KTX2",
+      "height": 256,
+      "image": 16,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "21e86612baef46fc57960e32dd75229ec03ae9bf54a6ecfd913d8464c711952a",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 3660,
+      "format": "KTX2",
+      "height": 64,
+      "image": 17,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "9ffe77ce058bac16a49f06112707a0b1c64e235f45ef1e26cab06beb966a89de",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 18051,
+      "format": "KTX2",
+      "height": 128,
+      "image": 18,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "8f4623dbde379b4b039866e9a035554556dd0fd6e0e615cd78c9fe3462aeabbf",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 16724,
+      "format": "KTX2",
+      "height": 256,
+      "image": 19,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "da6d3efedf5fec638add6129f7db9716905f47b52d7a1f5134dc1356548ee698",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 4485,
+      "format": "KTX2",
+      "height": 64,
+      "image": 20,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "a73e605d303f77f2ca5f1eba650436b95fa6ede6dc44fb9c141b2644708587e7",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 18867,
+      "format": "KTX2",
+      "height": 128,
+      "image": 21,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "1862d6246192da35b76b36e72ea52d1b266542616919cb07831ebc215c0cb1c0",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 2827,
+      "format": "KTX2",
+      "height": 128,
+      "image": 22,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "e43e2e1acda8fdefacb9551413a27146f64ed42617547f4bcf03756b52831d1e",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 3798,
+      "format": "KTX2",
+      "height": 64,
+      "image": 23,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "f10a1a94cf393532996a99526f55dc686c84390458e226f2337cba632ed5930a",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 19073,
+      "format": "KTX2",
+      "height": 128,
+      "image": 24,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "02715753e8293a7630b1943d1f5086414689bfaf1c723e926b21edec36058076",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 17180,
+      "format": "KTX2",
+      "height": 256,
+      "image": 25,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "d17d3aeb5f0337740eeaefea154751dffee43da2c1b3c774cdf99c80c629d521",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 4273,
+      "format": "KTX2",
+      "height": 64,
+      "image": 26,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "720cfae251bb87901eb8815c36ef2a6883888b69efd3927d691579537baf2024",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 20650,
+      "format": "KTX2",
+      "height": 128,
+      "image": 27,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "f6b75960d88f83c13b410fe2fe4b75da44614e414e553b4771125b2ccce6d62e",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 24863,
+      "format": "KTX2",
+      "height": 256,
+      "image": 28,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "704d78ce8fe4b721e58b6478b6878f72066ac94fff7805ef629d03d542d875ab",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 4955,
+      "format": "KTX2",
+      "height": 64,
+      "image": 29,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "703e81e5e98b942c2dcfb9d83e68c74e487bcf3d8852572d54da6b0ba9dddd91",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 21265,
+      "format": "KTX2",
+      "height": 128,
+      "image": 30,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "e9e9c5fc6fac31bcac05f352520171200137c8ec803fcf907212656d2de0af90",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 7362,
+      "format": "KTX2",
+      "height": 128,
+      "image": 31,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "be7ca17f15a0910ec653fe32ee4f0944dc51043a72b9780ccd3d620f8117d9d3",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 20987,
+      "format": "KTX2",
+      "height": 128,
+      "image": 32,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "a6614afd7dd54b8c4c2c9694462deca19420e37e8da5e5116efd8ecb8387fae4",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 25558,
+      "format": "KTX2",
+      "height": 256,
+      "image": 33,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "4975aa5e7390a32f85c9b76520add316d1245f72da03fa82543ad8ec767d5fdb",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 4198,
+      "format": "KTX2",
+      "height": 64,
+      "image": 34,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "4a837b3d0a089034096249982240c7daa400649a756b09246cfec16056a9e1d7",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 18146,
+      "format": "KTX2",
+      "height": 128,
+      "image": 35,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "401251ba16d3b4e304673793d9a81e8ab38d31685d26d0289da83166820e1974",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 15330,
+      "format": "KTX2",
+      "height": 256,
+      "image": 36,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "4027740c5602ba24e4ba7a56933f509ec76e267f01bad702f568b233b1a8d434",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 4581,
+      "format": "KTX2",
+      "height": 64,
+      "image": 37,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod1.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "19f55b23e970884f0e906ba2adaa2f3c828f2f9469cdf669a7c9bd4a59a4d23d",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 1595490,
+      "format": "PNG",
+      "height": 544,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/nonwood/r286b-ironstone/albedo.png",
+      "rgba8_bytes": 3551232,
+      "rgba8_mips_estimate": 4734976,
+      "sha256": "6301181fd2adeb72602e16a65b0651ef122724d05a9b7528aafb2478bdbe992c",
+      "width": 1632
+    },
+    {
+      "encoded_bytes": 544851,
+      "format": "PNG",
+      "height": 544,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/nonwood/r286b-ironstone/normal.png",
+      "rgba8_bytes": 3551232,
+      "rgba8_mips_estimate": 4734976,
+      "sha256": "7d80b814139222b876b4d62a7cda86f95d456c420a42273cd03fef51d0f979d3",
+      "width": 1632
+    },
+    {
+      "encoded_bytes": 262773,
+      "format": "PNG",
+      "height": 544,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/nonwood/r286b-ironstone/arm.png",
+      "rgba8_bytes": 3551232,
+      "rgba8_mips_estimate": 4734976,
+      "sha256": "ac2d8e3c03f8900947d2fb582ddba0c626a41d7f876096b37c4be7390cad4788",
+      "width": 1632
+    },
+    {
+      "encoded_bytes": 38250,
+      "format": "KTX2",
+      "height": 256,
+      "image": 0,
+      "mime": "image/ktx2",
+      "owner": "assets/woodland/scots-pine-lod2.glb",
+      "rgba8_bytes": 131072,
+      "rgba8_mips_estimate": 174763,
+      "sha256": "ac658cae457be0659018201f6a614c524d4127475e1caef50c1d3a5e7f14a26b",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 38383,
+      "format": "KTX2",
+      "height": 256,
+      "image": 1,
+      "mime": "image/ktx2",
+      "owner": "assets/woodland/scots-pine-lod2.glb",
+      "rgba8_bytes": 131072,
+      "rgba8_mips_estimate": 174763,
+      "sha256": "f3433f19b19c6ae16f6989632b131d76b08572430fa1ccf64f6879ad67c37803",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 106419,
+      "format": "KTX2",
+      "height": 512,
+      "image": 2,
+      "mime": "image/ktx2",
+      "owner": "assets/woodland/scots-pine-lod2.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "5d1ec08a24c6d8e4110849337051099757ec125a35c6fae17e530bab0ec8cfdc",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 84141,
+      "format": "KTX2",
+      "height": 512,
+      "image": 3,
+      "mime": "image/ktx2",
+      "owner": "assets/woodland/scots-pine-lod2.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "ba237d6192d953d21ecf9e6b50d0b4963a6170005e918f12c058cf2e50cacb71",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 22109,
+      "format": "KTX2",
+      "height": 256,
+      "image": 0,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/bakers-awning-stall-lod1.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "2c5a69c02f7d58d06b2f6bd990147d29f31c299d095945df319d1ed0ba0ac1a9",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 4293,
+      "format": "KTX2",
+      "height": 128,
+      "image": 1,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/bakers-awning-stall-lod1.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "a06281e6a018661762a201daa1b72626dae60e1071cabe51d38eb39bcf3c5759",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 38938,
+      "format": "KTX2",
+      "height": 512,
+      "image": 2,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/bakers-awning-stall-lod1.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "4bc09adc8e3eef537dbbd9264fe957e2953a09df9fb1b603f70842b5d7264cda",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 5227,
+      "format": "KTX2",
+      "height": 128,
+      "image": 0,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "ff2cfe30befc1db91ea95964f0e860e60980af30f442985a55388050dec8a003",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 1502,
+      "format": "KTX2",
+      "height": 32,
+      "image": 1,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 4096,
+      "rgba8_mips_estimate": 5461,
+      "sha256": "88ca68b1cd8c9fa84684944609389d296ca6f3a8e3af81f0faeaf9391db588b3",
+      "width": 32
+    },
+    {
+      "encoded_bytes": 2289,
+      "format": "KTX2",
+      "height": 64,
+      "image": 2,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "b06b25ad06ad772b8686a4b5b9adaddd68472915ee670aa91208fe11f178f453",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 1693,
+      "format": "KTX2",
+      "height": 32,
+      "image": 3,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 4096,
+      "rgba8_mips_estimate": 5461,
+      "sha256": "69c8c3e0c83bb4f641163673e72e1962e4e750c176f82caa2fcd54e2bb946c06",
+      "width": 32
+    },
+    {
+      "encoded_bytes": 6552,
+      "format": "KTX2",
+      "height": 128,
+      "image": 4,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "e424498957e004eec627d20dc2b26c2005ea6e79116e6a9668fa4d59ad63cf6e",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 1618,
+      "format": "KTX2",
+      "height": 32,
+      "image": 5,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 4096,
+      "rgba8_mips_estimate": 5461,
+      "sha256": "21cf424fde9c7f4809bd2cbd9e733621793bfb19c3f50f8a2b42a458e96bd15a",
+      "width": 32
+    },
+    {
+      "encoded_bytes": 4957,
+      "format": "KTX2",
+      "height": 128,
+      "image": 6,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "91826cfe7647fcc0be9b698972aa7da0f7ad8c992b92c56b8d90e41606e8296f",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 1588,
+      "format": "KTX2",
+      "height": 32,
+      "image": 7,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 4096,
+      "rgba8_mips_estimate": 5461,
+      "sha256": "a6bd25f1a37af3d015c92f750e353489b14bbc864444dd1fce7c8455797a553d",
+      "width": 32
+    },
+    {
+      "encoded_bytes": 6347,
+      "format": "KTX2",
+      "height": 128,
+      "image": 8,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "2315e3f3c675d061bb6d6aeb51356e76c6f2f8183f43cafd4e23abb54be8f6cb",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 1698,
+      "format": "KTX2",
+      "height": 32,
+      "image": 9,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 4096,
+      "rgba8_mips_estimate": 5461,
+      "sha256": "3cbff74e0c8a7ed40f63216da716b5f2fcab11a1ae65b7cba4a0ef230b2048bd",
+      "width": 32
+    },
+    {
+      "encoded_bytes": 7251,
+      "format": "KTX2",
+      "height": 128,
+      "image": 10,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "04762269e8efe4e3aa5b32707e9461a294f2bf89e5214eb89a754b98eb233782",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 1679,
+      "format": "KTX2",
+      "height": 32,
+      "image": 11,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 4096,
+      "rgba8_mips_estimate": 5461,
+      "sha256": "80d3ffe35e8ff1861eda59022e9e34df3cde5c3ea2c4152eb0ace17dd9438f2d",
+      "width": 32
+    },
+    {
+      "encoded_bytes": 7424,
+      "format": "KTX2",
+      "height": 128,
+      "image": 12,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "3ec2099a3400f5a9e2a0382ddfa284ab971c7dfd8d1ce9f673ed9847b6fa5b26",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 1424,
+      "format": "KTX2",
+      "height": 32,
+      "image": 13,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 4096,
+      "rgba8_mips_estimate": 5461,
+      "sha256": "b619cefc4410adc243b54c93e300cb10283b1f51449a4e7a75e05db3f51de633",
+      "width": 32
+    },
+    {
+      "encoded_bytes": 4906,
+      "format": "KTX2",
+      "height": 128,
+      "image": 14,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "11687fdbc58d0d8e332aa7c650c1a0de40c5e88067cd1eac59e298b57792d42f",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 1623,
+      "format": "KTX2",
+      "height": 32,
+      "image": 15,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/timber-frame-house-lod2.glb",
+      "rgba8_bytes": 4096,
+      "rgba8_mips_estimate": 5461,
+      "sha256": "e21808575d2ed1ac9f9324bab1501750018232344547bf7fc29ce66e32df84c3",
+      "width": 32
+    },
+    {
+      "encoded_bytes": 6882,
+      "format": "KTX2",
+      "height": 128,
+      "image": 0,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/bakers-awning-stall-lod2.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "546fb4694df4d891c6c021496a699160cc26c348e9ab72d7d64af1d91e1e7c51",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 1954,
+      "format": "KTX2",
+      "height": 64,
+      "image": 1,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/bakers-awning-stall-lod2.glb",
+      "rgba8_bytes": 16384,
+      "rgba8_mips_estimate": 21845,
+      "sha256": "181bbb4a70c4097a1fa140ad0f02744ddaafedd1d30ad2d2500759a2e060e787",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 11349,
+      "format": "KTX2",
+      "height": 256,
+      "image": 2,
+      "mime": "image/ktx2",
+      "owner": "assets/tevy/bakers-awning-stall-lod2.glb",
+      "rgba8_bytes": 262144,
+      "rgba8_mips_estimate": 349525,
+      "sha256": "0fdfd5ebf8d511a47efeec6d835e52d4d95c393d4a7953f25ec7a116923b5873",
+      "width": 256
+    },
+    {
+      "encoded_bytes": 516456,
+      "format": "PNG",
+      "height": 512,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/terrain-pbr/court_diff.png",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "37f59cb579c4f9bc991a4be85c607cc261c8a541523ad073926fdd91edbfcede",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 534293,
+      "format": "PNG",
+      "height": 512,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/terrain-pbr/court_normal.png",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "4fb4c8b4df1e34fefe35865e12ffa4c8173238d5ce2196077466cddc56d833ae",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 373002,
+      "format": "PNG",
+      "height": 512,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/terrain-pbr/court_arm.png",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "775e83ff4dd188fa5ef6cbeeb3718ef09c954e9b9d6a4b18b55bb16b9f822e7b",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 208925,
+      "format": "KTX2",
+      "height": 512,
+      "image": 0,
+      "mime": "image/ktx2",
+      "owner": "assets/woodland/norway-spruce-lod2.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "d382cfa6185f7bf87947809e75f9d463816eb564297793a1f0a811ecf6bc3cf5",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 173496,
+      "format": "KTX2",
+      "height": 512,
+      "image": 1,
+      "mime": "image/ktx2",
+      "owner": "assets/woodland/norway-spruce-lod2.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "481c526eb1fbbc272ae12d8f3550a841adefed9d771eed27e31af869d586f0ce",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 21150,
+      "format": "KTX2",
+      "height": 256,
+      "image": 2,
+      "mime": "image/ktx2",
+      "owner": "assets/woodland/norway-spruce-lod2.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "8fff0ecdce9d95044fd690726d09b0f0124d933bb1e1fc72688438cc1e43cf7e",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 20342,
+      "format": "KTX2",
+      "height": 256,
+      "image": 3,
+      "mime": "image/ktx2",
+      "owner": "assets/woodland/norway-spruce-lod2.glb",
+      "rgba8_bytes": 65536,
+      "rgba8_mips_estimate": 87381,
+      "sha256": "7fa841077552537e6e14db6ea97b17ee6b0105e1c6f22569417b9d1a1f9ad5f6",
+      "width": 64
+    },
+    {
+      "encoded_bytes": 24938,
+      "format": "KTX2",
+      "height": 256,
+      "image": 0,
+      "mime": "image/ktx2",
+      "owner": "assets/woodland/european-beech-lod2.glb",
+      "rgba8_bytes": 131072,
+      "rgba8_mips_estimate": 174763,
+      "sha256": "b0635a1c14c21c16408c6c6b528b3887cf89fe9aa81921e0b23da6a799f95fa3",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 26112,
+      "format": "KTX2",
+      "height": 256,
+      "image": 1,
+      "mime": "image/ktx2",
+      "owner": "assets/woodland/european-beech-lod2.glb",
+      "rgba8_bytes": 131072,
+      "rgba8_mips_estimate": 174763,
+      "sha256": "31cee7af452298525c3e94879292a0eec69ae6f281aa0adc6baa3f726cb3af9f",
+      "width": 128
+    },
+    {
+      "encoded_bytes": 143560,
+      "format": "KTX2",
+      "height": 512,
+      "image": 2,
+      "mime": "image/ktx2",
+      "owner": "assets/woodland/european-beech-lod2.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "50496e25c3c9188227895f4ab10f7e2f1c711c1416af2a9561a642919e4b71fb",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 109331,
+      "format": "KTX2",
+      "height": 512,
+      "image": 3,
+      "mime": "image/ktx2",
+      "owner": "assets/woodland/european-beech-lod2.glb",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "e188d6c701d8a19cac7bc4977611f14c7bdf7b4ca452aadcb242c458234ee998",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 618075,
+      "format": "PNG",
+      "height": 512,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/barracks/texture-512x512-d76b47bdbc1cebdab9f3d4e0a2702e605aca74cb95fe6d3dad813354b76c0604.png",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "0703c22d1e912c7bb7a53b055fffd40c8873421a88e35b934ca9a5fcf887b19d",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 639457,
+      "format": "PNG",
+      "height": 512,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/barracks/texture-512x512-c9b06df201760153718e835cc8dae7bbd66089b81cd752309b386cbcd70756b9.png",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "eee3a3da616b0e712e02466ce07e016fc7b0057d13ee7465988a03a37fbeceb5",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 534288,
+      "format": "PNG",
+      "height": 512,
+      "image": null,
+      "mime": ".png",
+      "owner": "assets/barracks/texture-512x512-eb2cd73e6842f6fb832abb31c9e1c50c8a3498824d026e07ffab791eb8f65749.png",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "3fd9b799b7ed6e719924b75d301a277541280a121064b521f67015e4c90d20d3",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 4766204,
+      "format": "JPEG",
+      "height": 2048,
+      "image": null,
+      "mime": ".jpg",
+      "owner": "assets/hd-material-r54/leafy_grass_diff_2k.jpg",
+      "rgba8_bytes": 16777216,
+      "rgba8_mips_estimate": 22369621,
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "width": 2048
+    },
+    {
+      "encoded_bytes": 2788295,
+      "format": "JPEG",
+      "height": 2048,
+      "image": null,
+      "mime": ".jpg",
+      "owner": "assets/hd-material-r54/grass_path_2_diff_2k.jpg",
+      "rgba8_bytes": 16777216,
+      "rgba8_mips_estimate": 22369621,
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "width": 2048
+    },
+    {
+      "encoded_bytes": 6047262,
+      "format": "JPEG",
+      "height": 2048,
+      "image": null,
+      "mime": ".jpg",
+      "owner": "assets/hd-material-r54/leafy_grass_nor_gl_2k.jpg",
+      "rgba8_bytes": 16777216,
+      "rgba8_mips_estimate": 22369621,
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "width": 2048
+    },
+    {
+      "encoded_bytes": 2506245,
+      "format": "JPEG",
+      "height": 2048,
+      "image": null,
+      "mime": ".jpg",
+      "owner": "assets/hd-material-r54/grass_path_2_nor_gl_2k.jpg",
+      "rgba8_bytes": 16777216,
+      "rgba8_mips_estimate": 22369621,
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "width": 2048
+    },
+    {
+      "encoded_bytes": 157672,
+      "format": "JPEG",
+      "height": 512,
+      "image": null,
+      "mime": ".jpg",
+      "owner": "assets/terrain-pbr/track_photo.jpg",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "cecd4c0003aecf8d44fd3b837890dc7c205c0b1978261107ad35098dbef5ea08",
+      "width": 512
+    },
+    {
+      "encoded_bytes": 3768092,
+      "format": "JPEG",
+      "height": 2048,
+      "image": null,
+      "mime": ".jpg",
+      "owner": "assets/hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+      "rgba8_bytes": 16777216,
+      "rgba8_mips_estimate": 22369621,
+      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+      "width": 2048
+    },
+    {
+      "encoded_bytes": 4606374,
+      "format": "JPEG",
+      "height": 2048,
+      "image": null,
+      "mime": ".jpg",
+      "owner": "assets/hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+      "rgba8_bytes": 16777216,
+      "rgba8_mips_estimate": 22369621,
+      "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+      "width": 2048
+    },
+    {
+      "encoded_bytes": 3485850,
+      "format": "JPEG",
+      "height": 2048,
+      "image": null,
+      "mime": ".jpg",
+      "owner": "assets/hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+      "rgba8_bytes": 16777216,
+      "rgba8_mips_estimate": 22369621,
+      "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+      "width": 2048
+    },
+    {
+      "encoded_bytes": 92849,
+      "format": "JPEG",
+      "height": 512,
+      "image": null,
+      "mime": ".jpg",
+      "owner": "assets/forest-floor/forest.jpg",
+      "rgba8_bytes": 1048576,
+      "rgba8_mips_estimate": 1398101,
+      "sha256": "31180ca68182b7c367536e0f5fd42b4a5049c8525f73ccc433f232a610f8f94d",
+      "width": 512
+    }
+  ],
+  "rows": [
+    {
+      "bytes": 6264,
+      "group": "root",
+      "path": "frontier-four-r86-native-product-private.html",
+      "requests": 1,
+      "sha256": "2f4069bdb6b616a950efc67731ad34a9724ec6552ff48b8ece21a34b8a2b304c",
+      "transferred_bytes": 6264
+    },
+    {
+      "bytes": 11423,
+      "group": "runtime",
+      "path": "runtime/battle-console.css",
+      "requests": 1,
+      "sha256": "0c87d1eccf2ee271c30775ac7b62397e61734f26c42fa201ca40050bc6a11811",
+      "transferred_bytes": 11423
+    },
+    {
+      "bytes": 2415,
+      "group": "runtime",
+      "path": "runtime/portrait-command-deck.css",
+      "requests": 1,
+      "sha256": "ff8afd3d745061b6e8f7042bb1805fe93e06d2ce169589820b7e271b585d84a2",
+      "transferred_bytes": 2415
+    },
+    {
+      "bytes": 25816,
+      "group": "runtime",
+      "path": "runtime/premium-current-console.css",
+      "requests": 1,
+      "sha256": "bfd6f1878a8d3a629676ab986e3e0094ca6bbe09e42385b8b332a59cef701bc1",
+      "transferred_bytes": 25816
+    },
+    {
+      "bytes": 5956,
+      "group": "runtime",
+      "path": "runtime/compatibility-command-r2.css",
+      "requests": 1,
+      "sha256": "a77c32290e2ff66909af83d38bb0d6144659fddba10b359b36543a499d00dbe5",
+      "transferred_bytes": 5956
+    },
+    {
+      "bytes": 15178,
+      "group": "runtime",
+      "path": "runtime/crossroads-title.css",
+      "requests": 1,
+      "sha256": "a85630d10aa4acef9887a0750d86d8309b3986f7bd41b631acc6af1e6628d67f",
+      "transferred_bytes": 15178
+    },
+    {
+      "bytes": 1156,
+      "group": "runtime",
+      "path": "runtime/static-loading.css",
+      "requests": 1,
+      "sha256": "30d5d57d3b35104dd7ebf079864029686d3585e55d006540da7510afe3b54c4f",
+      "transferred_bytes": 1156
+    },
+    {
+      "bytes": 13885,
+      "group": "runtime",
+      "path": "runtime/royal-campaign-ui-r3.css",
+      "requests": 1,
+      "sha256": "decd9315038e1a37a2964d06bb819efe5edc3ea088f18b8193d00b6181d95690",
+      "transferred_bytes": 13885
+    },
+    {
+      "bytes": 13951,
+      "group": "runtime",
+      "path": "runtime/royal-action-cards-r4.css",
+      "requests": 1,
+      "sha256": "1eca787aa459df20d21a11d3bedee71bd5c929c1fbda0da9a0ae5af80d412336",
+      "transferred_bytes": 13951
+    },
+    {
+      "bytes": 5896,
+      "group": "runtime",
+      "path": "runtime/compatibility-expansion-campaign-r28.css",
+      "requests": 1,
+      "sha256": "cd4005c1394611b4700a4e57d80f6338ca59bccead7c1b8371e8641597c2ead8",
+      "transferred_bytes": 5896
+    },
+    {
+      "bytes": 5570,
+      "group": "runtime",
+      "path": "runtime/compatibility-economy-ledger-r6.css",
+      "requests": 1,
+      "sha256": "60411bd027830ebad39572aeb3e639c9460bef339cf1ff330ce6b2cad34fb039",
+      "transferred_bytes": 5570
+    },
+    {
+      "bytes": 4002,
+      "group": "runtime",
+      "path": "runtime/compatibility-inspector-r7.css",
+      "requests": 1,
+      "sha256": "4ad09fd6b37fe70d7d81e07ec1a7820746dbdaa3ea6eadb93f5d1238c25d48c5",
+      "transferred_bytes": 4002
+    },
+    {
+      "bytes": 6046,
+      "group": "runtime",
+      "path": "runtime/compatibility-compact-deck-r14.css",
+      "requests": 1,
+      "sha256": "383d6711d125ebd632882e3fe2ba5645cf00224e24452dba3e74265620666ae1",
+      "transferred_bytes": 6046
+    },
+    {
+      "bytes": 5893,
+      "group": "runtime",
+      "path": "runtime/compatibility-lifecycle-r15.css",
+      "requests": 1,
+      "sha256": "024705327c5b011e4c7d6ff12458c831c8af8295e47f53e701bf7d572fb0936e",
+      "transferred_bytes": 5893
+    },
+    {
+      "bytes": 1010,
+      "group": "runtime",
+      "path": "runtime/compatibility-direct-ground-r16.css",
+      "requests": 1,
+      "sha256": "5055245a29a0b8d88c9f75e06f143f6aff2316cec0ae9f10f6eca20fc18e59e4",
+      "transferred_bytes": 1010
+    },
+    {
+      "bytes": 2758,
+      "group": "runtime",
+      "path": "runtime/compatibility-group-touch-r17.css",
+      "requests": 1,
+      "sha256": "1218333b4ccf4b7b34438627f3a0e36fdc05f76999671ff18a56627a02cb0b1f",
+      "transferred_bytes": 2758
+    },
+    {
+      "bytes": 5676,
+      "group": "runtime",
+      "path": "runtime/compatibility-field-instrument-r23.css",
+      "requests": 1,
+      "sha256": "ade7280f98ef8cf18918f105a0069bb152ae9805fac3dd54f812b439f2e8b67b",
+      "transferred_bytes": 5676
+    },
+    {
+      "bytes": 4651,
+      "group": "runtime",
+      "path": "runtime/compatibility-selection-plate-r24.css",
+      "requests": 1,
+      "sha256": "ca70c9376893cf073b11916254ab85ce382d4e18b03a8e0b3e5fcf29cb92ca29",
+      "transferred_bytes": 4651
+    },
+    {
+      "bytes": 13742,
+      "group": "runtime",
+      "path": "runtime/compatibility-war-table-r25.css",
+      "requests": 1,
+      "sha256": "66bb1a4ad9b96282db95fc043efe35a7b09b25b2884af2a4ded0c6f81cb4a783",
+      "transferred_bytes": 13742
+    },
+    {
+      "bytes": 9409,
+      "group": "runtime",
+      "path": "runtime/compatibility-command-dais-r26.css",
+      "requests": 1,
+      "sha256": "d9daac661b55578e91280a090519c08cc8fa14ea287915038d1f33198cc467fd",
+      "transferred_bytes": 9409
+    },
+    {
+      "bytes": 7596,
+      "group": "runtime",
+      "path": "runtime/compatibility-regiment-hud-r28.css",
+      "requests": 1,
+      "sha256": "3816c89eb89c510ece463d3b79e056b47566f14d4b85da4a3bac218b013b2968",
+      "transferred_bytes": 7596
+    },
+    {
+      "bytes": 7311,
+      "group": "runtime",
+      "path": "runtime/compatibility-loading-r26.css",
+      "requests": 1,
+      "sha256": "c2e854f2bdede7ea7243b0c9c896bb28ecda41499ee95a1e69eafac053f74f10",
+      "transferred_bytes": 7311
+    },
+    {
+      "bytes": 1054,
+      "group": "runtime",
+      "path": "runtime/compatibility-quick-opening-r28.css",
+      "requests": 1,
+      "sha256": "1d0f434541b4859367a94e2c8a3cd21cf16fe3277c3a9488438f5a2eb562e430",
+      "transferred_bytes": 1054
+    },
+    {
+      "bytes": 11559,
+      "group": "runtime",
+      "path": "runtime/royal-cinematic-entry-r33.css",
+      "requests": 1,
+      "sha256": "08312ea4f27b0dda7f9306646aa3c987311e1f73443b305467d9ec4887d3154b",
+      "transferred_bytes": 11559
+    },
+    {
+      "bytes": 2696,
+      "group": "runtime",
+      "path": "runtime/opening-plan-r34.css",
+      "requests": 1,
+      "sha256": "469fc5cf1641dd1d02dde5f3be40314449de06c5a1a7dfb1205f14fcb519784c",
+      "transferred_bytes": 2696
+    },
+    {
+      "bytes": 596,
+      "group": "runtime",
+      "path": "runtime/compatibility-recovery-guide-r29.css",
+      "requests": 1,
+      "sha256": "2a189de27d332e2f117952146987c0cba5054accf1e90f6d2eccdb8a2a678476",
+      "transferred_bytes": 596
+    },
+    {
+      "bytes": 8309,
+      "group": "runtime",
+      "path": "runtime/field-action-ribbon-r32.css",
+      "requests": 1,
+      "sha256": "5848ba5b9862c4594412edd5c8686fc0081f556392fd0500ff4b320c2bbd1520",
+      "transferred_bytes": 8309
+    },
+    {
+      "bytes": 24399,
+      "group": "runtime",
+      "path": "runtime/r83-startup-admission.mjs",
+      "requests": 2,
+      "sha256": "cf8c79eb11499f3d4d865f23301d006f2b1a5fc558cb5f04e99e0f23881e97d1",
+      "transferred_bytes": 48798
+    },
+    {
+      "bytes": 21443,
+      "group": "root",
+      "path": "frontier-r86-native-combined-product.png",
+      "requests": 1,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+      "transferred_bytes": 21443
+    },
+    {
+      "bytes": 315759,
+      "group": "root",
+      "path": "frontier-r86-native-combined-product.js",
+      "requests": 1,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+      "transferred_bytes": 315759
+    },
+    {
+      "bytes": 11801,
+      "group": "runtime",
+      "path": "runtime/boot-verified-r83-startup.mjs",
+      "requests": 1,
+      "sha256": "d32e88858d0dbac71161e6f620b1f5d46afba8f4cca6f95ef283a706de6dd20f",
+      "transferred_bytes": 11801
+    },
+    {
+      "bytes": 4442,
+      "group": "runtime",
+      "path": "runtime/r65-frame-attest.mjs",
+      "requests": 1,
+      "sha256": "5ecb5bae022810be155e0d571b8d75c2ffca939841231f1004c496e1bfa35169",
+      "transferred_bytes": 4442
+    },
+    {
+      "bytes": 180338,
+      "group": "root",
+      "path": "r83-startup-manifest.json",
+      "requests": 1,
+      "sha256": "8e235cc5234513bdea132ff65c1965551538fc51cb7c8a320fed558672e3292d",
+      "transferred_bytes": 180338
+    },
+    {
+      "bytes": 106814268,
+      "group": "root",
+      "path": "frontier-r86-native-combined-product-c2f1af2c135a7aa6fedd98ba7a7f70c360da591953677b221ddd7ecd7c7c88c1.pck",
+      "requests": 1,
+      "sha256": "c2f1af2c135a7aa6fedd98ba7a7f70c360da591953677b221ddd7ecd7c7c88c1",
+      "transferred_bytes": 106814268
+    },
+    {
+      "bytes": 37700666,
+      "group": "root",
+      "path": "frontier-r86-native-combined-product.wasm",
+      "requests": 1,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6",
+      "transferred_bytes": 37700666
+    },
+    {
+      "bytes": 27533,
+      "group": "runtime",
+      "path": "runtime/r58-four-hd-integrate.mjs",
+      "requests": 2,
+      "sha256": "403d21f9d031fa8bc9279331f207db8f35d27c4dc355cf339252c9c4b03eb3f0",
+      "transferred_bytes": 55066
+    },
+    {
+      "bytes": 104286,
+      "group": "runtime",
+      "path": "runtime/r58-four-hd-scene.mjs",
+      "requests": 1,
+      "sha256": "65bba5017a60160306a2eb5e8c3870f63f31db909eedf70fabdb06040df02391",
+      "transferred_bytes": 104286
+    },
+    {
+      "bytes": 75319,
+      "group": "runtime",
+      "path": "runtime/compatibility-expansion-r48-console.mjs",
+      "requests": 1,
+      "sha256": "1fc524b9130b60516d532b61313b2fb706996062c068824f80835482f15ba8fb",
+      "transferred_bytes": 75319
+    },
+    {
+      "bytes": 3313,
+      "group": "runtime",
+      "path": "runtime/verified-command-portraits-stable-r10.mjs",
+      "requests": 1,
+      "sha256": "43663d23de4c240ae3955995d7a151d07ae60a0ecb92c526fd453687697f6085",
+      "transferred_bytes": 3313
+    },
+    {
+      "bytes": 5480,
+      "group": "runtime",
+      "path": "runtime/verified-command-portraits-r10.mjs",
+      "requests": 1,
+      "sha256": "828f41f4f8ce0ef4002774dd8c37e0aba2d83b1c6822dd11bfe4ced7609f12e1",
+      "transferred_bytes": 5480
+    },
+    {
+      "bytes": 7635,
+      "group": "runtime",
+      "path": "runtime/current-mounted-arm-source-authority.mjs",
+      "requests": 1,
+      "sha256": "5a34c90caf5002fb6daafdaeafb3ee0af64596be68afae154a0fd3b64f2cf118",
+      "transferred_bytes": 7635
+    },
+    {
+      "bytes": 4353,
+      "group": "runtime",
+      "path": "runtime/current-live-armour-authority.mjs",
+      "requests": 1,
+      "sha256": "af939b3b15670b9bc33bdf2330a19ddbc60b0df7fc6aec708f0dfa0c14fdd538",
+      "transferred_bytes": 4353
+    },
+    {
+      "bytes": 20295,
+      "group": "runtime",
+      "path": "runtime/compatibility-r12-storehouse-parallel.mjs",
+      "requests": 1,
+      "sha256": "0e6c8e448cea78d6d2f1411b6062d72cc6b1785f5809df10cf9b8d3da2408737",
+      "transferred_bytes": 20295
+    },
+    {
+      "bytes": 2554,
+      "group": "runtime",
+      "path": "runtime/current-flag-family.mjs",
+      "requests": 1,
+      "sha256": "5c0c72de861fa7d7ae5dea4337efa90eab18073725dd616c70079e69999d0b8f",
+      "transferred_bytes": 2554
+    },
+    {
+      "bytes": 8634,
+      "group": "runtime",
+      "path": "runtime/actual-live-ash-pilot.mjs",
+      "requests": 1,
+      "sha256": "eb66c821a68df2b0d685f5502af3ef626b4f5a3136f3fb0cab703e007b6bc13f",
+      "transferred_bytes": 8634
+    },
+    {
+      "bytes": 12396,
+      "group": "runtime",
+      "path": "runtime/current-outpost-stock-pilot.mjs",
+      "requests": 1,
+      "sha256": "c571dbca3a624927a5f349e7a8655031fe449b78f7c6fa68e1b9b31aa6848ca1",
+      "transferred_bytes": 12396
+    },
+    {
+      "bytes": 8628,
+      "group": "runtime",
+      "path": "runtime/compatibility-r12-stage-parallel.mjs",
+      "requests": 1,
+      "sha256": "0300b02fe42425a133b9cd4f85430d57ddc81aad89d35acc93259c67231a0433",
+      "transferred_bytes": 8628
+    },
+    {
+      "bytes": 5792,
+      "group": "runtime",
+      "path": "runtime/current-native-construction-stage.mjs",
+      "requests": 1,
+      "sha256": "97a81ca3b81568d7e231e307875c97844ebf15ca67cf625da537f95a946c0d03",
+      "transferred_bytes": 5792
+    },
+    {
+      "bytes": 1437729,
+      "group": "vendor",
+      "path": "vendor/three/build/three.webgpu.js",
+      "requests": 1,
+      "sha256": "cf1021e078851e348be9d23a128a6bdf39a1691fa21f37ebd0a0fb762d89bbaa",
+      "transferred_bytes": 1437729
+    },
+    {
+      "bytes": 10672,
+      "group": "runtime",
+      "path": "runtime/compatibility-direct-iron-r43.mjs",
+      "requests": 1,
+      "sha256": "36d1ee69d1c941d7d9b79c576fa65c6deeece754f7516cd226e31a8efe331382",
+      "transferred_bytes": 10672
+    },
+    {
+      "bytes": 9741,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-selection-duty-r37.mjs",
+      "requests": 1,
+      "sha256": "5541447f6f5c3a373671823311983610760a3201ab6dfe07ba9e3ec9fdb7d326",
+      "transferred_bytes": 9741
+    },
+    {
+      "bytes": 11758,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-worker-cargo-motion-r35.mjs",
+      "requests": 1,
+      "sha256": "9b54be184798f25c36785d737b0d2af4ac0d100e597dc284f9d47d592975be19",
+      "transferred_bytes": 11758
+    },
+    {
+      "bytes": 7550,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-motion-r13.mjs",
+      "requests": 1,
+      "sha256": "d53fe68950af7aa7e41d8553962e701ded4a667b7439d9eb005c63b25adf58d1",
+      "transferred_bytes": 7550
+    },
+    {
+      "bytes": 7510,
+      "group": "runtime",
+      "path": "runtime/compatibility-role-livery-r31.mjs",
+      "requests": 1,
+      "sha256": "17a12706abce232ef5769f840ee004ef8ae842d6ea4e83840188121bd48cc75e",
+      "transferred_bytes": 7510
+    },
+    {
+      "bytes": 6825,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-workwardrobe-r34.mjs",
+      "requests": 1,
+      "sha256": "3a0faff58a0b2b074a6a6b60bbd9b4b7ab2f4769cadb8d219b6ff7036a69bee5",
+      "transferred_bytes": 6825
+    },
+    {
+      "bytes": 6546,
+      "group": "runtime",
+      "path": "runtime/compatibility-actor-contact-r32.mjs",
+      "requests": 1,
+      "sha256": "c65082e135ac8f4365293f9e089fb37004dd201234b48ec57f8d434e2e7d4575",
+      "transferred_bytes": 6546
+    },
+    {
+      "bytes": 6186,
+      "group": "runtime",
+      "path": "runtime/compatibility-r24-native-weapons.mjs",
+      "requests": 1,
+      "sha256": "8327213636da3d837e6a0abc21ddb4b945018dc31e988c7280e93f64f2ccb0b3",
+      "transferred_bytes": 6186
+    },
+    {
+      "bytes": 6166,
+      "group": "runtime",
+      "path": "runtime/compatibility-archer-coif-r16.mjs",
+      "requests": 1,
+      "sha256": "b58619daf62e02885b183637616e5235409852602593fb2af6756e96833b775c",
+      "transferred_bytes": 6166
+    },
+    {
+      "bytes": 12184,
+      "group": "runtime",
+      "path": "runtime/compatibility-field-gear-r17.mjs",
+      "requests": 1,
+      "sha256": "31f6e1fac078f00c95f0a316aa0eb784658eefb28a22e41dd2de8007d24ed345",
+      "transferred_bytes": 12184
+    },
+    {
+      "bytes": 7902,
+      "group": "runtime",
+      "path": "runtime/compatibility-infantry-helms-r18.mjs",
+      "requests": 1,
+      "sha256": "8d8cca1bfd7f1ab2d54fa6612a7772a2412f6ca5ecf259fe7ebfc03ae1bf92a5",
+      "transferred_bytes": 7902
+    },
+    {
+      "bytes": 8113,
+      "group": "runtime",
+      "path": "runtime/compatibility-archer-quiver-r19.mjs",
+      "requests": 1,
+      "sha256": "8bb6ebeee8210737d4e3be1d3508a9d22e43b314e05d77d4cef2cf450edbc830",
+      "transferred_bytes": 8113
+    },
+    {
+      "bytes": 6570,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-worker-workwear-r20.mjs",
+      "requests": 1,
+      "sha256": "c1e682ab596049ff1295836d9287906737040d51e6c13b303e6d9621185be246",
+      "transferred_bytes": 6570
+    },
+    {
+      "bytes": 10706,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-field-kit-r21.mjs",
+      "requests": 1,
+      "sha256": "3faf97bf9f19c1dbebd69609b486bd59a98d33f6d1015fac3fe5ef007c83e85f",
+      "transferred_bytes": 10706
+    },
+    {
+      "bytes": 7373,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-worker-kit-r22.mjs",
+      "requests": 1,
+      "sha256": "c8566db2a246a3a0ac537e6ecd16650296a04f08fff0e20780fbb4ca03e4c709",
+      "transferred_bytes": 7373
+    },
+    {
+      "bytes": 8832,
+      "group": "runtime",
+      "path": "runtime/compatibility-role-equipment-r8.mjs",
+      "requests": 1,
+      "sha256": "e9cee89165d94371a9f4c91465fcf18c7d21b688e91d5d6878082f8c9cfe7e8c",
+      "transferred_bytes": 8832
+    },
+    {
+      "bytes": 10717,
+      "group": "runtime",
+      "path": "runtime/compatibility-unit-materials-r14.mjs",
+      "requests": 1,
+      "sha256": "8e9f875b83466dd28b4776ca1fecb4b878dd2f3bab9c4ff85e1ab7ea1d0ee221",
+      "transferred_bytes": 10717
+    },
+    {
+      "bytes": 8564,
+      "group": "runtime",
+      "path": "runtime/compatibility-r42-native-ground-cache.mjs",
+      "requests": 1,
+      "sha256": "c1884f0ba72f72983729b86679d83d2692e0e984d8944379111d70ee8745920e",
+      "transferred_bytes": 8564
+    },
+    {
+      "bytes": 5316,
+      "group": "runtime",
+      "path": "runtime/compatibility-r21-sparse-shore.mjs",
+      "requests": 1,
+      "sha256": "b648320d9fca8d555f4a323f3642b9d25c91926024e0e9fa13be6fd7a1cf815c",
+      "transferred_bytes": 5316
+    },
+    {
+      "bytes": 5179,
+      "group": "runtime",
+      "path": "runtime/compatibility-r22-live-resource-ownership.mjs",
+      "requests": 1,
+      "sha256": "7f977929ad176989c4b7e06626c5258862926079418da08f858a02bbff5c30c9",
+      "transferred_bytes": 5179
+    },
+    {
+      "bytes": 1774,
+      "group": "runtime",
+      "path": "runtime/compatibility-r23-original-role-ownership.mjs",
+      "requests": 1,
+      "sha256": "1a3ae6c61a48f98f8f59215dc6b352279ff3a048ba6ba4d442d0078d5a8ccf62",
+      "transferred_bytes": 1774
+    },
+    {
+      "bytes": 16719,
+      "group": "runtime",
+      "path": "runtime/current-public-safe-mounted-role.mjs",
+      "requests": 1,
+      "sha256": "420d89c63a30d395fe3b90676169fcd3ced27f9cf446c6a53304e0c0cb44cc43",
+      "transferred_bytes": 16719
+    },
+    {
+      "bytes": 5008,
+      "group": "runtime",
+      "path": "runtime/current-paid-stable-source.mjs",
+      "requests": 1,
+      "sha256": "662a55d1c831aa75c4359e8ffd40ee53921256086bb25ded6ac77f7f73805ec8",
+      "transferred_bytes": 5008
+    },
+    {
+      "bytes": 8400,
+      "group": "runtime",
+      "path": "runtime/compatibility-paid-stable-r47.mjs",
+      "requests": 1,
+      "sha256": "975a16e6de9e1447aeea975217988428849977e7cdce8f05fa9a342cc88a56f4",
+      "transferred_bytes": 8400
+    },
+    {
+      "bytes": 6919,
+      "group": "runtime",
+      "path": "runtime/compatibility-r38-garrison-pilot.mjs",
+      "requests": 1,
+      "sha256": "8ba73c3f58938659441b57cc30a2e98f82eec22cbfd851e8d140fe443ee708f1",
+      "transferred_bytes": 6919
+    },
+    {
+      "bytes": 33893,
+      "group": "runtime",
+      "path": "runtime/compatibility-r33-sat-resource-pilot.mjs",
+      "requests": 1,
+      "sha256": "1e15215e24122935503617441934938d057c238fdbf015ee48073a3728f31a6a",
+      "transferred_bytes": 33893
+    },
+    {
+      "bytes": 25560,
+      "group": "runtime",
+      "path": "runtime/r58-four-hd-settlement.mjs",
+      "requests": 1,
+      "sha256": "dbe25b32d069932fb34e3beebfc2f4a3baecd2a4cdce85b4cb02a591a8745f48",
+      "transferred_bytes": 25560
+    },
+    {
+      "bytes": 2869,
+      "group": "runtime",
+      "path": "runtime/current-warden-market-authority.mjs",
+      "requests": 1,
+      "sha256": "5bc62c41034bfda3fdab012e3ae8006ed7b9c5d2d8203b8116237f09c3c18818",
+      "transferred_bytes": 2869
+    },
+    {
+      "bytes": 9288,
+      "group": "runtime",
+      "path": "runtime/current-terrain-pbr.mjs",
+      "requests": 1,
+      "sha256": "2e4362c528ca67ba9eb3e1380ead2fc0c4638da0f04731a43e8a1523c4fbfebe",
+      "transferred_bytes": 9288
+    },
+    {
+      "bytes": 47099,
+      "group": "runtime",
+      "path": "runtime/r58-four-hd-terrain.mjs",
+      "requests": 1,
+      "sha256": "b5f04b7950927557cf526b807244322e5e7c2f9f9c6744409efa2c3883cafb2b",
+      "transferred_bytes": 47099
+    },
+    {
+      "bytes": 8210,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-water-r39.mjs",
+      "requests": 1,
+      "sha256": "fdfedee2e1a9d7ba374232b0480381f1262bc713cee83c4b0f0660b9e3c9a010",
+      "transferred_bytes": 8210
+    },
+    {
+      "bytes": 5967,
+      "group": "runtime",
+      "path": "runtime/compatibility-water-material-r47.mjs",
+      "requests": 1,
+      "sha256": "a9bdfa0c1785c9e75c1b47265340eea71e0ee8bf056e43bec5c83961ab573891",
+      "transferred_bytes": 5967
+    },
+    {
+      "bytes": 5980,
+      "group": "runtime",
+      "path": "runtime/compatibility-water-evidence-r47.mjs",
+      "requests": 1,
+      "sha256": "fbf36fd170dee6f0ed1bf769e4c6d25ef893fb559eee77d667dc7c574a0d8798",
+      "transferred_bytes": 5980
+    },
+    {
+      "bytes": 10087,
+      "group": "runtime",
+      "path": "runtime/compatibility-r26-atmosphere-incremental.mjs",
+      "requests": 1,
+      "sha256": "a4680d3747ca2b2b363f25baf4c91719ed584851126138f35034bfa93f452476",
+      "transferred_bytes": 10087
+    },
+    {
+      "bytes": 24077,
+      "group": "runtime",
+      "path": "runtime/compatibility-ecological-verges-r46.mjs",
+      "requests": 1,
+      "sha256": "f5e0aa23244061890bb384f09553ac627cca0b49048f1a00f8e29e7cc488ace2",
+      "transferred_bytes": 24077
+    },
+    {
+      "bytes": 25359,
+      "group": "runtime",
+      "path": "runtime/compatibility-r34-woodland-cached.mjs",
+      "requests": 1,
+      "sha256": "ea9cb29054fbb4057ea70d5410e3c94f29343bea8702c1c879f7b82d7cd1990e",
+      "transferred_bytes": 25359
+    },
+    {
+      "bytes": 14739,
+      "group": "runtime",
+      "path": "runtime/current-native-ridge-live.mjs",
+      "requests": 1,
+      "sha256": "71c6e1a66e85aa31eef21c2982246d6dee89231c3204f37476e9cad909e067ad",
+      "transferred_bytes": 14739
+    },
+    {
+      "bytes": 2377,
+      "group": "runtime",
+      "path": "runtime/current-explored-terrain-memory.mjs",
+      "requests": 1,
+      "sha256": "46af252408951d1603e0b5602b4558874502f61aa205a76bc544964cfec96837",
+      "transferred_bytes": 2377
+    },
+    {
+      "bytes": 10447,
+      "group": "runtime",
+      "path": "runtime/compatibility-daylight-r40.mjs",
+      "requests": 1,
+      "sha256": "a2b6fff8b00525b126da2df6a49ac889933819141b8d86673e89eb5ee561471d",
+      "transferred_bytes": 10447
+    },
+    {
+      "bytes": 1616,
+      "group": "runtime",
+      "path": "runtime/compatibility-software-quality-r28b.mjs",
+      "requests": 1,
+      "sha256": "469e33b6624c6af6a5d9b031b42eb9be16b0b78dd2943d152a51bfc23f368ecb",
+      "transferred_bytes": 1616
+    },
+    {
+      "bytes": 4470,
+      "group": "runtime",
+      "path": "runtime/compatibility-measured-raster-r43.mjs",
+      "requests": 1,
+      "sha256": "7a3fd8da7f0068984427d79b1ffc3691fbe25cb03f6270e67ba7f70683ef1686",
+      "transferred_bytes": 4470
+    },
+    {
+      "bytes": 2861,
+      "group": "runtime",
+      "path": "runtime/compatibility-software-frame-gate-r30.mjs",
+      "requests": 1,
+      "sha256": "1c4aac9f2ce54bdb1b446fe89a701bac8cd735a7e52d958e22d60e0822bbe1ff",
+      "transferred_bytes": 2861
+    },
+    {
+      "bytes": 119952,
+      "group": "vendor",
+      "path": "vendor/three/examples/jsm/loaders/GLTFLoader.js",
+      "requests": 1,
+      "sha256": "717f702725ebd3b22b5af22f89695b6389b4e0d9c8b5c30ac2a1031f1ed4a671",
+      "transferred_bytes": 119952
+    },
+    {
+      "bytes": 7339,
+      "group": "runtime",
+      "path": "runtime/compatibility-r38-ground-view-subset.mjs",
+      "requests": 1,
+      "sha256": "bec09545746bb04510bab2799571bcee753484b88590e774e1db7ccfa72c92d3",
+      "transferred_bytes": 7339
+    },
+    {
+      "bytes": 6193,
+      "group": "runtime",
+      "path": "runtime/compatibility-r37-woodland-view-cull.mjs",
+      "requests": 1,
+      "sha256": "ea89c40d5bf95b2065db6ea9181c0f3fc959ea05e4bc8d2d9609731655e8881a",
+      "transferred_bytes": 6193
+    },
+    {
+      "bytes": 5422,
+      "group": "runtime",
+      "path": "runtime/compatibility-r36-current-vegetation-cull.mjs",
+      "requests": 1,
+      "sha256": "5700eb0cd749bbbc734742d7d6bad689399fc270a83202799e7ecdfccb4c2de2",
+      "transferred_bytes": 5422
+    },
+    {
+      "bytes": 2471,
+      "group": "runtime",
+      "path": "runtime/compatibility-r18-source-pipeline.mjs",
+      "requests": 1,
+      "sha256": "c35411b52199d53b7af4e904283e538dbaf16ca5a714ba433bbf0a39f260863e",
+      "transferred_bytes": 2471
+    },
+    {
+      "bytes": 7505,
+      "group": "runtime",
+      "path": "runtime/compatibility-r19-role-image-pipeline.mjs",
+      "requests": 1,
+      "sha256": "b0a2b06d7bcf8a00a0096cc202e8216c0ee712164601b4ce79d5496ea65126a1",
+      "transferred_bytes": 7505
+    },
+    {
+      "bytes": 11535,
+      "group": "vendor",
+      "path": "vendor/three/examples/jsm/utils/SkeletonUtils.js",
+      "requests": 1,
+      "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f",
+      "transferred_bytes": 11535
+    },
+    {
+      "bytes": 10283,
+      "group": "vendor",
+      "path": "vendor/three/build/three.tsl.js",
+      "requests": 1,
+      "sha256": "7239bf3ed3aa6d7ca720cb7fb7d518457f53633057e578b4b001114b5e4259f9",
+      "transferred_bytes": 10283
+    },
+    {
+      "bytes": 3085,
+      "group": "runtime",
+      "path": "runtime/field-action-ribbon-r32.mjs",
+      "requests": 1,
+      "sha256": "ff69cd48c3a320745e94a30e3783986b5512c11f06125e36d8851911b86224e1",
+      "transferred_bytes": 3085
+    },
+    {
+      "bytes": 6271,
+      "group": "runtime",
+      "path": "runtime/field-command-hud-r31.mjs",
+      "requests": 1,
+      "sha256": "11392828ba6ccf98652f335a78d0966fc9fd69dc80976c17d2787a18fc2f04d8",
+      "transferred_bytes": 6271
+    },
+    {
+      "bytes": 6814,
+      "group": "runtime",
+      "path": "runtime/compatibility-feedback-rail-r46.mjs",
+      "requests": 1,
+      "sha256": "450f7e8e3f8d18a6f02708782d8bb7bdbfd6ec236ee59ae452dd7310bf195889",
+      "transferred_bytes": 6814
+    },
+    {
+      "bytes": 11629,
+      "group": "runtime",
+      "path": "runtime/compatibility-construction-tracker-r39.mjs",
+      "requests": 1,
+      "sha256": "a46d702f76c1b97ae92b6d649667751346b8e9697107a1d9a6b5c4de8de919e0",
+      "transferred_bytes": 11629
+    },
+    {
+      "bytes": 7127,
+      "group": "runtime",
+      "path": "runtime/compatibility-building-lens-r39.mjs",
+      "requests": 1,
+      "sha256": "5f620a9c4a44af9450866482c1793c3775a5ed4ed5a2fd3c2bb5c6585310e73e",
+      "transferred_bytes": 7127
+    },
+    {
+      "bytes": 13414,
+      "group": "runtime",
+      "path": "runtime/compatibility-stock-locator-r42.mjs",
+      "requests": 1,
+      "sha256": "854bb0809db65b48375ece1a26743f23eb219ec5a127d999215d3c2a85c2db69",
+      "transferred_bytes": 13414
+    },
+    {
+      "bytes": 7629,
+      "group": "runtime",
+      "path": "runtime/compatibility-selected-worker-duty-r42.mjs",
+      "requests": 1,
+      "sha256": "dbb1e525ff66eac8ff36b9f986bc09fd580fe4e7f047fd9facf1825a20941ce0",
+      "transferred_bytes": 7629
+    },
+    {
+      "bytes": 25088,
+      "group": "runtime",
+      "path": "runtime/compatibility-resource-orders-r46.mjs",
+      "requests": 1,
+      "sha256": "409e91c2ecd9f71fd13fc213041b6dbb91673a44e5031312eea51ce3c39dd442",
+      "transferred_bytes": 25088
+    },
+    {
+      "bytes": 20935,
+      "group": "runtime",
+      "path": "runtime/compatibility-field-desk-r24.mjs",
+      "requests": 1,
+      "sha256": "3c230cbb6b039717ab0a3c838a235807ee9d64eb887a06e1c60fa48cb98c43d4",
+      "transferred_bytes": 20935
+    },
+    {
+      "bytes": 4452,
+      "group": "runtime",
+      "path": "runtime/contextual-command-r30.mjs",
+      "requests": 1,
+      "sha256": "fa572d1acd285ff3cc151590d33fbfdeedd855d2ec062065463697e832f3b729",
+      "transferred_bytes": 4452
+    },
+    {
+      "bytes": 18888,
+      "group": "runtime",
+      "path": "runtime/compatibility-command-belt-r45.mjs",
+      "requests": 1,
+      "sha256": "a3fb05adc43b4be5ccbae581db6d2c3fd752bec6585cef71b557310b6f24b949",
+      "transferred_bytes": 18888
+    },
+    {
+      "bytes": 9263,
+      "group": "runtime",
+      "path": "runtime/compatibility-quick-facility-r29.mjs",
+      "requests": 1,
+      "sha256": "b964a6d897e91c521d4ab7793de05bf1a50c0906eec62dd2bd5092a7c778fa42",
+      "transferred_bytes": 9263
+    },
+    {
+      "bytes": 6460,
+      "group": "runtime",
+      "path": "runtime/compatibility-quick-worker-r28.mjs",
+      "requests": 1,
+      "sha256": "579309164b66829cc0fbd4a3e01d308b8498a4b110456165ce0822f2167fc983",
+      "transferred_bytes": 6460
+    },
+    {
+      "bytes": 13741,
+      "group": "runtime",
+      "path": "runtime/compatibility-worker-switch-r43.mjs",
+      "requests": 1,
+      "sha256": "ec63871f27cb4f7ee9403e6f99591851eef449778d5803fd260a0ac08a221c6a",
+      "transferred_bytes": 13741
+    },
+    {
+      "bytes": 10115,
+      "group": "runtime",
+      "path": "runtime/compatibility-rally-target-r44.mjs",
+      "requests": 1,
+      "sha256": "04c150b0f26f440e81b9b221ee9753d9d53022670e0dbefd16f0d81e825f8307",
+      "transferred_bytes": 10115
+    },
+    {
+      "bytes": 5208,
+      "group": "runtime",
+      "path": "runtime/compatibility-box-contacts-r26.mjs",
+      "requests": 1,
+      "sha256": "e614e39979e3a5cf5e086256863f8ee40e4a7c2e8a98fa6fc4dcaba965f4ce81",
+      "transferred_bytes": 5208
+    },
+    {
+      "bytes": 21654,
+      "group": "runtime",
+      "path": "runtime/compatibility-command-desk-r20.mjs",
+      "requests": 1,
+      "sha256": "6fe98f43e53b95afb9a678280fc9b01e642d16cd7db5d8a05c31883e3b80e064",
+      "transferred_bytes": 21654
+    },
+    {
+      "bytes": 14675,
+      "group": "runtime",
+      "path": "runtime/compatibility-inspector-r38.mjs",
+      "requests": 1,
+      "sha256": "0d0beb52b0f3be04451b5f335a6102d958912ee5e1c91d9b49c175df2135f77d",
+      "transferred_bytes": 14675
+    },
+    {
+      "bytes": 7619,
+      "group": "runtime",
+      "path": "runtime/compatibility-regiment-detach-r38.mjs",
+      "requests": 1,
+      "sha256": "0a99117e542114957ad7d1edca714c023f98c891f4bfa50bb27b9dc83a73b99f",
+      "transferred_bytes": 7619
+    },
+    {
+      "bytes": 7915,
+      "group": "runtime",
+      "path": "runtime/compatibility-field-roster-r5.mjs",
+      "requests": 1,
+      "sha256": "bf98a11424c11380f4371604492a235d08bb1f1451bd27a5e018d8eea2c26ef4",
+      "transferred_bytes": 7915
+    },
+    {
+      "bytes": 47742,
+      "group": "runtime",
+      "path": "runtime/compatibility-strategic-atlas-r35.mjs",
+      "requests": 1,
+      "sha256": "12d2736f4d6e504a7a9b19f244e488133bab123bf6f9c04805bf8c28ac119418",
+      "transferred_bytes": 47742
+    },
+    {
+      "bytes": 8562,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-map-topology-r6.mjs",
+      "requests": 1,
+      "sha256": "dddfbb11bbffafe4c6ed6ec1b85f58c904e63c69a023afa7b23e14c4dac71150",
+      "transferred_bytes": 8562
+    },
+    {
+      "bytes": 2421,
+      "group": "runtime",
+      "path": "runtime/console-contract.mjs",
+      "requests": 1,
+      "sha256": "255db09e3a7e45312d3a753fd778d3b3ef9b15dce1b9cde905645e33ac5b1fac",
+      "transferred_bytes": 2421
+    },
+    {
+      "bytes": 7718,
+      "group": "runtime",
+      "path": "runtime/compatibility-recent-worker-r23.mjs",
+      "requests": 1,
+      "sha256": "d8fd3a9418b747fd3406127989dae0332dcacf03b02e4e09d7b3a31a77643c73",
+      "transferred_bytes": 7718
+    },
+    {
+      "bytes": 8065,
+      "group": "runtime",
+      "path": "runtime/compatibility-selection-provenance-r48.mjs",
+      "requests": 1,
+      "sha256": "1a4c99711e0e89538366e69f595fbe839a39ae69553907bfb91a9ed979d33479",
+      "transferred_bytes": 8065
+    },
+    {
+      "bytes": 10464,
+      "group": "runtime",
+      "path": "runtime/compatibility-world-feedback-r46.mjs",
+      "requests": 1,
+      "sha256": "9aefbbec75d0ae46b737441bd710249270afafddc2ad888d66c0bcb405a25b9e",
+      "transferred_bytes": 10464
+    },
+    {
+      "bytes": 7522,
+      "group": "runtime",
+      "path": "runtime/compatibility-hostile-contact-r28.mjs",
+      "requests": 1,
+      "sha256": "3e9d47570f9826b93145d7cb418ce8ca69230d8d0e8faf1baa9be37486b2abb2",
+      "transferred_bytes": 7522
+    },
+    {
+      "bytes": 10949,
+      "group": "runtime",
+      "path": "runtime/compatibility-direct-own-keep-r39.mjs",
+      "requests": 1,
+      "sha256": "49c2b30737a9ca3e7b8bbf08e25818c5ada472cc0d31372304bd46a2f05657ad",
+      "transferred_bytes": 10949
+    },
+    {
+      "bytes": 6897,
+      "group": "runtime",
+      "path": "runtime/compatibility-group-touch-r17.mjs",
+      "requests": 1,
+      "sha256": "489bd18fb29143f40a5e5b0584fb644c7714e26264d341bc80c6ed364f8cf8f9",
+      "transferred_bytes": 6897
+    },
+    {
+      "bytes": 9404,
+      "group": "runtime",
+      "path": "runtime/compatibility-direct-ground-r16.mjs",
+      "requests": 1,
+      "sha256": "20f80254de2e160d5955cd521e5336061e37858bb56d906b99753298ea06b0a2",
+      "transferred_bytes": 9404
+    },
+    {
+      "bytes": 3573,
+      "group": "runtime",
+      "path": "runtime/compatibility-stable-command-r6.mjs",
+      "requests": 1,
+      "sha256": "289228fee15f120722a58073648faf5ed8ae55c54f50878e662fc785e33ee6ee",
+      "transferred_bytes": 3573
+    },
+    {
+      "bytes": 1157,
+      "group": "runtime",
+      "path": "runtime/compatibility-stock-markers.mjs",
+      "requests": 1,
+      "sha256": "b50d6b1396461c412c280cb9bbd4d0d991c8980be5d9687d4855e8d889a35250",
+      "transferred_bytes": 1157
+    },
+    {
+      "bytes": 12936,
+      "group": "runtime",
+      "path": "runtime/authoritative-placement-receipt-r28.mjs",
+      "requests": 1,
+      "sha256": "54e35f0f5cc26410a708248727ce7ad01d16bdf7ad79d3d3963c48016f464cf7",
+      "transferred_bytes": 12936
+    },
+    {
+      "bytes": 12669,
+      "group": "runtime",
+      "path": "runtime/compatibility-market-survey-r21.mjs",
+      "requests": 1,
+      "sha256": "e3853f8c9bf4ceb316271c99571336c03064ca647aad43d8c65506bd14b2d183",
+      "transferred_bytes": 12669
+    },
+    {
+      "bytes": 5573,
+      "group": "runtime",
+      "path": "runtime/compatibility-touch-site-outline-r28.mjs",
+      "requests": 1,
+      "sha256": "5d21c0c539a1a6b97eb8a8c1685c0543e50379c8d29fa29fb66288e35d41f5df",
+      "transferred_bytes": 5573
+    },
+    {
+      "bytes": 6391,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-march-r19.mjs",
+      "requests": 1,
+      "sha256": "37f65ef4c376e22ddba2bf2f35a2daf3d503874a575ba75d6ddf16e1258d21c9",
+      "transferred_bytes": 6391
+    },
+    {
+      "bytes": 8794,
+      "group": "runtime",
+      "path": "runtime/compatibility-group-task-r36.mjs",
+      "requests": 1,
+      "sha256": "039475cd6ea2dfa1a1a556847fbd02baa4f6f4c2eda1ca8af1b97b4a3b857aee",
+      "transferred_bytes": 8794
+    },
+    {
+      "bytes": 2210,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-camera-r20.mjs",
+      "requests": 1,
+      "sha256": "e746ae332003422c53e30216e9eede099ff2a546681e9d0465d0b17b980d6f6f",
+      "transferred_bytes": 2210
+    },
+    {
+      "bytes": 2550,
+      "group": "runtime",
+      "path": "runtime/premium-console-presentation.mjs",
+      "requests": 1,
+      "sha256": "d0a3dd35c7040bb20b88fbac1c31fc36d3cf7c1fb8388186dc462643e3e9f5f4",
+      "transferred_bytes": 2550
+    },
+    {
+      "bytes": 4896,
+      "group": "runtime",
+      "path": "runtime/verified-command-portraits.mjs",
+      "requests": 1,
+      "sha256": "5198a397aa2e03e5e9cf0ca8ba6bcf63887e0969848626393c897ecaed71c724",
+      "transferred_bytes": 4896
+    },
+    {
+      "bytes": 17355,
+      "group": "runtime",
+      "path": "runtime/compatibility-expansion-campaign-r28.mjs",
+      "requests": 1,
+      "sha256": "82dff04dee73987ab59a833fafb0d1572c0e1853cb1925aafed01a8c3c709b49",
+      "transferred_bytes": 17355
+    },
+    {
+      "bytes": 33477,
+      "group": "runtime",
+      "path": "runtime/compatibility-economy-ledger-r22.mjs",
+      "requests": 1,
+      "sha256": "7d27bd0b0d8bca98f9cd19ac2919ccbb5449e54ad4212c0b41877e8d38e35798",
+      "transferred_bytes": 33477
+    },
+    {
+      "bytes": 5194,
+      "group": "runtime",
+      "path": "runtime/compatibility-citadel-hud-r22.mjs",
+      "requests": 1,
+      "sha256": "30f6883e477f67061cc8f0fb116b7b547814b39482737baf6e4a233445bbbc21",
+      "transferred_bytes": 5194
+    },
+    {
+      "bytes": 2848,
+      "group": "runtime",
+      "path": "runtime/compatibility-field-instrument-r23.mjs",
+      "requests": 1,
+      "sha256": "7d18ae181aa8166e7aa19252642c73cc7c641b3645ed616b9f9ad4ca28e7e3b7",
+      "transferred_bytes": 2848
+    },
+    {
+      "bytes": 7570,
+      "group": "runtime",
+      "path": "runtime/compatibility-selection-plate-r24.mjs",
+      "requests": 1,
+      "sha256": "d5be87512dc352dc1cb14e81f604aa9fdb915e2acde015018b2b24724e63bd39",
+      "transferred_bytes": 7570
+    },
+    {
+      "bytes": 2505,
+      "group": "runtime",
+      "path": "runtime/compatibility-regiment-plaque-r26.mjs",
+      "requests": 1,
+      "sha256": "1afaae5adf2d897aac9acde8b31b35f3a1ecf265323cea5dbfce03457e2d677a",
+      "transferred_bytes": 2505
+    },
+    {
+      "bytes": 14743,
+      "group": "runtime",
+      "path": "runtime/compatibility-production-navigator-r18.mjs",
+      "requests": 1,
+      "sha256": "a89b20d79353f3b17916b43c79e87fe832b3b97e9ef617876fc1578f456931ec",
+      "transferred_bytes": 14743
+    },
+    {
+      "bytes": 3397,
+      "group": "runtime",
+      "path": "runtime/actual-footprint-fit.mjs",
+      "requests": 1,
+      "sha256": "fbfe938423ea927408632fbcb9ab83e534f054766ea6f9882f7b7d4ea7874eb3",
+      "transferred_bytes": 3397
+    },
+    {
+      "bytes": 15043,
+      "group": "runtime",
+      "path": "runtime/actual-ash-completed-loader.mjs",
+      "requests": 1,
+      "sha256": "36a289699ad5e94f3521696c0110362a9af1f3b26081d9a47d54d7197a6ca2c8",
+      "transferred_bytes": 15043
+    },
+    {
+      "bytes": 3724,
+      "group": "runtime",
+      "path": "runtime/ash-current-settlement-authority.mjs",
+      "requests": 1,
+      "sha256": "2aebfbb5825ebcc7eb42c19f85a4bff3602deedf7fa43451cd8c1c03c97b7403",
+      "transferred_bytes": 3724
+    },
+    {
+      "bytes": 9094,
+      "group": "runtime",
+      "path": "runtime/native-construction-source-art-contract.mjs",
+      "requests": 1,
+      "sha256": "f3e68ab0eaa40eecb47b8715e3d76a1c5acc33ebb17e695cb30044e0dca134b1",
+      "transferred_bytes": 9094
+    },
+    {
+      "bytes": 9707,
+      "group": "runtime",
+      "path": "runtime/compatibility-construction-progress-geometry.mjs",
+      "requests": 1,
+      "sha256": "07f92892fbbcddff012dc0f996b4fab658250be37a43c81c743ed3136b0b420c",
+      "transferred_bytes": 9707
+    },
+    {
+      "bytes": 3504,
+      "group": "runtime",
+      "path": "runtime/current-outpost-stock-authority.mjs",
+      "requests": 1,
+      "sha256": "b8202f3adb765c9db6175e50816fa31aee298e0d06af74100fe7308b2e96b041",
+      "transferred_bytes": 3504
+    },
+    {
+      "bytes": 7085,
+      "group": "runtime",
+      "path": "runtime/native-construction-stage-contract.mjs",
+      "requests": 1,
+      "sha256": "45e440d7214659c6930c0e9c0a653a3aa3baa94e89a7e3848984cc6ccfde24fa",
+      "transferred_bytes": 7085
+    },
+    {
+      "bytes": 5158,
+      "group": "runtime",
+      "path": "runtime/compatibility-actual-selection-r15.mjs",
+      "requests": 1,
+      "sha256": "fb6d7d6822a565baabbaac28c26307bca70b168420210cd7b156433926e41e03",
+      "transferred_bytes": 5158
+    },
+    {
+      "bytes": 6411,
+      "group": "runtime",
+      "path": "runtime/actual-topology.mjs",
+      "requests": 1,
+      "sha256": "2748fcca8ff7c7ec5f54cf8b7fa3d8e4ecd044e4d7ffd4b4eac9ba205117ff72",
+      "transferred_bytes": 6411
+    },
+    {
+      "bytes": 24259,
+      "group": "runtime",
+      "path": "runtime/compatibility-resource-orders-r43.mjs",
+      "requests": 1,
+      "sha256": "b3ec8298d85c1f040127ed7152a16c95cb1fbffdc80e0b15b24f18dd86468cac",
+      "transferred_bytes": 24259
+    },
+    {
+      "bytes": 18720,
+      "group": "runtime",
+      "path": "runtime/compatibility-role-atelier-r26.mjs",
+      "requests": 1,
+      "sha256": "b1fc0501277ce0cb63442d01972bac523314c10fd35571d07219506d643a92ec",
+      "transferred_bytes": 18720
+    },
+    {
+      "bytes": 1500994,
+      "group": "vendor",
+      "path": "vendor/three/build/three.core.js",
+      "requests": 1,
+      "sha256": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7",
+      "transferred_bytes": 1500994
+    },
+    {
+      "bytes": 1091162,
+      "group": "vendor",
+      "path": "vendor/three/build/three.nodes.js",
+      "requests": 1,
+      "sha256": "b263a84f0545951c07f7d22929f6e1ddedaecefd9b683ba45353441bb8fdde18",
+      "transferred_bytes": 1091162
+    },
+    {
+      "bytes": 7318,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-water-r19.mjs",
+      "requests": 1,
+      "sha256": "e96415dc9746d5ef39a5e1e56d48ebcfae2a25a426efe7f2ed125056e786cd68",
+      "transferred_bytes": 7318
+    },
+    {
+      "bytes": 5521,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-ground-r16.mjs",
+      "requests": 1,
+      "sha256": "6fea54f3aae1269cd932d77658473af9929c4c3783319ce33cc2d9ddbac797d8",
+      "transferred_bytes": 5521
+    },
+    {
+      "bytes": 2466,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-ground-buffers-r16.mjs",
+      "requests": 1,
+      "sha256": "03017580929b244c68fcf20f560455488539712bc0414130a949a94c0539f1c9",
+      "transferred_bytes": 2466
+    },
+    {
+      "bytes": 8362,
+      "group": "runtime",
+      "path": "runtime/current-mounted-native-arm-retarget.mjs",
+      "requests": 1,
+      "sha256": "0588e0046d08035b6ef38a777aa4bc827369d85ed5538081570ff686373243d7",
+      "transferred_bytes": 8362
+    },
+    {
+      "bytes": 15460,
+      "group": "runtime",
+      "path": "runtime/complete-barracks-loader.mjs",
+      "requests": 1,
+      "sha256": "b068c5361d88d85cf9ce17e6fee221544d23770984a51ba4c27b348af6407860",
+      "transferred_bytes": 15460
+    },
+    {
+      "bytes": 6060,
+      "group": "runtime",
+      "path": "runtime/mature-garrison-frontage.mjs",
+      "requests": 1,
+      "sha256": "3413f7d0608e315c87a935345682184306f01170c5d23db6cd67993fb7dac8f0",
+      "transferred_bytes": 6060
+    },
+    {
+      "bytes": 37526,
+      "group": "vendor",
+      "path": "vendor/three/examples/jsm/loaders/KTX2Loader.js",
+      "requests": 1,
+      "sha256": "984261d9911b456fdeb299c2a1a0e0afc056638b9bd0aefe97a43c0cc08f65e7",
+      "transferred_bytes": 37526
+    },
+    {
+      "bytes": 28989,
+      "group": "vendor",
+      "path": "vendor/three/examples/jsm/libs/meshopt_decoder.module.js",
+      "requests": 1,
+      "sha256": "09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47",
+      "transferred_bytes": 28989
+    },
+    {
+      "bytes": 3533,
+      "group": "runtime",
+      "path": "runtime/actual-footprint-fit-r33.mjs",
+      "requests": 1,
+      "sha256": "1c9d23a78f89e967e78fe88c08c311e026c9f705be8cd69ede439ef7149a8b0a",
+      "transferred_bytes": 3533
+    },
+    {
+      "bytes": 9068,
+      "group": "runtime",
+      "path": "runtime/compatibility-r33-sat-mineral-atlas.mjs",
+      "requests": 1,
+      "sha256": "33935eea6897f3c328a68c2c4fcdc4dfec8f4ef3febc90593e8908dd9d288e2a",
+      "transferred_bytes": 9068
+    },
+    {
+      "bytes": 3987,
+      "group": "runtime",
+      "path": "runtime/harvest-basket-r32.mjs",
+      "requests": 1,
+      "sha256": "8eb362dc3c9d6470c64a58c29e76b973bc7ebe927c7b91dca735ee95521bfc3a",
+      "transferred_bytes": 3987
+    },
+    {
+      "bytes": 9941,
+      "group": "runtime",
+      "path": "runtime/compatibility-r4-town-precinct.mjs",
+      "requests": 1,
+      "sha256": "a409a8bf28ce2dac32e6491d36ffa91656d9c0d590ff5865464d33018944c130",
+      "transferred_bytes": 9941
+    },
+    {
+      "bytes": 10022,
+      "group": "runtime",
+      "path": "runtime/compatibility-r7-town-detail.mjs",
+      "requests": 1,
+      "sha256": "d50de6ad4a749238056e3321c8b8f4f73e9696afffe283dbc8dfe85f2bfb4242",
+      "transferred_bytes": 10022
+    },
+    {
+      "bytes": 13870,
+      "group": "runtime",
+      "path": "runtime/compatibility-r8-courtyard.mjs",
+      "requests": 1,
+      "sha256": "08624a9b99c18ef2db05e3d69c3fc366c258b1bc76a00f107da57503ee7ed0f1",
+      "transferred_bytes": 13870
+    },
+    {
+      "bytes": 10749,
+      "group": "runtime",
+      "path": "runtime/compatibility-r9-gatehouse.mjs",
+      "requests": 1,
+      "sha256": "c7f5b69a2e70553fa61c70f67bcd1dd46e97157df8efc4ba5fc58542e5a883c8",
+      "transferred_bytes": 10749
+    },
+    {
+      "bytes": 11606,
+      "group": "runtime",
+      "path": "runtime/compatibility-r10-armoury.mjs",
+      "requests": 1,
+      "sha256": "0533bb88b0431e561a635a55d95f3a1fedb6b6f6a1d7559616fa48c10534e1f8",
+      "transferred_bytes": 11606
+    },
+    {
+      "bytes": 8148,
+      "group": "runtime",
+      "path": "runtime/compatibility-r11-hall-roof.mjs",
+      "requests": 1,
+      "sha256": "2399e8cf4ebcff6fe10d4bb16a061a5b2930de780fffd3ae3ce8bea47f0829fc",
+      "transferred_bytes": 8148
+    },
+    {
+      "bytes": 5048,
+      "group": "runtime",
+      "path": "runtime/compatibility-r13-gatefront.mjs",
+      "requests": 1,
+      "sha256": "1c278c252ed94595d627a6305c72605d76d32ee9ba3af74bfd1258e07522dccb",
+      "transferred_bytes": 5048
+    },
+    {
+      "bytes": 9172,
+      "group": "runtime",
+      "path": "runtime/compatibility-r15-crown-tower.mjs",
+      "requests": 1,
+      "sha256": "01779286fbe5e3b55a7a2f3299e925299081a9ae3d242d446a00a2c81189cbc4",
+      "transferred_bytes": 9172
+    },
+    {
+      "bytes": 9888,
+      "group": "runtime",
+      "path": "runtime/compatibility-r16-corner-towers.mjs",
+      "requests": 1,
+      "sha256": "a8001805f45d578b1730ca66c5205133215daafe3e88ddb55b5b96d14fa12516",
+      "transferred_bytes": 9888
+    },
+    {
+      "bytes": 9384,
+      "group": "runtime",
+      "path": "runtime/compatibility-r19-curtain-works.mjs",
+      "requests": 1,
+      "sha256": "2148adb245a0afdacb8351a88a0670ce091fbc553b58f67cfa88967fd61c82df",
+      "transferred_bytes": 9384
+    },
+    {
+      "bytes": 8234,
+      "group": "runtime",
+      "path": "runtime/compatibility-r20-roof-language.mjs",
+      "requests": 1,
+      "sha256": "8b769b44094edaf16ca7cf638ab76fcadcd8c771eccdec8f03d2d4e6a9833806",
+      "transferred_bytes": 8234
+    },
+    {
+      "bytes": 11347,
+      "group": "runtime",
+      "path": "runtime/compatibility-r22-regalia-and-guild.mjs",
+      "requests": 1,
+      "sha256": "9f6e49233b81bd12b082174e24170ac528e4b324ff5a827385bb1720d22f5016",
+      "transferred_bytes": 11347
+    },
+    {
+      "bytes": 9285,
+      "group": "runtime",
+      "path": "runtime/compatibility-r23-court-colours.mjs",
+      "requests": 1,
+      "sha256": "66c3f27ddab73e19d28bc57b01ee53dbf5c18022b5dae7a6cea27dc64b4b4620",
+      "transferred_bytes": 9285
+    },
+    {
+      "bytes": 5642,
+      "group": "runtime",
+      "path": "runtime/compatibility-r25-ashlar-facing.mjs",
+      "requests": 1,
+      "sha256": "7147fe2943de101e24e2b93bb62eb8e1ebe099f8d89b41469d17fbcc9358b2d4",
+      "transferred_bytes": 5642
+    },
+    {
+      "bytes": 8939,
+      "group": "runtime",
+      "path": "runtime/compatibility-r26-entrance-architecture.mjs",
+      "requests": 1,
+      "sha256": "48d8956ac9321b247c25a0eac6979c70c9d12473b7e306a0738c840a6ef2a0b1",
+      "transferred_bytes": 8939
+    },
+    {
+      "bytes": 4042,
+      "group": "runtime",
+      "path": "runtime/compatibility-r31-civic-materials.mjs",
+      "requests": 1,
+      "sha256": "8d68240b02a81a877f6ccae84ba348dda501ee201cfe72d2557136bc1063f722",
+      "transferred_bytes": 4042
+    },
+    {
+      "bytes": 9825,
+      "group": "runtime",
+      "path": "runtime/compatibility-r34-hall-lantern.mjs",
+      "requests": 1,
+      "sha256": "e04418d67889ec5f3e1a83a9fda2f75a8bb39564e715c8e579a9c7998a3dca6f",
+      "transferred_bytes": 9825
+    },
+    {
+      "bytes": 10064,
+      "group": "runtime",
+      "path": "runtime/compatibility-r39-great-hall-gallery.mjs",
+      "requests": 1,
+      "sha256": "d9b49b468e94868a876cb15e403a5bca5f1def6f709563b73175a4ad65424461",
+      "transferred_bytes": 10064
+    },
+    {
+      "bytes": 13342,
+      "group": "runtime",
+      "path": "runtime/compatibility-r40-mason-daylight.mjs",
+      "requests": 1,
+      "sha256": "90be8de2418086749d7ef72addf1bcc3036f331ffd58448b3a6b263d8ba520f1",
+      "transferred_bytes": 13342
+    },
+    {
+      "bytes": 6975,
+      "group": "runtime",
+      "path": "runtime/tevy-catalog-loader.mjs",
+      "requests": 1,
+      "sha256": "26c56ed49c6c797eca9d87ff75341a28645800a08bfcd6a71014fdd032e538a4",
+      "transferred_bytes": 6975
+    },
+    {
+      "bytes": 6525,
+      "group": "runtime",
+      "path": "runtime/paid-settlement-architectural-mass.mjs",
+      "requests": 1,
+      "sha256": "2a5090880ed9bfcdeedc812b380ee5408f5df9a1420ea6be4532b54f6ba86dce",
+      "transferred_bytes": 6525
+    },
+    {
+      "bytes": 11957,
+      "group": "runtime",
+      "path": "runtime/compatibility-r45-house-frontage.mjs",
+      "requests": 1,
+      "sha256": "d88bed97258693f26344947185bc3b4eb4bf03e759971f4c74bd46f1cef08caa",
+      "transferred_bytes": 11957
+    },
+    {
+      "bytes": 6273,
+      "group": "runtime",
+      "path": "runtime/compatibility-r45-house-thatch.mjs",
+      "requests": 1,
+      "sha256": "b2e8985bd95f987334a609d25421244d56a2c518be66941291967b4c3aed5778",
+      "transferred_bytes": 6273
+    },
+    {
+      "bytes": 5462,
+      "group": "runtime",
+      "path": "runtime/keep-court-architecture.mjs",
+      "requests": 1,
+      "sha256": "cab880ddf95140cebccc499b006b75e9cb3df1746796a519b7b5f2073bc65a17",
+      "transferred_bytes": 5462
+    },
+    {
+      "bytes": 5011,
+      "group": "runtime",
+      "path": "runtime/fortified-keep-court.mjs",
+      "requests": 1,
+      "sha256": "3486930425b32b73fcc585af7286b4e013d700ca595e940f59f4f60cd03f5878",
+      "transferred_bytes": 5011
+    },
+    {
+      "bytes": 12798,
+      "group": "runtime",
+      "path": "runtime/r58-four-hd-fortress.mjs",
+      "requests": 1,
+      "sha256": "5cdb98149b7133c69d40ebb762b63b79ae796cebfd70c6e720615910bdb46e15",
+      "transferred_bytes": 12798
+    },
+    {
+      "bytes": 915,
+      "group": "runtime",
+      "path": "runtime/keep-envelope-candidate.mjs",
+      "requests": 1,
+      "sha256": "5bebbdd833b9e4018609a1ccfe723dc85974d56cd48d7c03d5522cc26778f0ba",
+      "transferred_bytes": 915
+    },
+    {
+      "bytes": 1373,
+      "group": "runtime",
+      "path": "runtime/r58-four-hd-loader.mjs",
+      "requests": 1,
+      "sha256": "3192db3ae9e4067aa14bb4bfd9ad41c99c8a84948989bce524cd907d1cd3f40a",
+      "transferred_bytes": 1373
+    },
+    {
+      "bytes": 3232,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-terrain-projection-r8.mjs",
+      "requests": 1,
+      "sha256": "c0c9160902072cb721427acf6b94b61a0484328f298f960807461a8ba617e7d3",
+      "transferred_bytes": 3232
+    },
+    {
+      "bytes": 5458,
+      "group": "runtime",
+      "path": "runtime/compatibility-native-ground-r7.mjs",
+      "requests": 1,
+      "sha256": "840fc161b38387822ed513fa7880e6360bc42719036047222b8abca4fc4e147a",
+      "transferred_bytes": 5458
+    },
+    {
+      "bytes": 4081,
+      "group": "runtime",
+      "path": "runtime/compatibility-castle-contact-host-r6.mjs",
+      "requests": 1,
+      "sha256": "83e8be1a11d998d460e1ec27c50961d68bb6ac122a364cc3932ad6ed173ede6f",
+      "transferred_bytes": 4081
+    },
+    {
+      "bytes": 17730,
+      "group": "runtime",
+      "path": "runtime/compatibility-forest-floor-r38.mjs",
+      "requests": 1,
+      "sha256": "adfca6d1cf1297c21c71423e3d32ebdc1638f3bbde1ec7ba806abda18149b323",
+      "transferred_bytes": 17730
+    },
+    {
+      "bytes": 3500,
+      "group": "runtime",
+      "path": "runtime/compatibility-earthwork-r44.mjs",
+      "requests": 1,
+      "sha256": "9bcf108145dd54cc2e7a48d49c7db405e027c59022751e9296daa1c52ab2655c",
+      "transferred_bytes": 3500
+    },
+    {
+      "bytes": 2274,
+      "group": "runtime",
+      "path": "runtime/compatibility-land-relief-r25.mjs",
+      "requests": 1,
+      "sha256": "36de1bb5fb3f4da2fc82642b1271eb56c522c6953aa282962c68cc337a3d5318",
+      "transferred_bytes": 2274
+    },
+    {
+      "bytes": 3345,
+      "group": "runtime",
+      "path": "runtime/landscape-fields-r39.mjs",
+      "requests": 1,
+      "sha256": "e7b7bffb8654ae329bcfb1a70eb5e8ff1eaf665fecec010b12be5614d353c1ac",
+      "transferred_bytes": 3345
+    },
+    {
+      "bytes": 1598,
+      "group": "runtime",
+      "path": "runtime/compatibility-groundcover-material-r46.mjs",
+      "requests": 1,
+      "sha256": "81f6d4e218427c2b4824ee4cdf4cf7370fa81e6d3edc08b29513aa8a8a39d65b",
+      "transferred_bytes": 1598
+    },
+    {
+      "bytes": 2366,
+      "group": "runtime",
+      "path": "runtime/verge-weathered-r35.mjs",
+      "requests": 1,
+      "sha256": "52bca94d64e3eeeecd8cb2532588a68ebd278564eab657b3c009349d8f4dbf82",
+      "transferred_bytes": 2366
+    },
+    {
+      "bytes": 3120,
+      "group": "runtime",
+      "path": "runtime/compatibility-groundcover-r46.mjs",
+      "requests": 1,
+      "sha256": "4604c81b594bb8e04badc71d830c43b62d45f83275825bb457735e973f2a09a0",
+      "transferred_bytes": 3120
+    },
+    {
+      "bytes": 4787,
+      "group": "runtime",
+      "path": "runtime/habitat-bank-r36.mjs",
+      "requests": 1,
+      "sha256": "f62d7134ff05f5ec195008e515352512269ccf78dff566589f33cfa6c871ae82",
+      "transferred_bytes": 4787
+    },
+    {
+      "bytes": 4043,
+      "group": "runtime",
+      "path": "runtime/compatibility-r17-fog-raster.mjs",
+      "requests": 1,
+      "sha256": "04381f974fb2bb3e268938dd73df1b8cd00e7710375658ce2d8bda2ce46fca81",
+      "transferred_bytes": 4043
+    },
+    {
+      "bytes": 1277,
+      "group": "runtime",
+      "path": "runtime/grove-crown-r34.mjs",
+      "requests": 1,
+      "sha256": "3e9da34712fbea7457c4ac9c346295f188282488587a692eb3a0617a32e23cee",
+      "transferred_bytes": 1277
+    },
+    {
+      "bytes": 1442,
+      "group": "runtime",
+      "path": "runtime/compatibility-r17-woodland-cache.mjs",
+      "requests": 1,
+      "sha256": "421546a031090b07e43ba41628673573da1b0fe9ef92a739b14acf4d7b532ad0",
+      "transferred_bytes": 1442
+    },
+    {
+      "bytes": 2482,
+      "group": "runtime",
+      "path": "runtime/verified-decoder-byte-pool.mjs",
+      "requests": 1,
+      "sha256": "bfa0a12a3340dff9868b5f41e39afa1b444644d23bd4422137b8f4d50a29f727",
+      "transferred_bytes": 2482
+    },
+    {
+      "bytes": 2868,
+      "group": "runtime",
+      "path": "runtime/current-native-ridge-physical-fog-edge.mjs",
+      "requests": 1,
+      "sha256": "18308adc3d83a34e98faaa9029b7d766d0f63ec6f45116ed29dd446652c5a852",
+      "transferred_bytes": 2868
+    },
+    {
+      "bytes": 880,
+      "group": "runtime",
+      "path": "runtime/compatibility-r28-caster-bounds.mjs",
+      "requests": 1,
+      "sha256": "9d068170d126291db1918e83cad6a12ab73e3b81dacce26391602766ea1fb4c7",
+      "transferred_bytes": 880
+    },
+    {
+      "bytes": 675006,
+      "group": "vendor",
+      "path": "vendor/three/build/three.module.js",
+      "requests": 1,
+      "sha256": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d",
+      "transferred_bytes": 675006
+    },
+    {
+      "bytes": 41512,
+      "group": "vendor",
+      "path": "vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "requests": 1,
+      "sha256": "fd5a27dce7880979e264b79395d35f123a86835a9ef5b90dc5b4db697abc40c6",
+      "transferred_bytes": 41512
+    },
+    {
+      "bytes": 6735,
+      "group": "runtime",
+      "path": "runtime/compatibility-visible-worker-pick-r24.mjs",
+      "requests": 1,
+      "sha256": "7876fc9b64c74cbfbb86ca41331809e138ff686ad2d5262db0fcc5f52973a983",
+      "transferred_bytes": 6735
+    },
+    {
+      "bytes": 5133,
+      "group": "runtime",
+      "path": "runtime/contextual-command-r31.mjs",
+      "requests": 1,
+      "sha256": "a6bec528ebbf2535456b27af59f24fb999099168149fbd65c31ef776e92bde06",
+      "transferred_bytes": 5133
+    },
+    {
+      "bytes": 3468,
+      "group": "runtime",
+      "path": "runtime/scout-frontier-r33.mjs",
+      "requests": 1,
+      "sha256": "1625336b17b01f6395e49154d4fb86794a0de2099637f1645f8bab97dcacc812",
+      "transferred_bytes": 3468
+    },
+    {
+      "bytes": 7037,
+      "group": "runtime",
+      "path": "runtime/compatibility-supply-brief-r16.mjs",
+      "requests": 1,
+      "sha256": "e0a03c9a98144cb3ae8ade96bd57e15de999271940ab54c8b5445a09c8a997d4",
+      "transferred_bytes": 7037
+    },
+    {
+      "bytes": 10632,
+      "group": "runtime",
+      "path": "runtime/compatibility-contextual-feedback-r46.mjs",
+      "requests": 1,
+      "sha256": "a7d922cd9d80126d950a7755a7cba516099adb6c541b7bc1fa235b96797d9256",
+      "transferred_bytes": 10632
+    },
+    {
+      "bytes": 5368,
+      "group": "runtime",
+      "path": "runtime/current-native-construction-ack-r11.mjs",
+      "requests": 1,
+      "sha256": "d322f2061ea6c7e924cb350e192f9a4cc98da4e7f352a17b493bad94e70fa166",
+      "transferred_bytes": 5368
+    },
+    {
+      "bytes": 2614,
+      "group": "runtime",
+      "path": "runtime/compatibility-direct-gather-r21.mjs",
+      "requests": 1,
+      "sha256": "93f663328a036532f830df270de10ca7be46c0ca5cc0b11690ef53d71544f72d",
+      "transferred_bytes": 2614
+    },
+    {
+      "bytes": 10762,
+      "group": "runtime",
+      "path": "runtime/compatibility-direct-own-keep-r22.mjs",
+      "requests": 1,
+      "sha256": "cf39398d69d999bcd55dd06e22f2610ceefe663531c6cebed018f7d421c10f68",
+      "transferred_bytes": 10762
+    },
+    {
+      "bytes": 4045,
+      "group": "runtime",
+      "path": "runtime/compatibility-touch-intent.mjs",
+      "requests": 1,
+      "sha256": "e6f31f2b4bdc3219a45d6a98fd1ebd2bd6298882577f544fbb4d046b52c4db49",
+      "transferred_bytes": 4045
+    },
+    {
+      "bytes": 14720,
+      "group": "runtime",
+      "path": "runtime/current-market-placement-advice-r21.mjs",
+      "requests": 1,
+      "sha256": "0b07f4470e89cb3af3ef47e5d10e332a0a4d268e1569f3e5d03717a496819448",
+      "transferred_bytes": 14720
+    },
+    {
+      "bytes": 12602,
+      "group": "runtime",
+      "path": "runtime/bridge-client.mjs",
+      "requests": 1,
+      "sha256": "d764cfca62c63ed5acab8fc3330caa069ac635800830586228222b20c801958a",
+      "transferred_bytes": 12602
+    },
+    {
+      "bytes": 13222,
+      "group": "runtime",
+      "path": "runtime/current-placement-advice-r10.mjs",
+      "requests": 1,
+      "sha256": "8f3a1ca55a2d01a116517a7c1d27c1ce0c8012e2b8116cb6e7cd50bf6b5bcbf3",
+      "transferred_bytes": 13222
+    },
+    {
+      "bytes": 5351,
+      "group": "runtime",
+      "path": "runtime/local-placement-guide-r12.mjs",
+      "requests": 1,
+      "sha256": "c163c72cfe90faebb146a312daebac123f4d443d336f5a8efcac8944c92e7028",
+      "transferred_bytes": 5351
+    },
+    {
+      "bytes": 11137,
+      "group": "runtime",
+      "path": "runtime/compatibility-worker-register-r7.mjs",
+      "requests": 1,
+      "sha256": "654ae1216138bd70b0cc8929a809536003de821f3934e893cdaf3f01ebe0f69a",
+      "transferred_bytes": 11137
+    },
+    {
+      "bytes": 14118,
+      "group": "runtime",
+      "path": "runtime/compatibility-production-navigator-r13.mjs",
+      "requests": 1,
+      "sha256": "911423e0db691c812d264f3ff090899cecfbc1b467d0ae062702019cf7c861b1",
+      "transferred_bytes": 14118
+    },
+    {
+      "bytes": 12909,
+      "group": "runtime",
+      "path": "runtime/compatibility-inspector-r7.mjs",
+      "requests": 1,
+      "sha256": "8facbf4436af420142cb0f5e52dd11a25440cc2d3529911111d260f16db57139",
+      "transferred_bytes": 12909
+    },
+    {
+      "bytes": 6249,
+      "group": "runtime",
+      "path": "runtime/ash-native-standard-port.mjs",
+      "requests": 1,
+      "sha256": "6ad36b998668956ef541215808b283cef7d8bb527c3c7545885b30134c764d25",
+      "transferred_bytes": 6249
+    },
+    {
+      "bytes": 6174,
+      "group": "runtime",
+      "path": "runtime/ash-native-known-shader-port.mjs",
+      "requests": 1,
+      "sha256": "5891eca0f497ebffdf0ad12c4b176fb4aad2e6631318f1eaf2f0f5a5ca6485c3",
+      "transferred_bytes": 6174
+    },
+    {
+      "bytes": 6489,
+      "group": "runtime",
+      "path": "runtime/ash-native-additional-port.mjs",
+      "requests": 1,
+      "sha256": "d68709ce5017c97b827feef68038564663a26d563b65cce2773e9a032a16eae6",
+      "transferred_bytes": 6489
+    },
+    {
+      "bytes": 3110,
+      "group": "vendor",
+      "path": "vendor/three/examples/jsm/utils/WorkerPool.js",
+      "requests": 1,
+      "sha256": "5ac7095fd566bc9ae48376055fd66edf27cb9ebbf9e1269dc206bfd4933ae9eb",
+      "transferred_bytes": 3110
+    },
+    {
+      "bytes": 19932,
+      "group": "vendor",
+      "path": "vendor/three/examples/jsm/libs/ktx-parse.module.js",
+      "requests": 1,
+      "sha256": "f40c491f6c44dde511268121f778a0050e73b1a15fd844c1ae2c78c73213eafc",
+      "transferred_bytes": 19932
+    },
+    {
+      "bytes": 84751,
+      "group": "vendor",
+      "path": "vendor/three/examples/jsm/libs/zstddec.module.js",
+      "requests": 1,
+      "sha256": "43e472ea4faae0f3c28b28ed3fb0da9771e526f9d9be70d2c93d906c16718d16",
+      "transferred_bytes": 84751
+    },
+    {
+      "bytes": 4290,
+      "group": "vendor",
+      "path": "vendor/three/examples/jsm/math/ColorSpaces.js",
+      "requests": 1,
+      "sha256": "cc35c01c793cd17ccded7bc8142abffd3ce0d60dd6de8d5d216983bd05aee262",
+      "transferred_bytes": 4290
+    },
+    {
+      "bytes": 11638,
+      "group": "runtime",
+      "path": "runtime/mature-garrison-geometry.mjs",
+      "requests": 1,
+      "sha256": "5f00d8ae689a2dd925d488959e90f97fb48dad11742bdb9726c4504c97a512b7",
+      "transferred_bytes": 11638
+    },
+    {
+      "bytes": 6715,
+      "group": "runtime",
+      "path": "runtime/compatibility-r32-exposed-lode.mjs",
+      "requests": 1,
+      "sha256": "6fda32911800193d4dc795de9676592e76bc5ad65c29da4a9187e92961b8664b",
+      "transferred_bytes": 6715
+    },
+    {
+      "bytes": 7038,
+      "group": "runtime",
+      "path": "runtime/mature-fortress-geometry.mjs",
+      "requests": 1,
+      "sha256": "e0416970d845334baaf6460fe302634f5d78999ac58de278b61509953c2f8355",
+      "transferred_bytes": 7038
+    },
+    {
+      "bytes": 13478,
+      "group": "runtime",
+      "path": "runtime/compatibility-r24-house-geometry.mjs",
+      "requests": 1,
+      "sha256": "36cef47e2c84a047987079065ac48a00cae626afd8c808bb1f30ae027ebd7ef5",
+      "transferred_bytes": 13478
+    },
+    {
+      "bytes": 7601,
+      "group": "runtime",
+      "path": "runtime/compatibility-r37-settlement-craft.mjs",
+      "requests": 1,
+      "sha256": "ec439cbb3895d278347ef9430f0ca0e67b118edaf3599550325a0bff1c9c92f8",
+      "transferred_bytes": 7601
+    },
+    {
+      "bytes": 8993,
+      "group": "runtime",
+      "path": "runtime/compatibility-r38-masons-carpenters.mjs",
+      "requests": 1,
+      "sha256": "7ec02d770f72a61f79cec0f11b92081e71d0602d2bff6ab797c5d18224de85e4",
+      "transferred_bytes": 8993
+    },
+    {
+      "bytes": 3598,
+      "group": "runtime",
+      "path": "runtime/masonry-court-geometry.mjs",
+      "requests": 1,
+      "sha256": "c07e5022e1260ef80af876729396612404e8655a0a66a4dc2f20606cb48dc123",
+      "transferred_bytes": 3598
+    },
+    {
+      "bytes": 4732,
+      "group": "runtime",
+      "path": "runtime/opening-composition.mjs",
+      "requests": 1,
+      "sha256": "e3de741e49135f2c64b0b0401f3410b16772a6d5151c602671e78f1aa3136f00",
+      "transferred_bytes": 4732
+    },
+    {
+      "bytes": 9668,
+      "group": "runtime",
+      "path": "runtime/r58-four-hd-hall.mjs",
+      "requests": 1,
+      "sha256": "7276be6a5cc4455183f4a046a6bc59c0d00a13e334a0c8949086ab30d2970602",
+      "transferred_bytes": 9668
+    },
+    {
+      "bytes": 9935,
+      "group": "runtime",
+      "path": "runtime/main-keep-detail.mjs",
+      "requests": 1,
+      "sha256": "85625c154f939405187fadb990f95263f824d0461f11a1362467556daa8b3fe9",
+      "transferred_bytes": 9935
+    },
+    {
+      "bytes": 4631,
+      "group": "runtime",
+      "path": "runtime/hd-material-sources-r54.mjs",
+      "requests": 1,
+      "sha256": "1b3772ee8833f5132721dc46cede0bacfaec18f33929bdbe477b4dc29be21bed",
+      "transferred_bytes": 4631
+    },
+    {
+      "bytes": 2897,
+      "group": "runtime",
+      "path": "runtime/ground-contact-raster.mjs",
+      "requests": 1,
+      "sha256": "df684ad3be34d89105fc7d350bcd9053e562db84d158082df2cc1944ae18cada",
+      "transferred_bytes": 2897
+    },
+    {
+      "bytes": 307,
+      "group": "runtime",
+      "path": "runtime/compatibility-groundcover-palette-r46.mjs",
+      "requests": 1,
+      "sha256": "3634c1e18c5d81d0c3e549ecd61a11374eaa3693cbb3a93082fa1d05782f2ff7",
+      "transferred_bytes": 307
+    },
+    {
+      "bytes": 2943,
+      "group": "runtime",
+      "path": "runtime/physical-fog-distance.mjs",
+      "requests": 1,
+      "sha256": "1156593e6fb29274e15d193d9ad175a100c5e2b8113d23f5e646f923ce89cf7d",
+      "transferred_bytes": 2943
+    },
+    {
+      "bytes": 13912,
+      "group": "runtime",
+      "path": "runtime/current-placement-advice-r12.mjs",
+      "requests": 1,
+      "sha256": "8ce2a92ab03a2a21743f8e8d65b665f607014e4ede38d7a89478d64da02b58cd",
+      "transferred_bytes": 13912
+    },
+    {
+      "bytes": 16152,
+      "group": "runtime",
+      "path": "runtime/original-warden-great-hall-geometry-bartizan.mjs",
+      "requests": 1,
+      "sha256": "5ea0054dafa7f3de80757499161b4851578ccc9eab8ce7e165a59b9fe05bb40c",
+      "transferred_bytes": 16152
+    },
+    {
+      "bytes": 9887,
+      "group": "runtime",
+      "path": "runtime/hd-runtime-pins-r54.mjs",
+      "requests": 1,
+      "sha256": "2ee1ffd530c7517bed6371b976de736735335acd4077340d7bc61e8920de8910",
+      "transferred_bytes": 9887
+    },
+    {
+      "bytes": 51688,
+      "group": "assets/root",
+      "path": "assets/assembled-catalog.json",
+      "requests": 1,
+      "sha256": "766c125e6e9556399f575bb2c96a98ae4920805e838bbc37acba3875df8ac381",
+      "transferred_bytes": 51688
+    },
+    {
+      "bytes": 46898,
+      "group": "assets/barracks",
+      "path": "assets/barracks/barracks-source.json",
+      "requests": 1,
+      "sha256": "ee59b1e6318f51d2867bb9bc805dfb4c47f9bd67e9d15bc3563c74bad603c5f9",
+      "transferred_bytes": 46898
+    },
+    {
+      "bytes": 6747,
+      "group": "assets/barracks",
+      "path": "assets/barracks/independent-barracks-source-audit.json",
+      "requests": 1,
+      "sha256": "12444aa29a709307e187590bebd3534296f8dd86154ff99740f35235fb510ab6",
+      "transferred_bytes": 6747
+    },
+    {
+      "bytes": 1481,
+      "group": "assets/portraits",
+      "path": "assets/portraits/actual-stable-portrait-source-proof.json",
+      "requests": 1,
+      "sha256": "e770a77c91ddbe1764b720d555b05b380e18ad1c78f3a2bf8dd467ab35448135",
+      "transferred_bytes": 1481
+    },
+    {
+      "bytes": 18225,
+      "group": "assets/portraits",
+      "path": "assets/portraits/command-portraits.json",
+      "requests": 1,
+      "sha256": "6485da903d2b2c13a94eca144fd1dbb9b4736d907189725757e388539aab31ff",
+      "transferred_bytes": 18225
+    },
+    {
+      "bytes": 42877,
+      "group": "assets/portraits",
+      "path": "assets/portraits/icons/stable-current-webgpu.png",
+      "requests": 1,
+      "sha256": "0beac8f9631a6cd39b398c496b002d3291b6bac66908f9bbdd3739cc81c62ba1",
+      "transferred_bytes": 42877
+    },
+    {
+      "bytes": 25670,
+      "group": "assets/portraits",
+      "path": "assets/portraits/icons/worker-team0.png",
+      "requests": 1,
+      "sha256": "d467d5a875e2d1f1ab441f9c848e815b51dbc89870b506e4c96b642a500ff91d",
+      "transferred_bytes": 25670
+    },
+    {
+      "bytes": 19721,
+      "group": "assets/portraits",
+      "path": "assets/portraits/icons/spear-team0.png",
+      "requests": 1,
+      "sha256": "b2f039ed1035e0c02fbe9f84a5c7123a348a88cb0d71a4908ed388885d3e58b9",
+      "transferred_bytes": 19721
+    },
+    {
+      "bytes": 24319,
+      "group": "assets/portraits",
+      "path": "assets/portraits/icons/bow-team0.png",
+      "requests": 1,
+      "sha256": "b730c6db259197ea30390ac74f49575a75e0379b444d4ae50f15342957b3356c",
+      "transferred_bytes": 24319
+    },
+    {
+      "bytes": 52417,
+      "group": "assets/portraits",
+      "path": "assets/portraits/icons/tevy-housing.png",
+      "requests": 1,
+      "sha256": "b28304653f813fe789ea4692d08efb6292860ef37937f56a55147de6c7ac5062",
+      "transferred_bytes": 52417
+    },
+    {
+      "bytes": 55730,
+      "group": "assets/portraits",
+      "path": "assets/portraits/icons/tevy-market.png",
+      "requests": 1,
+      "sha256": "565ce06f8e6f5492cee86a3e18f5b382895eea5addbc78878ade2d236f130f4b",
+      "transferred_bytes": 55730
+    },
+    {
+      "bytes": 50703,
+      "group": "assets/portraits",
+      "path": "assets/portraits/icons/tevy-keep.png",
+      "requests": 1,
+      "sha256": "9be3d32549abcb0bd32d1e4556803f643eb382a30da55897a043cd8da8a828ca",
+      "transferred_bytes": 50703
+    },
+    {
+      "bytes": 60776,
+      "group": "assets/portraits",
+      "path": "assets/portraits/icons/complete-barracks.png",
+      "requests": 1,
+      "sha256": "04c839e3324946c4e0eb51a5390af256dd25f4638b6b817a92b96c6ca5f0dabd",
+      "transferred_bytes": 60776
+    },
+    {
+      "bytes": 4135,
+      "group": "runtime",
+      "path": "runtime/contextual-command-r30.css",
+      "requests": 1,
+      "sha256": "38c8a4170ce63801840f282478d0c8859b70935f9fb1f7612886803f6562ea7d",
+      "transferred_bytes": 4135
+    },
+    {
+      "bytes": 5364,
+      "group": "runtime",
+      "path": "runtime/field-command-hud-r31.css",
+      "requests": 1,
+      "sha256": "c3aa181c077426b570d9aa2bf1dd67cfc1cef2b2837bfc5cb9205ea2aeaab248",
+      "transferred_bytes": 5364
+    },
+    {
+      "bytes": 59370,
+      "group": "root",
+      "path": "vc-r3-icon-180.png",
+      "requests": 1,
+      "sha256": "ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964",
+      "transferred_bytes": 59370
+    },
+    {
+      "bytes": 2170412,
+      "glb": {
+        "binary_chunk_bytes": 2054392,
+        "buffer_views_declared_bytes": 2054391,
+        "image_count": 6
+      },
+      "group": "assets/roles",
+      "path": "assets/roles/worker-team0.glb",
+      "requests": 1,
+      "sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+      "transferred_bytes": 2170412
+    },
+    {
+      "bytes": 1433152,
+      "glb": {
+        "binary_chunk_bytes": 1349148,
+        "buffer_views_declared_bytes": 1349141,
+        "image_count": 4
+      },
+      "group": "assets/roles",
+      "path": "assets/roles/spear-team0.glb",
+      "requests": 1,
+      "sha256": "10dcae42c6db954836e04a70c06eaee579ff099d918fb42ed0cfa629f2eeb293",
+      "transferred_bytes": 1433152
+    },
+    {
+      "bytes": 1202692,
+      "glb": {
+        "binary_chunk_bytes": 1131496,
+        "buffer_views_declared_bytes": 1131496,
+        "image_count": 1
+      },
+      "group": "assets/roles",
+      "path": "assets/roles/bow-team0.glb",
+      "requests": 1,
+      "sha256": "4d73e8ddb4518c1b74ee39f389bd2481ddc43eb5bbe4c907a6bfa88998353075",
+      "transferred_bytes": 1202692
+    },
+    {
+      "bytes": 176486,
+      "group": "assets/textures",
+      "path": "assets/textures/meadow_photo.jpg",
+      "requests": 1,
+      "sha256": "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2",
+      "transferred_bytes": 176486
+    },
+    {
+      "bytes": 414537,
+      "group": "assets/textures",
+      "path": "assets/textures/civic_earth.png",
+      "requests": 1,
+      "sha256": "25900218d94eaba1d7ab76b33ea9e342cebccf3c8a7d5f19c4737f7d2dc2eece",
+      "transferred_bytes": 414537
+    },
+    {
+      "bytes": 2167464,
+      "glb": {
+        "binary_chunk_bytes": 2051444,
+        "buffer_views_declared_bytes": 2051441,
+        "image_count": 6
+      },
+      "group": "assets/roles",
+      "path": "assets/roles/worker-team1.glb",
+      "requests": 1,
+      "sha256": "bf2948299c0248160a45cddf0e5e4ef70170e5b8cceda262a321cd9cc6c91f66",
+      "transferred_bytes": 2167464
+    },
+    {
+      "bytes": 1395932,
+      "glb": {
+        "binary_chunk_bytes": 1315096,
+        "buffer_views_declared_bytes": 1315094,
+        "image_count": 4
+      },
+      "group": "assets/roles",
+      "path": "assets/roles/spear-team1.glb",
+      "requests": 1,
+      "sha256": "738b6ca113d568d7e7212f382b0fc00dbc575e3ec280445aaaa2de65c91954b1",
+      "transferred_bytes": 1395932
+    },
+    {
+      "bytes": 1202692,
+      "glb": {
+        "binary_chunk_bytes": 1131496,
+        "buffer_views_declared_bytes": 1131496,
+        "image_count": 1
+      },
+      "group": "assets/roles",
+      "path": "assets/roles/bow-team1.glb",
+      "requests": 1,
+      "sha256": "886e9369c5a5adc71f3098fad2f17ad78218d3469c3707e4e7177b10f41c941f",
+      "transferred_bytes": 1202692
+    },
+    {
+      "bytes": 471224,
+      "glb": {
+        "binary_chunk_bytes": 465440,
+        "buffer_views_declared_bytes": 465440,
+        "image_count": 2
+      },
+      "group": "assets/statics",
+      "path": "assets/statics/stock-0.glb",
+      "requests": 1,
+      "sha256": "93084612a9c78e8d9431b148261c75fa9eb5af7c8504d8db1ff6c55cf5759767",
+      "transferred_bytes": 471224
+    },
+    {
+      "bytes": 908361,
+      "glb": {
+        "binary_chunk_bytes": 901961,
+        "buffer_views_declared_bytes": 901961,
+        "image_count": 3
+      },
+      "group": "assets/statics",
+      "path": "assets/statics/stock-1.glb",
+      "requests": 1,
+      "sha256": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+      "transferred_bytes": 908361
+    },
+    {
+      "bytes": 1477493,
+      "glb": {
+        "binary_chunk_bytes": 1474621,
+        "buffer_views_declared_bytes": 1474621,
+        "image_count": 3
+      },
+      "group": "assets/statics",
+      "path": "assets/statics/stock-2.glb",
+      "requests": 1,
+      "sha256": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "transferred_bytes": 1477493
+    },
+    {
+      "bytes": 2968,
+      "glb": {
+        "binary_chunk_bytes": 1188,
+        "buffer_views_declared_bytes": 1188,
+        "image_count": 0
+      },
+      "group": "assets/statics",
+      "path": "assets/statics/site-barracks-0-construction.glb",
+      "requests": 1,
+      "sha256": "602fbbb35256b7fc68957631dbfea0ce2b02822b1e493257677ddf144834525a",
+      "transferred_bytes": 2968
+    },
+    {
+      "bytes": 83000,
+      "glb": {
+        "binary_chunk_bytes": 79464,
+        "buffer_views_declared_bytes": 79464,
+        "image_count": 0
+      },
+      "group": "assets/statics",
+      "path": "assets/statics/flag-central-owner-2.glb",
+      "requests": 1,
+      "sha256": "72fdb421d9569a0d99bc8b608c8c6ede3997016c40d84a1be71bf14056b85b78",
+      "transferred_bytes": 83000
+    },
+    {
+      "bytes": 21230,
+      "glb": {
+        "binary_chunk_bytes": 17770,
+        "buffer_views_declared_bytes": 17770,
+        "image_count": 0
+      },
+      "group": "assets/statics",
+      "path": "assets/statics/flag-outer-owner-1.glb",
+      "requests": 1,
+      "sha256": "81b1c35edcbd4fafc8268d3758f6fe76abb490e8ebdc0ec93299db7c487e0ebf",
+      "transferred_bytes": 21230
+    },
+    {
+      "bytes": 82996,
+      "glb": {
+        "binary_chunk_bytes": 79464,
+        "buffer_views_declared_bytes": 79464,
+        "image_count": 0
+      },
+      "group": "assets/flags",
+      "path": "assets/flags/flag-central-team-neutral.glb",
+      "requests": 1,
+      "sha256": "b356665dbe47d2d39f91f23fe57e715578bf3c129c875527cdca97adfe37bcc6",
+      "transferred_bytes": 82996
+    },
+    {
+      "bytes": 82996,
+      "glb": {
+        "binary_chunk_bytes": 79464,
+        "buffer_views_declared_bytes": 79464,
+        "image_count": 0
+      },
+      "group": "assets/flags",
+      "path": "assets/flags/flag-central-team-0.glb",
+      "requests": 1,
+      "sha256": "0768e03a5669646d23d46c854c6273ad7ad72b1c6f00c5b7d5e19acc4ec65bc2",
+      "transferred_bytes": 82996
+    },
+    {
+      "bytes": 21230,
+      "glb": {
+        "binary_chunk_bytes": 17770,
+        "buffer_views_declared_bytes": 17770,
+        "image_count": 0
+      },
+      "group": "assets/flags",
+      "path": "assets/flags/flag-outer-team-neutral.glb",
+      "requests": 1,
+      "sha256": "e278937cc5f5cafece8f54e7ae8c9736c27e9002448a87daa5a66e0a3d9f00a9",
+      "transferred_bytes": 21230
+    },
+    {
+      "bytes": 21230,
+      "glb": {
+        "binary_chunk_bytes": 17770,
+        "buffer_views_declared_bytes": 17770,
+        "image_count": 0
+      },
+      "group": "assets/flags",
+      "path": "assets/flags/flag-outer-team-1.glb",
+      "requests": 1,
+      "sha256": "24a9ab7214c6f80dd66e1a442e386b839a4c91a56dc4fd4a92fa219a1a597f39",
+      "transferred_bytes": 21230
+    },
+    {
+      "bytes": 57529,
+      "group": "assets/tevy-decoders",
+      "path": "assets/tevy-decoders/basis_transcoder.js",
+      "requests": 3,
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "transferred_bytes": 172587
+    },
+    {
+      "bytes": 527333,
+      "group": "assets/tevy-decoders",
+      "path": "assets/tevy-decoders/basis_transcoder.wasm",
+      "requests": 3,
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "transferred_bytes": 1581999
+    },
+    {
+      "bytes": 28989,
+      "group": "assets/tevy-decoders",
+      "path": "assets/tevy-decoders/meshopt_decoder.module.js",
+      "requests": 2,
+      "sha256": "09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47",
+      "transferred_bytes": 57978
+    },
+    {
+      "bytes": 482968,
+      "glb": {
+        "binary_chunk_bytes": 472140,
+        "buffer_views_declared_bytes": 627060,
+        "image_count": 5
+      },
+      "group": "assets/nonwood",
+      "path": "assets/nonwood/apple-tree-lod2.glb",
+      "requests": 1,
+      "sha256": "d842a75ff1923e8558f028f36ff1bd48fe9209df06e5932aa30ec946e61ae100",
+      "transferred_bytes": 482968
+    },
+    {
+      "bytes": 1209296,
+      "glb": {
+        "binary_chunk_bytes": 1191132,
+        "buffer_views_declared_bytes": 1501301,
+        "image_count": 15
+      },
+      "group": "assets/tevy",
+      "path": "assets/tevy/castle-keep-lod1.glb",
+      "requests": 1,
+      "sha256": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+      "transferred_bytes": 1209296
+    },
+    {
+      "bytes": 751972,
+      "glb": {
+        "binary_chunk_bytes": 703620,
+        "buffer_views_declared_bytes": 948684,
+        "image_count": 38
+      },
+      "group": "assets/tevy",
+      "path": "assets/tevy/timber-frame-house-lod1.glb",
+      "requests": 1,
+      "sha256": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+      "transferred_bytes": 751972
+    },
+    {
+      "bytes": 1595490,
+      "group": "assets/nonwood",
+      "path": "assets/nonwood/r286b-ironstone/albedo.png",
+      "requests": 1,
+      "sha256": "6301181fd2adeb72602e16a65b0651ef122724d05a9b7528aafb2478bdbe992c",
+      "transferred_bytes": 1595490
+    },
+    {
+      "bytes": 544851,
+      "group": "assets/nonwood",
+      "path": "assets/nonwood/r286b-ironstone/normal.png",
+      "requests": 1,
+      "sha256": "7d80b814139222b876b4d62a7cda86f95d456c420a42273cd03fef51d0f979d3",
+      "transferred_bytes": 544851
+    },
+    {
+      "bytes": 262773,
+      "group": "assets/nonwood",
+      "path": "assets/nonwood/r286b-ironstone/arm.png",
+      "requests": 1,
+      "sha256": "ac2d8e3c03f8900947d2fb582ddba0c626a41d7f876096b37c4be7390cad4788",
+      "transferred_bytes": 262773
+    },
+    {
+      "bytes": 317720,
+      "glb": {
+        "binary_chunk_bytes": 309036,
+        "buffer_views_declared_bytes": 358933,
+        "image_count": 4
+      },
+      "group": "assets/woodland",
+      "path": "assets/woodland/scots-pine-lod2.glb",
+      "requests": 1,
+      "sha256": "56a64a57948d13d22ed859bcee0ce5e284159a069942d2ea0e3f0d2169a41a8b",
+      "transferred_bytes": 317720
+    },
+    {
+      "bytes": 92032,
+      "glb": {
+        "binary_chunk_bytes": 88580,
+        "buffer_views_declared_bytes": 113852,
+        "image_count": 3
+      },
+      "group": "assets/tevy",
+      "path": "assets/tevy/bakers-awning-stall-lod1.glb",
+      "requests": 1,
+      "sha256": "3356ec1b33c2b2dc45aef050040de2610f4db5628009b7d46175a7ff324eeb82",
+      "transferred_bytes": 92032
+    },
+    {
+      "bytes": 135500,
+      "glb": {
+        "binary_chunk_bytes": 108080,
+        "buffer_views_declared_bytes": 156814,
+        "image_count": 16
+      },
+      "group": "assets/tevy",
+      "path": "assets/tevy/timber-frame-house-lod2.glb",
+      "requests": 1,
+      "sha256": "be0ed9e3f126adf698ac0a1eeecc067e55adc6bba2e4dedbd607c0bdd69c328f",
+      "transferred_bytes": 135500
+    },
+    {
+      "bytes": 38640,
+      "glb": {
+        "binary_chunk_bytes": 35196,
+        "buffer_views_declared_bytes": 49665,
+        "image_count": 3
+      },
+      "group": "assets/tevy",
+      "path": "assets/tevy/bakers-awning-stall-lod2.glb",
+      "requests": 1,
+      "sha256": "dce7eeee518c16ecbe70eef40a49346df152d4c2a44f0653f1cbe234e61d303f",
+      "transferred_bytes": 38640
+    },
+    {
+      "bytes": 516456,
+      "group": "assets/terrain-pbr",
+      "path": "assets/terrain-pbr/court_diff.png",
+      "requests": 2,
+      "sha256": "37f59cb579c4f9bc991a4be85c607cc261c8a541523ad073926fdd91edbfcede",
+      "transferred_bytes": 1032912
+    },
+    {
+      "bytes": 534293,
+      "group": "assets/terrain-pbr",
+      "path": "assets/terrain-pbr/court_normal.png",
+      "requests": 2,
+      "sha256": "4fb4c8b4df1e34fefe35865e12ffa4c8173238d5ce2196077466cddc56d833ae",
+      "transferred_bytes": 1068586
+    },
+    {
+      "bytes": 373002,
+      "group": "assets/terrain-pbr",
+      "path": "assets/terrain-pbr/court_arm.png",
+      "requests": 2,
+      "sha256": "775e83ff4dd188fa5ef6cbeeb3718ef09c954e9b9d6a4b18b55bb16b9f822e7b",
+      "transferred_bytes": 746004
+    },
+    {
+      "bytes": 507592,
+      "glb": {
+        "binary_chunk_bytes": 501292,
+        "buffer_views_declared_bytes": 571033,
+        "image_count": 4
+      },
+      "group": "assets/woodland",
+      "path": "assets/woodland/norway-spruce-lod2.glb",
+      "requests": 1,
+      "sha256": "2dbb026f880470e94924e9eb99acba144a7486ecc27908487235a1558b91285f",
+      "transferred_bytes": 507592
+    },
+    {
+      "bytes": 450368,
+      "glb": {
+        "binary_chunk_bytes": 441980,
+        "buffer_views_declared_bytes": 591233,
+        "image_count": 4
+      },
+      "group": "assets/woodland",
+      "path": "assets/woodland/european-beech-lod2.glb",
+      "requests": 1,
+      "sha256": "f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00",
+      "transferred_bytes": 450368
+    },
+    {
+      "bytes": 618075,
+      "group": "assets/barracks",
+      "path": "assets/barracks/texture-512x512-d76b47bdbc1cebdab9f3d4e0a2702e605aca74cb95fe6d3dad813354b76c0604.png",
+      "requests": 2,
+      "sha256": "0703c22d1e912c7bb7a53b055fffd40c8873421a88e35b934ca9a5fcf887b19d",
+      "transferred_bytes": 1236150
+    },
+    {
+      "bytes": 639457,
+      "group": "assets/barracks",
+      "path": "assets/barracks/texture-512x512-c9b06df201760153718e835cc8dae7bbd66089b81cd752309b386cbcd70756b9.png",
+      "requests": 2,
+      "sha256": "eee3a3da616b0e712e02466ce07e016fc7b0057d13ee7465988a03a37fbeceb5",
+      "transferred_bytes": 1278914
+    },
+    {
+      "bytes": 534288,
+      "group": "assets/barracks",
+      "path": "assets/barracks/texture-512x512-eb2cd73e6842f6fb832abb31c9e1c50c8a3498824d026e07ffab791eb8f65749.png",
+      "requests": 2,
+      "sha256": "3fd9b799b7ed6e719924b75d301a277541280a121064b521f67015e4c90d20d3",
+      "transferred_bytes": 1068576
+    },
+    {
+      "bytes": 4766204,
+      "group": "assets/hd-material-r54",
+      "path": "assets/hd-material-r54/leafy_grass_diff_2k.jpg",
+      "requests": 1,
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "transferred_bytes": 4766204
+    },
+    {
+      "bytes": 2788295,
+      "group": "assets/hd-material-r54",
+      "path": "assets/hd-material-r54/grass_path_2_diff_2k.jpg",
+      "requests": 1,
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "transferred_bytes": 2788295
+    },
+    {
+      "bytes": 6047262,
+      "group": "assets/hd-material-r54",
+      "path": "assets/hd-material-r54/leafy_grass_nor_gl_2k.jpg",
+      "requests": 1,
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "transferred_bytes": 6047262
+    },
+    {
+      "bytes": 2506245,
+      "group": "assets/hd-material-r54",
+      "path": "assets/hd-material-r54/grass_path_2_nor_gl_2k.jpg",
+      "requests": 1,
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "transferred_bytes": 2506245
+    },
+    {
+      "bytes": 157672,
+      "group": "assets/terrain-pbr",
+      "path": "assets/terrain-pbr/track_photo.jpg",
+      "requests": 1,
+      "sha256": "cecd4c0003aecf8d44fd3b837890dc7c205c0b1978261107ad35098dbef5ea08",
+      "transferred_bytes": 157672
+    },
+    {
+      "bytes": 3768092,
+      "group": "assets/hd-material-r54",
+      "path": "assets/hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+      "requests": 1,
+      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+      "transferred_bytes": 3768092
+    },
+    {
+      "bytes": 4606374,
+      "group": "assets/hd-material-r54",
+      "path": "assets/hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+      "requests": 1,
+      "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+      "transferred_bytes": 4606374
+    },
+    {
+      "bytes": 3485850,
+      "group": "assets/hd-material-r54",
+      "path": "assets/hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+      "requests": 1,
+      "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+      "transferred_bytes": 3485850
+    },
+    {
+      "bytes": 92849,
+      "group": "assets/forest-floor",
+      "path": "assets/forest-floor/forest.jpg",
+      "requests": 1,
+      "sha256": "31180ca68182b7c367536e0f5fd42b4a5049c8525f73ccc433f232a610f8f94d",
+      "transferred_bytes": 92849
+    },
+    {
+      "bytes": 18064,
+      "group": "runtime",
+      "path": "runtime/compatibility-r22-market-exchange.mjs",
+      "requests": 1,
+      "sha256": "80a0d39eadcbd7786b3dca4a13955a8523a14dca901d7fba1b3241766b87c14a",
+      "transferred_bytes": 18064
+    },
+    {
+      "bytes": 11375,
+      "group": "runtime",
+      "path": "runtime/r285-market-geometry-clerestory.mjs",
+      "requests": 1,
+      "sha256": "8378886a769471ef1ab7677d47dc6872a5f105765794797fbca703aaa5900bf6",
+      "transferred_bytes": 11375
+    },
+    {
+      "bytes": 10727,
+      "group": "runtime",
+      "path": "runtime/compatibility-r21-paid-architecture.mjs",
+      "requests": 1,
+      "sha256": "6a35981920e38d0e1a3a2bab51f2a1d1ec24927a986fc32738111e207b43e56b",
+      "transferred_bytes": 10727
+    },
+    {
+      "bytes": 9336,
+      "group": "runtime",
+      "path": "runtime/compatibility-r38-garrison-frontage.mjs",
+      "requests": 1,
+      "sha256": "5706a1962b1fa938204ea8e7340a414ef66f51c3d1a9c48bf75e444c47394d02",
+      "transferred_bytes": 9336
+    },
+    {
+      "bytes": 28435,
+      "group": "runtime",
+      "path": "runtime/compatibility-r24-garrison-geometry.mjs",
+      "requests": 1,
+      "sha256": "7dde5482c1726b0b8e8b950c367a2fc8133c1a62f6489a0135b354bf558ccb92",
+      "transferred_bytes": 28435
+    },
+    {
+      "bytes": 3910,
+      "group": "runtime",
+      "path": "runtime/compatibility-r31-garrison-emblems.mjs",
+      "requests": 1,
+      "sha256": "0e33cecc73ca7124ae279a0a12b37493abe9446cc5bc01c13995481bdcd01cb2",
+      "transferred_bytes": 3910
+    }
+  ],
+  "scope": "HTTP receipt content-length and original staged byte audit; texture dimensions metadata only, estimated upper-model byte counts not actual residency; no browser memory, GPU allocation or crash causality measured",
+  "unique_request_paths": 327,
+  "unsupported_image_rows": []
+}

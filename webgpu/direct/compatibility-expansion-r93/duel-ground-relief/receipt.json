@@ -1,0 +1,58 @@
+{
+  "schema": "vc-r93-duel-ground-relief-receipt/1",
+  "profile": "exact R87 native ground art only, future merge into current duel source",
+  "actual_raster_verified": false,
+  "source_pins": {
+    "art/duel-r67-hd/R93-NORMAL-SOURCE-CREDITS.json": "d163a1287cd3891d3ad352b701b82920c4cf4c72f3bea060b5c0f094778fa9a3",
+    "art/duel-r67-hd/grass_path_2_nor_gl_2k.jpg.bin": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+    "art/duel-r67-hd/leafy_grass_nor_gl_2k.jpg.bin": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+    "frontier_r67_duel_product_materials.gd": "7302d86d771b4f43ef049618a18d36fd5eed885f30e4b8770a17df680d8b115d",
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": "9587b1a3e817fedb4e0620794a950ed9bd70180b27c6e15b2c562a7b18b78930",
+    "proof_r93_duel_ground_relief.gd": "a844c0f22f6a46d091ba0a133f81769611e19533a4f01e055be0710307e4eeda"
+  },
+  "old_source_pins": {
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+    "frontier_r67_duel_product_materials.gd": "b573426246119a20978efed9c25b4e8e39b3126761ce0fb66dc9558c8a60ee27"
+  },
+  "actual_native_material_binding": {
+    "actual_ground_bound": true,
+    "actual_ground_normals_bound": true,
+    "actual_raster_verified": false,
+    "ground_error": "",
+    "ground_normal_error": "",
+    "ground_normal_sizes": [
+      2048,
+      2048
+    ],
+    "ground_normal_source_shas": [
+      "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+    ],
+    "ground_sizes": [
+      2048,
+      2048
+    ],
+    "ground_source_shas": [
+      "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+    ],
+    "house_errors": {},
+    "paid_houses": [],
+    "schema": "vc-r67-duel-native-material-binding/1"
+  },
+  "actual_mip_levels": [
+    11,
+    11
+  ],
+  "actual_engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "check_exit": "0",
+  "native_exit": "0",
+  "native_log_sha256": "6214043f3c1e3d7b65955e5a86bb463bde1fb1ab451fb0874d3ed49332c80abb",
+  "original_fixture_sha256": "fa795f3ac1c851312eae80d806a531615b0204c36481106b4a96782d53880afc",
+  "corrected_fixture_sha256": "a844c0f22f6a46d091ba0a133f81769611e19533a4f01e055be0710307e4eeda",
+  "overall_admission": "HOLD authority proof fixture hit two SCRIPT ERROR calls to PackedByteArray.hash; actual binding and mip evidence preceded error, valid separately, authority_unchanged and overall pass from raw fixture unreliable. Corrected fixture not rerun.",
+  "raster_admission": "HOLD no GPU raster, no browser, no phone evidence.",
+  "assets_added_bytes": 8553507,
+  "old_capture": "R87 actual 844x390 opening screenshot, flat grass/road; not retouched",
+  "source_correction": "two original 2K normal maps + normalized mip filtering, world-oriented normal relief only native current-visible legal grass/roads; exact original diffuse binds preserved, optional flag off by default, untouched query/map/fog. Source-centred photo variation rather than sharpen/upscale."
+}

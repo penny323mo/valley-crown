@@ -1,0 +1,82 @@
+{
+  "actual_baseline_glb_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+  "authored_roles": [
+    {
+      "actual_authored_uv_area": 244.1265178168199,
+      "area_weighted_original_uv_repeats_per_world_unit": 4.4218816479808485,
+      "candidate_repeats_per_world_unit": 0.8843763295961697,
+      "candidate_scale": 0.2,
+      "estimate_only_not_raster": true,
+      "estimated_opening_logical_tile_pixels_after": 31.312809677926086,
+      "estimated_opening_logical_tile_pixels_before": 6.262561935585217,
+      "fitted_surface_area": 12.485350176648783,
+      "mesh": "body_dressed",
+      "role": "dressed_l1",
+      "triangles": 6702
+    },
+    {
+      "actual_authored_uv_area": 5.45603548431427,
+      "area_weighted_original_uv_repeats_per_world_unit": 17.694513643104713,
+      "fitted_surface_area": 0.017426088937075056,
+      "mesh": "body_iron",
+      "role": "iron_l1",
+      "triangles": 24
+    },
+    {
+      "actual_authored_uv_area": 36.744995670318076,
+      "area_weighted_original_uv_repeats_per_world_unit": 4.113432108702924,
+      "fitted_surface_area": 2.171648503526326,
+      "mesh": "body_lead",
+      "role": "lead_l1",
+      "triangles": 94
+    },
+    {
+      "actual_authored_uv_area": 827.8611180729722,
+      "area_weighted_original_uv_repeats_per_world_unit": 2.9582858218021078,
+      "fitted_surface_area": 94.59696904620004,
+      "mesh": "body_stone",
+      "role": "stone_l1",
+      "triangles": 7232
+    },
+    {
+      "actual_authored_uv_area": 24.32999865531906,
+      "area_weighted_original_uv_repeats_per_world_unit": 8.853749616695108,
+      "candidate_repeats_per_world_unit": 1.5936749310051195,
+      "candidate_scale": 0.18,
+      "estimate_only_not_raster": true,
+      "estimated_opening_logical_tile_pixels_after": 17.376384075290908,
+      "estimated_opening_logical_tile_pixels_before": 3.1277491335523635,
+      "fitted_surface_area": 0.3103756291603418,
+      "mesh": "body_wood",
+      "role": "wood_l1",
+      "triangles": 48
+    },
+    {
+      "actual_authored_uv_area": 1.3313698293265759,
+      "area_weighted_original_uv_repeats_per_world_unit": 17.597348132459032,
+      "fitted_surface_area": 0.004299364431931657,
+      "mesh": "portcullis_iron",
+      "role": "iron_l1",
+      "triangles": 60
+    },
+    {
+      "actual_authored_uv_area": 18.40001300543618,
+      "area_weighted_original_uv_repeats_per_world_unit": 8.853784726986122,
+      "candidate_repeats_per_world_unit": 1.593681250857502,
+      "candidate_scale": 0.18,
+      "estimate_only_not_raster": true,
+      "estimated_opening_logical_tile_pixels_after": 17.376315168047228,
+      "estimated_opening_logical_tile_pixels_before": 3.1277367302485013,
+      "fitted_surface_area": 0.2347254679320071,
+      "mesh": "portcullis_wood",
+      "role": "wood_l1",
+      "triangles": 180
+    }
+  ],
+  "exact_r78_fit_uniform_scale": 0.11297098242418291,
+  "method": "Decode exact local imported-source GLB positions/index/UV, apply exact node scale and R78 uniform fit, sum nondegenerate triangle physical and UV area, effective repetition=sqrt(sum UV area/sum world area); world base scale1. UV1 correction adjusts all diffuse/normal/ARM together, no resampling or new texture. Actual native runtime binding proof and raster review separate.",
+  "opening_camera_size_previously_measured": 19.5,
+  "opening_logical_view_height_assumption": 540,
+  "schema": "vc-r93-castle-uv-density-audit/1",
+  "structural_wall_actual_world_triplanar_scale_existing": 0.8
+}

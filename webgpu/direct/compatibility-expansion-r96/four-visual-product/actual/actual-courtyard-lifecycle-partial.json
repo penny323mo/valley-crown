@@ -1,0 +1,83 @@
+{
+  "schema": "vc-r97-native-relief-courtyard-lifecycle-receipt/1",
+  "source_receipt_sha256": "cef5c3807839a4e8a39121a8e34f5a3f67d604bde2dd9b44248b2442c6b620e9",
+  "fixture_sha256": "29aa43259c83ab02b97e275eaf015b92c02d8173752ddc2a7cd23a9f2bdde50f",
+  "helper_sha256": "d9c906728250dd325ae62feb525c27b6de8ad1c7ac7ad3841f675d6ad017a66d",
+  "raw_log_sha256": "dfda146360b5ba79b1ea7bafe58e21afd14f0cf6c80e37df61bb174eabbc7b8f",
+  "actual_exit": 1,
+  "actual": {
+    "actual_courtyard": {
+      "actual_current_retired_paving": [
+        {
+          "actual_earth_atlas_samples": 342,
+          "actual_existing_gate_stone_pixels": 512,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 0
+        },
+        {
+          "actual_earth_atlas_samples": 334,
+          "actual_existing_gate_stone_pixels": 512,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 1
+        }
+      ],
+      "actual_raster_verified": false,
+      "error": "",
+      "native_model_changed": false,
+      "phone_verified": false,
+      "schema": "vc-r89-native-organic-courtyard/1"
+    },
+    "actual_ground_binding": {
+      "actual_raster": false,
+      "actual_shader_sha256": "9c0254640dd202ad2be9d65cfca917a7ec32f6a1603db7d30d3258bc5eea05fa",
+      "actual_uniform_flags": {
+        "civic_landscape": true,
+        "decor": false,
+        "district_contact_enabled": true,
+        "district_landscape": true,
+        "fog_enabled": true,
+        "r82_native_detail": true,
+        "realm_landcover": true,
+        "realm_mature_roads": true,
+        "realm_meadow_photo": true,
+        "realm_worn_route_profile": true,
+        "staff_overview": null,
+        "water": false
+      },
+      "error": "required disabled flag staff_overview",
+      "pass": false,
+      "phone": false,
+      "schema": "vc-r96-four-native-ground-binding/1"
+    },
+    "actual_raster": false,
+    "actual_runtime": true,
+    "failures": [
+      "actual terrain relief and native atlas bindings: required disabled flag staff_overview"
+    ],
+    "pass": false,
+    "phone": false,
+    "public": false,
+    "schema": "vc-r97-native-relief-courtyard-actual/1"
+  },
+  "actual_courtyard_current_pass": true,
+  "extra_ground_fixture_hold": true,
+  "reason": "actual courtyard forecourt mounted and both seats current 81 cells, exact R95 shader and actual correct native relief flags. Extra fixture checked a nonexistent staff_overview shader uniform (null), actual native model scope already required staff_overview false; preserve fixture HOLD. Ground materials independently actually bound in R96 earlier native receipt; combined browser admission requires current all actual art AND court at capture. No further fixture rerun.",
+  "actual_browser": false,
+  "public": false
+}

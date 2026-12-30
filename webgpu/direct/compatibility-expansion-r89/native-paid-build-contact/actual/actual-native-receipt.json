@@ -1,0 +1,213 @@
+{
+  "actual_exit": 1,
+  "actual_guard_after": [
+    64,
+    8
+  ],
+  "actual_hold_stage": "Dynamic legal plot [61,10] and native predicted exit [64,8] initially valid; ordinary native guard order reached [64,8] after12 ticks; post-move native route contains another same-seat current/future reservation before goal, rejected by conservative fixture-only prepayment criterion. No farm purchase; patched alternate-contact logic not exercised. No state injection or retry.",
+  "base_source_receipt_sha256": "44242d003bf239a0814e6235733022642608a2e184b66d246f482c7bac758bc4",
+  "base_source_unchanged": true,
+  "browser": false,
+  "candidate": {
+    "actual_current_contacts": [
+      [
+        58,
+        8
+      ],
+      [
+        59,
+        7
+      ],
+      [
+        60,
+        7
+      ],
+      [
+        61,
+        7
+      ],
+      [
+        62,
+        7
+      ],
+      [
+        64,
+        8
+      ],
+      [
+        63,
+        7
+      ],
+      [
+        64,
+        9
+      ],
+      [
+        64,
+        10
+      ],
+      [
+        64,
+        11
+      ],
+      [
+        59,
+        13
+      ],
+      [
+        58,
+        12
+      ],
+      [
+        60,
+        13
+      ],
+      [
+        61,
+        13
+      ],
+      [
+        62,
+        13
+      ],
+      [
+        64,
+        12
+      ],
+      [
+        63,
+        13
+      ]
+    ],
+    "goal": [
+      64,
+      8
+    ],
+    "guard_start": [
+      60,
+      4
+    ],
+    "legal_alternatives": [
+      [
+        58,
+        8
+      ],
+      [
+        59,
+        7
+      ],
+      [
+        61,
+        7
+      ],
+      [
+        62,
+        7
+      ],
+      [
+        63,
+        7
+      ],
+      [
+        64,
+        9
+      ],
+      [
+        64,
+        10
+      ],
+      [
+        64,
+        11
+      ],
+      [
+        59,
+        13
+      ],
+      [
+        58,
+        12
+      ],
+      [
+        60,
+        13
+      ],
+      [
+        61,
+        13
+      ],
+      [
+        62,
+        13
+      ],
+      [
+        64,
+        12
+      ],
+      [
+        63,
+        13
+      ]
+    ],
+    "native_path": [
+      [
+        65,
+        5
+      ],
+      [
+        65,
+        6
+      ],
+      [
+        64,
+        6
+      ],
+      [
+        64,
+        7
+      ],
+      [
+        64,
+        8
+      ]
+    ],
+    "plot": [
+      61,
+      10
+    ],
+    "worker_start": [
+      66,
+      5
+    ]
+  },
+  "check_only_exit": 0,
+  "failures": [
+    "actual current geometry and native selected exit remain legal after guard arrival"
+  ],
+  "fixture_bank": false,
+  "fixture_sha256": "3b15ff6ebbbecd0a980cfc4f37444d6d41db03f9a08932c4f020c73eee43b792",
+  "guard_order_ticks": 12,
+  "model_sha256": "e2467263bcc0b9591b3de42262243295debf03eb2f26231256f7411e120ec0ca",
+  "opening_bank": [
+    115,
+    110,
+    24
+  ],
+  "pass": false,
+  "phone": false,
+  "preflight_candidates_tested": 21,
+  "preflight_counts": {
+    "footprint_artery": 2,
+    "footprint_current_actor": 2,
+    "footprint_solid_or_flag_stock": 16
+  },
+  "prepayment_recheck": {
+    "builder_route_owned_reservation": 1
+  },
+  "public": false,
+  "raster": false,
+  "raw_log_sha256": "295e008019f5492eb83d55402ec7b518a816dec4b562baaee423366ccc1eeac0",
+  "schema": "vc-r89-paid-guard-contact/1",
+  "scope": "actual native paid farm around stationary same-seat guard; ordinary opening bank, real AgeII, fixed-tick walk and real work",
+  "source_patch_receipt_sha256": "1aea1cdf21fe676b5a108efed6f256f9b1e0d78376cfb7f5ebd486624a176b79"
+}

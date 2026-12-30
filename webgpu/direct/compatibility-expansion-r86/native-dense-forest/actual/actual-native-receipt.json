@@ -1,0 +1,84 @@
+{
+  "actual_native_exit": 0,
+  "actual_native_source_and_imports_match": true,
+  "base_r85_unchanged": true,
+  "fixture_sha256": "74520103f8484e392e1ac199dc2abf47271ae7cd80c68d99bf496b38eaf05fb1",
+  "observed": {
+    "actual_raster": false,
+    "browser": false,
+    "environment": {
+      "actual_active_grove_count": 1,
+      "actual_current_groves": [
+        {
+          "id": 1,
+          "species": [
+            "spruce",
+            "spruce",
+            "beech"
+          ],
+          "surface_count": 4,
+          "trees": 3,
+          "triangles": 10748
+        }
+      ],
+      "actual_leaf_mip_textures_bound": true,
+      "actual_normal_maps_bound": true,
+      "actual_prior_native_photo_groves": [
+        {
+          "actual_existing_native_photo_mesh": true,
+          "id": 4
+        },
+        {
+          "actual_existing_native_photo_mesh": true,
+          "id": 8
+        }
+      ],
+      "actual_raster_verified": false,
+      "authored_forest_profile": "vc-r86-authored-spruce-beech-alpha-mips/1",
+      "forest_error": "",
+      "forest_quality_hold": "r86_pending_matched_actual_native_raster",
+      "ground_error": "",
+      "leaf_alpha_cutoff": 0.32,
+      "max_current_installed_groves": 4,
+      "native_authored_forest_admitted": false,
+      "native_authored_forest_pilot_enabled": true,
+      "normal_source_pixels": [
+        1024,
+        1024
+      ],
+      "normal_source_sha256": [
+        "c8591f9b01112d33c9227d62ec2a9d0cfccdb08bc7e24c204031d9456c14e957",
+        "a1225243fbb67d244bf36ab8493c7a961dfbe9f7461f5c3bdd8abf0685d86b12"
+      ],
+      "phone_verified": false,
+      "schema": "vc-r82-native-environment/1"
+    },
+    "failures": [],
+    "materials": [
+      {
+        "alpha_cutoff": 0.319999992847443,
+        "mip_levels": 9,
+        "pixels": 512,
+        "role": "spruce",
+        "stock": 1
+      },
+      {
+        "alpha_cutoff": 0.319999992847443,
+        "mip_levels": 9,
+        "pixels": 512,
+        "role": "beech",
+        "stock": 1
+      }
+    ],
+    "pass": true,
+    "phone": false,
+    "quality_admitted": false,
+    "schema": "vc-r86-native-dense-forest-pilot-proof/1",
+    "source_only_not_quality_admitted": true
+  },
+  "pilot_imported_source_unchanged": true,
+  "raw_sha256": "dfadab639014cb85d7669875f03aa55f2f12b870cbc2e1710c9cd619775626cc",
+  "schema": "vc-r86-native-dense-forest-private-pilot-actual-binding-receipt/1",
+  "scope": "native fit/material binding only; no pixel quality, performance or gameplay beyond unchanged model state; no admission/export/deploy",
+  "source_receipt_sha256": "3723f78f20d088c4a465cacad92570301982a88590f2173228fe2d67fcafe562"
+}

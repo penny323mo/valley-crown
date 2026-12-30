@@ -1,0 +1,33 @@
+{
+  "scope": "source only, no native run/parse/browser/export/push; independent output views not applied to frozen inputs",
+  "helper_sha256": "407bc9328a6e009029c36c35715289f456187293bbbbeb114ae6e66c19c5870e",
+  "modes": {
+    "duel": {
+      "source_view": "/workspace/scratch/539b1a9434de/vc-r80-duel-web-export-source/frontier_r62_duel_art_view.gd",
+      "input_sha256": "3fa8a3094441990b2ec89788f92dd00430332b8d4920fb31450e1599406ddc5f",
+      "output": "/tmp/vc-r86-prep/tactical-camera/duel/frontier_r62_duel_art_view.gd",
+      "output_sha256": "fee2bb7894d624e61ac66b634cc95586cf44edc359e07807e4dc6700ae116b16",
+      "base_team_view_sha256": "3723c14bb6423e8b6d372ef840f8cbeddbacd7ba0347e15a71e22b3c74789ea3",
+      "existing_home_frame_sha256": "1da5fa95251ed44956e5ac3231d18dc439988c10a387cf82ceb546f9d94e244f",
+      "existing_product_frame_sha256": "442d1a41ec3971adc1482441e9e573eb1c032685de08f5544d83862738f2b4c6"
+    },
+    "four": {
+      "source_view": "/workspace/scratch/539b1a9434de/vc-r83-four-watchdog-product-source/project/frontier_r51_spacing_view.gd",
+      "input_sha256": "e8dd0f17ea82e813be95c92d3b8a9d945630410ea3bdbfe6fd120f3a44ab625a",
+      "output": "/tmp/vc-r86-prep/tactical-camera/four/frontier_r51_spacing_view.gd",
+      "output_sha256": "e23fa0d16821506154a1adfa135cc2a220c6cf64eff47b7d468f40f2727c1fb9",
+      "base_team_view_sha256": "e85ca39cdc6df323a5f4a3184d7b2bac2fa8c144a3963d49fa8a28b201220046",
+      "existing_home_frame_sha256": "1da5fa95251ed44956e5ac3231d18dc439988c10a387cf82ceb546f9d94e244f",
+      "existing_product_frame_sha256": "442d1a41ec3971adc1482441e9e573eb1c032685de08f5544d83862738f2b4c6"
+    },
+    "six": {
+      "source_view": "/workspace/scratch/539b1a9434de/vc-r75-six-semantic-native-export-source/project/frontier_r46_parallel_fronts_view.gd",
+      "input_sha256": "0ca7db7ed950a4672f54d2bb8b3903e33388f4c62bcd02d633218741d3f8433d",
+      "output": "/tmp/vc-r86-prep/tactical-camera/six/frontier_r46_parallel_fronts_view.gd",
+      "output_sha256": "93af6e312b87213b312edae8da25b20b0a9147a320216c5d3f73c1647a78ced7",
+      "base_team_view_sha256": "3723c14bb6423e8b6d372ef840f8cbeddbacd7ba0347e15a71e22b3c74789ea3",
+      "existing_home_frame_sha256": "1da5fa95251ed44956e5ac3231d18dc439988c10a387cf82ceb546f9d94e244f",
+      "existing_product_frame_sha256": "442d1a41ec3971adc1482441e9e573eb1c032685de08f5544d83862738f2b4c6"
+    }
+  }
+}

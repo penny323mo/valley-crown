@@ -1,0 +1,24 @@
+{
+  "scope": "actual same camera and raster, native ticks differ; crop only, no resizing or generated content",
+  "crop": [
+    315,
+    125,
+    670,
+    435
+  ],
+  "before": {
+    "screenshot_sha256": "15601f25806ec93aceeb7bff802534df8e83a6c54ebe270e529fc1cc859374f7",
+    "crop_sha256": "ef5664b7ce34839103e91ec7194499c4fbc634a70d285cf06c607db65e4ea374",
+    "native_tick": 21
+  },
+  "after": {
+    "screenshot_sha256": "b406b01d9dc7f00a7f877f64a3d760c95aa8cbdc57d4d43af0f51f80415af584",
+    "crop_sha256": "f4e4e51c30b6056b1bcd238b4b18218affe97ea4ba767f98d1d3a0d670182fd6",
+    "native_tick": 53
+  },
+  "same_camera": true,
+  "same_css_backing": true,
+  "actual_browser_receipt_sha256": "71ce9c6a776db48bf684896f55dae795ec1fcf4933fbb1865a1ece76bbcd0dbf",
+  "qualifies_actual_raster": true,
+  "phone_performance_verified": false
+}

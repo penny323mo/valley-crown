@@ -1,0 +1,42 @@
+{
+  "scope": "synthetic policy unit only; exact actual audited asset rows, no runtime/native/browser/GPU proof",
+  "roleKeys": [
+    "actor:spear:0",
+    "actor:worker:0",
+    "stock:0",
+    "stock:2"
+  ],
+  "omitted": [
+    "actor:bow:0",
+    "actor:worker:1",
+    "actor:spear:1",
+    "actor:bow:1",
+    "stock:1",
+    "site:barracks:0:construction",
+    "flag:central:owner:2",
+    "flag:outer:owner:1",
+    "flag:central:team:neutral",
+    "flag:central:team:0",
+    "flag:central:team:1",
+    "flag:outer:team:neutral",
+    "flag:outer:team:0",
+    "flag:outer:team:1"
+  ],
+  "full": {
+    "eligible": false,
+    "estimate": {
+      "estimatedMipBytes": 237496962,
+      "estimatedResidentCpuBytes": 188384920,
+      "encodedSourceBytes": 45038023
+    }
+  },
+  "balanced": {
+    "eligible": true,
+    "estimate": {
+      "estimatedMipBytes": 170388098,
+      "estimatedResidentCpuBytes": 138053272,
+      "encodedSourceBytes": 36861334
+    }
+  },
+  "policyChecks": 5
+}

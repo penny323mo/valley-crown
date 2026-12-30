@@ -1,0 +1,127 @@
+{
+  "actual_integrated_duel_raster": false,
+  "actual_integrated_duel_runtime": false,
+  "actual_integrated_duel_source": false,
+  "actual_native_ground_relief_donor_proof": true,
+  "actual_native_pine_four_donor_proof": true,
+  "base_import": {
+    "count": 490,
+    "sha256": "24e02a05ec547fff6d29391d24f661bb471e7c08399f981d6f53f0fd937eab9a"
+  },
+  "base_source": {
+    "count": 1896,
+    "sha256": "b4bbc6263a5439dc91677d31905d3b7542dd1fc20445af3c1b0b082fcaa42986"
+  },
+  "browser": false,
+  "camera_input_model_ai_unchanged": true,
+  "compact_touch_observer_unchanged": true,
+  "expected_import": {
+    "count": 490,
+    "sha256": "24e02a05ec547fff6d29391d24f661bb471e7c08399f981d6f53f0fd937eab9a"
+  },
+  "expected_source": {
+    "count": 1904,
+    "sha256": "a519594b09070337e2bf573b125f3f6baaec34d821dbc61d2e04daf46a21b2fa"
+  },
+  "export": false,
+  "full_readback_additive_only": true,
+  "input_receipts": {
+    "/workspace/scratch/539b1a9434de/vc-r91-duel-courtyard-light-aim-web-source-receipt.json": "ff7cebc46857cce5a328f39e2f765067d8761e244ea028f5e5838bf73aa6ad04",
+    "/workspace/scratch/539b1a9434de/vc-r93-pine-photo-detail/overlay-receipt.json": "a8d2aa71ae2ce182a70166111e48c53623803cb9dec5ea33d8aac07b9630bace",
+    "/workspace/scratch/539b1a9434de/vc-r94-duel-ground-relief-proof-output/fixture-free-source-receipt.json": "a94074b00df61c8020e6434d580082b84907a1ec2d64359337fa32a9d9386c70",
+    "/workspace/scratch/539b1a9434de/vc-r94-duel-ground-relief-proof-output/raw.log": "d12cb1e417c041ff372624e4d01569eb3c3dcd69d00bcb131a9b3cb7b310de98",
+    "/workspace/scratch/539b1a9434de/vc-r94-duel-ground-relief-proof-output/receipt.json": "355ee13fb6822bddb8d71cd4700d82cc4862009e7678a5274a6b1baf1042bfb6",
+    "/workspace/scratch/539b1a9434de/vc-r94-four-art-clarity-proof/actual-native-r95-receipt.json": "3847896bef59f0030ad66aa84f320167c04b1d0dc3eb47c33076a977921f328a",
+    "/workspace/scratch/539b1a9434de/vc-r94-four-art-clarity-source/source-receipt.json": "2ccdcdc189c5f360ff0f1bf3cb19edb90e3382f0c9e9a408f6a4c9f455a4d1c9"
+  },
+  "old_full_sight_fallback_unchanged": true,
+  "overlay": {
+    "art/duel-r67-hd/R93-NORMAL-SOURCE-CREDITS.json": {
+      "after": "d163a1287cd3891d3ad352b701b82920c4cf4c72f3bea060b5c0f094778fa9a3",
+      "before": null,
+      "bytes": 1723,
+      "donor": "/workspace/scratch/539b1a9434de/vc-r94-duel-ground-relief-web-source/art/duel-r67-hd/R93-NORMAL-SOURCE-CREDITS.json"
+    },
+    "art/duel-r67-hd/grass_path_2_nor_gl_2k.jpg.bin": {
+      "after": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "before": null,
+      "bytes": 2506245,
+      "donor": "/workspace/scratch/539b1a9434de/vc-r94-duel-ground-relief-web-source/art/duel-r67-hd/grass_path_2_nor_gl_2k.jpg.bin"
+    },
+    "art/duel-r67-hd/leafy_grass_nor_gl_2k.jpg.bin": {
+      "after": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "before": null,
+      "bytes": 6047262,
+      "donor": "/workspace/scratch/539b1a9434de/vc-r94-duel-ground-relief-web-source/art/duel-r67-hd/leafy_grass_nor_gl_2k.jpg.bin"
+    },
+    "art/native-r82-environment/R93-PINE-SOURCE-MANIFEST.json": {
+      "after": "7a45de10ef5cfaddc299346627bbba4d45b5334681acf4f7e38a2e735156f947",
+      "before": null,
+      "bytes": 4029,
+      "donor": "/workspace/scratch/539b1a9434de/vc-r94-four-art-clarity-source/project/art/native-r82-environment/R93-PINE-SOURCE-MANIFEST.json"
+    },
+    "art/native-r82-environment/pine_source2k_bark.jpg.bin": {
+      "after": "359bb1be7aab30f5b79d391af9ef088503d6d135d529c9fc06bce60adf28ef60",
+      "before": null,
+      "bytes": 2700448,
+      "donor": "/workspace/scratch/539b1a9434de/vc-r94-four-art-clarity-source/project/art/native-r82-environment/pine_source2k_bark.jpg.bin"
+    },
+    "art/native-r82-environment/pine_source4k_crop_rgba.png.bin": {
+      "after": "c1b74f1f17074740bac2ec7d144288be116e9ae1e25c1156dc775f08a21c842a",
+      "before": null,
+      "bytes": 997301,
+      "donor": "/workspace/scratch/539b1a9434de/vc-r94-four-art-clarity-source/project/art/native-r82-environment/pine_source4k_crop_rgba.png.bin"
+    },
+    "art/native-r82-environment/pine_source4k_crop_tinted_rgba.png.bin": {
+      "after": "2f8455855c0583af659154c0770aa25c124af76aeff97f4d69f90958b0e2a4f4",
+      "before": null,
+      "bytes": 1003193,
+      "donor": "/workspace/scratch/539b1a9434de/vc-r94-four-art-clarity-source/project/art/native-r82-environment/pine_source4k_crop_tinted_rgba.png.bin"
+    },
+    "export_presets.cfg": {
+      "after": "4eef18e46561ddd613f96d56fb6f8ec9a4210babb001391c9944aeb39c05eba1",
+      "before": "203d96aede88c6dfd9dcc25d3be2311f8d6aeffcb783dbe7370e46bdd844a42f",
+      "bytes": 2496,
+      "donor": "generated additive text"
+    },
+    "frontier_flora.gd": {
+      "after": "88f588e7957964f7982998b05626f834ca27f950e6642ec2f87c06200a4963ba",
+      "before": "b345c5e6e0051029bad089ecaaa9af91474854f862e080f28d9af6509ed1e4ba",
+      "bytes": 6926,
+      "donor": "/workspace/scratch/539b1a9434de/vc-r94-four-art-clarity-source/project/frontier_flora.gd"
+    },
+    "frontier_r62_duel_art_view.gd": {
+      "after": "a7895ea557429a63dc9845767843e587f20e0f732a463f243bc1ddf9d4eb939f",
+      "before": "1d9902ec75ea2348ee4f7ba4049703377bd4afad05e262d13d7a2a11571989e5",
+      "bytes": 30852,
+      "donor": "generated additive text"
+    },
+    "frontier_r67_duel_product_materials.gd": {
+      "after": "7302d86d771b4f43ef049618a18d36fd5eed885f30e4b8770a17df680d8b115d",
+      "before": "b573426246119a20978efed9c25b4e8e39b3126761ce0fb66dc9558c8a60ee27",
+      "bytes": 14238,
+      "donor": "/workspace/scratch/539b1a9434de/vc-r94-duel-ground-relief-web-source/frontier_r67_duel_product_materials.gd"
+    },
+    "frontier_r93_pine_photo_detail.gd": {
+      "after": "af6953fa5cc3a7b0ed80b7124d4970c1baf53187487e9387ac892f0541de5ce8",
+      "before": null,
+      "bytes": 1462,
+      "donor": "/workspace/scratch/539b1a9434de/vc-r94-four-art-clarity-source/project/frontier_r93_pine_photo_detail.gd"
+    },
+    "frontier_recovery_pine_grove.gd": {
+      "after": "b404e09f4eb38e59c36c6a8d2240097ff3e71fc73a7a358ea127b5c7d8d9f8d2",
+      "before": "85841f922dcc255a94271775fc3967802dd1d078bdddfd6b3ae2398872922b2e",
+      "bytes": 7012,
+      "donor": "/workspace/scratch/539b1a9434de/vc-r94-four-art-clarity-source/project/frontier_recovery_pine_grove.gd"
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "after": "9587b1a3e817fedb4e0620794a950ed9bd70180b27c6e15b2c562a7b18b78930",
+      "before": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+      "bytes": 40061,
+      "donor": "/workspace/scratch/539b1a9434de/vc-r94-duel-ground-relief-web-source/frontier_v19_timber_gate_forecourt_ground.gdshader"
+    }
+  },
+  "public": false,
+  "push": false,
+  "schema": "vc-r95-duel-original-ground-relief-pine-source-plan/1"
+}

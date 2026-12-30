@@ -1,0 +1,60 @@
+{
+  "actual": {
+    "actual": {
+      "actual_current_retired_paving": [
+        {
+          "actual_earth_atlas_samples": 342,
+          "actual_existing_gate_stone_pixels": 512,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 0
+        },
+        {
+          "actual_earth_atlas_samples": 334,
+          "actual_existing_gate_stone_pixels": 512,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 1
+        }
+      ],
+      "actual_raster_verified": false,
+      "error": "",
+      "native_model_changed": false,
+      "phone_verified": false,
+      "schema": "vc-r89-native-organic-courtyard/1"
+    },
+    "actual_native_mask_cells": 81,
+    "actual_native_query": 0,
+    "actual_raster": false,
+    "actual_unchanged_old_mesh": true,
+    "browser": false,
+    "failures": [],
+    "old_restored_on_explicit_scope_loss": true,
+    "pass": true,
+    "phone": false,
+    "route": "four",
+    "schema": "vc-r89-native-organic-courtyard-proof/1"
+  },
+  "actual_native_run": true,
+  "browser": false,
+  "export_sha256": "431978e31027ccf53925e6bef75dd829048892028af99dec26b1bf72b4865570",
+  "fixture_sha256": "fbae24d3f67e4bc3c5a30e1d2c506bdb37ea261b22d7c7ca36f2db0aca2a6238",
+  "native_only_private": true,
+  "pack_sha256": "603cf44120f2f2ef5bbd5d572ebb2941068cc6b57aa1621d15815df9fdd3338b",
+  "raw_sha256": "849024563801a9d81e2953062a4d5db502d17ebe23cf5434439310a247e2f226",
+  "schema": "vc-r92-native-only-post-export-binding-proof/1"
+}

@@ -1,0 +1,44 @@
+{
+  "actual_export": false,
+  "actual_gpu": false,
+  "actual_r83_gpu_hold_receipt_sha256": "3fcb24f1dc165d43c4fb29463b3f8874cc2af7f4357aabf2b49022511873198b",
+  "actual_runtime": false,
+  "browser": false,
+  "changed_modules": {
+    "runtime/r58-four-hd-integrate.mjs": {
+      "new": {
+        "bytes": 27533,
+        "sha256": "403d21f9d031fa8bc9279331f207db8f35d27c4dc355cf339252c9c4b03eb3f0"
+      },
+      "prior": {
+        "bytes": 23667,
+        "sha256": "8d34e569d5674683bbc61dc277ff0fca002b52bae58a41b081612d3d41fc1768"
+      }
+    },
+    "runtime/r58-four-hd-scene.mjs": {
+      "new": {
+        "bytes": 104286,
+        "sha256": "65bba5017a60160306a2eb5e8c3870f63f31db909eedf70fabdb06040df02391"
+      },
+      "prior": {
+        "bytes": 103355,
+        "sha256": "7e214c8d17a7904fc4ae4a74957c7cba98b9969d8b53fd33569d1dfcf9f65218"
+      }
+    },
+    "runtime/r65-frame-attest.mjs": {
+      "new": {
+        "bytes": 4442,
+        "sha256": "5ecb5bae022810be155e0d571b8d75c2ffca939841231f1004c496e1bfa35169"
+      },
+      "prior": {
+        "bytes": 2736,
+        "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf"
+      }
+    }
+  },
+  "native_wire_unchanged": "vc-r83-four-watchdog-pulse-transition/1",
+  "prior_r83_web_graph_sha256": "dd64a56cdd001998b88fdaeb74a059a70d7e49ee39b3af01b08de020ed5571b5",
+  "public": false,
+  "schema": "vc-r86-gpu-hidden-prewarm-source-only/1",
+  "source_only": true
+}

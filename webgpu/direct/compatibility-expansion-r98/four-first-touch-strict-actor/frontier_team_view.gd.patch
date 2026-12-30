@@ -1,0 +1,34 @@
+--- a/frontier_team_view.gd
++++ b/frontier_team_view.gd
+@@ -3308,6 +3308,10 @@
+ const PREVIEW_WORKER_TAP_MAX_TICKS:=4
+ const PREVIEW_WORKER_TAP_MAX_WORLD:=2.1*CELL
+ var preview_worker_tap:Dictionary={}
++# R98 only changes the ordinary actor halo for a verified native first
++# physical TAP fallback. Synchronous dispatch flag, never a stored target.
++var r98_initial_touch_strict_actor:bool=false
++func r98_native_first_touch_strict_actor()->bool:return false
+ func preview_worker_tap_scope()->bool:
+ 	var args:=OS.get_cmdline_user_args()
+ 	return (args==PackedStringArray(["--pocket-guarded-save-r018"]) or args==PackedStringArray(["--pocket-bounded-haul-save-v1"])) and exact_open_pad_fallback_active()
+@@ -3419,7 +3423,11 @@
+ 			selection_box.hide()
+ 			if result.kind=="tap":
+ 				if preview_worker_tap_scope() and preview_worker_tap_release(event.index,result.at):return
++				# With no captured direct intent, only the actual current strict
++				# direct actor can win an initial touch; no wide halo retarget.
++				r98_initial_touch_strict_actor=r98_native_first_touch_strict_actor()
+ 				point(result.at)
++				r98_initial_touch_strict_actor=false
+ 			else:
+ 				preview_worker_tap.clear()
+ 				if result.kind=="box" and pending.is_empty():select_rectangle(result.rect)
+@@ -3815,7 +3823,7 @@
+ 	if closest>=0:
+ 		var a:Dictionary=sim.people[closest]
+ 		var active_context:bool=CONTEXT_TOUCH_DIRECT_FRIENDLY_READY and picked_units().any(func(id):return not sim._actor(seat,id).is_empty())
+-		var open_ground_forgiving:bool=production_target<0 and keep_target<0 and hostile_hall_target<0 and hostile_tower_target<0 and not active_context
++		var open_ground_forgiving:bool=production_target<0 and keep_target<0 and hostile_hall_target<0 and hostile_tower_target<0 and not active_context and not r98_initial_touch_strict_actor
+ 		if a.seat==seat and (open_ground_forgiving or best<=direct_actor_radius):
+ 			selected_facility=-1
+ 			selected=closest

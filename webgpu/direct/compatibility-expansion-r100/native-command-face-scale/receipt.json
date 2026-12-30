@@ -1,0 +1,20 @@
+{
+  "schema": "vc-r100-native-command-face-scale-source/1",
+  "base_receipt_sha256": "ae74dd11f4d7d9f2b369dd1eb43f23c18b0b9ae854fce051edda547cda2bd2be",
+  "actual_r99_failed_raw_sha256": "e3603d70c4d09af3307ef685281f24bdd1b16b6b7e59278e8c4632c7ce17ebee",
+  "files": [
+    {
+      "path": "frontier_r66_command_art_hud.gd",
+      "before": "2a536e88aa36662af33894b3b8862d7f2197b629371b53f0e9806eedd968cebe",
+      "after": "0a71bb975a1f4634ccb73a368a513b2336314662ff8d6127f2ff642239b9a1b8"
+    },
+    {
+      "path": "frontier_team_view.gd",
+      "before": "be0ffbee9a4c97cb3cf1c1b240fa6a857f785e8651ed26e0150637f88ade065b",
+      "after": "01ad26ba41f8b76c2785f36a725969bfad96c0aef4fe46a5a37c304b97be470d"
+    }
+  ],
+  "actual_native_runtime": false,
+  "actual_raster": false,
+  "rules": "Exact 4P only. Real Web requires cached CSS measurement, unknown real scale holds fallback. Headless explicit logical reference. No 78 CSS fit or 44 touch geometry relaxation. Coalesced deferred current view refresh after manual deck open/reflow; no signals or input changes."
+}

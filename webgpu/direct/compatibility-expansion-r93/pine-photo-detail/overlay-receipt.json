@@ -1,0 +1,96 @@
+{
+  "scope": "new actual original-source artwork, exact private source patch only; no binding or raster proof yet",
+  "base": "R92 exact source d3eb56aa8d6554c756c8d45aa490c0467d007c3382fbf40abfc0f401eb8be782",
+  "source_maps": {
+    "crop_native_pixels_from_4096": [
+      100,
+      124,
+      936,
+      1832
+    ],
+    "new_atlas": [
+      836,
+      1708
+    ],
+    "old_atlas": [
+      209,
+      427
+    ],
+    "texel_area_multiplier": 16,
+    "alpha_correlation_at_old_size": 0.9998589864404351,
+    "opaque_fraction_old_threshold68": 0.30887576616653406,
+    "opaque_fraction_new_downsampled_threshold68": 0.30909987337942474,
+    "masked_rgb_correlation": 0.9726016813955707,
+    "bark_rgb_correlation_at_old_size": 0.9410244255310432,
+    "method": "Extract exact 4K original pixels; combine original color and alpha, no resize or interpolation in new atlas. Tinted branch uses same prior RGB correction offline. Original bark 2K unchanged. All normalized UVs retained.",
+    "assets": [
+      {
+        "path": "art/native-r82-environment/pine_source2k_bark.jpg.bin",
+        "sha256": "359bb1be7aab30f5b79d391af9ef088503d6d135d529c9fc06bce60adf28ef60",
+        "bytes": 2700448
+      },
+      {
+        "path": "art/native-r82-environment/pine_source4k_crop_rgba.png.bin",
+        "sha256": "c1b74f1f17074740bac2ec7d144288be116e9ae1e25c1156dc775f08a21c842a",
+        "bytes": 997301
+      },
+      {
+        "path": "art/native-r82-environment/pine_source4k_crop_tinted_rgba.png.bin",
+        "sha256": "2f8455855c0583af659154c0770aa25c124af76aeff97f4d69f90958b0e2a4f4",
+        "bytes": 1003193
+      }
+    ]
+  },
+  "overlay": [
+    {
+      "path": "art/native-r82-environment/R93-PINE-SOURCE-MANIFEST.json",
+      "sha256": "7a45de10ef5cfaddc299346627bbba4d45b5334681acf4f7e38a2e735156f947",
+      "bytes": 4029
+    },
+    {
+      "path": "art/native-r82-environment/pine_source2k_bark.jpg.bin",
+      "sha256": "359bb1be7aab30f5b79d391af9ef088503d6d135d529c9fc06bce60adf28ef60",
+      "bytes": 2700448
+    },
+    {
+      "path": "art/native-r82-environment/pine_source4k_crop_rgba.png.bin",
+      "sha256": "c1b74f1f17074740bac2ec7d144288be116e9ae1e25c1156dc775f08a21c842a",
+      "bytes": 997301
+    },
+    {
+      "path": "art/native-r82-environment/pine_source4k_crop_tinted_rgba.png.bin",
+      "sha256": "2f8455855c0583af659154c0770aa25c124af76aeff97f4d69f90958b0e2a4f4",
+      "bytes": 1003193
+    },
+    {
+      "path": "frontier_flora.gd",
+      "sha256": "88f588e7957964f7982998b05626f834ca27f950e6642ec2f87c06200a4963ba",
+      "bytes": 6926
+    },
+    {
+      "path": "frontier_r93_pine_photo_detail.gd",
+      "sha256": "af6953fa5cc3a7b0ed80b7124d4970c1baf53187487e9387ac892f0541de5ce8",
+      "bytes": 1462
+    },
+    {
+      "path": "frontier_recovery_pine_grove.gd",
+      "sha256": "b404e09f4eb38e59c36c6a8d2240097ff3e71fc73a7a358ea127b5c7d8d9f8d2",
+      "bytes": 7012
+    },
+    {
+      "path": "frontier_v14_civic_forest_dense_shell.gd",
+      "sha256": "def6f6dd4a558ae2e723f00cf4da412c30f9aa2e2b353f889d040ac2bcf102ee",
+      "bytes": 9785
+    },
+    {
+      "path": "frontier_v15_civic_crossroads_forest_dense_shell.gd",
+      "sha256": "def6f6dd4a558ae2e723f00cf4da412c30f9aa2e2b353f889d040ac2bcf102ee",
+      "bytes": 9785
+    },
+    {
+      "path": "frontier_v9_r043_woodland_shell.gd",
+      "sha256": "d8d42cf6fbca8fca19e4c9acecd0184779a0705c267d5319ff9e490f4834fc8d",
+      "bytes": 9784
+    }
+  ]
+}
