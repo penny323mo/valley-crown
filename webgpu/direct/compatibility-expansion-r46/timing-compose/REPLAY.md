@@ -1,0 +1,1 @@
+Repository copy retains composers, runner, receipts and detached fixtures. The separately generated six overlay files are not duplicated in source control; recreate them exactly with the documented compose command before running the all-files SHA check. No runtime result yet.

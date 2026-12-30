@@ -1,0 +1,42 @@
+{
+  "schema": "r46-parallel-housing-source-stage/1",
+  "inputs": {
+    "preview": "15424ff4fff75cda14dbb8dfc5dd0658a17205b2609a18f84e4751c79ada6bed",
+    "model": "18572f4dcf3b3efe8863e7cc7222e4db952cada2aaaa33f2f63d8da494bd138e",
+    "geometry": "6c2a275dc31bc134e3f5302d21468b56d285dbeb2a63adfb5175e5bfeb3fa80a",
+    "layout": "f409c27601949bf32303b4f949947f8433d7c911fa90f45a8225add3743b3557",
+    "native_qualification": "035d863c3d3a2e5d8cba66a8162c6857616ee4d408d9320023575ede958dea15",
+    "base_match": "805bd2aeb7d4c8fb9006958a02633180d51d436ea380552487103ea89ea7ac5f",
+    "base_satellite": "53fb55dc8bb6cc3c045f8c8352588646c30cdd0f5a818a704137c496e54d86e4",
+    "base_storehouse": "a76c9cedde3eca5092a9a1ffbab246436b6e0814d025b0e981ec5d3dcefa4a90",
+    "base_v35": "7151c1aa9cb56ab54aac88f18f0d98133063ee06ce3459913ceb6ca644845e09"
+  },
+  "actual_r45_prior": {
+    "target": [
+      25,
+      -111
+    ],
+    "worker": 1,
+    "reserved": 13,
+    "paid": [
+      115,
+      110,
+      24
+    ],
+    "after": [
+      115,
+      65,
+      24
+    ],
+    "completed_tick": 151,
+    "scope": "actual V45 prior native paid housing; no advisory preview or browser"
+  },
+  "outputs": {
+    "frontier_r46_parallel_ground_preview.gd": "a418079d74abb8dbe0641557a8cfabec809bd536da37ba0083de3044c4b3db1d"
+  },
+  "profile": "r46-parallel-ground-preview-v1",
+  "proof_run": false,
+  "compiled": false,
+  "exported": false,
+  "old_source_unchanged": true
+}

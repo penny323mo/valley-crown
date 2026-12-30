@@ -1,0 +1,41 @@
+{
+  "schema": "vc-r46-private-parallel-export-recipe-check/1",
+  "scope": "read-only exact small source pins and existing old R39 PCK directory/selected entry bytes; no full source/import hash, Godot, new PCK or browser",
+  "checks": {
+    "all exact prior and qualified source inputs": true,
+    "exact inherited R39 source pin tuple": true,
+    "new explicit native main scene only": true,
+    "raw runtime JSON candidate manifest include": true,
+    "new native proof excluded from output": true,
+    "no-threads and no PWA original preset": true,
+    "clone retains all existing include licenses": true,
+    "actual prior native qualification source record verified": true,
+    "refuses false target native proof": true,
+    "refuses wrong mount scope": true,
+    "refuses old map despite same width": true,
+    "refuses hidden data mismatch": true,
+    "refuses missing model tick advance": true,
+    "actual old PCK v3 directory parse": true,
+    "actual old project main scene known": true,
+    "actual old packed scene remap valid": true,
+    "actual old compiled script magic and remap valid": true,
+    "old pack cannot qualify as new route": true,
+    "old pack lacks candidate-layout runtime bytes": true,
+    "new housing route absent from source tuple": true
+  },
+  "count": 20,
+  "pass": true,
+  "existing_old_pck_directory": {
+    "pack_format": 3,
+    "engine": [
+      4,
+      6,
+      3
+    ],
+    "flags": 2,
+    "base": 112,
+    "directory_offset": 58096512,
+    "entry_count": 1835
+  },
+  "existing_old_pck_scene": "res://frontier_v37_food_access_view.tscn"
+}

@@ -1,0 +1,80 @@
+{
+  "actual_export": true,
+  "added": {
+    "frontier-parallel-r46.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-parallel-r46.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-parallel-r46.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-parallel-r46.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-parallel-r46.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-parallel-r46.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-parallel-r46.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck": {
+      "bytes": 58390640,
+      "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+    },
+    "frontier-six-r46-parallel-pilot.html": {
+      "bytes": 6133,
+      "sha256": "a837fe121f6b6a2eaad47c3baeb288cce4750cfd815031595355bbb431af313a"
+    },
+    "parallel-pilot-manifest-r46.json": {
+      "bytes": 976,
+      "sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3"
+    },
+    "runtime/boot_verified_parallel_r46.mjs": {
+      "bytes": 3272,
+      "sha256": "8dc2db8987e655c5f54ea7566a34fe4edb1ea52fd1c8b40266be6a379c44aecc"
+    },
+    "runtime/compatibility-parallel-authority-r46.mjs": {
+      "bytes": 13019,
+      "sha256": "02317e05ed68a92fba2926bf41e275cd8139344e6fca4645699a1fc698ec48ac"
+    },
+    "runtime/compatibility-parallel-host-r46.mjs": {
+      "bytes": 15325,
+      "sha256": "0b85e5cb633a85d09ce4565bb6a6c241701d25406123d22060a467142831185c"
+    },
+    "runtime/compatibility-parallel-scene-r46.mjs": {
+      "bytes": 22047,
+      "sha256": "e8b38fe007c2304dcbefa14ffe80bf84cc7e8a3b849c8460d4ddde430d9e5ff8"
+    },
+    "runtime/parallel-ground-r46.mjs": {
+      "bytes": 2127,
+      "sha256": "bf0ad3ed22fcf3225715cb5555d7520909f3b0dc0e6e6073197ea83371d82455"
+    },
+    "runtime/parallel-pack-admission-r46.mjs": {
+      "bytes": 1469,
+      "sha256": "ddd8cd6dfb3468682b7508248bac2cd9c5d31ffdd203f13252deb84aa797a2e6"
+    }
+  },
+  "browser": false,
+  "manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+  "pack": {
+    "bytes": 58390640,
+    "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+    "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+  },
+  "private": true,
+  "public": false,
+  "route": "frontier-six-r46-parallel-pilot.html",
+  "schema": "r46-private-parallel-pilot-stage/1"
+}

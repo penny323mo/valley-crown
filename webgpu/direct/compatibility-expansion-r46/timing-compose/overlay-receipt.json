@@ -1,0 +1,18 @@
+{
+  "scope": "source-only timing profile alternate route; no native pck/wasm changes; not tested",
+  "input_pins": {
+    "frontier-six-r45.html": "0c5a5b2e400902de8856bbaf833b179195622543729d2ff764d2a76eef6fcca0",
+    "frontier-six-r39.js": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+    "runtime/compatibility-six-host-r45.mjs": "0d0de00200c72b98ffaaa1926dd8bac4b93a856094f1054e8f85ea4b9e46edc5",
+    "runtime/compatibility-six-scene-r45.mjs": "734d39912d8bcd710e85584f862cf9e91742116e6666ba5184a6d561ff6ce0d1",
+    "runtime/compatibility-six-work-pump-r40.mjs": "06fdd6ff46dde854021fa54aae2359827c87546d4a0634a31de3d55e5f340a79"
+  },
+  "output_pins": {
+    "frontier-six-r46-profile.html": "2c3fdd9eea37fad38c3f0c977fbe35de867e7a6eab82bd7091e6b737c296eedc",
+    "frontier-six-r46-profile-engine.js": "dff4e1d799c44bc3b5d9e261e7932c72ed12b356e4b9e74f18cdb3687efac233",
+    "runtime/compatibility-six-host-r46-profile.mjs": "53bf57831ad61d2ae3ac315fdf2a6c97d158941aa30a337f7591a3295b23bdc5",
+    "runtime/compatibility-six-work-pump-r46-profile.mjs": "7ef5db72983eda11d22e07bf13a10c6c8f353ef435e656532322f272ba90a4c3",
+    "runtime/compatibility-six-scene-r46-profile.mjs": "7856f73bfe674ba998d0cd6eb843f1424c7529ed07e8814ee5306ace0257df10",
+    "runtime/compatibility-six-timing-profile-r46.mjs": "761d01717eb5e4a75169e758159dff9691102ddbddb5411bfc730fe4f779ebb0"
+  }
+}

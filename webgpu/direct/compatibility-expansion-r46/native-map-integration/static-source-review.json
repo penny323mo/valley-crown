@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "all_preloads_resolved": true,
+    "native_packet_exact_model": true,
+    "new_host_dual_gate": true,
+    "new_namespace_separate": true,
+    "new_scene_explicit": true,
+    "no_default_project_file": true,
+    "no_save_button_created": true,
+    "old_write_fenced": true,
+    "prior_actual_pass": true,
+    "prior_six_actual_equal": true,
+    "source_pins_match": true,
+    "view_restore_fenced": true
+  },
+  "pass": true,
+  "scope": "static source and prior actual receipt coherence only; no engine/bridge/browser test"
+}

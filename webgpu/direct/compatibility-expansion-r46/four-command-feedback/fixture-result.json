@@ -1,0 +1,143 @@
+{
+  "scope": "detached semantic fixture only, no actual browser/native/phone proof",
+  "count": 34,
+  "passed": 34,
+  "checks": [
+    {
+      "name": "ordinary direct 糧食 exact material acknowledgement",
+      "pass": true
+    },
+    {
+      "name": "stale 糧食 current proof denied",
+      "pass": true
+    },
+    {
+      "name": "old 糧食 status + old gather not new proof",
+      "pass": true
+    },
+    {
+      "name": "shortcut 糧食 exact material only",
+      "pass": true
+    },
+    {
+      "name": "shortcut different native report not material",
+      "pass": true
+    },
+    {
+      "name": "ordinary direct 木材 exact material acknowledgement",
+      "pass": true
+    },
+    {
+      "name": "stale 木材 current proof denied",
+      "pass": true
+    },
+    {
+      "name": "old 木材 status + old gather not new proof",
+      "pass": true
+    },
+    {
+      "name": "shortcut 木材 exact material only",
+      "pass": true
+    },
+    {
+      "name": "shortcut different native report not material",
+      "pass": true
+    },
+    {
+      "name": "ordinary direct 鐵礦 exact material acknowledgement",
+      "pass": true
+    },
+    {
+      "name": "stale 鐵礦 current proof denied",
+      "pass": true
+    },
+    {
+      "name": "old 鐵礦 status + old gather not new proof",
+      "pass": true
+    },
+    {
+      "name": "shortcut 鐵礦 exact material only",
+      "pass": true
+    },
+    {
+      "name": "shortcut different native report not material",
+      "pass": true
+    },
+    {
+      "name": "R44 direct ore existing gather to different material supported",
+      "pass": true
+    },
+    {
+      "name": "no projected target claim",
+      "pass": true
+    },
+    {
+      "name": "native rejection never success",
+      "pass": true
+    },
+    {
+      "name": "single worker raw native move",
+      "pass": true
+    },
+    {
+      "name": "changed selection not move",
+      "pass": true
+    },
+    {
+      "name": "actual unit selection",
+      "pass": true
+    },
+    {
+      "name": "hostile current proof keeps intended-only target",
+      "pass": true
+    },
+    {
+      "name": "pending build is not confirmation",
+      "pass": true
+    },
+    {
+      "name": "no optimistic resource target on pending",
+      "pass": true
+    },
+    {
+      "name": "exact duplicate native and shortcut collapsed",
+      "pass": true
+    },
+    {
+      "name": "unique native warning remains",
+      "pass": true
+    },
+    {
+      "name": "prior session shortcut remains",
+      "pass": true
+    },
+    {
+      "name": "different material shortcut remains",
+      "pass": true
+    },
+    {
+      "name": "prior shortcut request remains",
+      "pass": true
+    },
+    {
+      "name": "actual cargo distinct remains",
+      "pass": true
+    },
+    {
+      "name": "unconfirmed material does not suppress native echo",
+      "pass": true
+    },
+    {
+      "name": "hidden receipt never hides other status",
+      "pass": true
+    },
+    {
+      "name": "pending same shortcut duplicate collapsed only exact ID",
+      "pass": true
+    },
+    {
+      "name": "native wait not suppressed",
+      "pass": true
+    }
+  ]
+}

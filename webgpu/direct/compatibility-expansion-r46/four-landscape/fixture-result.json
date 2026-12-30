@@ -1,0 +1,83 @@
+{
+  "pass": true,
+  "checks": 12,
+  "cases": [
+    "same 63-triangle hardware template and 54-triangle software template",
+    "three rosettes and 9 broad folded leaves in both explicit profiles",
+    "actual projected leaf fan area grows versus R39",
+    "all real geometry vertices and palette finite/within linear 0..1",
+    "vendored actual TSL graph constructed from 4 existing photo signals",
+    "hardware exact current-cell eligibility and existing five meshes",
+    "hardware actual detached instance matrices fit current unpainted cells",
+    "hardware invalid scope hides every instance",
+    "software exact current-cell eligibility and existing five meshes",
+    "software actual detached instance matrices fit current unpainted cells",
+    "software invalid scope hides every instance",
+    "unchanged instance selection and draw ceilings, software triangles lower"
+  ],
+  "metrics": {
+    "r39": {
+      "triangles": 63,
+      "vertices": 84,
+      "projectedTriangleArea_m2": 0.08479250826049338,
+      "projectedConvexHullArea_m2": 0.12766724234847393,
+      "bounds": [
+        -0.20777730643749237,
+        0.006000000052154064,
+        -0.2242857962846756,
+        0.24518626928329468,
+        0.31299999356269836,
+        0.18814361095428467
+      ]
+    },
+    "r46hardware": {
+      "triangles": 63,
+      "vertices": 90,
+      "projectedTriangleArea_m2": 0.11062680023538787,
+      "projectedConvexHullArea_m2": 0.11786356914549473,
+      "bounds": [
+        -0.22663812339305878,
+        0.006000000052154064,
+        -0.2769332230091095,
+        0.23465228080749512,
+        0.25600001215934753,
+        0.19549907743930817
+      ]
+    },
+    "r46software": {
+      "triangles": 54,
+      "vertices": 75,
+      "projectedTriangleArea_m2": 0.10591480078664488,
+      "projectedConvexHullArea_m2": 0.11786356914549473,
+      "bounds": [
+        -0.22663812339305878,
+        0.006000000052154064,
+        -0.2769332230091095,
+        0.23465228080749512,
+        0.25600001215934753,
+        0.19549907743930817
+      ]
+    }
+  },
+  "detachedInstanceCounts": {
+    "baseline": {
+      "tufts": 650,
+      "triangles": 42534,
+      "drawBatches": 2,
+      "eligible": 1105
+    },
+    "hardware": {
+      "tufts": 650,
+      "triangles": 42534,
+      "drawBatches": 2,
+      "eligible": 1105
+    },
+    "software": {
+      "tufts": 650,
+      "triangles": 36684,
+      "drawBatches": 2,
+      "eligible": 1105
+    }
+  },
+  "scope": "actual vendored Three CPU geometry, test-data native masks/instancing, and TSL graph construction; not shader compile, game screenshot, native match or hardware"
+}

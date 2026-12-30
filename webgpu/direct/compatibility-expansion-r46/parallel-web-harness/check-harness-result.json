@@ -1,0 +1,22 @@
+{
+  "scope": "detached synthetic gate fixture, no actual browser/native state",
+  "checks": {
+    "native_good": true,
+    "visual_good": true,
+    "exact_bracket": true,
+    "wrong_pack": true,
+    "old_geometry": true,
+    "fake_title_touch": true,
+    "stale_renderer": true,
+    "no_actual_model": true,
+    "unknown_geometry": true,
+    "asset_still_loading": true,
+    "false_road_count": true,
+    "bad_highland_grade": true,
+    "no_fake_preview_touch": true,
+    "no_drift_camera": true,
+    "no_drift_asset": true,
+    "different_tick_bracket_labeled_not_exact": true
+  },
+  "pass": true
+}

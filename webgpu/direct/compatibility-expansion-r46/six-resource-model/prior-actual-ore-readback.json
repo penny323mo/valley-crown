@@ -1,0 +1,115 @@
+{
+  "schema": "vc-r46-old-actual-ore-geometry-baseline/1",
+  "scope": "Read-only reduction of finished genuine R44 actual opening receipt. No R46 result.",
+  "rawReceiptSHA256": "280c650de6db674e4df11b54d3c92b4258baa6a618f2762904f37c88f05105ea",
+  "actualPreviewImage": {
+    "path": "actual-r44-six-resource-ground.png",
+    "sha256": "ff49a4df02512eddc5ff079e5c6c3a41f0743afd1d6654f382aa6105f2a3d058",
+    "bytes": 389034,
+    "size": [
+      844,
+      390
+    ]
+  },
+  "beforeSequence": 88,
+  "beforeTick": 116,
+  "actualCamera": {
+    "basis": [
+      [
+        0.707106709480286,
+        0,
+        0.707106828689575
+      ],
+      [
+        0.5,
+        0.707106828689575,
+        -0.499999910593033
+      ],
+      [
+        -0.500000059604645,
+        0.70710676908493,
+        0.499999970197678
+      ]
+    ],
+    "far": 360,
+    "focus": [
+      72.25,
+      0,
+      0
+    ],
+    "keep_aspect": 1,
+    "logical_rect": [
+      0,
+      0,
+      1168,
+      540
+    ],
+    "near": 0.0500000007450581,
+    "orthographic_size": 31,
+    "position": [
+      46.0870513916016,
+      37,
+      26.1629505157471
+    ]
+  },
+  "rows": [
+    {
+      "id": "stock:2",
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "maskCells": 19,
+      "actualWorld": [
+        60.3500022888184,
+        0,
+        -5.88897275924683
+      ],
+      "actualYaw": 0,
+      "actualViewportCenter": [
+        -0.37519338219827575,
+        -0.1939043244327457,
+        -0.7262376041525704
+      ],
+      "centerOnScreen": true,
+      "actualWorldBoundsXZ": [
+        59.460734588781655,
+        -6.812442036751826,
+        60.90242950135754,
+        -5.163893541592481
+      ],
+      "actualWidthDepth": [
+        1.4416949125758833,
+        1.6485484951593454
+      ],
+      "stockFitClass": "WHOLE_AND_PIECES_FIT"
+    },
+    {
+      "id": "stock:3",
+      "sourceSha": "d8a8d0cfab717611fa55bed458432b75c632cc4915461fd1e5e03d39a3f564db",
+      "triangles": 2040,
+      "maskCells": 7,
+      "actualWorld": [
+        85,
+        0,
+        8.83345890045166
+      ],
+      "actualYaw": 0,
+      "actualViewportCenter": [
+        0.4552239896095309,
+        0.1263398145099179,
+        -0.6986571911978894
+      ],
+      "centerOnScreen": true,
+      "actualWorldBoundsXZ": [
+        84.11073229996325,
+        7.9099896229466635,
+        85.55242721253913,
+        9.558538118106009
+      ],
+      "actualWidthDepth": [
+        1.4416949125758833,
+        1.6485484951593454
+      ],
+      "stockFitClass": "PIECES_FIT_WITH_WHOLE_GAP"
+    }
+  ]
+}

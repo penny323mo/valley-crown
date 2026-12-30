@@ -1,0 +1,119 @@
+{
+  "actual_export": true,
+  "browser": false,
+  "export_log_sha256": "8016155631fa05cd2fa1671de2d1aa1975a2ce890c2087ff1f216447bbc5d2be",
+  "export_runs": 1,
+  "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+  "inherited_source_pins": {
+    "frontier_r39_six_render_bridge.gd": "55f17801928bf59f90c64f608647385baf2814e2d79afdbd9c3a56854b6cd9b7",
+    "frontier_r39_six_settlement_authority.gd": "1f577cb18d5d217b84e57921018d63fd57e213b243689eff8eb83296211d0ddc",
+    "frontier_r39_six_stock_authority.gd": "5c35fc17b183f36ec878ff46771f58b69028f6acfd21004c4c641a6e2f75f294",
+    "frontier_realm_pause.gd": "0cdbe2ea0b4cc456020de6b349da1cd64e109c7ed6fc04e1fbef3b6e43a36c0e",
+    "frontier_realm_save_flow.gd": "d18b0685f1dd47576432a46726645a0b2ddaae36224894a1eea038fd6f16351d",
+    "frontier_team_view.gd": "3723c14bb6423e8b6d372ef840f8cbeddbacd7ba0347e15a71e22b3c74789ea3",
+    "frontier_v15_civic_crossroads_product_preview_view.gd": "42e5db3d64f4b0a484cdb6edc4aea9488118a3091b26c701241431ef2d561815",
+    "frontier_v21_crossroads_webgpu_bridge.gd": "6a681ab5b95933798e414f7fc2e0cc111c83b106a14832aac9f203948c42065b",
+    "frontier_v23_nonwood_stock_art_authority.gd": "937b9a63abfa3dcdf6abf536623dfe2fb1d255ca321d9cc04d7e44b3bff72229",
+    "frontier_v36_civic_crossroads_food_access_ai.gd": "e5d55c504b481840c8bdf4ac7ba81d9ddf1e1b49089db2786a60e626371b0fe4",
+    "frontier_v36_civic_crossroads_food_access_match_checkpoint.gd": "5c30c5c9896ea1a4930a50e0a72f5e2347348fa8666aa6bc0c04860a69daf160",
+    "frontier_v37_food_access_legacy_slot_fence.gd": "03d270e25503ed3f277d3416995fd062c14c8c021b2cd218d5feacece2522982",
+    "frontier_v37_food_access_scope.gd": "cc8ec3d45e98afa66e864d8b7ceb3c7d98e09f9367d4cd653c9cb38c3e999e2a",
+    "frontier_v9_pocket_player_pause.gd": "14008eb732bccc3e43ad9631a987fa96cf81eb09d7ac14c356c3b88163ab26dd",
+    "frontier_v9_roster_preview_view.gd": "d42dc0c4fac532244a1ff89a91c0f5a8142511d6bec5f5b432a180257edffdc2"
+  },
+  "main_scene": "res://frontier_r46_parallel_fronts_view.tscn",
+  "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+  "native_proof_runs": 1,
+  "no_housing_override": true,
+  "outputs": {
+    "frontier-parallel-r46.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-parallel-r46.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-parallel-r46.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-parallel-r46.html": {
+      "bytes": 5564,
+      "sha256": "23c3ac80df30b4e40e21d52d5d57f6e2509f0100da9418030bf8912fac7c5a99"
+    },
+    "frontier-parallel-r46.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-parallel-r46.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-parallel-r46.pck": {
+      "bytes": 58390640,
+      "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+    },
+    "frontier-parallel-r46.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-parallel-r46.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  },
+  "packed_resource_proof_sha256": "1f1ea0aece2d0766b180bbce0c0aa8a7ccf2ca863ea5f331af09e952a91cba7e",
+  "prior_model_qualification_sha256": "035d863c3d3a2e5d8cba66a8162c6857616ee4d408d9320023575ede958dea15",
+  "prior_route_qualification_sha256": "08c1d5f6c578f40a7a69a2d513fb29f7b527e72cf03fc2eab828c4052b11f3ba",
+  "private": true,
+  "profile": "vc-r46-parallel-fronts-six/1",
+  "public": false,
+  "r38_import_pin": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "r38_source_pin": [
+    1833,
+    "93c9ab6f83ffc72e0b1b4b442c69249102da6aff1a85a5213764396dbb6182dd"
+  ],
+  "r39_patch_sha256": "f6a5bc41bae6ffb65b1ecfa6b946a344c0b10bccae644893f13518ecc8e24b99",
+  "r39_replay_script_sha256": "3cb8ba9451e624d4037ebc8098cf423b717e50b201aab481822c0bcc1ad0f6c1",
+  "r39_transformed_source_pins": {
+    "frontier_r39_six_render_bridge.gd": "55f17801928bf59f90c64f608647385baf2814e2d79afdbd9c3a56854b6cd9b7",
+    "frontier_r39_six_render_bridge.gd.uid": "e7635e74afe94eb612b59dd94506f20215c4f9e0a8d5b743d6e10a00f3f941bc",
+    "frontier_r39_six_settlement_authority.gd": "1f577cb18d5d217b84e57921018d63fd57e213b243689eff8eb83296211d0ddc",
+    "frontier_r39_six_settlement_authority.gd.uid": "9adc71d2ac15417ab1e72ea9cf9b23ebcd4409a39c26a00b1a856b106d0d3e1c",
+    "frontier_r39_six_stock_authority.gd": "5c35fc17b183f36ec878ff46771f58b69028f6acfd21004c4c641a6e2f75f294",
+    "frontier_r39_six_stock_authority.gd.uid": "e75f9d204ee6ba034af173ef8dadf8e0f760ec002de56d61a97ba0ceeebd77ea",
+    "frontier_v37_food_access_view.gd": "fc7e54b386a365da7862d1bfed83bcf89e722ac3ea28a57bcae1514716a680e0",
+    "r39_six_bridge_proof.gd": "4d6b45790aec9c6ce29e71bef86599093c45f511388d19e2cd082b1e6aa50d02",
+    "r39_six_bridge_proof.gd.uid": "0c29b225dad18c4a24287befe9ada4f1402eea7da11a448e7e36786316884f37"
+  },
+  "save_mode": "fresh_only_codec_unqualified",
+  "schema": "vc-r46-private-parallel-native-export/1",
+  "source_pins": {
+    "candidate-layout.json": "f409c27601949bf32303b4f949947f8433d7c911fa90f45a8225add3743b3557",
+    "frontier_r46_parallel_fronts_ai.gd": "b38621824b443088bfee2f6dfca6ff3af0f4668840e7f6ba935f775c5525aee7",
+    "frontier_r46_parallel_fronts_pause.gd": "b21dc52280575a3a598dd3dc3855aa072d8abb9a9f7e39cf65bb8e754db1733a",
+    "frontier_r46_parallel_fronts_private.gd": "863f4bf68457012371e11bdae9156d36991ad8234584c3724b506a2fa4e93fa8",
+    "frontier_r46_parallel_fronts_scope.gd": "059df562465bda0eb664e5c8244c18c8eccc4f0b569eec52c62ca87874504709",
+    "frontier_r46_parallel_fronts_slot_fence.gd": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+    "frontier_r46_parallel_fronts_view.gd": "454573c1fbed1d1eba1640ca97fc716541c8e74e01cccc1ee5a5266ce7c20a07",
+    "frontier_r46_parallel_fronts_view.tscn": "dbc038f15beeac5cf139c8894a5035f877b14f55206778bf9c3688bc570f0a98",
+    "frontier_r46_parallel_render_bridge.gd": "bf949724fc90a54c31ee1338eb683cc4ca77c9f46c87d4087a28efa41da6f0c2",
+    "frontier_r46_parallel_settlement_authority.gd": "b4a1e2e9bae0f6df0c41c4eb4612f2d488bd88cd294b625e78cda38b6811017a",
+    "frontier_r46_parallel_stock_authority.gd": "1f31fc981aedf10083bc1610de5b70f8849219a9a0cae74b561577fc7a720b94",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "6c2a275dc31bc134e3f5302d21468b56d285dbeb2a63adfb5175e5bfeb3fa80a",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "18572f4dcf3b3efe8863e7cc7222e4db952cada2aaaa33f2f63d8da494bd138e",
+    "proof_parallel_route_native.gd": "6d540fab37029436388238c2731b7d4aa083b348cd62a308010fb1f16b546917"
+  },
+  "stem": "frontier-parallel-r46",
+  "target_native_qualification_sha256": "c34df2b4d426beef6891296dcde611f25e5336ab09fefd0768b8d29797328f5a",
+  "template_sha": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9",
+  "tool_sha": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "transformed_project_pins": {
+    "export_presets.cfg": "6868ec2bbf7d401cf8731eef67e4d967d14182ab97d69e9a1f52463e09f9c22c",
+    "project.godot": "c67934cf7ead0df2f7169606b2f32498817d62150d49ce244801e615bbeac18c"
+  }
+}

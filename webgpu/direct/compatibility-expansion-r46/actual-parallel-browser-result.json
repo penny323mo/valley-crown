@@ -1,0 +1,537 @@
+{
+  "schema": "vc-r46-parallel-web-browser-smoke/1",
+  "scope": "one private local 6P fresh-only native title and current 3D preview, cloud desktop Chromium SwiftShader, no phone/saves/housing/full renderer proof",
+  "runner_sha256": "33193490e734e9f7db6a9b046995296d60c1aac00dc845e6c8d18e9f4f41f773",
+  "pass": true,
+  "native_pass": true,
+  "visual_pass": true,
+  "stage": {
+    "stage_receipt_sha256": "5773bce59d712ebb1105cd4335f251a2f32f300c266d86ed90e9ed585256a30b",
+    "manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+    "pack": {
+      "bytes": 58390640,
+      "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+      "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+    },
+    "profile": "vc-r46-parallel-fronts-six/1",
+    "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+    "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+    "save_mode": "fresh_only_codec_unqualified",
+    "target_native_proof_sha256": "c34df2b4d426beef6891296dcde611f25e5336ab09fefd0768b8d29797328f5a",
+    "export_receipt_sha256": "58793548fb4569f61f2cf41948a10a93186a16c3a80148f057a53b3232fd1f59",
+    "packed_resource_proof_sha256": "1f1ea0aece2d0766b180bbce0c0aa8a7ccf2ca863ea5f331af09e952a91cba7e"
+  },
+  "opening_seconds": 21.044726083004207,
+  "elapsed_seconds": 98.511,
+  "new_touch_attempted": true,
+  "pack_single_request_exact": true,
+  "pack_single_request_final": true,
+  "native_fallback_after_close": true,
+  "visual_bracket": {
+    "pass": true,
+    "reason": null,
+    "same_camera_and_current_static_scope": true,
+    "exact_same_snapshot": false,
+    "before": {
+      "session": 1,
+      "sequence": 81,
+      "tick": 106
+    },
+    "after": {
+      "session": 1,
+      "sequence": 89,
+      "tick": 117
+    }
+  },
+  "actual_game_screenshot": {
+    "path": "actual-r46-parallel-fronts.png",
+    "bytes": 388944,
+    "sha256": "22015d8cd6892f4b22177eb05ccf0f377dda28d6d2c8b51ffb0e91bf2e52e716",
+    "size": [
+      844,
+      390
+    ]
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "nonlocal_requests": [],
+  "raw_receipt_sha256": "49d8bf77499109fd3c94d97119d1d63b095e42ad91ace7f0154cdd0ca74d0f3d",
+  "raw_receipt_bytes": 1352341,
+  "pack_responses": [
+    {
+      "status": 200,
+      "content_length": "58390640"
+    }
+  ],
+  "readbacks": {
+    "actual_native_opening": {
+      "native": {
+        "active": true,
+        "fog_size": 113569,
+        "keep_nodes": 6,
+        "model_bound": true,
+        "paused": false,
+        "save_mode": "fresh_only_codec_unqualified",
+        "seats": 6,
+        "tick": 6,
+        "title": false,
+        "transition": false,
+        "viewport": [
+          1168,
+          540
+        ]
+      },
+      "presentation": {
+        "session": 1,
+        "sequence": 5,
+        "tick": 5,
+        "active": true,
+        "nativeRows": {
+          "actors": 27,
+          "sites": 2,
+          "stocks": 30,
+          "keeps": 3,
+          "flags": 0
+        },
+        "exactMasks": 33,
+        "acceptedPackets": 9,
+        "rejectedPackets": 0,
+        "stalePackets": 0,
+        "previewOpen": false,
+        "previewPhase": "idle",
+        "packetFault": null,
+        "previewFault": null,
+        "authority": {
+          "profile": "vc-r46-parallel-fronts-six/1",
+          "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+          "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+          "saveMode": "fresh_only_codec_unqualified",
+          "nativeCurrentRoadCells": 792,
+          "nativeKnownHighlandCells": 0,
+          "nativeCurrentHighlandCells": 0,
+          "actualMapCount": 6,
+          "exactFogBytes": 113569,
+          "currentCells": 9837,
+          "knownCells": 9837,
+          "physicalCellBasis": [
+            [
+              0.85,
+              0
+            ],
+            [
+              0.425,
+              0.7361215932167728
+            ]
+          ],
+          "unknownGeometry": false,
+          "currentOnlyEntities": true,
+          "sourceArtNotInvented": true,
+          "nativeMutation": false,
+          "public": false
+        }
+      }
+    },
+    "native_later": {
+      "native": {
+        "active": true,
+        "fog_size": 113569,
+        "keep_nodes": 6,
+        "model_bound": true,
+        "paused": false,
+        "save_mode": "fresh_only_codec_unqualified",
+        "seats": 6,
+        "tick": 12,
+        "title": false,
+        "transition": false,
+        "viewport": [
+          1168,
+          540
+        ]
+      },
+      "presentation": {
+        "session": 1,
+        "sequence": 11,
+        "tick": 13,
+        "active": true,
+        "nativeRows": {
+          "actors": 27,
+          "sites": 2,
+          "stocks": 30,
+          "keeps": 3,
+          "flags": 0
+        },
+        "exactMasks": 33,
+        "acceptedPackets": 15,
+        "rejectedPackets": 0,
+        "stalePackets": 0,
+        "previewOpen": false,
+        "previewPhase": "idle",
+        "packetFault": null,
+        "previewFault": null,
+        "authority": {
+          "profile": "vc-r46-parallel-fronts-six/1",
+          "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+          "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+          "saveMode": "fresh_only_codec_unqualified",
+          "nativeCurrentRoadCells": 792,
+          "nativeKnownHighlandCells": 0,
+          "nativeCurrentHighlandCells": 0,
+          "actualMapCount": 6,
+          "exactFogBytes": 113569,
+          "currentCells": 9837,
+          "knownCells": 9837,
+          "physicalCellBasis": [
+            [
+              0.85,
+              0
+            ],
+            [
+              0.425,
+              0.7361215932167728
+            ]
+          ],
+          "unknownGeometry": false,
+          "currentOnlyEntities": true,
+          "sourceArtNotInvented": true,
+          "nativeMutation": false,
+          "public": false
+        }
+      }
+    },
+    "preview_before": {
+      "native": {
+        "active": true,
+        "fog_size": 113569,
+        "keep_nodes": 6,
+        "model_bound": true,
+        "paused": false,
+        "save_mode": "fresh_only_codec_unqualified",
+        "seats": 6,
+        "tick": 106,
+        "title": false,
+        "transition": false,
+        "viewport": [
+          1168,
+          540
+        ]
+      },
+      "presentation": {
+        "session": 1,
+        "sequence": 81,
+        "tick": 106,
+        "active": true,
+        "nativeRows": {
+          "actors": 27,
+          "sites": 2,
+          "stocks": 30,
+          "keeps": 3,
+          "flags": 2
+        },
+        "exactMasks": 33,
+        "acceptedPackets": 85,
+        "rejectedPackets": 0,
+        "stalePackets": 0,
+        "previewOpen": true,
+        "previewPhase": "rendered",
+        "packetFault": null,
+        "previewFault": null,
+        "authority": {
+          "profile": "vc-r46-parallel-fronts-six/1",
+          "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+          "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+          "saveMode": "fresh_only_codec_unqualified",
+          "nativeCurrentRoadCells": 890,
+          "nativeKnownHighlandCells": 0,
+          "nativeCurrentHighlandCells": 0,
+          "actualMapCount": 6,
+          "exactFogBytes": 113569,
+          "currentCells": 10271,
+          "knownCells": 10649,
+          "physicalCellBasis": [
+            [
+              0.85,
+              0
+            ],
+            [
+              0.425,
+              0.7361215932167728
+            ]
+          ],
+          "unknownGeometry": false,
+          "currentOnlyEntities": true,
+          "sourceArtNotInvented": true,
+          "nativeMutation": false,
+          "public": false
+        }
+      },
+      "renderer": {
+        "status": "R40_ACTUAL_SIX_READ_ONLY_PROJECTION",
+        "readOnly": true,
+        "playable": false,
+        "fullArtQualified": false,
+        "actualFrame": true,
+        "session": 1,
+        "sequence": 81,
+        "tick": 106,
+        "backend": "webgl2",
+        "actualMapCount": 6,
+        "actualNativeGeometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+        "actualNativeModel": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+        "actualNativeCurrentRoadCells": 890,
+        "actualNativeKnownBlockedHighlandCells": 0,
+        "actualNativeCurrentBlockedHighlandCells": 0,
+        "actualCamera": {
+          "basis": [
+            [
+              0.707106828689575,
+              0,
+              0.707106828689575
+            ],
+            [
+              0.500000059604645,
+              0.70710676908493,
+              -0.500000059604645
+            ],
+            [
+              -0.499999970197678,
+              0.70710688829422,
+              0.499999970197678
+            ]
+          ],
+          "far": 360,
+          "focus": [
+            -10.625,
+            0,
+            -84.6539840698242
+          ],
+          "keep_aspect": 1,
+          "logical_rect": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "near": 0.0500000007450581,
+          "orthographic_size": 31,
+          "position": [
+            -36.7879486083984,
+            37,
+            -58.4910354614258
+          ]
+        },
+        "actualKnownCells": 10649,
+        "actualCurrentCells": 10271,
+        "actualTerrainTriangles": 63894,
+        "unknownGeometry": false,
+        "actualNoRoadCourtFabrication": true,
+        "nativeMutation": false,
+        "public": false,
+        "renderedCount": 20,
+        "missingCount": 0,
+        "withheldCount": 0
+      }
+    },
+    "preview_after": {
+      "native": {
+        "active": true,
+        "fog_size": 113569,
+        "keep_nodes": 6,
+        "model_bound": true,
+        "paused": false,
+        "save_mode": "fresh_only_codec_unqualified",
+        "seats": 6,
+        "tick": 117,
+        "title": false,
+        "transition": false,
+        "viewport": [
+          1168,
+          540
+        ]
+      },
+      "presentation": {
+        "session": 1,
+        "sequence": 89,
+        "tick": 117,
+        "active": true,
+        "nativeRows": {
+          "actors": 27,
+          "sites": 2,
+          "stocks": 30,
+          "keeps": 3,
+          "flags": 2
+        },
+        "exactMasks": 33,
+        "acceptedPackets": 93,
+        "rejectedPackets": 0,
+        "stalePackets": 0,
+        "previewOpen": true,
+        "previewPhase": "rendered",
+        "packetFault": null,
+        "previewFault": null,
+        "authority": {
+          "profile": "vc-r46-parallel-fronts-six/1",
+          "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+          "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+          "saveMode": "fresh_only_codec_unqualified",
+          "nativeCurrentRoadCells": 890,
+          "nativeKnownHighlandCells": 0,
+          "nativeCurrentHighlandCells": 0,
+          "actualMapCount": 6,
+          "exactFogBytes": 113569,
+          "currentCells": 10271,
+          "knownCells": 10649,
+          "physicalCellBasis": [
+            [
+              0.85,
+              0
+            ],
+            [
+              0.425,
+              0.7361215932167728
+            ]
+          ],
+          "unknownGeometry": false,
+          "currentOnlyEntities": true,
+          "sourceArtNotInvented": true,
+          "nativeMutation": false,
+          "public": false
+        }
+      },
+      "renderer": {
+        "status": "R40_ACTUAL_SIX_READ_ONLY_PROJECTION",
+        "readOnly": true,
+        "playable": false,
+        "fullArtQualified": false,
+        "actualFrame": true,
+        "session": 1,
+        "sequence": 89,
+        "tick": 117,
+        "backend": "webgl2",
+        "actualMapCount": 6,
+        "actualNativeGeometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+        "actualNativeModel": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+        "actualNativeCurrentRoadCells": 890,
+        "actualNativeKnownBlockedHighlandCells": 0,
+        "actualNativeCurrentBlockedHighlandCells": 0,
+        "actualCamera": {
+          "basis": [
+            [
+              0.707106828689575,
+              0,
+              0.707106828689575
+            ],
+            [
+              0.500000059604645,
+              0.70710676908493,
+              -0.500000059604645
+            ],
+            [
+              -0.499999970197678,
+              0.70710688829422,
+              0.499999970197678
+            ]
+          ],
+          "far": 360,
+          "focus": [
+            -10.625,
+            0,
+            -84.6539840698242
+          ],
+          "keep_aspect": 1,
+          "logical_rect": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "near": 0.0500000007450581,
+          "orthographic_size": 31,
+          "position": [
+            -36.7879486083984,
+            37,
+            -58.4910354614258
+          ]
+        },
+        "actualKnownCells": 10649,
+        "actualCurrentCells": 10271,
+        "actualTerrainTriangles": 63894,
+        "unknownGeometry": false,
+        "actualNoRoadCourtFabrication": true,
+        "nativeMutation": false,
+        "public": false,
+        "renderedCount": 20,
+        "missingCount": 0,
+        "withheldCount": 0
+      }
+    },
+    "after_close": {
+      "native": {
+        "active": true,
+        "fog_size": 113569,
+        "keep_nodes": 6,
+        "model_bound": true,
+        "paused": false,
+        "save_mode": "fresh_only_codec_unqualified",
+        "seats": 6,
+        "tick": 142,
+        "title": false,
+        "transition": false,
+        "viewport": [
+          1168,
+          540
+        ]
+      },
+      "presentation": {
+        "session": 1,
+        "sequence": 108,
+        "tick": 142,
+        "active": true,
+        "nativeRows": {
+          "actors": 27,
+          "sites": 2,
+          "stocks": 30,
+          "keeps": 3,
+          "flags": 2
+        },
+        "exactMasks": 33,
+        "acceptedPackets": 112,
+        "rejectedPackets": 0,
+        "stalePackets": 0,
+        "previewOpen": false,
+        "previewPhase": "closed",
+        "packetFault": null,
+        "previewFault": null,
+        "authority": {
+          "profile": "vc-r46-parallel-fronts-six/1",
+          "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+          "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+          "saveMode": "fresh_only_codec_unqualified",
+          "nativeCurrentRoadCells": 890,
+          "nativeKnownHighlandCells": 0,
+          "nativeCurrentHighlandCells": 0,
+          "actualMapCount": 6,
+          "exactFogBytes": 113569,
+          "currentCells": 10271,
+          "knownCells": 10649,
+          "physicalCellBasis": [
+            [
+              0.85,
+              0
+            ],
+            [
+              0.425,
+              0.7361215932167728
+            ]
+          ],
+          "unknownGeometry": false,
+          "currentOnlyEntities": true,
+          "sourceArtNotInvented": true,
+          "nativeMutation": false,
+          "public": false
+        }
+      }
+    }
+  },
+  "interpretation": "Actual new 6P native browser open and bounded read-only Three.js current-frame preview; NOT playable new renderer, no iPhone performance, housing, saves or public release. New map differs from R45 radial so no like-for-like earlier comparison."
+}

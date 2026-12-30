@@ -1,0 +1,139 @@
+{
+  "actual_old_public_dependency_rows": {
+    "play/vc-compat-expansion-r15-launch.js": {
+      "bytes": 95505,
+      "sha256": "94c18d9e0e4ec714faa64dd105bff22513b2755aee5926c966b4cbecc8c2a5d0"
+    },
+    "play/vc-compatibility-r15-host.js": {
+      "bytes": 3103,
+      "sha256": "3f282dd54fbcc05a2d9eba0bf6ab682503dfd9b93cbd6350f80f627080c491fb"
+    }
+  },
+  "boot_markup": {
+    "active": "deployment-r32-76da90a818d737ac.pck",
+    "asset_rows": 228,
+    "config": "vc-static-config-r45.js",
+    "current_public_entry_patch": {
+      "bytes": 9528,
+      "sha256": "8a73fc54b6e3c801afdc50c748386cd074c48070bac6577afc99f089d28f36d5"
+    },
+    "current_public_host_patch": {
+      "bytes": 3658,
+      "sha256": "14de7e999866062c6b8a94a81dcda922251e3c81a457ebe75d746a79dd2bb1bd"
+    }
+  },
+  "checks": [
+    {
+      "name": "actual archived live R15 receipt exact independent pin",
+      "pass": true
+    },
+    {
+      "denied": "separate live receipt SHA",
+      "name": "absent receipt SHA",
+      "pass": true
+    },
+    {
+      "denied": "separate live receipt SHA",
+      "name": "wrong receipt SHA",
+      "pass": true
+    },
+    {
+      "denied": "separate live receipt SHA",
+      "name": "tampered prior with unchanged SHA",
+      "pass": true
+    },
+    {
+      "denied": "schema/host",
+      "name": "wrong host even repinned",
+      "pass": true
+    },
+    {
+      "denied": "unsafe",
+      "name": "unsafe prior row even repinned",
+      "pass": true
+    },
+    {
+      "denied": "aggregate",
+      "name": "wrong prior aggregate",
+      "pass": true
+    },
+    {
+      "denied": "namespace",
+      "name": "wrong save namespace",
+      "pass": true
+    },
+    {
+      "name": "all 1094 actual prior paths kept and aliases intentionally mutable",
+      "pass": true
+    },
+    {
+      "denied": "historical URL missing",
+      "name": "old dependency omitted rejects even if alias valid",
+      "pass": true
+    },
+    {
+      "denied": "immutable URL changed",
+      "name": "old dependency changed rejects",
+      "pass": true
+    },
+    {
+      "denied": "immutable URL changed",
+      "name": "PWA identity document changed rejects",
+      "pass": true
+    },
+    {
+      "denied": "unknown historical alias",
+      "name": "arbitrary immutable URL as alias rejects",
+      "pass": true
+    },
+    {
+      "name": "two actual R15 historical dependencies reconstructed from exact current source",
+      "pass": true
+    },
+    {
+      "name": "idempotent old dependency destination bytes accepted",
+      "pass": true
+    },
+    {
+      "denied": "destination collision",
+      "name": "destination collision rejects",
+      "pass": true
+    },
+    {
+      "denied": "missing historical dependency source",
+      "name": "untracked historical dependency source rejects",
+      "pass": true
+    },
+    {
+      "denied": "source bytes mismatch",
+      "name": "historical source bytes not exact rejects",
+      "pass": true
+    },
+    {
+      "denied": "cannot reconstruct",
+      "name": "wrong old public host cannot be reconstructed",
+      "pass": true
+    },
+    {
+      "name": "exact R45 boot markup/current asset manifest rows retained",
+      "pass": true
+    }
+  ],
+  "pass_count": 20,
+  "prior_closure_fixture": {
+    "changed_immutable_prior_paths": [],
+    "immutable_prior_count": 1089,
+    "missing_prior_paths": [],
+    "mutable_prior_paths": [
+      "builds/vc-e34dd7caadc3/index.html",
+      "index.html",
+      "play/compatibility-expansion-r15.html",
+      "play/credits.html",
+      "play/index.html"
+    ],
+    "prior_path_count": 1094
+  },
+  "prior_receipt_sha256": "d584975103066d4f25461af00eebbefded7784caee9bbab046dba80d4d0b020c",
+  "r45_manifest_sha256": "1ef84d0a65c2d6306f0fad5f8c5b649b90fd4221cf23b2282790314c9e19c20f",
+  "scope": "detached source/receipt and actual small dependency bytes, no full stage, no large pack read, no hosted action"
+}

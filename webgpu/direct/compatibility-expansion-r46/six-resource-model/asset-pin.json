@@ -1,0 +1,18 @@
+{
+  "schema": "vc-r46-existing-six-ore-source/1",
+  "sourceRepoPath": "rebuild/art/landscape/photo-ore-cluster.glb",
+  "sourceGitBlob": "4c375e626ac029374f0cf336f11ee839c1e5e9c5",
+  "sourceSHA256": "26c8a07cc5ff2f9d9bbb9776df04a0324a8dde9a4fa6f53f25a768f1135a0d74",
+  "sourceBytes": 250652,
+  "stageRelativePath": "assets/landscape/photo-ore-cluster.glb",
+  "inheritedCreditsRelativePath": "assets/ash/notices/art__LANDSCAPE-CREDITS.md",
+  "inheritedCreditsRepoGitBlob": "7810a1a441ef3f2796ed3df38afbdd2b2840d882",
+  "inheritedCreditsSHA256": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+  "sourceAuthor": "Rico Cilliers / Poly Haven",
+  "license": "CC0 1.0",
+  "sourceURL": "https://polyhaven.com/a/boulder_01",
+  "licenseURL": "https://polyhaven.com/license",
+  "sourceNewDownload": false,
+  "sourceExistingRepoBlob": true,
+  "modifications": "Existing exact photogrammetric three-rock donor. R46 positions one or two whole donor clusters using fixed local native-mask-specific scale/yaw/origin offsets, merges identical material geometry, keeps UV and transformed normals and exact original texture maps, applies cool natural ore pigment. No assertion that photographed stone is iron."
+}

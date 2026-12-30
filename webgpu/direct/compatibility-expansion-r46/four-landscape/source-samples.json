@@ -1,0 +1,38 @@
+{
+  "source": "assets/terrain-pbr/meadow_photo.jpg",
+  "sha256": "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2",
+  "credits": "Charlotte Baglioni / Poly Haven leafy_grass / CC0-1.0",
+  "sample_rule": "integer luminance sorted 0–10,10–30,30–50,50–70,70–90,90–100 percentile bins; per-bin median RGB; artist grade in geometry",
+  "rgb": [
+    [
+      126,
+      104,
+      72
+    ],
+    [
+      138,
+      117,
+      80
+    ],
+    [
+      146,
+      126,
+      86
+    ],
+    [
+      154,
+      134,
+      92
+    ],
+    [
+      165,
+      145,
+      100
+    ],
+    [
+      184,
+      161,
+      115
+    ]
+  ]
+}

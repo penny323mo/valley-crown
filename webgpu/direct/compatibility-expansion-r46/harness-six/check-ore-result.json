@@ -1,0 +1,32 @@
+{
+  "schema": "vc-r46-detached-ore-harness-gates/1",
+  "scope": "Actual source/stage and historical real R44 capture, actual historical source-fit fixture, synthesized R46 gate example only. Not a R46 browser/render result. R45 final receipt not yet supplied.",
+  "checks": {
+    "exact_private_stage_and_original_licensed_donor": true,
+    "actual_prior_R44_visible_large_and_small_ore": true,
+    "actual_old_ore_not_new_candidate": true,
+    "synthesized_exact_both_candidate_markers": true,
+    "synthesized_both_current_exact_camera_brackets": true,
+    "wrong_asset_rejected": true,
+    "wrong_triangle_budget_rejected": true,
+    "wrong_native_mask_rejected": true,
+    "wrong_native_session_rejected": true,
+    "wrong_native_kind_rejected": true,
+    "wrong_native_pose_rejected": true,
+    "wrong_placement_yaw_rejected": true,
+    "failed_fit_rejected": true,
+    "false_enclosing_aabb_rejected": true,
+    "wrong_original_map_rejected": true,
+    "wrong_plan_rejected": true,
+    "wrong_native_fit_global_marker_rejected": true,
+    "ground_admission_required_for_exact_source": true,
+    "camera_change_breaks_bracket": true,
+    "missing_final_R45_pin_cannot_select_R45": true,
+    "untrusted_R45_sha_cannot_select_R45": true,
+    "R44_exact_fallback_matches_both_candidate_ids": true,
+    "one_candidate_never_counts_as_both": true,
+    "partial_baseline_labels_only_actual_matching_id": true
+  },
+  "passes": 24,
+  "pass": true
+}

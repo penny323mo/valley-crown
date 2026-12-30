@@ -1,0 +1,29 @@
+{
+  "schema": "r46-parallel-housing-source-check/1",
+  "scope": "source pattern checks and actual prior receipt validation only; no GDScript parser, native run, bridge dispatch or browser",
+  "checks": {
+    "exact generated module hash": true,
+    "specific script path model": true,
+    "specific script path geometry": true,
+    "specific new map/model/development IDs": true,
+    "physical exact 337 axial scope": true,
+    "old symmetry rejected": true,
+    "native grand and typed economy gates": true,
+    "housing-only no barracks or legacy mask preview": true,
+    "exact unique native 13-cell footprint": true,
+    "model and actual human view scope prior to occupancy": true,
+    "no home survey restriction in capture": true,
+    "paid cost exact": true,
+    "same native roads and actor constraints": true,
+    "same native hypothetical route and worker path": true,
+    "no live mutation or paid command in preview": true,
+    "new native receipt not old schema": true,
+    "bridge opt-in exact matching native and JS profile": true,
+    "bridge no automatic request or paid placement": true,
+    "native proof current exact prior target only": true,
+    "one independent paid command only after read-only parity": true,
+    "native prior completion bounded proof distinguished": true
+  },
+  "count": 21,
+  "pass": true
+}
