@@ -1,0 +1,36 @@
+{
+  "schema": "vc-r102-six-balanced-neutral-fronts-source/1",
+  "source_only": true,
+  "actual_runtime": false,
+  "base": "/workspace/scratch/539b1a9434de/vc-r88-six-integrated-native-export-source/project",
+  "input_pins": {
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "6c2a275dc31bc134e3f5302d21468b56d285dbeb2a63adfb5175e5bfeb3fa80a",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "18572f4dcf3b3efe8863e7cc7222e4db952cada2aaaa33f2f63d8da494bd138e",
+    "frontier_r46_parallel_fronts_scope.gd": "059df562465bda0eb664e5c8244c18c8eccc4f0b569eec52c62ca87874504709",
+    "frontier_r46_parallel_render_bridge.gd": "bf949724fc90a54c31ee1338eb683cc4ca77c9f46c87d4087a28efa41da6f0c2",
+    "export_presets.cfg": "963681aa75ab8f5ef7207b48d96ab88a84d07492cf1435a50dcc623aa640adb1"
+  },
+  "output_pins": {
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "d4ff2b68423886fb778464993f87bf66067058110038f37bfec0d12e66f0523a",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "7334a44ed8910cfa17f01a56d9756eb743392e71befc0ec2404043b8cad70fcc",
+    "frontier_r46_parallel_fronts_scope.gd": "9cb48b328d3ead91e56aabe8dc83e94e8093ccbd21fddcc9f24dbf591813fa1a",
+    "frontier_r46_parallel_render_bridge.gd": "cfc3f4db2458e7a379bc38cc0750a0ec8cb6f7eed8f6388d710544af5ee5ffae",
+    "export_presets.cfg": "cb0c2556941ce462e6ed70f1b306806b742003ae9c5fe07c1472703daf2f411a",
+    "candidate-layout-balanced-r102.json": "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2"
+  },
+  "static_audit_sha256": "c944423f5c1a415b902225a1d5add558b7faea7f220ce11934a249863cda71c4",
+  "static_audit_program_sha256": "5f82765b36ff9f5865f7fcc316789f0d30fe141f8691f2a7aa05317a45f8a1f3",
+  "new_identity": {
+    "geometry": "v102_parallel_fronts_equal_neutral_geometry_v1",
+    "model": "v102_parallel_fronts_equal_neutral_model_v1",
+    "native_profile": "vc-r102-parallel-fronts-balanced-six/1",
+    "preset": "parallel_fronts_6p_balanced_private_r102_v1",
+    "development_profile": "v102_parallel_fronts_equal_neutral_model_profile_v1"
+  },
+  "actual_native_admission": "HOLD not run; source-derived BFS only",
+  "no_old_alias": true,
+  "new_host_required": true,
+  "save_mode": "fresh_only_codec_unqualified",
+  "semantic_wire_unchanged": "vc-r73-six-semantic-context/1",
+  "readme_sha256": "92b46890fc16c9dfecfe2c42e6a73ffbf795b2c3306ea8b3c748312f8c8333c3"
+}

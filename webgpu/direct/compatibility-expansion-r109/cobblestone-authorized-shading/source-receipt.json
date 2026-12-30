@@ -1,0 +1,34 @@
+{
+  "schema": "vc-r109-cobblestone-authorized-shading-source-overlay/1",
+  "source_only": true,
+  "requires_A_receipt": "257c7255a939549ef3fcec86b1ee33a7ffe7d7ca4907a75db08ed6c331c881f5",
+  "files": {
+    "shader": {
+      "path": "frontier_v19_timber_gate_forecourt_ground.gdshader",
+      "before": "e7601c459af25c83cb813ef71f360ab641a4db5c18aef99c504bb8e97407f09d",
+      "after": "d7de2efd0233b43754741c7c28cde36613cac5831e4e9b6caaef9e65d91416e0"
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "before": "36227ee1fcb41c8c8361b81aa90dd96b6161e7362c44b54aa4880d4ee61a0eb5",
+      "after": "470450dc7fe8c3ce8e6771b2e5fa3886fd8327a4d71ac38e0f6cc71abcf30b0a"
+    },
+    "frontier_r82_native_environment.gd": {
+      "before": "a0af705d7819b8129c764163891baadfd4cd63697b1dc79d0f8bbe64bc69d5c0",
+      "after": "be758a850e05a3a071aa2023f96d8ecd9bfd76328921776261f9c458b0b70016"
+    },
+    "frontier_r89_native_courtyard.gd": {
+      "before": "5a6877108743ceb83a828ad85423eac6315d0c72b4cdd50fb9471fba59c6ead9",
+      "after": "c5496cb673eac98a726bc7243ab3741293d9ae3642e9d372fd6a8a66910301d1"
+    },
+    "frontier_r106_native_cobblestone.gd": {
+      "before": "581c10a14a0ef93cfa7bd0ce94ce848ada86f8bfb3d498391247caf27beb6ca8",
+      "after": "e1bdffdd2c2cebef11f5c0e37c882d72891b48719223b37e1f961f0d29108348"
+    }
+  },
+  "only_existing_legal_paid_and_timber_stone_coverage": true,
+  "normal_arm_sample_once_after_existing_gates": true,
+  "default_pbr_flag_false": true,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "public": false
+}

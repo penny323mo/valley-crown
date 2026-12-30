@@ -1,0 +1,49 @@
+{
+  "artifact": {
+    "bytes": 37700666,
+    "path": "frontier-r100-native-playable-private.wasm",
+    "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+  },
+  "chunk_bytes": 8388608,
+  "chunk_count": 5,
+  "chunks": [
+    {
+      "bytes": 8388608,
+      "index": 0,
+      "offset": 0,
+      "path": "parts/wasm/26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6/part-0000-b962c687139f6bf9f71dfbe6c3de35b233156cd51783a711a10a8faa914566ab.bin",
+      "sha256": "b962c687139f6bf9f71dfbe6c3de35b233156cd51783a711a10a8faa914566ab"
+    },
+    {
+      "bytes": 8388608,
+      "index": 1,
+      "offset": 8388608,
+      "path": "parts/wasm/26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6/part-0001-afda687051aaa926e3d592d9eca426c7ba55db44e325b740f192a30285191d15.bin",
+      "sha256": "afda687051aaa926e3d592d9eca426c7ba55db44e325b740f192a30285191d15"
+    },
+    {
+      "bytes": 8388608,
+      "index": 2,
+      "offset": 16777216,
+      "path": "parts/wasm/26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6/part-0002-be8030bed2d0abea246c827b2454ea726e18b151c278b578cb50736259c014ff.bin",
+      "sha256": "be8030bed2d0abea246c827b2454ea726e18b151c278b578cb50736259c014ff"
+    },
+    {
+      "bytes": 8388608,
+      "index": 3,
+      "offset": 25165824,
+      "path": "parts/wasm/26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6/part-0003-5ed75d33994c338c28c7d13352f7991f43f07af8e69b670798305f07b7a0871f.bin",
+      "sha256": "5ed75d33994c338c28c7d13352f7991f43f07af8e69b670798305f07b7a0871f"
+    },
+    {
+      "bytes": 4146234,
+      "index": 4,
+      "offset": 33554432,
+      "path": "parts/wasm/26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6/part-0004-dc4e82b7142619b7a034460fc8fb5a372136042da1776ebfd6fbc6ba1a389285.bin",
+      "sha256": "dc4e82b7142619b7a034460fc8fb5a372136042da1776ebfd6fbc6ba1a389285"
+    }
+  ],
+  "kind": "wasm",
+  "schema": "vc-r103-immutable-native-multipart/1",
+  "source_original_stage_receipt_sha256": "1047ddf038426af7df7383d4abe9f4e35065ac6cfb30df6c1643257892143054"
+}

@@ -1,0 +1,163 @@
+{
+  "schema": "vc-r113-worker-genuine-clothing-source-plan/1",
+  "source_only": true,
+  "current_helper_sha256": "b5f3769cd68b741921555e06d3b23bb4c49db5e474c668047c034159ba1fe31a",
+  "current_donor_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+  "exact_uv_audit_sha256": "2cf1af18378d94507e923d6accfe7335d79a33b040a11cfb95f13b4d2b2a5213",
+  "official_caban_info_sha256": "4c8f584c41891f7068d3044c292c6e37acc2bad1956149086091de09466ca0e6",
+  "official_caban_files_sha256": "8a6d1a5d26281d1d36cbf637c3dc591d9e475c9b14256097ddad522dd0563442",
+  "official_caban_asset_receipt_sha256": "e11dfacc4710b0af5a4f5e7eb4a83454d58446e3480a14c910eba1e4be707f4b",
+  "caban_neutral_process_receipt_sha256": "90780d46d008d6701714deb4914c11585920b9e81fc20222da3cb305ef8f0a05",
+  "old_leather_source_receipt_sha256": "b895492d3ad8c1b92afa68c18160405eb5eedfa9aaf481992ae1f822ebf233ab",
+  "leather_aux_process_receipt_sha256": "023d2a2d53a977b5d8100664864ec9103efcf8220d94ecc223d53d18482bf8b3",
+  "new_download_bytes": 4779038,
+  "mapped_assets": {
+    "leather_diff": {
+      "path": "vc-r98-character-art-audit/brown_leather_albedo_2k.jpg",
+      "sha": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 2137518
+    },
+    "leather_normal": {
+      "path": "vc-r113-worker-clothing-source/brown-leather-normal-derived-1k.png",
+      "sha": "d6952c93e58ca2b5e226f34e6bee61351bf93cf0a47ec2f8d07c45f35202d3b1",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 1925295
+    },
+    "leather_rough": {
+      "path": "vc-r113-worker-clothing-source/brown-leather-rough-derived-1k.png",
+      "sha": "76974f412228745d78e23aff2ef62a979df2d38ebc5a9d0c66143bf1a5f99a9f",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 1716924
+    },
+    "wool_diff": {
+      "path": "vc-r113-worker-clothing-source/caban-neutral-derived-2k.png",
+      "sha": "b9ce3f2be3b03f401da6d4eb59a6c7addbb618a34fb5b5bbb28b54e1bd9b0937",
+      "size": [
+        2048,
+        2043
+      ],
+      "bytes": 3125374
+    },
+    "wool_normal": {
+      "path": "vc-r113-worker-clothing-source/caban_nor_gl_1k.jpg",
+      "sha": "27cd0f98d833648c43d2c85db2e23a151b1ec2b74feaf56964a16b6c0c892f84",
+      "size": [
+        1024,
+        1021
+      ],
+      "bytes": 616486
+    },
+    "wool_arm": {
+      "path": "vc-r113-worker-clothing-source/caban_arm_1k.jpg",
+      "sha": "3b224cc489ae7ed5a5e3c2e4e3c3310ffb974e872b852f9acc12f6ad3ef17add",
+      "size": [
+        1024,
+        1021
+      ],
+      "bytes": 1197680
+    }
+  },
+  "mapped_bytes": 10719277,
+  "roles": {
+    "Leather_Brown": {
+      "triangles": 1128,
+      "source_geometry/uv_exact": {
+        "uv_bytes_sha256": "2cfd47332298c761cc8d26256d46375fcaf415ab7b7187e116f75a78e7980017",
+        "position_bytes_sha256": "87fe8dd1c582063ebf1b911fe7e58ec5f1fd9f3e2e400cc429043a222953d378",
+        "indices_bytes_sha256": "4ae5869ef2d51f362424b3c8da884a270ed4745c7180fcfa1b3f3ec4a762a7df"
+      },
+      "old_map": {
+        "name": "Leather_Brown",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.25415209433082675,
+            0.12743768043564743,
+            0.06124605423161761,
+            1
+          ],
+          "roughnessFactor": 0.55,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 2
+          }
+        },
+        "normalTexture": {
+          "index": 3
+        }
+      },
+      "source_rest_uv_repeats_per_m": 8.490931510925293,
+      "physical_tile_m": 0.4,
+      "uv_uniform_multiplier": 0.29443177074073046,
+      "actual_native_body_scope": "exact original donor nine-role body + current retained tool slot9, all skin/animation geometry unchanged"
+    },
+    "Wool_Brown": {
+      "triangles": 1476,
+      "source_geometry/uv_exact": {
+        "uv_bytes_sha256": "74f1f9491763e69ef8b9a4692296da5462ea0e2d7fd5524741b26143769e0dc3",
+        "position_bytes_sha256": "7bcd70c2edc2b8d222f5e58b9e19e255a3e977ed793c69b04516556524d40d03",
+        "indices_bytes_sha256": "6354fd679ac320d172a7f7e3235673251fe9e1df60d78127966bff6ae5e364a4"
+      },
+      "old_map": {
+        "name": "Wool_Brown",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1119324278369056,
+            0.06124605423161761,
+            0.0295568344378088,
+            1
+          ],
+          "roughnessFactor": 0.95,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 5
+          }
+        },
+        "normalTexture": {
+          "index": 6
+        }
+      },
+      "source_rest_uv_repeats_per_m": 15.88361930847168,
+      "physical_tile_m": 0.2736460668824646,
+      "uv_uniform_multiplier": 0.2300707032871217,
+      "actual_native_body_scope": "exact original donor nine-role body + current retained tool slot9, all skin/animation geometry unchanged"
+    }
+  },
+  "infantry": {
+    "archer": {
+      "source_model_sha256": "07762832df37b57452e878fb9759849ef2806943e82a9e9d59e034b9035bb66e",
+      "actual_atlas_pixels": [
+        1024,
+        1024
+      ],
+      "actual_atlas_sha256": "7305bf3ac740a73c819e7ae75703132c7135a0fd4dccf6ba377875aad287151e",
+      "hold": "single baked multi-role atlas; no compatible role-specific retexture without original UV/material separation"
+    },
+    "spearman": {
+      "source_model_sha256": "3fcaa584746aab8b6819324c23cd0cf63d6e4f85dd03a3d32f3d3b6492ae59ef",
+      "actual_atlas_pixels": [
+        1024,
+        1024
+      ],
+      "actual_atlas_sha256": "138cccee93845e4d50a7198ac83df872539affe3bdb226aec9b5a20b1a946d7b",
+      "hold": "single baked multi-role atlas; no compatible role-specific retexture without original UV/material separation"
+    }
+  },
+  "held_roles": {
+    "Wrap_Wool": "Actual original 256 JPEG has diagonal baked wrap-band shape/shading; plain wool photo would erase explicit garment wrap appearance. Preserve actual source. Need true authored leg-wrap folds with compatible UV, not naive texture switch.",
+    "Hair_Brown": "Actual original repeated directional strand map; no verified large original same-donor source, no skin/hair substitute.",
+    "Face_G": "Actual specific 1024x512 character atlas, not replaceable by unrelated skin texture.",
+    "Skin_2/Sole_Black": "No authored UV, leave constant original material.",
+    "Wool_Green/Wool_Cream": "R102 faction palette and actual existing rough linen remain unchanged."
+  },
+  "native_material_plan": "Load after original current R83 detail installed, never block initial native actor/scene. One optional texture upload per process frame, exact current body and visible projected minimum24px before loading; cap same maximum4 detail workers, shared maps, no per-instance texture duplication. Duplicate material only per role, leather white albedo tint as physical source itself brown; wool preserve original donor dye and neutral source luminance matched median, albedo/normal linear filtering/mipmaps and measured UV scale, no bone/tool/body change. Roughness linear, metallic 0, wool ARM R/G; no displacement. Independent source failure leaves old respective roles. Actual gameplay visual benefit HOLD until matched close/tactical crop; no large original source pixel count is proof of quality."
+}

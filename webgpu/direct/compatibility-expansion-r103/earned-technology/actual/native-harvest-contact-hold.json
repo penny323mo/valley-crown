@@ -1,0 +1,1836 @@
+{
+  "schema": "vc-r103-native-earned-technology-harvest-contact-hold/1",
+  "actual_source_receipt_sha256": "97c751c3c20ff8e51528977c8f8e3cfe130f2bbbaa8ed5a8c3b5985f8d74fb3b",
+  "actual_model_sha256": "e2467263bcc0b9591b3de42262243295debf03eb2f26231256f7411e120ec0ca",
+  "same_as_current_R102_model": true,
+  "actual_source_unchanged": true,
+  "fixture_sha256": "4d0c39e6434c12cb7b09adcb7743a98b4d4c4edc7429bddefe3968f26058075f",
+  "actual_check_exit": 0,
+  "actual_native_exit": 1,
+  "native_log_sha256": "2a5f1509a4df3bfe2833b18b928cc428f192aaf5b16de74ff323fe5ba59af9bd",
+  "actual": {
+    "actual_guard_after": [
+      64,
+      8
+    ],
+    "actual_payment_call": {
+      "accepted": true,
+      "actual_delta": [
+        0,
+        100,
+        0
+      ],
+      "bank_after": [
+        99,
+        8,
+        58
+      ],
+      "bank_before": [
+        99,
+        108,
+        58
+      ],
+      "expected_fee": [
+        0,
+        100,
+        0
+      ],
+      "prepayment_native_contact": [
+        64,
+        8
+      ],
+      "prepayment_native_plot": [
+        61,
+        10
+      ],
+      "sites_after": 2,
+      "sites_before": 1
+    },
+    "actual_traffic_events": [],
+    "bank_at_finish": [
+      131,
+      72,
+      98
+    ],
+    "browser": false,
+    "candidate": {
+      "actual_current_contacts": [
+        [
+          58,
+          8
+        ],
+        [
+          59,
+          7
+        ],
+        [
+          60,
+          7
+        ],
+        [
+          61,
+          7
+        ],
+        [
+          62,
+          7
+        ],
+        [
+          64,
+          8
+        ],
+        [
+          63,
+          7
+        ],
+        [
+          64,
+          9
+        ],
+        [
+          64,
+          10
+        ],
+        [
+          64,
+          11
+        ],
+        [
+          59,
+          13
+        ],
+        [
+          58,
+          12
+        ],
+        [
+          60,
+          13
+        ],
+        [
+          61,
+          13
+        ],
+        [
+          62,
+          13
+        ],
+        [
+          64,
+          12
+        ],
+        [
+          63,
+          13
+        ]
+      ],
+      "goal": [
+        64,
+        8
+      ],
+      "guard_start": [
+        60,
+        4
+      ],
+      "legal_alternatives": [
+        [
+          58,
+          8
+        ],
+        [
+          59,
+          7
+        ],
+        [
+          61,
+          7
+        ],
+        [
+          62,
+          7
+        ],
+        [
+          63,
+          7
+        ],
+        [
+          64,
+          9
+        ],
+        [
+          64,
+          10
+        ],
+        [
+          64,
+          11
+        ],
+        [
+          59,
+          13
+        ],
+        [
+          58,
+          12
+        ],
+        [
+          60,
+          13
+        ],
+        [
+          61,
+          13
+        ],
+        [
+          62,
+          13
+        ],
+        [
+          64,
+          12
+        ],
+        [
+          63,
+          13
+        ]
+      ],
+      "native_path": [
+        [
+          65,
+          5
+        ],
+        [
+          65,
+          6
+        ],
+        [
+          64,
+          6
+        ],
+        [
+          64,
+          7
+        ],
+        [
+          64,
+          8
+        ]
+      ],
+      "plot": [
+        61,
+        10
+      ],
+      "worker_start": [
+        66,
+        5
+      ]
+    },
+    "crop_deposit_signals": [
+      {
+        "actor": 1,
+        "amount": 8,
+        "counter": 8,
+        "origin": 78,
+        "tick": 663
+      }
+    ],
+    "crop_final": {
+      "actor": {
+        "cargo": 0,
+        "cursor": 9,
+        "goal": [
+          64,
+          8
+        ],
+        "id": 1,
+        "job": 78,
+        "mode": "gather",
+        "next": [
+          64,
+          8
+        ],
+        "owned_blocker": 8,
+        "owned_blocker_state": {
+          "goal": [
+            64,
+            8
+          ],
+          "id": 8,
+          "kind": "spear",
+          "mode": "idle",
+          "pos": [
+            64,
+            8
+          ]
+        },
+        "path_size": 10,
+        "phase": "seek",
+        "pos": [
+          64,
+          7
+        ],
+        "traffic": {
+          "attempts": 4,
+          "goal": [
+            64,
+            8
+          ],
+          "hold": true,
+          "idle_yield": false,
+          "job": 78,
+          "mode": "gather",
+          "phase": "seek",
+          "pocket": false,
+          "wait": 892
+        },
+        "work": 0.0
+      },
+      "actual_delivered": 8,
+      "actual_deposit_sum": 8,
+      "actual_produced": 8,
+      "guard_still_on_original_paid_contact": true,
+      "required": 24,
+      "ticks": 1000
+    },
+    "crop_samples": [
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 0,
+          "goal": [
+            63,
+            7
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "path_size": 0,
+          "phase": "seek",
+          "pos": [
+            63,
+            7
+          ],
+          "traffic": {},
+          "work": 4.0
+        },
+        "bank": [
+          139,
+          88,
+          98
+        ],
+        "delivered": 0,
+        "produced": 0,
+        "tick": 611
+      },
+      {
+        "actor": {
+          "cargo": 8,
+          "cursor": 3,
+          "goal": [
+            66,
+            0
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            65,
+            5
+          ],
+          "owned_blocker": -1,
+          "path_size": 10,
+          "phase": "deliver",
+          "pos": [
+            65,
+            6
+          ],
+          "traffic": {
+            "attempts": 0,
+            "goal": [
+              66,
+              0
+            ],
+            "hold": false,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "deliver",
+            "pocket": false,
+            "wait": 0
+          },
+          "work": 7.49999999999999
+        },
+        "bank": [
+          147,
+          92,
+          106
+        ],
+        "delivered": 0,
+        "produced": 8,
+        "tick": 651
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 12
+          },
+          "work": 0.0
+        },
+        "bank": [
+          163,
+          100,
+          114
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 691
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 52
+          },
+          "work": 0.0
+        },
+        "bank": [
+          171,
+          100,
+          122
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 731
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 92
+          },
+          "work": 0.0
+        },
+        "bank": [
+          179,
+          108,
+          130
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 771
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 132
+          },
+          "work": 0.0
+        },
+        "bank": [
+          179,
+          116,
+          138
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 811
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 172
+          },
+          "work": 0.0
+        },
+        "bank": [
+          195,
+          116,
+          146
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 851
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 212
+          },
+          "work": 0.0
+        },
+        "bank": [
+          203,
+          124,
+          154
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 891
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 252
+          },
+          "work": 0.0
+        },
+        "bank": [
+          203,
+          132,
+          154
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 931
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 292
+          },
+          "work": 0.0
+        },
+        "bank": [
+          219,
+          132,
+          170
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 971
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 332
+          },
+          "work": 0.0
+        },
+        "bank": [
+          219,
+          140,
+          170
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1011
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 372
+          },
+          "work": 0.0
+        },
+        "bank": [
+          227,
+          140,
+          170
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1051
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 412
+          },
+          "work": 0.0
+        },
+        "bank": [
+          235,
+          148,
+          178
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1091
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 452
+          },
+          "work": 0.0
+        },
+        "bank": [
+          243,
+          156,
+          178
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1131
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 492
+          },
+          "work": 0.0
+        },
+        "bank": [
+          251,
+          156,
+          178
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1171
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 532
+          },
+          "work": 0.0
+        },
+        "bank": [
+          259,
+          160,
+          178
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1211
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 572
+          },
+          "work": 0.0
+        },
+        "bank": [
+          267,
+          160,
+          186
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1251
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 612
+          },
+          "work": 0.0
+        },
+        "bank": [
+          267,
+          160,
+          186
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1291
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 652
+          },
+          "work": 0.0
+        },
+        "bank": [
+          283,
+          160,
+          186
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1331
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 692
+          },
+          "work": 0.0
+        },
+        "bank": [
+          291,
+          160,
+          194
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1371
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 732
+          },
+          "work": 0.0
+        },
+        "bank": [
+          291,
+          160,
+          194
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1411
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 772
+          },
+          "work": 0.0
+        },
+        "bank": [
+          307,
+          160,
+          194
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1451
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 812
+          },
+          "work": 0.0
+        },
+        "bank": [
+          307,
+          160,
+          202
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1491
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 852
+          },
+          "work": 0.0
+        },
+        "bank": [
+          323,
+          160,
+          202
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1531
+      },
+      {
+        "actor": {
+          "cargo": 0,
+          "cursor": 9,
+          "goal": [
+            64,
+            8
+          ],
+          "id": 1,
+          "job": 78,
+          "mode": "gather",
+          "next": [
+            64,
+            8
+          ],
+          "owned_blocker": 8,
+          "owned_blocker_state": {
+            "goal": [
+              64,
+              8
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "pos": [
+              64,
+              8
+            ]
+          },
+          "path_size": 10,
+          "phase": "seek",
+          "pos": [
+            64,
+            7
+          ],
+          "traffic": {
+            "attempts": 4,
+            "goal": [
+              64,
+              8
+            ],
+            "hold": true,
+            "idle_yield": false,
+            "job": 78,
+            "mode": "gather",
+            "phase": "seek",
+            "pocket": false,
+            "wait": 892
+          },
+          "work": 0.0
+        },
+        "bank": [
+          323,
+          160,
+          202
+        ],
+        "delivered": 8,
+        "produced": 8,
+        "tick": 1571
+      }
+    ],
+    "failures": [
+      "native crop labor + actual same-origin deposited signals unlock AgeIII"
+    ],
+    "final_contact": [
+      63,
+      7
+    ],
+    "final_remaining": 4.01068067645838e-14,
+    "finish_ticks": 168,
+    "first_work_tick": 412,
+    "fixture_bank": false,
+    "footprint_cells": 25,
+    "guard_id": 8,
+    "guard_order_ticks": 12,
+    "guard_pos": [
+      64,
+      8
+    ],
+    "guard_still_same": true,
+    "initial_remaining": 16.0,
+    "opening_bank": [
+      115,
+      110,
+      24
+    ],
+    "paid_bank_after": [
+      99,
+      8,
+      58
+    ],
+    "paid_bank_before": [
+      99,
+      108,
+      58
+    ],
+    "paid_cost": [
+      0,
+      100,
+      0
+    ],
+    "pass": false,
+    "phone": false,
+    "plot": [
+      61,
+      10
+    ],
+    "preflight_candidates_tested": 21,
+    "preflight_counts": {
+      "footprint_artery": 2,
+      "footprint_current_actor": 2,
+      "footprint_solid_or_flag_stock": 16
+    },
+    "prepayment_recheck": {
+      "builder_route_owned_reservation_not_a_fixture_gate": 1
+    },
+    "public": false,
+    "raster": false,
+    "retarget": {
+      "new_contact": [
+        63,
+        7
+      ],
+      "old_contact": [
+        64,
+        8
+      ],
+      "remaining": 15.9,
+      "tick": 412,
+      "worker_pos": [
+        63,
+        7
+      ]
+    },
+    "retarget_tick": 412,
+    "schema": "vc-r91-earned-technology/1",
+    "scope": "actual R90 guarded paid farm replay then genuine crop production/deposit, naturally earned AgeIII, paid military tech, fixed native ticks",
+    "violations": []
+  },
+  "actual_paid_barracks_age2_farm_and_first_crop_deposit": true,
+  "actual_age3_research_recruit_pass": false,
+  "actual_hold": "after genuine 8 crop deposit, farmer1 returns to [64,8] occupied stationary own guard8; original crop required24, current delivered8, wait892 ticks. Existing paid-farm build contact reroute alone did not solve subsequent crop gather contact. Agent preparing distinct safe product model correction. No grant, no replay, no screenshot.",
+  "browser": false,
+  "public": false
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "vc-r109-exact-paid-route-cobble-source-fix/1",
+  "source_only": true,
+  "before": "48803f7407e21b7de1440254d66cbef220d1378f3377752ae855c875f98ff5bb",
+  "after": "581c10a14a0ef93cfa7bd0ce94ce848ada86f8bfb3d498391247caf27beb6ca8",
+  "source_route": {
+    "frontier_v15_civic_crossroads_product_terrain.gd": "4c9fec03390e15736adb4b60ed403641303ef9da4a38361a94fc952c937f47e1",
+    "frontier_r51_spacing_view.gd": "dba2c501578a31d4edad0b22458b8993de99db8c926e0b7a1c2882d3ba59a1d1",
+    "frontier_r53_spacing_district_contact.gd": "8f45fb89090f84487786e7f6e994415c732c088b6f1dae463608c1e23d7a9c8b",
+    "frontier_r53_spacing_gate_forecourt.gd": "051762f1ba07e934eece50489df5a242d724a5fb703ffac7b7165bbf6316c26e",
+    "frontier_r89_native_courtyard.gd": "5a6877108743ceb83a828ad85423eac6315d0c72b4cdd50fb9471fba59c6ead9",
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": "e7601c459af25c83cb813ef71f360ab641a4db5c18aef99c504bb8e97407f09d"
+  },
+  "old_actual_R108_hold_log_sha256": "ba18b9f5d6f8708254383fe8d44b5fdb3c929f9d9513c48f1c2fb28aa5f54d2d",
+  "new_shader_change": false,
+  "actual_aux_sampling_paid_only": false,
+  "actual_runtime": false,
+  "actual_browser": false,
+  "public": false
+}

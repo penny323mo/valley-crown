@@ -1,0 +1,24 @@
+{
+  "schema": "vc-r108-corrected-current-house-icon-overlay/1",
+  "base_r106_native_icon_import_receipt_sha256": "fbea00d8c402d1be960fb46af7c4d6119125099127cf6751abb9e1dea8ac90c9",
+  "files": {
+    "ui/portraits/r104/house.png": {
+      "before": "6513ab2e8ee152fe1ebeccded5488d80b245ed9b5bbc3d7535eaaeb2b49e2ff3",
+      "after": "bce446013e6eb3ffff9e4787e799138b77425c45df3684b3dadee63145d8d8ac"
+    },
+    "ui/portraits/r104/SOURCE-CREDITS.md": {
+      "before": "aa5a4f926c89fb5e54a3b4304d0e9ddb5d995fc91fdab7c16d026ddd5fa395ff",
+      "after": "92dc76b71de3bcaab8dd15bb4937f43cf044f7ca4e9e56c2f020a42edb7fe5a6"
+    },
+    "ui/portraits/r104/SOURCE-RECEIPT.json": {
+      "before": "2596537b0c370b44bb156985fc7301cd6ed2ffd13ed83a5e4936300d69c5926d",
+      "after": "ee8c339ef07d7756e775ab8184d6f66cf50c46a382525ad974a9ea2c09721548"
+    }
+  },
+  "actual_source_asset_studio_render": true,
+  "actual_native_gameplay_raster": false,
+  "actual_native_import": false,
+  "route_unchanged": true,
+  "native_paid_house_scene_sha256": "fc8f0ca643739df53fa870f1ea8c6e630d7a688bf9dc7bfade6603472bb5813e",
+  "scope": "Replace historical donor icon/attribution with source studio render from exact current documented Tevy donor; independent new source candidate, same path and Button, reimport exactly house PNG."
+}

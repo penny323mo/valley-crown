@@ -1,0 +1,30 @@
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender').
+07:21:05 | INFO: Data are loaded, start creating Blender stuff
+07:21:05 | INFO: Blender create Mesh node body_dark
+07:21:05 | INFO: Blender create Mesh node body_daub
+07:21:05 | INFO: Blender create Mesh node body_dressed
+07:21:05 | INFO: Blender create Mesh node body_oak
+07:21:05 | INFO: Blender create Mesh node body_plank
+07:21:05 | INFO: Blender create Mesh node body_shingle
+07:21:05 | INFO: Blender create Mesh node body_stone
+07:21:05 | INFO: Blender create Mesh node body_thatch
+07:21:05 | INFO: Blender create Mesh node body_wood
+07:21:05 | INFO: Blender create Mesh node door_wood
+07:21:05 | INFO: Blender create Mesh node shutter_1_wood
+07:21:05 | INFO: Blender create Mesh node shutter_2_wood
+07:21:05 | INFO: Blender create Mesh node shutter_3_wood
+07:21:05 | INFO: Blender create Mesh node shutter_4_wood
+07:21:05 | INFO: glTF import finished in 0.04s
+Traceback (most recent call last):
+  File "/workspace/scratch/539b1a9434de/vc-r108-current-tevy-house-icon/render_house.py", line 15, in <module>
+    if m.name in ['stone_l2','dressed_l2']:maps.append(texmaterial(m,paths,(.5,.5),(1.,1.,1.),temp,.28))
+                                                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/539b1a9434de/vc-r104-native-building-portrait-studio/render_buildings.py", line 41, in texmaterial
+    return {'role':mat.name,'source_sha256':[sha(p) for p in paths],'source_paths':[str(p.relative_to(P)) for p in paths],'uv_scale':list(scale),'clay_diff_rotate_cw90':rotate}
+                                                                                        ~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 385, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/workspace/scratch/539b1a9434de/vc-r105-four-civic-gameplay-private-source/project/art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin' is not in the subpath of '/workspace/scratch/539b1a9434de/vc-r102-four-lush-continuous-private-source/project'
+Blender 4.3.2
+
+Blender quit

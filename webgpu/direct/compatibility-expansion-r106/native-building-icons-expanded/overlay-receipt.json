@@ -1,0 +1,29 @@
+{
+  "schema": "vc-r106-native-expanded-five-building-icon-overlay/1",
+  "base_r105_receipt_sha256": "842201a80fbe630b7a3a720dad0f67a89cf170547e6b1b822fbd9d370a186a1b",
+  "base_source_inventory_sha256": "105245bb0fa2a2eec291feed211eedfa45626d6eba78714d7e1f632eea794163",
+  "base_import_inventory_sha256": "4038cb4f2cec7a7e3d2e32c8e350163b4f3449eb19017e9a3027741e0d03632a",
+  "files_changed": {
+    "frontier_team_view.gd": {
+      "before": "01ad26ba41f8b76c2785f36a725969bfad96c0aef4fe46a5a37c304b97be470d",
+      "after": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f"
+    },
+    "export_presets.cfg": {
+      "before": "b0a4cd89211d38b38503e5b1ce0137e3b5f2f69ce27d21a9f006fe0694abfac1",
+      "after": "ae2db159a98e54bdcd8eb4b0cd8a70abee131520a1cf86d010a494dc7a5a26d6"
+    }
+  },
+  "new_files": {
+    "ui/portraits/r104/stable.png": "4049070117a066b0984ab0c7bad5e93be7f6c77fd9e66d65cced2ebef0b20aec",
+    "ui/portraits/r104/farm.png": "0bc6925311eb01849d3a4375a9de00d0553ee8aa83f0d576c29483356687b2df",
+    "ui/portraits/r104/house.png": "6513ab2e8ee152fe1ebeccded5488d80b245ed9b5bbc3d7535eaaeb2b49e2ff3",
+    "ui/portraits/r104/storehouse.png": "b4e55a9b8a33b03e694c0e9b50afbdbcc5960adca3fd0d9cc346eaf21fc05691",
+    "ui/portraits/r104/barracks.png": "bcf6ef672dfc29720e538027de8d15d8d030a37fb1eaf65a3c02728cb7abbd30",
+    "ui/portraits/r104/SOURCE-RECEIPT.json": "2596537b0c370b44bb156985fc7301cd6ed2ffd13ed83a5e4936300d69c5926d",
+    "ui/portraits/r104/SOURCE-CREDITS.md": "aa5a4f926c89fb5e54a3b4304d0e9ddb5d995fc91fdab7c16d026ddd5fa395ff"
+  },
+  "actual_source_studio_asset_renders": true,
+  "actual_native_import": false,
+  "actual_native_binding": false,
+  "actual_gameplay_raster": false
+}

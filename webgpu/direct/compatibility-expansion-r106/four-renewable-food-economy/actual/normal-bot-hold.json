@@ -1,0 +1,1044 @@
+{
+  "actual_accepted_events": [],
+  "actual_native": true,
+  "actual_runs": 1,
+  "actual_second_crop_deposits": [],
+  "bound": 3200,
+  "browser": false,
+  "check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "failures": [],
+  "final": [
+    {
+      "age": 2,
+      "bank": [
+        165,
+        60,
+        130
+      ],
+      "crop_delivered": 48,
+      "eligible_current_worker_ids": [],
+      "expedition": false,
+      "farms": [
+        {
+          "actual_current": false,
+          "assigned": [
+            10,
+            13
+          ],
+          "crop": 79,
+          "done": true,
+          "guard": -1,
+          "hp": 0.0,
+          "produced": 64,
+          "site": 4
+        }
+      ],
+      "field": 0,
+      "finite_home_food": {
+        "finite": 0,
+        "known": false
+      },
+      "home_enemy": false,
+      "hp": 0.0,
+      "research_busy": false,
+      "reserve_kind": "",
+      "retained_guard": false,
+      "seat": 1,
+      "tactical_reform": false,
+      "worker_population": 0
+    },
+    {
+      "age": 3,
+      "bank": [
+        295,
+        44,
+        174
+      ],
+      "crop_delivered": 160,
+      "eligible_current_worker_ids": [],
+      "expedition": true,
+      "farms": [
+        {
+          "actual_current": true,
+          "assigned": [
+            23,
+            41
+          ],
+          "crop": 78,
+          "done": true,
+          "guard": -1,
+          "hp": 160.0,
+          "produced": 160,
+          "site": 3
+        }
+      ],
+      "field": 5,
+      "finite_home_food": {
+        "finite": 252,
+        "known": true
+      },
+      "home_enemy": false,
+      "hp": 820.0,
+      "research_busy": false,
+      "reserve_kind": "",
+      "retained_guard": false,
+      "seat": 2,
+      "tactical_reform": false,
+      "worker_population": 8
+    },
+    {
+      "age": 3,
+      "bank": [
+        221,
+        62,
+        184
+      ],
+      "crop_delivered": 112,
+      "eligible_current_worker_ids": [],
+      "expedition": false,
+      "farms": [
+        {
+          "actual_current": true,
+          "assigned": [
+            32,
+            33
+          ],
+          "crop": 80,
+          "done": true,
+          "guard": -1,
+          "hp": 160.0,
+          "produced": 128,
+          "site": 5
+        }
+      ],
+      "field": 9,
+      "finite_home_food": {
+        "finite": 276,
+        "known": true
+      },
+      "home_enemy": false,
+      "hp": 820.0,
+      "research_busy": false,
+      "reserve_kind": "workshop_wait",
+      "retained_guard": false,
+      "seat": 3,
+      "tactical_reform": false,
+      "worker_population": 8
+    }
+  ],
+  "fixture_sha256": "abba85f9492ef69e1e7189621e74889b55c9b516a9057a328d751461bd7822e0",
+  "human_orders": 0,
+  "human_seat": 0,
+  "native_exit": 0,
+  "no_injected_bank_age_position_fog_or_commands": true,
+  "normal_bots": [
+    1,
+    2,
+    3
+  ],
+  "normal_update_cadence": 13,
+  "opening": [
+    {
+      "age": 1,
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "crop_delivered": 0,
+      "eligible_current_worker_ids": [
+        10,
+        11,
+        15
+      ],
+      "expedition": false,
+      "farms": [],
+      "field": 2,
+      "finite_home_food": {
+        "finite": 660,
+        "known": true
+      },
+      "home_enemy": false,
+      "hp": 820.0,
+      "research_busy": false,
+      "reserve_kind": "",
+      "retained_guard": false,
+      "seat": 1,
+      "tactical_reform": false,
+      "worker_population": 7
+    },
+    {
+      "age": 1,
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "crop_delivered": 0,
+      "eligible_current_worker_ids": [
+        19,
+        20,
+        24
+      ],
+      "expedition": false,
+      "farms": [],
+      "field": 2,
+      "finite_home_food": {
+        "finite": 660,
+        "known": true
+      },
+      "home_enemy": false,
+      "hp": 820.0,
+      "research_busy": false,
+      "reserve_kind": "",
+      "retained_guard": false,
+      "seat": 2,
+      "tactical_reform": false,
+      "worker_population": 7
+    },
+    {
+      "age": 1,
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "crop_delivered": 0,
+      "eligible_current_worker_ids": [
+        28,
+        29,
+        33
+      ],
+      "expedition": false,
+      "farms": [],
+      "field": 2,
+      "finite_home_food": {
+        "finite": 660,
+        "known": true
+      },
+      "home_enemy": false,
+      "hp": 820.0,
+      "research_busy": false,
+      "reserve_kind": "",
+      "retained_guard": false,
+      "seat": 3,
+      "tactical_reform": false,
+      "worker_population": 7
+    }
+  ],
+  "public": false,
+  "raw_native_log_sha256": "00275a882de5e3e9ec6b8a24f7fb542a8fc8716618f441f5ad1bcb0b5113951a",
+  "samples": [
+    {
+      "seats": [
+        {
+          "age": 1,
+          "bank": [
+            29,
+            54,
+            50
+          ],
+          "crop_delivered": 0,
+          "eligible_current_worker_ids": [
+            15
+          ],
+          "expedition": false,
+          "farms": [],
+          "field": 3,
+          "finite_home_food": {
+            "finite": 580,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 1,
+          "tactical_reform": false,
+          "worker_population": 7
+        },
+        {
+          "age": 1,
+          "bank": [
+            12,
+            31,
+            58
+          ],
+          "crop_delivered": 0,
+          "eligible_current_worker_ids": [
+            24
+          ],
+          "expedition": false,
+          "farms": [],
+          "field": 3,
+          "finite_home_food": {
+            "finite": 580,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 2,
+          "tactical_reform": false,
+          "worker_population": 7
+        },
+        {
+          "age": 1,
+          "bank": [
+            22,
+            13,
+            58
+          ],
+          "crop_delivered": 0,
+          "eligible_current_worker_ids": [
+            28
+          ],
+          "expedition": false,
+          "farms": [],
+          "field": 3,
+          "finite_home_food": {
+            "finite": 580,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 3,
+          "tactical_reform": false,
+          "worker_population": 7
+        }
+      ],
+      "tick": 400,
+      "winner": -1
+    },
+    {
+      "seats": [
+        {
+          "age": 2,
+          "bank": [
+            66,
+            17,
+            74
+          ],
+          "crop_delivered": 0,
+          "eligible_current_worker_ids": [
+            14
+          ],
+          "expedition": false,
+          "farms": [
+            {
+              "actual_current": true,
+              "assigned": [],
+              "crop": -1,
+              "done": false,
+              "guard": -1,
+              "hp": 160.0,
+              "produced": 0,
+              "site": 4
+            }
+          ],
+          "field": 3,
+          "finite_home_food": {
+            "finite": 476,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 1,
+          "tactical_reform": false,
+          "worker_population": 8
+        },
+        {
+          "age": 2,
+          "bank": [
+            102,
+            51,
+            82
+          ],
+          "crop_delivered": 0,
+          "eligible_current_worker_ids": [
+            19
+          ],
+          "expedition": false,
+          "farms": [
+            {
+              "actual_current": true,
+              "assigned": [],
+              "crop": -1,
+              "done": false,
+              "guard": -1,
+              "hp": 160.0,
+              "produced": 0,
+              "site": 3
+            }
+          ],
+          "field": 4,
+          "finite_home_food": {
+            "finite": 460,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 2,
+          "tactical_reform": false,
+          "worker_population": 8
+        },
+        {
+          "age": 2,
+          "bank": [
+            35,
+            66,
+            122
+          ],
+          "crop_delivered": 0,
+          "eligible_current_worker_ids": [
+            43
+          ],
+          "expedition": false,
+          "farms": [],
+          "field": 2,
+          "finite_home_food": {
+            "finite": 524,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 3,
+          "tactical_reform": false,
+          "worker_population": 8
+        }
+      ],
+      "tick": 800,
+      "winner": -1
+    },
+    {
+      "seats": [
+        {
+          "age": 2,
+          "bank": [
+            117,
+            36,
+            98
+          ],
+          "crop_delivered": 16,
+          "eligible_current_worker_ids": [
+            15
+          ],
+          "expedition": false,
+          "farms": [
+            {
+              "actual_current": true,
+              "assigned": [
+                14,
+                40
+              ],
+              "crop": 79,
+              "done": true,
+              "guard": -1,
+              "hp": 160.0,
+              "produced": 32,
+              "site": 4
+            }
+          ],
+          "field": 1,
+          "finite_home_food": {
+            "finite": 404,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 1,
+          "tactical_reform": false,
+          "worker_population": 8
+        },
+        {
+          "age": 2,
+          "bank": [
+            123,
+            30,
+            114
+          ],
+          "crop_delivered": 24,
+          "eligible_current_worker_ids": [],
+          "expedition": false,
+          "farms": [
+            {
+              "actual_current": true,
+              "assigned": [
+                23,
+                41
+              ],
+              "crop": 78,
+              "done": true,
+              "guard": -1,
+              "hp": 160.0,
+              "produced": 32,
+              "site": 3
+            }
+          ],
+          "field": 5,
+          "finite_home_food": {
+            "finite": 396,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 2,
+          "tactical_reform": false,
+          "worker_population": 8
+        },
+        {
+          "age": 2,
+          "bank": [
+            79,
+            88,
+            178
+          ],
+          "crop_delivered": 0,
+          "eligible_current_worker_ids": [
+            32,
+            43
+          ],
+          "expedition": false,
+          "farms": [],
+          "field": 3,
+          "finite_home_food": {
+            "finite": 468,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "farm",
+          "retained_guard": false,
+          "seat": 3,
+          "tactical_reform": false,
+          "worker_population": 8
+        }
+      ],
+      "tick": 1200,
+      "winner": -1
+    },
+    {
+      "seats": [
+        {
+          "age": 2,
+          "bank": [
+            117,
+            36,
+            98
+          ],
+          "crop_delivered": 16,
+          "eligible_current_worker_ids": [],
+          "expedition": false,
+          "farms": [
+            {
+              "actual_current": true,
+              "assigned": [
+                14,
+                40
+              ],
+              "crop": 79,
+              "done": true,
+              "guard": -1,
+              "hp": 160.0,
+              "produced": 32,
+              "site": 4
+            }
+          ],
+          "field": 2,
+          "finite_home_food": {
+            "finite": 388,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 1,
+          "tactical_reform": false,
+          "worker_population": 8
+        },
+        {
+          "age": 3,
+          "bank": [
+            168,
+            39,
+            162
+          ],
+          "crop_delivered": 56,
+          "eligible_current_worker_ids": [],
+          "expedition": true,
+          "farms": [
+            {
+              "actual_current": true,
+              "assigned": [
+                23,
+                41
+              ],
+              "crop": 78,
+              "done": true,
+              "guard": -1,
+              "hp": 160.0,
+              "produced": 64,
+              "site": 3
+            }
+          ],
+          "field": 5,
+          "finite_home_food": {
+            "finite": 340,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 2,
+          "tactical_reform": false,
+          "worker_population": 8
+        },
+        {
+          "age": 2,
+          "bank": [
+            91,
+            36,
+            202
+          ],
+          "crop_delivered": 0,
+          "eligible_current_worker_ids": [],
+          "expedition": false,
+          "farms": [
+            {
+              "actual_current": true,
+              "assigned": [
+                32,
+                33
+              ],
+              "crop": 80,
+              "done": true,
+              "guard": -1,
+              "hp": 160.0,
+              "produced": 16,
+              "site": 5
+            }
+          ],
+          "field": 4,
+          "finite_home_food": {
+            "finite": 404,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 3,
+          "tactical_reform": false,
+          "worker_population": 8
+        }
+      ],
+      "tick": 1600,
+      "winner": -1
+    },
+    {
+      "seats": [
+        {
+          "age": 2,
+          "bank": [
+            133,
+            60,
+            114
+          ],
+          "crop_delivered": 16,
+          "eligible_current_worker_ids": [],
+          "expedition": false,
+          "farms": [
+            {
+              "actual_current": true,
+              "assigned": [
+                10,
+                13
+              ],
+              "crop": 79,
+              "done": true,
+              "guard": -1,
+              "hp": 160.0,
+              "produced": 32,
+              "site": 4
+            }
+          ],
+          "field": 0,
+          "finite_home_food": {
+            "finite": 388,
+            "known": true
+          },
+          "home_enemy": true,
+          "hp": 574.000000000001,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 1,
+          "tactical_reform": false,
+          "worker_population": 3
+        },
+        {
+          "age": 3,
+          "bank": [
+            248,
+            3,
+            156
+          ],
+          "crop_delivered": 96,
+          "eligible_current_worker_ids": [],
+          "expedition": true,
+          "farms": [
+            {
+              "actual_current": true,
+              "assigned": [
+                23,
+                41
+              ],
+              "crop": 78,
+              "done": true,
+              "guard": -1,
+              "hp": 160.0,
+              "produced": 96,
+              "site": 3
+            }
+          ],
+          "field": 5,
+          "finite_home_food": {
+            "finite": 308,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "workshop_wait",
+          "retained_guard": true,
+          "seat": 2,
+          "tactical_reform": false,
+          "worker_population": 8
+        },
+        {
+          "age": 2,
+          "bank": [
+            107,
+            46,
+            178
+          ],
+          "crop_delivered": 48,
+          "eligible_current_worker_ids": [],
+          "expedition": false,
+          "farms": [
+            {
+              "actual_current": true,
+              "assigned": [
+                32,
+                33
+              ],
+              "crop": 80,
+              "done": true,
+              "guard": -1,
+              "hp": 160.0,
+              "produced": 48,
+              "site": 5
+            }
+          ],
+          "field": 8,
+          "finite_home_food": {
+            "finite": 356,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 3,
+          "tactical_reform": false,
+          "worker_population": 8
+        }
+      ],
+      "tick": 2000,
+      "winner": -1
+    },
+    {
+      "seats": [
+        {
+          "age": 2,
+          "bank": [
+            165,
+            60,
+            130
+          ],
+          "crop_delivered": 48,
+          "eligible_current_worker_ids": [],
+          "expedition": false,
+          "farms": [
+            {
+              "actual_current": false,
+              "assigned": [
+                10,
+                13
+              ],
+              "crop": 79,
+              "done": true,
+              "guard": -1,
+              "hp": 0.0,
+              "produced": 64,
+              "site": 4
+            }
+          ],
+          "field": 0,
+          "finite_home_food": {
+            "finite": 0,
+            "known": false
+          },
+          "home_enemy": false,
+          "hp": 0.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 1,
+          "tactical_reform": false,
+          "worker_population": 0
+        },
+        {
+          "age": 3,
+          "bank": [
+            312,
+            59,
+            184
+          ],
+          "crop_delivered": 128,
+          "eligible_current_worker_ids": [],
+          "expedition": true,
+          "farms": [
+            {
+              "actual_current": true,
+              "assigned": [
+                23,
+                41
+              ],
+              "crop": 78,
+              "done": true,
+              "guard": -1,
+              "hp": 160.0,
+              "produced": 136,
+              "site": 3
+            }
+          ],
+          "field": 5,
+          "finite_home_food": {
+            "finite": 276,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "siege_crew",
+          "retained_guard": true,
+          "seat": 2,
+          "tactical_reform": false,
+          "worker_population": 8
+        },
+        {
+          "age": 3,
+          "bank": [
+            149,
+            6,
+            184
+          ],
+          "crop_delivered": 80,
+          "eligible_current_worker_ids": [],
+          "expedition": false,
+          "farms": [
+            {
+              "actual_current": true,
+              "assigned": [
+                32,
+                33
+              ],
+              "crop": 80,
+              "done": true,
+              "guard": -1,
+              "hp": 160.0,
+              "produced": 88,
+              "site": 5
+            }
+          ],
+          "field": 9,
+          "finite_home_food": {
+            "finite": 308,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "workshop_wait",
+          "retained_guard": false,
+          "seat": 3,
+          "tactical_reform": false,
+          "worker_population": 8
+        }
+      ],
+      "tick": 2400,
+      "winner": -1
+    },
+    {
+      "seats": [
+        {
+          "age": 2,
+          "bank": [
+            165,
+            60,
+            130
+          ],
+          "crop_delivered": 48,
+          "eligible_current_worker_ids": [],
+          "expedition": false,
+          "farms": [
+            {
+              "actual_current": false,
+              "assigned": [
+                10,
+                13
+              ],
+              "crop": 79,
+              "done": true,
+              "guard": -1,
+              "hp": 0.0,
+              "produced": 64,
+              "site": 4
+            }
+          ],
+          "field": 0,
+          "finite_home_food": {
+            "finite": 0,
+            "known": false
+          },
+          "home_enemy": false,
+          "hp": 0.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 1,
+          "tactical_reform": false,
+          "worker_population": 0
+        },
+        {
+          "age": 3,
+          "bank": [
+            295,
+            44,
+            174
+          ],
+          "crop_delivered": 160,
+          "eligible_current_worker_ids": [],
+          "expedition": true,
+          "farms": [
+            {
+              "actual_current": true,
+              "assigned": [
+                23,
+                41
+              ],
+              "crop": 78,
+              "done": true,
+              "guard": -1,
+              "hp": 160.0,
+              "produced": 160,
+              "site": 3
+            }
+          ],
+          "field": 5,
+          "finite_home_food": {
+            "finite": 252,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "",
+          "retained_guard": false,
+          "seat": 2,
+          "tactical_reform": false,
+          "worker_population": 8
+        },
+        {
+          "age": 3,
+          "bank": [
+            221,
+            62,
+            184
+          ],
+          "crop_delivered": 112,
+          "eligible_current_worker_ids": [],
+          "expedition": false,
+          "farms": [
+            {
+              "actual_current": true,
+              "assigned": [
+                32,
+                33
+              ],
+              "crop": 80,
+              "done": true,
+              "guard": -1,
+              "hp": 160.0,
+              "produced": 128,
+              "site": 5
+            }
+          ],
+          "field": 9,
+          "finite_home_food": {
+            "finite": 276,
+            "known": true
+          },
+          "home_enemy": false,
+          "hp": 820.0,
+          "research_busy": false,
+          "reserve_kind": "workshop_wait",
+          "retained_guard": false,
+          "seat": 3,
+          "tactical_reform": false,
+          "worker_population": 8
+        }
+      ],
+      "tick": 2719,
+      "winner": 1
+    }
+  ],
+  "schema": "vc-r109-r106-normal-bot-native/1",
+  "seed": 1,
+  "source_after_unchanged": true,
+  "source_ledger_sha256": "0e231460329f7b7980ce9c10c90cf163e22c7f6902859acb9557d02fe2913717",
+  "ticks_reached": 2719,
+  "total_real_crop_deposit_events": 40,
+  "verdict": "HOLD",
+  "winner": 1
+}

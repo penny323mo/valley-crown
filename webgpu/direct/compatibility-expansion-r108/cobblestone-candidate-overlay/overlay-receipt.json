@@ -1,0 +1,64 @@
+{
+  "schema": "vc-r108-exact-pavers-visual-overlay/1",
+  "source_only": true,
+  "base_candidate_checks": {
+    "frontier_r51_spacing_view.gd": "208864afa5e8e8e16f7587f0190f84d67ba1e75a93d8b14d9f4e0aa8847d09bb",
+    "export_presets.cfg": "ae2db159a98e54bdcd8eb4b0cd8a70abee131520a1cf86d010a494dc7a5a26d6",
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": "e7601c459af25c83cb813ef71f360ab641a4db5c18aef99c504bb8e97407f09d",
+    "frontier_r89_native_courtyard.gd": "5a6877108743ceb83a828ad85423eac6315d0c72b4cdd50fb9471fba59c6ead9",
+    "frontier_r102_private_civic_precinct.gd": "fa473c3f98b67b10ae35feaac7b18a7487ae6522f46b27ea140b0ce8b454ede9"
+  },
+  "additive_include_filters": [
+    "art/native-r106-cobblestone/*.bin",
+    "art/native-r106-cobblestone/SOURCE-CREDITS.md",
+    "art/native-r106-cobblestone/SOURCE-RECEIPT.json"
+  ],
+  "previous_filter_count": 55,
+  "new_filter_count": 58,
+  "preserved_r104_icon_credits": true,
+  "preserved_rejected_civic_alternate_hold": true,
+  "destinations": {
+    "frontier_r51_spacing_view.gd": {
+      "source": "overlay",
+      "sha256": "dba2c501578a31d4edad0b22458b8993de99db8c926e0b7a1c2882d3ba59a1d1"
+    },
+    "export_presets.cfg": {
+      "source": "overlay",
+      "sha256": "51d53e981f0cdfa1e72b6aa55bd98896280793b6fc56008544e14c17bcd0777d"
+    },
+    "frontier_r106_native_cobblestone.gd": {
+      "source": "source",
+      "source_path": "frontier_r106_native_cobblestone.gd",
+      "sha256": "48803f7407e21b7de1440254d66cbef220d1378f3377752ae855c875f98ff5bb"
+    },
+    "art/native-r106-cobblestone/cobblestone_floor_001_arm_2k.jpg.bin": {
+      "source": "source",
+      "source_path": "art/native-r106-cobblestone/cobblestone_floor_001_arm_2k.jpg.bin",
+      "sha256": "933b01765a5eb4851ce00eec7d657e005a89a0e5d45ab562cac999f36b16875a"
+    },
+    "art/native-r106-cobblestone/cobblestone_floor_001_diff_2k.jpg.bin": {
+      "source": "source",
+      "source_path": "art/native-r106-cobblestone/cobblestone_floor_001_diff_2k.jpg.bin",
+      "sha256": "cb290db525b86cb9ce398fc42b5547ee79943b68fa2e35c9cf2c4ad3abd3f3bc"
+    },
+    "art/native-r106-cobblestone/cobblestone_floor_001_nor_gl_2k.jpg.bin": {
+      "source": "source",
+      "source_path": "art/native-r106-cobblestone/cobblestone_floor_001_nor_gl_2k.jpg.bin",
+      "sha256": "f4a33714608a5ebf0895084a3821d64619f3e565f8840716177cd5be9655f50b"
+    },
+    "art/native-r106-cobblestone/SOURCE-CREDITS.md": {
+      "source": "source",
+      "source_path": "R106-COBBLESTONE-CREDITS.md",
+      "sha256": "83911ce85a30288113664ec352f92a7778441d49794eeaaa768697ec212d7a44"
+    },
+    "art/native-r106-cobblestone/SOURCE-RECEIPT.json": {
+      "source": "source",
+      "source_path": "source-receipt.json",
+      "sha256": "3d70ac2423167e5df19d1faa98ae9680579947b5a99d5a24d55a3af0741f663d"
+    }
+  },
+  "shader_actual_source_sha256": "e7601c459af25c83cb813ef71f360ab641a4db5c18aef99c504bb8e97407f09d",
+  "native_runtime": false,
+  "browser": false,
+  "public": false
+}

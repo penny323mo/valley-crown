@@ -1,0 +1,435 @@
+{
+  "actual_native_render": false,
+  "assets": {
+    "beech": {
+      "all_authored_alpha_bytes_unchanged": true,
+      "authored_coverage_by_cutoff": [
+        {
+          "coverage_cut_0_32": 0.14582276344299316,
+          "coverage_cut_0_36": 0.14544057846069336,
+          "coverage_cut_0_38": 0.14535903930664062,
+          "coverage_cut_0_42": 0.14506053924560547,
+          "mip": 0,
+          "width": 2048
+        },
+        {
+          "coverage_cut_0_32": 0.15099811553955078,
+          "coverage_cut_0_36": 0.14918899536132812,
+          "coverage_cut_0_38": 0.14894580841064453,
+          "coverage_cut_0_42": 0.14775943756103516,
+          "mip": 1,
+          "width": 1024
+        },
+        {
+          "coverage_cut_0_32": 0.15622711181640625,
+          "coverage_cut_0_36": 0.15193557739257812,
+          "coverage_cut_0_38": 0.15113449096679688,
+          "coverage_cut_0_42": 0.14786529541015625,
+          "mip": 2,
+          "width": 512
+        },
+        {
+          "coverage_cut_0_32": 0.16143798828125,
+          "coverage_cut_0_36": 0.15362548828125,
+          "coverage_cut_0_38": 0.152862548828125,
+          "coverage_cut_0_42": 0.1476898193359375,
+          "mip": 3,
+          "width": 256
+        },
+        {
+          "coverage_cut_0_32": 0.173095703125,
+          "coverage_cut_0_36": 0.1622314453125,
+          "coverage_cut_0_38": 0.16119384765625,
+          "coverage_cut_0_42": 0.1536865234375,
+          "mip": 4,
+          "width": 128
+        },
+        {
+          "coverage_cut_0_32": 0.203369140625,
+          "coverage_cut_0_36": 0.189697265625,
+          "coverage_cut_0_38": 0.18310546875,
+          "coverage_cut_0_42": 0.16845703125,
+          "mip": 5,
+          "width": 64
+        },
+        {
+          "coverage_cut_0_32": 0.2197265625,
+          "coverage_cut_0_36": 0.2021484375,
+          "coverage_cut_0_38": 0.1884765625,
+          "coverage_cut_0_42": 0.173828125,
+          "mip": 6,
+          "width": 32
+        },
+        {
+          "coverage_cut_0_32": 0.21875,
+          "coverage_cut_0_36": 0.19921875,
+          "coverage_cut_0_38": 0.19921875,
+          "coverage_cut_0_42": 0.16015625,
+          "mip": 7,
+          "width": 16
+        },
+        {
+          "coverage_cut_0_32": 0.1875,
+          "coverage_cut_0_36": 0.109375,
+          "coverage_cut_0_38": 0.109375,
+          "coverage_cut_0_42": 0.09375,
+          "mip": 8,
+          "width": 8
+        },
+        {
+          "coverage_cut_0_32": 0.0,
+          "coverage_cut_0_36": 0.0,
+          "coverage_cut_0_38": 0.0,
+          "coverage_cut_0_42": 0.0,
+          "mip": 9,
+          "width": 4
+        },
+        {
+          "coverage_cut_0_32": 0.0,
+          "coverage_cut_0_36": 0.0,
+          "coverage_cut_0_38": 0.0,
+          "coverage_cut_0_42": 0.0,
+          "mip": 10,
+          "width": 2
+        },
+        {
+          "coverage_cut_0_32": 0.0,
+          "coverage_cut_0_36": 0.0,
+          "coverage_cut_0_38": 0.0,
+          "coverage_cut_0_42": 0.0,
+          "mip": 11,
+          "width": 1
+        }
+      ],
+      "bark": {
+        "actual_uv0_new": [
+          {
+            "material": "beech_bark",
+            "mesh": "branches",
+            "uv_accessor": 6
+          },
+          {
+            "material": "beech_twig",
+            "mesh": "branches",
+            "uv_accessor": 11
+          },
+          {
+            "material": "beech_bark",
+            "mesh": "trunk",
+            "uv_accessor": 21
+          }
+        ],
+        "actual_uv0_old": [
+          {
+            "material": "beech_bark_lod2",
+            "mesh": "branches_lod2",
+            "uv_accessor": 5
+          },
+          {
+            "material": "beech_bark_lod2",
+            "mesh": "trunk_lod2",
+            "uv_accessor": 15
+          }
+        ],
+        "compatible_layout_candidate": true,
+        "new_image": "beech_bark_color",
+        "new_material_names": [
+          "beech_bark",
+          "beech_twig"
+        ],
+        "new_pixels": [
+          1024,
+          2048
+        ],
+        "normalized_rgb_mae": 0.99835205078125,
+        "normalized_rgb_pearson": [
+          0.9966228501235771,
+          0.9927632216054586,
+          0.9974985191220714
+        ],
+        "old_image": "beech_bark_color_128",
+        "old_material_names": [
+          "beech_bark_lod2"
+        ],
+        "old_pixels": [
+          128,
+          256
+        ]
+      },
+      "color_grade_add": [
+        18,
+        15,
+        17
+      ],
+      "color_grade_mul": [
+        1.13,
+        1.12,
+        1.08
+      ],
+      "leaf_source_name": "beech_leaves_color",
+      "leaf_source_sha256": "9bb469c5d0b04a2fa3c3871510ccc63e6bdb1d62c2d95f970592fddc8ebf612f",
+      "leaf_uv0_new": [
+        {
+          "material": "beech_leaves",
+          "mesh": "leaves",
+          "uv_accessor": 17
+        }
+      ],
+      "leaf_uv0_old": [
+        {
+          "material": "beech_leaves_lod2",
+          "mesh": "leaves_lod2",
+          "uv_accessor": 11
+        }
+      ],
+      "normalized_leaf_layout_metrics": {
+        "alpha_iou_at_prior_size": 0.839447953621182,
+        "alpha_pearson": 0.924201255887474,
+        "shared_visible_rgb_mae": 1.2335205895995465
+      },
+      "official_source_sha256": "f0dc876f2eaebc9ee71777e3f459f9e0d4e5b70996e402db4b435d99d09fc526",
+      "old_leaf_alpha_cut_0_42_coverage": 0.1763458251953125
+    },
+    "spruce": {
+      "all_authored_alpha_bytes_unchanged": true,
+      "authored_coverage_by_cutoff": [
+        {
+          "coverage_cut_0_32": 0.19890570640563965,
+          "coverage_cut_0_36": 0.1936323642730713,
+          "coverage_cut_0_38": 0.19292283058166504,
+          "coverage_cut_0_42": 0.18924808502197266,
+          "mip": 0,
+          "width": 2048
+        },
+        {
+          "coverage_cut_0_32": 0.2403707504272461,
+          "coverage_cut_0_36": 0.22902774810791016,
+          "coverage_cut_0_38": 0.22588348388671875,
+          "coverage_cut_0_42": 0.2145519256591797,
+          "mip": 1,
+          "width": 1024
+        },
+        {
+          "coverage_cut_0_32": 0.2616386413574219,
+          "coverage_cut_0_36": 0.24358749389648438,
+          "coverage_cut_0_38": 0.23450851440429688,
+          "coverage_cut_0_42": 0.21472930908203125,
+          "mip": 2,
+          "width": 512
+        },
+        {
+          "coverage_cut_0_32": 0.2730712890625,
+          "coverage_cut_0_36": 0.255828857421875,
+          "coverage_cut_0_38": 0.2464752197265625,
+          "coverage_cut_0_42": 0.226165771484375,
+          "mip": 3,
+          "width": 256
+        },
+        {
+          "coverage_cut_0_32": 0.283935546875,
+          "coverage_cut_0_36": 0.26416015625,
+          "coverage_cut_0_38": 0.254638671875,
+          "coverage_cut_0_42": 0.227783203125,
+          "mip": 4,
+          "width": 128
+        },
+        {
+          "coverage_cut_0_32": 0.287841796875,
+          "coverage_cut_0_36": 0.260009765625,
+          "coverage_cut_0_38": 0.24951171875,
+          "coverage_cut_0_42": 0.2265625,
+          "mip": 5,
+          "width": 64
+        },
+        {
+          "coverage_cut_0_32": 0.283203125,
+          "coverage_cut_0_36": 0.2626953125,
+          "coverage_cut_0_38": 0.2578125,
+          "coverage_cut_0_42": 0.21484375,
+          "mip": 6,
+          "width": 32
+        },
+        {
+          "coverage_cut_0_32": 0.265625,
+          "coverage_cut_0_36": 0.25,
+          "coverage_cut_0_38": 0.21875,
+          "coverage_cut_0_42": 0.1875,
+          "mip": 7,
+          "width": 16
+        },
+        {
+          "coverage_cut_0_32": 0.28125,
+          "coverage_cut_0_36": 0.234375,
+          "coverage_cut_0_38": 0.21875,
+          "coverage_cut_0_42": 0.109375,
+          "mip": 8,
+          "width": 8
+        },
+        {
+          "coverage_cut_0_32": 0.0625,
+          "coverage_cut_0_36": 0.0625,
+          "coverage_cut_0_38": 0.0,
+          "coverage_cut_0_42": 0.0,
+          "mip": 9,
+          "width": 4
+        },
+        {
+          "coverage_cut_0_32": 0.0,
+          "coverage_cut_0_36": 0.0,
+          "coverage_cut_0_38": 0.0,
+          "coverage_cut_0_42": 0.0,
+          "mip": 10,
+          "width": 2
+        },
+        {
+          "coverage_cut_0_32": 0.0,
+          "coverage_cut_0_36": 0.0,
+          "coverage_cut_0_38": 0.0,
+          "coverage_cut_0_42": 0.0,
+          "mip": 11,
+          "width": 1
+        }
+      ],
+      "bark": {
+        "actual_uv0_new": [
+          {
+            "material": "spruce_branch",
+            "mesh": "branches",
+            "uv_accessor": 6
+          },
+          {
+            "material": "spruce_deadwood",
+            "mesh": "branches",
+            "uv_accessor": 12
+          },
+          {
+            "material": "spruce_bark",
+            "mesh": "trunk",
+            "uv_accessor": 21
+          }
+        ],
+        "actual_uv0_old": [
+          {
+            "material": "spruce_branch_lod1",
+            "mesh": "branches_lod1",
+            "uv_accessor": 5
+          },
+          {
+            "material": "spruce_bark_lod1",
+            "mesh": "trunk_lod1",
+            "uv_accessor": 15
+          }
+        ],
+        "compatible_layout_candidate": true,
+        "new_image": "spruce_bark_color",
+        "new_material_names": [
+          "spruce_branch",
+          "spruce_deadwood",
+          "spruce_bark"
+        ],
+        "new_pixels": [
+          512,
+          2048
+        ],
+        "normalized_rgb_mae": 1.1322479248046875,
+        "normalized_rgb_pearson": [
+          0.9873168470058319,
+          0.9883353216407905,
+          0.9862841747835882
+        ],
+        "old_image": "spruce_bark_color_128",
+        "old_material_names": [
+          "spruce_branch_lod1",
+          "spruce_bark_lod1"
+        ],
+        "old_pixels": [
+          128,
+          512
+        ]
+      },
+      "color_grade_add": [
+        20,
+        19,
+        17
+      ],
+      "color_grade_mul": [
+        1.13,
+        1.13,
+        1.1
+      ],
+      "leaf_source_name": "spruce_needles_color",
+      "leaf_source_sha256": "12cef96288bb60d298b3d7b659333b444479986114fc8ebf6987dbfce6ffbc67",
+      "leaf_uv0_new": [
+        {
+          "material": "spruce_needles",
+          "mesh": "needles",
+          "uv_accessor": 17
+        }
+      ],
+      "leaf_uv0_old": [
+        {
+          "material": "spruce_needles_lod1",
+          "mesh": "needles_lod1",
+          "uv_accessor": 11
+        }
+      ],
+      "normalized_leaf_layout_metrics": {
+        "alpha_iou_at_prior_size": 0.8482708204464938,
+        "alpha_pearson": 0.9493609891700518,
+        "shared_visible_rgb_mae": 2.6746393720831567
+      },
+      "official_source_sha256": "63d364cdec9bbcef366c25ed0397d17f3cff57d3e62cf8aff2ce06fc987fbbf7",
+      "old_leaf_alpha_cut_0_42_coverage": 0.2543220520019531
+    }
+  },
+  "authored_alpha_unchanged_all_levels": true,
+  "files": {
+    "beech-bark-high-source-mips.bin": {
+      "bytes": 2695592,
+      "codec": "zstd",
+      "height": 2048,
+      "mip_count": 11,
+      "raw_bytes": 11184812,
+      "raw_sha256": "54d6ffabadfff82bc6bb0dc4834b07f9ac5931b2ddc5ab2e305bd75eee6e799a",
+      "sha256": "f2ac7d7c8bf88037e5fc9d4a83cba48cba9a13abb52a854d7b3e00b5af9e90f6",
+      "width": 1024
+    },
+    "beech-leaf-rgba8-full-mips.bin": {
+      "bytes": 1747971,
+      "codec": "zstd",
+      "graded_alpha_all_mips_sha256": "64b7d04e976f3ae415a42065175cc6fc8a9fa5d0b56c3b4bcf1e207ac6ec702b",
+      "height": 2048,
+      "mip_count": 11,
+      "original_alpha_all_mips_sha256": "64b7d04e976f3ae415a42065175cc6fc8a9fa5d0b56c3b4bcf1e207ac6ec702b",
+      "raw_bytes": 22369620,
+      "raw_sha256": "293363f686fec3b36a948723cd9dbede098cfd79f3582c1fbfc15bd58e6cec66",
+      "sha256": "e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4",
+      "width": 2048
+    },
+    "spruce-bark-high-source-mips.bin": {
+      "bytes": 1893179,
+      "codec": "zstd",
+      "height": 2048,
+      "mip_count": 11,
+      "raw_bytes": 5592412,
+      "raw_sha256": "986b90be7acb61ab4fa5a3490943cc2b1557f6083388a5be0ffbd24791937e41",
+      "sha256": "6fa312dea908b5765ad1326e065f50cd7b88ed84ac46eb57aee2262a4852d687",
+      "width": 512
+    },
+    "spruce-leaf-rgba8-full-mips.bin": {
+      "bytes": 3823568,
+      "codec": "zstd",
+      "graded_alpha_all_mips_sha256": "dafbf4edfab52bafc4f330ebf885593fc3052215b82a7da7a9493cf5f28c1ea9",
+      "height": 2048,
+      "mip_count": 11,
+      "original_alpha_all_mips_sha256": "dafbf4edfab52bafc4f330ebf885593fc3052215b82a7da7a9493cf5f28c1ea9",
+      "raw_bytes": 22369620,
+      "raw_sha256": "d3a8500e97aea0759fd5308581ee2d80627d33f020375695bcd73ad78ef35c08",
+      "sha256": "c36d432be380836a5e84e6e557a28d5a6e95021fbc31f1b8642a4a195880a2b1",
+      "width": 2048
+    }
+  },
+  "no_upscaling": true,
+  "official_source_and_payload_total_bytes": 18373642,
+  "schema": "vc-r107-exact-official-2k-tree-atlas-source-overlay/1"
+}

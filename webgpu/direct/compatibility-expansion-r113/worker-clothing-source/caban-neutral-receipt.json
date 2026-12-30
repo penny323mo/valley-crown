@@ -1,0 +1,17 @@
+{
+  "source": "caban_diff_2k.jpg",
+  "source_sha256": "c616fd58f9e0b484e664094d47632bd9d0d2247d943389b69e0e89465a68af77",
+  "output": "caban-neutral-derived-2k.png",
+  "output_sha256": "b9ce3f2be3b03f401da6d4eb59a6c7addbb618a34fb5b5bbb28b54e1bd9b0937",
+  "output_bytes": 3125374,
+  "size": [
+    2048,
+    2043
+  ],
+  "process": "Rec709 luminance of linearized official source; global gain to match old wool texture median (not per-pixel reference transfer); re-encode sRGB PNG, identical source dimensions, no resampling/no generated details",
+  "source_luminance_median": 0.22603717228097375,
+  "original_wool_luminance_median": 0.5028865933418274,
+  "global_gain": 2.2247959849573684,
+  "clipped_fraction": 0.0,
+  "reference_old_wool_sha256": "c929e3a336ad5c261082c233b619d525dc6b394044a39ceac0ceeb0cbd072cca"
+}

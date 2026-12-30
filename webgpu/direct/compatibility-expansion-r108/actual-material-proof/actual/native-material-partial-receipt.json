@@ -1,0 +1,403 @@
+{
+  "actual": {
+    "actual_architecture": {
+      "actual_raster_verified": false,
+      "current_onscreen_castle_roles": [
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+          "estimated_logical_photo_tile_pixels_after": 51.6909885925384,
+          "estimated_logical_photo_tile_pixels_before": 10.3381977185077,
+          "native_uv_repeats_after": 0.884376309275783,
+          "native_uv_repeats_before": 4.42188154637892,
+          "node": "body_dressed",
+          "normal_pixels": 1024,
+          "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+          "old_diffuse_pixels": 256,
+          "r93_actual_material_uv_scale_verified": true,
+          "role": "dressed_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 6702,
+          "uv_scale": [
+            0.200000002980232,
+            0.200000002980232
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "estimated_logical_photo_tile_pixels_after": 28.6854368919933,
+          "estimated_logical_photo_tile_pixels_before": 5.1633786405588,
+          "native_uv_repeats_after": 1.59364090867465,
+          "native_uv_repeats_before": 8.85356060374808,
+          "node": "body_wood",
+          "normal_pixels": 1024,
+          "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+          "old_diffuse_pixels": 128,
+          "r93_actual_material_uv_scale_verified": true,
+          "role": "wood_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 48,
+          "uv_scale": [
+            0.180000007152557,
+            0.180000007152557
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "estimated_logical_photo_tile_pixels_after": 28.6861634159361,
+          "estimated_logical_photo_tile_pixels_before": 5.1635094148685,
+          "native_uv_repeats_after": 1.59360054711568,
+          "native_uv_repeats_before": 8.85333637286491,
+          "node": "portcullis_wood",
+          "normal_pixels": 1024,
+          "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+          "old_diffuse_pixels": 128,
+          "r93_actual_material_uv_scale_verified": true,
+          "role": "wood_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 180,
+          "uv_scale": [
+            0.180000007152557,
+            0.180000007152557
+          ]
+        }
+      ],
+      "current_onscreen_errors": [],
+      "current_onscreen_paid_halls": [],
+      "loaded_exact_maps": [
+        "dressed_diff",
+        "dressed_normal",
+        "dressed_arm",
+        "timber_diff",
+        "timber_normal",
+        "timber_arm"
+      ],
+      "phone_verified": false,
+      "schema": "vc-r82-native-architecture-material/1",
+      "source_errors": {}
+    },
+    "actual_castle": {
+      "actual_curtain_masonry": [
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "mesh_triangles": 2534,
+          "normal_pixels": 1024,
+          "normal_scale": 0.270000010728836,
+          "role": "wall",
+          "slot": 0,
+          "tint": [
+            0.779999971389771,
+            0.810000002384186,
+            0.800000011920929
+          ],
+          "world_uv_scale": 0.680000007152557
+        },
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "mesh_triangles": 2534,
+          "normal_pixels": 1024,
+          "normal_scale": 0.180000007152557,
+          "role": "cap",
+          "slot": 1,
+          "tint": [
+            0.910000026226044,
+            0.920000016689301,
+            0.879999995231628
+          ],
+          "world_uv_scale": 0.680000007152557
+        }
+      ],
+      "actual_mesh_roles": {
+        "dark_l1": 1260,
+        "dressed_l1": 6702,
+        "iron_l1": 84,
+        "lead_l1": 94,
+        "stone_l1": 7232,
+        "wood_l1": 228
+      },
+      "actual_native_local_bounds": [
+        -1.83013010025024,
+        0.0,
+        -1.22880256175995,
+        3.66026020050049,
+        3.14644479751587,
+        2.75643658638
+      ],
+      "actual_raster_verified": false,
+      "actual_visible_detail": true,
+      "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+      "binding_error": "",
+      "curtain_binding_error": "",
+      "native_2k_structural_slots": [
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+          "normal_pixels": 1024,
+          "role": "stone_l1"
+        }
+      ],
+      "old_query_triangles": 8570,
+      "original_visible_query_body_retained": true,
+      "own_seat": 0,
+      "phone_verified": false,
+      "schema": "vc-r78-native-detailed-keep-bindings/1",
+      "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+      "source_triangles": 15600,
+      "uniform_fit_scale": 0.112970984769351
+    },
+    "actual_court": {
+      "actual_current_retired_paving": [
+        {
+          "actual_earth_atlas_samples": 342,
+          "actual_existing_gate_stone_pixels": 512,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 0
+        },
+        {
+          "actual_earth_atlas_samples": 334,
+          "actual_existing_gate_stone_pixels": 512,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 1
+        }
+      ],
+      "actual_raster_verified": false,
+      "error": "",
+      "native_model_changed": false,
+      "phone_verified": false,
+      "schema": "vc-r89-native-organic-courtyard/1"
+    },
+    "actual_environment": {
+      "actual_active_grove_count": 2,
+      "actual_bark_source_dimensions": {
+        "beech": [
+          1024,
+          2048
+        ],
+        "spruce": [
+          512,
+          2048
+        ]
+      },
+      "actual_current_groves": [
+        {
+          "actual_2k_surface_texture_groups": {
+            "actual_all_bound": true,
+            "bark_groups": {
+              "beech": 1,
+              "spruce": 2
+            },
+            "leaf_groups": {
+              "beech": 2,
+              "spruce": 1
+            }
+          },
+          "id": 1,
+          "source_color_grade_alpha_preserved": true,
+          "species": [
+            "beech",
+            "beech",
+            "beech",
+            "beech",
+            "spruce"
+          ],
+          "surface_count": 6,
+          "trees": 5,
+          "triangles": 37114
+        },
+        {
+          "actual_2k_surface_texture_groups": {
+            "actual_all_bound": true,
+            "bark_groups": {
+              "beech": 1,
+              "spruce": 2
+            },
+            "leaf_groups": {
+              "beech": 2,
+              "spruce": 1
+            }
+          },
+          "id": 4,
+          "source_color_grade_alpha_preserved": true,
+          "species": [
+            "beech",
+            "beech",
+            "beech",
+            "beech",
+            "spruce"
+          ],
+          "surface_count": 6,
+          "trees": 5,
+          "triangles": 37114
+        }
+      ],
+      "actual_hd_bark_mip_textures_bound": true,
+      "actual_leaf_mip_textures_bound": true,
+      "actual_leaf_source_dimensions": {
+        "beech": 2048,
+        "spruce": 2048
+      },
+      "actual_normal_maps_bound": true,
+      "actual_prior_native_photo_groves": [],
+      "actual_raster_verified": false,
+      "authored_forest_profile": "vc-r107-native-official-2k-lush-woodland/1",
+      "forest_error": "",
+      "forest_quality_hold": "r107_official_2k_mapped_lush_woodland_private_pending_real_raster",
+      "ground_boundary_profile": "vc-r101-continuous-broad-legal-decor/1",
+      "ground_composition_profile": "vc-r98-coherent-native-landscape/1",
+      "ground_error": "",
+      "ground_material_profile": "vc-r95-original-photo-relief-2k/1",
+      "leaf_alpha_cutoff": 0.36,
+      "max_current_installed_groves": 2,
+      "native_authored_forest_admitted": false,
+      "native_authored_forest_pilot_enabled": true,
+      "normal_source_pixels": [
+        2048,
+        2048
+      ],
+      "normal_source_sha256": [
+        "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+      ],
+      "phone_verified": false,
+      "schema": "vc-r82-native-environment/1"
+    },
+    "actual_native_method_only": true,
+    "actual_paver": {
+      "actual_bound": false,
+      "actual_raster": false,
+      "actual_rows": {},
+      "loading_keys": [
+        "diff",
+        "normal",
+        "arm"
+      ],
+      "old_512_source_preserved": true,
+      "physical_phone": false,
+      "reason": "exact prior 512 source identity, current material or authority mismatch",
+      "same_material_shader_and_legal_masks": false,
+      "schema": "vc-r106-original-native-cobblestone-2k/1",
+      "source": "Poly Haven Cobblestone Floor 001 CC0-1.0"
+    },
+    "actual_raster": false,
+    "actual_roof": {
+      "actual_bound": true,
+      "actual_diffuse_normal_arm_dims": [
+        2048,
+        256,
+        256
+      ],
+      "actual_raster": false,
+      "actual_role": "lead_l1",
+      "actual_uv_repeats_after": 0.987227687973072,
+      "actual_uv_repeats_before": 4.1134486998878,
+      "aux_license": "CC0-1.0",
+      "error": "",
+      "old_map_dimensions": [
+        128,
+        128,
+        128
+      ],
+      "phone_verified": false,
+      "photo_license": "CC-BY-SA-4.0",
+      "same_original_metal_roughness": true,
+      "schema": "vc-r95-native-authentic-lead-photo/1",
+      "source_photo_sha256": "76381656476ede2a9b31e58c8c260871e8e8ca9eb776176788c78d1715d5193d",
+      "triangles": 94
+    },
+    "failures": [
+      "actual same native ground 2K cobblestone and exact legal masks",
+      "actual original 2K source paver diff",
+      "actual original 2K source paver normal",
+      "actual original 2K source paver arm",
+      "actual own courtyard remains exact legal 81 cells with current 2K stone"
+    ],
+    "held_alternate": {
+      "actual_group_triangles": 0,
+      "actual_material_rows": [],
+      "actual_raster_verified": false,
+      "actual_view_active": false,
+      "current_group_bounds": [],
+      "native_query_retained": false,
+      "normal_match_replacement_allowed": false,
+      "old_castle_art_hidden_only": false,
+      "physical_phone_verified": false,
+      "private_preview_only": true,
+      "reason": "R105 actual native Web raster rejected: disconnected low hall/tower silhouette lost town-centre hierarchy. Archived alternate only; current 4P preserves authored R78 keep. Paid building integration and matched shingle PBR not yet qualified.",
+      "release_hold": "R105 actual native Web raster rejected: disconnected low hall/tower silhouette lost town-centre hierarchy. Archived alternate only; current 4P preserves authored R78 keep. Paid building integration and matched shingle PBR not yet qualified.",
+      "release_qualified": false,
+      "schema": "vc-r102-private-native-civic-preview/1",
+      "source_asset_shas": {}
+    },
+    "native_state_unchanged_after_tick40": true,
+    "original_query": {
+      "cell_count": 81,
+      "hit": 0,
+      "layers": 0,
+      "mesh": -9223371824153229152,
+      "node": 212818987170,
+      "precinct": true,
+      "shadow": 0,
+      "transform": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (61.2, 0.0, 0.0)]"
+    },
+    "paid_crop_source_sha256": "cc6b3048d8598f78ed547999f611940ebe029a08773f38f1b3a6d587940249d6",
+    "pass": false,
+    "phone": false,
+    "public": false,
+    "release_qualified": false,
+    "schema": "vc-r108-private-native-hd-materials-actual/1"
+  },
+  "actual_check_exit": 0,
+  "actual_check_log_file": "check-external.log",
+  "actual_check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_cobblestone_held": true,
+  "actual_import_receipt_sha256": "1a3a0487f68df6c86133a4f4fa1a533d9261ab9db453dd1b858985faa908c42c",
+  "actual_native_engine": "Godot Engine v4.6.3.stable.official.7d41c59c4",
+  "actual_native_exit": 1,
+  "actual_native_run": true,
+  "actual_project_bytes_unchanged": true,
+  "actual_project_files": 2987,
+  "actual_project_manifest_sha256": "5319dba98817943134428c4bc4adc9ea33de095e35df9192558e050da941538a",
+  "actual_raster": false,
+  "actual_target_native_runtime_verified": true,
+  "browser": false,
+  "fixture_sha256": "72e94066c02535479aa16aa746e2216d302d66d77f4085b55b0249c2fd3093a3",
+  "full_integrated_pass": false,
+  "phone": false,
+  "private_partial_art_only": true,
+  "public": false,
+  "raw_native_log_file": "actual-native.log",
+  "raw_native_log_sha256": "ba18b9f5d6f8708254383fe8d44b5fdb3c929f9d9513c48f1c2fb28aa5f54d2d",
+  "schema": "vc-r108-native-hd-materials-proof-receipt/1",
+  "source_receipt_sha256": "5630d86c506eeec21785efbe356dbbefee0bce10572f0b1f1f11e7dc896789ff",
+  "target_import_export_engine": "Godot Engine v4.6.3.stable.official.7d41c59c4"
+}

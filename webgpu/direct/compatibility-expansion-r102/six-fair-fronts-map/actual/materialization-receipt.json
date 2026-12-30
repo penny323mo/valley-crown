@@ -1,0 +1,28 @@
+{
+  "schema": "vc-r102-model-only-materialization/1",
+  "applied": true,
+  "candidate": "/workspace/scratch/539b1a9434de/vc-r102-fair-six-native-proof/project",
+  "model_dependencies": 51,
+  "model_dependencies_gd_only": true,
+  "source_count": 1853,
+  "logical_bytes": 51744533,
+  "source_manifest_sha256_canonical": "d47f6126cca01f067d1b8afd99bb7764d3ebe5ba4822d49dab37e0cbebde2864",
+  "base_source_manifest_sha256_canonical": "91fb62770b3865624c12640dd7569badeb80a90dc8e5817f9040a5b512db0393",
+  "source_recipe_sha256": "3adc1552b8119054de6f90c4f52b44727a731e6529a0f82d67f1246626c6654b",
+  "external_fixture_sha256": "9da7c993fbf2edc73232a274c8f3b9ba1a88cbb54c874384889675eb30c070d5",
+  "original_resource_wire_source_pins": {
+    "frontier_v21_crossroads_webgpu_bridge.gd": "6a681ab5b95933798e414f7fc2e0cc111c83b106a14832aac9f203948c42065b",
+    "frontier_r46_parallel_stock_authority.gd": "1f31fc981aedf10083bc1610de5b70f8849219a9a0cae74b561577fc7a720b94",
+    "frontier_r75_six_semantic_context_bridge.gd": "be296e721623ff9121f2f37c0be4fe42f36e4a0d8731f66b863aec9ee0a0ca4d",
+    "frontier_r46_parallel_fronts_ai.gd": "b38621824b443088bfee2f6dfca6ff3af0f4668840e7f6ba935f775c5525aee7",
+    "frontier_r46_parallel_fronts_view.gd": "93af6e312b87213b312edae8da25b20b0a9147a320216c5d3f73c1647a78ced7",
+    "frontier_r46_parallel_fronts_private.gd": "863f4bf68457012371e11bdae9156d36991ad8234584c3724b506a2fa4e93fa8",
+    "frontier_r46_parallel_fronts_slot_fence.gd": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10"
+  },
+  "actual_render": false,
+  "actual_web_wire": false,
+  "actual_imports": false,
+  "actual_runtime": false,
+  "fresh_only": true,
+  "old_pack_not_admitted": true
+}

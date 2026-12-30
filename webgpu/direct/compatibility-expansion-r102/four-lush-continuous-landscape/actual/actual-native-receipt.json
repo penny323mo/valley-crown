@@ -1,0 +1,306 @@
+{
+  "schema": "vc-r102-private-lush-continuous-landscape-native-receipt/1",
+  "source_receipt_sha256": "259f532b1698591a94eb099561e4c63309b3d9a8bff3809720e57d767f47c418",
+  "fixture_sha256": "1d6656c6e249fbcb17efc76ff3b1cc6e27d3ad1a6fb2099e43583e2914386608",
+  "actual_check_exit": 0,
+  "actual_native_exit": 0,
+  "raw_native_log_sha256": "e3445a5d5bc3a793fd87060ca1b42dfafd56bc8bda659c4cc69a2d2a9f73ef29",
+  "actual_project_bytes_unchanged": true,
+  "actual_native_run": true,
+  "actual": {
+    "actual_court": {
+      "actual_current_retired_paving": [
+        {
+          "actual_earth_atlas_samples": 342,
+          "actual_existing_gate_stone_pixels": 512,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 0
+        },
+        {
+          "actual_earth_atlas_samples": 334,
+          "actual_existing_gate_stone_pixels": 512,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 1
+        }
+      ],
+      "actual_raster_verified": false,
+      "error": "",
+      "native_model_changed": false,
+      "phone_verified": false,
+      "schema": "vc-r89-native-organic-courtyard/1"
+    },
+    "actual_groves": [
+      {
+        "id": 1,
+        "leaf_materials": [
+          {
+            "mip_count": 9,
+            "pixels": 512,
+            "role": "beech"
+          },
+          {
+            "mip_count": 9,
+            "pixels": 512,
+            "role": "beech"
+          },
+          {
+            "mip_count": 10,
+            "pixels": 1024,
+            "role": "spruce"
+          }
+        ],
+        "mask_cells": 25,
+        "triangles": 37114
+      },
+      {
+        "id": 4,
+        "leaf_materials": [
+          {
+            "mip_count": 9,
+            "pixels": 512,
+            "role": "beech"
+          },
+          {
+            "mip_count": 9,
+            "pixels": 512,
+            "role": "beech"
+          },
+          {
+            "mip_count": 10,
+            "pixels": 1024,
+            "role": "spruce"
+          }
+        ],
+        "mask_cells": 25,
+        "triangles": 37114
+      }
+    ],
+    "actual_native_method_only": true,
+    "actual_raster": false,
+    "environment": {
+      "actual_active_grove_count": 2,
+      "actual_current_groves": [
+        {
+          "id": 1,
+          "source_color_grade_alpha_preserved": true,
+          "species": [
+            "beech",
+            "beech",
+            "beech",
+            "beech",
+            "spruce"
+          ],
+          "surface_count": 6,
+          "trees": 5,
+          "triangles": 37114
+        },
+        {
+          "id": 4,
+          "source_color_grade_alpha_preserved": true,
+          "species": [
+            "beech",
+            "beech",
+            "beech",
+            "beech",
+            "spruce"
+          ],
+          "surface_count": 6,
+          "trees": 5,
+          "triangles": 37114
+        }
+      ],
+      "actual_leaf_mip_textures_bound": true,
+      "actual_leaf_source_dimensions": {
+        "beech": 512,
+        "spruce": 1024
+      },
+      "actual_normal_maps_bound": true,
+      "actual_prior_native_photo_groves": [],
+      "actual_raster_verified": false,
+      "authored_forest_profile": "vc-r101-native-lush-overlapping-woodland/1",
+      "forest_error": "",
+      "forest_quality_hold": "r101_lush_mixed_woodland_private_pending_real_raster",
+      "ground_boundary_profile": "vc-r101-continuous-broad-legal-decor/1",
+      "ground_composition_profile": "vc-r98-coherent-native-landscape/1",
+      "ground_error": "",
+      "ground_material_profile": "vc-r95-original-photo-relief-2k/1",
+      "leaf_alpha_cutoff": 0.42,
+      "max_current_installed_groves": 2,
+      "native_authored_forest_admitted": false,
+      "native_authored_forest_pilot_enabled": true,
+      "normal_source_pixels": [
+        2048,
+        2048
+      ],
+      "normal_source_sha256": [
+        "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+      ],
+      "phone_verified": false,
+      "schema": "vc-r82-native-environment/1"
+    },
+    "failures": [],
+    "forest_quality_admitted": false,
+    "initial_hud": {
+      "actual_controls": {
+        "commands": {
+          "name": "CommandDeck",
+          "rect": [
+            820.0,
+            864.0,
+            126.0,
+            82.0
+          ],
+          "visible": true
+        },
+        "expand": {
+          "enabled": true,
+          "name": "ExpandTacticalMap",
+          "rect": [
+            171.0,
+            892.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "feedback": {
+          "name": "FieldFeedbackTray",
+          "rect": [
+            232.0,
+            891.0,
+            227.0,
+            55.0
+          ],
+          "visible": true
+        },
+        "header": {
+          "name": "TeamHeader",
+          "rect": [
+            14.0,
+            14.0,
+            372.0,
+            47.0
+          ],
+          "visible": true
+        },
+        "home": {
+          "enabled": true,
+          "name": "TeamHome",
+          "rect": [
+            752.0,
+            16.0,
+            72.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "ledger": {
+          "name": "RealmResourceLedger",
+          "rect": [
+            19.0,
+            15.0,
+            362.0,
+            45.0
+          ],
+          "visible": true
+        },
+        "menu": {
+          "enabled": true,
+          "name": "RealmMatchMenu",
+          "rect": [
+            828.0,
+            16.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "minimap": {
+          "name": "TacticalMap",
+          "rect": [
+            14.0,
+            781.0,
+            150.0,
+            165.0
+          ],
+          "visible": true
+        },
+        "navigation": {
+          "name": "RealmNavigationDock",
+          "rect": [
+            749.0,
+            14.0,
+            136.0,
+            58.0
+          ],
+          "visible": true
+        },
+        "pause": {
+          "enabled": true,
+          "name": "PauseMatch",
+          "rect": [
+            892.0,
+            14.0,
+            54.0,
+            54.0
+          ],
+          "visible": true
+        },
+        "status": {
+          "name": "R70ActualMatchStatusDock",
+          "rect": [
+            393.0,
+            14.0,
+            85.0,
+            53.0
+          ],
+          "visible": true
+        }
+      },
+      "actual_css_scale": null,
+      "actual_css_scale_measured": false,
+      "actual_geometry_hold": false,
+      "actual_layout": "bottom_corner_side",
+      "actual_layout_scale": 1.0,
+      "actual_layout_scale_source": "native_logical_reference_headless",
+      "actual_mounted": true,
+      "actual_native_command_identity_retained": true,
+      "actual_safe_rect": [
+        14.0,
+        14.0,
+        932.0,
+        932.0
+      ],
+      "actual_touch_min_logical": 54.0,
+      "actual_touch_reference_hold": false,
+      "actual_web_css_viewport": [],
+      "schema": "vc-r72-native-hud-geometry/1"
+    },
+    "pass": true,
+    "phone": false,
+    "physical_touch": false,
+    "public": false,
+    "schema": "vc-r102-private-lush-continuous-landscape-actual-native/1"
+  },
+  "actual_raster": false,
+  "actual_browser": false,
+  "physical_touch": false,
+  "public": false
+}

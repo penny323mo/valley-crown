@@ -1,0 +1,189 @@
+{
+  "actual_engine_import": false,
+  "actual_prior_masks": [
+    {
+      "actual_current_cells": 25,
+      "actual_current_owner": 0,
+      "actual_native_cell": [
+        60,
+        1
+      ],
+      "id": 1
+    },
+    {
+      "actual_current_cells": 25,
+      "actual_current_owner": 0,
+      "actual_native_cell": [
+        76,
+        -8
+      ],
+      "id": 4
+    }
+  ],
+  "actual_prior_receipt_sha256": "8cdf0a524b229670fba369c5ceb0b5d1488180bba558acc43d835aedadfacffd",
+  "actual_raster": false,
+  "game_runtime": false,
+  "native_authority_fit_still_required": true,
+  "new_triangles": 37114,
+  "old_material_groups": 9,
+  "old_triangles": 31440,
+  "schema": "vc-r101-source-static-donor-fit/1",
+  "source": {
+    "beech": {
+      "raw_vertex_bounds": [
+        [
+          -6.452722127792697,
+          -0.20000000298023224,
+          -7.259529629855621
+        ],
+        [
+          7.825581128952365,
+          24.62909507751465,
+          8.206341305881011
+        ]
+      ],
+      "sha256": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+      "triangles": 5708
+    },
+    "spruce": {
+      "raw_vertex_bounds": [
+        [
+          -5.4138762237953255,
+          -0.479085236787796,
+          -4.4872305234894805
+        ],
+        [
+          4.887385535471351,
+          20.119962692260742,
+          5.411417706869607
+        ]
+      ],
+      "sha256": "2db9348a0eedf550fe8ed60bda8eeb54f40a048a13cff61ae682fed63fb2fbcd",
+      "triangles": 14282
+    }
+  },
+  "source_aabb_static_variants": [
+    {
+      "all_donor_aabb_corners_max": [
+        1.0727691658648473,
+        1.4999999999999998,
+        1.0559663539749862
+      ],
+      "all_donor_aabb_corners_min": [
+        -1.0215420512162776,
+        0.0,
+        -1.0847756489807048
+      ],
+      "height_conservative_upper": 1.5,
+      "key": 0,
+      "static_actual_prior_square_extent_with_margin_fit": true
+    },
+    {
+      "all_donor_aabb_corners_max": [
+        1.7791844704314919,
+        3.35,
+        1.7046581905441358
+      ],
+      "all_donor_aabb_corners_min": [
+        -1.6771105810496871,
+        0.0,
+        -1.7936656160569076
+      ],
+      "height_conservative_upper": 3.35,
+      "key": 0,
+      "static_actual_prior_square_extent_with_margin_fit": true
+    },
+    {
+      "all_donor_aabb_corners_max": [
+        1.2320771886592752,
+        1.4999999999999998,
+        1.2446873271863097
+      ],
+      "all_donor_aabb_corners_min": [
+        -1.2250100913349362,
+        0.0,
+        -1.2841882430651617
+      ],
+      "height_conservative_upper": 1.5,
+      "key": 1,
+      "static_actual_prior_square_extent_with_margin_fit": true
+    },
+    {
+      "all_donor_aabb_corners_max": [
+        1.885855811264466,
+        3.35,
+        1.8938004695346546
+      ],
+      "all_donor_aabb_corners_min": [
+        -1.8660508887777247,
+        0.0,
+        -1.9810410700805612
+      ],
+      "height_conservative_upper": 3.35,
+      "key": 1,
+      "static_actual_prior_square_extent_with_margin_fit": true
+    },
+    {
+      "all_donor_aabb_corners_max": [
+        1.0836729162991332,
+        1.4999999999999998,
+        1.2336660614389379
+      ],
+      "all_donor_aabb_corners_min": [
+        -1.0708296808776716,
+        0.0,
+        -1.298011300016262
+      ],
+      "height_conservative_upper": 1.5,
+      "key": 2,
+      "static_actual_prior_square_extent_with_margin_fit": true
+    },
+    {
+      "all_donor_aabb_corners_max": [
+        1.6683705475397965,
+        3.35,
+        1.9441025701182426
+      ],
+      "all_donor_aabb_corners_min": [
+        -1.6069000950626902,
+        0.0,
+        -2.061536855166257
+      ],
+      "height_conservative_upper": 3.35,
+      "key": 2,
+      "static_actual_prior_square_extent_with_margin_fit": true
+    },
+    {
+      "all_donor_aabb_corners_max": [
+        1.1781544734169058,
+        1.4999999999999998,
+        1.1494260295684824
+      ],
+      "all_donor_aabb_corners_min": [
+        -1.188831153895809,
+        0.0,
+        -1.067402224508781
+      ],
+      "height_conservative_upper": 1.5,
+      "key": 3,
+      "static_actual_prior_square_extent_with_margin_fit": true
+    },
+    {
+      "all_donor_aabb_corners_max": [
+        1.8644420507876924,
+        3.35,
+        1.8097653631306316
+      ],
+      "all_donor_aabb_corners_min": [
+        -1.873927479129773,
+        0.0,
+        -1.6812919373298982
+      ],
+      "height_conservative_upper": 3.35,
+      "key": 3,
+      "static_actual_prior_square_extent_with_margin_fit": true
+    }
+  ],
+  "source_material_groups": 6,
+  "stock_square_side_m": 4.25
+}

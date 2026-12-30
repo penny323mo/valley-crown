@@ -1,0 +1,577 @@
+{
+  "schema": "vc-r111-native-paid-house-actual/1",
+  "source_receipt_sha256": "08859753a86070bd7fe2d667375326b8f02e46b04a2a1d6d976356df57d5e165",
+  "import_receipt_sha256": "e1a768739266ed6bdd3a7f3f92766a7907d3e7779a3fc83b72cc73635f5051b6",
+  "fixture_sha256": "2cda4c2586b0e193b689f81f733d7ece1985d261ca5a2e7e08cb966be60eb149",
+  "actual_check_exit": 0,
+  "actual_native_exit": 0,
+  "actual_engine": "Godot4.6.3.stable.official.7d41c59c4",
+  "actual_project_bytes_unchanged": true,
+  "raw_native_log_sha256": "76dffb73b7d23b507040efb0c136fad6053a024033617f9c4c5b30e961f3d80c",
+  "actual": {
+    "actual_house_material_readback": {
+      "kind": "housing",
+      "material_slots": [
+        {
+          "arm_pixels": 2048,
+          "arm_sha256": "1d843bd2cf4476d1ae00c55a5d43a8a29a2dbc6e2215779bb51cee957f5893e7",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "dd544436986e9be6ae80996fbd132c67b38c81e8ed1b7c4384a961efe87460b7",
+          "node": "body_thatch",
+          "normal_pixels": 2048,
+          "normal_sha256": "e7b71772b830fb1a45f82cb796ace9233e5c331f4c3410aba142d8c69a8710e0",
+          "old_diffuse_pixels": 128,
+          "r109_actual_warden_packed_house_material_role": true,
+          "r109_native_actual_target_repeats": 1.85185185185185,
+          "r109_native_original_uv_repeats": 1.79031223777491,
+          "r109_source_node": "timber-frame-house/body_thatch",
+          "r110_actual_photographic_thatch_slot": true,
+          "r110_native_physical_tile_m": 0.54,
+          "r110_normal_scale": 0.649999976158142,
+          "role": "thatch_l2",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 284,
+          "uv_scale": [
+            1.0343736410141,
+            1.0343736410141
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "a9097eddee7fa503f8baa0f19406a67796d1b9ef6ca4e33d5f4d49298ae48c5f",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "194545715b5c03e8715cbedf2f3ae9de164789ad7eb6c7a74a640f6483b0a89d",
+          "node": "body_daub",
+          "normal_pixels": 1024,
+          "normal_sha256": "f9d15f0adb27a3cbcffe11bea7a14d486d036b0251e01ec24c3ca0ae05aef54b",
+          "old_diffuse_pixels": 128,
+          "r109_actual_warden_packed_house_material_role": true,
+          "r109_native_actual_target_repeats": 1.0,
+          "r109_native_original_uv_repeats": 1.85824122185614,
+          "r109_source_node": "timber-frame-house/body_daub",
+          "role": "daub_l2",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 520,
+          "uv_scale": [
+            0.538143277168274,
+            0.538143277168274
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+          "node": "body_dressed",
+          "normal_pixels": 1024,
+          "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+          "old_diffuse_pixels": 64,
+          "r109_actual_warden_packed_house_material_role": true,
+          "r109_native_actual_target_repeats": 0.5,
+          "r109_native_original_uv_repeats": 1.85976887631421,
+          "r109_source_node": "timber-frame-house/body_dressed",
+          "role": "dressed_l2",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 24,
+          "uv_scale": [
+            0.26885062456131,
+            0.26885062456131
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "node": "body_oak",
+          "normal_pixels": 1024,
+          "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+          "old_diffuse_pixels": 128,
+          "r109_actual_warden_packed_house_material_role": true,
+          "r109_native_actual_target_repeats": 0.5,
+          "r109_native_original_uv_repeats": 3.07716323790447,
+          "r109_source_node": "timber-frame-house/body_oak",
+          "role": "oak_l2",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 964,
+          "uv_scale": [
+            0.16248731315136,
+            0.16248731315136
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "node": "body_plank",
+          "normal_pixels": 1024,
+          "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+          "old_diffuse_pixels": 128,
+          "r109_actual_warden_packed_house_material_role": true,
+          "r109_native_actual_target_repeats": 0.5,
+          "r109_native_original_uv_repeats": 3.69779428722986,
+          "r109_source_node": "timber-frame-house/body_plank",
+          "role": "plank_l2",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 32,
+          "uv_scale": [
+            0.135215744376183,
+            0.135215744376183
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+          "node": "body_stone",
+          "normal_pixels": 1024,
+          "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+          "old_diffuse_pixels": 128,
+          "r109_actual_warden_packed_house_material_role": true,
+          "r109_native_actual_target_repeats": 0.5,
+          "r109_native_original_uv_repeats": 1.24000503352223,
+          "r109_source_node": "timber-frame-house/body_stone",
+          "role": "stone_l2",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 30,
+          "uv_scale": [
+            0.403224170207977,
+            0.403224170207977
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+          "node": "body_stone",
+          "normal_pixels": 1024,
+          "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+          "old_diffuse_pixels": 512,
+          "r109_actual_warden_packed_house_material_role": true,
+          "r109_native_actual_target_repeats": 0.5,
+          "r109_native_original_uv_repeats": 1.85609963487691,
+          "r109_source_node": "timber-frame-house/body_stone",
+          "role": "stone_l2_polyhaven_medieval_blocks_03_wall_only",
+          "slot": 1,
+          "source_diffuse_cw90": false,
+          "triangles": 60,
+          "uv_scale": [
+            0.26938208937645,
+            0.26938208937645
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "node": "R94StaticWoodCombined",
+          "normal_pixels": 1024,
+          "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+          "old_diffuse_pixels": 128,
+          "r109_actual_warden_packed_house_material_role": true,
+          "r109_native_actual_target_repeats": 0.5,
+          "r109_native_original_uv_repeats": 3.09488601159346,
+          "r109_source_node": "R94StaticWoodCombined",
+          "role": "wood_l2",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 92,
+          "uv_scale": [
+            0.161556839942932,
+            0.161556839942932
+          ]
+        }
+      ],
+      "owner": 0,
+      "same_paid_source_mesh_and_transform": true,
+      "site": 0
+    },
+    "actual_raster": false,
+    "actual_site_count": 1,
+    "architecture_final": {
+      "actual_raster_verified": false,
+      "current_onscreen_castle_roles": [
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+          "estimated_logical_photo_tile_pixels_after": 51.6909885925384,
+          "estimated_logical_photo_tile_pixels_before": 10.3381977185077,
+          "native_uv_repeats_after": 0.884376309275783,
+          "native_uv_repeats_before": 4.42188154637892,
+          "node": "body_dressed",
+          "normal_pixels": 1024,
+          "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+          "old_diffuse_pixels": 256,
+          "r93_actual_material_uv_scale_verified": true,
+          "role": "dressed_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 6702,
+          "uv_scale": [
+            0.200000002980232,
+            0.200000002980232
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "estimated_logical_photo_tile_pixels_after": 28.6854368919933,
+          "estimated_logical_photo_tile_pixels_before": 5.1633786405588,
+          "native_uv_repeats_after": 1.59364090867465,
+          "native_uv_repeats_before": 8.85356060374808,
+          "node": "body_wood",
+          "normal_pixels": 1024,
+          "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+          "old_diffuse_pixels": 128,
+          "r93_actual_material_uv_scale_verified": true,
+          "role": "wood_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 48,
+          "uv_scale": [
+            0.180000007152557,
+            0.180000007152557
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "estimated_logical_photo_tile_pixels_after": 28.6861634159361,
+          "estimated_logical_photo_tile_pixels_before": 5.1635094148685,
+          "native_uv_repeats_after": 1.59360054711568,
+          "native_uv_repeats_before": 8.85333637286491,
+          "node": "portcullis_wood",
+          "normal_pixels": 1024,
+          "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+          "old_diffuse_pixels": 128,
+          "r93_actual_material_uv_scale_verified": true,
+          "role": "wood_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 180,
+          "uv_scale": [
+            0.180000007152557,
+            0.180000007152557
+          ]
+        }
+      ],
+      "current_onscreen_errors": [],
+      "current_onscreen_paid_halls": [
+        {
+          "kind": "housing",
+          "material_slots": [
+            {
+              "arm_pixels": 2048,
+              "arm_sha256": "1d843bd2cf4476d1ae00c55a5d43a8a29a2dbc6e2215779bb51cee957f5893e7",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "dd544436986e9be6ae80996fbd132c67b38c81e8ed1b7c4384a961efe87460b7",
+              "node": "body_thatch",
+              "normal_pixels": 2048,
+              "normal_sha256": "e7b71772b830fb1a45f82cb796ace9233e5c331f4c3410aba142d8c69a8710e0",
+              "old_diffuse_pixels": 128,
+              "r109_actual_warden_packed_house_material_role": true,
+              "r109_native_actual_target_repeats": 1.85185185185185,
+              "r109_native_original_uv_repeats": 1.79031223777491,
+              "r109_source_node": "timber-frame-house/body_thatch",
+              "r110_actual_photographic_thatch_slot": true,
+              "r110_native_physical_tile_m": 0.54,
+              "r110_normal_scale": 0.649999976158142,
+              "role": "thatch_l2",
+              "slot": 0,
+              "source_diffuse_cw90": false,
+              "triangles": 284,
+              "uv_scale": [
+                1.0343736410141,
+                1.0343736410141
+              ]
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "a9097eddee7fa503f8baa0f19406a67796d1b9ef6ca4e33d5f4d49298ae48c5f",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "194545715b5c03e8715cbedf2f3ae9de164789ad7eb6c7a74a640f6483b0a89d",
+              "node": "body_daub",
+              "normal_pixels": 1024,
+              "normal_sha256": "f9d15f0adb27a3cbcffe11bea7a14d486d036b0251e01ec24c3ca0ae05aef54b",
+              "old_diffuse_pixels": 128,
+              "r109_actual_warden_packed_house_material_role": true,
+              "r109_native_actual_target_repeats": 1.0,
+              "r109_native_original_uv_repeats": 1.85824122185614,
+              "r109_source_node": "timber-frame-house/body_daub",
+              "role": "daub_l2",
+              "slot": 0,
+              "source_diffuse_cw90": false,
+              "triangles": 520,
+              "uv_scale": [
+                0.538143277168274,
+                0.538143277168274
+              ]
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+              "node": "body_dressed",
+              "normal_pixels": 1024,
+              "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+              "old_diffuse_pixels": 64,
+              "r109_actual_warden_packed_house_material_role": true,
+              "r109_native_actual_target_repeats": 0.5,
+              "r109_native_original_uv_repeats": 1.85976887631421,
+              "r109_source_node": "timber-frame-house/body_dressed",
+              "role": "dressed_l2",
+              "slot": 0,
+              "source_diffuse_cw90": false,
+              "triangles": 24,
+              "uv_scale": [
+                0.26885062456131,
+                0.26885062456131
+              ]
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+              "node": "body_oak",
+              "normal_pixels": 1024,
+              "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+              "old_diffuse_pixels": 128,
+              "r109_actual_warden_packed_house_material_role": true,
+              "r109_native_actual_target_repeats": 0.5,
+              "r109_native_original_uv_repeats": 3.07716323790447,
+              "r109_source_node": "timber-frame-house/body_oak",
+              "role": "oak_l2",
+              "slot": 0,
+              "source_diffuse_cw90": false,
+              "triangles": 964,
+              "uv_scale": [
+                0.16248731315136,
+                0.16248731315136
+              ]
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+              "node": "body_plank",
+              "normal_pixels": 1024,
+              "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+              "old_diffuse_pixels": 128,
+              "r109_actual_warden_packed_house_material_role": true,
+              "r109_native_actual_target_repeats": 0.5,
+              "r109_native_original_uv_repeats": 3.69779428722986,
+              "r109_source_node": "timber-frame-house/body_plank",
+              "role": "plank_l2",
+              "slot": 0,
+              "source_diffuse_cw90": false,
+              "triangles": 32,
+              "uv_scale": [
+                0.135215744376183,
+                0.135215744376183
+              ]
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+              "node": "body_stone",
+              "normal_pixels": 1024,
+              "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+              "old_diffuse_pixels": 128,
+              "r109_actual_warden_packed_house_material_role": true,
+              "r109_native_actual_target_repeats": 0.5,
+              "r109_native_original_uv_repeats": 1.24000503352223,
+              "r109_source_node": "timber-frame-house/body_stone",
+              "role": "stone_l2",
+              "slot": 0,
+              "source_diffuse_cw90": false,
+              "triangles": 30,
+              "uv_scale": [
+                0.403224170207977,
+                0.403224170207977
+              ]
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+              "node": "body_stone",
+              "normal_pixels": 1024,
+              "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+              "old_diffuse_pixels": 512,
+              "r109_actual_warden_packed_house_material_role": true,
+              "r109_native_actual_target_repeats": 0.5,
+              "r109_native_original_uv_repeats": 1.85609963487691,
+              "r109_source_node": "timber-frame-house/body_stone",
+              "role": "stone_l2_polyhaven_medieval_blocks_03_wall_only",
+              "slot": 1,
+              "source_diffuse_cw90": false,
+              "triangles": 60,
+              "uv_scale": [
+                0.26938208937645,
+                0.26938208937645
+              ]
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+              "node": "R94StaticWoodCombined",
+              "normal_pixels": 1024,
+              "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+              "old_diffuse_pixels": 128,
+              "r109_actual_warden_packed_house_material_role": true,
+              "r109_native_actual_target_repeats": 0.5,
+              "r109_native_original_uv_repeats": 3.09488601159346,
+              "r109_source_node": "R94StaticWoodCombined",
+              "role": "wood_l2",
+              "slot": 0,
+              "source_diffuse_cw90": false,
+              "triangles": 92,
+              "uv_scale": [
+                0.161556839942932,
+                0.161556839942932
+              ]
+            }
+          ],
+          "owner": 0,
+          "same_paid_source_mesh_and_transform": true,
+          "site": 0
+        }
+      ],
+      "loaded_exact_maps": [
+        "dressed_diff",
+        "dressed_normal",
+        "dressed_arm",
+        "timber_diff",
+        "timber_normal",
+        "timber_arm",
+        "thatch_diff",
+        "thatch_normal",
+        "thatch_arm",
+        "daub_diff",
+        "daub_normal",
+        "daub_arm"
+      ],
+      "phone_verified": false,
+      "schema": "vc-r82-native-architecture-material/1",
+      "source_errors": {}
+    },
+    "architecture_internal_errors": {},
+    "bounded_material_frames": 13,
+    "completion": {
+      "actual_contact": [
+        62,
+        -4
+      ],
+      "bank_at_finish": [
+        123,
+        97,
+        32
+      ],
+      "elapsed_ticks": 123,
+      "first_work_tick": 4,
+      "hp": 180.0,
+      "tick": 123
+    },
+    "failures": [],
+    "fixture_actor_or_site": false,
+    "fixture_bank": false,
+    "native_only": true,
+    "native_tick": 123,
+    "pass": true,
+    "phone": false,
+    "public": false,
+    "purchase": {
+      "bank_before": [
+        115,
+        110,
+        24
+      ],
+      "bank_immediate": [
+        115,
+        65,
+        24
+      ],
+      "cost": [
+        0,
+        45,
+        0
+      ],
+      "footprint_cells": 9,
+      "initial_seconds": 12.0,
+      "placement_route_previews": 1,
+      "plot": [
+        63,
+        -6
+      ],
+      "site": 0,
+      "worker": 1
+    },
+    "quality_admitted": false,
+    "query_before_after": [
+      {
+        "body_hit": true,
+        "facility": 0
+      },
+      {
+        "body_hit": true,
+        "facility": 0
+      },
+      {
+        "body_hit": true,
+        "facility": 0
+      },
+      {
+        "body_hit": true,
+        "facility": 0
+      },
+      {
+        "body_hit": true,
+        "facility": 0
+      },
+      {
+        "body_hit": true,
+        "facility": 0
+      },
+      {
+        "body_hit": true,
+        "facility": 0
+      },
+      {
+        "body_hit": true,
+        "facility": 0
+      },
+      {
+        "body_hit": true,
+        "facility": 0
+      }
+    ],
+    "query_meshes": 10,
+    "schema": "vc-r110-native-paid-house-material-actual/1"
+  },
+  "actual_raster": false,
+  "public": false
+}

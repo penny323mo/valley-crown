@@ -1,0 +1,64 @@
+{
+  "slug": "cloth-merchants-stall",
+  "name": "Cloth Merchant's Stall",
+  "category": "props",
+  "tags": [
+    "medieval",
+    "fantasy",
+    "rpg",
+    "market",
+    "market day",
+    "town",
+    "village",
+    "town square",
+    "vendor",
+    "stall",
+    "cloth",
+    "fabric",
+    "textiles",
+    "bolts",
+    "merchant",
+    "prop"
+  ],
+  "description": "A cloth merchant's stall 2 m wide with bolts of bright dyed cloth on the counter and lengths hanging from a rail.",
+  "license": "CC0-1.0",
+  "version": 1,
+  "changes": "First release.",
+  "created": "2026-11-07",
+  "updated": "2026-11-07",
+  "units": "meters",
+  "up": "+Y",
+  "forward": "+Z",
+  "dimensions": {
+    "x": 1.98,
+    "y": 2.03,
+    "z": 1.072
+  },
+  "parts": [],
+  "animations": [],
+  "wind": false,
+  "preview": "/models/cloth-merchants-stall/v1/preview.webp",
+  "files": [
+    {
+      "lod": 0,
+      "path": "/models/cloth-merchants-stall/v1/lod0.glb",
+      "bytes": 161952,
+      "sha256": "952a0f1ae75feacad7e5b33bb7caf4e9f07f3a41871749f309970a11e5a59fc2",
+      "triangles": 4584
+    },
+    {
+      "lod": 1,
+      "path": "/models/cloth-merchants-stall/v1/lod1.glb",
+      "bytes": 52944,
+      "sha256": "8e9df246b87e41622e14a94903a8d06644473d0676f7d6b94eedc294f0620666",
+      "triangles": 1724
+    },
+    {
+      "lod": 2,
+      "path": "/models/cloth-merchants-stall/v1/lod2.glb",
+      "bytes": 24344,
+      "sha256": "6acc975875195932ffce71c68d2957d1da144d1a17181af870cef88450915e47",
+      "triangles": 742
+    }
+  ]
+}

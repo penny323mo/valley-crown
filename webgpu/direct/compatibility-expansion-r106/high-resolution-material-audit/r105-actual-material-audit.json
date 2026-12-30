@@ -1,0 +1,276 @@
+{
+  "schema": "vc-r106-actual-material-audit/1",
+  "r105_actual_native_pass": true,
+  "r105_raw_log_sha256": "1d6c830772c5d6ded4d5e2fecc5a32d1103768f0144f5f3922c70e2b59298970",
+  "r105_actual_mesh_count": 25,
+  "r105_actual_material_rows": [
+    {
+      "actual_arm_pixels": 1024,
+      "actual_diffuse_pixels": 2048,
+      "actual_normal_pixels": 1024,
+      "actual_texture_resource": "R102 exact daub_diff 194545715b5c03e8715cbedf2f3ae9de164789ad7eb6c7a74a640f6483b0a89d",
+      "component": "hall",
+      "node": "body_daub",
+      "role": "daub",
+      "triangles": 1168,
+      "uv_scale": 0.226367079298029,
+      "uv_world_repeats_before": 4.41760349208475
+    },
+    {
+      "actual_arm_pixels": 1024,
+      "actual_diffuse_pixels": 2048,
+      "actual_normal_pixels": 1024,
+      "actual_texture_resource": "R82 native architecture dressed_diff 63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+      "component": "hall",
+      "node": "body_dressed",
+      "role": "dressed",
+      "triangles": 2048,
+      "uv_scale": 0.214640325550455,
+      "uv_world_repeats_before": 4.42600894106773
+    },
+    {
+      "actual_arm_pixels": 1024,
+      "actual_diffuse_pixels": 2048,
+      "actual_normal_pixels": 1024,
+      "actual_texture_resource": "R82 native architecture timber_diff 90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "component": "hall",
+      "node": "body_oak",
+      "role": "oak",
+      "triangles": 7932,
+      "uv_scale": 0.204479278717499,
+      "uv_world_repeats_before": 7.33570662713625
+    },
+    {
+      "actual_arm_pixels": 1024,
+      "actual_diffuse_pixels": 2048,
+      "actual_normal_pixels": 1024,
+      "actual_texture_resource": "R82 native architecture timber_diff 90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "component": "hall",
+      "node": "body_plank",
+      "role": "plank",
+      "triangles": 4028,
+      "uv_scale": 0.178151013915467,
+      "uv_world_repeats_before": 8.41982297508423
+    },
+    {
+      "actual_arm_pixels": 0,
+      "actual_diffuse_pixels": 2048,
+      "actual_normal_pixels": 0,
+      "actual_texture_resource": "R102 exact shingle_diff fc1b571ae1f0a09bc10432f2bca1db954330162aaedcbffe4a63a6fefb687d29",
+      "component": "hall",
+      "node": "body_shingle",
+      "role": "shingle",
+      "triangles": 1012,
+      "uv_scale": 0.26757710228885,
+      "uv_world_repeats_before": 8.78251531950282
+    },
+    {
+      "actual_arm_pixels": 1024,
+      "actual_diffuse_pixels": 2048,
+      "actual_normal_pixels": 1024,
+      "actual_texture_resource": "R70 exact fort_wall_diff de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+      "component": "hall",
+      "node": "body_stone",
+      "role": "stone",
+      "triangles": 1244,
+      "uv_scale": 0.8,
+      "uv_world_repeats_before": 2.95083412892843
+    },
+    {
+      "actual_arm_pixels": 1024,
+      "actual_diffuse_pixels": 2048,
+      "actual_normal_pixels": 1024,
+      "actual_texture_resource": "R82 native architecture timber_diff 90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "component": "hall",
+      "node": "body_wood",
+      "role": "wood",
+      "triangles": 1628,
+      "uv_scale": 0.227720244147218,
+      "uv_world_repeats_before": 6.58702964954785
+    },
+    {
+      "actual_arm_pixels": 1024,
+      "actual_diffuse_pixels": 2048,
+      "actual_normal_pixels": 1024,
+      "actual_texture_resource": "R82 native architecture timber_diff 90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "component": "hall",
+      "node": "door_wood",
+      "role": "wood",
+      "triangles": 20,
+      "uv_scale": 0.169466371299415,
+      "uv_world_repeats_before": 8.85131361755413
+    },
+    {
+      "actual_arm_pixels": 1024,
+      "actual_diffuse_pixels": 2048,
+      "actual_normal_pixels": 1024,
+      "actual_texture_resource": "R82 native architecture dressed_diff 63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+      "component": "tower",
+      "node": "body_dressed",
+      "role": "dressed",
+      "triangles": 3840,
+      "uv_scale": 0.217669950456501,
+      "uv_world_repeats_before": 4.36440582637909
+    },
+    {
+      "actual_arm_pixels": 1024,
+      "actual_diffuse_pixels": 2048,
+      "actual_normal_pixels": 1024,
+      "actual_texture_resource": "R82 native architecture roof_diff 5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4",
+      "component": "tower",
+      "node": "body_slate",
+      "role": "slate",
+      "triangles": 1106,
+      "uv_scale": 0.267507080177926,
+      "uv_world_repeats_before": 4.85968445820326
+    },
+    {
+      "actual_arm_pixels": 1024,
+      "actual_diffuse_pixels": 2048,
+      "actual_normal_pixels": 1024,
+      "actual_texture_resource": "R70 exact fort_wall_diff de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+      "component": "tower",
+      "node": "body_stone",
+      "role": "stone",
+      "triangles": 2588,
+      "uv_scale": 0.8,
+      "uv_world_repeats_before": 2.76604358356927
+    },
+    {
+      "actual_arm_pixels": 1024,
+      "actual_diffuse_pixels": 2048,
+      "actual_normal_pixels": 1024,
+      "actual_texture_resource": "R82 native architecture timber_diff 90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "component": "tower",
+      "node": "body_wood",
+      "role": "wood",
+      "triangles": 96,
+      "uv_scale": 0.169363224510356,
+      "uv_world_repeats_before": 8.8567043071873
+    },
+    {
+      "actual_arm_pixels": 1024,
+      "actual_diffuse_pixels": 2048,
+      "actual_normal_pixels": 1024,
+      "actual_texture_resource": "R82 native architecture timber_diff 90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "component": "tower",
+      "node": "door_L_wood",
+      "role": "wood",
+      "triangles": 44,
+      "uv_scale": 0.169760068339102,
+      "uv_world_repeats_before": 8.83600021298117
+    },
+    {
+      "actual_arm_pixels": 1024,
+      "actual_diffuse_pixels": 2048,
+      "actual_normal_pixels": 1024,
+      "actual_texture_resource": "R82 native architecture timber_diff 90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "component": "tower",
+      "node": "door_R_wood",
+      "role": "wood",
+      "triangles": 44,
+      "uv_scale": 0.169770494721666,
+      "uv_world_repeats_before": 8.83545755379468
+    }
+  ],
+  "r105_actual_environment": {
+    "actual_active_grove_count": 2,
+    "actual_current_groves": [
+      {
+        "id": 1,
+        "source_color_grade_alpha_preserved": true,
+        "species": [
+          "beech",
+          "beech",
+          "beech",
+          "beech",
+          "spruce"
+        ],
+        "surface_count": 6,
+        "trees": 5,
+        "triangles": 37114
+      },
+      {
+        "id": 4,
+        "source_color_grade_alpha_preserved": true,
+        "species": [
+          "beech",
+          "beech",
+          "beech",
+          "beech",
+          "spruce"
+        ],
+        "surface_count": 6,
+        "trees": 5,
+        "triangles": 37114
+      }
+    ],
+    "actual_leaf_mip_textures_bound": true,
+    "actual_leaf_source_dimensions": {
+      "beech": 512,
+      "spruce": 1024
+    },
+    "actual_normal_maps_bound": true,
+    "actual_prior_native_photo_groves": [],
+    "actual_raster_verified": false,
+    "authored_forest_profile": "vc-r101-native-lush-overlapping-woodland/1",
+    "forest_error": "",
+    "forest_quality_hold": "r101_lush_mixed_woodland_private_pending_real_raster",
+    "ground_boundary_profile": "vc-r101-continuous-broad-legal-decor/1",
+    "ground_composition_profile": "vc-r98-coherent-native-landscape/1",
+    "ground_error": "",
+    "ground_material_profile": "vc-r95-original-photo-relief-2k/1",
+    "leaf_alpha_cutoff": 0.42,
+    "max_current_installed_groves": 2,
+    "native_authored_forest_admitted": false,
+    "native_authored_forest_pilot_enabled": true,
+    "normal_source_pixels": [
+      2048,
+      2048
+    ],
+    "normal_source_sha256": [
+      "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+    ],
+    "phone_verified": false,
+    "schema": "vc-r82-native-environment/1"
+  },
+  "r105_actual_court_source": {
+    "actual_current_retired_paving": [
+      {
+        "actual_earth_atlas_samples": 342,
+        "actual_existing_gate_stone_pixels": 512,
+        "actual_ground_source_pixels": [
+          2048,
+          2048
+        ],
+        "actual_legacy_square_hidden": true,
+        "actual_occupied_cells": 81,
+        "actual_original_paving_mesh_retained": true,
+        "actual_original_query_body_retained": true,
+        "actual_stone_atlas_samples": 35,
+        "seat": 0
+      },
+      {
+        "actual_earth_atlas_samples": 334,
+        "actual_existing_gate_stone_pixels": 512,
+        "actual_ground_source_pixels": [
+          2048,
+          2048
+        ],
+        "actual_legacy_square_hidden": true,
+        "actual_occupied_cells": 81,
+        "actual_original_paving_mesh_retained": true,
+        "actual_original_query_body_retained": true,
+        "actual_stone_atlas_samples": 35,
+        "seat": 1
+      }
+    ],
+    "actual_raster_verified": false,
+    "error": "",
+    "native_model_changed": false,
+    "phone_verified": false,
+    "schema": "vc-r89-native-organic-courtyard/1"
+  },
+  "note": "actual native material readback, not pixel/raster/phone; R106 replacement source verified offline only"
+}

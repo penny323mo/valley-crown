@@ -1,0 +1,62 @@
+{
+  "base_sha256": "4d5bfd7a049d5d5fb2af77bbc39bb47091558a603ae69c082ca008c1601b93d5",
+  "output_sha256": "23aeb30c42e8819b84ec5846ce9316196aea1b3b27ae2085a2c0a7cc87fe606b",
+  "changes": [
+    {
+      "old": "## cedar-shingle normal/ARM and actual matched raster. No simulation writes.",
+      "new": "## actual matched raster and device qualification. No simulation writes."
+    },
+    {
+      "old": "const FOLDER=\"res://art/native-r102-civic/\"",
+      "new": "const FOLDER=\"res://art/native-r102-civic/\"\nconst SHINGLE_FOLDER=\"res://art/native-r106-shingle/\""
+    },
+    {
+      "old": "const HOLD_REASON=\"Cedar photo diffuse is genuine 2K; matching high-resolution shingle normal/ARM and actual visual/phone qualification are outstanding.\"",
+      "new": "const HOLD_REASON=\"Full matching 2K WoodSiding012 roof source is prepared; actual visual/phone qualification remains outstanding.\""
+    },
+    {
+      "old": "const PINS:Dictionary={\"daub_diff\":{\"file\":\"white_plaster_rough_01_diff_2k.jpg.bin\",\"bytes\":2771885,\"sha\":\"194545715b5c03e8715cbedf2f3ae9de164789ad7eb6c7a74a640f6483b0a89d\",\"size\":2048},\"daub_normal\":{\"file\":\"white_plaster_rough_01_nor_gl_1k.jpg.bin\",\"bytes\":384190,\"sha\":\"f9d15f0adb27a3cbcffe11bea7a14d486d036b0251e01ec24c3ca0ae05aef54b\",\"size\":1024},\"daub_arm\":{\"file\":\"white_plaster_rough_01_arm_1k.jpg.bin\",\"bytes\":310235,\"sha\":\"a9097eddee7fa503f8baa0f19406a67796d1b9ef6ca4e33d5f4d49298ae48c5f\",\"size\":1024},\"shingle_diff\":{\"file\":\"cedar-shingle-photo-diff-2048.png.bin\",\"bytes\":7384203,\"sha\":\"fc1b571ae1f0a09bc10432f2bca1db954330162aaedcbffe4a63a6fefb687d29\",\"size\":2048}}",
+      "new": "const PINS:Dictionary={\"daub_diff\":{\"file\":\"white_plaster_rough_01_diff_2k.jpg.bin\",\"bytes\":2771885,\"sha\":\"194545715b5c03e8715cbedf2f3ae9de164789ad7eb6c7a74a640f6483b0a89d\",\"size\":2048},\"daub_normal\":{\"file\":\"white_plaster_rough_01_nor_gl_1k.jpg.bin\",\"bytes\":384190,\"sha\":\"f9d15f0adb27a3cbcffe11bea7a14d486d036b0251e01ec24c3ca0ae05aef54b\",\"size\":1024},\"daub_arm\":{\"file\":\"white_plaster_rough_01_arm_1k.jpg.bin\",\"bytes\":310235,\"sha\":\"a9097eddee7fa503f8baa0f19406a67796d1b9ef6ca4e33d5f4d49298ae48c5f\",\"size\":1024},\"shingle_diff\":{\"file\":\"WoodSiding012_2K-JPG_Color.jpg.bin\",\"bytes\":4437524,\"sha\":\"393a45ea5048dfa3812482c6f65004713485ae7fc8f78dd1afffacb492402bf1\",\"size\":2048},\"shingle_normal\":{\"file\":\"WoodSiding012_2K-JPG_NormalGL.jpg.bin\",\"bytes\":8035989,\"sha\":\"0649be06406cd8c9b9bce048a3456569a510681afbca2b19dca1122f9aa0d01d\",\"size\":2048},\"shingle_arm\":{\"file\":\"WoodSiding012_2K-JPG_ARM_2K.png.bin\",\"bytes\":6518541,\"sha\":\"a4e7d7b682eb12f7daf4ae25298d471d97b11b1cb90a336c749055879952553e\",\"size\":2048}}"
+    },
+    {
+      "old": " var bytes:=FileAccess.get_file_as_bytes(FOLDER+p.file)\n if bytes.size()!=p.bytes or FileAccess.get_sha256(FOLDER+p.file)!=p.sha:return false\n var i:=Image.new()\n var e:int=i.load_png_from_buffer(bytes) if k==\"shingle_diff\" else i.load_jpg_from_buffer(bytes)",
+      "new": " var path:String=(SHINGLE_FOLDER if k.begins_with(\"shingle_\") else FOLDER)+p.file\n var bytes:=FileAccess.get_file_as_bytes(path)\n if bytes.size()!=p.bytes or FileAccess.get_sha256(path)!=p.sha:return false\n var i:=Image.new()\n var e:int=i.load_png_from_buffer(bytes) if k==\"shingle_arm\" else i.load_jpg_from_buffer(bytes)"
+    },
+    {
+      "old": "   if band==\"shingle\":\n    # Albedo photograph has real seams, but no calibrated matching\n    # normal/ARM. Never pair mismatched maps or claim full PBR.\n    m.normal_texture=null;m.normal_enabled=false;m.ao_texture=null;m.ao_enabled=false\n    m.roughness_texture=null;m.roughness=.88\n   else:\n    nor=_mat_texture(v,band+\"_normal\");arm=_mat_texture(v,band+\"_arm\")\n    if nor==null or arm==null or nor.get_width()!=1024 or arm.get_width()!=1024:g.free();return false\n    m.normal_texture=nor;m.normal_enabled=true;m.normal_scale=.27\n    m.roughness_texture=arm;m.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_GREEN\n    m.ao_enabled=true;m.ao_texture=arm;m.ao_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED",
+      "new": "   nor=_mat_texture(v,band+\"_normal\");arm=_mat_texture(v,band+\"_arm\")\n   var aux_size:int=2048 if band==\"shingle\" else 1024\n   if nor==null or arm==null or nor.get_width()!=aux_size or nor.get_height()!=aux_size or arm.get_width()!=aux_size or arm.get_height()!=aux_size:g.free();return false\n   m.normal_texture=nor;m.normal_enabled=true;m.normal_scale=.34 if band==\"shingle\" else .27\n   m.roughness_texture=arm;m.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_GREEN\n   m.ao_enabled=true;m.ao_texture=arm;m.ao_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED\n   if band==\"shingle\":\n    # Same original WoodSiding012 2K color/NormalGL/AO/roughness;\n    # direct channel packing, no displacement and no invented maps.\n    m.roughness=1.;m.metallic=0.;m.metallic_texture=null"
+    },
+    {
+      "old": " for k:String in [\"daub_diff\",\"daub_normal\",\"daub_arm\",\"shingle_diff\"]:",
+      "new": " for k:String in [\"daub_diff\",\"daub_normal\",\"daub_arm\",\"shingle_diff\",\"shingle_normal\",\"shingle_arm\"]:"
+    },
+    {
+      "old": "return {\"schema\":\"vc-r102-private-native-civic-preview/1\"",
+      "new": "return {\"schema\":\"vc-r106-private-native-civic-full-shingle-pbr/1\""
+    }
+  ],
+  "assets": {
+    "shingle_diff": {
+      "file": "WoodSiding012_2K-JPG_Color.jpg.bin",
+      "bytes": 4437524,
+      "sha": "393a45ea5048dfa3812482c6f65004713485ae7fc8f78dd1afffacb492402bf1",
+      "size": 2048
+    },
+    "shingle_normal": {
+      "file": "WoodSiding012_2K-JPG_NormalGL.jpg.bin",
+      "bytes": 8035989,
+      "sha": "0649be06406cd8c9b9bce048a3456569a510681afbca2b19dca1122f9aa0d01d",
+      "size": 2048
+    },
+    "shingle_arm": {
+      "file": "WoodSiding012_2K-JPG_ARM_2K.png.bin",
+      "bytes": 6518541,
+      "sha": "a4e7d7b682eb12f7daf4ae25298d471d97b11b1cb90a336c749055879952553e",
+      "size": 2048
+    }
+  },
+  "materialize_command": "python materialize_wood012.py --out <candidate-project>/art/native-r106-shingle",
+  "runtime": false,
+  "actual_phone": false,
+  "public": false
+}

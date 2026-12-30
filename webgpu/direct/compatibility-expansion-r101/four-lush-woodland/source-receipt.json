@@ -1,0 +1,38 @@
+{
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_native_runtime": false,
+  "actual_prior_raster_receipt_sha256": "8cdf0a524b229670fba369c5ceb0b5d1488180bba558acc43d835aedadfacffd",
+  "actual_raster": false,
+  "base": "/workspace/scratch/539b1a9434de/vc-r100-four-visual-forward-fix-source/project",
+  "changes": {
+    "art/native-r96-forest/R101-WOODLAND-COLOR-GRADE.json": {
+      "after": "1b1d91e98e052f90b87a5357695c5d1e64690dc23ca5beff16a5c32a4c9ee835",
+      "before": null,
+      "bytes": 1815
+    },
+    "art/native-r96-forest/beech-leaf-rgba8-full-mips.bin": {
+      "after": "cdfb60c2d2b755b8f47edccbef2b0428a09aa2f50905e70df654e3a31ba6212b",
+      "before": "7635f2cf5abe278708b4a87b01577588c1488806a7a452c48b265a52eaca7da5",
+      "bytes": 1398100
+    },
+    "art/native-r96-forest/spruce-leaf-rgba8-full-mips.bin": {
+      "after": "6cfd2f9aa41d70aa3c3994455ba06f1eb9bdaac9a2b6a993c099bece1cf02a38",
+      "before": "2d64a6eb61af28616e9b0b0f78f6789d411716f8cff343f0ae9e7fb0b5d37822",
+      "bytes": 5592404
+    },
+    "frontier_r82_native_environment.gd": {
+      "after": "f8cfe24f5e9f07f061fca027105677454ec62a5b67dd4532ae55f14a1e2fe8ca",
+      "before": "e81389f3264e1d1c74f9cb9434b49b59a74f8904b31539792b8e7415b3c047f9",
+      "bytes": 20492
+    }
+  },
+  "color_grade_sha256": "1b1d91e98e052f90b87a5357695c5d1e64690dc23ca5beff16a5c32a4c9ee835",
+  "ground_binder_unchanged": true,
+  "no_new_binary_paths": true,
+  "public_quality_admitted": false,
+  "schema": "vc-r101-private-lush-woodland-source/1",
+  "source_alpha_exact": true,
+  "source_fit_sha256": "89b13145fcf617a56528e25232eadc4a8dce5c05e69092af848efe84d8afff26",
+  "source_geometry_original": true
+}

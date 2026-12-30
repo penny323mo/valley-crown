@@ -1,0 +1,1317 @@
+{
+  "actual_game_startup": false,
+  "actual_import": false,
+  "actual_meshes": [
+    {
+      "actual_off_tree_asset_node": true,
+      "cast_shadow": 0,
+      "layers": 1,
+      "node_name": "body_dark",
+      "relative_node": "house-thatch-and-masonry-derived512/timber-frame-house/body_dark",
+      "slots": [
+        {
+          "active_material_name": "dark_l2",
+          "active_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_7e7c1",
+          "albedo": {},
+          "albedo_color": "0e0d0cff",
+          "ao": {},
+          "ao_enabled": false,
+          "ao_texture_channel": 0,
+          "index_bytes_sha256": "ad67dde225e2c36162067f2ae62c5b7711992b0164a03813b5a2aee15d4409d1",
+          "local_aabb": [
+            [
+              -0.429853200912476,
+              -1.0,
+              -0.347819447517395
+            ],
+            [
+              0.859706401824951,
+              2.0,
+              0.69563889503479
+            ]
+          ],
+          "mesh_resource_name": "house-thatch-and-masonry-derived512_body_dark",
+          "mesh_resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_ott2e",
+          "metallic": {},
+          "metallic_scalar": 0.0,
+          "normal": {},
+          "normal_enabled": false,
+          "normal_scale": 1.0,
+          "original_surface_material_name": "dark_l2",
+          "original_surface_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_7e7c1",
+          "position_bytes_sha256": "16f5e570b9b44af82c0066d760ddcaf07b185b75df3c45f295076d6b5a5302ba",
+          "raw_uv_world_repeats_per_m": 0.0,
+          "roughness": {},
+          "roughness_scalar": 0.800000011920929,
+          "roughness_texture_channel": 0,
+          "slot": 0,
+          "surface_world_area_m2": 0.0,
+          "texture_filter": 3,
+          "triangles": 36,
+          "uv_area": 0.0,
+          "uv_bytes_sha256": "",
+          "uv_count": 0,
+          "uv_max": [],
+          "uv_min": [],
+          "uv_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv_triplanar": false,
+          "uv_world_triplanar": false,
+          "vertices": 72
+        }
+      ],
+      "transform_basis": [
+        [
+          5.05990552902222,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5.05990552902222,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          5.05990552902222
+        ]
+      ],
+      "transform_origin": [
+        -3.02499985694885,
+        5.35990571975708,
+        1.06000006198883
+      ],
+      "visible": true
+    },
+    {
+      "actual_off_tree_asset_node": true,
+      "cast_shadow": 0,
+      "layers": 1,
+      "node_name": "body_daub",
+      "relative_node": "house-thatch-and-masonry-derived512/timber-frame-house/body_daub",
+      "slots": [
+        {
+          "active_material_name": "daub_l2",
+          "active_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_738vu",
+          "albedo": {
+            "image_byte_sha256": "dbf0c7646995bcdd1496beafe7680b837422962e714578f6bd523fd5f437ce72",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              128,
+              128
+            ],
+            "resource_name": "daub_l2_color",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_l3n7w"
+          },
+          "albedo_color": "ffffffff",
+          "ao": {},
+          "ao_enabled": false,
+          "ao_texture_channel": 0,
+          "index_bytes_sha256": "813558fa4183e1247a380c771512ed76b8940fb5c77dd1f50b906c2d4824fbe9",
+          "local_aabb": [
+            [
+              -1.0,
+              -0.997802674770355,
+              -0.723227620124817
+            ],
+            [
+              2.0,
+              1.99560534954071,
+              1.44645524024963
+            ]
+          ],
+          "mesh_resource_name": "house-thatch-and-masonry-derived512_body_daub",
+          "mesh_resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_im53y",
+          "metallic": {
+            "image_byte_sha256": "7f9e1003649fb58412c8c3ab9f4112581c3958af2a09a0c029c4203c0be543b8",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "daub_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_5ry1u"
+          },
+          "metallic_scalar": 1.0,
+          "normal": {},
+          "normal_enabled": false,
+          "normal_scale": 1.0,
+          "original_surface_material_name": "daub_l2",
+          "original_surface_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_738vu",
+          "position_bytes_sha256": "235bf81e808e7fa142500012f9505e4b29e5ae5170a073c3343da4026bc3ad4b",
+          "raw_uv_world_repeats_per_m": 1.85824124695796,
+          "roughness": {
+            "image_byte_sha256": "7f9e1003649fb58412c8c3ab9f4112581c3958af2a09a0c029c4203c0be543b8",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "daub_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_5ry1u"
+          },
+          "roughness_scalar": 1.0,
+          "roughness_texture_channel": 1,
+          "slot": 0,
+          "surface_world_area_m2": 25.5093090943992,
+          "texture_filter": 3,
+          "triangles": 520,
+          "uv_area": 88.0851884298027,
+          "uv_bytes_sha256": "aa56a7d774b2a981aa79e6251b10dff55c918027c712fb2468e8dd9f8b6337cb",
+          "uv_count": 868,
+          "uv_max": [
+            2.24000000953674,
+            2.74497985839844
+          ],
+          "uv_min": [
+            -2.24000000953674,
+            -3.62240505218506
+          ],
+          "uv_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv_triplanar": false,
+          "uv_world_triplanar": false,
+          "vertices": 868
+        }
+      ],
+      "transform_basis": [
+        [
+          4.48000001907349,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.48000001907349,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          4.48000001907349
+        ]
+      ],
+      "transform_origin": [
+        0.0,
+        4.77490520477295,
+        0.25
+      ],
+      "visible": true
+    },
+    {
+      "actual_off_tree_asset_node": true,
+      "cast_shadow": 0,
+      "layers": 1,
+      "node_name": "body_dressed",
+      "relative_node": "house-thatch-and-masonry-derived512/timber-frame-house/body_dressed",
+      "slots": [
+        {
+          "active_material_name": "dressed_l2",
+          "active_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_0bjgs",
+          "albedo": {
+            "image_byte_sha256": "d7ae1d9129519ba02712345132e9e7351a501e0d6662ce229a74e4538ae96bca",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              64,
+              64
+            ],
+            "resource_name": "dressed_l2_color",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_8m3fp"
+          },
+          "albedo_color": "ffffffff",
+          "ao": {},
+          "ao_enabled": false,
+          "ao_texture_channel": 0,
+          "index_bytes_sha256": "7cfb5d05b131b3e74e5bcea9f91f6ee76001c81b3d9b8a7312a338b69990ebed",
+          "local_aabb": [
+            [
+              -0.462080746889114,
+              -1.0,
+              -0.385418266057968
+            ],
+            [
+              0.924161493778229,
+              2.0,
+              0.770836532115936
+            ]
+          ],
+          "mesh_resource_name": "house-thatch-and-masonry-derived512_body_dressed",
+          "mesh_resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_b706x",
+          "metallic": {
+            "image_byte_sha256": "2439c0f6d140645c64afe8211e4f712d176a3593bf5ea31f9176659d0a83f77c",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "dressed_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_j6bnf"
+          },
+          "metallic_scalar": 1.0,
+          "normal": {},
+          "normal_enabled": false,
+          "normal_scale": 1.0,
+          "original_surface_material_name": "dressed_l2",
+          "original_surface_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_0bjgs",
+          "position_bytes_sha256": "813153073a49d4cb9e14c885eaf2893d47cadd5cc8b4c4a17aadc2ed3d6fcfe3",
+          "raw_uv_world_repeats_per_m": 1.85976902627602,
+          "roughness": {
+            "image_byte_sha256": "2439c0f6d140645c64afe8211e4f712d176a3593bf5ea31f9176659d0a83f77c",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "dressed_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_j6bnf"
+          },
+          "roughness_scalar": 1.0,
+          "roughness_texture_channel": 1,
+          "slot": 0,
+          "surface_world_area_m2": 0.375371910631657,
+          "texture_filter": 3,
+          "triangles": 24,
+          "uv_area": 1.2983141541481,
+          "uv_bytes_sha256": "8eb4b6ac7bcfeef501978e2824c9c7f77f5bd5ace2fd025f484858001578c167",
+          "uv_count": 48,
+          "uv_max": [
+            0.259979605674744,
+            2.74995088577271
+          ],
+          "uv_min": [
+            -2.71000003814697,
+            -4.20490503311157
+          ],
+          "uv_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv_triplanar": false,
+          "uv_world_triplanar": false,
+          "vertices": 48
+        }
+      ],
+      "transform_basis": [
+        [
+          5.21490526199341,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5.21490526199341,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          5.21490526199341
+        ]
+      ],
+      "transform_origin": [
+        -3.00999999046326,
+        5.19490480422974,
+        1.49000000953674
+      ],
+      "visible": true
+    },
+    {
+      "actual_off_tree_asset_node": true,
+      "cast_shadow": 0,
+      "layers": 1,
+      "node_name": "body_oak",
+      "relative_node": "house-thatch-and-masonry-derived512/timber-frame-house/body_oak",
+      "slots": [
+        {
+          "active_material_name": "oak_l2",
+          "active_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_dn55l",
+          "albedo": {
+            "image_byte_sha256": "8fc353104ec48bbb22d4a6a95135f8cf33196f1eb4cf7096bed2878dfe21b658",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              128,
+              128
+            ],
+            "resource_name": "oak_l2_color",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_0n2ys"
+          },
+          "albedo_color": "ffffffff",
+          "ao": {},
+          "ao_enabled": false,
+          "ao_texture_channel": 0,
+          "index_bytes_sha256": "ad65fe1d7c3ab265cd5399e70393a80a566bf6cfb1f3ae2546bbdb5e24b297b8",
+          "local_aabb": [
+            [
+              -1.0,
+              -0.810663163661957,
+              -0.570146799087524
+            ],
+            [
+              2.0,
+              1.62132632732391,
+              1.14029359817505
+            ]
+          ],
+          "mesh_resource_name": "house-thatch-and-masonry-derived512_body_oak",
+          "mesh_resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_24603",
+          "metallic": {
+            "image_byte_sha256": "ad42742171b703cd83bf9210a0664aa65a770e24957e6f6e333013e336aee2ce",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "oak_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_70yoa"
+          },
+          "metallic_scalar": 1.0,
+          "normal": {},
+          "normal_enabled": false,
+          "normal_scale": 1.0,
+          "original_surface_material_name": "oak_l2",
+          "original_surface_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_dn55l",
+          "position_bytes_sha256": "c17351dcbbdf547ed9228d8f78462cd995d6b2a9acc33752919d0d113d496a79",
+          "raw_uv_world_repeats_per_m": 3.07716320611972,
+          "roughness": {
+            "image_byte_sha256": "ad42742171b703cd83bf9210a0664aa65a770e24957e6f6e333013e336aee2ce",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "oak_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_70yoa"
+          },
+          "roughness_scalar": 1.0,
+          "roughness_texture_channel": 1,
+          "slot": 0,
+          "surface_world_area_m2": 15.172864872904,
+          "texture_filter": 3,
+          "triangles": 964,
+          "uv_area": 143.670846924681,
+          "uv_bytes_sha256": "43db181103770be08509265c8d93c07607ac0befe62c140b4e01a4395ecce6fa",
+          "uv_count": 1864,
+          "uv_max": [
+            8.39682579040527,
+            6.41865253448486
+          ],
+          "uv_min": [
+            -5.39172697067261,
+            -8.15981006622314
+          ],
+          "uv_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv_triplanar": false,
+          "uv_world_triplanar": false,
+          "vertices": 1864
+        }
+      ],
+      "transform_basis": [
+        [
+          5.71823787689209,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5.71823787689209,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          5.71823787689209
+        ]
+      ],
+      "transform_origin": [
+        1.1032383441925,
+        4.63579273223877,
+        0.25
+      ],
+      "visible": true
+    },
+    {
+      "actual_off_tree_asset_node": true,
+      "cast_shadow": 0,
+      "layers": 1,
+      "node_name": "body_plank",
+      "relative_node": "house-thatch-and-masonry-derived512/timber-frame-house/body_plank",
+      "slots": [
+        {
+          "active_material_name": "plank_l2",
+          "active_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_4l8vo",
+          "albedo": {
+            "image_byte_sha256": "603818c77ddd8cc0f47581ae7323d3751aafd0b7c9fa4e27bc20e79e0bdce059",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              128,
+              128
+            ],
+            "resource_name": "plank_l2_color",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_nptd1"
+          },
+          "albedo_color": "ffffffff",
+          "ao": {},
+          "ao_enabled": false,
+          "ao_texture_channel": 0,
+          "index_bytes_sha256": "192b4cda31af8b85970c5d20598d6ec7f82244aa69d181d7285b9a776f93bc7d",
+          "local_aabb": [
+            [
+              -1.0,
+              -0.299111902713776,
+              -0.635578453540802
+            ],
+            [
+              2.0,
+              0.598223805427551,
+              1.2711569070816
+            ]
+          ],
+          "mesh_resource_name": "house-thatch-and-masonry-derived512_body_plank",
+          "mesh_resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_rrror",
+          "metallic": {
+            "image_byte_sha256": "b07b53c3a725dc74c051253969d778a698d3a8ab80e3e33e91331425431fbba2",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "plank_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_wj75k"
+          },
+          "metallic_scalar": 1.0,
+          "normal": {},
+          "normal_enabled": false,
+          "normal_scale": 1.0,
+          "original_surface_material_name": "plank_l2",
+          "original_surface_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_4l8vo",
+          "position_bytes_sha256": "7a197d4fd3259bb45e7509a7d978fa5212c4ccd7408e6610e2f5b4f7d6e78507",
+          "raw_uv_world_repeats_per_m": 3.697794286483,
+          "roughness": {
+            "image_byte_sha256": "b07b53c3a725dc74c051253969d778a698d3a8ab80e3e33e91331425431fbba2",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "plank_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_wj75k"
+          },
+          "roughness_scalar": 1.0,
+          "roughness_texture_channel": 1,
+          "slot": 0,
+          "surface_world_area_m2": 9.22206928255036,
+          "texture_filter": 3,
+          "triangles": 32,
+          "uv_area": 126.099648147821,
+          "uv_bytes_sha256": "afafef6cd129318bbb9cd0f1bac14dfa4abc690e6ca49dfa17591b03327acede",
+          "uv_count": 56,
+          "uv_max": [
+            5.69999980926514,
+            5.49499988555908
+          ],
+          "uv_min": [
+            -3.4800136089325,
+            -3.49504971504211
+          ],
+          "uv_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv_triplanar": false,
+          "uv_world_triplanar": false,
+          "vertices": 56
+        }
+      ],
+      "transform_basis": [
+        [
+          5.09749984741211,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5.09749984741211,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          5.09749984741211
+        ]
+      ],
+      "transform_origin": [
+        0.602499961853027,
+        1.52500009536743,
+        0.240000009536743
+      ],
+      "visible": true
+    },
+    {
+      "actual_off_tree_asset_node": true,
+      "cast_shadow": 0,
+      "layers": 1,
+      "node_name": "body_shingle",
+      "relative_node": "house-thatch-and-masonry-derived512/timber-frame-house/body_shingle",
+      "slots": [
+        {
+          "active_material_name": "shingle_l2",
+          "active_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_wkbav",
+          "albedo": {
+            "image_byte_sha256": "ee91d2be3e6b2a960c082423cfa36b9de6afd10929a079ba9b33a6581b4bc18e",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              128,
+              128
+            ],
+            "resource_name": "shingle_l2_color",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_sdtgs"
+          },
+          "albedo_color": "ffffffff",
+          "ao": {},
+          "ao_enabled": false,
+          "ao_texture_channel": 0,
+          "index_bytes_sha256": "6a6aca884dea3fc67883037c147c94d5d53561ac7a32c7076340eb92c1f60196",
+          "local_aabb": [
+            [
+              -0.421063870191574,
+              -0.17188024520874,
+              -1.0
+            ],
+            [
+              0.842127740383148,
+              0.34376049041748,
+              2.0
+            ]
+          ],
+          "mesh_resource_name": "house-thatch-and-masonry-derived512_body_shingle",
+          "mesh_resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_pf6xt",
+          "metallic": {
+            "image_byte_sha256": "489be5826fc47bf7ce65410248188694c166af6b887ddc35cf1ac25d060f7ec6",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "shingle_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_klx56"
+          },
+          "metallic_scalar": 1.0,
+          "normal": {},
+          "normal_enabled": false,
+          "normal_scale": 1.0,
+          "original_surface_material_name": "shingle_l2",
+          "original_surface_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_wkbav",
+          "position_bytes_sha256": "1b3ed6a5822018753ebe053f49b118945399fb7470210844be8afdad8f28b5c4",
+          "raw_uv_world_repeats_per_m": 3.6660057889582,
+          "roughness": {
+            "image_byte_sha256": "489be5826fc47bf7ce65410248188694c166af6b887ddc35cf1ac25d060f7ec6",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "shingle_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_klx56"
+          },
+          "roughness_scalar": 1.0,
+          "roughness_texture_channel": 1,
+          "slot": 0,
+          "surface_world_area_m2": 2.19602538086474,
+          "texture_filter": 3,
+          "triangles": 12,
+          "uv_area": 29.5136992931366,
+          "uv_bytes_sha256": "51b01b60ed7136068215a9907fc330bd4c923a8ad5cfd8a8d9f3e18a4a700fa5",
+          "uv_count": 24,
+          "uv_max": [
+            2.84999990463257,
+            6.8590292930603
+          ],
+          "uv_min": [
+            -2.84999990463257,
+            4.27010822296143
+          ],
+          "uv_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv_triplanar": false,
+          "uv_world_triplanar": false,
+          "vertices": 24
+        }
+      ],
+      "transform_basis": [
+        [
+          2.84999990463257,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.84999990463257,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.84999990463257
+        ]
+      ],
+      "transform_origin": [
+        5.69999980926514,
+        2.48000001907349,
+        0.0
+      ],
+      "visible": true
+    },
+    {
+      "actual_off_tree_asset_node": true,
+      "cast_shadow": 0,
+      "layers": 1,
+      "node_name": "body_stone",
+      "relative_node": "house-thatch-and-masonry-derived512/timber-frame-house/body_stone",
+      "slots": [
+        {
+          "active_material_name": "stone_l2",
+          "active_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_kffcy",
+          "albedo": {
+            "image_byte_sha256": "dd3b44cc5c5f960861b2fc091659846ff3a03576fd34c9266497bab64aa1fb52",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              128,
+              128
+            ],
+            "resource_name": "stone_l2_color",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_xhybl"
+          },
+          "albedo_color": "ffffffff",
+          "ao": {},
+          "ao_enabled": false,
+          "ao_texture_channel": 0,
+          "index_bytes_sha256": "da5be9c37ba6dd0d7b7665dc3ff1af9363a0d013b31177e02a19bbac83c75ed0",
+          "local_aabb": [
+            [
+              -1.0,
+              -0.853144943714142,
+              -0.509598076343536
+            ],
+            [
+              2.0,
+              1.70628988742828,
+              1.01919615268707
+            ]
+          ],
+          "mesh_resource_name": "house-thatch-and-masonry-derived512_body_stone",
+          "mesh_resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_uy88j",
+          "metallic": {
+            "image_byte_sha256": "39079cc8ea71e4626041f4a8e42b6c44dd432bc6bce1e1bc0db89746bcdbdc41",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "stone_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_8ewga"
+          },
+          "metallic_scalar": 1.0,
+          "normal": {},
+          "normal_enabled": false,
+          "normal_scale": 1.0,
+          "original_surface_material_name": "stone_l2",
+          "original_surface_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_kffcy",
+          "position_bytes_sha256": "c457649b1f8a81660b03cd81df369ad29743ae0b7bbfc9e4872d6d0204c80d22",
+          "raw_uv_world_repeats_per_m": 1.24000503029341,
+          "roughness": {
+            "image_byte_sha256": "39079cc8ea71e4626041f4a8e42b6c44dd432bc6bce1e1bc0db89746bcdbdc41",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "stone_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_8ewga"
+          },
+          "roughness_scalar": 1.0,
+          "roughness_texture_channel": 1,
+          "slot": 0,
+          "surface_world_area_m2": 8.58403217419982,
+          "texture_filter": 3,
+          "triangles": 30,
+          "uv_area": 13.1989149581641,
+          "uv_bytes_sha256": "0f5c30066d8a2de856e44b0f7e77def8e592a237f64544fb97d25a4a286596dd",
+          "uv_count": 56,
+          "uv_max": [
+            2.18333339691162,
+            2.02333331108093
+          ],
+          "uv_min": [
+            -1.83338701725006,
+            -0.0233716890215874
+          ],
+          "uv_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv_triplanar": false,
+          "uv_world_triplanar": false,
+          "vertices": 56
+        },
+        {
+          "active_material_name": "stone_l2_polyhaven_medieval_blocks_03_wall_only",
+          "active_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_mk8fy",
+          "albedo": {
+            "image_byte_sha256": "5caba497a0ab933b59205ecadeb5f3abfaf1acac34ba09f4861830590e72b0b6",
+            "image_format": 4,
+            "mipmap_count": 0,
+            "pixels": [
+              512,
+              512
+            ],
+            "resource_name": "medieval_blocks_03_diff_derived512",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_pjv1p"
+          },
+          "albedo_color": "ffffffff",
+          "ao": {
+            "image_byte_sha256": "77e7a4d84d66463fb1a15037d68760a52b5f98169d311ebbca5487c359a814ab",
+            "image_format": 4,
+            "mipmap_count": 0,
+            "pixels": [
+              512,
+              512
+            ],
+            "resource_name": "medieval_blocks_03_arm_derived512",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_3q0sl"
+          },
+          "ao_enabled": true,
+          "ao_texture_channel": 0,
+          "index_bytes_sha256": "0559c20c1a8fd2d5bd4651e91820591f8b3abc51225c301b73ab5ac02ad15a83",
+          "local_aabb": [
+            [
+              -1.0,
+              -0.853144943714142,
+              -0.509598076343536
+            ],
+            [
+              2.0,
+              1.70628988742828,
+              1.01919615268707
+            ]
+          ],
+          "mesh_resource_name": "house-thatch-and-masonry-derived512_body_stone",
+          "mesh_resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_uy88j",
+          "metallic": {
+            "image_byte_sha256": "77e7a4d84d66463fb1a15037d68760a52b5f98169d311ebbca5487c359a814ab",
+            "image_format": 4,
+            "mipmap_count": 0,
+            "pixels": [
+              512,
+              512
+            ],
+            "resource_name": "medieval_blocks_03_arm_derived512",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_3q0sl"
+          },
+          "metallic_scalar": 1.0,
+          "normal": {
+            "image_byte_sha256": "4762d1b937c1aae96542da7ac65ef76ee696d46f9e3bf7fd7e8380ca18f4110d",
+            "image_format": 4,
+            "mipmap_count": 0,
+            "pixels": [
+              512,
+              512
+            ],
+            "resource_name": "medieval_blocks_03_nor_gl_derived512",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_y0cv0"
+          },
+          "normal_enabled": true,
+          "normal_scale": 1.0,
+          "original_surface_material_name": "stone_l2_polyhaven_medieval_blocks_03_wall_only",
+          "original_surface_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_mk8fy",
+          "position_bytes_sha256": "098283d90aae4f9cac5aad8a7bc0fdb8416daa004ed551d9676d431b170e054e",
+          "raw_uv_world_repeats_per_m": 1.85609961013945,
+          "roughness": {
+            "image_byte_sha256": "77e7a4d84d66463fb1a15037d68760a52b5f98169d311ebbca5487c359a814ab",
+            "image_format": 4,
+            "mipmap_count": 0,
+            "pixels": [
+              512,
+              512
+            ],
+            "resource_name": "medieval_blocks_03_arm_derived512",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_3q0sl"
+          },
+          "roughness_scalar": 1.0,
+          "roughness_texture_channel": 1,
+          "slot": 1,
+          "surface_world_area_m2": 3.7734632617794,
+          "texture_filter": 3,
+          "triangles": 60,
+          "uv_area": 12.9999800287187,
+          "uv_bytes_sha256": "26fdedec88717685af35c9a4b0ab41242b8d007355eabc8c9f0c4c86f8d9a2fb",
+          "uv_count": 112,
+          "uv_max": [
+            3.27500009536743,
+            1.50995409488678
+          ],
+          "uv_min": [
+            -2.75008058547974,
+            -3.62990522384644
+          ],
+          "uv_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv_triplanar": false,
+          "uv_world_triplanar": false,
+          "vertices": 112
+        }
+      ],
+      "transform_basis": [
+        [
+          6.02500009536743,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          6.02500009536743,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          6.02500009536743
+        ]
+      ],
+      "transform_origin": [
+        0.525000095367432,
+        5.1199049949646,
+        0.0
+      ],
+      "visible": true
+    },
+    {
+      "actual_off_tree_asset_node": true,
+      "cast_shadow": 0,
+      "layers": 1,
+      "node_name": "body_thatch",
+      "relative_node": "house-thatch-and-masonry-derived512/timber-frame-house/body_thatch",
+      "slots": [
+        {
+          "active_material_name": "thatch_l2",
+          "active_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_e48qq",
+          "albedo": {
+            "image_byte_sha256": "d8ac534d8c856275bf5fbc54dad6773565d96155fa9f513849590a7dd80a6bd3",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              128,
+              128
+            ],
+            "resource_name": "thatch_l2_color",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_oj1uq"
+          },
+          "albedo_color": "ffffffff",
+          "ao": {},
+          "ao_enabled": false,
+          "ao_texture_channel": 0,
+          "index_bytes_sha256": "7870a03df13d3c69c29144f5d25781bd20fa93bcdb70aa5f851e40d6dfb6d28e",
+          "local_aabb": [
+            [
+              -1.0,
+              -0.515335559844971,
+              -0.74068421125412
+            ],
+            [
+              2.0,
+              1.03067111968994,
+              1.48136842250824
+            ]
+          ],
+          "mesh_resource_name": "house-thatch-and-masonry-derived512_body_thatch",
+          "mesh_resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_8udud",
+          "metallic": {
+            "image_byte_sha256": "a48df09409d0adcde50ea6aaac8cf73f8fdace8f5091eecd4acc6fa4431ffad8",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "thatch_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_rcugt"
+          },
+          "metallic_scalar": 1.0,
+          "normal": {},
+          "normal_enabled": false,
+          "normal_scale": 1.0,
+          "original_surface_material_name": "thatch_l2",
+          "original_surface_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_e48qq",
+          "position_bytes_sha256": "843345d50ac3fc67b37249af873a34e732d9864477570bef9bc07b5354c4c8d1",
+          "raw_uv_world_repeats_per_m": 1.7903121673694,
+          "roughness": {
+            "image_byte_sha256": "a48df09409d0adcde50ea6aaac8cf73f8fdace8f5091eecd4acc6fa4431ffad8",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "thatch_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_rcugt"
+          },
+          "roughness_scalar": 1.0,
+          "roughness_texture_channel": 1,
+          "slot": 0,
+          "surface_world_area_m2": 21.4324013122823,
+          "texture_filter": 3,
+          "triangles": 284,
+          "uv_area": 68.695511110127,
+          "uv_bytes_sha256": "214beb81225d6f448fcbc2b65dd7454020a216f8b50174e9ef909eeb131f59d7",
+          "uv_count": 408,
+          "uv_max": [
+            2.6225106716156,
+            3.45000004768372
+          ],
+          "uv_min": [
+            -2.6225106716156,
+            -2.78974366188049
+          ],
+          "uv_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv_triplanar": false,
+          "uv_world_triplanar": false,
+          "vertices": 408
+        }
+      ],
+      "transform_basis": [
+        [
+          4.94999980926514,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.94999980926514,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          4.94999980926514
+        ]
+      ],
+      "transform_origin": [
+        0.0,
+        7.06883907318115,
+        0.25
+      ],
+      "visible": true
+    },
+    {
+      "actual_off_tree_asset_node": true,
+      "cast_shadow": 0,
+      "layers": 1,
+      "node_name": "R94StaticWoodCombined",
+      "relative_node": "house-thatch-and-masonry-derived512/R94StaticWoodCombined",
+      "slots": [
+        {
+          "active_material_name": "wood_l2",
+          "active_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_2nhoc",
+          "albedo": {
+            "image_byte_sha256": "6f52d9c7bec87d6742b7754d9bd5d2ded8b93fc577b201c1a50cc7cfa975abd3",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              128,
+              128
+            ],
+            "resource_name": "wood_l2_color",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_asdr6"
+          },
+          "albedo_color": "ffffffff",
+          "ao": {},
+          "ao_enabled": false,
+          "ao_texture_channel": 0,
+          "index_bytes_sha256": "e3121702be2bab3fc80af860303fdc9ba141c6097402bc1526728452fcacf721",
+          "local_aabb": [
+            [
+              -1.85002136230469,
+              0.0,
+              -3.2343156337738
+            ],
+            [
+              6.05002593994141,
+              2.1800000667572,
+              7.04411220550537
+            ]
+          ],
+          "mesh_resource_name": "",
+          "mesh_resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_nirc7",
+          "metallic": {
+            "image_byte_sha256": "465998b60b21bcde608726b4ce5595beeb5a40dc0af3fd800ad9ee143343dd6d",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "wood_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_fpud7"
+          },
+          "metallic_scalar": 1.0,
+          "normal": {},
+          "normal_enabled": false,
+          "normal_scale": 1.0,
+          "original_surface_material_name": "wood_l2",
+          "original_surface_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_2nhoc",
+          "position_bytes_sha256": "7460d24b4d411e47361133b9568520eb5d90f7f9a6f227edb21cef69cd14834d",
+          "raw_uv_world_repeats_per_m": 3.09488601159346,
+          "roughness": {
+            "image_byte_sha256": "465998b60b21bcde608726b4ce5595beeb5a40dc0af3fd800ad9ee143343dd6d",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "wood_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_fpud7"
+          },
+          "roughness_scalar": 1.0,
+          "roughness_texture_channel": 1,
+          "slot": 0,
+          "surface_world_area_m2": 0.885053100297228,
+          "texture_filter": 3,
+          "triangles": 92,
+          "uv_area": 8.47732130251825,
+          "uv_bytes_sha256": "b7345263a14cddf1375a976c6fe91f494153ed8f0fce9dd5a73994d259beaaf0",
+          "uv_count": 168,
+          "uv_max": [
+            5.55772399902344,
+            3.88499999046326
+          ],
+          "uv_min": [
+            -2.88499999046326,
+            -1.18011283874512
+          ],
+          "uv_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv_triplanar": false,
+          "uv_world_triplanar": false,
+          "vertices": 168
+        }
+      ],
+      "transform_basis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "transform_origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visible": true
+    },
+    {
+      "actual_off_tree_asset_node": true,
+      "cast_shadow": 3,
+      "layers": 1,
+      "node_name": "R94ExactAllSurfaceShadow",
+      "relative_node": "house-thatch-and-masonry-derived512/R94ExactAllSurfaceShadow",
+      "slots": [
+        {
+          "active_material_name": "R94OpaqueDoubleSidedShadow",
+          "active_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_igslx",
+          "albedo": {},
+          "albedo_color": "ffffffff",
+          "ao": {},
+          "ao_enabled": false,
+          "ao_texture_channel": 0,
+          "index_bytes_sha256": "8e97b899c5a0f543f503dc05a8836113297a7c269a9c55a1d0a07b7c2a27ae8b",
+          "local_aabb": [
+            [
+              -5.5,
+              -0.0202932357788086,
+              -3.41638660430908
+            ],
+            [
+              12.400032043457,
+              10.4401044845581,
+              7.33277320861816
+            ]
+          ],
+          "mesh_resource_name": "",
+          "mesh_resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_htasc",
+          "metallic": {},
+          "metallic_scalar": 0.0,
+          "normal": {},
+          "normal_enabled": false,
+          "normal_scale": 1.0,
+          "original_surface_material_name": "R94OpaqueDoubleSidedShadow",
+          "original_surface_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_igslx",
+          "position_bytes_sha256": "4d92aa2a5ac32ca30c37c1b9875524efbfd198bed136c8c4e2a171d74c532df6",
+          "raw_uv_world_repeats_per_m": 0.0,
+          "roughness": {},
+          "roughness_scalar": 1.0,
+          "roughness_texture_channel": 0,
+          "slot": 0,
+          "surface_world_area_m2": 0.0,
+          "texture_filter": 3,
+          "triangles": 2054,
+          "uv_area": 0.0,
+          "uv_bytes_sha256": "",
+          "uv_count": 0,
+          "uv_max": [],
+          "uv_min": [],
+          "uv_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv_triplanar": false,
+          "uv_world_triplanar": false,
+          "vertices": 3676
+        }
+      ],
+      "transform_basis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "transform_origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visible": true
+    }
+  ],
+  "actual_off_tree_asset_only": true,
+  "actual_paid_site": false,
+  "actual_raster": false,
+  "actual_unique_texture_resources": 19,
+  "errors": [],
+  "pass": true,
+  "schema": "vc-r109-exact-native-packed-house-asset-introspection/1",
+  "source_native_world_scale_reference": 0.2688,
+  "source_sha256": "fc8f0ca643739df53fa870f1ea8c6e630d7a688bf9dc7bfade6603472bb5813e"
+}

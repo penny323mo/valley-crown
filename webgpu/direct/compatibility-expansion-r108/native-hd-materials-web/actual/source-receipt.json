@@ -1,0 +1,117 @@
+{
+  "actual_import": false,
+  "actual_raster": false,
+  "base_import_receipt_sha256": "fbea00d8c402d1be960fb46af7c4d6119125099127cf6751abb9e1dea8ac90c9",
+  "changed_source": {
+    "art/native-r106-cobblestone/SOURCE-CREDITS.md": {
+      "after": "83911ce85a30288113664ec352f92a7778441d49794eeaaa768697ec212d7a44",
+      "before": null
+    },
+    "art/native-r106-cobblestone/SOURCE-RECEIPT.json": {
+      "after": "3d70ac2423167e5df19d1faa98ae9680579947b5a99d5a24d55a3af0741f663d",
+      "before": null
+    },
+    "art/native-r106-cobblestone/cobblestone_floor_001_arm_2k.jpg.bin": {
+      "after": "933b01765a5eb4851ce00eec7d657e005a89a0e5d45ab562cac999f36b16875a",
+      "before": null
+    },
+    "art/native-r106-cobblestone/cobblestone_floor_001_diff_2k.jpg.bin": {
+      "after": "cb290db525b86cb9ce398fc42b5547ee79943b68fa2e35c9cf2c4ad3abd3f3bc",
+      "before": null
+    },
+    "art/native-r106-cobblestone/cobblestone_floor_001_nor_gl_2k.jpg.bin": {
+      "after": "f4a33714608a5ebf0895084a3821d64619f3e565f8840716177cd5be9655f50b",
+      "before": null
+    },
+    "art/native-r96-forest/R107-OFFICIAL-2K-ATLAS-PROVENANCE.json": {
+      "after": "12e1706861e12b6704cd93666804ebb90635fe90054a90569a72b7c3cf8b3e55",
+      "before": null
+    },
+    "art/native-r96-forest/beech-bark-high-source-mips.bin": {
+      "after": "f2ac7d7c8bf88037e5fc9d4a83cba48cba9a13abb52a854d7b3e00b5af9e90f6",
+      "before": null
+    },
+    "art/native-r96-forest/beech-leaf-rgba8-full-mips.bin": {
+      "after": "e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4",
+      "before": "cdfb60c2d2b755b8f47edccbef2b0428a09aa2f50905e70df654e3a31ba6212b"
+    },
+    "art/native-r96-forest/spruce-bark-high-source-mips.bin": {
+      "after": "6fa312dea908b5765ad1326e065f50cd7b88ed84ac46eb57aee2262a4852d687",
+      "before": null
+    },
+    "art/native-r96-forest/spruce-leaf-rgba8-full-mips.bin": {
+      "after": "c36d432be380836a5e84e6e557a28d5a6e95021fbc31f1b8642a4a195880a2b1",
+      "before": "6cfd2f9aa41d70aa3c3994455ba06f1eb9bdaac9a2b6a993c099bece1cf02a38"
+    },
+    "export_presets.cfg": {
+      "after": "51d53e981f0cdfa1e72b6aa55bd98896280793b6fc56008544e14c17bcd0777d",
+      "before": "ae2db159a98e54bdcd8eb4b0cd8a70abee131520a1cf86d010a494dc7a5a26d6"
+    },
+    "frontier_r102_private_civic_precinct.gd": {
+      "after": "fa473c3f98b67b10ae35feaac7b18a7487ae6522f46b27ea140b0ce8b454ede9",
+      "before": "4d5bfd7a049d5d5fb2af77bbc39bb47091558a603ae69c082ca008c1601b93d5"
+    },
+    "frontier_r106_native_cobblestone.gd": {
+      "after": "48803f7407e21b7de1440254d66cbef220d1378f3377752ae855c875f98ff5bb",
+      "before": null
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "dba2c501578a31d4edad0b22458b8993de99db8c926e0b7a1c2882d3ba59a1d1",
+      "before": "208864afa5e8e8e16f7587f0190f84d67ba1e75a93d8b14d9f4e0aa8847d09bb"
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "after": "36227ee1fcb41c8c8361b81aa90dd96b6161e7362c44b54aa4880d4ee61a0eb5",
+      "before": "b578a4aab16fa067c459fb9fa1e74066769f9d845aba0c65294b5558b309fb78"
+    },
+    "frontier_r78_native_detailed_keep.gd": {
+      "after": "94b6a10f569f6a61daed1074dea4d1eda278102ee1299c75c50427d887ede6a3",
+      "before": "24118de9a8fc10e6f7cc6bfb28bfd9390f12a00e414fd95e744ee90dd384d248"
+    },
+    "frontier_r82_native_architecture.gd": {
+      "after": "5952ce2548db4a7b634f1a416746b182bd03fd3b92f7b4ff97fea2687afb0f12",
+      "before": "1776fc492f9e047d90717e13757595456e16a92ce55291e9461ad007cfab3c16"
+    },
+    "frontier_r82_native_environment.gd": {
+      "after": "a0af705d7819b8129c764163891baadfd4cd63697b1dc79d0f8bbe64bc69d5c0",
+      "before": "df874128837a11cc39cb9bb4ed2179ca298420504a014f8c2160e74d9ab44ceb"
+    },
+    "frontier_r89_native_courtyard.gd": {
+      "after": "5a6877108743ceb83a828ad85423eac6315d0c72b4cdd50fb9471fba59c6ead9",
+      "before": "3148e47335addfdd068b082d605397626f4e86c23550b19a1211e11e057c9198"
+    },
+    "frontier_v14_civic_product_district_ground.gdshader": {
+      "after": "4771296b0bede9ca9403de4d00097dc6f29516bd75da5a3774213cad4bdb51db",
+      "before": "aca605978b8d3f40c7c73df29175b0980960fddcaa47c9737d4d986fed73f3db"
+    },
+    "frontier_v14_civic_product_ground.gdshader": {
+      "after": "092bda6edb18c5c6dca9c77e6a90fe3539934a875c5f29e80734f236141aa3d5",
+      "before": "d7bb174a2acfe073ccabc48b44e86fbdd09f76d69e5401557772efd71fd05ceb"
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "after": "e7601c459af25c83cb813ef71f360ab641a4db5c18aef99c504bb8e97407f09d",
+      "before": "6571f7366ce5e4ca351c7553ecaaa97c34654a4b2bb6ff0f24b6ad591f0792b1"
+    },
+    "project.godot": {
+      "after": "87a81314b8e847f375ed3b23ef12e910b58fce657e680474ea2dea98a845164d",
+      "before": "ce91a45a402f4efd007c9c52d4344e4f10530063df312beb478acf23c5c8cb87"
+    },
+    "ui/portraits/r104/SOURCE-CREDITS.md": {
+      "after": "92dc76b71de3bcaab8dd15bb4937f43cf044f7ca4e9e56c2f020a42edb7fe5a6",
+      "before": "aa5a4f926c89fb5e54a3b4304d0e9ddb5d995fc91fdab7c16d026ddd5fa395ff"
+    },
+    "ui/portraits/r104/SOURCE-RECEIPT.json": {
+      "after": "ee8c339ef07d7756e775ab8184d6f66cf50c46a382525ad974a9ea2c09721548",
+      "before": "2596537b0c370b44bb156985fc7301cd6ed2ffd13ed83a5e4936300d69c5926d"
+    },
+    "ui/portraits/r104/house.png": {
+      "after": "bce446013e6eb3ffff9e4787e799138b77425c45df3684b3dadee63145d8d8ac",
+      "before": "6513ab2e8ee152fe1ebeccded5488d80b245ed9b5bbc3d7535eaaeb2b49e2ff3"
+    }
+  },
+  "exact_full_hashes_sha256": "fb33e63f023adbf798fcbffd1a4a954fa2362cbbfa12571797a33647509c5544",
+  "exact_import_hashes_sha256": "f9e634f5194516c39f5779326568ba152d64d8d6a0dd75f36dc4989d145b8200",
+  "exact_source_hashes_sha256": "5404381f9a758ac39346439061d1b2a62bb6fbf5db8c60f41cf76892132d138c",
+  "public": false,
+  "schema": "vc-r108-hd-materials-private-source/1",
+  "source_count": 2228
+}

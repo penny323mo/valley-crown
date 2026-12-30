@@ -1,0 +1,69 @@
+{
+  "schema": "vc-r110-native-authored-thatch-overlay/1",
+  "source_only": true,
+  "base_architecture_sha256": "5952ce2548db4a7b634f1a416746b182bd03fd3b92f7b4ff97fea2687afb0f12",
+  "new_architecture_sha256": "d70d7717565a22bb5bd9926a1b090f7e1e1a22224c8f7b6d556d31ef2c24b4ae",
+  "base_export_preset_sha256": "51d53e981f0cdfa1e72b6aa55bd98896280793b6fc56008544e14c17bcd0777d",
+  "new_export_preset_sha256": "d78be23797085c0e74eea9fc89d828c78db44eddcab281cf7337edbf70ba99e2",
+  "changes": [
+    {
+      "source": "frontier_r82_native_architecture.gd",
+      "target": "frontier_r82_native_architecture.gd",
+      "old": "5952ce2548db4a7b634f1a416746b182bd03fd3b92f7b4ff97fea2687afb0f12",
+      "new": "d70d7717565a22bb5bd9926a1b090f7e1e1a22224c8f7b6d556d31ef2c24b4ae"
+    },
+    {
+      "source": "export_presets.cfg",
+      "target": "export_presets.cfg",
+      "old": "51d53e981f0cdfa1e72b6aa55bd98896280793b6fc56008544e14c17bcd0777d",
+      "new": "d78be23797085c0e74eea9fc89d828c78db44eddcab281cf7337edbf70ba99e2"
+    }
+  ],
+  "raw_additions": [
+    {
+      "source": "assets/thatch_roof_angled_diff_2k.jpg",
+      "target": "art/native-r110-thatch/thatch_roof_angled_diff_2k.jpg.bin",
+      "sha256": "dd544436986e9be6ae80996fbd132c67b38c81e8ed1b7c4384a961efe87460b7",
+      "bytes": 3225496
+    },
+    {
+      "source": "assets/thatch_roof_angled_nor_gl_2k.jpg",
+      "target": "art/native-r110-thatch/thatch_roof_angled_nor_gl_2k.jpg.bin",
+      "sha256": "e7b71772b830fb1a45f82cb796ace9233e5c331f4c3410aba142d8c69a8710e0",
+      "bytes": 5097746
+    },
+    {
+      "source": "assets/thatch_roof_angled_arm_2k.jpg",
+      "target": "art/native-r110-thatch/thatch_roof_angled_arm_2k.jpg.bin",
+      "sha256": "1d843bd2cf4476d1ae00c55a5d43a8a29a2dbc6e2215779bb51cee957f5893e7",
+      "bytes": 3201145
+    },
+    {
+      "source": "SOURCE-CREDITS.md",
+      "target": "art/native-r110-thatch/SOURCE-CREDITS.md",
+      "sha256": "37c392bf625fd4c94f800340ca7860a914cd229a7904e6cfdce1a5e72f6aa871",
+      "bytes": 408
+    },
+    {
+      "source": "roof-plan.json",
+      "target": "art/native-r110-thatch/SOURCE-RECEIPT.json",
+      "sha256": "b25776cc4a21845efa584f40ee90f2e3fc9c1c9de8bcd149ffa7b27d12fb2182",
+      "bytes": 12394
+    }
+  ],
+  "exact_native_source_plan_sha256": "b25776cc4a21845efa584f40ee90f2e3fc9c1c9de8bcd149ffa7b27d12fb2182",
+  "expected_native_rows": 8,
+  "expected_thatch": {
+    "node": "body_thatch",
+    "slot": 0,
+    "triangles": 284,
+    "diffuse_pixels": 2048,
+    "normal_pixels": 2048,
+    "arm_pixels": 2048,
+    "r110_actual_photographic_thatch_slot": true,
+    "r110_native_physical_tile_m": 0.54,
+    "target_repeat_per_m": 1.8518518518518516,
+    "normal_scale": 0.65
+  },
+  "quality_admission": "HOLD pending actual native binding and actual roof-direction/same-camera raster. Existing all-house-roles atomic semantics retained: if new role or any bands fail, original house materials remain. Original exact query/mesh/UV/index/transform/shadow never changed. Separate body_shingle slot0 held because material orientation/fit not established; not replaced with reed texture. No source rebuild, import, runtime, export, browser or push."
+}

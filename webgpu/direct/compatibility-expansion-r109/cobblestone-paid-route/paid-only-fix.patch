@@ -1,0 +1,84 @@
+--- frontier_r106_native_cobblestone.gd
++++ frontier_r106_native_cobblestone.gd
+@@ -15,6 +15,8 @@
+ var material:ShaderMaterial
+ var shader:Shader
+ var authority:Dictionary={}
++var prior_rows:Dictionary={}
++var prior_route:Dictionary={}
+ var model_id:=0
+ var last_frame:=-1
+ var attempted:=false
+@@ -26,7 +28,7 @@
+    if original.has(role) and material.get_shader_parameter(PARAM[role])==textures.get(role):
+     material.set_shader_parameter(PARAM[role],original[role])
+  material=null;shader=null
+- textures.clear();original.clear();authority.clear()
++ textures.clear();original.clear();authority.clear();prior_rows.clear();prior_route.clear()
+  model_id=0;last_frame=-1;attempted=false;reason=""
+ 
+ func _actual_current(v)->Dictionary:
+@@ -59,11 +61,35 @@
+ func _bind(v,g:Dictionary)->bool:
+  var m:=g.material as ShaderMaterial
+  if m==null or m.shader==null:return false
++ # Exact R51 paid-only path intentionally never loaded prior normal/ARM:
++ # terrain build(town_court=false,paid_court=true) and subsequent district
++ # mounts copy only non-null sampler values. Do not admit arbitrary missing
++ # textures or change the exact old diffuse/source/authority gate.
++ var terrain=v.terrain_art
++ if terrain==null or terrain.get_script().resource_path!="res://frontier_v15_civic_crossroads_product_terrain.gd":
++  reason="exact prior regional terrain source mismatch";return false
++ var base_textures:Dictionary={"diff":terrain.town_pavers,"normal":terrain.town_pavers_normal,"arm":terrain.town_pavers_arm}
++ var paid_enabled:bool=terrain.paid_court_enabled and m.get_shader_parameter("realm_paid_workcourt")==true
++ var no_town_court:bool=not terrain.town_court_ground_enabled and not bool(m.get_shader_parameter("realm_town_court"))
++ var exact_paid_only:bool=paid_enabled and no_town_court and base_textures.normal==null and base_textures.arm==null
++ prior_route={"source":terrain.get_script().resource_path,"actual_paid_court_enabled":paid_enabled,"actual_town_court_disabled":no_town_court,"native_base_aux_null":base_textures.normal==null and base_textures.arm==null,"exact_paid_only":exact_paid_only,"actual_shader_sha256":m.shader.code.sha256_text(),"active_district_contact":m.get_shader_parameter("district_contact_enabled")==true}
+  var old:Dictionary={}
++ prior_rows.clear()
+  for role:String in PARAM:
+-  var t:=m.get_shader_parameter(PARAM[role]) as Texture2D
+-  if t==null or t.get_width()!=512 or t.get_height()!=512 or t.resource_path!=OLD[role]:return false
+-  old[role]=t
++  var raw:Variant=m.get_shader_parameter(PARAM[role])
++  var t:=raw as Texture2D
++  var prior_path:String=t.resource_path if t!=null else ""
++  var prior_dims:Array=[t.get_width(),t.get_height()] if t!=null else []
++  var exact_512:bool=t!=null and prior_dims==[512,512] and prior_path==OLD[role] and t==base_textures[role]
++  var exact_absent:bool=role!="diff" and exact_paid_only and raw==null and base_textures[role]==null
++  prior_rows[role]={"uniform":PARAM[role],"actual_prior_null":raw==null,"actual_prior_path":prior_path,"actual_prior_dims":prior_dims,"actual_native_base_identity":raw==base_textures[role],"verified_original_512":exact_512,"verified_exact_paid_only_missing_aux":exact_absent}
++  if not exact_512 and not exact_absent:
++   reason="prior "+role+" is neither exact native original512 nor exact paid-only absent auxiliary";return false
++  old[role]=raw
++ # Paid-only route requires both old aux genuinely absent. Never mix an
++ # unusual partial binding with the known diffuse-only route.
++ if exact_paid_only and (old.normal!=null or old.arm!=null):
++  reason="paid-only auxiliary route not exactly absent";return false
+  var prior_authority:=_authority(m)
+  var prior_shader:=m.shader
+  # Only three visual texture uniforms. No mesh, transform, legal mask,
+@@ -74,6 +100,7 @@
+  for role:String in PARAM:valid=valid and m.get_shader_parameter(PARAM[role])==textures[role]
+  if not valid:
+   for role:String in PARAM:m.set_shader_parameter(PARAM[role],old[role])
++  reason="post-swap exact current material/authority guard failed; originals restored"
+   return false
+  material=m;shader=prior_shader;original=old;authority=prior_authority
+  return true
+@@ -95,7 +122,7 @@
+   if not _load(role):attempted=true;reason="exact original source load failed "+role
+   return
+  attempted=true
+- if not _bind(v,g):reason="exact prior 512 source identity, current material or authority mismatch"
++ if not _bind(v,g) and reason.is_empty():reason="exact prior 512 source identity, current material or authority mismatch"
+ 
+ func receipt(v)->Dictionary:
+  var g:=_actual_current(v)
+@@ -106,5 +133,5 @@
+    var t:=material.get_shader_parameter(PARAM[role]) as Texture2D
+    if t==null or t!=textures.get(role) or t.get_width()!=2048 or t.get_height()!=2048:
+     active=false;break
+-   rows[role]={"actual_uniform":PARAM[role],"actual_pixels":[2048,2048],"original_512_path":OLD[role],"source_sha256":PINS[role].sha}
+- return {"schema":"vc-r106-original-native-cobblestone-2k/1","actual_bound":active,"source":"Poly Haven Cobblestone Floor 001 CC0-1.0","actual_rows":rows if active else {},"same_material_shader_and_legal_masks":active,"old_512_source_preserved":true,"reason":reason,"loading_keys":textures.keys(),"actual_raster":false,"physical_phone":false}
++   rows[role]={"actual_uniform":PARAM[role],"actual_pixels":[2048,2048],"original_512_path":OLD[role] if prior_rows.get(role,{}).get("verified_original_512",false) else null,"actual_prior":prior_rows.get(role,{}),"source_sha256":PINS[role].sha}
++ return {"schema":"vc-r109-original-native-cobblestone-paid-route/1","actual_bound":active,"source":"Poly Haven Cobblestone Floor 001 CC0-1.0","actual_rows":rows if active else {},"same_material_shader_and_legal_masks":active,"actual_prior_uniforms":prior_rows.duplicate(true),"actual_prior_route":prior_route.duplicate(true),"actual_aux_bound":active,"actual_paid_only_aux_shader_sampling":false,"actual_effective_current_district_material":"2K diffuse; matching normal/ARM bound but existing paid-only shader does not sample them" if active else "", "old_512_source_preserved":true,"reason":reason,"loading_keys":textures.keys(),"actual_raster":false,"physical_phone":false}

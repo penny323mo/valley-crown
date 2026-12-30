@@ -1,0 +1,44 @@
+{
+  "schema": "vc-r114-authored-market-source-only/1",
+  "base": "R112 exact source, later R113 compose by 4 unique anchors, not copy old view",
+  "market_original_sha256": "00df468d820da5759c1b2b07a25bcb03834ae72e6fbf5fd24b4a30dcf684322f",
+  "market_rear_additive_sha256": "944f4ebd1d3e041cdb3af5d9868ae8d6c2005f80dbe41033414e1c0fcf8b9376",
+  "market_helper_sha256": "55d137e5a536e85cd1c59c427ec051c8c729b196345c2d00f887886862f04a67",
+  "hooks_sha256": "974a0ceeac707ebf405787f6efe5b3a2848dd98fa9ab806769e2096090c48fdf",
+  "asset_manifest": {
+    "bakers-awning-stall-CC0.json": {
+      "sha256": "d0319ef859d2d3196a2020042251ecc8061fc56e1faa03b63b6fb54612b381cf",
+      "bytes": 1586
+    },
+    "bakers-awning-stall-lod0-ASSET-CONVERSION-RECEIPT.json": {
+      "sha256": "33984cad5321a6df685a360ac1b4195c70d045f4e0b6f4bf04f766203c4e49dc",
+      "bytes": 3087
+    },
+    "cloth-merchants-stall-CC0.json": {
+      "sha256": "73bc555682fa06bf6ea0078ec685c2f1e72cb36692e640cda6fe881b5e3b2bef",
+      "bytes": 1510
+    },
+    "cloth-merchants-stall-lod0-ASSET-CONVERSION-RECEIPT.json": {
+      "sha256": "b11d0207208ac7641565d6d179aabded171d839aa5b63a3dff36b5dd47293104",
+      "bytes": 3086
+    },
+    "tevy-bakers-awning-stall-lod0-standard.glb": {
+      "sha256": "b57853d577b3cef1a48f156a9587b6a55520136fd1c04114bf64a49abe6c02f1",
+      "bytes": 448432
+    },
+    "tevy-cloth-merchants-stall-lod0-standard.glb": {
+      "sha256": "57cfbc763c3215f3fbaebc9f45f338aa42b590970d9aab490a22d4289ab7f942",
+      "bytes": 310780
+    },
+    "SOURCE-CREDITS.md": {
+      "sha256": "81c19f88f85f5e001511f123aaa45ae0041e593810dc688198dd9d08c2ac476c",
+      "bytes": 757
+    }
+  },
+  "approved_scope": "native paid market only, original 21-cell symmetric 5x3+3x5 profile expected source; no proof of actual runtime",
+  "hd_quality_ready": false,
+  "texture_hold": "original mixed baked atlas no independent material masks, source diffuse 1024, normal512, ORM256; broad retained rear/roof no replacement",
+  "status": "source+offline exact format conversion only, no import, runtime, export, push or deploy",
+  "readme_sha256": "032b7af10b30fc8c6aad2514c97c902b62786a2ffbc79986c0855f3840885fe2",
+  "offline_converter_sha256": "4021a1e68327d252d5a07b94b00f56f4696d61ba2d18a4172bc915423c424df3"
+}

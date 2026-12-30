@@ -1,0 +1,28 @@
+[
+  {
+    "role": "normal",
+    "source": "vc-r98-character-art-audit/brown_leather_nor_gl_2k.jpg",
+    "source_sha256": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+    "output": "brown-leather-normal-derived-1k.png",
+    "sha256": "d6952c93e58ca2b5e226f34e6bee61351bf93cf0a47ec2f8d07c45f35202d3b1",
+    "bytes": 1925295,
+    "size": [
+      1024,
+      1024
+    ],
+    "process": "exact existing official 2K map Lanczos downsample to 1K; renormalize tangent normal vectors, no GL sign change"
+  },
+  {
+    "role": "rough",
+    "source": "vc-r98-character-art-audit/brown_leather_rough_2k.jpg",
+    "source_sha256": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+    "output": "brown-leather-rough-derived-1k.png",
+    "sha256": "76974f412228745d78e23aff2ef62a979df2d38ebc5a9d0c66143bf1a5f99a9f",
+    "bytes": 1716924,
+    "size": [
+      1024,
+      1024
+    ],
+    "process": "exact existing official 2K map Lanczos downsample to 1K; linear data grayscale roughness, no contrast manipulation"
+  }
+]

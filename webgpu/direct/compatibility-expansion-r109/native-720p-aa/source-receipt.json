@@ -1,0 +1,41 @@
+{
+  "actual_browser": false,
+  "actual_engine_check_or_runtime": false,
+  "actual_gpu_msaa_samples": null,
+  "actual_prior_godot_export_html_sha256": "85eaedbeb8f0fb9fd2f853c8e8af55c5e4d080b52a98ddcb43f45c8dbc44993c",
+  "actual_raster": false,
+  "base_project": "/workspace/scratch/539b1a9434de/vc-r108-four-hd-materials-private-source/project",
+  "base_project_settings_sha256": "ce91a45a402f4efd007c9c52d4344e4f10530063df312beb478acf23c5c8cb87",
+  "browser_resize_policy": 2,
+  "browser_test_dpr": 1,
+  "configured_msaa_3d_enum": 1,
+  "exact_generated_js_anchors": {
+    "css_rect": "canvas.style.width=csw;canvas.style.height=csh",
+    "hidpi": "GodotDisplayScreen.hidpi?window.devicePixelRatio||1:1",
+    "real_backing": "width=Math.floor(window.innerWidth*scale);height=Math.floor(window.innerHeight*scale)",
+    "real_pointer": "const rw=canvas.width/rect.width;const rh=canvas.height/rect.height;const x=(evt.clientX-rect.x)*rw;const y=(evt.clientY-rect.y)*rh;return[x,y]",
+    "real_resize": "canvas.width=width;canvas.height=height",
+    "real_window_readback": "_godot_js_display_window_size_get(p_width,p_height){GodotRuntime.setHeapValue(p_width,GodotConfig.canvas.width,\"i32\");GodotRuntime.setHeapValue(p_height,GodotConfig.canvas.height,\"i32\")}",
+    "resize_policy_2": "const wantsFullWindow=GodotConfig.canvas_resize_policy===2"
+  },
+  "exact_prior_generated_engine_sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+  "intended_msaa_samples": 2,
+  "intended_real_browser_css_backing": [
+    1280,
+    720
+  ],
+  "logical_pointer_mapping_preserved": true,
+  "new_project_settings_sha256": "87a81314b8e847f375ed3b23ef12e910b58fce657e680474ea2dea98a845164d",
+  "official_docs": [
+    "https://docs.godotengine.org/en/4.6/tutorials/rendering/renderers.html",
+    "https://docs.godotengine.org/en/4.6/classes/class_projectsettings.html",
+    "https://docs.godotengine.org/en/4.6/tutorials/rendering/multiple_resolutions.html"
+  ],
+  "preserved_logical_reference": [
+    960,
+    540
+  ],
+  "public": false,
+  "schema": "vc-r109-native-720p-msaa-source-only/1",
+  "source_asset_changes": 0
+}

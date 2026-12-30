@@ -1,0 +1,308 @@
+{
+  "actual": {
+    "actual_bound_before_reset": {
+      "actual_authorized_aux_shader_enabled": true,
+      "actual_aux_bound": true,
+      "actual_bound": true,
+      "actual_effective_current_district_material": "original 2K diffuse/GL normal/ARM, matching aux sampling enabled only for existing current authorized stone pixels; raster unverified",
+      "actual_prior_route": {
+        "active_district_contact": true,
+        "actual_paid_court_enabled": true,
+        "actual_shader_sha256": "d7de2efd0233b43754741c7c28cde36613cac5831e4e9b6caaef9e65d91416e0",
+        "actual_town_court_disabled": true,
+        "exact_paid_only": true,
+        "native_base_aux_null": true,
+        "prior_pbr_flag": null,
+        "prior_pbr_flag_type": 0,
+        "prior_town_court_flag": null,
+        "prior_town_court_flag_type": 0,
+        "source": "res://frontier_v15_civic_crossroads_product_terrain.gd"
+      },
+      "actual_prior_uniforms": {
+        "arm": {
+          "actual_native_base_identity": true,
+          "actual_prior_dims": [],
+          "actual_prior_null": true,
+          "actual_prior_path": "",
+          "uniform": "town_pavers_arm",
+          "verified_exact_paid_only_missing_aux": true,
+          "verified_original_512": false
+        },
+        "diff": {
+          "actual_native_base_identity": true,
+          "actual_prior_dims": [
+            512,
+            512
+          ],
+          "actual_prior_null": false,
+          "actual_prior_path": "res://art/strongholds/forecourt/court_diff_512.res",
+          "uniform": "town_pavers",
+          "verified_exact_paid_only_missing_aux": false,
+          "verified_original_512": true
+        },
+        "normal": {
+          "actual_native_base_identity": true,
+          "actual_prior_dims": [],
+          "actual_prior_null": true,
+          "actual_prior_path": "",
+          "uniform": "town_pavers_normal",
+          "verified_exact_paid_only_missing_aux": true,
+          "verified_original_512": false
+        }
+      },
+      "actual_raster": false,
+      "actual_rows": {
+        "arm": {
+          "actual_pixels": [
+            2048,
+            2048
+          ],
+          "actual_prior": {
+            "actual_native_base_identity": true,
+            "actual_prior_dims": [],
+            "actual_prior_null": true,
+            "actual_prior_path": "",
+            "uniform": "town_pavers_arm",
+            "verified_exact_paid_only_missing_aux": true,
+            "verified_original_512": false
+          },
+          "actual_uniform": "town_pavers_arm",
+          "original_512_path": null,
+          "source_sha256": "933b01765a5eb4851ce00eec7d657e005a89a0e5d45ab562cac999f36b16875a"
+        },
+        "diff": {
+          "actual_pixels": [
+            2048,
+            2048
+          ],
+          "actual_prior": {
+            "actual_native_base_identity": true,
+            "actual_prior_dims": [
+              512,
+              512
+            ],
+            "actual_prior_null": false,
+            "actual_prior_path": "res://art/strongholds/forecourt/court_diff_512.res",
+            "uniform": "town_pavers",
+            "verified_exact_paid_only_missing_aux": false,
+            "verified_original_512": true
+          },
+          "actual_uniform": "town_pavers",
+          "original_512_path": "res://art/strongholds/forecourt/court_diff_512.res",
+          "source_sha256": "cb290db525b86cb9ce398fc42b5547ee79943b68fa2e35c9cf2c4ad3abd3f3bc"
+        },
+        "normal": {
+          "actual_pixels": [
+            2048,
+            2048
+          ],
+          "actual_prior": {
+            "actual_native_base_identity": true,
+            "actual_prior_dims": [],
+            "actual_prior_null": true,
+            "actual_prior_path": "",
+            "uniform": "town_pavers_normal",
+            "verified_exact_paid_only_missing_aux": true,
+            "verified_original_512": false
+          },
+          "actual_uniform": "town_pavers_normal",
+          "original_512_path": null,
+          "source_sha256": "f4a33714608a5ebf0895084a3821d64619f3e565f8840716177cd5be9655f50b"
+        }
+      },
+      "loading_keys": [
+        "diff",
+        "normal",
+        "arm"
+      ],
+      "old_512_source_preserved": true,
+      "physical_phone": false,
+      "reason": "",
+      "same_material_shader_and_legal_masks": true,
+      "schema": "vc-r111-original-native-cobblestone-authorized-pbr/1",
+      "shader_source_sha256": "d7de2efd0233b43754741c7c28cde36613cac5831e4e9b6caaef9e65d91416e0",
+      "source": "Poly Haven Cobblestone Floor 001 CC0-1.0"
+    },
+    "actual_court": {
+      "actual_current_retired_paving": [
+        {
+          "actual_earth_atlas_samples": 342,
+          "actual_existing_gate_stone_pixels": 2048,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 0
+        },
+        {
+          "actual_earth_atlas_samples": 334,
+          "actual_existing_gate_stone_pixels": 2048,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 1
+        }
+      ],
+      "actual_raster_verified": false,
+      "error": "",
+      "native_model_changed": false,
+      "phone_verified": false,
+      "schema": "vc-r89-native-organic-courtyard/1"
+    },
+    "actual_environment": {
+      "actual_active_grove_count": 1,
+      "actual_bark_source_dimensions": {
+        "beech": [
+          1024,
+          2048
+        ],
+        "spruce": [
+          512,
+          2048
+        ]
+      },
+      "actual_current_groves": [
+        {
+          "actual_2k_surface_texture_groups": {
+            "actual_all_bound": true,
+            "bark_groups": {
+              "beech": 1,
+              "spruce": 2
+            },
+            "leaf_groups": {
+              "beech": 2,
+              "spruce": 1
+            }
+          },
+          "id": 1,
+          "source_color_grade_alpha_preserved": true,
+          "species": [
+            "beech",
+            "beech",
+            "beech",
+            "beech",
+            "spruce"
+          ],
+          "surface_count": 6,
+          "trees": 5,
+          "triangles": 37114
+        }
+      ],
+      "actual_hd_bark_mip_textures_bound": true,
+      "actual_leaf_mip_textures_bound": true,
+      "actual_leaf_source_dimensions": {
+        "beech": 2048,
+        "spruce": 2048
+      },
+      "actual_normal_maps_bound": true,
+      "actual_prior_native_photo_groves": [
+        {
+          "actual_existing_native_photo_mesh": true,
+          "id": 4
+        }
+      ],
+      "actual_raster_verified": false,
+      "authored_forest_profile": "vc-r107-native-official-2k-lush-woodland/1",
+      "forest_error": "",
+      "forest_quality_hold": "r107_official_2k_mapped_lush_woodland_private_pending_real_raster",
+      "ground_boundary_profile": "vc-r101-continuous-broad-legal-decor/1",
+      "ground_composition_profile": "vc-r98-coherent-native-landscape/1",
+      "ground_error": "",
+      "ground_material_profile": "vc-r95-original-photo-relief-2k/1",
+      "leaf_alpha_cutoff": 0.36,
+      "max_current_installed_groves": 2,
+      "native_authored_forest_admitted": false,
+      "native_authored_forest_pilot_enabled": true,
+      "normal_source_pixels": [
+        2048,
+        2048
+      ],
+      "normal_source_sha256": [
+        "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+      ],
+      "phone_verified": false,
+      "schema": "vc-r82-native-environment/1"
+    },
+    "actual_native_method_only": true,
+    "actual_raster": false,
+    "actual_reset_complete": true,
+    "failures": [],
+    "final_helper": {
+      "actual_authorized_aux_shader_enabled": false,
+      "actual_aux_bound": false,
+      "actual_bound": false,
+      "actual_effective_current_district_material": "",
+      "actual_prior_route": {},
+      "actual_prior_uniforms": {},
+      "actual_raster": false,
+      "actual_rows": {},
+      "loading_keys": [],
+      "old_512_source_preserved": true,
+      "physical_phone": false,
+      "reason": "",
+      "same_material_shader_and_legal_masks": false,
+      "schema": "vc-r111-original-native-cobblestone-authorized-pbr/1",
+      "shader_source_sha256": "",
+      "source": "Poly Haven Cobblestone Floor 001 CC0-1.0"
+    },
+    "pass": true,
+    "physical_phone": false,
+    "prior_observed": {
+      "actual_shader_sha256": "d7de2efd0233b43754741c7c28cde36613cac5831e4e9b6caaef9e65d91416e0",
+      "arm_null": true,
+      "base_arm_null": true,
+      "base_normal_null": true,
+      "base_paid": true,
+      "base_town_court": false,
+      "diff_path": "res://art/strongholds/forecourt/court_diff_512.res",
+      "diff_pixels": 512,
+      "normal_null": true,
+      "previous_pbr_flag": null,
+      "previous_pbr_flag_type": 0,
+      "previous_town_court_flag": null,
+      "previous_town_court_flag_type": 0
+    },
+    "proof_scope": "A plus B authorized shader enabled",
+    "public": false,
+    "restored_pbr_flag": {
+      "type": 0,
+      "value": null
+    },
+    "schema": "vc-r111-native-cobble-paid-route-proof/1"
+  },
+  "actual_check_exit": 0,
+  "actual_check_log_file": "check-external.log",
+  "actual_check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_import_receipt_sha256": "e1a768739266ed6bdd3a7f3f92766a7907d3e7779a3fc83b72cc73635f5051b6",
+  "actual_log_marker": "R111_NATIVE_COBBLE_PAID_PROOF",
+  "actual_native_engine": "Godot Engine v4.6.3.stable.official.7d41c59c4",
+  "actual_native_exit": 0,
+  "actual_native_run": true,
+  "actual_project_bytes_unchanged": true,
+  "actual_project_files": 2992,
+  "actual_project_manifest_sha256": "44ed18a9a2cc011982e7cf3d056ca2ebd0d1b9cbbfa0d4c05b510d0ca3727ff8",
+  "actual_raster": false,
+  "browser": false,
+  "fixture_path": "vc-r111-prep/cobblestone-null-default/proof_r111_native_cobble_paid.gd",
+  "fixture_sha256": "8fbe25b3f37f076ab2d2547579f1a89ce4cb9e056994a66d01075c480e91baf1",
+  "full_integrated_pass": false,
+  "phone": false,
+  "public": false,
+  "raw_native_log_file": "actual-native.log",
+  "raw_native_log_sha256": "2ac9e934e20906953b3f15a1cba5e78db171276836c60feaf96785333615dca7",
+  "schema": "vc-r111-native-paver-proof-receipt/1",
+  "source_receipt_sha256": "08859753a86070bd7fe2d667375326b8f02e46b04a2a1d6d976356df57d5e165",
+  "target_import_export_engine": "Godot Engine v4.6.3.stable.official.7d41c59c4"
+}

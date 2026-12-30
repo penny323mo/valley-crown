@@ -1,0 +1,437 @@
+{
+  "schema": "vc-r102-static-manifest-layout-audit/1",
+  "source_only": true,
+  "actual_runtime": false,
+  "old_manifest_sha256": "f409c27601949bf32303b4f949947f8433d7c911fa90f45a8225add3743b3557",
+  "new_manifest_sha256": "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2",
+  "old_neutral_nodes": 48,
+  "new_neutral_nodes": 49,
+  "old_flag_resource_totals": [
+    [
+      50,
+      50,
+      20
+    ],
+    [
+      230,
+      260,
+      85
+    ],
+    [
+      230,
+      260,
+      85
+    ],
+    [
+      230,
+      260,
+      85
+    ],
+    [
+      230,
+      260,
+      85
+    ],
+    [
+      230,
+      260,
+      85
+    ],
+    [
+      230,
+      260,
+      85
+    ]
+  ],
+  "new_flag_resource_totals": [
+    [
+      230,
+      260,
+      85
+    ],
+    [
+      230,
+      260,
+      85
+    ],
+    [
+      230,
+      260,
+      85
+    ],
+    [
+      230,
+      260,
+      85
+    ],
+    [
+      230,
+      260,
+      85
+    ],
+    [
+      230,
+      260,
+      85
+    ],
+    [
+      230,
+      260,
+      85
+    ]
+  ],
+  "home_stock_totals_each_seat": [
+    660,
+    840,
+    240
+  ],
+  "new_center_stock": {
+    "amount": 65,
+    "cell": [
+      0,
+      -21
+    ],
+    "flag": 0,
+    "kind": 2,
+    "radius": 1
+  },
+  "extra_mask_cells": [
+    [
+      -1,
+      -21
+    ],
+    [
+      -1,
+      -20
+    ],
+    [
+      0,
+      -22
+    ],
+    [
+      0,
+      -21
+    ],
+    [
+      0,
+      -20
+    ],
+    [
+      1,
+      -22
+    ],
+    [
+      1,
+      -21
+    ]
+  ],
+  "candidate_static_path_note": "Python source-derived hex BFS from immutable manifest; not an actual Godot run or gameplay result. Existing all 18 authored route paths, all 42 shortest flag paths and all 288 old neutral stock nearest contacts unchanged in this static audit.",
+  "seats": [
+    {
+      "seat": 0,
+      "team": 0,
+      "entry": [
+        45,
+        -115
+      ],
+      "direct_route_steps": [
+        46,
+        65,
+        70
+      ],
+      "flag_ids": [
+        2,
+        1,
+        3
+      ],
+      "old_route_target_total": [
+        690,
+        780,
+        255
+      ],
+      "new_route_target_total": [
+        690,
+        780,
+        255
+      ],
+      "old_shortest_flag_steps": [
+        115,
+        65,
+        45,
+        70,
+        160,
+        205,
+        250
+      ],
+      "new_shortest_flag_steps": [
+        115,
+        65,
+        45,
+        70,
+        160,
+        205,
+        250
+      ],
+      "new_extra_iron_nearest_contact_steps": 92,
+      "home_cells": 3279,
+      "walkable_home_cells_reached": 3065,
+      "post_six_yard_home_cells_reached": 2699,
+      "six_yard_cells": 366
+    },
+    {
+      "seat": 1,
+      "team": 0,
+      "entry": [
+        45,
+        -25
+      ],
+      "direct_route_steps": [
+        46,
+        65,
+        70
+      ],
+      "flag_ids": [
+        0,
+        3,
+        4
+      ],
+      "old_route_target_total": [
+        510,
+        570,
+        190
+      ],
+      "new_route_target_total": [
+        690,
+        780,
+        255
+      ],
+      "old_shortest_flag_steps": [
+        45,
+        155,
+        110,
+        65,
+        70,
+        115,
+        160
+      ],
+      "new_shortest_flag_steps": [
+        45,
+        155,
+        110,
+        65,
+        70,
+        115,
+        160
+      ],
+      "new_extra_iron_nearest_contact_steps": 43,
+      "home_cells": 3279,
+      "walkable_home_cells_reached": 3065,
+      "post_six_yard_home_cells_reached": 2699,
+      "six_yard_cells": 366
+    },
+    {
+      "seat": 2,
+      "team": 0,
+      "entry": [
+        45,
+        65
+      ],
+      "direct_route_steps": [
+        46,
+        65,
+        70
+      ],
+      "flag_ids": [
+        5,
+        4,
+        6
+      ],
+      "old_route_target_total": [
+        690,
+        780,
+        255
+      ],
+      "new_route_target_total": [
+        690,
+        780,
+        255
+      ],
+      "old_shortest_flag_steps": [
+        110,
+        245,
+        200,
+        155,
+        65,
+        45,
+        70
+      ],
+      "new_shortest_flag_steps": [
+        110,
+        245,
+        200,
+        155,
+        65,
+        45,
+        70
+      ],
+      "new_extra_iron_nearest_contact_steps": 129,
+      "home_cells": 3279,
+      "walkable_home_cells_reached": 3065,
+      "post_six_yard_home_cells_reached": 2699,
+      "six_yard_cells": 366
+    },
+    {
+      "seat": 3,
+      "team": 1,
+      "entry": [
+        -45,
+        -70
+      ],
+      "direct_route_steps": [
+        46,
+        65,
+        70
+      ],
+      "flag_ids": [
+        2,
+        1,
+        3
+      ],
+      "old_route_target_total": [
+        690,
+        780,
+        255
+      ],
+      "new_route_target_total": [
+        690,
+        780,
+        255
+      ],
+      "old_shortest_flag_steps": [
+        115,
+        65,
+        45,
+        70,
+        160,
+        205,
+        250
+      ],
+      "new_shortest_flag_steps": [
+        115,
+        65,
+        45,
+        70,
+        160,
+        205,
+        250
+      ],
+      "new_extra_iron_nearest_contact_steps": 92,
+      "home_cells": 3279,
+      "walkable_home_cells_reached": 3065,
+      "post_six_yard_home_cells_reached": 2699,
+      "six_yard_cells": 366
+    },
+    {
+      "seat": 4,
+      "team": 1,
+      "entry": [
+        -45,
+        20
+      ],
+      "direct_route_steps": [
+        46,
+        65,
+        70
+      ],
+      "flag_ids": [
+        0,
+        3,
+        4
+      ],
+      "old_route_target_total": [
+        510,
+        570,
+        190
+      ],
+      "new_route_target_total": [
+        690,
+        780,
+        255
+      ],
+      "old_shortest_flag_steps": [
+        45,
+        155,
+        110,
+        65,
+        70,
+        115,
+        160
+      ],
+      "new_shortest_flag_steps": [
+        45,
+        155,
+        110,
+        65,
+        70,
+        115,
+        160
+      ],
+      "new_extra_iron_nearest_contact_steps": 43,
+      "home_cells": 3279,
+      "walkable_home_cells_reached": 3065,
+      "post_six_yard_home_cells_reached": 2699,
+      "six_yard_cells": 366
+    },
+    {
+      "seat": 5,
+      "team": 1,
+      "entry": [
+        -45,
+        110
+      ],
+      "direct_route_steps": [
+        46,
+        65,
+        70
+      ],
+      "flag_ids": [
+        5,
+        4,
+        6
+      ],
+      "old_route_target_total": [
+        690,
+        780,
+        255
+      ],
+      "new_route_target_total": [
+        690,
+        780,
+        255
+      ],
+      "old_shortest_flag_steps": [
+        110,
+        245,
+        200,
+        155,
+        65,
+        45,
+        70
+      ],
+      "new_shortest_flag_steps": [
+        110,
+        245,
+        200,
+        155,
+        65,
+        45,
+        70
+      ],
+      "new_extra_iron_nearest_contact_steps": 129,
+      "home_cells": 3279,
+      "walkable_home_cells_reached": 3065,
+      "post_six_yard_home_cells_reached": 2699,
+      "six_yard_cells": 366
+    }
+  ]
+}

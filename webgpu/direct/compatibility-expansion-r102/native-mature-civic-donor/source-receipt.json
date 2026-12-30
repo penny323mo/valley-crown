@@ -1,0 +1,59 @@
+{
+  "schema": "vc-r102-native-civic-source-plan/1",
+  "source_only": true,
+  "source_licensed": "CC0-1.0 official Tevy",
+  "actual_source_geometry": true,
+  "actual_native_occupied_cells": false,
+  "raster": false,
+  "browser": false,
+  "engine_import": false,
+  "public_push": false,
+  "source_denial_innerscene_excluded": "1d7c3e651aa59cc9897044a7ee4aae04dabedd62a335952aa6861629d36fe51c",
+  "source_input_pins": {
+    "tevy-medieval-tavern-v1-lod0.glb": "eacbbf1f97fcd8111c21b5fca435f688729f4ae4ecedb7d625a4d8c7d3e01b67",
+    "tevy-round-tower-v2-lod0.glb": "b4be06fde4e3eb458cf7008ab9bb7bd81314f8405cdf9fe6a99a74cfdb1e6ea3",
+    "tevy-models.json": "0155e23379bd690e3556eb0c1b57eac0b3984300d85d15e1fa1376b5f256447c"
+  },
+  "files": {
+    "README.md": {
+      "bytes": 5159,
+      "sha256": "1ee2fea2c96737f1419db6f0e0515ffb3f28dfebeed10114f7613dc8c3059eb0"
+    },
+    "audit_layout.py": {
+      "bytes": 3857,
+      "sha256": "c28ed4236af7aa1a01ba4419bb5b2f83257810ba1d890e05b0723e3ee50ec151"
+    },
+    "layout-audit.json": {
+      "bytes": 13812,
+      "sha256": "da40f1ab376b9e8f8b48d8d6fd1bd3454feb6449cf1189de57359a247f538abc"
+    },
+    "convert-civic.mjs": {
+      "bytes": 9122,
+      "sha256": "43cce27cf3baae04420b8c192c9c69642e0ca431217e72833920c54839ec1f54"
+    },
+    "art/native-r102-civic/medieval-tavern-ASSET-CONVERSION-RECEIPT.json": {
+      "bytes": 22102,
+      "sha256": "70abf44e6cacd9e9c931c3d1a254257fdf91567832825c3b1787a10e33ae2ace"
+    },
+    "art/native-r102-civic/medieval-tavern-CC0.json": {
+      "bytes": 1758,
+      "sha256": "34b864dcb3aaf5cc8327ae18697393e7cba49dfad2a748962e613e6e0444cd46"
+    },
+    "art/native-r102-civic/round-tower-ASSET-CONVERSION-RECEIPT.json": {
+      "bytes": 13489,
+      "sha256": "79f4ba53e8dcd7e0b215889e22464f5ebb76b75da7f8711674a92559a7a2125f"
+    },
+    "art/native-r102-civic/round-tower-CC0.json": {
+      "bytes": 1705,
+      "sha256": "55c26bfbd7614893d879f11206801f56c206ce61c79fb4b6abae1e83a770cd40"
+    },
+    "art/native-r102-civic/tevy-medieval-tavern-lod0-standard.glb": {
+      "bytes": 3427636,
+      "sha256": "de6b1816a8d3fef08d70024cc4421477087337203a67b8be4fc842ff8730d17b"
+    },
+    "art/native-r102-civic/tevy-round-tower-lod0-standard.glb": {
+      "bytes": 4181272,
+      "sha256": "6ec2e9661d907e3c1a157b566c1862fa397c2eff1511e185ae03c75cfb9335fc"
+    }
+  }
+}

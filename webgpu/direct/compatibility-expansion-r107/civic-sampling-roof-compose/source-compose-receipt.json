@@ -1,0 +1,70 @@
+{
+  "actual_compile_runtime_raster": false,
+  "exact_roof_overlay_reproduced_source_helper": true,
+  "materialize_command": "/workspace/scratch/539b1a9434de/vc-r106-prep/high-resolution-material-audit/materialize_wood012.py --out <fresh-candidate-project>/art/native-r106-shingle",
+  "materialize_script_sha256": "47fd07120c1e5e22a5be5005f2776c6c1edd32f94669fd03e4e8821a8886f784",
+  "merged_helper_sha256": "3fcacbb4a5ceac1fac470910e1a2492379b7c500ac4422576470fffa3e7b90ca",
+  "new_asset_materialization_required": true,
+  "patches": {
+    "export_presets.cfg": {
+      "new_sha256": "6a927bbe76b5c0b50308a40bcc688e14a5bd03391236c69280832984ffd205c0",
+      "old_sha256": "b0a4cd89211d38b38503e5b1ce0137e3b5f2f69ce27d21a9f006fe0694abfac1"
+    },
+    "frontier_r102_private_civic_precinct.gd": {
+      "new_sha256": "3fcacbb4a5ceac1fac470910e1a2492379b7c500ac4422576470fffa3e7b90ca",
+      "old_sha256": "4d5bfd7a049d5d5fb2af77bbc39bb47091558a603ae69c082ca008c1601b93d5"
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "new_sha256": "36227ee1fcb41c8c8361b81aa90dd96b6161e7362c44b54aa4880d4ee61a0eb5",
+      "old_sha256": "b578a4aab16fa067c459fb9fa1e74066769f9d845aba0c65294b5558b309fb78"
+    },
+    "frontier_r82_native_environment.gd": {
+      "new_sha256": "01eed59510f6ff414a21f72ae831b4f86bce3d457bad39ad7e7d33dc0b072c42",
+      "old_sha256": "df874128837a11cc39cb9bb4ed2179ca298420504a014f8c2160e74d9ab44ceb"
+    },
+    "frontier_r89_native_courtyard.gd": {
+      "new_sha256": "5a6877108743ceb83a828ad85423eac6315d0c72b4cdd50fb9471fba59c6ead9",
+      "old_sha256": "3148e47335addfdd068b082d605397626f4e86c23550b19a1211e11e057c9198"
+    },
+    "frontier_v14_civic_product_district_ground.gdshader": {
+      "new_sha256": "4771296b0bede9ca9403de4d00097dc6f29516bd75da5a3774213cad4bdb51db",
+      "old_sha256": "aca605978b8d3f40c7c73df29175b0980960fddcaa47c9737d4d986fed73f3db"
+    },
+    "frontier_v14_civic_product_ground.gdshader": {
+      "new_sha256": "092bda6edb18c5c6dca9c77e6a90fe3539934a875c5f29e80734f236141aa3d5",
+      "old_sha256": "d7bb174a2acfe073ccabc48b44e86fbdd09f76d69e5401557772efd71fd05ceb"
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "new_sha256": "e7601c459af25c83cb813ef71f360ab641a4db5c18aef99c504bb8e97407f09d",
+      "old_sha256": "6571f7366ce5e4ca351c7553ecaaa97c34654a4b2bb6ff0f24b6ad591f0792b1"
+    }
+  },
+  "public": false,
+  "roof_helper_sha256": "23aeb30c42e8819b84ec5846ce9316196aea1b3b27ae2085a2c0a7cc87fe606b",
+  "roof_overlay_sha256": "9a10da0182b83608094c40aff7082f55a79151e7285af5bf2f5f997f6a9a48de",
+  "roof_raw_assets_pins": {
+    "shingle_arm": {
+      "bytes": 6518541,
+      "file": "WoodSiding012_2K-JPG_ARM_2K.png.bin",
+      "sha": "a4e7d7b682eb12f7daf4ae25298d471d97b11b1cb90a336c749055879952553e",
+      "size": 2048
+    },
+    "shingle_diff": {
+      "bytes": 4437524,
+      "file": "WoodSiding012_2K-JPG_Color.jpg.bin",
+      "sha": "393a45ea5048dfa3812482c6f65004713485ae7fc8f78dd1afffacb492402bf1",
+      "size": 2048
+    },
+    "shingle_normal": {
+      "bytes": 8035989,
+      "file": "WoodSiding012_2K-JPG_NormalGL.jpg.bin",
+      "sha": "0649be06406cd8c9b9bce048a3456569a510681afbca2b19dca1122f9aa0d01d",
+      "size": 2048
+    }
+  },
+  "roof_source_receipt_sha256": "7aa261975a1df042eacf1fbbf583498b21c373ac98a9ab9e803dddd2ae40303d",
+  "sampling_source_receipt_sha256": "2235cf231ce2ef246d2430f4f7d5b85c8f74e84e0d3902ed4069b670f9c93810",
+  "schema": "vc-r107-civic-sampling-roof-exact-source-compose/1",
+  "source_art_scope": "true authored procedural CC0 source 2K roof color, matching NormalGL and exact ARM (AO,Rough,0), not scan claim",
+  "source_zip_sha256": "225b16078c8f0682b15d720abf7164463115da3ad7f7bbf67fcf02bd31c94cef"
+}

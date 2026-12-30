@@ -1,0 +1,65 @@
+{
+  "schema": "vc-r109-four-r106-actual-native-model-proof/1",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "source_receipt_sha256": "ce5d7404895dd87ecd96237ab65a4feefaf4239e24abfb8940b7bc03d2d9dafb",
+  "source_manifest_sha256": "eaf24208db51c2cd7b4f2be4d84d923caa4fc10b4b0a07890772de02afff3f90",
+  "source_count": 56,
+  "logical_source_bytes": 570284,
+  "candidate_unchanged_source": true,
+  "base_prechecked_exact_copy": true,
+  "base_postcheck_available_source_count": 56,
+  "base_postcheck_unavailable_source_count": 0,
+  "actual_check_exit": 0,
+  "actual_native_exit": 0,
+  "actual_proof": {
+    "actual_after_ticks": {
+      "bank": [
+        147,
+        83,
+        118
+      ],
+      "native_tick": 763,
+      "research": 1,
+      "same_payload": true,
+      "ticks": 127
+    },
+    "actual_source": {
+      "actual_research": {
+        "branch": "infantry",
+        "facility": 0,
+        "ready_tick": 761,
+        "tier": 1
+      },
+      "bank": [
+        107,
+        67,
+        94
+      ],
+      "crop": 78,
+      "crop_delivered": 0,
+      "sites": 2,
+      "tick": 636,
+      "traffic_states": 27,
+      "worker": {
+        "cargo": 8,
+        "farm_contact": "(64, 8)",
+        "job": 78,
+        "phase": "deliver"
+      }
+    },
+    "actual_web": false,
+    "ai_restored": false,
+    "checkpoint_bytes": 256243,
+    "checkpoint_sha256": "74420485c4d7c720dffce73af2942cd975a39ee485f3eae1c99c288bdd8e98bd",
+    "failures": [],
+    "fixture_grants": false,
+    "fog_restored": false,
+    "local_slot": false,
+    "pass": true,
+    "schema": "vc-r106-native-model-checkpoint-proof/1"
+  },
+  "raw_log_sha256": "2a82bf81d9f74e244e17d8b7795565008c56b844f9e7b32c69a3f5dec5a8c07e",
+  "actual_runtime_runs": 1,
+  "original_source_mutated_by_this_task": false,
+  "session_or_save_ui_qualified": false
+}

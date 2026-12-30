@@ -1,0 +1,964 @@
+{
+  "actual": {
+    "actual_architecture": {
+      "actual_raster_verified": false,
+      "current_onscreen_castle_roles": [
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+          "estimated_logical_photo_tile_pixels_after": 51.6909885925384,
+          "estimated_logical_photo_tile_pixels_before": 10.3381977185077,
+          "native_uv_repeats_after": 0.884376309275783,
+          "native_uv_repeats_before": 4.42188154637892,
+          "node": "body_dressed",
+          "normal_pixels": 1024,
+          "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+          "old_diffuse_pixels": 256,
+          "r93_actual_material_uv_scale_verified": true,
+          "role": "dressed_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 6702,
+          "uv_scale": [
+            0.200000002980232,
+            0.200000002980232
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "estimated_logical_photo_tile_pixels_after": 28.6854368919933,
+          "estimated_logical_photo_tile_pixels_before": 5.1633786405588,
+          "native_uv_repeats_after": 1.59364090867465,
+          "native_uv_repeats_before": 8.85356060374808,
+          "node": "body_wood",
+          "normal_pixels": 1024,
+          "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+          "old_diffuse_pixels": 128,
+          "r93_actual_material_uv_scale_verified": true,
+          "role": "wood_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 48,
+          "uv_scale": [
+            0.180000007152557,
+            0.180000007152557
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "estimated_logical_photo_tile_pixels_after": 28.6861634159361,
+          "estimated_logical_photo_tile_pixels_before": 5.1635094148685,
+          "native_uv_repeats_after": 1.59360054711568,
+          "native_uv_repeats_before": 8.85333637286491,
+          "node": "portcullis_wood",
+          "normal_pixels": 1024,
+          "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+          "old_diffuse_pixels": 128,
+          "r93_actual_material_uv_scale_verified": true,
+          "role": "wood_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 180,
+          "uv_scale": [
+            0.180000007152557,
+            0.180000007152557
+          ]
+        }
+      ],
+      "current_onscreen_errors": [],
+      "current_onscreen_paid_halls": [],
+      "loaded_exact_maps": [
+        "dressed_diff",
+        "dressed_normal",
+        "dressed_arm",
+        "timber_diff",
+        "timber_normal",
+        "timber_arm"
+      ],
+      "phone_verified": false,
+      "schema": "vc-r82-native-architecture-material/1",
+      "source_errors": {}
+    },
+    "actual_atomic_mount_frames": [
+      34,
+      47
+    ],
+    "actual_bound_before_reset": {
+      "actual_authorized_aux_shader_enabled": true,
+      "actual_aux_bound": true,
+      "actual_bound": true,
+      "actual_effective_current_district_material": "original 2K diffuse/GL normal/ARM, matching aux sampling enabled only for existing current authorized stone pixels; raster unverified",
+      "actual_prior_route": {
+        "active_district_contact": true,
+        "actual_paid_court_enabled": true,
+        "actual_shader_sha256": "d7de2efd0233b43754741c7c28cde36613cac5831e4e9b6caaef9e65d91416e0",
+        "actual_town_court_disabled": true,
+        "exact_paid_only": true,
+        "native_base_aux_null": true,
+        "prior_pbr_flag": null,
+        "prior_pbr_flag_type": 0,
+        "prior_town_court_flag": null,
+        "prior_town_court_flag_type": 0,
+        "source": "res://frontier_v15_civic_crossroads_product_terrain.gd"
+      },
+      "actual_prior_uniforms": {
+        "arm": {
+          "actual_native_base_identity": true,
+          "actual_prior_dims": [],
+          "actual_prior_null": true,
+          "actual_prior_path": "",
+          "uniform": "town_pavers_arm",
+          "verified_exact_paid_only_missing_aux": true,
+          "verified_original_512": false
+        },
+        "diff": {
+          "actual_native_base_identity": true,
+          "actual_prior_dims": [
+            512,
+            512
+          ],
+          "actual_prior_null": false,
+          "actual_prior_path": "res://art/strongholds/forecourt/court_diff_512.res",
+          "uniform": "town_pavers",
+          "verified_exact_paid_only_missing_aux": false,
+          "verified_original_512": true
+        },
+        "normal": {
+          "actual_native_base_identity": true,
+          "actual_prior_dims": [],
+          "actual_prior_null": true,
+          "actual_prior_path": "",
+          "uniform": "town_pavers_normal",
+          "verified_exact_paid_only_missing_aux": true,
+          "verified_original_512": false
+        }
+      },
+      "actual_raster": false,
+      "actual_rows": {
+        "arm": {
+          "actual_pixels": [
+            2048,
+            2048
+          ],
+          "actual_prior": {
+            "actual_native_base_identity": true,
+            "actual_prior_dims": [],
+            "actual_prior_null": true,
+            "actual_prior_path": "",
+            "uniform": "town_pavers_arm",
+            "verified_exact_paid_only_missing_aux": true,
+            "verified_original_512": false
+          },
+          "actual_uniform": "town_pavers_arm",
+          "original_512_path": null,
+          "source_sha256": "933b01765a5eb4851ce00eec7d657e005a89a0e5d45ab562cac999f36b16875a"
+        },
+        "diff": {
+          "actual_pixels": [
+            2048,
+            2048
+          ],
+          "actual_prior": {
+            "actual_native_base_identity": true,
+            "actual_prior_dims": [
+              512,
+              512
+            ],
+            "actual_prior_null": false,
+            "actual_prior_path": "res://art/strongholds/forecourt/court_diff_512.res",
+            "uniform": "town_pavers",
+            "verified_exact_paid_only_missing_aux": false,
+            "verified_original_512": true
+          },
+          "actual_uniform": "town_pavers",
+          "original_512_path": "res://art/strongholds/forecourt/court_diff_512.res",
+          "source_sha256": "cb290db525b86cb9ce398fc42b5547ee79943b68fa2e35c9cf2c4ad3abd3f3bc"
+        },
+        "normal": {
+          "actual_pixels": [
+            2048,
+            2048
+          ],
+          "actual_prior": {
+            "actual_native_base_identity": true,
+            "actual_prior_dims": [],
+            "actual_prior_null": true,
+            "actual_prior_path": "",
+            "uniform": "town_pavers_normal",
+            "verified_exact_paid_only_missing_aux": true,
+            "verified_original_512": false
+          },
+          "actual_uniform": "town_pavers_normal",
+          "original_512_path": null,
+          "source_sha256": "f4a33714608a5ebf0895084a3821d64619f3e565f8840716177cd5be9655f50b"
+        }
+      },
+      "loading_keys": [
+        "diff",
+        "normal",
+        "arm"
+      ],
+      "old_512_source_preserved": true,
+      "physical_phone": false,
+      "reason": "",
+      "same_material_shader_and_legal_masks": true,
+      "schema": "vc-r111-original-native-cobblestone-authorized-pbr/1",
+      "shader_source_sha256": "d7de2efd0233b43754741c7c28cde36613cac5831e4e9b6caaef9e65d91416e0",
+      "source": "Poly Haven Cobblestone Floor 001 CC0-1.0"
+    },
+    "actual_court": {
+      "actual_current_retired_paving": [
+        {
+          "actual_earth_atlas_samples": 342,
+          "actual_existing_gate_stone_pixels": 2048,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 0
+        },
+        {
+          "actual_earth_atlas_samples": 334,
+          "actual_existing_gate_stone_pixels": 2048,
+          "actual_ground_source_pixels": [
+            2048,
+            2048
+          ],
+          "actual_legacy_square_hidden": true,
+          "actual_occupied_cells": 81,
+          "actual_original_paving_mesh_retained": true,
+          "actual_original_query_body_retained": true,
+          "actual_stone_atlas_samples": 35,
+          "seat": 1
+        }
+      ],
+      "actual_raster_verified": false,
+      "error": "",
+      "native_model_changed": false,
+      "phone_verified": false,
+      "schema": "vc-r89-native-organic-courtyard/1"
+    },
+    "actual_environment": {
+      "actual_active_grove_count": 2,
+      "actual_bark_source_dimensions": {
+        "beech": [
+          1024,
+          2048
+        ],
+        "spruce": [
+          512,
+          2048
+        ]
+      },
+      "actual_current_groves": [
+        {
+          "actual_2k_surface_texture_groups": {
+            "actual_all_bound": true,
+            "bark_groups": {
+              "beech": 1,
+              "spruce": 2
+            },
+            "leaf_groups": {
+              "beech": 2,
+              "spruce": 1
+            }
+          },
+          "id": 1,
+          "source_color_grade_alpha_preserved": true,
+          "species": [
+            "beech",
+            "beech",
+            "beech",
+            "beech",
+            "spruce"
+          ],
+          "surface_count": 6,
+          "trees": 5,
+          "triangles": 37114
+        },
+        {
+          "actual_2k_surface_texture_groups": {
+            "actual_all_bound": true,
+            "bark_groups": {
+              "beech": 1,
+              "spruce": 2
+            },
+            "leaf_groups": {
+              "beech": 2,
+              "spruce": 1
+            }
+          },
+          "id": 4,
+          "source_color_grade_alpha_preserved": true,
+          "species": [
+            "beech",
+            "beech",
+            "beech",
+            "beech",
+            "spruce"
+          ],
+          "surface_count": 6,
+          "trees": 5,
+          "triangles": 37114
+        }
+      ],
+      "actual_hd_bark_mip_textures_bound": true,
+      "actual_leaf_mip_textures_bound": true,
+      "actual_leaf_source_dimensions": {
+        "beech": 2048,
+        "spruce": 2048
+      },
+      "actual_normal_maps_bound": true,
+      "actual_prior_native_photo_groves": [],
+      "actual_raster_verified": false,
+      "authored_forest_profile": "vc-r107-native-official-2k-lush-woodland/1",
+      "forest_error": "",
+      "forest_quality_hold": "r107_official_2k_mapped_lush_woodland_private_pending_real_raster",
+      "forest_staged_work": {
+        "actual_current_work_frame": 47,
+        "actual_source_loaded_only": true,
+        "actual_trace": [
+          {
+            "actual_duration_usec": 20694,
+            "actual_native_process_frame": 1,
+            "actual_native_tick": 4,
+            "completed": true,
+            "generation": 1,
+            "operation": "spruce_leaf:compressed"
+          },
+          {
+            "actual_duration_usec": 80422,
+            "actual_native_process_frame": 5,
+            "actual_native_tick": 5,
+            "completed": true,
+            "generation": 1,
+            "operation": "spruce_leaf:decompress"
+          },
+          {
+            "actual_duration_usec": 102632,
+            "actual_native_process_frame": 6,
+            "actual_native_tick": 6,
+            "completed": true,
+            "generation": 1,
+            "operation": "spruce_leaf:raw_sha"
+          },
+          {
+            "actual_duration_usec": 34,
+            "actual_native_process_frame": 7,
+            "actual_native_tick": 7,
+            "completed": true,
+            "generation": 1,
+            "operation": "spruce_leaf:upload"
+          },
+          {
+            "actual_duration_usec": 7708,
+            "actual_native_process_frame": 8,
+            "actual_native_tick": 8,
+            "completed": true,
+            "generation": 1,
+            "operation": "spruce_bark:compressed"
+          },
+          {
+            "actual_duration_usec": 9960,
+            "actual_native_process_frame": 9,
+            "actual_native_tick": 9,
+            "completed": true,
+            "generation": 1,
+            "operation": "spruce_bark:decompress"
+          },
+          {
+            "actual_duration_usec": 23900,
+            "actual_native_process_frame": 10,
+            "actual_native_tick": 10,
+            "completed": true,
+            "generation": 1,
+            "operation": "spruce_bark:raw_sha"
+          },
+          {
+            "actual_duration_usec": 31,
+            "actual_native_process_frame": 11,
+            "actual_native_tick": 11,
+            "completed": true,
+            "generation": 1,
+            "operation": "spruce_bark:upload"
+          },
+          {
+            "actual_duration_usec": 7506,
+            "actual_native_process_frame": 12,
+            "actual_native_tick": 12,
+            "completed": true,
+            "generation": 1,
+            "operation": "beech_leaf:compressed"
+          },
+          {
+            "actual_duration_usec": 86012,
+            "actual_native_process_frame": 13,
+            "actual_native_tick": 13,
+            "completed": true,
+            "generation": 1,
+            "operation": "beech_leaf:decompress"
+          },
+          {
+            "actual_duration_usec": 92735,
+            "actual_native_process_frame": 14,
+            "actual_native_tick": 14,
+            "completed": true,
+            "generation": 1,
+            "operation": "beech_leaf:raw_sha"
+          },
+          {
+            "actual_duration_usec": 36,
+            "actual_native_process_frame": 15,
+            "actual_native_tick": 15,
+            "completed": true,
+            "generation": 1,
+            "operation": "beech_leaf:upload"
+          },
+          {
+            "actual_duration_usec": 12217,
+            "actual_native_process_frame": 16,
+            "actual_native_tick": 16,
+            "completed": true,
+            "generation": 1,
+            "operation": "beech_bark:compressed"
+          },
+          {
+            "actual_duration_usec": 51530,
+            "actual_native_process_frame": 17,
+            "actual_native_tick": 17,
+            "completed": true,
+            "generation": 1,
+            "operation": "beech_bark:decompress"
+          },
+          {
+            "actual_duration_usec": 46248,
+            "actual_native_process_frame": 18,
+            "actual_native_tick": 18,
+            "completed": true,
+            "generation": 1,
+            "operation": "beech_bark:raw_sha"
+          },
+          {
+            "actual_duration_usec": 49,
+            "actual_native_process_frame": 19,
+            "actual_native_tick": 19,
+            "completed": true,
+            "generation": 1,
+            "operation": "beech_bark:upload"
+          },
+          {
+            "actual_duration_usec": 118344,
+            "actual_native_process_frame": 20,
+            "actual_native_tick": 20,
+            "completed": true,
+            "generation": 1,
+            "operation": "species_spruce"
+          },
+          {
+            "actual_duration_usec": 17689,
+            "actual_native_process_frame": 21,
+            "actual_native_tick": 21,
+            "completed": true,
+            "generation": 1,
+            "operation": "species_beech"
+          },
+          {
+            "actual_duration_usec": 3157,
+            "actual_native_process_frame": 22,
+            "actual_native_tick": 22,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_append_tree:0"
+          },
+          {
+            "actual_duration_usec": 2345,
+            "actual_native_process_frame": 23,
+            "actual_native_tick": 23,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_append_tree:1"
+          },
+          {
+            "actual_duration_usec": 2774,
+            "actual_native_process_frame": 24,
+            "actual_native_tick": 24,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_append_tree:2"
+          },
+          {
+            "actual_duration_usec": 2416,
+            "actual_native_process_frame": 25,
+            "actual_native_tick": 25,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_append_tree:3"
+          },
+          {
+            "actual_duration_usec": 20774,
+            "actual_native_process_frame": 26,
+            "actual_native_tick": 26,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_append_tree:4"
+          },
+          {
+            "actual_duration_usec": 1523,
+            "actual_native_process_frame": 27,
+            "actual_native_tick": 27,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_commit_material:0"
+          },
+          {
+            "actual_duration_usec": 2394,
+            "actual_native_process_frame": 28,
+            "actual_native_tick": 28,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_commit_material:1"
+          },
+          {
+            "actual_duration_usec": 1316,
+            "actual_native_process_frame": 29,
+            "actual_native_tick": 29,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_commit_material:2"
+          },
+          {
+            "actual_duration_usec": 273,
+            "actual_native_process_frame": 30,
+            "actual_native_tick": 30,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_commit_material:3"
+          },
+          {
+            "actual_duration_usec": 2293,
+            "actual_native_process_frame": 31,
+            "actual_native_tick": 31,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_commit_material:4"
+          },
+          {
+            "actual_duration_usec": 327,
+            "actual_native_process_frame": 32,
+            "actual_native_tick": 32,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_commit_material:5"
+          },
+          {
+            "actual_duration_usec": 2945,
+            "actual_native_process_frame": 33,
+            "actual_native_tick": 33,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_verify_complete"
+          },
+          {
+            "actual_duration_usec": 28,
+            "actual_native_process_frame": 34,
+            "actual_native_tick": 34,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_atomic_full_mount"
+          },
+          {
+            "actual_duration_usec": 3369,
+            "actual_native_process_frame": 35,
+            "actual_native_tick": 35,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_append_tree:0"
+          },
+          {
+            "actual_duration_usec": 2680,
+            "actual_native_process_frame": 36,
+            "actual_native_tick": 36,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_append_tree:1"
+          },
+          {
+            "actual_duration_usec": 2729,
+            "actual_native_process_frame": 37,
+            "actual_native_tick": 37,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_append_tree:2"
+          },
+          {
+            "actual_duration_usec": 2731,
+            "actual_native_process_frame": 38,
+            "actual_native_tick": 38,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_append_tree:3"
+          },
+          {
+            "actual_duration_usec": 12480,
+            "actual_native_process_frame": 39,
+            "actual_native_tick": 39,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_append_tree:4"
+          },
+          {
+            "actual_duration_usec": 595,
+            "actual_native_process_frame": 40,
+            "actual_native_tick": 40,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_commit_material:0"
+          },
+          {
+            "actual_duration_usec": 824,
+            "actual_native_process_frame": 41,
+            "actual_native_tick": 41,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_commit_material:1"
+          },
+          {
+            "actual_duration_usec": 830,
+            "actual_native_process_frame": 42,
+            "actual_native_tick": 42,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_commit_material:2"
+          },
+          {
+            "actual_duration_usec": 179,
+            "actual_native_process_frame": 43,
+            "actual_native_tick": 43,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_commit_material:3"
+          },
+          {
+            "actual_duration_usec": 1570,
+            "actual_native_process_frame": 44,
+            "actual_native_tick": 44,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_commit_material:4"
+          },
+          {
+            "actual_duration_usec": 115,
+            "actual_native_process_frame": 45,
+            "actual_native_tick": 45,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_commit_material:5"
+          },
+          {
+            "actual_duration_usec": 2186,
+            "actual_native_process_frame": 46,
+            "actual_native_tick": 46,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_verify_complete"
+          },
+          {
+            "actual_duration_usec": 29,
+            "actual_native_process_frame": 47,
+            "actual_native_tick": 47,
+            "completed": true,
+            "generation": 1,
+            "operation": "grove_atomic_full_mount"
+          }
+        ],
+        "current_compressed_bytes": 0,
+        "current_private_grove_phase": "none",
+        "current_raw_bytes": 0,
+        "partial_mesh_mount_allowed": false,
+        "phase": "ready",
+        "schema": "vc-r113-native-forest-staged-work/1",
+        "texture_index": 4
+      },
+      "ground_boundary_profile": "vc-r101-continuous-broad-legal-decor/1",
+      "ground_composition_profile": "vc-r98-coherent-native-landscape/1",
+      "ground_error": "",
+      "ground_material_profile": "vc-r95-original-photo-relief-2k/1",
+      "leaf_alpha_cutoff": 0.36,
+      "max_current_installed_groves": 2,
+      "native_authored_forest_admitted": false,
+      "native_authored_forest_pilot_enabled": true,
+      "normal_source_pixels": [
+        2048,
+        2048
+      ],
+      "normal_source_sha256": [
+        "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+      ],
+      "phone_verified": false,
+      "schema": "vc-r82-native-environment/1"
+    },
+    "actual_forest_refresh_frames": 43,
+    "actual_keep": {
+      "actual_curtain_masonry": [
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "mesh_triangles": 2534,
+          "normal_pixels": 1024,
+          "normal_scale": 0.270000010728836,
+          "role": "wall",
+          "slot": 0,
+          "tint": [
+            0.779999971389771,
+            0.810000002384186,
+            0.800000011920929
+          ],
+          "world_uv_scale": 0.680000007152557
+        },
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "mesh_triangles": 2534,
+          "normal_pixels": 1024,
+          "normal_scale": 0.180000007152557,
+          "role": "cap",
+          "slot": 1,
+          "tint": [
+            0.910000026226044,
+            0.920000016689301,
+            0.879999995231628
+          ],
+          "world_uv_scale": 0.680000007152557
+        }
+      ],
+      "actual_mesh_roles": {
+        "dark_l1": 1260,
+        "dressed_l1": 6702,
+        "iron_l1": 84,
+        "lead_l1": 94,
+        "stone_l1": 7232,
+        "wood_l1": 228
+      },
+      "actual_native_local_bounds": [
+        -1.83013010025024,
+        0.0,
+        -1.22880256175995,
+        3.66026020050049,
+        3.14644479751587,
+        2.75643658638
+      ],
+      "actual_raster_verified": false,
+      "actual_visible_detail": true,
+      "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+      "binding_error": "",
+      "curtain_binding_error": "",
+      "native_2k_structural_slots": [
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+          "normal_pixels": 1024,
+          "role": "stone_l1"
+        }
+      ],
+      "old_query_triangles": 8570,
+      "original_visible_query_body_retained": true,
+      "own_seat": 0,
+      "phone_verified": false,
+      "schema": "vc-r78-native-detailed-keep-bindings/1",
+      "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+      "source_triangles": 15600,
+      "uniform_fit_scale": 0.112970984769351
+    },
+    "actual_lead_roof": {
+      "actual_bound": true,
+      "actual_diffuse_normal_arm_dims": [
+        2048,
+        256,
+        256
+      ],
+      "actual_raster": false,
+      "actual_role": "lead_l1",
+      "actual_uv_repeats_after": 0.987227687973072,
+      "actual_uv_repeats_before": 4.1134486998878,
+      "aux_license": "CC0-1.0",
+      "error": "",
+      "old_map_dimensions": [
+        128,
+        128,
+        128
+      ],
+      "phone_verified": false,
+      "photo_license": "CC-BY-SA-4.0",
+      "same_original_metal_roughness": true,
+      "schema": "vc-r95-native-authentic-lead-photo/1",
+      "source_photo_sha256": "76381656476ede2a9b31e58c8c260871e8e8ca9eb776176788c78d1715d5193d",
+      "triangles": 94
+    },
+    "actual_mount_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "actual_native_method_only": true,
+    "actual_native_tick_after_staging": 47,
+    "actual_native_tick_before_staging": 4,
+    "actual_presentation_state_unchanged_each_refresh": true,
+    "actual_raster": false,
+    "actual_reset_complete": true,
+    "actual_stage_operations": {
+      "beech_bark:compressed": 1,
+      "beech_bark:decompress": 1,
+      "beech_bark:raw_sha": 1,
+      "beech_bark:upload": 1,
+      "beech_leaf:compressed": 1,
+      "beech_leaf:decompress": 1,
+      "beech_leaf:raw_sha": 1,
+      "beech_leaf:upload": 1,
+      "grove_append_tree:0": 2,
+      "grove_append_tree:1": 2,
+      "grove_append_tree:2": 2,
+      "grove_append_tree:3": 2,
+      "grove_append_tree:4": 2,
+      "grove_atomic_full_mount": 2,
+      "grove_commit_material:0": 2,
+      "grove_commit_material:1": 2,
+      "grove_commit_material:2": 2,
+      "grove_commit_material:3": 2,
+      "grove_commit_material:4": 2,
+      "grove_commit_material:5": 2,
+      "grove_verify_complete": 2,
+      "species_beech": 1,
+      "species_spruce": 1,
+      "spruce_bark:compressed": 1,
+      "spruce_bark:decompress": 1,
+      "spruce_bark:raw_sha": 1,
+      "spruce_bark:upload": 1,
+      "spruce_leaf:compressed": 1,
+      "spruce_leaf:decompress": 1,
+      "spruce_leaf:raw_sha": 1,
+      "spruce_leaf:upload": 1
+    },
+    "actual_unique_work_frames": 44,
+    "failures": [],
+    "final_helper": {
+      "actual_authorized_aux_shader_enabled": false,
+      "actual_aux_bound": false,
+      "actual_bound": false,
+      "actual_effective_current_district_material": "",
+      "actual_prior_route": {},
+      "actual_prior_uniforms": {},
+      "actual_raster": false,
+      "actual_rows": {},
+      "loading_keys": [],
+      "old_512_source_preserved": true,
+      "physical_phone": false,
+      "reason": "",
+      "same_material_shader_and_legal_masks": false,
+      "schema": "vc-r111-original-native-cobblestone-authorized-pbr/1",
+      "shader_source_sha256": "",
+      "source": "Poly Haven Cobblestone Floor 001 CC0-1.0"
+    },
+    "pass": true,
+    "physical_phone": false,
+    "prior_observed": {
+      "actual_shader_sha256": "d7de2efd0233b43754741c7c28cde36613cac5831e4e9b6caaef9e65d91416e0",
+      "arm_null": true,
+      "base_arm_null": true,
+      "base_normal_null": true,
+      "base_paid": true,
+      "base_town_court": false,
+      "diff_path": "res://art/strongholds/forecourt/court_diff_512.res",
+      "diff_pixels": 512,
+      "normal_null": true,
+      "previous_pbr_flag": null,
+      "previous_pbr_flag_type": 0,
+      "previous_town_court_flag": null,
+      "previous_town_court_flag_type": 0
+    },
+    "proof_scope": "A plus B authorized shader enabled",
+    "public": false,
+    "restored_pbr_flag": {
+      "type": 0,
+      "value": null
+    },
+    "schema": "vc-r113-staged-native-cobble-forest-proof/1"
+  },
+  "actual_check_exit": 0,
+  "actual_check_log_file": "check-external.log",
+  "actual_check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_import_receipt_sha256": "0e1af3d81fa0e5f9f322a6e0117b6ddfffb79d82a6420fa0fc18d1b8ce4f5caf",
+  "actual_log_marker": "R113_NATIVE_COBBLE_FOREST_PROOF",
+  "actual_native_engine": "Godot Engine v4.6.3.stable.official.7d41c59c4",
+  "actual_native_exit": 0,
+  "actual_native_run": true,
+  "actual_project_bytes_unchanged": true,
+  "actual_project_files": 2992,
+  "actual_project_manifest_sha256": "ba5daa0e8e91b5a4983c548440b8a6c142d5446d8635a8f89950464efc26bebd",
+  "actual_raster": false,
+  "browser": false,
+  "fixture_path": "/tmp/vc-r113-prep/forest-staged-work/proof_r113_staged_forest_native_external.final.gd",
+  "fixture_sha256": "d8fab1aaa3f74610ad7e2c5b20b4ca8a924f44f40a9c1db3009f86fe008cdbde",
+  "not_fps_or_gpu_performance": true,
+  "phone": false,
+  "public": false,
+  "raw_native_log_file": "actual-native.log",
+  "raw_native_log_sha256": "71f25a752ccf4996cc5bafcb75ec377f60861237a3896b35d65a9e25fd2c3995",
+  "schema": "vc-r113-native-staged-forest-proof-receipt/1",
+  "source_receipt_sha256": "e4f5c39f3f22f91228c888a43c5e6fead4a3eff1f32c2690261c126155ce98b7",
+  "target_import_export_engine": "Godot Engine v4.6.3.stable.official.7d41c59c4"
+}

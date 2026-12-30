@@ -1,0 +1,187 @@
+{
+  "actual_game_runtime": false,
+  "assets": {
+    "european-beech": {
+      "actual_render": false,
+      "image_sources": [
+        {
+          "bytes": 459597,
+          "height": 1024,
+          "levels": 11,
+          "mime": "image/ktx2",
+          "name": "beech_bark_normal",
+          "sha256": "b2880306372846d338910d7c7e27ea4a787dbb52ab1fc7034ea726d1c590a30c",
+          "width": 512
+        },
+        {
+          "bytes": 955796,
+          "height": 2048,
+          "levels": 12,
+          "mime": "image/ktx2",
+          "name": "beech_bark_color",
+          "sha256": "8f483011242a0c145b9c39bd6700715ea633547f100100227411833216ea7c87",
+          "width": 1024
+        },
+        {
+          "bytes": 143560,
+          "height": 512,
+          "levels": 10,
+          "mime": "image/ktx2",
+          "name": "beech_leaves_normal",
+          "sha256": "50496e25c3c9188227895f4ab10f7e2f1c711c1416af2a9561a642919e4b71fb",
+          "width": 512
+        },
+        {
+          "bytes": 986498,
+          "height": 2048,
+          "levels": 12,
+          "mime": "image/ktx2",
+          "name": "beech_leaves_color",
+          "sha256": "9bb469c5d0b04a2fa3c3871510ccc63e6bdb1d62c2d95f970592fddc8ebf612f",
+          "width": 2048
+        }
+      ],
+      "leaf_color_image": "beech_leaves_color",
+      "leaf_layout_metrics": {
+        "alpha_mean_absolute_difference_0_to_255": 8.090984344482422,
+        "alpha_pearson": 0.924201255887474,
+        "high_resampled_coverage": 0.14803314208984375,
+        "normalized_alpha_mask_iou_at_existing_resolution": 0.839447953621182,
+        "not_uv_equivalence_proof": true,
+        "old_coverage": 0.1763458251953125,
+        "shared_visible_rgb_mae_0_to_255": 1.2335205895995465
+      },
+      "leaf_material": {
+        "alphaCutoff": 0.5,
+        "alphaMode": "MASK",
+        "doubleSided": true,
+        "extensions": {
+          "KHR_materials_specular": {
+            "specularFactor": 0.1599999964237213
+          }
+        },
+        "name": "beech_leaves",
+        "normalTexture": {
+          "index": 3
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 2
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      "license": "CC0-1.0",
+      "metadata_sha256": "169703434cb2784e44de5a85b1476db350e038ba29cb8346a97fb33d905a9227",
+      "metadata_url": "https://tevy.dev/models/european-beech.json",
+      "old_native_lod": 2,
+      "prior_native_leaf_pixels": [
+        512,
+        512
+      ],
+      "source_materials": [
+        "beech_bark",
+        "beech_twig",
+        "beech_leaves"
+      ],
+      "source_triangles": 38648,
+      "source_url": "https://tevy.dev/models/european-beech/v1/lod0.glb",
+      "verified_exact_source_bytes": 3477372,
+      "verified_sha256": "f0dc876f2eaebc9ee71777e3f459f9e0d4e5b70996e402db4b435d99d09fc526"
+    },
+    "norway-spruce": {
+      "actual_render": false,
+      "image_sources": [
+        {
+          "bytes": 331878,
+          "height": 1024,
+          "levels": 11,
+          "mime": "image/ktx2",
+          "name": "spruce_bark_normal",
+          "sha256": "1771fb4ae445b9bb721afa4185ed617380f9ce3100b2f21d4860600876dee24d",
+          "width": 256
+        },
+        {
+          "bytes": 771449,
+          "height": 2048,
+          "levels": 12,
+          "mime": "image/ktx2",
+          "name": "spruce_bark_color",
+          "sha256": "49e42254a807bd2d14bd0fd888c3ebc98da0fa2bcd1ab837b2fe450a06901a91",
+          "width": 512
+        },
+        {
+          "bytes": 747517,
+          "height": 1024,
+          "levels": 11,
+          "mime": "image/ktx2",
+          "name": "spruce_needles_normal",
+          "sha256": "641899db87d867f2a3e81909f6664be824749c50d35e1832b19c4e02776cceda",
+          "width": 1024
+        },
+        {
+          "bytes": 1845937,
+          "height": 2048,
+          "levels": 12,
+          "mime": "image/ktx2",
+          "name": "spruce_needles_color",
+          "sha256": "12cef96288bb60d298b3d7b659333b444479986114fc8ebf6987dbfce6ffbc67",
+          "width": 2048
+        }
+      ],
+      "leaf_color_image": "spruce_needles_color",
+      "leaf_layout_metrics": {
+        "alpha_mean_absolute_difference_0_to_255": 16.240242958068848,
+        "alpha_pearson": 0.9493609891700518,
+        "high_resampled_coverage": 0.215789794921875,
+        "normalized_alpha_mask_iou_at_existing_resolution": 0.8482708204464938,
+        "not_uv_equivalence_proof": true,
+        "old_coverage": 0.25438785552978516,
+        "shared_visible_rgb_mae_0_to_255": 2.6746393720831567
+      },
+      "leaf_material": {
+        "alphaCutoff": 0.5,
+        "alphaMode": "MASK",
+        "doubleSided": true,
+        "extensions": {
+          "KHR_materials_specular": {
+            "specularFactor": 0.11999999731779099
+          }
+        },
+        "name": "spruce_needles",
+        "normalTexture": {
+          "index": 3
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 2
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.800000011920929
+        }
+      },
+      "license": "CC0-1.0",
+      "metadata_sha256": "e1b34c502cc0f25d5ed60839cefb2388c840354966427b6ed797eeba1c532f71",
+      "metadata_url": "https://tevy.dev/models/norway-spruce.json",
+      "old_native_lod": 1,
+      "prior_native_leaf_pixels": [
+        1024,
+        1024
+      ],
+      "source_materials": [
+        "spruce_branch",
+        "spruce_deadwood",
+        "spruce_needles",
+        "spruce_bark"
+      ],
+      "source_triangles": 41432,
+      "source_url": "https://tevy.dev/models/norway-spruce/v1/lod0.glb",
+      "verified_exact_source_bytes": 4735960,
+      "verified_sha256": "63d364cdec9bbcef366c25ed0397d17f3cff57d3e62cf8aff2ce06fc987fbbf7"
+    }
+  },
+  "downloads_only_in_memory": true,
+  "no_asset_files_written": true,
+  "schema": "vc-r107-read-only-official-authored-tree-atlas-audit/1"
+}

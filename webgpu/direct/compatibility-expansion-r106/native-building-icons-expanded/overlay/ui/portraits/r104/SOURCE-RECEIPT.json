@@ -1,0 +1,595 @@
+{
+  "schema": "vc-r106-native-expanded-building-icon-source/1",
+  "actual_studio_render": true,
+  "actual_gameplay_raster": false,
+  "builder_sha256": "892740e82493a9ba509d16e271a68b312f0f335c4d163f2108aa9f185ce3a106",
+  "refined_builder_sha256": "e86e103c317f7287f068909c5b4fb832f6d9a38250b3160cbf102f5d72dc383f",
+  "raw_render_log_sha256": "e45e45f3448d760eb99c4f4eab295387cf0626f37f44c463730fd4c5b1d59cce",
+  "raw_refined_render_log_sha256": "cbfad7e8a6269118283ea2ef3771633d7212b03cf9125b540f344f34d25ae3d9",
+  "icons": {
+    "barracks": {
+      "sha256": "bcf6ef672dfc29720e538027de8d15d8d030a37fb1eaf65a3c02728cb7abbd30",
+      "pixels": [
+        512,
+        512
+      ],
+      "alpha_bounds": [
+        31,
+        93,
+        481,
+        419
+      ],
+      "byte_size": 304214,
+      "actual_asset_render": {
+        "source_paths": {
+          "art/settlement/barracks.glb": "9ca9d9bcae9351937a7b13a0ea2ed5a0255fdd22712eb1e0a24b1b396f624fcf",
+          "art/fort/fort.gltf": "5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e",
+          "art/fort/fort_curtain_bastion.gltf": "1611f9ab086942d0b2a97533e02a76a9c4b6423339cfc3534d41422515d061a2",
+          "art/fort/modular_fort_01.bin": "de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57"
+        },
+        "actual_meshes": [
+          {
+            "name": "Tithe_Barn",
+            "triangles": 2176
+          },
+          {
+            "name": "wall_thin_gate_01",
+            "triangles": 1368
+          },
+          {
+            "name": "modular_fort_01_wall_thick_end_01",
+            "triangles": 442
+          },
+          {
+            "name": "Native source right portal pier",
+            "triangles": 442
+          }
+        ],
+        "exact_native_fit": {
+          "body": {
+            "source_local_bounds": [
+              [
+                -9.40000057220459,
+                -0.006000000052154064,
+                -4.550000190734863
+              ],
+              [
+                9.399999618530273,
+                9.548140525817871,
+                4.550000190734863
+              ]
+            ],
+            "native_scale": [
+              0.14499999582767487,
+              0.14499999582767487,
+              0.14499999582767487
+            ],
+            "native_rotation_y_degrees": 0.0,
+            "native_offset": [
+              0,
+              0,
+              0
+            ]
+          },
+          "gate": {
+            "source_local_bounds": [
+              [
+                -0.12219410389661789,
+                -0.01069059781730175,
+                -0.0005412810714915395
+              ],
+              [
+                2.5497758388519287,
+                8.605535507202148,
+                7.409696102142334
+              ]
+            ],
+            "native_scale": [
+              0.09356392920017242,
+              0.11141768842935562,
+              0.13224947452545166
+            ],
+            "native_rotation_y_degrees": 90.0,
+            "native_offset": [
+              0,
+              0.01,
+              0.755
+            ]
+          },
+          "left_pier": {
+            "source_local_bounds": [
+              [
+                4.76837158203125e-07,
+                0.0,
+                -0.0
+              ],
+              [
+                4.1720733642578125,
+                7.793654918670654,
+                4.849300384521484
+              ]
+            ],
+            "native_scale": [
+              0.07670047879219055,
+              0.10264760255813599,
+              0.053615979850292206
+            ],
+            "native_rotation_y_degrees": 0.0,
+            "native_offset": [
+              -0.655,
+              0.01,
+              0.74
+            ]
+          },
+          "right_pier": {
+            "source_local_bounds": [
+              [
+                4.76837158203125e-07,
+                0.0,
+                -0.0
+              ],
+              [
+                4.1720733642578125,
+                7.793654918670654,
+                4.849300384521484
+              ]
+            ],
+            "native_scale": [
+              0.07670047879219055,
+              0.10264760255813599,
+              0.053615979850292206
+            ],
+            "native_rotation_y_degrees": 0.0,
+            "native_offset": [
+              0.655,
+              0.01,
+              0.74
+            ]
+          }
+        },
+        "source_material_overrides": [
+          {
+            "role": "Door_Wood",
+            "source_sha256": [
+              "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+              "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+              "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095"
+            ],
+            "source_paths": [
+              "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin",
+              "art/native-r80-paid-halls/medieval_wood_nor_gl_r66_1k.jpg.bin",
+              "art/native-r80-paid-halls/medieval_wood_arm_r66_1k.jpg.bin"
+            ],
+            "uv_scale": [
+              1.0,
+              1.0
+            ],
+            "clay_diff_rotate_cw90": false
+          },
+          {
+            "role": "Stone",
+            "source_sha256": [
+              "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+              "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe"
+            ],
+            "source_paths": [
+              "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin",
+              "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin",
+              "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin"
+            ],
+            "uv_scale": [
+              0.43,
+              0.43
+            ],
+            "clay_diff_rotate_cw90": false
+          },
+          {
+            "role": "Stone_Trim",
+            "source_sha256": [
+              "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+              "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe"
+            ],
+            "source_paths": [
+              "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin",
+              "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin",
+              "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin"
+            ],
+            "uv_scale": [
+              0.43,
+              0.43
+            ],
+            "clay_diff_rotate_cw90": false
+          },
+          {
+            "role": "Tile_Red",
+            "source_sha256": [
+              "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4",
+              "aa776f439d73918958eb7e33700fb8423232d56272edfe14508b97ceb3a23b5b",
+              "057f0be2136690ea9cc141829a56f144021f004337662bd877a636e1434d0568"
+            ],
+            "source_paths": [
+              "art/native-r80-paid-halls/roof_slates_02_diff_2k.jpg.bin",
+              "art/native-r80-paid-halls/roof_slates_02_nor_gl_r66_1k.jpg.bin",
+              "art/native-r80-paid-halls/roof_slates_02_arm_r66_1k.jpg.bin"
+            ],
+            "uv_scale": [
+              0.3,
+              0.3
+            ],
+            "clay_diff_rotate_cw90": false
+          },
+          {
+            "role": "modular_fort_01_trim_1",
+            "source_sha256": [
+              "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+              "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe"
+            ],
+            "source_paths": [
+              "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin",
+              "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin",
+              "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin"
+            ],
+            "uv_scale": [
+              0.43,
+              0.43
+            ],
+            "clay_diff_rotate_cw90": false
+          },
+          {
+            "role": "modular_fort_01_trim_1.001",
+            "source_sha256": [
+              "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+              "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe"
+            ],
+            "source_paths": [
+              "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin",
+              "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin",
+              "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin"
+            ],
+            "uv_scale": [
+              0.43,
+              0.43
+            ],
+            "clay_diff_rotate_cw90": false
+          },
+          {
+            "role": "modular_fort_01_wall_1.001",
+            "source_sha256": [
+              "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+              "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe"
+            ],
+            "source_paths": [
+              "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin",
+              "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin",
+              "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin"
+            ],
+            "uv_scale": [
+              0.43,
+              0.43
+            ],
+            "clay_diff_rotate_cw90": false
+          },
+          {
+            "role": "modular_fort_01_wall_1",
+            "source_sha256": [
+              "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+              "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe"
+            ],
+            "source_paths": [
+              "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin",
+              "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin",
+              "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin"
+            ],
+            "uv_scale": [
+              0.43,
+              0.43
+            ],
+            "clay_diff_rotate_cw90": false
+          }
+        ],
+        "scope": "authored hall body, native guard portal and two native stone piers; original signal cote and gable heraldry absent from icon",
+        "output_sha256": "bcf6ef672dfc29720e538027de8d15d8d030a37fb1eaf65a3c02728cb7abbd30",
+        "output_pixels": [
+          512,
+          512
+        ],
+        "no_upscale": true,
+        "not_native_gameplay_capture": true
+      }
+    },
+    "stable": {
+      "sha256": "4049070117a066b0984ab0c7bad5e93be7f6c77fd9e66d65cced2ebef0b20aec",
+      "pixels": [
+        512,
+        512
+      ],
+      "alpha_bounds": [
+        31,
+        77,
+        481,
+        435
+      ],
+      "byte_size": 330701,
+      "actual_asset_render": {
+        "actual_meshes": [
+          {
+            "name": "Stable",
+            "triangles": 1411
+          }
+        ],
+        "actual_source_material_overrides": [
+          {
+            "clay_diff_rotate_cw90": false,
+            "role": "Boards",
+            "source_paths": [
+              "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin",
+              "art/native-r80-paid-halls/medieval_wood_nor_gl_r66_1k.jpg.bin",
+              "art/native-r80-paid-halls/medieval_wood_arm_r66_1k.jpg.bin"
+            ],
+            "source_sha256": [
+              "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+              "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+              "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095"
+            ],
+            "uv_scale": [
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "clay_diff_rotate_cw90": false,
+            "role": "Door_Wood",
+            "source_paths": [
+              "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin",
+              "art/native-r80-paid-halls/medieval_wood_nor_gl_r66_1k.jpg.bin",
+              "art/native-r80-paid-halls/medieval_wood_arm_r66_1k.jpg.bin"
+            ],
+            "source_sha256": [
+              "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+              "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+              "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095"
+            ],
+            "uv_scale": [
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "clay_diff_rotate_cw90": true,
+            "role": "Tile_Red",
+            "source_paths": [
+              "art/native-r82-architecture/clay_roof_tiles_02_diff_2k.jpg.bin",
+              "art/native-r82-architecture/clay_roof_tiles_02_nor_gl_r82_cw90_1k.jpg.bin",
+              "art/native-r82-architecture/clay_roof_tiles_02_arm_r82_cw90_1k.jpg.bin"
+            ],
+            "source_sha256": [
+              "570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731",
+              "c1a0398d0b93eb7e5572ca154d867924d1f5da044467e307d72b796cf2a0dbd7",
+              "731d534a5d1a92c2f8b63c7a3726f042c5c401e118cf92d85b23a4958a0b74a5"
+            ],
+            "uv_scale": [
+              0.192,
+              0.263
+            ]
+          },
+          {
+            "clay_diff_rotate_cw90": false,
+            "role": "Timber",
+            "source_paths": [
+              "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin",
+              "art/native-r80-paid-halls/medieval_wood_nor_gl_r66_1k.jpg.bin",
+              "art/native-r80-paid-halls/medieval_wood_arm_r66_1k.jpg.bin"
+            ],
+            "source_sha256": [
+              "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+              "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+              "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095"
+            ],
+            "uv_scale": [
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "bounds": [
+          [
+            -5.625,
+            -3.2184605598449707,
+            -2.9976022442429e-19
+          ],
+          [
+            5.625,
+            3.1500000953674316,
+            5.59393835067749
+          ]
+        ],
+        "no_upscale": true,
+        "not_native_gameplay_capture": true,
+        "output_pixels": [
+          512,
+          512
+        ],
+        "output_sha256": "4049070117a066b0984ab0c7bad5e93be7f6c77fd9e66d65cced2ebef0b20aec",
+        "source": "art/settlement/stable.glb",
+        "source_sha256": "4539422edfadb091a1394f16952b0a0013b075e7a91a0fe4f70b4e69a2fb7694",
+        "studio": {
+          "native_refinement_port": {
+            "front_removed": 2,
+            "lower_doors": 168,
+            "lower_iron": 576,
+            "new_board_faces": 10,
+            "roof": 30,
+            "threshold_faces": 3,
+            "window": 288
+          }
+        }
+      }
+    },
+    "house": {
+      "sha256": "6513ab2e8ee152fe1ebeccded5488d80b245ed9b5bbc3d7535eaaeb2b49e2ff3",
+      "pixels": [
+        512,
+        512
+      ],
+      "alpha_bounds": [
+        50,
+        31,
+        462,
+        481
+      ],
+      "byte_size": 360326,
+      "actual_asset_render": {
+        "actual_meshes": [
+          {
+            "name": "Tile_Red",
+            "triangles": 58
+          },
+          {
+            "name": "Plaster_Ochre",
+            "triangles": 173
+          },
+          {
+            "name": "Stone_Trim",
+            "triangles": 294
+          },
+          {
+            "name": "Timber",
+            "triangles": 924
+          },
+          {
+            "name": "Glass_Lead",
+            "triangles": 140
+          },
+          {
+            "name": "Stone",
+            "triangles": 86
+          },
+          {
+            "name": "Door_Wood",
+            "triangles": 60
+          },
+          {
+            "name": "Window_Dark",
+            "triangles": 44
+          }
+        ],
+        "actual_source_material_overrides": [],
+        "bounds": [
+          [
+            -3.549999952316284,
+            -3.375,
+            -0.00028678448870778084
+          ],
+          [
+            3.549999952316284,
+            3.375,
+            9.109999656677246
+          ]
+        ],
+        "no_upscale": true,
+        "not_native_gameplay_capture": true,
+        "output_pixels": [
+          512,
+          512
+        ],
+        "output_sha256": "6513ab2e8ee152fe1ebeccded5488d80b245ed9b5bbc3d7535eaaeb2b49e2ff3",
+        "source": "art/settlement/guarded-half-timbered-house-mobile.glb",
+        "source_sha256": "5f68933c9a1e67e09884ee1564a3b01d79ccd24a4ad85179dbeeb6073ff63f1a",
+        "studio": {
+          "scope": "actual Warden 1779-triangle paid-house original donor body and materials; no invented generic house"
+        }
+      }
+    },
+    "farm": {
+      "sha256": "0bc6925311eb01849d3a4375a9de00d0553ee8aa83f0d576c29483356687b2df",
+      "pixels": [
+        512,
+        512
+      ],
+      "alpha_bounds": [
+        31,
+        98,
+        481,
+        416
+      ],
+      "byte_size": 282195,
+      "actual_asset_render": {
+        "source_paths_sha256": {
+          "diffuse": "86d3f3fe1d2475966890d7a2c827ed627430f081ca08f2d2b84bcdf3d82d06be",
+          "normal": "7f2df6139063e8f718547763ca73978e7e6c2799562340e1f4f31706d9a49255",
+          "art/settlement/realm-drilled-wheat.glb": "b2da39f0ccbd584bdb4f13a14d5b79f971808d14235efb521ada157fee65d96b"
+        },
+        "actual_meshes": [
+          {
+            "name": "ActualDrilledWheatRows",
+            "triangles": 252
+          },
+          {
+            "name": "Native exact photographed cultivated furrows",
+            "triangles": 2
+          }
+        ],
+        "scope": {
+          "actual_wheat_triangles": 252,
+          "actual_alpha_mask": 0.5,
+          "native_soil_dimensions": [
+            3.9,
+            2.9
+          ],
+          "native_soil_height": 0.045,
+          "scope": "exact authored wheat row patch and scanned native soil bed only; outer occupied headland omitted from command emblem"
+        },
+        "output_sha256": "0bc6925311eb01849d3a4375a9de00d0553ee8aa83f0d576c29483356687b2df",
+        "output_pixels": [
+          512,
+          512
+        ],
+        "not_native_gameplay_capture": true,
+        "no_upscale": true
+      }
+    },
+    "storehouse": {
+      "sha256": "b4e55a9b8a33b03e694c0e9b50afbdbcc5960adca3fd0d9cc346eaf21fc05691",
+      "pixels": [
+        512,
+        512
+      ],
+      "alpha_bounds": [
+        59,
+        31,
+        453,
+        481
+      ],
+      "byte_size": 317071,
+      "actual_asset_render": {
+        "source_paths_sha256": {
+          "art/settlement/storehouse.glb": "8b1b608c2245e12d8ee603f50abef1712e3356717443a3ae75cf149b24da116f"
+        },
+        "actual_meshes": [
+          {
+            "name": "Granary",
+            "triangles": 2428
+          }
+        ],
+        "scope": {
+          "scope": "exact existing native authored GranaryBody 6 surfaces, original source material; native Warden roof tint"
+        },
+        "output_sha256": "b4e55a9b8a33b03e694c0e9b50afbdbcc5960adca3fd0d9cc346eaf21fc05691",
+        "output_pixels": [
+          512,
+          512
+        ],
+        "not_native_gameplay_capture": true,
+        "no_upscale": true
+      }
+    }
+  },
+  "extra_builder_sha256": "e0297e5b72efee006723d351fc37ebf3ac3c1c48cd215bf4c1168f0b553d7ab7",
+  "raw_extra_render_log_sha256": "befe9022a38dd009e4be799befb9d1e424877bb2786fbbe11ebb95f9bd803827"
+}

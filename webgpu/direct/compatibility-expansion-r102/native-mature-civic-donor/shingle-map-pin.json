@@ -1,0 +1,29 @@
+{
+  "source_page": "https://commons.wikimedia.org/wiki/File:Weathered_western_red_cedar_shingles.jpg",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Weathered_western_red_cedar_shingles.jpg",
+  "author": "Mike Trask",
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "original_sha256": "275ac6e41e23664fa1eb93d166df637053db1758a5a8becd7b2ddbeb0f7c34c1",
+  "original_dims": [
+    4032,
+    3024
+  ],
+  "source_crop": [
+    720,
+    0,
+    3200,
+    2480
+  ],
+  "no_upscale": true,
+  "source_photo_cedar_cladding_not_roof_scan": true,
+  "output": {
+    "file": "cedar-shingle-photo-diff-2048.png.bin",
+    "bytes": 7384203,
+    "sha": "fc1b571ae1f0a09bc10432f2bca1db954330162aaedcbffe4a63a6fefb687d29",
+    "size": 2048
+  },
+  "derivative": "crop; downsample; low frequency illumination correction; 80px periodic edge blend",
+  "normal_arm": "none: matching physically calibrated high-resolution source not obtained; no invented normal map",
+  "release_hold": true
+}

@@ -1,0 +1,8 @@
+# Optional read-only native evidence fragment for current root viewport; compose
+# through R64 current actual native packet, do not replace existing wire/authority.
+# Use one key ("native_render_quality") on existing active native readback.
+func r109_render_quality_receipt()->Dictionary:
+	var vp:=get_viewport()
+	var output:=vp.get_texture()
+	var rect:=vp.get_visible_rect()
+	return {"schema":"vc-r109-native-render-quality-readback/1","configured_msaa_3d":int(vp.msaa_3d),"configured_scaling_3d_mode":int(vp.scaling_3d_mode),"configured_scaling_3d_scale":float(vp.scaling_3d_scale),"native_logical_view_rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"actual_viewport_texture_size":[output.get_width(),output.get_height()] if output!=null else [],"actual_renderer_method":RenderingServer.get_current_rendering_method(),"actual_rendering_driver":RenderingServer.get_current_rendering_driver_name(),"scope":"native viewport configuration/output size; actual GPU multisample allocation requires separate WebGL evidence"}

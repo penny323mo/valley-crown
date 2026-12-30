@@ -1,0 +1,12 @@
+# Add to existing _publish_web_readback() just before final JavaScriptBridge.eval.
+# Read-only session/model metadata; do not call bridge.session() (that method can
+# invalidate caches on first model entry) or create a fresh snapshot as a side effect.
+# Bridge fields epoch and last_model_id are actual existing native protocol state.
+if active:
+	var model_id:int=sim.get_instance_id()
+	result["actual_art_model_instance"]=str(model_id)
+	result["actual_art_session"]=int(spacing_render_bridge.epoch) if is_instance_valid(spacing_render_bridge) and spacing_render_bridge.last_model_id==model_id else 0
+	result["actual_art_tick"]=sim.ticks
+# Replace existing final one-line JS assignment exactly; browser timestamp is
+# attached by the actual native eval itself, no synthetic witness timestamp.
+JavaScriptBridge.eval("window.ValleyCrownSpacingReadback="+JSON.stringify(result)+";window.ValleyCrownSpacingReadback.actual_art_browser_published_ms=performance.now();",true)

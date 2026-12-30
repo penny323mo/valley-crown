@@ -1,0 +1,27 @@
+{
+  "actual_raster_verified": false,
+  "actual_runtime": false,
+  "actual_source_inspection": "GLB beech leaf3930tri/normalized authored alpha geometry; scanned rock2040tri, original512 source texture. Exact R108 already actual leaf2048 bind; new dressing source not run.",
+  "base_view_sha256": "dba2c501578a31d4edad0b22458b8993de99db8c926e0b7a1c2882d3ba59a1d1",
+  "candidate_view_sha256": "529f47c0d002c3049086e6f663450d14a7da1429b1ad9cb0e4245ed844362f29",
+  "changes": "only 2 native beech leaf skirts,2 tiny neutral fieldstone props; no shader/map/model or stock write",
+  "extra_triangles_cap": 11940,
+  "new_helper_sha256": "8aace2827a1ae373f793c1b74b168e89abefaad6adf2d662898a608ab7ab0955",
+  "notes": "Apply patch_view to NEW integrated exact view if other overlays changed the file; do not copy stale whole file. Source asset pins and current material/geometry/visibility checks are mandatory. No new import art; one eventual real current capture required; 512 rock source honest at .42m micro scale.",
+  "public": false,
+  "schema": "vc-r110-native-context-dressing-source/1",
+  "source_only": true,
+  "source_pins": {
+    "art/LANDSCAPE-CREDITS.md": "36171f6a2d85df8ed0dbcdb9d6659de57e18ec48e41b39c933e4edccc259d7d3",
+    "art/landscape/photo-ore-cluster.glb": "26c8a07cc5ff2f9d9bbb9776df04a0324a8dde9a4fa6f53f25a768f1135a0d74",
+    "art/landscape/photo-ore-cluster_boulder_01_arm_1k.jpg": "145704e511e01c93c8762dd0291f4c6e553afa42ed21cc5b2f3e6274cf8b72fc",
+    "art/landscape/photo-ore-cluster_boulder_01_diff_1k.jpg": "46fe73926a2cdd7f386e142c40cea3e7a6a064dccc53d4018e9b1cc238378cb4",
+    "art/landscape/photo-ore-cluster_boulder_01_nor_gl_1k.jpg": "ffca4388e2fa119f68ab54016132ddc123bd72847f9075eb3d0a91245572c539",
+    "art/native-r96-forest/R107-OFFICIAL-2K-ATLAS-PROVENANCE.json": "12e1706861e12b6704cd93666804ebb90635fe90054a90569a72b7c3cf8b3e55",
+    "art/native-r96-forest/beech-leaf-rgba8-full-mips.bin": "e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4",
+    "art/native-r96-forest/tevy-european-beech-lod2-standard.glb": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "cc6b3048d8598f78ed547999f611940ebe029a08773f38f1b3a6d587940249d6",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r82_native_environment.gd": "a0af705d7819b8129c764163891baadfd4cd63697b1dc79d0f8bbe64bc69d5c0"
+  }
+}

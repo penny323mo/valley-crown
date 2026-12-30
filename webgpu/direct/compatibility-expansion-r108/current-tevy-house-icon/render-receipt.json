@@ -1,0 +1,112 @@
+{
+  "schema": "vc-r108-current-tevy-house-original-source-icon/1",
+  "source_current_native_asset": "art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn",
+  "current_native_scene_sha256": "fc8f0ca643739df53fa870f1ea8c6e630d7a688bf9dc7bfade6603472bb5813e",
+  "original_current_donor_source_sha256": "be0ed9e3f126adf698ac0a1eeecc067e55adc6bba2e4dedbd607c0bdd69c328f",
+  "decoded_asset_sha256": "f870603192380885f0a251f1ccfcca9d6581d06f2a5a3c767fe43bcf067cb341",
+  "actual_meshes": [
+    {
+      "name": "body_dark",
+      "triangles": 36
+    },
+    {
+      "name": "body_daub",
+      "triangles": 520
+    },
+    {
+      "name": "body_dressed",
+      "triangles": 24
+    },
+    {
+      "name": "body_oak",
+      "triangles": 964
+    },
+    {
+      "name": "body_plank",
+      "triangles": 32
+    },
+    {
+      "name": "body_shingle",
+      "triangles": 12
+    },
+    {
+      "name": "body_stone",
+      "triangles": 90
+    },
+    {
+      "name": "body_thatch",
+      "triangles": 284
+    },
+    {
+      "name": "body_wood",
+      "triangles": 32
+    },
+    {
+      "name": "door_wood",
+      "triangles": 12
+    },
+    {
+      "name": "shutter_1_wood",
+      "triangles": 12
+    },
+    {
+      "name": "shutter_2_wood",
+      "triangles": 12
+    },
+    {
+      "name": "shutter_3_wood",
+      "triangles": 12
+    },
+    {
+      "name": "shutter_4_wood",
+      "triangles": 12
+    }
+  ],
+  "original_author_geometry_retained": true,
+  "source_material_overrides": [
+    {
+      "role": "dressed_l2",
+      "source_sha256": [
+        "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+        "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+        "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a"
+      ],
+      "source_paths": [
+        "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin",
+        "art/native-r82-architecture/medieval_blocks_03_nor_gl_r82_1k.jpg.bin",
+        "art/native-r82-architecture/medieval_blocks_03_arm_r82_1k.jpg.bin"
+      ],
+      "uv_scale": [
+        0.5,
+        0.5
+      ],
+      "clay_diff_rotate_cw90": false
+    },
+    {
+      "role": "stone_l2",
+      "source_sha256": [
+        "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+        "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+        "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a"
+      ],
+      "source_paths": [
+        "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin",
+        "art/native-r82-architecture/medieval_blocks_03_nor_gl_r82_1k.jpg.bin",
+        "art/native-r82-architecture/medieval_blocks_03_arm_r82_1k.jpg.bin"
+      ],
+      "uv_scale": [
+        0.5,
+        0.5
+      ],
+      "clay_diff_rotate_cw90": false
+    }
+  ],
+  "scope": "Exact current route documented original Tevy Timber Frame House LOD2 licensed donor; native packed scene repairs/merges and precise roof UV are not reproduced, studio source icon only. Current native .scn not opened/rendered. Existing native source notices identify same LOD2 donor. Existing 2K Medieval Blocks photo same native material lineage, studio UV scale only.",
+  "output_sha256": "bce446013e6eb3ffff9e4787e799138b77425c45df3684b3dadee63145d8d8ac",
+  "output_pixels": [
+    512,
+    512
+  ],
+  "actual_native_raster": false,
+  "no_upscale": true
+}

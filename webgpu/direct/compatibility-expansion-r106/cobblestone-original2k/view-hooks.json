@@ -1,0 +1,23 @@
+{
+  "base_sha256": "208864afa5e8e8e16f7587f0190f84d67ba1e75a93d8b14d9f4e0aa8847d09bb",
+  "result_sha256": "dba2c501578a31d4edad0b22458b8993de99db8c926e0b7a1c2882d3ba59a1d1",
+  "hooks": [
+    {
+      "old": "var r89_courtyard=R89Court.new()",
+      "new": "var r89_courtyard=R89Court.new()\nconst R106Cobble=preload(\"res://frontier_r106_native_cobblestone.gd\")\nvar r106_cobblestone=R106Cobble.new()"
+    },
+    {
+      "old": "\tr89_courtyard.sync(self,SpacingScope.active_view(self))\n\tr102_private_civic.tick(self)",
+      "new": "\tr89_courtyard.sync(self,SpacingScope.active_view(self))\n\tr106_cobblestone.tick(self)\n\tr102_private_civic.tick(self)"
+    },
+    {
+      "old": "\t\tresult[\"native_organic_courtyard\"]=r89_courtyard.receipt(self,SpacingScope.active_view(self))",
+      "new": "\t\tresult[\"native_organic_courtyard\"]=r89_courtyard.receipt(self,SpacingScope.active_view(self))\n\t\tresult[\"native_original_cobblestone\"]=r106_cobblestone.receipt(self)"
+    },
+    {
+      "old": "func _r53_release_landscape():\n\tr102_private_civic.reset()",
+      "new": "func _r53_release_landscape():\n\tr106_cobblestone.reset()\n\tr102_private_civic.reset()"
+    }
+  ],
+  "source_only": true
+}

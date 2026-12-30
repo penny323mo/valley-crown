@@ -1,0 +1,145 @@
+--- a/frontier_r82_native_environment.gd
++++ b/frontier_r82_native_environment.gd
+@@ -1,6 +1,6 @@
+ extends RefCounted
+ ## Exact R51 native presentation only: genuine original source normals and
+-## three authored CC0 tree species in existing current complete wood masks.
++## two authored CC0 tree species, five overlapping crowns in existing current complete wood masks.
+ const Scope=preload("res://frontier_r51_spacing_scope.gd")
+ const Field=preload("res://frontier_satellite_field_art.gd")
+ const ROOT="res://art/native-r82-environment/"
+@@ -10,19 +10,22 @@
+ # authored replacement. Keep genuine normal maps and fog unchanged.
+ const NATIVE_AUTHORED_FOREST_ADMITTED=false
+ const NATIVE_AUTHORED_FOREST_PILOT_ENABLED=true
+-const FOREST_QUALITY_HOLD="r96_mature_woodland_private_pending_real_raster"
+-const FOREST_PROFILE="vc-r96-native-mature-mixed-woodland/1"
++const FOREST_QUALITY_HOLD="r101_lush_mixed_woodland_private_pending_real_raster"
++const FOREST_PROFILE="vc-r101-native-lush-overlapping-woodland/1"
+ const FOREST_ROOT="res://art/native-r96-forest/"
+ const MAX_FOREST_GROVES=2
+ const MIN_PROJECTED_HEIGHT=38.0
+ const LEAF_CUTOFF=.42
+ const GROUND_SHAS=["c0496985b405daec9420ecb52163b31e8b2c03c9e3f73883f531cf7b308f13a6","4ad35ab3fc02696f06efa767ff80205e6ebe05f8ad49b7220bffea86b4b49320","f486cdc68e8ad508a529a4920572deb9cade9d3f3dcb198be5fc6e4844920a74"]
+ const NORMALS={"r82_leaf_normal":{"file":"leafy_grass_nor_gl_2k.jpg.bin","bytes":6047262,"sha":"df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"},"r82_track_normal":{"file":"grass_path_2_nor_gl_2k.jpg.bin","bytes":2506245,"sha":"e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"}}
+-const TREES={"pine":{"path":FOREST_ROOT+"tevy-scots-pine-lod1-standard.glb","triangles":11450,"surfaces":4,"sha":"db1f0e6a2e9dd04f37887f444aa2f94a7f815ac7da3230914f32bcb0ab5e6b07","leaf_role":"pine_needles_lod1","leaf_mips":"pine-leaf-rgba8-full-mips.bin","mip_sha":"83857c42ea45b05839905c33272305342774ec4d03dd86fbb96f764eaf580f04","mip_bytes":5592404,"pixels":1024,"mip_count":10},"spruce":{"path":FOREST_ROOT+"tevy-norway-spruce-lod1-standard.glb","triangles":14282,"surfaces":3,"sha":"2db9348a0eedf550fe8ed60bda8eeb54f40a048a13cff61ae682fed63fb2fbcd","leaf_role":"spruce_needles_lod1","leaf_mips":"spruce-leaf-rgba8-full-mips.bin","mip_sha":"2d64a6eb61af28616e9b0b0f78f6789d411716f8cff343f0ae9e7fb0b5d37822","mip_bytes":5592404,"pixels":1024,"mip_count":10},"beech":{"path":FOREST_ROOT+"tevy-european-beech-lod2-standard.glb","triangles":5708,"surfaces":3,"sha":"3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f","leaf_role":"beech_leaves_lod2","leaf_mips":"beech-leaf-rgba8-full-mips.bin","mip_sha":"7635f2cf5abe278708b4a87b01577588c1488806a7a452c48b265a52eaca7da5","mip_bytes":1398100,"pixels":512,"mip_count":9}}
+-const GROVE_TRIANGLES=31440
++const TREES={"spruce":{"path":FOREST_ROOT+"tevy-norway-spruce-lod1-standard.glb","triangles":14282,"surfaces":3,"sha":"2db9348a0eedf550fe8ed60bda8eeb54f40a048a13cff61ae682fed63fb2fbcd","leaf_role":"spruce_needles_lod1","leaf_mips":"spruce-leaf-rgba8-full-mips.bin","mip_sha":"6cfd2f9aa41d70aa3c3994455ba06f1eb9bdaac9a2b6a993c099bece1cf02a38","mip_bytes":5592404,"pixels":1024,"mip_count":10},"beech":{"path":FOREST_ROOT+"tevy-european-beech-lod2-standard.glb","triangles":5708,"surfaces":3,"sha":"3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f","leaf_role":"beech_leaves_lod2","leaf_mips":"beech-leaf-rgba8-full-mips.bin","mip_sha":"cdfb60c2d2b755b8f47edccbef2b0428a09aa2f50905e70df654e3a31ba6212b","mip_bytes":1398100,"pixels":512,"mip_count":9}}
++const GROVE_TRIANGLES=37114
++const GROVE_SURFACES=6
++const GROVE_SPECIES=["beech","beech","beech","beech","spruce"]
+ var normals:Dictionary={}
+ var species:Dictionary={}
+ var leaf_textures:Dictionary={}
++var beech_shade:StandardMaterial3D
+ var variants:Dictionary={}
+ var installed:Dictionary={}
+ var attempted:Dictionary={}
+@@ -34,7 +37,7 @@
+ var checked_tick:int=-1
+ 
+ func reset():
+-	normals.clear();species.clear();leaf_textures.clear();variants.clear();installed.clear();attempted.clear()
++	normals.clear();species.clear();leaf_textures.clear();variants.clear();installed.clear();attempted.clear();beech_shade=null
+ 	material=null;source_attempted=false;ground_error="";forest_error="";model_id=0;checked_tick=-1
+ 
+ func _normal(role:String)->Texture2D:
+@@ -109,19 +112,30 @@
+ 	leaf.alpha_scissor_threshold=LEAF_CUTOFF
+ 	leaf.cull_mode=BaseMaterial3D.CULL_DISABLED
+ 	leaf.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+-	# Deliberate small authentic-color fill, no fake opacity or hidden
+-	# silhouettes; tame low-resolution leaf normal/specular flicker.
+-	leaf.metallic=0.;leaf.metallic_specular=.05;leaf.roughness=.93
+-	leaf.normal_scale=.25
++	# R100 raster shows black/jagged foliage even with qualified source.
++	# Retain original diffuse spatial detail and exact all-mip alpha; the
++	# R101 color-grade removes excessive darkening, not invented opacity.
++	# Authored vertex arrays untouched. Avoid double multiplying their
++	# strong grayscale AO over already-dark photographed leaf color.
++	leaf.vertex_color_use_as_albedo=false
++	leaf.albedo_color=Color.WHITE
++	leaf.metallic=0.;leaf.metallic_specular=.04;leaf.roughness=.94
++	leaf.normal_scale=.18
+ 	leaf.emission_enabled=true
+ 	leaf.emission_operator=BaseMaterial3D.EMISSION_OP_MULTIPLY
+-	leaf.emission_texture=tex;leaf.emission=Color(.38,.52,.31)
+-	leaf.emission_energy_multiplier=.12
++	leaf.emission_texture=tex;leaf.emission=Color(.88,.96,.83)
++	leaf.emission_energy_multiplier=.36
++	if role=="beech":
++		beech_shade=leaf.duplicate() as StandardMaterial3D
++		if beech_shade==null:return null
++		beech_shade.albedo_color=Color(.83,.95,.87)
++		beech_shade.emission=Color(.76,.88,.73)
++		beech_shade.emission_energy_multiplier=.30
+ 	leaf_textures[role]=tex
+ 	return leaf
+ 
+ func _load_species()->bool:
+-	if source_attempted:return species.size()==3
++	if source_attempted:return species.size()==2 and beech_shade!=null
+ 	source_attempted=true
+ 	for role:String in TREES:
+ 		var s:Dictionary=TREES[role]
+@@ -149,30 +163,33 @@
+ 		if total!=s.triangles or alpha_count!=1 or b.size.y<10. or minf(b.size.x,b.size.z)<3.:
+ 			forest_error="actual authored tree source invalid "+role;return false
+ 		species[role]={"rows":rows,"bounds":b}
+-	return true
++	return beech_shade!=null
+ 
+ func _grove(key:int,max_height:float)->ArrayMesh:
+-	# Mature authored LOD1 pine and spruce plus broad LOD2 beech: 31,440
+-	# genuine authored triangles per grove, maximum two current visible groups.
+-	# Preserve original stock envelope and the old fog-aware fallback.
++	# Four real 3D broad crowns plus a mature central spruce. Pine's
++	# extremely sparse high needle crown is omitted in this near recipe.
++	# Five overlapping real trees, 37,114 triangles and six material
++	# groups (vs R100 31,440 and nine). No extra texture/hidden stock.
++	# Preserve original stock height envelope and full native mask.
+ 	var height:float=floorf(minf(max_height,3.35)*10.)/10.
+ 	if height<1.5:return null
+ 	var id:String="%d:%.1f"%[key,height]
+ 	if variants.has(id):return variants[id]
+ 	var groups:Dictionary={}
+-	var roots:Array[Vector2]=[Vector2(-.45,-.32),Vector2(.43,-.32),Vector2(.00,.39)]
+-	var heights:Array[float]=[1.0,.91,.76]
+-	var names:Array[String]=["pine","spruce","beech"]
+-	for k:int in range(3):
+-		var data:Dictionary=species[names[k]]
++	var roots:Array[Vector2]=[Vector2(-.54,-.50),Vector2(.50,-.51),Vector2(.51,.52),Vector2(-.49,.53),Vector2(.00,-.06)]
++	var heights:Array[float]=[.92,.80,.86,.73,1.0]
++	var widths:Array[float]=[1.06,1.13,1.06,1.15,.99]
++	for k:int in range(GROVE_SPECIES.size()):
++		var data:Dictionary=species[GROVE_SPECIES[k]]
+ 		var b:AABB=data.bounds
+ 		var scale_by:float=height*heights[k]/b.size.y
+ 		var center:=Vector3(b.get_center().x,b.position.y,b.get_center().z)
+ 		var xy:Vector2=roots[k].rotated(float(key)*.61)
+-		var rotation:=Basis(Vector3.UP,float(key)*1.17+float(k)*2.39996)*Basis.from_scale(Vector3.ONE*scale_by)
++		var rotation:=Basis(Vector3.UP,float(key)*1.17+float(k)*2.39996)*Basis.from_scale(Vector3(widths[k]*scale_by,scale_by,widths[k]*scale_by))
+ 		var placement:=Transform3D(rotation,Vector3(xy.x,0.,xy.y)-rotation*center)
+ 		for row:Dictionary in data.rows:
+ 			var mat:StandardMaterial3D=row.material
++			if GROVE_SPECIES[k]=="beech" and k in [1,3] and mat.albedo_texture==leaf_textures.get("beech"):mat=beech_shade
+ 			if not groups.has(mat):
+ 				var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES);st.set_material(mat)
+ 				groups[mat]=st
+@@ -186,7 +203,7 @@
+ 	for j:int in range(result.get_surface_count()):
+ 		var a:Array=result.surface_get_arrays(j)
+ 		tris+=int(a[Mesh.ARRAY_INDEX].size()/3)
+-	if tris!=GROVE_TRIANGLES or result.get_surface_count()!=9:return null
++	if tris!=GROVE_TRIANGLES or result.get_surface_count()!=GROVE_SURFACES:return null
+ 	if variants.size()>=4:variants.erase(variants.keys()[0])
+ 	variants[id]=result
+ 	return result
+@@ -303,5 +320,5 @@
+ 		for id:int in installed:
+ 			var r:Dictionary=installed[id];var pile:Dictionary=v.sim.stock[id]
+ 			if is_instance_valid(r.piece) and r.piece.is_visible_in_tree() and r.piece.mesh==r.mesh and pile.left>0 and pile.owner==v.seat and _in_camera(v,pile) and _canopy_resolvable(v,pile,r.mesh) and _within_stock(v,pile,r.mesh):
+-				rows.append({"id":id,"triangles":GROVE_TRIANGLES,"surface_count":9,"trees":3,"species":["pine","spruce","beech"]})
+-	return {"schema":"vc-r82-native-environment/1","actual_normal_maps_bound":current_ground,"ground_material_profile":"vc-r95-original-photo-relief-2k/1" if current_ground else "","ground_composition_profile":"vc-r98-coherent-native-landscape/1" if current_ground and material.get_shader_parameter("r98_natural_landscape")==true else "","normal_source_pixels":[2048,2048] if current_ground else [],"normal_source_sha256":[NORMALS.r82_leaf_normal.sha,NORMALS.r82_track_normal.sha] if current_ground else [],"actual_current_groves":rows,"actual_active_grove_count":rows.size(),"native_authored_forest_admitted":NATIVE_AUTHORED_FOREST_ADMITTED,"native_authored_forest_pilot_enabled":NATIVE_AUTHORED_FOREST_PILOT_ENABLED,"authored_forest_profile":FOREST_PROFILE,"actual_leaf_source_dimensions":{"pine":1024,"spruce":1024,"beech":512} if not rows.is_empty() else {}, "actual_leaf_mip_textures_bound":leaf_textures.size()==3 and not rows.is_empty(),"leaf_alpha_cutoff":LEAF_CUTOFF if not rows.is_empty() else null,"forest_quality_hold":FOREST_QUALITY_HOLD if not NATIVE_AUTHORED_FOREST_ADMITTED else "", "actual_prior_native_photo_groves":_actual_prior_photo_groves(v) if active else [],"max_current_installed_groves":MAX_FOREST_GROVES,"ground_error":ground_error,"forest_error":forest_error,"actual_raster_verified":false,"phone_verified":false}
++				rows.append({"id":id,"triangles":GROVE_TRIANGLES,"surface_count":GROVE_SURFACES,"trees":GROVE_SPECIES.size(),"species":GROVE_SPECIES,"source_color_grade_alpha_preserved":true})
++	return {"schema":"vc-r82-native-environment/1","actual_normal_maps_bound":current_ground,"ground_material_profile":"vc-r95-original-photo-relief-2k/1" if current_ground else "","ground_composition_profile":"vc-r98-coherent-native-landscape/1" if current_ground and material.get_shader_parameter("r98_natural_landscape")==true else "","normal_source_pixels":[2048,2048] if current_ground else [],"normal_source_sha256":[NORMALS.r82_leaf_normal.sha,NORMALS.r82_track_normal.sha] if current_ground else [],"actual_current_groves":rows,"actual_active_grove_count":rows.size(),"native_authored_forest_admitted":NATIVE_AUTHORED_FOREST_ADMITTED,"native_authored_forest_pilot_enabled":NATIVE_AUTHORED_FOREST_PILOT_ENABLED,"authored_forest_profile":FOREST_PROFILE,"actual_leaf_source_dimensions":{"spruce":1024,"beech":512} if not rows.is_empty() else {}, "actual_leaf_mip_textures_bound":leaf_textures.size()==2 and beech_shade!=null and not rows.is_empty(),"leaf_alpha_cutoff":LEAF_CUTOFF if not rows.is_empty() else null,"forest_quality_hold":FOREST_QUALITY_HOLD if not NATIVE_AUTHORED_FOREST_ADMITTED else "", "actual_prior_native_photo_groves":_actual_prior_photo_groves(v) if active else [],"max_current_installed_groves":MAX_FOREST_GROVES,"ground_error":ground_error,"forest_error":forest_error,"actual_raster_verified":false,"phone_verified":false}

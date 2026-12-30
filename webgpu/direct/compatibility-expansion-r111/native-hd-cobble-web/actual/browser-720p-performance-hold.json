@@ -1,0 +1,205 @@
+{
+  "actual_browser_run": true,
+  "actual_native_capture": false,
+  "actual_native_down_up_trace": false,
+  "actual_paid_or_move_browser_verified": false,
+  "cdp_capture_attempted": false,
+  "civic_public_quality_admitted": false,
+  "console_errors": [],
+  "deployment": false,
+  "failure": "TimeoutError('Page.wait_for_function: Timeout 90000ms exceeded.')",
+  "forest_public_quality_admitted": false,
+  "full_integrated_native_pass": false,
+  "full_product_pass": false,
+  "native_cobblestone_qualified": false,
+  "native_opening_pass": false,
+  "opening_atomic_witness_diagnostic": {
+    "actualPollCount": 12,
+    "failedGateCounts": {
+      "artActualFresh": 8,
+      "artGate": 12,
+      "artSameModel": 1,
+      "artSameSession": 1,
+      "artTickMeasured": 1,
+      "fresh": 4,
+      "hostCloneFresh": 4,
+      "hostStrictAge": 4,
+      "nativeModelBound": 1,
+      "nativeSeats": 1,
+      "titleActive": 1
+    },
+    "last": {
+      "actualArtModel": "-9223371863177033912",
+      "actualArtSession": 1,
+      "actualArtTick": 34,
+      "actualCloneMs": 0.5,
+      "actualHostReason": "",
+      "actualNativeModel": "-9223371863177033912",
+      "actualNativeSequence": 19,
+      "actualNativeSession": 1,
+      "actualNativeTick": 35,
+      "actualSampleElapsedMs": 0.800000011920929,
+      "all": false,
+      "artAgeMs": 20553.40000000596,
+      "artError": "",
+      "artReady": false,
+      "gates": {
+        "active": true,
+        "artActualFresh": false,
+        "artSameModel": true,
+        "artSameSession": true,
+        "artTickMeasured": true,
+        "backingExact": true,
+        "booted": true,
+        "canvasConnected": true,
+        "canvasDisplayed": true,
+        "canvasVisible": true,
+        "cssExact": true,
+        "currentHostSchema": true,
+        "dprOne": true,
+        "fresh": false,
+        "hostCloneFresh": false,
+        "hostIdentityExact": true,
+        "hostSameSnapshot": true,
+        "hostSnapshotAvailable": true,
+        "hostStrictAge": false,
+        "leaseNative": true,
+        "nativeModelBound": true,
+        "nativeProcessNotChanged": true,
+        "nativeSeats": true,
+        "nativeViewportEnabled": true,
+        "noOverlay": true,
+        "noServiceWorker": true,
+        "titleActive": true,
+        "transitionNative": true,
+        "wire": true
+      },
+      "hostAgeMs": 18338.10000000894,
+      "sampledBrowserMs": 107065.90000000596
+    }
+  },
+  "optional_worker_touch_requested": false,
+  "pack_sha256": "eb21b53a64e9aad1aac1434bbeb327c34eaff1495ccb7d5f4d6b2be2fcdced2c",
+  "page_errors": [],
+  "pass": false,
+  "phone_performance_verified": false,
+  "private_actual_visual_pass": false,
+  "private_visual_scope": "actual castle, darker 2K curtain, current 2K foliage/bark and cobblestone; paid house not spawned in browser",
+  "public": false,
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:33139/frontier-four-r111-native-playable-private.html"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:33139/frontier-r111-native-playable-private.png"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:33139/frontier-r111-native-playable-private.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:33139/runtime/native-only-boot.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:33139/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:33139/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:33139/native-only-manifest.json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:33139/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:33139/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:33139/runtime/wait-current-four-native-aim-r90.mjs"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:33139/frontier-r111-native-playable-private-eb21b53a64e9aad1aac1434bbeb327c34eaff1495ccb7d5f4d6b2be2fcdced2c.pck"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:33139/frontier-r111-native-playable-private.wasm"
+    }
+  ],
+  "responses": [
+    {
+      "bytes": "2995",
+      "status": 200,
+      "url": "http://127.0.0.1:33139/frontier-four-r111-native-playable-private.html"
+    },
+    {
+      "bytes": "6495",
+      "status": 200,
+      "url": "http://127.0.0.1:33139/runtime/native-only-boot.mjs"
+    },
+    {
+      "bytes": "21443",
+      "status": 200,
+      "url": "http://127.0.0.1:33139/frontier-r111-native-playable-private.png"
+    },
+    {
+      "bytes": "315759",
+      "status": 200,
+      "url": "http://127.0.0.1:33139/frontier-r111-native-playable-private.js"
+    },
+    {
+      "bytes": "24399",
+      "status": 200,
+      "url": "http://127.0.0.1:33139/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:33139/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "2048",
+      "status": 200,
+      "url": "http://127.0.0.1:33139/native-only-manifest.json"
+    },
+    {
+      "bytes": "24399",
+      "status": 200,
+      "url": "http://127.0.0.1:33139/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:33139/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "3612",
+      "status": 200,
+      "url": "http://127.0.0.1:33139/runtime/wait-current-four-native-aim-r90.mjs"
+    },
+    {
+      "bytes": "185947256",
+      "status": 200,
+      "url": "http://127.0.0.1:33139/frontier-r111-native-playable-private-eb21b53a64e9aad1aac1434bbeb327c34eaff1495ccb7d5f4d6b2be2fcdced2c.pck"
+    },
+    {
+      "bytes": "37700666",
+      "status": 200,
+      "url": "http://127.0.0.1:33139/frontier-r111-native-playable-private.wasm"
+    }
+  ],
+  "schema": "vc-r111-actual-native-only-playable-browser-proof/1",
+  "shader_errors": [],
+  "stage_sha256": "92a28960ec014bce3af31b051c1c81999d6d89d608023f0b523f8680ac68e3dd",
+  "trusted_native_worker_selected": false
+}

@@ -1,0 +1,585 @@
+{
+  "schema": "vc-r108-current-source-house-conversion/1",
+  "inputs": {
+    "tevy/timber-frame-house-lod2.glb": {
+      "sha256": "be0ed9e3f126adf698ac0a1eeecc067e55adc6bba2e4dedbd607c0bdd69c328f",
+      "bytes": 135500
+    },
+    "portraits/licenses/tevy/timber-frame-house.json": {
+      "sha256": "4322d0d43ba917ea30fa22909e045c37a492484635d7f658474810ab13706d53",
+      "bytes": 2749
+    },
+    "tevy-decoders/meshopt_decoder.module.js": {
+      "sha256": "09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47",
+      "bytes": 28989
+    },
+    "tevy-decoders/basis_transcoder.js": {
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "bytes": 57529
+    },
+    "tevy-decoders/basis_transcoder.wasm": {
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "bytes": 527333
+    },
+    "tevy-decoders/LICENSE": {
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "bytes": 1081
+    }
+  },
+  "sourceTriangles": 2054,
+  "sourceMeshCount": 14,
+  "sourceNodeCount": 20,
+  "compressedViewsDecoded": 52,
+  "normalizedPositionNormalAccessorsConverted": [
+    {
+      "accessor": 9,
+      "role": "NORMAL",
+      "count": 72,
+      "sourceType": 5120,
+      "floatSha256": "24fc6c7b3e47b7edd5a69785149e6660c317686a65f914456a7c78937a7f1a98",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 10,
+      "role": "POSITION",
+      "count": 72,
+      "sourceType": 5122,
+      "floatSha256": "5ef4627b3de49f61a8066f5aa312b8ec33656fb52fe0469ddc08eb8dbc610298",
+      "min": [
+        -0.4298532009124756,
+        -1,
+        -0.347819447517395
+      ],
+      "max": [
+        0.4298532009124756,
+        1,
+        0.347819447517395
+      ]
+    },
+    {
+      "accessor": 12,
+      "role": "NORMAL",
+      "count": 868,
+      "sourceType": 5120,
+      "floatSha256": "3575714cedda5454fb124118f3cb1365db3d436d2e5220ba5dcbd78ab9f3c819",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 14,
+      "role": "POSITION",
+      "count": 868,
+      "sourceType": 5122,
+      "floatSha256": "02274aebb0c0fc82051149ff67f48560f9a67ff81631b1c66955ea4f4c4cccc4",
+      "min": [
+        -1,
+        -0.9978026747703552,
+        -0.7232276201248169
+      ],
+      "max": [
+        1,
+        0.9978026747703552,
+        0.7232276201248169
+      ]
+    },
+    {
+      "accessor": 16,
+      "role": "NORMAL",
+      "count": 48,
+      "sourceType": 5120,
+      "floatSha256": "d55b9c2684619db24113fcb17dbe1d3c8b3d576a58e28510ca04590913f6d035",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 18,
+      "role": "POSITION",
+      "count": 48,
+      "sourceType": 5122,
+      "floatSha256": "3b554849332af8917e07de880d9332ac0a8dc638b6c93d78dfe6ff4da03d92e0",
+      "min": [
+        -0.4620807468891144,
+        -1,
+        -0.38541826605796814
+      ],
+      "max": [
+        0.4620807468891144,
+        1,
+        0.38541826605796814
+      ]
+    },
+    {
+      "accessor": 20,
+      "role": "NORMAL",
+      "count": 1864,
+      "sourceType": 5120,
+      "floatSha256": "63c0bbb8efd4a8f259b4dbf0aa34b2189cef3e6648b4239dd390e2c5540141dd",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 22,
+      "role": "POSITION",
+      "count": 1864,
+      "sourceType": 5122,
+      "floatSha256": "fc3fc0548e6ebd5bf4c194c5cfd0f4a93a254fa99f756170e28a88684714e25e",
+      "min": [
+        -1,
+        -0.8106631636619568,
+        -0.5701467990875244
+      ],
+      "max": [
+        1,
+        0.8106631636619568,
+        0.5701467990875244
+      ]
+    },
+    {
+      "accessor": 24,
+      "role": "NORMAL",
+      "count": 56,
+      "sourceType": 5120,
+      "floatSha256": "e50d6aa2959aa26b78de2785d1bd3567385c7aeaed68dd869fdaa5054dbb3403",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 26,
+      "role": "POSITION",
+      "count": 56,
+      "sourceType": 5122,
+      "floatSha256": "f94b7892dbf2774ba9b69a3a52f0179cc89a0fea6f496baa5dd4529f4e1b575f",
+      "min": [
+        -1,
+        -0.29911190271377563,
+        -0.635578453540802
+      ],
+      "max": [
+        1,
+        0.29911190271377563,
+        0.635578453540802
+      ]
+    },
+    {
+      "accessor": 28,
+      "role": "NORMAL",
+      "count": 24,
+      "sourceType": 5120,
+      "floatSha256": "ccd0b9ad22d98f6f30ceff6c116d3809fa03546a5eff9bbaeced6ddfa39d37e5",
+      "min": [
+        -1,
+        -0.9370078444480896,
+        -1
+      ],
+      "max": [
+        1,
+        0.9370078444480896,
+        1
+      ]
+    },
+    {
+      "accessor": 30,
+      "role": "POSITION",
+      "count": 24,
+      "sourceType": 5122,
+      "floatSha256": "516f063265cf8b2f7e3c66e1455dc3b6a3df581ba20711a5d8345283b19e6bf8",
+      "min": [
+        -0.4210638701915741,
+        -0.17188024520874023,
+        -1
+      ],
+      "max": [
+        0.4210638701915741,
+        0.17188024520874023,
+        1
+      ]
+    },
+    {
+      "accessor": 32,
+      "role": "NORMAL",
+      "count": 168,
+      "sourceType": 5120,
+      "floatSha256": "b16b573d3720bea51cb6cacf7351f49137b99a72702a8dc48d6147af90ba5fbc",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 34,
+      "role": "POSITION",
+      "count": 168,
+      "sourceType": 5122,
+      "floatSha256": "a1ba4f68fbd1f54c92d002fe4bd69a6dfce0a2442b0c02e91bfa0150a2c0352a",
+      "min": [
+        -1,
+        -0.8531449437141418,
+        -0.5095980763435364
+      ],
+      "max": [
+        1,
+        0.8531449437141418,
+        0.5095980763435364
+      ]
+    },
+    {
+      "accessor": 36,
+      "role": "NORMAL",
+      "count": 408,
+      "sourceType": 5120,
+      "floatSha256": "af476e75ec3768a493a58cb483d46c5fbebad16e20f0c7cd4f39a8f61c9283e4",
+      "min": [
+        -1,
+        -0.787401556968689,
+        -0.787401556968689
+      ],
+      "max": [
+        1,
+        0.787401556968689,
+        0.787401556968689
+      ]
+    },
+    {
+      "accessor": 38,
+      "role": "POSITION",
+      "count": 408,
+      "sourceType": 5122,
+      "floatSha256": "8c849617ec30f871c0430004c901ee1062d134e390bd34f415e43704ab3abb0d",
+      "min": [
+        -1,
+        -0.5153355598449707,
+        -0.7406842112541199
+      ],
+      "max": [
+        1,
+        0.5153355598449707,
+        0.7406842112541199
+      ]
+    },
+    {
+      "accessor": 40,
+      "role": "NORMAL",
+      "count": 48,
+      "sourceType": 5120,
+      "floatSha256": "b5ff290a05cd60a639344dd16f3a66969cdf7997f7ce3710d60589f342a2c029",
+      "min": [
+        -0.8661417365074158,
+        -1,
+        -1
+      ],
+      "max": [
+        0.8661417365074158,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 42,
+      "role": "POSITION",
+      "count": 48,
+      "sourceType": 5122,
+      "floatSha256": "bad18b23af200281f7435c7c7c80cde5c80dc3c3a857e3cfaabd7492a5ae9e5f",
+      "min": [
+        -0.7058930993080139,
+        -1,
+        -0.6112857460975647
+      ],
+      "max": [
+        0.7058930993080139,
+        1,
+        0.6112857460975647
+      ]
+    },
+    {
+      "accessor": 44,
+      "role": "NORMAL",
+      "count": 24,
+      "sourceType": 5120,
+      "floatSha256": "416cadcb63433db6f6b3bf3c1f9ba94d502d802f0d52ff1c15bdef30451faec0",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 46,
+      "role": "POSITION",
+      "count": 24,
+      "sourceType": 5122,
+      "floatSha256": "d5ce1c2c6f3628d6c19470bdade1e8c609689c519f95af05f444ffa07aabe4fb",
+      "min": [
+        -0.5319375991821289,
+        -1,
+        -0.0318613238632679
+      ],
+      "max": [
+        0.5319375991821289,
+        1,
+        0.0318613238632679
+      ]
+    },
+    {
+      "accessor": 48,
+      "role": "NORMAL",
+      "count": 24,
+      "sourceType": 5120,
+      "floatSha256": "a9f59d5bd2d11f2aa36d0c24c06a1c9571742b071841f2b7e2f13cbe39a3e9ed",
+      "min": [
+        -0.9842519760131836,
+        -1,
+        -0.9842519760131836
+      ],
+      "max": [
+        0.9842519760131836,
+        1,
+        0.9842519760131836
+      ]
+    },
+    {
+      "accessor": 50,
+      "role": "POSITION",
+      "count": 24,
+      "sourceType": 5122,
+      "floatSha256": "74350ac947bb506a55299ff93f193dcfdb4c9d8fbb7e41d957bc673c33a131fa",
+      "min": [
+        -1,
+        -0.7813653945922852,
+        -0.23328348994255066
+      ],
+      "max": [
+        1,
+        0.7813653945922852,
+        0.23328348994255066
+      ]
+    },
+    {
+      "accessor": 54,
+      "role": "NORMAL",
+      "count": 24,
+      "sourceType": 5120,
+      "floatSha256": "38da438fdf5c99e14339281954206dd90e60d44a54894613eac148d14ca7eb47",
+      "min": [
+        -0.9842519760131836,
+        -1,
+        -0.9842519760131836
+      ],
+      "max": [
+        0.9842519760131836,
+        1,
+        0.9842519760131836
+      ]
+    },
+    {
+      "accessor": 56,
+      "role": "POSITION",
+      "count": 24,
+      "sourceType": 5122,
+      "floatSha256": "66e9e66549e2c4a8875aa34cbc262248cd2a1ccef269878e36677d2f026fd27e",
+      "min": [
+        -1,
+        -0.7813653945922852,
+        -0.23328348994255066
+      ],
+      "max": [
+        1,
+        0.7813653945922852,
+        0.23328348994255066
+      ]
+    }
+  ],
+  "textureTopMipDecode": [
+    {
+      "name": "daub_l2_color",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "dbf0c7646995bcdd1496beafe7680b837422962e714578f6bd523fd5f437ce72",
+      "pngSha256": "039a0c00509f8d6d87cb06fffc109d1182a628c9821744ab2e0e682449c18540",
+      "pngBytes": 5707
+    },
+    {
+      "name": "daub_l2_orm",
+      "width": 32,
+      "height": 32,
+      "decodedRgbaSha256": "7f9e1003649fb58412c8c3ab9f4112581c3958af2a09a0c029c4203c0be543b8",
+      "pngSha256": "0a3a4d0532f7b91cfebe481e463b6e85bf179c8f5bd07c62783caf78d3e2c5f8",
+      "pngBytes": 1118
+    },
+    {
+      "name": "dressed_l2_color",
+      "width": 64,
+      "height": 64,
+      "decodedRgbaSha256": "d7ae1d9129519ba02712345132e9e7351a501e0d6662ce229a74e4538ae96bca",
+      "pngSha256": "0ccb0beca01e11b68e43c970c1ec705d9d04abbbca99bfece433ae1eab85bf07",
+      "pngBytes": 2657
+    },
+    {
+      "name": "dressed_l2_orm",
+      "width": 32,
+      "height": 32,
+      "decodedRgbaSha256": "2439c0f6d140645c64afe8211e4f712d176a3593bf5ea31f9176659d0a83f77c",
+      "pngSha256": "39fb131056c92f6413be940d1250fe5e0af530aa6242c0fa78de9ba64a36d629",
+      "pngBytes": 1339
+    },
+    {
+      "name": "oak_l2_color",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "8fc353104ec48bbb22d4a6a95135f8cf33196f1eb4cf7096bed2878dfe21b658",
+      "pngSha256": "9df079e101456a268ba42a6f9ffc97e21f018e301313d76767c55695b2ebfba9",
+      "pngBytes": 10315
+    },
+    {
+      "name": "oak_l2_orm",
+      "width": 32,
+      "height": 32,
+      "decodedRgbaSha256": "ad42742171b703cd83bf9210a0664aa65a770e24957e6f6e333013e336aee2ce",
+      "pngSha256": "9b1d3b8d8613731d389281be9a4e7dd1e9c4f42e2abf7befc1d43a5174bea470",
+      "pngBytes": 1303
+    },
+    {
+      "name": "plank_l2_color",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "603818c77ddd8cc0f47581ae7323d3751aafd0b7c9fa4e27bc20e79e0bdce059",
+      "pngSha256": "0ad7f1dfa208d35c7bd9aa197610ab00369b5e37dfee5169bab09a48fdb4d94f",
+      "pngBytes": 5931
+    },
+    {
+      "name": "plank_l2_orm",
+      "width": 32,
+      "height": 32,
+      "decodedRgbaSha256": "b07b53c3a725dc74c051253969d778a698d3a8ab80e3e33e91331425431fbba2",
+      "pngSha256": "a15d59d4c23a3c86a6fab41d7cdbbd0ca5917a92303ef6484f6af68439a4fc9d",
+      "pngBytes": 1209
+    },
+    {
+      "name": "shingle_l2_color",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "ee91d2be3e6b2a960c082423cfa36b9de6afd10929a079ba9b33a6581b4bc18e",
+      "pngSha256": "bd6bc1fd9794500e29b8e8a79d452759498b41cabab8231a7ed13b3748f827c4",
+      "pngBytes": 9076
+    },
+    {
+      "name": "shingle_l2_orm",
+      "width": 32,
+      "height": 32,
+      "decodedRgbaSha256": "489be5826fc47bf7ce65410248188694c166af6b887ddc35cf1ac25d060f7ec6",
+      "pngSha256": "9764dff7f40dcfd34fd67e3ef1af3ad3238847756367b5d016376644a257f5fa",
+      "pngBytes": 1285
+    },
+    {
+      "name": "stone_l2_color",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "dd3b44cc5c5f960861b2fc091659846ff3a03576fd34c9266497bab64aa1fb52",
+      "pngSha256": "d3155346341629ec035b9958d6b1df68da2620f99498c83327132e9bf0b22e89",
+      "pngBytes": 11779
+    },
+    {
+      "name": "stone_l2_orm",
+      "width": 32,
+      "height": 32,
+      "decodedRgbaSha256": "39079cc8ea71e4626041f4a8e42b6c44dd432bc6bce1e1bc0db89746bcdbdc41",
+      "pngSha256": "7f6db1170da153c5685409589a0b777cf1056abcc5d0c3a4a6dbc85b4254c4ea",
+      "pngBytes": 1346
+    },
+    {
+      "name": "thatch_l2_color",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "d8ac534d8c856275bf5fbc54dad6773565d96155fa9f513849590a7dd80a6bd3",
+      "pngSha256": "c2e1f81d03b14a3b413a0523df2c286c1cb15c9320fd6bfbef35252179f20a52",
+      "pngBytes": 13220
+    },
+    {
+      "name": "thatch_l2_orm",
+      "width": 32,
+      "height": 32,
+      "decodedRgbaSha256": "a48df09409d0adcde50ea6aaac8cf73f8fdace8f5091eecd4acc6fa4431ffad8",
+      "pngSha256": "23d3efd9dc8ec8ea1dd047e95d65b0c9c89d37082f9405158dda6425e5d36d56",
+      "pngBytes": 1087
+    },
+    {
+      "name": "wood_l2_color",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "6f52d9c7bec87d6742b7754d9bd5d2ded8b93fc577b201c1a50cc7cfa975abd3",
+      "pngSha256": "935f19a2d4b19aadcfa45a9bae38f3b3e29d2b9555bb8d76f7271bffc123d280",
+      "pngBytes": 5784
+    },
+    {
+      "name": "wood_l2_orm",
+      "width": 32,
+      "height": 32,
+      "decodedRgbaSha256": "465998b60b21bcde608726b4ce5595beeb5a40dc0af3fd800ad9ee143343dd6d",
+      "pngSha256": "7ba4de68a3f6858714785c1974935a215bd7542b12df36bf93f3d9f0f5dedcf1",
+      "pngBytes": 1250
+    }
+  ],
+  "noGeometryOrTopologyGeneration": true,
+  "nodeMeshMaterialSceneArraysUnchanged": true,
+  "noUpscaling": true,
+  "standardGlbNoRequiredExtensions": true,
+  "output": {
+    "file": "tevy-timber-frame-house-lod2-standard.glb",
+    "sha256": "f870603192380885f0a251f1ccfcca9d6581d06f2a5a3c767fe43bcf067cb341",
+    "bytes": 281684
+  },
+  "browser": false,
+  "gameRuntime": false,
+  "gameExport": false
+}

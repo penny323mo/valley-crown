@@ -1,0 +1,262 @@
+{
+  "source_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+  "rows": [
+    {
+      "role": "Skin_2",
+      "triangles": 1308,
+      "material": {
+        "name": "Skin_2",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.7454042095403874,
+            0.39675523072562685,
+            0.22696587351009836,
+            1
+          ],
+          "roughnessFactor": 0.62,
+          "metallicFactor": 0
+        }
+      }
+    },
+    {
+      "role": "Hair_Brown",
+      "triangles": 2240,
+      "material": {
+        "name": "Hair_Brown",
+        "doubleSided": true,
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1946178304415758,
+            0.08437621154414882,
+            0.03688945040110004,
+            1
+          ],
+          "roughnessFactor": 0.55,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 0
+          }
+        },
+        "normalTexture": {
+          "index": 1
+        }
+      },
+      "native_source_position_area_m2": 0.1428757756948471,
+      "uv_area": 38.87967300415039,
+      "uv_repeats_per_source_meter": 16.49612808227539,
+      "uv_bytes_sha256": "20814a7714c80e9f1d77c085baaf693f07246a3fa6006e2c034577e0e4ba7b0f",
+      "position_bytes_sha256": "c4baffd8c71e25b0c9c2f75a3ec8d3d04ed381e0994a8a3c549f9a7f134bce5f",
+      "indices_bytes_sha256": "46ff15dd5ddbda1f8a736becf0b453755c0d1b4e7666b625e0ef93031e1f5f64",
+      "uv_span": [
+        9.42477798461914,
+        26.605619430541992
+      ]
+    },
+    {
+      "role": "Leather_Brown",
+      "triangles": 1128,
+      "material": {
+        "name": "Leather_Brown",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.25415209433082675,
+            0.12743768043564743,
+            0.06124605423161761,
+            1
+          ],
+          "roughnessFactor": 0.55,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 2
+          }
+        },
+        "normalTexture": {
+          "index": 3
+        }
+      },
+      "native_source_position_area_m2": 0.28275609016418457,
+      "uv_area": 20.38555908203125,
+      "uv_repeats_per_source_meter": 8.490931510925293,
+      "uv_bytes_sha256": "2cfd47332298c761cc8d26256d46375fcaf415ab7b7187e116f75a78e7980017",
+      "position_bytes_sha256": "87fe8dd1c582063ebf1b911fe7e58ec5f1fd9f3e2e400cc429043a222953d378",
+      "indices_bytes_sha256": "4ae5869ef2d51f362424b3c8da884a270ed4745c7180fcfa1b3f3ec4a762a7df",
+      "uv_span": [
+        14.094350814819336,
+        8.637856483459473
+      ]
+    },
+    {
+      "role": "Sole_Black",
+      "triangles": 200,
+      "material": {
+        "name": "Sole_Black",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.012286488356915872,
+            0.012286488356915872,
+            0.013702083047289686,
+            1
+          ],
+          "roughnessFactor": 0.85,
+          "metallicFactor": 0
+        }
+      }
+    },
+    {
+      "role": "Face_G",
+      "triangles": 3072,
+      "material": {
+        "name": "Face_G",
+        "pbrMetallicRoughness": {
+          "roughnessFactor": 0.62,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 4
+          }
+        }
+      },
+      "native_source_position_area_m2": 0.1214173212647438,
+      "uv_area": 1.0,
+      "uv_repeats_per_source_meter": 2.8698532581329346,
+      "uv_bytes_sha256": "2776bcdb6dc525cc877175e7fc941e430bb1af659501e5ae695ce60e1fe87235",
+      "position_bytes_sha256": "d53863551dabe0dd50f8a13d3fa4ae375b54186a5dcd819cbc0ff68c55028c33",
+      "indices_bytes_sha256": "72bab8e0c984168b65605b33bbc78b97b75fec4fdd34787f5e5c6eed9c47fcfa",
+      "uv_span": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "role": "Wool_Brown",
+      "triangles": 1476,
+      "material": {
+        "name": "Wool_Brown",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1119324278369056,
+            0.06124605423161761,
+            0.0295568344378088,
+            1
+          ],
+          "roughnessFactor": 0.95,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 5
+          }
+        },
+        "normalTexture": {
+          "index": 6
+        }
+      },
+      "native_source_position_area_m2": 0.6456537246704102,
+      "uv_area": 162.89157104492188,
+      "uv_repeats_per_source_meter": 15.88361930847168,
+      "uv_bytes_sha256": "74f1f9491763e69ef8b9a4692296da5462ea0e2d7fd5524741b26143769e0dc3",
+      "position_bytes_sha256": "7bcd70c2edc2b8d222f5e58b9e19e255a3e977ed793c69b04516556524d40d03",
+      "indices_bytes_sha256": "6354fd679ac320d172a7f7e3235673251fe9e1df60d78127966bff6ae5e364a4",
+      "uv_span": [
+        9.42477798461914,
+        8.641666412353516
+      ]
+    },
+    {
+      "role": "Wool_Green",
+      "triangles": 1304,
+      "material": {
+        "name": "Wool_Green",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.07618538148130785,
+            0.10224173308810132,
+            0.042311410620809675,
+            1
+          ],
+          "roughnessFactor": 0.95,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 5
+          }
+        },
+        "normalTexture": {
+          "index": 6
+        }
+      },
+      "native_source_position_area_m2": 0.19228623807430267,
+      "uv_area": 30.987581253051758,
+      "uv_repeats_per_source_meter": 12.694621086120605,
+      "uv_bytes_sha256": "0bb7b502f197b63920fb82edbfb4a7bff7de49ebe2c99b3a1ba8aa8e0978bc9b",
+      "position_bytes_sha256": "84250cda53de877175467eb8d9f124fe6ad6c3412976372a1e5d7443dd94dd03",
+      "indices_bytes_sha256": "0a440f8231b99b798585c818e8f432e10e686567bc6fe49be116bbb33ec14d56",
+      "uv_span": [
+        5.824060440063477,
+        2.360342025756836
+      ]
+    },
+    {
+      "role": "Wool_Cream",
+      "triangles": 4828,
+      "material": {
+        "name": "Wool_Cream",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6239603916750761,
+            0.5520114015120001,
+            0.39157247774972326,
+            1
+          ],
+          "roughnessFactor": 0.95,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 5
+          }
+        },
+        "normalTexture": {
+          "index": 6
+        }
+      },
+      "native_source_position_area_m2": 1.8797495365142822,
+      "uv_area": 483.92828369140625,
+      "uv_repeats_per_source_meter": 16.045028686523438,
+      "uv_bytes_sha256": "1c1ba2a8586468c886c6369c48db5e0f6d618f1e809ed69ee20f133eecf58707",
+      "position_bytes_sha256": "f5327aab7b6d187eb538586eb264ef1bad0f866a691170f5ec8b2e4d872af87b",
+      "indices_bytes_sha256": "25e372b86ce633d7841e527fac459a637378683effccf75349993379248b1dfe",
+      "uv_span": [
+        20.943950653076172,
+        10.85428524017334
+      ]
+    },
+    {
+      "role": "Wrap_Wool",
+      "triangles": 1260,
+      "material": {
+        "name": "Wrap_Wool",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.26225065752969623,
+            0.20155625379439707,
+            0.12213877222960187,
+            1
+          ],
+          "roughnessFactor": 0.95,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 7
+          }
+        },
+        "normalTexture": {
+          "index": 8
+        }
+      },
+      "native_source_position_area_m2": 0.3526202440261841,
+      "uv_area": 56.35536193847656,
+      "uv_repeats_per_source_meter": 12.641947746276855,
+      "uv_bytes_sha256": "d1cf3b19fdbcb499226eefe96a01047f68ce2b38ec87da2e2a4328a9f9835a17",
+      "position_bytes_sha256": "f9c0d5a855c60697d9ce0403dcc353f66f1c429b21ffe07e86ed6be21e27a6d0",
+      "indices_bytes_sha256": "ab64862c45dcf999ca98c9caf9694f4e6a8fb9dfde2e20661bdf7b43c03ba12d",
+      "uv_span": [
+        6.2831854820251465,
+        4.484617233276367
+      ]
+    }
+  ]
+}

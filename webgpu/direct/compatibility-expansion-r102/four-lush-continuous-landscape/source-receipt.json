@@ -1,0 +1,133 @@
+{
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_frozen_base_files_verified": true,
+  "actual_import": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base": {
+    "full": [
+      2753,
+      "7026749f44f344424f9f13d231320560a9d45797a2a27fe92842d26197147d2d"
+    ],
+    "import": [
+      572,
+      "e8c8133c0c90adec8920a1188743d92e9d358c7d25f5261de23ac1ad242a4c2e"
+    ],
+    "source": [
+      2101,
+      "baed65f6749b9d616adce86e2ceba67f4f28c47837c2ced1519d5a9b351418a5"
+    ]
+  },
+  "exact_changes": {
+    "art/native-r96-forest/R101-WOODLAND-COLOR-GRADE.json": {
+      "after": "1b1d91e98e052f90b87a5357695c5d1e64690dc23ca5beff16a5c32a4c9ee835",
+      "before": null,
+      "bytes": 1815,
+      "lane": "R101 lush woodland color grade",
+      "source": "/tmp/vc-r101-prep/four-lush-woodland/art/native-r96-forest/R101-WOODLAND-COLOR-GRADE.json"
+    },
+    "art/native-r96-forest/beech-leaf-rgba8-full-mips.bin": {
+      "after": "cdfb60c2d2b755b8f47edccbef2b0428a09aa2f50905e70df654e3a31ba6212b",
+      "before": "7635f2cf5abe278708b4a87b01577588c1488806a7a452c48b265a52eaca7da5",
+      "bytes": 1398100,
+      "lane": "R101 lush woodland color grade",
+      "source": "/tmp/vc-r101-prep/four-lush-woodland/art/native-r96-forest/beech-leaf-rgba8-full-mips.bin"
+    },
+    "art/native-r96-forest/spruce-leaf-rgba8-full-mips.bin": {
+      "after": "6cfd2f9aa41d70aa3c3994455ba06f1eb9bdaac9a2b6a993c099bece1cf02a38",
+      "before": "2d64a6eb61af28616e9b0b0f78f6789d411716f8cff343f0ae9e7fb0b5d37822",
+      "bytes": 5592404,
+      "lane": "R101 lush woodland color grade",
+      "source": "/tmp/vc-r101-prep/four-lush-woodland/art/native-r96-forest/spruce-leaf-rgba8-full-mips.bin"
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "after": "b578a4aab16fa067c459fb9fa1e74066769f9d845aba0c65294b5558b309fb78",
+      "before": "33af416da7ba3180f72475294cb198d5531cb46634eb21f983a941aa4538f355",
+      "bytes": 11178,
+      "lane": "R101 continuous broad/strict legal decor",
+      "source": "/workspace/scratch/539b1a9434de/vc-r101-landscape-boundary-blend-prep/frontier_r70_native_four_hd.gd"
+    },
+    "frontier_r82_native_environment.gd": {
+      "after": "df874128837a11cc39cb9bb4ed2179ca298420504a014f8c2160e74d9ab44ceb",
+      "before": "e81389f3264e1d1c74f9cb9434b49b59a74f8904b31539792b8e7415b3c047f9",
+      "bytes": 20650,
+      "lane": "R101 lush woodland + exact continuous boundary two edits",
+      "source": "/tmp/vc-r102-prep/four-lush-continuous-landscape/merged/frontier_r82_native_environment.gd"
+    },
+    "frontier_r89_native_courtyard.gd": {
+      "after": "3148e47335addfdd068b082d605397626f4e86c23550b19a1211e11e057c9198",
+      "before": "665c5eb9576b2cf7f799a5b04e4166893ec80d352f22a0a348ba4c5158c119a0",
+      "bytes": 6856,
+      "lane": "R101 continuous broad/strict legal decor",
+      "source": "/workspace/scratch/539b1a9434de/vc-r101-landscape-boundary-blend-prep/frontier_r89_native_courtyard.gd"
+    },
+    "frontier_v14_civic_product_district_ground.gdshader": {
+      "after": "aca605978b8d3f40c7c73df29175b0980960fddcaa47c9737d4d986fed73f3db",
+      "before": "4ad35ab3fc02696f06efa767ff80205e6ebe05f8ad49b7220bffea86b4b49320",
+      "bytes": 45453,
+      "lane": "R101 continuous broad/strict legal decor",
+      "source": "/workspace/scratch/539b1a9434de/vc-r101-landscape-boundary-blend-prep/frontier_v14_civic_product_district_ground.gdshader"
+    },
+    "frontier_v14_civic_product_ground.gdshader": {
+      "after": "d7bb174a2acfe073ccabc48b44e86fbdd09f76d69e5401557772efd71fd05ceb",
+      "before": "c0496985b405daec9420ecb52163b31e8b2c03c9e3f73883f531cf7b308f13a6",
+      "bytes": 39513,
+      "lane": "R101 continuous broad/strict legal decor",
+      "source": "/workspace/scratch/539b1a9434de/vc-r101-landscape-boundary-blend-prep/frontier_v14_civic_product_ground.gdshader"
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "after": "6571f7366ce5e4ca351c7553ecaaa97c34654a4b2bb6ff0f24b6ad591f0792b1",
+      "before": "f486cdc68e8ad508a529a4920572deb9cade9d3f3dcb198be5fc6e4844920a74",
+      "bytes": 46971,
+      "lane": "R101 continuous broad/strict legal decor",
+      "source": "/workspace/scratch/539b1a9434de/vc-r101-landscape-boundary-blend-prep/frontier_v19_timber_gate_forecourt_ground.gdshader"
+    }
+  },
+  "forest_quality_admitted": false,
+  "hud_touch_model_unchanged": true,
+  "input_receipts_and_ledgers": {
+    "/tmp/vc-r101-prep/four-lush-woodland/SHA256SUMS": "9abd09a1d48cc054636eb925df2f85dcc8d1eae473a6f2ce25263ee040bda3aa",
+    "/tmp/vc-r101-prep/four-lush-woodland/source-receipt.json": "2626ae813e2d19adca8bc1a7d0d1cfa2a1fbb41ef9cf0caab0b3b948a83ea214",
+    "/workspace/scratch/539b1a9434de/vc-r100-four-visual-forward-fix-source/source-receipt.json": "25f1855885987f7251c3f5f4e2c8589262cb7c9f7b862a22361ae0258c0dd43c",
+    "/workspace/scratch/539b1a9434de/vc-r101-landscape-boundary-blend-prep/source-receipt.json": "f0514c83507adc9473b228ae2e7734796dfbc8bbc4bc5d672436cc2b945b98a4"
+  },
+  "new_binary_paths": 0,
+  "new_provenance_json_paths": 1,
+  "one_intended_overlap_inverse_asserted": "frontier_r82_native_environment.gd",
+  "original_2k_photo_and_normal_assets_unchanged": [
+    {
+      "path": "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin",
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+    },
+    {
+      "path": "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin",
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+    },
+    {
+      "path": "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin",
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"
+    },
+    {
+      "path": "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin",
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+    }
+  ],
+  "predicted_pre_import": {
+    "full": [
+      2754,
+      "40bce1d1708bd34c297f5f6fb5b8033da80bc2817de8ca9e8a3e8a7b1bbaee98"
+    ],
+    "import": [
+      572,
+      "e8c8133c0c90adec8920a1188743d92e9d358c7d25f5261de23ac1ad242a4c2e"
+    ],
+    "source": [
+      2102,
+      "3333529420ad363360a065fd3213a5a47b637e8ceef56e5bf78be6fb7acd1e9d"
+    ]
+  },
+  "private": true,
+  "public": false,
+  "schema": "vc-r102-four-private-lush-continuous-landscape-source/1"
+}

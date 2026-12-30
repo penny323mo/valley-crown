@@ -1,0 +1,23 @@
+{
+  "base_view_sha256": "4adf6d4948b437b31c892ab04ae66f9037e4ed5a6274f2725e6f3a1a9bd3fc65",
+  "exact_result_if_applied_to_base": "f885605294375fec3930e43cf219ddc6279f958c0dc80ae88a8a1600e9f8ba9b",
+  "hooks": [
+    {
+      "anchor": "const R90CompactAim=preload(\"res://frontier_r90_native_compact_aim.gd\")",
+      "before": "const R114AuthoredMarket=preload(\"res://frontier_r114_authored_market.gd\")\nvar r114_authored_market=R114AuthoredMarket.new()\n"
+    },
+    {
+      "anchor": "\tr90_compact_aim.tick(self)",
+      "after": "\n\tr114_authored_market.tick(self)"
+    },
+    {
+      "anchor": "func r82_native_environment_receipt()->Dictionary:return r82_environment.receipt(self)",
+      "after": "\nfunc r114_authored_market_receipt()->Dictionary:return r114_authored_market.receipt(self)"
+    },
+    {
+      "anchor": "func _r53_release_landscape():",
+      "after": "\n\tr114_authored_market.reset()"
+    }
+  ],
+  "note": "Apply to later source only if unique anchors and same scope semantics; do not overwrite R113 current view."
+}

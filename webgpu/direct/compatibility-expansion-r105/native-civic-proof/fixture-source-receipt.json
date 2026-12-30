@@ -1,0 +1,30 @@
+{
+  "schema": "vc-r105-external-native-civic-proof-recipe/1",
+  "fixture": {
+    "bytes": 10788,
+    "sha256": "56e5d9597840b9a9893d5b2c8cba8acce89733278bac9ee0f2c496e070fca179"
+  },
+  "canonical_source_receipt": {
+    "bytes": 3833,
+    "sha256": "842201a80fbe630b7a3a720dad0f67a89cf170547e6b1b822fbd9d370a186a1b"
+  },
+  "helper": {
+    "bytes": 14035,
+    "sha256": "4d5bfd7a049d5d5fb2af77bbc39bb47091558a603ae69c082ca008c1601b93d5"
+  },
+  "view": {
+    "bytes": 29162,
+    "sha256": "208864afa5e8e8e16f7587f0190f84d67ba1e75a93d8b14d9f4e0aa8847d09bb"
+  },
+  "external_fixture": true,
+  "check_only_then_one_actual_native_invocation": true,
+  "ordinary_model_ticks": 40,
+  "max_presentation_refresh_frames": 40,
+  "expected_source_triangles": 32246,
+  "expected_roles": 14,
+  "expected_meshes": 25,
+  "actual_run": false,
+  "actual_game_raster": false,
+  "phone": false,
+  "public": false
+}

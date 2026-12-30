@@ -1,0 +1,123 @@
+{
+  "actual_browser": false,
+  "actual_native_receipt_sha256": "9ed65629ac656f5b410d77e097ca266a4cc64725d61dc000fb3a36d15443b4d5",
+  "actual_native_scope": {
+    "actual_native_raster": false,
+    "combined_browser_actual_proof_required": true,
+    "forest_quality_admitted": false,
+    "native_current_private_forest_ground_hud_pass": true,
+    "native_receipt_sha256": "9ed65629ac656f5b410d77e097ca266a4cc64725d61dc000fb3a36d15443b4d5"
+  },
+  "actual_native_source_receipt_sha256": "25f1855885987f7251c3f5f4e2c8589262cb7c9f7b862a22361ae0258c0dd43c",
+  "actual_pack_chunks_written": false,
+  "actual_runtime": false,
+  "actual_wasm_chunks_written": false,
+  "entry": "frontier-four-r103-native-multipart-dd3bbf4a7b9f6dac27c51556fc59c2b581b864c7e7945a047c9812f6682d76d7.html",
+  "entry_sha256": "684b94c7c97a855f3e0e719744b100ecaafe472307e69bb8ca0a2232a0bd0f9e",
+  "files": {
+    "frontier-four-r103-native-multipart-dd3bbf4a7b9f6dac27c51556fc59c2b581b864c7e7945a047c9812f6682d76d7.html": {
+      "bytes": 3125,
+      "sha256": "684b94c7c97a855f3e0e719744b100ecaafe472307e69bb8ca0a2232a0bd0f9e"
+    },
+    "frontier-r100-native-playable-private-e255db07b1eece8fa041dd11c75142e6f247cf8bc210bd3cb745a2008ed93b3a.js": {
+      "bytes": 317701,
+      "sha256": "e255db07b1eece8fa041dd11c75142e6f247cf8bc210bd3cb745a2008ed93b3a"
+    },
+    "index.html": {
+      "bytes": 708,
+      "sha256": "8991365dfdf5befa61384fd4d3b8b8f683499bd74155369390a4ff518dc6c91e"
+    },
+    "latest-native.json": {
+      "bytes": 454,
+      "sha256": "7538546d7ea930714d2e8ad3a47cfba4719524e108517761d6bd6c4dacd24437"
+    },
+    "multipart-pck-5c22acdab19419da5c2494fa4900374c84c592e1713f7bb2d3fe4f6232d34644.json": {
+      "bytes": 6531,
+      "sha256": "6f84177cb99bdd5ad8916cac072fc502e5f980fc4b3008c54c7fa034a2b33f09"
+    },
+    "native-only-manifest-cd55ed30f68e6a45b6c4f7c103c82980c54cf1d8ec735432ac1157465164d771.json": {
+      "bytes": 2952,
+      "sha256": "cd55ed30f68e6a45b6c4f7c103c82980c54cf1d8ec735432ac1157465164d771"
+    },
+    "runtime/latest-native-entry.mjs": {
+      "bytes": 1560,
+      "sha256": "88ad8619022ea4190a6e9db04187ff45dda6bf64f7aef9b18e52f6a6a17ddf88"
+    },
+    "runtime/native-only-boot-1687b3c71da2603c88498854b5122938373590222d1da120d85dfe8e8049422c.mjs": {
+      "bytes": 6779,
+      "sha256": "1687b3c71da2603c88498854b5122938373590222d1da120d85dfe8e8049422c"
+    },
+    "runtime/r103-multipart-artifact.mjs": {
+      "bytes": 4216,
+      "sha256": "91eccbc4f94dd04561b8f526485b012015922c4d0ff159d06bf0697837add42a"
+    }
+  },
+  "generated_engine_static_evidence": {
+    "copy_to_fs_copies": "FS.writeFile(path,new Uint8Array(buffer))",
+    "memfs_can_own": "node.contents=buffer.subarray(offset,offset+length);node.usedBytes=length;return length",
+    "memfs_normal_copy": "node.contents=buffer.slice(offset,offset+length);node.usedBytes=length;return length",
+    "no_threads": "godot.web.template_release.wasm32.nothreads.wasm",
+    "preloaded_to_fs": "me.rtenv['copyToFS'](file.path, file.buffer)",
+    "startGame_network_preload": "this.preloadFile(pack, pack)",
+    "start_call_main": "me.rtenv['callMain'](me.config.args)",
+    "write_file_can_own": "FS.write(stream,data,0,data.byteLength,undefined,opts.canOwn)"
+  },
+  "immutable_manifest": "native-only-manifest-cd55ed30f68e6a45b6c4f7c103c82980c54cf1d8ec735432ac1157465164d771.json",
+  "original_companions": {
+    "frontier-r100-native-playable-private.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-r100-native-playable-private.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-r100-native-playable-private.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-r100-native-playable-private.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-r100-native-playable-private.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-r100-native-playable-private.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "passive-host-source.json": {
+      "bytes": 353,
+      "sha256": "acd44281296cd4ace418edb4526f02cae458428eca825e314d02b531e43580f3"
+    },
+    "runtime/r65-frame-attest.mjs": {
+      "bytes": 2736,
+      "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf"
+    },
+    "runtime/r83-startup-admission.mjs": {
+      "bytes": 24399,
+      "sha256": "b7da67a8bf482c5a4b7bc9c8ec7dcc61b7f8f316245e40447d0572696c961897"
+    },
+    "runtime/wait-current-four-native-aim-r90.mjs": {
+      "bytes": 3612,
+      "sha256": "07f33e3c80fab3bc304a03672e99eeaa04632de531cbf734cae74348367cd39d"
+    }
+  },
+  "original_generated_engine_sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+  "original_pack": {
+    "bytes": 145733748,
+    "path": "frontier-r100-native-playable-private-5c22acdab19419da5c2494fa4900374c84c592e1713f7bb2d3fe4f6232d34644.pck",
+    "sha256": "5c22acdab19419da5c2494fa4900374c84c592e1713f7bb2d3fe4f6232d34644"
+  },
+  "original_wasm": {
+    "bytes": 37700666,
+    "path": "frontier-r100-native-playable-private.wasm",
+    "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+  },
+  "public": false,
+  "schema": "vc-r103-source-only-native-multipart-package/1",
+  "source_export_sha256": "4f0acc50d29129250362184da34d4beb185497db03c86e2ea2245c8b5d8f104e",
+  "source_stage_sha256": "1047ddf038426af7df7383d4abe9f4e35065ac6cfb30df6c1643257892143054"
+}

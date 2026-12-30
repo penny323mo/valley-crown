@@ -1,0 +1,273 @@
+{
+  "bakers-awning-stall": {
+    "slug": "bakers-awning-stall",
+    "name": "Baker's Awning Stall",
+    "category": "props",
+    "tags": [
+      "medieval",
+      "fantasy",
+      "rpg",
+      "market",
+      "market day",
+      "town",
+      "village",
+      "town square",
+      "vendor",
+      "stall",
+      "market stall",
+      "awning",
+      "canopy",
+      "bakery",
+      "bread",
+      "loaves",
+      "baskets",
+      "counter",
+      "prop"
+    ],
+    "description": "A baker's market stall 2.5 m wide under a red and cream striped awning. Its plank counter holds baskets of loaves and round breads, with a sack beneath.",
+    "license": "CC0-1.0",
+    "version": 1,
+    "changes": "First release.",
+    "created": "2026-11-07",
+    "updated": "2026-11-07",
+    "units": "meters",
+    "up": "+Y",
+    "forward": "+Z",
+    "dimensions": {
+      "x": 2.52,
+      "y": 2.527,
+      "z": 1.357
+    },
+    "parts": [],
+    "animations": [],
+    "wind": false,
+    "preview": "/models/bakers-awning-stall/v1/preview.webp",
+    "files": [
+      {
+        "lod": 0,
+        "path": "/models/bakers-awning-stall/v1/lod0.glb",
+        "bytes": 246552,
+        "sha256": "1dbdcbc776118681e4d2ba5df0413b7228817d5fbeb0bd409996ec737fdefbad",
+        "triangles": 4546
+      },
+      {
+        "lod": 1,
+        "path": "/models/bakers-awning-stall/v1/lod1.glb",
+        "bytes": 92032,
+        "sha256": "3356ec1b33c2b2dc45aef050040de2610f4db5628009b7d46175a7ff324eeb82",
+        "triangles": 2182
+      },
+      {
+        "lod": 2,
+        "path": "/models/bakers-awning-stall/v1/lod2.glb",
+        "bytes": 38640,
+        "sha256": "dce7eeee518c16ecbe70eef40a49346df152d4c2a44f0653f1cbe234e61d303f",
+        "triangles": 1160
+      }
+    ]
+  },
+  "blacksmith-forge": {
+    "slug": "blacksmith-forge",
+    "name": "Blacksmith Forge",
+    "category": "buildings",
+    "tags": [
+      "medieval",
+      "village",
+      "blacksmith",
+      "smithy",
+      "forge",
+      "workshop",
+      "anvil",
+      "bellows",
+      "grindstone",
+      "hearth",
+      "timber frame",
+      "shingle roof",
+      "crafting",
+      "fantasy",
+      "rpg",
+      "survival",
+      "strategy"
+    ],
+    "description": "Open-fronted medieval blacksmith's workshop about 8 x 6 m under an oak shingle roof. A stone forge hearth with glowing coals and a hooded flue, leather bellows, an anvil on a stump, a quench trough, tool racks, a grindstone and a charcoal heap fill the earth floor.",
+    "license": "CC0-1.0",
+    "version": 1,
+    "changes": "First release.",
+    "created": "2026-10-30",
+    "updated": "2026-11-06",
+    "units": "meters",
+    "up": "+Y",
+    "forward": "+Z",
+    "dimensions": {
+      "x": 9.39,
+      "y": 7.341,
+      "z": 7.029
+    },
+    "parts": [
+      "bellows",
+      "grindstone"
+    ],
+    "animations": [],
+    "wind": false,
+    "preview": "/models/blacksmith-forge/v1/preview.webp",
+    "files": [
+      {
+        "lod": 0,
+        "path": "/models/blacksmith-forge/v1/lod0.glb",
+        "bytes": 1857400,
+        "sha256": "a2d0b78903c77bdb13cf61713847e01160ff28fa0a00d1b3fb1cd90de960bbf5",
+        "triangles": 9334
+      },
+      {
+        "lod": 1,
+        "path": "/models/blacksmith-forge/v1/lod1.glb",
+        "bytes": 662724,
+        "sha256": "18de346359f99a4c9f21cd2fe23a3e117d9604c73a88407b1bb731dbfb651135",
+        "triangles": 6480
+      },
+      {
+        "lod": 2,
+        "path": "/models/blacksmith-forge/v1/lod2.glb",
+        "bytes": 148752,
+        "sha256": "3fd781dde3cbeda15a90b2c106464cdbf21da0f8207ef5dc0074b4585611d1cb",
+        "triangles": 1570
+      }
+    ]
+  },
+  "cloth-merchants-stall": {
+    "slug": "cloth-merchants-stall",
+    "name": "Cloth Merchant's Stall",
+    "category": "props",
+    "tags": [
+      "medieval",
+      "fantasy",
+      "rpg",
+      "market",
+      "market day",
+      "town",
+      "village",
+      "town square",
+      "vendor",
+      "stall",
+      "cloth",
+      "fabric",
+      "textiles",
+      "bolts",
+      "merchant",
+      "prop"
+    ],
+    "description": "A cloth merchant's stall 2 m wide with bolts of bright dyed cloth on the counter and lengths hanging from a rail.",
+    "license": "CC0-1.0",
+    "version": 1,
+    "changes": "First release.",
+    "created": "2026-11-07",
+    "updated": "2026-11-07",
+    "units": "meters",
+    "up": "+Y",
+    "forward": "+Z",
+    "dimensions": {
+      "x": 1.98,
+      "y": 2.03,
+      "z": 1.072
+    },
+    "parts": [],
+    "animations": [],
+    "wind": false,
+    "preview": "/models/cloth-merchants-stall/v1/preview.webp",
+    "files": [
+      {
+        "lod": 0,
+        "path": "/models/cloth-merchants-stall/v1/lod0.glb",
+        "bytes": 161952,
+        "sha256": "952a0f1ae75feacad7e5b33bb7caf4e9f07f3a41871749f309970a11e5a59fc2",
+        "triangles": 4584
+      },
+      {
+        "lod": 1,
+        "path": "/models/cloth-merchants-stall/v1/lod1.glb",
+        "bytes": 52944,
+        "sha256": "8e9df246b87e41622e14a94903a8d06644473d0676f7d6b94eedc294f0620666",
+        "triangles": 1724
+      },
+      {
+        "lod": 2,
+        "path": "/models/cloth-merchants-stall/v1/lod2.glb",
+        "bytes": 24344,
+        "sha256": "6acc975875195932ffce71c68d2957d1da144d1a17181af870cef88450915e47",
+        "triangles": 742
+      }
+    ]
+  },
+  "timber-frame-house": {
+    "slug": "timber-frame-house",
+    "name": "Timber-Framed House",
+    "category": "buildings",
+    "tags": [
+      "medieval",
+      "village",
+      "house",
+      "cottage",
+      "timber frame",
+      "half-timbered",
+      "tudor",
+      "thatch",
+      "thatched roof",
+      "wattle and daub",
+      "jetty",
+      "woodshed",
+      "interior",
+      "rural",
+      "fantasy",
+      "rpg",
+      "survival",
+      "strategy"
+    ],
+    "description": "Two-storey medieval timber-framed cottage about 9 x 6 m with a jettied upper floor and a steep thatched roof. Dark oak framing over lime-washed daub, a stone chimney, shuttered windows and a lean-to woodshed; the ground floor is one furnished room you can walk into.",
+    "license": "CC0-1.0",
+    "version": 1,
+    "changes": "First release.",
+    "created": "2026-10-30",
+    "updated": "2026-11-06",
+    "units": "meters",
+    "up": "+Y",
+    "forward": "+Z",
+    "dimensions": {
+      "x": 13.097,
+      "y": 10.44,
+      "z": 7.484
+    },
+    "parts": [
+      "door",
+      "shutter_1",
+      "shutter_2",
+      "shutter_3",
+      "shutter_4"
+    ],
+    "animations": [],
+    "wind": false,
+    "preview": "/models/timber-frame-house/v1/preview.webp",
+    "files": [
+      {
+        "lod": 0,
+        "path": "/models/timber-frame-house/v1/lod0.glb",
+        "bytes": 2064400,
+        "sha256": "0e78b4bda58e2cf55c8539ba32678c03f4c8115ce40fc00073db12afed2a53c1",
+        "triangles": 20308
+      },
+      {
+        "lod": 1,
+        "path": "/models/timber-frame-house/v1/lod1.glb",
+        "bytes": 751972,
+        "sha256": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+        "triangles": 10946
+      },
+      {
+        "lod": 2,
+        "path": "/models/timber-frame-house/v1/lod2.glb",
+        "bytes": 135500,
+        "sha256": "be0ed9e3f126adf698ac0a1eeecc067e55adc6bba2e4dedbd607c0bdd69c328f",
+        "triangles": 2054
+      }
+    ]
+  }
+}

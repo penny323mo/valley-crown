@@ -1,0 +1,123 @@
+{
+  "schema": "vc-r106-ambientcg-wood012-complete-original-pbr/1",
+  "source_page": "https://ambientcg.com/view?id=WoodSiding012",
+  "official_archive": "https://ambientcg.com/get?file=WoodSiding012_2K-JPG.zip",
+  "archive_sha256": "225b16078c8f0682b15d720abf7164463115da3ad7f7bbf67fcf02bd31c94cef",
+  "archive_bytes": 29187036,
+  "source_license": "CC0-1.0",
+  "source_license_url": "https://docs.ambientcg.com/license/",
+  "source_technique": "official authored procedural PBR per publisher page; API methods conflict, do not label scan",
+  "source_tile_metres": [
+    1.4,
+    1.4
+  ],
+  "archive_member_crc_pass": true,
+  "original_maps": {
+    "Color": {
+      "file": "WoodSiding012_2K-JPG_Color.jpg",
+      "sha256": "393a45ea5048dfa3812482c6f65004713485ae7fc8f78dd1afffacb492402bf1",
+      "bytes": 4437524,
+      "dims": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "crc32": "ccb0d600"
+    },
+    "NormalGL": {
+      "file": "WoodSiding012_2K-JPG_NormalGL.jpg",
+      "sha256": "0649be06406cd8c9b9bce048a3456569a510681afbca2b19dca1122f9aa0d01d",
+      "bytes": 8035989,
+      "dims": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "crc32": "12bc2b48"
+    },
+    "AmbientOcclusion": {
+      "file": "WoodSiding012_2K-JPG_AmbientOcclusion.jpg",
+      "sha256": "0542944905e335fbf9205a153a21e20d19b35b332c185d58de268816a9e7e8e3",
+      "bytes": 3260639,
+      "dims": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "crc32": "62c68447"
+    },
+    "Roughness": {
+      "file": "WoodSiding012_2K-JPG_Roughness.jpg",
+      "sha256": "b19b1dea2e4295dcb133110c276bbe4455a42be12e0cbda05efb99a9bd8c286e",
+      "bytes": 2434282,
+      "dims": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "crc32": "9fc05e55"
+    },
+    "Displacement": {
+      "file": "WoodSiding012_2K-JPG_Displacement.jpg",
+      "sha256": "43518d16c856a31395b137131c56032e3f42288164c8d23174cb804fc23888b6",
+      "bytes": 1535941,
+      "dims": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "crc32": "d119fbbd"
+    },
+    "NormalDX": {
+      "file": "WoodSiding012_2K-JPG_NormalDX.jpg",
+      "sha256": "f846fdecf9d8cc2c649de20ef2719693a0cad24a1599da3128da355dfe9c2503",
+      "bytes": 8027221,
+      "dims": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "crc32": "667090e2"
+    }
+  },
+  "source_vendor_godot_material_sha256": "fefe54363539468be23c5a964c5f20a51021652adf4520459f5a9aa2de1552ca",
+  "source_vendor_godot_material_bindings": [
+    "Color",
+    "NormalGL",
+    "AmbientOcclusion",
+    "Roughness",
+    "Displacement"
+  ],
+  "output_pins": {
+    "shingle_diff": {
+      "file": "WoodSiding012_2K-JPG_Color.jpg.bin",
+      "bytes": 4437524,
+      "sha": "393a45ea5048dfa3812482c6f65004713485ae7fc8f78dd1afffacb492402bf1",
+      "size": 2048
+    },
+    "shingle_normal": {
+      "file": "WoodSiding012_2K-JPG_NormalGL.jpg.bin",
+      "bytes": 8035989,
+      "sha": "0649be06406cd8c9b9bce048a3456569a510681afbca2b19dca1122f9aa0d01d",
+      "size": 2048
+    },
+    "shingle_arm": {
+      "file": "WoodSiding012_2K-JPG_ARM_2K.png.bin",
+      "bytes": 6518541,
+      "sha": "a4e7d7b682eb12f7daf4ae25298d471d97b11b1cb90a336c749055879952553e",
+      "size": 2048
+    }
+  },
+  "arm_channels": {
+    "R": "actual decoded source AmbientOcclusion, pixel-for-pixel",
+    "G": "actual decoded source Roughness, pixel-for-pixel",
+    "B": "0, nonmetal wood"
+  },
+  "output_arm_lossless_pixel_match": true,
+  "no_upscaling_or_fake_normal": true,
+  "displacement_not_used_for_mobile_visual_private_candidate": true,
+  "output_bytes": 18992054,
+  "actual_native": false,
+  "actual_raster": false,
+  "public": false
+}

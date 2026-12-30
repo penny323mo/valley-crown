@@ -1,0 +1,90 @@
+{
+  "actual_original_alpha_all_mips_preserved": true,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "actual_source_acquisition": true,
+  "bark_pixels": {
+    "beech": [
+      1024,
+      2048
+    ],
+    "spruce": [
+      512,
+      2048
+    ]
+  },
+  "base": "vc-r108-four-hd-materials-private-source/project",
+  "compressed_payload_bytes": 10160310,
+  "cutoff_new": 0.36,
+  "cutoff_prior": 0.42,
+  "decoded_payload_bytes": 61516464,
+  "files": {
+    "art/native-r96-forest/R107-OFFICIAL-2K-ATLAS-PROVENANCE.json": {
+      "new_bytes": 12853,
+      "new_sha256": "12e1706861e12b6704cd93666804ebb90635fe90054a90569a72b7c3cf8b3e55",
+      "old_bytes": 0,
+      "old_sha256": null
+    },
+    "art/native-r96-forest/beech-bark-high-source-mips.bin": {
+      "new_bytes": 2695592,
+      "new_sha256": "f2ac7d7c8bf88037e5fc9d4a83cba48cba9a13abb52a854d7b3e00b5af9e90f6",
+      "old_bytes": 0,
+      "old_sha256": null
+    },
+    "art/native-r96-forest/beech-leaf-rgba8-full-mips.bin": {
+      "new_bytes": 1747971,
+      "new_sha256": "e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4",
+      "old_bytes": 1398100,
+      "old_sha256": "cdfb60c2d2b755b8f47edccbef2b0428a09aa2f50905e70df654e3a31ba6212b"
+    },
+    "art/native-r96-forest/spruce-bark-high-source-mips.bin": {
+      "new_bytes": 1893179,
+      "new_sha256": "6fa312dea908b5765ad1326e065f50cd7b88ed84ac46eb57aee2262a4852d687",
+      "old_bytes": 0,
+      "old_sha256": null
+    },
+    "art/native-r96-forest/spruce-leaf-rgba8-full-mips.bin": {
+      "new_bytes": 3823568,
+      "new_sha256": "c36d432be380836a5e84e6e557a28d5a6e95021fbc31f1b8642a4a195880a2b1",
+      "old_bytes": 5592404,
+      "old_sha256": "6cfd2f9aa41d70aa3c3994455ba06f1eb9bdaac9a2b6a993c099bece1cf02a38"
+    },
+    "frontier_r82_native_environment.gd": {
+      "new_bytes": 25419,
+      "new_sha256": "a0af705d7819b8129c764163891baadfd4cd63697b1dc79d0f8bbe64bc69d5c0",
+      "old_bytes": 20650,
+      "old_sha256": "01eed59510f6ff414a21f72ae831b4f86bce3d457bad39ad7e7d33dc0b072c42"
+    }
+  },
+  "foliage_pixels": {
+    "beech": [
+      2048,
+      2048
+    ],
+    "spruce": [
+      2048,
+      2048
+    ]
+  },
+  "geometry_surfaces": 6,
+  "geometry_triangles": 37114,
+  "max_current_owned_groves": 2,
+  "mip_levels_lower": 11,
+  "native_placement_and_visibility_source_unchanged": true,
+  "normalized_source_layout_verified": true,
+  "official_source_originals": {
+    "european-beech-v1-lod0.glb": {
+      "bytes": 3477372,
+      "sha256": "f0dc876f2eaebc9ee71777e3f459f9e0d4e5b70996e402db4b435d99d09fc526"
+    },
+    "norway-spruce-v1-lod0.glb": {
+      "bytes": 4735960,
+      "sha256": "63d364cdec9bbcef366c25ed0397d17f3cff57d3e62cf8aff2ce06fc987fbbf7"
+    }
+  },
+  "phone_verified": false,
+  "public_admitted": false,
+  "r108_ground_source_unchanged": true,
+  "schema": "vc-r107-r108-official-2k-foliage-overlay/1",
+  "source_provenance_sha256": "12e1706861e12b6704cd93666804ebb90635fe90054a90569a72b7c3cf8b3e55"
+}

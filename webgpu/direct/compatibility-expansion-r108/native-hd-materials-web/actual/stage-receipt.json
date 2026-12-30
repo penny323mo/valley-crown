@@ -1,0 +1,86 @@
+{
+  "actual_export_sha256": "85a8d73bc10c58ade013df628e5df64adaca1b72addfa8cbd9b622e4e2fb920d",
+  "actual_native_art_proof_sha256": "afb230b3ea077b161e616357563f59d295a38c7da369d6ea7f19711ebee774be",
+  "browser": false,
+  "entry": "frontier-four-r108-native-playable-private.html",
+  "files": {
+    "frontier-four-r108-native-playable-private.html": {
+      "bytes": 2995,
+      "sha256": "ff72bdd4b7474ef716591b34586448a8b9844e74c516bf101323f2adc08bf3f7"
+    },
+    "frontier-r108-native-playable-private-04bf3ade6e9b877bf8f872a0cb01d76fc65a420555e2719e5399adf004a652ce.pck": {
+      "bytes": 174404316,
+      "sha256": "04bf3ade6e9b877bf8f872a0cb01d76fc65a420555e2719e5399adf004a652ce"
+    },
+    "frontier-r108-native-playable-private.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-r108-native-playable-private.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-r108-native-playable-private.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-r108-native-playable-private.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-r108-native-playable-private.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-r108-native-playable-private.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-r108-native-playable-private.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "native-only-manifest.json": {
+      "bytes": 2066,
+      "sha256": "5eb70096eb02bc93302867c333034668a56e80de0c21a56a6f58d3da8a85ac84"
+    },
+    "passive-host-source.json": {
+      "bytes": 353,
+      "sha256": "5a5bc03aab77d91fb718d50e11ebb6c8c11c6167933d8baae1a28808fce471db"
+    },
+    "runtime/native-only-boot.mjs": {
+      "bytes": 4910,
+      "sha256": "67ec5733e1bbffb6f1d9f48338d55c25b2f7d6da0abfe59dcc6b81158c1aa118"
+    },
+    "runtime/r65-frame-attest.mjs": {
+      "bytes": 2736,
+      "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf"
+    },
+    "runtime/r83-startup-admission.mjs": {
+      "bytes": 24399,
+      "sha256": "aa6e3483b8cffe3cd2fb43d95dc03c09bc96aed251804986989bae5da02287a4"
+    },
+    "runtime/wait-current-four-native-aim-r90.mjs": {
+      "bytes": 3612,
+      "sha256": "fedeed74bf14d92be6f9be7fe1df1c41576665faef60706d165fd5263a5f950f"
+    }
+  },
+  "manifest_sha256": "5eb70096eb02bc93302867c333034668a56e80de0c21a56a6f58d3da8a85ac84",
+  "native_observation_pair": {
+    "actual_native_raster": false,
+    "actual_target_native_runtime_verified": true,
+    "combined_browser_actual_proof_required": true,
+    "full_integrated_native_pass": false,
+    "native_cobblestone_qualified": false,
+    "native_current_castle_foliage_partial_pass": true,
+    "native_observation_engine": "Godot Engine v4.6.3.stable.official.7d41c59c4",
+    "native_receipt_sha256": "afb230b3ea077b161e616357563f59d295a38c7da369d6ea7f19711ebee774be",
+    "quality_admitted": false,
+    "target_engine": "Godot Engine v4.6.3.stable.official.7d41c59c4"
+  },
+  "native_only_private": true,
+  "pack_sha256": "04bf3ade6e9b877bf8f872a0cb01d76fc65a420555e2719e5399adf004a652ce",
+  "private": true,
+  "public": false,
+  "schema": "vc-r108-native-only-stage-receipt/1"
+}

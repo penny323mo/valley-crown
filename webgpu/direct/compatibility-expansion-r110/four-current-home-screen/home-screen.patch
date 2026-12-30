@@ -1,0 +1,141 @@
+--- /tmp/vc-r106-prep/four-renewable-food-economy/frontier_r51_spacing_ai.gd	2026-12-30 07:17:24.305449098 -0500
++++ /tmp/vc-r110-prep/four-current-home-screen/frontier_r51_spacing_ai.gd	2026-12-30 07:36:29.392974180 -0500
+@@ -14,6 +14,8 @@
+ 	super(state,human,seed_value)
+ 	tactical_reform=TacticalReform.new(state)
+ func _play(seat:int)->void:
++	# Per-decision only: never retain a tactical reservation after its current native threat disappears.
++	r110_screen.erase(seat)
+ 	# Clear the expansion retreat intention when overriding home defence
+ 	# becomes necessary; inherited home/paid logic still owns this update.
+ 	if tactical_reform!=null and _selected(seat) and _home_enemy(seat,match_state.players[seat]):
+@@ -22,6 +24,8 @@
+ 	super._play(seat)
+ 	if tactical_reform!=null and not _reform_visited.has(seat):tactical_reform.cancel(seat)
+ func _expand(seat:int,army:Array):
++	army=_r110_remaining(seat,army)
++	if army.is_empty():return
+ 	if _selected(seat) and not _home_enemy(seat,match_state.players[seat]) and tactical_reform!=null:
+ 		_reform_visited[seat]=true
+ 		var protected_guard:int=-1
+@@ -295,3 +299,120 @@
+ 		_r106_record(seat,"paid_second_farm",index,id,{"before":before,"after":g.bank(seat),"cost":fee.duplicate(),"reserve":reserve.duplicate(),"finite_home_food":pressure.finite,"previous_farm":farms[0],"first_farm_workers":_r106_crop_workers(seat,primary).size(),"native_pos":g.sites[index].pos,"native_builder":g.sites[index].builder,"guard":guard,"guard_distance":g.map.distance(g.people[guard].pos-at),"actual_plot_cells":cells.size()})
+ 		return true
+ 	return false
++
++## R110: current visible home defence, independent of renewable-food
++## eligibility. R106 remains exact; no early farm spend to force coverage.
++## The inherited home guard handles only one nearby actor. A small visible
++## multi-actor screen protects current productive home when actually raided.
++const R110_MAX_EXTRA:=2
++const R110_MAX_VISIBLE_ROUTE:=26
++const R110_MAX_PREFLIGHT:=6
++const R110_RETRY_TICKS:=52
++var r110_screen:Dictionary={} # only real current accepted/ongoing orders, scoped to this decision
++var r110_attempt_after:Dictionary={}
++var r110_defense_receipts:Array=[] # observations only
++
++func _r110_remaining(seat:int,army:Array)->Array:
++	if not _selected(seat) or not r110_screen.has(seat):return army
++	var ids:Array=r110_screen[seat]
++	return army.filter(func(a):return not a.id in ids)
++
++func _r110_home_threats(seat:int,p:Dictionary)->Array:
++	var g=match_state
++	var threats:Array=[]
++	for e:Dictionary in g.people.values():
++		if e.hp<=0. or e.kind=="worker" or g.allied(seat,e.seat) or not g._visible(seat,e.pos):continue
++		if g.map.distance(e.pos-p.entry)<=14:threats.append(e)
++	threats.sort_custom(func(a,b):
++		var da:int=g.map.distance(a.pos-p.entry)
++		var db:int=g.map.distance(b.pos-p.entry)
++		return a.id<b.id if da==db else da<db)
++	return threats.slice(0,8)
++
++func _r110_current_home_attack(a:Dictionary,threats:Array)->bool:
++	return a.mode=="attack" and a.attack.get("kind","")=="unit" and threats.any(func(e):return e.id==a.attack.get("id",-1))
++
++func _r110_guard_protected(seat:int,id:int)->bool:
++	if int(supply[seat].guard)==id:return true
++	return retained_guards.has(seat) and int(retained_guards[seat].guard)==id
++
++func _r110_note(seat:int,a:Dictionary,e:Dictionary,route:Dictionary,bank:Array):
++	var g=match_state
++	var row:Dictionary={"tick":g.ticks,"seat":seat,"actor":a.id,"enemy":e.id,"actor_kind":a.kind,"actual_mode":a.mode,"actual_target":a.attack.duplicate(true),"actor_pos":a.pos,"enemy_pos":e.pos,"home_distance":g.map.distance(e.pos-g.players[seat].entry),"visible_preflight_steps":route.cells.size(),"actual_goal":a.goal,"bank_before":bank,"bank_after":g.bank(seat)}
++	if r110_defense_receipts.size()>=128:r110_defense_receipts.pop_front()
++	r110_defense_receipts.append(row)
++	_op_record(seat,"current_home_reinforcement",e.id,a.id)
++
++func _defend_home(seat:int,army:Array)->int:
++	# Retain already qualified original local guard decision without change.
++	var primary:int=super._defend_home(seat,army)
++	if not _selected(seat):return primary
++	var g=match_state
++	var p:Dictionary=g.players[seat]
++	var threats:=_r110_home_threats(seat,p)
++	if threats.is_empty():return primary
++	# One local defender per actual visible military threat, capped at
++	# three including original guard. Don't abandon a protected expedition
++	# or supply guard, or an actor currently engaged in close local combat.
++	var target_count:int=mini(3,threats.size())
++	var count:=0
++	if primary>=0 and _r110_current_home_attack(g.people[primary],threats):count=1
++	var extra:Array=[]
++	var candidates:Array=[]
++	for a:Dictionary in army:
++		if a.id==primary or a.hp<=0. or a.seat!=seat or a.kind not in ["spear","bow","horse"] or _r110_guard_protected(seat,a.id) or not g._visible(seat,a.pos):continue
++		if _r110_current_home_attack(a,threats):
++			if count<target_count and extra.size()<R110_MAX_EXTRA:
++				extra.append(a.id);count+=1
++			continue
++		if g.map.distance(a.pos-p.entry)>R110_MAX_VISIBLE_ROUTE:continue
++		if a.mode=="attack":
++			var old:Dictionary=g._target(a.attack.get("kind",""),int(a.attack.get("id",-1)))
++			if not old.is_empty() and old.data.hp>0. and g._visible(seat,old.pos) and g.map.distance(a.pos-old.pos)<=6:continue
++		candidates.append(a)
++	candidates.sort_custom(func(a,b):
++		var da:int=g.map.distance(a.pos-p.entry)
++		var db:int=g.map.distance(b.pos-p.entry)
++		return a.id<b.id if da==db else da<db)
++	var checks:=0
++	for a:Dictionary in candidates:
++		if count>=target_count or extra.size()>=R110_MAX_EXTRA or checks>=R110_MAX_PREFLIGHT:break
++		if g.ticks<int(r110_attempt_after.get(a.id,0)):continue
++		var ordered:bool=false
++		for e:Dictionary in threats.slice(0,2):
++			if checks>=R110_MAX_PREFLIGHT:break
++			checks+=1
++			var target:Dictionary=g._target("unit",e.id)
++			if target.is_empty() or not g._visible(seat,target.pos):continue
++			var land:Array=g._attack_land("unit",target,g.unit_spec(a.kind))
++			var route:Dictionary=g._repair_path(seat,a.pos,land)
++			if route.is_empty() or route.cells.size()>R110_MAX_VISIBLE_ROUTE:continue
++			var before:Array=g.bank(seat)
++			if not g.attack(seat,a.id,"unit",e.id):continue
++			if not _r110_current_home_attack(a,threats):continue
++			extra.append(a.id);count+=1;ordered=true
++			_r110_note(seat,a,e,route,before)
++			break
++		if not ordered:r110_attempt_after[a.id]=g.ticks+R110_RETRY_TICKS
++	if not extra.is_empty():r110_screen[seat]=extra
++	return primary
++
++func _supply_guard(seat:int,army:Array)->int:
++	var remaining:=_r110_remaining(seat,army)
++	if remaining.is_empty():return -1
++	return super._supply_guard(seat,remaining)
++
++func _muster(seat:int,army:Array):
++	var remaining:=_r110_remaining(seat,army)
++	if remaining.is_empty():return
++	super._muster(seat,remaining)
++
++func _castle_pressure(seat:int,army:Array):
++	var remaining:=_r110_remaining(seat,army)
++	if remaining.is_empty():return
++	# Native parent only enters castle pressure with four actual mixed
++	# attackers. Recheck after reserving the real current home screen.
++	if _selected(seat) and remaining.size()!=army.size() and (remaining.size()<4 or not remaining.any(func(a):return a.kind=="spear") or not remaining.any(func(a):return a.kind=="bow")):
++		_expand(seat,remaining)
++		return
++	super._castle_pressure(seat,remaining)

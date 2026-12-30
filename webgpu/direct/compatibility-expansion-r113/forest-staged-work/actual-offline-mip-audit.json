@@ -1,0 +1,70 @@
+{
+  "actual_four_exact_compressed_and_raw_sha_pass": true,
+  "actual_import_receipt_sha256": "d995dfbe3c2f404baa34e2ec0c73ecaf2e0f5dd017137ac907459ca476c014ce",
+  "actual_source_only_not_native_wasm_timing": true,
+  "actual_source_receipt_sha256": "0de23779184daab589ceacd312468ceb1a79fb53e7e8f61c1df17c992119f855",
+  "public": false,
+  "rows": [
+    {
+      "band": "leaf",
+      "compressed_bytes": 3823568,
+      "compressed_sha256": "c36d432be380836a5e84e6e557a28d5a6e95021fbc31f1b8642a4a195880a2b1",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mip_count": 11,
+      "offline_python_zstd_decompress_ms": 34.055,
+      "raw_bytes": 22369620,
+      "raw_sha256": "d3a8500e97aea0759fd5308581ee2d80627d33f020375695bcd73ad78ef35c08",
+      "role": "spruce",
+      "source": "spruce-leaf-rgba8-full-mips.bin"
+    },
+    {
+      "band": "bark",
+      "compressed_bytes": 1893179,
+      "compressed_sha256": "6fa312dea908b5765ad1326e065f50cd7b88ed84ac46eb57aee2262a4852d687",
+      "dimensions": [
+        512,
+        2048
+      ],
+      "mip_count": 11,
+      "offline_python_zstd_decompress_ms": 10.577,
+      "raw_bytes": 5592412,
+      "raw_sha256": "986b90be7acb61ab4fa5a3490943cc2b1557f6083388a5be0ffbd24791937e41",
+      "role": "spruce",
+      "source": "spruce-bark-high-source-mips.bin"
+    },
+    {
+      "band": "leaf",
+      "compressed_bytes": 1747971,
+      "compressed_sha256": "e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mip_count": 11,
+      "offline_python_zstd_decompress_ms": 19.798,
+      "raw_bytes": 22369620,
+      "raw_sha256": "293363f686fec3b36a948723cd9dbede098cfd79f3582c1fbfc15bd58e6cec66",
+      "role": "beech",
+      "source": "beech-leaf-rgba8-full-mips.bin"
+    },
+    {
+      "band": "bark",
+      "compressed_bytes": 2695592,
+      "compressed_sha256": "f2ac7d7c8bf88037e5fc9d4a83cba48cba9a13abb52a854d7b3e00b5af9e90f6",
+      "dimensions": [
+        1024,
+        2048
+      ],
+      "mip_count": 11,
+      "offline_python_zstd_decompress_ms": 13.411,
+      "raw_bytes": 11184812,
+      "raw_sha256": "54d6ffabadfff82bc6bb0dc4834b07f9ac5931b2ddc5ab2e305bd75eee6e799a",
+      "role": "beech",
+      "source": "beech-bark-high-source-mips.bin"
+    }
+  ],
+  "schema": "vc-r113-exact-source-mips-offline-audit/1"
+}

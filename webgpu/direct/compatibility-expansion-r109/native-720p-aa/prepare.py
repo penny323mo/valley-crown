@@ -1,0 +1,16 @@
+from pathlib import Path
+import hashlib,json,re
+D=Path(__file__).parent;R=Path('/workspace/scratch/539b1a9434de');P=R/'vc-r108-four-hd-materials-private-source/project';E=R/'vc-r105-native-only-export/output/frontier-r105-native-playable-private.js';L=R/'vc-r105-native-only-export/output/frontier-r105-native-playable-private.html'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+assert sha(P/'project.godot')=='ce91a45a402f4efd007c9c52d4344e4f10530063df312beb478acf23c5c8cb87'
+assert sha(E)=='e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981'
+s=E.read_text();anchors={'resize_policy_2':'const wantsFullWindow=GodotConfig.canvas_resize_policy===2','real_backing':'width=Math.floor(window.innerWidth*scale);height=Math.floor(window.innerHeight*scale)','hidpi':'GodotDisplayScreen.hidpi?window.devicePixelRatio||1:1','css_rect':'canvas.style.width=csw;canvas.style.height=csh','real_resize':'canvas.width=width;canvas.height=height','real_pointer':'const rw=canvas.width/rect.width;const rh=canvas.height/rect.height;const x=(evt.clientX-rect.x)*rw;const y=(evt.clientY-rect.y)*rh;return[x,y]','real_window_readback':'_godot_js_display_window_size_get(p_width,p_height){GodotRuntime.setHeapValue(p_width,GodotConfig.canvas.width,"i32");GodotRuntime.setHeapValue(p_height,GodotConfig.canvas.height,"i32")}' }
+assert all(v in s for v in anchors.values())
+assert '"canvasResizePolicy":2' in L.read_text()
+b=(P/'project.godot').read_text();assert all(x in b for x in ['window/size/viewport_width=960','window/size/viewport_height=540','window/stretch/mode="canvas_items"','window/stretch/aspect="expand"','renderer/rendering_method="gl_compatibility"','renderer/rendering_method.mobile="gl_compatibility"']);assert 'anti_aliasing/quality/msaa_3d' not in b
+# Explicit existing default hiDPI and 2x 3D MSAA, not an upscaled screenshot.
+# Keep base size, stretch, renderer and all gameplay coordinates unchanged.
+n=b.replace('window/stretch/aspect="expand"','window/stretch/aspect="expand"\nwindow/dpi/allow_hidpi=true',1).replace('textures/vram_compression/import_etc2_astc=true','textures/vram_compression/import_etc2_astc=true\nanti_aliasing/quality/msaa_3d=1',1)
+O=D/'overlay';O.mkdir(exist_ok=False);(O/'project.godot').write_text(n)
+q={'schema':'vc-r109-native-720p-msaa-source-only/1','base_project':str(P),'base_project_settings_sha256':sha(P/'project.godot'),'new_project_settings_sha256':sha(O/'project.godot'),'source_asset_changes':0,'configured_msaa_3d_enum':1,'intended_msaa_samples':2,'actual_gpu_msaa_samples':None,'preserved_logical_reference':[960,540],'intended_real_browser_css_backing':[1280,720],'browser_test_dpr':1,'exact_prior_generated_engine_sha256':sha(E),'exact_generated_js_anchors':anchors,'browser_resize_policy':2,'actual_prior_godot_export_html_sha256':sha(L),'logical_pointer_mapping_preserved':True,'official_docs':['https://docs.godotengine.org/en/4.6/tutorials/rendering/renderers.html','https://docs.godotengine.org/en/4.6/classes/class_projectsettings.html','https://docs.godotengine.org/en/4.6/tutorials/rendering/multiple_resolutions.html'],'actual_engine_check_or_runtime':False,'actual_browser':False,'actual_raster':False,'public':False}
+(D/'source-receipt.json').write_text(json.dumps(q,sort_keys=True,indent=2)+'\n');print('receipt',sha(D/'source-receipt.json'),'project',sha(O/'project.godot'))

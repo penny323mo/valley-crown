@@ -1,0 +1,2288 @@
+{
+  "schema": "vc-r112-authored-medieval-architecture-binary-audit/1",
+  "status": "source only, no decoded runtime/import/screenshots or release",
+  "total_source_bytes": 5889976,
+  "source_index_sha256": "a5467448bd97e5e612896701a64e61b7841601651dac219727c01bab09717dfa",
+  "actual_source_rows": [
+    {
+      "slug": "bakers-awning-stall",
+      "version": 1,
+      "lod": 0,
+      "file": "bakers-awning-stall-lod0.glb",
+      "url": "https://tevy.dev/models/bakers-awning-stall/v1/lod0.glb",
+      "bytes": 246552,
+      "sha256": "1dbdcbc776118681e4d2ba5df0413b7228817d5fbeb0bd409996ec737fdefbad",
+      "license": "CC0-1.0",
+      "source_dimensions_m": {
+        "x": 2.52,
+        "y": 2.527,
+        "z": 1.357
+      },
+      "source_triangle_count": 4546,
+      "triangles_by_material": {
+        "awning_stall_0": 4546
+      },
+      "source_nodes": 2,
+      "source_meshes": 1,
+      "named_parts": [],
+      "texture_headers": [
+        {
+          "name": "awning_stall0_normal",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "awning_stall0_orm",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "awning_stall0_color",
+          "pixels": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "texture_semantics": [
+        {
+          "role": "awning_stall_0",
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "normalTexture": {
+            "index": 1
+          },
+          "occlusionTexture": {
+            "index": 2
+          }
+        }
+      ],
+      "compressed_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ]
+    },
+    {
+      "slug": "bakers-awning-stall",
+      "version": 1,
+      "lod": 1,
+      "file": "bakers-awning-stall-lod1.glb",
+      "url": "https://tevy.dev/models/bakers-awning-stall/v1/lod1.glb",
+      "bytes": 92032,
+      "sha256": "3356ec1b33c2b2dc45aef050040de2610f4db5628009b7d46175a7ff324eeb82",
+      "license": "CC0-1.0",
+      "source_dimensions_m": {
+        "x": 2.52,
+        "y": 2.527,
+        "z": 1.357
+      },
+      "source_triangle_count": 2182,
+      "triangles_by_material": {
+        "awning_stall_1": 2182
+      },
+      "source_nodes": 2,
+      "source_meshes": 1,
+      "named_parts": [],
+      "texture_headers": [
+        {
+          "name": "awning_stall1_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "awning_stall1_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "awning_stall1_color",
+          "pixels": [
+            512,
+            512
+          ]
+        }
+      ],
+      "texture_semantics": [
+        {
+          "role": "awning_stall_1",
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "normalTexture": {
+            "index": 1
+          },
+          "occlusionTexture": {
+            "index": 2
+          }
+        }
+      ],
+      "compressed_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ]
+    },
+    {
+      "slug": "blacksmith-forge",
+      "version": 1,
+      "lod": 0,
+      "file": "blacksmith-forge-lod0.glb",
+      "url": "https://tevy.dev/models/blacksmith-forge/v1/lod0.glb",
+      "bytes": 1857400,
+      "sha256": "a2d0b78903c77bdb13cf61713847e01160ff28fa0a00d1b3fb1cd90de960bbf5",
+      "license": "CC0-1.0",
+      "source_dimensions_m": {
+        "x": 9.39,
+        "y": 7.341,
+        "z": 7.029
+      },
+      "source_triangle_count": 9334,
+      "triangles_by_material": {
+        "iron": 860,
+        "leather": 32,
+        "plank": 396,
+        "coal": 712,
+        "dark": 12,
+        "daub": 280,
+        "dressed": 204,
+        "earth": 320,
+        "ember": 168,
+        "oak": 4708,
+        "rope": 24,
+        "sack": 392,
+        "shingle": 352,
+        "stone": 254,
+        "water": 24,
+        "wood": 596
+      },
+      "source_nodes": 24,
+      "source_meshes": 21,
+      "named_parts": [
+        "bellows",
+        "grindstone"
+      ],
+      "texture_headers": [
+        {
+          "name": "iron_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "iron_color",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "iron_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "leather_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "leather_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "leather_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "plank_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "plank_color",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "plank_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "coal_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "coal_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "coal_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "daub_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "daub_color",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "daub_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "dressed_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "dressed_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "dressed_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "earth_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "earth_color",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "earth_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "ember_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "ember_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "ember_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "oak_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "oak_color",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "oak_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sack_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "sack_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "sack_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "shingle_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "shingle_color",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "shingle_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "stone_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "stone_color",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "stone_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "wood_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "wood_color",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "wood_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        }
+      ],
+      "texture_semantics": [
+        {
+          "role": "iron",
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "normalTexture": {
+            "index": 1
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "leather",
+          "baseColorTexture": {
+            "index": 3
+          },
+          "metallicRoughnessTexture": {
+            "index": 5
+          },
+          "normalTexture": {
+            "index": 4
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "plank",
+          "baseColorTexture": {
+            "index": 6
+          },
+          "metallicRoughnessTexture": {
+            "index": 8
+          },
+          "normalTexture": {
+            "index": 7
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "coal",
+          "baseColorTexture": {
+            "index": 9
+          },
+          "metallicRoughnessTexture": {
+            "index": 11
+          },
+          "normalTexture": {
+            "index": 10
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "dark",
+          "baseColorTexture": null,
+          "metallicRoughnessTexture": null,
+          "normalTexture": null,
+          "occlusionTexture": null
+        },
+        {
+          "role": "daub",
+          "baseColorTexture": {
+            "index": 12
+          },
+          "metallicRoughnessTexture": {
+            "index": 14
+          },
+          "normalTexture": {
+            "index": 13
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "dressed",
+          "baseColorTexture": {
+            "index": 15
+          },
+          "metallicRoughnessTexture": {
+            "index": 17
+          },
+          "normalTexture": {
+            "index": 16
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "earth",
+          "baseColorTexture": {
+            "index": 18
+          },
+          "metallicRoughnessTexture": {
+            "index": 20
+          },
+          "normalTexture": {
+            "index": 19
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "ember",
+          "baseColorTexture": {
+            "index": 21
+          },
+          "metallicRoughnessTexture": {
+            "index": 23
+          },
+          "normalTexture": {
+            "index": 22
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "oak",
+          "baseColorTexture": {
+            "index": 24
+          },
+          "metallicRoughnessTexture": {
+            "index": 26
+          },
+          "normalTexture": {
+            "index": 25
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "rope",
+          "baseColorTexture": null,
+          "metallicRoughnessTexture": null,
+          "normalTexture": null,
+          "occlusionTexture": null
+        },
+        {
+          "role": "sack",
+          "baseColorTexture": {
+            "index": 27
+          },
+          "metallicRoughnessTexture": {
+            "index": 29
+          },
+          "normalTexture": {
+            "index": 28
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "shingle",
+          "baseColorTexture": {
+            "index": 30
+          },
+          "metallicRoughnessTexture": {
+            "index": 32
+          },
+          "normalTexture": {
+            "index": 31
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "stone",
+          "baseColorTexture": {
+            "index": 33
+          },
+          "metallicRoughnessTexture": {
+            "index": 35
+          },
+          "normalTexture": {
+            "index": 34
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "water",
+          "baseColorTexture": null,
+          "metallicRoughnessTexture": null,
+          "normalTexture": null,
+          "occlusionTexture": null
+        },
+        {
+          "role": "wood",
+          "baseColorTexture": {
+            "index": 36
+          },
+          "metallicRoughnessTexture": {
+            "index": 38
+          },
+          "normalTexture": {
+            "index": 37
+          },
+          "occlusionTexture": null
+        }
+      ],
+      "compressed_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_emissive_strength",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ]
+    },
+    {
+      "slug": "blacksmith-forge",
+      "version": 1,
+      "lod": 1,
+      "file": "blacksmith-forge-lod1.glb",
+      "url": "https://tevy.dev/models/blacksmith-forge/v1/lod1.glb",
+      "bytes": 662724,
+      "sha256": "18de346359f99a4c9f21cd2fe23a3e117d9604c73a88407b1bb731dbfb651135",
+      "license": "CC0-1.0",
+      "source_dimensions_m": {
+        "x": 9.39,
+        "y": 7.341,
+        "z": 7.029
+      },
+      "source_triangle_count": 6480,
+      "triangles_by_material": {
+        "iron_l1": 748,
+        "leather_l1": 32,
+        "plank_l1": 356,
+        "coal_l1": 326,
+        "dark_l1": 12,
+        "daub_l1": 116,
+        "dressed_l1": 132,
+        "earth_l1": 96,
+        "ember_l1": 72,
+        "oak_l1": 3532,
+        "rope_l1": 24,
+        "sack_l1": 272,
+        "shingle_l1": 112,
+        "stone_l1": 170,
+        "water_l1": 24,
+        "wood_l1": 456
+      },
+      "source_nodes": 24,
+      "source_meshes": 21,
+      "named_parts": [
+        "bellows",
+        "grindstone"
+      ],
+      "texture_headers": [
+        {
+          "name": "iron_l1_normal",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "iron_l1_color",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "iron_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "leather_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "leather_l1_color",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "leather_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "plank_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "plank_l1_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "plank_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "coal_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "coal_l1_color",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "coal_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "daub_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "daub_l1_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "daub_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "dressed_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "dressed_l1_color",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "dressed_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "earth_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "earth_l1_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "earth_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "ember_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "ember_l1_color",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "ember_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "oak_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "oak_l1_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "oak_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "sack_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sack_l1_color",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sack_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "shingle_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "shingle_l1_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "shingle_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "stone_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "stone_l1_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "stone_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "wood_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "wood_l1_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "wood_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        }
+      ],
+      "texture_semantics": [
+        {
+          "role": "iron_l1",
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "normalTexture": {
+            "index": 1
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "leather_l1",
+          "baseColorTexture": {
+            "index": 3
+          },
+          "metallicRoughnessTexture": {
+            "index": 5
+          },
+          "normalTexture": {
+            "index": 4
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "plank_l1",
+          "baseColorTexture": {
+            "index": 6
+          },
+          "metallicRoughnessTexture": {
+            "index": 8
+          },
+          "normalTexture": {
+            "index": 7
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "coal_l1",
+          "baseColorTexture": {
+            "index": 9
+          },
+          "metallicRoughnessTexture": {
+            "index": 11
+          },
+          "normalTexture": {
+            "index": 10
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "dark_l1",
+          "baseColorTexture": null,
+          "metallicRoughnessTexture": null,
+          "normalTexture": null,
+          "occlusionTexture": null
+        },
+        {
+          "role": "daub_l1",
+          "baseColorTexture": {
+            "index": 12
+          },
+          "metallicRoughnessTexture": {
+            "index": 14
+          },
+          "normalTexture": {
+            "index": 13
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "dressed_l1",
+          "baseColorTexture": {
+            "index": 15
+          },
+          "metallicRoughnessTexture": {
+            "index": 17
+          },
+          "normalTexture": {
+            "index": 16
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "earth_l1",
+          "baseColorTexture": {
+            "index": 18
+          },
+          "metallicRoughnessTexture": {
+            "index": 20
+          },
+          "normalTexture": {
+            "index": 19
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "ember_l1",
+          "baseColorTexture": {
+            "index": 21
+          },
+          "metallicRoughnessTexture": {
+            "index": 23
+          },
+          "normalTexture": {
+            "index": 22
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "oak_l1",
+          "baseColorTexture": {
+            "index": 24
+          },
+          "metallicRoughnessTexture": {
+            "index": 26
+          },
+          "normalTexture": {
+            "index": 25
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "rope_l1",
+          "baseColorTexture": null,
+          "metallicRoughnessTexture": null,
+          "normalTexture": null,
+          "occlusionTexture": null
+        },
+        {
+          "role": "sack_l1",
+          "baseColorTexture": {
+            "index": 27
+          },
+          "metallicRoughnessTexture": {
+            "index": 29
+          },
+          "normalTexture": {
+            "index": 28
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "shingle_l1",
+          "baseColorTexture": {
+            "index": 30
+          },
+          "metallicRoughnessTexture": {
+            "index": 32
+          },
+          "normalTexture": {
+            "index": 31
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "stone_l1",
+          "baseColorTexture": {
+            "index": 33
+          },
+          "metallicRoughnessTexture": {
+            "index": 35
+          },
+          "normalTexture": {
+            "index": 34
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "water_l1",
+          "baseColorTexture": null,
+          "metallicRoughnessTexture": null,
+          "normalTexture": null,
+          "occlusionTexture": null
+        },
+        {
+          "role": "wood_l1",
+          "baseColorTexture": {
+            "index": 36
+          },
+          "metallicRoughnessTexture": {
+            "index": 38
+          },
+          "normalTexture": {
+            "index": 37
+          },
+          "occlusionTexture": null
+        }
+      ],
+      "compressed_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_emissive_strength",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ]
+    },
+    {
+      "slug": "cloth-merchants-stall",
+      "version": 1,
+      "lod": 0,
+      "file": "cloth-merchants-stall-lod0.glb",
+      "url": "https://tevy.dev/models/cloth-merchants-stall/v1/lod0.glb",
+      "bytes": 161952,
+      "sha256": "952a0f1ae75feacad7e5b33bb7caf4e9f07f3a41871749f309970a11e5a59fc2",
+      "license": "CC0-1.0",
+      "source_dimensions_m": {
+        "x": 1.98,
+        "y": 2.03,
+        "z": 1.072
+      },
+      "source_triangle_count": 4584,
+      "triangles_by_material": {
+        "cloth_stall_0": 4584
+      },
+      "source_nodes": 2,
+      "source_meshes": 1,
+      "named_parts": [],
+      "texture_headers": [
+        {
+          "name": "cloth_stall0_normal",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "cloth_stall0_orm",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "cloth_stall0_color",
+          "pixels": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "texture_semantics": [
+        {
+          "role": "cloth_stall_0",
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "normalTexture": {
+            "index": 1
+          },
+          "occlusionTexture": {
+            "index": 2
+          }
+        }
+      ],
+      "compressed_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ]
+    },
+    {
+      "slug": "cloth-merchants-stall",
+      "version": 1,
+      "lod": 1,
+      "file": "cloth-merchants-stall-lod1.glb",
+      "url": "https://tevy.dev/models/cloth-merchants-stall/v1/lod1.glb",
+      "bytes": 52944,
+      "sha256": "8e9df246b87e41622e14a94903a8d06644473d0676f7d6b94eedc294f0620666",
+      "license": "CC0-1.0",
+      "source_dimensions_m": {
+        "x": 1.98,
+        "y": 2.03,
+        "z": 1.072
+      },
+      "source_triangle_count": 1724,
+      "triangles_by_material": {
+        "cloth_stall_1": 1724
+      },
+      "source_nodes": 2,
+      "source_meshes": 1,
+      "named_parts": [],
+      "texture_headers": [
+        {
+          "name": "cloth_stall1_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "cloth_stall1_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "cloth_stall1_color",
+          "pixels": [
+            512,
+            512
+          ]
+        }
+      ],
+      "texture_semantics": [
+        {
+          "role": "cloth_stall_1",
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "normalTexture": {
+            "index": 1
+          },
+          "occlusionTexture": {
+            "index": 2
+          }
+        }
+      ],
+      "compressed_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ]
+    },
+    {
+      "slug": "timber-frame-house",
+      "version": 1,
+      "lod": 0,
+      "file": "timber-frame-house-lod0.glb",
+      "url": "https://tevy.dev/models/timber-frame-house/v1/lod0.glb",
+      "bytes": 2064400,
+      "sha256": "0e78b4bda58e2cf55c8539ba32678c03f4c8115ce40fc00073db12afed2a53c1",
+      "license": "CC0-1.0",
+      "source_dimensions_m": {
+        "x": 13.097,
+        "y": 10.44,
+        "z": 7.484
+      },
+      "source_triangle_count": 20308,
+      "triangles_by_material": {
+        "dark": 56,
+        "daub": 1120,
+        "dressed": 980,
+        "ember": 60,
+        "iron": 864,
+        "moss": 136,
+        "oak": 10748,
+        "plank": 1028,
+        "sack": 560,
+        "shingle": 56,
+        "stone": 324,
+        "straw": 20,
+        "thatch": 2176,
+        "wood": 2180
+      },
+      "source_nodes": 30,
+      "source_meshes": 24,
+      "named_parts": [
+        "door",
+        "shutter_1",
+        "shutter_2",
+        "shutter_3",
+        "shutter_4"
+      ],
+      "texture_headers": [
+        {
+          "name": "daub_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "daub_color",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "daub_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "dressed_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "dressed_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "dressed_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "ember_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "ember_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "ember_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "iron_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "iron_color",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "iron_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "moss_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "moss_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "moss_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "oak_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "oak_color",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "oak_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "plank_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "plank_color",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "plank_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sack_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "sack_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "sack_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "shingle_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "shingle_color",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "shingle_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "stone_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "stone_color",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "stone_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "straw_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "straw_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "thatch_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "thatch_color",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "thatch_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "wood_normal",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "wood_color",
+          "pixels": [
+            512,
+            512
+          ]
+        },
+        {
+          "name": "wood_orm",
+          "pixels": [
+            128,
+            128
+          ]
+        }
+      ],
+      "texture_semantics": [
+        {
+          "role": "dark",
+          "baseColorTexture": null,
+          "metallicRoughnessTexture": null,
+          "normalTexture": null,
+          "occlusionTexture": null
+        },
+        {
+          "role": "daub",
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "normalTexture": {
+            "index": 1
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "dressed",
+          "baseColorTexture": {
+            "index": 3
+          },
+          "metallicRoughnessTexture": {
+            "index": 5
+          },
+          "normalTexture": {
+            "index": 4
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "ember",
+          "baseColorTexture": {
+            "index": 6
+          },
+          "metallicRoughnessTexture": {
+            "index": 8
+          },
+          "normalTexture": {
+            "index": 7
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "iron",
+          "baseColorTexture": {
+            "index": 9
+          },
+          "metallicRoughnessTexture": {
+            "index": 11
+          },
+          "normalTexture": {
+            "index": 10
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "moss",
+          "baseColorTexture": {
+            "index": 12
+          },
+          "metallicRoughnessTexture": {
+            "index": 14
+          },
+          "normalTexture": {
+            "index": 13
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "oak",
+          "baseColorTexture": {
+            "index": 15
+          },
+          "metallicRoughnessTexture": {
+            "index": 17
+          },
+          "normalTexture": {
+            "index": 16
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "plank",
+          "baseColorTexture": {
+            "index": 18
+          },
+          "metallicRoughnessTexture": {
+            "index": 20
+          },
+          "normalTexture": {
+            "index": 19
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "sack",
+          "baseColorTexture": {
+            "index": 21
+          },
+          "metallicRoughnessTexture": {
+            "index": 23
+          },
+          "normalTexture": {
+            "index": 22
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "shingle",
+          "baseColorTexture": {
+            "index": 24
+          },
+          "metallicRoughnessTexture": {
+            "index": 26
+          },
+          "normalTexture": {
+            "index": 25
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "stone",
+          "baseColorTexture": {
+            "index": 27
+          },
+          "metallicRoughnessTexture": {
+            "index": 29
+          },
+          "normalTexture": {
+            "index": 28
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "straw",
+          "baseColorTexture": {
+            "index": 30
+          },
+          "metallicRoughnessTexture": null,
+          "normalTexture": {
+            "index": 31
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "thatch",
+          "baseColorTexture": {
+            "index": 32
+          },
+          "metallicRoughnessTexture": {
+            "index": 34
+          },
+          "normalTexture": {
+            "index": 33
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "wood",
+          "baseColorTexture": {
+            "index": 35
+          },
+          "metallicRoughnessTexture": {
+            "index": 37
+          },
+          "normalTexture": {
+            "index": 36
+          },
+          "occlusionTexture": null
+        }
+      ],
+      "compressed_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_emissive_strength",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ]
+    },
+    {
+      "slug": "timber-frame-house",
+      "version": 1,
+      "lod": 1,
+      "file": "timber-frame-house-lod1.glb",
+      "url": "https://tevy.dev/models/timber-frame-house/v1/lod1.glb",
+      "bytes": 751972,
+      "sha256": "af65b1e616111561edc80ac7ec96bc38c48e0fddc0535020fef2692fca3d156d",
+      "license": "CC0-1.0",
+      "source_dimensions_m": {
+        "x": 13.097,
+        "y": 10.44,
+        "z": 7.484
+      },
+      "source_triangle_count": 10946,
+      "triangles_by_material": {
+        "dark_l1": 48,
+        "daub_l1": 600,
+        "dressed_l1": 588,
+        "ember_l1": 60,
+        "iron_l1": 604,
+        "moss_l1": 72,
+        "oak_l1": 6392,
+        "plank_l1": 556,
+        "sack_l1": 392,
+        "shingle_l1": 20,
+        "stone_l1": 190,
+        "straw_l1": 12,
+        "thatch_l1": 824,
+        "wood_l1": 588
+      },
+      "source_nodes": 30,
+      "source_meshes": 24,
+      "named_parts": [
+        "door",
+        "shutter_1",
+        "shutter_2",
+        "shutter_3",
+        "shutter_4"
+      ],
+      "texture_headers": [
+        {
+          "name": "daub_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "daub_l1_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "daub_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "dressed_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "dressed_l1_color",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "dressed_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "ember_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "ember_l1_color",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "ember_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "iron_l1_normal",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "iron_l1_color",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "iron_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "moss_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "moss_l1_color",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "moss_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "oak_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "oak_l1_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "oak_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "plank_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "plank_l1_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "plank_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "sack_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sack_l1_color",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sack_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "shingle_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "shingle_l1_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "shingle_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "stone_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "stone_l1_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "stone_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "straw_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "straw_l1_color",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "thatch_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "thatch_l1_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "thatch_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        },
+        {
+          "name": "wood_l1_normal",
+          "pixels": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "wood_l1_color",
+          "pixels": [
+            256,
+            256
+          ]
+        },
+        {
+          "name": "wood_l1_orm",
+          "pixels": [
+            64,
+            64
+          ]
+        }
+      ],
+      "texture_semantics": [
+        {
+          "role": "dark_l1",
+          "baseColorTexture": null,
+          "metallicRoughnessTexture": null,
+          "normalTexture": null,
+          "occlusionTexture": null
+        },
+        {
+          "role": "daub_l1",
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "normalTexture": {
+            "index": 1
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "dressed_l1",
+          "baseColorTexture": {
+            "index": 3
+          },
+          "metallicRoughnessTexture": {
+            "index": 5
+          },
+          "normalTexture": {
+            "index": 4
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "ember_l1",
+          "baseColorTexture": {
+            "index": 6
+          },
+          "metallicRoughnessTexture": {
+            "index": 8
+          },
+          "normalTexture": {
+            "index": 7
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "iron_l1",
+          "baseColorTexture": {
+            "index": 9
+          },
+          "metallicRoughnessTexture": {
+            "index": 11
+          },
+          "normalTexture": {
+            "index": 10
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "moss_l1",
+          "baseColorTexture": {
+            "index": 12
+          },
+          "metallicRoughnessTexture": {
+            "index": 14
+          },
+          "normalTexture": {
+            "index": 13
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "oak_l1",
+          "baseColorTexture": {
+            "index": 15
+          },
+          "metallicRoughnessTexture": {
+            "index": 17
+          },
+          "normalTexture": {
+            "index": 16
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "plank_l1",
+          "baseColorTexture": {
+            "index": 18
+          },
+          "metallicRoughnessTexture": {
+            "index": 20
+          },
+          "normalTexture": {
+            "index": 19
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "sack_l1",
+          "baseColorTexture": {
+            "index": 21
+          },
+          "metallicRoughnessTexture": {
+            "index": 23
+          },
+          "normalTexture": {
+            "index": 22
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "shingle_l1",
+          "baseColorTexture": {
+            "index": 24
+          },
+          "metallicRoughnessTexture": {
+            "index": 26
+          },
+          "normalTexture": {
+            "index": 25
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "stone_l1",
+          "baseColorTexture": {
+            "index": 27
+          },
+          "metallicRoughnessTexture": {
+            "index": 29
+          },
+          "normalTexture": {
+            "index": 28
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "straw_l1",
+          "baseColorTexture": {
+            "index": 30
+          },
+          "metallicRoughnessTexture": null,
+          "normalTexture": {
+            "index": 31
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "thatch_l1",
+          "baseColorTexture": {
+            "index": 32
+          },
+          "metallicRoughnessTexture": {
+            "index": 34
+          },
+          "normalTexture": {
+            "index": 33
+          },
+          "occlusionTexture": null
+        },
+        {
+          "role": "wood_l1",
+          "baseColorTexture": {
+            "index": 35
+          },
+          "metallicRoughnessTexture": {
+            "index": 37
+          },
+          "normalTexture": {
+            "index": 36
+          },
+          "occlusionTexture": null
+        }
+      ],
+      "compressed_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_emissive_strength",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ]
+    }
+  ]
+}

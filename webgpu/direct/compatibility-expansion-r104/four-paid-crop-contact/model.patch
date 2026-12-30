@@ -1,0 +1,66 @@
+--- a/frontier_r50_timber_reserved_contacts_candidate.gd
++++ b/frontier_r50_timber_reserved_contacts_candidate.gd
+@@ -230,12 +230,63 @@
+ 	super._go_home(a)
+ 	if throughput_scope():_throughput_home_plan(a,true,"home_delivery")
+ 
++# R104: a returning farmer can encounter an own actor occupying the real
++# paid crop perimeter. Continue the same crop/job via a currently visible
++# legal alternate. This is an existing R49 blocked-step recovery only;
++# no new order, crop generation, payment, move of the blocker or teleport.
++func _r104_retarget_paid_crop_contact(a:Dictionary,state:Dictionary,occupied:Dictionary)->bool:
++	if not throughput_scope() or not estate_enabled() or not guild_enabled() or a.kind!="worker" or a.mode!="gather" or a.phase!="seek" or a.cargo!=0 or a.hp<=0. or not _can_order(a.seat):return false
++	if a.job<0 or a.job>=stock.size() or not occupied.has(a.goal) or a.get("farm_contact",Vector2i(2147483647,2147483647))!=a.goal:return false
++	var blocker:int=int(occupied[a.goal])
++	if not people.has(blocker):return false
++	var other:Dictionary=people[blocker]
++	if other.seat!=a.seat or other.hp<=0. or other.pos!=a.goal:return false
++	var crop:Dictionary=stock[a.job]
++	if crop.id!=a.job or crop.kind!=0 or crop.source>=0 or crop.left<=0 or crop.owner!=a.seat or crop.get("farm_owner",-1)!=a.seat:return false
++	var farm:int=int(crop.get("farm_site",-1))
++	if farm<0 or farm>=sites.size():return false
++	var site:Dictionary=sites[farm]
++	if site.kind!="farm" or site.owner!=a.seat or not site.done or site.get("hp",0.)<=0. or site.get("ruined",false) or site.get("crop",-1)!=a.job or site.pos!=crop.pos or not _visible(a.seat,site.pos):return false
++	if not site_footprint("farm",site.pos).all(func(c):return _visible(a.seat,c)):return false
++	var contacts:=site_contact("farm",site.pos)
++	if a.goal not in contacts or not _visible(a.seat,a.goal) or not _visible(a.seat,a.pos) or not _free(a.pos):return false
++	# Exact current own positions and existing goals are exclusion cells.
++	# Also preserve every other live same-crop worker's assigned contact,
++	# even if currently delivering (the base gather authority reserves it).
++	var reserved:Dictionary=_owned_traffic_cells(a,true)
++	for id:int in players[a.seat].worker_ids:
++		if id==a.id or not people.has(id):continue
++		var peer:Dictionary=people[id]
++		if peer.seat!=a.seat or peer.hp<=0. or peer.mode!="gather" or peer.job!=a.job or not peer.has("farm_contact"):continue
++		reserved[peer.farm_contact]=id
++	var remaining:int=a.path.size()-a.cursor
++	if remaining<1:return false
++	var bound:int=mini(CONTACT_SEARCH,remaining+REJOIN_EXTRA)
++	var limits:Dictionary={}
++	for p:Vector2i in contacts:
++		if p==a.goal or reserved.has(p) or not _visible(a.seat,p) or not _free(p):continue
++		limits[p]=bound
++	var found:Dictionary=_traffic_find(a,reserved,limits,bound)
++	if found.is_empty() or not limits.has(found.goal):return false
++	# Reuse exact native contiguous, visible legal BFS and inherited hard
++	# collision step gate. Keep original worker phase/job/work/cargo and
++	# existing attempt/HOLD state, update only its genuine farm reservation.
++	var old_goal:Vector2i=a.goal
++	var pace:float=a.pace
++	if not _keep_path(a,found,false):return false
++	a.pace=pace
++	a.farm_contact=a.goal
++	state.goal=a.goal
++	_traffic_note(a,"same_paid_crop_contact",a.goal,blocker,{"crop":a.job,"farm":farm,"previous_goal":_traffic_cell_json(old_goal),"new_path_steps":found.cells.size(),"bounded_path_limit":bound})
++	return true
++
+ # R88: a real paid builder may choose another legal perimeter contact
+ # when its original paid work contact is occupied by an own stationary
+ # guard or another own actor. Reuse R49's bounded same-seat visible BFS,
+ # ordinary pace, hard occupancy gate and existing attempt/HOLD budget.
+ func _traffic_retarget_contact(a:Dictionary,state:Dictionary,occupied:Dictionary)->bool:
+ 	if super._traffic_retarget_contact(a,state,occupied):return true
++	if _r104_retarget_paid_crop_contact(a,state,occupied):return true
+ 	if not throughput_scope() or a.kind!="worker" or a.mode!="build" or a.cargo!=0 or a.hp<=0. or not _can_order(a.seat):return false
+ 	if a.job<0 or a.job>=sites.size() or not occupied.has(a.goal):return false
+ 	var site:Dictionary=sites[a.job]

@@ -1,0 +1,23 @@
+{
+  "base_sha256": "ba5b59d37000e1c6485e43736ec18f2b3056428c06a4346ad5e3881dffef3fe8",
+  "result_sha256": "208864afa5e8e8e16f7587f0190f84d67ba1e75a93d8b14d9f4e0aa8847d09bb",
+  "hooks": [
+    {
+      "old": "var r78_detailed_keep=R78DetailedKeep.new()",
+      "new": "var r78_detailed_keep=R78DetailedKeep.new()\nconst R102PrivateCivic=preload(\"res://frontier_r102_private_civic_precinct.gd\")\nvar r102_private_civic=R102PrivateCivic.new()"
+    },
+    {
+      "old": "\tr89_courtyard.sync(self,SpacingScope.active_view(self))\n\tr90_compact_aim.tick(self)",
+      "new": "\tr89_courtyard.sync(self,SpacingScope.active_view(self))\n\tr102_private_civic.tick(self)\n\tr90_compact_aim.tick(self)"
+    },
+    {
+      "old": "\t\tresult[\"native_detailed_keep\"]=r78_detailed_keep_receipt()",
+      "new": "\t\tresult[\"native_detailed_keep\"]=r78_detailed_keep_receipt()\n\t\tresult[\"native_private_civic\"]=r102_private_civic.receipt(self)\n\t\tif result[\"native_private_civic\"].actual_view_active:\n\t\t\tresult[\"retained_inactive_castle_provenance\"]=result[\"native_detailed_keep\"]\n\t\t\tresult[\"native_detailed_keep\"]={\"actual_visible_detail\":false,\"retained_query_and_art_provenance\":true}\n\t\t\tresult[\"native_architecture_hd\"][\"retained_inactive_castle_roles\"]=result[\"native_architecture_hd\"].get(\"current_onscreen_castle_roles\",[])\n\t\t\tresult[\"native_architecture_hd\"][\"current_onscreen_castle_roles\"]=[]\n\t\t\tresult[\"retained_inactive_lead_provenance\"]=result[\"native_lead_roof\"]\n\t\t\tresult[\"native_lead_roof\"]={\"actual_bound\":false,\"retained_castle_material_provenance\":true}"
+    },
+    {
+      "old": "func _r53_release_landscape():\n\tr89_courtyard.reset()",
+      "new": "func _r53_release_landscape():\n\tr102_private_civic.reset()\n\tr89_courtyard.reset()"
+    }
+  ],
+  "private_only": true
+}

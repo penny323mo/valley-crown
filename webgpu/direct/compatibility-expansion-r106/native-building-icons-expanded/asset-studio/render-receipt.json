@@ -1,0 +1,57 @@
+{
+  "storehouse": {
+    "source_paths_sha256": {
+      "art/settlement/storehouse.glb": "8b1b608c2245e12d8ee603f50abef1712e3356717443a3ae75cf149b24da116f"
+    },
+    "actual_meshes": [
+      {
+        "name": "Granary",
+        "triangles": 2428
+      }
+    ],
+    "scope": {
+      "scope": "exact existing native authored GranaryBody 6 surfaces, original source material; native Warden roof tint"
+    },
+    "output_sha256": "b4e55a9b8a33b03e694c0e9b50afbdbcc5960adca3fd0d9cc346eaf21fc05691",
+    "output_pixels": [
+      512,
+      512
+    ],
+    "not_native_gameplay_capture": true,
+    "no_upscale": true
+  },
+  "farm": {
+    "source_paths_sha256": {
+      "diffuse": "86d3f3fe1d2475966890d7a2c827ed627430f081ca08f2d2b84bcdf3d82d06be",
+      "normal": "7f2df6139063e8f718547763ca73978e7e6c2799562340e1f4f31706d9a49255",
+      "art/settlement/realm-drilled-wheat.glb": "b2da39f0ccbd584bdb4f13a14d5b79f971808d14235efb521ada157fee65d96b"
+    },
+    "actual_meshes": [
+      {
+        "name": "ActualDrilledWheatRows",
+        "triangles": 252
+      },
+      {
+        "name": "Native exact photographed cultivated furrows",
+        "triangles": 2
+      }
+    ],
+    "scope": {
+      "actual_wheat_triangles": 252,
+      "actual_alpha_mask": 0.5,
+      "native_soil_dimensions": [
+        3.9,
+        2.9
+      ],
+      "native_soil_height": 0.045,
+      "scope": "exact authored wheat row patch and scanned native soil bed only; outer occupied headland omitted from command emblem"
+    },
+    "output_sha256": "0bc6925311eb01849d3a4375a9de00d0553ee8aa83f0d576c29483356687b2df",
+    "output_pixels": [
+      512,
+      512
+    ],
+    "not_native_gameplay_capture": true,
+    "no_upscale": true
+  }
+}

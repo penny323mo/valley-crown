@@ -1,0 +1,376 @@
+{
+  "schema": "vc-r102-six-fair-fronts-actual-native-receipt/1",
+  "materialization_receipt_sha256": "8ddf0326ab47da035857ccfd37885a82f9837c17abfa4a64a255678a1e523ca0",
+  "source_recipe_sha256": "3adc1552b8119054de6f90c4f52b44727a731e6529a0f82d67f1246626c6654b",
+  "external_fixture_sha256": "9da7c993fbf2edc73232a274c8f3b9ba1a88cbb54c874384889675eb30c070d5",
+  "actual_check_exit": 0,
+  "actual_native_exit": 0,
+  "actual_native_log_sha256": "defb3bb7f3b1a8528a0d354bdde0b46bc33d9bfe7bf27c157fc6f46a1503676a",
+  "actual_source_bytes_unchanged": true,
+  "actual": {
+    "actual_flag_totals": [
+      {
+        "actual_stock_count": 7,
+        "actual_totals": [
+          230,
+          260,
+          85
+        ],
+        "flag": 0
+      },
+      {
+        "actual_stock_count": 7,
+        "actual_totals": [
+          230,
+          260,
+          85
+        ],
+        "flag": 1
+      },
+      {
+        "actual_stock_count": 7,
+        "actual_totals": [
+          230,
+          260,
+          85
+        ],
+        "flag": 2
+      },
+      {
+        "actual_stock_count": 7,
+        "actual_totals": [
+          230,
+          260,
+          85
+        ],
+        "flag": 3
+      },
+      {
+        "actual_stock_count": 7,
+        "actual_totals": [
+          230,
+          260,
+          85
+        ],
+        "flag": 4
+      },
+      {
+        "actual_stock_count": 7,
+        "actual_totals": [
+          230,
+          260,
+          85
+        ],
+        "flag": 5
+      },
+      {
+        "actual_stock_count": 7,
+        "actual_totals": [
+          230,
+          260,
+          85
+        ],
+        "flag": 6
+      }
+    ],
+    "actual_neutral_stock_count": 49,
+    "actual_new_iron": {
+      "cell": [
+        0,
+        -21
+      ],
+      "human_current_visible": false,
+      "id": 108,
+      "kind": 2,
+      "left": 65,
+      "owner": -1,
+      "source_flag": 0
+    },
+    "actual_render": false,
+    "actual_seats": [
+      {
+        "actual_bank": [
+          115,
+          110,
+          24
+        ],
+        "actual_extra_iron_contact_steps": 92,
+        "actual_flag_bfs_steps": [
+          115,
+          65,
+          45,
+          70,
+          160,
+          205,
+          250
+        ],
+        "actual_home_stock_totals": [
+          660,
+          840,
+          240
+        ],
+        "actual_reached_after_yards": 2699,
+        "actual_reached_home": 3065,
+        "actual_route_flags": [
+          2,
+          1,
+          3
+        ],
+        "actual_routes": [
+          46,
+          65,
+          70
+        ],
+        "actual_six_yard_cells": 366,
+        "actual_three_route_stock_total": [
+          690,
+          780,
+          255
+        ],
+        "seat": 0,
+        "team": 0,
+        "troops": 2,
+        "workers": 7
+      },
+      {
+        "actual_bank": [
+          115,
+          110,
+          24
+        ],
+        "actual_extra_iron_contact_steps": 43,
+        "actual_flag_bfs_steps": [
+          45,
+          155,
+          110,
+          65,
+          70,
+          115,
+          160
+        ],
+        "actual_home_stock_totals": [
+          660,
+          840,
+          240
+        ],
+        "actual_reached_after_yards": 2699,
+        "actual_reached_home": 3065,
+        "actual_route_flags": [
+          0,
+          3,
+          4
+        ],
+        "actual_routes": [
+          46,
+          65,
+          70
+        ],
+        "actual_six_yard_cells": 366,
+        "actual_three_route_stock_total": [
+          690,
+          780,
+          255
+        ],
+        "seat": 1,
+        "team": 0,
+        "troops": 2,
+        "workers": 7
+      },
+      {
+        "actual_bank": [
+          115,
+          110,
+          24
+        ],
+        "actual_extra_iron_contact_steps": 129,
+        "actual_flag_bfs_steps": [
+          110,
+          245,
+          200,
+          155,
+          65,
+          45,
+          70
+        ],
+        "actual_home_stock_totals": [
+          660,
+          840,
+          240
+        ],
+        "actual_reached_after_yards": 2699,
+        "actual_reached_home": 3065,
+        "actual_route_flags": [
+          5,
+          4,
+          6
+        ],
+        "actual_routes": [
+          46,
+          65,
+          70
+        ],
+        "actual_six_yard_cells": 366,
+        "actual_three_route_stock_total": [
+          690,
+          780,
+          255
+        ],
+        "seat": 2,
+        "team": 0,
+        "troops": 2,
+        "workers": 7
+      },
+      {
+        "actual_bank": [
+          115,
+          110,
+          24
+        ],
+        "actual_extra_iron_contact_steps": 92,
+        "actual_flag_bfs_steps": [
+          115,
+          65,
+          45,
+          70,
+          160,
+          205,
+          250
+        ],
+        "actual_home_stock_totals": [
+          660,
+          840,
+          240
+        ],
+        "actual_reached_after_yards": 2699,
+        "actual_reached_home": 3065,
+        "actual_route_flags": [
+          2,
+          1,
+          3
+        ],
+        "actual_routes": [
+          46,
+          65,
+          70
+        ],
+        "actual_six_yard_cells": 366,
+        "actual_three_route_stock_total": [
+          690,
+          780,
+          255
+        ],
+        "seat": 3,
+        "team": 1,
+        "troops": 2,
+        "workers": 7
+      },
+      {
+        "actual_bank": [
+          115,
+          110,
+          24
+        ],
+        "actual_extra_iron_contact_steps": 43,
+        "actual_flag_bfs_steps": [
+          45,
+          155,
+          110,
+          65,
+          70,
+          115,
+          160
+        ],
+        "actual_home_stock_totals": [
+          660,
+          840,
+          240
+        ],
+        "actual_reached_after_yards": 2699,
+        "actual_reached_home": 3065,
+        "actual_route_flags": [
+          0,
+          3,
+          4
+        ],
+        "actual_routes": [
+          46,
+          65,
+          70
+        ],
+        "actual_six_yard_cells": 366,
+        "actual_three_route_stock_total": [
+          690,
+          780,
+          255
+        ],
+        "seat": 4,
+        "team": 1,
+        "troops": 2,
+        "workers": 7
+      },
+      {
+        "actual_bank": [
+          115,
+          110,
+          24
+        ],
+        "actual_extra_iron_contact_steps": 129,
+        "actual_flag_bfs_steps": [
+          110,
+          245,
+          200,
+          155,
+          65,
+          45,
+          70
+        ],
+        "actual_home_stock_totals": [
+          660,
+          840,
+          240
+        ],
+        "actual_reached_after_yards": 2699,
+        "actual_reached_home": 3065,
+        "actual_route_flags": [
+          5,
+          4,
+          6
+        ],
+        "actual_routes": [
+          46,
+          65,
+          70
+        ],
+        "actual_six_yard_cells": 366,
+        "actual_three_route_stock_total": [
+          690,
+          780,
+          255
+        ],
+        "seat": 5,
+        "team": 1,
+        "troops": 2,
+        "workers": 7
+      }
+    ],
+    "actual_stock_wire_input_shape_unchanged": true,
+    "actual_ticks": 0,
+    "actual_total_stock_count": 109,
+    "actual_web_wire": false,
+    "development_profile": "v102_parallel_fronts_equal_neutral_model_profile_v1",
+    "direct_state_mutation": false,
+    "failures": [],
+    "fixture_grants": false,
+    "geometry": "v102_parallel_fronts_equal_neutral_geometry_v1",
+    "model": "v102_parallel_fronts_equal_neutral_model_v1",
+    "older_preset_rejected": true,
+    "pass": true,
+    "preset": "parallel_fronts_6p_balanced_private_r102_v1",
+    "profile": "vc-r102-parallel-fronts-balanced-six/1",
+    "schema": "vc-r102-six-fair-fronts-native-proof/1"
+  },
+  "actual_render": false,
+  "actual_web_wire": false,
+  "phone": false,
+  "public": false
+}

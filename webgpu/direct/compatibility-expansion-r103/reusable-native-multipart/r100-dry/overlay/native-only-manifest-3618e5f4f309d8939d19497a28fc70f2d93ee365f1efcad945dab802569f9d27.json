@@ -1,0 +1,74 @@
+{
+  "files": {
+    "runtime/r103-multipart-artifact.mjs": {
+      "bytes": 4216,
+      "sha256": "91eccbc4f94dd04561b8f526485b012015922c4d0ff159d06bf0697837add42a"
+    },
+    "runtime/r65-frame-attest.mjs": {
+      "bytes": 2736,
+      "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf"
+    },
+    "runtime/r83-startup-admission.mjs": {
+      "bytes": 24399,
+      "sha256": "b7da67a8bf482c5a4b7bc9c8ec7dcc61b7f8f316245e40447d0572696c961897"
+    },
+    "runtime/wait-current-four-native-aim-r90.mjs": {
+      "bytes": 3612,
+      "sha256": "07f33e3c80fab3bc304a03672e99eeaa04632de531cbf734cae74348367cd39d"
+    }
+  },
+  "generated_engine_source": {
+    "original_sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+    "patched": {
+      "bytes": 318680,
+      "path": "frontier-r100-native-playable-private-61eb5011a381431bdd2e1b97d42b1c78ca5036275230f1dbd3acfc4d2c503847.js",
+      "sha256": "61eb5011a381431bdd2e1b97d42b1c78ca5036275230f1dbd3acfc4d2c503847"
+    },
+    "scope": "dedicated exact original WASM response + PCK adoption APIs only"
+  },
+  "geometry": "v15_civic_crossroads_4p_geometry_v1",
+  "model": "vc-r50-timber-reserved-contacts/1",
+  "multipart": {
+    "bytes": 6531,
+    "path": "multipart-pck-5c22acdab19419da5c2494fa4900374c84c592e1713f7bb2d3fe4f6232d34644.json",
+    "sha256": "6f84177cb99bdd5ad8916cac072fc502e5f980fc4b3008c54c7fa034a2b33f09"
+  },
+  "multipart_wasm": {
+    "bytes": 2102,
+    "path": "multipart-wasm-26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6.json",
+    "sha256": "35bbe90b584aff56c7fea391807f276bbd0164d489c78951143261621dfbcc69"
+  },
+  "native_art_proof_sha256": "9ed65629ac656f5b410d77e097ca266a4cc64725d61dc000fb3a36d15443b4d5",
+  "native_observation_pair": {
+    "actual_native_raster": false,
+    "combined_browser_actual_proof_required": true,
+    "forest_quality_admitted": false,
+    "native_current_private_forest_ground_hud_pass": true,
+    "native_receipt_sha256": "9ed65629ac656f5b410d77e097ca266a4cc64725d61dc000fb3a36d15443b4d5"
+  },
+  "native_only_private": true,
+  "pack": {
+    "bytes": 145733748,
+    "path": "frontier-r100-native-playable-private-5c22acdab19419da5c2494fa4900374c84c592e1713f7bb2d3fe4f6232d34644.pck",
+    "sha256": "5c22acdab19419da5c2494fa4900374c84c592e1713f7bb2d3fe4f6232d34644"
+  },
+  "passive_host_source_sha256": "acd44281296cd4ace418edb4526f02cae458428eca825e314d02b531e43580f3",
+  "private": true,
+  "profile": "vc-r51-spacing-four/1",
+  "public": false,
+  "schema": "vc-r103-private-native-multipart-stage/1",
+  "stem": "frontier-r100-native-playable-private",
+  "transport": {
+    "actual_browser_transport_proof_pending": true,
+    "original_pck_logical_name": "frontier-r100-native-playable-private-5c22acdab19419da5c2494fa4900374c84c592e1713f7bb2d3fe4f6232d34644.pck",
+    "require_actual_owned_memfs_same_buffer": true,
+    "single_full_pck_http_object": false,
+    "single_full_wasm_http_object": false
+  },
+  "wasm": {
+    "bytes": 37700666,
+    "path": "frontier-r100-native-playable-private.wasm",
+    "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+  },
+  "wire": "vc-r83-four-watchdog-pulse-transition/1"
+}

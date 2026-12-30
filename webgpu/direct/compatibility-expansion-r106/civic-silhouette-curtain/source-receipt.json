@@ -1,0 +1,31 @@
+{
+  "actual_before_after": {
+    "01-before-r100-actual-grove-ground.png": "1bffb82354268acb70807f0d04dbe257e35491e15e14122419a45b2a3facaa94",
+    "02-after-r105-actual-grove-ground.png": "59422edff2fb1d8f696142704a2d5995c0876c900948191308388e41a803db48",
+    "receipt.json": "d22676aed25af9ff304b0662289cd4845be1fd2ce4716e87f6505f8d9ff9ac65"
+  },
+  "actual_raster_verified": false,
+  "additional_source_pin": {
+    "frontier_realm_curtain_compound.gd": "e84936c316bb5439a903b860dcc5d12c2833bee01fb3d2a73b142954371dfc28"
+  },
+  "archived_alternate_unmounted": true,
+  "base_preimport_receipt_sha256": "842201a80fbe630b7a3a720dad0f67a89cf170547e6b1b822fbd9d370a186a1b",
+  "changed": [
+    {
+      "candidate_sha256": "fa473c3f98b67b10ae35feaac7b18a7487ae6522f46b27ea140b0ce8b454ede9",
+      "path": "frontier_r102_private_civic_precinct.gd",
+      "source_sha256": "4d5bfd7a049d5d5fb2af77bbc39bb47091558a603ae69c082ca008c1601b93d5"
+    },
+    {
+      "candidate_sha256": "94b6a10f569f6a61daed1074dea4d1eda278102ee1299c75c50427d887ede6a3",
+      "path": "frontier_r78_native_detailed_keep.gd",
+      "source_sha256": "24118de9a8fc10e6f7cc6bfb28bfd9390f12a00e414fd95e744ee90dd384d248"
+    }
+  ],
+  "native_runtime_verified": false,
+  "no_model_query_geometry_or_roof_change": true,
+  "quality_hold": "R105 disconnected hall and tower rejected; candidate requires actual current native two curtain surface and mature silhouette raster. No phone/public result.",
+  "schema": "vc-r106-civic-silhouette-curtain-source/1",
+  "source_base": "/workspace/scratch/539b1a9434de/vc-r105-four-civic-gameplay-private-source/project",
+  "source_only": true
+}

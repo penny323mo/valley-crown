@@ -1,0 +1,28 @@
+{
+  "schema": "vc-r111-cobblestone-null-default-source-fix/1",
+  "status": "source-only no Godot runtime or export",
+  "source_base": "vc-r110-four-hd-paver-thatch-private-source",
+  "actual_prior_log": {
+    "path": "vc-r110-four-hd-paver-thatch-private-source/actual-native.log",
+    "sha256": "5fd5bca4734fb66f84f7a26fb04223c7f12ef7681903236dab63e1585752ec4d",
+    "error": "Invalid call. Nonexistent 'bool' constructor."
+  },
+  "exact_shader_unchanged": {
+    "sha256": "d7de2efd0233b43754741c7c28cde36613cac5831e4e9b6caaef9e65d91416e0",
+    "known_false_defaults": [
+      "realm_town_court",
+      "r109_cobble_full_pbr"
+    ]
+  },
+  "overlay": {
+    "path": "frontier_r106_native_cobblestone.gd",
+    "before": "e1bdffdd2c2cebef11f5c0e37c882d72891b48719223b37e1f961f0d29108348",
+    "after": "107edc445332ce1af079f424dd3a4be540b2de36e555c9113089427d47447748"
+  },
+  "fixture": {
+    "before": "bd67ce819483c611d9ec6556448c08e16aa7b84c56b01f65c6689a8d170b23c1",
+    "after": "8fbe25b3f37f076ab2d2547579f1a89ce4cb9e056994a66d01075c480e91baf1",
+    "path": "proof_r111_native_cobble_paid.gd"
+  },
+  "scope": "Exact pinned shader default false or typed explicit false only; old auxiliary null/identity guard and authority unchanged; restore original PBR Variant value and type. Initial prior observation prints immediately before checks; corrected proof checks same Variant type/value on reset."
+}
