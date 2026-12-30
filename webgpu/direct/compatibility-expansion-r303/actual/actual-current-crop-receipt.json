@@ -1,0 +1,137 @@
+{
+  "actual_current_receipt_sha256": "f695e6144ccaff5b5a41b1f4158cefbe9997996c50e8754b9dee1d9a45ea6eb1",
+  "actual_native_current_ground_projection": {
+    "origin_cell": [
+      50,
+      -123
+    ],
+    "origin_point": [
+      488.234161376953,
+      265.397888183594
+    ],
+    "q_axis": [
+      16.6442565917969,
+      -11.7692565917969
+    ],
+    "r_axis": [
+      22.7364501953125,
+      4.30783081054688
+    ]
+  },
+  "actual_native_old_ground_projection": {
+    "origin_cell": [
+      52,
+      -117
+    ],
+    "origin_point": [
+      470.741180419922,
+      267.706298828125
+    ],
+    "q_axis": [
+      16.6441650390625,
+      -11.7691955566406
+    ],
+    "r_axis": [
+      22.7363891601562,
+      4.307861328125
+    ]
+  },
+  "actual_prior_receipt_sha256": "def69645a246305d637127a44bec9f58b9cdbe6b99efbc842a32cacd3f949d6c",
+  "actual_rows": [
+    {
+      "actual_original_pixels_exact": true,
+      "actual_source_sha256": "c6ec29f3b497bcd2b722ca794db32aff510e2777c5d124b7c76b1ce339fef647",
+      "path": "actual-r303-new-beech-grove-original-pixels.png",
+      "sha256": "e58f3c2c7cad89adb23b3b63b10ad6344664386e658a15009803576b47564e66",
+      "xyxy": [
+        660,
+        440,
+        820,
+        620
+      ]
+    },
+    {
+      "actual_original_pixels_exact": true,
+      "actual_source_sha256": "c6ec29f3b497bcd2b722ca794db32aff510e2777c5d124b7c76b1ce339fef647",
+      "path": "actual-r303-new-top-hud-original-pixels.png",
+      "sha256": "76a963025d4f8c2a77b884bf9a70525f0036d0156aee985fc808d0ab7aa0c87c",
+      "xyxy": [
+        0,
+        0,
+        1280,
+        125
+      ]
+    },
+    {
+      "actual_original_pixels_exact": true,
+      "actual_source_sha256": "c6ec29f3b497bcd2b722ca794db32aff510e2777c5d124b7c76b1ce339fef647",
+      "path": "actual-r303-new-minimap-hud-original-pixels.png",
+      "sha256": "bdeb8f92a7ea3d481f6ea8e0f52325467accdda7b0001985fb445a9271fed529",
+      "xyxy": [
+        0,
+        425,
+        276,
+        720
+      ]
+    },
+    {
+      "actual_original_pixels_exact": true,
+      "actual_source_sha256": "c6ec29f3b497bcd2b722ca794db32aff510e2777c5d124b7c76b1ce339fef647",
+      "path": "actual-r303-current-castle-original-pixels.png",
+      "sha256": "759b9ebd92379667068dec1308433d214d704be36d465ad7e7d866580599eae8",
+      "xyxy": [
+        780,
+        245,
+        1040,
+        470
+      ]
+    },
+    {
+      "actual_original_pixels_exact": true,
+      "actual_source_sha256": "bebe90c33948be36c685d223bededefef6c12d6dc5dba3ac2d2cf753bf9ad955",
+      "path": "actual-r297-old-tree-grove-world-region-original-pixels.png",
+      "sha256": "062ca71c03ff2aec532ef041f77849e3fe3d9a1081887765b72b66bc9b54f2ef",
+      "xyxy": [
+        410,
+        440,
+        570,
+        620
+      ]
+    }
+  ],
+  "actual_same_backing": [
+    1280,
+    720
+  ],
+  "actual_same_camera_projection": false,
+  "manual_visual_review_pending": true,
+  "schema": "vc-r303-actual-current-original-pixel-crops-and-world-aligned-region/1",
+  "world_region_approximate_alignment_only": {
+    "current_xyxy": [
+      660,
+      440,
+      820,
+      620
+    ],
+    "measured_translation_px": [
+      249.6002604166664,
+      8.138020865544604e-05
+    ],
+    "native_anchor_cell": [
+      52,
+      -117
+    ],
+    "not_exact_same_camera_or_exact_pixel_registration": true,
+    "old_xyxy": [
+      410,
+      440,
+      570,
+      620
+    ],
+    "original_pixels_unmodified": true,
+    "rounded_integer_crop_translation_px": [
+      250,
+      0
+    ]
+  }
+}

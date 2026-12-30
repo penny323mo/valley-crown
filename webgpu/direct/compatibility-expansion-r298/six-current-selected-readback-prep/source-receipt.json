@@ -1,0 +1,45 @@
+{
+  "actual_actor_movement_verified": false,
+  "actual_export": false,
+  "actual_import": false,
+  "actual_native_selection_persisted": true,
+  "actual_prior_r297_receipt_sha256": "def69645a246305d637127a44bec9f58b9cdbe6b99efbc842a32cacd3f949d6c",
+  "actual_raster": false,
+  "actual_runtime": false,
+  "actual_same_model_route_epoch": 1,
+  "actual_tick106_native_press_release": {
+    "direct_actor_id": 8,
+    "kind": "spear",
+    "native_after_picked": [
+      8
+    ],
+    "native_before_picked": []
+  },
+  "actual_tick128_native_six_picked": [
+    8
+  ],
+  "actual_tick128_router_own_selected": [],
+  "base_actual_r294_import_receipt_sha256": "97874b234a436e5bd4def83e13eadc613378664ec658cd13fe32acae89bf673f",
+  "base_actual_r294_source_receipt_sha256": "4dcf075e67f47e901a9f8f67d866d0e2c9bcbe690121301ddf0e13dd719c1d57",
+  "base_untouched_input_and_model_pins": {
+    "frontier_r46_parallel_fronts_view.gd": "b8bcc065dd95cd7387d2e89a31fe0497c559802b7ccca2210f8a330d46f262e7",
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c"
+  },
+  "legacy_duel_worker_observer_unchanged": true,
+  "native_authority_input_changed": false,
+  "new_assets": 0,
+  "new_imports": 0,
+  "new_uid": false,
+  "only_private_six_router_call_uses_workers_only_false": true,
+  "proven_root_cause": "Router _r209_current_selected() calls native _actor(seat,id,true); true filters non-worker actor, so actual spear selection [8] is omitted. Matched native readback proves selection at tick128. This is not evidence of native selection loss.",
+  "public": false,
+  "schema": "vc-r298-private-six-current-own-selection-readback-source-only/1",
+  "source_change": {
+    "after": "b70685e1ebd33d4cb306c83e03c0f9330de009a243afe96d0412b1cf3fbafa25",
+    "before": "b854d2a7d40a3efe47b0b71ddf90c57e04e50e444839a07a1e669f6daea47b83",
+    "exact_forward_inverse": true,
+    "patch_sha256": "9f5755530e65e6fa48a7ac992de424dcf386bfa81adee388c922b3863ed8f579",
+    "path": "frontier_r121_native_match_router.gd"
+  }
+}

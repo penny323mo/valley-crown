@@ -1,0 +1,35 @@
+{
+  "actual_browser_receipt_sha256": "f695e6144ccaff5b5a41b1f4158cefbe9997996c50e8754b9dee1d9a45ea6eb1",
+  "actual_current_crop_receipt_sha256": "60b3cab952c0f5d949d14317ab1cf3ed2b1788ba2a3862e0fb04cc55f51444e5",
+  "actual_current_movement_sha256": "75fe440db947b4c14769c0d91807b54bb514455bdf5934739f35b7610d3d155e",
+  "actual_current_opening_sha256": "c6ec29f3b497bcd2b722ca794db32aff510e2777c5d124b7c76b1ce339fef647",
+  "actual_current_selected_hud_crop": {
+    "actual_original_pixels_exact": true,
+    "path": "actual-r303-selected-arrived-spear-hud-original-pixels.png",
+    "sha256": "b23366b3f0de06c0b5aacd8ac3f3d03c0e5354f7fd8c6d0b1da698b2d2f1fc54",
+    "source_sha256": "75fe440db947b4c14769c0d91807b54bb514455bdf5934739f35b7610d3d155e",
+    "xyxy": [
+      350,
+      590,
+      660,
+      708
+    ]
+  },
+  "actual_public": false,
+  "actual_same_prior_camera_projection": false,
+  "manual_actual_current_beech_crop_and_hud_inspected": true,
+  "manual_actual_full_opening_and_movement_rasters_inspected": true,
+  "manual_full_product_quality_pass": false,
+  "manual_no_giant_foliage_in_current_frame": true,
+  "manual_remaining_issues": [
+    "Hard dark top-left fog/map edge remains conspicuous in new camera framing.",
+    "Beech grove visibly less jagged than old conifer, but foliage still angular and sparse; tiny HUD portrait remains.",
+    "Arrival screenshot native visible selected long-spearman HUD confirms selection; exact moved actor location is native event/model proof, not visual identification under HUD.",
+    "Optional pause/return not fully verified due stale return-title event; no retry."
+  ],
+  "manual_visible_beech_grove_improvement": true,
+  "manual_visible_hud_layout_improvement": true,
+  "manual_world_region_comparison_only_approximate_translated_camera": true,
+  "phone_verified": false,
+  "schema": "vc-r303-actual-manual-visual-play-review/1"
+}

@@ -1,0 +1,263 @@
+{
+  "actual_browser": false,
+  "actual_import": false,
+  "actual_native": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base_actual_r302_import_receipt_sha256": "34395ec61e4e4fcef038cfb1db6629d9796ee244345696f7940e667bc72b4840",
+  "base_actual_r302_source_receipt_sha256": "2252686b371ed7e6a6855f8ee8878de181109d87f3c09916007005b601b1b93b",
+  "changed_source": {
+    "frontier_r122_cinematic_direct_title.gd": {
+      "after": "632c1923279a7cfef658700564ecb7cb23999173435f4a0df63b31fc0fcd8433",
+      "before": "75bc30165b7d5bda6548f5578d6892cf8ec684a0eeea727583031726e8f59034",
+      "exact_forward_inverse": true,
+      "patch_sha256": "ab9f0767063491f02c60f441934b8352eabbf8e13be6ba465bc01114089e8001"
+    },
+    "frontier_r158_native_title_modes.gd": {
+      "after": "1392b1e42dd12c9b70d39e3cc01e14e349203848669fd3abb48df790399cd1c2",
+      "before": "caf5b01b739c56987f9570af7b31dfc94b1541e013f8425baf06f43b2fa37a55",
+      "exact_forward_inverse": true,
+      "patch_sha256": "1df95570eb411b1bfd6284de431696c0dab6fcbd6b066386ff51074dc0ae606d"
+    }
+  },
+  "exact_static_map_preview_data": {
+    "r102": {
+      "actual_static_flags": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -135
+        ],
+        [
+          0,
+          -90
+        ],
+        [
+          0,
+          -45
+        ],
+        [
+          0,
+          45
+        ],
+        [
+          0,
+          90
+        ],
+        [
+          0,
+          135
+        ]
+      ],
+      "actual_static_keeps": [
+        {
+          "keep": [
+            50,
+            -115
+          ],
+          "team": 0
+        },
+        {
+          "keep": [
+            50,
+            -25
+          ],
+          "team": 0
+        },
+        {
+          "keep": [
+            50,
+            65
+          ],
+          "team": 0
+        },
+        {
+          "keep": [
+            -50,
+            -65
+          ],
+          "team": 1
+        },
+        {
+          "keep": [
+            -50,
+            25
+          ],
+          "team": 1
+        },
+        {
+          "keep": [
+            -50,
+            115
+          ],
+          "team": 1
+        }
+      ],
+      "sha256": "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2"
+    },
+    "r218": {
+      "actual_static_flags": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -135
+        ],
+        [
+          0,
+          -90
+        ],
+        [
+          0,
+          -45
+        ],
+        [
+          0,
+          45
+        ],
+        [
+          0,
+          90
+        ],
+        [
+          0,
+          135
+        ]
+      ],
+      "actual_static_keeps": [
+        {
+          "keep": [
+            50,
+            -115
+          ],
+          "team": 0
+        },
+        {
+          "keep": [
+            50,
+            -25
+          ],
+          "team": 0
+        },
+        {
+          "keep": [
+            50,
+            65
+          ],
+          "team": 0
+        },
+        {
+          "keep": [
+            -50,
+            -65
+          ],
+          "team": 1
+        },
+        {
+          "keep": [
+            -50,
+            25
+          ],
+          "team": 1
+        },
+        {
+          "keep": [
+            -50,
+            115
+          ],
+          "team": 1
+        }
+      ],
+      "sha256": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf"
+    }
+  },
+  "math_only_safe_geometry_examples": [
+    {
+      "actual_browser_geometry": false,
+      "assumed_css_scale": 1.0,
+      "calculated_css_target": 54.0,
+      "columns": 3,
+      "logical_target": 54,
+      "mode_card_height": 142,
+      "mode_fit_math_only": true,
+      "safe_logical": [
+        928,
+        508
+      ]
+    },
+    {
+      "actual_browser_geometry": false,
+      "assumed_css_scale": 0.65,
+      "calculated_css_target": 44.2,
+      "columns": 3,
+      "logical_target": 68,
+      "mode_card_height": 142,
+      "mode_fit_math_only": true,
+      "safe_logical": [
+        508,
+        928
+      ]
+    },
+    {
+      "actual_browser_geometry": false,
+      "assumed_css_scale": 0.5,
+      "calculated_css_target": 44.0,
+      "columns": 1,
+      "logical_target": 88,
+      "mode_card_height": 92,
+      "mode_fit_math_only": true,
+      "safe_logical": [
+        360,
+        760
+      ]
+    },
+    {
+      "actual_browser_geometry": false,
+      "assumed_css_scale": 0.75,
+      "calculated_css_target": 44.25,
+      "columns": 3,
+      "logical_target": 59,
+      "mode_card_height": 142,
+      "mode_fit_math_only": true,
+      "safe_logical": [
+        900,
+        400
+      ]
+    },
+    {
+      "actual_browser_geometry": false,
+      "assumed_css_scale": 0.5,
+      "calculated_css_target": 44.0,
+      "columns": 1,
+      "logical_target": 88,
+      "mode_card_height": 88,
+      "mode_fit_math_only": true,
+      "safe_logical": [
+        280,
+        520
+      ]
+    }
+  ],
+  "native_mode_exact_button_and_callback_unchanged": true,
+  "native_mode_start_and_admission_functions_byte_identical": true,
+  "new_assets": 0,
+  "new_imports": 0,
+  "new_uid": false,
+  "original_art_asset_pins": {
+    "art/native-r76-title/royal-emblem.png": "ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964",
+    "art/native-r76-title/valley-title-artwork.webp": "5749d0bb507dba4dabae093115ba412deca5db65339a1c26618ed02c4d96a4f5"
+  },
+  "original_route_gate_source_sha256": "b70685e1ebd33d4cb306c83e03c0f9330de009a243afe96d0412b1cf3fbafa25",
+  "original_save_route_source_sha256": "bc848b9a3e8cec84f20078bff4e112332914e860da9fc5fab4478fab44668370",
+  "public": false,
+  "schema": "vc-r306-native-battlefield-title-source-only/1",
+  "scope": "Single native cinematic title layout with actual native 1v1/2v2/3v3 mode buttons and roster/map schematic cards; original approved decorative hero, actual six static positions, explicit unavailable and save status. Existing start, record verifier, admission and gameplay authority untouched. No actual render, no iPhone proof, no browser landing-page claim.",
+  "six_map_representation": "authenticated authored static keep and flag points; fallback explicitly labelled team formation",
+  "two_four_map_representation": "labelled team formation only, not actual map geometry",
+  "unavailable_mode_is_noninteractive_panel_not_button": true
+}

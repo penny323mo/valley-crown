@@ -1,0 +1,25 @@
+{
+  "actual_browser_receipt_sha256": "0321127bef1b7ffa9496dd60996bed3fabcf1edf8745473e44ef8916e1fb26b1",
+  "actual_cross_run_before_after_not_exact_same_tick": true,
+  "actual_freshness_scope_not_per_pixel": true,
+  "actual_masonry_bracket_qualified": true,
+  "actual_original_pixel_comparison_receipt_sha256": "908ad42fdf06dbd13e60a99a5f062015a75aac3f228af46487be3cc2a66c2349",
+  "actual_pixels_not_upscaled_or_modified": true,
+  "actual_regular_pool_bracket_qualified": true,
+  "actual_tower_bracket_qualified": true,
+  "manual_actual_both_local_crops_inspected": true,
+  "manual_actual_full_raster_inspected": true,
+  "manual_current_raster_findings": [
+    "Two visibly added round crenellated corner towers replace the two flat curtain-wall shoulders. Their circular plan and top crenellations are clearly legible at the same camera and pixel scale.",
+    "No giant foliage visually occluding current fortress or battlefield. Small shrubs and one ordinary tree visible.",
+    "Ground still soft/flat, foliage sparse, castle has visible abrupt material/geometry joins and angular silhouette, and tower top appears warmer/lighter than central keep; not a product-quality or entire-map pass."
+  ],
+  "manual_full_product_aoe4_quality_pass": false,
+  "manual_giant_foliage_observed": false,
+  "manual_previous_giant_foliage_regression_reappeared_in_current_frame": false,
+  "manual_tower_scope_visible_change_pass": true,
+  "manual_visible_two_round_shoulders_added": true,
+  "phone_verified": false,
+  "public": false,
+  "schema": "vc-r283-round-shoulder-manual-visual-review/1"
+}

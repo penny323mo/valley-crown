@@ -1,0 +1,43 @@
+{
+  "actual_before_after_separate_runs": true,
+  "actual_pairs": [
+    {
+      "actual_original_pixels_exact": true,
+      "crop_path": "actual-before-r274-old-shape-castle-original-pixels.png",
+      "crop_pixels": [
+        320,
+        290
+      ],
+      "crop_sha256": "a69bb1b1e357c8fa1e0821430dda9d8c1cf98d6e60d3d5906db5068b520a5c53",
+      "crop_xyxy": [
+        620,
+        155,
+        940,
+        445
+      ],
+      "source_image_sha256": "822111b35f7767e0eebae69e0abcf64f40e59340119b867ff2f907502ff65c6f",
+      "source_receipt_sha256": "624ae0839210c91c3ee81aa027d9c6da5bcd10a28004e6bfc10a2509360c4501"
+    },
+    {
+      "actual_original_pixels_exact": true,
+      "crop_path": "actual-after-r283-round-tower-castle-original-pixels.png",
+      "crop_pixels": [
+        320,
+        290
+      ],
+      "crop_sha256": "fc0aa0946eb8c7ae9592e6a85986a27028251100709dd04b1877b0611bd9cb36",
+      "crop_xyxy": [
+        620,
+        155,
+        940,
+        445
+      ],
+      "source_image_sha256": "8b1b6f8826bef99e998a8f509df35d9af41831677035dd9e5c5b03e06d9fa0e2",
+      "source_receipt_sha256": "0321127bef1b7ffa9496dd60996bed3fabcf1edf8745473e44ef8916e1fb26b1"
+    }
+  ],
+  "actual_same_camera_and_backing": true,
+  "actual_source_changes_not_isolated_per_pixel": true,
+  "manual_visual_inspection_pending": true,
+  "schema": "vc-r283-actual-same-camera-original-pixel-comparison/1"
+}

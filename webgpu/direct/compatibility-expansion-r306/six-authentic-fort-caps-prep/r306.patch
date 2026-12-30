@@ -1,0 +1,235 @@
+--- a/frontier_r142_six_detailed_keep.gd
++++ b/frontier_r142_six_detailed_keep.gd
+@@ -7,6 +7,8 @@
+ const Cobble=preload("res://frontier_r106_native_cobblestone.gd")
+ const Architecture=preload("res://frontier_r82_native_architecture.gd")
+ const R296Court=preload("res://frontier_r296_six_forecourt.gdshader")
++const R306Caps=preload("res://frontier_r306_six_fort_caps.gd")
++var r306_caps=R306Caps.new()
+ const R296_PATH_NORMAL={"path":"res://art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin","bytes":2506245,"sha":"e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"}
+ var r296_view
+ var r296_frame:int=-1
+@@ -23,6 +25,7 @@
+ var r296_dressed_error:=""
+ 
+ func reset():
++	r306_caps.reset()
+ 	_r296_restore_court();_r296_restore_dressed()
+ 	r296_ashlar.reset();r296_dressed_error=""
+ 	r296_view=null;r296_frame=-1;r296_cobble.reset();r296_path_normal=null;r296_error=""
+@@ -132,8 +135,8 @@
+ 	return is_instance_valid(m) and m.is_visible_in_tree() and m.get_active_material(r.slot)==mat and m.mesh==r.original_mesh and m.global_transform.is_equal_approx(r.original_pose) and m.layers==r.original_layers and m.cast_shadow==r.original_shadow and mat.albedo_texture==v.r70_native_hd.textures.get("fort_wall_diff") and mat.normal_texture==r263_textures.normal and mat.roughness_texture==r263_textures.arm and mat.ao_texture==mat.roughness_texture
+ 
+ func r263_tick(v)->bool:
+-	if not _r296_scope(v):_r296_restore_court();_r296_restore_dressed();return false
+-	if not current_visible_detail(v):_r296_restore_court();_r296_restore_dressed();return false
++	if not _r296_scope(v):r306_caps.hide();_r296_restore_court();_r296_restore_dressed();return false
++	if not current_visible_detail(v):r306_caps.hide();_r296_restore_court();_r296_restore_dressed();return false
+ 	var frame:int=Engine.get_process_frames()
+ 	if frame==r296_frame or v.sim.ticks<40:return false
+ 	if not r263_committed and r263_failed.is_empty():
+@@ -165,7 +168,8 @@
+ 		r263_rows=staged;r263_committed=true
+ 		return true
+ 	if _r296_dressed_tick(v,frame):return true
+-	return _r296_court_tick(v,frame)
++	if _r296_court_tick(v,frame):return true
++	return r306_caps.tick(v,self)
+ 
+ # The inherited V15 six route does not mount the optional compound in its
+ # normal profile. Its actually visible Tevy donor dressed_l1 carries the
+@@ -285,4 +289,5 @@
+ 		var node:MeshInstance3D=r296_dressed.mesh;var m:StandardMaterial3D=r296_dressed.material
+ 		dressed_ok=is_instance_valid(node) and node.is_visible_in_tree() and node.mesh==r296_dressed.original_mesh and node.global_transform.is_equal_approx(r296_dressed.pose) and node.layers==r296_dressed.layers and node.cast_shadow==r296_dressed.shadow and node.get_active_material(0)==m and m.albedo_texture==r296_ashlar.textures.get("dressed_diff") and m.normal_texture==r296_ashlar.textures.get("r198_dressed_normal") and m.roughness_texture==r296_ashlar.textures.get("r198_dressed_arm") and m.ao_texture==m.roughness_texture
+ 	result["r296_native_six_masonry_forecourt"]={"actual_dressed_donor_6702_triangles":6702 if dressed_ok else 0,"actual_dressed_original_2k_diffuse_normal_arm":[2048,2048,2048] if dressed_ok else [],"actual_dressed_world_repeats":[r296_dressed.native_repeat,r296_dressed.native_repeat*.20] if dressed_ok else [],"actual_dressed_source_mesh_unchanged":dressed_ok,"dressed_error":r296_dressed_error,"actual_same_curtain_material_slots":curtain_rows.size() if _r263_current(v) and curtain_rows.size()==2 else 0,"actual_original_masonry_2k_slots":r263_rows.size() if _r263_current(v) else 0,"actual_existing_court_bound":ready,"actual_same_paving_mesh_pose":ready,"actual_cobble_diffuse_normal_arm_pixels":[2048,2048,2048] if ready else [],"actual_path_diffuse_normal_pixels":[2048,2048] if ready else [],"actual_existing_terrain_blend":ready,"new_ground_or_query_geometry":false,"actual_raster_verified":false,"reason":r296_error}
++	result["r306_six_authentic_coping_gate"]=r306_caps.receipt(v,self)
+ 	return result
+--- /dev/null
++++ b/frontier_r306_six_fort_caps.gd
+@@ -0,0 +1,186 @@
++extends RefCounted
++## Existing Tevy keep donor deck receives authentic licensed original
++## Poly Haven coping/merlon and gate-arch trim surfaces. No extrusions,
++## resculpt or newly merged topology. Keep original query/actors/fog.
++const Source="res://art/fort/fort.gltf"
++const SourceSHA="5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e"
++const Curtain=preload("res://frontier_realm_curtain_compound.gd")
++const Precinct=preload("res://frontier_stronghold_precinct.gd")
++const Occupancy=preload("res://frontier_team_role_occupancy.gd")
++const Profile="vc-r306-authentic-six-keep-coping-arch/1"
++var holder:Node3D
++var parts:Array[MeshInstance3D]=[]
++var material:StandardMaterial3D
++var caps:Mesh
++var gate:Mesh
++var deck_support:Array=[]
++var gate_support:Dictionary={}
++var error:=""
++var last_camera:=Transform3D.IDENTITY
++var last_tick:int=-1
++var safe:=false
++func reset():
++	if is_instance_valid(holder):holder.hide();holder.queue_free()
++	holder=null;parts.clear();material=null;caps=null;gate=null;deck_support.clear();gate_support.clear();error="";last_tick=-1;last_camera=Transform3D.IDENTITY;safe=false
++func hide():
++	if is_instance_valid(holder):holder.hide()
++	safe=false
++
++func _source_support(keep)->bool:
++	var rows:Array=[]
++	var port:MeshInstance3D
++	for n in keep.donor.find_children("*","MeshInstance3D",true,false):
++		var node:=n as MeshInstance3D
++		if node==null or node.mesh==null or node.mesh.get_surface_count()!=1:continue
++		var m:=node.mesh.surface_get_material(0) as StandardMaterial3D
++		if m==null:continue
++		var a:Array=node.mesh.surface_get_arrays(0)
++		var indices:PackedInt32Array=a[Mesh.ARRAY_INDEX]
++		if m.resource_name=="dressed_l1" and indices.size()==6702*3:rows.append(node)
++		if m.resource_name=="wood_l1" and indices.size()==180*3:port=node
++	if rows.size()!=1 or port==null:return false
++	var dressed:MeshInstance3D=rows[0]
++	if keep.r296_dressed.get("mesh")!=dressed:return false
++	var local:Transform3D=keep.donor.global_transform.affine_inverse()*dressed.global_transform
++	var arr:Array=dressed.mesh.surface_get_arrays(0)
++	var positions:PackedVector3Array=arr[Mesh.ARRAY_VERTEX];var ids:PackedInt32Array=arr[Mesh.ARRAY_INDEX]
++	var areas:Dictionary={-1:0.,1:0.}
++	var counts:Dictionary={-1:0,1:0}
++	for i:int in range(0,ids.size(),3):
++		var a:Vector3=local*positions[ids[i]];var b:Vector3=local*positions[ids[i+1]];var c:Vector3=local*positions[ids[i+2]]
++		if absf(a.y-11.02)>.025 or absf(b.y-11.02)>.025 or absf(c.y-11.02)>.025:continue
++		var side:int=1 if a.x>0. else -1
++		var ok:=true
++		for q:Vector3 in [a,b,c]:
++			if q.x*side<7.98 or q.x*side>16.22 or q.z< -2.43 or q.z>-.67:ok=false
++		if not ok:continue
++		var area:float=absf(Vector2(b.x-a.x,b.z-a.z).cross(Vector2(c.x-a.x,c.z-a.z)))*.5
++		areas[side]+=area;counts[side]+=1
++	deck_support.clear()
++	for side:int in [-1,1]:
++		if counts[side]!=8 or areas[side]<13.5 or areas[side]>14.3:return false
++		deck_support.append({"side":side,"source_top_y":11.02,"actual_flat_top_triangles":counts[side],"actual_source_deck_area":areas[side]})
++	var port_transform:Transform3D=keep.donor.global_transform.affine_inverse()*port.global_transform
++	var pb:AABB=port_transform*port.mesh.get_aabb()
++	if pb.position.x< -2.0 or pb.end.x>2.0 or pb.size.x<3.2 or pb.position.z<9.90 or pb.end.z>10.50 or pb.position.y< -.1 or pb.end.y<4.7:return false
++	gate_support={"actual_retained_portcullis_mesh":true,"actual_portcullis_aabb":[pb.position.x,pb.position.y,pb.position.z,pb.size.x,pb.size.y,pb.size.z],"actual_portcullis_triangles":180}
++	return true
++
++func _extract(source:Node3D,name:String,expected:int,expected_size:Vector3)->Mesh:
++	var node:=source.find_child(name,true,false) as MeshInstance3D
++	if node==null or node.mesh==null or node.mesh.get_surface_count()!=2:return null
++	# Select exact authored trim role; preserve every indexed source
++	# vertex, tangent, normal, UV and triangle without a SurfaceTool/merge.
++	var slot:=-1
++	for i:int in range(2):
++		var m:=node.mesh.surface_get_material(i) as StandardMaterial3D
++		if m!=null and m.resource_name=="modular_fort_01_trim_1":slot=i
++	if slot<0:return null
++	var arr:Array=node.mesh.surface_get_arrays(slot)
++	var idx:PackedInt32Array=arr[Mesh.ARRAY_INDEX]
++	if idx.size()!=expected*3:return null
++	var result:=ArrayMesh.new()
++	result.add_surface_from_arrays(node.mesh.surface_get_primitive_type(slot),arr)
++	result.surface_set_material(0,node.mesh.surface_get_material(slot))
++	if Curtain.triangle_count(result)!=expected or result.get_aabb().size.distance_to(expected_size)>.04:return null
++	return result
++
++func _part(parent:Node3D,mesh:Mesh,dimensions:Vector3,centre:Vector3,yaw:float,name:String,layers:int)->MeshInstance3D:
++	var n:=MeshInstance3D.new();n.mesh=mesh;n.name=name
++	n.transform=Curtain.fit(mesh,dimensions,centre,yaw)
++	n.layers=layers;n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
++	n.set_surface_override_material(0,material)
++	parent.add_child(n);parts.append(n)
++	return n
++
++func _aperture_clear(part:MeshInstance3D)->bool:
++	# Exact source trim triangle projection must leave the old doorway's
++	# conservative inner rectangle unoccluded. Native gate/query unchanged.
++	var aperture:Array[Vector2]=[Vector2(-1.50,.35),Vector2(1.50,.35),Vector2(1.50,4.25),Vector2(-1.50,4.25)]
++	var box:=Rect2(Vector2(-1.50,.35),Vector2(3.,3.90))
++	var arr:Array=part.mesh.surface_get_arrays(0)
++	var pp:PackedVector3Array=arr[Mesh.ARRAY_VERTEX];var ids:PackedInt32Array=arr[Mesh.ARRAY_INDEX]
++	for i:int in range(0,ids.size(),3):
++		var t:Array[Vector2]=[]
++		for j:int in 3:
++			var q:Vector3=part.transform*pp[ids[i+j]];t.append(Vector2(q.x,q.y))
++		var rect:=Rect2(t[0],Vector2.ZERO).expand(t[1]).expand(t[2]).grow(.0001)
++		if rect.intersects(box,true) and Occupancy.convex_overlap(t,aperture):return false
++	return true
++
++func _live_safe(v,keep)->bool:
++	if not keep.current_visible_detail(v) or not keep._r263_current(v) or v.camera==null or parts.size()!=3 or keep.r296_dressed.is_empty():return false
++	var current:StandardMaterial3D=keep.r296_dressed.material
++	if current==null or material.albedo_texture!=current.albedo_texture or material.normal_texture!=current.normal_texture or material.ao_texture!=current.ao_texture or material.roughness_texture!=material.ao_texture:return false
++	var footprint:Array=v.sim.civic_keep_footprint(v.seat)
++	var ray:Vector3=-v.camera.global_transform.basis.z
++	var base:Node3D=v.keep_views[v.seat]
++	for part:MeshInstance3D in parts:
++		if not is_instance_valid(part) or part.mesh not in [caps,gate] or part.layers!=keep.original_layers or part.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or part.get_active_material(0)!=material:return false
++		for corner:Vector3 in keep._corners(part.mesh.get_aabb()):
++			var p:Vector3=part.to_global(corner)
++			var local:Vector3=keep.original.to_local(p)
++			# Keep inside the exact old native click/query AABB AND current
++			# owned axial footprint; no newly clickable or occluding region.
++			if not keep.OLD_BOUNDS.grow(.001).has_point(local):return false
++			var cell:Vector2i=v.cell_at(p)
++			if cell not in footprint or not keep._current_cell(v,cell) or v.camera.is_position_behind(p):return false
++			var ground:Vector3=v.ground_on_screen(v.camera.unproject_position(p))
++			if v.stronghold_at(v.cell_at(ground),ground,ray)!=v.seat:return false
++		for a:Dictionary in v.sim.people.values():
++			if v.sim.map.distance(a.pos-v.sim.players[v.seat].keep)>10 or not keep._current_cell(v,a.pos) or a.hp<=0. or not v.units.has(a.id):continue
++			var u:Node3D=v.units[a.id]
++			if not is_instance_valid(u) or not u.is_visible_in_tree():continue
++			var at:Vector3=u.global_position+Vector3.UP*.52
++			if part.mesh.get_aabb().intersects_segment(part.to_local(at),part.to_local(at-ray*10.))!=null and not Precinct.occludes_anchor(base,at,ray):return false
++	return true
++
++func tick(v,keep)->bool:
++	if not keep.current_visible_detail(v) or not keep._r263_current(v) or keep.r296_dressed.is_empty():hide();return false
++	if is_instance_valid(holder):
++		if last_tick!=v.sim.ticks or not last_camera.is_equal_approx(v.camera.global_transform) or not safe:
++			last_tick=v.sim.ticks;last_camera=v.camera.global_transform
++			safe=_live_safe(v,keep);holder.visible=safe
++		return false
++	if not error.is_empty():return false
++	if not _source_support(keep):error="actual Tevy deck or portcullis partition held";return false
++	var packed:=ResourceLoader.load(Source,"PackedScene") as PackedScene
++	if packed==null:error="original fort donor unavailable";return true
++	var tree:=packed.instantiate() as Node3D
++	if tree==null:error="original fort scene unavailable";return true
++	caps=_extract(tree,"modular_fort_01_wall_thin_straight_04",574,Vector3(1.66027,1.57777,7.41024))
++	gate=_extract(tree,"wall_thin_gate_01",984,Vector3(2.66143,8.61623,7.41024))
++	tree.free()
++	if caps==null or gate==null:error="exact original trim surface dimensions or index counts held";return true
++	var prior:=caps.surface_get_material(0) as StandardMaterial3D
++	material=prior.duplicate() as StandardMaterial3D
++	var existing:StandardMaterial3D=keep.r296_dressed.material
++	if material==null or existing==null:error="actual original ashlar material unavailable";return true
++	# Share the exact currently bound verified original 2K ashlar trio.
++	# No texture decode, enlargement, fake stone or second cache.
++	material.albedo_texture=existing.albedo_texture
++	material.normal_texture=existing.normal_texture;material.normal_enabled=true
++	material.roughness_texture=existing.roughness_texture;material.ao_texture=existing.ao_texture;material.ao_enabled=true
++	material.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_GREEN;material.ao_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
++	if material.albedo_texture.get_size()!=Vector2(2048,2048) or material.normal_texture.get_size()!=Vector2(2048,2048) or material.ao_texture.get_size()!=Vector2(2048,2048) or material.roughness_texture!=material.ao_texture:error="exact live original 2K ashlar identities held";return true
++	material.albedo_color=existing.albedo_color;material.metallic=0.;material.metallic_texture=null;material.roughness=1.;material.normal_scale=.40
++	material.uv1_triplanar=true;material.uv1_world_triplanar=true;material.uv1_scale=Vector3.ONE*.8
++	material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
++	holder=Node3D.new();holder.name="R306AuthenticCopingAndGateTrim";holder.hide();keep.donor.add_child(holder)
++	for side:float in [-1.,1.]:
++		# Entire footprint of this actual cap stays on proven dressed deck,
++		# opposite the existing authored merlons. No widened wall or tower.
++		_part(holder,caps,Vector3(1.65,1.68,7.90),Vector3(side*12.10,11.021,-1.55),PI*.5,"AuthenticInnerCopingLeft" if side<0 else "AuthenticInnerCopingRight",keep.original_layers)
++	var arch:=_part(holder,gate,Vector3(2.55,8.60,7.80),Vector3(0.,.02,11.020),-PI*.5,"AuthenticGateArchTrim",keep.original_layers)
++	if not _aperture_clear(arch):
++		holder.hide();holder.queue_free();holder=null;parts.clear();error="exact source arch would obscure retained doorway aperture";return true
++	last_tick=v.sim.ticks;last_camera=v.camera.global_transform
++	safe=_live_safe(v,keep);holder.visible=safe
++	return true
++
++func receipt(v,keep)->Dictionary:
++	var actual:Array=[]
++	if safe and is_instance_valid(holder) and holder.is_visible_in_tree() and _live_safe(v,keep):
++		for part:MeshInstance3D in parts:
++			actual.append({"name":String(part.name),"actual_source_role":part.mesh.surface_get_material(0).resource_name,"actual_source_surface_triangles":Curtain.triangle_count(part.mesh),"actual_shared_2k_masonry":[material.albedo_texture.get_width(),material.normal_texture.get_width(),material.ao_texture.get_width()]})
++	return {"schema":Profile,"actual_current_parts":actual,"actual_total_source_triangles":2132 if actual.size()==3 else 0,"actual_source_deck_support":deck_support if actual.size()==3 else [],"actual_retained_gate_aperture":gate_support if actual.size()==3 else {},"original_native_query_unchanged":actual.size()==3,"actual_source_fort_sha256":SourceSHA if actual.size()==3 else "","error":error,"actual_current_safe":safe,"actual_raster_verified":false,"phone_verified":false}

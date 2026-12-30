@@ -1,0 +1,63 @@
+{
+  "actual_browser": false,
+  "actual_native_original_fort_precondition": {
+    "actual_current_bound": true,
+    "actual_existing_diffuse_reused": true,
+    "actual_raster": false,
+    "actual_requested": true,
+    "actual_roles": [
+      {
+        "arm_pixels": 2048,
+        "diffuse_pixels": 2048,
+        "normal_pixels": 2048,
+        "role": "stone_l1",
+        "same_original_mesh_pose_layers_shadows": true,
+        "triangles": 7232
+      },
+      {
+        "arm_pixels": 2048,
+        "diffuse_pixels": 2048,
+        "normal_pixels": 2048,
+        "role": "curtain_wall",
+        "same_original_mesh_pose_layers_shadows": true,
+        "triangles": 400
+      },
+      {
+        "arm_pixels": 2048,
+        "diffuse_pixels": 2048,
+        "normal_pixels": 2048,
+        "role": "curtain_cap",
+        "same_original_mesh_pose_layers_shadows": true,
+        "triangles": 2134
+      }
+    ],
+    "actual_source_aux_sha256": [
+      "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+      "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de"
+    ],
+    "error": "",
+    "phone_verified": false,
+    "prior_derived_aux_pixels": 1024,
+    "schema": "vc-r263-native-original-fort-masonry-private/1"
+  },
+  "actual_physical_touch": false,
+  "actual_raster": false,
+  "failures": [
+    "original actual seed1 worker/no fixture sites"
+  ],
+  "fixture_fog": false,
+  "fixture_grants": false,
+  "fixture_positions": false,
+  "fixture_spawn": false,
+  "opening_bank": [
+    115,
+    118,
+    24
+  ],
+  "ordinary_training_exercised": false,
+  "pass": false,
+  "phone": false,
+  "public": false,
+  "schema": "vc-r282-native-paid-barracks-proof/1",
+  "second_hall_exercised": false
+}

@@ -1,0 +1,63 @@
+--- a/frontier_r46_parallel_fronts_view.gd
++++ b/frontier_r46_parallel_fronts_view.gd
+@@ -16,6 +16,8 @@
+ var r70_native_hd=R142HD.new() # texture loader only; no 4P ground/keep method
+ var r142_ground=R142Ground.new()
+ var r142_keep=R142Keep.new()
++const R301HUD=preload("res://frontier_r301_six_native_hud.gd")
++var r301_battle_hud
+ const R293Woodland=preload("res://frontier_r293_six_woodland.gd")
+ var r293_woodland=R293Woodland.new()
+ # R130 private native light rig. Change only the existing physical
+@@ -332,6 +334,12 @@
+ 	if not last_start.pause_mount or not last_start.bound_controller or not last_start.view_scope or not last_start.no_legacy_save_button:
+ 		_show_lab_menu();lab_status.text="未能建立獨立六人控制器";return false
+ 	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="平行前線｜本次不儲存"
++	# Reuse existing native field-console hierarchy only after six route
++	# controller + real no-save pause UI are bound. Old UI survives HOLD.
++	if sim.r218_identity():
++		r301_battle_hud=R301HUD.new()
++		if not r301_battle_hud.mount(self):r301_battle_hud=null
++		last_start["r301_native_hud_mounted"]=r301_battle_hud!=null
+ 	# Apply one actual native camera plan before first process tick.
+ 	r86_tactical_camera_receipt=R86TacticalCamera.apply(self,true)
+ 	r142_ground.bind(self)
+@@ -404,6 +412,7 @@
+ 		result["r142_native_ground"]=r142_ground.receipt(self)
+ 		result["r142_native_keep"]=r142_keep.receipt(self)
+ 		result["r142_native_lighting"]=_r142_light_current_lighting_receipt()
++		result["r301_native_hud"]=r301_battle_hud.receipt(self) if r301_battle_hud!=null else {"schema":"vc-r301-six-native-field-hud/1","actual_mounted":false}
+ 		result["r293_native_woodland"]=r293_woodland.receipt(self)
+ 	JavaScriptBridge.eval("window.ValleyCrownR122SixNativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
+ 
+@@ -444,6 +453,30 @@
+ 
+ # Existing native Home button still pans first; zoom only after explicit
+ # Home from broad view. Pinch/wheel, map jumps and manual closer zoom stay.
++# Exact source-rendered 512px portraits already admitted on native 4P.
++# The same source-role art applies only to actual R218 6P controls here.
++const R301_PORTRAITS={"villager":{"path":"res://ui/portraits/r93/villager.png","sha":"e8e3df4b51be0e3c61ceb0531d1153ce2527a4aa3a5b389928cc72cd64beee45"},"archer":{"path":"res://ui/portraits/r93/archer.png","sha":"3e1bb84b89ec9b2cd4ba4f0bf3c63cd56516b7a6988aa59b706b13477d769afe"},"barracks":{"path":"res://ui/portraits/r104/barracks.png","sha":"bcf6ef672dfc29720e538027de8d15d8d030a37fb1eaf65a3c02728cb7abbd30"},"stable":{"path":"res://ui/portraits/r104/stable.png","sha":"4049070117a066b0984ab0c7bad5e93be7f6c77fd9e66d65cced2ebef0b20aec"},"house":{"path":"res://ui/portraits/r104/house.png","sha":"bce446013e6eb3ffff9e4787e799138b77425c45df3684b3dadee63145d8d8ac"},"farm":{"path":"res://ui/portraits/r104/farm.png","sha":"0bc6925311eb01849d3a4375a9de00d0553ee8aa83f0d576c29483356687b2df"},"storehouse":{"path":"res://ui/portraits/r104/storehouse.png","sha":"b4e55a9b8a33b03e694c0e9b50afbdbcc5960adca3fd0d9cc346eaf21fc05691"}}
++func command_portrait(kind:String)->Texture2D:
++	if _lab_scope() and sim.r218_identity() and seat==0 and enable_art_portraits and R301_PORTRAITS.has(kind):
++		var pin:Dictionary=R301_PORTRAITS[kind]
++		var key:String="r301:"+kind
++		if not portrait_textures.has(key):
++			# Source PNG bytes are pinned in the build ledger; exported
++			# PCK may contain only imported Texture2D, not raw PNG bytes.
++			if ResourceLoader.exists(pin.path,"Texture2D"):
++				var tex:=load(pin.path) as Texture2D
++				if tex!=null and tex.resource_path==pin.path and tex.get_size()==Vector2(512,512):portrait_textures[key]=tex
++		if portrait_textures.has(key):return portrait_textures[key]
++	return super.command_portrait(kind)
++
++func _r102_reflow():
++	if r301_battle_hud!=null and is_instance_valid(r301_battle_hud.root) and r301_battle_hud.root.is_inside_tree():
++		# During temporary staff/modal states never run old anchored layout
++		# against already reparented controls. Resume on genuine active view.
++		if r301_battle_hud.active(self):r301_battle_hud.reflow(self)
++		return
++	super._r102_reflow()
++
+ func refresh(delta:float):
+ 	super.refresh(delta)
+ 	r142_keep.r263_tick(self)

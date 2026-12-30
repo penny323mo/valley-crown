@@ -1,0 +1,75 @@
+# One native title: cinematic original key art, direct battle cards, one
+# unchanged Start action and the real existing four-player records action.
+# This layout has no page, modal chooser or extra loading step.
+func _r306_layout_battlefield(area:Dictionary)->bool:
+	if r158_modes.count()<2 or r158_modes.r306_cards.size()!=3:return false
+	var safe:Rect2=area.rect
+	var w:float=safe.size.x;var h:float=safe.size.y
+	var portrait:bool=size.y>size.x*1.05
+	var touch:float=maxf(54.,ceilf(44./float(area.px_per_logical)))
+	var deck_w:float=minf(w,850.)
+	var gap:float=clampf(h*.012,6.,10.)
+	_font(title_new,clampf(h*.038,19.,26.))
+	_font(records_button,clampf(h*.026,14.,19.))
+	var primary_min:float=maxf(touch,title_new.get_combined_minimum_size().x)
+	var records_min:float=maxf(touch,records_button.get_combined_minimum_size().x)
+	var side:bool=deck_w>=primary_min+records_min+gap
+	var action_h:float=maxf(touch,58.)
+	var action_total:float=action_h if side else action_h*2.+gap
+	var small:float=clampf(h*.029,13.,20.)
+	var hero_h:float=maxf(58.,minf(h*.19,104.))
+	var status_h:float=maxf(22.,small*1.5)
+	var avail:float=h-hero_h-action_total-status_h-gap*5.
+	if avail<=0.:return false
+	var spec:=r158_modes.r306_layout_spec(deck_w,avail,touch,gap)
+	if not spec.fits:return false
+	var deck_x:float=safe.position.x+(w-deck_w)*.5
+	var deck_y:float=safe.end.y-(spec.total+action_total+status_h+gap*3.)
+	if deck_y<safe.position.y+hero_h:return false
+	# Art stays the approved decorative native background, not game pixels.
+	# More space is allocated to actionable map cards rather than a web badge.
+	var hero_y:float=safe.position.y+gap*.5
+	var emblem:float=minf(hero_h*.72,64.)
+	var title_size:float=clampf(minf(deck_w*.085,hero_h*.55),24.,54.)
+	crest.show();title_en.show()
+	_place(crest,deck_x,hero_y,emblem,emblem)
+	_font(title_word,title_size);title_word.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	_place(title_word,deck_x+emblem+gap,hero_y,deck_w-emblem-gap,title_size*1.2)
+	_font(title_en,small*.85);title_en.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	_place(title_en,deck_x+emblem+gap,hero_y+title_size*1.2,deck_w-emblem-gap,small*1.25)
+	# The cards carry actual map/roster metadata. Compact native mode uses
+	# selected detail on the title rail; no duplicated webpage-like copy.
+	mode_name.hide();mode_meta.hide()
+	r158_modes.r306_place(self,Rect2(deck_x,deck_y,deck_w,spec.total),spec,gap,touch,safe)
+	if not r158_modes.layout_visible:return false
+	var ay:float=deck_y+spec.total+gap
+	if side:
+		var pw:float=clampf(deck_w*.65,primary_min,deck_w-records_min-gap)
+		_place(title_new,deck_x,ay,pw,action_h);_place(records_button,deck_x+pw+gap,ay,deck_w-pw-gap,action_h)
+		ay+=action_h+gap
+	else:
+		_place(title_new,deck_x,ay,deck_w,action_h);ay+=action_h+gap
+		_place(records_button,deck_x,ay,deck_w,action_h);ay+=action_h+gap
+	records_button.show()
+	var actual_primary:Rect2=title_new.get_global_rect()
+	var actual_records:Rect2=records_button.get_global_rect()
+	if not safe.encloses(actual_primary) or not safe.encloses(actual_records) or actual_primary.intersects(actual_records) or minf(minf(actual_primary.size.x,actual_primary.size.y),minf(actual_records.size.x,actual_records.size.y))<touch:return false
+	lab_status.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT;_font(lab_status,small*.8)
+	_place(lab_status,deck_x,ay,deck_w,status_h)
+	_font(build_mark,small*.62);build_mark.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	_place(build_mark,safe.end.x-minf(w*.35,230.),safe.position.y,minf(w*.35,230.),small)
+	_font(art_mark,small*.62);art_mark.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	_place(art_mark,deck_x,deck_y-small,deck_w,small)
+	if portrait:
+		shade_texture.height=512;shade_texture.fill_from=Vector2(.5,1.);shade_texture.fill_to=Vector2(.5,0.)
+	else:
+		shade_texture.height=512;shade_texture.fill_from=Vector2(.5,1.);shade_texture.fill_to=Vector2(.5,0.)
+	if fallback_art_live and fallback_atlas!=null:
+		var source_size:=fallback_source.get_size()
+		var fw:=minf(source_size.x,source_size.y*size.x/size.y)
+		var fh:=minf(source_size.y,source_size.x*size.y/size.x)
+		var cx:=source_size.x*.68 if portrait else source_size.x*.5
+		fallback_atlas.region=Rect2(Vector2(clampf(cx-fw*.5,0.,source_size.x-fw),(source_size.y-fh)*.5),Vector2(fw,fh))
+	set_meta("r122_title_layout",{"actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"portrait":portrait,"actual_web_css_measured":area.actual_web_css_measured,"logical_target_minimum":touch,"actual_geometry_hold":false,"one_direct_start_button":title_new.pressed.get_connections().size()==1,"default_four_start":r158_modes.chosen==4,"records_secondary":true,"r158_inline_mode_layout":true,"r306_single_native_battlefield_deck":true,"r306_columns":spec.columns})
+	if is_instance_valid(records_modal):_layout_records()
+	return true

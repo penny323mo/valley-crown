@@ -1,0 +1,33 @@
+{
+  "actual_all_pass": true,
+  "actual_source_sha256": "6daca2e532db85fc98faaf268cfead39e039024f6997e0ea400ff499f8f4f34b",
+  "candidate_overlay_receipt_sha256": "84be1b54f5553c46cfacff1e90c4877c388a403756ec6be82cb08dd2c3151a90",
+  "checks": {
+    "frontier_r121_native_match_router.gd": {
+      "exit": 0,
+      "log": "check-frontier_r121_native_match_router.gd.log",
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "frontier_r142_six_detailed_keep.gd": {
+      "exit": 0,
+      "log": "check-frontier_r142_six_detailed_keep.gd.log",
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "frontier_r293_six_woodland.gd": {
+      "exit": 0,
+      "log": "check-frontier_r293_six_woodland.gd.log",
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "exit": 0,
+      "log": "check-frontier_r46_parallel_fronts_view.gd.log",
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "exit": 0,
+      "log": "check-frontier_r51_spacing_view.gd.log",
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    }
+  },
+  "schema": "vc-r294-distinct-exact-direct-check/1"
+}

@@ -1,0 +1,55 @@
+{
+  "actual_raster": false,
+  "actual_runtime": false,
+  "all_six_forward_orders_identical": true,
+  "all_six_inverse_reverse_exact_base": true,
+  "base_view_sha256": "a4df7533a9690865eccd2cf1ddda12c3ebf6574abac70d64f06b373dd8856579",
+  "both_forward_orders_identical": true,
+  "both_reverse_inverses_exact_base": true,
+  "castle_disjoint_full_hunk_ranges": true,
+  "castle_receipt_sha256": "4b883042145834e004b3abf8186ffb83cff2a857c45e8d59cec5cbc9119a311f",
+  "castle_view_sha256": "2564c1f2d681eb982d3f4cc6a7d7974b40e80ea45ac7a83ce109c6b150e96fce",
+  "merged_view_sha256": "b8bcc065dd95cd7387d2e89a31fe0497c559802b7ccca2210f8a330d46f262e7",
+  "original_castle_patch_ranges": [
+    [
+      368,
+      373
+    ]
+  ],
+  "original_r291_patch_ranges": [
+    [
+      159,
+      164
+    ]
+  ],
+  "original_r293_patch_ranges": [
+    [
+      16,
+      21
+    ],
+    [
+      118,
+      123
+    ],
+    [
+      207,
+      213
+    ],
+    [
+      329,
+      334
+    ],
+    [
+      361,
+      367
+    ]
+  ],
+  "private": true,
+  "r291_r293_full_hunk_ranges_disjoint": true,
+  "r291_receipt_sha256": "2edbe6b156b20a0b48c4dad23af332df435d50928e5002f346179b5162b15751",
+  "r291_view_sha256": "955918084a8a4246aa63dd819a0b28ac6c8e4ae54a11498cc616ba41c56f82cb",
+  "r293_final_receipt_sha256": "a5c12505f487fbe93687c949b84867144e584ebd9040f2f06c075989bedeadc1",
+  "r293_view_sha256": "9f41ea996956936225b728c98983abb8036f489fbc0a0d1b1fa02adac63cd2be",
+  "schema": "vc-r294-exact-disjoint-source-merge/1",
+  "semantic_review": "R291 inserts native unhandled-input diagnostic after current aim; R293 inserts preload, post-super process refresh, reset and native readback. No duplicate handler/lifecycle symbol, no input injection, no geometry authority changes; shared frame cost unknown. Castle adds separate refresh override after native super refresh; woodland refresh still executes after super process. Castle keep reset override and woodland reset are separately called; R296 independent r296_frame guard and R293 inherited forest_work_frame are not a shared upload budget: actual combined frame cost and behavior unverified."
+}

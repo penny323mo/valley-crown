@@ -1,0 +1,152 @@
+{
+  "actual_declared_fields_by_script": {
+    "frontier_conquest_ai.gd": [
+      "campaigns",
+      "campaign_orders"
+    ],
+    "frontier_r46_parallel_fronts_ai.gd": [
+      "parallel_growth",
+      "r165_plan",
+      "r165_next",
+      "r165_decision_seat",
+      "r165_ordinary_seen",
+      "r165_candidate",
+      "r165_orders",
+      "r165_reason_counts",
+      "r165_latest",
+      "r165_gate_counts",
+      "r165_gate_latest",
+      "r186_forestry_due",
+      "r186_forestry_cursor",
+      "r186_forestry_reasons",
+      "r186_forestry_latest",
+      "r186_forestry_orders"
+    ],
+    "frontier_realm_ai.gd": [
+      "civic_orders",
+      "budget",
+      "supply",
+      "committed",
+      "siege_proofs",
+      "military_receipts",
+      "market_receipts",
+      "civic_receipts"
+    ],
+    "frontier_realm_compact_doctrine_ai.gd": [
+      "doctrine_orders",
+      "doctrine_paid",
+      "doctrine_observed",
+      "doctrine_pending",
+      "doctrine_next_probe",
+      "_doctrine_economy_active",
+      "_doctrine_ordinary_resume"
+    ],
+    "frontier_realm_compact_fortification_ai.gd": [
+      "fortification_orders",
+      "fortification_paid",
+      "counter_siege_orders",
+      "counter_moves",
+      "counter_active",
+      "counter_visited"
+    ],
+    "frontier_realm_compact_fortified_ai.gd": [],
+    "frontier_realm_compact_fortified_sequential_ai.gd": [
+      "sequential_probes",
+      "_sequential_scope"
+    ],
+    "frontier_realm_compact_recovery_ai.gd": [
+      "recovery_orders",
+      "recovery_paid"
+    ],
+    "frontier_realm_compact_unified_ai.gd": [
+      "storehouse_orders",
+      "storehouse_paid",
+      "storehouse_next_probe",
+      "storehouse_fallback_probes",
+      "_unified_economy_active",
+      "_unified_ordinary_resume"
+    ],
+    "frontier_team_ai.gd": [
+      "match_state",
+      "human_seat",
+      "plans",
+      "next_tick",
+      "observed_orders"
+    ],
+    "frontier_v15_civic_crossroads_bounded_ai.gd": [],
+    "frontier_v16_civic_crossroads_affordable_ai.gd": [
+      "affordable_reinforcement_receipts"
+    ],
+    "frontier_v17_civic_crossroads_timber_ai.gd": [],
+    "frontier_v18_civic_crossroads_timber_home_recall_ai.gd": [
+      "home_recall_receipts"
+    ],
+    "frontier_v19_civic_crossroads_timber_secure_composition_ai.gd": [
+      "secure_composition_receipts"
+    ],
+    "frontier_v36_civic_crossroads_food_access_ai.gd": [],
+    "frontier_v9_pocket_flag_sight_ai.gd": [],
+    "frontier_v9_pocket_guarded_economy_ai.gd": [
+      "retained_guards",
+      "guard_events"
+    ],
+    "frontier_v9_pocket_opportunity_guard_ai.gd": [],
+    "frontier_v9_roster_preview_ai.gd": [
+      "satellite_expeditions",
+      "satellite_next_probe",
+      "satellite_orders",
+      "satellite_receipts"
+    ],
+    "guard_bounded_second_haul_ai.gd": [
+      "second_haul_events"
+    ]
+  },
+  "actual_declared_native_field_count": 64,
+  "candidate_scalar_or_container_field_count": 62,
+  "growth_object_flattened_fields": [
+    "due",
+    "plot_cursor",
+    "receipts"
+  ],
+  "model_link_not_serialized": "match_state from exact phase2 records",
+  "native_ai_inheritance_scripts": [
+    "frontier_r46_parallel_fronts_ai.gd",
+    "frontier_v36_civic_crossroads_food_access_ai.gd",
+    "frontier_v19_civic_crossroads_timber_secure_composition_ai.gd",
+    "frontier_v18_civic_crossroads_timber_home_recall_ai.gd",
+    "frontier_v17_civic_crossroads_timber_ai.gd",
+    "frontier_v16_civic_crossroads_affordable_ai.gd",
+    "frontier_v15_civic_crossroads_bounded_ai.gd",
+    "guard_bounded_second_haul_ai.gd",
+    "frontier_v9_pocket_opportunity_guard_ai.gd",
+    "frontier_v9_pocket_guarded_economy_ai.gd",
+    "frontier_v9_pocket_flag_sight_ai.gd",
+    "frontier_v9_roster_preview_ai.gd",
+    "frontier_realm_compact_fortified_sequential_ai.gd",
+    "frontier_realm_compact_fortified_ai.gd",
+    "frontier_realm_compact_doctrine_ai.gd",
+    "frontier_realm_compact_unified_ai.gd",
+    "frontier_realm_compact_fortification_ai.gd",
+    "frontier_realm_compact_recovery_ai.gd",
+    "frontier_realm_ai.gd",
+    "frontier_conquest_ai.gd",
+    "frontier_team_ai.gd"
+  ],
+  "native_current_sources": [
+    {
+      "entry_radius": 10,
+      "home_district": "authored current living allied home"
+    },
+    {
+      "actor_radius": 8,
+      "only": "living allied actor with living owner"
+    },
+    {
+      "only": "completed living allied tower with living owner",
+      "watchtower_radius": 6
+    }
+  ],
+  "native_fog_size": 113569,
+  "schema": "vc-r218-ai-fog-view-static-field-inventory/1",
+  "source_only_not_runtime": true
+}

@@ -1,0 +1,91 @@
+--- a/frontier_r142_six_ground.gdshader
++++ b/frontier_r142_six_ground.gdshader
+@@ -14,6 +14,10 @@
+ uniform bool r82_native_detail = false;
+ // Native 4P material composition opt-in. Same geometry, UV and authority.
+ uniform bool r98_natural_landscape = false;
++// Exact R218 private six material parity; no change to legacy R102.
++// Only current-visible legal terrain may sample finer physical route art.
++uniform bool r289_six_photo_parity=false;
++uniform sampler2D r289_road_coverage : filter_linear, repeat_disable;
+ uniform sampler2D r82_leaf_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+ uniform sampler2D r82_track_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+ // Private immutable road-art-only atlas, never used by sight or models.
+@@ -353,6 +357,7 @@
+ 	if (max(abs(cell.x),abs(cell.y))>atlas_radius) return original;
+ 	float legal=texture(civic_legal,(cell+atlas_radius+.5)/(2.*atlas_radius+1.)).r;
+ 	vec4 design=texture(civic_atlas,world_uv);
++	if(r289_six_photo_parity && sight_at(p)>=.75 && !staff_overview)design.rg=texture(r289_road_coverage,world_uv).rg;
+ 	float meadow=clamp(design.b,0.,1.);
+ 	float fallow=clamp(design.a*(1.-meadow*.7),0.,1.);
+ 	// Long 6-12m authored pasture shapes from original atlas, not noise.
+@@ -374,7 +379,8 @@
+ 	vec3 photo;
+ 	vec3 broad;
+ 	if(r130_photo_filter){
+-		photo=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32*1.65,surface_dy*.32*1.65).rgb);
++		float footprint=r289_six_photo_parity?1.18:1.65;
++		photo=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32*footprint,surface_dy*.32*footprint).rgb);
+ 		broad=palette_photo(textureGrad(meadow_photo,rp*.123+vec2(.37,.64),r130_dx*.123*6.,r130_dy*.123*6.).rgb);
+ 	}else{
+ 		// Same unbiased original derivatives in the non-current
+@@ -428,7 +434,10 @@
+   field+=source_chroma*.13;
+  }
+ 	vec3 grit;
+-	if(r130_photo_filter)grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41*1.65,r130_dy*.41*1.65).rgb);
++	if(r130_photo_filter){
++		float footprint=r289_six_photo_parity?1.18:1.65;
++		grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41*footprint,r130_dy*.41*footprint).rgb);
++	}
+ 	else grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41,r130_dy*.41).rgb);
+ 	float grit_lum=dot(grit,vec3(.22,.70,.08));
+  // R98 replaces competing layers of high-frequency contrast with a
+@@ -506,6 +515,17 @@
+ 	float wheel=(1.-smoothstep(.115,.24,abs(main-.58)))*lane;
+ 	float median=smoothstep(.79,.98,main)*.41;
+ 	float irregular=clamp((grit_lum-.506)*1.8+.82,.62,1.);
++	// Fine photographic verge modulation only on already admitted physical
++	// road coverage, never expands beyond canonical nearest axial legal cells.
++	if(r289_six_photo_parity && r130_photo_filter){
++		float photo_edge=clamp((grit_lum-.506)*.24,-.060,.060);
++		main=clamp(main+photo_edge*main*(1.-main)*3.,0.,1.);
++		minor=clamp(minor+photo_edge*minor*(1.-minor)*3.,0.,1.);
++		lane=smoothstep(.10,.63,main);
++		edge=smoothstep(.08,.35,main)*(1.-smoothstep(.42,.66,main));
++		wheel=(1.-smoothstep(.115,.24,abs(main-.58)))*lane;
++		median=smoothstep(.79,.98,main)*.41;
++	}
+ 	if (realm_mature_roads) {
+ 		// One additional texture read on already-authorized ground only.
+ 		// Gate sampled channels again by the exact nearest legal cell:
+@@ -742,6 +762,7 @@
+ 						// Exact authored static axial road/trail support, not invented
+ 						// mature twin-track data. Same real track normal and fog gate.
+ 						vec4 route=texture(civic_atlas,uv);
++						if(r289_six_photo_parity)route.rg=texture(r289_road_coverage,uv).rg;
+ 						float main=route.r*step(.75,legal);
+ 						float minor=route.g*step(.25,legal)*(1.-main*.86);
+ 						road_relief=clamp(max(main*.82,minor*.76),0.,1.);
+@@ -749,13 +770,16 @@
+ 					bool road_sample=road_relief>.32;
+ 					if(road_sample){
+ 						vec2 rp=vec2(.9063*p.x-.4226*p.y,.4226*p.x+.9063*p.y);
+-						vec2 ndx=vec2(.9063*surface_dx.x-.4226*surface_dx.y,.4226*surface_dx.x+.9063*surface_dx.y)*.27;
+-						vec2 ndy=vec2(.9063*surface_dy.x-.4226*surface_dy.y,.4226*surface_dy.x+.9063*surface_dy.y)*.27;
+-						float road_footprint=r98_natural_landscape?1.65:1.;
+-						source_n=textureGrad(r82_track_normal,rp*.27+vec2(.29,.71),ndx*road_footprint,ndy*road_footprint).rgb*2.-1.;
++						// Pair actual path normal with its real grass_path_2 photo
++						// scale and phase on this non-mature axial route (.41).
++						float route_scale=r289_six_photo_parity?.41:.27;
++						vec2 ndx=vec2(.9063*surface_dx.x-.4226*surface_dx.y,.4226*surface_dx.x+.9063*surface_dx.y)*route_scale;
++						vec2 ndy=vec2(.9063*surface_dy.x-.4226*surface_dy.y,.4226*surface_dy.x+.9063*surface_dy.y)*route_scale;
++						float road_footprint=r98_natural_landscape?(r289_six_photo_parity?1.18:1.65):1.;
++						source_n=textureGrad(r82_track_normal,rp*route_scale+vec2(.29,.71),ndx*road_footprint,ndy*road_footprint).rgb*2.-1.;
+ 						source_n.xy=vec2(.9063*source_n.x+.4226*source_n.y,-.4226*source_n.x+.9063*source_n.y);
+ 					}else{
+-						float leaf_footprint=r98_natural_landscape?1.65:1.;
++						float leaf_footprint=r98_natural_landscape?(r289_six_photo_parity?1.18:1.65):1.;
+ 						source_n=textureGrad(r82_leaf_normal,p*.32,surface_dx*.32*leaf_footprint,surface_dy*.32*leaf_footprint).rgb*2.-1.;
+ 					}
+ 					// Original source normal slope, visibly legible at native

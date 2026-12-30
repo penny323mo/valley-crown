@@ -1,0 +1,35 @@
+{
+  "lanes": [
+    {
+      "name": "aim",
+      "paths": {
+        "frontier_r46_parallel_fronts_view.gd": {
+          "candidate": "vc-r289-six-current-touch-aim-prep/frontier_r46_parallel_fronts_view.gd",
+          "patch": "vc-r289-six-current-touch-aim-prep/r289-forward.patch"
+        }
+      },
+      "receipt": "vc-r289-six-current-touch-aim-prep/receipt.json",
+      "sha256": "249b829e8eebc695b9ae889b121d21bc23e6dafdf57f1369365d539f4dbdf915"
+    },
+    {
+      "name": "terrain",
+      "paths": {
+        "frontier_r142_six_ground.gdshader": {
+          "candidate": "vc-r289-six-terrain-parity-prep/project/frontier_r142_six_ground.gdshader",
+          "patch": "vc-r287-integrated-crown-six-routing-prep/terrain-frontier_r142_six_ground.gdshader.patch"
+        },
+        "frontier_r142_six_ground_atlas.gd": {
+          "candidate": "vc-r289-six-terrain-parity-prep/project/frontier_r142_six_ground_atlas.gd",
+          "patch": "vc-r287-integrated-crown-six-routing-prep/terrain-frontier_r142_six_ground_atlas.gd.patch"
+        },
+        "frontier_r142_six_materials.gd": {
+          "candidate": "vc-r289-six-terrain-parity-prep/project/frontier_r142_six_materials.gd",
+          "patch": "vc-r287-integrated-crown-six-routing-prep/terrain-frontier_r142_six_materials.gd.patch"
+        }
+      },
+      "receipt": "vc-r289-six-terrain-parity-prep/receipt.json",
+      "sha256": "9d0bd3542d56dbc14bc6f3b3bb505a05a88f8b9da3b4c4d78a10cdab1fe341b1"
+    }
+  ],
+  "schema": "vc-r287-additional-reviewed-lanes/1"
+}

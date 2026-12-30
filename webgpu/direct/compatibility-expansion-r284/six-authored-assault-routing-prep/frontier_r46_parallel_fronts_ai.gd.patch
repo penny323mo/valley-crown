@@ -1,0 +1,35 @@
+--- a/frontier_r46_parallel_fronts_ai.gd
++++ b/frontier_r46_parallel_fronts_ai.gd
+@@ -6,6 +6,32 @@
+ var parallel_growth=ParallelGrowth.new()
+ func _lab_model(g)->bool:
+ 	return g!=null and g.get_script()==ParallelModel and g.players.size()==6 and g.parallel_identity_matches() and g.openlands_enabled() and g.roster_enabled() and g.satellite_enabled()
++
++# Balanced axial R218 uses authored reflected rows, not the inherited ring.
++# The legacy ring helper resolves every keep to (0,0) because base_ring=0;
++# its scout points also cluster in the centre. Return only STATIC public
++# scenario anchors from the authenticated map. Inherited visibility checks
++# must still reveal the actual keep before reading its live health or issuing
++# an attack; native order_move remains the sole legal path authority.
++func _r284_authored_assault_scope(i:int)->bool:
++	var g=match_state
++	return i>=0 and i<6 and _lab_model(g) and g.r218_identity() and g.map.get_script()==ParallelModel.ParallelMap and g.map.seats.size()==6 and g.map.home_muster_cells.size()==6
++
++func _known_keep_cell(i:int)->Vector2i:
++	if not _r284_authored_assault_scope(i):return super._known_keep_cell(i)
++	var row:Dictionary=match_state.map.seats[i]
++	return row.keep
++
++func _public_sector(i:int,offset:int=0)->Vector2i:
++	if not _r284_authored_assault_scope(i):return super._public_sector(i,offset)
++	var map=match_state.map
++	var row:Dictionary=map.seats[i]
++	var entry:Vector2i=row.entry
++	# Existing callers try offsets 0,+2,-2. The authentic three-cell
++	# muster drive uses local shoulders +/-1. Mirror via seat_local,
++	# never rotate a hidden target, inspect live blockers or guess a route.
++	var anchor:Vector2i=entry+map.seat_local(Vector2i(-1,clampi(offset,-1,1)),i)
++	return anchor if anchor in map.home_muster_cells[i] else entry
+ 
+ ## R165: plan one actual additional civilian payment at the normal
+ ## ordinary recruitment decision, AFTER inherited mandatory civic and

@@ -1,0 +1,155 @@
+{
+  "actual_export": false,
+  "actual_import": false,
+  "actual_new_movement_unverified": true,
+  "actual_prior_r297_native_spear_selection_persisted": true,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "actual_same_camera_projection_unverified": true,
+  "base": "/workspace/scratch/539b1a9434de/vc-r294-integrated-private-source/project",
+  "base_actual_import_receipt_sha256": "97874b234a436e5bd4def83e13eadc613378664ec658cd13fe32acae89bf673f",
+  "base_full_files_sha256": "d5011f0f5dcadf7b7ad2965c0c5da73154bf0955a5f708e6d2eb64120e1dbbde",
+  "base_import_files_sha256": "e272b51df9ef4475ebbf206157c25b62be36af3b2a9533a8d26e0ab70fe3c5d2",
+  "base_source_files_sha256": "1cae01e27c43215fa41b4fe3ecb6765dabdab5d28772aa4ff9804080d45bcf59",
+  "base_source_receipt_sha256": "4dcf075e67f47e901a9f8f67d866d0e2c9bcbe690121301ddf0e13dd719c1d57",
+  "changed_source": {
+    "frontier_r121_native_match_router.gd": {
+      "after": "b70685e1ebd33d4cb306c83e03c0f9330de009a243afe96d0412b1cf3fbafa25",
+      "before": "b854d2a7d40a3efe47b0b71ddf90c57e04e50e444839a07a1e669f6daea47b83",
+      "bytes": 23288,
+      "exact_forward_inverse": true,
+      "from": "vc-r298-six-current-selected-readback-prep/frontier_r121_native_match_router.gd",
+      "lane": "R298 router readback",
+      "patch": "vc-r302-integrated-six-hud-selection-woodland-prep/frontier_r121_native_match_router.gd.patch",
+      "patch_sha256": "9f5755530e65e6fa48a7ac992de424dcf386bfa81adee388c922b3863ed8f579"
+    },
+    "frontier_r293_six_woodland.gd": {
+      "after": "6571500e6ed7819219e450d7c8d89c3d625a23ad17ccd7f1bca2762b6faf2494",
+      "before": "8745a2014ec5ed7ec18074aff22c46d8ba20ae86745326bf4e2b68782c42f1d7",
+      "bytes": 17816,
+      "exact_forward_inverse": true,
+      "from": "vc-r299-six-woodland-packed-source-auth-prep/frontier_r293_six_woodland.gd",
+      "lane": "R299 packed Woodland source authentication",
+      "patch": "vc-r302-integrated-six-hud-selection-woodland-prep/frontier_r293_six_woodland.gd.patch",
+      "patch_sha256": "43410ea5bec3c1972bc8020230c9119e599479b55af9456a6fe22faee539c84b"
+    },
+    "frontier_r301_six_field_skin.gd": {
+      "after": "7bde0dd82158f00160385fa38c667dc0efba706e396a4ca774a9f1bce666a8a8",
+      "before": null,
+      "bytes": 1178,
+      "exact_forward_inverse": true,
+      "from": "vc-r301-six-native-hud-prep/project/frontier_r301_six_field_skin.gd",
+      "lane": "R301 native HUD",
+      "patch": "vc-r302-integrated-six-hud-selection-woodland-prep/frontier_r301_six_field_skin.gd.patch",
+      "patch_sha256": "a77d4fad8d46a0e58ecc3df89804c07b9d6d0308f99f7c2dcc1cc5d8cb85530f"
+    },
+    "frontier_r301_six_native_hud.gd": {
+      "after": "a12faf714b2398c6b3e36774a883a249d32b7be0972386a2c8f45b80725283d9",
+      "before": null,
+      "bytes": 11130,
+      "exact_forward_inverse": true,
+      "from": "vc-r301-six-native-hud-prep/project/frontier_r301_six_native_hud.gd",
+      "lane": "R301 native HUD",
+      "patch": "vc-r302-integrated-six-hud-selection-woodland-prep/frontier_r301_six_native_hud.gd.patch",
+      "patch_sha256": "aef134e91a6990eea9fb0c0ba7d22f2e9837b976f40735b6707ea2a6b56cd22f"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "71355969a565f5e02d4b811f493f4c60593e6984354feccfc71b7921798dca96",
+      "before": "b8bcc065dd95cd7387d2e89a31fe0497c559802b7ccca2210f8a330d46f262e7",
+      "bytes": 38879,
+      "exact_forward_inverse": true,
+      "from": "vc-r301-six-native-hud-prep/project/frontier_r46_parallel_fronts_view.gd",
+      "lane": "R301 native HUD",
+      "patch": "vc-r302-integrated-six-hud-selection-woodland-prep/frontier_r46_parallel_fronts_view.gd.patch",
+      "patch_sha256": "bbeb8bd04b0b0800706c4d900998a9a217308d1f9e98a9d3636a157ef5b79cb4"
+    }
+  },
+  "default_native_admitted": [
+    2,
+    4,
+    6
+  ],
+  "default_private_web_admitted": [
+    2,
+    4
+  ],
+  "exact_r218_raw_manifest": {
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf"
+  },
+  "expected_full_count": 3530,
+  "expected_import_count": 806,
+  "expected_import_files_sha256": "e272b51df9ef4475ebbf206157c25b62be36af3b2a9533a8d26e0ab70fe3c5d2",
+  "expected_pre_import_full_count": 3528,
+  "expected_pre_import_full_files_sha256": "68a6aff6020d9c50fe76e7580c0ec5e84fb97964c207aa1a314f1325a7632bd1",
+  "expected_pre_import_source_count": 2632,
+  "expected_source_count": 2634,
+  "expected_source_files_sha256": "9d6f417d200774cf0a1ec3e30e4ae17e56d028bb1c507467b844c6b1be055077",
+  "final_sealed": true,
+  "native_camera_mount_call_retained": true,
+  "new_immutable_raw": {},
+  "new_imports": [],
+  "new_source_paths": [
+    "frontier_r301_six_native_hud.gd",
+    "frontier_r301_six_field_skin.gd"
+  ],
+  "new_source_sidecars": [
+    "frontier_r301_six_native_hud.gd.uid",
+    "frontier_r301_six_field_skin.gd.uid"
+  ],
+  "public": false,
+  "r291_exact_source_dispatch_block_retained": true,
+  "required_direct_parser_checks": [
+    "frontier_r121_native_match_router.gd",
+    "frontier_r293_six_woodland.gd",
+    "frontier_r301_six_field_skin.gd",
+    "frontier_r301_six_native_hud.gd",
+    "frontier_r46_parallel_fronts_view.gd",
+    "frontier_r51_spacing_view.gd"
+  ],
+  "schema": "vc-r302-r294-reviewed-six-hud-selection-woodland-source-only/1",
+  "scope": "Exact existing native R294 routes, three independent lanes R298 selected readback correction, R299 packed source scene/dependency authentication, R301 native HUD. Native model and original R291 dispatch code retained exactly, R296 real masonry/forecourt and R289 terrain unchanged. HUD may change layout/input-exclusion geometry, so subsequent before/after crop requires independently matched actual camera projection and scale; no actual runtime or visual claim.",
+  "shader_source_requires_actual_import_and_raster": [],
+  "six_web_only_argument": "--r272-private-six-balanced-web",
+  "source_component_receipt_pins": {
+    "vc-r298-six-current-selected-readback-prep/source-receipt.json": "c6690932857c0dc6f459d697f22b95536af1222f1e8e94ae4ce75985835faea5",
+    "vc-r299-six-woodland-packed-source-auth-prep/receipt.json": "c9a5cf569d701b1018f08a3915d00274293b1519691a36344ec107476d78b439",
+    "vc-r301-six-native-hud-prep/receipt.json": "2016afdacf46eab4bc19c589c1283815ace8d18196e313849f650f5f57b0ea68"
+  },
+  "source_only": true,
+  "unchanged_critical_source_pins": {
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+    "export_presets.cfg": "4c883a934370e794db02d7ec75a9a51c1defee737d24e3581488d416db4ffaa1",
+    "frontier_conquest_ai.gd": "c557d9325e61bb53f801fd525d1203404c7da481658320b6ec06bb8bb4baa188",
+    "frontier_grand_controls.gd": "1b4e2c7f6a012e4ec2262b733b35bfec0a9d5c6e04d51761d8a3b525dabb27cf",
+    "frontier_r126_native_field_skin.gd": "fdd19b8dbd01d762395afb4d1e24fc19049027da8cc5d17461ab932e1aa2b833",
+    "frontier_r142_six_detailed_keep.gd": "328d6f8fd4c35d402868d1d7fa3f5af61a2d4ccab1e40a48cd68808ac8dd31bb",
+    "frontier_r142_six_ground.gdshader": "8e6f01e6fbfd886de23a90ad63b281a5027c162ee834db02073e5fa9aa75ca4b",
+    "frontier_r142_six_ground_atlas.gd": "7ca23a3b3aaf825395e32ffe4fbd9fc9161e52f96c1d3d37e09b9702fe7c113c",
+    "frontier_r142_six_materials.gd": "4c1cb7c65ad818245f94210a192d03c093377eb1d2904dd4cd479dd977da9833",
+    "frontier_r158_native_title_modes.gd": "caf5b01b739c56987f9570af7b31dfc94b1541e013f8425baf06f43b2fa37a55",
+    "frontier_r178_native_meadow_understory.gd": "70901774ff1620eed7447490bdbb6a353b0d2e7dc6e4af09f13bbafcefa9b3f3",
+    "frontier_r219_native_horse_detail.gd": "9a22a2f08abdd0ae4233f385f0d67aeb92f449981b596c803aeb667ce540aeaa",
+    "frontier_r293_six_woodland.gd.uid": "c74dfc7f687927581457c5c3eec8e4df2c986d44985c87b9fc8e23c439128da2",
+    "frontier_r296_six_forecourt.gdshader": "7672abece1aea7126086099fa243eac4f7d9cf56034f95de93ae11d8e8aa51c7",
+    "frontier_r296_six_forecourt.gdshader.uid": "3798c1952f1e6bd77ab08f0bab4d65dd7aa6e2e650a33cc826f780038a2369cd",
+    "frontier_r46_parallel_fronts_ai.gd": "2a233a9dee969332f9f4ae33878b6233efa81d9e5e9d8d45ee7c5ecf6a82c78e",
+    "frontier_r46_parallel_fronts_private.gd": "78ce11682553ab690124ef5f7fe986d2b13fbbc03f7b4f5132d86362bd548697",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_r46_parallel_fronts_slot_fence.gd": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "3183219a9d43c1bb0f05125e96a5227c793371881e59043dcdcd6450a76e2854",
+    "frontier_r51_spacing_ai.gd": "18c93ede3ee85015eff4e40f8ea0bc3a183c11695fb57826e6dc19d089e5e257",
+    "frontier_r51_spacing_view.gd": "69135d8040752c02a4363c34970109b31b1552c2b99283c9e99fb8768b81ee08",
+    "frontier_r70_native_battle_hud_layout.gd": "b4b813151848f222586f3ad8ee34fca07f50007fb4c55f26bb9f83568749b207",
+    "frontier_r78_native_detailed_keep.gd": "85cca4a024a78983ce22c286f693fd314d1c71b473194234d9af59eb92491a2a",
+    "frontier_r82_native_architecture.gd": "7fdd1cfbbaf61466ddc72caa97894c96c82bdfcf2444ad64ebcda7338b6f9278",
+    "frontier_r82_native_environment.gd": "6586a1cb42bb30531c8cc13b84af24953a991a5ca0759cb9e47ee534a783eee8",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+    "frontier_v36_civic_crossroads_food_access_match_checkpoint.gd": "5c30c5c9896ea1a4930a50e0a72f5e2347348fa8666aa6bc0c04860a69daf160",
+    "frontier_v37_food_access_view_checkpoint.gd": "5c75006c372f4b0bcf3d741cd5c92cfdbbffc273f78e62528722a8da903ee36e",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "47b99e69e76f259a3a64e99733187153652745e03929f0aed25c24fa5b2c2f23",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "491ada4d0490270dc7cd57507c5d803107165471b589ea79d6700b7fb934d046",
+    "frontier_v7_field_command_hud.gd": "7d2e7d49c45d223f4cc7276103a005bf6d3005a5dc1eea2d6af232e61b4b0ae6"
+  }
+}

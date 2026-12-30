@@ -1,0 +1,87 @@
+{
+  "actual_import": false,
+  "actual_raster": false,
+  "actual_source_runtime": false,
+  "base_actual_import_receipt_sha256": "cb2953d6898bc795345234fade44e390999319f7be6b00de986743de52a07099",
+  "base_actual_source_files_sha256": "8cc2ab91d64e888a8f73592d3f4770bb6e20ec6eb452652a3821019a8c284ee6",
+  "default_unchanged": true,
+  "explicit_private_flag": "--r286-round-shoulder-coping-private",
+  "geometry_per_tower": {
+    "authored_source_triangles_unchanged": 4772,
+    "new_8_coping_stones_and_16_deck_pavers": 480,
+    "new_bounds_inside_existing_donor_AABB": true,
+    "proofs": [
+      {
+        "max_physical": 2.2476678412282354,
+        "max_projected_conservative": 3.4690629941303985,
+        "side": -1,
+        "yaw": 0
+      },
+      {
+        "max_physical": 2.2476678412282354,
+        "max_projected_conservative": 3.4690629941303985,
+        "side": -1,
+        "yaw": 90
+      },
+      {
+        "max_physical": 2.2476678412282354,
+        "max_projected_conservative": 3.4690629941303985,
+        "side": -1,
+        "yaw": 180
+      },
+      {
+        "max_physical": 2.2476678412282354,
+        "max_projected_conservative": 3.4690629941303985,
+        "side": -1,
+        "yaw": 270
+      },
+      {
+        "max_physical": 2.2477339221745947,
+        "max_projected_conservative": 3.469129075076758,
+        "side": 1,
+        "yaw": 0
+      },
+      {
+        "max_physical": 2.2477339221745947,
+        "max_projected_conservative": 3.469129075076758,
+        "side": 1,
+        "yaw": 90
+      },
+      {
+        "max_physical": 2.2477339221745947,
+        "max_projected_conservative": 3.469129075076758,
+        "side": 1,
+        "yaw": 180
+      },
+      {
+        "max_physical": 2.2477339221745947,
+        "max_projected_conservative": 3.469129075076758,
+        "side": 1,
+        "yaw": 270
+      }
+    ],
+    "single_shared_one_surface_crown_mesh": true,
+    "source_cpu_envelope_vertices": 288,
+    "total_new_pair_triangles": 960
+  },
+  "new_assets": 0,
+  "new_imports": 0,
+  "new_raw_bytes": 0,
+  "new_source_sidecars": 0,
+  "original_2k_pbr_materials_reused": true,
+  "prior_actual_browser_receipt_sha256": "0321127bef1b7ffa9496dd60996bed3fabcf1edf8745473e44ef8916e1fb26b1",
+  "prior_actual_r285_tower_crop_sha256": "fc0aa0946eb8c7ae9592e6a85986a27028251100709dd04b1877b0611bd9cb36",
+  "prior_manual_review_sha256": "d13e105cd2818fc27072f248a88ce6ca57faa3c402697ed02aa14bb1a89f1a2c",
+  "public": false,
+  "requires_existing_r278_r263_and_r126_flags": true,
+  "schema": "vc-r286-round-shoulder-dressed-crown-source/1",
+  "scope": "Source-only 8 physically beveled merlon capstones, 16 individual radial dressed stone deck pavers, shared existing 2K wall/normal/ARM material field; genuine original source tower geometry, collision, native footprint/ray and guard unchanged. Rear curtain geometry remains unchanged. Source geometry proof not evidence of visible change; actual silhouette, seams, shading, raster, actor hide branch and mobile performance require actual runtime.",
+  "source_change": {
+    "after": "85cca4a024a78983ce22c286f693fd314d1c71b473194234d9af59eb92491a2a",
+    "before": "0f9a80c37089c6f2646e050a2c121b89d91e3cd3db6efe59fedda3ce522c72c7",
+    "exact_forward_inverse": true,
+    "patch": "a33bd2ddcff4b4e85e8b9fb8c2aed257ec62a89281c5632c8f1acddd649d2b9b",
+    "path": "frontier_r78_native_detailed_keep.gd"
+  },
+  "stone_material_field_continuous_world_triplanar": true
+}

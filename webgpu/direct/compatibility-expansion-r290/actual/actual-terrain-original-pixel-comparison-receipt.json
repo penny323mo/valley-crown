@@ -1,0 +1,60 @@
+{
+  "actual_current_receipt": "fa532fe7ee87957cfbc790d942b8ae7e1a7b719de3c2e5e9cfe08360bd706870",
+  "actual_full_3d_camera_pose_not_observed": true,
+  "actual_prior_r286_receipt": "e883fda35857f9fe282a34a040fc982a31490e734ade37687dd1e8e18cb06496",
+  "actual_same_native_ground_projection": true,
+  "actual_separate_runs_not_same_tick": true,
+  "actual_terrain_material_bracket_qualified": true,
+  "manual_visual_review_pending": true,
+  "rows": [
+    {
+      "original_pixels_exact": true,
+      "original_source_sha256": "ca5475db8fca15f0ef880aae611b13226d8f4a6752519f676a82379b21710116",
+      "path": "actual-before-r286-castle-road-original-pixels.png",
+      "sha256": "a88b3ecd4fe6b1d1c89f1903b6ab83007d6efe25767154a362d41e5664b8c4e8",
+      "xyxy": [
+        500,
+        240,
+        935,
+        540
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "original_source_sha256": "446f79d9908277d17c6c4b11f24f110da2f64adc63117064cb682e4e56128fb4",
+      "path": "actual-after-r289-castle-road-original-pixels.png",
+      "sha256": "7234797aa77e670e7e24c2f559a96417eef9350fa71dc5208ba5350498f6f644",
+      "xyxy": [
+        500,
+        240,
+        935,
+        540
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "original_source_sha256": "ca5475db8fca15f0ef880aae611b13226d8f4a6752519f676a82379b21710116",
+      "path": "actual-before-r286-ground-road-original-pixels.png",
+      "sha256": "ca80184cfa226be2da70ebd0e51e75c50b2204a23cf156aaaa23a94d1b4c9636",
+      "xyxy": [
+        770,
+        270,
+        1050,
+        570
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "original_source_sha256": "446f79d9908277d17c6c4b11f24f110da2f64adc63117064cb682e4e56128fb4",
+      "path": "actual-after-r289-ground-road-original-pixels.png",
+      "sha256": "a84b88c293c86d7c98874ed4e3078b1a1abc731c24a3ba86d34f04b14ccca44a",
+      "xyxy": [
+        770,
+        270,
+        1050,
+        570
+      ]
+    }
+  ],
+  "schema": "vc-r289-six-genuine-original-pixel-ground-comparison/1"
+}

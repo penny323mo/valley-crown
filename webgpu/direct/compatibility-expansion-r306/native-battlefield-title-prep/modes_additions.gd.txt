@@ -1,0 +1,163 @@
+# The atlas is native Control drawing, not a screenshot. Two/four use
+# labelled team formation only. Six uses authenticated authored static keep
+# positions if available; no hidden live match, simulation or random preview.
+class ModeAtlas extends Control:
+	var seat_count:int=4
+	var hex_shape:=false
+	var authored_positions:Array=[]
+	var authored_flags:Array=[]
+	func _draw():
+		var r:=Rect2(Vector2(5,4),size-Vector2(10,8))
+		if r.size.x<25. or r.size.y<20.:return
+		draw_rect(r,Color("#24382d"))
+		var c:=r.get_center()
+		if hex_shape:
+			var poly:=PackedVector2Array()
+			for k:int in range(6):
+				var q:float=float(k)*TAU/6.
+				poly.append(c+Vector2(cos(q)*r.size.x*.44,sin(q)*r.size.y*.44))
+			draw_colored_polygon(poly,Color("#354a36"))
+			poly.append(poly[0]);draw_polyline(poly,Color("#a18a55"),1.5,true)
+		else:
+			draw_rect(r.grow(-3),Color("#40513b"))
+			draw_rect(r.grow(-3),Color("#a18a55"),false,1.5)
+		draw_line(c-Vector2(0,r.size.y*.38),c+Vector2(0,r.size.y*.38),Color("#c7b17c80"),1.,true)
+		var radius:float=clampf(minf(r.size.x,r.size.y)*.075,3.,6.)
+		if authored_positions.size()==seat_count:
+			for f:Vector2 in authored_flags:
+				var at:=c+Vector2(f.x*r.size.x*.40,f.y*r.size.y*.39)
+				draw_circle(at,1.8,Color("#cdb87b"))
+			for row:Dictionary in authored_positions:
+				var q:Vector2=row.at
+				var p:=c+Vector2(q.x*r.size.x*.42,q.y*r.size.y*.39)
+				draw_circle(p,radius+1.,Color("#101b17"))
+				draw_circle(p,radius,Color("#80bac9") if row.team==0 else Color("#c88775"))
+		else:
+			for team:int in range(2):
+				var side:float=-1. if team==0 else 1.
+				for i:int in range(seat_count/2):
+					var step:float=(float(i+1)/float(seat_count/2+1)-.5)*r.size.y*.69
+					var p:=c+Vector2(side*r.size.x*.23,step)
+					draw_circle(p,radius+1.,Color("#101b17"))
+					draw_circle(p,radius,Color("#80bac9") if team==0 else Color("#c88775"))
+
+var r306_cards:Dictionary={}
+var r306_card_labels:Dictionary={}
+var r306_atlas:Dictionary={}
+var r306_map_source_authenticated:=false
+var r306_columns:int=3
+var r306_compact:=false
+
+func _r306_map_data()->Dictionary:
+	if not rows.has(6):return {}
+	var private_six:bool=rows[6].geometry=="v218_parallel_fronts_equal_service_geometry_v1"
+	var path:String="res://candidate-layout-balanced-r218.json" if private_six else "res://candidate-layout-balanced-r102.json"
+	var digest:String="8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf" if private_six else "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2"
+	if not FileAccess.file_exists(path) or FileAccess.get_sha256(path)!=digest:return {}
+	var raw:Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not raw is Dictionary or raw.get("model_identity")!=rows[6].identity or raw.get("map_size")!=337 or raw.get("radius")!=168 or not raw.get("seats") is Array or raw.seats.size()!=6:return {}
+	var positions:Array=[];var flags:Array=[]
+	for seat:Variant in raw.seats:
+		if not seat is Dictionary or not seat.get("keep") is Array or seat.keep.size()!=2 or not seat.get("team") in [0,1]:return {}
+		var q:=Vector2(float(seat.keep[0]),float(seat.keep[1]))
+		positions.append({"at":Vector2(q.x+q.y*.5,q.y*.8660254)/168.,"team":int(seat.team)})
+	for q:Variant in raw.flags:
+		if not q is Array or q.size()!=2:return {}
+		flags.append(Vector2(float(q[0])+float(q[1])*.5,float(q[1])*.8660254)/168.)
+	r306_map_source_authenticated=true
+	return {"positions":positions,"flags":flags}
+
+func _r306_label(t,host:Control,text:String,color:Color)->Label:
+	var l:=Label.new();t.locale.label(l);l.text=text;l.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT;l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	l.clip_text=true;l.mouse_filter=Control.MOUSE_FILTER_IGNORE;l.add_theme_color_override("font_color",color);host.add_child(l)
+	return l
+
+func _r306_mount_cards(t):
+	var map_data:=_r306_map_data()
+	for count:int in [2,4,6]:
+		var card:Control=buttons.get(count)
+		if card==null:
+			var locked:=Panel.new();locked.name="R306UnavailableMode"+str(count);locked.mouse_filter=Control.MOUSE_FILTER_IGNORE
+			locked.add_theme_stylebox_override("panel",t._button_style(Color("#1a241fbb"),Color("#59634c")))
+			t.add_child(locked);card=locked
+		else:
+			var btn:=card as Button
+			# Retain real Button text/callback/parent for native route and
+			# accessibility; detailed visual labels are noninteractive.
+			for key:String in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_disabled_color"]:btn.add_theme_color_override(key,Color.TRANSPARENT)
+			btn.clip_text=true
+			btn.add_theme_stylebox_override("normal",t._button_style(Color("#15261ee8"),Color("#877247")))
+			btn.add_theme_stylebox_override("hover",t._button_style(Color("#2b4634f0"),Color("#f1d49b")))
+			btn.add_theme_stylebox_override("pressed",t._button_style(Color("#334934f7"),Color("#e8c982")))
+		card.hide()
+		r306_cards[count]=card
+		var atlas:=ModeAtlas.new();atlas.name="R306StaticModeAtlas";atlas.mouse_filter=Control.MOUSE_FILTER_IGNORE;atlas.seat_count=count;atlas.hex_shape=count==6
+		if count==6 and r306_map_source_authenticated:atlas.authored_positions=map_data.positions;atlas.authored_flags=map_data.flags
+		card.add_child(atlas);r306_atlas[count]=atlas
+		var name:String="雙人木材前線" if count==2 else ("四人木材前線" if count==4 else ("均衡鐵礦前線" if rows.has(6) and rows[6].geometry=="v218_parallel_fronts_equal_service_geometry_v1" else "六人平行前線"))
+		var spec:String=("%d 格 · %d 名電腦"%[rows[count].width,count-1]) if rows.has(count) else "未開放"
+		var save:String="手動存檔" if count==4 else "不儲存"
+		var state:String="未開放" if not rows.has(count) else ("已選" if count==chosen else "可開始")
+		r306_card_labels[count]=[_r306_label(t,card,EXPECTED[count].label,Color("#f3dfae")),_r306_label(t,card,name,Color("#e0e6d6")),_r306_label(t,card,spec,Color("#bdc6af")),_r306_label(t,card,save+" · "+state if rows.has(count) else state,Color("#d3b77a")),_r306_label(t,card,"主城與據點示意" if count==6 and r306_map_source_authenticated else "隊伍編制示意",Color("#b3c0ab"))]
+
+func _r306_refresh_cards():
+	for count:int in r306_card_labels:
+		var labels:Array=r306_card_labels[count]
+		labels[3].text=(("手動存檔" if count==4 else "不儲存")+" · "+("已選" if count==chosen else "可開始")) if rows.has(count) else "未開放"
+		labels[0].add_theme_color_override("font_color",Color("#ffe2a0") if count==chosen else Color("#ddd4b4"))
+
+func r306_layout_spec(width:float,height:float,minimum:float,gap:float)->Dictionary:
+	var columns:int=3 if width>=3.*maxf(minimum,126.)+gap*2. else 1
+	var cell_w:float=(width-gap*float(columns-1))/columns
+	var normal_h:float=maxf(minimum,142. if columns==3 else 92.)
+	var rows_n:int=1 if columns==3 else 3
+	var compact:bool=height<normal_h*rows_n+gap*float(rows_n-1)
+	var card_h:float=maxf(minimum,64.) if compact else normal_h
+	var total:float=card_h*rows_n+gap*float(rows_n-1)
+	return {"columns":columns,"card_height":card_h,"total":total,"compact":compact,"fits":cell_w>=maxf(minimum,108. if columns==3 else 164.) and total<=height}
+
+func r306_place(t,area:Rect2,spec:Dictionary,gap:float,minimum:float,safe:Rect2):
+	layout_visible=bool(spec.fits);geometry_hold=not layout_visible;r306_columns=spec.columns;r306_compact=spec.compact
+	var card_w:float=(area.size.x-gap*float(r306_columns-1))/r306_columns
+	var card_h:float=spec.card_height
+	var rects:Array[Rect2]=[]
+	for index:int in range(3):
+		var count:int=[2,4,6][index]
+		var card:Control=r306_cards[count]
+		card.visible=layout_visible
+		if not layout_visible:continue
+		var col:int=index%r306_columns;var row:int=index/r306_columns
+		t._place(card,area.position.x+float(col)*(card_w+gap),area.position.y+float(row)*(card_h+gap),card_w,card_h)
+		var rect:=card.get_global_rect()
+		if not safe.encloses(rect) or minf(rect.size.x,rect.size.y)<minimum or rects.any(func(other):return other.intersects(rect)):layout_visible=false;geometry_hold=true
+		rects.append(rect)
+		var labels:Array=r306_card_labels[count];var atlas:Control=r306_atlas[count]
+		var pad:float=8.;var label_h:float=16. if r306_columns==1 else 18.
+		atlas.visible=not r306_compact
+		labels[4].visible=atlas.visible
+		if r306_columns==3:
+			t._font(labels[0],21.);t._place(labels[0],pad,3.,card_w-pad*2.,27.)
+			t._font(labels[1],14.);t._place(labels[1],pad,30.,card_w-pad*2.,18.)
+			t._font(labels[2],13.);t._place(labels[2],pad,card_h-39.,card_w-pad*2.,18.)
+			t._font(labels[3],13.);t._place(labels[3],pad,card_h-21.,card_w-pad*2.,18.)
+			if atlas.visible:
+				t._place(atlas,pad,49.,card_w-pad*2.,maxf(20.,card_h-105.))
+				t._font(labels[4],11.);t._place(labels[4],pad,card_h-55.,card_w-pad*2.,15.)
+			else:
+				labels[1].hide();labels[2].hide()
+			if atlas.visible:labels[1].show();labels[2].show()
+		else:
+			var left:float=maxf(0.,card_w*.32) if atlas.visible else 0.
+			if atlas.visible:
+				t._place(atlas,pad,4.,left-pad,card_h-22.)
+				t._font(labels[4],11.);t._place(labels[4],pad,card_h-18.,left-pad,16.)
+			var tx:float=left+pad;var tw:float=card_w-tx-pad
+			t._font(labels[0],19.);t._place(labels[0],tx,2.,tw,24.)
+			t._font(labels[1],13.);t._place(labels[1],tx,26.,tw,label_h)
+			t._font(labels[2],13.);t._place(labels[2],tx,card_h-label_h*2.-3.,tw,label_h)
+			t._font(labels[3],12.);t._place(labels[3],tx,card_h-label_h-2.,tw,label_h)
+			labels[1].visible=card_h>=84.;labels[2].show()
+		atlas.queue_redraw()
+	if not layout_visible:
+		for card:Control in r306_cards.values():card.hide()
+	_r306_refresh_cards()

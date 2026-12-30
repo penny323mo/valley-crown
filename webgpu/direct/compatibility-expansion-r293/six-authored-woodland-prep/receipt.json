@@ -1,0 +1,349 @@
+{
+  "schema": "vc-r293-six-authored-woodland-source-only/1",
+  "base_actual_r287_import_receipt_sha256": "493754de22ba150e0be75f7488c9f5363e7eaaf5ead0afa8aafa356fab1846e6",
+  "actual_source_asset_decodes": [
+    {
+      "path": "art/native-r96-forest/beech-leaf-rgba8-full-mips.bin",
+      "asset_sha256": "e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4",
+      "actual_decoded_raw_sha256": "293363f686fec3b36a948723cd9dbede098cfd79f3582c1fbfc15bd58e6cec66",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "mip_levels_including_top": 12,
+      "actual_raw_full_mips_bytes": 22369620,
+      "actual_mip_chain_dimensions": [
+        [
+          2048,
+          2048
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "alpha_bytes_adjusted_only_below_top_mip": 4,
+      "candidate_top_mip_sha256": "66ce524b3b619dfcbf2e43c599a40a20cc35eddc2c6fa6d408234fbf2cfeec74",
+      "candidate_derived_mip_sha256": "4045c0d2f2643c57520f412a2826bfe38a2a0fca28b054f6ffcb0ad4178b35e6"
+    },
+    {
+      "path": "art/native-r96-forest/beech-bark-high-source-mips.bin",
+      "asset_sha256": "f2ac7d7c8bf88037e5fc9d4a83cba48cba9a13abb52a854d7b3e00b5af9e90f6",
+      "actual_decoded_raw_sha256": "54d6ffabadfff82bc6bb0dc4834b07f9ac5931b2ddc5ab2e305bd75eee6e799a",
+      "actual_dimensions": [
+        1024,
+        2048
+      ],
+      "mip_levels_including_top": 12,
+      "actual_raw_full_mips_bytes": 11184812,
+      "actual_mip_chain_dimensions": [
+        [
+          1024,
+          2048
+        ],
+        [
+          512,
+          1024
+        ],
+        [
+          256,
+          512
+        ],
+        [
+          128,
+          256
+        ],
+        [
+          64,
+          128
+        ],
+        [
+          32,
+          64
+        ],
+        [
+          16,
+          32
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "path": "art/native-r96-forest/beech-bark-normal-original-mips.bin",
+      "asset_sha256": "11963f45e633f98dbbe413ef0e8c5ccf61d76bb32b96a7e4105fb6c82c8b723c",
+      "actual_decoded_raw_sha256": "4a9dfa92db0cfeb1b60b3f7a923a27384e0cfd0e740b1b57da66b6238baff8ac",
+      "actual_dimensions": [
+        512,
+        1024
+      ],
+      "mip_levels_including_top": 11,
+      "actual_raw_full_mips_bytes": 2796204,
+      "actual_mip_chain_dimensions": [
+        [
+          512,
+          1024
+        ],
+        [
+          256,
+          512
+        ],
+        [
+          128,
+          256
+        ],
+        [
+          64,
+          128
+        ],
+        [
+          32,
+          64
+        ],
+        [
+          16,
+          32
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "path": "art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_normal.png",
+      "asset_sha256": "66f94976892fc9c3ac58ad220238a4672f8b511c101d8bedde438b0524c199bd",
+      "actual_dimensions": [
+        512,
+        512
+      ],
+      "original_leaf_normal_not_2k": true
+    },
+    {
+      "path": "art/native-r96-forest/tevy-european-beech-lod2-standard.glb",
+      "asset_sha256": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+      "actual_glb_roles": [
+        {
+          "node": "branches_lod2",
+          "role": "beech_bark_lod2",
+          "actual_triangles": 1470
+        },
+        {
+          "node": "leaves_lod2",
+          "role": "beech_leaves_lod2",
+          "actual_triangles": 3930
+        },
+        {
+          "node": "trunk_lod2",
+          "role": "beech_bark_lod2",
+          "actual_triangles": 308
+        }
+      ],
+      "license": "CC0 original Tevy European beech"
+    }
+  ],
+  "source_files": {
+    "frontier_r46_parallel_fronts_view.gd": {
+      "base_sha256": "a4df7533a9690865eccd2cf1ddda12c3ebf6574abac70d64f06b373dd8856579",
+      "candidate_sha256": "9f41ea996956936225b728c98983abb8036f489fbc0a0d1b1fa02adac63cd2be"
+    },
+    "frontier_r293_six_woodland.gd": {
+      "base_sha256": null,
+      "candidate_sha256": "8745a2014ec5ed7ec18074aff22c46d8ba20ae86745326bf4e2b68782c42f1d7"
+    }
+  },
+  "source_entries_before": 2626,
+  "source_entries_candidate": 2627,
+  "unchanged_import_entries": 806,
+  "candidate_source_ledger_sha256": "06c50c00e851712c86597fc6f98f6a17d07fc8f70c61ebf0c0bf029a027bbc38",
+  "candidate_full_ledger_sha256": "5ea9d01b0a4c12c6c80760d72263723ff29e25eae99de1a2ca81dc62966e75cf",
+  "source_patch_sha256": "9be1c41ca86b73e28128a22f74f0f88365487db84f29977215708126f69ca5ae",
+  "exact_forward_inverse": true,
+  "native_prior_fog_mesh_retained": true,
+  "candidate_uniform_donor_fit_capped_by_old_grove_height": true,
+  "candidate_max_groves": 2,
+  "candidate_triangles_per_three_tree_grove": 17124,
+  "candidate_max_authored_triangles": 34248,
+  "candidate_new_mip_gpu_raw_bytes": 36350636,
+  "leaf_normal_actual_pixels": [
+    512,
+    512
+  ],
+  "source_geometry_or_query_changed": false,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "actual_import": false,
+  "actual_web_export": false,
+  "static_fit_proof": {
+    "actual_local_GLTF_hull_vertex_count": 24,
+    "actual_source_bounds": [
+      [
+        -6.452722127792697,
+        -0.20000000298023224,
+        -7.259529629855621
+      ],
+      [
+        7.825581128952365,
+        24.62909507751465,
+        8.206341305881011
+      ]
+    ],
+    "static_offline_cases": [
+      {
+        "height_cap": 2.4,
+        "rotation_key": 0,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 2.4,
+        "rotation_key": 1,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 2.4,
+        "rotation_key": 2,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 2.4,
+        "rotation_key": 3,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 2.7,
+        "rotation_key": 0,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 2.7,
+        "rotation_key": 1,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 2.7,
+        "rotation_key": 2,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 2.7,
+        "rotation_key": 3,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 3,
+        "rotation_key": 0,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 3,
+        "rotation_key": 1,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 3,
+        "rotation_key": 2,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 3,
+        "rotation_key": 3,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 3.35,
+        "rotation_key": 0,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 3.35,
+        "rotation_key": 1,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 3.35,
+        "rotation_key": 2,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      },
+      {
+        "height_cap": 3.35,
+        "rotation_key": 3,
+        "all_three_actual_GLTF_source_hulls_clear_every_outer_hex": true
+      }
+    ],
+    "actual_runtime_import_transform_unverified": true
+  }
+}

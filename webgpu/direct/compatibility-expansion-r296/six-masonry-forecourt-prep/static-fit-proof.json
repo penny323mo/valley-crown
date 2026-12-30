@@ -1,0 +1,51 @@
+{
+  "actual_source_projected_triangle_static_cases": [
+    {
+      "glTF_local_z_sign": 1,
+      "seat_heading_class": 0,
+      "actual_source_triangles": 2534,
+      "source_material_role_counts": {
+        "modular_fort_01_wall_1": 400,
+        "modular_fort_01_trim_1": 2134
+      },
+      "outer_hex_intersecting_triangles": 0,
+      "exact_static_footprint_fit": true
+    },
+    {
+      "glTF_local_z_sign": 1,
+      "seat_heading_class": 3,
+      "actual_source_triangles": 2534,
+      "source_material_role_counts": {
+        "modular_fort_01_wall_1": 400,
+        "modular_fort_01_trim_1": 2134
+      },
+      "outer_hex_intersecting_triangles": 0,
+      "exact_static_footprint_fit": true
+    },
+    {
+      "glTF_local_z_sign": -1,
+      "seat_heading_class": 0,
+      "actual_source_triangles": 2534,
+      "source_material_role_counts": {
+        "modular_fort_01_wall_1": 400,
+        "modular_fort_01_trim_1": 2134
+      },
+      "outer_hex_intersecting_triangles": 0,
+      "exact_static_footprint_fit": true
+    },
+    {
+      "glTF_local_z_sign": -1,
+      "seat_heading_class": 3,
+      "actual_source_triangles": 2534,
+      "source_material_role_counts": {
+        "modular_fort_01_wall_1": 400,
+        "modular_fort_01_trim_1": 2134
+      },
+      "outer_hex_intersecting_triangles": 0,
+      "exact_static_footprint_fit": true
+    }
+  ],
+  "candidate_paving_min_outer_edge_world_radius": 3.3193561122603277,
+  "candidate_alpha_zero_by_max_world_circle_radius": 2.8541666666666665,
+  "exact_native_imported_runtime_pose_unverified": true
+}

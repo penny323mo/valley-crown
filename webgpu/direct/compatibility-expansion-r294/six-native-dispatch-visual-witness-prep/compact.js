@@ -1,0 +1,36 @@
+// Browser-only observation. Poll current compact native aim with no calls into simulation.
+function compactCandidate(cfg){
+ const at=performance.now(),a=window.ValleyCrownR289CurrentAim,r=window.ValleyCrownR222NativeRoute,c=document.getElementById('canvas');
+ if(!a||!r||!c||a.schema!=='vc-r289-native-current-touch-aim/1'||r.state!=='six_balanced_private'||r.pending||r.paused||!r.input_allowed||a.model!==cfg.model||r.model_instance!==cfg.model||a.route_epoch!==cfg.epoch||r.epoch!==cfg.epoch||a.pending!==''||!Number.isFinite(a.published_browser_ms)||at-a.published_browser_ms<0||at-a.published_browser_ms>100||at-r.published_browser_ms<0||at-r.published_browser_ms>1500)return false;
+ const dispatch=window.ValleyCrownR291NativeTouchDispatch;
+ if(dispatch&&!(dispatch.schema==='vc-r291-native-unhandled-touch-dispatch/1'&&dispatch.model===cfg.model&&dispatch.route_epoch===cfg.epoch&&Number.isSafeInteger(dispatch.last_serial)&&dispatch.actual_native_handler_observed===true&&dispatch.actual_native_input_injected===false))return false;
+ const baseline=dispatch?{actual_global_present:true,last_serial:dispatch.last_serial,model:dispatch.model,route_epoch:dispatch.route_epoch}:{actual_global_present:false,last_serial:0,model:cfg.model,route_epoch:cfg.epoch};
+ const v=a.viewport,rect=c.getBoundingClientRect();
+ if(!Array.isArray(v)||v.length!==4||!v.every(Number.isFinite)||v[2]<=0||v[3]<=0||rect.width!==1280||rect.height!==720||c.width!==1280||c.height!==720)return false;
+ const js=JSON.stringify;
+ if(cfg.selected!==null){
+  if(js(a.picked)!==js([cfg.selected])||r.own_selected?.length!==1||r.own_selected[0].id!==cfg.selected||!r.own_selected[0].own)return false;
+  const actor=a.rows?.find(x=>x.id===cfg.selected&&x.cargo===0&&x.mode!=='build');
+  if(!actor)return false;
+  const n=window.ValleyCrownR122SixNativeReadback;
+  if(!n||!n.input_allowed||n.paused||at-n.published_browser_ms<0||at-n.published_browser_ms>1500||n.actual_model_instance!==cfg.model||n.route_epoch!==cfg.epoch||js(n.ground)!==js(cfg.ground)||js(n.picked)!==js([cfg.selected]))return false;
+  const p=cfg.goal.css;
+  if(document.elementFromPoint(...p)?.id!=='canvas')return false;
+  const b=n.ground,rad=n.radius,cell=cfg.goal.cell,fog=atob(n.current_b64);
+  if(!Number.isFinite(cell[0]+cell[1])||fog.charCodeAt((cell[1]+rad)*n.width+cell[0]+rad)===0)return false;
+  return {aim:{...a},route:{epoch:r.epoch,model:r.model_instance,sequence:r.sequence,own_selected:r.own_selected},actor,point:p,observed_browser_ms:at,actual_compact_age_ms:at-a.published_browser_ms,actual_dom_hit:true,actual_ground_projection:n.ground,dispatch_baseline:baseline};
+ }
+ if(a.picked?.length!==0)return false;
+ const prev=window.__vcR289WitnessPrev;
+ if(!prev||prev.model!==a.model||a.sequence>prev.sequence)window.__vcR289WitnessPrev={model:a.model,sequence:a.sequence,tick:a.tick,rows:a.rows};
+ if(!prev||prev.model!==a.model||a.sequence<=prev.sequence||a.tick<=prev.tick)return false;
+ const rows=a.rows?.filter(x=>x.native_classifier_direct_id===x.id&&x.stationary_across_ticks===true&&x.cargo===0&&x.mode!=='build'&&x.id===8&&x.kind==='spear'&&x.mode==='idle'&&x.point?.length===2&&x.point.every(Number.isFinite)).sort((i,j)=>Number(j.kind==='worker')-Number(i.kind==='worker')||i.id-j.id)??[];
+ for(const actor of rows){
+  const before=prev.rows?.find(x=>x.id===actor.id&&x.native_classifier_direct_id===x.id&&js(x.cell)===js(actor.cell));
+  if(!before||Math.hypot(before.point[0]-actor.point[0],before.point[1]-actor.point[1])>=.5)continue;
+  const p=[rect.x+(actor.point[0]-v[0])*rect.width/v[2],rect.y+(actor.point[1]-v[1])*rect.height/v[3]];
+  if(document.elementFromPoint(...p)?.id!=='canvas')continue;
+  return {aim:{...a},prior:{model:prev.model,sequence:prev.sequence,tick:prev.tick,actor:before},route:{epoch:r.epoch,model:r.model_instance,sequence:r.sequence},actor,point:p,observed_browser_ms:at,actual_compact_age_ms:at-a.published_browser_ms,actual_dom_hit:true,dispatch_baseline:baseline};
+ }
+ return false;
+}

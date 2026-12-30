@@ -1,0 +1,81 @@
+--- a/rebuild/frontier_r46_parallel_fronts_view.gd
++++ b/rebuild/frontier_r46_parallel_fronts_view.gd
+@@ -159,6 +159,78 @@
+ 	var observation:Dictionary={"schema":"vc-r289-native-current-touch-aim/1","sequence":r289_aim_sequence,"model":str(model),"route_epoch":router.r122_route_epoch,"tick":sim.ticks,"native_ms":now,"viewport":[vp.position.x,vp.position.y,vp.size.x,vp.size.y],"picked":picked_units(),"pending":pending,"rows":rows}
+ 	JavaScriptBridge.eval("window.ValleyCrownR289CurrentAim=Object.assign("+JSON.stringify(observation)+",{published_browser_ms:performance.now()})",true)
+ 
++# R291: record actual native unhandled touch entry and the immediate
++# result of the ORIGINAL dispatch, after native GUI arbitration. Neither
++# this publication nor the older compact aim observer is an input API.
++const R291_EVENT_HISTORY:=8
++const R291_ACTOR_DETAIL_LIMIT:=12
++var r291_event_serial:int=0
++var r291_event_model:int=0
++var r291_event_route:int=-1
++var r291_event_rows:Array[Dictionary]=[]
++
++func _r291_owned_actor_row(id:int)->Dictionary:
++	var a:Dictionary=sim._actor(seat,id)
++	if a.is_empty() or not units.has(id) or not is_instance_valid(units[id]) or not units[id].is_visible_in_tree() or not visible_now(a.pos) or not sim._visible(seat,a.pos):return {}
++	var pos:Vector2i=a.pos
++	var goal:Vector2i=a.goal
++	return {"id":id,"kind":a.kind,"cell":[pos.x,pos.y],"goal":[goal.x,goal.y],"mode":a.mode,"cargo":a.cargo,"path_count":a.path.size(),"path_cursor":a.cursor}
++
++func _r291_native_touch_state(ids:Array)->Dictionary:
++	var actual_picked:Array=picked_units().duplicate()
++	var requested:Array=ids.duplicate()
++	for id:int in actual_picked:
++		if id not in requested:requested.append(id)
++	var rows:Array=[]
++	for id:int in requested:
++		if rows.size()>=R291_ACTOR_DETAIL_LIMIT:break
++		var row:Dictionary=_r291_owned_actor_row(id)
++		if not row.is_empty():rows.append(row)
++	return {"tick":sim.ticks,"picked":actual_picked,"pending":pending,"actor_rows":rows,"requested_detail_count":requested.size(),"actor_detail_limit":R291_ACTOR_DETAIL_LIMIT,"touch_count":touch.positions.size(),"captured_worker_id":int(preview_worker_tap.get("worker",-1))}
++
++func _unhandled_input(event:InputEvent):
++	# All old routes and all other inputs call precisely the original handler.
++	# Never intercept, consume, synthesize, retry, retarget or mutate an order.
++	if not event is InputEventScreenTouch or event.device==InputEvent.DEVICE_ID_EMULATION or not _r289_current_aim_ready():
++		super._unhandled_input(event)
++		return
++	var e:=event as InputEventScreenTouch
++	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
++	var model:int=sim.get_instance_id()
++	var epoch:int=router.r122_route_epoch
++	if r291_event_model!=model or r291_event_route!=epoch:r291_event_rows.clear()
++	r291_event_model=model;r291_event_route=epoch
++	r291_event_serial+=1
++	var serial:int=r291_event_serial
++	var entered_ms:int=Time.get_ticks_msec()
++	var vp:Rect2=get_viewport().get_visible_rect()
++	var pt:Vector2=e.position
++	var candidate:int=preview_worker_tap_direct_id(pt) if vp.has_point(pt) else -1
++	# Report only a real current visible own direct classifier witness.
++	# This diagnostic is not a second selection and never exposes hostile IDs.
++	var direct:Dictionary=_r291_owned_actor_row(candidate) if candidate>=0 else {}
++	var related:Array=picked_units().duplicate()
++	if not direct.is_empty() and candidate not in related:related.append(candidate)
++	var captured:int=int(preview_worker_tap.get("worker",-1))
++	if captured>=0 and captured not in related:related.append(captured)
++	var before:Dictionary=_r291_native_touch_state(related)
++	var ground_cell:Array=[]
++	if vp.has_point(pt):
++		var c:Vector2i=cell_at(ground_on_screen(pt))
++		if sim.map.distance(c)<sim.map.radius and visible_now(c) and sim._visible(seat,c):ground_cell=[c.x,c.y]
++	var prefix:Dictionary={"serial":serial,"model":str(model),"route_epoch":epoch,"native_event_instance":str(e.get_instance_id()),"native_entered_ms":entered_ms,"index":e.index,"pressed":e.pressed,"canceled":e.canceled,"device":e.device,"logical_point":[pt.x,pt.y],"viewport":[vp.position.x,vp.position.y,vp.size.x,vp.size.y],"native_direct_own_id":candidate if not direct.is_empty() else -1,"native_direct_own_actor":direct,"native_current_visible_ground_cell":ground_cell,"before":before}
++	# Ordinary base gameplay dispatch, exactly once, with the actual event.
++	# No native model tick is advanced by the observer.
++	super._unhandled_input(event)
++	if not _r289_current_aim_ready() or sim.get_instance_id()!=model or router.r122_route_epoch!=epoch:return
++	prefix["after"]=_r291_native_touch_state(related)
++	prefix["native_finished_ms"]=Time.get_ticks_msec()
++	prefix["same_native_tick"]=prefix.before.tick==prefix.after.tick
++	r291_event_rows.append(prefix)
++	if r291_event_rows.size()>R291_EVENT_HISTORY:r291_event_rows.pop_front()
++	var observation:Dictionary={"schema":"vc-r291-native-unhandled-touch-dispatch/1","model":str(model),"route_epoch":epoch,"last_serial":serial,"events":r291_event_rows,"actual_native_handler_observed":true,"actual_native_input_injected":false}
++	JavaScriptBridge.eval("window.ValleyCrownR291NativeTouchDispatch=Object.assign("+JSON.stringify(observation)+",{published_browser_ms:performance.now()})",true)
++
+ # Only explicit direct native scene test, never the common router row,
+ # Web, saved session, URL or public route table.
+ func _r218_direct_variant()->bool:

@@ -1,0 +1,55 @@
+{
+  "actual_r279_isolated_native_round_tower_proof": true,
+  "base": "/workspace/scratch/539b1a9434de/vc-r276-integrated-private-source/project",
+  "base_actual_import_receipt_sha256": "d0d20b0481164890a7f1a91ac210a8dcdde55635eaf937e8b85ffc55eb46b953",
+  "base_full_files_sha256": "c9cc6d727cd26a61be747d341126f7a84635b51bcfa6e9a7c1fa26e9e697e7af",
+  "base_import_files_sha256": "e272b51df9ef4475ebbf206157c25b62be36af3b2a9533a8d26e0ab70fe3c5d2",
+  "base_source_files_sha256": "5823b2ef0ec163b211463f8d4a0f913478639f2355acaaf3797a686f9aa91d37",
+  "base_source_receipt_sha256": "c115a834f776ff2f4c2448fd7348422d8c5e2f70895f3a49a7d9699931fbb353",
+  "changed_source": {
+    "frontier_r51_spacing_view.gd": {
+      "after": "69135d8040752c02a4363c34970109b31b1552c2b99283c9e99fb8768b81ee08",
+      "before": "a2d6e6567927dfcec06954436962c4df3a877a3f5947e393742f5439ec13b4a6",
+      "bytes": 96883,
+      "exact_forward_inverse": true,
+      "from": "vc-r281-build-placement-prep/frontier_r51_spacing_view.gd"
+    },
+    "frontier_r78_native_detailed_keep.gd": {
+      "after": "0f9a80c37089c6f2646e050a2c121b89d91e3cd3db6efe59fedda3ce522c72c7",
+      "before": "742d6a513bcea9cb2cdd08783cd62bcfd6860ac74646d5d5dc57793b484d7cd3",
+      "bytes": 31042,
+      "exact_forward_inverse": true,
+      "from": "vc-r278-real-fort-watchtower-pair-prep/frontier_r78_native_detailed_keep.gd"
+    }
+  },
+  "combined_actual_import": false,
+  "combined_actual_raster": false,
+  "combined_actual_runtime": false,
+  "expected_full_count": 3522,
+  "expected_import_count": 806,
+  "expected_import_files_sha256": "e272b51df9ef4475ebbf206157c25b62be36af3b2a9533a8d26e0ab70fe3c5d2",
+  "expected_pre_import_full_files_sha256": "4b02616a141c794fcc49ee94d420550b569a6f4d0101eb3fae3a4491237fb45d",
+  "expected_source_count": 2626,
+  "expected_source_files_sha256": "931e8a75cbbc2c0100610370319230119e416f4c4a7e8ffa960cc28bbfc79e75",
+  "forward_patch_sha256": "4cb948ccdaf641102baa5c3cc256df95d8da8bb175d3dfb2e6f85337a3628838",
+  "inverse_patch_sha256": "05949a2b163cea9e29331c4676bf7840c229a680240db3f358cfbc1259e58f88",
+  "new_imports": [],
+  "new_raw_bytes": 0,
+  "new_source_assets": 0,
+  "new_source_sidecars": [],
+  "public": false,
+  "r279_actor_occlusion_positive_witness": false,
+  "r279_actual_raster": false,
+  "r281_source_only": true,
+  "schema": "vc-r283-r276-towers-placement-source-only/1",
+  "scope": "R276 exact sole R78 opt-in round tower source, plus sole R51 guarded actual rejected construction explanation. Preserve horse, R178 Web repair, other source/imports. No barracks R280/R282, six-lane or new gameplay authority. Source-only.",
+  "source_component_receipt_pins": {
+    "vc-r276-integrated-horse-web-understory-prep/source-receipt.json": "47e8377f781aeffdacb444bd5a6e472a61fb3435fd81cfd935c8f56fca0b1c90",
+    "vc-r276-integrated-private-source/actual-import-receipt.json": "d0d20b0481164890a7f1a91ac210a8dcdde55635eaf937e8b85ffc55eb46b953",
+    "vc-r276-integrated-private-source/source-receipt.json": "c115a834f776ff2f4c2448fd7348422d8c5e2f70895f3a49a7d9699931fbb353",
+    "vc-r278-real-fort-watchtower-pair-prep/source-receipt.json": "837575121f5ff74dd9ee33ea855992099cfb7577977dddf61e935b7e65452c51",
+    "vc-r279-integrated-horse-web-round-fort-prep/actual-isolated-observer/receipt.json": "0be32742d518b76dfab2a83a89195ef14f392db6cec16d48327955c01813c550",
+    "vc-r279-integrated-horse-web-round-fort-prep/source-receipt.json": "9d97011ccdcf1cf80e751a7da2a1ac2c73f1a972c68d3a354d2077274847d0ac",
+    "vc-r281-build-placement-prep/receipt.json": "b3ef0fc5552bfefc47d07a8ddd5b74006f7bcc2f3b645627c9f145ebd2fe05de"
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "schema": "vc-r306-six-authentic-fort-coping-gate-source-only/1",
+  "base_actual_r302_import_receipt_sha256": "34395ec61e4e4fcef038cfb1db6629d9796ee244345696f7940e667bc72b4840",
+  "exact_source_donor": {
+    "path": "art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+    "sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+    "actual_deck_support": [
+      {
+        "side": -1,
+        "actual_dressed_top_deck_triangles": 8,
+        "actual_dressed_top_deck_area": 13.924174272558945
+      },
+      {
+        "side": 1,
+        "actual_dressed_top_deck_triangles": 8,
+        "actual_dressed_top_deck_area": 13.924174272558945
+      }
+    ],
+    "actual_portcullis_bounds": [
+      [
+        -1.7800615318116115,
+        0.25,
+        10.130029601155492
+      ],
+      [
+        1.7800615318116115,
+        4.900000095367432,
+        10.309972840250758
+      ]
+    ]
+  },
+  "exact_source_fort": {
+    "path": "art/fort/fort.gltf",
+    "sha256": "5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e",
+    "external_bin_sha256": "de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57",
+    "license": "Rico Cilliers Poly Haven Modular Fort 01 CC0"
+  },
+  "source_original_2k_ashlar": [
+    {
+      "path": "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin",
+      "sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+      "decoded_size": [
+        2048,
+        2048
+      ],
+      "license": "CC0 original"
+    },
+    {
+      "path": "art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin",
+      "sha256": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe",
+      "decoded_size": [
+        2048,
+        2048
+      ],
+      "license": "CC0 original"
+    },
+    {
+      "path": "art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin",
+      "sha256": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c",
+      "decoded_size": [
+        2048,
+        2048
+      ],
+      "license": "CC0 original"
+    }
+  ],
+  "static_fit_proof_cases": [
+    {
+      "source_gltf_z_sign": 1,
+      "part": "left_coping",
+      "source_triangles": 574,
+      "source_bounds": [
+        [
+          0.8789615631103516,
+          7.027763843536377,
+          -0.0005417579086497426
+        ],
+        [
+          2.539233446121216,
+          8.605535507202148,
+          7.409697532653809
+        ]
+      ],
+      "candidate_bounds": [
+        [
+          -16.05,
+          11.021,
+          -2.3749999999999996
+        ],
+        [
+          -8.15,
+          12.701,
+          -0.7250000000000003
+        ]
+      ],
+      "gate_aperture_intersections": 0,
+      "inside_original_source_envelope": true
+    },
+    {
+      "source_gltf_z_sign": 1,
+      "part": "right_coping",
+      "source_triangles": 574,
+      "source_bounds": [
+        [
+          0.8789615631103516,
+          7.027763843536377,
+          -0.0005417579086497426
+        ],
+        [
+          2.539233446121216,
+          8.605535507202148,
+          7.409697532653809
+        ]
+      ],
+      "candidate_bounds": [
+        [
+          8.15,
+          11.021,
+          -2.3749999999999996
+        ],
+        [
+          16.05,
+          12.701,
+          -0.7250000000000003
+        ]
+      ],
+      "gate_aperture_intersections": 0,
+      "inside_original_source_envelope": true
+    },
+    {
+      "source_gltf_z_sign": 1,
+      "part": "gate_arch",
+      "source_triangles": 984,
+      "source_bounds": [
+        [
+          -0.12219410389661789,
+          -0.01069059781730175,
+          -0.0005412810714915395
+        ],
+        [
+          2.539231538772583,
+          8.605535507202148,
+          7.409696102142334
+        ]
+      ],
+      "candidate_bounds": [
+        [
+          -3.9000000000000004,
+          0.02,
+          9.745
+        ],
+        [
+          3.9000000000000004,
+          8.62,
+          12.295
+        ]
+      ],
+      "gate_aperture_intersections": 0,
+      "inside_original_source_envelope": true
+    },
+    {
+      "source_gltf_z_sign": -1,
+      "part": "left_coping",
+      "source_triangles": 574,
+      "source_bounds": [
+        [
+          0.8789615631103516,
+          7.027763843536377,
+          -7.409697532653809
+        ],
+        [
+          2.539233446121216,
+          8.605535507202148,
+          0.0005417579086497426
+        ]
+      ],
+      "candidate_bounds": [
+        [
+          -16.05,
+          11.021,
+          -2.3750000000000004
+        ],
+        [
+          -8.15,
+          12.701,
+          -0.7249999999999999
+        ]
+      ],
+      "gate_aperture_intersections": 0,
+      "inside_original_source_envelope": true
+    },
+    {
+      "source_gltf_z_sign": -1,
+      "part": "right_coping",
+      "source_triangles": 574,
+      "source_bounds": [
+        [
+          0.8789615631103516,
+          7.027763843536377,
+          -7.409697532653809
+        ],
+        [
+          2.539233446121216,
+          8.605535507202148,
+          0.0005417579086497426
+        ]
+      ],
+      "candidate_bounds": [
+        [
+          8.15,
+          11.021,
+          -2.3750000000000004
+        ],
+        [
+          16.05,
+          12.701,
+          -0.7249999999999999
+        ]
+      ],
+      "gate_aperture_intersections": 0,
+      "inside_original_source_envelope": true
+    },
+    {
+      "source_gltf_z_sign": -1,
+      "part": "gate_arch",
+      "source_triangles": 984,
+      "source_bounds": [
+        [
+          -0.12219410389661789,
+          -0.01069059781730175,
+          -7.409696102142334
+        ],
+        [
+          2.539231538772583,
+          8.605535507202148,
+          0.0005412810714915395
+        ]
+      ],
+      "candidate_bounds": [
+        [
+          -3.9000000000000004,
+          0.02,
+          9.745
+        ],
+        [
+          3.9000000000000004,
+          8.62,
+          12.295
+        ]
+      ],
+      "gate_aperture_intersections": 0,
+      "inside_original_source_envelope": true
+    }
+  ],
+  "candidate_total_real_source_triangles": 2132,
+  "candidate_no_new_query_or_gameplay": true,
+  "actual_imported_query_envelope_and_sight_guard_required": true,
+  "source_files": {
+    "frontier_r142_six_detailed_keep.gd": {
+      "base_sha256": "328d6f8fd4c35d402868d1d7fa3f5af61a2d4ccab1e40a48cd68808ac8dd31bb",
+      "candidate_sha256": "65a4f4e1011893dc95bb5d0ab3c5e19d6b05e9adc8ff5da3b73fcacab17ad6ca"
+    },
+    "frontier_r306_six_fort_caps.gd": {
+      "base_sha256": null,
+      "candidate_sha256": "0fa89eea34506da28e70223bdcd8eeb05eacf54416446c8d993979de5d37ba25"
+    }
+  },
+  "source_before": 2634,
+  "source_candidate": 2635,
+  "unchanged_import_entries": 806,
+  "candidate_source_ledger_sha256": "cf9f110365c18de1847b9fe3ae394ec197ad5c60229b2e624b4462c5b72fd405",
+  "candidate_full_ledger_sha256": "649c928804b13776c658f27bf91970b4e8bc342ee3bd199cf1f31cbd6f2365f5",
+  "source_patch_sha256": "6cac3e7ad5a03b36ef60fa30df741dcec7b1a280eee1938b24a37679f3fea54e",
+  "exact_forward_inverse": true,
+  "actual_import": false,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "actual_web_export": false,
+  "actual_push": false
+}

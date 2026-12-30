@@ -1,0 +1,4602 @@
+{
+  "actual_arrival_pass": false,
+  "actual_browser_run": true,
+  "actual_move_pass": false,
+  "actual_pause_return_pass": false,
+  "actual_route_pass": true,
+  "actual_screenshot_pass": true,
+  "actual_selection_pass": false,
+  "blocked_phase": "actual_native_worker_selected",
+  "elapsed_seconds": 100.12883028599026,
+  "errors": [],
+  "export_sha256": "3ea9d2976786ab2b0afa3f585ba199b73f5b8fa08569048b7d6ff08c4bfc8bc5",
+  "failure": "RuntimeError('HOLD actual_native_worker_selected')",
+  "import_sha256": "cb2953d6898bc795345234fade44e390999319f7be6b00de986743de52a07099",
+  "last_observation": {
+    "active": true,
+    "boot": {
+      "actualPackAdoption": {
+        "actualBytes": 273871656,
+        "actualExternalRefDropped": true,
+        "actualHeapOrRSSMeasured": false,
+        "actualPackPreloadQueueUsed": false,
+        "actualPath": "frontier-r284-native-playable-private-0c61352c0bf7eb8a2a52a6c3724bc23d680b316a034d3589e73e4d41c1d4c911.pck",
+        "actualSameBackingBuffer": true,
+        "actualWasmVerifiedBeforePack": true,
+        "schema": "vc-r179-exclusive-verified-mainpack/1"
+      },
+      "booted": true,
+      "freshness": {
+        "actualAgeAfterCloneMs": null,
+        "actualAgeBeforeCloneMs": null,
+        "actualCloneDurationMs": 0.09999999403953552,
+        "actualHostFrameSequence": null,
+        "actualHostFrameSession": null,
+        "actualHostFrameTick": null,
+        "actualHostReceivedAtMs": null,
+        "actualReadCompletedMs": 87520.59999999404,
+        "actualReadStartedMs": 87520.5,
+        "callbackCopySameSnapshot": true,
+        "hostSnapshotAvailable": false,
+        "lastHostHoldReason": "",
+        "sameHostSnapshot": false,
+        "schema": "vc-r110-current-host-readback-age/1",
+        "thresholdMs": 1500
+      },
+      "native": null,
+      "nativeFresh": false,
+      "private": true,
+      "public": false,
+      "reason": "",
+      "renderer": "native_webgl2_only",
+      "schema": "vc-r286-native-only-private-visual-readback/1",
+      "state": "native-ready"
+    },
+    "canvas": {
+      "backing": [
+        1280,
+        720
+      ],
+      "gl": {
+        "buffer": [
+          1280,
+          720
+        ],
+        "notLost": true
+      },
+      "rect": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "visible": true
+    },
+    "draw": {
+      "age": 648.0999999940395,
+      "count": 24623,
+      "method": "drawArrays"
+    },
+    "events": [
+      {
+        "at": 10282.09999999404,
+        "domHit": true,
+        "model": null,
+        "picked": null,
+        "point": [
+          571.68798828125,
+          421.93701171875
+        ],
+        "pointerType": "touch",
+        "routeAge": 311.69999998807907,
+        "routeEpoch": 0,
+        "sixAge": null,
+        "sixModel": null,
+        "sixTick": null,
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 10296.29999999702,
+        "domHit": true,
+        "model": null,
+        "picked": null,
+        "point": [
+          571.68798828125,
+          421.93701171875
+        ],
+        "pointerType": "touch",
+        "routeAge": 325.8999999910593,
+        "routeEpoch": 0,
+        "sixAge": null,
+        "sixModel": null,
+        "sixTick": null,
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerup"
+      },
+      {
+        "at": 10934.59999999404,
+        "domHit": true,
+        "model": null,
+        "picked": null,
+        "point": [
+          249.25120544433594,
+          514.697021484375
+        ],
+        "pointerType": "touch",
+        "routeAge": 453.19999998807907,
+        "routeEpoch": 0,
+        "sixAge": null,
+        "sixModel": null,
+        "sixTick": null,
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 10939.29999999702,
+        "domHit": true,
+        "model": null,
+        "picked": null,
+        "point": [
+          249.25120544433594,
+          514.697021484375
+        ],
+        "pointerType": "touch",
+        "routeAge": 457.8999999910593,
+        "routeEpoch": 0,
+        "sixAge": null,
+        "sixModel": null,
+        "sixTick": null,
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerup"
+      },
+      {
+        "at": 56636.40000000596,
+        "domHit": true,
+        "model": "-9223371814254672522",
+        "picked": [],
+        "point": [
+          272.5784606933594,
+          594.4421997070312
+        ],
+        "pointerType": "touch",
+        "routeAge": 806.8000000119209,
+        "routeEpoch": 1,
+        "sixAge": 744.2000000029802,
+        "sixModel": "-9223371814254672522",
+        "sixTick": 24,
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerdown"
+      },
+      {
+        "at": 56641.40000000596,
+        "domHit": true,
+        "model": "-9223371814254672522",
+        "picked": [],
+        "point": [
+          272.5784606933594,
+          594.4421997070312
+        ],
+        "pointerType": "touch",
+        "routeAge": 811.8000000119209,
+        "routeEpoch": 1,
+        "sixAge": 749.2000000029802,
+        "sixModel": "-9223371814254672522",
+        "sixTick": 24,
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerup"
+      }
+    ],
+    "groundCandidates": [],
+    "n": {
+      "active": true,
+      "actual_model_instance": "-9223371814254672522",
+      "actual_route_release": {
+        "actual_gui_held_before_release": true,
+        "actual_input_released": true,
+        "actual_model_instance": "-9223371814254672522",
+        "actual_process_off_before_release": true,
+        "actual_process_running": true,
+        "actual_router_epoch": 1,
+        "actual_tick_zero_at_router_release": true,
+        "actual_unhandled_input_held_before_release": true
+      },
+      "bank": [
+        115,
+        126,
+        24
+      ],
+      "buttons": [],
+      "fog_size": 113569,
+      "geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+      "ground": {
+        "origin_cell": [
+          52,
+          -117
+        ],
+        "origin_point": [
+          470.741180419922,
+          267.706298828125
+        ],
+        "q_axis": [
+          16.6441650390625,
+          -11.7691955566406
+        ],
+        "r_axis": [
+          22.7363891601562,
+          4.307861328125
+        ]
+      },
+      "hex": true,
+      "input_allowed": true,
+      "keep_nodes": 6,
+      "model": "v218_parallel_fronts_equal_service_model_v1",
+      "model_bound": true,
+      "mount": {
+        "bound_controller": true,
+        "controller": true,
+        "entry": true,
+        "error": "",
+        "grand_controls": true,
+        "no_legacy_save_button": true,
+        "pause_mount": true,
+        "precinct": true,
+        "rebuild": true,
+        "storehouse": true,
+        "view_scope": true
+      },
+      "native_canvas_only": true,
+      "native_draw_lease": false,
+      "native_observed_ms": 82601,
+      "own_current_worker_points": [
+        {
+          "actual_model_tick": 69,
+          "cargo": 8,
+          "cell": [
+            45,
+            -118
+          ],
+          "id": 1,
+          "mode": "gather",
+          "native_classifier_direct_id": 1,
+          "point": [
+            331.495361328125,
+            335.600738525391
+          ]
+        },
+        {
+          "actual_model_tick": 69,
+          "cargo": 8,
+          "cell": [
+            45,
+            -119
+          ],
+          "id": 2,
+          "mode": "gather",
+          "native_classifier_direct_id": 2,
+          "point": [
+            308.758880615234,
+            331.292907714844
+          ]
+        },
+        {
+          "actual_model_tick": 69,
+          "cargo": 8,
+          "cell": [
+            42,
+            -112
+          ],
+          "id": 3,
+          "mode": "gather",
+          "native_classifier_direct_id": 3,
+          "point": [
+            417.981201171875,
+            396.755493164062
+          ]
+        },
+        {
+          "actual_model_tick": 69,
+          "cargo": 0,
+          "cell": [
+            45,
+            -115
+          ],
+          "id": 4,
+          "mode": "gather",
+          "native_classifier_direct_id": 4,
+          "point": [
+            380.885009765625,
+            353.180816650391
+          ]
+        }
+      ],
+      "paused": false,
+      "pending": "",
+      "picked": [],
+      "profile": "vc-r272-private-six-balanced-web/1",
+      "published_browser_ms": 86808.40000000596,
+      "r142_native_ground": {
+        "actual_bound": false,
+        "actual_diffuse_dimensions": [],
+        "actual_height_or_query_changed": false,
+        "actual_mask_dimensions": [],
+        "actual_mature_road_claim": false,
+        "actual_native_hex_mask": false,
+        "actual_native_home_feeders": 0,
+        "actual_normal_dimensions": [],
+        "actual_primary_routes": 0,
+        "actual_raster_verified": false,
+        "actual_same_native_mesh_and_transform": false,
+        "reason": "authored axial static mask / primary paths unavailable",
+        "schema": "vc-r142-six-native-2k-ground/1",
+        "source_normal_sha256": [],
+        "source_shader_sha256": "574ac23e34ca4a5799110ae652bdd2725b914ca2f2d607a83fc31b2e489f4018"
+      },
+      "r142_native_keep": {
+        "actual_curtain_masonry": [],
+        "actual_mesh_roles": {
+          "dark_l1": 1260,
+          "dressed_l1": 6702,
+          "iron_l1": 84,
+          "lead_l1": 94,
+          "stone_l1": 7232,
+          "wood_l1": 228
+        },
+        "actual_native_local_bounds": [
+          -1.83013010025024,
+          0,
+          -1.22880256175995,
+          3.66026020050049,
+          3.14644479751587,
+          2.75643658638
+        ],
+        "actual_raster_verified": false,
+        "actual_visible_detail": true,
+        "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+        "binding_error": "",
+        "curtain_binding_error": "unmodified six native curtain",
+        "native_2k_structural_slots": [
+          {
+            "arm_pixels": 1024,
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "role": "stone_l1"
+          }
+        ],
+        "old_query_triangles": 8570,
+        "original_visible_query_body_retained": true,
+        "own_seat": 0,
+        "phone_verified": false,
+        "r263_original_fort_masonry": {
+          "actual_current_bound": false,
+          "actual_existing_diffuse_reused": false,
+          "actual_raster": false,
+          "actual_requested": true,
+          "actual_roles": [],
+          "actual_source_aux_sha256": [],
+          "error": "",
+          "phone_verified": false,
+          "prior_derived_aux_pixels": 1024,
+          "schema": "vc-r263-native-original-fort-masonry-private/1"
+        },
+        "r278_authentic_round_shoulders": {
+          "actual_current_count": 0,
+          "actual_current_rows": [],
+          "actual_raster_verified": false,
+          "actual_total_source_triangles": 0,
+          "error": "",
+          "schema": "vc-r278-authentic-round-shoulders-private/1"
+        },
+        "schema": "vc-r78-native-detailed-keep-bindings/1",
+        "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+        "source_triangles": 15600,
+        "uniform_fit_scale": 0.112970984769351
+      },
+      "r142_native_lighting": {
+        "actual_current_light_properties_bound": true,
+        "actual_ground_shadow_projection_per_world_height_logical_px": [
+          -25.7252197265625,
+          -1.59146118164062
+        ],
+        "actual_live_light": {
+          "actual_shadow_enabled": true,
+          "ambient_color": [
+            0.721568644046783,
+            0.756862759590149,
+            0.776470601558685
+          ],
+          "ambient_energy": 0.490000009536743,
+          "ambient_source": 2,
+          "light_cull_mask": 4294967295,
+          "shadow_bias": 0.0700000002980232,
+          "shadow_blend_splits": false,
+          "shadow_blur": 1,
+          "shadow_fade_start": 0.800000011920929,
+          "shadow_max_distance": 100,
+          "shadow_mode": 1,
+          "shadow_normal_bias": 1.25,
+          "shadow_opacity": 1,
+          "shadow_split_1": 0.360000014305115,
+          "sun_color": [
+            1,
+            0.898039221763611,
+            0.788235306739807
+          ],
+          "sun_energy": 1.14999997615814,
+          "sun_rotation_degrees": [
+            -46.9999961853027,
+            39.9999961853027,
+            0
+          ]
+        },
+        "actual_model_instance": "-9223371814254672522",
+        "actual_prior_light": {
+          "actual_shadow_enabled": true,
+          "ambient_color": [
+            0.737254917621613,
+            0.721568644046783,
+            0.650980412960052
+          ],
+          "ambient_energy": 0.639999985694885,
+          "ambient_source": 2,
+          "light_cull_mask": 4294967295,
+          "shadow_bias": 0.100000001490116,
+          "shadow_blend_splits": false,
+          "shadow_blur": 1,
+          "shadow_fade_start": 0.800000011920929,
+          "shadow_max_distance": 100,
+          "shadow_mode": 2,
+          "shadow_normal_bias": 2,
+          "shadow_opacity": 1,
+          "shadow_split_1": 0.100000001490116,
+          "sun_color": [
+            1,
+            1,
+            1
+          ],
+          "sun_energy": 1.02999997138977,
+          "sun_rotation_degrees": [
+            -54.9999961853027,
+            -33,
+            0
+          ]
+        },
+        "actual_projection_only_not_raster": true,
+        "actual_raster_verified": false,
+        "added_light_count": 0,
+        "changed_native_visibility_or_caster_set": false,
+        "physical_phone_verified": false,
+        "reason": "",
+        "schema": "vc-r142-six-native-directional-depth/1"
+      },
+      "radius": 168,
+      "renderer_created": false,
+      "route_epoch": 1,
+      "save_mode": "fresh_only_codec_unqualified",
+      "schema": "vc-r122-six-native-readback/1",
+      "seats": 6,
+      "sequence": 14,
+      "tick": 69,
+      "title": false,
+      "transition": false,
+      "viewport": [
+        960,
+        540
+      ],
+      "width": 337,
+      "world_input_exclusions": [
+        [
+          16,
+          10,
+          376,
+          80
+        ],
+        [
+          776,
+          10,
+          168,
+          80
+        ],
+        [
+          784,
+          12,
+          76,
+          76
+        ],
+        [
+          864,
+          12,
+          76,
+          76
+        ],
+        [
+          822,
+          455,
+          118,
+          76
+        ],
+        [
+          808,
+          92,
+          136,
+          110
+        ],
+        [
+          544,
+          10,
+          228,
+          80
+        ],
+        [
+          728,
+          92,
+          76,
+          76
+        ],
+        [
+          648,
+          92,
+          76,
+          76
+        ]
+      ]
+    },
+    "now": 87520.5,
+    "oldDuel": false,
+    "oldFour": false,
+    "oldParallel": false,
+    "r": {
+      "actual_initial_assigned_lane_contact_steps": [
+        43,
+        44,
+        87
+      ],
+      "actual_initial_iron_service_equal": true,
+      "actual_no_save_button": true,
+      "actual_route_release": {
+        "actual_gui_held_before_release": true,
+        "actual_input_released": true,
+        "actual_model_instance": "-9223371814254672522",
+        "actual_process_off_before_release": true,
+        "actual_process_running": true,
+        "actual_router_epoch": 1,
+        "actual_tick_zero_at_router_release": true,
+        "actual_unhandled_input_held_before_release": true
+      },
+      "bot_count": 5,
+      "buttons": [
+        {
+          "action": "pause",
+          "clip": [
+            648,
+            92,
+            76,
+            76
+          ],
+          "name": "PauseMatch",
+          "pressed_connections": 1
+        }
+      ],
+      "current_count": 6,
+      "current_fog_nonzero": 10337,
+      "epoch": 1,
+      "explored_fog_nonzero": 10649,
+      "fog_size": 113569,
+      "geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+      "hex": true,
+      "human_seat": 0,
+      "input_allowed": true,
+      "keep_nodes": 6,
+      "model_instance": "-9223371814254672522",
+      "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+      "native_canvas_only": true,
+      "native_duel_command_host": false,
+      "native_identity": "v218_parallel_fronts_equal_service_model_v1",
+      "native_observed_ms": 82574,
+      "own_selected": [],
+      "paused": false,
+      "pending": false,
+      "private": true,
+      "public": false,
+      "published_browser_ms": 86084.90000000596,
+      "save_mode": "fresh_only_codec_unqualified",
+      "scene_instance": "220838495848",
+      "schema": "vc-r222-private-native-duel-route/1",
+      "seats": 6,
+      "sequence": 17,
+      "state": "six_balanced_private",
+      "static_resources": {
+        "authored_equal": true,
+        "authored_home_count": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "authored_home_totals": [
+          [
+            660,
+            840,
+            240
+          ],
+          [
+            660,
+            840,
+            240
+          ],
+          [
+            660,
+            840,
+            240
+          ],
+          [
+            660,
+            840,
+            240
+          ],
+          [
+            660,
+            840,
+            240
+          ],
+          [
+            660,
+            840,
+            240
+          ]
+        ],
+        "native_static_only": true
+      },
+      "tick": 67,
+      "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+      "viewport": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "web_admission": [
+        2,
+        4,
+        6
+      ],
+      "width": 337
+    },
+    "routeAge": 1435.5999999940395,
+    "sixAge": 712.0999999940395,
+    "sw": false,
+    "worker": {
+      "actual_model_tick": 69,
+      "cargo": 0,
+      "cell": [
+        45,
+        -115
+      ],
+      "id": 4,
+      "mode": "gather",
+      "native_classifier_direct_id": 4,
+      "point": [
+        380.885009765625,
+        353.180816650391
+      ]
+    }
+  },
+  "pack_sha256": "0c61352c0bf7eb8a2a52a6c3724bc23d680b316a034d3589e73e4d41c1d4c911",
+  "pass": false,
+  "phone_verified": false,
+  "private": true,
+  "public": false,
+  "receipts": {
+    "actual_native_hub_default_four": {
+      "active": false,
+      "boot": {
+        "actualPackAdoption": {
+          "actualBytes": 273871656,
+          "actualExternalRefDropped": true,
+          "actualHeapOrRSSMeasured": false,
+          "actualPackPreloadQueueUsed": false,
+          "actualPath": "frontier-r284-native-playable-private-0c61352c0bf7eb8a2a52a6c3724bc23d680b316a034d3589e73e4d41c1d4c911.pck",
+          "actualSameBackingBuffer": true,
+          "actualWasmVerifiedBeforePack": true,
+          "schema": "vc-r179-exclusive-verified-mainpack/1"
+        },
+        "booted": true,
+        "freshness": {
+          "actualAgeAfterCloneMs": null,
+          "actualAgeBeforeCloneMs": null,
+          "actualCloneDurationMs": 0,
+          "actualHostFrameSequence": null,
+          "actualHostFrameSession": null,
+          "actualHostFrameTick": null,
+          "actualHostReceivedAtMs": null,
+          "actualReadCompletedMs": 10008.20000000298,
+          "actualReadStartedMs": 10008.20000000298,
+          "callbackCopySameSnapshot": true,
+          "hostSnapshotAvailable": false,
+          "lastHostHoldReason": "",
+          "sameHostSnapshot": false,
+          "schema": "vc-r110-current-host-readback-age/1",
+          "thresholdMs": 1500
+        },
+        "native": null,
+        "nativeFresh": false,
+        "private": true,
+        "public": false,
+        "reason": "",
+        "renderer": "native_webgl2_only",
+        "schema": "vc-r286-native-only-private-visual-readback/1",
+        "state": "native-ready"
+      },
+      "canvas": {
+        "backing": [
+          1280,
+          720
+        ],
+        "gl": {
+          "buffer": [
+            1280,
+            720
+          ],
+          "notLost": true
+        },
+        "rect": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "visible": true
+      },
+      "draw": {
+        "age": 29.400000005960464,
+        "count": 578,
+        "method": "drawArrays"
+      },
+      "events": [],
+      "groundCandidates": [],
+      "n": null,
+      "now": 10008.20000000298,
+      "oldDuel": false,
+      "oldFour": true,
+      "oldParallel": false,
+      "r": {
+        "buttons": [
+          {
+            "action": "mode_2",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183777625626",
+            "actual_selected": false,
+            "clip": [
+              44.7599983215332,
+              289.452758789062,
+              149.268005371094,
+              54
+            ],
+            "name": "R158NativeMode2",
+            "pressed_connections": 1
+          },
+          {
+            "action": "mode_4",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183878288937",
+            "actual_selected": true,
+            "clip": [
+              199.445999145508,
+              289.452758789062,
+              149.267990112305,
+              54
+            ],
+            "name": "R158NativeMode4",
+            "pressed_connections": 1
+          },
+          {
+            "action": "mode_6",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183978952243",
+            "actual_selected": false,
+            "clip": [
+              354.131988525391,
+              289.452758789062,
+              149.268005371094,
+              54
+            ],
+            "name": "R158NativeMode6",
+            "pressed_connections": 1
+          },
+          {
+            "action": "start_selected",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183156868593",
+            "actual_selected_count": 4,
+            "clip": [
+              44.7599983215332,
+              351.192749023438,
+              284.356811523438,
+              69.6600036621094
+            ],
+            "name": "NewSpacingFour",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 4,
+        "epoch": 0,
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_observed_ms": 6435,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 9970.40000000596,
+        "scene_instance": "180002751767",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "sequence": 1,
+        "state": "hub",
+        "title_modes": {
+          "actual_default_four": true,
+          "actual_last_request_count": 0,
+          "actual_layout_hold": false,
+          "actual_native_authority_changed": false,
+          "actual_new_match_confirmed": false,
+          "actual_primary_name": "NewSpacingFour",
+          "actual_router_admitted_modes": [
+            2,
+            4,
+            6
+          ],
+          "actual_router_attached": true,
+          "actual_selected_count": 4,
+          "actual_visible_modes": [
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 2,
+              "enabled": true,
+              "rect": [
+                44.7599983215332,
+                289.452758789062,
+                149.268005371094,
+                54
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": true,
+              "count": 4,
+              "enabled": true,
+              "rect": [
+                199.445999145508,
+                289.452758789062,
+                149.267990112305,
+                54
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 6,
+              "enabled": true,
+              "rect": [
+                354.131988525391,
+                289.452758789062,
+                149.268005371094,
+                54
+              ]
+            }
+          ],
+          "public_admission_changed": false,
+          "schema": "vc-r158-native-inline-mode-title/1"
+        },
+        "title_observation": {
+          "actual_current_hub": true,
+          "actual_expected_script": "res://frontier_r122_cinematic_direct_title.gd",
+          "actual_live_safe_geometry": true,
+          "actual_no_input_or_authority_mutation": true,
+          "actual_observed_script": "res://frontier_r122_cinematic_direct_title.gd",
+          "actual_owner_bound": true,
+          "actual_real_button_callbacks": true,
+          "actual_selected_button_consistent": true,
+          "schema": "vc-r222-live-concrete-native-title/1"
+        },
+        "view_script": "res://frontier_r51_spacing_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ]
+      },
+      "routeAge": 37.79999999701977,
+      "sixAge": null,
+      "sw": false,
+      "worker": null
+    },
+    "actual_native_hub_selected_six": {
+      "active": false,
+      "boot": {
+        "actualPackAdoption": {
+          "actualBytes": 273871656,
+          "actualExternalRefDropped": true,
+          "actualHeapOrRSSMeasured": false,
+          "actualPackPreloadQueueUsed": false,
+          "actualPath": "frontier-r284-native-playable-private-0c61352c0bf7eb8a2a52a6c3724bc23d680b316a034d3589e73e4d41c1d4c911.pck",
+          "actualSameBackingBuffer": true,
+          "actualWasmVerifiedBeforePack": true,
+          "schema": "vc-r179-exclusive-verified-mainpack/1"
+        },
+        "booted": true,
+        "freshness": {
+          "actualAgeAfterCloneMs": null,
+          "actualAgeBeforeCloneMs": null,
+          "actualCloneDurationMs": 0,
+          "actualHostFrameSequence": 2,
+          "actualHostFrameSession": 0,
+          "actualHostFrameTick": null,
+          "actualHostReceivedAtMs": null,
+          "actualReadCompletedMs": 10753.40000000596,
+          "actualReadStartedMs": 10753.40000000596,
+          "callbackCopySameSnapshot": true,
+          "hostSnapshotAvailable": true,
+          "lastHostHoldReason": "",
+          "sameHostSnapshot": true,
+          "schema": "vc-r110-current-host-readback-age/1",
+          "thresholdMs": 1500
+        },
+        "native": null,
+        "nativeFresh": false,
+        "private": true,
+        "public": false,
+        "reason": "",
+        "renderer": "native_webgl2_only",
+        "schema": "vc-r286-native-only-private-visual-readback/1",
+        "state": "native-ready"
+      },
+      "canvas": {
+        "backing": [
+          1280,
+          720
+        ],
+        "gl": {
+          "buffer": [
+            1280,
+            720
+          ],
+          "notLost": true
+        },
+        "rect": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "visible": true
+      },
+      "draw": {
+        "age": 51.80000001192093,
+        "count": 1052,
+        "method": "drawArrays"
+      },
+      "events": [
+        {
+          "at": 10282.09999999404,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 311.69999998807907,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 10296.29999999702,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 325.8999999910593,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "groundCandidates": [],
+      "n": null,
+      "now": 10753.40000000596,
+      "oldDuel": false,
+      "oldFour": true,
+      "oldParallel": false,
+      "r": {
+        "buttons": [
+          {
+            "action": "mode_2",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183777625626",
+            "actual_selected": false,
+            "clip": [
+              44.7599983215332,
+              289.452758789062,
+              149.268005371094,
+              54
+            ],
+            "name": "R158NativeMode2",
+            "pressed_connections": 1
+          },
+          {
+            "action": "mode_4",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183878288937",
+            "actual_selected": false,
+            "clip": [
+              199.445999145508,
+              289.452758789062,
+              149.267990112305,
+              54
+            ],
+            "name": "R158NativeMode4",
+            "pressed_connections": 1
+          },
+          {
+            "action": "mode_6",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183978952243",
+            "actual_selected": true,
+            "clip": [
+              354.131988525391,
+              289.452758789062,
+              149.268005371094,
+              54
+            ],
+            "name": "R158NativeMode6",
+            "pressed_connections": 1
+          },
+          {
+            "action": "start_selected",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183156868593",
+            "actual_selected_count": 6,
+            "clip": [
+              44.7599983215332,
+              351.192749023438,
+              284.356811523438,
+              69.6600036621094
+            ],
+            "name": "R158StartNativeMatch6",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 4,
+        "epoch": 0,
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_observed_ms": 6971,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 10481.40000000596,
+        "scene_instance": "180002751767",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "sequence": 2,
+        "state": "hub",
+        "title_modes": {
+          "actual_default_four": false,
+          "actual_last_request_count": 0,
+          "actual_layout_hold": false,
+          "actual_native_authority_changed": false,
+          "actual_new_match_confirmed": false,
+          "actual_primary_name": "R158StartNativeMatch6",
+          "actual_router_admitted_modes": [
+            2,
+            4,
+            6
+          ],
+          "actual_router_attached": true,
+          "actual_selected_count": 6,
+          "actual_visible_modes": [
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 2,
+              "enabled": true,
+              "rect": [
+                44.7599983215332,
+                289.452758789062,
+                149.268005371094,
+                54
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 4,
+              "enabled": true,
+              "rect": [
+                199.445999145508,
+                289.452758789062,
+                149.267990112305,
+                54
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": true,
+              "count": 6,
+              "enabled": true,
+              "rect": [
+                354.131988525391,
+                289.452758789062,
+                149.268005371094,
+                54
+              ]
+            }
+          ],
+          "public_admission_changed": false,
+          "schema": "vc-r158-native-inline-mode-title/1"
+        },
+        "title_observation": {
+          "actual_current_hub": true,
+          "actual_expected_script": "res://frontier_r122_cinematic_direct_title.gd",
+          "actual_live_safe_geometry": true,
+          "actual_no_input_or_authority_mutation": true,
+          "actual_observed_script": "res://frontier_r122_cinematic_direct_title.gd",
+          "actual_owner_bound": true,
+          "actual_real_button_callbacks": true,
+          "actual_selected_button_consistent": true,
+          "schema": "vc-r222-live-concrete-native-title/1"
+        },
+        "view_script": "res://frontier_r51_spacing_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ]
+      },
+      "routeAge": 272,
+      "sixAge": null,
+      "sw": false,
+      "worker": null
+    },
+    "actual_six_native_active": {
+      "active": true,
+      "boot": {
+        "actualPackAdoption": {
+          "actualBytes": 273871656,
+          "actualExternalRefDropped": true,
+          "actualHeapOrRSSMeasured": false,
+          "actualPackPreloadQueueUsed": false,
+          "actualPath": "frontier-r284-native-playable-private-0c61352c0bf7eb8a2a52a6c3724bc23d680b316a034d3589e73e4d41c1d4c911.pck",
+          "actualSameBackingBuffer": true,
+          "actualWasmVerifiedBeforePack": true,
+          "schema": "vc-r179-exclusive-verified-mainpack/1"
+        },
+        "booted": true,
+        "freshness": {
+          "actualAgeAfterCloneMs": null,
+          "actualAgeBeforeCloneMs": null,
+          "actualCloneDurationMs": 0,
+          "actualHostFrameSequence": null,
+          "actualHostFrameSession": null,
+          "actualHostFrameTick": null,
+          "actualHostReceivedAtMs": null,
+          "actualReadCompletedMs": 38050.20000000298,
+          "actualReadStartedMs": 38050.20000000298,
+          "callbackCopySameSnapshot": true,
+          "hostSnapshotAvailable": false,
+          "lastHostHoldReason": "",
+          "sameHostSnapshot": false,
+          "schema": "vc-r110-current-host-readback-age/1",
+          "thresholdMs": 1500
+        },
+        "native": null,
+        "nativeFresh": false,
+        "private": true,
+        "public": false,
+        "reason": "",
+        "renderer": "native_webgl2_only",
+        "schema": "vc-r286-native-only-private-visual-readback/1",
+        "state": "native-ready"
+      },
+      "canvas": {
+        "backing": [
+          1280,
+          720
+        ],
+        "gl": {
+          "buffer": [
+            1280,
+            720
+          ],
+          "notLost": true
+        },
+        "rect": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "visible": true
+      },
+      "draw": {
+        "age": 8.600000008940697,
+        "count": 4488,
+        "method": "drawArrays"
+      },
+      "events": [
+        {
+          "at": 10282.09999999404,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 311.69999998807907,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 10296.29999999702,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 325.8999999910593,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        },
+        {
+          "at": 10934.59999999404,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            249.25120544433594,
+            514.697021484375
+          ],
+          "pointerType": "touch",
+          "routeAge": 453.19999998807907,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 10939.29999999702,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            249.25120544433594,
+            514.697021484375
+          ],
+          "pointerType": "touch",
+          "routeAge": 457.8999999910593,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "groundCandidates": [],
+      "n": {
+        "active": true,
+        "actual_model_instance": "-9223371814254672522",
+        "actual_route_release": {
+          "actual_gui_held_before_release": true,
+          "actual_input_released": true,
+          "actual_model_instance": "-9223371814254672522",
+          "actual_process_off_before_release": true,
+          "actual_process_running": true,
+          "actual_router_epoch": 1,
+          "actual_tick_zero_at_router_release": true,
+          "actual_unhandled_input_held_before_release": true
+        },
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "buttons": [],
+        "fog_size": 113569,
+        "geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+        "ground": {
+          "origin_cell": [
+            52,
+            -117
+          ],
+          "origin_point": [
+            470.741180419922,
+            267.706298828125
+          ],
+          "q_axis": [
+            16.6441650390625,
+            -11.7691955566406
+          ],
+          "r_axis": [
+            22.7363891601562,
+            4.307861328125
+          ]
+        },
+        "hex": true,
+        "input_allowed": true,
+        "keep_nodes": 6,
+        "model": "v218_parallel_fronts_equal_service_model_v1",
+        "model_bound": true,
+        "mount": {
+          "bound_controller": true,
+          "controller": true,
+          "entry": true,
+          "error": "",
+          "grand_controls": true,
+          "no_legacy_save_button": true,
+          "pause_mount": true,
+          "precinct": true,
+          "rebuild": true,
+          "storehouse": true,
+          "view_scope": true
+        },
+        "native_canvas_only": true,
+        "native_draw_lease": false,
+        "native_observed_ms": 34279,
+        "own_current_worker_points": [
+          {
+            "actual_model_tick": 3,
+            "cargo": 0,
+            "cell": [
+              46,
+              -117
+            ],
+            "id": 1,
+            "mode": "gather",
+            "native_classifier_direct_id": 1,
+            "point": [
+              370.875915527344,
+              328.139373779297
+            ]
+          },
+          {
+            "actual_model_tick": 3,
+            "cargo": 0,
+            "cell": [
+              34,
+              -106
+            ],
+            "id": 2,
+            "mode": "gather",
+            "native_classifier_direct_id": 2,
+            "point": [
+              421.245910644531,
+              516.75634765625
+            ]
+          },
+          {
+            "actual_model_tick": 3,
+            "cargo": 0,
+            "cell": [
+              41,
+              -109
+            ],
+            "id": 3,
+            "mode": "gather",
+            "native_classifier_direct_id": 3,
+            "point": [
+              469.546234130859,
+              421.448272705078
+            ]
+          },
+          {
+            "actual_model_tick": 3,
+            "cargo": 0,
+            "cell": [
+              44,
+              -112
+            ],
+            "id": 4,
+            "mode": "gather",
+            "native_classifier_direct_id": 4,
+            "point": [
+              451.269592285156,
+              373.217041015625
+            ]
+          },
+          {
+            "actual_model_tick": 3,
+            "cargo": 0,
+            "cell": [
+              44,
+              -123
+            ],
+            "id": 5,
+            "mode": "gather",
+            "native_classifier_direct_id": 5,
+            "point": [
+              201.169052124023,
+              325.830718994141
+            ]
+          },
+          {
+            "actual_model_tick": 3,
+            "cargo": 0,
+            "cell": [
+              39,
+              -109
+            ],
+            "id": 6,
+            "mode": "gather",
+            "native_classifier_direct_id": 6,
+            "point": [
+              436.2578125,
+              444.986785888672
+            ]
+          },
+          {
+            "actual_model_tick": 3,
+            "cargo": 0,
+            "cell": [
+              46,
+              -121
+            ],
+            "id": 7,
+            "mode": "gather",
+            "native_classifier_direct_id": 7,
+            "point": [
+              279.930389404297,
+              310.908081054688
+            ]
+          }
+        ],
+        "paused": false,
+        "pending": "",
+        "picked": [],
+        "profile": "vc-r272-private-six-balanced-web/1",
+        "published_browser_ms": 37851.5,
+        "r142_native_ground": {
+          "actual_bound": false,
+          "actual_diffuse_dimensions": [],
+          "actual_height_or_query_changed": false,
+          "actual_mask_dimensions": [],
+          "actual_mature_road_claim": false,
+          "actual_native_hex_mask": false,
+          "actual_native_home_feeders": 0,
+          "actual_normal_dimensions": [],
+          "actual_primary_routes": 0,
+          "actual_raster_verified": false,
+          "actual_same_native_mesh_and_transform": false,
+          "reason": "authored axial static mask / primary paths unavailable",
+          "schema": "vc-r142-six-native-2k-ground/1",
+          "source_normal_sha256": [],
+          "source_shader_sha256": "574ac23e34ca4a5799110ae652bdd2725b914ca2f2d607a83fc31b2e489f4018"
+        },
+        "r142_native_keep": {
+          "actual_curtain_masonry": [],
+          "actual_mesh_roles": {
+            "dark_l1": 1260,
+            "dressed_l1": 6702,
+            "iron_l1": 84,
+            "lead_l1": 94,
+            "stone_l1": 7232,
+            "wood_l1": 228
+          },
+          "actual_native_local_bounds": [
+            -1.83013010025024,
+            0,
+            -1.22880256175995,
+            3.66026020050049,
+            3.14644479751587,
+            2.75643658638
+          ],
+          "actual_raster_verified": false,
+          "actual_visible_detail": true,
+          "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+          "binding_error": "",
+          "curtain_binding_error": "unmodified six native curtain",
+          "native_2k_structural_slots": [
+            {
+              "arm_pixels": 1024,
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "normal_pixels": 1024,
+              "role": "stone_l1"
+            }
+          ],
+          "old_query_triangles": 8570,
+          "original_visible_query_body_retained": true,
+          "own_seat": 0,
+          "phone_verified": false,
+          "r263_original_fort_masonry": {
+            "actual_current_bound": false,
+            "actual_existing_diffuse_reused": false,
+            "actual_raster": false,
+            "actual_requested": true,
+            "actual_roles": [],
+            "actual_source_aux_sha256": [],
+            "error": "",
+            "phone_verified": false,
+            "prior_derived_aux_pixels": 1024,
+            "schema": "vc-r263-native-original-fort-masonry-private/1"
+          },
+          "r278_authentic_round_shoulders": {
+            "actual_current_count": 0,
+            "actual_current_rows": [],
+            "actual_raster_verified": false,
+            "actual_total_source_triangles": 0,
+            "error": "",
+            "schema": "vc-r278-authentic-round-shoulders-private/1"
+          },
+          "schema": "vc-r78-native-detailed-keep-bindings/1",
+          "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+          "source_triangles": 15600,
+          "uniform_fit_scale": 0.112970984769351
+        },
+        "r142_native_lighting": {
+          "actual_current_light_properties_bound": true,
+          "actual_ground_shadow_projection_per_world_height_logical_px": [
+            -25.7252197265625,
+            -1.59146118164062
+          ],
+          "actual_live_light": {
+            "actual_shadow_enabled": true,
+            "ambient_color": [
+              0.721568644046783,
+              0.756862759590149,
+              0.776470601558685
+            ],
+            "ambient_energy": 0.490000009536743,
+            "ambient_source": 2,
+            "light_cull_mask": 4294967295,
+            "shadow_bias": 0.0700000002980232,
+            "shadow_blend_splits": false,
+            "shadow_blur": 1,
+            "shadow_fade_start": 0.800000011920929,
+            "shadow_max_distance": 100,
+            "shadow_mode": 1,
+            "shadow_normal_bias": 1.25,
+            "shadow_opacity": 1,
+            "shadow_split_1": 0.360000014305115,
+            "sun_color": [
+              1,
+              0.898039221763611,
+              0.788235306739807
+            ],
+            "sun_energy": 1.14999997615814,
+            "sun_rotation_degrees": [
+              -46.9999961853027,
+              39.9999961853027,
+              0
+            ]
+          },
+          "actual_model_instance": "-9223371814254672522",
+          "actual_prior_light": {
+            "actual_shadow_enabled": true,
+            "ambient_color": [
+              0.737254917621613,
+              0.721568644046783,
+              0.650980412960052
+            ],
+            "ambient_energy": 0.639999985694885,
+            "ambient_source": 2,
+            "light_cull_mask": 4294967295,
+            "shadow_bias": 0.100000001490116,
+            "shadow_blend_splits": false,
+            "shadow_blur": 1,
+            "shadow_fade_start": 0.800000011920929,
+            "shadow_max_distance": 100,
+            "shadow_mode": 2,
+            "shadow_normal_bias": 2,
+            "shadow_opacity": 1,
+            "shadow_split_1": 0.100000001490116,
+            "sun_color": [
+              1,
+              1,
+              1
+            ],
+            "sun_energy": 1.02999997138977,
+            "sun_rotation_degrees": [
+              -54.9999961853027,
+              -33,
+              0
+            ]
+          },
+          "actual_projection_only_not_raster": true,
+          "actual_raster_verified": false,
+          "added_light_count": 0,
+          "changed_native_visibility_or_caster_set": false,
+          "physical_phone_verified": false,
+          "reason": "",
+          "schema": "vc-r142-six-native-directional-depth/1"
+        },
+        "radius": 168,
+        "renderer_created": false,
+        "route_epoch": 1,
+        "save_mode": "fresh_only_codec_unqualified",
+        "schema": "vc-r122-six-native-readback/1",
+        "seats": 6,
+        "sequence": 1,
+        "tick": 3,
+        "title": false,
+        "transition": false,
+        "viewport": [
+          960,
+          540
+        ],
+        "width": 337,
+        "world_input_exclusions": [
+          [
+            16,
+            10,
+            376,
+            80
+          ],
+          [
+            776,
+            10,
+            168,
+            80
+          ],
+          [
+            784,
+            12,
+            76,
+            76
+          ],
+          [
+            864,
+            12,
+            76,
+            76
+          ],
+          [
+            822,
+            455,
+            118,
+            76
+          ],
+          [
+            808,
+            92,
+            136,
+            110
+          ],
+          [
+            544,
+            10,
+            228,
+            80
+          ],
+          [
+            728,
+            92,
+            76,
+            76
+          ],
+          [
+            648,
+            92,
+            76,
+            76
+          ]
+        ]
+      },
+      "now": 38050.20000000298,
+      "oldDuel": false,
+      "oldFour": false,
+      "oldParallel": false,
+      "r": {
+        "actual_initial_assigned_lane_contact_steps": [
+          43,
+          44,
+          87
+        ],
+        "actual_initial_iron_service_equal": true,
+        "actual_no_save_button": true,
+        "actual_route_release": {
+          "actual_gui_held_before_release": true,
+          "actual_input_released": true,
+          "actual_model_instance": "-9223371814254672522",
+          "actual_process_off_before_release": true,
+          "actual_process_running": true,
+          "actual_router_epoch": 1,
+          "actual_tick_zero_at_router_release": true,
+          "actual_unhandled_input_held_before_release": true
+        },
+        "bot_count": 5,
+        "buttons": [
+          {
+            "action": "pause",
+            "clip": [
+              648,
+              92,
+              76,
+              76
+            ],
+            "name": "PauseMatch",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 6,
+        "current_fog_nonzero": 9837,
+        "epoch": 1,
+        "explored_fog_nonzero": 9837,
+        "fog_size": 113569,
+        "geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+        "hex": true,
+        "human_seat": 0,
+        "input_allowed": true,
+        "keep_nodes": 6,
+        "model_instance": "-9223371814254672522",
+        "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_identity": "v218_parallel_fronts_equal_service_model_v1",
+        "native_observed_ms": 34264,
+        "own_selected": [],
+        "paused": false,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 37776.20000000298,
+        "save_mode": "fresh_only_codec_unqualified",
+        "scene_instance": "220838495848",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "seats": 6,
+        "sequence": 4,
+        "state": "six_balanced_private",
+        "static_resources": {
+          "authored_equal": true,
+          "authored_home_count": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "authored_home_totals": [
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ]
+          ],
+          "native_static_only": true
+        },
+        "tick": 2,
+        "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ],
+        "width": 337
+      },
+      "routeAge": 274,
+      "sixAge": 198.70000000298023,
+      "sw": false,
+      "worker": {
+        "actual_model_tick": 3,
+        "cargo": 0,
+        "cell": [
+          46,
+          -117
+        ],
+        "id": 1,
+        "mode": "gather",
+        "native_classifier_direct_id": 1,
+        "point": [
+          370.875915527344,
+          328.139373779297
+        ]
+      }
+    },
+    "actual_six_opening_raster_bracket": {
+      "active": true,
+      "boot": {
+        "actualPackAdoption": {
+          "actualBytes": 273871656,
+          "actualExternalRefDropped": true,
+          "actualHeapOrRSSMeasured": false,
+          "actualPackPreloadQueueUsed": false,
+          "actualPath": "frontier-r284-native-playable-private-0c61352c0bf7eb8a2a52a6c3724bc23d680b316a034d3589e73e4d41c1d4c911.pck",
+          "actualSameBackingBuffer": true,
+          "actualWasmVerifiedBeforePack": true,
+          "schema": "vc-r179-exclusive-verified-mainpack/1"
+        },
+        "booted": true,
+        "freshness": {
+          "actualAgeAfterCloneMs": null,
+          "actualAgeBeforeCloneMs": null,
+          "actualCloneDurationMs": 0,
+          "actualHostFrameSequence": null,
+          "actualHostFrameSession": null,
+          "actualHostFrameTick": null,
+          "actualHostReceivedAtMs": null,
+          "actualReadCompletedMs": 54357.40000000596,
+          "actualReadStartedMs": 54357.40000000596,
+          "callbackCopySameSnapshot": true,
+          "hostSnapshotAvailable": false,
+          "lastHostHoldReason": "",
+          "sameHostSnapshot": false,
+          "schema": "vc-r110-current-host-readback-age/1",
+          "thresholdMs": 1500
+        },
+        "native": null,
+        "nativeFresh": false,
+        "private": true,
+        "public": false,
+        "reason": "",
+        "renderer": "native_webgl2_only",
+        "schema": "vc-r286-native-only-private-visual-readback/1",
+        "state": "native-ready"
+      },
+      "canvas": {
+        "backing": [
+          1280,
+          720
+        ],
+        "gl": {
+          "buffer": [
+            1280,
+            720
+          ],
+          "notLost": true
+        },
+        "rect": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "visible": true
+      },
+      "draw": {
+        "age": 11.200000002980232,
+        "count": 9307,
+        "method": "drawArrays"
+      },
+      "events": [
+        {
+          "at": 10282.09999999404,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 311.69999998807907,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 10296.29999999702,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 325.8999999910593,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        },
+        {
+          "at": 10934.59999999404,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            249.25120544433594,
+            514.697021484375
+          ],
+          "pointerType": "touch",
+          "routeAge": 453.19999998807907,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 10939.29999999702,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            249.25120544433594,
+            514.697021484375
+          ],
+          "pointerType": "touch",
+          "routeAge": 457.8999999910593,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "groundCandidates": [],
+      "n": {
+        "active": true,
+        "actual_model_instance": "-9223371814254672522",
+        "actual_route_release": {
+          "actual_gui_held_before_release": true,
+          "actual_input_released": true,
+          "actual_model_instance": "-9223371814254672522",
+          "actual_process_off_before_release": true,
+          "actual_process_running": true,
+          "actual_router_epoch": 1,
+          "actual_tick_zero_at_router_release": true,
+          "actual_unhandled_input_held_before_release": true
+        },
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "buttons": [],
+        "fog_size": 113569,
+        "geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+        "ground": {
+          "origin_cell": [
+            52,
+            -117
+          ],
+          "origin_point": [
+            470.741180419922,
+            267.706298828125
+          ],
+          "q_axis": [
+            16.6441650390625,
+            -11.7691955566406
+          ],
+          "r_axis": [
+            22.7363891601562,
+            4.307861328125
+          ]
+        },
+        "hex": true,
+        "input_allowed": true,
+        "keep_nodes": 6,
+        "model": "v218_parallel_fronts_equal_service_model_v1",
+        "model_bound": true,
+        "mount": {
+          "bound_controller": true,
+          "controller": true,
+          "entry": true,
+          "error": "",
+          "grand_controls": true,
+          "no_legacy_save_button": true,
+          "pause_mount": true,
+          "precinct": true,
+          "rebuild": true,
+          "storehouse": true,
+          "view_scope": true
+        },
+        "native_canvas_only": true,
+        "native_draw_lease": false,
+        "native_observed_ms": 49981,
+        "own_current_worker_points": [
+          {
+            "actual_model_tick": 19,
+            "cargo": 0,
+            "cell": [
+              36,
+              -117
+            ],
+            "id": 1,
+            "mode": "gather",
+            "native_classifier_direct_id": 1,
+            "point": [
+              204.433853149414,
+              445.831665039062
+            ]
+          },
+          {
+            "actual_model_tick": 19,
+            "cargo": 0,
+            "cell": [
+              34,
+              -116
+            ],
+            "id": 2,
+            "mode": "gather",
+            "native_classifier_direct_id": 2,
+            "point": [
+              193.881851196289,
+              473.678009033203
+            ]
+          },
+          {
+            "actual_model_tick": 19,
+            "cargo": 0,
+            "cell": [
+              39,
+              -109
+            ],
+            "id": 3,
+            "mode": "gather",
+            "native_classifier_direct_id": 3,
+            "point": [
+              436.2578125,
+              444.986785888672
+            ]
+          },
+          {
+            "actual_model_tick": 19,
+            "cargo": 0,
+            "cell": [
+              34,
+              -102
+            ],
+            "id": 4,
+            "mode": "gather",
+            "native_classifier_direct_id": 4,
+            "point": [
+              512.191589355469,
+              533.987731933594
+            ]
+          },
+          {
+            "actual_model_tick": 19,
+            "cargo": 0,
+            "cell": [
+              34,
+              -113
+            ],
+            "id": 5,
+            "mode": "gather",
+            "native_classifier_direct_id": 5,
+            "point": [
+              262.091094970703,
+              486.601501464844
+            ]
+          },
+          {
+            "actual_model_tick": 19,
+            "cargo": 0,
+            "cell": [
+              49,
+              -109
+            ],
+            "id": 6,
+            "mode": "gather",
+            "native_classifier_direct_id": 6,
+            "point": [
+              602.699890136719,
+              327.294403076172
+            ]
+          },
+          {
+            "actual_model_tick": 19,
+            "cargo": 0,
+            "cell": [
+              56,
+              -121
+            ],
+            "id": 7,
+            "mode": "gather",
+            "native_classifier_direct_id": 7,
+            "point": [
+              446.372436523438,
+              193.215728759766
+            ]
+          }
+        ],
+        "paused": false,
+        "pending": "",
+        "picked": [],
+        "profile": "vc-r272-private-six-balanced-web/1",
+        "published_browser_ms": 54338.20000000298,
+        "r142_native_ground": {
+          "actual_bound": false,
+          "actual_diffuse_dimensions": [],
+          "actual_height_or_query_changed": false,
+          "actual_mask_dimensions": [],
+          "actual_mature_road_claim": false,
+          "actual_native_hex_mask": false,
+          "actual_native_home_feeders": 0,
+          "actual_normal_dimensions": [],
+          "actual_primary_routes": 0,
+          "actual_raster_verified": false,
+          "actual_same_native_mesh_and_transform": false,
+          "reason": "authored axial static mask / primary paths unavailable",
+          "schema": "vc-r142-six-native-2k-ground/1",
+          "source_normal_sha256": [],
+          "source_shader_sha256": "574ac23e34ca4a5799110ae652bdd2725b914ca2f2d607a83fc31b2e489f4018"
+        },
+        "r142_native_keep": {
+          "actual_curtain_masonry": [],
+          "actual_mesh_roles": {
+            "dark_l1": 1260,
+            "dressed_l1": 6702,
+            "iron_l1": 84,
+            "lead_l1": 94,
+            "stone_l1": 7232,
+            "wood_l1": 228
+          },
+          "actual_native_local_bounds": [
+            -1.83013010025024,
+            0,
+            -1.22880256175995,
+            3.66026020050049,
+            3.14644479751587,
+            2.75643658638
+          ],
+          "actual_raster_verified": false,
+          "actual_visible_detail": true,
+          "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+          "binding_error": "",
+          "curtain_binding_error": "unmodified six native curtain",
+          "native_2k_structural_slots": [
+            {
+              "arm_pixels": 1024,
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "normal_pixels": 1024,
+              "role": "stone_l1"
+            }
+          ],
+          "old_query_triangles": 8570,
+          "original_visible_query_body_retained": true,
+          "own_seat": 0,
+          "phone_verified": false,
+          "r263_original_fort_masonry": {
+            "actual_current_bound": false,
+            "actual_existing_diffuse_reused": false,
+            "actual_raster": false,
+            "actual_requested": true,
+            "actual_roles": [],
+            "actual_source_aux_sha256": [],
+            "error": "",
+            "phone_verified": false,
+            "prior_derived_aux_pixels": 1024,
+            "schema": "vc-r263-native-original-fort-masonry-private/1"
+          },
+          "r278_authentic_round_shoulders": {
+            "actual_current_count": 0,
+            "actual_current_rows": [],
+            "actual_raster_verified": false,
+            "actual_total_source_triangles": 0,
+            "error": "",
+            "schema": "vc-r278-authentic-round-shoulders-private/1"
+          },
+          "schema": "vc-r78-native-detailed-keep-bindings/1",
+          "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+          "source_triangles": 15600,
+          "uniform_fit_scale": 0.112970984769351
+        },
+        "r142_native_lighting": {
+          "actual_current_light_properties_bound": true,
+          "actual_ground_shadow_projection_per_world_height_logical_px": [
+            -25.7252197265625,
+            -1.59146118164062
+          ],
+          "actual_live_light": {
+            "actual_shadow_enabled": true,
+            "ambient_color": [
+              0.721568644046783,
+              0.756862759590149,
+              0.776470601558685
+            ],
+            "ambient_energy": 0.490000009536743,
+            "ambient_source": 2,
+            "light_cull_mask": 4294967295,
+            "shadow_bias": 0.0700000002980232,
+            "shadow_blend_splits": false,
+            "shadow_blur": 1,
+            "shadow_fade_start": 0.800000011920929,
+            "shadow_max_distance": 100,
+            "shadow_mode": 1,
+            "shadow_normal_bias": 1.25,
+            "shadow_opacity": 1,
+            "shadow_split_1": 0.360000014305115,
+            "sun_color": [
+              1,
+              0.898039221763611,
+              0.788235306739807
+            ],
+            "sun_energy": 1.14999997615814,
+            "sun_rotation_degrees": [
+              -46.9999961853027,
+              39.9999961853027,
+              0
+            ]
+          },
+          "actual_model_instance": "-9223371814254672522",
+          "actual_prior_light": {
+            "actual_shadow_enabled": true,
+            "ambient_color": [
+              0.737254917621613,
+              0.721568644046783,
+              0.650980412960052
+            ],
+            "ambient_energy": 0.639999985694885,
+            "ambient_source": 2,
+            "light_cull_mask": 4294967295,
+            "shadow_bias": 0.100000001490116,
+            "shadow_blend_splits": false,
+            "shadow_blur": 1,
+            "shadow_fade_start": 0.800000011920929,
+            "shadow_max_distance": 100,
+            "shadow_mode": 2,
+            "shadow_normal_bias": 2,
+            "shadow_opacity": 1,
+            "shadow_split_1": 0.100000001490116,
+            "sun_color": [
+              1,
+              1,
+              1
+            ],
+            "sun_energy": 1.02999997138977,
+            "sun_rotation_degrees": [
+              -54.9999961853027,
+              -33,
+              0
+            ]
+          },
+          "actual_projection_only_not_raster": true,
+          "actual_raster_verified": false,
+          "added_light_count": 0,
+          "changed_native_visibility_or_caster_set": false,
+          "physical_phone_verified": false,
+          "reason": "",
+          "schema": "vc-r142-six-native-directional-depth/1"
+        },
+        "radius": 168,
+        "renderer_created": false,
+        "route_epoch": 1,
+        "save_mode": "fresh_only_codec_unqualified",
+        "schema": "vc-r122-six-native-readback/1",
+        "seats": 6,
+        "sequence": 4,
+        "tick": 19,
+        "title": false,
+        "transition": false,
+        "viewport": [
+          960,
+          540
+        ],
+        "width": 337,
+        "world_input_exclusions": [
+          [
+            16,
+            10,
+            376,
+            80
+          ],
+          [
+            776,
+            10,
+            168,
+            80
+          ],
+          [
+            784,
+            12,
+            76,
+            76
+          ],
+          [
+            864,
+            12,
+            76,
+            76
+          ],
+          [
+            822,
+            455,
+            118,
+            76
+          ],
+          [
+            808,
+            92,
+            136,
+            110
+          ],
+          [
+            544,
+            10,
+            228,
+            80
+          ],
+          [
+            728,
+            92,
+            76,
+            76
+          ],
+          [
+            648,
+            92,
+            76,
+            76
+          ]
+        ]
+      },
+      "now": 54357.40000000596,
+      "oldDuel": false,
+      "oldFour": false,
+      "oldParallel": false,
+      "r": {
+        "actual_initial_assigned_lane_contact_steps": [
+          43,
+          44,
+          87
+        ],
+        "actual_initial_iron_service_equal": true,
+        "actual_no_save_button": true,
+        "actual_route_release": {
+          "actual_gui_held_before_release": true,
+          "actual_input_released": true,
+          "actual_model_instance": "-9223371814254672522",
+          "actual_process_off_before_release": true,
+          "actual_process_running": true,
+          "actual_router_epoch": 1,
+          "actual_tick_zero_at_router_release": true,
+          "actual_unhandled_input_held_before_release": true
+        },
+        "bot_count": 5,
+        "buttons": [
+          {
+            "action": "pause",
+            "clip": [
+              648,
+              92,
+              76,
+              76
+            ],
+            "name": "PauseMatch",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 6,
+        "current_fog_nonzero": 9837,
+        "epoch": 1,
+        "explored_fog_nonzero": 9837,
+        "fog_size": 113569,
+        "geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+        "hex": true,
+        "human_seat": 0,
+        "input_allowed": true,
+        "keep_nodes": 6,
+        "model_instance": "-9223371814254672522",
+        "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_identity": "v218_parallel_fronts_equal_service_model_v1",
+        "native_observed_ms": 49941,
+        "own_selected": [],
+        "paused": false,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 53464,
+        "save_mode": "fresh_only_codec_unqualified",
+        "scene_instance": "220838495848",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "seats": 6,
+        "sequence": 7,
+        "state": "six_balanced_private",
+        "static_resources": {
+          "authored_equal": true,
+          "authored_home_count": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "authored_home_totals": [
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ]
+          ],
+          "native_static_only": true
+        },
+        "tick": 17,
+        "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ],
+        "width": 337
+      },
+      "routeAge": 893.4000000059605,
+      "sixAge": 19.200000002980232,
+      "sw": false,
+      "worker": {
+        "actual_model_tick": 19,
+        "cargo": 0,
+        "cell": [
+          36,
+          -117
+        ],
+        "id": 1,
+        "mode": "gather",
+        "native_classifier_direct_id": 1,
+        "point": [
+          204.433853149414,
+          445.831665039062
+        ]
+      }
+    },
+    "actual_visible_own_current_worker": {
+      "active": true,
+      "boot": {
+        "actualPackAdoption": {
+          "actualBytes": 273871656,
+          "actualExternalRefDropped": true,
+          "actualHeapOrRSSMeasured": false,
+          "actualPackPreloadQueueUsed": false,
+          "actualPath": "frontier-r284-native-playable-private-0c61352c0bf7eb8a2a52a6c3724bc23d680b316a034d3589e73e4d41c1d4c911.pck",
+          "actualSameBackingBuffer": true,
+          "actualWasmVerifiedBeforePack": true,
+          "schema": "vc-r179-exclusive-verified-mainpack/1"
+        },
+        "booted": true,
+        "freshness": {
+          "actualAgeAfterCloneMs": null,
+          "actualAgeBeforeCloneMs": null,
+          "actualCloneDurationMs": 0,
+          "actualHostFrameSequence": null,
+          "actualHostFrameSession": null,
+          "actualHostFrameTick": null,
+          "actualHostReceivedAtMs": null,
+          "actualReadCompletedMs": 54666.40000000596,
+          "actualReadStartedMs": 54666.40000000596,
+          "callbackCopySameSnapshot": true,
+          "hostSnapshotAvailable": false,
+          "lastHostHoldReason": "",
+          "sameHostSnapshot": false,
+          "schema": "vc-r110-current-host-readback-age/1",
+          "thresholdMs": 1500
+        },
+        "native": null,
+        "nativeFresh": false,
+        "private": true,
+        "public": false,
+        "reason": "",
+        "renderer": "native_webgl2_only",
+        "schema": "vc-r286-native-only-private-visual-readback/1",
+        "state": "native-ready"
+      },
+      "canvas": {
+        "backing": [
+          1280,
+          720
+        ],
+        "gl": {
+          "buffer": [
+            1280,
+            720
+          ],
+          "notLost": true
+        },
+        "rect": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "visible": true
+      },
+      "draw": {
+        "age": 221.80000001192093,
+        "count": 9681,
+        "method": "drawArrays"
+      },
+      "events": [
+        {
+          "at": 10282.09999999404,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 311.69999998807907,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 10296.29999999702,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 325.8999999910593,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        },
+        {
+          "at": 10934.59999999404,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            249.25120544433594,
+            514.697021484375
+          ],
+          "pointerType": "touch",
+          "routeAge": 453.19999998807907,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 10939.29999999702,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            249.25120544433594,
+            514.697021484375
+          ],
+          "pointerType": "touch",
+          "routeAge": 457.8999999910593,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "groundCandidates": [],
+      "n": {
+        "active": true,
+        "actual_model_instance": "-9223371814254672522",
+        "actual_route_release": {
+          "actual_gui_held_before_release": true,
+          "actual_input_released": true,
+          "actual_model_instance": "-9223371814254672522",
+          "actual_process_off_before_release": true,
+          "actual_process_running": true,
+          "actual_router_epoch": 1,
+          "actual_tick_zero_at_router_release": true,
+          "actual_unhandled_input_held_before_release": true
+        },
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "buttons": [],
+        "fog_size": 113569,
+        "geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+        "ground": {
+          "origin_cell": [
+            52,
+            -117
+          ],
+          "origin_point": [
+            470.741180419922,
+            267.706298828125
+          ],
+          "q_axis": [
+            16.6441650390625,
+            -11.7691955566406
+          ],
+          "r_axis": [
+            22.7363891601562,
+            4.307861328125
+          ]
+        },
+        "hex": true,
+        "input_allowed": true,
+        "keep_nodes": 6,
+        "model": "v218_parallel_fronts_equal_service_model_v1",
+        "model_bound": true,
+        "mount": {
+          "bound_controller": true,
+          "controller": true,
+          "entry": true,
+          "error": "",
+          "grand_controls": true,
+          "no_legacy_save_button": true,
+          "pause_mount": true,
+          "precinct": true,
+          "rebuild": true,
+          "storehouse": true,
+          "view_scope": true
+        },
+        "native_canvas_only": true,
+        "native_draw_lease": false,
+        "native_observed_ms": 49981,
+        "own_current_worker_points": [
+          {
+            "actual_model_tick": 19,
+            "cargo": 0,
+            "cell": [
+              36,
+              -117
+            ],
+            "id": 1,
+            "mode": "gather",
+            "native_classifier_direct_id": 1,
+            "point": [
+              204.433853149414,
+              445.831665039062
+            ]
+          },
+          {
+            "actual_model_tick": 19,
+            "cargo": 0,
+            "cell": [
+              34,
+              -116
+            ],
+            "id": 2,
+            "mode": "gather",
+            "native_classifier_direct_id": 2,
+            "point": [
+              193.881851196289,
+              473.678009033203
+            ]
+          },
+          {
+            "actual_model_tick": 19,
+            "cargo": 0,
+            "cell": [
+              39,
+              -109
+            ],
+            "id": 3,
+            "mode": "gather",
+            "native_classifier_direct_id": 3,
+            "point": [
+              436.2578125,
+              444.986785888672
+            ]
+          },
+          {
+            "actual_model_tick": 19,
+            "cargo": 0,
+            "cell": [
+              34,
+              -102
+            ],
+            "id": 4,
+            "mode": "gather",
+            "native_classifier_direct_id": 4,
+            "point": [
+              512.191589355469,
+              533.987731933594
+            ]
+          },
+          {
+            "actual_model_tick": 19,
+            "cargo": 0,
+            "cell": [
+              34,
+              -113
+            ],
+            "id": 5,
+            "mode": "gather",
+            "native_classifier_direct_id": 5,
+            "point": [
+              262.091094970703,
+              486.601501464844
+            ]
+          },
+          {
+            "actual_model_tick": 19,
+            "cargo": 0,
+            "cell": [
+              49,
+              -109
+            ],
+            "id": 6,
+            "mode": "gather",
+            "native_classifier_direct_id": 6,
+            "point": [
+              602.699890136719,
+              327.294403076172
+            ]
+          },
+          {
+            "actual_model_tick": 19,
+            "cargo": 0,
+            "cell": [
+              56,
+              -121
+            ],
+            "id": 7,
+            "mode": "gather",
+            "native_classifier_direct_id": 7,
+            "point": [
+              446.372436523438,
+              193.215728759766
+            ]
+          }
+        ],
+        "paused": false,
+        "pending": "",
+        "picked": [],
+        "profile": "vc-r272-private-six-balanced-web/1",
+        "published_browser_ms": 54338.20000000298,
+        "r142_native_ground": {
+          "actual_bound": false,
+          "actual_diffuse_dimensions": [],
+          "actual_height_or_query_changed": false,
+          "actual_mask_dimensions": [],
+          "actual_mature_road_claim": false,
+          "actual_native_hex_mask": false,
+          "actual_native_home_feeders": 0,
+          "actual_normal_dimensions": [],
+          "actual_primary_routes": 0,
+          "actual_raster_verified": false,
+          "actual_same_native_mesh_and_transform": false,
+          "reason": "authored axial static mask / primary paths unavailable",
+          "schema": "vc-r142-six-native-2k-ground/1",
+          "source_normal_sha256": [],
+          "source_shader_sha256": "574ac23e34ca4a5799110ae652bdd2725b914ca2f2d607a83fc31b2e489f4018"
+        },
+        "r142_native_keep": {
+          "actual_curtain_masonry": [],
+          "actual_mesh_roles": {
+            "dark_l1": 1260,
+            "dressed_l1": 6702,
+            "iron_l1": 84,
+            "lead_l1": 94,
+            "stone_l1": 7232,
+            "wood_l1": 228
+          },
+          "actual_native_local_bounds": [
+            -1.83013010025024,
+            0,
+            -1.22880256175995,
+            3.66026020050049,
+            3.14644479751587,
+            2.75643658638
+          ],
+          "actual_raster_verified": false,
+          "actual_visible_detail": true,
+          "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+          "binding_error": "",
+          "curtain_binding_error": "unmodified six native curtain",
+          "native_2k_structural_slots": [
+            {
+              "arm_pixels": 1024,
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "normal_pixels": 1024,
+              "role": "stone_l1"
+            }
+          ],
+          "old_query_triangles": 8570,
+          "original_visible_query_body_retained": true,
+          "own_seat": 0,
+          "phone_verified": false,
+          "r263_original_fort_masonry": {
+            "actual_current_bound": false,
+            "actual_existing_diffuse_reused": false,
+            "actual_raster": false,
+            "actual_requested": true,
+            "actual_roles": [],
+            "actual_source_aux_sha256": [],
+            "error": "",
+            "phone_verified": false,
+            "prior_derived_aux_pixels": 1024,
+            "schema": "vc-r263-native-original-fort-masonry-private/1"
+          },
+          "r278_authentic_round_shoulders": {
+            "actual_current_count": 0,
+            "actual_current_rows": [],
+            "actual_raster_verified": false,
+            "actual_total_source_triangles": 0,
+            "error": "",
+            "schema": "vc-r278-authentic-round-shoulders-private/1"
+          },
+          "schema": "vc-r78-native-detailed-keep-bindings/1",
+          "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+          "source_triangles": 15600,
+          "uniform_fit_scale": 0.112970984769351
+        },
+        "r142_native_lighting": {
+          "actual_current_light_properties_bound": true,
+          "actual_ground_shadow_projection_per_world_height_logical_px": [
+            -25.7252197265625,
+            -1.59146118164062
+          ],
+          "actual_live_light": {
+            "actual_shadow_enabled": true,
+            "ambient_color": [
+              0.721568644046783,
+              0.756862759590149,
+              0.776470601558685
+            ],
+            "ambient_energy": 0.490000009536743,
+            "ambient_source": 2,
+            "light_cull_mask": 4294967295,
+            "shadow_bias": 0.0700000002980232,
+            "shadow_blend_splits": false,
+            "shadow_blur": 1,
+            "shadow_fade_start": 0.800000011920929,
+            "shadow_max_distance": 100,
+            "shadow_mode": 1,
+            "shadow_normal_bias": 1.25,
+            "shadow_opacity": 1,
+            "shadow_split_1": 0.360000014305115,
+            "sun_color": [
+              1,
+              0.898039221763611,
+              0.788235306739807
+            ],
+            "sun_energy": 1.14999997615814,
+            "sun_rotation_degrees": [
+              -46.9999961853027,
+              39.9999961853027,
+              0
+            ]
+          },
+          "actual_model_instance": "-9223371814254672522",
+          "actual_prior_light": {
+            "actual_shadow_enabled": true,
+            "ambient_color": [
+              0.737254917621613,
+              0.721568644046783,
+              0.650980412960052
+            ],
+            "ambient_energy": 0.639999985694885,
+            "ambient_source": 2,
+            "light_cull_mask": 4294967295,
+            "shadow_bias": 0.100000001490116,
+            "shadow_blend_splits": false,
+            "shadow_blur": 1,
+            "shadow_fade_start": 0.800000011920929,
+            "shadow_max_distance": 100,
+            "shadow_mode": 2,
+            "shadow_normal_bias": 2,
+            "shadow_opacity": 1,
+            "shadow_split_1": 0.100000001490116,
+            "sun_color": [
+              1,
+              1,
+              1
+            ],
+            "sun_energy": 1.02999997138977,
+            "sun_rotation_degrees": [
+              -54.9999961853027,
+              -33,
+              0
+            ]
+          },
+          "actual_projection_only_not_raster": true,
+          "actual_raster_verified": false,
+          "added_light_count": 0,
+          "changed_native_visibility_or_caster_set": false,
+          "physical_phone_verified": false,
+          "reason": "",
+          "schema": "vc-r142-six-native-directional-depth/1"
+        },
+        "radius": 168,
+        "renderer_created": false,
+        "route_epoch": 1,
+        "save_mode": "fresh_only_codec_unqualified",
+        "schema": "vc-r122-six-native-readback/1",
+        "seats": 6,
+        "sequence": 4,
+        "tick": 19,
+        "title": false,
+        "transition": false,
+        "viewport": [
+          960,
+          540
+        ],
+        "width": 337,
+        "world_input_exclusions": [
+          [
+            16,
+            10,
+            376,
+            80
+          ],
+          [
+            776,
+            10,
+            168,
+            80
+          ],
+          [
+            784,
+            12,
+            76,
+            76
+          ],
+          [
+            864,
+            12,
+            76,
+            76
+          ],
+          [
+            822,
+            455,
+            118,
+            76
+          ],
+          [
+            808,
+            92,
+            136,
+            110
+          ],
+          [
+            544,
+            10,
+            228,
+            80
+          ],
+          [
+            728,
+            92,
+            76,
+            76
+          ],
+          [
+            648,
+            92,
+            76,
+            76
+          ]
+        ]
+      },
+      "now": 54666.40000000596,
+      "oldDuel": false,
+      "oldFour": false,
+      "oldParallel": false,
+      "r": {
+        "actual_initial_assigned_lane_contact_steps": [
+          43,
+          44,
+          87
+        ],
+        "actual_initial_iron_service_equal": true,
+        "actual_no_save_button": true,
+        "actual_route_release": {
+          "actual_gui_held_before_release": true,
+          "actual_input_released": true,
+          "actual_model_instance": "-9223371814254672522",
+          "actual_process_off_before_release": true,
+          "actual_process_running": true,
+          "actual_router_epoch": 1,
+          "actual_tick_zero_at_router_release": true,
+          "actual_unhandled_input_held_before_release": true
+        },
+        "bot_count": 5,
+        "buttons": [
+          {
+            "action": "pause",
+            "clip": [
+              648,
+              92,
+              76,
+              76
+            ],
+            "name": "PauseMatch",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 6,
+        "current_fog_nonzero": 9837,
+        "epoch": 1,
+        "explored_fog_nonzero": 9837,
+        "fog_size": 113569,
+        "geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+        "hex": true,
+        "human_seat": 0,
+        "input_allowed": true,
+        "keep_nodes": 6,
+        "model_instance": "-9223371814254672522",
+        "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_identity": "v218_parallel_fronts_equal_service_model_v1",
+        "native_observed_ms": 49941,
+        "own_selected": [],
+        "paused": false,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 53464,
+        "save_mode": "fresh_only_codec_unqualified",
+        "scene_instance": "220838495848",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "seats": 6,
+        "sequence": 7,
+        "state": "six_balanced_private",
+        "static_resources": {
+          "authored_equal": true,
+          "authored_home_count": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "authored_home_totals": [
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ]
+          ],
+          "native_static_only": true
+        },
+        "tick": 17,
+        "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ],
+        "width": 337
+      },
+      "routeAge": 1202.4000000059605,
+      "sixAge": 328.20000000298023,
+      "sw": false,
+      "worker": {
+        "actual_model_tick": 19,
+        "cargo": 0,
+        "cell": [
+          36,
+          -117
+        ],
+        "id": 1,
+        "mode": "gather",
+        "native_classifier_direct_id": 1,
+        "point": [
+          204.433853149414,
+          445.831665039062
+        ]
+      }
+    },
+    "choose_six_events": {
+      "active": false,
+      "boot": {
+        "actualPackAdoption": {
+          "actualBytes": 273871656,
+          "actualExternalRefDropped": true,
+          "actualHeapOrRSSMeasured": false,
+          "actualPackPreloadQueueUsed": false,
+          "actualPath": "frontier-r284-native-playable-private-0c61352c0bf7eb8a2a52a6c3724bc23d680b316a034d3589e73e4d41c1d4c911.pck",
+          "actualSameBackingBuffer": true,
+          "actualWasmVerifiedBeforePack": true,
+          "schema": "vc-r179-exclusive-verified-mainpack/1"
+        },
+        "booted": true,
+        "freshness": {
+          "actualAgeAfterCloneMs": null,
+          "actualAgeBeforeCloneMs": null,
+          "actualCloneDurationMs": 0.10000000894069672,
+          "actualHostFrameSequence": 1,
+          "actualHostFrameSession": 0,
+          "actualHostFrameTick": null,
+          "actualHostReceivedAtMs": null,
+          "actualReadCompletedMs": 10394.40000000596,
+          "actualReadStartedMs": 10394.29999999702,
+          "callbackCopySameSnapshot": true,
+          "hostSnapshotAvailable": true,
+          "lastHostHoldReason": "",
+          "sameHostSnapshot": true,
+          "schema": "vc-r110-current-host-readback-age/1",
+          "thresholdMs": 1500
+        },
+        "native": null,
+        "nativeFresh": false,
+        "private": true,
+        "public": false,
+        "reason": "",
+        "renderer": "native_webgl2_only",
+        "schema": "vc-r286-native-only-private-visual-readback/1",
+        "state": "native-ready"
+      },
+      "canvas": {
+        "backing": [
+          1280,
+          720
+        ],
+        "gl": {
+          "buffer": [
+            1280,
+            720
+          ],
+          "notLost": true
+        },
+        "rect": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "visible": true
+      },
+      "draw": {
+        "age": 79.40000000596046,
+        "count": 786,
+        "method": "drawArrays"
+      },
+      "events": [
+        {
+          "at": 10282.09999999404,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 311.69999998807907,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 10296.29999999702,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 325.8999999910593,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "groundCandidates": [],
+      "n": null,
+      "now": 10394.20000000298,
+      "oldDuel": false,
+      "oldFour": true,
+      "oldParallel": false,
+      "r": {
+        "buttons": [
+          {
+            "action": "mode_2",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183777625626",
+            "actual_selected": false,
+            "clip": [
+              44.7599983215332,
+              289.452758789062,
+              149.268005371094,
+              54
+            ],
+            "name": "R158NativeMode2",
+            "pressed_connections": 1
+          },
+          {
+            "action": "mode_4",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183878288937",
+            "actual_selected": true,
+            "clip": [
+              199.445999145508,
+              289.452758789062,
+              149.267990112305,
+              54
+            ],
+            "name": "R158NativeMode4",
+            "pressed_connections": 1
+          },
+          {
+            "action": "mode_6",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183978952243",
+            "actual_selected": false,
+            "clip": [
+              354.131988525391,
+              289.452758789062,
+              149.268005371094,
+              54
+            ],
+            "name": "R158NativeMode6",
+            "pressed_connections": 1
+          },
+          {
+            "action": "start_selected",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183156868593",
+            "actual_selected_count": 4,
+            "clip": [
+              44.7599983215332,
+              351.192749023438,
+              284.356811523438,
+              69.6600036621094
+            ],
+            "name": "NewSpacingFour",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 4,
+        "epoch": 0,
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_observed_ms": 6435,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 9970.40000000596,
+        "scene_instance": "180002751767",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "sequence": 1,
+        "state": "hub",
+        "title_modes": {
+          "actual_default_four": true,
+          "actual_last_request_count": 0,
+          "actual_layout_hold": false,
+          "actual_native_authority_changed": false,
+          "actual_new_match_confirmed": false,
+          "actual_primary_name": "NewSpacingFour",
+          "actual_router_admitted_modes": [
+            2,
+            4,
+            6
+          ],
+          "actual_router_attached": true,
+          "actual_selected_count": 4,
+          "actual_visible_modes": [
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 2,
+              "enabled": true,
+              "rect": [
+                44.7599983215332,
+                289.452758789062,
+                149.268005371094,
+                54
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": true,
+              "count": 4,
+              "enabled": true,
+              "rect": [
+                199.445999145508,
+                289.452758789062,
+                149.267990112305,
+                54
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 6,
+              "enabled": true,
+              "rect": [
+                354.131988525391,
+                289.452758789062,
+                149.268005371094,
+                54
+              ]
+            }
+          ],
+          "public_admission_changed": false,
+          "schema": "vc-r158-native-inline-mode-title/1"
+        },
+        "title_observation": {
+          "actual_current_hub": true,
+          "actual_expected_script": "res://frontier_r122_cinematic_direct_title.gd",
+          "actual_live_safe_geometry": true,
+          "actual_no_input_or_authority_mutation": true,
+          "actual_observed_script": "res://frontier_r122_cinematic_direct_title.gd",
+          "actual_owner_bound": true,
+          "actual_real_button_callbacks": true,
+          "actual_selected_button_consistent": true,
+          "schema": "vc-r222-live-concrete-native-title/1"
+        },
+        "view_script": "res://frontier_r51_spacing_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ]
+      },
+      "routeAge": 423.79999999701977,
+      "sixAge": null,
+      "sw": false,
+      "worker": null
+    },
+    "start_six_events": {
+      "active": false,
+      "boot": {
+        "actualPackAdoption": {
+          "actualBytes": 273871656,
+          "actualExternalRefDropped": true,
+          "actualHeapOrRSSMeasured": false,
+          "actualPackPreloadQueueUsed": false,
+          "actualPath": "frontier-r284-native-playable-private-0c61352c0bf7eb8a2a52a6c3724bc23d680b316a034d3589e73e4d41c1d4c911.pck",
+          "actualSameBackingBuffer": true,
+          "actualWasmVerifiedBeforePack": true,
+          "schema": "vc-r179-exclusive-verified-mainpack/1"
+        },
+        "booted": true,
+        "freshness": {
+          "actualAgeAfterCloneMs": null,
+          "actualAgeBeforeCloneMs": null,
+          "actualCloneDurationMs": 0,
+          "actualHostFrameSequence": null,
+          "actualHostFrameSession": null,
+          "actualHostFrameTick": null,
+          "actualHostReceivedAtMs": null,
+          "actualReadCompletedMs": 12196.70000000298,
+          "actualReadStartedMs": 12196.70000000298,
+          "callbackCopySameSnapshot": true,
+          "hostSnapshotAvailable": false,
+          "lastHostHoldReason": "",
+          "sameHostSnapshot": false,
+          "schema": "vc-r110-current-host-readback-age/1",
+          "thresholdMs": 1500
+        },
+        "native": null,
+        "nativeFresh": false,
+        "private": true,
+        "public": false,
+        "reason": "",
+        "renderer": "native_webgl2_only",
+        "schema": "vc-r286-native-only-private-visual-readback/1",
+        "state": "native-ready"
+      },
+      "canvas": {
+        "backing": [
+          1280,
+          720
+        ],
+        "gl": {
+          "buffer": [
+            1280,
+            720
+          ],
+          "notLost": true
+        },
+        "rect": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "visible": true
+      },
+      "draw": {
+        "age": 4.100000008940697,
+        "count": 1183,
+        "method": "drawArrays"
+      },
+      "events": [
+        {
+          "at": 10282.09999999404,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 311.69999998807907,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 10296.29999999702,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 325.8999999910593,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        },
+        {
+          "at": 10934.59999999404,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            249.25120544433594,
+            514.697021484375
+          ],
+          "pointerType": "touch",
+          "routeAge": 453.19999998807907,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 10939.29999999702,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            249.25120544433594,
+            514.697021484375
+          ],
+          "pointerType": "touch",
+          "routeAge": 457.8999999910593,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "groundCandidates": [],
+      "n": null,
+      "now": 12196.70000000298,
+      "oldDuel": false,
+      "oldFour": false,
+      "oldParallel": false,
+      "r": null,
+      "routeAge": null,
+      "sixAge": null,
+      "sw": false,
+      "worker": null
+    },
+    "worker_select_events": {
+      "active": false,
+      "boot": {
+        "actualPackAdoption": {
+          "actualBytes": 273871656,
+          "actualExternalRefDropped": true,
+          "actualHeapOrRSSMeasured": false,
+          "actualPackPreloadQueueUsed": false,
+          "actualPath": "frontier-r284-native-playable-private-0c61352c0bf7eb8a2a52a6c3724bc23d680b316a034d3589e73e4d41c1d4c911.pck",
+          "actualSameBackingBuffer": true,
+          "actualWasmVerifiedBeforePack": true,
+          "schema": "vc-r179-exclusive-verified-mainpack/1"
+        },
+        "booted": true,
+        "freshness": {
+          "actualAgeAfterCloneMs": null,
+          "actualAgeBeforeCloneMs": null,
+          "actualCloneDurationMs": 0,
+          "actualHostFrameSequence": null,
+          "actualHostFrameSession": null,
+          "actualHostFrameTick": null,
+          "actualHostReceivedAtMs": null,
+          "actualReadCompletedMs": 57338.70000000298,
+          "actualReadStartedMs": 57338.70000000298,
+          "callbackCopySameSnapshot": true,
+          "hostSnapshotAvailable": false,
+          "lastHostHoldReason": "",
+          "sameHostSnapshot": false,
+          "schema": "vc-r110-current-host-readback-age/1",
+          "thresholdMs": 1500
+        },
+        "native": null,
+        "nativeFresh": false,
+        "private": true,
+        "public": false,
+        "reason": "",
+        "renderer": "native_webgl2_only",
+        "schema": "vc-r286-native-only-private-visual-readback/1",
+        "state": "native-ready"
+      },
+      "canvas": {
+        "backing": [
+          1280,
+          720
+        ],
+        "gl": {
+          "buffer": [
+            1280,
+            720
+          ],
+          "notLost": true
+        },
+        "rect": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "visible": true
+      },
+      "draw": {
+        "age": 177.70000000298023,
+        "count": 11565,
+        "method": "drawArrays"
+      },
+      "events": [
+        {
+          "at": 10282.09999999404,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 311.69999998807907,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 10296.29999999702,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 325.8999999910593,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        },
+        {
+          "at": 10934.59999999404,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            249.25120544433594,
+            514.697021484375
+          ],
+          "pointerType": "touch",
+          "routeAge": 453.19999998807907,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 10939.29999999702,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            249.25120544433594,
+            514.697021484375
+          ],
+          "pointerType": "touch",
+          "routeAge": 457.8999999910593,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        },
+        {
+          "at": 56636.40000000596,
+          "domHit": true,
+          "model": "-9223371814254672522",
+          "picked": [],
+          "point": [
+            272.5784606933594,
+            594.4421997070312
+          ],
+          "pointerType": "touch",
+          "routeAge": 806.8000000119209,
+          "routeEpoch": 1,
+          "sixAge": 744.2000000029802,
+          "sixModel": "-9223371814254672522",
+          "sixTick": 24,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 56641.40000000596,
+          "domHit": true,
+          "model": "-9223371814254672522",
+          "picked": [],
+          "point": [
+            272.5784606933594,
+            594.4421997070312
+          ],
+          "pointerType": "touch",
+          "routeAge": 811.8000000119209,
+          "routeEpoch": 1,
+          "sixAge": 749.2000000029802,
+          "sixModel": "-9223371814254672522",
+          "sixTick": 24,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "groundCandidates": [],
+      "n": {
+        "active": true,
+        "actual_model_instance": "-9223371814254672522",
+        "actual_route_release": {
+          "actual_gui_held_before_release": true,
+          "actual_input_released": true,
+          "actual_model_instance": "-9223371814254672522",
+          "actual_process_off_before_release": true,
+          "actual_process_running": true,
+          "actual_router_epoch": 1,
+          "actual_tick_zero_at_router_release": true,
+          "actual_unhandled_input_held_before_release": true
+        },
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "buttons": [],
+        "fog_size": 113569,
+        "geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+        "ground": {
+          "origin_cell": [
+            52,
+            -117
+          ],
+          "origin_point": [
+            470.741180419922,
+            267.706298828125
+          ],
+          "q_axis": [
+            16.6441650390625,
+            -11.7691955566406
+          ],
+          "r_axis": [
+            22.7363891601562,
+            4.307861328125
+          ]
+        },
+        "hex": true,
+        "input_allowed": true,
+        "keep_nodes": 6,
+        "model": "v218_parallel_fronts_equal_service_model_v1",
+        "model_bound": true,
+        "mount": {
+          "bound_controller": true,
+          "controller": true,
+          "entry": true,
+          "error": "",
+          "grand_controls": true,
+          "no_legacy_save_button": true,
+          "pause_mount": true,
+          "precinct": true,
+          "rebuild": true,
+          "storehouse": true,
+          "view_scope": true
+        },
+        "native_canvas_only": true,
+        "native_draw_lease": false,
+        "native_observed_ms": 52348,
+        "own_current_worker_points": [
+          {
+            "actual_model_tick": 24,
+            "cargo": 0,
+            "cell": [
+              35,
+              -119
+            ],
+            "id": 1,
+            "mode": "gather",
+            "native_classifier_direct_id": 1,
+            "point": [
+              142.316833496094,
+              448.985198974609
+            ]
+          },
+          {
+            "actual_model_tick": 24,
+            "cargo": 0,
+            "cell": [
+              34,
+              -119
+            ],
+            "id": 2,
+            "mode": "gather",
+            "native_classifier_direct_id": 2,
+            "point": [
+              125.672607421875,
+              460.754486083984
+            ]
+          },
+          {
+            "actual_model_tick": 24,
+            "cargo": 0,
+            "cell": [
+              39,
+              -109
+            ],
+            "id": 3,
+            "mode": "gather",
+            "native_classifier_direct_id": 3,
+            "point": [
+              436.2578125,
+              444.986785888672
+            ]
+          },
+          {
+            "actual_model_tick": 24,
+            "cargo": 0,
+            "cell": [
+              31,
+              -110
+            ],
+            "id": 5,
+            "mode": "gather",
+            "native_classifier_direct_id": 5,
+            "point": [
+              280.367584228516,
+              534.832641601562
+            ]
+          },
+          {
+            "actual_model_tick": 24,
+            "cargo": 0,
+            "cell": [
+              52,
+              -109
+            ],
+            "id": 6,
+            "mode": "gather",
+            "native_classifier_direct_id": 6,
+            "point": [
+              652.632507324219,
+              291.986694335938
+            ]
+          },
+          {
+            "actual_model_tick": 24,
+            "cargo": 0,
+            "cell": [
+              59,
+              -121
+            ],
+            "id": 7,
+            "mode": "gather",
+            "native_classifier_direct_id": 7,
+            "point": [
+              496.305084228516,
+              157.908020019531
+            ]
+          }
+        ],
+        "paused": false,
+        "pending": "",
+        "picked": [],
+        "profile": "vc-r272-private-six-balanced-web/1",
+        "published_browser_ms": 55892.20000000298,
+        "r142_native_ground": {
+          "actual_bound": false,
+          "actual_diffuse_dimensions": [],
+          "actual_height_or_query_changed": false,
+          "actual_mask_dimensions": [],
+          "actual_mature_road_claim": false,
+          "actual_native_hex_mask": false,
+          "actual_native_home_feeders": 0,
+          "actual_normal_dimensions": [],
+          "actual_primary_routes": 0,
+          "actual_raster_verified": false,
+          "actual_same_native_mesh_and_transform": false,
+          "reason": "authored axial static mask / primary paths unavailable",
+          "schema": "vc-r142-six-native-2k-ground/1",
+          "source_normal_sha256": [],
+          "source_shader_sha256": "574ac23e34ca4a5799110ae652bdd2725b914ca2f2d607a83fc31b2e489f4018"
+        },
+        "r142_native_keep": {
+          "actual_curtain_masonry": [],
+          "actual_mesh_roles": {
+            "dark_l1": 1260,
+            "dressed_l1": 6702,
+            "iron_l1": 84,
+            "lead_l1": 94,
+            "stone_l1": 7232,
+            "wood_l1": 228
+          },
+          "actual_native_local_bounds": [
+            -1.83013010025024,
+            0,
+            -1.22880256175995,
+            3.66026020050049,
+            3.14644479751587,
+            2.75643658638
+          ],
+          "actual_raster_verified": false,
+          "actual_visible_detail": true,
+          "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+          "binding_error": "",
+          "curtain_binding_error": "unmodified six native curtain",
+          "native_2k_structural_slots": [
+            {
+              "arm_pixels": 1024,
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "normal_pixels": 1024,
+              "role": "stone_l1"
+            }
+          ],
+          "old_query_triangles": 8570,
+          "original_visible_query_body_retained": true,
+          "own_seat": 0,
+          "phone_verified": false,
+          "r263_original_fort_masonry": {
+            "actual_current_bound": false,
+            "actual_existing_diffuse_reused": false,
+            "actual_raster": false,
+            "actual_requested": true,
+            "actual_roles": [],
+            "actual_source_aux_sha256": [],
+            "error": "",
+            "phone_verified": false,
+            "prior_derived_aux_pixels": 1024,
+            "schema": "vc-r263-native-original-fort-masonry-private/1"
+          },
+          "r278_authentic_round_shoulders": {
+            "actual_current_count": 0,
+            "actual_current_rows": [],
+            "actual_raster_verified": false,
+            "actual_total_source_triangles": 0,
+            "error": "",
+            "schema": "vc-r278-authentic-round-shoulders-private/1"
+          },
+          "schema": "vc-r78-native-detailed-keep-bindings/1",
+          "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+          "source_triangles": 15600,
+          "uniform_fit_scale": 0.112970984769351
+        },
+        "r142_native_lighting": {
+          "actual_current_light_properties_bound": true,
+          "actual_ground_shadow_projection_per_world_height_logical_px": [
+            -25.7252197265625,
+            -1.59146118164062
+          ],
+          "actual_live_light": {
+            "actual_shadow_enabled": true,
+            "ambient_color": [
+              0.721568644046783,
+              0.756862759590149,
+              0.776470601558685
+            ],
+            "ambient_energy": 0.490000009536743,
+            "ambient_source": 2,
+            "light_cull_mask": 4294967295,
+            "shadow_bias": 0.0700000002980232,
+            "shadow_blend_splits": false,
+            "shadow_blur": 1,
+            "shadow_fade_start": 0.800000011920929,
+            "shadow_max_distance": 100,
+            "shadow_mode": 1,
+            "shadow_normal_bias": 1.25,
+            "shadow_opacity": 1,
+            "shadow_split_1": 0.360000014305115,
+            "sun_color": [
+              1,
+              0.898039221763611,
+              0.788235306739807
+            ],
+            "sun_energy": 1.14999997615814,
+            "sun_rotation_degrees": [
+              -46.9999961853027,
+              39.9999961853027,
+              0
+            ]
+          },
+          "actual_model_instance": "-9223371814254672522",
+          "actual_prior_light": {
+            "actual_shadow_enabled": true,
+            "ambient_color": [
+              0.737254917621613,
+              0.721568644046783,
+              0.650980412960052
+            ],
+            "ambient_energy": 0.639999985694885,
+            "ambient_source": 2,
+            "light_cull_mask": 4294967295,
+            "shadow_bias": 0.100000001490116,
+            "shadow_blend_splits": false,
+            "shadow_blur": 1,
+            "shadow_fade_start": 0.800000011920929,
+            "shadow_max_distance": 100,
+            "shadow_mode": 2,
+            "shadow_normal_bias": 2,
+            "shadow_opacity": 1,
+            "shadow_split_1": 0.100000001490116,
+            "sun_color": [
+              1,
+              1,
+              1
+            ],
+            "sun_energy": 1.02999997138977,
+            "sun_rotation_degrees": [
+              -54.9999961853027,
+              -33,
+              0
+            ]
+          },
+          "actual_projection_only_not_raster": true,
+          "actual_raster_verified": false,
+          "added_light_count": 0,
+          "changed_native_visibility_or_caster_set": false,
+          "physical_phone_verified": false,
+          "reason": "",
+          "schema": "vc-r142-six-native-directional-depth/1"
+        },
+        "radius": 168,
+        "renderer_created": false,
+        "route_epoch": 1,
+        "save_mode": "fresh_only_codec_unqualified",
+        "schema": "vc-r122-six-native-readback/1",
+        "seats": 6,
+        "sequence": 5,
+        "tick": 24,
+        "title": false,
+        "transition": false,
+        "viewport": [
+          960,
+          540
+        ],
+        "width": 337,
+        "world_input_exclusions": [
+          [
+            16,
+            10,
+            376,
+            80
+          ],
+          [
+            776,
+            10,
+            168,
+            80
+          ],
+          [
+            784,
+            12,
+            76,
+            76
+          ],
+          [
+            864,
+            12,
+            76,
+            76
+          ],
+          [
+            822,
+            455,
+            118,
+            76
+          ],
+          [
+            808,
+            92,
+            136,
+            110
+          ],
+          [
+            544,
+            10,
+            228,
+            80
+          ],
+          [
+            728,
+            92,
+            76,
+            76
+          ],
+          [
+            648,
+            92,
+            76,
+            76
+          ]
+        ]
+      },
+      "now": 57338.70000000298,
+      "oldDuel": false,
+      "oldFour": false,
+      "oldParallel": false,
+      "r": {
+        "actual_initial_assigned_lane_contact_steps": [
+          43,
+          44,
+          87
+        ],
+        "actual_initial_iron_service_equal": true,
+        "actual_no_save_button": true,
+        "actual_route_release": {
+          "actual_gui_held_before_release": true,
+          "actual_input_released": true,
+          "actual_model_instance": "-9223371814254672522",
+          "actual_process_off_before_release": true,
+          "actual_process_running": true,
+          "actual_router_epoch": 1,
+          "actual_tick_zero_at_router_release": true,
+          "actual_unhandled_input_held_before_release": true
+        },
+        "bot_count": 5,
+        "buttons": [
+          {
+            "action": "pause",
+            "clip": [
+              648,
+              92,
+              76,
+              76
+            ],
+            "name": "PauseMatch",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 6,
+        "current_fog_nonzero": 9899,
+        "epoch": 1,
+        "explored_fog_nonzero": 9899,
+        "fog_size": 113569,
+        "geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+        "hex": true,
+        "human_seat": 0,
+        "input_allowed": true,
+        "keep_nodes": 6,
+        "model_instance": "-9223371814254672522",
+        "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_identity": "v218_parallel_fronts_equal_service_model_v1",
+        "native_observed_ms": 52319,
+        "own_selected": [],
+        "paused": false,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 55829.59999999404,
+        "save_mode": "fresh_only_codec_unqualified",
+        "scene_instance": "220838495848",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "seats": 6,
+        "sequence": 8,
+        "state": "six_balanced_private",
+        "static_resources": {
+          "authored_equal": true,
+          "authored_home_count": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "authored_home_totals": [
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ]
+          ],
+          "native_static_only": true
+        },
+        "tick": 23,
+        "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ],
+        "width": 337
+      },
+      "routeAge": 1509.1000000089407,
+      "sixAge": 1446.5,
+      "sw": false,
+      "worker": null
+    }
+  },
+  "responses": [
+    {
+      "bytes": "2995",
+      "status": 200,
+      "url": "http://127.0.0.1:45355/frontier-four-r286-native-playable-private.html"
+    },
+    {
+      "bytes": "21443",
+      "status": 200,
+      "url": "http://127.0.0.1:45355/frontier-r284-native-playable-private.png"
+    },
+    {
+      "bytes": "8857",
+      "status": 200,
+      "url": "http://127.0.0.1:45355/runtime/native-only-boot.mjs"
+    },
+    {
+      "bytes": "317036",
+      "status": 200,
+      "url": "http://127.0.0.1:45355/frontier-r284-native-playable-private.js"
+    },
+    {
+      "bytes": "3994",
+      "status": 200,
+      "url": "http://127.0.0.1:45355/runtime/r161-canvas-budget.mjs"
+    },
+    {
+      "bytes": "26113",
+      "status": 200,
+      "url": "http://127.0.0.1:45355/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:45355/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "5730",
+      "status": 200,
+      "url": "http://127.0.0.1:45355/native-only-manifest.json"
+    },
+    {
+      "bytes": "26113",
+      "status": 200,
+      "url": "http://127.0.0.1:45355/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:45355/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "3612",
+      "status": 200,
+      "url": "http://127.0.0.1:45355/runtime/wait-current-four-native-aim-r90.mjs"
+    },
+    {
+      "bytes": "3994",
+      "status": 200,
+      "url": "http://127.0.0.1:45355/runtime/r161-canvas-budget.mjs"
+    },
+    {
+      "bytes": "37700666",
+      "status": 200,
+      "url": "http://127.0.0.1:45355/frontier-r284-native-playable-private.wasm"
+    },
+    {
+      "bytes": "273871656",
+      "status": 200,
+      "url": "http://127.0.0.1:45355/frontier-r284-native-playable-private-0c61352c0bf7eb8a2a52a6c3724bc23d680b316a034d3589e73e4d41c1d4c911.pck"
+    }
+  ],
+  "schema": "vc-r284-actual-private-six-web-physical-match/1",
+  "screenshot": {
+    "actual_native_tick_bracket": [
+      2,
+      17
+    ],
+    "actual_pixels": true,
+    "path": "actual-r284-six-opening-1280x720.png",
+    "qualified": true,
+    "raster": [
+      1280,
+      720
+    ],
+    "scope": "opening real current 6P native frame; not play command proof",
+    "sha256": "ca5475db8fca15f0ef880aae611b13226d8f4a6752519f676a82379b21710116"
+  },
+  "source_sha256": "03a8b96d5ce776b0b7e0b9a277825f3e4d98f9b7b7d21f60ecff38d8f0884ef3",
+  "stage_sha256": "8a134e07c8254b31bce0904d84153cf2794302e1f2d4e39c441590f089c7a903",
+  "touches": {
+    "choose_six": {
+      "before_route_sequence": 1,
+      "events": [
+        {
+          "at": 10282.09999999404,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 311.69999998807907,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 10296.29999999702,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            571.68798828125,
+            421.93701171875
+          ],
+          "pointerType": "touch",
+          "routeAge": 325.8999999910593,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "point": [
+        571.6879882812507,
+        421.9370117187493
+      ],
+      "screenshot_not_input": true
+    },
+    "start_six": {
+      "before_route_sequence": 2,
+      "events": [
+        {
+          "at": 10934.59999999404,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            249.25120544433594,
+            514.697021484375
+          ],
+          "pointerType": "touch",
+          "routeAge": 453.19999998807907,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 10939.29999999702,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            249.25120544433594,
+            514.697021484375
+          ],
+          "pointerType": "touch",
+          "routeAge": 457.8999999910593,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "point": [
+        249.25120544433628,
+        514.6970011393236
+      ],
+      "screenshot_not_input": true
+    },
+    "worker_select": {
+      "before_route_sequence": 7,
+      "events": [
+        {
+          "at": 56636.40000000596,
+          "domHit": true,
+          "model": "-9223371814254672522",
+          "picked": [],
+          "point": [
+            272.5784606933594,
+            594.4421997070312
+          ],
+          "pointerType": "touch",
+          "routeAge": 806.8000000119209,
+          "routeEpoch": 1,
+          "sixAge": 744.2000000029802,
+          "sixModel": "-9223371814254672522",
+          "sixTick": 24,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 56641.40000000596,
+          "domHit": true,
+          "model": "-9223371814254672522",
+          "picked": [],
+          "point": [
+            272.5784606933594,
+            594.4421997070312
+          ],
+          "pointerType": "touch",
+          "routeAge": 811.8000000119209,
+          "routeEpoch": 1,
+          "sixAge": 749.2000000029802,
+          "sixModel": "-9223371814254672522",
+          "sixTick": 24,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "point": [
+        272.5784708658854,
+        594.4422200520827
+      ],
+      "screenshot_not_input": true
+    }
+  }
+}

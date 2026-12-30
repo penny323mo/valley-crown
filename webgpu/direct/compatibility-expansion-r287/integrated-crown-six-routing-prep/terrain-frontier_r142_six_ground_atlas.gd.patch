@@ -1,0 +1,107 @@
+--- a/frontier_r142_six_ground_atlas.gd
++++ b/frontier_r142_six_ground_atlas.gd
+@@ -3,17 +3,36 @@
+ ## reservations or unit input. Existing physical world projection retained.
+ const ParallelMap=preload("res://frontier_v45_civic_parallel_fronts_geometry_candidate.gd")
+ const SOURCE="res://candidate-layout-balanced-r102.json"
++const R289_SOURCE="res://candidate-layout-balanced-r218.json"
++var source_manifest_sha:=""
++var source_layout_id:=""
++var mask_error:=""
++# Separate 2× physical world road coverage, at .425m/texel. Canonical
++# 337² axial legal mask and 337² macro atlas remain unchanged.
++const R289_ROAD_SUBDIVISION:=2
++var r289_road_image:Image
++var r289_road_atlas:ImageTexture
++var r289_road_width:=0
+ var mask_valid:=false
+ var home_radii:Array=[]
+ var primary_count:int=0
+ var feeder_count:int=0
+ 
+ func static_masks():
+-	mask_valid=false;home_radii.clear()
+-	if layout.get_script()!=ParallelMap or not layout.candidate_ready or layout.mirror_layout_id!=ParallelMap.CANDIDATE_ID or layout.width!=337 or not layout.hex or not is_equal_approx(unit,.85):return
+-	if FileAccess.get_sha256(SOURCE)!=ParallelMap.MANIFEST_SHA:return
+-	var raw:Variant=JSON.parse_string(FileAccess.get_file_as_string(SOURCE))
+-	if not raw is Dictionary or raw.schema!=ParallelMap.CANDIDATE_ID:return
++	mask_valid=false;home_radii.clear();source_manifest_sha="";source_layout_id="";mask_error=""
++	if layout.get_script()!=ParallelMap or not layout.candidate_ready or layout.width!=337 or not layout.hex or not is_equal_approx(unit,.85):
++		mask_error="exact live native six geometry mismatch";return
++	var alternate:bool=layout.mirror_layout_id==ParallelMap.R218_ID and ParallelMap.r218_variant_requested()
++	if layout.mirror_layout_id!=ParallelMap.CANDIDATE_ID and not alternate:
++		mask_error="exact six layout identity not admitted";return
++	var path:String=R289_SOURCE if alternate else SOURCE
++	var expected:String=ParallelMap.R218_MANIFEST_SHA if alternate else ParallelMap.MANIFEST_SHA
++	if FileAccess.get_sha256(path)!=expected:
++		mask_error="exact selected six manifest digest mismatch";return
++	var raw:Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
++	if not raw is Dictionary or raw.schema!=layout.mirror_layout_id:
++		mask_error="exact selected six manifest schema mismatch";return
++	source_manifest_sha=expected;source_layout_id=layout.mirror_layout_id
+ 	static_open.resize(layout.width*layout.width);static_open.fill(0)
+ 	for i:int in static_open.size():static_open[i]=int(layout.static_solid[i]==0)
+ 	var centers:Dictionary={}
+@@ -29,8 +48,11 @@
+ 			if not _admit_mask(center,radius,centers):return
+ 			radii.append(radius)
+ 		home_radii.append(radii)
+-	if layout.neutral_stock_rows.size()!=49:return
+-	for row:Dictionary in layout.neutral_stock_rows:
++	if layout.neutral_stock_rows.size()!=49 or raw.neutral_stocks.size()!=49:return
++	for i:int in 49:
++		var row:Dictionary=layout.neutral_stock_rows[i]
++		var authored:Dictionary=raw.neutral_stocks[i]
++		if row.center!=Vector2i(int(authored.cell[0]),int(authored.cell[1])) or row.kind!=int(authored.kind) or row.amount!=int(authored.amount) or row.flag!=int(authored.flag) or row.radius!=int(authored.radius):return
+ 		if not _admit_mask(row.center,int(row.radius),centers):return
+ 	if centers.size()!=109 or layout.stock_mask.size()!=centers.size():return
+ 	mask_valid=true
+@@ -89,3 +111,48 @@
+ 			routes.append({"points":best.duplicate(),"smooth":best.duplicate(),"primary":false,"seat":seat,"role":"resource_feeder"})
+ 			minor_segments+=best.size()-1;feeder_count+=1
+ 	return primary_count==18
++
++
++func build(map_layout,scale_unit:float)->bool:
++	r289_road_image=null;r289_road_atlas=null;r289_road_width=0
++	# Exact alternate R218 (native or private R272 Web); legacy six remains
++	# byte-identical in raster resolution and its original shader profile.
++	if map_layout.get_script()==ParallelMap and map_layout.mirror_layout_id==ParallelMap.R218_ID and ParallelMap.r218_variant_requested() and map_layout.width==337 and map_layout.hex:
++		r289_road_width=map_layout.width*R289_ROAD_SUBDIVISION
++		r289_road_image=Image.create(r289_road_width,r289_road_width,false,Image.FORMAT_RG8)
++		if r289_road_image==null:return false
++		r289_road_image.fill(Color.BLACK)
++	if not super.build(map_layout,scale_unit):
++		r289_road_image=null;r289_road_width=0;return false
++	if r289_road_image!=null:
++		r289_road_atlas=ImageTexture.create_from_image(r289_road_image)
++		if r289_road_atlas==null or r289_road_atlas.get_size()!=Vector2(r289_road_width,r289_road_width):
++			# Exact 2K source photography remains available via original
++			# coverage if the optional finer atlas allocation fails.
++			r289_road_atlas=null;r289_road_width=0
++		r289_road_image=null
++	return true
++
++func raster_segment(a:Vector2,b:Vector2,primary:bool):
++	super.raster_segment(a,b,primary)
++	if r289_road_image==null:return
++	var half:float=1.50 if primary else .80
++	var origin:float=float(layout.radius)+.5
++	var lo:=Vector2i(floori(((minf(a.x,b.x)-half)/unit+origin)*2.-.5),floori(((minf(a.y,b.y)-half)/unit+origin)*2.-.5))
++	var hi:=Vector2i(ceili(((maxf(a.x,b.x)+half)/unit+origin)*2.-.5),ceili(((maxf(a.y,b.y)+half)/unit+origin)*2.-.5))
++	var segment:Vector2=b-a
++	for y:int in range(maxi(0,lo.y),mini(r289_road_width-1,hi.y)+1):
++		for x:int in range(maxi(0,lo.x),mini(r289_road_width-1,hi.x)+1):
++			# Physical world-space mask, not axial cell lookup UV. The shader
++			# uses this identical centre mapping plus exact nearest axial gate.
++			var p:Vector2=((Vector2(x,y)+Vector2.ONE*.5)/2.-Vector2.ONE*origin)*unit
++			var c:Vector2i=cell_at(p)
++			if not can_walk(c) or (primary and not layout.artery_cells.has(c)):continue
++			var along:float=clampf((p-a).dot(segment)/maxf(.0001,segment.length_squared()),0.,1.)
++			var distance:float=p.distance_to(a+segment*along)
++			if distance>=half:continue
++			var coverage:float=1.-smoothstep(half*.31,half,distance)
++			var prior_pixel:Color=r289_road_image.get_pixel(x,y)
++			if primary:prior_pixel.r=maxf(prior_pixel.r,coverage)
++			else:prior_pixel.g=maxf(prior_pixel.g,coverage)
++			r289_road_image.set_pixel(x,y,prior_pixel)

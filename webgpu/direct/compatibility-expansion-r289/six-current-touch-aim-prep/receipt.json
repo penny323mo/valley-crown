@@ -1,0 +1,55 @@
+{
+  "actual_export": false,
+  "actual_parser_check": false,
+  "actual_point_shift_logical_px": 62.19701686490751,
+  "actual_r286_receipt_sha256": "e883fda35857f9fe282a34a040fc982a31490e734ade37687dd1e8e18cb06496",
+  "actual_runtime": false,
+  "base_import_receipt_sha256": "cb2953d6898bc795345234fade44e390999319f7be6b00de986743de52a07099",
+  "candidate": "a4df7533a9690865eccd2cf1ddda12c3ebf6574abac70d64f06b373dd8856579",
+  "exact_forward_inverse": true,
+  "forward_sha256": "fd07a8a6fbb4743254855e5f8aa42382d72171e9bfb3e7e38b9f85ed8248837b",
+  "inverse_sha256": "8b824145c2bdb5e7734623cc836e7e4db1020e7fff7a0bea97b94b85462b884e",
+  "new_import": false,
+  "only_observer": true,
+  "original": "f6adb39c3c289fe2d5778e5c17555a9794e0bd79a11c4bee44ac2cc02521e189",
+  "path": "rebuild/frontier_r46_parallel_fronts_view.gd",
+  "public": false,
+  "r286_actual_worker_after": {
+    "actual_model_tick": 24,
+    "cargo": 0,
+    "cell": [
+      35,
+      -119
+    ],
+    "id": 1,
+    "mode": "gather",
+    "native_classifier_direct_id": 1,
+    "point": [
+      142.316833496094,
+      448.985198974609
+    ]
+  },
+  "r286_actual_worker_before": {
+    "actual_model_tick": 19,
+    "cargo": 0,
+    "cell": [
+      36,
+      -117
+    ],
+    "id": 1,
+    "mode": "gather",
+    "native_classifier_direct_id": 1,
+    "point": [
+      204.433853149414,
+      445.831665039062
+    ]
+  },
+  "r286_native_touch_arrival_proven": false,
+  "r286_root_cause": "stale witnessed aim (62.2 logical px movement, 5 native ticks); actual input callback delivery unproven, no evidence hitbox/input bridge faulty",
+  "r286_touch_logical_point": [
+    204.43384552001953,
+    445.83164978027344
+  ],
+  "schema": "vc-r289-six-compact-observation-source-only/1",
+  "scope": "Exact private admitted six Web route, compact 100ms current own actor aim only; unchanged ordinary input handler, native model, hit radius, camera/gesture, route hold, default 2/4 and native."
+}

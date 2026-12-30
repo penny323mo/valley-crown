@@ -1,0 +1,144 @@
+{
+  "actual_export": false,
+  "actual_import": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base": "/workspace/scratch/539b1a9434de/vc-r287-integrated-private-source/project",
+  "base_actual_import_receipt_sha256": "493754de22ba150e0be75f7488c9f5363e7eaaf5ead0afa8aafa356fab1846e6",
+  "base_full_files_sha256": "19dfce2e2c8231ed5c450c38b7a31cb4a1b0050bc6b58f1877a1732e228fc93b",
+  "base_import_files_sha256": "e272b51df9ef4475ebbf206157c25b62be36af3b2a9533a8d26e0ab70fe3c5d2",
+  "base_source_files_sha256": "51a10a6fe20daabe78d45b6ce719bdcd457358b752d52a5c73e7fa16ab87fde0",
+  "base_source_receipt_sha256": "dd4046d240937685021220f7c3a57791dfb45aef92393a8b02f494f4b7d36e74",
+  "changed_source": {
+    "frontier_r142_six_detailed_keep.gd": {
+      "after": "328d6f8fd4c35d402868d1d7fa3f5af61a2d4ccab1e40a48cd68808ac8dd31bb",
+      "before": "9ac05f2bbc9d93baed79303ece4146eeca7e87d2c134bd31b63f33a071b6623f",
+      "bytes": 20122,
+      "exact_forward_inverse": true,
+      "from": "vc-r294-integrated-six-dispatch-woodland-prep/frontier_r142_six_detailed_keep.gd",
+      "lane": [
+        "r296-six-masonry-forecourt"
+      ],
+      "patch": "vc-r294-integrated-six-dispatch-woodland-prep/frontier_r142_six_detailed_keep.gd.patch",
+      "patch_sha256": "2b85c045ba5541894e8364e4fd3b50f439c072dcff08755aa688d52f1a6b9c74"
+    },
+    "frontier_r293_six_woodland.gd": {
+      "after": "8745a2014ec5ed7ec18074aff22c46d8ba20ae86745326bf4e2b68782c42f1d7",
+      "before": null,
+      "bytes": 13893,
+      "exact_forward_inverse": true,
+      "from": "vc-r294-integrated-six-dispatch-woodland-prep/frontier_r293_six_woodland.gd",
+      "lane": [
+        "r293-authored-woodland"
+      ],
+      "patch": "vc-r294-integrated-six-dispatch-woodland-prep/frontier_r293_six_woodland.gd.patch",
+      "patch_sha256": "1bdf52492f2441e51381bff31054000386346077bce7cbdd69fe5358d43e8545"
+    },
+    "frontier_r296_six_forecourt.gdshader": {
+      "after": "7672abece1aea7126086099fa243eac4f7d9cf56034f95de93ae11d8e8aa51c7",
+      "before": null,
+      "bytes": 2869,
+      "exact_forward_inverse": true,
+      "from": "vc-r294-integrated-six-dispatch-woodland-prep/frontier_r296_six_forecourt.gdshader",
+      "lane": [
+        "r296-six-masonry-forecourt"
+      ],
+      "patch": "vc-r294-integrated-six-dispatch-woodland-prep/frontier_r296_six_forecourt.gdshader.patch",
+      "patch_sha256": "b74b7e850a61d213683dad8d5a92349cd2dbff603a6c9ee100371f041535e8b6"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "b8bcc065dd95cd7387d2e89a31fe0497c559802b7ccca2210f8a330d46f262e7",
+      "before": "a4df7533a9690865eccd2cf1ddda12c3ebf6574abac70d64f06b373dd8856579",
+      "bytes": 36184,
+      "exact_forward_inverse": true,
+      "from": "vc-r294-integrated-six-dispatch-woodland-prep/frontier_r46_parallel_fronts_view.gd",
+      "lane": [
+        "r291-native-dispatch",
+        "r293-authored-woodland",
+        "r296-six-masonry-forecourt"
+      ],
+      "patch": "vc-r294-integrated-six-dispatch-woodland-prep/frontier_r46_parallel_fronts_view.gd.patch",
+      "patch_sha256": "13be75430a0a58816bd917714086e557a51fa7390014894ef07b185590b04d77"
+    }
+  },
+  "default_native_admitted": [
+    2,
+    4,
+    6
+  ],
+  "default_private_web_admitted": [
+    2,
+    4
+  ],
+  "exact_merge_review_sha256": "d47a00719cf423a2cc73bb6e7d2cae7055eb8b561582796985b9a5314794d2b3",
+  "exact_r218_raw_manifest": {
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf"
+  },
+  "expected_full_count": 3526,
+  "expected_import_count": 806,
+  "expected_import_files_sha256": "e272b51df9ef4475ebbf206157c25b62be36af3b2a9533a8d26e0ab70fe3c5d2",
+  "expected_pre_import_full_count": 3524,
+  "expected_pre_import_full_files_sha256": "2e34f7a753d8e14f192af6d4e703a233ebd1eaa2abc8601627f2bb12c7b96352",
+  "expected_pre_import_source_count": 2628,
+  "expected_source_count": 2630,
+  "expected_source_files_sha256": "6daca2e532db85fc98faaf268cfead39e039024f6997e0ea400ff499f8f4f34b",
+  "final_sealed": true,
+  "new_immutable_raw": {},
+  "new_imports": [],
+  "new_source_paths": [
+    "frontier_r293_six_woodland.gd",
+    "frontier_r296_six_forecourt.gdshader"
+  ],
+  "new_source_sidecars": [
+    "frontier_r293_six_woodland.gd.uid",
+    "frontier_r296_six_forecourt.gdshader.uid"
+  ],
+  "public": false,
+  "required_direct_parser_checks": [
+    "frontier_r121_native_match_router.gd",
+    "frontier_r142_six_detailed_keep.gd",
+    "frontier_r293_six_woodland.gd",
+    "frontier_r46_parallel_fronts_view.gd",
+    "frontier_r51_spacing_view.gd"
+  ],
+  "schema": "vc-r294-r287-reviewed-six-dispatch-woodland-source-only/1",
+  "scope": "R291 native dispatch receipt observer and final R293 authentic woodland source, optional explicitly sealed disjoint R296 six castle forecourt. No actual parser/import/runtime/raster/export. Existing exact source assets, 806 source imports and native authority preserved.",
+  "shader_source_requires_actual_import_and_raster": [
+    "frontier_r296_six_forecourt.gdshader"
+  ],
+  "six_web_only_argument": "--r272-private-six-balanced-web",
+  "source_component_receipt_pins": {
+    "vc-r291-six-native-dispatch-receipt-prep/receipt.json": "2edbe6b156b20a0b48c4dad23af332df435d50928e5002f346179b5162b15751",
+    "vc-r293-six-authored-woodland-prep/receipt.json": "a5c12505f487fbe93687c949b84867144e584ebd9040f2f06c075989bedeadc1",
+    "vc-r296-six-masonry-forecourt-prep/receipt.json": "4b883042145834e004b3abf8186ffb83cff2a857c45e8d59cec5cbc9119a311f"
+  },
+  "source_only": true,
+  "unchanged_critical_source_pins": {
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+    "export_presets.cfg": "4c883a934370e794db02d7ec75a9a51c1defee737d24e3581488d416db4ffaa1",
+    "frontier_conquest_ai.gd": "c557d9325e61bb53f801fd525d1203404c7da481658320b6ec06bb8bb4baa188",
+    "frontier_r121_native_match_router.gd": "b854d2a7d40a3efe47b0b71ddf90c57e04e50e444839a07a1e669f6daea47b83",
+    "frontier_r142_six_ground.gdshader": "8e6f01e6fbfd886de23a90ad63b281a5027c162ee834db02073e5fa9aa75ca4b",
+    "frontier_r142_six_ground_atlas.gd": "7ca23a3b3aaf825395e32ffe4fbd9fc9161e52f96c1d3d37e09b9702fe7c113c",
+    "frontier_r142_six_materials.gd": "4c1cb7c65ad818245f94210a192d03c093377eb1d2904dd4cd479dd977da9833",
+    "frontier_r158_native_title_modes.gd": "caf5b01b739c56987f9570af7b31dfc94b1541e013f8425baf06f43b2fa37a55",
+    "frontier_r178_native_meadow_understory.gd": "70901774ff1620eed7447490bdbb6a353b0d2e7dc6e4af09f13bbafcefa9b3f3",
+    "frontier_r219_native_horse_detail.gd": "9a22a2f08abdd0ae4233f385f0d67aeb92f449981b596c803aeb667ce540aeaa",
+    "frontier_r46_parallel_fronts_ai.gd": "2a233a9dee969332f9f4ae33878b6233efa81d9e5e9d8d45ee7c5ecf6a82c78e",
+    "frontier_r46_parallel_fronts_private.gd": "78ce11682553ab690124ef5f7fe986d2b13fbbc03f7b4f5132d86362bd548697",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_r46_parallel_fronts_slot_fence.gd": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "3183219a9d43c1bb0f05125e96a5227c793371881e59043dcdcd6450a76e2854",
+    "frontier_r51_spacing_ai.gd": "18c93ede3ee85015eff4e40f8ea0bc3a183c11695fb57826e6dc19d089e5e257",
+    "frontier_r51_spacing_view.gd": "69135d8040752c02a4363c34970109b31b1552c2b99283c9e99fb8768b81ee08",
+    "frontier_r78_native_detailed_keep.gd": "85cca4a024a78983ce22c286f693fd314d1c71b473194234d9af59eb92491a2a",
+    "frontier_r82_native_architecture.gd": "7fdd1cfbbaf61466ddc72caa97894c96c82bdfcf2444ad64ebcda7338b6f9278",
+    "frontier_r82_native_environment.gd": "6586a1cb42bb30531c8cc13b84af24953a991a5ca0759cb9e47ee534a783eee8",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_v36_civic_crossroads_food_access_match_checkpoint.gd": "5c30c5c9896ea1a4930a50e0a72f5e2347348fa8666aa6bc0c04860a69daf160",
+    "frontier_v37_food_access_view_checkpoint.gd": "5c75006c372f4b0bcf3d741cd5c92cfdbbffc273f78e62528722a8da903ee36e",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "47b99e69e76f259a3a64e99733187153652745e03929f0aed25c24fa5b2c2f23",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "491ada4d0490270dc7cd57507c5d803107165471b589ea79d6700b7fb934d046"
+  }
+}

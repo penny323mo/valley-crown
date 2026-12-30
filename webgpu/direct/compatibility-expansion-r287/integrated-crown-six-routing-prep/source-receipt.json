@@ -1,0 +1,149 @@
+{
+  "actual_export": false,
+  "actual_import": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "additional_reviewed_lanes_manifest_sha256": "42024c534c5379577539f0b5d4a88aa1a83124968f72deea9ca5f479149643eb",
+  "base": "/workspace/scratch/539b1a9434de/vc-r284-integrated-private-source/project",
+  "base_actual_import_receipt_sha256": "cb2953d6898bc795345234fade44e390999319f7be6b00de986743de52a07099",
+  "base_full_files_sha256": "dc5e4e70c823a6bd1344db047047e4e16a98167849b2576d83667afbff458558",
+  "base_import_files_sha256": "e272b51df9ef4475ebbf206157c25b62be36af3b2a9533a8d26e0ab70fe3c5d2",
+  "base_source_files_sha256": "8cc2ab91d64e888a8f73592d3f4770bb6e20ec6eb452652a3821019a8c284ee6",
+  "base_source_receipt_sha256": "03a8b96d5ce776b0b7e0b9a277825f3e4d98f9b7b7d21f60ecff38d8f0884ef3",
+  "changed_source": {
+    "frontier_r142_six_ground.gdshader": {
+      "after": "8e6f01e6fbfd886de23a90ad63b281a5027c162ee834db02073e5fa9aa75ca4b",
+      "before": "574ac23e34ca4a5799110ae652bdd2725b914ca2f2d607a83fc31b2e489f4018",
+      "bytes": 43419,
+      "exact_forward_inverse": true,
+      "from": "vc-r289-six-terrain-parity-prep/project/frontier_r142_six_ground.gdshader",
+      "lane": "terrain",
+      "patch": "vc-r287-integrated-crown-six-routing-prep/terrain-frontier_r142_six_ground.gdshader.patch",
+      "patch_sha256": "faa09b0c298990deedce5324c5ecc60eda9ef5a288faead68f44b75ac112b8f7"
+    },
+    "frontier_r142_six_ground_atlas.gd": {
+      "after": "7ca23a3b3aaf825395e32ffe4fbd9fc9161e52f96c1d3d37e09b9702fe7c113c",
+      "before": "7a18f533ce7970c72a4e516d912b1708d760d8bae0d290559df4c0fe79593070",
+      "bytes": 8480,
+      "exact_forward_inverse": true,
+      "from": "vc-r289-six-terrain-parity-prep/project/frontier_r142_six_ground_atlas.gd",
+      "lane": "terrain",
+      "patch": "vc-r287-integrated-crown-six-routing-prep/terrain-frontier_r142_six_ground_atlas.gd.patch",
+      "patch_sha256": "943a4fd3e503236f45f73d63a872053f63856c0b425394ce013eb79009bfc140"
+    },
+    "frontier_r142_six_materials.gd": {
+      "after": "4c1cb7c65ad818245f94210a192d03c093377eb1d2904dd4cd479dd977da9833",
+      "before": "928243b31afd1e0e426dae9c4cab0a60a30069d326d0bbea67e725791fc15a3e",
+      "bytes": 9766,
+      "exact_forward_inverse": true,
+      "from": "vc-r289-six-terrain-parity-prep/project/frontier_r142_six_materials.gd",
+      "lane": "terrain",
+      "patch": "vc-r287-integrated-crown-six-routing-prep/terrain-frontier_r142_six_materials.gd.patch",
+      "patch_sha256": "c697e1e50d891b22a43410996643d69566a256c21d212166909a6ae172bf023a"
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "after": "2a233a9dee969332f9f4ae33878b6233efa81d9e5e9d8d45ee7c5ecf6a82c78e",
+      "before": "2f3dec8ea9f135d4f46b65251349ec3954684b8bd787a96cc8450509d007b135",
+      "bytes": 36715,
+      "exact_forward_inverse": true,
+      "from": "vc-r284-six-authored-assault-routing-prep/frontier_r46_parallel_fronts_ai.gd",
+      "lane": "authored-six-assault-routing",
+      "patch": "vc-r284-six-authored-assault-routing-prep/frontier_r46_parallel_fronts_ai.gd.patch",
+      "patch_sha256": "4deb40a2825d493cf5ed171aa95c18792e11059be709378b01a3358d759b66a3"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "a4df7533a9690865eccd2cf1ddda12c3ebf6574abac70d64f06b373dd8856579",
+      "before": "f6adb39c3c289fe2d5778e5c17555a9794e0bd79a11c4bee44ac2cc02521e189",
+      "bytes": 31238,
+      "exact_forward_inverse": true,
+      "from": "vc-r289-six-current-touch-aim-prep/frontier_r46_parallel_fronts_view.gd",
+      "lane": "aim",
+      "patch": "vc-r289-six-current-touch-aim-prep/r289-forward.patch",
+      "patch_sha256": "fd07a8a6fbb4743254855e5f8aa42382d72171e9bfb3e7e38b9f85ed8248837b"
+    },
+    "frontier_r78_native_detailed_keep.gd": {
+      "after": "85cca4a024a78983ce22c286f693fd314d1c71b473194234d9af59eb92491a2a",
+      "before": "0f9a80c37089c6f2646e050a2c121b89d91e3cd3db6efe59fedda3ce522c72c7",
+      "bytes": 36353,
+      "exact_forward_inverse": true,
+      "from": "vc-r286-round-shoulder-coping-prep/frontier_r78_native_detailed_keep.gd",
+      "lane": "crown",
+      "patch": "vc-r286-round-shoulder-coping-prep/frontier_r78_native_detailed_keep.gd.patch",
+      "patch_sha256": "a33bd2ddcff4b4e85e8b9fb8c2aed257ec62a89281c5632c8f1acddd649d2b9b"
+    }
+  },
+  "default_native_admitted": [
+    2,
+    4,
+    6
+  ],
+  "default_private_web_admitted": [
+    2,
+    4
+  ],
+  "exact_r218_raw_manifest": {
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf"
+  },
+  "expected_full_count": 3522,
+  "expected_import_count": 806,
+  "expected_import_files_sha256": "e272b51df9ef4475ebbf206157c25b62be36af3b2a9533a8d26e0ab70fe3c5d2",
+  "expected_pre_import_full_files_sha256": "02dcb50491ce0afd6793e6ca569b432a606d83dc31e96a883cc335dd520c7a79",
+  "expected_source_count": 2626,
+  "expected_source_files_sha256": "51a10a6fe20daabe78d45b6ce719bdcd457358b752d52a5c73e7fa16ab87fde0",
+  "new_immutable_raw": {},
+  "new_imports": [],
+  "new_source_sidecars": [],
+  "optional_crown_argument": "--r286-round-shoulder-coping-private",
+  "public": false,
+  "required_direct_parser_checks": [
+    "frontier_r142_six_ground_atlas.gd",
+    "frontier_r142_six_materials.gd",
+    "frontier_r46_parallel_fronts_ai.gd",
+    "frontier_r46_parallel_fronts_view.gd",
+    "frontier_r51_spacing_view.gd",
+    "frontier_r78_native_detailed_keep.gd"
+  ],
+  "schema": "vc-r287-r284-reviewed-crown-six-routing-source-only/1",
+  "scope": "Exact R284 actual source/import closure + authored six assault coordinates and genuine round tower modeled coping/deck. Optional explicitly reviewed disjoint source-only terrain and/or aim lanes. No new assets, UID/imports; preserve original R218 manifest and export inclusion and routing/fog authority; actual runtime and raster unproven.",
+  "sealed_lane_names": [
+    "crown",
+    "authored-six-assault-routing",
+    "aim",
+    "terrain"
+  ],
+  "shader_source_requires_actual_import_and_raster": [
+    "frontier_r142_six_ground.gdshader"
+  ],
+  "six_web_only_argument": "--r272-private-six-balanced-web",
+  "source_component_receipt_pins": {
+    "vc-r284-integrated-private-six-web-prep/source-receipt.json": "ba17b6dae273c372b43fe655e0e8d971e2f8df224e8c7a0e44cabc1089d5ed15",
+    "vc-r284-six-authored-assault-routing-prep/source-receipt.json": "25b07f170136819faba591b4e2133491ac3d063017f856f459bf3b5b938443e5",
+    "vc-r286-round-shoulder-coping-prep/source-receipt.json": "7e57318c1f5e19437a123fc9b7f61dfcddf88547a07d7b9b87295699b2dbfa05",
+    "vc-r289-six-current-touch-aim-prep/receipt.json": "249b829e8eebc695b9ae889b121d21bc23e6dafdf57f1369365d539f4dbdf915",
+    "vc-r289-six-terrain-parity-prep/receipt.json": "9d0bd3542d56dbc14bc6f3b3bb505a05a88f8b9da3b4c4d78a10cdab1fe341b1"
+  },
+  "source_only": true,
+  "unchanged_critical_source_pins": {
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+    "export_presets.cfg": "4c883a934370e794db02d7ec75a9a51c1defee737d24e3581488d416db4ffaa1",
+    "frontier_conquest_ai.gd": "c557d9325e61bb53f801fd525d1203404c7da481658320b6ec06bb8bb4baa188",
+    "frontier_r121_native_match_router.gd": "b854d2a7d40a3efe47b0b71ddf90c57e04e50e444839a07a1e669f6daea47b83",
+    "frontier_r158_native_title_modes.gd": "caf5b01b739c56987f9570af7b31dfc94b1541e013f8425baf06f43b2fa37a55",
+    "frontier_r178_native_meadow_understory.gd": "70901774ff1620eed7447490bdbb6a353b0d2e7dc6e4af09f13bbafcefa9b3f3",
+    "frontier_r219_native_horse_detail.gd": "9a22a2f08abdd0ae4233f385f0d67aeb92f449981b596c803aeb667ce540aeaa",
+    "frontier_r46_parallel_fronts_private.gd": "78ce11682553ab690124ef5f7fe986d2b13fbbc03f7b4f5132d86362bd548697",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_r46_parallel_fronts_slot_fence.gd": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "3183219a9d43c1bb0f05125e96a5227c793371881e59043dcdcd6450a76e2854",
+    "frontier_r51_spacing_ai.gd": "18c93ede3ee85015eff4e40f8ea0bc3a183c11695fb57826e6dc19d089e5e257",
+    "frontier_r51_spacing_view.gd": "69135d8040752c02a4363c34970109b31b1552c2b99283c9e99fb8768b81ee08",
+    "frontier_r82_native_architecture.gd": "7fdd1cfbbaf61466ddc72caa97894c96c82bdfcf2444ad64ebcda7338b6f9278",
+    "frontier_r82_native_environment.gd": "6586a1cb42bb30531c8cc13b84af24953a991a5ca0759cb9e47ee534a783eee8",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_v36_civic_crossroads_food_access_match_checkpoint.gd": "5c30c5c9896ea1a4930a50e0a72f5e2347348fa8666aa6bc0c04860a69daf160",
+    "frontier_v37_food_access_view_checkpoint.gd": "5c75006c372f4b0bcf3d741cd5c92cfdbbffc273f78e62528722a8da903ee36e",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "47b99e69e76f259a3a64e99733187153652745e03929f0aed25c24fa5b2c2f23",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "491ada4d0490270dc7cd57507c5d803107165471b589ea79d6700b7fb934d046"
+  }
+}

@@ -1,0 +1,267 @@
+--- a/frontier_r46_parallel_fronts_view.gd
++++ b/frontier_r46_parallel_fronts_view.gd
+@@ -16,6 +16,8 @@
+ var r70_native_hd=R142HD.new() # texture loader only; no 4P ground/keep method
+ var r142_ground=R142Ground.new()
+ var r142_keep=R142Keep.new()
++const R301HUD=preload("res://frontier_r301_six_native_hud.gd")
++var r301_battle_hud
+ const R293Woodland=preload("res://frontier_r293_six_woodland.gd")
+ var r293_woodland=R293Woodland.new()
+ # R130 private native light rig. Change only the existing physical
+@@ -332,6 +334,12 @@
+ 	if not last_start.pause_mount or not last_start.bound_controller or not last_start.view_scope or not last_start.no_legacy_save_button:
+ 		_show_lab_menu();lab_status.text="未能建立獨立六人控制器";return false
+ 	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="平行前線｜本次不儲存"
++	# Reuse existing native field-console hierarchy only after six route
++	# controller + real no-save pause UI are bound. Old UI survives HOLD.
++	if sim.r218_identity():
++		r301_battle_hud=R301HUD.new()
++		if not r301_battle_hud.mount(self):r301_battle_hud=null
++		last_start["r301_native_hud_mounted"]=r301_battle_hud!=null
+ 	# Apply one actual native camera plan before first process tick.
+ 	r86_tactical_camera_receipt=R86TacticalCamera.apply(self,true)
+ 	r142_ground.bind(self)
+@@ -404,6 +412,7 @@
+ 		result["r142_native_ground"]=r142_ground.receipt(self)
+ 		result["r142_native_keep"]=r142_keep.receipt(self)
+ 		result["r142_native_lighting"]=_r142_light_current_lighting_receipt()
++		result["r301_native_hud"]=r301_battle_hud.receipt(self) if r301_battle_hud!=null else {"schema":"vc-r301-six-native-field-hud/1","actual_mounted":false}
+ 		result["r293_native_woodland"]=r293_woodland.receipt(self)
+ 	JavaScriptBridge.eval("window.ValleyCrownR122SixNativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
+ 
+@@ -444,6 +453,30 @@
+ 
+ # Existing native Home button still pans first; zoom only after explicit
+ # Home from broad view. Pinch/wheel, map jumps and manual closer zoom stay.
++# Exact source-rendered 512px portraits already admitted on native 4P.
++# The same source-role art applies only to actual R218 6P controls here.
++const R301_PORTRAITS={"villager":{"path":"res://ui/portraits/r93/villager.png","sha":"e8e3df4b51be0e3c61ceb0531d1153ce2527a4aa3a5b389928cc72cd64beee45"},"archer":{"path":"res://ui/portraits/r93/archer.png","sha":"3e1bb84b89ec9b2cd4ba4f0bf3c63cd56516b7a6988aa59b706b13477d769afe"},"barracks":{"path":"res://ui/portraits/r104/barracks.png","sha":"bcf6ef672dfc29720e538027de8d15d8d030a37fb1eaf65a3c02728cb7abbd30"},"stable":{"path":"res://ui/portraits/r104/stable.png","sha":"4049070117a066b0984ab0c7bad5e93be7f6c77fd9e66d65cced2ebef0b20aec"},"house":{"path":"res://ui/portraits/r104/house.png","sha":"bce446013e6eb3ffff9e4787e799138b77425c45df3684b3dadee63145d8d8ac"},"farm":{"path":"res://ui/portraits/r104/farm.png","sha":"0bc6925311eb01849d3a4375a9de00d0553ee8aa83f0d576c29483356687b2df"},"storehouse":{"path":"res://ui/portraits/r104/storehouse.png","sha":"b4e55a9b8a33b03e694c0e9b50afbdbcc5960adca3fd0d9cc346eaf21fc05691"}}
++func command_portrait(kind:String)->Texture2D:
++	if _lab_scope() and sim.r218_identity() and seat==0 and enable_art_portraits and R301_PORTRAITS.has(kind):
++		var pin:Dictionary=R301_PORTRAITS[kind]
++		var key:String="r301:"+kind
++		if not portrait_textures.has(key):
++			# Source PNG bytes are pinned in the build ledger; exported
++			# PCK may contain only imported Texture2D, not raw PNG bytes.
++			if ResourceLoader.exists(pin.path,"Texture2D"):
++				var tex:=load(pin.path) as Texture2D
++				if tex!=null and tex.resource_path==pin.path and tex.get_size()==Vector2(512,512):portrait_textures[key]=tex
++		if portrait_textures.has(key):return portrait_textures[key]
++	return super.command_portrait(kind)
++
++func _r102_reflow():
++	if r301_battle_hud!=null and is_instance_valid(r301_battle_hud.root) and r301_battle_hud.root.is_inside_tree():
++		# During temporary staff/modal states never run old anchored layout
++		# against already reparented controls. Resume on genuine active view.
++		if r301_battle_hud.active(self):r301_battle_hud.reflow(self)
++		return
++	super._r102_reflow()
++
+ func refresh(delta:float):
+ 	super.refresh(delta)
+ 	r142_keep.r263_tick(self)
+--- /dev/null
++++ b/frontier_r301_six_native_hud.gd
+@@ -0,0 +1,179 @@
++extends "res://frontier_r70_native_battle_hud_layout.gd"
++## Port the existing proven 4P native instrument rail and actual bottom
++## tactical atlas to exact six R218, with independently scoped actual
++## touch/worker/command geometry. No synthetic pointer or order.
++const ParallelScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
++const SixSkin=preload("res://frontier_r301_six_field_skin.gd")
++var r301_original_action_signals:Dictionary={}
++var r301_original_economy_mode:=false
++var r301_layout_ready:=false
++
++func _init():
++	r126_field_skin=SixSkin.new()
++
++func active(v)->bool:
++	return ParallelScope.active_view(v) and v.sim.r218_identity() and super.active(v)
++
++func mount(v)->bool:
++	if not ParallelScope.active_view(v) or not v.sim.r218_identity() or v.grand_controls==null or not v.grand_controls.compact_grid_mode:return false
++	# Old two-line GrandContextToggle is solely presentation. Its actual
++	# city commands already belong to the real compact native grid.
++	# Restore the old unified label container before the R70 reparenting:
++	# otherwise the old fold's next refresh can reset the new header.
++	var gc=v.grand_controls
++	r301_original_economy_mode=gc.preview_fold_enabled
++	gc._restore_unified_header()
++	gc.preview_fold_enabled=false
++	gc.refresh()
++	if not super.mount(v):
++		gc.preview_fold_enabled=r301_original_economy_mode
++		gc.refresh()
++		return false
++	r301_layout_ready=true
++	reflow(v)
++	return true
++
++func _worker_scope()->bool:
++	var mounted:bool=is_instance_valid(worker_button) and is_instance_valid(view) and active(view) and worker_button.is_visible_in_tree()
++	worker_scope_diagnostic={"mounted_visible_button":mounted}
++	if not mounted:return false
++	var v=view
++	var route:bool=v._r289_current_aim_ready() if OS.has_feature("web") else v.exact_open_pad_fallback_active()
++	var g:Dictionary={"exact_active_native_six_model":ParallelScope.active_view(v) and v.sim.r218_identity(),"actual_native_3d":not v.get_viewport().disable_3d,"actual_native_route":route,"orientation_current":not v.orientation_suspended,"transition_clear":not v.transition_pending,"unpaused":not v.match_paused,"no_debrief":v.debrief==null,"no_match_menu":not v.match_menu_open(),"no_expanded_map":not v.expanded_map_open(),"match_active":v.sim.winner<0,"no_rally":not v.rally_mode,"no_pending":v.pending.is_empty(),"no_construction_retreat":v.construction_retreat_actor<0,"no_world_gesture":v.touch.positions.is_empty(),"no_realm_lobby":not is_instance_valid(v.realm_lobby.layer),"native_input_live":v.is_processing() and v.is_processing_unhandled_input() and not v.get_viewport().gui_disable_input}
++	worker_scope_diagnostic.merge(g,true)
++	var ok:bool=g.values().all(func(x):return bool(x))
++	worker_scope_diagnostic["eligible_scope"]=ok
++	return ok
++
++func _worker_world_exclusions()->Array:
++	# Exact native visible STOP/Button and ancestor clip contract; six
++	# never has the four-player external bridge/lease fields.
++	var out:Array=[]
++	var vp:Rect2=view.get_viewport().get_visible_rect()
++	for node:Node in view.find_children("*","Control",true,false):
++		var c:=node as Control
++		if c==null or not c.is_visible_in_tree() or (c.mouse_filter!=Control.MOUSE_FILTER_STOP and not c is Button):continue
++		var r:Rect2=c.get_global_rect().intersection(vp)
++		var p:Node=c.get_parent()
++		while is_instance_valid(p):
++			if p is Control and p.clip_contents:r=r.intersection(p.get_global_rect())
++			p=p.get_parent()
++		if r.has_area():out.append([r.position.x,r.position.y,r.size.x,r.size.y])
++	return out
++
++func _current_workers()->Array:
++	var rows:Array=super._current_workers()
++	if not is_instance_valid(view):return []
++	return rows.filter(func(r):return view.preview_worker_tap_direct_id(r.screen)==r.id and view.preview_worker_tap_clear_ground(r.screen))
++
++func _r126_actual_command_held(v)->bool:
++	if not v.touch.positions.is_empty():return true
++	# Same actual native buttons and press states, no four-player pointer
++	# instrumentation field. A held actual click freezes layout until up.
++	for b:Button in _r301_buttons(v):
++		if b.is_visible_in_tree() and b.is_pressed():return true
++	return false
++
++func _r301_buttons(v)->Array[Button]:
++	var out:Array[Button]=[]
++	for b in [home,menu,pause,expand,worker_button,v.compact_grid_reopen,v.compact_grid_close,v.compact_grid_target_button]:
++		if is_instance_valid(b) and b is Button and b not in out:out.append(b)
++	for group in [v.compact_action_grid,v.compact_grid_target_row,v.compact_grid_tabs]:
++		if not is_instance_valid(group):continue
++		for b in group.find_children("*","Button",true,false):
++			if b not in out:out.append(b)
++	return out
++
++func _r301_style_action(b:Button,target:float):
++	var portrait:=b.get_node_or_null("ArtPortrait") as TextureRect
++	var price:=b.get_node_or_null("CommandPrice") as HBoxContainer
++	var pictured:bool=portrait!=null and portrait.visible and portrait.texture!=null
++	var priced:bool=price!=null and price.visible
++	var sig:String="%s/%s/%s/%s/%s"%[str(target),b.text,str(portrait.texture.get_instance_id() if pictured else -1),str(priced),str(b.get_meta("compact_grid_style",""))]
++	if b.get_meta("r301_compact_art_signature","")==sig and b.custom_minimum_size==b.get_meta("r301_last_min",Vector2.ZERO):return
++	b.set_meta("r301_compact_art_signature",sig)
++	var font_size:int=18
++	b.add_theme_font_size_override("font_size",font_size)
++	var font:Font=b.get_theme_font("font")
++	var width:float=92.
++	if font!=null:
++		for line:String in b.text.split("\n"):width=maxf(width,font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x+12.)
++	var art_h:float=maxf(34.,minf(42.,target*.67)) if pictured else 0.
++	var fee_h:float=0.
++	if priced:
++		for child:Node in price.find_children("*","Label",true,false):
++			var label:=child as Label
++			if label!=null:label.add_theme_font_size_override("font_size",15)
++		fee_h=maxf(20.,price.get_combined_minimum_size().y+3.)
++		width=maxf(width,price.get_combined_minimum_size().x+8.)
++	var line_h:float=font.get_height(font_size) if font!=null else 22.
++	var text_h:float=maxf(line_h,float(b.text.split("\n").size())*line_h)
++	var min_height:float=maxf(target,art_h+text_h+fee_h+10.)
++	if not pictured and b.icon!=null:
++		b.expand_icon=true;b.add_theme_constant_override("icon_max_width",maxi(24,floori(target*.45)))
++		width=maxf(width,108.)
++	var wanted:=Vector2(maxf(target,width),ceilf(min_height))
++	if b.custom_minimum_size!=wanted:b.custom_minimum_size=wanted
++	b.set_meta("r301_last_min",wanted)
++	b.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
++	if pictured:
++		portrait.set_anchors_preset(Control.PRESET_CENTER_TOP);portrait.offset_left=-art_h*.5;portrait.offset_right=art_h*.5
++		portrait.offset_top=2.;portrait.offset_bottom=art_h+2.;portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE
++	for state:String in ["normal","hover","pressed","disabled"]:
++		var prior:StyleBox=b.get_theme_stylebox(state)
++		if prior==null:continue
++		var st:StyleBox=prior.duplicate()
++		# Keep actual enabled/disabled/active state colors and command skin.
++		st.content_margin_left=4.;st.content_margin_right=4.
++		st.content_margin_top=art_h+3. if pictured else 4.
++		st.content_margin_bottom=fee_h+2. if priced else 4.
++		b.add_theme_stylebox_override(state,st)
++	if priced:price.offset_top=-fee_h-1.;price.offset_bottom=-1.
++
++func _r301_prepare_touch(v,target:float):
++	for node in v.compact_action_grid.get_children():
++		if node is Button:_r301_style_action(node,target)
++	# Other actual contextual tabs/target/cancel controls retain their
++	# real current action semantics and text; increase physical hit only.
++	for group in [v.compact_grid_target_row,v.compact_grid_tabs]:
++		if not is_instance_valid(group):continue
++		for b in group.find_children("*","Button",true,false):
++			var want:=Vector2(maxf(b.custom_minimum_size.x,target),maxf(b.custom_minimum_size.y,target))
++			if b.custom_minimum_size!=want:b.custom_minimum_size=want
++	for b:Button in _r301_buttons(v):
++		var id:int=b.get_instance_id()
++		if not r301_original_action_signals.has(id):r301_original_action_signals[id]=b.pressed.get_connections().duplicate()
++
++func reflow(v):
++	if busy or not active(v):return
++	# No layout mutation under active physical pointer/box/pinch/GUI press.
++	if _r126_actual_command_held(v) and touch_min>0.:
++		root.set_meta("r126_layout_held_for_actual_button",true);return
++	var safe:Rect2=_safe(v)
++	if not safe.has_area():return
++	var target:float=minf(ceilf(maxf(54.,44./cached_css_scale)),floorf(minf(safe.size.x,safe.size.y)))
++	_r301_prepare_touch(v,target)
++	super.reflow(v)
++
++func receipt(v)->Dictionary:
++	if not active(v) or not r301_layout_ready:return {"schema":"vc-r301-six-native-field-hud/1","actual_mounted":false}
++	var safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
++	var rows:Array=[]
++	var geometry_ok:=true;var signals_ok:=true;var visible_art:=0
++	for b:Button in _r301_buttons(v):
++		if not b.is_visible_in_tree():continue
++		var rect:Rect2=b.get_global_rect();var clip:Rect2=rect.intersection(safe)
++		var parent:Node=b.get_parent()
++		while is_instance_valid(parent):
++			if parent is Control and parent.clip_contents:clip=clip.intersection(parent.get_global_rect())
++			parent=parent.get_parent()
++		var physical:Vector2=clip.size*cached_css_scale
++		var target_ok:bool=safe.encloses(rect) and minf(physical.x,physical.y)>=44.-.01
++		geometry_ok=geometry_ok and target_ok
++		var sig_same:bool=r301_original_action_signals.has(b.get_instance_id()) and r301_original_action_signals[b.get_instance_id()]==b.pressed.get_connections()
++		signals_ok=signals_ok and sig_same
++		var p:=b.get_node_or_null("ArtPortrait") as TextureRect
++		var tex:Texture2D=p.texture if p!=null and p.visible else b.icon
++		if tex!=null:visible_art+=1
++		rows.append({"name":String(b.name),"text":b.text,"actual_rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"actual_css_hit_size":[physical.x,physical.y] if cached_css_measured else [],"actual_logical_hit_size":[clip.size.x,clip.size.y],"actual_44css_target_verified":cached_css_measured and target_ok,"actual_inside_safe":safe.encloses(rect),"actual_enabled":not b.disabled,"actual_native_pressed_signals_unchanged":sig_same,"actual_icon_source":tex.resource_path if tex!=null else "","actual_icon_size":[tex.get_width(),tex.get_height()] if tex!=null else []})
++	return {"schema":"vc-r301-six-native-field-hud/1","actual_mounted":true,"actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"actual_css_measurement":cached_css_measured,"actual_css_scale":cached_css_scale if cached_css_measured else null,"actual_all_visible_44css_targets":cached_css_measured and geometry_ok,"actual_geometry_hold":root.get_meta("r70_hud_geometry_hold",true) or not geometry_ok,"actual_all_native_pressed_signals_unchanged":signals_ok,"actual_visible_icon_buttons":visible_art,"actual_native_buttons":rows,"actual_original_command_grid":commands==v.r102_command,"actual_original_minimap":map==v.map_panel,"actual_original_pause":pause==v.pause_ui.open_button,"actual_city_actions_remain_native":v.grand_controls.compact_grid_mode and v.grand_controls.buttons.all(func(b):return b.get_parent()==v.compact_action_grid),"actual_instrument_skin":r126_field_skin_receipt(),"actual_raster_verified":false,"phone_verified":false}
+--- /dev/null
++++ b/frontier_r301_six_field_skin.gd
+@@ -0,0 +1,19 @@
++extends "res://frontier_r126_native_field_skin.gd"
++## Actual R191 native field instrument rail. Six exposes the existing
++## worker cap as well as idle/queued counts, not a second economy UI.
++func update_roster(v):
++	if not is_instance_valid(roster) or v.sim==null or v.seat<0 or v.seat>=v.sim.players.size():return
++	var g=v.sim
++	var workers:int=g.worker_population(v.seat)
++	var cap_workers:int=g.worker_cap(v.seat)
++	var idle:=0;var troops:=0;var queued:=0
++	for id:int in g.players[v.seat].worker_ids:
++		if g.people.has(id) and g.people[id].hp>0. and g.people[id].mode=="idle":idle+=1
++	for id:int in g.players[v.seat].troop_ids:
++		if g.people.has(id) and g.people[id].hp>0.:troops+=1
++	for site:Dictionary in g.sites:
++		if site.owner==v.seat:queued+=site.queue.size()
++	var cap:int=g.troop_cap(v.seat)
++	var label:String="村%d/%d 閒%d  軍%d/%d"%[workers,cap_workers,idle,troops+queued,cap]
++	if roster.text!=label:roster.text=label
++	roster_values={"actual_worker_count":workers,"actual_worker_cap":cap_workers,"actual_idle_worker_count":idle,"actual_living_troops":troops,"actual_paid_queued_troops":queued,"actual_used_troop_capacity":troops+queued,"actual_native_troop_cap":cap}

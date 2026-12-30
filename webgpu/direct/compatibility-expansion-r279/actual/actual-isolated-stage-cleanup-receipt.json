@@ -1,0 +1,17 @@
+{
+  "schema": "vc-r279-completed-reproducible-isolated-stage-cleanup/1",
+  "verified_full_file_count": 3522,
+  "exact_actual_stage_ledger_sha256": "3ceaeef772d997148eb377d31da80dc16f46f127ca51b635450a9581b387688b",
+  "actual_native_receipt_sha256": "0be32742d518b76dfab2a83a89195ef14f392db6cec16d48327955c01813c550",
+  "source_original_project": "vc-r276-integrated-private-source/project",
+  "single_changed_source": {
+    "frontier_r78_native_detailed_keep.gd": [
+      "742d6a513bcea9cb2cdd08783cd62bcfd6860ac74646d5d5dc57793b484d7cd3",
+      "0f9a80c37089c6f2646e050a2c121b89d91e3cd3db6efe59fedda3ce522c72c7"
+    ]
+  },
+  "only_generated_duplicate_readonly_stage_removed": true,
+  "original_source_git_remote_untouched": true,
+  "stage_recipe_preserved": true,
+  "actual_free_reclaimed": 29700096
+}

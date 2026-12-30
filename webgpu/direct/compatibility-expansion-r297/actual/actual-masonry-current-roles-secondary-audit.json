@@ -1,0 +1,91 @@
+{
+  "actual_current_forecourt_qualified": true,
+  "actual_current_native_scope": {
+    "actual_2k_role_triangles_sum": 16468,
+    "native_r263": {
+      "actual_current_bound": true,
+      "actual_existing_diffuse_reused": true,
+      "actual_raster": false,
+      "actual_requested": true,
+      "actual_roles": [
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "normal_pixels": 2048,
+          "role": "stone_l1",
+          "same_original_mesh_pose_layers_shadows": true,
+          "triangles": 7232
+        },
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "normal_pixels": 2048,
+          "role": "curtain_wall",
+          "same_original_mesh_pose_layers_shadows": true,
+          "triangles": 400
+        },
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "normal_pixels": 2048,
+          "role": "curtain_cap",
+          "same_original_mesh_pose_layers_shadows": true,
+          "triangles": 2134
+        }
+      ],
+      "actual_source_aux_sha256": [
+        "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+        "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de"
+      ],
+      "error": "",
+      "phone_verified": false,
+      "prior_derived_aux_pixels": 1024,
+      "schema": "vc-r263-native-original-fort-masonry-private/1"
+    },
+    "native_r296": {
+      "actual_cobble_diffuse_normal_arm_pixels": [
+        2048,
+        2048,
+        2048
+      ],
+      "actual_dressed_donor_6702_triangles": 6702,
+      "actual_dressed_original_2k_diffuse_normal_arm": [
+        2048,
+        2048,
+        2048
+      ],
+      "actual_dressed_source_mesh_unchanged": true,
+      "actual_dressed_world_repeats": [
+        4.42188154637892,
+        0.884376309275783
+      ],
+      "actual_existing_court_bound": true,
+      "actual_existing_terrain_blend": true,
+      "actual_original_masonry_2k_slots": 3,
+      "actual_path_diffuse_normal_pixels": [
+        2048,
+        2048
+      ],
+      "actual_raster_verified": false,
+      "actual_same_curtain_material_slots": 2,
+      "actual_same_paving_mesh_pose": true,
+      "dressed_error": "",
+      "new_ground_or_query_geometry": false,
+      "reason": ""
+    }
+  },
+  "actual_current_pre_post_roles_verified": true,
+  "actual_frame_native_ticks": [
+    59,
+    88
+  ],
+  "actual_frame_not_pixel_role_mask": true,
+  "actual_frame_same_projection": true,
+  "original_browser_receipt_sha256": "def69645a246305d637127a44bec9f58b9cdbe6b99efbc842a32cacd3f949d6c",
+  "original_gate_failure_reason": "predeclared expected original 1 slot / no curtain, but actual native receipt reports 3 slots / 2 curtain materials",
+  "original_gate_not_changed": true,
+  "original_predeclared_masonry_gate_qualified": false,
+  "phone_verified": false,
+  "public": false,
+  "schema": "vc-r297-actual-masonry-roles-secondary-audit/1"
+}

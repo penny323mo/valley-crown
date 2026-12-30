@@ -1,0 +1,174 @@
+{
+  "schema": "vc-r301-six-native-field-hud-source-only/1",
+  "base_actual_r294_import_receipt_sha256": "97874b234a436e5bd4def83e13eadc613378664ec658cd13fe32acae89bf673f",
+  "licensed_existing_portrait_assets": [
+    {
+      "role": "villager",
+      "path": "ui/portraits/r93/villager.png",
+      "sha256": "e8e3df4b51be0e3c61ceb0531d1153ce2527a4aa3a5b389928cc72cd64beee45",
+      "actual_decoded_pixels": [
+        512,
+        512
+      ],
+      "actual_encoding": "PNG",
+      "source_existing_rendered_role_portrait": true
+    },
+    {
+      "role": "archer",
+      "path": "ui/portraits/r93/archer.png",
+      "sha256": "3e1bb84b89ec9b2cd4ba4f0bf3c63cd56516b7a6988aa59b706b13477d769afe",
+      "actual_decoded_pixels": [
+        512,
+        512
+      ],
+      "actual_encoding": "PNG",
+      "source_existing_rendered_role_portrait": true
+    },
+    {
+      "role": "barracks",
+      "path": "ui/portraits/r104/barracks.png",
+      "sha256": "bcf6ef672dfc29720e538027de8d15d8d030a37fb1eaf65a3c02728cb7abbd30",
+      "actual_decoded_pixels": [
+        512,
+        512
+      ],
+      "actual_encoding": "PNG",
+      "source_existing_rendered_role_portrait": true
+    },
+    {
+      "role": "stable",
+      "path": "ui/portraits/r104/stable.png",
+      "sha256": "4049070117a066b0984ab0c7bad5e93be7f6c77fd9e66d65cced2ebef0b20aec",
+      "actual_decoded_pixels": [
+        512,
+        512
+      ],
+      "actual_encoding": "PNG",
+      "source_existing_rendered_role_portrait": true
+    },
+    {
+      "role": "house",
+      "path": "ui/portraits/r104/house.png",
+      "sha256": "bce446013e6eb3ffff9e4787e799138b77425c45df3684b3dadee63145d8d8ac",
+      "actual_decoded_pixels": [
+        512,
+        512
+      ],
+      "actual_encoding": "PNG",
+      "source_existing_rendered_role_portrait": true
+    },
+    {
+      "role": "farm",
+      "path": "ui/portraits/r104/farm.png",
+      "sha256": "0bc6925311eb01849d3a4375a9de00d0553ee8aa83f0d576c29483356687b2df",
+      "actual_decoded_pixels": [
+        512,
+        512
+      ],
+      "actual_encoding": "PNG",
+      "source_existing_rendered_role_portrait": true
+    },
+    {
+      "role": "storehouse",
+      "path": "ui/portraits/r104/storehouse.png",
+      "sha256": "b4e55a9b8a33b03e694c0e9b50afbdbcc5960adca3fd0d9cc346eaf21fc05691",
+      "actual_decoded_pixels": [
+        512,
+        512
+      ],
+      "actual_encoding": "PNG",
+      "source_existing_rendered_role_portrait": true
+    },
+    {
+      "path": "ui/folios/command-folio-atlas.png",
+      "sha256": "4b5e57d0584af538dbd26ca7be43ce36c767a9ff7bde8694244b3f79949f785e",
+      "actual_decoded_pixels": [
+        512,
+        512
+      ]
+    },
+    {
+      "source_credit_file": "ui/portraits/r93/SOURCE-CREDITS.md",
+      "sha256": "86769c33ddb9a3ad5bef28c7c0d4e1cec9d3f732e10b3393ce1619994b416a28"
+    },
+    {
+      "source_credit_file": "ui/portraits/r104/SOURCE-CREDITS.md",
+      "sha256": "92dc76b71de3bcaab8dd15bb4937f43cf044f7ca4e9e56c2f020a42edb7fe5a6"
+    }
+  ],
+  "unchanged_native_source_dependencies": {
+    "frontier_r70_native_battle_hud_layout.gd": "b4b813151848f222586f3ad8ee34fca07f50007fb4c55f26bb9f83568749b207",
+    "frontier_r126_native_field_skin.gd": "fdd19b8dbd01d762395afb4d1e24fc19049027da8cc5d17461ab932e1aa2b833",
+    "frontier_grand_controls.gd": "1b4e2c7f6a012e4ec2262b733b35bfec0a9d5c6e04d51761d8a3b525dabb27cf",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+    "frontier_v7_field_command_hud.gd": "7d2e7d49c45d223f4cc7276103a005bf6d3005a5dc1eea2d6af232e61b4b0ae6",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb"
+  },
+  "actual_source_files": {
+    "frontier_r46_parallel_fronts_view.gd": {
+      "base_sha256": "b8bcc065dd95cd7387d2e89a31fe0497c559802b7ccca2210f8a330d46f262e7",
+      "candidate_sha256": "71355969a565f5e02d4b811f493f4c60593e6984354feccfc71b7921798dca96"
+    },
+    "frontier_r301_six_native_hud.gd": {
+      "base_sha256": null,
+      "candidate_sha256": "a12faf714b2398c6b3e36774a883a249d32b7be0972386a2c8f45b80725283d9"
+    },
+    "frontier_r301_six_field_skin.gd": {
+      "base_sha256": null,
+      "candidate_sha256": "7bde0dd82158f00160385fa38c667dc0efba706e396a4ca774a9f1bce666a8a8"
+    }
+  },
+  "candidate_source_ledger_sha256": "6c2911df538dce7b56edbf6f1a598ac6d582d461c119382a6ba59fe3eb8a69de",
+  "candidate_full_ledger_sha256": "141d2b307d5e124a7c151729879ea2734401c758467c190b364f2fa321f0f57f",
+  "source_patch_sha256": "97f69107787ecaa5129a0ee2be55dc706b6ee9db99760d3aa152dd6b98d2d307",
+  "source_before": 2630,
+  "source_candidate": 2632,
+  "unchanged_import_entries": 806,
+  "exact_forward_inverse": true,
+  "math_only_touch_target_examples": [
+    {
+      "assumed_css_scale": 0.4,
+      "derived_logical_touch_target": 110,
+      "calculated_minimum_css_touch": 44.0,
+      "actual_browser_measurement": false
+    },
+    {
+      "assumed_css_scale": 0.5,
+      "derived_logical_touch_target": 88,
+      "calculated_minimum_css_touch": 44.0,
+      "actual_browser_measurement": false
+    },
+    {
+      "assumed_css_scale": 0.6,
+      "derived_logical_touch_target": 74,
+      "calculated_minimum_css_touch": 44.4,
+      "actual_browser_measurement": false
+    },
+    {
+      "assumed_css_scale": 0.75,
+      "derived_logical_touch_target": 59,
+      "calculated_minimum_css_touch": 44.25,
+      "actual_browser_measurement": false
+    },
+    {
+      "assumed_css_scale": 1.0,
+      "derived_logical_touch_target": 54,
+      "calculated_minimum_css_touch": 54.0,
+      "actual_browser_measurement": false
+    },
+    {
+      "assumed_css_scale": 1.25,
+      "derived_logical_touch_target": 54,
+      "calculated_minimum_css_touch": 67.5,
+      "actual_browser_measurement": false
+    }
+  ],
+  "actual_native_buttons_and_signal_identity_intended": true,
+  "actual_core_rules_or_input_handling_changed": false,
+  "actual_import": false,
+  "actual_runtime": false,
+  "actual_browser": false,
+  "actual_raster": false,
+  "actual_phone": false,
+  "actual_push": false
+}

@@ -1,0 +1,65 @@
+# R286: physically dressed stone coping on each original merlon, and individual
+# bevelled deck paving surrounding the retained authentic central stair turret.
+# All dimensions in the proven donor's own local units; no outer envelope change.
+func _r286_ring_point(radius:float,angle:float,y:float)->Vector3:
+	return Vector3(cos(angle)*radius,y,sin(angle)*radius)
+
+func _r286_quad(tool:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,d:Vector3,outward:Vector3):
+	var n:Vector3=(c-a).cross(b-a).normalized()
+	var points:Array[Vector3]=[a,b,c,a,c,d]
+	if n.dot(outward)<0.:
+		n=-n
+		points=[a,c,b,a,d,c]
+	for p:Vector3 in points:
+		tool.set_normal(n)
+		# Geometry UV is finite and coherent in donor units; actual shared stone
+		# material uses exactly the same world triplanar field on every surface.
+		tool.set_uv(Vector2(p.x,p.z)*.08 if absf(n.y)>.7 else Vector2(atan2(p.z,p.x)*3.,p.y)*.08)
+		tool.add_vertex(p)
+
+func _r286_wedge(tool:SurfaceTool,inner:float,outer:float,angle:float,half:float,y0:float,y1:float,bevel:float):
+	# Four perimeter points; two side courses and a chamfered inset top.
+	var top_half:float=half-bevel/outer
+	var bottom:Array[Vector3]=[_r286_ring_point(inner,angle-half,y0),_r286_ring_point(outer,angle-half,y0),_r286_ring_point(outer,angle+half,y0),_r286_ring_point(inner,angle+half,y0)]
+	var shoulder:Array[Vector3]=[_r286_ring_point(inner,angle-half,y1-bevel),_r286_ring_point(outer,angle-half,y1-bevel),_r286_ring_point(outer,angle+half,y1-bevel),_r286_ring_point(inner,angle+half,y1-bevel)]
+	var top:Array[Vector3]=[_r286_ring_point(inner+bevel,angle-top_half,y1),_r286_ring_point(outer-bevel,angle-top_half,y1),_r286_ring_point(outer-bevel,angle+top_half,y1),_r286_ring_point(inner+bevel,angle+top_half,y1)]
+	var centroid:Vector3=_r286_ring_point((inner+outer)*.5,angle,y0)
+	for i:int in range(4):
+		var j:int=(i+1)%4
+		var out:=Vector3((bottom[i].x+bottom[j].x)*.5-centroid.x,0.,(bottom[i].z+bottom[j].z)*.5-centroid.z)
+		_r286_quad(tool,bottom[i],bottom[j],shoulder[j],shoulder[i],out)
+		_r286_quad(tool,shoulder[i],shoulder[j],top[j],top[i],out+Vector3.UP)
+	_r286_quad(tool,top[0],top[1],top[2],top[3],Vector3.UP)
+	_r286_quad(tool,bottom[0],bottom[1],bottom[2],bottom[3],Vector3.DOWN)
+
+func _r286_build_crown(mesh:Mesh,stone:StandardMaterial3D)->ArrayMesh:
+	if stone==null or stone.albedo_texture==null or stone.normal_texture==null or stone.ao_texture==null:return null
+	var tool:=SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_material(stone)
+	# Original crown repeats every 45 degrees. At 13.045 source units the
+	# authentic merlon tops sit radially around 4.74-5.18; low crenel openings
+	# stay open. Copings overhang their underlying masonry by <.18 source units.
+	for i:int in range(8):
+		_r286_wedge(tool,4.58,5.34,TAU*i/8.,deg_to_rad(10.5),12.98,13.36,.11)
+	# Ring of individual radial paving blocks, above the original level 11.49
+	# slab, clear of the retained central stair (<1.65 radius) and parapet (>4.7).
+	for i:int in range(16):
+		_r286_wedge(tool,1.72,4.42,TAU*i/16.,deg_to_rad(10.65),11.485,11.71,.06)
+	tool.index()
+	var result:=tool.commit()
+	if result==null or result.get_surface_count()!=1 or Curtain.triangle_count(result)!=480:return null
+	var old:=mesh.get_aabb()
+	for p:Vector3 in _corners(result.get_aabb()):
+		if not old.has_point(p):return null
+	return result
+
+func _r286_crown_readback(v)->Dictionary:
+	var count:=0
+	if r278_safe and is_instance_valid(r278_holder) and r278_holder.is_visible_in_tree() and _r278_current_safe(v):
+		for part:MeshInstance3D in r278_parts:
+			var crown:=part.get_node_or_null("R286DressedStoneCrown") as MeshInstance3D
+			if crown==null or not crown.is_visible_in_tree() or crown.mesh!=r286_crown_mesh or crown.transform!=Transform3D.IDENTITY or crown.layers!=original_layers:continue
+			var m:=crown.get_active_material(0) as StandardMaterial3D
+			if m!=null and m.albedo_texture==v.r70_native_hd.textures.get("fort_wall_diff") and m.normal_texture==r263_textures.normal and m.ao_texture==r263_textures.arm and m.roughness_texture==m.ao_texture and Curtain.triangle_count(crown.mesh)==480:count+=1
+	return {"schema":"vc-r286-dressed-stone-crown-private/1","actual_current_crown_count":count,"actual_new_geometry_triangles":count*480,"actual_original_donor_preserved":count==2,"actual_raster_verified":false}

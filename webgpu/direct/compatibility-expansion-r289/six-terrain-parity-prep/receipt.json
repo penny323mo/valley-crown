@@ -1,0 +1,120 @@
+{
+  "schema": "vc-r289-six-native-terrain-parity-source-only/1",
+  "base_r284_import_receipt_sha256": "cb2953d6898bc795345234fade44e390999319f7be6b00de986743de52a07099",
+  "r286_actual_low_res_ground_admission_failure": "authored axial static mask / primary paths unavailable",
+  "actual_source_assets": [
+    {
+      "path": "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin",
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "bytes": 4766204,
+      "actual_decoded_size": [
+        2048,
+        2048
+      ],
+      "actual_encoding": "JPEG",
+      "source_license": "CC0"
+    },
+    {
+      "path": "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin",
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "bytes": 2788295,
+      "actual_decoded_size": [
+        2048,
+        2048
+      ],
+      "actual_encoding": "JPEG",
+      "source_license": "CC0"
+    },
+    {
+      "path": "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin",
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "bytes": 6047262,
+      "actual_decoded_size": [
+        2048,
+        2048
+      ],
+      "actual_encoding": "JPEG",
+      "source_license": "CC0"
+    },
+    {
+      "path": "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin",
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "bytes": 2506245,
+      "actual_decoded_size": [
+        2048,
+        2048
+      ],
+      "actual_encoding": "JPEG",
+      "source_license": "CC0"
+    }
+  ],
+  "actual_source_manifest_static_checks": [
+    {
+      "manifest": "candidate-layout-balanced-r102.json",
+      "sha256": "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2",
+      "identity": "v102_parallel_fronts_equal_neutral_geometry_v1",
+      "actual_source_home_stocks": 60,
+      "actual_source_neutral_stocks": 49,
+      "actual_source_stock_disjoint_cells": 1267,
+      "actual_source_primary_routes": 18,
+      "actual_source_primary_segments": 1086,
+      "actual_source_artery_union_cells": 2845,
+      "all_source_routes_native_adjacent_clear_width1": true
+    },
+    {
+      "manifest": "candidate-layout-balanced-r218.json",
+      "sha256": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+      "identity": "v218_parallel_fronts_equal_service_geometry_v1",
+      "actual_source_home_stocks": 60,
+      "actual_source_neutral_stocks": 49,
+      "actual_source_stock_disjoint_cells": 1267,
+      "actual_source_primary_routes": 18,
+      "actual_source_primary_segments": 1086,
+      "actual_source_artery_union_cells": 2845,
+      "all_source_routes_native_adjacent_clear_width1": true
+    }
+  ],
+  "source_paths_changed": {
+    "frontier_r142_six_ground_atlas.gd": {
+      "base_sha256": "7a18f533ce7970c72a4e516d912b1708d760d8bae0d290559df4c0fe79593070",
+      "candidate_sha256": "7ca23a3b3aaf825395e32ffe4fbd9fc9161e52f96c1d3d37e09b9702fe7c113c"
+    },
+    "frontier_r142_six_ground.gdshader": {
+      "base_sha256": "574ac23e34ca4a5799110ae652bdd2725b914ca2f2d607a83fc31b2e489f4018",
+      "candidate_sha256": "8e6f01e6fbfd886de23a90ad63b281a5027c162ee834db02073e5fa9aa75ca4b"
+    },
+    "frontier_r142_six_materials.gd": {
+      "base_sha256": "928243b31afd1e0e426dae9c4cab0a60a30069d326d0bbea67e725791fc15a3e",
+      "candidate_sha256": "4c1cb7c65ad818245f94210a192d03c093377eb1d2904dd4cd479dd977da9833"
+    }
+  },
+  "source_count": 2626,
+  "unchanged_import_count": 806,
+  "candidate_source_ledger_sha256": "cbfaac17fb5a401022368be538a4d1f12dfec1a062a30ce066799ae121e49556",
+  "candidate_full_ledger_sha256": "7b187b62ba1cba4d489555605d1a347ac2c42277c08ef431ed479ff351e99093",
+  "patch_sha256": "a32ac031ef305074d599acbde135ae60c4d18b03662f9be44a894c62cc5f0113",
+  "exact_forward_inverse": true,
+  "native_world_axial_authority_changed": false,
+  "canonical_axial_legal_mask_resolution": [
+    337,
+    337
+  ],
+  "candidate_world_road_mask_resolution": [
+    674,
+    674
+  ],
+  "candidate_world_texel_m": 0.425,
+  "candidate_road_mask_gpu_bytes_rg8": 908552,
+  "matched_source_texture_uv_repeat_per_m": [
+    0.32,
+    0.41
+  ],
+  "private_six_shader_photo_derivative_factor_before": 1.65,
+  "candidate_photo_derivative_factor": 1.18,
+  "real_2k_roughness_source_found": false,
+  "roughness_unchanged": true,
+  "actual_import": false,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "actual_push": false
+}

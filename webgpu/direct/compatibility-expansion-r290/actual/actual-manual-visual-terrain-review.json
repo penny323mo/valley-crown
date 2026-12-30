@@ -1,0 +1,22 @@
+{
+  "actual_browser_receipt_sha256": "fa532fe7ee87957cfbc790d942b8ae7e1a7b719de3c2e5e9cfe08360bd706870",
+  "actual_comparison_receipt_sha256": "08ba4d8d8851206e0964a423bd2935cddeebaa009444d7ba6c13d49746fb198d",
+  "actual_current_screenshot_sha256": "446f79d9908277d17c6c4b11f24f110da2f64adc63117064cb682e4e56128fb4",
+  "actual_physical_gameplay_move_verified": false,
+  "actual_same_native_ground_projection_1280x720": true,
+  "actual_stable_idle_spear_touch_inconclusive_due_to_compact_age": true,
+  "actual_terrain_bracket_qualified": true,
+  "findings": [
+    "Exact same native ground projection; previously smooth blurry olive grass and visible checker-like road transitions replaced by genuine high-frequency green grass detail and natural subtle dirt trail blend, no moving units or UI in ground-road crop except sliver of fixed castle ground edge at left.",
+    "Castle still surrounded by obvious jagged tan polygon; three small trees remain jagged/dark, HUD bulky and full product quality not achieved.",
+    "Ground image remains actual 1280\u00d7720 native current browser compositor, not rescaled or enhanced. Source roughness map still not bound."
+  ],
+  "manual_actual_before_after_original_ground_crop_inspected": true,
+  "manual_actual_full_raster_inspected": true,
+  "manual_current_giant_foliage_observed": false,
+  "manual_full_product_quality_pass": false,
+  "manual_terrain_detail_visible_improvement": true,
+  "phone_verified": false,
+  "public": false,
+  "schema": "vc-r290-six-actual-terrain-manual-review/1"
+}

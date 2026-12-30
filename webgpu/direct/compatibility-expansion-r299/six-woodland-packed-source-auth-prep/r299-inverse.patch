@@ -1,0 +1,87 @@
+--- a/rebuild/frontier_r293_six_woodland.gd
++++ b/rebuild/frontier_r293_six_woodland.gd
+@@ -20,41 +20,6 @@
+ var r293_error:=""
+ var r293_source_hull:PackedVector2Array=PackedVector2Array()
+ 
+-# R299: Godot Web exports imported GLB as an exact PackedScene + remap,
+-# not an original GLB byte stream. Actual R294 packed audit pins include
+-# the four original imported material dependencies. Native still requires
+-# the original authored GLB SHA. No raw alias or new asset.
+-const R299_WEB_PACKED_AUTH:Array[Dictionary]=[
+-	{"path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard.glb.import","sha":"b4d83e8b2960cc14bc081328e15e82ae840cd034568de7c5864470ee24dc6306"},
+-	{"path":"res://.godot/imported/tevy-european-beech-lod2-standard.glb-ceecf4cc67f6faab70b01e17a67e06db.scn","sha":"93bb967c676c85450694c99b265ee5f2f0837e6659427901c8eeea1846775bd2"},
+-	{"path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_color_128.png.import","sha":"c879df62a113273dc5f1bc3a7d363c82212bbc00cc07ea6a21b86e90a1d0c26a"},
+-	{"path":"res://.godot/imported/tevy-european-beech-lod2-standard_beech_bark_color_128.png-316768b24708c3f44cbed058ca500902.ctex","sha":"1ee951cb19cde5b38359c18a16807577e2649b9d97d2a3fa64df7fbe8429c52e"},
+-	{"path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_normal_128.png.import","sha":"b4d6445ed3c47d3de07bd49ad507e79822d2ad6aa999ff074a2a610bdd8a822a"},
+-	{"path":"res://.godot/imported/tevy-european-beech-lod2-standard_beech_bark_normal_128.png-ac54c91b8468c79af4a96d69c7d4ec14.ctex","sha":"2421a9d6ab56aab7152d6d19f22402ac6665e8f31a624f0c2d35afeed5e7b2b6"},
+-	{"path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_color_512.png.import","sha":"24e51700f3dcd46eefc23aab17a004eb8ea5f25c4469f1e456196ac6b2ab6bcd"},
+-	{"path":"res://.godot/imported/tevy-european-beech-lod2-standard_beech_leaves_color_512.png-4a46f0a4c0b0226ac8a089929b6ee1fb.ctex","sha":"8c9dcb03d3097ff186f4522bd23996ddac1018b9de8018b44ee65e509fda9ddd"},
+-	{"path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_normal.png.import","sha":"186c799bd4378e9414c889191b45cb3c5e1e41ba90ecea449666ae24b3eb5ed9"},
+-	{"path":"res://.godot/imported/tevy-european-beech-lod2-standard_beech_leaves_normal.png-2c4f7c55eab347c3849a4bfbede57524.ctex","sha":"72226f64d891209c321ebe8d2cfbe800205c5445689ae4b9663538346d750af0"},
+-]
+-var r299_auth_index:int=0
+-var r299_verified_packed:Dictionary={}
+-var r299_native_raw_verified:=false
+-
+-func _r299_auth_source_step()->bool:
+-	# One authenticated file per staged frame; only exact packed paths.
+-	if not OS.has_feature("web"):
+-		r299_native_raw_verified=FileAccess.file_exists(TREES.beech.path) and FileAccess.get_sha256(TREES.beech.path)==TREES.beech.sha
+-		return r299_native_raw_verified
+-	if r299_auth_index>=R299_WEB_PACKED_AUTH.size():return false
+-	var pin:Dictionary=R299_WEB_PACKED_AUTH[r299_auth_index]
+-	if not FileAccess.file_exists(pin.path) or FileAccess.get_sha256(pin.path)!=pin.sha:return false
+-	r299_verified_packed[pin.path]=pin.sha
+-	r299_auth_index+=1
+-	return true
+-
+-func _r299_source_authenticated()->bool:
+-	return r299_verified_packed.size()==R299_WEB_PACKED_AUTH.size() if OS.has_feature("web") else r299_native_raw_verified
+-
+ func _r293_scope(v)->bool:
+ 	# Only existing alternate R218 native or its authorized private Web
+ 	# route. No general model/old six R102/4P/2P behavior change.
+@@ -75,7 +40,6 @@
+ 	for id:int in r293_bound.keys():_r293_restore(id)
+ 	r293_bound.clear();r293_rejected.clear();r293_model=0
+ 	r293_index=0;r293_stage="compressed";r293_ready=false;r293_error="";r293_source_hull.clear()
+-	r299_auth_index=0;r299_verified_packed.clear();r299_native_raw_verified=false
+ 	super.reset()
+ 
+ func _r293_hold(message:String):
+@@ -91,16 +55,9 @@
+ 	if started<0:return false
+ 	var ok:=true
+ 	var label:String=r293_stage
+-	if r293_stage=="species_auth":
+-		label="species_auth:"+R299_WEB_PACKED_AUTH[r299_auth_index].path if OS.has_feature("web") and r299_auth_index<R299_WEB_PACKED_AUTH.size() else "species_auth:native_raw"
+-		ok=_r299_auth_source_step()
+-		if ok and _r299_source_authenticated():r293_stage="species"
+-	elif r293_stage=="species":
+-		ok=_r299_source_authenticated() and _r113_load_one_species("beech")
+-		if not ok:label="species_material:"+forest_error
+-		if ok:
+-			ok=_r293_prepare_source_hull()
+-			if not ok:label="species_source_hull"
++	if r293_stage=="species":
++		ok=FileAccess.get_sha256(TREES.beech.path)==TREES.beech.sha and _r113_load_one_species("beech")
++		if ok:ok=_r293_prepare_source_hull()
+ 		if ok:r293_ready=true
+ 	else:
+ 		var item:String=R293_LOAD_ORDER[r293_index]
+@@ -143,7 +100,7 @@
+ 					elif item=="bark":bark_textures["beech"]=tex
+ 					else:r208_bark_normals["beech"]=tex
+ 					forest_load_raw.clear();r293_index+=1
+-					r293_stage="species_auth" if r293_index==R293_LOAD_ORDER.size() else "compressed"
++					r293_stage="species" if r293_index==R293_LOAD_ORDER.size() else "compressed"
+ 			_:ok=false
+ 	_r113_record_work(v,"six_beech:"+label,started,ok)
+ 	if not ok:_r293_hold("exact existing beech source held "+label)
+@@ -298,4 +255,4 @@
+ 			for role:Dictionary in roles:total+=int(role.triangles)
+ 			if roles.size()==9 and total==17124 and roles.all(func(r):return r.actual_albedo_bound):
+ 				rows.append({"stock":id,"actual_source_mesh_parts":roles,"actual_triangles":total,"actual_tree_count":3,"actual_grove_height":row.height,"old_grove_height":row.old_height,"native_resource_mesh_and_query_retained":true})
+-	return {"schema":R293_PROFILE,"actual_current_groves":rows,"max_current_groves":R293_MAX_GROVES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb") if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}
++	return {"schema":R293_PROFILE,"actual_current_groves":rows,"max_current_groves":R293_MAX_GROVES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}

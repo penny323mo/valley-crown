@@ -1,0 +1,62 @@
+--- a/rebuild/frontier_r46_parallel_fronts_view.gd
++++ b/rebuild/frontier_r46_parallel_fronts_view.gd
+@@ -106,6 +106,59 @@
+ 		add_child(web_readback_timer)
+ 		web_readback_timer.start()
+ 
++# R289: compact observation of the genuine current native actor anchor, after
++# the normal render refresh. No input injection/authority or stale retarget.
++# R286 aimed at a worker's old position 5 native ticks before the touch.
++var r289_aim_last_ms:int=-1000
++var r289_aim_last_model:int=0
++var r289_aim_previous:Dictionary={}
++var r289_aim_sequence:int=0
++func _r289_current_aim_ready()->bool:
++	return OS.has_feature("web") and ParallelScope.Model.r272_web_requested() and r272_web_route_gate_valid(false) and not title_active and not transition_pending and not match_paused and not orientation_suspended and debrief==null and not match_menu_open() and not expanded_map_open() and not staff_overview and sim.winner<0 and is_processing() and is_processing_unhandled_input() and not get_viewport().gui_disable_input and is_instance_valid(camera)
++
++func _process(delta:float):
++	super._process(delta)
++	if not _r289_current_aim_ready():
++		if r289_aim_last_model!=0:
++			r289_aim_last_model=0;r289_aim_previous.clear()
++			JavaScriptBridge.eval("window.ValleyCrownR289CurrentAim=null",true)
++		return
++	var now:int=Time.get_ticks_msec()
++	if now-r289_aim_last_ms<100:return
++	r289_aim_last_ms=now
++	var model:int=sim.get_instance_id()
++	if model!=r289_aim_last_model:r289_aim_previous.clear()
++	r289_aim_last_model=model
++	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
++	var vp:Rect2=get_viewport().get_visible_rect()
++	var exclusions:Array=[]
++	for node:Node in find_children("*","Control",true,false):
++		var ui:=node as Control
++		if not is_instance_valid(ui) or not ui.is_visible_in_tree() or (ui.mouse_filter!=Control.MOUSE_FILTER_STOP and not ui is Button):continue
++		var clip:Rect2=ui.get_global_rect().intersection(vp)
++		if clip.has_area():exclusions.append(clip)
++	var rows:Array=[]
++	var next:Dictionary={}
++	for id:int in sim.people:
++		var actor:Dictionary=sim._actor(seat,id)
++		if actor.is_empty() or not units.has(id) or not is_instance_valid(units[id]) or not units[id].is_visible_in_tree() or not visible_now(actor.pos) or not sim._visible(seat,actor.pos):continue
++		var anchor:Vector3=units[id].position+Vector3.UP*.52
++		if camera.is_position_behind(anchor):continue
++		var pt:Vector2=camera.unproject_position(anchor)
++		if not vp.has_point(pt) or exclusions.any(func(r):return r.has_point(pt)):continue
++		if preview_worker_tap_direct_id(pt)!=id or not preview_worker_tap_clear_ground(pt):continue
++		var prior:Dictionary=r289_aim_previous.get(id,{})
++		var still:bool=not prior.is_empty() and prior.tick<sim.ticks and prior.point.distance_to(pt)<.5
++		# True only for consecutive samples across different simulation ticks;
++		# not a forecast that the actor will stay here.
++		next[id]={"tick":sim.ticks,"point":pt}
++		rows.append({"id":id,"kind":actor.kind,"mode":actor.mode,"cargo":actor.cargo,"cell":[actor.pos.x,actor.pos.y],"point":[pt.x,pt.y],"stationary_across_ticks":still,"native_classifier_direct_id":id})
++	r289_aim_previous=next
++	r289_aim_sequence+=1
++	# Tiny separate readback, no terrain/fog bitmap or hidden opponent data.
++	var observation:Dictionary={"schema":"vc-r289-native-current-touch-aim/1","sequence":r289_aim_sequence,"model":str(model),"route_epoch":router.r122_route_epoch,"tick":sim.ticks,"native_ms":now,"viewport":[vp.position.x,vp.position.y,vp.size.x,vp.size.y],"picked":picked_units(),"pending":pending,"rows":rows}
++	JavaScriptBridge.eval("window.ValleyCrownR289CurrentAim=Object.assign("+JSON.stringify(observation)+",{published_browser_ms:performance.now()})",true)
++
+ # Only explicit direct native scene test, never the common router row,
+ # Web, saved session, URL or public route table.
+ func _r218_direct_variant()->bool:

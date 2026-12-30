@@ -1,0 +1,219 @@
+{
+  "schema": "vc-r296-six-native-masonry-forecourt-source-only/1",
+  "base_actual_r287_import_receipt_sha256": "493754de22ba150e0be75f7488c9f5363e7eaaf5ead0afa8aafa356fab1846e6",
+  "actual_original_assets": [
+    {
+      "path": "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin",
+      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_codec": "JPEG",
+      "license": "CC0 source original"
+    },
+    {
+      "path": "art/native-r70-hd/modular_fort_01_wall_nor_gl_2k.jpg.bin",
+      "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_codec": "JPEG",
+      "license": "CC0 source original"
+    },
+    {
+      "path": "art/native-r70-hd/modular_fort_01_wall_arm_2k.jpg.bin",
+      "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_codec": "JPEG",
+      "license": "CC0 source original"
+    },
+    {
+      "path": "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin",
+      "sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_codec": "JPEG",
+      "license": "CC0 source original"
+    },
+    {
+      "path": "art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin",
+      "sha256": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_codec": "JPEG",
+      "license": "CC0 source original"
+    },
+    {
+      "path": "art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin",
+      "sha256": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_codec": "JPEG",
+      "license": "CC0 source original"
+    },
+    {
+      "path": "art/native-r106-cobblestone/cobblestone_floor_001_diff_2k.jpg.bin",
+      "sha256": "cb290db525b86cb9ce398fc42b5547ee79943b68fa2e35c9cf2c4ad3abd3f3bc",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_codec": "JPEG",
+      "license": "CC0 source original"
+    },
+    {
+      "path": "art/native-r106-cobblestone/cobblestone_floor_001_nor_gl_2k.jpg.bin",
+      "sha256": "f4a33714608a5ebf0895084a3821d64619f3e565f8840716177cd5be9655f50b",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_codec": "JPEG",
+      "license": "CC0 source original"
+    },
+    {
+      "path": "art/native-r106-cobblestone/cobblestone_floor_001_arm_2k.jpg.bin",
+      "sha256": "933b01765a5eb4851ce00eec7d657e005a89a0e5d45ab562cac999f36b16875a",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_codec": "JPEG",
+      "license": "CC0 source original"
+    },
+    {
+      "path": "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin",
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_codec": "JPEG",
+      "license": "CC0 source original"
+    },
+    {
+      "path": "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin",
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_codec": "JPEG",
+      "license": "CC0 source original"
+    },
+    {
+      "path": "art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+      "sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+      "actual_GLTF_role_triangles": {
+        "dark_l1": 1260,
+        "dressed_l1": 6702,
+        "iron_l1": 84,
+        "lead_l1": 94,
+        "stone_l1": 7232,
+        "wood_l1": 228
+      },
+      "license": "CC0 Tevy original"
+    }
+  ],
+  "actual_source_optional_curtain_static_fit": {
+    "actual_source_projected_triangle_static_cases": [
+      {
+        "glTF_local_z_sign": 1,
+        "seat_heading_class": 0,
+        "actual_source_triangles": 2534,
+        "source_material_role_counts": {
+          "modular_fort_01_wall_1": 400,
+          "modular_fort_01_trim_1": 2134
+        },
+        "outer_hex_intersecting_triangles": 0,
+        "exact_static_footprint_fit": true
+      },
+      {
+        "glTF_local_z_sign": 1,
+        "seat_heading_class": 3,
+        "actual_source_triangles": 2534,
+        "source_material_role_counts": {
+          "modular_fort_01_wall_1": 400,
+          "modular_fort_01_trim_1": 2134
+        },
+        "outer_hex_intersecting_triangles": 0,
+        "exact_static_footprint_fit": true
+      },
+      {
+        "glTF_local_z_sign": -1,
+        "seat_heading_class": 0,
+        "actual_source_triangles": 2534,
+        "source_material_role_counts": {
+          "modular_fort_01_wall_1": 400,
+          "modular_fort_01_trim_1": 2134
+        },
+        "outer_hex_intersecting_triangles": 0,
+        "exact_static_footprint_fit": true
+      },
+      {
+        "glTF_local_z_sign": -1,
+        "seat_heading_class": 3,
+        "actual_source_triangles": 2534,
+        "source_material_role_counts": {
+          "modular_fort_01_wall_1": 400,
+          "modular_fort_01_trim_1": 2134
+        },
+        "outer_hex_intersecting_triangles": 0,
+        "exact_static_footprint_fit": true
+      }
+    ],
+    "candidate_paving_min_outer_edge_world_radius": 3.3193561122603277,
+    "candidate_alpha_zero_by_max_world_circle_radius": 2.8541666666666665,
+    "exact_native_imported_runtime_pose_unverified": true
+  },
+  "actual_inherited_v15_curtain_enabled": false,
+  "central_donor_stone_triangles": 7232,
+  "visible_dressed_donor_triangles": 6702,
+  "candidate_original_2k_masonry_role_triangle_total_without_optional_curtain": 13934,
+  "actual_same_native_query_shape_planned": true,
+  "existing_paving_triangle_count": 366,
+  "candidate_soft_edge_world_radius_m": [
+    2.0,
+    2.67
+  ],
+  "candidate_zero_alpha_before_existing_edge": true,
+  "new_ground_mesh": false,
+  "source_paths": {
+    "frontier_r142_six_detailed_keep.gd": {
+      "base_sha256": "9ac05f2bbc9d93baed79303ece4146eeca7e87d2c134bd31b63f33a071b6623f",
+      "candidate_sha256": "328d6f8fd4c35d402868d1d7fa3f5af61a2d4ccab1e40a48cd68808ac8dd31bb"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "base_sha256": "a4df7533a9690865eccd2cf1ddda12c3ebf6574abac70d64f06b373dd8856579",
+      "candidate_sha256": "2564c1f2d681eb982d3f4cc6a7d7974b40e80ea45ac7a83ce109c6b150e96fce"
+    },
+    "frontier_r296_six_forecourt.gdshader": {
+      "base_sha256": null,
+      "candidate_sha256": "7672abece1aea7126086099fa243eac4f7d9cf56034f95de93ae11d8e8aa51c7"
+    }
+  },
+  "source_count_before": 2626,
+  "candidate_source_count": 2627,
+  "unchanged_import_count": 806,
+  "candidate_source_ledger_sha256": "e59c029c93001c54d8cf03ee7011b9cf07c0e7aded9dccf65831c270308acd3d",
+  "candidate_full_ledger_sha256": "3e3f5248085c325a6549880ec5498ab92c2c0dd2f7fa51a922275d3256444aef",
+  "patch_sha256": "2cd04ec70e31e1b3c6ce4b507fde632845d01024f449245c22ce352ac4412865",
+  "exact_forward_inverse": true,
+  "separate_r293_view_hooks_patch_apply": true,
+  "actual_import": false,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "actual_web_export": false,
+  "actual_push": false
+}

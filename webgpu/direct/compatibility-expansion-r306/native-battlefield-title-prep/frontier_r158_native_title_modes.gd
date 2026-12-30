@@ -1,0 +1,353 @@
+extends RefCounted
+## Native title presentation only. The existing router's current immutable
+## admitted rows are the sole source of alternate modes. Standalone four
+## player title remains one original request_lab_new(4,true) action.
+const ROUTER_PATH="/root/R121NativeMatchRouter"
+const ROUTER_SCRIPT="res://frontier_r121_native_match_router.gd"
+const EXPECTED:Dictionary={
+	2:{"scene":"res://frontier_r62_duel_art_view.tscn","view":"res://frontier_r62_duel_art_view.gd","model":"res://frontier_v17_civic_crossroads_timber_match.gd","width":197,"hex":false,"geometry":"v15_civic_crossroads_2p_geometry_v1","identity":"v17_civic_crossroads_timber_model_2p_v1","seed":2,"label":"1 對 1"},
+	4:{"scene":"res://frontier_r51_spacing_view.tscn","view":"res://frontier_r51_spacing_view.gd","model":"res://frontier_r50_timber_reserved_contacts_candidate.gd","width":257,"hex":false,"geometry":"v15_civic_crossroads_4p_geometry_v1","identity":"v17_civic_crossroads_timber_model_4p_v1","seed":1,"label":"2 對 2"},
+	6:{"scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","width":337,"hex":true,"geometry":"v102_parallel_fronts_equal_neutral_geometry_v1","identity":"v102_parallel_fronts_equal_neutral_model_v1","seed":6,"label":"3 對 3"}
+}
+var title_ref:WeakRef
+var rows:Dictionary={}
+var buttons:Dictionary={}
+var chosen:int=4
+var layout_visible:=false
+var geometry_hold:=false
+var last_dispatch_count:int=0
+
+# The atlas is native Control drawing, not a screenshot. Two/four use
+# labelled team formation only. Six uses authenticated authored static keep
+# positions if available; no hidden live match, simulation or random preview.
+class ModeAtlas extends Control:
+	var seat_count:int=4
+	var hex_shape:=false
+	var authored_positions:Array=[]
+	var authored_flags:Array=[]
+	func _draw():
+		var r:=Rect2(Vector2(5,4),size-Vector2(10,8))
+		if r.size.x<25. or r.size.y<20.:return
+		draw_rect(r,Color("#24382d"))
+		var c:=r.get_center()
+		if hex_shape:
+			var poly:=PackedVector2Array()
+			for k:int in range(6):
+				var q:float=float(k)*TAU/6.
+				poly.append(c+Vector2(cos(q)*r.size.x*.44,sin(q)*r.size.y*.44))
+			draw_colored_polygon(poly,Color("#354a36"))
+			poly.append(poly[0]);draw_polyline(poly,Color("#a18a55"),1.5,true)
+		else:
+			draw_rect(r.grow(-3),Color("#40513b"))
+			draw_rect(r.grow(-3),Color("#a18a55"),false,1.5)
+		draw_line(c-Vector2(0,r.size.y*.38),c+Vector2(0,r.size.y*.38),Color("#c7b17c80"),1.,true)
+		var radius:float=clampf(minf(r.size.x,r.size.y)*.075,3.,6.)
+		if authored_positions.size()==seat_count:
+			for f:Vector2 in authored_flags:
+				var at:=c+Vector2(f.x*r.size.x*.40,f.y*r.size.y*.39)
+				draw_circle(at,1.8,Color("#cdb87b"))
+			for row:Dictionary in authored_positions:
+				var q:Vector2=row.at
+				var p:=c+Vector2(q.x*r.size.x*.42,q.y*r.size.y*.39)
+				draw_circle(p,radius+1.,Color("#101b17"))
+				draw_circle(p,radius,Color("#80bac9") if row.team==0 else Color("#c88775"))
+		else:
+			for team:int in range(2):
+				var side:float=-1. if team==0 else 1.
+				for i:int in range(seat_count/2):
+					var step:float=(float(i+1)/float(seat_count/2+1)-.5)*r.size.y*.69
+					var p:=c+Vector2(side*r.size.x*.23,step)
+					draw_circle(p,radius+1.,Color("#101b17"))
+					draw_circle(p,radius,Color("#80bac9") if team==0 else Color("#c88775"))
+
+var r306_cards:Dictionary={}
+var r306_card_labels:Dictionary={}
+var r306_atlas:Dictionary={}
+var r306_map_source_authenticated:=false
+var r306_columns:int=3
+var r306_compact:=false
+
+func _r306_map_data()->Dictionary:
+	if not rows.has(6):return {}
+	var private_six:bool=rows[6].geometry=="v218_parallel_fronts_equal_service_geometry_v1"
+	var path:String="res://candidate-layout-balanced-r218.json" if private_six else "res://candidate-layout-balanced-r102.json"
+	var digest:String="8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf" if private_six else "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2"
+	if not FileAccess.file_exists(path) or FileAccess.get_sha256(path)!=digest:return {}
+	var raw:Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not raw is Dictionary or raw.get("model_identity")!=rows[6].identity or raw.get("map_size")!=337 or raw.get("radius")!=168 or not raw.get("seats") is Array or raw.seats.size()!=6:return {}
+	var positions:Array=[];var flags:Array=[]
+	for seat:Variant in raw.seats:
+		if not seat is Dictionary or not seat.get("keep") is Array or seat.keep.size()!=2 or not seat.get("team") in [0,1]:return {}
+		var q:=Vector2(float(seat.keep[0]),float(seat.keep[1]))
+		positions.append({"at":Vector2(q.x+q.y*.5,q.y*.8660254)/168.,"team":int(seat.team)})
+	for q:Variant in raw.flags:
+		if not q is Array or q.size()!=2:return {}
+		flags.append(Vector2(float(q[0])+float(q[1])*.5,float(q[1])*.8660254)/168.)
+	r306_map_source_authenticated=true
+	return {"positions":positions,"flags":flags}
+
+func _r306_label(t,host:Control,text:String,color:Color)->Label:
+	var l:=Label.new();t.locale.label(l);l.text=text;l.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT;l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	l.clip_text=true;l.mouse_filter=Control.MOUSE_FILTER_IGNORE;l.add_theme_color_override("font_color",color);host.add_child(l)
+	return l
+
+func _r306_mount_cards(t):
+	var map_data:=_r306_map_data()
+	for count:int in [2,4,6]:
+		var card:Control=buttons.get(count)
+		if card==null:
+			var locked:=Panel.new();locked.name="R306UnavailableMode"+str(count);locked.mouse_filter=Control.MOUSE_FILTER_IGNORE
+			locked.add_theme_stylebox_override("panel",t._button_style(Color("#1a241fbb"),Color("#59634c")))
+			t.add_child(locked);card=locked
+		else:
+			var btn:=card as Button
+			# Retain real Button text/callback/parent for native route and
+			# accessibility; detailed visual labels are noninteractive.
+			for key:String in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_disabled_color"]:btn.add_theme_color_override(key,Color.TRANSPARENT)
+			btn.clip_text=true
+			btn.add_theme_stylebox_override("normal",t._button_style(Color("#15261ee8"),Color("#877247")))
+			btn.add_theme_stylebox_override("hover",t._button_style(Color("#2b4634f0"),Color("#f1d49b")))
+			btn.add_theme_stylebox_override("pressed",t._button_style(Color("#334934f7"),Color("#e8c982")))
+		card.hide()
+		r306_cards[count]=card
+		var atlas:=ModeAtlas.new();atlas.name="R306StaticModeAtlas";atlas.mouse_filter=Control.MOUSE_FILTER_IGNORE;atlas.seat_count=count;atlas.hex_shape=count==6
+		if count==6 and r306_map_source_authenticated:atlas.authored_positions=map_data.positions;atlas.authored_flags=map_data.flags
+		card.add_child(atlas);r306_atlas[count]=atlas
+		var name:String="雙人木材前線" if count==2 else ("四人木材前線" if count==4 else ("均衡鐵礦前線" if rows.has(6) and rows[6].geometry=="v218_parallel_fronts_equal_service_geometry_v1" else "六人平行前線"))
+		var spec:String=("%d 格 · %d 名電腦"%[rows[count].width,count-1]) if rows.has(count) else "未開放"
+		var save:String="手動存檔" if count==4 else "不儲存"
+		var state:String="未開放" if not rows.has(count) else ("已選" if count==chosen else "可開始")
+		r306_card_labels[count]=[_r306_label(t,card,EXPECTED[count].label,Color("#f3dfae")),_r306_label(t,card,name,Color("#e0e6d6")),_r306_label(t,card,spec,Color("#bdc6af")),_r306_label(t,card,save+" · "+state if rows.has(count) else state,Color("#d3b77a")),_r306_label(t,card,"主城與據點示意" if count==6 and r306_map_source_authenticated else "隊伍編制示意",Color("#b3c0ab"))]
+
+func _r306_refresh_cards():
+	for count:int in r306_card_labels:
+		var labels:Array=r306_card_labels[count]
+		labels[3].text=(("手動存檔" if count==4 else "不儲存")+" · "+("已選" if count==chosen else "可開始")) if rows.has(count) else "未開放"
+		labels[0].add_theme_color_override("font_color",Color("#ffe2a0") if count==chosen else Color("#ddd4b4"))
+
+func r306_layout_spec(width:float,height:float,minimum:float,gap:float)->Dictionary:
+	var columns:int=3 if width>=3.*maxf(minimum,126.)+gap*2. else 1
+	var cell_w:float=(width-gap*float(columns-1))/columns
+	var normal_h:float=maxf(minimum,142. if columns==3 else 92.)
+	var rows_n:int=1 if columns==3 else 3
+	var compact:bool=height<normal_h*rows_n+gap*float(rows_n-1)
+	var card_h:float=maxf(minimum,64.) if compact else normal_h
+	var total:float=card_h*rows_n+gap*float(rows_n-1)
+	return {"columns":columns,"card_height":card_h,"total":total,"compact":compact,"fits":cell_w>=maxf(minimum,108. if columns==3 else 164.) and total<=height}
+
+func r306_place(t,area:Rect2,spec:Dictionary,gap:float,minimum:float,safe:Rect2):
+	layout_visible=bool(spec.fits);geometry_hold=not layout_visible;r306_columns=spec.columns;r306_compact=spec.compact
+	var card_w:float=(area.size.x-gap*float(r306_columns-1))/r306_columns
+	var card_h:float=spec.card_height
+	var rects:Array[Rect2]=[]
+	for index:int in range(3):
+		var count:int=[2,4,6][index]
+		var card:Control=r306_cards[count]
+		card.visible=layout_visible
+		if not layout_visible:continue
+		var col:int=index%r306_columns;var row:int=index/r306_columns
+		t._place(card,area.position.x+float(col)*(card_w+gap),area.position.y+float(row)*(card_h+gap),card_w,card_h)
+		var rect:=card.get_global_rect()
+		if not safe.encloses(rect) or minf(rect.size.x,rect.size.y)<minimum or rects.any(func(other):return other.intersects(rect)):layout_visible=false;geometry_hold=true
+		rects.append(rect)
+		var labels:Array=r306_card_labels[count];var atlas:Control=r306_atlas[count]
+		for label:Label in labels:label.show()
+		if buttons.has(count):
+			for key:String in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_disabled_color"]:buttons[count].add_theme_color_override(key,Color.TRANSPARENT)
+		var pad:float=8.;var label_h:float=16. if r306_columns==1 else 18.
+		atlas.visible=not r306_compact
+		labels[4].visible=atlas.visible
+		if r306_columns==3:
+			t._font(labels[0],21.);t._place(labels[0],pad,3.,card_w-pad*2.,27.)
+			t._font(labels[1],14.);t._place(labels[1],pad,30.,card_w-pad*2.,18.)
+			t._font(labels[2],13.);t._place(labels[2],pad,card_h-39.,card_w-pad*2.,18.)
+			t._font(labels[3],13.);t._place(labels[3],pad,card_h-21.,card_w-pad*2.,18.)
+			if atlas.visible:
+				t._place(atlas,pad,49.,card_w-pad*2.,maxf(20.,card_h-105.))
+				t._font(labels[4],11.);t._place(labels[4],pad,card_h-55.,card_w-pad*2.,15.)
+			else:
+				labels[1].hide();labels[2].hide()
+			if atlas.visible:labels[1].show();labels[2].show()
+		else:
+			var left:float=maxf(0.,card_w*.32) if atlas.visible else 0.
+			if atlas.visible:
+				t._place(atlas,pad,4.,left-pad,card_h-22.)
+				t._font(labels[4],11.);t._place(labels[4],pad,card_h-18.,left-pad,16.)
+			var tx:float=left+pad;var tw:float=card_w-tx-pad
+			t._font(labels[0],19.);t._place(labels[0],tx,2.,tw,24.)
+			t._font(labels[1],13.);t._place(labels[1],tx,26.,tw,label_h)
+			t._font(labels[2],13.);t._place(labels[2],tx,card_h-label_h*2.-3.,tw,label_h)
+			t._font(labels[3],12.);t._place(labels[3],tx,card_h-label_h-2.,tw,label_h)
+			labels[1].visible=card_h>=84.;labels[2].show()
+		atlas.queue_redraw()
+	if not layout_visible:
+		for card:Control in r306_cards.values():card.hide()
+	_r306_refresh_cards()
+
+func _title():return title_ref.get_ref() if title_ref!=null else null
+func _router():
+	var t=_title()
+	if not is_instance_valid(t) or not is_instance_valid(t.owner_view):return null
+	var r:Node=t.owner_view.get_node_or_null(ROUTER_PATH)
+	if not is_instance_valid(r) or r.get_script()==null or r.get_script().resource_path!=ROUTER_SCRIPT or not r.has_method("admitted_rows") or not r.has_method("request_mode"):return null
+	return r
+
+func _exact_rows()->Dictionary:
+	var route=_router()
+	if not is_instance_valid(route):return {}
+	var admitted:Variant=route.admitted_rows()
+	if not admitted is Array:return {}
+	var out:Dictionary={}
+	for row:Variant in admitted:
+		if not row is Dictionary or not row.get("count") is int or not EXPECTED.has(row.count) or out.has(row.count):return {}
+		var expected:Dictionary=EXPECTED[row.count]
+		# Only exact source router + sealed private Web mode can present the
+		# alternate balanced identity. Never accept a user-defined alias.
+		if row.count==6 and OS.has_feature("web"):
+			if not route.has_method("r272_private_six_requested") or not route.r272_private_six_requested():return {}
+			expected=expected.duplicate(true)
+			expected["geometry"]="v218_parallel_fronts_equal_service_geometry_v1"
+			expected["identity"]="v218_parallel_fronts_equal_service_model_v1"
+		for key:String in expected:
+			if row.get(key)!=expected[key]:return {}
+		if not ResourceLoader.exists(row.scene) or not row.get("detail") is String:return {}
+		out[row.count]=row.duplicate(true)
+	# Never imply playable alternate routes when the exact hub is not admitted.
+	return out if out.has(4) else {}
+
+func mount(t):
+	title_ref=weakref(t)
+	rows=_exact_rows()
+	if rows.size()<2:return
+	for count:int in [2,4,6]:
+		if not rows.has(count):continue
+		var b:=Button.new()
+		b.name="R158NativeMode"+str(count)
+		t.locale.button(b);b.text=rows[count].label
+		b.toggle_mode=true;b.mouse_filter=Control.MOUSE_FILTER_STOP
+		b.add_theme_color_override("font_color",Color("#e5d8b6"))
+		b.add_theme_color_override("font_hover_color",Color("#fff2cc"))
+		b.add_theme_color_override("font_pressed_color",Color("#162019"))
+		b.add_theme_stylebox_override("normal",t._button_style(Color("#15251e"),Color("#887246")))
+		b.add_theme_stylebox_override("hover",t._button_style(Color("#40523a"),Color("#e8c982")))
+		b.add_theme_stylebox_override("pressed",t._button_style(Color("#d8bb78"),Color("#f4daa0")))
+		t.add_child(b);b.hide()
+		b.pressed.connect(_choose.bind(count))
+		buttons[count]=b
+	_r306_mount_cards(t)
+	_update_copy()
+
+func count()->int:return rows.size()
+
+func _interactive()->bool:
+	var t=_title()
+	if not is_instance_valid(t) or not is_instance_valid(t.owner_view) or not t.is_visible_in_tree() or not is_instance_valid(t.title_new) or t.title_new.disabled:return false
+	var v=t.owner_view
+	if not v.title_active or v.transition_pending or v.lab_new_pending or not is_instance_valid(v.lab_menu) or not v.lab_menu.is_ancestor_of(t) or is_instance_valid(t.records_modal):return false
+	if v.has_method("r148_continue_enabled") and v.r148_continue_busy:return false
+	var route=_router()
+	return not is_instance_valid(route) or not route.pending
+
+func _choose(n:int):
+	if not _interactive() or not layout_visible or not buttons.has(n) or not buttons[n].is_visible_in_tree():return
+	var live:=_exact_rows()
+	if not live.has(n):
+		_update_copy()
+		_title().lab_status.text="此戰場未開放；未開始任何戰局。"
+		return
+	chosen=n
+	_update_copy()
+
+func _update_copy():
+	var t=_title()
+	if not is_instance_valid(t):return
+	for n:int in buttons:
+		if is_instance_valid(buttons[n]):buttons[n].set_pressed_no_signal(n==chosen)
+	# Single admitted four player route: keep exact original title content and
+	# NewSpacingFour control name, including existing records wording.
+	if rows.size()<2:return
+	var label:String=EXPECTED[chosen].label
+	t.title_new.name="NewSpacingFour" if chosen==4 else "R158StartNativeMatch"+str(chosen)
+	t.title_new.text="開始 "+label
+	var six_name:String="均衡鐵礦前線（私人）" if chosen==6 and rows[chosen].geometry=="v218_parallel_fronts_equal_service_geometry_v1" else "平行前線"
+	t.mode_name.text=(six_name if chosen==6 else "木材前線")+"  ·  "+label
+	t.mode_meta.text=("%d 格 · %d 名電腦 · "%[rows[chosen].width,chosen-1])+("手動存檔" if chosen==4 else "不儲存")
+	t.mode_meta.tooltip_text=rows[chosen].detail
+	_r306_refresh_cards()
+	t.records_button.text="四人存檔紀錄"
+	t.records_button.tooltip_text="四人戰局手動存檔紀錄；續玩須經核驗" if t.r148_feature() else "四人戰局手動存檔紀錄；續玩未開放"
+
+func can_layout(width:float,minimum:float,gap:float)->bool:
+	return rows.size()>=2 and width>=float(rows.size())*maxf(minimum,80.)+float(rows.size()-1)*gap
+
+func place(x:float,y:float,width:float,height:float,gap:float,minimum:float,show_choices:bool,font_size:float,safe:Rect2):
+	var t=_title()
+	if not is_instance_valid(t):return
+	for count:int in r306_cards:
+		var card:Control=r306_cards[count]
+		if not buttons.has(count):card.hide()
+		for label:Label in r306_card_labels[count]:label.hide()
+		r306_atlas[count].hide()
+		if buttons.has(count):
+			var b:Button=buttons[count]
+			b.add_theme_color_override("font_color",Color("#e5d8b6"))
+			b.add_theme_color_override("font_hover_color",Color("#fff2cc"))
+			b.add_theme_color_override("font_pressed_color",Color("#fff2cc"))
+	layout_visible=show_choices and can_layout(width,minimum,gap)
+	geometry_hold=rows.size()>=2 and not layout_visible
+	var n:=buttons.size()
+	if n==0:return
+	var w:float=(width-gap*float(n-1))/float(n)
+	var i:=0
+	for key:int in [2,4,6]:
+		if not buttons.has(key):continue
+		var b:Button=buttons[key]
+		b.visible=layout_visible
+		if layout_visible:
+			t._font(b,clampf(font_size,13.,19.))
+			t._place(b,x+float(i)*(w+gap),y,w,height)
+			i+=1
+	# Actual final rects, not design declarations; hold alternate buttons
+	# rather than leave an unsafe or clipped target visible.
+	if layout_visible:
+		var checked:Array[Rect2]=[]
+		for b:Button in buttons.values():
+			var r:Rect2=b.get_global_rect()
+			var overlaps:=checked.any(func(existing):return existing.intersects(r))
+			if not safe.encloses(r) or minf(r.size.x,r.size.y)<minimum or overlaps:
+				layout_visible=false;geometry_hold=true
+				for other:Button in buttons.values():other.hide()
+				break
+			checked.append(r)
+	if geometry_hold:t.lab_status.text="其他戰場選擇需較大畫面。"
+	elif t.lab_status.text=="其他戰場選擇需較大畫面。":t.lab_status.text="新戰局 · 不沿用舊存檔"
+
+func start():
+	if not _interactive():return
+	var t=_title()
+	var v=t.owner_view
+	if chosen==4:
+		last_dispatch_count=4
+		v.request_lab_new(4,true)
+		return
+	# No fallback to 4 when the user explicitly chose another mode.
+	var live:=_exact_rows()
+	var route=_router()
+	if not is_instance_valid(route) or not live.has(chosen):
+		t.lab_status.text="所選戰場現時未開放；未開始任何戰局。"
+		return
+	if route.request_mode(chosen,v):
+		last_dispatch_count=chosen
+	else:t.lab_status.text="戰場未能啟動；請重新選擇。"
+
+func receipt()->Dictionary:
+	var t=_title()
+	var visible:Array=[]
+	if is_instance_valid(t):
+		for n:int in [2,4,6]:
+			if not buttons.has(n):continue
+			var b:Button=buttons[n]
+			if not is_instance_valid(b) or not b.is_visible_in_tree():continue
+			var r:Rect2=b.get_global_rect()
+			visible.append({"count":n,"rect":[r.position.x,r.position.y,r.size.x,r.size.y],"enabled":not b.disabled,"actual_selected":b.button_pressed,"actual_pressed_connections":b.pressed.get_connections().size()})
+	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":last_dispatch_count,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r306_static_six_map_authenticated":r306_map_source_authenticated,"r306_columns":r306_columns,"r306_compact":r306_compact,"r306_actual_raster_verified":false}
