@@ -1,0 +1,27 @@
+{
+  "scope": "detached DOM/async lifecycle fixture, exact authority import but mock validator; no native/browser render",
+  "checks": {
+    "untrusted_open_refused": true,
+    "A_initializes_own_canvas": true,
+    "untrusted_close_refused": true,
+    "A_close_detaches_canvas": true,
+    "B_has_new_canvas": true,
+    "A_late_rejection_does_not_hide_B": true,
+    "A_late_failure_preserved_separately": true,
+    "valid_packet_advances_live_B": true,
+    "stale_packet_not_replayed": true,
+    "preview_fault_survives_valid_native_packet": true,
+    "trusted_close_returns_native": true,
+    "native_receive_after_close_keeps_receipt": true,
+    "detach_hides_preview_control": true,
+    "stale_success_disposes_own_canvas_only": true,
+    "stale_success_receipt_separate": true,
+    "invalid_packet_closes_preview_fail_closed": true,
+    "packet_fault_recovers_independently": true,
+    "late_import_failure_cannot_hide_new_loading_attempt": true,
+    "current_init_failure_diagnostic_durable_on_packet_success": true,
+    "bounded_phase_receipts": true
+  },
+  "passCount": 20,
+  "pass": true
+}

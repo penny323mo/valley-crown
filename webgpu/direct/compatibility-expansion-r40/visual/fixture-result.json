@@ -1,0 +1,108 @@
+{
+  "scope": "detached exact original map generators, synthetic mesh bucket and synthetic software light rig only; no browser render or device proof",
+  "mapStats": {
+    "slate": {
+      "prior": {
+        "meanRGB": [
+          83.59222412109375,
+          84.97918701171875,
+          81.40167236328125
+        ],
+        "meanLinearY": 0.09128428383326108,
+        "p10": 0.06354870884677472,
+        "p90": 0.12291290770022156
+      },
+      "next": {
+        "meanRGB": [
+          115.590087890625,
+          127.97808837890625,
+          137.9031982421875
+        ],
+        "meanLinearY": 0.21104287331319338,
+        "p10": 0.16906652966446592,
+        "p90": 0.2568804558903117
+      },
+      "sha256": "d3ea00f9ade281643d16259a04846780b787ffc24d7f0459a45860995c497289"
+    },
+    "clay": {
+      "prior": {
+        "meanRGB": [
+          140.1328125,
+          91.31390380859375,
+          60.5048828125
+        ],
+        "meanLinearY": 0.13619629412868084,
+        "p10": 0.10257873625582206,
+        "p90": 0.1747397526120657
+      },
+      "next": {
+        "meanRGB": [
+          160.3631591796875,
+          99.54534912109375,
+          62.73828125
+        ],
+        "meanLinearY": 0.17039815428869598,
+        "p10": 0.13439532576104463,
+        "p90": 0.21016340434608835
+      },
+      "sha256": "2e6083db22b14b7bd79ee31599a399ccbef6f2dc68d6ecebbbf1342755b2b1d6"
+    },
+    "limestone": {
+      "prior": {
+        "meanRGB": [
+          128.40931701660156,
+          121.61759948730469,
+          103.03144836425781
+        ],
+        "meanLinearY": 0.210367822474715,
+        "p10": 0.05410896635723578,
+        "p90": 0.31881696569805557
+      },
+      "next": {
+        "meanRGB": [
+          157.1214141845703,
+          151.67578125,
+          133.99256896972656
+        ],
+        "meanLinearY": 0.33050494876413444,
+        "p10": 0.10949275636566658,
+        "p90": 0.4590709151636867
+      },
+      "sha256": "574c19a34254619cf225db451b518837212efb173d7457d5ffa6996e712cd8c9"
+    }
+  },
+  "gradedVertices": 36,
+  "checkedPhysicalMeshBuckets": 12,
+  "gradeSamples": 960,
+  "geometryIdentity": true,
+  "materialSamplerCountUnchanged": true,
+  "lightsPreserved": 3,
+  "actualSoftwareProfileShape": {
+    "actualR40BalancedDaylight": true,
+    "actualR40SkyColor": [
+      0.7874122893910657,
+      0.8900054069910848,
+      1
+    ],
+    "actualR40GroundBounceColor": [
+      0.43387952043864236,
+      0.3865575266228434,
+      0.2792120463898595
+    ],
+    "actualR40SunColor": [
+      1,
+      0.9243913605895322,
+      0.8113675504165333
+    ],
+    "actualR40SolarAzimuthProjectionUnchanged": true,
+    "actualR40SameTwoLightsAndShadowPolicy": true,
+    "sun_intensity": 3,
+    "hemisphere_intensity": 1.55,
+    "exposure": 1.025,
+    "solar_altitude_deg": 36,
+    "actualShadowFitPreserved": false,
+    "actualShadowPassEnabled": false
+  },
+  "marker": "r40-silver-slate-limewashed-ashlar",
+  "passed": true
+}

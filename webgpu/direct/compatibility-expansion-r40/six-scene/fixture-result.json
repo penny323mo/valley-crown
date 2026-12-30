@@ -1,0 +1,21 @@
+{
+  "scope": "detached exact-latest work pump and immutable asset concurrency fixture; no browser/actual renderer proof",
+  "checks": {
+    "immediate_stale_invalidation": true,
+    "newest_only_supersedes_queued": true,
+    "stale_and_duplicate_rejected": true,
+    "asset_refresh_uses_freshest_same_seq": true,
+    "fault_latches_without_identical_retry": true,
+    "native_new_session_resets_fault": true,
+    "async_draw_denied": true,
+    "inactive_clears_current_and_pending": true,
+    "dispose_blocks_future_snapshots": true,
+    "bounded_asset_start_and_inflight_dedupe": true,
+    "asset_ready_advances_queue": true,
+    "asset_failure_retained_no_retry": true,
+    "late_owned_disposal_no_refresh": true,
+    "scene_current_mask_and_sync_draw_source_fence": true
+  },
+  "passCount": 14,
+  "pass": true
+}

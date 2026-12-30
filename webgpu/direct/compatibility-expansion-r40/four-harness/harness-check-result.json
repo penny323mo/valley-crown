@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "scope": "detached syntax/symbol checks and synthetic positive/negative evidence gates only; NO browser/game proof",
+  "unknown_globals": [],
+  "embedded_js_parse_checks": 18,
+  "synthetic_gates": {
+    "matched exact current R40 keep material": true,
+    "stale sequence": true,
+    "wrong map": true,
+    "unknown cell": true,
+    "wrong material marker": true,
+    "wrong lighting source": true,
+    "wrong triangle count": true,
+    "different camera": true,
+    "exact actual visual bracket": true,
+    "exact archived camera comparison": true,
+    "exact native shortcut ACK + UI receipt": true,
+    "missing shortcut receipt declines": true,
+    "wrong selected ID declines": true,
+    "same worker new matching rendered cargo": true,
+    "wrong cargo material": true,
+    "foreign render": true,
+    "stale cargo source": true,
+    "positive cargo before ACK": true
+  },
+  "smoke_sha256": "1b27d99598f4a1a3b12f608afd434709c5a79d18854ccd9b8ef7e27a509ff760",
+  "proof_sha256": "b38492f3090ad6cbed5c27ca9d16a3d88490a81acb1309cc2613b9aaac864564"
+}

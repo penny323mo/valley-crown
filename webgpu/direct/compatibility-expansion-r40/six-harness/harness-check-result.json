@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "scope": "synthetic evidence gates and Python/embedded JS syntax only; no game/browser claim",
+  "unknown_globals": [],
+  "embedded_js_parse_checks": 17,
+  "synthetic_gates": {
+    "accept_exact_current_visible_live_preview": true,
+    "reject_stale_renderer_sequence": true,
+    "reject_stale_renderer_tick": true,
+    "reject_wrong_session": true,
+    "reject_wrong_terrain": true,
+    "reject_unknown_geometry": true,
+    "reject_non_readonly": true,
+    "reject_false_playable": true,
+    "reject_hidden_canvas": true,
+    "reject_detached_canvas": true,
+    "reject_no_model": true,
+    "reject_untrusted_press": true,
+    "reject_preview_fault": true,
+    "reject_packet_fault": true,
+    "reject_no_actual_frame": true,
+    "normalized_supersession_and_phase": true
+  },
+  "files": {
+    "smoke_bridge.py": "e87c168171cbe10abd37d0a9e4cc21534ac46ddc19af2dbd1c68216c041afe07",
+    "stage_web.py": "01390ceee2273cabc17fc0af1a5a5e24d26972f7b8ca82f77a7a36be303c2ec8"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "scope": "actual cloud compositor crops, same native keep and camera, different live ticks, no generation or upscaling",
+  "box": [
+    340,
+    100,
+    620,
+    320
+  ],
+  "proof": {
+    "eligible": true,
+    "checks": {
+      "baseline_actual_capture": true,
+      "same_retained_geometry_and_pose": true,
+      "same_opening_camera": true,
+      "matched_current_bracket": true
+    },
+    "baseline_tick": 14,
+    "current_tick": 24,
+    "source_comparison": "archived R39 opening vs R40 opening, same camera and keep pose only; ticks/units differ, not cargo comparison"
+  },
+  "frames": [
+    {
+      "file": "actual-r39-opening.png",
+      "sha256": "8acd42572b460e2908a78c58bb784cb3f8158949ba05891929a3cf2f7d39ec5b",
+      "tick": 14
+    },
+    {
+      "file": "actual-r40-opening.png",
+      "sha256": "1d7c0ca4b78cc8746555aebb76de9944c6f3e297a69a9fe8b58c4c9a750846fa",
+      "tick": 24
+    }
+  ],
+  "current_camera": {
+    "basis": [
+      [
+        0.707106828689575,
+        0,
+        0.707106828689575
+      ],
+      [
+        0.499999970197678,
+        0.707106828689575,
+        -0.499999970197678
+      ],
+      [
+        -0.5,
+        0.70710676908493,
+        0.5
+      ]
+    ],
+    "far": 360,
+    "focus": [
+      60.3111534118652,
+      0,
+      -6.3281888961792
+    ],
+    "keep_aspect": 1,
+    "logical_rect": [
+      0,
+      0,
+      1168,
+      540
+    ],
+    "near": 0.0500000007450581,
+    "orthographic_size": 29,
+    "position": [
+      34.1482009887695,
+      37,
+      19.8347625732422
+    ]
+  },
+  "comparison_sha256": "c290bb4a08546ed5fe171ebd8579a40d3b5112a801e32d87a853ad115bbaaf57"
+}
